@@ -50,13 +50,11 @@ structure Prepared (S : CSIterSpec M (aleph2In M.carrier)) {G : Set ZFSet.{u}}
     ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U' → CountablyBounded (M.extend _ hG).carrier ξ →
       Catching (At hξ hG) ((csIterStageQ M S hξ).eval (part_generic hξ hG))
 
-
 /-- Agreement at limit stages suffices, since the relevant stages have uncountable cofinality. -/
-theorem Prepared.of_limits (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem Prepared.of_reaching {U V : ZFSet.{u}} (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hk : AtStages S fun N Q ↦ KeepsEscape N.carrier Q)
-    (hG : IsGeneric (last S) G) (h1 : Reaching M.carrier T)
-    (h2 : Reaching M.carrier (aleph2In M.carrier \ T))
-    (hs : SameOnLimits S (mix A (silverSpec M) hT)) (ha : Supplies A Catching) :
+    (hG : IsGeneric (last S) G) (h1 : Reaching M.carrier U) (h2 : Reaching M.carrier V)
+    (hs : SameAtLimits S (silverSpec M) U) (ha : SameAtLimits S A V) (hc : Supplies A Catching) :
     Prepared S hG := by
   have := (M.extend _ hG).model
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
@@ -64,10 +62,20 @@ theorem Prepared.of_limits (hAll : AllPic S) (hCH : CHIn M.carrier)
       (h : CountablyBounded (M.extend _ hG).carrier ξ) : IsLimitOrdinal ξ :=
     isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
       (hsub (TransitiveModel.trans aleph2In_mem hξ)) h
-  refine ⟨hAll, hCH, hk, _, _, h2, h1, fun ξ hξ ht hb ↦ ?_, fun ξ hξ ht hb ↦ ?_⟩
-  · exact ((hs ξ hξ (hl hξ hb)).trans (.mix_right _ (ZFSet.mem_sdiff.mp ht).2)).stage
-      supplies_silver hξ _
-  · exact ((hs ξ hξ (hl hξ hb)).trans (.mix_left _ ht)).stage ha hξ _
+  exact ⟨hAll, hCH, hk, _, _, h1, h2,
+    fun ξ hξ ht hb ↦ (hs ξ hξ (hl hξ hb) ht).stage supplies_silver hξ _,
+    fun ξ hξ ht hb ↦ (ha ξ hξ (hl hξ hb) ht).stage hc hξ _⟩
+
+/-- The two reaching sets may be complementary, prescribing one mix at all limits. -/
+theorem Prepared.of_limits (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hk : AtStages S fun N Q ↦ KeepsEscape N.carrier Q)
+    (hG : IsGeneric (last S) G) (h1 : Reaching M.carrier T)
+    (h2 : Reaching M.carrier (aleph2In M.carrier \ T))
+    (hs : SameOnLimits S (mix A (silverSpec M) hT)) (ha : Supplies A Catching) :
+    Prepared S hG :=
+  .of_reaching hAll hCH hk hG h2 h1
+    (fun ξ hξ hl ht ↦ (hs ξ hξ hl).trans (.mix_right _ (ZFSet.mem_sdiff.mp ht).2))
+    (fun ξ hξ hl ht ↦ (hs ξ hξ hl).trans (.mix_left _ ht)) ha
 
 /-- Every automorphism in the last model has an inducing relation with finite rows. -/
 theorem Prepared.automorphismsInducedIn {hG : IsGeneric (last S) G} (h : Prepared S hG) :

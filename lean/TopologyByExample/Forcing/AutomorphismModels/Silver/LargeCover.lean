@@ -11,7 +11,7 @@ public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.SouslinFree.Countable.PairRows
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
+import TopologyByExample.Forcing.AutomorphismModels.Silver.Prepared
 import TopologyByExample.Forcing.MergingFamilies.Schedule
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.SplittingTrees.Catching
@@ -59,20 +59,15 @@ private theorem exists_trivial_of_largeCover (s n sh : Bool) (h : n = false → 
   obtain ⟨S, hAll, hsmall, hlim, he, G, hG, hp, hc, hpoints⟩ :=
     exists_qSet_largeCover_points_extension hM (hu 2).1 B hG2 hpic hrows
       (.mix _ silverSpec_small (.mix _ (cohenBounded M).spec_small hI.small)) hs s n sh h
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have key {i : ℕ} (hi : i ≠ 2) {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier)
-      (ht : ξ ∈ U i) (h : CountablyBounded (M.extend _ hG).carrier ξ) : SameStage S A ξ :=
-    hlim ξ hξ (isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
-      (hsub (TransitiveModel.trans aleph2In_mem hξ)) h) (disj i 2 hi ξ ht)
-  refine ⟨_, hp, hc, automorphismsInducedIn_of_silver hAll hM.ch he.stage hG
-    (hu 0).2 (hu 1).2 (fun ξ hξ ht h ↦ ?_) (fun ξ hξ ht h ↦ ?_),
+  refine ⟨_, hp, hc, (Prepared.of_reaching hAll hM.ch he.stage hG
+    (hu 0).2 (hu 1).2 (fun ξ hξ hl ht ↦ ?_) (fun ξ hξ hl ht ↦ ?_)
+    (supplies_cohen_catching M aleph2In_mem isOrdinal_aleph2In)).automorphismsInducedIn,
     hI.pointedFilledIn hguess hAll hM.ch hsmall (fun α hα hl ht ↦ ?_) hG
       (continuumEqAleph2In_implies_not_chIn hc),
     unseparatedStepsIn_of_keepsEscape hAll hM.ch he hG, hpoints⟩
-  · exact ((key (by decide) hξ ht h).trans (.mix_left _ ht)).stage supplies_silver hξ _
-  · exact ((key (by decide) hξ ht h).trans
-      ((SameStage.mix_right _ (disj 1 0 (by decide) ξ ht)).trans (.mix_left _ ht))).stage
-        (supplies_cohen_catching M _ _) hξ _
+  · exact (hlim ξ hξ hl (disj 0 2 (by decide) ξ ht)).trans (.mix_left _ ht)
+  · exact (hlim ξ hξ hl (disj 1 2 (by decide) ξ ht)).trans
+      ((SameStage.mix_right _ (disj 1 0 (by decide) ξ ht)).trans (.mix_left _ ht))
   · exact (hlim α hα hl (disj 3 2 (by decide) α ht)).trans
       ((SameStage.mix_right _ (disj 3 0 (by decide) α ht)).trans
         (.mix_right _ (disj 3 1 (by decide) α ht)))

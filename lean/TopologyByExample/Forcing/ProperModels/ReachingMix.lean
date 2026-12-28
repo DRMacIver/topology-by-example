@@ -38,21 +38,29 @@ theorem sameOnLimits_alternate : SameOnLimits (alternate (limitMix A B) C) A := 
   exact (SameStage.mix_left _ (mem_evens_of_isLimitOrdinal hξ h)).trans
     (.mix_left _ (ZFSet.mem_sep.mpr ⟨hξ, h⟩))
 
-/-- On a reaching set, the iterand on the left is used arbitrarily late. -/
-theorem SameOnLimits.cofinally_left (h : SameOnLimits S (mix A B hT))
+/-- Agreement of two iteration specifications on the limit stages in a prescribed set. -/
+@[expose] def SameAtLimits (S A : CSIterSpec M (aleph2In M.carrier)) (T : ZFSet.{u}) : Prop :=
+  ∀ ξ ∈ aleph2In M.carrier, IsLimitOrdinal ξ → ξ ∈ T → SameStage S A ξ
+
+/-- The specified iterand occurs cofinally if the prescribed set is reaching. -/
+theorem SameAtLimits.cofinally (h : SameAtLimits S A T)
     (hr : letI := M.model; Reaching M.carrier T) (ha : Supplies A Φ) :
     Cofinally S Φ := by
   intro α hα
   obtain ⟨β, hβ, hαβ, hs, hl⟩ := Reaching.exists_limit hr hα
-  exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ ((h β hβ hl).trans (.mix_left _ hs)).stage ha hβ hK⟩
+  exact ⟨β, hβ, hαβ, fun hβ _ hK ↦ (h β hβ hl hs).stage ha hβ hK⟩
+
+/-- On a reaching set, the iterand on the left is used arbitrarily late. -/
+theorem SameOnLimits.cofinally_left (h : SameOnLimits S (mix A B hT))
+    (hr : letI := M.model; Reaching M.carrier T) (ha : Supplies A Φ) :
+    Cofinally S Φ :=
+  SameAtLimits.cofinally (fun ξ hξ hl ht ↦ (h ξ hξ hl).trans (.mix_left _ ht)) hr ha
 
 /-- The same holds on the right if the complement is reaching. -/
 theorem SameOnLimits.cofinally_right (h : SameOnLimits S (mix A B hT))
     (hr : letI := M.model; Reaching M.carrier (aleph2In M.carrier \ T)) (hb : Supplies B Φ) :
-    Cofinally S Φ := by
-  intro α hα
-  obtain ⟨β, hβ, hαβ, hs, hl⟩ := Reaching.exists_limit hr hα
-  exact ⟨β, hβ, hαβ, fun hβ _ hK ↦
-    ((h β hβ hl).trans (.mix_right _ (ZFSet.mem_sdiff.mp hs).2)).stage hb hβ hK⟩
+    Cofinally S Φ :=
+  SameAtLimits.cofinally (fun ξ hξ hl ht ↦
+    (h ξ hξ hl).trans (.mix_right _ (ZFSet.mem_sdiff.mp ht).2)) hr hb
 
 end TopologyByExample.Forcing.ProperIteration
