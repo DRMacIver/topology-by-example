@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11615
+resolution: literature_resolution
+side: proved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VanMillPol.op11615
+points: 180
+notes: >-
+  Adapt Jan van Mill and Roman Pol, A complete C-space whose square is
+  strongly infinite-dimensional, Israel J. Math. 154 (2006), 209–220,
+  Example 1.1 and §3. For weak infinite dimension it suffices to mark
+  local components reaching the outer sphere in each of finitely many
+  balls per scale. A closed subset avoiding the markers is
+  zero-dimensional, while the full space contains a section of an
+  essential family cut by a Bing partition. Hereditary disconnectedness
+  gives punctiformity. The proof makes no claim about the square.
