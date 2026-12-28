@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FreeHechler.Presentation
+public import TopologyByExample.Forcing.FreeHechler.Family
 public import TopologyByExample.Forcing.HechlerSplitting.Combine
 import TopologyByExample.Forcing.FreeHechler.Choice
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -43,17 +43,19 @@ structure HasPresentations (B : Book M) (A : ZFSet.{u}) : Prop where
   /-- Each entry names a presentation in every extension by the preceding stages. -/
   entry : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.reading A β ∈ M.carrier ∧
     IsName (fsDomain M.carrier β) (B.reading A β) ∧
-    ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hβ)) G,
-      Presentation (M.extend _ hg).carrier (B.rel hβ G) (val G (B.reading A β))
+    ∃ C : PresentationFamily.{u}, ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hβ)) G,
+      C.holds (M.extend _ hg).carrier (B.rel hβ G) (val G (B.reading A β))
+
+variable (C : PresentationFamily.{u})
 
 private def Presents (V : Set ZFSet.{u}) [TransitiveModel V] (z f g : ZFSet.{u}) :=
   ∃ R ∈ V, (∀ p ∈ V, p ∈ R ↔ p ∈ ZFSet.prod (aleph1In V) (aleph1In V) ∧
-    ∃ t ∈ apply f p, t ∈ g) ∧ Presentation V R z
+    ∃ t ∈ apply f p, t ∈ g) ∧ C.holds V R z
 
 private theorem presents_iff (hβ : β ∈ aleph2In M.carrier) {G : Set ZFSet.{u}}
     (hg : IsGeneric (B.poset (B.index_lt hβ)) G) (z : ZFSet.{u}) :
-    Presents (M.extend _ hg).carrier z (apply B.f β) (genericSet (B.poset (B.index_lt hβ)) G) ↔
-      Presentation (M.extend _ hg).carrier (B.rel hβ G) z := by
+    Presents C (M.extend _ hg).carrier z (apply B.f β) (genericSet (B.poset (B.index_lt hβ)) G) ↔
+      C.holds (M.extend _ hg).carrier (B.rel hβ G) z := by
   have h1 := B.aleph1_stage (B.index_lt hβ) hg
   unfold Presents
   rw [h1]
@@ -73,18 +75,18 @@ private theorem presents_iff (hβ : β ∈ aleph2In M.carrier) {G : Set ZFSet.{u
 /-- A mixed book admits a joint choice of presentation names. -/
 theorem exists_readings (h : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier,
     ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hβ)) G, ∃ z ∈ (M.extend _ hg).carrier,
-      Presentation (M.extend _ hg).carrier (B.rel hβ G) z) :
+      C.holds (M.extend _ hg).carrier (B.rel hβ G) z) :
     ∃ A, B.HasPresentations A := by
-  have hu : Uniform.{u} fun V _ ρ ↦ Presents V (ρ 0) (ρ 1) (ρ 2) := by
+  have hu : Uniform.{u} fun V _ ρ ↦ Presents C V (ρ 0) (ρ 1) (ρ 2) := by
     unfold Presents
     have h : Uniform.{u} fun V _ ρ ↦ ∀ p ∈ V, p ∈ ρ 0 ↔
         p ∈ ZFSet.prod (aleph1In V) (aleph1In V) ∧ ∃ t ∈ apply (ρ 2) p, t ∈ ρ 3 := by
       uform_auto
-    exact (h.and (uniform_presentation.reindex (fun | 0 => 1 | _ => 0))).ex
+    exact (h.and (C.uniform.reindex (fun | 0 => 1 | _ => 0))).ex
   have hP := (B.poset B.index_top).P_mem
   have hx := prod_mem (powersetIn_mem hP)
     (prod_mem (powersetIn_mem (prod_mem hP hP)) fsNicePreorders_mem)
-  obtain ⟨A, ha, hw⟩ := Uniform.choose_names (R := Presents) hu hx
+  obtain ⟨A, ha, hw⟩ := Uniform.choose_names (R := Presents C) hu hx
   refine ⟨A, ha, fun β hβ ↦ ?_⟩
   let P := B.poset (B.index_lt hβ)
   have hs := fsDomain_mono (B.index_mem (B.index_lt hβ)) aleph2In_mem
@@ -99,7 +101,7 @@ theorem exists_readings (h : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier,
       ZFSet.pair_mem_prod.mpr ⟨(mem_powersetIn (prod_mem hP hP)).mpr ⟨P.le_mem, hl⟩, hf⟩⟩)
     fun G hg ↦ by
       obtain ⟨z, hz, h⟩ := h β hβ G hg
-      exact ⟨z, hz, (presents_iff hβ hg _).mpr h⟩
-  exact ⟨hn, hnn, fun G hg ↦ (presents_iff hβ hg _).mp (hval G hg)⟩
+      exact ⟨z, hz, (presents_iff C hβ hg _).mpr h⟩
+  exact ⟨hn, hnn, C, fun G hg ↦ (presents_iff C hβ hg _).mp (hval G hg)⟩
 
 end TopologyByExample.Forcing.Book

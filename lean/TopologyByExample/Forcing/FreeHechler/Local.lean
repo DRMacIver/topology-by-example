@@ -43,7 +43,8 @@ theorem uniform_hasStem : Uniform.{u} fun V _ ρ ↦ HasStem V (ρ 0) (ρ 1) (ρ
   uform_auto
 
 omit [TransitiveModel V] in
-private theorem read_stem {s : ZFSet.{u}}
+/-- Unpack the promise paired with a stem in a presentation. -/
+theorem read_stem {s : ZFSet.{u}}
     (h : HasStem V (ZFSet.pair (ZFSet.pair S e) (ZFSet.pair A P)) p s) :
     ∃ F ∈ P, s ∈ A ∧ ZFSet.pair p (ZFSet.pair s F) ∈ e := by
   obtain ⟨_, -, _, -, _, -, _, -, h, hs, F, hf, hc⟩ := h
@@ -65,7 +66,8 @@ theorem Presentation.exists_stem {U : Set ZFSet.{u}} [TransitiveModel U]
     exact ⟨s, mem_of_mem_finSubsetsIn aleph1In_mem
       (mem_finSubsetsIn_of_finite aleph1In_mem hf hs'), S, hS, e, he, _, hA, _, hP, rfl, hs, hc⟩
 
-private theorem read_code (b : ElemBridge V W θ K) (ha : A ∈ K) (hf : P ∈ K)
+/-- Read a condition in the common countable part through an elementary bridge. -/
+theorem read_code (b : ElemBridge V W θ K) (ha : A ∈ K) (hf : P ∈ K)
     (he : e ∈ K) (hp : p ∈ K) (hfix : b.map p = p)
     (h : ∃ s ∈ A, ∃ F ∈ P, ZFSet.pair p (ZFSet.pair s F) ∈ e) :
     ∃ s ∈ K, ∃ F ∈ K, (s ∈ A ∧ F ∈ P ∧ ZFSet.pair p (ZFSet.pair s F) ∈ e) ∧

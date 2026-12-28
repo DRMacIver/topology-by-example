@@ -35,9 +35,9 @@ theorem HasPresentations.decide (h : B.HasPresentations A) (hβ : β ∈ aleph2I
     ∃ p ∈ G, ∃ s, ∀ H, ∀ hh : IsGeneric (B.poset (B.index_lt hβ)) H, p ∈ H →
       HasStem (M.extend _ hh).carrier (val H (B.reading A β)) i s := by
   let P := B.poset (B.index_lt hβ)
-  obtain ⟨ht, hn, hp⟩ := h.entry β hβ
+  obtain ⟨ht, hn, C, hp⟩ := h.entry β hβ
   have ho := B.aleph1_stage _ hg
-  obtain ⟨s, hs, hc⟩ := (hp G hg).exists_stem ho (by rwa [ho])
+  obtain ⟨s, hs, hc⟩ := C.stem (hp G hg) ho (by rwa [ho])
   let ρ : ℕ → P.Name
     | 0 => ⟨_, ht, hn⟩
     | 1 => P.checkName (trans aleph1In_mem hi)
@@ -72,12 +72,12 @@ theorem HasPresentations.step (h : B.HasPresentations A)
   have hr := B.aleph1_stage _ hh
   have hpre := B.rel_isPre hβ hgood hg
   have hpre' := B.rel_isPre hβ hgood hh
-  obtain ⟨-, hn, hp⟩ := h.entry β hβ
+  obtain ⟨-, hn, C, hp⟩ := h.entry β hβ
   have hz := (mem_genericSubmodel_iff P hg.one_mem).mpr ⟨_, htk, hn, rfl⟩
   have hp' := hp H hh
   rw [← hval _ htk hn] at hp'
   have hO := hk.countable_sub hfs isCountableIn_finSeqs_omega
-  obtain ⟨C, l, r, single, double⟩ := Presentation.exists_projects b he (hl.trans hr.symm)
+  obtain ⟨C, l, r, single, double⟩ := C.projects b he (hl.trans hr.symm)
     (by rw [hl, hr]; exact hfix _ hk.first)
     (by rw [ht]; exact fun _ hx ↦ hfix _ (ZFSet.mem_inter.mp hx).1)
     (fun _ hx ↦ hfix _ (hO hx)) (B.rel_mem_ext hβ hg) (B.rel_mem_ext hβ hh)

@@ -102,7 +102,8 @@ private theorem HasPresentations.flip_step (h : B.HasPresentations A) (k : B.Sub
     have ho := B.aleph1_stage hi hh
     have pre := rel_isPre hβ hgood hh
     rw [← ho] at pre
-    obtain ⟨g', h2, hn⟩ := ((h.entry β hβ).2.2 H hh).choose_bit
+    obtain ⟨C, hC⟩ := (h.entry β hβ).2.2
+    obtain ⟨g', h2, hn⟩ := choose_bit (C.incompatible (hC H hh))
       (rel_mem_ext hβ hh) pre (¬ FilterBit O (B.rel hβ G) g)
     rw [ho] at h2 hn
     refine ⟨g, g', h1, h2, h3, fun hq ↦ ?_, fun h ↦ (hk h).elim,

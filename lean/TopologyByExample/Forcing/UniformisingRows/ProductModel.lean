@@ -110,12 +110,7 @@ private theorem exists_product_book (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.car
   have hCH := gchIn_implies_chIn hGCH
   have hW := aleph1In_mem (M := M.carrier)
   obtain ⟨J, hJ, hJi⟩ := isCountableIn_rndBinSeqs (M := M.carrier)
-  have hL : levels J ∈ M.carrier := by
-    refine pairSep_mem (((PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2
-      (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball_dom 0 (PureDelta0.mem 0 3))))).toDefinable2
-        (M := M.carrier) [rndBinSeqs, J] ?_).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨rndBinSeqs_mem, hJ⟩
+  have hL := Narrow.levels_mem hJ
   obtain ⟨Θ, hΘ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hhit, hlate⟩ := Book.exists_mixed M hGCH (Ψ := SomeSet Ψ) (.ex hΨ) hΘ
     hp (q := ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J)))

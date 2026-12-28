@@ -72,6 +72,25 @@ mixing free sets and Hechler reals. Presentations of the individual
 orders suffice for the splitting and Q-set arguments. The enumeration
 of all thin relations still uses cardinal arithmetic in the ground.
 
+The same proof now works with a small bounding number in cell 7. The
+second iterand adds a sequence avoiding narrow sets. For both choices
+of iterand, the argument at limits uses a
+[`PresentationFamily`](../../../lean/TopologyByExample/Forcing/FreeHechler/Family.lean).
+It specifies how to recognise the presentations, find incompatible
+conditions, read stems in the ground and project a pair of orders
+through an elementary map. Families can be combined by tagging
+their codes. A tag is needed because the definition of the order may
+itself depend on the generic filter. The tag determines which
+projection to apply on both sides of the elementary map.
+
+[`exists_free_mixed`](../../../lean/TopologyByExample/Forcing/FreeHechler/Mixed.lean)
+provides the iteration and lists the default stages cofinally often.
+The arguments for the bounding and category invariants remain specific
+to [Hechler forcing](../../../lean/TopologyByExample/Forcing/FreeHechler/Iteration.lean)
+and [narrow sets](../../../lean/TopologyByExample/Forcing/FreeNarrow/Iteration.lean).
+Both use the same argument for the remaining profile, for separation
+and for unpredictability.
+
 ## Separation
 
 Two different constructions use the same observation. Suppose a

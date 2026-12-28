@@ -393,16 +393,16 @@ neither is settled.
 | V | 15 | 34 | 15 | 37 |
 | I | 0 | 68 | 6 | 27 |
 | Hp | 37 | 22 | 29 | 13 |
-| F | 45 | 35 | 18 | 3 |
+| F | 46 | 35 | 17 | 3 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 38 | 2 | 54 | 7 |
 
 For 108 pairs the profile implies the property and for 491 it implies its negation.
-There are 225 pairs with witnesses on both sides without a large cardinal hypothesis.
+There are 226 pairs with witnesses on both sides without a large cardinal hypothesis.
 For one further pair, J when $\mathfrak t>\aleph_1$ and there is a Souslin tree,
-the positive witness uses a supercompact cardinal. That gives 824 of the 1414
-answers without this extra hypothesis and 825 including it. The table includes
+the positive witness uses a supercompact cardinal. That gives 825 of the 1414
+answers without this extra hypothesis and 826 including it. The table includes
 four other positive witnesses using this hypothesis for which the opposite
 witness is missing. Including draft
 proofs which a second reader has confirmed brings the total to 969. A combination of all 27 properties
@@ -412,7 +412,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 both sides. The [audit of signed implications](universe-implications.md) lists the 98 implications
 still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
 undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 931 signed triples
+The [triple audit](universe-implications.md#which-triples-are-missing) leaves 927 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 Unfinished Lean work is described in [a separate note](universe-unfinished.md).

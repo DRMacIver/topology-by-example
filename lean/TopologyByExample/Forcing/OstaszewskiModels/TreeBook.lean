@@ -242,12 +242,7 @@ theorem exists_tree_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   have hΦ : IsFins (aleph1In M.carrier) Φ := isFins_finSubsetsIn hW
   have hE : IsFins (ZFSet.prod ZFSet.omega (aleph1In M.carrier)) E := isFins_finSubsetsIn hwW
   obtain ⟨J, hJ, hJi⟩ := isCountableIn_rndBinSeqs (M := M.carrier)
-  have hL : levels J ∈ M.carrier := by
-    refine pairSep_mem (((PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2
-      (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball_dom 0 (PureDelta0.mem 0 3))))).toDefinable2
-        (M := M.carrier) [rndBinSeqs, J] ?_).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨rndBinSeqs_mem, hJ⟩
+  have hL := Narrow.levels_mem hJ
   obtain ⟨Θt, Θc, hΘt, hΘc, hspec⟩ := exists_treeProperty.{u}
   obtain ⟨Θn, hΘn, hspecn⟩ := Narrow.exists_property.{u}
   let p := ZFSet.pair ZFSet.omega (ZFSet.pair Φ E)

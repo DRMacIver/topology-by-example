@@ -40,6 +40,11 @@ open TransitiveModel Hechler CanjarIteration
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {L s t Y : ZFSet.{u}}
 
+/-- The level relation of an enumeration belongs to the model. -/
+theorem levels_mem {J : ZFSet.{u}} (hJ : J ∈ N) : levels J ∈ N := by
+  have h := rndBinSeqs_mem (M := N)
+  exact pairSep_mem (by zfdef) omega_mem omega_mem
+
 /-- No narrow set of the model contains `E`. -/
 @[expose] def Rich (N : Set ZFSet.{u}) (L : ZFSet.{u}) (E : ZFSet.{u} → Prop) : Prop :=
   ∀ Y ∈ N, IsNarrow ZFSet.omega FS L Y → ∃ k ∈ ZFSet.omega.{u}, k ∉ Y ∧ E k

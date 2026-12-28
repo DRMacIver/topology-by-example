@@ -92,13 +92,15 @@ theorem exists_genericSet_mem (ho : O ∈ N.carrier) (hr : R ∈ N.carrier)
     exact ⟨k, iff.mpr hk, hh⟩
 
 /-- The bit can take either prescribed value on a generic filter. -/
-theorem Presentation.choose_bit (hz : Presentation N.carrier R z)
+theorem choose_bit
+    (hz : ∃ i ∈ aleph1In N.carrier,
+      HasIncompatible (aleph1In N.carrier) (fun k j ↦ ZFSet.pair k j ∈ R) i)
     (hr : R ∈ N.carrier) (h : IsPre (aleph1In N.carrier) R) (b : Prop) :
     ∃ g, IsGenericSet N.carrier (aleph1In N.carrier) R g ∧
       (FilterBit (aleph1In N.carrier) R g ↔ b) := by
   let f := HasIncompatible (aleph1In N.carrier) (fun k j ↦ ZFSet.pair k j ∈ R)
   obtain ⟨i, ⟨hi, hf⟩, hm⟩ :=
-    ZFSet.mem_wf.has_min {i | i ∈ aleph1In N.carrier ∧ f i} hz.hasIncompatible
+    ZFSet.mem_wf.has_min {i | i ∈ aleph1In N.carrier ∧ f i} hz
   have min (j) (hj : j ∈ i) : ¬ f j :=
     fun hj' ↦ hm j ⟨isOrdinal_aleph1In.isTransitive _ hi hj, hj'⟩ hj
   by_cases hb : b

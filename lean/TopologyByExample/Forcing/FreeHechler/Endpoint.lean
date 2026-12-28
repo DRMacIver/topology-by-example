@@ -14,7 +14,7 @@ import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HechlerSouslin.Model
 import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.Universe.Partition
-import TopologyByExample.Forcing.FreeHechler.Iteration
+public import TopologyByExample.Forcing.FreeHechler.Iteration
 import TopologyByExample.Forcing.FreeHechler.NoQ
 import TopologyByExample.Forcing.FreeHechler.Souslin
 import TopologyByExample.Forcing.FreeHechler.Splitting
@@ -41,6 +41,32 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel Hechler CoherentNormality
 
+/-- Common profile of the mixed iterations, with the bounding number left as a parameter. -/
+theorem free_mixed_profile {M : CTM.{u}} {B : Book M} {A : ZFSet.{u}} {G : Set ZFSet.{u}}
+    (h : B.HasPresentations A) (hg : ∀ β ∈ aleph2In M.carrier, B.Good β)
+    (hGCH : GCHIn M.carrier) (hG : IsGeneric (B.poset B.index_top) G) (b : Bool)
+    (hb : b ↔ ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier)
+    (hn : ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier)
+    (hcov : ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier)
+    (hF : FreeOrBoundedIn (M.extend _ hG).carrier) :
+    (withoutTree false true b true true true false false).Holds (M.extend _ hG).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧ FreeOrBoundedIn (M.extend _ hG).carrier ∧
+      SeparationPrincipleIn (M.extend _ hG).carrier ∧
+      UnpredictabilityPrincipleIn (M.extend _ hG).carrier := by
+  have hT := hF.not_existsBinarySouslinTreeIn
+  have hQ := h.noQ hg hG
+  have hs := h.splitting hg hG
+  obtain ⟨hc, hp⟩ := B.cardinals_of_not_meagreCovering hGCH hG hcov
+  have h0 := continuumEqAleph2In_implies_not_chIn hc
+  have hd := mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov
+  have hB := not_borelIn_of_not_meagreCoveringEqAleph1In hcov
+  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
+  have hcell : (withoutTree false true b true true true false false).Cell
+      (M.extend _ hG).carrier := by
+    constructor <;> simp [withoutTree, withTree, *]
+  exact ⟨holds_of_cell hcell (by simp [withoutTree, hT]) (by simp [withoutTree, withTree, hQ])
+    (tower hQ) rfl rfl, hc, hF, h.separation hg hG, h.unpredictability hg hG⟩
+
 /-- Free or bounded sets, separation and unpredictability are jointly consistent with
 Souslin's hypothesis, no uncountable Q-sets, `𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
 theorem exists_hechler_noTree_freeOrBounded_separation :
@@ -50,25 +76,11 @@ theorem exists_hechler_noTree_freeOrBounded_separation :
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨B, A, h, hg, hcof, hf⟩ := Book.exists_free_hechler M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
-  have hF := hf G hG
-  have hT := hF.not_existsBinarySouslinTreeIn
-  have hQ := h.noQ hg hG
-  have hs := h.splitting hg hG
   obtain ⟨X, hX, hx⟩ := exists_eventuallySplits (gchIn_implies_chIn hGCH)
   obtain ⟨hb, hcov⟩ := HechlerSouslin.not_bounding_and_not_meagreCovering M B.mem B.func
     hX hx hcof hG
-  obtain ⟨hc, hp⟩ := B.cardinals_of_not_meagreCovering hGCH hG hcov
-  have h0 := continuumEqAleph2In_implies_not_chIn hc
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  have hB := not_borelIn_of_not_meagreCoveringEqAleph1In hcov
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  have hcell : (withoutTree false true true true true true false false).Cell
-      (M.extend _ hG).carrier := by
-    constructor <;> simp [withoutTree, withTree, *]
-  exact ⟨M.extend _ hG, holds_of_cell hcell (by simp [withoutTree, hT])
-    (by simp [withoutTree, withTree, hQ]) (tower hQ) rfl rfl, hc, hF,
-    h.separation hg hG, h.unpredictability hg hG⟩
+  exact ⟨_, free_mixed_profile h hg hGCH hG true (iff_of_true rfl hb) hn hcov (hf G hG)⟩
 
 assert_standard_axioms exists_hechler_noTree_freeOrBounded_separation
 
