@@ -405,8 +405,8 @@ neither is settled.
 | K | 3 | 82 | 12 | 4 |
 | T | 3 | 86 | 6 | 6 |
 | A | 22 | 23 | 47 | 9 |
-| B | 15 | 0 | 57 | 29 |
-| J | 23 | 66 | 8 | 4 |
+| B | 15 | 0 | 58 | 28 |
+| J | 25 | 66 | 6 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
 | Hp | 38 | 22 | 29 | 12 |
@@ -417,16 +417,16 @@ neither is settled.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 320 further pairs there are witnesses on both sides without a large cardinal
+For 322 further pairs there are witnesses on both sides without a large cardinal
 hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
 Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
-This gives **919 settled pairs without the extra hypothesis and 921 including it**.
-Of the remaining 493 pairs, 330 have a witness on one side and 163 have neither.
+This gives **921 settled pairs without the extra hypothesis and 923 including it**.
+Of the remaining 491 pairs, 329 have a witness on one side and 162 have neither.
 Three of the one-sided results also use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 984.
 
 A combination of all 27 properties needs all its values in one model.
-Seven of the 55,216 allowed assignments are realised in this sense in Lean.
+Eight of the 55,216 allowed assignments are realised in this sense in Lean.
 The [minimum clause basis](topological-models/basis.md) describes the current
 propositional constraints on these assignments.
 
@@ -434,7 +434,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 76 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 47 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 856 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 842 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

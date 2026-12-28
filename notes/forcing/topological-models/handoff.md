@@ -15,20 +15,20 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 320 | Two models of the same exact profile with opposite signs |
+| Independent | 322 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 330 | One model, including three conditional positive witnesses |
-| Neither sign known | 163 | No witness recorded for either sign |
+| One sign known | 329 | One model, including three conditional positive witnesses |
+| Neither sign known | 162 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **921 of 1,414**,
-or **919** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 493 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **923 of 1,414**,
+or **921** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 491 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Seven have a single simultaneous model witness so
+total assignments. Eight have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -54,7 +54,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,014 joint model claims. Each record must use the same existential
+rules and 1,015 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -153,5 +153,23 @@ keeps the intermediate Cohen extension when a branch is added. Its traced
 filtration and, in the case $2^{\aleph_1}=\mathfrak c$, its splitting columns
 survive. Together with the support, separation and unpredictability facts this
 determines all 27 signs in each of `realised_cohen` and `realised_cohen_power`.
+
+### Inseparable steps with large splitting and Borel's conjecture
+
+In [2BQ](../../../lean/TopologyByExample/Forcing/UnseparatedSteps/TowerRow.lean)
+Mathias forcing along a tower gives large splitting. The preservation of
+escaping pairs uses [selectivity of the coideal](../../../lean/TopologyByExample/Forcing/Mathias/CoidealEscape.lean)
+at the Mathias stages and [separation at selected levels](../../../lean/TopologyByExample/Forcing/CreatureTower/Escape.lean)
+at the splitting stages. Both choices about Souslin trees give J together
+with LB, hence ¬Tr. Without Souslin trees the same model gives A, B and K.
+
+### Two complete CH witnesses
+
+[Diamond for stationary systems](../../../lean/TopologyByExample/Forcing/Constructible/DiamondStat/Model.lean)
+and [ordinary diamond with ladder uniformisation](../../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
+give two complete assignments for `realised_continuumHypothesis_tree`.
+The former gives Hp and F and the latter gives ¬Hp and ¬F. All the other
+signs agree. In particular the latter gives J, ¬B and ¬F in one model,
+ruling out [two proposed equations](../universe-functions.md#two-predictions-refuted-by-the-same-ch-model).
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

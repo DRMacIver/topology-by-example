@@ -1424,6 +1424,7 @@ public import TopologyByExample.Forcing.CreatureTower.Bounds
 public import TopologyByExample.Forcing.CreatureTower.Covering
 public import TopologyByExample.Forcing.CreatureTower.Decode
 public import TopologyByExample.Forcing.CreatureTower.Described
+public import TopologyByExample.Forcing.CreatureTower.Escape
 public import TopologyByExample.Forcing.CreatureTower.Facts
 public import TopologyByExample.Forcing.CreatureTower.Final
 public import TopologyByExample.Forcing.CreatureTower.Formula
@@ -2129,6 +2130,7 @@ public import TopologyByExample.Forcing.JointProfiles.TowerMathias
 public import TopologyByExample.Forcing.JointProfiles.TowerRows
 public import TopologyByExample.Forcing.JointProfiles.TowerSteps
 public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.LadderDiamond.Preservation
 public import TopologyByExample.Forcing.LadderRows.Bounds
 public import TopologyByExample.Forcing.LadderRows.CH
 public import TopologyByExample.Forcing.LadderRows.Cells
@@ -2237,6 +2239,7 @@ public import TopologyByExample.Forcing.Mathias.Catch
 public import TopologyByExample.Forcing.Mathias.Coideal
 public import TopologyByExample.Forcing.Mathias.CoidealAvoid
 public import TopologyByExample.Forcing.Mathias.CoidealDecide
+public import TopologyByExample.Forcing.Mathias.CoidealEscape
 public import TopologyByExample.Forcing.Mathias.CoidealLaver
 public import TopologyByExample.Forcing.Mathias.CoidealProper
 public import TopologyByExample.Forcing.Mathias.CoidealReal

@@ -644,7 +644,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_coveredNodes, profile: realised_hechler_noTree, also: 'C2, CV, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_separation, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.exists_ch_ladder, profiles: [realised_continuumHypothesis_tree, realised_continuumHypothesis_souslinHypothesis], args: [O], also: 'UL, CD'}
+- {theorem: TopologyByExample.Forcing.exists_ch_tree_ladder_diamond, profile: realised_continuumHypothesis_tree, also: 'UL, CD, Dia'}
+- {theorem: TopologyByExample.Forcing.exists_ch_ladder, profile: realised_continuumHypothesis_souslinHypothesis, args: [O], also: 'UL, CD'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_predictions_separation, profiles: [realised_all_large, realised_all_large_power], args: [X], also: 'C2, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_signed_qset_localization, profile: realised_signed_qset_noTree, also: 'C2, LB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_capture_random_qset_continuum, profile: realised_capture_random_qset, also: 'C2'}
@@ -1133,7 +1134,8 @@ joint:
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants, profiles: [realised_noPartition, realised_noPartition_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_measured_points, profile: realised_qSet_measured_noSouslin, also: 'C2, LB, ~HS, TI, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_points, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, SQ, US'}
-- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_points, profile: realised_qSet_borel_noSouslin, also: 'C2, LB, TI, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_tree_steps, profile: realised_qSet_borel, also: 'C2, LB, US'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_borel_points_steps, profile: realised_qSet_borel_noSouslin, also: 'C2, LB, US, TI, FP, SQ'}
 - {theorem: TopologyByExample.SplittingTrees.exists_noTree_smallInvariants_partition, profiles: [realised_sacks_noTree, realised_sacks_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.SplittingTrees.exists_tree_smallInvariants_partition, profiles: [realised_sacks, realised_sacks_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_uniformity_automorphismsInduced, profiles: [realised_qSet_noPartition_uniformity, realised_qSet_noPartition_noSouslin_uniformity], args: [O], also: 'C2, AI, US'}

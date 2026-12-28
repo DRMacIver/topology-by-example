@@ -33,8 +33,10 @@ uncountable $Q$-set) or "plain" (neither). SH is Souslin's hypothesis. "Model 7b
 | OUTLINE, SKETCH | an argument with steps left out |
 | LEAD, GUESS, HEURISTIC | not a proof |
 
-*What counts.* A combination of values counts as realised only when Lean proves it. A result which uses a large
-cardinal is a lead until both the axiom and the forcing model are formalised, and leads are left out of the tables.
+*What counts.* The [profile matrix](../topological-models/matrix.md) requires a Lean proof of each
+combination. A model using a supercompact cardinal retains this hypothesis in its statement and
+is marked † when it supplies a sign in the matrix. The informal tables also record constructions
+from large cardinals. Their `large_cardinal` field gives the additional ground hypothesis.
 An undecided combination is a candidate for the list of open problems only after several different attempts to
 realise it and to refute it, with the places where they fail written down, and after a search of the literature.
 

@@ -526,17 +526,19 @@ Choose the family of functions for the splitting tasks under CH.
 [Digits](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Digits.lean)
 reserve one position to encode a prefix, so the labels in a finite set
 are eventually distinguished. The remaining positions are used by tests.
-An excluded value is retained in the slalom along with the values carrying its
-digit. This gives both the estimate needed by the measured trees and the
-separation needed to preserve escaping pairs.
+At each level the slalom excludes the chosen tag itself and every value
+with the prescribed digit in the designated position. This gives both the
+estimate needed by the measured trees and the separation needed to
+preserve escaping pairs.
 
 At every stage, an arithmetic submodel containing a given narrow slalom
 and the set of primitive recursive codes can be chosen with a good value test.
 Apply the [eventual containment lemma](../../../lean/TopologyByExample/Forcing/MeasuredQSet/Free.lean)
 to the slices of the slalom, restricted to the possible values at each level.
-The approximations are constant in the last argument. Fix one sufficiently
-late test. Every later member of the ground family eventually misses its
-slalom, so it eventually misses the original one. By the
+Use the same slice for every first index and every prefix. Eventually
+each restricted slice lies inside the slalom at the chosen countable stage.
+Every later member of the ground family eventually misses that slalom and
+hence the original one. By the
 [narrow bound](narrow-valid.md) the splitting tasks are therefore valid.
 
 For [Miller stages](../../../lean/TopologyByExample/Forcing/MillerValues/Step.lean)

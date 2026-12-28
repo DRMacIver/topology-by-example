@@ -22,6 +22,25 @@ each record separately.
 We still have $L⇒M∧O$. The other direction worth testing is $L⇒Hp$.
 A counterexample would have to give $M,O,¬Hp$ together with $L$.
 
+## Two predictions refuted by the same CH model
+
+Under CH a compact Hausdorff space of size at most the continuum is
+sequentially compact (T), and every separable completely normal compact
+Hausdorff space is countably tight (J). The
+[ladder construction](../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
+adds two further facts in the same model. Ladder uniformisation refutes F,
+and Jensen's diamond refutes B. Consequently
+
+$$
+  J\ne B\lor F,\qquad B\ne A\lor(T\land\neg F).
+$$
+
+The first proposed equation had witnesses for its predictions at all four
+inputs, including drafts. The ladder model gives the opposite output at
+$¬B,¬F$. The [other complete CH witness](topological-models/handoff.md#two-complete-ch-witnesses)
+has diamond for stationary systems. The two assignments agree on 25 of
+the 27 properties and differ on both F and Hp.
+
 ## Three remaining candidates
 
 In the [notation of the 27 properties](universe-properties.md), consider
@@ -90,7 +109,6 @@ equation alone would remove from 55,216. These counts overlap.
 | $K=L ∧ B$ | 4/4 | Lean | 21,924 |
 | $N=C ∨ A$ | 4/4 | Reviewed draft | 25,624 |
 | $J=E ∨ B$ | 4/4 | Reviewed draft | 11,232 |
-| $J=B ∨ F$ | 4/4 | Reviewed draft | 16,234 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Reviewed draft | 21,236 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 17,440 |
@@ -100,7 +118,7 @@ equation alone would remove from 55,216. These counts overlap.
 | $N=A ∨ (¬E ∧ T)$ | 8/8 | Reviewed draft | 26,264 |
 
 Among just the fourteen further properties the complete list is $K=N ∧ Hp$,
-$K=B ∧ Hp$, $K=L ∧ B$ and $J=B ∨ F$. No four-input equation meets these tests
+$K=B ∧ Hp$ and $K=L ∧ B$. No four-input equation meets these tests
 on the full list of 27. In particular, $T$ is not a function of $X,Hu,B,Al$.
 Both `OCAZFC.exists_ctm_oca_ma_aleph1` and
 `CompactPoints.exists_mathias_qSet_points` give $¬X,Hu,B,¬Al$ in one
@@ -112,22 +130,25 @@ behind many apparent regularities. The two formulas for $K$ using $A$ also
 share a vulnerability. The sole record for their positive case with $¬C,A,Hp$
 is [`pfa-tree-then-tree-F`](universe-principles/joint-values-8.md).
 
-### Three more worth distinguishing
+### Five more worth distinguishing
 
 Allow a missing input when the rules already determine the output. Require
 also that for each variable there are two *witnessed* inputs differing just
-in that bit with different outputs. This adds exactly three equations.
+in that bit with different outputs. This adds five equations.
 
-* **$K=Hu ∧ O ∧ B$.** This is the most interesting of the three. $K ⇒ Hu ∧ O$
-  is known. Under $Hu,O$, ask whether perfect normality of all hereditarily
+* **$K=Hu ∧ O ∧ B$.** We know that $K ⇒ Hu ∧ O$.
+  Under $Hu,O$, ask whether perfect normality of all hereditarily
   separable compact Hausdorff spaces is equivalent to sequential compactness
   of all completely normal compact Hausdorff spaces. Both answers for $B$
   have Lean witnesses there. The only missing input of eight is $¬Hu,¬O,B$.
   The equation would remove 19,684 assignments.
-* $B=A ∨ (T ∧ ¬F)$ would remove 21,236. Both missing inputs have $A,F$,
-  which already imply $B$ via $J$.
+* $J=BN ∨ B ∨ F$ and $J=X ∨ B ∨ F$ would remove 16,228 and 14,904 assignments
+  respectively. Both accommodate the CH example. The missing inputs in
+  each case have $B$ together with the first disjunct, which implies J.
+* $E=F ∨ (J ∧ ¬B)$ would remove 13,246 assignments. The missing input
+  $B,¬J,¬F$ forces $¬E$ by contraposition.
 * $Co=¬I ∧ Hp ∧ ¬F$ would remove 11,802. I would give this little weight.
-  The distinction involving $I$ depends on an unreviewed CH construction.
+  The prediction at $I,Hp,¬F$ still relies on the unreviewed draft `varying-CH-T`.
 
 The variant $K=Hu ∧ N ∧ Hp$ above fails this last test of witnessed variation
 precisely because the two possible values of $Hu$ have yet to be seen at
@@ -137,18 +158,14 @@ $N,Hp$. This is the ambiguity between the short and long versions.
 
 **Model 6 separates two families.** It has $K,L,N,T,¬J,¬X,¬V$ by the
 [model analysis](universe-implications.md#which-would-i-try-to-prove). If $B$
-holds, both proposed formulas for $J$ fail. If $¬B$ holds, five equations
-in the complete shortlist fail, namely both formulas for $K$ using $B$,
-the formula for $N$ using $B$, and the displayed formulas for $B$ and $T$.
-I would try to decide $B$ here before pursuing the two $J$ formulas.
-The stronger one, $J=B ∨ F$, implies $J=E ∨ B$ since $F ⇒ E ⇒ J$.
+holds, $J=E ∨ B$ fails. If $¬B$ holds, five equations in the complete
+shortlist fail. These are both formulas for $K$ using $B$, the formula
+for $N$ using $B$, and the displayed formulas for $B$ and $T$.
 
-Of the fourteen guesses in the table, at most **eleven** fit together even with
-just the Lean records. The unique group of eleven omits both $J$ equations
-and the $T$ equation. Including all the drafts, the maximum falls to **nine**.
-Both groups of nine share $I=BN$, $N=C ∨ A$, $N=A ∨ (¬E ∧ T)$, $K=N ∧ Hp$,
-and the three ternary formulas for $K$. The remaining two places are taken
-by both $J$ formulas or both binary $K$ formulas using $B$.
+Of the thirteen guesses in the table, at most **eleven** fit together even with
+just the Lean records. The unique group of eleven omits the $J$ and $T$
+equations. Including all the drafts, the maximum falls to **nine**.
+The unique group of nine also omits $B=A ∨ (¬X ∧ T)$ and $N=B ∧ (¬E ∨ O)$.
 Counting equations rewards redundant guesses, so I would not select conjectures
 simply by group size.
 
@@ -197,10 +214,10 @@ The `large_cardinal` column in the CSV names it.
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
 | Lean only, all inputs witnessed | 8 | 22 | 3 |
-| Through reviewed drafts, all inputs witnessed | 2 | 10 | 6 |
-| All records, all inputs witnessed | 2 | 6 | 7 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 25 | 116 |
-| All records, allowing guesses (`--include-partial`) | 2 | 26 | 837 |
+| Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
+| All records, all inputs witnessed | 2 | 5 | 7 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 116 |
+| All records, allowing guesses (`--include-partial`) | 2 | 25 | 676 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

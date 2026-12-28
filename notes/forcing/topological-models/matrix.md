@@ -2,8 +2,8 @@
 
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation).
-The 599 forced answers and 322 pairs of opposite witnesses settle 921 questions.
-Two of the latter use the extra hypothesis marked below. The other 493 questions
+The 599 forced answers and 324 pairs of opposite witnesses settle 923 questions.
+Two of the latter use the extra hypothesis marked below. The other 491 questions
 remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
@@ -18,7 +18,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 
 | Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Allowed | Full |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
-| `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 8 | 1 |
+| `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 8 | 2 |
 | `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | − | N | Y | − | ? | Y | N | Y | ± | ± | N | N | N | 24 | 0 |
 | `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | +† | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ±† | ± | − | N | N | − | N | ±† | 196 | 0 |
@@ -39,8 +39,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_mathias` | `----++-+++---` | N | N | N | − | N | ? | Y | ? | ? | ± | ± | − | − | ± | 320 | 0 |
 | `realised_mathias_noTree_power` | `-+--++-+++-+-` | ? | ± | − | Y | − | + | Y | N | ? | + | ± | − | − | ± | 1152 | 0 |
 | `realised_mathias_noTree` | `----++-+++-+-` | ? | ± | − | − | − | + | Y | ? | ? | + | ± | − | − | ± | 3840 | 0 |
-| `realised_qSet_borel` | `----++-+-+---` | N | + | N | ? | ? | ? | − | ? | ? | N | N | − | − | − | 560 | 0 |
-| `realised_qSet_borel_noSouslin` | `----++-+-+-+-` | ? | + | + | ? | + | ? | − | ? | ? | ? | N | − | − | − | 4480 | 0 |
+| `realised_qSet_borel` | `----++-+-+---` | N | + | N | ? | ? | ? | ± | ? | ? | N | N | − | − | − | 560 | 0 |
+| `realised_qSet_borel_noSouslin` | `----++-+-+-+-` | ? | + | + | ? | + | + | ± | ? | ? | ? | N | − | − | − | 4480 | 0 |
 | `realised_canjar_power` | `-+---++++----` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | − | N | ± | 64 | 0 |
 | `realised_canjar` | `-----++++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | − | N | ± | 384 | 0 |
 | `realised_qset_largeSplitting_tree` | `-----+++-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | ± | 224 | 0 |

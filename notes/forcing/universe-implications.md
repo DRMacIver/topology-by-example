@@ -74,16 +74,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,305 |
+| Witnessed in Lean | 16,331 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 740 |
+| Drafts checked by a second reader | 728 |
 | Drafts awaiting a second reading | 139 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
-| Unwitnessed, with every pair witnessed | 856 |
+| Unwitnessed, with every pair witnessed | 842 |
 
-The last line is where to look for questions specific to triples. In 526
-of these cases all three pairs have Lean witnesses. Restricting the 856
-to the fourteen further properties leaves 265. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 512
+of these cases all three pairs have Lean witnesses. Restricting the 842
+to the fourteen further properties leaves 257. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -409,8 +409,10 @@ Of these, 24 first have a countermodel at the level of drafts checked by a secon
 | B | ~I, ~Mp |
 
 The final five depend on unreviewed drafts. The proposed witness against $Z ⇒ ¬L$
-is `laver-mathias-no-compact-l-space`. The witness against each of $N ⇒ ¬F$,
-$K ⇒ ¬F$, $A ⇒ ¬F$ and $F ⇒ ¬Tr$ is `pfa-tree-then-tree-F`.
+is `laver-mathias-no-compact-l-space`. The proposed witness against $N ⇒ ¬F$,
+$K ⇒ ¬F$ and $A ⇒ ¬F$ is `pfa-tree-then-tree-F`, which starts with a supercompact
+cardinal. For $F ⇒ ¬Tr$ the construction `axioms-oca-cell1-plain-tree-F` starts
+in the constructible universe.
 
 ## Evidence and reproduction
 
@@ -426,7 +428,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 856 cases, keep the gap entries in which none of
+To reproduce the 842 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -439,8 +441,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,014 [joint records](universe-theorems.yaml).
-These 1,115 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,015 [joint records](universe-theorems.yaml).
+These 1,116 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -448,8 +450,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,152 records. The two draft levels
-bring it to 1,841 and 1,925 respectively. All are kept separate from
+for named models, bringing the total to 1,153 records. The two draft levels
+bring it to 1,842 and 1,926 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The
