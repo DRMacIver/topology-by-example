@@ -23,6 +23,8 @@ stage. The maximum principle gives a name for a relation with the property if ea
 stage has such a relation. Hence there is an iteration in which every iterand has the property.
 
 * `FSBook.exists_choice`: a definable relation can be made functional.
+* `FSFrame.exists_definable_with_generic` and `FSFrame.exists_name_with_generic` also allow
+  the property to depend directly on the generic filter.
 * `FSFrame.exists_definable_always`: the definable form of the assertion that a relation always has
   the property.
 * `FSFrame.exists_name_always`: the maximum principle for relations on `W`.
@@ -33,8 +35,8 @@ stage has such a relation. Hence there is an iteration in which every iterand ha
 * `FSFrame.exists_property_book`: the iteration whose active iterands have a property and which uses
   each name for a relation with this property.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -354,19 +356,20 @@ private theorem alwaysNames_mem {α : ZFSet.{u}} (hα : α ∈ I.L) {F F₀ Y : 
 include hΦ hσ in
 /-- **The definability of forcing for a property of relations.** Some definable relation between a
 stage, the order of the stage, and two names holds exactly if the relations named by them have the
-property `Φ` in every extension by this stage. -/
-theorem exists_definable_always : ∃ A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
+property `Φ` in every extension by this stage. Its third argument is the generic filter. -/
+theorem exists_definable_with_generic : ∃ A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
     (DefinablePred M.carrier fun ρ ↦ A (ρ 0) (ρ 1) (ρ 2) (ρ 3)) ∧
       ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
         (α : ZFSet.{u}) (hα : α ∈ I.L), ∀ F ∈ I.names, ∀ F₀ ∈ I.names,
           (A α (I.le book α) F F₀ ↔ ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
             Φ (M.extend _ hK).carrier (envCons (I.eval F (genericSet (I.before hb hbf hα) K))
-              (envCons (I.eval F₀ (genericSet (I.before hb hbf hα) K)) (envCons α σ)))) := by
+              (envCons (I.eval F₀ (genericSet (I.before hb hbf hα) K))
+                (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ))))) := by
   have hWW := prod_mem I.W_mem I.W_mem
   -- the variables of the last part are the two relations, `F`, `F₀`, the filter and `W × W`
   obtain ⟨φ, hφ⟩ := (((pureDelta0_nameValue 1 2 4 5).and
     (pureDelta0_nameValue 0 3 4 5)).toPureFormula.and
-      (hΦ.reindex (fun | 0 => 1 | 1 => 0 | i + 2 => i + 6))).ex.ex.exists_formula
+      (hΦ.reindex (fun | 0 => 1 | 1 => 0 | 2 => 4 | i + 3 => i + 6))).ex.ex.exists_formula
   refine ⟨fun α l F F₀ ↦ α ∈ I.L ∧ UniformForces M.carrier (I.conds α) l φ ∅
     (alwaysNames (I.conds α) F F₀ (ZFSet.prod I.W I.W) α σ), I.definable_always φ hWW hσ,
     fun book hb hbf α hα F hF F₀ hF₀ ↦ ?_⟩
@@ -393,14 +396,15 @@ theorem exists_definable_always : ∃ A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
     (I.conds_mem I.L_mem))).mp hF).2
   have he (R R₀ : ZFSet.{u}) : (envCons R₀ (envCons R (envCons F (envCons F₀ (envCons
       (genericSet (I.before hb hbf hα) K) (envCons (ZFSet.prod I.W I.W) (envCons α σ))))))) ∘
-        (fun | 0 => 1 | 1 => 0 | i + 2 => i + 6 : ℕ → ℕ) =
-          envCons R (envCons R₀ (envCons α σ)) := by
+        (fun | 0 => 1 | 1 => 0 | 2 => 4 | i + 3 => i + 6 : ℕ → ℕ) =
+          envCons R (envCons R₀ (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ))) := by
     funext i
     match i with
     | 0 => rfl
     | 1 => rfl
     | 2 => rfl
-    | _ + 3 => rfl
+    | 3 => rfl
+    | _ + 4 => rfl
   constructor
   · rintro ⟨R, -, R₀, -, ⟨h1, h2⟩, h⟩
     rw [he] at h
@@ -417,16 +421,18 @@ theorem exists_definable_always : ∃ A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} 
 
 include hΦ hσ in
 /-- **The maximum principle for relations on `W`.** If each extension by a ccc stage has a relation
-on `W` with the property `Φ`, then some name names such a relation in all these extensions. -/
-theorem exists_name_always {α : ZFSet.{u}} (hα : α ∈ I.L)
+on `W` satisfying `Φ` with the generic filter, a single name works in all the extensions. -/
+theorem exists_name_with_generic {α : ZFSet.{u}} (hα : α ∈ I.L)
     (hc : HasCCC M.carrier (I.before hb hbf hα)) {F₀ : ZFSet.{u}} (hF₀ : F₀ ∈ I.names)
     (hex : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
       ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod I.W I.W ∧
         Φ (M.extend _ hK).carrier (envCons R (envCons
-          (I.eval F₀ (genericSet (I.before hb hbf hα) K)) (envCons α σ)))) :
+          (I.eval F₀ (genericSet (I.before hb hbf hα) K))
+            (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ))))) :
     ∃ F ∈ I.names, ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
       Φ (M.extend _ hK).carrier (envCons (I.eval F (genericSet (I.before hb hbf hα) K))
-        (envCons (I.eval F₀ (genericSet (I.before hb hbf hα) K)) (envCons α σ))) := by
+        (envCons (I.eval F₀ (genericSet (I.before hb hbf hα) K))
+          (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ)))) := by
   have hWW := prod_mem I.W_mem I.W_mem
   have hF₀M := trans I.names_mem hF₀
   have hnm := I.alwaysNames_mem hb hbf hσ hα hF₀M hF₀M hWW
@@ -434,20 +440,23 @@ theorem exists_name_always {α : ZFSet.{u}} (hα : α ∈ I.L)
   let c := alwaysNames (I.conds α) F₀ F₀ (ZFSet.prod I.W I.W) α σ
   -- the variables are the two relations, `F₀` twice, the filter and `W × W`
   have hΘ := ((PureDelta0.subset 1 5).and (pureDelta0_nameValue 0 2 4 5)).toPureFormula.and
-    (hΦ.reindex (fun | 0 => 1 | 1 => 0 | i + 2 => i + 6)) |>.ex
+    (hΦ.reindex (fun | 0 => 1 | 1 => 0 | 2 => 4 | i + 3 => i + 6)) |>.ex
   have he (R R₀ : ZFSet.{u}) (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K) :
-      (envCons R₀ (envCons R (val K ∘ c))) ∘ (fun | 0 => 1 | 1 => 0 | i + 2 => i + 6 : ℕ → ℕ) =
-        envCons R (envCons R₀ (envCons α σ)) := by
+      (envCons R₀ (envCons R (val K ∘ c))) ∘
+        (fun | 0 => 1 | 1 => 0 | 2 => 4 | i + 3 => i + 6 : ℕ → ℕ) =
+        envCons R (envCons R₀ (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ))) := by
     rw [I.val_alwaysNames hb hbf hα hK]
     funext i
     match i with
     | 0 => rfl
     | 1 => rfl
     | 2 => rfl
-    | _ + 3 => rfl
+    | 3 => rfl
+    | _ + 4 => rfl
   have key (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K) (R R₀ : ZFSet.{u}) :
       ((R ⊆ ZFSet.prod I.W I.W ∧ R₀ = I.eval F₀ (genericSet (I.before hb hbf hα) K)) ∧
-        Φ (M.extend _ hK).carrier (envCons R (envCons R₀ (envCons α σ)))) ↔ _ :=
+        Φ (M.extend _ hK).carrier (envCons R (envCons R₀
+          (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ))))) ↔ _ :=
     Iff.of_eq (by rw [← he R R₀ K hK, eval, ← eq_nameValue_iff hf])
   obtain ⟨A, hA, hAn, h⟩ := hΘ.exists_name_of_forall (I.before hb hbf hα) (c := c)
     (fun i ↦ (hnm i).1) (fun i ↦ (hnm i).2) fun K hK ↦ by
@@ -461,13 +470,56 @@ theorem exists_name_always {α : ZFSet.{u}} (hα : α ∈ I.L)
   refine ⟨F, hF, fun K hK ↦ ?_⟩
   obtain ⟨R₀, -, h⟩ := h K hK
   have h : (val K A ⊆ ZFSet.prod I.W I.W ∧ R₀ = I.eval F₀ (genericSet (I.before hb hbf hα) K)) ∧
-      Φ (M.extend _ hK).carrier (envCons (val K A) (envCons R₀ (envCons α σ))) := by
+      Φ (M.extend _ hK).carrier (envCons (val K A) (envCons R₀
+        (envCons (genericSet (I.before hb hbf hα) K) (envCons α σ)))) := by
     refine (key K hK _ _).mpr ?_
     rw [I.val_alwaysNames hb hbf hα hK] at h ⊢
     exact h
   obtain ⟨⟨hs, rfl⟩, h⟩ := h
   have he : I.eval F (genericSet (I.before hb hbf hα) K) = val K A := hFA K hK hs
   rwa [he]
+
+private theorem omit_generic (R R₀ G α : ZFSet.{u}) (σ : ℕ → ZFSet.{u}) :
+    (envCons R (envCons R₀ (envCons G (envCons α σ)))) ∘
+      (fun | 0 => 0 | 1 => 1 | i + 2 => i + 3 : ℕ → ℕ) = envCons R (envCons R₀ (envCons α σ)) := by
+  funext i
+  match i with
+  | 0 => rfl
+  | 1 => rfl
+  | _ + 2 => rfl
+
+include hΦ hσ in
+/-- **The definability of forcing for a property of relations.** Some definable relation between a
+stage, the order of the stage, and two names holds exactly if the relations named by them have the
+property `Φ` in every extension by this stage. -/
+theorem exists_definable_always : ∃ A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
+    (DefinablePred M.carrier fun ρ ↦ A (ρ 0) (ρ 1) (ρ 2) (ρ 3)) ∧
+      ∀ (book : ZFSet.{u}) (hb : book ∈ M.carrier) (hbf : ZFSet.IsFunc I.L I.names book)
+        (α : ZFSet.{u}) (hα : α ∈ I.L), ∀ F ∈ I.names, ∀ F₀ ∈ I.names,
+          (A α (I.le book α) F F₀ ↔ ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
+            Φ (M.extend _ hK).carrier (envCons (I.eval F (genericSet (I.before hb hbf hα) K))
+              (envCons (I.eval F₀ (genericSet (I.before hb hbf hα) K)) (envCons α σ)))) := by
+  obtain ⟨A, hA, h⟩ := I.exists_definable_with_generic
+    (hΦ.reindex (fun | 0 => 0 | 1 => 1 | i + 2 => i + 3)) hσ
+  refine ⟨A, hA, fun book hb hbf α hα F hF F₀ hF₀ ↦ ?_⟩
+  simpa only [omit_generic] using h book hb hbf α hα F hF F₀ hF₀
+
+include hΦ hσ in
+/-- **The maximum principle for relations on `W`.** If each extension by a ccc stage has a relation
+on `W` with the property `Φ`, then some name names such a relation in all these extensions. -/
+theorem exists_name_always {α : ZFSet.{u}} (hα : α ∈ I.L)
+    (hc : HasCCC M.carrier (I.before hb hbf hα)) {F₀ : ZFSet.{u}} (hF₀ : F₀ ∈ I.names)
+    (hex : ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
+      ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod I.W I.W ∧
+        Φ (M.extend _ hK).carrier (envCons R (envCons
+          (I.eval F₀ (genericSet (I.before hb hbf hα) K)) (envCons α σ)))) :
+    ∃ F ∈ I.names, ∀ (K : Set ZFSet.{u}) (hK : IsGeneric (I.before hb hbf hα) K),
+      Φ (M.extend _ hK).carrier (envCons (I.eval F (genericSet (I.before hb hbf hα) K))
+        (envCons (I.eval F₀ (genericSet (I.before hb hbf hα) K)) (envCons α σ))) := by
+  have h := I.exists_name_with_generic hb hbf
+    (hΦ.reindex (fun | 0 => 0 | 1 => 1 | i + 2 => i + 3)) hσ hα hc hF₀
+  simp only [omit_generic] at h
+  exact h hex
 
 include hΦ hσ in
 /-- **Iterands with a property that depends on a list of names.** Suppose that each ccc stage has a
