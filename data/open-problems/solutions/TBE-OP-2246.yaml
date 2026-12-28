@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2246
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LocallyCountableBase.op2246
+notes: >-
+  The space has an upper level, whose points carry a code and a sequence of patches
+  (sequences of codes with weights), and a lower level of sequences of codes; codes are
+  functions from the natural numbers to themselves, and each code numbers countably many
+  other codes. The basic sets are clopen and form a sigma-locally countable base, and the
+  space has the cardinality of the continuum. For every choice of basic neighbourhoods of
+  the lower points there are an upper point and a sequence of its variants that converges
+  into countably many chosen neighbourhoods but has no cluster point in the space. Its
+  cluster points in the Stone-Cech compactification contradict the definition of a p-space.
+points: 60

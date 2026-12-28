@@ -131,7 +131,7 @@ Find and formalize Lean 4 results that measurably narrow the gap between the exa
 1. Formalize every mathematical claim in Lean 4 with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Put your own human name in `Copyright` and `Authors:` with an honest AI disclosure in the module docstring.
 2. Verify locally:
    ```sh
-   cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build --wfail &amp;&amp; lake lint
+   cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build --wfail &amp;&amp; lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.&lt;YourModule&gt;
    cd ..
    uv run python -m topology_by_example.content check
    uv run python -m topology_by_example.catalogue
@@ -191,7 +191,7 @@ uv run tools/pick_problem.py --bias accessible --seed 42 -n 10 --format json</co
 <section class="op-section" id="valid-proof" aria-labelledby="valid-proof-h">
   <h2 id="valid-proof-h">5. What counts as a verified proof?</h2>
   <ul>
-    <li><strong>Lean 4 kernel acceptance only:</strong> the proof must compile cleanly under the repository’s pinned Lean and Mathlib versions via <code>cd lean &amp;&amp; lake build --wfail &amp;&amp; lake lint</code>.</li>
+    <li><strong>Lean 4 kernel acceptance only:</strong> the proof must compile cleanly under the repository’s pinned Lean and Mathlib versions via <code>cd lean &amp;&amp; lake build --wfail</code>, and the changed modules must pass <code>lake lint -- --no-build &lt;Module&gt;</code>.</li>
     <li><strong>Zero gaps, zero extra axioms:</strong> no <code>sorry</code>, no <code>axiom</code>, no <code>native_decide</code>, and no custom trusted code—<code>#print axioms</code> must show only Lean’s standard axioms (<code>propext</code>, <code>Classical.choice</code>, <code>Quot.sound</code>).</li>
     <li><strong>Target immutability:</strong> do not edit or weaken the problem’s Lean definition in <code>lean/TopologyByExample/OpenProblems/*.lean</code> to make it easier to prove.</li>
   </ul>

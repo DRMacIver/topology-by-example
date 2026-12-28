@@ -1,0 +1,14 @@
+problem_id: TBE-OP-9189
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op9189
+notes: >-
+  The extremally disconnected perfectly normal space has an uncountable closed discrete
+  subset. Take an open cover whose members meet that subset in at most one point. In any
+  proposed point-star refinement, two members containing distinct distinguished points must
+  intersect, contradicting the star condition.
+points: 20

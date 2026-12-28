@@ -109,7 +109,7 @@ theorem lemma_20_5 (H : Fam S r) (hL : Lg S L)
     have b2 : ((S i).q : ℝ) ^ (1 / 10 : ℝ) / 2 ≤ ll (S i).q := by
       have := Nat.lt_floor_add_one (((S i).q : ℝ) ^ (1 / 10 : ℝ))
       rw [ll]; linarith
-    constructor <;> nlinarith
+    constructor <;> nlinarith only [hπ, a1, b1, b2]
   -- `l |v|` is small
   have hlv : ∀ᶠ i in L, ∀ (ρ : ℝ) (v τ : ℂ), On (S i) η ρ v τ → ((ll (S i).q : ℝ) : ℝ) * ‖v‖ ≤ cw := by
     filter_upwards [On.basic H hL, hL.rpow_small (show (1 / 10 : ℝ) < 1 by norm_num)
@@ -144,7 +144,7 @@ theorem lemma_20_5 (H : Fam S r) (hL : Lg S L)
     positivity)
   have hl1l : (l1 q : ℝ) ≤ l := by
     have := a12; simp only [zero_mul, add_zero, one_mul] at this
-    nlinarith [Nat.cast_nonneg (α := ℝ) (l1 q)]
+    nlinarith only [hexp1, this]
   rcases le_or_gt s (ls q) with hsl | hsl
   · -- `s ≤ l_*`: Lemma 19.4
     obtain ⟨-, c2, c3⟩ := a1 v τ hOn.T b3 s ⟨hs.1, hsl⟩
@@ -173,7 +173,7 @@ theorem lemma_20_5 (H : Fam S r) (hL : Lg S L)
   have hM0 : ∀ j, 0 ≤ M j := fun j => by positivity
   have hMmono : ∀ j ≤ N, M j ≤ M N := by
     intro j hj
-    have h1 : (1 + A * δ) ^ j ≤ (1 + A * δ) ^ N := pow_le_pow_right₀ (by nlinarith) hj
+    have h1 : (1 + A * δ) ^ j ≤ (1 + A * δ) ^ N := pow_le_pow_right₀ (by linarith only [hδ0]) hj
     have h2 : (j : ℝ) ≤ N := by exact_mod_cast hj
     simp only [hM]
     gcongr
@@ -215,7 +215,7 @@ theorem lemma_20_5 (H : Fam S r) (hL : Lg S L)
       · obtain ⟨c1, c2⟩ := ih (by omega) t ⟨ht.1, htj⟩
         refine ⟨c1, c2.trans ?_⟩
         simp only [hM]
-        have : (1 + A * δ) ^ j ≤ (1 + A * δ) ^ (j + 1) := pow_le_pow_right₀ (by nlinarith) (by omega)
+        have : (1 + A * δ) ^ j ≤ (1 + A * δ) ^ (j + 1) := pow_le_pow_right₀ (by linarith only [hδ0]) (by omega)
         gcongr
         · exact_mod_cast (by omega : j ≤ j + 1)
       · set a := x j with ha
@@ -226,7 +226,7 @@ theorem lemma_20_5 (H : Fam S r) (hL : Lg S L)
         have p3 : pos (S i).comp l v ((S i).ze v l a) ∈ ball (-1 / 2 : ℂ) (1 / 100) := by
           have := pos_of_b E hl0 hlv2 p1
           rw [mem_ball, dist_eq_norm]
-          have h5 : π * l * (1 / 100) > B + l / 200 := by nlinarith
+          have h5 : π * l * (1 / 100) > B + l / 200 := by nlinarith only [hc₄3, hπ, hl0, hBc]
           by_contra h6
           push Not at h6
           have : π * l * (1 / 100) ≤ π * l * ‖pos (S i).comp l v ((S i).ze v l a) - -1 / 2‖ := by gcongr
@@ -292,12 +292,12 @@ theorem lemma_20_5 (H : Fam S r) (hL : Lg S L)
             calc 32768 * (δ * B) ≤ 32768 * (1 / 100 * (1 / (32768 * 100) / 2 * l)) := by
                   gcongr; exact hBc.trans (by gcongr)
               _ = l / 20000 := by ring
-          nlinarith [a9.1]
+          nlinarith only [hπ, a9, h1]
         have hint := one_interval E hl0 hlv2 hϱ g4 g5 ((Rec.ze_cont T l).mono fun t ht => hdomG t (ht.2.trans g3))
           (fun t ht => hF t (ht.2.trans g3)) hκ₀ hκp p3 hKb hKs t ⟨htj.le, ht.2⟩
         refine ⟨hint.1, ?_⟩
         have h1 := norm_le_norm_add_norm_sub' ((S i).comp.b l v ((S i).ze v l t)) ((S i).comp.b l v ((S i).ze v l a))
-        have h2 : (1 : ℝ) ≤ (1 + A * δ) ^ (j + 1) := one_le_pow₀ (by nlinarith)
+        have h2 : (1 : ℝ) ≤ (1 + A * δ) ^ (j + 1) := one_le_pow₀ (by linarith only [hδ0])
         have h3 : B ≤ M j := p2
         have hsucc : M (j + 1) = (1 + A * δ) * M j + (1 + A * δ) ^ (j + 1) * (2 * A * ls q) := by
           simp only [hM]; push_cast; ring

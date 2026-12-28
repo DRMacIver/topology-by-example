@@ -1,0 +1,11 @@
+assignment,result,assumption,if_true,if_false
+cardinality-aleph-one compact-sets-countable lindelof-sigma,witness by cases,bounding-number-aleph-one,"""thin-hurewicz-set""","""aleph-one-real-subspace"""
+cardinality-aleph-one countable-closed-pseudocharacter hurewicz,witness by cases,bounding-number-aleph-one,"""thin-hurewicz-set""","""oscillation-lindelof-power"""
+cardinality-aleph-one hurewicz regular-gdelta-diagonal,witness by cases,bounding-number-aleph-one,"""thin-hurewicz-set""","""oscillation-lindelof-power"""
+cardinality-aleph-one hurewicz small-diagonal,witness by cases,bounding-number-aleph-one,"""thin-hurewicz-set""","""oscillation-lindelof-power"""
+countable-closed-pseudocharacter hurewicz ~powerfully-lindelof,witness by cases,bounding-number-aleph-one,"""michael-scale-dense""","""oscillation-lindelof-power"""
+hurewicz ~lindelof-sigma strictly-frechet-urysohn,witness by cases,bounding-number-aleph-one,"""michael-scale-dense""","""oscillation-lindelof-power"""
+hurewicz ~powerfully-lindelof regular-gdelta-diagonal,witness by cases,bounding-number-aleph-one,"""michael-scale-dense""","""oscillation-lindelof-power"""
+hurewicz ~powerfully-lindelof small-diagonal,witness by cases,bounding-number-aleph-one,"""michael-scale-dense""","""oscillation-lindelof-power"""
+hurewicz ~powerfully-lindelof strictly-frechet-urysohn,witness by cases,bounding-number-aleph-one,"""michael-scale-dense""","""oscillation-lindelof-power"""
+hurewicz ~powerfully-lindelof strongly-frechet-urysohn,witness by cases,bounding-number-aleph-one,"""michael-scale-dense""","""oscillation-lindelof-power"""

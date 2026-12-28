@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3398
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RecurrentCuts.disproved
+points: 60
+notes: >-
+  Take the bounded-distance coarse structure and restrict to entourages respecting the cuts
+  at a set in a fixed recurrent ultrafilter. Uniformly bounded returns on both sides of each
+  relevant cut permit matching close sets without crossing the chosen cuts. Diagonalising
+  against a countable base using successor edges shows that only the original structure is
+  metrizable.

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3630
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OneManifold.not_op3630
+points: 60
+notes: >-
+  The universal assertion fails at n = 1. A connected normal Hausdorff one-manifold is
+  orderable or a circle. Both have covering dimension at most one. This leaves the question
+  for higher dimensions unanswered.
+  Dimensions two and above are TBE-OP-11757.

@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3724
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Ludwig.op3724
+points: 60
+notes: >-
+  Yes in ZFC, with the initial ordinal of the third successor of the
+  continuum as the witnessing order. Use the block coloring in Deklan
+  Webster's proof of TBE-OP-0838 and a family of independent tests.
+  A label can force membership on a bounded set F and nonmembership
+  outside a bounded superset U. To test openness at a point, compare
+  its prescribed memberships with the unmodified bits at other points.
+  The coloring gives a match from an earlier member of any unbounded
+  family. Thus a bounded initial part is dense in each subspace and
+  two disjoint closed sets cannot both be unbounded. Markers give open
+  initial segments. If F is closed and U open, combine the label with
+  the tests for U or for the complement of F to obtain a clopen
+  separator. This answers Ludwig's Question 2, Oxford 2000, as printed
+  in Problems from Topology Proceedings (2003), page 157.

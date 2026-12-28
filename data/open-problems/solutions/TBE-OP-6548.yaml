@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6548
+resolution: proved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VanMillPol.op6548
+points: 360
+notes: >-
+  Use the hereditarily disconnected Polish example adapted from
+  J. van Mill and R. Pol, Israel J. Math. 154 (2006), 209–220,
+  Example 1.1 and §3. It is weakly infinite-dimensional and beyond
+  countable dimension. Apply Deklan Webster’s rigid dispersion tree,
+  doubling and fan extension from PolishDispersionTree to obtain the
+  nonrigid profile with a fixed-point-free continuous self-map.

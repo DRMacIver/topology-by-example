@@ -1,0 +1,24 @@
+problem_id: TBE-OP-1452
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderCondensation.op1452
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis there is no continuous bijection of C_p(βℕ \ ℕ) onto a
+  σ-compact Tychonoff space Y. By the Baire category theorem for the sup norm, some compact
+  subset K of Y contains the images g(A) of all functions h + ε χ_A, where h and ε > 0 are
+  fixed and χ_A is the characteristic function of the clopen set given by A ⊆ ℕ. The closure
+  of an open subset of a dense subspace of a Cantor cube depends on countably many
+  coordinates; hence for every partial set (a subset of W, modulo finite sets, where ℕ \ W
+  is infinite) and every point y of Y there is a larger partial set such that y is not in
+  the closure of the set of all g(A) with A extending it. Increasing sequences of partial
+  sets have upper bounds and Y has cardinality ω₁, so an increasing ω₁-sequence of partial
+  sets excludes every point of Y, which contradicts the compactness of K. This shows that a
+  negative answer is consistent; the question in ZFC, or under other hypotheses, is not
+  answered.
+points: 30

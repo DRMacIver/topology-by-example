@@ -1,0 +1,39 @@
+problem_id: TBE-OP-3042
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenUniversalsOCA.op3042_of_oca_ma
+    forcing_declaration: TopologyByExample.Forcing.model8ConsistentWithZFC
+    notes: >-
+      Assume the open colouring axiom for sets of reals of size ℵ₁. In a separable compact
+      Hausdorff space that is not metrizable there are uncountably many pairs of a closed set
+      inside an open set, no closed set lying in the open set of another pair; a universal open
+      set turns them into an uncountable discrete subspace of the parameter space. If every
+      subspace of the parameter space is ccc, there is no such subspace and the compact space
+      has countable spread, so under Martin's axiom for ℵ₁ dense sets it is separable by a
+      theorem of Szentmiklóssy, hence second countable. The certificate is a model of both
+      axioms.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OpenUniversals.op3042_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Assume the continuum hypothesis. The interval split at the points of an entangled set of
+      reals is compact Hausdorff and not second countable, and its open subsets, topologized by
+      recording their rational subintervals and the positions of their ends at split points,
+      form a regular Hausdorff hereditarily Lindelöf space parametrizing a universal open set.
+      Entangled sets are due to Abraham, Rubin and Shelah and to Todorcevic. A hereditarily
+      Lindelöf space is hereditarily ccc, so the metrization statement fails under the continuum
+      hypothesis.
+    points: 30

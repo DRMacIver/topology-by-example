@@ -1,0 +1,18 @@
+problem_id: TBE-OP-6330
+resolution: equivalent
+equivalent_to: TBE-OP-6069
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProfilePunctures.op6330_iff_op6069
+points: 120
+notes: >-
+  Each witness supplies a compact clopen piece of a locally compact strongly two-homogeneous
+  space with a torsion homeomorphism group. A compact double admits no compatible group
+  structure. Such a group would have a nontrivial convergent sequence, giving homeomorphisms
+  with arbitrarily long orbits on disjoint clopen sets and displacements tending to the
+  identity. Together they form a homeomorphism of infinite order. Puncturing the halves makes
+  a noncompact double, with the squares of its homeomorphisms controlled by the two
+  punctures. Existence of these spaces remains open.

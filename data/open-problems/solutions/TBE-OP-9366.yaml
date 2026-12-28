@@ -1,0 +1,20 @@
+problem_id: TBE-OP-9366
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EvenGroup.op9366
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the Continuum Hypothesis there is an extremally disconnected Hausdorff Boolean group
+  Q + H in which Q is countable and dense and H has a basis of length omega_1 whose tails
+  generate the neighbourhoods of 0 in H. The subgroup G of the elements whose component in H
+  is a sum of an even number of basis elements is dense, so it is extremally disconnected
+  and separable. The sums of the first basis element and the other ones form a closed
+  discrete subset of G of the size of the continuum. By the lemma of F. B. Jones G is not
+  normal. The topology is of the type constructed by V. Malykhin. Existence in ZFC would
+  give a nondiscrete extremally disconnected group in ZFC and is not decided here.
+points: 5

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2129
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MarikSpace.op2129
+notes: >-
+  There is, in ZFC, a Dowker space of cardinality 𝔠 in which every finite Baire measure
+  extends to a closed-regular finite Borel measure. The space is a normal topology on 𝔠 × ω
+  defined by a recursion of length 2^𝔠; every point set of the form B × ω is a Baire set.
+  The columns are coloured with ω₁ × ω so that the points in the columns of one colour form
+  a relatively discrete set. By Ulam's theorem on ω₁ and the regularity of Baire measures, a
+  finite Baire measure is concentrated on the union D of countably many closed discrete
+  sets. All subsets of these sets are Baire sets, so μ(Q ∩ D) is defined for every set Q and
+  gives the extension. The first Dowker space of cardinality 𝔠 in ZFC is due to Z. Balogh.
+points: 60

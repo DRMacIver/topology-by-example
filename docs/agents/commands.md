@@ -54,6 +54,9 @@ uv run python -m topology_by_example.property_clamp --at-fixed-size N        # c
 uv run tools/lean_index.py build | search | digest | resolve | harvest   # Lean signature index, dialect lookup & theorem harvester
 uv run tools/theory_pipeline.py update --audit         # recheck harvested rules, replay proofs and compare with cold SAT
 uv run tools/theory_pipeline.py prove --from dyadic,radial --want metrizable
+uv run python -m topology_by_example.implication_audit --properties notes/property-expansion/properties.txt --recipes notes/property-expansion/sat/recipes.txt --conditional-recipes notes/property-expansion/sat/conditional-recipes.tsv --split compact t2 --out work/recent-audit
+uv run python -m topology_by_example.implication_audit --out work/recent-audit --example sigma-discrete-base '~para-lindelof'
+uv run python -m topology_by_example.sat_projection --properties notes/property-expansion/properties.txt --split compact t2 --out work/recent-audit/projection.cnf
 uv run tools/textbook_import.py audit | scaffold | check | list   # Tier-2 raw textbook imports under lean/Textbooks/
 uv run tools/neighborhood.py nearest | what-if | cross-join       # space neighbors, impact oracle & literature/Lean cross-join
 uv run tools/sharpness.py [--property P] [--search] [--sources]   # theorem sharpness & redundant-hypothesis miner
@@ -74,7 +77,7 @@ uv run python -m topology_by_example.site build [--out DIR] [--strict] [--jobs N
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
 (cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
-(cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
+(cd lean && lake lint -- --no-build <Module> ...)      # environment linters, on changed modules only (full lints are blocked)
 uv run tools/lean_cache.py seed [--from PATH] [--dry-run] [--copy-mode plain]   # warm lean/.lake for a new worktree, cloned from the closest checkout
 uv run tools/lean_cache.py build [lake build args] [--no-publish]   # lake build --wfail via the shared artifact cache; publish our modules only if green
 uv run tools/lean_cache.py status | prune | clean      # the shared Lake artifact cache: size, unlinked artifacts, delete

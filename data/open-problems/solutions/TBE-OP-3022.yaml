@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3022
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverChains.op3022
+forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+notes: >-
+  The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
+  size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
+  Laver's model. Under it, for every chain of infinite sets of natural numbers, ordered by
+  inclusion modulo finite sets, there is one function g such that each member of the chain
+  meets almost all intervals [N, g(N)): otherwise the sets that are almost disjoint from
+  some member would form an omega-hitting family without a small omega-hitting subfamily.
+  Hence both principles coincide with the Hurewicz property. That the Hurewicz property
+  implies S_fin(Omega, O_{tau-gp}) needs no hypothesis. Tsaban's survey mentions that the
+  consistency of a positive answer follows from work of Zdomskyy. Only the consistency of a
+  positive answer is proved here.
+points: 30

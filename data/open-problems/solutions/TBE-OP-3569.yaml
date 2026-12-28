@@ -1,0 +1,22 @@
+problem_id: TBE-OP-3569
+resolution: disproved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EventualGraph.op3569
+points: 60
+notes: >-
+  No in ZFC, even for abelian groups. This answers Arhangel'skii
+  and Tkachenko, Topological Groups and Related Structures (2008),
+  Open Problem 6.8.4, p. 388. Let Q be the additive hyperreals with
+  the order topology. By Lucas Wiman's TbeOp3286.hyperreal_p all
+  Gδ sets in Q are open, whereas the closure of the positive half-line
+  is not open. Embed Q algebraically into the real line over the
+  rationals and reduce modulo the integers to obtain a homomorphism
+  χ to the circle with countable fibres. In Q times the countable
+  power of the circle take pairs (x,f) with f eventually equal to
+  χ(x). The projection onto Q is open with closed precompact kernel.
+  The other projection has countable fibres, making all singletons
+  Gδ sets in the domain.

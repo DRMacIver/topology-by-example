@@ -193,8 +193,8 @@ so the successful clean build and lint at `81c49e44` remain applicable.
 
 After a targeted endpoint build, `lake lint -- --no-build
 TopologyByExample.Wip.<Endpoint>` passes that endpoint to the pinned Batteries
-driver. `lake lint Module` alone does not restrict that driver. Full lint is still
-required for changed canonical Lean or lint configuration. CI intentionally
+driver. `lake lint Module` alone does not restrict that driver. Only CI lints
+the whole library. CI intentionally
 caches dependencies but not our library output, preserving a clean independent
 publication check; substantial verified pushes amortize that cost.
 The owner further clarified that CI must not block goal-mode progress after local

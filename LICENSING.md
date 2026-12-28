@@ -96,6 +96,12 @@ their text is not reproduced.
   line, and, for the plane, `not_countable_antidiagonal`, `not_countableExtent_prod` and
   `not_lindelofSpace_prod` (the plane is not Lindelöf). Each file's Provenance section records
   the same.
+- **Mathlib's `Topology/ExtremallyDisconnected.lean`** (Copyright (c) 2021 Johan Commelin) and
+  **`Topology/Algebra/Semigroup.lean`** (Copyright (c) 2021 David Wärn), Apache-2.0, at our
+  Mathlib pin: the Zorn arguments are adapted in
+  `lean/TopologyByExample/OpenProblems/Resolved/PerfectPiBase.lean` (compact fibres in place of a
+  compact domain) and `lean/TopologyByExample/OpenProblems/Resolved/TowerIdeal.lean` (minimal
+  closed left ideals in place of minimal closed subsemigroups).
 - **Mathlib's `Counterexamples/SeparableNotSecondCountable.lean`** (Copyright (c) 2025 Yury G.
   Kudryashov, Apache-2.0; <https://github.com/leanprover-community/mathlib4>, commit
   `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`, our Mathlib pin): the proofs of

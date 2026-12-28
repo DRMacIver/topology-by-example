@@ -11,12 +11,19 @@ your own initiative: only the owner's explicit request authorises the merges it 
   Keep one integration PR open at a time. Its source PRs may still appear separately in the queue.
 - **Freeze membership when opening the integration PR.** Save later arrivals and drafts that become
   ready for the next batch. A source update needs fresh review. If it brings in another PR, keep
-  that work out of the current batch. Defer a dependent PR whose prerequisite is still a draft.
+  that work out of the current batch. A ready PR brings in the PRs it is stacked on, drafts included,
+  because marking it ready declares them finished. Review them too. Defer the whole stack only if a
+  prerequisite's description or comments say that it is unfinished or must not be merged.
 - **Expect the queue to move.** Authors follow [`pull-requests.md`](pull-requests.md), but heads and `main` can
   still change during a batch. Review the next batch while CI runs on the current one.
-- **Report forgotten drafts.** Drafts stay out of the batch, but list them at each round. Tell the owner about any
-  whose Checks are green, or that has had no activity for a few hours, with what seems to be missing. Do not mark
-  someone else's draft ready yourself unless the owner asks.
+- **Do not wait for a source's own Checks.** Ready means that the author has finished, not that CI is green
+  ([`pull-requests.md`](pull-requests.md)). Read any failure the source already shows, fix small ones in the
+  integration branch and list the fixes in its description. If a failure shows that the work itself is wrong or
+  incomplete, leave the PR out and say why in a comment. The integration PR must still be green before it is
+  merged (Section 7).
+- **Report forgotten drafts.** Drafts stay out of the batch, except as prerequisites of a ready PR, but list them at
+  each round. Tell the owner about any that looks finished or has had no activity for a few hours, with what seems
+  to be missing. Do not mark someone else's draft ready yourself unless the owner asks.
 - **For recurring maintenance**, recheck the queue immediately after each merge. If CI is pending
   or the queue is empty, return at the next scheduled check. Report merges, failures and decisions
   that need attention. When asked to pause, pause the schedule and verify its status. Leave open
@@ -34,7 +41,7 @@ your own initiative: only the owner's explicit request authorises the merges it 
    gh pr list --state open --limit 1000 \
      --json number,title,isDraft,author,createdAt,headRefName,headRefOid,mergeable,statusCheckRollup,url
    ```
-2. Exclude draft PRs (`isDraft: true`) and sort the remaining non-draft PRs in **chronological order of
+2. Exclude draft PRs (`isDraft: true`), except those that a ready PR is stacked on, and sort the remaining non-draft PRs in **chronological order of
    `createdAt`** (oldest first).
 3. Fetch each eligible head into a fresh local ref so you can inspect the complete change even
    when GitHub truncates the file list. Here `n` is the PR number and `sha` its listed head.
@@ -235,9 +242,9 @@ search gains, replay the relevant certificates or unseeded search and compare mi
 with the previous result. Several new assignments can complete just one face.
 
 ```sh
-# 1. Build Lean and lint
+# 1. Build Lean and lint the changed modules (CI lints the rest; full lints are blocked)
 uv run tools/lean_cache.py build
-(cd lean && lake lint)
+(cd lean && lake lint -- --no-build <Module> ...)
 
 # 2. Check open-problem awards, pinned points, and Wip imports
 uv run tools/check_awards.py

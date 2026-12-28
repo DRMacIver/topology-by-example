@@ -40,6 +40,12 @@ conditions:
     lean: '¬A.Graded'
     implies: [unseparated]
     implies_proof: 'mt A.separated_graded h_ungraded'
+  - id: thin
+    statement: 'every uncountable set of nodes contains an uncountable subset meeting each ladder only finitely often'
+    lean: '(A.Thin)'
+  - id: paired
+    statement: 'some fixed-point-free involution of the nodes preserves each ladder as a set'
+    lean: '(A.Paired)'
   - id: maximal
     statement: '$N$ is uncountable and every infinite set of nodes meets some ladder infinitely often'
     lean: '¬Countable N ∧ A.Maximal'

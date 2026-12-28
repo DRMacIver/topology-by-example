@@ -294,7 +294,7 @@ theorem chain_core {m : ℕ} (hm : 1 ≤ m) {B R a b : ℝ} (hB : 1 ≤ B) (hRB 
       have : ((τ p).re - (τ n).re) - 6 * (m + 1) * R ≤ osc (fun t => (τ t - β m t).re) a b / (m + 1) := by
         rw [le_div_iff₀ hm0]
         push_cast at h3 h4
-        nlinarith
+        nlinarith only [hR, h5, h3, h4]
       linarith
     · have := div_nonneg hZ0 hm0.le
       push_cast at hsmall
@@ -1375,14 +1375,14 @@ theorem lemma_21_2 (cΩ aΩ CΩ Y : ℝ) (hc : 0 < cΩ) (hc' : cΩ ≤ 1 / 4) (h
       have : (1:ℝ) ≤ M := by linarith
       exact_mod_cast this
     obtain ⟨D, hDE, hDG, k, L, hkL, hL⟩ := T.exists_domain (y₀ := y₀) (M := M) (by linarith) (by linarith)
-      (by linarith [hy0b'.1]) hM1' (by nlinarith [hy0b'.1]) (by linarith) hst hx hgood hnorm hu hu'
+      (by linarith [hy0b'.1]) hM1' (by nlinarith only [hjc, hcj4, hM2, hXb, hh1b, hy0b']) (by linarith) hst hx hgood hnorm hu hu'
     have hle : √((16 * Y * L + 1) * (8 * Y / π)) ≤ C' * √(M + 1) := by
       rw [hC', ← Real.sqrt_mul hK0]
       refine Real.sqrt_le_sqrt ?_
       rw [hK, hYa]
       have h1 : 16 * Y * L + 1 ≤ (16 * Y * CΩ + 1) * (M + 1) := by
         have : 16 * Y * L ≤ 16 * Y * (CΩ * (M + 1)) := by gcongr
-        nlinarith [(Nat.cast_nonneg M : (0:ℝ) ≤ M)]
+        linarith only [this]
       calc _ ≤ ((16 * Y * CΩ + 1) * (M + 1)) * (8 * Y / π) := by gcongr
         _ = _ := by ring
     rcases T.horn.geodesic bel hkL hDE hDG with h | h
@@ -1392,12 +1392,12 @@ theorem lemma_21_2 (cΩ aΩ CΩ Y : ℝ) (hc : 0 < cΩ) (hc' : cΩ ≤ 1 / 4) (h
     have h0 := Real.sqrt_nonneg (1 + X)
     refine Real.sqrt_le_iff.2 ⟨by linarith, ?_⟩
     have := Real.sq_sqrt (show 0 ≤ 1 + X by linarith)
-    nlinarith
+    nlinarith only [hh1, hM2, h0, this]
   have hsX : 1 ≤ √(1 + X) := by rw [Real.one_le_sqrt]; linarith
   have hR : C' * √(M + 1) + h₁ + 7 ≤ R := by
     have : C' * √((M : ℝ) + 1) ≤ C' * (2 * (h₁ + √(1 + X))) := by gcongr; linarith
     simp only [R]
-    nlinarith
+    linarith only [hh1, hsX, this]
   have hAlt : Alt x y R s t := by
     obtain ⟨u, hu, hue, hum⟩ := exists_min hst hxr
     obtain ⟨u', hu', hue', hum'⟩ := exists_max hst hxr
@@ -1415,7 +1415,7 @@ theorem lemma_21_2 (cΩ aΩ CΩ Y : ℝ) (hc : 0 < cΩ) (hc' : cΩ ≤ 1 / 4) (h
       rw [hp', hl']
       constructor <;> linarith [hry.1, hry.2]
   refine ⟨hAlt, ?_⟩
-  have hR0 : 0 ≤ R := by nlinarith [Real.sqrt_nonneg ((M:ℝ) + 1)]
+  have hR0 : 0 ≤ R := by nlinarith only [hC'0, hh1, hsX]
   rcases hAlt with h | h
   · linarith
   · refine (osc_le_iff hst hxr).2 fun u hu v hv => ?_
@@ -2661,11 +2661,11 @@ lemma block_estimate {m : ℕ} (hm : 1 ≤ m) {B C₀ C₇ Y l Λ H r R ρ s t :
       push_cast
       rcases hdich (m - k) hi1 (by omega) u hu with h | h
       · have h := abs_le.1 h
-        rw [abs_le]; constructor <;> nlinarith [h.1, h.2, h3.1, h3.2, h5.1, h5.2]
+        rw [abs_le]; constructor <;> nlinarith only [hB, hl, h5, h.2, h3.1, h.1, h3.2]
       · have h := abs_le.1 h
         simp only [add_im] at h
         rw [abs_le]
-        constructor <;> nlinarith [h.1, h.2, h3.1, h3.2, h4.1, h4.2, h5.1, h5.2, ih.1, ih.2]
+        constructor <;> linarith only [h.2, h3.1, h4.1, h5.1, h5.2, ih.1, ih, h.1, h3.2, h4.2]
   have himH : ∀ i ≤ m, ∀ u ∈ Icc s t, |(β i u).im| ≤ H := fun i hi u hu => by
     have h3 := him (m - i) (by omega) u hu
     rw [show m - (m - i) = i by omega] at h3
@@ -2675,7 +2675,7 @@ lemma block_estimate {m : ℕ} (hm : 1 ≤ m) {B C₀ C₇ Y l Λ H r R ρ s t :
       linarith
     have h5 : ((m - i : ℕ) : ℝ) * (C₀ + 2 * B + 1) ≤ (Λ - 1) * (C₀ + 2 * B + 1) := by gcongr
     rw [hH]
-    nlinarith
+    nlinarith only [hB, hC₀, hY, hmΛ, h5]
   have hyR : ∀ i, 1 ≤ i → i ≤ m →
       (∀ u ∈ Icc s t, |(y i u).im| ≤ H + B) ∧ osc (fun u => (y i u).re) s t ≤ 2 * (r + B) := by
     intro i hi hi'
@@ -2739,7 +2739,7 @@ lemma block_estimate {m : ℕ} (hm : 1 ≤ m) {B C₀ C₇ Y l Λ H r R ρ s t :
     have h8 : ((m - i : ℕ) : ℝ) ≤ m := by exact_mod_cast Nat.sub_le m i
     have h9 : ((m - i : ℕ) : ℝ) * (O + 4 * B + 2 * R) ≤ m * (O + 4 * B + 2 * R) := by gcongr
     have h10 : (m : ℝ) * (4 * B + 2 * R) ≤ Λ * (4 * B + 2 * R) := by gcongr; linarith
-    nlinarith
+    nlinarith only [hB, hmΛ, hRB, hN2, h6, hΛ2, h7, h9]
   have hsm : s ∈ Icc s t := left_mem_Icc.2 hst
   intro u hu
   constructor
@@ -2752,7 +2752,7 @@ lemma block_estimate {m : ℕ} (hm : 1 ≤ m) {B C₀ C₇ Y l Λ H r R ρ s t :
     refine (norm_le_abs_re_add_abs_im _).trans ((add_le_add h7 h8).trans ?_)
     rw [le_div_iff₀ hm1]
     have : (m + 1) * C₀ ≤ Λ * C₀ := by gcongr
-    nlinarith
+    nlinarith only [hC₀, hmΛ, hN1, h6, hΛ2]
   · intro i hi
     have h7 : |(β i u - β i s).re| ≤ (4 * C₇ + 1) * ρ := by
       rw [sub_re, abs_le]
@@ -3010,7 +3010,7 @@ lemma exists_num (K : Consts) {cΩ aΩ Y A : ℝ} (j₀ : ℕ) (hc : 0 < cΩ) (h
       refine le_trans ?_ h1
       have := mul_le_mul_of_nonneg_left hUup (zero_le_one.trans K.C₈_one)
       linarith
-    have hUΛ : UU p ≤ x ^ e := by nlinarith [K.C₈_one]
+    have hUΛ : UU p ≤ x ^ e := by nlinarith only [hU0, hms, K.C₈_one]
     have hΛ1 : x ^ e ≤ x ^ (1 / 100 : ℝ) := mono he1
     have hΛ0 : 1 ≤ x ^ e := one he0.le
     -- floors

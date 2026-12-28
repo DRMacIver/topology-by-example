@@ -48,7 +48,7 @@ lemma eq_exp_of_lt {k : ℕ} (hk : 0 < k) {a b : ℕ} (ha : a < k) (hb : b < k) 
   have h1 : (0 : ℤ) < k := by exact_mod_cast hk
   have h2 : q = 0 := by
     rcases lt_trichotomy q 0 with h | h | h
-    · nlinarith [show q ≤ -1 by omega]
+    · nlinarith only [hb, hq, h]
     · exact h
     · nlinarith [show 1 ≤ q by omega]
   rw [h2, mul_zero] at hq; omega
@@ -106,16 +106,16 @@ lemma exists_gH (hC : 1 ≤ C) (i : ℤ) : ∃ g H : ℂ → ℂ, (∀ u, D.I i 
     have h2 := pos (hg1 z hz)
     have h3 := norm_pos_iff.2 (hne z hz)
     by_contra! h4
-    nlinarith [mul_nonneg (neg_nonneg.2 h4) (sq_nonneg ‖1 + g z‖)]
+    nlinarith only [h1, h2, h4]
   have hH0 : 1 / (4 * C * D.k ^ 2) ≤ (H 0).re := by
     have h1 := hHre 0 (by simp)
     have h2 : ‖1 + g 0‖ ≤ 2 := by
       have := norm_add_le (1 : ℂ) (g 0); rw [norm_one] at this; linarith [hg1 0 (by simp)]
-    have h3 : ‖1 + g 0‖ ^ 2 ≤ 4 := by nlinarith [norm_nonneg (1 + g 0)]
-    have h4 : 1 - ‖lam‖ ≤ 1 - ‖g 0‖ ^ 2 := by rw [hg0n]; nlinarith [norm_nonneg lam]
+    have h3 : ‖1 + g 0‖ ^ 2 ≤ 4 := by nlinarith only [h2, norm_nonneg (1 + g 0)]
+    have h4 : 1 - ‖lam‖ ≤ 1 - ‖g 0‖ ^ 2 := by rw [hg0n]; nlinarith only [hlam2, norm_nonneg lam]
     have h5 := hHpos 0 (by simp)
     have h6 : 1 / (4 * C * (D.k : ℝ) ^ 2) = 1 / (C * D.k ^ 2) / 4 := by field_simp
-    rw [h6]; nlinarith
+    rw [h6]; nlinarith only [hlamd, h1, h3, h4, h5]
   have hH0n : ‖H 0‖ ≤ 8 * C ^ 3 / D.k ^ 2 := by
     have hd : ‖1 - g 0‖ ≤ C / D.k ^ 2 := by
       have h1 : 1 - g 0 = -(lam - D.ζ) / D.ζ := by rw [hg0]; field_simp; ring
@@ -143,7 +143,7 @@ lemma exists_gH (hC : 1 ≤ C) (i : ℤ) : ∃ g H : ℂ → ℂ, (∀ u, D.I i 
         _ ≤ 8 * C ^ 3 / D.k ^ 2 * (1 / (C * D.k ^ 2)) := by
           rw [div_mul_div_comm, le_div_iff₀ (by positivity)]
           have h4 : (D.k : ℝ) ^ 2 * D.k ^ 2 ≤ 2 * C * (2 * C) := by gcongr
-          nlinarith [mul_le_mul_of_nonneg_left h4 (show 0 ≤ C by linarith)]
+          linarith only [mul_le_mul_of_nonneg_left h4 (show 0 ≤ C by linarith)]
         _ ≤ _ := by gcongr
   refine ⟨g, H, fun u => ?_, hg1, hne, hHd, hHre, hHpos, hH0, hH0n, fun z hz => ?_⟩
   · have h2 := sub_smul_dslope (D.I i D.nm) 0 u
@@ -190,8 +190,8 @@ lemma orb_end (i : ℤ) {q : ℝ} (hak0 : 0 < q) (hak1 : q ≤ 1 / 2) : ∀ m �
   have h3 : 1 - ‖u m‖ ^ 2 ≤ 2 * X := by
     have h4 : 1 - ‖u m‖ ≤ X := by
       have := norm_sub_norm_le (D.η (i - (m * D.nm : ℕ))) (u m); rwa [D.norm_η] at this
-    nlinarith [norm_nonneg (u m), hu1 m]
-  have h4 : q ≤ 1 - r ^ 2 := by nlinarith
+    nlinarith only [hX0, h4]
+  have h4 : q ≤ 1 - r ^ 2 := by nlinarith only [hr0, hr1]
   have h5 : X ^ 2 * (q) ≤ 2 * (q) ^ 2 * (2 * X) := by
     calc X ^ 2 * (q) ≤ X ^ 2 * (1 - r ^ 2) := by gcongr
       _ ≤ 2 * (q) ^ 2 * (1 - ‖u m‖ ^ 2) := h1
@@ -199,7 +199,7 @@ lemma orb_end (i : ℤ) {q : ℝ} (hak0 : 0 < q) (hak1 : q ≤ 1 / 2) : ∀ m �
   by_contra! hlt
   have hXp : 0 < X := lt_trans (by positivity) hlt
   have : 0 < X * (q) * (X - 4 * (q)) := mul_pos (mul_pos hXp hak0) (by linarith)
-  nlinarith
+  linarith only [h5, this]
 
 /-- mean value property and Harnack: the sum of `Re H` along the orbit -/
 lemma sum_orb {C₃ : ℝ} (hC₃ : 1 ≤ C₃) (hgap : ∀ i r : ℤ, D.t i (r + 1) - D.t i r ≤ C₃ / D.k) {a : ℝ} (ha : 1 ≤ a)
@@ -246,8 +246,8 @@ lemma sum_orb {C₃ : ℝ} (hC₃ : 1 ≤ C₃) (hgap : ∀ i r : ℤ, D.t i (r 
       calc _ ≤ (a + C₃) / D.k + 4 * (a / D.k) := add_le_add h1 this
         _ = _ := by ring
     have hwl : ‖w‖ < 1 := by rw [hwn]; exact hr1
-    have h3 : a / D.k ≤ 1 - ‖w‖ ^ 2 := by rw [hwn]; nlinarith
-    have h4 : a / D.k ≤ 1 - ‖u m‖ ^ 2 := by nlinarith [hur m, norm_nonneg (u m)]
+    have h3 : a / D.k ≤ 1 - ‖w‖ ^ 2 := by rw [hwn]; nlinarith only [hr0, hr1]
+    have h4 : a / D.k ≤ 1 - ‖u m‖ ^ 2 := by nlinarith only [hwn, h3, hur m, norm_nonneg (u m)]
     have h5 : ‖w - u m‖ ^ 2 ≤ T * ((1 - ‖w‖ ^ 2) * (1 - ‖u m‖ ^ 2)) := by
       calc ‖w - u m‖ ^ 2 ≤ ((5 * a + C₃) / D.k) ^ 2 := by gcongr
         _ = T * (a / D.k * (a / D.k)) := by rw [hT]; field_simp
@@ -262,7 +262,7 @@ lemma sum_orb {C₃ : ℝ} (hC₃ : 1 ≤ C₃) (hgap : ∀ i r : ℤ, D.t i (r 
     have h10 := φ_lt (hu1 m) hwl
     rw [div_le_iff₀ (by linarith)]
     have h11 : 1 / (2 * (1 + T)) * K = 2 := by rw [hK]; field_simp; norm_num
-    nlinarith
+    nlinarith only [hK0, h6, h10, h11]
   have hcont : Continuous fun θ : ℝ => (H (r * exp (θ * Complex.I))).re := by
     refine continuous_re.comp (hHd.continuousOn.comp_continuous (by fun_prop) fun θ => ?_)
     rw [mem_ball_zero_iff, norm_mul, norm_exp_ofReal_mul_I, mul_one, norm_real, Real.norm_of_nonneg hr0.le]; exact hr1
@@ -381,7 +381,7 @@ theorem defect_end (hC : 1 ≤ C) {a : ℝ} (ha : 1 ≤ a) : ∃ c₁ : ℝ, 0 <
         _ = B * (1 / (a * D.k)) := by rw [hB]; field_simp; norm_num
         _ ≤ B * 1 := by
           gcongr
-          rw [div_le_one (by positivity)]; nlinarith
+          rw [div_le_one (by positivity)]; nlinarith only [ha, hk1]
         _ = B := mul_one _
     have h5 := h12 _ (hu1 m)
     have h6 : 2 ≤ (1 + B) * ‖1 + g (u m)‖ := by
@@ -392,8 +392,8 @@ theorem defect_end (hC : 1 ≤ C) {a : ℝ} (ha : 1 ≤ a) : ∃ c₁ : ℝ, 0 <
       refine (norm_add_le _ _).trans ?_; rw [norm_one]; linarith
     rw [← hHre _ (hu1 m), div_le_iff₀ (by positivity)]
     have h8 := (hHpos _ (hu1 m)).le
-    have h9 : 4 ≤ (1 + B) ^ 2 * ‖1 + g (u m)‖ ^ 2 := by rw [← mul_pow]; nlinarith
-    nlinarith
+    have h9 : 4 ≤ (1 + B) ^ 2 * ‖1 + g (u m)‖ ^ 2 := by rw [← mul_pow]; nlinarith only [h6]
+    nlinarith only [h8, h9]
   have hS : c / D.k ≤ ∑ m ∈ Finset.range D.k, (1 - ‖g (u m)‖ ^ 2) := by
     have h1 : ∑ m ∈ Finset.range D.k, 4 * (H (u m)).re / (1 + B) ^ 2 ≤ ∑ m ∈ Finset.range D.k, (1 - ‖g (u m)‖ ^ 2) :=
       Finset.sum_le_sum fun m _ => hdef m

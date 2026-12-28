@@ -1,12 +1,16 @@
 """Lint selected modules or all solutions in bounded batches after a complete build.
 
-From lean/, run `lake lint -- --no-build TopologyByExample` first to prepare
-the driver, then `lake env python3 ../tools/lean_solution_lint.py`.
+CI runs this from lean/ as `lake env python3 ../tools/lean_solution_lint.py`. Anywhere else,
+`lean_lint_guard.py` refuses selections that load most of the library.
 """
 
+import os
 from pathlib import Path
 import subprocess
 import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import lean_lint_guard  # noqa: E402
 
 SOURCES = Path("TopologyByExample/OpenProblems/Resolved")
 LIB = Path(".lake/build/lib/lean")
@@ -70,6 +74,9 @@ def main(argv: list[str] | None = None) -> None:
     for module in modules:
         if not all(part.isidentifier() for part in module.split(".")):
             raise ValueError(f"Invalid module name {module}")
+    # CI's runners lint one wave at a time and are discarded afterwards.
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        lean_lint_guard.check(modules)
     for offset in range(0, len(modules), BATCH_SIZE):
         batch = modules[offset:offset + BATCH_SIZE]
         if only:

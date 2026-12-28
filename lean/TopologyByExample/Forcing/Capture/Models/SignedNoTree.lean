@@ -21,8 +21,9 @@ model then splits every infinite set of the final model, so the splitting number
 
 * `CaptureWide.ColumnSetup.splitCuts`: the signs split at every cut of the iteration.
 * `UniverseProfile.realised_signed_qset_noTree`: some countable transitive model has
-  `𝔰 = cov(ℳ) = ℵ₁ < 𝔟 = 𝔠 = 2 ^ ℵ₁ = ℵ₂`, an uncountable Q-set, an uncountable strong
-  measure zero set and no Souslin tree.
+  `𝔰 = cov(ℳ) = ℵ₁ < 𝔟` and `2 ^ ℵ₁ = 𝔠`, an uncountable Q-set, an uncountable strong
+  measure zero set and no Souslin tree. The construction makes `𝔠 = ℵ₂`, which the
+  statement does not include.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

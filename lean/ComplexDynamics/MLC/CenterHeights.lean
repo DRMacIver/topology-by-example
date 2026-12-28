@@ -74,7 +74,7 @@ theorem defect_circle (hC : 1 ≤ C) {a : ℝ} (ha : 1 ≤ a) : ∃ c₂ : ℝ, 
     have e1 : u₀ - u = -((r : ℂ) * (u / r - D.η (i + s * D.h))) := by rw [hu₀]; field_simp; ring
     rw [e1, norm_neg, norm_mul, norm_real, Real.norm_of_nonneg hr0.le]
     exact (mul_le_of_le_one_left (norm_nonneg _) hr1.le).trans hs
-  have hp : a / D.k ≤ 1 - r ^ 2 := by nlinarith
+  have hp : a / D.k ≤ 1 - r ^ 2 := by nlinarith only [hak0, hr0]
   have h5 := pick' hG hG1 hu₀l hul
   rw [hu₀n, hu] at h5
   have hP := mul_nonneg (pos h1').le (pos h3).le
@@ -116,14 +116,14 @@ theorem lemma_6_7a (hC : 1 ≤ C) {a : ℝ} (ha : 1 ≤ a) : ∃ q : ℝ, 0 < q 
     rw [hRG, norm_mul, hv, mul_comm]
     exact mul_le_mul_of_nonneg_right (hd D i hak _ hv) hr0.le
   have hck : 0 < c / D.k := by positivity
-  have hs1 : (1 - c / D.k) * r < 1 := by nlinarith
+  have hs1 : (1 - c / D.k) * r < 1 := by nlinarith only [hr0, hr1, hck]
   have h2 := (E_le_iff (D.maps i _ _ hvl) hs1).2 h1
   have h3 : E (D.R i (t * u)) ≤ a / (a + c / 2) * E (t * u) := by
     refine h2.trans ?_
     have h4 : (a + c / 2) / D.k ≤ 1 - (1 - c / D.k) * r := by
       have : (a + c / 2) / D.k = a / D.k + c / D.k / 2 := by ring
-      rw [this]; nlinarith
-    have h5 : 1 + (1 - c / D.k) * r ≤ 1 + r := by nlinarith
+      rw [this]; nlinarith only [hak1, hck]
+    have h5 : 1 + (1 - c / D.k) * r ≤ 1 + r := by nlinarith only [hr0, hck]
     calc (1 + (1 - c / D.k) * r) / (1 - (1 - c / D.k) * r) ≤ (1 + r) / ((a + c / 2) / D.k) :=
           div_le_div₀ (by linarith) h5 (by positivity) h4
       _ = a / (a + c / 2) * ((1 + r) / (a / D.k)) := by field_simp
@@ -257,7 +257,7 @@ lemma steps {q : ℝ} (hq0 : 0 < q) (hq1 : q < 1) (h67 : ∀ i, ∀ u : ℂ, ‖
       have h10 : (s / w + 1) * A = s * (A / w) + A := by ring
       have h11 : 1 ≤ s := by have : 0 ≤ A / w := by positivity
                              linarith
-      nlinarith
+      nlinarith only [hA, h7, h9, h10, h11]
   rw [hsE]
   exact mul_le_mul (by linarith) (Real.exp_le_exp.2 hmain) (Real.exp_pos _).le (by positivity)
 
@@ -310,7 +310,7 @@ theorem lemma_6_8 (hC : 1 ≤ C) : ∃ C₈ : ℝ, 1 ≤ C₈ ∧ ∀ D : Data C
     have h4 : 1 / (B * D.k) * (1 / (B * D.k)) ≤ C * ‖D.η i - D.η (i + r * D.h)‖ ^ 2 := h3.trans h2
     have h5 : (1 / (C * B * D.k)) ^ 2 = 1 / (B * D.k) * (1 / (B * D.k)) / C ^ 2 := by field_simp
     rw [h5, div_le_iff₀ (by positivity)]
-    have h6 : C ≤ C ^ 2 := by nlinarith
+    have h6 : C ≤ C ^ 2 := by nlinarith only [hC]
     calc _ ≤ _ := h4
       _ ≤ C ^ 2 * ‖D.η i - D.η (i + r * D.h)‖ ^ 2 := mul_le_mul_of_nonneg_right h6 (sq_nonneg _)
       _ = _ := mul_comm _ _
@@ -328,9 +328,9 @@ theorem lemma_6_8 (hC : 1 ≤ C) : ∃ C₈ : ℝ, 1 ≤ C₈ ∧ ∀ D : Data C
     exact hlow.trans (h1.trans h2)
   · refine (hgap D i r).trans (div_le_div_of_nonneg_right ?_ hk0.le)
     have : 0 ≤ C * B := by positivity
-    nlinarith
+    nlinarith only [hC, hC₃, hB1]
   · refine le_trans (one_div_le_one_div_of_le (by positivity) (mul_le_mul_of_nonneg_right ?_ hk0.le)) (hy1 i)
-    nlinarith [show 0 ≤ 2 * C * C₃ by positivity]
+    nlinarith only [hC, hC₃, hB1]
   · have h1 := D.horo i 1 one_pos h1k
     have h2 := D.y_le (i + 1 * D.h) i
     have h3 := D.y_pos i
@@ -341,10 +341,10 @@ theorem lemma_6_8 (hC : 1 ≤ C) : ∃ C₈ : ℝ, 1 ≤ C₈ ∧ ∀ D : Data C
       rw [abs_of_nonneg (sub_nonneg.2 ((D.t_mono i).monotone (by omega)))] at h5
       exact h5.trans (by simpa using hgap D i 0)
     have h5 : D.y i ^ 2 ≤ (2 * C * (C₃ / D.k)) ^ 2 := by
-      have h6 : D.y i * D.y i ≤ 2 * (D.y i * D.y (i + 1 * D.h)) := by nlinarith
+      have h6 : D.y i * D.y i ≤ 2 * (D.y i * D.y (i + 1 * D.h)) := by nlinarith only [h2, h3]
       have h7 : C * ‖D.η i - D.η (i + 1 * D.h)‖ ^ 2 ≤ C * (C₃ / D.k) ^ 2 :=
         mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) h4 2) hC0.le
-      have h8 : 2 * C ≤ (2 * C) ^ 2 := by nlinarith
+      have h8 : 2 * C ≤ (2 * C) ^ 2 := by nlinarith only [hC]
       calc D.y i ^ 2 = D.y i * D.y i := sq _
         _ ≤ 2 * (C * (C₃ / D.k) ^ 2) := by linarith
         _ = 2 * C * (C₃ / D.k) ^ 2 := by ring
@@ -387,20 +387,20 @@ theorem lemma_6_9a (hC : 1 ≤ C) : ∃ C₉ : ℝ, 1 ≤ C₉ ∧ ∀ (D : Data
       _ ≤ K * D.k := mul_le_mul_of_nonneg_right (by rw [hK]; linarith) hk0.le
   have hlow : 1 / (K * D.k) ≤ 1 - ‖D.x i‖ := by
     have h2 : 4 * D.y i * (1 / 10) ≤ (1 - ‖D.x i‖ ^ 2) * Q ^ 2 := by
-      have h3 : 0 ≤ 1 - ‖D.x i‖ ^ 2 := by nlinarith
+      have h3 : 0 ≤ 1 - ‖D.x i‖ ^ 2 := by nlinarith only [hx, hx0]
       calc _ ≤ 4 * D.y i * (D.Z i).im := mul_le_mul_of_nonneg_left (D.Z_im i) (by positivity)
         _ = _ := he.symm
         _ ≤ _ := mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (norm_nonneg _) hz2 2) h3
     have h3 : 1 / (5 * Q ^ 2) * D.y i ≤ 1 - ‖D.x i‖ := by
       rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-      have h4 : 1 - ‖D.x i‖ ^ 2 ≤ 2 * (1 - ‖D.x i‖) := by nlinarith
-      nlinarith [mul_le_mul_of_nonneg_right h4 (sq_nonneg Q)]
+      have h4 : 1 - ‖D.x i‖ ^ 2 ≤ 2 * (1 - ‖D.x i‖) := by nlinarith only [hx]
+      nlinarith only [h2, h4]
     exact hmono.trans ((mul_le_mul_of_nonneg_left hy1 (by positivity)).trans h3)
   have hdef : 1 - ‖D.x i‖ ≤ ‖D.x i - D.η i‖ := by
     have := norm_sub_norm_le (D.η i) (D.x i); rwa [D.norm_η, norm_sub_rev] at this
   have hup : ‖D.x i - D.η i‖ ≤ K / D.k := by
     rw [norm_sub_rev]
-    have h2 : ‖D.η i - D.x i‖ ≤ 20 * D.y i := by nlinarith [norm_nonneg (D.η i - D.x i)]
+    have h2 : ‖D.η i - D.x i‖ ≤ 20 * D.y i := by nlinarith only [hd, hz1, norm_nonneg (D.η i - D.x i)]
     calc _ ≤ 20 * D.y i := h2
       _ ≤ 20 * (C₈ / D.k) := by linarith
       _ = 20 * C₈ / D.k := by ring

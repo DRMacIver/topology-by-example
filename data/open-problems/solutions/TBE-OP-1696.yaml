@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1696
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreSquare.op1696_of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondStatGchConsistentWithZFC
+notes: >-
+  Assume Fleissner's diamond for stationary systems and the generalized continuum
+  hypothesis, which hold in the constructible universe. Collapsing the members of a discrete
+  family of compact sets in a normal locally compact Moore space gives a first countable
+  normal space, because compact sets in developable spaces have countable character. By
+  Fleissner's theorem (Proc. Amer. Math. Soc. 46 (1974)) the quotient is collectionwise
+  Hausdorff, so the compact sets are separated. It follows that the Moore space is
+  paracompact and metrizable, and its square is normal.
+points: 30

@@ -1,16 +1,32 @@
 problem_id: TBE-OP-3403
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.banakhProtasovUpDownCellLtNonMeagre_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1): inductive
-  construction of a cellular finitary entourage of disjoint 2-element classes avoiding any
-  countable family of finitary entourages shows aleph_1 <= upDownCellCard, while
-  non(M) = aleph_1 under CH.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.banakhProtasovUpDownCellLtNonMeagre_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1): inductive
+      construction of a cellular finitary entourage of disjoint 2-element classes avoiding any
+      countable family of finitary entourages shows aleph_1 <= upDownCellCard, while
+      non(M) = aleph_1 under CH.
+  - resolution: literature_resolution
+    side: disproved
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CellularMatchings.disproved3403
+    points: 30
+    notes: >-
+      The strict inequality fails in ZFC. Slalom avoidance gives a matching almost disjoint from
+      every member of a family of fewer than non(ℳ) cellular finitary entourages. Together with
+      the two-cycle argument for TBE-OP-3402 this yields ↑↓ = non(ℳ). The equality
+      also follows from Banakh's inequalities Σ ≤ ↑↓ ≤ non(ℳ) and the theorem of Brech, Brendle
+      and Telles that Δ = non(ℳ).

@@ -179,14 +179,14 @@ def remaining(capsys, questions, variants=()):
 
 
 def test_open_questions(capsys):
-    question = {"values": "P, S", "realise": 30, "exclude": 40, "log": "notes", "stops": "a lemma"}
+    question = {"values": "P, S", "log": "notes", "stops": "a lemma"}
     total = Universe("paper", TABLES).count(names=["P", "Q", "S"])
     assert remaining(capsys, []) == total
     assert remaining(capsys, [question]) == total - 2
     variant = {"id": "v", "values": "~P, S", "kind": "paper"}
     assert remaining(capsys, [question], [variant]) == total - 3
     with pytest.raises(ValueError, match="not recorded in full"):
-        remaining(capsys, [question | {"exclude": 10}])
+        remaining(capsys, [question | {"log": ""}])
     with pytest.raises(ValueError, match="is excluded"):
         remaining(capsys, [question | {"values": "~P, ~S"}])
     with pytest.raises(ValueError, match="realises"):

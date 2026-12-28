@@ -46,17 +46,21 @@ ground model. This matrix splits every infinite set of the final model. The proo
 countable elementary submodel and the row of signs at its height, and shows by induction on
 the stages in the submodel that no polynomial named there exceeds its bound at this row.
 
-* **Stages.** `Signs/Stages/AllStages` is the induction. Limit stages are in `LimitPasses`.
+* **Stages.** `BookModel.passesAt` in `Signs/Stages/AllStages` is the induction. It starts with
+  `BookModel.passesAt_zero`, and limit stages are `BookModel.limit` in `LimitPasses`.
   At a successor either the step passes the signs on, or the guides in the submodel cover
-  the order. The second case is in `CoveredStep`, and `SuccessorPasses` combines the two.
+  the order. The second case is `BookModel.covered` in `CoveredStep`, and
+  `BookModel.passesAt_succ` in `SuccessorPasses` combines the two.
 * **One step.** `StepColumn` asks for labels of the names at each guide, for the inequality
   which carries a bound from the names to their labels, and for one of the two cases just
-  described. The three orders have separate proofs in `FanStep`, `ConeStep` and `TreeStep`.
+  described. The three orders have separate proofs, `fan_solves` in `FanStep`, `cone_solves`
+  in `ConeStep` and `tree_solves` in `TreeStep`.
 * **Arithmetic in the submodel.** The three proofs use that the tests in the submodel are
   closed under arithmetic (`SectionTests`, `ModelArithmetic`). Fans need this also for codes
   of names (`NameArithmetic`).
-* **Conclusion.** `splitCuts_of_steps` in `AllCuts` combines these at every cut, and
-  `ColumnSetup.history` gives the model.
+* **Conclusion.** `splitCuts_of_steps` in `AllCuts` combines these at every proper cut.
+  `SplitCuts.final` passes to the final model, because an infinite set there already belongs
+  to an earlier cut. `ColumnSetup.history` gives the model.
 
 ## Approaches which do not work
 

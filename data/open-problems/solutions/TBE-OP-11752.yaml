@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11752
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AlphaNormalPowers.op11752
+points: 60
+notes: >-
+  Multiply each power by a large Cantor cube and mark many isolated representatives of every
+  point of each of two disjoint closed sets. The α-separating open sets contain all their
+  respective marked points. Pick representatives outside the countable coordinate sets
+  controlling the closure of each vertical slice. Their horizontal slices give ordinary
+  normality. Apply the β-normal case of TBE-OP-3081.

@@ -1,0 +1,39 @@
+problem_id: TBE-OP-11646
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.op11646
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the Continuum Hypothesis there is a countable Noetherian T1 space whose proper
+      closed sets are the unions of finitely many points and finitely many members of an almost
+      disjoint family of infinite sets. The family is invariant under a countably infinite
+      locally finite group G of permutations, and every permutation that preserves the family
+      belongs to G, so the homeomorphism group is G. For any two points outside a proper closed
+      set some element of G interchanges them and fixes the closed set pointwise. So the space
+      is strongly locally homogeneous and every homeomorphism has finite order. For a space all
+      of whose subsets are compact the homeomorphism group is a topological group in the
+      compact-open topology. Whether there is such a space in ZFC is not decided.
+    points: 90
+  - resolution: proved
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.op11646_zfc
+    points: 90
+    notes: >-
+      Remove CH from Deklan Webster’s construction by reserving an infinite set for each real,
+      almost disjoint from the translates of the other sets. Two complementary schedules for
+      each real allow arbitrarily late prescribed motions at finitely many distinct reals.
+      Comparing the schedules forces a permutation preserving every possible orbit choice to be
+      a group element. Recursion of length continuum then rules out every unwanted permutation.
+      The homeomorphism group of this strongly locally homogeneous space is locally finite and
+      hence periodic. All subsets of the space are compact, giving continuous group operations
+      for the compact-open topology.

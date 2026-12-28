@@ -227,7 +227,7 @@ theorem scales_of_sep (hU : Uniformization) (hS : Near.Schottky) {δ : ℝ} (hδ
       calc _ ≤ C * (h₁ / C) := by gcongr; exact min_le_right _ _
         _ = h₁ := by field_simp
     have := hs (0 + (j - l))
-    nlinarith
+    nlinarith only [h1, h2, h3, this]
   obtain ⟨-, e, he, h1⟩ := H c p b (hyp.mono ((min_le_right _ _).trans (min_le_left _ _))) (head c j) hdisj
     (Finset.card_image_le.trans (by simpa using hj)) ⟨0, hsep⟩ (zz c j) (head_image hC) (head_crit hj1)
   obtain ⟨i, rfl⟩ := (mem_orb_iff hC).1 he
@@ -305,7 +305,7 @@ theorem scales_of_sep (hU : Uniformization) (hS : Near.Schottky) {δ : ℝ} (hδ
       have h10 := h5 _ h9
       rw [hPc, ← hP', iter hC, mem_ball, dist_eq_norm, norm_sub_rev] at h10
       have h11 := sig_le hC j (1 + (j - 1))
-      nlinarith
+      nlinarith only [hσ1, hσ2, hσ0, h10, h11]
     rw [mem_ball, dist_eq_norm, not_lt, hdc] at h8
     have h9 : ‖b 1 - c‖ = ‖b 0‖ ^ 2 := by rw [show (1 : ℕ) = 0 + 1 from rfl, hC.step, add_sub_cancel_right, norm_pow]
     rw [h9, div_le_iff₀ (by positivity)] at h8
@@ -345,7 +345,7 @@ theorem scales_of_sep (hU : Uniformization) (hS : Near.Schottky) {δ : ℝ} (hδ
     have h5 : sig c p b l ≤ sig c p b j + ‖zz c l - zz c j‖ := by
       rw [← dist_eq_norm]; exact infDist_le_infDist_add_dist
     have h6 : (1 / k + 1) * ‖zz c l - zz c j‖ ≤ C₁ * ‖zz c l - zz c j‖ := mul_le_mul_of_nonneg_right w5 (norm_nonneg _)
-    refine max_le ?_ ?_ <;> nlinarith [norm_nonneg (zz c l - zz c j)]
+    refine max_le ?_ ?_ <;> linarith only [h4, h5, h6, norm_nonneg (zz c l - zz c j)]
 
 /-- **(4.5)** for `d = 2`: `-B` keeps its distance from `B`. -/
 lemma neg_sep {c : ℂ} {p : ℕ} {b : ℕ → ℂ} {δ K ε ρ₀ C : ℝ} (hyp : Hyp δ K ε c p b) (hT : Tr c p b ρ₀ C) (n m : ℕ) :
@@ -499,7 +499,7 @@ theorem prop_4_4_b (hU : Uniformization) (hS : Near.Schottky) {δ : ℝ} (hδ : 
     rw [hβ]; field_simp
   rw [h7] at h6
   have h8 : 0 < α ^ 2 * (c₄ * spacing (orb p b) (b (n + l))) := by positivity
-  nlinarith
+  linarith only [h6, h8]
 
 /-- **Proposition 4.4** (`d = 2`): scales along the critical orbit. The constants `ε, h, C` depend on `δ, K` only. -/
 theorem prop_4_4 (hU : Uniformization) (hS : Near.Schottky) {δ : ℝ} (hδ : 0 < δ) (K : ℝ) :

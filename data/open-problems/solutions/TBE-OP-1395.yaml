@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1395
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinBranches.op1395
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+notes: >-
+  If there is a Souslin tree, then its space of maximal branches, with the sets of all
+  branches through a node as a base, is perfectly normal and non-Archimedean, and it is not
+  metrizable, since it is Lindelöf and not separable. This is well known. The existence of a
+  binary Souslin tree is consistent with ZFC. The question of whether there is an example in
+  ZFC is not addressed.
+points: 30

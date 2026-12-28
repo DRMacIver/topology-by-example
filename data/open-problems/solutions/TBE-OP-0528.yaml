@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0528
+resolution: equivalent
+equivalent_to: TBE-OP-0142
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GalvinBoxPowers.op0528_iff_op0142
+points: 180
+notes: >-
+  For a fixed infinite π-weight, record every pattern of membership in an indexed π-base.
+  Among spaces with the same collection of point patterns, box Baireness transfers to every
+  smaller power. Take the sum of one failing exponent for each collection realized by a
+  space where TWO has no winning strategy. Conversely, finite π-weight gives a winning
+  strategy, and a strategy on the factor makes every box power Baire by coordinatewise play.
+  Galvin’s conjecture remains open.

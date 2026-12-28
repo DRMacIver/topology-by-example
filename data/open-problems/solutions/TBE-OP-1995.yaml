@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1995
+resolution: disproved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Axis.op1995
+points: 60
+notes: >-
+  No in ZFC. Arhangel'skii and Hušek, Recent Progress II, Problem 10.10,
+  p. 43. Take the Boolean group of finite sets of rows, each row a finite
+  subset of ω₁. A neighborhood of zero requires every row present to
+  contain a given finite set. Multiply by the countably supported subgroup
+  of the binary cube on ω₁. In the Dieudonné completion the identity has
+  character at most ℵ₁. At a cluster point of the initial segments on the
+  cube axis a clopen diagonal argument rules out every base of this size.
+  The indicator extends continuously to the completion. Uses the marker
+  construction for TBE-OP-2352 and the completion lemmas for TBE-OP-4578.

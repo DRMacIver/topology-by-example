@@ -59,13 +59,13 @@ theorem compactBounded : CompactBoundedSpace (CocountableTopology A) := by
 
 end CocountableTopology
 
-/-- The principal ultrafilters on the natural numbers form a dense set of isolated points. -/
-theorem StoneCechNaturals.denseIsolated : DenseIsolatedPoints (Ultrafilter ℕ) := by
-  have hd : Dense (range (pure : ℕ → Ultrafilter ℕ)) := denseRange_pure
+/-- Principal ultrafilters are dense and isolated for any index set. -/
+theorem ultrafilter_denseIsolated {ι : Type*} : DenseIsolatedPoints (Ultrafilter ι) := by
+  have hd : Dense (range (pure : ι → Ultrafilter ι)) := denseRange_pure
   refine hd.mono ?_
   rintro _ ⟨n, rfl⟩
-  change IsOpen ({pure n} : Set (Ultrafilter ℕ))
-  have he : ({pure n} : Set (Ultrafilter ℕ)) = {u : Ultrafilter ℕ | {n} ∈ u} := by
+  change IsOpen ({pure n} : Set (Ultrafilter ι))
+  have he : ({pure n} : Set (Ultrafilter ι)) = {u : Ultrafilter ι | {n} ∈ u} := by
     ext u
     constructor
     · rintro rfl
@@ -76,5 +76,9 @@ theorem StoneCechNaturals.denseIsolated : DenseIsolatedPoints (Ultrafilter ℕ) 
       exact h
   rw [he]
   exact ultrafilter_isOpen_basic _
+
+/-- The principal ultrafilters on the natural numbers form a dense set of isolated points. -/
+theorem StoneCechNaturals.denseIsolated : DenseIsolatedPoints (Ultrafilter ℕ) :=
+  ultrafilter_denseIsolated
 
 end TopologyByExample

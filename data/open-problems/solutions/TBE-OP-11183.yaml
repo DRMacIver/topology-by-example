@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11183
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FinitePairs.op11183
+forcing_declaration: TopologyByExample.Forcing.maContinuumEqAleph2ConsistentWithZFC
+notes: >-
+  The first countable Lindelöf p-space of pairs of a finite subset of the Cantor set and a
+  subset of it satisfies the countable chain condition and is not separable, in ZFC. In a
+  model of Martin's axiom for ℵ₁ with 𝔠 = ℵ₂ the hypotheses of the question hold, and this
+  space refutes its conclusion.
+points: 60

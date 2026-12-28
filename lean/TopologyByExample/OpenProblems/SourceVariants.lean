@@ -1,0 +1,236 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
+public import TopologyByExample.OpenProblems.GeneralAndOrdered
+public import TopologyByExample.OpenProblems.Opit2Ch01To17
+public import TopologyByExample.OpenProblems.Opit2Ch18To37
+public import TopologyByExample.OpenProblems.Opit2Ch57To70
+public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
+public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
+public import TopologyByExample.OpenProblems.QagtPartQ2
+
+/-!
+# Questions closer to their sources than the settled statements
+
+Each question here follows up a catalogue entry that has been settled as stated, where the
+source asks something different or where the answer used a degenerate case. The settled
+statements are unchanged.
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
+-/
+
+@[expose] public section
+
+open Set Filter Function Topology TopologicalSpace
+open TopologyByExample TopologyByExample.SelectionPrinciples TopologyByExample.OpenProblems
+open scoped Cardinal
+
+namespace TopologyByExample.OpenProblems.SourceVariants
+
+/-- Condensation of the function space of the Cantor cube of weight `ω₁`
+[qagt-v35n1-p1-tkachuk, Problem 68, p. 36; Type C (Consistency)]. Does `C_p({0,1}^{ω₁})` admit a
+continuous bijection onto a compact Hausdorff space in ZFC? -/
+def CpCantorCubeOmegaOneCondensesCompact : Prop :=
+  ∃ (K : Type) (_ : TopologicalSpace K)
+    (f : CpSpace (OrdinalCombinatorics.OmegaOne → Bool) → K),
+    CompactSpace K ∧ T2Space K ∧ Continuous f ∧ Bijective f
+
+/-- Manifolds of weight `< 𝔠` under `¬CH` [handbook-set-theoretic-topology, Ch. 14,
+Problem 4.19, p. 661; Type C (Consistency)]: is it consistent with `¬CH` that every connected
+general `n`-manifold (`n ≥ 1`) of weight `< 𝔠` either is a Moore space or contains an embedded
+copy of `ω₁`? -/
+def ConsistentNotChManifoldWeightLtCDevelopableOrOmegaOne : Prop :=
+  (Cardinal.aleph 1 : Cardinal.{0}) < Cardinal.continuum ∧
+    ∀ (n : ℕ), 1 ≤ n → ∀ (M : Type) [TopologicalSpace M],
+      EncyclopediaAndHandbook.IsGeneralNManifold n M → ConnectedSpace M →
+      topWeight M < (Cardinal.continuum : Cardinal.{0}) →
+      IsMooreSpace M ∨ ∃ e : TopologyByExample.OmegaOne → M, IsEmbedding e
+
+/-- Vaughan's question on reducing `2^𝔠` in the countable-compactness test for products of
+families [handbook-set-theoretic-topology, Ch. 12, p. 587; Type A (ZFC)]: is there a cardinal
+`κ < 2^𝔠` such that a product of `T₃.₅` spaces is countably compact whenever all its
+subproducts of at most `κ` factors are? -/
+def VaughanReduceTwoPowCInFamilyProductCountableCompactness : Prop :=
+  ∃ κ : Cardinal.{0}, κ < (2 : Cardinal.{0}) ^ (Cardinal.continuum : Cardinal.{0}) ∧
+    ∀ (I : Type) (X : I → Type) [∀ i, TopologicalSpace (X i)], (∀ i, T35Space (X i)) →
+      (∀ J : Set I, #J ≤ κ → CountablyCompactSpace (∀ i : J, X i)) →
+      CountablyCompactSpace (∀ i, X i)
+
+/-- Countably paracompact normal space with a Dowker square in ZFC
+[pearl-2007-open-problems-ii, Ch. 63, Question 3.8, p. 686, a variant; Type B (Consistency /
+Independence)]. Does there exist in ZFC a normal, countably paracompact `T₁` space whose square is
+a Dowker space? -/
+def NormalCountablyParacompactDowkerSquareZfc : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    NormalSpace X ∧ T1Space X ∧ CountablyParacompactSpace X ∧ IsDowkerSpace (X × X)
+
+/-- Product of two linearly Lindelöf `p`-spaces [pearl-2007-open-problems-ii, Ch. 26 (Pearl),
+Question 20, p. 230, a variant; Type A (ZFC)]. Is the product of any two linearly Lindelöf
+Tychonoff `p`-spaces linearly Lindelöf? -/
+def ProductTwoLinearlyLindelofPSpacesLinearlyLindelof : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+    T35Space X → T35Space Y → LinearlyLindelofSpace X → LinearlyLindelofSpace Y →
+    (∃ 𝒰 : ℕ → Set (Set (StoneCech X)),
+      (∀ n, (∀ U ∈ 𝒰 n, IsOpen U) ∧ range (stoneCechUnit : X → StoneCech X) ⊆ ⋃₀ 𝒰 n) ∧
+      ∀ x : X, (⋂ n, starPoint (stoneCechUnit x) (𝒰 n)) ⊆
+        range (stoneCechUnit : X → StoneCech X)) →
+    (∃ 𝒱 : ℕ → Set (Set (StoneCech Y)),
+      (∀ n, (∀ V ∈ 𝒱 n, IsOpen V) ∧ range (stoneCechUnit : Y → StoneCech Y) ⊆ ⋃₀ 𝒱 n) ∧
+      ∀ y : Y, (⋂ n, starPoint (stoneCechUnit y) (𝒱 n)) ⊆
+        range (stoneCechUnit : Y → StoneCech Y)) →
+    LinearlyLindelofSpace (X × Y)
+
+/-- The closures of the interiors of the zero sets of a space. -/
+def regularZeroSets (W : Type) [TopologicalSpace W] : Set (Set W) :=
+  {S | ∃ A : Set W, IsZeroSet A ∧ S = closure (interior A)}
+
+/-- A `z`-irreducible map: a perfect irreducible surjection for which taking images is a
+bijection between the closures of interiors of zero sets. -/
+def IsZIrreducible {Y Z : Type} [TopologicalSpace Y] [TopologicalSpace Z] (f : Y → Z) : Prop :=
+  IsPerfectMap f ∧ Surjective f ∧
+    (∀ A : Set Y, IsClosed A → f '' A = univ → A = univ) ∧
+    BijOn (fun A : Set Y ↦ f '' A) (regularZeroSets Y) (regularZeroSets Z)
+
+/-- Projectivity of Tychonoff quasi-F-spaces in the category of `z`-irreducible maps
+[porter-woods-1988-extensions-absolutes, Ch. 9 Problem 9K(4) Notes, p. 761; Type A (ZFC)]. Is
+every Tychonoff quasi-F-space projective in the category of Tychonoff spaces and `z`-irreducible
+maps? -/
+def QuasiFSpaceProjectiveInZIrreducibleCategory : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], T35Space X →
+    (∀ U : Set X, IsCozeroSet U → Dense U → IsCStarEmbedded U) →
+    ∀ (Y Z : Type) [TopologicalSpace Y] [TopologicalSpace Z],
+      T35Space Y → T35Space Z →
+      ∀ (f : Y → Z) (g : X → Z), IsZIrreducible f → IsZIrreducible g →
+        ∃ h : X → Y, IsZIrreducible h ∧ f ∘ h = g
+
+/-- Chatyrko's problem on `trdim` and the Cantor set, for normal products
+[pearl-2003-topology-proceedings-problems, Contributed Problems R9, p. 52, a variant; Type A
+(ZFC)]. If `X` is a `T₁` space and `X` and `X × 2^ℕ` are normal, does `trdim(X) ≤ α` hold if and
+only if `trdim(X × 2^ℕ) ≤ α`? -/
+def TrdimProductCantorSetInvariantOfNormalProduct : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] (α : Ordinal.{0}),
+    NormalSpace X → T1Space X → NormalSpace (X × (ℕ → Bool)) →
+    (PearlTopologyProceedings1.TransfiniteCoveringDimLe α X ↔
+      PearlTopologyProceedings1.TransfiniteCoveringDimLe α (X × (ℕ → Bool)))
+
+/-- Kimura's problem on compactifications and transfinite dimensions, for metrizable spaces
+[pearl-2003-topology-proceedings-problems, Contributed Problems R8, p. 52; Type A (ZFC)]. Does
+there exist a metrizable space possessing `trdim` such that none of its Hausdorff
+compactifications possesses `trind`? -/
+def MetrizableTrdimNoCompactificationWithTrind : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X) (α : Ordinal.{0}),
+    MetrizableSpace X ∧ PearlTopologyProceedings1.TransfiniteCoveringDimLe α X ∧
+    ∀ (K : Type) [TopologicalSpace K] (e : X → K),
+      CompactSpace K → T2Space K → IsEmbedding e → Dense (range e) →
+      ∀ β : Ordinal.{0}, ¬ PearlTopologyProceedings1.TransfiniteSmallIndLe β K
+
+/-- A space is `α`-normal if disjoint closed sets `A` and `B` have disjoint open sets `U` and `V`
+such that `A ∩ U` is dense in `A` and `B ∩ V` is dense in `B`. -/
+def IsAlphaNormal (X : Type) [TopologicalSpace X] : Prop :=
+  ∀ A B : Set X, IsClosed A → IsClosed B → Disjoint A B →
+    ∃ U V : Set X, IsOpen U ∧ IsOpen V ∧
+      A ⊆ closure (A ∩ U) ∧ B ⊆ closure (B ∩ V) ∧ Disjoint U V
+
+/-- Compactness from `α`-normal powers [pearl-2003-topology-proceedings-problems, Question 6,
+p. 158; Type A (ZFC)]. If every power of a `T₁` space is `α`-normal, must the space be compact? -/
+def AllPowersAlphaNormalImpliesCompact : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    T1Space X → (∀ κ : Type, IsAlphaNormal (κ → X)) → CompactSpace X
+
+/-- A `T₁` space is *stratifiable over* `κ` if every open set `U` has open sets `S α U`, for
+`α < κ`, whose closures lie in `U` and whose union is `U`, monotone in `U` and in `α`. No
+additivity is assumed. -/
+def IsStratifiableOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  T1Space X ∧ ∃ S : κ.ord.ToType → Set X → Set X,
+    (∀ α U, IsOpen U → IsOpen (S α U) ∧ closure (S α U) ⊆ U) ∧
+    (∀ U, IsOpen U → ⋃ α, S α U = U) ∧
+    (∀ α U W, IsOpen U → IsOpen W → U ⊆ W → S α U ⊆ S α W) ∧
+    (∀ α β U, IsOpen U → α ≤ β → S α U ⊆ S β U)
+
+/-- A space is *linearly stratifiable of cardinality* `κ` if `κ` is the least infinite cardinal
+over which it is stratifiable. -/
+def IsLinearlyStratifiableAt (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  ℵ₀ ≤ κ ∧ IsStratifiableOver κ X ∧
+    ∀ μ : Cardinal.{0}, ℵ₀ ≤ μ → μ < κ → ¬ IsStratifiableOver μ X
+
+/-- A linearly ordered family of sets is *linearly closure-preserving* if closure commutes with
+the union over every set of indices that is bounded above. -/
+def IsLinearlyClosurePreserving {X I : Type} [TopologicalSpace X] [LinearOrder I]
+    (B : I → Set X) : Prop :=
+  ∀ J : Set I, BddAbove J → closure (⋃ i ∈ J, B i) = ⋃ i ∈ J, closure (B i)
+
+/-- A linear order has a cofinal subset of order type `κ`. -/
+def HasCofinalOrderType (κ : Cardinal.{0}) (I : Type) [LinearOrder I] : Prop :=
+  ∃ c : κ.ord.ToType → I, StrictMono c ∧ ∀ i, ∃ α, i ≤ c α
+
+/-- `M₂` *over* `κ`: a regular `T₁` space with a linearly closure-preserving quasi-base having a
+cofinal set of order type `κ`. -/
+def IsMTwoOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  RegularSpace X ∧ T1Space X ∧ ∃ (I : Type) (_ : LinearOrder I) (B : I → Set X),
+    HasCofinalOrderType κ I ∧ IsLinearlyClosurePreserving B ∧
+      ∀ (x : X) (U : Set X), IsOpen U → x ∈ U → ∃ i, x ∈ interior (B i) ∧ B i ⊆ U
+
+/-- `M₁` *over* `κ`: a regular `T₁` space with a linearly closure-preserving base having a cofinal
+set of order type `κ`. -/
+def IsMOneOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  RegularSpace X ∧ T1Space X ∧ ∃ (I : Type) (_ : LinearOrder I) (B : I → Set X),
+    HasCofinalOrderType κ I ∧ IsLinearlyClosurePreserving B ∧ IsTopologicalBasis (range B)
+
+/-- `M₀` *over* `κ`: a regular `T₁` space with a linearly closure-preserving base of clopen sets
+having a cofinal set of order type `κ`. -/
+def IsMZeroOver (κ : Cardinal.{0}) (X : Type) [TopologicalSpace X] : Prop :=
+  RegularSpace X ∧ T1Space X ∧ ∃ (I : Type) (_ : LinearOrder I) (B : I → Set X),
+    HasCofinalOrderType κ I ∧ IsLinearlyClosurePreserving B ∧ IsTopologicalBasis (range B) ∧
+      ∀ i, IsClopen (B i)
+
+/-- Quasi-bases of linearly stratifiable spaces without additivity [encyclopedia-general-topology,
+e-13, p. 282; Type A (ZFC)]: if an uncountable regular cardinal `κ` is the least infinite cardinal
+over which `X` is stratifiable, is `X` an `M₂`-space over `κ`? -/
+def LinearlyStratifiableImpliesMTwo : Prop :=
+  ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
+    ∀ (X : Type) [TopologicalSpace X], IsLinearlyStratifiableAt κ X → IsMTwoOver κ X
+
+/-- Bases of linearly stratifiable spaces without additivity [encyclopedia-general-topology,
+e-13, p. 282; Type A (ZFC)]: if an uncountable regular cardinal `κ` is the least infinite cardinal
+over which `X` is stratifiable, is `X` an `M₁`-space over `κ`? -/
+def LinearlyStratifiableImpliesMOne : Prop :=
+  ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
+    ∀ (X : Type) [TopologicalSpace X], IsLinearlyStratifiableAt κ X → IsMOneOver κ X
+
+/-- Clopen bases of strongly zero-dimensional linearly stratifiable spaces without additivity
+[encyclopedia-general-topology, e-13, p. 282; Type A (ZFC)]: if `X` is strongly zero-dimensional
+and an uncountable regular cardinal `κ` is the least infinite cardinal over which `X` is
+stratifiable, is `X` an `M₀`-space over `κ`? -/
+def StronglyZeroDimLinearlyStratifiableImpliesMZero : Prop :=
+  ∀ (κ : Cardinal.{0}), (ℵ₀ : Cardinal.{0}) < κ → κ.IsRegular →
+    ∀ (X : Type) [TopologicalSpace X],
+      StronglyZeroDimensional X → IsLinearlyStratifiableAt κ X → IsMZeroOver κ X
+
+/-- Clopen `π`-bases of metrizable spaces with a Vietoris selection [pearl-2007-open-problems-ii,
+Ch. 17, Questions 12 and 13, p. 167; Type A (ZFC)]: must every infinite metrizable space in which
+each point is an intersection of clopen sets, and which has a continuous Vietoris selection,
+have a clopen `π`-base? -/
+def MetrizableVietorisSelectionClopenPiBase : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    Infinite X → MetrizableSpace X → TotallySeparatedSpace X →
+      Opit2Ch01To17.HasVietorisSelection X →
+        ∀ U : Set X, IsOpen U → U.Nonempty → ∃ V : Set X, IsClopen V ∧ V.Nonempty ∧ V ⊆ U
+
+/-- Normal manifolds of dimension at least two whose covering and large inductive dimensions
+agree and exceed the manifold dimension [pearl-2007-open-problems-ii, Ch. 57, Question 7 remark,
+p. 628; Type C (Consistency)]: for every `n ≥ 2`, is there a normal connected `n`-manifold `M`
+with `dim M = Ind M` finite and greater than `n`? -/
+def NormalManifoldEqualDimLargeIndGtNFromTwo : Prop :=
+  ∀ n : ℕ, 2 ≤ n →
+    ∃ (M : Type) (_ : TopologicalSpace M) (k : ℕ),
+      Opit2Ch57To70.IsTopManifold n M ∧ NormalSpace M ∧ n < k ∧
+      CoveringDimLe k M ∧ ¬ CoveringDimLe (k - 1) M ∧
+      LargeInductiveDimLe k M ∧ ¬ LargeInductiveDimLe (k - 1) M
+
+end TopologyByExample.OpenProblems.SourceVariants
