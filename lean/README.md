@@ -175,6 +175,27 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `CocountableFiniteRecords`, `KatetovGolombPower`, `JoinedGolomb`,
   `JoinedGolombExamples` and `JoinedGolombPaths`.
 
+* `Spaces/PowerThreshold` gives sums of Michael lines separating
+  Lindelöfness of the square, all finite powers and the countable power.
+  `Operators/RefinedLindelofProducts` allows countable deletions in one
+  factor of a Lindelöf product.
+* `Theorems/SmallDiagonalSplitting`, `SmallDiagonalTree`,
+  `DeltaSmallCompactSets`, `SmallDiagonalSigmaDiscrete` and
+  `SmallDiagonalNodec` bound the size of compact subspaces.
+  `Operators/CofiniteRowDiscreteCovers`, `LargePrivateExtension`,
+  `LargePrivateDiagonal`, `LargePrivateTests`, `LargePrivateReflection`,
+  `LayeredSheets` and `LayeredSheetMaps` study discrete covers and images.
+* `Theorems/WedgeDiagonals`, `WedgeSmallDiagonal`, `WedgeNetworks` and
+  `WedgePathComponents` apply to `Spaces/WedgeRoyLattice`.
+  `Operators/DenseAttachmentIsolated` and `DenseAttachmentRetracts` supply
+  examples in `Spaces/DenseAttachmentExamples`. See also
+  `Spaces/SplitCocountableRows`.
+* `Operators/KatetovSequences`, `KatetovPaths`, `KatetovHomology`,
+  `KatetovReflections` and `KatetovOrbits` study Katětov extensions.
+  `Spaces/KatetovLabels`, `GolombTriangle`, `LabelSquare`, `MarkedInterval`
+  and `FilteredInterval` complement `Theorems/HClosedBasis`, `FeebleBase`
+  and `ClopenNetwork` on covering and separation properties.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
