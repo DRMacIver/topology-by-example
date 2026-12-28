@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3168
+resolution: equivalent
+equivalent_to: TBE-OP-0829
+date: '2026-12-28'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiLift.op3168
+points: 60
+notes: >-
+  This is equivalent to Tkachuk’s compact question (TBE-OP-0829).
+  Cover X by compact pieces including a piece through every pair.
+  Choose a compact H minimizing the number of available approximation
+  labels after imposing vanishing on H. Use the compact hypothesis
+  on the images that collapse H. A sequence of labels and a real
+  suffice to encode the residual function. Make summable perturbations,
+  preserving the entire union of earlier compact pieces at each step.
+  A countable set of evaluations then recovers the recorded sequence.
+  The reverse implication uses compact Hausdorff domains directly.
