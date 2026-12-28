@@ -22,8 +22,8 @@ prescribed restriction to stage `x` and has the same coordinates as `L`. So the 
 and a quadruple `(c, u, σ, τ)` for which the condition forces the statement form a set of the ground
 model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -110,6 +110,29 @@ private theorem exists_valF (hB : B ∈ V) (hBc : ∀ σ ∈ B, ∀ π p, ZFSet.
     have hπ := hBc σ hσ π p h1
     exact ⟨π, trans hB hπ, p, (hX p).mpr hp, h1, hv hπ⟩
   · exact mem_val.mpr ⟨π, p, h1, (hX p).mp hp, ((h π (hBc σ hσ π p h1) v).mp h2).symm⟩
+
+/-- Name evaluation is definable in both the filter and the name. -/
+theorem definable_valSet : Definable3 V fun y g σ ↦ y = val {p | p ∈ g} σ := by
+  let closed (B : ZFSet.{u}) := ∀ σ ∈ B, ∀ z ∈ σ, ∀ x ∈ z, ∀ π ∈ x, π ∈ B
+  have hdef : Definable3 V fun y g σ ↦ ∃ B ∈ V, σ ∈ B ∧ closed B ∧
+      ∃ E ∈ V, ValF V B g E ∧ ZFSet.pair σ y ∈ E := by
+    unfold closed ValF
+    zfdef
+  have hc {B : ZFSet.{u}} (h : closed B) : ∀ σ ∈ B, ∀ π p, ZFSet.pair π p ∈ σ → π ∈ B :=
+    fun σ hσ π p hp ↦ h σ hσ _ hp {π} (by simp [ZFSet.pair]) π (by simp)
+  refine hdef.of_iff fun ρ hρ ↦ ?_
+  let X := {p | p ∈ ρ 1}
+  have he : ∀ p, p ∈ ρ 1 ↔ p ∈ X := fun _ ↦ Iff.rfl
+  constructor
+  · rintro ⟨B, hB, hσ, h, E, -, hE, hy⟩
+    exact (valF_eq hB (hc h) he hE hσ (hρ 0)).mp hy
+  · intro hy
+    have hB := tc_mem (singleton_mem (hρ 2))
+    have hσ : ρ 2 ∈ tc {ρ 2} := subset_tc _ (ZFSet.mem_singleton.mpr rfl)
+    have ht := isTransitive_tc ({ρ 2} : ZFSet.{u})
+    have h : closed (tc {ρ 2}) := fun _ h1 _ h2 _ h3 _ h4 ↦ ht _ (ht _ (ht _ h1 h2) h3) h4
+    obtain ⟨E, hEV, hE⟩ := exists_valF hB (hc h) (hρ 1) he
+    exact ⟨_, hB, hσ, h, E, hEV, hE, (valF_eq hB (hc h) he hE hσ (hρ 0)).mpr hy⟩
 
 end Val
 
