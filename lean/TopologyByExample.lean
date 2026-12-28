@@ -4253,6 +4253,8 @@ public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Forcing.FanGuides.Concrete
 public import TopologyByExample.Forcing.FanGuides.Size
+public import TopologyByExample.Forcing.Orthogonal.Normal
+public import TopologyByExample.Forcing.Orthogonal.Universe
 public import TopologyByExample.Forcing.ThinSets.Joint.Masters
 public import TopologyByExample.Spaces.OrientationConnected
 public import TopologyByExample.Spaces.OrientationDegrees
