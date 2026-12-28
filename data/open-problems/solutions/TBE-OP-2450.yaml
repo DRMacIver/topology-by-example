@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2450
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudocompactHull.small
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  The countably compact subgroup constructed under GCH for TBE-OP-2388 contains the original
+  dense pseudocompact subgroup and has the same size. Dropping containment gives this
+  consistency direction. The general ZFC bound remains open.

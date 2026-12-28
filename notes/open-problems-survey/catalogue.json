@@ -70827,7 +70827,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2B.4 (part 2, ?504), p. 328",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Strengthening of Question 2B.4 (part 1, already in the catalogue) requiring G <= C.",
+      "status_notes": "Under GCH a dense pseudocompact subgroup has a countably compact extension of the same size. This strengthens the GCH case of TBE-OP-2450. The ZFC question remains open.",
       "rank": 2388,
       "id": "TBE-OP-2388"
     },
@@ -72595,7 +72595,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2B.4, p. 328",
       "axioms_or_forcing_note": "The stronger version asking for C containing G with |C| = |G| is also open (Question 2B.4).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under GCH, even with containment as in TBE-OP-2388. The ZFC question remains open.",
       "rank": 2450,
       "id": "TBE-OP-2450"
     },
@@ -99481,7 +99481,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.5, p. 199",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Under CH the cube itself has a countable dense subset with the required subsequence property. Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 3407,
       "id": "TBE-OP-3407"
     },
