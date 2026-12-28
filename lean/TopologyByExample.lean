@@ -326,6 +326,7 @@ public import TopologyByExample.Forcing.AutomorphismModels.Silver.QSetRows
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomLists
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.RandomPoint
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Slotted
+public import TopologyByExample.Forcing.AutomorphismModels.Silver.SlottedBorel
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.SlottedUnsplit
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.SplittingPoints
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.StepMathiasRow

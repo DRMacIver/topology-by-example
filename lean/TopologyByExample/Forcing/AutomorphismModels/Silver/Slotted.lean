@@ -8,8 +8,6 @@ module
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.SlotSchedule
 public import TopologyByExample.Forcing.MeasuredModel.Slots.Result
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.AutomorphismModels.Silver.LaverEscape
-import TopologyByExample.Forcing.Laver.Souslin
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.UnseparatedSteps.CodingRow
@@ -40,12 +38,6 @@ open TrivialGluing TrivialInPowerRows Silver MeasuredTrees UniverseProfile
 open PartitionForcing.SmallTrees
 
 variable {M : CTM.{u}} {sh : Bool}
-
-private theorem slotPartner_laver : SlotPartner sh (laverIterSpec M) :=
-  ⟨supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver,
-    fun _ _ hcc hs _ hτ ↦ Iterand.small_niceName hcc hs hτ,
-    supplies_laver.mono fun _ _ h ↦ h ▸ LaverHitting.laverPoset_keepsEscape,
-    fun _ ↦ supplies_laver.mono fun N _ h ↦ h ▸ LaverAlternation.preservesSouslin_laver N⟩
 
 private theorem slotPartner_miller : SlotPartner sh (millerIterSpec M) :=
   ⟨supplies_miller.mono fun _ _ h ↦ h ▸ isPicIn_miller,

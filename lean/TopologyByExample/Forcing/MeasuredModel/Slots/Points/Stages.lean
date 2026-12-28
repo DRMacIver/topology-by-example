@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredModel.Rows
+public import TopologyByExample.Forcing.MeasuredModel.Slots.PointSteps
 public import TopologyByExample.Forcing.MeasuredModel.Slots.Points.Supply
-public import TopologyByExample.Forcing.PointKept.Stage
 import TopologyByExample.Forcing.MeasuredModel.Slots.Points.Avoiding
 import TopologyByExample.Forcing.PointKept.Keeps
-import TopologyByExample.Forcing.SuppliedRates.Large
 
 /-!
 # Point tests for measured splitting tasks
@@ -58,21 +56,10 @@ theorem exists_mixed_point_steps {k : ℕ → ℕ}
           OneStepR (M.extend _ hG) (PointKept.pointSystem y) (PointKept.rates k)
             ((csIterStageQ M (F.withSplitting hb T) hγ).eval hG)
             (ZFSet.pair z (heredCardLtIn (M.extend _ hG).carrier l)) := by
-  obtain ⟨l, hl, -, h1, -, hlarge⟩ := SuppliedRates.exists_large_of_proper F hprop (empty_mem _)
-  obtain ⟨z, hz, hstep⟩ := exists_points_step hK hF
-  refine ⟨_, TransitiveModel.pair_mem hz lineParam_mem, l, hl, fun β hβ G hG ↦
-    (hlarge β hβ G hG).1, fun γ hγ K hG y hy ↦ ?_⟩
-  obtain ⟨hreg, hpow⟩ := hlarge γ (ZFSet.mem_insert_of_mem _ hγ) K hG
-  have he := iter_aleph1 hprop _ hG
-  have h1' : aleph1In (M.extend _ hG).carrier ∈ l := he ▸ h1
+  obtain ⟨z, hz, l, hl, hreg, hstep⟩ := exists_point_step_parameters hprop hK hF
+  refine ⟨z, hz, l, hl, hreg, fun γ hγ K hG y hy ↦ ?_⟩
   have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  rcases F.withSplitting_stage hb
-    (Φ := fun N Q ↦ ∀ hN : M.carrier ⊆ N.carrier, IsIterand F N hN Q ∨ StepsFor k N Q)
-    (F.E.supplies_spec hb fun _ _ _ _ hd hg _ ↦ .inl (.split hd hg rfl))
-    (hR.mono fun _ _ h _ ↦ .inr h) hγ hG hMN with hQ | hQ
-  · exact oneStepR_mono (hstep _ hMN he l hl hreg h1' _ hQ (hprop γ hγ K hG)
-      (hpow _ hQ) k y (hMN hk) hy) fst_mem
-  exact oneStepR_mono (hQ l (hMN hl) hreg h1' y hy) snd_mem
+  exact (hstep γ hγ K hG).2 k (stages_withSplitting F hb hR γ hγ K hG hMN) (hMN hk) y hy
 
 variable {ι r β : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ} {G : Set ZFSet.{u}}
 

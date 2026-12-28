@@ -10,11 +10,12 @@ public import TopologyByExample.Forcing.MeasuredModel.Slots.Ground
 public import TopologyByExample.Forcing.SuppliedRates.Base
 public import TopologyByExample.Forcing.MeasuredModel.Slots.Iterand
 import TopologyByExample.Forcing.MeasuredModel.Final
-import TopologyByExample.Forcing.MeasuredModel.Param
+import TopologyByExample.Forcing.MeasuredModel.Slots.PointSteps
 import TopologyByExample.Forcing.MeasuredQSet.Decisive
 import TopologyByExample.Forcing.MeasuredTrees.Rates.Points
 import TopologyByExample.Forcing.MeasuredTrees.Rates.Values
 import TopologyByExample.Forcing.MillerValues.Step
+import TopologyByExample.Forcing.PointKept.LaverSteps
 import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.SuppliedRates.Large
 import TopologyByExample.Forcing.TestSystems.Submodels
@@ -109,32 +110,22 @@ theorem SlottedStages.borelIn (hS : SlottedStages F S) (hAll : AllPic S) (hL : L
     (hCH : CHIn M.carrier) (hD : IsMeasured M U D) (hF : F.E = fullDescribed D)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     BorelIn (M.extend _ hG).carrier := by
-  obtain ⟨l, hl, -, h1, -, hlarge⟩ := exists_large_of_proper F hAll.proper (empty_mem _)
-  obtain ⟨z, hz, hstep⟩ := exists_points_step (UniverseProfile.splittingKeeps.points M U D hD) hF
-  refine borelIn_of_laverStages hAll hL hCH
-    (TransitiveModel.pair_mem hz RandomPoint.lineParam_mem) hl (fun γ hγ _ K hK ↦ ?_) hG
-  obtain ⟨hreg, hpow⟩ := hlarge γ (ZFSet.mem_insert_of_mem _ hγ) K hK
-  have he := iter_aleph1 hAll.proper _ hK
-  have h1' : aleph1In (M.extend _ hK).carrier ∈ l := he ▸ h1
-  have hMN : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+  refine borelIn_of_point_stages ?_ hAll hL hCH
+    (UniverseProfile.splittingKeeps.points M U D hD) hF hG
+  intro γ hγ K hK hMN
   have hpr := hAll.proper γ hγ K hK
-  refine ⟨hreg, h1', fun k y hk hy ↦ ?_⟩
   rcases hS γ hγ K hK hMN with hQ | hQ
-  · exact oneStepR_mono (hstep _ hMN he l hl hreg h1' _ hQ hpr (hpow _ hQ) k y hk hy) fst_mem
-  have hs : RandomPoint.StageSteps (M.extend _ hK) ((csIterStageQ M S hγ).eval hK) := by
-    have of_laver (h : HasLaverProperty ((csIterStageQ M S hγ).eval hK)) :
-        RandomPoint.StageSteps (M.extend _ hK) ((csIterStageQ M S hγ).eval hK) :=
-      fun _ _ hl hr h1 _ hy ↦ oneStepR_point_pair h hpr hy hl hr h1
-    rcases hQ with hQ | hQ | hQ | hQ
-    · apply of_laver
-      rw [hQ]
-      exact hasLaverProperty_of_finitelyDecisive (silver_finitelyDecisive hMN)
-    · rw [hQ]
-      exact stageSteps_measured hMN
-    · exact of_laver (hasLaverProperty_of_totallyProper hQ)
-    · apply of_laver
-      rw [hQ]
-      exact hasLaverProperty_miller
-  exact oneStepR_mono (hs k l (hMN hl) hreg h1' y hy) snd_mem
+  · exact .inl hQ
+  right
+  rcases hQ with hQ | hQ | hQ | hQ
+  · refine RandomPoint.stageSteps_of_hasLaverProperty ?_ hpr
+    rw [hQ]
+    exact hasLaverProperty_of_finitelyDecisive (silver_finitelyDecisive hMN)
+  · rw [hQ]
+    exact stageSteps_measured hMN
+  · exact RandomPoint.stageSteps_of_totallyProper hQ
+  · refine RandomPoint.stageSteps_of_hasLaverProperty ?_ hpr
+    rw [hQ]
+    exact hasLaverProperty_miller
 
 end TopologyByExample.Forcing.MeasuredModel
