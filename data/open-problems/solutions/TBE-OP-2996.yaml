@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2996
+resolution: equivalent
+equivalent_to: TBE-OP-0986
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemoteLifts.discrete_iff
+points: 60
+notes: >-
+  Apply the compact case to βX and lift a remote point along the map induced by the dense
+  embedding of D × X into D × βX. The converse follows by restriction. Whether a suitable
+  discrete factor always exists remains open.
