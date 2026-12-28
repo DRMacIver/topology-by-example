@@ -22576,7 +22576,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L15, p. 41",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L15, p. 41; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Under CH there is a countable Fréchet Boolean group failing α₃. Consistent examples were known (Shakhmatov 1990 with Cohen reals; Shibakov, arXiv:1903.09236, under ♦). There is no ZFC example: in the model of Hrušák and Ramos-García every separable Fréchet group is metrizable, so applying this to countable subgroups shows that every Fréchet–Urysohn group is α₁. That side is not yet formalised here.",
       "rank": 679,
       "id": "TBE-OP-0679"
     },
@@ -84059,7 +84059,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 3.15(i), p. 470",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; alpha_1 implies the Ramsey property in all spaces, while the relation between alpha_2 and the Ramsey property in topological groups remains open. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
+      "status_notes": "Under CH a countable precompact Hausdorff Boolean group has α₂ and fails the Ramsey property. The affirmative statement holds in the Laver model, by Dow’s theorem that α₂ implies α₁ there and the Nogura–Shakhmatov theorem that α₁.₅ groups have the Ramsey property (noted by Sakai, 2010). That side is not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
       "rank": 2856,
       "id": "TBE-OP-2856"
     },
@@ -114991,7 +114991,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 4.4, p. 471",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; precompact specialization of Shakhmatov Question 3.15(i). Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
+      "status_notes": "Under CH a countable precompact Hausdorff Boolean group has α₂ and fails the Ramsey property. The affirmative statement holds in the Laver model, by Dow’s theorem that α₂ implies α₁ there and the Nogura–Shakhmatov theorem that α₁.₅ groups have the Ramsey property (noted by Sakai, 2010). That side is not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
       "rank": 3959,
       "id": "TBE-OP-3965"
     },
