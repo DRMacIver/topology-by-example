@@ -100287,7 +100287,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.31 (general case, Gutev–Nogura Q3), p. 561",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Proper continuity avoids the pathology of the Hrušák–Martínez-Ruiz counterexample; whether it forces weak orderability is open.",
+      "status_notes": "An extension of the Hrušák–Martínez-Ruiz example has a properly continuous weak selection and is still not weakly orderable.",
       "rank": 3435,
       "id": "TBE-OP-3435"
     },
@@ -108990,7 +108990,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.31 (separable first-countable locally compact case), p. 561",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Even for separable, first-countable, locally compact Hausdorff spaces, Problem 4.31 remains unresolved.",
+      "status_notes": "The counterexample to TBE-OP-3435 is separable, first-countable, locally compact and Hausdorff.",
       "rank": 3745,
       "id": "TBE-OP-3745"
     },
@@ -124031,7 +124031,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Sec. 4, p. 563",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Every DS space is weakly orderable, while the implication from wDS to weak orderability remains open.",
+      "status_notes": "Settled; see the solutions list. The stronger hypothesis that the space is DS does not suffice either: the topology of the example for TBE-OP-3435 is the selection topology of a continuous weak selection, and that space is not weakly orderable.",
       "rank": 4279,
       "id": "TBE-OP-4285"
     },
@@ -130470,7 +130470,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.23 (Gutev Q2), p. 551",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Stronger-hypothesis variant of Problem 3.22 requiring full Vietoris continuity of the zero multi-selection.",
+      "status_notes": "Stronger-hypothesis variant of Problem 3.22 requiring full Vietoris continuity of the zero multi-selection. The source reports that J. Pelant announced a positive solution in a letter; no published proof was found. The upper semicontinuous version, TBE-OP-4515, has a negative answer.",
       "rank": 4508,
       "id": "TBE-OP-4514"
     },
@@ -130497,7 +130497,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.22 (Gutev Q1), p. 551",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Multi-selection generalization of the Artico–Marconi–Pelant theorem for compact spaces.",
+      "status_notes": "Two copies of [0,ω₁] with the last points identified admit an upper semicontinuous zero multiselection but are not homeomorphic to an ordinal. This contradicts the positive answer that the source reports as announced by J. Pelant. The continuous case is TBE-OP-4514.",
       "rank": 4509,
       "id": "TBE-OP-4515"
     },
