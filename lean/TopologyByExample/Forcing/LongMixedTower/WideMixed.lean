@@ -19,7 +19,8 @@ Let `2^ℵ₁ = ℵ₂`, let `t` be a tree and let `B` be a sequence of sets of 
 iteration of length `ω₂` with finite supports in which each relation `S` on `ω₁` in the final model
 is used cofinally often. If `S` is empty then the iterand is Hechler forcing. If `S` is a ccc order
 with countable traces whose product with `t` is ccc, then the iterand is this order. Otherwise the
-iterand is the poset which avoids the ideal given by `B` and `S`.
+iterand avoids the rows selected by row zero of `S`. It takes the rows from `S` itself when
+there are entries outside row zero, and from `B` otherwise.
 
 * `FSFrame.exists_mixed_book`: the iteration.
 * `FSFrame.IsMixed.prod_ccc`: its product with the tree is ccc.
@@ -28,8 +29,8 @@ iterand is the poset which avoids the ideal given by `B` and `S`.
 The proofs are adapted from `TopologyByExample.Forcing.HechlerQSet` and
 `TopologyByExample.Forcing.HechlerSouslin`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -40,20 +41,65 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CoherentTree HechlerSouslin
 
+open Classical in
+/-- Use the proposal itself as the rows to be avoided when it supplies any nonzero row.
+Proposals consisting of row zero alone select rows of the fixed ground family. -/
+@[expose] noncomputable def proposalRows (B S : ZFSet.{u}) : ZFSet.{u} :=
+  if ∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅ then S else B
+
+private theorem proposalRows_mem {N : Set ZFSet.{u}} {B S : ZFSet.{u}} (hB : B ∈ N) (hS : S ∈ N) :
+    proposalRows B S ∈ N := by
+  unfold proposalRows
+  split <;> assumption
+
+private theorem exists_rows_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
+    PureFormula Φ ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (R O B S : ZFSet.{u}), B ∈ N →
+      S ∈ N → (Φ N (Avoid.env R S O (ZFSet.pair Hechler.FS B)) ↔
+        ∃ e ∈ N, Avoid.IsCopy (Avoid.small N (proposalRows B S) S) R O e) := by
+  obtain ⟨Θ, hΘ, hs⟩ := Avoid.exists_property.{u}
+  have ht := (PureDelta0.bex_pair_mem.{u} 1 (PureDelta0.isEmpty 1).not).toPureFormula
+  have hr : PureFormula (fun T ρ ↦ Θ T (Avoid.env (ρ 3) (ρ 4) (ρ 5) (ρ 0))) := by
+    refine (hΘ.reindex (fun | 0 => 3 | 1 => 4 | 2 => 5 | _ => 0)).of_iff fun T _ ρ _ ↦ ?_
+    suffices ρ ∘ (fun | 0 => 3 | 1 => 4 | 2 => 5 | _ => 0 : ℕ → ℕ) =
+        Avoid.env (ρ 3) (ρ 4) (ρ 5) (ρ 0) by rw [this]
+    funext i
+    rcases i with _ | _ | _ | _ <;> rfl
+  have h := (ht.not.and hΘ).or (ht.and (PureFormula.bex_pair 3
+    (.ex ((PureDelta0.isPair 2 4 0).toPureFormula.and hr))))
+  refine ⟨_, h, fun N _ R O B S hB hS ↦ ?_⟩
+  have aux : (∃ f b, ZFSet.pair Hechler.FS B = ZFSet.pair f b ∧
+      ∃ p ∈ N, p = ZFSet.pair f S ∧ Θ N (Avoid.env R S O p)) ↔
+      Θ N (Avoid.env R S O (ZFSet.pair Hechler.FS S)) := by
+    constructor
+    · rintro ⟨f, b, he, p, -, rfl, h⟩
+      rwa [← (ZFSet.pair_inj.mp he).1] at h
+    · exact fun h ↦ ⟨_, _, rfl, _, pair_mem Hechler.FS_mem hS, rfl, h⟩
+  change (¬ (∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅) ∧
+      Θ N (Avoid.env R S O (ZFSet.pair Hechler.FS B)) ∨
+      (∃ x y, ZFSet.pair x y ∈ S ∧ x ≠ ∅) ∧
+      (∃ f b, ZFSet.pair Hechler.FS B = ZFSet.pair f b ∧
+        ∃ p ∈ N, p = ZFSet.pair f S ∧ Θ N (Avoid.env R S O p))) ↔ _
+  rw [aux, hs _ _ _ _ _ hB hS, hs _ _ _ _ _ hS hS]
+  unfold proposalRows
+  split
+  · rename_i hp
+    rw [iff_true_intro hp, not_true_eq_false, false_and, false_or, true_and]
+  · rename_i hp
+    rw [iff_false_intro hp, not_false_eq_true, false_and, or_false, true_and]
+
 /-- The relation `R` on `O` is a copy of Hechler forcing, or the order `S` on `o` with countable
-traces, or a copy of the poset which avoids the ideal given by `B` and `S`, according to the
-relation `S`. -/
+traces, or a copy of the avoiding poset determined by `proposalRows B S` and `S`. -/
 @[expose] def Mixed (N : Set ZFSet.{u}) [TransitiveModel N] (o B t S O R : ZFSet.{u}) : Prop :=
   (S = ∅ ∧ ∃ e ∈ N, Hechler.IsCopy N R O e) ∨
   (S ≠ ∅ ∧ Admissible N t o S ∧ R = pad o S O) ∨
-  (S ≠ ∅ ∧ ¬ Admissible N t o S ∧ ∃ e ∈ N, Avoid.IsCopy (Avoid.small N B S) R O e)
+  (S ≠ ∅ ∧ ¬ Admissible N t o S ∧ ∃ e ∈ N, Avoid.IsCopy (Avoid.small N (proposalRows B S) S) R O e)
 
 private theorem exists_mixed_property : ∃ Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop,
     PureFormula Φ ∧ ∀ (N : Set ZFSet.{u}) [TransitiveModel N] (o B t S O R : ZFSet.{u}), B ∈ N →
       S ∈ N → (Φ N (Avoid.env R S O (ZFSet.pair Hechler.FS (ZFSet.pair (ZFSet.pair Hechler.FS B)
         (ZFSet.pair t o)))) ↔ Mixed N o B t S O R) := by
   obtain ⟨Φ, hΦ, hs⟩ := Hechler.exists_property.{u}
-  obtain ⟨Θ, hΘ, hsΘ⟩ := Avoid.exists_property.{u}
+  obtain ⟨Θ, hΘ, hsΘ⟩ := exists_rows_property.{u}
   -- the variables are `o, t, (t, o), q, _, p, R, S, O`
   have hE := (PureDelta0.isEmpty.{u} 7).toPureFormula
   have hA := pureFormula_adm.{u}.reindex (fun | 0 => 7 | 1 => 0 | _ => 1)
@@ -120,7 +166,8 @@ theorem prod_hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t 
   rcases h with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
   · exact prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hQP hQl he) hT
   · exact hA.linked.pad_prod_hasCCC hoO ht hQP (hQl.trans hR) hTP hTc
-  · exact prod_hasCCC_of_sigmaCentred Q _ (hc.isSigmaCentredIn hB hS hQP hQl he) hT
+  · exact prod_hasCCC_of_sigmaCentred Q _
+      (hc.isSigmaCentredIn (proposalRows_mem hB hS) hS hQP hQl he) hT
 
 /-- The relation is ccc. -/
 theorem hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N) (hS : S ∈ N)
@@ -129,7 +176,8 @@ theorem hasCCC (h : Mixed N (aleph1In N) B t S O R) (hB : B ∈ N) (ht : t ∈ N
   rcases h with ⟨-, e, he, hc⟩ | ⟨-, hA, hR⟩ | ⟨-, -, e, he, hc⟩
   · exact isSigmaCentredIn_implies_hasCCC _ (hc.isSigmaCentredIn hQP hQl he)
   · exact hasCCC_of_prod (hA.linked.pad_prod_hasCCC hoO ht hQP (hQl.trans hR) hTP hTc)
-  · exact isSigmaCentredIn_implies_hasCCC _ (hc.isSigmaCentredIn hB hS hQP hQl he)
+  · exact isSigmaCentredIn_implies_hasCCC _
+      (hc.isSigmaCentredIn (proposalRows_mem hB hS) hS hQP hQl he)
 
 end Mixed
 
@@ -218,7 +266,8 @@ theorem exists_mixed_book (hpow : HasInjectionIn M.carrier
     by_cases hA : Admissible (M.extend _ hK).carrier t (aleph1In M.carrier) S
     · exact ⟨_, pad_mem (hsub ho) hS (hsub I.W_mem), ZFSet.sep_subset,
         (hs _ _ _ _ _ _ _ (hsub hB) hS).mpr (.inr (.inl ⟨hS0, hA, rfl⟩))⟩
-    · obtain ⟨R, hR, hRs, h⟩ := Avoid.exists_isCopy_of_power (hsub I.W_mem) hw hWW' hc2 (hsub hB) hS
+    · obtain ⟨R, hR, hRs, h⟩ := Avoid.exists_isCopy_of_power (hsub I.W_mem) hw hWW' hc2
+        (proposalRows_mem (hsub hB) hS) hS
       exact ⟨R, hR, hRs, (hs _ _ _ _ _ _ _ (hsub hB) hS).mpr (.inr (.inr ⟨hS0, hA, h⟩))⟩
   · exact (hs (M.extend _ hK).carrier _ _ _ _ _ _ (subset_genericExtension _ hK.one_mem hB)
       (eval_apply_mem _ hb hbf hrf hβ hK)).mp ((h β hβ).2 K hK)
@@ -292,7 +341,7 @@ theorem eventuallySplits (hT : HasCCC M.carrier T) {A : ZFSet.{u}} (hA : A ∈ M
   · rw [← h1] at hA hR
     exact hN.robust_of_traces hC (h.stage_hasCCC hrf hB hTP hTc hβ hK)
       (hA.traces.hasCountableTraces_pad (h1 ▸ aleph1In_subset_wide) rfl hR)
-  · exact hc.robust (hsub hB) hS (hsub I.W_mem) he nameValue_subset hC hN
+  · exact hc.robust (proposalRows_mem (hsub hB) hS) hS (hsub I.W_mem) he nameValue_subset hC hN
 
 omit hrf hB hTP hTc in
 /-- A stage at which `raw` names the empty relation uses Hechler forcing. -/
