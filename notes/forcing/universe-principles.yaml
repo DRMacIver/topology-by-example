@@ -173,6 +173,7 @@ rules:
 - {rule: 'TF => ~V', kind: lean}
 - {rule: 'DW => ~A', kind: lean}
 - {rule: 'MA, LCross => B', kind: lean}
+- {rule: 'MA, LCross => Tr', kind: lean}
 - {rule: 'C, TI => K', kind: lean}
 - {rule: 'C, TI => FB', kind: lean}
 - {rule: 'DC => T', kind: lean}

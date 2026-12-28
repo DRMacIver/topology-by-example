@@ -862,6 +862,31 @@ lemma finite_symmDiff_of_mem (hft : ∀ n, ∀ d ∈ cd.D n, pF d ≠ ft) {X Y :
   have := hbound S hS
   omega
 
+include hB hgap in
+/-- Each independent piece supplies a Baire measurable selector on the half with gaps.
+Correctness is required only on inputs whose point belongs to that piece. -/
+theorem half_selectors (hΦ : LiftedHom Φ) (hft : ∀ n, ∀ d ∈ cd.D n, pF d ≠ ft) :
+    ∃ Θ : ℕ → Set ℕ → Set ℕ,
+      (∀ n, ∀ V : Set (Set ℕ), IsOpen V → BaireMeasurableSet {x : Cyl B ∅ ∅ | Θ n x.val ∈ V}) ∧
+      ∀ X, ∀ hX : X ⊆ B, ∀ n, mkPt Φ 𝒥 hB hX ∈ cd.C n → Θ n X =* Φ X := by
+  refine ⟨(fun n X => lex (Zset ft Φ cd a B n) X ∩ Φ B),
+    (fun n V hV => ?_), fun X hX n hn => ?_⟩
+  · refine baireMeasurableSet_preimage_of_mem (g := fun x : Cyl B ∅ ∅ =>
+      lex (Zset ft Φ cd a B n) x.val ∩ Φ B) (fun k => ?_) hV
+    exact (baireMeasurableSet_mem_lex (isClosed_Zset cd a B n)
+      continuous_subtypeVal k).inter
+      (baireMeasurableSet_const _)
+  · have hZ := mem_Zset_of_mem cd ha haP hB hX hn
+    have hlex := lex_mem (isClosed_Zset cd a B n) hZ
+    have hfin := finite_symmDiff_of_mem cd ha hB hgap hft hX hn hlex
+    have h1 : lex (Zset ft Φ cd a B n) X ∩ Φ B =* Φ X ∩ Φ B := by
+      rw [inter_comm]
+      exact hfin
+    have h2 : Φ X =* Φ X ∩ Φ B := by
+      have := hΦ.inter X B
+      rwa [inter_eq_left.2 hX] at this
+    exact h1.trans h2.symm
+
 end Half
 end Local
 
@@ -882,29 +907,42 @@ theorem half_mem_Jsigma (hΦ : LiftedHom Φ) (hft : ∀ n, ∀ d ∈ cd.D n, pF 
       (∀ k, ∀ V : Set (Set ℕ), IsOpen V → BaireMeasurableSet {x : Cyl A ∅ ∅ | Θ k x.val ∈ V}) →
       (∀ B ⊆ A, ∃ k, Θ k B =* Φ B) → A ∈ Jsigma Φ) :
     B ∈ Jsigma Φ := by
-  refine hDf (fun n X => lex (Zset ft Φ cd.toFreeData a B n) X ∩ Φ B)
-    (fun n V hV => ?_) fun X hX => ?_
-  · refine baireMeasurableSet_preimage_of_mem (g := fun x : Cyl B ∅ ∅ =>
-      lex (Zset ft Φ cd.toFreeData a B n) x.val ∩ Φ B) (fun k => ?_) hV
-    exact (baireMeasurableSet_mem_lex (isClosed_Zset cd.toFreeData a B n)
-      continuous_subtypeVal k).inter
-      (baireMeasurableSet_const _)
-  · obtain ⟨n, hn⟩ := cd.cover (mkPt Φ 𝒥 hB hX)
-    have hZ := mem_Zset_of_mem cd.toFreeData ha haP hB hX hn
-    have hlex := lex_mem (isClosed_Zset cd.toFreeData a B n) hZ
-    have hfin := finite_symmDiff_of_mem cd.toFreeData ha hB hgap hft hX hn hlex
-    refine ⟨n, ?_⟩
-    have h1 : lex (Zset ft Φ cd.toFreeData a B n) X ∩ Φ B =* Φ X ∩ Φ B := by
-      rw [inter_comm]
-      exact hfin
-    have h2 : Φ X =* Φ X ∩ Φ B := by
-      have := hΦ.inter X B
-      rwa [inter_eq_left.2 hX] at this
-    exact h1.trans h2.symm
+  obtain ⟨Θ, hc, he⟩ := half_selectors cd.toFreeData ha haP hB hgap hΦ hft
+  refine hDf Θ hc fun X hX => ?_
+  obtain ⟨n, hn⟩ := cd.cover (mkPt Φ 𝒥 hB hX)
+  exact ⟨n, he X hX n hn⟩
 
 end Half
 
 /-! ### Both halves -/
+
+/-- Split the branch into alternate intervals. Each half avoids the odd intervals
+of a shift of the original sequence. -/
+theorem branch_mem_Jsigma_of_halves (hΦ : LiftedHom Φ) {m : ℕ → ℕ} (hm : StrictMono m)
+    (h : ∀ t : ℕ, ∀ B ⊆ 𝒥.branch ft,
+      (∀ j, ∀ p ∈ B, p < m (2 * j + 1 + t) ∨ m (2 * j + 2 + t) ≤ p) → B ∈ Jsigma Φ) :
+    𝒥.branch ft ∈ Jsigma Φ := by
+  set At := 𝒥.branch ft
+  set B₀ := At ∩ ⋃ i, Ico (m (2 * i)) (m (2 * i + 1)) with hB₀_def
+  have hB₀ : B₀ ∈ Jsigma Φ := by
+    refine h 0 B₀ inter_subset_left fun j p hp => ?_
+    obtain ⟨-, hp⟩ := hp
+    obtain ⟨i, hi1, hi2⟩ := mem_iUnion.1 hp
+    rcases le_or_gt i j with hij | hij
+    · exact Or.inl (hi2.trans_le (hm.monotone (show 2 * i + 1 ≤ 2 * j + 1 by omega)))
+    · exact Or.inr ((hm.monotone (show 2 * j + 2 ≤ 2 * i by omega)).trans hi1)
+  have hB₁ : At \ B₀ ∈ Jsigma Φ := by
+    refine h 1 _ sdiff_subset fun j p hp => ?_
+    obtain ⟨hpA, hpB⟩ := hp
+    by_contra h
+    push Not at h
+    refine hpB ⟨hpA, mem_iUnion.2 ⟨j + 1, ?_, ?_⟩⟩
+    · rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring]
+      exact h.1
+    · rw [show 2 * (j + 1) + 1 = 2 * j + 2 + 1 by ring]
+      exact h.2
+  have := union_mem_Jsigma hΦ hB₀ hB₁
+  rwa [union_sdiff_cancel inter_subset_left] at this
 
 /-- **The branch `At` lies in `Jsigma Φ`** (given Step D(f)), for every `ft` that is not the
 branch coordinate of a point of any `D n`. -/
@@ -916,32 +954,9 @@ theorem branch_mem_Jsigma_aux (hΦ : LiftedHom Φ)
   set m := mseq cd.toFreeData ft with hm_def
   have hm : StrictMono m := strictMono_mseq cd.toFreeData hft
   have hmP : ∀ j, MPlus cd.toFreeData ft (m j) (m (j + 1)) := mseq_spec cd.toFreeData hft
-  set At := 𝒥.branch ft
-  set B₀ := At ∩ ⋃ i, Ico (m (2 * i)) (m (2 * i + 1)) with hB₀_def
-  have hB₀ : B₀ ∈ Jsigma Φ := by
-    refine half_mem_Jsigma cd hm hmP inter_subset_left (fun j p hp => ?_) hΦ hft hDf
-    obtain ⟨-, hp⟩ := hp
-    obtain ⟨i, hi1, hi2⟩ := mem_iUnion.1 hp
-    by_contra h
-    push Not at h
-    rcases le_or_gt i j with hij | hij
-    · have := hm.monotone (show 2 * i + 1 ≤ 2 * j + 1 by omega)
-      omega
-    · have := hm.monotone (show 2 * j + 2 ≤ 2 * i by omega)
-      omega
-  have hB₁ : At \ B₀ ∈ Jsigma Φ := by
-    refine half_mem_Jsigma (a := fun j => m (j + 1)) cd (fun i j hij => hm (by omega))
-      (fun j => hmP (j + 1)) sdiff_subset (fun j p hp => ?_) hΦ hft hDf
-    obtain ⟨hpA, hpB⟩ := hp
-    by_contra h
-    push Not at h
-    refine hpB ⟨hpA, mem_iUnion.2 ⟨j + 1, ?_, ?_⟩⟩
-    · rw [show 2 * (j + 1) = 2 * j + 1 + 1 by ring]
-      exact h.1
-    · rw [show 2 * (j + 1) + 1 = 2 * j + 2 + 1 by ring]
-      exact h.2
-  have := union_mem_Jsigma hΦ hB₀ hB₁
-  rwa [union_sdiff_cancel inter_subset_left] at this
+  refine branch_mem_Jsigma_of_halves hΦ hm fun t B hB hgap => ?_
+  exact half_mem_Jsigma (a := fun j => m (j + t)) cd (fun i j hij => hm (by omega))
+    (fun j => by simpa only [Nat.add_right_comm j 1 t] using hmP (j + t)) hB hgap hΦ hft hDf
 
 end Tree
 

@@ -9610,6 +9610,7 @@ public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
 public import TopologyByExample.Theorems.DowCompacta.Space
 public import TopologyByExample.Theorems.FanGuessing.GuidedCapture
+public import TopologyByExample.Theorems.LabelledAutomorphisms.Lift
 public import TopologyByExample.Theorems.SequentialB.LabelledCrossing
 public import TopologyByExample.Theorems.ThinSets.Free
 public import TopologyByExample.Theorems.ThinSets.Perfect

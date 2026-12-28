@@ -31,6 +31,7 @@ rules:
 - {rule: 'OC => J', theorem: TopologyByExample.UniverseProperty.OC_imp_J}
 - {rule: '~NT => J', theorem: TopologyByExample.NSVTowers.tightness_of_no_tower}
 - {rule: 'MA, LCross => B', theorem: TopologyByExample.UniversePrinciple.B_of_labelledCrossing}
+- {rule: 'MA, LCross => Tr', theorem: TopologyByExample.UniversePrinciple.Tr_of_labelledCrossing}
 - {rule: 'MA, NT => ~J', theorem: TopologyByExample.UniverseProperty.MA1_and_NT_imp_not_J}
 - {rule: 'NS, TC, ~BN => ~J', theorem: TopologyByExample.UniverseRules.NS_and_TC_and_not_BN_imp_not_J}
 - {rule: 'WO, NS, Hu => ~J', theorem: TopologyByExample.UniverseRules.WO_and_NS_and_Hu_imp_not_J}
