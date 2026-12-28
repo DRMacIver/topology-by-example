@@ -120,10 +120,11 @@ theorem exists_trace_at_third_on {U : ZFSet.{u}} (hAll : AllPic S) (hGCH : GCHIn
   have h' := hE _ (offsets_succ h₂ ho')
   dsimp only
   intro hQ
-  refine stage_makes hG hAll hGCH hSm hΨ _ _ h' h₂ h₃ ?_ hQ
+  have hStages := hAll.chStages (gchIn_implies_chIn hGCH)
+  refine stage_makes hG hStages hGCH hSm hΨ _ _ h' h₂ h₃ ?_ hQ
   simp only [sUnion_insert_self (isOrdinal_aleph2In.mem h₁),
     sUnion_insert_self (isOrdinal_aleph2In.mem hα),
-    decode_later (B := B) hG hAll hGCH hSm hα h₂ hle, he]
+    decode_later (B := B) hG hStages hGCH hSm hα h₂ hle, he]
 
 /-- **Realising a single-step formula.** For any given relation in the last model,
 at some third stage the formula holds in the next model for its trace, provided

@@ -13,9 +13,10 @@ import TopologyByExample.Forcing.Proper.AlephTwoChain
 /-!
 # Families of reals at the stages of a countable support iteration
 
-Consider a countable support iteration of length `ω₂` over a model of CH whose iterands satisfy
-the isomorphism condition. A set of naturals belongs to the model of a stage if it is read by a
-code with support in this stage. For a family `F` of sets of naturals in the last model we use
+Consider a countable support iteration of proper posets of length `ω₂` with the `ℵ₂`-chain
+condition and CH at all proper initial stages. These assumptions follow from the isomorphism
+condition over a model of CH. A set of naturals belongs to the model of a stage if it is read by
+a code with support in this stage. For a family `F` of sets of naturals in the last model we use
 those members which are forced into `F` by conditions of the stage. An increasing test on the
 sets of naturals which is definable in the last model holds at some stage of uncountable
 cofinality for all sets of naturals of its model.
@@ -23,8 +24,8 @@ cofinality for all sets of naturals of its model.
 The arguments are those for the Laver iteration written by Codex (OpenAI's AI model) under the
 direction of David R. MacIver, stated for all iterations of this kind.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -62,14 +63,14 @@ theorem stage_subset {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
   exact h
 
 /-- The final ω₂ agrees with the length of the iteration. -/
-theorem length_eq (hAll : AllPic S) (hCH : CHIn M.carrier) :
+theorem length_eq_of_chStages (hAll : CHStages S) :
     aleph2In (finalModel hG).carrier = aleph2In M.carrier :=
   proper_and_aleph2CC_preserves_alephNat M _ (hAll.isProper_stage (ZFSet.mem_insert _ _))
-    (hAll.aleph2CC hCH) hG 2
+    hAll.aleph2CC hG 2
 
 /-- A power set of a countable ground set computed at an early stage
 still has size at most ℵ₁ in the full extension. -/
-theorem small (hAll : AllPic S) (hCH : CHIn M.carrier) {α Z : ZFSet.{u}}
+theorem small_of_chStages (hAll : CHStages S) {α Z : ZFSet.{u}}
     (hα : α ∈ aleph2In M.carrier)
     (hz : Z ∈ M.carrier) (hc : IsCountableIn M.carrier Z) :
     HasInjectionIn (finalModel hG).carrier
@@ -89,7 +90,7 @@ theorem small (hAll : AllPic S) (hCH : CHIn M.carrier) {α Z : ZFSet.{u}}
   obtain ⟨e, hem, hei⟩ := hasInjectionIn_trans (powersetIn_mem (hg hz))
     (powersetIn_mem omega_mem) aleph1In_mem
     (hasInjectionIn_powersetIn_of_hasInjectionIn (hg hz) omega_mem hu)
-    (ProperIteration.csIter_ch S hCH hAll hα hk)
+    (hAll.ch hα hk)
   rw [he]
   exact ⟨e, stage_subset hG hα hem, hei⟩
 
@@ -288,46 +289,47 @@ theorem earlier (ha : α ⊆ aleph2In M.carrier) (ho : α.IsOrdinal)
   exact ⟨p, hp, hj, fun _ hi ↦ (ho.mem hb).isTransitive _ hg (hd hi)⟩
 
 /-- The length of the iteration is regular in the full extension. -/
-theorem regular (hAll : AllPic S) (hCH : CHIn M.carrier) :
+theorem regular_of_chStages (hAll : CHStages S) :
     IsRegularCardinalIn (finalModel hG).carrier (aleph2In M.carrier) := by
-  rw [← length_eq hG hAll hCH]
+  rw [← length_eq_of_chStages hG hAll]
   exact (isRegularCardinalIn_cardSuccIn aleph1In_mem isCardinalIn_aleph1In
     (omega_subset_alephNatIn 1)).1
 
 /-- The first uncountable cardinal of the full extension is below the length. -/
-theorem first_lt (hAll : AllPic S) (hCH : CHIn M.carrier) :
+theorem first_lt_of_chStages (hAll : CHStages S) :
     aleph1In (finalModel hG).carrier ∈ aleph2In M.carrier := by
-  rw [← length_eq hG hAll hCH]
+  rw [← length_eq_of_chStages hG hAll]
   exact aleph1In_mem_aleph2In
 
 /-- Every subset of a countable ground set appears in some proper initial extension. -/
-theorem appears (hAll : AllPic S) (hCH : CHIn M.carrier) (hz : Z ∈ M.carrier)
+theorem appears_of_chStages (hAll : CHStages S) (hz : Z ∈ M.carrier)
     (hzc : IsCountableIn M.carrier Z)
     (hx : x ∈ (finalModel hG).carrier) (hsub : x ⊆ Z) :
     ∃ β ∈ aleph2In M.carrier, Appears S G Z x β := by
   obtain ⟨σ, hs, he⟩ := exists_code _ hG hz hx hsub
-  have hc := countablyBounded_of_regular (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
+  have hc := countablyBounded_of_regular (ground_subset hG aleph2In_mem)
+    (regular_of_chStages hG hAll)
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In)
   refine earlier hG (fun _ h ↦ h) isOrdinal_aleph2In aleph2In_mem hc hz hzc hx hsub
     ⟨σ, hs, he, fun _ _ p hp _ _ hi ↦ ?_⟩
   exact ((mem_csIterP S (ZFSet.mem_insert _ _)).mp hp).2.2.1 hi
 
 /-- Bound the reflection stages needed on a family of size at most ℵ₁. -/
-theorem uniform (hAll : AllPic S) (hCH : CHIn M.carrier) (ha : A ∈ (finalModel hG).carrier)
+theorem uniform_of_chStages (hAll : CHStages S) (ha : A ∈ (finalModel hG).carrier)
     (hs : HasInjectionIn (finalModel hG).carrier A (aleph1In (finalModel hG).carrier))
     (hd : Definable2 (finalModel hG).carrier T)
     (h : ∀ x ∈ A, ∃ β ∈ aleph2In M.carrier, T x β)
     (hm : ∀ x ∈ A, ∀ β γ : ZFSet.{u}, β ⊆ γ → T x β → T x γ) :
     ∃ β ∈ aleph2In M.carrier, ∀ x ∈ A, T x β := by
-  obtain ⟨β, hb, hh⟩ := regular_bound (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
-    (first_lt hG hAll hCH) ha hs hd h
+  obtain ⟨β, hb, hh⟩ := regular_bound (ground_subset hG aleph2In_mem) (regular_of_chStages hG hAll)
+    (first_lt_of_chStages hG hAll) ha hs hd h
   refine ⟨β, hb, fun x hx ↦ ?_⟩
   obtain ⟨γ, hg, ht⟩ := hh x hx
   exact hm x hx γ β ((isOrdinal_aleph2In.mem hb).isTransitive _ hg) ht
 
 /-- Reflect an increasing definable test on subsets of a countable ground set
 to a single initial stage of uncountable cofinality. -/
-theorem reflect (hAll : AllPic S) (hCH : CHIn M.carrier) (hz : Z ∈ M.carrier)
+theorem reflect_of_chStages (hAll : CHStages S) (hz : Z ∈ M.carrier)
     (hc : IsCountableIn M.carrier Z) (hd : Definable2 (finalModel hG).carrier T)
     (h : ∀ x ∈ powersetIn (finalModel hG).carrier Z, ∃ β ∈ aleph2In M.carrier, T x β)
     (hm : ∀ x ∈ powersetIn (finalModel hG).carrier Z,
@@ -350,7 +352,7 @@ theorem reflect (hAll : AllPic S) (hCH : CHIn M.carrier) (hz : Z ∈ M.carrier)
     have hsub : A ⊆ U := fun x hx ↦ by
       obtain ⟨hx', hs⟩ := (mem_powersetIn (ground_stage hG hb hz)).mp hx
       exact (mem_powersetIn hz').mpr ⟨stage_subset hG hb hx', hs⟩
-    obtain ⟨γ, hg, hγ⟩ := uniform hG hAll hCH ha (small hG hAll hCH hb hz hc) hd
+    obtain ⟨γ, hg, hγ⟩ := uniform_of_chStages hG hAll ha (small_of_chStages hG hAll hb hz hc) hd
       (fun x hx ↦ h x (hsub hx)) (fun x hx ↦ hm x (hsub hx))
     have hpg : P β γ := fun x hx he ↦ by
       have hs := ((mem_powersetIn hz').mp hx).2
@@ -365,7 +367,7 @@ theorem reflect (hAll : AllPic S) (hCH : CHIn M.carrier) (hz : Z ∈ M.carrier)
         hmono _ _ _ (fun _ hh ↦ ZFSet.mem_insert_of_mem _
           ((isOrdinal_aleph2In.mem hb).isTransitive _ hl hh)) hpg⟩
   obtain ⟨α, ha, hca, hhα⟩ := exists_closure (ground_subset hG aleph2In_mem)
-    (regular hG hAll hCH) (first_lt hG hAll hCH) hP hh
+    (regular_of_chStages hG hAll) (first_lt_of_chStages hG hAll) hP hh
     (fun β _ γ _ δ hd hg ↦ hmono β γ δ ((isOrdinal_aleph2In.mem hd).isTransitive _ hg))
   refine ⟨α, ha, hca, fun x hx ↦ ?_⟩
   obtain ⟨hxa, hs⟩ := (mem_powersetIn (ground_stage hG ha hz)).mp hx
@@ -419,17 +421,18 @@ theorem trace_def (hs : σ ∈ M.carrier) :
       ⟨τ, hτ, ⟨hτ, he⟩, hn, p, (mem_genericSet hG.subset).mpr hp, fun _ h ↦ hd h, hw⟩⟩
 
 /-- Every real in the family belongs to the trace at some proper stage. -/
-theorem trace_eventually (hAll : AllPic S) (hCH : CHIn M.carrier) (hs : σ ∈ M.carrier)
+theorem trace_eventually_of_chStages (hAll : CHStages S) (hs : σ ∈ M.carrier)
     (hn : IsName (full S).P σ) (ha : a ∈ val G σ)
     (has : a ∈ powersetIn (finalModel hG).carrier ZFSet.omega) :
     ∃ α ∈ aleph2In M.carrier, Trace S G σ a α := by
   obtain ⟨ham, hsub⟩ := (mem_powersetIn omega_mem).mp has
-  obtain ⟨β, hb, τ, ht, he, hearly⟩ := appears hG hAll hCH omega_mem
+  obtain ⟨β, hb, τ, ht, he, hearly⟩ := appears_of_chStages hG hAll omega_mem
     (hasInjectionIn_refl omega_mem) ham hsub
   rw [← he] at ha
   obtain ⟨p, hp, hw⟩ := (truth_mem hG (trans (codes_mem _ omega_mem) ht) hs
     (code_name _ omega_mem ht) hn).mp ha
-  have hc := countablyBounded_of_regular (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
+  have hc := countablyBounded_of_regular (ground_subset hG aleph2In_mem)
+    (regular_of_chStages hG hAll)
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In)
   obtain ⟨γ, hg, hd⟩ := bounded_support hG hc (hG.subset hp)
     ((mem_csIterP S (ZFSet.mem_insert _ _)).mp (hG.subset hp)).2.2.1
@@ -478,5 +481,64 @@ theorem trace_early_def (hβ : β ∈ aleph2In M.carrier) (hs : σ ∈ M.carrier
     have ht' := (code_iff (S := S) hβ omega_mem).mpr ⟨ht, hearly⟩
     exact ⟨τ, ht', ⟨ht', (early_val hG hβ omega_mem ht').trans he⟩,
       p, (mem_genericSet hk.subset).mpr ⟨(poset_iff (S := S) hβ).mpr ⟨hG.subset hp, hd⟩, hp⟩, hw⟩
+
+/-! ### Iterations satisfying the isomorphism condition -/
+
+section
+
+variable (hAll : AllPic S) (hCH : CHIn M.carrier)
+include hAll hCH
+
+@[inherit_doc length_eq_of_chStages]
+theorem length_eq : aleph2In (finalModel hG).carrier = aleph2In M.carrier :=
+  length_eq_of_chStages hG (hAll.chStages hCH)
+
+@[inherit_doc small_of_chStages]
+theorem small {α Z : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hz : Z ∈ M.carrier)
+    (hc : IsCountableIn M.carrier Z) :
+    HasInjectionIn (finalModel hG).carrier
+      (powersetIn (stage hG hα).carrier Z) (aleph1In (finalModel hG).carrier) :=
+  small_of_chStages hG (hAll.chStages hCH) hα hz hc
+
+@[inherit_doc regular_of_chStages]
+theorem regular : IsRegularCardinalIn (finalModel hG).carrier (aleph2In M.carrier) :=
+  regular_of_chStages hG (hAll.chStages hCH)
+
+@[inherit_doc first_lt_of_chStages]
+theorem first_lt : aleph1In (finalModel hG).carrier ∈ aleph2In M.carrier :=
+  first_lt_of_chStages hG (hAll.chStages hCH)
+
+@[inherit_doc appears_of_chStages]
+theorem appears (hz : Z ∈ M.carrier) (hzc : IsCountableIn M.carrier Z)
+    (hx : x ∈ (finalModel hG).carrier) (hsub : x ⊆ Z) :
+    ∃ β ∈ aleph2In M.carrier, Appears S G Z x β :=
+  appears_of_chStages hG (hAll.chStages hCH) hz hzc hx hsub
+
+@[inherit_doc uniform_of_chStages]
+theorem uniform (ha : A ∈ (finalModel hG).carrier)
+    (hs : HasInjectionIn (finalModel hG).carrier A (aleph1In (finalModel hG).carrier))
+    (hd : Definable2 (finalModel hG).carrier T)
+    (h : ∀ x ∈ A, ∃ β ∈ aleph2In M.carrier, T x β)
+    (hm : ∀ x ∈ A, ∀ β γ : ZFSet.{u}, β ⊆ γ → T x β → T x γ) :
+    ∃ β ∈ aleph2In M.carrier, ∀ x ∈ A, T x β :=
+  uniform_of_chStages hG (hAll.chStages hCH) ha hs hd h hm
+
+@[inherit_doc reflect_of_chStages]
+theorem reflect (hz : Z ∈ M.carrier) (hc : IsCountableIn M.carrier Z)
+    (hd : Definable2 (finalModel hG).carrier T)
+    (h : ∀ x ∈ powersetIn (finalModel hG).carrier Z, ∃ β ∈ aleph2In M.carrier, T x β)
+    (hm : ∀ x ∈ powersetIn (finalModel hG).carrier Z,
+      ∀ β γ : ZFSet.{u}, β ⊆ γ → T x β → T x γ) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      ∀ x ∈ powersetIn (stage hG hα).carrier Z, T x α :=
+  reflect_of_chStages hG (hAll.chStages hCH) hz hc hd h hm
+
+@[inherit_doc trace_eventually_of_chStages]
+theorem trace_eventually (hs : σ ∈ M.carrier) (hn : IsName (full S).P σ) (ha : a ∈ val G σ)
+    (has : a ∈ powersetIn (finalModel hG).carrier ZFSet.omega) :
+    ∃ α ∈ aleph2In M.carrier, Trace S G σ a α :=
+  trace_eventually_of_chStages hG (hAll.chStages hCH) hs hn ha has
+
+end
 
 end TopologyByExample.Forcing.StageReflect

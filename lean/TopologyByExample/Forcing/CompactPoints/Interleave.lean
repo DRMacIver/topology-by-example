@@ -83,18 +83,38 @@ theorem PreservesChains.interleave (hC : PreservesChains d C) (hR : PreservesCha
 
 /-- Over GCH, small conditions and the `ℵ₂` chain condition imply that the power set
 of `ω₁` is no larger than the continuum once `𝔠 = ℵ₂`. -/
-theorem power_of_small {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
+theorem power_of_small {S : CSIterSpec M (aleph2In M.carrier)} (hAll : CHStages S)
     (hGCH : GCHIn M.carrier) (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G)
     (hc : ContinuumEqAleph2In (finalModel hG).carrier) :
     PowerAleph1EqContinuumIn (finalModel hG).carrier :=
   hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
     (powersetIn_aleph1_le_of_size M _ hGCH (hAll.isProper_stage (ZFSet.mem_insert _ _))
-      (hAll.aleph2CC (gchIn_implies_chIn hGCH)) (hasInjectionIn_trans (ForcingPoset.P_mem _)
+      hAll.aleph2CC (hasInjectionIn_trans (ForcingPoset.P_mem _)
         small_mem aleph2In_mem (hasInjectionIn_of_subset (ForcingPoset.P_mem _) hSm)
           (small_card hGCH)) hG) hc.1
 
 /-- Models with free sets, compact points, free sequences and no Q-set. -/
+theorem interleave_profile_of_chStages (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
+    (hd : d ∈ M.carrier) (hAll : CHStages (interleave B hb C R))
+    (hSm : (full (interleave B hb C R)).P ⊆ PartitionForcing.Small M.carrier)
+    (hChains : Supplies (interleave B hb C R) fun N Q ↦ IndexedRows.ChainPreserving N.carrier Q d)
+    (hr : Supplies R AddsReal)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full (interleave B hb C R)) G) {s b' t c n a P : Bool}
+    (hv : InvariantValues (finalModel hG).carrier s b' t c n a P) :
+    (UniverseProfile.withoutTree false s b' t c n a P).Holds (finalModel hG).carrier ∧
+      ContinuumEqAleph2In (finalModel hG).carrier ∧
+        PointFamiliesFreeIn (finalModel hG).carrier ∧
+          SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
+            SeqCompactPointsFullIn (finalModel hG).carrier := by
+  have hc := hAll.continuumEqAleph2In hG (hB.cofinally_available hb hr)
+  have hQ := not_existsQSetIn_of_chStages hAll hd hChains.stage hG
+  obtain ⟨hT, hPP, hFP, hSQ⟩ := points_of_freeThirds hB hGCH hAll hSm hG
+  exact ⟨hv.holds_withoutTree (continuumEqAleph2In_implies_not_chIn hc)
+    (iff_of_false Bool.false_ne_true (not_not_intro (power_of_small hAll hGCH hSm hG hc))) hT hQ,
+    hc, hPP, hFP, hSQ⟩
+
+@[inherit_doc interleave_profile_of_chStages]
 theorem interleave_profile (hB : IsPointBook M b) (hGCH : GCHIn M.carrier) (hd : d ∈ M.carrier)
     (hC : PreservesChains d C) (hR : PreservesChains d R) (hr : Supplies R AddsReal)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full (interleave B hb C R)) G) {s b' t c n a P : Bool}
@@ -104,15 +124,10 @@ theorem interleave_profile (hB : IsPointBook M b) (hGCH : GCHIn M.carrier) (hd :
         PointFamiliesFreeIn (finalModel hG).carrier ∧
           SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
             SeqCompactPointsFullIn (finalModel hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
   have hS := hC.interleave (B := B) (hb := hb) hR
   have hAll : AllPic (interleave B hb C R) := hS.pic.stage
-  have hSm := hS.small.conditions hAll hCH _ (ZFSet.mem_insert _ _)
-  have hc := hAll.continuumEqAleph2In hCH hG (hB.cofinally_available hb hr)
-  have hQ := not_existsQSetIn_of_chainPreserving hAll hCH hd hS.chains.stage hG
-  obtain ⟨hT, hPP, hFP, hSQ⟩ := points_of_freeThirds hB hGCH hAll hSm hG
-  exact ⟨hv.holds_withoutTree (continuumEqAleph2In_implies_not_chIn hc)
-    (iff_of_false Bool.false_ne_true (not_not_intro (power_of_small hAll hGCH hSm hG hc))) hT hQ,
-    hc, hPP, hFP, hSQ⟩
+  have hStages := hAll.chStages (gchIn_implies_chIn hGCH)
+  exact interleave_profile_of_chStages hB hGCH hd hStages
+    (hS.small.conditions_of_chStages hStages _ (ZFSet.mem_insert _ _)) hS.chains hr hG hv
 
 end TopologyByExample.Forcing.CompactPoints

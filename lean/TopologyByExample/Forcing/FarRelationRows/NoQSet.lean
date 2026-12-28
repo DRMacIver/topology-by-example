@@ -98,9 +98,9 @@ private theorem closedUnder_segments (hc : IsInjection rndBinSeqs ZFSet.omega c)
 end Segments
 
 /-- **No uncountable `Q`-sets.** In the last model of a countable support iteration of length `ω₂`
-of chain preserving posets with the isomorphism condition, over a model of the continuum hypothesis,
-every `Q`-set of reals is countable. -/
-theorem not_existsQSetIn_of_chainPreserving (hAll : AllPic S) (hCH : CHIn M.carrier)
+of chain preserving posets with CH at the proper initial stages and the `ℵ₂`-chain condition, every
+`Q`-set of reals is countable. -/
+theorem not_existsQSetIn_of_chStages (hAll : CHStages S)
     {d : ZFSet.{u}} (hd : d ∈ M.carrier)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
@@ -120,7 +120,7 @@ theorem not_existsQSetIn_of_chainPreserving (hAll : AllPic S) (hCH : CHIn M.carr
     obtain ⟨ζ, hζ, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hζ, hi⟩
   have hp := prod_mem h1 hω
-  obtain ⟨β, hβ, h⟩ := exists_stage_of_subset (hAll.aleph2CC hCH) hG hp
+  obtain ⟨β, hβ, h⟩ := exists_stage_of_subset hAll.aleph2CC hG hp
     (hasInjectionIn_trans hp (prod_mem h1 h1) h1
       (hasInjectionIn_of_subset hp fun z hz ↦ by
         obtain ⟨ζ, hζ, i, hi, rfl⟩ := ZFSet.mem_prod.mp hz
@@ -132,7 +132,7 @@ theorem not_existsQSetIn_of_chainPreserving (hAll : AllPic S) (hCH : CHIn M.carr
   have heβ : aleph1In (stage hG hβ).carrier = aleph1In M.carrier :=
     iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) (generic_upTo hG hβ)
   obtain ⟨A, hA, hAW, w, hw, hwf, hwA, hcatch⟩ := exists_avoiding_pair
-    (ProperIteration.csIter_ch S hCH hAll hβ (generic_upTo hG hβ)) hrβ
+    (hAll.ch hβ (generic_upTo hG hβ)) hrβ
   rw [heβ] at hAW hwf hcatch
   have h1β : aleph1In M.carrier ∈ (stage hG hβ).carrier := ground_stage hG hβ h1
   rw [he] at hxi
@@ -160,6 +160,15 @@ theorem not_existsQSetIn_of_chainPreserving (hAll : AllPic S) (hCH : CHIn M.carr
     exact (ZFSet.mem_sep.mp hb).2
   · rw [he]
     exact hfin
+
+/-- Chain preserving iterands with the isomorphism condition exclude uncountable `Q`-sets. -/
+theorem not_existsQSetIn_of_chainPreserving (hAll : AllPic S) (hCH : CHIn M.carrier)
+    {d : ZFSet.{u}} (hd : d ∈ M.carrier)
+    (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
+      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
+      IndexedRows.ChainPreserving (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) d)
+    (hG : IsGeneric (full S) G) : ¬ ExistsQSetIn (finalModel hG).carrier :=
+  not_existsQSetIn_of_chStages (hAll.chStages hCH) hd hrow hG
 
 /-- **No uncountable `Q`-sets.** In the last model of a countable support iteration of length `ω₂`
 of row preserving posets with the isomorphism condition, over a model of the continuum hypothesis,

@@ -56,22 +56,21 @@ theorem IsPointBook.cofinally_available (hB : IsPointBook M b) (hb : b ∈ M.car
 
 /-- The joint schedule gives all three principles without Souslin trees. -/
 theorem points_of_freeThirds (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
-    (hAll : AllPic (interleave B hb C R))
+    (hAll : CHStages (interleave B hb C R))
     (hSm : (full (interleave B hb C R)).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full (interleave B hb C R)) G) :
     ¬ ExistsBinarySouslinTreeIn (finalModel hG).carrier ∧
       PointFamiliesFreeIn (finalModel hG).carrier ∧
         SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
           SeqCompactPointsFullIn (finalModel hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
   have hA := isFiller_freeThirds (M := M)
-  refine ⟨not_existsBinarySouslinTreeIn_of_smallTree hAll hCH (fun _ h ↦
+  refine ⟨hAll.not_existsBinarySouslinTreeIn_of_smallTree (fun _ h ↦
     hB.cofinally_mixed hb (tasks_mem hb)
       (fun _ ↦ sameStage_tree_of_free)
       hB.isClearBook.notMem_tasks (.inr h)) hG, ?_,
-    (usesPoints_scheduled B hb (tasks_mem hb) (fun _ ↦ hB.isFree_of_mem_tasks) hA).last
+    (usesPoints_scheduled B hb (tasks_mem hb) (fun _ ↦ hB.isFree_of_mem_tasks) hA).last_of_chStages
       hAll hGCH hSm hG⟩
-  refine hAll.pointFamiliesFreeIn_of_offset hCH hG 2 ?_ ?_
+  refine hAll.pointFamiliesFreeIn_of_offset hG 2 ?_ ?_
   · intro i hi β hβ ho
     have hf : ¬ IsFree M β := by
       intro h
@@ -82,7 +81,7 @@ theorem points_of_freeThirds (hB : IsPointBook M b) (hGCH : GCHIn M.carrier)
       (isFiller_reserved hA).total hβ (generic_upTo hG hβ))
   · intro β hβ ho
     have ht : β ∈ thirds M := (ho 2).mpr rfl
-    refine (isFreeing_freeingChoice M).addsFreeSets hAll hCH hSm hβ
+    refine (isFreeing_freeingChoice M).addsFreeSets_of_chStages hAll hSm hβ
       ((sameStage_of_not_isFree hb hB β (fun hf ↦ hf.1.2.2 ht)).trans ?_) (generic_upTo hG hβ)
     exact sameStage_third ho
 

@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Minimality
-public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.ProperIteration.Coordinate
 public import TopologyByExample.Forcing.SequentialModels.NamedOrder
 import TopologyByExample.Forcing.Constructible.Condensation
 import TopologyByExample.Forcing.Iteration.ValuationGraph
@@ -24,8 +24,8 @@ contain `r` and isomorphisms which fix `r`. We achieve this by additional condit
 `ξ ≠ η`, all of which are equivalent to the greatest element: the set of these pairs describes the
 membership relation of the transitive closure of `Q`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -88,6 +88,15 @@ structure IsCopy (R Q : ForcingPoset V) (π : ZFSet.{u}) : Prop where
   onto : ∀ q ∈ Q.P, ∃ a ∈ R.P, apply π a = q
   le_iff : ∀ a ∈ R.P, ∀ b ∈ R.P, R.Le a b ↔ Q.Le (apply π a) (apply π b)
 
+/-- The order `R` satisfies the isomorphism condition for every pair for which `Q` does. -/
+def TransfersPic (Q R : ForcingPoset V) : Prop :=
+  ∀ θ K₁ K₂ h, IsoPair V θ K₁ K₂ h → PicFor Q θ K₁ h → PicFor R θ K₁ h
+
+/-- Pointwise transfer also gives the unrestricted isomorphism condition. -/
+theorem TransfersPic.isPicIn {Q R : ForcingPoset V} (ht : TransfersPic Q R) (hQ : IsPicIn V Q) :
+    IsPicIn V R :=
+  fun θ K₁ K₂ h H ↦ ht θ K₁ K₂ h H (hQ θ K₁ K₂ h H)
+
 namespace IsCopy
 
 /-- The identity witnesses that an order is a copy of itself. -/
@@ -135,64 +144,68 @@ theorem isGeneric {H : Set ZFSet.{u}} (hH : IsGeneric R H) :
     obtain ⟨haR, d, hd, had⟩ := ZFSet.mem_sep.mp haD
     exact ⟨d, ⟨a, ha, (C.pair_iff haR).mp had⟩, hd⟩
 
-/-- The isomorphism condition passes to a copy from which the poset and the map are definable. -/
-theorem isPicIn (hQ : IsPicIn V Q)
+/-- If the set of all sets of conditions of a copy is hereditarily small, then so is that of the
+poset. -/
+theorem powerset_mem {θ : ZFSet.{u}} (hθ : θ ∈ V) (hr : IsRegularCardinalIn V θ)
+    (hω : ZFSet.omega.{u} ∈ θ) (hs : powersetIn V R.P ∈ heredCardLtIn V θ)
+    (hQ : Q.P ∈ heredCardLtIn V θ) : powersetIn V Q.P ∈ heredCardLtIn V θ := by
+  have hPR := powersetIn_mem R.P_mem
+  have hPQ := powersetIn_mem Q.P_mem
+  have hπV := C.mem
+  have hPV := R.P_mem
+  refine mem_heredCardLtIn_of_subset hθ hr hω hPQ (fun c hc ↦ ?_) ?_
+  · obtain ⟨hcV, hcs⟩ := (mem_powersetIn Q.P_mem).mp hc
+    exact subset_mem_heredCardLtIn_of_mem hθ hr.1 hcV hQ hcs
+  obtain ⟨-, μ, hμ, hi⟩ := (mem_heredCardLtIn hθ hr.1).mp hs
+  refine ⟨μ, hμ, hasInjectionIn_trans hPQ hPR (trans hθ hμ) ?_
+    (hasInjectionIn_trans hPR (tc_mem hPR) (trans hθ hμ)
+      (hasInjectionIn_of_subset hPR (subset_tc _)) hi)⟩
+  let E (c d : ZFSet.{u}) : Prop := ∀ a ∈ R.P, a ∈ d ↔ ∃ q ∈ c, ZFSet.pair a q ∈ π
+  have hE {c d : ZFSet.{u}} (h : ZFSet.pair c d ∈ ZFSet.pairSep E (powersetIn V Q.P)
+      (powersetIn V R.P)) : d ∈ powersetIn V R.P ∧ E c d := by
+    obtain ⟨_, -, _, hd, heq, h⟩ := ZFSet.mem_pairSep.mp h
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
+    exact ⟨hd, h⟩
+  refine ⟨ZFSet.pairSep E (powersetIn V Q.P) (powersetIn V R.P),
+    pairSep_mem (by unfold E; zfdef) hPQ hPR, ⟨fun z hz ↦ by
+      obtain ⟨c, hc, d, hd, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
+      exact ZFSet.pair_mem_prod.mpr ⟨hc, hd⟩, fun c hc ↦ ?_⟩, fun c hc c' hc' d _ h h' ↦ ?_⟩
+  · have hcV := ((mem_powersetIn Q.P_mem).mp hc).1
+    have hE' : E c (ZFSet.sep (fun a ↦ ∃ q ∈ c, ZFSet.pair a q ∈ π) R.P) := fun a ha ↦
+      ZFSet.mem_sep.trans (and_iff_right ha)
+    refine ⟨_, ZFSet.mem_pairSep.mpr ⟨c, hc, _, (mem_powersetIn R.P_mem).mpr
+      ⟨sep_mem_of_definable (by zfdef) R.P_mem, ZFSet.sep_subset⟩, rfl, hE'⟩, fun d hd ↦ ?_⟩
+    obtain ⟨hd', h⟩ := hE hd
+    ext a
+    constructor
+    · intro ha
+      have haP := ((mem_powersetIn R.P_mem).mp hd').2 ha
+      exact (hE' a haP).mpr ((h a haP).mp ha)
+    · intro ha
+      have haP := (ZFSet.mem_sep.mp ha).1
+      exact (h a haP).mpr ((hE' a haP).mp ha)
+  · have hsub {c c' : ZFSet.{u}} (hc : c ∈ powersetIn V Q.P) (h : E c d) (h' : E c' d) :
+        c ⊆ c' := by
+      intro q hq
+      obtain ⟨a, ha, rfl⟩ := C.onto q (((mem_powersetIn Q.P_mem).mp hc).2 hq)
+      obtain ⟨q', hq', h1⟩ := (h' a ha).mp ((h a ha).mpr ⟨_, hq, (C.pair_iff ha).mpr rfl⟩)
+      exact ((C.pair_iff ha).mp h1) ▸ hq'
+    exact subset_antisymm (hsub hc (hE h).2 (hE h').2) (hsub hc' (hE h').2 (hE h).2)
+
+/-- A definable copy inherits the isomorphism condition for each individual pair. -/
+theorem transfersPic
     (hd : ∀ θ K₁ K₂ h, IsoPair V θ K₁ K₂ h → powersetIn V R.P ∈ heredCardLtIn V θ →
       R.P ∈ K₁ → R.le ∈ K₁ → apply h R.P = R.P → apply h R.le = R.le →
         (π ∈ K₁ ∧ apply h π = π) ∧ (Q.P ∈ K₁ ∧ apply h Q.P = Q.P) ∧
           Q.le ∈ K₁ ∧ apply h Q.le = Q.le) :
-    IsPicIn V R := by
-  intro θ K₁ K₂ h H hs hP hl hfP hfl p hp hpK
+    TransfersPic Q R := by
+  intro θ K₁ K₂ h H hQ hs hP hl hfP hfl p hp hpK
   obtain ⟨⟨hπ, hπf⟩, ⟨hA, hAf⟩, hL, hLf⟩ := hd θ K₁ K₂ h H hs hP hl hfP hfl
   have hθ := H.mem
   have hr := H.regular
   have hHt := heredCardLtIn_isTransitive hθ hr.1
   have hAH := H.left.2.2.1 hA
-  -- The set of all sets of conditions of `Q` is small.
-  have hsQ : powersetIn V Q.P ∈ heredCardLtIn V θ := by
-    have hPR := powersetIn_mem R.P_mem
-    have hPQ := powersetIn_mem Q.P_mem
-    refine mem_heredCardLtIn_of_subset hθ hr H.omega hPQ (fun c hc ↦ ?_) ?_
-    · obtain ⟨hcV, hcs⟩ := (mem_powersetIn Q.P_mem).mp hc
-      exact subset_mem_heredCardLtIn_of_mem hθ hr.1 hcV hAH hcs
-    obtain ⟨-, μ, hμ, hi⟩ := (mem_heredCardLtIn hθ hr.1).mp hs
-    refine ⟨μ, hμ, hasInjectionIn_trans hPQ hPR (trans hθ hμ) ?_
-      (hasInjectionIn_trans hPR (tc_mem hPR) (trans hθ hμ)
-        (hasInjectionIn_of_subset hPR (subset_tc _)) hi)⟩
-    have hπV := C.mem
-    have hPV := R.P_mem
-    let E (c d : ZFSet.{u}) : Prop := ∀ a ∈ R.P, a ∈ d ↔ ∃ q ∈ c, ZFSet.pair a q ∈ π
-    refine ⟨ZFSet.pairSep E (powersetIn V Q.P) (powersetIn V R.P),
-      pairSep_mem (by unfold E; zfdef) hPQ hPR, ⟨fun z hz ↦ by
-        obtain ⟨c, hc, d, hd, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-        exact ZFSet.pair_mem_prod.mpr ⟨hc, hd⟩, fun c hc ↦ ?_⟩, fun c hc c' hc' d _ h h' ↦ ?_⟩
-    · have hcV := ((mem_powersetIn Q.P_mem).mp hc).1
-      have hE : E c (ZFSet.sep (fun a ↦ ∃ q ∈ c, ZFSet.pair a q ∈ π) R.P) := fun a ha ↦
-        ZFSet.mem_sep.trans (and_iff_right ha)
-      refine ⟨_, ZFSet.mem_pairSep.mpr ⟨c, hc, _, (mem_powersetIn R.P_mem).mpr
-        ⟨sep_mem_of_definable (by zfdef) R.P_mem, ZFSet.sep_subset⟩, rfl, hE⟩, fun d hd ↦ ?_⟩
-      obtain ⟨_, -, d', hd', heq, h⟩ := ZFSet.mem_pairSep.mp hd
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-      ext a
-      constructor
-      · intro ha
-        have haP := ((mem_powersetIn R.P_mem).mp hd').2 ha
-        exact (hE a haP).mpr ((h a haP).mp ha)
-      · intro ha
-        have haP := (ZFSet.mem_sep.mp ha).1
-        exact (h a haP).mpr ((hE a haP).mp ha)
-    · have hE {c : ZFSet.{u}} (h : ZFSet.pair c d ∈ ZFSet.pairSep E (powersetIn V Q.P)
-          (powersetIn V R.P)) : E c d := by
-        obtain ⟨_, -, _, -, heq, h⟩ := ZFSet.mem_pairSep.mp h
-        obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
-        exact h
-      have hsub {c c' : ZFSet.{u}} (hc : c ∈ powersetIn V Q.P) (h : E c d) (h' : E c' d) :
-          c ⊆ c' := by
-        intro q hq
-        obtain ⟨a, ha, rfl⟩ := C.onto q (((mem_powersetIn Q.P_mem).mp hc).2 hq)
-        obtain ⟨q', hq', h1⟩ := (h' a ha).mp ((h a ha).mpr ⟨_, hq, (C.pair_iff ha).mpr rfl⟩)
-        exact ((C.pair_iff ha).mp h1) ▸ hq'
-      exact subset_antisymm (hsub hc (hE h) (hE h')) (hsub hc' (hE h') (hE h))
+  have hsQ := C.powerset_mem hθ hr H.omega hs hAH
   -- The isomorphism commutes with the map.
   have hm {a : ZFSet.{u}} (ha : a ∈ K₁) (haP : a ∈ R.P) : apply π a ∈ K₁ ∧ apply h a ∈ R.P ∧
       apply h (apply π a) = apply π (apply h a) := by
@@ -211,7 +224,7 @@ theorem isPicIn (hQ : IsPicIn V Q)
     rw [hfP] at h1
     rw [hπf] at h2
     exact ⟨hq, h1, ((C.pair_iff h1).mp h2).symm⟩
-  obtain ⟨q, hqp, ⟨hq, hgen⟩, hmove⟩ := hQ θ K₁ K₂ h H hsQ hA hL hAf hLf _ (C.map_mem hp)
+  obtain ⟨q, hqp, ⟨hq, hgen⟩, hmove⟩ := hQ hsQ hA hL hAf hLf _ (C.map_mem hp)
     (hm hpK hp).1
   obtain ⟨a, ha, rfl⟩ := C.onto q hq
   refine ⟨a, (C.le_iff a ha p hp).mpr hqp, ⟨ha, fun D hD hDs hDd r hra ↦ ?_⟩,
@@ -246,6 +259,15 @@ theorem isPicIn (hQ : IsPicIn V Q)
   · obtain ⟨h1, h2, h3⟩ := hm hb hbP
     refine (C.le_iff v hva.mem_left _ h2).mpr (h3 ▸ hmove _ h1 (C.map_mem hbP) _
       ((C.le_iff v hva.mem_left a ha).mp hva) ((C.le_iff v hva.mem_left b hbP).mp hvb))
+
+/-- The isomorphism condition passes to a copy from which the poset and the map are definable. -/
+theorem isPicIn (hQ : IsPicIn V Q)
+    (hd : ∀ θ K₁ K₂ h, IsoPair V θ K₁ K₂ h → powersetIn V R.P ∈ heredCardLtIn V θ →
+      R.P ∈ K₁ → R.le ∈ K₁ → apply h R.P = R.P → apply h R.le = R.le →
+        (π ∈ K₁ ∧ apply h π = π) ∧ (Q.P ∈ K₁ ∧ apply h Q.P = Q.P) ∧
+          Q.le ∈ K₁ ∧ apply h Q.le = Q.le) :
+    IsPicIn V R :=
+  (C.transfersPic hd).isPicIn hQ
 
 end IsCopy
 

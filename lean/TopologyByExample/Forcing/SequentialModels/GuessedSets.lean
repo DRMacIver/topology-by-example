@@ -12,20 +12,20 @@ public import TopologyByExample.Forcing.SequentialModels.GroundBound
 /-!
 # Guessing subsets of the last model at intermediate stages
 
-Consider a countable support iteration of length `ω₂` over a model with `CH` and the diamond
-principle for stationary systems, and suppose that the iterands satisfy the isomorphism condition
-and that the iteration has at most `ℵ₂` conditions. Let `Z` be a set in the ground model with an
-injection `i` into `ω₂`. We construct in the ground model a sequence of names `ν(α)` such that
+Consider a countable support iteration of proper posets of length `ω₂` over a model with diamond
+for stationary systems. Assume CH at every proper initial stage and the `ℵ₂`-chain condition for
+the full iteration, which has at most `ℵ₂` conditions. Let `Z` be a set in the ground model with
+an injection `i` into `ω₂`. We construct in the ground model a sequence of names `ν(α)` such that
 `ν(α)` is a name for the forcing of the first `α` stages and the following holds. For each subset
-`X` of `Z` in the last model and each increasing definable test on `ω₂` there is a stage `α` closed
-under the test at which the value of `ν(α)` is the set of all `z ∈ X` with `i(z) < α`. Moreover all
-countable subsets of `α` are bounded in `α`.
+`X` of `Z` in the last model and each increasing definable test on `ω₂` there is a stage `α`
+closed under the test at which the value of `ν(α)` is the set of all `z ∈ X` with `i(z) < α`.
+Moreover all countable subsets of `α` are bounded in `α`.
 
 This is the usual way to anticipate a set of reals of the last model by its intersection with an
 intermediate model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -172,7 +172,7 @@ is in the guessed set. Only the part of `c` below `α` is used. -/
 
 /-- **Guessing subsets of the last model.** The sequence `g` and the pairing function `e` do not
 depend on the iteration. -/
-theorem exists_guessing_names (hAll : AllPic S) (hCH : CHIn M.carrier) {Z i e g c : ZFSet.{u}}
+theorem exists_guessing_names (hAll : CHStages S) {Z i e g c : ZFSet.{u}}
     (hg : g ∈ M.carrier) (hgg : IsGuessingSequence M.carrier g)
     (he : e ∈ M.carrier) (hee : IsPairing M.carrier e) (hc : c ∈ M.carrier)
     (hcf : ZFSet.IsFunc (aleph2In M.carrier) (full S).P c)
@@ -249,7 +249,7 @@ theorem exists_guessing_names (hAll : AllPic S) (hCH : CHIn M.carrier) {Z i e g 
   let N := (finalModel hG).carrier
   have hsub : M.carrier ⊆ N := ground_subset hG
   have hκN := hsub hκ
-  have hreg : IsRegularCardinalIn N κ := regular hG hAll hCH
+  have hreg : IsRegularCardinalIn N κ := regular_of_chStages hG hAll
   have h1N : aleph1In M.carrier ∈ κ := aleph1In_mem_aleph2In
   have hP : IsProperIn M.carrier (full S) := hAll.isProper_stage (ZFSet.mem_insert _ _)
   have hGN : genericSet (full S) G ∈ N := genericSet_mem_genericExtension _ hG.toIsFilter
@@ -306,7 +306,7 @@ theorem exists_guessing_names (hAll : AllPic S) (hCH : CHIn M.carrier) {Z i e g 
         (h₁ ρ hρ) (h₂ ρ hρ))
       (exists_and_of_mono hκo (fun y _ y' _ ↦ hT₃m ρ y y') (hQm ρ hρ) (h₃ ρ hρ) (hQe ρ hρ))
   -- The guess.
-  obtain ⟨m, hm, hmf, hmH⟩ := exists_ground_bound (full S) (hAll.aleph2CC hCH) hG hH hHe
+  obtain ⟨m, hm, hmf, hmH⟩ := exists_ground_bound (full S) hAll.aleph2CC hG hH hHe
   obtain ⟨α, hα, hαb, hαc, hαg⟩ := hguess f hf hff
     (fun ρ y ↦ ∀ v ∈ κ, ZFSet.pair ρ v ∈ m → v ⊆ y) (by zfdef) (exists_above hmf)
     fun x _ y _ z hz hyz h v hv hxv ↦ (h v hv hxv).trans ((hκo.mem hz).isTransitive _ hyz)

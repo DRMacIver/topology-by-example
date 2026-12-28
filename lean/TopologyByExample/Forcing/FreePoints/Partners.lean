@@ -26,8 +26,8 @@ The bookkeeping functions which we use have no task at the limit stages. If a fr
 used at the even stages without a task, then in the last model every point family has an uncountable
 free set of points.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -94,19 +94,27 @@ theorem preservesLines (hJ : IsFreeing J) (C Ω B X : ZFSet.{u}) :
 
 /-- **Free sets at a stage.** A stage of an iteration with small conditions at which a freeing
 iterand is used adds uncountable free sets of points to all point families. -/
-theorem addsFreeSets (hJ : IsFreeing J) (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem addsFreeSets_of_chStages (hJ : IsFreeing J) (hAll : CHStages S)
     (hS : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
     {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (h : SameStage S J β) {K : Set ZFSet.{u}}
     (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K) :
     AddsFreeSets (M.extend _ hK) ((csIterStageQ M S hβ).eval hK) := by
   have hκ := ZFSet.mem_insert (aleph2In M.carrier) (aleph2In M.carrier)
   have hβ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hβ
-  exact hJ.free β hβ _ rfl (csIter_stage_hasAleph2CC S (hAll.aleph2CC hCH) hβ')
+  exact hJ.free β hβ _ rfl (csIter_stage_hasAleph2CC S hAll.aleph2CC hβ')
     ((csIterP_mono S (csIter_mem_M S hβ') (csIter_mem_M S hκ) (csIter_subset_kappa S hβ')).trans
       hS) _ ((csIterStageQ_QP _ hβ).trans (congrFun₂ h.qp _ _))
     ((csIterStageQ_Qle _ hβ).trans (congrFun₂ h.qle _ _))
     ((csIterStageQ_Qone _ hβ).trans (congrFun₂ h.qone _ _)) K hK
     (ProperIteration.iter_aleph1 hAll.proper hβ' hK)
+
+@[inherit_doc addsFreeSets_of_chStages]
+theorem addsFreeSets (hJ : IsFreeing J) (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hS : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
+    {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (h : SameStage S J β) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)) K) :
+    AddsFreeSets (M.extend _ hK) ((csIterStageQ M S hβ).eval hK) :=
+  hJ.addsFreeSets_of_chStages (hAll.chStages hCH) hS hβ h hK
 
 /-- **Point families after an iteration with bookkeeping.** If a freeing iterand is used at the even
 stages without a task, then every point family of the last model has an uncountable free set of

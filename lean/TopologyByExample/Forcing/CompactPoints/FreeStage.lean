@@ -69,7 +69,7 @@ theorem mem_of_mem_decodeRel {U α z : ZFSet.{u}} {G : Set ZFSet.{u}} (hU : Uses
 /-- **Free sequences for the guessed families.** If the relation guessed at a stage without a
 largest element describes a sequentially compact family which omits the point of an ultrafilter,
 then the relation of being far which it describes has a free sequence in the last model. -/
-theorem UsesPoints.freesGuesses {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : AllPic S)
+theorem UsesPoints.freesGuesses {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : CHStages S)
     (hGCH : GCHIn M.carrier) (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) : FreesGuesses B hG := by
   intro α hα hl C p hC hp hS
@@ -138,13 +138,21 @@ theorem UsesPoints.freesGuesses {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : 
   · simp only [threeBack, twoBack, hu4, hu3, hu2, hu1]
 
 /-- The free sequences and compact points principles in the same extension. -/
-theorem UsesPoints.last {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : AllPic S)
+theorem UsesPoints.last_of_chStages {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : CHStages S)
     (hGCH : GCHIn M.carrier) (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
       SeqCompactPointsFullIn (finalModel hG).carrier :=
   ⟨hU.toUsesFree.splittingFarHasFreeSequenceIn hAll hGCH hSm hG,
-    seqCompactPointsFullIn_of_freesGuesses hAll hGCH hSm hG (hU.freesGuesses hAll hGCH hSm hG)⟩
+    seqCompactPointsFullIn_of_chStages hAll hGCH hSm hG (hU.freesGuesses hAll hGCH hSm hG)⟩
+
+@[inherit_doc UsesPoints.last_of_chStages]
+theorem UsesPoints.last {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : AllPic S)
+    (hGCH : GCHIn M.carrier) (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
+    SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
+      SeqCompactPointsFullIn (finalModel hG).carrier :=
+  hU.last_of_chStages (hAll.chStages (gchIn_implies_chIn hGCH)) hGCH hSm hG
 
 /-- The schedule using small copies of the chosen orders. -/
 theorem usesPoints_points (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q)
@@ -169,7 +177,8 @@ theorem hasFreeSequenceOver_points (hA : Supplies A fun N Q ↦ IsPicIn N.carrie
     (hp : p = powersetIn (stage hG hα).carrier ZFSet.omega)
     (hS : Omits (stage hG hα).carrier (relOf p C) (famOf p C) (ultOf p C)) :
     HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier (relOf p C) :=
-  (usesPoints_points hA hGCH).freesGuesses (allPic_points hA) hGCH (small_points hA hGCH) hG
+  (usesPoints_points hA hGCH).freesGuesses ((allPic_points hA).chStages (gchIn_implies_chIn hGCH))
+    hGCH (small_points hA hGCH) hG
     α hα hl C p hC hp hS
 
 end TopologyByExample.Forcing.CompactPoints

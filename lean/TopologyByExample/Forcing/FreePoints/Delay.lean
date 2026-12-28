@@ -58,14 +58,14 @@ variable {M : CTM.{u}}
 variable {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
 /-- Free sets at a fixed offset suffice when the preceding stages add no sequences. -/
-theorem AllPic.pointFamiliesFreeIn_of_offset (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem CHStages.pointFamiliesFreeIn_of_offset (hAll : CHStages S)
     (hG : IsGeneric (full S) G) (n : ℕ)
     (hpre : ∀ i < n, ∀ β (hβ : β ∈ aleph2In M.carrier), (∀ k, β ∈ offsets M k ↔ i = k) →
       NoSequences (stage hG hβ) ((csIterStageQ M S hβ).eval (generic_upTo hG hβ)))
     (hpost : ∀ β (hβ : β ∈ aleph2In M.carrier), (∀ k, β ∈ offsets M k ↔ n = k) →
       AddsFreeSets (stage hG hβ) ((csIterStageQ M S hβ).eval (generic_upTo hG hβ))) :
     PointFamiliesFreeIn (finalModel hG).carrier := by
-  refine hAll.pointFamiliesFreeIn hCH hG fun α hα hb T hT F hF hTF ↦ ?_
+  refine hAll.pointFamiliesFreeIn hG fun α hα hb T hT F hF hTF ↦ ?_
   have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
     (ground_subset hG (trans (M := M.carrier) aleph2In_mem hα)) hb
   have step (i : ℕ) (hi : i ≤ n) : ∃ β, ∃ hβ : β ∈ aleph2In M.carrier,
@@ -85,13 +85,23 @@ theorem AllPic.pointFamiliesFreeIn_of_offset (hAll : AllPic S) (hCH : CHIn M.car
   have hs := insert_self_mem_aleph2In hβ
   obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ hs
   obtain ⟨D, hD, hDT, hc, hf⟩ := hpost β hβ ho
-    (csIter_ch S hCH hAll hβ (generic_upTo hG hβ)) T hT F hF hTF H hH
+    (hAll.ch hβ (generic_upTo hG hβ)) T hT F hF hTF H hH
   rw [← he] at hD hc
   have hsub := stage_subset hG hs
   refine ⟨D, hsub hD, hDT, fun hDc ↦ ?_, hf⟩
   obtain ⟨e, he, hei⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hD hc
   have he' : HasInjectionIn (finalModel hG).carrier (aleph1In (finalModel hG).carrier) D :=
-    ⟨e, hsub he, stage_aleph1In_eq hG hAll hs ▸ hei⟩
+    ⟨e, hsub he, stage_aleph1In_eq_of_proper hG hAll.proper hs ▸ hei⟩
   exact not_isCountableIn_aleph1In (hasInjectionIn_trans aleph1In_mem (hsub hD) omega_mem he' hDc)
+
+@[inherit_doc CHStages.pointFamiliesFreeIn_of_offset]
+theorem AllPic.pointFamiliesFreeIn_of_offset (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hG : IsGeneric (full S) G) (n : ℕ)
+    (hpre : ∀ i < n, ∀ β (hβ : β ∈ aleph2In M.carrier), (∀ k, β ∈ offsets M k ↔ i = k) →
+      NoSequences (stage hG hβ) ((csIterStageQ M S hβ).eval (generic_upTo hG hβ)))
+    (hpost : ∀ β (hβ : β ∈ aleph2In M.carrier), (∀ k, β ∈ offsets M k ↔ n = k) →
+      AddsFreeSets (stage hG hβ) ((csIterStageQ M S hβ).eval (generic_upTo hG hβ))) :
+    PointFamiliesFreeIn (finalModel hG).carrier :=
+  (hAll.chStages hCH).pointFamiliesFreeIn_of_offset hG n hpre hpost
 
 end TopologyByExample.Forcing.ProperIteration

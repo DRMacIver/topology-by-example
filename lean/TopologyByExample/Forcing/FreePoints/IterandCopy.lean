@@ -138,7 +138,7 @@ theorem exists_copy_of_size (hκ : κ ∈ V) (Q : ForcingPoset V)
     exact ⟨fun h ↦ h.2.1, fun h ↦ ⟨(ZFSet.mem_sep.mp h).1, h, h,
       Q.le_refl _ (apply_mem_codomain L.isFunc_standsMap h)⟩⟩
   refine ⟨_, codedOrder_mem hκ hs, L.isOrderOn, (FarRelationRows.copyF_iff (pairs_mem hκ)
-    (codedOrder_mem hκ hs) L.isOrderOn Q).mpr ⟨⟨_, C⟩, fun h ↦ C.isPicIn h ?_,
+    (codedOrder_mem hκ hs) L.isOrderOn Q).mpr ⟨⟨_, C⟩, C.transfersPic ?_,
       fun h ↦ FarRelationRows.totallyProper_of_copy C h ?_⟩⟩ <;>
   · rw [hP]
     exact fun θ K₁ K₂ h H _ h2 _ h3 _ ↦ definable_copy hκ hs L H h2 h3

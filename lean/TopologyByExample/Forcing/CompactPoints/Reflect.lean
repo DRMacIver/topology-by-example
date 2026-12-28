@@ -21,8 +21,8 @@ closed under the choice of four witnesses: a set between two far sets, an index 
 number, a subsequence and an index of its limit for each sequence of indices, and for each index
 two far sets which separate its ultrafilter from `z`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -87,7 +87,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
 /-- **Reflection of an increasing test.** An increasing definable test which is satisfied for each
 subset of a countable set of the ground model at some stage is satisfied by one stage for all those
 subsets which belong to an intermediate model. -/
-theorem exists_bound_sets (hAll : AllPic S) (hCH : CHIn M.carrier) {Z : ZFSet.{u}}
+theorem exists_bound_sets (hAll : CHStages S) {Z : ZFSet.{u}}
     (hZ : Z ∈ M.carrier) (hZc : IsCountableIn M.carrier Z) {T : ZFSet.{u} → ZFSet.{u} → Prop}
     (hd : Definable2 (finalModel hG).carrier T)
     (hm : ∀ a, ∀ y y' : ZFSet.{u}, y ⊆ y' → T a y → T a y')
@@ -99,8 +99,9 @@ theorem exists_bound_sets (hAll : AllPic S) (hCH : CHIn M.carrier) {Z : ZFSet.{u
   have hZN := ground_subset hG hZ
   have hA : powersetIn (stage hG hρ).carrier Z ∈ (finalModel hG).carrier :=
     stage_subset hG hρ (powersetIn_mem hZs)
-  obtain ⟨y, hy, h'⟩ := exists_common_of_mono (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
-    (first_lt hG hAll hCH) hA (small hG hAll hCH hρ hZ hZc) hd
+  obtain ⟨y, hy, h'⟩ := exists_common_of_mono (ground_subset hG aleph2In_mem)
+    (regular_of_chStages hG hAll) (first_lt_of_chStages hG hAll) hA
+    (small_of_chStages hG hAll hρ hZ hZc) hd
     (fun a _ y _ y' _ hyy ↦ hm a y y' hyy) fun a ha ↦ by
       obtain ⟨ha, hs⟩ := (mem_powersetIn hZs).mp ha
       exact h a ((mem_powersetIn hZN).mpr ⟨stage_subset hG hρ ha, hs⟩)
@@ -122,7 +123,7 @@ stage `α` is a set `C` with `D α C`. -/
 
 /-- **A counterexample of the last model is a counterexample in some intermediate model**, if the
 relation which describes it is reflected. -/
-theorem exists_stage_points_of (hAll : AllPic S) (hCH : CHIn M.carrier) {R F z : ZFSet.{u}}
+theorem exists_stage_points_of (hAll : CHStages S) {R F z : ZFSet.{u}}
     (h : IsCounterexample (finalModel hG).carrier R F z) {D : ZFSet.{u} → ZFSet.{u} → Prop}
     (hν : Reflects hG (codeRel (powersetIn (finalModel hG).carrier ZFSet.omega) R F z) D)
     (hR : R ∈ (finalModel hG).carrier) (hF : F ∈ (finalModel hG).carrier)
@@ -152,7 +153,7 @@ theorem exists_stage_points_of (hAll : AllPic S) (hCH : CHIn M.carrier) {R F z :
   have hAm {x β β' : ZFSet.{u}} (h : β ⊆ β') (h' : A x β) : A x β' := Appears.mono h' h
   have hAe {x : ZFSet.{u}} (hx : x ∈ P) : ∃ β ∈ κ, A x β :=
     let ⟨h, h'⟩ := (mem_powersetIn hωN).mp hx
-    appears hG hAll hCH hω hωc h h'
+    appears_of_chStages hG hAll hω hωc h h'
   -- Two sets appear at a common stage.
   have hAe₂ {x x' : ZFSet.{u}} (hx : x ∈ P) (hx' : x' ∈ P) : ∃ β ∈ κ, A x β ∧ A x' β :=
     exists_and_of_mono hκo (fun y _ y' _ h h' ↦ hAm h h') (fun y _ y' _ h h' ↦ hAm h h') (hAe hx)
@@ -219,12 +220,12 @@ theorem exists_stage_points_of (hAll : AllPic S) (hCH : CHIn M.carrier) {R F z :
     fun a ha haρ ↦ hm₄ a y y' h (h' a ha haρ)
   have hQ₁ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, Q₁ ρ y := by
     have hρN : ρ ∈ N := ground_subset hG (trans aleph2In_mem hρ)
-    refine exists_bound_sets hG hAll hCH hω hωc
+    refine exists_bound_sets hG hAll hω hωc
       (T := fun a y ↦ a ∈ P → ∀ b ∈ P, A b ρ → T₁ a b y)
       (by zfdef [hA, hT₁]) (fun a y y' h h' ha b hb hbρ ↦ hm₁ a b y y' h (h' ha b hb hbρ))
       (fun a ha ↦ ?_) hρ |>.imp fun y h ↦ ⟨h.1, fun a ha haρ ↦ h.2 a ha haρ ha⟩
     have haN := trans hP ha
-    obtain ⟨y, hy, h⟩ := exists_bound_sets hG hAll hCH hω hωc (T := T₁ a) (by zfdef [hT₁]) (hm₁ a)
+    obtain ⟨y, hy, h⟩ := exists_bound_sets hG hAll hω hωc (T := T₁ a) (by zfdef [hT₁]) (hm₁ a)
       (he₁ a ha) hρ
     exact ⟨y, hy, fun _ ↦ h⟩
   have hQ (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, (Q₁ ρ y ∧ Q₂ ρ y) ∧ Q₃ ρ y ∧ Q₄ ρ y :=
@@ -233,11 +234,11 @@ theorem exists_stage_points_of (hAll : AllPic S) (hCH : CHIn M.carrier) {R F z :
       (fun y _ y' _ h h' ↦ ⟨hn₃ ρ y y' h h'.1, hn₄ ρ y y' h h'.2⟩)
       (exists_and_of_mono hκo (fun y _ y' _ h h' ↦ hn₁ ρ y y' h h')
         (fun y _ y' _ h h' ↦ hn₂ ρ y y' h h') (hQ₁ ρ hρ)
-        (exists_bound_sets hG hAll hCH hω hωc hT₂ hm₂ he₂ hρ))
+        (exists_bound_sets hG hAll hω hωc hT₂ hm₂ he₂ hρ))
       (exists_and_of_mono hκo (fun y _ y' _ h h' ↦ hn₃ ρ y y' h h')
         (fun y _ y' _ h h' ↦ hn₄ ρ y y' h h')
-        (exists_bound_sets hG hAll hCH hω2 hω2c hT₃ hm₃ he₃ hρ)
-        (exists_bound_sets hG hAll hCH hω hωc hT₄ hm₄ he₄ hρ))
+        (exists_bound_sets hG hAll hω2 hω2c hT₃ hm₃ he₃ hρ)
+        (exists_bound_sets hG hAll hω hωc hT₄ hm₄ he₄ hρ))
   obtain ⟨α, hα, hαb, hαc, C, hC, hαR⟩ := hν (fun ρ y ↦ (Q₁ ρ y ∧ Q₂ ρ y) ∧ Q₃ ρ y ∧ Q₄ ρ y)
     (by unfold Q₁ Q₂ Q₃ Q₄; zfdef [hA, hA₂, hT₁, hT₂, hT₃, hT₄]) hQ
     fun ρ _ y _ y' _ h h' ↦ ⟨⟨hn₁ ρ y y' h h'.1.1, hn₂ ρ y y' h h'.1.2⟩,
@@ -326,7 +327,7 @@ theorem exists_stage_points_of (hAll : AllPic S) (hCH : CHIn M.carrier) {R F z :
 
 /-- **A counterexample of the last model is a counterexample in some intermediate model**, and it is
 anticipated there. -/
-theorem exists_stage_points (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet.{u}}
+theorem exists_stage_points (hAll : CHStages S) {ν : ZFSet.{u}}
     (hν : Anticipates hG ν) {R F z : ZFSet.{u}} (hR : R ∈ (finalModel hG).carrier)
     (hF : F ∈ (finalModel hG).carrier) (hz : z ∈ (finalModel hG).carrier)
     (h : IsCounterexample (finalModel hG).carrier R F z) :
@@ -335,7 +336,7 @@ theorem exists_stage_points (hAll : AllPic S) (hCH : CHIn M.carrier) {ν : ZFSet
       let p := powersetIn (stage hG hα).carrier ZFSet.omega
       relOf p C ⊆ R ∧
         IsCounterexample (stage hG hα).carrier (relOf p C) (famOf p C) (ultOf p C) := by
-  obtain ⟨α, hα, hb, _, ⟨_, rfl⟩, h⟩ := exists_stage_points_of hG hAll hCH h
+  obtain ⟨α, hα, hb, _, ⟨_, rfl⟩, h⟩ := exists_stage_points_of hG hAll h
     (D := fun α C ↦ ∃ hα : α ∈ aleph2In M.carrier,
       C = decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G) (apply ν α)))
     (fun Q hQ h h' ↦

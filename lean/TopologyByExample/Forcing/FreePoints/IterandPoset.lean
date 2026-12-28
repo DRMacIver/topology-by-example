@@ -238,7 +238,7 @@ theorem exists_order_all (N : CTM.{u}) (hCH : CHIn N.carrier) (hκ : κ ∈ N.ca
   let S : Setting N.carrier _ _ _ J := ⟨fams_all, hJ⟩
   obtain ⟨r, hr, ho, h⟩ := exists_copy_of_size hκ S.poset (code_inject hCH hκ hpair hpw S)
   obtain ⟨⟨π, C⟩, h1, h2⟩ := (FarRelationRows.copyF_iff (pairs_mem hκ) hr ho S.poset).mp h
-  refine ⟨r, hr, ho, ⟨h1 S.isPicIn, h2 S.totallyProper⟩, fun H hH T hT F hF hTF ↦ ?_⟩
+  refine ⟨r, hr, ho, ⟨h1.isPicIn S.isPicIn, h2 S.totallyProper⟩, fun H hH T hT F hF hTF ↦ ?_⟩
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
   have hξ := mem_allFams.mpr ⟨T, hT, F, hF, rfl, hTF⟩
   obtain ⟨D, hD, hDT, hc, hf⟩ := S.exists_free hH' hξ
