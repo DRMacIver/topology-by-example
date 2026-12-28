@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1015
+resolution: equivalent
+equivalent_to: TBE-OP-0072
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousImages.op1015_iff_op0072
+points: 60
+notes: >-
+  To get a two-homogeneous compact cover of a nonempty compact Hausdorff
+  space Y, first take a homogeneous compact cover of the ultrafilter
+  space of the discrete underlying set of Y. Pass to connected components
+  of the source. The quotient is homogeneous, compact and totally
+  separated, hence strongly two-homogeneous. Its surjection onto the
+  ultrafilter space composes with the limit map onto Y. Conversely one
+  can swap any two distinct points of a two-homogeneous cover. This
+  identifies the two questions and leaves their common answer open.
