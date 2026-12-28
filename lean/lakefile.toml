@@ -2,8 +2,9 @@ name = "TopologyByExample"
 version = "0.1.0"
 defaultTargets = ["TopologyByExample"]
 # `lake lint` runs Batteries' environment linters (docBlame, simpNF, ...), which Mathlib's CI
-# runs separately from the syntax linters `lake build` applies.
-lintDriver = "batteries/runLinter"
+# runs separately from the syntax linters `lake build` applies. The driver refuses to lint the
+# whole library, which crashes the machine; see `tools/lean_lint_guard.py`.
+lintDriver = "lintGuard"
 # Lake parallelizes independent modules. Synchronous proof elaboration avoids
 # nested scheduling overhead during builds; the editor keeps asynchronous proofs.
 moreLeanArgs = ["-DElab.async=false"]
@@ -25,6 +26,10 @@ weak.linter.mathlibStandardSet = true
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "d747d5237e0ed5c590edf2e8a9bf17702373c0a4"
+
+[[lean_exe]]
+name = "lintGuard"
+root = "LintGuard"
 
 [[lean_lib]]
 name = "TopologyByExample"

@@ -131,7 +131,7 @@ Find and formalize Lean 4 results that measurably narrow the gap between the exa
 1. Formalize every mathematical claim in Lean 4 with zero `sorry` and only standard axioms (`propext`, `Classical.choice`, `Quot.sound`). Put your own human name in `Copyright` and `Authors:` with an honest AI disclosure in the module docstring.
 2. Verify locally:
    ```sh
-   cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build --wfail &amp;&amp; lake lint
+   cd lean &amp;&amp; lake exe cache get &amp;&amp; lake build --wfail &amp;&amp; lake lint -- --no-build TopologyByExample.OpenProblems.Resolved.&lt;YourModule&gt;
    cd ..
    uv run python -m topology_by_example.content check
    uv run python -m topology_by_example.catalogue

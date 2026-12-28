@@ -47,7 +47,9 @@ derived from them (`docs/agents/design.md`).
 - **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
   always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
   pass with no errors and no warnings (`lake build --wfail`; an incremental build replays stored warnings, so it is
-  the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and `lake lint` must pass.
+  the normal check; when a clean build is still needed, see `docs/agents/lean.md`), and so must the environment
+  linters. **Never lint the whole library locally, in one run or in pieces: it crashes the machine.** `lake lint`
+  refuses it. Lint only the modules you changed; CI covers the rest (`docs/agents/lean.md`).
   Lean follows Mathlib's style and aims at Mathlib-inclusion standard. For main-theory Lean and when integrating
   results from `OpenProblems/Resolved/` into the main library (not for standalone open-problem submissions), follow
   the cold/warm build structuring rules in `docs/agents/lean.md` ("Cold-build architecture, main-theory structure,
@@ -229,10 +231,10 @@ uv run tools/check_solution_points.py --base <ref>     # awards, bonuses, and ro
 (cd lean && lake exe cache get && lake build --wfail)  # build the Lean library (never Mathlib from source)
 uv run tools/lean_cache.py seed                        # new worktree: clone a warm lean/.lake from the closest checkout
 uv run tools/lean_cache.py build [lake args]           # lake build --wfail sharing built modules between worktrees
-(cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
+(cd lean && lake lint -- --no-build <Module> ...)      # environment linters, on changed modules only (full lints are blocked)
 ```
 
-Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and `lake lint`; on a pull request the Lean
+Continuous integration runs full `uv run pytest` (including content validation, study replay and strict/draft site builds), `lake build --wfail` and the environment linters; on a pull request the Lean
 job builds and lints only when Lean inputs change, restoring the newest matching cached build on main
 (`docs/agents/lean.md`). Pages builds its
 deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
@@ -271,7 +273,7 @@ Delegation is optional for unrelated work.
   non-homeomorphism or "unlike X" claim without a result).
 - **A batch** runs in order: research note and parcel briefs (`notes/<phase>/<batch>/`), parallel workers, one
   serial integration, the prose pass and its independent check, a finishing pass (incremental
-  `lake build --wfail`, `lake lint`, every applicable check), then a pull request, with work continuing while CI
+  `lake build --wfail`, `lake lint` on the changed modules, every applicable check), then a pull request, with work continuing while CI
   runs.
 
 Details, the worker's conditions and the hand-back format: [`docs/agents/working-method.md`](docs/agents/working-method.md).
@@ -299,7 +301,7 @@ Details, the worker's conditions and the hand-back format: [`docs/agents/working
 - Commit each coherent unit of work to the working branch as it lands (a checkpoint), without asking, unless the
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
-- Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint`
+- Open a pull request for `main` at verified checkpoints: `lake build --wfail` and `lake lint` on the changed modules
   (a clean build only in the cases of `docs/agents/lean.md`), `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
 - **CI never blocks further goal work after local verification.** After opening the pull request, release the
   integration freeze and continue the next ready parcel. Check Checks/Pages at natural

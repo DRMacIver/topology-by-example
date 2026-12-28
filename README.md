@@ -338,7 +338,7 @@ The essentials, as continuous integration runs them (`.github/workflows/`):
 
 ```sh
 uv sync
-(cd lean && lake exe cache get && lake build --wfail && lake lint)   # build before checking records
+(cd lean && lake exe cache get && lake build --wfail)   # build before checking records
 uv run pytest                                          # unit, data-integrity, monograph & site tests
 uv run python -m topology_by_example.content check     # content/, grid, slices, source differences
 uv run python -m topology_by_example.catalogue          # check claims against the compiled library
@@ -380,8 +380,8 @@ request against `main` with a clear description of the change and the checks you
   `tools/`), CC BY 4.0 for prose, and Apache-2.0 or CC BY 4.0 for structured data (material
   derived from π-Base remains CC BY 4.0 with attribution). Any adapted third-party code must be
   under a compatible licence and documented in `LICENSING.md`.
-- **Verification.** Published mathematical results must be checked in Lean (`lake build --wfail`
-  and `lake lint`), and the Python suite (`uv run pytest`) must pass. Never copy text verbatim
+- **Verification.** Published mathematical results must be checked in Lean (`lake build --wfail`,
+  and `lake lint` on the modules you changed), and the Python suite (`uv run pytest`) must pass. Never copy text verbatim
   from copyrighted reference books.
 - **AI-assisted contributions.** AI-assisted pull requests are welcome: put **your own name** in
   `Copyright` and `Authors:` for external contributions, disclose which AI tools/models were used
