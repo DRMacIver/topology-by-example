@@ -543,5 +543,46 @@ The 597 projected clauses leave 481,915,417 candidates. We witness
 1,301, including 91 of 439 compact Hausdorff candidates. The scans
 of the catalogue and forcing results found no further solutions.
 
+## Countable compactness, colour patterns and first hits
+
+A countably compact Δ-space is compact without any separation
+hypothesis. Compare [Theorem 2.3 of Juhász, van Mill, Soukup and
+Szentmiklóssy](https://arxiv.org/pdf/2510.04242v1), which assumes
+$T_3$. Countably compact σ-discrete spaces are also compact. In
+another direction, the countable-coordinate example is a submaximal
+P-space refuting submetacompactness even with a finite filtration
+by discrete layers and the Δ property.
+
+In an almost hereditarily Lindelöf space, countable closed
+pseudocharacter bounds size by the continuum. Code each ordered
+pair of distinct points by the index of a closed neighbourhood
+of the first that misses the second. A set closed under realising
+countable colour patterns cannot omit a point, since countably
+many of the corresponding closures would cover the set.
+New fans, intervals and real edge stars test further conjunctions.
+Every compatible positive pair now has an answer for the conclusion
+that there are finitely many homeomorphism orbits.
+
+Under CH the Michael modification of a sparse tower is a γ-space.
+Its real pointwise function space is strictly Fréchet–Urysohn.
+The functions detecting a first hit after a given threshold form
+disjoint sequences converging to zero. An amalgam almost containing
+infinitely many sequences fails to converge at a tower member
+missing infinitely many of the chosen gaps. This refutes both
+$\alpha_{1.5}$ and $\alpha_1$ under CH.
+
+The 72,893 unconditional profiles give 3,072 single implications,
+53,927 counterexamples, 187 positive gaps and 30 exclusion gaps.
+There are still 12 impossible and 3,228 witnessed positive pairs.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 98,429 | 1,156,086 | 10,861 |
+| Negative | 11,374 | 1,252,514 | 1,488 |
+
+The 592 clauses admit 478,031,473 assignments on the 83 properties.
+Of the 1,331 complete witnesses, 92 are among the 439 compact Hausdorff
+assignments. No further catalogue resolutions emerged.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

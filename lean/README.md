@@ -301,6 +301,24 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * `Theorems/CompactClosedRefinements`, `CompactRefinementSequences` and
   `CompactRefinementCovers` study compact spaces with closed refinements.
 
+* `Theorems/AlmostHereditaryBound` uses `UncountablePairColour` to bound
+  cardinality by countable patterns on closed neighbourhoods.
+  `FirstHitFunctions`, `FirstHitAlpha` and `Spaces/TowerFirstHits` test
+  amalgamation in the pointwise function space of a Michael tower.
+* `Theorems/DeltaClosedFamilies`, `DeltaClosedFamilyBounds`,
+  `DeltaClosedFamilyDiagonal` and `SigmaDiscreteCompact` give compactness
+  from countable compactness. Related decompositions are in
+  `WeaklySigmaDiscreteFinite` and `LocallyCountablePieces`.
+  `Spaces/CoordinateTests` and `CoordinateTestCovers` separate covering
+  properties in a submaximal P-space.
+* `Theorems/OrbitSizes`, `SubmaximalOrbits`, `Spaces/GrowingIntervals`,
+  `AlephFans` and `AlephFanSheets` analyse homeomorphism orbits.
+  `Spaces/RealStars`, `RealStarsBases`, `RealStarsCovers` and
+  `RealStarsFunctions` treat stars with real-valued edge labels.
+* `Theorems/NodecCompactSubspaces`, `TwoTopsDensity`,
+  `Spaces/ScatteredDoubleSelections` and `Operators/SuperconnectedSuspensions`
+  concern compact sets, density and selection properties.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
