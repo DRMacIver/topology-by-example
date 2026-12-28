@@ -40,7 +40,8 @@ theorem remove_fixed_set (hn : 1 ≤ n) (hχ : EulerCharacteristicZeroSpace X)
     (hout : ∀ y, y ∉ e '' ball 0 1 → f y ≠ y)
     (F : C(E, E)) (hF : ∀ x, ‖x‖ ≤ 1 → f (e x) = e (F x)) :
     ∃ g : C(X, X), g.Homotopic (ContinuousMap.id X) ∧
-      (∀ y, y ∉ e '' ball 0 1 → g y = f y) ∧ ∀ y, g y ≠ y := by
+      (∀ y, y ∉ e '' ball 0 1 → g y = f y) ∧
+      MapsTo g (e '' ball 0 1) (range e) ∧ ∀ y, g y ≠ y := by
   have hb (x : E) (hx : ‖x‖ = 1) : F x ≠ x := by
     have hx' : e x ∉ e '' ball 0 1 := by
       rw [he.injective.mem_set_image, mem_ball_zero_iff, hx]
@@ -74,7 +75,10 @@ theorem remove_fixed_set (hn : 1 ≤ n) (hχ : EulerCharacteristicZeroSpace X)
     change x + w u • (φ u).val = _
     rw [hφ, add_sub_cancel]
   obtain ⟨g, hg, hg₁, hg₂⟩ := replace_in_ball he f F H hF hH
-  refine ⟨g, hg.symm.trans hi, hg₂, fun y hy ↦ ?_⟩
+  have hmap : MapsTo g (e '' ball 0 1) (range e) := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact ⟨H x, (hg₁ x (mem_ball_zero_iff.mp hx).le).symm⟩
+  refine ⟨g, hg.symm.trans hi, hg₂, hmap, fun y hy ↦ ?_⟩
   by_cases hm : y ∈ e '' ball 0 1
   · obtain ⟨x, hx, rfl⟩ := hm
     rw [hg₁ _ (mem_ball_zero_iff.mp hx).le] at hy
