@@ -70,6 +70,10 @@ consequences from these inputs is external to Lean. The `universes matrix --csv`
 replays each deduction with only its cited rules. For each witnessed
 sign it starts with a single checked model claim and verifies that the
 cited rules give both the sign and all thirteen exact values.
+The `universes matrix --full --csv` export gives one witness for each
+distinct assignment to all 27 properties. Its replay starts with that
+claim alone and checks every sign using only the listed rules. If several
+claims suffice, an unconditional witness takes priority.
 
 [The award checker](../tools/check_awards.lean) compares the type of the
 actual solution with the catalogue statement, its recorded polarity, and

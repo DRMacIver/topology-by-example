@@ -48,6 +48,7 @@ uv sync
 uv run python -m topology_by_example.catalogue universe-profiles universe-interpretations universe-rules universe-joint
 uv run python -m topology_by_example.universes matrix
 uv run python -m topology_by_example.universes matrix --row realised_all_large_noTree --csv
+uv run python -m topology_by_example.universes matrix --full --csv
 uv run python -m topology_by_example.universes basis
 uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0

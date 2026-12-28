@@ -8,8 +8,10 @@ remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
-`--row realised_hechler_noTree` to select one row. See the
-[handoff](handoff.md) for checking the underlying claims.
+`--row realised_hechler_noTree` to select one row. Use `--full` to list
+the [complete assignments](#complete-assignments) witnessed by a single model. With `--full --csv`
+each assignment has a model declaration and the rules needed to recover
+all 27 signs. The [handoff](handoff.md) explains how to check the underlying claims.
 
 The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 Y and N mean implied and refuted. ± means both signs have witnesses. + and − give the only witnessed sign. ? means neither sign has a witness. † marks a witness requiring a supercompact cardinal.
@@ -119,5 +121,22 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_qSet_partition_noSouslin` | `--+--------++` | N | ± | N | N | ± | + | ± | ? | N | N | N | N | N | ± | 56 | 0 |
 | `realised_sacks_noTree_power` | `-++-----+--++` | N | ± | N | Y | − | + | Y | N | N | ± | ± | N | N | ± | 48 | 0 |
 | `realised_sacks_noTree` | `--+-----+--++` | N | ± | N | N | ± | + | Y | + | N | ± | ± | N | N | ± | 96 | 0 |
+
+## Complete assignments
+
+Each row gives all signs in a single model. † marks a witness requiring a supercompact cardinal.
+
+The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
+
+| Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Witness |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
+| `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | − | − | − | − | − | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.exists_ctm_diamondStat` |
+| `realised_cohen_power` | `-++--++-+----` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen_power)` |
+| `realised_cohen` | `--+--++-+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen)` |
+| `realised_miller_power` | `-++--+--+----` | − | − | − | + | − | − | + | − | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
+| `realised_miller` | `--+--+--+----` | − | − | − | − | − | − | + | + | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller)` |
+| `realised_sacks_power` | `-++-----+---+` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing (realised_sacks_power)` |
+| `realised_sacks` | `--+-----+---+` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.Capturing.exists_sacks_tree_fanGuessing (realised_sacks)` |
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

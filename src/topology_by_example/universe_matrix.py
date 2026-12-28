@@ -1,4 +1,4 @@
-"""Single-property questions over exact profiles, with references to the checked inputs."""
+"""Single-property questions and complete assignments, with references to the checked inputs."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ class Profile:
     theorem: str
     exact: Values
     answers: dict[str, Answer]
-    complete: set[tuple[bool, ...]]
+    complete: dict[tuple[bool, ...], Witness]
 
 
 class Matrix:
@@ -79,7 +79,7 @@ class Matrix:
             signs = tuple(exact.values())
             if name in self.profiles or signs in by_row:
                 raise ValueError(f"duplicate exact profile {name}")
-            self.profiles[name] = by_row[signs] = Profile(item["lean"], exact, {}, set())
+            self.profiles[name] = by_row[signs] = Profile(item["lean"], exact, {}, {})
             self.direct[item["lean"]] = exact
 
         witnesses = [Witness(label) for label in self.direct]
@@ -105,7 +105,7 @@ class Matrix:
                 if k in known:
                     found.setdefault((profile.theorem, (k, known[k])), witness)
             if all(k in known for k in self.further):
-                profile.complete.add(tuple(known[k] for k in self.further))
+                profile.complete.setdefault(tuple(known[k] for k in self.further), witness)
 
         for profile in self.profiles.values():
             forced = closed[profile.theorem]
@@ -134,6 +134,34 @@ class Matrix:
             yield from self.profiles.items()
         else:
             yield name, self.profiles[name]
+
+    def complete_assignments(self, name: str | None = None) -> Iterator[tuple[str, Profile, Values, Witness]]:
+        """One witness per distinct assignment, preferring unconditional constructions."""
+        for key, p in self.selected(name):
+            for signs, witness in sorted(p.complete.items()):
+                yield key, p, dict(zip(self.further, signs, strict=True)), witness
+
+    def write_full_table(self, output: TextIO, name: str | None = None) -> None:
+        """Display only assignments realised in a single model."""
+        print("Each row gives all signs in a single model. "
+              "† marks a witness requiring a supercompact cardinal.\n", file=output)
+        print("The exact signs are in the order " + ", ".join(self.universe.exact) + ".\n", file=output)
+        print("| Profile | Exact | " + " | ".join(self.further) + " | Witness |", file=output)
+        print("|---|---|" + ":---:|" * len(self.further) + "---|", file=output)
+        for key, p, further, witness in self.complete_assignments(name):
+            signs = "".join("+" if v else "-" for v in p.exact.values())
+            extra = " | ".join("+" if v else "−" for v in further.values())
+            mark = "†" if witness.supercompact else ""
+            print(f"| `{key}` | `{signs}` | {extra} | `{witness.label}`{mark} |", file=output)
+
+    def write_full_csv(self, output: TextIO, name: str | None = None) -> None:
+        """Give the single checked claim and all rules needed for the entire assignment."""
+        writer = csv.writer(output, lineterminator="\n")
+        writer.writerow(["profile", "exact", "further", "witness", "supercompact", "rules"])
+        for _, p, further, witness in self.complete_assignments(name):
+            rules = self.rules(self.direct[witness.label], p.exact | further)
+            writer.writerow([p.theorem, show(p.exact.items()), show(further.items()), witness.label,
+                             str(witness.supercompact).lower(), " | ".join(rules)])
 
     def write_table(self, output: TextIO, name: str | None = None) -> None:
         """One compact row per profile. The exact pattern uses the order in the legend."""

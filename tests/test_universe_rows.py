@@ -374,6 +374,38 @@ def test_matrix(capsys):
     assert "unknown exact profile other" in capsys.readouterr().err
 
 
+def test_full_matrix(capsys):
+    tables = Tables(
+        classes=[{"code": "P", "tier": "exact"}, {"code": "Q", "tier": "further"},
+                 {"code": "S", "tier": "further"}],
+        combinations=special(one={"P": True}, two={"P": False}),
+        theorems=[{"rule": "Q => S", "theorem": "step"}],
+        joint=[
+            {"theorem": "earlier", "profile": "one", "also": "Q, S", "supercompact": True},
+            {"theorem": "plain", "profile": "one", "also": "Q"},
+            {"theorem": "conditional", "profile": "one", "also": "~S", "supercompact": True},
+            # Both signs below have witnesses, but the two claims cannot be combined.
+            {"theorem": "left", "profile": "two", "also": "~Q"},
+            {"theorem": "right", "profile": "two", "also": "S"},
+        ],
+    )
+    assert tool.main(["matrix", "--full", "--csv"], tables) == 0
+    rows = list(csv.DictReader(capsys.readouterr().out.splitlines()))
+    assert len(rows) == 2
+    assert [(r["profile"], r["exact"], r["further"], r["witness"], r["supercompact"], r["rules"])
+            for r in rows] == [
+        ("Name.one", "P", "~Q, ~S", "conditional (one)", "true", "step"),
+        ("Name.one", "P", "Q, S", "plain (one)", "false", "step"),
+    ]
+    assert tool.main(["matrix", "--full", "--row", "two", "--csv"], tables) == 0
+    assert len(capsys.readouterr().out.splitlines()) == 1
+    assert tool.main(["matrix", "--full", "--row", "one"], tables) == 0
+    display = capsys.readouterr().out
+    assert "`conditional (one)`†" in display
+    assert "`plain (one)` |" in display
+    assert "earlier" not in display
+
+
 def test_exact_profiles_cannot_supply_unchecked_signs():
     for values, message in [({"P": True, "Q": True, "S": True}, "non-exact"), ({"P": "false"}, "non-Boolean")]:
         u = Universe("lean", replace(TABLES, combinations=special(row=values)))
@@ -398,7 +430,8 @@ def test_matrix_exact_theorem_alone():
     tables = replace(TABLES, combinations=special(known={"P": False}),
                      theorems=TABLES.theorems + [{"rule": "Q => S", "theorem": "second"}])
     m = Matrix(Universe("lean", tables))
-    assert m.profiles["known"].complete == {(True,)}
+    assert set(m.profiles["known"].complete) == {(True,)}
+    assert m.profiles["known"].complete[(True,)].label == "Name.known"
     out = StringIO()
     m.write_table(out)
     assert "| `known` | `-+` | Y | 1 | 1 |" in out.getvalue()
@@ -465,7 +498,11 @@ def test_matrix_proofs(tables):
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
-    assert report.getvalue().strip() in page.read_text(), "Refresh the table with the universes matrix command"
+    text = page.read_text()
+    assert report.getvalue().strip() in text, "Refresh the table with the universes matrix command"
+    full = StringIO()
+    matrix.write_full_table(full)
+    assert full.getvalue().strip() in text, "Refresh the assignments with universes matrix --full"
     rules = {}
     for item in tables.theorems:
         for clause in u.rule(item["rule"]):
@@ -495,6 +532,20 @@ def test_matrix_proofs(tables):
             if label := r[col]:
                 assert (r[col + "_supercompact"] == "true") == claims[label].get("supercompact", False)
                 replay(matrix.direct[label], r[col + "_rules"], exact | {name: sign})
+
+    out = StringIO()
+    matrix.write_full_csv(out)
+    out.seek(0)
+    assignments = list(csv.DictReader(out))
+    assert len({(r["exact"], r["further"]) for r in assignments}) == len(assignments) == 8
+    for r in assignments:
+        exact = dict(u.literals(r["exact"]))
+        further = dict(u.literals(r["further"]))
+        assert exact == matrix.direct[r["profile"]]
+        assert set(further) == set(matrix.further)
+        label = r["witness"]
+        assert (r["supercompact"] == "true") == claims.get(label, {}).get("supercompact", False)
+        replay(matrix.direct[label], r["rules"], exact | further)
 
 
 @pytest.mark.integration
