@@ -30,7 +30,7 @@ def Tagged (S : ℕ → Set ℕ) : Prop :=
   ∃ (A : ℕ → ℕ → ℕ → Prop) (w tag : ℕ → ℕ),
     (∀ 𝒩 : Set (Set ℕ), ArithClosed 𝒩 →
       Ar 𝒩 fun p : ℕ × ℕ × ℕ ↦ A p.1 p.2.1 p.2.2) ∧ Narrow w ∧
-    ∀ q v, v < Num.P q → (∀ t, A q v t → t < Num.P q) ∧
+    (∀ q, tag q ∉ S q) ∧ ∀ q v, v < Num.P q → (∀ t, A q v t → t < Num.P q) ∧
       {t | A q v t}.encard ≤ w q ∧ (v ∉ S q ↔ A q v (tag q))
 
 end TopologyByExample.Forcing.MeasuredQSet
