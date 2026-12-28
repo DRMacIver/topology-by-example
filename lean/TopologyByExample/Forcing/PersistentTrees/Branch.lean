@@ -10,7 +10,6 @@ public import TopologyByExample.Forcing.QSetIteration.Lift
 public import TopologyByExample.Forcing.Souslin.Poset
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CoherentTree.Persistent
-import TopologyByExample.Forcing.Preservation.SouslinProduct
 import TopologyByExample.Forcing.QSetIteration.Product
 import TopologyByExample.Forcing.SouslinExtension.Sequences
 import TopologyByExample.Forcing.SouslinFree.Ground
@@ -83,22 +82,6 @@ theorem noTree (h : PersistentBook B T A) (hc : Coherent S)
   obtain ⟨x, hx, y, hy, e⟩ := ha X hx hs hn
   exact hanti x hx y hy e
 
-/-- Transfer a covered node system through the iteration and branch extension. -/
-theorem extension (h : PersistentBook B T A) (hc : Coherent S)
-    {b U} (hb : IsGeneric T b) (hU : IsGroundNodes (M.extend _ hb).carrier U)
-    (hN : IsThinning (M.extend _ hb) (NodeClass (M.extend _ hb) U)) :
-    ∃ G, ∃ hG : IsGeneric (B.poset B.index_top) G,
-      IsBinarySouslinTreeIn (M.extend _ hG).carrier S ∧ ∃ hb' : IsGeneric ((T).after hG) b,
-      ¬ ExistsBinarySouslinTreeIn ((M.extend _ hG).extend _ hb').carrier ∧
-      CoveredNodesIn ((M.extend _ hG).extend _ hb').carrier := by
-  obtain ⟨hp, hL⟩ := h.lift
-  obtain ⟨C, hl, hst⟩ := hL b hb
-  obtain ⟨G, hG, -⟩ := exists_generic (M.extend _ hb) (C.poset C.index_top)
-    (ForcingPoset.one_mem_P _)
-  obtain ⟨hG₀, hb', he⟩ := hl.top hG
-  have ht' := prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hS ht hp hG₀
-  exact ⟨G, hG₀, ht', hb', h.noTree hc hG₀ ht' hb', he ▸ hst.covered hU hN hG⟩
-
-assert_standard_axioms extension
+assert_standard_axioms noTree
 
 end TopologyByExample.Forcing.PnRows.PersistentBook

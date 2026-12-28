@@ -2745,6 +2745,7 @@ public import TopologyByExample.Forcing.PartitionTight.TotallyProper
 public import TopologyByExample.Forcing.PartitionTight.Uniform
 public import TopologyByExample.Forcing.PartitionTight.Wide
 public import TopologyByExample.Forcing.PartitionTight.WideOrder
+public import TopologyByExample.Forcing.PersistentTrees.Model
 public import TopologyByExample.Forcing.PnRows.Blocks
 public import TopologyByExample.Forcing.PnRows.CatchStep
 public import TopologyByExample.Forcing.PnRows.CentredOrder

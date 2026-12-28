@@ -113,6 +113,19 @@ private theorem CentredChoice.centred {N : Set ZFSet.{u}} [TransitiveModel N]
     LabelledStage N (aleph1In M.carrier)
       (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) A d.Z d.F R
 
+/-- Any Canjar stage is a centred presentation with top `∅`. -/
+theorem _root_.TopologyByExample.Forcing.CanjarIteration.Stage.isCentredOrder
+    {V : Set ZFSet.{u}} [TransitiveModel V]
+    {Q A R : ZFSet.{u}} (h : Stage V (aleph1In V) ZFSet.omega Q A R)
+    (hr : R ∈ V) (hs : R ⊆ ZFSet.prod (aleph1In V) (aleph1In V)) :
+    IsCentredOrder V (aleph1In V) R := by
+  refine isCentredOrder_of_isSigmaCentred hr hs h.refl
+    (fun x hx ↦ h.top x hx ∅ (omega_subset_aleph1In ZFSet.omega_zero) rfl) ?_
+    (fun _ hp he ↦ h.isSigmaCentredIn hp he)
+  intro i j k a b
+  obtain ⟨hi, hj⟩ := ZFSet.pair_mem_prod.mp (hs a)
+  exact h.trans i hi j hj k (ZFSet.pair_mem_prod.mp (hs b)).2 a b
+
 /-- The labelled Canjar order can be used at free stages. -/
 theorem Input.centredChoice (h : Input M₀ M d A) : CentredChoice M (addsCanjar M d A) := by
   have hO := aleph1In_mem (M := M.carrier)
@@ -129,14 +142,7 @@ theorem Input.centredChoice (h : Input M₀ M d A) : CentredChoice M (addsCanjar
   · obtain ⟨R, hR, hRs, hl⟩ := exists_labelledStage (h.sub.trans hMN) hch
       (hMN h.mem) (h1.symm ▸ h.inc) h.down h.mono
       (by rw [h1, ← h.labels, ← h.finite]; exact hu)
-    have hstage := hl.stage
-    have hc : IsCentredOrder N (aleph1In N) R := by
-      refine isCentredOrder_of_isSigmaCentred hR hRs hstage.refl
-        (fun x hx ↦ hstage.top x hx ∅ (h1 ▸ h0) rfl) ?_
-          (fun _ hP he ↦ hstage.isSigmaCentredIn hP he)
-      intro i j k a b
-      obtain ⟨hi, hj⟩ := ZFSet.pair_mem_prod.mp (hRs a)
-      exact hstage.trans i hi j hj k (ZFSet.pair_mem_prod.mp (hRs b)).2 a b
+    have hc := hl.stage.isCentredOrder hR hRs
     rw [h1] at hc hl
     rw [← h.labels, ← h.finite] at hl
     exact ⟨R, hR, hc, fun _ ↦ hl⟩
