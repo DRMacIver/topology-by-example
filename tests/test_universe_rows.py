@@ -228,16 +228,32 @@ def test_supercompact_is_explicit_and_used_only_when_needed(capsys):
     pairs, _ = tool.audit(u)
     tool.write_pairs(pairs)
     rows = {(r["premise"], r["conclusion"]): r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
-    assert rows["P", "~Q"]["supercompact"] == "false"
-    assert rows["P", "~S"]["supercompact"] == "true"
-    assert rows["~P", "Q"]["supercompact"] == ""
+    assert rows["P", "~Q"]["large_cardinal"] == ""
+    assert rows["P", "~S"]["large_cardinal"] == "supercompact cardinal"
+    assert rows["~P", "Q"]["large_cardinal"] == ""
     tool.write_triples(tool.triple_table(u))
     first = next(csv.DictReader(capsys.readouterr().out.splitlines()))
     assert first["model"] == "strong"
-    assert first["supercompact"] == "true"
+    assert first["large_cardinal"] == "supercompact cardinal"
     assert first["ab_model"] == "weak"
-    assert first["ab_supercompact"] == "false"
-    assert first["ac_supercompact"] == first["bc_supercompact"] == "true"
+    assert first["ab_large_cardinal"] == ""
+    assert first["ac_large_cardinal"] == first["bc_large_cardinal"] == "supercompact cardinal"
+
+
+def test_informal_witnesses_keep_their_own_assumptions():
+    tables = replace(TABLES, library={"one": {"hypothesis": "T"}},
+                     library_assumptions={"one": "supercompact cardinal"}, variants=[
+                         {"id": "two", "values": "P, ~Q, S", "kind": "paper",
+                          "large_cardinal": "inaccessible cardinal"},
+                         {"id": "three", "values": "P, Q, S", "kind": "paper"},
+                     ])
+    u = Universe("paper", tables)
+    pairs, _ = tool.audit(u)
+    assert pairs[tuple(u.literals("~P, S"))] == tool.Finding("refuted", "ordinary", "one", "supercompact cardinal")
+    assert pairs[tuple(u.literals("~Q, S"))] == tool.Finding("refuted", "paper", "two", "inaccessible cardinal")
+    assert pairs[tuple(u.literals("P, S"))] == tool.Finding("refuted", "paper", "three")
+    with pytest.raises(ValueError, match="invalid large cardinal"):
+        _ = Universe("paper", replace(tables, variants=[tables.variants[0] | {"large_cardinal": True}])).realised
 
 
 def test_minimal_triples():

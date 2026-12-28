@@ -190,9 +190,9 @@ record satisfying the whole group. Records contained in stronger records
 can be dropped for this test. A possible completion never counts as a witness.
 The CSV gives one witness at the earliest available level for each observed
 input and counts the assignments with the opposite answer. Within each
-level it prefers witnesses without an explicit supercompact hypothesis.
-A dagger in the text report and the `supercompact` column in the CSV
-identify uses of that hypothesis.
+level it prefers witnesses without a recorded large cardinal assumption.
+A dagger in the text report identifies a witness with such an assumption.
+The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|

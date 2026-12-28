@@ -114,6 +114,7 @@ class Tables:
     combinations: dict[str, Any] = field(default_factory=dict)
     #: the library's registered forcing models: number -> axiom -> ``T``, ``F`` or ``?``
     library: dict[str, Mapping[str, str]] = field(default_factory=dict)
+    library_assumptions: dict[str, str] = field(default_factory=dict)
 
     def predicate(self, lit: Literal) -> Literal:
         """Return a signed model predicate, respecting one-way interpretations."""
@@ -209,6 +210,8 @@ def load_tables() -> Tables:
         open=extra["open"],
         combinations=combinations,
         library={model.number: model.values for model in FORCING_MODELS},
+        library_assumptions={model.number: model.large_cardinal_assumption
+                             for model in FORCING_MODELS if model.large_cardinal_assumption},
         **lists,
     )
 
@@ -419,9 +422,19 @@ class Universe:
         return result
 
     @cached_property
-    def supercompact(self) -> frozenset[str]:
-        """Joint claims with an explicit supercompact ground hypothesis."""
-        return frozenset(joint_label(item) for item in self.tables.joint if item.get("supercompact"))
+    def large_cardinals(self) -> dict[str, str]:
+        """Ground hypotheses for the individual constructions, including informal ones."""
+        assumptions = dict(self.tables.library_assumptions)
+        for item in self.tables.variants:
+            if level(item) <= self.level and "large_cardinal" in item:
+                value = item["large_cardinal"]
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"invalid large cardinal for {item['id']}")
+                assumptions[item["id"]] = value
+        for item in self.tables.joint:
+            if item.get("supercompact"):
+                assumptions[joint_label(item)] = "supercompact cardinal"
+        return assumptions
 
     @cached_property
     def realised(self) -> dict[str, Values]:
@@ -438,7 +451,7 @@ class Universe:
             keys.extend(map(joint_label, self.tables.joint))
             models = self.closed({k: self.profiles[k] for k in keys})
         # Prefer an unconditional witness at the same level of evidence.
-        return {key: models[key] for key in sorted(models, key=lambda k: k in self.supercompact)}
+        return {key: models[key] for key in sorted(models, key=lambda k: k in self.large_cardinals)}
 
     @cached_property
     def _labels(self) -> tuple[str, ...]:
@@ -722,12 +735,7 @@ class Finding(NamedTuple):
     status: str
     level: str = ""
     evidence: str = ""
-    supercompact: bool = False
-
-    @property
-    def hypothesis(self) -> str:
-        """Leave the flag blank if no witness is cited."""
-        return str(self.supercompact).lower() if self.status in ("refuted", "witnessed") else ""
+    large_cardinal: str = ""
 
 
 class Triple(NamedTuple):
@@ -766,7 +774,7 @@ def audit(
             if not current.allows(pattern):
                 pairs[pattern] = Finding("implied", name, current.core(pattern))
             elif key := current.witness(pattern):
-                pairs[pattern] = Finding("refuted", name, key, key in current.supercompact)
+                pairs[pattern] = Finding("refuted", name, key, current.large_cardinals.get(key, ""))
         if triples:
             for pattern in patterns(names, 3):
                 if pattern in threes or any(pairs[p].status == "implied" for p in combinations(pattern, 2)):
@@ -810,7 +818,7 @@ def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
         for size in (2, 3):
             for pattern in patterns(names, size):
                 if pattern not in found and (key := current.witness(pattern)):
-                    found[pattern] = Finding("witnessed", name, key, key in current.supercompact)
+                    found[pattern] = Finding("witnessed", name, key, current.large_cardinals.get(key, ""))
 
     def classify(pattern: Pattern) -> Finding:
         if counts[pattern]:
@@ -825,24 +833,24 @@ def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
 
 def write_pairs(pairs: Mapping[Pattern, Finding]) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["premise", "conclusion", "status", "level", "rules_or_model", "supercompact"])
+    writer.writerow(["premise", "conclusion", "status", "level", "rules_or_model", "large_cardinal"])
     for (a, b), finding in pairs.items():
         for premise, (name, value) in ((a, b), (b, a)):
             writer.writerow([show([premise]), show([(name, not value)]), finding.status,
-                             finding.level, finding.evidence, finding.hypothesis])
+                             finding.level, finding.evidence, finding.large_cardinal])
 
 
 def write_triples(table: Iterable[Triple], *, gaps: bool = False) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["a", "b", "c", "assignments", "status", "level", "model",
                      "ab", "ab_model", "ac", "ac_model", "bc", "bc_model",
-                     "supercompact", "ab_supercompact", "ac_supercompact", "bc_supercompact"])
+                     "large_cardinal", "ab_large_cardinal", "ac_large_cardinal", "bc_large_cardinal"])
     for pattern, number, finding, pairs in table:
         if gaps and finding.status != "undetermined":
             continue
         writer.writerow([*(show([item]) for item in pattern), number, finding.status, finding.level,
                          finding.evidence, *(v for pair in pairs for v in (pair.level or pair.status, pair.evidence)),
-                         finding.hypothesis, *(pair.hypothesis for pair in pairs)])
+                         finding.large_cardinal, *(pair.large_cardinal for pair in pairs)])
 
 
 # --- Boolean equations between the properties -------------------------------------------------
@@ -1067,7 +1075,8 @@ def models_command(universe: Universe, arguments: argparse.Namespace) -> int:
     for key, values in universe.realised.items():
         known = [(name, value) for name, value in values.items() if name in universe.properties]
         missing = [name for name in universe.properties if name not in values]
-        note = " (requires a supercompact)" if key in universe.supercompact else ""
+        assumption = universe.large_cardinals.get(key)
+        note = f" ({assumption})" if assumption else ""
         print(f"{key}{note}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
     return 0
 
@@ -1219,14 +1228,15 @@ def implications_command(universe: Universe, arguments: argparse.Namespace) -> i
             subsets = [pairs[p] for p in combinations(pattern, 2)]
             sharp += all(f.status == "refuted" for f in subsets)
             for p, f in zip(combinations(pattern, 2), subsets, strict=True):
-                note = " (requires a supercompact)" if f.supercompact else ""
+                note = f" ({f.large_cardinal})" if f.large_cardinal else ""
                 print(f"  {show(p)}  {f.level or f.status} {f.evidence}{note}".rstrip())
         print(f"{len(triples)} minimal exclusions, {sharp} with all three pairs witnessed")
     else:
         print(f"{len(universe.realised)} model records, {len(pairs)} pairs up to contraposition")
         print(dict(Counter(f.status for f in pairs.values())))
-        if conditional := sum(f.supercompact for f in pairs.values()):
-            print(f"{conditional} pairs use a countermodel requiring a supercompact cardinal")
+        conditional = Counter(f.large_cardinal for f in pairs.values() if f.large_cardinal)
+        for assumption, count in conditional.items():
+            print(f"{count} pair {'witness' if count == 1 else 'witnesses'} ({assumption})")
         for status in ("implied", "refuted", "undetermined"):
             for name in (*LEVELS, ""):
                 found = [implication(negate(p)) for p, f in pairs.items() if (f.status, f.level) == (status, name)]
@@ -1258,18 +1268,18 @@ def functions_command(universe: Universe, arguments: argparse.Namespace) -> int:
     elif arguments.csv:
         writer = csv.writer(sys.stdout, lineterminator="\n")
         writer.writerow(["output", "inputs", "table", "input", "prediction", "level", "witness", "excluded",
-                         "supercompact"])
+                         "large_cardinal"])
         for eq in equations:
             for i, (name, key, excluded) in enumerate(search.evidence(eq)):
                 bits = format(i, f"0{len(eq.inputs)}b")
                 writer.writerow([eq.output, ",".join(eq.inputs), eq.table, bits, eq.table[i], name, key, excluded,
-                                 str(key in universe.supercompact).lower() if key else ""])
+                                 universe.large_cardinals.get(key, "")])
     else:
         print("Equation             Evidence   Excluded   (L lean, O ordinary, C checked, P paper, ? missing,"
-              " † supercompact)")
+              " † large cardinal)")
         for eq in equations:
             rows = list(search.evidence(eq))
-            names = "".join(name[0].upper() + ("†" if key in universe.supercompact else "")
+            names = "".join(name[0].upper() + ("†" if key in universe.large_cardinals else "")
                             for name, key, _ in rows)
             print(f"{eq.label():21} {names:8} {sum(excluded for _, _, excluded in rows):8}")
     return 0
