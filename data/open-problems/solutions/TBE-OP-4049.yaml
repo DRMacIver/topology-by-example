@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4049
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BingCovers.op4049
+points: 60
+notes: >-
+  In Michael’s closed subspace of Bing’s Example G, give each principal point the
+  neighbourhood specified by its singleton coordinate, and each isolated point its
+  singleton. This point-finite neighbourhood assignment restricts to all subspaces and
+  proves hereditary metacompactness. The subspace has covering dimension zero and fails
+  property C by TBE-OP-2915.

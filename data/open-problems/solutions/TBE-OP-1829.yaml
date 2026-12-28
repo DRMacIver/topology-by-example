@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1829
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PrueferDelta.op1829
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a take a Prüfer surface over an uncountable Q-set. Disjoint open sets can both
+  meet only countably many boundary lines by the crossing of rays. Thus a regular Gδ set
+  splits only countably many lines. Separate those exceptional lines by pseudonormality and
+  use the relative Gδ property on the remaining centres. This yields a nonmetrizable locally
+  compact, locally connected δ-normal Moore space. Positive consistency remains open.
