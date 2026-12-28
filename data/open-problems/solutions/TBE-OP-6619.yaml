@@ -12,4 +12,4 @@ notes: >-
   Remove any finite isolated orbit. Connected orbits on which every homeomorphism has a
   fixed point can be doubled, or one can combine a connected non-Hausdorff component with a
   punctured Hausdorff double. Adjoining a single isolated point forces a fixed point, while
-  an isolated pair admits a swap. Existence of these spaces remains open.
+  an isolated pair admits a swap. Such spaces exist by the solution of TBE-OP-6611.

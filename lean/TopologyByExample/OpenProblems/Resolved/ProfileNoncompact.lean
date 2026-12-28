@@ -513,8 +513,8 @@ open Cardinal
 theorem protectFamily {ι : Type} [Nonempty ι] {P : Plan Φ} {paths : Label → Set ℕ}
     (hp : ∀ r s, r ≠ s → (paths r ∩ paths s).Finite) (h₀ : (paths ∅).Infinite)
     {s : ι → Label} (hs : Injective s) (hn : ∀ α, s α ≠ ∅)
-    {D : ι → Set X} (hd : ∀ α, Good P (paths (s α)) (s α) (D α))
-    : ∃ E, Protected Φ (orbitFamily G D) E ∧ Reserved P E := by
+    {D : ι → Set X} (hd : ∀ α, Good P (paths (s α)) (s α) (D α)) :
+    ∃ E, Protected Φ (orbitFamily G D) E ∧ Reserved P E := by
   choose y hy hf using fun n ↦ P.rich n (Φ.lev (P.L n) ⊓ (Φ.ret 0).ker)
     inf_le_left inf_le_right
   have hinj : Injective y := by
