@@ -125,6 +125,44 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def _text(value: object) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _strings(values: object) -> bool:
+    return isinstance(values, list) and bool(values) and all(map(_text, values))
+
+
+def _check_manifest(archive: Path, manifest: dict) -> None:
+    """Match the exporter schema even when the checksums have been recomputed."""
+    text = {"dataset_id", "slug", "version", "title", "kb_fingerprint"}
+    revisions = {"git_commit", "mathlib_rev"}
+    counts = {"question_count", "property_count"}
+    if (set(manifest) != text | revisions | counts | {"pool_blake3", "zero_shadow", "files_sha256"}
+            or not all(_text(manifest[k]) for k in text)
+            or not all(re.fullmatch(r"[0-9a-fA-F]{40}", manifest[k]) for k in revisions)
+            or not all(type(manifest[k]) is int and manifest[k] > 0 for k in counts)
+            or not SHA256_RE.fullmatch(manifest["pool_blake3"])
+            or type(manifest["zero_shadow"]) is not bool
+            or not EVAL_SLUG_RE.fullmatch(manifest["slug"])
+            or not SEMVER_RE.fullmatch(manifest["version"])):
+        raise EvaluationError(f"{archive}: invalid release manifest or provenance")
+
+
+def _check_glossary(archive: Path, props: list[dict], count: int) -> set[str]:
+    fields = {"id", "name", "definition_prose", "lean_expr", "lean_pos", "lean_neg", "phrase_pos", "phrase_neg"}
+    if not isinstance(props, list):
+        raise EvaluationError(f"{archive}: expected a glossary array")
+    for prop in props:
+        if (set(prop) != fields | {"lean_modules"} or not all(_text(prop[k]) for k in fields)
+                or not _strings(prop["lean_modules"])):
+            raise EvaluationError(f"{archive}: invalid glossary entry")
+    ids = {prop["id"] for prop in props}
+    if len(ids) != len(props) or len(ids) != count:
+        raise EvaluationError(f"{archive}: wrong number of distinct glossary entries")
+    return ids
+
+
 def read_bundle(archive: Path) -> tuple[dict, dict[str, bytes]]:
     """Read a standalone release without extracting any paths from the archive."""
     root = archive.name.removesuffix(".tar.gz")
@@ -141,6 +179,7 @@ def read_bundle(archive: Path) -> tuple[dict, dict[str, bytes]]:
         if files.keys() != BUNDLE_FILES:
             raise EvaluationError(f"{archive}: missing {sorted(BUNDLE_FILES - files.keys())}")
         manifest = json.loads(files["manifest.json"])
+        _check_manifest(archive, manifest)
         expected = {
             name: hashlib.sha256(data).hexdigest()
             for name, data in files.items() if name != "manifest.json"
@@ -149,10 +188,7 @@ def read_bundle(archive: Path) -> tuple[dict, dict[str, bytes]]:
             raise EvaluationError(f"{archive}: internal SHA-256 mismatch")
         if root != f"tbe-eval-{manifest['slug']}-v{manifest['version']}":
             raise EvaluationError(f"{archive}: wrong release name")
-        props = json.loads(files["properties.json"])
-        ids = {prop["id"] for prop in props}
-        if len(ids) != len(props) or len(ids) != manifest["property_count"]:
-            raise EvaluationError(f"{archive}: wrong number of distinct glossary entries")
+        ids = _check_glossary(archive, json.loads(files["properties.json"]), manifest["property_count"])
         used, seen = set(), set()
         table = csv.reader(io.StringIO(files["questions.csv"].decode(), newline=""), strict=True)
         if next(table, None) != ["id", "order_rank", "query", "statement_prose"]:
@@ -162,15 +198,20 @@ def read_bundle(archive: Path) -> tuple[dict, dict[str, bytes]]:
         for i, line in enumerate(files["questions.jsonl"].splitlines(), 1):
             row = json.loads(line)
             literals = row["literals"]
+            if not _strings(literals):
+                raise EvaluationError(f"{archive}: invalid signed properties at row {i}")
             query = "exists(x, " + " & ".join(f"{lit}(x)" for lit in literals) + ")"
             signed = frozenset(literals)
             names = {lit.removeprefix("~") for lit in literals}
+            # Like the exporter, leave topics empty so annotation cannot leak into the draw.
             if (set(row) != {"id", "order_rank", "literals", "query", "statement_prose",
                             "lean_statement", "lean_imports", "topics"}
-                    or row["order_rank"] != i or row["id"] != f"{manifest['dataset_id']}-{i:0{width}d}"
+                    or type(row["order_rank"]) is not int or row["order_rank"] != i
+                    or row["id"] != f"{manifest['dataset_id']}-{i:0{width}d}"
                     or not 2 <= len(literals) <= 6 or len(names) != len(literals)
                     or signed in seen or query != row["query"]
-                    or not row["lean_statement"] or not row["lean_imports"]
+                    or not _text(row["statement_prose"]) or not _text(row["lean_statement"])
+                    or not _strings(row["lean_imports"]) or row["topics"] != []
                     or next(table, None) != [row["id"], str(i), query, row["statement_prose"]]):
                 raise EvaluationError(f"{archive}: bad question or inconsistent CSV at row {i}")
             seen.add(signed)
@@ -323,6 +364,11 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
                 page_md=page_md,
             )
         )
+    if require_tarballs:
+        listed = {v.tarball_src for ds in datasets for v in ds.versions}
+        for path in sorted(evals_dir.glob("*/releases/*.tar.gz")):
+            if path not in listed:
+                raise EvaluationError(f"{path}: unlisted release archive")
     return datasets
 
 

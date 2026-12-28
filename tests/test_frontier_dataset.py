@@ -381,6 +381,11 @@ def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
     assert [r["proof_supplied"] for r in verdicts] == [True, True, True, False]
     with pytest.raises(ValueError, match="one rating"):
         frontier_dataset.verify_answers(path, key, ratings[:-1] + ratings[:1], [])
+    with pytest.raises(ValueError, match="invalid release rank"):
+        frontier_dataset.verify_answers(path, [*key[:-1], dict(key[-1], order_rank=True)], ratings, [])
+    for invalid in (False, ["not", "bad"], " "):
+        with pytest.raises(ValueError, match="nonempty Lean proof"):
+            frontier_dataset.verify_answers(path, key, [*ratings[:-1], dict(ratings[-1], lean_proof=invalid)], [])
     key[0]["literals"] = ["p1", "q"]
     with pytest.raises(ValueError, match="does not match"):
         frontier_dataset.verify_answers(path, key, ratings, [])
@@ -801,13 +806,20 @@ def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, versi
         (src / name).write_text("test\n")
     (src / "CITATION.bib").write_text(f"@misc{{sample-v{version}, title = {{Sample}}}}\n")
     (src / "CANARY.txt").write_text(canary + "\n")
-    (src / "properties.json").write_text(json.dumps([{"id": "a"}, {"id": "b"}]))
+    (src / "properties.json").write_text(json.dumps([
+        dict(id=p, name=p.upper(), definition_prose=f"Definition of {p}.", lean_expr=expr,
+             lean_pos=f"({expr})", lean_neg=f"¬({expr})", lean_modules=["Test"],
+             phrase_pos=f"is {p}", phrase_neg=f"is not {p}")
+        for p, expr in [("a", "P"), ("b", "Q")]
+    ]))
     (src / "questions.jsonl").write_text(json.dumps(question) + "\n")
     (src / "questions.csv").write_text(
         'id,order_rank,query,statement_prose\nTEST-0001,1,"exists(x, a(x) & ~b(x))",A and not B?\n'
     )
     (src / "manifest.json").write_text(json.dumps(dict(
-        dataset_id="TEST", slug="sample-eval", version=version, question_count=1, property_count=2,
+        dataset_id="TEST", slug="sample-eval", version=version, title="Sample Evaluation",
+        question_count=1, property_count=2, git_commit="a" * 40, mathlib_rev="b" * 40,
+        kb_fingerprint="test", pool_blake3="c" * 64,
         zero_shadow=True, files_sha256={f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in src.iterdir()},
     )))
     tar_path = rel_dir / f"tbe-eval-sample-eval-v{version}.tar.gz"
@@ -868,6 +880,43 @@ def test_evaluations_reject_inconsistent_yaml(tmp_path, before, after):
     manifest.write_text(manifest.read_text().replace(before, after))
     with pytest.raises(EvaluationError):
         discover_evaluations(root, require_tarballs=True)
+
+
+@pytest.mark.parametrize("unlisted", ["new-version", "no-manifest"])
+def test_evaluations_require_every_published_archive_to_be_listed(tmp_path, unlisted):
+    root, path = _make_eval_fixture(tmp_path)
+    if unlisted == "no-manifest":
+        (root / "sample-eval/dataset.yaml").unlink()
+    else:
+        path.with_name(path.name.replace("1.0.0", "2.0.0")).write_bytes(path.read_bytes())
+    with pytest.raises(EvaluationError, match="unlisted release"):
+        discover_evaluations(root, require_tarballs=True)
+
+
+@pytest.mark.parametrize("file,changes", [
+    ("manifest.json", {"git_commit": "HEAD"}),
+    ("manifest.json", {"question_count": True}),
+    ("manifest.json", {"ratings": []}),
+    ("properties.json", {"difficulty": 1.0}),
+    ("questions.jsonl", {"order_rank": True}),
+    ("questions.jsonl", {"topics": ["answer"]}),
+    ("questions.jsonl", {"lean_statement": ["P"]}),
+])
+def test_evaluations_reject_invalid_schema_even_with_fresh_checksums(tmp_path, file, changes):
+    _, path = _make_eval_fixture(tmp_path)
+    src = tmp_path / "src"
+    target = src / file
+    doc = json.loads(target.read_bytes())
+    (doc[0] if file == "properties.json" else doc).update(changes)
+    target.write_text(json.dumps(doc))
+    if file != "manifest.json":
+        meta = src / "manifest.json"
+        manifest = json.loads(meta.read_bytes())
+        manifest["files_sha256"][file] = hashlib.sha256(target.read_bytes()).hexdigest()
+        meta.write_text(json.dumps(manifest))
+    pack_deterministic_tarball(src, path, path.name.removesuffix(".tar.gz"))
+    with pytest.raises(EvaluationError):
+        read_bundle(path)
 
 
 def test_incremental_site_refreshes_evaluation_page_and_links(tmp_path):

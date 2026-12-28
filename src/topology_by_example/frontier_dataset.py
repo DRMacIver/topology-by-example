@@ -404,13 +404,15 @@ def verify_answers(questions: Path, key: list[dict], ratings: list[dict], module
     results, checks = [], []
     for item in key:
         bid, rank = item["blind_id"], item["order_rank"]
-        if not 1 <= rank <= len(rows):
+        if type(rank) is not int or not 1 <= rank <= len(rows):
             raise ValueError(f"invalid release rank for blind ID {bid}")
         row = rows[rank - 1]
         if rank != row["order_rank"] or item["literals"] != row["literals"]:
             raise ValueError(f"draw does not match the release for blind ID {bid}")
         answer = by_id[bid]["answer"]
         proof = by_id[bid].get("lean_proof")
+        if proof is not None and (not isinstance(proof, str) or not proof.strip()):
+            raise ValueError(f"expected a nonempty Lean proof term for blind ID {bid}")
         if answer not in {"YES", "NO", "INDEPENDENT", "UNSOLVED"} or (proof and answer == "UNSOLVED"):
             raise ValueError(f"invalid answer for blind ID {bid}")
         results.append(dict(blind_id=bid, answer=answer, proof_supplied=bool(proof)))
