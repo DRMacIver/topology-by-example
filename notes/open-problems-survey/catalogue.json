@@ -40185,7 +40185,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 5, Problem 33, p. 10",
       "axioms_or_forcing_note": "Strengthens Birkhoff's multiple recurrence theorem for commuting continuous self-maps of the Cantor set to a single universal ultrafilter p in N*.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 33).",
+      "status_notes": "Yes under CH by thinning sets of simultaneous return times. ZFC existence in Hart and van Mill’s Problem 33 remains open.",
       "rank": 1302,
       "id": "TBE-OP-1302"
     },
@@ -57028,7 +57028,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.20, p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "status_notes": "No under CH, since a compact subspace of uncountable spread as in TBE-OP-2314 cannot embed in a hereditarily separable space. The recorded proof uses diamond and the space of TBE-OP-2313. The ZFC question remains open.",
       "rank": 1897,
       "id": "TBE-OP-1897"
     },
@@ -68731,7 +68731,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.4.11, p. 452",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "status_notes": "No under diamond. A hereditarily Lindelöf row space has a compact subset of its pointwise function space with uncountable tightness. The ZFC question remains open.",
       "rank": 2313,
       "id": "TBE-OP-2313"
     },
@@ -81151,7 +81151,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.10, p. 463",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1992b).",
+      "status_notes": "No under CH. Every dense subspace then has uncountable tightness. Existence without CH remains open.",
       "rank": 2753,
       "id": "TBE-OP-2753"
     },
