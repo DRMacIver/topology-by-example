@@ -2880,6 +2880,7 @@ public import TopologyByExample.Forcing.ProperModels.LaverPropertyModels
 public import TopologyByExample.Forcing.ProperModels.LimitStages
 public import TopologyByExample.Forcing.ProperModels.MathiasCohenModel
 public import TopologyByExample.Forcing.ProperModels.NarrowPoset
+public import TopologyByExample.Forcing.ProperModels.Offsets
 public import TopologyByExample.Forcing.ProperModels.Reals
 public import TopologyByExample.Forcing.ProperModels.SplittingModels
 public import TopologyByExample.Forcing.ProperModels.Stem
