@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3419
+resolution: consistent
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GenericRank.op3419
+forcing_declaration: TopologyByExample.Forcing.continuumGeAlephOmegaIndependentOfZFC
+notes: >-
+  Assume ℵ_ω ≤ 𝔠. A function from the Cantor set to the ordinals up to ω_ω is built by a
+  recursion of length 𝔠 that meets 𝔠 many tests, and it refines the topology of the
+  countable power of the Cantor set by clopen sets. The points whose n-th coordinate has
+  rank below ω_{n+1} for almost all n form a subspace. The full power is Lindelöf in the
+  finer topology, and the subspace is separable metrizable in the usual one. The product of
+  these two spaces is linearly Lindelöf by the same fusion argument. It contains the
+  subspace with the finer topology as a closed diagonal, so it is not Lindelöf.
+points: 30

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1299
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PairPatterns.op1299
+notes: >-
+  The colouring of pairs of countable ordinals records the sign of a coefficient in the
+  simultaneous oscillation theorem of Peng and Wu, which extends Moore's work on his L
+  space. That theorem realises every pattern of a point against a pair on uncountable
+  families, so no uncountable family avoids a pattern. This holds in ZFC, hence also under
+  the proper forcing axiom.
+points: 60

@@ -1,15 +1,36 @@
 problem_id: TBE-OP-0106
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_ultrafilterAlephOneLessThanAlmostDisjoint_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Consistent negative resolution under CH (half award): under CH,
-  almostDisjointNumber = ℵ₁, refuting 𝔲 = ℵ₁ ∧ ℵ₁ < 𝔞. Paired with
-  Forcing.chIndependentOfZFC.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_ultrafilterAlephOneLessThanAlmostDisjoint_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Consistent negative resolution under CH (half award): under CH,
+      almostDisjointNumber = ℵ₁, refuting 𝔲 = ℵ₁ ∧ ℵ₁ < 𝔞. Paired with
+      Forcing.chIndependentOfZFC.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AlmostDisjointness.op0106
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.AlmostDisjointness.forcing0089
+    notes: >-
+      Iterate a proper forcing of length ω₂ with countable support over a model of CH. Its
+      conditions are trees of finite sets of numbers that branch along a big family of finite
+      sets, together with a countable union of almost disjoint families whose members the
+      generic set must almost avoid, so no almost disjoint family of size ℵ₁ stays maximal. The
+      forcing preserves P-points, so a P-point of the ground model still gives an ultrafilter
+      base of size ℵ₁. Hence 𝔲 = ℵ₁ < 𝔞, which is the form asked for by Brendle. The theorem is
+      due to Guzmán and Kalajdzievski, The ultrafilter and almost disjointness numbers (Adv.
+      Math. 386, 2021); the forcing used here is a variant of theirs, and no large cardinal is
+      needed.
+    points: 90
