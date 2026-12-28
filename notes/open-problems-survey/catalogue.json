@@ -78639,8 +78639,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12 (Bennett–Chaber), Problem 8, p. 227",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every first-generation open-compact image of a metric space is metacompact, while preservation through higher generations in MOBI_4 remains open. Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
+      "axioms_or_forcing_note": "Model 7a supplies an uncountable Q-set and gives the negative direction. The positive direction holds if every normal Moore space is metrizable, which is consistent relative to a large cardinal.",
+      "status_notes": "Every first-generation open-compact image of a metric space is metacompact. In Model 7a a second-generation scattered example fails metacompactness. If every normal Moore space is metrizable then MOBI_4 is the class of metrizable spaces and the answer is yes, as Bennett and Chaber note. This is consistent relative to a large cardinal. The positive direction has not been formalised. Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
       "rank": 2663,
       "id": "TBE-OP-2663"
     },
@@ -89787,8 +89787,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 10 (?371), p. 227",
-      "axioms_or_forcing_note": "Diamond for stationary systems and GCH suffice, as does the metrizability of all normal Moore spaces. The height two case is known in ZFC.",
-      "status_notes": "Yes under diamond for stationary systems and GCH, when all members of the class are metrizable. Open in ZFC. The logical type was corrected on 2026-12-18 (issue #46) to the plain statement of the printed problem.",
+      "axioms_or_forcing_note": "Diamond for stationary systems and GCH suffice, as does the metrizability of all normal Moore spaces. The height two case is known in ZFC. Model 7a gives the negative direction.",
+      "status_notes": "Yes under diamond for stationary systems and GCH, when all members of the class are metrizable. In Model 7a a second-generation example fails metacompactness. This gives independence. The logical type was corrected on 2026-12-18 (issue #46) to the plain statement of the printed problem.",
       "rank": 3059,
       "id": "TBE-OP-3059"
     },
@@ -124902,8 +124902,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12, Problem 10 discussion, p. 227",
-      "axioms_or_forcing_note": "Diamond for stationary systems and GCH suffice, as does the metrizability of all normal Moore spaces. The height two case is known in ZFC.",
-      "status_notes": "Yes under diamond for stationary systems and GCH by the metrizability argument for TBE-OP-3059. Open in ZFC. The logical type was corrected on 2026-12-18 (issue #46) to the plain statement of the printed problem.",
+      "axioms_or_forcing_note": "Diamond for stationary systems and GCH suffice, as does the metrizability of all normal Moore spaces. The height two case is known in ZFC. Model 7a gives the negative direction.",
+      "status_notes": "Yes under diamond for stationary systems and GCH by the metrizability argument for TBE-OP-3059. In Model 7a a second-generation example fails metacompactness and hence cannot belong to the first generation. This gives independence. The logical type was corrected on 2026-12-18 (issue #46) to the plain statement of the printed problem.",
       "rank": 4309,
       "id": "TBE-OP-4315"
     },
