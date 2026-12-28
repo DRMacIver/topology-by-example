@@ -399,6 +399,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `AlphaSeparation` and `KatetovMetacompact` give further tests for
   duplicates and refinements.
 
+* `Theorems/SmallDiagonalTraces`, `DeltaCountabilityCH`,
+  `DeltaSmallCompactSets`, `LindelofSigmaQ`, `Operators/DuplicateDiagonal`
+  and `UncountableDuplicateSize` study cardinal bounds.
+  `Theorems/CompactlyAnalyticImages` and `Spaces/ThinHurewicz` use
+  compact images to separate selection properties.
+* `Theorems/PrincipalComparison`, `PrincipalHomology`, `AlexandrovHomology`,
+  `CoherentLoops`, `CompactCDimension` and `Spaces/TwinRays` with
+  `TwinRaysHomology` concern finite dimension and algebraic topology.
+  `Spaces/CountableSuprema`, `OrdinalCorner`, `OrdinalTip` and their
+  companion files give examples with order topologies and refinements.
+* `Theorems/DiscreteGeneric`, `GenericChoquet`, `GenericDimension`,
+  `AlmostPLocalOrder`, `BasisLevels`, `DiscreteCoversGDelta`,
+  `Spaces/BranchCategory`, `RightOrderObstructions`,
+  `Operators/PrivateLocal` and `TwoIsolatedDense` study bases, dense
+  sets and generic points.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

@@ -777,5 +777,33 @@ in union with the direct examples. All satisfy the projection, and
 a second solver replayed 1,347 sums. In the compact Hausdorff slice
 149 of 439 candidates are witnessed unconditionally.
 
+## Traces of open sets and compact witnesses
+
+The thin Hurewicz set of size $\mathfrak b$ has countable compact
+subsets, is metrizable and is Hurewicz in all finite powers. The
+Michael construction therefore rules out productive Lindelöfness.
+This settles three single implications in ZFC, with antecedents
+`omega-hurewicz`, `omega-choose-groupable` and `omega-menger`.
+For $K$-analytic spaces, by contrast, an uncountable real image
+already has a compact witness with uncountable image.
+
+If the $G_\delta$ modification of a space with a small diagonal is
+Lindelöf, no uncountable space with at most $\aleph_1$ open sets
+continuously injects into it. Indeed one can test the open
+neighbourhoods of each point by their traces on the image. Failure to
+cut a set of size $\aleph_1$ down to a countable set by a $G_\delta$
+neighbourhood would give a convergent sequence of length $\omega_1$,
+contrary to the small diagonal. Under CH this excludes Cantor copies.
+
+Through `2c1b1d58e5`, the 72,998 profiles leave 184 positive and 30
+negative single implications and 9,348 positive and 1,290 negative
+paired implications undecided before case splits. The paired total
+falls by 175. No further exact catalogue solution emerged. The 608
+irredundant clauses admit 447,733,212 assignments. The original and
+reduced counts agree in all four slices. Finite sums realise 423,211
+assignments, rising to 423,384 in union with direct examples. All
+satisfy the projection and a second solver replayed 1,347 sums.
+The compact Hausdorff slice stays at 149 witnesses for 439 candidates.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
