@@ -18,9 +18,9 @@ import TopologyByExample.Forcing.SouslinFree.Ground
 /-!
 # Iterating free set orders on trees
 
-List all relations, choosing a free set order on a tail of each Souslin
-order. All other stages can use any uniformly specified σ-centred order.
-This preserves the node system and destroys all Souslin trees.
+An iteration of free set orders on tails of Aronszajn orders and
+σ-centred orders preserves the node system. Applying this to a list
+containing every Souslin order gives a model without Souslin trees.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -53,6 +53,35 @@ theorem HasCentred.iterate (hU : IsGroundNodes M.carrier U)
     push Not at hl
     obtain ⟨β, hβ, rfl⟩ := hl
     exact h β hβ (ih β (ZFSet.mem_insert _ _) (B.index_lt hβ))
+
+/-- Either a σ-centred order or a free set order on a tail of an Aronszajn order. -/
+@[expose] def TreeStage (V : Set ZFSet.{u}) [TransitiveModel V] (O R : ZFSet.{u}) : Prop :=
+  IsCentredOrder V O R ∨ ∃ S ∈ V, IsAronszajnOrder V O S ∧ FreeTail V R S
+
+theorem TreeStage.ccc {V : Set ZFSet.{u}} [TransitiveModel V] {O R : ZFSet.{u}}
+    (h : TreeStage V O R) (he : aleph1In V = O) (hs : R ⊆ ZFSet.prod O O) :
+    Book.IsCccOrder V O R := by
+  subst O
+  rcases h with hc | ⟨_, _, _, ht⟩
+  exacts [hc.isCccOrder, ht.ccc hs]
+
+/-- A book all of whose stages are of these two kinds. -/
+@[expose] def TreeStages (B : Book M) : Prop :=
+  ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
+    TreeStage (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K)
+
+theorem TreeStages.good (h : TreeStages B) (α) (hα : α ∈ aleph2In M.carrier) : B.Good α :=
+  (B.good_iff hα).mpr fun K hK ↦ (h α hα K hK).ccc (B.aleph1_stage (B.index_lt hα) hK)
+    (B.listed_subset (B.index_lt hα) (apply B.f α) K)
+
+/-- An iteration of these orders preserves the node system. -/
+theorem TreeStages.covered (h : TreeStages B) (hU : IsGroundNodes M.carrier U)
+    (hN : IsThinning M (NodeClass M U)) {G} (hG : IsGeneric (B.poset B.index_top) G) :
+    CoveredNodesIn (M.extend _ hG).carrier := by
+  refine B.coveredNodesIn B.index_top (HasCentred.iterate hU (fun α hα hc ↦
+    HasCentred.next_of_tree B hα hc hN fun K hK ↦ ?_) B.index_top) hU hG
+  rcases h α hα K hK with h | ⟨S, hs, ht, hf⟩
+  exacts [.inl h, .inr ⟨S, hs, ht, hf.presentation⟩]
 
 /-- Use `D` as the default rule at relations which are not Souslin orders. -/
 @[expose] def TreeTask
@@ -92,26 +121,17 @@ theorem exists_tree_iteration (hU : IsGroundNodes M.carrier U) (hGCH : GCHIn M.c
         exact ⟨R, hR, hs, fun _ ↦ h, fun hn ↦ (hn ht).elim⟩
       obtain ⟨R, hR, hs, h⟩ := create hv hCH S hS ht
       exact ⟨R, hR, hs, fun h ↦ (ht h).elim, fun _ ↦ h⟩
-  have step (α) (hα : α ∈ aleph2In M.carrier) (K) (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
-      Book.IsCccOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) ∧
-      (IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier) (B.rel hα K) ∨
-        ∃ S ∈ (M.extend _ hK).carrier,
-          IsAronszajnOrder (M.extend _ hK).carrier (aleph1In M.carrier) S ∧
-          ∃ z ∈ (M.extend _ hK).carrier, TreeCopy (M.extend _ hK).carrier S (B.rel hα K) z) := by
+  have step : TreeStages B := by
+    intro α hα K hK
     have he := B.aleph1_stage (B.index_lt hα) hK
     have hs := B.listed_subset (B.index_lt hα) (apply B.f α) K
     rw [← he] at hs ⊢
     obtain ⟨S, hS, h⟩ := each α hα K hK
     by_cases ht : IsSouslinOrder (M.extend _ hK).carrier (aleph1In (M.extend _ hK).carrier) S
-    · exact ⟨(h.1 ht).ccc hs, .inr ⟨S, hS, ht.isAronszajnOrder hS, (h.1 ht).presentation⟩⟩
-    have hc := check (B.listed_mem _ (B.name_mem hα) hK) hs (h.2 ht)
-    exact ⟨hc.isCccOrder, .inl hc⟩
-  have hg (α) (hα : α ∈ aleph2In M.carrier) : B.Good α :=
-    (B.good_iff hα).mpr fun K hK ↦ (step α hα K hK).1
-  have htop := HasCentred.iterate (B := B) hU (fun α hα hc ↦ HasCentred.next_of_tree B hα hc hN
-    fun K hK ↦ (step α hα K hK).2) B.index_top
-  exact ⟨B, hg, fun G hG ↦ ⟨B.coveredNodesIn B.index_top htop hU hG,
-    not_existsBinarySouslinTreeIn_of_freeTail late (fun h ↦ h.1) hg hG⟩, late, each⟩
+    · exact .inr ⟨S, hS, ht.isAronszajnOrder hS, h.1 ht⟩
+    exact .inl (check (B.listed_mem _ (B.name_mem hα) hK) hs (h.2 ht))
+  exact ⟨B, step.good, fun G hG ↦ ⟨step.covered hU hN hG,
+    not_existsBinarySouslinTreeIn_of_freeTail late (fun h ↦ h.1) step.good hG⟩, late, each⟩
 
 assert_standard_axioms exists_tree_iteration
 
