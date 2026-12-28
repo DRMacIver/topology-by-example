@@ -1,35 +1,35 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-27",
+  "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11707,
-  "total_modules": 80,
+  "total_problems": 11710,
+  "total_modules": 82,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5568,
-      "C": 5073
+      "B": 5570,
+      "C": 5074
     },
     "by_logical_type": {
-      "Type C (Consistency)": 896,
-      "Type A (ZFC)": 10696,
+      "Type C (Consistency)": 897,
+      "Type A (ZFC)": 10698,
       "Type B (Conditional)": 115
     },
     "by_provenance": {
-      "literature": 4866,
+      "literature": 4869,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
     },
     "by_wave": {
       "Core": 7478,
-      "Wave 4 (Recent Progress/EGT/HSTT)": 637,
-      "Wave 1 (OPIT I & II)": 1177,
+      "Wave 4 (Recent Progress/EGT/HSTT)": 638,
+      "Wave 1 (OPIT I & II)": 1178,
       "Wave 3 (Monographs)": 1027,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1388
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1389
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -54,11 +54,11 @@
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
-        "count": 157
+        "count": 158
       },
       "selection-principles-reals": {
         "label": "Selection Principles & Special Sets of Reals",
-        "count": 286
+        "count": 287
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
@@ -66,7 +66,7 @@
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 2826
+        "count": 2827
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -473,6 +473,16 @@
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
         "count": 14
+      },
+      "SelectionAndRemainderVariants": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.SelectionAndRemainderVariants",
+        "count": 2
+      },
+      "ProfileSplittingSubtree": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.ProfileSplittingSubtree",
+        "count": 1
       }
     }
   },
@@ -662,9 +672,9 @@
     {
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "title": "Recent Progress in General Topology III",
-      "problems_cited": 302,
+      "problems_cited": 305,
       "status": "mined-cited",
-      "note": "302 open problem(s) directly formalized and cited from this source."
+      "note": "305 catalogue statements refer to this source, including the follow-up to TBE-OP-4720."
     },
     {
       "source_id": "heath-michael-1971",
@@ -851,9 +861,9 @@
     {
       "source_id": "pearl-2007-open-problems-ii",
       "title": "Open Problems in Topology II",
-      "problems_cited": 1106,
+      "problems_cited": 1153,
       "status": "mined-cited",
-      "note": "1106 catalogue statements refer to this source, including the orbit formulation of Chapter 44, Question 26."
+      "note": "1153 catalogue statements refer to this source, including the orbit formulation of Chapter 44, Question 26 and the follow-up to TBE-OP-1346."
     },
     {
       "source_id": "peng-wu-2018-lindelof-group",
@@ -1145,9 +1155,9 @@
     {
       "source_id": "qagt-v36n2-p69-bella",
       "title": "Several reasonable cardinality bounds for Hausdorff (non-regular) spaces",
-      "problems_cited": 9,
+      "problems_cited": 10,
       "status": "mined-cited",
-      "note": "9 open problem(s) directly formalized and cited from this source."
+      "note": "10 catalogue statements refer to this source, including the follow-up to TBE-OP-2958."
     },
     {
       "source_id": "qagt-v38n1-p1-gutev",
@@ -9550,8 +9560,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 7 (compact case), p. 606",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Compact restriction of OPIT I Ch. 31 Problem 7.",
+      "axioms_or_forcing_note": "The equivalence is provable in ZFC. The preservation question remains open.",
+      "status_notes": "Compact restriction of OPIT I Ch. 31 Problem 7. Equivalent to TBE-OP-0157 by the countable extent argument and Baturov’s theorem.",
       "rank": 222,
       "id": "TBE-OP-0222"
     },
@@ -21411,7 +21421,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.8.1, p. 554",
       "axioms_or_forcing_note": "Consistency question: whether w(X) = s(C_p(X)) for all infinite compacta is consistent with ZFC",
-      "status_notes": "Open as of 2026. Published in Arhangel'skii (1989); under MA + not-CH, countable spread of C_p(X) implies metrizability of compact X.",
+      "status_notes": "No under CH. The compactification of a strong S-space has uncountable weight and its pointwise function space has countable spread. The intended positive consistency question remains open.",
       "rank": 638,
       "id": "TBE-OP-0638",
       "difficulty": "D4",
@@ -41436,8 +41446,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 16 (Gruenhage-Moore), Question 9, p. 153",
-      "axioms_or_forcing_note": "Consistency question (Woodin's Axiom (*)); weaker form of the metric-fibers question.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 16 (Gruenhage-Moore), Question 9, p. 153).",
+      "axioms_or_forcing_note": "The antichain counterexample is in ZFC. The intended consistency question is recorded in TBE-OP-11765.",
+      "status_notes": "False as formulated. An antichain meeting each ambient level at most once suffices here. Gruenhage and Moore’s Question 9 concerns an Aronszajn subtree. See TBE-OP-11765 for the restriction-closed version with the first difference strictly after the level.",
       "rank": 1346,
       "id": "TBE-OP-1346"
     },
@@ -86929,8 +86939,8 @@
       ],
       "source_id": "qagt-v36n2-p69-bella",
       "locator": "Question 3.2, p. 72",
-      "axioms_or_forcing_note": "ZFC. Known for H-closed and Lindelof spaces (Porter); affirmative answer implies Question 3.1.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "The character-one obstruction is in ZFC. The known special cases for the usual infinite character concern TBE-OP-11763.",
+      "status_notes": "False for the raw character of a countable discrete space. Bella’s discussion of the Lindelöf case on p. 72 supports the infinite-cardinal convention used in TBE-OP-11763 and in TBE-OP-0951.",
       "rank": 2958,
       "id": "TBE-OP-2958"
     },
@@ -93021,7 +93031,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 35, p. 24",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Proved in ZFC by choosing pairs from a family of Gδ sets of size at most continuum. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3176,
       "id": "TBE-OP-3176"
     },
@@ -93182,8 +93192,8 @@
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 31, p. 22",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "axioms_or_forcing_note": "The ZFC proof removes the hypothesis 𝔠 < ℵ_ω reported in the survey.",
+      "status_notes": "Yes in ZFC. Closing off a set of size at most continuum reduces the problem to countably many witnesses. See Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023), Problem 31, p. 96.",
       "rank": 3182,
       "id": "TBE-OP-3182"
     },
@@ -101811,7 +101821,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Unknown in Section 10, p. 216",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Ismail-Szymanski proved finite metrizability numbers of locally compact spaces cannot be raised by perfect maps, leaving m(X) = aleph_0 open.",
+      "status_notes": "Equivalent to the negation of TBE-OP-0814. Ismail and Szymanski proved that perfect maps cannot raise finite metrizability numbers of locally compact spaces. The countably infinite case remains open.",
       "rank": 3490,
       "id": "TBE-OP-3490",
       "difficulty": "D4",
@@ -115691,8 +115701,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 17 (Gutev-Nogura), Question 15, p. 168",
-      "axioms_or_forcing_note": "ZFC open; tests whether Roy-Kulesza dimension gaps can coexist with a continuous Vietoris selection",
-      "status_notes": "Open in ZFC; every strongly zero-dimensional completely metrizable space admits a continuous selection on 2^X (Engelking-Heath-Michael).",
+      "axioms_or_forcing_note": "The equivalence uses ZFC. It leaves open whether a dimension gap can coexist with a continuous Vietoris selection.",
+      "status_notes": "Equivalent to TBE-OP-2533 by the complete metrizability theorem of van Mill, Pelant and Pol. Existence remains open.",
       "rank": 3984,
       "id": "TBE-OP-3990",
       "difficulty": "D3",
@@ -135684,7 +135694,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.15, p. 557",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Asks whether countable approachability of selected sequence limits requires full zero-dimensionality or only a clopen pi-base.",
+      "status_notes": "The prescribed-sequence selector condition is false at the apex of Arens’ space with an extra convergent sequence attached. Countable approachability allows a different sequence of clopen sets, as in Gutev, Extension of hyperspace selections, arXiv:2310.19085v2, p. 27. This example satisfies that condition. See TBE-OP-11764.",
       "rank": 4695,
       "id": "TBE-OP-4720"
     },
@@ -336179,6 +336189,105 @@
       "difficulty_reason": "The case n = 2 contains TBE-OP-1642 and the case n = 3 contains TBE-OP-2059.",
       "literature_search": "One web search in December 2026 found only examples under CH with dim < Ind.",
       "follow_up_to": "TBE-OP-3630"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SelectionAndRemainderVariants.BellaHLindelofRemainderInfiniteCharacter",
+      "lean_module": "TopologyByExample.OpenProblems.SelectionAndRemainderVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SelectionAndRemainderVariants.lean",
+      "lean_line": 32,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "H-Lindelöf remainders preserving size and character bounded below by ℵ₀",
+      "domain": "cardinal-invariants-partitions",
+      "domain_label": "Cardinal Invariants, Scattered Spaces & Partitions",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Does every infinite H-Lindelöf Hausdorff space X embed in an H-Lindelöf Hausdorff space Y with dense discrete complement, |Y| = |X| and χ(Y) = χ(X), where character is taken to be at least ℵ₀?",
+      "standing_assumptions": [
+        "Infinite H-Lindelof Hausdorff space X"
+      ],
+      "origin_authors": [
+        "Angelo Bella"
+      ],
+      "source_id": "qagt-v36n2-p69-bella",
+      "locator": "Question 3.2, p. 72",
+      "axioms_or_forcing_note": "ZFC. Bella reports the H-closed and Lindelöf cases and explains the implication for Question 3.1.",
+      "status_notes": "The countable discrete counterexample for raw character no longer applies. The character convention is the one in TBE-OP-0951.",
+      "rank": 11716,
+      "id": "TBE-OP-11763",
+      "follow_up_to": "TBE-OP-2958",
+      "literature_search": "Checked Bella, Several reasonable cardinality bounds for Hausdorff (non-regular) spaces, p. 72, and the related catalogue statements. Bella cites Porter’s Proposition 2.4b for the two special cases. I found no general resolution in those sources.",
+      "difficulty": "D3",
+      "difficulty_reason": "Taking a discrete copy above each point gives little control on the copies above boundary points, which an H-Lindelöf cover can reach only through the closures of its members.",
+      "bounty": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SelectionAndRemainderVariants.GutevSelectedLimitClopenApproach",
+      "lean_module": "TopologyByExample.OpenProblems.SelectionAndRemainderVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SelectionAndRemainderVariants.lean",
+      "lean_line": 42,
+      "wave": "Wave 4 (Recent Progress/EGT/HSTT)",
+      "title": "Countable approachability by clopen sets at a selected sequence limit",
+      "domain": "selection-principles-reals",
+      "domain_label": "Selection Principles & Special Sets of Reals",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 73,
+      "tier": "C",
+      "statement_prose": "Let X be Hausdorff with a clopen π-base. Suppose a sequence in X ∖ {p} converges to p and a continuous Vietoris selection takes the value p on X. Are there pairwise disjoint nonempty clopen subsets of X missing p such that each neighbourhood of p contains all but finitely many of them?",
+      "standing_assumptions": [
+        "Hausdorff space with a clopen π-base",
+        "A nontrivial sequence limit selected at the whole space"
+      ],
+      "origin_authors": [
+        "V. Gutev"
+      ],
+      "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
+      "locator": "Gutev, Selections and Hyperspaces, Problem 4.15, p. 557",
+      "axioms_or_forcing_note": "ZFC question.",
+      "status_notes": "In the counterexample to TBE-OP-4720 the extra isolated points supply the required clopen sets. The choice of clopen sets is independent of the sequence witnessing convergence.",
+      "rank": 11717,
+      "id": "TBE-OP-11764",
+      "follow_up_to": "TBE-OP-4720",
+      "literature_search": "Checked the clopen formulation of approachability in V. Gutev, Extension of hyperspace selections, arXiv:2310.19085v2, p. 27, and the related catalogue statements. No resolution of this version was located there.",
+      "difficulty": "D3",
+      "difficulty_reason": "A clopen π-base supplies a clopen subset of each neighbourhood. A single sequence working eventually for every neighbourhood is still needed when the point has uncountable character.",
+      "bounty": 20
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch01To17.GruenhageMoorePerfectCompactumNoAronszajnSubtree",
+      "lean_module": "TopologyByExample.OpenProblems.ProfileSplittingSubtree",
+      "lean_file": "lean/TopologyByExample/OpenProblems/ProfileSplittingSubtree.lean",
+      "lean_line": 29,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Downward closed Aronszajn subtrees of splitting trees",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature",
+      "logical_type": "Type C (Consistency)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Is it consistent that the splitting tree of every nonmetrizable perfectly normal compactum in the ω₁-cube has no downward closed Aronszajn subtree? At level α two extensions must first differ strictly after α.",
+      "standing_assumptions": [
+        "Nonmetrizable perfectly normal compactum in the ω₁-cube",
+        "A subtree closed under initial segments, with uncountably many nodes, countable levels and no uncountable chains"
+      ],
+      "origin_authors": [
+        "G. Gruenhage",
+        "J. T. Moore"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 16 (Gruenhage-Moore), Question 9, p. 153",
+      "axioms_or_forcing_note": "A consistency problem related to Woodin’s Axiom (*).",
+      "status_notes": "The antichain in the counterexample to TBE-OP-1346 has an uncountable first level in its intrinsic tree order. Closing it under restrictions would also give an uncountable level.",
+      "rank": 11718,
+      "id": "TBE-OP-11765",
+      "follow_up_to": "TBE-OP-1346",
+      "literature_search": "Checked Gruenhage and Moore, Perfect compacta and basis problems in topology, Question 9 in the authors’ version, and the related catalogue statements. No answer to this version was located there.",
+      "difficulty": "D4",
+      "difficulty_reason": "A counterexample must control all restrictions of a family of splitting nodes. Countable levels after taking restrictions are essential, and uncountably many unrelated splits do not suffice.",
+      "bounty": 60
     }
   ],
   "legacy_points": {

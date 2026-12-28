@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3490
+resolution: equivalent
+equivalent_to: TBE-OP-0814
+negated: true
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MetrizabilityNumber.op3490_iff_not_op0814
+points: 60
+notes: >-
+  A continuous surjection from a compact space onto a Hausdorff space is perfect. The
+  countable upper bound on the metrizability number of the domain can be made exact by
+  adjoining a compact summand of metrizability number ℵ₀ and extending the map constantly
+  over it. Construct the summand by iterating one-point compactifications of disjoint sums.
+  Existence of the counterexample remains open.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0638
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactWeightSpread.not_op0638
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH take the one-point compactification of Todorčević’s locally compact strong
+  S-space, as in Deklan Webster’s proof of TBE-OP-0845. Its finite powers are hereditarily
+  separable, so its pointwise function space is hereditarily Lindelöf and has countable
+  spread. A countable base for the compactum would make the original strong S-space
+  Lindelöf. The intended positive consistency question remains open.

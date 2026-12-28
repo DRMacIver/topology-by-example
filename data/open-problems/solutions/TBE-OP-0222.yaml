@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0222
+resolution: equivalent
+equivalent_to: TBE-OP-0157
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpNormalCompact.op0222_iff_op0157
+points: 180
+notes: >-
+  For compact Hausdorff K, normality of Cₚ(K) forces countable extent by finite-coordinate
+  perturbations, hence Lindelöfness by Baturov’s theorem. Conversely regular Lindelöf spaces
+  are normal. Applying this to the disjoint sum of two copies of K gives the corresponding
+  criterion for the square. Both preservation problems therefore have the same answer, still
+  unknown.

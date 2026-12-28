@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1346
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSplittingTree.op1346
+points: 60
+notes: >-
+  Use the interval projection and ω₁ distinct jump indicators of the double arrow to form a
+  nonmetrizable perfectly normal compactum. The common prefixes of pairs split just after
+  their respective levels form an uncountable antichain, with at most one node at each
+  ambient level. This satisfies the stated conditions. It is not an Aronszajn tree in its
+  own right. The question for downward closed subtrees remains open in TBE-OP-11765.
