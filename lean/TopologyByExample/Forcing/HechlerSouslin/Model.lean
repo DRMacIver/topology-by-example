@@ -72,7 +72,9 @@ theorem exists_ctm_martinAxiomTraces :
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
   let N := (M.extend P hG).carrier
   have hsN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have hTN : IsBinarySouslinTreeIn N S := stage_souslin hb hbf hbook hS hT hκ hG
+  have hactive := fun α hα ↦ (hbook α hα).imp_right (centredStage_of_hechler hb hbf)
+  have hTN : IsBinarySouslinTreeIn N S :=
+    stage_souslin hb hbf (fun α hα _ ↦ hactive α hα) hS hT hκ hG
   have hsplit := eventuallySplits_mixed M hb hbf hA hs (fun β hβ ↦ by
     have hF := apply_mem_codomain hbf hβ
     rcases hbook β hβ with h | h
@@ -88,7 +90,8 @@ theorem exists_ctm_martinAxiomTraces :
     hGCH hG
   exact ⟨M.extend P hG, S, hsN hS, hTN, coherent_of_merging hS hT hm,
     fun Q hQc hQt hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
-      exists_filter hb hbf hbook hhit hS hT hG hQ hQc hQt h𝒟 h𝒟i h𝒟d, ⟨h2, h0⟩,
+      exists_filter hb hbf (fun α hα _ ↦ hactive α hα) hhit hS hT hG hQ hQc hQt h𝒟 h𝒟i h𝒟d,
+      ⟨h2, h0⟩,
     hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
       h1 h2, hsplit.splittingNumberEqAleph1In (hsN hA), hB, hC⟩
 

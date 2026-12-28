@@ -114,8 +114,39 @@ the earlier points. The argument is in
   value. This gives separation and failure of the prediction principle
   together in [sixteen models](../../../lean/TopologyByExample/Forcing/OmegaOneRandom/Separation.lean).
 
-The [large power argument](parcels/power-separation.md) and
-[random free sets](parcels/random-free.md) need separate checks.
+### Removing the last Souslin tree
+
+A finite support iteration can arrange an axiom for orders with
+countable traces preserving a fixed coherent Souslin tree. Adding a
+branch then gives a model with no Souslin tree. This is the same
+[final step](../../../lean/TopologyByExample/Forcing/TreeNormality/Traces.lean)
+in cells 3, 5, 7 and 8 with $2^{ℵ_1}=𝔠$ and no uncountable Q-set.
+It gives separation, unpredictability and missed Borel guesses
+together. In 5 and 7 we also keep a large tower family.
+
+Two details make the iteration easier to vary. At an unsuccessful
+guess it is enough to use any σ-centred order. The trivial order
+works. For preservation of an unbounded family in cell 3 we may
+alternate orders with countable traces and Canjar forcing. At each
+stage only the order actually chosen needs a preservation proof.
+The [common criterion](../../../lean/TopologyByExample/Forcing/CanjarIteration/TracePreservation.lean)
+takes the unbounded family as a parameter.
+
+For [large power](parcels/power-separation.md) there is a difficulty
+with moving the generic when the parameter of a tree changes. Here is
+a test for proposed proofs, still informal. At limit levels construct
+a splitting tree by choosing one of two disjoint countable sets of
+branches, both covering the earlier nodes and sealing any guessed
+maximal antichain. Choose the alternative at δ by the bit to be
+flipped. A generic antichain can have already met every branch of
+the other alternative below δ. In the usual fusion construction one
+can hit these branches one at a time after they have diverged from
+the finitely many protected branches of the chosen level. Thus an
+antichain agreeing below δ in the changed tree may have no further
+nodes available. Producing two fresh generics that agree below δ
+does not by itself preserve a stationary set of failures defined
+from the original generic. This leaves the separation question at
+large power open by this method.
 
 ## Organisation
 

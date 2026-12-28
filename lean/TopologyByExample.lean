@@ -644,6 +644,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Realised
 public import TopologyByExample.Forcing.CanjarIteration.Stage
 public import TopologyByExample.Forcing.CanjarIteration.Stems
 public import TopologyByExample.Forcing.CanjarIteration.Step
+public import TopologyByExample.Forcing.CanjarIteration.TracePreservation
 public import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 public import TopologyByExample.Forcing.CanjarNodes.Book
 public import TopologyByExample.Forcing.CanjarNodes.Task
@@ -1821,6 +1822,7 @@ public import TopologyByExample.Forcing.HechlerQSet.Step
 public import TopologyByExample.Forcing.HechlerSouslin.Admissible
 public import TopologyByExample.Forcing.HechlerSouslin.Antichain
 public import TopologyByExample.Forcing.HechlerSouslin.Book
+public import TopologyByExample.Forcing.HechlerSouslin.Catch
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.HechlerSouslin.Model
 public import TopologyByExample.Forcing.HechlerSouslin.Preserve
@@ -3459,9 +3461,11 @@ public import TopologyByExample.Forcing.TowerQSet.Splitting
 public import TopologyByExample.Forcing.TowerQSet.Step
 public import TopologyByExample.Forcing.TowerQSet.Ultrafilter
 public import TopologyByExample.Forcing.TreeNormality.AlephOneSeparated
+public import TopologyByExample.Forcing.TreeNormality.Canjar
 public import TopologyByExample.Forcing.TreeNormality.Extension
 public import TopologyByExample.Forcing.TreeNormality.Iterations
 public import TopologyByExample.Forcing.TreeNormality.Reals
+public import TopologyByExample.Forcing.TreeNormality.Traces
 public import TopologyByExample.Forcing.TreeNormality.Unpredictable
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableBridge
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel

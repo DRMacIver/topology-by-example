@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.CoherentTree.Branches
 public import TopologyByExample.Forcing.CompactnessFails.ShortHechler
 public import TopologyByExample.Forcing.LongMixedTower.HechlerRow
+public import TopologyByExample.Forcing.TreeNormality.Traces
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CoherentTree.Models
@@ -28,8 +29,8 @@ together with a large tower family in three further cases: with an uncountable `
 tree, with an uncountable `Q`-set and no Souslin tree, and with neither. In the last case the
 iteration is followed by forcing with a coherent Souslin tree.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -85,7 +86,7 @@ private theorem holds_qset {sh : Bool} (N : CTM.{u}) (hc : ContinuumEqAleph2In N
   constructor <;> simp [withQSet, withTree, *]
 
 /-- `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, an uncountable `Q`-set, a Souslin tree and
-a large tower family. -/
+a large tower family, with separation, unpredictability and missed Borel guesses. -/
 theorem realised_hechler_qset_tree_towerFamily :
     ∃ N : CTM.{u}, (withQSet true true true true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier := by
@@ -107,31 +108,31 @@ theorem realised_hechler_qset_noTree_towerFamily :
 
 /-- `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, no uncountable `Q`-set, no Souslin tree and
 a large tower family. -/
+theorem realised_hechler_noTree_towerFamily_separation :
+    ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier ∧
+      BorelGuessesMissedIn N.carrier ∧ CoherentNormality.SeparationPrincipleIn N.carrier ∧
+      CoherentNormality.UnpredictabilityPrincipleIn N.carrier := by
+  obtain ⟨M₀, M, hM, ht, hCH, hc, hp, ⟨A, hA, hs⟩, S, hS, hco, hST⟩ := exists_coherent_ground.{u}
+  obtain ⟨P, G, hG, hP, hc', hp', hs', hb, -, -, hSN, hT, hMA⟩ :=
+    exists_long_mixed_souslin M hc hp hA hs hS hST
+  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
+  obtain ⟨N, h, hN⟩ := hMA.exists_withoutTree (V := M.extend P hG) (s := true) (b := true)
+    (n := true) hco hc' hp' (iff_of_true rfl hs') (iff_of_true rfl hb) (iff_of_true rfl hn)
+  have hcN := h.continuumEqAleph2In hc'
+  exact ⟨N, hN, hcN, ((hM.trans (keepsCardinals_of_ccc M P hP hG)).trans
+    h.treeStep.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2, h.borelGuessesMissedIn,
+    h.separationPrincipleIn, h.unpredictabilityPrincipleIn⟩
+
+/-- `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, no uncountable `Q`-set, no Souslin tree and
+a large tower family. -/
 theorem realised_hechler_noTree_towerFamily :
     ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ LargeTowerFamilyIn N.carrier := by
-  obtain ⟨M₀, M, hM, ht, hCH, hc, hp, ⟨A, hA, hs⟩, S, hS, hco, hST⟩ := exists_coherent_ground.{u}
-  obtain ⟨P, G, hG, hP, hc', hp', hs', hb, hC, -, hSN, hT, hMA⟩ :=
-    exists_long_mixed_souslin M hc hp hA hs hS hST
-  let W := M.extend P hG
-  obtain ⟨K, hK, -⟩ := exists_generic W (souslinTreePoset S hSN hT) (ForcingPoset.one_mem_P _)
-  have hWN : TreeStep W (W.extend _ hK) := .souslinTree hSN hT hK
-  have hcN := hWN.lastStep.continuumEqAleph2In hc'
-  have h0 := continuumEqAleph2In_implies_not_chIn hcN
-  have hpN := (souslinTree_powerAleph1EqContinuumIn_iff W hSN hT hK).mpr hp'
-  have hsN := (souslinTree_splittingNumberEqAleph1In_iff W hSN hT hK).mpr hs'
-  have hbN := mt (souslinTree_boundingNumberEqAleph1In_iff W hSN hT hK).mp hb
-  have hcov := mt (souslinTree_meagreCoveringEqAleph1In_iff W hSN hT hK).mp hC
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbN
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbN
-  have hB := not_borelIn_of_not_meagreCoveringEqAleph1In hcov
-  have hP' := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  exact ⟨_, holds_withoutTree (by constructor <;> simp [withoutTree, withTree, *])
-    (HechlerSouslin.not_existsBinarySouslinTreeIn W hSN hT hco hMA hK)
-    (souslinTree_not_existsQSetIn W hSN hT hK), hcN,
-    ((hM.trans (keepsCardinals_of_ccc M P hP hG)).trans
-      hWN.keepsCardinals).largeTowerFamilyIn ht hCH hcN.2⟩
+  obtain ⟨N, hN, hc, hF, -⟩ := realised_hechler_noTree_towerFamily_separation.{u}
+  exact ⟨N, hN, hc, hF⟩
 
+assert_standard_axioms realised_hechler_noTree_towerFamily_separation
 assert_standard_axioms realised_hechler_towerFamily
 assert_standard_axioms realised_hechler_qset_tree_towerFamily
 assert_standard_axioms realised_hechler_qset_noTree_towerFamily
