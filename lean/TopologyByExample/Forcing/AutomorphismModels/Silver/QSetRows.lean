@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.HechlerMix
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.UnseparatedSteps.Iterate
-import TopologyByExample.Forcing.AutomorphismModels.Reaching.SilverCohen
 
 /-!
 # Trivial automorphisms with an uncountable `Q`-set
@@ -37,15 +36,6 @@ open TransitiveModel ProperIteration TrivialGluing TrivialInPowerRows UniversePr
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
   {hG : IsGeneric (last S) G}
-
-/-- In the last model of a prepared iteration each automorphism of the subsets of `ω` modulo finite
-sets is induced by a relation with finite rows. -/
-theorem Prepared.automorphismsInducedIn (h : Prepared S hG) :
-    letI := (M.extend _ hG).model
-    AutomorphismsInducedIn (M.extend _ hG).carrier := by
-  obtain ⟨U, U', h1, h2, h3, h4⟩ := h.stages
-  exact automorphismsInducedIn_of_silver h.pic h.ch h.escape hG h1 h2 h3
-    fun ξ hξ hs hb ↦ (h4 ξ hξ hs hb).catching
 
 /-- The last model of a prepared iteration satisfies `𝔠 = ℵ₂` if CH fails there. -/
 theorem Prepared.continuumEqAleph2In (h : Prepared S hG)

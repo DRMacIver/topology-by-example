@@ -29,8 +29,8 @@ escaping pairs, since the avoiding posets and Hechler forcing are `σ`-centred.
 * `hechlerMix`: the iteration at the stages without a task.
 * `exists_prepared_qSet_hechler`: the models, with and without Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -126,21 +126,9 @@ private theorem prepared (hCH : CHIn M.carrier) (hBe : SplitsFreeStages M b)
       SameStage (withAvoid hB hb R) (hechlerMix hT) β)
     {G : Set ZFSet.{u}} (hG : IsGeneric (last (withAvoid hB hb R)) G) :
     Prepared (withAvoid hB hb R) hG := by
-  have := (M.extend _ hG).model
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have key {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier)
-      (h : CountablyBounded (M.extend _ hG).carrier ξ) :
-      SameStage (withAvoid hB hb R) (cohenSilver hT) ξ := by
-    have he := mem_evens_of_isLimitOrdinal hξ (isLimitOrdinal_of_countablyBounded
-      (isOrdinal_aleph2In.mem hξ) (hsub (TransitiveModel.trans aleph2In_mem hξ)) h)
-    exact (hRs ξ hξ (hBe.even ξ he hξ)).trans (.mix_left _ he)
-  refine ⟨hR.allPic hB hb, hCH, fun γ hγ K hK ↦ withAvoid_stage hB hb
-    (Φ := fun N Q ↦ KeepsEscape N.carrier Q) (supplies_avoid_keepsEscape hB hb) hRk hγ hK,
-    _, _, h2, h1, fun ξ hξ hξT h ↦ ?_, fun ξ hξ hξT h ↦ ?_⟩
-  · exact ((key hξ h).trans (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage supplies_silver
-      hξ _
-  · exact ((key hξ h).trans (.mix_left _ hξT)).stage (Φ := Separable)
-      (BoundedPoset.supplies _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
+  exact Prepared.of_limits (hR.allPic hB hb) hCH (fun _ hγ _ hK ↦ withAvoid_stage hB hb
+    (Φ := fun N Q ↦ KeepsEscape N.carrier Q) (supplies_avoid_keepsEscape hB hb) hRk hγ hK)
+    hG h1 h2 (hBe.sameOnLimits_alternate hRs) (supplies_cohen_catching M _ _)
 
 end Iteration
 

@@ -33,8 +33,8 @@ to preserve Souslin trees. In the last model there is an uncountable `Q`-set and
 * `exists_prepared_qSet_of_iterand`: the models for a given iterand.
 * `exists_prepared_qSet_mathias`: the models with Mathias forcing.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -86,28 +86,12 @@ private theorem prepared_of_iterand (hCH : CHIn M.carrier) (hBe : SplitsFreeStag
       SameStage (withAvoid hB hb R) (iterandMix hT C) β)
     {G : Set ZFSet.{u}} (hG : IsGeneric (last (withAvoid hB hb R)) G) :
     Prepared (withAvoid hB hb R) hG ∧ ¬MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
-  have := (M.extend _ hG).model
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hAll := hR.allPic hB hb
-  have key {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier) (h : IsLimitOrdinal ξ) :
-      SameStage (withAvoid hB hb R) (cohenSilver hT) ξ := by
-    have he := mem_evens_of_isLimitOrdinal hξ h
-    exact (hRs ξ hξ (hBe.even ξ he hξ)).trans (.mix_left _ he)
-  have hl {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph2In M.carrier)
-      (h : CountablyBounded (M.extend _ hG).carrier ξ) : IsLimitOrdinal ξ :=
-    isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hξ)
-      (hsub (TransitiveModel.trans aleph2In_mem hξ)) h
-  refine ⟨⟨hAll, hCH, fun γ hγ K hK ↦ withAvoid_stage hB hb
-    (Φ := fun N Q ↦ KeepsEscape N.carrier Q) (supplies_avoid_keepsEscape hB hb) hRk hγ hK,
-    _, _, h2, h1, fun ξ hξ hξT h ↦ ?_, fun ξ hξ hξT h ↦ ?_⟩,
-    hAll.not_meagreCovering hCH hG fun α hα ↦ ?_⟩
-  · exact ((key hξ (hl hξ h)).trans (.mix_right _ (ZFSet.mem_sdiff.mp hξT).2)).stage
-      supplies_silver hξ _
-  · exact ((key hξ (hl hξ h)).trans (.mix_left _ hξT)).stage (Φ := Separable)
-      (BoundedPoset.supplies _ _ _ fun _ hN ↦ separable_cohenBounded hN) hξ _
-  · obtain ⟨β, hβ, hαβ, hβT, hβl⟩ := Reaching.exists_limit h1 hα
-    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ ((key hβ hβl).trans (.mix_left _ hβT)).stage
-      (Φ := AddsCohen) (BoundedPoset.supplies _ _ _ fun _ hN ↦ addsCohen_cohenBounded hN) hβ hK⟩
+  have hlim := hBe.sameOnLimits_alternate hRs
+  exact ⟨Prepared.of_limits hAll hCH (fun _ hγ _ hK ↦ withAvoid_stage hB hb
+    (Φ := fun N Q ↦ KeepsEscape N.carrier Q) (supplies_avoid_keepsEscape hB hb) hRk hγ hK)
+    hG h1 h2 hlim (supplies_cohen_catching M _ _),
+    hAll.not_meagreCovering hCH hG (hlim.cofinally_left h1 (supplies_cohen_addsCohen M _ _))⟩
 
 end Iteration
 
