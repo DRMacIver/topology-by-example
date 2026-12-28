@@ -106,9 +106,21 @@ The other 966 have 963 distinct closures, all excluded. The independent
 
 The selection file `exclusions.json` adds the satisfiable catalogue
 targets to the pilot holdout. Of 5,507 distinct signed targets, 4,863
-are satisfiable with 4,639 distinct closures. This also excludes a
-candidate whose conditions are equivalent to a catalogue question under
-the propositional theory. No catalogue target contributes a training label.
+are satisfiable with 4,639 distinct closures. No catalogue target
+contributes a training label.
+
+We also exclude one-way implications. A construction for a stronger
+question would answer a weaker one. Conversely, a refutation of the
+weaker question would refute the stronger one. For each satisfiable
+pilot or catalogue target, we therefore exclude any candidate whose
+closure contains the target, and any candidate contained in the target's
+closure. Here both conjunctions refer to the same space. This criterion
+does not test for every possible reduction using other spaces.
+
+The `--holdout` argument accepts a JSON array to exclude equivalent
+conjunctions, or an object with an `incomparable_to` array to exclude
+implications in either direction. The release uses the latter throughout,
+including verification and replay from the archive.
 
 ## Fitting on a separate set of attempts
 

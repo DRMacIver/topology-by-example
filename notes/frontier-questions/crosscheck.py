@@ -88,18 +88,28 @@ def probability(query, consequences, ids, model):
     return 1 / (1 + math.exp(math.fsum(terms)))
 
 
-def check_antichain(queries, closures, width):
+def implication_masks(queries, closures, width):
     """For each target, intersect the sets of source questions forcing its signs."""
     forcing = [0] * (2 * width)
     for i, consequences in enumerate(closures):
         for lit in consequences:
             forcing[lit] |= 1 << i
-    for i, query in enumerate(queries):
+    for query in queries:
         sources = -1
         for lit in query:
             sources &= forcing[lit]
+        yield sources
+
+
+def check_antichain(queries, closures, width, other_queries=(), other_closures=()):
+    """No implications within the release or between it and the held-out targets."""
+    for i, sources in enumerate(implication_masks(queries, closures, width)):
         if sources != 1 << i:
             raise ValueError("same-space implication between release questions")
+    if any(implication_masks(queries, other_closures, width)):
+        raise ValueError("a held-out target implies a release question")
+    if any(implication_masks(other_queries, closures, width)):
+        raise ValueError("a release question implies a held-out target")
 
 
 def read(path):
@@ -167,7 +177,8 @@ def check_release(work, bundle, binary, pool, solver, held_out):
         frequencies.update(props)
         pairs.update(combinations(props, 2))
         closures.append(cl)
-    check_antichain(queries, closures, len(ids))
+    other = read(work / "exclusions.json")["incomparable_to"]
+    check_antichain(queries, closures, len(ids), other, held_out)
     print(f"Checked {len(queries)} questions, {sum(map(len, queries))} faces, "
           f"{len(frequencies)} properties, maximum frequency {max(frequencies.values())}, "
           f"maximum pair frequency {max(pairs.values())}.")
@@ -190,7 +201,7 @@ def check_exclusions(work, pool, solver):
         valid.update(classes)
         print(f"Checked {len(queries)} entries from {name}, {results.count(None)} inconsistent, "
               f"{len(classes)} distinct satisfiable closures.", flush=True)
-    if signed != read(work / "exclusions.json"):
+    if {"incomparable_to": signed} != read(work / "exclusions.json"):
         raise ValueError("combined exclusions mismatch")
     return valid
 

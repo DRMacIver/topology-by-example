@@ -9,7 +9,7 @@ use crate::bitset::ProfileColumns;
 use crate::pool::{checked_gap_closure, solver_from_clauses, BuiltPool};
 use crate::score::CompiledScorer;
 use crate::screen::format_lit;
-use crate::select::{excluded_closures, SelectedPortfolio};
+use crate::select::{Holdout, SelectedPortfolio};
 use rayon::prelude::*;
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
@@ -499,7 +499,7 @@ pub fn score_release(
     dir: &Path,
     pool: &BuiltPool,
     scorer: &CompiledScorer,
-    holdout: &[Vec<u16>],
+    holdout: &Holdout,
 ) -> Result<Vec<ScoredQuestion>, String> {
     let (man, rows) = read_bundle(dir, true)?;
     if !pool.zero_shadow
@@ -509,7 +509,6 @@ pub fn score_release(
         return Err("release and pool do not match".into());
     }
     let n = pool.prop_ids.len();
-    let excluded = excluded_closures(pool, holdout)?;
     let codes: BTreeMap<_, _> = (0..2 * n)
         .map(|l| (format_lit(&pool.prop_ids, l as u16), l as u16))
         .collect();
@@ -531,9 +530,6 @@ pub fn score_release(
                     .collect::<Result<_, _>>()?;
                 let closure = checked_gap_closure(pool, &cols, sat, &lits)
                     .ok_or_else(|| format!("failed minimal gap check for {}", row.id))?;
-                if excluded.contains(&closure) {
-                    return Err(format!("holdout overlap at {}", row.id));
-                }
                 let p_strict_unsolved = scorer.p_unsolved(&lits, &closure);
                 Ok((
                     ScoredQuestion {
@@ -546,6 +542,10 @@ pub fn score_release(
             },
         )
         .collect::<Result<_, String>>()?;
+    let mask = holdout.mask(pool, checked.iter().map(|(q, c)| (q.lits.as_slice(), c)))?;
+    if let Some(i) = mask.iter().position(|&excluded| excluded) {
+        return Err(format!("holdout overlap at {}", rows[i].id));
+    }
     let closures = ProfileColumns::from_bitsets(2 * n, checked.iter().map(|(_, c)| c));
     for (i, (item, _)) in checked.iter().enumerate() {
         if closures.matching_indices(&item.lits) != [i as u32] {

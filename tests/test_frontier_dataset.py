@@ -96,14 +96,15 @@ def test_replay_includes_catalogue_equivalents_in_addition_to_pilots(tmp_path):
     pool = {"excluded_queries": [[2], [0, 1]]}
     for name, data in {
         "pilots": [[0]], "pilots-closures": [[0]], "holdout": [[0]],
-        "catalogue-closures": [[2, 4], None], "exclusions": [[0], [2]],
+        "catalogue-closures": [[2, 4], None], "exclusions": {"incomparable_to": [[0], [2]]},
     }.items():
         (tmp_path / f"{name}.json").write_text(json.dumps(data))
     with Cadical195(bootstrap_with=[[1, -1], [-2, 3], [2, -3]]) as solver:
         assert check["closure"](solver, [4]) in check["check_exclusions"](tmp_path, pool, solver)
-        (tmp_path / "exclusions.json").write_text("[[0]]")
-        with pytest.raises(ValueError, match="combined exclusions"):
-            check["check_exclusions"](tmp_path, pool, solver)
+        for bad in ({"incomparable_to": [[0]]}, [[0], [2]]):
+            (tmp_path / "exclusions.json").write_text(json.dumps(bad))
+            with pytest.raises(ValueError, match="combined exclusions"):
+                check["check_exclusions"](tmp_path, pool, solver)
 
 
 def test_independent_frontier_check_finds_nonunit_consequences():
@@ -118,6 +119,11 @@ def test_independent_frontier_check_finds_nonunit_consequences():
     check["check_antichain"]([[3], [2]], [(0, 3), (2,)], 3)
     with pytest.raises(ValueError, match="implication"):
         check["check_antichain"]([[3], [0]], [(0, 3), (0,)], 3)
+    check["check_antichain"]([[3]], [(0, 3)], 3, [[2]], [(2,)])
+    with pytest.raises(ValueError, match="held-out target implies"):
+        check["check_antichain"]([[0]], [(0,)], 3, [[3]], [(0, 3)])
+    with pytest.raises(ValueError, match="implies a held-out target"):
+        check["check_antichain"]([[3]], [(0, 3)], 3, [[0]], [(0,)])
     # The raw negative sign and inferred positive sign cancel. Counting
     # a third, post-training property in the closure would spoil the tie.
     model = dict(
@@ -618,6 +624,15 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     disjoint = tmp_path / "other-pilots.json"
     disjoint.write_text("[[0,6]]")
     assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", disjoint])) == scores
+    # Removing one required sign gives a weaker, satisfiable question.
+    # Excluding equivalences permits this, while excluding implications does not.
+    weaker = [preferred[:-1]]
+    disjoint.write_text(json.dumps(weaker))
+    assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", disjoint])) == scores
+    disjoint.write_text(json.dumps({"incomparable_to": weaker}))
+    assert "holdout overlap" in run(*replay, "--holdout", disjoint, fail=True)
+    assert "supplied holdout" in run("verify-portfolio", *graph, "--portfolio", sel_p,
+                                     "--holdout", disjoint, fail=True)
     original = json.loads(sel_p.read_text())["items"]
     assert [r["lits"] for r in scores] == [r["lits"] for r in original]
     assert [r["order_rank"] for r in scores] == [1, 2]

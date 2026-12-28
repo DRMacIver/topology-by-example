@@ -176,11 +176,54 @@ pub struct SelectedPortfolio {
     pub items: Vec<PortfolioItem>,
 }
 
-/// Compare pilot and catalogue exclusions by their consequences, even across wordings.
-pub(crate) fn excluded_closures(
-    pool: &BuiltPool,
-    queries: &[Vec<u16>],
-) -> Result<FxHashSet<LitBits>, String> {
+/// A plain array excludes equivalent conjunctions. An explicit `incomparable_to`
+/// list also excludes either direction of implication on the very same space.
+#[derive(Debug, Deserialize)]
+#[serde(untagged, deny_unknown_fields)]
+pub enum Holdout {
+    Equivalent(Vec<Vec<u16>>),
+    Incomparable { incomparable_to: Vec<Vec<u16>> },
+}
+
+impl Holdout {
+    pub fn queries(&self) -> &[Vec<u16>] {
+        match self {
+            Self::Equivalent(q) => q,
+            Self::Incomparable { incomparable_to } => incomparable_to,
+        }
+    }
+
+    /// A implies B precisely when A's closure contains all of B's literals.
+    /// Transpose both sets of closures once to check the two directions.
+    pub(crate) fn mask<'a>(
+        &self,
+        pool: &BuiltPool,
+        candidates: impl Iterator<Item = (&'a [u16], &'a LitBits)> + Clone,
+    ) -> Result<Vec<bool>, String> {
+        let excluded = excluded_closures(pool, self.queries())?;
+        if matches!(self, Self::Equivalent(_)) {
+            return Ok(candidates.map(|(_, c)| excluded.contains(c)).collect());
+        }
+        let width = 2 * pool.prop_ids.len();
+        let held = ProfileColumns::from_bitsets(width, &excluded);
+        let mut mask = Vec::new();
+        for (q, _) in candidates.clone() {
+            if q.is_empty() || q.iter().any(|&l| l as usize >= width) {
+                return Err("invalid candidate literal".into());
+            }
+            mask.push(held.any_match_slice(q));
+        }
+        let cols = ProfileColumns::from_bitsets(width, candidates.map(|(_, c)| c));
+        for q in self.queries() {
+            for i in cols.matching_indices(q) {
+                mask[i as usize] = true;
+            }
+        }
+        Ok(mask)
+    }
+}
+
+fn excluded_closures(pool: &BuiltPool, queries: &[Vec<u16>]) -> Result<FxHashSet<LitBits>, String> {
     let n = pool.prop_ids.len();
     let mut solver = solver_from_clauses(n, &pool.zfc_clauses);
     let mut excluded = FxHashSet::default();
@@ -193,19 +236,24 @@ pub(crate) fn excluded_closures(
     Ok(excluded)
 }
 
-/// Withhold each excluded closure and the other members of its SCC.
+/// Withhold each excluded question and the other members of its SCC.
 pub fn hold_out(
     pool: &BuiltPool,
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
-    queries: &[Vec<u16>],
+    holdout: &Holdout,
 ) -> Result<Vec<u32>, String> {
-    let excluded = excluded_closures(pool, queries)?;
-    let mut components: Vec<_> = reserve
-        .triples
-        .iter()
+    let mask = holdout.mask(
+        pool,
+        reserve
+            .triples
+            .iter()
+            .map(|t| (t.lits.as_slice(), &t.closure)),
+    )?;
+    let mut components: Vec<_> = mask
+        .into_iter()
         .zip(&dag.comp_of)
-        .filter_map(|(t, &c)| excluded.contains(&t.closure).then_some(c))
+        .filter_map(|(exclude, &c)| exclude.then_some(c))
         .collect();
     components.sort_unstable();
     components.dedup();
@@ -1500,7 +1548,8 @@ mod tests {
         reserve.triples[0].closure = exact_closure(&mut sat, 6, &[2, 4]).unwrap();
         dag.reserve_digest = reserve.digest();
         dag.comp_of = vec![0, 0, 1];
-        let hold = hold_out(&pool, &reserve, &dag, &[vec![0, 4]]).unwrap();
+        let holdout = Holdout::Equivalent(vec![vec![0, 4]]);
+        let hold = hold_out(&pool, &reserve, &dag, &holdout).unwrap();
         assert_eq!(hold, vec![0]);
         let cfg = SelectConfig {
             held_out_components: hold,
@@ -1509,7 +1558,37 @@ mod tests {
         let (mask, n, _) = build_eligible_mask(&reserve, &dag, &cfg).unwrap();
         assert_eq!(mask, vec![false, false, true]);
         assert_eq!(n, 1);
-        assert!(hold_out(&pool, &reserve, &dag, &[vec![0, 3]]).is_err());
+        let conflict = Holdout::Equivalent(vec![vec![0, 3]]);
+        assert!(hold_out(&pool, &reserve, &dag, &conflict).is_err());
+    }
+
+    #[test]
+    fn optional_holdout_comparison_detects_implications_in_both_directions() {
+        let (mut pool, mut reserve, mut dag) = dummy_pool_reserve_dag(4, &[0; 4], &[]);
+        // p0 implies p1. Relative to p0 AND p2, the four candidates are
+        // stronger, weaker (using the implication), incomparable and equal.
+        pool.zfc_clauses = vec![vec![1, 2]];
+        let mut sat = solver_from_clauses(6, &pool.zfc_clauses);
+        for (t, q) in
+            reserve
+                .triples
+                .iter_mut()
+                .zip([vec![0, 4, 6], vec![2, 4], vec![0, 6], vec![0, 4]])
+        {
+            t.closure = exact_closure(&mut sat, 6, &q).unwrap();
+            t.lits = q;
+        }
+        dag.comp_of = vec![0, 1, 2, 3];
+        let exact: Holdout = serde_json::from_str("[[0,4]]").unwrap();
+        assert_eq!(hold_out(&pool, &reserve, &dag, &exact).unwrap(), vec![3]);
+        let strict: Holdout = serde_json::from_str(r#"{"incomparable_to":[[0,4]]}"#).unwrap();
+        assert_eq!(
+            hold_out(&pool, &reserve, &dag, &strict).unwrap(),
+            vec![0, 1, 3]
+        );
+        assert!(serde_json::from_str::<Holdout>(r#"{"incomparable_to":[],"typo":1}"#).is_err());
+        reserve.triples[0].lits = vec![u16::MAX];
+        assert!(hold_out(&pool, &reserve, &dag, &strict).is_err());
     }
 
     #[test]

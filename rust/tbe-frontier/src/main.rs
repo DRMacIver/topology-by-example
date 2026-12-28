@@ -18,7 +18,7 @@ use tbe_frontier::screen::{
 };
 use tbe_frontier::select::{
     deep_verify_and_backfill, hold_out, run_sweep, select_portfolio, shuffle_indices,
-    verify_portfolio, AntichainMode, SelectConfig, SelectedPortfolio,
+    verify_portfolio, AntichainMode, Holdout, SelectConfig, SelectedPortfolio,
 };
 use tbe_frontier::shadow::{validate_overlay, ShadowOverlay};
 use tbe_frontier::shadow_impact::compute_shadow_impact;
@@ -42,7 +42,7 @@ fn number<T: std::str::FromStr>(args: &[String], flag: &str) -> Result<Option<T>
 }
 
 /// Both selection and release replay take a single combined list of exclusions.
-fn read_holdout(args: &[String]) -> Result<Option<Vec<Vec<u16>>>, String> {
+fn read_holdout(args: &[String]) -> Result<Option<Holdout>, String> {
     let Some(i) = args.iter().position(|arg| arg == "--holdout") else {
         return Ok(None);
     };
@@ -62,14 +62,14 @@ fn holdout_components(
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
 ) -> Result<Option<Vec<u32>>, String> {
-    let Some(queries) = read_holdout(args)? else {
+    let Some(holdout) = read_holdout(args)? else {
         return Ok(None);
     };
-    let components = hold_out(pool, reserve, dag, &queries)?;
+    let components = hold_out(pool, reserve, dag, &holdout)?;
     eprintln!(
         "held out {} components for {} excluded questions",
         components.len(),
-        queries.len()
+        holdout.queries().len()
     );
     Ok(Some(components))
 }
@@ -858,7 +858,7 @@ fn run() -> Result<(), String> {
                 &pool.prop_ids,
                 &pool.kb_fingerprint,
             )?;
-            let holdout = read_holdout(rest)?.unwrap_or_default();
+            let holdout = read_holdout(rest)?.unwrap_or_else(|| Holdout::Equivalent(Vec::new()));
             let items = score_release(Path::new(&dir), &pool, &scorer, &holdout)?;
             serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
         }

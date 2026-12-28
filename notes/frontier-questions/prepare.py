@@ -1,4 +1,4 @@
-"""Project the frozen model and exclude both pilot and catalogue equivalents."""
+"""Project the frozen model and exclude implications to or from pilots and catalogue targets."""
 
 import argparse
 import hashlib
@@ -85,7 +85,8 @@ def main():
     holdout = exclusions(work, args.binary, "pilots", pilots, (984, 966, 963))
     catalogue = exclusions(work, args.binary, "catalogue", pool["excluded_queries"], (5507, 4863, 4639))
     (work / "holdout.json").write_text(json.dumps(holdout) + "\n")
-    (work / "exclusions.json").write_text(json.dumps(holdout + catalogue) + "\n")
+    policy = {"incomparable_to": holdout + catalogue}
+    (work / "exclusions.json").write_text(json.dumps(policy) + "\n")
 
 
 if __name__ == "__main__":
