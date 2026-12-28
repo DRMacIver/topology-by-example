@@ -8,10 +8,10 @@ module
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
-import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
-import TopologyByExample.Forcing.GenericLSpace.Iterate
 import TopologyByExample.Forcing.GenericLSpace.NodeSystems
+import TopologyByExample.Forcing.HechlerSouslin.Catch
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.Universe.Partition
 
@@ -91,30 +91,6 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
     obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 
-/-- Catching in the model at a stage is kept in the final model. -/
-private theorem catches_top {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
-    (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G)
-    {I : ZFSet.{u}} (hI : I ∈ M.carrier) (hIc : IsCountableIn M.carrier I) {γ : ZFSet.{u}}
-    (hγ : γ ∈ aleph2In M.carrier) (hK : IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ))
-    {r E : ZFSet.{u}} (hE : ∀ e ∈ E, e ⊆ I) (hr : r ∈ (M.extend _ hK).carrier)
-    (hEm : E ∈ (M.extend _ hK).carrier)
-    (hs : Spined (M.extend _ hK).carrier (aleph1In M.carrier) I r E)
-    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier) :
-    Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier :=
-  Book.catches_extend_traced hI hIc (hB I) hE (B.index_lt hγ) hK hr hEm hs h _
-    (isOrdinal_aleph2In.isTransitive _ hγ) B.index_top G hG rfl
-
-/-- If all stages of a finite support iteration over a model of the continuum hypothesis have
-countable traces or clustered colourings, then `𝔟 = 𝔰 = ℵ₁` in the final model, and there is no
-uncountable `Q`-set. -/
-private theorem small_of_traced {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
-    (hCH : CHIn M.carrier) (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G) :
-    BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
-      SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
-        ¬ ExistsQSetIn (M.extend _ hG).carrier :=
-  B.small_of_catches hCH hG fun _ hγ hK _ hr _ hEm hE hs h ↦
-    catches_top hB hG questions_mem isCountableIn_questions hγ hK hE hr hEm hs h
-
 /-- A sequence which catches a family with spines in the ground model does so in the final model. -/
 private theorem catches_ground {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
     (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G)
@@ -127,7 +103,8 @@ private theorem catches_ground {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   have hK : IsGeneric (B.poset (B.index_lt h0)) (B.res G ∅) :=
     Book.res_generic B.index_top (B.index_lt h0) (isOrdinal_aleph2In.isTransitive _ h0) hG
   have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  refine catches_top hB hG hI hIc h0 hK hE (hMK hr) (hMK hEm) (fun e he ↦ ?_) fun X hX hXs hXu ↦ ?_
+  refine Book.catches_top (hB I) hG hI hIc h0 hK hE (hMK hr) (hMK hEm) (fun e he ↦ ?_)
+    fun X hX hXs hXu ↦ ?_
   · obtain ⟨σ, hσ, h⟩ := hs e he
     exact ⟨σ, hMK hσ, h⟩
   · exact h X (Book.no_new_zero hK aleph1In_mem hX hXs) hXs hXu
@@ -163,7 +140,7 @@ theorem exists_ctm_compactLSpace_noSouslin :
       (fun _ h ↦ subset_of_mem_starts h) (fitRows_mem hg.mem hF finSets_mem hp
         (trans aleph1In_mem he))
       (starts_mem ZFSet.omega_zero) (spined_fitRows hFe) (h ∅ ZFSet.omega_zero)⟩
-  obtain ⟨hb, hsp', hQ⟩ := small_of_traced hCH hBt hG
+  obtain ⟨hb, hsp', hQ⟩ := Book.small_of_traced hCH (hBt _) hG
   have hnCH : ¬ CHIn N.carrier := mt chIn_implies_meagreCoveringEqAleph1In hcov
   have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
     hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH

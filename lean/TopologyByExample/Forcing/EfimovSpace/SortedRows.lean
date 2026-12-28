@@ -57,17 +57,17 @@ theorem exists_ctm_refinedSplitting_sorted (sh : Bool) :
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   obtain ⟨raw, hr, hrf, -⟩ := exists_fsBookkeeping_of_gch (hM.gch rfl)
   obtain ⟨S, -⟩ := exists_setup M hr hrf
-  obtain ⟨B, hB⟩ := exists_isSortedBook hM.ch
+  obtain ⟨B, hB, hcopies⟩ := exists_isSortedBook hM.ch
     (hM.gch rfl _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) S sh
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (ForcingPoset.one_mem_P _)
   have hs := hB.splittingNumberEqAleph1In hG hM.ch
   obtain ⟨hb, hC⟩ := not_bounding_and_not_meagreCovering M B.mem B.func hM.ch S.codes.B_mem
-    (hB.copies _ bad_mem) hG
+    (hcopies _ bad_mem) hG
   have hc := continuumEqAleph2In_of_ccc hM.ch (fsIter_hasCCC M B.mem B.func _ B.index_top)
     hasInjectionIn_fsDomain_aleph2 hG fun h ↦ hb (chIn_implies_boundingNumberEqAleph1In h)
   have hQ : ExistsQSetIn (M.extend _ hG).carrier :=
     Avoid.existsQSetIn M B.mem B.func S.codes (Ψ := fun _ _ ↦ False) (p := ∅)
-      (fun _ _ h ↦ h.elim) (fun F hF α₀ hα _ ↦ hB.copies F hF α₀ hα) hG
+      (fun _ _ h ↦ h.elim) (fun F hF α₀ hα _ ↦ hcopies F hF α₀ hα) hG
   exact ⟨_, (InvariantValues.of_large_bounding (iff_of_true rfl hs) hb hC).holds_withQSet hc hQ
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) (hB.souslin hM.diamond hG),
       hc, hB.refinedSplittingIn hG hM.ch⟩

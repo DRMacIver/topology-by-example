@@ -19,7 +19,8 @@ subsets of a countable set, provided the family belongs to the initial model. We
 to the family of cones. It has an internal subfamily sufficient for the argument, since each
 cone contains a basic cone determined by a finite sequence.
 
-This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -57,6 +58,30 @@ theorem Catches.cones_of_keep {K N : Set ZFSet.{u}} [TransitiveModel K] {r W : Z
 namespace Book
 
 variable {M : CTM.{u}} {B : Book M}
+
+/-- Catching in the model at a stage is kept in the final model. -/
+theorem catches_top {G : Set ZFSet.{u}} {I : ZFSet.{u}}
+    (hB : B.Traced I) (hG : IsGeneric (B.poset B.index_top) G)
+    (hI : I ∈ M.carrier) (hIc : IsCountableIn M.carrier I) {γ : ZFSet.{u}}
+    (hγ : γ ∈ aleph2In M.carrier) (hK : IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ))
+    {r E : ZFSet.{u}} (hE : ∀ e ∈ E, e ⊆ I) (hr : r ∈ (M.extend _ hK).carrier)
+    (hEm : E ∈ (M.extend _ hK).carrier)
+    (hs : Spined (M.extend _ hK).carrier (aleph1In M.carrier) I r E)
+    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier) :
+    Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier :=
+  catches_extend_traced hI hIc hB hE (B.index_lt hγ) hK hr hEm hs h _
+    (isOrdinal_aleph2In.isTransitive _ hγ) B.index_top G hG rfl
+
+/-- If all stages of a finite support iteration over a model of the continuum hypothesis have
+countable traces, clustered colourings or settle all relations on `questions`, then
+`𝔟 = 𝔰 = ℵ₁` in the final model and there is no uncountable `Q`-set. -/
+theorem small_of_traced {G : Set ZFSet.{u}}
+    (hCH : CHIn M.carrier) (hB : B.Traced questions) (hG : IsGeneric (B.poset B.index_top) G) :
+    BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
+        ¬ ExistsQSetIn (M.extend _ hG).carrier :=
+  B.small_of_catches hCH hG fun _ hγ hK _ hr _ hEm hE hs h ↦
+    catches_top hB hG questions_mem isCountableIn_questions hγ hK hE hr hEm hs h
 
 /-- A finite support iteration of orders with countable traces over a model of `CH` has
 `non(ℳ) = ℵ₁`. -/

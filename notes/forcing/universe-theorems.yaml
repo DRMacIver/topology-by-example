@@ -1063,6 +1063,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_qset_freeOrBounded, profile: realised_qset_narrow_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_largeSplitting_qset_freeOrBounded, profile: realised_qset_largeSplitting_noTree, also: 'C2, FB'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_sorted, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, RS'}
+- {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_traces, profile: realised_noSouslin_cohen, also: 'C2, RS'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_qSet_points, profile: realised_qSet_noPartition_noSouslin, also: 'C2, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_qSet_points_uniformity, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, FP, SQ, US'}
 - {theorem: TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS, RS'}

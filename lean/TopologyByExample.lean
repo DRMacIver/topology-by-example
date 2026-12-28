@@ -1474,6 +1474,7 @@ public import TopologyByExample.Forcing.EfimovSpace.SortedBook
 public import TopologyByExample.Forcing.EfimovSpace.SortedRows
 public import TopologyByExample.Forcing.EfimovSpace.SortedStages
 public import TopologyByExample.Forcing.EfimovSpace.Space
+public import TopologyByExample.Forcing.EfimovSpace.TraceRows
 public import TopologyByExample.Forcing.EfimovTree.Bridge
 public import TopologyByExample.Forcing.EfimovTree.Codes
 public import TopologyByExample.Forcing.EfimovTree.CofinalTests
@@ -2060,6 +2061,7 @@ public import TopologyByExample.Forcing.JointFar.TameStage
 public import TopologyByExample.Forcing.JointFar.Ultra
 public import TopologyByExample.Forcing.JointFar.Usable
 public import TopologyByExample.Forcing.JointFar.Wide
+public import TopologyByExample.Forcing.JointProfiles.Category
 public import TopologyByExample.Forcing.JointProfiles.Continuum
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.JointProfiles.FiniteSupport
@@ -3256,6 +3258,7 @@ public import TopologyByExample.Forcing.Sorted.Axiom
 public import TopologyByExample.Forcing.Sorted.Branches
 public import TopologyByExample.Forcing.Sorted.Codes
 public import TopologyByExample.Forcing.Sorted.Colour
+public import TopologyByExample.Forcing.Sorted.Countable
 public import TopologyByExample.Forcing.Sorted.Decoding
 public import TopologyByExample.Forcing.Sorted.Drops
 public import TopologyByExample.Forcing.Sorted.Encoding

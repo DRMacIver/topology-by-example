@@ -15,9 +15,10 @@ import TopologyByExample.Forcing.MixedIteration.Basic
 /-!
 # A mixed iteration for refined splitting
 
-At limits we add a fresh block of Cohen reals. At successor stages we force
-with avoiding orders for every name. If `s` holds we also use every name for
-a slim sorted order. Both requirements are cofinal.
+At limits we add a fresh block of Cohen reals. At successor stages we follow a
+given rule for every name. If `s` holds we also use every name for a slim sorted
+order. Both requirements are cofinal. The main choices of rule are the avoiding
+orders and the slim sorted orders themselves.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -40,31 +41,38 @@ def avoiding (S : Setup M) : Book.Rule M := fun B F₀ F _ hα ↦
 def Sorts (B : Book M) (hα : α ∈ aleph2In M.carrier) : Prop :=
   FSBook.Always M B.mem B.func (SomeSet WithSort) ZFSet.omega (apply B.f α) hα
 
-/-- The Cohen, avoiding and optional sorted stages of the iteration. -/
-structure IsSortedBook (S : Setup M) (s : Bool) (B : Book M) : Prop where
-  copies : B.Visits (avoiding S)
+/-- Cohen stages at limits, with optional sorted stages interleaved with a given rule. -/
+structure SortedSchedule (S : Setup M) (s : Bool) (B : Book M) (L : Book.Rule M) : Prop where
   uses : s → B.SchedulesNames (SomeSet WithSort) ZFSet.omega
   lim : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, IsLim α →
     ∀ K, IsGeneric (B.poset (B.index_lt hα)) K → IsCohenOrder M S.c (B.rel hα K)
   succ : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ IsLim α →
-    (s ∧ Sorts B hα) ∨
-      ∃ F ∈ fsNicePreorders M.carrier, Avoid.AlwaysCopy M B.mem B.func S.fam F (apply B.f α) hα
+    (s ∧ Sorts B hα) ∨ ∃ F ∈ fsNicePreorders M.carrier, L B F (apply B.f α) α hα
 
-/-- The iteration exists whenever `CH` and `2^ℵ₁ = ℵ₂` hold in the ground model. -/
-theorem exists_isSortedBook (hCH : CHIn M.carrier) (hpow : HasInjectionIn M.carrier
-    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (S : Setup M) (s : Bool) :
-    ∃ B : Book M, IsSortedBook S s B := by
+/-- Use the given rule cofinally often on each input, reserving limits for Cohen. -/
+theorem exists_sortedSchedule (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (S : Setup M) (s : Bool)
+    {L : Book.Rule M} (hL : L.Followable) :
+    ∃ B : Book M, SortedSchedule S s B L ∧ B.Visits L := by
   obtain ⟨R, hR, hRs, hc⟩ := exists_cohenOrder S.code.mem
   obtain ⟨B, hv, hu, hl, hs⟩ := Book.exists_keeping_reserved hpow
     (Book.followable_constant hR hRs) S.raw_mem S.raw_func
-    (Avoid.followable_alwaysCopy M hCH S.codes.B_mem)
-    (Φ := SomeSet WithSort) pureFormula_withSort.ex omega_mem s
-  refine ⟨B, hv, hu, fun α hα h K hK ↦ ?_, fun α hα h ↦ hs α hα ?_⟩
+    hL (Φ := SomeSet WithSort) pureFormula_withSort.ex omega_mem s
+  refine ⟨B, ⟨hu, fun α hα h K hK ↦ ?_, fun α hα h ↦ hs α hα ?_⟩, hv⟩
   · have he : B.rel hα K = R := hl α hα (fun γ hγ hαγ ↦
       not_isLim_succ (a := γ) (hαγ ▸ h)) K hK
     rwa [he]
   · obtain ⟨a, ha, he⟩ := (isLim_or_succ (isOrdinal_aleph2In.mem hα)).resolve_left h
     exact fun hn ↦ hn a ha he
+
+/-- The sorted and Cohen stages may be interleaved with avoiding orders. -/
+abbrev IsSortedBook (S : Setup M) (s : Bool) (B : Book M) := SortedSchedule S s B (avoiding S)
+
+/-- In the mixed iteration the avoiding orders also occur cofinally on every input. -/
+theorem exists_isSortedBook (hCH : CHIn M.carrier) (hpow : HasInjectionIn M.carrier
+    (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier)) (S : Setup M) (s : Bool) :
+    ∃ B : Book M, IsSortedBook S s B ∧ B.Visits (avoiding S) :=
+  exists_sortedSchedule hpow S s (Avoid.followable_alwaysCopy M hCH S.codes.B_mem)
 
 namespace IsSortedBook
 
