@@ -45,47 +45,36 @@ $¬B,¬F$. The [other complete CH witness](topological-models/handoff.md#two-com
 has diamond for stationary systems. The two assignments agree on 25 of
 the 27 properties and differ on both F and Hp.
 
-## Three remaining candidates
+## A test of the predictions for K
+
+The [marked tree model](topological-models/handoff.md#k-and-l-without-hp)
+has $Hu,C,L,N,K$ but fails both $Co$ and $Hp$. Thus it refutes all five
+former candidates
+$$
+K=N\land Hp,\quad K=Hp\land(C\lor A),\quad K=Hp\land(\neg E\lor A),
+\quad K=Co\lor(A\land Hp),\quad K=O\land B\land Hp.
+$$
+The extra factor $Hu$ in $K=Hu\land N\land Hp$ does not help.
+In particular the model answers the question whether $L$ and $Hp$ have
+to agree when $Hu,N,O$ hold.
 
 In the [notation of the 27 properties](universe-properties.md), consider
 
 $$
-\begin{aligned}
- K &\stackrel{?}{=} Hu \land L \land N,\\
- K &\stackrel{?}{=} Hu \land N \land Hp,\\
- N &\stackrel{?}{=} C \lor A.
-\end{aligned}
+ K \stackrel{?}{=} Hu \land L \land N,\qquad
+ N \stackrel{?}{=} C \lor A.
 $$
 
-Each record, including the drafts, has a completion satisfying all three.
-Each prediction for $K$ on its own would leave **35,616** of the
-[55,216 allowed assignments](universe-implications.md). Using both would leave
-**30,520**. Adding the prediction for $N$ would leave **19,400** with either
-formula for $K$ and **17,232** with both. These counts are conditional.
-None of the three equations has been added to the rules.
+Each record, including the drafts, has a completion satisfying both.
+The first equation would leave **35,616** of the
+[55,216 allowed assignments](universe-implications.md). Adding the
+second would leave **19,400**. The counts are conditional.
+Neither equation has been added to the rules.
 
-**$K$.** The most tempting short version is $K=N ∧ Hp$. All four inputs have Lean witnesses. But it would imply $N ∧ Hp ⇒ Hu$, since $K ⇒ Hu$. Look at the
-two [reviewed draft constructions in Theorem 4.2](universe-principles/perfect-normality-3.md)
-named `gently-qset-narrow-notree` and `gently-qset-largesplitting-notree`.
-Both give $L,N,¬Hu$, hence $M,O,¬K$. Either value of **$Hp$** there has a payoff.
-
-| If the draft model has | This would refute |
-|---|---|
-| $Hp$ | $N ∧ Hp ⇒ K$, even $N ∧ Hp ⇒ Hu$ |
-| $¬Hp$ | $L ⇒ Hp$ |
-
-Adding the known necessary condition $Hu$ gives **$K=Hu ∧ N ∧ Hp$**.
-Seven inputs have Lean witnesses. The only missing input is $¬Hu,N,Hp$,
-where the answer $¬K$ is already forced. This version makes no prediction
-about $Hp$ in the two draft models.
-
-The two formulas for $K$ make identical predictions outside $Hu∧N$.
-In that region $M$ holds, and either $L$ or $Hp$ implies $O$.
-Indeed, if $Hp$ and $¬O$ hold then $E$ holds, so $Hu$ yields $WB$
-(Borel guesses are missed), which together with $¬O$ contradicts $N$.
-Thus the formulas agree precisely when $L$ and $Hp$ agree under
-$Hu,N,O$. Both counterexamples to the earlier formula for $L$ have $¬Hu$.
-A model of $Hu,L,N,¬C$ would be a useful place to determine $K$.
+**$K$.** The implication $K ⇒ Hu$ is known. Two of the remaining
+questions are exactly $K ⇒ L$ and $K ⇒ N$. For the converse, seek a
+model with $Hu,L,N$ in which some hereditarily separable compact
+Hausdorff space fails to be perfectly normal.
 
 **$N$.** The known direction $C ⇒ N$ reduces the question, when
 $\mathfrak t=\aleph_1$, to whether every perfectly normal countably compact
@@ -110,7 +99,6 @@ equation alone would remove from 55,216. These counts overlap.
 | Candidate | Inputs witnessed | Weakest evidence needed to cover them | Would remove |
 |---|---:|---|---:|
 | $I=BN$ | 2/2 | Lean | 19,372 |
-| $K=N ∧ Hp$ | 4/4 | Lean | 22,094 |
 | $K=L ∧ B$ | 4/4 | Lean | 21,924 |
 | $N=C ∨ A$ | 4/4 | Lean | 25,624 |
 | $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 20,944 |
@@ -118,19 +106,14 @@ equation alone would remove from 55,216. These counts overlap.
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 21,236 |
 | $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 26,268 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 17,440 |
-| $K=Hp ∧ (C ∨ A)$ | 8/8 | Unreviewed draft | 21,412 |
-| $K=Hp ∧ (¬E ∨ A)$ | 8/8 | Unreviewed draft | 22,308 |
-| $K=Co ∨ (A ∧ Hp)$ | 6/6 | Unreviewed draft | 21,412 |
 | $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 26,464 |
 | $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 26,966 |
 | $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 26,966 |
-| $K=O ∧ B ∧ Hp$ | 8/8 | Lean | 22,220 |
 | $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 26,264 |
 
-Among just the fourteen further properties the complete list is $K=N ∧ Hp$ and
-$K=L ∧ B$. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
-gives $B,Hp,¬O$, hence $¬K$, disproving $K=B ∧ Hp$. Its variant with
-$O$ as a third factor survives. No four-input equation meets these
+Among the fourteen further properties only $K=L ∧ B$ remains on this list.
+The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
+gives $B,Hp,¬O$, hence $¬K$, disproving $K=B ∧ Hp$. No four-input equation meets these
 tests on the full list of 27. In particular, $T$ is not a function of $X,Hu,B,Al$.
 Both `OCAZFC.exists_ctm_oca_ma_aleph1` and
 `CompactPoints.exists_mathias_qSet_points` give $¬X,Hu,B,¬Al$ in one
@@ -138,10 +121,8 @@ model each. The former gives $T$ and the latter gives $¬T$.
 
 I would discount $I=BN$. We already know $BN ⇒ I$, and every positive
 example for $I$ comes with CH. This leaves the [same single gap](universe-implications.md#which-would-i-try-to-prove)
-behind many apparent regularities. The three formulas for $K$ using both $A$ and $Hp$
-need [`pfa-tree-then-tree-F`](universe-principles/joint-values-8.md).
-This is the sole witness to $K$ at the inputs $¬C,A,Hp$, $E,A,Hp$ and
-$¬Co,A,Hp$, respectively. For $K=Co ∨ (A ∧ L)$ the witness at $¬Co,A,L$
+behind many apparent regularities.
+For $K=Co ∨ (A ∧ L)$ the witness at $¬Co,A,L$
 comes from the [thin set argument](topological-models/handoff.md#thin-sets-with-a-large-tower-number)
 in the large tower number model with induced automorphisms.
 
@@ -168,19 +149,15 @@ dependence. The [ladder models](topological-models/handoff.md#five-complete-assi
 give $B,J,¬F,E$. The model of `OCAZFC.exists_ctm_oca_ma_aleph1` gives
 $B,J,¬F,¬E$.
 
-The variant $K=Hu ∧ N ∧ Hp$ above fails this last test of witnessed variation
-precisely because the two possible values of $Hu$ have yet to be seen at
-$N,Hp$. This is the ambiguity between the short and long versions.
-
 ## Which guesses can coexist?
 
 The [labelled crossing model](topological-models/handoff.md#b-without-j)
 gives $K,L,N,T,B,¬J,¬X,¬V$. In particular $B$ holds while $J$ fails,
 refuting the earlier guess $J=E ∨ B$.
 
-Of the seventeen guesses in the table, at most **sixteen** fit together with
-the Lean records. The unique group of sixteen omits $T=X ∨ (B ∧ ¬V)$.
-Including the drafts gives **two** largest groups, each with twelve equations.
+Of the twelve guesses in the table, at most **eleven** fit together with
+the Lean records. The unique group of eleven omits $T=X ∨ (B ∧ ¬V)$.
+Including the drafts gives **two** largest groups, each with seven equations.
 Both also omit $K=L ∧ B$, $N=C ∨ A$ and $N=A ∨ (¬E ∧ T)$.
 One drops $K=Co ∨ (A ∧ L)$, the other $B=A ∨ (¬X ∧ T)$.
 Counting equations rewards redundant guesses, so I would not select conjectures
@@ -230,11 +207,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 12 | 11 |
-| Through reviewed drafts, all inputs witnessed | 2 | 8 | 10 |
-| All records, all inputs witnessed | 2 | 3 | 13 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 22 | 112 |
-| All records, allowing guesses (`--include-partial`) | 2 | 23 | 529 |
+| Lean only, all inputs witnessed | 2 | 11 | 10 |
+| Through reviewed drafts, all inputs witnessed | 2 | 7 | 9 |
+| All records, all inputs witnessed | 2 | 2 | 9 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 21 | 102 |
+| All records, allowing guesses (`--include-partial`) | 2 | 22 | 490 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

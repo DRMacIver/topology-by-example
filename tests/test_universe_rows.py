@@ -608,8 +608,8 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 168, "undetermined": 13}
-    assert len(pair_table.models) == 14
+    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 171, "undetermined": 10}
+    assert len(pair_table.models) == 16
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
         p, q = r["premise"], r["conclusion"]
@@ -987,9 +987,9 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1269,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1272,
         ("refuted", "checked"): 2,
-        ("refuted", "paper"): 4, ("undetermined", ""): 45,
+        ("refuted", "paper"): 4, ("undetermined", ""): 42,
     }
     assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
@@ -1020,6 +1020,11 @@ def test_signed_universe_table(tables):
     for power in ("", "_power"):
         model = u.realised[f"{hitting} (realised_hechler{power})"]
         assert dict(LS=True, SH=True, Hu=True, Al=True, B=False).items() <= model.items()
+    tree = u.realised["TopologyByExample.Forcing.MarkedTree.exists_model"]
+    assert dict(MT=True, TI=True, C=True, L=True, K=True, Hp=False).items() <= tree.items()
+    long_model = "TopologyByExample.LongHitting.exists_hitting_tower (realised_hechler_qset_tree)"
+    assert dict(C2=False, BE=True, HB=True, NS=True, WO=True, Al=True, J=False).items() <= (
+        u.realised[long_model].items())
     assert pairs[tuple(u.literals("K, ~Tr"))].level == "lean"
     assert pairs[tuple(u.literals("~A, Tr"))].level == "lean"
     for name in ("N", "A", "B"):
@@ -1042,12 +1047,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17108, "checked": 123, "paper": 102,
-        "excluded": 3629, "undetermined": 2438,
+        "lean": 17161, "checked": 123, "paper": 102,
+        "excluded": 3629, "undetermined": 2385,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 792
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 676
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 852
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 733
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1058,7 +1063,10 @@ def test_signed_universe_table(tables):
     for premise in ("M", "Hu", "~D", "C"):
         witness = by_pattern[f"{premise}, O, ~Hp"].witness
         assert witness.level == "lean"
-        assert "exists_ctm_coveredNodes_largeTowerNumber" in witness.evidence
+        assert witness.evidence in {
+            "TopologyByExample.Forcing.MarkedTree.exists_model",
+            "TopologyByExample.Forcing.PnRows.exists_ctm_coveredNodes_largeTowerNumber",
+        }
     node_models = {k: m for k, m in lean.realised.items() if "PnRows.exists_ctm_coveredNodes_" in k}
     assert len(node_models) == 3
     assert {(m["C"], m["D"]) for m in node_models.values()} == {
@@ -1186,9 +1194,9 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 23, 3: 529}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 22, 3: 490}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 3, 3: 13}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 2, 3: 9}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
     former = Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111")
@@ -1211,30 +1219,31 @@ def test_universe_functions(tables):
         assert dict(M=True, O=True, Hp=True, L=False).items() <= verified.realised[key].items()
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
     assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [11592, 11592]
-    rival = Equation("K", ("N", "Hp"), "0001")
-    assert rival in full
-    assert not search.fits([law, rival], "gently-qset-narrow-notree")
-    guarded = Equation("K", ("Hu", "N", "Hp"), "00000001")
+    marked = "TopologyByExample.Forcing.MarkedTree.exists_model"
+    for eq in (Equation("K", ("N", "Hp"), "0001"),
+               Equation("K", ("Hu", "N", "Hp"), "00000001"),
+               Equation("K", ("C", "A", "Hp"), "00010101"),
+               Equation("K", ("E", "A", "Hp"), "01010001"),
+               Equation("K", ("Co", "A", "Hp"), "00011111"),
+               Equation("K", ("O", "B", "Hp"), "00000001")):
+        assert eq not in partial
+        assert not Search(verified).fits([eq], marked)
     other = Equation("K", ("Hu", "L", "N"), "00000001")
-    assert guarded in partial and other in full
-    assert list(search.evidence(guarded))[3] == ("?", "", 0)
+    assert other in full
 
     def together(*equations):
         return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
 
-    assert together(guarded) == together(other) == 35616
-    assert together(guarded, other) == 30520
+    assert together(other) == 35616
     third = Equation("N", ("C", "A"), "0111")
-    assert together(guarded, third) == together(other, third) == 19400
-    assert together(guarded, other, third) == 17232
-    assert search.compatible([guarded, other, third])
+    assert together(other, third) == 19400
+    assert search.compatible([other, third])
     candidates = [eq for eq in full if eq.output != "BN"]
     checked = Search(verified)
-    assert [len(g) for g in checked.largest(candidates)] == [16]
+    assert [len(g) for g in checked.largest(candidates)] == [11]
     # The self-projecting tree rules out K = B ∧ Hp while realising B with ¬O.
     key = "TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)"
     assert not checked.fits([Equation("K", ("B", "Hp"), "0001")], key)
-    assert Equation("K", ("O", "B", "Hp"), "00000001") in full
     for name in ("BN", "X"):
         eq = Equation("J", (name, "B", "F"), "01111111")
         assert not checked.fits([eq], "TopologyByExample.Forcing.FanIteration."
@@ -1243,17 +1252,16 @@ def test_universe_functions(tables):
                             "TopologyByExample.Forcing.Tall.exists_filling_columns "
                             "(realised_largeTowerNumber_noTree)")
     groups = search.largest(candidates)
-    assert [len(g) for g in groups] == [12, 12]
+    assert [len(g) for g in groups] == [7, 7]
     crossing = "TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower"
     assert not checked.fits([Equation("J", ("E", "B"), "0111")], f"{crossing} (realised_martinAxiom)")
     assert Equation("K", ("Co", "L", "A"), "0001--11") in full
-    candidate = Equation("K", ("E", "A", "Hp"), "01010001")
-    assert candidate in groups[0]
-    assert together(candidate) == 55216 - 22308
+    candidate = Equation("N", ("O", "B", "F"), "00100011")
+    assert all(candidate in g and law not in g for g in groups)
+    assert together(candidate) == 55216 - 26966
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
         "lean": 7, "paper": 1,
     }
-    assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip
     # alone. Determining BN needs I and at least one of D, Pa, Me and M.
