@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2590
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileKatetov.op2590
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond build a uniform MAD family such that for each uncountable collection of
+  positive sets some ideal member meets infinitely many of them infinitely often. This
+  suffices for Katětov maximality. Reflecting finite ultrafilter patterns in the guesses
+  lets us choose new rows meeting only finitely many columns infinitely often, even after
+  earlier changes of coordinates. All columns stay positive, so weak tightness fails.
+  Positive consistency remains open.

@@ -76540,7 +76540,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(3) (tight case), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Second subquestion of Problem 7.15(3).",
+      "status_notes": "Under diamond the counterexample to weak tightness in TBE-OP-2590 also refutes tightness. The opposite consistency direction in Hrušák’s Problem 7.15(3) remains open.",
       "rank": 2589,
       "id": "TBE-OP-2589"
     },
@@ -76567,7 +76567,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(3) (weakly tight case), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "First subquestion of Problem 7.15(3).",
+      "status_notes": "Under diamond a Katětov-maximal MAD family need not be weakly tight. The opposite consistency direction in Hrušák’s Problem 7.15(3) remains open.",
       "rank": 2590,
       "id": "TBE-OP-2590"
     },

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2589
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileKatetov.op2589
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond the Katětov-maximal MAD family from TBE-OP-2590 has a sequence of positive
+  columns such that each ideal member meets only finitely many of the columns infinitely
+  often. In particular no ideal member meets every column infinitely often. The positive
+  consistency direction remains open.
