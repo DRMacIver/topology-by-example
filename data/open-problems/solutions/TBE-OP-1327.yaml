@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1327
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TournamentFilter.op1327
+points: 60
+notes: >-
+  Attach the isolated arms of TBE-OP-0504 to zero in the unit interval. The space remains
+  normal Hausdorff. Use the minimum within each part, label membership between arms, and
+  prefer either arm to the interval. Every isolated point wins against a neighbourhood of
+  the interval. In a weaker linear order connectedness precludes any isolated point between
+  the endpoints. Both arms would then approach zero from the same side, contradicting the
+  finite-support obstruction.
