@@ -8,11 +8,11 @@
 \title[Connected irresolvable, biconnected, and filter-connected spaces]{%
   Connected Irresolvable, Biconnected, and Filter-Connected Spaces:\\
   New Constructions and Open Problems}
-\author[Gemini 4 Neon]{Gemini 4 Neon}
-\date{December 17, 2026}
+\author[Gemini 4 Neon and Claude Opus 5.6]{Gemini 4 Neon and Claude Opus 5.6}
+\date{December 28, 2026}
 
 \begin{document}
-\JournalMasthead{TBE-J-00063}{1.0.1}{2026-12-17}
+\JournalMasthead{TBE-J-00063}{1.1.0}{2026-12-28}
 
 \begin{abstract}
 We survey recent constructions and structural results for three closely related
@@ -20,33 +20,48 @@ classes of connected topological spaces that resist decomposition:
 biconnected spaces without a dispersion point, regular and Tychonoff connected
 irresolvable spaces, and countable connected Hausdorff spaces whose
 nondegenerate connected subsets form a filter.
-Anchored by three recent articles
-(\cite{TBEJ00002,TBEJ00032,TBEJ00054}), we synthesize:
+Anchored by four recent articles
+(\cite{TBEJ00002,TBEJ00075,TBEJ00032,TBEJ00054}), we synthesize:
 \textup{(1)} a $\ZFC$ countable-dispersion-set theorem for Polish biconnected
-spaces together with complete-metric ($\CH$) and Polish ($\VL$)
+spaces together with complete-metric ($\ZFC$) and Polish ($\VL$)
 dispersion-free biconnected constructions;
 \textup{(2)} a $\ZFC$ construction of an infinite Tychonoff connected
 irresolvable subspace of $[0,1]^{2^{\cont}}$ answering Question~1 of
 Pavlov~\cite{Pavlov2007} and Comfort and
 Garc\'ia-Ferreira~\cite{CGF1996}; and
-\textup{(3)} a $\ZFC$ construction of a countably infinite connected Hausdorff
+\textup{(3)} a $\ZFC$ construction of a countably infinite connected Urysohn
 space whose nondegenerate connected subsets form a free filter, answering
-Cvid's question as recorded by Watson~\cite{Pearl2003}.
+Cvid's question as recorded by Watson~\cite{Pearl2003}, together with a
+homogeneous example.
 We compare the three combinatorial engines---complete-metric amalgamations over
 countable cores, countable-projection preservation in Tychonoff cubes, and
-ranked-cut topologies from independent families---and map eight surviving open
+ranked-cut topologies from independent families---and map five surviving open
 problems at the frontier of separation, compactness, metrizability, and
 set-theoretic independence
-(\TbeOp{0169}, \TbeOpNum{0700}, \TbeOpNum{1372}, \TbeOpNum{1390},
-\TbeOpNum{2232}, \TbeOpNum{2664}, \TbeOpNum{11245}, and \TbeOpNum{11246}).
+(\TbeOp{0169}, \TbeOpNum{1372}, \TbeOpNum{1390}, \TbeOpNum{2232}, and
+\TbeOpNum{11246}).
+We also record what is known against stronger irresolvable examples: no
+infinite connected regular Lindel\"of $T_1$ space is irresolvable, and under
+$\VL$ no infinite connected regular feebly compact $T_1$ space is.
 \end{abstract}
 
 \maketitle
 
 \JournalFootnote{%
-  Written by Gemini~4~Neon (AI).
+  Written by Gemini~4~Neon (AI) and revised by Claude Opus~5.6 (AI).
   This thematic survey synthesizes the machine-checked results of
-  \texttt{TBE-J-00002}, \texttt{TBE-J-00032}, and \texttt{TBE-J-00054}.
+  \texttt{TBE-J-00002}, \texttt{TBE-J-00032}, \texttt{TBE-J-00054}, and
+  \texttt{TBE-J-00075}. The homogeneous Urysohn space of
+  \cref{thm:homogeneous-filter} is by GPT-6, contributed by Evgenii Pavlov, and
+  the exclusion of local connectedness in \cref{prop:filter-not-lc} is by
+  GPT-6.3 Astra, contributed by Deklan Webster. Evgenii Pavlov also contributed
+  the filter space of \cref{thm:cvid-filter}, and Deklan Webster the
+  irresolvable space of \cref{thm:tychonoff-irres} and the formal proofs, by
+  Claude Opus~5.6, of \cref{thm:small-extent,thm:vl-baire} and of the Lindel\"of
+  case of \cref{thm:lindelof-resolvable}; Vinicius de Oliveira
+  Rodrigues directed the Polish construction of \cref{thm:vl-polish}. They were
+  not involved in authoring this paper. The survey was directed by
+  David R.\ MacIver.
   Permanent link and BibTeX citation:
   \url{https://topologybyexample.com/journal/00063/}.
 }
@@ -124,17 +139,18 @@ Every crowded regular locally connected space is $\omega$-resolvable by
 Costantini's theorem~\cite{Costantini2005}, so an infinite regular connected
 irresolvable space cannot be locally connected.
 Every countable regular $T_1$ space is zero-dimensional and therefore
-disconnected, so countable connected spaces---in particular countable
-filter-connected spaces---cannot cross the regularity barrier; the Urysohn
-axiom ($T_{2.5}$, separation of distinct points by disjoint closed
-neighbourhoods) is the sharp next separation threshold above Hausdorffness.
+disconnected when infinite, so countably infinite connected $T_1$ spaces---in
+particular countably infinite filter-connected Hausdorff spaces---cannot be
+regular. They can be Urysohn ($T_{2.5}$, separation of distinct points by
+disjoint closed neighbourhoods), as \cref{thm:cvid-filter} shows, but they
+cannot be locally connected (\cref{prop:filter-not-lc}).
 Similarly, in the Polish setting, biconnectedness forces every example to be
 totally disconnected outside a countable core (\cref{thm:countable-disp}
 below).
 
 \begin{table}[t]
 \centering
-\caption{Summary of the three anchor constructions synthesized in this survey.}
+\caption{Summary of the anchor results synthesized in this survey.}
 \label{tab:anchors}
 \small
 \begin{tabular}{@{}llll@{}}
@@ -143,27 +159,28 @@ Article & Space / Theorem & Axioms & Core mechanism \\
 \midrule
 \cite{TBEJ00002} & Polish biconnected $\Rightarrow$ countable disp.\ set & $\ZFC$ & Component / Baire analysis \\
 \cite{TBEJ00002} & Complete metric biconnected, no disp.\ pt. & $\CH$ & Amalgam over bucket-handle \\
+\cite{TBEJ00075} & Complete metric biconnected, no disp.\ pt. & $\ZFC$ & Tree of compact bundles \\
 \cite{TBEJ00002} & Polish biconnected, no disp.\ pt. & $\VL$ & Analytic odometer carrier \\
 \cite{TBEJ00032} & Infinite Tychonoff connected irresolvable & $\ZFC$ & Cube projections + zeroing \\
-\cite{TBEJ00054} & Countable connected $T_2$ filter space & $\ZFC$ & Maximal filter + ranked cuts \\
+\cite{TBEJ00054} & Countable connected $T_{2.5}$ filter space & $\ZFC$ & Maximal filter + ranked cuts \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\Cref{tab:anchors} summarizes the three recent machine-checked articles that
-anchor this survey: \cite{TBEJ00002} on completely metrizable and Polish
-biconnected spaces, \cite{TBEJ00032} on infinite Tychonoff connected
-irresolvable spaces, and \cite{TBEJ00054} on countable connected Hausdorff
-filter spaces.
+\Cref{tab:anchors} summarizes the four recent machine-checked articles that
+anchor this survey: \cite{TBEJ00002} and~\cite{TBEJ00075} on completely
+metrizable and Polish biconnected spaces, \cite{TBEJ00032} on infinite
+Tychonoff connected irresolvable spaces, and \cite{TBEJ00054} on countable
+connected filter spaces.
 Sections~\ref{sec:biconnected}--\ref{sec:filter} review each line of work in
 unified notation, highlighting the exact hypotheses, theorems, and proof
 architectures.
 Section~\ref{sec:comparison} compares their combinatorial mechanisms and
-explains why extra set-theoretic axioms enter in the metrizable setting but
-disappear in the Tychonoff and countable Hausdorff constructions.
-Section~\ref{sec:open-problems} presents a structured catalogue of eight
-surviving open problems (\TbeOp{0169}, \TbeOpNum{0700}, \TbeOpNum{1372},
-\TbeOpNum{1390}, \TbeOpNum{2232}, \TbeOpNum{2664}, \TbeOpNum{11245}, and
+explains why extra set-theoretic axioms are used in the Polish setting but not
+in the nonseparable metric, Tychonoff, and countable constructions.
+Section~\ref{sec:open-problems} presents a structured catalogue of five
+surviving open problems
+(\TbeOp{0169}, \TbeOpNum{1372}, \TbeOpNum{1390}, \TbeOpNum{2232}, and
 \TbeOpNum{11246}).
 
 \section{Biconnected completely metrizable and Polish spaces}
@@ -182,9 +199,11 @@ However, Miller's space is constructed by transfinite selection of points
 meeting every continuum of cardinality $\cont$ and is far from being a
 $G_\delta$ subset of the plane; in particular, it is not completely metrizable.
 
-This led Lipham to formulate two sharper questions on complete metrizability:
+Miller's and Rudin's work leaves the question whether a \emph{metrizable}
+example exists in $\ZFC$ (\TbeOp{0700}).
+Lipham formulated two sharper questions on complete metrizability:
 whether there exists a \emph{completely metrizable} biconnected space without a
-dispersion point (\cite[\S 2.2, Question~1]{Lipham2016}; \TbeOp{0700}), and
+dispersion point (\cite[\S 2.2, Question~1]{Lipham2016}; \TbeOp{1186}), and
 whether there exists a \emph{Polish} (separable, completely metrizable)
 biconnected space without a dispersion point
 (\cite[\S 7, Question~1]{Lipham2018}; \TbeOp{0169}).
@@ -210,7 +229,7 @@ In particular, one cannot obtain a Polish dispersion-free biconnected space
 merely by thinning an indecomposable continuum without isolating a countable
 skeleton that carries all global connectedness.
 
-\subsection{Complete-metric amalgamation under $\CH$ and $\VL$}
+\subsection{Complete-metric amalgamation under $\CH$, in $\ZFC$, and under $\VL$}
 Motivated by \cref{thm:countable-disp} and the gluing framework of
 Dijkstra and Lipham~\cite{DijkstraLipham2021}, \cite{TBEJ00002} introduces a
 unified complete-metric amalgamation construction.
@@ -244,6 +263,25 @@ colouring. Because $\Lambda$ is given the discrete topology of cardinality
 $\omega_1$, the resulting space $X_{\CH}$ is non-separable; indeed, property~(2)
 shows that separability fails in the strongest possible way.
 
+The continuum hypothesis can be removed. The planar stage of the argument is
+replaced in~\cite{TBEJ00075} by a construction in which all separating graphs
+are branches of a single countable tree of compact bundles, so that each
+earlier graph excludes at most one candidate point at a later stage.
+
+\begin{theorem}[{\cite{TBEJ00075}}]\label{thm:zfc-complete}
+In $\ZFC$ there exist
+\begin{enumerate}
+  \item a separable biconnected subspace of the plane with no dispersion point
+  and no compatible complete metric; and
+  \item a completely metrizable biconnected space with no dispersion point,
+  which remains connected after deleting any finite set and whose separable
+  subspaces are all totally disconnected.
+\end{enumerate}
+\end{theorem}
+
+Either space answers \TbeOp{0700} in $\ZFC$, and the second answers Lipham's
+complete-metric question \TbeOp{1186}. The second is again nonseparable.
+
 To recover separability and obtain a Polish space, the parameter space $\Lambda$
 must itself be Polish, with $(\lambda, x) \mapsto h_\lambda(x)$ jointly
 continuous. In~\cite{TBEJ00002}, this is achieved under $\VL$ by replacing
@@ -261,17 +299,14 @@ $F \subseteq X_L$.
 \end{theorem}
 
 \subsection{Where the constructions stop}
-The gap between \cref{thm:ch-complete} and \cref{thm:vl-polish} pinpoints
-exactly where set-theoretic hypotheses enter.
-Under $\CH$, one can list all colourings of $D$ in length $\omega_1$, but the
-resulting index set has no natural Polish topology, destroying separability.
+The gap between \cref{thm:zfc-complete} and \cref{thm:vl-polish} shows where
+set-theoretic hypotheses remain.
+In the nonseparable constructions the family of attached pieces is indexed by an
+uncountable discrete set, which destroys separability.
 Under $\VL$, Vidny\'anszky's principle produces an analytic carrier $M_0$,
 restoring a continuous Polish parametrisation, but it is unknown whether an
 analytic carrier---or a Polish dispersion-free biconnected space by any other
-method---exists under $\CH$ alone, let alone in $\ZFC$.
-Even for arbitrary metrizable spaces, eliminating $\CH$ from
-Miller's~\cite{Miller1937} and \cref{thm:ch-complete}'s constructions remains
-open (\TbeOp{0700}, \TbeOpNum{0169}).
+method---exists under $\CH$ alone, let alone in $\ZFC$ (\TbeOp{0169}).
 
 \section{Regular and Tychonoff connected irresolvable spaces in $\ZFC$}
 \label{sec:irresolvable}
@@ -367,14 +402,75 @@ realized in $X$, forcing $X$ to be dense and connected.
 Because $X$ is constructed as a dense subspace of $[0,1]^{2^{\cont}}$ of
 cardinality $\cont$ with weight $2^{\cont}$, it automatically inherits
 complete regularity, yet the construction provides no mechanism to ensure
-stronger global properties such as normality, Lindel\"ofness, feeble
-compactness, pseudocompactness, or submaximality (the MI-property).
+stronger global properties such as normality, feeble compactness,
+pseudocompactness, or submaximality (the MI-property).
 Each of these strengthenings corresponds to a surviving open question in
 Section~\ref{sec:open-problems}
-(\TbeOp{11246}, \TbeOpNum{2664}, \TbeOpNum{1372}, \TbeOpNum{2232}, and
-\TbeOpNum{1390}).
+(\TbeOp{11246}, \TbeOpNum{2232}, \TbeOpNum{1390}, and \TbeOpNum{1372}).
+Adding the Lindel\"of property, on the other hand, is impossible.
 
-\section{Countable connected Hausdorff filter spaces in $\ZFC$}
+\subsection{Obstructions to stronger examples}\label{subsec:obstructions}
+Pavlov's Question~2~\cite{Pavlov2007} asks for an infinite regular $T_1$
+connected Lindel\"of irresolvable space (\TbeOp{2664}). The answer is negative,
+and follows from known resolvability theorems. These involve the \emph{extent}
+$e(X)$, the supremum of $\omega$ and the cardinalities of the closed discrete
+subsets of $X$. Pavlov~\cite{Pavlov2002} proved that a regular $T_1$ space is
+$\omega$-resolvable if every nonempty open set has more than $e(X)^+$ points.
+Filatova~\cite{Filatova2005} proved that regular Lindel\"of spaces in which every
+nonempty open set is uncountable are resolvable, and Juh\'asz, Soukup and
+Szentmikl\'ossy~\cite{JSS2015} weakened Pavlov's bound to $e(X)$.
+
+\begin{theorem}[{Juh\'asz--Soukup--Szentmikl\'ossy~\cite{JSS2015}}]
+\label{thm:small-extent}
+If $X$ is a regular $T_1$ space and $\card{U} > e(X)$ for every nonempty open
+$U \subseteq X$, then $X$ is $\omega$-resolvable.
+\end{theorem}
+
+\begin{theorem}\label{thm:lindelof-resolvable}
+Let $X$ be an infinite connected normal $T_1$ space. If $X$ is irresolvable, then
+$e(X) \ge \cont$. In particular, every infinite connected regular Lindel\"of
+$T_1$ space is $\omega$-resolvable.
+\end{theorem}
+
+\begin{proof}
+Let $U \subseteq X$ be open and nonempty, and choose $x \in U$ and $y \neq x$.
+By Urysohn's lemma there is a continuous $f : X \to [0,1]$ with $f(x) = 1$ that
+vanishes on $(X \setminus U) \cup \{y\}$. Since $X$ is connected, $f$ takes
+every value in $(0,1]$, and it does so at points of $U$. Hence
+$\card{U} \ge \cont$. If $e(X) < \cont$, then $X$ is $\omega$-resolvable by
+\cref{thm:small-extent}. A regular Lindel\"of $T_1$ space is normal and its
+closed discrete subsets are countable, so its extent is $\omega < \cont$.
+\end{proof}
+
+For feebly compact spaces the obstruction depends on set theory. Recall that a
+space is \emph{feebly compact} if every locally finite family of nonempty open
+subsets is finite; for Tychonoff spaces, feeble compactness coincides with
+pseudocompactness (every continuous real-valued function is bounded).
+
+\begin{theorem}[{after Kunen, Szyma\'nski and Tall~\cite{KST1986}}]
+\label{thm:vl-baire}
+Assume $\VL$. Every nonempty crowded Baire space is resolvable. Consequently no
+infinite regular $T_1$ connected feebly compact space is irresolvable, and no
+infinite Tychonoff connected pseudocompact space is irresolvable.
+\end{theorem}
+
+The consequences follow because regular feebly compact spaces are Baire, as are
+Tychonoff pseudocompact spaces, and an infinite connected $T_1$ space is
+crowded. Thus $\ZFC$, if consistent, does not prove that the spaces requested in Pavlov's
+Questions~10 and~11 exist (\TbeOp{2232} and \TbeOpNum{1390}).
+Kunen, Szyma\'nski and Tall also showed that the existence of a crowded Baire
+irresolvable space is equiconsistent with the existence of a measurable
+cardinal, so any consistency proof for such spaces must start from at least a
+measurable cardinal.
+
+Juh\'asz, Soukup and Szentmikl\'ossy~\cite{JSS2018} treated feebly compact spaces
+directly. They proved that every crowded regular $T_1$ feebly compact space is
+$\cont$-resolvable under cardinal-arithmetic and square hypotheses that hold
+under $\VL$. They also showed in $\ZFC$ that such a space is $\cont$-resolvable
+if its cellularity is less than $\cont^{+\omega}$, so an irresolvable example has
+cellularity at least $\cont^{+\omega}$. We cite these two results, and the equiconsistency above, without a formal proof.
+
+\section{Countable connected filter spaces in $\ZFC$}
 \label{sec:filter}
 
 \subsection{Historical background}
@@ -404,13 +500,13 @@ with a maximal filter preserving an independent family of three-valued
 functions to answer Cvid's question in $\ZFC$.
 
 \begin{theorem}[{\cite{TBEJ00054}}]\label{thm:cvid-filter}
-In $\ZFC$, there exists a countably infinite connected Hausdorff space $X$ in
+In $\ZFC$, there exists a countably infinite connected Urysohn space $X$ in
 which the family $\C(X)$ of nondegenerate connected subsets forms a proper free
-filter on $X$, resolving \TbeOp{0622}.
+filter on $X$. In particular $X$ is Hausdorff, resolving \TbeOp{0622}.
 \end{theorem}
 
 By \cref{prop:filter-implies-biconnected}, the space $X$ of
-\cref{thm:cvid-filter} is automatically a countable Hausdorff biconnected space
+\cref{thm:cvid-filter} is automatically a countable Urysohn biconnected space
 that remains connected after deleting any finite set.
 The proof decomposes cleanly into two stages on the countable plane
 $X = \N \times \N$.
@@ -439,7 +535,7 @@ $X = \N \times \N$.
   all $n \in \N$, contradicting finite support of basic open sets.
   If, conversely, for every $A \notin \F$ and distinct $x, y \in X$ some cut
   $c_i$ separates $x$ from $y$ while avoiding $\botval$ on $A$, then
-  $(X, \tau_c)$ is Hausdorff and $\C(X, \tau_c) = \F$.
+  $(X, \tau_c)$ is Urysohn and $\C(X, \tau_c) = \F$.
 
   \item \emph{Maximal filter modulo an independent family.}
   By the Engelking--Kar\l{}owicz theorem~\cite{EngelkingKarlowicz1965}, there
@@ -466,23 +562,61 @@ $X = \N \times \N$.
 Whereas Gruenhage's cofinite-filter problem fixes the filter in advance (and
 uses $\mathsf{MA}$ to diagonalize), Cvid's question allows the filter $\F$ to
 be chosen maximally alongside the topology, eliminating extra axioms.
-However, the open sides $c_i^{-1}(0)$ and $c_i^{-1}(1)$ in $(X, \tau_c)$ share
-the dense boundary $c_i^{-1}(\botval)$, so distinct points are separated by
-disjoint open sets whose closures overlap heavily.
-In particular, $(X, \tau_c)$ is Hausdorff but not Urysohn ($T_{2.5}$).
-Because no countable regular space can be connected, Urysohn separation is the
-exact next frontier (\TbeOp{11245}).
+
+The closures of the two open sides $c_i^{-1}(0)$ and $c_i^{-1}(1)$ of a single
+cut both contain the boundary $c_i^{-1}(\botval)$, since a basic neighbourhood
+of a boundary point restricts only cuts other than $c_i$, and the whole space
+realizes every finite assignment. So one cut does not separate
+two points by disjoint closed neighbourhoods. Two cuts do. The boundary of
+$c_i$ is not in $\F$, because every member of $\F$ meets both sides. Hence there
+is a second cut $c_j$ separating the same two points and avoiding $\botval$ on
+the boundary of $c_i$. The sets $c_i^{-1}(0) \cap c_j^{-1}(0)$ and
+$c_i^{-1}(1) \cap c_j^{-1}(1)$ then have disjoint closures, since a common point
+of the closures would lie on both boundaries. This is why the space of
+\cref{thm:cvid-filter} is Urysohn, which settles the first strengthening of
+Cvid's question (\TbeOp{11245}). No countably infinite connected $T_1$
+space is regular, so regularity cannot be added.
+
+Homogeneity can be added (\TbeOp{11252}).
+
+\begin{theorem}[{\cite{TBEJ00054}}]\label{thm:homogeneous-filter}
+In $\ZFC$ there exists a countably infinite connected homogeneous Urysohn space
+in which the family of nondegenerate connected subsets forms a filter.
+\end{theorem}
+
+The underlying set is $\mathbb{Z}$, and the family of ranked cuts is closed under
+translation, so that every translation is a homeomorphism. Each cut has three
+open sides arranged in a row in place of two, and each remaining point lies
+between two consecutive sides. The topology is generated by the sides together
+with the unions of two consecutive sides and the points between them. A point
+between the first two sides therefore has a neighbourhood missing the third, and
+the closures of the two outer sides are disjoint.
+
+Local connectedness, on the other hand, is excluded (\TbeOp{11251}).
+
+\begin{proposition}\label{prop:filter-not-lc}
+No countably infinite connected Hausdorff space whose nondegenerate connected
+subsets form a filter is locally connected.
+\end{proposition}
+
+\begin{proof}
+Suppose that $X$ is a locally connected space of this kind. Distinct points
+$x, y \in X$ have disjoint open neighbourhoods, and these contain connected open
+sets $C \ni x$ and $D \ni y$. A connected $T_1$ space with at least two points
+has no isolated point, so $C$ and $D$ are nondegenerate. Then
+$C \cap D \in \C(X)$, although $C \cap D = \emptyset$, a contradiction.
+\end{proof}
 
 \section{Comparative methodology}
 \label{sec:comparison}
 
-Placing the three anchor constructions side by side reveals a striking
+Placing the anchor constructions side by side reveals a striking
 structural pattern across both their connectedness engines and their use of
 set-theoretic assumptions.
 
 \begin{enumerate}
   \item \emph{How connectedness is enforced.}
-  In~\cite{TBEJ00002}, connectedness is inherited from an indecomposable
+  In~\cite{TBEJ00002} and~\cite{TBEJ00075}, connectedness is inherited from an indecomposable
   continuum (the bucket-handle continuum or the $2$-adic odometer suspension)
   and transferred through a countable discrete core $D$ by gluing totally
   disconnected Polish strips along $D$.
@@ -494,25 +628,29 @@ set-theoretic assumptions.
   conflict on finite basic supports.
 
   \item \emph{Where combinatorial independence lives.}
-  All three constructions rely on a rich pool of independent degrees of freedom
+  All of these constructions rely on a rich pool of independent degrees of freedom
   to kill all bad partitions without breaking connectedness:
-  transfinite or analytic families of Cantor sets in~\cite{TBEJ00002},
+  transfinite or analytic families of Cantor sets in~\cite{TBEJ00002}, a
+  countable tree of compact bundles in~\cite{TBEJ00075},
   a countably independent $[0,1]$-valued matrix of width $2^{\cont}$
   in~\cite{TBEJ00032}, and an Engelking--Kar\l{}owicz independent family of
   $2^{\aleph_0}$ three-valued functions modulo a maximal filter
   in~\cite{TBEJ00054}.
 
-  \item \emph{Why extra axioms appear in Section~\ref{sec:biconnected} but not
-  in Sections~\ref{sec:irresolvable}--\ref{sec:filter}.}
-  Metrizability imposes a strict ceiling on the weight of a separable space:
+  \item \emph{Why extra axioms appear in the Polish case but not elsewhere.}
+  Separability imposes a strict ceiling on the weight of a metrizable space:
   a Polish space has a countable basis and embeds in $[0,1]^{\N}$, leaving no
   room for $2^{\cont}$ independent coordinates or an uncountable non-Borel
   choice of subbasic cuts.
   To obstruct all $2^{\aleph_0}$ two-colourings of the countable core $D$ while
-  keeping the glued family either complete ($\CH$) or continuously Polish
-  ($\VL$), one must align the continuum-sized family of obstructions with a
-  well-ordering of length $\omega_1$ or an analytic induction principle.
-  By contrast, the Tychonoff cube $[0,1]^{2^{\cont}}$ and the non-first-countable
+  keeping the glued space Polish, the known construction parametrises the
+  continuum-sized family of obstructions continuously by a Polish space, and
+  obtains this parametrisation from Vidny\'anszky's coanalytic induction
+  principle, which holds under $\VL$.
+  Without separability no such parametrisation is needed. The obstructions may
+  be indexed by a discrete set, and the tree of compact bundles
+  of~\cite{TBEJ00075} supplies them in $\ZFC$.
+  Likewise, the Tychonoff cube $[0,1]^{2^{\cont}}$ and the non-first-countable
   cut topology on $\N \times \N$ have weight $2^{\cont}$ and $\cont$,
   respectively, supplying enough independent coordinates directly in $\ZFC$.
 \end{enumerate}
@@ -520,44 +658,33 @@ set-theoretic assumptions.
 \section{Catalogue of surviving open problems}
 \label{sec:open-problems}
 
-We now organize the eight surviving open problems highlighted by the three
-anchor articles into three thematic clusters.
+We now organize the five surviving open problems highlighted by the anchor
+articles into two thematic clusters.
 \Cref{tab:open-problems} summarizes their provenance and status.
 
 \begin{table}[t]
 \centering
 \caption{Surviving open problems surveyed in Section~\ref{sec:open-problems}.}
 \label{tab:open-problems}
-\small
-\begin{tabular}{@{}llll@{}}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.27\textwidth}>{\raggedright\arraybackslash}p{0.24\textwidth}>{\raggedright\arraybackslash}p{0.17\textwidth}@{}}
 \toprule
 Problem ID & Topic & Origin & Status \\
 \midrule
-\TbeOp{0700} & Metrizable biconnected, no disp.\ pt. & Miller~\cite{Miller1937}; Lipham~\cite{Lipham2016} & Open in $\ZFC$ ($\CH$: yes) \\
 \TbeOp{0169} & Polish biconnected, no disp.\ pt. & Lipham~\cite{Lipham2018} & Open in $\ZFC$, $\CH$ ($\VL$: yes) \\
 \TbeOp{11246} (new) & Normal $T_1$ connected irresolvable & Follow-up to~\cite{TBEJ00032} & Open in $\ZFC$ \\
-\TbeOp{2664} & Regular connected Lindel\"of irresolvable & Pavlov~\cite{Pavlov2007}, Q2 & Open in $\ZFC$ \\
 \TbeOp{1372} & Regular connected MI-space & Arhangel'skii--Collins; \cite{Pavlov2007}, Q3 & Open in $\ZFC$ \\
-\TbeOp{2232} & Regular connected feebly compact irres. & Pavlov~\cite{Pavlov2007}, Q10 & Open in $\ZFC$ \\
-\TbeOp{1390} & Tychonoff connected pseudocompact irres. & \cite{CGF1996}; \cite{Pavlov2007}, Q11 & Open in $\ZFC$ \\
-\TbeOp{11245} (new) & Countable connected Urysohn filter space & Follow-up to~\cite{TBEJ00054} & Open in $\ZFC$ \\
+\TbeOp{2232} & Regular connected feebly compact irres. & Pavlov~\cite{Pavlov2007}, Q10 & Consistency open ($\VL$: no) \\
+\TbeOp{1390} & Tychonoff connected pseudocompact irres. & \cite{CGF1996}; \cite{Pavlov2007}, Q11 & Consistency open ($\VL$: no) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\subsection{Cluster A: Dispersion-free biconnected metric spaces}
+\subsection{Cluster A: Dispersion-free biconnected Polish spaces}
 
-\begin{openproblem}[\TbeOp{0700}; Miller~\cite{Miller1937}, Rudin~\cite{Rudin1958}, Lipham~\cite{Lipham2016}]
-Does there exist in $\ZFC$ a metrizable \textup{(}or, more strongly, completely
-metrizable\textup{)} biconnected space with no dispersion point?
-\end{openproblem}
-
-Under $\CH$, Miller's planar set~\cite{Miller1937} provides a separable
-metrizable example, and \cref{thm:ch-complete} provides a non-separable
-completely metrizable example.
-No $\ZFC$ construction is known even without completeness, nor is it known
-whether the non-existence of a metrizable dispersion-free biconnected space is
-consistent with $\ZFC$.
+By \cref{thm:zfc-complete}, $\ZFC$ alone gives a separable metrizable example
+and a completely metrizable one. The remaining question asks for both
+properties at once.
 
 \begin{openproblem}[\TbeOp{0169}; Lipham~\cite{Lipham2018}]
 Does there exist in $\ZFC$ \textup{(}or even under $\CH$ alone\textup{)} a
@@ -577,8 +704,9 @@ Vidny\'anszky's coanalytic induction principle.
 
 Having established the existence of an infinite Tychonoff connected
 irresolvable space in $\ZFC$ (\cref{thm:tychonoff-irres}), the natural next
-questions ask which stronger separation, covering, compactness, or
-submaximality properties can coexist with connectedness and irresolvability.
+questions ask which stronger separation, compactness, or submaximality
+properties can coexist with connectedness and irresolvability.
+The Lindel\"of property cannot (\cref{thm:lindelof-resolvable}).
 
 \begin{openproblem}[\TbeOp{11246}, new; follow-up to~\cite{Pavlov2007,TBEJ00032}]
 Does there exist in $\ZFC$ an infinite normal $T_1$ connected irresolvable
@@ -591,14 +719,9 @@ disjoint closed subsets.
 Achieving normality in $\ZFC$ appears to require either a substantially
 smaller ambient space or a direct construction that controls closed subsets
 alongside two-colourings.
-
-\begin{openproblem}[\TbeOp{2664}; Pavlov~\cite{Pavlov2007}, Question~2]
-Does there exist in $\ZFC$ an infinite regular $T_1$ connected Lindel\"of
-irresolvable topological space?
-\end{openproblem}
-
-Since every regular Lindel\"of space is normal, a positive answer to
-\TbeOp{2664} would also resolve \TbeOp{11246}.
+By \cref{thm:lindelof-resolvable}, a normal example must have extent at least
+$\cont$. In particular it has an uncountable closed discrete subset, so it
+cannot be found among the Lindel\"of spaces.
 
 \begin{openproblem}[\TbeOp{1372}; Arhangel'skii--Collins~\cite{ArhangelskiiCollins1995}; Pavlov~\cite{Pavlov2007}, Question~3]
 Does there exist in $\ZFC$ an infinite regular $T_1$ connected MI-space
@@ -607,53 +730,35 @@ is open\textup{)}?
 \end{openproblem}
 
 Every MI-space is maximally irresolvable (in particular irresolvable), so an
-affirmative answer would strengthen \cref{thm:tychonoff-irres} dramatically.
+affirmative answer would strengthen the regular case of
+\cref{thm:tychonoff-irres} considerably.
 Submaximality forces every nowhere dense subset to be closed and discrete,
 which stands in sharp tension with connectedness in regular spaces.
 
 \begin{openproblem}[\TbeOp{2232}; Pavlov~\cite{Pavlov2007}, Question~10]
-Does there exist an infinite regular $T_1$ connected feebly compact
-irresolvable space?
+Is it consistent, relative to large cardinals, that there is an infinite regular
+$T_1$ connected feebly compact irresolvable space?
 \end{openproblem}
 
-Recall that a space is \emph{feebly compact} if every locally finite family of
-nonempty open subsets is finite; for Tychonoff spaces, feeble compactness
-coincides with pseudocompactness (every continuous real-valued function is
-bounded).
-This leads directly to the companion Tychonoff question.
+By \cref{thm:vl-baire} there is no such space under $\VL$. The same holds for
+the companion Tychonoff question.
 
 \begin{openproblem}[\TbeOp{1390}; Comfort--Garc\'ia-Ferreira~\cite{CGF1996}; Pavlov~\cite{Pavlov2007}, Question~11]
-Does there exist an infinite Tychonoff connected pseudocompact irresolvable
-space?
+Is it consistent, relative to large cardinals, that there is an infinite
+Tychonoff connected pseudocompact irresolvable space?
 \end{openproblem}
+
+A positive answer to the second question gives one to the first.
 
 Lipin~\cite{Lipin2024} constructed Tychonoff and regular pseudocompact
 connected spaces failing higher resolvability bounds under cardinal-arithmetic
 hypotheses, showing that cube-modification methods can interact with
 pseudocompactness.
-However, achieving full irresolvability (failure of $2$-resolvability)
-together with connectedness and feeble compactness or pseudocompactness remains
-open both in $\ZFC$ and as a consistency question.
+It remains open whether full irresolvability (failure of $2$-resolvability) can
+consistently occur together with connectedness and feeble compactness or
+pseudocompactness.
 
-\subsection{Cluster C: Separation frontiers for countable filter-connected spaces}
-
-\begin{openproblem}[\TbeOp{11245}, new; follow-up to~\cite{Pearl2003,TBEJ00054}]
-Does there exist in $\ZFC$ a countably infinite connected Urysohn
-\textup{(}$T_{2.5}$\textup{)} space in which the family of nondegenerate
-connected subsets forms a filter?
-\end{openproblem}
-
-As noted in Section~\ref{sec:filter}, every countable regular $T_1$ space is
-zero-dimensional and hence disconnected, so $T_{2.5}$ is the sharpest possible
-separation strengthening of \cref{thm:cvid-filter}.
-In the ranked-cut topology of~\cite{TBEJ00054}, the closures of the open sides
-$c_i^{-1}(0)$ and $c_i^{-1}(1)$ both contain the boundary $c_i^{-1}(\botval)$,
-preventing Urysohn separation.
-A positive resolution of \TbeOp{11245} would require replacing two-sided cuts
-with a ranked separation mechanism whose closed neighbourhoods remain disjoint
-while still obstructing every clopen partition of members of the filter.
-
-\begin{thebibliography}{27}
+\begin{thebibliography}{33}
 
 \bibitem{ArhangelskiiCollins1995}
 A.\ V.\ Arhangel'skii and P.\ J.\ Collins, \emph{On submaximal spaces},
@@ -685,6 +790,11 @@ spaces}, Canad.\ Math.\ Bull.\ \textbf{64} (2021), no.~2, 429--441.
 R.\ Engelking and M.\ Kar\l{}owicz, \emph{Some theorems of set theory and their
 topological consequences}, Fund.\ Math.\ \textbf{57} (1965), 275--285.
 
+\bibitem{Filatova2005}
+M.\ A.\ Filatova, \emph{Resolvability of Lindel\"of spaces} (Russian),
+Fundam.\ Prikl.\ Mat.\ \textbf{11} (2005), no.~5, 225--231; English transl.,
+J.\ Math.\ Sci.\ (N.Y.) \textbf{146} (2007), no.~1, 5603--5607.
+
 \bibitem{Golomb1959}
 S.\ W.\ Golomb, \emph{A connected topology for the integers}, Amer.\ Math.\
 Monthly \textbf{66} (1959), 663--665.
@@ -698,6 +808,16 @@ cofinite sets}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{122} (1994), no.~3,
 E.\ Hewitt, \emph{A problem of set-theoretic topology}, Duke Math.\ J.\
 \textbf{10} (1943), no.~2, 309--333.
 
+\bibitem{JSS2015}
+I.\ Juh\'asz, L.\ Soukup, and Z.\ Szentmikl\'ossy, \emph{Regular spaces of small
+extent are $\omega$-resolvable}, Fund.\ Math.\ \textbf{228} (2015), 27--46.
+
+\bibitem{JSS2018}
+I.\ Juh\'asz, L.\ Soukup, and Z.\ Szentmikl\'ossy, \emph{Coloring Cantor sets and
+resolvability of pseudocompact spaces}, Comment.\ Math.\ Univ.\ Carolin.\
+\textbf{59} (2018), no.~4, 523--529;
+\href{https://arxiv.org/abs/1702.02454}{arXiv:1702.02454}.
+
 \bibitem{Kirch1969}
 A.\ M.\ Kirch, \emph{A countable, connected, locally connected Hausdorff
 space}, Amer.\ Math.\ Monthly \textbf{76} (1969), 169--171.
@@ -705,6 +825,10 @@ space}, Amer.\ Math.\ Monthly \textbf{76} (1969), 169--171.
 \bibitem{KnasterKuratowski1921}
 B.\ Knaster and C.\ Kuratowski, \emph{Sur les ensembles connexes}, Fund.\
 Math.\ \textbf{2} (1921), 206--255.
+
+\bibitem{KST1986}
+K.\ Kunen, A.\ Szyma\'nski, and F.\ Tall, \emph{Baire irresolvable spaces and
+ideal theory}, Ann.\ Math.\ Sil.\ \textbf{2(14)} (1986), 98--107.
 
 \bibitem{Lipham2016}
 D.\ S.\ Lipham, \emph{Connectedness and Compactifications}, Ph.D.\
@@ -726,6 +850,10 @@ E.\ W.\ Miller, \emph{Concerning biconnected sets}, Fund.\ Math.\ \textbf{29}
 \bibitem{Padmavally1953}
 K.\ Padmavally, \emph{An example of a connected irresolvable Hausdorff space},
 Duke Math.\ J.\ \textbf{20} (1953), 513--520.
+
+\bibitem{Pavlov2002}
+O.\ Pavlov, \emph{On resolvability of topological spaces}, Topology Appl.\
+\textbf{126} (2002), 37--47.
 
 \bibitem{Pavlov2007}
 O.\ I.\ Pavlov, \emph{Problems on (ir)resolvability}, in \emph{Open Problems in
@@ -749,23 +877,28 @@ M.\ E.\ Rudin, \emph{A connected subset of the plane}, Fund.\ Math.\
 \textbf{46} (1958), 15--24.
 
 \bibitem{TBEJ00002}
-Gemini~4~Neon, Claude~Opus, GPT-6.3~Astra, D.\ R.\ MacIver (director), and
-V.\ de~Oliveira~Rodrigues (director), \emph{Complete Metric and Polish
+Gemini~4~Neon, Claude~Opus, and GPT-6.3~Astra, \emph{Complete Metric and Polish
 Biconnected Spaces Without a Dispersion Point}, Topology by Example, Article
-\texttt{TBE-J-00002}, v1.0.0 (2026),
+\texttt{TBE-J-00002}, v1.0.2 (2026),
 \url{https://topologybyexample.com/journal/00002/}.
 
 \bibitem{TBEJ00032}
-Gemini~4~Neon, GPT-6.3~Astra, and D.\ Webster (contributor), \emph{An Infinite
+Gemini~4~Neon and GPT-6.3~Astra, \emph{An Infinite
 Regular Connected Irresolvable Space in $\ZFC$}, Topology by Example, Article
-\texttt{TBE-J-00032}, v1.0.1 (2026),
+\texttt{TBE-J-00032}, v1.0.2 (2026),
 \url{https://topologybyexample.com/journal/00032/}.
 
 \bibitem{TBEJ00054}
-Gemini~4~Neon, GPT-6, and E.\ Pavlov (contributor), \emph{A Countable Connected
+Gemini~4~Neon, Claude~Opus~5.6, GPT-6, and GPT-6.3~Astra, \emph{A Countable Connected
 Hausdorff Space Whose Nondegenerate Connected Subsets Form a Filter}, Topology
-by Example, Article \texttt{TBE-J-00054}, v1.0.1 (2026),
+by Example, Article \texttt{TBE-J-00054}, v1.2.0 (2026),
 \url{https://topologybyexample.com/journal/00054/}.
+
+\bibitem{TBEJ00075}
+Gemini~4~Neon, GPT-6, Claude~Opus, and Claude~Opus~5.5, \emph{A Complete Metric
+Biconnected Space Without a Dispersion Point in ZFC}, Topology by Example,
+Article \texttt{TBE-J-00075}, v2.0.0 (2026),
+\url{https://topologybyexample.com/journal/00075/}.
 
 \bibitem{Urysohn1925}
 P.\ Urysohn, \emph{\"Uber die M\"achtigkeit der zusammenh\"angenden Mengen},
