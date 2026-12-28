@@ -99,7 +99,8 @@ novelty_note: >-
   Szentmiklóssy, and of Kunen, Szymański and Tall to the connected case
   (TBE-OP-2664, TBE-OP-2232 and TBE-OP-1390). The theorems of the anchor articles
   and these applications are machine-checked in Lean 4; the equiconsistency with a
-  measurable cardinal is cited, not formalised. Classical literature
+  measurable cardinal and the resolvability theorems of Juhász, Soukup and
+  Szentmiklóssy (2018) for feebly compact spaces are cited, not formalised. Classical literature
   references and open-problem statuses were checked through 2026. No priority
   claim is made beyond the checked references.
 versions:
