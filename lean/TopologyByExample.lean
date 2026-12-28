@@ -4114,6 +4114,7 @@ public import TopologyByExample.Spaces.PengWu
 public import TopologyByExample.Spaces.PengWuBernstein
 public import TopologyByExample.Spaces.PengWuVec
 public import TopologyByExample.Spaces.PengWuZeroDim
+public import TopologyByExample.Spaces.PermutedPower.Properties
 public import TopologyByExample.Spaces.PeriodicComponents
 public import TopologyByExample.Spaces.PeriodicSpectrum
 public import TopologyByExample.Spaces.Plane

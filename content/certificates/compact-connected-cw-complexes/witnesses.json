@@ -1544,6 +1544,10 @@
     {
       "recipe": "five-letter-surface-bundle",
       "pattern": "0000110001000001010"
+    },
+    {
+      "recipe": "permuted-power-bundle",
+      "pattern": "0000110001001001011"
     }
   ]
 }
