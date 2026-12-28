@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 265, "±†": 1, "+": 100, "+†": 4, "−": 258, "?": 187,
+        "Y": 108, "N": 491, "±": 265, "±†": 1, "+": 100, "+†": 4, "−": 260, "?": 185,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -672,14 +672,22 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 876}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 875}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 6, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
     assert Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111") in full
     law = Equation("L", ("M", "O", "Hp"), "00000001")
-    assert law in full
+    # All eight predictions have witnesses, yet the random extensions
+    # of the node model refute the last prediction for either power.
+    assert law not in partial
+    verified = Universe("lean", tables)
+    assert not Search(verified).compatible([law])
+    for suffix in ("", "_power"):
+        key = ("TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_compactLSpace"
+               f" (realised_random_keeping{suffix})")
+        assert dict(M=True, O=True, Hp=True, L=False).items() <= verified.realised[key].items()
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
     assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [11592, 11592]
     rival = Equation("K", ("N", "Hp"), "0001")
@@ -693,10 +701,12 @@ def test_universe_functions(tables):
     def together(*equations):
         return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
 
-    assert together(law, guarded) == together(law, other) == together(law, guarded, other) == 22232
+    assert together(guarded) == together(other) == 35616
+    assert together(guarded, other) == 30520
     third = Equation("N", ("C", "A"), "0111")
-    assert together(law, guarded, third) == 12512
-    assert search.compatible([law, guarded, third])
+    assert together(guarded, third) == together(other, third) == 19400
+    assert together(guarded, other, third) == 17232
+    assert search.compatible([guarded, other, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
     assert [len(g) for g in groups] == [9]
     assert all(rival in g and law not in g for g in groups)

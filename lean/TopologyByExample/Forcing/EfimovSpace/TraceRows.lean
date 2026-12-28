@@ -68,7 +68,8 @@ theorem exists_ctm_refinedSplitting_traces :
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (ForcingPoset.one_mem_P _)
   have hn := B.meagreUniformity_of_traces hM.ch (fun β hβ _ ↦ ht β hβ) hG
   obtain ⟨-, -, hQ⟩ := Book.small_of_traced (B := B) hM.ch
-    (fun β hβ _ K hK ↦ .inr (.inl (ht β hβ K hK))) hG
+    (fun β hβ hg K hK ↦
+      .inr (.inl (Book.uniformTraces_of_countable hβ hg hK (ht β hβ K hK)))) hG
   have hcov := Sorted.not_meagreCovering (hB.uses rfl) hG
   obtain ⟨hc, hp⟩ := B.cardinals_of_not_meagreCovering (hM.gch rfl) hG hcov
   exact ⟨_, (InvariantValues.of_small_uniformity hn hcov).holds_withoutTree

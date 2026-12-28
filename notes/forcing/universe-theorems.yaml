@@ -668,6 +668,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_readings_freeOrBounded, profile: realised_random_martin, also: '~C2, CR, LS, NE, ~MG, ~SH, NU, DP, SE, ~UC, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_splitting, profile: realised_random_martin, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_martin_power_splitting, profile: realised_random_martin_power, also: 'LS'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_compactLSpace, profile: realised_random_keeping, args: ['false'], also: 'CL, LS, NE, NU, DP, SE, ~UC, ~MG, ~SH, C2, ~MB'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_compactLSpace, profile: realised_random_keeping_power, args: ['true'], also: 'CL, LS, NE, NU, DP, SE, ~UC, ~MG, ~SH, ~C2, WB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_splitting, profile: realised_random_keeping, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_splitting, profile: realised_random_keeping_power, also: 'LS'}
 - {theorem: TopologyByExample.Forcing.CoherentNormality.exists_ctm_colouring_separation, profile: realised_all_large_noTree, also: 'C2, GK, SE'}

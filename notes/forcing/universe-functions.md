@@ -1,41 +1,47 @@
 # Which properties of a universe might be Boolean functions of the others?
 
-I would investigate these three conjectures together, in the
-[notation of the 27 properties](universe-properties.md).
+## A false prediction for $L$
+
+The equation $L=M∧O∧Hp$ has a striking feature. For each of its eight input
+tuples, a model gives the answer predicted by the equation. Yet **the
+equation is false**. Two [random extensions of the same ground
+model](../../lean/TopologyByExample/Forcing/GenericLSpace/RandomRows.lean)
+give $M,O,Hp,¬L$, with either value of $X$. These are rows 9S and 9XS in
+the [matrix](universe-properties.md).
+
+In these models every crowded separable metrizable space of size at most
+$\aleph_1$ is meagre in itself, Souslin's hypothesis holds and every
+completely normal Corson compactum is hereditarily paracompact. There is
+also a nonseparable perfectly normal compact Hausdorff space. The same
+extension supplies both the compact L-space principle and the unpredictability
+principle. The [first gives $¬L$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/CompactLSpaceRule.lean)
+and the [second gives $Hp$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ConeRules.lean).
+The [test](../../tests/test_universe_rows.py) checks all four signs in
+each record separately.
+
+We still have $L⇒M∧O$. The other direction worth testing is $L⇒Hp$.
+A counterexample would have to give $M,O,¬Hp$ together with $L$.
+
+## Three remaining candidates
+
+In the [notation of the 27 properties](universe-properties.md), consider
 
 $$
 \begin{aligned}
- L &\stackrel{?}{=} M \land O \land Hp,\\
  K &\stackrel{?}{=} Hu \land L \land N,\\
+ K &\stackrel{?}{=} Hu \land N \land Hp,\\
  N &\stackrel{?}{=} C \lor A.
 \end{aligned}
 $$
 
-Every permitted input to each equation has been seen together with its predicted
-output. All three can hold simultaneously as far as the recorded models and rules
-can tell. The first two would take the [55,216 allowed assignments](universe-implications.md)
-down to **22,232**, and all three to **12,512**. These are conditional counts.
-None of the conjectures has been added to the rules.
+Each record, including the drafts, has a completion satisfying all three.
+Each prediction for $K$ on its own would leave **35,616** of the
+[55,216 allowed assignments](universe-implications.md). Using both would leave
+**30,520**. Adding the prediction for $N$ would leave **19,400** with either
+formula for $K$ and **17,232** with both. These counts are conditional.
+None of the three equations has been added to the rules.
 
-## Why these three?
-
-**$L$.** We already have $L ⇒ M ∧ O$. Thus, assuming every small crowded
-separable metrizable space is meagre in itself and Souslin's hypothesis,
-the question is whether these are equivalent.
-
-* Every perfectly normal compact Hausdorff space is separable.
-* Every completely normal Corson compactum is hereditarily paracompact.
-
-All eight input tuples have Lean witnesses. Only the last two rows, with $M,O$
-both true, ask anything beyond the current rules. Each direction of the proposed
-equivalence there would remove 11,592 assignments. The three records with
-$M,O,¬Hp$ all come from the [covered nodes construction](universe-implications.md#hereditary-paracompactness-of-completely-normal-corson-compacta).
-All 26 records giving $M,O,Hp,L$ also give $Hu$. So I would especially want
-to test the prediction with $¬Hu$.
-
-**$K$.** The most tempting short version is $K=N ∧ Hp$. All four inputs
-have Lean witnesses, with at least 15 records apiece, including both mixed
-cases. But it would imply $N ∧ Hp ⇒ Hu$, since $K ⇒ Hu$. Look at the
+**$K$.** The most tempting short version is $K=N ∧ Hp$. All four inputs have Lean witnesses. But it would imply $N ∧ Hp ⇒ Hu$, since $K ⇒ Hu$. Look at the
 two [reviewed draft constructions in Theorem 4.2](universe-principles/perfect-normality-3.md)
 named `gently-qset-narrow-notree` and `gently-qset-largesplitting-notree`.
 Both give $L,N,¬Hu$, hence $M,O,¬K$. Either value of **$Hp$** there has a payoff.
@@ -50,16 +56,13 @@ Seven inputs have Lean witnesses. The only missing input is $¬Hu,N,Hp$,
 where the answer $¬K$ is already forced. This version makes no prediction
 about $Hp$ in the two draft models.
 
-**Assuming the proposed formula for $L$, this last formula for $K$ is equivalent
-to $K=Hu ∧ L ∧ N$.** Indeed $Hu ∧ N ∧ Hp ⇒ O$ follows from the
-[Lean rules](universe-theorems.yaml). Otherwise $Hp$ and $¬O$ give $E$,
-then $E$ and $Hu$ give $WB$ (Borel guesses are missed), and $WB$ with $¬O$
-contradicts $N$. Since $Hu ⇒ M$, the proposed formula gives $L$. Conversely
-$L$ would imply $Hp$. This also explains why the version with $L$ deserves
-a separate test. All eight inputs are witnessed including reviewed drafts,
-and the formula is compatible individually with every other equation in the
-table below. The positive examples all have $C$. A model of $Hu,L,N,¬C$
-would be a particularly useful place to determine $K$.
+The two formulas for $K$ make identical predictions outside $Hu∧N$.
+In that region $M$ holds, and either $L$ or $Hp$ implies $O$.
+Indeed, if $Hp$ and $¬O$ hold then $E$ holds, so $Hu$ yields $WB$
+(Borel guesses are missed), which together with $¬O$ contradicts $N$.
+Thus the formulas agree precisely when $L$ and $Hp$ agree under
+$Hu,N,O$. Both counterexamples to the earlier formula for $L$ have $¬Hu$.
+A model of $Hu,L,N,¬C$ would be a useful place to determine $K$.
 
 **$N$.** The known direction $C ⇒ N$ reduces the question, when
 $\mathfrak t=\aleph_1$, to whether every perfectly normal countably compact
@@ -81,21 +84,20 @@ equation alone would remove from 55,216. These counts overlap.
 | $I=BN$ | 2/2 | Lean | 19,372 |
 | $K=N ∧ Hp$ | 4/4 | Lean | 22,094 |
 | $K=B ∧ Hp$ | 4/4 | Lean | 23,362 |
-| $K=L ∧ B$ | 4/4 | Reviewed draft | 21,924 |
+| $K=L ∧ B$ | 4/4 | Lean | 21,924 |
 | $N=C ∨ A$ | 4/4 | Reviewed draft | 25,624 |
 | $J=E ∨ B$ | 4/4 | Reviewed draft | 11,232 |
 | $J=B ∨ F$ | 4/4 | Reviewed draft | 16,234 |
-| $L=M ∧ O ∧ Hp$ | 8/8 | Lean | 23,184 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Reviewed draft | 21,236 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Reviewed draft | 17,440 |
 | $K=Hp ∧ (C ∨ A)$ | 8/8 | Unreviewed draft | 21,412 |
 | $K=Co ∨ (A ∧ Hp)$ | 6/6 | Unreviewed draft | 21,412 |
-| $N=B ∧ (¬E ∨ O)$ | 8/8 | Unreviewed draft | 26,464 |
+| $N=B ∧ (¬E ∨ O)$ | 8/8 | Reviewed draft | 26,464 |
 
 Among just the fourteen further properties the complete list is $K=N ∧ Hp$,
-$K=B ∧ Hp$, $K=L ∧ B$ and $J=B ∨ F$. There are no four-input candidates
-with this coverage on the full list of 27.
+$K=B ∧ Hp$, $K=L ∧ B$ and $J=B ∨ F$. On the full list of 27, one four-input equation also survives. Its table
+for $T$ with inputs $X,Hu,B,Al$ is `0-0-00101-1-1111`.
 
 I would discount $I=BN$. We already know $BN ⇒ I$, and every positive
 example for $I$ comes with CH. This leaves the [same single gap](universe-implications.md#which-would-i-try-to-prove)
@@ -134,8 +136,8 @@ the formula for $N$ using $B$, and the displayed formulas for $B$ and $T$.
 I would try to decide $B$ here before pursuing the two $J$ formulas.
 The stronger one, $J=B ∨ F$, implies $J=E ∨ B$ since $F ⇒ E ⇒ J$.
 
-Keeping the same fourteen guesses, at most **eleven** fit together even with
-just the Lean records. The unique group of eleven omits both $J$ equations
+Of the thirteen guesses in the table, at most **ten** fit together even with
+just the Lean records. The unique group of ten omits both $J$ equations
 and the $T$ equation. Including all the drafts, the maximum falls to **eight**.
 All three groups of eight share $I=BN$, $N=C ∨ A$, $K=N ∧ Hp$, and the
 three ternary formulas for $K$. The remaining two places are taken by both
@@ -184,11 +186,11 @@ input and counts the assignments with the opposite answer.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 10 | 26 | 6 |
-| Through reviewed drafts, all inputs witnessed | 2 | 10 | 4 |
-| All records, all inputs witnessed | 2 | 6 | 7 |
+| Lean only, all inputs witnessed | 8 | 24 | 3 |
+| Through reviewed drafts, all inputs witnessed | 2 | 10 | 5 |
+| All records, all inputs witnessed | 2 | 6 | 6 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 25 | 115 |
-| All records, allowing guesses (`--include-partial`) | 2 | 27 | 960 |
+| All records, allowing guesses (`--include-partial`) | 2 | 26 | 875 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

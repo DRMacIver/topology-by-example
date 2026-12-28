@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Thin
 public import TopologyByExample.Forcing.RandomSouslin.Unrelated
+import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 
 /-!
 # The poset of points with thresholds
@@ -17,8 +18,8 @@ the members of a given countable set compatible with `r` are compatible with all
 subfamily: `r` is a member of the subfamily with slightly larger thresholds for its large points,
 and the residual measures at the large points are almost the same for all members of the subfamily.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -148,19 +149,28 @@ theorem apply_mem_aleph {f ξ : ZFSet.{u}}
     (hf : ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) f)
     (hξ : ξ ∈ aleph1In M.carrier) : apply f ξ ∈ aleph1In M.carrier := apply_mem_codomain hf hξ
 
-/-- The poset of points with thresholds is ccc. -/
-theorem thresholdPoset_hasCCC (hP : HasCCC M.carrier P) :
-    HasCCC M.carrier (thresholdPoset m h₀ s₀ hs₀) := by
+/-- Thin a sequence of conditions so that compatibility follows from separation of finitely
+many varying points. The remaining points are fixed below `γ`. -/
+theorem thresholdPoset_thinning {F A : ZFSet.{u}} (hF : F ∈ M.carrier)
+    (hFf : ZFSet.IsFunc (aleph1In M.carrier) A F) (hA : A ⊆ (thresholdPoset m h₀ s₀ hs₀).P) :
+    ∃ (f : ℕ → ZFSet.{u}) (I : Finset ℕ) (R : ℕ), ∃ K ∈ M.carrier, ∃ γ ∈ aleph1In M.carrier,
+      K ⊆ aleph1In M.carrier ∧ IsCofinalAleph1In M.carrier K ∧ 0 < R ∧
+      (∀ i, f i ∈ M.carrier) ∧
+      (∀ i, ZFSet.IsFunc (aleph1In M.carrier) (aleph1In M.carrier) (f i)) ∧
+      (∀ i ∈ I, ∀ δ ∈ aleph1In M.carrier, ∃ α ∈ aleph1In M.carrier, ∀ ξ ∈ K,
+        α ∈ ξ → δ ∈ apply (f i) ξ) ∧
+      ∀ ξ ∈ K, ∀ η ∈ K, (∀ j ∈ I, γ ∈ apply (f j) η) →
+        (∀ i ∈ I, ∀ j ∈ I, apply (f i) ξ ∈ apply (f j) η ∧ ∀ r, P.Le r p₀ →
+          Rel E (apply (f i) ξ) (apply (f j) η) r →
+          R * m.μ.real (m.c r) < m.μ.real (m.c p₀)) →
+        (thresholdPoset m h₀ s₀ hs₀).Compat (apply F ξ) (apply F η) := by
   classical
-  intro A hA hAa
-  by_contra hunc
-  obtain ⟨F, hF, hFf, hFi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hunc
   let W := aleph1In M.carrier
   have hW : W ∈ M.carrier := aleph1In_mem
   have hμ := m.pos p₀ h₀.mem_P
   have hFA (ξ : ZFSet.{u}) (hξ : ξ ∈ W) : apply F ξ ∈ A := apply_mem_codomain hFf hξ
   have hAd (s : ZFSet.{u}) (hs : s ∈ A) : Adm m p₀ E s :=
-    ((mem_thresholdPoset m h₀ hs₀).mp (hAa.1 hs)).1
+    ((mem_thresholdPoset m h₀ hs₀).mp (hA hs)).1
   obtain ⟨n, f, c, d, c', d', K, hK, hKW, hKu, hfM, hff, hset, hcd, hKs⟩ :=
     h₀.exists_thin m hAd hF hFf hW (fun _ h ↦ h) isCofinalAleph1In_aleph1In
   let I := (Finset.range n).filter fun i ↦ ∀ γ ∈ W, ∃ δ ∈ W, ∀ ξ ∈ K, δ ∈ ξ → γ ∈ apply (f i) ξ
@@ -171,47 +181,14 @@ theorem thresholdPoset_hasCCC (hP : HasCCC M.carrier P) :
     exact (h ξ hξ).trans (h η hη).symm
   let S := ∑ i ∈ Finset.range n, d i * d' i
   let R := 4 * n * S + 1
-  obtain ⟨ξ, hξ, hfar⟩ := h₀.exists_far m hP hK hKW hKu hfM hff I
-    (fun i hi ↦ (Finset.mem_filter.mp hi).2) R
-  have hξW := hKW hξ
-  have hb (i : ℕ × ℕ) : ∃ δ ∈ W, i.2 ∈ I → ∀ η ∈ K, δ ∈ η →
-      apply (f i.1) ξ ∈ apply (f i.2) η := by
-    by_cases hi : i.2 ∈ I
-    · obtain ⟨δ, hδ, h⟩ := (Finset.mem_filter.mp hi).2 _ (apply_mem_aleph (hff i.1) hξW)
-      exact ⟨δ, hδ, fun _ ↦ h⟩
-    · exact ⟨_, omega_mem_aleph1In, fun h ↦ (hi h).elim⟩
-  choose g hgW hg using hb
-  obtain ⟨δ, hδ, hδb⟩ := exists_bound_finset (M := M.carrier)
-    (Finset.range n ×ˢ Finset.range n) g fun i _ ↦ hgW i
-  have hmax : ξ ∪ δ ∈ W := by
-    rcases isOrdinal_aleph1In.mem hξW |>.mem_trichotomous (isOrdinal_aleph1In.mem hδ) with
-      h | h | h
-    · rwa [ZFSet.ext fun x ↦ ZFSet.mem_union.trans (or_iff_right_of_imp fun hx ↦
-        (isOrdinal_aleph1In.mem hδ).isTransitive.mem_trans hx h)]
-    · rwa [h, ZFSet.ext fun x ↦ ZFSet.mem_union.trans (or_self_iff)]
-    · rwa [ZFSet.ext fun x ↦ ZFSet.mem_union.trans (or_iff_left_of_imp fun hx ↦
-        (isOrdinal_aleph1In.mem hξW).isTransitive.mem_trans hx h)]
-  obtain ⟨η, hη, hmη, hsmall⟩ := hfar _ hmax
-  have hηW := hKW hη
-  have hηo := isOrdinal_aleph1In.mem hηW
-  have hmo := isOrdinal_aleph1In.mem hmax
-  have hsub (α : ZFSet.{u}) (hα : α ∈ W) (h : α ⊆ ξ ∪ δ) : α ∈ η := by
-    rcases (isOrdinal_aleph1In.mem hα).mem_trichotomous hηo with h' | h' | h'
-    · exact h'
-    · exact (ZFSet.mem_irrefl _ (h (h'.symm ▸ hmη))).elim
-    · exact (ZFSet.mem_irrefl _ (h (((isOrdinal_aleph1In.mem hα).isTransitive).mem_trans hmη
-        h'))).elim
-  have hξη : ξ ∈ η := hsub ξ hξW fun x hx ↦ ZFSet.mem_union.mpr (.inl hx)
-  have hδη : δ ∈ η := hsub δ hδ fun x hx ↦ ZFSet.mem_union.mpr (.inr hx)
-  have hne : apply F ξ ≠ apply F η := fun he ↦ ZFSet.mem_irrefl ξ (by
-    have h1 := pair_apply_mem (isFunction_of_isFunc hFf) (by rwa [dom_eq_of_isFunc hFf] :
-      ξ ∈ dom F)
-    have h2 := pair_apply_mem (isFunction_of_isFunc hFf) (by rwa [dom_eq_of_isFunc hFf] :
-      η ∈ dom F)
-    have := hFi ξ hξW η hηW _ (hFA ξ hξW) h1 (he ▸ h2)
-    exact this ▸ hξη)
-  refine hAa.2 _ (hFA ξ hξW) _ (hFA η hηW) hne ((thresholdPoset_compat m h₀ hs₀
-    (hAa.1 (hFA ξ hξW)) (hAa.1 (hFA η hηW))).mpr fun a i j ha ↦ ?_)
+  obtain ⟨α, hα, -⟩ := hKu _ omega_mem_aleph1In
+  obtain ⟨γ, hγ, hbound⟩ := exists_aleph1In_above_finite
+    ((Finset.finite_toSet (Finset.range n)).image fun i ↦ apply (f i) α)
+    (fun _ ⟨i, _, he⟩ ↦ by rw [← he]; exact apply_mem_aleph (hff i) (hKW hα))
+  refine ⟨f, I, R, K, hK, γ, hγ, hKW, hKu, by positivity, hfM, hff,
+    fun i hi ↦ (Finset.mem_filter.mp hi).2, fun ξ hξ η hη hlarge hsmall ↦ ?_⟩
+  refine (thresholdPoset_compat m h₀ hs₀ (hA (hFA ξ (hKW hξ))) (hA (hFA η (hKW hη)))).mpr
+    fun a i j ha ↦ ?_
   have hfin (ξ : ZFSet.{u}) (hξ : ξ ∈ K) := (hAd _ (hFA ξ (hKW hξ))).1
   have hpts (ξ : ZFSet.{u}) (hξ : ξ ∈ K) (b : ZFSet.{u}) :
       b ∈ pts (apply F ξ) ↔ ∃ i < n, b = apply (f i) ξ := by
@@ -238,7 +215,7 @@ theorem thresholdPoset_hasCCC (hP : HasCCC M.carrier P) :
       ((by positivity : 0 ≤ t).trans_lt hlt)
     replace hrm : m.μ.real (m.c p₀ ∩ m.event (Rel E (apply (f i) ξ) (apply (f j) η))) / 2 <
       m.μ.real (m.c r) := hrm
-    have h1 := hsmall i hi j hj r hr hrR
+    have h1 := (hsmall i hi j hj).2 r hr hrR
     have h2 : t * R = 2 * m.μ.real (m.c p₀) := div_mul_cancel₀ _ hR.ne'
     have h3 : R * t < R * (2 * m.μ.real (m.c r)) := mul_lt_mul_of_pos_left (by linarith) hR
     nlinarith
@@ -271,9 +248,12 @@ theorem thresholdPoset_hasCCC (hP : HasCCC M.carrier P) :
     obtain ⟨j, hj, rfl⟩ := (hpts η hη b).mp hb
     by_cases hjI : j ∈ I
     · refine .inr ((h₀.null_rel m fun h ↦ ?_).le.trans (by positivity))
-      have := hg (i, j) hjI η hη (hδb η hηW hδη (i, j) (Finset.mk_mem_product
-        (Finset.mem_range.mpr hi) (Finset.mem_range.mpr hj)))
-      exact ZFSet.mem_asymm h this
+      refine ZFSet.mem_asymm h ?_
+      by_cases hiI : i ∈ I
+      · exact (hsmall i hiI j hjI).1
+      rw [hconst i hi hiI ξ hξ α hα]
+      exact (isOrdinal_aleph1In.mem (apply_mem_aleph (hff j) (hKW hη))).isTransitive.mem_trans
+        (hbound _ ⟨i, Finset.mem_range.mpr hi, rfl⟩) (hlarge j hjI)
     · exact .inl ((hpts ξ hξ _).mpr ⟨j, hj, hconst j hj hjI η hη ξ hξ⟩)
   have hright (i : ℕ) (hi : i < n) : (c i : ℝ) * m.μ.real (m.c p₀) <
       d i * res m p₀ E (pts (apply F ξ) ∪ pts (apply F η)) (apply (f i) η) := by
@@ -297,5 +277,40 @@ theorem thresholdPoset_hasCCC (hP : HasCCC M.carrier P) :
     obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp he'
     rw [zfNat_injective h1, zfNat_injective h2]
     exact hright k hk
+
+/-- The poset of points with thresholds is ccc. -/
+theorem thresholdPoset_hasCCC (hP : HasCCC M.carrier P) :
+    HasCCC M.carrier (thresholdPoset m h₀ s₀ hs₀) := by
+  classical
+  intro A hA hAa
+  by_contra hunc
+  obtain ⟨F, hF, hFf, hFi⟩ := hasInjectionIn_aleph1_of_not_isCountableIn hA hunc
+  let W := aleph1In M.carrier
+  have hFA (ξ : ZFSet.{u}) (hξ : ξ ∈ W) : apply F ξ ∈ A := apply_mem_codomain hFf hξ
+  obtain ⟨f, I, R, K, hK, γ, hγ, hKW, hKu, -, hfM, hff, hI, hc⟩ :=
+    thresholdPoset_thinning m h₀ hs₀ hF hFf hAa.1
+  obtain ⟨ξ, hξ, hfar⟩ := h₀.exists_far m hP hK hKW hKu hfM hff I hI R
+  have hξW := hKW hξ
+  obtain ⟨δ, hδ, hδb⟩ := exists_bound_finset I (fun i ↦ apply (f i) ξ)
+    (fun i _ ↦ apply_mem_aleph (hff i) hξW)
+  obtain ⟨β, hβ, hγβ, hδβ⟩ := exists_mem_aleph1In_above hγ hδ
+  choose! g hgW hg using fun i hi ↦ hI i hi β hβ
+  obtain ⟨α, hα, hb⟩ := exists_bound_finset I g hgW
+  obtain ⟨z, hz, hξz, hαz⟩ := exists_mem_aleph1In_above hξW hα
+  obtain ⟨η, hη, hzη, hsmall⟩ := hfar _ hz
+  have hηW := hKW hη
+  have hξη := mem_aleph1In_trans hηW hξz hzη
+  have hβη i hi := hg i hi η hη (hb η hηW (mem_aleph1In_trans hηW hαz hzη) i hi)
+  have hne : apply F ξ ≠ apply F η := fun he ↦ ZFSet.mem_irrefl ξ (by
+    have h1 := pair_apply_mem (isFunction_of_isFunc hFf) (by rwa [dom_eq_of_isFunc hFf] :
+      ξ ∈ dom F)
+    have h2 := pair_apply_mem (isFunction_of_isFunc hFf) (by rwa [dom_eq_of_isFunc hFf] :
+      η ∈ dom F)
+    have := hFi ξ hξW η hηW _ (hFA ξ hξW) h1 (he ▸ h2)
+    exact this ▸ hξη)
+  exact hAa.2 _ (hFA ξ hξW) _ (hFA η hηW) hne (hc ξ hξ η hη
+    (fun j hj ↦ mem_aleph1In_trans (apply_mem_aleph (hff j) hηW) hγβ (hβη j hj))
+    fun i hi j hj ↦ ⟨mem_aleph1In_trans (apply_mem_aleph (hff j) hηW)
+      (hδb β hβ hδβ i hi) (hβη j hj), hsmall i hi j hj⟩)
 
 end TopologyByExample.Forcing

@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Forcing.GenericLSpace.GroundModel
 public import TopologyByExample.Forcing.GenericLSpace.KeepingIteration
+public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.Model.InclusionRelations
+import TopologyByExample.Forcing.CanjarIteration.TracePreservation
 import TopologyByExample.Forcing.GenericLSpace.SpecialisingPoset
 
 /-!
@@ -15,10 +17,11 @@ import TopologyByExample.Forcing.GenericLSpace.SpecialisingPoset
 
 The systems of finite sequences of nodes, one for each countable ordinal, form a set in the model.
 If a finite support iteration keeps these systems and uses each order in the class of orders which
-keep them, then there is no Souslin tree in the final model.
+keep them, then a restricted form of Martin's axiom holds in the final model. This suffices to
+exclude Souslin trees and also prepares for further forcing.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -193,9 +196,54 @@ theorem allTight_nodeSystems (h : IsSplittingNodes V S) (hg : IsGroundNodes V S)
   obtain ⟨b, hb, rfl, rfl, rfl⟩ := exists_of_mem_nodeSystems h hy
   exact hg.tight b hb
 
+/-- The splitting nodes still have tight systems. Martin's axiom holds for small ccc posets
+with uniform families which keep these systems. -/
+structure NodeMartin (V : Set ZFSet.{u}) [TransitiveModel V] (S : ZFSet.{u}) : Prop where
+  splitting : IsSplittingNodes V S
+  tight : ∀ b ∈ aleph1In V, IsTight V Seqs (objects V S b) (lefts V S b) (rights V S b)
+  filters : ∀ Q : ForcingPoset V, HasCCC V Q → HasUniformFamilies V Q →
+    (∀ b ∈ aleph1In V, KeepsSystem Q Seqs (objects V S b) (lefts V S b) (rights V S b)) →
+    HasInjectionIn V Q.P (aleph1In V) → HasFiltersFor V Q (aleph1In V)
+
+/-- Specialising a Souslin tree is one of the posets covered by the axiom. -/
+theorem NodeMartin.not_existsBinarySouslinTreeIn (h : NodeMartin V S) :
+    ¬ ExistsBinarySouslinTreeIn V := by
+  rintro ⟨T, hT, hST⟩
+  have hD : IsCopyData V S T (inclusionOn T) :=
+    ⟨h.splitting, isThinTree_of_souslin hT hST hT fun _ h ↦ h, h.tight⟩
+  obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := exists_not_filter_specialisingPoset hT hST
+  obtain ⟨H, hH, hHP, -, -, hdir, hm⟩ := h.filters (specialisingPoset _ hT)
+    (hasCCC_specialisingPoset hT hST)
+    (hasCountableTraces_specialisingPoset hT hST).hasUniformFamilies
+    (fun _ hb ↦ keepsSystem_specialisingPoset hT hD hb)
+    (CoherentTree.hasInjectionIn_colourPoset (souslinTree_empty_and_inj hT hST).2) 𝒟 h𝒟 h𝒟i h𝒟d
+  exact hno H hH hHP hdir hm
+
 namespace Book
 
 variable {M : CTM.{u}} {B : Book M}
+
+/-- The iteration gives Martin's axiom for small ccc orders with uniform families which keep
+the systems of sequences of nodes. -/
+theorem KeepsSystems.nodeMartin
+    (hB : B.KeepsSystems Seqs (nodeSystems M.carrier S)) (h : IsSplittingNodes M.carrier S)
+    (hg : IsGroundNodes M.carrier S)
+    (hhit : B.SchedulesNames InClass (ZFSet.pair Seqs (nodeSystems M.carrier S)))
+    {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
+    NodeMartin (M.extend _ hG).carrier S := by
+  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
+    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
+  have hs : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have hY := isSystems_nodeSystems h
+  have ht := allTight_nodeSystems h hg
+  have htG := hB.allTight hY ht B.index_top hG
+  refine ⟨h.mono hs h1, fun b hb ↦ ?_, fun Q hc hu hk hi D hD ↦ ?_⟩
+  · rw [objects_congr h1, lefts_congr h1, rights_congr h1]
+    exact htG _ _ _ ((mem_nodeSystems h).mpr ⟨b, h1 ▸ hb, rfl⟩)
+  · refine hB.exists_filter hY ht hhit hG hi hc hu (fun U A P hy ↦ ?_) hD
+    obtain ⟨b, hb, rfl, rfl, rfl⟩ := exists_of_mem_nodeSystems h hy
+    rw [← objects_congr h1, ← lefts_congr h1, ← rights_congr h1]
+    exact hk b (h1.symm ▸ hb)
 
 /-- **Souslin's hypothesis.** If the iteration keeps the systems of sequences of nodes and uses each
 name for an order in the class, then the final model has no Souslin tree. -/
@@ -204,27 +252,8 @@ theorem KeepsSystems.not_existsBinarySouslinTreeIn
     (hg : IsGroundNodes M.carrier S)
     (hhit : B.SchedulesNames InClass (ZFSet.pair Seqs (nodeSystems M.carrier S)))
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
-    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
-  rintro ⟨T, hT, hST⟩
-  have h1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
-  have hs : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hY := isSystems_nodeSystems h
-  have ht := allTight_nodeSystems h hg
-  have htG := hB.allTight hY ht B.index_top hG
-  have hD : IsCopyData (M.extend _ hG).carrier S T (inclusionOn T) :=
-    ⟨h.mono hs h1, isThinTree_of_souslin hT hST hT fun _ h ↦ h, fun b hb ↦ by
-      rw [objects_congr h1, lefts_congr h1, rights_congr h1]
-      exact htG _ _ _ ((mem_nodeSystems h).mpr ⟨b, h1 ▸ hb, rfl⟩)⟩
-  obtain ⟨𝒟, h𝒟, h𝒟i, h𝒟d, hno⟩ := exists_not_filter_specialisingPoset hT hST
-  obtain ⟨H, hH, hHP, -, -, hdir, hm⟩ := hB.exists_filter hY ht hhit hG
-    (Q := specialisingPoset _ hT) (CoherentTree.hasInjectionIn_colourPoset
-      (souslinTree_empty_and_inj hT hST).2) (hasCCC_specialisingPoset hT hST)
-    (hasCountableTraces_specialisingPoset hT hST) (fun U A P hy ↦ by
-      obtain ⟨b, hb, rfl, rfl, rfl⟩ := exists_of_mem_nodeSystems h hy
-      rw [← objects_congr h1, ← lefts_congr h1, ← rights_congr h1]
-      exact keepsSystem_specialisingPoset hT hD (h1.symm ▸ hb)) h𝒟 h𝒟i h𝒟d
-  exact hno H hH hHP hdir hm
+    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
+  (hB.nodeMartin h hg hhit hG).not_existsBinarySouslinTreeIn
 
 end Book
 
