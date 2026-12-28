@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4246
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallStationary.normal_product
+forcing_declaration: TopologyByExample.Forcing.squareOmegaOneConsistentWithZFC
+points: 30
+notes: >-
+  Use the same stationary space as for TBE-OP-3666. For two disjoint closed subsets of the
+  product, the unbounded horizontal sections have a common point of the stationary set by
+  intersection of fewer than ℵ₂ clubs. The bounded sections have a uniform bound. Thus a
+  separation on one vertical fibre works on a tail. On the bounded remainder use compactness
+  of ω₁ + 1 and locally constant choices of local separations. The commentary on
+  Tall’s Question F2 already records a non-reflecting stationary set of ordinals of
+  countable cofinality in ω₂ as an example. Existence in ZFC remains open.

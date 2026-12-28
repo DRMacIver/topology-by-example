@@ -30995,7 +30995,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 20, Problem 3, p. 186",
       "axioms_or_forcing_note": "ZFC (consistent examples include Ostaszewski spaces and van Douwen's space under b = c; ZFC existence is open)",
-      "status_notes": "Open in ZFC as of 2026. A good non-splendid space immediately yields a separable first-countable countably compact noncompact space (solving Nyikos's Problem 1); thus ZFC existence is at least as hard as Nyikos's Problem 1.",
+      "status_notes": "Consistently yes under 𝔱 = ℵ₁ by the Franklin–Rajagopalan construction. Open in ZFC as of 2026. A good non-splendid space immediately yields a separable first-countable countably compact noncompact space (solving Nyikos's Problem 1); thus ZFC existence is at least as hard as Nyikos's Problem 1.",
       "rank": 977,
       "id": "TBE-OP-0977"
     },
@@ -51527,7 +51527,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.4, p. 199",
       "axioms_or_forcing_note": "Every product of < h sequentially compact spaces is sequentially compact, while some product of h fails sequential compactness (Nyikos-Pelant-Simon, Fric-Vojtas); whether countable compactness holds at h is open in ZFC.",
-      "status_notes": "Sharp Scarborough-Stone problem at h; open. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Yes under CH, using a single free ultrafilter for all coordinates. Sharp Scarborough-Stone problem at h; open. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 1702,
       "id": "TBE-OP-1702"
     },
@@ -55180,8 +55180,8 @@
       ],
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 26, Related Result 189, p. 565",
-      "axioms_or_forcing_note": "h_part <= h holds in ZFC (Spinas); consistency of strict inequality h_part < h remains open.",
-      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-18 (reported in issue #46): a partition counted as almost coarser when its blocks merely contained blocks of the finer partition; it now requires all but finitely many of its blocks to be unions of blocks of the finer partition.",
+      "axioms_or_forcing_note": "ω₁ ≤ h_part <= h holds in ZFC (Cichoń, Krawczyk, Majcher-Iwanow and Węglorz). Strict inequality h_part < h is reported to hold in Mathias’ model (Spinas) and to be consistent with MA (Brendle). See Halbeisen, Related Results 102, 191 and 192.",
+      "status_notes": "Equality holds under CH. Strict inequality is reported to be consistent in published work of Spinas and Brendle, so the remaining half is a formalisation target. Lean statement corrected 2026-12-18 (reported in issue #46): a partition counted as almost coarser when its blocks merely contained blocks of the finer partition; it now requires all but finitely many of its blocks to be unions of blocks of the finer partition.",
       "rank": 1832,
       "id": "TBE-OP-1832"
     },
@@ -106705,7 +106705,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3F (Tall), Question F3, p. 30",
       "axioms_or_forcing_note": "Consistent examples exist (e.g. under V = L / □), while under large-cardinal reflection principles paracompactness may reflect from ℵ_1-paracompactness; a ZFC example is unknown.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Consistently yes under square at ω₁. The stationary space also witnesses TBE-OP-4246. Existence in ZFC remains open.",
       "rank": 3666,
       "id": "TBE-OP-3666"
     },
@@ -122922,8 +122922,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3F (Tall), Question F2, p. 29",
-      "axioms_or_forcing_note": "By Tamano/Morita theory, X × (ω_1 + 1) normal implies X is ℵ_1-paracompact and normal; a ZFC first-countable non-paracompact example is unknown.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "X × (ω_1 + 1) is normal if and only if X is normal and ℵ_1-paracompact (Kunen). A non-reflecting stationary set of ordinals of countable cofinality in ω_2 is a consistent example (Tall); a ZFC first-countable non-paracompact example is unknown.",
+      "status_notes": "Consistently yes under square at ω₁ using the space of TBE-OP-3666. Existence in ZFC remains open.",
       "rank": 4240,
       "id": "TBE-OP-4246"
     },
@@ -130112,13 +130112,12 @@
         "Regular T1 (T3), linearly Lindelöf, not Lindelöf"
       ],
       "origin_authors": [
-        "A. V. Arhangel'skii",
-        "R. Z. Buzyakova"
+        "J. T. Moore"
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 26 (Arhangel'skii & Buzyakova), Question 18, p. 230",
       "axioms_or_forcing_note": "Mishkin and Arhangel'skii–Buzyakova showed any minimal-size linearly Lindelöf non-Lindelöf space has singular cardinality of countable cofinality; existence at ℵ_ω in ZFC is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No under GCH, since countably many Lindelöf closures cover the space. Existence without GCH remains open.",
       "rank": 4496,
       "id": "TBE-OP-4502"
     },
