@@ -376,6 +376,28 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `CountableSupportCompact`, `TailStars` and `KhalimskyAlpha`.
   The last uses `Operators/AlphaSelections` and `AlphaFirst`.
 
+* `Theorems/FeebleCountableLayers` obtains a dense countable subcover
+  using a base split into locally countable families. `StarLayerExtent`
+  uses the same layers to control closed discrete sets.
+  `Spaces/BranchStars` separates star compactness from feeble
+  compactness for spaces with a σ-locally finite base.
+  `Spaces/LeastDominating` gives a subspace of Baire space of size
+  𝔡 failing the Menger property.
+* `Theorems/FiniteDiscreteSquare`, `FiniteDiscreteCompactGenerators`
+  and `FiniteDiscreteKCover` concern point-countable bases in spaces
+  without infinite discrete subspaces. `GenericPointsChoquet`,
+  `GenericBases` and `FiniteCellularityGame` study the strong Choquet
+  game. The cut point arguments continue in `NestedSides`,
+  `BandSelections`, `CutPointBounds`, `BandDiscrete`, `BandPi`
+  and `CutPointCovers`.
+* `Spaces/LadderHeights` and `MarkedBranchLevels` start constructions
+  controlling neighbourhoods of compact sets. `Spaces/LambdaBranches`
+  with `Theorems/LambdaPrimePolishImages` uses a λ′-set to separate
+  sequence selection properties from weak base conditions.
+  `Operators/DuplicateStructure`, `DuplicateRefinements`,
+  `AlphaSeparation` and `KatetovMetacompact` give further tests for
+  duplicates and refinements.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
