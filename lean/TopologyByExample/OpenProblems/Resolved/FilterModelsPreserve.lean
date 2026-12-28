@@ -47,7 +47,7 @@ theorem forced_densely (hD : D ∈ V) : Forced V (Densely V D) where
         DefinablePred V fun ρ ↦ ZFSet.pair (code' (P ρ) (A ρ)) (en (n ρ)) ∈ D :=
       .mem' (.pair (defTerm_code' hP hA) (.en hn)) (.const hD)
     unfold Densely
-    adef [app_pre definable_good, h1]
+    gdef [app_pre definable_good, h1]
   mono _ _ _ _ _ h hq hle hs r hr ℬ hB u hg hu hrq hsB :=
     h r hr ℬ hB u hg hu (hrq.trans hle) fun _ h ↦ hsB (hs h)
   dense _ _ _ _ h r hr ℬ hB u hg hu hle hs := by

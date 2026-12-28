@@ -60,7 +60,7 @@ private theorem definable_pstep {R D : ℕ → Pre → ZFSet.{u} → Prop}
   have he {a b : (ℕ → ZFSet.{u}) → ZFSet.{u}} (ha : DefTerm V a) (hb : DefTerm V b) :
       DefinablePred V fun ρ ↦ a ρ = b ρ := .eq' ha hb
   unfold PStep
-  adef [app_nat_pre hR, app_nat_pre hD, app_pre definable_good, he]
+  gdef [app_nat_pre hR, app_nat_pre hD, app_pre definable_good, he]
 
 /-- **Skeletons with promises.** The pairs of the construction stay in the class `𝒳`, and the
 extensions are chosen by `R` whenever `D` allows. -/
