@@ -72581,9 +72581,9 @@
         "D. Dikranjan"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 40, Question 5.10, p. 386",
-      "axioms_or_forcing_note": "Every compact abelian group has ed(G) = td(G); consistent pseudocompact examples with ed(G) < td(G) exist, while a ZFC countably compact (or pseudocompact) example remains open.",
-      "status_notes": "Open in ZFC; the pseudocompact variant (also in Question 5.10) is likewise open in ZFC.",
+      "locator": "Ch. 40, Question 5.10(a), p. 385",
+      "axioms_or_forcing_note": "Every compact abelian group has ed(G) = td(G). A pseudocompact example with ed(G) < td(G) exists in ZFC (TBE-OP-3265). The source asks for a countably compact example in ZFC or under additional axioms.",
+      "status_notes": "Open. The pseudocompact variant, Question 5.10(b), has a positive answer in ZFC (TBE-OP-3265).",
       "rank": 2449,
       "id": "TBE-OP-2449"
     },
@@ -95523,8 +95523,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 5.10(b), p. 385",
-      "axioms_or_forcing_note": "ZFC open; consistent examples exist (Comfort-Dikranjan), whereas every compact abelian group satisfies ed(G) = td(G).",
-      "status_notes": "Open in ZFC; companion to the countably compact Question 5.10(a) already in the catalogue.",
+      "axioms_or_forcing_note": "ZFC suffices. Earlier consistent examples are due to Comfort and Dikranjan, whereas every compact abelian group satisfies ed(G) = td(G).",
+      "status_notes": "Yes in ZFC. A dense essential Σ-product has size continuum, while every totally dense subgroup projects onto a Boolean cube of size 2^𝔠. The countably compact case is TBE-OP-2449.",
       "rank": 3265,
       "id": "TBE-OP-3265"
     },
