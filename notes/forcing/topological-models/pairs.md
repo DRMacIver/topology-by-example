@@ -151,7 +151,7 @@ The selected words must be distinct. Pressing down on their largest
 ordinal entries, using zero for an empty word, bounds all entries on a
 stationary subset. Only countably many such words exist, a contradiction.
 
-### A restriction on a counterexample to Mp ⇒ J
+### Restrictions on a counterexample to Mp ⇒ J
 
 At continuum $\aleph_2$ the [Miller approximation principle](../../../lean/TopologyByExample/Theorems/MillerProductPrinciples.lean)
 alone [implies $J$](../../../lean/TopologyByExample/Theorems/UniverseProperties/TowerApproximation.lean).
@@ -175,6 +175,34 @@ each $s$. Assign each sequence its own pair of intervals, above all the
 previous pairs. Complete normality gives a single set realising their
 colours up to finitely many errors on each interval. It defeats every
 approximating sequence at its assigned start.
+
+There is also a [restriction from $Mp$ itself](../../../lean/TopologyByExample/Theorems/UniverseProperties/UnboundedTower.lean)
+at continuum $\aleph_2$. For *every* such tower $(A_\alpha)$ and every
+$S⊆\mathbb N$ with all the differences $S\setminus A_\alpha$ infinite,
+the functions
+$$
+  n \longmapsto \min\{k≥n:k∈S\setminus A_\alpha\}
+$$
+must have a common eventual bound.
+
+Indeed, $Mp$ gives $\mathfrak d>\aleph_1$, hence $\mathfrak d=\mathfrak c$
+here. In Cantor space, take the sequences eventually zero on some
+$S\setminus A_\alpha$ and those eventually one on some $S\setminus A_\alpha$.
+These two disjoint sets are each unions of $\aleph_1$ compact sets.
+By [compact separation](../../../lean/TopologyByExample/Theorems/UniverseProperties/CompactSeparation.lean),
+$\aleph_1$ compact sets cover Cantor space with each missing at least one
+of the two sets.
+
+Assign disjoint tower intervals to the members of this cover. For a
+compact set missing the zero side, start at any unused level $s$ above
+the earlier intervals. For each $n$, compactness gives $f(n)≥n$ such
+that every sequence in the compact set has a one in
+$[n,f(n)]∩(S\setminus A_s)$. Without a common eventual bound, some
+$t>s$ has $S\setminus A_t$ missing infinitely many of these intervals.
+Prescribing zero on $A_t\setminus A_s$ therefore excludes the whole
+compact set even allowing finitely many errors. Interchange zero and one
+for a compact set missing the other side. Complete normality realises
+all the prescriptions, contradicting the cover.
 
 ## Reproduce the table
 

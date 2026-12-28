@@ -9623,3 +9623,4 @@ public import TopologyByExample.Theorems.ThinSets.Perfect
 public import TopologyByExample.Theorems.UniverseProperties.HittingChains
 public import TopologyByExample.Theorems.UniverseProperties.PrefixCodes
 public import TopologyByExample.Theorems.UniverseProperties.TowerApproximation
+public import TopologyByExample.Theorems.UniverseProperties.UnboundedTower
