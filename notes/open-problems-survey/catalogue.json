@@ -30948,7 +30948,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(1), p. 621",
       "axioms_or_forcing_note": "ZFC question; exists under CH or b = c.",
-      "status_notes": "First part of Hrušák's Problem 7.15 on the Katětov order among MAD families.",
+      "status_notes": "Arciga-Alejandre, Hrušák and Martínez-Ranero constructed a Katětov-maximal MAD family under 𝔱 = 𝔠 (Theorem 7.8 of the source), and Guzmán constructed tight ones under 𝔟 = 𝔠. The CH case is formalised. Existence in ZFC remains open. Every Katětov-maximal MAD family is Katětov-uniform, so a positive answer would also settle TBE-OP-2139.",
       "rank": 975,
       "id": "TBE-OP-0975"
     },
@@ -31200,8 +31200,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H10, p. 36",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H10, p. 36; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Yes under CH (Pearl 2003). The question is about ZFC.",
+      "status_notes": "Pearl (2003), Contributed Problems H10, p. 36, records a positive answer under CH, which is formalised here: a chain of clopen subsets of ℕ* whose differences form a π-base yields an irreducible map onto a continuum. Pearl lists the question in ZFC as open.",
       "rank": 984,
       "id": "TBE-OP-0984"
     },
@@ -52134,7 +52134,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 8.5, p. 622",
       "axioms_or_forcing_note": "ZFC question; consistent under CH or selective/Ramsey assumptions.",
-      "status_notes": "Connects pseudocompactness of Vietoris hyperspaces (Ginsburg's problem) directly to combinatorial properties of MAD families.",
+      "status_notes": "Under 𝔭 = 𝔠 every MAD family has this property, and under 𝔥 < 𝔠 some MAD family fails it (Theorem 8.4 of the source). Existence of one such family under CH is formalised. Existence in ZFC remains open.",
       "rank": 1723,
       "id": "TBE-OP-1723"
     },
@@ -63889,8 +63889,8 @@
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(2), p. 621",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Second part of Problem 7.15.",
+      "axioms_or_forcing_note": "ZFC question; exists under 𝔱 = 𝔠 or non(M) = 𝔞 = 𝔠.",
+      "status_notes": "Hrušák and García Ferreira constructed a Katětov-uniform MAD family under 𝔱 = 𝔠, and Guzmán under non(M) = 𝔞 = 𝔠. The CH case is formalised, with a tight family. The source lists existence in ZFC as open.",
       "rank": 2139,
       "id": "TBE-OP-2139"
     },
@@ -76550,7 +76550,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(3) (tight case), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Second subquestion of Problem 7.15(3).",
+      "status_notes": "Second subquestion of Problem 7.15(3). Guzmán (Katětov order on MAD families, Corollary 88) constructed a weakly tight Katětov-maximal MAD family that is not tight under 𝔥 = 𝔠, so a positive answer is not provable in ZFC. This has not been formalised here.",
       "rank": 2589,
       "id": "TBE-OP-2589"
     },
@@ -124499,7 +124499,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems H10, p. 36",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems H10, p. 36; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems H10, p. 36; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. The case of ℕ* is TBE-OP-0984, where the answer is yes under CH.",
       "rank": 4296,
       "id": "TBE-OP-4302"
     },
