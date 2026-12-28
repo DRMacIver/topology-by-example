@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4636
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SouslinMonotone.op4636
+notes: >-
+  A perfect monotonically Lindelöf generalized ordered space is hereditarily Lindelöf, so it
+  has the countable chain condition. Splitting the space repeatedly into convex pieces gives
+  a partition tree whose nodes yield a base, and choosing the maximal small nodes for each
+  cover is monotone and countable. Hence every subspace of a generalized ordered space with
+  the countable chain condition is monotonically Lindelöf.
+points: 20

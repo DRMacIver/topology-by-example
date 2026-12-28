@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4594
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gap.op4594
+notes: >-
+  A single compact metrizable example has trInd at most ω + 1. Its two fixed ternary covers
+  admit arbitrarily long essential extensions by a mod-two cochain obstruction. Repeating
+  one open set gives the same obstruction for every arity at least three.
+points: 20

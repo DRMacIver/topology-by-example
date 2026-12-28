@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4066
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Galway.op4066
+points: 60
+notes: >-
+  Yes in ZFC. Use the singular scale construction of TBE-OP-4065,
+  adapting the opposite cones of Fairey, Gartside and Marsh, Cardinal
+  invariants of universals (2005), Example 10. The countable power of
+  the parameter space still has hereditary Lindelöf degree at most μ,
+  by the same finite-tuple argument. Take the subspace coding the
+  inverse images of a countable base of the reals under continuous
+  functions. Its evaluation map is jointly continuous, so its zero
+  set is universal. Both spaces are Tychonoff and the space being
+  parametrized has hereditary Lindelöf degree greater than μ.

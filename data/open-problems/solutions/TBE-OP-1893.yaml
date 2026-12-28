@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1893
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeaklyWhyburn.op1893
+notes: >-
+  Two copies of the rational numbers, the second consisting of isolated points and
+  approaching the first through dense open sets, form a countable zero-dimensional space
+  that is not weakly Whyburn. Its continuous real functions form a Borel subset of the
+  countable power of the line, hence a continuous image of the irrationals. With Dugundji's
+  extension theorem it follows that the space is homeomorphic to a closed subspace of the
+  function space of the countable power of the real line.
+points: 60

@@ -1,15 +1,37 @@
 problem_id: TBE-OP-3801
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.hattori
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the required intermediate size of the dense complement, so the implication holds
-  vacuously. It remains open whether the specified Hattori power can consistently fail countable
-  dense homogeneity with all the stated hypotheses.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseTypeCardinalGap.hattori
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the required intermediate size of the dense complement, so the implication holds
+      vacuously. It remains open whether the specified Hattori power can consistently fail countable
+      dense homogeneity with all the stated hypotheses.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinPowers.op3801
+    forcing_declaration: TopologyByExample.Forcing.sacksTopologicalHypotheses
+    notes: >-
+      If there is a Luzin set, then some exponent of size ℵ₁ has the following property:
+      every separable Hausdorff space with at least two points has a countable dense subset
+      of its power containing no nontrivial convergent sequence. It is read off from an
+      uncountable subset of the Luzin set in which every finite partial assignment of values
+      is realized infinitely often. Another countable dense set does contain a convergent
+      sequence, so the power is not countable dense homogeneous. Together with 𝔠 = ℵ₂ this
+      refutes the statement for the Hattori space of the complement of a dense set of reals
+      of size ℵ₁. Both hypotheses hold in the iterated Sacks model. For separable metrizable
+      factors the corresponding result is Theorem 8.1 of Medini and Steprāns,
+      arXiv:2510.25322; the space here is not metrizable.
+    points: 30

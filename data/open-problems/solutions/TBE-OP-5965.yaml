@@ -1,0 +1,17 @@
+problem_id: TBE-OP-5965
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeSqueeze.op5965
+notes: >-
+  Inversion is not continuous in the homeomorphism group of the complete rationally
+  branching tree with the compact-open topology. For the m-th child edge at the middle p of
+  the root edge, a piecewise linear map of the interval which preserves the rationals and
+  does not increase the distance to p gives a homeomorphism which moves the edge and the
+  branches attached to it. These homeomorphisms converge to the identity, because a compact
+  set meets the branches at p in sets which shrink to p; the inverse homeomorphisms move a
+  sequence with limit p to the middles of the edges.
+points: 20

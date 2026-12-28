@@ -561,10 +561,12 @@ private theorem double_hit {D : Set X} {x y : X} (h : label D x = label D y)
   obtain ⟨_,ht,ht',_⟩ := mem_closure_iff.mp hw' _ hv hw
   exact disjoint_left.mp hd ht' ht
 
-/-- Under GCH a Toronto space has no closed copy of the Stone–Čech
-compactification of the natural numbers. -/
-theorem no_closed (h : Cardinals.GCH.{u}) {f : Ultrafilter ℕ → X}
-    (hf : IsClosedEmbedding f) : False := by
+/-- A closed Hausdorff subspace of a Toronto space admits a well-ordered
+partition into finite pieces with every initial union closed, under GCH. -/
+theorem closed_stages (h : Cardinals.GCH.{u}) {Y : Type*} [TopologicalSpace Y] [T2Space Y]
+    {f : Y → X} (hf : IsClosedEmbedding f) :
+    ∃ r : Y → Stage X, (∀ a, (r ⁻¹' {a}).Finite) ∧
+      ∀ S : Set Y, (∀ x ∉ S, ∀ y ∈ S, r y < r x) → IsClosed S := by
   classical
   obtain ⟨p,hp⟩ := pairs (X := X) h
   let A := {x : X | ∃ a, x = (p a).1 ∨ x = (p a).2}
@@ -598,30 +600,37 @@ theorem no_closed (h : Cardinals.GCH.{u}) {f : Ultrafilter ℕ → X}
       obtain rfl : r z = a := hz
       exact hr z
     exact ((Set.toFinite _).preimage hg.injective.injOn).subset hh
+  refine ⟨r, hm, fun S he ↦ ?_⟩
+  apply closure_eq_iff_isClosed.mp
+  apply Subset.antisymm _ subset_closure
+  intro z hz
+  by_contra hn
+  let a := r z
+  have hsub : g '' S ⊆ past p a := by
+    rintro _ ⟨w,hw,rfl⟩
+    exact ⟨r w,he z hn w hw,hr w⟩
+  obtain ⟨y,hy,hy',hh⟩ :
+      ∃ y ∈ A, g z ≠ y ∧ label (past p a) (g z) = label (past p a) y := by
+    have he : g z = (p a).1 ∨ g z = (p a).2 := hr z
+    rcases he with h|h
+    · exact ⟨(p a).2,⟨a,Or.inr rfl⟩, h ▸ (hp a).1, by rw [h]; exact (hp a).2.2.2⟩
+    exact ⟨(p a).1,⟨a,Or.inl rfl⟩, h ▸ (hp a).1.symm, by rw [h]; exact (hp a).2.2.2.symm⟩
+  have hit : y ∈ range g := by
+    apply closed _ hy
+    apply closure_mono (image_subset_range g S)
+    apply same hh hsub
+    exact (hg.closure_eq_preimage_closure_image S ▸ hz :
+      z ∈ g ⁻¹' closure (g '' S))
+  exact hy' (double_hit hh hg hsub hz rfl hit)
+
+/-- Under GCH a Toronto space has no closed copy of the Stone–Čech
+compactification of the natural numbers. -/
+theorem no_closed (h : Cardinals.GCH.{u}) {f : Ultrafilter ℕ → X}
+    (hf : IsClosedEmbedding f) : False := by
+  obtain ⟨r, hm, hclosed⟩ := closed_stages h hf
   have : Infinite (Ultrafilter ℕ) := Infinite.of_injective pure Ultrafilter.pure_injective
   obtain ⟨S,hS,hs,he⟩ := initial r hm
-  have hc : IsClosed S := by
-    apply closure_eq_iff_isClosed.mp
-    apply Subset.antisymm _ subset_closure
-    intro z hz
-    by_contra hn
-    let a := r z
-    have hsub : g '' S ⊆ past p a := by
-      rintro _ ⟨w,hw,rfl⟩
-      exact ⟨r w,he z hn w hw,hr w⟩
-    obtain ⟨y,hy,hy',hh⟩ :
-        ∃ y ∈ A, g z ≠ y ∧ label (past p a) (g z) = label (past p a) y := by
-      have he : g z = (p a).1 ∨ g z = (p a).2 := hr z
-      rcases he with h|h
-      · exact ⟨(p a).2,⟨a,Or.inr rfl⟩, h ▸ (hp a).1, by rw [h]; exact (hp a).2.2.2⟩
-      exact ⟨(p a).1,⟨a,Or.inl rfl⟩, h ▸ (hp a).1.symm, by rw [h]; exact (hp a).2.2.2.symm⟩
-    have hit : y ∈ range g := by
-      apply closed _ hy
-      apply closure_mono (image_subset_range g S)
-      apply same hh hsub
-      exact (hg.closure_eq_preimage_closure_image S ▸ hz :
-        z ∈ g ⁻¹' closure (g '' S))
-    exact hy' (double_hit hh hg hsub hz rfl hit)
+  have hc := hclosed S he
   have hm := NovakDisjointSupports.cardinal_infinite_closed hc hs
   exact (aleph0_le_continuum.trans_lt (Cardinal.cantor _)).not_ge
     (hm ▸ mk_le_aleph0_iff.mpr hS.to_subtype)
@@ -689,6 +698,35 @@ theorem small_closed (hi : ¬ HasIsolatedPoint X) {A : Set X}
     exact show f z ∉ A by rwa [he']
   exact hi ⟨z, by rw [← hs]; exact hc.isOpen_compl.preimage hf.continuous⟩
 
+/-- Each nondense subset of a Toronto space without isolated points
+can be made closed in a subspace of full cardinality. We allow the subset
+to be supplied through an embedding. -/
+theorem closed_part (hi : ¬ HasIsolatedPoint X) {B : Type*} [TopologicalSpace B]
+    {f : B → X} (hf : IsEmbedding f) {K : Set B} (hn : closure (f '' K) ≠ Set.univ) :
+    ∃ u : K → X, IsClosedEmbedding u := by
+  let Y := f '' K ∪ (closure (f '' K))ᶜ
+  have hy : #Y = #X := le_antisymm (mk_set_le _) (le_trans
+    (mk_compl_of_infinite _ (small_closed hi isClosed_closure hn)).ge
+    (mk_le_mk_of_subset subset_union_right))
+  obtain ⟨e⟩ := TorontoSpace.out _ (Cardinal.eq.mp hy.symm)
+  let u : K → Y := fun x ↦ ⟨f x, Or.inl (mem_image_of_mem _ x.property)⟩
+  have hu : IsClosedEmbedding u := by
+    have hh : (Subtype.val : Y → X) ∘ u = f ∘ (Subtype.val : K → B) := rfl
+    refine ⟨IsEmbedding.subtypeVal.of_comp_iff.mp ?_,?_⟩
+    · rw [hh]
+      exact hf.comp IsEmbedding.subtypeVal
+    have he : range u = Subtype.val ⁻¹' closure (f '' K) := by
+      ext x
+      constructor
+      · rintro ⟨y,rfl⟩
+        exact subset_closure (mem_image_of_mem _ y.property)
+      intro hx
+      obtain ⟨y,hy,he⟩ := x.property.resolve_right (not_not.mpr hx)
+      exact ⟨⟨y,hy⟩,Subtype.ext he⟩
+    rw [he]
+    exact isClosed_closure.preimage continuous_subtypeVal
+  exact ⟨_, e.symm.isClosedEmbedding.comp hu⟩
+
 /-- Any copy of the Stone–Čech compactification of the naturals in
 a Toronto space yields a closed copy. -/
 theorem closed_copy [ContainsBetaNat X] :
@@ -707,28 +745,8 @@ theorem closed_copy [ContainsBetaNat X] :
       trivial
     rw [hc.closure_eq] at h
     exact h (mem_range_self 0)
-  let Y := f '' K ∪ (closure (f '' K))ᶜ
-  have hy : #Y = #X := le_antisymm (mk_set_le _) (le_trans
-    (mk_compl_of_infinite _ (small_closed hi isClosed_closure hn)).ge
-    (mk_le_mk_of_subset subset_union_right))
-  obtain ⟨e⟩ := TorontoSpace.out _ (Cardinal.eq.mp hy.symm)
-  let u : K → Y := fun x ↦ ⟨f x, Or.inl (mem_image_of_mem _ x.property)⟩
-  have hu : IsClosedEmbedding u := by
-    have hh : (Subtype.val : Y → X) ∘ u = f ∘ (Subtype.val : K → Ultrafilter ℕ) := rfl
-    refine ⟨IsEmbedding.subtypeVal.of_comp_iff.mp ?_,?_⟩
-    · rw [hh]
-      exact hf.comp IsEmbedding.subtypeVal
-    have he : range u = Subtype.val ⁻¹' closure (f '' K) := by
-      ext x
-      constructor
-      · rintro ⟨y,rfl⟩
-        exact subset_closure (mem_image_of_mem _ y.property)
-      intro hx
-      obtain ⟨y,hy,he⟩ := x.property.resolve_right (not_not.mpr hx)
-      exact ⟨⟨y,hy⟩,Subtype.ext he⟩
-    rw [he]
-    exact isClosed_closure.preimage continuous_subtypeVal
-  exact ⟨_,e.symm.isClosedEmbedding.comp (hu.comp hg)⟩
+  obtain ⟨u, hu⟩ := closed_part hi hf hn
+  exact ⟨u ∘ g, hu.comp hg⟩
 
 omit [Infinite X] in
 /-- Under GCH no Toronto space contains a copy of the Stone–Čech

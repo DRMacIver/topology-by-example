@@ -1,0 +1,39 @@
+{
+  "conditional_search": true,
+  "implications": {
+    "1 negative open": 48,
+    "1 negative proved": 262,
+    "1 negative refuted": 56876,
+    "1 positive open": 230,
+    "1 positive proved": 3061,
+    "1 positive refuted": 53895,
+    "2 impossible": 12,
+    "2 negative open": 2181,
+    "2 negative proved": 11156,
+    "2 negative refuted": 1252039,
+    "2 positive open": 18243,
+    "2 positive proved": 96494,
+    "2 positive refuted": 1150639
+  },
+  "profiles": 72663,
+  "projection": {
+    "candidates": 1501652469,
+    "clauses": 536,
+    "complete": 1041,
+    "coordinates": 83,
+    "slice": [
+      "compact",
+      "t2"
+    ],
+    "slice_candidates": 520,
+    "slice_complete": 47
+  },
+  "signed_pairs": {
+    "both conditional": 216,
+    "conditional exclusion": 16,
+    "conditional witness": 49,
+    "impossible": 3401,
+    "missing": 55,
+    "witness": 110635
+  }
+}

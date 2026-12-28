@@ -1,0 +1,26 @@
+problem_id: TBE-OP-4467
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LiftedComponents.op4467
+notes: >-
+  The answer is no. Let Y be a homogeneous locally connected curve (an inverse limit of
+  finite graphs) with two maps phi and a to the circle T such that at each point one of them
+  vanishes, and with two loops at a common base point such that phi is zero on the first
+  loop, a has odd degree on the first loop, and phi has odd degree on the second one. Let S
+  be the pullback of the dyadic solenoid by phi; its points are the pairs (y, t) with t_0 =
+  phi(y) and 2 t_(n+1) = t_n. The space S is homogeneous. So is the bundle of all additive
+  choices z of halves of the values of the circle valued maps on S that vanish at a base
+  point, and so is each component X of this bundle. Let u_N be the map on S equal to a(y) if
+  t_N = 1/2, and 0 otherwise. In the infinite cyclic cover of X given by phi a path can go
+  to a height with exact 2-adic valuation j, run once around the first loop there, and
+  return; this changes z(u_N) only for N = j + 1. The limit of the end points of such paths
+  is a point of the same component whose value z(u_N) differs from the initial one for all N
+  >= 1. On a connected set of bounded height t_N is given by the height, so u_N = 0 and
+  z(u_N) is constant for large N. Hence no compact connected set contains both points. The
+  formal statement concerns S¹×Q and does not require the embedding to be essential; the
+  source also allows the figure eight in place of S¹.
+points: 60

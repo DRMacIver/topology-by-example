@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0290
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Koszmider.op0290
+notes: >-
+  This proof adapts Koszmider’s counterexample (Studia Math. 212, 2012) using the almost
+  disjoint family of Koszmider and Laustsen. A compactification of two columns of copies of
+  the Ψ compactum absorbs a full row by shifting. Deleting just one cell would force an
+  operator on two copies of c₀ to have index one, while three sets of branch evaluations
+  force its index to be even.
+points: 180

@@ -1,22 +1,43 @@
 problem_id: TBE-OP-0745
-resolution: literature_resolution
-side: consistent
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.LinearlyLindelofFirstCountableCh.op0745_of_ch"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  From the Type B literature closure. Arhangel'skii and Buzyakova (reported in Pearl's chapter of
-  Open Problems in Topology II, Thm 3.1 of their paper): first-countable linearly Lindelof spaces
-  have cardinality at most c; the same chapter records that linearly Lindelof spaces of network
-  weight below aleph_omega are Lindelof. Under CH these make every first-countable linearly
-  Lindelof Hausdorff space Lindelof, so the statement holds in any model of CH. The same
-  main-library theorem as for TBE-OP-2979 (whose statement is the negation of this one):
-  TopologyByExample.LinearlyLindelof.lindelofSpace_of_ch
-  (TopologyByExample/Theorems/FirstCountableLinearlyLindelofCh.lean). The ZFC question stays open,
-  so this is a half award.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.LinearlyLindelofFirstCountableCh.op0745_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Arhangel'skii and Buzyakova (reported in Pearl's chapter of
+      Open Problems in Topology II, Thm 3.1 of their paper): first-countable linearly Lindelof spaces
+      have cardinality at most c; the same chapter records that linearly Lindelof spaces of network
+      weight below aleph_omega are Lindelof. Under CH these make every first-countable linearly
+      Lindelof Hausdorff space Lindelof, so the statement holds in any model of CH. The same
+      main-library theorem as for TBE-OP-2979 (whose statement is the negation of this one):
+      TopologyByExample.LinearlyLindelof.lindelofSpace_of_ch
+      (TopologyByExample/Theorems/FirstCountableLinearlyLindelofCh.lean). The ZFC question stays open,
+      so this is a half award.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LongChain.not_op0745_of_hypothesis
+    forcing_declaration: TopologyByExample.Forcing.LongChain.hypothesisConsistentWithZFC
+    notes: >-
+      Suppose that there is a sequence of length ω_ω of subsets of ℕ that increases strictly
+      modulo finite sets and that the real line is not the union of ℵ_ω meagre sets. The rank of
+      a set x ⊆ ℕ is the least index of a member of the sequence that almost contains x. The
+      rank gives a first countable zero-dimensional refinement of the topology of the Cantor
+      set, and in its countable power the sequences whose n-th rank is below ω_{n+1} for almost
+      all n form a linearly Lindelöf space that is not Lindelöf. The hypothesis holds after a
+      ccc poset of finite conditions that adds such a sequence, followed by adding ℵ_{ω+1} Cohen
+      reals. O. Pavlov (Topology Appl. 158 (2011)) constructed such a space from Martin's axiom
+      and ℵ_ω < 𝔠.
+    points: 180

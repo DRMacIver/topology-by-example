@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2351
+resolution: proved
+date: "2026-12-27"
+contributor: "Evgenii Pavlov"
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakPrecaliber.op2351
+points: 60
+notes: >-
+  Yes in ZFC. Specialise the finite intersection theorem op2789
+  to n = 3. Finite covers of the words over selected points let
+  us reduce possible failed extensions of pairs to finitely many
+  earlier indices for each last index. Pressing down and then
+  concentrating the chosen points at these scales makes all
+  triples of the final large subfamily intersect.
+  Source of the question, Arhangel'skii and Tkachenko, Topological
+  Groups and Related Structures (2008), Open Problem 5.4.6, p. 323.

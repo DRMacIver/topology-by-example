@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2880
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DensityReduction.op2880
+points: 60
+notes: >-
+  Yes in ZFC. Apply the full bound of TBE-OP-1960 with α = ℵ₀.
+  Weight at most the continuum gives a countable dense set, without
+  any cardinal arithmetic assumptions.
+  Source of the question, Comfort's Question 3H.1 (Tkachenko)
+  in Open Problems in Topology (1990), Ch. 21, p. 333.

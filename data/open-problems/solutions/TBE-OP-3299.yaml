@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3299
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RigidMinimal.op3299
+notes: >-
+  The counterexample is the group of sequences of integers modulo two with the points of a
+  rigid subgroup doubled. All homeomorphisms of this compact space preserve the Haar measure
+  of the projections of clopen sets. So the homeomorphism group acts by isometries on the
+  clopen sets with the measure of the symmetric difference as distance, and the topology of
+  pointwise convergence of this action is a strictly coarser Hausdorff group topology than
+  the compact-open topology.
+points: 60

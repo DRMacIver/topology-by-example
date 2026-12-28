@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3891
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SquareTightness.op3891
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Under the continuum hypothesis there are two-valued functions f_h on ω₁, h < ω₁, such that
+  finitely many late ones have each constant value infinitely often on any given infinite
+  countable set. Isolated points (a, i), with a < ω₁ and i = 0, 1, and one more point whose
+  neighbourhoods omit finitely many points and finitely many graphs of the restrictions of
+  f_h to h form a countably tight space. Every neighbourhood of the nonisolated point has a
+  countable complement, so the space is a Sokolov space by an argument of Tkachuk (2005). In
+  the square the pairs ((a, 0), (a, 1)) accumulate at the diagonal point, but no countable
+  set of them does. So a positive answer cannot be proved in ZFC; whether a positive answer
+  is consistent is not decided here.
+points: 30

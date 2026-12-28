@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11582
+resolution: proved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PositiveArity.op11582
+points: 60
+notes: >-
+  Finite covering dimension implies weak infinite dimension by the
+  existing normal-space theorem. For each discrete closed family,
+  separate its union from the exterior of disjoint open neighbourhoods.
+  Intersect the first side with each neighbourhood and add the other
+  side to one chosen member. The resulting disjoint expansions cover
+  the space.

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2180
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverChains.op2180
+forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+notes: >-
+  The hypothesis says that every omega-hitting family contains an omega-hitting subfamily of
+  size at most aleph_1 and that the bounding number b is larger than aleph_1; it holds in
+  Laver's model. It implies that some chain of at most aleph_1 infinite sets of natural
+  numbers, ordered by inclusion modulo finite sets, has no infinite pseudointersection. As a
+  set of reals this chain has fewer than b elements and so satisfies S_1(Gamma, Gamma), but
+  it has an open tau-cover without a gamma-subcover, while S_1(T, T) would provide one. That
+  the implication is not provable is known from H. Mildenberger, S. Shelah and B. Tsaban,
+  The combinatorics of tau-covers, Topology Appl. 154 (2007), 263-276. Only the consistency
+  of a negative answer is proved here.
+points: 30

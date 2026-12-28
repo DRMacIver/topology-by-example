@@ -71,6 +71,334 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 
 ## Library architecture and major results
 
+### Implications for the additional properties
+
+* `Theorems/DeletedSquareExtensions`, `ArtinianTopologyCount` and
+  `CantorCopiesSequences` treat open extensions, cardinal bounds on an
+  Artinian topology and subspace obstructions from Cantor space and βℕ.
+* `Theorems/SmallDiagonalCountability` and `DiagonalCoding` give
+  countability tests and a small diagonal in every Q-space.
+  `Spaces/SmallDiagonalExamples` and `SmallDiagonalOrdinals` cover cubes,
+  the fibre line, ordinals and long rays.
+* `Theorems/DiscreteCoversCompactSets`, `CountablyCompactQSpaces` and
+  `DeltaSetPaths` bound the size of compact subspaces and path images.
+  `WeaklySigmaDiscreteKernels` constructs closed discrete kernels.
+  `Spaces/PsiDiscreteCovers` includes local countability criteria.
+* `Theorems/CompletelyBaireCriteria` treats closed subspaces using
+  well-filteredness and the nodec property. `Spaces/RealDirectSumVolterra`
+  separates two dense Gδ sets by the sign of the last nonzero coordinate.
+* `Theorems/RegularGDeltaSequences`, `ClosedPseudocharacterCompact` and
+  `ClosedPseudocharacterSequences` use pointwise tests to improve compactness
+  and convergence. `FeebleRegularDiagonal`, `RegularDiagonalSemiregularization`
+  and `SmallDiagonalLindelofOrder` use diagonal tests in the square.
+  `Spaces/StoneanSmallDiagonal` gives a counterexample using coordinate flips.
+* `Theorems/CompletelyBairePieces`, `CantorCubes`, `CantorInPSpaces`,
+  `DiscreteBetaNat` and `DeltaSetSpaceFibres` provide subspace and mapping
+  results. `Operators/BairePointExtensions`, `BaireCopies`, `DeltaSetSpacePoints`
+  and `DeltaSetSpaceCopies` apply these criteria to the extensions.
+* `Spaces/OrdinalDiscreteCovers`, `ClosedIncidenceCycles`, `ThreeColourDelta`
+  and `ArithProgSuperconnected` supply individual examples.
+* `Theorems/SmallDiagonalScattered`, `SmallDiagonalCH`,
+  `SmallDiagonalPiWeight` and `SmallDiagonalTight` study condensation
+  points, small separating families, ccc images and countable tightness.
+* `Theorems/CompactOmegaResolvable`, `SequentialFSpaces` and
+  `AlmostPCountability` give disjoint dense sets and restrictions on
+  continuous images. `Spaces/RemainderAlmostP` treats the remainder of ℕ.
+* `Theorems/SmallQSpaces`, `PracompactQSpaces`, `DoorSigmaDiscrete` and
+  `WeaklySigmaDiscreteParacompact` give cardinal and covering criteria.
+  `Spaces/CodedLeftRay`, `BaloghSigmaDiscrete` and `DeltaCentres` study
+  the effect of a finer topology or a discrete cover.
+* `Operators/KatetovExtension` and `KatetovTransfers` construct a dense
+  open embedding into a quasi-H-closed space and compare the properties
+  of the two spaces. `Spaces/GolombSheets` joins copies of the Golomb
+  space along the even integers.
+* `Theorems/SmallDiagonalOCA`, `SmallDiagonalBetaNat`, `TightAlmostP` and
+  `FeebleDiagonalConsequences` treat the Open Coloring Axiom, copies of βℕ,
+  countable tightness and semiregularization.
+* `Theorems/PracompactCompression`, `PracompactImages`, `LocalCountableBases`
+  and `NodecConvergence` concern images, neighbourhoods and sequence
+  selection. `Spaces/CantorTraceSelections`, `DiscreteSierpinskiLevels`,
+  `StationaryLadders` and `FranklinDiscreteCovers` apply these tests or
+  separate the properties.
+* `Spaces/CofiniteRowLimits`, `CofiniteRowExamples`, `CofiniteRowProperties`,
+  `SequenceIncidence` and `ExclusionFamilies` give examples for star covers,
+  base multiplicity and compact-boundedness.
+* `Spaces/FinitePrefixBounds` and `RowIncidenceBases` separate base
+  conditions by bounding the number of basic neighbourhoods through
+  a single point. `Spaces/IncidenceStarBases`, `LevelledExclusions` and
+  `ApexRows` examine star covers and compact-boundedness.
+* `Theorems/HereditarySmallDiagonal`, `SmallDiagonalPoint`,
+  `SmallDiagonalSelections` and `AlsterCompactDiagonal` relate small
+  diagonals, compact subsets and covering properties.
+  `Spaces/DoubleArrowCantor` excludes Cantor subspaces of two ordered
+  compacta.
+* `Theorems/DeltaDiscreteRank` and `ScatteredCorsonAssignments` give
+  weakly σ-discrete covers. `Spaces/CompactPsiFullTree` separates strong
+  and strict Fréchet–Urysohn selection. `Operators/UncountableDuplicate`
+  supplies a compactness-preserving construction with dense isolated points.
+* `Theorems/PracompactRefinements` and `FeebleSelections` concern open
+  covers and dense isolated points. `Operators/KatetovClustering`,
+  `KatetovDisjoint` and `KatetovSizes` are applied to the joined Golomb
+  sheets in `Spaces/KatetovGolomb`.
+
+* `Theorems/CpCaliber` characterises a small diagonal of a compact
+  Hausdorff space by caliber of the pointwise function space. Evgenii
+  Pavlov's `OpenProblems/Resolved/CpDiagonal` proves the equivalence of the
+  two metrizability questions, and `OpenProblems/Resolved/CpCaliber` derives
+  it from this criterion.
+* `Theorems/DisjointRefinement`, `AntiUrysohnBases`, `CutPointClosures`,
+  `CountableCompactTests` and `FiniteCellularityIsolated` concern base
+  refinements, separation and compact covers. See `Spaces/EdgeFans`,
+  `FiniteRecords`, `FiniteRecordTests`, `LargeDiscreteTail` and `OrdinalEndpoint`.
+* `Theorems/ProductiveCH` and `LindelofSigmaCardinality` give a
+  projective consequence of productive Lindelöfness under CH and a size
+  bound for Lindelöf Σ spaces. `Spaces/UltrafilterLevelsSize` shows
+  that the ultrafilter tower exceeds the bound. `Spaces/BernsteinDouble`, `OpenRationalAxis`, `ColumnLimit`
+  and `ContinuumComplements` separate diagonal and compactness properties.
+* `Theorems/AlmostPRemainder`, `Spaces/SequenceRemainder`,
+  `HalfLineCantorQuotient` and `LexicographicCubeAlmostP` treat almost
+  P-spaces. `Operators/UniformConeSelection` studies selection in cones.
+
+* `Theorems/FiniteDiscreteSubspaces`, `FiniteDiscreteBases`,
+  `FiniteDiscreteGames` and `FirstCountableTargets` study chain
+  conditions, bases and selection strategies. `Spaces/TraceQSpace`
+  and `TraceQTests` separate Gδ subsets from diagonal properties.
+* `Theorems/AlmostPOrdered`, `RegularDiagonalCardinality`,
+  `AntiUrysohnCut`, `SubmaximalCompactSets` and `SubmaximalPracompact`
+  give obstructions and size bounds. Examples include
+  `Spaces/LexicographicArcQuotient`, `ClosedRayPointCountable`,
+  `SequenceIncidenceFan`, `SequenceIncidenceFanCovers`, `WidePsi`,
+  `WidePsiCovers`, `LargeDiscreteTailDiagonal` and `CantorOpenTrace`.
+* `Operators/MaximalIdealSubmaximal`, `SubmaximalOnePoint`,
+  `KatetovDenseSets`, `CocountableRefinementClosure` and
+  `CocountableRefinementProperties` give transfer results. See
+  `Spaces/MaximalIdealRationals`, `SeparableIdealLine`,
+  `CocountableFiniteRecords`, `KatetovGolombPower`, `JoinedGolomb`,
+  `JoinedGolombExamples` and `JoinedGolombPaths`.
+
+* `Spaces/PowerThreshold` gives sums of Michael lines separating
+  Lindelöfness of the square, all finite powers and the countable power.
+  `Operators/RefinedLindelofProducts` allows countable deletions in one
+  factor of a Lindelöf product.
+* `Theorems/SmallDiagonalSplitting`, `SmallDiagonalTree`,
+  `DeltaSmallCompactSets`, `SmallDiagonalSigmaDiscrete` and
+  `SmallDiagonalNodec` bound the size of compact subspaces.
+  `Operators/CofiniteRowDiscreteCovers`, `LargePrivateExtension`,
+  `LargePrivateDiagonal`, `LargePrivateTests`, `LargePrivateReflection`,
+  `LayeredSheets` and `LayeredSheetMaps` study discrete covers and images.
+* `Theorems/WedgeDiagonals`, `WedgeSmallDiagonal`, `WedgeNetworks` and
+  `WedgePathComponents` apply to `Spaces/WedgeRoyLattice`.
+  `Operators/DenseAttachmentIsolated` and `DenseAttachmentRetracts` supply
+  examples in `Spaces/DenseAttachmentExamples`. See also
+  `Spaces/SplitCocountableRows`.
+* `Operators/KatetovSequences`, `KatetovPaths`, `KatetovHomology`,
+  `KatetovReflections` and `KatetovOrbits` study Katětov extensions.
+  `Spaces/KatetovLabels`, `GolombTriangle`, `LabelSquare`, `MarkedInterval`
+  and `FilteredInterval` complement `Theorems/HClosedBasis`, `FeebleBase`
+  and `ClopenNetwork` on covering and separation properties.
+
+* `Spaces/CantorGapFilter` and `Operators/RefinedSelectionProducts` separate
+  Menger-type selections from Hurewicz selections. `Spaces/ArrayCube`,
+  `ArrayCubeSelections`, `ArrayCubeTests`, `PrefixCube`, `OmissionCube` and
+  `Theorems/UniformConeAlmostP` study sequences in compact spaces.
+* `Theorems/SmallDiagonalDiscreteTest`, `SmallDiagonalSupport` and
+  `SmallDiagonalClopen` apply to `Spaces/LadderPaired`, `LadderThin`,
+  `LadderSparse`, `LadderWitness` and `CofiniteCosmall`.
+* `Theorems/SeparableSubmaximalDiscrete`, `DiscreteDevelopability`,
+  `SigmaPointFiniteMetacompact`, `LocallyCountableDiscreteBase`,
+  `QuasiHClosedClopens` and `WeaklyLindelofIsolated` concern covers
+  and bases. See `Spaces/FinitelyLabelledLine`, `CountablePrefixTests`
+  and `CofiniteRowsApex`.
+* `Operators/KatetovStars`, `KatetovClopen`, `KatetovCozero` and
+  `Theorems/LocallyCountableStars` give tests for `Spaces/KatetovPowerSet`,
+  `CountableTraces`, `CountableTracesStars`, `LimitRows` and `KatetovLimitRows`.
+
+* `Theorems/StrategicLindelof` proves productive and powerful Lindelöfness
+  from the Menger game. The filter criteria in `FilterLindelof` also
+  apply in `AlsterProducts` and `LindelofRelativePowers`. See
+  `LuzinHurewicz`, `CrowdedLuzin`, `UncountablePairColour`,
+  `PracompactDiagonal` and `StrongStarExtent` for applications of
+  category and cardinal bounds.
+* `Spaces/DenseIntervalTips`, `DenseIntervalStars`, `DenseIntervalDiagonal`
+  and `CountableTracesDiagonal` complement `Operators/KatetovDiagonal`.
+  `Spaces/FlaggedCube`, `FlaggedAlmostP` and `FlaggedSelections` study
+  sequence selection in compact almost P-spaces.
+* `Operators/PrivateLoops` and `UncountableDuplicateGroups` concern
+  connectedness and homotopy. `Operators/SequenceWedge` attaches a convergent
+  sequence at a point, to give failures of cozero complementation. See `Spaces/SequenceWedgeExamples`,
+  `CofiniteBranchTree`, `CofiniteRowsApexCut`, `PartialFunctionLine` and
+  `TraceQColours` and the tests `Theorems/IsolatedCozero` and
+  `SubmaximalPunctiform`.
+* `Theorems/ClosedCoverRefinements` gives countable closed union
+  theorems. `Operators/DiscreteTailCovers` and `DiscreteTailDiagonals`
+  transfer cover and diagonal properties.
+
+* `Theorems/TorontoCantor` uses the closed-subspace argument in
+  `LeafBundle004` to exclude a Cantor set from a Toronto space of
+  cardinality at most the continuum, and under GCH at any cardinality.
+  The `Spaces/LayeredLines` example is uniquely homogeneous with a
+  Cantor subspace.
+* `Theorems/GammaSize`, `Spaces/GammaSet`, `Operators/RefinedGamma`
+  and `RefinedHurewicz` study small spaces and countable deletions.
+  `Spaces/AlphaRoot` and `MatrixRoot` separate convergence properties.
+* `Operators/CountableCofiniteLayer` and `CofiniteLayerSelections`
+  complement `Spaces/CofiniteLevels` and `FinitePointSum`.
+  See `Operators/KatetovCuts` for connectedness and cut points.
+* `Spaces/CommonTrace`, `Theorems/CompactVisits`, `SigmaVisits` and
+  `DenseComponents` study compact witnesses for sequences of open sets.
+  `Spaces/DeletedRows` and `Theorems/AlmostDiscreteCovers` give closed
+  discrete covers.
+
+### Lindelöf products, punctured copies and local bases
+
+* `Theorems/ProductiveSubspaces` studies a Lindelöf deleted square.
+  `Spaces/MichaelTowerGamma`, `Theorems/PuncturedCopies` and
+  `Spaces/PuncturedTower` separate the γ property from Lindelöfness of
+  the countable power under CH.
+* `Spaces/MichaelIsolation`, `BranchCuts`, `RealCodes`, `DoubleFan`,
+  `Theorems/RothbergerSelections` and `Operators/RefinedBaire`
+  study refinements, covers and selections. See `Theorems/DeltaSetSpacePatterns`,
+  `CountablyCompactDeltaGDelta`, `LocallyCountableSeparation` and
+  `StarGDelta` for restrictions on neighbourhoods.
+* `Operators/IdealIntersections`, `KatetovOmega`, `CofiniteAlpha`,
+  `Theorems/NodecAlpha` and `Spaces/TwoIdealRationals`, `IdealAxis`,
+  `OmegaIdealLine`, `OmegaIdealTree` and `SelectorDense` study dense sets,
+  convergence and rigidity. See also `Operators/KatetovNetworks` and
+  `ClosedLocalCovers`.
+* `Spaces/LargeFaces`, `CompactTrace`, `SignClosures`, `FiniteIncidenceLoops`,
+  `IncidenceBranches` and `UltrafilterIncidence` give examples with common
+  specializations and incidence topologies. `Spaces/SingularRows`,
+  `IntervalLevels` and `OmittedRows` vary the sets at the ends of rows.
+
+### Bases, closed discrete sets and fundamental groups
+
+* `Spaces/DavisCylinders`, `DavisBasis`, `DavisObstruction`,
+  `DavisCategory` and `DavisSeparation` separate σ-locally countable bases
+  from σ-locally finite π-bases and networks. See also `Spaces/PairedFans`,
+  `PairedFansNetworks`, `Theorems/IsolatedPiBase`, `SubmaximalCountableType`
+  and `AnticompactLocalNetwork`.
+* `Theorems/ExtentImages` bounds real images of P-spaces by countable
+  extent under the T₁⁄₂ axiom. `Theorems/RegularStarExtent`, `LocalStar`,
+  `Operators/KatetovLindelof`, `Spaces/MADPsiExtent`, `MarkedSelections`
+  and `ShiftedIrrationals` study star covers, Lindelöf subspaces and selections.
+* `Theorems/AlexandrovNodec` studies the Kolmogorov quotient.
+  `Theorems/NodecPart`, `NodecLoops`, `CommonOverlap`, `NodecFundamental`
+  and `NodecFirstHomology` give semilocal simple connectedness and free
+  fundamental groups without assuming the Alexandrov property.
+
+* `Theorems/DiagonalCover` and `CorsonDiagonal` treat locally countable
+  families in the deleted square and countable sets of separating coordinates.
+  `Spaces/HellyDiagonal` and `Operators/UncountableDuplicate` give obstructions.
+* `Theorems/AlmostPCozero` studies almost P-spaces, and `RealClopenCuts`
+  studies real images with countably many clopen cuts.
+* `Spaces/SequenceSelectionExamples`, `FenceFamilies`, `AlphaFence`,
+  `Operators/AlphaBases` and `Theorems/CompactLayerCount` treat selection
+  properties and bases. `Operators/TwoPoleDeleted` and `TwoPoleBounds`
+  treat the two-pole extension. `Spaces/RefinedOmegaOne` and
+  `RefinedOmegaObstructions` treat deletions at ordinal limits.
+* `Theorems/CubeSegments`, `NodecCubes`, `CommonHomology`, `NodecLayer`,
+  `NodecAspherical` and `NodecHomology` study higher homotopy and integral
+  homology of nodec spaces. `NodecCompact`, `NodecAlster`, `NodecRegularOpens`,
+  `NodecW` and `NodecAlpha` treat covers, orbits and convergence.
+* `Theorems/CompactClosedRefinements`, `CompactRefinementSequences` and
+  `CompactRefinementCovers` study compact spaces with closed refinements.
+
+* `Theorems/AlmostHereditaryBound` uses `UncountablePairColour` to bound
+  cardinality by countable patterns on closed neighbourhoods.
+  `FirstHitFunctions`, `FirstHitAlpha` and `Spaces/TowerFirstHits` test
+  amalgamation in the pointwise function space of a Michael tower.
+* `Theorems/DeltaClosedFamilies`, `DeltaClosedFamilyBounds`,
+  `DeltaClosedFamilyDiagonal` and `SigmaDiscreteCompact` give compactness
+  from countable compactness. Related decompositions are in
+  `WeaklySigmaDiscreteFinite` and `LocallyCountablePieces`.
+  `Spaces/CoordinateTests` and `CoordinateTestCovers` separate covering
+  properties in a submaximal P-space.
+* `Theorems/OrbitSizes`, `SubmaximalOrbits`, `Spaces/GrowingIntervals`,
+  `AlephFans` and `AlephFanSheets` analyse homeomorphism orbits.
+  `Spaces/RealStars`, `RealStarsBases`, `RealStarsCovers` and
+  `RealStarsFunctions` treat stars with real-valued edge labels.
+* `Theorems/NodecCompactSubspaces`, `TwoTopsDensity`,
+  `Spaces/ScatteredDoubleSelections` and `Operators/SuperconnectedSuspensions`
+  concern compact sets, density and selection properties.
+
+* `Theorems/SmallDiagonalPieces`, `Operators/ConeSmallDiagonal` and
+  `Spaces/RemainderDiagonal` study diagonals under decompositions and
+  compactifications. `Spaces/MetricFanCap` and `MetricFanCapGroup`
+  treat a compact fan and its homeomorphism group.
+* `Theorems/NodecParacompact`, `WeakFiniteRemainders`, `NodecWeak`,
+  `NodecSplitting`, `NodecSigma`, `SigmaRothberger` and `NodecStrategy`
+  address local bases and covers. `NodecPaths`, `FiniteChartIncrements`
+  and `NodecGeneration` control generators of fundamental groups.
+  `Spaces/CoDiscreteCodes` and `CoDiscreteObstructions` test K-analyticity.
+* `Theorems/PiBaseResolvability`, `SubmaximalCharacter`, `SubmaximalStarCovers`,
+  `SubmaximalStrongStars`, `SubmaximalConsequences`, `SubmaximalExtent`
+  and `SubmaximalLocal` study discrete sets and isolated points.
+* `Spaces/OverlappingShifts`, `CofiniteEarringGroups`, `Operators/DiscreteTailGroups`
+  and `Theorems/DiscreteTailOrder` treat homotopy and discrete tails.
+  `Spaces/FiniteChainSum`, `CofiniteLeftRays`, `Theorems/CountableSaturations`
+  and `FiniteDiscreteFan` study spaces without infinite discrete subspaces.
+
+* `Theorems/SmallStrict`, `StrongKCCovers` and `Spaces/MrowkaSize`
+  study selection principles, compact sets and cardinal bounds.
+  `Spaces/RemainderLevels` and `RemainderLevelCovers` refine the topology
+  of the Stone–Čech remainder. `Spaces/BranchTails` and `BranchTailsCover`
+  distinguish Lindelöf covering properties.
+* `Theorems/QuasiHClosedCutPoints` and `CutPointCovers` give obstructions
+  to cut-point spaces. `Operators/WedgeCuts` and `Spaces/KhalimskyLongLine`
+  construct ordered examples.
+* `Theorems/NodecDensePart`, `NodecFirst`, `NodecQuasiRegular`,
+  `NodecPunctiform`, `NodecDeletion`, `NodecKC`, `NodecSingletonNetwork`
+  and `Spaces/NodecLuzin` concern nowhere dense sets.
+  `Theorems/SubmaximalChoquet`, `SubmaximalComponents`,
+  `SubmaximalMeasurable` and `MeasurableUltrafilter` link submaximality
+  with games, connectedness and measurable cardinals.
+* `Theorems/FiniteDiscreteNetworks`, `FiniteDiscreteChain`,
+  `Operators/FiniteDiscreteTransfers`, `Spaces/CofiniteLeftRayBases`,
+  `UncountableLeftRays`, `UncountableLeftRayCharacter` and
+  `UncountableLeftRayCategory` study networks and chains of open sets.
+  `Theorems/CocountableSquares`, `Spaces/CofiniteCosmallTight` and
+  `CofinalRowsLocal` give further product and tightness tests.
+* `Theorems/PowerfulSums` studies countable powers of sums.
+  `Theorems/DeletedSquareBounds`, `AlmostPPaths` and
+  `Operators/FiniteRemainderOpens` give separation, path and size tests.
+  `Theorems/PointCountableSpread`, `LocalNetworkSpread` and
+  `FiniteDiscreteCofinal` study spaces of small spread.
+* `Theorems/FiniteDiscreteQuasiSober`, `Sobrification`,
+  `FiniteDiscreteRelative`, `Spaces/SoberSelectors` and
+  `SupercontinuumRightOrder` concern finite discrete subspaces,
+  specialization and compact covers.
+* `Theorems/NetworkSingletons`, `CompactRangeTests`, `NodecNetwork`,
+  `NodecLocalNetwork`, `NodecLocalDimension` and
+  `Spaces/PrefixSubmaximal` give local tests for nodec spaces.
+  `Theorems/NodecBoundedRows`, `CutPointBounded`, `NodecStars`,
+  `NodecStarImages`, `CutPointBands` and `NodecStarCover` study
+  cut points and boundedness. Examples include
+  `Spaces/LargeTraceUltrafilter`, `CountableSupportStars`,
+  `CountableSupportCompact`, `TailStars` and `KhalimskyAlpha`.
+  The last uses `Operators/AlphaSelections` and `AlphaFirst`.
+
+* `Theorems/FeebleCountableLayers` obtains a dense countable subcover
+  using a base split into locally countable families. `StarLayerExtent`
+  uses the same layers to control closed discrete sets.
+  `Spaces/BranchStars` separates star compactness from feeble
+  compactness for spaces with a σ-locally finite base.
+  `Spaces/LeastDominating` gives a subspace of Baire space of size
+  𝔡 failing the Menger property.
+* `Theorems/FiniteDiscreteSquare`, `FiniteDiscreteCompactGenerators`
+  and `FiniteDiscreteKCover` concern point-countable bases in spaces
+  without infinite discrete subspaces. `GenericPointsChoquet`,
+  `GenericBases` and `FiniteCellularityGame` study the strong Choquet
+  game. The cut point arguments continue in `NestedSides`,
+  `BandSelections`, `CutPointBounds`, `BandDiscrete`, `BandPi`
+  and `CutPointCovers`.
+* `Spaces/LadderHeights` and `MarkedBranchLevels` start constructions
+  controlling neighbourhoods of compact sets. `Spaces/LambdaBranches`
+  with `Theorems/LambdaPrimePolishImages` uses a λ′-set to separate
+  sequence selection properties from weak base conditions.
+  `Operators/DuplicateStructure`, `DuplicateRefinements`,
+  `AlphaSeparation` and `KatetovMetacompact` give further tests for
+  duplicates and refinements.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

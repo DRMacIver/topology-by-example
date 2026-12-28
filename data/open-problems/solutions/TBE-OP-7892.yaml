@@ -1,16 +1,31 @@
 problem_id: TBE-OP-7892
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op7892
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 5
-notes: Under CH take the pointwise group of continuous integer-valued functions on
-  Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
-  gives hereditary Lindelöfness of the function space. The constant one is in the
-  closure of the countably supported functions but of no countable subfamily. Regularity
-  gives perfect normality. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongSFunctionGroups.op7892
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 5
+    notes: Under CH take the pointwise group of continuous integer-valued functions on
+      Todorčević’s strong S-space. Hereditary separability of finite powers of the domain
+      gives hereditary Lindelöfness of the function space. The constant one is in the
+      closure of the countably supported functions but of no countable subfamily. Regularity
+      gives perfect normality. Consistency of nonexistence remains open.
+  - resolution: proved
+    date: '2026-12-28'
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.lindelof_perfectlyNormal_not_countablyTight
+    points: 5
+    notes: >-
+      The hereditarily Lindelöf group of uncountable tightness in Deklan Webster’s ZFC
+      solution of TBE-OP-9221 already has the required properties, and the solution of
+      TBE-OP-10812 there proves the same group perfectly normal. This award records the
+      resulting answer here, which removes CH from the existence statement. By Evgenii
+      Pavlov’s equivalence it also answers TBE-OP-8566 positively.

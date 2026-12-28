@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2990
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GenericRank.op2990
+forcing_declaration: TopologyByExample.Forcing.continuumGeAlephOmegaIndependentOfZFC
+notes: >-
+  Assume ℵ_ω ≤ 𝔠. A function from the Cantor set to the ordinals up to ω_ω is built by a
+  recursion of length 𝔠 that meets 𝔠 many tests, and it refines the topology of the
+  countable power of the Cantor set by clopen sets. The points whose n-th coordinate has
+  rank below ω_{n+1} for almost all n form a subspace. It is linearly Lindelöf and not
+  Lindelöf, and it is realcompact because it is a submetrizable Tychonoff space of size at
+  most 𝔠. Consistent examples were known before; the case 𝔠 < ℵ_ω remains open here.
+points: 30

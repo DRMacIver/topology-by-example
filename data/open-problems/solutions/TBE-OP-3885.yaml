@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3885
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaEmbedded.op3885
+notes: >-
+  An uncountable Lindelöf P-space has omega_1 disjoint nonempty clopen sets, and a point p
+  such that every neighbourhood of p meets stationarily many of them. If C_p(X) is a
+  subspace of a Lindelöf regular space Y, a recursion of length omega_1 produces a point of
+  Y that is not in the closure of any countable set of functions, since countably many
+  functions are constant on a common neighbourhood of p.
+points: 60

@@ -1,18 +1,41 @@
 problem_id: TBE-OP-0365
-resolution: literature_resolution
-side: consistent_not
-points: 90
-date: "2026-12-26"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0365
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-notes: >-
-  Under Martin's axiom at ℵ₁, record intersections of neighbourhoods at
-  the tips of the branch space over a Q-set of size ℵ₁. Its graph has a
-  point-countable basis and is perfectly normal. The closed discrete
-  tips cannot be separated in the original separable space, so the graph
-  fails even collectionwise Hausdorffness. The positive side is not settled here. Pearl's
-  Classic Problem II credits the failure under MA + ¬CH to J. Silver.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    points: 90
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0365
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    notes: >-
+      Under Martin's axiom at ℵ₁, record intersections of neighbourhoods at
+      the tips of the branch space over a Q-set of size ℵ₁. Its graph has a
+      point-countable basis and is perfectly normal. The closed discrete
+      tips cannot be separated in the original separable space, so the graph
+      fails even collectionwise Hausdorffness. The positive side is not settled here. Pearl's
+      Classic Problem II credits the failure under MA + ¬CH to J. Silver.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op0365_of_principle
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+    notes: >-
+      Consistency here is relative to a supercompact cardinal. In the extension of a model with
+      a supercompact cardinal by that many Cohen reals, every function F assigning natural
+      numbers to pairs of a point and a subset of a set J is controlled by finite sets: a subset
+      z of J can be prescribed on a small finite set while F(x, z) and F(y, z) stay below bounds
+      that depend only on the points and on sizes. Given a discrete family of closed sets in a
+      normal first countable space, let F(x, z) be the index of a basic neighbourhood of x
+      inside the open set that separates the part of the family selected by z from the rest. The
+      bounds then give disjoint neighbourhoods, so every normal first countable space is
+      collectionwise normal, and a space with a point-countable base is first countable. This is
+      Nyikos's theorem (Proc. Amer. Math. Soc. 78 (1980)), proved there from the product measure
+      extension axiom; the use of Cohen reals follows the idea of Dow, Tall and Weiss.
+    points: 90

@@ -1,0 +1,18 @@
+id: 2026-12-28-drmaciver-base-properties-and-compact-tests
+date: "2026-12-28"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-28-0826-4c08355e3
+head_snapshot: 2026-12-28-0935-81f6bb271
+delta_bits_mature: 0.068789
+points: 206
+commit: "81f6bb271"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements (Codex),
+  #2183 and #2184, merged in #2200: base properties, compact and covering implications, small
+  diagonals and calibers. The other pull requests merged in the interval, #2182, #2196 and #2199,
+  add alternative proofs, update journal papers and change guide documents. The counting method
+  did not change.

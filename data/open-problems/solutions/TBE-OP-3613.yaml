@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3613
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LelekCurves.op3613
+notes: >-
+  Let e be a continuous bijection of the line onto a continuum X. By the Baire category
+  theorem and Sierpiński's theorem on countable partitions, either a compact interval of the
+  line contains all limits of its two ends, or, after a reflection, the limit points of one
+  end reach arbitrarily far along the other. Curves of the first kind have no map onto a
+  curve whose one end approaches the whole of the other end, and curves of the second kind
+  have no map onto two copies of a ray joined at their first points, where the ray
+  oscillates towards an arc contained in itself. Both of these real curves are images of
+  chainable continua.
+points: 60

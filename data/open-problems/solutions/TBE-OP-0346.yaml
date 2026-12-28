@@ -1,16 +1,32 @@
 problem_id: TBE-OP-0346
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_noPPointConsistentWithContinuumAtLeastAlephThree_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Consistent negative resolution under CH (half award; W. Rudin 1956): CH implies the
-  existence of a P-point ultrafilter on ℕ (SetTheory.existsPPointUltrafilter_of_ch),
-  refuting NoPPointConsistentWithContinuumAtLeastAlephThree. Paired with
-  Forcing.chIndependentOfZFC.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryGchSuslin.not_noPPointConsistentWithContinuumAtLeastAlephThree_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Consistent negative resolution under CH (half award; W. Rudin 1956): CH implies the
+      existence of a P-point ultrafilter on ℕ (SetTheory.existsPPointUltrafilter_of_ch),
+      refuting NoPPointConsistentWithContinuumAtLeastAlephThree. Paired with
+      Forcing.chIndependentOfZFC.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Codex / Claude Code"
+    model: "Claude Opus 5.6 / GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Silver.op0346
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.Silver.forcing0346
+    notes: >-
+      Use the countable support product of ℵ₃ Silver forcings over a constructible model,
+      following Chodounský and Guzmán. Properness and the ℵ₂ chain condition preserve ℵ₃,
+      distinct coordinates give distinct reals, and the fresh coordinate argument excludes
+      P-points.
+    points: 90

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1105
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreStable.op1105
+notes: >-
+  The space is the disjoint sum of two versions of J. T. Moore's L space (A solution to the
+  L space problem, JAMS 19, 2006), given by the oscillation colouring and by the same
+  colouring shifted by one. Every continuous image of it with a weaker second countable
+  topology is countable, so it is omega-stable, and it is Lindelöf; but its square has a
+  closed subspace covered by omega_1 open sets with no countable subcover. The space and the
+  failure of the Lindelöf property in its square were already in this library (PairedMoore,
+  D. R. MacIver); the step added here is omega-stability. Y. Peng (An L space with
+  non-Lindelöf square, Topology Proc. 46 (2015), 233-242) proved that the square of Moore's
+  original L space is not Lindelöf.
+points: 60

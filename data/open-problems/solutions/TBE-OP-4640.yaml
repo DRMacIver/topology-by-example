@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4640
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MobiSeparable.op4640
+notes: >-
+  Every space of the class is second countable and T₁. Conversely a second countable T₁
+  space embeds in a countable power of the Sierpiński space, which is the open image with
+  compact Hausdorff fibres of a countable power of a sequence with two limits, and that in
+  turn is such an image of a separable metrizable space. Passing to full preimages reaches
+  every space of the class in two steps.
+points: 20

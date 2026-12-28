@@ -1,19 +1,45 @@
 problem_id: TBE-OP-0126
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-19"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallClosedSets.no_dow_example
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  The negative side under CH, due to A. Dow, On initially κ-compact spaces
-  (1985), pp. 103–108. We prove that every first-countable Hausdorff
-  space initially compact at the continuum is compact. Close a set of size
-  at most the continuum under limits and witnesses outside countable unions
-  of basic neighbourhoods. This closed set is compact, and a finite cover
-  avoiding any omitted point contradicts the choice of witnesses. This
-  does not address the opposite consistency result.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallClosedSets.no_dow_example
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      The negative side under CH, due to A. Dow, On initially κ-compact spaces
+      (1985), pp. 103–108. We prove that every first-countable Hausdorff
+      space initially compact at the continuum is compact. Close a set of size
+      at most the continuum under limits and witnesses outside countable unions
+      of basic neighbourhoods. This closed set is compact, and a finite cover
+      avoiding any omitted point contradicts the choice of witnesses. This
+      does not address the opposite consistency result.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.GenericSpace.op0126
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.GenericSpace.hypothesisConsistent
+    notes: >-
+      Formalizes the theorem of I. Juhász, P. Koszmider and L. Soukup that there is consistently
+      a first countable, initially omega_1-compact Hausdorff space that is not compact.
+      Conditions consist of a finite approximation of sets H(alpha,n) of points below alpha, for
+      alpha in a well-order of the size of the successor of the continuum, and a countable side
+      condition carrying a colouring of pairs by countable ordinals. The generic sets give a
+      topology on the product of the well-order with the Cantor set in which each set H(alpha,0)
+      times the Cantor set is compact and open, so the space is locally compact and Hausdorff.
+      Every point is the intersection of countably many open and closed sets, which gives first
+      countability. A counting and amalgamation argument for conditions shows that every
+      sequence of points in the extension has unboundedly many terms in one of the compact sets,
+      so every open cover with at most aleph_1 members has a finite subcover. The space is not
+      compact because the well-order has no largest element. The hypothesis of the theorem
+      states the combinatorial properties of the generic sets, and a generic extension of a
+      countable transitive model satisfies it.
+    points: 90

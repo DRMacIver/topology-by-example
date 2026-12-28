@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2707
+resolution: literature_resolution
+side: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RelativelyCompact.op2707
+notes: >-
+  The answer is known: K. P. Hart and J. Vermeer, Non-Tychonoff e-compactifiable spaces,
+  Proc. Amer. Math. Soc. 89 (1983), 725–729. The counterexample formalized here is a
+  different one. In a power of the one-point compactification of an uncountable discrete
+  set, with alternate coordinates restricted to a countable subset, the sequences with at
+  most two finite coordinates, at consecutive places, form a compact set. Without the
+  constant sequence at infinity, a continuous function that vanishes on the first edge is
+  small somewhere on every later edge. Countably many copies of this set together with a
+  unit interval, which is the limit of the rescaled numbers of the edges, give the Hausdorff
+  space. The regular subspace consists of the copies without the constant sequences and of
+  the end point 1 of the interval.
+points: 60
