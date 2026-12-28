@@ -232,6 +232,55 @@ def record(answers, theory, profiles, assumption='', *, check_exclusions=True):
     return keys, support
 
 
+class _ConditionalProfiles:
+    """Reclose unconditional profiles once per distinct set of relevant extra clauses.
+
+    A clause already true on a profile puts no constraint on its completions.
+    Other clauses must be considered jointly, even if none propagates by itself.
+    Only a strict extension of the original closure can answer a missing query.
+    """
+
+    def __init__(self, theory, closed, support):
+        self.base = frozenset(theory.rules)
+        self.closed = closed
+        self.support = support
+        self.bits = {}
+        self.relevant = [0] * len(closed)
+        self.cache = {}
+
+    def _bit(self, clause, literals):
+        if clause not in self.bits:
+            bit = self.bits[clause] = 1 << len(self.bits)
+            satisfied = 0
+            for n in clause:
+                satisfied |= self.support.get(literals[n], 0)
+            # Bit i in the support index refers to the ith unconditional profile.
+            packed = satisfied.to_bytes((len(self.closed) + 7) // 8, 'little')
+            for i in range(len(self.closed)):
+                if not packed[i // 8] & (1 << (i % 8)):
+                    self.relevant[i] |= bit
+        return self.bits[clause]
+
+    def strengthened(self, theory):
+        """Return only changes. Guarded facts about particular spaces are added separately."""
+        extra = 0
+        for clause in theory.rules.keys() - self.base:
+            extra |= self._bit(clause, theory.literals)
+        changes = {}
+        if extra:
+            for i, (key, facts) in enumerate(self.closed.items()):
+                active = self.relevant[i] & extra
+                if not active:
+                    continue
+                index = (i, active)
+                if index not in self.cache:
+                    inferred = theory.consequences(facts, key)
+                    self.cache[index] = inferred - facts if inferred != facts else None
+                if delta := self.cache[index]:
+                    changes[key] = facts | delta
+        return changes
+
+
 def _signed_solutions(entries, *directories):
     """Recover the polarity of older literature awards only from explicit signatures.
 
@@ -333,8 +382,13 @@ def supplemental_rules(variables, profiles, directory):
     return clauses
 
 
-def recipes(content):
-    """Unconditional and conditional study witnesses, deduplicated by hypothesis."""
+_MEASURABLE = ('measurable cardinal',)
+
+
+def recipes(content, conditional_extra=()):
+    """Study and extra witnesses, kept separate for each set of hypotheses."""
+    from .construction_queries import parse_recipe
+    from .content import axiom_closure, consistency_covered
     from .sparse_studies import solution_ids
     result = defaultdict(set)
     for study in content.slices.values():
@@ -345,7 +399,45 @@ def recipes(content):
                     result[()].add(key)
             for row in study.sparse.conditional_recipes:
                 result[tuple(sorted(row.axioms))].add(row.recipe)
+    for requirements, key in conditional_extra:
+        context = tuple(sorted(requirements))
+        if context != _MEASURABLE:
+            if (not context or len(set(context)) != len(context)
+                    or any(lit.removeprefix('~') not in content.axioms for lit in context)):
+                raise ValueError(f'Invalid assumptions for {key}: {context}')
+            axioms = axiom_closure(content, context)
+            if any('~' + a in axioms for a in axioms) or not consistency_covered(content, context):
+                raise ValueError(f'No joint consistency for {key}: {context}')
+        parse_recipe(key)
+        result[context].add(key)
     return result
+
+
+def _quotient_transfers(content, axioms):
+    """Which blow-ups preserve which properties via a common Kolmogorov quotient?
+
+    Use the same bridge as the counting engine. An equivalence with the
+    quotient transfers either sign even when the operand is not T₀. A
+    one-way theorem or a theorem with a side condition does not suffice.
+    """
+    from .profile_dag import SAME_QUOTIENT
+
+    bridge = content.theorems.get(SAME_QUOTIENT)
+    if (bridge is None or bridge.status != 'lean' or bridge.axioms or bridge.conditions
+            or bridge.lean != 'TopologyByExample.blowUps_separationQuotient'):
+        return set(), set()
+    operators = set(bridge.concerns.get('operators', ())) - {'kolmogorov-quotient'}
+    # The same equivalence can be written as an iff-all rule or as two
+    # clauses, sometimes in a theorem about several different properties.
+    clauses = {frozenset(clause)
+               for t in content.transfers('kolmogorov-quotient', axioms) if t.status == 'lean'
+               for clause in t.clauses if len(clause) == 2 and not t.clause_conditions(clause)}
+    properties = {
+        p for p, prop in content.properties.items() if prop.lean_invariant
+        and all(frozenset({('arg1', p, sign), ('result', p, not sign)}) in clauses
+                for sign in (True, False))
+    }
+    return operators, properties
 
 
 def constructions(content, theory, profiles, expressions, axioms=()):
@@ -358,6 +450,7 @@ def constructions(content, theory, profiles, expressions, axioms=()):
     from .construction_queries import parse_recipe
     from .frontier import Node, _Bits, _CandidateEvaluator
 
+    blowups, preserved = _quotient_transfers(content, axioms)
     bits = _Bits(content)
     evaluator = _CandidateEvaluator(content, tuple(axioms), 'lean', bits)
     positions = {(p, yes): 2 * i + int(not yes) for p, i in bits.prop.items() for yes in (True, False)}
@@ -375,10 +468,13 @@ def constructions(content, theory, profiles, expressions, axioms=()):
             operator = content.operators.get(op)
             if not operator or operator.stub or operator.arity != len(args):
                 raise ValueError(f'Invalid operator or arity in {expr}')
-            state = evaluator.apply(op, tuple(visit(arg)[0] for arg in args))
+            inputs = tuple(visit(arg) for arg in args)
+            state = evaluator.apply(op, tuple(node for node, _ in inputs))
             if state is None:
                 raise ValueError(f'Inconsistent or unsupported transfer for {expr}')
             facts = set()
+            if op in blowups and len(inputs) == 1:
+                facts.update(lit for lit in inputs[0][1] if lit[0] in preserved)
             while state:
                 bit = state & -state
                 facts.add(literals[bit.bit_length() - 1])
@@ -482,6 +578,8 @@ _LARGE_SPACES = {
     'dyadic': ('BelowMeasurable.exists_dyadic', ('dyadic',)),
     'cube': ('BelowMeasurable.exists_cube', ('compact', 't2', 'path-connected')),
     'cofinite': ('BelowMeasurable.exists_cofinite', ('has-cofinite-topology',)),
+    'ultrafilter': ('BelowMeasurable.exists_ultrafilter',
+                    ('door', 't1', 'hyperconnected', 'p-space', 'compact-bounded')),
     'uniquely-homogeneous': ('SharpCayley.exists_not_below', ('uniquely-homogeneous',)),
 }
 
@@ -510,7 +608,7 @@ def _measurable_examples(content):
     return examples
 
 
-def _measurable_profiles(content, theory, profiles):
+def _measurable_profiles(content, theory, profiles, extra=()):
     """Build in the measurable context without leaking the operands into ZFC."""
     examples = _measurable_examples(content)
     recipes = {
@@ -521,6 +619,7 @@ def _measurable_profiles(content, theory, profiles):
         'product(circle,existence-indiscrete-above-measurable)',
         'attached-lines(existence-cofinite-above-measurable)',
     }
+    recipes.update(extra)
     return examples | constructions(content, theory, profiles | examples, recipes)
 
 
@@ -534,7 +633,7 @@ def _counting_rules(variables, cnf):
 
 
 def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspect_profiles=None,
-             counting=None, conditional=True):
+             counting=None, conditional=True, conditional_extra=()):
     """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs.
 
     Supply the counting CNF to include its checked facts (e.g. finite-space
@@ -552,7 +651,8 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
     possible, excluded = catalogue_evidence(content, variables, profiles, rules)
     if counting is not None:
         rules.extend(_counting_rules(variables, counting))
-    expressions = recipes(content)
+    expressions = recipes(content, conditional_extra)
+    large = expressions.pop(_MEASURABLE, ())
     expressions[()].update(extra)
     answers = {q: Answer() for q in (assignments(content.properties) if queries is None else queries)}
     with closing(_joint_theory(content, variables, rules, guards)) as theory:
@@ -562,7 +662,6 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         keys, support = record(answers, theory, profiles)
         if inspect_profiles is not None:
             inspect_profiles(theory, keys, support, answers)
-        del keys, support
         if not conditional:
             link_open_questions(answers, content.open_problems.values())
             return answers
@@ -572,9 +671,10 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         small = variables['below-measurable']
         # The two directions of BelowMeasurable.iff_no_measurable_subset. The
         # existence of a measurable cardinal has no relative consistency claim.
-        record(remaining, theory, _measurable_profiles(content, theory, profiles),
-               'measurable cardinal', check_exclusions=False)
-        closed = {k: theory.consequences(row, k) for k, row in profiles.items()}
+        record(remaining, theory, _measurable_profiles(content, theory, profiles, large),
+               _MEASURABLE[0], check_exclusions=False)
+        closed = {k: theory.consequences(profiles[k], k) for k in keys}
+        index = _ConditionalProfiles(theory, closed, support)
         with closing(Theory(variables, [*rules, ('BelowMeasurable.iff_no_measurable_subset', [small])])) as sub:
             record(remaining, sub, closed, '~measurable cardinal')
     guarded = conditional_profiles(content)
@@ -593,7 +693,7 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
                 for key, facts in rows.items():
                     changed.setdefault(key, set(closed.get(key, ()))).update(facts)
         relevant = [t for t in content.theorems.values() if t.axioms and set(t.axioms) <= axioms]
-        if not (changed or relevant or context in expressions or context[0] in guards):
+        if not (changed or relevant or context in expressions or axioms.intersection(guards)):
             continue
         _, more = canonical_rules(content, axioms) if relevant else (None, [])
         for ax in sorted(axioms):
@@ -601,9 +701,9 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         with closing(Theory(variables, rules + more)) as sub:
             available = closed | changed
             built = constructions(content, sub, available, expressions.get(context, ()), sorted(axioms))
-            # A guarded rule can strengthen even a completely unconditional profile.
-            support = available if context in {('ch',), ('~ch',)} else changed
-            record(remaining, sub, support | built, ','.join(context), check_exclusions=bool(more))
+            stronger = index.strengthened(sub)
+            record(remaining, sub, stronger | changed | built, ','.join(context),
+                   check_exclusions=bool(more))
     link_open_questions(remaining, content.open_problems.values())
     return answers
 

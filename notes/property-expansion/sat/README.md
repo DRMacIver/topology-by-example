@@ -94,6 +94,20 @@ it intersects the witnesses for $P$, $Q$ and $\neg R$, so all three
 signs must hold on one space. If there is no witness, it checks whether
 the three signs together contradict the theory. The follow-up searches
 for conditional evidence, keeping distinct consistency hypotheses separate.
+It applies guarded implications to ordinary examples as well as spaces
+with additional facts under the given hypotheses. To reuse a calculation
+for one space in two contexts, discard any extra clause already satisfied
+by a known literal of the space. If the remaining clauses coincide, the
+two theories have exactly the same completions of that profile. The search
+checks these clauses jointly, including deductions that require a case split.
+
+With `--split`, the audit also writes `slice-evidence.tsv`. Each entry
+refers to a data row of `slice.csv`, numbered from one after the header.
+The search includes all the signs in that row and the positive split
+properties together. A partial example or a pair of different examples
+covering complementary sets of coordinates does not suffice. A
+conditional exclusion applies only under the stated assumptions.
+The `status` field of `slice.csv` still records direct witnesses in ZFC.
 
 The [projection](../../../src/topology_by_example/sat_projection.py)
 forgets one variable at a time. If its incident clauses are $x\lor A_i$
@@ -112,12 +126,16 @@ From the repository root, after the usual catalogue checks, run
 uv run python -m topology_by_example.implication_audit \
   --properties notes/property-expansion/properties.txt \
   --recipes notes/property-expansion/sat/recipes.txt \
+  --conditional-recipes notes/property-expansion/sat/conditional-recipes.tsv \
   --split compact t2 --out work/recent-audit
 ```
 
 This also produces `signed-pairs.csv` with all four signs for every pair,
 `open.csv` with the conditional evidence for every outstanding implication,
-and a witness index. To find a space refuting an implication, request
+and a witness index. For two premises, `paired-open.tsv` groups open
+conclusions by status and shows one example and one exclusion when
+available, each with its own assumptions. The full list of contexts
+is in `open.csv`. To find a space refuting an implication, request
 the premises and the negation of the conclusion. For instance,
 
 ```sh
@@ -135,6 +153,39 @@ uv run python -m topology_by_example.sat_projection \
   --properties notes/property-expansion/properties.txt \
   --split compact t2 --out work/recent-audit/projection.cnf
 ```
+
+## Finding finite sums
+
+Use the witness index from the same checkout to look for a space with
+any specified signs on the 83 properties. For instance,
+
+```sh
+uv run python -m topology_by_example.sum_profiles --audit work/recent-audit \
+  --example star-compact nodec '~countably-many-clopen-sets' '~quasi-h-closed'
+```
+
+can use the disjoint sum of [apex rows](../../../content/spaces/apex-rows/index.md)
+and [tail stars](../../../content/spaces/tail-stars/index.md).
+To count all complete assignments obtained directly or by this search,
+and export them as bit strings in the order given on the first line, run
+
+```sh
+uv run python -m topology_by_example.sum_profiles --audit work/recent-audit \
+  --split compact t2 --write work/recent-audit/sums.txt
+```
+
+The [search](../../../src/topology_by_example/sum_profiles.py) first
+checks rules for binary sums of nonempty spaces. For example, each
+summand must be compact to give a compact sum, but **one** noncompact
+summand suffices to give a noncompact sum. We can use that fact even
+if we know nothing about compactness of the other summands. Some
+positive conclusions have an extra hypothesis. To preserve powerful
+Lindelöfness it suffices that each summand after the first be compact.
+
+The resulting count is a lower bound on the number of realisable
+assignments. The search uses only unconditional examples and these
+sufficient rules. A failed search leaves the question open unless
+there is a separate proof of impossibility.
 
 The [research log](research.md) gives earlier counts on the pair theory
 alone. Relative to its fourth calculation, the counting theory adds the

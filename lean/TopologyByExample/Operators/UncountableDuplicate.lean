@@ -8,6 +8,7 @@ module
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.VolterraSpaces
+public import TopologyByExample.Theorems.SmallDiagonalLimits
 public import TopologyByExample.Theorems.DenseSets
 public import TopologyByExample.Theorems.DeltaSetSpaceFibres
 public import TopologyByExample.Theorems.WeaklySigmaDiscreteSum
@@ -136,6 +137,18 @@ private theorem finite_omissions {U : Set (Space X)} (ho : IsOpen U) {x : X}
   change ((label (label.symm (x, r))).1, ↑(label.symm (x, r))) ∈ V
   rw [Equiv.apply_symm_apply]
   exact hm
+
+/-- Every row of leaves is uncountable and converges cofinitely to its root. -/
+theorem not_smallDiagonal [Nonempty X] : ¬ SmallDiagonal (Space X) := by
+  intro h
+  obtain ⟨x⟩ := ‹Nonempty X›
+  let f (r : ℝ) := leaf (label.symm (x, r))
+  have hi : Function.Injective f := fun _ _ he ↦
+    congrArg Prod.snd (label.symm.injective (coe_injective (congrArg tag he)))
+  have ht : Tendsto f cocountable (𝓝 (root x)) :=
+    (nhds_basis_opens _).tendsto_right_iff.mpr fun _ hv ↦
+      mem_cocountable.mpr (finite_omissions hv.2 hv.1).countable
+  exact not_countable (h.countable_of_tendsto ht hi)
 
 /-- A nonempty Gδ always meets a private row of leaves. -/
 theorem exists_leaf {A : Set (Space X)} (hg : IsGδ A) (ha : A.Nonempty) :

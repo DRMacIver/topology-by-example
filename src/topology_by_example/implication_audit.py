@@ -99,6 +99,38 @@ def _case_evidence(path: Path, answers: Mapping[Assignment, Answer]) -> None:
                              json.dumps(data[ax]), json.dumps(data['~' + ax])])
 
 
+_EVIDENCE_FIELDS = ('example_under', 'example', 'excluded_under', 'exclusion_rules',
+                    'open_problems', 'literature')
+
+
+def _evidence(a: Answer) -> tuple[str, ...]:
+    """Give one representative on each available side, preserving its hypotheses."""
+    def representative(evidence):
+        # Prefer a single hypothesis, then a shorter explanation.
+        return min(evidence, key=lambda a: (a.count(','), len(evidence[a]), len(a), a), default='')
+
+    ex, no = representative(a.examples), representative(a.refutations)
+    return (a.status, ex, a.examples.get(ex, ''), no, ' | '.join(a.refutations.get(no, ())),
+            ' '.join(a.open_problems), ' '.join(a.literature))
+
+
+def _paired_questions(path: Path, rows: Sequence[Row], answers: Mapping[Assignment, Answer]) -> None:
+    """Group open conclusions with the same premises and a sample of evidence on each side."""
+    with path.open('w', encoding='utf8', newline='') as out:
+        writer = csv.writer(out, delimiter='\t', lineterminator='\n')
+        writer.writerow(['premises', 'open_conclusions', 'counterexample_status', *_EVIDENCE_FIELDS])
+        for raw in rows:
+            if len(raw.premises) != 2:
+                continue
+            row = _resolve_cases(raw, answers)
+            groups = {}
+            for lit in sorted(row.pending):
+                a = answers[_counterexample(row.premises, lit)]
+                groups.setdefault(_evidence(a), []).append(_name(lit))
+            for evidence, conclusions in groups.items():
+                writer.writerow([' '.join(row.premises), ' '.join(conclusions), *evidence])
+
+
 def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, Answer],
            properties: Iterable[str], focus: Sequence[str]) -> dict:
     """Record signed consequences as increments over single-premise consequences."""
@@ -107,6 +139,7 @@ def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, An
     n = len(set(properties))
     totals = Counter()
     _case_evidence(directory / 'cases.csv', answers)
+    _paired_questions(directory / 'paired-open.tsv', rows, answers)
     with (directory / 'implications.tsv').open('w', encoding='utf8', newline='') as out, \
             (directory / 'open.csv').open('w', encoding='utf8', newline='') as gaps:
         writer = csv.writer(out, delimiter='\t', lineterminator='\n')
@@ -181,7 +214,8 @@ def _save_profiles(path: Path, coords: Sequence[str], rows: Iterable[int],
 
 
 def projection(directory: Path, source: TheoryCNF, focus: Sequence[str], split: Sequence[str],
-               keys: Sequence[str], support: Mapping[Literal, int], limit: int) -> dict:
+               keys: Sequence[str], support: Mapping[Literal, int], limit: int, *,
+               slice_rows: dict[Assignment, Answer] | None = None) -> dict:
     """Produce the symbolic projection and enumerate the all-positive slice if requested."""
     coords = [*focus, *split]
     reduced = project_zfc(source, coords)
@@ -202,8 +236,26 @@ def projection(directory: Path, source: TheoryCNF, focus: Sequence[str], split: 
         if not examples.keys() <= set(rows):
             raise RuntimeError('Witness absent from the projected slice')
         _save_profiles(directory / 'slice.csv', focus, rows, examples)
+        if slice_rows is not None:
+            # Use exactly the order of slice.csv. A witness must cover all coordinates
+            # together, including the split literals suppressed in that file.
+            for mask in sorted(rows):
+                q = tuple(sorted((p, bool((mask | fixed) & (1 << i))) for i, p in enumerate(coords)))
+                slice_rows[q] = Answer(examples={'': examples[mask]} if mask in examples else {})
         stats.update(slice=list(split), slice_complete=len(examples), slice_candidates=len(rows))
     return stats
+
+
+def slice_evidence(path: Path, rows: Iterable[Assignment], answers: Mapping[Assignment, Answer]) -> dict:
+    """Number the positive-slice profiles from one, keeping the unconditional table separate."""
+    counts = Counter()
+    with path.open('w', encoding='utf8', newline='') as out:
+        writer = csv.writer(out, delimiter='\t', lineterminator='\n')
+        writer.writerow(['slice_row', 'status', *_EVIDENCE_FIELDS])
+        for i, q in enumerate(rows, 1):
+            writer.writerow([i, *_evidence(answers[q])])
+            counts[answers[q].status] += 1
+    return dict(sorted(counts.items()))
 
 
 def write_index(path: Path, keys: Sequence[str], support: Mapping[Literal, int],
@@ -225,6 +277,21 @@ def witness(path: Path, literals: Sequence[str]) -> str | None:
     return data['examples'][(hits & -hits).bit_length() - 1] if hits else None
 
 
+def conditional_recipes(path: Path) -> Iterable[tuple[tuple[str, ...], str]]:
+    """Read one explicit, nonempty context per extra construction."""
+    with path.open(encoding='utf-8', newline='') as stream:
+        rows = csv.reader(stream, delimiter='\t')
+        if next(rows, None) != ['assumptions', 'recipe']:
+            raise ValueError(f'{path}: expected assumptions and recipe columns')
+        for i, row in enumerate(rows, 2):
+            if len(row) != 2 or not row[1].strip():
+                raise ValueError(f'{path}:{i}: expected assumptions and a recipe')
+            terms = tuple(s.strip() for s in row[0].split(','))
+            if not all(terms):
+                raise ValueError(f'{path}:{i}: empty assumption')
+            yield terms, row[1].strip()
+
+
 def main() -> None:
     from argparse import ArgumentParser
 
@@ -237,6 +304,8 @@ def main() -> None:
     mode.add_argument('--properties', type=Path, help='whitespace-separated property IDs')
     mode.add_argument('--example', nargs='+', help='query the existing index for one signed conjunction')
     parser.add_argument('--recipes', type=Path, action='append', help='add a list of construction recipes')
+    parser.add_argument('--conditional-recipes', type=Path,
+                        help='add a TSV of assumptions and recipes for the conditional search')
     parser.add_argument('--split', nargs='*', default=[], help='retain these properties and list the positive slice')
     parser.add_argument('--limit', type=int, default=10000, help='maximum slice size')
     parser.add_argument('--zfc-only', action='store_true', help='omit the follow-up on conditional evidence')
@@ -263,20 +332,29 @@ def main() -> None:
     counting = extract_theory_cnf(content)
     rows = []
     summary = {}
+    slice_rows = {}
 
     def inspect(theory, keys, support, answers):
         summary['profiles'] = len(keys)
         write_index(index, keys, support, content.properties)
         summary['projection'] = projection(args.out, counting, focus, args.split,
-                                           keys, support, args.limit)
+                                           keys, support, args.limit, slice_rows=slice_rows)
         rows.extend(implications(theory, support, content.properties, focus, answers))
+        pending = [q for q, a in slice_rows.items() if q not in answers and a.unresolved]
+        for q, rules in theory.refutations(pending):
+            slice_rows[q].refutations[''] = rules
+        for q, a in slice_rows.items():
+            answers.setdefault(q, a)
 
-    answers = coverage(content, extra=extra, queries=queries, progress=print,
+    guarded = conditional_recipes(args.conditional_recipes) if args.conditional_recipes else ()
+    answers = coverage(content, extra=extra, conditional_extra=guarded, queries=queries, progress=print,
                        inspect_profiles=inspect, counting=counting, conditional=not args.zfc_only)
     pairs = {q: a for q, a in answers.items() if len(q) == 2}
     write_csv(args.out / 'signed-pairs.csv', pairs)
     summary['conditional_search'] = not args.zfc_only
     summary['signed_pairs'] = dict(Counter(a.status for a in pairs.values()))
+    if args.split:
+        summary['slice_evidence'] = slice_evidence(args.out / 'slice-evidence.tsv', slice_rows, answers)
     summary['implications'] = report(args.out, rows, answers, content.properties, focus)
     text = json.dumps(summary, indent=2, sort_keys=True)
     (args.out / 'summary.json').write_text(text + '\n')
