@@ -357,6 +357,24 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `UncountableLeftRayCategory` study networks and chains of open sets.
   `Theorems/CocountableSquares`, `Spaces/CofiniteCosmallTight` and
   `CofinalRowsLocal` give further product and tightness tests.
+* `Theorems/PowerfulSums` studies countable powers of sums.
+  `Theorems/DeletedSquareBounds`, `AlmostPPaths` and
+  `Operators/FiniteRemainderOpens` give separation, path and size tests.
+  `Theorems/PointCountableSpread`, `LocalNetworkSpread` and
+  `FiniteDiscreteCofinal` study spaces of small spread.
+* `Theorems/FiniteDiscreteQuasiSober`, `Sobrification`,
+  `FiniteDiscreteRelative`, `Spaces/SoberSelectors` and
+  `SupercontinuumRightOrder` concern finite discrete subspaces,
+  specialization and compact covers.
+* `Theorems/NetworkSingletons`, `CompactRangeTests`, `NodecNetwork`,
+  `NodecLocalNetwork`, `NodecLocalDimension` and
+  `Spaces/PrefixSubmaximal` give local tests for nodec spaces.
+  `Theorems/NodecBoundedRows`, `CutPointBounded`, `NodecStars`,
+  `NodecStarImages`, `CutPointBands` and `NodecStarCover` study
+  cut points and boundedness. Examples include
+  `Spaces/LargeTraceUltrafilter`, `CountableSupportStars`,
+  `CountableSupportCompact`, `TailStars` and `KhalimskyAlpha`.
+  The last uses `Operators/AlphaSelections` and `AlphaFirst`.
 
 ### Quadratic dynamics and plane continua
 

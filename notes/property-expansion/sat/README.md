@@ -126,6 +126,7 @@ From the repository root, after the usual catalogue checks, run
 uv run python -m topology_by_example.implication_audit \
   --properties notes/property-expansion/properties.txt \
   --recipes notes/property-expansion/sat/recipes.txt \
+  --conditional-recipes notes/property-expansion/sat/conditional-recipes.tsv \
   --split compact t2 --out work/recent-audit
 ```
 
@@ -152,6 +153,39 @@ uv run python -m topology_by_example.sat_projection \
   --properties notes/property-expansion/properties.txt \
   --split compact t2 --out work/recent-audit/projection.cnf
 ```
+
+## Finding finite sums
+
+Use the witness index from the same checkout to look for a space with
+any specified signs on the 83 properties. For instance,
+
+```sh
+uv run python -m topology_by_example.sum_profiles --audit work/recent-audit \
+  --example star-compact nodec '~countably-many-clopen-sets' '~quasi-h-closed'
+```
+
+can use the disjoint sum of [apex rows](../../../content/spaces/apex-rows/index.md)
+and [tail stars](../../../content/spaces/tail-stars/index.md).
+To count all complete assignments obtained directly or by this search,
+and export them as bit strings in the order given on the first line, run
+
+```sh
+uv run python -m topology_by_example.sum_profiles --audit work/recent-audit \
+  --split compact t2 --write work/recent-audit/sums.txt
+```
+
+The [search](../../../src/topology_by_example/sum_profiles.py) first
+checks rules for binary sums of nonempty spaces. For example, each
+summand must be compact to give a compact sum, but **one** noncompact
+summand suffices to give a noncompact sum. We can use that fact even
+if we know nothing about compactness of the other summands. Some
+positive conclusions have an extra hypothesis. To preserve powerful
+Lindelöfness it suffices that each summand after the first be compact.
+
+The resulting count is a lower bound on the number of realisable
+assignments. The search uses only unconditional examples and these
+sufficient rules. A failed search leaves the question open unless
+there is a separate proof of impossibility.
 
 The [research log](research.md) gives earlier counts on the pair theory
 alone. Relative to its fourth calculation, the counting theory adds the
