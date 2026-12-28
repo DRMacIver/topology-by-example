@@ -3,7 +3,7 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11719,
+  "total_problems": 11720,
   "total_modules": 83,
   "total_new_definitions": 195,
   "summary": {
@@ -11,15 +11,15 @@
       "S": 96,
       "A": 972,
       "B": 5578,
-      "C": 5073
+      "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10704,
+      "Type A (ZFC)": 10705,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4878,
+      "literature": 4879,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -28,7 +28,7 @@
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1181,
-      "Wave 3 (Monographs)": 1029,
+      "Wave 3 (Monographs)": 1030,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
     },
     "by_domain": {
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2633
+        "count": 2634
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 23
+        "count": 24
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -37109,8 +37109,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 138, p. 386",
-      "axioms_or_forcing_note": "ZFC open problem; Przymusiński constructed spaces for k = m (and consistent examples), while the general ZFC pair (k, m) remains open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The construction works in ZFC for every pair of positive integers k ≤ m. Przymusiński’s Handbook chapter Products of normal spaces (remark after Example 4.14, p. 808) reports the case k = m.",
+      "status_notes": "Settled for all positive integers k ≤ m: there is a Tychonoff space whose Lindelöf powers among the positive finite powers stop at k and whose paracompact powers stop at m. The printed problem takes k ≤ m ≤ ω and asks for X^n to be paracompact exactly when n < m and Lindelöf exactly when n < k. The case m = ω with finitely many Lindelöf powers is TBE-OP-11770.",
       "rank": 1194,
       "id": "TBE-OP-1194"
     },
@@ -336569,6 +336569,38 @@
       "literature_search": "A brief search on 2026-12-28 found no paper on interior gaps later than the source.",
       "follow_up_to": "TBE-OP-0767",
       "model_question": "consistent"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.PrzymusinskiAllFinitePowersParacompactExactLindelofPowers",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 358,
+      "wave": "Wave 3 (Monographs)",
+      "title": "Spaces with all finite powers paracompact, not the countable power, and Lindelöf powers up to k",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 70,
+      "tier": "C",
+      "statement_prose": "For every positive integer k, does there exist a Tychonoff space X such that X^n is paracompact for every finite n, the countable power of X is not paracompact, and for positive integers n the power X^n is Lindelöf if and only if n ≤ k?",
+      "standing_assumptions": [
+        "Tychonoff space X",
+        "Positive integer k"
+      ],
+      "origin_authors": [
+        "T. C. Przymusiński"
+      ],
+      "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
+      "locator": "Houston Problem Book, Problem 138, p. 386 (the case m = ω; follow-up to TBE-OP-1194)",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "Follow-up to TBE-OP-1194, which covers finite m. The printed problem takes k ≤ m ≤ ω and asks for X^n to be paracompact exactly when n < m and Lindelöf exactly when n < k. The case where k = m = ω is Przymusiński’s Example 2.6 in the Handbook of Set-Theoretic Topology, Ch. 18.",
+      "rank": 11723,
+      "id": "TBE-OP-11770",
+      "difficulty": "D2",
+      "difficulty_reason": "The construction for finite m in TBE-OP-1194 may extend to infinitely many components of the second kind.",
+      "literature_search": "A brief search on 2026-12-28 found no published answer. Przymusiński’s 1980 paper on normality and paracompactness in finite and countable products could not be consulted.",
+      "follow_up_to": "TBE-OP-1194"
     }
   ],
   "legacy_points": {

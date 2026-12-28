@@ -350,4 +350,15 @@ def BorelOrderSpectrumHasInteriorGap : Prop :=
         (∀ j < δ, ∃ B : Set X, IsBorelSet B ∧ B ∉ L j)
     Attained γ ∧ ¬ Attained α ∧ Attained β
 
+/-- The case `m = ω` of Przymusiński's question on powers
+[cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 138, p. 386; Type A (ZFC)].
+For every positive `k`, is there a Tychonoff space all of whose finite powers are paracompact,
+whose countable power is not paracompact, and whose Lindelöf positive finite powers are exactly
+the first `k`? TBE-OP-1194 is the case of finite `m`. -/
+def PrzymusinskiAllFinitePowersParacompactExactLindelofPowers : Prop :=
+  ∀ k : ℕ, 1 ≤ k →
+    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧
+      (∀ n : ℕ, ParacompactSpace (Fin n → X)) ∧ ¬ ParacompactSpace (ℕ → X) ∧
+      (∀ n : ℕ, 1 ≤ n → (LindelofSpace (Fin n → X) ↔ n ≤ k))
+
 end TopologyByExample.OpenProblems.SourceVariants
