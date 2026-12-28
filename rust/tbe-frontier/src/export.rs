@@ -287,6 +287,14 @@ conditions. A NO answer requires a contradiction in ZFC. An INDEPENDENT
 answer requires relative consistency in both directions. Record UNSOLVED
 when an attempt yields no such argument. The archive contains no answer key.
 
+For a question `P`, the repository's `verify-answers` checks a Lean proof
+of `P` for YES, `¬ P` for NO, or
+`Nonempty (TopologyByExample.Forcing.IndependentOfZFC P)` for INDEPENDENT.
+The last certificate gives a sentence equivalent to `P` in the ambient
+universe of sets and countable transitive models of ZFC in which that
+sentence holds and fails. A proof in Lean's type theory is distinct
+from a derivation in the formal calculus of ZFC.
+
 ## Scope
 
 These are gaps in a particular library and bounded search. Other arguments
@@ -299,8 +307,9 @@ of a proposition does not resolve it.
 * Mathlib revision `{mathlib}`
 * Shadow overlay used — {shadow}
 
-`manifest.json` records provenance and SHA-256 checksums for the seven
-other files. See `LICENSE` and `CITATION.bib` for reuse. Keep `CANARY.txt`
+`manifest.json` records provenance, the BLAKE3 digest of the compiled
+pool and SHA-256 checksums for the seven other files.
+See `LICENSE` and `CITATION.bib` for reuse. Keep `CANARY.txt`
 with the dataset to help detect training contamination.
 
 Gemini (Google) and Codex (OpenAI) contributed to this dataset under the

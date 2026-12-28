@@ -432,6 +432,16 @@ fn run() -> Result<(), String> {
             if has_flag(rest, "--skip-op-sweep") {
                 cfg.run_operator_sweep = false;
             }
+            if has_flag(rest, "--deep-query") {
+                if !cfg.run_query_screen {
+                    return Err("--deep-query conflicts with --skip-query".into());
+                }
+                cfg.query_depth = cfg.deep_depth;
+                cfg.query_max_nodes = cfg.deep_max_nodes;
+                cfg.query_max_candidates = cfg.deep_max_candidates;
+                cfg.query_max_prover_nodes = cfg.deep_max_prover_nodes;
+                cfg.query_timeout_ms = cfg.deep_timeout_ms;
+            }
             if let Some(d) = get_arg(rest, "--query-depth").and_then(|s| s.parse().ok()) {
                 cfg.query_depth = d;
             }
@@ -664,22 +674,23 @@ fn run() -> Result<(), String> {
             }
             let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
             let kb = load_checked_kb(rest, &pool)?;
+            let defaults = ScreenConfig::default();
             let budget = SearchBudget {
                 max_construction_depth: get_arg(rest, "--depth")
                     .and_then(|s| s.parse().ok())
-                    .unwrap_or(4),
+                    .unwrap_or(defaults.deep_depth),
                 max_construction_nodes: get_arg(rest, "--max-nodes")
                     .and_then(|s| s.parse().ok())
-                    .unwrap_or(4096),
+                    .unwrap_or(defaults.deep_max_nodes),
                 max_candidates_per_var: get_arg(rest, "--max-candidates")
                     .and_then(|s| s.parse().ok())
-                    .unwrap_or(1500),
+                    .unwrap_or(defaults.deep_max_candidates),
                 max_prover_nodes: get_arg(rest, "--max-prover-nodes")
                     .and_then(|s| s.parse().ok())
-                    .unwrap_or(12000),
+                    .unwrap_or(defaults.deep_max_prover_nodes),
                 timeout_ms: get_arg(rest, "--timeout-ms")
                     .and_then(|s| s.parse().ok())
-                    .unwrap_or(10000),
+                    .unwrap_or(defaults.deep_timeout_ms),
                 max_witnesses: Some(1),
                 include_partial: false,
             };

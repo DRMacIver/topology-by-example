@@ -119,6 +119,15 @@ def test_complete_definition_and_signed_predicates():
     assert standalone["phrase_pos"] == "has all its connected components open"
     assert standalone["phrase_neg"] == "has a non-open connected component"
     assert standalone["lean_neg"] == meta["lean_neg"]
+    p.forms = SimpleNamespace(predicate="has a finite fundamental group",
+                              negation="does not have a finite fundamental group")
+    group = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
+    assert group["phrase_pos"] == "has a finite fundamental group at every basepoint"
+    assert group["phrase_neg"] == "has a basepoint at which the fundamental group is not finite"
+    p.forms = SimpleNamespace(predicate="is locally n-Euclidean", negation="is not locally n-Euclidean")
+    charts = export_property_metadata(SimpleNamespace(properties={"p": p}))["p"]
+    assert "one fixed dimension" in charts["phrase_pos"]
+    assert "no single dimension" in charts["phrase_neg"]
     p.lean = None
     with pytest.raises(ValueError, match="predicate"):
         export_property_metadata(SimpleNamespace(properties={"p": p}))
@@ -142,6 +151,31 @@ def test_lean_check_compares_the_export_to_independent_predicates(tmp_path, monk
     assert checks == [catalogue.claim("q", [], [
         "=", "PrintedStatement", ["existsSpace", ["and", "P X", ["not", "Q X"]]],
     ], "rfl")]
+
+
+def test_release_check_rejects_reversed_wording_even_if_csv_matches(tmp_path, monkeypatch):
+    from topology_by_example import evaluations, frontier_dataset
+
+    pin = json.loads((REPO_ROOT / "lean/lake-manifest.json").read_bytes())
+    rev = next(pkg["rev"] for pkg in pin["packages"] if pkg["name"] == "mathlib")
+    props = {
+        p: SimpleNamespace(name=p, lean=f"{p} X", body="## Definition\nSynthetic predicate.",
+                           forms=SimpleNamespace(predicate=f"is {p}", negation=f"is not {p}"))
+        for p in "ABC"
+    }
+    content = SimpleNamespace(properties=props)
+    meta = export_property_metadata(content)
+    monkeypatch.setattr(frontier_dataset, "load_content", lambda: content)
+    row = {"id": "q", "literals": ["A", "~B", "C"], "lean_imports": ["TopologyByExample"],
+           "statement_prose": "Does there exist a topological space that is A, is B, and is C?"}
+    assert frontier_dataset._question_prose(row["literals"], meta) == row["statement_prose"].replace(
+        "is B", "is not B"
+    )
+    # Simulate a structurally valid archive with matching CSV and JSONL text.
+    files = {"properties.json": json.dumps(list(meta.values())), "questions.jsonl": json.dumps(row)}
+    monkeypatch.setattr(evaluations, "read_bundle", lambda _: ({"mathlib_rev": rev}, files))
+    with pytest.raises(ValueError, match="question prose"):
+        typecheck_questions_lean(tmp_path / "example.tar.gz")
 
 
 def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
@@ -279,6 +313,10 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
 
     graph = ["--pool", pool_p, "--reserve", res_p, "--dag", dag_p]
     run("verify-portfolio", *graph, "--portfolio", sel_p)
+    deeper = ["screen", "--kb", kb_p, "--pool", pool_p, "--mined", mined_p,
+              "--deep-query", "--query-timeout-ms", "0", "--out", tmp_path / "deeper.bin"]
+    assert "conflicts" in run(*deeper, "--skip-query", fail=True)
+    assert "err=0" in run(*deeper)
     # Both survive the deeper check. The default seed still swaps these two
     # rows, keeping selection order out of the released prefixes.
     deep = tmp_path / "deep.json"

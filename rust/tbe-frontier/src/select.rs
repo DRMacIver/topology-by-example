@@ -1113,16 +1113,17 @@ pub fn deep_verify_and_backfill(
         })
         .collect();
 
-    let mut bad_indices: FxHashSet<usize> = FxHashSet::default();
+    // A deep answer can transfer to another formulation even if the bounded
+    // search misses it there. Keep replacements incomparable with rejected
+    // questions as well as the retained ones, including on later attempts.
+    let mut tried: FxHashSet<u32> = portfolio.items.iter().map(|it| it.component).collect();
     let mut kept: Vec<usize> = Vec::new();
     for (it, clean) in portfolio.items.iter().zip(verdicts) {
         if clean {
             kept.push(it.reserve_index);
-        } else {
-            bad_indices.insert(it.reserve_index);
         }
     }
-    let replaced_count = bad_indices.len();
+    let replaced_count = portfolio.items.len() - kept.len();
 
     let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg)?;
     let (mask, eligible_triples, eligible_sccs) =
@@ -1154,7 +1155,6 @@ pub fn deep_verify_and_backfill(
         }
     };
 
-    let mut used_sccs: FxHashSet<u32> = kept.iter().map(|&i| dag.comp_of[i]).collect();
     let mut counts = Occupancy::default();
     for &i in &kept {
         counts.add(&reserve.triples[i], &buckets[i]);
@@ -1163,7 +1163,7 @@ pub fn deep_verify_and_backfill(
     let backfill_orders: Vec<Vec<usize>> = match &tier_allows {
         None => {
             let mut order: Vec<usize> = (0..reserve.triples.len())
-                .filter(|&i| mask[i] && !bad_indices.contains(&i))
+                .filter(|&i| mask[i] && !tried.contains(&dag.comp_of[i]))
                 .collect();
             shuffle_indices(&mut order, cfg.seed.wrapping_add(99991));
             vec![order]
@@ -1175,7 +1175,7 @@ pub fn deep_verify_and_backfill(
                 let mut order: Vec<usize> = (0..reserve.triples.len())
                     .filter(|&i| {
                         mask[i]
-                            && !bad_indices.contains(&i)
+                            && !tried.contains(&dag.comp_of[i])
                             && allow.contains(&dag.comp_of[i])
                             && if cfg.tiered_1miss {
                                 match ti {
@@ -1209,12 +1209,13 @@ pub fn deep_verify_and_backfill(
                 break;
             }
             let c = dag.comp_of[idx];
-            if comparable_to_any(dag, c, &used_sccs) {
+            if comparable_to_any(dag, c, &tried) {
                 continue;
             }
             if !counts.fits(cfg, &reserve.triples[idx], &buckets[idx]) {
                 continue;
             }
+            tried.insert(c);
             if !query_triple_clean(
                 &engine,
                 &reserve.prop_ids,
@@ -1223,11 +1224,9 @@ pub fn deep_verify_and_backfill(
             )
             .1
             {
-                bad_indices.insert(idx);
                 continue;
             }
             kept.push(idx);
-            used_sccs.insert(c);
             counts.add(&reserve.triples[idx], &buckets[idx]);
         }
     }

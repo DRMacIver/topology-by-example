@@ -43,6 +43,12 @@ _STANDALONE_PHRASES = {
     r"has $G_\delta$ points": r"has all its singletons as $G_\delta$ sets",
     r"does not have $G_\delta$ points": r"has a non-$G_\delta$ singleton",
     "has nontrivial point stabilizers": "has a nontrivial stabilizer at every point",
+    "is locally n-Euclidean": "is locally Euclidean of one fixed dimension",
+    "is not locally n-Euclidean": "admits no single dimension for Euclidean charts at every point",
+    "is locally an n-dimensional Euclidean half-space":
+        "is locally modelled on a Euclidean half-space of one fixed dimension",
+    "is not locally an n-dimensional Euclidean half-space":
+        "admits no single dimension for Euclidean half-space charts at every point",
     "has open components": "has all its connected components open",
     "does not have open components": "has a non-open connected component",
     "has open path components": "has all its path components open",
@@ -50,6 +56,13 @@ _STANDALONE_PHRASES = {
     "has open homeomorphism orbits": "has all its homeomorphism orbits open",
     "does not have open homeomorphism orbits": "has a non-open homeomorphism orbit",
 }
+for _adjective in ("abelian", "finite", "finitely generated", "torsion-free"):
+    _article = "an" if _adjective == "abelian" else "a"
+    _group = f"{_article} {_adjective} fundamental group"
+    _STANDALONE_PHRASES[f"has {_group}"] = f"has {_group} at every basepoint"
+    _STANDALONE_PHRASES[f"does not have {_group}"] = (
+        f"has a basepoint at which the fundamental group is not {_adjective}"
+    )
 
 
 def _extract_definition_prose(body: str) -> str:
@@ -260,6 +273,19 @@ def pack_deterministic_tarball(src_dir: Path, out_tarball: Path, archive_root: s
     return digest
 
 
+def _question_prose(literals: list[str], metadata: dict[str, dict[str, Any]]) -> str:
+    """Reconstruct the printed question independently from the signed glossary."""
+    phrases = [
+        metadata[lit.removeprefix("~")]["phrase_neg" if lit.startswith("~") else "phrase_pos"]
+        for lit in literals
+    ]
+    if len(phrases) == 2:
+        body = " and ".join(phrases)
+    else:
+        body = ", ".join(phrases[:-1]) + ", and " + phrases[-1]
+    return f"Does there exist a topological space that {body}?"
+
+
 def typecheck_questions_lean(
     questions_jsonl: Path, chunk_size: int = 10_000, *, property_modules: bool = False,
 ) -> int:
@@ -275,6 +301,7 @@ def typecheck_questions_lean(
         raise ValueError("chunk size must be positive")
     content = load_content()
     checks = []
+    meta = None
     if questions_jsonl.name.endswith(".tar.gz"):
         from .evaluations import read_bundle
 
@@ -295,6 +322,8 @@ def typecheck_questions_lean(
         row = json.loads(line)
         if row["lean_imports"] != ["TopologyByExample"]:
             raise ValueError(f"{row['id']}: unexpected Lean imports")
+        if meta is not None and row["statement_prose"] != _question_prose(row["literals"], meta):
+            raise ValueError(f"{row['id']}: question prose does not match its signed predicates")
         terms = []
         for literal in row["literals"]:
             predicate = content.properties[literal.removeprefix("~")].lean
