@@ -647,6 +647,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Step
 public import TopologyByExample.Forcing.CanjarIteration.TracePreservation
 public import TopologyByExample.Forcing.CanjarIteration.Ultrafilter
 public import TopologyByExample.Forcing.CanjarNodes.Book
+public import TopologyByExample.Forcing.CanjarNodes.Narrow
 public import TopologyByExample.Forcing.CanjarNodes.Task
 public import TopologyByExample.Forcing.CanjarNodes.Traces
 public import TopologyByExample.Forcing.CanjarNodes.Tree
@@ -1981,6 +1982,7 @@ public import TopologyByExample.Forcing.Iteration.FiniteSupport.Recursion
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SouslinTree
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Stage
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.TraceTables
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Transfer
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.Unbounded
 public import TopologyByExample.Forcing.Iteration.Iterand.Basic
@@ -2950,6 +2952,7 @@ public import TopologyByExample.Forcing.QSetIteration.SeparatingPoset
 public import TopologyByExample.Forcing.QSetIteration.Stage
 public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.QSetIteration.Step
+public import TopologyByExample.Forcing.QSetIteration.TraceEscape
 public import TopologyByExample.Forcing.QSetIteration.Truth
 public import TopologyByExample.Forcing.Random.BoundingOrder
 public import TopologyByExample.Forcing.Random.FairCoin

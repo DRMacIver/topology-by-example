@@ -175,6 +175,16 @@ coordinates. The resulting free or bounded principle gives L for
 cell 6 without a Souslin tree or Q-set at both powers. It also holds
 simultaneously with random readings in a model with $𝔠=ℵ_3$.
 
+## Covered nodes with a Q-set
+
+In [the covered nodes iteration](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Canjar.lean)
+one can choose the free stages. An unsplit real gives large splitting,
+and a narrow set gives small splitting. The same bookkeeping handles
+the linked posets and Souslin orders. A countable collection of traces
+provides readers for both the escape property and the labelled unbounded
+family. In cell 7 with a Q-set and no Souslin tree this supplies the
+negative side of L. The free or bounded construction gives the other side.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

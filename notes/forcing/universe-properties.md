@@ -386,7 +386,7 @@ neither is settled.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 3 | 64 | 7 | 27 |
+| L | 4 | 64 | 6 | 27 |
 | N | 37 | 26 | 27 | 11 |
 | K | 1 | 82 | 12 | 6 |
 | T | 2 | 86 | 7 | 6 |
@@ -402,10 +402,10 @@ neither is settled.
 | Tr | 38 | 2 | 54 | 7 |
 
 For 108 pairs the profile implies the property and for 491 it implies its negation.
-There are 228 pairs with witnesses on both sides without a large cardinal hypothesis.
+There are 229 pairs with witnesses on both sides without a large cardinal hypothesis.
 For one further pair, J when $\mathfrak t>\aleph_1$ and there is a Souslin tree,
-the positive witness uses a supercompact cardinal. That gives 827 of the 1414
-answers without this extra hypothesis and 828 including it. The table includes
+the positive witness uses a supercompact cardinal. That gives 828 of the 1414
+answers without this extra hypothesis and 829 including it. The table includes
 four other positive witnesses using this hypothesis for which the opposite
 witness is missing. Including draft
 proofs which a second reader has confirmed brings the total to 969. A combination of all 27 properties
