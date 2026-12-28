@@ -608,8 +608,8 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 167, "undetermined": 14}
-    assert len(pair_table.models) == 15
+    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 168, "undetermined": 13}
+    assert len(pair_table.models) == 14
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
         p, q = r["premise"], r["conclusion"]
@@ -987,9 +987,9 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1268,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1269,
         ("refuted", "checked"): 2,
-        ("refuted", "paper"): 4, ("undetermined", ""): 46,
+        ("refuted", "paper"): 4, ("undetermined", ""): 45,
     }
     assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
@@ -998,7 +998,7 @@ def test_signed_universe_table(tables):
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
     for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B", "Co, A", "~O, B",
-                    "~N, B", "~A, B", "K, ~A", "N, ~A", "A, ~J", "N, I", "A, I", "B, I"):
+                    "~N, B", "~A, B", "K, ~A", "N, ~A", "A, ~J", "~J, Tr", "N, I", "A, I", "B, I"):
         witness = pairs[tuple(u.literals(pattern))]
         assert witness.level == "lean" and not witness.large_cardinal
     assert {tool.show(p) for p, f in pairs.items() if f.level == "lean" and f.large_cardinal} == {
@@ -1015,7 +1015,7 @@ def test_signed_universe_table(tables):
     assert dict(Tr=True, B=False, F=True, AI=True, C2=False, P2=True).items() <= model.items()
     crossing = "TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower"
     model = u.realised[f"{crossing} (realised_martinAxiom)"]
-    assert dict(Co=True, MA=True, LCross=True, NM=True, B=True, J=False).items() <= model.items()
+    assert dict(Co=True, MA=True, LCross=True, NM=True, B=True, Tr=True, J=False).items() <= model.items()
     hitting = "TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting"
     for power in ("", "_power"):
         model = u.realised[f"{hitting} (realised_hechler{power})"]
@@ -1042,12 +1042,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17085, "checked": 123, "paper": 102,
-        "excluded": 3629, "undetermined": 2461,
+        "lean": 17108, "checked": 123, "paper": 102,
+        "excluded": 3629, "undetermined": 2438,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 772
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 656
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 792
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 676
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"

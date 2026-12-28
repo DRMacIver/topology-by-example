@@ -29,26 +29,26 @@ In a $Q$-set every subset is relatively $F_σ$.
 
 ## The implication table
 
-The rules imply 1 of the 182 implications. Countermodels refute 167, leaving 14 undecided.
+The rules imply 1 of the 182 implications. Countermodels refute 168, leaving 13 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 4 | 4 | 4 | 4 | 4 | 9 | 8 | 4 | ? | 8 | 4 | 4 | 12 |
-| N | 1 | — | 1 | 1 | 11 | ? | 9 | 8 | 1 | 1 | 1 | 8 | 1 | 1 |
-| K | ? | ? | — | 9 | 11 | ? | 9 | 8 | 9 | ? | 8 | 8 | 8 | 12 |
-| T | 2 | 2 | 2 | — | 2 | 2 | 10 | 2 | 2 | 7 | 7 | 5 | 2 | 2 |
-| A | 1 | ? | 1 | 1 | — | ? | 15 | 8 | 1 | 1 | 1 | 8 | 1 | 1 |
-| B | 1 | 6 | 1 | 1 | 6 | — | 10 | 6 | 1 | 1 | 1 | 6 | 1 | 1 |
+| L | — | 4 | 4 | 4 | 4 | 4 | 7 | 7 | 4 | ? | 7 | 4 | 4 | 12 |
+| N | 1 | — | 1 | 1 | 11 | ? | 7 | 7 | 1 | 1 | 1 | 7 | 1 | 1 |
+| K | ? | ? | — | 9 | 11 | ? | 7 | 7 | 9 | ? | 7 | 7 | 7 | 10 |
+| T | 2 | 2 | 2 | — | 2 | 2 | 7 | 2 | 2 | 8 | 7 | 5 | 2 | 2 |
+| A | 1 | ? | 1 | 1 | — | ? | 14 | 10 | 1 | 1 | 1 | 10 | 1 | 1 |
+| B | 1 | 6 | 1 | 1 | 6 | — | 7 | 6 | 1 | 1 | 1 | 6 | 1 | 1 |
 | J | 1 | 2 | 1 | 1 | 2 | 2 | — | 2 | 1 | 1 | 1 | 3 | 1 | 1 |
 | V | 1 | 3 | 1 | 1 | 3 | 3 | 9 | — | 1 | 1 | 1 | 3 | 1 | 1 |
-| I | 7 | 7 | 7 | ? | 7 | 7 | ? | 7 | — | 7 | 7 | 7 | 7 | 7 |
-| Hp | 2 | 2 | 2 | 3 | 2 | 2 | 9 | 2 | 2 | — | 9 | 3 | 2 | 2 |
+| I | 8 | 8 | 8 | ? | 8 | 8 | ? | 8 | — | 8 | 8 | 8 | 8 | 8 |
+| Hp | 2 | 2 | 2 | 3 | 2 | 2 | 7 | 2 | 2 | — | 7 | 3 | 2 | 2 |
 | F | 2 | 2 | 2 | 3 | 2 | 2 | Y | 2 | 2 | ? | — | 3 | 2 | 2 |
 | Mp | 1 | 2 | 1 | 1 | 2 | 2 | ? | 2 | 1 | 1 | 1 | — | 1 | 1 |
-| Al | 5 | 5 | 5 | 13 | 5 | 5 | ? | 5 | 5 | 14 | 14 | 5 | — | 13 |
-| Tr | 3 | 3 | 3 | 3 | 3 | 3 | ? | 8 | 3 | 14 | 8 | 3 | 3 | — |
+| Al | 5 | 5 | 5 | 13 | 5 | 5 | ? | 5 | 5 | 13 | 13 | 5 | — | 10 |
+| Tr | 3 | 3 | 3 | 3 | 3 | 3 | 7 | 7 | 3 | 13 | 7 | 3 | 3 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
 
@@ -60,17 +60,16 @@ Each string uses the column order above. A question mark leaves that property un
 | 4 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
 | 5 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
 | 6 | `---+-++-?++--?` | `TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)` |
-| 7 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
-| 8 | `+++++++-??---+` | `TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_induced (realised_largeTowerNumber_noTree)` |
+| 7 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 8 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | 9 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
-| 10 | `++++?+--?+---?` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 10 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
 | 11 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
 | 12 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
-| 13 | `?++-+++?-??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree)` |
-| 14 | `-?--??+?----++` | `TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced (realised_hechler_qset_tree)` |
-| 15 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
+| 13 | `-?--??+?----++` | `TopologyByExample.Forcing.BranchingTower.exists_qSet_hechler_automorphismsInduced (realised_hechler_qset_tree)` |
+| 14 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
 
-The fifteen records suffice for every refutation in the table, without
+The fourteen records suffice for every refutation in the table, without
 large cardinal assumptions. To check an entry, look up its number. The
 string has a plus at the premise and a minus at the conclusion. For
 example, $L ⇒ N$ fails in a model with $L$ and $¬N$. That same model
@@ -82,14 +81,15 @@ and $N$ there. The compactum is countably tight and fails to be sequential.
 In [four models with a uniformising tower](handoff.md#a-without-j), $A$
 and $N$ hold but $J$ fails.
 The [random extension](handoff.md#tr-without-b) gives $Tr$ with $¬B$.
-[Labelled crossing and a tower](handoff.md#b-without-j) give $B$ with $¬J$.
+[Labelled crossing and a tower](handoff.md#b-without-j) give $B$ and
+[$Tr$](handoff.md#tr-without-j) together with $¬J$.
 
 The [Hechler iteration](handoff.md#small-hitting-and-supported-splitting)
 gives $Al$ with $¬B$ for each of the two choices of cardinal arithmetic.
 
 ## Where evidence is missing
 
-For the remaining fourteen questions even the informal arguments recorded here
+For the remaining thirteen questions even the informal arguments recorded here
 give no answer. Each entry on the right is a separate proposed conclusion.
 
 | Premise | Conclusions |
@@ -102,7 +102,6 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | F | Hp |
 | Mp | J |
 | Al | J |
-| Tr | J |
 
 ## Reproduce the table
 

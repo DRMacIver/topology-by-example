@@ -25,10 +25,10 @@ of letters gives four questions. Both signs of every single letter are witnessed
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
 | One of each | 36 | 669 | 3 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 333 | 3 | 26 | 364 |
-| All pairs | 84 | 1,268 | 6 | 46 | 1,404 |
+| Two of the fourteen further properties | 2 | 334 | 3 | 25 | 364 |
+| All pairs | 84 | 1,269 | 6 | 45 | 1,404 |
 
-There are **52 gaps using only the Lean results**, of which 6 have proposed
+There are **51 gaps using only the Lean results**, of which 6 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -78,16 +78,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,085 |
+| Witnessed in Lean | 17,108 |
 | Ordinary model arguments | 0 |
 | Drafts checked by a second reader | 123 |
 | Drafts awaiting a second reading | 102 |
-| Unwitnessed, with at least one unwitnessed pair | 1,689 |
-| Unwitnessed, with every pair witnessed | 772 |
+| Unwitnessed, with at least one unwitnessed pair | 1,646 |
+| Unwitnessed, with every pair witnessed | 792 |
 
-The last line is where to look for questions specific to triples. In 656
-of these cases all three pairs have Lean witnesses. Restricting the 772
-to the fourteen further properties leaves 221. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 676
+of these cases all three pairs have Lean witnesses. Restricting the 792
+to the fourteen further properties leaves 231. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -191,7 +191,7 @@ with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
 explicitly assumed.
 
-## The 46 gaps even allowing informal arguments
+## The 45 gaps even allowing informal arguments
 
 Each entry is a proposed conclusion for the premise in the first column. Read each
 also in contrapositive form. For example, the entry $¬K$ in the $I$ row includes
@@ -209,7 +209,6 @@ $K ⇒ ¬I$. The last column counts how many of the proposals involve only the f
 | Co | B | 0 |
 | N | B | 1 |
 | T | ~V | 1 |
-| Tr | J | 1 |
 | V | ~Al | 1 |
 | F | Hp | 1 |
 
@@ -402,6 +401,8 @@ thus has size at most the continuum and fails sequential compactness.
 give a joint witness to $F,Tr,¬B$. This refutes both $Tr ⇒ B$ and $F ⇒ ¬Tr$.
 The [Hechler models](topological-models/handoff.md#small-hitting-and-supported-splitting)
 give $Al$ with $¬B$.
+The [labelled crossing model](topological-models/handoff.md#tr-without-j)
+gives $B,Tr,¬J$.
 
 ## The 6 gaps with proposed countermodels
 
@@ -434,7 +435,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 772 cases, keep the gap entries in which none of
+To reproduce the 792 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh

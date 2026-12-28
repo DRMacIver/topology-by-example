@@ -59,7 +59,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 96 interpretation claims, 330 signed
+Expect 101 exact profile claims, 96 interpretation claims, 331 signed
 rules and 1,066 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
@@ -251,6 +251,77 @@ listed partial orders and others use guesses to add cliques in the
 crossing graph. The result satisfies Martin's axiom at $\aleph_1$ and
 labelled crossing. The Martin NSV tower gives ¬J. In particular the
 model gives B and ¬J with continuum $\aleph_2$.
+
+### Tr without J
+
+The same joint model refutes $Tr ⇒ J$. The
+[lifting theorem](../../../lean/TopologyByExample/Theorems/LabelledAutomorphisms/Lift.lean)
+gives $Tr$ from Martin's axiom at $\aleph_1$ and labelled crossing.
+
+In a second countable Hausdorff space, write an open graph as a countable
+union of basic open rectangles. The two sets of indices recording which left
+and right sides contain a point form a disjoint pair. Label each pair by
+the basic neighbourhoods of the point. Unless the graph contains an
+uncountable clique, labelled crossing gives at most $\aleph_1$ separators
+covering the points, adding one separator for each of the countably many
+exceptions. Each separator covers an independent set.
+
+In the sharp dichotomy this allows $\aleph_1$ independent pieces at each
+level. Martin's axiom makes a union of $\aleph_1$ meagre sets meagre.
+Consequently a closed cover of the auxiliary fibre still has a piece
+with interior, and the final selector argument still has a nonmeagre
+piece. For the tree argument, choose a branch missing the projections of
+the countable dense sets of all the pieces. Since $\mathfrak b>\aleph_1$,
+the bounds for the lengths of the approximations have a common eventual
+bound. Split the branch into alternate intervals using this bound. For
+each piece discard an even number of initial intervals, enough to make
+the bound work, preserving the gaps. On the power set of either half
+this gives at most $\aleph_1$ Baire measurable selectors.
+
+Here is the [reduction to countably many selectors](../../../lean/TopologyByExample/Theorems/LabelledAutomorphisms/Selectors.lean).
+Write $\Phi$ for a lift of an automorphism of $\mathcal P(\mathbb N)/\mathrm{fin}$
+and $D$ for the half under consideration. All the selectors are continuous
+on a common residual subset of $\mathcal P(D)$. Padding alternate blocks
+to land in that subset gives continuous functions $F_i$ on the whole
+Cantor space such that for each $x$ some $F_i(x)$ agrees with
+$\Phi(x\cap D)$ modulo finite sets.
+
+For each $i$, cylinder $s$ and bit $n$, choose a coordinate $d(i,s,n)$
+whose toggle can change bit $n$ of $F_i$ inside $s$, using a default
+coordinate for constant bits. Continuity gives such a toggle whenever the
+bit varies. Consider the countably many candidates for fixed $i$,
+
+$$
+A \longmapsto \{n\in\Phi(D):d(i,s,n)\in A\}.
+$$
+
+Suppose for each $i$ all its candidates fail at some $A_i\subseteq D$.
+Choose a generic $x$ and choose $i,j,k$ correct at $x$, $x\cap A_i$,
+$x\setminus A_i$ respectively. Beyond some finite cutoff,
+
+$$
+F_i(x)=(F_j(x\cap A_i)\cap\Phi(A_i))\cup
+        (F_k(x\setminus A_i)\setminus\Phi(A_i)).
+$$
+
+For each choice of indices and cutoff this is a closed condition.
+Avoiding the boundaries of these sets ensures the equality holds on a
+cylinder $s$ about $x$. We can also require $\Phi(x\cap D)$ to split
+every infinite set of bits in $\Phi(D)$ on which some $F_i$ is constantly
+one or constantly zero on a given cylinder, taking the full set of such
+bits for each choice of $i$, cylinder and value. Indeed, by surjectivity
+each such set is the image modulo finite of an infinite subset of $D$.
+Splitting that preimage is a comeagre condition on $x$, and the
+automorphism preserves infinite intersections and differences.
+There are at most $\aleph_1$ requirements of both kinds together.
+
+Thus only finitely many bits in $\Phi(D)$ are constant for this $i,s$.
+For every remaining sufficiently large bit the equality on $s$ forces
+$d(i,s,n)\in A_i$ exactly when $n\in\Phi(A_i)$. The candidate for $s$
+therefore succeeds at $A_i$, a contradiction. Both halves of the
+branch have countable covers by continuous selectors, as does the
+branch. One such branch per perfect family suffices for the partition
+argument giving a completely additive lifting.
 
 ### Tr without B
 

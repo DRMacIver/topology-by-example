@@ -135,6 +135,10 @@ C is t>aleph1. The attempts to preserve a counterexample to B, with the exact st
 (`property-B-proof-side.md`, 2a). MA(aleph1) gives K, so a proof of K => B would also prove that MA(aleph1) implies B (`joint-values-3.md`, 1.1).
 
 ## 7. Tr => J
+
+**Refuted in Lean.** The [labelled crossing model](../topological-models/handoff.md#tr-without-j)
+gives $Tr$ and $¬J$ together. The earlier approaches below are historical.
+
 *Realising Tr with ~J.* One would like to run a countable-support iteration over CH with Tr (Silver, or random forcing) together with the uniformising posets for all pairs (C,h) of one ground tower; this would give UT, so ~J, in the cells 12 Q
 or 11 Q. It fails: property (E), which the known proofs of Tr use, is false for the uniformising posets. By `joint-values-4.md`, Proposition 3, over CH every tower has two separated sets E0, E1 in its space that no proper poset with (E)
 separates. So J holds in all models obtained from the theorems T' or T'' whose iterands have (E), whatever tasks are added; Proposition 5 there gives the same for the models of Theorem A''.
