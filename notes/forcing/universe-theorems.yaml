@@ -1035,8 +1035,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_compact, profile: realised_qSet_partition, also: 'C2, CD', project: swap}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_not_hitting, profile: realised_laver_power, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_laver_not_hitting, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, ~HS'}
-- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen_power, also: 'C2, AI'}
-- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_automorphismsInduced, profile: realised_cohen_power, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen_power, args: [X], also: 'C2, AI, SH', project: four}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_automorphismsInduced, profile: realised_cohen_power, args: [X], also: 'C2, AI, SH', project: four}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_borelGuessesMissed, profiles: [realised_laver, realised_laver_power], args: [X], also: 'C2, WB, BL, SH, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_mathias_borelGuessesMissed, profiles: [realised_mathias, realised_mathias_power], args: [X], also: 'C2, WB, NP, BL, MG, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_miller_borelGuessesMissed, profiles: [realised_miller, realised_miller_power], args: [X], also: 'C2, WB, BL, MR, MG, MB, SE, ~UC'}
@@ -1055,8 +1055,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qset_martinTower, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_tree_martinTower, profile: realised_qset_tree, also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_noTree_martinTower, profile: realised_qset_noTree, also: 'C2, NM'}
-- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_plain_automorphismsInduced, profile: realised_noSouslin_cohen, also: 'C2, AI'}
-- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_plain_automorphismsInduced, profile: realised_cohen, also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen, args: [X], also: 'C2, AI, SH, SC', project: fourConditional}
+- {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_automorphismsInduced, profile: realised_cohen, args: [X], also: 'C2, AI, SH, SC', project: fourConditional}
 - {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_uniformity_compact, profile: realised_qSet_noPartition_uniformity, also: 'C2, CD', project: swap}
 - {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_uniformity_compact, profile: realised_qSet_partition_uniformity, also: 'C2, CD', project: swap}
 - {theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_freeSequences_profile, profile: realised_noSouslin_cohen, also: 'C2, FP'}
@@ -1216,15 +1216,18 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_coding_pointFamiliesFreeIn, profile: realised_qSet_coding_noSouslin, also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_pointFamiliesFreeIn, profiles: [realised_qSet_noPartition_noSouslin, realised_qSet_noPartition_noSouslin_uniformity], args: [M], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_pointFamiliesFreeIn, profiles: [realised_qSet_partition_noSouslin, realised_qSet_partition_noSouslin_uniformity], args: [M], also: 'C2, PP'}
-- {theorem: TopologyByExample.Forcing.exists_sacks_pointFamiliesFreeIn, profiles: [realised_sacks_noTree, realised_sacks_noTree_power], args: [X], also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_sacks_pointFamiliesFreeIn, profile: realised_sacks_noTree, args: [X], also: 'C2, PP, BL, SH, SC', project: fiveConditional}
+- {theorem: TopologyByExample.Forcing.exists_sacks_pointFamiliesFreeIn, profile: realised_sacks_noTree_power, args: [X], also: 'C2, PP, BL, SH', project: five}
 - {theorem: TopologyByExample.Forcing.exists_wide_pointFamiliesFreeIn, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power], args: [X], also: 'C2, PP'}
-- {theorem: TopologyByExample.Forcing.exists_miller_pointFamiliesFreeIn, profiles: [realised_miller_noTree, realised_miller_noTree_power], args: [X], also: 'C2, PP'}
-- {theorem: TopologyByExample.Forcing.exists_cohen_pointFamiliesFreeIn, profiles: [realised_noSouslin_cohen, realised_noSouslin_cohen_power], args: [X], also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_miller_pointFamiliesFreeIn, profile: realised_miller_noTree, args: [X], also: 'C2, PP, BL, SH, SC', project: fiveConditional}
+- {theorem: TopologyByExample.Forcing.exists_miller_pointFamiliesFreeIn, profile: realised_miller_noTree_power, args: [X], also: 'C2, PP, BL, SH', project: five}
+- {theorem: TopologyByExample.Forcing.exists_cohen_pointFamiliesFreeIn, profile: realised_noSouslin_cohen, args: [X], also: 'C2, PP, SH, SC', project: fourConditional}
+- {theorem: TopologyByExample.Forcing.exists_cohen_pointFamiliesFreeIn, profile: realised_noSouslin_cohen_power, args: [X], also: 'C2, PP, SH', project: four}
 - {theorem: TopologyByExample.Forcing.exists_narrow_pointFamiliesFreeIn, profiles: [realised_noSouslin_narrow, realised_narrow_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_bigFamilies_pointFamiliesFreeIn, profiles: [realised_filterMiller_noTree, realised_filterMiller_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_bigFamilies_cohen_pointFamiliesFreeIn, profiles: [realised_bigFamilies_cohen_noTree, realised_bigFamilies_cohen_noTree_power], args: [X], also: 'C2, PP'}
-- {theorem: TopologyByExample.Forcing.exists_laver_pointFamiliesFreeIn, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, PP'}
-- {theorem: TopologyByExample.Forcing.exists_hechler_pointFamiliesFreeIn, profiles: [realised_hechler_noTree, realised_hechler_noTree_power], args: [X], also: 'C2, PP'}
+- {theorem: TopologyByExample.Forcing.exists_laver_pointFamiliesFreeIn, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, PP, BL, SH'}
+- {theorem: TopologyByExample.Forcing.exists_hechler_pointFamiliesFreeIn, profiles: [realised_hechler_noTree, realised_hechler_noTree_power], args: [X], also: 'C2, PP, SH'}
 - {theorem: TopologyByExample.Forcing.exists_mathias_pointFamiliesFreeIn, profiles: [realised_mathias_noTree, realised_mathias_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.exists_mathias_cohen_pointFamiliesFreeIn, profiles: [realised_all_large_noTree, realised_mathias_cohen_noTree_power], args: [X], also: 'C2, PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_readings, profile: realised_laver, also: '~C2, NE, NU, CR', project: readings}

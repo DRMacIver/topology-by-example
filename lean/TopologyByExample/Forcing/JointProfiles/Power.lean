@@ -27,6 +27,57 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
 
+/-- Change only the power coordinate. Keeping the ground model gives the large
+value. The other choice collapses its power set of `ω₁` onto `ω₂`. -/
+inductive PowerStep (W : CTM.{u}) : Bool → CTM.{u} → Prop
+  | keep : PowerStep W true W
+  | collapse {G : Set ZFSet.{u}} (hG : IsGeneric (powerCollapsePoset W.carrier) G) :
+      PowerStep W false (W.extend _ hG)
+
+namespace PowerStep
+
+variable {W N : CTM.{u}} {power : Bool}
+
+/-- Reuse any preservation lemma for a last step. -/
+theorem last (h : PowerStep W power N) : LastStep W N := by
+  cases h with
+  | keep => exact .refl
+  | collapse hG => exact .collapse hG
+
+/-- Neither choice adds sequences of length `ω₁`. -/
+theorem noNew (h : PowerStep W power N) : NoNewAleph1Sequences W.carrier N.carrier := by
+  cases h with
+  | keep => exact ⟨subset_rfl, fun _ _ _ hf _ ↦ hf⟩
+  | collapse hG => exact collapseAleph2_noNewAleph1Sequences W _ hG
+
+/-- In the small case the collapse has placed the power set of `ω₁` at the continuum. -/
+theorem small (h : PowerStep W power N) (hc : ContinuumEqAleph2In W.carrier)
+    (hp : power = false) : PowerAleph1EqContinuumIn N.carrier := by
+  subst power
+  cases h with
+  | collapse hG => exact powerCollapse_powerAleph1EqContinuumIn hc hG
+
+end PowerStep
+
+/-- A conclusion valid for both choices of the power coordinate. It can include
+consequences restricted to a single choice, such as the splitting columns principle. -/
+@[expose] def AfterPower (W : CTM.{u}) (X : Bool → CTM.{u} → Prop) : Prop :=
+  ∀ {power N}, PowerStep W power N → ContinuumEqAleph2In W.carrier → X power N
+
+/-- Choose the power coordinate and transport additional conclusions through that
+same step. In particular, no preservation under forcing with a Souslin tree is needed. -/
+theorem UniverseProfile.Holds.choosePowerWith {v : UniverseProfile} {W : CTM.{u}}
+    {X : Bool → CTM.{u} → Prop} (h : v.Holds W.carrier) (hv : v.largePower = true)
+    (hc : ContinuumEqAleph2In W.carrier) (power : Bool) (hx : AfterPower W X) :
+    ∃ N : CTM.{u}, ({v with largePower := power} : UniverseProfile).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ X power N := by
+  cases power
+  · obtain ⟨G, hG, -⟩ := exists_generic W (powerCollapsePoset W.carrier) (ForcingPoset.one_mem_P _)
+    have step : PowerStep W false (W.extend _ hG) := .collapse hG
+    exact ⟨_, h.powerCollapse hv hc hG, step.last.continuumEqAleph2In hc, hx step hc⟩
+  · refine ⟨W, ?_, hc, hx .keep hc⟩
+    rwa [← hv]
+
 /-- From any profile with `𝔠 = ℵ₂ < 2^ℵ₁`, realise either size of `2^ℵ₁` over the same reals
 and sequences of length `ω₁`. -/
 theorem UniverseProfile.Holds.choosePower {v : UniverseProfile} {W : CTM.{u}}
@@ -34,12 +85,8 @@ theorem UniverseProfile.Holds.choosePower {v : UniverseProfile} {W : CTM.{u}}
     (power : Bool) :
     ∃ N, LastStep W N ∧ NoNewAleph1Sequences W.carrier N.carrier ∧
       ({v with largePower := power} : UniverseProfile).Holds N.carrier := by
-  cases power
-  · obtain ⟨G, hG, -⟩ := exists_generic W (powerCollapsePoset W.carrier) (ForcingPoset.one_mem_P _)
-    exact ⟨W.extend _ hG, .collapse hG, collapseAleph2_noNewAleph1Sequences W _ hG,
-      h.powerCollapse hv hc hG⟩
-  · refine ⟨W, .refl, ⟨subset_rfl, fun _ _ _ hf _ ↦ hf⟩, ?_⟩
-    rwa [← hv]
+  obtain ⟨N, hp, -, hs⟩ := h.choosePowerWith (X := PowerStep W) hv hc power (fun h _ ↦ h)
+  exact ⟨N, hs.last, hs.noNew, hp⟩
 
 variable {s b d c n B P : Bool}
 
