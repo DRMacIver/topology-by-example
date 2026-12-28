@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0728
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NoetherianBases.no_counterexample
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+points: 90
+notes: >-
+  Soukup and Szentmiklóssy, arXiv:2512.10854v1, Theorem 1.1, as formalised for TBE-OP-2267:
+  a regular T₁ space of size below every strongly inaccessible cardinal has a Noetherian base.
+  An inaccessible cardinal κ gives a Grothendieck universe V_κ, so in the model without
+  universes certified by Deklan Webster every regular T₁ space has a Noetherian base.
+  The other direction is not formalised here. By a theorem of van Douwen, reported with the
+  question in Pearl's list, a strongly inaccessible cardinal with its order topology is a
+  regular space without a Noetherian base.

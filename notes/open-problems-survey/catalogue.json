@@ -23946,8 +23946,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems A17, p. 9",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems A17, p. 9; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Equivalent to the existence of a strongly inaccessible cardinal (van Douwen; Soukup and Szentmiklóssy). The negative direction uses the consistency of the absence of Grothendieck universes.",
+      "status_notes": "Consistently no. Without inaccessible cardinals every regular T₁ space has a Noetherian base by the theorem used for TBE-OP-2267. Conversely, a strongly inaccessible cardinal with its order topology has no Noetherian base (van Douwen, reported in Pearl’s note to A17). That direction is not yet formalised, and its consistency is relative to an inaccessible cardinal.",
       "rank": 728,
       "id": "TBE-OP-0728"
     },
@@ -39641,9 +39641,9 @@
         "Stevo Todorcevic"
       ],
       "source_id": "todorcevic-2007-walks-on-ordinals",
-      "locator": "Question 8.4.27, p. 273",
+      "locator": "Question 8.4.27, p. 269",
       "axioms_or_forcing_note": "If theta is weakly compact, theta-cc is productive; the converse for strongly inaccessible cardinals is open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "The implication holds vacuously in the absence of inaccessible cardinals. It remains open whether an inaccessible θ can have productive θ-cc and fail weak compactness.",
       "rank": 1283,
       "id": "TBE-OP-1283"
     },
@@ -51862,9 +51862,9 @@
         "Stevo Todorcevic"
       ],
       "source_id": "todorcevic-2007-walks-on-ordinals",
-      "locator": "Question 8.1.14, p. 243",
+      "locator": "Question 8.1.14, p. 239",
       "axioms_or_forcing_note": "Weak compactness implies the partition property; whether non-surjectivity on unbounded squares characterizes weak compactness is open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "The implication holds vacuously in the absence of inaccessible cardinals. It remains open whether an inaccessible θ can have the pair colouring property and fail weak compactness.",
       "rank": 1714,
       "id": "TBE-OP-1714"
     },
