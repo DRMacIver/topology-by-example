@@ -37,7 +37,6 @@ namespace TopologyByExample.Forcing.CompactPoints
 
 open TransitiveModel ProperIteration StageReflect ProperPreservation
 open PartitionForcing PartitionForcing.Different PartitionPromise UniverseProfile
-open FarQSetRows (cofinally_scheduled)
 
 variable {M : CTM.{u}} {b d : ZFSet.{u}} {B : FarRelationRows.Book M}
   {hb : b ∈ M.carrier} {R : CSIterSpec M (aleph2In M.carrier)}
@@ -79,8 +78,9 @@ private theorem promise_values (hB : IsPointBook M b) (hCH : CHIn M.carrier)
 /-- Forcing with promises and `𝔡 = non(ℳ) = ℵ₁`. -/
 theorem exists_promise_points : ∃ N : CTM.{u},
     (withoutTree false true false false false false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+        SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier ∧
+          UnseparatedStepsIn N.carrier := by
   obtain ⟨M, b, hGCH, ⟨B⟩, hb, hB⟩ := exists_pointGround.{u}
   let S := interleave B hb (fewSpec M) (fewSpec M)
   obtain ⟨G, hG, _⟩ := exists_generic M (full S) (ForcingPoset.one_mem_P _)
@@ -93,26 +93,26 @@ theorem exists_promise_points : ∃ N : CTM.{u},
         fun _ _ ↦ RowHitting.RowPreserving.of_indexed
   have hn := csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2
     hrow.stage (ZFSet.mem_insert _ _) hG
-  obtain ⟨hp, hc, hf, hsq⟩ := interleave_profile hB hGCH (empty_mem _) hA hA
+  obtain ⟨hp, hc, hpp, hf, hsq⟩ := interleave_profile hB hGCH (empty_mem _) hA hA
     (supplies_fewSpec (supplies_promise_addsReal M _ _)) hG (promise_values hB hCH hAll
       (supplies_fewSpec (supplies_promise_givesBounding M _ _)) hG
       (n := false) (iff_of_false Bool.false_ne_true (not_not_intro hn)))
   obtain ⟨p, hpM, hp'⟩ := FarQSetRows.exists_isCoding M.carrier
-  exact ⟨_, hp, hc, hf, hsq, FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp'
+  exact ⟨_, hp, hc, hpp, hf, hsq, FarQSetRows.unseparatedStepsIn_finalModel hAll hCH hpM hp'
     (fun γ hγ K hK ↦ hrow.stage γ hγ K hK _) hG⟩
 
 /-- Forcing with promises and wide trees, with `𝔡 = ℵ₁ < non(ℳ)`. -/
 theorem exists_promise_wide_points : ∃ N : CTM.{u},
     (withoutTree false true false false false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+        SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
   obtain ⟨M, b, hGCH, ⟨B⟩, hb, hB⟩ := exists_pointGround.{u}
   let S := interleave B hb (fewSpec M) (wideSpec M aleph2In_mem isOrdinal_aleph2In)
   obtain ⟨G, hG, _⟩ := exists_generic M (full S) (ForcingPoset.one_mem_P _)
   have hCH := gchIn_implies_chIn hGCH
   have hAll : AllPic S := (promise_chains.interleave wide_chains).pic.stage
   have hm := supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In
-  have hn := hAll.not_meagreUniformity hCH hG (cofinally_scheduled hb hB hm)
+  have hn := hAll.not_meagreUniformity hCH hG (hB.cofinally_available hb hm)
   exact ⟨_, interleave_profile hB hGCH (pair_mem PartitionTight.primSet_mem (nodeCode_mem M))
     promise_chains wide_chains (hm.mono fun _ _ ↦ addsReal_of_makesMeagre) hG
     (promise_values hB hCH hAll (supplies_wide_givesBounding M _ _) hG (iff_of_true rfl hn))⟩
@@ -120,8 +120,8 @@ theorem exists_promise_wide_points : ∃ N : CTM.{u},
 /-- Wide trees, with `𝔡 = ℵ₁ < non(ℳ)` and a partition into `ℵ₁` closed pieces. -/
 theorem exists_wide_points : ∃ N : CTM.{u},
     (withoutTree false true false false false true false true).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+        SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
   obtain ⟨M, b, hGCH, ⟨B⟩, hb, hB⟩ := exists_pointGround.{u}
   let R := wideSpec M aleph2In_mem isOrdinal_aleph2In
   let S := interleave B hb R R
@@ -129,7 +129,7 @@ theorem exists_wide_points : ∃ N : CTM.{u},
   have hCH := gchIn_implies_chIn hGCH
   have hAll : AllPic S := (wide_chains.interleave wide_chains).pic.stage
   have hm := supplies_wide_makesMeagre M aleph2In_mem isOrdinal_aleph2In
-  have hn := hAll.not_meagreUniformity hCH hG (cofinally_scheduled hb hB hm)
+  have hn := hAll.not_meagreUniformity hCH hG (hB.cofinally_available hb hm)
   obtain ⟨C, U, _, _, _, h⟩ := PartitionQSet.exists_lines hCH
   obtain ⟨Y, hY, hJ⟩ := h.withParam (nodeCode_mem M)
   have hl := PartitionTight.supplies_wide_preservesLines (C := C)

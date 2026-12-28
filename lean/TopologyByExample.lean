@@ -1229,6 +1229,7 @@ public import TopologyByExample.Forcing.CompactPoints.Dense
 public import TopologyByExample.Forcing.CompactPoints.Descend
 public import TopologyByExample.Forcing.CompactPoints.DescendStage
 public import TopologyByExample.Forcing.CompactPoints.Family
+public import TopologyByExample.Forcing.CompactPoints.FatMiller
 public import TopologyByExample.Forcing.CompactPoints.FreeSequence
 public import TopologyByExample.Forcing.CompactPoints.FreeStage
 public import TopologyByExample.Forcing.CompactPoints.Interleave

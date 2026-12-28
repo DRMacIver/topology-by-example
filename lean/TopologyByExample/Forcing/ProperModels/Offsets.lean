@@ -62,6 +62,28 @@ theorem succ_mem_offsets (h : insert β β ∈ aleph2In M.carrier) (n : ℕ) :
   · rcases ht β (ZFSet.mem_insert _ _) with h | h
     exacts [h ▸ hx, (ZFSet.mem_asymm h hxb).elim]
 
+/-- A limit stage has precisely offset zero. -/
+theorem offsets_limit (hα : α ∈ aleph2In M.carrier) (hl : IsLimitOrdinal α) :
+    ∀ k, α ∈ offsets M k ↔ 0 = k := by
+  rintro (_ | k)
+  · rw [offsets]
+    exact iff_of_true (ZFSet.mem_sep.mpr ⟨hα, fun y hy ↦
+      ⟨_, hl.2.2 y hy, ZFSet.mem_insert _ _⟩⟩) rfl
+  · rw [offsets]
+    refine iff_of_false (fun h ↦ ?_) (Nat.zero_ne_add_one _)
+    obtain ⟨y, -, hy, hm⟩ := (ZFSet.mem_sep.mp h).2
+    rcases hm _ (hl.2.2 y hy) with he | he
+    · exact ZFSet.mem_irrefl y (he.subset (ZFSet.mem_insert y y))
+    · exact ZFSet.mem_asymm he (ZFSet.mem_insert y y)
+
+/-- The unique offset increases by one at a successor. -/
+theorem offsets_succ {n : ℕ} (h : insert α α ∈ aleph2In M.carrier)
+    (ho : ∀ k, α ∈ offsets M k ↔ n = k) :
+    ∀ k, insert α α ∈ offsets M k ↔ n + 1 = k := by
+  rintro (_ | k)
+  · exact iff_of_false succ_notMem_offsets_zero (Nat.succ_ne_zero _)
+  · exact (succ_mem_offsets h k).trans ((ho k).trans Nat.succ_inj.symm)
+
 /-- All offsets are cofinal, with the expected parity. -/
 theorem exists_offset (hα : α ∈ aleph2In M.carrier) (n : ℕ) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ (∀ k, β ∈ offsets M k ↔ n = k) ∧
@@ -69,26 +91,13 @@ theorem exists_offset (hα : α ∈ aleph2In M.carrier) (n : ℕ) :
   induction n with
   | zero =>
     obtain ⟨β, hβ, hαβ, hl⟩ := exists_limit_stage hα
-    refine ⟨β, hβ, hαβ, ?_, iff_of_true (mem_evens_of_isLimitOrdinal hβ hl) rfl⟩
-    rintro (_ | k)
-    · rw [offsets]
-      exact iff_of_true (ZFSet.mem_sep.mpr ⟨hβ, fun y hy ↦
-        ⟨_, hl.2.2 y hy, ZFSet.mem_insert _ _⟩⟩) rfl
-    · rw [offsets]
-      refine iff_of_false (fun h ↦ ?_) (Nat.zero_ne_add_one _)
-      obtain ⟨y, -, hy, hm⟩ := (ZFSet.mem_sep.mp h).2
-      rcases hm _ (hl.2.2 y hy) with he | he
-      · exact ZFSet.mem_irrefl y (he.subset (ZFSet.mem_insert y y))
-      · exact ZFSet.mem_asymm he (ZFSet.mem_insert y y)
+    exact ⟨β, hβ, hαβ, offsets_limit hβ hl, iff_of_true (mem_evens_of_isLimitOrdinal hβ hl) rfl⟩
   | succ n ih =>
     obtain ⟨β, hβ, hs, ho, he⟩ := ih
     have h := isLimitOrdinal_aleph2In.2.2 β hβ
-    refine ⟨_, h, fun x hx ↦ ZFSet.mem_insert_of_mem _ (hs hx), ?_, ?_⟩
-    · rintro (_ | k)
-      · exact iff_of_false succ_notMem_offsets_zero (Nat.succ_ne_zero _)
-      · exact (succ_mem_offsets h k).trans ((ho k).trans Nat.succ_inj.symm)
-    · rw [succ_mem_evens hβ h, he]
-      omega
+    refine ⟨_, h, fun x hx ↦ ZFSet.mem_insert_of_mem _ (hs hx), offsets_succ h ho, ?_⟩
+    rw [succ_mem_evens hβ h, he]
+    omega
 
 variable {A B C D : CSIterSpec M (aleph2In M.carrier)}
   {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}

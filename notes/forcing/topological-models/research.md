@@ -456,6 +456,25 @@ the comparison of the extensions. For 6BS the original calculation
 starts from a Laver model. For 11S and 11PS we use grounds with small
 dominating number and opposite values of the partition principle.
 
+## Freeing point families after a finite delay
+
+A point family reflects to a stage of uncountable cofinality. To use it
+several steps later it suffices that the intervening orders add no
+countable sequences of old objects. The
+[delay lemma](../../../lean/TopologyByExample/Forcing/FreePoints/Delay.lean)
+proves this once by induction. It applies both to the original delay of
+three steps and to the free slot two steps after each limit in the
+[compact point schedule](../../../lean/TopologyByExample/Forcing/CompactPoints/FreeThirds.lean).
+Thus the compact point and free sequence constructions for 3, 4, 7,
+11, 11P and 12 in the small-power case without trees give free sets of
+points in the same model. In particular A, B and N hold there together.
+
+For 9S, Miller stages make the dominating number large and fat trees
+make old reals meagre. Both orders preserve the localisation and
+interval tests giving the small invariants. The same schedule gives all
+three conclusions. With larger power, the simpler iteration freeing
+point families gives N in 9XS. The proof there does not give A or B.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

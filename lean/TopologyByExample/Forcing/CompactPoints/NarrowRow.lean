@@ -31,13 +31,12 @@ namespace TopologyByExample.Forcing.CompactPoints
 
 open TransitiveModel ProperIteration StageReflect ProperPreservation
 open PartitionForcing PartitionForcing.Different UniverseProfile RowHitting
-open FarQSetRows (cofinally_scheduled)
 
 /-- Narrow forcing with `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)`. -/
 theorem exists_narrow_points : ∃ N : CTM.{u},
     (withoutTree false true false true true true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-        SeqCompactPointsFullIn N.carrier := by
+      ContinuumEqAleph2In N.carrier ∧ PointFamiliesFreeIn N.carrier ∧
+        SplittingFarHasFreeSequenceIn N.carrier ∧ SeqCompactPointsFullIn N.carrier := by
   obtain ⟨M, b, hGCH, ⟨B⟩, hb, hB⟩ := exists_pointGround.{u}
   let R := narrowSpec M aleph2In_mem isOrdinal_aleph2In
   let S := interleave B hb R R
@@ -47,9 +46,9 @@ theorem exists_narrow_points : ∃ N : CTM.{u},
     ⟨supplies_narrow_isPicIn M _ _, smallNames_narrow, supplies_narrow_chainPreserving M _ _⟩
   have hAll : AllPic S := (hR.interleave hR).pic.stage
   have hcov := hAll.not_meagreCovering hCH hG
-    (cofinally_scheduled hb hB (supplies_narrow_addsCohen M _ _))
+    (hB.cofinally_available hb (supplies_narrow_addsCohen M _ _))
   have hn := hAll.not_meagreUniformity hCH hG
-    (cofinally_scheduled hb hB (supplies_narrow_makesMeagre M _ _))
+    (hB.cofinally_available hb (supplies_narrow_makesMeagre M _ _))
   obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
   have h := supplies_narrow_rowPreservingOn M aleph2In_mem isOrdinal_aleph2In hpM hp
   obtain ⟨hbd, hs⟩ := csIter_bounding_splitting hCH hAll.proper isLimitOrdinal_aleph2In.2.2

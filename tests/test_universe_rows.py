@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 290, "±†": 2, "+": 98, "+†": 3, "−": 253, "?": 169,
+        "Y": 108, "N": 491, "±": 294, "±†": 2, "+": 98, "+†": 3, "−": 249, "?": 169,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -525,7 +525,7 @@ def test_joint_families(tables):
     free = {
         key: c for key, c in checks.items()
         if (".FarRelationRows." in key and "_joint (" in key)
-        or (".CompactPoints." in key and lean.realised[key]["E"])
+        or (".CompactPoints." in key and lean.realised[key]["E"] and "FP" in lean.realised[key])
     }
     # On the same six Q-set profiles one iteration joins the positive principles
     # while a different one keeps a full neighbourhood system.
@@ -541,9 +541,10 @@ def test_joint_families(tables):
             assert dict(A=False, N=False, CD=True, US=True).items() <= dense.items()
             if tree == "noTree":
                 assert joint["A"] and joint["B"]
-    assert len(free) == 26
-    assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 26
+    assert len(free) == 27
+    assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 27
     assert all(lean.realised[k]["FP"] and lean.realised[k]["O"] for k in free)
+    assert sum("PointFamiliesFreeIn N.carrier" in c["target"] for c in free.values()) == 7
     for key, check in free.items():
         if ".CompactPoints." in key:
             assert "SeqCompactPointsFullIn N.carrier" in check["target"]
@@ -629,12 +630,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16157, "ordinary": 2, "checked": 867, "paper": 140,
-        "excluded": 3629, "undetermined": 2605,
+        "lean": 16165, "ordinary": 2, "checked": 863, "paper": 140,
+        "excluded": 3629, "undetermined": 2601,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 874
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 517
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 870
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 513
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0

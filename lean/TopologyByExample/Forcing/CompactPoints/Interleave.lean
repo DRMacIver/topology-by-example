@@ -5,19 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.CompactPoints.FreeThirds
 public import TopologyByExample.Forcing.FarRelationRows.NoQSet
 public import TopologyByExample.Forcing.FreePoints.SmallNames
 public import TopologyByExample.Forcing.JointProfiles.Values
-public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 import TopologyByExample.Forcing.SequentialModels.SizeBound
 import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 
 /-!
-# Two arbitrary iterands between compact point stages
+# Interleaving two cofinal iterands with compact point stages
 
-The same bookkeeping as for the models with a Q-set permits two arbitrary
-cofinal iterands at the free stages. If both preserve chains the last
-model has no uncountable Q-set.
+One iterand occurs at task stages and the other at available stages. A totally
+proper schedule takes care of free sequences, free sets of points, compact points
+and Souslin trees. The two cofinal iterands determine the cardinal characteristics.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
@@ -46,15 +46,10 @@ theorem IsPointBook.cofinal_tasks (hB : IsPointBook M b) :
   exact ⟨β, hβ, (mem_tasks (isFunction_of_isFunc hB.func) hβ hx).mpr
     ⟨tag_ne_empty, ZFSet.mem_irrefl _⟩, hαβ⟩
 
-/-- Use `C` at task stages, `R` at available stages and a small tree at the remaining
-free stages. -/
-abbrev interleave (B : FarRelationRows.Book M) (hb : b ∈ M.carrier)
-    (C R : CSIterSpec M (aleph2In M.carrier)) :=
-  mix C (scheduled B hb R (smallTreeSpec M)) (tasks_mem hb)
-
 /-- The properties supplied at task stages also occur cofinally. -/
 theorem IsPointBook.cofinally_tasks {b : ZFSet.{u}} {B : FarRelationRows.Book M}
-    {C R : CSIterSpec M (aleph2In M.carrier)} {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    {C R : CSIterSpec M (aleph2In M.carrier)}
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
     (hB : IsPointBook M b) (hb : b ∈ M.carrier) (hC : Supplies C Φ) :
     Cofinally (interleave B hb C R) Φ := by
   intro α hα
@@ -66,7 +61,7 @@ theorem supplies_interleave {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Pr
     (hC : Supplies C Φ) (hR : Supplies R Φ)
     (hT : ∀ N Q, RowHitting.TotallyProper N.carrier Q → Φ N Q) :
     Supplies (interleave B hb C R) Φ :=
-  supplies_mix _ hC (supplies_mix _ hR ((isFiller_reserved isFiller_smallTree).total.mono hT))
+  supplies_mix _ hC (supplies_mix _ hR ((isFiller_reserved isFiller_freeThirds).total.mono hT))
 
 /-- Hypotheses on an iterand in the model without Q-sets. -/
 structure PreservesChains (d : ZFSet.{u}) (S : CSIterSpec M (aleph2In M.carrier)) : Prop where
@@ -80,12 +75,11 @@ structure PreservesChains (d : ZFSet.{u}) (S : CSIterSpec M (aleph2In M.carrier)
 /-- The full schedule obeys the same conditions as its two free iterands. -/
 theorem PreservesChains.interleave (hC : PreservesChains d C) (hR : PreservesChains d R) :
     PreservesChains d (CompactPoints.interleave B hb C R) where
-  pic := supplies_mix _ hC.pic
-    (supplies_mix _ hR.pic (isFiller_reserved isFiller_smallTree).pic)
-  small := hC.small.mix (hR.small.mix
-    (.of_forall (isFiller_reserved isFiller_smallTree).small) _) _
-  chains := supplies_interleave hC.chains hR.chains fun _ _ h ↦
-    (IndexedRows.rowPreserving_of_totallyProper h).chains
+  pic := supplies_mix _ hC.pic (supplies_mix _ hR.pic (isFiller_reserved isFiller_freeThirds).pic)
+  small := hC.small.mix
+    (hR.small.mix (.of_forall (isFiller_reserved isFiller_freeThirds).small) _) _
+  chains := supplies_interleave hC.chains hR.chains
+    (fun _ _ h ↦ (IndexedRows.rowPreserving_of_totallyProper h).chains)
 
 /-- Over GCH, small conditions and the `ℵ₂` chain condition imply that the power set
 of `ω₁` is no larger than the continuum once `𝔠 = ℵ₂`. -/
@@ -100,24 +94,25 @@ theorem power_of_small {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
         small_mem aleph2In_mem (hasInjectionIn_of_subset (ForcingPoset.P_mem _) hSm)
           (small_card hGCH)) hG) hc.1
 
-/-- Models with compact points, free sequences and no Q-set, from two cofinal iterands. -/
+/-- Models with free sets, compact points, free sequences and no Q-set. -/
 theorem interleave_profile (hB : IsPointBook M b) (hGCH : GCHIn M.carrier) (hd : d ∈ M.carrier)
     (hC : PreservesChains d C) (hR : PreservesChains d R) (hr : Supplies R AddsReal)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full (interleave B hb C R)) G) {s b' t c n a P : Bool}
     (hv : InvariantValues (finalModel hG).carrier s b' t c n a P) :
     (UniverseProfile.withoutTree false s b' t c n a P).Holds (finalModel hG).carrier ∧
       ContinuumEqAleph2In (finalModel hG).carrier ∧
-        SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
-          SeqCompactPointsFullIn (finalModel hG).carrier := by
+        PointFamiliesFreeIn (finalModel hG).carrier ∧
+          SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
+            SeqCompactPointsFullIn (finalModel hG).carrier := by
   have hCH := gchIn_implies_chIn hGCH
   have hS := hC.interleave (B := B) (hb := hb) hR
   have hAll : AllPic (interleave B hb C R) := hS.pic.stage
   have hSm := hS.small.conditions hAll hCH _ (ZFSet.mem_insert _ _)
-  have hc := hAll.continuumEqAleph2In hCH hG (cofinally_scheduled hb hB hr)
+  have hc := hAll.continuumEqAleph2In hCH hG (hB.cofinally_available hb hr)
   have hQ := not_existsQSetIn_of_chainPreserving hAll hCH hd hS.chains.stage hG
-  obtain ⟨hT, hFP, hSQ⟩ := points_of_tasks hb hB hGCH hAll hSm hG
+  obtain ⟨hT, hPP, hFP, hSQ⟩ := points_of_freeThirds hB hGCH hAll hSm hG
   exact ⟨hv.holds_withoutTree (continuumEqAleph2In_implies_not_chIn hc)
     (iff_of_false Bool.false_ne_true (not_not_intro (power_of_small hAll hGCH hSm hG hc))) hT hQ,
-    hc, hFP, hSQ⟩
+    hc, hPP, hFP, hSQ⟩
 
 end TopologyByExample.Forcing.CompactPoints
