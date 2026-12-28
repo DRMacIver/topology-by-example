@@ -426,7 +426,7 @@ Three of the one-sided results also use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 984.
 
 A combination of all 27 properties needs all its values in one model.
-Twelve of the 55,216 allowed assignments are realised in this sense in Lean.
+Thirteen of the 55,216 allowed assignments are realised in this sense in Lean.
 The [minimum clause basis](topological-models/basis.md) describes the current
 propositional constraints on these assignments.
 
@@ -434,7 +434,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 73 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 47 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 812 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 805 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

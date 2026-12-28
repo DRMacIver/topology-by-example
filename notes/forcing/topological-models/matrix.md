@@ -84,7 +84,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 1 |
 | `realised_qset_tree` | `--+--++------` | N | ± | N | N | − | − | ± | ± | N | N | N | − | N | + | 112 | 0 |
 | `realised_qset_noTree` | `--+--++----+-` | N | ± | N | N | ± | ± | ± | ± | N | N | N | − | N | + | 112 | 0 |
-| `realised_noSouslin_cohen` | `--+--++-+--+-` | N | ± | N | N | ± | ± | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
+| `realised_noSouslin_cohen` | `--+--++-+--+-` | N | ± | N | N | ± | ± | Y | ± | N | ± | ± | − | N | ± | 192 | 1 |
 | `realised_random_cohen_power` | `-++--+-++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
 | `realised_random_cohen` | `--+--+-++----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
 | `realised_random_keeping_power` | `-++--+-++--+-` | − | ± | N | Y | − | − | Y | N | N | + | ± | − | N | ± | 192 | 0 |
@@ -134,6 +134,7 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.exists_ctm_diamondStat` |
 | `realised_cohen_power` | `-++--++-+----` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen_power)` |
 | `realised_cohen` | `--+--++-+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen)` |
+| `realised_noSouslin_cohen` | `--+--++-+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | + | `TopologyByExample.Forcing.CompactPoints.exists_cohen_ladder_points (realised_noSouslin_cohen)` |
 | `realised_miller_power` | `-++--+--+----` | − | − | − | + | − | − | + | − | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
 | `realised_miller` | `--+--+--+----` | − | − | − | − | − | − | + | + | − | + | + | + | − | − | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller)` |
 | `realised_miller_noTree` | `--+--+--+--+-` | − | + | − | − | + | + | + | + | − | − | − | − | − | − | `TopologyByExample.Forcing.CompactPoints.exists_miller_silver_ladder_points (realised_miller_noTree)` |

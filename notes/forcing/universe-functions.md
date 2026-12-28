@@ -127,15 +127,16 @@ model each. The former gives $T$ and the latter gives $¬T$.
 
 I would discount $I=BN$. We already know $BN ⇒ I$, and every positive
 example for $I$ comes with CH. This leaves the [same single gap](universe-implications.md#which-would-i-try-to-prove)
-behind many apparent regularities. The two formulas for $K$ using $A$ also
-share a vulnerability. The sole record for their positive case with $¬C,A,Hp$
-is [`pfa-tree-then-tree-F`](universe-principles/joint-values-8.md).
+behind many apparent regularities. The three formulas for $K$ using $A$ all
+need [`pfa-tree-then-tree-F`](universe-principles/joint-values-8.md).
+This is the sole witness to $K$ at the inputs $¬C,A,Hp$, $E,A,Hp$ and
+$¬Co,A,Hp$, respectively.
 
-### Five more worth distinguishing
+### Four more worth distinguishing
 
 Allow a missing input when the rules already determine the output. Require
 also that for each variable there are two *witnessed* inputs differing just
-in that bit with different outputs. This adds five equations.
+in that bit with different outputs. This adds four equations.
 
 * **$K=Hu ∧ O ∧ B$.** We know that $K ⇒ Hu ∧ O$.
   Under $Hu,O$, ask whether perfect normality of all hereditarily
@@ -146,10 +147,13 @@ in that bit with different outputs. This adds five equations.
 * $J=BN ∨ B ∨ F$ and $J=X ∨ B ∨ F$ would remove 16,228 and 14,904 assignments
   respectively. Both accommodate the CH example. The missing inputs in
   each case have $B$ together with the first disjunct, which implies J.
-* $E=F ∨ (J ∧ ¬B)$ would remove 13,246 assignments. The missing input
-  $B,¬J,¬F$ forces $¬E$ by contraposition.
 * $Co=¬I ∧ Hp ∧ ¬F$ would remove 11,802. I would give this little weight.
   The prediction at $I,Hp,¬F$ still relies on the unreviewed draft `varying-CH-T`.
+
+One former candidate, $E=F ∨ (J ∧ ¬B)$, fails even as a functional
+dependence. The [ladder models](topological-models/handoff.md#five-complete-assignments-without-souslin-trees)
+give $B,J,¬F,E$. The model of `OCAZFC.exists_ctm_oca_ma_aleph1` gives
+$B,J,¬F,¬E$.
 
 The variant $K=Hu ∧ N ∧ Hp$ above fails this last test of witnessed variation
 precisely because the two possible values of $Hu$ have yet to be seen at
@@ -218,7 +222,7 @@ The `large_cardinal` column in the CSV names it.
 | Through reviewed drafts, all inputs witnessed | 2 | 9 | 6 |
 | All records, all inputs witnessed | 2 | 5 | 8 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 24 | 116 |
-| All records, allowing guesses (`--include-partial`) | 2 | 25 | 660 |
+| All records, allowing guesses (`--include-partial`) | 2 | 25 | 659 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation
