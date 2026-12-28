@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0LocallyFiniteComparison
+public import TopologyByExample.Theorems.OrderDuality.LocallyFiniteComparison
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

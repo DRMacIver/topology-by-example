@@ -4296,6 +4296,8 @@ public import TopologyByExample.Spaces.ScottLadder
 public import TopologyByExample.Spaces.ScottReduction
 public import TopologyByExample.Spaces.ScottRows
 public import TopologyByExample.Spaces.SectionIdeal
+public import TopologyByExample.Spaces.SeifertOrder.Integral
+public import TopologyByExample.Spaces.SeifertOrder.Manifold
 public import TopologyByExample.Spaces.SeparableExtension.Algebra
 public import TopologyByExample.Spaces.SeparableExtension.Base
 public import TopologyByExample.Spaces.SeparableExtension.Homology

@@ -2900,6 +2900,13 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - Compact connected CW-complexes: general results.
   - `TopologyByExample/Theorems/OrderRealizationCW.lean`: the geometric realization of a finite
     poset (`McCord.Realization`) is a finite CW-complex, one cell per chain.
+  - `Spaces/SeifertOrder/Manifold` exhibits a homogeneous aspherical three-manifold
+    with an explicit fixed-point-free symmetry of order five. `FlagCone` and its
+    companion modules give Euclidean charts by undoing edge subdivisions.
+    `Theorems/OrderDuality` proves the asphericity criterion on a simply
+    connected cover using local incidence and one end. `OrderHomologyFree`
+    and `Spaces/SeifertOrder/Integral` identify the positive integral homology.
+    See the [finite order calculation](../docs/finite-t0-catalogue.md#fundamental-group-of-the-80-point-order).
   - `TopologyByExample/Theorems/OrderRealizationOrbits.lean`: such a realization has finitely
     many homeomorphism orbits, each point reached from one of finitely many representatives by
     an isotopy starting at the identity.

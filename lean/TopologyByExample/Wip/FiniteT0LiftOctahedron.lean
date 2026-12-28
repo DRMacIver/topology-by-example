@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0DualCover
+public import TopologyByExample.Theorems.OrderDuality.Cover
 public import TopologyByExample.Wip.FiniteT0TrianglePairing
 import TopologyByExample.Crosswalk.AssertDecl
 
