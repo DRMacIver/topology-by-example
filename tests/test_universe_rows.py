@@ -434,6 +434,34 @@ def test_named_theorems_exist(tables):
 
 
 @pytest.mark.integration
+def test_rule_claim_coverage(tables):
+    """One implication per clause, with the same signs, names and order as the SAT input."""
+    lean = Universe("lean", tables)
+    checks = list(tool.rule_claims())
+    assert len(checks) == len(lean.clauses) == len(tables.theorems)
+    assert set(tables.statements) <= {k for c in lean.clauses for k, _ in c} - set(lean.properties)
+    for item, check in zip(tables.theorems, checks, strict=True):
+        assert check["label"] == item["rule"]
+        assert check["proof"] == item["theorem"]
+        assert not check["vars"] and not check["args"]
+        left, right = item["rule"].split("=>")
+        goal = check["target"]
+        for lit in lean.literals(left):
+            op, arg, goal = goal
+            assert op == "implies" and arg == tool.statement(lean, lit)
+        conclusion, = lean.literals(right)
+        assert goal == tool.statement(lean, conclusion)
+    examples = {c["label"]: c["target"] for c in checks}
+    p = "TopologyByExample.UniverseProperty."
+    assert examples["D, ~BN => ~I"] == [
+        "implies", p + "D", ["implies", ["not", p + "BN"], ["not", p + "I"]],
+    ]
+    assert examples["SE => F"] == [
+        "implies", "TopologyByExample.CoherentNormality.SeparationPrinciple", p + "F",
+    ]
+
+
+@pytest.mark.integration
 def test_joint_claim_coverage(tables):
     """Include partial results and retain hypotheses on conditional constructions."""
     checks = {c["label"]: c for c in tool.joint_claims()}

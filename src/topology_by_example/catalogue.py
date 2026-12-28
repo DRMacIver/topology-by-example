@@ -635,6 +635,15 @@ def modules(cw):
     return sorted(imports)
 
 
+def universe_rule_modules():
+    """Open-problem proofs of implications used in the universe table."""
+    base = "TopologyByExample.OpenProblems.Resolved"
+    folder = LEAN_DIR / "TopologyByExample/OpenProblems/Resolved/UniverseProperties"
+    yield from (f"{base}.UniverseProperties.{p.stem}" for p in sorted(folder.glob("*.lean")))
+    yield f"{base}.CoherentNormality.Paracompact"
+    yield f"{base}.SubOstaszewski.Filling"
+
+
 def _olean_exists(mod: str, lean_dir: Path = LEAN_DIR) -> bool:
     if mod.startswith("Mathlib."):
         return True
@@ -780,6 +789,7 @@ def main():
         "finite-t0": finite_t0_claims,
         "compact-inputs": compact_profiles.claims,
         "universe-profiles": universes.profile_claims,
+        "universe-rules": universes.rule_claims,
         "universe-joint": universes.joint_claims,
         "crosswalk": crosswalk,
     }
@@ -821,6 +831,8 @@ def main():
             mods = sorted(set(mods).union(reuse_evidence.modules()))
         if not args.sections or "compact-inputs" in args.sections:
             mods = sorted(set(mods) | {compact_profiles.MODULE})
+        if not args.sections or "universe-rules" in args.sections:
+            mods = sorted(set(mods).union(universe_rule_modules()))
         if not args.sections or "universe-joint" in args.sections:
             # Some model statements live in solutions outside the main library.
             mods = sorted(set(mods) | {

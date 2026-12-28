@@ -361,7 +361,7 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   An implication applies throughout a profile. A witness to a sign
   requires one simultaneous model claim, closed under the implications.
   A dagger identifies a witness that starts with a supercompact cardinal.
-  The report uses the inputs of the `universe-profiles` and `universe-joint`
+  The report uses the inputs of the `universe-profiles`, `universe-rules` and `universe-joint`
   sections of `python -m topology_by_example.catalogue`.
 * `unproved` lists the implications which do not follow from the named Lean theorems. A rule carries the
   label `lean` in the tables if it does follow from them. Three rules on principles are left, namely

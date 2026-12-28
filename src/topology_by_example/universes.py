@@ -25,7 +25,8 @@ confirmed, and ``paper`` the other drafts. This is the default, except for ``tab
 The thirteen *exact* properties are those equivalent to a statement about cardinals or trees. Each
 realised combination of them names its theorem in ``universe-combinations.yaml``;
 ``python -m topology_by_example.catalogue universe-profiles`` has the kernel confirm that the
-theorem realises that combination. The ``universe-joint`` section checks each simultaneous
+theorem realises that combination. The ``universe-rules`` section checks the actual hypotheses,
+signs and conclusion of each implication. The ``universe-joint`` section checks each simultaneous
 model statement, including every specialisation of a parametrised family.
 """
 
@@ -102,6 +103,7 @@ class Tables:
     recorded: list[dict] = field(default_factory=list)
     variants: list[dict] = field(default_factory=list)
     joint: list[dict] = field(default_factory=list)
+    statements: dict[str, str] = field(default_factory=dict)
     predicates: dict[str, str] = field(default_factory=dict)
     projections: dict[str, str] = field(default_factory=dict)
     translations: list[dict] = field(default_factory=list)
@@ -173,6 +175,7 @@ def load_tables() -> Tables:
         unclassified=properties["unclassified"],
         theorems=proved["rules"],
         joint=list(joint_instances(proved, combinations)),
+        statements=proved["statements"],
         predicates=proved["predicates"],
         projections=proved["projections"],
         translations=proved["translations"],
@@ -573,6 +576,29 @@ def profile_claims(_content: Any = None) -> Iterator[dict]:
 
     for name, profile in lean_profiles(Universe("lean")):
         yield claim(name, [], f"TopologyByExample.Forcing.UniverseProfile.Realised {profile}", name)
+
+
+def statement(lean: Universe, lit: Literal):
+    """The ordinary proposition corresponding to a signed code."""
+    from .catalogue import sign
+
+    code, value = lit
+    namespace = "UniverseProperty" if code in lean.properties else "UniversePrinciple"
+    term = lean.tables.statements.get(code, f"TopologyByExample.{namespace}.{code}")
+    return sign(value, term)
+
+
+def rule_claims(_content: Any = None) -> Iterator[dict]:
+    """Check the full signed implication in the order in which its hypotheses are listed."""
+    from .catalogue import chain, claim
+
+    lean = Universe("lean")
+    for item in lean.tables.theorems:
+        left, right = item["rule"].split("=>")
+        conclusion, = lean.literals(right)
+        hypotheses = [statement(lean, p) for p in lean.literals(left)]
+        goal = chain("implies", hypotheses, statement(lean, conclusion))
+        yield claim(item["rule"], [], goal, item["theorem"])
 
 
 def joint_label(item: Mapping[str, Any]) -> str:
