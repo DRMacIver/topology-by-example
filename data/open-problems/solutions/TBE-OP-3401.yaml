@@ -21,7 +21,7 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.UnboundedCuts.proved
     points: 30
     notes: >-
-      The equality holds in ZFC. From an unbounded family of size 𝔟 construct a centered family
+      The equality holds in ZFC. From an unbounded family of size 𝔟 construct a centred family
       of cuts whose next-cut functions are unbounded. If the finite maxima dominate, select
       alternating intervals in a free ultrafilter. Otherwise take the sets where one function
       exceeds the finite maxima of the increasing envelopes. The resulting interval partitions

@@ -17,6 +17,11 @@ The two-cycles of a generic function hit infinitely many edges of any fixed nont
 cellular finitary entourage. Conversely, an eventual escape from the rows of a small
 family of entourages yields a matching almost disjoint from each of them.
 
+The equality `↑↓ = non(ℳ)` also follows from inequalities of T. Banakh, *Small uncountable
+cardinals in large-scale topology*, Theorem 8.1, and from C. Brech, J. Brendle and M. Telles,
+*Density cardinals*, Corollary 14. The lemmas on matchings and on indiscrete structures parallel
+those of Deklan Webster in `CoarseAlternatingPaths` and `CellularCoarseCH`.
+
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/

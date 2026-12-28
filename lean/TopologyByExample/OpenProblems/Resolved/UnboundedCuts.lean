@@ -12,7 +12,7 @@ import Mathlib.Order.Filter.Ultrafilter.Basic
 /-!
 # The weight of an indiscrete cellular locally finite coarse structure
 
-Cut the natural numbers into finite intervals. A centered family of sets of cuts whose
+Cut the natural numbers into finite intervals. A centred family of sets of cuts whose
 next-cut functions have no common eventual bound gives an indiscrete coarse structure.
 Starting from an unbounded family, either its finite maxima dominate, in which case a free
 ultrafilter selects alternating intervals, or one can take the sets where a given function
@@ -53,7 +53,7 @@ private def Gaps {I : Type} (A : I → Set ℕ) : Prop :=
 private def Centered {I : Type} (A : I → Set ℕ) : Prop :=
   ∀ s : Finset I, ∀ k : ℕ, ∃ m ≥ k, ∀ i ∈ s, m ∈ A i
 
-/-- Obtain a centered family with unbounded gaps, using only finite subsets as indices. -/
+/-- Obtain a centred family with unbounded gaps, using only finite subsets as indices. -/
 private theorem cuts (F : Set (ℕ → ℕ))
     (hF : ∀ g : ℕ → ℕ, ∃ f ∈ F, ¬ EventuallyLeNat f g) :
     ∃ A : Finset F → Set ℕ, Centered A ∧ Gaps A := by

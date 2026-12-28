@@ -62962,7 +62962,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.5, p. 6",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 2107,
       "id": "TBE-OP-2107"
     },
@@ -99168,7 +99168,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(3), p. 9",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3396,
       "id": "TBE-OP-3396"
     },
@@ -99251,8 +99251,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.16, p. 9",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "ZFC. A positive answer is reported in the literature.",
+      "status_notes": "Reported resolved (yes, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3399,
       "id": "TBE-OP-3399"
     },
@@ -99280,7 +99280,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(4), p. 9",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3400,
       "id": "TBE-OP-3400"
     },
@@ -99308,7 +99308,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.10, p. 8",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Under CH every countable base admits an infinite discrete subset by diagonal selection, and the cellular construction in TBE-OP-1684 attains weight ℵ₁. Thus equality is consistent. The minimum is 𝔟 in ZFC by the construction with interval partitions. Surveyed in QAGT 40(2) (2022).",
+      "status_notes": "The minimum is 𝔟 in ZFC by a construction with interval partitions. Equality under CH was proved earlier, using the cellular construction in TBE-OP-1684. Surveyed in QAGT 40(2) (2022).",
       "rank": 3401,
       "id": "TBE-OP-3401"
     },
@@ -99336,7 +99336,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(1), p. 9",
       "axioms_or_forcing_note": "The reverse weak inequality is provable in ZFC.",
-      "status_notes": "The proposed strict inequality is impossible since ↑↓ = non(ℳ) ≤ Σ. Surveyed in QAGT 40(2) (2022).",
+      "status_notes": "The proposed strict inequality is impossible since ↑↓ = non(ℳ) ≤ Σ. This follows from T. Banakh, Small uncountable cardinals in large-scale topology, Theorem 8.1, and C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14. Surveyed in QAGT 40(2) (2022).",
       "rank": 3402,
       "id": "TBE-OP-3402"
     },
@@ -99364,7 +99364,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(2), p. 9",
       "axioms_or_forcing_note": "Equality is provable in ZFC.",
-      "status_notes": "The strict inequality is impossible since ↑↓ = non(ℳ). Surveyed in QAGT 40(2) (2022).",
+      "status_notes": "The strict inequality is impossible since ↑↓ = non(ℳ). This follows from T. Banakh, Small uncountable cardinals in large-scale topology, Theorem 8.1, and C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14. Surveyed in QAGT 40(2) (2022).",
       "rank": 3403,
       "id": "TBE-OP-3403"
     },
