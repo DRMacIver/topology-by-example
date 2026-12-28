@@ -1,19 +1,40 @@
 problem_id: TBE-OP-2420
-resolution: consistent
-side: consistent
-date: "2026-12-25"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CosetCompactification.op2420
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-notes: >-
-  Under the Generalized Continuum Hypothesis the coset space is metrizable. One shows by
-  induction on the cardinality of a subgroup that its image has a countable local base.
-  Otherwise the least cardinality of a local base has countable cofinality by countable
-  tightness, so it is a strong limit, and a smaller subgroup already gives a
-  contradiction. This does not decide whether the statement holds in ZFC alone. The
-  catalogue records that the statement already holds under the Continuum Hypothesis, so
-  this direction appears to have been known. The proof here uses the stronger hypothesis.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CosetCompactification.op2420
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      Under the Generalized Continuum Hypothesis the coset space is metrizable. One shows by
+      induction on the cardinality of a subgroup that its image has a countable local base.
+      Otherwise the least cardinality of a local base has countable cofinality by countable
+      tightness, so it is a strong limit, and a smaller subgroup already gives a
+      contradiction. This does not decide whether the statement holds in ZFC alone. The
+      catalogue records that the statement already holds under the Continuum Hypothesis, so
+      this direction appears to have been known. The proof here uses the stronger hypothesis.
+    points: 30
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Evgenii Pavlov"
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TightCosets.op2420
+    notes: >-
+      Yes in ZFC. This answers Arhangel'skii, Coset spaces, algebraically
+      structured mappings, and problems on homogeneity, 1, Problem 5.5,
+      p. 96. Countable tightness at the identity coset gives countable
+      selection for families of ultrafilters near H. Apply this to minimal
+      left ideals to obtain a countable tower of neighbourhoods whose
+      ultrafilters are left Cauchy. With its coset uniformity the tower
+      hull is compact and countably tight. By Šapirovskiĭ it has countable
+      π-character. Multiplication in the hull converts a local π-base into
+      countably many neighbourhood tests, which at finite tower levels
+      give a countable base at the identity coset. Use Deklan Webster's
+      CompactCosets.metrizableSpace to conclude.
+    points: 30
