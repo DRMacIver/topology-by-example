@@ -176,5 +176,37 @@ The last four questions already had consistency proofs. Each now has
 a ZFC proof of existence. The consistency awards keep their original
 credit.
 
+## Further examples and compact spaces
+
+For a space with a point-countable base but no σ-point-finite base, take
+the [row incidence space](../../../content/spaces/countable-support-row-incidence/index.md).
+The [prefix example](../../../content/spaces/finite-height-prefixes/index.md)
+has a σ-locally countable base and lacks even a σ-locally finite
+$k$-network. Together they decide six more single-premise questions.
+
+The [full binary tree](../../../content/spaces/compact-psi-full-tree/index.md)
+gives a compact Hausdorff Δ-space which is strongly Fréchet–Urysohn
+and fails strict selection. An [uncountable
+duplicate](../../../content/operators/uncountable-duplicate.md) adds
+dense isolated points to a range of compact examples. In the other
+direction, a σ-discrete $T_0$ Δ-space is weakly σ-discrete. Thus for
+compact Hausdorff Δ-spaces the two discrete cover questions coincide.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,901 | 224 |
+| One, negative conclusion | 262 | 56,876 | 48 |
+| Two, positive conclusion | 96,726 | 1,151,963 | 16,687 |
+| Two, negative conclusion | 11,199 | 1,252,122 | 2,055 |
+
+Of the 224 positive questions, 34 still have no conditional evidence.
+The 542 clauses of the projection admit 911,847,808 assignments.
+Of these 1,104 have complete witnesses. Among compact Hausdorff spaces
+the corresponding numbers are 439 and 57. A further 134 of these
+439 assignments would give a nonmetrizable example with a small diagonal.
+The two counts agree with a direct projected count before elimination.
+The scan of outstanding assignments and individual values found no
+further direct solutions after the five above.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
