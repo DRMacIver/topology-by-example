@@ -9,8 +9,8 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Generic
 public import TopologyByExample.Forcing.FreePoints.IterandCopy
 public import TopologyByExample.Forcing.LindelofCones.SlalomIn
+public import TopologyByExample.Forcing.PartitionForcing.SmallSets
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
-import TopologyByExample.Forcing.CompactPoints.Small
 import TopologyByExample.Forcing.FreePoints.Ideal
 import TopologyByExample.Forcing.SymmetricSystems.Operations
 
@@ -38,6 +38,7 @@ namespace TopologyByExample.Forcing.PointProduct.FreeCopy
 
 open TransitiveModel ProperIteration NamedOrder RowHitting TreePoset
 open PartitionForcing (small_of_subset small_pair small_empty small_trans small_mem)
+open PartitionForcing (small_subset small_countable small_fin reals_small)
 open FarRelationRows (fst snd fst_mem snd_mem fst_pair snd_pair definable_fst definable_snd)
 open SymmetricSystems (hered_prod)
 
@@ -139,33 +140,9 @@ section Size
 
 local notation "Sm" => PartitionForcing.Small V
 
-theorem small_subset (hA : A ∈ V) (hB : B ∈ Sm) (h : A ⊆ B) : A ∈ Sm :=
-  subset_mem_heredCardLtIn_of_mem aleph2In_mem isCardinalIn_aleph2In hA hB h
-
-theorem small_countable (hA : A ∈ V) (hc : IsCountableIn V A) (h : A ⊆ Sm) : A ∈ Sm :=
-  small_of_subset hA h (hasInjectionIn_trans hA omega_mem aleph1In_mem hc
-    (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 1)))
-
-theorem small_fin (hA : A ∈ Sm) : finSubsetsIn V A ∈ Sm := by
-  have hAV := trans small_mem hA
-  have h2 := aleph2In_mem (M := V)
-  have hr := PartitionForcing.aleph2_regular (V := V)
-  have hS := finSeqs_mem_heredCardLtIn h2 hr PartitionForcing.omega_mem_aleph2 hA
-  have hFV : finSubsetsIn V A ∈ V := finSubsetsIn_mem hAV
-  obtain ⟨hSV, μ, hμ, hi⟩ := (mem_heredCardLtIn h2 hr.1).mp hS
-  have hμV := trans h2 hμ
-  exact mem_heredCardLtIn_of_subset h2 hr PartitionForcing.omega_mem_aleph2 hFV
-    (fun E hE ↦ small_subset (trans hFV hE) hA ((mem_finSubsetsIn_iff hAV).mp hE).1)
-      ⟨μ, hμ, hasInjectionIn_trans hFV hSV hμV (hasInjectionIn_of_hasSurjectionIn hFV hSV
-        (hasSurjectionIn_finSeqs_finSubsetsIn hAV))
-          (hasInjectionIn_trans hSV (tc_mem hSV) hμV
-            (hasInjectionIn_of_subset hSV (subset_tc _)) hi)⟩
-
 variable (hCH : CHIn V)
 
 include hCH
-
-theorem small_rls : realsIn V ∈ Sm := CompactPoints.reals_small hCH
 
 theorem small_rlsq : rlsq V ∈ Sm := by
   have hω := omega_mem (M := V)
@@ -181,12 +158,12 @@ theorem allFams_small : allFams V ⊆ Sm := fun ξ hξ ↦ by
   obtain ⟨T, hT, F, hF, rfl, -⟩ := ZFSet.mem_pairSep.mp hξ
   obtain ⟨h1, h2⟩ := (mem_powersetIn rlsq_mem).mp hT
   obtain ⟨h3, h4⟩ := (mem_powersetIn realsIn_mem).mp hF
-  exact small_pair (small_subset h1 (small_rlsq hCH) h2) (small_subset h3 (small_rls hCH) h4)
+  exact small_pair (small_subset h1 (small_rlsq hCH) h2) (small_subset h3 (reals_small hCH) h4)
 
 theorem fms_small {X : ZFSet.{u}} (hX : X ∈ V) (hXs : X ⊆ Sm) : fms V X ⊆ Sm := fun O hO ↦ by
   obtain ⟨hOV, hOb, u, hu, huX, huc, h⟩ := (mem_fms hX).mp hO
   have hus : u ∈ Sm := small_countable hu huc (huX.trans hXs)
-  refine small_subset hOV (small_fin (hered_prod hus (small_rls hCH))) fun b hb ↦ ?_
+  refine small_subset hOV (small_fin (hered_prod hus (reals_small hCH))) fun b hb ↦ ?_
   obtain ⟨h1, h2⟩ := (mem_bxs hX).mp (hOb hb)
   refine (mem_finSubsetsIn_iff (prod_mem hu realsIn_mem)).mpr ⟨fun z hz ↦ ?_, h2⟩
   obtain ⟨ξ, hξ, A, hA, rfl⟩ := ZFSet.mem_prod.mp (h1 hz)
@@ -205,7 +182,7 @@ theorem code_inject (hκ : κ ∈ V) (hpair : ∀ a ∈ κ, ∀ b ∈ κ, ZFSet.
   have hX := allFams_mem (V := V)
   have hXs := allFams_small hCH
   have hfs := fms_small hCH hX hXs
-  have hR := small_rls hCH
+  have hR := reals_small hCH
   have hR2 := small_rlsq hCH
   have hτ : allPoints V ⊆ Sm := fun z hz ↦ by
     obtain ⟨ξ, hξ, t, ht, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
