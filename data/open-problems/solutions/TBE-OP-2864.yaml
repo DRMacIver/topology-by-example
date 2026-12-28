@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2864
+resolution: disproved
+date: "2026-12-28"
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MinimalRetracts.op2864
+points: 60
+notes: >-
+  No in ZFC. This answers the minimal-group retract part of Dikranjan and
+  Megrelishvili, Minimality Conditions in Topological Groups, Question
+  8.22(3), p. 311. The countable-support subgroup in the power of the
+  unit quaternions indexed by the reals cannot even be a continuous
+  homomorphic image of a countably compact minimal group. In a compact
+  group mapping onto this power the constant minus one tuple lifts to
+  a central involution, by the centralizer theorem and the quaternion
+  relations. Apply this to the compact closure of the graph over a
+  completion. Essentiality forces the involution into the graph.
