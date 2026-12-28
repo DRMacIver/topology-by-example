@@ -9585,3 +9585,4 @@ public import TopologyByExample.Spaces.RationalKTopologyGames
 public import TopologyByExample.Spaces.UltrafilterSelection
 public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
+public import TopologyByExample.Theorems.FanGuessing.GuidedCapture
