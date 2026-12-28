@@ -55681,7 +55681,7 @@
       "source_id": "van-douwen-1993-anti-hausdorff",
       "locator": "Sections 3 and 9",
       "axioms_or_forcing_note": "ZFC question; van Douwen constructed a non-homogeneous ZFC example and a homogeneous example under a = c.",
-      "status_notes": "Open in van Douwen (1993).",
+      "status_notes": "Van Douwen (1993, Section 9) gave a homogeneous example under 𝔞 = 𝔠 and left the ZFC question open. The CH case is formalised.",
       "rank": 1849,
       "id": "TBE-OP-1849"
     },
@@ -63917,7 +63917,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 7.15(5), p. 621",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Fifth part of Problem 7.15 on global upper bounds in the Katětov order of MAD ideals.",
+      "status_notes": "Fifth part of Problem 7.15. Hrušák and García Ferreira proved that there is no Katětov-largest MAD family under 𝔟 = 𝔠 (Theorem 7.10 of the source), and Guzmán proved it under 𝔰 ≤ 𝔟. The CH case is formalised. It remains open whether a Katětov-largest MAD family is consistent.",
       "rank": 2140,
       "id": "TBE-OP-2140"
     },
@@ -76604,7 +76604,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Hrušák, Almost Disjoint Families and Topology, Problem 5.6, p. 614",
       "axioms_or_forcing_note": "Consistency question over ZFC; such families exist under CH and in many forcing extensions.",
-      "status_notes": "Distinct from the Borel/closed maximal ED family problem (resolved by Horowitz–Shelah 2016); strong maximality in ZFC remains open.",
+      "status_notes": "Strongly maximal eventually different families exist under CH. The consistency of their nonexistence remains open. The Borel or closed maximal ED family problem resolved by Horowitz and Shelah in 2016 asks about a different form of maximality.",
       "rank": 2591,
       "id": "TBE-OP-2591"
     },
