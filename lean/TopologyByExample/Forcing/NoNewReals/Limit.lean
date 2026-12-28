@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Model.Run
 public import TopologyByExample.Forcing.NoNewReals.Step
 
 /-!
@@ -28,48 +29,6 @@ open TransitiveModel CSIter PPointLimit TreePoset
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ θ₀ K N X n a b c c' d f g g' o p p' q r s t v w x y ξ : ZFSet.{u}}
-
-/-- A run of a total relation together with its index. -/
-theorem exists_graph_run {V : Set ZFSet.{u}} [TransitiveModel V] {A W a w : ZFSet.{u}} (hA : A ∈ V)
-    (ha : a ∈ A) (hW : W ∈ V) (hc : IsCountableIn V W) (hw : w ∈ W)
-    {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop} (hR : Definable3 V R)
-    (ht : ∀ w ∈ W, ∀ x ∈ A, ∃ y ∈ A, R w x y) :
-    ∃ F ∈ V, ∃ r v : ℕ → ZFSet.{u}, (∀ z, z ∈ F ↔ ∃ n, z = ZFSet.pair (zfNat n) (r n)) ∧
-      (∀ n, r n ∈ A) ∧ r 0 = a ∧ (∀ n, R (v n) (r n) (r (n + 1))) ∧
-        ∀ w ∈ W, ∀ N, ∃ n > N, v n = w := by
-  have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hB := prod_mem hω hA
-  let Q (w x y : ZFSet.{u}) := ∃ k ∈ ZFSet.omega.{u}, ∃ u ∈ A, ∃ k' ∈ ZFSet.omega.{u}, ∃ u' ∈ A,
-    (x = ZFSet.pair k u ∧ y = ZFSet.pair k' u' ∧ k' = insert k k) ∧ R w u u'
-  have hQ : Definable3 V Q := by
-    have htr := TransitiveModel.trans (M := V)
-    exact (DefinablePred.bex_const htr hω (DefinablePred.bex_const htr hA
-      (DefinablePred.bex_const htr hω (DefinablePred.bex_const htr hA
-        (((PureDelta0.isPair 3 2 5).and ((PureDelta0.isPair 1 0 6).and
-          (PureDelta0.isSucc 3 1))).toDefinablePred.and
-            (hR.reindex (fun | 0 => 4 | 1 => 2 | _ => 0))))))).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨f, hf, -, r, v, hran, hrB, hr0, hrR, hv⟩ := exists_run hB
-    (ZFSet.pair_mem_prod.mpr ⟨ZFSet.omega_zero, ha⟩) hW hc hw hQ fun w hw x hx ↦ by
-      obtain ⟨k, hk, u, hu, rfl⟩ := ZFSet.mem_prod.mp hx
-      obtain ⟨u', hu', h⟩ := ht w hw u hu
-      exact ⟨_, ZFSet.pair_mem_prod.mpr ⟨ZFSet.omega_succ hk, hu'⟩, k, hk, u, hu, _,
-        ZFSet.omega_succ hk, u', hu', ⟨rfl, rfl, rfl⟩, h⟩
-  have key (n : ℕ) : ∃ u ∈ A, r n = ZFSet.pair (zfNat n) u := by
-    induction n with
-    | zero => exact ⟨a, ha, hr0⟩
-    | succ n ih =>
-      obtain ⟨u, hu, h⟩ := ih
-      obtain ⟨k, -, u₁, -, k', -, u', hu', ⟨h₁, h₂, rfl⟩, -⟩ := hrR n
-      rw [h] at h₁
-      obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp h₁
-      exact ⟨u', hu', h₂⟩
-  choose u hu hru using key
-  refine ⟨ran f, ran_mem hf, u, v, fun z ↦ (hran z).trans (exists_congr fun n ↦ by rw [hru]), hu,
-    ?_, fun n ↦ ?_, hv⟩
-  · exact (ZFSet.pair_inj.mp ((hru 0).symm.trans hr0)).2
-  · obtain ⟨k, -, u₁, -, k', -, u', -, ⟨h₁, h₂, -⟩, h⟩ := hrR n
-    rw [hru] at h₁ h₂
-    rwa [(ZFSet.pair_inj.mp h₁).2, (ZFSet.pair_inj.mp h₂).2]
 
 /-- The set `w` is a dense set of conditions of the stage `a`. -/
 @[expose] def DenseAt (S : CSIterSpec M κ) (a w : ZFSet.{u}) : Prop :=

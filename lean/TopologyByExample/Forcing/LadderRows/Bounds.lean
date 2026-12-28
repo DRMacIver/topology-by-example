@@ -93,7 +93,8 @@ theorem System.hasMasters (S : System M.carrier E L) (hκ : κ ∈ M.carrier)
     (ho : ZFSet.IsOrdinal κ) (hT : IsStationaryIn M.carrier T) (hTE : ∀ δ ∈ T, δ ∉ E) :
     HasMasters (full (S.spec hκ ho)) := by
   let A := S.spec hκ ho
-  have ht : TopName A ∅ := ⟨empty_mem _, fun _ hξ ↦ csIterStageQ_Qone _ hξ⟩
+  have ht : TopName A (ZFSet.prod κ {∅}) :=
+    .constant (empty_mem _) fun _ hξ ↦ csIterStageQ_Qone _ hξ
   have hp : CSIterAllProper M A := fun ξ hξ G hG ↦
     ((S.supplies_totallyProper hκ ho).stage ξ hξ G hG).isProperIn
   have he {ξ} (hξ : ξ ∈ κ) {G} (hG : IsGeneric (before A hξ) G) :

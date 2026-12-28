@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.NoNewReals.Criterion
 public import TopologyByExample.Forcing.NoNewReals.Successor
 
 /-!
@@ -27,11 +28,6 @@ open TransitiveModel CSIter PPointLimit TreePoset
 
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ N K a b c g o p q r s t v w x y : ZFSet.{u}}
-
-/-- The forcing adds no countable subsets of sets of the ground model. -/
-@[expose] def NoNew (P : ForcingPoset M.carrier) : Prop :=
-  ∀ G (hG : IsGeneric P G), ∀ A ∈ M.carrier, ∀ x ∈ (M.extend P hG).carrier, x ⊆ A →
-    IsCountableIn (M.extend P hG).carrier x → x ∈ M.carrier
 
 /-- The set `g` of conditions of the stage `a` in `K` is upward closed in `K`, and meets the dense
 subsets of the stage in `K`. -/
@@ -79,16 +75,13 @@ theorem Filt.mem_of (h : Filt S K b g) (hK : Model M.carrier θ K) (hP : (full S
 
 /-- The entry at `c` of a condition in a submodel belongs to the submodel. -/
 theorem entryAt_mem (ho : TopName S o) (hc : c ∈ κ) (hK : Model M.carrier θ K) (hoK : o ∈ K)
-    (hp : p ∈ (full S).P) (hpK : p ∈ K) : entryAt o c p ∈ K := by
-  rcases entryAt_eq ho hc hp with h | h
-  · have hcK := dom_subset_model hK hp hpK (mem_dom.mpr ⟨_, h⟩)
-    obtain ⟨z, hzK, hz, x, y, rfl, hx⟩ := hK.witness hpK (.bex_pair 0 (PureDelta0.eq 1 3)) [c]
-      (by simpa using hcK) (fun _ _ ↦ Iff.rfl) ⟨_, h, _, _, rfl, rfl⟩
-    change x = c at hx
-    rw [hx] at hz
-    rw [(spec_of hp).2.1.2 _ _ _ h hz]
-    exact (hK.unpair hzK).2
-  · rwa [h.2]
+    (hcK : c ∈ K) (hp : p ∈ (full S).P) (hpK : p ∈ K) : entryAt o c p ∈ K := by
+  rcases entryAt_eq ho hc hp with h | ⟨-, h⟩
+  · rw [← apply_eq_of_mem (spec_of hp).2.1 h]
+    exact elemSubmodel_apply_mem hK.mem hK.regular hK.elem.2.2 hpK hcK (spec_of hp).2.1
+      (mem_dom.mpr ⟨_, h⟩)
+  · rw [h]
+    exact elemSubmodel_apply_mem hK.mem hK.regular hK.elem.2.2 hoK hcK ho.func (ho.dom_subset hc)
 
 section Entry
 
@@ -100,7 +93,7 @@ include ho hc
 theorem entryAt_B (hp : p ∈ (full S).P) : entryAt o c p ∈ (csIterStageQ M S hc).B := by
   obtain ⟨hC, hCκ, hCc⟩ := pad_args hc S.κ_mem
   exact (entry (pad_le ho hC hCκ hCc (ZFSet.mem_insert_of_mem κ hc) hp).mem_left hc
-    mem_dom_pad_self).1
+    (mem_dom_pad_self ho hc)).1
 
 /-- The value of the entry at `c` belongs to the iterand if the generic filter contains the
 restriction. -/
@@ -110,7 +103,7 @@ theorem val_entryAt_mem (hp : p ∈ (full S).P) {G : Set ZFSet.{u}}
   obtain ⟨hC, hCκ, hCc⟩ := pad_args hc S.κ_mem
   set Q := csIterStageQ M S hc
   obtain ⟨hB, hf⟩ := entry (pad_le ho hC hCκ hCc (ZFSet.mem_insert_of_mem κ hc) hp).mem_left hc
-    (mem_dom_pad_self (p := p) (o := o) (c := c))
+    (mem_dom_pad_self ho hc)
   rw [restrict_pad] at hf
   rw [Q.eval_P hG]
   exact (truth_mem hG (TransitiveModel.trans Q.B_mem hB) Q.Q_P_mem (Q.B_names _ hB)

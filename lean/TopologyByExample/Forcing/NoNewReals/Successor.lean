@@ -48,12 +48,12 @@ theorem aleph1_stage (hS : CSIterAllProper M S) (ha : a ∈ insert κ κ) {G : S
 
 /-- The countable support iteration of the tree poset. -/
 theorem treeIter_iterSpec (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
-    TreeIter (iterSpec M hκ ho) stageOne := by
+    TreeIter (iterSpec M hκ ho) (ZFSet.prod κ {stageOne}) := by
   have hp : CSIterAllProper M (iterSpec M hκ ho) := fun c hc G hG ↦ by
     have : TransitiveModel (M.extend _ hG).carrier := (M.extend _ hG).model
     exact (ProperIteration.supplies_treePoset_isPicIn hκ ho c hc _ rfl _
       (csIterStageQ_QP _ hc) (csIterStageQ_Qle _ hc) (csIterStageQ_Qone _ hc) G hG).proper
-  refine ⟨⟨stageOne_mem, fun c hc ↦ csIterStageQ_Qone _ hc⟩, hp, fun c hc G hG ↦ ?_⟩
+  refine ⟨.constant stageOne_mem (fun c hc ↦ csIterStageQ_Qone _ hc), hp, fun c hc G hG ↦ ?_⟩
   exact stage_eval_eq_treePoset hκ ho hc hG (aleph1_stage hp _ hG)
 
 /-- The successor of a stage before the last one is a stage. -/
@@ -81,22 +81,21 @@ theorem pad_args (hκ : κ ∈ M.carrier) : ({c} : ZFSet.{u}) ∈ M.carrier ∧ 
   exact ⟨singleton_mem hcM, fun x hx ↦ by rwa [ZFSet.mem_singleton.mp hx],
     isCountableIn_singleton hcM⟩
 
-omit ho hc in
 /-- Padding at `c` adds `c` to the domain. -/
 theorem mem_dom_pad_self : c ∈ dom (pad o {c} c p) :=
-  mem_dom_pad.mpr (.inr ⟨ZFSet.mem_singleton.mpr rfl, ZFSet.mem_irrefl _⟩)
+  mem_dom_pad.mpr (.inr ⟨ZFSet.mem_singleton.mpr rfl, ZFSet.mem_irrefl _, ho.dom_subset hc⟩)
 
 /-- The entry at `c`, described by elements of the condition. -/
 theorem entryAt_eq (hp : p ∈ (full S).P) : ZFSet.pair c (entryAt o c p) ∈ p ∨
-    (c ∉ dom p ∧ entryAt o c p = o) := by
+    (c ∉ dom p ∧ entryAt o c p = apply o c) := by
   obtain ⟨hC, hCκ, hCc⟩ := pad_args hc S.κ_mem
   have h := pair_apply_mem (spec_of (pad_le ho hC hCκ hCc (ZFSet.mem_insert_of_mem κ hc)
-    hp).mem_left).2.1 (mem_dom_pad_self (p := p) (o := o) (c := c))
-  exact (pair_mem_pad.mp h).imp_right fun h ↦ h.2.2
+    hp).mem_left).2.1 (mem_dom_pad_self ho hc)
+  exact (pair_mem_pad.mp h).imp_right fun h ↦ ⟨h.2.2.1, (apply_eq_of_mem ho.func h.2.2.2).symm⟩
 
 /-- The entry at `c` is determined by the elements of the condition. -/
 theorem entryAt_of (hp : p ∈ (full S).P) {σ : ZFSet.{u}}
-    (h : ZFSet.pair c σ ∈ p ∨ (c ∉ dom p ∧ σ = o)) : entryAt o c p = σ := by
+    (h : ZFSet.pair c σ ∈ p ∨ (c ∉ dom p ∧ σ = apply o c)) : entryAt o c p = σ := by
   rcases entryAt_eq ho hc hp with h' | h' <;> rcases h with h | h
   · exact (spec_of hp).2.1.2 _ _ _ h' h
   · exact (h.1 (mem_dom.mpr ⟨_, h'⟩)).elim
@@ -118,7 +117,7 @@ theorem le_entry (hp : p ∈ (full S).P) (hq : q ∈ (full S).P)
   have hqp := pad_le ho hC hCκ hCc hcI hq
   obtain ⟨hw, hwr, hwp, hwt⟩ := splice_spec hcI hpp.mem_left htc (by rwa [restrict_pad])
   have hcw : c ∈ dom (splice t c (pad o {c} c p)) :=
-    mem_dom_splice.mpr (.inr ⟨mem_dom_pad_self, ZFSet.mem_irrefl _⟩)
+    mem_dom_splice.mpr (.inr ⟨mem_dom_pad_self ho hc, ZFSet.mem_irrefl _⟩)
   have hwq := h _ (hwp.trans hpp) (by rw [hwr]; exact .refl hwt.mem_right) fun x hx ↦ by
     rcases ZFSet.mem_insert_iff.mp (hqc hx) with rfl | hxc
     · exact hcw
@@ -127,15 +126,15 @@ theorem le_entry (hp : p ∈ (full S).P) (hq : q ∈ (full S).P)
       exact ZFSet.mem_inter.mpr ⟨hx, hxc⟩
   have hwq' := le_pad ho hC hCκ hCc hcI hwq fun x hx _ ↦ by
     rwa [ZFSet.mem_singleton.mp hx]
-  have he := entry_le hwq' hc (mem_dom_pad_self)
+  have he := entry_le hwq' hc (mem_dom_pad_self ho hc)
   have hav : apply (splice t c (pad o {c} c p)) c = entryAt o c p := by
     refine apply_eq_of_mem (spec_of hw).2.1 (ZFSet.mem_union.mpr (.inr (ZFSet.mem_sep.mpr
-      ⟨pair_apply_mem (spec_of hpp.mem_left).2.1 (mem_dom_pad_self), _, _, rfl,
+      ⟨pair_apply_mem (spec_of hpp.mem_left).2.1 (mem_dom_pad_self ho hc), _, _, rfl,
         ZFSet.mem_irrefl _⟩)))
   rw [hwr, hav] at he
   set Q := csIterStageQ M S hc
   have hB {p} (hp : p ∈ (full S).P) := (entry (pad_le ho hC hCκ hCc hcI hp).mem_left hc
-    (mem_dom_pad_self)).1
+    (mem_dom_pad_self ho hc)).1
   have := (truth_mem hG (opairName_mem (empty_mem _) (TransitiveModel.trans Q.B_mem (hB hp))
     (TransitiveModel.trans Q.B_mem (hB hq))) Q.Q_le_mem (isName_opairName
       (before S hc).one_mem_P (Q.B_names _ (hB hp)) (Q.B_names _ (hB hq))) Q.Q_le_name).mpr
@@ -183,14 +182,14 @@ theorem val_entry_mem (h : Model M.carrier θ N) (hoN : o ∈ N) (hcN : c ∈ N)
   rw [hanti _ _ h₁ h₂]
   have hpp := pad_le ho hC hCκ hCc hcI hp
   refine (mem_genericSubmodel_iff _ hG.one_mem).mpr ⟨entryAt o c p, ?_,
-    (csIterStageQ M S hc).B_names _ (entry hpp.mem_left hc (mem_dom_pad_self)).1, rfl⟩
-  have hm := pair_apply_mem (spec_of hpp.mem_left).2.1 (mem_dom_pad_self)
+    (csIterStageQ M S hc).B_names _ (entry hpp.mem_left hc (mem_dom_pad_self ho hc)).1, rfl⟩
+  have hm := pair_apply_mem (spec_of hpp.mem_left).2.1 (mem_dom_pad_self ho hc)
   rcases pair_mem_pad.mp hm with h' | h'
   · have hcd := mem_dom.mpr ⟨_, h'⟩
     rw [entryAt, ← apply_eq_of_mem (spec_of hp).2.1 h']
     exact elemSubmodel_apply_mem h.mem h.regular h.elem.2.2 hpN hcN (spec_of hp).2.1 hcd
-  · rw [entryAt, h'.2.2.2]
-    exact hoN
+  · rw [entryAt, ← apply_eq_of_mem ho.func h'.2.2.2]
+    exact elemSubmodel_apply_mem h.mem h.regular h.elem.2.2 hoN hcN ho.func (ho.dom_subset hc)
 
 end Entry
 
@@ -301,7 +300,8 @@ theorem extends_succ (hS : TreeIter S o) (hP : (full S).P ∈ X) (hl : (full S).
   obtain ⟨Y, hY, hYm⟩ := exists_canonSet P hK (hKl _ (by simp)) (hKl _ (by simp))
     (hKl T (by simp)) hT.countable
   have hC := pad_args hc S.κ_mem
-  obtain ⟨heB, hef⟩ := entry (pad_le hS.top hC.1 hC.2.1 hC.2.2 hcI hq).mem_left hc mem_dom_pad_self
+  obtain ⟨heB, hef⟩ := entry (pad_le hS.top hC.1 hC.2.1 hC.2.2 hcI hq).mem_left hc
+    (mem_dom_pad_self hS.top hc)
   rw [restrict_pad] at hef
   set e := entryAt o c q
   have hPo : P.one ∈ P.P := P.one_mem_P

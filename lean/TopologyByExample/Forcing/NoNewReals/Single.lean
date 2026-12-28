@@ -72,7 +72,7 @@ theorem pair_mem_conds_name (hC : IsConds S hc C) (hp : p ∈ (full S).P) :
   have hcI := ZFSet.mem_insert_of_mem κ hc
   obtain ⟨h₁, h₂, h₃⟩ := pad_args hc S.κ_mem
   obtain ⟨hB, hf⟩ := entry (pad_le hS.top h₁ h₂ h₃ hcI hp).mem_left hc
-    (mem_dom_pad_self (p := p) (o := o) (c := c))
+    (mem_dom_pad_self hS.top hc)
   rw [restrict_pad] at hf
   exact (hC _).mpr ⟨_, _, mem_twoStepP.mpr
     ⟨(mem_stage hcI).mpr ⟨restrict_mem_P hcI hp, dom_restrict_subset⟩, hB, hf⟩, rfl⟩
@@ -86,7 +86,7 @@ theorem val_entry_conds (hp : p ∈ (full S).P) (hG : IsGeneric (before S hc) G)
 
 /-- The description of an entry by a bounded formula. -/
 theorem entry_iff (hp : p ∈ (full S).P) {σ : ZFSet.{u}} :
-    entryAt o c p = σ ↔ (ZFSet.pair c σ ∈ p ∨ (c ∉ dom p ∧ σ = o)) :=
+    entryAt o c p = σ ↔ (ZFSet.pair c σ ∈ p ∨ (c ∉ dom p ∧ σ = apply o c)) :=
   ⟨fun h ↦ h ▸ entryAt_eq hS.top hc hp, entryAt_of hS.top hc hp⟩
 
 /-- The set of values of entries of elements of `D` whose restrictions belong to the generic filter.
@@ -180,6 +180,8 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
   have hcM := TransitiveModel.trans S.κ_mem hc
   have hKm := hK.model
   have hKc := hKm.elem.2.1
+  have hocK := elemSubmodel_apply_mem hKm.mem hKm.regular hKm.elem.2.2 hK.top hcK
+    hS.top.func (hS.top.dom_subset hc)
   obtain ⟨C, hC, hCn, hCv, hKb⟩ := hK.base hS hc hcK
   obtain ⟨C', hC', -, -, hNb⟩ := hN.base hS hc (hN.model.countable_subset hKN hKc hcK)
   obtain rfl : C' = C := ZFSet.ext fun z ↦ (hC' z).trans (hC z).symm
@@ -194,7 +196,7 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
   obtain ⟨G₀, hG₀, hqG₀⟩ := exists_generic M P ((mem_stage hcI).mpr ⟨hq₀, hq₀c⟩)
   have hs₀ := suits_of hc hg hG₀ hqG₀ hq₀ hq₀c hq₀l hq₀N
   have hnm {t} (ht : t ∈ (full S).P) (htK : t ∈ K) : entryAt o c t ∈ names P K :=
-    mem_names.mpr ⟨entryAt_mem hS.top hc hKm hK.top ht htK,
+    mem_names.mpr ⟨entryAt_mem hS.top hc hKm hK.top hcK ht htK,
       Q.B_names _ (entryAt_B hS.top hc ht)⟩
   obtain ⟨W, hW, hWK, hσW, hWc, hWd, hWl⟩ := exists_common hset hKb hNb hKN hU hgm hs₀
     (hnm hp hpK) (val_entry_conds hS hc hp hG₀ (hs₀.sub _ hpg))
@@ -216,8 +218,8 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
     (le_iff.mp (ForcingPoset.Le.refl (poset := treePoset (M.extend P hG₀).carrier) hx)).2.2
   have hg'V : g' ∈ (M.extend P hG₀).carrier := by
     have h := sep_mem_of_definable (pureDelta0_next.toDefinable1
-      (M := (M.extend P hG₀).carrier) [insert c c, g, c, val G₀ E, o, W] (by
-        simpa [hMV (insert_mem hcM hcM), hMV hgM, hMV hcM, hMV hS.top.1, hMV hW] using
+      (M := (M.extend P hG₀).carrier) [insert c c, g, c, val G₀ E, apply o c, W] (by
+        simpa [hMV (insert_mem hcM hcM), hMV hgM, hMV hcM, hMV (hKm.trans hocK), hMV hW] using
           ⟨E, hN.model.trans hE, hEn, rfl⟩)) (hMV hKPM)
     convert h using 1
     ext t
@@ -260,7 +262,7 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
     have hKs {x} (hx : x ∈ K) := hKb.sub hG₀ hx
     let R (t y : ZFSet.{u}) := (∃ s ∈ genericSet P G₀, s = restrict t c) ∧
       ∃ σ y', ZFSet.pair σ y' ∈ val G₀ E' ∧
-        (ZFSet.pair c σ ∈ t ∨ (c ∉ dom t ∧ σ = o)) ∧ y' = y
+        (ZFSet.pair c σ ∈ t ∨ (c ∉ dom t ∧ σ = apply o c)) ∧ y' = y
     have hRi {t y} (ht : t ∈ (full S).P) : R t y ↔ restrict t c ∈ G₀ ∧
         y = val G₀ (entryAt o c t) := by
       constructor
@@ -276,8 +278,8 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
       (mem_genericSubmodel_iff P hG₀.one_mem).mpr ⟨E', hE', hEn', rfl⟩
     have hDK : ZFSet.sep (fun y ↦ ∃ t ∈ D, R t y) (conds (M.extend P hG₀).carrier) ∈
         genericSubmodel P K G₀ := hKG.sep (hKb.conds_mem hset hG₀) pureDelta0_values
-      [D, genericSet P G₀, c, val G₀ E', o] (by
-        simp [hKs hD, hgG, hKs hcK, hEK, hKs hK.top])
+      [D, genericSet P G₀, c, val G₀ E', apply o c] (by
+        simp [hKs hD, hgG, hKs hcK, hEK, hKs hocK])
         fun _ _ ↦ Iff.rfl
     obtain ⟨x, hx, hxD⟩ := hWd _ hDK ZFSet.sep_subset fun y hy ↦ by
       obtain ⟨t, ht, htG, hle⟩ := dense_values hS hc hC hCv hG₀ (hKm.trans hD) hDd hy
@@ -293,7 +295,8 @@ theorem exists_filter_succ (hnn : NoNew (before S hc)) (hK : Params S o θ K)
         (((PureDelta0.pair_mem 4 1 2).or ((PureDelta0.mem_dom 4 2).not.and
           (PureDelta0.eq 1 6))).and (PureDelta0.eq 0 7)))
     obtain ⟨t, htK, htD, ht⟩ := hKG.witness (P := fun t ↦ R t (val G₀ x)) (hKs hD) hR'
-      [genericSet P G₀, c, val G₀ E', o, val G₀ x] (by simp [hgG, hKs hcK, hEK, hKs hK.top, hxK])
+      [genericSet P G₀, c, val G₀ E', apply o c, val G₀ x] (by
+        simp [hgG, hKs hcK, hEK, hKs hocK, hxK])
         (fun _ _ ↦ Iff.rfl) (ZFSet.mem_sep.mp hxD).2
     obtain ⟨htP, htc⟩ := hDs t htD
     obtain ⟨htG, he⟩ := (hRi htP).mp ht

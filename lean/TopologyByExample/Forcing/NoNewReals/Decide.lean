@@ -71,7 +71,7 @@ theorem exists_decidesAt (ho : TopName S o) (R : Requirement.{u}) (hξ : ξ ∈ 
   have hr : r ∈ (csIterPoset M S hs).P := res_mem hs he.mem_left
   have hdr : ξ ∈ dom r := by
     unfold r; rw [dom_restrict]
-    exact ZFSet.mem_inter.mpr ⟨mem_dom_pad_self, ZFSet.mem_insert _ _⟩
+    exact ZFSet.mem_inter.mpr ⟨mem_dom_pad_self ho hξ, ZFSet.mem_insert _ _⟩
   obtain ⟨G, hG, hrG⟩ := exists_generic M (before S hξ) (res_mem hi hr)
   obtain ⟨z, hz, γ, hγ, ht⟩ := hd G hG _ (PartitionTight.last_le hG (.refl hr) hdr hrG).2.mem_left
   obtain ⟨r', hr', hdr', hrG', -, hv⟩ := RandomGuess.exists_realize hs hG hrG hz.mem_left
