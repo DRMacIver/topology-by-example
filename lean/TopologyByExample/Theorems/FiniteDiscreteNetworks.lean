@@ -66,7 +66,7 @@ private theorem eventually_nhds [CountablyTightSpace X] {x : X} {U : Set X}
 
 /-- A countable k-network gives a countable basis when every discrete
 subspace is finite. -/
-theorem secondCountable [CountableKNetwork X] : SecondCountableTopology X := by
+theorem secondCountable_of_countableKNetwork [CountableKNetwork X] : SecondCountableTopology X := by
   have : CountableNetwork X := CountableKNetwork.network
   have : HereditarilySeparableSpace X := CountableNetwork.hereditarilySeparable
   have : CountablyTightSpace X := CompactHausdorff.hereditarilySeparable_countablyTight
@@ -109,6 +109,6 @@ theorem locallySecondCountable [h : LocallyCountableKNetwork X] :
   intro x
   obtain ⟨U, hu, hn⟩ := h.out x
   have : NoInfiniteDiscreteSubspace U := of_embedding IsEmbedding.subtypeVal
-  exact ⟨U, hu, secondCountable⟩
+  exact ⟨U, hu, secondCountable_of_countableKNetwork⟩
 
 end TopologyByExample.NoInfiniteDiscreteSubspace
