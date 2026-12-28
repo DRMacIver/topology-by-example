@@ -22121,7 +22121,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.20 (Fréchet-Urysohn case), p. 691",
       "axioms_or_forcing_note": "ZFC (countably compact restriction of Malykhin's problem).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No under CH by a Boolean group obtained by extending a graph by a Σ-product. Under ♦ it also follows from Shibakov (arXiv:1903.09236, Theorem 2). The affirmative statement is consistent by Hrušák and Ramos-García’s model where every separable Fréchet group is metrizable, not yet formalised here.",
       "rank": 663,
       "id": "TBE-OP-0663"
     },
@@ -27645,7 +27645,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.6 (general), Sec. 4.7, p. 282",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems L11, p. 40). Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 10.17, p. 44; Ch. 17 (Shakhmatov), Question 7.5, p. 477).",
+      "status_notes": "Independent according to the literature. Shibakov (Topology Appl. 228 (2017)) gives a model of the affirmative statement, and Shakhmatov and Shibakov (arXiv:1903.08041) give counterexamples under ♦. Not yet formalised here. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems L11, p. 40). Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 10.17, p. 44; Ch. 17 (Shakhmatov), Question 7.5, p. 477).",
       "rank": 858,
       "id": "TBE-OP-0858"
     },
@@ -27926,7 +27926,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.20 (sequential case), p. 691",
       "axioms_or_forcing_note": "ZFC (distinct from Malykhin's problem due to the countably compact hypothesis).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No under CH, even for the Fréchet–Urysohn group of TBE-OP-0663. The affirmative statement holds in the model of Shibakov, No interesting sequential groups (2017), not yet formalised here.",
       "rank": 868,
       "id": "TBE-OP-0868"
     },
@@ -47831,7 +47831,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Questions 4.2 and 4.3(a), p. 471",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; asks whether countable compactness collapses the alpha_i hierarchy in Frechet-Urysohn groups.",
+      "status_notes": "No under CH by the countably compact group of TBE-OP-0663. No sequence converging to zero captures the tails of all the coordinate rows. Shibakov (arXiv:1903.09236, Theorem 2) has a group failing α₃ under ♦. The affirmative statement is consistent by Hrušák and Ramos-García’s model where every separable Fréchet group is metrizable, not yet formalised here.",
       "rank": 1571,
       "id": "TBE-OP-1571"
     },
@@ -83945,7 +83945,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.18(b), p. 44",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; companion to Problem 10.18(a).",
+      "status_notes": "Equivalent to TBE-OP-0868, hence no under CH. Companion to Problem 10.18(a).",
       "rank": 2852,
       "id": "TBE-OP-2852"
     },
@@ -83972,7 +83972,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 10.18(a), p. 44",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; closely linked to Problem 10.17 and the structure of sequential countably compact groups. Lean statement corrected on 2026-12-09: replaced full IsMonolithicSpace with IsOmegaMonolithic.",
+      "status_notes": "Equivalent to TBE-OP-0868, hence no under CH. Lean statement corrected on 2026-12-09: replaced full IsMonolithicSpace with IsOmegaMonolithic.",
       "rank": 2853,
       "id": "TBE-OP-2853"
     },
@@ -96302,7 +96302,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 4.2(b), p. 471",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; probes the effect of pseudocompactness on alpha_i convergence properties in groups.",
+      "status_notes": "No under CH, even for the countably compact group of TBE-OP-1571, which satisfies α₄. No consistency proof of the affirmative statement is recorded here.",
       "rank": 3293,
       "id": "TBE-OP-3293"
     },
