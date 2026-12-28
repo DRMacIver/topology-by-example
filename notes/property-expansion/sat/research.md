@@ -746,5 +746,36 @@ as well. Each sum was checked under its own joint assumptions. The
 additional examples involving a measurable cardinal in the
 [conditional list](conditional-recipes.tsv) carry no consistency claim.
 
+## Locally countable layers and selection properties
+
+Consider an open cover of a feebly compact space refined by countably
+many locally countable families of basic open sets. At stage $n$, if
+the sets retained so far have no dense union, choose a nonempty open
+set disjoint from them which meets only countably many members of each
+of the first $n$ families. Retain all these members. A cluster point
+of the chosen open sets belongs to some basic set in the refinement.
+Once its family is reached, the next time this basic set is met it
+is retained, so it misses all subsequent open sets. This contradiction
+gives weak Lindelöfness and hence second countability. For star
+Lindelöfness one can instead test closed discrete sets by families of
+stars, obtaining countable extent.
+
+Two examples put limits on such arguments. A space of branches with
+a common apex has a σ-locally finite base and is star compact but
+fails even local ccc. A least dominating family in Baire space gives
+a second-countable non-Menger example which can have cardinality
+$\aleph_1$ strictly below the continuum.
+
+On the 72,990 unconditional profiles through `2dc6ef20b2` with the two
+extra recipes, the single-premise gaps stay at 187 positive and 30
+negative. The paired gaps fall by 640 positive and 43 negative to
+9,520 and 1,293. This count precedes any case splits. No additional
+exact catalogue solution emerged. The 597 clauses admit 449,105,020
+assignments, checked on both the original and reduced theory.
+Finite sums now realise 419,656 complete assignments, or 419,828
+in union with the direct examples. All satisfy the projection, and
+a second solver replayed 1,347 sums. In the compact Hausdorff slice
+149 of 439 candidates are witnessed unconditionally.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

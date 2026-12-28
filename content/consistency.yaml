@@ -171,3 +171,7 @@
   references:
   - {source: kunen-1980-independence-proofs, locator: 'Chapter VIII, §6'}
   note: "Over a model of GCH the finite-support iteration of ccc posets of length $\\omega_3$ gives Martin's axiom together with $\\mathfrak c=\\aleph_3$."
+- axioms: [dominating-number-aleph-one, '~ch']
+  references:
+  - {source: halbeisen-2011-combinatorial-set-theory, locator: 'Related Result 119'}
+  note: 'Adding $\aleph_2$ random reals over a model of CH gives $\mathfrak d=\aleph_1<\mathfrak c=\aleph_2$.'
