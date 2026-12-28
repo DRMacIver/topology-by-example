@@ -208,5 +208,36 @@ The two counts agree with a direct projected count before elimination.
 The scan of outstanding assignments and individual values found no
 further direct solutions after the five above.
 
+## Caliber and the compact small diagonal problem
+
+The [caliber criterion](../../../content/theorems/cp-caliber-small-diagonal.md)
+identifies the metrizability question TBE-OP-0816 about $C_p(X)$ with
+TBE-OP-0041. The equivalence closes the former. Whether every compact
+Hausdorff space with a small diagonal is metrizable remains open in ZFC.
+The other assignment and individual value targets yielded no further
+solutions. The ten remaining conditional leads were unchanged.
+
+A σ-locally finite base gives a [σ-disjoint base](../../../content/theorems/sigma-locally-finite-base-implies-sigma-disjoint-base.md).
+The [edge fans](../../../content/spaces/edge-fans/index.md) show why
+σ-discreteness is a different question. A [cardinality bound](../../../content/theorems/lindelof-sigma-t1-compact-sets-countable-imply-cardinality-at-most-c.md)
+rules out the Lindelöf Σ property on the [ultrafilter levels](../../../content/spaces/ultrafilter-levels/index.md),
+separating it from σ-relative compactness and two Markov strategies.
+Cut-point spaces can be neither anti-Urysohn nor superconnected.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,062 | 53,905 | 219 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 96,804 | 1,152,635 | 15,937 |
+| Two, negative conclusion | 11,344 | 1,252,167 | 1,865 |
+
+For the 219 positive questions there are conditional witnesses and
+exclusions in 135 cases, just witnesses in 40, just exclusions in 16 and
+neither in 28. The 556 clauses of the projection admit 890,435,341
+assignments, with complete examples for 1,128. Of 439 compact Hausdorff
+assignments, 64 have examples, including three additional products in
+the [recipe list](recipes.txt). Both counts of assignments agree with a
+direct projected count before elimination.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

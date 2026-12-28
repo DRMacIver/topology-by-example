@@ -141,6 +141,23 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `KatetovDisjoint` and `KatetovSizes` are applied to the joined Golomb
   sheets in `Spaces/KatetovGolomb`.
 
+* `Theorems/CpCaliber` characterises a small diagonal of a compact
+  Hausdorff space by caliber of the pointwise function space. The
+  equivalence of the two metrizability questions is in
+  `OpenProblems/Resolved/CpCaliber`.
+* `Theorems/DisjointRefinement`, `AntiUrysohnBases`, `CutPointClosures`,
+  `CountableCompactTests` and `FiniteCellularityIsolated` concern base
+  refinements, separation and compact covers. See `Spaces/EdgeFans`,
+  `FiniteRecords`, `FiniteRecordTests`, `LargeDiscreteTail` and `OrdinalEndpoint`.
+* `Theorems/ProductiveCH` and `LindelofSigmaCardinality` give a
+  projective consequence of productive Lindelöfness under CH and a size
+  bound for Lindelöf Σ spaces. `Spaces/UltrafilterLevelsSize` applies
+  the bound. `Spaces/BernsteinDouble`, `OpenRationalAxis`, `ColumnLimit`
+  and `ContinuumComplements` separate diagonal and compactness properties.
+* `Theorems/AlmostPRemainder`, `Spaces/SequenceRemainder`,
+  `HalfLineCantorQuotient` and `LexicographicCubeAlmostP` treat almost
+  P-spaces. `Operators/UniformConeSelection` studies selection in cones.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
