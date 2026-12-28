@@ -247,6 +247,27 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/DeletedRows` and `Theorems/AlmostDiscreteCovers` give closed
   discrete covers.
 
+### Lindelöf products, punctured copies and local bases
+
+* `Theorems/ProductiveSubspaces` studies a Lindelöf deleted square.
+  `Spaces/MichaelTowerGamma`, `Theorems/PuncturedCopies` and
+  `Spaces/PuncturedTower` separate the γ property from Lindelöfness of
+  the countable power under CH.
+* `Spaces/MichaelIsolation`, `BranchCuts`, `RealCodes`, `DoubleFan`,
+  `Theorems/RothbergerSelections` and `Operators/RefinedBaire`
+  study refinements, covers and selections. See `Theorems/DeltaSetSpacePatterns`,
+  `CountablyCompactDeltaGDelta`, `LocallyCountableSeparation` and
+  `StarGDelta` for restrictions on neighbourhoods.
+* `Operators/IdealIntersections`, `KatetovOmega`, `CofiniteAlpha`,
+  `Theorems/NodecAlpha` and `Spaces/TwoIdealRationals`, `IdealAxis`,
+  `OmegaIdealLine`, `OmegaIdealTree` and `SelectorDense` study dense sets,
+  convergence and rigidity. See also `Operators/KatetovNetworks` and
+  `ClosedLocalCovers`.
+* `Spaces/LargeFaces`, `CompactTrace`, `SignClosures`, `FiniteIncidenceLoops`,
+  `IncidenceBranches` and `UltrafilterIncidence` give examples with common
+  specializations and incidence topologies. `Spaces/SingularRows`,
+  `IntervalLevels` and `OmittedRows` vary the sets at the ends of rows.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

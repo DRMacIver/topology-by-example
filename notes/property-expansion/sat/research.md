@@ -434,5 +434,40 @@ and 84 witnesses. After updating the catalogue through #2186 neither
 the scan of 339 existence questions and 15 individual values nor the
 conditional search found further solutions.
 
+## Graphs, punctured copies and resolvability
+
+For a productively Lindelöf Hausdorff space, a Lindelöf deleted square
+forces every subspace to be Lindelöf. Give a copy of the subspace a
+second-countable topology using complements of a countable family of
+open sets separating ordered pairs. The graph in the product is closed
+and projects onto the original subspace.
+
+Under CH a Michael modification on a sparse tower with the finite
+supports has the γ property. Countably many copies, each punctured at
+one of the finite supports, still have this property. In the countable
+power the diagonal with a prescribed copy at each coordinate is closed
+and uncountable discrete. The example fails productive Lindelöfness
+and leaves TBE-OP-0186 open. Further examples use intersections of
+ideals, incidence topologies and common specializations. In particular
+the selector space has countably many pairwise disjoint dense sets.
+Its open extension no longer needs a free choice of the isolated-point
+sign in two Euler computations. The corresponding compressed term
+counts drop from 512 to 511 and from 590 to 588.
+
+The search over 72,873 profiles in ZFC finds 3,068 implications, 53,925
+counterexamples and 193 gaps for a single positive premise and positive
+conclusion, with 42 gaps for negative conclusions. Of the 3,240 positive
+pairs, 12 are impossible and 3,228 have examples.
+
+| Conclusion | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| Positive | 97,731 | 1,155,455 | 12,190 |
+| Negative | 11,366 | 1,252,425 | 1,585 |
+
+The 598 projected clauses admit 534,154,159 assignments, with 1,253
+complete witnesses. The compact Hausdorff slice still has 439 candidates
+and 84 witnesses. The checks of 339 existence questions, 15 individual
+values and the forcing frontier found no further catalogue solutions.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
