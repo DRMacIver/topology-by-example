@@ -375,7 +375,7 @@ theorem lemma_6_2_a {Q} (hQ : QCFacts Q) {ν : ℝ} (hν : 0 < ν) {s : ℝ} (hs
   have hm : 3 * ν / 4 ≤ m := by
     refine le_trans ?_ (hQ.modulus _ _ _ _ h1 hh0 hq).1
     rw [le_div_iff₀ (by linarith)]
-    nlinarith [h2.trans (min_le_right _ _)]
+    nlinarith only [h1, hh, hh0, h2.trans (min_le_right _ _)]
   have hχ : (χ z).im ≤ 2 * s := hH.below hsh (fun w hw => by
     have := (abs_le.1 (hc κ h m χ h1 (h2.trans (min_le_left _ _)) hsh hq w hw)).2; linarith) hz0 hz1
   have hχS := hH.maps (show z ∈ S h from ⟨hz0, hz1.trans_lt hsh⟩)
@@ -419,14 +419,14 @@ theorem lemma_6_2_b {Q} (hQ : QCFacts Q) {ν s : ℝ} (hs : 0 < s) (hsν : s < �
   have hH := hQ.homeo _ _ _ _ hq
   obtain ⟨hm1, hm2⟩ := hQ.modulus _ _ _ _ h1 (by positivity) hq
   rw [div_le_iff₀ (by linarith)] at hm1
-  have hm0 : 0 < m := by nlinarith
+  have hm0 : 0 < m := by nlinarith only [h1, hh0, hm1]
   set T := s / 2 + ε
   have hχ : (χ z).im ≤ T := hH.below hsh (fun w hw => by
     have := (abs_le.1 (hc κ _ m χ h1 (h2.trans (min_le_left _ _)) hsh hq w hw)).2
     simp only [T]; linarith) hz0 hz1
   have hχS := hH.maps (show z ∈ S (h / 2) from ⟨hz0, hz1.trans_lt hsh⟩)
-  have hTm : 2 * T ≤ m := by simp only [T]; nlinarith
-  have hmh : m < h := by nlinarith
+  have hTm : 2 * T ≤ m := by simp only [T]; nlinarith only [hsν, hq1, hε1, hh, hκ, hm1, hm0]
+  have hmh : m < h := by nlinarith only [hq1, hκ, hh0, hm2]
   have hT0 : 0 < T := by positivity
   have h3 := hJ.deficit hmh hT0 hTm hχS.1 hχ
   set c := h / m
@@ -439,7 +439,7 @@ theorem lemma_6_2_b {Q} (hQ : QCFacts Q) {ν s : ℝ} (hs : 0 < s) (hsν : s < �
   have h4 : c - (c - 1) * r ≤ 2 * κ - q := by
     have h5 : (c - 1) * q ≤ (c - 1) * r := by gcongr
     have h6 : c * (1 - q) ≤ 2 * κ * (1 - q) := mul_le_mul_of_nonneg_right hc2 (by linarith)
-    nlinarith
+    nlinarith only [hq0, hq1, h1, hc2, h5]
   have h7 : 0 < 2 * κ - q := by linarith
   calc _ ≤ _ := h3
     _ ≤ (χ z).im * (2 * κ - q) := mul_le_mul_of_nonneg_left h4 hχS.1.le
@@ -451,7 +451,7 @@ theorem lemma_6_2_b {Q} (hQ : QCFacts Q) {ν s : ℝ} (hs : 0 < s) (hsν : s < �
       have h11 : gain s = s * q / 4 := rfl
       rw [h10] at h9
       rw [h10, h11]
-      nlinarith [mul_pos hs hq0, mul_pos (mul_pos hs hq0) hq0]
+      linarith only [h9, mul_pos hs hq0, mul_pos (mul_pos hs hq0) hq0]
 
 /-! ## 6.3 Length and area in the metric `|dz| / |z - x|` -/
 
@@ -1986,7 +1986,7 @@ theorem proposition_6_1 {Q} (hQ : QCFacts Q) {Marked : ℂ → (ℂ ≃ₜ ℂ) 
       have h4 : Real.exp (-(8 * π / s)) < Real.exp (-(2 * π / (s / (2 * κ)))) := by
         refine Real.exp_lt_exp.2 (neg_lt_neg ?_)
         have e : 2 * π / (s / (2 * κ)) = 4 * π * κ / s := by field_simp; ring
-        rw [e]; exact div_lt_div_of_pos_right (by nlinarith) hs0
+        rw [e]; exact div_lt_div_of_pos_right (by nlinarith only [hpi, hκ2]) hs0
       have h5 : 1 / 2 * Real.exp (-(8 * π / s)) * diam (K 0)
           < 1 / 2 * Real.exp (-(2 * π / (s / (2 * κ)))) * diam (K 0) := by gcongr
       have h6 : infDist z (K 0) ≤ _ := hz

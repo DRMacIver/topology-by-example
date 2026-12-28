@@ -434,7 +434,7 @@ theorem at_root {Rt : Root} {c : Comp} {C : ℝ} {j₀ J : ℕ} (L : Loc Rt c C 
     rw [hchp] at h5
     refine ⟨h4, ?_, h3 d, h5⟩
     have hc0 := Two.cOm_pos
-    rw [(L.lemma_18_3a hJ.ge hJ.C_le (r := cOm * J) (by positivity) (by nlinarith)).2.2.2.2.2]
+    rw [(L.lemma_18_3a hJ.ge hJ.C_le (r := cOm * J) (by positivity) (by nlinarith only [hc0])).2.2.2.2.2]
     refine ⟨pos c J 0 (P0 d), ⟨by rw [mem_ball_zero_iff]; exact hp d, ?_⟩, hchp d⟩
     rw [hchp, mem_ball, dist_eq_norm]
     have h6 := norm_add_le (c.phi (P0 d) - J - c.A J 0 (P0 d)) (c.A J 0 (P0 d))
@@ -517,8 +517,8 @@ lemma exit_pt (H : Fam S r) (hL : Lg S L) : ∃ C > 0, ∀ᶠ i in L, ∀ v τ :
     linarith [a6 v hqv]
   obtain ⟨-, E⟩ := hest i a1.2 J a2.2.1 v hJv
   set β := (S i).comp.A J v ((S i).z v ((S i).n * (a * q + J)))
-  have hτJ : ‖τ‖ ≤ c₂ * J := by nlinarith
-  have hβJ : ‖β‖ ≤ c₂ * J := by nlinarith
+  have hτJ : ‖τ‖ ≤ c₂ * J := by nlinarith only [hτ, a3, a4, hJ1]
+  have hβJ : ‖β‖ ≤ c₂ * J := by nlinarith only [a3, a4, hJ1, hA]
   have hτβ : ‖τ - β‖ ≤ c₂ * J := by have := norm_sub_le τ β; linarith
   obtain ⟨x, ⟨⟨hx1, hx2⟩, ⟨y, hy, hxy⟩, hb⟩, -⟩ := (h169 i a1.1 q J J a2.1 le_rfl (by linarith) v τ hT hτJ).1 β hβJ hτβ
   have hx : (S i).comp.ch J v x = (S i).z v ((S i).n * (a * q + J)) := by
@@ -528,7 +528,7 @@ lemma exit_pt (H : Fam S r) (hL : Lg S L) : ∃ C > 0, ∀ᶠ i in L, ∀ v τ :
       rw [SibP.ch_pos E.he]; exact hx2
     rw [this, SibP.ch_pos E.he]
   have h2J : J + J ≤ q := by
-    have h1 : c₂ * q ≤ q / 2 := by nlinarith
+    have h1 : c₂ * q ≤ q / 2 := by nlinarith only [hc1]
     have : (J : ℝ) + J ≤ q := by linarith
     exact_mod_cast this
   have hF : ((S i).comp.F v)^[q - J - J] ((S i).comp.ch J v x) = (S i).z v ((S i).n * (a * q + q - J)) := by
@@ -732,9 +732,9 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     have hVr : ‖V d‖ < r := by have := mem_ball_zero_iff.1 (hVD d); linarith
     have h3 := z_inj (H.bot i _ hVr) (hvτ _ (hprm d)).2.2 he
     have h5 : 4 * J < (a + 1) * q + J := by
-      have h6 : (3 : ℝ) * J < q := by nlinarith
+      have h6 : (3 : ℝ) * J < q := by linarith only [b11, b10, hJJ]
       have h7 : 3 * J < q := by exact_mod_cast h6
-      nlinarith [Nat.zero_le (a * q)]
+      nlinarith only [h7]
     have h8 : 0 < n := by have := hh i; omega
     have h9 : 4 * J * n < ((a + 1) * q + J) * n := Nat.mul_lt_mul_of_pos_right h5 h8
     rw [← h3, mul_comm n] at hm
@@ -754,7 +754,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
     refine (SibP.pos_of_A (EV d) hJ0 (hJVn d) (by rw [mem_ball_zero_iff]; exact hPp d) (hPA d)).trans ?_
     rw [div_le_iff₀ (by positivity)]
     have : cOm / 4000 * (J : ℝ) ≤ 1 / 1000 * J := mul_le_mul_of_nonneg_right (by linarith) hJ0.le
-    nlinarith
+    nlinarith only [hπ, hcO1, b7]
   have hQ1 : ∀ d, ‖pos (S i).comp J (V d) (Q d)‖ ≤ 1 := fun d => by
     have h3 := mem_ball_iff_norm.1 (hQpos d)
     have h4 := norm_le_norm_add_norm_sub' (pos (S i).comp J (V d) (Q d)) (-1 / 2)
@@ -828,7 +828,7 @@ theorem lem202_one (H : Fam S r) (hL : Lg S L) (Sl : Moving.Slodkowski) (hS : Ne
       have h3 := norm_le_norm_add_norm_sub' ((S i).comp.A J 0 (P0 d)) ((S i).comp.A J (V d) (P d))
       linarith [hAP d, hPA d]) (by
       have h3 : 2 * CL / J ≤ 2 * |CL| := by
-        rw [div_le_iff₀ hJ0]; nlinarith
+        rw [div_le_iff₀ hJ0]; nlinarith only [hu4, hu5, hJ0, hJJ]
       linarith)
   have hCL : 8 * CL / J ≤ 1 / 4 := by rw [div_le_iff₀ hJ0]; linarith
   have hCL2 : 2 * CL / J ≤ 1 / 4 := by rw [div_le_iff₀ hJ0]; linarith
@@ -1158,11 +1158,12 @@ theorem f_lem206 {η : ℝ} (hη1 : η ≤ 1)
     have := Real.rpow_le_rpow_of_exponent_le a2 (show (1 / 4 : ℝ) ≤ 1 by norm_num); rwa [Real.rpow_one] at this
   have hρ0 : 0 ≤ ρ := le_trans (le_trans (by positivity) hρ'1) hρ'
   have hm1 : (1 : ℝ) ≤ m := by exact_mod_cast hm
-  have hsmall : ∀ τ : ℂ, ‖τ‖ ≤ η' * ρ → ‖τ‖ ≤ (q : ℝ) ^ (1 / 3 : ℝ) := fun τ hτ => by nlinarith
+  have hsmall : ∀ τ : ℂ, ‖τ‖ ≤ η' * ρ → ‖τ‖ ≤ (q : ℝ) ^ (1 / 3 : ℝ) := fun τ hτ => by nlinarith only [hη1,
+      hη', hρ2, h3, hρ0, hτ]
   have hIN : ∀ d ∈ Icc ((m + 1) * (q : ℝ) - ρ') d₁, d ∈ Near RT q (chart i) (c i) ((q : ℝ) ^ (1 / 3 : ℝ)) := fun d hd => by
     obtain ⟨τ, h5, h6⟩ := hall d hd
     refine ⟨?_, τ, h5, hsmall τ h6⟩
-    have : (2 : ℝ) * q ≤ (m + 1) * q := by nlinarith
+    have : (2 : ℝ) * q ≤ (m + 1) * q := by nlinarith only [hm1]
     linarith [hd.1]
   set v : ℝ → ℂ := fun t => vF RT q (chart i) (c i) ((m + 1) * q + t) with hv
   set τt : ℝ → ℂ := fun t => tauF RT q (chart i) (c i) ((m + 1) * q + t) with hτt
@@ -1176,7 +1177,7 @@ theorem f_lem206 {η : ℝ} (hη1 : η ≤ 1)
     obtain ⟨τ', h5, h6⟩ := hall _ (hmap t ht)
     refine ⟨onRay_vF hchart honray hN, vF_Tq _, ?_⟩
     rw [hτt]; dsimp only; rw [tauF_eq (hi i) h5 (hsmall τ' h6)]
-    exact h6.trans (by nlinarith)) (d - (m + 1) * q) ⟨by linarith [hdI.1], by linarith [hdI.2]⟩
+    exact h6.trans (by nlinarith only [hη', hρ0])) (d - (m + 1) * q) ⟨by linarith [hdI.1], by linarith [hdI.2]⟩
   have ed : (m + 1) * (q : ℝ) + (d - (m + 1) * q) = d := by ring
   simp only [hv, hτt, ed] at key
   have hN := hIN d hdI

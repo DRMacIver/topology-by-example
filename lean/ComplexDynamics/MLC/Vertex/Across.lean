@@ -263,7 +263,7 @@ lemma SatData.cont (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hFκ : εF ≤ κ) (D :
       have h8 := lb_pos (μ := b) (by simpa using hb1)
       have h9 : 0 ≤ (Zd b).re := by
         by_contra hc; push Not at hc
-        nlinarith [sq_nonneg ‖Zd b‖, mul_pos h8 (neg_pos.2 hc)]
+        nlinarith only [h6, h8, hc]
       refine le_trans ?_ (away_of_area D.two_le hkk D.prim (L := 8 / t) (by positivity) (h6.trans (by gcongr)))
       refine le_min htk (le_of_eq ?_)
       field_simp; norm_num
@@ -297,7 +297,7 @@ lemma SatData.cont (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) (hFκ : εF ≤ κ) (D :
       have h7 : C₁ * ‖μ - 1‖ / k ^ 2 ≤ 1 / (2 * k) := by
         rw [div_le_div_iff₀ (by positivity) (by positivity)]
         have : C₁ * ‖μ - 1‖ ≤ C₁ * 3 := by gcongr
-        nlinarith
+        nlinarith only [hk₀, hkk', this]
       have h8 := norm_sub_norm_le (ξ - 1) (ξ - ξ * exp (Z μ / k ^ 2))
       rw [sub_sub_sub_cancel_left, norm_sub_rev ξ (ξ * _)] at h8
       have h9 : 1 / (k : ℝ) - 1 / (2 * k) = 1 / (2 * k) := by field_simp; norm_num
@@ -508,7 +508,7 @@ theorem extension (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
     have h7 : (Z μ).re ≤ ‖Z μ‖ := (le_abs_self _).trans (abs_re_le_norm _)
     rcases (norm_nonneg (Z μ)).eq_or_lt with h8 | h8
     · rw [← h8]; positivity
-    · have h9 : ‖Z μ‖ * ‖Z μ‖ ≤ ‖Z μ‖ * (2 * lb μ) := by nlinarith
+    · have h9 : ‖Z μ‖ * ‖Z μ‖ ≤ ‖Z μ‖ * (2 * lb μ) := by nlinarith only [h4, h6, h7]
       have h10 := le_of_mul_le_mul_left h9 h8
       calc _ ≤ 2 * (8 / t) := h10.trans (by gcongr)
         _ = _ := by ring
@@ -678,11 +678,11 @@ lemma satFun_const (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) {c C : ℝ} (hc : 0 < c)
         have : K * x ≤ 1 := by
           calc _ ≤ K * (1 / K) := by gcongr
             _ = 1 := by field_simp
-        nlinarith
+        nlinarith only [hx, hδ, this]
       have h3 : (Zn μ' / (r : ℂ) ^ 2).re ≤ x := by
         refine (le_abs_self _).trans ((abs_re_le_norm _).trans ?_)
         rw [norm_div, norm_pow, Complex.norm_natCast, div_le_iff₀ (by positivity)]
-        have h4 : (2 : ℝ) ≤ r ^ 2 := by nlinarith
+        have h4 : (2 : ℝ) ≤ r ^ 2 := by nlinarith only [hr2]
         calc _ ≤ x * 2 := by linarith
           _ ≤ _ := by gcongr
       rw [mem_ball_zero_iff, norm_mul, hη.norm'_eq_one (by omega), one_mul, Complex.norm_exp]
@@ -693,7 +693,7 @@ lemma satFun_const (hκ : κ ∈ Ioo (0 : ℝ) (1 / 2)) {c C : ℝ} (hc : 0 < c)
         have h7 : (1 - x) * Real.exp x ≤ 1 := by
           calc _ ≤ (Real.exp x)⁻¹ * Real.exp x := by gcongr
             _ = 1 := inv_mul_cancel₀ h6.ne'
-        have h8 : (1 - x) * Real.exp x ≤ (1 - x) * (1 + 2 * x) := h7.trans (by nlinarith)
+        have h8 : (1 - x) * Real.exp x ≤ (1 - x) * (1 + 2 * x) := h7.trans (by nlinarith only [hx, x2])
         exact le_of_mul_le_mul_left h8 (by linarith)
       linarith [Real.exp_le_exp.2 h3]
     -- another cycle attracts
@@ -794,7 +794,7 @@ theorem lemma_5_3 (hS : Near.Schottky) (hB : BasinFact) (hκ : κ ∈ Ioo (0 : �
       have e : 1 - (1 + R / k)⁻¹ = R / (k + R) := by field_simp; ring
       rw [e, div_le_div_iff₀ (by positivity) (by positivity)]
       have : cV * R ≤ 1 * R := by gcongr; linarith
-      nlinarith
+      nlinarith only [hk1, hR1, hR0, this]
     have h5 : 1 / (C' * k) ≤ cV / (2 * k) := by
       calc _ ≤ 1 / (2 / cV * k) := by gcongr; exact le_max_right _ _
         _ = _ := by field_simp

@@ -242,7 +242,7 @@ lemma sol_diff {D : Set ℂ} {c t y : ℂ → ℂ} (hD : IsOpen D) (hc : Differe
     have h5 := norm_sub_norm_le ((z - z') * b) (G (p, z) - G (p, z'))
     rw [norm_sub_rev] at h
     rw [norm_mul] at h5
-    nlinarith
+    linarith only [h, h5]
   refine Passage.implicit (m := ‖b‖ / 2) (G := G) (half_pos hb0) hGa.differentiableAt ?_ ?_ ?_
   · filter_upwards [hDx] with w hw
     have h1 : (f (c w))^[m] (y w) = t w := hsol w hw
@@ -283,7 +283,7 @@ lemma posU_small {σ : ℝ} (h0 : 999 / 1000 ≤ σ) (h1 : σ ≤ 1) : ‖posU �
   rw [abs_of_nonpos h2]
   have hπ := Real.pi_gt_three
   rw [div_mul_eq_mul_div, one_mul, div_le_iff₀ (by positivity)]
-  nlinarith
+  linarith only [h3, h4, hπ]
 
 section
 variable {ι : Type*} {S : ι → Rec} {r : ℝ} {L : Filter ι}
@@ -389,14 +389,14 @@ lemma center_crit (H : Fam S r) (hL : Lg S L) {B : ℝ} {vq τq : ι → ℂ} (h
     have h3 : (l : ℝ) / q ≤ cw / (4 * π) := by
       rw [div_le_iff₀ hq0]
       have := min_le_right (min c₂ (1 / 2)) (cw / (4 * π))
-      nlinarith
+      nlinarith only [a3, hlq, this]
     calc (l : ℝ) * ‖v‖ ≤ q * ‖v‖ * (l / q) := h2
       _ ≤ 4 * π * (cw / (4 * π)) := by gcongr
       _ = cw := by field_simp
   have hEst : ∀ k : ℕ, J₂ ≤ k → k ≤ l → Est (S i).comp k v (1 / 400) := fun k hk hkl => by
     refine (hE i a0.2.2 k hk v ?_).2
     have hk' : (k : ℝ) ≤ l := by exact_mod_cast hkl
-    rw [norm_mul, Complex.norm_natCast]; nlinarith [norm_nonneg v]
+    rw [norm_mul, Complex.norm_natCast]; nlinarith only [hlv, hk', norm_nonneg v]
   have hJ₂J : J₂ ≤ J := by
     have : (J₂ : ℝ) ≤ J := by linarith
     exact_mod_cast this
@@ -410,7 +410,7 @@ lemma center_crit (H : Fam S r) (hL : Lg S L) {B : ℝ} {vq τq : ι → ℂ} (h
     exact_mod_cast this
   have hcq : (l : ℝ) ≤ c₂ * q := by
     have := (min_le_left (min c₂ (1 / 2)) (cw / (4 * π))).trans (min_le_left c₂ (1 / 2))
-    nlinarith
+    nlinarith only [a3, hlq, this]
   have hBl : B ≤ c₂ * (l / 2) := by
     have : 2 * B / c₂ ≤ l := by linarith
     rw [div_le_iff₀ hc0] at this; linarith
@@ -497,7 +497,7 @@ lemma center_crit (H : Fam S r) (hL : Lg S L) {B : ℝ} {vq τq : ι → ℂ} (h
       field_simp; ring
     rw [h2] at h1
     have h3 : 256 * C6 * C0 ^ 2 / (1000 * l) ≤ 1 / 2 := by
-      rw [div_le_iff₀ (by positivity)]; nlinarith
+      rw [div_le_iff₀ (by positivity)]; linarith only [hC9, hC0, a2, p4]
     linarith
   linarith
 end
@@ -551,7 +551,7 @@ lemma motion_root (R : Rec) {l j : ℕ} (hj : 1 ≤ j) (hjl : j ≤ l) {v₀ : �
     have h1 : (l - j + 1) * R.n ≤ l * R.n := Nat.mul_le_mul_right _ (by omega)
     rw [hm]; linarith [add_one_mul (l - j) R.n]
   have hml : m + l * R.n ≤ 2 * l * R.n := by
-    rw [hm]; have : (l - j) * R.n ≤ l * R.n := Nat.mul_le_mul_right _ (Nat.sub_le _ _); nlinarith
+    rw [hm]; have : (l - j) * R.n ≤ l * R.n := Nat.mul_le_mul_right _ (Nat.sub_le _ _); linarith only [this]
   have hs : ∀ w ∈ D, ∀ y, (f (R.c w))^[m] y = (fun _ => (0 : ℂ)) w → deriv (f (R.c w))^[m] y ≠ 0 := by
     intro w hw y hy hd
     obtain ⟨a, ha, h1⟩ := SibP.crit_pt hd
@@ -572,13 +572,13 @@ lemma motion_root (R : Rec) {l j : ℕ} (hj : 1 ≤ j) (hjl : j ≤ l) {v₀ : �
   have hne : ∀ w ∈ D, R.comp.e l w ≠ 0 := fun w hw h0 => by
     have h1 : R.z w (R.n * l + R.h) = R.z w (R.n * l) := by
       rw [Comp.e, Rec.comp_u, Rec.comp_uh, sub_eq_zero] at h0; exact h0
-    have := hinj w hw _ (by nlinarith) _ (by nlinarith) h1
+    have := hinj w hw _ (by nlinarith only [hj, hjl, hh]) _ (by nlinarith only []) h1
     omega
   -- the map of the unit disk
   set g : ℂ → ℂ := fun z => pos R.comp l (v₀ + ρ * z) (κ (v₀ + ρ * z)) with hg
   have hmap : ∀ z ∈ ball (0 : ℂ) 1, v₀ + ρ * z ∈ D := fun z hz => by
     rw [mem_ball, dist_eq_norm, add_sub_cancel_left, norm_mul, Complex.norm_real, Real.norm_of_nonneg hρ.le]
-    rw [mem_ball_zero_iff] at hz; nlinarith
+    rw [mem_ball_zero_iff] at hz; nlinarith only [hρ, hz]
   have hgd : DifferentiableOn ℂ g (ball 0 1) := by
     have h1 : DifferentiableOn ℂ (fun z : ℂ => v₀ + ρ * z) (ball 0 1) := by fun_prop
     refine (((hκd.comp h1 hmap).sub (hu.comp h1 hmap)).div (he.comp h1 hmap) fun z hz => hne _ (hmap z hz)).congr fun z _ => ?_
@@ -596,7 +596,7 @@ lemma motion_root (R : Rec) {l j : ℕ} (hj : 1 ≤ j) (hjl : j ≤ l) {v₀ : �
       swap; · exact hew h0
       rw [sub_eq_zero] at h0
       rw [h0, Rec.comp_u, Rec.z, ← Function.iterate_add_apply] at hk
-      exact hz0 w hw (m + R.n * l) (by nlinarith) (by nlinarith) hk
+      exact hz0 w hw (m + R.n * l) (by linarith only [hn, hmn]) (by linarith only [hml]) hk
     · intro h1
       simp only [hg, pos] at h1
       rw [div_eq_one_iff_eq hew, Comp.e, sub_left_inj, Rec.comp_uh] at h1
@@ -653,10 +653,10 @@ lemma v_close {q : ℕ} {v w τ σ : ℂ} (h1 : Tq q v τ) (h2 : Tq q w σ) (hq 
   have h3 : ‖σ - τ‖ ≤ ‖τ‖ + ‖σ‖ := by have := norm_sub_le σ τ; linarith
   have h4 : (q : ℝ) / 2 * (q / 2) ≤ ‖(q : ℂ) + τ‖ * ‖(q : ℂ) + σ‖ := mul_le_mul h1' h2' (by positivity) (by positivity)
   have hπ := Real.pi_pos
-  rw [div_le_div_iff₀ (by nlinarith) (by positivity)]
+  rw [div_le_div_iff₀ (by nlinarith only [hq', h4]) (by positivity)]
   have h5 : 0 ≤ ‖τ‖ + ‖σ‖ := by positivity
-  nlinarith [mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 2 * π * (q : ℝ) ^ 2),
-    mul_le_mul_of_nonneg_left h4 (by positivity : (0 : ℝ) ≤ 8 * π * (‖τ‖ + ‖σ‖))]
+  linarith only [mul_le_mul_of_nonneg_left h3 (by positivity : (0 : ℝ) ≤ 2 * π * (q : ℝ) ^ 2),
+      mul_le_mul_of_nonneg_left h4 (by positivity : (0 : ℝ) ≤ 8 * π * (‖τ‖ + ‖σ‖))]
 
 set_option maxHeartbeats 800000 in
 /-- One critical point near `ζ` (proof of Lemma 20.5, "Critical points"), at one record: the critical point `P` of `F^l` at the center
@@ -681,7 +681,7 @@ lemma crit_one (R : Rec) {l j : ℕ} (hj : 1 ≤ j) (hjl : j ≤ l) (hl : 1 ≤ 
   set E := (l : ℝ) ^ 2 * ‖v - v₀‖ with hE
   have hE0 : 0 ≤ E := by positivity
   have hlE : (l : ℝ) * ‖v - v₀‖ ≤ E := by
-    rw [hE]; exact mul_le_mul_of_nonneg_right (by nlinarith) hd0
+    rw [hE]; exact mul_le_mul_of_nonneg_right (by nlinarith only [hl']) hd0
   have hK : 1 ≤ 1200 * π * Sc + Cd + 400 * Sc + 1 := by
     have : 0 ≤ 1200 * π * Sc := by positivity
     linarith
@@ -705,7 +705,7 @@ lemma crit_one (R : Rec) {l j : ℕ} (hj : 1 ≤ j) (hjl : j ≤ l) (hl : 1 ≤ 
   have hd2 : ‖x₁ - x₀‖ ≤ 1 / 200 := by
     have h1 : 400 * Sc * E ≤ E * (1200 * π * Sc + Cd + 400 * Sc + 1) := by
       have : 0 ≤ E * (1200 * π * Sc + Cd + 1) := by positivity
-      nlinarith
+      linarith only [this]
     linarith
   have hx₀ : x₀ ∈ ball (-1 / 2 : ℂ) (1 / 50) := ball_subset_ball (by norm_num) hP1
   have hx₁ : x₁ ∈ ball (-1 / 2 : ℂ) (1 / 50) := by
@@ -831,7 +831,7 @@ theorem hcrit_of {ι : Type*} {S : ι → Rec} {r : ℝ} {L : Filter ι} (H : Fa
     have : (l : ℝ) ≤ q := by
       have := min_le_right cw 1
       have : min cw 1 / (4 * π) ≤ 1 := by rw [div_le_one (by positivity)]; linarith
-      nlinarith
+      nlinarith only [a5, hlq, this]
     exact_mod_cast this
   obtain ⟨hρ0, hτρ, hτq4, hv0, hqv, hvr, -⟩ := a2 _ ρ v τ (by norm_num) hOn
   obtain ⟨hP1, hb0⟩ := a1 j hj1 (by linarith)
@@ -855,7 +855,7 @@ theorem hcrit_of {ι : Type*} {S : ι → Rec} {r : ℝ} {L : Filter ι} (H : Fa
   have hvqr : ‖vq i‖ ≤ r / 2 := by
     have h1 : 8 * π / r ≤ q := by linarith
     rw [div_le_iff₀ hr] at h1
-    nlinarith
+    nlinarith only [hq0, hqvq, h1]
   have hD : ∀ w ∈ ball (vq i) (1 / (100 * l)), ‖w‖ ≤ ‖vq i‖ + 1 / (100 * l) := fun w hw => by
     rw [mem_ball, dist_eq_norm] at hw
     have := norm_le_norm_add_norm_sub' w (vq i)
@@ -865,7 +865,7 @@ theorem hcrit_of {ι : Type*} {S : ι → Rec} {r : ℝ} {L : Filter ι} (H : Fa
       have : ((J₄ + j₅ + j₁ + 1 : ℕ) : ℝ) ≥ 0 := Nat.cast_nonneg _
       linarith
     rw [div_le_iff₀ hr] at h1
-    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; nlinarith
+    rw [div_le_div_iff₀ (by positivity) (by norm_num)]; linarith only [h1]
   have hcD : DifferentiableOn ℂ (S i).c (ball (vq i) (1 / (100 * l))) :=
     (hc i).mono fun w hw => by
       rw [mem_ball_zero_iff]
@@ -888,7 +888,7 @@ theorem hcrit_of {ι : Type*} {S : ι → Rec} {r : ℝ} {L : Filter ι} (H : Fa
     rw [norm_mul]
     have e : ‖((2 * l : ℕ) : ℂ)‖ = 2 * l := by push_cast; rw [Complex.norm_mul, Complex.norm_natCast]; norm_num
     rw [e]
-    have h2 : (2 * l : ℝ) * ‖w‖ ≤ 2 * (l * ‖vq i‖) + 2 * l * (1 / (100 * l)) := by nlinarith
+    have h2 : (2 * l : ℝ) * ‖w‖ ≤ 2 * (l * ‖vq i‖) + 2 * l * (1 / (100 * l)) := by nlinarith only [h1]
     have h3 : (2 * l : ℝ) * (1 / (100 * l)) = 1 / 50 := by field_simp; ring
     linarith
   have he₀ := e_ne_of_inj (S i) hl1' (hh i) (hinj (vq i) (mem_ball_self (by positivity)))

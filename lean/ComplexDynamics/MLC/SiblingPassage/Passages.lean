@@ -128,13 +128,13 @@ theorem lemma_20_3 (H : Fam S r) : ∃ ε C : ℝ, 0 < ε ∧ ε ≤ 1 / 1000 �
     calc (j : ℝ) * ‖v‖ ≤ ε * q * ‖v‖ := by gcongr
       _ = ε * (q * ‖v‖) := by ring
       _ ≤ cw / 20 * (4 * π) := mul_le_mul e4 d5 (by positivity) (by positivity)
-      _ ≤ cw := by nlinarith [Real.pi_lt_d2]
+      _ ≤ cw := by nlinarith only [hcw, Real.pi_lt_d2]
   have hjv2 : ∀ j : ℕ, j ≤ N → ‖(j : ℂ) * v‖ ≤ 2 * cw := fun j hj => (hjv j hj).trans (by linarith)
   have hE : ∀ j : ℕ, J₁ ≤ j → j ≤ N → Est c j v (1 / 400) := fun j h1 h2 => (hest i b4.2 j h1 v (hjv2 j h2)).2
   refine ⟨⟨hE y (by omega) hyN, hjv y hyN⟩, ?_⟩
   have hq0 : (0 : ℝ) < q := b11
   have hN2 : 2 * N ≤ q := by
-    have : 2 * (N : ℝ) ≤ q := by nlinarith
+    have : 2 * (N : ℝ) ≤ q := by nlinarith only [e3, hNε]
     exact_mod_cast this
   have hNpos : (0 : ℝ) < N := by exact_mod_cast (by omega : 0 < N)
   have hdom : ∀ j, a ≤ j → ∀ t ∈ Icc (0 : ℝ) 1, (S i).G v 0 < (2 : ℝ) ^ (-((S i).n * ((q : ℝ) - j + t))) := by
@@ -160,10 +160,10 @@ theorem lemma_20_3 (H : Fam S r) : ∃ ε C : ℝ, 0 < ε ∧ ε ≤ 1 / 1000 �
       refine this.trans ?_
       have h1 : 3 * π * N * ‖pos c N v P‖ ≤ 3 * π * N * (c₂ / 20) := by gcongr
       have h2 : 0 < N * c₂ := by positivity
-      nlinarith [Real.pi_lt_d2]
+      nlinarith only [h1, h2, Real.pi_lt_d2]
     have g6 : ‖τ‖ ≤ c₂ * N / 2 := by linarith
     obtain ⟨x, ⟨⟨x1, x2⟩, -, x3⟩, -⟩ := (h169 i b4.1 q N N b5.1 le_rfl (hNε.trans (by gcongr)) v τ hOn.T
-      (by nlinarith)).1 β (by nlinarith) ((norm_sub_le _ _).trans (by linarith))
+      (by nlinarith only [hε0, e2, g6])).1 β (by nlinarith only [hε0, e2, g5]) ((norm_sub_le _ _).trans (by linarith))
     have x4 : c.ch N v x = P := by
       have : x = pos c N v P := EN.Ax_inj hNpos (hjv2 N le_rfl) (ball_subset_ball (by norm_num) x1) g4 (by
         rw [Comp.Ax, Comp.Ax, ch_pos EN.he]; exact x2)
@@ -183,7 +183,7 @@ theorem lemma_20_3 (H : Fam S r) : ∃ ε C : ℝ, 0 < ε ∧ ε ≤ 1 / 1000 �
       have h3 : (q : ℝ) ^ (1 / 25 : ℝ) ≤ (q : ℝ) ^ (1 / 4 : ℝ) := by
         refine Real.rpow_le_rpow_of_exponent_le ?_ (by norm_num)
         exact_mod_cast (by have := H.q2 i; omega : 1 ≤ q)
-      have h4 : (ls q : ℝ) ≤ N := by nlinarith
+      have h4 : (ls q : ℝ) ≤ N := by nlinarith only [hc1, b10, h1, h3]
       exact_mod_cast h4
     have hfo := follow_out h6 hC6 (a := ls q) (N := N) b6.2 b7 (fun j h1 h2 => hE j (b6.1.trans h1) h2)
       (W := fun j => (S i).w v (j + t)) (fun j h1 h2 => by
@@ -200,7 +200,7 @@ theorem lemma_20_3 (H : Fam S r) : ∃ ε C : ℝ, 0 < ε ∧ ε ≤ 1 / 1000 �
       have h2 : 0 < 1 / ((N : ℝ) - 1) := by
         have : (0 : ℝ) < (N : ℝ) - 1 := by linarith
         positivity
-      rw [← hKs]; nlinarith
+      rw [← hKs]; nlinarith only [hKs0, h1, h2]
     have hb0 : ‖c.b (ls q) v ((S i).w v (ls q + t))‖ ≤ ls q := by
       have El := hE (ls q) b6.1 hlsN
       have h1 := (hoj (ls q) le_rfl hlsN).2
@@ -211,7 +211,7 @@ theorem lemma_20_3 (H : Fam S r) : ∃ ε C : ℝ, 0 < ε ∧ ε ≤ 1 / 1000 �
       have h4 := norm_le_norm_add_norm_sub' (c.b (ls q) v ((S i).w v (ls q + t))) (c.bx (ls q) v (-1 / 2))
       have h5 : 3 * π * (ls q) * ‖pos c (ls q) v ((S i).w v (ls q + t)) - -1 / 2‖ ≤ 3 * π * (ls q) * (1 / 400) := by
         gcongr
-      nlinarith [Real.pi_lt_d2]
+      nlinarith only [h2, h3, h4, h5, Real.pi_lt_d2]
     have hCN : Cp / N ≤ Cp := div_le_self hCp.le (by linarith)
     have e5 : β - τ = (c.b N v ((S i).w v (N + t)) - (τ - β))
         - (c.b N v ((S i).w v (N + t)) - c.b (ls q) v ((S i).w v (ls q + t))) - c.b (ls q) v ((S i).w v (ls q + t)) := by
@@ -247,8 +247,8 @@ theorem lemma_20_3 (H : Fam S r) : ∃ ε C : ℝ, 0 < ε ∧ ε ≤ 1 / 1000 �
     have : (y : ℝ) ≤ N := by exact_mod_cast hyN
     have : (0 : ℝ) < (N : ℝ) - 1 := by linarith
     positivity
-  have h3 : Ks * (1 / ((y : ℝ) - 1) - 1 / ((N : ℝ) - 1)) ≤ Ks := by nlinarith
-  have h4 : 2 * Ks + Cp ≤ (2 * Ks + Cp) * ls q := by nlinarith
+  have h3 : Ks * (1 / ((y : ℝ) - 1) - 1 / ((N : ℝ) - 1)) ≤ Ks := by nlinarith only [hKs0, h1, h2]
+  have h4 : 2 * Ks + Cp ≤ (2 * Ks + Cp) * ls q := by nlinarith only [hCp, hKs0, hls1]
   rw [← hKs]; linarith
 
 end

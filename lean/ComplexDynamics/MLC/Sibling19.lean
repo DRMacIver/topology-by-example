@@ -318,9 +318,9 @@ theorem center_19_1 (hU : Cusp.Uniformization) {Cc : ℝ} (hCc : 1 ≤ Cc) {a : 
   set Y := (1 + K₃) * L with hY
   have hY1 : K₄ * (Y + 1) ≤ K₄ * (8 * (1 + K₃) + 1) * U := by
     rw [mul_assoc]; refine mul_le_mul_of_nonneg_left ?_ (by linarith)
-    rw [hY]; nlinarith
+    rw [hY]; nlinarith only [hK₃, hU1, l3]
   have hdd : (d₀ : ℝ) + K₄ * (Y + 1) ≤ d := by
-    refine le_trans ?_ hd; rw [add_mul]; nlinarith
+    refine le_trans ?_ hd; rw [add_mul]; linarith only [hU1, l2, hd₀2, hY1]
   have hY0 : 0 ≤ Y := by positivity
   have hd0d : d₀ ≤ d := by
     have : 0 ≤ K₄ * (Y + 1) := by positivity
@@ -346,12 +346,13 @@ theorem center_19_1 (hU : Cusp.Uniformization) {Cc : ℝ} (hCc : 1 ≤ Cc) {a : 
       omega
   have h193 : dd 0 u ≤ Y := by
     have h3 := phd_mem (q := W.q) (d := d₀) (by omega) (by omega)
-    have h4 := (h11 W.p (hk1.trans hkp) G W.inp _ _ hpair ⟨by linarith [h3.1], h3.2⟩ (G.n * (d₀ + s) - 1) (by nlinarith) u hu).1
+    have h4 := (h11 W.p (hk1.trans hkp) G W.inp _ _ hpair ⟨by linarith [h3.1], h3.2⟩ (G.n * (d₀ + s) - 1) (by nlinarith only [hs,
+        hd₀1, hn']) u hu).1
     have h5 : Real.log G.D.k ≤ L := by
       have hk0 : (0 : ℝ) < G.D.k := by have := G.D.two_le; exact_mod_cast (by omega : 0 < G.D.k)
       exact Real.log_le_log hk0 (by have := G.k_le; linarith)
-    have h6 : √L ≤ L := by rw [Real.sqrt_le_left (by linarith)]; nlinarith
-    rw [hY]; nlinarith
+    have h6 : √L ≤ L := by rw [Real.sqrt_le_left (by linarith)]; nlinarith only [l1]
+    rw [hY]; nlinarith only [hK₃, h4, h5, h6]
   -- the turns
   have hstep : ∀ i, i ≤ j → G.IsEnd (phd W.q (d₀ + i)) (γ (d₀ + i)) ((2 : ℝ) ^ (-(G.n * ((d₀ + i : ℕ) + s) - 1))) ((G.D.R 1)^[i] u) := fun i => by
     induction i with
@@ -1453,13 +1454,13 @@ theorem pos_ze {𝓒 : Set (Near.Cyc.Sat C Λ)} {D : ∀ X ∈ 𝓒, Disks X} (h
     linarith) hjq s hs (by
       rw [hd1]
       have : κ * j ≤ κ₁ * j := mul_le_mul_of_nonneg_right k2 hj0.le
-      nlinarith) v (hv.trans k1)
+      nlinarith only [hκ0, k2, hs']) v (hv.trans k1)
   have T := bot_sib (X.bot v hvr)
   set t := (X.B v (W.yz (j + 1) s) - uu X.Y (j + 1) 1 v) / ee X.Y (j + 1) 1 v with ht
   have ht1 : ‖t - (-(1 / 2))‖ ≤ e / 10 := by
     have h1 : ‖((j + 1 : ℕ) : ℂ) * v / (2 * π * I)‖ ≤ e / 20 := by
       rw [norm_div, Passage.norm_tpi, div_le_iff₀ (by positivity)]
-      nlinarith
+      nlinarith only [hpi, hκ0, k3, hv]
     have e1 : t - (-(1 / 2)) = (t - (-(1 / 2) + ((j + 1 : ℕ) : ℂ) * v / (2 * π * I))) + ((j + 1 : ℕ) : ℂ) * v / (2 * π * I) := by ring
     rw [e1]; exact (norm_add_le _ _).trans (by linarith)
   have hv1 : ‖((j + 1 : ℕ) : ℂ) * v‖ ≤ 2 * π - 1 := by linarith
@@ -1500,7 +1501,7 @@ theorem pos_ze {𝓒 : Set (Near.Cyc.Sat C Λ)} {D : ∀ X ∈ 𝓒, Disks X} (h
     rw [div_le_iff₀ he0] at a4
     by_contra! h
     have : (j + 1 : ℝ) * e < (j + 1) * ‖Visits.rc X.Y (j + 1) 0 v x - x‖ := mul_lt_mul_of_pos_left h (by linarith)
-    nlinarith
+    nlinarith only [hκ0, k3, a3, a4, h]
   have hpos1 : (W.toRec.ze v j s - uu X.Y (j + 1) 0 v) / ee X.Y (j + 1) 0 v = Visits.rc X.Y (j + 1) 0 v x := by rw [hze]; rfl
   -- Proposition 16.5(c)
   have hvj : ‖(j : ℂ) * v‖ ≤ 2 * π - 1 := by
@@ -1517,7 +1518,7 @@ theorem pos_ze {𝓒 : Set (Near.Cyc.Sat C Λ)} {D : ∀ X ∈ 𝓒, Disks X} (h
     rw [pos, W.toRec_u, W.toRec_e, ← hpos1]; field_simp; ring
   refine ⟨hG.trans_le (Real.rpow_le_rpow_of_exponent_le one_le_two ?_), ?_⟩
   · have : (2 : ℝ) ≤ X.n := by exact_mod_cast hn2
-    rw [hd1]; nlinarith
+    rw [hd1]; linarith only [this]
   rw [hfin]
   have hrc : ‖Visits.rc X.Y (j + 1) 0 v x‖ ≤ 2 := by
     have := norm_add_le (Visits.rc X.Y (j + 1) 0 v x - x) x
