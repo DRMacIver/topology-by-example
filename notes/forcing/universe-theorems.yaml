@@ -483,9 +483,6 @@ projections:
   firstTwo: 'fun _ ⟨v, a, _⟩ ↦ ⟨v, a⟩'
   second: 'fun _ ⟨v, _, t⟩ ↦ ⟨v, t⟩'
   skipThird: 'fun _ ⟨v, c, _, t⟩ ↦ ⟨v, c, t⟩'
-  swap: 'fun _ ⟨c, v, t⟩ ↦ ⟨v, c, t⟩'
-  three: 'fun _ ⟨v, a, b, _⟩ ↦ ⟨v, a, b⟩'
-  threeConditional: 'fun _ ⟨v, a, b, k⟩ ↦ ⟨v, a, b, k rfl⟩'
   four: 'fun _ ⟨v, a, b, c, _⟩ ↦ ⟨v, a, b, c⟩'
   fourConditional: 'fun _ ⟨v, a, b, c, k⟩ ↦ ⟨v, a, b, c, k rfl⟩'
   five: 'fun _ ⟨v, a, b, c, d, _⟩ ↦ ⟨v, a, b, c, d⟩'
@@ -903,7 +900,16 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_measured_not_hitting, profiles: [realised_qSet_measured, realised_qSet_measured_noSouslin], args: [O], also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_not_hitting, profile: realised_qSet_measured, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_measured_noSouslin_not_hitting, profile: realised_qSet_measured_noSouslin, also: 'C2, ~HS'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformisingTower, profiles: [realised_qSet_noPartition, realised_qSet_noPartition_noSouslin], args: [M, O], also: 'C2, UT, SP, BL', project: threeConditional}
+- theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_compact
+  profiles: [realised_qSet_noPartition, realised_qSet_noPartition_noSouslin, realised_qSet_partition, realised_qSet_partition_noSouslin]
+  args: [M, Pa, O]
+  also: 'C2, UT, CD, SP, BL'
+  project: fourConditional
+- theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_compact
+  profiles: [realised_qSet_noPartition_uniformity, realised_qSet_noPartition_noSouslin_uniformity, realised_qSet_partition_uniformity, realised_qSet_partition_noSouslin_uniformity]
+  args: [M, Pa, O]
+  also: 'C2, UT, CD'
+  project: four
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_tree_principles, profiles: [realised_filterMiller, realised_filterMiller_power], args: [X], also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_noTree_principles, profiles: [realised_filterMiller_noTree, realised_filterMiller_noTree_power], args: [X], also: 'C2, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_martinAxiom_smallSplitting, profile: realised_martinAxiom, also: 'S2, SL', project: small}
@@ -917,7 +923,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_narrow, profile: realised_qset_narrow_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.CanjarQSet.exists_ctm_coveredNodes_qset_largeSplitting, profile: realised_qset_largeSplitting_noTree, also: 'CV, C2'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_largeTowerNumber_splitting_power, profile: realised_largeTowerNumber_tree, also: 'S2, P2'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profiles: [realised_qSet_partition, realised_qSet_partition_noSouslin], args: [M, O], also: 'C2, UT, SP, BL', project: threeConditional}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_tree_inseparableSteps, profile: realised_hechler_qset_tree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_hechler_qset_noTree_inseparableSteps, profile: realised_hechler_qset_noTree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_qset_narrow_tree_inseparableSteps, profile: realised_qset_narrow_tree, also: 'C2, IP'}
@@ -984,8 +989,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_coding_ultrafilterTower, profile: realised_qSet_coding, also: 'C2, PT, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qSet_coding_noSouslin_ultrafilterTower, profile: realised_qSet_coding_noSouslin, also: 'C2, PT, MR, MG, MB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_freeOrBounded, profile: realised_all_large_noTree, also: 'C2, FB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_noPartition_uniformisingTower, profiles: [realised_qSet_noPartition_uniformity, realised_qSet_noPartition_noSouslin_uniformity], args: [M, O], also: 'C2, UT', project: three}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_partition_uniformisingTower, profiles: [realised_qSet_partition_uniformity, realised_qSet_partition_noSouslin_uniformity], args: [M, O], also: 'C2, UT', project: three}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_randomReadings, profile: realised_random, also: 'C2, NE, ~MG, ~MB, ~SH, RR', project: randomExtra}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_laver_noTree_smallHitting, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, BL, MG, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_smallHitting, profiles: [realised_hechler_noTree, realised_hechler_noTree_power], args: [X], also: 'C2, SH'}
@@ -1046,8 +1049,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'S2, SL, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded_separation, profile: realised_noSouslin_narrow, also: 'C2, FB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_free, profile: realised_all_large_noTree, also: 'C2, FP, MG, GK, SE, ~UC, FB'}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_compact, profile: realised_qSet_noPartition, also: 'C2, CD', project: swap}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_compact, profile: realised_qSet_partition, also: 'C2, CD', project: swap}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_not_hitting, profile: realised_laver_power, also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_noSouslin_laver_not_hitting, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, ~HS'}
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen_power, args: [X], also: 'C2, AI, SH', project: four}
@@ -1072,8 +1073,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_qset_noTree_martinTower, profile: realised_qset_noTree, also: 'C2, NM'}
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_noTree_automorphismsInduced, profile: realised_noSouslin_cohen, args: [X], also: 'C2, AI, SH, SC', project: fourConditional}
 - {theorem: TopologyByExample.Forcing.TrivialInPowerRows.exists_tree_automorphismsInduced, profile: realised_cohen, args: [X], also: 'C2, AI, SH, SC', project: fourConditional}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_uniformity_compact, profile: realised_qSet_noPartition_uniformity, also: 'C2, CD', project: swap}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_uniformity_compact, profile: realised_qSet_partition_uniformity, also: 'C2, CD', project: swap}
 - {theorem: TopologyByExample.Forcing.FarRelationRows.exists_cohen_freeSequences_profile, profile: realised_noSouslin_cohen, also: 'C2, FP'}
 - {theorem: TopologyByExample.Forcing.realised_qset_largeSplitting_tree_inseparableSteps, profile: realised_qset_largeSplitting_tree, also: 'C2, IP'}
 - {theorem: TopologyByExample.Forcing.realised_qset_largeSplitting_noTree_inseparableSteps, profile: realised_qset_largeSplitting_noTree, also: 'C2, IP'}
@@ -1211,10 +1210,6 @@ joint:
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_qset_noTree_towerFamily, profile: realised_qset_narrow_noTree, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_tree_towerFamily, profile: realised_fsRandom, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_narrow_noTree_towerFamily_separation, profile: realised_noSouslin_narrow, also: 'C2, TF, WB, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_noTree_compact, profile: realised_qSet_partition_noSouslin, also: 'C2, CD', project: swap}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_uniformity_noTree_compact, profile: realised_qSet_noPartition_noSouslin_uniformity, also: 'C2, CD', project: swap}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_partition_uniformity_noTree_compact, profile: realised_qSet_partition_noSouslin_uniformity, also: 'C2, CD', project: swap}
-- {theorem: TopologyByExample.Forcing.GradedFull.exists_qSet_noPartition_noTree_compact, profile: realised_qSet_noPartition_noSouslin, also: 'C2, CD', project: swap}
 - {theorem: TopologyByExample.IndependentSplitting.exists_ctm_independentSplitting_nonMeagre_qSet, profile: realised_qset_tree, also: 'C2, IS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_laver_supportedSplitting, profiles: [realised_laver, realised_laver_power], args: [X], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_laver_supportedSplitting, profile: realised_laver, also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB', project: randomSplitting}

@@ -19,8 +19,8 @@ unbounded set, or the iterands of another iteration `W`. These iterands preserve
 marks are given by `B₀`, if the iterands of `W` do. If the iteration has bounding extensions, then
 `B₀` stays a tower, and there is a uniformising tower in the last model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -99,16 +99,30 @@ theorem servesLines_of_sameStage (hf : ServesFreeStages M b b')
   exact (lineData he hB₀).eval_of_sameStage hb' ((hS β hβ hβb).trans
     (.mix_left (towerStages_mem hb') ((mem_towerStages hf.1 hβ hβb').mpr h0))) hβ hK
 
+/-- A value which omits `∅` schedules the corresponding iterand at arbitrarily late stages
+of the iteration with tower forcings. -/
+theorem cofinally_of_free_value {e B x : ZFSet.{u}}
+    {S W R : CSIterSpec M (aleph2In M.carrier)} (he : e ∈ M.carrier) (hB : B ∈ M.carrier)
+    (hb' : b' ∈ M.carrier) (hf : ServesFreeStages M b b')
+    (hS : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b → SameStage S (withLines he hB hb' W) β)
+    (hx : x ∈ PartitionForcing.Small M.carrier) (h0 : ∅ ∉ x)
+    (hW : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β x ∈ b' → SameStage W R β)
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hR : Supplies R Φ) :
+    Cofinally S Φ := by
+  intro α hα
+  obtain ⟨β, hβ, hαβ, hy, hy'⟩ := hf.2 x hx α hα
+  have h : SameStage (withLines he hB hb' W) W β :=
+    .mix_right (towerStages_mem hb') (mt (mem_towerStages hf.1 hβ hy').mp h0)
+  exact ⟨β, hβ, hαβ, fun hβ K hK ↦
+    ((hS β hβ hy).trans (h.trans (hW β hβ hy'))).stage hR hβ hK⟩
+
 /-- If `S` uses the iterands of the mixed iteration at the stages without a task, then what `W`
 supplies occurs at arbitrarily late stages of `S`. -/
 theorem cofinally_of_sameStage_lines (hf : ServesFreeStages M b b')
     (hS : ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b → SameStage S (withLines he hB₀ hb' W) β)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hW : Supplies W Φ) : Cofinally S Φ := by
-  intro α hα
-  obtain ⟨β, hβ, hαβ, hβb, hβb'⟩ := hf.2 ∅ small_empty α hα
-  refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-  exact ((hS β hβ hβb).trans (.mix_right (towerStages_mem hb')
-    (mt (mem_towerStages hf.1 hβ hβb').mp (ZFSet.notMem_empty _)))).stage hW hβ hK
+  exact cofinally_of_free_value he hB₀ hb' hf hS small_empty (ZFSet.notMem_empty _)
+    (fun _ _ _ ↦ .refl _ _) hW
 
 /-! ### The last model -/
 

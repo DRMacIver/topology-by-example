@@ -598,8 +598,8 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1237,
-        ("refuted", "checked"): 31,
+        ("implied", "lean"): 84, ("refuted", "lean"): 1239,
+        ("refuted", "checked"): 29,
         ("refuted", "paper"): 5, ("undetermined", ""): 47,
     }
     assert len(triples) == 83
@@ -629,12 +629,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16097, "ordinary": 2, "checked": 917, "paper": 140,
-        "excluded": 3629, "undetermined": 2615,
+        "lean": 16150, "ordinary": 2, "checked": 870, "paper": 140,
+        "excluded": 3629, "undetermined": 2609,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 884
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 507
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 878
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 521
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0

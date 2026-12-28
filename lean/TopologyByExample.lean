@@ -1828,9 +1828,7 @@ public import TopologyByExample.Forcing.GradedFull.Keep
 public import TopologyByExample.Forcing.GradedFull.LateFull
 public import TopologyByExample.Forcing.GradedFull.Limit
 public import TopologyByExample.Forcing.GradedFull.ListStages
-public import TopologyByExample.Forcing.GradedFull.NoTreePartitionRow
-public import TopologyByExample.Forcing.GradedFull.NoTreeRow
-public import TopologyByExample.Forcing.GradedFull.NoTreeUniformityRows
+public import TopologyByExample.Forcing.GradedFull.Models
 public import TopologyByExample.Forcing.GradedFull.OneStep
 public import TopologyByExample.Forcing.GradedFull.Projection
 public import TopologyByExample.Forcing.GradedFull.Row
@@ -1843,7 +1841,6 @@ public import TopologyByExample.Forcing.GradedFull.Successor
 public import TopologyByExample.Forcing.GradedFull.Tuples
 public import TopologyByExample.Forcing.GradedFull.Wide
 public import TopologyByExample.Forcing.GradedFull.WideCopy
-public import TopologyByExample.Forcing.GradedFull.WideRow
 public import TopologyByExample.Forcing.HechlerIteration.Book
 public import TopologyByExample.Forcing.HechlerIteration.Centring
 public import TopologyByExample.Forcing.HechlerIteration.Cond
@@ -3493,8 +3490,6 @@ public import TopologyByExample.Forcing.TightnessModels.LateSlaloms
 public import TopologyByExample.Forcing.TightnessModels.LevelFunctions
 public import TopologyByExample.Forcing.TightnessModels.LevelQSets
 public import TopologyByExample.Forcing.TightnessModels.LineTasks
-public import TopologyByExample.Forcing.TightnessModels.PartitionQSets
-public import TopologyByExample.Forcing.TightnessModels.QSets
 public import TopologyByExample.Forcing.TightnessModels.SeparateLines
 public import TopologyByExample.Forcing.TightnessModels.SeparateTowers
 public import TopologyByExample.Forcing.TightnessModels.TowerTasks
