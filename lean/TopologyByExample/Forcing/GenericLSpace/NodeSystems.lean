@@ -202,10 +202,7 @@ name for an order in the class, then the final model has no Souslin tree. -/
 theorem KeepsSystems.not_existsBinarySouslinTreeIn
     (hB : B.KeepsSystems Seqs (nodeSystems M.carrier S)) (h : IsSplittingNodes M.carrier S)
     (hg : IsGroundNodes M.carrier S)
-    (hhit : ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-        FSBook.Always M B.mem B.func InClass (ZFSet.pair Seqs (nodeSystems M.carrier S)) F hα) →
-      ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F)
+    (hhit : B.SchedulesNames InClass (ZFSet.pair Seqs (nodeSystems M.carrier S)))
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
   rintro ⟨T, hT, hST⟩

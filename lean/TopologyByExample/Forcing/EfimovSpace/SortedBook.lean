@@ -43,7 +43,7 @@ def Sorts (B : Book M) (hα : α ∈ aleph2In M.carrier) : Prop :=
 /-- The Cohen, avoiding and optional sorted stages of the iteration. -/
 structure IsSortedBook (S : Setup M) (s : Bool) (B : Book M) : Prop where
   copies : B.Visits (avoiding S)
-  uses : s → B.Uses (SomeSet WithSort) ZFSet.omega
+  uses : s → B.SchedulesNames (SomeSet WithSort) ZFSet.omega
   lim : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, IsLim α →
     ∀ K, IsGeneric (B.poset (B.index_lt hα)) K → IsCohenOrder M S.c (B.rel hα K)
   succ : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ IsLim α →

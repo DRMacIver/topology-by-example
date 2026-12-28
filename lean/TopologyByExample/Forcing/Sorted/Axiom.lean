@@ -34,7 +34,7 @@ namespace Sorted
 
 /-- Any sorted order of size at most `ℵ₁` with countable traces has a filter meeting
 any given `ℵ₁` dense sets, provided the iteration uses the names with a sorting witness. -/
-theorem hasFiltersFor (hhit : B.Uses (SomeSet WithSort) ZFSet.omega)
+theorem hasFiltersFor (hhit : B.SchedulesNames (SomeSet WithSort) ZFSet.omega)
     (hG : IsGeneric (B.poset B.index_top) G) {Q : ForcingPoset (M.extend _ hG).carrier}
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))
     (ht : HasCountableTraces (M.extend _ hG).carrier Q)
@@ -68,7 +68,7 @@ theorem hasFiltersFor (hhit : B.Uses (SomeSet WithSort) ZFSet.omega)
   exact ⟨fun h ↦ h.2.2, fun h ↦ ⟨hξ, hη, h⟩⟩
 
 /-- The specialising poset of a Souslin tree is sorted and has countable traces. -/
-theorem not_existsBinarySouslinTreeIn (hhit : B.Uses (SomeSet WithSort) ZFSet.omega)
+theorem not_existsBinarySouslinTreeIn (hhit : B.SchedulesNames (SomeSet WithSort) ZFSet.omega)
     (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
   rintro ⟨T, hT, h⟩

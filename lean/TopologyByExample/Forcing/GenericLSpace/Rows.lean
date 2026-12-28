@@ -49,10 +49,7 @@ other stages use the poset of sequences that avoid narrow sets. In the last mode
 private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFSet.{u}}
     (hJ : J ∈ M.carrier) (hY : Y ∈ M.carrier) :
     ∃ B : Book M, B.KeepsSystems J Y ∧ (∀ I, B.Traced I) ∧
-      (∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-        (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-          FSBook.Always M B.mem B.func InClass (ZFSet.pair J Y) F hα) →
-        ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F) ∧
+      B.SchedulesNames InClass (ZFSet.pair J Y) ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,
         ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
           ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by

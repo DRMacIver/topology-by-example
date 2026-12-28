@@ -35,15 +35,14 @@ def HasOrdinalTraceCovers (N N' : Set ZFSet.{u}) [TransitiveModel N] : Prop :=
     (∀ d ∈ A, d ∈ α ∧ d ∉ x) → ∃ ζ ∈ δ, (∀ d ∈ α, d ∈ x → ZFSet.pair ζ d ∈ E) ∧
       ∀ d ∈ A, ZFSet.pair ζ d ∉ E
 
-theorem ColumnCover.of_traceCovers {N N' : Set ZFSet.{u}}
-    [TransitiveModel N] [TransitiveModel N'] {W : ZFSet.{u}} (hc : ColumnCover N W)
-    (hW : W ∈ N) (hb : BoundedMisses N' W) (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N)
-    (ht : HasOrdinalTraceCovers N N') : ColumnCover N' W := by
-  intro S hS hSs
+variable {N N' : Set ZFSet.{u}} [TransitiveModel N] [TransitiveModel N'] {W α S : ZFSet.{u}}
+
+theorem ReflectsColumns.of_traceCovers (hW : W ∈ N) (hα : α ∈ aleph1In N')
+    (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N) (ht : HasOrdinalTraceCovers N N')
+    (hS : S ∈ N') (hSs : IsStationaryIn N' S) : ReflectsColumns N W α S := by
   have hO := aleph1In_mem (M := N)
   have hW' := hN hW
-  obtain ⟨α, hα, hmiss⟩ := hb S hS hSs
-  rw [h1] at hα hmiss
+  rw [h1] at hα
   have hαN := trans hO hα
   have hα' := hN hαN
   let x := ZFSet.sep (fun d ↦ ¬ MeetsColumn W d S) α
@@ -70,10 +69,17 @@ theorem ColumnCover.of_traceCovers {N N' : Set ZFSet.{u}}
     (fun γ hγ ↦ ZFSet.mem_sep.mpr ⟨h1 ▸ hst.1 hγ, (ZFSet.mem_sep.mp hγ).2.2⟩) ZFSet.sep_subset
   obtain ⟨γ, hγ, -⟩ := hst.2 _ (isClubIn_above zero_mem_aleph1).1
     (isClubIn_above zero_mem_aleph1).2
-  refine hc.of_stationary hN h1 hT hTs fun d hd hn ⟨η, hη, h⟩ ↦ ?_
-  have hdα := hmiss d hd hn
+  refine ⟨T, hT, hTs, fun d hdα ⟨η, hη, h⟩ ↦ ?_⟩
+  by_contra hn
   exact (ZFSet.mem_sep.mp hη).2 d hdα h
     ((ZFSet.mem_sep.mp hγ).2.1 d (ZFSet.mem_sep.mpr ⟨hdα, hn⟩))
+
+theorem ColumnCover.of_traceCovers (hc : ColumnCover N W)
+    (hW : W ∈ N) (hb : BoundedMisses N' W) (hN : N ⊆ N') (h1 : aleph1In N' = aleph1In N)
+    (ht : HasOrdinalTraceCovers N N') : ColumnCover N' W := by
+  intro S hS hSs
+  obtain ⟨α, hα, hm⟩ := hb S hS hSs
+  exact (ReflectsColumns.of_traceCovers hW hα hN h1 ht hS hSs).cover hc hN h1 hm
 
 theorem Book.ordinalTraceCovers {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {β : ZFSet.{u}}
     (hG : IsGeneric (B.poset B.index_top) G) (hβ : β ∈ aleph2In M.carrier)

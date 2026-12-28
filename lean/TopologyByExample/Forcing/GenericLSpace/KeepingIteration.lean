@@ -101,10 +101,7 @@ class. In the final model a ccc poset of size at most `ℵ₁` which has countab
 systems has a filter which meets any `ℵ₁` given dense sets. -/
 theorem KeepsSystems.exists_filter (hB : B.KeepsSystems J Y) (hY : IsSystems M.carrier J Y)
     (ht : AllTight M.carrier J Y)
-    (hhit : ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-      (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-        FSBook.Always M B.mem B.func InClass (ZFSet.pair J Y) F hα) →
-      ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F)
+    (hhit : B.SchedulesNames InClass (ZFSet.pair J Y))
     {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G)
     {Q : ForcingPoset (M.extend _ hG).carrier}
     (hQ : HasInjectionIn (M.extend _ hG).carrier Q.P (aleph1In (M.extend _ hG).carrier))

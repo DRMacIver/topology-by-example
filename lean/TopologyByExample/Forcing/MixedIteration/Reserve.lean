@@ -37,7 +37,8 @@ def Visits (B : Book M) (L : Rule M) : Prop :=
 
 /-- Each name respecting `Φ` at all sufficiently late stages is used beyond
 any prescribed starting point. -/
-def Uses (B : Book M) (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (p : ZFSet.{u}) : Prop :=
+def SchedulesNames (B : Book M) (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop)
+    (p : ZFSet.{u}) : Prop :=
   ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
     (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
       FSBook.Always M B.mem B.func Φ p F hα) →
@@ -45,7 +46,7 @@ def Uses (B : Book M) (Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop) (p :
 
 /-- Repeatedly keeping names for `Φ`, with any fallback, supplies the bookkeeping
 hypothesis of the forcing axiom. -/
-theorem Uses.of_keep (h : B.Visits ((Has Φ p).keep L)) : B.Uses Φ p := by
+theorem SchedulesNames.of_keep (h : B.Visits ((Has Φ p).keep L)) : B.SchedulesNames Φ p := by
   intro F hF α₀ hα₀ hall
   obtain ⟨α, hα, h0, ⟨-, he⟩ | ⟨hn, -⟩⟩ := h F hF α₀ hα₀
   · exact ⟨α, hα, h0, he⟩
@@ -66,7 +67,7 @@ theorem exists_keeping_reserved (hpow : HasInjectionIn M.carrier
     {T : Rule M} (hT : T.Followable) {rst : ZFSet.{u}} (hr : rst ∈ M.carrier)
     (hrf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) rst)
     (hL : L.Followable) (hΦ : PureFormula Φ) (hp : p ∈ M.carrier) (s : Bool) :
-    ∃ B : Book M, B.Visits L ∧ (s → B.Uses Φ p) ∧
+    ∃ B : Book M, B.Visits L ∧ (s → B.SchedulesNames Φ p) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, (∀ γ ∈ α, α ≠ insert γ γ) →
         T B (apply rst α) (apply B.f α) α hα) ∧
       ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ¬ (∀ γ ∈ α, α ≠ insert γ γ) →
@@ -83,7 +84,7 @@ theorem exists_keeping_reserved (hpow : HasInjectionIn M.carrier
   · have h : B.Visits (K 1) := hv 1
     simpa [K] using h
   · have h : B.Visits (K 0) := hv 0
-    exact Uses.of_keep (L := L) (by simpa [K, he] using h)
+    exact SchedulesNames.of_keep (L := L) (by simpa [K, he] using h)
   obtain ⟨i, F, hF, h⟩ := hs α hα hn
   unfold K at h
   split at h
