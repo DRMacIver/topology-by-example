@@ -1,7 +1,8 @@
 """Replay the pilot, catalogue and release checks with CaDiCaL and Python integer bitsets."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
+from fractions import Fraction
 from itertools import combinations
 import json
 import math
@@ -58,6 +59,7 @@ def profile_columns(pool, min_coverage):
 def check_faces(query, cols, high):
     """Check minimality, explicit counterexamples to each sign and the coverage veto."""
     compatible = high
+    near = 0
     for lit in query:
         compatible &= ~cols[lit ^ 1]
         face = -1
@@ -66,8 +68,27 @@ def check_faces(query, cols, high):
                 face &= cols[other]
         if not face or face & cols[lit] or face & ~cols[lit ^ 1]:
             raise ValueError("expected a witnessed face with the missing sign always reversed")
+        near |= face
     if compatible:
         raise ValueError("compatible high-coverage profile")
+    return near
+
+
+def maximum_jaccard(masks):
+    """Largest intersection/union ratio among distinct rows of the release."""
+    ordered = sorted(masks, key=int.bit_count)
+    sizes = [mask.bit_count() for mask in ordered]
+    best, total = 0, 1
+    for i, mask in enumerate(ordered):
+        for j in range(i - 1, -1, -1):
+            # Even containment cannot improve the maximum from here on.
+            if sizes[j] * total <= best * sizes[i]:
+                break
+            common = (mask & ordered[j]).bit_count()
+            union = sizes[i] + sizes[j] - common
+            if common * total > best * union:
+                best, total = common, union
+    return Fraction(best, total)
 
 
 def probability(query, consequences, ids, model):
@@ -135,6 +156,38 @@ def check_pilot_inputs(work, ids, frozen):
         raise ValueError("signed pilot mismatch")
 
 
+def sharing_bound(closures):
+    """Group questions so each pair in a group forces opposite signs."""
+    # A column has one bit per question. The sign bit is the low bit
+    # of a literal code, so flipping that bit finds the opposite column.
+    columns = defaultdict(int)
+    for i, row in enumerate(closures):
+        for literal in row:
+            columns[literal] |= 1 << i
+
+    conflicts = []
+    for i, row in enumerate(closures):
+        opposed = 0
+        for literal in row:
+            opposed |= columns[literal ^ 1]
+        if opposed & (1 << i):
+            raise ValueError("contradictory closure")
+        conflicts.append(opposed)
+    degrees = [c.bit_count() for c in conflicts]
+
+    # First fit, starting with the questions with the fewest conflicts.
+    # An assignment can witness at most one member of each group.
+    groups = []
+    for i in sorted(range(len(closures)), key=degrees.__getitem__):
+        for j, group in enumerate(groups):
+            if group & conflicts[i] == group:
+                groups[j] |= 1 << i
+                break
+        else:
+            groups.append(1 << i)
+    return sum(degrees) // 2, len(groups)
+
+
 def check_release(work, bundle, binary, pool, solver, held_out):
     """Use the unpacked archive and rebuilt pool, without any screening files."""
     ids = pool["prop_ids"]
@@ -160,14 +213,14 @@ def check_release(work, bundle, binary, pool, solver, held_out):
     excluded = set(map(tuple, pool["excluded_queries"]))
     vocabulary = set(model["count_properties"])
     frequencies, pairs = Counter(), Counter()
-    closures = []
+    closures, near = [], []
     for i, (q, result, row) in enumerate(zip(queries, expected, scores, strict=True), 1):
         props = [l // 2 for l in q]
         if (not 3 <= len(q) <= 6 or props != sorted(set(props)) or tuple(q) in excluded
                 or any(ids[p] not in vocabulary for p in props)
                 or row["order_rank"] != i or row["lits"] != q):
             raise ValueError(f"invalid signed question at rank {i}")
-        check_faces(q, cols, high)
+        near.append(check_faces(q, cols, high))
         cl = closure(solver, q)
         if cl is None or cl in held_out or list(cl) != result:
             raise ValueError(f"closure mismatch, contradiction or held-out overlap at rank {i}")
@@ -183,6 +236,12 @@ def check_release(work, bundle, binary, pool, solver, held_out):
           f"{len(frequencies)} properties, maximum frequency {max(frequencies.values())}, "
           f"maximum pair frequency {max(pairs.values())}.")
     print("Counts by arity", dict(sorted(Counter(map(len, queries)).items())))
+    property_sets = {tuple(lit // 2 for lit in q) for q in queries}
+    print(f"{len(property_sets)} distinct property sets ignoring signs. "
+          f"Maximum near-witness Jaccard similarity {maximum_jaccard(near)}.")
+    pairs_in_conflict, bound = sharing_bound(closures)
+    print(f"{pairs_in_conflict} of {math.comb(len(queries), 2)} pairs force opposing signs. "
+          f"At most {bound} questions can share a single witness.")
 
 
 def check_exclusions(work, pool, solver):
@@ -206,23 +265,70 @@ def check_exclusions(work, pool, solver):
     return valid
 
 
+def compare_library(kb, pool, solver, glossary, questions):
+    """Count direct witnesses and Boolean contradictions without revealing individual answers."""
+    ids = pool["prop_ids"]
+    predicates = {p["id"]: p["lean"] for p in kb["properties"]}
+    if (kb["fingerprint"] != pool["kb_fingerprint"] or list(predicates) != ids
+            or len(predicates) != len(kb["properties"])):
+        raise ValueError("pool and library disagree")
+    if any(predicates.get(p["id"]) != p["lean_expr"] for p in glossary):
+        raise ValueError("missing or changed predicate in the comparison library")
+    if not solver.solve():
+        raise ValueError("inconsistent comparison library")
+    codes = {prefix + pid: 2 * i + sign for i, pid in enumerate(ids)
+             for sign, prefix in enumerate(("", "~"))}
+    cols, _ = profile_columns(pool, len(ids) + 1)
+    counts = Counter()
+    for row in questions:
+        query = [codes[lit] for lit in row["literals"]]
+        witnesses = -1
+        for lit in query:
+            witnesses &= cols[lit]
+        if not solver.solve(assumptions=[dimacs(lit) for lit in query]):
+            if witnesses:
+                raise ValueError("a witnessed conjunction contradicts the comparison library")
+            counts["contradictions"] += 1
+        elif witnesses:
+            counts["witnesses"] += 1
+        else:
+            counts["neither"] += 1
+    return counts
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("work", type=Path, help="rebuilt inputs and pilot closures")
-    parser.add_argument("--bundle", type=Path, help="also check this unpacked release directory")
+    parser.add_argument("work", type=Path, help="rebuilt pool and library, plus pilot closures for a replay")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--bundle", type=Path, help="also check this unpacked release directory")
+    mode.add_argument("--compare", type=Path, metavar="ARCHIVE",
+                      help="compare a release tarball with this library instead of replaying selection")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
     work = args.work
     pool = read(work / "pool.json")
     if (not pool["zero_shadow"] or pool["shadow_rule_ids"] or pool["shadow_space_ids"]
-            or pool["inconsistent_skipped"]
-            or pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]):
+            or pool["inconsistent_skipped"]):
         raise ValueError("wrong pool or inconsistent inputs")
-    check_pilot_inputs(work, pool["prop_ids"], Path(__file__).resolve().parent)
     clauses = [[dimacs(lit) for lit in clause] for clause in pool["zfc_clauses"]]
     width = len(pool["prop_ids"])
     clauses.append([width, -width])  # Declare even variables missing from every clause.
     with Cadical195(bootstrap_with=clauses) as solver:
+        if args.compare:
+            from topology_by_example.evaluations import read_bundle
+
+            manifest, files = read_bundle(args.compare)
+            counts = compare_library(
+                read(work / "kb.json"), pool, solver, json.loads(files["properties.json"]),
+                map(json.loads, files["questions.jsonl"].splitlines()),
+            )
+            print(f"Release {manifest['kb_fingerprint']} against {pool['kb_fingerprint']}. "
+                  f"Of {manifest['question_count']} questions, {counts['witnesses']} have a witness, "
+                  f"{counts['contradictions']} contradict the clauses and {counts['neither']} have neither.")
+            return
+        if pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]:
+            raise ValueError("wrong scoring library")
+        check_pilot_inputs(work, pool["prop_ids"], Path(__file__).resolve().parent)
         valid = check_exclusions(work, pool, solver)
         if args.bundle:
             check_release(work, args.bundle, args.binary, pool, solver, valid)

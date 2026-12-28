@@ -122,6 +122,46 @@ conjunctions, or an object with an `incomparable_to` array to exclude
 implications in either direction. The release uses the latter throughout,
 including verification and replay from the archive.
 
+When comparing configurations with `tbe-frontier sweep`, pass the same
+`--holdout` file used for `select`. The sweep derives the excluded graph
+components once and applies them to every configuration. If a configuration
+already lists excluded components, they must agree with the supplied file.
+
+## Checking diversity and later library changes
+
+Two optional limits apply during selection, replacement and verification.
+`--distinct-property-sets` permits at most one question per set of
+properties, ignoring signs. With `--max-near-jaccard-pct 90`, the
+intersection of any two sets of near witnesses can have at most 90% as
+many members as their union. This is an exact test. For each question
+take the profiles witnessing a one-condition deletion. If any of these
+profiles leave the omitted condition undecided, use just those profiles.
+Otherwise use all the deletion witnesses. In particular, the latter
+case applies to questions mined with `--no-any-1miss`.
+
+The [independent check](crosscheck.py) with `--bundle` recovers the sets
+of deletion witnesses from the pool and reports their maximum Jaccard
+similarity as an exact fraction. It also counts distinct property sets
+and bounds the number of questions that one example can answer positively.
+It groups the questions so that every pair in a group forces opposite
+signs of at least one property. A single space can therefore witness at most one
+question in each group. The number of groups is an upper bound and
+need not be optimal.
+
+To compare a release with another version of the library, build
+`tbe-frontier` in release mode and set `archive` to the tarball path.
+Use a fresh directory for the inputs.
+
+```sh
+bash notes/frontier-questions/search.sh work/frontier-comparison inputs
+uv run python notes/frontier-questions/crosscheck.py work/frontier-comparison --compare "$archive"
+```
+
+This maps properties by identifier and checks that their Lean expressions
+agree. It counts questions witnessed by a profile and questions ruled out
+by the unconditional clauses. It reports only totals. Other arguments
+may settle questions in the remaining group.
+
 ## Fitting on a separate set of attempts
 
 [frontier_calibration.py](../../tools/frontier_calibration.py) pins its

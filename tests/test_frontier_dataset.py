@@ -107,6 +107,51 @@ def test_replay_includes_catalogue_equivalents_in_addition_to_pilots(tmp_path):
                 check["check_exclusions"](tmp_path, pool, solver)
 
 
+def test_near_witness_similarity_checks_every_relevant_pair():
+    from fractions import Fraction
+
+    maximum = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["maximum_jaccard"]
+    # The closest pair need not be consecutive in order of size.
+    assert maximum([7, 24, 15 << 5, 7 | 3 << 9]) == Fraction(3, 5)
+    assert maximum([0, 0, 12, 1, 2]) == 0
+    assert maximum([7, 1, 2, 4, 7]) == 1
+
+
+def test_sharing_bound_counts_pairs_once_and_groups_only_opposing_closures():
+    bound = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["sharing_bound"]
+    # Four complete sign patterns conflict pairwise, twice for opposite
+    # corners. A fifth question can share a witness with any of the four.
+    assert bound([[0, 2], [0, 3], [1, 2], [1, 3], [4]]) == (6, 2)
+    assert bound([[0], [1], [2], [3]]) == (2, 2)
+    assert bound([[0], [0], [2]]) == (0, 3)
+    with pytest.raises(ValueError, match="contradictory"):
+        bound([[0, 1]])
+
+
+def test_comparison_uses_signed_names_and_preserves_unknowns():
+    compare = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["compare_library"]
+    glossary = [dict(id="a", lean_expr="A X"), dict(id="b", lean_expr="B X")]
+    kb = dict(fingerprint="later", properties=[
+        dict(id="b", lean="B X"), dict(id="c", lean="C X"), dict(id="a", lean="A X"),
+    ])
+    # A profile records b and the negation of a. Another only records a.
+    pool = dict(kb_fingerprint="later", prop_ids=["b", "c", "a"], profiles=[
+        dict(bits=dict(words=[1 | 1 << 5]), coverage=2, is_shadow=False),
+        dict(bits=dict(words=[1 << 4]), coverage=1, is_shadow=False),
+    ])
+    rows = [dict(literals=q) for q in [["~a", "b"], ["~a", "~b"], ["a", "~b"]]]
+    # The extra predicate c makes the all-negative conjunction inconsistent.
+    with Glucose4(bootstrap_with=[[1, 2], [-2, 3]]) as solver:
+        assert compare(kb, pool, solver, glossary, rows) == dict(witnesses=1, contradictions=1, neither=1)
+        with pytest.raises(ValueError, match="predicate"):
+            compare(kb, pool, solver, [dict(id="a", lean_expr="different")], rows)
+        with pytest.raises(ValueError, match="disagree"):
+            compare(kb, dict(pool, prop_ids=["a", "b", "c"]), solver, glossary, rows)
+        solver.add_clause([3])
+        with pytest.raises(ValueError, match="witnessed"):
+            compare(kb, pool, solver, glossary, rows)
+
+
 def test_independent_frontier_check_finds_nonunit_consequences():
     from pysat.solvers import Cadical195
 
