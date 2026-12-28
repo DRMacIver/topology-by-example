@@ -1,0 +1,16 @@
+problem_id: TBE-OP-6349
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Motion.Many.op6349
+points: 60
+notes: >-
+  Add an involution commuting with the previous finite subgroup at each stage. The infinite
+  subproducts give uncountably many distinguishable homeomorphisms. The complementary
+  schedules force every homeomorphism to be a pointwise limit of permutations of bounded
+  exponent, hence periodic. Restrict the scheduled motions to the kernel of the first
+  retraction. Each homeomorphism now fixes a point with full stabilizer at the relevant
+  finite stage that is also fixed by all later involutions.

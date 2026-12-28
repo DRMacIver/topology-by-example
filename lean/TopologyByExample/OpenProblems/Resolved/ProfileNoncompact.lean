@@ -494,7 +494,6 @@ variable {G X : Type} [Group G] [MulAction G X] {Φ : Relative G X}
 /-- Extra motions fixing all points of an infinite set except possibly the endpoints. -/
 structure Protected (Φ : Relative G X) (𝒟 : Set (Set X)) (E : Set X) : Prop where
   sys : Family Φ 𝒟
-  rigid : ∀ k : Equiv.Perm X, (∀ D ∈ 𝒟, k '' D ∈ 𝒟) → ∃ g : G, ∀ p, k p = g • p
   inf : E.Infinite
   sparse : ∀ D ∈ 𝒟, (D ∩ E).Finite
   inv : ∀ k ∈ Φ.lev 0, ∀ x ∈ E, k • x ∈ E
@@ -502,14 +501,20 @@ structure Protected (Φ : Relative G X) (𝒟 : Set (Set X)) (E : Set X) : Prop 
   move : ∀ C, Small 𝒟 C → ∀ a ∉ C, ∀ b ∉ C, ∃ g : G, g • a = b ∧
     (∀ x ∈ C, g • x = x) ∧ ∀ x ∈ E, x ≠ a → x ≠ b → g • x = x
 
+def Rigid (G : Type) [Group G] [MulAction G X] (𝒟 : Set (Set X)) : Prop :=
+  ∀ k : Equiv.Perm X, (∀ D ∈ 𝒟, k '' D ∈ 𝒟) → ∃ g : G, ∀ p, k p = g • p
+
+def Reserved (P : Plan Φ) (E : Set X) : Prop :=
+  ∀ x ∈ E, ∃ n y, y ∈ P.Y n ∧ (∃ k ∈ Φ.lev 0, k • y = x) ∧
+    ∀ g ∈ Φ.lev (P.L n), g • x = Φ.ret 0 g • x
+
 open Cardinal
 
 theorem protectFamily {ι : Type} [Nonempty ι] {P : Plan Φ} {paths : Label → Set ℕ}
     (hp : ∀ r s, r ≠ s → (paths r ∩ paths s).Finite) (h₀ : (paths ∅).Infinite)
     {s : ι → Label} (hs : Injective s) (hn : ∀ α, s α ≠ ∅)
     {D : ι → Set X} (hd : ∀ α, Good P (paths (s α)) (s α) (D α))
-    (hrig : ∀ k : Equiv.Perm X, (∀ A ∈ orbitFamily G D, k '' A ∈ orbitFamily G D) →
-      ∃ g : G, ∀ p, k p = g • p) : ∃ E, Protected Φ (orbitFamily G D) E := by
+    : ∃ E, Protected Φ (orbitFamily G D) E ∧ Reserved P E := by
   choose y hy hf using fun n ↦ P.rich n (Φ.lev (P.L n) ⊓ (Φ.ret 0).ker)
     inf_le_left inf_le_right
   have hinj : Injective y := by
@@ -545,7 +550,7 @@ theorem protectFamily {ι : Type} [Nonempty ι] {P : Plan Φ} {paths : Label →
     · have ht := Φ.mono (P.strict.monotone hnj) (P.lev j)
       have h := fixed n _ ht k hk
       rwa [← Φ.ret_ret 0 _ (Nat.zero_le (P.L j)), P.ker, map_one, one_smul] at h
-  refine ⟨E, family_system hp h₀ hs hn hd, hrig, hi, ?_, ?_, ?_, ?_⟩
+  refine ⟨E, ⟨family_system hp h₀ hs hn hd, hi, ?_, ?_, ?_, ?_⟩, ?_⟩
   · rintro _ ⟨α, k, rfl⟩
     refine ((Φ.fin 0).biUnion (fun g _ ↦ near_inter (E := y '' paths ∅) (hp _ _ (hn α))
       (hd α).near (by rw [sdiff_eq_empty.2 hE]; exact finite_empty) k g)).subset ?_
@@ -582,6 +587,8 @@ theorem protectFamily {ι : Type} [Nonempty ι] {P : Plan Φ} {paths : Label →
         exact hy' (fun e ↦ ha (.inl (e ▸ hy))) (fun e ↦ hb (.inl (e ▸ hy)))
       · exact h2 ⟨A, hA⟩ hp (hs' _ ⟨⟨A, hA⟩, rfl⟩) _ hy
     · simpa only [hp] using hact j
+  · rintro _ ⟨k, hk, _, ⟨n, -, rfl⟩, rfl⟩
+    exact ⟨n, y n, hy n, ⟨k, hk, rfl⟩, fun g hg ↦ fixed n g hg k hk⟩
 
 theorem foreign_perm (Φ : Relative G X) : ∃ h : Equiv.Perm X, Foreign G h := by
   classical
@@ -598,9 +605,15 @@ theorem foreign_perm (Φ : Relative G X) : ∃ h : Equiv.Perm X, Foreign G h := 
   rw [Subgroup.mem_bot.1 ((hs g hn).1 he.symm), one_smul, Equiv.swap_apply_left] at h1
   exact hab h1.symm
 
-theorem protected_system [Countable X] (Φ : Relative G X) : ∃ 𝒟 E, Protected Φ 𝒟 E := by
-  let BadPerm := {h : Equiv.Perm X // Foreign G h}
-  obtain ⟨k, hk⟩ := foreign_perm Φ
+theorem select_system [Countable X] (P : Plan Φ) (Q : Equiv.Perm X → Prop) (R : Set X → Prop)
+    (hbad : ∃ k, ¬Q k)
+    (hcan : ∀ (k : Equiv.Perm X), ¬Q k → ∀ r (B : Set ℕ), B.Infinite →
+      ∃ D, Good P B r D ∧ (∀ g : G, k '' D ≠ g • D) ∧ R D)
+    (hinv : ∀ D, R D → ∀ g : G, R (g • D)) :
+    ∃ 𝒟 E, Protected Φ 𝒟 E ∧ Reserved P E ∧ (∀ D ∈ 𝒟, R D) ∧
+      ∀ k : Equiv.Perm X, (∀ D ∈ 𝒟, k '' D ∈ 𝒟) → Q k := by
+  let BadPerm := {h : Equiv.Perm X // ¬Q h}
+  obtain ⟨k, hk⟩ := hbad
   have hb : Nonempty BadPerm := ⟨k, hk⟩
   have := Φ.countable
   let ι := continuum.{0}.ord.ToType
@@ -616,9 +629,8 @@ theorem protected_system [Countable X] (Φ : Relative G X) : ∃ 𝒟 E, Protect
   obtain ⟨e⟩ := (Cardinal.le_def _ _).1 hle
   have : Nonempty ι := hb.map e
   let h (α : ι) := (invFun e α).val
-  obtain ⟨P⟩ := plan Φ
   obtain ⟨B, hB, hp⟩ := paths
-  choose f hf hk using fun (α : ι) r ↦ candidate P r (hB r) (invFun e α).property
+  choose f hf hk hr using fun (α : ι) r ↦ hcan _ (invFun e α).property r (B r) (hB r)
   have hinj (α : ι) : Injective (f α) := by
     intro r s he
     by_contra hne
@@ -627,13 +639,27 @@ theorem protected_system [Countable X] (Φ : Relative G X) : ∃ 𝒟 E, Protect
     exact (hf α s).inf h1
   obtain ⟨s, hs, hn, hd⟩ := chooseLabels (G := G) hI h f hinj hk
   let D (α : ι) := f α (s α)
-  refine ⟨orbitFamily G D, protectFamily hp (hB ∅) hs hn (fun α ↦ hf α (s α)) ?_⟩
+  obtain ⟨E, hE, hR⟩ := protectFamily hp (hB ∅) hs hn (fun α ↦ hf α (s α))
+  refine ⟨orbitFamily G D, E, hE, hR, ?_, ?_⟩
+  · rintro _ ⟨α, g, rfl⟩
+    exact hinv _ (hr α (s α)) g
   intro k hpres
-  by_contra! hbad
+  by_contra hbad
   obtain ⟨α, hα⟩ := invFun_surjective e.injective (⟨k, hbad⟩ : BadPerm)
   have he : h α = k := congrArg Subtype.val hα
   obtain ⟨β, g, hg⟩ := hpres (D α) ⟨α, 1, one_smul _ _⟩
   exact hd α β g (by rw [he]; exact hg.symm)
+
+theorem protected_system [Countable X] (Φ : Relative G X) :
+    ∃ 𝒟 E, Protected Φ 𝒟 E ∧ Rigid G 𝒟 := by
+  obtain ⟨P, hP⟩ := plan Φ
+  let Q (k : Equiv.Perm X) := ∃ g : G, ∀ p, k p = g • p
+  have hn (k : Equiv.Perm X) : ¬Q k ↔ Foreign G k := by simp [Q, Foreign]
+  obtain ⟨𝒟, E, H, -, -, hr⟩ := select_system P Q (fun _ ↦ True)
+    ((foreign_perm Φ).imp fun _ h ↦ (hn _).2 h) (fun k hk r _ hb ↦ by
+      obtain ⟨D, hD, hf⟩ := candidate P hP r hb ((hn k).1 hk)
+      exact ⟨D, hD, hf, trivial⟩) (fun _ _ _ ↦ trivial)
+  exact ⟨𝒟, E, H, hr⟩
 
 variable (H : Protected Φ 𝒟 E)
 include H
@@ -857,8 +883,8 @@ def moved (H : Protected Φ 𝒟 E) (ht : t = newTopology 𝒟 E F) (hi : Invari
   continuous_invFun := continuous_moved H ht hi g⁻¹
 
 omit hi in
-theorem group_action (f : X ≃ₜ X) : ∃ g : G, ∀ p, f p = g • p :=
-  H.rigid f.toEquiv fun _ hD ↦ image_member H ht f hD
+theorem group_action (hr : Rigid G 𝒟) (f : X ≃ₜ X) : ∃ g : G, ∀ p, f p = g • p :=
+  hr f.toEquiv fun _ hD ↦ image_member H ht f hD
 
 theorem two_transitive : StronglyTwoHomogeneousSpace X := by
   refine ⟨fun x y z w hxy hzw ↦ ?_⟩
@@ -910,21 +936,22 @@ theorem not_cdh [Countable X] : ¬CountableDenseHomogeneousSpace X := by
   have h1 : a ∈ ({a}ᶜ : Set X) := hf ▸ ⟨f.symm a, mem_univ _, f.apply_symm_apply _⟩
   exact h1 rfl
 
-theorem fixed (hfix : ∀ g : G, ∃ x : X, g • x = x) : HomeomorphismFixedPointProperty X := by
+theorem fixed (hr : Rigid G 𝒟)
+    (hfix : ∀ g : G, ∃ x : X, g • x = x) : HomeomorphismFixedPointProperty X := by
   refine ⟨fun f ↦ ?_⟩
-  obtain ⟨g, hg⟩ := group_action H ht f
+  obtain ⟨g, hg⟩ := group_action H ht hr f
   obtain ⟨x, hx⟩ := hfix g
   exact ⟨x, (hg x).trans hx⟩
 
-theorem countable_group : CountableHomeomorphismGroup X := by
+theorem countable_group (hr : Rigid G 𝒟) : CountableHomeomorphismGroup X := by
   have := Φ.countable
-  choose g hg using group_action H ht
+  choose g hg using group_action H ht hr
   refine ⟨Injective.countable (f := g) fun f k e ↦ Homeomorph.ext fun p ↦ ?_⟩
   rw [hg f, hg k, e]
 
-theorem periodic : TorsionHomeomorphismGroup X := by
+theorem periodic (hr : Rigid G 𝒟) : TorsionHomeomorphismGroup X := by
   refine ⟨fun f ↦ ?_⟩
-  obtain ⟨g, hg⟩ := group_action H ht f
+  obtain ⟨g, hg⟩ := group_action H ht hr f
   obtain ⟨n, hn⟩ := Φ.exh g
   have hfin : Finite (Φ.lev n) := (Φ.fin n).to_subtype
   obtain ⟨m, hm, h1⟩ := (isOfFinOrder_of_finite (⟨g, hn⟩ : Φ.lev n)).exists_pow_eq_one
@@ -1105,32 +1132,33 @@ def Model (X : Type) [TopologicalSpace X] (C P : Prop) : Prop :=
   ¬CountableDenseHomogeneousSpace X
 
 include H ht hi in
-theorem model [Countable X] {C P : Prop} (hP : (∀ g : G, ∃ x : X, g • x = x) ↔ P)
+theorem model [Countable X] {C P : Prop} (hr : Rigid G 𝒟)
+    (hP : (∀ g : G, ∃ x : X, g • x = x) ↔ P)
     (hn : ¬CompactSpace X) (hc : CompactOpenHomeoGroup X ↔ C) : Model X C P := by
-  refine ⟨two_transitive H ht hi, periodic H ht, hn, not_t2 H ht,
-    ⟨fun x ↦ closed_old ht (small_of_finite _ (finite_singleton x))⟩, countable_group H ht, hc,
+  refine ⟨two_transitive H ht hi, periodic H ht hr, hn, not_t2 H ht,
+    ⟨fun x ↦ closed_old ht (small_of_finite _ (finite_singleton x))⟩, countable_group H ht hr, hc,
     ?_, slh H ht hi, not_cdh H ht⟩
-  exact ⟨fun h ↦ hP.1 (fun g ↦ h.out (moved H ht hi g)), fun p ↦ fixed H ht (hP.2 p)⟩
+  exact ⟨fun h ↦ hP.1 (fun g ↦ h.out (moved H ht hi g)), fun p ↦ fixed H ht hr (hP.2 p)⟩
 
 omit t in
 theorem models [Countable X] (Φ : Relative G X) (C P : Prop)
     (hP : (∀ g : G, ∃ x : X, g • x = x) ↔ P) :
     ∃ (Y : Type) (_ : TopologicalSpace Y), Model Y C P := by
-  obtain ⟨𝒟, E, H⟩ := protected_system Φ
+  obtain ⟨𝒟, E, H, hr⟩ := protected_system Φ
   by_cases hc : C
   · let t := newTopology 𝒟 E ⊥
     have ht : t = newTopology 𝒟 E ⊥ := rfl
-    have : TorsionHomeomorphismGroup X := periodic H ht
+    have : TorsionHomeomorphismGroup X := periodic H ht hr
     have : PrespectralSpace X := prespectral H ht rfl
     have hi : Invariant Φ ⊥ := fun _ _ _ _ ↦ by simp
-    refine ⟨X, t, model H ht hi hP ?_ (iff_of_true compactOpen_of_prespectral_torsion hc)⟩
+    refine ⟨X, t, model H ht hi hr hP ?_ (iff_of_true compactOpen_of_prespectral_torsion hc)⟩
     intro h
     have he : Thin E ⊥ E := ⟨subset_rfl, by simp⟩
     exact H.inf (by simpa using thin_compact ht he isCompact_univ)
   obtain ⟨F, hb, he, hF, hi, htall⟩ := filter_exists H
   let t := newTopology 𝒟 E F
   have ht : t = newTopology 𝒟 E F := rfl
-  refine ⟨X, t, model H ht hi hP ?_ (iff_of_false (not_group H ht hi he hF htall) hc)⟩
+  refine ⟨X, t, model H ht hi hr hP ?_ (iff_of_false (not_group H ht hi he hF htall) hc)⟩
   intro h
   exact H.inf (by simpa using compact_finite ht htall isCompact_univ)
 
