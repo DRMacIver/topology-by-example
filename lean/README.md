@@ -158,6 +158,23 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `HalfLineCantorQuotient` and `LexicographicCubeAlmostP` treat almost
   P-spaces. `Operators/UniformConeSelection` studies selection in cones.
 
+* `Theorems/FiniteDiscreteSubspaces`, `FiniteDiscreteBases`,
+  `FiniteDiscreteGames` and `FirstCountableTargets` study chain
+  conditions, bases and selection strategies. `Spaces/TraceQSpace`
+  and `TraceQTests` separate Gδ subsets from diagonal properties.
+* `Theorems/AlmostPOrdered`, `RegularDiagonalCardinality`,
+  `AntiUrysohnCut`, `SubmaximalCompactSets` and `SubmaximalPracompact`
+  give obstructions and size bounds. Examples include
+  `Spaces/LexicographicArcQuotient`, `ClosedRayPointCountable`,
+  `SequenceIncidenceFan`, `SequenceIncidenceFanCovers`, `WidePsi`,
+  `WidePsiCovers`, `LargeDiscreteTailDiagonal` and `CantorOpenTrace`.
+* `Operators/MaximalIdealSubmaximal`, `SubmaximalOnePoint`,
+  `KatetovDenseSets`, `CocountableRefinementClosure` and
+  `CocountableRefinementProperties` give transfer results. See
+  `Spaces/MaximalIdealRationals`, `SeparableIdealLine`,
+  `CocountableFiniteRecords`, `KatetovGolombPower`, `JoinedGolomb`,
+  `JoinedGolombExamples` and `JoinedGolombPaths`.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

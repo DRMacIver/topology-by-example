@@ -239,5 +239,38 @@ assignments, 64 have examples, including three additional products in
 the [recipe list](recipes.txt). Both counts of assignments agree with a
 direct projected count before elimination.
 
+## Finite discrete subspaces, Q-spaces and bases
+
+If a space has no infinite discrete subspace, then each of four extra
+hypotheses suffices for Noetherianity. One can assume $T_{1/2}$, nodec,
+the Δ-set property or the existence of a point-finite base. A σ-point-finite
+base suffices for second countability. Even without these extras, in the
+Lindelöf case the second player has a
+[winning strategy in the Rothberger game](../../../content/theorems/lindelof-no-infinite-discrete-subspace-imply-strategically-rothberger.md).
+
+The [table example](../../../content/spaces/trace-table-q-space/index.md)
+has every subset Gδ but no countable cover by discrete subspaces. The
+[labelled Golomb sheets](../../../content/spaces/labelled-golomb-sheets/index.md)
+test how far anti-Urysohn spaces can be from satisfying path and
+homology conditions. The [lexicographic quotient](../../../content/spaces/lexicographic-arc-quotient/index.md)
+and its sum with a point contribute to the compact Hausdorff examples.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,062 | 53,916 | 208 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 97,447 | 1,153,567 | 14,362 |
+| Two, negative conclusion | 11,361 | 1,252,186 | 1,829 |
+
+This run found conditional evidence in both directions for 135 of the
+208 positive questions, just witnesses for 35 and just exclusions for 16.
+The remaining 22 deserve a further check under guarded implications,
+including those applicable to spaces constructed unconditionally.
+The projection has 564 clauses, 884,902,556 candidates and 1,168 complete
+examples. Of 439 compact Hausdorff candidates, 70 have examples.
+Counting the original theory on the projected variables gives the same
+totals. No further solution appeared among the outstanding assignment
+or individual value questions.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.
