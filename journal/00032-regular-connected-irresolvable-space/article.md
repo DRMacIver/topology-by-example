@@ -23,7 +23,7 @@ The construction builds a matrix of points indexed by a continuum-sized set $R$ 
 
 ### Stronger examples
 
-Pavlov (2007) also asked for connected irresolvable spaces with further properties. The answers known so far are negative, and [a survey article](https://topologybyexample.com/journal/00063/) gives the proofs and references.
+Pavlov (2007) also asked for connected irresolvable spaces with further properties. The answers known so far are negative, and [a survey article](https://topologybyexample.com/journal/00063/) discusses them further and gives additional references.
 
 - **Lindelöf (Pavlov's Question 2; TBE-OP-2664).** No infinite regular $T_1$ connected Lindelöf space is irresolvable. This follows from theorems of Filatova (2005) and of Juhász, Soukup and Szentmiklóssy (2015).
 - **Feebly compact or pseudocompact (Pavlov's Questions 10 and 11, the second going back to Comfort and García-Ferreira; TBE-OP-2232 and TBE-OP-1390).** If $V = L$, then every infinite connected space that is regular $T_1$ and feebly compact, or Tychonoff and pseudocompact, is resolvable. This follows from work of Kunen, Szymański and Tall (1986). It is open whether such a space can consistently exist, and a proof that it can would need at least a measurable cardinal.
