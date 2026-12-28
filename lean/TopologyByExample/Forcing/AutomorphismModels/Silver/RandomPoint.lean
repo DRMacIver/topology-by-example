@@ -23,7 +23,6 @@ one-step property for this system. This is the property which is used in the pro
 conjecture in iterations with Laver forcing at arbitrarily late stages. The proof is the one for
 lists of small weight, with the version of Fubini's theorem for narrow lists.
 
-* `mergesR_pointSystem`: narrow lists can be merged.
 * `oneStepR_randomTrees`: the one-step property.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
@@ -38,24 +37,6 @@ namespace TopologyByExample.Forcing.RandomPoint
 
 open MeasureTheory TransitiveModel PartitionForcing PartitionTight PPointLimit RandomGuess
 open TrivialGluing FairBits Encodable TrivialMiller PointKept MeasuredModel
-
-/-- **Narrow lists can be merged.** -/
-theorem mergesR_pointSystem {l : ℕ → ℕ} {x : ℕ → Bool} :
-    Relative.MergesR (pointSystem.{u} x) (rates l) inclusions codedIndices where
-  finite m := ⟨m + 1, fun i n h ↦ by have := mem_codedIndices.mp h; omega⟩
-  cover j := ⟨j, fun n hn i hi ↦ ⟨n, hn, mem_codedIndices.mpr ⟨rfl, hi⟩⟩⟩
-  merge ρ hρ := by
-    obtain ⟨ρ', hρ', h, k, hk⟩ := merge_rate (x := x) hρ
-    refine ⟨ρ', hρ', k, fun m _ ↦ h m, fun m hm g hg ↦ ?_⟩
-    obtain ⟨b, hb, h1, h2⟩ := hk m hm ((fun i ↦ g i m) '' Finset.range (m + 1)) (by
-      rintro _ ⟨i, hi, rfl⟩
-      exact hg i m (mem_codedIndices.mpr ⟨rfl, Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)⟩)) (by
-      refine (Set.encard_image_le _ _).trans ?_
-      rw [Set.encard_coe_eq_coe_finsetCard, Finset.card_range]
-      exact_mod_cast Nat.le_self_pow two_ne_zero _)
-    refine ⟨b, hb, h1, fun i n h ↦ ?_⟩
-    obtain ⟨rfl, hi⟩ := mem_codedIndices.mp h
-    exact h2 _ ⟨i, Finset.mem_coe.mpr (Finset.mem_range.mpr (by omega)), rfl⟩
 
 variable {W : CTM.{u}} {y : ℕ → Bool} {k : ℕ → ℕ} {θ N z K D ρ : ZFSet.{u}}
 

@@ -154,7 +154,7 @@ theorem suppliedR_base_of_supplied (h : IsBase M.carrier ι r U) (hprop : CSIter
       index_mem := hJ
       merges := by
         rintro _ ⟨δ, -, rfl⟩
-        exact hm _ _ _
+        exact (hm _ _ _).eventually
       test_mem := mem_valueTests_A.mpr ⟨_, rfl⟩
       test_small := ⟨rate 0, mem_rates.mpr ⟨0, rfl⟩, fun m ↦ mem_rate.mpr (small_empty 0 m)⟩
       param_mem := hz₁

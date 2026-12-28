@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.MeasuredModel.Borel
+public import TopologyByExample.Forcing.PointKept.Stage
 public import TopologyByExample.Forcing.SilverModels.Models
 public import TopologyByExample.Forcing.TrivialGluing.RandomSpec
 public import TopologyByExample.Forcing.TrivialMiller.Systems
@@ -96,25 +97,14 @@ theorem splittingNumber_of_steps {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.car
 
 /-! ### All points -/
 
-/-- The parameter for the one-step property for all points. -/
-@[expose] noncomputable def lineParam : ZFSet.{u} :=
-  ZFSet.pair (ZFSet.pair codedIndices primSet) PointKept.inclusions
-
-/-- The one-step property for all points and all sequences of lengths. -/
-@[expose] def StageSteps (N : CTM.{u}) (Q : ForcingPoset N.carrier) : Prop :=
-  ∀ l ∈ N.carrier, IsRegularCardinalIn N.carrier l → aleph1In N.carrier ∈ l →
-    ∀ (k : ℕ → ℕ) (y : ℕ → Bool), {i | y i = true} ∈ reals N.carrier →
-      OneStepR N (PointKept.pointSystem y) (PointKept.rates k) Q
-        (ZFSet.pair lineParam (heredCardLtIn N.carrier l))
-
 /-- Proper posets with the Laver property have the one-step property for all points. -/
 theorem stageSteps_of_hasLaverProperty {N : CTM.{u}} {Q : ForcingPoset N.carrier}
     (h : HasLaverProperty Q) (hQ : IsProperIn N.carrier Q) : StageSteps N Q :=
-  fun _ hl hr h1 _ _ hy ↦ oneStepR_point_pair h hQ hy hl hr h1
+  fun _ _ hl hr h1 _ hy ↦ oneStepR_point_pair h hQ hy hl hr h1
 
 /-- Random forcing for one real has the one-step property for all points. -/
 theorem stageSteps_random (N : CTM.{u}) : StageSteps N (randomTrees N.carrier) := by
-  intro l hl hr h1 k y hy θ K Y D r g c n
+  intro k l hl hr h1 y hy θ K Y D r g c n
   refine oneStepR_randomTrees hy fun θ K hm hz ↦ ?_
   have hp {a b : ZFSet.{u}} (h : ZFSet.pair a b ∈ K) :=
     elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 h
@@ -132,16 +122,14 @@ theorem borelIn_of_steps {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)}
     BorelIn (M.extend _ hG).carrier := by
   have h0 := empty_mem M.carrier
   obtain ⟨l, hl, -, h1, -, hlarge⟩ := SuppliedRates.exists_large_power S h0 h0
-  have hz : lineParam.{u} ∈ M.carrier :=
-    pair_mem (pair_mem codedIndices_mem primSet_mem) PointKept.inclusions_mem
-  refine borelIn_of_laverStages hS (fun α hα ↦ ?_) hCH hz hl (fun γ hγ _ K hK ↦ ?_) hG
+  refine borelIn_of_laverStages hS (fun α hα ↦ ?_) hCH lineParam_mem hl (fun γ hγ _ K hK ↦ ?_) hG
   · obtain ⟨β, hβ, hαβ, h⟩ := hlav α hα
     exact ⟨β, hβ, hαβ, fun K hK ↦ h hβ K hK⟩
   · have hr := (hlarge γ (ZFSet.mem_insert_of_mem _ hγ) K hK).1
     have h1' : aleph1In (M.extend _ hK).carrier ∈ l :=
       (ProperIteration.iter_aleph1 hS.proper _ hK).symm ▸ h1
-    exact ⟨hr, h1', fun k y _ hy ↦ hstep γ hγ K hK l
-      (subset_genericExtension _ hK.one_mem hl) hr h1' k y hy⟩
+    exact ⟨hr, h1', fun k y _ hy ↦ hstep γ hγ K hK k l
+      (subset_genericExtension _ hK.one_mem hl) hr h1' y hy⟩
 
 /-! ### The iterands -/
 
