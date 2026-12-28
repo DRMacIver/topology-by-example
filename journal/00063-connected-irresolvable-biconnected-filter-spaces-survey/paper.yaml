@@ -2,16 +2,26 @@ id: TBE-J-00063
 slug: connected-irresolvable-biconnected-filter-spaces-survey
 title: "Connected Irresolvable, Biconnected, and Filter-Connected Spaces: New Constructions and Open Problems"
 short_title: "Connected irresolvable, biconnected, and filter-connected spaces"
-version: "1.0.1"
-date: "2026-12-17"
+version: "1.1.0"
+date: "2026-12-28"
 domain: "General Topology"
 models:
   - "Gemini 4 Neon"
-byline: "Written by Gemini 4 Neon"
+  - "Claude Opus 5.6"
+byline: "Written by Gemini 4 Neon and Claude Opus 5.6"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
     role: "Directed the survey and editorial synthesis"
+    bib_role: "director"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Contributed the ZFC filter space and the homogeneous Urysohn filter space, with their Lean 4 formalisations"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Contributed the connected irresolvable space, the proof that filter spaces are not locally connected, and the formal proofs of the resolvability theorems for Lindelöf and Baire spaces"
+  - name: "Vinicius de Oliveira Rodrigues"
+    role: "Directed the V = L Polish construction"
     bib_role: "director"
 open_problems: []
 spaces: []
@@ -21,46 +31,83 @@ lean_declarations:
   - TopologyByExample.Conj5Complete.isTotallyDisconnected_of_isSeparable
   - TopologyByExample.PolishBiconnectedVL.Space.biconnectedSpace
   - TopologyByExample.PolishBiconnectedVL.Space.not_hasDispersionPoint
+  - TopologyByExample.PolishBiconnectedVL.isConnected_compl_finite
+  - TopologyByExample.OpenProblems.Resolved.LiphamPolishBiconnectedVL.tbe_op_0169
+  - TopologyByExample.FilterCuts.biconnectedSpace_of_connected_filter
+  - TopologyByExample.FilterCuts.compl_finite_of_connected_filter
+  - TopologyByExample.OpenProblems.Solutions.TbeOp0075.exists_dense_connected_irresolvable_cube
   - TopologyByExample.OpenProblems.Solutions.TbeOp0075.pavlovRegularConnectedIrresolvable
   - TopologyByExample.OpenProblems.Solutions.TbeOp0075.connected_dense_of_countable_projections
+  - TopologyByExample.OpenProblems.Resolved.ExtentResolvability.op11743
+  - TopologyByExample.OpenProblems.Resolved.LindelofResolvable.op2664
+  - TopologyByExample.OpenProblems.Resolved.NormalIrresolvable.continuum_le_extent
+  - TopologyByExample.OpenProblems.Resolved.NormalIrresolvable.omegaResolvableSpace_of_lindelof
+  - TopologyByExample.OpenProblems.Resolved.IrresolvableBaire.isResolvableSpace_of_axL
+  - TopologyByExample.OpenProblems.Resolved.IrresolvableBaire.op2232
+  - TopologyByExample.OpenProblems.Resolved.IrresolvableBaire.op1390
+  - TopologyByExample.Forcing.axLConsistentWithZFC
   - TopologyByExample.OpenProblems.Solutions.ConnectedFilter.op0622
   - TopologyByExample.FilterCuts.exists_cuts
   - TopologyByExample.FilterCuts.topology_of_cuts
+  - TopologyByExample.FilterCuts.urysohn_topology_of_cuts
+  - TopologyByExample.FilterCuts.exists_urysohn_filter
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousFilter.exists_homogeneous_urysohn_filter
+  - TopologyByExample.OpenProblems.Resolved.SeparationAndFilters.not_filter
+  - TopologyByExample.OpenProblems.Resolved.CantorTreeBiconnected.op0700
+  - TopologyByExample.OpenProblems.Resolved.CantorTreeBiconnected.op1186
+  - TopologyByExample.MetricZFC.planar_no_dispersion
+  - TopologyByExample.MetricZFC.planar_not_complete
+  - TopologyByExample.MetricZFC.amalgam_no_dispersion
+  - TopologyByExample.MetricZFC.Complete.isConnected_compl_finite
+  - TopologyByExample.MetricZFC.isTotallyDisconnected_of_isSeparable
 summary: >-
   Surveys recent constructions of biconnected, regular connected
-  irresolvable, and countable connected filter spaces, and maps eight
+  irresolvable, and countable connected filter spaces, and maps five
   surviving open problems at their boundary.
 abstract: >-
   We survey recent constructions and structural theorems for three closely
   related classes of connected topological spaces that resist decomposition:
   biconnected spaces without a dispersion point, regular and Tychonoff
   connected irresolvable spaces, and countable connected Hausdorff spaces whose
-  nondegenerate connected subsets form a filter. Anchored by three recent
-  articles (TBE-J-00002, TBE-J-00032, and TBE-J-00054), we synthesize a ZFC
-  countable-dispersion-set theorem together with CH and V = L complete-metric
-  and Polish biconnected constructions, a ZFC construction of an infinite
+  nondegenerate connected subsets form a filter. Anchored by four recent
+  articles (TBE-J-00002, TBE-J-00075, TBE-J-00032, and TBE-J-00054), we synthesize
+  a ZFC countable-dispersion-set theorem together with a ZFC complete-metric and
+  a V = L Polish biconnected construction, a ZFC construction of an infinite
   Tychonoff connected irresolvable subspace of the Tychonoff cube
   $[0,1]^{2^{\mathfrak{c}}}$ answering Question 1 of Pavlov (2007) and Comfort
   and García-Ferreira (1996), and a ZFC construction of a countable connected
-  Hausdorff filter space answering Cvid's question as recorded by Watson (2003).
-  We compare the combinatorial mechanisms underlying these three results—complete-metric
+  Urysohn filter space answering Cvid's question as recorded by Watson (2003),
+  together with a homogeneous example.
+  We compare the combinatorial mechanisms underlying these results—complete-metric
   amalgamations over countable cores, countable-projection preservation in
   Tychonoff cubes, and ranked-cut topologies built from Engelking–Karłowicz
-  independent families—and present a structured catalogue of eight surviving
+  independent families—and present a structured catalogue of five surviving
   open problems at the frontier of separation, compactness, metrizability, and
-  set-theoretic independence (TBE-OP-0169, TBE-OP-0700, TBE-OP-1372, TBE-OP-1390,
-  TBE-OP-2232, TBE-OP-2664, TBE-OP-11245, and TBE-OP-11246).
+  set-theoretic independence (TBE-OP-0169, TBE-OP-1372, TBE-OP-1390, TBE-OP-2232,
+  and TBE-OP-11246). We also record that no infinite connected regular Lindelöf
+  $T_1$ space is irresolvable, and that under V = L no infinite connected regular
+  feebly compact $T_1$ space is.
 novelty_note: >-
-  This is a thematic survey and open-problems synthesis anchored by three
+  This is a thematic survey and open-problems synthesis anchored by four
   published Topology by Example articles: TBE-J-00002 (biconnected completely
   metrizable and Polish spaces under CH and V = L, with a ZFC countable-dispersion-set
-  theorem), TBE-J-00032 (an infinite Tychonoff connected irresolvable space in
-  ZFC settling TBE-OP-0075), and TBE-J-00054 (a countable connected Hausdorff
-  filter space in ZFC settling TBE-OP-0622). All underlying theorems are
-  machine-checked in Lean 4 in those anchor articles, and classical literature
+  theorem), TBE-J-00075 (metrizable and completely metrizable examples in ZFC
+  settling TBE-OP-0700 and TBE-OP-1186), TBE-J-00032 (an infinite Tychonoff connected irresolvable space in
+  ZFC settling TBE-OP-0075), and TBE-J-00054 (a countable connected Urysohn
+  filter space in ZFC settling TBE-OP-0622 and TBE-OP-11245). The survey also
+  applies published resolvability theorems of Pavlov, of Filatova, of Juhász, Soukup and
+  Szentmiklóssy, and of Kunen, Szymański and Tall to the connected case
+  (TBE-OP-2664, TBE-OP-2232 and TBE-OP-1390). The theorems of the anchor articles
+  and these applications are machine-checked in Lean 4; the equiconsistency with a
+  measurable cardinal and the resolvability theorems of Juhász, Soukup and
+  Szentmiklóssy (2018) for feebly compact spaces are cited, not formalised. Classical literature
   references and open-problem statuses were checked through 2026. No priority
   claim is made beyond the checked references.
 versions:
+  - version: "1.1.0"
+    date: "2026-12-28"
+    summary: "Updated the status of settled problems: metrizable and completely metrizable biconnected examples in ZFC (TBE-OP-0700 and TBE-OP-1186) and the Urysohn, homogeneous and locally connected filter-space questions (TBE-OP-11245, TBE-OP-11252 and TBE-OP-11251). Added the resolvability of connected regular Lindelöf spaces (TBE-OP-2664) and, under V = L, of connected regular feebly compact spaces (TBE-OP-2232 and TBE-OP-1390). Corrected the statement that the ranked-cut space is not Urysohn."
+    pdf: "releases/TBE-J-00063-v1.1.0.pdf"
   - version: "1.0.1"
     date: "2026-12-17"
     summary: "Clarify AI authorship and move human proof-contributor credit out of paper authors and BibTeX author field."
