@@ -22,6 +22,14 @@ The construction separates cleanly into a general topological criterion and a se
 
 3. **Assigning ranked cuts to non-members.** For each triple $i = (A, x, y)$ with $A \notin \mathcal{F}$ and $x \neq y$, choose its rank $r(i)$ to be strictly larger than every level appearing in the blocking support $E_A$, and attach to $i$ the coordinate key $\kappa(i) = (r(i), (A, x, y)) \in \Lambda$. Define the cut $c_i$ from the coordinate $h_{\kappa(i)}$ on the second factor, forcing $c_i(x) = 0$, $c_i(y) = 1$, and collapsing $\bot$ to $0$ on $A \setminus \{x, y\}$. Then $c_i$ disconnects $A$ (separating $x$ from $y$) whenever $x, y \in A$, and applying this to $A = \emptyset$ makes the space Hausdorff. On the other hand, because $\kappa(t)$ is always fresh relative to $E_A$ whenever $r(i) \le r(t)$, every member of $\mathcal{F}$ satisfies both finite-pattern properties and is therefore connected. Hence the nondegenerate connected subsets of $X$ are precisely the members of $\mathcal{F}$.
 
+### Stronger forms of the question
+
+No countably infinite regular $T_1$ space is connected, so the next separation axiom to ask for is Urysohn ($T_{2.5}$): distinct points should have disjoint closed neighbourhoods. Such a space exists (TBE-OP-11245), and in fact the space constructed here already has this property. To separate $x$ from $y$, take one cut $c_i$ between them. Its boundary is not a member of $\mathcal{F}$, so a second cut $c_j$ separates the same two points without omitting any point of that boundary. Intersecting the corresponding sides of the two cuts gives neighbourhoods whose closures are disjoint.
+
+The example cannot be made locally connected (TBE-OP-11251). In a locally connected Hausdorff space of this kind, two distinct points would have disjoint nondegenerate connected neighbourhoods, while the filter property makes any two nondegenerate connected subsets meet.
+
+It can be made homogeneous (TBE-OP-11252). There is a connected Urysohn topology on $\mathbb{Z}$ in which every translation is a homeomorphism and the nondegenerate connected subsets form a filter. Its cuts have three open sides in a row, so that the two outer sides have disjoint closures, and the family of cuts is closed under translation.
+
 ### Open questions
 
-Because every countably infinite regular $T_1$ space is zero-dimensional and hence disconnected, Urysohn ($T_{2.5}$) is the sharp next separation axiom; whether a countable connected Urysohn filter space exists in $\mathsf{ZFC}$ (TBE-OP-11245) remains open, as do the locally connected (TBE-OP-11251) and homogeneous (TBE-OP-11252) variants and the broader question of which free filters on $\mathbb{N}$ are realizable as nondegenerate connected-set filters.
+It would be interesting to know which free filters on a countably infinite set are exactly the families of nondegenerate connected subsets for some Hausdorff topology. Every member of such a filter is dense, so it is never an ultrafilter. Under Martin's Axiom, Gruenhage's countable example realizes the filter of cofinite sets, which is Borel. We do not know whether $\mathsf{ZFC}$ alone gives a Borel or analytic example.
