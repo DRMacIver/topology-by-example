@@ -56,12 +56,13 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Mp | Me |
 | Al | Hu, ~Mp |
 
-There are 83 exclusions of three signed properties for which no pair is already
+There are 87 exclusions of three signed properties for which no pair is already
 excluded. In 24 of these every pair is witnessed using Lean. The drafts add no
-further such cases. Four exclusions concern only the fourteen further properties.
+further such cases. Six exclusions concern only the fourteen further properties.
 Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
 We cannot yet say that $J$ is necessary in the first, since $A ⇒ B$ is undecided.
-The other two give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$.
+Two more give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$. The final two are
+$F ∧ K ⇒ Hp$ and $F ∧ Al ⇒ Hp$, both consequences of $F ∧ Hu ⇒ Hp$.
 
 Further examples are $X ∧ A ⇒ O$, $X ∧ N ⇒ O$, $T ∧ D ⇒ X$ and
 $T ∧ V ⇒ Hu ∧ Me ∧ M ∧ ¬D$. For the last one, $V$ rules out $X$, and each of
@@ -77,12 +78,12 @@ the pairs need not give a model of the triple.
 | First evidence | Triples |
 |---|---:|
 | Excluded by a pair | 3,546 |
-| Excluded with every pair allowed | 83 |
+| Excluded with every pair allowed | 87 |
 | Witnessed in Lean | 17,161 |
 | Ordinary model arguments | 0 |
 | Drafts checked by a second reader | 123 |
 | Drafts awaiting a second reading | 102 |
-| Unwitnessed, with at least one unwitnessed pair | 1,533 |
+| Unwitnessed, with at least one unwitnessed pair | 1,529 |
 | Unwitnessed, with every pair witnessed | 852 |
 
 The last line is where to look for questions specific to triples. In 733
@@ -140,8 +141,13 @@ gives $L,V,F$ together, using free or bounded sets for $L$ and separation for $F
 [simultaneous approximation argument](universe-principles/clopen-cones.md#2-simultaneous-approximation-gives-finite-selections)
 proves in Lean that a nonmeagre set of size $\aleph_1$ gives Lindelöf
 cones with finite selections. An uncountable $Q$-set would then refute $Hp$.
-The first exclusion removes 336 assignments, and the 192 removed by the second are among them. With all the rules
-**55,216 remain**. Both exclusions have Lean models of all three pairs.
+Both exclusions have Lean models of all three pairs.
+
+**$F ∧ Hu ⇒ Hp$.** The [finite prefix proof](topological-models/pairs.md#the-bounding-number-in-f--hp)
+gives $F ∧ Hu ⇒ ¬UC$ and the existing rule $¬UC ⇒ Hp$ applies.
+This removes 5,460 assignments, leaving **49,756**. The four new
+three-letter exclusions all conclude $Hp$ from $F$ together with one
+of $Hu,K,Al,Z$. The pair $F,¬Hp$ is still missing.
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
 have the same Lean countermodel.** The
@@ -159,11 +165,11 @@ in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $¬C ∧ N ⇒ A$ | 15,928 |
-| $O ∧ B ⇒ N$ | 14,344 |
+| $¬C ∧ N ⇒ A$ | 14,248 |
 | $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
-| $O ∧ I ⇒ F$ | 12,830 |
+| $O ∧ B ⇒ N$ | 12,664 |
 | $¬A ∧ Tr ⇒ F$ | 12,484 |
+| $¬N ∧ B ⇒ F$ | 11,930 |
 
 **Restrictions on any realisation.** Three more
 [Lean implications](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
@@ -178,15 +184,15 @@ for $\mathfrak c=\aleph_2$.
 
 | Assumption | Allowed assignments to the 27 properties |
 |---|---:|
-| $S2$ | 43,688 |
-| $¬P2$ | 51,190 |
-| $S2 ∧ ¬P2$ | 43,408 |
-| $C2$ | 27,452 |
+| $S2$ | 39,476 |
+| $¬P2$ | 46,042 |
+| $S2 ∧ ¬P2$ | 39,196 |
+| $C2$ | 24,956 |
 
-Thus 11,528 assignments require $\mathfrak s>\aleph_2$, and 4,026 require
-$P2$. Comparing the two sets of assignments gives 3,746 requiring both.
+Thus 10,280 assignments require $\mathfrak s>\aleph_2$, and 3,714 require
+$P2$. Comparing the two sets of assignments gives 3,434 requiring both.
 For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
-would contradict $T$. All 4,764 with $I,Al$ require large splitting number,
+would contradict $T$. All 4,140 with $I,Al$ require large splitting number,
 with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
 explicitly assumed.
@@ -240,8 +246,9 @@ failure of this cofinality equality at a cardinal of uncountable cofinality enta
 an inner model with a measurable cardinal. This makes an ordinary forcing search
 from a small ground model a poor way of attacking this particular implication.
 
-**I would also try $F ⇒ Hp$ and $Co ⇒ B$.** For the first, the
-[finite filtration argument](universe-principles/f-implies-hp.md) gives substantial
+**I would also try $F ⇒ Hp$ and $Co ⇒ B$.** For the first,
+[the case $\mathfrak b>\aleph_1$](topological-models/pairs.md#the-bounding-number-in-f--hp)
+is proved. The [finite filtration argument](universe-principles/f-implies-hp.md) gives substantial
 positive evidence on paper. It treats completely normal Corson compacta with a
 finite filtration by locally ccc strata, including scattered compacta of finite
 height. Its stronger conclusion when $\mathfrak b = \aleph_1$ would force a

@@ -106,6 +106,51 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | F | Hp |
 | Mp | J |
 
+### The bounding number in F ⇒ Hp
+
+[If $F$ holds and $\mathfrak b>\aleph_1$, then $Hp$ holds](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PrefixRules.lean).
+Consequently $F$ with either $K$ or $Al$ implies $Hp$. The same follows
+from $F,T,V$ together, since $T,V$ imply $Hu$. All three restrictions
+are needed in the [projection onto the fourteen properties](basis.md).
+Any counterexample to $F ⇒ Hp$ must have $\mathfrak b=\aleph_1$.
+
+Here is the argument. Failure of $Hp$ gives a stationary set of countable
+ordinals and a relation $Q$. For every subset of this stationary set there
+are functions $r,h$ on $\omega_1$ such that at each nonzero height $e$
+closed under $h$, membership is equivalent to
+
+$$
+\exists n\ \forall m>n\ \exists a<e\quad Q(e,m,a,r(a)).
+$$
+
+At each nonzero height enumerate the ordinals below it. The word of length
+$n$ records the first $n$ entries and the finite table of $Q$ at that
+height for $m<n$ and arguments among those entries. Call a predicate
+readable if a function of the words eventually gives its correct truth
+value at each height.
+
+* [Readable predicates are closed under countable Boolean operations](../../../lean/TopologyByExample/Theorems/UniverseProperties/PrefixRead.lean).
+  For a countable intersection, each height gives a sequence of lengths
+  beyond which the individual readings are correct. Since $\mathfrak b>\aleph_1$,
+  one function eventually dominates every such sequence. Test all indices
+  below the word length whose bound has been reached. The finitely many
+  exceptions at a fixed height eventually read correctly too.
+* [Every subset is readable](../../../lean/TopologyByExample/Theorems/UniverseProperties/PrefixCodes.lean).
+  Closure under $r,h$ is readable by checking their values against the
+  enumeration. At closed heights the displayed test now uses only countable
+  operations. Otherwise an image of an entry bounds $e$ from above. This
+  leaves countably many candidates. Comparing the enumerated ranges
+  identifies the height and hence decides membership.
+
+Attach each height to the sequence of its finite words. Words are isolated
+and tails form a neighbourhood base at the attached point. The readers
+separate every binary partition of the heights, giving a normal first
+countable $T_1$ space. By $F$ the closed discrete set of heights has
+disjoint neighbourhoods. Pick one word per height in its neighbourhood.
+The selected words must be distinct. Pressing down on their largest
+ordinal entries, using zero for an empty word, bounds all entries on a
+stationary subset. Only countably many such words exist, a contradiction.
+
 ### A restriction on a counterexample to Mp ⇒ J
 
 At continuum $\aleph_2$ the [Miller approximation principle](../../../lean/TopologyByExample/Theorems/MillerProductPrinciples.lean)

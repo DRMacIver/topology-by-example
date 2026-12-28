@@ -66,9 +66,9 @@ $$
 $$
 
 Each record, including the drafts, has a completion satisfying both.
-The first equation would leave **35,616** of the
-[55,216 allowed assignments](universe-implications.md). Adding the
-second would leave **19,400**. The counts are conditional.
+The first equation would leave **32,676** of the
+[49,756 allowed assignments](universe-implications.md). Adding the
+second would leave **17,720**. The counts are conditional.
 Neither equation has been added to the rules.
 
 **$K$.** The implication $K ⇒ Hu$ is known. Two of the remaining
@@ -86,30 +86,30 @@ gives $C,¬A,N$. Thus all four inputs for this equation have Lean witnesses.
 For $C,A$ the [large tower model](topological-models/handoff.md#large-tower-number-without-martins-axiom)
 and the [model of Martin's axiom](topological-models/handoff.md#martins-axiom-and-compact-points)
 give witnesses for both values of $Co$ without large cardinal assumptions.
-There are two distinct targets. Proving $A ⇒ N$ would remove 9,696 assignments.
-Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 15,928.
+There are two distinct targets. Proving $A ⇒ N$ would remove 8,856 assignments.
+Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 14,248.
 
 ## The complete shortlist
 
 Each row survives **individually** when we use every record, including
 unreviewed drafts. Every input allowed by the rules has a joint witness
 of the inputs and output. The last column counts the assignments the
-equation alone would remove from 55,216. These counts overlap.
+equation alone would remove from 49,756. These counts overlap.
 
 | Candidate | Inputs witnessed | Weakest evidence needed to cover them | Would remove |
 |---|---:|---|---:|
-| $I=BN$ | 2/2 | Lean | 19,372 |
-| $K=L ∧ B$ | 4/4 | Lean | 21,924 |
-| $N=C ∨ A$ | 4/4 | Lean | 25,624 |
-| $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 20,944 |
-| $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 19,600 |
-| $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 21,236 |
-| $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 26,268 |
-| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 17,440 |
-| $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 26,464 |
-| $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 26,966 |
-| $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 26,966 |
-| $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 26,264 |
+| $I=BN$ | 2/2 | Lean | 17,344 |
+| $K=L ∧ B$ | 4/4 | Lean | 19,404 |
+| $N=C ∨ A$ | 4/4 | Lean | 23,104 |
+| $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,424 |
+| $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 17,080 |
+| $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 19,346 |
+| $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 23,730 |
+| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,886 |
+| $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 23,944 |
+| $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 24,236 |
+| $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 24,446 |
+| $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 23,744 |
 
 Among the fourteen further properties only $K=L ∧ B$ remains on this list.
 The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
@@ -137,7 +137,7 @@ in that bit with different outputs. This adds just one equation.
   separable compact Hausdorff spaces is equivalent to sequential compactness
   of all completely normal compact Hausdorff spaces. Both answers for $B$
   have Lean witnesses there. The only missing input of eight is $¬Hu,¬O,B$.
-  The equation would remove 19,684 assignments.
+  The equation would remove 17,164 assignments.
 
 The [guided ladder models](topological-models/handoff.md#combining-prediction-with-ladder-uniformisation)
 at $¬X$ have $J,¬BN,¬X,¬B,¬F$. They refute both $J=BN ∨ B ∨ F$ and
@@ -217,7 +217,7 @@ These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation
 can also disappear when a draft supplies a counterexample.
 
-For comparison, among the 55,216 assignments the only property determined
+For comparison, among the 49,756 assignments the only property determined
 by all the others is $BN$. Its minimal sets of arguments, even without the
 arity bound, give $BN=I ∧ D=I ∧ Pa=I ∧ ¬Me=I ∧ ¬M$ by $BN ⇒ I$ and
 [`I_dichotomy`](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean).

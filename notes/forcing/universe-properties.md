@@ -221,6 +221,8 @@ Further implications link these to the first group.
 * If D holds, then [I is equivalent to CH](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer045.lean),
   and so to BN.
 * Co implies L, N and K. L implies O, and K implies Hu.
+* [F and Hu together imply Hp](topological-models/pairs.md#the-bounding-number-in-f--hp).
+  Hence F and K together imply Hp.
 * The failure of Me implies the failure of Mp. Indeed Mp fails whenever
   $\mathfrak d\le\mathfrak r$, and in particular if $\mathfrak d=\aleph_1$,
   $\mathfrak b=\mathfrak d$ or $\operatorname{cov}(\mathcal M)=\mathfrak c$, by results of
@@ -274,7 +276,7 @@ A blank is unknown here.
 | 11 | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | – | – | – | – | –\* | – | – | –\* |  | ✓\* |  | – |  |  | – | ✓ | –\* |
 | 11a | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – |  | ✓ | – | – |  |  | – | ✓ | –\* |
 | 12 (supercompact cardinal (+ GCH at κ for ¬(ℵ_ω ≤ 2^c))) | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
-| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | – | – | – | – | –\* | – | – | –\* |  | ✓\* | ✓\* | –\* |  |  | ✓ | – | – |
+| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | – | – | – | – | –\* | – | – | –\* |  | ✓ | ✓\* | –\* |  |  | ✓ | – | – |
 | 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | – | – | – | – | – | – | ✓ | – |  | ✓ | – | –\* |  |  | ✓ | – | – |
 | A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
 | A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – |  |
@@ -394,7 +396,7 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 55216 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 49,756 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
 For each further property, a profile can force a sign, admit witnesses of both
@@ -439,7 +441,7 @@ gives ¬A, both with Martin's axiom. Only two one-sided results still use a supe
 Including drafts checked by a second reader brings the total to 995.
 
 A combination of all 27 properties needs all its values in one model.
-Twenty-one of the 55,216 allowed assignments are realised in this sense in Lean.
+Twenty-one of the 49,756 allowed assignments are realised in this sense in Lean.
 Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
 in which B fails.
 The [minimum clause basis](topological-models/basis.md) describes the current
@@ -447,9 +449,9 @@ propositional constraints on these assignments.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
-leaves 69 implications undecided by the Lean results, counting a contrapositive only once.
-Of these, 47 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 786 signed triples
+leaves 48 implications undecided by the Lean results, counting a contrapositive only once.
+Of these, 42 remain undecided even with the drafts. The
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 852 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

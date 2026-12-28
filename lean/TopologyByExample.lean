@@ -9621,4 +9621,5 @@ public import TopologyByExample.Theorems.SequentialB.LabelledCrossing
 public import TopologyByExample.Theorems.ThinSets.Free
 public import TopologyByExample.Theorems.ThinSets.Perfect
 public import TopologyByExample.Theorems.UniverseProperties.HittingChains
+public import TopologyByExample.Theorems.UniverseProperties.PrefixCodes
 public import TopologyByExample.Theorems.UniverseProperties.TowerApproximation

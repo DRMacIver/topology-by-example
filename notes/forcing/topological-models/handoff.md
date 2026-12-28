@@ -27,8 +27,8 @@ large tower number. The
 show where the 431 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
-The broader [SAT calculation](basis.md) gives 220 prime implicates on the
-27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
+The broader [SAT calculation](basis.md) gives 226 prime implicates on the
+27 variables and a minimum equivalent set of 48 clauses. They admit 49,756
 total assignments. Twenty-one have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
@@ -59,7 +59,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 98 interpretation claims, 335 signed
+Expect 101 exact profile claims, 98 interpretation claims, 336 signed
 rules and 1,068 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a

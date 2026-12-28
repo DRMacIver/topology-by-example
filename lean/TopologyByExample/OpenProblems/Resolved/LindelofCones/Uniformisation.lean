@@ -31,8 +31,8 @@ The construction of compacta from ladders is that of
 `TopologyByExample.OpenProblems.Resolved.LadderCones`, written under the direction of Deklan
 Webster, which adapts a construction of Gruenhage and Koszmider, Fund. Math. 149 (1996), 143–166.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -177,11 +177,11 @@ section LadderSpace
 
 open FilterAttachment
 
-variable {E : Set LadderIndex} {h : LadderIndex → ℕ → LadderIndex}
+variable {I : Type} {E : Set LadderIndex} {h : LadderIndex → ℕ → I}
 
 /-- The space where each `d` in `E` is attached to the ladder `h d`. All other points are
 isolated. -/
-abbrev LadderSpace (E : Set LadderIndex) (h : LadderIndex → ℕ → LadderIndex) : Type :=
+abbrev LadderSpace (E : Set LadderIndex) (h : LadderIndex → ℕ → I) : Type :=
   Space fun d : E ↦ map (h d) atTop
 
 theorem firstCountable_ladderSpace : FirstCountableTopology (LadderSpace E h) where
@@ -204,7 +204,8 @@ theorem firstCountable_ladderSpace : FirstCountableTopology (LadderSpace E h) wh
           exact mem_map.2 (mem_of_superset (Ici_mem_atTop n) fun m hm ↦ mem_image_of_mem _ hm)
       exact hb.isCountablyGenerated
 
-theorem t1_ladderSpace (hh : ∀ d ∈ E, StrictMono (h d)) : T1Space (LadderSpace E h) where
+theorem t1_ladderSpace_of_injective (hh : ∀ d ∈ E, Function.Injective (h d)) :
+    T1Space (LadderSpace E h) where
   t1
     | .lower b => by
       rw [← isOpen_compl_iff]
@@ -212,20 +213,26 @@ theorem t1_ladderSpace (hh : ∀ d ∈ E, StrictMono (h d)) : T1Space (LadderSpa
       have he : ∀ᶠ n in atTop, h d n ≠ b := by
         by_cases hb : ∃ n, h d n = b
         · obtain ⟨n, rfl⟩ := hb
-          exact (eventually_gt_atTop n).mono fun m hm ↦ (hh d d.property hm).ne'
+          exact (eventually_gt_atTop n).mono fun m hm ↦ (hh d d.property).ne hm.ne'
         · exact Eventually.of_forall fun n hn ↦ hb ⟨n, hn⟩
       exact mem_map.2 (he.mono fun n hn he ↦ hn (Space.lower.inj he))
     | .upper d => by
       rw [← image_singleton]
       exact isClosed_upper _ {d}
 
-theorem normal_ladderSpace
-    (hu : ∀ F : LadderIndex → ℕ → ℕ, ∃ u : LadderIndex → ℕ,
-      ∀ d ∈ E, ∀ᶠ n in atTop, u (h d n) = F d n) :
+theorem t1_ladderSpace {h : LadderIndex → ℕ → LadderIndex} (hh : ∀ d ∈ E, StrictMono (h d)) :
+    T1Space (LadderSpace E h) :=
+  t1_ladderSpace_of_injective fun d hd ↦ (hh d hd).injective
+
+/-- Eventual agreement on constant binary colours suffices for normality. -/
+theorem normal_ladderSpace_of_binary
+    (hu : ∀ A : Set LadderIndex, ∃ u : I → Prop,
+      ∀ d ∈ E, ∀ᶠ n in atTop, u (h d n) ↔ d ∈ A) :
     NormalSpace (LadderSpace E h) where
   normal A B hA hB hAB := by
     classical
-    obtain ⟨u, hu⟩ := hu fun d _ ↦ if d ∈ Subtype.val '' {d : E | Space.upper d ∈ A} then 1 else 2
+    obtain ⟨v, hv⟩ := hu (Subtype.val '' {d : E | Space.upper d ∈ A})
+    let u (i : I) := if v i then 1 else 2
     have hopen (P : Set (LadderSpace E h)) (Q : Set (LadderSpace E h)) (hQ : IsClosed Q) (c : ℕ)
         (hPQ : ∀ d : E, Space.upper d ∈ P → Space.upper d ∉ Q ∧ ∀ᶠ n in atTop, u (h d n) = c) :
         IsOpen (P ∪ Space.lower '' {b | u b = c ∧ Space.lower b ∉ Q}) := by
@@ -238,8 +245,8 @@ theorem normal_ladderSpace
     refine ⟨_, _, hopen A B hB 1 fun d hd ↦ ⟨disjoint_left.1 hAB hd, ?_⟩,
       hopen B A hA 2 fun d hd ↦ ⟨disjoint_right.1 hAB hd, ?_⟩, subset_union_left,
       subset_union_left, disjoint_left.2 ?_⟩
-    · refine (hu d d.property).mono fun n hn ↦ hn.trans (ite_eq_left ⟨d, hd, rfl⟩)
-    · refine (hu d d.property).mono fun n hn ↦ hn.trans (ite_eq_right ?_)
+    · exact (hv d d.property).mono fun _ hn ↦ ite_eq_left (hn.mpr ⟨d, hd, rfl⟩)
+    · refine (hv d d.property).mono fun _ hn ↦ ite_eq_right (mt hn.mp ?_)
       rintro ⟨d', hd', he⟩
       exact disjoint_right.1 hAB hd (Subtype.ext he ▸ hd')
     · rintro x (hx | ⟨b, ⟨hb, hbB⟩, rfl⟩) (hx' | ⟨c, ⟨hc, hcA⟩, he⟩)
@@ -249,14 +256,21 @@ theorem normal_ladderSpace
       · cases he
         exact absurd (hb.symm.trans hc) (by decide)
 
-end LadderSpace
+theorem normal_ladderSpace {h : LadderIndex → ℕ → LadderIndex}
+    (hu : ∀ F : LadderIndex → ℕ → ℕ, ∃ u : LadderIndex → ℕ,
+      ∀ d ∈ E, ∀ᶠ n in atTop, u (h d n) = F d n) :
+    NormalSpace (LadderSpace E h) := by
+  classical
+  refine normal_ladderSpace_of_binary fun A ↦ ?_
+  obtain ⟨u, hu⟩ := hu fun d _ ↦ if d ∈ A then 1 else 0
+  refine ⟨fun i ↦ u i = 1, fun d hd ↦ (hu d hd).mono fun n hn ↦ ?_⟩
+  simp [hn]
 
-/-- Ladder uniformisation gives a normal first countable `T₁` space which is not
-`ℵ₁`-collectionwise Hausdorff. -/
-theorem LadderUniformisation.not_collectionwiseHausdorff (hU : LadderUniformisation) :
-    ¬ OpenProblems.Opit1SetTheoretic.WatsonDiamondAllStationaryNormalFcAlephOneCwh := by
-  obtain ⟨E, h, hE, hh, hu⟩ := hU
-  intro hF
+/-- Disjoint neighbourhoods of the upper points give a choice of distinct terms. -/
+theorem exists_injective_selection_of_cwh
+    (hF : OpenProblems.Opit1SetTheoretic.WatsonDiamondAllStationaryNormalFcAlephOneCwh)
+    (hh : ∀ d ∈ E, Function.Injective (h d)) (hn : NormalSpace (LadderSpace E h)) :
+    ∃ n : LadderIndex → ℕ, InjOn (fun d ↦ h d (n d)) E := by
   let up : E → LadderSpace E h := FilterAttachment.Space.upper
   have hup : Function.Injective up := fun _ _ he ↦ FilterAttachment.Space.upper.inj he
   have hcl (s : Set E) : IsClosed (up '' s) := FilterAttachment.isClosed_upper _ s
@@ -270,8 +284,8 @@ theorem LadderUniformisation.not_collectionwiseHausdorff (hU : LadderUniformisat
         exact (Subtype.ext (hxd.trans he) : x = ⟨up d, _⟩) ▸ hx
     rw [hs]
     exact (hcl _).preimage continuous_subtypeVal
-  obtain ⟨U, hU, hdis⟩ := hF (LadderSpace E h) (normal_ladderSpace hu)
-    (t1_ladderSpace fun d hd ↦ (hh d hd).1) firstCountable_ladderSpace (range up)
+  obtain ⟨U, hU, hdis⟩ := hF (LadderSpace E h) hn
+    (t1_ladderSpace_of_injective hh) firstCountable_ladderSpace (range up)
     (image_univ ▸ hcl univ) hD
     (mk_range_le.trans ((mk_set_le E).trans mk_ladderIndex.le))
   have hm (d : LadderIndex) : ∃ n, ∀ hd : d ∈ E,
@@ -285,15 +299,27 @@ theorem LadderUniformisation.not_collectionwiseHausdorff (hU : LadderUniformisat
       exact ⟨n, fun _ ↦ hn⟩
     · exact ⟨0, fun h ↦ (hd h).elim⟩
   choose n hn using hm
+  refine ⟨n, fun a ha b hb he ↦ ?_⟩
+  by_contra hab
+  have hne : (⟨up ⟨a, ha⟩, mem_range_self _⟩ : range up) ≠ ⟨up ⟨b, hb⟩, mem_range_self _⟩ :=
+    fun he ↦ hab (congrArg Subtype.val (hup (congrArg Subtype.val he)))
+  change h a (n a) = h b (n b) at he
+  exact disjoint_left.1 (hdis hne) (hn a ha)
+    ((congrArg FilterAttachment.Space.lower he).symm ▸ hn b hb)
+
+end LadderSpace
+
+/-- Ladder uniformisation gives a normal first countable `T₁` space which is not
+`ℵ₁`-collectionwise Hausdorff. -/
+theorem LadderUniformisation.not_collectionwiseHausdorff (hU : LadderUniformisation) :
+    ¬ OpenProblems.Opit1SetTheoretic.WatsonDiamondAllStationaryNormalFcAlephOneCwh := by
+  obtain ⟨E, h, hE, hh, hu⟩ := hU
+  intro hF
+  obtain ⟨n, hn⟩ := exists_injective_selection_of_cwh hF
+    (fun d hd ↦ (hh d hd).1.injective) (normal_ladderSpace hu)
   obtain ⟨x, hx⟩ := exists_uncountable_fiber hE (g := fun d ↦ h d (n d))
     fun d hd ↦ (hh d hd).2.1 _
-  refine hx (Set.Subsingleton.countable fun a ha b hb ↦ ?_)
-  by_contra hab
-  have hne : (⟨up ⟨a, ha.1⟩, mem_range_self _⟩ : range up) ≠ ⟨up ⟨b, hb.1⟩, mem_range_self _⟩ :=
-    fun he ↦ hab (congrArg Subtype.val (hup (congrArg Subtype.val he)))
-  have he : h a (n a) = h b (n b) := ha.2.trans hb.2.symm
-  exact disjoint_left.1 (hdis hne) (hn a ha.1)
-    ((congrArg FilterAttachment.Space.lower he).symm ▸ hn b hb.1)
+  exact hx (Set.Subsingleton.countable fun _ ha _ hb ↦ hn ha.1 hb.1 (ha.2.trans hb.2.symm))
 
 assert_standard_axioms LadderUniformisation.not_collectionwiseHausdorff
 

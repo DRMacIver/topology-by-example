@@ -130,7 +130,8 @@ witnesses, including the coherent tree model with $L,V,F$ and the NSV tower mode
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
-give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
+give $Hp ∧ ¬M ⇒ E$. [Reading finite prefixes](forcing/topological-models/pairs.md#the-bounding-number-in-f--hp)
+gives $F ∧ Hu ⇒ Hp$. Of 49,756 allowed assignments, 10,280 require splitting number above $\aleph_2$.
 Twenty-one assignments have a single model witnessing all 27 signs.
 [Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
 give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
