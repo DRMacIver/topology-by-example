@@ -250,38 +250,42 @@ theorem not_meagreCovering_tower (ok : D.Ok N.carrier) (ht : IsTower D B) :
   not_meagreCovering_of_cohen hG fun _ hβ ↦
     ⟨_, B.index_succ hβ, ZFSet.mem_insert _ _, exists_cohen hG ok ht hβ⟩
 
-/-- **The uniformity of the meagre ideal.** In the last model each set of `ℵ₁` elements of Cantor
-space is meagre. -/
-theorem not_meagreUniformity_tower (ok : D.Ok N.carrier) (hD : D.Full N.carrier)
-    (ht : IsTower D B) : ¬ MeagreUniformityEqAleph1In (N.extend _ hG).carrier := by
+/-- Suppose that each stage has two indices of a definable family of relations with
+arbitrarily late matches at positions `j < i`. If every real of that stage eventually
+agrees at matching positions, the old reals lie in a countable union of closed nowhere
+dense sets in the final model. -/
+theorem not_meagreUniformity_of_matches (p : ZFSet.{u} → ℕ → ℕ → Prop)
+    (hdef : ∃ P, Definable3 (N.extend _ hG).carrier P ∧
+      ∀ β i y, P β (zfNat i) (zfNat y) ↔ p β i y)
+    (hm : ∀ α, ∀ hα : α ∈ aleph2In N.carrier, ∃ β ∈ aleph2In N.carrier,
+      ∃ ζ ∈ aleph2In N.carrier,
+        (∀ m : ℕ, ∃ i, m ≤ i ∧ ∃ j, j < i ∧ ∃ y, p ζ i y ∧ p β j y) ∧
+        ∀ S ∈ reals (St hG (B.index_succ hα)), ∃ k, ∀ i, k ≤ i →
+          ∀ y j, p ζ i y → p β j y → (i ∈ S ↔ j ∈ S)) :
+    ¬ MeagreUniformityEqAleph1In (N.extend _ hG).carrier := by
   rintro ⟨X, hX, hi, hs, hn⟩
   have hw : ZFSet.omega.{u} ∈ N.carrier := omega_mem
   have h2 : zfNat.{u} 2 ∈ N.carrier := trans hw (zfNat_mem_omega 2)
-  have hwc : IsCountableIn N.carrier (ZFSet.prod ZFSet.omega (zfNat.{u} 2)) :=
-    hasInjectionIn_trans (prod_mem hw h2) (prod_mem hw hw) hw
-      (hasInjectionIn_of_subset (prod_mem hw h2) fun z hz ↦ by
-        obtain ⟨i, hi, b, hb, rfl⟩ := ZFSet.mem_prod.mp hz
-        exact ZFSet.pair_mem_prod.mpr
-          ⟨hi, isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2) hb⟩)
-      hasInjectionIn_omega_prod_omega
-  obtain ⟨β, hβ, h⟩ := exists_stage_family hG (prod_mem hw h2) hwc hX
+  have hwc := isCountableIn_prod hw h2 isCountableIn_omega (isCountableIn_zfNat 2)
+  obtain ⟨α, hα, h⟩ := exists_stage_family hG (prod_mem hw h2) hwc hX
     (fun x hx ↦ (mem_cantorRealsIn.mp (hs hx)).2.1) hi
+  obtain ⟨β, hβ, ζ, hζ, hlt, hcoh⟩ := hm α hα
   have hsub : N.carrier ⊆ (N.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hβV := hsub (trans aleph2In_mem hβ)
-  have hζV := hsub (trans aleph2In_mem (succ_mem_aleph2In hβ))
+  have hζV := hsub (trans aleph2In_mem hζ)
   have hωV := hsub hw
   have hBV : rndBinSeqs.{u} ∈ (N.extend _ hG).carrier := rndBinSeqs_mem
-  obtain ⟨P, hP, hPt⟩ := exists_definable_tow ok B.index_top hG
-  -- the sequences which take equal values at the places where the permutations agree from `k` on
+  obtain ⟨P, hP, hPt⟩ := hdef
+  -- From `k` onwards require equal bits at matching positions.
   let Q (k s : ZFSet.{u}) : Prop := ∀ i ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u},
-    ∀ y ∈ ZFSet.omega.{u}, k ⊆ i → P (insert β β) i y → P β j y →
+    ∀ y ∈ ZFSet.omega.{u}, k ⊆ i → P ζ i y → P β j y →
       ∀ b ∈ ZFSet.omega.{u}, ∀ c ∈ ZFSet.omega.{u}, ZFSet.pair i b ∈ s → ZFSet.pair j c ∈ s →
         b = c
   have hQd : Definable2 (N.extend _ hG).carrier Q := by
     simp only [Q]
     zfdef [hP]
   have hQ (k : ℕ) (l : List Bool) : Q (zfNat k) (seq l) ↔ ∀ i j y, k ≤ i →
-      tow D G (insert β β) i y → tow D G β j y →
+      p ζ i y → p β j y →
         ∀ b c, l[i]? = some b → l[j]? = some c → b = c := by
     constructor
     · intro h i j y hi h1 h2 b c hb hc
@@ -323,7 +327,7 @@ theorem not_meagreUniformity_tower (ok : D.Ok N.carrier) (hD : D.Full N.carrier)
     · obtain ⟨-, k, hk, hTk⟩ := ZFSet.mem_sep.mp hT
       obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
       obtain ⟨l, rfl⟩ := exists_seq_eq hs
-      obtain ⟨i, hi, j, hj, y, h1, h2⟩ := exists_match_lt hG ok ht hβ (max k l.length)
+      obtain ⟨i, hi, j, hj, y, h1, h2⟩ := hlt (max k l.length)
       let c (m : ℕ) : Bool := (l[m]?).getD false
       let ρ : List Bool := List.ofFn fun m : Fin (i + 1) ↦ if m.val = i then !c j else c m
       have hρ (m : ℕ) (hm : m < i + 1) : ρ[m]? = some (if m = i then !c j else c m) := by
@@ -336,16 +340,24 @@ theorem not_meagreUniformity_tower (ok : D.Ok N.carrier) (hD : D.Full N.carrier)
           (hρ i (by omega)) (hρ j (by omega))
         rw [ite_eq_left rfl, ite_eq_right hj.ne] at this
         cases hc : c j <;> simp [hc] at this
-  obtain ⟨hxV, hxf⟩ := mem_cantorRealsIn.mp (hs hxX)
+  obtain ⟨-, hxf⟩ := mem_cantorRealsIn.mp (hs hxX)
   obtain ⟨S, hS, hxS⟩ := exists_set (mem_cantorRealsIn.mpr ⟨h x hxX, hxf⟩)
-  obtain ⟨k, hk⟩ := exists_match hG ok hD ht hβ hS
+  obtain ⟨k, hk⟩ := hcoh S hS
   have hkV := trans hωV (zfNat_mem_omega k)
   have hT := sep_mem_of_definable (P := Q (zfNat k)) (by zfdef [hQd]) hBV
   refine hxT _ (ZFSet.mem_sep.mpr ⟨(mem_powersetIn hBV).mpr ⟨hT, ZFSet.sep_subset⟩, _,
     zfNat_mem_omega k, fun s hs ↦ ZFSet.mem_sep.trans (and_iff_right hs)⟩)
     ((inTreeBody_iff hxS).mpr fun l hl ↦ ZFSet.mem_sep.mpr ⟨seq_mem l, (hQ k l).mpr ?_⟩)
   intro i j y hi h1 h2 b c hb hc
-  have := (hl i b hb).trans ((hk i hi y j h1 h2).trans (hl j c hc).symm)
-  cases b <;> cases c <;> simp_all
+  exact Bool.eq_iff_iff.mpr ((hl i b hb).trans ((hk i hi y j h1 h2).trans (hl j c hc).symm))
+
+/-- **The uniformity of the meagre ideal.** In the last model each set of `ℵ₁` elements of Cantor
+space is meagre. -/
+theorem not_meagreUniformity_tower (ok : D.Ok N.carrier) (hD : D.Full N.carrier)
+    (ht : IsTower D B) : ¬ MeagreUniformityEqAleph1In (N.extend _ hG).carrier :=
+  not_meagreUniformity_of_matches hG (tow D G)
+    (exists_definable_tow ok B.index_top hG) fun β hβ ↦
+    ⟨β, hβ, _, succ_mem_aleph2In hβ, exists_match_lt hG ok ht hβ,
+      fun _ ↦ exists_match hG ok hD ht hβ⟩
 
 end TopologyByExample.Forcing.Tower
