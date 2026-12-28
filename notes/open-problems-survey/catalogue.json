@@ -4313,12 +4313,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 17, p. 112",
-      "axioms_or_forcing_note": "ZFC (positive under CH by Juhasz-Szentmiklossy and under PFA by Dow; ZFC status remains open)",
-      "status_notes": "Open in ZFC as of 2026. Proved true under CH (Juhasz-Szentmiklossy 1992), under MA(omega_1) / PFA (Dow 2002), and for compacta of countable tightness or Corson compacta, yet no ZFC proof or counterexample is known.",
+      "axioms_or_forcing_note": "ZFC. Positive under CH by Juhász and Szentmiklóssy and under PFA by Dow and Pavlov.",
+      "status_notes": "No ZFC resolution was found. Dow and Pavlov (2006, Proposition 2 and Theorem 9 in the authors’ version) record the countable tightness theorem of Juhász and Szentmiklóssy and give the positive answer under PFA. In ZFC every compact Hausdorff space with a small diagonal already has countable tightness. Dow and Hart (2012, Theorem 2.2) also obtain countable π-weight for each ccc subspace.",
       "rank": 41,
       "id": "TBE-OP-0041",
       "difficulty": "D5",
-      "difficulty_reason": "Both CH and strong forcing axioms give positive results. A counterexample would have to evade those arguments and the countable tightness case."
+      "difficulty_reason": "CH and PFA both give positive answers. Countable tightness holds for every candidate, so the full question remains even with that hypothesis."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.MoritaConjectureB",
