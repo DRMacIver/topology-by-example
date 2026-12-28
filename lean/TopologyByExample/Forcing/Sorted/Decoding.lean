@@ -49,8 +49,10 @@ private theorem exists_entries {k : ℕ} {v p : ℕ → ZFSet.{u}}
   · rintro ⟨hi, rfl, rfl⟩
     exact ⟨i, Finset.mem_range.mpr hi, rfl⟩
 
-/-- A ccc relation on `ω₁` with a sorting witness is sorted. -/
-theorem SortCode.isSorted (h : SortCode N ZFSet.omega (aleph1In N) R Y ∅) (hY : Y ∈ N)
+/-- A sorting witness need only have been tested in a transitive model containing `ω₁`.
+The chain condition is checked in the intended model. -/
+theorem SortCode.isSortedOfMem {V : Set ZFSet.{u}} [TransitiveModel V]
+    (h : SortCode V ZFSet.omega (aleph1In N) R Y ∅) (hV : aleph1In N ∈ V) (hY : Y ∈ N)
     (hcc : FSFrame.RelCCC N (aleph1In N) R) : ∃ C Cl Bd, IsSorted N (aleph1In N) R C Cl Bd := by
   have hO := aleph1In_mem (M := N)
   have hz := empty_mem N
@@ -71,7 +73,7 @@ theorem SortCode.isSorted (h : SortCode N ZFSet.omega (aleph1In N) R Y ∅) (hY 
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hm
   refine ⟨k, fun v p u q hc hs hu hq hsq ↦ ?_⟩
   obtain ⟨A, hA, hAe⟩ := exists_entries (v := v) (p := p)
-    (fun i hi ↦ trans hO (hs i hi).1) (fun i hi ↦ trans hO (hc.mem i hi))
+    (fun i hi ↦ trans hV (hs i hi).1) (fun i hi ↦ trans hV (hc.mem i hi))
   have ht : TestsChain (aleph1In N) R Y ∅ A ξ u (zfNat k) := by
     constructor
     · intro i hi
@@ -88,5 +90,10 @@ theorem SortCode.isSorted (h : SortCode N ZFSet.omega (aleph1In N) R Y ∅) (hY 
   obtain ⟨j, hj, rfl⟩ := mem_zfNat_nat_iff.mp hi
   obtain ⟨-, -, rfl⟩ := (hAe _ _ _).mp hxy
   exact ⟨j, hj, hmeet⟩
+
+/-- A ccc relation on `ω₁` with a sorting witness is sorted. -/
+theorem SortCode.isSorted (h : SortCode N ZFSet.omega (aleph1In N) R Y ∅) (hY : Y ∈ N)
+    (hcc : FSFrame.RelCCC N (aleph1In N) R) : ∃ C Cl Bd, IsSorted N (aleph1In N) R C Cl Bd :=
+  h.isSortedOfMem aleph1In_mem hY hcc
 
 end TopologyByExample.Forcing.Sorted
