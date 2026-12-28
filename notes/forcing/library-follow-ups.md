@@ -32,6 +32,12 @@ place. Search for a name before you use this list, since other work may have cha
 - `zfdef` and `uform_auto` are used in about 1,900 files, and a change to them rebuilds most of the library. Collect the low
   edits and build once.
 
+## Limits of countable support iterations
+
+- Three limit arguments are still separate: `PartitionForcing/LabelFusion`, `AlphaModels/LevelLimit` and
+  `SouslinFree/Countable/LimitFusion`. The last two adapt the same argument of Laver. Whether they can use
+  `Iteration/LabelledFusion` has not been checked.
+
 ## Copies of one notion or lemma
 
 | Copy | Shared name |
