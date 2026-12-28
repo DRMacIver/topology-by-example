@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11598
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DoubledBall.op11598
+points: 480
+notes: >-
+  Double a closed ball along Kinoshita’s compactum K from TBE-OP-5386, using the two graphs
+  of the distance to K and its negative. The quotient of two balls is locally connected.
+  Tietze extension, linear correction at both endpoints and projection back into the ball
+  extend a contraction preserving K. Applying it to both copies contracts the double. Extend
+  the fixed-point-free self-map of K to the ball and exchange copies. Every fixed point
+  would lie in K, which is impossible.

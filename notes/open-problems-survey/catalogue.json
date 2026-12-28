@@ -331760,7 +331760,7 @@
       "source_id": "Topology by Example",
       "locator": "Polish Spaces, classification of property combinations.",
       "axioms_or_forcing_note": "",
-      "status_notes": "The signed conditions occur in 24 candidate profiles of Polish Spaces. TBE-OP-5386 gives a compact contractible example. The additional requirement here is local connectedness.",
+      "status_notes": "The signed conditions occur in 24 candidate profiles of Polish Spaces. TBE-OP-5386 gives a compact contractible example. Doubling a ball along this example gives a locally connected compact contractible Polish space with a fixed-point-free map.",
       "rank": 11551,
       "id": "TBE-OP-11598",
       "literature_search": "I checked the Polish Spaces monograph, the recorded examples and the catalogue of problems and solutions. I did not make a systematic search of the wider literature.",
