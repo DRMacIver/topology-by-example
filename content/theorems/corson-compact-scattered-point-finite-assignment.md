@@ -42,8 +42,12 @@ base. These sets are compact subsets of $E$, hence good. They cover
 $K\setminus\{p\}$ and form a point-countable family, since at each $x$
 only coordinates in the supports of $x$ and $p$ can occur.
 
-Apply Alster's [clopen refinement lemma](corson-compact-scattered-implies-eberlein-compact.md)
-to obtain a point-finite clopen refinement with the same union. Each member
+Alster's refinement lemma says that every point-countable family of clopen
+subsets of a scattered compact Hausdorff space, whether or not it covers the
+space, has a point-finite clopen refinement with the same union. It is the main
+step in the proof that
+[scattered Corson compacta are Eberlein compact](corson-compact-scattered-implies-eberlein-compact.md).
+Apply it to the sets $W_{\gamma,n}$. Each member
 is good as a subset of some $W_{\gamma,n}$. Their union is therefore good,
 and adding $p$ shows that $K$ is good. This contradicts $p\notin E$.
 Thus $E=X$ and compactness gives the required assignment. $\blacksquare$
