@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointPoints.Compact
+public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+import Mathlib.Data.Fintype.Lattice
 import TopologyByExample.Forcing.Model.ChoiceRecursion
+import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
 # Extending a family without a finite subcover
@@ -22,7 +24,7 @@ of David R. MacIver.
 
 universe u
 
-namespace TopologyByExample.Forcing.CompactPoints.Joint
+namespace TopologyByExample.Forcing.FiniteCover
 
 open TransitiveModel
 
@@ -113,4 +115,4 @@ theorem exists_maximal (hX : X ∈ V) (hE : E ∈ V) (ha : A ∈ V) (hs : A ⊆ 
     · obtain ⟨W, hw, h⟩ := h x hx
       exact ⟨W, ZFSet.mem_sdiff.mpr ⟨hw, fun he ↦ h' (ZFSet.mem_singleton.mp he ▸ h)⟩, h⟩
 
-end TopologyByExample.Forcing.CompactPoints.Joint
+end TopologyByExample.Forcing.FiniteCover

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.JointPoints.Maximal
+public import TopologyByExample.Forcing.Combinatorics.FiniteCover
 public import TopologyByExample.Forcing.JointPoints.Small
 
 /-!
@@ -59,7 +59,7 @@ all open sets separated from an omitted point. -/
 structure Ideal (V : Set ZFSet.{u}) [TransitiveModel V] (I J : ZFSet.{u}) : Prop
     extends System V I where
   /-- No finite subcover, and maximal. -/
-  maximal : Maximal V (tuples V I) (basis V I) J
+  maximal : FiniteCover.Maximal V (tuples V I) (basis V I) J
   /-- Open sets separated from an omitted point belong to the ideal. -/
   small : ∀ {i U}, i ∈ I → U ∈ basis V I → SmallAt V i U → U ∈ J
 
@@ -68,7 +68,7 @@ theorem System.exists_ideal (S : System V I) : ∃ J, Ideal V I J := by
   have hb := basis_mem hI
   let A := ZFSet.sep (fun U ↦ ∃ i ∈ I, SmallAt V i U) (basis V I)
   have ha : A ∈ V := sep_mem_of_definable (by zfdef [definable_smallAt]) hb
-  obtain ⟨J, hj, hs⟩ := exists_maximal (tuples_mem hI) hb ha ZFSet.sep_subset
+  obtain ⟨J, hj, hs⟩ := FiniteCover.exists_maximal (tuples_mem hI) hb ha ZFSet.sep_subset
     fun _ hf hs ↦ S.avoid_small hf fun _ h ↦ (ZFSet.mem_sep.mp (hs h)).2
   exact ⟨J, S, hj, fun {_ _} hi hu h ↦ hs (ZFSet.mem_sep.mpr ⟨hu, _, hi, h⟩)⟩
 
