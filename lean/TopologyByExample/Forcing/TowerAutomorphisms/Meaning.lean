@@ -32,6 +32,7 @@ open TransitiveModel
 
 /-- To read off permutations we need the code and a notion of normal condition. -/
 structure Presentation extends Code.{u} where
+  /-- Conditions whose coordinates can be read directly as codes for permutation stems. -/
   normal : ZFSet.{u} → Prop
 
 namespace Presentation
