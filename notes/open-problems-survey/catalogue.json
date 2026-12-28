@@ -22594,7 +22594,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 7.1, p. 21",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Yes under CH, by O. I. Protasova, Maximal balleans, Appl. Gen. Topol. 7 (2006), Example 4.3, using a group ideal on a countable Boolean group. ZFC existence remains open.",
       "rank": 680,
       "id": "TBE-OP-0680"
     },
@@ -36258,7 +36258,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 7.2, p. 21",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Yes under CH, by O. I. Protasova, Maximal balleans, Appl. Gen. Topol. 7 (2006), Example 4.2; the group ideal constructed for TBE-OP-0680 also works. ZFC existence remains open.",
       "rank": 1164,
       "id": "TBE-OP-1164"
     },
@@ -40445,7 +40445,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 3.3, p. 10",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Yes under CH, by T. Banakh and I. Protasov, Constructing a coarse space with a given Higson or binary corona, arXiv:2002.00409, Corollaries 9.6 and 9.9. In ZFC this follows from an affirmative answer to TBE-OP-1684. The unconditional question remains open.",
       "rank": 1311,
       "id": "TBE-OP-1311"
     },
@@ -50999,7 +50999,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.7, p. 7",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Under CH one may enumerate the pairs of infinite sets and construct matchings so that every finite join retains a uniform finite bound on class sizes. Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Under CH one may enumerate the pairs of infinite sets and construct matchings so that every finite join retains a uniform finite bound on class sizes. Open as of 2026; surveyed in QAGT 40(2) (2022). An affirmative answer in ZFC would also settle TBE-OP-1311.",
       "rank": 1684,
       "id": "TBE-OP-1684"
     },
@@ -62961,8 +62961,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.5, p. 6",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "The two equalities with cov(ℳ) are theorems of ZFC.",
+      "status_notes": "No in ZFC. The dual sigma number and ↓↑ both equal cov(ℳ). By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 2107,
       "id": "TBE-OP-2107"
     },
@@ -99167,8 +99167,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(3), p. 9",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "The two equalities with cov(ℳ) are theorems of ZFC.",
+      "status_notes": "No in ZFC. The dual sigma number and ↓↑ both equal cov(ℳ). By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3396,
       "id": "TBE-OP-3396"
     },
@@ -99251,8 +99251,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.16, p. 9",
-      "axioms_or_forcing_note": "ZFC. A positive answer is reported in the literature.",
-      "status_notes": "Reported resolved (yes, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "The two equalities with cov(ℳ) are theorems of ZFC.",
+      "status_notes": "Yes in ZFC. The dual sigma number and ↓↑ both equal cov(ℳ). By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3399,
       "id": "TBE-OP-3399"
     },
@@ -99279,8 +99279,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.17(4), p. 9",
-      "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Reported resolved (no, in ZFC). Not yet formalised in ZFC here. By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "The two equalities with cov(ℳ) are theorems of ZFC.",
+      "status_notes": "No in ZFC. The dual sigma number and ↓↑ both equal cov(ℳ). By C. Brech, J. Brendle, M. Telles, Density cardinals, arXiv:2410.21102, Corollary 14, ∆̂ = cov(ℳ), so Banakh’s inequalities give ↓↑ = Σ̂ = ∆̂ = cov(ℳ). Surveyed in QAGT 40(2) (2022).",
       "rank": 3400,
       "id": "TBE-OP-3400"
     },
