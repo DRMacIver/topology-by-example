@@ -49,13 +49,18 @@ abbrev Initial.poset (S : Initial V R k z) := descend S.points S.mem S.ultra
 
 /-- A coded copy of the preparatory forcing. -/
 structure Preparation {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) where
+  /-- The far relation. -/
   R : ZFSet.{u}
+  /-- The list of points indexed by the countable ordinals. -/
   k : ZFSet.{u}
+  /-- An ultrafilter outside the list of points. -/
   z : ZFSet.{u}
+  /-- The chosen largest element of the preparatory forcing. -/
   o : ZFSet.{u}
   start : Initial V R k z
   mem : o ∈ start.poset.P
   top : ∀ p ∈ start.poset.P, start.poset.Le p o
+  /-- The coding of the preparatory forcing with the specified top. -/
   coding : Coding Q (withTop start.poset mem top)
 
 theorem closed_of_copy {π : ZFSet.{u}} (c : IsCopy Q P π) (h : IsCountablyClosedIn V P) :

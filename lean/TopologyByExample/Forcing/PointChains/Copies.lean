@@ -34,10 +34,15 @@ variable {K θ p q D : ZFSet.{u}}
 
 /-- A coded copy of the forcing for a single family, at index `∅`. -/
 structure Diagram {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) where
+  /-- The table of points for the single coordinate. -/
   τ : ZFSet.{u}
+  /-- The associated table of covers. -/
   φ : ZFSet.{u}
+  /-- The maximal ideal used to form the point order. -/
   J : ZFSet.{u}
+  /-- Index set for the listing of the order code. -/
   κ : ZFSet.{u}
+  /-- A listing with transitive range containing the order code. -/
   s : ZFSet.{u}
   single : Single V {∅} τ φ J ∅
   κ_mem : κ ∈ V

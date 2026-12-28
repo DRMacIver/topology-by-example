@@ -45,10 +45,14 @@ structure Prepared (V : Set ZFSet.{u}) [TransitiveModel V] (R k I : ZFSet.{u}) :
 
 /-- A coded copy of a prepared point order. -/
 structure Presentation {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) where
+  /-- The far relation. -/
   R : ZFSet.{u}
+  /-- The list of points indexed by the countable ordinals. -/
   k : ZFSet.{u}
+  /-- The decreasing family of levels, coded by pairs. -/
   I : ZFSet.{u}
   ready : Prepared V R k I
+  /-- The coding of the prepared point order. -/
   coding : Coding Q ready.setting.poset
 
 namespace Presentation
