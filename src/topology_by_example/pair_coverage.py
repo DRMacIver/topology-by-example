@@ -524,8 +524,23 @@ def _measurable_profiles(content, theory, profiles):
     return examples | constructions(content, theory, profiles | examples, recipes)
 
 
-def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspect_profiles=None):
-    """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs."""
+def _counting_rules(variables, cnf):
+    """Import unconditional counting clauses, preserving the audit's numbering."""
+    names = {i: p for p, i in cnf.var.items()}
+    for clause in cnf.zfc_clauses:
+        literals = [(names[abs(i)], i > 0) for i in clause]
+        label = 'profile clause ' + ' '.join(('' if yes else '~') + p for p, yes in literals)
+        yield label, tuple(variables[p] if yes else -variables[p] for p, yes in literals)
+
+
+def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspect_profiles=None,
+             counting=None, conditional=True):
+    """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs.
+
+    Supply the counting CNF to include its checked facts (e.g. finite-space
+    obstructions). The inspection callback can register further unanswered
+    assignments for the conditional pass after computing unconditional support.
+    """
     from . import REPO_ROOT
     from .content import axiom_closure, consistency_covered
 
@@ -535,6 +550,8 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
     guards = supplemental_rules(variables, profiles, REPO_ROOT / 'notes/forbidden-triples')
     rules.extend(guards[''])
     possible, excluded = catalogue_evidence(content, variables, profiles, rules)
+    if counting is not None:
+        rules.extend(_counting_rules(variables, counting))
     expressions = recipes(content)
     expressions[()].update(extra)
     answers = {q: Answer() for q in (assignments(content.properties) if queries is None else queries)}
@@ -546,6 +563,9 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
         if inspect_profiles is not None:
             inspect_profiles(theory, keys, support, answers)
         del keys, support
+        if not conditional:
+            link_open_questions(answers, content.open_problems.values())
+            return answers
         remaining = {q: a for q, a in answers.items() if a.status == 'missing'}
         progress(f'{len(remaining)} assignments before conditional evidence')
         _consistency(remaining, theory, profiles, possible, excluded)
