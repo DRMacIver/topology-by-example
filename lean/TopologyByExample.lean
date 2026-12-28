@@ -3415,6 +3415,7 @@ public import TopologyByExample.Forcing.Submodels.HTheta
 public import TopologyByExample.Forcing.Submodels.SkolemClub
 public import TopologyByExample.Forcing.Submodels.SkolemHull
 public import TopologyByExample.Forcing.Submodels.SkolemHullSize
+public import TopologyByExample.Forcing.SuccessorRandom.Rows
 public import TopologyByExample.Forcing.SuppliedRates.Base
 public import TopologyByExample.Forcing.SuppliedRates.Large
 public import TopologyByExample.Forcing.SuppliedRates.Splitting

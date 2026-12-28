@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 290, "±†": 2, "+": 95, "+†": 3, "−": 253, "?": 172,
+        "Y": 108, "N": 491, "±": 290, "±†": 2, "+": 98, "+†": 3, "−": 253, "?": 169,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -629,12 +629,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16153, "ordinary": 2, "checked": 868, "paper": 140,
-        "excluded": 3629, "undetermined": 2608,
+        "lean": 16157, "ordinary": 2, "checked": 867, "paper": 140,
+        "excluded": 3629, "undetermined": 2605,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 877
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 520
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 874
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 517
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0

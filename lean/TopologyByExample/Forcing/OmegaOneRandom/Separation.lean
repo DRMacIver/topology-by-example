@@ -36,7 +36,7 @@ namespace TopologyByExample.Forcing.UniverseProfile
 open TransitiveModel RandomTrees
 
 /-- Choose the ground for `𝔡 = ℵ₁` according to whether a partition is required. -/
-private theorem dominatingGround (P : Bool) :
+theorem dominatingGround (P : Bool) :
     ∃ W : CTM.{u}, IsIdealGround W.carrier ∧ DominatingNumberEqAleph1In W.carrier ∧
       MeagreUniformityEqAleph1In W.carrier ∧
       ∀ (κ : ZFSet.{u}) (hκ : κ ∈ W.carrier) (hω : ZFSet.omega ⊆ κ) G

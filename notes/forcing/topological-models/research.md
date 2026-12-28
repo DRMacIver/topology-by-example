@@ -439,6 +439,23 @@ has $𝔰≤ℵ_2<𝔠$, splitting columns, and the filling axiom. It gives
 $V,¬T,¬I$ together in tS. The smaller model with covered nodes gives
 $¬V,T$ there. The two models leave the positive sign of $I$ unanswered.
 
+## Changing the ground of a random extension
+
+For the positive V witnesses we want one calculation that uses the
+ground model's particular combinatorics and another that needs
+$2^{ℵ_2}=ℵ_3$. Start with $W$ satisfying $𝔠=ℵ_2$ and arrange the
+second equality by a closed collapse to obtain $W'$. A random condition
+has a countable support and a countable code, so the two grounds compute
+the same random order on the chosen index set. Choose a single filter
+$G$ over $W'$ giving the required readings. Now $W[G]$ sits inside
+$W'[G]$, with no new $ω_1$-sequences of old objects. This leaves the
+invariant calculations and absence of Souslin trees intact.
+
+The interface in `SuccessorRandom.Readings` returns both the generic and
+the comparison of the extensions. For 6BS the original calculation
+starts from a Laver model. For 11S and 11PS we use grounds with small
+dominating number and opposite values of the partition principle.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

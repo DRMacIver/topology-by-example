@@ -5,12 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.HereditaryRandom.Rows
 public import TopologyByExample.Forcing.ColumnModels.RandomContinuumRows
+public import TopologyByExample.Forcing.HereditaryRandom.Rows
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.MillerModels.RandomDifferent
-import TopologyByExample.Forcing.MillerModels.SplittingGrouping
-import TopologyByExample.Forcing.SplittingCompacta.RandomOver
+import TopologyByExample.Forcing.SuccessorRandom.Principles
 
 /-!
 # Sampling in the random model with continuum ℵ₃
@@ -42,20 +40,10 @@ theorem realised_random_martin_readings_freeOrBounded :
       SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
       FreeOrBoundedIn N.carrier := by
   obtain ⟨V, G, hG, hMA, h, hN⟩ := exists_random_martin_successor.{u}
-  have h3 := aleph3In_mem (M := V.carrier)
-  have hs := aleph2In_subset_aleph3In V.carrier
-  have hc := isCardinalIn_alephNatIn (M := V.carrier) 3
-  have hω := omega_subset_alephNatIn (M := V.carrier) 3
-  obtain ⟨π, hπ, hi, hw⟩ := exists_digits h3 hc hs
-  have hC := hN.continuum.2
-  rw [show aleph3In (V.extend _ hG).carrier = aleph3In V.carrier from
-    ccc_alephNatIn_eq V _ (randomPoset_hasCCC _ _) hG 3] at hC
-  have hls := randomPoset_supportedSplittingIn V h3 hω hπ hi hw hG hC
-  have hd := randomPoset_eventuallyDifferentIn V h3 hω hs
-    (hasInjectionIn_infinite_ord_prod_omega h3 hc.1 hω) hG
-  exact ⟨_, h, continuumGtAleph2In_implies_not_continuumEqAleph2In
-    hN.continuum.continuumGtAleph2In, hN.readings, hls, hN.nullCovering, hls.not_millerGroupingIn,
-    hd.not_smallHittingIn, randomPoset_martin_principles V h3 hω hc hs hMA hG⟩
+  obtain ⟨hc, -, hr, hs, hn, hm, hh, -⟩ := hN.randomAleph3 hG
+  exact ⟨_, h, hc, hr, hs, hn, hm, hh, randomPoset_martin_principles V
+    aleph3In_mem (omega_subset_alephNatIn 3) (isCardinalIn_alephNatIn 3)
+    (aleph2In_subset_aleph3In V.carrier) hMA hG⟩
 
 assert_standard_axioms realised_random_martin_readings_freeOrBounded
 

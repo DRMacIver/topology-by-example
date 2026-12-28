@@ -621,6 +621,13 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_ctm_st_ma_sigma_centred_nsv, also: '~O, TC, ~BN, C2, ~X, NS', project: centredTower}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_dominating_principles, profiles: [realised_sacks_noTree, realised_sacks_noTree_power, realised_noPartition_noTree, realised_noPartition_noTree_power], args: [X, Pa], also: 'C2, DP, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph1_miller_principles, profiles: [realised_miller_noTree, realised_miller_noTree_power], args: [X], also: 'C2, DP, WB, SE, ~UC'}
+- theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph3_dominating_principles
+  profiles: [realised_noPartition_uniformity_noTree, realised_partition_uniformity_noTree]
+  args: [Pa]
+  also: '~C2, P2, CR, LS, NE, ~MG, ~SH, NU, DP, SE, ~UC'
+- theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph3_laver_principles
+  profile: realised_laver_noTree
+  also: '~C2, P2, CR, LS, NE, ~MG, ~SH, NU, DP, SE, ~UC'
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph2_dominating_principles, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power, realised_noPartition_uniformity_noTree, realised_noPartition_uniformity_noTree_power], args: [X, Pa], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph2_bounding_principles, profiles: [realised_random_martin, realised_random_martin_power, realised_random_keeping, realised_random_keeping_power], args: [X, Hu], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_randomAleph2_laver_principles, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, LS, DP, NE, ~MG, ~MB, ~SH, WB, SE, ~UC'}
