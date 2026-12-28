@@ -605,6 +605,127 @@ the stages are also almost bounding, so the ground reals stay unbounded.
 Consequently $\mathfrak b=\aleph_1<\mathfrak s$, and the splitting tasks
 give both the uncountable $Q$-set and the small meagre cover.
 
+## Weighted hits in 2BQ and 6BQ
+
+The [four models](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Rows.lean)
+formalise the argument of [Perfect normality, part 4, §5](../universe-principles/perfect-normality-4.md).
+We need to keep a countably compact dense system while adding an uncountable
+$Q$-set and making Borel's conjecture hold. The splitting tasks use finite
+trees of possibilities. The number of points involved at a stage need not
+have a uniform bound.
+
+A [mass](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Basic.lean)
+is a nonempty finite multiset of countable ordinals with the uniform
+distribution on its entries. Each compact test is a finite union of basic
+neighbourhoods. Call a family of masses unbounded if every compact test
+misses the whole support of some member. For **weighted hits**, fix such
+a family in the model and a tolerance $t=1/(k+1)$. At every sufficiently
+late point each basic neighbourhood must carry at least $1-t$ of some
+member. Both the family and the tolerance can affect the threshold.
+
+A full system obtained from diamond has weighted hits by applying the
+ordinary limit property to the supports. Conversely, test singleton masses
+with $t=1/2$ to recover hits by points. This suffices for countable
+compactness. [Trimming](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Trim.lean)
+gives a useful strengthening. Suppose every compact test carries at most
+$t/2$ of some member. Take all restrictions retaining at least $1-t/2$.
+These form an unbounded family, since one can discard the entries of the
+test. A hit at tolerance $t/2$ for a restriction gives one at tolerance $t$
+for the original mass.
+
+### Approximation on compact tests
+
+Take a sequence of masses and a free ultrafilter on the indices. For
+a fixed compact test $D$ and $\varepsilon>0$ there is a
+[finite mass](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Atoms.lean)
+$G$ such that for each closed $K$,
+
+$$
+  \mu_i(D\cap K)\leq \mu_G(K)+\varepsilon
+$$
+
+eventually along the ultrafilter. The index set on which the estimate holds
+can depend on $K$. The points of $D$ lie below a countable ordinal. Assign
+them positive rounding units of total at most $\varepsilon/2$. At each
+point take the largest multiple of its unit which every neighbourhood
+carries eventually. Choose a neighbourhood where the next multiple fails
+eventually and pass to a finite subcover. Among the retained centres outside
+$K$, disjoint neighbourhoods inside $D\setminus K$ give a lower bound on
+the omitted mass. The finite cover gives the corresponding upper bound
+on the mass of $D$. Approximate the retained weights from below with
+the remaining error $\varepsilon/2$. Points where some neighbourhood is
+eventually missed have weight zero. The construction permits a specified
+spare point outside the forbidden set if all weights round to zero.
+
+For the [Souslin tree forcing](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Tree.lean)
+the sequence comes from extensions leaving finitely many branches free.
+Choose $D$ maximising its eventual mass to within $t/4$. Comparison with
+$D\cup K$ and approximation with error $t/4$ show that if a compact test
+eventually carries more than $t$ then it carries more than $t/2$ of $G$.
+The sequence can eventually miss a neighbourhood of each point below a
+given countable ordinal, so $G$ can have support at or above that bound.
+This supplies the capturing sets in the [tree argument](../../../lean/TopologyByExample/Forcing/HitSystems/TreeSettlement.lean).
+To find hits at tolerance $t$ one first finds a level admitting escape
+at tolerance $t/2$, then trims. The capturing argument at this stricter
+level uses tolerance $t/4$.
+
+### Passing from successors to a stem
+
+A different issue occurs for Laver and Mathias forcing. For a definable
+relation $R(j,F)$ admitting masses $F$ at arbitrarily large natural numbers
+$j$, a [single compact test](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Tight.lean)
+captures all but a prescribed error for arbitrarily late pairs.
+
+To see this, fix a large integer $m$ and suppose a test $D$ carries at
+least $r/m$ for arbitrarily late pairs, where $r+4\leq m$. If no test can
+raise $r$ by one, then for each compact test $K$, eventually the mass on
+$D\cup K$ is below $(r+1)/m$. Restrict to pairs passing the old bound on
+$D$. Writing the mass on $D$ as $(r+a)/m$, the proportion on $K$ after
+deleting $D$ is at most $(1-a)/(4-a)\leq1/4$. Thus each tail of the
+restricted family admits hits at tolerance $1/2$ by trimming. Take a point
+beyond all the thresholds, using the definability of the countably many
+requirements in the model. Its first neighbourhood carries at least half
+of some residual mass in every tail, contradicting the eventual quarter
+bound. Induction from $r=0$ now gives proportion $(m-3)/m$.
+
+Apply the approximation on this compact test to complements of open sets.
+A [single mass at the stem](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Selection.lean)
+can serve all the finite unions of neighbourhoods needed for pure decisions.
+The allowed error at length $j$ is $t(j+1)/(j+2)$. The gap to the next
+error pays for the approximation. In the Laver case we retain infinitely
+many successors for a given neighbourhood. For Mathias forcing we need
+the conclusion after every further shrinking of the reservoir. For each
+basic neighbourhood index use the estimates simultaneously for all subsets
+of the finite support, then diagonalise over the indices in the model.
+
+### Splitting and limits
+
+For a [splitting task](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Assign.lean)
+start at a level deciding masses outside a test and work back towards
+the prescribed level. At height $j\geq1$ use tolerance
+$\delta_j=t(1-2^{-j-1})$ and average the successors with error
+$\varepsilon_j=t/2^{j+3}$. A set missing at most $\delta_j$ at the parent
+has mean missing mass at most
+$\delta_j+\varepsilon_j=\delta_{j+1}-\varepsilon_j$ at the children.
+Thus at least a fraction $\varepsilon_j/t$ of the children pass the
+next test. The thinning hypothesis retains enough of them at the cost of
+one unit of norm. For a level of size at most $b$, one further average
+with error $t/(4b)$ and a test at that same tolerance give missing mass
+at most $t/2$ at every node on the level.
+
+At a [limit stage](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Limit.lean)
+the earlier generic determines which masses are still possible. Quotient
+density makes this family unbounded. Each finite set carrying at least
+$1-t$ of a possible mass is itself a possible value of the corresponding
+table of finite sets, with the same condition. The original reflection and
+fusion argument for finite sets therefore applies.
+
+The [schedule](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Schedule.lean)
+uses Laver stages cofinally for Borel's conjecture. For large splitting
+add cofinally many Mathias stages. For Souslin's hypothesis add cofinally
+many stages destroying all Souslin trees from the preceding extension.
+The iteration keeps weighted hits, giving CD in all four cases.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

@@ -492,7 +492,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 326, "±†": 2, "+": 96, "+†": 3, "−": 226, "?": 162,
+        "Y": 108, "N": 491, "±": 334, "±†": 2, "+": 88, "+†": 3, "−": 228, "?": 160,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 13
     report = StringIO()
@@ -742,6 +742,12 @@ def test_joint_families(tables):
             if suffix:
                 assert all(model[k] for k in ("TI", "FP", "SQ", "A", "B"))
                 assert model["K"] == (cell in ("measured", "borel"))
+        for cell in ("measured", "borel"):
+            key = ("TopologyByExample.Forcing.SubOstaszewski.Weighted."
+                   f"exists_qSet_borel_compactDenseSystem (realised_qSet_{cell}{suffix})")
+            model = lean.realised[key]
+            assert dict(C2=True, US=True, HS=False, CD=True, J=True, N=False, A=False,
+                        K=False, O=bool(suffix), D=cell == "measured").items() <= model.items()
         for cell in ("splitting", "unsplit"):
             key = ("TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn"
                    f" (realised_qSet_{cell}{suffix})")
@@ -862,7 +868,7 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16442, "checked": 658, "paper": 135,
+        "lean": 16444, "checked": 656, "paper": 135,
         "excluded": 3629, "undetermined": 2536,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]

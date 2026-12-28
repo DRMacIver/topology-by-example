@@ -74,9 +74,9 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,546 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 16,442 |
+| Witnessed in Lean | 16,444 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 658 |
+| Drafts checked by a second reader | 656 |
 | Drafts awaiting a second reading | 135 |
 | Unwitnessed, with at least one unwitnessed pair | 1,731 |
 | Unwitnessed, with every pair witnessed | 805 |
@@ -447,8 +447,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,024 [joint records](universe-theorems.yaml).
-These 1,125 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,028 [joint records](universe-theorems.yaml).
+These 1,129 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -456,8 +456,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,162 records. The two draft levels
-bring it to 1,851 and 1,935 respectively. All are kept separate from
+for named models, bringing the total to 1,166 records. The two draft levels
+bring it to 1,855 and 1,939 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

@@ -15,15 +15,15 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 326 | Two models of the same exact profile with opposite signs |
+| Independent | 334 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 325 | One model, including three conditional positive witnesses |
-| Neither sign known | 162 | No witness recorded for either sign |
+| One sign known | 319 | One model, including three conditional positive witnesses |
+| Neither sign known | 160 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **927 of 1,414**,
-or **925** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 487 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **935 of 1,414**,
+or **933** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 479 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -55,7 +55,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,024 joint model claims. Each record must use the same existential
+rules and 1,028 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -219,5 +219,16 @@ real-adding forcing, each cofinally often.
   Silver and Cohen forcing for the automorphism argument. The third
   retains the whole block of five stages needed for compact points.
   This gives Tr, A, B and ¬F together in `realised_noSouslin_cohen`.
+
+### Countably compact dense systems in 2BQ and 6BQ
+
+The [weighted proof](research.md#weighted-hits-in-2bq-and-6bq) keeps a countably
+compact dense system through the splitting tasks, Laver forcing, Mathias forcing
+and destruction of Souslin trees. The [four models](../../../lean/TopologyByExample/Forcing/HitSystems/Weighted/Rows.lean)
+give CD, US and ¬HS in one extension for each choice of splitting number
+and Souslin's hypothesis. Thus ¬N, ¬A and ¬K hold together with J.
+The positive witnesses for N in all four profiles and for A and K in
+the two profiles without Souslin trees give eight pairs of opposite signs.
+In the other two profiles ¬A is the only known sign for A.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
