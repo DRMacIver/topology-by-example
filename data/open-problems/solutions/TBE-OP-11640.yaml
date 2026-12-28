@@ -1,0 +1,20 @@
+problem_id: TBE-OP-11640
+resolution: disproved
+points: 240
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CWHSpace.op11640
+notes: >-
+  A compact connected CW H-space with the fixed-point property is
+  contractible. Otherwise its Euler characteristic is zero. Decompose
+  the complex into finitely many closed path-connected CW subspaces
+  meeting in finite sets. The H-space and fixed-point hypotheses yield
+  a piece with the fixed-point property and Euler characteristic zero.
+  The construction of a self-map on each such piece uses fixed-point
+  indices on graph edges and successive disk attachments and rules
+  this out. The argument allows arbitrary continuous attaching maps.
+  It concerns continuous self-maps and does not require a fixed-point-free
+  homeomorphism.
