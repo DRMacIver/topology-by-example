@@ -4252,6 +4252,7 @@ public import TopologyByExample.Cardinals.WeakCoverDegrees
 public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Forcing.FanGuides.Concrete
+public import TopologyByExample.Forcing.FanGuides.Rows
 public import TopologyByExample.Forcing.FanGuides.Size
 public import TopologyByExample.Forcing.JointFar.Miller
 public import TopologyByExample.Forcing.Orthogonal.Normal

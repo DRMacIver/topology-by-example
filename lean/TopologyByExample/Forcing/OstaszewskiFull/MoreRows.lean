@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Forcing.ConvergenceModels.Internal
 public import TopologyByExample.Forcing.JointProfiles.NoPartition
-public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.JointProfiles.SmallInvariants
 public import TopologyByExample.Forcing.JointProfiles.SouslinFree
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
@@ -27,8 +26,8 @@ a countably compact dense system of neighbourhoods on `ω₁`. The same holds fo
 forcing with promises alone, which keeps the Souslin trees of the ground model. We state this
 together with the profiles of these models and the other principles which are known there.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -79,23 +78,9 @@ theorem realised_noPartition_tree_compactDenseSystem (power : Bool) :
       ContinuumEqAleph2In N.carrier ∧ ExistsCompactDenseSystemIn N.carrier ∧
       SlalomPropertyIn N.carrier ∧ BoundedLocalizationIn N.carrier ∧
       (power = false → SplittingColumns.SplittingColumnsIn N.carrier) := by
-  obtain ⟨M, G, hG, -, hM, hs, hc, -, -⟩ := exists_noPartition_tree.{u} power
+  obtain ⟨M, G, hG, N, hM, hs, hc, hN, hWN, h⟩ := exists_noPartition_tree_preserving.{u} power
   have hA := supplies_promise_isPicIn M aleph2In_mem isOrdinal_aleph2In
   have hAll : AllPic (promiseSpec M aleph2In_mem isOrdinal_aleph2In) := hA.stage
-  have hFD := (supplies_promise_finitelyDecisive M aleph2In_mem isOrdinal_aleph2In).stage
-  have hsub := subset_genericExtension _ hG.one_mem
-  have h1 := ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
-  have hv : InvariantValues (M.extend _ hG).carrier true false false false false false false :=
-    .of_dominating (hs.dominatingNumberEqAleph1In hsub hM.ch h1)
-      (iff_of_false Bool.false_ne_true
-        (not_not_intro (hs.meagreUniformityEqAleph1In hsub hM.ch h1)))
-      (iff_of_false Bool.false_ne_true (BoundedQSet.not_closedPartitionIn_of_avoiding
-        ((promiseStages_promiseSpec aleph2In_mem isOrdinal_aleph2In).avoiding hM.ch hAll hG)))
-  obtain ⟨T, hTM, hTS⟩ := diamondIn_implies_existsBinarySouslinTreeIn hM.diamond
-  obtain ⟨N, hN, hWN, h⟩ := exists_withTree_noNewAleph1Sequences power _
-    (hv.cell_withTree true hc
-      (iff_of_true rfl (hAll.not_powerAleph1EqContinuumIn hM.ch hG (hM.large rfl))))
-    ⟨T, hsub hTM, souslin_iteration hFD hTM hTS _ (ZFSet.mem_insert _ _) G hG⟩ hc
   obtain ⟨hSP, hBL⟩ := AllPic.principles_of_slalom hAll hM.ch hG hs
   refine ⟨N, h, hN.continuumEqAleph2In hc, (hWN.existsFullSystemIn (existsFullSystemIn_iteration
     hM.diamond hAll.proper (supplies_promise_keepsFull _ _).stage hG)).existsCompactDenseSystemIn,
