@@ -43,12 +43,18 @@ _STANDALONE_PHRASES = {
     r"has $G_\delta$ points": r"has all its singletons as $G_\delta$ sets",
     r"does not have $G_\delta$ points": r"has a non-$G_\delta$ singleton",
     "has nontrivial point stabilizers": "has a nontrivial stabilizer at every point",
+    "is not nowhere locally compact": "has a point with a compact neighbourhood",
     "is locally n-Euclidean": "is locally Euclidean of one fixed dimension",
     "is not locally n-Euclidean": "admits no single dimension for Euclidean charts at every point",
     "is locally an n-dimensional Euclidean half-space":
         "is locally modelled on a Euclidean half-space of one fixed dimension",
     "is not locally an n-dimensional Euclidean half-space":
         "admits no single dimension for Euclidean half-space charts at every point",
+    "is a topological manifold": "is a topological manifold without boundary",
+    "is not a topological manifold": "is not a topological manifold without boundary",
+    "is a topological manifold with boundary": "is a topological manifold (boundary allowed)",
+    "is not a topological manifold with boundary":
+        "is not a topological manifold even when boundary is allowed",
     "has open components": "has all its connected components open",
     "does not have open components": "has a non-open connected component",
     "has open path components": "has all its path components open",
@@ -56,6 +62,10 @@ _STANDALONE_PHRASES = {
     "has open homeomorphism orbits": "has all its homeomorphism orbits open",
     "does not have open homeomorphism orbits": "has a non-open homeomorphism orbit",
 }
+for _first, _second in (("normal", "Hausdorff"), ("regular", "Hausdorff"),
+                        ("completely normal", "Hausdorff"), ("perfectly normal", "T₁")):
+    for _verb in ("is", "is not"):
+        _STANDALONE_PHRASES[f"{_verb} {_first} {_second}"] = f"{_verb} both {_first} and {_second}"
 for _adjective in ("abelian", "finite", "finitely generated", "torsion-free"):
     _article = "an" if _adjective == "abelian" else "a"
     _group = f"{_article} {_adjective} fundamental group"
@@ -63,6 +73,22 @@ for _adjective in ("abelian", "finite", "finitely generated", "torsion-free"):
     _STANDALONE_PHRASES[f"does not have {_group}"] = (
         f"has a basepoint at which the fundamental group is not {_adjective}"
     )
+
+
+# A packet contains just the predicates in its questions. Keep the definitions
+# behind these links with the referring entry, even when the target is absent.
+_INLINE_DEFINITIONS = {
+    "aleph-space": ("sigma-locally-finite-k-network",),
+    "aleph-zero-space": ("countable-k-network",),
+    "cgwh": ("k2-space", "weak-hausdorff"),
+    "cosmic": ("countable-network",),
+    "embeds-in-w-group": ("w-space",),
+    "fully-normal": ("fully-t4",),
+    "moore-space": ("developable",),
+    "sigma-space": ("sigma-locally-finite-network",),
+    "topological-manifold": ("locally-n-euclidean",),
+    "topological-manifold-with-boundary": ("locally-n-euclidean-half-space",),
+}
 
 
 def _extract_definition_prose(body: str) -> str:
@@ -85,10 +111,19 @@ def export_property_metadata(content: Content) -> dict[str, dict[str, Any]]:
         predicate = f"({compact(prop.lean)})"
         if not (prop.forms and prop.forms.predicate and prop.forms.negation):
             raise ValueError(f"Missing signed phrases for {pid}")
+        definition = _extract_definition_prose(prop.body)
+        if pid == "continuum-space":
+            definition += " In particular the empty space is a continuum."
+        if pid == "topological-manifold-with-boundary":
+            definition += " The boundary may be empty."
+        if pid == "embeds-in-w-group":
+            definition += " The group operations are continuous. No separation axiom is required."
+        for other in _INLINE_DEFINITIONS.get(pid, ()):
+            definition += "\n\n" + _extract_definition_prose(content.properties[other].body)
         meta[pid] = {
             "id": pid,
             "name": prop.name,
-            "definition_prose": _extract_definition_prose(prop.body),
+            "definition_prose": definition,
             "lean_expr": prop.lean,
             "lean_pos": predicate,
             "lean_neg": f"¬{predicate}",

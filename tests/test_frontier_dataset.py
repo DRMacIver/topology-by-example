@@ -133,6 +133,30 @@ def test_complete_definition_and_signed_predicates():
         export_property_metadata(SimpleNamespace(properties={"p": p}))
 
 
+def test_standalone_glossary_includes_linked_definitions_and_negates_whole_conjunctions():
+    def prop(body, phrase):
+        return SimpleNamespace(
+            name=phrase, lean="P X", body=f"## Definition\n{body}",
+            forms=SimpleNamespace(predicate=f"is {phrase}", negation=f"is not {phrase}"),
+        )
+
+    meta = export_property_metadata(SimpleNamespace(properties={
+        "fully-normal": prop("A [fully T₄](fully-t4.md) space satisfying T₁.", "fully normal"),
+        "fully-t4": prop("The point-star condition.", "fully T₄"),
+        "normal-hausdorff": prop("Normal and Hausdorff.", "normal Hausdorff"),
+        "topological-manifold-with-boundary": prop("A manifold.", "a topological manifold with boundary"),
+        "locally-n-euclidean-half-space": prop("Charts on a half-space.", "locally a half-space"),
+    }))
+    assert meta["fully-normal"]["definition_prose"] == (
+        "A fully T₄ space satisfying T₁.\n\nThe point-star condition."
+    )
+    assert meta["normal-hausdorff"]["phrase_neg"] == "is not both normal and Hausdorff"
+    manifold = meta["topological-manifold-with-boundary"]
+    assert "boundary is allowed" in manifold["phrase_neg"]
+    assert "boundary may be empty" in manifold["definition_prose"]
+    assert "Charts on a half-space" in manifold["definition_prose"]
+
+
 def test_lean_check_compares_the_export_to_independent_predicates(tmp_path, monkeypatch):
     from topology_by_example import catalogue, frontier_dataset
 
