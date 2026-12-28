@@ -1183,6 +1183,70 @@ mod tests {
     }
 
     #[test]
+    fn grouped_graph_images_keep_both_input_roles_and_conditions() {
+        let mut kb = quotient_test_kb();
+        kb.implications.clear();
+        kb.operators[0].arity = 2;
+        // a in the first position forces c, b in the second forces d.
+        kb.transfers[1].clauses[0].literals[0].role = "arg2".into();
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let mined = MinedGaps {
+            kb_fingerprint: pool.kb_fingerprint.clone(),
+            pool_digest: pool.digest(),
+            zero_shadow: true,
+            n_props: 4,
+            n_profiles: pool.profiles.len(),
+            by_arity: Default::default(),
+            queries: vec![
+                vec![0, 4],
+                vec![0, 5],
+                vec![2, 4],
+                vec![4, 6],
+                vec![1, 2],
+                vec![1, 4],
+                vec![0, 2],
+            ],
+        };
+        let cfg = ScreenConfig {
+            run_operator_sweep: false,
+            run_query_screen: false,
+            ..Default::default()
+        };
+        let reserve = screen_triples(&kb, &pool, &mined, &cfg);
+        let edges =
+            |fixed: &[String]| crate::dag::build_dag(&kb, &pool, &reserve, fixed).direct_edge_count;
+        // Only a AND b reaches c AND d on the diagonal. Fixing s1 (a,c)
+        // or s2 (b,c) gives the two additional b or a questions respectively.
+        assert_eq!(edges(&[]), 1);
+        assert_eq!(edges(&["s1".into()]), 3);
+        assert_eq!(edges(&["s2".into()]), 3);
+        assert_eq!(edges(&["s1".into(), "s2".into()]), 5);
+
+        // The two a questions agree on every input property read by the
+        // operator. Only one has the added guard, triggered here by c.
+        kb.conditions.push(tbe_query_core::kb::ConditionDef {
+            id: "nonempty".into(),
+            lean: "Nonempty".into(),
+            is_class: false,
+            forms: PropForms::default(),
+            implied_by: vec![("c".into(), true)],
+            implied_by_proof: None,
+            lean_modules: vec![],
+        });
+        kb.transfers[0]
+            .conditions
+            .push(("arg1".into(), "nonempty".into()));
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let mined = MinedGaps {
+            pool_digest: pool.digest(),
+            ..mined
+        };
+        let reserve = screen_triples(&kb, &pool, &mined, &cfg);
+        let graph = crate::dag::build_dag(&kb, &pool, &reserve, &["s2".into()]);
+        assert_eq!(graph.direct_edge_count, 1);
+    }
+
+    #[test]
     fn operator_cache_distinguishes_unknown_from_negated_and_preserved_conditions() {
         let mut kb = quotient_test_kb();
         // quot(a) implies c, quot(b) implies d, and c implies not d.

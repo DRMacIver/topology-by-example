@@ -1,6 +1,7 @@
 //! Operator-implication DAG, iterative Tarjan SCC condensation, exact reachability,
 //! and pure-Rust Hopcroft-Karp bipartite matching / Dilworth maximum antichains.
 
+use crate::bitset::LitBits;
 use crate::ops::OperatorBank;
 use crate::pool::BuiltPool;
 use crate::screen::ScreenedReserve;
@@ -504,115 +505,81 @@ pub fn build_dag(
     let triples_raw: Vec<Vec<u16>> = reserve.triples.iter().map(|t| t.lits.clone()).collect();
     let tidx = OperatorBank::index_tuples(n_lits, &triples_raw, &freqs);
 
-    // Emit directed edges among representatives in parallel.
-    let fixed_base_indices = &op_bank.fixed_base_indices;
-    let rep_edges: Vec<Vec<u32>> = (0..reps.len())
-        .into_par_iter()
-        .map_init(
-            || op_bank.new_scratch(),
-            |scratch, ri| {
-                let ti = reps[ri];
-                let src = &reserve.triples[ti];
-                let mut hits = Vec::new();
-                let mut out_reps = Vec::new();
-
-                // Same-space edges.
-                tidx.lookup(&src.closure, &mut hits);
-                for &tj in &hits {
-                    let rj = rep_of[tj as usize] as u32;
-                    if rj != ri as u32 {
-                        out_reps.push(rj);
-                    }
-                }
-
-                // Operator transfer edges (unary, binary self-pairing, binary with fixed base spaces).
-                for op in &op_bank.ops {
-                    if op.arity == 1 {
-                        if op_bank
-                            .forward_unit_into(op, &src.closure, src.cond_bits, None, 0, scratch)
-                            .is_some()
-                        {
-                            hits.clear();
-                            tidx.lookup(&scratch.out, &mut hits);
-                            for &tj in &hits {
-                                let rj = rep_of[tj as usize] as u32;
-                                if rj != ri as u32 {
-                                    out_reps.push(rj);
-                                }
-                            }
-                        }
-                    } else if op.arity == 2 {
-                        if op_bank
-                            .forward_unit_into(
-                                op,
-                                &src.closure,
-                                src.cond_bits,
-                                Some(&src.closure),
-                                src.cond_bits,
-                                scratch,
-                            )
-                            .is_some()
-                        {
-                            hits.clear();
-                            tidx.lookup(&scratch.out, &mut hits);
-                            for &tj in &hits {
-                                let rj = rep_of[tj as usize] as u32;
-                                if rj != ri as u32 {
-                                    out_reps.push(rj);
-                                }
-                            }
-                        }
-                        for &bi in fixed_base_indices {
-                            let bp = &pool.profiles[bi];
-                            if op_bank
-                                .forward_unit_into(
-                                    op,
-                                    &src.closure,
-                                    src.cond_bits,
-                                    Some(&bp.bits),
-                                    bp.cond_bits,
-                                    scratch,
-                                )
-                                .is_some()
-                            {
-                                hits.clear();
-                                tidx.lookup(&scratch.out, &mut hits);
-                                for &tj in &hits {
-                                    let rj = rep_of[tj as usize] as u32;
-                                    if rj != ri as u32 {
-                                        out_reps.push(rj);
-                                    }
-                                }
-                            }
-                            if op_bank
-                                .forward_unit_into(
-                                    op,
-                                    &bp.bits,
-                                    bp.cond_bits,
-                                    Some(&src.closure),
-                                    src.cond_bits,
-                                    scratch,
-                                )
-                                .is_some()
-                            {
-                                hits.clear();
-                                tidx.lookup(&scratch.out, &mut hits);
-                                for &tj in &hits {
-                                    let rj = rep_of[tj as usize] as u32;
-                                    if rj != ri as u32 {
-                                        out_reps.push(rj);
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
-                out_reps.sort_unstable();
-                out_reps.dedup();
-                out_reps
-            },
-        )
+    // Same-space edges depend on the full closure.
+    let mut rep_edges: Vec<Vec<u32>> = reps
+        .par_iter()
+        .map(|&ti| {
+            let mut hits = Vec::new();
+            tidx.lookup(&reserve.triples[ti].closure, &mut hits);
+            hits.iter_mut()
+                .for_each(|t| *t = rep_of[*t as usize] as u32);
+            hits
+        })
         .collect();
+
+    // An operator reads only its argument masks and conditions. Use the union
+    // of both masks for a binary operator, covering the diagonal and either
+    // position of the variable in a mixed pair. Keep all the condition bits.
+    // Group one operator at a time so we never store a table of every image.
+    for op in &op_bank.ops {
+        let role = if op.arity == 1 { 1 } else { 0 };
+        let mut classes = FxHashMap::default();
+        let mut inputs = Vec::new();
+        let mut class_of = Vec::with_capacity(reps.len());
+        for &ti in &reps {
+            let src = &reserve.triples[ti];
+            let key = (op.project(&src.closure, role), src.cond_bits);
+            let id = classes.entry(key).or_insert_with(|| {
+                inputs.push(ti);
+                inputs.len() - 1
+            });
+            class_of.push(*id);
+        }
+
+        let targets: Vec<Vec<u32>> = inputs
+            .par_iter()
+            .map_init(
+                || op_bank.new_scratch(),
+                |scratch, &ti| {
+                    let src = &reserve.triples[ti];
+                    let (x, cx) = (&src.closure, src.cond_bits);
+                    let mut hits = Vec::new();
+                    let mut visit = |a: &LitBits, ca, b: Option<&LitBits>, cb| {
+                        if op_bank
+                            .forward_unit_into(op, a, ca, b, cb, scratch)
+                            .is_some()
+                        {
+                            tidx.lookup(&scratch.out, &mut hits);
+                        }
+                    };
+                    if op.arity == 1 {
+                        visit(x, cx, None, 0);
+                    } else if op.arity == 2 {
+                        visit(x, cx, Some(x), cx);
+                        for &bi in &op_bank.fixed_base_indices {
+                            let base = &pool.profiles[bi];
+                            visit(x, cx, Some(&base.bits), base.cond_bits);
+                            visit(&base.bits, base.cond_bits, Some(x), cx);
+                        }
+                    }
+                    hits.iter_mut()
+                        .for_each(|t| *t = rep_of[*t as usize] as u32);
+                    hits.sort_unstable();
+                    hits.dedup();
+                    hits
+                },
+            )
+            .collect();
+        for (out, id) in rep_edges.iter_mut().zip(class_of) {
+            out.extend_from_slice(&targets[id]);
+        }
+    }
+    // The members of an input class differ in which edge is a self-loop.
+    for (ri, out) in rep_edges.iter_mut().enumerate() {
+        out.retain(|&rj| rj as usize != ri);
+        out.sort_unstable();
+        out.dedup();
+    }
 
     let direct_edge_count: usize = rep_edges.iter().map(|v| v.len()).sum();
 
