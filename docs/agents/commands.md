@@ -75,7 +75,7 @@ uv run python -m topology_by_example.site build [--out DIR] [--strict] [--jobs N
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
 (cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
-(cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
+(cd lean && lake lint -- --no-build <Module> ...)      # environment linters, on changed modules only (full lints are blocked)
 uv run tools/lean_cache.py seed [--from PATH] [--dry-run] [--copy-mode plain]   # warm lean/.lake for a new worktree, cloned from the closest checkout
 uv run tools/lean_cache.py build [lake build args] [--no-publish]   # lake build --wfail via the shared artifact cache; publish our modules only if green
 uv run tools/lean_cache.py status | prune | clean      # the shared Lake artifact cache: size, unlinked artifacts, delete
