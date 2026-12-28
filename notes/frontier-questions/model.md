@@ -129,6 +129,17 @@ already lists excluded components, they must agree with the supplied file.
 
 ## Checking diversity and later library changes
 
+The search uses `--no-any-1miss` so every profile witnessing a
+one-condition deletion explicitly contradicts the omitted condition.
+Keep both coverage checks in a replay. The initial filter
+`filter-mined --zero-compat-cov 340` requires every profile with at least
+340 known signs to contradict at least one condition explicitly. The
+selector's `--max-compat-cov 339` counts a profile as compatible only
+when its signs and the question extend to a model of the unconditional
+clauses. These tests can differ. A clause can rule out the conjunction
+even if the profile records none of the opposite signs. The independent
+release check repeats the stricter, explicit test.
+
 Two optional limits apply during selection, replacement and verification.
 `--distinct-property-sets` permits at most one question per set of
 properties, ignoring signs. With `--max-near-jaccard-pct 90`, the
