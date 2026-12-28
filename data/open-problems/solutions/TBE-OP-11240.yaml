@@ -16,4 +16,5 @@ notes: >-
   Tychonoff ω-bounded space of J. E. Vaughan, A countably compact, first countable,
   nonnormal T₂-space, Proc. Amer. Math. Soc. 75 (1979), 339–342, is nonnormal. Sequential
   spaces are countably tight, so it cannot embed in a Hausdorff sequential group. The normal
-  first-countable version, TBE-OP-11241, is not settled.
+  first-countable version, TBE-OP-11241, has a positive answer under diamond and is not
+  settled here in ZFC.
