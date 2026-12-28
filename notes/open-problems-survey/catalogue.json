@@ -3,23 +3,23 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11714,
+  "total_problems": 11715,
   "total_modules": 82,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 970,
-      "B": 5575,
+      "B": 5576,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 897,
       "Type A (ZFC)": 10702,
-      "Type B (Conditional)": 115
+      "Type B (Conditional)": 116
     },
     "by_provenance": {
-      "literature": 4873,
+      "literature": 4874,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,12 +29,12 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1178,
       "Wave 3 (Monographs)": 1028,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1391
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1140
+        "count": 1141
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 19
+        "count": 20
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -11742,7 +11742,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Galway Topology Colloquium), Question 3.4, p. 686; encyclopedia-general-topology, e-12, p. 277",
       "axioms_or_forcing_note": "Open in ZFC (related to Reed-Zenor and Normal Moore Space phenomena).",
-      "status_notes": "Open in ZFC. Reed and Zenor proved that every locally connected, locally compact, normal Moore space is metrizable in ZFC; replacing normality by countable paracompactness remains open.",
+      "status_notes": "Open in ZFC. A positive answer is consistent: Burke showed that under PMEA every countably paracompact Moore space is metrizable, and here it is derived from diamond for stationary systems using Watson’s separation theorem. Reed and Zenor proved the result in ZFC with normality in place of countable paracompactness.",
       "rank": 298,
       "id": "TBE-OP-0298",
       "difficulty": "D4",
@@ -40055,7 +40055,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9, Problem 3.1, p. 169",
       "axioms_or_forcing_note": "ZFC (positive under b = c and for separable/small Moore spaces; general ZFC status open)",
-      "status_notes": "Open in ZFC as of 2026. Van Douwen-Reed-Roscoe-Tree studied star-compactness in Moore spaces and established positive answers under b = c, while the ZFC question remains open. Lean definition StarCompactSpace corrected on 2026-12-09 against van Mill–Reed (OPIT I, Ch. 9, pp. 169–170): replaced finite point-set strongly 1-starcompactness with Reed's 1-starcompactness (finite subfamily 𝒱 ⊆ 𝒰 with starSet (⋃₀ 𝒱) 𝒰 = univ).",
+      "status_notes": "Open in ZFC as of 2026. Van Douwen-Reed-Roscoe-Tree studied star-compactness in Moore spaces and established positive answers under b = c, while the ZFC question remains open. Lean definition StarCompactSpace corrected on 2026-12-09 against van Mill–Reed (OPIT I, Ch. 9, pp. 169–170): replaced finite point-set strongly 1-starcompactness with Reed's 1-starcompactness (finite subfamily 𝒱 ⊆ 𝒰 with starSet (⋃₀ 𝒱) 𝒰 = univ). TBE-OP-2213 is the same question from a later source.",
       "rank": 1297,
       "id": "TBE-OP-1297",
       "difficulty": "D4",
@@ -65942,7 +65942,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 1, p. 9",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every 1-starcompact (i.e. countably compact) Moore space is compact, whereas noncompact 2-starcompact Moore spaces exist (e.g. Mrówka Psi-spaces).",
+      "status_notes": "The same question as TBE-OP-1297, which the source cites as Reed’s Problem 3.1; the numbering of the star conditions differs. Open. Every 1-starcompact (i.e. countably compact) Moore space is compact, whereas noncompact 2-starcompact Moore spaces exist (e.g. Mrówka Psi-spaces).",
       "rank": 2213,
       "id": "TBE-OP-2213",
       "difficulty": "D3",
@@ -125784,7 +125784,7 @@
       "logical_type": "Type C (Consistency)",
       "importance_score": 76,
       "tier": "B",
-      "statement_prose": "Whenever X is a normal countably paracompact T₁ space with normal square X², is X² countably paracompact? The source asks this under MA + ¬CH.",
+      "statement_prose": "Whenever X is a normal countably paracompact T₁ space with normal square X², is X² countably paracompact? The source asks this under MA + ¬CH; TBE-OP-11765 asks it as posed.",
       "standing_assumptions": [
         "T_1 space"
       ],
@@ -125793,8 +125793,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P38, p. 50",
-      "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P38, p. 50; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement, for which a proof from MA + ¬CH earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "A counterexample exists under the diamond principle (Bešlagić, A Dowker product, Trans. Amer. Math. Soc., 1985).",
+      "status_notes": "Equivalent to the negation of TBE-OP-11747. This is the unconditional version of the question, which the source poses under MA and failure of CH; TBE-OP-11765 states that version. The equivalence answers neither.",
       "rank": 4341,
       "id": "TBE-OP-4347"
     },
@@ -335854,7 +335854,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Galway Topology Colloquium), Question 3.8, p. 686",
       "axioms_or_forcing_note": "A space of this kind exists under the diamond principle, according to the abstract of A Dowker product (Trans. Amer. Math. Soc., 1985). The printed question was not re-read here for the hypothesis on the factor.",
-      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-0418, which was settled in a form that differs from this question.",
+      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-0418, which was settled in a form that differs from this question. TBE-OP-4347 is equivalent to the negation of this statement.",
       "rank": 11700,
       "id": "TBE-OP-11747",
       "follow_up_to": "TBE-OP-0418",
@@ -336406,6 +336406,38 @@
       "difficulty": "D4",
       "difficulty_reason": "A counterexample must control all restrictions of a family of splitting nodes. Countable levels after taking restrictions are essential, and uncountably many unrelated splits do not suffice.",
       "bounty": 60
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.NormalSquareCountablyParacompactOfMaNotCh",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 313,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Good's MA + ¬CH question on countable paracompactness of normal squares (as posed)",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does MA + ¬CH imply that whenever X is a normal countably paracompact T₁ space with normal square X², the square X² is countably paracompact?",
+      "standing_assumptions": [
+        "Normal countably paracompact T_1 space with normal square"
+      ],
+      "origin_authors": [
+        "C. Good"
+      ],
+      "source_id": "pearl-2003-topology-proceedings-problems",
+      "locator": "Contributed Problems P38, p. 50 (the question as posed; follow-up to TBE-OP-4347)",
+      "axioms_or_forcing_note": "Stated as the implication from MA + ¬CH; a model question, answered by a model of MA + ¬CH in which the conclusion fails.",
+      "status_notes": "Follow-up to TBE-OP-4347, which states the conclusion alone. This entry is the source’s question, answered by a model of MA + ¬CH in which the conclusion fails or by a proof in ZFC. The source also asks the question for perfectly normal X.",
+      "rank": 11718,
+      "id": "TBE-OP-11765",
+      "follow_up_to": "TBE-OP-4347",
+      "model_question": "consistent_not",
+      "difficulty": "D3",
+      "difficulty_reason": "Open in the source with no partial result; a countermodel would need MA + ¬CH together with a normal countably paracompact space whose square is Dowker.",
+      "literature_search": "A brief search on 2026-12-28 found examples from the diamond principle and from CH, and no answer under MA + ¬CH."
     }
   ],
   "legacy_points": {

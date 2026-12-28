@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2213
+resolution: equivalent
+equivalent_to: TBE-OP-1297
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StarcompactMoore.op2213
+points_waived: true
+points: 0
+notes: >-
+  Duplicate catalogue entries. The source of this problem cites Reed's Problem 3.1, which is
+  TBE-OP-1297, and its 1½-starcompact spaces are Reed's starcompact spaces. The two Lean
+  statements are definitionally equal, so the points are waived. Compactness of such a Moore
+  space remains open in ZFC.

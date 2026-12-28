@@ -304,4 +304,14 @@ def ZfcBaireTreeWideLevelsSpecialOffDiagonal : Prop :=
       ∀ p q, f p = f q → p ≠ q →
         ¬ (p.val.fst ≤ q.val.fst ∧ p.val.snd ≤ q.val.snd)
 
+open PearlTopologyProceedings1 SetTheory in
+/-- Good's `MA + ¬CH` question on countable paracompactness of normal squares
+[pearl-2003-topology-proceedings-problems, Contributed Problems P38, p. 50; Type B (Conditional)].
+Does `MA + ¬CH` imply that a normal square of a normal countably paracompact `T₁` space is
+countably paracompact? TBE-OP-4347 states the conclusion alone. It is a model question: a model
+of `MA + ¬CH` in which the conclusion fails answers it. -/
+def NormalSquareCountablyParacompactOfMaNotCh : Prop :=
+  MartinsAxiom ∧ (𝔠 : Cardinal.{0}) ≠ (Cardinal.aleph 1 : Cardinal.{0}) →
+    PearlP38MaNotChNormalSquareCountablyParacompact
+
 end TopologyByExample.OpenProblems.SourceVariants
