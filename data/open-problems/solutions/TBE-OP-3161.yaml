@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3161
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSmallImages.op3161
+forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+points: 30
+notes: >-
+  Under Borel’s conjecture the γ-space X has only countable metrizable images. If there were
+  ℵ₁ distinct points, exponential ω-domination would put a family of functions separating
+  their pairs in the pointwise closure of a countable family. Evaluating this family gives a
+  metrizable image distinguishing those points, a contradiction. Thus X is countable and its
+  function space separable. The negative consistency direction remains open.

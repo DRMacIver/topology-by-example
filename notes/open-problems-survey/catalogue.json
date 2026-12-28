@@ -44030,7 +44030,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 68, p. 44",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "This follows from the pseudocompact case TBE-OP-3178. Surveyed in Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 1436,
       "id": "TBE-OP-1436"
     },
@@ -92630,8 +92630,8 @@
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 30, p. 20",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "axioms_or_forcing_note": "Borel’s conjecture suffices.",
+      "status_notes": "Borel’s conjecture gives a positive answer. The negative consistency direction remains open. Surveyed in Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3161,
       "id": "TBE-OP-3161"
     },
@@ -93090,7 +93090,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 69, p. 44",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "A dense Fréchet–Urysohn subspace of Cₚ(X) forces a pseudocompact Tychonoff space X to be scattered. Surveyed in Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3178,
       "id": "TBE-OP-3178"
     },

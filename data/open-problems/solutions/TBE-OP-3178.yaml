@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3178
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileDenseFrechet.op3178
+points: 60
+notes: >-
+  Suppose there is a crowded subspace. Finite interpolation gives dense open conditions in
+  the dense Fréchet subspace requiring a peak above f+1 on specified relatively open sets.
+  Construct rows tending to points converging to f, arranging the new peaks to meet finite
+  intersections of earlier peaks. The Fréchet property yields a sequence converging to f
+  whose peaks meet simultaneously on every finite initial segment. Pseudocompactness makes
+  the countable-coordinate image compact, giving one point with all values at least f+1.
