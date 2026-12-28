@@ -58,7 +58,7 @@ theorem filled_of_guesses (hAll : AllPic S) (hCH : CHIn M.carrier)
   obtain ⟨T, hP, hPs'⟩ := exists_closureTest_sequential hG hAll hCH (ground_subset hG h1) hv hs
   have hZ : ZFSet.prod (aleph1In M.carrier) ZFSet.omega ∈ PartitionForcing.Small M.carrier :=
     SymmetricSystems.hered_prod SymmetricSystems.aleph1_mem_hered omega_small
-  obtain ⟨α, hα, hcb, hcl, hread⟩ := hbs.guess (hAll.aleph2CC hCH) hPs hG hZ hv hP
+  obtain ⟨α, hα, hcb, hcl, -, hread⟩ := hbs.guess (hAll.aleph2CC hCH) hPs hG hZ hv hP
   have hK := ProperIteration.generic_upTo hG hα
   have hvw (a) (ha : a ∈ aleph1In M.carrier) (n) (hn : n ∈ ZFSet.omega.{u}) :
       ZFSet.pair a n ∈ v ↔

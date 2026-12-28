@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.FilterLaver.FillBook
 public import TopologyByExample.Forcing.FilterLaver.StepIterand
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.SequentialModels.GuessedSets
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
@@ -33,13 +34,13 @@ namespace TopologyByExample.Forcing.FilterLaver.Iteration
 open TransitiveModel MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
 open PartitionForcing PPointLimit CoidealTree CreatureTower
 
-/-- **Bookkeeping on stationary sets.** One function gives each small set at some stage of
-uncountable cofinality which is closed under any given test, and gives the empty set at the
-successor stages. -/
-theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
-    (hD : DiamondStatIn M) :
+/-- **Bookkeeping on the support of a guessing sequence.** If the guesses are empty off `U`,
+the small sets can be scheduled at closed stages in `U`. -/
+theorem exists_stationary_book_on {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
+    {U g : ZFSet.{u}} (hg : g ∈ M) (hgg : IsGuessingSequence M g)
+    (hU : ∀ α ∈ aleph2In M, α ∉ U → ZFSet.pair α ∅ ∈ g) :
     ∃ b ∈ M, (∀ β, entry b β ≠ ∅ → IsLimitOrdinal β) ∧
-      GuessesAtClosedStages M b := by
+      GuessesAtClosedStages M b U := by
   have h2 := aleph2In_mem (M := M)
   have hN := small_mem (V := M)
   have h0 := empty_mem M
@@ -47,7 +48,7 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
   have hcb := definable1_countablyBounded (M := M)
   obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn hN h2 small_empty
     (small_card hGCH)
-  obtain ⟨g, hg, hgf, hgs⟩ := OCAZFC.exists_guessing_sequence hD
+  obtain ⟨hgf, hgs⟩ := hgg
   let D (α F : ZFSet.{u}) : Prop := CountablyBounded M α ∧ ∃ i ∈ aleph2In M,
     ∃ Γ ∈ powersetIn M (ZFSet.prod (aleph2In M) (aleph2In M)),
       ZFSet.pair α Γ ∈ g ∧ ZFSet.pair ∅ i ∈ Γ ∧ ZFSet.pair i F ∈ E
@@ -82,7 +83,6 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
     exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ hi⟩
   obtain ⟨α, hα, hbα, hcl, hgα⟩ := hgs _ (prod_mem h2 (singleton_mem (trans h2 hi))) hf P
     hP.definable hP.cofinal hP.mono
-  refine ⟨α, hα, hbα, hcl, (hbe hα).trans ?_⟩
   have h0α : ∅ ∈ α := by
     have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα) (trans h2 hα) hbα
     rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem ZFSet.omega_zero) hl.1 with
@@ -93,12 +93,26 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
     rw [hgα]
     exact pair_mem_restrict.mpr ⟨ZFSet.pair_mem_prod.mpr
       ⟨isOrdinal_aleph2In.isTransitive _ hα h0α, ZFSet.mem_singleton.mpr rfl⟩, h0α⟩
+  have hu : α ∈ U := by
+    by_contra h
+    exact ZFSet.notMem_empty _ (((pair_mem_iff_eq_apply hgf hα).mp (hU α hα h)).symm ▸ hval)
+  refine ⟨α, hα, hbα, hcl, hu, (hbe hα).trans ?_⟩
   rcases hbs α hα with ⟨-, j, -, Γ, -, h1, h3, h4⟩ | ⟨-, h⟩
   · obtain rfl := (pair_mem_iff_eq_apply hgf hα).mp h1
     rw [hgα] at h3
     obtain rfl := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp (pair_mem_restrict.mp h3).1).2
     exact (isFunction_of_isFunc hEf).2 _ _ _ h4 hiF
   · exact (h ⟨F, hF, hbα, i, hi, _, apply_mem_codomain hgf hα, hp, hval, hiF⟩).elim
+
+/-- **Bookkeeping on stationary sets.** One function gives each small set at some stage of
+uncountable cofinality which is closed under any given test, and gives the empty set at the
+successor stages. -/
+theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
+    (hD : DiamondStatIn M) :
+    ∃ b ∈ M, (∀ β, entry b β ≠ ∅ → IsLimitOrdinal β) ∧
+      GuessesAtClosedStages M b := by
+  obtain ⟨g, hg, hgg⟩ := OCAZFC.exists_guessing_sequence hD
+  exact exists_stationary_book_on hGCH hg hgg fun _ h h' ↦ (h' h).elim
 
 section Filling
 

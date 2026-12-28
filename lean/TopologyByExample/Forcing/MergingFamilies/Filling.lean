@@ -61,12 +61,12 @@ open SymmetricSystems (hered_prod aleph1_mem_hered)
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- At the end of an iteration with a merging iterand at the limit stages,
-every pointed family with `ω₁` listed closed sets is filled. -/
-theorem IsMerger.pointedFilledIn {I : Iterand M} {b : ZFSet.{u}} (hI : IsMerger I b)
-    (hb : GuessesAtClosedStages M.carrier b) (hAll : AllPic S) (hCH : CHIn M.carrier)
+/-- A merging iterand at the limit stages in a set supporting the stationary book
+suffices to fill every pointed family with `ω₁` listed closed sets. -/
+theorem IsMerger.pointedFilledIn {I : Iterand M} {b U : ZFSet.{u}} (hI : IsMerger I b)
+    (hb : GuessesAtClosedStages M.carrier b U) (hAll : AllPic S) (hCH : CHIn M.carrier)
     (hs : (full S).P ⊆ PartitionForcing.Small M.carrier)
-    (hS : ∀ α ∈ aleph2In M.carrier, IsLimitOrdinal α →
+    (hS : ∀ α ∈ aleph2In M.carrier, IsLimitOrdinal α → α ∈ U →
       SameStage S (I.spec aleph2In_mem isOrdinal_aleph2In) α)
     (hG : IsGeneric (full S) G) (hn : ¬ CHIn (finalModel hG).carrier) :
     PointedFilledIn (finalModel hG).carrier := by
@@ -75,7 +75,7 @@ theorem IsMerger.pointedFilledIn {I : Iterand M} {b : ZFSet.{u}} (hI : IsMerger 
     iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
   rw [h1] at h ⊢
   obtain ⟨_, hp, hpt⟩ := exists_pointed_test hG hAll hCH hn h
-  obtain ⟨α, hα, hcb, hc, hread⟩ := hb.guess (hAll.aleph2CC hCH) hs hG
+  obtain ⟨α, hα, hcb, hc, hfree, hread⟩ := hb.guess (hAll.aleph2CC hCH) hs hG
     (hered_prod aleph1_mem_hered omega_small) hv hp
   have hαM := trans (M := M.carrier) aleph2In_mem hα
   have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα) hαM hcb
@@ -87,7 +87,7 @@ theorem IsMerger.pointedFilledIn {I : Iterand M} {b : ZFSet.{u}} (hI : IsMerger 
     (eq.symm ▸ listed_mem (ground_stage hG hα aleph1In_mem) hw)
   rw [eq] at ht ⊢
   obtain ⟨F, hF, hsub⟩ := ProperIteration.exists_step hG hα
-  have heval := I.eval_of_sameStage aleph2In_mem isOrdinal_aleph2In (hS α hα hl) hα hK
+  have heval := I.eval_of_sameStage aleph2In_mem isOrdinal_aleph2In (hS α hα hl hfree) hα hK
   revert hF
   rw [heval.trans hQ]
   intro hF hsub

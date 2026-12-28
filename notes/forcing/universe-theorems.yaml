@@ -987,10 +987,10 @@ joint:
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_noSouslin_cohen_towerFamily, profile: realised_noSouslin_cohen, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_qSet_towerFamily, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting, realised_qSet_splitting_noSouslin, realised_qSet_unsplit, realised_qSet_unsplit_noSouslin], args: [D, O], also: 'C2, LB, ~MR, PD'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilled_largeCover, profiles: [realised_qset_largeSplitting_tree, realised_qset_largeSplitting_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, PD'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilled_smallUniformity, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, PD'}
-- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_tree, realised_qset_largeSplitting_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, AI'}
-- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallUniformity_automorphismsInduced, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_tree, realised_qset_narrow_tree], args: [D, O], also: 'C2, AI, PD, US', project: five}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_noTree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, AI, PD, US, FP, SQ', project: fiveConditional}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallUniformity_automorphismsInduced, profile: realised_qset_tree, args: [O], also: 'C2, AI, PD, US', project: five}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_smallUniformity_automorphismsInduced, profile: realised_qset_noTree, args: [O], also: 'C2, AI, PD, US, FP, SQ', project: fiveConditional}
 - {theorem: TopologyByExample.Forcing.realised_tower_qset_tree_filled, profile: realised_tower_qset_tree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.realised_tower_qset_noTree_filled, profile: realised_tower_qset_noTree, also: 'C2, SF, IP'}
 - {theorem: TopologyByExample.Forcing.realised_splitting_qset_tree_filled, profile: realised_hechler_qset_tree, also: 'C2, SF, IP'}
@@ -1189,6 +1189,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.exists_qSet_coding_noTree_compactDenseSystem, profile: realised_qSet_coding_noSouslin, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.exists_qSet_unsplit_tree_compactDenseSystem, profile: realised_qSet_unsplit, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.exists_qSet_hechler_compactDenseSystem, profiles: [realised_hechler_qset_tree, realised_hechler_qset_noTree], args: [O], also: 'C2, CD, SH'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_largeCover_compactDenseSystem, profiles: [realised_qset_largeSplitting_tree, realised_qset_largeSplitting_noTree, realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [D, O], also: 'C2, CD, US'}
+- {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_smallUniformity_compactDenseSystem, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, CD, US'}
 - {theorem: TopologyByExample.Forcing.exists_qSet_coding_tree_compactDenseSystem, profile: realised_qSet_coding, also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_filterMiller_tree_compactDenseSystem, profiles: [realised_filterMiller, realised_filterMiller_power], args: [X], also: 'C2, CD'}
 - {theorem: TopologyByExample.Forcing.realised_filterMiller_noTree_compactDenseSystem, profiles: [realised_filterMiller_noTree, realised_filterMiller_noTree_power], args: [X], also: 'C2, CD'}

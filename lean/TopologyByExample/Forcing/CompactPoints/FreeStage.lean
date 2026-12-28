@@ -42,10 +42,11 @@ theorem chosenAt_of_sameStage {E : Choice M (Pairs M)} {β : ZFSet.{u}}
   rw [E.orders.eval_of_sameStage h hβ hK]
   exact ⟨_, IsCopy.refl _⟩
 
-/-- A schedule for free sequences and for omitted compact points. The third stage may be any
-iterand adding no reals. The last two may use the chosen orders themselves or copies. -/
-structure UsesPoints (B : FarRelationRows.Book M) (S : CSIterSpec M (aleph2In M.carrier)) :
-    Prop extends UsesFree B (aleph2In M.carrier) S where
+/-- A schedule for free sequences and for omitted compact points. Only limit stages in
+`U` are reserved, provided that guesses outside `U` are empty. The third stage may be
+any iterand adding no reals. The last two may use the chosen orders themselves or copies. -/
+structure UsesPoints (B : FarRelationRows.Book M) (S : CSIterSpec M (aleph2In M.carrier))
+    (U : ZFSet.{u} := aleph2In M.carrier) : Prop extends UsesFree B U S where
   third : ∀ β ∉ limits M, β ∉ nexts M → β ∈ thirds M → KeepsRealsAt S β
   fourth : ∀ β ∉ limits M, β ∉ nexts M → β ∉ thirds M → β ∈ fourths M →
     ChosenAt S β (firstChoice B)
@@ -55,10 +56,22 @@ structure UsesPoints (B : FarRelationRows.Book M) (S : CSIterSpec M (aleph2In M.
 /-- **Free sequences for the guessed families.** If the relation guessed at a stage without a
 largest element describes a sequentially compact family which omits the point of an ultrafilter,
 then the relation of being far which it describes has a free sequence in the last model. -/
-theorem UsesPoints.freesGuesses (hU : UsesPoints B S) (hAll : AllPic S)
+theorem UsesPoints.freesGuesses {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : AllPic S)
     (hGCH : GCHIn M.carrier) (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) : FreesGuesses B hG := by
   intro α hα hl C p hC hp hS
+  have hu : α ∈ U := by
+    by_contra h
+    -- If the guess is empty, so is the relation. No point is then omitted.
+    refine hS.not_point ⟨_, omega_reals, fun _ _ _ _ hR ↦ ?_⟩
+    have hc := (mem_relOf.mp hR).2
+    rw [hC] at hc
+    obtain ⟨-, _, -, _, -, -, _, -, _, -, hy, -⟩ := ZFSet.mem_sep.mp hc
+    obtain ⟨σ, q, hq, -, -⟩ := mem_val.mp hy
+    obtain ⟨-, -, -, _, -, -, _, -, -, _, -, -, _, -, -, f, -, hf, hf'⟩ :=
+      pair_mem_pairSep.mp hq
+    obtain rfl := (isFunction_of_isFunc B.guessing.1).2 _ _ _ hf (hU.empty α hα h)
+    exact (ZFSet.notMem_empty _ hf').elim
   have hlast : NoLast α := (ZFSet.mem_sep.mp hl).2
   have hs1 := insert_self_mem_aleph2In hα
   have hs2 := insert_self_mem_aleph2In hs1
@@ -106,7 +119,7 @@ theorem UsesPoints.freesGuesses (hU : UsesPoints B S) (hAll : AllPic S)
   refine hasFreeSequenceOver_of_chosenAt hG hAll hGCH hSm hα
     hβ.symm hγ.symm hδ.symm
     (keepsRealsAt_of_totallyProper fun hβ K hK ↦
-      (hU.limit _ hl hα).stage supplies_inf_totallyProper hβ hK)
+      (hU.limit _ hl hu).stage supplies_inf_totallyProper hβ hK)
     (keepsRealsAt_of_totallyProper fun hβ K hK ↦
       (hU.next _ succ_notMem_limits ((succ_mem_nexts hβ).mpr hlast)).stage
         ((supplies_free_isPicIn B).mono fun _ _ h ↦ h.2) hβ hK)
@@ -117,7 +130,7 @@ theorem UsesPoints.freesGuesses (hU : UsesPoints B S) (hAll : AllPic S)
   · simp only [threeBack, twoBack, hu4, hu3, hu2, hu1]
 
 /-- The free sequences and compact points principles in the same extension. -/
-theorem UsesPoints.last (hU : UsesPoints B S) (hAll : AllPic S)
+theorem UsesPoints.last {U : ZFSet.{u}} (hU : UsesPoints B S U) (hAll : AllPic S)
     (hGCH : GCHIn M.carrier) (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Iteration.Iterand.Basic
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 import TopologyByExample.Forcing.DiamondModels.Iteration
@@ -20,8 +21,8 @@ steps with disjoint intervals which no set separates. For the tower belongs to t
 earlier stage, where CH holds. In that model the tower has inseparable steps, which give two classes
 and a family of sets of codes. The rest of the iteration keeps the family.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -98,5 +99,17 @@ theorem unseparatedStepsIn_finalModel (hAll : AllPic S) (hCH : CHIn M.carrier) {
   · obtain ⟨k, hk, h⟩ := h.2 α hα β hβ hT
     exact ⟨k, hk, fun n hn hkn hn' ↦ h n hn hkn
       ⟨(hAi hβ hn).mp hn'.1, fun h ↦ hn'.2 ((hAi hα hn).mpr h)⟩⟩
+
+/-- Inseparable steps in an iteration preserving escaping pairs. -/
+theorem unseparatedStepsIn_of_keepsEscape {M : CTM.{u}}
+    {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (h : Supplies S fun N Q ↦ TrivialInPowerRows.KeepsEscape N.carrier Q)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) :
+    UnseparatedStepsIn (finalModel hG).carrier := by
+  obtain ⟨p, hpM, hp⟩ := exists_isCoding M.carrier
+  obtain ⟨c₀, -, c₁, -, hd, he⟩ := hp.exists_digits hpM
+  refine unseparatedStepsIn_finalModel hAll hCH hpM hp ?_ hG
+  rw [he]
+  exact fun γ hγ K hK ↦ h.stage γ hγ K hK c₀ c₁ hd
 
 end TopologyByExample.Forcing.FarQSetRows

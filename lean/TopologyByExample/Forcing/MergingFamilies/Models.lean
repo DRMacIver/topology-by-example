@@ -83,7 +83,7 @@ theorem exists_qSet_pointedFilledIn (s sh : Bool) :
       (ht.allPic hbm).not_millerReaping hM.ch hG
         (hfree.nonlimit huse supplies_silver_addsSplitting),
       hI.pointedFilledIn hguess (ht.allPic hbm) hM.ch
-      (ht.small_conditions hbm hM.ch) (hfree.limit huse) hG
+      (ht.small_conditions hbm hM.ch) (fun α hα hl _ ↦ hfree.limit huse α hα hl) hG
       (continuumEqAleph2In_implies_not_chIn hcont)⟩
   cases s
   · obtain ⟨U⟩ : Nonempty (FiniteNorm.UnsplitIteration M F.𝒲 F.𝓑) :=

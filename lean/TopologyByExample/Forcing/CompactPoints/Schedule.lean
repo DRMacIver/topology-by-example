@@ -59,19 +59,28 @@ theorem sameStage_reserved {β : ZFSet.{u}} (h : IsFree M β) :
     SameStage (reserved B A) A β :=
   (sameStage_rest B h.1.1 h.1.2.1).trans (withPoints_of_isFree B A h)
 
+/-- Only limit stages carrying possible guesses must be reserved. -/
+theorem usesPoints_of_reserved_on {U : ZFSet.{u}} (hA : IsFiller A)
+    (hU : ∀ α ∈ aleph2In M.carrier, α ∉ U → ZFSet.pair α ∅ ∈ B.g)
+    (h : ∀ β, ¬ IsFree M β → (β ∈ limits M → β ∈ U) → SameStage S (reserved B A) β) :
+    UsesPoints B S U where
+  empty := hU
+  limit β hl hu := (h β (fun hf ↦ hf.1.1 hl) fun _ ↦ hu).trans (sameStage_limit B hl)
+  next β hl hn :=
+    (h β (fun hf ↦ hf.1.2.1 hn) fun hh ↦ (hl hh).elim).trans (sameStage_next B hl hn)
+  third β hl _ ht := keepsRealsAt_of_totallyProper fun hβ _ hK ↦
+    (h β (fun hf ↦ hf.1.2.2 ht) fun hh ↦ (hl hh).elim).stage (isFiller_reserved hA).total hβ hK
+  fourth β hl hn _ h₄ := chosenAt_of_sameStage
+    (((h β (fun hf ↦ hf.2.1 h₄) fun hh ↦ (hl hh).elim).trans (sameStage_rest B hl hn)).trans
+      (.mix_left _ h₄))
+  fifth β hl hn _ h₄ h₅ := chosenAt_of_sameStage
+    (((h β (fun hf ↦ hf.2.2 h₅) fun hh ↦ (hl hh).elim).trans (sameStage_rest B hl hn)).trans
+      ((SameStage.mix_right _ h₄).trans (.mix_left _ h₅)))
+
 /-- Outside the five reserved stages the iteration is unrestricted. -/
 theorem usesPoints_of_reserved (hA : IsFiller A)
-    (h : ∀ β, ¬ IsFree M β → SameStage S (reserved B A) β) : UsesPoints B S where
-  empty _ hβ h := (h hβ).elim
-  limit β hl _ := (h β fun hf ↦ hf.1.1 hl).trans (sameStage_limit B hl)
-  next β hl hn := (h β fun hf ↦ hf.1.2.1 hn).trans (sameStage_next B hl hn)
-  third β _ _ ht := keepsRealsAt_of_totallyProper fun hβ _ hK ↦
-    (h β fun hf ↦ hf.1.2.2 ht).stage (isFiller_reserved hA).total hβ hK
-  fourth β hl hn _ h₄ := chosenAt_of_sameStage
-    (((h β fun hf ↦ hf.2.1 h₄).trans (sameStage_rest B hl hn)).trans (.mix_left _ h₄))
-  fifth β hl hn _ h₄ h₅ := chosenAt_of_sameStage
-    (((h β fun hf ↦ hf.2.2 h₅).trans (sameStage_rest B hl hn)).trans
-      ((SameStage.mix_right _ h₄).trans (.mix_left _ h₅)))
+    (h : ∀ β, ¬ IsFree M β → SameStage S (reserved B A) β) : UsesPoints B S :=
+  usesPoints_of_reserved_on hA (fun _ h h' ↦ (h' h).elim) fun β hf _ ↦ h β hf
 
 variable {b : ZFSet.{u}}
 
@@ -98,13 +107,13 @@ theorem usesPoints_scheduled (B : FarRelationRows.Book M) (hb : b ∈ M.carrier)
   usesPoints_of_reserved hA fun β hf ↦ (SameStage.mix_right hs fun hx ↦ hf (h β hx)).trans
     (.mix_right _ fun hx ↦ hf (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp hx).1).2)
 
-/-- Each of the other two iterands occurs cofinally, provided that an empty or tagged value
-requires no task. -/
-theorem IsPointBook.cofinally (hB : IsPointBook M b) (hb : b ∈ M.carrier)
-    (B : FarRelationRows.Book M) (hs : s ∈ M.carrier)
+/-- Each of the two free iterands occurs cofinally when empty and tagged values
+require no task. The iteration at reserved stages is unrestricted. -/
+theorem IsPointBook.cofinally_mixed (hB : IsPointBook M b) (hb : b ∈ M.carrier)
+    (hs : s ∈ M.carrier) (hS : ∀ β, IsFree M β → SameStage S A β)
     (h : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x → β ∉ s)
     {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hR : Supplies R Φ ∨ Supplies A Φ) :
-    Cofinally (mix C (scheduled B hb R A) hs) Φ := by
+    Cofinally (mix C (mix R S (available_mem hb)) hs) Φ := by
   intro α hα
   rcases hR with hR | hA
   · obtain ⟨β, hβ, hαβ, hf, hx⟩ := hB.late ∅ small_empty α hα
@@ -119,6 +128,15 @@ theorem IsPointBook.cofinally (hB : IsPointBook M b) (hb : b ∈ M.carrier)
       (((isFunction_of_isFunc hB.func).2 _ _ _ hx (ZFSet.mem_sep.mp ha).2).subset ht)
     exact ⟨β, hβ, hαβ, fun hβ _ hK ↦
       ((SameStage.mix_right hs (h β hβ _ hx (.inr ht))).trans
-        ((SameStage.mix_right _ ha).trans (sameStage_reserved hf))).stage hA hβ hK⟩
+        ((SameStage.mix_right _ ha).trans (hS _ hf))).stage hA hβ hK⟩
+
+/-- Each of the other two iterands occurs cofinally, provided that an empty or tagged value
+requires no task. -/
+theorem IsPointBook.cofinally (hB : IsPointBook M b) (hb : b ∈ M.carrier)
+    (B : FarRelationRows.Book M) (hs : s ∈ M.carrier)
+    (h : ∀ β ∈ aleph2In M.carrier, ∀ x, ZFSet.pair β x ∈ b → x = ∅ ∨ tag ∈ x → β ∉ s)
+    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hR : Supplies R Φ ∨ Supplies A Φ) :
+    Cofinally (mix C (scheduled B hb R A) hs) Φ :=
+  hB.cofinally_mixed hb hs (fun _ hf ↦ sameStage_reserved hf) h hR
 
 end TopologyByExample.Forcing.CompactPoints

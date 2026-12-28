@@ -338,7 +338,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 274, "±†": 1, "+": 103, "+†": 4, "−": 251, "?": 182,
+        "Y": 108, "N": 491, "±": 282, "±†": 1, "+": 101, "+†": 4, "−": 253, "?": 174,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
     rules = {}
@@ -527,6 +527,20 @@ def test_joint_families(tables):
         if (".FarRelationRows." in key and "_joint (" in key)
         or (".CompactPoints." in key and lean.realised[key]["E"])
     }
+    # On the same six Q-set profiles one iteration joins the positive principles
+    # while a different one keeps a full neighbourhood system.
+    for cell, kind in (("_largeSplitting", "largeCover"), ("_narrow", "largeCover"),
+                       ("", "smallUniformity")):
+        for tree in ("tree", "noTree"):
+            row = f"realised_qset{cell}_{tree}"
+            joint = lean.realised[f"TopologyByExample.Forcing.BranchingTower."
+                                  f"exists_qSet_{kind}_automorphismsInduced ({row})"]
+            dense = lean.realised[f"TopologyByExample.Forcing.FarQSetRows."
+                                  f"exists_qSet_{kind}_compactDenseSystem ({row})"]
+            assert dict(Tr=True, N=True, US=True).items() <= joint.items()
+            assert dict(A=False, N=False, CD=True, US=True).items() <= dense.items()
+            if tree == "noTree":
+                assert joint["A"] and joint["B"]
     assert len(free) == 26
     assert len({tuple(lean.assignment(lean.realised[k]).values()) for k in free}) == 26
     assert all(lean.realised[k]["FP"] and lean.realised[k]["O"] for k in free)
@@ -615,12 +629,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 15871, "ordinary": 5, "checked": 1105, "paper": 146,
-        "excluded": 3629, "undetermined": 2644,
+        "lean": 15897, "ordinary": 5, "checked": 1091, "paper": 144,
+        "excluded": 3629, "undetermined": 2634,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 913
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 449
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 903
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 439
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -672,9 +686,9 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 875}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 857}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 6, 4: 1}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7, 4: 1}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
     assert Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111") in full
@@ -708,7 +722,7 @@ def test_universe_functions(tables):
     assert together(guarded, other, third) == 17232
     assert search.compatible([guarded, other, third])
     groups = search.largest([eq for eq in full if eq.output != "BN"])
-    assert [len(g) for g in groups] == [9]
+    assert [len(g) for g in groups] == [9, 9, 9, 9]
     assert all(rival in g and law not in g for g in groups)
 
     # A certificate for arbitrary arity. Except for BN each bit can flip
