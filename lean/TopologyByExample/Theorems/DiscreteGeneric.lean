@@ -59,20 +59,6 @@ theorem CompletelyBaire.open_generic [SigmaDiscreteSpace X] (h : CompletelyBaire
   have hy' : x ⤳ (⟨y, hy.1⟩ : F) := specializes_iff_mem_closure.mpr (hs hy.2)
   exact (hy'.map continuous_subtypeVal).mem_closure
 
-/-- Nonempty relatively open subsets of an irreducible closed set are dense there. -/
-theorem CompletelyBaire.quasiSober_of_sigmaDiscrete [SigmaDiscreteSpace X]
-    (h : CompletelyBaire X) : QuasiSober X := by
-  constructor
-  intro F hi hc
-  obtain ⟨x, hx, U, hu, hxu, hs⟩ := h.open_generic _ hc hi.nonempty
-  refine ⟨x, isGenericPoint_def.mpr (subset_antisymm
-    (closure_minimal (singleton_subset_iff.mpr hx) hc) ?_)⟩
-  intro y hy
-  by_contra hn
-  obtain ⟨z, hz, hzU, hzx⟩ := hi.2 _ _ hu isClosed_closure.isOpen_compl
-    ⟨x, hx, hxu⟩ ⟨y, hy, hn⟩
-  exact hzx (hs ⟨hz, hzU⟩)
-
 /-- Tails of a sequence of distinct points cannot expand to opens
 with empty intersection in an irreducible Baire subspace. -/
 theorem CompletelyBaire.finite_irreducible_of_deltaSet (h : CompletelyBaire X)
