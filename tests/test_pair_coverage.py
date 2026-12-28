@@ -10,8 +10,9 @@ import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.pair_coverage import (
-    Answer, Theory, _consistency, _extra_facts, _measurable_examples, _separable_dowker, _signed_solutions, assignments, canonical_rules,
-    constructions, link_open_questions, named_profiles, record, write_csv,
+    Answer, Theory, _ConditionalProfiles, _consistency, _extra_facts, _measurable_examples,
+    _separable_dowker, _signed_solutions, assignments, canonical_rules, constructions,
+    link_open_questions, named_profiles, record, write_csv,
 )
 
 VARS = {'a': 1, 'b': 2, 'c': 3}
@@ -60,6 +61,44 @@ def test_profiles_cannot_be_combined_and_models_are_not_examples():
         assert answers[A, B].status == 'witness by cases'
         assert answers[A, C].examples == {'': 'one'}
         assert answers[NA,].status == 'missing'
+
+
+def test_ordinary_profiles_strengthened_under_other_axioms():
+    # Neither guarded clause alone forces C from A. Together they do, by
+    # a case split on B. Only use them jointly when the context permits it.
+    left, right = ('left', [-1, 2, 3]), ('right', [-1, -2, 3])
+    with closing(Theory(VARS, [])) as base:
+        answers = {(A, C): Answer()}
+        closed = {'ordinary': frozenset({A}), 'other': frozenset({NA})}
+        _, support = record(answers, base, closed)
+        index = _ConditionalProfiles(base, closed, support)
+    for name, rules in [('l', [left]), ('r', [right]), ('both', [left, right]),
+                        ('r-again', [right]), ('same', [right, left])]:
+        with closing(Theory(VARS, rules)) as sub:
+            stronger = index.strengthened(sub)
+            assert 'other' not in stronger
+            record(answers, sub, stronger, name)
+    assert answers[A, C].examples == {'both': 'ordinary', 'same': 'ordinary'}
+
+
+def test_conditional_index_matches_full_reclosure():
+    rows = {str(i): frozenset(q) for i, q in enumerate(assignments(VARS))}
+    plain = [('A implies B', [-1, 2])]
+    with closing(Theory(VARS, plain)) as base:
+        closed = {k: base.consequences(q) for k, q in rows.items() if q != {A, NB}}
+        _, support = record({}, base, closed)
+        index = _ConditionalProfiles(base, closed, support)
+    clauses = [('left', [-1, 2, 3]), ('right', [-1, -2, 3]), ('third', [1, -2, -3])]
+    for flags in product((False, True), repeat=len(clauses)):
+        rules = plain + [c for c, present in zip(clauses, flags) if present]
+        with closing(Theory(VARS, rules)) as sub:
+            try:
+                expected = {k: sub.consequences(row) for k, row in closed.items()}
+            except ValueError:
+                with pytest.raises(ValueError, match='Inconsistent'):
+                    index.strengthened(sub)
+            else:
+                assert closed | index.strengthened(sub) == expected
 
 
 def test_assumptions_and_consistency_are_kept_separate():

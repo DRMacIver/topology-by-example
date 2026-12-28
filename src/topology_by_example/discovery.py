@@ -14,6 +14,7 @@ import json
 from pathlib import Path
 import sqlite3
 from typing import Iterable
+import zlib
 
 from pysat.solvers import Solver
 
@@ -269,17 +270,25 @@ class Store:
 
     def get(self, key):
         row = self.db.execute('SELECT payload, sha FROM snapshot WHERE key=?', (key,)).fetchone()
-        if row and sha256(row[0].encode()).hexdigest() == row[1]:
-            return json.loads(row[0])
-        return None
+        if not row:
+            return None
+        payload, checksum = row
+        # Existing databases have plain JSON in a TEXT column. SQLite keeps
+        # compressed bytes as BLOBs even in that column.
+        raw = payload.encode() if isinstance(payload, str) else payload
+        if raw is None or sha256(raw).hexdigest() != checksum:
+            return None
+        return json.loads(payload if isinstance(payload, str) else zlib.decompress(raw))
 
     def save(self, payloads, ranking):
         with self.db:
             self.db.execute('DELETE FROM snapshot')
             for k, v in payloads.items():
-                text = encode(v)
+                # The model index for all study recipes exceeds SQLite's
+                # default limit of one billion bytes per record as plain JSON.
+                payload = zlib.compress(encode(v).encode(), level=1)
                 self.db.execute('INSERT INTO snapshot VALUES(?,?,?)',
-                                (k, text, sha256(text.encode()).hexdigest()))
+                                (k, payload, sha256(payload).hexdigest()))
             self.db.execute('DELETE FROM gap')
             self.db.executemany('INSERT INTO gap VALUES(?,?,?,?)',
                                 ((r['source'], *r['missing'], q) for r in ranking for q in r['goals']))

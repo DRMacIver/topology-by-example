@@ -13,6 +13,9 @@ uv run tools/theory_pipeline.py prove --recipe 'sum(real-line,real-line)' --want
 questions and selected study recipes. It records the inconsistent goals,
 matches, outstanding obligations and changes since the previous run in
 `work/theory/report.json`. The reusable SAT state is in `state.sqlite`.
+The model index and results are compressed JSON blobs. Plain JSON snapshots
+from earlier runs are also readable. The reader checks each stored payload
+against its checksum before decoding it.
 The optional audit compares incremental results to an independent cold solve.
 
 `prove` checks entailment from signed premises, an unconditional solved

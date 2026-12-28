@@ -1,8 +1,10 @@
 """Model reuse, exact cold replay, single-witness joins and proof screening."""
 from contextlib import closing
+from hashlib import sha256
 from itertools import product
 from pathlib import Path
 import json
+import sqlite3
 import sys
 
 import pytest
@@ -71,6 +73,22 @@ def test_snapshot_refresh_and_tamper(tmp_path):
         store.save({'y': []}, [])
         assert store.get('x') is None
         assert store.db.execute('SELECT count(*) FROM gap').fetchone() == (0,)
+
+
+def test_snapshot_outgrows_record_limit_and_replaces_legacy_text(tmp_path):
+    path = tmp_path / 'state.sqlite'
+    models = {f'{i},2,3,4,5': [1 << 394, None] for i in range(400)}
+    assert len(json.dumps(models)) > 4096
+    with closing(Store(path)) as store:
+        store.db.execute('INSERT INTO snapshot VALUES(?,?,?)',
+                         ('models', '[42]', sha256(b'[42]').hexdigest()))
+        assert store.get('models') == [42]
+        store.db.setlimit(sqlite3.SQLITE_LIMIT_LENGTH, 4096)
+        store.save({'models': models}, [])
+    with closing(Store(path)) as store:
+        assert store.get('models') == models
+        store.db.execute('UPDATE snapshot SET payload=?', (b'damaged',))
+        assert store.get('models') is None
 
 
 def test_cardinal_transitivity_and_retention_of_guards():

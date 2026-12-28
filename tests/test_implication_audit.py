@@ -64,6 +64,8 @@ def test_one_question_three_readings_and_conditional_evidence(tmp_path):
         answers[A, B, C].examples.update({'ch': 'x', '~ch': 'y'})
         answers[A, B, ND].refutations.update({'ch': ('rule',), '~ch': ('lemma',)})
         answers[A, NB].examples['one assumption'] = 'z'
+        answers[A, B, D].examples.update({'x,y': 'long', 'x': 'short'})
+        answers[A, B, D].refutations['u'] = ('first', 'second')
         totals = report(tmp_path, rows, answers, VARS, ['a', 'b', 'c'])
         assert totals['2 negative refuted'] == 3
         assert totals['2 positive proved'] == 1
@@ -74,6 +76,15 @@ def test_one_question_three_readings_and_conditional_evidence(tmp_path):
         with (tmp_path / 'single-open.csv').open() as f:
             singles = list(csv.DictReader(f))
         assert singles == [r for r in unanswered if ' ' not in r['premises']]
+        with (tmp_path / 'paired-open.tsv').open() as f:
+            groups = list(csv.DictReader(f, delimiter='\t'))
+        assert sorted((r['premises'], c, r['counterexample_status']) for r in groups
+                      for c in r['open_conclusions'].split()) == sorted(
+            (r['premises'], r['conclusion'], r['counterexample_status'])
+            for r in unanswered if ' ' in r['premises'])
+        example = next(r for r in groups if r['counterexample_status'] == 'both conditional')
+        assert example['example_under'] == 'x' and example['example'] == 'short'
+        assert example['excluded_under'] == 'u' and example['exclusion_rules'] == 'first | second'
         with (tmp_path / 'cases.csv').open() as f:
             assert list(csv.reader(f))[1:] == [
                 ['a b c', 'witness by cases', 'ch', '"x"', '"y"'],

@@ -99,6 +99,32 @@ def _case_evidence(path: Path, answers: Mapping[Assignment, Answer]) -> None:
                              json.dumps(data[ax]), json.dumps(data['~' + ax])])
 
 
+def _paired_questions(path: Path, rows: Sequence[Row], answers: Mapping[Assignment, Answer]) -> None:
+    """Group open conclusions with the same premises and a sample of evidence on each side."""
+    def representative(evidence):
+        # Prefer a single hypothesis, then a shorter explanation.
+        return min(evidence, key=lambda a: (a.count(','), len(evidence[a]), len(a), a), default='')
+
+    with path.open('w', encoding='utf8', newline='') as out:
+        writer = csv.writer(out, delimiter='\t', lineterminator='\n')
+        writer.writerow(['premises', 'open_conclusions', 'counterexample_status',
+                         'example_under', 'example', 'excluded_under', 'exclusion_rules',
+                         'open_problems', 'literature'])
+        for raw in rows:
+            if len(raw.premises) != 2:
+                continue
+            row = _resolve_cases(raw, answers)
+            groups = {}
+            for lit in sorted(row.pending):
+                a = answers[_counterexample(row.premises, lit)]
+                ex, no = representative(a.examples), representative(a.refutations)
+                evidence = (a.status, ex, a.examples.get(ex, ''), no, ' | '.join(a.refutations.get(no, ())),
+                            ' '.join(a.open_problems), ' '.join(a.literature))
+                groups.setdefault(evidence, []).append(_name(lit))
+            for evidence, conclusions in groups.items():
+                writer.writerow([' '.join(row.premises), ' '.join(conclusions), *evidence])
+
+
 def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, Answer],
            properties: Iterable[str], focus: Sequence[str]) -> dict:
     """Record signed consequences as increments over single-premise consequences."""
@@ -107,6 +133,7 @@ def report(directory: Path, rows: Sequence[Row], answers: Mapping[Assignment, An
     n = len(set(properties))
     totals = Counter()
     _case_evidence(directory / 'cases.csv', answers)
+    _paired_questions(directory / 'paired-open.tsv', rows, answers)
     with (directory / 'implications.tsv').open('w', encoding='utf8', newline='') as out, \
             (directory / 'open.csv').open('w', encoding='utf8', newline='') as gaps:
         writer = csv.writer(out, delimiter='\t', lineterminator='\n')
