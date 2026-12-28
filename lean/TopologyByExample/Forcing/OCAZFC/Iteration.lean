@@ -181,12 +181,14 @@ theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) {tag maBook ocaB
   have hccc := fsIter_hasCCC M B.mem B.func
   have hKG : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
     B.extend_mono B.index_top (B.index_lt hα) hs hG hK
-  have hKω := ccc_aleph1In_eq M _ (hccc _ _) hK
-  have hGω := ccc_aleph1In_eq M _ (hccc _ _) hG
+  have hKω := ccc_aleph1In_eq M _ (hccc α (B.index_lt hα)) hK
+  have hKω' : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := hKω
+  have hGω := ccc_aleph1In_eq M _ (hccc _ B.index_top) hG
   -- the names have the same values in both extensions
   have hval {D τ : ZFSet.{u}} (h : ∀ k ∈ D, ∀ t ∈ apply τ k, t ∈ fsDomain M.carrier α) :
       nameValue D τ (genericSet (B.poset (B.index_lt hα)) (B.res G α)) =
-        nameValue D τ (genericSet (B.poset B.index_top) G) := by
+        nameValue D τ (genericSet
+          (fsIterPoset M.carrier B.f B.mem B.func (aleph2In M.carrier) B.index_top) G) := by
     refine ZFSet.ext fun k ↦ mem_ocaVal.trans (Iff.trans ?_ mem_ocaVal.symm)
     refine and_congr_right fun hk ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
     rw [mem_genericSet hK.subset, mem_genericSet hG.subset]
@@ -211,7 +213,7 @@ theorem exists_iteration (M : CTM.{u}) (hGCH : GCHIn M.carrier) {tag maBook ocaB
   obtain ⟨H, hH, hHs, -, -, hHd, hHm⟩ := fsIter_stage_generic_filter M B.mem B.func hα
     ((B.good_iff hα).mpr fun K hK ↦ (hans K hK).ccc) hG
   obtain ⟨J, hJ, hJs, hJu, hJA⟩ := hem.exists_clique hKG (hGω.trans hKω.symm) he hH
-    (hKω.symm ▸ hHs) hHd (by rwa [hKω])
+    (hKω.symm ▸ hHs) hHd (by rwa [hKω'])
   rw [hGω] at hJs
   exact exists_homogeneous hx hxf hJ hJs hJu fun ξ hξ η hη hne ↦
     (sectionPair_iff (fun y hy ↦ (mem_omegaFunsIn.mp hy).2) ZFSet.sep_subset ZFSet.sep_subset hxf
