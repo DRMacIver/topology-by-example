@@ -325,5 +325,41 @@ space [answers TBE-OP-7892](../../../lean/TopologyByExample/OpenProblems/Resolve
 The earlier CH award stands. Evgenii Pavlov's equivalence with
 TBE-OP-8566 now gives a positive answer there as well.
 
+## Filters, compact cubes and selections
+
+A [filter in Cantor space](../../../content/spaces/cantor-gap-filter/index.md)
+has the ω-Menger property. The covers by membership in one of the
+coordinates beyond a given threshold defeat every Hurewicz selection.
+Allowing countable deletions preserves ω-Menger, makes every compact
+subset finite and leaves the identity onto the original space continuous.
+This gives a k-Menger example failing both projective Hurewicz selection
+and projective σ-compactness.
+
+Two compact [Boolean cubes with restrictions on prefixes](../../../content/spaces/binary-prefix-cube/index.md)
+or [omitted labels](../../../content/spaces/omitted-label-cube/index.md)
+are sequentially pseudocompact and fail the selective property.
+Together with sums and cones they contribute twelve further complete
+compact Hausdorff profiles. The compact Hausdorff slice now has 82
+witnessed profiles out of 439. Across all 83 coordinates the projection
+has 576 irredundant prime clauses, 718,264,653 candidates and 1,198
+complete profiles with witnesses. Before conditional search, the twelve
+impossible premise pairs remain and the remaining counts are as follows.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,062 | 53,925 | 199 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 97,594 | 1,154,533 | 13,249 |
+| Two, negative conclusion | 11,364 | 1,252,294 | 1,718 |
+
+The conditional search on outstanding questions gave the
+[negative answer to TBE-OP-8081 under PFA](../../../lean/TopologyByExample/OpenProblems/Resolved/ZeroDimensionalMetacompactPFA.lean).
+Hereditary separability gives countable spread. With regularity,
+Todorčević's theorem under PFA gives hereditary Lindelöfness, hence
+perfect normality and countable metacompactness. Together with the
+earlier example under diamond this settles both consistency directions.
+The negative direction uses consistency relative to a supercompact
+cardinal. Repeating the search after recording it gave no further leads.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

@@ -196,6 +196,22 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   and `FilteredInterval` complement `Theorems/HClosedBasis`, `FeebleBase`
   and `ClopenNetwork` on covering and separation properties.
 
+* `Spaces/CantorGapFilter` and `Operators/RefinedSelectionProducts` separate
+  Menger-type selections from Hurewicz selections. `Spaces/ArrayCube`,
+  `ArrayCubeSelections`, `ArrayCubeTests`, `PrefixCube`, `OmissionCube` and
+  `Theorems/UniformConeAlmostP` study sequences in compact spaces.
+* `Theorems/SmallDiagonalDiscreteTest`, `SmallDiagonalSupport` and
+  `SmallDiagonalClopen` apply to `Spaces/LadderPaired`, `LadderThin`,
+  `LadderSparse`, `LadderWitness` and `CofiniteCosmall`.
+* `Theorems/SeparableSubmaximalDiscrete`, `DiscreteDevelopability`,
+  `SigmaPointFiniteMetacompact`, `LocallyCountableDiscreteBase`,
+  `QuasiHClosedClopens` and `WeaklyLindelofIsolated` concern covers
+  and bases. See `Spaces/FinitelyLabelledLine`, `CountablePrefixTests`
+  and `CofiniteRowsApex`.
+* `Operators/KatetovStars`, `KatetovClopen`, `KatetovCozero` and
+  `Theorems/LocallyCountableStars` give tests for `Spaces/KatetovPowerSet`,
+  `CountableTraces`, `CountableTracesStars`, `LimitRows` and `KatetovLimitRows`.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the
