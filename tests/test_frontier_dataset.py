@@ -523,6 +523,11 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert all("role" not in prop for prop in json.loads(files["properties.json"]))
     assert files["CANARY.txt"].startswith(b"tbe-eval-frontier-questions-canary:")
     assert manifest["question_count"] == 2
+    citation = files["CITATION.bib"].decode()
+    assert citation.startswith(f"@misc{{{root},")
+    assert "title = {{" + manifest["title"] + "} (v1.0.0)}" in citation
+    assert manifest["git_commit"] in citation
+    assert "https://topologybyexample.com/evaluations/frontier-questions/" in citation
 
     # The manifest is not its own trust anchor. Check the exact files and all representations.
     (exp_dir / "questions.csv").write_text("id,order_rank,query,statement_prose\n")
@@ -640,8 +645,9 @@ def _make_eval_fixture(tmp_path: Path, *, sha_override: str | None = None, versi
         id="TEST-0001", order_rank=1, literals=["a", "~b"], query="exists(x, a(x) & ~b(x))",
         statement_prose="A and not B?", lean_statement="P ∧ ¬ Q", lean_imports=["Test"], topics=[],
     )
-    for name in ("README.md", "LICENSE", "CITATION.bib"):
+    for name in ("README.md", "LICENSE"):
         (src / name).write_text("test\n")
+    (src / "CITATION.bib").write_text(f"@misc{{sample-v{version}, title = {{Sample}}}}\n")
     (src / "CANARY.txt").write_text(canary + "\n")
     (src / "properties.json").write_text(json.dumps([{"id": "a"}, {"id": "b"}]))
     (src / "questions.jsonl").write_text(json.dumps(question) + "\n")
@@ -726,8 +732,9 @@ def test_incremental_site_refreshes_evaluation_page_and_links(tmp_path):
     build_site(out, content, cfg, with_sources=False, incremental=True, cache_dir=tmp_path / "cache")
     assert hashlib.sha256(archive.read_bytes()).hexdigest() in page.read_text()
     assert (page.parent / archive.name).read_bytes() == archive.read_bytes()
-    assert (page.parent / "sample-eval.bib").is_file()
-    assert (page.parent / "tbe-eval-sample-eval-v1.0.0.bib").is_file()
+    citation = read_bundle(archive)[1]["CITATION.bib"]
+    assert (page.parent / "sample-eval.bib").read_bytes() == citation
+    assert (page.parent / "tbe-eval-sample-eval-v1.0.0.bib").read_bytes() == citation
     (root / "sample-eval/page.md").write_text("Revised description.")
     build_site(out, content, cfg, with_sources=False, incremental=True, cache_dir=tmp_path / "cache")
     assert "Revised description." in page.read_text()

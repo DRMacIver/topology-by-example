@@ -42,6 +42,7 @@ class EvaluationRelease:
     tarball_src: Path | None
     tarball_href: str  # site-relative href, e.g. evaluations/frontier-questions/tbe-eval-frontier-questions-v1.0.0.tar.gz
     bib_href: str
+    citation: str | None = None
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,11 @@ class EvaluationDataset:
         site_url: str = "https://topologybyexample.com",
     ) -> str:
         ver = version or self.version
+        # The versioned archive supplies the citation, including the exact
+        # source revision. Only a draft without an archive needs a fallback.
+        for release in self.versions:
+            if release.version == ver and release.citation:
+                return release.citation
         dt = date or self.date
         year = dt[:4]
         url = f"{site_url.rstrip('/')}/evaluations/{self.slug}/"
@@ -265,12 +271,19 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
                 raise EvaluationError(f"{manifest}: expected positive size_bytes and question_count")
             if tar_src and tar_src.stat().st_size != size_bytes:
                 raise EvaluationError(f"{manifest}: size_bytes mismatch for {rv_tar}")
-            if require_tarballs and tar_src:
+            citation = None
+            if tar_src:
                 internal, files = read_bundle(tar_src)
                 if (internal["question_count"] != q_count
                         or internal.get("zero_shadow") is not data["zero_shadow"]
                         or files["CANARY.txt"] != f"{canary}\n".encode()):
                     raise EvaluationError(f"{manifest}: inconsistent release metadata or canary")
+                try:
+                    citation = files["CITATION.bib"].decode("utf-8")
+                except UnicodeDecodeError as exc:
+                    raise EvaluationError(f"{manifest}: invalid citation encoding") from exc
+                if not citation.strip():
+                    raise EvaluationError(f"{manifest}: missing citation")
             tar_name = Path(rv_tar).name
             stem = tar_name.removesuffix(".tar.gz")
             versions.append(
@@ -285,6 +298,7 @@ def discover_evaluations(evals_dir: Path, *, require_tarballs: bool = False) -> 
                     tarball_src=tar_src,
                     tarball_href=f"evaluations/{slug}/{tar_name}",
                     bib_href=f"evaluations/{slug}/{stem}.bib",
+                    citation=citation,
                 )
             )
         versions.sort(key=lambda r: parse_semver(r.version), reverse=True)

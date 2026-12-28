@@ -277,7 +277,8 @@ is assumed unless the conditions imply it.
 
 Read one object per line in `questions.jsonl`. Use `literals` with the
 {np} definitions in `properties.json`, or read the same questions in
-`questions.csv`. Use `order_rank` for reproducible prefixes of the set.
+`questions.csv`. Use `order_rank`, the one-based position in the release,
+for reproducible prefixes of the set.
 For Lean 4, import the modules in `lean_imports` at the repository
 revision below, open `Cardinal Topology Filter Set`, and use
 `lean_statement` as the target proposition.
@@ -309,6 +310,8 @@ of a proposition does not resolve it.
 
 `manifest.json` records provenance, the BLAKE3 digest of the compiled
 pool and SHA-256 checksums for the seven other files.
+The [search procedure](https://github.com/DRMacIver/topology-by-example/tree/{commit}/notes/frontier-questions)
+describes how to rebuild the pool and repeat the checks.
 See `LICENSE` and `CITATION.bib` for reuse. Keep `CANARY.txt`
 with the dataset to help detect training contamination.
 
@@ -329,8 +332,16 @@ direction of David R. MacIver.
                    Copyright (c) 2026 David R. MacIver.\n";
 
     let citation = format!(
-        "@misc{{{id}-v{ver},\n  title = {{{title} (v{ver})}},\n  author = {{MacIver, David R. and {{Topology by Example}}}},\n  year = {{2026}},\n  note = {{Repository revision {commit}.}}\n}}\n",
-        id = cfg.dataset_id,
+        r#"@misc{{tbe-eval-{slug}-v{ver},
+  title = {{{{{title}}} (v{ver})}},
+  author = {{MacIver, David R. and {{Topology by Example contributors}}}},
+  year = {{2026}},
+  version = {{{ver}}},
+  url = {{https://topologybyexample.com/evaluations/{slug}/}},
+  note = {{Repository revision {commit}.}}
+}}
+"#,
+        slug = cfg.slug,
         ver = cfg.version,
         title = cfg.title,
         commit = cfg.git_commit,
