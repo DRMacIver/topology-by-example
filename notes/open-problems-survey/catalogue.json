@@ -25063,7 +25063,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 10.5, p. 39",
       "axioms_or_forcing_note": "Miller showed how to omit all orders below a given alpha < omega_1, leaving interior gaps in the Borel-order spectrum open.",
-      "status_notes": "Classic open problem on Borel-order spectra. Formalisation defect reported in issue #46 (0-based ordinal index required three predecessors below α, excluding Borel order 3) corrected on 2026-12-09: lowered the predecessor count below α from three to two (a₀ < a₁ < α), matching Borel order > 2 (i.e. ≥ 3).",
+      "status_notes": "Classic open problem on Borel-order spectra. Formalisation defect reported in issue #46 (0-based ordinal index required three predecessors below α, excluding Borel order 3) corrected on 2026-12-09: lowered the predecessor count below α from three to two (a₀ < a₁ < α), matching Borel order > 2 (i.e. ≥ 3). Under CH every such level is attained by Miller's construction, so the proposed gap cannot occur. Its positive consistency remains open.",
       "rank": 767,
       "id": "TBE-OP-0767"
     },
@@ -53126,7 +53126,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Question 10.5, p. 39",
       "axioms_or_forcing_note": "Related to upper bounds on the set of attained countable Borel orders.",
-      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X).",
+      "status_notes": "Surviving open problem. Lean statement corrected 2026-12-09 (reported in issue #46): the exact Borel order was off by one (the Lean hierarchy level n is Sigma^0_(n+1), so order n meant Miller's ord(X) = n + 1); the numerals now denote Miller's ord(X). Miller's construction gives exact order four under CH, ruling out a maximum finite order of three in that case. Positive consistency remains open.",
       "rank": 1760,
       "id": "TBE-OP-1760"
     },
