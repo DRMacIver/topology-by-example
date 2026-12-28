@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0866
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalCube.op0866_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH choose characters of the rational direct sum of rank ℵ₁ so every infinite subset
+  is dense on some tail and the integer generators realize all countable initial
+  projections. Closing a countable initial segment under the thresholds for the finite tests
+  gives countable compactness and countable tightness for every intermediate subgroup
+  between the integral and rational sums. The integral sum is free abelian of rank
+  continuum. The ZFC question remains open.

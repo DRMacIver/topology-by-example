@@ -27860,7 +27860,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.12, p. 691",
       "axioms_or_forcing_note": "ZFC (distinct from 9.12.4 without countable tightness, which was resolved in 2026 via groups without convergent sequences).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under CH the free abelian group of rank continuum admits a countably compact Hausdorff group topology of countable tightness. The ZFC question remains open.",
       "rank": 866,
       "id": "TBE-OP-0866"
     },
@@ -71001,7 +71001,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 17(i), p. 392",
       "axioms_or_forcing_note": "ZFC open; consistent examples exist (even with D(G) not in P).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have maximal divisible subgroup isomorphic to the additive rationals. The ZFC question remains open.",
       "rank": 2394,
       "id": "TBE-OP-2394"
     },
@@ -71116,7 +71116,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 17(ii), p. 392",
       "axioms_or_forcing_note": "ZFC open; consistent examples exist (even with R(H) not in P).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have reduced quotient isomorphic to the additive integers. The ZFC question remains open.",
       "rank": 2398,
       "id": "TBE-OP-2398"
     },
