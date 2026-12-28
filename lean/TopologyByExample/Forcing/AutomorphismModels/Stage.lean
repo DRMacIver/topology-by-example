@@ -165,12 +165,12 @@ end Numbers
 
 /-- Derive definability over a transitive model from the shape of a predicate. The first list gives
 rules for the relations, the second one definable terms. -/
-syntax "adef" "[" term,* "]" ("[" term,* "]")? : tactic
+syntax "autdef" "[" term,* "]" ("[" term,* "]")? : tactic
 
 open Lean in
 macro_rules
-| `(tactic| adef [$hs,*]) => `(tactic| adef [$hs,*] [])
-| `(tactic| adef [$hs,*] [$ts,*]) => do
+| `(tactic| autdef [$hs,*]) => `(tactic| autdef [$hs,*] [])
+| `(tactic| autdef [$hs,*] [$ts,*]) => do
   let rules ← hs.getElems.mapM fun h ↦
     `(tactic| with_reducible first | refine $h ?_ ?_ ?_ | refine $h ?_ ?_ | refine $h ?_)
   let terms ← ts.getElems.mapM fun h ↦ `(tactic| shifted $h)
@@ -231,7 +231,7 @@ theorem TowerIn.extends (ht : TowerIn N t) (hi : Term N i) (hi' : Term N i') :
     DefinablePred N (fun ρ ↦ Extends (cond t (i ρ)) (cond t (i' ρ))) := by
   have h : DefinablePred N (fun ρ ↦ (∀ n, n ∈ (cond t (i' ρ)).1 → n ∈ (cond t (i ρ)).1) ∧
       ∀ n, n ∈ (cond t (i' ρ)).1 → (n ∈ (cond t (i ρ)).2 ↔ n ∈ (cond t (i' ρ)).2)) := by
-    adef [ht.mem_dom, ht.mem_val] [hi, hi']
+    autdef [ht.mem_dom, ht.mem_val] [hi, hi']
   exact h
 
 theorem NameIn.yes_def {Y : Name} (hY : NameIn N t Y) (hi : Term N i) (hj : Term N j) :
@@ -260,14 +260,14 @@ theorem NameIn.shift {Y : Name} (hY : NameIn N t Y) {ρ : Set ℕ} (hρ : ρ.Fin
 theorem TowerIn.real_dom (ht : TowerIn N t) (k : ℕ) : Real N (t k).1 := by
   have h1 {a b : (ℕ → ZFSet.{u}) → ℕ} :=
     rel_real (P := fun k n ↦ n ∈ (t k).1) ht.dom (a := a) (b := b)
-  have : Real N {n | n ∈ (t k).1} := STerm.real (by adef [h1])
+  have : Real N {n | n ∈ (t k).1} := STerm.real (by autdef [h1])
   exact this
 
 theorem real_inter {A B : Set ℕ} (hA : Real N A) (hB : Real N B) : Real N (A ∩ B) :=
   STerm.real (.inter (.const hA) (.const hB))
 
 theorem real_symmDiff {A B : Set ℕ} (hA : Real N A) (hB : Real N B) : Real N (symmDiff A B) := by
-  have : Real N {n | ¬ (n ∈ A ↔ n ∈ B)} := STerm.real (by adef [])
+  have : Real N {n | ¬ (n ∈ A ↔ n ∈ B)} := STerm.real (by autdef [])
   convert this using 1
   ext n
   simp only [mem_symmDiff, mem_ofPred_eq]
@@ -282,14 +282,14 @@ theorem TowerIn.follow_def (ht : TowerIn N t) (hE : Real N E) (he : Real N e) (h
       ∀ q : Idx, Extends (cond t q) (cond t (i ρ)) → k ρ ∈ (cond t q).1 →
         (Y.yes (cond t q) (j ρ) → k ρ ∈ (cond t q).2) ∧
         (Y.no (cond t q) (j ρ) → k ρ ∉ (cond t q).2)) := by
-    adef [ht.mem_dom, ht.mem_val, ht.extends, hY.yes_def, hY.no_def] [hi, hm, hk, hj]
+    autdef [ht.mem_dom, ht.mem_val, ht.extends, hY.yes_def, hY.no_def] [hi, hm, hk, hj]
   refine h.of_iff fun ρ _ ↦ ?_
   simp only [follow, Follows, forall_cond ht.sub, mem_ofPred_eq]
 
 private theorem TowerIn.trace_def (ht : TowerIn N t) (hE : Real N E) (hi : Term N i)
     (hi' : Term N i') : DefinablePred N (fun ρ ↦ ∀ n, n ∈ E →
       (n ∈ (cond t (i ρ)).1 ↔ n ∈ (cond t (i' ρ)).1)) := by
-  adef [ht.mem_dom] [hi, hi']
+  autdef [ht.mem_dom] [hi, hi']
 
 private theorem TowerIn.fit_def (ht : TowerIn N t) (hi : Term N i) (hn : Term N n)
     (hj : Term N j) : DefinablePred N (fun ρ ↦ n ρ ∈ (cond t (i ρ)).1 →
@@ -375,7 +375,7 @@ private theorem TowerIn.eq_def (ht : TowerIn N t) (hi : Term N i) (hi' : Term N 
     DefinablePred N (fun ρ ↦ cond t (i' ρ) = cond t (i ρ)) := by
   have h : DefinablePred N (fun ρ ↦ (∀ n, n ∈ (cond t (i' ρ)).1 ↔ n ∈ (cond t (i ρ)).1) ∧
       ∀ n, n ∈ (cond t (i' ρ)).2 ↔ n ∈ (cond t (i ρ)).2) := by
-    adef [ht.mem_dom, ht.mem_val] [hi, hi']
+    autdef [ht.mem_dom, ht.mem_val] [hi, hi']
   exact h.of_iff fun ρ _ ↦ by rw [Prod.ext_iff, Set.ext_iff, Set.ext_iff]
 
 private theorem TowerIn.shiftQuad_def (ht : TowerIn N t) {Δ : Set ℕ} (hΔ : Real N Δ)
@@ -411,11 +411,11 @@ variable {N : Set ZFSet.{u}} [TransitiveModel N] {t : ℕ → Cond} {E e : Set �
 theorem TowerIn.real_follow (ht : TowerIn N t) (hE : Real N E) (he : Real N e)
     (hY : NameIn N t Y) (i : Idx) (m : ℕ) :
     Real N {p : ℕ × ℕ | p.2 ∈ follow (range t) E e Y (cond t i) m p.1} :=
-  STerm.real (by adef [ht.follow_def hE he hY (.const i) (.const m)])
+  STerm.real (by autdef [ht.follow_def hE he hY (.const i) (.const m)])
 
 theorem TowerIn.real_idle (ht : TowerIn N t) (hE : Real N E) (he : Real N e) (hY : NameIn N t Y)
     (i : Idx) (m : ℕ) : Real N (idle (range t) E e Y (cond t i) m) :=
-  STerm.real (by unfold idle; adef [ht.follow_def hE he hY (.const i) (.const m)])
+  STerm.real (by unfold idle; autdef [ht.follow_def hE he hY (.const i) (.const m)])
 
 theorem TowerIn.real_idleYes (ht : TowerIn N t) (hE : Real N E) (he : Real N e)
     (hY : NameIn N t Y) (i : Idx) (m : ℕ) :
@@ -423,13 +423,13 @@ theorem TowerIn.real_idleYes (ht : TowerIn N t) (hE : Real N E) (he : Real N e)
   have h := ht.real_idle hE he hY i m
   have : Real N {j | j ∈ idle (range t) E e Y (cond t i) m ∧
       ∃ q : Idx, Extends (cond t q) (cond t i) ∧ Y.yes (cond t q) j} :=
-    STerm.real (by adef [ht.extends, hY.yes_def])
+    STerm.real (by autdef [ht.extends, hY.yes_def])
   simpa only [idleYes, exists_cond_iff ht.sub] using this
 
 theorem TowerIn.hit_mem (ht : TowerIn N t) {A B : Set ℕ} (hA : Real N A) (hB : Real N B) (k : ℕ) :
     hit (range t) B A k ∈ condFamilies N t := by
   have : Real N {i : Idx | ∃ n, n ∈ B ∧ k ≤ n ∧ n ∈ (cond t i).1 ∧
-      ¬ (n ∈ (cond t i).2 ↔ n ∈ A)} := STerm.real (by adef [ht.mem_dom, ht.mem_val])
+      ¬ (n ∈ (cond t i).2 ↔ n ∈ A)} := STerm.real (by autdef [ht.mem_dom, ht.mem_val])
   refine ⟨fun _ h ↦ h.1, ?_⟩
   simpa only [hit, mem_ofPred_eq, cond_mem, true_and] using this
 
@@ -444,7 +444,7 @@ theorem TowerIn.clash_mem (ht : TowerIn N t) {G G' : ℕ → Set ℕ}
   have : Real N {q : Idx | ∃ j, k ≤ j ∧ ∃ i i', j ∈ G i ∧ j ∈ G' i' ∧ i ∈ (cond t q).1 ∧
       i' ∈ (cond t q).1 ∧
         ¬ (j ∈ A ↔ (i ∈ (cond t q).2 ↔ (i' ∈ (cond t q).2 ↔ i' ∈ Δ)))} :=
-    STerm.real (by adef [h1, h2, ht.mem_dom, ht.mem_val])
+    STerm.real (by autdef [h1, h2, ht.mem_dom, ht.mem_val])
   refine ⟨fun _ h ↦ h.1, ?_⟩
   simpa only [clash, mem_ofPred_eq, cond_mem, true_and] using this
 
@@ -479,7 +479,7 @@ theorem TowerIn.settle_mem (ht : TowerIn N t) (hE : Real N E) (he : Real N e) {Z
         ∀ q' : Idx × Idx × Idx × Idx, quad t q' ∈ linkedPoset (range t) E →
           (∀ k, Extends (quad t q' k) (quad t q k)) →
             ∀ j, j ∈ e → m ≤ j → ¬ Violates Z j (quad t q'))} :=
-    STerm.real (by adef [ht.linked_def hE, ht.extendsQuad_def, hv])
+    STerm.real (by autdef [ht.linked_def hE, ht.extendsQuad_def, hv])
   have hr (q : Idx × Idx × Idx × Idx) : Respects (range t) E e Z m (quad t q) ↔
       ∀ q' : Idx × Idx × Idx × Idx, quad t q' ∈ linkedPoset (range t) E →
         (∀ k, Extends (quad t q' k) (quad t q k)) →
@@ -539,7 +539,7 @@ theorem TowerIn.groundQuads (ht : TowerIn N t) (hE : Real N E)
           Term N (fun ρ ↦ f (q ρ))) :
         Real N {q | quad t q ∈ linkedPoset (range t) E ∧
           ∃ m, ∀ n, m ≤ n → n ∈ (t l).1 → n ∈ (cond t (f q)).1} :=
-      STerm.real (by adef [ht.linked_def hE, ht.mem_dom, hf])
+      STerm.real (by autdef [ht.linked_def hE, ht.mem_dom, hf])
     simp only [← hs] at key
     fin_cases k
     · exact key (f := fun q ↦ q.1) fun h ↦ h.fst
