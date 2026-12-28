@@ -123,11 +123,13 @@ theorem UnionStage.val_mem (h : UnionStage S R T hξ) (hK : Model M.carrier θ K
     exact ⟨_, ⟨r, hr, hz, rfl⟩, (eval_le hrp hξ hx hG (hsub _ hr)).2,
       γ, hγ, hg G hG (hsub _ hr)⟩
 
-/-- A countable support iteration consisting entirely of union stages has masters. -/
-theorem hasMasters_of_unions (ho : TopName S o) (hT : IsStationaryIn M.carrier T)
-    (R : Requirement.{u}) (h : ∀ ξ (hξ : ξ ∈ κ), UnionStage S R T hξ) :
-    HasMasters (full S) := by
-  refine hasMasters_of_decisions ho hT R (fun ξ hξ ↦ (h ξ hξ).dense) fun θ K hK hKT U hU hdec ↦ ?_
+/-- A directed family deciding the bounds cofinally has a lower bound whenever the height
+of its model is in the set on which all iterands admit unions. -/
+theorem lower_of_unions (h : ∀ ξ (hξ : ξ ∈ κ), UnionStage S R T hξ)
+    (hK : Model M.carrier θ K) (hKT : Model.height M.carrier K ∈ T)
+    (hU : DirectedMeeting (full S) K U)
+    (hdec : ∀ ξ ∈ K, ∀ hξ : ξ ∈ κ, DecidesBelow S R K U hξ) :
+    ∃ q, ∀ p ∈ U, (full S).Le q p := by
   have hpP {p} (hp : p ∈ U) := (ZFSet.mem_inter.mp (hU.sub hp)).1
   have hpK {p} (hp : p ∈ U) := (ZFSet.mem_inter.mp (hU.sub hp)).2
   have hD : dom (ZFSet.sUnion U) ⊆ K := fun ξ hξ ↦ by
@@ -139,5 +141,12 @@ theorem hasMasters_of_unions (ho : TopName S o) (hT : IsStationaryIn M.carrier T
     (isCountableIn_of_subset (dom_mem (sUnion_mem hU.mem)) hK.elem.1 hD hK.elem.2.1)
     (fun ξ hξ _ ↦ (h ξ hξ).union_mem hU) fun ξ hξ hd _ ↦
       (h ξ hξ).val_mem hK hKT (hD hd) hU (hdec ξ (hD hd) hξ)
+
+/-- A countable support iteration consisting entirely of union stages has masters. -/
+theorem hasMasters_of_unions (ho : TopName S o) (hT : IsStationaryIn M.carrier T)
+    (R : Requirement.{u}) (h : ∀ ξ (hξ : ξ ∈ κ), UnionStage S R T hξ) :
+    HasMasters (full S) :=
+  hasMasters_of_decisions ho hT R (fun ξ hξ ↦ (h ξ hξ).dense)
+    fun _ _ hK hKT _ hU ↦ lower_of_unions h hK hKT hU
 
 end TopologyByExample.Forcing.NoNewReals
