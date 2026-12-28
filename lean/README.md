@@ -176,6 +176,62 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `CocountableFiniteRecords`, `KatetovGolombPower`, `JoinedGolomb`,
   `JoinedGolombExamples` and `JoinedGolombPaths`.
 
+* `Spaces/PowerThreshold` gives sums of Michael lines separating
+  Lindelöfness of the square, all finite powers and the countable power.
+  `Operators/RefinedLindelofProducts` allows countable deletions in one
+  factor of a Lindelöf product.
+* `Theorems/SmallDiagonalSplitting`, `SmallDiagonalTree`,
+  `DeltaSmallCompactSets`, `SmallDiagonalSigmaDiscrete` and
+  `SmallDiagonalNodec` bound the size of compact subspaces.
+  `Operators/CofiniteRowDiscreteCovers`, `LargePrivateExtension`,
+  `LargePrivateDiagonal`, `LargePrivateTests`, `LargePrivateReflection`,
+  `LayeredSheets` and `LayeredSheetMaps` study discrete covers and images.
+* `Theorems/WedgeDiagonals`, `WedgeSmallDiagonal`, `WedgeNetworks` and
+  `WedgePathComponents` apply to `Spaces/WedgeRoyLattice`.
+  `Operators/DenseAttachmentIsolated` and `DenseAttachmentRetracts` supply
+  examples in `Spaces/DenseAttachmentExamples`. See also
+  `Spaces/SplitCocountableRows`.
+* `Operators/KatetovSequences`, `KatetovPaths`, `KatetovHomology`,
+  `KatetovReflections` and `KatetovOrbits` study Katětov extensions.
+  `Spaces/KatetovLabels`, `GolombTriangle`, `LabelSquare`, `MarkedInterval`
+  and `FilteredInterval` complement `Theorems/HClosedBasis`, `FeebleBase`
+  and `ClopenNetwork` on covering and separation properties.
+
+* `Spaces/CantorGapFilter` and `Operators/RefinedSelectionProducts` separate
+  Menger-type selections from Hurewicz selections. `Spaces/ArrayCube`,
+  `ArrayCubeSelections`, `ArrayCubeTests`, `PrefixCube`, `OmissionCube` and
+  `Theorems/UniformConeAlmostP` study sequences in compact spaces.
+* `Theorems/SmallDiagonalDiscreteTest`, `SmallDiagonalSupport` and
+  `SmallDiagonalClopen` apply to `Spaces/LadderPaired`, `LadderThin`,
+  `LadderSparse`, `LadderWitness` and `CofiniteCosmall`.
+* `Theorems/SeparableSubmaximalDiscrete`, `DiscreteDevelopability`,
+  `SigmaPointFiniteMetacompact`, `LocallyCountableDiscreteBase`,
+  `QuasiHClosedClopens` and `WeaklyLindelofIsolated` concern covers
+  and bases. See `Spaces/FinitelyLabelledLine`, `CountablePrefixTests`
+  and `CofiniteRowsApex`.
+* `Operators/KatetovStars`, `KatetovClopen`, `KatetovCozero` and
+  `Theorems/LocallyCountableStars` give tests for `Spaces/KatetovPowerSet`,
+  `CountableTraces`, `CountableTracesStars`, `LimitRows` and `KatetovLimitRows`.
+
+* `Theorems/StrategicLindelof` proves productive and powerful Lindelöfness
+  from the Menger game. The filter criteria in `FilterLindelof` also
+  apply in `AlsterProducts` and `LindelofRelativePowers`. See
+  `LuzinHurewicz`, `CrowdedLuzin`, `UncountablePairColour`,
+  `PracompactDiagonal` and `StrongStarExtent` for applications of
+  category and cardinal bounds.
+* `Spaces/DenseIntervalTips`, `DenseIntervalStars`, `DenseIntervalDiagonal`
+  and `CountableTracesDiagonal` complement `Operators/KatetovDiagonal`.
+  `Spaces/FlaggedCube`, `FlaggedAlmostP` and `FlaggedSelections` study
+  sequence selection in compact almost P-spaces.
+* `Operators/PrivateLoops`, `UncountableDuplicateGroups` and `SequenceWedge`
+  concern connectedness and homotopy. See `Spaces/SequenceWedgeExamples`,
+  `CofiniteBranchTree`, `CofiniteRowsApexCut`, `PartialFunctionLine` and
+  `TraceQColours` and the tests `Theorems/IsolatedCozero` and
+  `SubmaximalPunctiform`.
+* `Theorems/ClosedCoverRefinements` gives countable closed union
+  theorems. `Operators/DiscreteTailCovers` and `DiscreteTailDiagonals`
+  transfer cover and diagonal properties.
+
 ### Quadratic dynamics and plane continua
 
 * [The Mandelbrot set](TopologyByExample/Spaces/MandelbrotSet.lean) defines the

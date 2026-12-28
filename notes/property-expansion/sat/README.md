@@ -101,6 +101,14 @@ by a known literal of the space. If the remaining clauses coincide, the
 two theories have exactly the same completions of that profile. The search
 checks these clauses jointly, including deductions that require a case split.
 
+With `--split`, the audit also writes `slice-evidence.tsv`. Each entry
+refers to a data row of `slice.csv`, numbered from one after the header.
+The search includes all the signs in that row and the positive split
+properties together. A partial example or a pair of different examples
+covering complementary sets of coordinates does not suffice. A
+conditional exclusion applies only under the stated assumptions.
+The `status` field of `slice.csv` still records direct witnesses in ZFC.
+
 The [projection](../../../src/topology_by_example/sat_projection.py)
 forgets one variable at a time. If its incident clauses are $x\lor A_i$
 and $\neg x\lor B_j$, the remaining assignment extends precisely when

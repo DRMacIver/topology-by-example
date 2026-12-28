@@ -281,5 +281,124 @@ Counting the original theory on the projected variables gives the same
 totals. No further solution appeared among the outstanding assignment
 or individual value questions.
 
+## Products, countable deletions and small diagonals
+
+Two sums of Michael lines answer six of the outstanding one-premise
+questions. [Three lines](../../../content/spaces/three-michael-lines/index.md)
+have Lindelöf square and deleted square and a non-Lindelöf cube. Both
+square conditions therefore fail to imply either ω-Lindelöfness or
+powerful Lindelöfness. With [countably many lines](../../../content/spaces/countably-many-michael-lines/index.md)
+all finite powers are Lindelöf and the countable power is not.
+[Countable deletions](../../../content/theorems/cocountable-refinement-omega-lindelof.md)
+preserve the finite-power property, and the original countable power
+is an image of the refined one. All countable subsets are now closed,
+so this also gives a $k$-Lindelöf example.
+
+The compact small-diagonal argument
+[splits uncountable sets](../../../content/theorems/compact-small-diagonal-splitting.md)
+into two uncountable pieces with disjoint closures. Iteration gives
+a continuum lower bound. We obtain countable compact subsets under
+each of the additional hypotheses Δ, σ-discreteness and nodec.
+The [marked interval](../../../content/spaces/marked-interval/index.md)
+and the [filtered partition](../../../content/spaces/filtered-interval/index.md)
+separate H-closedness from covering and selection properties.
+
+The ZFC audit with these examples, before the conditional pass, gave
+the following counts. Of the 3,240 pairs, 12 are impossible.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,062 | 53,922 | 202 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 97,546 | 1,154,394 | 13,436 |
+| Two, negative conclusion | 11,363 | 1,252,211 | 1,802 |
+
+The projection has 566 clauses and 722,463,711 candidates. Examples
+realise 1,179 assignments, including 70 of the 439 compact Hausdorff
+assignments.
+
+The audit of 349 outstanding existence questions and 15 individual
+values returned one exact match. The ZFC group in Deklan Webster's
+solution of TBE-OP-9221 is hereditarily Lindelöf and has uncountable
+tightness. Regularity implies perfect normality here, so the underlying
+space [answers TBE-OP-7892](../../../lean/TopologyByExample/OpenProblems/Resolved/LindelofGroupTightness.lean).
+The earlier CH award stands. Evgenii Pavlov's equivalence with
+TBE-OP-8566 now gives a positive answer there as well.
+
+## Filters, compact cubes and selections
+
+A [filter in Cantor space](../../../content/spaces/cantor-gap-filter/index.md)
+has the ω-Menger property. The covers by membership in one of the
+coordinates beyond a given threshold defeat every Hurewicz selection.
+Allowing countable deletions preserves ω-Menger, makes every compact
+subset finite and leaves the identity onto the original space continuous.
+This gives a k-Menger example failing both projective Hurewicz selection
+and projective σ-compactness.
+
+Two compact [Boolean cubes with restrictions on prefixes](../../../content/spaces/binary-prefix-cube/index.md)
+or [omitted labels](../../../content/spaces/omitted-label-cube/index.md)
+are sequentially pseudocompact and fail the selective property.
+Together with sums and cones they contribute twelve further complete
+compact Hausdorff profiles. The compact Hausdorff slice now has 82
+witnessed profiles out of 439. Across all 83 coordinates the projection
+has 576 irredundant prime clauses, 718,264,653 candidates and 1,198
+complete profiles with witnesses. Before conditional search, the twelve
+impossible premise pairs remain and the remaining counts are as follows.
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,062 | 53,925 | 199 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 97,594 | 1,154,533 | 13,249 |
+| Two, negative conclusion | 11,364 | 1,252,294 | 1,718 |
+
+The conditional search on outstanding questions gave the
+[negative answer to TBE-OP-8081 under PFA](../../../lean/TopologyByExample/OpenProblems/Resolved/ZeroDimensionalMetacompactPFA.lean).
+Hereditary separability gives countable spread. With regularity,
+Todorčević's theorem under PFA gives hereditary Lindelöfness, hence
+perfect normality and countable metacompactness. Together with the
+earlier example under diamond this settles both consistency directions.
+The negative direction uses consistency relative to a supercompact
+cardinal. Repeating the search after recording it gave no further leads.
+
+## Cover games, Luzin sets and countable products
+
+A winning strategy for the second player in the Menger game makes
+a space both [productively Lindelöf](../../../content/theorems/strategically-menger-implies-productively-lindelof.md)
+and [powerfully Lindelöf](../../../content/theorems/strategically-menger-implies-powerfully-lindelof.md).
+This resolves six implications at once, including the cases of
+2-Markov Menger and strategically k-Menger spaces. In fact an arbitrary
+[countable product of strategically Menger spaces](../../../content/theorems/strategically-menger-countable-products.md)
+is Lindelöf. The key is that at some history one can adjoin the unions
+of all possible next responses to a given proper countably complete
+filter and preserve both properties. Otherwise countably many bad
+moves per history would build a countable tree on which the strategy
+can be made to miss a point.
+
+[Luzin sets in perfect Polish spaces](../../../content/theorems/luzin-not-hurewicz.md)
+fail the Hurewicz property. This applies to six examples under CH and
+gives four failures of projective Hurewicz selection via the identity
+map from a countable-deletion refinement. On the
+[interval with extra points](../../../content/spaces/dense-interval-tips/index.md)
+small diagonal and strong star-compactness each depend on a category
+hypothesis. The [flagged cube](../../../content/spaces/flagged-prefix-cube/index.md)
+separates two sequential selection properties in the compact Hausdorff
+almost P case.
+
+Before the conditional search, 12 premise pairs are impossible and the
+other 3,228 have witnesses. The counts for individual conclusions are
+
+| Premises | Forced | Counterexample | Open |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,068 | 53,925 | 193 |
+| One, negative conclusion | 266 | 56,876 | 44 |
+| Two, positive conclusion | 97,601 | 1,155,021 | 12,754 |
+| Two, negative conclusion | 11,364 | 1,252,328 | 1,684 |
+
+The 576 clauses still give 718,264,653 candidates. Witnesses now fill
+1,204 profiles, including 84 of the 439 compact Hausdorff profiles.
+The catalogue scan on 347 outstanding existence questions and 15
+individual values found no further exact matches.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

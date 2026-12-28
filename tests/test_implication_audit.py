@@ -7,7 +7,7 @@ from itertools import combinations, product
 import pytest
 
 from topology_by_example.implication_audit import (
-    complete_profiles, implications, projection, report, witness, write_index,
+    complete_profiles, implications, projection, report, slice_evidence, witness, write_index,
 )
 from topology_by_example.pair_coverage import Answer, Theory, _counting_rules, record
 from topology_by_example.profile_dag import TheoryCNF
@@ -102,12 +102,26 @@ def test_counting_clause_remapping_and_complete_witnesses(tmp_path):
         assert complete_profiles(['a', 'b', 'c'], keys[:2], masks) == {}
         with pytest.raises(ValueError):
             complete_profiles(['a'], keys, {A: 1, NA: 1})
-        stats = projection(tmp_path, source, ['c'], ['a', 'b'], keys, masks, 4)
+        questions = {}
+        stats = projection(tmp_path, source, ['c'], ['a', 'b'], keys, masks, 4, slice_rows=questions)
         assert stats['complete'] == stats['slice_complete'] == 1
         assert stats['candidates'] == 6 and stats['slice_candidates'] == 2
         with (tmp_path / 'slice.csv').open() as f:
             assert list(csv.reader(f)) == [
                 ['status', 'example', 'c'], ['open', '', '0'], ['witness', 'ac', '1']]
+        assert list(questions) == [(A, B, NC), (A, B, C)]
+        assert questions[A, B, NC].unresolved
+        assert questions[A, B, C].examples == {'': 'ac'}
+        record(questions, theory, {'b_only': {B, NC}, 'partial': {A}}, 'x')
+        assert questions[A, B, NC].unresolved
+        record(questions, theory, {'all': {A, NC}}, 'y')
+        questions[A, B, NC].refutations['~y'] = ('rule',)
+        counts = slice_evidence(tmp_path / 'evidence.tsv', questions, questions)
+        assert counts == {'both conditional': 1, 'witness': 1}
+        with (tmp_path / 'evidence.tsv').open() as f:
+            assert list(csv.reader(f, delimiter='\t'))[1:] == [
+                ['1', 'both conditional', 'y', 'all', '~y', 'rule', '', ''],
+                ['2', 'witness', '', 'ac', '', '', '', '']]
 
 
 def test_joint_support_matches_exhaustive_full_profiles():
