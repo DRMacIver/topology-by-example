@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4542
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UncountableStratification.op4542
+points: 20
+notes: >-
+  At level β take open sets B such that every point whose first β + 1 assigned
+  neighbourhoods meet B in common belongs to B. Arbitrary unions within a level are closed.
+  Iterating the neighbourhood choice countably often and bounding the indices by regularity
+  gives a basis by κ-additivity. A stratification provides the assignment using the
+  singleton expansions. Strong zero-dimensionality is unnecessary.

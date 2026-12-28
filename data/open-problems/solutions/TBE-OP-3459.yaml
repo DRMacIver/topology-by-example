@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3459
+resolution: equivalent
+equivalent_to: TBE-OP-3060
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PerfectRefinements.op3459_iff_op3060
+points: 60
+notes: >-
+  On a perfectly normal target, the union of each layer of a weak refinement is an open Fσ.
+  For each closed piece, complete the layer to a cover using the original cover off the
+  piece. This leaves finite positive orders unchanged on that piece. The converse is
+  immediate. Whether these images are submetacompact remains open.
