@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2670
+resolution: proved
+date: '2026-12-27'
+contributor: Evgenii Pavlov
+github: ep599
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Matveev.op2670
+points: 60
+notes: >-
+  Yes in ZFC. Use the space of TBE-OP-1383. For each cover element
+  chosen at a boundary point select one permanent cube piece. Add
+  finitely many open sets per compact layer for a finite subcover.
+  These requirements use at most continuum many coordinates after
+  shrinking to basic cylinders. Sample densely on those coordinates
+  and extend by zero elsewhere. Finite selections per layer suffice,
+  and an unused coordinate separates the whole boundary from them.
