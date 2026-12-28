@@ -4,8 +4,8 @@ kind: implication
 hypotheses: [feebly-compact, second-countable]
 conclusion: countably-pracompact
 status: lean
-lean: TopologyByExample.FeeblyCompactSpace.countablyPracompact
-lean_proof: '@TopologyByExample.FeeblyCompactSpace.countablyPracompact X _ h2 h1'
+lean: TopologyByExample.FeeblyCompactSpace.pracompact_of_secondCountable
+lean_proof: '@TopologyByExample.FeeblyCompactSpace.pracompact_of_secondCountable X _ h2 h1'
 ---
 ## Statement
 

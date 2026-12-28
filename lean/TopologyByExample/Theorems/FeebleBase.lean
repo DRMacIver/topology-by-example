@@ -45,7 +45,7 @@ private theorem decide_open (B : ℕ → Set X) (ho : ∀ n, IsOpen (B n)) (n : 
     exact (he (hx.mono (inter_subset_inter_right _ hs))).elim
 
 /-- Every feebly compact second-countable space is countably pracompact. -/
-theorem countablyPracompact [SecondCountableTopology X] (h : FeeblyCompactSpace X) :
+theorem pracompact_of_secondCountable [SecondCountableTopology X] (h : FeeblyCompactSpace X) :
     CountablyPracompactSpace X := by
   cases isEmpty_or_nonempty X with
   | inl _ => exact ⟨univ, dense_univ, fun u _ ↦ isEmptyElim (u 0)⟩
