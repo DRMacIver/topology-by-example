@@ -114,9 +114,9 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 967 of the 1,414 questions.
-Of these, 599 follow from the rules and 368 have models of both signs. Two of the latter
-use a supercompact cardinal. Including drafts checked by a second reader gives 986.
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 968 of the 1,414 questions.
+Of these, 599 follow from the rules and 369 have models of both signs. All 968
+are settled without large cardinals. Including drafts checked by a second reader gives 986.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 The [signed implication audit](forcing/universe-implications.md) gives 84 implications and 1,251
 refutations from the Lean results, leaving 69 gaps up to contraposition.
@@ -142,7 +142,7 @@ A [separate iteration](forcing/topological-models/handoff.md#large-tower-number-
 gives A and B with large tower number, no Souslin tree and failure of Martin's axiom.
 In both [large tower family models](forcing/topological-models/handoff.md#chains-and-colourings)
 a chain meeting dense families gives T. The filling axiom yields Hp.
-For 291 of the remaining questions one sign is witnessed. For 156 neither sign is known.
+For 290 of the remaining questions one sign is witnessed. For 156 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

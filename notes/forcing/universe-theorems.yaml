@@ -1100,7 +1100,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_laver_tree_compactDenseSystem, profiles: [realised_laver, realised_laver_power], args: [X], also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.realised_laver_noTree_compactDenseSystem, profiles: [realised_laver_noTree, realised_laver_noTree_power], args: [X], also: 'C2, CD, BL'}
 - {theorem: TopologyByExample.Forcing.exists_ctm_properTreeAxiom, profile: realised_largeTowerNumber_tree, also: 'C2, PW', project: treeAxiom, supercompact: true}
-- {theorem: TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_points, profile: realised_largeTowerNumber_noTree, also: 'C2, TI, FP, SQ, US'}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_induced, profile: realised_largeTowerNumber_tree, args: [O], also: 'C2, US, AI', project: four}
+- {theorem: TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_induced, profile: realised_largeTowerNumber_noTree, args: [O], also: 'C2, US, AI, TI, FP, SQ', project: fourConditional}
 - {theorem: TopologyByExample.Forcing.realised_largeTowerNumber_noTree_sigmaCentredNSVTower, profile: realised_largeTowerNumber_noTree, also: 'C2, NS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_tree_smallHitting, profile: realised_hechler_qset_tree, also: 'C2, SH'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_qSet_noTree_smallHitting, profile: realised_hechler_qset_noTree, also: 'C2, SH'}

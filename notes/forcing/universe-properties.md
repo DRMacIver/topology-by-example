@@ -407,26 +407,26 @@ counts only profiles that force a sign. Run
 | T | 5 | 86 | 4 | 6 |
 | A | 42 | 23 | 30 (2†) | 6 |
 | B | 16 | 0 | 60 (1†) | 25 |
-| J | 27 (1†) | 66 | 4 | 4 |
+| J | 27 | 66 | 4 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
 | Hp | 39 | 22 | 28 | 12 |
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 74 (1†) | 2 | 20 | 5 |
-| Total | 368 (2†) | 599 | 291 (3†) | 156 |
+| Tr | 75 | 2 | 19 | 5 |
+| Total | 369 | 599 | 290 (3†) | 156 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 366 further pairs there are witnesses on both sides without a large cardinal
-hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
-Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
-This gives **965 settled pairs without the extra hypothesis and 967 including it**.
-Of the remaining 447 pairs, 291 have a witness on one side and 156 have neither.
-Three of the one-sided results also use a supercompact cardinal.
+For 369 further pairs there are witnesses on both sides. In particular the
+[Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
+gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
+This gives **968 settled pairs without a large cardinal hypothesis**.
+Of the remaining 446 pairs, 290 have a witness on one side and 156 have neither.
+Three of the one-sided results use a supercompact cardinal.
 Including drafts checked by a second reader brings the total to 986.
 
 A combination of all 27 properties needs all its values in one model.

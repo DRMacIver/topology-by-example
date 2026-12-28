@@ -15,15 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 366 | Two models of the same exact profile with opposite signs |
-| Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 291 | One model, including three conditional positive witnesses |
+| Independent | 369 | Two models of the same exact profile with opposite signs |
+| One sign known | 290 | One model, including three conditional positive witnesses |
 | Neither sign known | 156 | No witness recorded for either sign |
 
-The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **967 of 1,414**,
-or **965** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 447 gaps are. A fresh model in a column with one sign known
+All **968 of 1,414** settled questions have answers without a large
+cardinal assumption. Only three one-sided witnesses still need a
+supercompact cardinal. These give A and B with a Souslin tree and
+large tower number, and A with Martin's axiom. The
+[column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 446 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
@@ -56,7 +57,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 93 interpretation claims, 322 signed
-rules and 1,042 joint model claims. Each record must use the same existential
+rules and 1,043 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -337,6 +338,18 @@ axiom would give a selector eventually avoiding each member of the
 ground family. Apply the preserved property to its countably many finite
 modifications. For the partial selector meeting them all, change the finitely
 many agreements to obtain a disjoint modification, a contradiction.
+
+Reserve two disjoint reaching sets for Silver and Cohen forcing and
+a third for the construction of compact points. Both Silver and Cohen
+preserve the finite rows. The promise orders are $\sigma$-centred and
+hence preserve escaping pairs, as do the other iterands. The same
+extension now contains the unseparated steps giving J and satisfies
+the automorphism principle giving Tr. There is also a version with
+a Souslin tree. Omit the compact point and specialisation stages,
+using just Silver and Cohen forcing between tasks. All the orders
+then preserve a ground Souslin tree. This proves J and Tr in the
+tree case without the supercompact cardinal used for the simultaneous
+witness with A and B.
 
 ### Chains and colourings
 

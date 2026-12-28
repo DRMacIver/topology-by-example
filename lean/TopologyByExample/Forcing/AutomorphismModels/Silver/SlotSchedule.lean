@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.AutomorphismModels.Silver.Partner
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.Prepared
 public import TopologyByExample.Forcing.MeasuredModel.Slots.Escape
 public import TopologyByExample.Forcing.MeasuredTrees.Iterand
@@ -47,34 +48,12 @@ open PartitionForcing.SmallTrees
 
 variable {M : CTM.{u}} {A X : CSIterSpec M (aleph2In M.carrier)} {sh : Bool}
 
-/-- An iteration that can occupy the stages between the coding tasks. -/
-structure SlotPartner (sh : Bool) (A : CSIterSpec M (aleph2In M.carrier)) : Prop where
-  pic : Supplies A fun N Q ↦ IsPicIn N.carrier Q
-  small : Iterand.HasSmallNames A
-  escape : Supplies A fun N Q ↦ KeepsEscape N.carrier Q
-  souslin : sh = false → Supplies A PreservesSouslin
-
 /-- Laver forcing can occupy the free stages with either choice about Souslin trees. -/
 theorem slotPartner_laver : SlotPartner sh (laverIterSpec M) :=
   ⟨supplies_laver.mono fun _ _ h ↦ h ▸ isPicIn_laver,
     fun _ _ hcc hs _ hτ ↦ Iterand.small_niceName hcc hs hτ,
     supplies_laver.mono fun _ _ h ↦ h ▸ LaverHitting.laverPoset_keepsEscape,
     fun _ ↦ supplies_laver.mono fun N _ h ↦ h ▸ LaverAlternation.preservesSouslin_laver N⟩
-
-private theorem SlotPartner.mix {s : ZFSet.{u}} (hs : s ∈ M.carrier)
-    (hA : SlotPartner sh A) (hX : SlotPartner sh X) :
-    SlotPartner sh (ProperIteration.mix A X hs) :=
-  ⟨supplies_mix hs hA.pic hX.pic, .mix hs hA.small hX.small, supplies_mix hs hA.escape hX.escape,
-    fun h ↦ supplies_mix hs (hA.souslin h) (hX.souslin h)⟩
-
-private theorem SlotPartner.beside {U : ZFSet.{u}} (hU : U ∈ M.carrier)
-    (B : FarRelationRows.Book M) (hA : SlotPartner sh A) :
-    SlotPartner sh (ThinSets.besidePoints A B hU sh) := by
-  cases sh
-  · exact .mix _ hA hA
-  · have hf := ThinSets.filler_schedule (B := B)
-    exact .mix _ hA ⟨hf.pic, hf.small, hf.total.mono fun _ _ h ↦ h.rowPreserving.keepsEscape,
-      fun h ↦ nomatch h⟩
 
 /-- Structural facts about the iteration and the model obtained by forcing with it.
 The choice of partner determines the tests used for validity of all coding tasks. -/
@@ -130,15 +109,11 @@ theorem exists_slotRun_pair (R L : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.car
   let X := ThinSets.besidePoints A B (hu 2).1 sh
   let T := mix (R M) (mix (L M) X (available_mem hb)) (availableTagged_mem hb)
   let S := F.withSplitting hb T
-  have hs : SlotPartner sh (silverSpec M) :=
-    ⟨supplies_silver_isPicIn, silverSpec_small,
-      supplies_silver_rowPreserving.mono fun _ _ h ↦ h.keepsEscape,
-      fun _ ↦ supplies_silver_preservesSouslin⟩
   have hm : SlotPartner sh (measuredSpec M) :=
     ⟨supplies_measured_isPicIn, measuredSpec_small,
       supplies_measured_rowPreserving.mono fun _ _ h ↦ h.keepsEscape,
       fun _ ↦ supplies_measured_preservesSouslin⟩
-  have hA : SlotPartner sh A := .mix _ hs hm
+  have hA : SlotPartner sh A := .mix _ slotPartner_silver hm
   have hT : SlotPartner sh T := .mix _ (hR M) (.mix _ (hL M) (hA.beside _ B))
   have hAll : AllPic S := allPic_mix _ (F.supplies_isPicIn hb) hT.pic
   have hSm : (full S).P ⊆ PartitionForcing.Small M.carrier :=
@@ -163,10 +138,7 @@ theorem exists_slotRun_pair (R L : ∀ M : CTM.{u}, CSIterSpec M (aleph2In M.car
       ((SameStage.mix_right _ fun h ↦ hn (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp h).1).2).trans
         (.mix_right _ fun h ↦ hn (ZFSet.mem_sep.mp (ZFSet.mem_sep.mp h).1).2))
   obtain ⟨hl, hp⟩ := ThinSets.besidePoints_stages (hu 2).1 hg hstage
-  have hs : SameAtLimits S (silverSpec M) (U 0) := fun ξ hξ h ht ↦
-    (hl ξ hξ h (disj 0 2 (by decide) ξ ht)).trans (.mix_left _ ht)
-  have hm : SameAtLimits S (measuredSpec M) (U 1) := fun ξ hξ h ht ↦
-    (hl ξ hξ h (disj 1 2 (by decide) ξ ht)).trans (.mix_right _ (disj 1 0 (by decide) ξ ht))
+  obtain ⟨hs, hm⟩ := sameAtLimits_pair (hu 0).1 disj hl
   have hprep := Prepared.of_reaching hAll hM.ch he.stage hG
     (hu 0).2.1 (hu 1).2.1 hs hm supplies_measured_catching
   refine ⟨M, ι, r, Y, D, F, b, hb, T, G, hG, hM.gch rfl, hY, hD, hF, hx, hw,

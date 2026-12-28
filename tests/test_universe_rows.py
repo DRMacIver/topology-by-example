@@ -504,7 +504,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 366, "±†": 2, "+": 88, "+†": 3, "−": 200, "?": 156,
+        "Y": 108, "N": 491, "±": 369, "+": 88, "+†": 3, "−": 199, "?": 156,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 15
     report = StringIO()
@@ -538,6 +538,10 @@ def test_matrix_proofs(tables):
     rows = list(csv.DictReader(out))
     assert len({(r["profile"], r["property"]) for r in rows}) == len(rows) == 1414
     claims = {tool.joint_label(item): item for item in tables.joint}
+    conditional = {(r["profile"].split(".")[-1], r["property"]) for r in rows
+                   if "true" in (r["positive_supercompact"], r["negative_supercompact"])}
+    assert conditional == {("realised_largeTowerNumber_tree", p) for p in ("A", "B")} | {
+        ("realised_martinAxiom", "A")}
     for r in rows:
         exact = dict(u.literals(r["exact"]))
         assert exact == matrix.direct[r["profile"]]
@@ -755,11 +759,15 @@ def test_joint_families(tables):
                     F=True, Hp=True).items() <= model.items()
         assert set(lean.properties) <= model.keys()
         assert checks[key]["target"].count("∃") == 1
-    key = ("TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_points"
-           " (realised_largeTowerNumber_noTree)")
-    assert dict(C=True, O=True, Co=False, C2=True, TI=True, FP=True, SQ=True, US=True,
-                A=True, B=True).items() <= lean.realised[key].items()
-    assert checks[key]["target"].count("∃") == 1
+    for sh, tree in ((False, "tree"), (True, "noTree")):
+        key = ("TopologyByExample.Forcing.CompactPoints.exists_largeTowerNumber_induced"
+               f" (realised_largeTowerNumber_{tree})")
+        assert dict(C=True, O=sh, Co=False, C2=True, US=True, AI=True,
+                    J=True, Tr=True).items() <= lean.realised[key].items()
+        if sh:
+            assert dict(TI=True, FP=True, SQ=True, A=True, B=True).items() <= lean.realised[key].items()
+        assert not checks[key]["vars"]
+        assert checks[key]["target"].count("∃") == 1
     for cell, small in (("all_large", False), ("hechler", True)):
         key = ("TopologyByExample.Forcing.EfimovSpace.exists_ctm_refinedSplitting_noTree_of_splitting"
                f" (realised_{cell}_noTree)")
