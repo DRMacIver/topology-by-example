@@ -3,23 +3,23 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11716,
-  "total_modules": 82,
+  "total_problems": 11717,
+  "total_modules": 83,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 970,
+      "A": 971,
       "B": 5577,
       "C": 5073
     },
     "by_logical_type": {
       "Type C (Consistency)": 897,
-      "Type A (ZFC)": 10703,
+      "Type A (ZFC)": 10704,
       "Type B (Conditional)": 116
     },
     "by_provenance": {
-      "literature": 4875,
+      "literature": 4876,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1179,
+      "Wave 1 (OPIT I & II)": 1180,
       "Wave 3 (Monographs)": 1028,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
     },
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2632
+        "count": 2633
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -482,6 +482,11 @@
       "ProfileSplittingSubtree": {
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.ProfileSplittingSubtree",
+        "count": 1
+      },
+      "FilamentQuestion": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.FilamentQuestion",
         "count": 1
       }
     }
@@ -13015,8 +13020,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 37 (Prajs), Question 15, p. 352",
-      "axioms_or_forcing_note": "ZFC (central open dichotomy in the Prajs-Whittington filament classification; open only in Class III)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Refuted in ZFC for the single-filament formulation.",
+      "status_notes": "The single-filament alternative fails by Baire category, and the dyadic solenoid square also fails filament additivity. Both facts follow from results quoted in Prajs, pp. 350–351. The source allows a connected finite union of filaments through each pair. See TBE-OP-11767 for that formulation.",
       "rank": 343,
       "id": "TBE-OP-0343"
     },
@@ -64055,8 +64060,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 2, p. 7",
-      "axioms_or_forcing_note": "Dow conjectured that in some model of ZFC, N x X (for compact Hausdorff X) has remote points only if X has a nonempty open subset of countable cellularity.",
-      "status_notes": "Open (Dow Question 2 and accompanying conjecture).",
+      "axioms_or_forcing_note": "Dow conjectured that in some model of ZFC, N x X (for compact Hausdorff X) has remote points only if X has a nonempty open subset of countable cellularity. His 2003 example refutes this in ZFC.",
+      "status_notes": "Refuted in ZFC in the literature. Dow (Two results on special points, Fund. Math. 176, 2003, Theorem 2.5) constructs a compact nowhere ccc space X such that ℕ × X has a remote point, so the conjecture holds in no model. Only a counterexample under diamond for stationary systems and GCH is formalised here. The remaining half asks for a formal proof of the ZFC refutation.",
       "rank": 2145,
       "id": "TBE-OP-2145"
     },
@@ -336471,6 +336476,39 @@
       "id": "TBE-OP-11766",
       "literature_search": "A brief search on 2026-12-28 found the positive answer under the Suslin hypothesis and no answer in ZFC.",
       "follow_up_to": "TBE-OP-1648"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch18To37.PrajsHomogeneousFilamentAdditiveOrFiniteUnionConnected",
+      "lean_module": "TopologyByExample.OpenProblems.FilamentQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/FilamentQuestion.lean",
+      "lean_line": 27,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Filament additivity or connected finite unions of filaments",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 89,
+      "tier": "A",
+      "statement_prose": "In every homogeneous metric continuum, must either the union of each two intersecting filament subcontinua be filament or every two points lie in a connected finite union of filament subcontinua?",
+      "standing_assumptions": [
+        "Homogeneous metric continuum"
+      ],
+      "origin_authors": [
+        "J. R. Prajs",
+        "K. Whittington"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 37 (Prajs), definition (viii), p. 350 and Question 15, p. 352",
+      "axioms_or_forcing_note": "ZFC question about homogeneous metric continua.",
+      "status_notes": "The square of the dyadic solenoid refutes TBE-OP-0343 but satisfies the second alternative here. A horizontal axis through one point and a vertical axis through the other are filaments with connected union.",
+      "rank": 11720,
+      "id": "TBE-OP-11767",
+      "follow_up_to": "TBE-OP-0343",
+      "literature_search": "Checked the definition, product result and Question 15 in Prajs, pp. 350–352, and the related filament questions in the catalogue. Prajs reports a positive answer in his Classes I, II and IV, leaving Class III. One web search in December 2026 found no later answer.",
+      "difficulty": "D4",
+      "difficulty_reason": "A filament composant is meagre, but the category argument only controls one filament through a fixed point. Even two intersecting filaments suffice to reach any point in the product example where additivity fails.",
+      "bounty": 180
     }
   ],
   "legacy_points": {
