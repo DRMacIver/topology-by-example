@@ -143,6 +143,17 @@ theorem IsStage.exists_centring (h : IsStage S N g α R) (hs : M.carrier ⊆ N)
 
 /-! ### Existence -/
 
+/-- A Cohen order in the ground model on its fixed enumeration of finite functions. -/
+theorem exists_cohenOrder {c : ZFSet.{u}} (hc : c ∈ M.carrier) :
+    ∃ R ∈ M.carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
+      IsCohenOrder M c R := by
+  have hO := aleph1In_mem (M := M.carrier)
+  have hQ := cohen_mem (N := M.carrier)
+  refine ⟨ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ cohen M.carrier, ∃ q ∈ cohen M.carrier,
+    ZFSet.pair ξ p ∈ c ∧ ZFSet.pair η q ∈ c ∧ q ⊆ p) (aleph1In M.carrier) (aleph1In M.carrier),
+    pairSep_mem (by tvdef) hO hO, Filling.pairSep_subset, fun ξ hξ η hη ↦
+      pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩
+
 variable (hCH : CHIn M.carrier)
 
 include hCH in
@@ -166,20 +177,12 @@ theorem exists_stage (S : Setup M) (B : Book M) (hα : α ∈ aleph2In M.carrier
   have hCH := chIn_stage hCH B hα hK
   have hg : genericSet (B.poset (B.index_lt hα)) K ∈ (M.extend _ hK).carrier :=
     genericSet_mem_genericExtension _ hK.toIsFilter
-  have h1M := aleph1In_mem (M := M.carrier)
   generalize genericSet (B.poset (B.index_lt hα)) K = g at *
   generalize M.extend _ hK = N at *
   have ho := isOrdinal_aleph2In.mem hα
   rcases isLim_or_succ ho with hl | ⟨b, hb, rfl⟩
-  · have hc := S.code.mem
-    have hQ := cohen_mem (N := M.carrier)
-    refine ⟨ZFSet.pairSep (fun ξ η ↦ ∃ p ∈ cohen M.carrier, ∃ q ∈ cohen M.carrier,
-      ZFSet.pair ξ p ∈ S.c ∧ ZFSet.pair η q ∈ S.c ∧ q ⊆ p) (aleph1In M.carrier)
-        (aleph1In M.carrier),
-        hsub (pairSep_mem ?_ h1M h1M), Filling.pairSep_subset, .inl ⟨hl, fun ξ hξ η hη ↦
-          pair_mem_pairSep.trans (by simp only [hξ, hη, true_and])⟩⟩
-    generalize cohen M.carrier = Q, S.c = c at *
-    tvdef
+  · obtain ⟨R, hR, hRs, hC⟩ := exists_cohenOrder S.code.mem
+    exact ⟨R, hsub hR, hRs, .inl ⟨hl, hC⟩⟩
   rcases isLim_or_succ (ho.mem hb) with hl | ⟨a, ha, rfl⟩
   · obtain ⟨U, hU, h1, h2, h3, h4⟩ : ∃ U ∈ N.carrier, (∃ D, D ∈ U) ∧ (∀ D ∈ U, D ⊆ ZFSet.omega) ∧
         (∀ D ∈ U, ∀ D' ∈ U, ∃ E ∈ U, E ⊆ D ∧ E ⊆ D') ∧

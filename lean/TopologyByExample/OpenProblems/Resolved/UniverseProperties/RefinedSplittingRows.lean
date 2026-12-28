@@ -6,10 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Crosswalk.AssertDecl
-public import TopologyByExample.Forcing.EfimovSpace.Bridge
 public import TopologyByExample.Forcing.EfimovSpace.Persist
 public import TopologyByExample.Forcing.IndependentSplitting.Rows
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TreeSplittingRule
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingRule
 import TopologyByExample.Forcing.EfimovSpace.Model
 import TopologyByExample.Forcing.IndependentSplitting.SmallTower
 import TopologyByExample.Forcing.JointProfiles.Values
@@ -131,11 +130,8 @@ theorem exists_sentence_refutes : ∃ φ : ZFFormula, φ.IsSentence ∧
       ContinuumEqAleph2In N.carrier ∧ Satisfies N.carrier φ) ∧
     ∃ N : CTM.{0}, (withQSet false true true true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ Satisfies N.carrier φ := by
-  obtain ⟨φ, hφ, h⟩ := RefinedSplittingIn.exists_sentence
-  refine ⟨φ, hφ, fun hu ↦ ?_, fun power ↦ ?_, ?_⟩
-  · have ht := ((h _).mp hu).treeSplitting
-    exact ⟨UniverseRules.treeSplitting_imp_not_A ht, UniverseRules.treeSplitting_imp_not_B ht,
-      UniverseRules.treeSplitting_imp_not_K ht⟩
+  obtain ⟨φ, hφ, href, h⟩ := RefinedSplittingIn.exists_refuting_sentence
+  refine ⟨φ, hφ, href, fun power ↦ ?_, ?_⟩
   · obtain ⟨N, hN, hc, -, hR⟩ := exists_ctm_refinedSplitting_tree.{0} power
     exact ⟨N, hN, hc, (h _).mpr hR⟩
   · obtain ⟨N, hN, hc, -, hR⟩ := exists_ctm_refinedSplitting_qSet.{0}

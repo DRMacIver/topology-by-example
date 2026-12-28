@@ -5,9 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.EfimovSpace.Bridge
 public import TopologyByExample.Forcing.RandomSplitting.QSetRow
-public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.TreeSplittingRule
+public import TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingRule
 import TopologyByExample.Forcing.EfimovSpace.Model
 
 /-!
@@ -67,12 +66,9 @@ theorem exists_sentence_refutes_nonMeagre : ∃ φ : ZFFormula, φ.IsSentence �
       ¬ UniverseProperty.A ∧ ¬ UniverseProperty.B ∧ ¬ UniverseProperty.K) ∧
     ∃ N : CTM.{0}, (withQSet true false true true false false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ Satisfies N.carrier φ := by
-  obtain ⟨φ, hφ, h⟩ := RefinedSplittingIn.exists_sentence
-  refine ⟨φ, hφ, fun hu ↦ ?_, ?_⟩
-  · have ht := ((h _).mp hu).treeSplitting
-    exact ⟨UniverseRules.treeSplitting_imp_not_A ht, UniverseRules.treeSplitting_imp_not_B ht,
-      UniverseRules.treeSplitting_imp_not_K ht⟩
-  · obtain ⟨N, hN, hc, -, hR⟩ := exists_ctm_refinedSplitting_nonMeagre_qSet.{0}
-    exact ⟨N, hN, hc, (h _).mpr hR⟩
+  obtain ⟨φ, hφ, href, h⟩ := RefinedSplittingIn.exists_refuting_sentence
+  refine ⟨φ, hφ, href, ?_⟩
+  obtain ⟨N, hN, hc, -, hR⟩ := exists_ctm_refinedSplitting_nonMeagre_qSet.{0}
+  exact ⟨N, hN, hc, (h _).mpr hR⟩
 
 end TopologyByExample.Forcing.EfimovSpace

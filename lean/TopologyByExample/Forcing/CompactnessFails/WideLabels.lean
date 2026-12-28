@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactnessFails.WideCaught
 public import TopologyByExample.Forcing.HechlerIteration.Cond
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.BoundedCCC
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.CanjarIteration.Definable
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -37,20 +38,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel CanjarIteration HechlerSouslin
-
-/-- A preorder on `ω₁` with bounded antichains is ccc. -/
-theorem BoundedPreorder.relCCC {N : Set ZFSet.{u}} [TransitiveModel N] {R : ZFSet.{u}}
-    (h : BoundedPreorder N (aleph1In N) R) : FSFrame.RelCCC N (aleph1In N) R := by
-  intro A hA hAW hAa
-  obtain ⟨α, hα, hb⟩ := h.bounded A hA fun p hp ↦ ⟨hAW hp, hAa p hp⟩
-  have hα' := isLimitOrdinal_aleph1In.2.2 α hα
-  refine isCountableIn_of_subset hA (TransitiveModel.trans aleph1In_mem hα') (fun ξ hξ ↦ ?_)
-    (isCountableIn_of_mem_aleph1In hα')
-  rcases (isOrdinal_aleph1In.mem (hAW hξ)).mem_trichotomous (isOrdinal_aleph1In.mem hα) with
-    h1 | h1 | h1
-  · exact ZFSet.mem_insert_of_mem _ h1
-  · exact h1 ▸ ZFSet.mem_insert _ _
-  · exact (hb ξ hξ h1).elim
 
 namespace FSFrame
 
