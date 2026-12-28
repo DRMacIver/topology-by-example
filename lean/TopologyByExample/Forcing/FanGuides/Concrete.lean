@@ -86,11 +86,22 @@ end Infinite
 
 variable {M : CTM.{u}} {S : CSIterSpec M κ}
 
+/-- The two perfect tree orders used in guide preservation. -/
+@[expose] def PerfectStep (M : CTM.{u}) (Q : ForcingPoset M.carrier) : Prop :=
+  Q = promisePoset M.carrier ∨ Q = sacksPoset M.carrier
+
+/-- Both perfect tree orders keep guides and are infinite. -/
+theorem PerfectStep.keep {Q : ForcingPoset M.carrier} {B K W : ZFSet.{u}}
+    (h : PerfectStep M Q) (hW : Widths M.carrier A B K W) :
+    KeepsGuides Q A W ∧ HasInjectionIn M.carrier ZFSet.omega Q.P := by
+  rcases h with rfl | rfl
+  · exact ⟨keepsGuides_promise hW, omega_injects_promise⟩
+  · exact ⟨keepsGuides_sacks hW, omega_injects_sacks⟩
+
 /-- Each iterand is Sacks forcing or the forcing with perfect trees and promises. -/
 @[expose] def PerfectIterands (S : CSIterSpec M κ) : Prop :=
   ∀ γ (hγ : γ ∈ κ) G (hG : IsGeneric (stage S hγ) G),
-    (csIterStageQ M S hγ).eval hG = promisePoset (M.extend _ hG).carrier ∨
-      (csIterStageQ M S hγ).eval hG = sacksPoset (M.extend _ hG).carrier
+    PerfectStep (M.extend _ hG) ((csIterStageQ M S hγ).eval hG)
 
 /-- These iterands are proper. -/
 theorem PerfectIterands.allProper (hS : PerfectIterands S) : CSIterAllProper M S := by
@@ -108,13 +119,8 @@ theorem PerfectIterands.keep (hS : PerfectIterands S) (h : Growth M.carrier A D 
   have hV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   have hW := (h.up hV).widths
   rw [h.widthSet_eq hV, fins_eq hV h.range] at hW
-  refine ⟨hW, ?_, ?_, hA β hβ G hG⟩
-  · rcases hS β hβ G hG with h' | h'
-    · exact h' ▸ keepsGuides_promise hW
-    · exact h' ▸ keepsGuides_sacks hW
-  rcases hS β hβ G hG with h' | h'
-  · exact h' ▸ omega_injects_promise
-  · exact h' ▸ omega_injects_sacks
+  obtain ⟨hk, hi⟩ := (hS β hβ G hG).keep hW
+  exact ⟨hW, hk, hi, hA β hβ G hG⟩
 
 /-- **Iterations of perfect tree forcings keep guides.** Let `S` be an iteration of limit length
 whose iterands are Sacks forcing or the forcing with perfect trees and promises, let a growth

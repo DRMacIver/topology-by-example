@@ -4254,6 +4254,7 @@ public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Forcing.DenseChains.Bridge
 public import TopologyByExample.Forcing.FanGuides.Bridge
 public import TopologyByExample.Forcing.FanGuides.Concrete
+public import TopologyByExample.Forcing.FanGuides.LadderRows
 public import TopologyByExample.Forcing.FanGuides.Rows
 public import TopologyByExample.Forcing.FanGuides.Size
 public import TopologyByExample.Forcing.FillingAxiom.Colouring

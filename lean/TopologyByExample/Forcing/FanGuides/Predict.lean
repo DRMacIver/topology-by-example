@@ -72,11 +72,12 @@ theorem MeetsTable.guide (hm : Model V θ K) (hg : Growth V A D γ Λ)
 
 /-- Diamond supplies a single table predicting a small guide at the height of a suitable
 model for any finite list of parameters. -/
-theorem exists_prediction (hd : DiamondIn V) (hg : Growth V A D γ Λ)
+theorem exists_prediction_of_table {d p : ZFSet.{u}} (hd : DiamondTable V d p)
+    (hg : Growth V A D γ Λ)
     (hi : HasInjectionIn V (finSeqs A) (aleph1In V)) (hj : IsCountableIn V D) :
     ∃ T ∈ V, ∀ xs : List ZFSet.{u}, (∀ x ∈ xs, x ∈ V) →
-      ∃ θ K, Model V θ K ∧ (∀ x ∈ xs, x ∈ K) ∧ Predicted V A D γ Λ T K := by
-  obtain ⟨d, p, hd⟩ := DiamondTable.exists_table hd
+      ∃ θ K, Model V θ K ∧ (∀ x ∈ xs, x ∈ K) ∧
+        apply d (Model.height V K) ≠ Model.height V K ∧ Predicted V A D γ Λ T K := by
   obtain ⟨w, hw, hi⟩ := hi
   obtain ⟨u, hu, hj⟩ := hj
   have hF := finSeqs_mem_of_mem hg.base
@@ -84,13 +85,24 @@ theorem exists_prediction (hd : DiamondIn V) (hg : Growth V A D γ Λ)
   obtain ⟨T, hT, hchoice⟩ := choose_paths hg.base (finSubsetsIn_mem hg.range) hg.range hg.mem
     hW hw hu hd
   refine ⟨T, hT, fun xs hxs ↦ ?_⟩
-  obtain ⟨θ, K, X, e, hm, hK, hr⟩ := exists_rightAt hd hg.base hg.range hW hw hi hu hj
+  obtain ⟨θ, K, X, e, hm, hK, hne, hr⟩ := exists_rightAt hd hg.base hg.range hW hw hi hu hj
     (A :: finSeqs A :: γ :: xs) (by simpa [hg.base, hF, hg.mem] using hxs)
   simp only [List.mem_cons, forall_eq_or_imp] at hK
   obtain ⟨hA, hf, hγ, hxs'⟩ := hK
   obtain ⟨b, hb, v, hv, he, hs⟩ := hchoice _ hm.height_mem
     (exists_meetsTable hg hm hA hf hγ hr)
-  exact ⟨θ, K, hm, hxs', b, hb, v, hv, he, hs.guide hm hg hr hb hv,
+  exact ⟨θ, K, hm, hxs', hne, b, hb, v, hv, he, hs.guide hm hg hr hb hv,
     fun n hn ↦ (hs.2.2.1 n hn).2.2⟩
+
+/-- The prediction theorem without a prescribed diamond table. -/
+theorem exists_prediction (hd : DiamondIn V) (hg : Growth V A D γ Λ)
+    (hi : HasInjectionIn V (finSeqs A) (aleph1In V)) (hj : IsCountableIn V D) :
+    ∃ T ∈ V, ∀ xs : List ZFSet.{u}, (∀ x ∈ xs, x ∈ V) →
+      ∃ θ K, Model V θ K ∧ (∀ x ∈ xs, x ∈ K) ∧ Predicted V A D γ Λ T K := by
+  obtain ⟨d, p, hd⟩ := DiamondTable.exists_table hd
+  obtain ⟨T, hT, h⟩ := exists_prediction_of_table hd hg hi hj
+  refine ⟨T, hT, fun xs hxs ↦ ?_⟩
+  obtain ⟨θ, K, hm, hk, -, hp⟩ := h xs hxs
+  exact ⟨θ, K, hm, hk, hp⟩
 
 end TopologyByExample.Forcing.FanIteration

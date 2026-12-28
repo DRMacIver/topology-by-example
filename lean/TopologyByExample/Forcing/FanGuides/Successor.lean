@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuides.Join
 import TopologyByExample.Forcing.FanGuides.Divide
+import TopologyByExample.Forcing.LadderRows.OffIteration
 import all TopologyByExample.Forcing.PartitionTight.Tail
 import all TopologyByExample.Forcing.LaverHitting.Successor
 import TopologyByExample.Forcing.TestSystems.LastValue
@@ -20,8 +21,8 @@ import TopologyByExample.Forcing.PPoint.LimitOrder
 If the iterand at a stage keeps guides, then the extension property of good conditions passes to the
 next stage. Together with the limit step this gives the extension property at all stages.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -59,7 +60,9 @@ theorem exists_good_join (C : Ctx S hs A B Mk W θ N b v) (hprop : CSIterAllProp
     (he : IsNGenericIn M.carrier (stage S hγ) N e) (heK : e ∈ K)
     (hgood : GoodAt (stage S hγ) A B W N b v e)
     (hstep : Model (M.extend _ hK).carrier θ (genericSubmodel (stage S hγ) N K) →
-      ∃ ζ ∈ genericSubmodel (stage S hγ) N K, KeepsWith ((csIterStageQ M S hγ).eval hK) A W ζ)
+      Model.height (M.extend _ hK).carrier (genericSubmodel (stage S hγ) N K) =
+        Model.height M.carrier N →
+      KeepsFor ((csIterStageQ M S hγ).eval hK) A W (genericSubmodel (stage S hγ) N K))
     {m : ℕ} (hp : p ∈ (P S hs).P) (hpN : p ∈ N) (hD : Tab A B W (P S hs) (zfNat m) D) (hDN : D ∈ N)
     (hE : Tab A B W (stage S hγ) (zfNat m) E) (hEN : E ∈ N)
     (hr : Reads A B (stage S hγ) (P S hs) γ E D (restrict p γ) p) :
@@ -82,7 +85,8 @@ theorem exists_good_join (C : Ctx S hs A B Mk W θ N b v) (hprop : CSIterAllProp
   have hal : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := aleph1_stage hprop hi K hK
   have m₁ : Model (M.extend _ hK).carrier θ N₁ :=
     NoNewReals.model_extend hK hal hm hPγ hLγ Cγ.power he heK
-  obtain ⟨ζ, hζ, hstep⟩ := hstep m₁
+  have hstep := hstep m₁
+    (ProperIteration.height_genericSubmodel hm Cγ.power hPγ hLγ h0 he hK heK hal)
   have up {x : ZFSet.{u}} (hx : x ∈ N) : x ∈ N₁ := sub_extend hm h0 hK.one_mem hK hx
   obtain ⟨hb, hcN, -⟩ := csIter_reflect_twoStep S hm.mem hm.regular hm.omega hs C.power hm.elem
     C.has.carrier C.has.order (ZFSet.mem_insert γ γ) hγN
@@ -156,7 +160,7 @@ theorem exists_good_join (C : Ctx S hs A B Mk W θ N b v) (hprop : CSIterAllProp
         refine ⟨_, h4, fun t' ht' htt ↦ ?_⟩
         obtain ⟨X, -, h5, h6⟩ := hag t' ht' htt
         exact ⟨X, (hΨm _ _).mpr h5, (mem_quot hK hΛ hD).mpr ⟨s, h2, h3, rfl, hD.down h1 h6⟩⟩
-      obtain ⟨y, hy, h⟩ := hstep θ N₁ m₁ hζ b v g₁ y₀ hy₀Q hy₀ _ (zfNat_mem_omega m) D' hD'
+      obtain ⟨y, hy, h⟩ := hstep b v g₁ y₀ hy₀Q hy₀ _ (zfNat_mem_omega m) D' hD'
         (Tab.nameOver hDt) Ψ hΨ hint fun n X hX ↦ by
           obtain ⟨-, u, hu, hf⟩ := hF
           obtain ⟨w, hw, hwE⟩ := (hΨm _ _).mp hX
@@ -183,7 +187,7 @@ theorem exists_good_join (C : Ctx S hs A B Mk W θ N b v) (hprop : CSIterAllProp
         · obtain ⟨-, ht, he⟩ := mem_emptyTable.mp h
           exact mem_emptyTable.mpr ⟨hr', ht, he⟩
         · exact (mem_emptyTable.mp h).2.2.trans (mem_emptyTable.mp h').2.2.symm
-      obtain ⟨y, hy, h⟩ := hstep θ N₁ m₁ hζ b v g₁ y₀ hy₀Q hy₀ _ (zfNat_mem_omega 0) _
+      obtain ⟨y, hy, h⟩ := hstep b v g₁ y₀ hy₀Q hy₀ _ (zfNat_mem_omega 0) _
         (emptyTable_in m₁ hQ hIn₁) hname _ (Model.prod_mem m₁ hS h1) (interprets_empty hy₀Q)
         fun n X hX ↦ by
           rw [ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp hX).2]
@@ -203,7 +207,7 @@ private def Resp (S : CSIterSpec M κ) (hγ : γ ∈ κ) (hs : insert γ γ ∈ 
     (Bd p p' E D s : ZFSet.{u}) : Prop :=
   ∀ v ∈ (P S hs).P, (P S hs).Le v s → ∀ v' ∈ (stage S hγ).P, v' = restrict v γ →
     (stage S hγ).Le v' p' → (P S hs).Le v p ∧
-      (FreeV S (ZFSet.mem_insert_of_mem κ hγ) Bd E v' → FreeV S hs Bd D v)
+      (FreeV (stage S hγ) Bd E v' → FreeV (P S hs) Bd D v)
 
 /-- Members of the first generic set belong to the joint one. -/
 private theorem mem_join (hu : u ∈ K) (hK : IsGeneric (stage S hγ) K) : u ∈ join S hs K H := by
@@ -215,13 +219,14 @@ private theorem mem_join (hu : u ∈ K) (hK : IsGeneric (stage S hγ) K) : u ∈
 
 /-- **The successor step.** -/
 theorem extendsAt_succ (hprop : CSIterAllProper M S) (hγ : γ ∈ κ) (hs : insert γ γ ∈ insert κ κ)
-    (hstep : ∀ {θ N : ZFSet.{u}} {b v : ℕ → ZFSet.{u}} K (hK : IsGeneric (stage S hγ) K),
+    (hstep : ∀ {θ : ZFSet.{u}} {b v : ℕ → ZFSet.{u}} K (hK : IsGeneric (stage S hγ) K),
       Ctx S hs A B Mk W θ N b v → γ ∈ N →
         Model (M.extend _ hK).carrier θ (genericSubmodel (stage S hγ) N K) →
-          ∃ ζ ∈ genericSubmodel (stage S hγ) N K,
-            KeepsWith ((csIterStageQ M S hγ).eval hK) A W ζ)
-    (ih : ExtendsAt S A B Mk W (ZFSet.mem_insert_of_mem _ hγ)) : ExtendsAt S A B Mk W hs := by
-  intro θ N k q p J D E b v C hk hkb hkN hq hG Pr
+          Model.height (M.extend _ hK).carrier (genericSubmodel (stage S hγ) N K) =
+            Model.height M.carrier N →
+          KeepsFor ((csIterStageQ M S hγ).eval hK) A W (genericSubmodel (stage S hγ) N K))
+    (ih : ExtendsAt S A B Mk W N (ZFSet.mem_insert_of_mem _ hγ)) : ExtendsAt S A B Mk W N hs := by
+  intro θ k q p J D E b v C hk hkb hkN hq hG Pr
   have hm := C.model
   have hW := C.widths
   have g := C.guide
@@ -271,10 +276,10 @@ theorem extendsAt_succ (hprop : CSIterAllProper M S) (hγ : γ ∈ κ) (hs : ins
   have hp'M : p' ∈ M.carrier := hm.trans hpγN
   have hFM := hm.trans hFN
   have hDM := hm.trans hDN
-  have fF {u : ZFSet.{u}} : FreeV S hi Bd F u ↔
+  have fF {u : ZFSet.{u}} : FreeV (P S hi) Bd F u ↔
       Free (stage S hγ) b v F u :=
     freeV_iff hC hF
-  have fD {u : ZFSet.{u}} : FreeV S hs Bd D u ↔
+  have fD {u : ZFSet.{u}} : FreeV (P S hs) Bd D u ↔
       Free (P S hs) b v D u :=
     freeV_iff hC hDt
   let X' := ZFSet.sep (fun s ↦ γ ∈ dom s ∧ Resp S hγ hs Bd p p' F D s) X
@@ -299,9 +304,9 @@ theorem extendsAt_succ (hprop : CSIterAllProper M S) (hγ : γ ∈ κ) (hs : ins
         by_cases hu : ∃ u ∈ K, Free (stage S hγ) b v F u
         · obtain ⟨u, hu, huf⟩ := hu
           obtain ⟨s₂, h2, h3, -⟩ := hJG.meets_definable_denseBelow hJG.one_mem
-            (Q := fun s ↦ FreeV S hs Bd D s ∨ ∃ x ∈ Bd, ZFSet.pair s x ∈ D)
+            (Q := fun s ↦ FreeV (P S hs) Bd D s ∨ ∃ x ∈ Bd, ZFSet.pair s x ∈ D)
             (by unfold FreeV; zfdef [hle]) fun v hv _ ↦ by
-              by_cases h : FreeV S hs Bd D v
+              by_cases h : FreeV (P S hs) Bd D v
               · exact ⟨v, hv, (P S hs).le_refl v hv, .inl h⟩
               unfold FreeV at h
               push Not at h
@@ -316,11 +321,11 @@ theorem extendsAt_succ (hprop : CSIterAllProper M S) (hγ : γ ∈ κ) (hs : ins
           exact ⟨s, h4, fun v _ hvs v' _ _ _ ↦ ⟨hvs.trans (h5.trans h1p), fun _ ↦
             fD.mpr (h3.mono (hvs.trans h6))⟩⟩
         · obtain ⟨u, hu', h2, -⟩ := hK.meets_definable_denseBelow hK.one_mem
-            (Q := fun u ↦ FreeV S hi Bd F u ∨
-              ∀ u' ∈ (stage S hγ).P, (stage S hγ).Le u' u → ¬ FreeV S hi Bd F u')
+            (Q := fun u ↦ FreeV (P S hi) Bd F u ∨
+              ∀ u' ∈ (stage S hγ).P, (stage S hγ).Le u' u → ¬ FreeV (P S hi) Bd F u')
             (by unfold FreeV; zfdef [hleγ]) fun v hv _ ↦ by
               by_cases h : ∃ u' ∈ (stage S hγ).P, (stage S hγ).Le u' v ∧
-                  FreeV S hi Bd F u'
+                  FreeV (P S hi) Bd F u'
               · obtain ⟨u', h1, h2, h3⟩ := h
                 exact ⟨u', h1, h2, .inl h3⟩
               · exact ⟨v, hv, (stage S hγ).le_refl v hv, .inr fun u' h1 h2 h3 ↦ h ⟨u', h1, h2, h3⟩⟩
@@ -410,12 +415,13 @@ theorem extendsAt_succ (hprop : CSIterAllProper M S) (hγ : γ ∈ κ) (hs : ins
 /-- **Extension of good conditions at all stages**, for an iteration of limit length whose iterands
 keep guides. -/
 theorem extendsAt_all (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
-    (hstep : ∀ {γ θ N : ZFSet.{u}} {b v : ℕ → ZFSet.{u}} (hγ : γ ∈ κ) (hs : insert γ γ ∈ insert κ κ)
+    (hstep : ∀ {γ θ : ZFSet.{u}} {b v : ℕ → ZFSet.{u}} (hγ : γ ∈ κ) (hs : insert γ γ ∈ insert κ κ)
       K (hK : IsGeneric (stage S hγ) K), Ctx S hs A B Mk W θ N b v → γ ∈ N →
         Model (M.extend _ hK).carrier θ (genericSubmodel (stage S hγ) N K) →
-          ∃ ζ ∈ genericSubmodel (stage S hγ) N K,
-            KeepsWith ((csIterStageQ M S hγ).eval hK) A W ζ)
-    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ExtendsAt S A B Mk W hα :=
+          Model.height (M.extend _ hK).carrier (genericSubmodel (stage S hγ) N K) =
+            Model.height M.carrier N →
+          KeepsFor ((csIterStageQ M S hγ).eval hK) A W (genericSubmodel (stage S hγ) N K))
+    {α : ZFSet.{u}} (hα : α ∈ insert κ κ) : ExtendsAt S A B Mk W N hα :=
   extendsAt_of_succ hprop hlim (fun γ hγ ih ↦ extendsAt_succ hprop hγ
     (ZFSet.mem_insert_of_mem _ (hlim γ hγ)) (hstep hγ _) ih) hα
 

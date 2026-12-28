@@ -42,13 +42,18 @@ variable {M : CTM.{u}} {κ γ : ZFSet.{u}} {S : CSIterSpec M κ} {hγ : γ ∈ �
   {hs : insert γ γ ∈ insert κ κ} {K H : Set ZFSet.{u}} {b v : ℕ → ZFSet.{u}}
   {A B Bd D E F Mk N O W Y Λ e p x θ : ZFSet.{u}}
 
-/-- The forcing `Q` keeps guides for all submodels which contain the parameter `ζ`. -/
-def KeepsWith {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (A W ζ : ZFSet.{u}) :
+/-- The forcing `Q` keeps guides for the particular submodel `N`. -/
+def KeepsFor {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (A W N : ZFSet.{u}) :
     Prop :=
-  ∀ θ N, Model V θ N → ζ ∈ N → ∀ b v : ℕ → ZFSet.{u}, Guide V N A W b v →
+  ∀ b v : ℕ → ZFSet.{u}, Guide V N A W b v →
     ∀ p ∈ Q.P, p ∈ N → ∀ i ∈ ZFSet.omega.{u}, ∀ Y ∈ N, NameOver Q A W i Y → ∀ Ψ ∈ N,
       Interprets Q A Y p Ψ → (∀ n X, ZFSet.pair (b n) X ∈ Ψ → X ⊆ v n) →
         ∃ q, Q.Le q p ∧ ∀ G : Set ZFSet.{u}, IsGeneric Q G → q ∈ G → KeepsAt Q A W N b v Y G
+
+/-- The forcing `Q` keeps guides for all submodels which contain the parameter `ζ`. -/
+def KeepsWith {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V) (A W ζ : ZFSet.{u}) :
+    Prop :=
+  ∀ θ N, Model V θ N → ζ ∈ N → KeepsFor Q A W N
 
 theorem keepsGuides_iff {V : Set ZFSet.{u}} [TransitiveModel V] {Q : ForcingPoset V} :
     KeepsGuides Q A W ↔ ∃ ζ ∈ V, KeepsWith Q A W ζ := Iff.rfl

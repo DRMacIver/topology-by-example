@@ -126,10 +126,10 @@ private theorem rules (hprop : CSIterAllProper M S) (H : Ctx S hβ A B K W θ N 
     (hwf : ZFSet.IsFunc ZFSet.omega (N ∩ β) w) (hinc : ∀ i : ℕ, stage w i ∈ stage w (i + 1))
     (hcof : ∀ γ ∈ N, γ ∈ β → ∃ i : ℕ, γ ∈ stage w i) (he : e ∈ M.carrier)
     (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e)
-    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S A B K W hl) :
-    Rules S hβ θ N w (labels S hβ (finSeqs A) B O N) (GoodS S (finSeqs A) B O Y Bd N w)
+    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S A B K W N hl) :
+    Rules S hβ θ N w (labels (P S hβ) (finSeqs A) B O N) (GoodS S (finSeqs A) B O Y Bd N w)
       (Sup S hβ (finSeqs A) B Bd w) (PreAt S hβ (finSeqs A) B Bd w)
-      (Ref S hβ (finSeqs A) B O Y Bd N e) := by
+      (Ref (P S hβ) (finSeqs A) B O Y Bd N e) := by
   have hm := H.model
   have hN := hm.elem.1
   have hW := H.widths
@@ -251,24 +251,29 @@ theorem Thread.free (H : Thread Q A B W N b v e G s D') (hG : IsGeneric Q G)
   obtain ⟨m, hm⟩ := H.table (max i (l + 1) + 1)
   exact h1.trans (val_unique hG hm hw' h2 (H.mem _) h4 ▸ h3)
 
+/-- Successive refinements fulfil every task in the submodel. -/
+theorem Refines.fulfils
+    (step : ∀ i, Refines Q A B W N b v e i (D' i) (s (i + 1)) (D' (i + 1)))
+    (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e) {c : ZFSet.{u}} (hc : c ∈ N) :
+    ∃ i, Fulfils Q A B W N b c (D' (i + 1)) (s (i + 1)) := by
+  obtain ⟨i, -, j, -, hj⟩ := exists_task hen hc 0
+  obtain ⟨c', -, ⟨j', -, hj'⟩, h⟩ := (step i).task
+  obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hen.1).2 _ _ _ hj' hj)
+  exact ⟨i, h⟩
+
 /-- The generic set works for the submodel. -/
 theorem Thread.works (H : Thread Q A B W N b v e G s D') (hG : IsGeneric Q G)
     (hS : finSeqs A ∈ M.carrier) (hB : B ∈ M.carrier)
     (hN : ∀ i, D' i ∈ M.carrier) (g : Guide M.carrier N A W b v)
     (hen : IsSurjection ZFSet.omega (ZFSet.prod N ZFSet.omega) e) : Works Q A B W N b v G := by
-  have key (c : ZFSet.{u}) (hc : c ∈ N) : ∃ i, Fulfils Q A B W N b c (D' (i + 1)) (s (i + 1)) := by
-    obtain ⟨i, -, j, -, hj⟩ := exists_task hen hc 0
-    obtain ⟨c', -, ⟨j', -, hj'⟩, h⟩ := (H.step i).task
-    obtain ⟨rfl, -⟩ := ZFSet.pair_inj.mp ((isFunction_of_isFunc hen.1).2 _ _ _ hj' hj)
-    exact ⟨i, h⟩
   constructor
   · intro D hD hd
-    obtain ⟨i, h⟩ := key D hD
+    obtain ⟨i, h⟩ := Refines.fulfils H.step hen hD
     obtain ⟨n, d, hdN, h1, h2⟩ := h.dense hd
     exact ⟨n, d, hG.upward (H.mem _) h1.mem_right h1, hdN, h2⟩
   · intro Z hZ j hj hZt
     obtain ⟨j, rfl⟩ := mem_omega_iff.mp hj
-    obtain ⟨i, h⟩ := key Z hZ
+    obtain ⟨i, h⟩ := Refines.fulfils H.step hen hZ
     obtain ⟨m, h1⟩ := h.table ⟨j, hZt⟩
     refine ⟨m, fun n hn w hw X hX ↦ ?_⟩
     obtain ⟨m', hm'⟩ := H.table (i + 1)
@@ -279,9 +284,9 @@ theorem Thread.works (H : Thread Q A B W N b v e G s D') (hG : IsGeneric Q G)
 
 /-- **The limit step**, including the empty iteration. -/
 theorem extendsAt_limit (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ β, insert γ γ ∈ β)
-    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S A B K W hl) :
-    ExtendsAt S A B K W hβ := by
-  intro θ N k q p J D E b v H hk hkb hkN hq hG Pr
+    (ih : ∀ l (hl : l ∈ insert κ κ), l ∈ β → ExtendsAt S A B K W N hl) :
+    ExtendsAt S A B K W N hβ := by
+  intro θ k q p J D E b v H hk hkb hkN hq hG Pr
   have hm := H.model
   have hN := hm.elem.1
   have hW := H.widths
@@ -364,15 +369,15 @@ theorem extendsAt_limit (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ β, ins
 
 /-- For an iteration of limit length it suffices to prove the successor step. -/
 theorem extendsAt_of_succ (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
-    (hsucc : ∀ γ (hγ : γ ∈ κ), ExtendsAt S A B K W (ZFSet.mem_insert_of_mem _ hγ) →
-      ExtendsAt S A B K W (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
-    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ExtendsAt S A B K W hα := by
+    (hsucc : ∀ γ (hγ : γ ∈ κ), ExtendsAt S A B K W N (ZFSet.mem_insert_of_mem _ hγ) →
+      ExtendsAt S A B K W N (ZFSet.mem_insert_of_mem _ (hlim γ hγ))) :
+    ∀ {α : ZFSet.{u}} (hα : α ∈ insert κ κ), ExtendsAt S A B K W N hα := by
   intro α
   induction hrk : α.rank using WellFoundedLT.induction generalizing α with
   | ind rk ih =>
     intro hα
     have ha := csIter_isOrdinal S hα
-    change ExtendsAt S A B K W hα
+    change ExtendsAt S A B K W N hα
     rcases Classical.em (∀ γ ∈ α, insert γ γ ∈ α) with h | h
     · refine extendsAt_limit hprop h fun δ hδ hd ↦ ?_
       exact ih δ.rank (hrk ▸ ZFSet.rank_lt_of_mem hd) rfl hδ
@@ -387,7 +392,7 @@ theorem extendsAt_of_succ (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, i
       exact (ZFSet.mem_irrefl α (ha.isTransitive.mem_trans hlt hg)).elim
     subst α
     have hγ := csIter_subset_kappa S hα hg
-    change ExtendsAt S A B K W (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
+    change ExtendsAt S A B K W N (ZFSet.mem_insert_of_mem _ (hlim γ hγ))
     exact hsucc γ hγ (ih γ.rank (hrk ▸ ZFSet.rank_lt_of_mem hg) rfl
       (ZFSet.mem_insert_of_mem _ hγ))
 

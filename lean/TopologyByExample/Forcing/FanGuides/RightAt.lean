@@ -63,12 +63,13 @@ theorem rightAt_of_guess (hm : Model V θ K) (hf : finSeqs A ∈ K) (hw : w ∈ 
     exact ⟨Φ, (hc.mem _).mpr ⟨hΦ, he'.symm ▸ ha⟩, he', h⟩
   exact fun ⟨Φ, hΦ, h⟩ ↦ .inr ⟨x, hx, rfl, Φ, hc.sub hΦ, h⟩
 
-/-- With any given parameters there is a model on which the predictions are correct. -/
+/-- For any parameters some model has correct predictions omitting at least one bit. -/
 theorem exists_rightAt (hd : DiamondTable V d p) (hA : A ∈ V) (hD : D ∈ V) (hW : W ∈ V)
     (hw : w ∈ V) (hi : IsInjection (finSeqs A) (aleph1In V) w)
     (hu : u ∈ V) (hj : IsInjection D ZFSet.omega u)
     (xs : List ZFSet.{u}) (hxs : ∀ x ∈ xs, x ∈ V) :
-    ∃ θ K X e, Model V θ K ∧ (∀ x ∈ xs, x ∈ K) ∧ RightAt V A D W w u d p X e K := by
+    ∃ θ K X e, Model V θ K ∧ (∀ x ∈ xs, x ∈ K) ∧
+      apply d (Model.height V K) ≠ Model.height V K ∧ RightAt V A D W w u d p X e K := by
   have hf := finSeqs_mem_of_mem hA
   obtain ⟨X, hX, e, he, hcut⟩ := exists_coding (V := V) (p :: w :: finSeqs A :: xs)
     (by simpa [hd.pairing, hw, hf] using hxs)
@@ -78,6 +79,27 @@ theorem exists_rightAt (hd : DiamondTable V d p) (hA : A ∈ V) (hD : D ∈ V) (
   obtain ⟨hp, hw', hf', hxs'⟩ := hs
   have hm : Elementary.ElemModel V θ K :=
     ⟨⟨hK.mem, hK.regular, hK.large⟩, hK.elem.1, hK.elem.2.2, p, hp⟩
-  exact ⟨θ, K, X, e, hK, hxs', rightAt_of_guess hK hf' hw' hi hj hc (hg θ K hm hp hk)⟩
+  have hr := hg θ K hm hp hk
+  refine ⟨θ, K, X, e, hK, hxs', ?_, rightAt_of_guess hK hf' hw' hi hj hc hr⟩
+  -- The tag 1 at the empty table cannot code a narrow value.
+  have hz : (∅ : ZFSet.{u}) ∈ K := hm.omega_sub ZFSet.omega_zero
+  have ho : (∅ : ZFSet.{u}) ∈ aleph1In V := omega_subset_aleph1In ZFSet.omega_zero
+  have h1 : zfNat.{u} 1 ∈ K := hm.omega_sub (zfNat_mem_omega 1)
+  have h1o : zfNat.{u} 1 ∈ aleph1In V := omega_subset_aleph1In (zfNat_mem_omega 1)
+  have ha := hc.below hz
+  have hcode : DiamondTable.code p (zfNat 1) (apply e ∅) ∅ ∈ Model.height V K :=
+    ZFSet.mem_inter.mpr ⟨hm.lookup hp
+      (hm.pair h1 (hm.lookup hp (hm.pair (ZFSet.mem_inter.mp ha).1 hz))),
+      DiamondTable.code_mem hd.inj h1o (ZFSet.mem_inter.mp ha).2 ho⟩
+  intro hall
+  have hh : DiamondTable.code p (zfNat 1) (apply e ∅) ∅ ∈ apply d (Model.height V K) :=
+    hall.symm ▸ hcode
+  obtain ⟨t, ht, -, h⟩ := (hr _ (zfNat_mem_omega 1) _ ha _ (ZFSet.mem_inter.mpr ⟨hz, ho⟩)).mp hh
+  rcases h with ⟨he, -⟩ | ⟨_, -, -, Φ, hΦ, he, hn, -⟩
+  · exact succ_ne ∅ he
+  obtain rfl := hc.inj.apply_inj hΦ (hc.sub hz) he
+  obtain ⟨_, -, h⟩ := hn.2
+  obtain ⟨_, -, hx, -⟩ := h t ht
+  exact ZFSet.notMem_empty _ hx
 
 end TopologyByExample.Forcing.FanIteration

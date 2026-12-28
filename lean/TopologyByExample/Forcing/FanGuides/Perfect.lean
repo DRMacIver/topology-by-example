@@ -53,13 +53,17 @@ theorem exists_majorants (hVW : V ⊆ W) (hch : CHIn V) (hs : Slalom V W) :
 
 open LaverHitting.Successor (stage)
 
-/-- **Prediction after a perfect tree iteration.** The iterands may include promises,
-and the only size condition on them is a lower bound. -/
-theorem PerfectIterands.guidedIn (hs : PerfectIterands S)
-    (hsize : ∀ β (hβ : β ∈ aleph2In M.carrier) F (hF : IsGeneric (stage S hβ) F),
-      HasInjectionIn (M.extend _ hF).carrier (finSeqs (aleph1In M.carrier))
-        ((csIterStageQ M S hβ).eval hF).P)
-    (hd : DiamondIn M.carrier) (hc : CHIn M.carrier)
+/-- **Prediction from local guide preservation.** Use the diamond sequence `d` and require
+preservation only where it omits a bit. -/
+theorem guidedIn_of_keeps {d p : ZFSet.{u}} (hprop : CSIterAllProper M S)
+    (hd : DiamondTable M.carrier d p)
+    (hkeep : ∀ {γ Λ δ : ZFSet.{u}}, apply d δ ≠ δ →
+      Growth M.carrier (aleph1In M.carrier) (finSubsetsIn M.carrier ZFSet.omega) γ Λ →
+        IterandsKeepAt S (aleph1In M.carrier)
+          (finSubsetsIn M.carrier (finSubsetsIn M.carrier ZFSet.omega))
+          (markSet (aleph1In M.carrier) γ)
+          (widthSet M.carrier (aleph1In M.carrier) (finSubsetsIn M.carrier ZFSet.omega) γ Λ) δ)
+    (hc : CHIn M.carrier)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
     (hsl : Slalom M.carrier (M.extend _ hG).carrier) : GuidedIn (M.extend _ hG).carrier := by
   let A := aleph1In M.carrier
@@ -69,7 +73,7 @@ theorem PerfectIterands.guidedIn (hs : PerfectIterands S)
   have hd' := isCountableIn_fins hw isCountableIn_omega
   have hi := hasInjectionIn_finSeqs_card ho isCardinalIn_aleph1In omega_subset_aleph1In
     (finSeqs_mem_of_mem ho)
-  have h1 (F) (hF : IsGeneric P F) := iter_aleph1 hs.allProper (ZFSet.mem_insert _ _) hF
+  have h1 (F) (hF : IsGeneric P F) := iter_aleph1 hprop (ZFSet.mem_insert _ _) hF
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
   obtain ⟨H, hH, hf, hmaj⟩ := exists_majorants hsub hc hsl
   unfold GuidedIn
@@ -80,7 +84,7 @@ theorem PerfectIterands.guidedIn (hs : PerfectIterands S)
   obtain ⟨γ, hγ, hfunc, hmax⟩ := exists_rates ho hH hq
   have h := growth_of_rates ho ⟨_, omega_subset_aleph1In ZFSet.omega_zero⟩ hf hQ hγ hfunc hmax
   have hW := h.widths
-  obtain ⟨T, hT, hp⟩ := exists_prediction hd h hi hd'
+  obtain ⟨T, hT, hp⟩ := exists_prediction_of_table hd h hi hd'
   have hle (i) (hi : i ∈ ZFSet.omega) : apply R i ⊆ apply Q i :=
     (isOrdinal_omega.mem (apply_mem_codomain (mem_omegaFunsIn.mp hQ).2 hi)).isTransitive _
       (hRQ i hi)
@@ -88,7 +92,7 @@ theorem PerfectIterands.guidedIn (hs : PerfectIterands S)
     Predicts.weaken (predicts_of_masters hG h1 hH hq hT h hmax ?_) hfunc hle⟩
   intro p hP xs hxs
   have hpm := trans P.P_mem hP
-  obtain ⟨θ, K, hm, hk, b, hb, v, hv, he, hg, hsmall⟩ := hp
+  obtain ⟨θ, K, hm, hk, hne, b, hb, v, hv, he, hg, hsmall⟩ := hp
     (p :: P.P :: P.le :: powersetIn M.carrier P.P :: A :: finSeqs A ::
       finSubsetsIn M.carrier (finSubsetsIn M.carrier ZFSet.omega) :: markSet A γ ::
       widthSet M.carrier A (finSubsetsIn M.carrier ZFSet.omega) γ (pools M.carrier A) :: xs)
@@ -96,10 +100,22 @@ theorem PerfectIterands.guidedIn (hs : PerfectIterands S)
       hW.values, hW.marks, hW.mem] using hxs)
   simp only [List.mem_cons, forall_eq_or_imp] at hk
   obtain ⟨hpk, hpp, hpl, hpw, ha, hF, hB, hm', hW', hx⟩ := hk
-  obtain ⟨r, hr, hrK, hg'⟩ := exists_guide_extend hs.allProper isLimitOrdinal_aleph2In.2.2
-    (hs.keep h hsize) (isCountableIn_fins h.range hd')
+  obtain ⟨r, hr, hrK, hg'⟩ := exists_guide_extend_at hprop isLimitOrdinal_aleph2In.2.2
+    (hkeep hne h) (isCountableIn_fins h.range hd')
     ⟨hm, hm.hered hpw, ⟨hpp, hpl⟩, hW, fun t ht ↦ h.empty_width ht 0, ⟨ha, hF, hB, hm', hW'⟩, hg⟩
     hP hpk
   exact ⟨θ, K, r, hm, hx, hr, hrK, b, hb, v, hv, he, hsmall, hg'⟩
+
+/-- **Prediction after a perfect tree iteration.** The iterands may include promises,
+and the only size condition on them is a lower bound. -/
+theorem PerfectIterands.guidedIn (hs : PerfectIterands S)
+    (hsize : ∀ β (hβ : β ∈ aleph2In M.carrier) F (hF : IsGeneric (stage S hβ) F),
+      HasInjectionIn (M.extend _ hF).carrier (finSeqs (aleph1In M.carrier))
+        ((csIterStageQ M S hβ).eval hF).P)
+    (hd : DiamondIn M.carrier) (hc : CHIn M.carrier)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
+    (hsl : Slalom M.carrier (M.extend _ hG).carrier) : GuidedIn (M.extend _ hG).carrier := by
+  obtain ⟨d, p, hd⟩ := DiamondTable.exists_table hd
+  exact guidedIn_of_keeps hs.allProper hd (fun _ h ↦ (hs.keep h hsize).atHeight _) hc hG hsl
 
 end TopologyByExample.Forcing.FanIteration

@@ -76,15 +76,22 @@ open TransitiveModel ProperIteration UniverseProfile LadderPoset SubOstaszewski
 
 variable {s b d c n P Q : Bool} {J : CTM.{u} → Prop}
 
-/-- Use the odd stages for ladder uniformisation, optionally destroying
-all Souslin trees. The compact dense system survives both choices. -/
-theorem Construction.ladder_with (h : Construction s b d c n P Q J) (power tree : Bool) :
-    ∃ N : CTM.{u}, (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
-      ExistsCompactDenseSystemIn N.carrier ∧ J N := by
-  obtain ⟨M, hM⟩ := exists_isGround.{u} true
-  obtain ⟨A, B, w, ha, hr⟩ := h M hM.ch
-  obtain ⟨E, L, l, T, S, hL, hl, hE, hTM, hT, hd⟩ := exists_ground hM.diamond
+/-- Use the given ladder system and companions. Retain the iteration and the last step so
+other principles can be transferred to the same model. -/
+theorem Companions.ladder_with {M : CTM.{u}} {A B : CSIterSpec M (aleph2In M.carrier)}
+    {w : ℕ∞} {E L l T : ZFSet.{u}} (ha : Companions A B w)
+    (hr : ∀ F, TotalStages F → CHStages (alternate (limitMix A B) F) →
+      ∀ G, ∀ hG : IsGeneric (csIterPoset M (alternate (limitMix A B) F) (ZFSet.mem_insert _ _)) G,
+        Result (M.extend _ hG) s b d c n P Q J)
+    (hM : IsGround M.carrier true) (S : System M.carrier E L) (hL : Codes E L l)
+    (hl : l ∈ M.carrier) (hE : IsStationaryIn M.carrier E)
+    (hTM : T ∈ M.carrier) (hT : IsStationaryIn M.carrier T) (hd : ∀ δ ∈ T, δ ∉ E)
+    (power tree : Bool) :
+    ∃ G, ∃ hG : IsGeneric (csIterPoset M (S.mixedTwo tree A B) (ZFSet.mem_insert _ _)) G,
+      ∃ N : CTM.{u}, CHStages (S.mixedTwo tree A B) ∧ LastStep (M.extend _ hG) N ∧
+        NoNewAleph1Sequences (M.extend _ hG).carrier N.carrier ∧
+        (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+        LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier ∧ J N := by
   have hAll := S.mixedTwo_tame tree hM.ch ha.picLeft ha.picRight hTM hT hd
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (S.mixedTwo tree A B)
     (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
@@ -101,12 +108,24 @@ theorem Construction.ladder_with (h : Construction s b d c n P Q J) (power tree 
   obtain ⟨N, hN, hWN, hh⟩ := hR.values.exists_withoutQSet hc
     (hAll.not_powerAleph1EqContinuumIn hG (hM.large rfl)) ht power
   have := (M.extend _ hG).model
-  exact ⟨N, hh, hN.continuumEqAleph2In hc,
+  exact ⟨G, hG, N, hAll, hN, hWN, hh, hN.continuumEqAleph2In hc,
     hWN.ladderUniformisationIn (ladderUniformisationIn_last hAll
       (S.supplies_uniformisesStep _ _).cofinally_limitSucc S.index_mem hl hE hL hG),
     (hWN.existsHitSystemIn ha.width (existsHitSystemIn_iteration ha.width hM.diamond hAll.proper
       (S.mixedTwo_keepsHit ha.hitsLeft ha.hitsRight hTM hT hd hAll) hG)).existsCompactDenseSystemIn
         ha.width, hR.extra N hN.sameReals⟩
+
+/-- Use the odd stages for ladder uniformisation, optionally destroying
+all Souslin trees. The compact dense system survives both choices. -/
+theorem Construction.ladder_with (h : Construction s b d c n P Q J) (power tree : Bool) :
+    ∃ N : CTM.{u}, (withoutQSet power tree s b d c n P Q).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ LadderUniformisationIn N.carrier ∧
+      ExistsCompactDenseSystemIn N.carrier ∧ J N := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} true
+  obtain ⟨A, B, w, ha, hr⟩ := h M hM.ch
+  obtain ⟨E, L, l, T, S, hL, hl, hE, hTM, hT, hd⟩ := exists_ground hM.diamond
+  obtain ⟨_, _, N, _, _, _, hN⟩ := ha.ladder_with hr hM S hL hl hE hTM hT hd power tree
+  exact ⟨N, hN⟩
 
 /-- Ladder uniformisation and a compact dense system with the prescribed profile. -/
 theorem Construction.ladder (h : Construction.{u} s b d c n P Q) (power tree : Bool) :

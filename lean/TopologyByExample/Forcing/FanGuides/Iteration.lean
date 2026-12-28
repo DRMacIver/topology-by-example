@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.FanGuides.Successor
 import TopologyByExample.Forcing.FanGuides.Trace
+import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Cardinals.Hessenberg
 import all TopologyByExample.Forcing.Iteration.CS.Proper
 import all TopologyByExample.Forcing.ProperModels.TraceReflect
@@ -19,7 +20,8 @@ import TopologyByExample.Forcing.PPoint.LimitOrder
 
 A countable support iteration of proper forcings which keep guides keeps guides: below each
 condition in a countable elementary submodel there is a generic condition which forces that the
-sequences of a guide for the submodel are a guide for its extension.
+sequences of a guide for the submodel are a guide for its extension. It suffices that each
+iterand keeps the guides of submodels of the same height as the original submodel.
 
 This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
 under the direction of David R. MacIver.
@@ -263,13 +265,44 @@ variable {M : CTM.{u}} {S : CSIterSpec M κ}
       HasInjectionIn (M.extend _ hG).carrier ZFSet.omega ((csIterStageQ M S hγ).eval hG).P ∧
       HasInjectionIn (M.extend _ hG).carrier (finSeqs A) ((csIterStageQ M S hγ).eval hG).P
 
-/-- The extension of a submodel at an earlier stage contains a parameter for the iterand. -/
+/-- Local preservation for submodels at a fixed height. -/
+@[expose] def KeepsAtHeight (M : CTM.{u}) (Q : ForcingPoset M.carrier)
+    (A B Mk W δ : ZFSet.{u}) : Prop :=
+  ∀ θ N, Model M.carrier θ N → Model.height M.carrier N = δ → Has N Q → InN N A B Mk W →
+    powersetIn M.carrier Q.P ∈ heredCardLtIn M.carrier θ → IsCountableIn M.carrier B →
+      KeepsFor Q A W N
+
+/-- At every stage the iterand preserves guides for the chosen height. -/
+@[expose] def IterandsKeepAt (S : CSIterSpec M κ) (A B Mk W δ : ZFSet.{u}) : Prop :=
+  ∀ γ (hγ : γ ∈ κ) G (hG : IsGeneric (stage S hγ) G),
+    KeepsAtHeight (M.extend _ hG) ((csIterStageQ M S hγ).eval hG) A B Mk W δ
+
+/-- A poset that keeps guides and has room to code all words preserves guides locally. -/
+theorem keepsAtHeight_of_keepsGuides {Q : ForcingPoset M.carrier} (δ : ZFSet.{u})
+    (hW : Widths M.carrier A B Mk W) (hk : KeepsGuides Q A W)
+    (hω : HasInjectionIn M.carrier ZFSet.omega Q.P)
+    (hcF : HasInjectionIn M.carrier (finSeqs A) Q.P) : KeepsAtHeight M Q A B Mk W δ := by
+  intro θ N hm _ hQ hIn hpow hcB
+  obtain ⟨ζ, hζ, h⟩ := exists_keepsWith hW hk hm hQ hIn hpow hω hcF hcB
+  exact h θ N hm hζ
+
+/-- All heights work for an iteration satisfying the unrestricted hypotheses. -/
+theorem IterandsKeep.atHeight (h : IterandsKeep S A B Mk W) (δ : ZFSet.{u}) :
+    IterandsKeepAt S A B Mk W δ := by
+  intro γ hγ G hG
+  obtain ⟨hW, hk, hω, hcF⟩ := h γ hγ G hG
+  exact keepsAtHeight_of_keepsGuides δ hW hk hω hcF
+
+/-- Preservation at the extended submodel. -/
 private theorem exists_step {γ : ZFSet.{u}} {hγ : γ ∈ κ} {hs : insert γ γ ∈ insert κ κ}
-    {K : Set ZFSet.{u}} (hk : IterandsKeep S A B Mk W)
+    {K : Set ZFSet.{u}} (hk : IterandsKeepAt S A B Mk W (Model.height M.carrier N))
     (hcB : IsCountableIn M.carrier B)
     (hK : IsGeneric (stage S hγ) K) (C : Ctx S hs A B Mk W θ N b v) (hγN : γ ∈ N)
     (m₁ : Model (M.extend _ hK).carrier θ (genericSubmodel (stage S hγ) N K)) :
-    ∃ ζ ∈ genericSubmodel (stage S hγ) N K, KeepsWith ((csIterStageQ M S hγ).eval hK) A W ζ := by
+    Model.height (M.extend _ hK).carrier (genericSubmodel (stage S hγ) N K) =
+      Model.height M.carrier N →
+    KeepsFor ((csIterStageQ M S hγ).eval hK) A W (genericSubmodel (stage S hγ) N K) := by
+  intro heq
   let Q := csIterStageQ M S hγ
   have hm := C.model
   have h0 : (stage S hγ).one ∈ N := nat_in hm hγN 0
@@ -293,9 +326,8 @@ private theorem exists_step {γ : ZFSet.{u}} {hγ : γ ∈ κ} {hs : insert γ �
       IsCountableIn (M.extend _ hK).carrier x := by
     obtain ⟨f, hf, h⟩ := h
     exact ⟨f, hsub hf, h⟩
-  obtain ⟨hW, hk, hω, hcF⟩ := hk γ hγ K hK
-  exact exists_keepsWith hW hk m₁ hQ ⟨up C.params.base, up C.params.seqs, up C.params.values,
-    up C.params.marks, up C.params.widths⟩ hpowQ hω hcF (hc hcB)
+  exact hk γ hγ K hK θ _ m₁ heq hQ ⟨up C.params.base, up C.params.seqs, up C.params.values,
+    up C.params.marks, up C.params.widths⟩ hpowQ (hc hcB)
 
 private theorem zero_mem (S : CSIterSpec M κ) : (∅ : ZFSet.{u}) ∈ insert κ κ := by
   rcases ZFSet.isOrdinal_empty.mem_trichotomous S.κ_ord with h | h | h
@@ -303,20 +335,13 @@ private theorem zero_mem (S : CSIterSpec M κ) : (∅ : ZFSet.{u}) ∈ insert κ
   · exact ZFSet.mem_insert_iff.mpr (.inl h)
   · exact (ZFSet.notMem_empty _ h).elim
 
-private theorem restrict_zero (r : ZFSet.{u}) : restrict r ∅ = ∅ := by
-  refine (ZFSet.eq_empty _).mpr fun z hz ↦ ?_
-  obtain ⟨-, y, hy, -⟩ := mem_restrict.mp hz
-  exact ZFSet.notMem_empty y hy
-
 /-- The guide works for the trivial forcing. -/
-private theorem goodAt_zero (C : Ctx S (zero_mem S) A B Mk W θ N b v) {q : ZFSet.{u}} :
-    GoodAt (P S (zero_mem S)) A B W N b v q := by
+theorem goodAt_zero {Q : ForcingPoset M.carrier} (h0 : ∀ r ∈ Q.P, r = ∅)
+    (hm : Model M.carrier θ N) (hW : Widths M.carrier A B Mk W) (hIn : InN N A B Mk W)
+    (g : Guide M.carrier N A W b v) {q : ZFSet.{u}} : GoodAt Q A B W N b v q := by
   intro G hG _
-  have g := C.guide
-  have hm := C.model
-  have hs := C.params.seqs
-  have hB := C.params.values
-  have h0 (r) (hr : r ∈ (P S (zero_mem S)).P) : r = ∅ := by rw [← res_self hr, restrict_zero]
+  have hs := hIn.seqs
+  have hB := hIn.values
   have hne : ∃ a, a ∈ N := ⟨_, hs⟩
   have h0G : ∅ ∈ G := h0 _ (hG.subset hG.one_mem) ▸ hG.one_mem
   have h0N : (∅ : ZFSet.{u}) ∈ N := nat_in hm hs 0
@@ -338,16 +363,16 @@ private theorem goodAt_zero (C : Ctx S (zero_mem S) A B Mk W θ N b v) {q : ZFSe
       (fun t X X' h h' ↦ ht.unique (hmem.mp h) (hmem.mp h')) fun t ht' ↦ by
         obtain ⟨r, X, hr, h⟩ := ht.dense _ (hG.subset h0G) t ht'
         rw [h0 r hr.mem_left] at h
-        exact ⟨X, hmem.mpr h, (mem_slice C.widths).mp (ht.small h)⟩
+        exact ⟨X, hmem.mpr h, (mem_slice hW).mp (ht.small h)⟩
     refine ⟨m, fun n hn w hw X hX ↦ h n hn X ?_⟩
     rw [h0 w (hG.subset hw)] at hX
     exact hmem.mpr hX
 
 /-- **Countable support iterations keep guides.** Let `S` be an iteration of limit length whose
-iterands satisfy properness and `IterandsKeep`. Below each condition in the submodel `N` there is a
+iterands preserve guides at the given height. Below each condition in the submodel `N` there is a
 generic condition which forces that the guide for `N` is a guide for the extension of `N`. -/
-theorem exists_guide_extend (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
-    (hk : IterandsKeep S A B Mk W)
+theorem exists_guide_extend_at (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
+    (hk : IterandsKeepAt S A B Mk W (Model.height M.carrier N))
     (hcB : IsCountableIn M.carrier B)
     (C : Ctx S (ZFSet.mem_insert κ κ) A B Mk W θ N b v)
     (hp : p ∈ (P S (ZFSet.mem_insert κ κ)).P) (hpN : p ∈ N) :
@@ -361,7 +386,8 @@ theorem exists_guide_extend (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ,
   have h0N : (∅ : ZFSet.{u}) ∈ N := nat_in hm hpN 0
   have h0κ : (∅ : ZFSet.{u}) ⊆ κ := fun x h ↦ (ZFSet.notMem_empty x h).elim
   have C₀ := C.stage (zero_mem S) h0κ h0N
-  have hgood := goodAt_zero C₀ (q := (P S (zero_mem S)).one)
+  have hgood := goodAt_zero (Q := P S (zero_mem S)) (q := (P S (zero_mem S)).one)
+    (fun r hr ↦ by rw [← res_self hr, restrict_empty_right]) hm C.widths C.params C.guide
   have hq : IsNGenericIn M.carrier (P S (zero_mem S)) N (P S (zero_mem S)).one :=
     RandomGuess.isNGeneric_of_generic hm C₀.has (P S (zero_mem S)).one_mem_P
       fun G hG hr X hX hd ↦ (hgood G hG hr).meets_dense hm C₀.has C.params.seqs hX hd
@@ -372,13 +398,26 @@ theorem exists_guide_extend (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ,
       emptyTable_in hm C.has C.params, emptyTable_tab C.widths C.start 0,
       emptyTable_in hm C₀.has C.params, emptyTable_reads C.widths C.start hpr hp⟩
   refine ⟨r, hle r hr.1 ((P S hκ).le_refl r hr.1) ?_, hr, fun G hGg hrG ↦ ?_⟩
-  · rw [restrict_zero]
+  · rw [restrict_empty_right]
     exact (P S hκ).le_one r hr.1
   · have h1 : (P S hκ).one ∈ N := h0N
     have m' : Model (M.extend _ hGg).carrier θ (genericSubmodel (P S hκ) N G) :=
       NoNewReals.model_extend hGg (aleph1_stage hprop hκ G hGg) hm C.has.carrier C.has.order C.power
         hr hrG
     exact guide_of_works C.widths hm C.power C.has h1 C.params C.guide hGg m' (hG G hGg hrG)
+
+/-- Countable support iterations of proper guide-preserving iterands keep guides. -/
+theorem exists_guide_extend (hprop : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
+    (hk : IterandsKeep S A B Mk W)
+    (hcB : IsCountableIn M.carrier B)
+    (C : Ctx S (ZFSet.mem_insert κ κ) A B Mk W θ N b v)
+    (hp : p ∈ (P S (ZFSet.mem_insert κ κ)).P) (hpN : p ∈ N) :
+    ∃ r, (P S (ZFSet.mem_insert κ κ)).Le r p ∧
+      IsNGenericIn M.carrier (P S (ZFSet.mem_insert κ κ)) N r ∧
+        ∀ G (hG : IsGeneric (P S (ZFSet.mem_insert κ κ)) G), r ∈ G →
+          Guide (M.extend _ hG).carrier (genericSubmodel (P S (ZFSet.mem_insert κ κ)) N G)
+            A W b v :=
+  exists_guide_extend_at hprop hlim (hk.atHeight _) hcB C hp hpN
 
 end Iteration
 

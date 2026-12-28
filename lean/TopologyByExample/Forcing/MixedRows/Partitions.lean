@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.LindelofCones.Sentences
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.MixedRows.Construction
+public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.BoundedQSet.Iterate
@@ -57,12 +58,19 @@ namespace TopologyByExample.Forcing.MixedRows
 open TransitiveModel ProperIteration ProperPreservation PartitionForcing RowHitting UniverseProfile
   PartitionPromise PartitionForcing.Different SubOstaszewski
 
-/-- Sacks forcing. -/
-theorem sacks : Construction.{u} true false false false false false true
-    (fun N ↦ SlalomPropertyIn N.carrier) := by
-  intro M hCH
-  refine ⟨sacksIterSpec M, _, _,
-    .single (supplies_sacks.mono fun _ _ h ↦ h ▸ isPicIn_sacks)
+/-- The hypotheses and conclusions of the construction for a specified perfect tree order,
+with any totally proper forcing on the odd stages. -/
+@[expose] def PerfectCompanion {M : CTM.{u}} (A : CSIterSpec M (aleph2In M.carrier))
+    (p : Bool) : Prop :=
+  Companions A A ⊤ ∧ ∀ F, TotalStages F → CHStages (alternate (limitMix A A) F) →
+    ∀ G, ∀ hG : IsGeneric (csIterPoset M (alternate (limitMix A A) F) (ZFSet.mem_insert _ _)) G,
+      Result (M.extend _ hG) true false false false false false p
+        (fun N ↦ SlalomPropertyIn N.carrier)
+
+/-- Sacks forcing as the specified companion. -/
+theorem sacks_companion {M : CTM.{u}} (hCH : CHIn M.carrier) :
+    PerfectCompanion (sacksIterSpec M) true := by
+  refine ⟨.single (supplies_sacks.mono fun _ _ h ↦ h ▸ isPicIn_sacks)
       (supplies_sacks.mono fun _ _ h ↦ h ▸ addsReal_sacks _)
       (supplies_sacks.mono fun N _ h ↦ h ▸ preservesSouslin_sacks N)
       le_top (supplies_sacks_keepsFull.mono fun _ _ ↦ keepsHit_top.mpr), ?_⟩
@@ -88,12 +96,15 @@ theorem sacks : Construction.{u} true false false false false false true
       S.mixed_stage (Φ := fun _ Q ↦ HasLaverProperty Q) supplies_sacks_hasLaverProperty
         (fun _ _ h ↦ hasLaverProperty_of_totallyProper h) hγ hK) hAll hG hd)
 
-/-- Forcing with promises. -/
-theorem promise : Construction.{u} true false false false false false false
-    (fun N ↦ SlalomPropertyIn N.carrier) := by
-  intro M hCH
-  refine ⟨promiseSpec M aleph2In_mem isOrdinal_aleph2In, _, _,
-    .single (supplies_promise_isPicIn M _ _)
+/-- Sacks forcing. -/
+theorem sacks : Construction.{u} true false false false false false true
+    (fun N ↦ SlalomPropertyIn N.carrier) :=
+  fun _ hCH ↦ ⟨_, _, _, sacks_companion hCH⟩
+
+/-- Forcing with promises as the specified companion. -/
+theorem promise_companion {M : CTM.{u}} (hCH : CHIn M.carrier) :
+    PerfectCompanion (promiseSpec M aleph2In_mem isOrdinal_aleph2In) false := by
+  refine ⟨.single (supplies_promise_isPicIn M _ _)
       (supplies_promise_addsReal M _ _)
       ((supplies_promise_finitelyDecisive M _ _).mono fun _ _ ↦
         preservesSouslin_of_finitelyDecisive)
@@ -123,6 +134,11 @@ theorem promise : Construction.{u} true false false false false false false
     (Φ := fun N Q ↦ ∀ H (hH : IsGeneric Q H), Slalom N.carrier (N.extend Q hH).carrier)
     ((supplies_promise_finitelyDecisive M _ _).mono fun _ _ h _ hH ↦ h.slalom hH)
     (fun _ _ h _ hH ↦ slalom_of_totallyProper h hH) hγ hK H hH) _ (ZFSet.mem_insert _ _) G hG
+
+/-- Forcing with promises. -/
+theorem promise : Construction.{u} true false false false false false false
+    (fun N ↦ SlalomPropertyIn N.carrier) :=
+  fun _ hCH ↦ ⟨_, _, _, promise_companion hCH⟩
 
 /-- Wide trees. -/
 theorem wide : Construction.{u} true false false false true false true := by

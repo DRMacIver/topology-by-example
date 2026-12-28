@@ -222,10 +222,10 @@ structure Problem {V : Set ZFSet.{u}} [TransitiveModel V] (A B W N : ZFSet.{u})
   values_mem : E ∈ N
   reads : Reads A B P Q k E D (restrict p k) p
 
-/-- **Extension of good conditions** from earlier stages to the stage `α`. -/
-def ExtendsAt {M : CTM.{u}} {κ α : ZFSet.{u}} (S : CSIterSpec M κ) (A B K W : ZFSet.{u})
+/-- **Extension of good conditions** from earlier stages to `α` for a fixed submodel. -/
+def ExtendsAt {M : CTM.{u}} {κ α : ZFSet.{u}} (S : CSIterSpec M κ) (A B K W N : ZFSet.{u})
     (hα : α ∈ insert κ κ) : Prop :=
-  ∀ {θ N β q p J D E : ZFSet.{u}} {b v : ℕ → ZFSet.{u}}, Ctx S hα A B K W θ N b v →
+  ∀ {θ β q p J D E : ZFSet.{u}} {b v : ℕ → ZFSet.{u}}, Ctx S hα A B K W θ N b v →
     ∀ hβ : β ∈ insert κ κ, β ⊆ α → β ∈ N → IsNGenericIn M.carrier (P S hβ) N q →
     GoodAt (P S hβ) A B W N b v q → Problem A B W N (P S hβ) (P S hα) β p J D E →
     ∃ r, Master (P S hα) N β q p r ∧ GoodAt (P S hα) A B W N b v r ∧ ∀ u, (P S hα).Le u r →

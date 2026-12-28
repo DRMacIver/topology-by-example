@@ -52,14 +52,17 @@ theorem PartitionForcing.preservesSouslin_of_stationary_meeting {Q : ForcingPose
 
 namespace LadderPoset
 
-/-- The ladder forcing meets countably many dense sets at any height outside the
-index set of the ladders. -/
-theorem System.meetingAt {V : Set ZFSet.{u}} [TransitiveModel V] {θ N : ZFSet.{u}}
+/-- A directed set of conditions in the submodel meeting all its dense sets has a lower
+bound if the model height lies off the ladder index set. -/
+theorem System.lowerBound {V : Set ZFSet.{u}} [TransitiveModel V] {θ N : ZFSet.{u}}
     (S : System V E L) (hN : Model V θ N) (hE : Model.height V N ∉ E)
-    (hP : (ladderPoset V (param (aleph1In V) E L)).P ∈ N)
-    (hL : (ladderPoset V (param (aleph1In V) E L)).le ∈ N) :
-    MeetingAt V (ladderPoset V (param (aleph1In V) E L)) N := by
-  refine meetingAt_of_lower hN hP hL fun U hU hs hdir hdense ↦ ?_
+    (hP : (ladderPoset V (param (aleph1In V) E L)).P ∈ N) :
+    let Q := ladderPoset V (param (aleph1In V) E L)
+    ∀ U ∈ V, U ⊆ Q.P ∩ N →
+      (∀ a ∈ U, ∀ b ∈ U, ∃ c ∈ U, Q.Le c a ∧ Q.Le c b) →
+      (∀ d ∈ N, d ⊆ Q.P → Q.IsDense d → ∃ a ∈ U, a ∈ d) →
+      ∃ q, ∀ a ∈ U, Q.Le q a := by
+  intro Q U hU hs hdir hdense
   let q := ZFSet.sUnion U
   have hqV : q ∈ V := sUnion_mem hU
   have hrP {r} (hr : r ∈ U) := (ZFSet.mem_inter.mp (hs hr)).1
@@ -101,6 +104,15 @@ theorem System.meetingAt {V : Set ZFSet.{u}} [TransitiveModel V] {θ N : ZFSet.{
       exact ⟨m, hm, fun i hi hmi y hy hL k hk hfk ↦ hrq hr (hg i hi hmi y hy hL k hk hfk)⟩
   exact ⟨q, fun _ hr ↦ le_iff.mpr ⟨S.mem_conds.mpr ⟨hqV, hqg,
     isCountableIn_of_subset hqV hN.elem.1 hqs hN.elem.2.1⟩, hrP hr, hrq hr⟩⟩
+
+/-- The ladder forcing meets countably many dense sets at any height outside the
+index set of the ladders. -/
+theorem System.meetingAt {V : Set ZFSet.{u}} [TransitiveModel V] {θ N : ZFSet.{u}}
+    (S : System V E L) (hN : Model V θ N) (hE : Model.height V N ∉ E)
+    (hP : (ladderPoset V (param (aleph1In V) E L)).P ∈ N)
+    (hL : (ladderPoset V (param (aleph1In V) E L)).le ∈ N) :
+    MeetingAt V (ladderPoset V (param (aleph1In V) E L)) N :=
+  meetingAt_of_lower hN hP hL (S.lowerBound hN hE hP)
 
 /-- Uniformising a ladder system on a costationary set preserves Souslin trees. -/
 theorem System.preservesSouslin (S : System M.carrier E L) (hT : IsStationaryIn M.carrier T)
