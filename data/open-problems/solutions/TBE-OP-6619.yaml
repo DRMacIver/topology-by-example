@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6619
+resolution: equivalent
+equivalent_to: TBE-OP-6611
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Solutions.ProfilePunctures.op6619_iff_op6611
+points: 120
+notes: >-
+  Remove any finite isolated orbit. Connected orbits on which every homeomorphism has a
+  fixed point can be doubled, or one can combine a connected non-Hausdorff component with a
+  punctured Hausdorff double. Adjoining a single isolated point forces a fixed point, while
+  an isolated pair admits a swap. Existence of these spaces remains open.
