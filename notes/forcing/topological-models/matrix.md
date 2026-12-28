@@ -2,8 +2,8 @@
 
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation).
-The 599 forced answers and 312 pairs of opposite witnesses settle 911 questions.
-Two of the latter use the extra hypothesis marked below. The other 503 questions
+The 599 forced answers and 322 pairs of opposite witnesses settle 921 questions.
+Two of the latter use the extra hypothesis marked below. The other 493 questions
 remain unsettled. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
@@ -51,8 +51,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_filterMiller` | `-----+-++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | ± | N | ± | 384 | 0 |
 | `realised_filterMiller_noTree_power` | `-+---+-++--+-` | ? | ± | N | Y | − | + | Y | N | ? | + | ± | ± | N | ± | 384 | 0 |
 | `realised_filterMiller_noTree` | `-----+-++--+-` | ? | ± | N | N | ± | + | Y | ? | ? | + | ± | ± | N | ± | 768 | 0 |
-| `realised_qSet_unsplit` | `-----+-+-----` | N | ± | N | N | − | ? | − | ? | ? | N | N | − | N | − | 224 | 0 |
-| `realised_qSet_unsplit_noSouslin` | `-----+-+---+-` | ? | ± | N | N | ± | ? | − | ? | ? | ? | N | − | N | − | 896 | 0 |
+| `realised_qSet_unsplit` | `-----+-+-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | − | 224 | 0 |
+| `realised_qSet_unsplit_noSouslin` | `-----+-+---+-` | ? | ± | N | N | ± | + | ± | ? | ? | ? | N | − | N | − | 896 | 0 |
 | `realised_hechler_power` | `-++-+++++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | ± | ± | 48 | 0 |
 | `realised_hechler` | `--+-+++++----` | N | N | N | N | N | − | Y | − | N | ± | ± | − | ± | ± | 96 | 0 |
 | `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | − | N | − | ± | Y | − | N | + | ± | − | ± | + | 1152 | 0 |
@@ -69,8 +69,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_laver` | `--+-++-+++---` | N | N | N | N | N | − | Y | + | N | ± | ± | − | ± | ± | 96 | 0 |
 | `realised_laver_noTree_power` | `-++-++-+++-+-` | ? | ± | − | Y | − | ± | Y | N | N | + | ± | − | ± | ± | 576 | 0 |
 | `realised_laver_noTree` | `--+-++-+++-+-` | ? | ± | − | N | − | ± | Y | + | N | + | ± | − | ± | ± | 1152 | 0 |
-| `realised_qSet_measured` | `--+-++-+-+---` | N | + | N | N | ? | ? | − | ? | N | N | N | − | − | − | 168 | 0 |
-| `realised_qSet_measured_noSouslin` | `--+-++-+-+-+-` | ? | + | + | N | + | ? | − | ? | N | ? | N | − | − | − | 1344 | 0 |
+| `realised_qSet_measured` | `--+-++-+-+---` | N | + | N | N | ? | ? | ± | ? | N | N | N | − | − | ± | 168 | 0 |
+| `realised_qSet_measured_noSouslin` | `--+-++-+-+-+-` | ? | + | + | N | + | + | ± | ? | N | ? | N | − | − | ± | 1344 | 0 |
 | `realised_fsRandom_power` | `-++--++++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
 | `realised_fsRandom` | `--+--++++----` | N | − | N | N | − | − | Y | − | N | ± | ± | − | N | ± | 192 | 0 |
 | `realised_noSouslin_narrow` | `--+--++++--+-` | ± | ± | N | N | ± | ± | Y | − | N | + | ± | − | N | ± | 384 | 0 |
@@ -78,8 +78,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_qset_narrow_noTree` | `--+--+++---+-` | ± | ± | N | N | ± | ± | ± | − | N | ? | N | − | N | ± | 448 | 0 |
 | `realised_narrow_noTree_power` | `-++--++++--+-` | ? | ± | N | Y | − | + | Y | N | N | + | ± | − | N | + | 192 | 0 |
 | `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | − | + | Y | N | N | ± | ± | − | N | + | 96 | 0 |
-| `realised_cohen_power` | `-++--++-+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 0 |
-| `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
+| `realised_cohen_power` | `-++--++-+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 32 | 1 |
+| `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 1 |
 | `realised_qset_tree` | `--+--++------` | N | ± | N | N | − | − | ± | ± | N | N | N | − | N | + | 112 | 0 |
 | `realised_qset_noTree` | `--+--++----+-` | N | ± | N | N | ± | ± | ± | ± | N | N | N | − | N | + | 112 | 0 |
 | `realised_noSouslin_cohen` | `--+--++-+--+-` | N | ± | N | N | ± | ± | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
@@ -87,8 +87,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_random_cohen` | `--+--+-++----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 192 | 0 |
 | `realised_random_keeping_power` | `-++--+-++--+-` | − | ± | N | Y | − | − | Y | N | N | + | ± | − | N | ± | 192 | 0 |
 | `realised_random_keeping` | `--+--+-++--+-` | − | ± | N | N | ± | ± | Y | ± | N | + | ± | − | N | ± | 384 | 0 |
-| `realised_qSet_splitting` | `--+--+-+-----` | N | ± | N | N | − | ? | − | ? | N | N | N | − | N | − | 112 | 0 |
-| `realised_qSet_splitting_noSouslin` | `--+--+-+---+-` | ? | ± | N | N | ± | ? | − | ? | N | ? | N | − | N | − | 448 | 0 |
+| `realised_qSet_splitting` | `--+--+-+-----` | N | ± | N | N | − | ? | ± | ? | N | N | N | − | N | ± | 112 | 0 |
+| `realised_qSet_splitting_noSouslin` | `--+--+-+---+-` | ? | ± | N | N | ± | + | ± | ? | N | ? | N | − | N | ± | 448 | 0 |
 | `realised_miller_power` | `-++--+--+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | ± | N | ± | 32 | 1 |
 | `realised_miller` | `--+--+--+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | ± | N | ± | 192 | 1 |
 | `realised_noPartition_uniformity_power` | `-++----++----` | N | N | N | Y | N | − | Y | N | N | ± | ± | N | N | ± | 16 | 0 |

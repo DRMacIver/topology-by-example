@@ -85,7 +85,7 @@ recorded:
 # t = c
 - {property: TC, fails: ['10'], kind: paper, source: 'axioms.md 2.5'}
 variants:
-- {id: axioms-oca-fails-tr-fails, values: 'Co, C2, TC, ~BN, ~X, O1, ~OC, ~PF, ~NT, ~NS, ~Tr, ~CT', kind: paper, checked: true, source: 'axioms.md 3.4: V^P over Model 12'}
+- {id: axioms-oca-fails-tr-fails, values: 'Co, C2, TC, ~BN, ~X, O1, ~OC, ~PF, ~NT, ~NS, ~Tr, ~CT', kind: paper, checked: true, large_cardinal: supercompact cardinal, source: 'axioms.md 3.4: V^P over Model 12'}
 - {id: axioms-oca-souslin-tree, values: 'C, ~Co, ~O, ~BN, ~X, C2, TC, OC, O1, Tr, ~NT, ~NS, ~PF, ~CT', kind: paper, checked: true, source: 'axioms.md 4.1, before the final tree forcing (over L)'}
 - {id: axioms-oca-cell1-plain-tree, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, ~O, C2, ~TC, OC, O1, Tr, ~PF, ~CT', kind: paper, checked: true, source: 'axioms.md 4.1, pair of trees'}
 - {id: axioms-oca-cell1-plain-souslin, values: '~BN, ~X, ~D, Hu, Me, R, M, ~C, ~Co, E, O, C2, ~TC, OC, O1, Tr, ~PF, ~CT', kind: paper, checked: true, source: 'axioms.md 4.1, coherent tree'}

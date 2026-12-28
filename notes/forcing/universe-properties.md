@@ -243,9 +243,12 @@ mapping onto $2^{\omega_1}$, then it has one mapping onto $2^{\mathfrak c}$.
 The table covers the 28 models registered in the library. The models built for single assignments are in
 [universe-combinations.md](universe-combinations.md) and [universe-theorems.yaml](universe-theorems.yaml).
 An asterisk marks a value that uses an ordinary argument or a published result.
+Model 12 starts from a supercompact cardinal. The extra GCH assumption listed for
+that model concerns the indicated bound on the power of the continuum.
 Other values come from certified hypotheses
-through implications proved in Lean. They are statements about what the hypotheses
-imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
+through implications proved in Lean. The implications are proved for the stated hypotheses. The
+[verification guide](../../docs/verification.md) explains their interpretation in models.
+A blank is unknown here.
 
 | Model | BN | X | D | C | Hu | Me | R | M | E | Z | Co | O | Pa | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -259,7 +262,7 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |  |  | – | – |  | – | – | – | – |  |
 | 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |  |  |  | – |  | – | – | – | – |  |
 | 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | – | – | – | – | – | – | ✓ | – |  | ✓ | – |  |  |  | – | – |  |
-| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓\* | ✓\* | – |  | ✓ | – | – | – |  |
+| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓\* | ✓ | – |  | ✓ | – | – | – |  |
 | 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
 | 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | – | – | ✓\* | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
 | 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | – | – | ✓\* | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – |  |
@@ -270,7 +273,7 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* |  |  |  |  | –\* | ✓ | – |  | – |  |
 | 11 | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | – | – | – | – | –\* | – | – | –\* |  | ✓\* |  | – |  |  | – | ✓ | –\* |
 | 11a | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – |  | ✓ | – | – |  |  | – | ✓ | –\* |
-| 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
+| 12 (supercompact cardinal (+ GCH at κ for ¬(ℵ_ω ≤ 2^c))) | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
 | 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | – | – | – | – | –\* | – | – | –\* |  | ✓\* | ✓\* | –\* |  |  | ✓ | – | – |
 | 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | – | – | – | – | – | – | ✓ | – |  | ✓ | – | –\* |  |  | ✓ | – | – |
 | A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
@@ -402,28 +405,28 @@ neither is settled.
 | K | 3 | 82 | 12 | 4 |
 | T | 3 | 86 | 6 | 6 |
 | A | 22 | 23 | 47 | 9 |
-| B | 15 | 0 | 54 | 32 |
-| J | 17 | 66 | 14 | 4 |
+| B | 15 | 0 | 57 | 29 |
+| J | 23 | 66 | 8 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
 | Hp | 38 | 22 | 29 | 12 |
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 66 | 2 | 28 | 5 |
+| Tr | 70 | 2 | 24 | 5 |
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 310 further pairs there are witnesses on both sides without a large cardinal
+For 320 further pairs there are witnesses on both sides without a large cardinal
 hypothesis. Two more pairs have a positive witness using a supercompact cardinal.
 Both concern the profile with $\mathfrak t>\aleph_1$ and a Souslin tree, for J and Tr.
-This gives **909 settled pairs without the extra hypothesis and 911 including it**.
-Of the remaining 503 pairs, 337 have a witness on one side and 166 have neither.
+This gives **919 settled pairs without the extra hypothesis and 921 including it**.
+Of the remaining 493 pairs, 330 have a witness on one side and 163 have neither.
 Three of the one-sided results also use a supercompact cardinal.
-Including drafts checked by a second reader brings the total to 981.
+Including drafts checked by a second reader brings the total to 984.
 
 A combination of all 27 properties needs all its values in one model.
-Only 5 of the 55,216 allowed assignments are realised in this sense in Lean.
+Seven of the 55,216 allowed assignments are realised in this sense in Lean.
 The [minimum clause basis](topological-models/basis.md) describes the current
 propositional constraints on these assignments.
 
@@ -431,7 +434,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 76 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 47 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 863 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 856 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

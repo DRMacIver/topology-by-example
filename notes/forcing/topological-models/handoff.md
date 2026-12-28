@@ -1,10 +1,10 @@
 # Continuing the forcing experiments
 
-Continue on `codex/topological-universe-models`, stacked on
+This branch, `codex/topological-universe-models`, builds on
 [PR 1776](https://github.com/DRMacIver/topology-by-example/pull/1776)
-at `a0bf2c0975`. This is a research checkpoint. The main library imports
-the completed proofs. The two [narrow validity modules](narrow-valid.md)
-build separately under `Wip`. Everything needed to resume is on the branch.
+at `a0bf2c0975`. The main library includes the branch transfer for 1S,
+the narrow validity proofs and both 6BQ models. The theorem table
+records their simultaneous conclusions.
 
 ## What has been checked
 
@@ -15,20 +15,20 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 310 | Two models of the same exact profile with opposite signs |
+| Independent | 320 | Two models of the same exact profile with opposite signs |
 | Independent with an additional hypothesis | 2 | The positive witnesses start with a supercompact cardinal |
-| One sign known | 337 | One model, including three conditional positive witnesses |
-| Neither sign known | 166 | No witness recorded for either sign |
+| One sign known | 330 | One model, including three conditional positive witnesses |
+| Neither sign known | 163 | No witness recorded for either sign |
 
 The two conditional independence results are J and Tr for
-`realised_largeTowerNumber_tree`. The total is **911 of 1,414**,
-or **909** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 503 gaps are. A fresh model in a column with one sign known
+`realised_largeTowerNumber_tree`. The total is **921 of 1,414**,
+or **919** without those two. The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 493 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 220 prime implicates on the
 27 variables and a minimum equivalent set of 47 clauses. They admit 55,216
-total assignments. Only five have a single simultaneous model witness so
+total assignments. Seven have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -54,7 +54,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 90 interpretation claims, 315 signed
-rules and 1,010 joint model claims. Each record must use the same existential
+rules and 1,014 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -100,49 +100,58 @@ The [branch argument](branch-limits.md) proves refined splitting in
 RS implies TS and hence the negative sign for B. A different model
 with free sequences witnesses B in each profile.
 
-### Trivial automorphisms in 6BQT and 6BQS
+### Trivial automorphisms in 6BQ and 9Q
 
-Both targets are the existential in the [6BQ plan](../universe-principles/tr-cell6BQ-lean-plan.md)
-with the stated value of `sh`. Neither is registered. The following
-updates supersede the estimates in that plan.
+[Slotted](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/Slotted.lean)
+proves `BranchingTower.exists_qSet_measured_automorphismsInduced bc sh`.
+All four models have an uncountable $Q$-set, $2^{\aleph_1}=\mathfrak c=\aleph_2$,
+AI, US, ¬MR and ¬HS. The first argument chooses Laver stages
+and Borel's conjecture in 6BQ, or Miller stages and $\mathfrak b=\aleph_1$
+in 9Q. The second selects Souslin's hypothesis. When it holds, TI, FP and SQ
+also hold in the same model.
 
-1. Items 1 and 2 have a shared construction.
-   [Slots.exists_ground](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Ground.lean)
-   provides an ordinary base with `Ground.tagged` and
-   [Ground.separated](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Separation.lean).
-   Distinct reals eventually vote for different digit positions. One
-   extra position encodes the prefix used to separate finite sets of
-   labels. In [slit](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Digits.lean)
-   a tag excludes its own value as well as values carrying that digit.
-   This is needed for the tagged bound.
-2. Item 3 needs the [narrow validity change](narrow-valid.md).
-   Retain the original wide bound for the Capture arguments that use it.
-3. Item 4 is the next independent lemma to try. Deduce
-   `Avoiding W d (functions V U)` for a narrow `d` from a supplied family
-   of base systems. Follow the submodel selection in
-   [SuppliedRates/Splitting](../../../lean/TopologyByExample/Forcing/SuppliedRates/Splitting.lean)
-   with the pair of the slalom S and `primSet`. This gives an arithmetic
-   submodel N containing both, an index δ and `GoodR`. Rewrite
-   `valueTests` using agreement on the first uncountable ordinal.
-   Apply `MeasuredQSet.free_of_goodR`, then
-   [Free.eventually_subset](../../../lean/TopologyByExample/Forcing/MeasuredQSet/Free.lean)
-   with the family independent of i and w given by
-   `H i q w = {v | v < Num.P q ∧ ZFSet.pair (zfNat q) (zfNat v) ∈ S}`.
-   Arithmeticity should follow from `PointKept.ar_of_mem`, the size
-   bound from the slice of S, and stabilization from constancy in w.
-   Fix a sufficiently late i and apply `IsBase.misses_slalom` to every
-   later function, using `mem_functions` for its values. Feed the
-   result into [suppliedR_base_of_supplied](../../../lean/TopologyByExample/Forcing/SuppliedRates/Base.lean),
-   whose step hypothesis already supplies the family at the current stage.
-   This route avoids assuming localization for measured trees.
-4. Item 5 uses [Separated.keepsEscape](../../../lean/TopologyByExample/Forcing/CreatureQSet/Escape/Separation.lean).
-   For item 6 use [stageSteps_measured](../../../lean/TopologyByExample/Forcing/MeasuredTrees/Rates/Points.lean)
-   and [oneStepR_measured_values](../../../lean/TopologyByExample/Forcing/MeasuredTrees/Rates/Values.lean).
-   Item 7 is the finitely decisive step above.
-5. Item 8 still requires the common iteration. Use
-   [Prepared.of_reaching](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/Prepared.lean)
-   with the scheduled Silver, measured tree, Laver, measured Q-set and
-   optional Souslin tree stages. Check the exact profile, C2 and Tr
-   together for each value of `sh` before registering either model.
+| `bc` | `sh` | Exact profile | Some joint consequences |
+|---|---|---|---|
+| true | false | `realised_qSet_measured` | J, Tr |
+| true | true | `realised_qSet_measured_noSouslin` | J, Tr, A, B, K |
+| false | false | `realised_qSet_splitting` | J, Tr, ¬K |
+| false | true | `realised_qSet_splitting_noSouslin` | J, Tr, A, B, ¬K |
+
+The [construction](research.md#one-schedule-for-6bq-and-9q) finishes the
+[6BQ plan](../universe-principles/tr-cell6BQ-lean-plan.md). Three steps can be reused.
+
+* [Ground](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Ground.lean)
+  supplies a base with tagged slaloms.
+  [Separation](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Separation.lean)
+  gives a second use of its digits. In
+  [Escape](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Escape.lean)
+  every splitting task preserves escapes.
+* [Preservation](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Preservation.lean)
+  supplies the value tests at every stage. By
+  [avoidance](../../../lean/TopologyByExample/Forcing/SuppliedRates/Avoiding.lean)
+  the ground family eventually avoids every narrow slalom in each intermediate
+  model. The [narrow guard](narrow-valid.md) suffices for the measured posets.
+* [Result](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Result.lean)
+  extracts the exact profile, continuum and failure of small hitting
+  subfamilies. The [iteration lemmas](../../../lean/TopologyByExample/Forcing/CreatureModel/Iteration.lean)
+  `last_model_of_avoiding` and `last_model_of_rows` isolate what is needed of
+  the intermediate models. Neither requires localization by the measured tree order.
+
+### Inseparable steps in 4Q and 9Q
+
+[Filled pointed families](../../../lean/TopologyByExample/Forcing/MergingFamilies/Models.lean)
+use the same separated ground. Here the iteration localizes below a
+fixed bound. The resulting LB gives ¬Tr. The two choices of splitting
+number and the two choices about Souslin trees all give US, hence J.
+When there are no Souslin trees, FP and SQ also give A and B. In
+particular both signs of Tr occur **with J** in each 9Q profile.
+
+### Simultaneous Cohen witnesses
+
+[CohenRows](../../../lean/TopologyByExample/Forcing/FilteredReals/CohenRows.lean)
+keeps the intermediate Cohen extension when a branch is added. Its traced
+filtration and, in the case $2^{\aleph_1}=\mathfrak c$, its splitting columns
+survive. Together with the support, separation and unpredictability facts this
+determines all 27 signs in each of `realised_cohen` and `realised_cohen_power`.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

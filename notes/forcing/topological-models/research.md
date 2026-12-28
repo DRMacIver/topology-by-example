@@ -514,6 +514,50 @@ after moving the branch to the beginning. The resulting models
 have RS and hence refute B. A different construction with free
 sequences witnesses B in each of the two profiles.
 
+## One schedule for 6BQ and 9Q
+
+Both models have an uncountable $Q$-set with $\mathfrak s=\operatorname{cov}(\mathcal M)=\aleph_1$
+and $\mathfrak d=\operatorname{non}(\mathcal M)=\mathfrak c=\aleph_2$.
+On the stages available between splitting tasks the
+[two choices](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Result.lean)
+are Laver forcing for 6BQ and Miller forcing for 9Q.
+
+Choose the family of functions for the splitting tasks under CH.
+[Digits](../../../lean/TopologyByExample/Forcing/MeasuredModel/Slots/Digits.lean)
+reserve one position to encode a prefix, so the labels in a finite set
+are eventually distinguished. The remaining positions are used by tests.
+An excluded value is retained in the slalom along with the values carrying its
+digit. This gives both the estimate needed by the measured trees and the
+separation needed to preserve escaping pairs.
+
+At every stage, an arithmetic submodel containing a given narrow slalom
+and the set of primitive recursive codes can be chosen with a good value test.
+Apply the [eventual containment lemma](../../../lean/TopologyByExample/Forcing/MeasuredQSet/Free.lean)
+to the slices of the slalom, restricted to the possible values at each level.
+The approximations are constant in the last argument. Fix one sufficiently
+late test. Every later member of the ground family eventually misses its
+slalom, so it eventually misses the original one. By the
+[narrow bound](narrow-valid.md) the splitting tasks are therefore valid.
+
+For [Miller stages](../../../lean/TopologyByExample/Forcing/MillerValues/Step.lean)
+the fan of possible interpretations gives an arithmetic family of small
+tests. A common bound on each row and the Fatou lemma with values give
+infinitely many successors avoiding the required tests. The small bounding
+number follows from preservation of interval tests, while Miller reals added
+arbitrarily late give large dominating number. For Laver stages one uses
+point tests and cofinally many dominating reals to obtain Borel's conjecture
+and large bounding number.
+
+Use three disjoint sets of limits. On the first two put Silver and measured
+tree stages respectively. Together with preservation of escapes this gives
+[trivial automorphisms](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/Prepared.lean).
+For Souslin's hypothesis use the third set to support guesses about thin
+sets and compact points, leaving free stages for the small tree forcing.
+The [schedule](../../../lean/TopologyByExample/Forcing/ThinSets/Schedule.lean)
+preserves the first two allocations. In the other case preserve a ground
+Souslin tree throughout. The [four models](handoff.md#trivial-automorphisms-in-6bq-and-9q)
+are obtained by varying these two choices independently.
+
 ## Organisation
 
 The coordinator owns shared interfaces,

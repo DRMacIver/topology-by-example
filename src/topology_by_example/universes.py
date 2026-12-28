@@ -1053,7 +1053,9 @@ def table_command(universe: Universe, arguments: argparse.Namespace) -> int:
         known = universe.models[key] if universe.level else proved
         marks = ("" if name not in known else ("✓" if known[name] else "–") + ("" if name in proved else "\\*")
                  for name in universe.properties)
-        print(f"| {key} | " + " | ".join(marks) + " |")
+        assumption = universe.large_cardinals.get(key)
+        label = f"{key} ({assumption})" if assumption else key
+        print(f"| {label} | " + " | ".join(marks) + " |")
     return 0
 
 

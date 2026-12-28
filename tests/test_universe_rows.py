@@ -459,9 +459,9 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 310, "±†": 2, "+": 92, "+†": 3, "−": 242, "?": 166,
+        "Y": 108, "N": 491, "±": 320, "±†": 2, "+": 95, "+†": 3, "−": 232, "?": 163,
     }
-    assert sum(len(p.complete) for p in matrix.profiles.values()) == 5
+    assert sum(len(p.complete) for p in matrix.profiles.values()) == 7
     report = StringIO()
     matrix.write_table(report)
     page = REPO_ROOT / "notes/forcing/topological-models/matrix.md"
@@ -495,6 +495,23 @@ def test_matrix_proofs(tables):
             if label := r[col]:
                 assert (r[col + "_supercompact"] == "true") == claims[label].get("supercompact", False)
                 replay(matrix.direct[label], r[col + "_rules"], exact | {name: sign})
+
+
+@pytest.mark.integration
+def test_library_table_and_informal_evidence(tables, capsys):
+    assert tool.main(["table", "--level", "ordinary"], tables) == 0
+    report = capsys.readouterr().out.strip()
+    assert "| 12 (supercompact cardinal" in report
+    assert report in (REPO_ROOT / "notes/forcing/universe-properties.md").read_text()
+    reviewed = Universe("checked", tables)
+    assert reviewed.large_cardinals["axioms-oca-fails-tr-fails"] == "supercompact cardinal"
+    # The additional localisation argument in this construction has only one reader.
+    key = "mathias-tower-labels-Q-tree-B"
+    assert reviewed.large_cardinals[key] == "Mahlo cardinal"
+    assert reviewed.realised[key]["B"]
+    assert {"LB", "Tr"}.isdisjoint(reviewed.realised[key])
+    draft = Universe("paper", tables)
+    assert draft.realised[key]["LB"] and not draft.realised[key]["Tr"]
 
 
 @pytest.mark.integration
@@ -650,6 +667,29 @@ def test_joint_families(tables):
                f" (realised_{cell}_noTree)")
         assert dict(D=small, O=True, E=True, C2=True, RS=True, B=False).items() <= lean.realised[key].items()
         assert checks[key]["target"].count("∃") == 1
+    for suffix in ("", "_power"):
+        key = ("TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration"
+               f" (realised_cohen{suffix})")
+        model = lean.realised[key]
+        assert dict(FT=True, LS=True, SE=True, UC=False).items() <= model.items()
+        assert suffix or model["SC"]
+        assert model.keys() >= set(lean.properties)
+    for suffix in ("", "_noSouslin"):
+        for cell in ("measured", "splitting"):
+            key = ("TopologyByExample.Forcing.BranchingTower.exists_qSet_measured_automorphismsInduced"
+                   f" (realised_qSet_{cell}{suffix})")
+            model = lean.realised[key]
+            assert dict(AI=True, US=True, J=True, Tr=True, MR=False, HS=False).items() <= model.items()
+            if suffix:
+                assert all(model[k] for k in ("TI", "FP", "SQ", "A", "B"))
+                assert model["K"] == (cell == "measured")
+        for cell in ("splitting", "unsplit"):
+            key = ("TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn"
+                   f" (realised_qSet_{cell}{suffix})")
+            model = lean.realised[key]
+            assert dict(LB=True, PD=True, US=True, J=True, MR=False).items() <= model.items()
+            if suffix:
+                assert all(model[k] for k in ("FP", "SQ", "A", "B"))
     # On the non-Q-set rows prefer a single witness for free sequences and compact points
     # whenever available. Keep the general iteration for the remaining power choices.
     free = {
@@ -760,12 +800,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 16280, "ordinary": 2, "checked": 756, "paper": 139,
-        "excluded": 3629, "undetermined": 2594,
+        "lean": 16305, "checked": 740, "paper": 139,
+        "excluded": 3629, "undetermined": 2587,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 863
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 533
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 856
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 526
     by_pattern = {tool.show(t.pattern): t for t in table}
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
         assert by_pattern[pattern].count == 0
@@ -818,7 +858,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 846}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 26, 3: 837}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 6, 3: 7}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

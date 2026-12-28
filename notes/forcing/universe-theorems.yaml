@@ -490,6 +490,8 @@ projections:
   fourConditional: 'fun _ ⟨v, a, b, c, k⟩ ↦ ⟨v, a, b, c, k rfl⟩'
   five: 'fun _ ⟨v, a, b, c, d, _⟩ ↦ ⟨v, a, b, c, d⟩'
   fiveConditional: 'fun _ ⟨v, a, b, c, d, k⟩ ↦ ⟨v, a, b, c, d, k rfl⟩'
+  six: 'fun _ ⟨v, a, b, c, d, e, _⟩ ↦ ⟨v, a, b, c, d, e⟩'
+  sixConditional: 'fun _ ⟨v, a, b, c, d, e, k⟩ ↦ ⟨v, a, b, c, d, e, k rfl⟩'
   millerColumns: 'fun _ ⟨v, a, b, c, d, e, f, g, k, t⟩ ↦ ⟨v, a, b, c, d, e, f, g, k.mpr rfl, t⟩'
   millerNoColumns: >-
     fun _ ⟨v, a, b, c, d, e, f, g, k, t⟩ ↦ ⟨v, a, b, c, d, e, f, g, mt k.mp (by decide : true ≠ false), t⟩
@@ -816,7 +818,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_filterMiller_separation, profiles: [realised_filterMiller, realised_filterMiller_power], args: [X], also: 'C2, MR, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_separation, profiles: [realised_noPartition, realised_noPartition_power], args: [X], also: 'C2, SP, BL, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noPartition_uniformity_separation, profiles: [realised_noPartition_uniformity, realised_noPartition_uniformity_power], args: [X], also: 'C2, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation, profiles: [realised_cohen, realised_cohen_power], args: [X], also: 'C2, LS, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration, profile: realised_cohen, args: [X], also: 'C2, LS, SE, ~UC, FT, SC', project: sixConditional}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration, profile: realised_cohen_power, args: [X], also: 'C2, LS, SE, ~UC, FT', project: six}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_separation, profiles: [realised_random, realised_random_power], args: [X], also: 'C2, LS, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_random_cohen_separation, profiles: [realised_random_cohen, realised_random_cohen_power], args: [X], also: 'C2, LS, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_fsRandom_separation, profiles: [realised_fsRandom, realised_fsRandom_power], args: [X], also: 'C2, LS, SE, ~UC'}
@@ -1023,8 +1026,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_random_keeping_power_splittingDiamond, profile: realised_random_keeping_power, also: '~C2, NE, NU, ~MG, ~SH, DP', project: largerExtra}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_noSouslin_cohen_towerFamily, profile: realised_noSouslin_cohen, also: 'C2, TF'}
 - {theorem: TopologyByExample.Forcing.CompactnessFails.realised_qSet_towerFamily, profiles: [realised_qset_tree, realised_qset_noTree], args: [O], also: 'C2, TF'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting, realised_qSet_unsplit], args: [D, O], also: 'C2, LB, ~MR, PD', project: five}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting_noSouslin, realised_qSet_unsplit_noSouslin], args: [D, O], also: 'C2, LB, ~MR, PD, FP, SQ', project: fiveConditional}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting, realised_qSet_unsplit], args: [D, O], also: 'C2, LB, ~MR, PD, US', project: six}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_qSet_pointedFilledIn, profiles: [realised_qSet_splitting_noSouslin, realised_qSet_unsplit_noSouslin], args: [D, O], also: 'C2, LB, ~MR, PD, US, FP, SQ', project: sixConditional}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_coding_automorphismsInduced, profile: realised_qSet_coding, args: [O], also: 'C2, AI, US, ~MR', project: five}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_coding_automorphismsInduced, profile: realised_qSet_coding_noSouslin, args: [O], also: 'C2, AI, US, ~MR, FP, SQ', project: fiveConditional}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_largeCover_automorphismsInduced, profiles: [realised_qset_largeSplitting_tree, realised_qset_narrow_tree], args: [D, O], also: 'C2, AI, PD, US', project: five}
@@ -1145,6 +1148,8 @@ joint:
 - {theorem: TopologyByExample.TrivialGluing.exists_tree_uniformity, profiles: [realised_noPartition_uniformity, realised_noPartition_uniformity_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.TrivialGluing.exists_noTree_partition, profiles: [realised_partition_uniformity_noTree, realised_partition_uniformity_noTree_power], args: [X], also: 'C2, AI'}
 - {theorem: TopologyByExample.TrivialGluing.exists_tree_partition, profiles: [realised_random, realised_random_power], args: [X], also: 'C2, AI'}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_measured_automorphismsInduced, profiles: [realised_qSet_measured, realised_qSet_splitting], args: [Z, O], also: 'C2, AI, US, ~MR, ~HS', project: six}
+- {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_measured_automorphismsInduced, profiles: [realised_qSet_measured_noSouslin, realised_qSet_splitting_noSouslin], args: [Z, O], also: 'C2, AI, US, ~MR, ~HS, TI, FP, SQ', project: sixConditional}
 - {theorem: TopologyByExample.Forcing.BranchingTower.exists_qSet_mathias_automorphismsInduced, profiles: [realised_tower_qset_tree, realised_tower_qset_noTree], args: [O], also: 'C2, AI'}
 - {theorem: TopologyByExample.Forcing.FarQSetRows.exists_qSet_coding_freeSequences, profile: realised_qSet_coding_noSouslin, also: 'C2, FP, US'}
 - {theorem: TopologyByExample.Forcing.exists_nontrivialAutomorphism_qset, profiles: [realised_qset_narrow_tree, realised_qset_narrow_noTree], args: [O], also: 'C2, NA'}

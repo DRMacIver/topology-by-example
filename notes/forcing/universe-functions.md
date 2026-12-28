@@ -197,10 +197,10 @@ The `large_cardinal` column in the CSV names it.
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
 | Lean only, all inputs witnessed | 8 | 22 | 3 |
-| Through reviewed drafts, all inputs witnessed | 2 | 10 | 7 |
+| Through reviewed drafts, all inputs witnessed | 2 | 10 | 6 |
 | All records, all inputs witnessed | 2 | 6 | 7 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 25 | 116 |
-| All records, allowing guesses (`--include-partial`) | 2 | 26 | 846 |
+| All records, allowing guesses (`--include-partial`) | 2 | 26 | 837 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation
