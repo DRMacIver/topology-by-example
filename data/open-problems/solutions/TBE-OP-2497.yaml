@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2497
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeSelection.op2497
+notes: >-
+  Take an end point of the tree as a root and send every subcontinuum to its first point,
+  seen from the root. This map is continuous, and it is open at the subcontinua with more
+  than one point, except where the first point is one of the finitely many ramification
+  points. In small disjoint star neighbourhoods of these points the map is changed as in the
+  case of a single star: the subcontinua near the ramification point are mapped openly onto
+  a cube, and the cube is mapped to the star such that the preimages of the open legs have a
+  common boundary.
+points: 60

@@ -1,17 +1,36 @@
 problem_id: TBE-OP-11335
-resolution: consistent
-side: consistent
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.suslinCutFrontier"
-forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
-points: 0
-points_waived: true
-notes: >-
-  The witness described at rank 353 of the ranked triples is the nowhere
-  separable Suslin line obtained from a normal binary Souslin tree. The two
-  rays at each point separate its complement. The line has the countable
-  chain condition and no countable dispersion set.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.suslinCutFrontier"
+    forcing_declaration: "TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC"
+    points: 0
+    points_waived: true
+    notes: >-
+      The witness described at rank 353 of the ranked triples is the nowhere
+      separable Suslin line obtained from a normal binary Souslin tree. The two
+      rays at each point separate its complement. The line has the countable
+      chain condition and no countable dispersion set.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CutPointDispersion.op11335_not_of_ma
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    notes: >-
+      Under Martin's axiom for ℵ₁ dense sets every cut-point space with the countable chain
+      condition has a countable dispersion set. If it had none, there would be ω₁ pairs of
+      closed points, no pair being separated by an earlier point in the order of the space.
+      Martin's axiom gives every partial order with the countable chain condition the Knaster
+      property, and two applications of this produce a decreasing ω₁-sequence of points, which
+      the chain condition excludes. Together with the example from a Souslin tree this makes the
+      statement independent of ZFC.
+    points: 10

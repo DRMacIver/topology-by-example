@@ -1,0 +1,103 @@
+# Implications for the additional properties
+
+The [previous census](../coverage.md) checked 57,186 directed implications.
+The [list of properties](../properties.txt) fixes the 81 coordinates throughout
+this investigation. For pairs of hypotheses, both belong to this list and the
+conclusion ranges over the 392 properties of the full vocabulary of 394 other
+than the two hypotheses. In the final
+projection compactness and Hausdorffness vary independently unless a hypothesis
+is specified.
+
+## First parcels
+
+The [initial gaps](../conditional-and-open.csv) are computed. The first
+integration below started from the following proposed routes.
+
+* **Diagonals.** Test the cocountable limit obstruction on the Fort space and
+  ordinal intervals. Look for examples separating a small diagonal from
+  first countability and its relatives. This parcel owns small and regular
+  diagonals, including failures on named spaces.
+* **Discrete covers.** Restrict a countable closed discrete cover to a
+  compact subspace. Test the resulting cardinal bound on paths. Check Δ
+  spaces with finite or almost discrete carriers and possible failures of
+  local countability. This parcel owns Δ spaces, spaces in which every
+  subset is a countable intersection of opens, and discrete covers.
+* **Category.** Examine closed subsets of Artinian and locally Euclidean
+  spaces for the Baire property. Look for weakness in converses using
+  finite or countable spaces. This parcel owns complete Baireness and
+  Volterra properties.
+* **Coordination.** Check the two orders of implication, search for common
+  counterexamples to two-premise implications, treat covering and base
+  questions, and compare the consequences with the catalogue. Keep
+  existence proofs distinct from assignments surviving SAT. Check the
+  projection in both directions.
+
+Each parcel starts with an informal argument. Check the declarations on
+the pinned library and supply the corresponding theorem or example pages.
+Use the [working method](../../../docs/agents/working-method.md) for staged
+proofs, review and integration. Return persistent gaps after a bounded search.
+
+## First integration
+
+The comparison fixes the space and construction inventory at the same
+72,544 profiles on both sides. A proof excludes the assignment with true
+premises and false conclusion in the joint unconditional theory used by
+[the pair audit](../../../src/topology_by_example/pair_coverage.py).
+A refutation requires one profile with all these signs. The rows with two
+premises count each unordered pair once and omit the premises themselves
+from the conclusions. Impossible premises are counted separately.
+
+| Question | At `100bf0cf6f` | After the first integration |
+| --- | ---: | ---: |
+| Single premise, proved | 3,018 | 3,060 |
+| Single premise, counterexample | 53,842 | 53,887 |
+| Single premise, neither in ZFC | 326 | 239 |
+| Incompatible positive pairs | 6 | 10 |
+| Two premises, positive conclusion, proved | 94,322 | 96,092 |
+| Two premises, positive conclusion, counterexample | 1,143,791 | 1,145,565 |
+| Two premises, positive conclusion, neither in ZFC | 29,615 | 24,503 |
+| Two premises, negative conclusion, proved | 9,974 | 10,830 |
+| Two premises, negative conclusion, counterexample | 1,250,986 | 1,251,105 |
+| Two premises, negative conclusion, neither in ZFC | 6,768 | 4,225 |
+
+Among the main reductions, a Q-space has a small diagonal and its compact
+subsets are countable. A continuous map from a completely Baire second
+countable space into a Δ-space has countable range. The paired Moore
+space refutes the implication from the Rothberger property to a Lindelöf
+square. Complete Baireness follows from local compactness and
+well-filteredness together. The real direct sum is not weakly Volterra.
+
+The individual proofs and the prose were checked separately, followed by
+the compiled catalogue check. Comparing the signed problem search
+(`tools/forcing_discovery.py frontier-crossjoin --leads-only --format json`)
+before and after this integration found no additional problem IDs or
+directions. The award check found no orphaned solution declarations.
+
+## Extension laws and closed pseudocharacter
+
+The second integration adds [15 construction expressions](recipes.txt)
+and the closed extension of the incidence space of six sequences, producing
+72,559 profiles. The extension has countably many endomorphisms but is
+not a Δ-space. A compact-bounded space of countable closed pseudocharacter
+is ω-bounded. A feebly compact space with a regular Gδ-diagonal is
+submetrizable and quasi-H-closed.
+
+| Premises | Proved | Counterexample | Still without a ZFC answer |
+| --- | ---: | ---: | ---: |
+| One, positive conclusion | 3,061 | 53,893 | 232 |
+| Two, positive conclusion | 96,418 | 1,146,947 | 22,011 |
+| Two, negative conclusion | 11,059 | 1,251,822 | 2,495 |
+
+Twelve positive pairs are impossible and excluded from the last two
+rows. Among spaces that are almost P and contain a Cantor set, the number
+of remaining signed questions fell from 710 to 48. For instance, the
+Alexandroff duplicate of the Cantor cube of weight continuum is almost P
+by homogeneity of the cube and the absence of Gδ points. Its inner copy
+contains a Cantor set. Taking the nowhere dense refinement of the duplicate
+provided a further 39 counterexamples across the audit.
+
+The compiled catalogue checked 62,359 claims. The comparison of signed
+catalogue problems again found no additional resolutions.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver.

@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4079
+resolution: literature_resolution
+side: consistent
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactFamily.op4079_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+notes: >-
+  Assume the continuum hypothesis. In a product of discrete spaces take a disjoint sum of ω₁
+  Cantor sets and isolate all other points, as in Bing's Example G. Coordinates given by
+  clopen subsets of the Cantor sets make the space normal, and coordinates given by finite
+  subsets make it collectionwise Hausdorff. The latter are constant outside small
+  neighbourhoods, chosen with a family of functions from ω₁ to ω in which any countably many
+  members have distinct values at uncountably many points. A closing-off argument then shows
+  that the discrete family of ω₁ Cantor sets cannot be separated. Watson (Open Problems in
+  Topology, 1990, Chapter 4) mentions an example with 𝔠 copies of the unit interval, which
+  gives the same conclusion under the continuum hypothesis. The question whether such a
+  space exists in ZFC alone is not settled by this construction.
+points: 30

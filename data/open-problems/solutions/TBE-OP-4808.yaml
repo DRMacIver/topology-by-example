@@ -1,0 +1,23 @@
+problem_id: TBE-OP-4808
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitPowers.op4808
+notes: >-
+  There is a set X of reals such that every open omega-cover of X is the disjoint union of
+  two omega-covers, while the square of X has a countable clopen omega-cover that is not
+  even the disjoint union of two covers. The set is built by a recursion of length continuum
+  in the product of the Cantor space, regarded as a set of columns, with the power set of
+  the natural numbers and a two-point space. Two of its points in a common column lie on
+  different sides and differ by a member of a given family of sets of natural numbers, and
+  all members of the family occur as such differences. At each stage a sequence of open sets
+  either is spoiled by finitely many new points, or its indices can be divided into two
+  parts that remain good for all finite sets of later points. The second alternative uses
+  that an analytic family of tuples which is met by a set of fewer than continuum many
+  points is met by a countable set, and the theorem of Jalali-Naini and Talagrand on meagre
+  filters. For the family of all members of a free ultrafilter, the traces of the points of
+  the square on the omega-cover are exactly the members of the ultrafilter.
+points: 20

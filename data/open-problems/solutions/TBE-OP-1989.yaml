@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1989
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeFaces.op1989
+notes: >-
+  Let tau be uncountable and let X be a compact subspace of the cube I^tau that is covered
+  by countably many subspaces of the cube homeomorphic to topological groups. Then X is
+  contained in one subspace homeomorphic to a topological group (Question 4.6 of A. V.
+  Arhangel'skii and J. van Mill, Questions Answers Gen. Topology 40, 2022). Each of the
+  groups misses a subface of every face given by fewer than tau coordinates, so X contains
+  no such face, and a compact set with this property is contained in a copy of R^tau.
+points: 60

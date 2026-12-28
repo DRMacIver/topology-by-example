@@ -1,15 +1,29 @@
 problem_id: TBE-OP-2585
-resolution: consistent
-side: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedCountableLspace.op2585
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: Under CH, choose Boolean rows by Baire category so every sequence of disjoint
-  finite patterns is met by every sufficiently late row. A delta-system argument rules
-  out uncountable right-separated sequences. Prescribed entries on the other coordinates
-  separate points from countable subsets. The ZFC existence question remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedCountableLspace.op2585
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: Under CH, choose Boolean rows by Baire category so every sequence of disjoint
+      finite patterns is met by every sufficiently late row. A delta-system argument rules
+      out uncountable right-separated sequences. Prescribed entries on the other coordinates
+      separate points from countable subsets. The ZFC existence question remains open.
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RowSpaces.op2585
+    notes: >-
+      A matrix of natural numbers on ω₁ × ω₁ is built from the oscillation theorem of Moore, in
+      the form given by Peng and Wu, with every column injective on the earlier rows. The rows
+      form a hereditarily Lindelöf subspace of the power ω^ω₁. The injectivity of the columns
+      makes every countable set of rows closed, so the space is not separable.
+    points: 30

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3141
+resolution: disproved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakLimits.op3141
+notes: >-
+  Kunen's weak P-point on the natural numbers is used to close up the countable space of
+  finite sequences of natural numbers under limits, along the ultrafilter, of injective
+  sequences. The resulting space is countably compact, and every sequence of pairwise
+  disjoint finite sets has a subsequence with pairwise disjoint clopen neighbourhoods, so
+  the function space is kappa-Fréchet-Urysohn by Sakai's criterion (2006). The finite
+  sequences form a countable subspace without isolated points, so not every countable
+  subspace is scattered.
+points: 60

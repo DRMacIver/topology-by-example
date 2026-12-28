@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3021
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TauSelections.op3021
+notes: >-
+  From Split(Omega, Tau) one first obtains tau-families of finite unions of members of a
+  given countable large cover, in which every member is used only finitely often. Coarsening
+  the index set into blocks and separating the residue classes modulo four, together with a
+  splitting of chains of null index sets, gives two disjoint large subcovers.
+points: 60

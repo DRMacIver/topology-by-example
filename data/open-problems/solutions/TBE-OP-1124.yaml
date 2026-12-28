@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1124
+resolution: literature_resolution
+side: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MonolithicGroups.op1124
+notes: >-
+  The closure of a countable infinite subset has a countable network, so the group contains
+  a nontrivial convergent sequence. In a hereditarily normal group an argument of Katětov
+  then shows that the identity is a G-delta point. A countably compact group with this
+  property is metrizable, hence compact. Compare R. Buzyakova, On hereditarily normal
+  topological groups, Fund. Math. 219 (2012).
+points: 60

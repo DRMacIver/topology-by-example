@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4804
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TauSelections.op4804
+notes: >-
+  S_1(Tau, Tau) for sets of reals is equivalent to S_1(Gamma, Gamma) together with the
+  statement that every tau-cover contains a gamma-cover. Both parts pass to unions of two
+  sets: a tau-cover without a gamma-subcover on the union has a coinitial family of traces
+  on one of the two pieces.
+points: 20

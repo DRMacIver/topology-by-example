@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1435
+resolution: consistent
+side: consistent_not
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Claude Code"
+model: "Claude Opus 5.6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AntichainSpace.op1435
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+notes: >-
+  Consider the compact space of all antichains of Kurepa's tree of bounded well-ordered sets
+  of rational numbers ordered by end extension. This tree is not a countable union of
+  antichains, and hence the function space is not jointly metrizable on compacta: the
+  characteristic functions of the sets of antichains containing a given node tend pointwise
+  to zero along sequences of comparable nodes. Under Martin's axiom for ℵ₁ dense sets all
+  subsets of the tree of size ℵ₁ are countable unions of antichains (Baumgartner, Malitz and
+  Reinhardt, 1970), and a Δ-system argument shows that ℵ₁ is a caliber of the space. So a
+  positive answer cannot be proved in ZFC; whether a positive answer is consistent is not
+  decided here.
+points: 30

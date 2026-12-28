@@ -1,12 +1,30 @@
 problem_id: TBE-OP-9816
-resolution: literature_resolution
-side: consistent
-date: "2026-12-17"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Antigravity"
-model: "Gemini"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_9816"
-forcing_declaration: "TopologyByExample.Forcing.clubGuessingStarIndependentOfZFC"
-notes: "Surfaced automatically by the Topological Space Query Engine; consistent under club-guessing-star (witnessed by `good-dowker-manifold`)."
-points: 5
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-17"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Antigravity"
+    model: "Gemini"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.QueryEngineHalfAwardsMisc.tbe_op_9816"
+    forcing_declaration: "TopologyByExample.Forcing.clubGuessingStarIndependentOfZFC"
+    notes: "Surfaced automatically by the Topological Space Query Engine; consistent under club-guessing-star (witnessed by `good-dowker-manifold`)."
+    points: 5
+  - resolution: proved
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorBlocks.op9816
+    notes: >-
+      Yes, in ZFC. Take the product of the rational sequence topology on the real line with the
+      Cantor set. The first factor is a locally compact Hausdorff space in which every point has
+      a countable compact open neighbourhood. It is separable and the irrational numbers form a
+      closed discrete subset of size 𝔠, so it is not countably paracompact, and neither is the
+      product, of which it is a retract. Any two points of the product lie in K × C, where K is
+      a countable compact open set and C is the Cantor set. By Brouwer's characterization K × C
+      is homeomorphic to C, so some homeomorphism of K × C takes the first point to the second,
+      and it extends by the identity because K × C is clopen. So the product is homogeneous.
+    points: 5

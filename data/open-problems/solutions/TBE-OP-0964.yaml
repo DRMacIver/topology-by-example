@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0964
+resolution: proved
+date: "2026-12-27"
+contributor: "Deklan Webster"
+github: deklanw
+agent: "Codex / Claude Code"
+model: "Claude Opus 5.6 / GPT-6.3 Astra"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CodedSpaces.op0964
+notes: >-
+  Restrict the discrete separation requirements to partial identity maps on closed discrete
+  sets. Countable reflection within a single fibre and then across fibres shows that two
+  distinct members of a discrete family of closed fibres must have intersecting open
+  neighbourhoods in any proposed separation.
+points: 60
