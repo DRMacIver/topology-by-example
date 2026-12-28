@@ -299,7 +299,12 @@ def test_lean_check_compares_the_export_to_independent_predicates(tmp_path, monk
     properties = {p: SimpleNamespace(lean=f"{p} X") for p in ("P", "Q")}
     monkeypatch.setattr(frontier_dataset, "load_content", lambda: SimpleNamespace(properties=properties))
     calls = []
-    monkeypatch.setattr(catalogue, "run_checks", lambda checks, imports: calls.append((checks, imports)))
+
+    def check(checks, imports, *, public_imports):
+        assert public_imports
+        calls.append((checks, imports))
+
+    monkeypatch.setattr(catalogue, "run_checks", check)
     path = tmp_path / "questions.jsonl"
     path.write_text(json.dumps({
         "id": "q", "literals": ["P", "~Q"], "lean_imports": ["TopologyByExample"],
@@ -352,7 +357,8 @@ def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
         dict(blind_id=3, answer="INDEPENDENT", lean_proof="incomplete"),
     ]
 
-    def check(checks, modules, mode):
+    def check(checks, modules, mode, *, public_imports):
+        assert public_imports
         assert mode == "probe" and modules == ["TopologyByExample"]
         assert checks == [
             catalogue.claim("1", [], "Goal4", "good"),

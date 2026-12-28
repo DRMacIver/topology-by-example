@@ -377,7 +377,7 @@ def typecheck_questions_lean(
     if not checks:
         raise ValueError("no questions to check")
     for start in range(0, len(checks), chunk_size):
-        run_checks(checks[start : start + chunk_size], imports)
+        run_checks(checks[start : start + chunk_size], imports, public_imports=True)
     print(f"Checked {len(checks)} exported statements against their signed predicates.")
     return 0
 
@@ -421,7 +421,7 @@ def verify_answers(questions: Path, key: list[dict], ratings: list[dict], module
             elif answer == "INDEPENDENT":
                 target = ["apply", "Nonempty", ["apply", "TopologyByExample.Forcing.IndependentOfZFC", target]]
             checks.append(claim(str(bid), [], target, proof))
-    passed = run_checks(checks, modules or ["TopologyByExample"], mode="probe")
+    passed = run_checks(checks, modules or ["TopologyByExample"], mode="probe", public_imports=True)
     for result in results:
         result["verified"] = str(result["blind_id"]) in passed
     return results

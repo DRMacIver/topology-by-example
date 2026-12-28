@@ -29,6 +29,17 @@ def test_reject_bad_proofs_without_poisoning_the_next_record():
         run_checks(checks, [MODULE])
 
 
+def test_public_question_check_rejects_a_reversed_sign():
+    public = ["Mathlib.Topology.Order"]
+    body = ["and", "Nonempty X", ["not", "IsEmpty X"]]
+    expected = ["existsSpace", body]
+    printed = "∃ (X : Type) (_ : TopologicalSpace X), Nonempty X ∧ ¬IsEmpty X"
+    run_checks([claim("correct", [], ["=", printed, expected], "rfl")], public, public_imports=True)
+    changed = printed.replace("¬", "")
+    with pytest.raises(subprocess.CalledProcessError):
+        run_checks([claim("changed", [], ["=", changed, expected], "rfl")], public, public_imports=True)
+
+
 def test_frontier_proofs_require_the_submitted_direction(tmp_path):
     from topology_by_example.frontier_dataset import verify_answers
 
@@ -69,7 +80,7 @@ def test_stream_keeps_imports_and_checks_each_revision(tmp_path):
         [],
     ]
     result = subprocess.run(
-        ["lake", "env", "lean", "--run", "../tools/check_catalogue.lean", "-", modules, "stream"],
+        ["lake", "env", "lean", "--run", "../tools/check_catalogue.lean", "-", modules, "stream", "--public"],
         input="".join(json.dumps(batch) + "\n" for batch in batches),
         text=True,
         cwd=LEAN_DIR,

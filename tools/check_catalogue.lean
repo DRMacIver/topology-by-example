@@ -253,9 +253,26 @@ def probeIndices (checks : Array (Nat × Claim)) (scopes : List Name) : MetaM (A
 
 end Catalogue
 
+-- Without Lake's import plan even an exported import maps every private olean
+-- part. For the whole library this can exceed the system's file mapping limit.
+-- A cached setup may come from another checkout. Resolve each module locally.
+private def publicArtifacts (modules : Array String) : IO (NameMap ImportArtifacts) := do
+  let path : System.FilePath := ".lake/build/ir/TopologyByExample.setup.json"
+  if modules != #["TopologyByExample"] || !(← path.pathExists) then return {}
+  let setup ← ModuleSetup.load path
+  unless setup.isModule && setup.name == `TopologyByExample do return {}
+  let mut arts : NameMap ImportArtifacts := {}
+  for (name, files) in setup.importArts do
+    if files.olean? == some (← findOLean name) then arts := arts.insert name files
+  return arts
+
 unsafe def main (args : List String) : IO UInt32 := do
   let path :: imports :: modes := args | throw <| IO.userError "expected claim and module lists"
+  -- A published statement must work for a reader using the Lean module system.
+  -- Import only what the named modules expose, retaining the kernel and axiom checks.
   let mode := modes.headD "check"
+  let publicOnly := modes.drop 1 == ["--public"]
+  unless modes.length ≤ 1 || publicOnly do throw <| IO.userError "unexpected checker option"
   unless ["check", "terms", "probe", "probe-indices", "stream"].contains mode do
     throw <| IO.userError "invalid mode"
   let checks : Array Catalogue.Claim ← if mode == "stream" then do
@@ -266,7 +283,10 @@ unsafe def main (args : List String) : IO UInt32 := do
   let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
   initSearchPath (← findSysroot)
   enableInitializersExecution
+  let level := if publicOnly then OLeanLevel.exported else OLeanLevel.private
+  let arts ← if publicOnly then publicArtifacts modules else pure {}
   let env ← importModules (modules.map fun m => { module := m.toName }) {} (loadExts := true)
+    (level := level) (arts := arts)
   let scopes := [`Cardinal, `Topology, `Filter, `Set]
   let ctx : Core.Context := {
     fileName := path, fileMap := default, maxHeartbeats := 0,

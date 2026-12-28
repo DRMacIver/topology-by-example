@@ -50,13 +50,30 @@ actual solution with the catalogue statement, its recorded polarity, and
 any additional equivalence or consistency evidence. The Lean job includes
 negative tests for incorrect, missing and unfinished proofs and wrong sides.
 
+### Checking evaluation statements
+
+Set `release` to the archive path and run this at the revision recorded
+in the manifest.
+
+```sh
+uv run python -m topology_by_example.frontier_dataset typecheck-lean --questions "$release"
+```
+
+The check uses the public exports of the modules listed in the
+archive (`check --public`). This is what a reader gets with a Lean `module`
+header and ordinary imports. The checker proves by reflexivity that each
+printed proposition agrees with the conjunction built from the signed
+predicates. It checks the proof in the kernel and audits its axioms as
+above. The existence question itself is left unanswered.
+
 ### Checking successive proof attempts
 
 When developing answers to evaluation questions, you can reuse the imported
 modules across attempts. From `lean/`, run
-`lake env lean --run ../tools/check_catalogue.lean - modules.json stream`
+`lake env lean --run ../tools/check_catalogue.lean - modules.json stream --public`
 with a JSON array of module names in `modules.json`. Send one JSON array of
 claims per line on standard input, using the format of `catalogue.claim`.
+The `--public` flag matches the import visibility used by `verify-answers`.
 Only check trusted proof terms. Elaborating Lean code can execute tactics.
 
 For each batch, the checker prints `[label, null]` for each success, reports

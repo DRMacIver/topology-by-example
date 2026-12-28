@@ -269,19 +269,27 @@ pub fn export_bundle(
         r#"# {title} ({id} v{ver})
 
 Does a topological space exist with all the listed properties at once?
-Each of the {size} questions concerns a space in Lean's `Type 0`. A tilde
-negates a property. The empty space is allowed, and no separation axiom
-is assumed unless the conditions imply it.
+Each of the {size} questions concerns a space in Lean's `Type 0`. The empty
+space is allowed. Assume no separation axioms beyond those implied by
+the conditions.
 
 ## Using the questions
 
-Read one object per line in `questions.jsonl`. Use `literals` with the
-{np} definitions in `properties.json`, or read the same questions in
-`questions.csv`. Use `order_rank`, the one-based position in the release,
-for reproducible prefixes of the set.
-For Lean 4, import the modules in `lean_imports` at the repository
-revision below, open `Cardinal Topology Filter Set`, and use
-`lean_statement` as the target proposition.
+Read one object per line in `questions.jsonl`. Each entry in `literals`
+names one of the {np} properties in `properties.json` by its `id`.
+A leading `~` negates the whole property, even when its definition
+has several parts. Use the conventions in `definition_prose`.
+In `query`, the variable `x` denotes the space itself.
+
+`questions.csv` gives the same identifiers, queries and English statements
+in the same order. To specify a reproducible sample, give the version
+and a range of `order_rank`, the one-based position in the release.
+
+For Lean 4, use the repository revision below. Start with a `module`
+header, import the modules in `lean_imports`, open
+`Cardinal Topology Filter Set`, and use `lean_statement` as the target
+proposition. The [verification guide](https://github.com/DRMacIver/topology-by-example/blob/{commit}/docs/verification.md)
+explains how to check the printed statements against the signed predicates.
 
 A YES answer requires a construction in ZFC with proofs of all the
 conditions. A NO answer requires a contradiction in ZFC. An INDEPENDENT

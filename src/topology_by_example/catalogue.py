@@ -670,8 +670,8 @@ def probe_passed_indices(checks, imports, lean_dir=LEAN_DIR) -> list[int]:
     return [int(i) for i in json.loads(lines[-1])] if lines else []
 
 
-def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR):
-    """Check all records, return successful probe IDs, or read an expression index."""
+def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR, *, public_imports=False):
+    """Check records, optionally against public imports, probe IDs, or read an expression index."""
     if mode not in {"check", "probe", "terms"}:
         raise ValueError(f"unknown check mode {mode}")
     if not checks:
@@ -690,6 +690,7 @@ def run_checks(checks, imports, mode="check", lean_dir=LEAN_DIR):
                 data,
                 modules_file,
                 mode,
+                *(["--public"] if public_imports else []),
             ],
             cwd=lean_dir,
             text=True,
