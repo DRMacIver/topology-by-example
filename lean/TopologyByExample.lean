@@ -4252,6 +4252,7 @@ public import TopologyByExample.Cardinals.WeakCoverDegrees
 public import TopologyByExample.Cardinals.WeakCoverMaps
 public import TopologyByExample.Cardinals.WeakCoverProducts
 public import TopologyByExample.Forcing.CompactChains.Result
+public import TopologyByExample.Forcing.CompactTowers.Result
 public import TopologyByExample.Forcing.DenseChains.Bridge
 public import TopologyByExample.Forcing.DowCompacta.Bridge
 public import TopologyByExample.Forcing.DowCompacta.Models
