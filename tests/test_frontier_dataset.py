@@ -460,20 +460,30 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert sample.read_bytes() != limited.read_bytes()
     scored = tmp_path / "scored.json"
     choose = ["select", *graph, "--model-json", model, "--out", scored, "--target", "1"]
+    for option in ("--max-1miss", "--max-compat-cov", "--seed", "--pair-cap"):
+        assert f"invalid {option}" in run(*choose, option, "typo", fail=True)
+        assert f"missing {option}" in run(*choose, option, fail=True)
+    assert "non-finite" in run(*choose, "--w-cone", "NaN", fail=True)
     run(*choose, "--min-p-unsolved", "0.8")
     ranked = json.loads(scored.read_text())
     assert ranked["metrics"]["eligible_triples"] == 1
     assert ranked["items"][0]["lits"] == preferred
     run("verify-portfolio", *graph, "--portfolio", scored)
+    check_pilots = [*graph, "--portfolio", scored, "--holdout", holdout]
+    assert "pilot holdout" in run("verify-portfolio", *check_pilots, fail=True)
+    assert "pilot holdout" in run("deep-verify", *check_pilots, "--kb", kb_p,
+                                  "--out", deep, fail=True)
     ranked["items"][0]["p_strict_unsolved"] = 0.99
     tampered.write_text(json.dumps(ranked))
     assert "model score mismatch" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
     run(*choose, "--holdout", holdout)
     assert json.loads(scored.read_text())["items"][0]["lits"] != preferred
+    run("verify-portfolio", *check_pilots)
 
     export = ["export", *graph, "--portfolio", sel_p, "--prop-meta", pmeta_p,
               "--out-dir", exp_dir, "--git-commit", "a" * 40, "--mathlib-rev", "b" * 40]
     assert "missing --reserve" in run(*export[:3], *export[7:], fail=True)
+    assert "pilot holdout" in run(*export, "--holdout", holdout, fail=True)
     run(*export)
     run("verify", "--dir", exp_dir)
     assert "empty directory" in run(*export, fail=True)

@@ -29,10 +29,52 @@ fn get_arg(args: &[String], flag: &str) -> Option<String> {
     args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
 }
 
-fn cap(args: &[String], flag: &str) -> Result<usize, String> {
-    get_arg(args, flag).map_or(Ok(0), |value| {
-        value.parse().map_err(|_| format!("invalid {flag}"))
-    })
+/// A missing or malformed argument must not silently disable a search constraint.
+fn number<T: std::str::FromStr>(args: &[String], flag: &str) -> Result<Option<T>, String> {
+    if !has_flag(args, flag) {
+        return Ok(None);
+    }
+    get_arg(args, flag)
+        .ok_or_else(|| format!("missing {flag} value"))?
+        .parse()
+        .map(Some)
+        .map_err(|_| format!("invalid {flag}"))
+}
+
+fn holdout_components(
+    args: &[String],
+    pool: &BuiltPool,
+    reserve: &ScreenedReserve,
+    dag: &ReachabilityDag,
+) -> Result<Option<Vec<u32>>, String> {
+    if !has_flag(args, "--holdout") {
+        return Ok(None);
+    }
+    let path = get_arg(args, "--holdout").ok_or("missing --holdout path")?;
+    let queries: Vec<Vec<u16>> = load_json(&path)?;
+    let components = hold_out(pool, reserve, dag, &queries)?;
+    eprintln!(
+        "held out {} components for {} pilot items",
+        components.len(),
+        queries.len()
+    );
+    Ok(Some(components))
+}
+
+/// When supplied, replay the original signed pilots against the *whole* reserve.
+fn check_holdout(
+    args: &[String],
+    pool: &BuiltPool,
+    reserve: &ScreenedReserve,
+    dag: &ReachabilityDag,
+    pf: &SelectedPortfolio,
+) -> Result<(), String> {
+    if let Some(components) = holdout_components(args, pool, reserve, dag)? {
+        if components != pf.config.held_out_components {
+            return Err("portfolio does not match the supplied pilot holdout".into());
+        }
+    }
+    Ok(())
 }
 
 fn has_flag(args: &[String], flag: &str) -> bool {
@@ -112,11 +154,6 @@ fn parse_lit(pool: &BuiltPool, raw: &str) -> Result<u16, String> {
 }
 
 fn mine_filter(rest: &[String], pool: &BuiltPool) -> Result<MineFilter, String> {
-    let coverage = |flag: &str| {
-        get_arg(rest, flag)
-            .map(|s| s.parse::<u16>().map_err(|_| format!("invalid {flag}")))
-            .transpose()
-    };
     let exclude_props: Vec<usize> = match get_arg(rest, "--exclude-props") {
         Some(s) => s
             .split(',')
@@ -140,8 +177,8 @@ fn mine_filter(rest: &[String], pool: &BuiltPool) -> Result<MineFilter, String> 
         None => Vec::new(),
     };
     Ok(MineFilter {
-        zero_compat_min_cov: coverage("--zero-compat-cov")?,
-        zero_compat_named_min_cov: coverage("--zero-compat-named-cov")?
+        zero_compat_min_cov: number(rest, "--zero-compat-cov")?,
+        zero_compat_named_min_cov: number(rest, "--zero-compat-named-cov")?
             .or_else(|| has_flag(rest, "--zero-compat").then_some(0)),
         no_named_1miss: has_flag(rest, "--no-named-1miss"),
         no_any_1miss: has_flag(rest, "--no-any-1miss"),
@@ -205,12 +242,8 @@ fn run() -> Result<(), String> {
         "mine" => {
             let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
             let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
-            let min_arity: usize = get_arg(rest, "--min-arity")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(2);
-            let max_arity: usize = get_arg(rest, "--max-arity")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(3);
+            let min_arity: usize = number(rest, "--min-arity")?.unwrap_or(2);
+            let max_arity: usize = number(rest, "--max-arity")?.unwrap_or(3);
             let pool: BuiltPool = load_bin(&pool_path)?;
             let parse_lit = |raw: &str| parse_lit(&pool, raw);
             let filter = mine_filter(rest, &pool)?;
@@ -295,8 +328,8 @@ fn run() -> Result<(), String> {
                     )
                 })
                 .transpose()?;
-            let ranking = match (model.as_ref(), get_arg(rest, "--limit")) {
-                (Some(m), Some(n)) => Some((m, n.parse().map_err(|_| "invalid --limit")?)),
+            let ranking = match (model.as_ref(), number(rest, "--limit")?) {
+                (Some(m), Some(n)) => Some((m, n)),
                 (None, None) => None,
                 _ => return Err("filter-mined requires --model-json and --limit together".into()),
             };
@@ -315,8 +348,8 @@ fn run() -> Result<(), String> {
                 require_closure_any: parse_list("--require-closure-any")?,
                 exclude_closure_any: parse_list("--exclude-closure-any")?,
                 dedup_closures: has_flag(rest, "--dedup-closures"),
-                property_cap: cap(rest, "--property-cap")?,
-                pair_cap: cap(rest, "--pair-cap")?,
+                property_cap: number(rest, "--property-cap")?.unwrap_or(0),
+                pair_cap: number(rest, "--pair-cap")?.unwrap_or(0),
             };
             let t0 = std::time::Instant::now();
             let profiles = mine_filter(rest, &pool)?;
@@ -342,14 +375,8 @@ fn run() -> Result<(), String> {
         "sample-mined" => {
             let paths = get_arg(rest, "--mined").ok_or("missing --mined a.bin,b.bin,...")?;
             let out = get_arg(rest, "--out").ok_or("missing --out")?;
-            let limit = get_arg(rest, "--per-file")
-                .ok_or("missing --per-file")?
-                .parse::<usize>()
-                .map_err(|_| "invalid --per-file")?;
-            let seed = get_arg(rest, "--seed")
-                .unwrap_or_else(|| "42".into())
-                .parse::<u64>()
-                .map_err(|_| "invalid --seed")?;
+            let limit: usize = number(rest, "--per-file")?.ok_or("missing --per-file")?;
+            let seed: u64 = number(rest, "--seed")?.unwrap_or(42);
             let mut combined: Option<MinedGaps> = None;
             for (i, path) in paths.split(',').enumerate() {
                 let mut batch: MinedGaps = load_bin(path.trim())?;
@@ -454,10 +481,10 @@ fn run() -> Result<(), String> {
                 cfg.query_max_prover_nodes = cfg.deep_max_prover_nodes;
                 cfg.query_timeout_ms = cfg.deep_timeout_ms;
             }
-            if let Some(d) = get_arg(rest, "--query-depth").and_then(|s| s.parse().ok()) {
+            if let Some(d) = number(rest, "--query-depth")? {
                 cfg.query_depth = d;
             }
-            if let Some(ms) = get_arg(rest, "--query-timeout-ms").and_then(|s| s.parse().ok()) {
+            if let Some(ms) = number(rest, "--query-timeout-ms")? {
                 cfg.query_timeout_ms = ms;
             }
             let kb = load_checked_kb(rest, &pool)?;
@@ -558,7 +585,7 @@ fn run() -> Result<(), String> {
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
             let dag: ReachabilityDag = load_bin(&dag_path)?;
             let mut cfg = SelectConfig::default();
-            if let Some(n) = get_arg(rest, "--target").and_then(|s| s.parse().ok()) {
+            if let Some(n) = number(rest, "--target")? {
                 cfg.target_n = n;
             }
             if let Some(m) = get_arg(rest, "--mode") {
@@ -569,16 +596,10 @@ fn run() -> Result<(), String> {
                     _ => return Err(format!("unknown mode {m}")),
                 };
             }
-            if let Some(t) = get_arg(rest, "--cov-threshold").and_then(|s| s.parse().ok()) {
-                cfg.cov_threshold_pct = t;
-            }
-            if let Some(mc) = get_arg(rest, "--max-compat-cov").and_then(|s| s.parse().ok()) {
-                cfg.max_compat_cov = Some(mc);
-            }
-            if let Some(mnc) = get_arg(rest, "--max-compat-named-cov").and_then(|s| s.parse().ok())
-            {
-                cfg.max_compat_named_cov = Some(mnc);
-            }
+            cfg.cov_threshold_pct =
+                number(rest, "--cov-threshold")?.unwrap_or(cfg.cov_threshold_pct);
+            cfg.max_compat_cov = number(rest, "--max-compat-cov")?;
+            cfg.max_compat_named_cov = number(rest, "--max-compat-named-cov")?;
             if let Some(s) = get_arg(rest, "--require-closure-all") {
                 cfg.require_closure_all = s
                     .split(',')
@@ -600,69 +621,26 @@ fn run() -> Result<(), String> {
                     .filter(|x| !x.is_empty())
                     .collect();
             }
-            if let Some(k) = get_arg(rest, "--min-arity").and_then(|s| s.parse().ok()) {
-                cfg.min_arity = Some(k);
-            }
-            if let Some(k) = get_arg(rest, "--max-arity").and_then(|s| s.parse().ok()) {
-                cfg.max_arity = Some(k);
-            }
-            if let Some(m1) = get_arg(rest, "--max-1miss").and_then(|s| s.parse().ok()) {
-                cfg.max_compat_named_1miss = Some(m1);
-            }
-            if let Some(value) = get_arg(rest, "--bucket-cap") {
-                cfg.bucket_cap = value.parse().map_err(|_| "invalid --bucket-cap")?;
-            }
-            cfg.property_cap = cap(rest, "--property-cap")?;
-            cfg.pair_cap = cap(rest, "--pair-cap")?;
-            if let Some(value) = get_arg(rest, "--tournament-k") {
-                cfg.tournament_k = value.parse().map_err(|_| "invalid --tournament-k")?;
-            }
-            if let Some(w) = get_arg(rest, "--w-near").and_then(|s| s.parse().ok()) {
-                cfg.w_near = w;
-            }
-            if let Some(w) = get_arg(rest, "--w-cone").and_then(|s| s.parse().ok()) {
-                cfg.w_cone = w;
-            }
-            if let Some(w) = get_arg(rest, "--w-1miss").and_then(|s| s.parse().ok()) {
-                cfg.w_1miss = w;
-            }
-            if let Some(w) = get_arg(rest, "--w-2miss").and_then(|s| s.parse().ok()) {
-                cfg.w_2miss = w;
-            }
-            if let Some(w) = get_arg(rest, "--w-any-1miss").and_then(|s| s.parse().ok()) {
-                cfg.w_any_1miss = w;
-            }
-            if let Some(w) = get_arg(rest, "--w-near-count").and_then(|s| s.parse().ok()) {
-                cfg.w_near_count = w;
-            }
-            if has_flag(rest, "--tiered-1miss") {
-                cfg.tiered_1miss = true;
-            }
-            if let Some(p) = get_arg(rest, "--model-json") {
-                cfg.model_json = Some(p);
-            }
-            if has_flag(rest, "--min-p-unsolved") {
-                let p =
-                    get_arg(rest, "--min-p-unsolved").ok_or("missing --min-p-unsolved value")?;
-                cfg.min_p_unsolved = Some(p.parse().map_err(|_| "invalid --min-p-unsolved")?);
-            }
-            if has_flag(rest, "--w-p-unsolved") {
-                let w = get_arg(rest, "--w-p-unsolved").ok_or("missing --w-p-unsolved value")?;
-                cfg.w_p_unsolved = w.parse().map_err(|_| "invalid --w-p-unsolved")?;
-            }
-            if has_flag(rest, "--holdout") {
-                let path = get_arg(rest, "--holdout").ok_or("missing --holdout path")?;
-                let queries: Vec<Vec<u16>> = load_json(&path)?;
-                cfg.held_out_components = hold_out(&pool, &reserve, &dag, &queries)?;
-                eprintln!(
-                    "held out {} components for {} pilot items",
-                    cfg.held_out_components.len(),
-                    queries.len()
-                );
-            }
-            if let Some(s) = get_arg(rest, "--seed").and_then(|s| s.parse().ok()) {
-                cfg.seed = s;
-            }
+            cfg.min_arity = number(rest, "--min-arity")?;
+            cfg.max_arity = number(rest, "--max-arity")?;
+            cfg.max_compat_named_1miss = number(rest, "--max-1miss")?;
+            cfg.bucket_cap = number(rest, "--bucket-cap")?.unwrap_or(cfg.bucket_cap);
+            cfg.property_cap = number(rest, "--property-cap")?.unwrap_or(cfg.property_cap);
+            cfg.pair_cap = number(rest, "--pair-cap")?.unwrap_or(cfg.pair_cap);
+            cfg.tournament_k = number(rest, "--tournament-k")?.unwrap_or(cfg.tournament_k);
+            cfg.w_near = number(rest, "--w-near")?.unwrap_or(cfg.w_near);
+            cfg.w_cone = number(rest, "--w-cone")?.unwrap_or(cfg.w_cone);
+            cfg.w_1miss = number(rest, "--w-1miss")?.unwrap_or(cfg.w_1miss);
+            cfg.w_2miss = number(rest, "--w-2miss")?.unwrap_or(cfg.w_2miss);
+            cfg.w_any_1miss = number(rest, "--w-any-1miss")?.unwrap_or(cfg.w_any_1miss);
+            cfg.w_near_count = number(rest, "--w-near-count")?.unwrap_or(cfg.w_near_count);
+            cfg.tiered_1miss = has_flag(rest, "--tiered-1miss");
+            cfg.model_json = get_arg(rest, "--model-json");
+            cfg.min_p_unsolved = number(rest, "--min-p-unsolved")?;
+            cfg.w_p_unsolved = number(rest, "--w-p-unsolved")?.unwrap_or(cfg.w_p_unsolved);
+            cfg.held_out_components =
+                holdout_components(rest, &pool, &reserve, &dag)?.unwrap_or_default();
+            cfg.seed = number(rest, "--seed")?.unwrap_or(cfg.seed);
             let sel = select_portfolio(&pool, &reserve, &dag, &cfg)?;
             eprintln!("selected: {:?}", sel.metrics);
             save_json(&out_path, &sel)?;
@@ -676,6 +654,7 @@ fn run() -> Result<(), String> {
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
             let dag: ReachabilityDag = load_bin(&dag_path)?;
             let mut pf: SelectedPortfolio = load_json(&in_path)?;
+            check_holdout(rest, &pool, &reserve, &dag, &pf)?;
             if cmd == "verify-portfolio" {
                 verify_portfolio(&pool, &reserve, &dag, &pf)?;
                 eprintln!(
@@ -688,21 +667,14 @@ fn run() -> Result<(), String> {
             let kb = load_checked_kb(rest, &pool)?;
             let defaults = ScreenConfig::default();
             let budget = SearchBudget {
-                max_construction_depth: get_arg(rest, "--depth")
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or(defaults.deep_depth),
-                max_construction_nodes: get_arg(rest, "--max-nodes")
-                    .and_then(|s| s.parse().ok())
+                max_construction_depth: number(rest, "--depth")?.unwrap_or(defaults.deep_depth),
+                max_construction_nodes: number(rest, "--max-nodes")?
                     .unwrap_or(defaults.deep_max_nodes),
-                max_candidates_per_var: get_arg(rest, "--max-candidates")
-                    .and_then(|s| s.parse().ok())
+                max_candidates_per_var: number(rest, "--max-candidates")?
                     .unwrap_or(defaults.deep_max_candidates),
-                max_prover_nodes: get_arg(rest, "--max-prover-nodes")
-                    .and_then(|s| s.parse().ok())
+                max_prover_nodes: number(rest, "--max-prover-nodes")?
                     .unwrap_or(defaults.deep_max_prover_nodes),
-                timeout_ms: get_arg(rest, "--timeout-ms")
-                    .and_then(|s| s.parse().ok())
-                    .unwrap_or(defaults.deep_timeout_ms),
+                timeout_ms: number(rest, "--timeout-ms")?.unwrap_or(defaults.deep_timeout_ms),
                 max_witnesses: Some(1),
                 include_partial: false,
             };
@@ -789,12 +761,8 @@ fn run() -> Result<(), String> {
         "audit-draw" => {
             let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
             let arms_arg = get_arg(rest, "--arms").ok_or("missing --arms label=path,...")?;
-            let per_arm: usize = get_arg(rest, "--per-arm")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(50);
-            let seed: u64 = get_arg(rest, "--seed")
-                .and_then(|s| s.parse().ok())
-                .unwrap_or(20261225);
+            let per_arm: usize = number(rest, "--per-arm")?.unwrap_or(50);
+            let seed: u64 = number(rest, "--seed")?.unwrap_or(20261225);
             let out_items = get_arg(rest, "--out-blind").ok_or("missing --out-blind")?;
             let out_key = get_arg(rest, "--out-key").ok_or("missing --out-key")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
@@ -845,6 +813,7 @@ fn run() -> Result<(), String> {
             let pf: SelectedPortfolio = load_json(&pf_path)?;
             let reserve = load_bin(&get_arg(rest, "--reserve").ok_or("missing --reserve")?)?;
             let dag = load_bin(&get_arg(rest, "--dag").ok_or("missing --dag")?)?;
+            check_holdout(rest, &pool, &reserve, &dag, &pf)?;
             verify_portfolio(&pool, &reserve, &dag, &pf)?;
             let pmeta: BTreeMap<String, PropertyExportMeta> = load_json(&meta_path)?;
             let man = export_bundle(&pf, &pool.prop_ids, &pmeta, &cfg, Path::new(&out_dir))?;

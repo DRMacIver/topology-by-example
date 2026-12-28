@@ -500,6 +500,19 @@ fn check_inputs(
 type Scores = (Option<Vec<f64>>, Option<Vec<f64>>);
 
 fn load_scores_for_cfg(reserve: &ScreenedReserve, cfg: &SelectConfig) -> Result<Scores, String> {
+    if [
+        cfg.w_near,
+        cfg.w_cone,
+        cfg.w_1miss,
+        cfg.w_2miss,
+        cfg.w_any_1miss,
+        cfg.w_near_count,
+    ]
+    .iter()
+    .any(|w| !w.is_finite())
+    {
+        return Err("non-finite selection weight".into());
+    }
     if cfg
         .min_p_unsolved
         .is_some_and(|p| !(0.0..=1.0).contains(&p))
