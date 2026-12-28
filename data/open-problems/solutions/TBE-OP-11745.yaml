@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11745
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VariantsCH.manifold
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 60
+notes: >-
+  The strict inequality ℵ₁ < 𝔠 is part of the statement. CH contradicts that conjunct, so
+  the negation is consistent. This does not decide the manifold alternative under ¬CH. The
+  positive consistency direction is the source question.

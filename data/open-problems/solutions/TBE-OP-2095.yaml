@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2095
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Comfort.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH take successive sets of accumulation points of countable subsets through all
+  countable ordinals. Countable compactness preserves density. Every open set missing a
+  successive difference contains a countable crowded set whose closure is
+  continuum-resolvable. Use a maximal disjoint family of these closures and use the
+  successive differences elsewhere. ZFC continuum-resolvability remains open.

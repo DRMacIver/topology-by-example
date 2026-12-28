@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2997
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderSurjection.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the autohomeomorphism of ℕ* with just one fixed point cannot agree with the
+  extension of any map on ℕ. All fibres have size one. Existence without extra hypotheses
+  remains open.

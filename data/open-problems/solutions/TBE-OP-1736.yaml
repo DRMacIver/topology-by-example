@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1736
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SummableRemainder.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The ultrafilters avoiding the summable ideal form a nowhere dense P-set in ℕ*. Finite
+  blocks of large harmonic mass supply infinitely many interior points of every nonempty
+  relative Gδ. Under CH, Parovičenko’s theorem identifies this space with ℕ*. A common open
+  neighbourhood witnesses the continuum-OK condition. The ZFC question remains open.

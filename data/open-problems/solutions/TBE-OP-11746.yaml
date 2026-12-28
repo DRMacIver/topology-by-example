@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11746
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VariantsCH.products
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 60
+notes: >-
+  Under CH the example from TBE-OP-3696 gives a constant family of length 2^𝔠 with countably
+  compact subproducts below that length whose whole product is not countably compact. This
+  rules out every proposed smaller test cardinal under CH. The consistency of a smaller test
+  cardinal remains unresolved.
