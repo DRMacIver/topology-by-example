@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.Universe.Splitting
 
@@ -53,13 +54,7 @@ private theorem givesValues {C : Iterands.{u}}
         supplies_silver_rowPreserving hA (hC M) hγ hK) (ZFSet.mem_insert _ _) hG
   have hcov := hAll.not_meagreCovering hCH hG
     (cofinally_silverMix_left hT hTr (supplies_cohen_addsCohen M _ _))
-  exact .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true
-      (not_not_intro (meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn)))
-    (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_small_uniformity hn hcov
 
 /-- The models without Souslin trees, with either value of `2^ℵ₁`. -/
 private theorem exists_noTree (power : Bool) : ∃ N : CTM.{u},

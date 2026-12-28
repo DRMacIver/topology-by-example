@@ -19,6 +19,7 @@ import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.AllLargePower
@@ -73,13 +74,11 @@ theorem exists_fsRandom_tree (power : Bool) :
     fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
   obtain ⟨N, hN, h⟩ := hM.exists_withTree_of_ccc hccc hasInjectionIn_fsDomain_aleph2 hG hc
     (fun _ hT hTS ↦ fsRandom_preserves_binarySouslinTree M hb hbf hst hκ hG hT hTS)
-    (.of_large (iff_of_true rfl (fsRandom_splittingNumberEqAleph1In M hCH hb hbf he hw hG))
-      (iff_of_false Bool.false_ne_true (not_not_intro hbd))
-      (iff_of_true rfl
-        (fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG))
-      (iff_of_true rfl
-        (fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hw hgd hi hif his hG)) hd
-      (not_borelIn_of_boundingNumberEqAleph1In hbd)) (by simp) (by simp)
+    (.of_iteratedRandom
+      (fsRandom_splittingNumberEqAleph1In M hCH hb hbf he hw hG) hbd
+      (fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG)
+      (fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hw hgd hi hif his hG))
+    (by simp) (by simp)
   exact ⟨M, b', i, ⟨hi, hif, his⟩, G, hG, N, hM, hc, hN, h⟩
 
 /-! ### Hechler forcing -/
@@ -126,12 +125,9 @@ theorem exists_hechler_tree (power : Bool) :
   obtain ⟨N, hN, h⟩ := hM.exists_withTree_of_ccc hccc hasInjectionIn_fsDomain_aleph2 hG hc
     (fun T hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
       (fun β hβ _ Gβ hGβ ↦ ((hbook β hβ).choose_spec Gβ hGβ).1) hκ hG hT hTS)
-    (.of_large (iff_of_true rfl
-        (hsplit.splittingNumberEqAleph1In (subset_genericExtension P hG.one_mem hA)))
-      (iff_of_true rfl hB) (iff_of_true rfl hC)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hB))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hB)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hC)) (by simp) (by simp)
+    (.of_hechler
+      (hsplit.splittingNumberEqAleph1In (subset_genericExtension P hG.one_mem hA)) hB hC)
+    (by simp) (by simp)
   exact ⟨M, b, hb, hbf, G, hG, N, hM, hbook, hc, hN, h⟩
 
 /-! ### Large splitting number and small bounding number -/
@@ -178,10 +174,7 @@ theorem exists_canjar_tree (power : Bool) :
     (fun T hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
       (fun β hβ _ Gβ hGβ ↦ (CanjarIteration.stageGood M hb hbf hβ (hstage β hβ)).choose_spec Gβ hGβ)
       hκ hG hT hTS)
-    (.of_large (iff_of_false Bool.false_ne_true hs)
-      (iff_of_false Bool.false_ne_true (not_not_intro hbd)) (iff_of_true rfl hC)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs)) hd
-      (not_borelIn_of_boundingNumberEqAleph1In hbd)) (by simp) (by simp)
+    (.of_canjar hs hbd hC) (by simp) (by simp)
   exact ⟨M, B, b, hb, hbf, G, hG, N, hM, hB, hinc, hU, hstage, hc, hN, h⟩
 
 /-! ### Models of forms of Martin's axiom -/

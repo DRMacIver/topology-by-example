@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BranchingTower.KeptTowers
 import TopologyByExample.Forcing.CompactPoints.Books
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
@@ -142,10 +143,7 @@ theorem exists_hechler_qSet_points : ∃ N : CTM.{u},
   have hcov := hAll.not_meagreCovering hCH hG
     (hcof (supplies_hechler_addsCohen M _ _) passesToCopies_addsCohen)
   have hv : InvariantValues (finalModel hG).carrier true true true true true false false :=
-    .of_large (iff_of_true rfl hsp) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_hechler hsp hbd hcov
   have hA' := supplies_withPoints_isPicIn (B := F) hA
   exact ⟨_, hv.holds_withQSet hc hQ (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hsp)
       (iff_of_true rfl (noSouslinTree_withTree hA' hGCH hG)), hc,
@@ -216,10 +214,7 @@ theorem exists_mathias_qSet_points : ∃ N : CTM.{u},
   have hcov := hAll.not_meagreCovering hCH hG
     (hcof' (supplies_hechler_addsCohen M _ _) passesToCopies_addsCohen)
   have hv : InvariantValues (finalModel hG).carrier false true true true true false false :=
-    .of_large (iff_of_false Bool.false_ne_true hsp) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_allLarge hsp hbd hcov
   have hA' := supplies_withPoints_isPicIn (B := F) hA
   exact ⟨_, hv.holds_withQSet hc hQ (towerNumberEqAleph1In_of_keepsTowers hAll hCH htow hG)
       (iff_of_true rfl (noSouslinTree_withTree hA' hGCH hG)), hc,

@@ -11,6 +11,7 @@ import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.AlphaModels.StringSplitting
 import TopologyByExample.Forcing.AlphaModels.SummableModels
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 
 /-!
@@ -62,11 +63,7 @@ theorem UniverseProfile.realised_noSouslin_hechler_not_hitting (power : Bool) :
         (hS.mono fun _ _ ⟨_, _, he, h⟩ ↦ addsCohen_of_copy he h))
       have hb := hAll.not_bounding hCH hG (Supplies.cofinally_left
         (hS.mono fun _ _ ⟨_, _, he, h⟩ ↦ addsDominating_of_copy he h))
-      exact .of_large (iff_of_true rfl (string_treePoset_splittingNumberEqAleph1In hCH hG))
-        (iff_of_true rfl hb) (iff_of_true rfl hcov)
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-        (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-        (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)) power
+      exact .of_hechler (string_treePoset_splittingNumberEqAleph1In hCH hG) hb hcov) power
   refine ⟨N, hh, hN.continuumEqAleph2In hc,
     (escapesIn_of_lastStep hN ?_).not_smallHittingSubfamiliesIn⟩
   exact escapesIn_of_cofinally (allPic_souslinFree (summablePoset.supplies_isPicIn M _ _)) hM.ch hG

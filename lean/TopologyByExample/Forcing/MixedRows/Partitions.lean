@@ -17,6 +17,7 @@ import TopologyByExample.Forcing.FilterMiller.SouslinFree.PPoints
 import TopologyByExample.Forcing.HitSystems.BigRows
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Localize
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
@@ -160,13 +161,7 @@ theorem cohen : Construction.{u} true false true true false false false := by
       (supplies_cohen_rowPreserving M _ _) (fun _ _ h ↦ h.rowPreserving) hγ hK)
     (ZFSet.mem_insert _ _) hG
   have hcov := hAll.not_meagreCovering hG (supplies_cohen_addsCohen M _ _).cofinally_limit
-  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  exact .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_small_uniformity hn hcov
 
 /-- Filter Miller forcing. -/
 theorem bigFamilies : Construction.{u} false false true false true false false := by
@@ -185,12 +180,6 @@ theorem bigFamilies : Construction.{u} false false true false true false false :
     (csIter_generates hAll.proper (fun γ hγ K hK ↦ S.mixed_stage (Φ := PreservesPPoints)
       FilterMiller.supplies_preservesPPoints (fun _ _ h ↦ h.preservesPPoints) hγ hK)
       hu _ _ G hG)
-  have hb := hr.boundingNumberEqAleph1In
-  have hf := Bool.false_ne_true
-  exact .of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hb))
-    (iff_of_false hf (not_not_intro hr.meagreCoveringEqAleph1In))
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_reaping hs hr
 
 end TopologyByExample.Forcing.MixedRows

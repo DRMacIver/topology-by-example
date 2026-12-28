@@ -14,6 +14,7 @@ import TopologyByExample.Forcing.FilterMiller.Souslin
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
 import TopologyByExample.Forcing.HitSystems.BigRows
 import TopologyByExample.Forcing.HitSystems.MathiasRows
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.Mathias.Souslin
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
@@ -66,11 +67,7 @@ theorem mathias_cohen : Construction.{u} false true true true true false false :
   have hs := hAll.not_splitting hG supplies_mathias_addsUnsplit.cofinally_limit
   have hcov := hAll.not_meagreCovering hG
     (supplies_cohen_addsCohen M _ _).cofinally_nonlimit
-  exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb)
-    (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_allLarge hs hb hcov
 
 /-- Filter Miller and Cohen forcing. -/
 theorem bigFamilies_cohen : Construction.{u} false false true true true false false := by
@@ -99,11 +96,7 @@ theorem bigFamilies_cohen : Construction.{u} false false true true true false fa
         ((supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ RowPreservingFor.on (h _))
         (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _)) hγ hK)
       (ZFSet.mem_insert _ _) hG
-  exact .of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_canjar hs hb hcov
 
 /-- Forcing with promises and wide trees. -/
 theorem promise_wide : Construction.{u} true false false false true false false := by

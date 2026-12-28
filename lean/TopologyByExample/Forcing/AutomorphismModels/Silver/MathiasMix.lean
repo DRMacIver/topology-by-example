@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.BranchingTower.SlightIteration
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CreatureTower.Assembly
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.NoTreeStrongPPoint
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.ProperModels.TreeReals
@@ -203,10 +204,7 @@ theorem exists_prepared_qSet_mathias (sh : Bool) :
   have hbd := h.pic.not_bounding h.ch hG (hco _ supplies_mathias_addsDominating)
   have hs := h.pic.not_splitting h.ch hG (hco _ supplies_mathias_addsUnsplit)
   have hv : InvariantValues (M.extend _ hG).carrier false true true true true false false :=
-    .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_allLarge hs hbd hcov
   exact ⟨M, S, G, hG, h, hc, hv.holds_withQSet hc hQ (ht supplies_mathias_keepsTowers) hTr⟩
 
 end TopologyByExample.Forcing.BranchingTower

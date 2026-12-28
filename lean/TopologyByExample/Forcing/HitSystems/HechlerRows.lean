@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.HittingRows.Models
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HittingRows.Iteration
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 
@@ -50,13 +51,9 @@ theorem realised_hechler_tree_compactDenseSystem (power : Bool) :
     (fun M hCH hAll G hG ↦ by
       have hcov := hAll.not_meagreCovering hCH hG (supplies_hechler_addsCohen M _ _).cofinally
       have hb := hAll.not_bounding hCH hG (supplies_hechler_addsDominating M _ _).cofinally
-      exact .of_large (iff_of_true rfl (csIter_splittingNumberEqAleph1In hCH hAll.proper
-          isLimitOrdinal_aleph2In.2.2 (supplies_hechler_rowPreservingFor _ _).stage
-          (ZFSet.mem_insert _ _) hG))
-        (iff_of_true rfl hb) (iff_of_true rfl hcov)
-        (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-        (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-        (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)) power
+      exact .of_hechler
+        (csIter_splittingNumberEqAleph1In hCH hAll.proper isLimitOrdinal_aleph2In.2.2
+        (supplies_hechler_rowPreservingFor _ _).stage (ZFSet.mem_insert _ _) hG) hb hcov) power
   have hAll : AllPic (hechlerSpec M aleph2In_mem isOrdinal_aleph2In) :=
     (supplies_hechler_isPicIn M _ _).stage
   exact ⟨N, h, hc, hd, (hN.smallHittingIn_iff (hAll.continuumEqAleph2In hCH hG

@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CompactPoints.ModelPoints
 import TopologyByExample.Forcing.FarRelationRows.TreePosets
 import TopologyByExample.Forcing.FarRelationRows.TreeRows
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.PartitionTight.Sacks
@@ -131,12 +132,7 @@ theorem exists_cohen_points : ∃ N : CTM.{u},
     supplies_cohen_small (supplies_cohen_addsCohen M _ _) passesToCopies_addsCohen)
   exact ⟨_, points_profile B hGCH hA supplies_cohen_small (supplies_cohen_addsReal M _ _)
     (supplies_cohen_countable.mono fun _ _ ↦ copiesHave_of_countable) hG fun hn ↦
-      .of_large (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-        (iff_of_false Bool.false_ne_true (not_not_intro
-          (meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn)))
-        (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-        (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-        (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)⟩
+      .of_small_uniformity hn hcov⟩
 
 /-! ### Miller and Sacks reals -/
 

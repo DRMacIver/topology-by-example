@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.PartitionPromise.SouslinFree
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.FilterMiller.Model
 import TopologyByExample.Forcing.FilterMiller.SouslinFree.Iterand
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.Miller.CardinalsReaping
 import TopologyByExample.Forcing.Miller.Category
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
@@ -55,15 +56,10 @@ theorem exists_filterMiller_tree (power : Bool) :
   have hc := FilterMiller.continuumEqAleph2In M hG hCH
   have hr : MillerReapingIn (M.extend _ hG).carrier := FilterMiller.iter_reaping M hCH hG
   have hs := FilterMiller.not_splittingNumberEqAleph1In M hG hCH
-  have hf := Bool.false_ne_true
   obtain ⟨N, hN, h⟩ := exists_withTree_of_iteration hM (S := FilterMiller.iterSpec M)
     FilterMiller.supplies_isPicIn.stage (fun _ _ _ ↦ rfl) hG
     (fun T hT hTS ↦ FilterMiller.iter_souslin M hT hTS hG) hc
-    (.of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hr.boundingNumberEqAleph1In))
-      (iff_of_false hf (not_not_intro hr.meagreCoveringEqAleph1In))
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-      (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-      (not_borelIn_of_boundingNumberEqAleph1In hr.boundingNumberEqAleph1In)) (by simp) (by simp)
+    (.of_reaping hs hr) (by simp) (by simp)
   exact ⟨M, G, hG, N, hM, hc, hN, h⟩
 
 /-- An iteration over a ground model with `2^ℵ₁ > ℵ₂` which keeps a Souslin tree gives both profiles

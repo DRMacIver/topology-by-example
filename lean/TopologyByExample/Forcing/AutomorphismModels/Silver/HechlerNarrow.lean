@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
 import TopologyByExample.Forcing.HittingRows.Models
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
 
@@ -100,10 +101,7 @@ private theorem givesValues_hechler {C : Iterands.{u}}
   have hcov := hAll.not_meagreCovering hCH hG
     (supplies_hechler_addsCohen M _ _).cofinally_nonlimit
   have hb := hAll.not_bounding hCH hG (supplies_hechler_addsDominating M _ _).cofinally_nonlimit
-  exact .of_large (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_hechler hs hb hcov
 
 /-- The values which the forcing with narrow sets gives. -/
 private theorem givesValues_narrow {C : Iterands.{u}}
@@ -127,10 +125,7 @@ private theorem givesValues_narrow {C : Iterands.{u}}
     (supplies_narrow_addsCohen M _ _).cofinally_nonlimit
   have hn := hAll.not_meagreUniformity hCH hG
     (supplies_narrow_makesMeagre M _ _).cofinally_nonlimit
-  exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_true rfl hn)
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_iteratedRandom hs hb hcov hn
 
 /-- A model of `𝔰 = ℵ₁` and `𝔟 = cov(ℳ) = non(ℳ) = 𝔠 = ℵ₂`, with either value of `2^ℵ₁ > 𝔠`,
 without Souslin trees, in which each automorphism of the subsets of `ω` modulo finite sets is

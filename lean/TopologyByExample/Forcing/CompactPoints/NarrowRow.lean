@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CompactPoints.Interleave
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.ProperPreservation.NarrowTests
 import TopologyByExample.Forcing.Universe.Partition
@@ -55,9 +56,6 @@ theorem exists_narrow_points : ∃ N : CTM.{u},
     hpM hp (supplies_interleave h h (fun _ _ ht ↦ RowPreservingFor.on (ht.rowPreserving _))).stage
     (ZFSet.mem_insert _ _) hG
   exact ⟨_, interleave_profile hB hGCH (empty_mem _) hR hR (supplies_narrow_addsReal M _ _) hG
-    (.of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hbd))
-      (iff_of_true rfl hcov) (iff_of_true rfl hn)
-      (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-      (not_borelIn_of_boundingNumberEqAleph1In hbd))⟩
+    (.of_iteratedRandom hs hbd hcov hn)⟩
 
 end TopologyByExample.Forcing.CompactPoints

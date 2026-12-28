@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.RandomTrees.Frame
 public import TopologyByExample.Forcing.Sacks.Spec
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.PartitionTight.Sacks
 import TopologyByExample.Forcing.PartitionTight.SacksRows
@@ -115,13 +116,8 @@ theorem cohen_withIdeals (hκ : aleph2In M.carrier ∈ M.carrier)
   have hn := withIdeals_meagreUniformityEqAleph1In hM.ch (supplies_cohen_rowPreserving M hκ ho) hG
   have hc := (allPic_withIdeals hB).not_meagreCovering hM.ch hG
     (supplies_cohen_addsCohen M hκ ho).cofinally_right
-  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  have hf := Bool.false_ne_true
-  exact ⟨isIdealGround_withIdeals hM hB (supplies_cohen_addsReal M hκ ho) hG, .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false hf (not_not_intro hb)) (iff_of_true rfl hc) (iff_of_false hf (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hc)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)⟩
+  exact ⟨isIdealGround_withIdeals hM hB (supplies_cohen_addsReal M hκ ho) hG, .of_small_uniformity
+    hn hc⟩
 
 /-- There is a model of the principle for directed ideals with `𝔠 = ℵ₂ < 2^ℵ₁` and
 `non(ℳ) = ℵ₁ < cov(ℳ)`. -/

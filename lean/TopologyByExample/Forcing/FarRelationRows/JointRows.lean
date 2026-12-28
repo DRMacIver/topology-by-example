@@ -140,13 +140,7 @@ theorem exists_cohen_joint : ∃ N : CTM.{u},
       (Φ := fun N Q ↦ RowPreserving N.carrier Q) (fun _ _ h ↦ h.rowPreserving)
         (supplies_cohen_rowPreserving M _ _)) hG
     have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally_nonlimit
-    have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-    exact .of_large
-      (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-      (iff_of_false Bool.false_ne_true (not_not_intro hb))
-      (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-      (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-      (not_borelIn_of_boundingNumberEqAleph1In hb)
+    exact .of_small_uniformity hn hcov
   · exact hJ.unseparatedStepsIn hCH (supplies_cohen_isPicIn M _ _)
       ((supplies_cohen_rowPreserving M _ _).mono fun _ _ h ↦ .inl h) hG
 
@@ -209,10 +203,7 @@ theorem exists_hechler_joint : ∃ N : CTM.{u},
       (hJ.supplies_isPicIn (supplies_hechler_isPicIn M aleph2In_mem isOrdinal_aleph2In))
       (hJ.supplies (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows)
         (fun _ _ h ↦ h.rowPreserving _) (supplies_hechler_rowPreservingFor _ _)) hG
-    exact .of_large (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    exact .of_hechler hs hb hcov
   · exact hJ.unseparatedStepsIn hCH (supplies_hechler_isPicIn M _ _)
       ((FarQSetRows.supplies_hechler_hasLinkedColouring _ _).mono fun _ _ h ↦ .inr h) hG
 
@@ -305,10 +296,7 @@ theorem exists_narrow_joint : ∃ N : CTM.{u},
     (hJ.supplies (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _))
       (supplies_narrow_rowPreservingOn M _ _ hpM hp))
     hG
-  exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_true rfl hn)
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_iteratedRandom hs hb hcov hn
 
 /-- **Wide trees.** The profile with `𝔡 = ℵ₁ < non(ℳ)` and a partition of Cantor space into `ℵ₁`
 closed sets. -/
@@ -348,10 +336,7 @@ theorem exists_mathias_cohen_joint : ∃ N : CTM.{u},
   have hb := hAll.not_bounding hCH hG supplies_mathias_addsDominating.cofinally_nonlimit
   have hs := hAll.not_splitting hCH hG supplies_mathias_addsUnsplit.cofinally_nonlimit
   have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally_limitSucc
-  exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_allLarge hs hb hcov
 
 /-- **Filter Miller forcing and Cohen reals.** The profile with `𝔟 = ℵ₁ < 𝔰, cov(ℳ)`. -/
 theorem exists_filterMiller_cohen_joint : ∃ N : CTM.{u},

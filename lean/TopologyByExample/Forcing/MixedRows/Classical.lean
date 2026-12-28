@@ -16,6 +16,7 @@ import TopologyByExample.Forcing.HittingRows.Models
 import TopologyByExample.Forcing.HitSystems.MathiasRows
 import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HitSystems.Rows
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Iterations
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.Laver.Souslin
@@ -143,10 +144,7 @@ theorem hechler : Construction.{u} true true true true true false false := by
       (Φ := fun N Q ↦ RowPreservingFor N.carrier Q tailRows)
       (supplies_hechler_rowPreservingFor _ _) (fun _ _ h ↦ h.rowPreserving _) hγ hK)
     (ZFSet.mem_insert _ _) hG
-  exact .of_large (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_hechler hs hb hcov
 
 /-- The model for `𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)`. -/
 theorem narrow : Construction.{u} true false true true true false false := by
@@ -167,9 +165,6 @@ theorem narrow : Construction.{u} true false true true true false false := by
       (supplies_narrow_rowPreservingOn M _ _ hpM hp)
       (fun _ _ h ↦ RowPreservingFor.on (h.rowPreserving _)) hγ hK)
     (ZFSet.mem_insert _ _) hG
-  exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_true rfl hn)
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_iteratedRandom hs hb hcov hn
 
 end TopologyByExample.Forcing.MixedRows

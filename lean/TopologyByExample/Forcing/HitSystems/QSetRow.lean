@@ -13,6 +13,7 @@ import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.OstaszewskiFull.Ground
 
@@ -112,12 +113,8 @@ theorem realised_hechler_qset_tree_compactDenseSystem : ∃ N : CTM.{u},
   obtain ⟨M, -, hGCH, -, hD⟩ := exists_ctm_constructible.{u}
   obtain ⟨B, G, hG, hU, hc, -, hs, hb, hcov, hQ, hT⟩ := Avoid.exists_stemmed_extension M hGCH
     (diamondIn_implies_existsBinarySouslinTreeIn hD)
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
   obtain ⟨T, hTM, hTd, hTf⟩ := exists_fullSystem_of_diamondIn hD
-  exact ⟨M.extend _ hG, (InvariantValues.of_large (iff_of_true rfl hs)
-    (iff_of_true rfl hb) (iff_of_true rfl hcov) (iff_of_true rfl hn) hd
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
+  exact ⟨M.extend _ hG, (InvariantValues.of_hechler hs hb hcov).holds_withQSet hc hQ
       (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) (sh := false)
         (by simpa using hT), hc, (hU.existsHitSystemIn ⟨T, hTM, hTd,
         (isHitIn_top.mpr hTf).mono_width le_top⟩

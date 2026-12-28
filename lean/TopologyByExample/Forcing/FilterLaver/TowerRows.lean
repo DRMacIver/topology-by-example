@@ -9,6 +9,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FilterLaver.Model
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 
 /-!
@@ -43,11 +44,7 @@ private theorem realised (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨B, G, hG, hU, hN, hc, -, ht, hs, hb, hcov, hQ, hT⟩ :=
     exists_filled_extension (sh = true) M hGCH (diamondStatIn_of_satisfies_axL hL)
       (diamondIn_implies_existsBinarySouslinTreeIn hD)
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact ⟨M.extend _ hG, (InvariantValues.of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_true rfl hb) (iff_of_true rfl hcov) (iff_of_true rfl hn) hd
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
+  exact ⟨M.extend _ hG, (InvariantValues.of_allLarge hs hb hcov).holds_withQSet hc hQ
       ht hT, hc, hN, hU.inseparableStepsIn (gchIn_implies_chIn hGCH) hG⟩
 
 end FilterLaver

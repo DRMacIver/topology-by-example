@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.CanjarQSet.Ground
 import TopologyByExample.Forcing.CanjarQSet.Iteration
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.MartinAxiom.CentredColours
 import TopologyByExample.Forcing.Universe.Splitting
@@ -251,11 +252,7 @@ theorem holds_largeSplitting {N : CTM.{u}} {sh : Bool}
     (hs : ¬ SplittingNumberEqAleph1In N.carrier)
     (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) :
     (withQSet false false true true true false false sh).Holds N.carrier :=
-  (InvariantValues.of_large (iff_of_false Bool.false_ne_true hs)
-    (iff_of_false Bool.false_ne_true (not_not_intro hb)) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ
+  (InvariantValues.of_canjar hs hb hcov).holds_withQSet hc hQ
       (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hT
 
 end CanjarQSet

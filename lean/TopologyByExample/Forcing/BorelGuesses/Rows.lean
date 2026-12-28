@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.JointProfiles.StrongPPointInternal
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.MathiasStrongPPoint
 import TopologyByExample.Forcing.JointProfiles.RandomCohen
 import TopologyByExample.Forcing.JointProfiles.StrongPPointCollapse
@@ -260,13 +261,8 @@ theorem realised_all_large_borelGuessesMissed :
       UnpredictabilityPrincipleIn N.carrier := by
   obtain ⟨W, ⟨T, hT, hTS, hN⟩, hc, hp, hMA, hCH, ht, hb⟩ := exists_ctm_sigmaCentred_souslinPair.{u}
   have hcov := martinAxiomSigmaCentredIn_implies_not_meagreCoveringEqAleph1In hMA hCH
-  have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
   have hv : InvariantValues W.carrier false true true true true false false :=
-    .of_large (iff_of_false Bool.false_ne_true
-        (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht))
-      (iff_of_true rfl hb) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb)) hd
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_allLarge (mt splittingNumberEqAleph1In_implies_towerNumberEqAleph1In ht) hb hcov
   obtain ⟨N, hWN, h⟩ := exists_treeExtension_of_pair W
     (hv.cell_withTree false hc (iff_of_false Bool.false_ne_true (not_not_intro hp)))
     (hN W.carrier subset_rfl rfl hTS) (by simp) (by simp)
