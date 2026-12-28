@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Forcing.FanGuides.Internal
 public import TopologyByExample.Forcing.Certificates.Sentence
 import TopologyByExample.Forcing.Capture.Iteration.Basic.GuideFormula
@@ -72,5 +73,17 @@ theorem GuidedIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
   HasSentence.of_uniform (by
     unfold GuidedIn
     uform_auto [majorants_uniform, words_term, predicts_uniform])
+
+/-- A particular triple of tasks for which no height works. -/
+@[expose] def Misses (V : Set ZFSet.{u}) [TransitiveModel V] (A H R γ T g D Φ : ZFSet.{u}) :
+    Prop :=
+  ZFSet.IsFunc A A g ∧ Tests A D ∧ Reading V A Φ ∧
+    ∀ δ ∈ A, ¬ Success V A H R γ T g D Φ δ
+
+/-- The same formula expresses failure for the named triple in all generic extensions. -/
+theorem misses_uniform : Uniform.{u} fun V _ ρ ↦
+    Misses V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7) := by
+  unfold Misses
+  uform_auto [tests_uniform, reading_uniform, success_uniform]
 
 end TopologyByExample.Forcing.FanIteration
