@@ -35856,7 +35856,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(1), p. 424",
-      "axioms_or_forcing_note": "Yes in ZFC, even with a precompact group. Every locally compact group is a V-group (de Vries), and no ω-narrow group that is not locally precompact is a V-group (Megrelishvili–Scarr).",
+      "axioms_or_forcing_note": "Yes in ZFC, even with a precompact group. Every locally compact group is a V-group (de Vries), and no ω-narrow group that is not locally precompact is a V-group (Megrelishvili–Scarr). Every locally pseudocompact group is a V-group (TBE-OP-1962).",
       "status_notes": "The integers with their 2-adic topology are precompact, by reduction modulo powers of two, and are not a V-group. Every countable crowded zero-dimensional Hausdorff group acts continuously on some Tychonoff space with no equivariant embedding into a compact Hausdorff G-space.",
       "rank": 1149,
       "id": "TBE-OP-1149"
@@ -58901,8 +58901,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.4, p. 424",
-      "axioms_or_forcing_note": "ZFC open; lies strictly between locally compact (yes, de Vries) and locally precompact (no, Question 2.3, TBE-OP-1149).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Yes in ZFC. This extends the locally compact case (de Vries). It fails for locally precompact groups in general (Question 2.3, TBE-OP-1149).",
+      "status_notes": "Affirmative in ZFC. The completion of the group is locally compact and the group is Gδ-dense in it. Haar measure on the completion times the real line gives bounded right uniformly continuous functions separating points from closed sets, and evaluation in these gives an equivariant compactification.",
       "rank": 1962,
       "id": "TBE-OP-1962"
     },
