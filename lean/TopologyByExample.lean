@@ -5067,6 +5067,7 @@ public import TopologyByExample.Spaces.GatedWedge
 public import TopologyByExample.Spaces.GatedWindow
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.GenericRows
+public import TopologyByExample.Spaces.RowwiseCofinite
 public import TopologyByExample.Spaces.GenericTails
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GoodManifoldPart01
@@ -8161,6 +8162,15 @@ public import TopologyByExample.Theorems.NetworkPairs
 public import TopologyByExample.Theorems.NetworkProduct
 public import TopologyByExample.Theorems.NetworkValues
 public import TopologyByExample.Theorems.Networks
+public import TopologyByExample.Theorems.KNetworkPiBase
+public import TopologyByExample.Theorems.KNetworkCharacter
+public import TopologyByExample.Theorems.LocalWeakNetworks
+public import TopologyByExample.Theorems.PatchingKNetworks
+public import TopologyByExample.Theorems.MetaLindelofNetworks
+public import TopologyByExample.Theorems.SequenceKNetworks
+public import TopologyByExample.Theorems.CountableProductNetworks
+public import TopologyByExample.Theorems.CompactNetworkSelections
+public import TopologyByExample.Theorems.FrechetNetworkCovers
 public import TopologyByExample.Theorems.NewHelperBaseMainClosures
 public import TopologyByExample.Theorems.NoSGame
 public import TopologyByExample.Theorems.NoSModels
