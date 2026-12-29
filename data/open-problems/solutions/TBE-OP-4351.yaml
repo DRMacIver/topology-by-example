@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4351
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkerRows.op4351
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Use the first space from the adaptation of Deklan Webster’s linked rows in TBE-OP-4122.
+  Each bounded subset has only finitely many points outside the distinguished C-compact set,
+  giving property (b). The product test shows that property (c) fails. This gives the
+  requested example under CH and leaves existence in ZFC open.

@@ -119423,8 +119423,8 @@
       ],
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.22, p. 8",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "axioms_or_forcing_note": "CH gives a counterexample.",
+      "status_notes": "Under CH the linked rows give a C-compact strongly bounded subset that is not strongly C-compact. The ZFC question remains open.",
       "rank": 4116,
       "id": "TBE-OP-4122"
     },
@@ -125900,8 +125900,8 @@
       ],
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.24, p. 9",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; properties (b) and (c) coincide for locally bounded spaces.",
+      "axioms_or_forcing_note": "CH suffices.",
+      "status_notes": "The first space of the CH construction for TBE-OP-4122 satisfies (b) and fails (c). The existence of such a space in ZFC remains open.",
       "rank": 4345,
       "id": "TBE-OP-4351"
     },

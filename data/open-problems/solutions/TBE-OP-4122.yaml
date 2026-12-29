@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4122
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkerRows.op4122
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Adapt Deklan Webster’s linked rows under CH. Choose two families of free P-points meeting
+  support and height requirements with intervals that can be separated on each countable
+  subfamily. Row limits and averages of ordinary endpoints give C-compact sets in both
+  spaces. Additional columns in the first space represent arbitrary free ultrafilters on
+  suitable sets of rows, giving strong boundedness. Link their markers to columns in the
+  second space with the same average. A continuous real function on the product is positive
+  on the product of the two sets and tends to zero along diagonal rows. This rules out
+  strong C-compactness under CH. The ZFC question remains open.
