@@ -58931,8 +58931,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 5.3 (binary product case), p. 383",
-      "axioms_or_forcing_note": "ZFC open; holds when one factor is discrete (Trigos-Arrieta) or when both factors are metrizable.",
-      "status_notes": "Open in ZFC; generalizes the precompact square case already in the catalogue.",
+      "axioms_or_forcing_note": "The counterexample in ZFC is countable. The result holds when one factor is discrete (Trigos-Arrieta) or when both factors are metrizable.",
+      "status_notes": "No in ZFC. The square of a precompact determined copy of ℤ² need not be determined.",
       "rank": 1963,
       "id": "TBE-OP-1963"
     },
@@ -60241,8 +60241,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40, Question 5.3, p. 383",
-      "axioms_or_forcing_note": "ZFC open; a Hausdorff abelian topological group G is determined iff restriction G^ → D^ of continuous characters with the compact-open topology is a homeomorphism for every dense subgroup D ≤ G (discreteness of G^ is strictly weaker: e.g. T^c is compact with discrete dual but is not determined, Comfort–Raczkowski–Trigos-Arrieta 2004).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC counterexample. A Hausdorff abelian topological group G is determined iff restriction G^ → D^ of continuous characters with the compact-open topology is a homeomorphism for every dense subgroup D ≤ G (discreteness of G^ is strictly weaker: e.g. T^c is compact with discrete dual but is not determined, Comfort–Raczkowski–Trigos-Arrieta 2004).",
+      "status_notes": "No in ZFC. A precompact determined copy of ℤ² has a dense subgroup of its square for which restriction fails to be a homeomorphism on character groups.",
       "rank": 2009,
       "id": "TBE-OP-2009"
     },
