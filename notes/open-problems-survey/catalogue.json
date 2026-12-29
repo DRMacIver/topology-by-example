@@ -54997,8 +54997,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 19, p. 54",
-      "axioms_or_forcing_note": "Consistency problem; by El'kin's theorem any such space requires an Ulam-measurable cardinal.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 19, p. 54).",
+      "axioms_or_forcing_note": "The lower bound is attributed to El’kin. The statement fails without Grothendieck universes and holds given a measurable cardinal, with the latter consistency certified relative to a supercompact.",
+      "status_notes": "The T₁ statement is equivalent to the existence of a free countably complete ultrafilter. Its members serve as the nonempty open sets of a homogeneous example. This construction is not Hausdorff. See Open Problems in Topology II (Ch. 7, Pavlov, Question 19, p. 54).",
       "rank": 1825,
       "id": "TBE-OP-1825"
     },
@@ -118803,8 +118803,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section b-7, p. 53",
-      "axioms_or_forcing_note": "Open in ZFC; connects cleavability to completeness of compatible uniformities.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "True without Grothendieck universes. The counterexample uses a measurable cardinal, with consistency certified relative to a supercompact.",
+      "status_notes": "Equivalent to the nonexistence of a free countably complete ultrafilter. In that case realcompactness holds. In the opposite case there is a counterexample cleavable over Cantor space.",
       "rank": 4094,
       "id": "TBE-OP-4100"
     },

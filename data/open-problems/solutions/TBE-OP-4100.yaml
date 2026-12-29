@@ -1,0 +1,34 @@
+problem_id: TBE-OP-4100
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricCleavers.op4100
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+    points: 30
+    notes: >-
+      In the absence of free countably complete ultrafilters, the space is even realcompact.
+      Countable restrictions of a point in the closure of the evaluation image are realized
+      because the corresponding metric images are realcompact. The matching fibres generate a
+      countably complete filter. Cleaving each subset makes it an ultrafilter, so a single point
+      realizes all coordinates. This applies without Grothendieck universes.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricCleavers.not_op4100
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+    points: 30
+    notes: >-
+      On a set carrying a free countably complete ultrafilter, form a dense subspace of a Cantor
+      cube. An independent family supplies finite patterns. Each subset has a block eventually
+      recording its membership, which gives cleavability over Cantor space. The countable chain
+      condition makes the ultrafilter Cauchy for every compatible uniformity, yet the singleton
+      blocks preclude convergence. Consistency is relative to a supercompact cardinal.

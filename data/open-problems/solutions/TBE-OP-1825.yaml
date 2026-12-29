@@ -1,0 +1,32 @@
+problem_id: TBE-OP-1825
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MaximalCrowded.not_op1825
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+    points: 30
+    notes: >-
+      The measurable lower bound attributed in the catalogue to El’kin. In a maximal crowded T₁
+      space the punctured neighbourhoods at each point determine a free ultrafilter. If all such
+      ultrafilters fail countable completeness, each point is a Gδ. This applies in a universe
+      without Grothendieck universes.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MaximalCrowded.op1825
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+    points: 30
+    notes: >-
+      Take a free countably complete ultrafilter and use its members as the nonempty open sets.
+      This gives a homogeneous crowded T₁ space of uncountable pseudocharacter. Any proper
+      refinement isolates a point. This answers the catalogue’s T₁ formulation and does not
+      impose Hausdorff separation. The consistency certificate uses a supercompact cardinal.
