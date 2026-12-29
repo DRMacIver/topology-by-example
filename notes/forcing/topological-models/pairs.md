@@ -106,6 +106,32 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | F | Hp |
 | Mp | J |
 
+### Compact neighbourhoods and K ⇒ N
+
+Under $K$, [a counterexample to $N$](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Neighbourhoods.lean)
+can be taken Hausdorff with no compact hereditarily separable neighbourhood
+at any point. With $L$ as well, it has no compact neighbourhood at all.
+Indeed, a compact subspace is first countable by perfect normality, and
+each of its closed subsets is separable by $L$. Given any subset, take a
+countable dense set in its closure. Approximate each point of that dense
+set by a sequence from the subset to obtain a countable dense set in the
+subset itself.
+
+To [obtain the first reduction](../../../lean/TopologyByExample/Theorems/UniverseProperties/CompactNeighbourhoods.lean),
+pass to the separation quotient. Each discrete subspace is locally closed,
+hence a countable union of closed discrete sets, which are finite by
+countable compactness. Let $U$ consist of points with compact hereditarily
+separable neighbourhoods. Every subspace of $U$ is locally separable and
+has the countable chain condition, hence is separable. Apply $K$ to the
+one-point compactification of $U$. The added point is a $G_δ$, so $U$
+is Lindelöf. Its closed complement is still noncompact, since otherwise
+the entire space would be Lindelöf and countably compact.
+
+A compact hereditarily separable neighbourhood in this complement, together
+with $U$, would contain a closed neighbourhood of the same point in the
+whole space. This closed neighbourhood would be hereditarily separable,
+Lindelöf and countably compact, hence compact. That would put the point in $U$.
+
 ### The bounding number in F ⇒ Hp
 
 [If $F$ holds and $\mathfrak b>\aleph_1$, then $Hp$ holds](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PrefixRules.lean).
@@ -193,7 +219,7 @@ By [compact separation](../../../lean/TopologyByExample/Theorems/UniversePropert
 $\aleph_1$ compact sets cover Cantor space with each missing at least one
 of the two sets.
 
-Assign disjoint tower intervals to the members of this cover. For a
+Assign disjoint ordinal intervals to the members of this cover. For a
 compact set missing the zero side, start at any unused level $s$ above
 the earlier intervals. For each $n$, compactness gives $f(n)≥n$ such
 that every sequence in the compact set has a one in
