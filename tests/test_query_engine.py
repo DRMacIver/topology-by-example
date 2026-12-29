@@ -335,6 +335,41 @@ def synth_engine() -> QueryEngine:
     return QueryEngine(json.dumps(_synthetic_kb()))
 
 
+@pytest.mark.parametrize("width", [128, 129, 193])
+def test_wide_profiles_and_exclusions(width: int) -> None:
+    kb = _synthetic_kb()
+    start = len(kb["properties"])
+    props = [f"flag-{i}" for i in range(width)]
+    kb["properties"].extend(_prop(p, p, f"no {p}", "True") for p in props)
+    low, middle, high = 0, 64, width - 1
+    full = (1 << width) - 1
+    # Two named spaces differ only in the last bit. No other space has
+    # complete information on these properties.
+    for i, space in enumerate(kb["spaces"][:2]):
+        space["pos_props"].extend(range(start, start + width - i))
+        if i:
+            space["neg_props"].append(start + high)
+    kb["open_problems"][0]["facts"] = [[props[high], False], [props[middle], False]]
+    engine = QueryEngine(json.dumps(kb))
+    # Leave a three-dimensional cube, then exclude one edge by the open
+    # problem and one by an explicit signed mask in mixed decimal and hex.
+    exclusions = [(0, 1 << i) for i in range(width) if i not in (low, middle, high)]
+    exclusions += [(str(1 << high), "0X1"), (1 << (width + 80), 0)]
+    result = engine.enumerate_profiles(
+        props, max_depth=0, exclude_masks=exclusions, exclude_open_problems=True,
+    )
+    assert not result["unwitnessed_truncated"]
+    assert {w["mask_hex"] for w in result["verified_witnessed"]} == {
+        hex(full), hex(full ^ (1 << high)),
+    }
+    assert result["unwitnessed_count"] == 2
+    assert set(result["unwitnessed_masks_hex"]) == {
+        hex(full ^ (1 << middle)), hex(full ^ (1 << high) ^ 1),
+    }
+    with pytest.raises(ValueError, match="invalid hex mask"):
+        engine.enumerate_profiles(props, max_depth=0, exclude_masks=[("0xg", 0)])
+
+
 def test_parse_rejects_bare_property(synth_engine: QueryEngine) -> None:
     with pytest.raises(ValueError, match="requires an explicit space argument"):
         synth_engine.parse("connected & compact")
