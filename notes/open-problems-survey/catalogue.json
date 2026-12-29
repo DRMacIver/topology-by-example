@@ -14184,8 +14184,8 @@
       ],
       "source_id": "hart-van-mill-2025",
       "locator": "Section 3, Problem 20, p. 7",
-      "axioms_or_forcing_note": "N* itself is compact zero-dimensional hence strongly zero-dimensional, and every C*-embedded subspace is too, but strong zero-dimensionality is not hereditary in general.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 20; if negative, it is also open whether covering dimension of subspaces of N* is bounded).",
+      "axioms_or_forcing_note": "ZFC (refuted). N* itself is compact zero-dimensional hence strongly zero-dimensional, and every C*-embedded subspace is too, but strong zero-dimensionality is not hereditary in general.",
+      "status_notes": "No. In ZFC there is a subspace X of N* with a continuous real function f for which no clopen subset of X contains the zero set of f and lies in {f < 1}, so X is not strongly zero-dimensional. The question is Problem 20 of Hart and van Mill, and Question 1 of Dow and Hart's paper on a zero-dimensional F-space that is not strongly zero-dimensional (Topology Appl. 310, 2022). Whether the covering dimension of subspaces of N* is bounded is TBE-OP-1749.",
       "rank": 383,
       "id": "TBE-OP-0383"
     },
@@ -52872,7 +52872,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 20 (secondary question)",
       "axioms_or_forcing_note": "ZFC question; secondary to whether every subspace of N* is strongly zero-dimensional (dim = 0).",
-      "status_notes": "Open in Hart–van Mill (2025).",
+      "status_notes": "Open in Hart–van Mill (2025). The primary question has a negative answer in ZFC (TBE-OP-0383): some subspace of N* is not strongly zero-dimensional, so 0 is not a bound. No finite bound, and no proof that none exists, is recorded here.",
       "rank": 1749,
       "id": "TBE-OP-1749"
     },
