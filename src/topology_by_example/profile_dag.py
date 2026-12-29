@@ -2285,6 +2285,9 @@ def discover_symbolic_reductions(
         # Duplicating an isolated point can destroy density of isolated points.
         # On the meagre stratum neither space can have even one isolated point.
         refinements["dense-isolated-points"] = [(("second-category", False),)]
+    if {"countable", "pseudonormal"} <= t_set:
+        # A countable closed discrete set in a pseudonormal space can be separated.
+        refinements["collectionwise-hausdorff"] = [(("countable", True), ("pseudonormal", True))]
 
     proj = None if len(target_props) == th.nvars else target_props
     # Avoid slow per-guard modelcount calls on large projections when pyganak is unavailable
@@ -2424,6 +2427,15 @@ def discover_symbolic_reductions(
     # 1. Broad single-point-blowup & indiscrete-double (immediately wins entire ~t0 on smaller slices!)
     if "single-point-blowup" in engine.operators:
         candidates.append(("single-point-blowup", [("t0", False)]))
+        # The quotient may lose information about the sizes of indistinguishability
+        # classes. On countable spaces both it and the finite blow-up are σ-discrete.
+        if {"countable", "anticompact", "limit-point-compact"} <= t_set:
+            candidates.append(
+                (
+                    "single-point-blowup",
+                    [("t0", False), ("countable", True), ("anticompact", True), ("limit-point-compact", False)],
+                )
+            )
     if "indiscrete-double" in engine.operators:
         if "limit-point-compact" in th.var:
             candidates.append(("indiscrete-double", [("t0", False), ("limit-point-compact", True)]))
