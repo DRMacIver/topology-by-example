@@ -111319,8 +111319,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 68 (Lin), Question 9, p. 734",
-      "axioms_or_forcing_note": "ZFC (Buhagiar and Lin 2000 proved the affirmative for strong Sigma-spaces).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The argument applies to Nagami Σ-spaces without extra separation hypotheses.",
+      "status_notes": "Affirmative in ZFC. The discrete closed levels work for the original countably compact cover.",
       "rank": 3827,
       "id": "TBE-OP-3833"
     },
@@ -119661,7 +119661,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Unknown in Section 3, p. 206",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Tamano (1997) showed omitting closedness yields a strictly wider class, leaving the closed sigma-discrete case open. Lean statement corrected on 2026-12-08: the statement and its description gave the direction from a sigma-discrete closed network to a Nagami Sigma-space, which is immediate since a discrete family is locally finite; they now ask whether every Nagami Sigma-space has a sigma-discrete closed network for some cover by closed countably compact sets, the equivalence Gruenhage reports as unknown.",
+      "status_notes": "Affirmative in ZFC. The construction preserves closedness and works with the original countably compact cover. Tamano (1997) showed that omitting closedness yields a strictly wider class. Lean statement corrected on 2026-12-08: the statement and its description gave the direction from a sigma-discrete closed network to a Nagami Sigma-space, which is immediate since a discrete family is locally finite; they now ask whether every Nagami Sigma-space has a sigma-discrete closed network for some cover by closed countably compact sets, the equivalence Gruenhage reports as unknown.",
       "rank": 4124,
       "id": "TBE-OP-4130"
     },

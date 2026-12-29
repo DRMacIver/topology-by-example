@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4130
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaNetworks.op4130
+points: 60
+notes: >-
+  Well-order the labels on each locally finite level and successively cut the pieces by
+  further network elements. Combine the pieces avoiding smaller labels. A failure to capture
+  a cover member would give an infinite branch, and the finite intersection condition on the
+  cuts and König's lemma would yield another with smaller label. This proves the nontrivial
+  direction for Nagami Σ-spaces.
