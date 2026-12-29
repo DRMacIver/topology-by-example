@@ -86875,7 +86875,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 8, Sec. 8.13, p. 95",
       "axioms_or_forcing_note": "Related to coherent sequences, OCA, and uniform ultrafilters on omega_1.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "No under diamond: a single coherent sequence defeats every uniform ultrafilter. Yes under PFA (Todorčević, Theorem 8.13, p. 81), so both directions are known. The source proves this as a theorem and remarks (p. 86) that large cardinals are not needed for its consistency. The positive direction here uses PFA with 2^ℵ₁ = 𝔠 = ℵ₂, whose consistency is established relative to a supercompact cardinal.",
       "rank": 2956,
       "id": "TBE-OP-2956"
     },

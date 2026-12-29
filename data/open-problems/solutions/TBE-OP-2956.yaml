@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2956
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentChoices.deciding_uniform_ultrafilter
+forcing_declaration: TopologyByExample.Forcing.pfaPowerConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  Todorčević, Theorem 8.13. Under PFA with 2^ℵ₁ = 𝔠 = ℵ₂ a proper poset chooses a decision
+  meeting each of at most ℵ₁ previous base sets uncountably. Iterate the choices through all
+  coherent sequences and extend with the cocountable filter. This positive direction uses
+  consistency relative to a supercompact cardinal and complements the diamond
+  counterexample.
