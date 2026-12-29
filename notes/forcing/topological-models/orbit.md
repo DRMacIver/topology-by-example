@@ -271,4 +271,77 @@ from the product test for the first three kinds of orders, and at
 tower stages from the compatibility argument for normal conditions.
 Thus the second tree [is still Souslin](../../../lean/TopologyByExample/Forcing/OrbitTower/Tree.lean).
 
+## A diagonal automorphism
+
+Suppose the ground Cantor reals stay nonmeagre. We can then use a
+different automorphism in the profile `realised_qset_tree`, where
+$\mathrm{non}(\mathcal M)=\aleph_1<\mathrm{cov}(\mathcal M)$.
+Act on the forcing by finite subsets of $\omega$, with symmetric
+difference as the group operation. Require that for every condition
+$p$ there be a number $m$ such that changes disjoint from $m$ fix $p$.
+Write $g_n$ for the change at the single coordinate $n$.
+
+Given a name for a subset of $\omega$, evaluate a different bit at each
+of the translated filters. More precisely, set
+
+$$
+D(\dot x_G)=\{n:n\in\dot x_{g_nG}\}.
+$$
+
+[This operation](../../../lean/TopologyByExample/Forcing/Diagonal/Result.lean)
+is well defined modulo finite sets. Indeed, if $\dot x_G\subseteq^*\dot y_G$,
+a condition in $G$ forces this inclusion with a particular finite bound.
+For all sufficiently large $n$ the same condition is in $g_nG$. Thus
+$D$ preserves almost inclusion. To apply $D$ twice, present each name
+by a table whose $n$th row is hit by the filter exactly when the set
+contains $n$. Translate that row by $g_n$. Translating again restores
+the original table, so the induced map on the quotient is an involution.
+
+It fixes every ground real, but takes a designated Cohen real to its
+complement. If a map on $\omega$ moving infinitely many points induced
+this automorphism by inverse images, the reals it fixed modulo finite
+sets would be meagre. Indeed, beyond each proposed finite bound the
+equalities $x(n)=x(f(n))$ define a closed set with empty interior.
+No map moving only finitely many points can complement the Cohen real.
+
+### Keeping the changes small
+
+Start with GCH and a Souslin tree. Add $\aleph_1$ Cohen reals. The
+Cantor reals of the original model form the set $X$ that will become a
+$Q$-set. In the second model iterate with finite supports to $\omega_2$.
+Use [Cohen stages](../../../lean/TopologyByExample/Forcing/DiagonalCoin/Result.lean)
+at the start and cofinally often, with the same finite change on each
+Cohen real. At the other stages consider names for subsets $Y$ of $X$.
+We need the separator for $Y$ to move along with $Y$, while any
+particular condition is fixed by all sufficiently late changes.
+
+For each $m$ index rows by finite $s\subseteq\omega$. Only rows with
+$s\subseteq m$ enter the separation argument. An [active promise](../../../lean/TopologyByExample/Forcing/DiagonalQ/Active.lean)
+in row $(m,s)$ excludes $x\in X$ from the open set of that row when
+$x\in\dot Y_{gG}$ for **every** $g$ with $g\cap m=s$. A change $h$
+[permutes the rows](../../../lean/TopologyByExample/Forcing/DiagonalQ/Compare.lean)
+by adding $h\cap m$ to the second index. Every condition uses only
+finitely many rows. In comparing conditions, ignore all inactive
+promises. The [resulting order](../../../lean/TopologyByExample/Forcing/DiagonalQ/Order.lean)
+is still $\sigma$-centred. One can combine conditions with the same
+finite list of positive choices by taking the union of their promises.
+
+If $x\in Y$, a condition witnessing membership is fixed by every
+change avoiding some $m$. Thus $x$ has an active promise available in
+each sufficiently late row $(m,\varnothing)$, and densely often one is
+used. If $x\notin Y$, the identity change shows no such promise is
+active. In each of these rows one can [cover the point](../../../lean/TopologyByExample/Forcing/DiagonalQ/Dense.lean)
+by a basic open set avoiding the finitely many prohibited points.
+Consequently $Y$ is the union, relative to $X$, of the closed
+complements in those rows. The [schedule](../../../lean/TopologyByExample/Forcing/DiagonalQ/QSet.lean)
+handles all subsets of $X$ in the final model.
+
+The [linked colouring](../../../lean/TopologyByExample/Forcing/DiagonalQ/Linked.lean)
+for ordinary separators pulls back along the map discarding inactive
+promises. This keeps the family of $\aleph_1$ Cohen reals nonmeagre.
+The $\sigma$-centred stages preserve the tree. The
+[final model](../../../lean/TopologyByExample/Forcing/DiagonalQ/Model.lean)
+has $\mathfrak c=2^{\aleph_1}=\aleph_2$, a Souslin tree, an uncountable
+$Q$-set and $¬Tr$.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

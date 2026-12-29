@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 397, "±†": 1, "+": 74, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 399, "±†": 1, "+": 72, "+†": 1, "−": 192, "?": 150,
     }
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
@@ -603,11 +603,16 @@ def test_matrix_proofs(tables):
         ("mathias_cohen_noTree_power", "FreeTower.exists_large"),
         ("bigFamilies_cohen_noTree_power", "FreeTower.exists_canjar"),
         ("narrow_noTree_power", "FreeTower.exists_small"),
+        ("hechler_noTree_power", "FreeTower.exists_orbit"),
     ):
         remainder = matrix.profiles[f"realised_{name}"].answers["Tr"]
         assert remainder.symbol == "±"
         assert "TrivialInPowerRows." in remainder.positive.label
         assert negative in remainder.negative.label
+    small = matrix.profiles["realised_qset_tree"].answers["Tr"]
+    assert small.symbol == "±"
+    assert "BranchingTower." in small.positive.label
+    assert "DiagonalQ.exists_joint" in small.negative.label
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
     matrix.write_table(report)
@@ -1427,7 +1432,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 20, 3: 212}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 20, 3: 210}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 3: 2}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

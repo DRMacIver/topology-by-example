@@ -15,11 +15,11 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 398 | Two models of the same exact profile with opposite signs |
-| One sign known | 267 | A model for just one sign |
+| Independent | 400 | Two models of the same exact profile with opposite signs |
+| One sign known | 265 | A model for just one sign |
 | Neither sign known | 150 | No witness recorded for either sign |
 
-Of the **997 of 1,414** questions settled here, 996 have answers without a
+Of the **999 of 1,414** questions settled here, 998 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
@@ -65,6 +65,9 @@ trees they also give $L$, witnessing $¬C,L,¬J$ in a single extension.
 The [permutation tower](orbit.md#permuting-the-promises) gives $¬Tr$
 in those two profiles. Its model without Souslin trees witnesses $¬C,L,¬Tr$.
 
+A [diagonal automorphism](orbit.md#a-diagonal-automorphism) gives $¬Tr$
+in the profile `realised_qset_tree`, with a small nonmeagre set.
+
 ## Reproduce the calculation
 
 Use the pinned toolchain and cached Mathlib as in [the Lean guide](../../../docs/agents/lean.md).
@@ -92,7 +95,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,093 joint model claims. Each record must use the same existential
+rules and 1,095 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -792,6 +795,36 @@ uses the labelled catching condition with a single possible label.
 A set of pairs with this label carries exactly the information of its
 first projection, so the preservation theorems for the permutation tower
 and the common relation apply to the original unlabelled tests.
+
+### Small splitting and large bounding in the power gap
+
+For the fourth choice of the splitting and bounding numbers,
+$\mathfrak s=\aleph_1<\mathfrak b=\mathfrak c=\aleph_2<2^{\aleph_1}$,
+use the [common relation](free-branches.md) to organise specialisation.
+The [conclusion](../../../lean/TopologyByExample/Forcing/FreeTower/Orbit.lean)
+is again $¬Tr$ with no Souslin trees. Here we need only the colouring
+of the resulting forest.
+
+The key is to turn the thin relation $U$ into a forest. Keep an edge
+into $y$ only if, for every $z$ with $z\to y$, the predecessors of
+$z$ are exactly the predecessors of $y$ below $z$. The same test then
+holds at each such $z$, by applying the equality twice. The
+[pruned relation](../../../lean/TopologyByExample/Forcing/FreeTower/Prune.lean)
+is transitive and its predecessors are linearly ordered. An uncountable
+chain would contradict thinness since every finite subset would have a
+strict upper bound. Moreover the embeddings of thin forests survive
+pruning. Every edge into a marked point comes from a corresponding
+edge of the original forest. Pulling back these edges gives the
+predecessor equality at that point.
+
+Interleave Hechler forcing with the specialisation orders for
+[translates of these forests](../../../lean/TopologyByExample/Forcing/FreeTower/Common.lean).
+A Souslin tree in the final extension would yield a thin forest by
+discarding the edges out of a countable set of vertices. At a sufficiently
+late stage its code is among those embedded in the common relation.
+Pulling the [countable colouring](../../../lean/TopologyByExample/Forcing/FreeTower/Colour.lean)
+back to a cofinal set and deleting the countable exception would
+give an uncountable antichain in the original order.
 
 ### Weak separation in 5Q
 

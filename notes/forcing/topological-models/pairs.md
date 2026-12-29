@@ -54,20 +54,20 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 6 | 6 | 6 | 6 | 6 | 8 | 8 | 6 | 17 | 8 | 6 | 6 | 13 |
-| N | 1 | — | 1 | 1 | 10 | 10 | 8 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| K | 19 | 14 | — | 14 | 12 | ? | 8 | 8 | 14 | 17 | 8 | 8 | 8 | 13 |
-| T | 3 | 4 | 3 | — | 4 | 4 | 8 | 3 | 4 | 3 | 3 | 3 | 3 | 3 |
-| A | 1 | 14 | 1 | 1 | — | ? | 15 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| B | 1 | 9 | 1 | 1 | 9 | — | 8 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| J | 1 | 4 | 1 | 1 | 4 | 4 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| V | 1 | 5 | 1 | 1 | 5 | 5 | 16 | — | 1 | 1 | 1 | 1 | 1 | 2 |
-| I | 3 | 9 | 3 | ? | 9 | 10 | ? | 3 | — | 3 | 3 | 3 | 3 | 3 |
-| Hp | 4 | 4 | 4 | 5 | 4 | 4 | 8 | 4 | 4 | — | 8 | 5 | 4 | 4 |
-| F | 4 | 4 | 4 | 5 | 4 | 4 | Y | 4 | 4 | Y | — | 5 | 4 | 4 |
-| Mp | 2 | 4 | 2 | 2 | 4 | 4 | ? | 4 | 2 | 2 | 2 | — | 2 | 2 |
-| Al | 7 | 7 | 7 | 11 | 7 | 7 | 18 | 7 | 7 | 18 | 18 | 7 | — | 11 |
-| Tr | 1 | 5 | 1 | 1 | 5 | 5 | 8 | 8 | 1 | 1 | 1 | 1 | 1 | — |
+| L | — | 5 | 5 | 5 | 5 | 5 | 7 | 7 | 5 | 17 | 7 | 5 | 5 | 13 |
+| N | 1 | — | 1 | 1 | 10 | 10 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| K | 19 | 14 | — | 14 | 11 | ? | 7 | 7 | 12 | 17 | 7 | 7 | 7 | 12 |
+| T | 3 | 3 | 3 | — | 3 | 3 | 7 | 3 | 3 | 8 | 7 | 6 | 3 | 3 |
+| A | 1 | 14 | 1 | 1 | — | ? | 15 | 12 | 1 | 1 | 1 | 1 | 1 | 2 |
+| B | 1 | 9 | 1 | 1 | 9 | — | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| J | 1 | 3 | 1 | 1 | 3 | 3 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
+| V | 1 | 4 | 1 | 1 | 4 | 4 | 16 | — | 1 | 1 | 1 | 1 | 1 | 2 |
+| I | 8 | 8 | 8 | ? | 8 | 8 | ? | 8 | — | 8 | 8 | 8 | 8 | 8 |
+| Hp | 3 | 3 | 3 | 4 | 3 | 3 | 7 | 3 | 3 | — | 7 | 4 | 3 | 3 |
+| F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | Y | — | 4 | 3 | 3 |
+| Mp | 2 | 3 | 2 | 2 | 3 | 3 | ? | 3 | 2 | 2 | 2 | — | 2 | 2 |
+| Al | 6 | 6 | 6 | 14 | 6 | 6 | 18 | 6 | 6 | 18 | 18 | 6 | — | 12 |
+| Tr | 1 | 4 | 1 | 1 | 4 | 4 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
 
@@ -75,16 +75,16 @@ Each string uses the column order above. A question mark leaves that property un
 |---:|---|---|
 | 1 | `-+--++++-----+` | `TopologyByExample.Forcing.CompactPoints.exists_cohen_ladder_points (realised_noSouslin_cohen)` |
 | 2 | `-+--++++---+--` | `TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points (realised_miller_noTree)` |
-| 3 | `-+-++++-+-----` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
-| 4 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
-| 5 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
-| 6 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
-| 7 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
-| 8 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 3 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
+| 4 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
+| 5 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
+| 6 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
+| 7 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 8 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | 9 | `---+-++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
 | 10 | `-+-+--+-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn` |
-| 11 | `-----?+?-++-+-` | `TopologyByExample.Forcing.UniverseProfile.exists_laver_separation (realised_laver)` |
-| 12 | `++++-?--?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_filling (realised_largeTowerNumber_noTree)` |
+| 11 | `++++-?--?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_filling (realised_largeTowerNumber_noTree)` |
+| 12 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
 | 13 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
 | 14 | `?-+-+++?-??-+?` | `TopologyByExample.Forcing.Tracked.exists_higher_noncompact` |
 | 15 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
