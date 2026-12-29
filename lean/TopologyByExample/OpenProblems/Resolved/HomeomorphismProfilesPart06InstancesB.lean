@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 import Mathlib.Order.Filter.AtTopBot.Finset
+import TopologyByExample.OpenProblems.Resolved.Helpers.IntegerPath
 public import TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06Engine
 
 /-!
@@ -568,60 +569,6 @@ private theorem s3z_deg_other {v : S3Z}
         simp only [ofAdd_zero, hwa, Finset.mem_insert, Prod.mk.injEq, Finset.mem_singleton, or_true]
       · exact absurd (hp1.trans hp0.symm) hv_fst
 
-private theorem int_inj_step_lin {ψ : ℤ → ℤ} (hψ0 : ψ 0 = 0)
-    (hψ_step : ∀ m : ℤ, |ψ (m + 1) - ψ m| = 1) (hψ_inj : Function.Injective ψ) :
-    (∀ n : ℤ, ψ n = n) ∨ (∀ n : ℤ, ψ n = -n) := by
-  have h1 : ψ 1 = 1 ∨ ψ 1 = -1 := by
-    have := hψ_step 0; rw [zero_add, hψ0, sub_zero, abs_eq (by omega : (0 : ℤ) ≤ 1)] at this
-    exact this
-  have hpos : ∀ s : ℤ, (s = 1 ∨ s = -1) → ψ 1 = s → ∀ n : ℤ, ψ n = s * n := by
-    intro s hs hψ1
-    have hstep_r : ∀ m : ℤ, ψ m = s * m → ψ (m - 1) = s * (m - 1) →
-        ψ (m + 1) = s * (m + 1) := by
-      intro m hm hnm1
-      have ha := (abs_eq (by omega : (0 : ℤ) ≤ 1)).mp (hψ_step m)
-      have hne : ψ (m + 1) ≠ ψ (m - 1) := hψ_inj.ne (by omega)
-      rcases hs with rfl | rfl <;> omega
-    have hstep_l : ∀ m : ℤ, ψ m = s * m → ψ (m + 1) = s * (m + 1) →
-        ψ (m - 1) = s * (m - 1) := by
-      intro m hm hnp1
-      have ha := (abs_eq (by omega : (0 : ℤ) ≤ 1)).mp (hψ_step (m - 1))
-      have hsub : m - 1 + 1 = m := by omega
-      rw [hsub] at ha
-      have hne : ψ (m - 1) ≠ ψ (m + 1) := hψ_inj.ne (by omega)
-      rcases hs with rfl | rfl <;> omega
-    have hnat : ∀ k : ℕ, ψ (k : ℤ) = s * (k : ℤ) ∧
-        ψ ((k + 1 : ℕ) : ℤ) = s * ((k + 1 : ℕ) : ℤ) := by
-      intro k
-      induction k with
-      | zero => exact ⟨by simpa using hψ0, by simpa using hψ1⟩
-      | succ k ih =>
-        refine ⟨ih.2, ?_⟩
-        have := hstep_r ((k + 1 : ℕ) : ℤ) ih.2 (by simpa using ih.1)
-        push_cast at this ⊢; exact this
-    have hm1 : ψ (-1) = s * (-1) := hstep_l 0 (by simpa using hψ0) (by simpa using hψ1)
-    have hneg : ∀ k : ℕ, ψ (-(k : ℤ)) = s * (-(k : ℤ)) ∧
-        ψ (-((k + 1 : ℕ) : ℤ)) = s * (-((k + 1 : ℕ) : ℤ)) := by
-      intro k
-      induction k with
-      | zero => exact ⟨by simpa using hψ0, by simpa using hm1⟩
-      | succ k ih =>
-        refine ⟨ih.2, ?_⟩
-        have := hstep_l (-((k + 1 : ℕ) : ℤ)) ih.2 (by
-          have heq : -((k + 1 : ℕ) : ℤ) + 1 = -(k : ℤ) := by omega
-          rw [heq]; exact ih.1)
-        have heq : -((k + 1 : ℕ) : ℤ) - 1 = -((k + 2 : ℕ) : ℤ) := by omega
-        rwa [heq] at this
-    intro n
-    cases n with
-    | ofNat k => exact (hnat k).1
-    | negSucc k =>
-      have heq : Int.negSucc k = -((k + 1 : ℕ) : ℤ) := by omega
-      rw [heq]; exact (hneg k).2
-  rcases h1 with h1 | h1
-  · exact Or.inl fun n ↦ by simpa only [one_mul] using hpos 1 (Or.inl rfl) h1 n
-  · exact Or.inr fun n ↦ by simpa using hpos (-1) (Or.inr rfl) h1 n
-
 private theorem s3zTouch_step1 (f : S3Z ≃ S3Z)
     (hf : ∀ a b c, s3zTouch (f a) (f b) (f c) ↔ s3zTouch a b c)
     (x : S3Z) (s : ℤ) (hs : s = 1 ∨ s = -1) :
@@ -724,22 +671,11 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
     omega
   have hfst_const : ∀ (π : S3) (n : ℤ),
       (f (π, Multiplicative.ofAdd n)).1 = (f (π, Multiplicative.ofAdd 0)).1 := by
-    intro π n
-    induction n using Int.induction_on with
-    | zero => rfl
-    | succ k ih =>
-      have h := (hstep1 (π, Multiplicative.ofAdd (k : ℤ)) 1 (Or.inl rfl)).1
-      simpa only [ofAdd_zero, Prod.mk_mul_mk, mul_one, ← ofAdd_add] using h.trans ih
-    | pred k ih =>
-      have h := (hstep1 (π, Multiplicative.ofAdd (-(k : ℤ))) (-1) (Or.inr rfl)).1
-      have hmul : (π, Multiplicative.ofAdd (-(k : ℤ))) * (1, Multiplicative.ofAdd (-1)) =
-          (π, Multiplicative.ofAdd (-(k : ℤ) - 1)) := by
-        ext
-        · simp only [ofAdd_neg, Int.reduceNeg, Prod.mk_mul_mk, mul_one]
-        · apply Multiplicative.toAdd.injective; simp only [ofAdd_neg, Int.reduceNeg,
-            Prod.mk_mul_mk, mul_one, toAdd_mul, toAdd_inv, toAdd_ofAdd, sub_eq_add_neg, ofAdd_add]
-      rw [hmul] at h
-      exact h.trans ih
+    intro π
+    apply IntegerPath.eq_apply_zero (g := fun n ↦ (f (π, Multiplicative.ofAdd n)).1)
+    intro n
+    simpa only [Prod.mk_mul_mk, mul_one, ← ofAdd_add] using
+      (hstep1 (π, Multiplicative.ofAdd n) 1 (Or.inl rfl)).1
   have hfib_id : ∀ (π : S3) (n : ℤ),
       Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2 =
         Multiplicative.toAdd (f (π, Multiplicative.ofAdd 0)).2 + n := by
@@ -748,14 +684,8 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
     have hstep_adj : ∀ m : ℤ,
         |Multiplicative.toAdd (f (π, Multiplicative.ofAdd (m + 1))).2 -
           Multiplicative.toAdd (f (π, Multiplicative.ofAdd m)).2| = 1 := fun m ↦ by
-      have h := (hstep1 (π, Multiplicative.ofAdd m) 1 (Or.inl rfl)).2
-      have hmul : (π, Multiplicative.ofAdd m) * (1, Multiplicative.ofAdd 1) =
-          (π, Multiplicative.ofAdd (m + 1)) := by
-        ext
-        · simp only [Prod.mk_mul_mk, mul_one]
-        · apply Multiplicative.toAdd.injective; simp only [Prod.mk_mul_mk, mul_one, toAdd_mul,
-            toAdd_ofAdd, ofAdd_add]
-      rwa [hmul] at h
+      simpa only [Prod.mk_mul_mk, mul_one, ← ofAdd_add] using
+        (hstep1 (π, Multiplicative.ofAdd m) 1 (Or.inl rfl)).2
     have hinj : Function.Injective
         (fun n : ℤ ↦ Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2) := by
       intro m₁ m₂ heq
@@ -764,16 +694,10 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
           (Multiplicative.toAdd.injective heq)
       have := congrArg (fun p : S3Z ↦ Multiplicative.toAdd p.2) (f.injective hpair)
       simpa only [toAdd_ofAdd] using this
-    let ψ : ℤ → ℤ := fun n ↦ Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2 - c0
-    have hψ0 : ψ 0 = 0 := by simp only [ofAdd_zero, sub_self, ψ, c0]
-    have hψ_step : ∀ m : ℤ, |ψ (m + 1) - ψ m| = 1 := fun m ↦ by
-      simp only [ψ, sub_sub_sub_cancel_right]; exact hstep_adj m
-    have hψ_inj : Function.Injective ψ := fun m₁ m₂ h ↦
-      hinj (by dsimp only [ψ] at h; exact sub_left_inj.mp h)
-    have hψ_lin : (∀ n : ℤ, ψ n = n) ∨ (∀ n : ℤ, ψ n = -n) :=
-      int_inj_step_lin hψ0 hψ_step hψ_inj
-    rcases hψ_lin with hid | hneg
-    · intro n; have := hid n; dsimp only [ψ] at this; omega
+    rcases IntegerPath.eq_add_or_sub
+        (f := fun n ↦ Multiplicative.toAdd (f (π, Multiplicative.ofAdd n)).2)
+        hstep_adj (fun n ↦ hinj.ne (by omega)) with hid | hneg
+    · exact hid
     · exfalso
       have h013 : s3zTouch (π, Multiplicative.ofAdd 0) (π, Multiplicative.ofAdd 1)
           (π, Multiplicative.ofAdd 3) := by
@@ -784,10 +708,8 @@ private theorem s3zTouch_fiber_map (f : S3Z ≃ S3Z)
           Or.inl ⟨rfl, rfl, 0, 3, by simp, by simp⟩⟩
       have himg := (hf _ _ _).mpr h013
       have h0' : Multiplicative.toAdd (f (π, Multiplicative.ofAdd 0)).2 = c0 := rfl
-      have h1' : Multiplicative.toAdd (f (π, Multiplicative.ofAdd 1)).2 = c0 - 1 := by
-        have := hneg 1; dsimp only [Int.reduceNeg, ψ] at this; omega
-      have h3' : Multiplicative.toAdd (f (π, Multiplicative.ofAdd 3)).2 = c0 - 3 := by
-        have := hneg 3; dsimp only [Int.reduceNeg, ψ] at this; omega
+      have h1' : Multiplicative.toAdd (f (π, Multiplicative.ofAdd 1)).2 = c0 - 1 := hneg 1
+      have h3' : Multiplicative.toAdd (f (π, Multiplicative.ofAdd 3)).2 = c0 - 3 := hneg 3
       rcases himg.2.2.2 with ⟨_, _, k, d, hd, heq⟩ | ⟨π', σ', k, m, hm, _, heq⟩
       · rw [h0', h1', h3'] at heq
         have ha : c0 ∈ ({k, k + 1, k + d} : Finset ℤ) := heq ▸ by simp only [Finset.mem_insert,
