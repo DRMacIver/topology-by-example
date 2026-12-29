@@ -43,6 +43,16 @@ theorem HasCentred.of_trivial (hS : IsGroundNodes M.carrier S) {P : ForcingPoset
   unfold IsCofinalAleph1In at hIu ⊢
   simpa only [he] using hIu
 
+/-- The initial stage of a finite support iteration is trivial. -/
+theorem HasCentred.initial {U : ZFSet.{u}} (hU : IsGroundNodes M.carrier U)
+    (B : Book M) (h0 : B.Index ∅) :
+    HasCentred M (NodeClass M U) (B.poset h0) := by
+  refine HasCentred.of_trivial hU (B.poset h0).one_mem_P fun q hq ↦ ?_
+  have he : q = (B.poset h0).one := (ZFSet.eq_empty _).mpr fun z hz ↦ by
+    obtain ⟨β, hβ, -⟩ := ZFSet.mem_prod.mp (((mem_fsDomain (empty_mem M.carrier)).mp hq).2.1 hz)
+    exact ZFSet.notMem_empty _ hβ
+  exact Eq.subst (motive := fun x ↦ (B.poset h0).Le x q) he ((B.poset h0).le_refl q hq)
+
 /-- **Listed iterations which keep the nodes.** Suppose that the property of centred families passes
 to limit stages, and that each iteration whose first stages have it can be continued by a companion
 of a given listed relation such that the next stage has it. Then there is an iteration as in
@@ -79,13 +89,7 @@ theorem exists_centred_companions (hS : IsGroundNodes M.carrier S) (hGCH : GCHIn
     (fun B α hα hs hb ↦ (h B hα).mpr <| by
       by_cases h0 : α = ∅
       · subst h0
-        have hm := (B.poset hα).one_mem_P
-        refine HasCentred.of_trivial hS hm fun q hq ↦ ?_
-        have hq' : q = (B.poset hα).one := (ZFSet.eq_empty _).mpr fun z hz ↦ by
-          obtain ⟨β, hβ, -⟩ := ZFSet.mem_prod.mp
-            (((mem_fsDomain (empty_mem M.carrier)).mp hq).2.1 hz)
-          exact ZFSet.notMem_empty _ hβ
-        exact Eq.subst (motive := fun x ↦ (B.poset hα).Le x q) hq' ((B.poset hα).le_refl q hq)
+        exact HasCentred.initial hS B hα
       · exact hlim B α hα h0 hs fun β hβ ↦ (h B _).mp (hb β hβ))
     fun B α hα hb F₀ hF₀ ↦ by
       obtain ⟨B', h1, h2, h3⟩ := hex B α hα (fun β hβ ↦ (h B _).mp (hb β hβ)) F₀ hF₀

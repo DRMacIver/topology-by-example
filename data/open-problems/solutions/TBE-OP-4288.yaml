@@ -1,15 +1,37 @@
 problem_id: TBE-OP-4288
-resolution: consistent
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4288_of_borelConjecture"
-forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
-points: 30
-notes: >-
-  In the Laver model every strong measure zero subset of the integer sequences
-  is countable, so is eventually bounded. This gives only the negative
-  consistency direction.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4288_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model every strong measure zero subset of the integer sequences
+      is countable, so is eventually bounded. This gives only the negative
+      consistency direction.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RowSubgroup.exists_subgroup
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The other half: under CH there is an unbounded strong measure zero Menger subgroup of
+      the integer sequences failing Rothberger. The consistency of such a subgroup is a
+      theorem of Tomasz Weiss, A note on unbounded strongly measure zero subgroups of the
+      Baer–Specker group, Topology Appl. 156 (2008), no. 1, 138–141. The construction here
+      partitions the positive coordinates into rows. Every nonzero member of the subgroup has
+      a nonzero entry on each row, but for every selection of one entry per row some generator
+      vanishes at all selected entries and has nonzero first coordinate. The corresponding
+      covers rule out Rothberger. The space of forbidden patterns is compact, so finite
+      selections can be made to work for all patterns at once, which gives Menger. With the
+      first award, the statement is independent of ZFC.

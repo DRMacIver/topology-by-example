@@ -63,10 +63,16 @@ theorem supplies_silver_givesBounding : Supplies (silverSpec M) GivesBounding :=
 theorem supplies_silver_preservesSouslin : Supplies (silverSpec M) PreservesSouslin :=
   supplies_silver_finitelyDecisive.mono fun _ _ ↦ preservesSouslin_of_finitelyDecisive
 
+/-- The iterand preserves indexed rows, hence also ordinary rows. -/
+theorem supplies_silver_indexedRows :
+    Supplies (silverSpec M) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q :=
+  supplies_silver_finitelyDecisive.mono fun _ _ h ↦
+    IndexedRows.rowPreserving_of_meetsTraces (meetsTraces_of_finitelyDecisive h)
+
 /-- The iterand is row preserving. -/
 theorem supplies_silver_rowPreserving :
     Supplies (silverSpec M) fun N Q ↦ RowPreserving N.carrier Q :=
-  supplies_silver_finitelyDecisive.mono fun _ _ ↦ rowPreserving_of_finitelyDecisive
+  supplies_silver_indexedRows.mono fun _ _ ↦ RowPreserving.of_indexed
 
 /-- The iterand has the Laver property. -/
 theorem supplies_silver_hasLaverProperty :

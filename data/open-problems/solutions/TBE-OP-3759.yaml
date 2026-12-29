@@ -1,16 +1,32 @@
 problem_id: TBE-OP-3759
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.onTau
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  The first selection principle implies Rothberger’s property, hence countability
-  under Borel’s conjecture. Choosing a set covering the first n enumerated points from
-  each n-cover gives a γ-cover and hence a τ-cover. The remaining direction asks for
-  consistency of a separating example.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.onTau
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      The first selection principle implies Rothberger’s property, hence countability
+      under Borel’s conjecture. Choosing a set covering the first n enumerated points from
+      each n-cover gives a γ-cover and hence a τ-cover. The remaining direction asks for
+      consistency of a separating example.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkedGamma.op3759
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a marked γ-set satisfies S₁(Ω,Τ). In a sequence of open (n+1)-covers, even and
+      odd rounds exclude singleton patterns for opposite markers. Every selection gives two
+      points with incomparable membership sets modulo finite differences. The earlier argument
+      under Borel’s conjecture gives the opposite consistency direction.

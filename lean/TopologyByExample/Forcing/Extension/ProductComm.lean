@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Boolean.Product.Extension
+public import TopologyByExample.Forcing.Cardinals.FiniteMaps
 public import TopologyByExample.Forcing.Iteration.FiniteSupport.SigmaCentred
 public import TopologyByExample.Forcing.Preservation.CCCClubs
 
@@ -30,6 +31,15 @@ open ZFFormula
 
 section
 
+open TransitiveModel
+
+/-- The Cohen forcing with a ground set of coordinates is absolute. -/
+theorem cohenPoset_eq_of_subset {V W : Set ZFSet.{u}} [TransitiveModel V]
+    [TransitiveModel W] (hs : V ⊆ W) {A : ZFSet.{u}} (ha : A ∈ V) :
+    cohenPoset W A (hs ha) = (cohenPoset V A ha).lift hs := by
+  have he := finPartialFunsIn_eq_of_subset hs (prod_mem ha omega_mem) zfNat_two_mem
+  exact ForcingPoset.ext he (congrArg (fun X ↦ ZFSet.pairSep (fun p q ↦ q ⊆ p) X X) he) rfl
+
 /-- `Add(ω, 1)` is absolute between transitive models `M₀ ⊆ M₀'`. -/
 theorem cohenPoset_one_eq_of_subset {M₀ M₀' : Set ZFSet.{u}}
     [TransitiveModel M₀] [TransitiveModel M₀'] (hSub : M₀ ⊆ M₀') :
@@ -41,40 +51,8 @@ theorem cohenPoset_one_eq_of_subset {M₀ M₀' : Set ZFSet.{u}}
     (cohenPoset M₀ (zfNat 1) h1₀).le = (cohenPoset M₀' (zfNat 1) h1').le ∧
     (cohenPoset M₀ (zfNat 1) h1₀).one = (cohenPoset M₀' (zfNat 1) h1').one := by
   intro h1₀ h1'
-  have h2₀ : zfNat.{u} 2 ∈ M₀ := TransitiveModel.trans TransitiveModel.omega_mem (zfNat_mem_omega 2)
-  have h1W₀ : ZFSet.prod (zfNat.{u} 1) ZFSet.omega ∈ M₀ :=
-    TransitiveModel.prod_mem h1₀ TransitiveModel.omega_mem
-  have hDomM₀ : ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) ∈ M₀ :=
-    TransitiveModel.prod_mem h1W₀ h2₀
-  have hPEq : (cohenPoset M₀ (zfNat 1) h1₀).P = (cohenPoset M₀' (zfNat 1) h1').P := by
-    ext p
-    rw [mem_cohenPoset_P h1₀, mem_cohenPoset_P h1']
-    constructor
-    · rintro ⟨hpM₀, hpSub, hpFn, hpFin⟩
-      refine ⟨hSub hpM₀, hpSub, hpFn, ?_⟩
-      have hFinMem : dom p ∈ finSubsetsIn M₀ (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) :=
-        (mem_finSubsetsIn h1W₀).mpr
-          ⟨dom_mem hpM₀, fun x hx =>
-            let ⟨y, hy⟩ := mem_dom.mp hx; (ZFSet.pair_mem_prod.mp (hpSub hy)).1, hpFin⟩
-      rw [← finSubsetsIn_eq_of_subset hSub h1W₀] at hFinMem
-      exact ((mem_finSubsetsIn (hSub h1W₀)).mp hFinMem).2.2
-    · rintro ⟨hpM', hpSub, hpFn, hpFin⟩
-      have hpFin' : IsFiniteIn M₀' p := isFiniteIn_of_isFunction_dom_finite hpM' hpFn hpFin
-      have hpMem : p ∈ finSubsetsIn M₀'
-          (ZFSet.prod (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2)) :=
-        (mem_finSubsetsIn (hSub hDomM₀)).mpr ⟨hpM', hpSub, hpFin'⟩
-      rw [finSubsetsIn_eq_of_subset hSub hDomM₀] at hpMem
-      have hpM₀ : p ∈ M₀ := ((mem_finSubsetsIn hDomM₀).mp hpMem).1
-      have hDomMem : dom p ∈ finSubsetsIn M₀' (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) :=
-        (mem_finSubsetsIn (hSub h1W₀)).mpr
-          ⟨dom_mem hpM', fun x hx =>
-            let ⟨y, hy⟩ := mem_dom.mp hx; (ZFSet.pair_mem_prod.mp (hpSub hy)).1, hpFin⟩
-      rw [finSubsetsIn_eq_of_subset hSub h1W₀] at hDomMem
-      exact ⟨hpM₀, hpSub, hpFn, ((mem_finSubsetsIn h1W₀).mp hDomMem).2.2⟩
-  refine ⟨hPEq, ?_, rfl⟩
-  have hPEq' : finPartialFunsIn M₀ (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) =
-      finPartialFunsIn M₀' (ZFSet.prod (zfNat.{u} 1) ZFSet.omega) (zfNat.{u} 2) := hPEq
-  exact congrArg (fun A ↦ ZFSet.pairSep (fun p q ↦ q ⊆ p) A A) hPEq'
+  rw [cohenPoset_eq_of_subset hSub h1₀]
+  exact ⟨rfl, rfl, rfl⟩
 
 /-- Let `P` and `Q` be posets of `M₀`, let `G₁` be generic for `P` over `M₀`, and let `G₂` be
 generic over `M₀[G₁]` for a poset `Q₁` of `M₀[G₁]` with the same `P`, `le` and `one` as `Q`. Then

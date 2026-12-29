@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.FiniteUnion
 public import TopologyByExample.Forcing.MeasuredQSet.States
-import Mathlib.Data.Set.Card.Arithmetic
 import Mathlib.Data.Set.Finite.List
 
 /-!
@@ -228,17 +228,6 @@ structure Fixes (B : ℕ → ℕ → Finset ℕ → Prop) (F : ℕ → Finset �
   lt : ∀ i O, ∀ v ∈ F i O, v < Num.P i
   card : ∀ i O, B i 0 O → (F i O).encard ≤ patt i
 
-private theorem encard_iUnion_le' {ι : Type*} {T : Set ι} {a b : ℕ} (hT : T.encard ≤ a)
-    {f : ι → Set ℕ} (hf : ∀ x ∈ T, (f x).encard ≤ b) : (⋃ x ∈ T, f x).encard ≤ (a * b : ℕ) := by
-  have hfin : T.Finite := Set.encard_ne_top_iff.mp (ne_top_of_le_ne_top (ENat.natCast_ne_top _) hT)
-  rw [hfin.encard_eq_coe_toFinset_card, Nat.cast_le] at hT
-  have h1 : (⋃ x ∈ T, f x) = ⋃ x ∈ hfin.toFinset, f x := by simp
-  rw [h1]
-  refine (Finset.set_encard_biUnion_le _ _).trans ((Finset.sum_le_card_nsmul _ _ (b : ℕ∞)
-    fun x hx ↦ hf x (hfin.mem_toFinset.mp hx)).trans ?_)
-  rw [nsmul_eq_mul]
-  exact_mod_cast Nat.mul_le_mul_right _ hT
-
 /-- There are few points at a node. -/
 theorem Valid.encard_pts_le (h : D.Valid B κ E) (hF : Fixes B F) (hu : D.l ≤ u.length)
     (hE : E ≤ u.length) (hs : s.length = u.length) :
@@ -262,7 +251,7 @@ theorem Valid.encard_pts_le (h : D.Valid B κ E) (hF : Fixes B F) (hu : D.l ≤ 
     · exact .inl ⟨hB, hv⟩
   refine (Set.encard_le_encard h1).trans ((Set.encard_union_le _ _).trans ?_)
   rw [Nat.cast_add]
-  refine add_le_add ?_ (encard_iUnion_le' ?_ fun p hp ↦ hc.encard_le h.reads hs hE hp)
+  refine add_le_add ?_ (encard_biUnion_le_mul ?_ fun p hp ↦ hc.encard_le h.reads hs hE hp)
   · by_cases hB : B u.length 0 (labs c)
     · refine (Set.encard_le_encard ?_).trans (hF.card _ _ hB)
       exact fun v hv ↦ hv.2
@@ -319,7 +308,7 @@ theorem exists_rate (E : ℕ) : ∃ E', ∀ {B : ℕ → ℕ → Finset ℕ → 
       obtain ⟨-, hl, u, s, hu, hk, hp⟩ := (ht.2 q z' v).mp hz'
       obtain rfl : z' = z := by rw [List.prefix_iff_eq_take.mp hw, hl]
       exact Set.mem_biUnion (x := u) ⟨(h.kept_full hk).1, hu⟩ ⟨s, hk, hp⟩
-    refine (Set.encard_le_encard h1).trans ((encard_iUnion_le' (encard_full_le q)
+    refine (Set.encard_le_encard h1).trans ((encard_biUnion_le_mul (encard_full_le q)
       (b := patt q + labels q * ((q + 1) * maxWidth E q)) fun u hu ↦ ?_).trans (Nat.cast_le.mpr ?_))
     · obtain ⟨-, rfl⟩ := hu
       by_cases hk : ∃ s, D.Kept z u s

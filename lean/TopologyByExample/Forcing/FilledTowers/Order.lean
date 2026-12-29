@@ -61,7 +61,7 @@ private theorem keeps (h : Agree D β K K') {L : ZFSet.{u}} (hL : L ∈ D.X) (h�
   rw [← h.tow α hα, ← h.tow ζ hζ, ← h.ev L hL ζ hζ ν hx]
   exact hk.2 ζ ν hx
 
-private theorem act (h : Agree D β K K') {a : ZFSet.{u}} (hL : D.pr β a ∈ D.X)
+theorem act (h : Agree D β K K') {a : ZFSet.{u}} (hL : D.pr β a ∈ D.X)
     (hβ : low (D.pr β a) β = D.pr β a) (ha : Act D K β a) : Act D K' β a :=
   let ⟨k, hk, hc⟩ := ha
   ⟨k, hk, hc.imp_right fun ⟨α, hα, hT, h'⟩ ↦ ⟨α, hα, hT, h.keeps hL hβ hα h'⟩⟩

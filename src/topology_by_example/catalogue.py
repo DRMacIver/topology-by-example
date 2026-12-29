@@ -635,6 +635,30 @@ def modules(cw):
     return sorted(imports)
 
 
+def universe_rule_modules():
+    """Open-problem proofs of implications used in the universe table."""
+    base = "TopologyByExample.OpenProblems.Resolved"
+    folder = LEAN_DIR / "TopologyByExample/OpenProblems/Resolved/UniverseProperties"
+    yield from (f"{base}.UniverseProperties.{p.stem}" for p in sorted(folder.glob("*.lean")))
+    yield f"{base}.CoherentNormality.Paracompact"
+    yield f"{base}.SubOstaszewski.Filling"
+    yield f"{base}.InternalForms.SelectiveUltrafilter"
+    yield f"{base}.InternalForms.StrongConesIn"
+    yield f"{base}.InternalForms.WeakDiamond"
+    yield f"{base}.LindelofCones.ConesUniv"
+    yield f"{base}.LindelofCones.LaddersUniv"
+    yield f"{base}.MarkedTree.Rule"
+
+
+def universe_joint_modules():
+    """Joint model statements proved outside the main library."""
+    base = "TopologyByExample.OpenProblems.Resolved"
+    yield f"{base}.SubOstaszewski.Model"
+    yield f"{base}.UniverseProperties.RefinedSplittingHechlerRow"
+    yield f"{base}.UniverseProperties.RefinedSplittingNonMeagreRow"
+    yield f"{base}.UniverseProperties.RefinedSplittingRows"
+
+
 def _olean_exists(mod: str, lean_dir: Path = LEAN_DIR) -> bool:
     if mod.startswith("Mathlib."):
         return True
@@ -780,6 +804,9 @@ def main():
         "finite-t0": finite_t0_claims,
         "compact-inputs": compact_profiles.claims,
         "universe-profiles": universes.profile_claims,
+        "universe-interpretations": universes.interpretation_claims,
+        "universe-rules": universes.rule_claims,
+        "universe-joint": universes.joint_claims,
         "crosswalk": crosswalk,
     }
     parser.add_argument("sections", nargs="*")
@@ -820,6 +847,10 @@ def main():
             mods = sorted(set(mods).union(reuse_evidence.modules()))
         if not args.sections or "compact-inputs" in args.sections:
             mods = sorted(set(mods) | {compact_profiles.MODULE})
+        if not args.sections or {"universe-rules", "universe-interpretations"}.intersection(args.sections):
+            mods = sorted(set(mods).union(universe_rule_modules()))
+        if not args.sections or "universe-joint" in args.sections:
+            mods = sorted(set(mods).union(universe_joint_modules()))
         expected_dense = (
             {slice_lean_name(s): dense_inputs(c, s) for s in c.slices.values() if s.lean}
             if not args.sections and not args.only

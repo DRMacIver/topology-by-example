@@ -208,7 +208,7 @@ theorem supplied (hO : O ∈ M.carrier) (hJ : J ∈ M.carrier) (hp : p₀ ∈ M.
       index_mem := hJ
       merges := by
         rintro _ ⟨δ, hδ, rfl⟩
-        exact hm _ ⟨δ, hδ, rfl⟩
+        exact (hm _ ⟨δ, hδ, rfl⟩).eventually
       test_mem := nil_mem_sys _ _ _
       test_small := ⟨_, ZFSet.mem_singleton.mpr rfl, nil_light _ _ _⟩
       param_mem := hz₁

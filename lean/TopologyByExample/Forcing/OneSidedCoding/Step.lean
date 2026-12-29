@@ -16,11 +16,11 @@ import TopologyByExample.Forcing.Souslin.Levels
 
 Let `N` be a countable elementary submodel with height `δ` and `p` a condition in `N`. Suppose that
 `D ∈ N` is a relation such that for each `K` some extension `r` of `p` without new values up to `K`
-satisfies `(K, r) ∈ D`. Then for almost all points `K` of the set `B δ` of the tower there is such a
+satisfies `(K, r) ∈ D`. Then for arbitrarily late cuts `K` there is such a
 condition `r` in `N` which has no values on `B δ` beyond `K`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -59,7 +59,7 @@ structure StepClosed (V : Set ZFSet.{u}) [TransitiveModel V] (N C A B e : ZFSet.
     ∀ K ∈ ZFSet.omega.{u}, ∃ z ∈ ZFSet.omega.{u}, ∃ r ∈ C, Fits B e (ν 1) (ν 2) (ν 0) K z r
   second : ClosedSections N (aleph1In V)
     [aleph1In V, C, powersetIn V (ZFSet.prod ZFSet.omega C)] fun ν ↦
-      Ev fun x ↦ ZFSet.pair (ν 0) x ∈ B → ∃ z ∈ ZFSet.omega.{u},
+      Fr fun x ↦ ∃ z ∈ ZFSet.omega.{u},
         (∃ r ∈ C, Fits B e (ν 2) (ν 3) (ν 1) x z r) ∧
           ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair (ν 0) y ∈ B → x ∈ y → z ⊆ y
   third : ClosedSections N C
@@ -86,10 +86,10 @@ theorem exists_stepCode {V : Set ZFSet.{u}} [TransitiveModel V] {C A B e : ZFSet
   obtain ⟨T₂, h₂, hT₂⟩ := code_sections (V := V)
     (domains := [aleph1In V, C, powersetIn V (ZFSet.prod ZFSet.omega C)]) h1
     (by simp [hC, hP, h1])
-    (R := fun ν ↦ Ev fun x ↦ ZFSet.pair (ν 0) x ∈ B → ∃ z ∈ ZFSet.omega.{u},
+    (R := fun ν ↦ Fr fun x ↦ ∃ z ∈ ZFSet.omega.{u},
         (∃ r ∈ C, Fits B e (ν 2) (ν 3) (ν 1) x z r) ∧
           ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair (ν 0) y ∈ B → x ∈ y → z ⊆ y)
-    (by unfold Fits Keeps Ev; zfdef [hh, hf])
+    (by unfold Fits Keeps Fr; zfdef [hh, hf])
   obtain ⟨T₃, h₃, hT₃⟩ := code_sections (V := V) (domains := [ZFSet.omega, ZFSet.omega,
       aleph1In V, C, powersetIn V (ZFSet.prod ZFSet.omega C)]) hC (by simp [hC, hP, h1, hω])
     (R := fun ν ↦ Fits B e (ν 4) (ν 5) (ν 3) (ν 2) (ν 1) (ν 0))
@@ -148,14 +148,14 @@ private theorem exists_index (hp : p ∈ Cnd V B A e Y) (hD : D ∈ V)
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp hk
   exact hz' k (zfNat_subset_iff.mp hzk) hkB
 
-/-- **The extension step.** For almost all points `K` of the set of the tower at the height of `N`
-the extension can be found in `N` without values on this set beyond `K`. -/
+/-- **The extension step.** For arbitrarily large `K` the extension can be found in `N`
+without values beyond `K` on the row indexed by the height of `N`. -/
 theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A B e)
     (hp : p ∈ Cnd V B A e Y) (hpN : p ∈ N) (hDN : D ∈ N)
     (hD : D ⊆ ZFSet.prod ZFSet.omega (Cnd V B A e Y))
     (h : ∀ K : ℕ, ∃ r ∈ Cnd V B A e Y, r ⊆ p ∧ Keeps e p r (zfNat K) ∧
       ZFSet.pair (zfNat K) r ∈ D) :
-    ∀ᶠ K : ℕ in Filter.atTop, ZFSet.pair (Model.height V N) (zfNat K) ∈ B →
+    ∀ x : ℕ, ∃ K ≥ x,
       ∃ r ∈ N, r ∈ Cnd V B A e Y ∧ r ⊆ p ∧ Keeps e p r (zfNat K) ∧ ZFSet.pair (zfNat K) r ∈ D ∧
         ∀ k : ℕ, K < k → ZFSet.pair (Model.height V N) (zfNat k) ∈ B → Free e r (zfNat k) := by
   have hω := omega_mem (M := V)
@@ -184,32 +184,29 @@ theorem exists_step (hm : Model V θ N) (hcl : StepClosed V N (Cnd V B A e Y) A 
       obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable (P := fun x z ↦
         ∃ r ∈ Cnd V B A e Y, Fits B e p D i x z r) hω hω
         (by unfold Fits Keeps; zfdef [hh, hf]) hi
-      obtain ⟨j, hj, m, hm, hjg⟩ := S.tower.2.2.2.2 g hg hgf
-      refine ⟨j, ZFSet.mem_sep.mpr ⟨hj, m, hm, fun x hx hmx hxB ↦ ⟨_, apply_mem_codomain hgf hx,
-        hgs x hx, fun y hy hyB hxy ↦ ?_⟩⟩⟩
-      exact (isOrdinal_omega.mem hy).isTransitive _ (hjg x hx hmx hxB y hy hyB hxy _
+      obtain ⟨j, hj, hjg⟩ := S.tower.2.2.2.2 g hg hgf
+      refine ⟨j, ZFSet.mem_sep.mpr ⟨hj, fun m hm ↦ ?_⟩⟩
+      obtain ⟨x, hx, hmx, hxg⟩ := hjg m hm
+      refine ⟨x, hx, hmx, _, apply_mem_codomain hgf hx, hgs x hx, fun y hy hyB hxy ↦ ?_⟩
+      exact (isOrdinal_omega.mem hy).isTransitive _ (hxg y hy hyB hxy _
         (apply_mem_codomain hgf hx) (pair_apply_mem (isFunction_of_isFunc hgf)
           ((dom_eq_of_isFunc hgf).symm ▸ hx))))
   obtain ⟨hj1, hj⟩ := ZFSet.mem_sep.mp hj
-  replace hj : Ev fun x ↦ ZFSet.pair j x ∈ B → ∃ z ∈ ZFSet.omega.{u},
-        (∃ r ∈ Cnd V B A e Y, Fits B e p D i x z r) ∧
-          ∀ y ∈ ZFSet.omega.{u}, ZFSet.pair j y ∈ B → x ∈ y → z ⊆ y := hj
   have hrow {i} (hiN : i ∈ N) (hi : i ∈ aleph1In V) :=
     ev_iff.mp (S.tower.1 _ hδ i (ZFSet.mem_inter.mpr ⟨hiN, hi⟩))
-  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp ((hrow hiN hi1).and ((hrow hjN hj1).and
-    (ev_iff.mp hj)))
-  filter_upwards [Filter.eventually_ge_atTop a] with K haK hKB
-  have hKω := zfNat_mem_omega.{u} K
-  obtain ⟨-, hKj, hz⟩ := ha K haK
-  obtain ⟨z, hzω, hz, hgap⟩ := hz (hKj hKB)
+  obtain ⟨a, ha⟩ := Filter.eventually_atTop.mp ((hrow hiN hi1).and (hrow hjN hj1))
+  intro x
+  obtain ⟨K, hKω, haK, z, hzω, hz, hgap⟩ := hj _ (zfNat_mem_omega (max a x))
+  obtain ⟨K, rfl⟩ := mem_omega_iff.mp hKω
+  have haK := zfNat_subset_iff.mp haK
   obtain ⟨r, hrN, hr⟩ := hm.pick (hcl.third [z, zfNat K, i, p, D] (.cons ⟨hωN hzω, hzω⟩
     (.cons ⟨hωN hKω, hKω⟩ (.cons ⟨hiN, hi1⟩ (.cons ⟨hpN, hp⟩ (.cons ⟨hDN, hDP⟩ .nil)))))) (by
       obtain ⟨r, hr, h⟩ := hz
       exact ⟨r, ZFSet.mem_sep.mpr ⟨hr, h⟩⟩)
   obtain ⟨hr, hrp, hrK, hrD, hrz⟩ := ZFSet.mem_sep.mp hr
   replace hrz : ∀ k ∈ ZFSet.omega.{u}, z ⊆ k → ZFSet.pair i k ∈ B → Free e r k := hrz
-  refine ⟨r, hrN, hr, hrp, hrK, hrD, fun k hKk hkB ↦ ?_⟩
-  obtain ⟨h₁, h₂, -⟩ := ha k (by omega)
+  refine ⟨K, by omega, r, hrN, hr, hrp, hrK, hrD, fun k hKk hkB ↦ ?_⟩
+  obtain ⟨h₁, h₂⟩ := ha k (by omega)
   exact hrz _ (zfNat_mem_omega k) (hgap _ (zfNat_mem_omega k) (h₂ hkB) (zfNat_mem_iff.mpr hKk))
     (h₁ hkB)
 

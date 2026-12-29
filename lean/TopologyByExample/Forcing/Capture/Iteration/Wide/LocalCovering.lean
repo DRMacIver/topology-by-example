@@ -53,7 +53,7 @@ theorem prefixLocalizes (h : Localizing I X) : PrefixLocalizes I :=
 
 /-- The original graph parameters remain valid at the localized cut. -/
 theorem valid (h : Localizing I X) (hv : FixedCounts V M.carrier) (P : Params V)
-    (hg : IsGeneric I.poset G) : P.Valid (M.extend _ hg).carrier :=
+    (hg : IsGeneric I.poset G) : P.Valid (M.extend _ hg).carrier Num.s' :=
   Plan.valid P (hv.sub.trans (subset_genericExtension _ hg.one_mem))
     ((ccc_aleph1In_eq _ _ h.here.ccc hg).trans hv.aleph1) (hv.localizesIn (h.prefixLocalizes G hg))
 

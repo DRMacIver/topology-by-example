@@ -4,9 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: David R. MacIver
 -/
 module
-public import TopologyByExample.Forcing.Cardinals.Countable
-public import TopologyByExample.Forcing.Cardinals.Injection
-public import TopologyByExample.Forcing.SouslinFree.Countable.Family
+public import TopologyByExample.Forcing.SouslinFree.Countable.PairRows
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
@@ -37,15 +35,6 @@ namespace TopologyByExample.Forcing.FarQSetRows
 
 open TransitiveModel RowHitting
 
-/-- The row of `m` consists of the codes of `(m, 0)` and `(m, 1)`. -/
-@[expose] def pairRows (p : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.pairSep (fun m i ↦ ∃ c ∈ zfNat.{u} 2, ZFSet.pair (ZFSet.pair m c) i ∈ p)
-    ZFSet.omega ZFSet.omega
-
-/-- The function `p` codes the pairs `(m, c)` with `c < 2` by natural numbers. -/
-@[expose] def IsCoding (p : ZFSet.{u}) : Prop :=
-  IsInjection (ZFSet.prod ZFSet.omega (zfNat.{u} 2)) ZFSet.omega p
-
 /-- The number `i` codes `(m, 0)` for some `m` in the step from `α` to `β`, or `(m, 1)` for some `m`
 in the step from `β` to `γ`. -/
 @[expose] def CodesSteps (p A α β γ i : ZFSet.{u}) : Prop :=
@@ -58,41 +47,6 @@ the other in the class `T`. -/
 @[expose] def IsStepFamily (p o A S T F : ZFSet.{u}) : Prop :=
   ∀ B ∈ F, ∃ α ∈ o, ∃ β ∈ o, ∃ γ ∈ o, ZFSet.pair α β ∈ S ∧ ZFSet.pair β γ ∈ T ∧
     ∀ i ∈ ZFSet.omega, i ∈ B ↔ CodesSteps p A α β γ i
-
-section Coding
-
-variable {p m c i : ZFSet.{u}} (hp : IsCoding p)
-include hp
-
-theorem IsCoding.exists_code (hm : m ∈ ZFSet.omega.{u}) (hc : c ∈ zfNat.{u} 2) :
-    ∃ i ∈ ZFSet.omega.{u}, ZFSet.pair (ZFSet.pair m c) i ∈ p := by
-  obtain ⟨i, hi, -⟩ := hp.1.2 _ (ZFSet.pair_mem_prod.mpr ⟨hm, hc⟩)
-  exact ⟨i, (ZFSet.pair_mem_prod.mp (hp.1.1 hi)).2, hi⟩
-
-theorem IsCoding.inj {m' c' : ZFSet.{u}} (h : ZFSet.pair (ZFSet.pair m c) i ∈ p)
-    (h' : ZFSet.pair (ZFSet.pair m' c') i ∈ p) : m = m' ∧ c = c' :=
-  ZFSet.pair_inj.mp (hp.2 _ (ZFSet.pair_mem_prod.mp (hp.1.1 h)).1 _
-    (ZFSet.pair_mem_prod.mp (hp.1.1 h')).1 i (ZFSet.pair_mem_prod.mp (hp.1.1 h)).2 h h')
-
-theorem nonemptyRows_pairRows : NonemptyRows (pairRows p) := by
-  refine ⟨fun z hz ↦ ?_, fun m hm ↦ ?_⟩
-  · obtain ⟨m, hm, i, hi, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨hm, hi⟩
-  · obtain ⟨i, hi, h⟩ := hp.exists_code hm empty_mem_zfNat_two
-    exact ⟨i, hi, pair_mem_pairSep.mpr ⟨hm, hi, _, empty_mem_zfNat_two, h⟩⟩
-
-end Coding
-
-/-- Every model contains a coding. -/
-theorem exists_isCoding (V : Set ZFSet.{u}) [TransitiveModel V] : ∃ p ∈ V, IsCoding p :=
-  have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
-  isCountableIn_prod omega_mem h2 isCountableIn_omega
-    (hasInjectionIn_of_subset h2 (isOrdinal_omega.isTransitive _ (zfNat_mem_omega 2)))
-
-theorem pairRows_mem {V : Set ZFSet.{u}} [TransitiveModel V] {p : ZFSet.{u}} (hp : p ∈ V) :
-    pairRows p ∈ V := by
-  have h2 : zfNat.{u} 2 ∈ V := trans omega_mem (zfNat_mem_omega 2)
-  exact pairSep_mem (by zfdef) omega_mem omega_mem
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N] {A p : ZFSet.{u}}
 

@@ -35,19 +35,25 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel CanjarIteration
 
-/-- Uniform ground for the random extension with a small bounding number. -/
-theorem forcing_keepingProfile (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
-    ∃ P : ForcingPoset M.carrier, ∀ G (hG : IsGeneric P G), let N := M.extend P hG
-      (∃ B ∈ N.carrier, Increasing (aleph1In N.carrier) B ∧
+/-- The cardinal bounds for any small ccc extension preserving the family
+and satisfying its restricted Martin axiom. -/
+theorem keepingProfile_of_extension (M : CTM.{u}) (hGCH : GCHIn M.carrier)
+    {P : ForcingPoset M.carrier} (hccc : HasCCC M.carrier P)
+    (hP : HasInjectionIn M.carrier P.P (aleph2In M.carrier))
+    {G} (hG : IsGeneric P G) {B : ZFSet.{u}} (hB : B ∈ M.carrier)
+    (hinc : Increasing (aleph1In M.carrier) B)
+    (hu : Unbounded (M.extend P hG).carrier (aleph1In M.carrier) B)
+    (hMA : KeepingMartinAxiomIn (M.extend P hG).carrier B)
+    {S : ZFSet.{u}} (hS : S ∈ M.carrier)
+    (hSf : ZFSet.IsFunc (aleph1In M.carrier) (omegaFunsIn M.carrier) S)
+    (hBS : ∀ ξ n v, ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
+      ξ ∈ aleph1In M.carrier ∧ v ∈ apply (apply S ξ) n) :
+    let N := M.extend P hG
+    (∃ B ∈ N.carrier, Increasing (aleph1In N.carrier) B ∧
         Unbounded N.carrier (aleph1In N.carrier) B ∧ KeepingMartinAxiomIn N.carrier B) ∧
       BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ HasInjectionIn N.carrier
         (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
-  obtain ⟨B, hB, h0, hinc, -, S, hS, hSf, hBS⟩ := exists_family (gchIn_implies_chIn hGCH)
-  obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M
-    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hB hinc h0
-  refine ⟨P, fun G hG ↦ ?_⟩
-  obtain ⟨hu, hMA⟩ := h G hG
   let N := M.extend P hG
   have hsub : M.carrier ⊆ N.carrier := subset_genericExtension P hG.one_mem
   have e1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
@@ -68,6 +74,21 @@ theorem forcing_keepingProfile (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   exact ⟨⟨B, hBN, hinc', hu', hMA⟩, boundingNumberEqAleph1In hsub e1 hu hS hSf hBS, hC,
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
       h3⟩, h4⟩
+
+/-- Uniform ground for the random extension with a small bounding number. -/
+theorem forcing_keepingProfile (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+    ∃ P : ForcingPoset M.carrier, ∀ G (hG : IsGeneric P G), let N := M.extend P hG
+      (∃ B ∈ N.carrier, Increasing (aleph1In N.carrier) B ∧
+        Unbounded N.carrier (aleph1In N.carrier) B ∧ KeepingMartinAxiomIn N.carrier B) ∧
+      BoundingNumberEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ HasInjectionIn N.carrier
+        (powersetIn N.carrier (aleph1In N.carrier)) (aleph2In N.carrier) := by
+  obtain ⟨B, hB, h0, hinc, -, S, hS, hSf, hBS⟩ := exists_family (gchIn_implies_chIn hGCH)
+  obtain ⟨P, hccc, hP, h⟩ := forcing_keepingMartinAxiom M
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) hB hinc h0
+  refine ⟨P, fun G hG ↦ ?_⟩
+  obtain ⟨hu, hMA⟩ := h G hG
+  exact keepingProfile_of_extension M hGCH hccc hP hG hB hinc hu hMA hS hSf hBS
 
 /-- There is a model with `𝔟 = ℵ₁`, `cov(ℳ) = 𝔠 = 2^ℵ₁ = ℵ₂` and Martin's axiom for the ccc posets
 of size `ℵ₁` which keep a certain increasing family of `ℵ₁` functions unbounded. -/

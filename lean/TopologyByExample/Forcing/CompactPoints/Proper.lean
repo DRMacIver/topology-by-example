@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
-public import TopologyByExample.Forcing.CompactPoints.Dense
+public import TopologyByExample.Forcing.CompactPoints.Bounds
 public import TopologyByExample.Forcing.PartitionForcing.Definability
 public import TopologyByExample.Forcing.ProperIteration.Masters
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
@@ -28,8 +28,8 @@ If `h` is an isomorphism of `K` with another submodel which fixes the poset, we 
 the promises in the same construction. The lower bound is then also below all `h(pₙ)`, and the
 poset satisfies Shelah's isomorphism condition.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -45,8 +45,17 @@ variable {C D K K₁ K₂ O O' W δ θ α β γ ζ η ξ f g h i p q r u x y z :
 
 /-- Uncountably many sets in `f` belong to all points in `q` but not in `u` and to all points
 which contain `C` and belong to the set of the sequence given by `q`. -/
-def Kept (V : Set ZFSet.{u}) [TransitiveModel V] (k I f q u C : ZFSet.{u}) : Prop :=
+@[expose] def Kept (V : Set ZFSet.{u}) [TransitiveModel V] (k I f q u C : ZFSet.{u}) : Prop :=
   Often V (fun W ↦ (∀ η ∈ sup q, η ∉ sup u → In k η W) ∧ Below V k I C (ht q) W) f
+
+theorem Kept.follows {s : ZFSet.{u}} (h : Kept V k I f q u C) (hs : s ⊆ aleph1In V)
+    (hw : ∀ ξ ∈ s, ξ ∉ sup q → In k ξ C ∧ At I ξ (ht q)) :
+    Often V (Follows k s u) f := by
+  refine Often.mono h fun _ _ _ hαW ⟨h₁, h₂⟩ ↦ ⟨hαW, fun ξ hξ hn ↦ ?_⟩
+  by_cases hξq : ξ ∈ sup q
+  · exact h₁ ξ hξq hn
+  · obtain ⟨hC, hI⟩ := hw ξ hξ hξq
+    exact h₂ ξ (hs hξ) hI hC
 
 namespace PointSetting
 
@@ -146,7 +155,7 @@ private def Step (V : Set ZFSet.{u}) [TransitiveModel V] (R k I K h z x y : ZFSe
   ∀ u ∈ conds V R k I, ∀ f ∈ pro u, z = ZFSet.pair u f → CondLe k I (fst x) u →
     Kept V k I f (fst y) u (snd y) ∧ Kept V k I (apply h f) (fst y) u (snd y)
 
-private theorem definable_kept : DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦
+theorem definable_kept : DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦
     Kept V k I (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have h1 := aleph1In_mem (M := V)
   have h2 := realsIn_mem (V := V)
@@ -156,7 +165,7 @@ private theorem definable_kept : DefinablePred V fun ρ : ℕ → ZFSet.{u} ↦
   zfdef [definable_sup, definable_ht] <;>
     first | exact fun _ ↦ sup_mem | exact fun _ ↦ ht_mem
 
-private theorem definable_kept' {t₁ t₂ t₃ t₄ : (ℕ → ZFSet.{u}) → ZFSet.{u}} (h₁ : DefTerm V t₁)
+theorem definable_kept' {t₁ t₂ t₃ t₄ : (ℕ → ZFSet.{u}) → ZFSet.{u}} (h₁ : DefTerm V t₁)
     (h₂ : DefTerm V t₂) (h₃ : DefTerm V t₃) (h₄ : DefTerm V t₄) :
     DefinablePred V fun ρ ↦ Kept V k I (t₁ ρ) (t₂ ρ) (t₃ ρ) (t₄ ρ) := by
   have h : DefinablePred V fun ρ ↦ ∃ a ∈ V, a = t₁ ρ ∧ ∃ b ∈ V, b = t₂ ρ ∧ ∃ c ∈ V, c = t₃ ρ ∧
@@ -338,76 +347,37 @@ theorem hasPairedMasters (hCH : CHIn V) (hC : Close V R k I) (hF : NoFree V R)
     exact ⟨hnew (le_max_right m n) ξ hm' hn, (hle (le_max_right m n)).2.2.1 ξ hm' hn⟩
   -- the promises of the lower bound
   have hUV : K₁ ∪ K₂ ∈ V := union_mem hKV hKV'
-  let A := ZFSet.prod K₁ (K₁ ∪ K₂)
-  have hAV : A ∈ V := prod_mem hKV hUV
-  have hAc : IsCountableIn V A := isCountableIn_prod hKV hUV H.left.2.1
-    (isCountableIn_union hKV hKV' H.left.2.1 H.right.2.1)
-  let Φ := ZFSet.sep (fun g ↦ ∃ t ∈ A, g = restr k (snd t) s' (sup (fst t))) (proms V R k I)
-  have hres : Definable2 V fun t g : ZFSet.{u} ↦ g = restr k (snd t) s' (sup (fst t)) :=
-    definable_restr S.filt_mem (.var 1) (.app1 definable_snd (fun _ ↦ snd_mem) (.var 0))
-      (.const hs'V) (defTerm_sup (.app1 definable_fst (fun _ ↦ fst_mem) (.var 0)))
-  have hΦV : Φ ∈ V := sep_mem_of_definable (by zfdef [hres]) S.proms_mem
-  have hΦc : IsCountableIn V Φ := by
-    obtain ⟨Z, hZ, hZc, hZm⟩ := NoNewReals.exists_countable_image hres hAV hAc fun t ht ↦
-      ⟨_, ⟨restr_mem S.filt_mem (snd_mem (trans hAV ht)) hs'V (sup_mem (fst_mem (trans hAV ht))),
-        rfl⟩, fun y hy ↦ hy.2⟩
-    exact isCountableIn_of_subset hΦV hZ (fun g hg ↦ (hZm g).mpr ⟨trans hΦV hg,
-      (ZFSet.mem_sep.mp hg).2⟩) hZc
-  have hkey (n) {f f'} (hf : f ∈ pro (P n)) (hf' : f' = f ∨ f' = apply h f)
-      (hfp : f' ∈ proms V R k I) : restr k f' s' (sup (P n)) ∈ Φ := by
+  have hkey (n) {f f'} (hf : f ∈ pro (P n)) (hf' : f' = f ∨ f' = apply h f) :
+      Often V (Follows k s' (P n)) f' := by
     have hfK := hproK n hf
-    have hf'K : f' ∈ K₁ ∪ K₂ := by
-      rcases hf' with rfl | rfl
-      exacts [ZFSet.mem_union.mpr (.inl hfK), ZFSet.mem_union.mpr (.inr (H.image hfK))]
-    obtain ⟨h2, h3, h4⟩ := mem_proms.mp hfp
-    refine ZFSet.mem_sep.mpr ⟨mem_proms.mpr ⟨restr_mem S.filt_mem h2 hs'V (hcs n).1,
-      fun _ h ↦ h3 (restr_subset h), h4.mono restr_subset ?_⟩, ZFSet.pair (P n) f',
-        ZFSet.pair_mem_prod.mpr ⟨hPK n, hf'K⟩, by rw [snd_pair, fst_pair]⟩
     obtain ⟨m, hnm, hvm⟩ := hv _ (hK.pair (hPK n) hfK) n
     have hk := (hstep m).2.2 (P n) (hPc n) f hf hvm (hle hnm.le)
     have hk' : Kept V k I f' (P (m + 1)) (P n) (O (m + 1)) := by
       rcases hf' with rfl | rfl
       exacts [hk.1, hk.2]
-    refine Often.mono hk' fun α W hW hαW ⟨h5, h6⟩ ↦ ⟨pair_mem_restr.mpr ⟨hαW, fun ξ hξ hn ↦ ?_⟩,
-      trivial⟩
-    by_cases hξm : ξ ∈ sup (P (m + 1))
-    · exact h5 ξ hξm hn
-    · obtain ⟨h7, h8⟩ := hs'n (m + 1) hξ hξm
-      exact h6 ξ (ZFSet.sep_subset hξ) h8 h7
-  -- the lower bound
-  obtain ⟨β, hβ, hδβ, hγβ⟩ := exists_aleph1In_upper hδ1 hγ₀
-  have hq : cond V R k I s' β Φ ∈ conds V R k I := by
-    obtain ⟨-, h2, -, W, hW, b, hb, hWb, hWs, hBb⟩ := hcm 0
-    have hi := inter_reals hb hb₀
-    refine mk_mem.mpr ⟨(mem_ctbl h1).mpr ⟨hs'V, ZFSet.sep_subset, hs'c⟩, hβ,
-      (mem_ctbl S.proms_mem).mpr ⟨hΦV, ZFSet.sep_subset, hΦc⟩, W ∪ W₀, union_reals hW hW₀, b ∩ b₀,
-      hi, S.union hW hW₀ hi (S.mono_right hW hi hb (fun _ h ↦ (ZFSet.mem_inter.mp h).1) hWb)
-        (S.mono_right hW₀ hi hb₀ (fun _ h ↦ (ZFSet.mem_inter.mp h).2) hWb₀), fun ξ hξ ↦ ?_, ?_⟩
-    · by_cases h : ξ ∈ sup (P 0)
-      · exact S.up (hWs ξ h) (union_reals hW hW₀)
-          fun _ h ↦ ZFSet.mem_union.mpr (.inl h)
-      · exact S.up (hO0 ▸ (hs'n 0 hξ h).1) (union_reals hW hW₀)
-          fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
-    · exact S.within_inter (S.within_mono hBb (fun _ h ↦ hδβ (hhtδ 0 h)) h2)
-        (S.within_mono hγb₀ hγβ hγ₀)
-  have hqP (n) : CondLe k I (cond V R k I s' β Φ) (P n) ∧
-      CondLe k I (cond V R k I s' β Φ) (apply h (P n)) := by
+    exact hk'.follows ZFSet.sep_subset fun _ ↦ hs'n _
+  obtain ⟨q, hq, -, hbound⟩ := S.exists_bound_at hUV
+    (isCountableIn_union hKV hKV' H.left.2.1 H.right.2.1) hδ1 hs'V ZFSet.sep_subset hs'c
+    (hPc 0) (hhtδ 0) hW₀ hb₀ hWb₀ hγ₀ hγb₀ fun _ h hn ↦ hO0 ▸ (hs'n 0 h hn).1
+  have hqP (n) : CondLe k I q (P n) ∧ CondLe k I q (apply h (P n)) := by
     have hsub : sup (P n) ⊆ s' := fun ξ hξ ↦ hs'.mpr ⟨n, hξ⟩
-    have hht : ht (P n) ⊆ β := fun _ h ↦ hδβ (hhtδ n h)
     obtain ⟨h2, h3, h4, h5⟩ := map_cond H hP hh (hPc n) (hPK n)
-    refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩ <;> simp only [sup_mk, ht_mk, pro_mk, h3, h4]
-    · exact hsub
-    · exact hht
-    · exact fun ξ hξ hn ↦ (hs'n n hξ hn).2
-    · exact fun f hf ↦ hkey n hf (.inl rfl) ((hcp n).2.1 hf)
-    · exact hsub
-    · exact hht
-    · exact fun ξ hξ hn ↦ (hs'n n hξ hn).2
+    refine ⟨hbound _ (ZFSet.mem_union.mpr (.inl (hPK n))) (hPc n) hsub (hhtδ n)
+      (fun _ h hn ↦ (hs'n n h hn).2) fun f hf ↦ ⟨ZFSet.mem_union.mpr (.inl (hproK n hf)),
+        hkey n hf (.inl rfl)⟩, ?_⟩
+    apply hbound _ (ZFSet.mem_union.mpr (.inr (H.image (hPK n)))) h2
+    · rwa [h3]
+    · rw [h4]
+      exact hhtδ n
+    · rw [h3, h4]
+      exact fun _ h hn ↦ (hs'n n h hn).2
     · intro f hf
-      have hfp := ((mem_ctbl S.proms_mem).mp (mem_conds h2).2.2.1).2.1 hf
       rw [h5, H.mem_image (hmod n).2.2.2 (hcp n).2.2] at hf
       obtain ⟨g, hg, rfl⟩ := hf
-      exact hkey n hg (.inr rfl) hfp
+      refine ⟨ZFSet.mem_union.mpr (.inr (H.image (hproK n hg))), ?_⟩
+      unfold Follows
+      rw [h3]
+      exact hkey n hg (.inr rfl)
   refine ⟨_, S.le_iff.mpr ⟨hq, hp, hP0 ▸ (hqP 0).1⟩, fun D hD hDs hd ↦ ?_⟩
   obtain ⟨n, -, hn⟩ := hv D hD 0
   obtain ⟨r, hr, hrK, hle'⟩ := (hstep n).2.1 (hn ▸ ⟨hDs, fun a ha ↦ by

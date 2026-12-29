@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Forcing.Universe.Properties
 public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Theorems.QSetExtent
-import TopologyByExample.Forcing.Principles.CantorTrees
+import TopologyByExample.Forcing.Principles.ClosedTrees
 import TopologyByExample.Forcing.Principles.Sentences
 
 /-!
@@ -62,22 +62,6 @@ private theorem statement_def : PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ �
 
 /-! ### The universe -/
 
-private theorem isClosed_body (T : ZFSet.{0}) : IsClosed (body T) := by
-  have h : body T = ⋂ s ∈ {s : ZFSet.{0} | s ∈ rndBinSeqs ∧ s ∉ T}, (basic s)ᶜ := by
-    ext x
-    simp only [mem_iInter, mem_compl_iff]
-    exact ⟨fun h s hs hx ↦ hs.2 (h s hs.1 hx),
-      fun h s hs hx ↦ by_contra fun hT ↦ h s ⟨hs, hT⟩ hx⟩
-  rw [h]
-  exact isClosed_biInter fun s hs ↦ (isOpen_basic hs.1).isClosed_compl
-
-private theorem body_tree {A : Set (ℕ → Bool)} (hA : IsClosed A) : body (tree A) = A := by
-  refine (subset_body_tree A).antisymm' fun x hx ↦ by_contra fun hxA ↦ ?_
-  obtain ⟨n, hn⟩ := exists_initial hA.isOpen_compl hxA
-  obtain ⟨y, hy, hs⟩ := (ZFSet.mem_sep.mp (hx _ (initial_mem x n)
-    fun _ hp ↦ (mem_restrict.mp hp).1)).2
-  exact hn hs hy
-
 private theorem isQSetIn_iff {Q : Set (ℕ → Bool)} :
     IsQSetIn (univ : Set ZFSet.{0}) (cantor.subsetCode Q) ↔ IsQSubset Q := by
   have hs {A : Set (ℕ → Bool)} : cantor.subsetCode A ⊆ cantor.subsetCode Q ↔ A ⊆ Q :=
@@ -116,12 +100,12 @@ private theorem isQSetIn_iff {Q : Set (ℕ → Bool)} :
     · rw [isCountableIn_univ_iff, card_le_aleph0_iff_countable]
       exact (countable_range fun n ↦ tree (F n)).mono fun x hx ↦ ZFSet.mem_range.mp hx
     · refine Iff.trans (b := ∃ n, x ∈ F n) ?_ ⟨fun ⟨n, hn⟩ ↦ ⟨_, ZFSet.mem_range.mpr ⟨n, rfl⟩,
-        ((body_tree (hF n)).symm ▸ hn : x ∈ body (tree (F n)))⟩, ?_⟩
+        ((body_tree_of_closed (hF n)).symm ▸ hn : x ∈ body (tree (F n)))⟩, ?_⟩
       · rw [hSF, mem_iUnion]
         exact exists_congr fun n ↦ and_iff_left hx
       · rintro ⟨T, hT, hx'⟩
         obtain ⟨n, rfl⟩ := ZFSet.mem_range.mp hT
-        exact ⟨n, (body_tree (hF n)).subset hx'⟩
+        exact ⟨n, (body_tree_of_closed (hF n)).subset hx'⟩
 
 /-- A sentence says that there is no uncountable `Q`-set. -/
 theorem not_existsQSetIn_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧

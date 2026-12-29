@@ -19,8 +19,8 @@ itself may be this forcing or a copy of it. Then point-countable families of clo
 in the last model. If new functions are also dominated by functions of the ground model, then there
 is an uncountable `Q`-set in the last model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -34,14 +34,14 @@ open BoundedQSet (AddsCodes Codes Ground target_mem)
 
 /-- The generic object of the one-sided coding gives a set which codes `Y`, if the index set is the
 first uncountable ordinal. -/
-theorem exists_codes_of_eq (M : CTM.{u}) {B A e Y : ZFSet.{u}}
-    (S : BoundedQSet.Setting M.carrier B A e Y) {I : ZFSet.{u}} (hI : I = aleph1In M.carrier)
+theorem exists_codes_of_eq (M : CTM.{u}) {B A e Y : ZFSet.{u}} {d : BoundedQSet.GapDemand}
+    (S : BoundedQSet.Setting M.carrier B A e Y d) {I : ZFSet.{u}} (hI : I = aleph1In M.carrier)
     {hIM : I ∈ M.carrier} {hB : B ∈ M.carrier} {hA : A ∈ M.carrier} {he : e ∈ M.carrier}
     {hY : Y ∈ M.carrier} {H : Set ZFSet.{u}}
     (hH : IsGeneric (codePoset M.carrier hIM hB hA he hY) H) :
     ∃ P ∈ (M.extend _ hH).carrier, Codes I A Y P := by
   subst hI
-  exact Setting.exists_codes M ⟨S⟩ hH
+  exact Setting.exists_codes M ⟨{ S with tower := S.tower.unbounded }⟩ hH
 
 variable {M : CTM.{u}} (D : Ground M.carrier) {b : ZFSet.{u}} (hb : b ∈ M.carrier)
 
@@ -95,7 +95,7 @@ theorem avoiding_of_tasksOccur (hprop : CSIterAllProper M S)
     taskPoset_thin (hc := hc) (hg := hg) h) hprop hcc hPs hbf hst hG
 
 /-- The one-sided coding forcings add codes. -/
-theorem addsCodes_taskData : AddsCodes (taskData D) D := by
+theorem addsCodes_taskData (d : BoundedQSet.GapDemand := .rapid) : AddsCodes (taskData D) D d := by
   intro N hN c g hc hg h0 h1 hS H
   rw [show (taskData D).poset N.carrier hN hc hg = _ from taskPoset_code (hc := hc) (hg := hg) h0]
   exact fun hH ↦ exists_codes_of_eq N (hS _ (target_mem (hN aleph1In_mem) hc hg)) h1.symm hH

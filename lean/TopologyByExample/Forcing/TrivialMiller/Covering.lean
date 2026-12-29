@@ -42,19 +42,13 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {ι r : Z
 theorem exists_passes (h : IsGround V ι r U) (hs : Supplied W (pointSystems V U))
     {T : Set Str} (hT : Ar (reals W) fun s ↦ s ∈ T) (hw : weight T ≠ ∞) :
     ∃ y : ℕ → Bool, (Ar (reals V) fun i ↦ y i = true) ∧ Passes y T := by
-  have h𝒱 := arithClosed_reals (V := V)
   have hTW : natSet.{u} {n | ∃ s : Str, encode s = n ∧ s ∈ T} ∈ W := image_mem hT
   obtain ⟨θ, hθ, hθr, hθ1, N, hN, hxN, _, ⟨δ, hδ, rfl⟩, hTN, hG⟩ :=
     hs _ (pair_mem hTW primSet_mem)
   have hm : Model W θ N := ⟨hθ, hθr, hθ1, hN⟩
   obtain ⟨h1, h2⟩ := elemSubmodel_pair_proj_mem hm.mem hm.regular hm.elem.2.2 hxN
   have hma : ArithModel W θ N := ⟨hm, h2⟩
-  refine ⟨ptY (U δ), ?_, passes_of_good hma hTN hG ?_ hw⟩
-  · have h1 := ar_mem (h.real δ hδ).1
-    have : Ar (reals V) fun n : ℕ ↦ n ∈ RandomGuess.row (U δ) 0 := by
-      simp only [RandomGuess.row, Set.mem_ofPred_eq]
-      arith h𝒱 [h1, Primrec₂.natPair]
-    exact this.of_iff fun n ↦ by simp [ptY, pt]
+  refine ⟨ptY (U δ), ar_mem (h.ptY_mem hδ), passes_of_good hma hTN hG ?_ hw⟩
   · have h3 : {n | ∃ s : Str, encode s = n ∧ s ∈ T} ∈ reals N := h1
     have hA := hma.arithClosed
     refine ((ar_mem h3).comp hA (f := fun s : Str ↦ encode s) (by arith hA)).of_iff fun s ↦ ?_

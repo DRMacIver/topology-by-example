@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BoundedQSet.Fusion
 public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.OneSidedCoding.Coding
-public import TopologyByExample.Forcing.BoundedQSet.Fusion
 
 /-!
 # Extending conditions of the one-sided coding
@@ -15,8 +15,8 @@ public import TopologyByExample.Forcing.BoundedQSet.Fusion
 The conditions of the one-sided coding are partial functions with a requirement on each row of the
 almost disjoint family. This gives the extensions which are needed for the fusion.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -30,7 +30,7 @@ open BoundedQSet (Ev ev_iff Has IsCode IsTower)
 
 /-- The data for the coding: a tower, an almost disjoint family and a set to be coded. -/
 structure Setting (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u}) : Prop
-    extends BoundedQSet.Setting V B A e Y
+    extends BoundedQSet.Setting V B A e Y .unbounded
 
 /-- The coding conditions. -/
 abbrev Cnd (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u}) : ZFSet.{u} :=
@@ -71,9 +71,9 @@ theorem not_zeros (hp : p ∈ Cnd V B A e Y) (hl : l ∈ aleph1In V) (hy : l ∉
   fr_iff.mp (((S.mem_iff.mp hp).2.2.2.2.2 l hl).2 hy)
 
 /-- The conditions as partial functions with a requirement on each row of `A`. -/
-theorem coding : BoundedQSet.RowCoding V B A e (Cnd V B A e Y) fun i T ↦
+theorem coding : BoundedQSet.RowCoding V B A e (Cnd V B A e Y) (fun i T ↦
     (i ∈ Y → Ev fun k ↦ ZFSet.pair i k ∈ A → ¬Has e T k (zfNat 1)) ∧
-      (i ∉ Y → Fr fun k ↦ ZFSet.pair i k ∈ A ∧ ¬Has e T k ∅) := by
+      (i ∉ Y → Fr fun k ↦ ZFSet.pair i k ∈ A ∧ ¬Has e T k ∅)) := by
   refine ⟨S.memB, S.memA, S.meme, S.memC, S.code, S.tower, S.mem_iff,
     mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩, fun l _ ↦ ?_⟩
   by_cases hl : l ∈ Y

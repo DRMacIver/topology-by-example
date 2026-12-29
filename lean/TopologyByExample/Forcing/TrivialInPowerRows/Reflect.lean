@@ -13,8 +13,8 @@ import TopologyByExample.Forcing.Unpredictable.Relation
 /-!
 # Reflecting forced statements about sets of natural numbers
 
-Consider a countable support iteration of length `ω₂` over a model of CH whose iterands satisfy the
-isomorphism condition, and let `F` be a name for a set in the last model `M[G]`. Suppose that
+Consider a countable support iteration of proper posets of length `ω₂` with the `ℵ₂` chain condition
+and CH at each proper initial stage. Let `F` name a set in the last model `M[G]`. Suppose that
 finitely many first-order relations `T i a b F` are given such that for each set `a` of natural
 numbers in `M[G]` there is a set `b` of natural numbers with `T i a b F`. Then there are arbitrarily
 large stages `α < ω₂` of uncountable cofinality such that for each `a` in the model of the stage `α`
@@ -25,8 +25,8 @@ relation in the model of the stage `α`, and the stage `α` in any given reachin
 The stage `α` is found in `M[G]`, where `ω₂` is still regular. It is closed under a test which
 bounds the domains of the conditions in `G` which force `T i a b F`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -136,11 +136,11 @@ include hAll hCH in
 theorem aleph2In_last : aleph2In (M.extend _ hG).carrier = aleph2In M.carrier :=
   hAll.alephNatIn_eq hCH hG 2
 
-include hAll hCH in
 /-- **Bounding witnesses.** Suppose that for each set `a` of natural numbers in the last model there
 is a set `b` such that `E` relates a condition of `G` to all pairs of codes of `a` and `b`. Then
 settling the sets of earlier stages is a closure test. -/
-theorem closureTest_settles {E : ZFSet.{u}} (hE : E ∈ M.carrier)
+theorem closureTest_settles_of_chStages (hStages : ProperIteration.CHStages S)
+    (hG : IsGeneric (last S) G) {E : ZFSet.{u}} (hE : E ∈ M.carrier)
     (h : ∀ a ∈ (M.extend _ hG).carrier, a ⊆ ZFSet.omega →
       ∃ b ∈ (M.extend _ hG).carrier, b ⊆ ZFSet.omega ∧ ∀ σ ∈ cs S, ∀ τ ∈ cs S,
         read (gs S G) σ = a → read (gs S G) τ = b →
@@ -152,8 +152,8 @@ theorem closureTest_settles {E : ZFSet.{u}} (hE : E ∈ M.carrier)
   let N := (M.extend _ hG).carrier
   have hN : TransitiveModel N := (M.extend _ hG).model
   have hMN : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have e1 : aleph1In N = aleph1In M.carrier := ProperIteration.iter_aleph1 hAll.proper _ hG
-  have e2 : aleph2In N = aleph2In M.carrier := aleph2In_last hAll hCH hG
+  have e1 : aleph1In N = aleph1In M.carrier := ProperIteration.iter_aleph1 hStages.proper _ hG
+  have e2 : aleph2In N = aleph2In M.carrier := hStages.alephNatIn_eq hG 2
   have hκo := isOrdinal_aleph2In (M := M.carrier)
   have hQ := hMN (last S).P_mem
   have hC := hMN (readCodes_mem (last S).P_mem)
@@ -176,17 +176,17 @@ theorem closureTest_settles {E : ZFSet.{u}} (hE : E ∈ M.carrier)
   have hVN : V ⊆ N := carrier_upTo (hκo.isTransitive _ hx) hG
   have hAV : powersetIn V ZFSet.omega ∈ V := powersetIn_mem omega_mem
   obtain ⟨e, he, hei⟩ : HasInjectionIn V (powersetIn V ZFSet.omega) (aleph1In V) :=
-    ProperIteration.csIter_ch S hCH hAll hx hK
+    hStages.ch hx hK
   have e1V : aleph1In V = aleph1In N := by
     rw [e1]
-    exact ProperIteration.iter_aleph1 hAll.proper _ hK
+    exact ProperIteration.iter_aleph1 hStages.proper _ hK
   obtain ⟨β, hβ, hb⟩ := regular_bound (N := N) aleph2In_mem aleph2_regular aleph1In_mem_aleph2In
     (hVN hAV) (e1V ▸ ⟨e, hVN he, hei⟩) (P := Settled (last S).P (cs S) E (gs S G))
     (by unfold Settled Below Coded; zfdef) fun a ha ↦ by
       obtain ⟨haV, haω⟩ := (mem_powersetIn omega_mem).mp ha
       obtain ⟨σ, hσ, hσx, hσa⟩ := exists_read (hκo.isTransitive _ hx) hG haV haω
       obtain ⟨b, hbN, hbω, hab⟩ := h a (hVN haV) haω
-      obtain ⟨β₁, hβ₁, h1⟩ := ProperIteration.exists_stage_of_subset (hAll.aleph2CC hCH) hG
+      obtain ⟨β₁, hβ₁, h1⟩ := ProperIteration.exists_stage_of_subset hStages.aleph2CC hG
         omega_mem (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In) hbN hbω
       obtain ⟨τ, hτ, hτβ, hτb⟩ := exists_read (hκo.isTransitive _ hβ₁) hG
         (h1 β₁ hβ₁ fun _ h ↦ h) hbω
@@ -208,6 +208,18 @@ theorem closureTest_settles {E : ZFSet.{u}} (hE : E ∈ M.carrier)
       ⟨read_mem_stage (hκo.isTransitive _ hx) hG hσ hσx, read_subset⟩)
     exact hs.mono fun z hz ↦ ZFSet.mem_insert_of_mem _ (ZFSet.mem_union.mpr
       (.inl ((hκo.mem hβM).isTransitive _ hy hz)))
+
+include hAll hCH in
+@[inherit_doc closureTest_settles_of_chStages]
+theorem closureTest_settles {E : ZFSet.{u}} (hE : E ∈ M.carrier)
+    (h : ∀ a ∈ (M.extend _ hG).carrier, a ⊆ ZFSet.omega →
+      ∃ b ∈ (M.extend _ hG).carrier, b ⊆ ZFSet.omega ∧ ∀ σ ∈ cs S, ∀ τ ∈ cs S,
+        read (gs S G) σ = a → read (gs S G) τ = b →
+          ∃ q ∈ G, ZFSet.pair q (ZFSet.pair σ τ) ∈ E) :
+    letI := (M.extend _ hG).model
+    ClosureTest (M.extend _ hG).carrier (Settles (last S).P (cs S) E (gs S G)
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega)) :=
+  closureTest_settles_of_chStages (hAll.chStages hCH) hG hE h
 
 variable {ι : Type*} [Finite ι]
   {T : ι → Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
@@ -266,15 +278,16 @@ theorem exists_early_read {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier)
         (hG.subset ((mem_genericSet hG.subset).mp hp))).mpr
           ⟨hnp, hd.trans ((hαo.mem hβ).isTransitive _ hy)⟩⟩
 
-include hAll hCH in
 /-- **Reflection to a stage in a reaching set.** Let `F` be a name and let `T i` be finitely many
 first-order relations such that in the last model each set `a` of natural numbers is related by each
 `T i` to some set `b`. Then there are arbitrarily large stages `α` of uncountable cofinality in the
 reaching set `U` whose models contain relations `R i` with the following properties: `R i` relates
 each set of natural numbers in the model to some set, and if `R i` relates `a` to `b`, then `T i`
 relates `a` to `b` in all extensions by generic filters which agree with `G` below `α`. -/
-theorem exists_reflecting_stage {U : ZFSet.{u}} (hU : letI := (M.extend _ hG).model
-    Reaching (M.extend _ hG).carrier U) {F : ZFSet.{u}} {d : ι → ZFSet.{u}} (hF : F ∈ M.carrier)
+theorem exists_reflecting_stage_of_chStages (hStages : ProperIteration.CHStages S)
+    (hG : IsGeneric (last S) G) {U : ZFSet.{u}}
+    (hU : letI := (M.extend _ hG).model
+      Reaching (M.extend _ hG).carrier U) {F : ZFSet.{u}} {d : ι → ZFSet.{u}} (hF : F ∈ M.carrier)
     (hFn : IsName (last S).P F) (hd : ∀ i, d i ∈ M.carrier)
     (hT : ∀ i, PureFormula fun V ρ ↦ T i V (ρ 0) (ρ 1) (ρ 2) (ρ 3))
     (h : ∀ i, ∀ a ∈ (M.extend _ hG).carrier, a ⊆ ZFSet.omega →
@@ -292,15 +305,16 @@ theorem exists_reflecting_stage {U : ZFSet.{u}} (hU : letI := (M.extend _ hG).mo
   let N := (M.extend _ hG).carrier
   have hN : TransitiveModel N := (M.extend _ hG).model
   have hMN : M.carrier ⊆ N := subset_genericExtension _ hG.one_mem
-  have e2 : aleph2In N = aleph2In M.carrier := aleph2In_last hAll hCH hG
+  have e2 : aleph2In N = aleph2In M.carrier := hStages.alephNatIn_eq hG 2
   have hκo := isOrdinal_aleph2In (M := M.carrier)
   have hQM := (last S).P_mem
   choose E hE hE1 hE2 using fun i ↦ exists_read_relation (P := last S) (hT i) hF hFn (hd i)
-  have hcl := closureTest_forall fun i ↦ closureTest_settles hAll hCH hG (hE i) fun a ha haω ↦ by
-    obtain ⟨b, hb, hbω, hab⟩ := h i a ha haω
-    refine ⟨b, hb, hbω, fun σ hσ τ hτ h1 h2 ↦ hE2 i G hG σ hσ τ hτ ?_⟩
-    rw [h1, h2]
-    exact hab
+  have hcl := closureTest_forall fun i ↦
+    closureTest_settles_of_chStages hStages hG (hE i) fun a ha haω ↦ by
+      obtain ⟨b, hb, hbω, hab⟩ := h i a ha haω
+      refine ⟨b, hb, hbω, fun σ hσ τ hτ h1 h2 ↦ hE2 i G hG σ hσ τ hτ ?_⟩
+      rw [h1, h2]
+      exact hab
   obtain ⟨α, hα, hαU, hβα, hb, hc⟩ := hU.exists_above hcl (β := β₀) (e2.symm ▸ hβ₀)
   rw [e2] at hα
   have hαs := hκo.isTransitive _ hα
@@ -357,6 +371,25 @@ theorem exists_reflecting_stage {U : ZFSet.{u}} (hU : letI := (M.extend _ hG).mo
       rw [← read_upTo (hc := ZFSet.mem_insert_of_mem _ hα) hαs hH hρ hs]
       exact congrArg (fun X ↦ read (genericSet _ X) ρ) hHG
     rwa [hv hσ hσα, hv hτ hτα, ← (coded_iff h1.2).mp hσa, ← (coded_iff h2.2).mp hτb] at h
+
+include hAll hCH in
+@[inherit_doc exists_reflecting_stage_of_chStages]
+theorem exists_reflecting_stage {U : ZFSet.{u}} (hU : letI := (M.extend _ hG).model
+    Reaching (M.extend _ hG).carrier U) {F : ZFSet.{u}} {d : ι → ZFSet.{u}} (hF : F ∈ M.carrier)
+    (hFn : IsName (last S).P F) (hd : ∀ i, d i ∈ M.carrier)
+    (hT : ∀ i, PureFormula fun V ρ ↦ T i V (ρ 0) (ρ 1) (ρ 2) (ρ 3))
+    (h : ∀ i, ∀ a ∈ (M.extend _ hG).carrier, a ⊆ ZFSet.omega →
+      ∃ b ∈ (M.extend _ hG).carrier, b ⊆ ZFSet.omega ∧
+        T i (M.extend _ hG).carrier a b (val G F) (d i))
+    {β₀ : ZFSet.{u}} (hβ₀ : β₀ ∈ aleph2In M.carrier) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, α ∈ U ∧ β₀ ∈ α ∧
+      CountablyBounded (M.extend _ hG).carrier α ∧ ∀ i, ∃ R ∈ (At hα hG).carrier,
+        (∀ a ∈ (At hα hG).carrier, a ⊆ ZFSet.omega → ∃ b, ZFSet.pair a b ∈ R) ∧
+        ∀ a b, ZFSet.pair a b ∈ R →
+          (a ∈ (At hα hG).carrier ∧ a ⊆ ZFSet.omega) ∧ (b ∈ (At hα hG).carrier ∧ b ⊆ ZFSet.omega) ∧
+          ∀ H (hH : IsGeneric (last S) H), part S hα H = part S hα G →
+            T i (M.extend _ hH).carrier a b (val H F) (d i) :=
+  exists_reflecting_stage_of_chStages (hAll.chStages hCH) hG hU hF hFn hd hT h hβ₀
 
 end Iteration
 

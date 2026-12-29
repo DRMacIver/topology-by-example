@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.JointProfiles.Iterations
 public import TopologyByExample.Forcing.OstaszewskiFull.Meets
 public import TopologyByExample.Forcing.OstaszewskiFull.Steps
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.OstaszewskiFull.MoreRows
 import TopologyByExample.Forcing.OstaszewskiFull.Narrow
@@ -108,13 +109,7 @@ theorem realised_cohen_tree_compactDenseSystem (power : Bool) :
       (supplies_cohen_rowPreserving M aleph2In_mem isOrdinal_aleph2In).stage
       (ZFSet.mem_insert _ _) hG
   have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally
-  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  exact .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_small_uniformity hn hcov
 
 /-- **`𝔰 = 𝔟 = ℵ₁ < cov(ℳ), non(ℳ)` with a Souslin tree and a countably compact dense system.** The
 model is an iteration of the forcing with narrow sets. It has a Souslin tree, no uncountable
@@ -133,10 +128,7 @@ theorem realised_narrow_tree_compactDenseSystem (power : Bool) :
   obtain ⟨hb, hs⟩ := csIter_bounding_splitting hCH hAll.proper isLimitOrdinal_aleph2In.2.2 hpM hp
     (supplies_narrow_rowPreservingOn M aleph2In_mem isOrdinal_aleph2In hpM hp).stage
     (ZFSet.mem_insert _ _) hG
-  exact .of_large (iff_of_true rfl hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hcov) (iff_of_true rfl hn)
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_boundingNumberEqAleph1In hb)
+  exact .of_iteratedRandom hs hb hcov hn
 
 /-- **`𝔡 = ℵ₁ < non(ℳ)` with a partition and a Souslin tree, with a countably compact dense
 system.** The model is an iteration of the forcing with wide trees. It has a partition of the Cantor

@@ -1,17 +1,37 @@
 problem_id: TBE-OP-3017
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.partition
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Use balls at even indices to cover a dense set. A Luzin set has only countably many
-  points outside their union, covered using odd indices. Thus Borel’s conjecture
-  excludes a Luzin set, proving the negative direction. The positive direction still
-  requires a Luzin set satisfying the partition condition and failing the stated
-  covering condition.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.partition
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Use balls at even indices to cover a dense set. A Luzin set has only countably many
+      points outside their union, covered using odd indices. Thus Borel’s conjecture
+      excludes a Luzin set, proving the negative direction. The positive direction still
+      requires a Luzin set satisfying the partition condition and failing the stated
+      covering condition.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinPartition.op3017
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Consistently yes, which with the Borel conjecture model makes the statement independent.
+      Under CH there is a Luzin set. Adjoin a countable dense set and all negatives. Every
+      finite subset lies in the closure of an open set whose closure contains only finitely
+      many pairs x, −x, built from short right-hand intervals. Countably many such sets cannot
+      handle all pairs, so the covering property fails. The partition relation holds for every
+      Luzin set, by the argument recorded for TBE-OP-3018. That a Luzin set without the
+      covering property exists whenever there is a Luzin set was proved by W. Just, as
+      reported by Scheepers in Open Problems in Topology II, p. 76.

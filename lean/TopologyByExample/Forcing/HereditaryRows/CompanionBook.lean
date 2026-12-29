@@ -49,6 +49,12 @@ bounded, and it settles all relations with values in `I`. -/
   ((¬IsSettlingOrder N (aleph1In N) I S ∧ ¬(S ≠ ∅ ∧ Thin N S)) ∧
     ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e)
 
+/-- A narrow order is the companion of the empty relation for any question set. -/
+theorem Narrow.companion {N : Set ZFSet.{u}} [TransitiveModel N] {L R I : ZFSet.{u}}
+    (h : ∃ e ∈ N, Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e) : Companion N I L R ∅ :=
+  .inr (.inr ⟨⟨fun hs ↦ ZFSet.notMem_empty _
+    (hs.1.refl ∅ (omega_subset_aleph1In ZFSet.omega_zero)), fun h ↦ h.1 rfl⟩, h⟩)
+
 /-- The parameter of the rule. -/
 private noncomputable def param (W I L : ZFSet.{u}) : ZFSet.{u} :=
   ZFSet.pair (ZFSet.pair ZFSet.omega (ZFSet.pair FS L))

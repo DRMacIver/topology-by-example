@@ -20,8 +20,8 @@ numbers each infinite subset of which meets one of some given sets in an infinit
 second case the covering property gives the limits: a set outside the ideal has an infinite subset
 all infinite subsets of which are outside the ideal.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -195,19 +195,22 @@ theorem often_of_infinite {Q : ZFSet.{u} → Prop} (hQ : ∀ j, Q j → j ∈ ZF
   obtain ⟨k, rfl⟩ := mem_omega_iff.mp (hQ j hj)
   exact ⟨k, zfNat_mem_iff.mp (h1 _ (hQ _ hj) hj), rfl⟩
 
-/-- If the covering property holds, then the ideal has positive limits. -/
-theorem hasPositiveLimits_small (hc : StationaryCoveringIn N e h)
-    (hi : IsIndexing (aleph1In N) e) : HasPositiveLimits N e h (smallIdeal N B S) := by
-  intro X hX hXω hXJ V hV ht
+/-- A shared coordinate on infinitely many terms of each subsequence gives a coordinate
+on a positive set of terms for the small ideal. -/
+theorem exists_positive_small {X V : ZFSet.{u}} (hX : X ∈ N) (hXω : X ⊆ ZFSet.omega)
+    (hXJ : X ∉ smallIdeal N B S) (hV : V ∈ N)
+    (ho : ∀ D ∈ N, D ⊆ X → {j | j ∈ D}.Infinite →
+      ∃ β ∈ aleph1In N, {j | j ∈ D ∧ ZFSet.pair j β ∈ V}.Infinite) :
+    ∃ β ∈ aleph1In N, ZFSet.sep (fun j ↦ ZFSet.pair j β ∈ V) X ∉ smallIdeal N B S := by
   have hω := omega_mem (M := N)
   have h1 : ¬ ∀ D ∈ powersetIn N ZFSet.omega.{u}, Often (· ∈ D) → D ⊆ X → Caught B S D :=
     fun h ↦ hXJ (mem_smallIdeal.mpr ⟨⟨hX, hXω⟩, h⟩)
   push Not at h1
-  obtain ⟨D, hD, ho, hDX, hn⟩ := h1
+  obtain ⟨D, hD, hDinf, hDX, hn⟩ := h1
   obtain ⟨hDN, hDω⟩ := (mem_powersetIn hω).mp hD
-  obtain ⟨β, hβ, h2⟩ := hc.exists_often hi hDN hDω (V := V) (by
-      simpa using infinite_of_often (D := D) (Q := fun _ ↦ True) (ho.mono fun _ _ h ↦ ⟨h, trivial⟩))
-    hV (fun j hj ↦ ht.trace j (hDX hj)) fun j hj ↦ ht.nonempty j (hDX hj)
+  obtain ⟨β, hβ, h2⟩ := ho D hDN hDX (by
+    simpa using infinite_of_often (D := D) (Q := fun _ ↦ True)
+      (hDinf.mono fun _ _ h ↦ ⟨h, trivial⟩))
   refine ⟨β, hβ, fun h3 ↦ hn ?_⟩
   have hβN := trans aleph1In_mem hβ
   obtain ⟨ξ, hξ, h4, h5⟩ := (mem_smallIdeal.mp h3).2 (ZFSet.sep (fun j ↦ ZFSet.pair j β ∈ V) D)
@@ -217,12 +220,19 @@ theorem hasPositiveLimits_small (hc : StationaryCoveringIn N e h)
           ZFSet.mem_sep.mpr ⟨hDX (ZFSet.mem_sep.mp hx).1, (ZFSet.mem_sep.mp hx).2⟩
   exact ⟨ξ, hξ, h4, h5.mono fun k _ hk ↦ ⟨(ZFSet.mem_sep.mp hk.1).1, hk.2⟩⟩
 
-/-- A step of an iteration with a copy of a Laver-Prikry poset keeps the covering property. -/
-theorem IsGenExt.copy_stationaryCoveringIn {J F : ZFSet.{u}}
-    (hX : IsGenExt N N' (aleph1In N) R H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
-    (hF : IsAssignments N J F) (hcp : IsCopy F R (aleph1In N) c) (hc : c ∈ N)
-    (hpos : HasPositiveLimits N e h J) (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hh : h ∈ N)
-    (hs : StationaryCoveringIn N e h) : StationaryCoveringIn N' e h := by
+/-- If the covering property holds, then the ideal has positive limits. -/
+theorem hasPositiveLimits_small (hc : StationaryCoveringIn N e h)
+    (hi : IsIndexing (aleph1In N) e) : HasPositiveLimits N e h (smallIdeal N B S) := by
+  intro X hX hXω hXJ V hV ht
+  exact exists_positive_small hX hXω hXJ hV fun D hD hDX hiD ↦
+    hc.exists_often hi hD (fun _ h ↦ hXω (hDX h)) hiD hV
+      (fun j hj ↦ ht.trace j (hDX hj)) fun j hj ↦ ht.nonempty j (hDX hj)
+
+/-- Transport the generic filter and extension to the actual Laver-Prikry poset. -/
+theorem IsGenExt.laver_copy {J F : ZFSet.{u}}
+    (hX : IsGenExt N N' O R H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
+    (hF : IsAssignments N J F) (hcp : IsCopy F R O c) (hc : c ∈ N) :
+    ∃ H', IsGenExt N N' (ZFSet.prod FS F) (laverLe F) H' ∧ ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H' := by
   have hQ := prod_mem (FS_mem (N := N)) hF.mem
   have hX' : IsGenExt N N' (ZFSet.prod FS F) (laverLe F)
       {q | q ∈ ZFSet.prod FS F ∧ ∃ ξ ∈ H, ZFSet.pair ξ q ∈ c} := by
@@ -235,12 +245,21 @@ theorem IsGenExt.copy_stationaryCoveringIn {J F : ZFSet.{u}}
     · obtain ⟨s, hs, φ, hφ, rfl⟩ := ZFSet.mem_prod.mp hp
       obtain ⟨t, ht, ψ, hψ, rfl⟩ := ZFSet.mem_prod.mp hq
       rw [hcp.le_iff ξ hξ η hη s hs t ht φ hφ ψ hψ h1 h2, pair_mem_laverLe hs hφ ht hψ]
-  refine hX'.laver_stationaryCoveringIn ?_ hF hpos hi he hh hs
+  refine ⟨_, hX', ?_⟩
   obtain ⟨G, hG, hGm⟩ := hH
   have hN := hX.subset_model
   have hc' := hN hc
   exact ⟨ZFSet.sep (fun q ↦ ∃ ξ ∈ G, ZFSet.pair ξ q ∈ c) (ZFSet.prod FS F),
     sep_mem_of_definable (by tvdef) (hN hQ), fun p ↦ ZFSet.mem_sep.trans
       (and_congr_right fun _ ↦ exists_congr fun ξ ↦ and_congr_left fun _ ↦ hGm ξ)⟩
+
+/-- A step of an iteration with a copy of a Laver-Prikry poset keeps the covering property. -/
+theorem IsGenExt.copy_stationaryCoveringIn {J F : ZFSet.{u}}
+    (hX : IsGenExt N N' (aleph1In N) R H) (hH : ∃ G ∈ N', ∀ p, p ∈ G ↔ p ∈ H)
+    (hF : IsAssignments N J F) (hcp : IsCopy F R (aleph1In N) c) (hc : c ∈ N)
+    (hpos : HasPositiveLimits N e h J) (hi : IsIndexing (aleph1In N) e) (he : e ∈ N) (hh : h ∈ N)
+    (hs : StationaryCoveringIn N e h) : StationaryCoveringIn N' e h := by
+  obtain ⟨_, hX', hH'⟩ := hX.laver_copy hH hF hcp hc
+  exact hX'.laver_stationaryCoveringIn hH' hF hpos hi he hh hs
 
 end TopologyByExample.IndependentSplitting

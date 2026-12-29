@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.OpenColouringRow.CohenColours
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.OpenColouringRow.ColourTrees
 import TopologyByExample.Forcing.OpenColouringRow.OpenColouringStep
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.RandomExtension.Borel
 
 /-!
@@ -166,12 +167,8 @@ theorem exists_forces_noTree_openColouring (M : CTM.{u}) (hGCH : GCHIn M.carrier
   have hOM := aleph1In_mem (M := M.carrier)
   have hsc : MartinAxiomAleph1SigmaCentredIn N.carrier := fun Q hQs hQ ↦
     hF Q hQ fun _ i ↦ prod_hasCCC_of_sigmaCentred Q _ hQs (hDN.ccc i)
-  have hCH : ¬ CHIn N.carrier := fun h ↦
-    ma_aleph1_sigmaCentred_implies_not_boundingNumberEqAleph1In hsc
-      (chIn_implies_boundingNumberEqAleph1In h)
-  have hc : ContinuumEqAleph2In N.carrier :=
-    ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
-      (ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2 hGCH hG).1⟩
+  have hCH := hsc.not_chIn
+  obtain ⟨hc, -⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hCH
   have hp := martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn
     (ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc)
   have ht : ¬ TowerNumberEqAleph1In N.carrier := fun h ↦

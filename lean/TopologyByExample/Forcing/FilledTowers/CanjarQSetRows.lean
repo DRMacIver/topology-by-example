@@ -32,8 +32,8 @@ self-map of `ω`.
 If no Souslin trees are used, then the free stages are `σ`-centred, and a Souslin tree of the first
 model is preserved.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -75,7 +75,7 @@ private theorem exists_canjar_automorphism_model (s : Prop) (M₀ : CTM.{u})
     (fun β hβ hβT ↦ cases_of_nice_or_compatibleAt hW (hB β hβ hβT)) hAu
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
   obtain ⟨hc, hp⟩ := hr.cardinals hS.gch hG
-  obtain ⟨hb, hs⟩ := bounding_and_not_splitting hS hT hTf hAT hunb hBl hG
+  obtain ⟨hb, hs⟩ := bounding_and_not_splitting hS.toCohenExtension hT hTf hAT hunb hBl hG
   exact ⟨M.extend _ hG, hS.sub.trans (subset_genericExtension _ hG.one_mem), hc, hp,
     hS.existsQSetIn hr hG, hr.not_meagreCoveringEqAleph1In hG, hb, hs,
     MixedTower.nontrivialAutomorphismIn hG hDT ok hD ht,

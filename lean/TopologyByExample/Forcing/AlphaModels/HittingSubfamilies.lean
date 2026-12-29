@@ -28,27 +28,6 @@ namespace TopologyByExample.Alpha
 
 open CardinalCharacteristics
 
-/-- Each infinite set meets one member of the family in an infinite set. -/
-def Hitting {X : Type} (G : Set (Set X)) : Prop :=
-  ∀ A : Set X, A.Infinite → ∃ B ∈ G, (A ∩ B).Infinite
-
-/-- Every `ω`-hitting family of infinite sets of naturals has a hitting subfamily of size at most
-`ℵ₁`. -/
-def SmallHittingSubfamilies : Prop :=
-  ∀ H : Set (Set ℕ), (∀ B ∈ H, B.Infinite) → OmegaHitting H → ∃ G ⊆ H, #G ≤ ℵ₁ ∧ Hitting G
-
-/-- An `ω`-hitting family is hitting. -/
-theorem OmegaHitting.hitting {X : Type} {H : Set (Set X)} (h : OmegaHitting H) : Hitting H :=
-  fun A hA ↦
-    let ⟨B, hB, hAB⟩ := h (fun _ ↦ A) fun _ ↦ hA
-    ⟨B, hB, hAB 0⟩
-
-/-- Small `ω`-hitting subfamilies are small hitting subfamilies. -/
-theorem SmallHitting.smallHittingSubfamilies (h : SmallHitting) : SmallHittingSubfamilies :=
-  fun H hH hω ↦
-    let ⟨G, hG, hc, hh⟩ := h H hH hω
-    ⟨G, hG, hc, hh.hitting⟩
-
 /-- **A failure of small hitting subfamilies gives a space with `α₂` but not `α₁`** if
 `𝔟 = 𝔠 = ℵ₂`. -/
 theorem exists_two_not_one_of_not_smallHittingSubfamilies (hc : Cardinal.continuum.{0} = ℵ_ 2)

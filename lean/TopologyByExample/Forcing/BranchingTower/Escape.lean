@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.BranchingTower.Fusion
 public import TopologyByExample.Forcing.BranchingTower.Reading
 public import TopologyByExample.Forcing.TrivialInPowerRows.Escape
 import TopologyByExample.Forcing.PartitionPromise.Rows
+import TopologyByExample.Forcing.SouslinFree.Countable.GenericTables
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
@@ -23,8 +24,8 @@ No assumption is needed on the model in which the forcing is defined: if the row
 there, then the forcing is trivial. So the statement applies in each intermediate model of an
 iteration which preserves the first uncountable cardinal.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -152,33 +153,14 @@ theorem codePoset_rowPreservingFor {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} 
   replace hp : p ∈ Cnd V B A e Y := hp
   obtain ⟨q, hq, hqp, h⟩ := exists_hitting S hsep hP hE hne hm (hcode θ N hm hcN) hPN hEN hCN hH
     hit hp hpN
-  have hωN := elemSubmodel_omega_mem hm.mem hm.regular hm.omega hm.elem.2.2 ⟨_, hPN⟩
-  have hprN := Model.prod_mem hm hCN hωN
-  refine ⟨q, codePoset_le.mpr ⟨hq, hp, hqp⟩, ⟨hq, fun D hDN hDC hDd v hv ↦ ?_⟩,
-    fun D hDN hDt v hv ↦ ?_⟩
-  · obtain ⟨hvP, -, hvq⟩ := codePoset_le.mp hv
-    obtain ⟨i, -, a, haN, ha, hai, s, hs, hsv, hsa⟩ := h (ZFSet.prod D ZFSet.omega)
-      (Model.prod_mem hm hDN hωN) (fun z hz ↦ by
-        obtain ⟨a, ha, i, hi, rfl⟩ := ZFSet.mem_prod.mp hz
-        exact ZFSet.pair_mem_prod.mpr ⟨hDC ha, hi⟩) (fun r hr j hj ↦ by
-        obtain ⟨i, hi, hji⟩ := hne.2 j hj
-        obtain ⟨a, ha, har⟩ := hDd r hr
-        exact ⟨i, hi, hji, a, hDC ha, (codePoset_le.mp har).2.2,
-          ZFSet.pair_mem_prod.mpr ⟨ha, hi⟩⟩) v hvP hvq
-    exact ⟨a, ZFSet.mem_inter.mpr ⟨(ZFSet.pair_mem_prod.mp hai).1, haN⟩, s, hs,
-      codePoset_le.mpr ⟨hs, hvP, hsv⟩, codePoset_le.mpr ⟨hs, ha, hsa⟩⟩
-  · obtain ⟨hvP, -, hvq⟩ := codePoset_le.mp hv
-    have hD' : D ∩ ZFSet.prod (Cnd V B A e Y) ZFSet.omega ∈ N :=
-      elemSubmodel_sep_mem_of_pureDelta0 hm.mem hm.regular hm.omega hm.elem hDN
-        (PureDelta0.mem 0 1) [ZFSet.prod (Cnd V B A e Y) ZFSet.omega] (by simpa using hprN)
-        fun _ _ ↦ Iff.rfl
-    obtain ⟨i, hi, a, haN, ha, hai, s, hs, hsv, hsa⟩ := h _ hD'
-      (fun _ h ↦ (ZFSet.mem_inter.mp h).2) (fun r hr j hj ↦ by
-        obtain ⟨i, hi, hji, a, ha, har, hai⟩ := hDt r hr j hj
-        exact ⟨i, hi, hji, a, ha, (codePoset_le.mp har).2.2,
-          ZFSet.mem_inter.mpr ⟨hai, ZFSet.pair_mem_prod.mpr ⟨ha, hi⟩⟩⟩) v hvP hvq
-    exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, i, hi, (ZFSet.mem_inter.mp hai).1⟩, s, hs,
-      codePoset_le.mpr ⟨hs, hvP, hsv⟩, codePoset_le.mpr ⟨hs, ha, hsa⟩⟩
+  refine ⟨q, codePoset_le.mpr ⟨hq, hp, hqp⟩, generic_of_tables hm hCN hne hq
+    (fun D hDN hDC hDt v hv ↦ ?_)⟩
+  obtain ⟨hvP, -, hvq⟩ := codePoset_le.mp hv
+  obtain ⟨i, hi, a, haN, ha, hai, s, hs, hsv, hsa⟩ := h _ hDN hDC (fun r hr j hj ↦ by
+    obtain ⟨i, hi, hji, a, ha, har, hai⟩ := hDt r hr j hj
+    exact ⟨i, hi, hji, a, ha, (codePoset_le.mp har).2.2, hai⟩) v hvP hvq
+  exact ⟨i, hi, a, haN, ha, hai, s, hs, codePoset_le.mpr ⟨hs, hvP, hsv⟩,
+    codePoset_le.mpr ⟨hs, ha, hsa⟩⟩
 
 /-- The rows given by two injections are finite. -/
 theorem finiteRows_of_digits {c₀ c₁ : ZFSet.{u}} (h : TrivialInPowerRows.Digits c₀ c₁) :

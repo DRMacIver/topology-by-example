@@ -21,7 +21,7 @@ We define a norm on finite families of finite sets of natural numbers. A family 
 `m + 1` at the base `b` if for all colourings of the points and of the members with few colours,
 and for all colourings `f j` of the members, `b ≤ j`, whose number of colours is an iterated
 exponential of `Num.k j`, there is a subfamily with the norm `m` on which the first two colourings
-are constant, and `f j` has at most `v` values, where `v ^ (m + 1) ≤ 2 ^ Num.k j`.
+are constant, and `f j` has at most `v` values, where `v ^ (m + 1) ≤ Num.k j`.
 
 A set of finite sets is good if it contains finite families of arbitrarily large norm at
 arbitrarily large bases.
@@ -44,7 +44,7 @@ def Nor : ℕ → ℕ → Finset (Finset ℕ) → Prop
   | m + 1, b, N => ∀ (c : ℕ → ℕ) (p : Finset ℕ → ℕ) (f : ℕ → Finset ℕ → ℕ),
       (∀ x, c x < base m b) → (∀ z, p z < base m b) → (∀ j z, f j z < tower m (Num.k j)) →
       ∃ N' ⊆ N, Nor m b N' ∧ (∃ a, ∀ z ∈ N', ∀ x ∈ z, c x = a) ∧ (∃ a, ∀ z ∈ N', p z = a) ∧
-        ∀ j, b ≤ j → (N'.image (f j)).card ^ (m + 1) ≤ Num.P j
+        ∀ j, b ≤ j → (N'.image (f j)).card ^ (m + 1) ≤ Num.k j
 
 /-- A set of finite sets is good if it contains finite families of nonempty sets of arbitrarily
 large norm at arbitrarily large bases. -/
@@ -104,7 +104,7 @@ theorem Nor.test {α β : Type*} [DecidableEq α] [DecidableEq β] (h : Nor (m +
     (hF : ∀ j, b ≤ j → (N.image (F j)).card ≤ tower m (Num.k j)) :
     ∃ N' ⊆ N, Nor m b N' ∧ (∃ a, ∀ z ∈ N', ∀ x ∈ z, c x = a) ∧
       (∀ z ∈ N', ∀ z' ∈ N', φ z = φ z') ∧
-      ∀ j, b ≤ j → (N'.image (F j)).card ^ (m + 1) ≤ Num.P j := by
+      ∀ j, b ≤ j → (N'.image (F j)).card ^ (m + 1) ≤ Num.k j := by
   obtain ⟨N', hN', h, hc', ⟨a, ha⟩, hf⟩ := h c (fun z ↦ code (N.image φ) (φ z))
     (fun j z ↦ if b ≤ j then code (N.image (F j)) (F j z) else 0) hc
     (fun z ↦ code_lt (base_pos _ _) hφ _) (fun j z ↦ by
@@ -146,7 +146,7 @@ theorem Nor.unions {r β : ℕ} (h : Nor (m + 1) β V) (hr : r + 3 ≤ m) (hU : 
     ∃ V' ⊆ V, Nor m β V' ∧ (∃ a, ∀ z ∈ V', ∀ x ∈ z, c x = a) ∧
       (∀ u ∈ U, ∀ z ∈ V', ∀ z' ∈ V', p (z ∪ u) = p (z' ∪ u)) ∧
       (∀ u ∈ U, ∀ j < β, ∀ z ∈ V', ∀ z' ∈ V', f j (z ∪ u) = f j (z' ∪ u)) ∧
-      ∀ u ∈ U, ∀ j, β ≤ j → (V'.image fun z ↦ f j (z ∪ u)).card ^ (m + 1) ≤ Num.P j := by
+      ∀ u ∈ U, ∀ j, β ≤ j → (V'.image fun z ↦ f j (z ∪ u)).card ^ (m + 1) ≤ Num.k j := by
   classical
   let g (i : ℕ) (z : Finset ℕ) : ℕ := i.casesOn (p z) fun j ↦ f j z
   have hg (i : ℕ) (hi : i < β + 1) (z : Finset ℕ) : g i z < base r β := by

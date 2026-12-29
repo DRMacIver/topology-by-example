@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Bounds.Agreement
 public import TopologyByExample.Forcing.Proper.ChainCondition
+public import TopologyByExample.Forcing.ProperIteration.Lift
+public import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # A graph between horizontal lifts

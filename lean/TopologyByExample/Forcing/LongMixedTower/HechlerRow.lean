@@ -19,8 +19,8 @@ supports in `ω₂` steps. The Cohen reals form an eventually splitting sequence
 keeps. The bounding number and the covering number of the meagre ideal are `ℵ₂`. The tower families
 of the first model remain.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -48,17 +48,18 @@ namespace LongMixedTower
 
 open UniverseProfile TowerFamily CompactnessFails
 
-/-- A model of `𝔠 = 2^ℵ₁ = ℵ₂` with an eventually splitting sequence, which is a ccc extension of a
-model of `𝔱 = 𝔠 = ℵ₂`, with a Souslin tree which has the pair property in all extensions with the
-same `ℵ₁` in which it is a Souslin tree. -/
-theorem exists_splitting_ground : ∃ M₀ M : CTM.{u}, KeepsCardinals M₀ M ∧
-    TowerNumberEqContinuumIn M₀.carrier ∧ ¬ CHIn M₀.carrier ∧
-    ContinuumEqAleph2In M.carrier ∧ PowerAleph1EqContinuumIn M.carrier ∧
-    (∃ A ∈ M.carrier, EventuallySplits M.carrier A (aleph1In M.carrier)) ∧
-    ∃ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W ∧
-      ∀ (K : Set ZFSet.{u}) [TransitiveModel K], M.carrier ⊆ K →
-        aleph1In K = aleph1In M.carrier → IsBinarySouslinTreeIn K W → SouslinPairIn K := by
-  obtain ⟨M, ⟨W, hW, hWT, hN⟩, hc, hp, hMA, hCH, -, -⟩ := exists_ctm_sigmaCentred_souslinPair.{u}
+/-- Adding `ℵ₁` Cohen reals gives an eventually splitting sequence and preserves both the
+cardinal arithmetic and all binary Souslin trees. -/
+theorem exists_splitting_extension (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
+    (hp : PowerAleph1EqContinuumIn M.carrier) :
+    ∃ (P : ForcingPoset M.carrier) (G : Set ZFSet.{u}) (hG : IsGeneric P G),
+      HasCCC M.carrier P ∧
+      ContinuumEqAleph2In (M.extend P hG).carrier ∧
+      PowerAleph1EqContinuumIn (M.extend P hG).carrier ∧
+      (∃ A ∈ (M.extend P hG).carrier,
+        EventuallySplits (M.extend P hG).carrier A (aleph1In (M.extend P hG).carrier)) ∧
+      ∀ S ∈ M.carrier, IsBinarySouslinTreeIn M.carrier S →
+        IsBinarySouslinTreeIn (M.extend P hG).carrier S := by
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   let P := cohenPoset M.carrier (aleph1In M.carrier) h1
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
@@ -70,10 +71,26 @@ theorem exists_splitting_ground : ∃ M₀ M : CTM.{u}, KeepsCardinals M₀ M �
   obtain ⟨hcG, hpG⟩ := continuum_of_ccc M P hccc hs hc hp hG
   obtain ⟨A, hA, hAs⟩ := SplittingCompacta.cohenPoset_exists_eventuallySplits M hG
   have e1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
+  exact ⟨P, G, hG, hccc, hcG, hpG, ⟨A, hA, e1.symm ▸ hAs⟩,
+    fun _ ↦ cohenPoset_preserves_binarySouslinTree M h1 hG⟩
+
+/-- A model of `𝔠 = 2^ℵ₁ = ℵ₂` with an eventually splitting sequence, which is a ccc extension of a
+model of `𝔱 = 𝔠 = ℵ₂`, with a Souslin tree which has the pair property in all extensions with the
+same `ℵ₁` in which it is a Souslin tree. -/
+theorem exists_splitting_ground : ∃ M₀ M : CTM.{u}, KeepsCardinals M₀ M ∧
+    TowerNumberEqContinuumIn M₀.carrier ∧ ¬ CHIn M₀.carrier ∧
+    ContinuumEqAleph2In M.carrier ∧ PowerAleph1EqContinuumIn M.carrier ∧
+    (∃ A ∈ M.carrier, EventuallySplits M.carrier A (aleph1In M.carrier)) ∧
+    ∃ W ∈ M.carrier, IsBinarySouslinTreeIn M.carrier W ∧
+      ∀ (K : Set ZFSet.{u}) [TransitiveModel K], M.carrier ⊆ K →
+        aleph1In K = aleph1In M.carrier → IsBinarySouslinTreeIn K W → SouslinPairIn K := by
+  obtain ⟨M, ⟨W, hW, hWT, hN⟩, hc, hp, hMA, hCH, -, -⟩ := exists_ctm_sigmaCentred_souslinPair.{u}
+  obtain ⟨P, G, hG, hccc, hcG, hpG, hAs, hTree⟩ := exists_splitting_extension M hc hp
+  have e1 := ccc_aleph1In_eq M P hccc hG
   have hsub : M.carrier ⊆ (M.extend P hG).carrier := subset_genericExtension P hG.one_mem
   exact ⟨M, M.extend P hG, keepsCardinals_of_ccc M _ hccc hG,
-    towerNumberEqContinuumIn_of_martin hMA, hCH, hcG, hpG, ⟨A, hA, e1.symm ▸ hAs⟩,
-    W, hsub hW, cohenPoset_preserves_binarySouslinTree M h1 hG hW hWT,
+    towerNumberEqContinuumIn_of_martin hMA, hCH, hcG, hpG, hAs,
+    W, hsub hW, hTree W hW hWT,
     fun K _ hK h1 hT ↦ hN K (hsub.trans hK) (h1.trans e1) hT⟩
 
 /-- **The long iteration of Hechler forcing.** Over a model of `𝔠 = 2^ℵ₁ = ℵ₂` with an eventually

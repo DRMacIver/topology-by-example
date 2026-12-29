@@ -8,6 +8,9 @@ module
 public import TopologyByExample.Forcing.Capture.Interface.CalendarRuns
 public import TopologyByExample.Forcing.Capture.Iteration.Wide.LocalCovering
 public import TopologyByExample.Forcing.Capture.Interface.LocalNoTree
+public import TopologyByExample.Forcing.Capture.Models.Result
+import TopologyByExample.Forcing.Capture.Frame.Patterns.Chain
+import TopologyByExample.Forcing.Capture.Iteration.Schedule.Continuum
 
 /-!
 # Local rules for a common calendar
@@ -77,16 +80,33 @@ theorem outcomes :
   intro i hi h₀ G hg f s y hy hsub _ he
   exact @(r.serve i hi h₀ _ hg f s y hy hsub he).2
 
-/-- Choose the two generics after running the ground recursion. -/
-theorem model (hz : Z ∈ M.carrier) :
-    ∃ N : CTM.{u}, Nonempty (CTM.History M N) ∧ Runs M.carrier N.carrier R ∧
-      MeagreCoveringEqAleph1In N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier := by
+/-- The choices of the generics, the cardinal bounds and the localisation are common
+to the two calendars. The calculation of the profile may also use the sign rows. -/
+theorem model (hz : Z ∈ M.carrier) {v : UniverseProfile} (hv : v.ch = false)
+    (profile : ∀ {G H f} {hg : IsGeneric (prep (aleph2In_mem (M := M.carrier)) true) G}
+      (s : LocalizedSequence hg isOrdinal_aleph2In α B Z X f) (hh : IsGeneric s.iter.poset H),
+      let V := ((M.extend _ hg).extend _ hh).carrier
+      Runs M.carrier V R → MeagreCoveringEqAleph1In V → ¬ ExistsBinarySouslinTreeIn V →
+        v.Holds V) : ∃ N : CTM.{u}, CaptureResult M N v := by
   let P := prep (aleph2In_mem (M := M.carrier)) true
   obtain ⟨G, hg, -⟩ := exists_generic M P P.one_mem_P
   obtain ⟨f, s⟩ := r.toLocalRules.sequence hb hx hf hl hz hg
   obtain ⟨H, hh, -⟩ := exists_generic (M.extend _ hg) s.iter.poset s.iter.poset.one_mem_P
-  exact ⟨_, ⟨.cons (.ofGeneric M P hg) (.cons (.ofGeneric _ s.iter.poset hh) (.nil _))⟩,
-    r.outcomes hb hx hf hl h hCH s hh⟩
+  obtain ⟨hr, hc, ht⟩ := r.outcomes hb hx hf hl h hCH s hh
+  have hp := profile s hh hr hc ht
+  have hfix := (show ClosedOver M (M.extend _ hg) from
+    ⟨_, chain_prep aleph2In_mem, _, hg, rfl⟩).fixed
+  refine ⟨_, hp, ⟨.cons (.ofGeneric M P hg) (.cons (.ofGeneric _ s.iter.poset hh) (.nil _))⟩,
+    ?_, ?_, fun he ↦ (Bool.false_ne_true (he.symm.trans (hp.souslinHypothesis.mpr ht))).elim⟩
+  · have hκ : (widePlan hg isOrdinal_aleph2In).κ = aleph2In (M.extend _ hg).carrier :=
+      (aleph2CC_and_countablyClosed_preserves_alephNat M P (prep_closed aleph2In_mem true)
+        (prep_cc hCH aleph2In_mem true) hg 2).symm
+    exact ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
+      aleph1In_mem fun h ↦ Bool.false_ne_true (hv.symm.trans (hp.ch.mpr h)),
+      s.iter.continuum_upper hκ (hfix.ch hCH) s.localizing.here.ccc hh⟩
+  · exact (hfix.localizesIn (s.localizing.prefixLocalizes H hh)).oneBoundLocalizationIn
+      (hfix.sub.trans (subset_genericExtension _ hh.one_mem)) hCH
+      ((ccc_aleph1In_eq _ _ s.localizing.here.ccc hh).trans hfix.aleph1)
 
 end CalendarRules
 

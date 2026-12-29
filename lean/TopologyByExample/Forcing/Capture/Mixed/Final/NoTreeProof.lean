@@ -550,6 +550,7 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
       T ∈ CaptureMarks.targets (ForcingPoset.over (W := ((L₁.world hH_a).extend _ g₁).carrier)
         (L₁.patternsAt hH_a) (subset_genericExtension _ g₁.one_mem)) := by
     intro _ _ he _ _ hm; subst he; exact hm
+  have ht := hcast hJ_a_eq hJ_a (hJ_a_eq ▸ hJ_a) (hmark (hJ_a_eq ▸ hJ_a))
   exact (CaptureMarks.sound ((hX₁.preserved haδ).keeps hH_a _ hJ_a)).destroys hK_m' hsub_ext
     (by
       have h1a : aleph1In ((sd.toSource.layout hg).world hH_κ).carrier =
@@ -558,6 +559,6 @@ theorem case_marked_destroys {hP : PowerBase M} (sd : SourceData hP) {G : Set ZF
           aleph1In N₁.carrier := h1_Wa
       exact h1_final.trans (h1a.trans (h1b.symm.trans
         ((hX₁.preserved haδ).quiet hH_a _ hJ_a).aleph1.symm)))
-    (hcast hJ_a_eq hJ_a (hJ_a_eq ▸ hJ_a) (hmark (hJ_a_eq ▸ hJ_a))) hT_final
+    ht (CaptureMarks.mem_targets.mp ht).2 hT_final
 
 end TopologyByExample.Forcing.CaptureFinal

@@ -52,12 +52,11 @@ theorem Promise.refine (h : Promise P A Z) (hg : IsGeneric P G)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier}
 
-/-- Reading a conditional promise in the generic extension gives an
-ordinary promise. -/
-theorem Promise.read (h : Promise P A Z) (hp : Sound P A) (hg : IsGeneric P G) :
+/-- If the labels remain Souslin, a conditional promise reads as an ordinary promise. -/
+theorem Promise.read (h : Promise P A Z) (hp : Sound P A) (hg : IsGeneric P G)
+    (hA : A ⊆ trees (M.extend _ hg).carrier) :
     eval (space M.carrier) Z G ∈ proms (M.extend _ hg).carrier := by
   have hw := ccc_aleph1In_eq _ _ hp.ccc hg
-  have hA := hp.survives _ hg
   have hval {α t} (he : ZFSet.pair α t ∈ eval (space M.carrier) Z G) :
       α ∈ aleph1In M.carrier ∧ t ∈ fins (M.extend _ hg).carrier ∧ Level t α := by
     obtain ⟨p, _, he⟩ := h.toCode.eval_iff.mp he

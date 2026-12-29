@@ -167,8 +167,7 @@ theorem exists_row_book {S : ZFSet.{u}} (hS : IsGroundNodes M.carrier S) (hGCH :
             simp only [hPe]
             exact hn
           have hs : B'.rel hα K ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) := by
-            unfold Book.rel fsEvalRel
-            exact ZFSet.sep_subset
+            exact B'.rel_subset hα K
           exact (he _ _ _).mpr ⟨hs, (B'.good_iff hα).mp hg K hK,
             fun h ↦ (hn h).elim, fun _ ↦ h2 K hK hrK⟩
       exact ⟨B', h1, h2, h3⟩

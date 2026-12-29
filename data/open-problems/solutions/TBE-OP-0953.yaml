@@ -1,13 +1,34 @@
 problem_id: TBE-OP-0953
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.not_op0953"
-forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
-points: 30
-notes: >-
-  The normal nonmetrizable Moore plane in Model 7a embeds as a set into the real plane and thus has size at most the continuum. Consistency of metrizability for every such space remains open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.not_op0953"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 30
+    notes: >-
+      The normal nonmetrizable Moore plane in Model 7a embeds as a set into the real plane and thus has size at most the continuum. Consistency of metrizability for every such space remains open.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op0953
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+    points: 0
+    points_waived: true
+    notes: >-
+      Consistently yes, relative to a supercompact cardinal. After adding supercompact many
+      Cohen reals, every normal first countable space is collectionwise normal
+      (FiniteControl.isCollectionwiseNormal, formalised by Deklan Webster), so every normal
+      Moore space is metrizable by Bing's theorem, whatever its size. With the Q-set example
+      in Model 7a this settles both sides of the formal statement. Tall's 1990 problem list
+      credits Nyikos and Dow, Tall and Weiss with a proof from a weakly compact cardinal. The
+      source asks for consistency without large cardinals, which this does not address. The
+      points are waived since this is a short corollary of Webster's theorem.

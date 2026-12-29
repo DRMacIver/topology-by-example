@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.TowerQSet.Step
 import TopologyByExample.Forcing.HechlerQSet.Preserve
 import TopologyByExample.Forcing.HechlerQSet.Slim
 import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.TowerQSet.Splitting
 
@@ -120,13 +121,8 @@ theorem exists_stems_extension (s : Prop) (M : CTM.{u}) (hGCH : GCHIn M.carrier)
   have hS := not_splittingNumberEqAleph1In M hCH hb hbf hA (fun α hα K hK ↦ hstage α _ K hK)
     hcofP hG
   have hnCH : ¬ CHIn N := fun h ↦ hBn (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  refine ⟨⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, ht, hS, hBn, hC,
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
+  refine ⟨hc₂, hp₁, ht, hS, hBn, hC,
     Avoid.existsQSetIn M hb hbf hB (fun T R h ↦ h.2.refl) hsep hG,
     fun h ↦ Avoid.not_existsBinarySouslinTreeIn hb hbf h hhit hG, fun h ↦ ?_⟩
   by_contra hns

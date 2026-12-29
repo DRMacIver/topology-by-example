@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3014
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Waerden.not_product_closed
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH construct a van der Waerden ideal ultrafilter u with no uniform bound on
+  progression lengths across maps. For each n a map gₙ sends every member of u to a set
+  containing an (n+1)-term arithmetic progression. On the tensor square use the first
+  coordinate n to select gₙ on the second coordinate. Every member then has image containing
+  arbitrarily long arithmetic progressions, so the square fails the ideal condition. The
+  positive consistency direction is not formalised here. It holds vacuously in a published
+  model with no I-ultrafilters for any F_σ ideal I (Cancino-Manríquez, Trans. AMS 375, 2022).

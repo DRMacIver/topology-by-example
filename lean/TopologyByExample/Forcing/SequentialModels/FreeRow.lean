@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.BorelGuesses.Steps
+public import TopologyByExample.Forcing.DenseChains.Souslin
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
@@ -23,10 +25,11 @@ greater than `ℵ₁`, there are no Souslin tree and no uncountable `Q`-set, and
 relation of being far between sets of natural numbers has a free sequence of length `ω₁`. Under
 these statements completely normal compact Hausdorff spaces are sequentially compact. Miller
 grouping, the colouring principle, the separation and unpredictability principles and the
-principle of free or bounded sets hold in the same model.
+principle of free or bounded sets hold in the same model. The branch extension also misses
+Borel guesses, keeps a large tower family and admits chains meeting dense families.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -45,16 +48,16 @@ theorem exists_all_large_noTree_free :
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
       MillerGroupingIn N.carrier ∧ ColouringPrincipleIn N.carrier ∧
       SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
-      FreeOrBoundedIn N.carrier := by
+      FreeOrBoundedIn N.carrier ∧ BorelGuessesMissedIn N.carrier ∧
+      TowerFamily.LargeTowerFamilyIn N.carrier ∧ DenseChain.PrincipleIn N.carrier := by
   obtain ⟨V, S, hS, hT, hco, hMA, hCH, hc, hp, hfree⟩ :=
     NamedOrder.exists_ctm_martinAxiomFor_free.{u}
   have hMAs : MartinAxiomAleph1SigmaCentredIn V.carrier := fun Q hQ ↦
     hMA Q (prod_hasCCC_of_sigmaCentred Q _ hQ (souslinTreePoset_hasCCC S hS hT))
   have hSC := ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMAs hc
+  have htc := TowerFamily.towerNumberEqContinuumIn_of_martin hSC
   have ht : ¬ TowerNumberEqAleph1In V.carrier := fun h ↦
-    not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h
-      (pseudoIntersectionNumberEqContinuumIn_implies_towerNumberEqContinuumIn
-        (martinAxiomSigmaCentredIn_implies_pseudoIntersectionNumberEqContinuumIn hSC))
+    not_chIn_and_towerNumberEqAleph1In_implies_not_towerNumberEqContinuumIn hCH h htc
   obtain ⟨G, hG, -⟩ := exists_generic V (souslinTreePoset S hS hT) (ForcingPoset.one_mem_P _)
   obtain ⟨hL, h⟩ := holds_withoutTree_souslinTree (s := false) hS hT hc hp
     (iff_of_false Bool.false_ne_true
@@ -66,6 +69,7 @@ theorem exists_all_large_noTree_free :
   exact ⟨_, h, hL.continuumEqAleph2In hc, hfree G hG,
     hVN.treeStep.millerGroupingIn_iff.mpr (millerGroupingIn_of_not_towerNumberEqAleph1In ht),
     colouringPrincipleIn_extend hco hMA hG, hVN.separationPrincipleIn,
-    hVN.unpredictabilityPrincipleIn, CoherentTree.freeOrBoundedIn_extend V hS hT hco hMA hG⟩
+    hVN.unpredictabilityPrincipleIn, CoherentTree.freeOrBoundedIn_extend V hS hT hco hMA hG,
+    hVN.borelGuessesMissedIn, DenseChain.of_treeExtension hVN htc hc⟩
 
 end TopologyByExample.Forcing.UniverseProfile

@@ -136,7 +136,7 @@ theorem size_le (r b : ℕ) : size r b ≤ base (4 * r + 1) b := by
 
 /-- Powers of the sizes of systems are smaller than the numbers of points. -/
 theorem size_pow_le {r b j : ℕ} (hb : 6 * r + 6 ≤ b) (hj : b ≤ j) :
-    (size r b ^ 2 * (j + 1)) ^ (2 * r + 2) ≤ Num.P j := by
+    (size r b ^ 2 * (j + 1)) ^ (2 * r + 2) ≤ Num.k j := by
   have h1 : size r b ≤ Num.C j :=
     calc size r b ≤ base (4 * r + 1) b := size_le r b
       _ ≤ base b b := base_mono_left (by omega) b
@@ -149,6 +149,5 @@ theorem size_pow_le {r b j : ℕ} (hb : 6 * r + 6 ≤ b) (hj : b ≤ j) :
     _ = Num.C j ^ (6 * r + 6) := by rw [← pow_succ, ← pow_mul]; congr 1; ring
     _ ≤ Num.m j := Nat.pow_le_pow_right (by omega) (by omega)
     _ ≤ Num.k j := m_le_k j
-    _ ≤ _ := Nat.lt_two_pow_self.le
 
 end TopologyByExample.Forcing.FiniteNorm

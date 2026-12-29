@@ -239,7 +239,8 @@ theorem exists_sum_width (E : ℕ → ℕ) (c : ℕ) : ∃ E', (∀ e < c, E e �
     · rw [Finset.sum_range_succ]
       exact (Nat.add_le_add_right (h2 q (((le_max_left _ _).trans h3).trans hq)) _).trans (h4 q hq)
 
-private theorem weight_comb_le {ts : List Test} {x : ℝ≥0∞}
+/-- Combining tests of weight at most `x` costs at most `x` per test. -/
+theorem weight_comb_le {ts : List Test} {x : ℝ≥0∞}
     (h : ∀ t ∈ ts, weight {s | s ∈ t.1} ≤ x) : weight {s | s ∈ (comb ts).1} ≤ ts.length * x := by
   induction ts with
   | nil => simp [comb, weight]
@@ -251,7 +252,8 @@ private theorem weight_comb_le {ts : List Test} {x : ℝ≥0∞}
     exact (weight_union_le _ _).trans (add_le_add (h t (by simp))
       (ih fun t' ht' ↦ h t' (List.mem_cons_of_mem _ ht')))
 
-private theorem encard_comb_le {q : ℕ} {w : Str} {E : ℕ → ℕ} {ts : List Test}
+/-- The sum of the permitted widths bounds every fibre of the combined test. -/
+theorem encard_comb_le {q : ℕ} {w : Str} {E : ℕ → ℕ} {ts : List Test}
     (h : ∀ (e : ℕ) t, ts[e]? = some t → (fib t q w).encard ≤ maxWidth (E e) q) :
     (fib (comb ts) q w).encard ≤ (∑ e ∈ Finset.range ts.length, maxWidth (E e) q : ℕ) := by
   induction ts using List.reverseRecOn with

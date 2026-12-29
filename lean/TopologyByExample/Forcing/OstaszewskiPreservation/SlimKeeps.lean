@@ -65,7 +65,7 @@ theorem keeps_iff_noBad {α : ZFSet.{u}} (hα : B.Index α) {K : Set ZFSet.{u}}
     Keeps (M.extend _ hK).carrier T (aleph1In M.carrier) X ↔
       NoBad (M.extend _ hK).carrier T X (aleph1In M.carrier) := by
   unfold Keeps
-  rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ hα) hK]
+  rw [ccc_aleph1In_eq M _ (B.hasCCC hα) hK]
   exact Iff.rfl
 
 /-- A `σ`-centred stage keeps the system where it is dense. -/
@@ -107,7 +107,8 @@ theorem not_existsBinarySouslinTreeIn_of_slimKeeps {Ψ : Set ZFSet.{u} → (ℕ 
     (fun h1 π hπ l _ hπf hπ0 hπs hlπ ↦ (hΨi _ _ _ _).mpr
       ⟨Avoid.slim_of_poset (hQk.hasCCC hTs) hQt hπ hπf hπ0 hπs hlπ, by
         have hk := hQk.pullback aleph1In_mem Q.P_mem hπ hπf hπs hlπ
-        rw [h1] at hk ⊢
+        rw [ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG] at hk
+        rw [h1]
         exact (keeps_iff_noBad B.index_top hG).mp hk⟩) h𝒟 h𝒟i h𝒟d
   exact hno H hH hHQ hHd hHm
 

@@ -12,19 +12,21 @@ import TopologyByExample.Theorems.ForcingBaseTwin092
 import TopologyByExample.Theorems.Morita.Hurewicz
 
 /-!
-# Partitions of the unit interval into `ℵ₁` closed sets
+# Partitions of compact metrizable spaces into `ℵ₁` closed sets
 
-If the unit interval is a union of `ℵ₁` disjoint nonempty closed sets then `𝔡 = ℵ₁`. Remove the
-open set of points with a neighbourhood meeting only countably many pieces. In the compact set
+If a compact metrizable space is a union of `ℵ₁` disjoint nonempty closed sets then `𝔡 = ℵ₁`.
+Remove the open set of points with a neighbourhood meeting only countably many pieces. In the set
 `F` that remains every piece has empty interior. Remove from `F` countably many pieces with dense
 union. What is left is a Polish space no nonempty open subset of which has compact closure in it,
-so it contains a closed copy of `ℕ → ℕ`, which is thus covered by `ℵ₁` compact sets.
+so it contains a closed copy of `ℕ → ℕ`. Intersecting the pieces with this copy gives a partition
+of Baire space by compact sets. Keeping disjointness allows us to transfer the partition to
+other spaces.
 
 Such a partition exists if some space of size `ℵ₁` with the cofinite topology has a nonconstant
 path. The fibres of the path are closed, and by Sierpiński's theorem there are uncountably many.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -41,12 +43,28 @@ private theorem exists_bound {K : Set (ℕ → ℕ)} (hK : IsCompact K) :
   choose g hg using fun n ↦ (hK.image (continuous_apply n)).bddAbove
   exact ⟨g, fun f hf n ↦ hg n (mem_image_of_mem _ hf)⟩
 
-/-- If a nonempty compact metrizable space is the disjoint union of at most `ℵ₁` closed sets with
-empty interior, then `𝔡 ≤ ℵ₁`. -/
-theorem dominatingNumber_le_of_nowhereDense_partition {F : Type} [TopologicalSpace F]
+/-- Baire space has a partition into at most `ℵ₁` compact sets, allowing an empty piece. -/
+@[expose] def BaireCompactPartition : Prop :=
+  ∃ K : Set (Set (ℕ → ℕ)), #K ≤ ℵ₁ ∧ (∀ s ∈ K, IsCompact s) ∧
+    K.PairwiseDisjoint id ∧ ⋃₀ K = Set.univ
+
+/-- The bounds for the pieces form a dominating family. -/
+theorem BaireCompactPartition.dominatingNumber_le (h : BaireCompactPartition) :
+    dominatingNumber ≤ ℵ₁ := by
+  obtain ⟨S, hc, hS, _, hu⟩ := h
+  choose g hg using fun s : S ↦ exists_bound (hS s s.property)
+  have hdom : IsDominating (range g) := fun f ↦ by
+    obtain ⟨s, hs, hfs⟩ := mem_sUnion.mp (hu ▸ mem_univ f)
+    exact ⟨_, ⟨⟨s, hs⟩, rfl⟩, .of_forall (hg ⟨s, hs⟩ f hfs)⟩
+  refine (csInf_le' ⟨_, hdom, rfl⟩ : dominatingNumber ≤ #(range g)).trans ?_
+  exact mk_range_le.trans hc
+
+/-- If all pieces have empty interior, remove countably many with dense union and pull the
+remaining pieces back to a closed copy of Baire space. -/
+theorem baireCompactPartition_of_nowhereDense {F : Type} [TopologicalSpace F]
     [CompactSpace F] [MetrizableSpace F] [Nonempty F] {S : Set (Set F)}
     (hS : ∀ s ∈ S, IsClosed s ∧ interior s = ∅) (hd : S.PairwiseDisjoint id)
-    (hu : ⋃₀ S = Set.univ) (hc : #S ≤ ℵ₁) : dominatingNumber ≤ ℵ₁ := by
+    (hu : ⋃₀ S = Set.univ) (hc : #S ≤ ℵ₁) : BaireCompactPartition := by
   have : PolishSpace F := by
     let := metrizableSpaceMetric F
     infer_instance
@@ -86,36 +104,47 @@ theorem dominatingNumber_le_of_nowhereDense_partition {F : Type} [TopologicalSpa
       obtain ⟨y, hyO, hyD⟩ := hDd.inter_open_nonempty O hO ⟨x, hxO⟩
       obtain ⟨z, -, hz⟩ := hOL hyO
       exact hGD y hyD (hz ▸ z.property)
-  have hbound (s : S) : ∃ g : ℕ → ℕ, ∀ f, (e f : F) ∈ s.val → ∀ n, f n ≤ g n := by
-    by_cases hs : s.val ∈ 𝒦
-    · exact ⟨0, fun f hf ↦ (mem_iInter₂.mp (e f).property _ hs hf).elim⟩
-    · have hsG : s.val ⊆ G := fun x hx ↦ mem_iInter₂.mpr fun t ht hxt ↦
-        hs (hd.elim_set s.property ht.1 x hx hxt ▸ ht)
-      have hcomp : IsCompact (Subtype.val ⁻¹' s.val : Set G) := by
+  let f : (ℕ → ℕ) → F := fun x ↦ e x
+  refine ⟨(fun s ↦ f ⁻¹' s) '' S, mk_image_le.trans hc, ?_, ?_, ?_⟩
+  · rintro _ ⟨s, hs, rfl⟩
+    by_cases h : s ∈ 𝒦
+    · have : f ⁻¹' s = ∅ := eq_empty_of_forall_notMem fun x hx ↦
+        mem_iInter₂.mp (e x).property _ h hx
+      change IsCompact (f ⁻¹' s)
+      rw [this]
+      exact isCompact_empty
+    · have hsG : s ⊆ G := fun x hx ↦ mem_iInter₂.mpr fun t ht hxt ↦
+        h (hd.elim_set hs ht.1 x hx hxt ▸ ht)
+      have hcomp : IsCompact (Subtype.val ⁻¹' s : Set G) := by
         rw [Subtype.isCompact_iff, image_preimage_eq_of_subset (by simpa using hsG)]
-        exact (hS s s.property).1.isCompact
-      obtain ⟨g, hg⟩ := exists_bound (he.isCompact_preimage hcomp)
-      exact ⟨g, fun f hf ↦ hg f hf⟩
-  choose g hg using hbound
-  have hdom : IsDominating (range g) := fun f ↦ by
-    obtain ⟨s, hs, hfs⟩ := mem_sUnion.mp (hu ▸ mem_univ (e f : F))
-    exact ⟨_, ⟨⟨s, hs⟩, rfl⟩, .of_forall (hg ⟨s, hs⟩ f hfs)⟩
-  refine (csInf_le' ⟨_, hdom, rfl⟩ : dominatingNumber ≤ #(range g)).trans ?_
-  exact mk_range_le.trans hc
+        exact (hS s hs).1.isCompact
+      exact he.isCompact_preimage hcomp
+  · rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ hst
+    exact (hd hs ht fun h ↦ hst (h ▸ rfl)).preimage f
+  · refine eq_univ_of_forall fun x ↦ ?_
+    obtain ⟨s, hs, hx⟩ := mem_sUnion.mp (hu ▸ mem_univ (f x))
+    exact ⟨_, ⟨s, hs, rfl⟩, hx⟩
 
-/-- A partition of the unit interval into `ℵ₁` nonempty closed sets implies `𝔡 = ℵ₁`. -/
-theorem IntervalAlephOnePartition.dominatingNumber_eq
-    (h : IntervalAlephOnePartition) : dominatingNumber = ℵ₁ := by
-  obtain ⟨S, hc, hS, hd, hu⟩ := h
-  refine le_antisymm ?_ CardinalCharacteristics.aleph_one_le_dominatingNumber
-  let meets (V : Set I) : Set (Set I) := {s ∈ S | (s ∩ V).Nonempty}
-  let 𝒱 : Set (Set I) := {V ∈ countableBasis I | (meets V).Countable}
-  have h𝒱 : 𝒱.Countable := (countable_countableBasis I).mono (sep_subset _ _)
+/-- A partition into at most `ℵ₁` nowhere dense closed sets gives a small dominating family. -/
+theorem dominatingNumber_le_of_nowhereDense_partition {F : Type} [TopologicalSpace F]
+    [CompactSpace F] [MetrizableSpace F] [Nonempty F] {S : Set (Set F)}
+    (hS : ∀ s ∈ S, IsClosed s ∧ interior s = ∅) (hd : S.PairwiseDisjoint id)
+    (hu : ⋃₀ S = Set.univ) (hc : #S ≤ ℵ₁) : dominatingNumber ≤ ℵ₁ :=
+  (baireCompactPartition_of_nowhereDense hS hd hu hc).dominatingNumber_le
+
+/-- Every partition of a compact metrizable space into `ℵ₁` nonempty closed sets gives
+a partition of Baire space into at most `ℵ₁` compact sets. -/
+theorem baireCompactPartition_of_closed {X : Type} [TopologicalSpace X] [CompactSpace X]
+    [MetrizableSpace X] {S : Set (Set X)} (hc : #S = ℵ₁) (hS : ∀ s ∈ S, IsClosed s ∧ s.Nonempty)
+    (hd : S.PairwiseDisjoint id) (hu : ⋃₀ S = Set.univ) : BaireCompactPartition := by
+  let meets (V : Set X) : Set (Set X) := {s ∈ S | (s ∩ V).Nonempty}
+  let 𝒱 : Set (Set X) := {V ∈ countableBasis X | (meets V).Countable}
+  have h𝒱 : 𝒱.Countable := (countable_countableBasis X).mono (sep_subset _ _)
   have hUc : (meets (⋃₀ 𝒱)).Countable := by
     refine (h𝒱.biUnion fun V hV ↦ hV.2).mono ?_
     rintro s ⟨hs, x, hxs, V, hV, hxV⟩
     exact mem_biUnion hV ⟨hs, x, hxs, hxV⟩
-  let F : Set I := (⋃₀ 𝒱)ᶜ
+  let F : Set X := (⋃₀ 𝒱)ᶜ
   have hF : IsClosed F :=
     (isOpen_sUnion fun V (hV : V ∈ 𝒱) ↦ isOpen_of_mem_countableBasis hV.1).isClosed_compl
   have hSc : ¬S.Countable := fun h ↦ by
@@ -128,12 +157,12 @@ theorem IntervalAlephOnePartition.dominatingNumber_eq
     exact ⟨hs, x, hx, of_not_not fun h ↦ hn ⟨x, h⟩⟩
   have : CompactSpace F := isCompact_iff_compactSpace.mp hF.isCompact
   let T : Set (Set F) := (fun s ↦ Subtype.val ⁻¹' s) '' S
-  refine dominatingNumber_le_of_nowhereDense_partition (F := F) (S := T) ?_ ?_ ?_ ?_
+  refine baireCompactPartition_of_nowhereDense (F := F) (S := T) ?_ ?_ ?_ ?_
   · rintro _ ⟨s, hs, rfl⟩
     refine ⟨(hS s hs).1.preimage continuous_subtypeVal, not_nonempty_iff_eq_empty.mp ?_⟩
     rintro ⟨x, hx⟩
     obtain ⟨W, hW, hWs⟩ := (mem_nhds_induced _ _ _).mp (mem_interior_iff_mem_nhds.mp hx)
-    obtain ⟨V, hV, hxV, hVW⟩ := (isBasis_countableBasis I).mem_nhds_iff.mp hW
+    obtain ⟨V, hV, hxV, hVW⟩ := (isBasis_countableBasis X).mem_nhds_iff.mp hW
     refine x.property ⟨V, ⟨hV, (hUc.insert s).mono ?_⟩, hxV⟩
     rintro t ⟨ht, y, hyt, hyV⟩
     by_cases hy : y ∈ ⋃₀ 𝒱
@@ -142,9 +171,16 @@ theorem IntervalAlephOnePartition.dominatingNumber_eq
   · rintro _ ⟨s, hs, rfl⟩ _ ⟨t, ht, rfl⟩ hst
     exact (hd hs ht fun h ↦ hst (h ▸ rfl)).preimage _
   · refine eq_univ_of_forall fun x ↦ ?_
-    obtain ⟨s, hs, hx⟩ := mem_sUnion.mp (hu ▸ mem_univ (x : I))
+    obtain ⟨s, hs, hx⟩ := mem_sUnion.mp (hu ▸ mem_univ (x : X))
     exact ⟨_, ⟨s, hs, rfl⟩, hx⟩
   · simpa using mk_image_le.trans hc.le
+
+/-- A partition of the unit interval into `ℵ₁` nonempty closed sets implies `𝔡 = ℵ₁`. -/
+theorem IntervalAlephOnePartition.dominatingNumber_eq
+    (h : IntervalAlephOnePartition) : dominatingNumber = ℵ₁ := by
+  obtain ⟨S, hc, hS, hd, hu⟩ := h
+  exact le_antisymm (baireCompactPartition_of_closed hc hS hd hu).dominatingNumber_le
+    CardinalCharacteristics.aleph_one_le_dominatingNumber
 
 /-- A nonconstant path in a space of size `ℵ₁` with the cofinite topology gives a partition of the
 unit interval into `ℵ₁` nonempty closed sets. -/

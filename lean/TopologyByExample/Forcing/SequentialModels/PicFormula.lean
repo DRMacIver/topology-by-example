@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.CanjarIteration.Definable
 public import TopologyByExample.Forcing.Constructible.Hierarchy
-public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.ProperIteration.Coordinate
 import TopologyByExample.Forcing.Definability.PureNotions
 
 /-!
@@ -18,8 +18,8 @@ the isomorphism condition. The only difficulty is that the condition speaks abou
 submodels, whose definition quantifies over all formulas. We use the satisfaction relation of a set,
 which belongs to each transitive model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -202,37 +202,57 @@ def MovesF (P le K₁ K₂ h : ZFSet.{u}) : Prop :=
     ∀ a ∈ K₁, a ∈ P → ∀ b ∈ K₂, ZFSet.pair a b ∈ h → ∀ v ∈ P, ZFSet.pair v q ∈ le →
       ZFSet.pair v a ∈ le → ZFSet.pair v b ∈ le
 
-/-- **The formula for the isomorphism condition.** -/
-def PicF (T : Set ZFSet.{u}) (P le : ZFSet.{u}) : Prop :=
+/-- Quantification over isomorphisms of nonempty countable elementary submodels. -/
+def ForIsoF (T : Set ZFSet.{u}) (R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) :
+    Prop :=
   ∀ w ∈ T, w = ZFSet.omega → ∀ θ ∈ T, ∀ H ∈ T, ∀ K₁ ∈ T, ∀ K₂ ∈ T, ∀ h ∈ T,
     RegularF T w θ → HeredF T θ H → ((∃ e ∈ K₁, e = ∅) ∧ ∃ e ∈ K₂, e = ∅) →
       (ElemF T H K₁ ∧ HasInjectionIn T K₁ w) → (ElemF T H K₂ ∧ HasInjectionIn T K₂ w) →
-        IsoF K₁ K₂ h → (∃ s ∈ H, ∀ z ∈ T, z ∈ s ↔ z ⊆ P) → (P ∈ K₁ ∧ le ∈ K₁) →
-          (ZFSet.pair P P ∈ h ∧ ZFSet.pair le le ∈ h) → MovesF P le K₁ K₂ h
+        IsoF K₁ K₂ h → R H K₁ K₂ h
 
-/-- The formula for the isomorphism condition is uniform. -/
-theorem pure_picF (P le : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ PicF T (ρ P) (ρ le) := by
-  unfold PicF
+/-- The formula at a single isomorphism. -/
+def PicForF (T : Set ZFSet.{u}) (P le H K₁ K₂ h : ZFSet.{u}) : Prop :=
+  (∃ s ∈ H, ∀ z ∈ T, z ∈ s ↔ z ⊆ P) → (P ∈ K₁ ∧ le ∈ K₁) →
+    (ZFSet.pair P P ∈ h ∧ ZFSet.pair le le ∈ h) → MovesF P le K₁ K₂ h
+
+/-- **The formula for the isomorphism condition.** -/
+def PicF (T : Set ZFSet.{u}) (P le : ZFSet.{u}) : Prop :=
+  ForIsoF T (PicForF T P le)
+
+/-- Quantifying over isomorphisms preserves uniformity. -/
+theorem pure_forIsoF
+    {R : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+    (hR : PureFormula fun T ρ ↦ R T (fun i ↦ ρ (i + 6)) (ρ 3) (ρ 2) (ρ 1) (ρ 0)) :
+    PureFormula fun T ρ ↦ ForIsoF T (R T ρ) := by
+  unfold ForIsoF
   refine pure_all (.imp (PureDelta0.isOmega 0).toPureFormula ?_)
   refine pure_all (pure_all (pure_all (pure_all (pure_all ?_))))
   refine .imp (pure_regularF 5 4) (.imp (pure_heredF 4 3) (.imp ?_ ?_))
-  swap
-  · refine .imp (.and (pure_elemF 3 2) (PureFormula.hasInjectionIn 2 5)) ?_
-    refine .imp (.and (pure_elemF 3 1) (PureFormula.hasInjectionIn 1 5)) ?_
-    refine .imp ?_ (.imp ?_ (.imp ?_ (.imp ?_ ?_)))
-    · unfold IsoF
-      refine .and (PureDelta0.isInjection 2 1 0).toPureFormula (.and ?_ ?_)
-      · pure_terms
-      · exact pure_ball 2 (pure_ball 3 (pure_ball 3 (pure_ball 4 (.imp
-          (PureDelta0.pair_mem 3 1 4).toPureFormula (.imp (PureDelta0.pair_mem 2 0 4).toPureFormula
-            ((PureDelta0.mem 3 2).toPureFormula.iff (PureDelta0.mem 1 0).toPureFormula))))))
-    · exact pure_bex 3 (pure_all ((PureDelta0.mem 0 1).toPureFormula.iff
-        (PureDelta0.subset 0 (P + 8)).toPureFormula))
-    · pure_terms
-    · pure_terms
-    · unfold MovesF
-      pure_terms
   · pure_terms
+  refine .imp (.and (pure_elemF 3 2) (PureFormula.hasInjectionIn 2 5)) ?_
+  refine .imp (.and (pure_elemF 3 1) (PureFormula.hasInjectionIn 1 5)) (.imp ?_ hR)
+  unfold IsoF
+  refine .and (PureDelta0.isInjection 2 1 0).toPureFormula (.and ?_ ?_)
+  · pure_terms
+  · exact pure_ball 2 (pure_ball 3 (pure_ball 3 (pure_ball 4 (.imp
+      (PureDelta0.pair_mem 3 1 4).toPureFormula (.imp (PureDelta0.pair_mem 2 0 4).toPureFormula
+        ((PureDelta0.mem 3 2).toPureFormula.iff (PureDelta0.mem 1 0).toPureFormula))))))
+
+/-- The formula for a fixed isomorphism is uniform. -/
+theorem pure_picForF (P le : ℕ) :
+    PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ PicForF T (ρ P) (ρ le) (ρ 3) (ρ 2) (ρ 1) (ρ 0) := by
+  unfold PicForF
+  refine .imp ?_ (.imp ?_ (.imp ?_ ?_))
+  · exact pure_bex 3 (pure_all ((PureDelta0.mem 0 1).toPureFormula.iff
+      (PureDelta0.subset 0 (P + 2)).toPureFormula))
+  · pure_terms
+  · pure_terms
+  · unfold MovesF
+    pure_terms
+
+/-- The formula for the isomorphism condition is uniform. -/
+theorem pure_picF (P le : ℕ) : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ PicF T (ρ P) (ρ le) :=
+  pure_forIsoF (R := fun T ρ ↦ PicForF T (ρ P) (ρ le)) (pure_picForF (P + 6) (le + 6))
 
 /-- The formula for isomorphisms describes them. -/
 theorem isoF_iff {K₁ K₂ h : ZFSet.{u}} : IsoF K₁ K₂ h ↔ IsMemIso K₁ K₂ h := by
@@ -270,10 +290,33 @@ theorem movesF_iff {T : Set ZFSet.{u}} [TransitiveModel T] (Q : ForcingPoset T)
     · rw [← apply_eq_of_mem hf hab]
       exact h2 a ha haP v hvq hva
 
-/-- **The formula for the isomorphism condition describes it.** -/
-theorem picF_iff {T : Set ZFSet.{u}} [TransitiveModel T] (Q : ForcingPoset T) :
-    PicF T Q.P Q.le ↔ IsPicIn T Q := by
-  have hω : ZFSet.omega.{u} ∈ T := omega_mem
+variable {T : Set ZFSet.{u}} [TransitiveModel T]
+  {R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
+
+/-- Apply a uniform assertion to any isomorphism with nonempty domain. -/
+theorem ForIsoF.apply (h : ForIsoF T R) {θ K₁ K₂ i x : ZFSet.{u}} (hi : IsoPair T θ K₁ K₂ i)
+    (hx : x ∈ K₁) : R (heredCardLtIn T θ) K₁ K₂ i := by
+  have hHT := heredCardLtIn_mem hi.mem
+  have h1 := elemSubmodel_empty_mem hi.mem hi.regular hi.omega hi.left.2.2 ⟨_, hx⟩
+  have h2 := elemSubmodel_empty_mem hi.mem hi.regular hi.omega hi.right.2.2 ⟨_, hi.image hx⟩
+  exact h _ omega_mem rfl θ hi.mem _ hHT K₁ hi.left.1 K₂ hi.right.1 i hi.map_mem
+    (regularF_iff.mpr ⟨hi.regular, hi.large⟩) ((heredF_iff hi.mem hi.regular hHT).mpr rfl)
+    ⟨⟨_, h1, rfl⟩, _, h2, rfl⟩ ⟨(elemF_iff hHT hi.left.1 h1).mpr hi.left.2.2, hi.left.2.1⟩
+    ⟨(elemF_iff hHT hi.right.1 h2).mpr hi.right.2.2, hi.right.2.1⟩ (isoF_iff.mpr hi.iso)
+
+/-- Prove a uniform assertion by considering an arbitrary isomorphic pair. -/
+theorem ForIsoF.of_iso (h : ∀ θ K₁ K₂ i, IsoPair T θ K₁ K₂ i →
+    R (heredCardLtIn T θ) K₁ K₂ i) : ForIsoF T R := by
+  rintro _ - rfl θ hθ H hH K₁ hK₁ K₂ hK₂ i hi hr hH' ⟨⟨_, h1, rfl⟩, _, h2, rfl⟩ ⟨h3, h3'⟩
+    ⟨h4, h4'⟩ h5
+  obtain ⟨hr, hl⟩ := regularF_iff.mp hr
+  obtain rfl := (heredF_iff hθ hr hH).mp hH'
+  exact h θ K₁ K₂ i ⟨hθ, hr, hl, ⟨hK₁, h3', (elemF_iff hH hK₁ h1).mp h3⟩,
+    ⟨hK₂, h4', (elemF_iff hH hK₂ h2).mp h4⟩, hi, isoF_iff.mp h5⟩
+
+/-- The formula at a fixed pair is exactly `PicFor`. -/
+theorem picForF_iff (Q : ForcingPoset T) {θ K₁ K₂ i : ZFSet.{u}} (hi : IsoPair T θ K₁ K₂ i) :
+    PicForF T Q.P Q.le (heredCardLtIn T θ) K₁ K₂ i ↔ PicFor Q θ K₁ i := by
   have hpow {s : ZFSet.{u}} (hs : s ∈ T) :
       (∀ z ∈ T, z ∈ s ↔ z ⊆ Q.P) ↔ s = powersetIn T Q.P := by
     constructor
@@ -285,30 +328,22 @@ theorem picF_iff {T : Set ZFSet.{u}} [TransitiveModel T] (Q : ForcingPoset T) :
       rw [mem_powersetIn Q.P_mem]
       exact ⟨fun h ↦ h.2, fun h ↦ ⟨hz, h⟩⟩
   constructor
-  · intro h θ K₁ K₂ i hi hs hP hl hiP hil
-    have hθ := hi.mem
-    have hHT := heredCardLtIn_mem hθ
+  · intro h hs hP hl hiP hil
     have hdom {x : ZFSet.{u}} (hx : x ∈ K₁) : ZFSet.pair x (apply i x) ∈ i :=
       pair_apply_mem (isFunction_of_isFunc hi.iso.1.1.1)
         ((dom_eq_of_isFunc hi.iso.1.1.1).symm ▸ hx)
-    have h1 : ∅ ∈ K₁ := elemSubmodel_empty_mem hθ hi.regular hi.omega hi.left.2.2 ⟨_, hP⟩
-    have h2 : ∅ ∈ K₂ := elemSubmodel_empty_mem hθ hi.regular hi.omega hi.right.2.2
-      ⟨_, hi.image hP⟩
-    refine (movesF_iff Q hi.iso).mp (h _ hω rfl θ hθ _ hHT K₁ hi.left.1 K₂ hi.right.1 i hi.map_mem
-      (regularF_iff.mpr ⟨hi.regular, hi.large⟩) ((heredF_iff hθ hi.regular hHT).mpr rfl)
-      ⟨⟨_, h1, rfl⟩, _, h2, rfl⟩ ⟨(elemF_iff hHT hi.left.1 h1).mpr hi.left.2.2, hi.left.2.1⟩
-      ⟨(elemF_iff hHT hi.right.1 h2).mpr hi.right.2.2, hi.right.2.1⟩ (isoF_iff.mpr hi.iso)
-      ⟨_, hs, (hpow (powersetIn_mem Q.P_mem)).mpr rfl⟩ ⟨hP, hl⟩ ⟨?_, ?_⟩)
+    refine (movesF_iff Q hi.iso).mp (h ⟨_, hs, (hpow (powersetIn_mem Q.P_mem)).mpr rfl⟩
+      ⟨hP, hl⟩ ⟨?_, ?_⟩)
     · exact hiP ▸ hiP.symm ▸ hdom hP
     · exact hil ▸ hil.symm ▸ hdom hl
-  · rintro h _ - rfl θ hθ H hH K₁ hK₁ K₂ hK₂ i hi hr hH' ⟨⟨_, h1, rfl⟩, _, h2, rfl⟩ ⟨h3, h3'⟩
-      ⟨h4, h4'⟩ h5 ⟨s, hs, hsP⟩ ⟨h6, h6'⟩ ⟨h7, h7'⟩
-    obtain ⟨hr, hl⟩ := regularF_iff.mp hr
-    obtain rfl := (heredF_iff hθ hr hH).mp hH'
-    have hiso := isoF_iff.mp h5
-    have hf := isFunction_of_isFunc hiso.1.1.1
-    exact (movesF_iff Q hiso).mpr (h θ K₁ K₂ i ⟨hθ, hr, hl, ⟨hK₁, h3', (elemF_iff hH hK₁ h1).mp h3⟩,
-      ⟨hK₂, h4', (elemF_iff hH hK₂ h2).mp h4⟩, hi, hiso⟩ ((hpow (trans hH hs)).mp hsP ▸ hs) h6 h6'
-      (apply_eq_of_mem hf h7) (apply_eq_of_mem hf h7'))
+  · rintro h ⟨s, hs, hsP⟩ ⟨h6, h6'⟩ ⟨h7, h7'⟩
+    have hf := isFunction_of_isFunc hi.iso.1.1.1
+    exact (movesF_iff Q hi.iso).mpr (h ((hpow (trans (heredCardLtIn_mem hi.mem) hs)).mp hsP ▸ hs)
+      h6 h6' (apply_eq_of_mem hf h7) (apply_eq_of_mem hf h7'))
+
+/-- **The formula for the isomorphism condition describes it.** -/
+theorem picF_iff (Q : ForcingPoset T) : PicF T Q.P Q.le ↔ IsPicIn T Q :=
+  ⟨fun h _ _ _ _ hi hs hP ↦ (picForF_iff Q hi).mp (ForIsoF.apply h hi hP) hs hP,
+    fun h ↦ ForIsoF.of_iso fun θ K₁ K₂ i hi ↦ (picForF_iff Q hi).mpr (h θ K₁ K₂ i hi)⟩
 
 end TopologyByExample.Forcing.NamedOrder

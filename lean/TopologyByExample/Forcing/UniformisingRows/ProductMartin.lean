@@ -27,8 +27,8 @@ posets of size `ℵ₁` in `V` and whose product with `T` is ccc.
 * `ProductMartin.not_existsBinarySouslinTreeIn`: with the settling posets there are no Souslin
   trees, provided that their products with `T` are ccc.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -41,28 +41,22 @@ open TransitiveModel CoherentTree
 
 variable {V N : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel N]
 
-/-- Let `π` be a map from `ω₁` onto a poset `Q` whose
-product with `T` is ccc. If `Q` is a reduct of a poset of size `ℵ₁` in `V`, or if `Q` settles all
-questions in `I`, then the relation on `ω₁` induced by `π` belongs to the class `ProductNice`. -/
-theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
-    (h1 : aleph1In N = aleph1In V) (hW : d.W = aleph1In N) {I : ZFSet.{u}} {s : Prop} (hI : I ∈ N)
+/-- Pulling a poset back along a surjection from `ω₁` preserves compatibility and the
+countable chain condition of its product with a fixed poset. -/
+theorem productThin_of_map (hVN : V ⊆ N) (h1 : aleph1In N = aleph1In V)
     (T Q : ForcingPoset N) (hccc : HasCCC N (prodPoset Q T))
-    (hQ : (∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V)) ∨
-      (s ∧ SettlingPoset I Q)) {π l : ZFSet.{u}}
-    (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In V) Q.P π) (hπ0 : apply π ∅ = Q.one)
+    {π l : ZFSet.{u}} (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In V) Q.P π)
+    (hπ0 : apply π ∅ = Q.one)
     (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In V, apply π ξ = p) (hlN : l ∈ N)
     (hls : l ⊆ ZFSet.prod (aleph1In V) (aleph1In V))
     (hl : ∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V,
       ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) :
-    ∃ Y ∈ N, Y ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧
-      ProductNice (powersetIn V (ZFSet.prod (aleph1In V) (aleph1In V))) T.P T.le I s N
-        (aleph1In V) l Y := by
+    ProductThin N (aleph1In V) l T.P T.le ∧
+      ∀ {ξ η}, ξ ∈ aleph1In V → η ∈ aleph1In V →
+        Q.Compat (apply π ξ) (apply π η) → Meets (aleph1In V) l ξ η := by
   have hWV := aleph1In_mem (M := V)
-  have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hωW : ZFSet.omega ⊆ aleph1In V := omega_subset_aleph1In
   have h0 : ∅ ∈ aleph1In V := hωW ZFSet.omega_zero
-  have hQc : HasCCC N Q := hasCCC_of_prod hccc
-  have hdW : d.W = aleph1In V := hW.trans h1
   have hπP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
   have hπp {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : ZFSet.pair ξ (apply π ξ) ∈ π :=
     pair_apply_mem (isFunction_of_isFunc hπf) (dom_eq_of_isFunc hπf ▸ hξ)
@@ -100,6 +94,31 @@ theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
       have hf := isFunction_of_isFunc hπf
       rw [← apply_eq_of_mem hf h, ← apply_eq_of_mem hf h'] at hc1
       exact (prodPoset_compat_iff (P := L) hξ ha hη hb).mpr ⟨hcomp hξ hη hc1, hc2⟩
+  exact ⟨hthin, fun hξ hη ↦ hcomp hξ hη⟩
+
+/-- Let `π` be a map from `ω₁` onto a poset `Q` whose
+product with `T` is ccc. If `Q` is a reduct of a poset of size `ℵ₁` in `V`, or if `Q` settles all
+questions in `I`, then the relation on `ω₁` induced by `π` belongs to the class `ProductNice`. -/
+theorem exists_productNice (hVN : V ⊆ N) {d : EscapeData.{u}} (hd : d.In N)
+    (h1 : aleph1In N = aleph1In V) (hW : d.W = aleph1In N) {I : ZFSet.{u}} {s : Prop} (hI : I ∈ N)
+    (T Q : ForcingPoset N) (hccc : HasCCC N (prodPoset Q T))
+    (hQ : (∃ Q₀ : ForcingPoset V, IsReduct Q₀ Q ∧ HasInjectionIn V Q₀.P (aleph1In V)) ∨
+      (s ∧ SettlingPoset I Q)) {π l : ZFSet.{u}}
+    (hπ : π ∈ N) (hπf : ZFSet.IsFunc (aleph1In V) Q.P π) (hπ0 : apply π ∅ = Q.one)
+    (hπs : ∀ p ∈ Q.P, ∃ ξ ∈ aleph1In V, apply π ξ = p) (hlN : l ∈ N)
+    (hls : l ⊆ ZFSet.prod (aleph1In V) (aleph1In V))
+    (hl : ∀ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V,
+      ZFSet.pair ξ η ∈ l ↔ Q.Le (apply π ξ) (apply π η)) :
+    ∃ Y ∈ N, Y ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧
+      ProductNice (powersetIn V (ZFSet.prod (aleph1In V) (aleph1In V))) T.P T.le I s N
+        (aleph1In V) l Y := by
+  obtain ⟨hthin, hcomp⟩ := productThin_of_map hVN h1 T Q hccc hπ hπf hπ0 hπs hlN hls hl
+  have hWV := aleph1In_mem (M := V)
+  have hω : ZFSet.omega.{u} ∈ V := omega_mem
+  have hωW : ZFSet.omega ⊆ aleph1In V := omega_subset_aleph1In
+  have hQc : HasCCC N Q := hasCCC_of_prod hccc
+  have hdW : d.W = aleph1In V := hW.trans h1
+  have hπP {ξ : ZFSet.{u}} (hξ : ξ ∈ aleph1In V) : apply π ξ ∈ Q.P := apply_mem_codomain hπf hξ
   rcases hQ with ⟨Q₀, hred, i, hi, hii⟩ | ⟨hs, hS⟩
   · -- the preorder is bounded
     obtain ⟨R, -, hRs, hR, c, -, -, e, -, -, hbd, -⟩ := exists_pullback (d := d)

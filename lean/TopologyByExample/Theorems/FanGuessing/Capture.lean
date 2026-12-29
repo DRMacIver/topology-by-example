@@ -23,8 +23,8 @@ fans at some `δ` which have this property for infinitely many `k`. The run keep
 The guesses for a point `x` show that the restriction of `x` belongs to the base of some stage, and
 then `x` is not determined by its restriction to this stage.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -288,6 +288,37 @@ private theorem admits_iff {T : OmegaOne → Guess} {r : ℕ × ℕ} {f : Point}
 
 /-! ### The space -/
 
+/-- Many levels in arbitrarily late fans, with each trace realised in `Y`, suffice to
+capture `Y`. A later stage keeps enough levels to reach any prescribed neighbourhood. -/
+theorem captures_of_levels {R : Run} (hS : ∀ a, IsStep R a) {Y : Set Point} (hy : Y ⊆ space R)
+    (h : ∀ p ∈ space R, LimitBelow Y p δ → ∃ᶠ k in atTop,
+      (∀ s ∈ ((R δ).fan k).2, ∃ z ∈ Y, trace ((R δ).level ((R δ).fan k).1) z = s) ∧
+      k ^ k ≤ (levels (points R δ) (R δ).level (R δ).level ((R δ).fan k) k p).ncard) :
+    Captures (space R) δ Y := by
+  have hLδ := (hS δ).continues.isLevel
+  intro p hp hlim t
+  obtain ⟨b, hb⟩ := exists_forall_lt ((t.finite_toSet.countable).insert δ)
+  have hδb : δ < b := hb δ (mem_insert _ _)
+  have hLb := (hS b).continues.isLevel
+  obtain ⟨n₀, hn₀⟩ := hLb.exists_subset fun x hx ↦ hb x (mem_insert_of_mem _ hx)
+  obtain ⟨n₁, hn₁⟩ := eventually_atTop.mp ((hS b).continues.coheres δ hδb)
+  obtain ⟨k, ⟨hk, hpl⟩, hkeep, hk₀, hk₁, hk1⟩ := ((h p hp hlim).and_eventually
+    (((hS b).continues.keeps δ hδb 1).and ((eventually_ge_atTop n₀).and
+      ((eventually_ge_atTop n₁).and (eventually_ge_atTop 1))))).exists
+  have hpb := hkeep p (space_subset_points hp) hpl
+  obtain ⟨n, hkn, hnN, q, hq⟩ := (Set.ncard_pos finite_levels).mp
+    ((Nat.pow_pos hk1).trans_le hpb)
+  obtain ⟨z, hz, hze⟩ := hk _ hq.fan
+  have hyq := trace_eq_iff.mp hze
+  refine ⟨z, hz, fun x hx ↦ ?_, fun h ↦ hq.not_agree ?_⟩
+  · have hxb {i : ℕ} (hi : n₀ ≤ i) : x ∈ (R b).level i := hLb.mono hi (hn₀ hx)
+    by_cases hxδ : x < δ
+    · have hxn := (hn₁ n (hk₁.trans hkn) x).mpr ⟨hxb (hk₀.trans hkn), hxδ⟩
+      exact (hyq x (hLδ.mono hnN.le hxn)).trans (hq.agree x hxn)
+    · exact hq.above z (space_subset_points (hy hz)) hyq x (Finset.mem_sdiff.mpr
+        ⟨hxb ((hk₀.trans hkn).trans hnN.le), fun h ↦ hxδ (hLδ.lt _ x h)⟩)
+  · exact (hyq.symm.mono (hLδ.mono hnN)).trans fun x _ ↦ congrFun h x
+
 private theorem captures_of_event {T : OmegaOne → Guess} (hy : ∀ ξ, y ξ ∈ space (runOf T))
     {f : Point} (hf : ∀ ξ < δ, ∀ β < δ, coded δ f ξ β = y ξ β)
     (h : ∃ᶠ k in atTop, f ∈ fanEvent (points (runOf T) δ) (levelOf T δ) δ k ((T δ).1 k)) :
@@ -297,15 +328,11 @@ private theorem captures_of_event {T : OmegaOne → Guess} (hy : ∀ ξ, y ξ �
   have hS := isStep_runOf T
   have hLδ := (hS δ).continues.isLevel
   have hyf {ξ : OmegaOne} (hξ : ξ < δ) : AgreeBelow (coded δ f ξ) (y ξ) δ := hf ξ hξ
-  intro p hp hlim t
-  obtain ⟨b, hb⟩ := exists_forall_lt ((t.finite_toSet.countable).insert δ)
-  have hδb : δ < b := hb δ (mem_insert _ _)
-  have hLb := (hS b).continues.isLevel
-  obtain ⟨n₀, hn₀⟩ := hLb.exists_subset fun x hx ↦ hb x (mem_insert_of_mem _ hx)
-  obtain ⟨n₁, hn₁⟩ := eventually_atTop.mp ((hS b).continues.coheres δ hδb)
-  obtain ⟨k, hk, hkeep, hk₀, hk₁, hk1⟩ := (h.and_eventually
-    (((hS b).continues.keeps δ hδb 1).and ((eventually_ge_atTop n₀).and
-      ((eventually_ge_atTop n₁).and (eventually_ge_atTop 1))))).exists
+  apply captures_of_levels hS
+  · rintro _ ⟨ξ, -, rfl⟩
+    exact hy ξ
+  intro p _ hlim
+  refine h.mono fun k hk ↦ ?_
   rw [← level_runOf] at hk
   have hfan : (R δ).fan k = fanAt δ ((T δ).1 k) := fan_runOf T δ k
   obtain ⟨hkI, hkl⟩ := hk
@@ -338,21 +365,11 @@ private theorem captures_of_event {T : OmegaOne → Guess} (hy : ∀ ξ, y ξ �
     obtain ⟨hcδ, hne⟩ := hc η hηp
     refine hne ((hyy _ hcδ).symm.trans (h₁ _ (Finset.mem_union_right _ ?_)))
     exact Finset.mem_image_of_mem c (Finset.mem_filter.mpr ⟨hη, hηp⟩)
-  have hpb := hkeep p (space_subset_points hp) hpl
-  obtain ⟨n, hkn, hnN, q, hq⟩ := (Set.ncard_pos finite_levels).mp
-    ((Nat.pow_pos hk1).trans_le hpb)
-  obtain ⟨ξ, hξI, hξ⟩ := hkI _ hq.fan
+  refine ⟨fun s hs ↦ ?_, hpl⟩
+  obtain ⟨ξ, hξI, hξ⟩ := hkI s hs
   have hξδ := hIδ ξ hξI
-  have hyq : Agree ((R δ).level ((R δ).fan k).1) (y ξ) q :=
-    (agree_of_agreeBelow (hyf hξδ).symm (hLδ.lt _)).trans (trace_eq_iff.mp hξ)
-  refine ⟨y ξ, ⟨ξ, hξδ, rfl⟩, fun x hx ↦ ?_, fun h ↦ hq.not_agree ?_⟩
-  · have hxb {i : ℕ} (hi : n₀ ≤ i) : x ∈ (R b).level i := hLb.mono hi (hn₀ hx)
-    by_cases hxδ : x < δ
-    · have hxn := (hn₁ n (hk₁.trans hkn) x).mpr ⟨hxb (hk₀.trans hkn), hxδ⟩
-      exact (hyq x (hLδ.mono hnN.le hxn)).trans (hq.agree x hxn)
-    · exact hq.above (y ξ) (space_subset_points (hy ξ)) hyq x (Finset.mem_sdiff.mpr
-        ⟨hxb ((hk₀.trans hkn).trans hnN.le), fun h ↦ hxδ (hLδ.lt _ x h)⟩)
-  · exact (hyq.symm.mono (hLδ.mono hnN)).trans fun x _ ↦ congrFun h x
+  exact ⟨y ξ, ⟨ξ, hξδ, rfl⟩, (trace_eq_iff.mpr
+    (agree_of_agreeBelow (hyf hξδ).symm (hLδ.lt _))).trans hξ⟩
 
 /-- **The fan guessing principle implies the capturing principle.** -/
 theorem FanGuessing.capturingPrinciple (h : FanGuessing) : CapturingPrinciple := by

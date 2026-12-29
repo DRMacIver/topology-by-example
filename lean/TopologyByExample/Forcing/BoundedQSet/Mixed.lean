@@ -21,8 +21,8 @@ A set of the ground model describes either a set of indices to be coded or a fam
 to be destroyed as a partition; the empty set belongs to it in the first case. The order of the
 corresponding forcing is given by one formula in all models.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -46,8 +46,9 @@ theorem target_mem {W : Set ZFSet.{u}} [TransitiveModel W] {I c g : ZFSet.{u}} (
 open Classical in
 /-- The forcing for the task described by `c`. -/
 def mixPoset (W : Set ZFSet.{u}) [TransitiveModel W] {I B A e c g : ZFSet.{u}} (hI : I ∈ W)
-    (hB : B ∈ W) (hA : A ∈ W) (he : e ∈ W) (hc : c ∈ W) (hg : g ∈ W) : ForcingPoset W :=
-  if ∅ ∈ c then codePoset W hI hB hA he (target_mem hI hc hg)
+    (hB : B ∈ W) (hA : A ∈ W) (he : e ∈ W) (hc : c ∈ W) (hg : g ∈ W)
+    (mode : GapDemand := .rapid) : ForcingPoset W :=
+  if ∅ ∈ c then codePoset W hI hB hA he (target_mem hI hc hg) mode
   else thinPoset W hI (decode_mem hI hc hg)
 
 /-- The set `I` is an ordinal at most `ω₁`. -/
@@ -55,9 +56,11 @@ structure IsIndex (W : Set ZFSet.{u}) (I : ZFSet.{u}) : Prop where
   ord : ZFSet.IsOrdinal I
   countable : ∀ i ∈ I, IsCountableIn W i
 
+variable {mode : GapDemand}
+
 /-- The index set of a tower is not countable. -/
 theorem IsTower.not_countable {W : Set ZFSet.{u}} [TransitiveModel W] {I B A : ZFSet.{u}}
-    (hI : I ∈ W) (hB : B ∈ W) (h : IsTower W I B A) : ¬IsCountableIn W I := by
+    (hI : I ∈ W) (hB : B ∈ W) (h : IsTower W I B A mode) : ¬IsCountableIn W I := by
   rintro ⟨f, hf, hff, hinj⟩
   have hω := omega_mem (M := W)
   have hinf {i} (hi : i ∈ I) (n : ℕ) : ∃ k, n < k ∧ ZFSet.pair i (zfNat k) ∈ B := by
@@ -86,22 +89,23 @@ theorem IsTower.not_countable {W : Set ZFSet.{u}} [TransitiveModel W] {I B A : Z
     obtain ⟨y, hy, hny, hyB⟩ := hz a (Finset.mem_range.mpr (zfNat_mem_iff.mp
       (show zfNat a ∈ zfNat (n+1) from ha))) i hi hia
     exact ⟨_, zfNat_mem_omega y, zfNat_subset_iff.mpr hy, zfNat_mem_iff.mpr hny, hyB⟩
-  obtain ⟨i, hi, hig⟩ := h.2.2.2.2 g hg hgf
+  obtain ⟨i, hi, hig⟩ := h.unbounded.2.2.2.2 g hg hgf
   have hfi := pair_apply_mem (isFunction_of_isFunc hff) ((dom_eq_of_isFunc hff).symm ▸ hi)
   obtain ⟨n, hn⟩ := mem_omega_iff.mp (apply_mem_codomain hff hi)
   rw [hn] at hfi
-  obtain ⟨m, hm⟩ := Filter.eventually_atTop.mp (ev_iff.mp hig)
-  obtain ⟨x, hx, hxB⟩ := hinf hi (max m n)
+  obtain ⟨x, hx, hnx, hxg⟩ := hig _ (zfNat_mem_omega n)
+  obtain ⟨x, rfl⟩ := mem_omega_iff.mp hx
+  have := zfNat_subset_iff.mp hnx
   have hxω := zfNat_mem_omega.{u} x
   obtain ⟨y, hy, hyz, hxy, hyB⟩ := hgs _ hxω i hi (zfNat n)
     (show zfNat n ∈ zfNat (x+1) from zfNat_mem_iff.mpr (by omega)) hfi
-  have := hm x (by omega) hxB y hy hyB hxy _ (apply_mem_codomain hgf hxω)
+  have := hxg y hy hyB hxy _ (apply_mem_codomain hgf hxω)
     (pair_apply_mem (isFunction_of_isFunc hgf) ((dom_eq_of_isFunc hgf).symm ▸ hxω))
   exact ZFSet.mem_irrefl _ (hyz this)
 
 /-- The index set of a tower is the first uncountable ordinal. -/
 theorem IsTower.eq_aleph1 {W : Set ZFSet.{u}} [TransitiveModel W] {I B A : ZFSet.{u}}
-    (hI : I ∈ W) (hB : B ∈ W) (h : IsTower W I B A) (hi : IsIndex W I) : I = aleph1In W :=
+    (hI : I ∈ W) (hB : B ∈ W) (h : IsTower W I B A mode) (hi : IsIndex W I) : I = aleph1In W :=
   eq_aleph1In_of_char hI hi.ord (h.not_countable hI hB) hi.countable
 
 section Poset
@@ -110,21 +114,21 @@ variable {W : Set ZFSet.{u}} [TransitiveModel W] {I B A e c g : ZFSet.{u}} {hI :
   {hB : B ∈ W} {hA : A ∈ W} {he : e ∈ W} {hc : c ∈ W} {hg : g ∈ W}
 
 /-- The forcing for a set to be coded. -/
-theorem mixPoset_code (h : ∅ ∈ c) : mixPoset W hI hB hA he hc hg =
-    codePoset W hI hB hA he (target_mem hI hc hg) := ite_eq_left h
+theorem mixPoset_code (h : ∅ ∈ c) : mixPoset W hI hB hA he hc hg mode =
+    codePoset W hI hB hA he (target_mem hI hc hg) mode := ite_eq_left h
 
 /-- The forcing for a family of closed sets. -/
-theorem mixPoset_thin (h : ∅ ∉ c) : mixPoset W hI hB hA he hc hg =
+theorem mixPoset_thin (h : ∅ ∉ c) : mixPoset W hI hB hA he hc hg mode =
     thinPoset W hI (decode_mem hI hc hg) := ite_eq_right h
 
 /-- The largest condition consists of all finite sequences. -/
-theorem mixPoset_one : (mixPoset W hI hB hA he hc hg).one = rndBinSeqs.{u} := by
+theorem mixPoset_one : (mixPoset W hI hB hA he hc hg mode).one = rndBinSeqs.{u} := by
   by_cases h : ∅ ∈ c
   · rw [mixPoset_code h]; rfl
   · rw [mixPoset_thin h]; rfl
 
 /-- The conditions are sets of finite sequences. -/
-theorem mixPoset_subset {T : ZFSet.{u}} (hT : T ∈ (mixPoset W hI hB hA he hc hg).P) :
+theorem mixPoset_subset {T : ZFSet.{u}} (hT : T ∈ (mixPoset W hI hB hA he hc hg mode).P) :
     T ⊆ rndBinSeqs.{u} := by
   by_cases h : ∅ ∈ c
   · rw [mixPoset_code h] at hT; exact codeP_subset hT
@@ -132,16 +136,32 @@ theorem mixPoset_subset {T : ZFSet.{u}} (hT : T ∈ (mixPoset W hI hB hA he hc h
 
 /-- The forcing is proper. -/
 theorem mixPoset_isProper (hi : IsIndex W I) :
-    IsProperIn W (mixPoset W hI hB hA he hc hg) := by
+    IsProperIn W (mixPoset W hI hB hA he hc hg mode) := by
   by_cases h : ∅ ∈ c
   · rw [mixPoset_code h]
-    by_cases ht : IsCode e ∧ IsTower W I B A
+    by_cases ht : IsCode e ∧ IsTower W I B A mode
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
       exact codePoset_isProper
     · exact (codePoset_single ht).isProper
   · rw [mixPoset_thin h]; exact (thinPoset_finitelyDecisive _ _).isProper
 
-/-- The forcing has the slalom property. -/
+/-- Both types of tasks give bounding extensions, even for unbounded gaps. -/
+theorem mixPoset_bounding (hi : IsIndex W I) {Q : ForcingPoset W}
+    (hQ : Q = mixPoset W hI hB hA he hc hg mode)
+    {G : Set ZFSet.{u}} (hG : IsGeneric Q G) :
+    Different.Bounding W (genericExtension W Q.P G) := by
+  by_cases h : ∅ ∈ c
+  · rw [mixPoset_code h] at hQ
+    subst hQ
+    by_cases ht : IsCode e ∧ IsTower W I B A mode
+    · obtain rfl := ht.2.eq_aleph1 hI hB hi
+      exact codePoset_bounding hG
+    · exact (codePoset_single ht).reflecting.bounding hG
+  · rw [mixPoset_thin h] at hQ
+    subst hQ
+    exact (thinPoset_finitelyDecisive _ _).reflecting.bounding hG
+
+/-- The forcing has the slalom property for rapid towers. -/
 theorem mixPoset_slalom (hi : IsIndex W I) {Q : ForcingPoset W}
     (hQ : Q = mixPoset W hI hB hA he hc hg)
     {G : Set ZFSet.{u}} (hG : IsGeneric Q G) : Slalom W (genericExtension W Q.P G) := by
@@ -160,13 +180,13 @@ end Poset
 theorem mixPoset_souslin (M : CTM.{u}) {I B A e c g T : ZFSet.{u}} {hI : I ∈ M.carrier}
     (hi : IsIndex M.carrier I) {hB : B ∈ M.carrier}
     {hA : A ∈ M.carrier} {he : e ∈ M.carrier} {hc : c ∈ M.carrier} {hg : g ∈ M.carrier}
-    {Q : ForcingPoset M.carrier} (hQ : Q = mixPoset M.carrier hI hB hA he hc hg)
+    {Q : ForcingPoset M.carrier} (hQ : Q = mixPoset M.carrier hI hB hA he hc hg mode)
     (hT : T ∈ M.carrier) (hTS : IsBinarySouslinTreeIn M.carrier T) {G : Set ZFSet.{u}}
     (hG : IsGeneric Q G) : IsBinarySouslinTreeIn (M.extend Q hG).carrier T := by
   by_cases h : ∅ ∈ c
   · rw [mixPoset_code h] at hQ
     subst hQ
-    by_cases ht : IsCode e ∧ IsTower M.carrier I B A
+    by_cases ht : IsCode e ∧ IsTower M.carrier I B A mode
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
       exact codePoset_souslin M hT hTS hG
     · exact (codePoset_single ht).souslin M hT hTS hG
@@ -187,16 +207,14 @@ def CodeOn (ρ : ℕ → ZFSet.{u}) : Prop :=
     ZFSet.pair k (ZFSet.pair b s) ∈ ρ 13 → ZFSet.pair l (ZFSet.pair c s) ∈ ρ 13 → k = l ∧ b = c
 
 /-- The properties of the tower, for the formula below. -/
-def TowerOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
+def TowerOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) (mode : GapDemand := .rapid) : Prop :=
   (∀ i ∈ ρ 6, ∀ j ∈ i, ∃ m ∈ ρ 7, ∀ k ∈ ρ 7, m ⊆ k → ZFSet.pair i k ∈ ρ 11 →
     ZFSet.pair j k ∈ ρ 11) ∧
   (∀ i ∈ ρ 6, ∃ m ∈ ρ 7, ∀ k ∈ ρ 7, m ⊆ k → ZFSet.pair i k ∈ ρ 12 → ZFSet.pair i k ∈ ρ 11) ∧
   (∀ i ∈ ρ 6, ∀ j ∈ i, ∃ m ∈ ρ 7, ∀ k ∈ ρ 7, m ⊆ k → ZFSet.pair j k ∈ ρ 12 →
     ZFSet.pair i k ∉ ρ 11) ∧
   (∀ i ∈ ρ 6, ∀ m ∈ ρ 7, ∃ k ∈ ρ 7, m ⊆ k ∧ ZFSet.pair i k ∈ ρ 12) ∧
-  ∀ g ∈ W, ZFSet.IsFunc (ρ 7) (ρ 7) g → ∃ i ∈ ρ 6, ∃ m ∈ ρ 7, ∀ x ∈ ρ 7, m ⊆ x →
-    ZFSet.pair i x ∈ ρ 11 → ∀ y ∈ ρ 7, ZFSet.pair i y ∈ ρ 11 → x ∈ y → ∀ z ∈ ρ 7,
-      ZFSet.pair x z ∈ g → z ∈ y
+  ∀ g ∈ W, ZFSet.IsFunc (ρ 7) (ρ 7) g → ∃ i ∈ ρ 6, mode.gaps (ρ 11) i g (ρ 7)
 
 /-- The property of coding the decoded set, for the formula below. -/
 def CodingOn (ρ : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
@@ -209,9 +227,9 @@ def CodingOn (ρ : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
     ((¬∃ p ∈ ρ 10, ZFSet.pair p (ZFSet.pair i (ρ 3)) ∈ ρ 9) → ¬HasOn ρ T k (ρ 4))
 
 /-- The formula for the order. -/
-def MixOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
-  (ρ 3 ∈ ρ 9 → (ρ 0 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ) ∧ CodingOn ρ (ρ 0)) ∧
-    (ρ 1 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ) ∧ CodingOn ρ (ρ 1)) ∧ ρ 0 ⊆ ρ 1) ∧
+def MixOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) (mode : GapDemand := .rapid) : Prop :=
+  (ρ 3 ∈ ρ 9 → (ρ 0 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ mode) ∧ CodingOn ρ (ρ 0)) ∧
+    (ρ 1 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ mode) ∧ CodingOn ρ (ρ 1)) ∧ ρ 0 ⊆ ρ 1) ∧
   (ρ 3 ∉ ρ 9 → OrderOn W ρ)
 
 open CanjarIteration in
@@ -235,9 +253,9 @@ theorem pure_codeOn : PureFormula (fun _ ↦ CodeOn.{u}) := by
   unfold CodeOn
   pure_steps
 
-theorem pure_towerOn : PureFormula (TowerOn.{u}) := by
-  unfold TowerOn
-  pure_steps
+theorem pure_towerOn (d : GapDemand := .rapid) :
+    PureFormula (fun W ρ ↦ TowerOn.{u} W ρ d) := by
+  cases d <;> unfold TowerOn GapDemand.gaps <;> dsimp only <;> pure_steps
 
 private theorem pure_codingOn (k : ℕ) :
     PureFormula (fun _ (ρ : ℕ → ZFSet.{u}) ↦ CodingOn ρ (ρ k)) := by
@@ -245,9 +263,9 @@ private theorem pure_codingOn (k : ℕ) :
   pure_steps
 
 /-- The order is given by a formula. -/
-theorem pure_mixOn : PureFormula (MixOn.{u}) := by
+theorem pure_mixOn (d : GapDemand := .rapid) : PureFormula (fun W ρ ↦ MixOn.{u} W ρ d) := by
   have h (k : ℕ) := ((PureDelta0.eq.{u} k 2).toPureFormula.or
-    ((pure_codeOn.and pure_towerOn).and (pure_codingOn k)))
+    ((pure_codeOn.and (pure_towerOn d)).and (pure_codingOn k)))
   exact ((PureDelta0.mem 3 9).toPureFormula.imp ((h 0).and ((h 1).and
     (PureDelta0.subset 0 1).toPureFormula))).and
       ((PureDelta0.mem 3 9).toPureFormula.not.imp pure_orderOn)
@@ -257,7 +275,7 @@ theorem mixOn_iff {W : Set ZFSet.{u}} [TransitiveModel W] {I : ZFSet.{u}} {ρ : 
     (h : ∀ i, ρ i ∈ W) {hI : I ∈ W} {hB : ρ 11 ∈ W} {hA : ρ 12 ∈ W}
     {he : ρ 13 ∈ W} {hc : ρ 9 ∈ W} {hg : ρ 10 ∈ W}
     (hρ : ∀ i, 2 ≤ i → i ≤ 8 → ρ i = constants I i) :
-    MixOn W ρ ↔ (mixPoset W hI hB hA he hc hg).Le (ρ 0) (ρ 1) := by
+    MixOn W ρ mode ↔ (mixPoset W hI hB hA he hc hg mode).Le (ρ 0) (ρ 1) := by
   have h2 : ρ 2 = rndBinSeqs.{u} := hρ 2 (by decide) (by decide)
   have h3 : ρ 3 = ∅ := hρ 3 (by decide) (by decide)
   have h4 : ρ 4 = zfNat 1 := hρ 4 (by decide) (by decide)
@@ -266,7 +284,7 @@ theorem mixOn_iff {W : Set ZFSet.{u}} [TransitiveModel W] {I : ZFSet.{u}} {ρ : 
   have h8 : ρ 8 = zfNat 2 := hρ 8 (by decide) (by decide)
   have hho T k b : HasOn ρ T k b ↔ Has (ρ 13) T k b := by unfold HasOn Has; rw [h2]
   have hcode : CodeOn ρ ↔ IsCode (ρ 13) := by unfold CodeOn IsCode; rw [h2, h7, h8]
-  have htower : TowerOn W ρ ↔ IsTower W I (ρ 11) (ρ 12) := by
+  have htower : TowerOn W ρ mode ↔ IsTower W I (ρ 11) (ρ 12) mode := by
     unfold TowerOn IsTower Ev; rw [h6, h7]
   have hcoding T : CodingOn ρ T ↔ IsCoding I (ρ 11) (ρ 12) (ρ 13)
       (· ∈ target I (ρ 9) (ρ 10)) T := by

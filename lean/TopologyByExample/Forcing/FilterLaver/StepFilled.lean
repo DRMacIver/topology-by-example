@@ -5,10 +5,11 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FilterLaver.Filled
+public import TopologyByExample.Forcing.FilterLaver.FillBook
 public import TopologyByExample.Forcing.FilterLaver.StepIterand
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.SequentialModels.GuessedSets
 import TopologyByExample.Forcing.ProperModels.LimitStages
 
 /-!
@@ -20,8 +21,8 @@ gives the empty set at the other stages. If it is used in the iteration which fi
 prolongs a tower, then in the last model each sequential family of `ℵ₁` sets of natural numbers
 has an infinite pseudo-intersection.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -33,14 +34,13 @@ namespace TopologyByExample.Forcing.FilterLaver.Iteration
 open TransitiveModel MillerReflect ProperIteration StageReflect TrivialAutomorphisms OCAZFC
 open PartitionForcing PPointLimit CoidealTree CreatureTower
 
-/-- **Bookkeeping on stationary sets.** One function gives each small set at some stage of
-uncountable cofinality which is closed under any given test, and gives the empty set at the
-successor stages. -/
-theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
-    (hD : DiamondStatIn M) :
+/-- **Bookkeeping on the support of a guessing sequence.** If the guesses are empty off `U`,
+the small sets can be scheduled at closed stages in `U`. -/
+theorem exists_stationary_book_on {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
+    {U g : ZFSet.{u}} (hg : g ∈ M) (hgg : IsGuessingSequence M g)
+    (hU : ∀ α ∈ aleph2In M, α ∉ U → ZFSet.pair α ∅ ∈ g) :
     ∃ b ∈ M, (∀ β, entry b β ≠ ∅ → IsLimitOrdinal β) ∧
-      ∀ F ∈ PartitionForcing.Small M, ∀ P, ClosureTest M P →
-        ∃ α ∈ aleph2In M, CountablyBounded M α ∧ ClosedFor P α ∧ entry b α = F := by
+      GuessesAtClosedStages M b U := by
   have h2 := aleph2In_mem (M := M)
   have hN := small_mem (V := M)
   have h0 := empty_mem M
@@ -48,7 +48,7 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
   have hcb := definable1_countablyBounded (M := M)
   obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn hN h2 small_empty
     (small_card hGCH)
-  obtain ⟨g, hg, hgf, hgs⟩ := OCAZFC.exists_guessing_sequence hD
+  obtain ⟨hgf, hgs⟩ := hgg
   let D (α F : ZFSet.{u}) : Prop := CountablyBounded M α ∧ ∃ i ∈ aleph2In M,
     ∃ Γ ∈ powersetIn M (ZFSet.prod (aleph2In M) (aleph2In M)),
       ZFSet.pair α Γ ∈ g ∧ ZFSet.pair ∅ i ∈ Γ ∧ ZFSet.pair i F ∈ E
@@ -83,7 +83,6 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
     exact ZFSet.pair_mem_prod.mpr ⟨hx, ZFSet.mem_singleton.mp hy ▸ hi⟩
   obtain ⟨α, hα, hbα, hcl, hgα⟩ := hgs _ (prod_mem h2 (singleton_mem (trans h2 hi))) hf P
     hP.definable hP.cofinal hP.mono
-  refine ⟨α, hα, hbα, hcl, (hbe hα).trans ?_⟩
   have h0α : ∅ ∈ α := by
     have hl := isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα) (trans h2 hα) hbα
     rcases ZFSet.IsOrdinal.mem_trichotomous (isOrdinal_omega.mem ZFSet.omega_zero) hl.1 with
@@ -94,12 +93,26 @@ theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : G
     rw [hgα]
     exact pair_mem_restrict.mpr ⟨ZFSet.pair_mem_prod.mpr
       ⟨isOrdinal_aleph2In.isTransitive _ hα h0α, ZFSet.mem_singleton.mpr rfl⟩, h0α⟩
+  have hu : α ∈ U := by
+    by_contra h
+    exact ZFSet.notMem_empty _ (((pair_mem_iff_eq_apply hgf hα).mp (hU α hα h)).symm ▸ hval)
+  refine ⟨α, hα, hbα, hcl, hu, (hbe hα).trans ?_⟩
   rcases hbs α hα with ⟨-, j, -, Γ, -, h1, h3, h4⟩ | ⟨-, h⟩
   · obtain rfl := (pair_mem_iff_eq_apply hgf hα).mp h1
     rw [hgα] at h3
     obtain rfl := ZFSet.mem_singleton.mp (ZFSet.pair_mem_prod.mp (pair_mem_restrict.mp h3).1).2
     exact (isFunction_of_isFunc hEf).2 _ _ _ h4 hiF
   · exact (h ⟨F, hF, hbα, i, hi, _, apply_mem_codomain hgf hα, hp, hval, hiF⟩).elim
+
+/-- **Bookkeeping on stationary sets.** One function gives each small set at some stage of
+uncountable cofinality which is closed under any given test, and gives the empty set at the
+successor stages. -/
+theorem exists_stationary_book {M : Set ZFSet.{u}} [TransitiveModel M] (hGCH : GCHIn M)
+    (hD : DiamondStatIn M) :
+    ∃ b ∈ M, (∀ β, entry b β ≠ ∅ → IsLimitOrdinal β) ∧
+      GuessesAtClosedStages M b := by
+  obtain ⟨g, hg, hgg⟩ := OCAZFC.exists_guessing_sequence hD
+  exact exists_stationary_book_on hGCH hg hgg fun _ h h' ↦ (h' h).elim
 
 section Filling
 
@@ -111,8 +124,7 @@ theorem sequentialFamiliesFilledIn_mix (hCH : CHIn M.carrier)
     (hE : evens (aleph2In M.carrier) ∈ M.carrier) (hne : (aleph1In M.carrier).Nonempty)
     (hJ : J ∈ M.carrier) (hJc : IsCoding J) (hb : b ∈ M.carrier)
     (hbl : ∀ β, entry b β ≠ ∅ → IsLimitOrdinal β)
-    (hbs : ∀ F ∈ PartitionForcing.Small M.carrier, ∀ P, ClosureTest M.carrier P →
-      ∃ α ∈ aleph2In M.carrier, CountablyBounded M.carrier α ∧ ClosedFor P α ∧ entry b α = F)
+    (hbs : GuessesAtClosedStages M.carrier b)
     (hB : Supplies B fun N Q ↦ IsPicIn N.carrier Q)
     (hPs : (csIterPoset M (mix (fillSpec hE aleph1In_mem hne hJ hJc hb) B hE)
       (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier) {G : Set ZFSet.{u}}
@@ -122,59 +134,12 @@ theorem sequentialFamiliesFilledIn_mix (hCH : CHIn M.carrier)
   have hAll : AllPic S := allPic_mix hE (supplies_fillSpec_isPicIn hE aleph1In_mem hne hJ hJc hb) hB
   have hU := usesSteps_mix hE aleph1In_mem hne hJ hJc hb hB
   have hsp := (isEvenPart_fillSpec aleph1In_mem hne hJ hJc hb hE hbl).spaced
-  have h1 := aleph1In_mem (M := M.carrier)
-  have h2 := aleph2In_mem (M := M.carrier)
-  have hN1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ProperIteration.iter_aleph1 hU.proper (ZFSet.mem_insert _ _) hG
-  have hsub : ZFSet.omega.{u} ⊆ aleph1In M.carrier := omega_subset_alephNatIn 1
-  have hw := omega_mem (M := M.carrier)
-  have hZ := prod_mem h1 hw
-  have hZ1 : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega)
-      (aleph1In M.carrier) :=
-    hasInjectionIn_trans hZ (prod_mem h1 h1) h1 (hasInjectionIn_prod_map h1 hw h1 h1
-      (hasInjectionIn_of_subset h1 fun _ h ↦ h) (hasInjectionIn_of_subset hw hsub))
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hsub)
-  have hZs : ZFSet.prod (aleph1In M.carrier) ZFSet.omega ⊆ PartitionForcing.Small M.carrier :=
-    fun z hz ↦ by
-      have ho {i : ZFSet.{u}} (hi : i ∈ aleph1In M.carrier) :
-          i ∈ PartitionForcing.Small M.carrier := ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
-        (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-      obtain ⟨i, hi, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
-      exact small_pair (ho hi) (ho (hsub ht))
-  intro v hv hs
-  rw [hN1] at hs ⊢
-  obtain ⟨F, hF, -, α₀, hα₀, hFv⟩ := exists_smallName_of_small (hAll.aleph2CC hCH) hPs hG
-    hZ hZs hZ1 hv
-  obtain ⟨T, hP, hPs'⟩ := exists_closureTest_sequential hG hAll hCH (ground_subset hG h1) hv hs
-  have hα₀M := trans h2 hα₀
-  have hQ : ClosureTest M.carrier (fun x y ↦ ∀ i ∈ x, ∃ j ∈ y, α₀ ∈ j) :=
-    .of_bound (R := fun _ j ↦ α₀ ∈ j) (by zfdef) fun _ _ ↦
-      ⟨_, isLimitOrdinal_aleph2In.2.2 α₀ hα₀, ZFSet.mem_insert _ _⟩
-  obtain ⟨α, hα, hcb, hcl, hbα⟩ := hbs F hF _ (hP.and hQ)
-  have hαo := isOrdinal_aleph2In.mem hα
-  have hαα : α₀ ⊆ α := by
-    obtain ⟨γ, hγ⟩ := countablyBounded_nonempty hcb
-    obtain ⟨δ, -, hγδ, -, h⟩ := hcl γ hγ
-    obtain ⟨j, hj, hβj⟩ := h γ hγδ
-    exact hαo.isTransitive _ (hαo.isTransitive _ hj hβj)
-  have hsα := hPs' α hα hcb (hcl.mono fun _ _ h ↦ h.1)
+  refine filled_of_guesses hAll hCH hbs hPs hG fun α hα hcb K hK hs H hH ↦ ?_
   have hαE : α ∈ evens (aleph2In M.carrier) := mem_evens_of_isLimitOrdinal hα
-    (isLimitOrdinal_of_countablyBounded hαo (trans h2 hα) hcb)
-  have hK := ProperIteration.generic_upTo hG hα
-  -- the family given at the stage
-  have hvw (a) (ha : a ∈ aleph1In M.carrier) (n) (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair a n ∈ v ↔
-      ZFSet.pair a n ∈ famOf (aleph1In M.carrier) (entry b α)
-        (genericSet (P S (ZFSet.mem_insert_of_mem _ hα)) (ProperIteration.upTo (S := S) α G)) := by
-    have hz := ZFSet.pair_mem_prod.mpr ⟨ha, hn⟩
-    rw [hFv α hα hαα _ hz, famOf, ZFSet.mem_sep, and_iff_right hz, hbα]
-    exact exists_congr fun p ↦ and_congr_left fun _ ↦ (mem_genericSet hK.subset).symm
-  have hsα' := FilterLaver.isSequentialIn_congr hvw hsα
-  obtain ⟨H, hH, -, hle, -⟩ := exists_coord_read hU hG hα hαE hα
-  obtain ⟨X, hX, hXi, hXa⟩ := isFilledIn_fillSpec hE h1 hne hJ hJc hb hα hαE hK
-    (selectiveAt hU hsp α hα hαE _ hK) hsα' hH
-  refine ⟨X, hle hX, hXi, fun a ha ↦ ?_⟩
-  obtain ⟨k, hk, h⟩ := hXa a ha
-  exact ⟨k, hk, fun n hn hkn hnX ↦ (hvw a ha n hn).mpr (h n hn hkn hnX)⟩
+    (isLimitOrdinal_of_countablyBounded (isOrdinal_aleph2In.mem hα)
+      (trans aleph2In_mem hα) hcb)
+  exact isFilledIn_fillSpec hE aleph1In_mem hne hJ hJc hb hα hαE hK
+    (selectiveAt hU hsp α hα hαE K hK) hs hH
 
 end Filling
 

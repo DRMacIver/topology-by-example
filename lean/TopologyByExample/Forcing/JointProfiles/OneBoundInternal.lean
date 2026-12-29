@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
+public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Theorems.BoundedLocalization.OneBound
 import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Principles.Sentences
@@ -86,10 +87,15 @@ end Size
 
 namespace OneBoundLocalizationIn
 
+/-- The model definition is uniform in the ambient universe. -/
+public theorem uniform : TreePoset.Uniform.{u} fun M _ _ ↦ OneBoundLocalizationIn M := by
+  unfold OneBoundLocalizationIn OutgrowsIn
+  uform_auto
+
 /-- A single closed sentence expresses localisation below one bound in every transitive model. -/
 public theorem exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧
     ∀ M : Set ZFSet.{0}, ∀ [TransitiveModel M], (Satisfies M φ ↔ OneBoundLocalizationIn M) :=
-  HasSentence.of_uniform (by unfold OneBoundLocalizationIn OutgrowsIn; uform_auto)
+  HasSentence.of_uniform uniform
 
 /-! ### The interpretation in the universe -/
 

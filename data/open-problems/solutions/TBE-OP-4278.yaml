@@ -1,14 +1,30 @@
 problem_id: TBE-OP-4278
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinNowhereDenseCH.counterexample
-forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
-notes: >-
-  Under CH the generic Luzin space fails σ-compactness. Each nowhere dense
-  subset is countable, hence σ-compact. The positive consistency question remains open.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinNowhereDenseCH.counterexample
+    forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
+    notes: >-
+      Under CH the generic Luzin space fails σ-compactness. Each nowhere dense
+      subset is countable, hence σ-compact. The positive consistency question remains open.
+    points: 30
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RudinCategory.of_borelConjecture
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      The Borel conjecture gives cov(ℳ) < 𝔟. Remove the largest open σ-compact part and embed
+      the remainder densely with dense complement in a compact metric space. The inequality
+      gives a countable cover of the remainder by closed nowhere dense sets, so it too is
+      σ-compact. The original CH counterexample completes independence.

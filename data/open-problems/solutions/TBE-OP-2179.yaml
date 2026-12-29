@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2179
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrategicSelection.counterexample
+points: 60
+notes: >-
+  A regular Hausdorff space of co-countable dense subsets of clopen sets of Cantor space separates the
+  two games. Compactness of finite powers and a queue of countably many exceptions give a
+  winning strategy using the history. For a Markov strategy, a coordinate can be chosen that
+  the opponent can make the responses miss at every inning.

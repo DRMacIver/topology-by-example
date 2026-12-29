@@ -14,8 +14,8 @@ public import TopologyByExample.Forcing.Model.Elements
 The coding conditions are partial functions with a requirement on each row of the almost disjoint
 family. This gives the extensions which are needed for the fusion.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -27,17 +27,19 @@ namespace TopologyByExample.Forcing.BoundedQSet
 open TransitiveModel PartitionForcing
 
 /-- The data for the coding: a tower, an almost disjoint family and a set to be coded. -/
-structure Setting (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u}) : Prop where
+structure Setting (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u})
+    (d : GapDemand := .rapid) : Prop where
   memB : B ∈ V
   memA : A ∈ V
   meme : e ∈ V
   memY : Y ∈ V
   code : IsCode e
-  tower : IsTower V (aleph1In V) B A
+  tower : IsTower V (aleph1In V) B A d
 
 /-- The coding conditions. -/
-abbrev Cnd (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u}) : ZFSet.{u} :=
-  codeP V (aleph1In V) B A e Y
+abbrev Cnd (V : Set ZFSet.{u}) [TransitiveModel V] (B A e Y : ZFSet.{u})
+    (d : GapDemand := .rapid) : ZFSet.{u} :=
+  codeP V (aleph1In V) B A e Y d
 
 /-- Everything defined on the set `F` and extending `p` belongs to `D`. -/
 def Decided (C e D F p : ZFSet.{u}) : Prop :=
@@ -47,15 +49,17 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y p : ZFSet.{u}}
 
 namespace Setting
 
-variable (S : Setting V B A e Y)
+variable {mode : GapDemand} (S : Setting V B A e Y mode)
+
+local notation "𝒞" => Cnd V B A e Y mode
 
 include S
 
 /-- The set of conditions belongs to the model. -/
-theorem memC : Cnd V B A e Y ∈ V := codeP_mem aleph1In_mem S.memB S.memA S.meme S.memY
+theorem memC : 𝒞 ∈ V := codeP_mem aleph1In_mem S.memB S.memA S.meme S.memY mode
 
 /-- The conditions are the coding sets. -/
-theorem mem_iff : p ∈ Cnd V B A e Y ↔ p ∈ V ∧ IsCoding (aleph1In V) B A e (· ∈ Y) p := by
+theorem mem_iff : p ∈ 𝒞 ↔ p ∈ V ∧ IsCoding (aleph1In V) B A e (· ∈ Y) p := by
   refine mem_codeP.trans (and_congr_right fun _ ↦ ⟨?_, fun h ↦ .inr ⟨⟨S.code, S.tower⟩, h⟩⟩)
   rintro (rfl | h)
   · have hf {k b} : ¬Has e rndBinSeqs.{u} k b := fun ⟨_, hs, _, h⟩ ↦ h hs
@@ -66,9 +70,10 @@ theorem mem_iff : p ∈ Cnd V B A e Y ↔ p ∈ V ∧ IsCoding (aleph1In V) B A 
   · exact h.2
 
 /-- The conditions as partial functions with a requirement on each row of `A`. -/
-theorem coding : RowCoding V B A e (Cnd V B A e Y) fun i T ↦ Ev fun k ↦ ZFSet.pair i k ∈ A →
+theorem coding : RowCoding V B A e 𝒞 fun i T ↦
+    Ev fun k ↦ ZFSet.pair i k ∈ A →
     (i ∈ Y → ¬Has e T k ∅) ∧ (i ∉ Y → ¬Has e T k (zfNat 1)) := by
-  refine ⟨S.memB, S.memA, S.meme, S.memC, S.code, S.tower, S.mem_iff,
+  refine ⟨S.memB, S.memA, S.meme, S.memC, S.code, S.tower.unbounded, S.mem_iff,
     mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩, fun l _ ↦ ?_⟩
   by_cases hl : l ∈ Y
   · refine ⟨zfNat 1, zfNat_one_mem_two, fun p q hp h ↦ ev_iff.mpr ?_⟩

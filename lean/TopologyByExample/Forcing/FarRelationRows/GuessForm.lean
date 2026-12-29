@@ -18,8 +18,8 @@ model. We define an iterand which, at a stage `β`, is an order which satisfies 
 condition, is totally proper and makes `Ψ` true for the relation which was guessed two stages
 before, if there is such an order.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -83,7 +83,7 @@ theorem guessPsi_iff (N : CTM.{u}) (P : ForcingPoset N.carrier) (ho : P.one = �
   exacts [P.P_mem, P.le_mem, hx]
 
 /-- **The formula for the orders which make `Ψ` true.** The variables are the order, the pair
-of an ordinal and a set of triples, the set `ω` and the cardinal `ω₁`. -/
+of an ordinal and a set of triples, the set `ω` and a parameter, usually `ω₁`. -/
 def GuessForm (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   ∃ R ∈ T, (FieldF T (ρ 0) R ∧ PicF T R (ρ 0) ∧ TotF T R (ρ 0)) ∧ ∃ α ∈ T, ∃ Y ∈ T,
     ρ 1 = ZFSet.pair α Y ∧ ∃ e ∈ T, e = ∅ ∧ ∃ p ∈ T, ∃ F ∈ T, DecodeF T (ρ 2) e α Y p F ∧
@@ -112,24 +112,23 @@ theorem GuessForm.good {V : Set ZFSet.{u}} [TransitiveModel V] {X r a : ZFSet.{u
   obtain rfl := (fieldF_iff hX hr ho hR).mp hf
   exact ⟨(picF_iff (orderPoset hX hr ho)).mp h2, (totF_iff (orderPoset hX hr ho)).mp h3⟩
 
-/-- **The meaning of the formula.** -/
-theorem guessForm_iff (N : CTM.{u}) {X r α Y : ZFSet.{u}} {par : ℕ → ZFSet.{u}}
-    (h0 : par 0 = ZFSet.omega) (h1 : par 1 = aleph1In N.carrier) (hX : X ∈ N.carrier)
+/-- Include an arbitrary fixed parameter alongside the reals and the guessed relation. -/
+theorem guessForm_iff_of_mem (N : CTM.{u}) {X r α Y : ZFSet.{u}} {par : ℕ → ZFSet.{u}}
+    (h0 : par 0 = ZFSet.omega) (h1 : par 1 ∈ N.carrier) (hX : X ∈ N.carrier)
     (hr : r ∈ N.carrier) (ho : IsOrderOn X r) (hα : α ∈ N.carrier) (hY : Y ∈ N.carrier) :
     GuessForm hΨ N.carrier (vars r (ZFSet.pair α Y) par) ↔
       (IsPicIn N.carrier (orderPoset hX hr ho) ∧ TotallyProper N.carrier (orderPoset hX hr ho)) ∧
         ∀ H (hH : IsGeneric (orderPoset hX hr ho) H),
-          Ψ (N.extend _ hH).carrier (ZFSet.pair (ZFSet.pair (aleph1In N.carrier)
+          Ψ (N.extend _ hH).carrier (ZFSet.pair (ZFSet.pair (par 1)
             (powersetIn N.carrier ZFSet.omega)) (decodeRel N.carrier α Y)) := by
   let Q := orderPoset hX hr ho
   have hP : powersetIn N.carrier ZFSet.omega ∈ N.carrier := powersetIn_mem omega_mem
   have hF : decodeRel N.carrier α Y ∈ N.carrier := decodeRel_mem hα hY
-  have ho1 : aleph1In N.carrier ∈ N.carrier := aleph1In_mem
-  have hx := pair_mem (pair_mem ho1 hP) hF
+  have hx := pair_mem (pair_mem h1 hP) hF
   have key : guessPsi hΨ N.carrier (envCons Q.P (envCons r fun _ ↦ ZFSet.pair (ZFSet.pair
-      (aleph1In N.carrier) (powersetIn N.carrier ZFSet.omega)) (decodeRel N.carrier α Y))) ↔
+      (par 1) (powersetIn N.carrier ZFSet.omega)) (decodeRel N.carrier α Y))) ↔
         ∀ H (hH : IsGeneric Q H),
-          Ψ (N.extend _ hH).carrier (ZFSet.pair (ZFSet.pair (aleph1In N.carrier)
+          Ψ (N.extend _ hH).carrier (ZFSet.pair (ZFSet.pair (par 1)
             (powersetIn N.carrier ZFSet.omega)) (decodeRel N.carrier α Y)) := by
     exact guessPsi_iff hΨ N Q rfl hx
   unfold GuessForm
@@ -141,17 +140,25 @@ theorem guessForm_iff (N : CTM.{u}) {X r α Y : ZFSet.{u}} {par : ℕ → ZFSet.
     change DecodeF N.carrier (par 0) ∅ α Y p F at hd
     rw [h0, decodeF_iff hα hp hFN] at hd
     obtain ⟨rfl, rfl⟩ := hd
-    refine ⟨⟨(picF_iff Q).mp h2, (totF_iff Q).mp h3⟩, key.mp ?_⟩
-    rw [← h1]
-    exact h
+    exact ⟨⟨(picF_iff Q).mp h2, (totF_iff Q).mp h3⟩, key.mp h⟩
   · rintro ⟨⟨h2, h3⟩, h⟩
     refine ⟨Q.P, Q.P_mem, ⟨(fieldF_iff hX hr ho Q.P_mem).mpr rfl, (picF_iff Q).mpr h2,
       (totF_iff Q).mpr h3⟩, α, hα, Y, hY, rfl, ∅, empty_mem _, rfl, _, hP, _, hF, ?_, _,
-        pair_mem ho1 hP, ?_, _, hx, rfl, key.mpr h⟩
-    · change DecodeF N.carrier (par 0) ∅ α Y _ _
-      rw [h0, decodeF_iff hα hP hF]
-      exact ⟨rfl, rfl⟩
-    · exact congrArg (fun o ↦ ZFSet.pair o _) h1.symm
+        pair_mem h1 hP, rfl, _, hx, rfl, key.mpr h⟩
+    change DecodeF N.carrier (par 0) ∅ α Y _ _
+    rw [h0, decodeF_iff hα hP hF]
+    exact ⟨rfl, rfl⟩
+
+/-- **The meaning of the formula.** -/
+theorem guessForm_iff (N : CTM.{u}) {X r α Y : ZFSet.{u}} {par : ℕ → ZFSet.{u}}
+    (h0 : par 0 = ZFSet.omega) (h1 : par 1 = aleph1In N.carrier) (hX : X ∈ N.carrier)
+    (hr : r ∈ N.carrier) (ho : IsOrderOn X r) (hα : α ∈ N.carrier) (hY : Y ∈ N.carrier) :
+    GuessForm hΨ N.carrier (vars r (ZFSet.pair α Y) par) ↔
+      (IsPicIn N.carrier (orderPoset hX hr ho) ∧ TotallyProper N.carrier (orderPoset hX hr ho)) ∧
+        ∀ H (hH : IsGeneric (orderPoset hX hr ho) H),
+          Ψ (N.extend _ hH).carrier (ZFSet.pair (ZFSet.pair (aleph1In N.carrier)
+            (powersetIn N.carrier ZFSet.omega)) (decodeRel N.carrier α Y)) := by
+  rw [guessForm_iff_of_mem hΨ N h0 (h1.symm ▸ aleph1In_mem) hX hr ho hα hY, h1]
 
 variable {M : CTM.{u}} (B : Book M)
 
@@ -171,15 +178,8 @@ def guessChoice : Choice M (Pairs M) where
   empty_mem_X := ZFSet.mem_insert _ _
   aux_mem hβ hP _ := stageName_mem B (sUnion_mem hβ) hP
   definable_aux := by
-    have h1 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) := by
-      have h : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦
-          (∀ x ∈ ρ 0, ∃ y ∈ ρ 1, x ∈ y) ∧ ∀ y ∈ ρ 1, ∀ x ∈ y, x ∈ ρ 0 := by zfdef
-      refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h, h'⟩ ↦ ZFSet.ext fun x ↦ ?_, fun h ↦ ?_⟩
-      · exact ⟨fun hx ↦ ZFSet.mem_sUnion.mpr (h x hx), fun hx ↦
-          let ⟨y, hy, hxy⟩ := ZFSet.mem_sUnion.mp hx; h' y hy x hxy⟩
-      · rw [h]
-        exact ⟨fun x hx ↦ ZFSet.mem_sUnion.mp hx, fun y hy x hx ↦
-          ZFSet.mem_sUnion.mpr ⟨y, hy, hx⟩⟩
+    have h1 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) :=
+      (PureDelta0.isSUnion 1 0).toDefinablePred
     refine (DefinablePred.ex (h1.and ((definable_stageName B).reindex
       (fun | 0 => 0 | 1 => 2 | _ => 4)))).of_iff fun ρ hρ ↦ ?_
     constructor

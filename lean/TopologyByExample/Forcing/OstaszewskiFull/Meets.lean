@@ -7,19 +7,21 @@ module
 
 public import TopologyByExample.Forcing.OstaszewskiFull.Usable
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
+import TopologyByExample.Forcing.HitSystems.Common
 import TopologyByExample.Forcing.OstaszewskiTrees.Tasks
 
 /-!
-# Posets which meet dense subsets of countable elementary submodels keep full systems
+# Posets which meet dense subsets of countable elementary submodels keep systems with hits
 
 Let `N` be a countable elementary submodel, and suppose that countably many sets of conditions in
 `N`, each of them dense in the part of the poset in `N`, are predense below one condition, even if
-the sequence of these sets does not belong to `N`. Such posets keep full systems of neighbourhoods:
+the sequence of these sets does not belong to `N`. It is enough to have such a submodel
+containing any prescribed finite list of parameters. Such posets keep systems with hits:
 the conditions which put a member of a family into a neighbourhood of a point outside `N` are dense
 in `N`, and countably many neighbourhoods suffice for all late points.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -30,16 +32,21 @@ namespace TopologyByExample.Forcing.SubOstaszewski
 
 open TransitiveModel PPointLimit PartitionForcing TreePoset
 
-/-- **Posets which meet dense sets keep full systems.** -/
-theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
-    {G : Set ZFSet.{u}} {T : ZFSet.{u}} (hP : Meeting M.carrier P) (hT : T ∈ M.carrier)
-    (h : IsDenseSystemIn M.carrier T) (hf : IsFullIn M.carrier T) (hG : IsGeneric P G)
+/-- **Posets which meet dense sets at suitable submodels keep systems with hits.** -/
+theorem isHitIn_of_meeting {M : CTM.{u}} {P : ForcingPoset M.carrier}
+    {G : Set ZFSet.{u}} {T : ZFSet.{u}} {w : ℕ∞}
+    (hP : ∀ xs : List ZFSet.{u}, (∀ x ∈ xs, x ∈ M.carrier) →
+      ∃ θ K, Model M.carrier θ K ∧ (∀ x ∈ xs, x ∈ K) ∧
+        (P.P ∈ K → P.le ∈ K → MeetingAt M.carrier P K))
+    (hT : T ∈ M.carrier) (h : IsDenseSystemIn M.carrier T) (hf : IsHitIn w M.carrier T)
+    (hG : IsGeneric P G)
     (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
-    IsFullIn (M.extend P hG).carrier T := by
-  refine isFullIn_extend_of_one hG h1 hT fun A hA hAs hAm D hD hl p hp ↦ ?_
+    IsHitIn w (M.extend P hG).carrier T := by
+  refine isHitIn_extend hG h1 hT fun A hA hAs hAm D hD p hp hl ↦
+    exists_settledFam_of_late hA hD hp hl fun D hD hl ↦ ?_
   have hDV := hD.mem
   have hpV := TransitiveModel.trans P.P_mem hp
-  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := M.carrier) [P.P, P.le, D, A, T, p]
+  obtain ⟨θ, K, hK, hk, hm⟩ := hP [P.P, P.le, D, A, T, p]
     (by simp [P.P_mem, P.le_mem, hDV, hA, hT, hpV])
   simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hk
   obtain ⟨hPK, hLK, hDK, hAK, hTK, hpK⟩ := hk
@@ -63,7 +70,7 @@ theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp ((hxe j _).mp hye)
     exact ⟨hs, hsK, hF⟩
-  obtain ⟨q, hq, hB⟩ := hP θ K hK hPK hLK E hE (fun n a hz ↦ by
+  obtain ⟨q, hq, hB⟩ := hm hPK hLK E hE (fun n a hz ↦ by
       obtain ⟨-, _, -, _, hs, he, hsK, -⟩ := ZFSet.mem_sep.mp hz
       obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
       exact ⟨hsK, hs⟩) (fun j hj r hrK hr ↦ by
@@ -74,7 +81,7 @@ theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
       fun _ _ ↦ Iff.rfl
     have hYl := hf Y (hK.trans hY) (fun F hF ↦ hAs (ZFSet.sep_subset hF))
       (hAm.mono ZFSet.sep_subset) fun c hc ↦ by
-        obtain ⟨s, hs, hsr, F, hF, hcF, hsF⟩ := hl r hr c hc
+        obtain ⟨s, hs, hsr, F, hF, hcF, hsF⟩ := hl r hr r hr (.refl hr) c hc
         exact ⟨F, ZFSet.mem_sep.mpr ⟨hF, s, hs, hsr, hsF⟩, hcF⟩
     obtain ⟨F, hF, hFK, hFx⟩ := h.reflect_family hK hTK hY hYl (hx j).1 (hx j).2
       (zfNat_mem_omega (m j))
@@ -88,5 +95,16 @@ theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
   obtain ⟨s, hs, t, ht, htr, hts⟩ := hB j r hrq
   obtain ⟨-, -, F, hF, hFx, hsF⟩ := hmE.mp hs
   exact ⟨t, ht, htr, F, hF, fun v hv ↦ hj v (hFx v hv), hD.down hsF hts⟩
+
+/-- **Posets which meet dense sets keep full systems.** -/
+theorem isFullIn_of_meetsDense {M : CTM.{u}} {P : ForcingPoset M.carrier}
+    {G : Set ZFSet.{u}} {T : ZFSet.{u}} (hP : Meeting M.carrier P) (hT : T ∈ M.carrier)
+    (h : IsDenseSystemIn M.carrier T) (hf : IsFullIn M.carrier T) (hG : IsGeneric P G)
+    (h1 : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
+    IsFullIn (M.extend P hG).carrier T := by
+  refine isHitIn_top.mp (isHitIn_of_meeting (fun xs hxs ↦ ?_)
+    hT h (isHitIn_top.mpr hf) hG h1)
+  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := M.carrier) xs hxs
+  exact ⟨θ, K, hK, hk, hP θ K hK⟩
 
 end TopologyByExample.Forcing.SubOstaszewski

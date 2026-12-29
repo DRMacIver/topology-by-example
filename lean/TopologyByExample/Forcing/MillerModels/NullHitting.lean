@@ -24,15 +24,15 @@ and a function `e` with `e k ≤ k`, take in the `k`th interval the numbers cong
 
 * If `e k = k`, these sets have one point in each interval, and they form an ω-hitting family. A
   random choice of one point in each interval almost surely meets a given such set in a finite set.
-  So `cov(𝒩) = ℵ₁` if every ω-hitting family has an ω-hitting subfamily of size at most `ℵ₁`.
+  So `cov(𝒩) = ℵ₁` if every ω-hitting family has a hitting subfamily of size at most `ℵ₁`.
 * If `e` tends to infinity slowly, a random `u` gives a set meeting each of countably many given
   infinite sets in an infinite set. Fewer than `𝔟` functions `e` all grow fast enough on some
   infinite set of integers, so fewer than `𝔟` of the sets are all almost disjoint from one infinite
   set if `𝔟 ≤ cov(𝒩)`. If also `non(𝒩) ≤ 𝔡`, there is a countable space with the property `α₂` but
   not `α₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -192,12 +192,6 @@ private theorem exists_almostDisjoint_residues {I : Type} (hI : #I < nullCoverin
 
 /-! ### Small hitting subfamilies -/
 
-private theorem infinite_residues (u : ℕ → ℕ) : (residues id u).Infinite := by
-  refine (infinite_choice (c := id) (ω := fun k ↦ u k % 2 ^ k) Function.injective_id
-    fun k ↦ Nat.mod_lt _ (by positivity)).mono ?_
-  rintro _ ⟨k, rfl⟩
-  exact (add_mem_residues (fun _ ↦ le_rfl) (Nat.mod_lt _ (by positivity))).mpr (Nat.mod_modEq _ _)
-
 private theorem finite_log_le (m : ℕ) : {n | Nat.log 2 n ≤ m}.Finite :=
   (finite_Iio (2 ^ (m + 1))).subset fun _ hn ↦
     Nat.lt_pow_of_log_lt (by simp) (Nat.lt_succ_of_le hn)
@@ -223,18 +217,18 @@ private theorem omegaHitting_range_residues : OmegaHitting (range (residues id))
   refine ⟨by simpa using hxA (Nat.pair i k), ?_⟩
   rw [residues, mem_ofPred_eq, hinj.extend_apply x 0 (Nat.pair i k)]
 
-/-- **The small hitting principle implies `cov(𝒩) = ℵ₁`.** -/
-theorem SmallHitting.nullCoveringNumber_eq (h : SmallHitting) : nullCoveringNumber = ℵ₁ := by
-  refine le_antisymm (le_of_not_gt fun hlt ↦ ?_) aleph_one_le_nullCoveringNumber
-  obtain ⟨G, hG, hc, hhit⟩ := h (range (residues id))
-    (forall_mem_range.mpr infinite_residues) omegaHitting_range_residues
-  choose u hu using fun B : G ↦ hG B.property
-  obtain ⟨A, hA, hAG⟩ := exists_almostDisjoint_residues (hc.trans_lt hlt) (fun _ ↦ id) u
-    (fun _ _ ↦ le_rfl) Function.injective_id fun _ ↦ .of_forall fun _ ↦ le_rfl
-  obtain ⟨B, hB, hAB⟩ := hhit (fun _ ↦ A) fun _ ↦ hA
-  have h1 := hAG ⟨B, hB⟩
-  rw [hu ⟨B, hB⟩] at h1
-  exact hAB 0 h1
+/-- Small hitting subfamilies imply `cov(𝒩) = ℵ₁`. -/
+theorem SmallHittingSubfamilies.nullCoveringNumber_eq (h : SmallHittingSubfamilies) :
+    nullCoveringNumber = ℵ₁ := by
+  refine le_antisymm (h.le_of_omegaHitting omegaHitting_range_residues ?_)
+    aleph_one_le_nullCoveringNumber
+  intro I hi f
+  exact exists_almostDisjoint_residues hi (fun _ ↦ id) f (fun _ _ ↦ le_rfl)
+    Function.injective_id fun _ ↦ .of_forall fun _ ↦ le_rfl
+
+/-- The null covering bound for small `ω`-hitting subfamilies. -/
+theorem SmallHitting.nullCoveringNumber_eq (h : SmallHitting) : nullCoveringNumber = ℵ₁ :=
+  h.smallHittingSubfamilies.nullCoveringNumber_eq
 
 /-! ### Spaces with `α₂` but not `α₁` -/
 

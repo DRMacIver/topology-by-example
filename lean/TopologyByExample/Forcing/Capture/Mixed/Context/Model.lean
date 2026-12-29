@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Height
 public import TopologyByExample.Forcing.Capture.Mixed.Context.Table
+public import TopologyByExample.Forcing.NoNewReals.NameChain
 public import TopologyByExample.Forcing.PPoint.LimitMaster
 public import TopologyByExample.Forcing.Proper.ChainCondition
 

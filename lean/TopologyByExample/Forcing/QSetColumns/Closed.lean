@@ -110,11 +110,10 @@ theorem small_stage (hGCH : GCHIn M.carrier) (hG : IsGeneric (B.poset B.index_to
     HasInjectionIn (M.extend _ hG).carrier (powersetIn (M.extend _ hK).carrier J)
       (aleph1In (M.extend _ hG).carrier) := by
   have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have hccc := fsIter_hasCCC M B.mem B.func β (B.index_lt hβ)
+  have hccc := B.hasCCC (B.index_lt hβ)
   have hCH := gchIn_implies_chIn (ccc_small_preserves_gchIn M _ hccc
     (hasInjectionIn_fsDomain_aleph1 hβ) hGCH hK)
-  rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG,
-    ← ccc_aleph1In_eq M _ hccc hK]
+  rw [ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG, ← ccc_aleph1In_eq M _ hccc hK]
   exact (hasInjectionIn_trans (powersetIn_mem (hMK hJ)) (powersetIn_mem omega_mem) aleph1In_mem
     (hasInjectionIn_powersetIn_of_hasInjectionIn (hMK hJ) omega_mem
       (hJc.in_larger_model hMK)) hCH).in_larger_model

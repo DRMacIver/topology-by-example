@@ -2573,8 +2573,8 @@ theorem isClosed_partialDuplicateSet {Y : Type} [TopologicalSpace Y] (S : Set Y)
   rw [hEq]
   exact isOpen_biUnion fun y _ ↦ isOpen_singleton_outer y
 
-/-- `PartialDuplicate Y S` is compact whenever `Y` is compact `T₁`. -/
-theorem compactSpace_partialDuplicate {Y : Type} [TopologicalSpace Y] [CompactSpace Y] [T1Space Y]
+/-- `PartialDuplicate Y S` is compact whenever `Y` is compact. -/
+theorem compactSpace_partialDuplicate {Y : Type} [TopologicalSpace Y] [CompactSpace Y]
     (S : Set Y) : CompactSpace (PartialDuplicate Y S) :=
   isCompact_iff_compactSpace.1 (isClosed_partialDuplicateSet S).isCompact
 

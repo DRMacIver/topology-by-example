@@ -315,21 +315,6 @@ def FixedAt (B : ℕ → ℕ → Finset ℕ → Prop) (F : ℕ → Finset ℕ �
   {p | ∃ L ≤ i, ∃ u τ, Full u ∧ u.length = i ∧ HeavyList (Os L) (Rs L) (es L) i τ ∧
     B i 0 (D L u τ) ∧ p ∈ F i (D L u τ)}
 
-/-- A bound for the number of fixed points. -/
-def fixedWidth (w fx : ℕ → ℕ) (i : ℕ) : ℕ :=
-  (i + 1) * (nodes i * ((heavyWidth w i + 1) ^ (i + 1) * fx i))
-
-/-- The bound is narrow. -/
-theorem narrow_fixedWidth {fx : ℕ → ℕ} (hw : Narrow w) (hf : Narrow fx) :
-    Narrow (fixedWidth w fx) := by
-  have h1 : Narrow fun i ↦ i + 1 := (narrow_two_pow 1).mono (.of_forall fun i ↦ by
-    rw [pow_one]
-    exact (Nat.le_succ (i + 1)).trans Nat.lt_two_pow_self.le)
-  have h2 : Narrow fun i ↦ heavyWidth w i + 1 := ((narrow_heavyWidth hw).add
-    (narrow_two_pow 0)).mono (.of_forall fun i ↦ Nat.add_le_add_left (Nat.one_le_two_pow) _)
-  refine h1.mul (narrow_nodes.mul (((h2.pow 1).mono (.of_forall fun i ↦ ?_)).mul hf))
-  exact Nat.pow_le_pow_right (Nat.succ_pos _) (by rw [pow_one]; omega)
-
 /-- **There are few fixed points.** -/
 theorem encard_fixedAt_le {fx : ℕ → ℕ} (h : ∀ L, Reads (Os L) (Rs L) (es L) w)
     {F : ℕ → Finset ℕ → Set ℕ} (hF : ∀ i D, B i 0 D → (F i D).encard ≤ fx i)

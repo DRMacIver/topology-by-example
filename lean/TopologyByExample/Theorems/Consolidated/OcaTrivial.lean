@@ -24,6 +24,8 @@ Consolidated from 16 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The extensions for indexed covers were written by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 -- Source: OcaTrivial/Basic.lean
@@ -2368,15 +2370,18 @@ theorem continuousOn_residual_of_baireMeasurable {X Z : Type*} [TopologicalSpace
   ext x
   exact mem_iInter.1 x.property ⟨V, hV⟩
 
-/-- **Step D(f).** If countably many functions `Θ k`, Baire measurable on `P(A)`, together lift
-the lifted endomorphism `Φ` on `P(A)`, then countably many continuous functions do. -/
-theorem mem_Jsigma_of_baireMeasurable {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHom Φ) {A : Set ℕ}
-    (Θ : ℕ → Set ℕ → Set ℕ)
+/-- On a common residual set of continuity, pairs of Baire measurable selectors
+give continuous selectors by padding alternate blocks. -/
+theorem continuous_selectors_of_baireMeasurable {ι : Type}
+    {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHom Φ) {A : Set ℕ}
+    (hadd : ∀ R : ι → Set (Cyl A ∅ ∅), (∀ i, R i ∈ residual _) → (⋂ i, R i) ∈ residual _)
+    (Θ : ι → Set ℕ → Set ℕ)
     (hΘ : ∀ k, ∀ V : Set (Set ℕ), IsOpen V →
       BaireMeasurableSet {x : Cyl A ∅ ∅ | Θ k x.val ∈ V})
-    (hcov : ∀ B ⊆ A, ∃ k, Θ k B =* Φ B) : A ∈ Jsigma Φ := by
+    (hcov : ∀ B ⊆ A, ∃ k, Θ k B =* Φ B) :
+    ∃ F : ι × ι → Set ℕ → Set ℕ, (∀ k, Continuous (F k)) ∧ ∀ B ⊆ A, ∃ k, F k B =* Φ B := by
   choose R hR hRc using fun k => continuousOn_residual_of_baireMeasurable (hΘ k)
-  have hRall : (⋂ k, R k) ∈ residual (Cyl A ∅ ∅) := countable_iInter_mem.2 hR
+  have hRall : (⋂ k, R k) ∈ residual (Cyl A ∅ ∅) := hadd R hR
   have hRel : RelComeager (Cyl A ∅ ∅) (Subtype.val '' ⋂ k, R k) := by
     unfold RelComeager
     filter_upwards [hRall] with x hx
@@ -2409,16 +2414,27 @@ theorem mem_Jsigma_of_baireMeasurable {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHo
   have hc1 : ∀ k, Continuous fun X => Θ k ((X ∩ A1) \ ∅ ∪ C0 ∪ ∅ ∩ ∅) := fun k =>
     (hRc k).comp_continuous ((continuous_pad' _ _ _ _).subtype_mk fun X => (hP X).2.1)
       fun X => mem_iInter.1 (hmem1 X) k
-  refine ⟨fun p X => Θ (Nat.unpair p).1 (X ∩ A0 ∪ C1 ∪ ∅ ∩ ∅) ∩ Φ A0 ∪
-      Θ (Nat.unpair p).2 ((X ∩ A1) \ ∅ ∪ C0 ∪ ∅ ∩ ∅) ∩ Φ A1, fun p => ?_, fun B hB => ?_⟩
+  refine ⟨fun p X => Θ p.1 (X ∩ A0 ∪ C1 ∪ ∅ ∩ ∅) ∩ Φ A0 ∪
+      Θ p.2 ((X ∩ A1) \ ∅ ∪ C0 ∪ ∅ ∩ ∅) ∩ Φ A1, fun p => ?_, fun B hB => ?_⟩
   · exact continuous_union.comp (((continuous_inter_const _).comp (hc0 _)).prodMk
       ((continuous_inter_const _).comp (hc1 _)))
   · obtain ⟨⟨h0c, -, h0e⟩, ⟨h1c, -, h1e⟩⟩ := hP B
     obtain ⟨k, hk⟩ := hcov _ h0c.1
     obtain ⟨l, hl⟩ := hcov _ h1c.1
-    refine ⟨Nat.pair k l, ?_⟩
-    simp only [Nat.unpair_pair]
-    exact hΦ.glue hk hl h0e h1e (subset_A0_union_A1 hB)
+    exact ⟨(k,l), hΦ.glue hk hl h0e h1e (subset_A0_union_A1 hB)⟩
+
+/-- **Step D(f).** If countably many functions `Θ k`, Baire measurable on `P(A)`, together lift
+the lifted endomorphism `Φ` on `P(A)`, then countably many continuous functions do. -/
+theorem mem_Jsigma_of_baireMeasurable {Φ : Set ℕ → Set ℕ} (hΦ : LiftedHom Φ) {A : Set ℕ}
+    (Θ : ℕ → Set ℕ → Set ℕ)
+    (hΘ : ∀ k, ∀ V : Set (Set ℕ), IsOpen V →
+      BaireMeasurableSet {x : Cyl A ∅ ∅ | Θ k x.val ∈ V})
+    (hcov : ∀ B ⊆ A, ∃ k, Θ k B =* Φ B) : A ∈ Jsigma Φ := by
+  obtain ⟨F, hc, hF⟩ := continuous_selectors_of_baireMeasurable hΦ
+    (fun _ hR => countable_iInter_mem.2 hR) Θ hΘ hcov
+  refine ⟨fun n => F (Nat.unpair n), fun n => hc _, fun B hB => ?_⟩
+  obtain ⟨⟨k,l⟩, h⟩ := hF B hB
+  exact ⟨Nat.pair k l, by simpa only [Nat.unpair_pair] using h⟩
 
 end TopologyByExample.OpenProblems.Solutions.OcaTrivial
 
@@ -3070,16 +3086,18 @@ lemma exists_cylinder_subset {α : Type*} [TopologicalSpace α] [DiscreteTopolog
 
 /-- Baire category in a fibre: if closed sets `D k` cover `2^ℕ × ℕ^ℕ × X`, then for each `x` some
 `D k` contains a whole cylinder of the fibre over `x`. -/
-lemma exists_cylinder_fibre {X : Type*} [TopologicalSpace X]
-    (D : ℕ → Set ((ℕ → Bool) × (ℕ → ℕ) × X)) (hDc : ∀ k, IsClosed (D k))
+lemma exists_cylinder_fibre_indexed {ι : Type} {X : Type*} [TopologicalSpace X]
+    (hcat : ∀ F : ι → Set ((ℕ → Bool) × (ℕ → ℕ)), (∀ k, IsClosed (F k)) →
+      (⋃ k, F k) = univ → ∃ k, (interior (F k)).Nonempty)
+    (D : ι → Set ((ℕ → Bool) × (ℕ → ℕ) × X)) (hDc : ∀ k, IsClosed (D k))
     (hDU : ∀ p, ∃ k, p ∈ D k) (x : X) :
-    ∃ (k m : ℕ) (a : ℕ → Bool) (μ : ℕ → ℕ), ∀ (a' : ℕ → Bool) (μ' : ℕ → ℕ),
+    ∃ (k : ι) (m : ℕ) (a : ℕ → Bool) (μ : ℕ → ℕ), ∀ (a' : ℕ → Bool) (μ' : ℕ → ℕ),
       (∀ i < m, a' i = a i) → (∀ i < m, μ' i = μ i) → (a', μ', x) ∈ D k := by
   have hc : ∀ k, IsClosed ((fun w : (ℕ → Bool) × (ℕ → ℕ) => (w.1, w.2, x)) ⁻¹' D k) :=
     fun k => (hDc k).preimage (by fun_prop)
   have hU : ⋃ k, (fun w : (ℕ → Bool) × (ℕ → ℕ) => (w.1, w.2, x)) ⁻¹' D k = univ :=
     eq_univ_of_forall fun w => mem_iUnion.2 (hDU _)
-  obtain ⟨k, ⟨a₀, μ₀⟩, hw⟩ := nonempty_interior_of_iUnion_of_closed hc hU
+  obtain ⟨k, ⟨a₀, μ₀⟩, hw⟩ := hcat _ hc hU
   obtain ⟨u, hu, v, hv, huv⟩ := mem_nhds_prod_iff.1 (isOpen_interior.mem_nhds hw)
   obtain ⟨m₁, hm₁⟩ := exists_cylinder_subset hu
   obtain ⟨m₂, hm₂⟩ := exists_cylinder_subset hv
@@ -3088,14 +3106,27 @@ lemma exists_cylinder_fibre {X : Type*} [TopologicalSpace X]
     (huv (show (a', μ') ∈ u ×ˢ v from ⟨hm₁ a' fun i hi => ha i (lt_max_of_lt_left hi),
       hm₂ μ' fun i hi => hμ i (lt_max_of_lt_right hi)⟩))
 
-/-- The covering case of the proof of `OCA#` from `OCA_T`. -/
-lemma ocaSharp_cover {X : Type} [TopologicalSpace X] {V : ℕ → ℕ → Set (X × X)}
+/-- Baire category in a fibre: if closed sets `D k` cover `2^ℕ × ℕ^ℕ × X`, then for each `x` some
+`D k` contains a whole cylinder of the fibre over `x`. -/
+lemma exists_cylinder_fibre {X : Type*} [TopologicalSpace X]
+    (D : ℕ → Set ((ℕ → Bool) × (ℕ → ℕ) × X)) (hDc : ∀ k, IsClosed (D k))
+    (hDU : ∀ p, ∃ k, p ∈ D k) (x : X) :
+    ∃ (k m : ℕ) (a : ℕ → Bool) (μ : ℕ → ℕ), ∀ (a' : ℕ → Bool) (μ' : ℕ → ℕ),
+      (∀ i < m, a' i = a i) → (∀ i < m, μ' i = μ i) → (a', μ', x) ∈ D k := by
+  exact exists_cylinder_fibre_indexed (fun _ => nonempty_interior_of_iUnion_of_closed) D hDc hDU x
+
+/-- An indexed independent cover for the sharp graph gives a cover of the original
+space, refining each piece into countably many levels. -/
+lemma ocaSharp_cover_indexed {ι : Type} {X : Type} [TopologicalSpace X]
+    {V : ℕ → ℕ → Set (X × X)}
+    (hcat : ∀ F : ι → Set ((ℕ → Bool) × (ℕ → ℕ)), (∀ k, IsClosed (F k)) →
+      (⋃ k, F k) = univ → ∃ k, (interior (F k)).Nonempty)
     (hVo : ∀ j k, IsOpen (V j k))
     (hmono : ∀ m n, m ≤ n → ∀ x y k, (x, y) ∈ V n k → ∃ k', (x, y) ∈ V m k')
-    (C : ℕ → Set ((ℕ → Bool) × (ℕ → ℕ) × X)) (hCU : ⋃ n, C n = univ)
+    (C : ι → Set ((ℕ → Bool) × (ℕ → ℕ) × X)) (hCU : ⋃ n, C n = univ)
     (hCfree : ∀ n, ∀ p ∈ C n, ∀ q ∈ C n, (p, q) ∉ sharpGraph V) :
-    ∃ C' : ℕ → Set X, (⋃ n, C' n) = univ ∧
-      ∀ n, ∀ x ∈ C' n, ∀ y ∈ C' n, ∀ k, (x, y) ∉ V n k := by
+    ∃ C' : ι × ℕ → Set X, (⋃ n, C' n) = univ ∧
+      ∀ n, ∀ x ∈ C' n, ∀ y ∈ C' n, ∀ k, (x, y) ∉ V n.2 k := by
   classical
   have hDfree : ∀ n, ∀ p ∈ closure (C n), ∀ q ∈ closure (C n), (p, q) ∉ sharpGraph V := by
     intro n p hp q hq hpq
@@ -3106,21 +3137,21 @@ lemma ocaSharp_cover {X : Type} [TopologicalSpace X] {V : ℕ → ℕ → Set (X
     have := hdis.closure_right (isOpen_sharpGraph V hVo)
     rw [closure_prod_eq] at this
     exact Set.disjoint_left.1 this hpq ⟨hp, hq⟩
-  have hfib := fun x => exists_cylinder_fibre (fun n => closure (C n))
+  have hfib := fun x => exists_cylinder_fibre_indexed hcat (fun n => closure (C n))
     (fun _ => isClosed_closure) (fun p => by
       obtain ⟨n, hn⟩ := mem_iUnion.1 (hCU ▸ mem_univ p)
       exact ⟨n, subset_closure hn⟩) x
   choose kx mx ax μx hx using hfib
-  let key : X → ℕ × ℕ × List Bool × List ℕ :=
-    fun x => (kx x, mx x, pref (ax x) (mx x), prefNat (μx x) (mx x))
-  refine ⟨fun n => {x | Nat.pair (mx x) (Encodable.encode (key x)) = n}, ?_, ?_⟩
-  · exact eq_univ_of_forall fun x => mem_iUnion.2 ⟨_, rfl⟩
-  · rintro n x rfl y hy k hxy
-    simp only [mem_ofPred_eq] at hy
+  let key : X → ℕ × List Bool × List ℕ :=
+    fun x => (mx x, pref (ax x) (mx x), prefNat (μx x) (mx x))
+  refine ⟨fun n => {x | kx x = n.1 ∧ Nat.pair (mx x) (Encodable.encode (key x)) = n.2},
+    ?_, ?_⟩
+  · exact eq_univ_of_forall fun x => mem_iUnion.2 ⟨(_, _), rfl, rfl⟩
+  · rintro ⟨i,n⟩ x ⟨rfl,rfl⟩ y ⟨hk,hy⟩ k hxy
     obtain ⟨-, henc⟩ := Nat.pair_eq_pair.1 hy
     have hkey : key y = key x := Encodable.encode_injective henc
     simp only [key, Prod.mk.injEq] at hkey
-    obtain ⟨hk, hm, ha, hμ⟩ := hkey
+    obtain ⟨hm, ha, hμ⟩ := hkey
     rw [hm] at ha hμ
     have ha' : ∀ i < mx x, ax y i = ax x i := pref_eq_pref_iff.1 ha
     have hμ' : ∀ i < mx x, μx y i = μx x i := ofFn_eq_ofFn_iff.1 hμ
@@ -3145,6 +3176,24 @@ lemma ocaSharp_cover {X : Type} [TopologicalSpace X] {V : ℕ → ℕ → Set (X
     · have := congrFun h m
       simp [a', b'] at this
     · simpa [μ'] using hk'
+
+/-- The covering case of the proof of `OCA#` from `OCA_T`. -/
+lemma ocaSharp_cover {X : Type} [TopologicalSpace X] {V : ℕ → ℕ → Set (X × X)}
+    (hVo : ∀ j k, IsOpen (V j k))
+    (hmono : ∀ m n, m ≤ n → ∀ x y k, (x, y) ∈ V n k → ∃ k', (x, y) ∈ V m k')
+    (C : ℕ → Set ((ℕ → Bool) × (ℕ → ℕ) × X)) (hCU : ⋃ n, C n = univ)
+    (hCfree : ∀ n, ∀ p ∈ C n, ∀ q ∈ C n, (p, q) ∉ sharpGraph V) :
+    ∃ C' : ℕ → Set X, (⋃ n, C' n) = univ ∧
+      ∀ n, ∀ x ∈ C' n, ∀ y ∈ C' n, ∀ k, (x, y) ∉ V n k := by
+  obtain ⟨A, hA, hf⟩ := ocaSharp_cover_indexed (fun _ => nonempty_interior_of_iUnion_of_closed)
+    hVo hmono C hCU hCfree
+  refine ⟨fun n => A (Nat.unpair n).swap, eq_univ_of_forall fun x => ?_, ?_⟩
+  · obtain ⟨⟨i,m⟩, h⟩ := mem_iUnion.1 (hA ▸ mem_univ x)
+    exact mem_iUnion.2 ⟨Nat.pair m i, by simpa only [Nat.unpair_pair, Prod.swap_prod_mk] using h⟩
+  · intro n x hx y hy k hxy
+    have hn : (Nat.unpair n).1 ≤ n := (Nat.left_le_pair _ _).trans_eq (Nat.pair_unpair n)
+    obtain ⟨k', hk'⟩ := hmono _ _ hn x y k hxy
+    exact hf _ x hx y hy k' hk'
 
 /-- **`OCA_T` implies `OCA#`** (De Bondt–Farah–Vignati, Theorem 3.3). -/
 theorem ocaSharp_of_ocat : OCAT → OCASharp := by
@@ -3520,18 +3569,20 @@ lemma exists_countable_dense_in {Y : Type*} [TopologicalSpace Y] [SecondCountabl
     hD'd.exists_mem_open (hU.preimage continuous_subtypeVal) ⟨⟨x, hx⟩, hxU⟩
   exact ⟨y.val, mem_image_of_mem _ hyD, hyU⟩
 
-/-- The data supplied by the first alternative of `OCA#`: a cover of `XJ` by `K0`-free pieces
-`C n`, with countable subsets `D n ⊆ C n` dense in `C n`. -/
-structure CoverData (Φ : Set ℕ → Set ℕ) (𝒥 : PerfectTL) where
-  /-- The pieces of the cover. -/
+/-- A sequence of `K0`-free pieces with countable dense subsets. -/
+structure FreeData (Φ : Set ℕ → Set ℕ) (𝒥 : PerfectTL) where
+  /-- The independent pieces. -/
   C : ℕ → Set (XJ Φ 𝒥)
   /-- Countable dense subsets of the pieces. -/
   D : ℕ → Set (XJ Φ 𝒥)
-  cover : ∀ x, ∃ n, x ∈ C n
   free : ∀ n, ∀ x ∈ C n, ∀ y ∈ C n, (x, y) ∉ K0 Φ 𝒥 n
   D_sub : ∀ n, D n ⊆ C n
   D_countable : ∀ n, (D n).Countable
   D_dense : ∀ n, ∀ x ∈ C n, ∀ U : Set (XJ Φ 𝒥), IsOpen U → x ∈ U → ∃ d ∈ D n, d ∈ U
+
+/-- The data supplied by the first alternative of `OCA#` cover all of `XJ`. -/
+structure CoverData (Φ : Set ℕ → Set ℕ) (𝒥 : PerfectTL) extends FreeData Φ 𝒥 where
+  cover : ∀ x, ∃ n, x ∈ C n
 
 /-- Under `OCA#`, the colourings `K0` give a cover of `XJ` as in `CoverData`. -/
 theorem nonempty_coverData (hO : OCASharp) (hΦ : LiftedHom Φ) (𝒥 : PerfectTL) :

@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.AutomorphismModels.Silver.MathiasEscape
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.Mathias.Souslin
 import TopologyByExample.Forcing.ProperModels.TreeReals
@@ -44,10 +45,7 @@ private theorem givesValues_mathias {C : Iterands.{u}} :
   have hs := hAll.not_splitting hCH hG supplies_mathias_addsUnsplit.cofinally_nonlimit
   have hcov := hAll.not_meagreCovering hCH hG
     (cofinally_silverMix_left hT hTr (supplies_cohen_addsCohen M _ _))
-  exact .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb) (iff_of_true rfl hcov)
-    (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-    (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact .of_allLarge hs hb hcov
 
 /-- A model in which all of `𝔰`, `𝔟`, `cov(ℳ)`, `non(ℳ)` are `𝔠 = ℵ₂`, with either value of
 `2^ℵ₁ > 𝔠`, without Souslin trees, in which each automorphism of the subsets of `ω` modulo finite

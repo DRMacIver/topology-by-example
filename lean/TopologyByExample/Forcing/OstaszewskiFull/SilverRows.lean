@@ -62,12 +62,6 @@ theorem SubOstaszewski.supplies_miller_keepsFull : Supplies (millerIterSpec M) K
 theorem SubOstaszewski.supplies_silver_keepsFull : Supplies (silverSpec M) KeepsFull :=
   supplies_silver_finitelyDecisive.mono fun _ _ ↦ keepsFull_of_finitelyDecisive
 
-/-- The iterands of the Silver iteration preserve indexed rows. -/
-private theorem supplies_silver_indexedRows :
-    Supplies (silverSpec M) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q :=
-  supplies_silver_finitelyDecisive.mono fun _ _ h ↦
-    IndexedRows.rowPreserving_of_meetsTraces (meetsTraces_of_finitelyDecisive h)
-
 /-- **The model of Miller and Silver forcing with a Souslin tree and with a countably compact dense
 system.** The model has the invariants of the Miller model, a Souslin tree and no uncountable
 `Q`-sets. No family of `ℵ₁` infinite sets of natural numbers is unsplit. Bounded localisation and a

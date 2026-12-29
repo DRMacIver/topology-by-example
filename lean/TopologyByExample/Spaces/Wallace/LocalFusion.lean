@@ -460,6 +460,7 @@ theorem exists_character_fusion_stage
 deletion first produces `Y`, including the no-mixed-relation certificate, and one application
 of the uniform Kronecker lemma then produces the next homomorphism.  The empty union is handled
 directly, exactly as in the paper, so no artificial bound for zero-length tuples is required. -/
+@[nolint unusedArguments]
 theorem exists_one_fusion_step
     [IsAddTorsionFree G]
     (r Q : ℕ) (hQ : 1 ≤ Q) (A X : Finset G) (hAr : A.card ≤ r)
@@ -736,6 +737,7 @@ theorem card_union_le_tupleLengthBound {G : Type*} [DecidableEq G]
     _ = tupleLengthBound l := rfl
 
 /-- The bounded-deletion lemma specialized to the numerical schedule. -/
+@[nolint unusedArguments]
 theorem exists_stage_deletion {G : Type*} [AddCommGroup G] [IsAddTorsionFree G]
     [DecidableEq G]
     {l : ℕ} (A X : Finset G) (hA : A.card ≤ protectedBound l)
@@ -1466,6 +1468,7 @@ structure DeletionStage {G : Type u} [AddCommGroup G] [DecidableEq G]
   mixedRelationFree : MixedRelationFree Q A retained
 
 /-- The existing bounded-deletion theorem produces a complete stage certificate. -/
+@[nolint unusedArguments]
 theorem exists_deletionStage {G : Type u} [AddCommGroup G] [IsAddTorsionFree G]
     [DecidableEq G]
     (r Q : ℕ) (A X : Finset G) (hAr : A.card ≤ r)

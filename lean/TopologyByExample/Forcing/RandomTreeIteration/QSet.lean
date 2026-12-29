@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
+public import TopologyByExample.Forcing.QSetIteration.Start
 public import TopologyByExample.Forcing.RandomTreeIteration.Labels
 public import TopologyByExample.Forcing.RandomTreeIteration.Runs
 public import TopologyByExample.Forcing.Sequence.Binary
@@ -67,6 +68,40 @@ theorem EscapeData.Escapes.catchesLabelled_runs {N : Set ZFSet.{u}} [TransitiveM
   rw [hl] at his
   exact ZFSet.mem_irrefl _ (hni (zfNat_subset_iff.mpr (le_max_right k l) his))
 
+/-- Catching with labels for relations with spines preserves the long runs. -/
+theorem CohenExtension.small_of_catching {M₀ M : CTM.{u}} {d : EscapeData.{u}}
+    {B : Book M} {G : Set ZFSet.{u}} (h : CohenExtension M₀ M d)
+    (hG : IsGeneric (B.poset B.index_top) G)
+    (hcatch : ∀ r ∈ M.carrier, ∀ E ∈ M.carrier,
+      (∀ e ∈ E, e ⊆ ZFSet.prod ZFSet.omega ZFSet.omega) →
+      Spined M.carrier (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega) r E →
+      CatchesLabelled (aleph1In M.carrier) d.Z d.F r E M.carrier →
+      CatchesLabelled (aleph1In M.carrier) d.Z d.F r E (M.extend _ hG).carrier) :
+    BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
+  have hd := h.data
+  have hm : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have hw := (ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG).trans h.index.symm
+  have hruns : HasRuns (M.extend _ hG).carrier d.l := hasRuns_of_catches (N₀ := M.carrier)
+    fun k hk b hb ↦ by
+      have hbM : b ∈ M.carrier := trans (trans omega_mem (zfNat_mem_omega 2)) hb
+      have hc := hcatch _ (runs_mem hd.W hd.l hbM) _ (starts_mem hk)
+        (fun _ he ↦ subset_of_mem_starts he) (by rw [← h.index]; exact spined_runs)
+        (h.index ▸ h.escapes.catchesLabelled_runs hd hk hb)
+      rw [hw]
+      rw [← h.index] at hc
+      exact hc.catches h.zero_label h.zero_finite
+  have hf : ZFSet.IsFunc (aleph1In (M.extend _ hG).carrier)
+      (cantorRealsIn (M.extend _ hG).carrier) d.l := by
+    rw [hw]
+    refine ⟨fun z hz ↦ ?_, hd.func.2⟩
+    obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hd.func.1 hz)
+    rw [h.points] at hy
+    obtain ⟨hy, hyf⟩ := mem_cantorRealsIn.mp hy
+    exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_cantorRealsIn.mpr ⟨hm hy, hyf⟩⟩
+  exact ⟨hruns.boundingNumberEqAleph1In (hm hd.l) hf,
+    hruns.splittingNumberEqAleph1In (hm hd.l) hf⟩
+
 /-- The iteration over a model `M` prepared by adding Cohen reals to `M₀`. Each stage is nice or
 locally compatible. In every extension `𝔠 = ℵ₂` and `𝔟 = 𝔰 = ℵ₁`, the numbers `cov(ℳ)` and `non(ℳ)`
 are larger than `ℵ₁`, the reals of `M₀` form an uncountable `Q`-set, and there are no Souslin trees
@@ -98,31 +133,11 @@ theorem exists_narrow_book {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Pattern.
     · exact .inl ⟨c, hc, h⟩
   refine ⟨B, fun β hβ K hK ↦ (hB β hβ K hK).imp_right (·.1),
     fun G hG ↦ (hr.cardinals h.gch hG).1, h.codeAt hr hFc fun G hG ↦ ?_⟩
-  have hMN : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1N : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ B.index_top) hG
-  have hruns : HasRuns (M.extend _ hG).carrier d.l := hasRuns_of_catches (N₀ := M.carrier)
-    fun k hk b hb ↦ by
-      have hbM : b ∈ M.carrier :=
-        TransitiveModel.trans (TransitiveModel.trans omega_mem (zfNat_mem_omega 2)) hb
-      have hc := Book.catchesLabelled_extend hd hW hj hJ (fun _ ↦ h.exists_bound)
-        (fun y _ _ hk ↦ h.sdiff_mem hk y) (prod_mem omega_mem omega_mem) hFc hTemp
-        (runs_mem hd.W hd.l hbM) (starts_mem hk) (fun e he ↦ subset_of_mem_starts he)
-        (hW ▸ spined_runs (N := M.carrier) (W := d.W))
-        (hW ▸ h.escapes.catchesLabelled_runs hd hk hb) _ B.index_top G hG
-      rw [h1N, ← hW] at *
-      exact hc.catches h.zero_label h.zero_finite
-  have hlf : ZFSet.IsFunc (aleph1In (M.extend _ hG).carrier)
-      (cantorRealsIn (M.extend _ hG).carrier) d.l := by
-    rw [h1N, ← hW]
-    refine ⟨fun z hz ↦ ?_, hd.func.2⟩
-    obtain ⟨ξ, hξ, y, hy, rfl⟩ := ZFSet.mem_prod.mp (hd.func.1 hz)
-    rw [h.points] at hy
-    obtain ⟨hy, hyf⟩ := mem_cantorRealsIn.mp hy
-    exact ZFSet.pair_mem_prod.mpr ⟨hξ, mem_cantorRealsIn.mpr ⟨hMN hy, hyf⟩⟩
-  refine ⟨iff_of_true rfl (hruns.splittingNumberEqAleph1In (hMN hd.l) hlf),
-    hruns.boundingNumberEqAleph1In (hMN hd.l) hlf, iff_of_true rfl (hm G hG).1,
-    fun hs T hT hST ↦ ?_⟩
+  obtain ⟨hb, hs⟩ := h.toCohenStart.toCohenExtension.small_of_catching hG
+    fun _ hr _ he hsub hsp hc ↦ Book.catchesLabelled_extend hd hW hj hJ
+      (fun _ ↦ h.exists_bound) (fun y _ _ hk ↦ h.sdiff_mem hk y)
+      (prod_mem omega_mem omega_mem) hFc hTemp hr he hsub hsp hc _ B.index_top G hG
+  refine ⟨iff_of_true rfl hs, hb, iff_of_true rfl (hm G hG).1, fun hs T hT hST ↦ ?_⟩
   refine fsIter_sigmaCentred_preserves_binarySouslinTree M B.mem B.func
     (fun β hβ hg K hK ↦ ?_) B.index_top hG hT hST
   rcases hB β hβ K hK with ⟨c, hc, e, he, -, h⟩ | ⟨-, c, hc, h, hC⟩

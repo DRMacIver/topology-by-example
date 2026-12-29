@@ -202,16 +202,7 @@ theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
   have h2e : aleph2In N = aleph2In M.carrier := ccc_aleph2In_eq M _ hccc hG
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have h2 : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
-  have hle : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph2In N) := by
-    rw [h2e]
-    exact ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (hasInjectionIn_omega_aleph2 hc.2) (cohenAleph2_card_le M) hG
-  have hge : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) := by
-    rw [h2e]
-    exact hasInjectionIn_trans (hs h2) (hs (powersetIn_mem omega_mem))
-      (powersetIn_mem omega_mem) (hc.1.imp fun _ h ↦ ⟨hs h.1, h.2⟩)
-      (hasInjectionIn_of_subset (hs (powersetIn_mem omega_mem)) fun x hx ↦
-        (mem_powersetIn omega_mem).mpr ((mem_powersetIn omega_mem).mp hx |>.imp_left (hs ·)))
+  have hc' := ccc_preserves_continuumEqAleph2In hccc (cohenAleph2_card_le M) hG hc
   have hA := antichainsIn_mem (cohenAleph2 M)
   have hF := funsIn_mem h1 hA
   obtain ⟨e, he, hei⟩ := hasInjectionIn_trans hF (funsIn_mem h1 h2) h2
@@ -222,8 +213,8 @@ theorem cohenAleph2_cardinals (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
     rw [h1e, h2e]
     exact hasInjectionIn_trans (powersetIn_mem (hs h1)) (hs hF) (hs h2)
       (ccc_powersetIn_injects_funsIn_antichains M _ hG h1) ⟨e, hs he, hei⟩
-  exact ⟨⟨hge, hle⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
-    (powersetIn_mem omega_mem) hle' hge⟩
+  exact ⟨hc', hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem
+    (powersetIn_mem omega_mem) hle' hc'.1⟩
 
 /-- `𝔰 = 𝔟 = non(ℳ) = ℵ₁ < 𝔡, cov(ℳ)`, with `2^ℵ₁ = 𝔠 = ℵ₂`, a Souslin tree, no uncountable
 `Q`-set and a large tower family. -/

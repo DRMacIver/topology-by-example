@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Axioms.Independence.Witnesses
 public import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
-public import TopologyByExample.Forcing.UnseparatedSteps.Fillers
+public import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 public import TopologyByExample.Forcing.UnseparatedSteps.StepFamily
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.ProperModels.TreeReals
@@ -16,15 +16,15 @@ import TopologyByExample.Forcing.RandomGuess.Model
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.SouslinFree.Countable.MillerStep
 import TopologyByExample.Forcing.UnseparatedSteps.CodingRow
-import TopologyByExample.Forcing.UnseparatedSteps.FillerRows
 
 /-!
 # Free sequences with an uncountable `Q`-set and `non(ℳ) < 𝔡`
 
-* `exists_qSet_coding_freeSequences`: a model with an uncountable `Q`-set and without Souslin
+* `exists_qSet_coding_points`: a model with an uncountable `Q`-set and without Souslin
   trees, in which `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡 = 𝔠 = 2^ℵ₁ = ℵ₂`, every splitting relation of
   being far has a free sequence of length `ω₁`, and every increasing `ω₁`-tower has two classes of
-  steps with disjoint intervals which no set separates.
+  steps with disjoint intervals which no set separates. The principle on sequentially compact
+  families holds in the same model.
 * `codingQSetHypothesesConsistentWithZFC`: the same statement about the universe is consistent
   with ZFC.
 
@@ -32,8 +32,8 @@ We iterate Miller forcing, the small poset which destroys Souslin trees, the pos
 sequences and the posets which code the subsets of an uncountable set of reals. All of them keep the
 rows of codes for pairs.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -43,56 +43,54 @@ universe u
 namespace TopologyByExample.Forcing.FarQSetRows
 
 open TransitiveModel ProperIteration BoundedQSet PartitionForcing.Different UniverseProfile
-open CreatureModel ProperPreservation
+open CreatureModel ProperPreservation CompactPoints
 open CardinalCharacteristics SetTheory
 open scoped Cardinal
 open FarRelationRows hiding withTree
 open PartitionForcing hiding stagePoset
 open PartitionForcing.SmallTrees
 open CreatureQSet hiding Avoiding
-open RowHitting (RowPreservingFor)
+open TrivialInPowerRows
 
 variable {M : CTM.{u}}
-
-/-- Fillers keep all rows. -/
-theorem IsFiller.rows {J : CSIterSpec M (aleph2In M.carrier)} (hJ : IsFiller J)
-    (p : ZFSet.{u}) : Supplies J fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p) :=
-  hJ.total.mono fun _ _ h ↦ RowHitting.TotallyProper.rowPreserving h _
 
 /-- **Free sequences with an uncountable `Q`-set and `𝔰 = 𝔟 = cov(ℳ) = non(ℳ) = ℵ₁ < 𝔡`.** The
 model has no Souslin trees, and in it every increasing `ω₁`-tower has two classes of steps with
 disjoint intervals which no set separates. -/
-theorem exists_qSet_coding_freeSequences :
+theorem exists_qSet_coding_points :
     ∃ N : CTM.{u}, (withQSet true false true false false false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
-      UnseparatedStepsIn N.carrier := by
-  obtain ⟨M, b, hGCH, ⟨F⟩, hb, hB⟩ := exists_ground.{u}
+      SeqCompactPointsFullIn N.carrier ∧ UnseparatedStepsIn N.carrier := by
+  obtain ⟨M, b, hGCH, ⟨F⟩, hb, hB⟩ := exists_pointGround.{u}
   have hCH := gchIn_implies_chIn hGCH
-  have hBk := hB.isBookkeeping
+  have hBk := hB.isClearBook.isBookkeeping
   obtain ⟨D⟩ := exists_codingGround M hGCH
-  let T := guessStages F (twoIterands hb (millerIterSpec M) (smallTreeSpec M))
-  have hT : D.Companion T := companion_mix _ (isFiller_inf.companion D)
-    (companion_mix _ ((isFiller_free F).companion D) (companion_mix (emptyStages_mem hb)
-      (RandomGuess.companion_miller D) (isFiller_smallTree.companion D)))
-  obtain ⟨p, hpM, hp⟩ := exists_isCoding M.carrier
-  have hrow : Supplies T fun N Q ↦ RowPreservingFor N.carrier Q (pairRows p) :=
-    supplies_mix _ (isFiller_inf.rows p) (supplies_mix _ ((isFiller_free F).rows p)
-      (supplies_mix (emptyStages_mem hb)
-        (supplies_miller.mono fun _ _ h ↦ h ▸ RowHitting.rowPreserving_miller _)
-        (isFiller_smallTree.rows p)))
+  let T := scheduled F hb (millerIterSpec M) (smallTreeSpec M)
+  have hf := isFiller_reserved (B := F) isFiller_smallTree
+  have hT : D.Companion T :=
+    companion_mix (available_mem hb) (RandomGuess.companion_miller D) (hf.companion D)
+  have hrow : Supplies T fun N Q ↦ KeepsEscape N.carrier Q :=
+    supplies_mix (available_mem hb) supplies_miller_escape
+      (hf.total.mono fun _ _ h ↦ (RowHitting.TotallyProper.rowPreserving h).keepsEscape)
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (D.spec hb T) (ZFSet.mem_insert _ _))
     (ForcingPoset.one_mem_P _)
   have hAll := hT.allPic D.ground hb
-  have hcof {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
-      (h : Supplies (millerIterSpec M) Φ ∨ Supplies (smallTreeSpec M) Φ) :
-      Cofinally (D.spec hb T) Φ := hB.cofinally hb F (tasks_mem hb) hB.notMem_tasks h
-  have htree := not_existsBinarySouslinTreeIn_of_smallTree hAll hCH (fun _ h ↦ hcof (.inr h)) hG
+  obtain ⟨htree, hfree, hpoints⟩ := points_of_tasks hb hB hGCH hAll
+    (hT.small_conditions D.ground hb hCH) hG
   obtain ⟨hc, h⟩ := RandomGuess.CodingGround.holds hb hT hGCH hBk hG
-    (hcof (.inl supplies_miller_addsUnbounded)) (iff_of_true rfl htree)
-  exact ⟨_, h, hc,
-    (usesFree_mix F (tasks_mem hb) hB.tasks_free).splittingFarHasFreeSequenceIn hAll hGCH
-      (hT.small_conditions D.ground hb hCH) hG,
-    unseparatedStepsIn_finalModel hAll hCH hpM hp (atStages_pairs hb hp hrow) hG⟩
+    (cofinally_scheduled hb hB supplies_miller_addsUnbounded) (iff_of_true rfl htree)
+  exact ⟨_, h, hc, hfree, hpoints,
+    unseparatedStepsIn_of_keepsEscape hAll hCH (D.supplies_escape hb hrow) hG⟩
+
+assert_standard_axioms exists_qSet_coding_points
+
+/-- Free sequences and inseparable steps with `non(ℳ) < 𝔡`. -/
+theorem exists_qSet_coding_freeSequences :
+    ∃ N : CTM.{u}, (withQSet true false true false false false false true).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
+      UnseparatedStepsIn N.carrier :=
+  let ⟨N, h, hc, hf, _, hu⟩ := exists_qSet_coding_points.{u}
+  ⟨N, h, hc, hf, hu⟩
 
 /-! ### The universe -/
 

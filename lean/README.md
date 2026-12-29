@@ -1755,7 +1755,9 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   single list `profiles` of the 101 assignments to thirteen topological properties of a universe which occur, and
   the theorem `UniverseProfile.realised_iff`, that a profile is realised if and only if it is in the list. The
   combinations with further properties are counted outside Lean, by
-  `uv run python -m topology_by_example.universes`. Constructs 15 flagship models of ZFC (including
+  `uv run python -m topology_by_example.universes`. The [forcing experiments](../notes/forcing/topological-models/handoff.md)
+  describe the shared ground, iteration and preservation interfaces used for the
+  [101-profile matrix](../notes/forcing/topological-models/matrix.md). Constructs 15 flagship models of ZFC (including
   Gödel's $L \models \diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
   cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the

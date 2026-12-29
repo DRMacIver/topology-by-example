@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Boolean.Lift
 public import TopologyByExample.Forcing.Cardinals.AlephOne
 public import TopologyByExample.Forcing.Cardinals.Finite
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
@@ -22,8 +23,8 @@ In a transitive model the finite trees with levels in `ω₁` which have a node 
 poset, where a smaller condition has to be an extension in the sense of `FiniteTrees.Ext`. We
 describe the poset by relations between nodes, so that the constructions of finite trees apply.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -442,5 +443,27 @@ theorem isTree {x : ZFSet.{u}} (hx : x ∈ (treePoset V).P) : IsTree (Rel (V := 
 
 theorem isLevel_bot {x : ZFSet.{u}} (hx : x ∈ (treePoset V).P) : IsLevel (Rel (V := V) x) (bot V) :=
   ⟨0, (mem_treePoset.mp hx).2.2⟩
+
+/-- The same finite-tree forcing works in any larger model with the same `ω₁`. -/
+theorem treePoset_lift {W : Set ZFSet.{u}} [TransitiveModel W] (h : V ⊆ W)
+    (h1 : aleph1In W = aleph1In V) : treePoset W = (treePoset V).lift h := by
+  have hf : finRels W = finRels V := by
+    ext x
+    rw [mem_finRels, mem_finRels, nodes, nodes, h1]
+  have hp : treeConds W = treeConds V := by
+    simp only [treeConds, hf, TreeIn, h1, code_eq, lev_bot]
+  have ho {M : Set ZFSet.{u}} [TransitiveModel M] {x : ZFSet.{u}} (hx : x ∈ treeConds M) :
+      oneSet M ⊆ x := by
+    obtain ⟨_, _, _, _, he, hext⟩ := ZFSet.mem_pairSep.mp ((treePoset M).le_one x hx)
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    exact hext.1
+  apply ForcingPoset.ext hp
+  · change ZFSet.pairSep (ExtIn W) (treeConds W) (treeConds W) =
+      ZFSet.pairSep (ExtIn V) (treeConds V) (treeConds V)
+    have he : ExtIn W = ExtIn V := by funext x y; rw [ExtIn, ExtIn, h1]
+    rw [he, hp]
+  have hw : oneSet V ∈ treeConds W := by rw [hp]; exact (treePoset V).one_mem_P
+  have hv : oneSet W ∈ treeConds V := by rw [← hp]; exact (treePoset W).one_mem_P
+  exact ZFSet.ext fun _ ↦ ⟨fun hx ↦ ho hw hx, fun hx ↦ ho hv hx⟩
 
 end TopologyByExample.Forcing.GenericLSpace

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cichon.FourModels
 public import TopologyByExample.Forcing.LargePower.Ground
+public import TopologyByExample.Forcing.Preservation.Continuum
 public import TopologyByExample.Forcing.Random.AvoidanceDense
 public import TopologyByExample.Forcing.Random.AvoidanceMeasure
 public import TopologyByExample.Forcing.Random.Complement
@@ -32,8 +33,8 @@ Different ground models give six universes. In all of them there is a binary Sou
 and the three possible patterns of `𝔟` and `𝔡` occur both with `2^ℵ₁ = 𝔠` and with
 `2^ℵ₁ > 𝔠`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -48,47 +49,53 @@ section Arithmetic
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M]
 
-/-- If `𝔠 ≤ ℵ₂`, there are at most `ℵ₂` countable sequences in `ℵ₂`. -/
-theorem hasInjectionIn_omega_aleph2
-    (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
-    HasInjectionIn M (funsIn M ZFSet.omega (aleph2In M)) (aleph2In M) := by
-  by_cases hCH : CHIn M
-  · exact hasInjectionIn_funsIn_omega_aleph2_of_ch hCH
-  have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have hP := powersetIn_mem hW
-  have hWW := prod_mem hW hW
-  have h2 : HasInjectionIn M (aleph2In M) (powersetIn M ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hP aleph1In_mem hCH
-  exact hasInjectionIn_trans (funsIn_mem hW aleph2In_mem) (funsIn_mem hW hP) aleph2In_mem
-    (hasInjectionIn_funsIn_of_codomain hW aleph2In_mem hP h2)
-    (hasInjectionIn_trans (funsIn_mem hW hP) (powersetIn_mem hWW) aleph2In_mem
-      (hasInjectionIn_funsIn_powersetIn hW hW)
-      (hasInjectionIn_trans (powersetIn_mem hWW) hP aleph2In_mem
-        (hasInjectionIn_powersetIn_of_hasInjectionIn hWW hW hasInjectionIn_omega_prod_omega) hc))
+/-- If `𝔠 ≤ ℵ₂`, random forcing on at most `ℵ₂` coordinates has size at most `ℵ₂`. -/
+theorem randomPoset_card_le_aleph2 {V : Set ZFSet.{u}} [TransitiveModel V]
+    {κ : ZFSet.{u}} (hκ : κ ∈ V) (hω : ZFSet.omega ⊆ κ)
+    (hi : HasInjectionIn V κ (aleph2In V))
+    (hc : HasInjectionIn V (powersetIn V ZFSet.omega) (aleph2In V)) :
+    HasInjectionIn V (randomPoset V κ hκ hω).P (aleph2In V) := by
+  have hw : ZFSet.omega.{u} ∈ V := omega_mem
+  have h₂ : aleph2In V ∈ V := aleph2In_mem
+  have hE := funsIn_mem hw hκ
+  have hT := powersetIn_mem (rndBinSeqs_mem (M := V))
+  have he := hasInjectionIn_trans hE (funsIn_mem hw h₂) h₂
+    (hasInjectionIn_funsIn_of_codomain hw hκ h₂ hi) (hasInjectionIn_omega_aleph2 hc)
+  have ht := hasInjectionIn_trans hT (powersetIn_mem hw) h₂
+    (hasInjectionIn_powersetIn_of_hasInjectionIn rndBinSeqs_mem hw isCountableIn_rndBinSeqs) hc
+  refine hasInjectionIn_trans (ForcingPoset.P_mem _) (prod_mem hE hT) h₂
+    (hasInjectionIn_of_subset (ForcingPoset.P_mem _) ?_)
+    (hasInjectionIn_trans (prod_mem hE hT) (prod_mem h₂ h₂) h₂
+      (hasInjectionIn_prod_map hE hT h₂ h₂ he ht)
+      (hasInjectionIn_card_prod_self h₂ isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
+  change rndPosetP V κ ⊆ _
+  unfold rndPosetP
+  exact ZFSet.sep_subset
+
+/-- Random forcing on at most `ℵ₂` coordinates preserves `𝔠 = ℵ₂`. -/
+theorem randomPoset_continuum_of_le_aleph2 (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
+    {κ : ZFSet.{u}} {hκ : κ ∈ M.carrier} {hω : ZFSet.omega ⊆ κ}
+    (hi : HasInjectionIn M.carrier κ (aleph2In M.carrier))
+    {G : Set ZFSet.{u}} (hG : IsGeneric (randomPoset M.carrier κ hκ hω) G) :
+    ContinuumEqAleph2In (M.extend _ hG).carrier :=
+  ccc_preserves_continuumEqAleph2In (randomPoset_hasCCC hκ hω)
+    (randomPoset_card_le_aleph2 hκ hω hi hc.2) hG hc
+
+/-- In particular, one random real preserves `𝔠 = ℵ₂`. -/
+theorem oneRandom_continuum (M : CTM.{u}) (hc : ContinuumEqAleph2In M.carrier)
+    {G : Set ZFSet.{u}}
+    (hG : IsGeneric (randomPoset M.carrier ZFSet.omega omega_mem (fun _ h ↦ h)) G) :
+    ContinuumEqAleph2In (M.extend _ hG).carrier :=
+  randomPoset_continuum_of_le_aleph2 M hc
+    (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 2)) hG
 
 /-- The poset adding `ℵ₂` random reals has size at most `ℵ₂` when `𝔠 ≤ ℵ₂`. -/
 private theorem randomPoset_card_le
     (hc : HasInjectionIn M (powersetIn M ZFSet.omega) (aleph2In M)) :
     HasInjectionIn M (randomPoset M (aleph2In M) aleph2In_mem (omega_subset_alephNatIn 2)).P
-      (aleph2In M) := by
-  have hW : ZFSet.omega.{u} ∈ M := omega_mem
-  have h2 : aleph2In M ∈ M := aleph2In_mem
-  have hB := rndBinSeqs_mem (M := M)
-  have hE := funsIn_mem hW h2
-  have hT := powersetIn_mem hB
-  have hTi : HasInjectionIn M (powersetIn M rndBinSeqs.{u}) (aleph2In M) :=
-    hasInjectionIn_trans hT (powersetIn_mem hW) h2
-      (hasInjectionIn_powersetIn_of_hasInjectionIn hB hW isCountableIn_rndBinSeqs) hc
-  have hs : (randomPoset M (aleph2In M) h2 (omega_subset_alephNatIn 2)).P ⊆
-      ZFSet.prod (funsIn M ZFSet.omega (aleph2In M)) (powersetIn M rndBinSeqs.{u}) := by
-    change rndPosetP M (aleph2In M) ⊆ _
-    unfold rndPosetP
-    exact ZFSet.sep_subset
-  exact hasInjectionIn_trans (ForcingPoset.P_mem _) (prod_mem hE hT) h2
-    (hasInjectionIn_of_subset (ForcingPoset.P_mem _) hs)
-    (hasInjectionIn_trans (prod_mem hE hT) (prod_mem h2 h2) h2
-      (hasInjectionIn_prod_map hE hT h2 h2 (hasInjectionIn_omega_aleph2 hc) hTi)
-      (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
+      (aleph2In M) :=
+  randomPoset_card_le_aleph2 aleph2In_mem (omega_subset_alephNatIn 2)
+    (hasInjectionIn_refl aleph2In_mem) hc
 
 /-- A ccc poset of size `ℵ₂` has at most `ℵ₂` antichains when `𝔠 ≤ ℵ₂`. -/
 theorem antichains_card_le (P : ForcingPoset M) (hccc : HasCCC M P)
@@ -113,14 +120,10 @@ theorem randomAleph2_continuum
     (hc : HasInjectionIn M.carrier (powersetIn M.carrier ZFSet.omega) (aleph2In M.carrier)) :
     ContinuumEqAleph2In (M.extend (randomAleph2 M) hG).carrier := by
   have hccc : HasCCC M.carrier (randomAleph2 M) := randomPoset_hasCCC _ _
-  have h2 := ccc_aleph2In_eq M _ hccc hG
-  refine ⟨?_, ?_⟩
-  · rw [h2]
-    exact randomPoset_adds_kappa_reals M _ _ (hasInjectionIn_infinite_ord_prod_omega aleph2In_mem
-      isOrdinal_aleph2In (omega_subset_alephNatIn 2)) hG
-  · rw [h2]
-    exact ch_ccc_powerset_omega_bound M _ hccc aleph2In_mem (omega_subset_alephNatIn 2)
-      (hasInjectionIn_omega_aleph2 hc) (randomPoset_card_le hc) hG
+  refine ⟨?_, ccc_preserves_continuum_le_aleph2 hccc (randomPoset_card_le hc) hG hc⟩
+  rw [ccc_aleph2In_eq M _ hccc hG]
+  exact randomPoset_adds_kappa_reals M _ _ (hasInjectionIn_infinite_ord_prod_omega aleph2In_mem
+    isOrdinal_aleph2In (omega_subset_alephNatIn 2)) hG
 
 /-- After adding `ℵ₂` random reals to a model of `𝔠 ≤ ℵ₂`, the equation `2^ℵ₁ = 𝔠` holds
 exactly when `2^ℵ₁ ≤ ℵ₂` held before. -/

@@ -21,8 +21,8 @@ iteration of length `ω₂` together with bookkeeping, and it has the same gener
 iterand `A` at all stages at which the posets of `A` have small conditions and `2^ℵ₁ ≤ ℵ₂`. We also
 define the iterand which is a copy of the infinite sets of natural numbers modulo finite sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -55,6 +55,14 @@ theorem isPicIn_trivial (he : r = trivialOrder) : IsPicIn N (orderPoset hX hr h)
   refine isPicIn_of_countable (totallyProper_trivial he).isProperIn fun p hp ↦ ?_
   rw [eq_empty_of_trivial he p hp]
   exact empty_mem_heredCardLtIn aleph1In_mem isCardinalIn_aleph1In omega_mem_aleph1In
+
+/-- A default iterand for stages where no action is required. -/
+theorem exists_trivial_pic (N : Set ZFSet.{u}) [TransitiveModel N] :
+    ∃ Q : ForcingPoset N, Q.one = ∅ ∧ IsPicIn N Q ∧ TotallyProper N Q := by
+  have hX : ({∅} : ZFSet.{u}) ∈ N := singleton_mem (empty_mem _)
+  have hr : trivialOrder ∈ N := singleton_mem (pair_mem (empty_mem _) (empty_mem _))
+  have ho := isOrderOn_trivialOrder (ZFSet.mem_singleton.mpr rfl : ∅ ∈ ({∅} : ZFSet.{u}))
+  exact ⟨orderPoset hX hr ho, rfl, isPicIn_trivial rfl, totallyProper_trivial rfl⟩
 
 end Trivial
 
@@ -216,15 +224,21 @@ theorem copy_form_iff (Q : ForcedPosetData M P) (h₁ : Q.qP = A.stageQP β P.P 
     exact h'
   · exact fun h ↦ ⟨_, (Q.eval hG).P_mem, _, (Q.eval hG).le_mem, rfl, h⟩
 
-/-- The small copies satisfy the isomorphism condition if the iterand does. -/
-theorem supplies_copy_isPicIn (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) :
-    Supplies (copyChoice A).orders.spec fun N Q ↦ IsPicIn N.carrier Q := by
+/-- A restriction of the isomorphism condition to selected pairs transfers to the small copies. -/
+theorem supplies_copy_transfersPic {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (hA : Supplies A Φ) (ht : ∀ N Q R, Φ N Q → TransfersPic Q R → Φ N R)
+    (htriv : ∀ N R, IsPicIn N.carrier R → Φ N R) : Supplies (copyChoice A).orders.spec Φ := by
   refine supplies_of_form _ fun β hβ P ho G hG r hX hr hor h ↦ ?_
   rcases h with h | h
   · obtain ⟨Q, -, h₁, h₂, h₃⟩ := A.stage_forced β hβ P ho
     rw [copy_form_iff hβ P ho hG Q h₁ h₂] at h
-    exact ((copyF_iff hX hr hor _).mp h).2.1 (hA β hβ P ho Q h₁ h₂ h₃ G hG)
-  · exact isPicIn_trivial h
+    exact ht _ _ _ (hA β hβ P ho Q h₁ h₂ h₃ G hG) ((copyF_iff hX hr hor _).mp h).2.1
+  · exact htriv _ _ (isPicIn_trivial h)
+
+/-- The small copies satisfy the isomorphism condition if the iterand does. -/
+theorem supplies_copy_isPicIn (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) :
+    Supplies (copyChoice A).orders.spec fun N Q ↦ IsPicIn N.carrier Q :=
+  supplies_copy_transfersPic hA (fun _ _ _ h ht ↦ ht.isPicIn h) (fun _ _ h ↦ h)
 
 /-- The small copies are totally proper if the iterand is. -/
 theorem supplies_copy_totallyProper (hA : Supplies A fun N Q ↦ TotallyProper N.carrier Q) :
@@ -325,7 +339,7 @@ theorem supplies_inf_isPicIn :
     Supplies (infChoice M).orders.spec fun N Q ↦ IsPicIn N.carrier Q := by
   refine supplies_of_form _ fun β hβ P ho G hG r hX hr hor h ↦ ?_
   rcases h with h | h
-  · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.1 isPicIn_infPoset
+  · exact ((copyF_iff hX hr hor (infPoset _)).mp (inf_form_iff.mp h)).2.1.isPicIn isPicIn_infPoset
   · exact isPicIn_trivial h
 
 /-- The iterand which adds a generic filter for the infinite sets is totally proper. -/

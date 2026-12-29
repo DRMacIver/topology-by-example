@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.HechlerSouslin.Colour
 public import TopologyByExample.Forcing.MixedIteration.NamedBook
+import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 import TopologyByExample.Forcing.PartitionForcing.Definability
-import TopologyByExample.Forcing.QSetIteration.Model
 
 /-!
 # Destroying Souslin trees by posets with countable traces
@@ -19,8 +19,8 @@ iteration of length `ω₂` uses each name for a slim order, then in the final m
 `ℵ₁` which is ccc and has countable traces has a filter that meets `ℵ₁` given dense sets. A Souslin
 tree is such a poset, so there are no Souslin trees in the final model.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -138,35 +138,9 @@ theorem not_existsBinarySouslinTreeIn_of_filters
         (souslinTreePoset T hT hST).Le r q) ∧ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D) :
     ¬ ExistsBinarySouslinTreeIn N := by
   rintro ⟨T, hT, hST⟩
-  have h1 := aleph1In_mem (M := N)
-  have ho := isOrdinal_aleph1In (M := N)
-  have hle {s t : ZFSet.{u}} : (souslinTreePoset T hT hST).Le s t ↔ s ∈ T ∧ t ∈ T ∧ t ⊆ s :=
-    souslinTreePoset_le_iff hT hST
-  -- the family of the sets of nodes above a level
-  obtain ⟨g, hg, hgf, hgs⟩ := exists_selector_of_definable h1 (powersetIn_mem hT)
-    (P := fun α A ↦ ∀ t ∈ T, t ∈ A ↔ α ∈ dom t) (by zfdef) fun α hα ↦ by
-      have hαN := trans h1 hα
-      exact ⟨ZFSet.sep (fun t ↦ α ∈ dom t) T, (mem_powersetIn hT).mpr
-        ⟨sep_mem_of_definable (by zfdef) hT, ZFSet.sep_subset⟩,
-          fun t ht ↦ by simp [ZFSet.mem_sep, ht]⟩
-  have hgi := isFunction_of_isFunc hgf
-  obtain ⟨H, hH, hHT, hHd, hHm⟩ := h T hT hST (ran g) (ran_mem hg)
-    (hasInjectionIn_ran_of_func h1 hg hgf) fun D hD t (ht : t ∈ T) ↦ by
-      obtain ⟨α, hα⟩ := mem_ran.mp hD
-      obtain ⟨hα1, -⟩ := ZFSet.pair_mem_prod.mp (hgf.1 hα)
-      have hDα := hgs α hα1
-      rw [apply_eq_of_mem hgi hα] at hDα
-      obtain ⟨r, hr, hrd, htr⟩ := hST.2.2.2.2.1 t ht (insert α α ∪ dom t)
-        (union_mem_of_isOrdinal ho (isLimitOrdinal_aleph1In.2.2 α hα1) (hST.isOrdinal_dom ht))
-          fun _ h ↦ ZFSet.mem_union.mpr (.inr h)
-      exact ⟨r, (hDα r hr).mpr (hrd ▸ ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _))),
-        hle.mpr ⟨hr, ht, htr⟩⟩
-  refine souslinTree_no_filter hT hST hH hHT (fun r hr t ht ↦ ?_) fun α hα ↦ ?_
-  · obtain ⟨w, hw, h, h'⟩ := hHd r hr t ht
-    exact ⟨w, hw, (hle.mp h).2.2, (hle.mp h').2.2⟩
-  · have hα' := pair_apply_mem hgi ((dom_eq_of_isFunc hgf).symm ▸ hα)
-    obtain ⟨t, ht, hD⟩ := hHm _ (mem_ran.mpr ⟨α, hα'⟩)
-    exact ⟨t, ht, (hgs α hα t (hHT ht)).mp hD⟩
+  obtain ⟨𝒟, h𝒟, hi, hd, hn⟩ := hST.exists_not_filter hT
+  obtain ⟨H, hH, hHT, hdir, hm⟩ := h T hT hST 𝒟 h𝒟 hi hd
+  exact hn H hH hHT hdir hm
 
 section Iteration
 

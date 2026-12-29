@@ -100,6 +100,14 @@ theorem ar_of_bdef (hm : ArithModel W θ N)
   obtain ⟨rfl, rfl, rfl, rfl, rfl⟩ := h1
   exact h
 
+/-- A relation on natural numbers belonging to the submodel is arithmetical in its reals. -/
+theorem ar_pair_mem (hm : ArithModel W θ N) {r : ZFSet.{u}} (hr : r ∈ N) :
+    Ar (reals N) fun p : ℕ × ℕ ↦ ZFSet.pair (zfNat p.1) (zfNat p.2) ∈ r := by
+  have ha := hm.arithClosed
+  have hne := hm.nonempty
+  have h := ar_of_bdef hm (R := fun i j _ _ _ ↦ ZFSet.pair i j ∈ r) (by bdef hne)
+  exact h.comp ha (f := fun p : ℕ × ℕ ↦ (p.1, p.2, 0, 0, 0)) (by arith ha)
+
 /-- **Arithmetical relations are given by bounded formulas.** -/
 theorem exists_bdef (hm : ArithModel W θ N) {Q : ℕ × ℕ × ℕ × ℕ × ℕ → Prop}
     (hQ : Ar (reals N) Q) : ∃ R : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,

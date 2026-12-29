@@ -90,22 +90,28 @@ theorem good_of_nice (hW : d.W = aleph1In M.carrier) {α F : ZFSet.{u}} (hα : B
   obtain ⟨ξ, hξ, hγξ⟩ := hu γ (hW ▸ hγ)
   exact hγA ξ hξ hγξ
 
+section
+
+variable {U : BookFrame M} {B : Book M U}
+
 /-- Extensions by earlier stages are contained in extensions by later stages. -/
 theorem extend_mono {α β : ZFSet.{u}} (hα : B.Index α) (hβ : B.Index β) (hs : β ⊆ α)
     (hG : IsGeneric (B.poset hα) G) (hK : IsGeneric (B.poset hβ) (B.res G β)) :
     (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier :=
-  fsIter_extend_subset B.mem B.func hα hβ hs hK hG rfl
+  U.frame.extend_subset B.mem B.func hα hβ hs hK hG rfl
 
 /-- Restricting twice is restricting to the smaller stage. -/
 theorem res_res {β γ : ZFSet.{u}} (hγ : B.Index γ) (hβ : B.Index β) (hs : β ⊆ γ) :
     B.res (B.res G γ) β = B.res G β :=
-  Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, domain_mono hγ hβ hs h.2⟩, h.2⟩⟩
+  Set.ext fun _ ↦ ⟨fun h ↦ ⟨h.1.1, h.2⟩, fun h ↦ ⟨⟨h.1, domain_mono_label hγ hβ hs h.2⟩, h.2⟩⟩
 
 /-- Extensions by the restrictions of one generic filter increase with the stage. -/
 theorem stage_mono {β γ : ZFSet.{u}} (hγ : B.Index γ) (hβ : B.Index β) (hs : β ⊆ γ)
     (hK : IsGeneric (B.poset hγ) (B.res G γ)) (hK' : IsGeneric (B.poset hβ) (B.res G β)) :
     (M.extend _ hK').carrier ⊆ (M.extend _ hK).carrier :=
-  fsIter_extend_subset B.mem B.func hγ hβ hs hK' hK (res_res hγ hβ hs)
+  U.frame.extend_subset B.mem B.func hγ hβ hs hK' hK (res_res hγ hβ hs)
+
+end
 
 /-- Finitely many sets of size at most `ℵ₁` belong to a common proper initial extension. -/
 theorem exists_stage_forall (hG : IsGeneric (B.poset B.index_top) G) (l : List ZFSet.{u})

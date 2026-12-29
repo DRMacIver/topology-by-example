@@ -31,8 +31,8 @@ of them adds no real and keeps the other one, but it destroys all uncountable `Q
   but no uncountable `Q`-set, holds in a model in which the splitting number is smaller than the
   continuum and than `ℵ_ω`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -93,28 +93,6 @@ theorem ContinuumGtAleph2In.souslinTree (h : ContinuumGtAleph2In M.carrier) :
   rwa [souslinTree_powersetIn_omega_eq M hS hT hG,
     ccc_aleph2In_eq M _ (souslinTreePoset_hasCCC S hS hT) hG,
     souslinTree_hasInjectionIn_iff M hS hT hG (powersetIn_mem omega_mem) aleph2In_mem]
-
-/-- Forcing with one of two Souslin trees whose product satisfies the countable chain condition
-removes all uncountable `Q`-sets and keeps the other properties. -/
-theorem RemovesQSets.of_pair {T : ZFSet.{u}} (hT' : T ∈ M.carrier)
-    (hTT : IsBinarySouslinTreeIn M.carrier T)
-    (hc : HasCCC M.carrier
-      (prodPoset (souslinTreePoset S hS hT) (souslinTreePoset T hT' hTT))) :
-    RemovesQSets M.carrier (M.extend _ hG).carrier where
-  ch := souslinTree_chIn_iff M hS hT hG
-  power := souslinTree_powerAleph1EqContinuumIn_iff M hS hT hG
-  splitting := souslinTree_splittingNumberEqAleph1In_iff M hS hT hG
-  tower := souslinTree_towerNumberEqAleph1In M hS hT hG
-  bounding := souslinTree_boundingNumberEqAleph1In_iff M hS hT hG
-  dominating := souslinTree_dominatingNumberEqAleph1In_iff M hS hT hG
-  covering := souslinTree_meagreCoveringEqAleph1In_iff M hS hT hG
-  uniformity := souslinTree_meagreUniformityEqAleph1In_iff M hS hT hG
-  noQSet := souslinTree_not_existsQSetIn M hS hT hG
-  not_borel := fun h h' ↦ h (borelIn_of_souslinTree M hS hT hG h')
-  borel := fun hb h ↦ souslinTree_borelIn M hS hT hG h hb
-  souslin := ⟨T, subset_genericExtension _ hG.one_mem hT',
-    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree M _ hT' hTT hc hG⟩
-  partition := souslinTree_closedPartitionIn M hS hT hG
 
 end Tree
 

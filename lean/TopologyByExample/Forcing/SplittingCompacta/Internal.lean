@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.Principles.Sentences
 The assumption that there are at least `𝔠` splitting reals with countable supports is stated for a
 transitive model of ZFC, and expressed by a closed sentence of set theory.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public noncomputable section
@@ -59,12 +59,16 @@ from a row of `Y` before `γ`. -/
   ∀ Z ∈ M, IsRel o Z → ∃ a ∈ M, ZFSet.IsFunc o κ a ∧ ∀ f ∈ M, ZFSet.IsFunc o o f →
     ∃ δ ∈ o, StageIn M o N Z a f δ
 
+/-- The support requirements on the given family of splitting reals. -/
+@[expose] def HasSupportsIn (M : Set ZFSet.{u}) (w o κ r N : ZFSet.{u}) : Prop :=
+  (∀ E ∈ M, IsRel o E → HasInjectionIn M E w →
+    ∃ A ∈ M, A ⊆ κ ∧ HasInjectionIn M A w ∧ ZFSet.pair A E ∈ N) ∧
+  SplittingIn M w o κ r N ∧ SequenceIn M o κ N
+
 /-- The model has at least `𝔠` splitting reals with countable supports. -/
 @[expose] def SupportedSplittingIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∃ κ ∈ M, ∃ r ∈ M, ∃ N ∈ M, HasInjectionIn M (powersetIn M ZFSet.omega) κ ∧
-    (∀ E ∈ M, IsRel (aleph1In M) E → IsCountableIn M E →
-      ∃ A ∈ M, A ⊆ κ ∧ IsCountableIn M A ∧ ZFSet.pair A E ∈ N) ∧
-    SplittingIn M ZFSet.omega (aleph1In M) κ r N ∧ SequenceIn M (aleph1In M) κ N
+    HasSupportsIn M ZFSet.omega (aleph1In M) κ r N
 
 open PureDelta0 MillerSyntax
 
@@ -111,19 +115,21 @@ private theorem sequenceIn_def (o κ N : ℕ) :
       ((isFunc (o + 3) (o + 3) 0).toPureFormula.imp
         (.bex (o + 3) (stageIn_def (o + 4) (N + 4) 3 2 1 0)))))))
 
-private def Statement : Body.{0} := fun T w o P _ _ _ ↦
-  ∃ κ ∈ T, ∃ r ∈ T, ∃ N ∈ T, HasInjectionIn T P κ ∧
-    (∀ E ∈ T, IsRel o E → HasInjectionIn T E w →
-      ∃ A ∈ T, A ⊆ κ ∧ HasInjectionIn T A w ∧ ZFSet.pair A E ∈ N) ∧
-    SplittingIn T w o κ r N ∧ SequenceIn T o κ N
+/-- The support requirements are expressible with the family and relation as parameters. -/
+theorem HasSupportsIn.pureFormula (w o κ r N : ℕ) :
+    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦
+      HasSupportsIn T (ρ w) (ρ o) (ρ κ) (ρ r) (ρ N)) := by
+  have h := PureFormula.all ((isRel_def.{u} (o + 1) 0).toPureFormula.imp
+    ((PureFormula.hasInjectionIn 0 (w + 1)).imp
+    (.ex ((subset 0 (κ + 2)).toPureFormula.and
+      ((PureFormula.hasInjectionIn 0 (w + 2)).and (pair_mem 0 1 (N + 2)).toPureFormula)))))
+  exact h.and ((splittingIn_def w o κ r N).and (sequenceIn_def o κ N))
 
-private theorem statement_def : Expressible Statement := by
-  have h := PureFormula.all ((isRel_def.{0} 8 0).toPureFormula.imp ((PureFormula.hasInjectionIn 0
-    9).imp
-    (.ex ((subset 0 4).toPureFormula.and
-      ((PureFormula.hasInjectionIn 0 10).and (pair_mem 0 1 2).toPureFormula)))))
-  exact .ex (.ex (.ex ((PureFormula.hasInjectionIn 6 2).and (h.and
-    ((splittingIn_def 8 7 2 1 0).and (sequenceIn_def 7 2 0))))))
+private def Statement : Body.{0} := fun T w o P _ _ _ ↦
+  ∃ κ ∈ T, ∃ r ∈ T, ∃ N ∈ T, HasInjectionIn T P κ ∧ HasSupportsIn T w o κ r N
+
+private theorem statement_def : Expressible Statement :=
+  .ex (.ex (.ex ((PureFormula.hasInjectionIn 6 2).and (HasSupportsIn.pureFormula 8 7 2 1 0))))
 
 /-- A closed sentence for the existence of at least `𝔠` splitting reals with supports. -/
 theorem SupportedSplittingIn.exists_sentence : ∃ φ : ZFFormula, φ.IsSentence ∧

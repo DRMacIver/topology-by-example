@@ -72,6 +72,13 @@ theorem Book.policy [I.AllPreorders] (h : Book I hb hbf raw) :
 
 variable {A : Set ZFSet.{u} → ZFSet.{u} → Prop}
 
+/-- Every initial segment has the countable chain condition. -/
+theorem Policy.all_ccc (h : Policy I hb hbf raw A)
+    (α) (hα : α ∈ insert I.L I.L) : HasCCC M.carrier (I.poset book hb hbf α hα) := by
+  rcases ZFSet.mem_insert_iff.mp hα with rfl | hα
+  · exact h.ccc
+  exact h.before_ccc _ hα
+
 theorem Policy.early (h : Policy I hb hbf raw A) (hl : Long I)
     (hG : IsGeneric (I.poset book hb hbf
       I.L (ZFSet.mem_insert _ _)) G)

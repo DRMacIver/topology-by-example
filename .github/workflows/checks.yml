@@ -84,11 +84,16 @@ jobs:
           git -C work/pi-base/data checkout -q FETCH_HEAD
 
       # Includes canonical content/prose/grid/studies, witness replay and SAT enumeration,
-      # query engine tests, and strict published site build in one complete serial run.
+      # query engine tests, and strict published site build, all serially.
       # Do not repeat those same checks as standalone CLI commands. Tests requiring Mathlib
       # or compiled modules run in the Lean job.
       - name: Tests (serial)
-        run: uv run pytest -n 0 --durations=30
+        run: uv run pytest -n 0 --durations=30 --ignore=tests/test_site_data.py
+
+      # The strict site build needs over 9 GB. In one process with what the other tests keep,
+      # it ran the 16 GB runner out of memory.
+      - name: Tests of the published site
+        run: uv run pytest -n 0 --durations=30 tests/test_site_data.py
 
       - name: Check no non-Wip imports of Wip
         run: uv run tools/check_no_wip_imports.py
@@ -171,7 +176,7 @@ jobs:
           fi
           git fetch --no-tags --depth=1 origin "$base"
           changed=$(git diff --no-renames --name-only "$base" HEAD)
-          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/(open-problems-survey/catalogue\.json|forcing/universe-(combinations|properties|theorems)\.yaml)$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_lint_guard|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
+          build_paths='^(lean/|tests/test_compiled_claims\.py$|content/|data/(open-problems|crosswalks|cardinal)|notes/(open-problems-survey/catalogue\.json|forcing/universe-(combinations|principles|properties|theorems)\.yaml)$|src/topology_by_example/[^/]+\.py$|tools/((prune_lean_cache|lean_solution_lint|lean_lint_guard|lean_ci_shards|check_awards)\.py|(check_awards|check_catalogue|lint_modules|study_inputs|RankExport)\.lean)$|\.github/workflows/checks\.yml$|\.github/actions/restore-lean-deps/)'
           not_build='^(lean/(Textbooks/|.*\.md$)|src/topology_by_example/(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
           library_paths='^(rust/(tbe-query-core/|Cargo\.)|content/|data/|notes/open-problems-survey/|src/topology_by_example/|tools/lean_env_export\.lean$|tests/test_mathlib_crosswalk_data\.py$|pyproject\.toml$|uv\.lock$)'
           not_library='^src/topology_by_example/(site/|(journal|monograph_bib|field_guides|textbook_import|export)\.py$)'
@@ -339,7 +344,8 @@ jobs:
     needs: [lean-plan]
     if: needs.lean-plan.outputs.cold == 'true' && needs.lean-plan.outputs.workers_matrix != '[]'
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    # Workers in the last wave can spend nearly 50 minutes building and waiting at barriers.
+    timeout-minutes: 65
     permissions:
       contents: read
       actions: read

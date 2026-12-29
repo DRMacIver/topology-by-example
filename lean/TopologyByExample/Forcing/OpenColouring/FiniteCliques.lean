@@ -16,22 +16,22 @@ import TopologyByExample.Forcing.Precaliber.Toolkit
 /-!
 # Uncountable sets of finite cliques
 
-Let `y` be an injective sequence of reals of length `ω₁` which avoids the bad slices of an open
-colouring given by its earlier points and by a list of all countable sets of finite sequences of
-reals. An uncountable set of finite subsets of `ω₁` which are cliques along `y` has two different
-members whose union is a clique (`oca_finPoset_hasCCC`).
+Let `y` be an injective sequence of reals of length `ω₁`. Suppose that for each countable set of
+finite sequences of reals, all sufficiently late points of `y` avoid the bad slices given by
+that set and the earlier points. An uncountable set of finite subsets of `ω₁` which are cliques
+along `y` has two different members whose union is a clique (`OCAEventuallyAvoids.finPoset_hasCCC`).
 
 For the proof take an uncountable set of finite cliques. We may assume that they form a `Δ`-system,
 that the petals have the same number `m` of elements, and that the reals of a petal lie in fixed
 neighbourhoods whose different members are joined by the colouring. Some countable set of petals is
 dense in all petals, seen as points of the `m`-th power of the reals. Take a clique `F` whose petal
-lies after the place of this countable set in the list. As the points of the petal of `F` avoid the
+lies beyond the bound for this countable set. As the points of the petal of `F` avoid the
 bad slices, an induction on `k ≤ m` gives for all neighbourhoods of the petal of `F` a member of the
 countable set in it whose first `k` points are joined to the corresponding points of `F`. For
 `k = m` this gives a clique whose union with `F` is a clique.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -206,16 +206,34 @@ private theorem exists_uniform {B y A : ZFSet.{u}} (hB : B ∈ M) (hy : y ∈ M)
     hne (Fin.ext (zfNat_injective h))
   rwa [tuple_apply, tuple_apply] at h
 
-/-- **The chain condition.** An uncountable set of finite cliques has two different members whose
-union is a clique. -/
-theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M) (hy : y ∈ M)
-    (hA : A ∈ M) (hXs : X ⊆ omegaFunsIn M) (hsymm : OCABasisSymm B)
-    (hyi : IsInjection (aleph1In M) X y)
+/-- For each countable set of finite sequences, all sufficiently late points avoid its bad
+slices, including those obtained using a tuple of earlier points as parameters. -/
+@[expose] def OCAEventuallyAvoids (M : Set ZFSet.{u}) [TransitiveModel M] (X B y : ZFSet.{u}) :
+    Prop :=
+  ∀ W ∈ cntSubsetsIn M (finSeqs X), ∃ δ ∈ aleph1In M,
+    ∀ α ∈ aleph1In M, δ ∈ α → ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
+      ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
+      ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
+        ¬ ocaBadSlicePred X B W n k z V (apply y α)
+
+/-- A listing of the countable sets can give the bounds for eventual avoidance. -/
+theorem ocaEventuallyAvoids_of_list {X B eW y : ZFSet.{u}}
     (hes : ∀ W ∈ cntSubsetsIn M (finSeqs X), ∃ δ ∈ aleph1In M, apply eW δ = W)
     (hya : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
       ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
       ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
-        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α))
+        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α)) :
+    OCAEventuallyAvoids M X B y := by
+  intro W hW
+  obtain ⟨δ, hδ, rfl⟩ := hes W hW
+  exact ⟨δ, hδ, fun α hα hδα ↦ hya α hα δ hδα⟩
+
+/-- **The chain condition.** An uncountable set of finite cliques has two different members whose
+union is a clique. -/
+theorem OCAEventuallyAvoids.finPoset_hasCCC {X B y A : ZFSet.{u}}
+    (havoid : OCAEventuallyAvoids M X B y) (hX : X ∈ M) (hB : B ∈ M) (hy : y ∈ M)
+    (hA : A ∈ M) (hXs : X ⊆ omegaFunsIn M) (hsymm : OCABasisSymm B)
+    (hyi : IsInjection (aleph1In M) X y)
     (hAs : ∀ F ∈ A, F ⊆ aleph1In M ∧ IsFiniteIn M F)
     (hAc : ∀ F ∈ A, ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b))
     (hAu : ¬ IsCountableIn M A) :
@@ -268,7 +286,7 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
   have hCc : IsCountableIn M C := isCountableIn_of_hasInjectionIn hC hSS
     (hasInjectionIn_ran_of_func hSS hg hgf) (hasInjectionIn_trans hSS hS hω
       (hasInjectionIn_finSeqs_map hS hω isCountableIn_finSeqs_omega) isCountableIn_finSeqs_omega)
-  -- the corresponding set of sequences of reals and its place in the list
+  -- the corresponding set of sequences of reals and its avoidance bound
   let Seq (u F : ZFSet.{u}) : Prop := ZFSet.IsFunc (zfNat m) X u ∧
     ∀ i ∈ zfNat.{u} m, apply u i = apply y (apply (apply f F) i)
   have hSeq : Definable2 M Seq := by
@@ -276,7 +294,7 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
     zfdef
   have hW : ZFSet.sep (fun u ↦ ∃ F ∈ C, Seq u F) (finSeqs X) ∈ M :=
     sep_mem_of_definable (by zfdef [hSeq]) hXS
-  obtain ⟨δ, hδ, hδW⟩ := hes _ ((mem_cntSubsetsIn hXS).mpr ⟨hW, ZFSet.sep_subset,
+  obtain ⟨δ, hδ, hya⟩ := havoid _ ((mem_cntSubsetsIn hXS).mpr ⟨hW, ZFSet.sep_subset,
     SouslinPair.countable_of_relation hW hC hCc hSeq (fun u hu ↦ (ZFSet.mem_sep.mp hu).2)
       fun u _ u' _ F _ h h' ↦ by
         obtain ⟨p, -, rfl⟩ := tuple_cases h.1
@@ -284,7 +302,7 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
         refine congrArg _ (funext fun i ↦ ?_)
         have h := (h.2 _ (index_mem i)).trans (h'.2 _ (index_mem i)).symm
         rwa [tuple_apply, tuple_apply] at h⟩)
-  -- a clique whose petal lies after this place
+  -- a clique whose petal lies beyond this bound
   obtain ⟨F, hF, hFC, hFδ⟩ : ∃ F ∈ A', F ∉ C ∧ ∀ i, δ ∈ e F i := by
     by_contra! hno
     have hδM := trans hO hδ
@@ -335,9 +353,8 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
         hFe _ (index_mem k') _ (zfNat_mem_iff.mpr j.isLt)⟩⟩
       have hzf := tuple_func hz
       have hUf := tuple_func fun i ↦ (hU i).1
-      have hbad := hya α hα δ (hFδ k') _ hmω _ (index_mem k') _
+      have hbad := hya α hα (hFδ k') _ hmω _ (index_mem k') _
         (mem_finSeqs.mpr ⟨_, zfNat_mem_omega k, hzf⟩) hzf _ (mem_finSeqs.mpr ⟨_, hmω, hUf⟩) hUf
-      rw [hδW] at hbad
       by_contra hno
       refine hbad ⟨fun s hs hsx ↦ ?_, fun ⟨u, huW, hin, hop⟩ ↦ hno ?_⟩
       · obtain ⟨t, ht, htx, hst, hUt⟩ : ∃ t ∈ finSeqs ZFSet.omega.{u}, t ⊆ apply y α ∧ s ⊆ t ∧
@@ -402,5 +419,22 @@ theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ 
   rcases ZFSet.mem_union.mp ha with ha | ha <;> rcases ZFSet.mem_union.mp hb with hb | hb
   exacts [hAc F (hA's hF) a ha b hb hab, hcross ha hb hab, (hcross hb ha hab.symm).symm hsymm,
     hAc F' (hA's hF'A) a ha b hb hab]
+
+/-- The chain condition from a listing of all countable sets of finite sequences of points. -/
+theorem oca_finPoset_hasCCC {X B eW y A : ZFSet.{u}} (hX : X ∈ M) (hB : B ∈ M) (hy : y ∈ M)
+    (hA : A ∈ M) (hXs : X ⊆ omegaFunsIn M) (hsymm : OCABasisSymm B)
+    (hyi : IsInjection (aleph1In M) X y)
+    (hes : ∀ W ∈ cntSubsetsIn M (finSeqs X), ∃ δ ∈ aleph1In M, apply eW δ = W)
+    (hya : ∀ α ∈ aleph1In M, ∀ δ ∈ α, ∀ n ∈ ZFSet.omega.{u}, ∀ k ∈ n,
+      ∀ z ∈ finSeqs (ran (restrict y α)), ZFSet.IsFunc k (ran (restrict y α)) z →
+      ∀ V ∈ finSeqs (finSeqs ZFSet.omega.{u}), ZFSet.IsFunc n (finSeqs ZFSet.omega.{u}) V →
+        ¬ ocaBadSlicePred X B (apply eW δ) n k z V (apply y α))
+    (hAs : ∀ F ∈ A, F ⊆ aleph1In M ∧ IsFiniteIn M F)
+    (hAc : ∀ F ∈ A, ∀ a ∈ F, ∀ b ∈ F, a ≠ b → OCAOpenPair B (apply y a) (apply y b))
+    (hAu : ¬ IsCountableIn M A) :
+    ∃ F ∈ A, ∃ F' ∈ A, F ≠ F' ∧ ∀ a ∈ F ∪ F', ∀ b ∈ F ∪ F', a ≠ b →
+      OCAOpenPair B (apply y a) (apply y b) :=
+  (ocaEventuallyAvoids_of_list hes hya).finPoset_hasCCC hX hB hy hA hXs hsymm hyi
+    hAs hAc hAu
 
 end TopologyByExample.Forcing

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredQSet.Narrow
+public import TopologyByExample.Forcing.PointKept.Widths
 public import TopologyByExample.Forcing.RandomGuess.System
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import Mathlib.Data.List.Permutation
@@ -142,42 +142,24 @@ theorem IsTest.mono {e' : ℕ} (h : IsTest l e m a) (he : e ≤ e') : IsTest l e
   obtain ⟨t, h1, h2, h3, h4⟩ := h
   exact ⟨t, h1, h2, h3, h4.mono he⟩
 
-/-- The largest width which is narrow at `m` with the exponent `e`. -/
-def maxWidth (e m : ℕ) : ℕ := 2 ^ Nat.findGreatest (fun L ↦ L ^ (e + 1) ≤ Num.k m ^ e) (Num.k m)
-
-/-- The largest width is an upper bound. -/
-theorem le_maxWidth {w : ℕ} (h : NarrowAt e m w) : w ≤ maxWidth e m := by
-  obtain ⟨L, h1, h2⟩ := h
-  refine h1.trans (Nat.pow_le_pow_right two_pos (Nat.le_findGreatest ?_ h2))
-  by_contra hc
-  have h3 : Num.k m ^ (e + 1) < L ^ (e + 1) := Nat.pow_lt_pow_left (not_le.mp hc) (by omega)
-  have h4 : Num.k m ^ e ≤ Num.k m ^ (e + 1) := Nat.pow_le_pow_right (Num.k_pos m) (Nat.le_succ e)
-  omega
-
-/-- The largest widths are narrow. -/
-theorem narrow_maxWidth (e : ℕ) : Narrow (maxWidth e) := by
-  refine ⟨e, .of_forall fun m ↦ ⟨_, le_rfl, ?_⟩⟩
-  exact Nat.findGreatest_spec (P := fun L ↦ L ^ (e + 1) ≤ Num.k m ^ e) (Nat.zero_le _) (by simp)
-
 /-- A narrow width with an exponent allows all smaller widths. -/
 theorem _root_.TopologyByExample.Forcing.MeasuredQSet.NarrowAt.le {w w' : ℕ}
     (h : NarrowAt e m w) (hw : w' ≤ w) : NarrowAt e m w' := by
   obtain ⟨L, h1, h2⟩ := h
   exact ⟨L, hw.trans h1, h2⟩
 
-/-- **A union of few tests.** For almost all places `m`, any `(m + 1) ^ 2` tests of the rate `e` are
-contained in one test of the rate `e'`. -/
-theorem exists_union (l : ℕ → ℕ) (e : ℕ) : ∃ e', ∀ᶠ m in atTop, ∀ F : Finset ℕ,
-    F.card ≤ (m + 1) ^ 2 → (∀ a ∈ F, IsTest l e m a) →
+/-- **A union of few tests.** For almost all places `m`, a narrow number of tests of rate `e`
+are contained in one test of the rate `e'`. -/
+theorem exists_union (l : ℕ → ℕ) (e : ℕ) {d : ℕ → ℕ} (hd : Narrow d) :
+    ∃ e', ∀ᶠ m in atTop, ∀ F : Finset ℕ,
+    F.card ≤ d m → (∀ a ∈ F, IsTest l e m a) →
       ∃ b, IsTest l e' m b ∧ ∀ a ∈ F, listSet a ⊆ listSet b := by
   classical
-  have h1 : Narrow fun m ↦ (m + 1) ^ 2 := (narrow_two_pow 2).mono (.of_forall fun m ↦
-    (Nat.pow_le_pow_left (by omega) 2).trans Nat.lt_two_pow_self.le)
-  obtain ⟨e', he'⟩ := h1.mul (narrow_maxWidth e)
+  obtain ⟨e', he'⟩ := hd.mul (narrow_maxWidth e)
   refine ⟨e', he'.mono fun m hm F hF hT ↦ ?_⟩
   choose! t ht hn hl hw using hT
   let S : Finset Str := F.biUnion fun a ↦ (t a).toFinset
-  have hS : S.card ≤ (m + 1) ^ 2 * maxWidth e m := by
+  have hS : S.card ≤ d m * maxWidth e m := by
     refine (Finset.card_biUnion_le_card_mul _ _ (maxWidth e m) fun a ha ↦ ?_).trans
       (Nat.mul_le_mul_right _ hF)
     exact (List.toFinset_card_le _).trans (le_maxWidth (hw a ha))
@@ -219,21 +201,22 @@ theorem finite_rate {ρ : ZFSet.{u}} (hρ : ρ ∈ rates l) (m : ℕ) :
   exact ⟨j, zfNat_injective hi ▸ ht, rfl⟩
 
 /-- **Few tests of one rate are contained in one test of another rate**, at almost all places. -/
-theorem merge_rate {ρ : ZFSet.{u}} (hρ : ρ ∈ rates l) : ∃ ρ' ∈ rates.{u} l,
+theorem merge_rate_of_narrow {d : ℕ → ℕ} (hd : Narrow d) {ρ : ZFSet.{u}} (hρ : ρ ∈ rates l) :
+    ∃ ρ' ∈ rates.{u} l,
     (∀ m : ℕ, ∃ b ∈ (pointSystem.{u} x).A, ZFSet.pair (zfNat m) b ∈ ρ') ∧
     ∃ k : ℕ, ∀ m ≥ k, ∀ s : Set ZFSet.{u},
       (∀ a ∈ s, a ∈ (pointSystem.{u} x).A ∧ ZFSet.pair (zfNat m) a ∈ ρ) →
-      s.encard ≤ ((m + 1) ^ 2 : ℕ) → ∃ b ∈ (pointSystem.{u} x).A,
+      s.encard ≤ d m → ∃ b ∈ (pointSystem.{u} x).A,
         ZFSet.pair (zfNat m) b ∈ ρ' ∧ ∀ a ∈ s, ZFSet.pair a b ∈ inclusions := by
   classical
   obtain ⟨e, rfl⟩ := mem_rates.mp hρ
-  obtain ⟨e', he'⟩ := exists_union l e
+  obtain ⟨e', he'⟩ := exists_union l e hd
   obtain ⟨k, hk⟩ := eventually_atTop.mp he'
   refine ⟨_, mem_rates.mpr ⟨e', rfl⟩, fun m ↦ ⟨_, zfNat_mem_natSet.mpr ⟨[], rfl⟩,
     mem_rate.mpr isTest_nil⟩, k, fun m hm s hs hc ↦ ?_⟩
   have hf : {a : ℕ | zfNat a ∈ s}.Finite := (finite_isTest (l := l) (e := e) (m := m)).subset
     fun a ha ↦ mem_rate.mp (hs _ ha).2
-  have hle : {a : ℕ | zfNat a ∈ s}.encard ≤ ((m + 1) ^ 2 : ℕ) :=
+  have hle : {a : ℕ | zfNat a ∈ s}.encard ≤ d m :=
     (Set.encard_le_encard_of_injOn (f := zfNat) (fun _ h ↦ h)
       (zfNat_injective.injOn)).trans hc
   obtain ⟨b, hb, h⟩ := hk m hm hf.toFinset (by
@@ -243,6 +226,16 @@ theorem merge_rate {ρ : ZFSet.{u}} (hρ : ρ ∈ rates l) : ∃ ρ' ∈ rates.{
   refine ⟨zfNat b, zfNat_mem_natSet.mpr ⟨t, ht⟩, mem_rate.mpr hb, fun a ha ↦ ?_⟩
   obtain ⟨a, haA, rfl⟩ := (ZFSet.mem_sep.mp (show a ∈ natSet _ from (hs a ha).1)).2
   exact mem_inclusions.mpr ⟨haA, ⟨t, ht⟩, h a (hf.mem_toFinset.mpr ha)⟩
+
+/-- In particular we can merge a square array of tests for the Laver property. -/
+theorem merge_rate {ρ : ZFSet.{u}} (hρ : ρ ∈ rates l) : ∃ ρ' ∈ rates.{u} l,
+    (∀ m : ℕ, ∃ b ∈ (pointSystem.{u} x).A, ZFSet.pair (zfNat m) b ∈ ρ') ∧
+    ∃ k : ℕ, ∀ m ≥ k, ∀ s : Set ZFSet.{u},
+      (∀ a ∈ s, a ∈ (pointSystem.{u} x).A ∧ ZFSet.pair (zfNat m) a ∈ ρ) →
+      s.encard ≤ ((m + 1) ^ 2 : ℕ) → ∃ b ∈ (pointSystem.{u} x).A,
+        ZFSet.pair (zfNat m) b ∈ ρ' ∧ ∀ a ∈ s, ZFSet.pair a b ∈ inclusions :=
+  merge_rate_of_narrow ((narrow_two_pow 2).mono (.of_forall fun m ↦
+    (Nat.pow_le_pow_left (by omega) 2).trans Nat.lt_two_pow_self.le)) hρ
 
 /-! ### The system belongs to the model -/
 

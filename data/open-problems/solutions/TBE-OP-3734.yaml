@@ -1,14 +1,31 @@
 problem_id: TBE-OP-3734
-resolution: consistent
-date: '2026-12-20'
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderClopenAvoidance.clusters
-points: 30
-notes: Every cluster set can be avoided in a smaller nonempty open set because convergent sequences in
-  βℕ are eventually constant. Decreasing clopens avoid ℵ₁ such sets, which suffices under GCH. Consistency
-  of a smaller cover remains open.
-side: consistent
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+awards:
+  - resolution: consistent
+    date: '2026-12-20'
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderClopenAvoidance.clusters
+    points: 30
+    notes: Every cluster set can be avoided in a smaller nonempty open set because convergent sequences in
+      βℕ are eventually constant. Decreasing clopens avoid ℵ₁ such sets, which suffices under GCH. Consistency
+      of a smaller cover remains open.
+    side: consistent
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op3734
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    points: 0
+    points_waived: true
+    notes: >-
+      Near coherence in the Miller model gives a common free finite-to-one image with a fixed
+      ultrafilter. There are only continuum many such maps, so sequences of principal
+      ultrafilters produce a cover by fewer than 2^𝔠 cluster sets. The points are waived since this
+      is a short corollary of Webster's NearCoherence.coherent.

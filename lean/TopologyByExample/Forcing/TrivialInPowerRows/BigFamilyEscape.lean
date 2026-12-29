@@ -174,9 +174,7 @@ private theorem exists_treated {θ : ZFSet.{u}} {c₀ c₁ : ZFSet.{u}} (hc : Di
     zfdef [hle, h1, h2]
   have hR : DefNP V R := by
     refine hD.and ?_
-    have h1 : Definable1 V (Table V (c₀ ∪ c₁)) := by
-      unfold Table SetTable
-      zfdef [hle]
+    have h1 : Definable1 V (Table V (c₀ ∪ c₁)) := TableAt.definable omega_mem heV
     have h2 : DefinablePred V (fun ρ ↦ de ℕ (ρ 1) + 1 = de ℕ (ρ 2)) := by rdef
     have h3 : DefinablePred V (fun ρ ↦ Puts V (ρ 1) (ρ 0) (dp (ρ 4))) :=
       (def_puts.reindex (fun | 0 => 1 | 1 => 0 | _ => 4)).of_iff fun _ _ ↦ Iff.rfl

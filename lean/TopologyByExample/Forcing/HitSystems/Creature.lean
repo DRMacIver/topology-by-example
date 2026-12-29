@@ -24,8 +24,8 @@ in the neighbourhood into the family. The points can be taken in a countable sub
 fusion treats a sequence of neighbourhoods which contains one inside each neighbourhood of a late
 point.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -47,7 +47,7 @@ private def Covers (A E q G : ZFSet.{u}) : Prop :=
   ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L → ∃ F ∈ A, F ⊆ G ∧ ZFSet.pair (subtreeAt q v) F ∈ E
 
 /-- All nodes of some level of `q` put a set near a point into the family. -/
-private def Puts (Z A E q x m : ZFSet.{u}) : Prop :=
+@[expose] def PutsNear (Z A E q x m : ZFSet.{u}) : Prop :=
   ∃ L ∈ ZFSet.omega.{u}, ∀ v ∈ q, dom v = L →
     ∃ F ∈ A, Near Z x m F ∧ ZFSet.pair (subtreeAt q v) F ∈ E
 
@@ -57,20 +57,20 @@ private theorem definable_covers (hA : A ∈ V) (hE : E ∈ V) : Definable2 V (C
   zfdef
   exact .subtreeAt (.var _) (.var _)
 
-private theorem definable_puts (hZ : Z ∈ V) (hA : A ∈ V) (hE : E ∈ V) :
-    Definable3 V (Puts Z A E) := by
+theorem definable_puts (hZ : Z ∈ V) (hA : A ∈ V) (hE : E ∈ V) :
+    Definable3 V (PutsNear Z A E) := by
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have hn := definable_near hZ
-  unfold Puts
+  unfold PutsNear
   zfdef [hn]
   exact .subtreeAt (.var _) (.var _)
 
 /-- After the point `γ`, there are steps at all late levels which put sets near a given point into
 the family. -/
-private def Level (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V]
+@[expose] def LevelHits (D : Params M) (V : Set ZFSet.{u}) [TransitiveModel V]
     (T Y Z A E γ p a n : ZFSet.{u}) : Prop :=
   ∃ l₀ ∈ ZFSet.omega.{u}, ∀ l ∈ ZFSet.omega.{u}, l₀ ⊆ l → ∀ x ∈ aleph1In V, γ ∈ x →
-    ∀ m ∈ ZFSet.omega.{u}, ∃ q ∈ D.conds V T Y, D.StepOn V T Y p a n l q ∧ Puts Z A E q x m
+    ∀ m ∈ ZFSet.omega.{u}, ∃ q ∈ D.conds V T Y, D.StepOn V T Y p a n l q ∧ PutsNear Z A E q x m
 
 /-- There is a point after which steps at all late levels put sets near given points into the
 family. -/
@@ -80,7 +80,7 @@ private theorem IsCond.exists_level (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV 
     (hE : SubOstaszewski.IsFamily (D.poset hMV hT hY) A E)
     (hl : FarFam V Z i (D.poset hMV hT hY) A E)
     (haV : a ∈ V) (ha : a ⊆ aleph1In M) (haf : {z | z ∈ a}.Finite) (n : ℕ) :
-    ∃ γ ∈ aleph1In V, Level D V T Y Z A E γ p a (zfNat n) := by
+    ∃ γ ∈ aleph1In V, LevelHits D V T Y Z A E γ p a (zfNat n) := by
   have hCV := D.conds_mem hMV hT hY
   have hEV := hE.mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
@@ -135,11 +135,12 @@ private theorem IsCond.exists_level (hp : D.IsCond T Y p) (hv : D.Valid V) (hMV 
   obtain ⟨F, hF, hFG, h⟩ := hc v hv hvL
   exact ⟨F, hF, fun y hy ↦ hG y (hFG hy), h⟩
 
-/-- Families with late members below all conditions can be settled. -/
-private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ : Z ∈ V)
-    (hs : IsDenseSystemIn V Z) (hf : IsFullIn V Z) (hA : A ∈ V) (hAs : A ⊆ finSets V)
-    (hAi : IsKind V i A) (hE : SubOstaszewski.IsFamily (D.poset hMV hT hY) A E)
-    (hl : FarFam V Z i (D.poset hMV hT hY) A E) (hpC : p ∈ D.conds V T Y) :
+/-- Settle a family using steps on all sufficiently late levels. -/
+theorem exists_settled_of_levels (hv : D.Valid V) (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V)
+    (hZ : Z ∈ V) (hs : IsDenseSystemIn V Z) (hA : A ∈ V) (hAs : A ⊆ finSets V)
+    (hE : SubOstaszewski.IsFamily (D.poset hMV hT hY) A E) (hpC : p ∈ D.conds V T Y)
+    (hlevel : ∀ r ∈ V, D.IsCond T Y r → ∀ a ∈ V, a ⊆ aleph1In M → {z | z ∈ a}.Finite →
+      ∀ j : ℕ, ∃ γ ∈ aleph1In V, LevelHits D V T Y Z A E γ r a (zfNat j)) :
     ∃ q, (D.poset hMV hT hY).Le q p ∧ ∃ β ∈ aleph1In V,
       SettledFam Z (D.poset hMV hT hY) A E q β := by
   have hCV := D.conds_mem hMV hT hY
@@ -147,20 +148,6 @@ private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ
   have hEV := hE.mem
   have hω : ZFSet.omega.{u} ∈ V := omega_mem
   have h1V := aleph1In_mem (M := V)
-  by_cases hv : D.Valid V
-  swap
-  · -- The poset is trivial.
-    have hu {q : ZFSet.{u}} (hq : q ∈ D.conds V T Y) : q = p :=
-      (eq_full_of_not_valid hMV hv hq).trans (eq_full_of_not_valid hMV hv hpC).symm
-    obtain ⟨W, -, -, hWi, hAW⟩ := hAi.exists_superset hAs
-    obtain ⟨β, hβ, hb⟩ := hf.exists_bound_tests hs (i := i)
-      (P := fun F ↦ F ∈ A ∧ ZFSet.pair p F ∈ E) (by zfdef)
-      (fun hi ↦ ⟨W, hWi hi, fun F _ hF ↦ hAW F hF.1⟩) fun t ht ↦ by
-        obtain ⟨s, hsC, -, F, hF, hFt, h⟩ := hl p hpC t ht
-        exact ⟨F, hAs hF, ⟨hF, hu hsC ▸ h⟩, hFt⟩
-    refine ⟨p, .refl hpC, β, hβ, fun x hx hβx n hn r hr hrp ↦ ?_⟩
-    obtain ⟨F, -, ⟨hF, h⟩, hFx⟩ := hb x hx hβx n hn
-    exact ⟨r, hr, .refl hr, F, hF, hFx, (hu hr).symm ▸ h⟩
   have hp := ((mem_conds_of_valid hMV hv).mp hpC).2
   have hI := hMV (aleph1In_mem (M := M))
   have hB := powersetIn_mem hI
@@ -171,14 +158,14 @@ private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ
   have hC : C ∈ V := prod_mem h1V hω
   let Γ := ZFSet.pairSep (fun c y ↦ ∃ l ∈ ZFSet.omega.{u}, ∃ q ∈ D.conds V T Y,
     y = ZFSet.pair l q ∧ ∃ x ∈ aleph1In V, ∃ m ∈ ZFSet.omega.{u}, c = ZFSet.pair x m ∧
-      Puts Z A E q x m) C (ZFSet.prod ZFSet.omega (D.conds V T Y))
+      PutsNear Z A E q x m) C (ZFSet.prod ZFSet.omega (D.conds V T Y))
   have hΓ : Γ ∈ V := pairSep_mem (by zfdef [hpu]) hC (prod_mem hω hCV)
   obtain ⟨π, hπV, hπ⟩ := exists_fusion_param (D := D) hv hMV hT hY hC hΓ
   have hst := definable_stepOn (D := D) hMV hT hY
   obtain ⟨B, hBV, hcB⟩ := code_sections (V := V)
     (domains := [D.conds V T Y, powersetIn V (aleph1In M), ZFSet.omega]) h1V
-    (by simp [hCV, hB, hω]) (R := fun ν ↦ Level D V T Y Z A E (ν 0) (ν 1) (ν 2) (ν 3)) (by
-      unfold Level
+    (by simp [hCV, hB, hω]) (R := fun ν ↦ LevelHits D V T Y Z A E (ν 0) (ν 1) (ν 2) (ν 3)) (by
+      unfold LevelHits
       zfdef [hpu]
       exact (hst.reindex fun | 0 => 6 | 1 => 7 | 2 => 8 | 3 => 3 | _ => 0).of_iff
         fun _ _ ↦ Iff.rfl)
@@ -202,8 +189,7 @@ private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ
         (.cons ⟨hrK, (mem_conds_of_valid hMV hv).mpr ⟨hrV, hr⟩⟩
           (.cons ⟨haK, (mem_powersetIn hI).mpr ⟨haV, ha⟩⟩
             (.cons ⟨hjK, zfNat_mem_omega j⟩ .nil)))) (by
-          obtain ⟨γ, hγ, h⟩ := hr.exists_level hv hMV hT hY hrV hZ hs hf hA hAs hAi hE hl haV ha
-            haf j
+          obtain ⟨γ, hγ, h⟩ := hlevel r hrV hr a haV ha haf j
           exact ⟨γ, ZFSet.mem_sep.mpr ⟨hγ, h⟩⟩)
       obtain ⟨hγ1, l₀, hl₀, h⟩ := ZFSet.mem_sep.mp hγ
       obtain ⟨l₀, rfl⟩ := mem_omega_iff.mp hl₀
@@ -247,6 +233,32 @@ private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ
     fun y hy ↦ ?_⟩)
   obtain ⟨hy, hyv⟩ := mem_subtreeAt.mp hy
   exact mem_subtreeAt.mpr ⟨h.sub _ (hsq hy), hyv⟩
+
+/-- Families with late members below all conditions can be settled. -/
+private theorem exists_settled (hMV : M ⊆ V) (hT : T ∈ V) (hY : Y ∈ V) (hZ : Z ∈ V)
+    (hs : IsDenseSystemIn V Z) (hf : IsFullIn V Z) (hA : A ∈ V) (hAs : A ⊆ finSets V)
+    (hAi : IsKind V i A) (hE : SubOstaszewski.IsFamily (D.poset hMV hT hY) A E)
+    (hl : FarFam V Z i (D.poset hMV hT hY) A E) (hpC : p ∈ D.conds V T Y) :
+    ∃ q, (D.poset hMV hT hY).Le q p ∧ ∃ β ∈ aleph1In V,
+      SettledFam Z (D.poset hMV hT hY) A E q β := by
+  have hEV := hE.mem
+  have hpV := trans (D.conds_mem hMV hT hY) hpC
+  by_cases hv : D.Valid V
+  swap
+  · -- The poset is trivial.
+    have hu {q : ZFSet.{u}} (hq : q ∈ D.conds V T Y) : q = p :=
+      (eq_full_of_not_valid hMV hv hq).trans (eq_full_of_not_valid hMV hv hpC).symm
+    obtain ⟨W, -, -, hWi, hAW⟩ := hAi.exists_superset hAs
+    obtain ⟨β, hβ, hb⟩ := hf.exists_bound_tests hs (i := i)
+      (P := fun F ↦ F ∈ A ∧ ZFSet.pair p F ∈ E) (by zfdef)
+      (fun hi ↦ ⟨W, hWi hi, fun F _ hF ↦ hAW F hF.1⟩) fun t ht ↦ by
+        obtain ⟨s, hsC, -, F, hF, hFt, h⟩ := hl p hpC t ht
+        exact ⟨F, hAs hF, ⟨hF, hu hsC ▸ h⟩, hFt⟩
+    refine ⟨p, .refl hpC, β, hβ, fun x hx hβx n hn r hr hrp ↦ ?_⟩
+    obtain ⟨F, -, ⟨hF, h⟩, hFx⟩ := hb x hx hβx n hn
+    exact ⟨r, hr, .refl hr, F, hF, hFx, (hu hr).symm ▸ h⟩
+  exact exists_settled_of_levels hv hMV hT hY hZ hs hA hAs hE hpC fun _ hrV hr _ haV ha haf j ↦
+    hr.exists_level hv hMV hT hY hrV hZ hs hf hA hAs hAi hE hl haV ha haf j
 
 /-- **The poset of trees with big sets of labels keeps full systems.** -/
 theorem poset_isFullIn (N : CTM.{u}) (hMN : M ⊆ N.carrier) (hT : T ∈ N.carrier)

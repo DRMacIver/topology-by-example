@@ -29,13 +29,6 @@ open TransitiveModel
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
 
-@[simp, forcing_simps]
-theorem env_zero (σ : P.Name) (l : List P.Name) : env (σ :: l) 0 = σ := rfl
-
-@[simp, forcing_simps]
-theorem env_succ (σ : P.Name) (l : List P.Name) (i : ℕ) :
-    env (σ :: l) (i + 1) = env l i := rfl
-
 /-- The power set computed in the extension. -/
 def powerset (σ : P.Name) : P.Name :=
   name% P [x := σ] in V => powersetIn V x

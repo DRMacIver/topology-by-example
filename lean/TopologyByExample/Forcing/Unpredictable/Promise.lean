@@ -18,8 +18,8 @@ which are nowhere dense in it. The exchange of the first values `0` and `1`, in 
 members of the family, is an automorphism of order two. So the unpredictability principle holds in
 the models of Souslin's hypothesis obtained from this forcing, together with their profiles.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -226,6 +226,47 @@ private theorem turnedCond_pair :
   obtain ⟨h1, h2⟩ := ZFSet.pair_inj.mp h.choose_spec
   rw [turnedCond, dite_eq_left h, ← h1, ← h2]
 
+private def imageCond (V : Set ZFSet.{u}) (q p c : ZFSet.{u}) : Prop :=
+  ∃ T F, q = ZFSet.pair T F ∧ ∃ T' F', p = ZFSet.pair T' F' ∧ IsImage V T T' c ∧
+    (∀ b ∈ F', ∃ a ∈ F, IsImage V a b c) ∧ ∀ a ∈ F, ∃ b ∈ F', IsImage V a b c
+
+private theorem pure_imageCond : PureFormula.{u} fun V ρ ↦ imageCond V (ρ 0) (ρ 1) (ρ 2) := by
+  have h3 := isImage_def.{u}.reindex (fun | 0 => 3 | 1 => 1 | _ => 6)
+  have h4 := (isImage_def.{u}.reindex (fun | 0 => 0 | 1 => 1 | _ => 8)).bex 3 |>.ball 0
+  have h5 := (isImage_def.{u}.reindex (fun | 0 => 1 | 1 => 0 | _ => 8)).bex 1 |>.ball 2
+  exact PureFormula.bex_pair 0 (.bex_pair 3 (h3.and (h4.and h5)))
+
+private def imagePair (q p : ZFSet.{u}) : Prop :=
+  ∃ T F, q = ZFSet.pair T F ∧ ∃ T' F', p = ZFSet.pair T' F' ∧ T' = turned T ∧
+    (∀ b ∈ F', ∃ a ∈ F, b = turned a) ∧ ∀ a ∈ F, ∃ b ∈ F', b = turned a
+
+private theorem imageCond_iff {q : ZFSet.{u}} :
+    imageCond V q p exchanges ↔ imagePair q p := by
+  simp only [imageCond, imagePair, isImage_iff]
+
+private theorem definable_imagePair : Definable2 V imagePair := by
+  have hR : exchanges.{u} ∈ V := exchanges_mem
+  exact (((pure_imageCond.toDefinablePred (M := V)).reindex
+    (fun | 0 => 1 | 1 => 2 | _ => 0)).spec hR).of_iff fun _ _ ↦ imageCond_iff
+
+private theorem imagePair_iff {q : ZFSet.{u}} (hq : q ∈ (promisePoset V).P) :
+    imagePair q p ↔ p = turnedCond q := by
+  obtain ⟨T, F, rfl⟩ := exists_pair hq
+  have hr := (PartitionPromise.mem_iff.mp hq).1
+  rw [turnedCond_pair]
+  constructor
+  · rintro ⟨T₁, F₁, he, T', F', rfl, rfl, h1, h2⟩
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
+    congr 1
+    ext b
+    rw [mem_turnedAll hr.sub]
+    refine ⟨h1 b, fun ⟨a, ha, h⟩ ↦ ?_⟩
+    obtain ⟨b', hb', he⟩ := h2 a ha
+    exact (h.trans he.symm).symm ▸ hb'
+  · rintro rfl
+    exact ⟨_, _, rfl, _, _, rfl, rfl, fun b hb ↦ (mem_turnedAll hr.sub).mp hb,
+      fun a ha ↦ ⟨_, (mem_turnedAll hr.sub).mpr ⟨a, ha, rfl⟩, rfl⟩⟩
+
 /-- The condition `p` is weaker than the image of the condition `q`. -/
 private theorem exists_weaker : ∃ W : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop,
     (PureFormula fun V ρ ↦ W V (ρ 0) (ρ 1) (ρ 2)) ∧
@@ -235,47 +276,28 @@ private theorem exists_weaker : ∃ W : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u
   obtain ⟨φ, hφ⟩ := PartitionPromise.uniform_le.{u}
   have h1 : PureFormula fun (V : Set ZFSet.{u}) ρ ↦ Realize V φ ρ := ⟨φ, fun _ _ _ _ ↦ Iff.rfl⟩
   refine ⟨fun V p q c ↦ ∃ r ∈ V, Realize V φ (envCons r fun _ ↦ p) ∧
-    ∃ T F, q = ZFSet.pair T F ∧ ∃ T' F', r = ZFSet.pair T' F' ∧ IsImage V T T' c ∧
-      (∀ b ∈ F', ∃ a ∈ F, IsImage V a b c) ∧ ∀ a ∈ F, ∃ b ∈ F', IsImage V a b c, ?_, ?_⟩
+    imageCond V q r c, ?_, ?_⟩
   · have h2 : PureFormula fun (V : Set ZFSet.{u}) ρ ↦ Realize V φ (envCons (ρ 0) fun _ ↦ ρ 1) :=
       (h1.reindex (fun | 0 => 0 | _ => 1)).of_iff fun V _ ρ _ ↦ by
         apply Iff.of_eq
         apply congrArg
         funext i
         rcases i with _ | i <;> rfl
-    have h3 := isImage_def.{u}.reindex (fun | 0 => 3 | 1 => 1 | _ => 7)
-    have h4 := (isImage_def.{u}.reindex (fun | 0 => 0 | 1 => 1 | _ => 9)).bex 3 |>.ball 0
-    have h5 := (isImage_def.{u}.reindex (fun | 0 => 1 | 1 => 0 | _ => 9)).bex 1 |>.ball 2
-    exact (h2.and (.bex_pair 2 (.bex_pair 2 (h3.and (h4.and h5))))).ex
+    have h3 := pure_imageCond.{u}.reindex (fun | 0 => 2 | 1 => 0 | _ => 3)
+    exact (h2.and h3).ex
   · intro V _ p hp q hq
-    obtain ⟨T, F, rfl⟩ := exists_pair hq
-    obtain ⟨hr, ht⟩ := PartitionPromise.mem_iff.mp hq
     have hle {r : ZFSet.{u}} (hrV : r ∈ V) :
         Realize V φ (envCons r fun _ ↦ p) ↔ (promisePoset V).Le r p :=
       hφ V _ fun i ↦ by
         rcases i with _ | i
         exacts [hrV, trans (promisePoset V).P_mem hp]
-    have hfam (F' : ZFSet.{u}) : ((∀ b ∈ F', ∃ a ∈ F, IsImage V a b exchanges) ∧
-        ∀ a ∈ F, ∃ b ∈ F', IsImage V a b exchanges) ↔ F' = turnedAll F := by
-      simp only [isImage_iff, exists_eq_right]
-      constructor
-      · rintro ⟨h1, h2⟩
-        ext b
-        rw [mem_turnedAll hr.sub]
-        exact ⟨h1 b, fun ⟨a, ha, h⟩ ↦ h ▸ h2 a ha⟩
-      · rintro rfl
-        exact ⟨fun b hb ↦ (mem_turnedAll hr.sub).mp hb, fun a ha ↦
-          (mem_turnedAll hr.sub).mpr ⟨a, ha, rfl⟩⟩
-    rw [turnedCond_pair]
     constructor
-    · rintro ⟨r, hrV, h1, T₁, F₁, he, T', F', rfl, h2, h3⟩
-      obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-      obtain rfl := isImage_iff.mp h2
-      obtain rfl := (hfam F').mp h3
+    · rintro ⟨r, hrV, h1, h2⟩
+      obtain rfl := (imagePair_iff hq).mp (imageCond_iff.mp h2)
       exact (hle hrV).mp h1
     · intro h
       have hrV := trans (promisePoset V).P_mem h.mem_left
-      exact ⟨_, hrV, (hle hrV).mpr h, T, F, rfl, _, _, rfl, isImage_iff.mpr rfl, (hfam _).mpr rfl⟩
+      exact ⟨_, hrV, (hle hrV).mpr h, imageCond_iff.mpr ((imagePair_iff hq).mpr rfl)⟩
 
 /-- The condition of the sequences which begin with `0`, with the empty family. -/
 private noncomputable def zeroCone : ZFSet.{u} :=
@@ -296,15 +318,53 @@ private theorem not_both (N : CTM.{u}) (hS : IsSacksTree N.carrier S)
   rw [← h3]
   exact sacksPoset_le_iff.mpr ⟨hS, mem_sacksP.mp (sacks_symmetric.img _ he), h2⟩
 
-/-- The forcing with promises has a uniformly definable involution of the generic filters. -/
-theorem exists_hasSwap_promise :
-    ∃ (W : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (c e : ZFSet.{u}),
+private theorem zero_or_turned (h : IsSacksTree V T) :
+    zeroSeq ∈ T ∨ zeroSeq ∈ turned T := by
+  obtain ⟨t, ht, -, hd⟩ := exists_long h h.2.2.1 1
+  obtain ⟨i, hi⟩ := mem_dom.mp (hd (ZFSet.mem_insert ∅ ∅))
+  obtain ⟨n, -, hf⟩ := exists_isFunc_of_mem_rndBinSeqs (h.2.1 ht)
+  have h0 {v : ZFSet.{u}} (hv : ZFSet.pair ∅ ∅ ∈ v) : zeroSeq ⊆ v := fun z hz ↦ by
+    rw [zeroSeq, mem_snoc, dom_empty, or_iff_left (ZFSet.notMem_empty z)] at hz
+    exact hz ▸ hv
+  rcases mem_zfNat_two_iff.mp (ZFSet.pair_mem_prod.mp (hf.1 hi)).2 with rfl | rfl
+  · exact .inl (h.prefix_mem ht zeroSeq_mem (h0 hi))
+  · have hT : IsSacksTree V (turned T) :=
+      mem_sacksP.mp (sacks_symmetric.img _ (mem_sacksP.mpr h))
+    exact .inr (hT.prefix_mem ((mem_turned (turn_bin (h.2.1 ht))).mpr
+      ((turn_turn_bin (h.2.1 ht)).symm ▸ ht)) zeroSeq_mem
+      (h0 ((mem_turn exchange_isLevelwise (node_fin (h.2.1 ht))).mpr ⟨_, hi, tr_exchange.mpr
+        ⟨ZFSet.omega_zero, zfNat_mem_omega 1, ZFSet.omega_zero, .inr (.inl ⟨rfl, rfl, rfl⟩)⟩⟩)))
+
+private theorem compat_zero (h : ZFSet.pair T F ∈ (promisePoset V).P) (hz : zeroSeq ∈ T) :
+    (promisePoset V).Compat (ZFSet.pair T F) zeroCone := by
+  have hl := cone_le h hz
+  obtain ⟨hr, ht⟩ := PartitionPromise.mem_iff.mp hl.mem_left
+  refine ⟨_, hl.mem_left, hl, le_of_subset zeroCone_mem hr ht ?_ (ZFSet.empty_subset _)⟩
+  exact fun t h ↦ ZFSet.mem_sep.mpr ⟨ht.1.2.1 h, (ZFSet.mem_sep.mp h).2⟩
+
+private theorem turned_mono {q : ZFSet.{u}} (h : (promisePoset V).Le p q) :
+    (promisePoset V).Le (turnedCond p) (turnedCond q) := by
+  obtain ⟨T', F', rfl⟩ := exists_pair h.mem_left
+  obtain ⟨T, F, rfl⟩ := exists_pair h.mem_right
+  obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, h5⟩ := PartitionPromise.le_iff.mp h
+  rw [turnedCond_pair, turnedCond_pair]
+  exact PartitionPromise.le_iff.mpr ⟨⟨rows_turned h1, thin_turned h1.sub h2⟩, ⟨rows_turned h3,
+    thin_turned h3.sub h4⟩, below_turned h3.sub h1.sub h2.1.2.1 h5⟩
+
+/-- The exchange acts by an absolute relation on conditions. The two images of a generic filter
+disagree about membership of the zero cone. -/
+theorem exists_hasSwap_promise_exact :
+    ∃ (W : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (c e : ZFSet.{u})
+        (R : ZFSet.{u} → ZFSet.{u} → Prop),
       (PureFormula fun V ρ ↦ W V (ρ 0) (ρ 1) (ρ 2)) ∧
-        (∀ V : Set ZFSet.{u}, TransitiveModel V → c ∈ V ∧ e ∈ V) ∧
-          ∀ N : CTM.{u}, letI := N.model; HasSwap W c e N (promisePoset N.carrier) := by
+        (∀ (V : Set ZFSet.{u}) [TransitiveModel V], c ∈ V ∧ e ∈ V ∧ Definable2 V R) ∧
+          ∀ N : CTM.{u}, letI := N.model; let Q := promisePoset N.carrier
+            HasSwap W c e N Q ∧ ∀ H, IsGeneric Q H →
+              (∀ p, p ∈ moved W c N Q H ↔ ∃ q ∈ H, R q p) ∧
+              (e ∈ moved W c N Q H ↔ e ∉ H) := by
   obtain ⟨W, hW, hWT⟩ := exists_weaker.{u}
-  refine ⟨W, exchanges, zeroCone, hW, fun V _ ↦ ⟨exchanges_mem, trans (promisePoset V).P_mem
-    zeroCone_mem⟩, fun N ↦ ?_⟩
+  refine ⟨W, exchanges, zeroCone, imagePair, hW, fun V _ ↦ ⟨exchanges_mem, trans
+    (promisePoset V).P_mem zeroCone_mem, definable_imagePair⟩, fun N ↦ ?_⟩
   have := N.model
   have hf : ∀ p ∈ (promisePoset N.carrier).P, turnedCond p ∈ (promisePoset N.carrier).P ∧
       turnedCond (turnedCond p) = p := by
@@ -313,23 +373,51 @@ theorem exists_hasSwap_promise :
     obtain ⟨hr, ht⟩ := PartitionPromise.mem_iff.mp hp
     rw [turnedCond_pair, turnedCond_pair, turned_turned ht.1.2.1, turnedAll_turnedAll hr.sub]
     exact ⟨PartitionPromise.mem_iff.mpr ⟨rows_turned hr, thin_turned hr.sub ht⟩, rfl⟩
-  refine hasSwap_of_local hW exchanges_mem {p | p ∈ (promisePoset N.carrier).P} turnedCond
-    (fun p hp ↦ hp) (fun p hp ↦ ⟨p, hp, .refl hp⟩) (fun p _ q hq ↦ hq.mem_left) hf
-    (fun p hp q hq h ↦ ?_) (fun p hp q hq ↦ (hWT _ p hp q hq).trans (and_iff_right hq).symm)
-    zeroCone_mem fun q hq hqe ↦ ?_
-  · obtain ⟨T', F', rfl⟩ := exists_pair hp
+  have hs : HasSwap W exchanges zeroCone N (promisePoset N.carrier) := by
+    refine hasSwap_of_local hW exchanges_mem {p | p ∈ (promisePoset N.carrier).P} turnedCond
+      (fun p hp ↦ hp) (fun p hp ↦ ⟨p, hp, .refl hp⟩) (fun p _ q hq ↦ hq.mem_left) hf
+      (fun _ _ _ _ h ↦ turned_mono h)
+      (fun p hp q hq ↦ (hWT _ p hp q hq).trans (and_iff_right hq).symm)
+      zeroCone_mem fun q hq hqe ↦ ?_
     obtain ⟨T, F, rfl⟩ := exists_pair hq
-    obtain ⟨⟨h1, h2⟩, ⟨h3, h4⟩, h5⟩ := PartitionPromise.le_iff.mp h
-    rw [turnedCond_pair, turnedCond_pair]
-    exact PartitionPromise.le_iff.mpr ⟨⟨rows_turned h1, thin_turned h1.sub h2⟩, ⟨rows_turned h3,
-      thin_turned h3.sub h4⟩, below_turned h3.sub h1.sub h2.1.2.1 h5⟩
-  · obtain ⟨T, F, rfl⟩ := exists_pair hq
     rw [turnedCond_pair]
     rintro ⟨r, hr, h1, h2⟩
     obtain ⟨S, G, rfl⟩ := exists_pair hr
     exact not_both N (PartitionPromise.mem_iff.mp hr).2.1 (PartitionPromise.le_iff.mp h2).2.2.1
       ((PartitionPromise.le_iff.mp h1).2.2.1.trans
         (isInv.img_mono (PartitionPromise.le_iff.mp hqe).2.2.1))
+  refine ⟨hs, fun H hH ↦ ⟨fun p ↦ ?_, fun he h ↦ (hs.2 _ hH).2.2 h he, fun he ↦ ?_⟩⟩
+  · constructor
+    · rintro ⟨hp, q, hq, h⟩
+      have hl := turned_mono ((hWT _ p hp q (hH.subset hq)).mp h)
+      rw [(hf _ (hH.subset hq)).2] at hl
+      have htp := (hf _ hp).1
+      exact ⟨_, hH.upward hq htp hl, (imagePair_iff htp).mpr (hf _ hp).2.symm⟩
+    · rintro ⟨q, hq, h⟩
+      obtain rfl := (imagePair_iff (hH.subset hq)).mp h
+      have hp := (hf _ (hH.subset hq)).1
+      exact ⟨hp, q, hq, (hWT _ _ hp _ (hH.subset hq)).mpr (.refl hp)⟩
+  · by_contra hne
+    obtain ⟨p, hp, hi⟩ := exists_incompat hH hs.1 he
+    obtain ⟨s, ⟨hs', q, hq, hsq⟩, hj⟩ := exists_incompat (hs.2 _ hH).1 hs.1 hne
+    obtain ⟨r, hr, hrp, hrq⟩ := hH.directed hp hq
+    have h1 := (turned_mono hrq).trans ((hWT _ _ hs' _ (hH.subset hq)).mp hsq)
+    obtain ⟨T, F, rfl⟩ := exists_pair (hH.subset hr)
+    rw [turnedCond_pair] at h1
+    rcases zero_or_turned (PartitionPromise.mem_iff.mp (hH.subset hr)).2.1 with h | h
+    · obtain ⟨r, hr, h1, h2⟩ := compat_zero hrp.mem_left h
+      exact hi ⟨r, hr, h1.trans hrp, h2⟩
+    · obtain ⟨r, hr, h2, h3⟩ := compat_zero h1.mem_left h
+      exact hj ⟨r, hr, h2.trans h1, h3⟩
+
+/-- The forcing with promises has a uniformly definable involution of the generic filters. -/
+theorem exists_hasSwap_promise :
+    ∃ (W : Set ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) (c e : ZFSet.{u}),
+      (PureFormula fun V ρ ↦ W V (ρ 0) (ρ 1) (ρ 2)) ∧
+        (∀ V : Set ZFSet.{u}, TransitiveModel V → c ∈ V ∧ e ∈ V) ∧
+          ∀ N : CTM.{u}, letI := N.model; HasSwap W c e N (promisePoset N.carrier) := by
+  obtain ⟨W, c, e, _, hW, hce, h⟩ := exists_hasSwap_promise_exact.{u}
+  exact ⟨W, c, e, hW, fun V _ ↦ ⟨(hce V).1, (hce V).2.1⟩, fun N ↦ (h N).1⟩
 
 /-- **The unpredictability principle in the models with promises and without Souslin trees**, with
 `𝔡 = non(ℳ) = ℵ₁` and without partitions into closed sets, and with either value of `2^ℵ₁ > 𝔠`. -/

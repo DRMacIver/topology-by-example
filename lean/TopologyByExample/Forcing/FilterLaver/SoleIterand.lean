@@ -6,11 +6,11 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CreatureModel.Iteration
+public import TopologyByExample.Forcing.FilterLaver.FillBook
 public import TopologyByExample.Forcing.FilterLaver.SoleFormula
 public import TopologyByExample.Forcing.FilterLaver.StepReflect
 public import TopologyByExample.Forcing.Iteration.Iterand.Mix
 public import TopologyByExample.Forcing.Model.Sections
-import TopologyByExample.Forcing.FilterLaver.Filled
 
 /-!
 # The iterand which fills families
@@ -22,8 +22,8 @@ trees, so they can alternate with other proper posets. If they are used at all s
 and the names are given at closed stages, then each sequential family of `ℵ₁` sets in the last model
 has an infinite pseudo-intersection.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -131,67 +131,16 @@ at closed stages, then each sequential family of `ℵ₁` sets in the last model
 pseudo-intersection. -/
 theorem sequentialFamiliesFilledIn_sole {S : CSIterSpec M (aleph2In M.carrier)} (hAll : AllPic S)
     (hCH : CHIn M.carrier) (hne : (aleph1In M.carrier).Nonempty)
-    (hbs : ∀ F ∈ PartitionForcing.Small M.carrier, ∀ P, ClosureTest M.carrier P →
-      ∃ α ∈ aleph2In M.carrier, CountablyBounded M.carrier α ∧ ClosedFor P α ∧ entry b α = F)
+    (hbs : GuessesAtClosedStages M.carrier b)
     (hS : ∀ α ∈ aleph2In M.carrier, CountablyBounded M.carrier α →
       SameStage S (soleSpec aleph1In_mem hne hJ hJc hb) α)
     (hPs : (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier)
     {G : Set ZFSet.{u}} (hG : IsGeneric (StageReflect.full S) G) :
     SequentialFamiliesFilledIn (M.extend _ hG).carrier := by
-  have h1 := aleph1In_mem (M := M.carrier)
-  have h2 := aleph2In_mem (M := M.carrier)
-  have hN1 : aleph1In (M.extend _ hG).carrier = aleph1In M.carrier :=
-    ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
-  have hsub : ZFSet.omega.{u} ⊆ aleph1In M.carrier := omega_subset_alephNatIn 1
-  have hw := omega_mem (M := M.carrier)
-  have hZ := prod_mem h1 hw
-  have hZ1 : HasInjectionIn M.carrier (ZFSet.prod (aleph1In M.carrier) ZFSet.omega)
-      (aleph1In M.carrier) :=
-    hasInjectionIn_trans hZ (prod_mem h1 h1) h1 (hasInjectionIn_prod_map h1 hw h1 h1
-      (hasInjectionIn_of_subset h1 fun _ h ↦ h) (hasInjectionIn_of_subset hw hsub))
-      (hasInjectionIn_card_prod_self h1 isCardinalIn_aleph1In hsub)
-  have hZs : ZFSet.prod (aleph1In M.carrier) ZFSet.omega ⊆ PartitionForcing.Small M.carrier :=
-    fun z hz ↦ by
-      have ho {i : ZFSet.{u}} (hi : i ∈ aleph1In M.carrier) :
-          i ∈ PartitionForcing.Small M.carrier := ordinal_mem_heredCardLtIn h2 isCardinalIn_aleph2In
-        (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In hi)
-      obtain ⟨i, hi, t, ht, rfl⟩ := ZFSet.mem_prod.mp hz
-      exact small_pair (ho hi) (ho (hsub ht))
-  intro v hv hs
-  rw [hN1] at hs ⊢
-  obtain ⟨F, hF, -, α₀, hα₀, hFv⟩ := exists_smallName_of_small (hAll.aleph2CC hCH) hPs hG
-    hZ hZs hZ1 hv
-  obtain ⟨T, hP, hPs'⟩ := exists_closureTest_sequential hG hAll hCH (ground_subset hG h1) hv hs
-  have hα₀M := trans h2 hα₀
-  have hQ : ClosureTest M.carrier (fun x y ↦ ∀ i ∈ x, ∃ j ∈ y, α₀ ∈ j) :=
-    .of_bound (R := fun _ j ↦ α₀ ∈ j) (by zfdef) fun _ _ ↦
-      ⟨_, isLimitOrdinal_aleph2In.2.2 α₀ hα₀, ZFSet.mem_insert _ _⟩
-  obtain ⟨α, hα, hcb, hcl, hbα⟩ := hbs F hF _ (hP.and hQ)
-  have hαo := isOrdinal_aleph2In.mem hα
-  have hαα : α₀ ⊆ α := by
-    obtain ⟨γ, hγ⟩ := countablyBounded_nonempty hcb
-    obtain ⟨δ, -, hγδ, -, h⟩ := hcl γ hγ
-    obtain ⟨j, hj, hβj⟩ := h γ hγδ
-    exact hαo.isTransitive _ (hαo.isTransitive _ hj hβj)
-  have hsα := hPs' α hα hcb (hcl.mono fun _ _ h ↦ h.1)
-  have hK := ProperIteration.generic_upTo hG hα
-  -- the family given at the stage
-  have hvw (a) (ha : a ∈ aleph1In M.carrier) (n) (hn : n ∈ ZFSet.omega.{u}) : ZFSet.pair a n ∈ v ↔
-      ZFSet.pair a n ∈ famOf (aleph1In M.carrier) (entry b α)
-        (genericSet (csIterPoset M S (ZFSet.mem_insert_of_mem _ hα))
-          (ProperIteration.upTo (S := S) α G)) := by
-    have hz := ZFSet.pair_mem_prod.mpr ⟨ha, hn⟩
-    rw [hFv α hα hαα _ hz, famOf, ZFSet.mem_sep, and_iff_right hz, hbα]
-    exact exists_congr fun p ↦ and_congr_left fun _ ↦ (mem_genericSet hK.subset).symm
-  have hsα' := FilterLaver.isSequentialIn_congr hvw hsα
-  obtain ⟨H, hH, hle⟩ := ProperIteration.exists_step hG hα
-  obtain ⟨hv', he⟩ := soleSpec_eval h1 hne hJ hJc hb hα (hS α hα hcb) hK
+  refine filled_of_guesses hAll hCH hbs hPs hG fun α hα hcb K hK hs H hH ↦ ?_
+  obtain ⟨hv, he⟩ := soleSpec_eval aleph1In_mem hne hJ hJc hb hα (hS α hα hcb) hK
   revert hH
   rw [he]
-  intro hH hle
-  obtain ⟨X, hX, hXi, hXa⟩ := isFilledIn_solePoset _ _ hJc _ hne hv' hsα' hH
-  refine ⟨X, hle hX, hXi, fun a ha ↦ ?_⟩
-  obtain ⟨k, hk, h⟩ := hXa a ha
-  exact ⟨k, hk, fun n hn hkn hnX ↦ (hvw a ha n hn).mpr (h n hn hkn hnX)⟩
+  exact fun hH ↦ isFilledIn_solePoset _ _ hJc _ hne hv hs hH
 
 end TopologyByExample.Forcing.FilterLaver.Iteration

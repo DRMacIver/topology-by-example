@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.HittingRows.AvoidIteration
 public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.CreatureTower.Assembly
 import TopologyByExample.Forcing.PowerCollapse.Sequences
+import TopologyByExample.Forcing.ProperIteration.Iterands
 
 /-!
 # Uncountable `Q`-sets from avoiding posets without preservation of hitting sets
@@ -46,6 +47,11 @@ structure IsSlight (T : CSIterSpec M (aleph2In M.carrier)) : Prop where
   pic : Supplies T fun N Q ↦ IsPicIn N.carrier Q
   /-- The names of the conditions are small. -/
   small : Iterand.HasSmallNames T
+
+/-- The Mathias iteration is slight. -/
+theorem isSlight_mathias (M : CTM.{u}) : IsSlight (mathiasIterSpec M) where
+  pic := supplies_mathias.mono fun _ _ h ↦ h ▸ isPicIn_mathias
+  small := fun _ _ hcc hs _ h ↦ Iterand.small_niceName hcc hs h
 
 /-- Tame iterations are slight. -/
 theorem _root_.TopologyByExample.Forcing.AvoidCoding.IsTame.isSlight

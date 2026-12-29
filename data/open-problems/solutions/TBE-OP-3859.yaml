@@ -1,20 +1,38 @@
 problem_id: TBE-OP-3859
-resolution: consistent
-side: consistent_not
-date: "2026-12-26"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.not_op3859_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  If the proposed domination held, apply it to the indicators of complements of members
-  of open γ-covers of a wQN subset of the line. Each row gives upper semicontinuous
-  functions converging pointwise to zero. After passing to a subsequence in each row,
-  obtain continuous majorants converging pointwise to zero. The wQN diagonal
-  characterization selects one majorant per row with the same convergence. Each point
-  therefore lies in the selected open sets eventually. This would imply the selection
-  principle in TBE-OP-0577, contradicted under CH by the last-position construction. The
-  opposite consistency direction remains open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.not_op3859_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      If the proposed domination held, apply it to the indicators of complements of members
+      of open γ-covers of a wQN subset of the line. Each row gives upper semicontinuous
+      functions converging pointwise to zero. After passing to a subsequence in each row,
+      obtain continuous majorants converging pointwise to zero. The wQN diagonal
+      characterization selects one majorant per row with the same convergence. Each point
+      therefore lies in the selected open sets eventually. This would imply the selection
+      principle in TBE-OP-0577, contradicted under CH by the last-position construction. The
+      opposite consistency direction remains open.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ScheepersWqn.op3859
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    points: 30
+    notes: >-
+      In the Laver model a continuous real image coding the sublevel sets has size below 𝔟. Two
+      bounding arguments give a subsequence and clopen shrinks on which to lower continuous
+      majorants. They converge pointwise to zero. CH supplies the opposite half. The result also
+      follows from B. Tsaban and L. Zdomskyy, Hereditarily Hurewicz spaces and Arhangel'skii
+      sheaf amalgamations, Corollary 24 (wQN-spaces are QN-spaces in the Laver model), and the
+      theorem of H. Ohta and M. Sakai that perfectly normal QN-spaces have (USC).

@@ -18,8 +18,8 @@ has such a region in the same model that meets all its members. Suppose that in 
 model of CH the regions of the ground model still meet all members of such sequences. Then the
 functions of the ground model are unbounded, and `𝔟 = ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -155,14 +155,12 @@ private theorem catches_regions : CatchesRows V ZFSet.omega columnRows (regions 
 
 end Model
 
-/-- If the regions of `V` catch the sequences in `W` then `𝔟 = ℵ₁` in `W`. -/
-private theorem bounding_of_catches {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-    (hVW : V ⊆ W) (h1 : aleph1In W = aleph1In V) (hCH : CHIn V)
-    (h : CatchesRows W ZFSet.omega columnRows (regions V)) : BoundingNumberEqAleph1In W := by
+/-- If the regions of `V` catch the sequences in `W`, the old functions remain unbounded. -/
+private theorem unbounded_of_catches {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    (hVW : V ⊆ W) (h : CatchesRows W ZFSet.omega columnRows (regions V)) :
+    IsUnboundedIn W (omegaFunsIn V) := by
   have hfun {f : ZFSet.{u}} (hf : f ∈ omegaFunsIn V) := mem_omegaFunsIn.mp hf
-  obtain ⟨F, hF, hFi⟩ := hasInjectionIn_trans omegaFunsIn_mem (powersetIn_mem omega_mem)
-    aleph1In_mem (rnd_hasInjectionIn_omegaFunsIn_powerset (M := V)) hCH
-  refine ⟨omegaFunsIn V, hVW omegaFunsIn_mem, ⟨F, hVW hF, h1 ▸ hFi⟩, fun f hf ↦
+  refine ⟨fun f hf ↦
     mem_omegaFunsIn.mpr ⟨hVW (hfun hf).1, (hfun hf).2⟩, fun f hf ↦ ?_⟩
   obtain ⟨hf, hff⟩ := mem_omegaFunsIn.mp hf
   have hfn := isFunction_of_isFunc hff
@@ -235,6 +233,19 @@ private theorem bounding_of_catches {V W : Set ZFSet.{u}} [TransitiveModel V] [T
   exact hgn.1 (hBc (de (ℕ × ℕ) i) _ le_rfl (hlt.trans (hfv.trans_le hiD.2.le))
     (by simpa [rd, en_de hi]))
 
+/-- **Ground model functions remain unbounded** in countable support iterations of
+proper posets preserving the downward closed regions. -/
+theorem csIter_unbounded {M : CTM.{u}} {κ α : ZFSet.{u}} {S : CSIterSpec M κ}
+    (hproper : CSIterAllProper M S) (hlim : ∀ γ ∈ κ, insert γ γ ∈ κ)
+    (hrow : ∀ γ (hγ : γ ∈ κ) K (hK : IsGeneric (Successor.stage S hγ) K),
+      RowPreservingOn (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) columnRows
+        lowerRight)
+    (hα : α ∈ insert κ κ) {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S hα) G) :
+    IsUnboundedIn (M.extend _ hG).carrier (omegaFunsIn M.carrier) :=
+  unbounded_of_catches (subset_genericExtension _ hG.one_mem)
+    (catchesRows_iterate_on hproper hlim columnRows_mem lowerRight_mem nonemptyRows_columnRows hrow
+      hα hG regions_mem (fun _ hB ↦ closed_of_mem hB) catches_regions)
+
 /-- **The bounding number in countable support iterations.** Let every iterand be proper and
 preserve the closed sets of pairs. Then `𝔟 = ℵ₁` in the extension of a model of CH. -/
 theorem csIter_bounding {M : CTM.{u}} {κ α : ZFSet.{u}} {S : CSIterSpec M κ}
@@ -243,11 +254,12 @@ theorem csIter_bounding {M : CTM.{u}} {κ α : ZFSet.{u}} {S : CSIterSpec M κ}
       RowPreservingOn (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK) columnRows
         lowerRight)
     (hα : α ∈ insert κ κ) {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S hα) G) :
-    BoundingNumberEqAleph1In (M.extend _ hG).carrier :=
-  bounding_of_catches (subset_genericExtension _ hG.one_mem)
-    (proper_preserves_aleph1 M _ (csIter_isProper_of_shelahIH S hα
-      (csIter_shelah_extension S hproper hα)) hG) hCH
-    (catchesRows_iterate_on hproper hlim columnRows_mem lowerRight_mem nonemptyRows_columnRows hrow
-      hα hG regions_mem (fun _ hB ↦ closed_of_mem hB) catches_regions)
+    BoundingNumberEqAleph1In (M.extend _ hG).carrier := by
+  have hVW : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have h1 := proper_preserves_aleph1 M _ (csIter_isProper_of_shelahIH S hα
+    (csIter_shelah_extension S hproper hα)) hG
+  obtain ⟨F, hF, hFi⟩ := hasInjectionIn_trans omegaFunsIn_mem (powersetIn_mem omega_mem)
+    aleph1In_mem (rnd_hasInjectionIn_omegaFunsIn_powerset (M := M.carrier)) hCH
+  exact ⟨_, hVW omegaFunsIn_mem, ⟨F, hVW hF, h1 ▸ hFi⟩, csIter_unbounded hproper hlim hrow hα hG⟩
 
 end TopologyByExample.Forcing.ProperIteration

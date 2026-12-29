@@ -20,11 +20,12 @@ their conditions have a common extension. *Martin's axiom for filling posets* sa
 family is filling, and that for each poset on `ω₁` which is filling for it and each family of `ℵ₁`
 dense sets there is a filter which meets them.
 
-We prove that it gives an uncountable homogeneous set for each symmetric relation on `ω₁` whose
-finite homogeneous sets can be amalgamated.
+For each relation on `ω₁` whose finite homogeneous sets can be amalgamated, we obtain a homogeneous
+set meeting any `ℵ₁` dense requirements on the finite sets. In particular there is an uncountable
+homogeneous set.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -126,13 +127,15 @@ private theorem exists_root (hA : Amalgam R) : ∃ p₀, Free R p₀ ∧
   · exact hgq _ _ (he ξ η h) a ha hξa (hηa (hmem η))
   · exact hgq _ _ (he η ξ h) a ha hηa (hξa (hmem ξ))
 
-/-- Under Martin's axiom for filling posets, a symmetric relation for which finite homogeneous
-sets can be amalgamated has an uncountable homogeneous set. -/
-theorem FillingMartinAxiom.exists_pairwise (h : FillingMartinAxiom) (hA : Amalgam R) :
-    ∃ S : Set OmegaOne, ¬ S.Countable ∧ S.Pairwise R := by
+/-- For a relation whose finite homogeneous sets amalgamate, a homogeneous set can meet any
+`ℵ₁` requirements dense below a given homogeneous finite set. -/
+theorem FillingMartinAxiom.exists_meeting (h : FillingMartinAxiom) (hA : Amalgam R)
+    {p₀ : Finset OmegaOne} (hp₀ : Free R p₀) (D : OmegaOne → Finset OmegaOne → Prop)
+    (hd : ∀ γ p, Free R p → p₀ ⊆ p → ∃ q, Free R q ∧ p ⊆ q ∧ D γ q) :
+    ∃ S : Set OmegaOne, S.Pairwise R ∧
+      ∀ γ, ∃ q : Finset OmegaOne, (q : Set OmegaOne) ⊆ S ∧ D γ q := by
   classical
   obtain ⟨f, hf, hM⟩ := h
-  obtain ⟨p₀, hp₀, hroot⟩ := exists_root hA
   -- an enumeration of the conditions
   obtain ⟨π, hπ0, hπf, hπs⟩ : ∃ π : OmegaOne → Finset OmegaOne, π ⊥ = p₀ ∧
       (∀ ξ, Free R (π ξ) ∧ p₀ ⊆ π ξ) ∧ ∀ q, Free R q → p₀ ⊆ q → ∃ ξ, π ξ = q := by
@@ -172,21 +175,33 @@ theorem FillingMartinAxiom.exists_pairwise (h : FillingMartinAxiom) (hA : Amalga
     refine ⟨n, hkn, ζ, fun v hv ↦ ?_⟩
     obtain ⟨ξ, hξ, hξq⟩ := hqn v hv
     exact ⟨ξ, g ξ, hg ξ (hEE hξ.1), hξ.2, hξq⟩
-  have hdense (γ p : OmegaOne) : ∃ q ∈ {ζ | ∃ α ∈ π ζ, γ ≤ α}, π p ⊆ π q := by
-    obtain ⟨α, hα, s, hs, hps, hαs⟩ := hroot γ (π p) (hπf p).1 (hπf p).2
+  have hdense (γ p : OmegaOne) : ∃ q ∈ {ζ | D γ (π ζ)}, π p ⊆ π q := by
+    obtain ⟨s, hs, hps, hD⟩ := hd γ (π p) (hπf p).1 (hπf p).2
     obtain ⟨ζ, rfl⟩ := hπs s hs ((hπf p).2.trans hps)
-    exact ⟨ζ, ⟨α, hαs, hα⟩, hps⟩
+    exact ⟨ζ, hD, hps⟩
   obtain ⟨H, hH, hHD⟩ := hM (fun ζ η ↦ π η ⊆ π ζ)
     ⟨fun _ ↦ subset_rfl, fun h h' ↦ h'.trans h, fun p ↦ hπ0 ▸ (hπf p).2⟩ hfill
-    (fun γ ↦ {ζ | ∃ α ∈ π ζ, γ ≤ α}) hdense
-  refine ⟨⋃ ζ ∈ H, (π ζ : Set OmegaOne), not_countable_iff.mpr fun γ ↦ ?_, ?_⟩
-  · obtain ⟨ζ, hζ, α, hα, hγ⟩ := hHD (Order.succ γ)
-    exact ⟨α, mem_iUnion₂.mpr ⟨ζ, hζ, hα⟩, (Order.lt_succ γ).trans_le hγ⟩
+    (fun γ ↦ {ζ | D γ (π ζ)}) hdense
+  refine ⟨⋃ ζ ∈ H, (π ζ : Set OmegaOne), ?_, fun γ ↦ ?_⟩
   · intro α hα β hβ hne
     obtain ⟨ζ, hζ, hα⟩ := mem_iUnion₂.mp hα
     obtain ⟨η, hη, hβ⟩ := mem_iUnion₂.mp hβ
     obtain ⟨s, -, hs, hs'⟩ := hH ζ hζ η hη
     exact (hπf s).1 (hs hα) (hs' hβ) hne
+  · obtain ⟨ζ, hζ, hD⟩ := hHD γ
+    exact ⟨π ζ, fun _ hα ↦ mem_iUnion₂.mpr ⟨ζ, hζ, hα⟩, hD⟩
+
+/-- Under Martin's axiom for filling posets, a relation for which finite homogeneous
+sets can be amalgamated has an uncountable homogeneous set. -/
+theorem FillingMartinAxiom.exists_pairwise (h : FillingMartinAxiom) (hA : Amalgam R) :
+    ∃ S : Set OmegaOne, ¬ S.Countable ∧ S.Pairwise R := by
+  obtain ⟨p₀, hp₀, hroot⟩ := exists_root hA
+  obtain ⟨S, hs, hS⟩ := h.exists_meeting hA hp₀ (fun γ q ↦ ∃ α ∈ q, γ ≤ α) fun γ p hp hp' ↦ by
+    obtain ⟨α, hα, q, hq, hpq, hαq⟩ := hroot γ p hp hp'
+    exact ⟨q, hq, hpq, α, hαq, hα⟩
+  refine ⟨S, not_countable_iff.mpr fun γ ↦ ?_, hs⟩
+  obtain ⟨q, hq, α, hα, hγ⟩ := hS (Order.succ γ)
+  exact ⟨α, hq hα, (Order.lt_succ γ).trans_le hγ⟩
 
 /-- Finite sets of the same size form a `Δ`-system after thinning, and all but countably many of
 the differences with the root are above a given ordinal. -/

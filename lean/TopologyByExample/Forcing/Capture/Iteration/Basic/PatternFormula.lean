@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FormulaMeta.Lib
+public import TopologyByExample.Forcing.FormulaMeta.SmallSubsets
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Compare
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.Order
 public import TopologyByExample.Forcing.Capture.Iteration.Basic.RowFormula
@@ -53,18 +53,10 @@ theorem guide_term (ht : Term t) (hs : Term s) :
   have hh := h.substitute (.cons ht (.last hs))
   exact hh
 
-private theorem finites (ht : Term t) :
-    Term fun V _ ρ ↦ finSubsetsIn V (t V ρ) := by
-  have h : Term.{u} fun V _ ρ ↦ finSubsetsIn V (ρ 0) := by
-    refine Term.of_mem (fun _ _ _ h ↦ finSubsetsIn_mem (h 0)) ?_
-    have hp : Uniform.{u} fun V _ ρ ↦ ρ 0 ⊆ ρ 1 ∧ IsFiniteIn V (ρ 0) := by uform_auto
-    exact hp.of_iff fun _ _ _ h ↦ (and_iff_right (h 0)).symm.trans (mem_finSubsetsIn (h 1)).symm
-  exact h.substitute (.last ht)
-
 /-- Coherence of two assignments is uniformly definable. -/
 theorem uniform_coherentIn : Uniform.{u} fun V _ ρ ↦ CoherentIn V (ρ 0) (ρ 1) (ρ 2) := by
   unfold CoherentIn
-  uform_auto [finites]
+  uform_auto
 
 /-- The allowed patterns on a domain and its anchor family. -/
 theorem uniform_patterns (wide : Bool) :

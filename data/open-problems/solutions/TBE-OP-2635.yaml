@@ -1,17 +1,33 @@
 problem_id: TBE-OP-2635
-resolution: consistent
-side: consistent
-date: "2026-12-27"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.AllUltrafilters.op2635
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-notes: >-
-  Under the continuum hypothesis, a set of reals satisfying the property for every free
-  ultrafilter p is a γ-set, so a positive answer is consistent with ZFC. If X is not a
-  γ-set, some countable open ω-cover has no γ-subcover, and a recursion of length ω₁ gives a
-  free ultrafilter p such that every sequence of members of the cover fails to p-converge at
-  some point of X. Whether the implication is provable in ZFC remains unanswered.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.AllUltrafilters.op2635
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Under the continuum hypothesis, a set of reals satisfying the property for every free
+      ultrafilter p is a γ-set, so a positive answer is consistent with ZFC. If X is not a
+      γ-set, some countable open ω-cover has no γ-subcover, and a recursion of length ω₁ gives a
+      free ultrafilter p such that every sequence of members of the cover fails to p-converge at
+      some point of X. Whether the implication is provable in ZFC remains unanswered.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.Forcing.MillerSparse.op2635
+    forcing_declaration: TopologyByExample.Forcing.MillerSparse.consistent
+    points: 30
+    notes: >-
+      In the Miller model a tail of a sparse hitting family, together with the finite subsets of
+      ℕ, has γₚ for every free ultrafilter p. Consecutive intervals give the selections and the
+      hitting property rules out a γ-subcover of a particular clopen ω-cover. The earlier CH
+      answer is positive.

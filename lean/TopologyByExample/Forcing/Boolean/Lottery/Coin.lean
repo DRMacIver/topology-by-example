@@ -59,8 +59,8 @@ theorem both (M : CTM.{u}) :
   obtain ⟨G, hg, ha⟩ := exists_generic M _ (zero_mem M)
   obtain ⟨H, hh, hb⟩ := exists_generic M _ (one_mem M)
   refine ⟨⟨G, hg, (hg.point_atCondition _).mpr ha⟩, H, hh, fun hp => ?_⟩
-  exact zfNat_zero_ne_zfNat_one (unique _ hh (zfNat_mem_iff.mpr (by decide))
-    (zfNat_mem_iff.mpr (by decide)) ((hh.point_atCondition (zero_mem M)).mp hp) hb)
+  exact Nat.zero_ne_one (zfNat_injective (unique _ hh (zfNat_mem_iff.mpr (by decide))
+    (zfNat_mem_iff.mpr (by decide)) ((hh.point_atCondition (zero_mem M)).mp hp) hb))
 
 /-- A ground forcing as a named option of the lottery. -/
 def option (P : ForcingPoset M.carrier) : ForcedPosetData M (coin M) :=

@@ -26,8 +26,8 @@ is a condition which is generic over `N` and forces that `H` meets every set in 
 that meets all rows. In particular the one-sided coding is proper, and the ground model reals remain
 nonmeagre. The one-sided coding also adds no unbounded functions.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -45,7 +45,7 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {B A e Y p q r s w D E F H θ N
 
 /-- If the data do not form a tower, then the forcing is trivial. -/
 theorem codePoset_single {I : ZFSet.{u}} {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V}
-    {hY : Y ∈ V} (h : ¬(IsCode e ∧ IsTower V I B A)) :
+    {hY : Y ∈ V} (h : ¬(IsCode e ∧ IsTower V I B A .unbounded)) :
     FinitelyDecisive V (codePoset V hI hB hA he hY) :=
   finitelyDecisive_of_single fun _ hp ↦ (mem_codeP.mp hp).2.resolve_right fun h' ↦ h h'.1
 
@@ -207,7 +207,7 @@ end Setting
 /-- **The one-sided coding is row preserving.** -/
 theorem codePoset_rowPreserving {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V} :
     RowPreserving V (codePoset V aleph1In_mem hB hA he hY) := by
-  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A
+  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A .unbounded
   swap
   · exact PartitionPromise.rowPreserving_of_finitelyDecisive (codePoset_single h)
   have S : Setting V B A e Y := ⟨⟨hB, hA, he, hY, h.1, h.2⟩⟩
@@ -338,7 +338,7 @@ theorem codePoset_bounding {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y 
     {G : Set ZFSet.{u}} (hG : IsGeneric (codePoset V aleph1In_mem hB hA he hY) G) :
     Different.Bounding V
       (genericExtension V (codePoset V aleph1In_mem hB hA he hY).P G) := by
-  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A
+  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A .unbounded
   · have S : Setting V B A e Y := ⟨⟨hB, hA, he, hY, h.1, h.2⟩⟩
     exact Different.bounding_of_hit hG fun _ _ _ hD hp ↦
       S.exists_hit (fun _ _ ↦ codePoset_le) hD hp

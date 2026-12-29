@@ -22,8 +22,8 @@ stage form a meagre set. The set of all `i` with `f⁻¹ (h i) < i` is generic e
 Cohen real over the stage `β + 1`: we read the binary strings with these indices in a list in which
 each string occurs infinitely often, and give each place the first value found (`exists_cohen`).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -127,6 +127,78 @@ theorem exists_match_lt (ok : D.Ok N.carrier) (ht : IsTower D B) (hβ : β ∈ a
     exact ⟨fun h ↦ h ▸ f.symm_apply_apply _, fun h ↦ h ▸ f.apply_symm_apply _⟩) m
   exact ⟨i, hi, _, hlt, y, hy, (hf _ _).mpr (f.apply_symm_apply y)⟩
 
+/-- The second model has a real meeting all dense sets of binary strings
+given by arithmetic predicates over the first. -/
+@[expose] def HasCohen (V W : Set ZFSet.{u}) : Prop :=
+  ∃ x ∈ reals W, ∀ T : List Bool → Prop,
+    Ar (reals V) T → (∀ σ, ∃ ρ, σ <+: ρ ∧ ¬ T ρ) →
+      ∃ ρ, ¬ T ρ ∧ ∀ m b, ρ[m]? = some b → (b = true ↔ m ∈ x)
+
+/-- A second permutation with the generic exchange property gives a
+Cohen real over the model containing the first. -/
+theorem hasCohen_of_stems {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+    {f g : ℕ → ℕ → Prop}
+    (hf : {n : ℕ | f n.unpair.1 n.unpair.2} ∈ reals V)
+    (hf' : {n : ℕ | f n.unpair.1 n.unpair.2} ∈ reals W)
+    (hg : {n : ℕ | g n.unpair.1 n.unpair.2} ∈ reals W)
+    (hu : ∀ i j k, g i j → g i k → j = k)
+    (hs : ∀ {R : List (ℕ × ℕ) → Prop}, Ar (reals V) R → ∀ m,
+      (∀ n t, m ≤ n → IsStem n t → ∃ P : Set ℕ, P.Infinite ∧ ∃ v : ℕ → ℕ,
+        ∀ (C : ℕ) (l : List (ℕ × ℕ)) (i j y : ℕ), IsStem C (fun a b ↦ (a, b) ∈ l) →
+          (∀ a b, t a b → (a, b) ∈ l) → n ≤ j → j < i → i < C → v j < i → i ∈ P →
+          (i, y) ∈ l → f j y →
+          (∀ a, n ≤ a → ∀ b x, (a, x) ∈ l → f b x → b < a → a = i) → R l) →
+      ∃ l, R l ∧ (∃ C, IsStem C fun a b ↦ (a, b) ∈ l) ∧
+        ∀ i j, (i, j) ∈ l → g i j) : HasCohen V W := by
+  let S (F : ℕ → ℕ → Prop) (i : ℕ) : Prop := ∃ y, F i y ∧ ∃ j, j < i ∧ f j y
+  have hstr : Primrec str := by
+    have := Primrec.unpair
+    unfold str
+    exact Primrec.option_getD.comp (Primrec.decode.comp (Primrec.snd.comp this)) (.const _)
+  refine ⟨{m | First (S g) m true}, ?_, fun T hT hTd ↦ ?_⟩
+  · have hA := arithClosed_reals (V := W)
+    obtain ⟨Q, hQ, hQt⟩ := exists_ar_pair hA hf'
+    obtain ⟨Q', hQ', hQt'⟩ := exists_ar_pair hA hg
+    have h1 : Ar (reals W) fun m : ℕ ↦ ∃ i : ℕ,
+        (∃ y : ℕ, Q' (i, y) ∧ ∃ j : ℕ, j < i ∧ Q (j, y)) ∧ (str i)[m]? = some true ∧
+          ∀ i' : ℕ, i' < i → (∃ y : ℕ, Q' (i', y) ∧ ∃ j : ℕ, j < i' ∧ Q (j, y)) →
+            (str i')[m]? = none := by
+      arith hA [hQ, hQ', hstr]
+    simp only [hQt, hQt'] at h1
+    exact mem_of_ar h1
+  have hA := arithClosed_reals (V := V)
+  obtain ⟨Q, hQ, hQt⟩ := exists_ar_pair hA hf
+  obtain ⟨l, ⟨ρ, hρT, hρ⟩, ⟨C, hC⟩, hl⟩ := hs
+    (R := fun l ↦ ∃ ρ : List Bool, ¬ T ρ ∧ ∀ (m : ℕ) (b : Bool), ρ[m]? = some b →
+      First (S fun i y ↦ (i, y) ∈ l) m b) (by
+    have h1 : Ar (reals V) fun l : List (ℕ × ℕ) ↦ ∃ ρ : List Bool,
+        ¬ T ρ ∧ ∀ (m : ℕ) (b : Bool), ρ[m]? = some b → ∃ i : ℕ,
+          (∃ y : ℕ, (i, y) ∈ l ∧ ∃ j : ℕ, j < i ∧ Q (j, y)) ∧ (str i)[m]? = some b ∧
+            ∀ i' : ℕ, i' < i → (∃ y : ℕ, (i', y) ∈ l ∧ ∃ j : ℕ, j < i' ∧ Q (j, y)) →
+              (str i')[m]? = none := by
+      arith hA [hQ, hT, hstr]
+    simp only [hQt] at h1
+    exact h1) 0 fun n t _ ht ↦ by
+      obtain ⟨σ, hσ⟩ := exists_prefix (S t) n
+      obtain ⟨ρ, hσρ, hρT⟩ := hTd σ
+      refine ⟨_, infinite_str ρ, fun _ ↦ 0,
+        fun C l i j y hC htl hnj hji _ _ hi hiy hjy hu ↦ ⟨ρ, hρT, ?_⟩⟩
+      refine hσ ρ hσρ _ i (hnj.trans hji.le) hi ⟨y, hiy, j, hji, hjy⟩ (fun a ha ↦ ?_)
+        fun a ha ⟨y', hy', j', hj', h'⟩ ↦ hu a ha j' y' hy' h' hj'
+      refine exists_congr fun y' ↦ and_congr_left fun _ ↦ ⟨fun h ↦ ?_, htl a y'⟩
+      obtain ⟨y'', -, h''⟩ := ht.cut a ha
+      exact hC.func h (htl _ _ h'') ▸ h''
+  have hSC (i : ℕ) (hi : i < C) : S g i ↔ S (fun i y ↦ (i, y) ∈ l) i := by
+    refine exists_congr fun y ↦ and_congr_left fun _ ↦ ⟨fun h1 ↦ ?_, hl i y⟩
+    obtain ⟨y', -, h'⟩ := hC.cut i hi
+    exact hu _ _ _ h1 (hl _ _ h') ▸ h'
+  refine ⟨ρ, hρT, fun m b hb ↦ ?_⟩
+  obtain ⟨i, ⟨y, hiy, hj⟩, hib, hmin⟩ := hρ m b hb
+  have hi := (hC.lt hiy).1
+  have hf : First (S g) m b :=
+    ⟨i, (hSC i hi).mpr ⟨y, hiy, hj⟩, hib, fun i' h' hS ↦ hmin i' h' ((hSC i' (h'.trans hi)).mp hS)⟩
+  exact ⟨fun h ↦ h ▸ hf, fun h ↦ hf.unique h⟩
+
 /-- **A Cohen real over the stage `β + 1`.** Some set `x` of natural numbers in the last model has
 an initial segment outside each nowhere dense set of binary strings of the stage `β + 1`. -/
 theorem exists_cohen (ok : D.Ok N.carrier) (ht : IsTower D B) (hβ : β ∈ aleph2In N.carrier) :
@@ -134,58 +206,11 @@ theorem exists_cohen (ok : D.Ok N.carrier) (ht : IsTower D B) (hβ : β ∈ alep
       Ar (reals (St hG (B.index_succ hβ))) T → (∀ σ, ∃ ρ, σ <+: ρ ∧ ¬ T ρ) →
         ∃ ρ, ¬ T ρ ∧ ∀ m b, ρ[m]? = some b → (b = true ↔ m ∈ x) := by
   have hζ := succ_mem_aleph2In hβ
-  obtain ⟨h, hh⟩ := exists_perm ok ht hG hζ
-  -- the indices given by a relation in place of the second permutation
-  let S (F : ℕ → ℕ → Prop) (i : ℕ) : Prop := ∃ y, F i y ∧ ∃ j, j < i ∧ tow D G β j y
-  have hstr : Primrec str := by
-    have := Primrec.unpair
-    unfold str
-    exact Primrec.option_getD.comp (Primrec.decode.comp (Primrec.snd.comp this)) (.const _)
-  refine ⟨{m | First (S (tow D G (insert β β))) m true}, ?_, fun T hT hTd ↦ ?_⟩
-  · have hA := arithClosed_reals (V := (N.extend _ hG).carrier)
-    obtain ⟨Q, hQ, hQt⟩ := exists_ar_pair hA
-      (tow_mem_reals ok B.index_top hG (trans aleph2In_mem hβ))
-    obtain ⟨Q', hQ', hQt'⟩ := exists_ar_pair hA
-      (tow_mem_reals ok B.index_top hG (trans aleph2In_mem hζ))
-    have h1 : Ar (reals (N.extend _ hG).carrier) fun m : ℕ ↦ ∃ i : ℕ,
-        (∃ y : ℕ, Q' (i, y) ∧ ∃ j : ℕ, j < i ∧ Q (j, y)) ∧ (str i)[m]? = some true ∧
-          ∀ i' : ℕ, i' < i → (∃ y : ℕ, Q' (i', y) ∧ ∃ j : ℕ, j < i' ∧ Q (j, y)) →
-            (str i')[m]? = none := by
-      arith hA [hQ, hQ', hstr]
-    simp only [hQt, hQt'] at h1
-    exact mem_of_ar h1
-  have hA := arithClosed_reals (V := St hG (B.index_succ hβ))
-  obtain ⟨Q, hQ, hQt⟩ := exists_ar_pair hA
-    (tow_mem_stage hG ok (B.index_succ hβ) (ZFSet.mem_insert β β))
-  obtain ⟨l, ⟨ρ, hρT, hρ⟩, ⟨C, hC⟩, hl⟩ := exists_stem hG ok ht hβ
-    (R := fun l ↦ ∃ ρ : List Bool, ¬ T ρ ∧ ∀ (m : ℕ) (b : Bool), ρ[m]? = some b →
-      First (S fun i y ↦ (i, y) ∈ l) m b) (by
-    have h1 : Ar (reals (St hG (B.index_succ hβ))) fun l : List (ℕ × ℕ) ↦ ∃ ρ : List Bool,
-        ¬ T ρ ∧ ∀ (m : ℕ) (b : Bool), ρ[m]? = some b → ∃ i : ℕ,
-          (∃ y : ℕ, (i, y) ∈ l ∧ ∃ j : ℕ, j < i ∧ Q (j, y)) ∧ (str i)[m]? = some b ∧
-            ∀ i' : ℕ, i' < i → (∃ y : ℕ, (i', y) ∈ l ∧ ∃ j : ℕ, j < i' ∧ Q (j, y)) →
-              (str i')[m]? = none := by
-      arith hA [hQ, hT, hstr]
-    simp only [hQt] at h1
-    exact h1) 0 fun n g _ hg ↦ by
-      obtain ⟨σ, hσ⟩ := exists_prefix (S g) n
-      obtain ⟨ρ, hσρ, hρT⟩ := hTd σ
-      refine ⟨_, infinite_str ρ, fun _ ↦ 0,
-        fun C l i j y hC hgl hnj hji _ _ hi hiy hjy hu ↦ ⟨ρ, hρT, ?_⟩⟩
-      refine hσ ρ hσρ _ i (hnj.trans hji.le) hi ⟨y, hiy, j, hji, hjy⟩ (fun a ha ↦ ?_)
-        fun a ha ⟨y', hy', j', hj', h'⟩ ↦ hu a ha j' y' hy' h' hj'
-      refine exists_congr fun y' ↦ and_congr_left fun _ ↦ ⟨fun h ↦ ?_, hgl a y'⟩
-      obtain ⟨y'', -, h''⟩ := hg.cut a ha
-      exact hC.func h (hgl _ _ h'') ▸ h''
-  have hSC (i : ℕ) (hi : i < C) : S (tow D G (insert β β)) i ↔ S (fun i y ↦ (i, y) ∈ l) i := by
-    refine exists_congr fun y ↦ and_congr_left fun _ ↦ ⟨fun h1 ↦ ?_, hl i y⟩
-    obtain ⟨y', -, h'⟩ := hC.cut i hi
-    exact ((hh _ _).mp h1).symm.trans ((hh _ _).mp (hl _ _ h')) ▸ h'
-  refine ⟨ρ, hρT, fun m b hb ↦ ?_⟩
-  obtain ⟨i, ⟨y, hiy, hj⟩, hib, hmin⟩ := hρ m b hb
-  have hi := (hC.lt hiy).1
-  have hf : First (S (tow D G (insert β β))) m b :=
-    ⟨i, (hSC i hi).mpr ⟨y, hiy, hj⟩, hib, fun i' h' hS ↦ hmin i' h' ((hSC i' (h'.trans hi)).mp hS)⟩
-  exact ⟨fun h ↦ h ▸ hf, fun h ↦ hf.unique h⟩
+  obtain ⟨_, hh⟩ := exists_perm ok ht hG hζ
+  exact hasCohen_of_stems (tow_mem_stage hG ok (B.index_succ hβ) (ZFSet.mem_insert β β))
+    (tow_mem_reals ok B.index_top hG (trans aleph2In_mem hβ))
+    (tow_mem_reals ok B.index_top hG (trans aleph2In_mem hζ))
+    (fun _ _ _ h₁ h₂ ↦ ((hh _ _).mp h₁).symm.trans ((hh _ _).mp h₂))
+    (exists_stem hG ok ht hβ)
 
 end TopologyByExample.Forcing.Tower

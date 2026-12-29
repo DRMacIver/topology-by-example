@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.AutomorphismModels.Silver.ThreeIterands
+public import TopologyByExample.Forcing.JointProfiles.Power
 public import TopologyByExample.Forcing.OstaszewskiFull.Linked
 public import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
 public import TopologyByExample.Forcing.SplittingTrees.ModelFusion
@@ -35,8 +36,8 @@ the iteration gives, and the collapse of the power set of `ω₁` gives models o
 * `GivesValues`: the values of the cardinal invariants in the last model.
 * `exists_noTree_of_iterand`, `exists_tree_of_iterand`: the models.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -124,33 +125,40 @@ theorem isCatcher_split : IsCatcher splitSpec.{u} where
   addsReal _ := supplies_split_addsReal
   preservesSouslin _ := supplies_split_preservesSouslin
 
-/-- The values of the cardinal invariants, of Borel's conjecture and of the partition principle in
-the last model of the iteration with the iterands `A`, `B` and `C`. -/
-@[expose] def GivesValues (A B C : Iterands.{u}) (s b d c n Bo P : Bool) : Prop :=
+/-- Conclusions available at the end of every run of the Silver iteration. -/
+@[expose] def Gives (A B C : Iterands.{u}) (R : CTM.{u} → Prop) : Prop :=
   ∀ (M : CTM.{u}) (T : ZFSet.{u}) (hT : T ∈ M.carrier), CHIn M.carrier → (letI := M.model
       Reaching M.carrier T) → AllPic (silverMix (A M) (B M) (C M) hT) →
     ∀ (G : Set ZFSet.{u}) (hG : IsGeneric (csIterPoset M (silverMix (A M) (B M) (C M) hT)
-      (ZFSet.mem_insert _ _)) G), InvariantValues (M.extend _ hG).carrier s b d c n Bo P
+      (ZFSet.mem_insert _ _)) G), R (M.extend _ hG)
 
-variable {A B : Iterands.{u}} {s b d c n Bo P : Bool}
+/-- The values of the seven varying invariants in the last model. -/
+abbrev GivesValues (A B C : Iterands.{u}) (s b d c n Bo P : Bool) : Prop :=
+  Gives A B C fun W ↦ InvariantValues W.carrier s b d c n Bo P
 
-/-- **Trivial automorphisms without Souslin trees.** Let the iterands of `B` satisfy the isomorphism
-condition, keep escaping pairs and add reals. Then there is a model of `𝔠 = ℵ₂` with the values that
-the iteration gives, with either value of `2^ℵ₁ > 𝔠`, without Souslin trees and without uncountable
-`Q`-sets, in which each automorphism of the subsets of `ω` modulo finite sets is induced by a
-relation with finite rows. -/
-theorem exists_noTree_of_iterand (hA : IsCatcher A) (hv : GivesValues A B treePosets s b d c n Bo P)
+/-- Record extra conclusions for each choice of the final power coordinate. -/
+abbrev GivesValuesWith (A B C : Iterands.{u}) (s b d c n Bo P : Bool)
+    (X : Bool → CTM.{u} → Prop) : Prop :=
+  Gives A B C fun W ↦ InvariantValues W.carrier s b d c n Bo P ∧ AfterPower W X
+
+variable {A B : Iterands.{u}} {s b d c n Bo P : Bool} {X : Bool → CTM.{u} → Prop}
+
+private theorem finish {W : CTM.{u}} {v : UniverseProfile} (h : v.Holds W.carrier)
+    (hp : v.largePower = true) (hc : ContinuumEqAleph2In W.carrier)
+    (ha : AutomorphismsInducedIn W.carrier) (hx : AfterPower W X) (power : Bool) :
+    ∃ N : CTM.{u}, ({v with largePower := power} : UniverseProfile).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧ X power N :=
+  h.choosePowerWith (X := fun p N ↦ AutomorphismsInducedIn N.carrier ∧ X p N) hp hc power
+    fun step c ↦ ⟨automorphismsInducedIn_afterPower ha step c, hx step c⟩
+
+/-- Carry additional conclusions through the no-tree construction. -/
+theorem exists_noTree_of_iterand_with (hA : IsCatcher A)
+    (hv : GivesValuesWith A B treePosets s b d c n Bo P X)
     (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
     (hBk : ∀ M, Supplies (B M) fun N Q ↦ KeepsEscape N.carrier Q)
     (hBa : ∀ M, Supplies (B M) AddsReal) (power : Bool) :
     ∃ N : CTM.{u}, (UniverseProfile.withoutTree power s b d c n Bo P).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  suffices h : ∃ N : CTM.{u}, (UniverseProfile.withoutTree true s b d c n Bo P).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier by
-    cases power
-    · obtain ⟨W, h, hc, ha⟩ := h
-      exact exists_collapse_automorphismsInduced W rfl h hc ha
-    · exact h
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧ X power N := by
   obtain ⟨M, hM, T, hT, h1, h2⟩ := exists_isGround_split.{u}
   have hCH := hM.ch
   let D := limitMix (mix (A M) (silverSpec M) hT) (B M)
@@ -164,29 +172,36 @@ theorem exists_noTree_of_iterand (hA : IsCatcher A) (hv : GivesValues A B treePo
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M (souslinFree D) (ZFSet.mem_insert _ _))
     (ForcingPoset.one_mem_P _)
   obtain ⟨hc, hp, hS, hQ⟩ := souslinFree_spec hCH (hM.large rfl) hD hDa hG
-  exact ⟨M.extend _ hG, UniverseProfile.holds_withoutTree
-    ((hv M T hT hCH h1 (allPic_alternate hD hR) G hG).cell_withoutTree true hc
-      (iff_of_true rfl hp)) hS hQ, hc,
-    automorphismsInducedIn_silverMix hCH hT h1 h2 (hA.isPicIn M) (hA.keepsEscape M)
-      (hA.catching M) (hB M) (hBk M) hR (hRr.mono fun _ _ h ↦ h.keepsEscape) hG⟩
+  obtain ⟨hv₁, hx⟩ := hv M T hT hCH h1 (allPic_alternate hD hR) G hG
+  exact finish (UniverseProfile.holds_withoutTree
+    (hv₁.cell_withoutTree true hc (iff_of_true rfl hp)) hS hQ) rfl hc
+    (automorphismsInducedIn_silverMix hCH hT h1 h2 (hA.isPicIn M) (hA.keepsEscape M)
+      (hA.catching M) (hB M) (hBk M) hR (hRr.mono fun _ _ h ↦ h.keepsEscape) hG) hx power
 
-/-- **Trivial automorphisms with a Souslin tree.** Let the iterands of `B` satisfy the isomorphism
-condition, keep escaping pairs and preserve Souslin trees. Then there is a model of `𝔠 = ℵ₂` with
-the values that the iteration gives, with either value of `2^ℵ₁ > 𝔠`, with a Souslin tree and
-without uncountable `Q`-sets, in which each automorphism of the subsets of `ω` modulo finite sets is
-induced by a relation with finite rows. -/
-theorem exists_tree_of_iterand (hA : IsCatcher A) (hv : GivesValues A B A s b d c n Bo P)
+/-- **Trivial automorphisms without Souslin trees.** Let the iterands of `B` satisfy the isomorphism
+condition, keep escaping pairs and add reals. Then there is a model of `𝔠 = ℵ₂` with the values that
+the iteration gives, with either value of `2^ℵ₁ > 𝔠`, without Souslin trees and without uncountable
+`Q`-sets, in which each automorphism of the subsets of `ω` modulo finite sets is induced by a
+relation with finite rows. -/
+theorem exists_noTree_of_iterand (hA : IsCatcher A) (hv : GivesValues A B treePosets s b d c n Bo P)
+    (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
+    (hBk : ∀ M, Supplies (B M) fun N Q ↦ KeepsEscape N.carrier Q)
+    (hBa : ∀ M, Supplies (B M) AddsReal) (power : Bool) :
+    ∃ N : CTM.{u}, (UniverseProfile.withoutTree power s b d c n Bo P).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
+  obtain ⟨N, h, hc, ha, -⟩ := exists_noTree_of_iterand_with (X := fun _ _ ↦ True) hA
+    (fun M T hT hCH ht hAll G hG ↦ ⟨hv M T hT hCH ht hAll G hG, fun _ _ ↦ trivial⟩)
+    hB hBk hBa power
+  exact ⟨N, h, hc, ha⟩
+
+/-- Carry additional conclusions through the construction preserving a Souslin tree. -/
+theorem exists_tree_of_iterand_with (hA : IsCatcher A)
+    (hv : GivesValuesWith A B A s b d c n Bo P X)
     (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
     (hBk : ∀ M, Supplies (B M) fun N Q ↦ KeepsEscape N.carrier Q)
     (hBs : ∀ M, Supplies (B M) PreservesSouslin) (power : Bool) :
     ∃ N : CTM.{u}, (UniverseProfile.withTree power s b d c n Bo P).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
-  suffices h : ∃ N : CTM.{u}, (UniverseProfile.withTree true s b d c n Bo P).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier by
-    cases power
-    · obtain ⟨W, h, hc, ha⟩ := h
-      exact exists_collapse_automorphismsInduced W rfl h hc ha
-    · exact h
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧ X power N := by
   obtain ⟨M, hM, T, hT, h1, h2⟩ := exists_isGround_split.{u}
   have hCH := hM.ch
   have hAs := hA.preservesSouslin M
@@ -201,10 +216,27 @@ theorem exists_tree_of_iterand (hA : IsCatcher A) (hv : GivesValues A B A s b d 
   have hS := souslin_iteration_of_step hAll.proper (fun γ hγ K hK H hH ↦
     silverMix_stage hT hAs supplies_silver_preservesSouslin (hBs M) hAs hγ hK H hH W
       (subset_genericExtension _ hK.one_mem hWM)) hWM hW _ (ZFSet.mem_insert _ _) G hG
-  exact ⟨M.extend _ hG, UniverseProfile.holds_of_power
-    ((hv M T hT hCH h1 hAll G hG).cell_withTree true hc (iff_of_true rfl hp))
-    ⟨W, subset_genericExtension _ hG.one_mem hWM, hS⟩, hc,
-    automorphismsInducedIn_silverMix hCH hT h1 h2 (hA.isPicIn M) (hA.keepsEscape M)
-      (hA.catching M) (hB M) (hBk M) (hA.isPicIn M) (hA.keepsEscape M) hG⟩
+  obtain ⟨hv₁, hx⟩ := hv M T hT hCH h1 hAll G hG
+  exact finish (UniverseProfile.holds_of_power
+    (hv₁.cell_withTree true hc (iff_of_true rfl hp))
+    ⟨W, subset_genericExtension _ hG.one_mem hWM, hS⟩) rfl hc
+    (automorphismsInducedIn_silverMix hCH hT h1 h2 (hA.isPicIn M) (hA.keepsEscape M)
+      (hA.catching M) (hB M) (hBk M) (hA.isPicIn M) (hA.keepsEscape M) hG) hx power
+
+/-- **Trivial automorphisms with a Souslin tree.** Let the iterands of `B` satisfy the isomorphism
+condition, keep escaping pairs and preserve Souslin trees. Then there is a model of `𝔠 = ℵ₂` with
+the values that the iteration gives, with either value of `2^ℵ₁ > 𝔠`, with a Souslin tree and
+without uncountable `Q`-sets, in which each automorphism of the subsets of `ω` modulo finite sets is
+induced by a relation with finite rows. -/
+theorem exists_tree_of_iterand (hA : IsCatcher A) (hv : GivesValues A B A s b d c n Bo P)
+    (hB : ∀ M, Supplies (B M) fun N Q ↦ IsPicIn N.carrier Q)
+    (hBk : ∀ M, Supplies (B M) fun N Q ↦ KeepsEscape N.carrier Q)
+    (hBs : ∀ M, Supplies (B M) PreservesSouslin) (power : Bool) :
+    ∃ N : CTM.{u}, (UniverseProfile.withTree power s b d c n Bo P).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier := by
+  obtain ⟨N, h, hc, ha, -⟩ := exists_tree_of_iterand_with (X := fun _ _ ↦ True) hA
+    (fun M T hT hCH ht hAll G hG ↦ ⟨hv M T hT hCH ht hAll G hG, fun _ _ ↦ trivial⟩)
+    hB hBk hBs power
+  exact ⟨N, h, hc, ha⟩
 
 end TopologyByExample.Forcing.TrivialInPowerRows

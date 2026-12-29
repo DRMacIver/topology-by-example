@@ -89,17 +89,18 @@ theorem exists_goodBook_name (hP : PowerBase M) (B : (fullPrep M).Name)
       GoodBookIn (M.extend _ hG).carrier (f.eval hG) (B.eval hG) (aleph2In M.carrier) := by
   obtain ⟨f, hf⟩ := (fullPrep M).witness
     (fun | 0 => B | _ => (fullPrep M).checkName aleph2In_mem)
-    (fun V _ x ρ ↦ GoodBookIn V x (ρ 0) (ρ 1)) uniform_goodBookIn fun G hG ↦ by
+    (fun V _ x ρ ↦ GoodBookIn V x (ρ 0) (ρ 1))
+    (uniform_bookFor uniform_horProfile) fun G hG ↦ by
     obtain ⟨hGt, hGp, d, hdκ, hdB, -, -, -, hprof⟩ := exists_good_book_for_generic hP hG
     refine ⟨d.f, d.I.book, ?_⟩
     have hBe : B.eval hG = d.C.B := by rw [d.C_B, hdκ, hdB]; exact hB G hG hGp
     have key : ∀ (C : Plan (M.extend _ hG).carrier false) {i : ZFSet.{u}} (_ : C.κ = i)
-        (I : C.Iter d.f i), HasCCC (M.extend _ hG).carrier I.poset →
+        (I : C.Iter d.f i),
         (∀ H, ∀ hH : IsGeneric I.poset H, HorProfile ((M.extend _ hG).extend I.poset hH).carrier) →
         GoodBookIn (M.extend _ hG).carrier d.f C.B i := by
-      rintro ⟨_, _, _, _⟩ _ rfl I hc hp
-      exact exists_goodBookIn_of_horProfile I hc hp
-    have h := key d.C d.C_len _ (hor_left_ccc (d.hor_ccc (ZFSet.mem_insert d.κ d.κ))) hprof
+      rintro ⟨_, _, _, _⟩ _ rfl I hp
+      exact (bookFor_iff uniform_horProfile I).mpr hp
+    have h := key d.C d.C_len _ hprof
     rw [hdκ, ← hBe] at h
     simpa only [ForcingPoset.Name.eval_checkName] using h
   exact ⟨f, fun G hG ↦ by simpa only [ForcingPoset.Name.eval_checkName] using hf G hG⟩
