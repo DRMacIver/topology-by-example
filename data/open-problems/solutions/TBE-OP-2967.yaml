@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2967
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LinkedMoore.op2967
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  Model 7a yields a normal para-Lindelöf Moore space with a σ-locally countable base that is
+  not collectionwise normal. Use one copy of the linked sequences from the interleaving
+  construction. Interleaving gives local countability at each fixed level. The Q-set
+  property on finite powers permits shrinking a cover so that only equal levels meet, and
+  binary covers admit disjoint refinements. The discrete family of closed fibres at
+  coordinate zero has no disjoint expansion. The example is first countable and cannot be
+  paracompact. The ZFC question remains open.
