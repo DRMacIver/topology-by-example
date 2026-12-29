@@ -289,7 +289,7 @@ private theorem exists_preconnected_pair_avoiding (z : RS) (hzA : z ≠ ptA) (hz
   by_cases hz0 : z.val.2 = 0
   · refine ⟨RigidAttachment.baseIncl '' ({z.val.1}ᶜ : Set (I × I)),
       (preconnected_punctured_sq z.val.1).image _
-        RigidAttachment.continuous_baseIncl.continuousOn, ?_, ?_, ?_⟩
+        RigidAttachment.isClosedEmbedding_baseIncl.continuous.continuousOn, ?_, ?_, ?_⟩
     · refine ⟨baseA, fun h ↦ hzA (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · refine ⟨baseB, fun h ↦ hzB (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · rintro ⟨q, hq, hqz⟩
