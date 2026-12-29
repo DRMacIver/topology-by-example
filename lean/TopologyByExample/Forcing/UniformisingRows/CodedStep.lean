@@ -242,7 +242,7 @@ theorem escapes_succ_coded {V : Set ZFSet.{u}} [TransitiveModel V] (hV : V ⊆ M
             fun _ _ ↦ Iff.rfl
   obtain ⟨α, hα, hαS⟩ := exists_small_predense Q hQ h1N.symm (hMN hI) (hFc.in_larger_model hMN)
     (pairSep_mem hS (hMN hI) (hMN hW₁))
-  rw [h1N] at hα
+  rw [ccc_aleph1In_eq M _ hccc hK] at hα
   obtain ⟨r, hrH, hrc⟩ := hL.compat
   obtain ⟨l, hl, hlf, hlσ⟩ := exists_label (hV.trans hMN) (h1N.trans h1V) he (h1V ▸ hL.func)
     (trans hH hrH) (R := B.rel hβ (B.res G β)) (by rw [← h1V]; exact hrc) (h1V ▸ hα)

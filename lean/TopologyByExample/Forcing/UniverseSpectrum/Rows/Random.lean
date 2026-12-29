@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.Basic
-import TopologyByExample.Forcing.RandomExtension.Splitting
+import TopologyByExample.Forcing.JointProfiles.RandomValues
 import TopologyByExample.Forcing.RandomSouslin.Bounding.Models
 import TopologyByExample.Forcing.RandomSouslin.Models
 import TopologyByExample.Forcing.RandomSouslin.StrongLimit
@@ -50,22 +50,12 @@ theorem holds_random (M : CTM.{u}) (hb : b ↔ ¬ BoundingNumberEqAleph1In M.car
     (hp : power ↔ ¬ PowerAleph1EqContinuumIn (M.extend _ hG).carrier)
     (ht : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
     ((randomResult b).ordinary power sh).Holds (M.extend _ hG).carrier := by
+  have hv := randomPoset_values_of_not_covering M hb hc hκ ho hω h2 hG
+  have hf : (randomResult b).Fits (M.extend _ hG).carrier :=
+    ⟨hv.splitting, hv.bounding, hv.dominating, hv.covering, hv.uniformity, hv.borel, hv.partition⟩
   have h1 : aleph1In M.carrier ⊆ κ := fun _ h ↦
     h2 (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In h)
-  have hprod := hasInjectionIn_infinite_ord_prod_omega (M := M.carrier) hκ ho hω
-  have hs := randomPoset_existsSierpinskiSetIn M hκ hω h1 hprod hG
-  have hd := mt (randomPoset_dominatingNumberEqAleph1In_iff M _ _ hG).mp
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hc)
-  have hC := existsSierpinskiSetIn_implies_meagreCoveringEqAleph1In hs
-  have hn := randomPoset_not_meagreUniformityEqAleph1In M hκ hω h2 hprod hG
-  have hB := randomPoset_not_borelIn M _ _ hG (not_borelIn_of_not_meagreCoveringEqAleph1In hc)
-  have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
-  have hfit : (randomResult b).Fits (M.extend _ hG).carrier :=
-    ⟨iff_of_true rfl (existsSierpinskiSetIn_implies_splittingNumberEqAleph1In hs),
-      hb.trans (not_congr (randomPoset_boundingNumberEqAleph1In_iff M _ _ hG).symm),
-      iff_of_true rfl hd, iff_of_false Bool.false_ne_true (not_not_intro hC), iff_of_true rfl hn,
-      iff_of_false Bool.false_ne_true hB, iff_of_false Bool.false_ne_true hP⟩
-  exact hfit.ordinary (mt chIn_implies_dominatingNumberEqAleph1In hd) hp ht
+  exact hf.ordinary (mt chIn_implies_dominatingNumberEqAleph1In (hv.dominating.mp rfl)) hp ht
     (randomPoset_not_existsQSetIn M hκ hω h1 hG)
 
 /-- Attach a random extension to *any* large-power recipe with a tree and large covering.

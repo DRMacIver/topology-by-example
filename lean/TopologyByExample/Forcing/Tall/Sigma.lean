@@ -46,14 +46,6 @@ theorem exists_sigma (M : CTM.{u})
 variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}} {hb : book ∈ M.carrier}
   {G : Set ZFSet.{u}}
 
-/-- Every initial segment has the countable chain condition. -/
-theorem Policy.all_ccc {A : Set ZFSet.{u} → ZFSet.{u} → Prop}
-    {hbf : ZFSet.IsFunc I.L I.names book} (h : Policy I hb hbf raw A)
-    (α) (hα : α ∈ insert I.L I.L) : HasCCC M.carrier (I.poset book hb hbf α hα) := by
-  rcases ZFSet.mem_insert_iff.mp hα with rfl | hα
-  · exact h.ccc
-  exact h.before_ccc _ hα
-
 /-- A product with the ground tree remains ccc. -/
 theorem SigmaBook.preserves {hbf : ZFSet.IsFunc I.L I.names book} (h : SigmaBook I hb hbf raw)
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G)
@@ -63,26 +55,28 @@ theorem SigmaBook.preserves {hbf : ZFSet.IsFunc I.L I.names book} (h : SigmaBook
     (I.prod_ccc hb hbf _ (souslinTreePoset_hasCCC S hS hT) _ _
       (fun α hα _ ↦ h.stages _ α hα)) hG
 
-/-- Cardinal consequences of using only σ-centred orders in the narrow iteration. -/
-theorem sigma_values
+/-- Any narrow iteration that handles every σ-centred order gives the same
+bounds, even if the iteration itself also uses other ccc orders. -/
+theorem Policy.sigma_values {A : Set ZFSet.{u} → ZFSet.{u} → Prop}
     (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph2In M.carrier))
       (aleph3In M.carrier))
     {hbf : ZFSet.IsFunc (narrow M.carrier).L (narrow M.carrier).names book}
-    (h : SigmaBook (narrow M.carrier) hb hbf raw)
+    (h : Policy (narrow M.carrier) hb hbf raw A)
     (hhit : ∀ F ∈ (narrow M.carrier).names, ∀ β ∈ (narrow M.carrier).L,
       ∃ α ∈ (narrow M.carrier).L, β ∈ α ∧ apply raw α = F)
     (hG : IsGeneric ((narrow M.carrier).poset book hb hbf
-      (narrow M.carrier).L (ZFSet.mem_insert _ _)) G) :
+      (narrow M.carrier).L (ZFSet.mem_insert _ _)) G)
+    (hr : Reflects (narrow M.carrier) hb hbf hG A)
+    (ht : Pulls (M.extend _ hG).carrier (aleph1In M.carrier) (A (M.extend _ hG).carrier)
+      (IsSigmaCentredIn (M.extend _ hG).carrier)) :
     MeetFor (M.extend _ hG).carrier (aleph1In (M.extend _ hG).carrier)
         (IsSigmaCentredIn (M.extend _ hG).carrier) ∧
       ¬ TowerNumberEqAleph1In (M.extend _ hG).carrier ∧
       ContinuumEqAleph3In (M.extend _ hG).carrier ∧
       PowerAleph2LeContinuumIn (M.extend _ hG).carrier ∧
       SplitsSmall (M.extend _ hG).carrier := by
-  have hr := h.reflects narrow_long hG
   let I := narrow M.carrier
   have hW : I.W ∈ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem I.W_mem
-  have ht := pulls_centred hW
   have hm := (h.rowsAt narrow_long hhit hG hr).meetAt hW I.zero ht
   have hs := splitsSmall_of_stages rfl h.ccc hG
     fun _ hβ ↦ h.splits_stage narrow_long hhit hG hr ht hβ
@@ -91,7 +85,7 @@ theorem sigma_values
   exact ⟨hm, hm.not_tower, hs.values (preserve_power hp h.ccc narrow_conds hG)⟩
 
 assert_standard_axioms exists_sigma
-assert_standard_axioms sigma_values
+assert_standard_axioms Policy.sigma_values
 assert_standard_axioms SigmaBook.preserves
 
 end TopologyByExample.Forcing.Tall

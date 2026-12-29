@@ -25,12 +25,13 @@ shrinking. If iterands which make the points of the ground model meagre and iter
 unbounded functions occur at arbitrarily late stages, then `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡` and
 `non(ℳ)` are larger than `ℵ₁` in the last model.
 
-* `invariantValues_of_steps`: the theorem.
+* `meagreCovering_of_pointSteps` gives the covering bound for any such sequence.
+* `invariantValues_of_intervals` computes the other values with cofinally many random stages.
 * `supplies_random_pointSteps`, `supplies_random_intervals` and the like: random forcing for one
   real, Miller forcing, Silver forcing and the poset destroying Souslin trees have both properties.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -106,31 +107,40 @@ theorem supplies_treePoset_intervals {κ : ZFSet.{u}} (hκ : κ ∈ M.carrier)
 
 /-! ### The last model -/
 
-/-- **Values of the invariants.** In the last model `𝔰 = 𝔟 = cov(ℳ) = ℵ₁`, and `𝔡` and `non(ℳ)`
-are larger than `ℵ₁`. -/
-theorem invariantValues_of_steps {S : CSIterSpec M (aleph2In M.carrier)} (hCH : CHIn M.carrier)
+/-- Ground point systems alone suffice for the covering number. This conclusion
+is shared by the iterations with small and large uniformity. -/
+theorem meagreCovering_of_pointSteps {S : CSIterSpec M (aleph2In M.carrier)} (hCH : CHIn M.carrier)
     (hAll : AllPic S)
     (hstep : ∀ {ι r O J : ZFSet.{u}} {U : ZFSet.{u} → Set ℕ}, RandomGuess.IsGround M.carrier ι r U →
       (∀ T ∈ pointSystems M.carrier U, T.Merges O J) → ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
         (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
         PointSteps M.carrier U O J (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
+    {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
+  obtain ⟨ι, r, U, h⟩ := RandomGuess.exists_isGround hCH
+  obtain ⟨O, hO, J, hJ, hm⟩ := exists_merges_points M.carrier U
+  exact meagreCovering_of_points (W := (M.extend _ hG).carrier) h
+    (subset_genericExtension _ hG.one_mem)
+    (supplied_points h hO hJ hm hAll.proper (hstep h hm) (ZFSet.mem_insert _ _) hG)
+    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG).symm
+
+/-- **Values of the invariants.** In the last model `𝔰 = 𝔟 = cov(ℳ) = ℵ₁`, and `𝔡` and `non(ℳ)`
+are larger than `ℵ₁`. -/
+theorem invariantValues_of_intervals {S : CSIterSpec M (aleph2In M.carrier)} (hCH : CHIn M.carrier)
+    (hAll : AllPic S)
     (hr : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
       PreservesIntervals M (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
     (hn : Cofinally S MakesMeagre) (hu : Cofinally S AddsUnbounded) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    InvariantValues (M.extend _ hG).carrier true false true false true false false := by
+    MeagreCoveringEqAleph1In (M.extend _ hG).carrier →
+      InvariantValues (M.extend _ hG).carrier true false true false true false false := by
+  intro hc
   have := (M.extend _ hG).model
   have hf := Bool.false_ne_true
   obtain ⟨p, hpM, hp⟩ := exists_tripleCode (V := M.carrier)
   obtain ⟨hbd, hsp⟩ := csIter_bounding_splitting hCH hAll.proper isLimitOrdinal_aleph2In.2.2 hpM hp
     (fun γ hγ K hK ↦ hr γ hγ K hK p hpM hp) (ZFSet.mem_insert _ _) hG
-  obtain ⟨ι, r, U, h⟩ := RandomGuess.exists_isGround hCH
-  obtain ⟨O, hO, J, hJ, hm⟩ := exists_merges_points M.carrier U
-  have hc := meagreCovering_of_points (W := (M.extend _ hG).carrier) h
-    (subset_genericExtension _ hG.one_mem)
-    (supplied_points h hO hJ hm hAll.proper (hstep h hm) (ZFSet.mem_insert _ _) hG)
-    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG).symm
   exact .of_large (iff_of_true rfl hsp) (iff_of_false hf (not_not_intro hbd))
     (iff_of_false hf (not_not_intro hc)) (iff_of_true rfl (hAll.not_meagreUniformity hCH hG hn))
     (hAll.not_dominating hCH hG hu) (not_borelIn_of_boundingNumberEqAleph1In hbd)

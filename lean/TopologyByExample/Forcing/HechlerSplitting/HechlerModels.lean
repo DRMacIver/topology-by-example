@@ -5,11 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.SplittingCompacta.TreeModels
+public import TopologyByExample.Forcing.BorelGuesses.Steps
 public import TopologyByExample.Forcing.SplittingCompacta.UniverseModels
+import TopologyByExample.Forcing.FiniteHitting.Hechler
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerSplitting.HechlerOver
+import all TopologyByExample.Forcing.TreeNormality.Reals
 import TopologyByExample.Forcing.Universe.RealisedHechler
 
 /-!
@@ -18,10 +20,12 @@ import TopologyByExample.Forcing.Universe.RealisedHechler
 The two universe profiles given by the iteration of Hechler forcing, which have `𝔰 = ℵ₁` and
 larger `𝔟`, `cov(ℳ)` and `non(ℳ)`, are realised by models which also have `𝔠` splitting reals with
 countable supports. The bookkeeping of the iteration is chosen such that countably many conditions
-have the same codes at all stages.
+have the same codes at all stages. The same iteration gives small `ω`-hitting
+subfamilies. Forcing with a Souslin tree preserves both conclusions and
+gives the separation and unpredictability principles and missed Borel guesses.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -30,7 +34,7 @@ universe u
 
 namespace TopologyByExample.Forcing
 
-open TransitiveModel Hechler
+open TransitiveModel Hechler CoherentNormality
 open TopologyByExample.Forcing.SplittingCompacta
 
 /-- The set of triples of the codes is countable. -/
@@ -52,7 +56,7 @@ private theorem exists_coded_hechler_extension (M : CTM.{u}) (hCH : CHIn M.carri
       ¬ MeagreUniformityEqAleph1In (M.extend P hG).carrier ∧
       (∀ T ∈ M.carrier, IsBinarySouslinTreeIn M.carrier T →
         IsBinarySouslinTreeIn (M.extend P hG).carrier T) ∧
-      SplittingOver M.carrier (M.extend P hG).carrier := by
+      SplittingOver M.carrier (M.extend P hG).carrier ∧ SmallHittingIn (M.extend P hG).carrier := by
   have h1 : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   have hT := triples_mem (N := M.carrier)
   have hω1 : ZFSet.omega ⊆ aleph1In M.carrier := omega_subset_aleph1In
@@ -128,37 +132,45 @@ private theorem exists_coded_hechler_extension (M : CTM.{u}) (hCH : CHIn M.carri
     fun h ↦ hB (meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In h),
     fun T hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
       (fun β hβ _ Gβ hGβ ↦ ((hbook β hβ).choose_spec Gβ hGβ).1) hκ hG hT hTS,
-    hcoded.splittingOver hCc hC1 ⟨hn₀, hn₀C⟩ hG hcont⟩
+    hcoded.splittingOver hCc hC1 ⟨hn₀, hn₀C⟩ hG hcont,
+    FiniteHitting.smallHittingIn_of_coded hcoded hCH hG⟩
 
 namespace UniverseProfile
+
+/-- **The finite support Hechler model with a final Souslin tree.** There
+are splitting reals with countable supports, every `ω`-hitting family has a
+small `ω`-hitting subfamily, Borel guesses are missed and the separation and
+unpredictability principles hold. Both values of `2^ℵ₁ > 𝔠` are possible. -/
+theorem realised_hechler_splitting_hitting (power : Bool) :
+    ∃ N : CTM.{u}, (withTree power true true true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ SupportedSplittingIn N.carrier ∧
+      SmallHittingIn N.carrier ∧ BorelGuessesMissedIn N.carrier ∧
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
+  obtain ⟨M, hM⟩ := exists_isGround.{u} power
+  obtain ⟨P, G, hG, hccc, hP, hc, hs, hB, hC, hU, hT, hS, hH⟩ :=
+    exists_coded_hechler_extension M hM.ch
+  have hsub := subset_genericExtension P hG.one_mem
+  have he := ccc_aleph1In_eq M P hccc hG
+  have hp := power_of_ccc hM hccc hP hG hc
+  obtain ⟨N, hN, h, hL⟩ := exists_treeExtension_of_pairOver (M.extend P hG)
+    (hechler_cell hc hs hB hC hU power hp)
+    ((pairCode_of_diamond hM.diamond).pairOver hsub he hT) hsub he hS (by simp) (by simp)
+  exact ⟨N, h, hN.continuumEqAleph2In hc, hL, hN.treeStep.smallHittingIn_iff.mpr hH,
+    hN.borelGuessesMissedIn, hN.separationPrincipleIn, hN.unpredictabilityPrincipleIn⟩
 
 /-- `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)`, with `2^ℵ₁ = 𝔠`. -/
 theorem realised_hechler_splitting :
     ∃ M : CTM.{u}, (withTree false true true true true true false false).Holds M.carrier ∧
       SupportedSplittingIn M.carrier := by
-  obtain ⟨M, hGCH, hW⟩ := exists_ctm_gch_pairCode.{u}
-  obtain ⟨P, G, hG, hccc, hP, hc, hs, hB, hC, hU, hT, hS⟩ :=
-    exists_coded_hechler_extension M (gchIn_implies_chIn hGCH)
-  obtain ⟨-, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hP hGCH hG
-  have hp : PowerAleph1EqContinuumIn (M.extend P hG).carrier :=
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 hc.1
-  have hsub := subset_genericExtension P hG.one_mem
-  have he := ccc_aleph1In_eq M P hccc hG
-  exact exists_holds_of_pairOver (M.extend P hG)
-    (hechler_cell hc hs hB hC hU false (by simp [hp])) (hW.pairOver hsub he hT) hsub he hS
-    (by simp) (by simp)
+  obtain ⟨M, h, -, hL, -⟩ := realised_hechler_splitting_hitting.{u} false
+  exact ⟨M, h, hL⟩
 
 /-- `𝔰 = ℵ₁ < 𝔟, cov(ℳ), non(ℳ)`, with `2^ℵ₁ > 𝔠`. -/
 theorem realised_hechler_power_splitting :
     ∃ M : CTM.{u}, (withTree true true true true true true false false).Holds M.carrier ∧
       SupportedSplittingIn M.carrier := by
-  obtain ⟨M, hCH, ⟨T, hT, hTS⟩, hp⟩ := exists_ctm_ch_large_power.{u}
-  obtain ⟨P, G, hG, hccc, -, hc, hs, hB, hC, hU, hST, hS⟩ := exists_coded_hechler_extension M hCH
-  have hp' := not_powerAleph1EqContinuumIn_of_extension M P hG (ccc_alephNatIn_eq M P hccc hG)
-    hc.2 hp
-  exact ⟨M.extend P hG, holds_withTree_of_power (hechler_cell hc hs hB hC hU true (by simp [hp']))
-    ⟨T, subset_genericExtension P hG.one_mem hT, hST T hT hTS⟩, hS.supportedSplittingIn⟩
+  obtain ⟨M, h, -, hL, -⟩ := realised_hechler_splitting_hitting.{u} true
+  exact ⟨M, h, hL⟩
 
 end UniverseProfile
 

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FreePoints.Poset
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PartitionForcing.SmallSets
 public import TopologyByExample.Forcing.PartitionTight.Closure
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.TreePoset.Iso
@@ -189,14 +190,6 @@ theorem rlsq_hered (ht : t ∈ rlsq V) : t ∈ heredCardLtIn V (aleph1In V) := b
   exact subset_mem_heredCardLtIn_of_mem h1 hc htV
     (prod_mem_heredCardLtIn h1 isRegularCardinalIn_aleph1In omega_mem_aleph1In hω hω) hs
 
-/-- Sets of natural numbers are hereditarily countable. -/
-theorem rls_hered (ht : t ∈ realsIn V) : t ∈ heredCardLtIn V (aleph1In V) := by
-  obtain ⟨htV, hs⟩ := (mem_powersetIn omega_mem).mp ht
-  have h1 : aleph1In V ∈ V := aleph1In_mem
-  have hc := isCardinalIn_aleph1In (M := V)
-  exact subset_mem_heredCardLtIn_of_mem h1 hc htV
-    (ordinal_mem_heredCardLtIn h1 hc (omega_mem_aleph1In (M := V))) hs
-
 /-! ### Isomorphisms -/
 
 /-- An isomorphism of submodels which fixes the parameters. -/
@@ -345,7 +338,7 @@ theorem index_eq (S₀ : Fams V X τ φ) (hξ : ξ ∈ X) (h1 : ξ ∈ K₁) (h2
     (key rfl F.left.squares F.right.squares F.squares F.left.points F.right.points F.points
       fun _ ↦ rlsq_hered)
     (key rfl F.left.reals F.right.reals F.reals F.left.cover F.right.cover F.cover
-      fun _ ↦ rls_hered)
+      fun _ ↦ PartitionForcing.real_mem_heredCardLtIn)
 
 end Fixes
 

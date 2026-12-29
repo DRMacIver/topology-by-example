@@ -416,4 +416,25 @@ def LiuTanakaSymmetricSquareCharacterContinuum : Prop :=
     RegularSpace X → T1Space X → Opit2Ch01To17.IsSymmetricSpace (X × X) →
     topCharacter X ≤ Cardinal.continuum.{0}
 
+/-- The topology on `ℕ → ℕ` whose basic open sets are given by the conditions of eventually
+different real forcing: a finite initial segment, and finitely many functions to be avoided
+from then on. -/
+abbrev eventuallyDifferentTopology : TopologicalSpace (ℕ → ℕ) :=
+  TopologicalSpace.generateFrom {U | ∃ (s : ℕ → ℕ) (m : ℕ) (F : Finset (ℕ → ℕ)),
+    U = {x | (∀ n < m, x n = s n) ∧ ∀ n ≥ m, ∀ f ∈ F, x n ≠ f n}}
+
+/-- Nontriviality of the ill-founded `ω*`-iteration of eventually different real forcing
+[zapletal-2008-forcing-idealized, Question 7.4.2, p. 306; Type A (ZFC)]. Let `I` be the ideal of
+eventually different real forcing, that is, the sets meagre in `eventuallyDifferentTopology`.
+Can `(ℕ → ℕ)^ω` fail to be a countable union of Borel sets `H l`, where `H l` depends only on the
+coordinates from `l` on and its sections at coordinate `l` belong to `I`? -/
+def EventuallyDifferentForcingIdealOmegaStarNontrivial : Prop :=
+  ¬ ∃ H : ℕ → Set (ℕ → ℕ → ℕ),
+    (∀ l, PorterWoodsMonkSetTheory.IsBorelSet (H l)) ∧
+    (∀ l (x x' : ℕ → ℕ → ℕ), (∀ u, l < u → x' u = x u) → x' l = x l →
+      (x' ∈ H l ↔ x ∈ H l)) ∧
+    (∀ l (x : ℕ → ℕ → ℕ),
+      @IsMeagre (ℕ → ℕ) eventuallyDifferentTopology {y | Function.update x l y ∈ H l}) ∧
+    (⋃ l, H l) = univ
+
 end TopologyByExample.OpenProblems.SourceVariants

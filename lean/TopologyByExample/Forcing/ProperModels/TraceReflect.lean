@@ -30,8 +30,8 @@ the generic conditions which preserve the sets meeting the rows of a relation.
 The closure relation is adapted from the characterisation of proper posets in
 `Forcing/Proper/ClubWitness`, which was written by Gemini and Antigravity (Google's AI models).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -224,19 +224,19 @@ open RowHitting ProperPreservation
 open LaverHitting (choices)
 
 /-- There are conditions which are generic over `X` and preserve the closed sets. -/
-private def Rows (T : Set ZFSet.{u}) (X P le e r w : ZFSet.{u}) : Prop :=
+private def Rows (T : Set ZFSet.{u}) (X P le e r w J : ZFSet.{u}) : Prop :=
   ∀ H ∈ T, H ⊆ w → (∀ i ∈ w, ∀ j ∈ w, ZFSet.pair i j ∈ r → i ∈ H → j ∈ H) →
-    (∀ W ∈ X, W ⊆ w → (∀ m ∈ w, ∃ i ∈ W, ZFSet.pair m i ∈ e) → ∃ i ∈ W, i ∈ H) →
+    (∀ W ∈ X, W ⊆ w → (∀ m ∈ J, ∃ i ∈ W, ZFSet.pair m i ∈ e) → ∃ i ∈ W, i ∈ H) →
     ∀ t ∈ P, t ∈ X → ∃ S ∈ P, ZFSet.pair S t ∈ le ∧
       (∀ E ∈ X, E ⊆ P → (∀ x ∈ P, ∃ y ∈ E, ZFSet.pair y x ∈ le) → ∀ v ∈ P, ZFSet.pair v S ∈ le →
         ∃ a ∈ E, a ∈ X ∧ ∃ z ∈ P, ZFSet.pair z v ∈ le ∧ ZFSet.pair z a ∈ le) ∧
-      ∀ D ∈ X, (∀ x ∈ P, ∀ m ∈ w, ∃ i ∈ w, ZFSet.pair m i ∈ e ∧ ∃ a ∈ P, ZFSet.pair a x ∈ le ∧
+      ∀ D ∈ X, (∀ x ∈ P, ∀ m ∈ J, ∃ i ∈ w, ZFSet.pair m i ∈ e ∧ ∃ a ∈ P, ZFSet.pair a x ∈ le ∧
         ZFSet.pair a i ∈ D) → ∀ v ∈ P, ZFSet.pair v S ∈ le →
           ∃ a ∈ P, (∃ i ∈ H, ZFSet.pair a i ∈ D) ∧
             ∃ z ∈ P, ZFSet.pair z v ∈ le ∧ ZFSet.pair z a ∈ le
 
 private theorem pure_rows : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
-    Rows T (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+    Rows T (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) := by
   unfold Rows
   open CanjarIteration in pure_terms
 
@@ -250,14 +250,14 @@ theorem powerset_mem {P B : ZFSet.{u}} (hm : Model V θ N) (hP : P ∈ V)
 
 /-- **Preservation with a parameter.** For an infinite poset, the preservation property for the
 closed sets follows from its case for the submodels which contain a given parameter. -/
-theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
+theorem retains_of_param {Q : ForcingPoset V} {J e r H : ZFSet.{u}}
     (hω : HasInjectionIn V ZFSet.omega Q.P) (hc : c ∈ V)
-    (h : ∀ θ N, Model V θ N → c ∈ N → Q.P ∈ N → Q.le ∈ N → e ∈ N → r ∈ N →
-      ∀ H ∈ V, ClosedUnder r H → (∀ W ∈ N, MeetsSet e W → ∃ i ∈ W, i ∈ H) → ∀ t ∈ N, t ∈ Q.P →
-        ∃ S, Q.Le S t ∧ IsNGenericIn V Q N S ∧
-          ∀ D ∈ N, SetTable Q e D → IsPredenseBelow Q (choices Q D H) S) :
-    RowPreservingOn V Q e r := by
-  intro H hH hHc θ N t hθ hreg h1 hpow hN hP hle he hr _ hit ht htP
+    (h : ∀ θ N, Model V θ N → c ∈ N → Q.P ∈ N → Q.le ∈ N → J ∈ N → e ∈ N → r ∈ N →
+      ∀ H ∈ V, ClosedUnder r H → (∀ W ∈ N, IndexedRows.MeetsSet J e W → ∃ i ∈ W, i ∈ H) →
+        ∀ t ∈ N, t ∈ Q.P → ∃ S, Q.Le S t ∧ IsNGenericIn V Q N S ∧
+          ∀ D ∈ N, IndexedRows.SetTable J Q e D → IsPredenseBelow Q (choices Q D H) S)
+    (hHc : ClosedUnder r H) : IndexedRows.Retains J V Q e r H := by
+  intro θ N t hθ hreg h1 hpow hN hP hle hJ he hr _ hH hit ht htP
   have hm : Model V θ N := ⟨hθ, hreg, h1, hN⟩
   have hV {x : ZFSet.{u}} (hx : x ∈ N) : x ∈ V := hm.trans hx
   have hωN := elemSubmodel_omega_mem hθ hreg hm.omega hN.2.2 ⟨_, hP⟩
@@ -282,23 +282,28 @@ theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
   have hA4 {x : ZFSet.{u}} (hx : x ∈ V) (hs : x ⊆ ZFSet.prod Q.P ZFSet.omega) : x ∈ A :=
     ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inr
       ((mem_powersetIn hpr).mpr ⟨hx, hs⟩))))))
-  let ρ : ℕ → ZFSet.{u} := fun | 0 => Q.P | 1 => Q.le | 2 => e | 3 => r | _ => ZFSet.omega
-  have hρ (i) : ρ i ∈ N := by rcases i with _ | _ | _ | _ | i <;> assumption
+  let ρ : ℕ → ZFSet.{u} := fun | 0 => Q.P | 1 => Q.le | 2 => e | 3 => r | 4 => ZFSet.omega | _ => J
+  have hρ (i) : ρ i ∈ N := by rcases i with _ | _ | _ | _ | _ | i <;> assumption
   obtain ⟨z, hz, hzN⟩ : ∃ z ∈ V, ∀ θ N, Model V θ N → z ∈ N →
-      c ∈ N ∧ Q.P ∈ N ∧ Q.le ∈ N ∧ e ∈ N ∧ r ∈ N := by
-    refine ⟨ZFSet.pair c (ZFSet.pair Q.P (ZFSet.pair Q.le (ZFSet.pair e r))), pair_mem hc
-      (pair_mem hPV (pair_mem Q.le_mem (pair_mem (hV he) (hV hr)))), fun θ N hm h ↦ ?_⟩
+      c ∈ N ∧ Q.P ∈ N ∧ Q.le ∈ N ∧ J ∈ N ∧ e ∈ N ∧ r ∈ N := by
+    refine ⟨ZFSet.pair c (ZFSet.pair Q.P (ZFSet.pair Q.le (ZFSet.pair J (ZFSet.pair e r)))),
+      pair_mem hc (pair_mem hPV (pair_mem Q.le_mem (pair_mem (hV hJ) (pair_mem (hV he) (hV hr))))),
+      fun θ N hm h ↦ ?_⟩
     have hp {x y : ZFSet.{u}} := elemSubmodel_pair_proj_mem (x := x) (y := y) hm.mem hm.regular
       hm.elem.2.2
-    exact ⟨(hp h).1, (hp (hp h).2).1, (hp (hp (hp h).2).2).1, hp (hp (hp (hp h).2).2).2⟩
+    obtain ⟨h1, h⟩ := hp h
+    obtain ⟨h2, h⟩ := hp h
+    obtain ⟨h3, h⟩ := hp h
+    obtain ⟨h4, h⟩ := hp h
+    exact ⟨h1, h2, h3, h4, hp h⟩
   have hsub : ∀ x ∈ heredCardLtIn V θ, x ∈ V := fun x hx ↦ ((mem_heredCardLtIn hθ hreg.1).mp hx).1
-  have key : Rows {z | z ∈ heredCardLtIn V θ} (N ∩ A) Q.P Q.le e r ZFSet.omega := by
+  have key : Rows {z | z ∈ heredCardLtIn V θ} (N ∩ A) Q.P Q.le e r ZFSet.omega J := by
     refine trace_of_param pure_rows hm hA hρ (fun Y _ h H hH ↦ h H (hsub H hH)) hz
       fun θ' N' hm' hz' ↦ ?_
-    obtain ⟨hc', hP', hle', he', hr'⟩ := hzN θ' N' hm' hz'
+    obtain ⟨hc', hP', hle', hJ', he', hr'⟩ := hzN θ' N' hm' hz'
     intro H hH hHω hHc hit t htP ht
     have hin {x : ZFSet.{u}} (hx : x ∈ N' ∩ A) : x ∈ N' := (ZFSet.mem_inter.mp hx).1
-    obtain ⟨S, hSt, hS, hSD⟩ := h θ' N' hm' hc' hP' hle' he' hr' H hH hHc
+    obtain ⟨S, hSt, hS, hSD⟩ := h θ' N' hm' hc' hP' hle' hJ' he' hr' H hH hHc
       (fun W hW hWe ↦ hit W (ZFSet.mem_inter.mpr ⟨hW, hA3 (hm'.trans hW) hWe.1⟩) hWe.1 hWe.2) t
       (hin ht) htP
     refine ⟨S, hS.1, hSt, fun E hE hEP hEd v _ hv ↦ ?_, fun D hD hDt v _ hv ↦ ?_⟩
@@ -330,6 +335,16 @@ theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
       exact ⟨i, hi, hie, a, ha, hax, ZFSet.mem_inter.mpr ⟨hai, ZFSet.pair_mem_prod.mpr ⟨ha, hi⟩⟩⟩)
     v hv.mem_left hv
   exact ⟨a, ZFSet.mem_sep.mpr ⟨haP, i, (ZFSet.mem_inter.mp hi).1, (ZFSet.mem_inter.mp hai).1⟩, hc⟩
+
+/-- Specialize the parameter theorem to the index set of natural numbers. -/
+theorem rowPreservingOn_of_param {Q : ForcingPoset V} {e r : ZFSet.{u}}
+    (hω : HasInjectionIn V ZFSet.omega Q.P) (hc : c ∈ V)
+    (h : ∀ θ N, Model V θ N → c ∈ N → Q.P ∈ N → Q.le ∈ N → e ∈ N → r ∈ N →
+      ∀ H ∈ V, ClosedUnder r H → (∀ W ∈ N, MeetsSet e W → ∃ i ∈ W, i ∈ H) → ∀ t ∈ N, t ∈ Q.P →
+        ∃ S, Q.Le S t ∧ IsNGenericIn V Q N S ∧
+          ∀ D ∈ N, SetTable Q e D → IsPredenseBelow Q (choices Q D H) S) :
+    RowPreservingOn V Q e r :=
+  .of_retains fun _ ↦ retains_of_param hω hc (fun θ N hm hc hP hle _ ↦ h θ N hm hc hP hle)
 
 end Rows
 

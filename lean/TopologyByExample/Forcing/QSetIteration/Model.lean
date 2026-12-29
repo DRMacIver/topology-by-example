@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.QSetIteration.Preserve
 public import TopologyByExample.Forcing.QSetIteration.Start
 import TopologyByExample.Forcing.MartinAxiom.CentredColours
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.SouslinExtension.Models
 
 /-!
@@ -175,14 +176,9 @@ theorem cardinals (hr : B.Ready d I s) (hGCH : GCHIn M.carrier)
     (hG : IsGeneric (B.poset B.index_top) G) :
     ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M _
-    (fsIter_hasCCC M B.mem B.func _ B.index_top) hasInjectionIn_fsDomain_aleph2 hGCH hG
-  have hP := powersetIn_mem (omega_mem (M := (M.extend _ hG).carrier))
-  have h2 : HasInjectionIn (M.extend _ hG).carrier (aleph2In (M.extend _ hG).carrier)
-      (powersetIn (M.extend _ hG).carrier ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn hP aleph1In_mem fun h ↦
-      hr.not_meagreCoveringEqAleph1In hG (chIn_implies_meagreCoveringEqAleph1In h)
-  exact ⟨⟨h2, h0⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem hP h1 h2⟩
+  exact ccc_continuum_and_power (fsIter_hasCCC M B.mem B.func _ B.index_top)
+    hasInjectionIn_fsDomain_aleph2 hG hGCH
+    (mt chIn_implies_meagreCoveringEqAleph1In (hr.not_meagreCoveringEqAleph1In hG))
 
 end Book.Ready
 

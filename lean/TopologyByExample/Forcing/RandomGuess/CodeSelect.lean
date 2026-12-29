@@ -36,6 +36,12 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W] {θ N P q
   {Dc : Set ℕ → ℕ → ℕ → ℕ → Prop} {e m a a' d i K : ℕ} {S : Set Str} {y : ℕ → Bool}
   {H : Str → Set Str}
 
+/-- Code a constant sequence of sets of natural numbers by a single real. -/
+theorem exists_repeated_rows {𝒩 : Set (Set ℕ)} (hA : ArithClosed 𝒩) {G : Set ℕ}
+    (hG : G ∈ 𝒩) : ∃ F ∈ 𝒩, ∀ i, row F i = G := by
+  have h1 : Ar 𝒩 fun n : ℕ ↦ n ∈ G := by simpa [Ar] using hG
+  exact exists_row_eq hA (F := fun _ ↦ G) (h1.comp hA (f := fun p : ℕ × ℕ ↦ p.2) .snd)
+
 /-! ### Values along walks -/
 
 /-- The value of a name which is decided along the walk above the node `s`. -/

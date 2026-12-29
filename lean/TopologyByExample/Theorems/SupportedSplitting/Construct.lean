@@ -26,8 +26,8 @@ which are not used from `δ` on, so `Y` accumulates at all points from `δ` on.
 
 The argument follows research notes in this repository.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -41,16 +41,13 @@ open OrdinalCombinatorics NeighbourhoodSystem
 variable {I : Type} {N : OmegaOne → ℕ → Set OmegaOne} {e : ℕ → OmegaOne} {a δ : OmegaOne}
 
 /-- Different ordinals have different indices, which avoid given countable sets. -/
-private theorem exists_index (hI : ∃ f : Set ℕ → I, Function.Injective f) :
+private theorem exists_index (hI : ℵ₁ ≤ #I) :
     ∃ i : OmegaOne → Set I → I, (∀ a B, B.Countable → i a B ∉ B) ∧
       ∀ a B a' B', i a B = i a' B' → a = a' := by
-  obtain ⟨f, hf⟩ := hI
-  have hc : 𝔠 ≤ #I := by simpa using mk_le_of_injective hf
-  have h0 : ℵ₀ ≤ #I := aleph0_le_continuum.trans hc
+  have h0 : ℵ₀ ≤ #I := aleph0_lt_aleph_one.le.trans hI
   have h1 : #OmegaOne ≤ #I := by
-    refine le_trans (le_of_eq ?_) (aleph_one_le_continuum.trans hc)
-    change #(Ordinal.omega _).ToType = _
-    rw [mk_toType, Ordinal.card_omega, Nat.cast_zero, zero_add]
+    change #(Ordinal.omega _).ToType ≤ _
+    rwa [mk_toType, Ordinal.card_omega, Nat.cast_zero, zero_add]
   obtain ⟨g⟩ : #(OmegaOne × OmegaOne) ≤ #I := by
     rw [mk_prod, lift_id]
     exact (mul_le_mul' h1 h1).trans (mul_eq_self h0).le
@@ -92,12 +89,13 @@ private theorem firstDiffs_pieceSet {E : Set OmegaOne} {Y : Set (OmegaOne × Ome
     refine ⟨x, hxδ, ⟨hxδ.trans_le hδ, n, rfl, hx⟩, x, hxδ, (hY x hxδ x hxδ).mpr ⟨rfl, hxE⟩,
       fun b hb hxb ↦ hb.ne' ((hY x hxδ b (hb.trans hxδ)).mp hxb).1⟩
 
-/-- The dense system on the countable ordinals. -/
-private theorem SupportedSplitting.exists_system (h : SupportedSplitting) :
+variable {r : I → Set ℕ} {S : Set I → Set (OmegaOne × OmegaOne) → Prop}
+
+private theorem HasSupports.exists_system (h : HasSupports r S) (hI : ℵ₁ ≤ #I) :
     ∃ N : OmegaOne → ℕ → Set OmegaOne, IsDenseSystem N ∧
       ∀ f : ℕ → OmegaOne, ∃ x, ∀ n k : ℕ, ∃ i > k, f i ∈ N x n := by
   classical
-  obtain ⟨I, r, S, hI, hsupp, hsplit, hseq⟩ := h
+  obtain ⟨hsupp, hsplit, hseq⟩ := h
   choose! A hAc hA using hsupp
   obtain ⟨i, hi, hinj⟩ := exists_index hI
   have henum (a : OmegaOne) : ∃ e : ℕ → OmegaOne, ((Iio a).Nonempty → ∀ n, e n < a) ∧
@@ -199,14 +197,22 @@ private theorem SupportedSplitting.exists_system (h : SupportedSplitting) :
       rw [mem_preimage, hm]
       exact (hN x).mem n
 
-/-- Splitting reals with countable supports give a countably compact dense system. -/
-theorem SupportedSplitting.existsCompactDenseSystem (h : SupportedSplitting) :
+/-- An uncountable family of splitting reals with supports gives a countably compact
+dense system. -/
+theorem HasSupports.existsCompactDenseSystem (h : HasSupports r S) (hI : ℵ₁ ≤ #I) :
     ExistsCompactDenseSystem := by
   have key (o : Ordinal.{0}) (ho : Ordinal.omega ((0 : ℕ) + 1) = o) :
       ∃ N : o.ToType → ℕ → Set o.ToType, IsDenseSystem N ∧
         ∀ f : ℕ → o.ToType, ∃ x, ∀ n k : ℕ, ∃ i > k, f i ∈ N x n := by
     subst ho
-    exact h.exists_system
+    exact h.exists_system hI
   exact key _ (by simp)
+
+/-- Splitting reals with countable supports give a countably compact dense system. -/
+theorem SupportedSplitting.existsCompactDenseSystem (h : SupportedSplitting) :
+    ExistsCompactDenseSystem := by
+  obtain ⟨I, r, N, ⟨f, hf⟩, hs⟩ := h
+  exact hs.existsCompactDenseSystem (aleph_one_le_continuum.trans
+    (by simpa using mk_le_of_injective hf))
 
 end TopologyByExample.SplittingCompacta

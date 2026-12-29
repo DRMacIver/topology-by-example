@@ -95,12 +95,15 @@ theorem ones_mem (h : IsGround V ι r U) (hα : α ∈ aleph1In V) :
   have := row_mem (h.real α hα).1 2
   simpa [ptX, pt] using this
 
+/-- The point used for avoiding strings belongs to the model. -/
+theorem ptY_mem (h : IsGround V ι r U) (hδ : δ ∈ aleph1In V) :
+    {i | ptY (U δ) i = true} ∈ reals V := by
+  simpa [ptY, pt] using row_mem (h.real δ hδ).1 0
+
 /-- The systems belong to the model. -/
 theorem isIn (h : IsGround V ι r U) {T : TestSystem.{u}} (hT : T ∈ systems V U) : T.IsIn V := by
   obtain ⟨δ, hδ, rfl⟩ := hT
-  refine isIn_tests ?_ (h.ar_setS hδ) (trans aleph1In_mem hδ)
-  have := row_mem (h.real δ hδ).1 0
-  simpa [ptY, pt] using this
+  exact isIn_tests (h.ptY_mem hδ) (h.ar_setS hδ) (trans aleph1In_mem hδ)
 
 /-- **Late points pass the sets of strings of all stages.** -/
 theorem passes_setS (h : IsGround V ι r U) (hδ : δ ∈ aleph1In V) (hα : α ∈ aleph1In V)

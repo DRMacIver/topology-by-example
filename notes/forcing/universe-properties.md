@@ -43,6 +43,8 @@ including cardinal arithmetic, small covers, trees, sequences in compacta and se
 ## Thirteen properties with exact translations
 
 *Small* means of size at most $\aleph_1$.
+The [profile interpretation](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/ProfileInterpretation.lean)
+identifies all thirteen fields in the universe of sets with the statements in this table.
 
 | | Property | Equivalent to |
 |---|---|---|
@@ -65,11 +67,10 @@ form a natural scale, and with C, D and M they test six of the
 classical cardinals at $\aleph_1$.
 
 **What is proved where.** All thirteen equivalences are
-[proved in Lean](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Translations.lean),
-with one difference in the last. For Pa the forcing library speaks about closed partitions of Cantor
-space, not of $[0,1]$. A partition of $[0,1]$ pulls back to Cantor space along the binary expansion. The
-converse is a [theorem of Miller](../../content/axioms/interval-aleph-one-closed-partition.md), which is
-cited and not proved in Lean. For Co the step from ccc posets of size $\aleph_1$ having precaliber
+[proved in Lean](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Translations.lean).
+For Pa, the [translation to tree codes](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PartitionTranslation.lean)
+also identifies the statement with the closed partition field of the forcing library in the universe of sets.
+For Co the step from ccc posets of size $\aleph_1$ having precaliber
 $\aleph_1$ to $\mathrm{MA}(\aleph_1)$ is the theorem of Todorčević and Veličković. The arguments for X, Pa
 and Z are these.
 
@@ -86,6 +87,19 @@ Conversely, take a nonconstant path into $\omega_1$ with the
 cofinite topology. Its nonempty fibres are closed, disjoint and at least two in number.
 By [Sierpiński's theorem](../../content/theorems/sierpinski-theorem.md) there are
 uncountably many, so exactly $\aleph_1$.
+
+The [equivalence with a partition of Cantor space](../../lean/TopologyByExample/Theorems/UniverseProperties/CantorPartition.lean)
+requires care at the dyadic rationals. A partition of the interval pulls back by binary expansion.
+Conversely a partition of Cantor space gives a partition of Baire space into at most $\aleph_1$
+compact sets, by the argument below for the dominating number. Enumerate the eventually constant
+binary sequences as $d_n$. Send each remaining sequence $x$ to the function taking $n$ to
+the first index where $x$ and $d_n$ differ. Its graph is closed in the product of Cantor space
+with Baire space, since a proposed first disagreement is tested on finitely many bits.
+The inverse images of the compact pieces are therefore closed in Cantor space.
+Adjoin the singletons of the $d_n$. Now two distinct points with the same binary expansion
+value are both singleton pieces. The distinct nonempty images form a closed partition of the
+interval. They are nowhere dense, since the singleton pieces have dense union, so there are
+uncountably many by the Baire category theorem.
 
 *Z.* [Borel's conjecture gives Z](../../content/theorems/borel-conjecture-rothberger-images.md).
 Conversely suppose Z holds and some uncountable set of reals has strong measure zero.
@@ -171,15 +185,22 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | J | Every separable completely normal compact Hausdorff space is countably tight. | [no uncountable $Q$-set, or OCA for sets of size $\aleph_1$](../../lean/TopologyByExample/Theorems/CompletelyNormalTightness.lean) | $\mathrm{MA}(\aleph_1)$ with an NSV tower | pages |
 | V | Every separable sequentially compact Hausdorff compactum has size at most $\mathfrak c$. | the two-column principle | [$2^{\mathfrak t}>\mathfrak c$](../../lean/TopologyByExample/Theorems/TowerTreeCompactum.lean) | 4999 |
 | I | Every infinite compact Hausdorff space contains $\beta\mathbb N$, a point of countable $\pi$-character or a nontrivial convergent sequence. | CH | $\mathfrak s=\aleph_1$ without CH | 0562 |
-| Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | An uncountable $Q$-set together with either [a Souslin tree](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) or [a nonmeagre set of size $\aleph_1$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/MeagreConesRule.lean) | 4813 |
+| Hp | Every completely normal Corson compactum is hereditarily paracompact. | [First-countable separation $F$](topological-models/first-countable.md), in particular under $\diamondsuit$ for stationary systems | An uncountable $Q$-set together with either [a Souslin tree](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) or [a nonmeagre set of size $\aleph_1$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/MeagreConesRule.lean) | 4813 |
 | F | Every normal first countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. | $\diamondsuit$ for stationary systems | $\sigma$-centred axiom without CH | 3688 |
 | Mp | The product of two Menger subspaces of $\mathbb R$ is Menger. | the Miller principles | CH | 0145 |
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | [$\mathfrak t=\mathfrak b$](../../lean/TopologyByExample/Theorems/TowerAlpha.lean) | 11573 |
 | Tr | Every autohomeomorphism of $\beta\mathbb N\setminus\mathbb N$ comes from a bijection between cofinite subsets of $\mathbb N$. | OCA | CH | pages |
 
-The positive sides of A and B currently use a supercompact cardinal. Full OCA needs no large
-cardinal: [one model built from ZFC](../../lean/TopologyByExample/Forcing/OCAZFC/Model.lean), called
-Model 8a here, satisfies OCA, $\mathrm{MA}(\aleph_1)$ and $\mathfrak c=2^{\aleph_1}=\aleph_2$. So
+The PFA construction for A and B starts with a supercompact cardinal.
+There is also a [model with small meagre uniformity](../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/LargeCover.lean)
+that gives both conclusions without that hypothesis. Take
+`exists_qSet_smallUniformity_automorphismsInduced true`. Free sequences (FP)
+give SA, and SA together with the compact point principle (SQ) gives A.
+Inseparable steps (US) give J, so A and J give B.
+
+Full OCA also needs no large cardinal.
+[One model built from ZFC](../../lean/TopologyByExample/Forcing/OCAZFC/Model.lean),
+called Model 8a here, satisfies OCA, $\mathrm{MA}(\aleph_1)$ and $\mathfrak c=2^{\aleph_1}=\aleph_2$. So
 [Tr holds there](../../lean/TopologyByExample/OpenProblems/Resolved/RemainderTrivialUnderOCA.lean).
 J comes from the [arithmetic](../../content/theorems/not-two-pow-aleph-one-eq-c-compact-t2-separable-completely-normal-implies-countably-tight.md)
 and [OCA](../../content/theorems/oca-compact-t2-separable-completely-normal-countably-tight.md)
@@ -200,6 +221,7 @@ Further implications link these to the first group.
 * If D holds, then [I is equivalent to CH](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer045.lean),
   and so to BN.
 * Co implies L, N and K. L implies O, and K implies Hu.
+* [F implies Hp](topological-models/pairs.md#why-f-implies-hp).
 * The failure of Me implies the failure of Mp. Indeed Mp fails whenever
   $\mathfrak d\le\mathfrak r$, and in particular if $\mathfrak d=\aleph_1$,
   $\mathfrak b=\mathfrak d$ or $\operatorname{cov}(\mathcal M)=\mathfrak c$, by results of
@@ -222,9 +244,12 @@ mapping onto $2^{\omega_1}$, then it has one mapping onto $2^{\mathfrak c}$.
 The table covers the 28 models registered in the library. The models built for single assignments are in
 [universe-combinations.md](universe-combinations.md) and [universe-theorems.yaml](universe-theorems.yaml).
 An asterisk marks a value that uses an ordinary argument or a published result.
+Model 12 starts from a supercompact cardinal. The extra GCH assumption listed for
+that model concerns the indicated bound on the power of the continuum.
 Other values come from certified hypotheses
-through implications proved in Lean. They are statements about what the hypotheses
-imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
+through implications proved in Lean. The implications are proved for the stated hypotheses. The
+[verification guide](../../docs/verification.md) explains their interpretation in models.
+A blank is unknown here.
 
 | Model | BN | X | D | C | Hu | Me | R | M | E | Z | Co | O | Pa | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
@@ -238,7 +263,7 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 6b | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |  |  | – | – |  | – | – | – | – |  |
 | 7a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – | ✓ |  |  |  | – |  | – | – | – | – |  |
 | 7b | – | ✓ | – | – | ✓ | ✓ | ✓\* | ✓ | ✓ | –\* | – | – | – | – | – | – | ✓ | – |  | ✓ | – |  |  |  | – | – |  |
-| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓\* | ✓\* | – |  | ✓ | – | – | – |  |
+| 8 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓\* | ✓ | – |  | ✓ | – | – | – |  |
 | 8a | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ |  | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
 | 9 | – | – | ✓ | – | – | – | – | ✓ | ✓\* | – | – | – | ✓\* | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
 | 9a | – | ✓ | ✓ | – | – | – | – | ✓ | ✓ | – | – | – | ✓\* | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – |  |
@@ -249,8 +274,8 @@ imply, not Lean proofs of a sentence inside the model. A blank is unknown here.
 | 10 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | –\* |  |  |  |  | –\* | ✓ | – |  | – |  |
 | 11 | – | – | ✓ | – | ✓ | ✓ | – | ✓ | ✓\* | ✓ | – | – | – | – | –\* | – | – | –\* |  | ✓\* |  | – |  |  | – | ✓ | –\* |
 | 11a | – | ✓ | ✓ | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | – | – | – | – | – | – | ✓ | – |  | ✓ | – | – |  |  | – | ✓ | –\* |
-| 12 | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
-| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | – | – | – | – | –\* | – | – | –\* |  | ✓\* | ✓\* | –\* |  |  | ✓ | – | – |
+| 12 (supercompact cardinal (+ GCH at κ for ¬(ℵ_ω ≤ 2^c))) | – | – | – | ✓ | ✓ | ✓ | ✓ | ✓ | – | – | ✓ | ✓ | – | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | – |  | ✓ | – | – | – | ✓ |
+| 13 | – | – | ✓\* | – | – | ✓ | – | –\* | ✓\* | – | – | – | – | – | –\* | – | – | –\* |  | ✓ | ✓\* | –\* |  |  | ✓ | – | – |
 | 13a | – | ✓ | ✓\* | – | – | ✓ | – | –\* | ✓ | – | – | – | – | – | – | – | ✓ | – |  | ✓ | – | –\* |  |  | ✓ | – | – |
 | A | – | – | ✓ | – | – | ✓ | ✓ | ✓ | ✓\* | – | – | – | – | – | –\* | – | – | –\* | –\* | ✓\* |  | – |  |  | – | – |  |
 | A1 | – | ✓ | ✓ | – | – | ✓ | ✓ | ✓ | ✓ | – | – | – | – | – | – | – | ✓ | – | –\* | ✓ | – | – |  |  | – | – |  |
@@ -320,7 +345,6 @@ entry says nothing about its conclusion, so it is only ever listed as related.
    $\mathfrak c<2^{\mathfrak s}$ is necessary.
 2. Fill the blanks of the table, after a literature check. Hp and F at the Cohen and random models are good
    places to begin.
-3. Prove in Lean that a partition of Cantor space into $\aleph_1$ closed sets gives one of $[0,1]$.
 
 `uv run python -m topology_by_example.universes check` compares the classification with the ledger.
 `table` prints the table above, `count` gives the number 101, and `coverage` checks the
@@ -338,14 +362,33 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
 
 * `count` gives the number of combinations which the implications allow, and `--level lean` uses only
   those proved in Lean.
+* `basis` projects the Lean rules onto the 27 properties and checks a
+  [minimum clause basis](topological-models/basis.md). Use `--exact` or
+  `--further` for either group alone. Use `--csv` for every minimal
+  excluded combination and its supporting Lean theorems.
 * `targets` ranks the possible further implications by the number of combinations they would exclude,
   leaving out those which a known model refutes. `undecided` lists the assignments to the thirteen
   exact properties for which a value of another property is unknown.
 * `remaining` compares the allowed combinations with those realised by one Lean theorem and with the
   questions listed as open.
+* `pairs` gives the [directed implications](topological-models/pairs.md) between the
+  fourteen further properties. Use `pairs --csv` for a proof or a countermodel
+  and its supporting rules for each settled question. Use `pairs --assume GCH`
+  to restrict the table to [properties left variable by GCH](topological-models/conditional.md),
+  or `pairs --conditions` for minimal additional hypotheses among the thirteen
+  exact properties.
+* `matrix` gives one row per exact profile and a column for each further property.
+  Use `matrix --csv` for the full list of proof references, or add
+  `--row realised_hechler_noTree` to inspect a particular profile.
+  An implication applies throughout a profile. A witness to a sign
+  requires one simultaneous model claim, closed under the implications.
+  A dagger identifies a witness that starts with a supercompact cardinal.
+  The report uses the inputs of the `universe-profiles`, `universe-interpretations`,
+  `universe-rules` and `universe-joint`
+  sections of `python -m topology_by_example.catalogue`.
 * `unproved` lists the implications which do not follow from the named Lean theorems. A rule carries the
-  label `lean` in the tables if it does follow from them. Three rules on principles are left, namely
-  `PF => C2`, then `C2, ~X, T => SU`, and `~NT => J`. `definitions` lists the principles without
+  label `lean` in the tables if it does follow from them. Two rules on principles are left,
+  `PF => C2` and `C2, ~X, T => SU`. `definitions` lists the principles without
   a definition in Lean or a form for models of ZFC.
 
 A combination counts as realised only if a single Lean theorem gives one model with the whole of it.
@@ -354,42 +397,68 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 55216 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 47,640 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
-The table counts, for each of the other fourteen properties, the 101 assignments by what is proved in
-Lean: both values occur; only one value is possible; one value occurs and the other is not settled;
-neither is settled.
+For each further property, a profile can force a sign, admit witnesses of both
+signs, have a witness of one sign only, or have neither. The “Decided” column
+counts only profiles that force a sign. Run
+`uv run python -m topology_by_example.universes matrix --summary` to reproduce the table.
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 3 | 64 | 4 | 30 |
-| N | 37 | 26 | 27 | 11 |
-| K | 1 | 82 | 12 | 6 |
-| T | 2 | 86 | 7 | 6 |
-| A | 7 | 23 | 55 | 16 |
-| B | 0 | 0 | 49 | 52 |
-| J | 15 | 66 | 16 | 4 |
-| V | 15 | 34 | 15 | 37 |
-| I | 0 | 68 | 6 | 27 |
-| Hp | 8 | 22 | 50 | 21 |
-| F | 1 | 35 | 54 | 11 |
-| Mp | 10 | 26 | 57 | 8 |
-| Al | 10 | 65 | 18 | 8 |
-| Tr | 38 | 2 | 47 | 14 |
+| L | 9 | 64 | 5 | 23 |
+| N | 52 | 26 | 17 | 6 |
+| K | 13 | 82 | 2 | 4 |
+| T | 5 | 86 | 4 | 6 |
+| A | 44 | 23 | 28 (1†) | 6 |
+| B | 24 | 0 | 53 (1†) | 24 |
+| J | 27 | 66 | 4 | 4 |
+| V | 16 | 34 | 17 | 34 |
+| I | 0 | 68 | 7 | 26 |
+| Hp | 39 | 22 | 28 | 12 |
+| F | 58 | 35 | 6 | 2 |
+| Mp | 10 | 26 | 65 | 0 |
+| Al | 10 | 65 | 24 | 2 |
+| Tr | 77 | 2 | 18 | 4 |
+| Total | 384 | 599 | 278 (2†) | 153 |
 
-So 746 of the 1414 pairs of an assignment and a property are settled in Lean. Including the draft
-proofs which a second reader has confirmed brings the total to 963. A combination of all 27 properties
-needs all its values in one model. Only 5 of the 55216 are realised in this sense in Lean.
+The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
-Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml), have a record of longer attempts on
-both sides. The [audit of signed implications](universe-implications.md) lists the 104 implications
-still undecided by the Lean results, counting a contrapositive only once. Of these, 47 remain
-undecided even with the drafts. These gaps include questions on which little work has been done.
-The [triple audit](universe-implications.md#which-triples-are-missing) leaves 939 signed triples
+The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
+gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
+For 384 further pairs there are witnesses on both sides. In particular the
+[Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
+gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
+The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
+gives L in both random models with a small bounding number and no Souslin tree.
+[Ranked splitting](topological-models/handoff.md#splitting-with-countably-supported-codes)
+gives counterexamples to B in six more random extensions.
+This gives **983 settled pairs without a large cardinal hypothesis**.
+Of the remaining 431 pairs, 278 have a witness on one side and 153 have neither.
+A [common relation](topological-models/free-branches.md) gives $K,L$ together
+with $2^{\aleph_1}>\mathfrak c$.
+The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
+gives A and the [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
+gives ¬A, both with Martin's axiom. Only two one-sided results still use a supercompact cardinal.
+Including drafts checked by a second reader brings the total to 995.
+
+A combination of all 27 properties needs all its values in one model.
+Twenty-three of the 47,640 allowed assignments are realised in this sense in Lean.
+Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
+in which B fails.
+The [minimum clause basis](topological-models/basis.md) describes the current
+propositional constraints on these assignments.
+
+Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
+have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
+leaves 43 implications undecided by the Lean results, counting a contrapositive only once.
+Of these, 37 remain undecided even with the drafts. The
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 874 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
-Unfinished Lean work is described in [a separate note](universe-unfinished.md).
+The [handoff](topological-models/handoff.md) describes the next constructions and
+links to the relevant Lean modules.
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.

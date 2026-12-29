@@ -22,8 +22,8 @@ Otherwise the finite sets of nodes which are not free for any small enough condi
 set include all restrictions of `B`, so the hereditarily extendible ones among them form a
 nonempty promise. Adding this promise to `p` gives a contradiction.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -95,25 +95,81 @@ theorem mem_hull : ZFSet.pair β t ∈ hull V Z ↔ ZFSet.pair β t ∈ Z ∧
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact h
 
-/-- If all restrictions of `X` belong to `Z`, they are refined at all heights. -/
-theorem cut_mem_hull (hK : Model V θ K) (hP : nodes V ∈ K) (hZ : Z ∈ K)
-    (hX : ∀ d ∈ X, IsBranch V (Model.height V K) d) (hf : Set.Finite {x | x ∈ X})
-    (hT : ∀ T x, ZFSet.pair T x ∈ X → T ∈ K) (hβ : β ∈ Model.height V K)
-    (h : ∀ γ ∈ Model.height V K, β ⊆ γ → ZFSet.pair γ (cut V X γ) ∈ Z) :
+section
+
+variable {W : Set ZFSet.{u}} [TransitiveModel W]
+
+/-- Reflection of the height of a missing refinement, with the original domain of tuples. -/
+theorem cut_mem_hull_of_mem (hK : Model W θ K) (h₁ : aleph1In W = aleph1In V)
+    (hF : fins V ∈ K) (hZ : Z ∈ K)
+    (hX : ∀ d ∈ X, IsBranch V (Model.height W K) d) (hf : Set.Finite {x | x ∈ X})
+    (hβ : β ∈ Model.height W K) (hcK : cut V X β ∈ K)
+    (h : ∀ γ ∈ Model.height W K, β ⊆ γ → ZFSet.pair γ (cut V X γ) ∈ Z) :
     ZFSet.pair β (cut V X β) ∈ hull V Z := by
   refine mem_hull.mpr ⟨h β hβ fun _ h ↦ h, ?_⟩
   have hβK := (ZFSet.mem_inter.mp hβ).1
-  have hcK := model_cut_mem hK (funs_of_branch hX) hf hT hβK
   by_contra hn
   push Not at hn
   have hR : PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ ρ 1 ⊆ ρ 0 ∧ ∀ s ∈ ρ 2, ZFSet.pair (ρ 0) s ∈ ρ 3 →
       ¬ Above s (ρ 4)) :=
     (PureDelta0.subset 1 0).and (.ball 2 ((PureDelta0.pair_mem 1 0 4).imp
       (pureDelta0_above 0 5).not))
-  obtain ⟨γ, hγK, hγ, hβγ, hγs⟩ := hK.witness (hK.aleph1 hβK) hR [β, fins V, Z, cut V X β]
-    (by simp [hβK, hcK, hZ, model_finSubsets_mem hK hP]) (fun _ _ ↦ Iff.rfl) hn
-  exact hγs _ (cut_mem_fins (funs_of_branch hX) hf) (h γ (mem_height hγK hγ) hβγ)
+  have hω : aleph1In V ∈ K := h₁ ▸ hK.aleph1 hβK
+  obtain ⟨γ, hγK, hγ, hβγ, hγs⟩ := hK.witness hω hR [β, fins V, Z, cut V X β]
+    (by simp [hβK, hcK, hZ, hF]) (fun _ _ ↦ Iff.rfl) hn
+  exact hγs _ (cut_mem_fins (funs_of_branch hX) hf) (h γ (mem_height hγK (h₁.symm ▸ hγ)) hβγ)
     (above_cut hX hβ hβγ)
+
+/-- The pruned part of a family of old tuples is a promise on the old trees.
+The family itself can be new. -/
+theorem hull_isPromise (hsub : V ⊆ W) (h₁ : aleph1In W = aleph1In V) (hZ : Z ∈ W)
+    (hl : ∀ β t, ZFSet.pair β t ∈ Z → ∀ c ∈ t, Lev c β)
+    (hc : ∀ β t γ s, ZFSet.pair β t ∈ Z → ZFSet.pair γ s ∈ Z → Above s t → ∀ η ∈ aleph1In V,
+      β ⊆ η → η ⊆ γ → ZFSet.pair η (cut V s η) ∈ Z) :
+    IsPromise V (hull V Z) := by
+  intro β hβ t ht hz
+  obtain ⟨htZ, hex⟩ := mem_hull.mp hz
+  refine ⟨hl β t htZ, fun γ hγ hβγ ↦ ?_⟩
+  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := V) [γ, t] (by
+    simp [trans aleph1In_mem hγ, trans fins_mem ht])
+  have hγK := hk γ (by simp)
+  have htK := hk t (by simp)
+  obtain ⟨θ', K', hK', hk'⟩ := exists_model_list (V := W) [K, Z, fins V] (by
+    simp [hsub hK.elem.1, hZ, hsub fins_mem])
+  have hKK' := hK'.countable_subset (hk' K (by simp)) (HasInjectionIn.mono hK.elem.2.1 hsub)
+  have hδ : Model.height W K' ∈ aleph1In V := h₁ ▸ hK'.height_mem
+  have ho := isOrdinal_aleph1In.mem hδ
+  have hγδ : γ ∈ Model.height W K' := mem_height (hKK' hγK) (h₁.symm ▸ hγ)
+  obtain ⟨s, hs, hsZ, hst⟩ := hex _ hδ fun _ h ↦ ho.isTransitive _ hγδ (hβγ h)
+  have hsn := (mem_fins.mp hs).1
+  have hsB (d) (hd : d ∈ s) : IsBranch V (Model.height W K') d :=
+    isBranch_of_node hδ (hsn hd) (hl _ _ hsZ d hd)
+  have hsT (T x) (hd : ZFSet.pair T x ∈ s) : T ∈ K := by
+    obtain ⟨c, hc, S, y, rfl, _, _, h, rfl, -⟩ := hst _ hd
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
+    exact (hK.unpair (fins_subset hK htK ht hc)).1
+  have hcut := model_cut_mem hK (funs_of_branch hsB) (mem_fins.mp hs).2 hsT hγK
+  refine ⟨_, cut_mem_fins (funs_of_nodes hsn) (mem_fins.mp hs).2,
+    cut_mem_hull_of_mem hK' h₁ (hk' _ (by simp)) (hk' _ (by simp))
+      hsB (mem_fins.mp hs).2 hγδ (hKK' hcut) (fun η hη hγη ↦
+        hc β t _ s htZ hsZ hst η (h₁ ▸ (ZFSet.mem_inter.mp hη).2)
+          (fun _ h ↦ hγη (hβγ h)) (ho.isTransitive _ hη)), fun c hcs ↦ ?_⟩
+  obtain ⟨-, hcl, d, hd, hcd⟩ := mem_cut.mp hcs
+  obtain ⟨b, hb, hbd⟩ := hst d hd
+  exact ⟨b, hb, nodeLe_of_level (funs_of_nodes hsn) hd hbd hcd
+    ((hl β t htZ b hb).le.mono hβγ) hcl⟩
+
+end
+
+/-- If all restrictions of `X` belong to `Z`, they are refined at all heights. -/
+theorem cut_mem_hull (hK : Model V θ K) (hP : nodes V ∈ K) (hZ : Z ∈ K)
+    (hX : ∀ d ∈ X, IsBranch V (Model.height V K) d) (hf : Set.Finite {x | x ∈ X})
+    (hT : ∀ T x, ZFSet.pair T x ∈ X → T ∈ K) (hβ : β ∈ Model.height V K)
+    (h : ∀ γ ∈ Model.height V K, β ⊆ γ → ZFSet.pair γ (cut V X γ) ∈ Z) :
+    ZFSet.pair β (cut V X β) ∈ hull V Z := by
+  have hβK := (ZFSet.mem_inter.mp hβ).1
+  exact cut_mem_hull_of_mem hK rfl (model_finSubsets_mem hK hP) hZ hX hf hβ
+    (model_cut_mem hK (funs_of_branch hX) hf hT hβK) h
 
 /-- The extendible part of a family closed under restriction is a promise. -/
 theorem hull_mem_proms (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fins V))
@@ -124,34 +180,9 @@ theorem hull_mem_proms (hZV : Z ∈ V) (hZs : Z ⊆ ZFSet.prod (aleph1In V) (fin
       ∃ s ∈ ρ 2, ZFSet.pair γ s ∈ ρ 3 ∧ Above s t) :=
     .bex_pair 0 (.ball 3 ((PureDelta0.subset 2 0).imp (.bex 5
       ((PureDelta0.pair_mem 1 0 7).and (pureDelta0_above 0 2)))))
-  refine mem_proms.mpr ⟨sep_mem_of_definable ((hR.toDefinable1 (M := V) [aleph1In V, fins V, Z]
+  exact mem_proms.mpr ⟨sep_mem_of_definable ((hR.toDefinable1 (M := V) [aleph1In V, fins V, Z]
     (by simp [aleph1In_mem, fins_mem, hZV])).of_iff fun _ _ ↦ Iff.rfl) hZV,
-    fun _ h ↦ hZs (ZFSet.sep_subset h), fun β hβ t ht hz ↦ ?_⟩
-  obtain ⟨htZ, hex⟩ := mem_hull.mp hz
-  refine ⟨hl β t htZ, fun γ hγ hβγ ↦ ?_⟩
-  obtain ⟨θ, K, hK, hk⟩ := exists_model_list (V := V) [nodes V, Z, γ, β, t] (by
-    simp [nodes_mem, hZV, trans aleph1In_mem hγ, trans aleph1In_mem hβ, trans fins_mem ht])
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hk
-  obtain ⟨hPK, hZK, hγK, hβK, htK⟩ := hk
-  have hδ := hK.height_mem
-  have ho := isOrdinal_aleph1In.mem hδ
-  have hγδ := mem_height hγK hγ
-  obtain ⟨s, hs, hsZ, hst⟩ := hex _ hδ (ho.isTransitive _ (mem_height hβK hβ))
-  have hsn := (mem_fins.mp hs).1
-  have hsB (d) (hd : d ∈ s) : IsBranch V (Model.height V K) d :=
-    isBranch_of_node hδ (hsn hd) (hl _ _ hsZ d hd)
-  have hsT (T x) (hd : ZFSet.pair T x ∈ s) : T ∈ K := by
-    obtain ⟨c, hc, S, y, rfl, _, _, h, rfl, -⟩ := hst _ hd
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp h
-    exact (hK.unpair (fins_subset hK htK ht hc)).1
-  refine ⟨_, cut_mem_fins (funs_of_nodes hsn) (mem_fins.mp hs).2,
-    cut_mem_hull hK hPK hZK hsB (mem_fins.mp hs).2 hsT hγδ fun η hη hγη ↦
-      hc β t _ s htZ hsZ hst η (ZFSet.mem_inter.mp hη).2 (fun _ h ↦ hγη (hβγ h))
-        (ho.isTransitive _ hη), fun c hcs ↦ ?_⟩
-  obtain ⟨-, hcl, d, hd, hcd⟩ := mem_cut.mp hcs
-  obtain ⟨b, hb, hbd⟩ := hst d hd
-  exact ⟨b, hb, nodeLe_of_level (funs_of_nodes hsn) hd hbd hcd
-    ((hl β t htZ b hb).le.mono hβγ) hcl⟩
+    fun _ h ↦ hZs (ZFSet.sep_subset h), hull_isPromise (fun _ h ↦ h) rfl hZV hl hc⟩
 
 /-- The finite sets of nodes at height `β` refining `s` which are not free for any condition in
 `D` below `p` with nodes of height at most `β`. -/

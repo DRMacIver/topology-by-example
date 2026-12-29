@@ -10,6 +10,7 @@ public import TopologyByExample.Axioms.Independence.MartinAxiomAleph1
 public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.FillingAxiom.Axiom
 public import TopologyByExample.Forcing.UniverseSpectrum.Joint.FillingBook
+import TopologyByExample.Forcing.FillingAxiom.Relations
 import TopologyByExample.Forcing.Model.Naturals
 
 /-!
@@ -46,14 +47,6 @@ private theorem fills_def (o w f : ℕ) :
   PureFormula.all ((ball (w + 1) (bex (w + 2) ((mem 0 2).and (mem 1 0)))).imp
     (ball (o + 1) (bex (o + 2) ((mem 1 0).and (ball 0 (bex (w + 4) ((mem 0 4).and
       (pureDelta0_val (f + 5) 0 2 1)))))))).toPureFormula
-
-private theorem fillsRel_def (o w f X : ℕ) :
-    PureFormula (fun T : Set ZFSet.{u} ↦ fun ρ ↦ FillsRelAt T (ρ o) (ρ w) (ρ f) (ρ X)) :=
-  PureFormula.all ((ball (w + 1) (bex (w + 2) (bex (w + 3) ((mem 2 1).and
-    (pair_mem 1 0 3))))).imp
-    (ball (o + 1) (bex (o + 2) ((mem 1 0).and (bex (w + 3) (ball 1 (bex (w + 5) (bex (w + 6)
-      ((pair_mem 1 0 6).and ((pureDelta0_val (f + 7) 1 4 2).and
-        (pair_mem 3 0 (X + 7)))))))))))).toPureFormula
 
 private theorem preorder_def (w z X : ℕ) :
     PureDelta0 (fun ρ : ℕ → ZFSet.{u} ↦ PreorderAt (ρ w) (ρ z) (ρ X)) :=

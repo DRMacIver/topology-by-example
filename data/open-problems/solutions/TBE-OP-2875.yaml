@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2875
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WideGroups.op2875_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH take a sufficiently large direct sum of copies of ℚ × ℚ/ℤ as the second factor.
+  Independent cyclic subgroups furnish candidates for limits of all sequences. Simultaneous
+  approximation allows each selective ultrafilter to serve many equations, giving a
+  separating family of characters and a Hausdorff countably compact group topology on the
+  algebraic product. For groups of size at most 2^𝔠 the result was known, with a complement
+  of the same form (arXiv:1909.03340v2, Example 8.2). The ZFC question remains open.

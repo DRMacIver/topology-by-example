@@ -39,12 +39,9 @@ variable {M : CTM.{u}}
 
 variable (M) in
 /-- The stages which come two steps after a stage without a largest element. -/
-def thirds : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ γ ∈ β, (∀ w ∈ β, w = γ ∨ w ∈ γ) ∧
-    ∃ α ∈ γ, (∀ w ∈ γ, w = α ∨ w ∈ α) ∧ NoLast α) (aleph2In M.carrier)
+abbrev thirds : ZFSet.{u} := offsets M 2
 
-theorem thirds_mem : thirds M ∈ M.carrier :=
-  sep_mem_of_definable (by unfold NoLast; zfdef) aleph2In_mem
+theorem thirds_mem : thirds M ∈ M.carrier := offsets_mem M 2
 
 /-- The set `x` is the largest element of `y`. -/
 def Last (y x : ZFSet.{u}) : Prop := x ∈ y ∧ ∀ w ∈ y, w = x ∨ w ∈ x
@@ -58,11 +55,6 @@ theorem Last.unique {y x x' : ZFSet.{u}} (h : Last y x) (h' : Last y x') : x = x
 theorem last_succ (x : ZFSet.{u}) : Last (insert x x) x :=
   ⟨ZFSet.mem_insert _ _, fun _ h ↦ ZFSet.mem_insert_iff.mp h⟩
 
-/-- The largest element of a successor. -/
-theorem eq_of_last {γ γ' : ZFSet.{u}} (h : γ' ∈ insert γ γ)
-    (hm : ∀ w ∈ insert γ γ, w = γ' ∨ w ∈ γ') : γ' = γ :=
-  Last.unique ⟨h, hm⟩ (last_succ γ)
-
 theorem noLast_succ (x : ZFSet.{u}) : ¬ NoLast (insert x x) := fun h ↦ by
   obtain ⟨z, hz, hxz⟩ := h x (ZFSet.mem_insert _ _)
   rcases ZFSet.mem_insert_iff.mp hz with rfl | hz
@@ -71,41 +63,25 @@ theorem noLast_succ (x : ZFSet.{u}) : ¬ NoLast (insert x x) := fun h ↦ by
 
 theorem succ_succ_mem_thirds {α : ZFSet.{u}}
     (hs : insert (insert α α) (insert α α) ∈ aleph2In M.carrier) :
-    insert (insert α α) (insert α α) ∈ thirds M ↔ NoLast α := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨_, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw,
-      α, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw, h⟩⟩)
-  rintro ⟨γ, hγ, hm, α', hα', hm', h⟩
-  obtain rfl := eq_of_last hγ hm
-  obtain rfl := eq_of_last hα' hm'
-  exact h
+    insert (insert α α) (insert α α) ∈ thirds M ↔ NoLast α :=
+  (succ_mem_offsets hs 1).trans (succ_mem_nexts
+    (isOrdinal_aleph2In.isTransitive _ hs (ZFSet.mem_insert _ _)))
 
 /-- Above each stage there is a stage which is of none of the three kinds. -/
 theorem exists_free_stage {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) :
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∉ limits M ∧ β ∉ nexts M ∧ β ∉ thirds M := by
-  have hsub (x : ZFSet.{u}) : x ⊆ insert x x := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have h1 := insert_self_mem_aleph2In hα
-  have h2 := insert_self_mem_aleph2In h1
-  have h3 := insert_self_mem_aleph2In h2
-  exact ⟨_, h3, (hsub _).trans ((hsub _).trans (hsub _)), succ_notMem_limits, fun h ↦
-    noLast_succ _ ((succ_mem_nexts h3).mp h), fun h ↦
-      noLast_succ _ ((succ_succ_mem_thirds h3).mp h)⟩
+  obtain ⟨β, hβ, hs, ho, -⟩ := exists_offset hα 3
+  exact ⟨β, hβ, hs, (ho 0).not.mpr (by decide), (ho 1).not.mpr (by decide),
+    (ho 2).not.mpr (by decide)⟩
 
 variable (M) in
 /-- The stages which come three steps after a stage without a largest element. -/
-def fourths : ZFSet.{u} :=
-  ZFSet.sep (fun β ↦ ∃ γ ∈ thirds M, γ ∈ β ∧ ∀ w ∈ β, w = γ ∨ w ∈ γ) (aleph2In M.carrier)
+abbrev fourths : ZFSet.{u} := offsets M 3
 
-theorem fourths_mem : fourths M ∈ M.carrier := by
-  have h := thirds_mem (M := M)
-  exact sep_mem_of_definable (by zfdef) aleph2In_mem
+theorem fourths_mem : fourths M ∈ M.carrier := offsets_mem M 3
 
 theorem succ_mem_fourths {γ : ZFSet.{u}} (hs : insert γ γ ∈ aleph2In M.carrier) :
-    insert γ γ ∈ fourths M ↔ γ ∈ thirds M := by
-  refine ZFSet.mem_sep.trans ((and_iff_right hs).trans ⟨?_, fun h ↦
-    ⟨γ, h, ZFSet.mem_insert _ _, fun w hw ↦ ZFSet.mem_insert_iff.mp hw⟩⟩)
-  rintro ⟨γ', h, hγ, hm⟩
-  exact eq_of_last hγ hm ▸ h
+    insert γ γ ∈ fourths M ↔ γ ∈ thirds M := succ_mem_offsets hs 2
 
 /-- The model of an earlier stage is contained in the model of a later stage. -/
 theorem stage_mono {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}

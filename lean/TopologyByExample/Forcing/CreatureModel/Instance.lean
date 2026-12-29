@@ -17,8 +17,8 @@ import TopologyByExample.Forcing.CreatureQSet.Proper
 The poset of trees for the set of all levels and a set of indices given by a code is described by
 one formula in all models. So the properties of the posets of trees give splitting posets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -77,7 +77,7 @@ def fullPoset (D : Params M) (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆
   D.poset hN (omega_mem (M := N)) (target_mem (hN (aleph1In_mem (M := M))) hc hg)
 
 /-- The formula describes the order of the posets of trees. -/
-theorem fullOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
+theorem fullOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M D.guardWidth s)
     (N : Set ZFSet.{u}) [TransitiveModel N] (hN : M ⊆ N) {c g : ZFSet.{u}} (hc : c ∈ N)
     (hg : g ∈ N) {σ τ : ZFSet.{u}} (hσ : σ ∈ N) (hτ : τ ∈ N) :
     FullOn N (Iterand.assign (treeConsts D s) c g σ τ) ↔ (fullPoset D N hN hc hg).Le σ τ := by
@@ -102,13 +102,13 @@ theorem fullOn_iff (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s)
   · exact fun h ↦ ⟨∅, empty_mem N, rfl, h⟩
 
 /-- The posets of trees for all levels, given by a formula. -/
-def fullDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) : Iterand.Described M where
+def fullDescribed (D : Params M) : Iterand.Described M where
   form := FullOn
-  par := treeConsts D s
+  par := treeConsts D D.exists_guardWidth.choose
   X := D.full
   one := D.full
   pure := pure_fullOn
-  par_mem := treeConsts_mem D hs.mem
+  par_mem := treeConsts_mem D D.exists_guardWidth.choose_spec.mem
   X_mem := Params.full_mem
   one_mem := Params.full_mem
   one_subset := fun _ h ↦ h
@@ -116,7 +116,8 @@ def fullDescribed (D : Params M) {s : ZFSet.{u}} (hs : Width M Num.s' s) : Itera
   poset_one := fun _ _ _ _ _ _ _ ↦ rfl
   poset_subset := fun _ _ hN _ _ _ _ _ hp ↦
     ((Params.mem_conds hN).mp hp).2.elim (fun h ↦ h ▸ fun _ h ↦ h) fun h ↦ h.2.sub
-  form_iff := fun N _ hN _ _ hc hg _ hσ _ hτ ↦ fullOn_iff D hs N hN hc hg hσ hτ
+  form_iff := fun N _ hN _ _ hc hg _ hσ _ hτ ↦ fullOn_iff D D.exists_guardWidth.choose_spec
+    N hN hc hg hσ hτ
 
 end
 
@@ -124,8 +125,8 @@ end
 the widths and the bounds of their parameters. -/
 theorem exists_splittingPoset_fullDescribed {M : CTM.{u}} {D : Params M.carrier}
     (h : TreeFacts D) : ∃ F : SplittingPoset M, F.𝒲 = widths M.carrier ∧
-      F.𝓑 = CreatureQSet.Bound M.carrier ∧ F.x = D.x ∧
-        ∃ (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s), F.E = fullDescribed D hs := by
+      F.𝓑 = CreatureQSet.Bound M.carrier ∧ F.x = D.x ∧ F.s' = D.guardWidth ∧
+        F.E = fullDescribed D := by
   obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
   have hF := finSeqs_mem_of_mem (M := M.carrier) hω
@@ -137,12 +138,12 @@ theorem exists_splittingPoset_fullDescribed {M : CTM.{u}} {D : Params M.carrier}
     exact ⟨_, zfNat_mem_omega (n + 1), zfNat_mem_iff.mpr (Nat.lt_succ_self n)⟩⟩
   have h1 (n : ℕ) : 1 ≤ Num.s' n := (Nat.le_add_left 1 n).trans (Num.lt_s' n)
   exact ⟨{
-    E := fullDescribed D hs
+    E := fullDescribed D
     𝒲 := widths M.carrier
     𝓑 := CreatureQSet.Bound M.carrier
     P := Num.P
     s := Num.s
-    s' := Num.s'
+    s' := D.guardWidth
     c := Num.s'
     x := D.x
     small := fun t ht ↦ small_trans (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular
@@ -154,13 +155,13 @@ theorem exists_splittingPoset_fullDescribed {M : CTM.{u}} {D : Params M.carrier}
     bound_width := fun _ hb ↦ hb.1
     bound_pow := fun _ hb ↦ hb.pow
     bound_P := bound_P
-    width_s' := ⟨s, hs⟩
+    width_s' := D.exists_guardWidth
     width_c := ⟨s, hs⟩
     grows := grows_s'
     one_le_c := h1
     wide := wide_s'
-    one_le_s' := h1
-    mul_le := fun n ↦ (Num.s'_mul n).le
+    one_le_s' := D.one_le_guardWidth
+    mul_le := fun n ↦ (Nat.mul_le_mul_right _ (D.guardWidth_le n)).trans (Num.s'_mul n).le
     family := D.family
     avoiding := D.avoiding
     isPicIn := fun N hN _ _ hc hg ↦ h.isPicIn N hN omega_mem (hI N hN hc hg)
@@ -173,7 +174,7 @@ theorem exists_splittingPoset_fullDescribed {M : CTM.{u}} {D : Params M.carrier}
     splits := fun N hN _ _ hc hg h1 hx H hH ↦ by
       obtain ⟨Δ, hΔ, h'⟩ := h.splits N hN omega_mem (hI N hN hc hg) ⟨h1, hx⟩ hωi H hH
       exact ⟨Δ, hΔ, fun l hl ↦ (h'.2 l hl).mono fun j hj ↦ hj (zfNat_mem_omega j)⟩ },
-    rfl, rfl, rfl, s, hs, rfl⟩
+    rfl, rfl, rfl, rfl, rfl⟩
 
 /-- The posets of trees are splitting posets which localize functions for the widths and the bounds
 of their parameters. -/

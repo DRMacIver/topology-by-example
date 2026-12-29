@@ -13,8 +13,8 @@ public import TopologyByExample.Forcing.Principles.SmallHitting
 We state in a transitive model that every `ω`-hitting family has a hitting subfamily of size at most
 `ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -34,5 +34,15 @@ def HittingIn (M : Set ZFSet.{u}) (G : ZFSet.{u}) : Prop :=
 def SmallHittingSubfamiliesIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
   ∀ H ∈ M, (∀ B ∈ H, IsInfiniteSubOmega B) → OmegaHittingIn M H →
     ∃ G ∈ M, G ⊆ H ∧ HasInjectionIn M G (aleph1In M) ∧ HittingIn M G
+
+/-- No unbounded family of functions injects into `G`. -/
+def BelowBoundingIn (M : Set ZFSet.{u}) [TransitiveModel M] (G : ZFSet.{u}) : Prop :=
+  ∀ F ∈ M, IsUnboundedIn M F → ¬ HasInjectionIn M F G
+
+/-- Every `ω`-hitting family of infinite subsets of `ω` has a hitting subfamily of size less
+than `𝔟`. -/
+def HittingBelowBoundingIn (M : Set ZFSet.{u}) [TransitiveModel M] : Prop :=
+  ∀ H ∈ M, (∀ B ∈ H, IsInfiniteSubOmega B) → OmegaHittingIn M H →
+    ∃ G ∈ M, G ⊆ H ∧ BelowBoundingIn M G ∧ HittingIn M G
 
 end TopologyByExample.Forcing

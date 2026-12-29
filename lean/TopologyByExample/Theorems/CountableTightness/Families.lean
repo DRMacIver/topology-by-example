@@ -34,8 +34,8 @@ nonempty closed subset of `Y` has a point of countable character, so `Y` is sequ
 The second statement applies to `Y` and the basic sets contained in some `{g a > 0}`. So `Y` is not
 hereditarily separable.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -333,6 +333,21 @@ private theorem exists_basis (S : Set (OmegaOne → ℝ)) :
   obtain ⟨e⟩ := Cardinal.eq.mp hI
   exact ⟨B ∘ e.symm, by rwa [e.symm.surjective.range_comp]⟩
 
+/-- A normal space which is not hereditarily Lindelöf admits a right-separated
+sequence witnessed by continuous real functions. -/
+theorem exists_rightSeparated_functions {X : Type*} [TopologicalSpace X] [T4Space X]
+    (hL : ¬ HereditarilyLindelofSpace X) :
+    ∃ (x : OmegaOne → X) (f : OmegaOne → X → ℝ), (∀ i, Continuous (f i)) ∧
+      (∀ i, f i (x i) = 1) ∧ ∀ i j, i < j → f i (x j) = 0 := by
+  obtain ⟨x, V, hV, hxV, hsep⟩ :=
+    OpenProblems.Solutions.MooreLSpace.exists_rightSeparated_of_not_hereditarilyLindelofSpace' hL
+  have hf (a) : ∃ f : X → ℝ, Continuous f ∧ f (x a) = 1 ∧ ∀ y ∉ V a, f y = 0 := by
+    obtain ⟨f, hf0, hf1, -⟩ := exists_continuous_zero_one_of_isClosed (hV a).isClosed_compl
+      (isClosed_singleton (x := x a)) (disjoint_singleton_right.mpr fun h ↦ h (hxV a))
+    exact ⟨f, f.continuous, hf1 rfl, fun y hy ↦ hf0 hy⟩
+  choose f hf hf1 hf0 using hf
+  exact ⟨x, f, hf, hf1, fun a b hab ↦ hf0 a _ (hsep a b hab)⟩
+
 end SeparatedFamilies
 
 open SeparatedFamilies
@@ -346,13 +361,7 @@ theorem perfectlyNormalSpace_of_families (hP : CompactFamiliesPointed)
   suffices HereditarilyLindelofSpace X from
     perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
   by_contra hL
-  obtain ⟨x, V, hV, hxV, hsep⟩ :=
-    OpenProblems.Solutions.MooreLSpace.exists_rightSeparated_of_not_hereditarilyLindelofSpace' hL
-  have hf (a) : ∃ f : X → ℝ, Continuous f ∧ f (x a) = 1 ∧ ∀ y ∉ V a, f y = 0 := by
-    obtain ⟨f, hf0, hf1, -⟩ := exists_continuous_zero_one_of_isClosed (hV a).isClosed_compl
-      (isClosed_singleton (x := x a)) (disjoint_singleton_right.mpr fun h ↦ h (hxV a))
-    exact ⟨f, f.continuous, hf1 rfl, fun y hy ↦ hf0 hy⟩
-  choose f hf hf1 hf0 using hf
+  obtain ⟨x, f, hf, hf1, hf0⟩ := exists_rightSeparated_functions hL
   let F : X → OmegaOne → ℝ := fun y a ↦ f a y
   have hF : Continuous F := continuous_pi hf
   have hF' : Continuous (rangeFactorization F) := hF.subtype_mk _
@@ -370,6 +379,6 @@ theorem perfectlyNormalSpace_of_families (hP : CompactFamiliesPointed)
     (g := fun a y ↦ y.val a) (x := fun a ↦ rangeFactorization F (x a))
     (fun a ↦ (continuous_apply a).comp continuous_subtypeVal)
     (fun a ↦ by change 0 < f a (x a); rw [hf1]; exact one_pos)
-    fun a b hab ↦ hf0 a _ (hsep a b hab)))
+    hf0))
 
 end TopologyByExample

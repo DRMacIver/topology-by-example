@@ -5,15 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Cardinals.Reaching
 public import TopologyByExample.Forcing.IndependentSplitting.Quotient
 public import TopologyByExample.Forcing.Model.FunctionValues
 public import TopologyByExample.Forcing.OCAZFC.Reflect
+import TopologyByExample.Forcing.Cardinals.CountablePowers
 import TopologyByExample.Forcing.Square.Density
 
 /-!
 # Numbering the reals of an iteration by names
 
-Over a model `M` of GCH there are `ω₂` nice names for subsets of `ω` in finite support iterations of
+Over a model `M` of CH there are `ω₂` nice names for subsets of `ω` in finite support iterations of
 length `ω₂`. We fix an enumeration `E` of these names. Every sequence of length `ω₂` of subsets
 of `ω` in the extension is then given by a function from `ω₂` to `ω₂` in `M`: the sequence has one
 nice name, which is cut into names for its entries.
@@ -37,21 +39,6 @@ open Forcing Forcing.TransitiveModel Forcing.Book Forcing.MillerReflect Forcing.
 section Tests
 
 variable {M : Set ZFSet.{u}} [TransitiveModel M] {P Q : ZFSet.{u} → ZFSet.{u} → Prop}
-
-/-- A closure test on `ω₂`: a definable relation which is monotone in the second place and has
-large witnesses. -/
-structure ClosureTest (M : Set ZFSet.{u}) [TransitiveModel M]
-    (P : ZFSet.{u} → ZFSet.{u} → Prop) : Prop where
-  /-- The test is definable. -/
-  definable : Definable2 M P
-  /-- Each ordinal is tested positively by a larger one. -/
-  cofinal : ∀ x ∈ aleph2In M, ∃ y ∈ aleph2In M, x ∈ y ∧ P x y
-  /-- Larger ordinals test positively. -/
-  mono : ∀ x ∈ aleph2In M, ∀ y ∈ aleph2In M, ∀ z ∈ aleph2In M, y ∈ z → P x y → P x z
-
-/-- The ordinal `α` is a limit of ordinals which `α` tests positively. -/
-@[expose] def ClosedFor (P : ZFSet.{u} → ZFSet.{u} → Prop) (α : ZFSet.{u}) : Prop :=
-  ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ P γ α
 
 theorem ClosedFor.mono {α : ZFSet.{u}} (h : ClosedFor P α) (hPQ : ∀ γ ∈ α, P γ α → Q γ α) :
     ClosedFor Q α := fun β hβ ↦ let ⟨γ, h1, h2, h3⟩ := h β hβ; ⟨γ, h1, h2, hPQ γ h1 h3⟩
@@ -151,33 +138,26 @@ theorem pair_empty_mem_codeIndex (hn : n ∈ ZFSet.omega) : ZFSet.pair n ∅ ∈
   ZFSet.pair_mem_prod.mpr ⟨hn, mem_finSeqs.mpr ⟨zfNat 0, zfNat_mem_omega 0,
     fun _ h ↦ (ZFSet.notMem_empty _ h).elim, fun _ h ↦ (ZFSet.notMem_empty _ h).elim⟩⟩
 
-private theorem names_inj (hGCH : GCHIn M) : HasInjectionIn M (ocaNamesT M) (aleph2In M) := by
+private theorem names_inj (hCH : CHIn M) : HasInjectionIn M (ocaNamesT M) (aleph2In M) := by
   have h2 := aleph2In_mem (M := M)
   have hc := codeIndex_mem (M := M)
   have hD := fsDomain_mem h2
   have hK := cntSubsetsIn_mem hD
   have hW : ZFSet.omega.{u} ∈ M := omega_mem
   have hKi : HasInjectionIn M (cntSubsetsIn M (fsDomain M (aleph2In M))) (aleph2In M) :=
-    hasInjectionIn_cntSubsets_aleph2_of_gch hGCH hD (empty_mem_fsDomain h2)
-      hasInjectionIn_fsDomain_aleph2
+    size_countable_subsets 1 hCH hD hasInjectionIn_fsDomain_aleph2
   have hPi : HasInjectionIn M (ZFSet.prod codeIndex (cntSubsetsIn M (fsDomain M (aleph2In M))))
       (aleph2In M) :=
-    hasInjectionIn_trans (prod_mem hc hK) (prod_mem h2 h2) h2
-      (hasInjectionIn_prod_map hc hK h2 h2 (hasInjectionIn_trans hc hW h2
-        isCountableIn_codeIndex (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 2))) hKi)
-      (hasInjectionIn_card_prod_self h2 isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
-  have h0 : (∅ : ZFSet.{u}) ∈ cntSubsetsIn M (fsDomain M (aleph2In M)) :=
-    (mem_cntSubsetsIn hD).mpr ⟨empty_mem M, ZFSet.empty_subset _,
-      hasInjectionIn_of_subset (empty_mem M) (ZFSet.empty_subset _)⟩
+    size_product 2 hc hK (hasInjectionIn_trans hc hW h2 isCountableIn_codeIndex
+      (hasInjectionIn_of_subset hW (omega_subset_alephNatIn 2))) hKi
   refine hasInjectionIn_trans ocaNamesT_mem (cntSubsetsIn_mem (prod_mem hc hK)) h2
     (hasInjectionIn_of_subset ocaNamesT_mem fun r hr ↦ ?_)
-    (hasInjectionIn_cntSubsets_aleph2_of_gch hGCH (prod_mem hc hK)
-      (ZFSet.pair_mem_prod.mpr ⟨pair_empty_mem_codeIndex ZFSet.omega_zero, h0⟩) hPi)
+    (size_countable_subsets 1 hCH (prod_mem hc hK) hPi)
   obtain ⟨hrM, hrf⟩ := (mem_ocaNames hc).mp hr
   exact (mem_cntSubsetsIn (prod_mem hc hK)).mpr ⟨hrM, hrf.1, isCountableIn_ocaNamesT hr⟩
 
-/-- Under GCH the names can be enumerated in type `ω₂`. -/
-theorem exists_realNames (hGCH : GCHIn M) : ∃ E, RealNames M E := by
+/-- Under CH the names can be enumerated in type `ω₂`. -/
+theorem exists_realNames_of_ch (hCH : CHIn M) : ∃ E, RealNames M E := by
   have h2 := aleph2In_mem (M := M)
   have hc := codeIndex_mem (M := M)
   have h0 : ZFSet.prod codeIndex {∅} ∈ ocaNamesT M := by
@@ -188,9 +168,13 @@ theorem exists_realNames (hGCH : GCHIn M) : ∃ E, RealNames M E := by
     obtain rfl := ZFSet.mem_singleton.mp hv
     exact ZFSet.pair_mem_prod.mpr ⟨hk, (mem_cntSubsetsIn (fsDomain_mem h2)).mpr ⟨empty_mem M,
       ZFSet.empty_subset _, hasInjectionIn_of_subset (empty_mem M) (ZFSet.empty_subset _)⟩⟩
-  obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn ocaNamesT_mem h2 h0 (names_inj hGCH)
+  obtain ⟨E, hE, hEf, hEs⟩ := hasSurjectionIn_of_hasInjectionIn ocaNamesT_mem h2 h0 (names_inj hCH)
   exact ⟨E, hE, hEf, fun r hr ↦ let ⟨i, hi, h⟩ := hEs r hr
     ⟨i, hi, apply_eq_of_mem (isFunction_of_isFunc hEf) h⟩⟩
+
+/-- Under GCH the names can be enumerated in type `ω₂`. -/
+theorem exists_realNames (hGCH : GCHIn M) : ∃ E, RealNames M E :=
+  exists_realNames_of_ch (gchIn_implies_chIn hGCH)
 
 variable (hE : RealNames M E)
 
@@ -323,8 +307,8 @@ theorem RealNames.exists_code {h : ZFSet.{u}} (hh : h ∈ St hG B.index_top)
     have h1 := hN h2
     have h3 := powersetIn_mem (omega_mem (M := St hG B.index_top))
     exact sep_mem_of_definable (by zfdef) (hN hD)
-  obtain ⟨τ, hτ, -, hτv⟩ := exists_ocaNames_stage B.index_top (fun _ h ↦ h) (res_gen hG B.index_top)
-    hD hYm ZFSet.sep_subset
+  obtain ⟨τ, hτ, -, hτv⟩ := exists_ocaNames_stage (hBookM := B.mem) (hBookFunc := B.func)
+    B.index_top (fun _ h ↦ h) (res_gen hG B.index_top) hD hYm ZFSet.sep_subset
   obtain ⟨hτM, hτf⟩ := (mem_ocaNames hD).mp hτ
   have hd : Definable2 M.carrier (fun i η ↦ ∃ r ∈ ocaNamesT M.carrier, ZFSet.pair η r ∈ E ∧
       ∀ n ∈ (ZFSet.omega : ZFSet.{u}), ∀ v ∈ cntSubsetsIn M.carrier
@@ -396,8 +380,9 @@ theorem RealNames.realAt_stage (hα : α ∈ aleph2In M.carrier)
   simp only [realAt, ZFSet.mem_sep]
   refine and_congr_right fun hn ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
   have h1 := hs.mem_fsDomain codeIndex_mem hr hα (pair_empty_mem_codeIndex hn) ht
-  rw [mem_gs hG, mem_gs hG, and_iff_left h1,
-    and_iff_left (domain_mono B.index_top (B.index_lt hα) (B.index_subset (B.index_lt hα)) h1)]
+  rw [mem_gs hG, mem_gs hG]
+  have h2 := domain_mono B.index_top (B.index_lt hα) (B.index_subset (B.index_lt hα)) h1
+  exact (and_iff_left h1).trans (and_iff_left h2).symm
 
 /-- **Reals of a closed stage.** At a closed stage of uncountable cofinality the subsets of `ω`
 are given by the names with numbers below the stage. -/
@@ -410,8 +395,8 @@ theorem RealNames.exists_realAt_stage (hα : α ∈ aleph2In M.carrier)
   have hαs := B.index_subset (B.index_lt hα)
   have hY : ZFSet.sep (fun p ↦ ∃ n ∈ X, p = ZFSet.pair n ∅) codeIndex ∈ St hG (B.index_lt hα) :=
     sep_mem_of_definable (by zfdef) (ground_subset hG _ hc)
-  obtain ⟨r, hr, hrα, hrv⟩ := exists_ocaNames_stage (B.index_lt hα) hαs (res_gen hG (B.index_lt hα))
-    hc hY ZFSet.sep_subset
+  obtain ⟨r, hr, hrα, hrv⟩ := exists_ocaNames_stage (hBookM := B.mem) (hBookFunc := B.func)
+    (B.index_lt hα) hαs (res_gen hG (B.index_lt hα)) hc hY ZFSet.sep_subset
   obtain ⟨β, hβ, hs⟩ := exists_suppIn_of_countablyBounded hα hb hr hrα
   obtain ⟨γ, hγ, hβγ, h⟩ := hcl β hβ
   have hγo := isOrdinal_aleph2In.mem (hαs hγ)

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.MartinAxiom.Statement
 public import TopologyByExample.Forcing.RandomSouslin.Bounding.Uniform
 public import TopologyByExample.Forcing.RandomSouslin.Destroy
 
@@ -21,8 +22,8 @@ countable ordinals such that for each `a` in `A`, with probability at least one 
 member of `A` is related to `a`. As under the full axiom, this contradicts that the relation is
 forced to be a Souslin relation.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -36,12 +37,19 @@ open TransitiveModel MeasureTheory CanjarIteration
 /-- Martin's axiom for `ℵ₁`, restricted to the ccc posets which keep the family `B` unbounded. -/
 @[expose] def KeepingMartinAxiomIn (N : Set ZFSet.{u}) [TransitiveModel N] (B : ZFSet.{u}) : Prop :=
   ∀ Q : ForcingPoset N, HasCCC N Q → KeepsFamily N Q B → HasInjectionIn N Q.P (aleph1In N) →
-    ∀ 𝒟 ∈ N, HasInjectionIn N 𝒟 (aleph1In N) → (∀ D ∈ 𝒟, Q.IsDense D) →
-      ∃ H ∈ N, H ⊆ Q.P ∧ Q.one ∈ H ∧ (∀ p ∈ H, ∀ q ∈ Q.P, Q.Le p q → q ∈ H) ∧
-        (∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q) ∧ ∀ D ∈ 𝒟, ∃ p ∈ H, p ∈ D
+    HasFiltersFor N Q (aleph1In N)
 
 variable {M : CTM.{u}} {P : ForcingPoset M.carrier} (m : MeasureRep.{u, v} M.carrier P)
   {p₀ E : ZFSet.{u}}
+
+/-- The fragment of Martin's axiom needed here. Only the orders of finite sequences with
+thresholds are used. The instance for each such order may assume its standard properties. -/
+@[expose] def MeasureRep.ThresholdFilters : Prop :=
+  ∀ {p₀ E s} (h : IsForcedTransitive M P p₀ E) (hs : Adm m p₀ E s),
+    let Q := thresholdPoset m h.toIsForcedRelation s hs
+    HasCCC M.carrier Q → HasUniformFamilies M.carrier Q →
+      HasInjectionIn M.carrier Q.P (aleph1In M.carrier) →
+        HasFiltersFor M.carrier Q (aleph1In M.carrier)
 
 /-- The finite sequence `s` has a term with first coordinate `a`. -/
 private def HasPoint (a s : ZFSet.{u}) : Prop :=
@@ -128,8 +136,7 @@ private theorem acceptable_of_adm (h₀ : IsForcedRelation M P p₀ E) {s : ZFSe
 /-- The restricted axiom gives an unbounded set whose finite subsets are contained in ranges of
 acceptable sequences. -/
 private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : HasCCC M.carrier P)
-    {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) B)
-    (hu : Unbounded M.carrier (aleph1In M.carrier) B) (hMA : KeepingMartinAxiomIn M.carrier B) :
+    (hMA : m.ThresholdFilters) :
     ∃ A ∈ M.carrier, A ⊆ aleph1In M.carrier ∧ IsCofinalAleph1In M.carrier A ∧
       ∀ F : Finset ZFSet.{u}, (∀ a ∈ F, a ∈ A) → ∃ s, Acceptable m p₀ E s ∧ ∀ a ∈ F, a ∈ ran s := by
   classical
@@ -156,11 +163,8 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
   have hDd1 : Definable2 M.carrier (fun γ s ↦ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a) :=
     DefinablePred.bex' (P := fun a ρ ↦ HasPoint a (ρ 1) ∧ ρ 0 ∈ a) (.const hW)
       (DefinablePred.and (hpd.app (.var 0) (.var 2)) (DefinablePred.mem' (.var 1) (.var 0)))
-  let D (γ : ZFSet.{u}) := ZFSet.sep (fun s ↦ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a) Q.P
-  have hD (γ : ZFSet.{u}) (hγ : γ ∈ W) : D γ ∈ M.carrier :=
-    sep_mem' Q.P_mem (hDd1.app (.const (trans hW hγ)) (.var 0))
-  have hDd (γ : ZFSet.{u}) (hγ : γ ∈ W) : Q.IsDense (D γ) := by
-    intro r hr
+  have hDd (γ : ZFSet.{u}) (hγ : γ ∈ W) (r : ZFSet.{u}) (hr : r ∈ Q.P) :
+      ∃ s, Q.Le s r ∧ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a := by
     obtain ⟨hrA, hrs⟩ := hQm.mp hr
     obtain ⟨ξ, hξ, hγξ, p, -, hp, s, hsr, hsp⟩ := hbelow r ((thresholdPoset_le m h₁ heA).mpr
       ⟨hQ₀.mpr hrA, hs₁, hrs⟩) γ hγ
@@ -168,23 +172,8 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
     obtain ⟨-, -, hsp⟩ := (thresholdPoset_le m h₁ heA).mp hsp
     have hsQ : s ∈ Q.P := hQm.mpr ⟨hQ₀.mp hs, fun _ h ↦ hsr (hrs h)⟩
     obtain ⟨x, hx, t, ht, he⟩ := (pair_mem_pairSep.mp hp).2.2
-    exact ⟨s, ZFSet.mem_sep.mpr ⟨hsQ, ξ, hξ, ⟨x, hsp hx, t, ht, he⟩, hγξ⟩,
-      (thresholdPoset_le m h₁ hs₁A).mpr ⟨hsQ, hr, hsr⟩⟩
-  have hpw := powersetIn_mem (M := M.carrier) Q.P_mem
-  obtain ⟨φ, hφ, hφf, hφs⟩ := exists_selector_of_definable (M := M.carrier) hW hpw
-    (P := fun γ d ↦ ∀ s ∈ Q.P, s ∈ d ↔ ∃ a ∈ W, HasPoint a s ∧ γ ∈ a)
-    (DefinablePred.ball' (P := fun s ρ ↦ s ∈ ρ 1 ↔ ∃ a ∈ W, HasPoint a s ∧ ρ 0 ∈ a)
-      (.const Q.P_mem) (DefinablePred.iff (DefinablePred.mem' (.var 0) (.var 2))
-        (hDd1.app (.var 1) (.var 0)))) fun γ hγ ↦
-          ⟨D γ, (mem_powersetIn Q.P_mem).mpr ⟨hD γ hγ, ZFSet.sep_subset⟩, fun s hs ↦ by
-            rw [ZFSet.mem_sep, and_iff_right hs]⟩
-  have hφD (γ : ZFSet.{u}) (hγ : γ ∈ W) : apply φ γ = D γ := by
-    have h := ((mem_powersetIn Q.P_mem).mp (apply_mem_codomain hφf hγ)).2
-    ext s
-    rw [ZFSet.mem_sep]
-    exact ⟨fun h' ↦ ⟨h h', (hφs γ hγ s (h h')).mp h'⟩, fun h' ↦ (hφs γ hγ s h'.1).mpr h'.2⟩
-  have hφr (γ : ZFSet.{u}) (hγ : γ ∈ W) : D γ ∈ ran φ := mem_ran.mpr ⟨γ, hφD γ hγ ▸
-    pair_apply_mem (isFunction_of_isFunc hφf) (by rwa [dom_eq_of_isFunc hφf])⟩
+    exact ⟨s, (thresholdPoset_le m h₁ hs₁A).mpr ⟨hsQ, hr, hsr⟩,
+      ξ, hξ, ⟨x, hsp hx, t, ht, he⟩, hγξ⟩
   have hww : ZFSet.prod ZFSet.omega ZFSet.omega ∈ M.carrier := prod_mem omega_mem omega_mem
   have hpp : HasInjectionIn M.carrier (pointPairs M.carrier) W := by
     have hww' : HasInjectionIn M.carrier (ZFSet.prod ZFSet.omega ZFSet.omega) W :=
@@ -201,20 +190,14 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
         (hasInjectionIn_finSeqs_card hW isCardinalIn_aleph1In omega_subset_aleph1In
           (finSeqs_mem_of_mem hW)))
   have hccc := thresholdPoset_hasCCC m h₁ hs₁A hP
-  obtain ⟨H, hH, hHQ, h1H, -, hdir, hmeet⟩ := hMA Q hccc
-    (keepsFamily_of_hasUniformFamilies hB hinc hu hccc
-      (thresholdPoset_hasUniformFamilies m h₀ hs₁A hP)) hQsize (ran φ)
-    (ran_mem hφ) (hasInjectionIn_ran_of_func hW hφ hφf) fun d hd ↦ by
-      obtain ⟨γ, h⟩ := mem_ran.mp hd
-      have hγ := (ZFSet.pair_mem_prod.mp (hφf.1 h)).1
-      rw [← apply_eq_of_mem (isFunction_of_isFunc hφf) h, hφD γ hγ]
-      exact hDd γ hγ
+  have hfilters := hMA h₀ hs₁A hccc (thresholdPoset_hasUniformFamilies m h₀ hs₁A hP) hQsize
+  obtain ⟨H, hH, hHQ, h1H, -, hdir, hmeet⟩ := hfilters.exists_filter hW hW
+    (hasInjectionIn_of_subset hW fun _ h ↦ h) hDd1 hDd
   let A := ZFSet.sep (fun a ↦ ∃ s ∈ H, HasPoint a s) W
   have hA : A ∈ M.carrier := sep_mem' hW (DefinablePred.bex' (P := fun s ρ ↦ HasPoint (ρ 0) s)
     (.const hH) (hpd.app (.var 1) (.var 0)))
   refine ⟨A, hA, ZFSet.sep_subset, fun γ hγ ↦ ?_, fun F hF ↦ ?_⟩
-  · obtain ⟨s, hs, hsD⟩ := hmeet _ (hφr γ hγ)
-    obtain ⟨-, a, ha, has, hγa⟩ := ZFSet.mem_sep.mp hsD
+  · obtain ⟨s, hs, a, ha, has, hγa⟩ := hmeet γ hγ
     exact ⟨a, ZFSet.mem_sep.mpr ⟨ha, s, hs, has⟩, hγa⟩
   · have hmono {s r a : ZFSet.{u}} (h : ran s ⊆ ran r) (ha : HasPoint a s) :
         HasPoint a r := let ⟨x, hx, h'⟩ := ha; ⟨x, h hx, h'⟩
@@ -236,6 +219,17 @@ private theorem exists_unbounded (h₀ : IsForcedTransitive M P p₀ E) (hP : Ha
     obtain ⟨t, ht, hst⟩ := acceptable_of_adm m h₁ hsA
     exact ⟨t, ht, fun a ha ↦ hst a ((hasPoint_iff ((adm_iff m h₁).mp hsA).1).mp (h a ha))⟩
 
+/-- Filters for the threshold orders suffice to exclude Souslin trees in the extension. -/
+theorem MeasureRep.not_existsBinarySouslinTreeIn_of_thresholds (hP : HasCCC M.carrier P)
+    (hMA : m.ThresholdFilters) {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
+    ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier := fun h ↦ by
+  obtain ⟨p₀, hp₀, E, hE, hreg, hsou⟩ := exists_forced_transitive_relation M P hP hG h
+  have h₀ : IsForcedTransitive M P p₀ E :=
+    { mem_P := hp₀, mem := hE, regular := hreg, souslin := fun G' hG' h ↦ (hsou G' hG' h).1,
+      transitive := fun G' hG' h ↦ (hsou G' hG' h).2 }
+  obtain ⟨A, hA, hAs, hAu, hfin⟩ := exists_unbounded m h₀ hP hMA
+  exact h₀.false_of_unbounded_acceptable m hP hA hAs hAu hfin
+
 /-- Suppose that Martin's axiom for `ℵ₁` holds in `M` for the ccc posets which keep an increasing
 unbounded family of length `ω₁`. A generic extension of `M` by a ccc poset represented by sets of
 positive measure has no Souslin tree. -/
@@ -243,12 +237,8 @@ theorem MeasureRep.not_existsBinarySouslinTreeIn_of_keepingMartinAxiom (hP : Has
     {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hinc : Increasing (aleph1In M.carrier) B)
     (hu : Unbounded M.carrier (aleph1In M.carrier) B) (hMA : KeepingMartinAxiomIn M.carrier B)
     {G : Set ZFSet.{u}} (hG : IsGeneric P G) :
-    ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier := fun h ↦ by
-  obtain ⟨p₀, hp₀, E, hE, hreg, hsou⟩ := exists_forced_transitive_relation M P hP hG h
-  have h₀ : IsForcedTransitive M P p₀ E :=
-    { mem_P := hp₀, mem := hE, regular := hreg, souslin := fun G' hG' h ↦ (hsou G' hG' h).1,
-      transitive := fun G' hG' h ↦ (hsou G' hG' h).2 }
-  obtain ⟨A, hA, hAs, hAu, hfin⟩ := exists_unbounded m h₀ hP hB hinc hu hMA
-  exact h₀.false_of_unbounded_acceptable m hP hA hAs hAu hfin
+    ¬ ExistsBinarySouslinTreeIn (M.extend P hG).carrier :=
+  m.not_existsBinarySouslinTreeIn_of_thresholds hP (fun _ _ hc ht ↦
+    hMA _ hc (keepsFamily_of_hasUniformFamilies hB hinc hu hc ht)) hG
 
 end TopologyByExample.Forcing

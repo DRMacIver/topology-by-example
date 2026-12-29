@@ -23,8 +23,8 @@ The iterands which prolong the tower have the Laver property. For the other iter
 localization only for those bounds whose products below the elements of the last set of the tower
 are smaller than the numbers of colours.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -239,6 +239,81 @@ colours. -/
           LocalizesIn (widths M.carrier) 𝓑 (M.extend _ hK).carrier
             ((M.extend _ hK).extend _ hH).carrier
 
+/-- Outside the tower localise either for every class of bounds, or for
+those controlled by a last member of the tower. -/
+@[expose] def LocalizesOutside (S : CSIterSpec M (aleph2In M.carrier)) (E : ZFSet.{u}) : Prop :=
+  ∀ γ (hγ : γ ∈ aleph2In M.carrier), γ ∉ E → ∀ K
+    (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem _ hγ)) K) H
+    (hH : IsGeneric ((csIterStageQ M S hγ).eval hK) H),
+      (∀ 𝓑, LocalizesIn (widths M.carrier) 𝓑 (M.extend _ hK).carrier
+        ((M.extend _ hK).extend _ hH).carrier) ∨
+      ∃ δ ∈ γ, δ ∈ E ∧ (∀ ξ ∈ γ, ξ ∈ E → ξ ⊆ δ) ∧ ∀ 𝓑 : (ℕ → ℕ) → Prop,
+        (∀ b, 𝓑 b → ∀ᶠ i in Filter.atTop,
+          zfNat i ∈ coordSet (genericSet (P S (ZFSet.mem_insert_of_mem _ hγ)) K) δ →
+            ∏ t ∈ Finset.range i, b t ≤ Num.C i) →
+          LocalizesIn (widths M.carrier) 𝓑 (M.extend _ hK).carrier
+            ((M.extend _ hK).extend _ hH).carrier
+
+/-- The special case in which the tower always has a last member. -/
+theorem LocalizesBelow.outside (h : LocalizesBelow S E) : LocalizesOutside S E :=
+  fun γ hγ hn K hK H hH ↦ .inr (h γ hγ hn K hK H hH)
+
+namespace SelectiveSteps
+
+variable {O : ZFSet.{u}} (hS : SelectiveSteps S E O)
+
+include hS
+
+/-- At the stages in `E` the iterand prolongs the tower. -/
+theorem stage {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hβE : β ∈ E)
+    {K : Set ZFSet.{u}} (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem _ hβ)) K) :
+    Prolongs (M.extend _ hK) ((csIterStageQ M S hβ).eval hK)
+      (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem _ hβ)) K)) :=
+  hS.step β hβ hβE K hK (hS.selective β hβ hβE K hK)
+
+/-- The decoded sets are infinite. -/
+theorem coordSet_infinite {ξ γ : ZFSet.{u}} {hγ : γ ∈ insert (aleph2In M.carrier) _}
+    (hξγ : ξ ∈ γ) (hξE : ξ ∈ E) {G : Set ZFSet.{u}} (hG : IsGeneric (P S hγ) G) :
+    IsInfiniteSubOmega (coordSet (genericSet (P S hγ) G) ξ) := by
+  have hξ := csIter_subset_kappa S hγ hξγ
+  obtain ⟨H, hH, hP, -, -, he⟩ := exists_coord hS.toUsesSteps hG hξ hξE hξγ (hS.selective ξ hξ hξE)
+  exact he ▸ hP.inf _ hH
+
+/-- **Localization along a tower.** If the iterands outside `E` localize functions for the bounds
+given by the last set of the tower or without restrictions, then the last model localizes
+functions along each set of the tower. -/
+theorem capturesTower (hB : LocalizesOutside S E) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) : CapturesTower S E hG := by
+  intro ξ hξ hξE hs hJ
+  have hξs : ξ ∈ insert ξ ξ := ZFSet.mem_insert _ _
+  let 𝓑 := nextBounds (P S hs) (trans aleph2In_mem hξ) fun _ hG ↦
+    hS.coordSet_infinite hξs hξE hG
+  have hsub := csIter_subset_kappa S hs
+  have hstep : StepsLocalize (widths M.carrier) S hs 𝓑 := by
+    intro γ hγ hdγ K hK H hH
+    have hγ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hγ
+    have hξγ : ξ ∈ γ := hdγ hξs
+    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
+    by_cases hγE : γ ∈ E
+    · refine Localizes.localizesIn (fun c γ hc hg h1 X hX ↦ ?_) _ _
+      exact (hS.stage hγ hγE hK).laver H hH c γ ⟨hMK hc.mem, hc.func, hc.val⟩ hg h1 X (hMK hX)
+    rcases hB γ hγ hγE K hK H hH with h | ⟨δ, hδγ, hδE, hmax, h⟩
+    · exact h _
+    refine h _ fun b hb ↦ ?_
+    have hb : Bounding (coordSet (genericSet (P S hs) {p | p ∈ (P S hs).P ∧ p ∈ K}) ξ) b := hb
+    rw [coordSet_restrict hS.toUsesSteps hdγ hK hξ hξE hξs] at hb
+    exact hb.prod_le (coordSet_almostSubset hS.toUsesSteps (fun η hη hηE _ ↦ hS.selective η hη hηE)
+      hK hδγ hδE hξγ hξE (hmax ξ hξγ hξE))
+  have h := between_iteration (𝒲 := widths M.carrier) hS.proper _ (ZFSet.mem_insert _ _) _ hs 𝓑
+    hstep hsub G hG
+  obtain ⟨γ, hγ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
+  have hc := coordSet_restrict (hδ := hs) hS.toUsesSteps hsub hG hξ hξE hξs
+  rw [← hc]
+  refine .of_localizesIn h (hS.coordSet_infinite hξs hξE hJ) hγ grows_s'
+    (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' fun b hb ↦ ⟨0, hb⟩
+
+end SelectiveSteps
+
 variable {O : ZFSet.{u}} (hS : UsesSteps S E O) (hE : SpacedBy (aleph2In M.carrier) E O)
 
 include hS hE
@@ -248,47 +323,20 @@ theorem UsesSteps.stage {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier) (hβE
     {K : Set ZFSet.{u}} (hK : IsGeneric (P S (ZFSet.mem_insert_of_mem _ hβ)) K) :
     Prolongs (M.extend _ hK) ((csIterStageQ M S hβ).eval hK)
       (tower (M.extend _ hK).carrier E (genericSet (P S (ZFSet.mem_insert_of_mem _ hβ)) K)) :=
-  hS.step β hβ hβE K hK (selectiveAt hS hE β hβ hβE K hK)
+  (hS.of_spaced hE).stage hβ hβE hK
 
 /-- The decoded sets are infinite. -/
 theorem coordSet_infinite {ξ γ : ZFSet.{u}} {hγ : γ ∈ insert (aleph2In M.carrier) _}
     (hξγ : ξ ∈ γ) (hξE : ξ ∈ E) {G : Set ZFSet.{u}} (hG : IsGeneric (P S hγ) G) :
-    IsInfiniteSubOmega (coordSet (genericSet (P S hγ) G) ξ) := by
-  have hξ := csIter_subset_kappa S hγ hξγ
-  obtain ⟨H, hH, hP, -, -, he⟩ := exists_coord hS hG hξ hξE hξγ (selectiveAt hS hE ξ hξ hξE)
-  exact he ▸ hP.inf _ hH
+    IsInfiniteSubOmega (coordSet (genericSet (P S hγ) G) ξ) :=
+  (hS.of_spaced hE).coordSet_infinite hξγ hξE hG
 
 /-- **Localization along a tower.** If the iterands outside `E` localize functions for the bounds
 given by the last set of the tower, then the last model localizes functions along each set of the
 tower. -/
 theorem capturesTower (hB : LocalizesBelow S E) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) : CapturesTower S E hG := by
-  intro ξ hξ hξE hs hJ
-  have hξs : ξ ∈ insert ξ ξ := ZFSet.mem_insert _ _
-  let 𝓑 := nextBounds (P S hs) (trans aleph2In_mem hξ) fun G hG ↦
-    coordSet_infinite hS hE hξs hξE hG
-  have hsub := csIter_subset_kappa S hs
-  have hstep : StepsLocalize (widths M.carrier) S hs 𝓑 := by
-    intro γ hγ hdγ K hK H hH
-    have hγ' := ZFSet.mem_insert_of_mem (aleph2In M.carrier) hγ
-    have hξγ : ξ ∈ γ := hdγ hξs
-    have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-    by_cases hγE : γ ∈ E
-    · refine Localizes.localizesIn (fun c γ hc hg h1 X hX ↦ ?_) _ _
-      exact (hS.stage hE hγ hγE hK).laver H hH c γ ⟨hMK hc.mem, hc.func, hc.val⟩ hg h1 X (hMK hX)
-    · obtain ⟨δ, hδγ, hδE, hmax, h⟩ := hB γ hγ hγE K hK H hH
-      refine h _ fun b hb ↦ ?_
-      have hb : Bounding (coordSet (genericSet (P S hs) {p | p ∈ (P S hs).P ∧ p ∈ K}) ξ) b := hb
-      rw [coordSet_restrict hS hdγ hK hξ hξE hξs] at hb
-      exact hb.prod_le (coordSet_almostSubset hS (fun η hη hηE _ ↦ selectiveAt hS hE η hη hηE) hK
-        hδγ hδE hξγ hξE (hmax ξ hξγ hξE))
-  have h := between_iteration (𝒲 := widths M.carrier) hS.proper _ (ZFSet.mem_insert _ _) _ hs 𝓑
-    hstep hsub G hG
-  obtain ⟨γ, hγ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
-  have hc := coordSet_restrict (hδ := hs) hS hsub hG hξ hξE hξs
-  rw [← hc]
-  refine .of_localizesIn h (coordSet_infinite hS hE hξs hξE hJ) hγ grows_s'
-    (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' fun b hb ↦ ⟨0, hb⟩
+    (hG : IsGeneric (P S (ZFSet.mem_insert _ _)) G) : CapturesTower S E hG :=
+  (hS.of_spaced hE).capturesTower hB.outside hG
 
 end Iteration
 

@@ -1,17 +1,33 @@
 problem_id: TBE-OP-0048
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0048
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 270
-notes: >-
-  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
-  The one-point compactification is a countably tight compact Hausdorff space that fails
-  sequentiality at infinity. Diamond implies CH and supplies the witness. This gives only
-  the consistent direction of the implication and does not derive the example from CH
-  alone.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0048
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 270
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      The one-point compactification is a countably tight compact Hausdorff space that fails
+      sequentiality at infinity. Diamond implies CH and supplies the witness. This gives only
+      the consistent direction of the implication and does not derive the example from CH
+      alone.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.not_mooreMrowkaExample
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.consistent
+    points: 270
+    notes: >-
+      In the GCH ladder model the splitting and sequentially compact point principles make every
+      countably tight compact Hausdorff space first sequentially compact and then sequential.
+      This gives the CH countermodel to the implication, completing independence with the
+      diamond example.

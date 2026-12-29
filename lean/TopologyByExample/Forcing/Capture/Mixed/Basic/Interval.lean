@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.All
+public import TopologyByExample.Forcing.NoNewReals.Chain
+public import TopologyByExample.Forcing.Proper.CountableGeneric
 
 /-!
 # The interval assertion for towers of models

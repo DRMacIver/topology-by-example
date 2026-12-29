@@ -11,6 +11,7 @@ import TopologyByExample.Forcing.CanjarQSet.Model
 import TopologyByExample.Forcing.MartinAxiom.CentredModel
 import TopologyByExample.Forcing.FSRandom.Bounding
 import TopologyByExample.Forcing.HechlerQSet.Model
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.CreatureQSets
 import TopologyByExample.Forcing.JointProfiles.FiniteSupport
 import TopologyByExample.Forcing.JointProfiles.NoPartition
@@ -516,20 +517,6 @@ theorem realised_qSet_measured_noSouslin_continuum : ∃ N : CTM.{u},
   obtain ⟨_, _, _, _, _, _, _, hc, h⟩ := exists_qSet_measured.{u} true
   exact ⟨_, h, hc⟩
 
-/-- If `cov(ℳ) > ℵ₁`, then the other invariants determine the profile with an uncountable
-`Q`-set. -/
-private theorem exists_qSet_of_covering {s b n sh : Bool} (N : CTM.{u})
-    (hc : ContinuumEqAleph2In N.carrier) (hQ : ExistsQSetIn N.carrier)
-    (ht : TowerNumberEqAleph1In N.carrier) (hcov : ¬ MeagreCoveringEqAleph1In N.carrier)
-    (hs : s ↔ SplittingNumberEqAleph1In N.carrier) (hb : b ↔ ¬ BoundingNumberEqAleph1In N.carrier)
-    (hn : n ↔ ¬ MeagreUniformityEqAleph1In N.carrier)
-    (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn N.carrier) :
-    ∃ N : CTM.{u}, (withQSet s b true true n false false sh).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier :=
-  ⟨N, (InvariantValues.of_large hs hb (iff_of_true rfl hcov) hn
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withQSet hc hQ ht hT, hc⟩
-
 /-- `𝔰, 𝔟, non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and a
 Souslin tree. -/
 theorem realised_qset_tree_continuum : ∃ N : CTM.{u},
@@ -537,12 +524,9 @@ theorem realised_qset_tree_continuum : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, hQ, hcov, hn, hT⟩ := exists_ctm_qset_souslinTree.{u}
   have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  exact exists_qSet_of_covering N hc hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hcov
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hT))
+  exact ⟨N, (InvariantValues.of_small_uniformity hn hcov).holds_withQSet hc hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb)
+    (iff_of_false Bool.false_ne_true (not_not_intro hT)), hc⟩
 
 /-- `𝔰, 𝔟, non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and no
 Souslin trees. -/
@@ -551,12 +535,9 @@ theorem realised_qset_noTree_continuum : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, hQ, hcov, hn, hT⟩ := exists_ctm_qset_not_souslinTree.{u}
   have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
-  exact exists_qSet_of_covering N hc hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hcov
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (iff_of_true rfl hT)
+  exact ⟨N, (InvariantValues.of_small_uniformity hn hcov).holds_withQSet hc hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb)
+    (iff_of_true rfl hT), hc⟩
 
 /-- `𝔰, 𝔟 = ℵ₁` and `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and a
 Souslin tree. -/
@@ -578,9 +559,7 @@ theorem realised_tower_qset_tree_continuum : ∃ N : CTM.{u},
     (withQSet false true true true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, ht, hs, hb, hcov, hQ, hT⟩ := Tower.exists_ctm_qset.{u} (false = true)
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact exists_qSet_of_covering N hc hQ ht hcov
-    (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb) (iff_of_true rfl hn) hT
+  exact ⟨N, (InvariantValues.of_allLarge hs hb hcov).holds_withQSet hc hQ ht hT, hc⟩
 
 /-- `𝔰 = ℵ₁` and `𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and a
 Souslin tree. -/
@@ -588,9 +567,8 @@ theorem realised_hechler_qset_tree_continuum : ∃ N : CTM.{u},
     (withQSet true true true true true false false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, hs, hb, hcov, hQ, hT⟩ := Avoid.exists_ctm_qset.{u} (false = true)
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact exists_qSet_of_covering N hc hQ (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs)
-    hcov (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hn) hT
+  exact ⟨N, (InvariantValues.of_hechler hs hb hcov).holds_withQSet hc hQ
+    (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) hT, hc⟩
 
 /-- `𝔟 = ℵ₁` and `𝔰, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and a
 Souslin tree. -/
@@ -599,11 +577,8 @@ theorem realised_qset_largeSplitting_tree_continuum : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, hQ, hcov, hb, hs, hT⟩ :=
     CanjarQSet.exists_ctm_qset_largeSplitting.{u} (false = true)
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  exact exists_qSet_of_covering N hc hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hcov
-    (iff_of_false Bool.false_ne_true hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hn) hT
+  exact ⟨N, (InvariantValues.of_canjar hs hb hcov).holds_withQSet hc hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hT, hc⟩
 
 /-- `𝔰, 𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and no Souslin
 trees. -/
@@ -611,9 +586,7 @@ theorem realised_tower_qset_noTree_continuum : ∃ N : CTM.{u},
     (withQSet false true true true true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, ht, hs, hb, hcov, hQ, hT⟩ := Tower.exists_ctm_qset.{u} (true = true)
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact exists_qSet_of_covering N hc hQ ht hcov
-    (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hb) (iff_of_true rfl hn) hT
+  exact ⟨N, (InvariantValues.of_allLarge hs hb hcov).holds_withQSet hc hQ ht hT, hc⟩
 
 /-- `𝔰 = ℵ₁` and `𝔟, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and no
 Souslin trees. -/
@@ -621,9 +594,8 @@ theorem realised_hechler_qset_noTree_continuum : ∃ N : CTM.{u},
     (withQSet true true true true true false false true).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, hs, hb, hcov, hQ, hT⟩ := Avoid.exists_ctm_qset.{u} (true = true)
-  have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
-  exact exists_qSet_of_covering N hc hQ (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs)
-    hcov (iff_of_true rfl hs) (iff_of_true rfl hb) (iff_of_true rfl hn) hT
+  exact ⟨N, (InvariantValues.of_hechler hs hb hcov).holds_withQSet hc hQ
+    (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hs) hT, hc⟩
 
 /-- `𝔟 = ℵ₁` and `𝔰, 𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with `𝔠 = 2^ℵ₁ = ℵ₂`, an uncountable `Q`-set and no
 Souslin trees. -/
@@ -632,11 +604,8 @@ theorem realised_qset_largeSplitting_noTree_continuum : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier := by
   obtain ⟨N, hc, -, hQ, hcov, hb, hs, hT⟩ :=
     CanjarQSet.exists_ctm_qset_largeSplitting.{u} (true = true)
-  have hn := mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs
-  exact exists_qSet_of_covering N hc hQ
-    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hcov
-    (iff_of_false Bool.false_ne_true hs) (iff_of_false Bool.false_ne_true (not_not_intro hb))
-    (iff_of_true rfl hn) hT
+  exact ⟨N, (InvariantValues.of_canjar hs hb hcov).holds_withQSet hc hQ
+    (boundingNumberEqAleph1In_implies_towerNumberEqAleph1In hb) hT, hc⟩
 
 /-- Martin's axiom at `ℵ₁` and `𝔠 = ℵ₂`. -/
 theorem realised_martinAxiom_continuum : ∃ N : CTM.{u},

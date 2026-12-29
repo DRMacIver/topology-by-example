@@ -48,59 +48,6 @@ open CreatureQSet hiding Avoiding
 
 variable {M : CTM.{u}} {b k : ZFSet.{u}}
 
-/-! ### The iterands at the stages without a task -/
-
-section Fillers
-
-variable {A R S : CSIterSpec M (aleph2In M.carrier)}
-
-/-- If the iterands of `R` are used at the stages with the empty set as value, then they are used at
-arbitrarily late stages. -/
-theorem UsesAtEmpty.cofinally (h : UsesAtEmpty b S R) (hB : IsBookkeeping M b)
-    {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop} (hR : Supplies R Φ) : Cofinally S Φ := by
-  intro α hα
-  obtain ⟨β, hβ, hαβ, hβb⟩ := hB.2 ∅ small_empty α hα
-  exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h β hβ hβb).stage hR hβ hK⟩
-
-/-- **Iterations with or without Souslin trees.** Suppose that the iterands of `R` can be used at
-the stages without a task, also together with Souslin trees, and that no iterand destroys a Souslin
-tree. Then there is a generic extension with a Souslin tree, and there is one without Souslin trees
-if the trees are used as iterands. In both cases the iterands of `R` are used at the stages with the
-empty set as value, and the iterands at the stages without a task have each property shared by the
-trees and the iterands of `R`. The argument `sh` chooses between the two iterations. -/
-theorem exists_filler {P : CSIterSpec M (aleph2In M.carrier) → Prop}
-    (hM : IsGround M.carrier false) (hb : b ∈ M.carrier) (hB : IsBookkeeping M b) (hR : P R)
-    (hRt : ∀ k (hk : k ∈ M.carrier), P (withTrees hb hk R))
-    (hAll : ∀ T, P T → AllPic (mix A T (tasks_mem hb)))
-    (hs : ∀ T, P T → (csIterPoset M (mix A T (tasks_mem hb)) (ZFSet.mem_insert _ _)).P ⊆
-      PartitionForcing.Small M.carrier)
-    (hS : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
-      (hK : IsGeneric (csIterPoset M (mix A R (tasks_mem hb)) (ZFSet.mem_insert_of_mem _ hγ)) K),
-      PreservesSouslin (M.extend _ hK) ((csIterStageQ M (mix A R (tasks_mem hb)) hγ).eval hK))
-    (sh : Bool) :
-    ∃ T, P T ∧ UsesAtEmpty b (mix A T (tasks_mem hb)) R ∧
-      (∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop, Supplies R Φ →
-        (∀ k (hk : k ∈ M.carrier), Supplies (treeSpec M hk hb) Φ) → Supplies T Φ) ∧
-      ∃ G, ∃ hG : IsGeneric (csIterPoset M (mix A T (tasks_mem hb)) (ZFSet.mem_insert _ _)) G,
-        (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
-  cases sh
-  · obtain ⟨G, hG, -⟩ := exists_generic M
-      (csIterPoset M (mix A R (tasks_mem hb)) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-    exact ⟨R, hR, fun _ ↦ sameStage_tasks hb hB, fun _ h _ ↦ h, G, hG,
-      iff_of_false Bool.false_ne_true (not_not_intro (existsSouslinTree_of_stages hM (hAll R hR)
-        hS hG))⟩
-  · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
-    have hT := hRt k hk
-    obtain ⟨G, hG, -⟩ := exists_generic M
-      (csIterPoset M (mix A (withTrees hb hk R) (tasks_mem hb)) (ZFSet.mem_insert _ _))
-      (ForcingPoset.one_mem_P _)
-    exact ⟨_, hT, fun _ hβ h ↦ (sameStage_tasks hb hB hβ h).trans
-        (sameStage_withTrees hb hk hB hβ h), fun _ h h' ↦ supplies_withTrees hb hk (h' k hk) h, G,
-      hG, iff_of_true rfl (not_existsBinarySouslinTreeIn_of_trees hb hk hkf (hAll _ hT) hM.ch
-        (hs _ hT) (usesTrees_mix hb hk (isFunction_of_isFunc hB.1)) hB.1 hB.2 hG)⟩
-
-end Fillers
-
 /-! ### Splitting posets -/
 
 section Splitting
@@ -215,12 +162,7 @@ theorem exists_filler (hM : Forcing.IsGround M.carrier false) (hB : IsBookkeepin
         (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by
   refine Forcing.exists_filler hM hb hB hR (fun _ hk ↦ companion_withTrees hb hk hR)
     (fun _ hT ↦ hT.allPic D.ground hb) (fun _ hT ↦ hT.small_conditions D.ground hb hM.ch)
-    (fun γ hγ K hK ↦ ?_) sh
-  have hc := catching hb hR (ZFSet.mem_insert_of_mem _ hγ) hK
-  by_cases hs : γ ∈ tasks M b
-  · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (supplies_code D.ground hb) hγ hs hK
-    exact (congrArg (PreservesSouslin _) he).mpr (preservesSouslin_codePoset D.ground hN hY hc)
-  · exact mix_of_notMem _ hS hγ hs hK
+    (preservesSouslin hb hR hS) sh
 
 variable {D} {G : Set ZFSet.{u}} {sh : Bool}
 
@@ -404,8 +346,8 @@ variable {sh} in
 theorem LaverAlternation.IsAlternation.holds {F : SplittingPoset M}
     {S : CSIterSpec M (aleph2In M.carrier)} (hS : LaverAlternation.IsAlternation F S)
     (hCH : CHIn M.carrier) {U : ZFSet.{u} → Set ℕ} {D : Params M.carrier}
-    (hD : MeasuredModel.IsMeasured M U D) {s : ZFSet.{u}} {hs : Width M.carrier Num.s' s}
-    (hF : F.E = fullDescribed D hs) {G : Set ZFSet.{u}}
+    (hD : MeasuredModel.IsMeasured M U D)
+    (hF : F.E = fullDescribed D) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
     (hT : sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) :
     ContinuumEqAleph2In (M.extend _ hG).carrier ∧
@@ -429,7 +371,7 @@ theorem exists_qSet_measured :
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       (withQSet true true true false true true false sh).Holds (M.extend _ hG).carrier := by
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
+  obtain ⟨U, D, F, hD, hF⟩ := MeasuredModel.exists_isMeasured hM.ch
   obtain ⟨b, hb, hB⟩ := PartitionForcing.exists_book (hM.gch rfl)
   obtain ⟨T, -, hS, -, hT⟩ := F.exists_alternation sh hM hb hB
   obtain ⟨G, hG, -⟩ := exists_generic M (csIterPoset M _ (ZFSet.mem_insert _ _))

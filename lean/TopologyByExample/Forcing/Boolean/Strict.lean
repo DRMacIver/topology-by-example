@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Cohen.NotCH
-import TopologyByExample.Forcing.Square.Closure
+public import TopologyByExample.Forcing.Cohen.Poset
+public import TopologyByExample.Forcing.Souslin.Poset
 
 /-!
 # Strictness from incompatible refinements
@@ -84,5 +84,22 @@ theorem cohenPoset_splits {M : Set ZFSet.{u}} [TransitiveModel M] {κ α : ZFSet
   exact Nat.zero_ne_one (zfNat_injective (hrf.2 a _ _
     (((cohenPoset_le_iff hκ).mp hr0).2.2 (ZFSet.mem_insert _ _))
     (((cohenPoset_le_iff hκ).mp hr1).2.2 (ZFSet.mem_insert _ _))))
+
+/-- The two one-step extensions of a node of a binary Souslin tree are incompatible. -/
+theorem souslinTreePoset_splits {M : Set ZFSet.{u}} [TransitiveModel M] {S : ZFSet.{u}}
+    (hS : S ∈ M) (ht : IsBinarySouslinTreeIn M S) : (souslinTreePoset S hS ht).Splits := by
+  intro p hp
+  let q (i : ℕ) := insert (ZFSet.pair (dom p) (zfNat.{u} i)) p
+  have hq (i : ℕ) (hi : i < 2) : (souslinTreePoset S hS ht).Le (q i) p :=
+    (souslinTreePoset_le_iff hS ht).mpr
+      ⟨ht.2.2.2.1 p hp _ (zfNat_mem_iff.mpr hi), hp, fun _ h ↦ ZFSet.mem_insert_of_mem _ h⟩
+  have h0 := hq 0 (by decide)
+  have h1 := hq 1 (by decide)
+  refine ⟨q 0, h0.mem_left, q 1, h1.mem_left, h0, h1, ?_⟩
+  rintro ⟨r, hr, hr0, hr1⟩
+  obtain ⟨_, _, hf⟩ := ht.1 r hr
+  exact Nat.zero_ne_one (zfNat_injective ((isFunction_of_isFunc hf).2 (dom p) _ _
+    (((souslinTreePoset_le_iff hS ht).mp hr0).2.2 (ZFSet.mem_insert _ _))
+    (((souslinTreePoset_le_iff hS ht).mp hr1).2.2 (ZFSet.mem_insert _ _))))
 
 end TopologyByExample.Forcing

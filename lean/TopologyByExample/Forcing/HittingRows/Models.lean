@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Principles.SmallHitting
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.BoundedLocalization.Models
 import TopologyByExample.Forcing.HittingRows.Iteration
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.MillerModels.GroupingModels
 import TopologyByExample.Forcing.ProperPreservation.SplittingSteps
@@ -78,13 +79,9 @@ theorem exists_hechler_countableSupport_tree (power : Bool) :
     (fun γ hγ K hK H hH hTK ↦ (supplies_hechler_preservesSouslin _ _).stage γ hγ K hK H hH T
       (subset_genericExtension _ hK.one_mem hT) hTK) hT hTS _ (ZFSet.mem_insert _ _) G hG
   have hv : InvariantValues (M.extend _ hG).carrier true true true true true false false :=
-    .of_large (iff_of_true rfl (csIter_splittingNumberEqAleph1In hCH hAll.proper
-        isLimitOrdinal_aleph2In.2.2 (supplies_hechler_rowPreservingFor _ _).stage
-        (ZFSet.mem_insert _ _) hG))
-      (iff_of_true rfl hb) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_hechler
+      (csIter_splittingNumberEqAleph1In hCH hAll.proper isLimitOrdinal_aleph2In.2.2
+      (supplies_hechler_rowPreservingFor _ _).stage (ZFSet.mem_insert _ _) hG) hb hcov
   obtain ⟨N, hN, h⟩ := UniverseProfile.exists_withTree_of_power power _
     (hv.cell_withTree true hc
       (iff_of_true rfl (hAll.not_powerAleph1EqContinuumIn hCH hG (hM.large rfl))))

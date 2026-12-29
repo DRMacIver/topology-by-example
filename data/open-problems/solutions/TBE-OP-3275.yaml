@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3275
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeLift.op3275
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under the continuum hypothesis the product measure on the cube of weight ℵ₁ has a strong
+  Baire lifting. Each Baire set depends on countably many coordinates, and the symmetry of
+  cylinders reduces its local nullity to countably many tests. A recursion of length ω₁ then
+  chooses representatives that satisfy the Boolean laws and fix every clopen set. The
+  recursion adapts Deklan Webster's proof for the real line in the solution of TBE-OP-0994.
+  The result is known: the method goes back to J. von Neumann and M. H. Stone, Fund. Math. 25
+  (1935), 353–378, and D. H. Fremlin, Measure Theory, vol. 5, Exercise 535X(g), gives a more
+  general statement. It is also consistent that there is no such lifting. Averaging a Baire
+  lifting over the remaining coordinates gives a Borel linear lifting on the Cantor set, and
+  M. R. Burke and S. Shelah, Linear liftings for noncomplete probability spaces, Israel J.
+  Math. 79 (1992), 289–296, proved it consistent that none exists. That direction is not
+  proved here.

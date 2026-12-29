@@ -33,7 +33,7 @@ variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {l : ℕ → ℕ} {x : ℕ �
 theorem isBounded_rate (h : ρ ∈ rates.{u} l) :
     IsBounded (pointSystem x) (rates l) inclusions ρ where
   finite := finite_rate h
-  merge := merge_rate h
+  merge := by simpa only [sq] using merge_rate (x := x) h
 
 /-- **Proper posets with the Laver property keep points off narrow slaloms.** -/
 theorem exists_oneStepR_point (hL : HasLaverProperty P) (hP : IsProperIn M.carrier P)

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2894
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayOrbit.not_connected_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  A P-ultrafilter gives a P-point of the ray remainder by taking the limit of the odd
+  integers. Doubling moves the point. Continuous real functions are locally constant on its
+  orbit and can separate these points, so its orbit is disconnected. CH supplies the
+  P-ultrafilter.

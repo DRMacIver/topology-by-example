@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.MartinAxiom.Hechler
 public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 import TopologyByExample.Forcing.Combinatorics.AxiomsCardinal
 import TopologyByExample.Forcing.Iteration.Iterand.SmallNames
+import TopologyByExample.Forcing.Preservation.Aleph2CC
 import TopologyByExample.Forcing.Proper.AlephTwoChain
 
 /-!
@@ -24,7 +25,8 @@ are hereditarily of size at most `ℵ₁`, so there are at most `ℵ₂` of them
 of Sacks, Miller and Laver forcing.
 
 The argument was first written by Gemini (Google's AI model) for Sacks forcing. Claude
-(Anthropic's AI model) made it general, working under the direction of David R. MacIver.
+(Anthropic's AI model) and Codex (OpenAI's AI model) made it general, working under the
+direction of David R. MacIver.
 -/
 
 public section
@@ -35,24 +37,22 @@ namespace TopologyByExample.Forcing
 
 open TransitiveModel
 
-/-- **Powers after forcing with a small poset.** Let the poset be proper with at most `ℵ₂`
+/-- **Powers after forcing with a small poset.** Let the poset preserve `ω₁` with at most `ℵ₂`
 conditions and with the `ℵ₂`-chain condition. If GCH holds in the ground model, then `2^ℵ₁ ≤ ℵ₂`,
 `2^ℵ₀ ≤ ℵ₂` and `2^ℵ₂ ≤ ℵ₃` in the extension. -/
-theorem cardinal_upper_bounds_of_size (M : CTM.{u}) (P : ForcingPoset M.carrier)
-    (hGCH : GCHIn M.carrier) (hProp : IsProperIn M.carrier P) (hcc : HasAleph2CC M.carrier P)
+theorem cardinal_upper_bounds_of_preserves (M : CTM.{u}) (P : ForcingPoset M.carrier)
+    (hGCH : GCHIn M.carrier) (hcc : HasAleph2CC M.carrier P)
     (hsize : HasInjectionIn M.carrier P.P (aleph2In M.carrier)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric P G) :
+    (hG : IsGeneric P G) (h1Eq : aleph1In (M.extend P hG).carrier = aleph1In M.carrier) :
     let MG := (M.extend P hG).carrier
     HasInjectionIn MG (powersetIn MG (aleph1In MG)) (aleph2In MG) ∧
     HasInjectionIn MG (powersetIn MG ZFSet.omega.{u}) (aleph2In MG) ∧
     HasInjectionIn MG (powersetIn MG (aleph2In MG)) (aleph3In MG) := by
   let MG := (M.extend P hG).carrier
-  have h1Eq : aleph1In MG = aleph1In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P hProp hcc hG 1
   have h2Eq : aleph2In MG = aleph2In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P hProp hcc hG 2
+    aleph2CC_preserves_alephNat M P hcc hG h1Eq 2
   have h3Eq : aleph3In MG = aleph3In M.carrier :=
-    proper_and_aleph2CC_preserves_alephNat M P hProp hcc hG 3
+    aleph2CC_preserves_alephNat M P hcc hG h1Eq 3
   have hAnt2 : HasInjectionIn M.carrier (antichainsIn M.carrier P) (aleph2In M.carrier) :=
     hasInjectionIn_aleph2_of_small_subsets_of_gch hGCH (antichainsIn_mem P) P.P_mem hsize
       (fun A hA => let ⟨hAM, hAAnti⟩ := (mem_antichainsIn P).mp hA
@@ -87,6 +87,17 @@ theorem cardinal_upper_bounds_of_size (M : CTM.{u}) (P : ForcingPoset M.carrier)
         (funsIn_mem aleph2In_mem aleph2In_mem) aleph3In_mem hAntTo2
         (hasInjectionIn_funsIn_aleph2_aleph2_of_gch hGCH)))
   exact ⟨hPow1, hPowW, hPow2⟩
+
+/-- **Powers after forcing with a small proper poset.** -/
+theorem cardinal_upper_bounds_of_size (M : CTM.{u}) (P : ForcingPoset M.carrier)
+    (hGCH : GCHIn M.carrier) (hProp : IsProperIn M.carrier P) (hcc : HasAleph2CC M.carrier P)
+    (hsize : HasInjectionIn M.carrier P.P (aleph2In M.carrier)) {G : Set ZFSet.{u}}
+    (hG : IsGeneric P G) :
+    let MG := (M.extend P hG).carrier
+    HasInjectionIn MG (powersetIn MG (aleph1In MG)) (aleph2In MG) ∧
+    HasInjectionIn MG (powersetIn MG ZFSet.omega.{u}) (aleph2In MG) ∧
+    HasInjectionIn MG (powersetIn MG (aleph2In MG)) (aleph3In MG) :=
+  cardinal_upper_bounds_of_preserves M P hGCH hcc hsize hG (proper_preserves_aleph1 M P hProp hG)
 
 variable {M : CTM.{u}} (spec : CSIterSpec M (aleph2In M.carrier))
   (hcc : HasAleph2CC M.carrier (csIterPoset M spec (ZFSet.mem_insert _ _)))

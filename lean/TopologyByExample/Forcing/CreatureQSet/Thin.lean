@@ -22,8 +22,8 @@ out so that all sets of labels have this property. The difficulty is that the th
 must still contain right labels for all functions of the family; for this we prescribe the labels
 for more and more functions before thinning, and use the mixing of assignments.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -95,6 +95,38 @@ def HasBig (D : Params M) (j n : ℕ) (O : Set ℕ) : Prop := ∃ O' ⊆ O, D.Bi
 theorem BigAt.hasBig {j n : ℕ} {O : Set ℕ} (h : D.BigAt j n O) : D.HasBig j n O :=
   ⟨O, subset_rfl, h⟩
 
+/-- Prescribe a compatible sign for each point of a short list of functions.
+If indices have the same value, their signs must also agree. -/
+theorem BigAt.hasBig_rightOn {B : Finset ZFSet.{u}} {j m : ℕ} {O : Set ℕ}
+    (hbig : D.BigAt j (m + 2) O) (hb : b ⊆ aleph1In M)
+    (hBb : ∀ {α : ZFSet.{u}}, α ∈ B ↔ α ∈ b) (hc : 2 * B.card ≤ j)
+    (hr : ∀ α ∈ b, ∃ d ∈ O, D.Right Y α j d)
+    (he : ∀ α ∈ b, ∀ α' ∈ b, D.pt α j = D.pt α' j → (α ∈ Y ↔ α' ∈ Y)) :
+    D.HasBig j m (D.rightOn Y b j O) := by
+  classical
+  let S := B.image fun α ↦ D.pt α j
+  have hlt {d : ℕ} (hd : d ∈ O) := D.sys.lt hbig _ hd
+  have hSr : S ⊆ Finset.range (Num.P j) := fun q hq ↦ by
+    obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hq
+    exact Finset.mem_range.mpr (pt_lt (hb (hBb.mp hα)) _)
+  let σ (q : ℕ) : Prop := ∃ α ∈ B, D.pt α j = q ∧ α ∈ Y
+  have hσ {α} (hα : α ∈ B) : σ (D.pt α j) ↔ α ∈ Y :=
+    ⟨fun ⟨α', hα', hval, hY⟩ ↦ (he _ (hBb.mp hα') _ (hBb.mp hα) hval).mp hY,
+      fun h ↦ ⟨α, hα, rfl, h⟩⟩
+  have hc : 2 * S.card ≤ j := by
+    have : S.card ≤ B.card := Finset.card_image_le
+    omega
+  obtain ⟨O, hO, hOb⟩ := D.sys.prescribe hbig S hSr hc σ fun d hd q hq ↦ by
+    obtain ⟨hq, hqf⟩ := Finset.mem_inter.mp hq
+    obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hq
+    obtain ⟨d', hd'', hr⟩ := hr α (hBb.mp hα)
+    rw [right_iff (hb (hBb.mp hα)) (hlt hd'')] at hr
+    rw [(mem_fixed.mp hqf).2 d hd d' hd'', hr, hσ hα]
+  refine ⟨O, fun d hd ↦ ⟨(hO hd).1, fun α hα ↦ ?_⟩, hOb⟩
+  have hα' := hBb.mpr hα
+  exact (right_iff (hb hα) (hlt (hO hd).1)).mpr
+    (((hO hd).2 _ (Finset.mem_image_of_mem _ hα')).trans (hσ hα'))
+
 /-- Prescribing the behaviour for finitely many functions leaves big sets of labels. -/
 theorem IsCond.big_right (hp : D.IsCond T Y p) (hb : b ⊆ aleph1In M) (hf : {z | z ∈ b}.Finite)
     (m : ℕ) : ∃ k, ∀ t ∈ p, k ≤ lh t → zfNat (lh t) ∈ T →
@@ -130,28 +162,11 @@ theorem IsCond.big_right (hp : D.IsCond T Y p) (hb : b ⊆ aleph1In M) (hf : {z 
   obtain ⟨k₃, hk₃⟩ := hd
   refine ⟨max (max k₁ k₂) (max k₃ (2 * B.card)), fun t ht hl hT ↦ ?_⟩
   have hbig := hk₁ t ht (by omega) hT
-  let S := B.image fun α ↦ D.pt α (lh t)
-  have hlt {d : ℕ} (hd : d ∈ nums (lab p t)) := lt_of_lab hp.sub ht hd
-  have hSr : S ⊆ Finset.range (Num.P (lh t)) := fun q hq ↦ by
-    obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hq
-    exact Finset.mem_range.mpr (pt_lt (hb (hBb.mp hα)) _)
-  let σ (q : ℕ) : Prop := ∃ α ∈ B, D.pt α (lh t) = q ∧ α ∈ Y
-  have hσ {α} (hα : α ∈ B) : σ (D.pt α (lh t)) ↔ α ∈ Y :=
-    ⟨fun ⟨α', hα', he, hY⟩ ↦ hk₃ α' hα' α hα (lh t) (by omega) he ▸ hY, fun h ↦ ⟨α, hα, rfl, h⟩⟩
-  have hc : 2 * S.card ≤ lh t := by
-    have : S.card ≤ B.card := Finset.card_image_le
-    omega
-  obtain ⟨O, hO, hOb⟩ := D.sys.prescribe hbig S hSr hc σ fun d hd q hq ↦ by
-    obtain ⟨hq, hqf⟩ := Finset.mem_inter.mp hq
-    obtain ⟨α, hα, rfl⟩ := Finset.mem_image.mp hq
-    obtain ⟨d', hd', hr⟩ := hk₂ α hα t ht (by omega) hT
-    have hd'' := mem_nums_lab.mpr hd'
-    rw [right_iff (hb (hBb.mp hα)) (hlt hd'')] at hr
-    rw [(mem_fixed.mp hqf).2 d hd d' hd'', hr, hσ hα]
-  refine ⟨O, fun d hd ↦ ⟨(hO hd).1, fun α hα ↦ ?_⟩, hOb⟩
-  have hα' := hBb.mpr hα
-  exact (right_iff (hb hα) (hlt (hO hd).1)).mpr
-    (((hO hd).2 _ (Finset.mem_image_of_mem _ hα')).trans (hσ hα'))
+  refine hbig.hasBig_rightOn hb (B := B) hBb (by omega) (fun α hα ↦ ?_) ?_
+  · obtain ⟨d, hd, hr⟩ := hk₂ α (hBb.mpr hα) t ht (by omega) hT
+    exact ⟨d, mem_nums_lab.mpr hd, hr⟩
+  · intro α hα α' hα' he
+    rw [hk₃ α (hBb.mpr hα) α' (hBb.mpr hα') (lh t) (by omega) he]
 
 /-- One thinner set of labels serves for all exponents. -/
 private theorem exists_uniform {𝓗 : ZFSet.{u} → Prop} {O : ZFSet.{u}} {j : ℕ} {τ : Prop}

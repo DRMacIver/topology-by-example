@@ -218,8 +218,7 @@ theorem exists_book (hGCH : GCHIn M.carrier) (hc : c ∈ M.carrier) (hΦ : PureF
   have hw := hm α hα P.le ((mem_powersetIn hdd).mpr ⟨P.le_mem, hl⟩)
     ⟨F, hF, (admits_iff hφ B hα hc hF).mpr he⟩ _ (hD α hα)
   refine Iff.trans ?_ ((admits_iff hφ B hα hc (B.name_mem hα)).mp hw K hK z hz)
-  unfold Book.rel fsEvalRel
-  rw [ZFSet.mem_sep, and_iff_right hz]
+  rw [Book.rel_standard, fsEvalRel, ZFSet.mem_sep, and_iff_right hz]
   exact exists_congr fun _ ↦ and_congr_right fun _ ↦ mem_genericSet hK.subset
 
 end TopologyByExample.OpenProblems.Resolved.Dow.Iteration

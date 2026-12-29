@@ -199,14 +199,7 @@ theorem guesses (h : IsGround V ι r U) (hVW : V ⊆ W) (hs : Supplied W (system
       refine mem_testsW.mpr ⟨⟨_, rfl⟩, (weight_mono fun s hs ↦ ?_).trans (hfw m)⟩
       have := ((hfl m).2 s).mp ((hls m s).mp hs)
       exact ⟨this.1, this.2.1⟩⟩
-    have hy : {i | ptY (U δ) i = true} ∈ reals V := by
-      have h1 := ar_mem (h.real δ hδ).1
-      have : Ar (reals V) fun n : ℕ ↦ n ∈ row (U δ) 0 := by
-        simp only [row, Set.mem_ofPred_eq]
-        arith h𝒱 [h1, Primrec₂.natPair]
-      unfold Ar at this
-      simpa [ptY, pt] using this
-    refine ⟨ptY (U δ), ar_mem hy, (f k).1, fun l hl hlT ↦ ?_⟩
+    refine ⟨ptY (U δ), ar_mem (h.ptY_mem hδ), (f k).1, fun l hl hlT ↦ ?_⟩
     obtain ⟨m, hm, h1, h2⟩ : ∃ m, k ≤ m ∧ (f m).1 ≤ l ∧ l < (f m).2.1 := by
       clear hlT
       induction l, hl using Nat.le_induction with

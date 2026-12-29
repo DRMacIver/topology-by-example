@@ -8,8 +8,8 @@ strategy and future volume prospectuses, see
 
 The [forcing library](../lean/TopologyByExample/Forcing/README.md) realises all 101 assignments to the thirteen exact
 [properties of a universe](#properties-of-universes), and contains Cichoń's maximum without large cardinals. The
-constructions for the other properties which are begun or planned are in
-[universe-unfinished.md](forcing/universe-unfinished.md).
+[construction guide](forcing/topological-models/handoff.md) links the proofs for the further properties,
+the current gaps and the commands for checking the model claims.
 
 ### Boolean completions
 
@@ -117,22 +117,61 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, 746 of the 1414 pairs of an assignment and a property are settled in Lean, and 963 with the
-paper proofs which a second reader has confirmed. `uv run python -m topology_by_example.universes` counts the combinations
-and ranks the questions left. The [signed implication audit](forcing/universe-implications.md) gives
-84 implications and 1216 refutations from the Lean results, leaving 104 gaps up to contraposition.
-Of these, 47 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 939 unwitnessed, allowed triples with every pair witnessed, including drafts.
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 983 of the 1,414 questions.
+Of these, 599 follow from the rules and 384 have models of both signs. All 983
+are settled without large cardinals.
+Including drafts checked by a second reader gives 995.
+Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
+For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
+topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
+The [terminal path model](forcing/topological-models/terminal-paths.md) gives A with ¬N under GCH.
+The [larger continuum version](forcing/topological-models/higher-paths.md) gives K with ¬N.
+The [conditional implications](forcing/topological-models/conditional.md) include $T ⇒ J$
+when $𝔟=ℵ₁$ and $Hp ⇒ J$ with a Souslin tree. Under GCH five properties remain
+variable. Of their twenty implications, two follow and eighteen have countermodels.
+The same answers hold under CH. [Countable spread](forcing/topological-models/conditional.md#separability-and-countable-spread)
+gives $K ∧ L ⇒ B$ when $2^{\aleph_1}>\mathfrak c$.
+The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,276
+refutations from the Lean results, leaving 43 gaps up to contraposition.
+Of these, 37 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 874 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
-give $Hp ∧ ¬M ⇒ E$. Of 55,216 allowed assignments, 11,528 require splitting number above $\aleph_2$.
-[The unfinished Lean models](forcing/universe-unfinished.md) lists the next steps. The nearest is a
-countable-support iteration of the
-[joint poset for free sequences](../lean/TopologyByExample/Forcing/FarRelationRows/JointRows.lean),
-which would give A, B and J in further assignments.
+give $Hp ∧ ¬M ⇒ E$. [First-countable separation](forcing/topological-models/first-countable.md)
+gives $F ⇒ Hp$. Of 47,640 allowed assignments, 10,058 require splitting number above $\aleph_2$.
+Twenty-three assignments have a single model witnessing all 27 signs.
+[Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
+give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
+[Weak separation](forcing/topological-models/handoff.md#weak-separation-in-5q) gives the missing
+negative witnesses for J in both Hechler $Q$-set profiles. Refined splitting
+in the same extensions shows that B and J can both fail.
+[Guided prediction](forcing/topological-models/handoff.md#prediction-in-the-absence-of-closed-partitions)
+gives counterexamples to B in both models without closed partitions that retain a Souslin tree.
+[One iteration for four principles](forcing/topological-models/handoff.md#four-principles-in-one-iteration)
+settles 27 further questions across the profiles without uncountable $Q$-sets or Souslin trees.
+A [separate iteration](forcing/topological-models/handoff.md#large-tower-number-without-martins-axiom)
+gives A and B with large tower number, no Souslin tree and failure of Martin's axiom.
+In both [large tower family models](forcing/topological-models/handoff.md#chains-and-colourings)
+a chain meeting dense families gives T. The filling axiom yields Hp.
+The [free set argument](forcing/topological-models/handoff.md#free-sets-with-a-small-bounding-number)
+gives L for both powers of the first uncountable cardinal in 9S and 9XS.
+[Ranked splitting](forcing/topological-models/handoff.md#splitting-with-countably-supported-codes)
+gives counterexamples to B in six profiles using just $\aleph_1$ random reals.
+[Martin's axiom with compact points](forcing/topological-models/handoff.md#martins-axiom-and-compact-points)
+gives A without a supercompact cardinal.
+[The ideal iteration](forcing/topological-models/handoff.md#ch-without-souslin-trees)
+gives a complete assignment with CH and no Souslin trees, including a counterexample to B.
+[A permutation tower with Q-set coding](forcing/topological-models/handoff.md#an-automorphism-in-5q)
+gives the other sign of Tr for the Hechler profile with a Q-set and a Souslin tree.
+[Induced automorphisms in a random extension](forcing/topological-models/handoff.md#tr-without-b)
+give a complete assignment with Tr, F and ¬B.
+[Labelled crossing with an NSV tower](forcing/topological-models/handoff.md#b-without-j)
+gives B with ¬J under Martin's axiom.
+For 277 of the remaining questions one sign is witnessed. For 154 neither sign is known.
+Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces
 

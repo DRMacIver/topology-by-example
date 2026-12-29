@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Prune
 public import TopologyByExample.Forcing.Capture.Mixed.Masters.Single
+public import TopologyByExample.Forcing.NoNewReals.TreeChain
 
 /-!
 # Prescribing protections above a model

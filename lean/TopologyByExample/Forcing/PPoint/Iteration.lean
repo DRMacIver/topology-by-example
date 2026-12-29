@@ -52,16 +52,6 @@ theorem IsPPointIn.generates_of_generated {V W : Set ZFSet.{u}}
   simp only [ZFSet.notMem_empty, iff_false, ZFSet.mem_inter]
   exact fun hi ↦ (ZFSet.mem_sdiff.mp (hs (ht hi.1))).2 hi.2
 
-/-- A P-point generates an ultrafilter in its own model. -/
-theorem IsPPointIn.generates (hu : IsPPointIn M.carrier U) : Generates M.carrier U := by
-  intro x hx hsub
-  rcases hu.dichotomy hx hsub with h | h
-  · exact ⟨_, h, .inl fun _ hk ↦ hk⟩
-  refine ⟨_, h, .inr ?_⟩
-  ext i
-  simp only [ZFSet.notMem_empty, iff_false, ZFSet.mem_inter]
-  exact fun hi ↦ (ZFSet.mem_sdiff.mp hi.1).2 hi.2
-
 /-- Under CH the old base has cardinality at most ℵ₁ in any proper
 extension, so preservation gives a small reaping family. -/
 theorem IsPPointIn.reaping (hu : IsPPointIn M.carrier U) (hCH : CHIn M.carrier)

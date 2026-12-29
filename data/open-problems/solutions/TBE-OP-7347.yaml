@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7347
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedGraphs.op7347
+points: 30
+notes: >-
+  The connected graph construction over Deklan Webster’s biconnected group with a direct sum
+  as target gives a group that is not Baire. For each n the points with some coordinate
+  above n form a dense open set, but finite supports leave no point in all of these sets.

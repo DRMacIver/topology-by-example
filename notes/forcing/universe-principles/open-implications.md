@@ -7,8 +7,14 @@ known methods stop. Letters and rows are as in [universe-properties](../universe
 "File n" stands for the note of that name in this directory. Nothing here is claimed to be a question which is open in the literature: for most items no
 systematic search was made.
 
-## 0. The undecided pairs
-Of the 1,404 signed pairs of different letters 47 are undecided even when models and rules proved only on paper are counted
+## 0. The undecided pairs at the time of writing
+
+For current results see the [signed implications](../universe-implications.md) and
+[the fourteen-property table](../topological-models/pairs.md). In particular,
+[F implies Hp](../topological-models/first-countable.md). Countermodels now
+refute Al ⇒ J, K ⇒ Hp, L ⇒ Hp, B ⇒ J and Tr ⇒ J.
+
+The following table records the earlier calculation. Of the 1,404 signed pairs of different letters 47 were undecided even when models and rules proved only on paper are counted
 (`uv run python -m topology_by_example.universes implications --level paper`):
 
 | Premise | possible consequences | where |
@@ -30,7 +36,8 @@ Of the 1,404 signed pairs of different letters 47 are undecided even when models
 I holds under CH. It fails if s = aleph1 < c, and if s < c with a cofinal set of s-many countable subsets, as when s < aleph_omega (rules `splitting-number-aleph-one, ~ch => ~I` and `SL => ~I`). The question behind the pairs with I is whether I can hold with s = c > aleph1. The later sections are about rows in which one value of a property is known and the other is not.
 
 ## 1. F => Hp
-The attempts, the necessary conditions on a universe with F and without Hp, and a normal form for its witnesses are in one manuscript,
+The [two cases of the proof](../topological-models/first-countable.md) are now verified in Lean.
+The earlier attempts, the necessary conditions on a universe with F and without Hp, and a normal form for its witnesses are in one manuscript,
 [f-implies-hp](f-implies-hp.md). See also [joint-values-8](joint-values-8.md) for F together with Tr, N, K and A.
 
 ## 2. K => L and K => N
@@ -135,6 +142,10 @@ C is t>aleph1. The attempts to preserve a counterexample to B, with the exact st
 (`property-B-proof-side.md`, 2a). MA(aleph1) gives K, so a proof of K => B would also prove that MA(aleph1) implies B (`joint-values-3.md`, 1.1).
 
 ## 7. Tr => J
+
+**Refuted in Lean.** The [labelled crossing model](../topological-models/handoff.md#tr-without-j)
+gives $Tr$ and $¬J$ together. The earlier approaches below are historical.
+
 *Realising Tr with ~J.* One would like to run a countable-support iteration over CH with Tr (Silver, or random forcing) together with the uniformising posets for all pairs (C,h) of one ground tower; this would give UT, so ~J, in the cells 12 Q
 or 11 Q. It fails: property (E), which the known proofs of Tr use, is false for the uniformising posets. By `joint-values-4.md`, Proposition 3, over CH every tower has two separated sets E0, E1 in its space that no proper poset with (E)
 separates. So J holds in all models obtained from the theorems T' or T'' whose iterands have (E), whatever tasks are added; Proposition 5 there gives the same for the models of Theorem A''.
@@ -307,4 +318,4 @@ No value of V is known in the Q rows of the cells 1, 2, 2B, 3, 4, 6, 6B, 9, 10, 
 [property-V-4](property-V-4.md) contains what is known: a principle for ground-model families which gives V in 8 Q, conditions under which ultrafilters extend, and the attempts for cell 1 Q. For T => ~V (T: every compact Hausdorff space of size at most c is sequentially compact) no
 rule and no model is known; V fails if 2^t > c.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

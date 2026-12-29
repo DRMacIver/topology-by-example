@@ -30,6 +30,17 @@ variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 def Generates (V : Set ZFSet.{u}) (U : ZFSet.{u}) : Prop :=
   ∀ X ∈ V, X ⊆ ZFSet.omega → ∃ A ∈ U, A ⊆ X ∨ A ∩ X = ∅
 
+/-- A P-point generates an ultrafilter in its own model. -/
+theorem _root_.TopologyByExample.Forcing.IsPPointIn.generates
+    {V : Set ZFSet.{u}} [TransitiveModel V] (hu : IsPPointIn V U) : Generates V U := by
+  intro x hx hsub
+  rcases hu.dichotomy hx hsub with h | h
+  · exact ⟨_, h, .inl fun _ hk ↦ hk⟩
+  refine ⟨_, h, .inr ?_⟩
+  ext i
+  simp only [ZFSet.notMem_empty, iff_false, ZFSet.mem_inter]
+  exact fun hi ↦ (ZFSet.mem_sdiff.mp hi.1).2 hi.2
+
 /-- Every earlier generic extension sees the ground ultrafilter
 generate an ultrafilter. -/
 def Earlier (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ κ) (U : ZFSet.{u}) :

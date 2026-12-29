@@ -263,22 +263,11 @@ theorem exists_keep_book (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hT : T ∈ M.ca
       fun ξ hξ ↦ (hlπ ξ hξ ∅ h0).mpr (hπ0.symm ▸ Q.le_one _ (apply_mem_codomain hπf hξ)),
       fun ξ hξ η hη ζ hζ h₁ h₂ ↦ (hlπ ξ hξ ζ hζ).mpr
         (Q.le_trans ((hlπ ξ hξ η hη).mp h₁) ((hlπ η hη ζ hζ).mp h₂))⟩, ?_⟩
-    have := hlk.anti hKN (h1N.trans (h1K (B.index_lt hα) hK).symm)
+    have h1Kα : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier := h1K (B.index_lt hα) hK
+    have := hlk.anti hKN (h1N.trans h1Kα.symm)
     unfold Keeps at this
-    rwa [h1K (B.index_lt hα) hK, h1N] at this
-  obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-    fsIter_stage_generic_filter M B.mem B.func hα (hgood α hα) hG
-  rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
-  obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
-    hH0 hHd fun γ hγ ↦ by
-      have hγK := hsK hα hK (trans h1 hγ)
-      have h1M := hsK hα hK h1
-      have hEγ : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ val G τ) (aleph1In M.carrier) ∈
-          (M.extend _ hK).carrier := sep_mem' h1M (by zfdef)
-      obtain ⟨η, hη, hηE⟩ := hHm _ hEγ fun ξ hξ ↦ by
-        obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ ξ hξ
-        exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hη, h2⟩
-      exact ⟨η, hη, (ZFSet.mem_sep.mp hηE).2⟩
-  exact ⟨H', hH', h3, h4, h5, h6, fun D hD ↦ h7 D (ZFSet.mem_union.mpr (.inl hD))⟩
+    rwa [h1Kα, h1N] at this
+  exact FilteredBook.filter_of_transfer B.mem B.func hα (hgood α hα) hG hrel hEK Q hπ hπf hπ0
+    hlπ hEd (fun D hD ↦ hED D (ZFSet.mem_union.mpr (.inl hD)))
 
 end TopologyByExample.Forcing.SubOstaszewski

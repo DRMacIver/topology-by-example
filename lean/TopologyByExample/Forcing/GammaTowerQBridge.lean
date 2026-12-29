@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.GammaTowerQClosed
+public import TopologyByExample.Forcing.Principles.ClosedTrees
 public import TopologyByExample.Spaces.GammaTowerQSet
 public import TopologyByExample.Forcing.Universe.Properties
 

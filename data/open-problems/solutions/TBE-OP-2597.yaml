@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2597
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoToOne.homeomorphic
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Half solved: under CH every exactly two-to-one continuous Hausdorff image of ℕ* is
+  homeomorphic to ℕ*. This is a theorem of Alan Dow and Geta Techanie, Two-to-one continuous
+  images of N*, Fund. Math. 186 (2005), no. 2, 177–192. The proof here separates the fibres by
+  clopen sets in layers and then verifies the hypotheses of Parovičenko's theorem for the
+  image. The unpaid half is the consistency of the negation. It is a published theorem: Alan
+  Dow and Saharon Shelah, More on tie-points and homeomorphism in N*, Fund. Math. 203 (2009),
+  no. 3, 191–210, Corollary 1.1. That proof is not formalised here.

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.MeasuredTrees.Fusion
 public import Mathlib.Algebra.Order.Group.Indicator
+public import TopologyByExample.Forcing.MeasuredTrees.Fusion
 import Mathlib.Data.Set.Finite.List
 import Mathlib.Tactic.Linarith
 

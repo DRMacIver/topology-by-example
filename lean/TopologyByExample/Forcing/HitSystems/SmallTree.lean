@@ -21,8 +21,8 @@ has small names. So it can be used together with the posets which add uncountabl
 can alternate with a further iterand. The last model of such an iteration has no Souslin trees. The
 iterand keeps full systems of neighbourhoods.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -51,17 +51,26 @@ theorem supplies_smallTree_keepsHit {w : ℕ∞} : Supplies (smallTreeSpec M) (K
     exact isCountableIn_singleton (empty_mem _)
 
 /-- If the iterand is used at arbitrarily late stages, then the last model has no Souslin trees. -/
+theorem ProperIteration.CHStages.not_existsBinarySouslinTreeIn_of_smallTree
+    {S : CSIterSpec M (aleph2In M.carrier)} (hAll : CHStages S)
+    (h : ∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop, Supplies (smallTreeSpec M) Φ →
+      Cofinally S Φ) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
+  refine hAll.not_existsBinarySouslinTreeIn hG fun α hα ↦ ?_
+  obtain ⟨β, hβ, hαβ, hd⟩ := h _ GradedFull.supplies_smallTree_destroys α hα
+  exact ⟨β, hβ, hαβ, fun hβ K hK ↦
+    hd hβ K hK
+    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)⟩
+
+@[inherit_doc ProperIteration.CHStages.not_existsBinarySouslinTreeIn_of_smallTree]
 theorem not_existsBinarySouslinTreeIn_of_smallTree {S : CSIterSpec M (aleph2In M.carrier)}
     (hAll : AllPic S) (hCH : CHIn M.carrier)
     (h : ∀ Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop, Supplies (smallTreeSpec M) Φ →
       Cofinally S Φ) {G : Set ZFSet.{u}}
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
-    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier := by
-  refine hAll.not_existsBinarySouslinTreeIn hCH hG fun α hα ↦ ?_
-  obtain ⟨β, hβ, hαβ, hd⟩ := h _ GradedFull.supplies_smallTree_destroys α hα
-  exact ⟨β, hβ, hαβ, fun hβ K hK ↦
-    hd hβ K hK
-    (ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK)⟩
+    ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier :=
+  (hAll.chStages hCH).not_existsBinarySouslinTreeIn_of_smallTree h hG
 
 variable (F : SplittingPoset M)
 

@@ -43,20 +43,12 @@ open scoped ENNReal
 
 /-- Narrow widths are the numbers up to the largest one. -/
 theorem narrowAt_iff {e q c : ℕ} : NarrowAt e q c ↔ c ≤ PointKept.maxWidth e q := by
-  have hk := Num.k_pos q
-  constructor
-  · rintro ⟨L, h1, h2⟩
-    refine h1.trans (Nat.pow_le_pow_right two_pos (Nat.le_findGreatest ?_ h2))
-    by_contra hc
-    have h3 : Num.k q ^ (e + 1) < L ^ (e + 1) := Nat.pow_lt_pow_left (not_le.mp hc) (by omega)
-    have h4 : Num.k q ^ e ≤ Num.k q ^ (e + 1) := Nat.pow_le_pow_right hk (by omega)
-    omega
-  · refine fun h ↦ ⟨_, h, ?_⟩
-    exact Nat.findGreatest_spec (P := fun L ↦ L ^ (e + 1) ≤ Num.k q ^ e) (Nat.zero_le _) (by simp)
+  refine ⟨PointKept.le_maxWidth, fun h ↦ ⟨_, h, ?_⟩⟩
+  exact Nat.findGreatest_spec (P := fun L ↦ L ^ (e + 1) ≤ Num.k q ^ e) (Nat.zero_le _) (by simp)
 
 /-- The largest widths are narrow. -/
 theorem narrow_width (e : ℕ) : Narrow (PointKept.maxWidth e) :=
-  ⟨e, .of_forall fun _ ↦ narrowAt_iff.mpr le_rfl⟩
+  PointKept.narrow_maxWidth e
 
 /-- Every narrow width is bounded by one of the largest widths. -/
 theorem Narrow.exists_le_width {f : ℕ → ℕ} (hf : Narrow f) (e : ℕ) :

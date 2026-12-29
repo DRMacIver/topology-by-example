@@ -18,8 +18,8 @@ case where the iterands preserve sets of intervals, the graphs of the family for
 `Q`-set in the last model, and `cov(ℳ) = ℵ₁`. The functions of the first model are unbounded in the
 last one, so `𝔟 = ℵ₁`. If unsplit reals are added at arbitrarily late stages, then `𝔰 = 𝔠 = ℵ₂`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -40,6 +40,27 @@ structure IsCompanion (T : CSIterSpec M (aleph2In M.carrier)) : Prop extends F.I
   almostBounding : Supplies T fun N Q ↦ AlmostBounding N.carrier Q
 
 variable {F} in
+/-- In the presence of splitting tasks, almost bounding iterands preserve an unbounded
+family of size `ℵ₁`. Cofinally many unsplit reals defeat every splitting family of that size.
+Neither assertion requires localization by the other iterands. -/
+theorem bounding_and_not_splitting {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
+    {b : ZFSet.{u}} (hb : b ∈ M.carrier) (hAll : AllPic (F.withSplitting hb T))
+    (ha : Supplies T fun N Q ↦ AlmostBounding N.carrier Q) (hCH : CHIn M.carrier)
+    (hr : Cofinally (F.withSplitting hb T) AddsUnsplit)
+    (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G) :
+    BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
+  have hprop := hAll.proper
+  have hs := hAll.not_splitting hCH hG fun α hα ↦ by
+    obtain ⟨β, hβ, hαβ, h⟩ := hr α hα
+    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h hβ K hK).not_split⟩
+  have hbd := boundingNumberEqAleph1In_iteration hCH hprop (fun γ hγ K hK ↦
+    F.withSplitting_stage hb (Φ := fun N Q ↦ AlmostBounding N.carrier Q)
+      (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ .of_givesBounding (F.bounding N hN hd hg))
+      ha hγ hK) (ZFSet.mem_insert _ _) hG
+  exact ⟨hbd, hs⟩
+
+variable {F} in
 /-- **The last model.** Suppose that unsplit reals are added at arbitrarily late stages. Over a
 model of GCH there is an uncountable `Q`-set, `𝔟 = cov(ℳ) = ℵ₁ < 𝔰` and `2^ℵ₁ = 𝔠 = ℵ₂`. -/
 theorem IsCompanion.last_model {T : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
@@ -55,16 +76,8 @@ theorem IsCompanion.last_model {T : CSIterSpec M (aleph2In M.carrier)} {G : Set 
       ¬SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
       PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
-  have hAll := hT.allPic hb
-  have hprop := hAll.proper
-  have hs := hAll.not_splitting hCH hG fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, h⟩ := hr α hα
-    exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h hβ K hK).not_split⟩
-  have hbd := boundingNumberEqAleph1In_iteration hCH hprop (fun γ hγ K hK ↦
-    F.withSplitting_stage hb (Φ := fun N Q ↦ AlmostBounding N.carrier Q)
-      (F.E.supplies_spec hb fun N hN _ _ hd hg ↦ .of_givesBounding (F.bounding N hN hd hg))
-      hT.almostBounding hγ hK) (ZFSet.mem_insert _ _) hG
+  obtain ⟨hbd, hs⟩ := bounding_and_not_splitting hb (hT.allPic hb) hT.almostBounding
+    (gchIn_implies_chIn hGCH) hr hG
   obtain ⟨hQ, hcov, hc, hp⟩ := hT.last_model_of_not_ch hb hGCH hbf hbs hG
     fun h ↦ hs (chIn_implies_splittingNumberEqAleph1In h)
   exact ⟨hQ, hcov, hbd, hs, hc, hp⟩

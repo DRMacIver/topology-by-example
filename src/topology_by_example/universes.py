@@ -3,9 +3,14 @@
     uv run python -m topology_by_example.universes count                  # allowed combinations
     uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
     uv run python -m topology_by_example.universes coverage               # the exact combinations, all realised?
+    uv run python -m topology_by_example.universes matrix [--csv]         # one question per profile and property
+    uv run python -m topology_by_example.universes matrix --full [--csv]  # all signs witnessed in a single model
+    uv run python -m topology_by_example.universes matrix --summary [--csv]  # counts by property
+    uv run python -m topology_by_example.universes basis [--further]      # clauses with no auxiliary principles
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
+    uv run python -m topology_by_example.universes pairs [--assume GCH] [--csv]  # among the fourteen
     uv run python -m topology_by_example.universes functions [--joint lean]
     uv run python -m topology_by_example.universes check                  # the classification against the ledger
 
@@ -19,12 +24,15 @@ the recorded models, not with the number of combinations.
 ``--level`` chooses the evidence. ``lean`` uses only the implications with a named Lean theorem, and
 counts a combination as realised only if one theorem gives one model with all of it. ``ordinary``
 adds short consequences and published theorems, ``checked`` the drafts that a second reader has
-confirmed, and ``paper`` the other drafts. This is the default, except for ``table``: ``ordinary``.
+confirmed, and ``paper`` the other drafts. The default for commands accepting ``--level`` is ``paper``,
+except for ``table``, which defaults to ``ordinary``. The matrix, pairs and basis use Lean evidence.
 
 The thirteen *exact* properties are those equivalent to a statement about cardinals or trees. Each
 realised combination of them names its theorem in ``universe-combinations.yaml``;
 ``python -m topology_by_example.catalogue universe-profiles`` has the kernel confirm that the
-theorem realises that combination.
+theorem realises that combination. The ``universe-rules`` section checks the actual hypotheses,
+signs and conclusion of each implication. The ``universe-joint`` section checks each simultaneous
+model statement, including every specialisation of a parametrised family.
 """
 
 from __future__ import annotations
@@ -100,7 +108,9 @@ class Tables:
     recorded: list[dict] = field(default_factory=list)
     variants: list[dict] = field(default_factory=list)
     joint: list[dict] = field(default_factory=list)
-    translations: list[dict] = field(default_factory=list)
+    statements: dict[str, str] = field(default_factory=dict)
+    interpretations: dict[str, dict] = field(default_factory=dict)
+    projections: dict[str, str] = field(default_factory=dict)
     open: list[dict] = field(default_factory=list)
     #: ledger entries not yet put in a class
     unclassified: list[dict] = field(default_factory=list)
@@ -108,18 +118,65 @@ class Tables:
     combinations: dict[str, Any] = field(default_factory=dict)
     #: the library's registered forcing models: number -> axiom -> ``T``, ``F`` or ``?``
     library: dict[str, Mapping[str, str]] = field(default_factory=dict)
+    library_assumptions: dict[str, str] = field(default_factory=dict)
+
+    def predicate(self, lit: Literal) -> Literal:
+        """Return a signed model predicate, respecting one-way interpretations."""
+        code, value = lit
+        key = f"~{code}" if f"~{code}" in self.interpretations else code
+        entry = self.interpretations[key]
+        positive = value == (key == code)
+        if not positive and entry.get("forward"):
+            raise ValueError(f"one-way interpretation of {key} cannot witness {show([lit])}")
+        predicate = entry["predicate"]
+        if not predicate.startswith("TopologyByExample."):
+            predicate = f"TopologyByExample.Forcing.{predicate}"
+        return predicate, positive
 
     def realised(self) -> Iterator[tuple[dict, Values]]:
         """Each listed combination of the exact properties, with enough values to determine it."""
+        exact = {item["code"] for item in self.classes if item["tier"] == "exact"}
+
+        def checked(item: dict, values: Values) -> tuple[dict, Values]:
+            # The kernel checks only the exact fields in a profile. Further signs must
+            # come from a joint theorem about a single witness of the profile.
+            if extra := sorted(values.keys() - exact):
+                raise ValueError(f"non-exact properties in profile {item.get('lean')}: {', '.join(extra)}")
+            if not all(isinstance(value, bool) for value in values.values()):
+                raise ValueError(f"non-Boolean value in profile {item.get('lean')}")
+            return item, values
+
         for item in self.combinations.get("special", []):
-            yield item, item["values"]
+            yield checked(item, item["values"])
         for item in self.combinations.get("realised", []):
-            yield item, self.cell(item["cell"], item["row"], item["souslin"])
+            yield checked(item, self.cell(item["cell"], item["row"], item["souslin"]))
 
     def cell(self, cell: str, row: str, souslin: bool) -> Values:
         """In every cell CH and MA(aleph_1) fail and t = aleph_1."""
+        if not isinstance(souslin, bool):
+            raise ValueError(f"non-Boolean Souslin flag for {cell}/{row}")
         base = {"BN": False, "Co": False, "C": False, "O": not souslin}
         return base | self.combinations["cells"][cell] | self.combinations["rows"][row]
+
+
+def joint_instances(proved: Mapping[str, Any], combinations: Mapping[str, Any]) -> Iterator[dict]:
+    """Apply each family at its listed cells and switches, keeping the theorem arguments."""
+    for record in proved["joint"]:
+        if "profiles" not in record:
+            yield record
+            continue
+        fields = {k: v for k, v in record.items() if k != "profiles"}
+        for profile in record["profiles"]:
+            yield fields | {"profile": profile}
+    profiles = {(m["cell"], m["row"], m["souslin"]): m["lean"].split(".")[-1]
+                for m in combinations["realised"]}
+    for family in proved["families"]:
+        for case in family["cases"]:
+            for row, tree in product(family["rows"], family["trees"]):
+                profile = profiles[case["cell"], row, tree]
+                args = {"power": str(row == "power").lower(), "tree": str(tree).lower()}
+                yield dict(theorem=case["theorem"], profile=profile, also=case["also"],
+                           args=[args.get(arg, arg) for arg in family["args"]])
 
 
 def load_tables() -> Tables:
@@ -143,17 +200,22 @@ def load_tables() -> Tables:
             items += found.get(part) or []
     # A manuscript may describe a principle again under the same code. The first entry stands.
     lists["principles"] = list({item["code"]: item for item in reversed(lists["principles"])}.values())[::-1]
+    combinations = read("universe-combinations.yaml")
     return Tables(
         classes=properties["classes"],
         unclassified=properties["unclassified"],
         theorems=proved["rules"],
-        joint=proved["joint"],
-        translations=proved["translations"],
+        joint=list(joint_instances(proved, combinations)),
+        statements=proved["statements"],
+        interpretations=proved["interpretations"],
+        projections=proved["projections"],
         aliases=extra["aliases"],
         bundles=extra["bundles"],
         open=extra["open"],
-        combinations=read("universe-combinations.yaml"),
+        combinations=combinations,
         library={model.number: model.values for model in FORCING_MODELS},
+        library_assumptions={model.number: model.large_cardinal_assumption
+                             for model in FORCING_MODELS if model.large_cardinal_assumption},
         **lists,
     )
 
@@ -213,6 +275,15 @@ class Universe:
             item for item in self.tables.rules if self.level and level(item) <= self.level
         ]
         return {clause for item in items for clause in self.rule(item["rule"])}
+
+    @cached_property
+    def theorem_names(self) -> dict[Clause, str]:
+        """One checked Lean statement for each named rule."""
+        sources: dict[Clause, str] = {}
+        for item in self.tables.theorems:
+            for clause in self.rule(item["rule"]):
+                sources.setdefault(clause, item["theorem"])
+        return sources
 
     def number(self, item: Literal) -> int:
         return self.index[item[0]] * (1 if item[1] else -1)
@@ -301,16 +372,28 @@ class Universe:
                 if axiom in self.tables.aliases or (value and axiom in self.tables.bundles)
                 for item in self.literals(show([(axiom, value)]))
             ))
+        profiles = set()
         for item, values in self.tables.realised():
             if "lean" in item:
-                add(item["lean"].rsplit(".", 1)[-1], dict(values))
+                key = item["lean"].rsplit(".", 1)[-1]
+                profiles.add(key)
+                add(key, dict(values))
         for item in self.tables.variants:
             if level(item) <= self.level:
                 add(item["id"], dict(self.literals(item["values"])))
         for item in self.tables.joint:
-            # The model of this theorem has the profile of another theorem and further values.
-            add(f"{item['theorem']} ({item['profile']})",
-                found[item["profile"]] | dict(self.literals(item["also"])))
+            # A partial statement can give principles without fixing a whole profile.
+            if "profile" in item and item["profile"] not in profiles:
+                raise ValueError(f"{joint_label(item)} needs a named exact profile")
+            if not isinstance(item.get("supercompact", False), bool):
+                raise ValueError(f"non-Boolean supercompact flag for {joint_label(item)}")
+            values = dict(found[item["profile"]]) if "profile" in item else {}
+            for code, sign in self.literals(item["also"]):
+                if self.tables.interpretations:
+                    self.tables.predicate((code, sign))
+                if values.setdefault(code, sign) != sign:
+                    raise ValueError(f"{joint_label(item)} reverses {code}")
+            add(joint_label(item), values)
         return found
 
     @cached_property
@@ -343,9 +426,40 @@ class Universe:
         return result
 
     @cached_property
+    def large_cardinals(self) -> dict[str, str]:
+        """Ground hypotheses for the individual constructions, including informal ones."""
+        assumptions = dict(self.tables.library_assumptions)
+        for item in self.tables.variants:
+            if level(item) <= self.level and "large_cardinal" in item:
+                value = item["large_cardinal"]
+                if not isinstance(value, str) or not value.strip():
+                    raise ValueError(f"invalid large cardinal for {item['id']}")
+                assumptions[item["id"]] = value
+        for item in self.tables.joint:
+            if item.get("supercompact"):
+                assumptions[joint_label(item)] = "supercompact cardinal"
+        return assumptions
+
+    @cached_property
     def realised(self) -> dict[str, Values]:
-        """The values which count as realised together."""
-        return self.models if self.level else self.closed(self.profiles)
+        """Use only claims sent to the kernel for Lean witnesses.
+
+        The numbered library models and the manuscripts' summaries can help
+        find a proof. Even a summary labelled 'lean' needs its own joint
+        statement before it can supply a witness at this level.
+        """
+        if self.level:
+            models = self.models
+        else:
+            keys = [item["lean"].rsplit(".", 1)[-1] for item, _ in self.tables.realised() if "lean" in item]
+            keys.extend(map(joint_label, self.tables.joint))
+            models = self.closed({k: self.profiles[k] for k in keys})
+        # Prefer an unconditional witness at the same level of evidence.
+        return {key: models[key] for key in sorted(models, key=lambda k: k in self.large_cardinals)}
+
+    @cached_property
+    def _labels(self) -> tuple[str, ...]:
+        return tuple(self.realised)
 
     @cached_property
     def seen(self) -> dict[Literal, int]:
@@ -358,7 +472,7 @@ class Universe:
 
     def witnesses(self, pattern: Iterable[Literal]) -> int:
         """The models with all these values. An unknown value never counts."""
-        common = -1
+        common = (1 << len(self.realised)) - 1
         for item in pattern:
             common &= self.seen[item]
         return common
@@ -366,10 +480,10 @@ class Universe:
     def witness(self, pattern: Iterable[Literal]) -> str | None:
         """The first model with all these values."""
         common = self.witnesses(pattern)
-        return list(self.realised)[(common & -common).bit_length() - 1] if common else None
+        return self._labels[(common & -common).bit_length() - 1] if common else None
 
-    def core(self, pattern: Pattern) -> str:
-        """A deletion-minimal set of rules excluding the pattern, in the table's notation."""
+    def exclusion(self, pattern: Pattern) -> tuple[Clause, ...]:
+        """A deletion-minimal set of clauses excluding the pattern."""
         clauses = sorted(self.clauses, key=lambda c: (len(c), sorted(c)))
         first = len(self.names) + 1
         with Solver(name="g4") as solver:
@@ -384,7 +498,11 @@ class Universe:
                 trial = [n for n in core if n != switch]
                 if not solver.solve(assumptions=trial):
                     core = trial
-        return " | ".join(implication(clauses[n - first]) for n in core)
+        return tuple(clauses[n - first] for n in core)
+
+    def core(self, pattern: Pattern) -> str:
+        """A deletion-minimal set of rules excluding the pattern, in the table's notation."""
+        return " | ".join(map(implication, self.exclusion(pattern)))
 
 
 # --- checks of the tables ---------------------------------------------------------------------
@@ -514,18 +632,104 @@ def coverage(tables: Tables) -> list[str]:
     return result
 
 
-def profile_claims(_content: Any = None) -> Iterator[dict]:
-    """For :mod:`.catalogue`: each theorem named in ``universe-combinations.yaml`` realises its combination."""
-    from .catalogue import claim
-
-    lean = Universe("lean")
+def lean_profiles(lean: Universe) -> Iterator[tuple[str, str]]:
+    """The theorem name and its complete Boolean record, in structure field order."""
     fields = {item["code"]: item["field"] for item in lean.tables.classes if item["tier"] == "exact"}
     for item, values in lean.tables.realised():
         if "lean" in item:
             profile = ", ".join(f"{fields[name]} := {str(value).lower()}"
                                 for name, value in lean.assignment(values).items())
-            yield claim(item["lean"], [], f"TopologyByExample.Forcing.UniverseProfile.Realised {{ {profile} }}",
-                        item["lean"])
+            yield item["lean"], f"{{ {profile} }}"
+
+
+def profile_claims(_content: Any = None) -> Iterator[dict]:
+    """For :mod:`.catalogue`: each theorem named in ``universe-combinations.yaml`` realises its combination."""
+    from .catalogue import claim
+
+    for name, profile in lean_profiles(Universe("lean")):
+        yield claim(name, [], f"TopologyByExample.Forcing.UniverseProfile.Realised {profile}", name)
+
+
+def statement(lean: Universe, lit: Literal):
+    """The ordinary proposition corresponding to a signed code."""
+    from .catalogue import sign
+
+    code, value = lit
+    namespace = "UniverseProperty" if code in lean.properties else "UniversePrinciple"
+    term = lean.tables.statements.get(code, f"TopologyByExample.{namespace}.{code}")
+    return sign(value, term)
+
+
+def rule_claims(_content: Any = None) -> Iterator[dict]:
+    """Check the full signed implication in the order in which its hypotheses are listed."""
+    from .catalogue import chain, claim
+
+    lean = Universe("lean")
+    for item in lean.tables.theorems:
+        left, right = item["rule"].split("=>")
+        conclusion, = lean.literals(right)
+        hypotheses = [statement(lean, p) for p in lean.literals(left)]
+        goal = chain("implies", hypotheses, statement(lean, conclusion))
+        yield claim(item["rule"], [], goal, item["theorem"])
+
+
+def in_model(lean: Universe, lit: Literal, carrier: str) -> str:
+    """Interpret a signed code. A sufficient condition cannot witness its negation."""
+    predicate, positive = lean.tables.predicate(lit)
+    return f"{'' if positive else '¬ '}{predicate} {carrier}"
+
+
+def interpretation_claims(_content: Any = None) -> Iterator[dict]:
+    """Read all internal predicates in the universe of sets and verify the field order."""
+    from .catalogue import chain, claim
+
+    lean = Universe("lean")
+    univ = "(Set.univ : Set ZFSet.{0})"
+    profile = "TopologyByExample.Forcing.UniverseProfile"
+    fields = [
+        ["iff", f"v.{item['field']} = true", statement(lean, (item["code"], True))]
+        for item in lean.tables.classes if item["tier"] == "exact"
+    ]
+    yield claim("profile", [f"(v : {profile})"], ["iff", f"{profile}.Holds v {univ}", chain("and", fields)],
+                "TopologyByExample.UniverseProperty.holds_univ_iff v")
+    for key, entry in lean.tables.interpretations.items():
+        lit = literal(key)
+        kind = "implies" if entry.get("forward") else "iff"
+        yield claim(key, [], [kind, in_model(lean, lit, univ), statement(lean, lit)], entry["proof"])
+
+
+def joint_label(item: Mapping[str, Any]) -> str:
+    """The unique key shared by the row index and the kernel check."""
+    return item["theorem"] + (f" ({item['profile']})" if "profile" in item else "")
+
+
+def joint_claims(_content: Any = None) -> Iterator[dict]:
+    """Check the named joint instances with their extra conclusions in the *same* CTM."""
+    from .catalogue import claim
+
+    root = "TopologyByExample.Forcing"
+    lean = Universe("lean")
+    records = {name.split(".")[-1]: record for name, record in lean_profiles(lean)}
+    rows = {i["lean"].split(".")[-1]: lean.assignment(v) for i, v in lean.tables.realised()}
+    for item in lean.tables.joint:
+        parts = []
+        row = {}
+        if "profile" in item:
+            profile = item["profile"]
+            parts.append(f"{root}.UniverseProfile.Holds {records[profile]} N.carrier")
+            row = rows[profile]
+        parts.extend(in_model(lean, lit, "N.carrier") for lit in lean.literals(item["also"]))
+        target = f"∃ N : {root}.CTM.{{u}}, " + " ∧ ".join(parts)
+        args = [str(row[arg]).lower() if arg in row else arg for arg in item.get("args", [])]
+        variables = []
+        if item.get("supercompact"):
+            variables = [f"(M : {root}.CTM.{{u}}) (κ : ZFSet.{{u}}) (h : {root}.IsSupercompactIn M.carrier κ)"]
+            args.extend(["M", "h"])
+        proof = " ".join([item["theorem"], *args])
+        if "project" in item:
+            projection = lean.tables.projections[item["project"]]
+            proof = f"({proof}).imp ({projection})"
+        yield claim(joint_label(item), variables, target, proof)
 
 
 # --- signed implications between the properties -----------------------------------------------
@@ -535,6 +739,7 @@ class Finding(NamedTuple):
     status: str
     level: str = ""
     evidence: str = ""
+    large_cardinal: str = ""
 
 
 class Triple(NamedTuple):
@@ -573,7 +778,7 @@ def audit(
             if not current.allows(pattern):
                 pairs[pattern] = Finding("implied", name, current.core(pattern))
             elif key := current.witness(pattern):
-                pairs[pattern] = Finding("refuted", name, key)
+                pairs[pattern] = Finding("refuted", name, key, current.large_cardinals.get(key, ""))
         if triples:
             for pattern in patterns(names, 3):
                 if pattern in threes or any(pairs[p].status == "implied" for p in combinations(pattern, 2)):
@@ -617,7 +822,7 @@ def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
         for size in (2, 3):
             for pattern in patterns(names, size):
                 if pattern not in found and (key := current.witness(pattern)):
-                    found[pattern] = Finding("witnessed", name, key)
+                    found[pattern] = Finding("witnessed", name, key, current.large_cardinals.get(key, ""))
 
     def classify(pattern: Pattern) -> Finding:
         if counts[pattern]:
@@ -632,21 +837,24 @@ def triple_table(universe: Universe, *, further: bool = False) -> list[Triple]:
 
 def write_pairs(pairs: Mapping[Pattern, Finding]) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
-    writer.writerow(["premise", "conclusion", "status", "level", "rules_or_model"])
+    writer.writerow(["premise", "conclusion", "status", "level", "rules_or_model", "large_cardinal"])
     for (a, b), finding in pairs.items():
         for premise, (name, value) in ((a, b), (b, a)):
-            writer.writerow([show([premise]), show([(name, not value)]), *finding])
+            writer.writerow([show([premise]), show([(name, not value)]), finding.status,
+                             finding.level, finding.evidence, finding.large_cardinal])
 
 
 def write_triples(table: Iterable[Triple], *, gaps: bool = False) -> None:
     writer = csv.writer(sys.stdout, lineterminator="\n")
     writer.writerow(["a", "b", "c", "assignments", "status", "level", "model",
-                     "ab", "ab_model", "ac", "ac_model", "bc", "bc_model"])
+                     "ab", "ab_model", "ac", "ac_model", "bc", "bc_model",
+                     "large_cardinal", "ab_large_cardinal", "ac_large_cardinal", "bc_large_cardinal"])
     for pattern, number, finding, pairs in table:
         if gaps and finding.status != "undetermined":
             continue
-        writer.writerow([*(show([item]) for item in pattern), number, *finding,
-                         *(v for pair in pairs for v in (pair.level or pair.status, pair.evidence))])
+        writer.writerow([*(show([item]) for item in pattern), number, finding.status, finding.level,
+                         finding.evidence, *(v for pair in pairs for v in (pair.level or pair.status, pair.evidence)),
+                         finding.large_cardinal, *(pair.large_cardinal for pair in pairs)])
 
 
 # --- Boolean equations between the properties -------------------------------------------------
@@ -845,10 +1053,13 @@ def table_command(universe: Universe, arguments: argparse.Namespace) -> int:
     print("| Model | " + " | ".join(universe.properties) + " |")
     print("|---|" + ":-:|" * len(universe.properties))
     for key in library:
-        proved, known = lean.close(lean.profiles[key]), universe.realised[key]
+        proved = lean.close(lean.profiles[key])
+        known = universe.models[key] if universe.level else proved
         marks = ("" if name not in known else ("✓" if known[name] else "–") + ("" if name in proved else "\\*")
                  for name in universe.properties)
-        print(f"| {key} | " + " | ".join(marks) + " |")
+        assumption = universe.large_cardinals.get(key)
+        label = f"{key} ({assumption})" if assumption else key
+        print(f"| {label} | " + " | ".join(marks) + " |")
     return 0
 
 
@@ -870,7 +1081,9 @@ def models_command(universe: Universe, arguments: argparse.Namespace) -> int:
     for key, values in universe.realised.items():
         known = [(name, value) for name, value in values.items() if name in universe.properties]
         missing = [name for name in universe.properties if name not in values]
-        print(f"{key}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
+        assumption = universe.large_cardinals.get(key)
+        note = f" ({assumption})" if assumption else ""
+        print(f"{key}{note}: {universe.count(known, universe.properties)}  unknown {' '.join(missing) or 'none'}")
     return 0
 
 
@@ -929,6 +1142,69 @@ def undecided_command(universe: Universe, arguments: argparse.Namespace) -> int:
     return 0
 
 
+def matrix_command(universe: Universe, arguments: argparse.Namespace) -> int:
+    """show the Lean evidence for each further property in each exact profile"""
+    from .universe_matrix import Matrix
+
+    matrix = Matrix(universe)
+    if arguments.row is not None and arguments.row not in matrix.profiles:
+        print(f"unknown exact profile {arguments.row}", file=sys.stderr)
+        return 1
+    if arguments.summary:
+        matrix.write_summary(sys.stdout, arguments.row, as_csv=arguments.csv)
+        return 0
+    if arguments.full:
+        write = matrix.write_full_csv if arguments.csv else matrix.write_full_table
+    else:
+        write = matrix.write_csv if arguments.csv else matrix.write_table
+    write(sys.stdout, arguments.row)
+    return 0
+
+
+def pairs_command(universe: Universe, arguments: argparse.Namespace) -> int:
+    """show the proof or a simultaneous countermodel for each implication between further properties"""
+    from .universe_pairs import PairTable
+
+    try:
+        assumed = universe.literals(arguments.assume) if arguments.assume is not None else ()
+        pairs = PairTable(universe, assumed)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    if arguments.conditions:
+        pairs.write_conditions(sys.stdout, as_csv=arguments.csv)
+        return 0
+    write = pairs.write_csv if arguments.csv else pairs.write_table
+    write(sys.stdout)
+    return 0
+
+
+def basis_command(universe: Universe, arguments: argparse.Namespace) -> int:
+    """project the Lean rules onto the properties and check bounds on the fewest clauses"""
+    from .universe_basis import basis
+
+    names = universe.exact if arguments.exact else studied(universe, further=arguments.further)
+    result = basis(universe, names)
+    if arguments.obstructions:
+        for point in result.obstructions:
+            print(show(point))
+    elif arguments.csv:
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["implication", "excluded", "arity", "in_basis", "rules"])
+        for c in result.primes:
+            excluded = tuple(sorted(negate(c)))
+            rules = (universe.theorem_names[d] for d in universe.exclusion(excluded))
+            writer.writerow([implication(c), show(excluded), len(c), str(c in result.clauses).lower(),
+                             " | ".join(rules)])
+    else:
+        print(f"{len(names)} properties, {len(result.primes)} prime implicates")
+        lo, hi = len(result.obstructions), len(result.clauses)
+        print(f"Minimum clause count {lo}" if lo == hi else f"Clause count between {lo} and {hi}")
+        for c in result.primes if arguments.all else result.clauses:
+            print(implication(c))
+    return 0
+
+
 def targets_command(universe: Universe, arguments: argparse.Namespace) -> int:
     """rank the implications, refuted by no model, which would exclude most combinations"""
     names = universe.properties
@@ -980,11 +1256,15 @@ def implications_command(universe: Universe, arguments: argparse.Namespace) -> i
             subsets = [pairs[p] for p in combinations(pattern, 2)]
             sharp += all(f.status == "refuted" for f in subsets)
             for p, f in zip(combinations(pattern, 2), subsets, strict=True):
-                print(f"  {show(p)}  {f.level or f.status} {f.evidence}".rstrip())
+                note = f" ({f.large_cardinal})" if f.large_cardinal else ""
+                print(f"  {show(p)}  {f.level or f.status} {f.evidence}{note}".rstrip())
         print(f"{len(triples)} minimal exclusions, {sharp} with all three pairs witnessed")
     else:
         print(f"{len(universe.realised)} model records, {len(pairs)} pairs up to contraposition")
         print(dict(Counter(f.status for f in pairs.values())))
+        conditional = Counter(f.large_cardinal for f in pairs.values() if f.large_cardinal)
+        for assumption, count in conditional.items():
+            print(f"{count} pair {'witness' if count == 1 else 'witnesses'} ({assumption})")
         for status in ("implied", "refuted", "undetermined"):
             for name in (*LEVELS, ""):
                 found = [implication(negate(p)) for p, f in pairs.items() if (f.status, f.level) == (status, name)]
@@ -1015,16 +1295,20 @@ def functions_command(universe: Universe, arguments: argparse.Namespace) -> int:
             print(f"{len(group)} of {len(unique)}", *(eq.label() for eq in group))
     elif arguments.csv:
         writer = csv.writer(sys.stdout, lineterminator="\n")
-        writer.writerow(["output", "inputs", "table", "input", "prediction", "level", "witness", "excluded"])
+        writer.writerow(["output", "inputs", "table", "input", "prediction", "level", "witness", "excluded",
+                         "large_cardinal"])
         for eq in equations:
             for i, (name, key, excluded) in enumerate(search.evidence(eq)):
                 bits = format(i, f"0{len(eq.inputs)}b")
-                writer.writerow([eq.output, ",".join(eq.inputs), eq.table, bits, eq.table[i], name, key, excluded])
+                writer.writerow([eq.output, ",".join(eq.inputs), eq.table, bits, eq.table[i], name, key, excluded,
+                                 universe.large_cardinals.get(key, "")])
     else:
-        print("Equation             Evidence   Excluded   (L lean, O ordinary, C checked, P paper, ? missing)")
+        print("Equation             Evidence   Excluded   (L lean, O ordinary, C checked, P paper, ? missing,"
+              " † large cardinal)")
         for eq in equations:
             rows = list(search.evidence(eq))
-            names = "".join(name[0].upper() for name, _, _ in rows)
+            names = "".join(name[0].upper() + ("†" if key in universe.large_cardinals else "")
+                            for name, key, _ in rows)
             print(f"{eq.label():21} {names:8} {sum(excluded for _, _, excluded in rows):8}")
     return 0
 
@@ -1033,11 +1317,12 @@ COMMANDS = {
     function.__name__.removesuffix("_command"): function
     for function in (
         count_command, coverage_command, table_command, models_command, remaining_command, undecided_command,
+        matrix_command, pairs_command, basis_command,
         targets_command, unproved_command, definitions_command, implications_command, functions_command, check_command,
     )
 }
 #: the commands about the tables themselves, which have no level
-UNLEVELLED = ("coverage", "definitions", "check")
+UNLEVELLED = ("coverage", "definitions", "check", "matrix", "pairs", "basis")
 
 
 def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int:
@@ -1051,6 +1336,30 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
             parsers[name].add_argument("--level", choices=LEVELS, default="paper",
                                        help="the weakest evidence used (default: %(default)s)")
     parsers["table"].set_defaults(level="ordinary")
+    parsers["matrix"].set_defaults(level="lean")
+    parsers["pairs"].set_defaults(level="lean")
+    comparison = parsers["pairs"].add_mutually_exclusive_group()
+    comparison.add_argument("--assume", metavar="VALUES",
+                            help="omit properties fixed by these assumptions and compare the remaining "
+                                 "implications with the unconditional table (e.g. GCH or '~Hu,O')")
+    comparison.add_argument("--conditions", action="store_true",
+                            help="minimal additional assumptions among the thirteen exact properties")
+    parsers["pairs"].add_argument("--csv", action="store_true",
+                                  help="one row per direction with the named rules and countermodel")
+    parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")
+    view = parsers["matrix"].add_mutually_exclusive_group()
+    view.add_argument("--full", action="store_true", help="only complete assignments witnessed by one model")
+    view.add_argument("--summary", action="store_true", help="count the answers by further property")
+    parsers["matrix"].add_argument("--csv", action="store_true",
+                                   help="CSV with proof references or, for --summary, disjoint counts")
+    parsers["basis"].set_defaults(level="lean")
+    scope = parsers["basis"].add_mutually_exclusive_group()
+    scope.add_argument("--exact", action="store_true", help="only the properties with exact translations")
+    scope.add_argument("--further", action="store_true", help="only the remaining properties")
+    output = parsers["basis"].add_mutually_exclusive_group()
+    output.add_argument("--all", action="store_true", help="list all prime implicates")
+    output.add_argument("--csv", action="store_true", help="all prime implicates with supporting theorems")
+    output.add_argument("--obstructions", action="store_true", help="excluded points proving the lower bound")
     parsers["count"].add_argument("--assume", help="a comma-separated conjunction such as 'S2, ~P2'")
     parsers["targets"].add_argument("--size", type=int, default=2, help="the most literals in a target")
     parsers["targets"].add_argument("--limit", type=int, default=30)

@@ -43,17 +43,6 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel Hechler FreePoset Narrow
 
-/-- The copies of the poset of sequences that avoid narrow sets are preorders with countable
-antichains. -/
-private theorem isCountablePreorder_of_narrow {N : Set ZFSet.{u}} [TransitiveModel N]
-    {L R e : ZFSet.{u}} (hL : L ∈ N) (he : e ∈ N)
-    (h : Narrow.IsCopy N ZFSet.omega FS L R (aleph1In N) e) :
-    StageRule.IsCountablePreorder N R := by
-  have hc : Companion N ∅ L R ∅ := .inr (.inr ⟨⟨fun hs ↦ ZFSet.notMem_empty _
-    (hs.1.refl ∅ (omega_subset_aleph1In ZFSet.omega_zero)), fun h ↦ h.1 rfl⟩, e, he, h⟩)
-  obtain ⟨h1, h2, h3⟩ := hc.preorder
-  exact ⟨h1, h2, h3, fun _ hA hAW ↦ hc.countable_antichain hL hA hAW⟩
-
 /-- The iteration. Each stage keeps catching with labels, for the runs of the Cohen reals. -/
 private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : CohenStart M₀ M d) :
     ∃ B : Book M, B.Ready d d.questions True ∧
@@ -68,12 +57,7 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
   have hd := h.data
   have hW := h.index
   obtain ⟨J, hJ, hJi⟩ := isCountableIn_rndBinSeqs (M := M.carrier)
-  have hL : levels J ∈ M.carrier := by
-    refine pairSep_mem (((PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2
-      (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball_dom 0 (PureDelta0.mem 0 3))))).toDefinable2
-        (M := M.carrier) [rndBinSeqs, J] ?_).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨rndBinSeqs_mem, hJ⟩
+  have hL := Narrow.levels_mem hJ
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   let r : StageRule.{u} := ⟨d, finSubsetsIn M.carrier (aleph1In M.carrier), d.questions, True, Φ,
     ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels J))⟩
@@ -94,7 +78,8 @@ private theorem exists_iteration {M₀ M : CTM.{u}} {d : EscapeData.{u}} (h : Co
   have hgood := hB.good hr fun α hα K hK h ↦ by
     obtain ⟨e, he, h⟩ := hcopy hα hK h
     rw [← B.aleph1_stage (B.index_lt hα) hK] at h
-    exact isCountablePreorder_of_narrow (subset_genericExtension _ hK.one_mem hL) he h
+    exact .of_companion (subset_genericExtension _ hK.one_mem hL)
+      (Narrow.companion (I := ∅) ⟨_, he, h⟩)
   refine ⟨B, h.ready h.questions_mem hB.returns, fun b hb k β hβ hgoodβ K hK ↦ ?_, fun G hG ↦ ?_⟩
   · have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
     have h1K := B.aleph1_stage (B.index_lt hβ) hK

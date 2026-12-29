@@ -26,8 +26,8 @@ uncountable `Q`-set in the extension, and the Souslin trees of `V` remain. No la
 The models `V` are obtained by Cohen reals, by Martin's axiom, by its form for σ-centred posets and
 by its form for posets which keep a family of functions unbounded.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -210,11 +210,13 @@ theorem realised_random_bounding_readings :
         (ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hMA hc) hCH))
     (iff_of_true rfl hB)
 
-/-- `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`, with no Souslin tree, `cov(𝒩) = 𝔠 = ℵ₃ = 2^ℵ₂` and random readings
-below the continuum. -/
-theorem realised_random_martin_readings :
-    ∃ N : CTM.{u}, (withoutTree false true true true false true false false).Holds N.carrier ∧
-      SuccessorProfile N.carrier := by
+/-- Retain the ground model of Martin's axiom and the generic for the random
+extension with readings below the continuum. -/
+theorem exists_random_martin_successor :
+    ∃ (V : CTM.{u}) (G : Set ZFSet.{u}) (hG : IsGeneric (randomAleph3 V) G),
+      MartinAxiomAleph1In V.carrier ∧
+      (withoutTree false true true true false true false false).Holds (V.extend _ hG).carrier ∧
+      SuccessorProfile (V.extend _ hG).carrier := by
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨b, hb, hbf, hHit⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
   let P := fsIterPoset M.carrier b hb hbf (aleph2In M.carrier) (ZFSet.mem_insert _ _)
@@ -226,13 +228,22 @@ theorem realised_random_martin_readings :
     martinAxiomAleph1In_implies_not_boundingNumberEqAleph1In hMA
       (chIn_implies_boundingNumberEqAleph1In h)
   have hP : HasInjectionIn M.carrier P.P (aleph2In M.carrier) := hasInjectionIn_fsDomain_aleph2
-  obtain ⟨H, hH, hN⟩ := (SuccessorBase.of_ccc hGCH P hccc hP hG
+  have hbase := SuccessorBase.of_ccc hGCH P hccc hP hG
     ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hCH,
-      (ccc_aleph2_poset_cardinal_bounds M P hccc hP hGCH hG).1⟩).exists_generic
+      (ccc_aleph2_poset_cardinal_bounds M P hccc hP hGCH hG).1⟩
+  obtain ⟨H, hH, hN⟩ := hbase.exists_generic
   have h := randomPoset_martinProfile _ aleph3In_mem (isCardinalIn_alephNatIn 3).1
     (omega_subset_alephNatIn 3) (aleph2In_subset_aleph3In _) hMA hH
-  exact ⟨_, (InvariantValues.of_randomMartin h).holds_withoutTree hN.not_chIn
+  exact ⟨_, H, hH, hMA, (InvariantValues.of_randomMartin h).holds_withoutTree hN.not_chIn
     (iff_of_false Bool.false_ne_true (not_not_intro hN.powerAleph1)) h.souslin h.qSet, hN⟩
+
+/-- `𝔰 = cov(ℳ) = ℵ₁ < 𝔟`, with no Souslin tree, `cov(𝒩) = 𝔠 = ℵ₃ = 2^ℵ₂` and random readings
+below the continuum. -/
+theorem realised_random_martin_readings :
+    ∃ N : CTM.{u}, (withoutTree false true true true false true false false).Holds N.carrier ∧
+      SuccessorProfile N.carrier := by
+  obtain ⟨V, G, hG, -, h, hN⟩ := exists_random_martin_successor.{u}
+  exact ⟨_, h, hN⟩
 
 /-- `𝔰 = 𝔟 = cov(ℳ) = ℵ₁` and `𝔡, non(ℳ) > ℵ₁`, with no Souslin tree, `cov(𝒩) = 𝔠 = ℵ₃ = 2^ℵ₂` and
 random readings below the continuum. -/

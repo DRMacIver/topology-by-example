@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Final.NoTreeTheorem
+public import TopologyByExample.Forcing.Capture.Models.Result
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.Capture.Mixed.Symmetry.HorizontalProfile
 import TopologyByExample.Forcing.PowerCollapse.Realised
@@ -36,8 +37,7 @@ open TransitiveModel CaptureSymmetry CaptureFinal
 /-- Over a ground with CH, diamond and `2^ℵ₁ > ℵ₂`, three forcing steps give the large-power
 profile with Souslin's hypothesis and `𝔠 = ℵ₂`. -/
 theorem history_capture_power_noTree {M : CTM.{u}} (hP : PowerBase M) :
-    ∃ N : CTM.{u}, (withoutTree true false true true false true false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ Nonempty (M.History N) := by
+    ∃ N : CTM.{u}, CaptureResult M N (withoutTree true false true true false true false false) := by
   obtain ⟨sd⟩ := exists_sourceData hP
   let P₁ := fullPrep M
   obtain ⟨G₁, hG₁, -⟩ := exists_generic M P₁ P₁.one_mem_P
@@ -69,17 +69,17 @@ theorem history_capture_power_noTree {M : CTM.{u}} (hP : PowerBase M) :
     by_contra ht
     exact hQ (existsQSetIn_of_not_towerNumberEqAleph1In ht)
   exact ⟨N, holds_of_cell hcell (iff_of_true rfl hnoT) (iff_of_true rfl hQ) ht rfl rfl,
-    hprofN.continuum,
     ⟨.cons (.ofGeneric M P₁ hG₁)
-      (.cons (.ofGeneric _ P₂ hG₂) (.cons (.ofGeneric _ P₃ hG₃) (.nil _)))⟩⟩
+      (.cons (.ofGeneric _ P₂ hG₂) (.cons (.ofGeneric _ P₃ hG₃) (.nil _)))⟩,
+    hprofN.continuum, hprofN.localization, fun h ↦ (Bool.false_ne_true h.symm).elim⟩
 
 /-- Realisability of the large-power Souslin-hypothesis profile
 `withoutTree true false true true false true false false`. -/
 theorem realised_capture_power_noTree :
     (withoutTree true false true true false true false false).Realised.{u} := by
   obtain ⟨_, hM⟩ := exists_powerBase.{u}
-  obtain ⟨N, h, -⟩ := history_capture_power_noTree hM
-  exact ⟨N, h⟩
+  obtain ⟨N, h⟩ := history_capture_power_noTree hM
+  exact ⟨N, h.profile⟩
 
 /-- Realisability of the plain Souslin-hypothesis profile
 `withoutTree false false true true false true false false`, obtained by collapsing `2^ℵ₁`
@@ -87,7 +87,7 @@ to `ℵ₂` over the large-power model. -/
 theorem realised_capture_plain_noTree :
     (withoutTree false false true true false true false false).Realised.{u} := by
   obtain ⟨_, hM⟩ := exists_powerBase.{u}
-  obtain ⟨N, h, hc, -⟩ := history_capture_power_noTree hM
-  exact realised_of_collapse N rfl h hc
+  obtain ⟨N, h⟩ := history_capture_power_noTree hM
+  exact realised_of_collapse N rfl h.profile h.continuum
 
 end TopologyByExample.Forcing.UniverseProfile

@@ -108,7 +108,8 @@ theorem sequentialFamiliesFilledIn {M : CTM.{u}} (hGCH : GCHIn M.carrier) (B : B
     simp only [fsEvalRel, ZFSet.mem_sep]
     refine and_congr_right fun hz ↦ exists_congr fun t ↦ and_congr_right fun ht ↦ ?_
     have h1 := (hsupp.mono hβα).mem_fsDomain hOO hF' hα hz ht
-    rw [mem_gs hG, and_iff_left h1, mem_genericSet hG.subset]
+    rw [mem_gs hG]
+    exact (and_iff_left h1).trans (mem_genericSet hG.subset).symm
   have hNK : St hG (B.index_lt hα) ⊆ (M.extend _ hG).carrier :=
     hst ▸ st_mono hG B.index_top (B.index_lt hα) (B.index_subset (B.index_lt hα))
   have hsα := hPs α hα hb (hcl.mono fun _ _ h ↦ h.1)
