@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # The connected Fedorchuk compactum is not locally connected
@@ -38,6 +39,8 @@ David R. MacIver.
 public section
 
 open Set Filter Topology Function
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample
 
