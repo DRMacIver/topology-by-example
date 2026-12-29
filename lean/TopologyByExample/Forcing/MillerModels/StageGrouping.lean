@@ -21,8 +21,8 @@ of the stage.
 The arguments are those for the Miller iteration written by Codex (OpenAI's AI model) under the
 direction of David R. MacIver, stated for all iterations of this kind.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -82,18 +82,19 @@ theorem familyTrace_def (hc : C ∈ M.carrier) :
 
 
 /-- Every actual membership has a witness by some stage. -/
-theorem familyTrace_eventually (hAll : AllPic S) (hCH : CHIn M.carrier) (hc : C ∈ M.carrier)
+theorem familyTrace_eventually_of_chStages (hAll : CHStages S) (hc : C ∈ M.carrier)
     (hs : σ ∈ C)
     (hn : IsName (full S).P σ) (ha : a ∈ val G σ)
     (has : a ∈ powersetIn (finalModel hG).carrier ZFSet.omega) :
     ∃ α ∈ aleph2In M.carrier, FamilyTrace S G C σ a α := by
   obtain ⟨ham, hsub⟩ := (mem_powersetIn omega_mem).mp has
-  obtain ⟨β, hb, τ, ht, he, hearly⟩ := appears hG hAll hCH omega_mem
+  obtain ⟨β, hb, τ, ht, he, hearly⟩ := appears_of_chStages hG hAll omega_mem
     (hasInjectionIn_refl omega_mem) ham hsub
   rw [← he] at ha
   obtain ⟨p, hp, hw⟩ := (truth_mem hG (trans (codes_mem _ omega_mem) ht) (trans hc hs)
     (code_name _ omega_mem ht) hn).mp ha
-  have hc' := countablyBounded_of_regular (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
+  have hc' := countablyBounded_of_regular (ground_subset hG aleph2In_mem)
+    (regular_of_chStages hG hAll)
     (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In)
   obtain ⟨γ, hg, hd⟩ := bounded_support hG hc' (hG.subset hp)
     ((mem_csIterP S (ZFSet.mem_insert _ _)).mp (hG.subset hp)).2.2.1
@@ -105,6 +106,13 @@ theorem familyTrace_eventually (hAll : AllPic S) (hCH : CHIn M.carrier) (hc : C 
   · exact ⟨β, hb, τ, ht, he, hearly, p, hp, hd, hh⟩
   · exact ⟨β, hb, τ, ht, he, hearly, p, hp,
       fun _ h ↦ (isOrdinal_aleph2In.mem hb).isTransitive _ hl (hd h), hh⟩
+
+@[inherit_doc familyTrace_eventually_of_chStages]
+theorem familyTrace_eventually (hAll : AllPic S) (hCH : CHIn M.carrier) (hc : C ∈ M.carrier)
+    (hs : σ ∈ C) (hn : IsName (full S).P σ) (ha : a ∈ val G σ)
+    (has : a ∈ powersetIn (finalModel hG).carrier ZFSet.omega) :
+    ∃ α ∈ aleph2In M.carrier, FamilyTrace S G C σ a α :=
+  familyTrace_eventually_of_chStages hG (hAll.chStages hCH) hc hs hn ha has
 
 /-- Each witnessed set is in the family and belongs to the early stage. -/
 theorem familyTrace_sound (hβ : β ∈ aleph2In M.carrier) (hc : C ∈ M.carrier) (hs : σ ∈ C)
@@ -187,7 +195,7 @@ private theorem good_def (hc : C ∈ M.carrier) :
 
 /-- All the interval tests on functions in one initial extension have
 witnesses whose membership in the family is forced by the early generic. -/
-theorem reflect_names (hAll : AllPic S) (hCH : CHIn M.carrier) (hc : C ∈ M.carrier)
+theorem reflect_names (hAll : CHStages S) (hc : C ∈ M.carrier)
     (hs : U ∈ (finalModel hG).carrier)
     (hsmall : HasInjectionIn (finalModel hG).carrier U (aleph1In (finalModel hG).carrier))
     (hgood : GoodNames S (finalModel hG).carrier G C U) :
@@ -207,15 +215,15 @@ theorem reflect_names (hAll : AllPic S) (hCH : CHIn M.carrier) (hc : C ∈ M.car
     · have hex (σ) (hσ : σ ∈ U) : ∃ α ∈ aleph2In M.carrier, Good S N G C f σ α := by
         obtain ⟨hσc, hn, hsub, hint⟩ := hgood σ hσ
         obtain ⟨a, ha, hi⟩ := hint f hf
-        obtain ⟨α, hα, ht⟩ := familyTrace_eventually hG hAll hCH hc hσc hn ha (hsub ha)
+        obtain ⟨α, hα, ht⟩ := familyTrace_eventually_of_chStages hG hAll hc hσc hn ha (hsub ha)
         exact ⟨α, hα, a, hsub ha, (hits_iff (mem_omegaFunsIn.mp hf).2).mpr hi, ht⟩
       have hdf : Definable2 N (Good S N G C f) :=
         (good_def hG hc).spec (mem_omegaFunsIn.mp hf).1
-      obtain ⟨α, hα, h⟩ := uniform hG hAll hCH hs hsmall hdf hex
+      obtain ⟨α, hα, h⟩ := uniform_of_chStages hG hAll hs hsmall hdf hex
         (fun _ _ _ _ h ⟨a, ha, hi, ht⟩ ↦ ⟨a, ha, hi, FamilyTrace.mono ht h⟩)
       exact ⟨α, hα, fun _ ↦ h⟩
     · exact ⟨_, aleph1In_mem_aleph2In, fun h ↦ (hf h).elim⟩
-  obtain ⟨α, hα, hcb, ht⟩ := reflect hG hAll hCH (prod_mem omega_mem omega_mem)
+  obtain ⟨α, hα, hcb, ht⟩ := reflect_of_chStages hG hAll (prod_mem omega_mem omega_mem)
     hasInjectionIn_omega_prod_omega hd hh (by
       intro f _ β γ hsub hb hf σ hσ
       obtain ⟨a, ha, hi, h⟩ := hb hf σ hσ
@@ -232,7 +240,7 @@ theorem reflect_names (hAll : AllPic S) (hCH : CHIn M.carrier) (hc : C ∈ M.car
 
 /-- At some stage of uncountable cofinality, each member of D contains a family in
 that stage satisfying the interval condition for all its functions. -/
-theorem reflect_grouping (hAll : AllPic S) (hCH : CHIn M.carrier) {D : ZFSet.{u}}
+theorem reflect_grouping (hAll : CHStages S) {D : ZFSet.{u}}
     (hd : D ∈ (M.extend (full S) hG).carrier)
     (hsmall : HasInjectionIn (M.extend (full S) hG).carrier D
       (aleph1In (M.extend (full S) hG).carrier))
@@ -246,7 +254,7 @@ theorem reflect_grouping (hAll : AllPic S) (hCH : CHIn M.carrier) {D : ZFSet.{u}
     _ hG hd rfl hsmall
   have hgood : GoodNames S (M.extend (full S) hG).carrier G C U := fun σ hσ ↦
     ⟨(hh σ hσ).1, (hh σ hσ).2.1, h _ (hh σ hσ).2.2⟩
-  obtain ⟨α, hα, hcb, ht⟩ := reflect_names hG hAll hCH hc hs hss hgood
+  obtain ⟨α, hα, hcb, ht⟩ := reflect_names hG hAll hc hs hss hgood
   refine ⟨α, hα, hcb, fun d hd ↦ ?_⟩
   obtain ⟨σ, hσ, rfl⟩ := hcover d hd
   have hdef := familyTrace_early_def hG hα hc (hh σ hσ).1

@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.Certificates.Basic
 public import TopologyByExample.Forcing.PowerFunction.CohenAlephNat
 public import TopologyByExample.Forcing.PowerFunction.ContinuumSentence
+public import TopologyByExample.Forcing.Preservation.Continuum
 public import TopologyByExample.Forcing.Sentences.Cardinals
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.CountablyClosed.LargePower
@@ -85,14 +86,6 @@ theorem satisfies_powerAleph1GeAlephOmegaSentence_univ_iff :
   rw [satisfies_powerAleph1GeAlephOmegaSentence_iff, PowerAleph1GeAlephOmegaIn,
     hasInjectionIn_univ_iff, powersetIn_univ, ZFSet.card_powerset, card_aleph1In_univ,
     card_alephOmegaIn_univ]
-
-/-- An old power set injects into the power set computed in a larger model. -/
-theorem hasInjectionIn_old_powerset {M N : Set ZFSet.{u}} [TransitiveModel M]
-    [TransitiveModel N] (hMN : M ⊆ N) {a : ZFSet.{u}} (ha : a ∈ M) :
-    HasInjectionIn N (TransitiveModel.powersetIn M a) (TransitiveModel.powersetIn N a) := by
-  refine hasInjectionIn_of_subset (hMN (TransitiveModel.powersetIn_mem ha)) fun b hb ↦ ?_
-  obtain ⟨hbM, hba⟩ := (TransitiveModel.mem_powersetIn ha).mp hb
-  exact (TransitiveModel.mem_powersetIn (hMN ha)).mpr ⟨hMN hbM, hba⟩
 
 /-- The lower bound at ℵ₁ persists under ccc forcing. -/
 theorem ccc_preserves_powerAleph1GeAlephOmega (M : CTM.{u}) (P : ForcingPoset M.carrier)

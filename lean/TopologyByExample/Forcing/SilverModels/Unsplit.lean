@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.FiniteNorm.Instance
 import TopologyByExample.Forcing.FiniteNorm.Unbounded
 import TopologyByExample.Forcing.JointProfiles.OneBoundModels
 import TopologyByExample.Forcing.JointProfiles.QSetLocalization
+import TopologyByExample.Forcing.JointProfiles.Reaping
 import TopologyByExample.Forcing.JointProfiles.SouslinFree
 import TopologyByExample.Forcing.MillerModels.CollapseModels
 import TopologyByExample.Forcing.PartitionPromise.TotallyBounding
@@ -29,8 +30,8 @@ no uncountable `Q`-set. A Souslin tree remains, or we add iterands which destroy
 All iterands localise functions, so localisation below one bound holds in these models. It also
 holds in the models with an uncountable `Q`-set and Silver forcing.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -49,16 +50,16 @@ variable {M : CTM.{u}} {F : SplittingPoset M} {S : CSIterSpec M (aleph2In M.carr
   {G : Set ZFSet.{u}}
 
 /-- If all iterands localise functions, then `cov(ℳ) = ℵ₁` in the last model. -/
-theorem meagreCoveringEqAleph1In_of_stages (hAll : AllPic S)
+theorem meagreCoveringEqAleph1In_of_stages (hprop : CSIterAllProper M S)
     (hL : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
       F.Localizes (M.extend _ hK) ((csIterStageQ M S hγ).eval hK))
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := ProperIteration.iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
   have hx := F.family.extend hsub h1
-  refine (F.avoiding_extend hsub h1 (SplittingPoset.localizesIn_of_stages hAll hL _ hG)
+  refine (F.avoiding_extend hsub h1 (SplittingPoset.localizesIn_of_stages hprop hL _ hG)
     ).meagreCoveringEqAleph1In F.one_le_s' hx.mem fun l hl j ↦ ?_
   obtain ⟨a, -, ha⟩ := hx.val l hl j
   exact ⟨a, (ha _).mpr rfl⟩
@@ -85,13 +86,10 @@ theorem last_model_unsplit_silver (hCH : CHIn M.carrier) (hAll : AllPic S)
     exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h hβ K hK).not_split⟩
   have hbd := FiniteNorm.boundingNumberEqAleph1In_iteration hCH hAll.proper hb
     (ZFSet.mem_insert _ _) hG
-  refine ⟨.of_large (iff_of_false hf hs) (iff_of_false hf (not_not_intro hbd))
-      (iff_of_false hf (not_not_intro (meagreCoveringEqAleph1In_of_stages hAll hL hG)))
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs))
-      (mt dominatingNumberEqAleph1In_implies_splittingNumberEqAleph1In hs)
-      (not_borelIn_of_boundingNumberEqAleph1In hbd),
+  refine ⟨.of_bounding hs hbd
+      (iff_of_false hf (not_not_intro (meagreCoveringEqAleph1In_of_stages hAll.proper hL hG))),
     hAll.continuumEqAleph2In hCH hG fun α hα ↦ ?_, hAll.not_millerReaping hCH hG hr,
-    SplittingPoset.oneBoundLocalizationIn_of_stages hAll hL h𝒲 h𝓑 hCH hG⟩
+    SplittingPoset.oneBoundLocalizationIn_of_stages hAll.proper hL h𝒲 h𝓑 hCH hG⟩
   obtain ⟨β, hβ, hαβ, h⟩ := hr α hα
   exact ⟨β, hβ, hαβ, fun hβ K hK ↦ (h hβ K hK).addsReal⟩
 

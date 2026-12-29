@@ -168,13 +168,13 @@ theorem unbounded_enc_iff {b : Set ℕ} :
   Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_subset_iff.trans
     (exists_congr fun _ ↦ and_comm.trans (and_congr_left' nat_mem_nat)))) forall_exists_lt_iff
 
-private theorem unbounded_inter_iff {b A : Set ℕ} :
-    (∀ k ∈ ZFSet.omega, ∃ n ∈ P.enc b, k ∈ n ∧ n ∈ P.enc A) ↔ (b ∩ A).Infinite :=
+theorem unbounded_inter_iff {b A : Set ℕ} :
+    (∀ k ∈ ZFSet.omega, ∃ n ∈ nat.pow.enc b, k ∈ n ∧ n ∈ nat.pow.enc A) ↔ (b ∩ A).Infinite :=
   Iff.trans (nat.all_iff.trans (forall_congr' fun _ ↦ nat.ex_subset_iff.trans
     (exists_congr fun _ ↦ and_left_comm.trans (and_congr nat_mem_nat
       (and_congr_right' nat.enc_mem))))) forall_exists_lt_iff
 
-private theorem isSplittingFar_iff {R : ZFSet.{0}} :
+theorem isSplittingFar_iff {R : ZFSet.{0}} :
     IsSplittingFarOn ZFSet.omega (powersetIn univ ZFSet.omega) R ↔ IsSplittingFar (far R) :=
   P.all_iff.trans (forall_congr' fun _ ↦ imp_congr unbounded_enc_iff (P.ex_iff.trans
     (exists_congr fun _ ↦ P.ex_iff.trans (exists_congr fun _ ↦ and_congr_right' (and_congr

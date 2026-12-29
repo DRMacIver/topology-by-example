@@ -7,8 +7,8 @@ module
 
 public import TopologyByExample.Forcing.BoundedQSet.Coding
 public import TopologyByExample.Forcing.Model.Elements
-public import TopologyByExample.Forcing.PartitionForcing.Width
 public import TopologyByExample.Forcing.PPoint.LimitReflect
+public import TopologyByExample.Forcing.PartitionForcing.Width
 import TopologyByExample.Forcing.Submodels.CountableModel
 
 /-!
@@ -31,8 +31,8 @@ everywhere on all earlier rows of `A` by some member of the sequence.
 * `RowCoding.exists_decide`, `RowCoding.exists_decided`: the extensions.
 * `RowCoding.mem_of_rows`: the unions.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -52,7 +52,7 @@ structure RowCoding (V : Set ZFSet.{u}) [TransitiveModel V] (B A e P : ZFSet.{u}
   meme : e ∈ V
   memC : P ∈ V
   code : IsCode e
-  tower : IsTower V (aleph1In V) B A
+  tower : IsTower V (aleph1In V) B A .unbounded
   mem_iff : ∀ {p}, p ∈ P ↔ p ∈ V ∧ p ⊆ rndBinSeqs.{u} ∧
     (∀ s ∈ rndBinSeqs.{u}, s ∉ p → ∃ k ∈ ZFSet.omega.{u}, ∃ b ∈ zfNat.{u} 2,
       ZFSet.pair k (ZFSet.pair b s) ∈ e) ∧

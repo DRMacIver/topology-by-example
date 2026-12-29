@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedLocalization.Internal
+public import TopologyByExample.Forcing.ProperIteration.CH
 public import TopologyByExample.Forcing.ProperPreservation.Model
 import TopologyByExample.Forcing.Sacks.ThinTrees
 
@@ -20,8 +21,8 @@ So bounded localisation by `ℵ₁` slaloms holds in the last model. This applie
 Laver, Mathias, Miller and Sacks forcing, and to those which alternate them with the poset of
 countable trees which destroys Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -96,10 +97,10 @@ end Ground
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- **Localisation in iterations.** Over a model of the continuum hypothesis, let the iterands of a
-countable support iteration of length `ω₂` satisfy the isomorphism condition and have the Laver
-property. Then bounded localisation by `ℵ₁` slaloms holds in the last model. -/
-theorem AllLaver.boundedLocalizationIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carrier)
+/-- **Bounded localisation in iterations.** A proper countable support iteration of
+length `ω₂` with the `ℵ₂`-chain condition and CH before the last stage gives bounded
+localisation if the iterands have the Laver property. -/
+theorem AllLaver.boundedLocalizationIn_of_chStages (hS : AllLaver S) (hAll : CHStages S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     BoundedLocalizationIn (M.extend _ hG).carrier := by
   have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
@@ -110,7 +111,7 @@ theorem AllLaver.boundedLocalizationIn (hS : AllLaver S) (hAll : AllPic S) (hCH 
       ⟨fun h ↦ zfNat_injective (a₁ := m) (a₂ := n + 1) h, fun h ↦ h ▸ rfl⟩
   refine ⟨γ, mem_omegaFunsIn.mpr ⟨hsub hγ.mem, hγ.func⟩, fun r hr ↦ ?_⟩
   obtain ⟨hrG, hrf⟩ := mem_omegaFunsIn.mp hr
-  obtain ⟨β, hβ, hrβ⟩ := exists_stage_of_subset (hAll.aleph2CC hCH) hG hww
+  obtain ⟨β, hβ, hrβ⟩ := exists_stage_of_subset hAll.aleph2CC hG hww
     (hasInjectionIn_trans hww hω aleph1In_mem hasInjectionIn_omega_prod_omega
       (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1))) hrG hrf.1
   replace hrβ := hrβ β hβ fun _ h ↦ h
@@ -120,10 +121,17 @@ theorem AllLaver.boundedLocalizationIn (hS : AllLaver S) (hAll : AllPic S) (hCH 
     laver_iteration hAll.proper hS _ (ZFSet.mem_insert _ _) β (ZFSet.mem_insert_of_mem _ hβ)
       (isOrdinal_aleph2In.isTransitive _ hβ) G hG
   exact hloc.exists_family (upTo_subset hG hβ) (subset_genericExtension _ hK.one_mem)
-    (ProperIteration.csIter_ch S hCH hAll hβ hK)
+    (hAll.ch hβ hK)
     ((iter_aleph1 hAll.proper (ZFSet.mem_insert _ _) hG).trans
       (iter_aleph1 hAll.proper (ZFSet.mem_insert_of_mem _ hβ) hK).symm) hγ
     (mem_omegaFunsIn.mpr ⟨hrβ, hrf⟩)
+
+/-- Bounded localisation by `ℵ₁` slaloms in the last model of an iteration over a
+model of CH satisfying the isomorphism condition and the Laver property. -/
+theorem AllLaver.boundedLocalizationIn (hS : AllLaver S) (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    BoundedLocalizationIn (M.extend _ hG).carrier :=
+  hS.boundedLocalizationIn_of_chStages (hAll.chStages hCH) hG
 
 /-- Sacks forcing has the Laver property. -/
 theorem hasLaverProperty_sacks {V : Set ZFSet.{u}} [TransitiveModel V] :

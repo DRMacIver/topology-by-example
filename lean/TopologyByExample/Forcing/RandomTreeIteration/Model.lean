@@ -69,12 +69,7 @@ theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : Escape
   have hCH := gchIn_implies_chIn hGCH
   have hW := aleph1In_mem (M := M.carrier)
   obtain ⟨J, hJ, hJi⟩ := isCountableIn_rndBinSeqs (M := M.carrier)
-  have hL : levels J ∈ M.carrier := by
-    refine pairSep_mem (((PureDelta0.bex 2 ((PureDelta0.pair_mem 0 1 4).and ((PureDelta0.ball 2
-      (PureDelta0.mem_dom 0 1)).and (PureDelta0.ball_dom 0 (PureDelta0.mem 0 3))))).toDefinable2
-        (M := M.carrier) [rndBinSeqs, J] ?_).of_iff fun _ _ ↦ Iff.rfl) omega_mem omega_mem
-    simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq]
-    exact ⟨rndBinSeqs_mem, hJ⟩
+  have hL := Narrow.levels_mem hJ
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   obtain ⟨B, hB, hBr, hBl⟩ := Book.exists_nice_or (d := d)
     (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) (I := I) M hGCH s (by
@@ -85,7 +80,7 @@ theorem exists_nice_or_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) {d : Escape
     (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
-      rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h
+      rw [B.aleph1_stage (B.index_lt hα) hK] at hRs h
       exact ⟨R, hR, hRs, (hspec _ _ _ _ (hMK hL)).mpr h⟩
   have hcopy {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
       (h : ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K, Φ (M.extend _ hK).carrier

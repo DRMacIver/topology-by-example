@@ -63,14 +63,10 @@ theorem supplies_tree_pPoints (hk : k ∈ M.carrier) (hb : b ∈ M.carrier) :
 theorem atStages_coding {D : RandomGuess.CodingGround M} (hb : b ∈ M.carrier)
     {T : CSIterSpec M (aleph2In M.carrier)} (hT : Supplies T fun N Q ↦
       PreservesPPoints N Q ∧ HasUltraLaverProperty N Q) : AtStages (D.spec hb T) fun N Q ↦
-        PreservesPPoints N Q ∧ HasUltraLaverProperty N Q := by
-  intro γ hγ K hK
-  by_cases hs : γ ∈ tasks M b
-  · obtain ⟨hN, Y, hY, he⟩ := mix_of_mem _ (RandomGuess.supplies_code D.ground hb) hγ hs hK
-    exact (congrArg (fun Q ↦ PreservesPPoints _ Q ∧ HasUltraLaverProperty _ Q) he).mpr
-      ⟨RandomGuess.preservesPPoints_codePoset D.ground hN hY,
-        RandomGuess.hasUltraLaverProperty_codePoset D.ground hN hY⟩
-  · exact mix_of_notMem _ hT hγ hs hK
+        PreservesPPoints N Q ∧ HasUltraLaverProperty N Q :=
+  (D.supplies hb hT fun _ hN _ hY ↦
+    ⟨RandomGuess.preservesPPoints_codePoset D.ground hN hY,
+      RandomGuess.hasUltraLaverProperty_codePoset D.ground hN hY⟩).stage
 
 variable (sh : Bool)
 

@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.CompactnessFails.WideBook
 public import TopologyByExample.Forcing.CompactnessFails.WideLevels
 import TopologyByExample.Forcing.AddOmegaTwo.ChainCondition
 import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.PaddedMartin.Power
 import TopologyByExample.Forcing.SplittingCompacta.LargeCohen
 
 /-!
@@ -60,7 +61,9 @@ theorem conds_le :
     isCardinalIn_aleph3In (omega_subset_alephNatIn 3) (hasInjectionIn_refl aleph3In_mem)
     (hasInjectionIn_of_subset aleph2In_mem (isOrdinal_aleph3In.isTransitive _ h₂₃))
 
-theorem names_le (hGCH : GCHIn N) : HasInjectionIn N (frame N).names (aleph3In N) := by
+/-- The bound at `ℵ₂` suffices even if the continuum hypothesis fails. -/
+theorem names_le_of_power (hp : HasInjectionIn N (powersetIn N (aleph2In N)) (aleph3In N)) :
+    HasInjectionIn N (frame N).names (aleph3In N) := by
   let I := frame N
   have h₁ : aleph1In N ∈ N := aleph1In_mem
   have h₂ : aleph2In N ∈ N := aleph2In_mem
@@ -68,9 +71,7 @@ theorem names_le (hGCH : GCHIn N) : HasInjectionIn N (frame N).names (aleph3In N
   have hD := I.conds_mem I.L_mem
   have hc := cntSubsetsIn_mem hD
   have h₂₂ := prod_mem h₂ h₂
-  have hpow {A : ZFSet.{u}} := SplittingCompacta.hasInjectionIn_funsIn_cardSuccIn (A := A)
-    hGCH h₂
-    isCardinalIn_aleph2In (omega_subset_alephNatIn 2)
+  have hpow {A : ZFSet.{u}} := PaddedMartin.sequences (A := A) hp
   have hsmall : HasInjectionIn N (smallSubsetsIn N (I.conds I.L)) (aleph3In N) :=
     hasInjectionIn_smallSubsetsIn h₃ isCardinalIn_aleph3In (omega_subset_alephNatIn 3)
       (hpow h₁ (hasInjectionIn_of_subset h₁
@@ -85,6 +86,9 @@ theorem names_le (hGCH : GCHIn N) : HasInjectionIn N (frame N).names (aleph3In N
   exact hasInjectionIn_trans I.names_mem (funsIn_mem h₂₂ h₃) h₃
     (hasInjectionIn_funsIn_of_codomain h₂₂ hc h₃ hi)
     (hpow h₂₂ (hasInjectionIn_card_prod_self h₂ isCardinalIn_aleph2In (omega_subset_alephNatIn 2)))
+
+theorem names_le (hGCH : GCHIn N) : HasInjectionIn N (frame N).names (aleph3In N) :=
+  names_le_of_power (hGCH _ aleph2In_mem isCardinalIn_aleph2In (omega_subset_alephNatIn 2))
 
 /-- A listing of the relation names in which each name occurs cofinally often. -/
 theorem listing_of_card (I : FSFrame N) (hc : IsCardinalIn N I.L) (hw : ZFSet.omega ⊆ I.L)

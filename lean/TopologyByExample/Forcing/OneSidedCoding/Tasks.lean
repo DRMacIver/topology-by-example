@@ -22,8 +22,8 @@ of the corresponding forcing is given by one formula in all models, so the forci
 of a countable support iteration. All these forcings are row preserving, satisfy the isomorphism
 condition and have bounding extensions.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -71,32 +71,26 @@ theorem taskPoset_subset {T : ZFSet.{u}} (hT : T ∈ (taskPoset W hI hB hA he hc
   · rw [taskPoset_code h] at hT; exact codeP_subset hT
   · rw [taskPoset_thin h] at hT; exact (thinPoset_mem.mp hT).subset
 
-/-- The forcing is row preserving. -/
-theorem taskPoset_rowPreserving (hi : IsIndex W I) :
-    RowPreserving W (taskPoset W hI hB hA he hc hg) := by
+/-- A task either uses the code of a tower of length `ω₁`, or has finite decisions.
+This includes the fallback when the index ordinal became countable. -/
+theorem taskPoset_cases (hi : IsIndex W I) {Φ : ForcingPoset W → Prop}
+    (hcode : ∀ Y : ZFSet.{u}, ∀ hY : Y ∈ W, Setting W B A e Y →
+      Φ (codePoset W aleph1In_mem hB hA he hY))
+    (hfin : ∀ Q, FinitelyDecisive W Q → Φ Q) : Φ (taskPoset W hI hB hA he hc hg) := by
   by_cases h : ∅ ∈ c
   · rw [taskPoset_code h]
-    by_cases ht : IsCode e ∧ IsTower W I B A
+    by_cases ht : IsCode e ∧ IsTower W I B A .unbounded
     · obtain rfl := ht.2.eq_aleph1 hI hB hi
-      exact codePoset_rowPreserving
-    · exact PartitionPromise.rowPreserving_of_finitelyDecisive (codePoset_single ht)
+      exact hcode _ _ ⟨hB, hA, he, target_mem hI hc hg, ht.1, ht.2⟩
+    · exact hfin _ (codePoset_single ht)
   · rw [taskPoset_thin h]
-    exact PartitionPromise.rowPreserving_of_finitelyDecisive (thinPoset_finitelyDecisive _ _)
+    exact hfin _ (thinPoset_finitelyDecisive _ _)
 
-/-- The forcing gives bounding extensions. -/
-theorem taskPoset_bounding (hi : IsIndex W I) {Q : ForcingPoset W}
-    (hQ : Q = taskPoset W hI hB hA he hc hg) {G : Set ZFSet.{u}} (hG : IsGeneric Q G) :
-    Different.Bounding W (genericExtension W Q.P G) := by
-  by_cases h : ∅ ∈ c
-  · rw [taskPoset_code h] at hQ
-    subst hQ
-    by_cases ht : IsCode e ∧ IsTower W I B A
-    · obtain rfl := ht.2.eq_aleph1 hI hB hi
-      exact codePoset_bounding hG
-    · exact ((codePoset_single ht).slalom hG).bounding
-  · rw [taskPoset_thin h] at hQ
-    subst hQ
-    exact ((thinPoset_finitelyDecisive _ _).slalom hG).bounding
+/-- The forcing is row preserving. -/
+theorem taskPoset_rowPreserving (hi : IsIndex W I) :
+    RowPreserving W (taskPoset W hI hB hA he hc hg) :=
+  taskPoset_cases hi (fun _ _ _ ↦ codePoset_rowPreserving)
+    fun _ ↦ PartitionPromise.rowPreserving_of_finitelyDecisive
 
 end Poset
 
@@ -115,8 +109,8 @@ def OneSidedOn (ρ : ℕ → ZFSet.{u}) (T : ZFSet.{u}) : Prop :=
 
 /-- The formula for the order. -/
 def TaskOn (W : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
-  (ρ 3 ∈ ρ 9 → (ρ 0 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ) ∧ OneSidedOn ρ (ρ 0)) ∧
-    (ρ 1 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ) ∧ OneSidedOn ρ (ρ 1)) ∧ ρ 0 ⊆ ρ 1) ∧
+  (ρ 3 ∈ ρ 9 → (ρ 0 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ .unbounded) ∧ OneSidedOn ρ (ρ 0)) ∧
+    (ρ 1 = ρ 2 ∨ (CodeOn ρ ∧ TowerOn W ρ .unbounded) ∧ OneSidedOn ρ (ρ 1)) ∧ ρ 0 ⊆ ρ 1) ∧
   (ρ 3 ∉ ρ 9 → OrderOn W ρ)
 
 open CanjarIteration in
@@ -140,7 +134,7 @@ private theorem pure_oneSidedOn (k : ℕ) :
 /-- The order is given by a formula. -/
 theorem pure_taskOn : PureFormula (TaskOn.{u}) := by
   have h (k : ℕ) := ((PureDelta0.eq.{u} k 2).toPureFormula.or
-    ((BoundedQSet.pure_codeOn.and BoundedQSet.pure_towerOn).and (pure_oneSidedOn k)))
+    ((BoundedQSet.pure_codeOn.and (BoundedQSet.pure_towerOn .unbounded)).and (pure_oneSidedOn k)))
   exact ((PureDelta0.mem 3 9).toPureFormula.imp ((h 0).and ((h 1).and
     (PureDelta0.subset 0 1).toPureFormula))).and
       ((PureDelta0.mem 3 9).toPureFormula.not.imp pure_orderOn)
@@ -159,7 +153,7 @@ theorem taskOn_iff {W : Set ZFSet.{u}} [TransitiveModel W] {I : ZFSet.{u}} {ρ :
   have h8 : ρ 8 = zfNat 2 := hρ 8 (by decide) (by decide)
   have hho T k b : HasOn ρ T k b ↔ Has (ρ 13) T k b := by unfold HasOn Has; rw [h2]
   have hcode : CodeOn ρ ↔ IsCode (ρ 13) := by unfold CodeOn IsCode; rw [h2, h7, h8]
-  have htower : TowerOn W ρ ↔ IsTower W I (ρ 11) (ρ 12) := by
+  have htower : TowerOn W ρ .unbounded ↔ IsTower W I (ρ 11) (ρ 12) .unbounded := by
     unfold TowerOn IsTower Ev; rw [h6, h7]
   have hcoding T : OneSidedOn ρ T ↔ IsCoding I (ρ 11) (ρ 12) (ρ 13)
       (· ∈ target I (ρ 9) (ρ 10)) T := by
@@ -222,6 +216,18 @@ theorem supplies_task {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
         Φ N ((taskData D).poset N.carrier hN hc hg)) : Supplies (taskSpec D hb) Φ :=
   (taskData D).supplies_spec hb fun _ hN ↦ h _ hN (isIndex_of_subset hN)
 
+/-- For a property shared by all finitely decisive forcings, it is enough to check the
+coding poset in each extension with a valid tower. -/
+theorem supplies_task_of_code {Φ : ∀ N : CTM.{u}, ForcingPoset N.carrier → Prop}
+    (hfin : ∀ N Q, FinitelyDecisive N.carrier Q → Φ N Q)
+    (hcode : ∀ N : CTM.{u}, ∀ Y, ∀ S : Setting N.carrier D.B D.A D.e Y,
+      Φ N (codePoset N.carrier aleph1In_mem S.memB S.memA S.meme S.memY)) :
+    Supplies (taskSpec D hb) Φ :=
+  supplies_task D hb fun N hN hi _ _ hc hg ↦
+    taskPoset_cases (hB := hN D.memB) (hA := hN D.memA) (he := hN D.meme)
+      (hI := hN aleph1In_mem) (hc := hc) (hg := hg) (Φ := Φ N) hi
+      (fun Y _ ↦ hcode N Y) (hfin N)
+
 /-- The iterands for the tasks are row preserving. -/
 theorem supplies_task_rowPreserving :
     Supplies (taskSpec D hb) fun N Q ↦ RowPreserving N.carrier Q :=
@@ -235,8 +241,8 @@ theorem supplies_task_isPicIn : Supplies (taskSpec D hb) fun N Q ↦ IsPicIn N.c
 
 /-- The iterands for the tasks give bounding extensions. -/
 theorem supplies_task_givesBounding : Supplies (taskSpec D hb) GivesBounding :=
-  supplies_task D hb fun _ _ hi _ _ hc hg _ hH ↦
-    taskPoset_bounding (hc := hc) (hg := hg) hi rfl hH
+  supplies_task_of_code D hb (fun _ _ hd _ h ↦ (hd.slalom h).bounding)
+    fun _ _ _ _ h ↦ codePoset_bounding h
 
 /-- The conditions of the iterands for the tasks are small. -/
 theorem supplies_task_small :

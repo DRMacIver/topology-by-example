@@ -300,12 +300,6 @@ private theorem exists_req (h : IsGround V ι r U) (hm : ArithModel W θ N) (hr 
 
 /-! ### The condition -/
 
-/-- Restrictions of stronger conditions are contained in the conditions of the submodel. -/
-private theorem cut_subset_of (hP : IsCodes V W x Z Q.P) {R G F : Set ℕ} {t : Seq}
-    (hR : natSet R ∈ Q.P) (hRG : R ⊆ G) (ht : t ∈ treeOf R)
-    (h : restrict (treeOf G) t ⊆ treeOf F) : cut R t ⊆ F :=
-  hP.subset (hP.cut_mem hR ht) (treeOf_cut R t ▸ fun _ hs ↦ h ⟨hRG hs.1, hs.2⟩)
-
 /-- **The result of the fusion for a good submodel.** -/
 private theorem exists_fused_condition (h : IsGround V ι r U) (hc : Catching V W U)
     (hm : ArithModel W θ N) (hr : r ∈ N) (hPV : powersetIn V ZFSet.omega ∈ N) (hY : Y ∈ W)
@@ -372,7 +366,8 @@ private theorem exists_fused_condition (h : IsGround V ι r U) (hc : Catching V 
       (Req Q (sys V U δ) N l z' e') c := by
     refine ⟨hnames, fun b hb ↦ ar_decided hA (fun _ _ _ _ ↦ Iff.rfl) hb,
       fun b hb ↦ ar_req hTI hNW hl hL.near hL.ar_e' hb, htab, fun Dc' h1 ⟨B, hBN, hB⟩ F hF d ↦
-        exists_readsC h hc hY Q.P_mem hP h1 (hm.model.trans hBN) hB hF d,
+        exists_readsC (Dc := Dc') h hc hY Q.P_mem hP h1.down h1.dense
+          (hm.model.trans hBN) hB hF d,
       exists_req h hm hr hPV hP hle hPN hlf hlN fun j hj ↦ (he j hj).2⟩
   -- the start
   have hRfn := isFunction_of_isFunc hRf

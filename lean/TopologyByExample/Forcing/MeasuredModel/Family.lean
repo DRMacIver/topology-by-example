@@ -106,12 +106,8 @@ variable {W : Set ZFSet.{u}} [TransitiveModel W] {θ N g : ZFSet.{u}}
 /-- The values of a function in the submodel are arithmetical. -/
 theorem ar_value (hm : ArithModel W θ N) (hr : r ∈ N) {f : ℕ → ℕ}
     (hf : ∀ i j : ℕ, ZFSet.pair (zfNat i) (zfNat j) ∈ r ↔ f i = j) :
-    Ar (reals N) fun p : ℕ × ℕ ↦ f p.1 = p.2 := by
-  have h𝒩 := hm.arithClosed
-  have hne := hm.nonempty
-  have h1 := ar_of_bdef hm (R := fun i j _ _ _ ↦ ZFSet.pair i j ∈ r) (by bdef hne)
-  exact (h1.comp h𝒩 (f := fun p : ℕ × ℕ ↦ (p.1, p.2, 0, 0, 0)) (by arith h𝒩)).of_iff
-    fun p ↦ hf _ _
+    Ar (reals N) fun p : ℕ × ℕ ↦ f p.1 = p.2 :=
+  (ar_pair_mem hm hr).of_iff fun p ↦ hf p.1 p.2
 
 /-- The lengths are arithmetical in the values. -/
 theorem ar_len {𝒩 : Set (Set ℕ)} (h𝒩 : ArithClosed 𝒩)

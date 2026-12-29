@@ -23,8 +23,8 @@ involution of the generic filters of the last iterand gives an involution of the
 for the next stage of the iteration, and that a system of swapped conditions exists if this is so
 at limit stages.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -151,14 +151,18 @@ private theorem exists_moved_name (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 
 
 /-- **The involution at the last iterand gives an involution of the generic filters for the next
 stage.** -/
-theorem exists_swap_flip (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)) (hc : c ∈ M.carrier)
+theorem exists_swap_flip_coord
+    (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)) (hc : c ∈ M.carrier)
     (hd : d ∈ κ) (hs : insert d d ∈ insert κ κ)
     (h : ∀ K (hK : IsGeneric (stage S hd) K),
       HasSwap T c e (M.extend _ hK) ((csIterStageQ M S hd).eval hK)) :
-    ∃ F : Flip (P S hs), ∀ A, IsGeneric (P S hs) A →
+    ∃ F : Flip (P S hs), ∀ A (hA : IsGeneric (P S hs) A),
       upTo S (ZFSet.mem_insert_of_mem κ hd) (F.map A) =
         upTo S (ZFSet.mem_insert_of_mem κ hd) A ∧
-      ∀ t ∈ A, d ∈ dom t → val A (apply t d) = e → t ∉ F.map A := by
+      coord (F.map A) d = moved T c
+        (M.extend _ (upTo_generic (ZFSet.mem_insert_of_mem κ hd) subset_succ hA))
+        ((csIterStageQ M S hd).eval
+          (upTo_generic (ZFSet.mem_insert_of_mem κ hd) subset_succ hA)) (coord A d) := by
   have hdi := ZFSet.mem_insert_of_mem κ hd
   obtain ⟨ν, hν, hνn, hνv⟩ := exists_moved_name hT hc hd hs
   have hgen (A) (hA : IsGeneric (P S hs) A) : IsGeneric (P S hs) {p | p ∈ val A ν} ∧
@@ -185,8 +189,7 @@ theorem exists_swap_flip (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)
           ((csIterStageQ M S hd).eval (upTo_generic hdi subset_succ hA)) H := by
     rintro K hK' rfl H
     rfl
-  refine ⟨⟨ν, hν, hνn, fun A hA ↦ (hgen A hA).1, fun A hA ↦ ?_⟩, fun A hA ↦ ⟨(hgen A hA).2.1,
-    fun t ht hdt hte htF ↦ ?_⟩⟩
+  refine ⟨⟨ν, hν, hνn, fun A hA ↦ (hgen A hA).1, fun A hA ↦ ?_⟩, fun A hA ↦ (hgen A hA).2⟩
   · obtain ⟨hB, hBA, hBd⟩ := hgen A hA
     obtain ⟨hC, hCB, hCd⟩ := hgen _ hB
     have hK := upTo_generic hdi subset_succ hA
@@ -200,13 +203,24 @@ theorem exists_swap_flip (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)
       have h2 := ((h _ hK).2 _ (coord_generic hd hA)).2.1 h1
       obtain ⟨-, hn, -⟩ := last_name hd hs htP hdt
       rwa [← val_upTo (hc := hdi) _ hn, hCB, hBA, val_upTo (hc := hdi) _ hn] at h2
-  · have hK := upTo_generic hdi subset_succ hA
-    obtain ⟨-, -, hBd⟩ := hgen A hA
-    have h1 := ((h _ hK).2 _ (coord_generic hd hA)).2.2 ⟨t, ht, hdt, hte⟩
-    obtain ⟨htP, -, h2⟩ := (hνv A hA t).mp htF
-    refine h1 ⟨(h _ hK).1, ?_⟩
-    rw [← hte]
-    exact h2 hdt
+
+/-- A condition requiring the moved element at the last coordinate moves off itself. -/
+theorem exists_swap_flip (hT : PureFormula fun V ρ ↦ T V (ρ 0) (ρ 1) (ρ 2)) (hc : c ∈ M.carrier)
+    (hd : d ∈ κ) (hs : insert d d ∈ insert κ κ)
+    (h : ∀ K (hK : IsGeneric (stage S hd) K),
+      HasSwap T c e (M.extend _ hK) ((csIterStageQ M S hd).eval hK)) :
+    ∃ F : Flip (P S hs), ∀ A, IsGeneric (P S hs) A →
+      upTo S (ZFSet.mem_insert_of_mem κ hd) (F.map A) =
+        upTo S (ZFSet.mem_insert_of_mem κ hd) A ∧
+      ∀ t ∈ A, d ∈ dom t → val A (apply t d) = e → t ∉ F.map A := by
+  obtain ⟨F, hF⟩ := exists_swap_flip_coord hT hc hd hs h
+  refine ⟨F, fun A hA ↦ ⟨(hF A hA).1, fun t ht hdt hte htF ↦ ?_⟩⟩
+  have hK := upTo_generic (ZFSet.mem_insert_of_mem κ hd) subset_succ hA
+  have h1 := ((h _ hK).2 _ (coord_generic hd hA)).2.2 ⟨t, ht, hdt, hte⟩
+  rw [← (hF A hA).2] at h1
+  refine h1 ⟨t, htF, hdt, ?_⟩
+  obtain ⟨-, hn, -⟩ := last_name hd hs (hA.subset ht) hdt
+  rwa [← val_upTo (hc := ZFSet.mem_insert_of_mem κ hd) _ hn, (hF A hA).1, val_upTo _ hn]
 
 /-- **A system of swapped conditions.** If the iterands at limit stages have a uniformly definable
 involution of the generic filters which moves a condition of the ground model off itself, then the

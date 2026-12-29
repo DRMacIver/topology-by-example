@@ -13,6 +13,8 @@ public import TopologyByExample.Forcing.Proper.CheckNames
 public import TopologyByExample.Forcing.Proper.Closed
 public import TopologyByExample.Forcing.Proper.Decisions
 public import TopologyByExample.Forcing.Proper.Definition
+import TopologyByExample.Forcing.Cardinals.CountableCovers
+import TopologyByExample.Forcing.Combinatorics.Club
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.PartitionForcing.Definability
 import TopologyByExample.Forcing.Preservation.Aleph2CC
@@ -27,8 +29,8 @@ is definable in the extension are bounded by a function of the ground model. For
 function in the extension has at most `ℵ₁` candidates. If the poset is proper, then an ordinal whose
 countable subsets are bounded in the ground model has this property in the extension.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -138,5 +140,31 @@ theorem _root_.TopologyByExample.Forcing.MillerReflect.CountablyBounded.extend
   obtain ⟨β, hβ, hs⟩ := h _ hBα (fun _ h ↦ (ZFSet.mem_inter.mp h).2)
     (isCountableIn_of_subset hBα hB (fun _ h ↦ (ZFSet.mem_inter.mp h).1) hBc)
   exact ⟨β, hβ, fun x hx ↦ hs (ZFSet.mem_inter.mpr ⟨hAB hx, hAα hx⟩)⟩
+
+/-- Below the old `ω₂`, preservation of `ω₁` suffices for preserving uncountable
+cofinality. Use an old injection into `ω₁` and bound the image of the new
+countable set. -/
+theorem MillerReflect.CountablyBounded.of_preserves {V N : Set ZFSet.{u}}
+    [TransitiveModel V] [TransitiveModel N] {α : ZFSet.{u}} (h : CountablyBounded V α)
+    (hα : α ∈ aleph2In V) (hsub : V ⊆ N) (he : aleph1In N = aleph1In V) :
+    CountablyBounded N α := by
+  intro A hA hs hc
+  obtain ⟨f, hf, hi⟩ := hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hα
+  have hf' := hsub hf
+  obtain ⟨b, hb, hbound⟩ := exists_countable_bound hA hc
+    (R := fun x i ↦ ZFSet.pair x i ∈ f) (by zfdef) fun x hx ↦ by
+      rw [he]
+      exact ⟨_, apply_mem_codomain hi.1 (hs hx),
+        pair_apply_mem (isFunction_of_isFunc hi.1) ((dom_eq_of_isFunc hi.1).symm ▸ hs hx)⟩
+  rw [he] at hb
+  have hbV := trans aleph1In_mem hb
+  let B := ZFSet.sep (fun x ↦ ∃ i ∈ b, ZFSet.pair x i ∈ f) α
+  have hB : B ∈ V := sep_mem_of_definable (by zfdef) (trans aleph2In_mem hα)
+  have hbc := isCountableIn_of_injective hB hbV (isCountableIn_of_mem_aleph1In hb)
+    (R := fun i x ↦ ZFSet.pair x i ∈ f) (by zfdef) (fun _ hx ↦ (ZFSet.mem_sep.mp hx).2)
+    fun i hi' x hx y hy ↦ hi.2 x (ZFSet.mem_sep.mp hx).1 y (ZFSet.mem_sep.mp hy).1 i
+      (isOrdinal_aleph1In.mem_trans hi' hb)
+  obtain ⟨β, hβ, ht⟩ := h B hB ZFSet.sep_subset hbc
+  exact ⟨β, hβ, fun x hx ↦ ht (ZFSet.mem_sep.mpr ⟨hs hx, hbound x hx⟩)⟩
 
 end TopologyByExample.Forcing

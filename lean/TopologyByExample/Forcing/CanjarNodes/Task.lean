@@ -5,17 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.CanjarQSet.Stage
 public import TopologyByExample.Forcing.PnRows.SouslinOrder
 public import TopologyByExample.Forcing.QSetIteration.Class
 import TopologyByExample.Forcing.PnRows.RowBook
 
 /-!
-# An iteration for a Q-set and the Canjar family
+# An iteration for a Q-set with covered nodes
 
 Use a listed order if it has the required linked colouring. Destroy a
-listed Souslin order. In all other cases use a labelled Canjar stage if
-the family is still unbounded with labels.
+listed Souslin order. In all other cases use the given first-order
+requirement on the new order, for instance to add an unsplit real.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -28,10 +27,10 @@ namespace TopologyByExample.Forcing.CanjarQSet
 
 open TransitiveModel PnRows
 
-variable {M : CTM.{u}} {d : EscapeData.{u}} {B : ZFSet.{u}}
+variable {M : CTM.{u}} {d : EscapeData.{u}} {p : ZFSet.{u}}
 
 /-- The requirements on the stage for a listed relation. -/
-structure Task (M : CTM.{u}) (d : EscapeData.{u}) (B : ZFSet.{u})
+structure Task (M : CTM.{u}) (d : EscapeData.{u}) (A : Set ZFSet.{u} → ZFSet.{u} → Prop)
     (N : Set ZFSet.{u}) [TransitiveModel N] (R S : ZFSet.{u}) : Prop where
   /-- The new order is on `ω₁`. -/
   subset : R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier)
@@ -42,12 +41,10 @@ structure Task (M : CTM.{u}) (d : EscapeData.{u}) (B : ZFSet.{u})
     Destroys N (Avoid.env R S (aleph1In M.carrier) ∅)
   /-- A proposal with a linked colouring must be used. -/
   use : Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S → R = S
-  /-- Otherwise add an unsplit real if the family is still unbounded. -/
+  /-- Otherwise meet the prescribed requirement. -/
   add : ¬ IsSouslinOrder N (aleph1In M.carrier) S →
     ¬ Nice d (finSubsetsIn M.carrier (aleph1In M.carrier)) ∅ False N S →
-    LabelledUnbounded N (aleph1In M.carrier) B d.Z d.F →
-    LabelledStage N (aleph1In M.carrier)
-      (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega)) B d.Z d.F R
+    A N R
 
 private def GoodList (N : Set ZFSet.{u}) (S W Z F Fn w z : ZFSet.{u}) : Prop :=
   ∃ c ∈ N, ∃ e ∈ N, NiceRaw False N S c e W Z F Fn z w z z
@@ -71,28 +68,26 @@ private theorem pure_goodList : PureFormula.{u} fun N ρ ↦
   exact h.ex.ex
 
 /-- Parameters for the stage test. -/
-@[expose] noncomputable def taskParams (M : CTM.{u}) (d : EscapeData.{u}) (B : ZFSet.{u}) :=
-  ZFSet.pair (params (ZFSet.prod (aleph1In M.carrier) (ZFSet.prod ZFSet.omega ZFSet.omega))
-    B d.Z d.F) (ZFSet.pair d.Z (ZFSet.pair d.F (ZFSet.pair
+@[expose] noncomputable def taskParams (M : CTM.{u}) (d : EscapeData.{u}) (p : ZFSet.{u}) :=
+  ZFSet.pair p (ZFSet.pair d.Z (ZFSet.pair d.F (ZFSet.pair
       (finSubsetsIn M.carrier (aleph1In M.carrier)) (ZFSet.pair ZFSet.omega ∅))))
 
 /-- All the parameters can be packaged in a single set of the ground model. -/
-theorem taskParams_mem (hd : d.In M.carrier) (hB : B ∈ M.carrier) :
-    taskParams M d B ∈ M.carrier :=
+theorem taskParams_mem (hd : d.In M.carrier) (hp : p ∈ M.carrier) :
+    taskParams M d p ∈ M.carrier :=
   have hω := omega_mem (M := M.carrier)
   have hw := aleph1In_mem (M := M.carrier)
   have h0 := empty_mem M.carrier
-  pair_mem (pair_mem hω (pair_mem (singleton_mem h0) (pair_mem
-    (prod_mem hw (prod_mem hω hω)) (pair_mem hB (pair_mem hd.Z hd.F)))))
-      (pair_mem hd.Z (pair_mem hd.F (pair_mem (finSubsetsIn_mem hw) (pair_mem hω h0))))
+  pair_mem hp (pair_mem hd.Z (pair_mem hd.F (pair_mem (finSubsetsIn_mem hw) (pair_mem hω h0))))
 
 /-- The stage requirements are first-order in a transitive model. -/
-theorem exists_task_formula (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier)
-    (hB : B ∈ M.carrier) :
+theorem exists_task_formula (hW : d.W = aleph1In M.carrier)
+    {A : Set ZFSet.{u} → ZFSet.{u} → Prop} {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
+    (hΦ : PureFormula Φ) (he : ∀ (T : Set ZFSet.{u}) [TransitiveModel T], M.carrier ⊆ T →
+      ∀ R, Φ T (FSBook.env R (aleph1In M.carrier) p) ↔ A T R) :
     ∃ Ψ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop, PureFormula Ψ ∧
       ∀ (T : Set ZFSet.{u}) [TransitiveModel T], M.carrier ⊆ T → ∀ R S,
-        (Ψ T (Avoid.env R S (aleph1In M.carrier) (taskParams M d B)) ↔ Task M d B T R S) := by
-  obtain ⟨Φ, hΦ, he⟩ := exists_property.{u}
+        (Ψ T (Avoid.env R S (aleph1In M.carrier) (taskParams M d p)) ↔ Task M d A T R S) := by
   have h₁ : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦
       Destroys T (Avoid.env (ρ 10) (ρ 11) (ρ 12) (ρ 0)) := by
     have eq (ρ : ℕ → ZFSet.{u}) :
@@ -118,14 +113,12 @@ theorem exists_task_formula (hd : d.In M.carrier) (hW : d.W = aleph1In M.carrier
     ((h₄.imp (PureDelta0.eq 10 11).toPureFormula).and (h₃.not.imp (h₄.not.imp h₂))))
   refine ⟨_, .bex_pair 3 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 (.bex_pair 0 h)))),
     fun T _ hs R S ↦ ?_⟩
-  have hω := omega_mem (M := M.carrier)
-  have hp := he T R (aleph1In M.carrier) _ B d.Z d.F
-    (hs (prod_mem aleph1In_mem (prod_mem hω hω))) (hs hB) (hs hd.Z) (hs hd.F)
+  have hp := he T hs R
   have hn := goodList_iff (N := T) (S := S)
     (Fn := finSubsetsIn M.carrier (aleph1In M.carrier)) hW
   constructor
   · rintro ⟨_, _, e1, _, _, e2, _, _, e3, _, _, e4, _, _, e5, ha, hb, hc, hd⟩
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show taskParams M d B = _ from e1)
+    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp (show taskParams M d p = _ from e1)
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e3
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp e4

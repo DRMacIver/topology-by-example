@@ -10,25 +10,25 @@ public import TopologyByExample.Forcing.CreatureTower.Book
 public import TopologyByExample.Forcing.CreatureTower.QSet
 public import TopologyByExample.Forcing.CreatureTower.Spec
 import TopologyByExample.Forcing.CreatureModel.Covering
-import TopologyByExample.Forcing.CreatureQSet.Primitive
+import TopologyByExample.Forcing.CreatureQSet.Budget
 import TopologyByExample.Forcing.ProperPreservation.Decided
 
 /-!
 # A tower and posets which split graphs along its sets
 
-We iterate `ω₂` times with countable support. At even stages the iteration prolongs a tower. At odd
-stages a bookkeeping function gives sets of indices, and we use posets which add a set containing
-almost all points of the graphs of the functions with index in the given set over the last set of
-the tower, and almost no points of the other graphs. At the odd stages without a task we use an
-iterand which localizes functions for all bounds. In the last model there is an uncountable `Q`-set,
+We iterate `ω₂` times with countable support. Certain stages prolong a tower. A splitting task
+immediately after such a stage is given a set of indices. Over the last member of the tower the
+task adds a set containing almost all points of the graphs of the functions with index in the
+given set and almost no points of the other graphs. At other stages we allow iterands which
+localize functions for all bounds. In the last model there is an uncountable `Q`-set,
 Borel's conjecture holds, `cov(ℳ) = ℵ₁`, and `𝔰`, `𝔟`, `non(ℳ)` are larger than `ℵ₁`.
 
-The iterand at the even stages is Mathias forcing relative to the coideal of the tower at cofinally
-many stages, and can have further tasks at the others. The properties of the iterands at the even
-stages and of the posets for the tasks are collected in structures.
+Mathias forcing relative to the coideal occurs at cofinally many of the tower stages. Using
+all even stages for the tower is one choice. The model construction applies unchanged if some
+stages are reserved, provided that the tower stages still have selective coideals.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -80,6 +80,8 @@ theorem towerSpec_small {E : ZFSet.{u}} (hE : E ∈ M.carrier) {P : ForcingPoset
     (finSeqs_mem_heredCardLtIn aleph2In_mem aleph2_regular omega_mem_aleph2 omega_small) ht)
     (hasInjectionIn_trans (finSeqs_mem_of_mem hω) hω aleph1In_mem isCountableIn_finSeqs_omega
       (hasInjectionIn_of_subset hω (omega_subset_alephNatIn 1)))
+
+section
 
 variable {D : Params M.carrier} (F : SplittingAlong D) {b : ZFSet.{u}} (hb : b ∈ M.carrier)
 
@@ -181,10 +183,215 @@ theorem isEvenPart_towerSpec : IsEvenPart (towerSpec M (evens_mem aleph2In_mem))
   spaced := spaced_evens
   cofinal _ h := (exists_even_odd h).1
 
+end
+
+section
+
+variable {E b : ZFSet.{u}} {A S T : CSIterSpec M (aleph2In M.carrier)}
+  {D : Params M.carrier} {F : SplittingAlong D} {G : Set ZFSet.{u}}
+
+/-- The preservation and localisation data of the iteration. -/
+structure RunsTower (S : CSIterSpec M (aleph2In M.carrier)) (E O : ZFSet.{u}) : Prop
+    extends SelectiveSteps S E O where
+  /-- The iterands have the isomorphism condition. -/
+  allPic : AllPic S
+  /-- The names of the conditions are small. -/
+  small : Iterand.HasSmallNames S
+  /-- The ordinary stages are cofinal. -/
+  cofinal : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O
+  /-- Intervening iterands localise along a last member, or for all bounds. -/
+  outside : LocalizesOutside S E
+
+/-- A splitting poset receives the index code and the coordinate to use.
+Only its actual occurrences matter. No hypothesis on the unused entries
+of the parameter function is required. -/
+@[expose] def RunsTasks (S : CSIterSpec M (aleph2In M.carrier)) (E : ZFSet.{u})
+    (F : SplittingAlong D) (hb : b ∈ M.carrier) : Prop :=
+  ∀ x ∈ PartitionForcing.Small M.carrier, x ≠ ∅ → tag ∉ x → ∀ α ∈ aleph2In M.carrier,
+    ∃ δ ∈ E, insert δ δ ∈ aleph2In M.carrier ∧ α ⊆ insert δ δ ∧
+      entry b (insert δ δ) = ZFSet.pair δ x ∧ SameStage S (F.E.spec hb) (insert δ δ)
+
+namespace RunsTower
+
+variable (hS : RunsTower S E O) {hb : b ∈ M.carrier}
+
+include hS
+
+/-- The full iteration has small conditions. -/
+theorem small_conditions (hCH : CHIn M.carrier) :
+    (csIterPoset M S (ZFSet.mem_insert _ _)).P ⊆ PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ (hS.allPic.aleph2CC hCH) hS.small _ _
+
+/-- The family of functions avoids slaloms at all stages of the iteration. -/
+theorem avoiding (D : Params M.carrier)
+    {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
+    (hG : IsGeneric (csIterPoset M S hβ) G) :
+    CreatureQSet.Avoiding (M.extend _ hG).carrier Num.s' D.x := by
+  have hprop := hS.allPic.proper
+  have hL := localizesIn_iteration (𝒲 := widths M.carrier) (𝓑 := CreatureQSet.Bound M.carrier)
+    (fun _ h ↦ h.1) (fun _ h ↦ h.pow) ⟨_, bound_P⟩ hprop (fun γ hγ K hK H hH ↦ by
+      by_cases ho : γ ∈ E
+      · exact ((hS.stage hγ ho hK).laver H hH |>.of_subset
+            (subset_genericExtension _ hK.one_mem)).localizesIn _ _
+      rcases hS.outside γ hγ ho K hK H hH with h | ⟨δ, -, -, -, h⟩
+      · exact h _
+      exact h _ fun b hb ↦ hb.prod_le.mono fun _ h _ ↦ h)
+    (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
+  have hMV : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  exact (D.valid_of_localizes hMV (ProperIteration.iter_aleph1 hprop hβ hG) hL).avoiding
+
+/-- The splitting forcing treats every set of indices along some member
+of the tower. -/
+theorem splits (hCH : CHIn M.carrier) (ht : RunsTasks S E F hb)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G)
+    {Y : ZFSet.{u}} (hY : Y ∈ (M.extend _ hG).carrier) :
+    ∃ Δ ∈ (M.extend _ hG).carrier, ∃ C ∈ (M.extend _ hG).carrier,
+      SplitsAlong C (aleph1In M.carrier) D.x Δ Y := by
+  obtain ⟨c, hc, h0, hc1, α, hα, hcY⟩ := exists_targetCode (hS.allPic.aleph2CC hCH)
+    (hS.small_conditions hCH) hG hY
+  obtain ⟨δ, hδ, hβ, hαβ, he, hs⟩ := ht c hc (fun h ↦ ZFSet.notMem_empty _ (h ▸ h0)) hc1 α hα
+  have hδβ : δ ∈ insert δ δ := ZFSet.mem_insert _ _
+  have hδκ := isOrdinal_aleph2In.isTransitive _ hβ hδβ
+  have hK := ProperIteration.generic_upTo hG hβ
+  let P := csIterPoset M S (ZFSet.mem_insert_of_mem _ hβ)
+  let K := ProperIteration.upTo (S := S) (insert δ δ) G
+  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
+  have hinf := hS.coordSet_infinite hδβ hδ hK
+  have hC : coordSet (genericSet P K) δ ∈ (M.extend _ hG).carrier := by
+    obtain ⟨J, hJ, hP, hle, -, he⟩ := exists_coord hS.toUsesSteps hK hδκ hδ hδβ
+      (hS.selective δ hδκ hδ)
+    rw [he]
+    exact upTo_subset hG hβ (hle (hP.mem _ hJ))
+  revert hH
+  rw [F.E.eval_of_sameStage hb hs hβ hK]
+  intro hH hsubW
+  obtain ⟨Δ, hΔ, -, h⟩ := F.splits (M.extend P hK) _ _ _ he
+    (ProperIteration.iter_aleph1 hS.proper _ hK) (hS.avoiding D _ hK) hinf H hH
+  exact ⟨Δ, hsubW hΔ, _, hC, hinf, fun i hi ↦ (h i hi).mono fun j h hj a ha ↦
+    (h hj a ha).trans (hcY _ hβ hαβ i hi)⟩
+
+/-- **The last model.** Over a model of GCH there is an uncountable `Q`-set, Borel's conjecture
+holds, `cov(ℳ) = ℵ₁`, the numbers `𝔰`, `𝔟` and `non(ℳ)` are larger than `ℵ₁`, and
+`2^ℵ₁ = 𝔠 = ℵ₂`. -/
+theorem last_model (hGCH : GCHIn M.carrier) (ht : RunsTasks S E F hb)
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    ExistsQSetIn (M.extend _ hG).carrier ∧ BorelIn (M.extend _ hG).carrier ∧
+      MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧
+      ¬MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
+      ¬BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ¬SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
+  have hCH := gchIn_implies_chIn hGCH
+  have hAll := hS.allPic
+  have hprop := hS.proper
+  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
+  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
+  have hx := D.family.extend hsub h1
+  have hn := hAll.not_meagreUniformity hCH hG fun α hα ↦ by
+    obtain ⟨δ, hδ, hβ, hαβ, he, hs⟩ := ht {∅} (small_insert small_empty small_empty)
+      tag_ne_empty (fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)) α hα
+    refine ⟨_, hβ, hαβ, fun hβ K hK ↦ ?_⟩
+    rw [F.E.eval_of_sameStage hb hs hβ hK]
+    exact F.meagre (M.extend _ hK) _ _ _ he (ProperIteration.iter_aleph1 hprop _ hK)
+      (hS.avoiding D _ hK) (hS.coordSet_infinite (ZFSet.mem_insert _ _) hδ hK)
+  have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
+    aleph1In_mem fun h ↦ hn (exists_notMeagre h)
+  refine ⟨existsQSetIn_of_splitsAlong hx fun Z hZ _ ↦ h1.symm ▸ hS.splits hCH ht hG hZ,
+    hS.borelIn hS.cofinal hAll hCH hG (hS.capturesTower hS.outside hG),
+    (hS.avoiding D _ hG).meagreCoveringEqAleph1In
+      (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) hx.mem fun l hl j ↦ ?_, hn,
+    hAll.not_bounding hCH hG (hS.cofinally
+      (fun N _ hH ↦ addsDominating_coidealPoset N hH) hS.cofinal),
+    hAll.not_splitting hCH hG (hS.cofinally
+      (fun N _ hH ↦ addsUnsplit_coidealPoset N hH) hS.cofinal),
+    ⟨hc, hAll.continuum_le hCH hG⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
+      aleph2In_mem (powersetIn_mem omega_mem) (powerset_aleph1_le hGCH hprop (hAll.aleph2CC hCH)
+        (hS.small_conditions hCH) hG) hc⟩
+  obtain ⟨a, -, ha⟩ := hx.val l hl j
+  exact ⟨a, (ha _).mpr rfl⟩
+
+end RunsTower
+
+/-- A partial book suffices. A task outside the tower must immediately
+follow a tower stage. -/
+structure FollowsTower (M : CTM.{u}) (E b : ZFSet.{u}) : Prop where
+  /-- At most one value is assigned at each stage. -/
+  func : IsFunction b
+  /-- A splitting task can read a previous tower coordinate. -/
+  pred : ∀ γ ∈ aleph2In M.carrier, γ ∉ E → γ ∈ tasks M b → ∃ δ ∈ E, γ = insert δ δ
+
+/-- Every possible value is supplied cofinally often away from the tower. -/
+@[expose] def LateOutside (M : CTM.{u}) (E b : ZFSet.{u}) : Prop :=
+  ∀ x ∈ PartitionForcing.Small M.carrier, ∀ α ∈ aleph2In M.carrier,
+    ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∉ E ∧ ZFSet.pair β x ∈ b
+
+namespace FollowsTower
+
+variable (hf : FollowsTower M E b) (hb : b ∈ M.carrier) (hE : E ∈ M.carrier)
+
+include hf
+
+/-- The task receives the correct parameter after a tower stage. -/
+theorem runsTasks (hl : LateOutside M E b) :
+    RunsTasks (mix A (F.oddSpec hb T) hE) E F (predBook_mem aleph2In_mem hb) := by
+  intro x hx h0 ht α hα
+  obtain ⟨β, hβ, hαβ, ho, hbβ⟩ := hl x hx α hα
+  have hs : β ∈ tasks M b := (mem_tasks hf.func hβ hbβ).mpr ⟨h0, ht⟩
+  obtain ⟨δ, hδ, rfl⟩ := hf.pred β hβ ho hs
+  have hδκ := isOrdinal_aleph2In.isTransitive _ hβ (ZFSet.mem_insert _ _)
+  exact ⟨δ, hδ, hβ, hαβ, entry_predBook hf.func hδκ hβ hbβ,
+    (SameStage.mix_right _ ho).trans (.mix_left _ hs)⟩
+
+/-- A task uses the estimate from the preceding tower coordinate. At an
+idle stage the partner gives unrestricted localisation. -/
+theorem outside (hT : SplittingAlong.IsPartner T) :
+    LocalizesOutside (mix A (F.oddSpec hb T) hE) E := by
+  intro γ hγ ho K hK H hH
+  by_cases hs : γ ∈ tasks M b
+  · obtain ⟨δ, hδ, rfl⟩ := hf.pred γ hγ ho hs
+    obtain ⟨-, c, -, hc, -⟩ := ZFSet.mem_sep.mp hs
+    have hδγ : δ ∈ insert δ δ := ZFSet.mem_insert _ _
+    have hδκ := isOrdinal_aleph2In.isTransitive _ hγ hδγ
+    refine .inr ⟨δ, hδγ, hδ, fun ξ hξ _ ↦ ?_, fun 𝓑 h𝓑 ↦ ?_⟩
+    · rcases ZFSet.mem_insert_iff.mp hξ with rfl | hξ
+      exacts [fun _ h ↦ h, (isOrdinal_aleph2In.mem hδκ).isTransitive _ hξ]
+    revert H
+    erw [F.E.eval_of_sameStage (predBook_mem aleph2In_mem hb)
+      (.trans (.mix_right _ ho) (.mix_left _ hs)) hγ hK]
+    exact F.localizes _ _ _ _ (entry_predBook hf.func hδκ hγ hc) 𝓑 h𝓑
+  · exact .inl fun 𝓑 ↦ SameStage.stage (.trans (.mix_right _ ho) (.mix_right _ hs))
+      (hT.localizes 𝓑) hγ hK H hH
+
+/-- A selective tower schedule and an appropriate partner give the
+preservation hypotheses of the model construction. -/
+theorem runsTower (hT : SplittingAlong.IsPartner T)
+    (hA : Supplies A fun N Q ↦ IsPicIn N.carrier Q) (hAs : Iterand.HasSmallNames A)
+    (hS : SelectiveSteps (mix A (F.oddSpec hb T) hE) E O)
+    (hcof : ∀ α ∈ aleph2In M.carrier, ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ β ∈ O) :
+    RunsTower (mix A (F.oddSpec hb T) hE) E O where
+  toSelectiveSteps := hS
+  allPic := allPic_mix _ hA (hT.pic_odd hb)
+  small := .mix _ hAs (.mix _ (fun _ _ hcc hs ↦ F.E.names_small hcc hs F.small F.size) hT.small)
+  cofinal := hcof
+  outside := hf.outside hb hE hT
+
+end FollowsTower
+
+end
+
+variable {D : Params M.carrier} (F : SplittingAlong D) {b : ZFSet.{u}} (hb : b ∈ M.carrier)
+
 namespace IsEvenPart
 
 variable {A T : CSIterSpec M (aleph2In M.carrier)} {F : SplittingAlong D} {G : Set ZFSet.{u}}
   (hA : IsEvenPart A O) (hT : SplittingAlong.IsPartner T)
+
+/-- A task at an odd stage always follows an even stage. -/
+theorem follows (hf : IsFunction b) : FollowsTower M (evens (aleph2In M.carrier)) b :=
+  ⟨hf, fun _ hγ ho _ ↦
+    let ⟨δ, _, he, hδ, _⟩ := exists_pred hγ ho
+    ⟨δ, hδ, he⟩⟩
 
 include hA hT
 
@@ -203,25 +410,18 @@ theorem small_conditions (hCH : CHIn M.carrier) :
 theorem usesSteps : UsesSteps (F.iterOver hb A T) (evens (aleph2In M.carrier)) O :=
   hA.uses _ (hT.pic_odd hb)
 
+/-- The original alternating schedule is an instance of the same model construction. -/
+theorem runsTower (hf : IsFunction b) : RunsTower (F.iterOver hb A T)
+    (evens (aleph2In M.carrier)) O :=
+  (follows (M := M) hf).runsTower hb (evens_mem aleph2In_mem) hT hA.pic hA.small
+    ((hA.usesSteps hb hT).of_spaced hA.spaced) hA.cofinal
+
 /-- The family of functions avoids slaloms at all stages of the iteration. -/
 theorem avoiding (hbf : ZFSet.IsFunc (aleph2In M.carrier) (PartitionForcing.Small M.carrier) b)
     {β : ZFSet.{u}} (hβ : β ∈ insert (aleph2In M.carrier) (aleph2In M.carrier))
     (hG : IsGeneric (csIterPoset M (F.iterOver hb A T) hβ) G) :
-    CreatureQSet.Avoiding (M.extend _ hG).carrier Num.s' D.x := by
-  have hprop := (hA.allPic (F := F) hb hT).proper
-  obtain ⟨π, hπ⟩ := (bound_P (M := M.carrier)).1
-  obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
-  have hL := localizesIn_iteration (𝒲 := widths M.carrier) (𝓑 := CreatureQSet.Bound M.carrier)
-    (fun _ h ↦ h.1) (fun _ h ↦ h.pow) ⟨_, bound_P⟩ hprop (fun γ hγ K hK H hH ↦ by
-      by_cases ho : γ ∈ evens (aleph2In M.carrier)
-      · exact (((hA.usesSteps hb hT).stage hA.spaced hγ ho hK).laver H hH |>.of_subset
-            (subset_genericExtension _ hK.one_mem)).localizesIn _ _
-      · obtain ⟨δ, -, -, -, h⟩ := hT.localizesBelow hb hbf γ hγ ho K hK H hH
-        exact h _ fun b hb ↦ hb.prod_le.mono fun _ h _ ↦ h)
-    (ZFSet.mem_insert_of_mem _ (omega_subset_alephNatIn 2 ZFSet.omega_zero)) hβ hG
-  exact D.avoiding.extend D.family hπ (fun _ h ↦ h) (subset_genericExtension _ hG.one_mem)
-    (ProperIteration.iter_aleph1 hprop hβ hG) hL (fun _ h ↦ h.pow) bound_P hσ grows_s'
-      (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) wide_s' hσ fun n ↦ (Num.s'_mul n).le
+    CreatureQSet.Avoiding (M.extend _ hG).carrier Num.s' D.x :=
+  (hA.runsTower (F := F) hb hT (isFunction_of_isFunc hbf)).avoiding D _ hG
 
 /-- If the bookkeeping takes all small values at arbitrarily late odd stages, then in the last model
 the graphs of the functions are split for each set of indices, along some set of the tower. -/
@@ -232,35 +432,10 @@ theorem splits (hCH : CHIn M.carrier)
     (hG : IsGeneric (csIterPoset M (F.iterOver hb A T) (ZFSet.mem_insert _ _)) G)
     {Y : ZFSet.{u}} (hY : Y ∈ (M.extend _ hG).carrier) :
     ∃ Δ ∈ (M.extend _ hG).carrier, ∃ C ∈ (M.extend _ hG).carrier,
-      SplitsAlong C (aleph1In M.carrier) D.x Δ Y := by
-  have hAll := hA.allPic (F := F) hb hT
-  have hprop := hAll.proper
-  obtain ⟨c, hc, h0, hc1, α, hα, hcY⟩ := exists_targetCode (hAll.aleph2CC hCH)
-    (hA.small_conditions hb hT hCH) hG hY
-  obtain ⟨β, hβ, hαβ, ho, hbβ⟩ := hbs c hc α hα
-  obtain ⟨δ, hδβ, rfl, hδ, -⟩ := exists_pred hβ ho
-  have hf := isFunction_of_isFunc hbf
-  have hs : insert δ δ ∈ tasks M b := (mem_tasks hf hβ hbβ).mpr
-    ⟨fun h ↦ ZFSet.notMem_empty _ (h ▸ h0), hc1⟩
-  have hδκ := isOrdinal_aleph2In.isTransitive _ hβ hδβ
-  have hK := ProperIteration.generic_upTo hG hβ
-  let P := csIterPoset M (F.iterOver hb A T) (ZFSet.mem_insert_of_mem _ hβ)
-  let K := ProperIteration.upTo (S := F.iterOver hb A T) (insert δ δ) G
-  obtain ⟨H, hH, hsubW⟩ := ProperIteration.exists_step hG hβ
-  have hU := hA.usesSteps (F := F) hb hT
-  have hinf := coordSet_infinite hU hA.spaced hδβ hδ hK
-  have hC : coordSet (genericSet P K) δ ∈ (M.extend _ hG).carrier := by
-    obtain ⟨J, hJ, hP, hle, -, he⟩ := exists_coord hU hK hδκ hδ hδβ
-      (selectiveAt hU hA.spaced δ hδκ hδ)
-    rw [he]
-    exact hsubW (subset_genericExtension _ hH.one_mem (hle (hP.mem _ hJ)))
-  revert hH
-  rw [F.iter_task hb A hβ ho hs hK]
-  intro hH hsubW
-  obtain ⟨Δ, hΔ, -, h⟩ := F.splits (M.extend P hK) _ _ _ (entry_predBook hf hδκ hβ hbβ)
-    (ProperIteration.iter_aleph1 hprop _ hK) (hA.avoiding hb hT hbf _ hK) hinf H hH
-  exact ⟨Δ, hsubW hΔ, _, hC, hinf, fun i hi ↦ (h i hi).mono fun j h hj a ha ↦
-    (h hj a ha).trans (hcY _ hβ hαβ i hi)⟩
+      SplitsAlong C (aleph1In M.carrier) D.x Δ Y :=
+  let hf := isFunction_of_isFunc hbf
+  (hA.runsTower (F := F) hb hT hf).splits hCH
+    ((follows (M := M) hf).runsTasks hb (evens_mem aleph2In_mem) hbs) hG hY
 
 /-- **The last model.** Over a model of GCH there is an uncountable `Q`-set, Borel's conjecture
 holds, `cov(ℳ) = ℵ₁`, the numbers `𝔰`, `𝔟` and `non(ℳ)` are larger than `ℵ₁`, and
@@ -276,43 +451,10 @@ theorem last_model (hGCH : GCHIn M.carrier)
       ¬BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ¬SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
       ContinuumEqAleph2In (M.extend _ hG).carrier ∧
-      PowerAleph1EqContinuumIn (M.extend _ hG).carrier := by
-  have hCH := gchIn_implies_chIn hGCH
-  have hAll := hA.allPic (F := F) hb hT
-  have hprop := hAll.proper
-  have hf := isFunction_of_isFunc hbf
-  have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have h1 := ProperIteration.iter_aleph1 hprop (ZFSet.mem_insert _ _) hG
-  have hx := D.family.extend hsub h1
-  have hU := hA.usesSteps (F := F) hb hT
-  have hn := hAll.not_meagreUniformity hCH hG fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, ho, hβb⟩ := hbs {∅} (small_insert small_empty small_empty) α hα
-    refine ⟨β, hβ, hαβ, fun hβ K hK ↦ ?_⟩
-    have hs : β ∈ tasks M b := (mem_tasks hf hβ hβb).mpr
-      ⟨tag_ne_empty, fun h ↦ tag_ne_empty (ZFSet.mem_singleton.mp h)⟩
-    rw [F.iter_task hb A hβ ho hs hK]
-    obtain ⟨δ, hδβ, rfl, hδ, -⟩ := exists_pred hβ ho
-    exact F.meagre (M.extend _ hK) _ _ _ (entry_predBook hf
-      (isOrdinal_aleph2In.isTransitive _ hβ hδβ) hβ hβb)
-        (ProperIteration.iter_aleph1 hprop _ hK) (hA.avoiding hb hT hbf _ hK)
-          (coordSet_infinite hU hA.spaced hδβ hδ hK)
-  have hc := hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem)
-    aleph1In_mem fun h ↦ hn (exists_notMeagre h)
-  refine ⟨existsQSetIn_of_splitsAlong hx fun Z hZ _ ↦ h1.symm ▸
-      hA.splits hb hT hCH hbf hbs hG hZ,
-    borelIn_of_tower hU hA.spaced hA.cofinal hAll hCH hG
-      (capturesTower hU hA.spaced (hT.localizesBelow hb hbf) hG),
-    (hA.avoiding hb hT hbf _ hG).meagreCoveringEqAleph1In
-      (fun n ↦ (Nat.le_add_left 1 n).trans (Num.lt_s' n)) hx.mem fun l hl j ↦ ?_, hn,
-    hAll.not_bounding hCH hG (hU.cofinally hA.spaced
-      (fun N _ hH ↦ addsDominating_coidealPoset N hH) hA.cofinal),
-    hAll.not_splitting hCH hG (hU.cofinally hA.spaced
-      (fun N _ hH ↦ addsUnsplit_coidealPoset N hH) hA.cofinal),
-    ⟨hc, hAll.continuum_le hCH hG⟩, hasInjectionIn_trans (powersetIn_mem aleph1In_mem)
-      aleph2In_mem (powersetIn_mem omega_mem) (powerset_aleph1_le hGCH hprop (hAll.aleph2CC hCH)
-        (hA.small_conditions hb hT hCH) hG) hc⟩
-  obtain ⟨a, -, ha⟩ := hx.val l hl j
-  exact ⟨a, (ha _).mpr rfl⟩
+      PowerAleph1EqContinuumIn (M.extend _ hG).carrier :=
+  let hf := isFunction_of_isFunc hbf
+  (hA.runsTower (F := F) hb hT hf).last_model hGCH
+    ((follows (M := M) hf).runsTasks hb (evens_mem aleph2In_mem) hbs) hG
 
 /-- A Souslin tree of the ground model remains Souslin if the iterands of `T` preserve Souslin
 trees. -/

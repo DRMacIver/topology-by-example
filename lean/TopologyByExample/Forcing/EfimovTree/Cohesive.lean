@@ -21,8 +21,8 @@ has uncountably many restrictions, we use the first property. Otherwise the seco
 applies: either stationarily many of the branches have their restrictions on one branch, or the
 restrictions are incomparable often enough.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -42,9 +42,12 @@ structure HasHoods (S : System) : Prop where
   apart : ∀ {y : OmegaOne → Branch} {δ : OmegaOne}, (∀ b < δ, Thin y b) → Apart y δ →
     ∀ {N : Set OmegaOne}, N.Countable → ∃ u ∉ N, ∀ F : Finset OmegaOne, ∃ v, ∃ d < δ,
       IsDiff (y u) (y v) d ∧ ∀ z : Branch, IsDiff (y u) z d → z ∈ hood S (y u) F
-  /-- Stationary families with earlier branches which leave the members. -/
+  /-- Thin stationary families with earlier branches which leave the members.
+  The places above their indices are needed only along a common branch. -/
   recurrent : ∀ {A : Set OmegaOne} {x : OmegaOne → Branch} {D : OmegaOne → OmegaOne}, IsStat A →
-    Recurrent A x D → ∃ u ∈ A, ∀ F : Finset OmegaOne, ∃ d ∈ drops A x D u,
+    Recurrent A x D → (∀ b, Thin x b) → ((∀ v ∈ A, D v < v) ∨ ((∀ v ∈ A, v ≤ D v) ∧
+      ∀ u ∈ A, ∀ v ∈ A, v < u → AgreeBelow (x u) (x v) v)) →
+    ∃ u ∈ A, ∀ F : Finset OmegaOne, ∃ d ∈ drops A x D u,
       ∀ z : Branch, IsDiff (x u) z d → z ∈ hood S (x u) F
 
 private theorem HasHoods.later (hS : HasHoods S) (z : OmegaOne → Branch)
@@ -110,7 +113,8 @@ private theorem HasHoods.earlier_of_thin (hS : HasHoods S) (z w : OmegaOne → B
       have hvD := hle v (hT hv)
       exact ⟨u, hu, D v, ⟨hlt, v, hv, hvD.trans_lt hlt, .inr ⟨rfl, hvD,
         ((hT hu).1.mono (hvD.trans hlt.le)).trans (hT hv).1.symm⟩⟩, hξv.le.trans hvD⟩
-    obtain ⟨u, hu, hF⟩ := hS.recurrent hA hrec
+    obtain ⟨u, hu, hF⟩ := hS.recurrent hA hrec h (.inr ⟨hle, fun _ hu _ hv hvu ↦
+      (hu.1.mono hvu.le).trans hv.1.symm⟩)
     obtain ⟨d, ⟨hdu, v, hv, hvu, h'⟩, hz⟩ := hF (F u)
     refine ⟨u, v, hvu, hz _ ?_⟩
     rcases h' with ⟨hdv, h'⟩ | ⟨rfl, -, -⟩
@@ -144,7 +148,7 @@ private theorem HasHoods.earlier_of_thin (hS : HasHoods S) (z w : OmegaOne → B
     · exact (hcomp (ht b) hu h b hb).symm
     · exact congrFun (congrArg z h) b
     · exact hcomp hu (ht b) h b (hlt b)
-  obtain ⟨u, hu, hF⟩ := hS.recurrent hA hrec
+  obtain ⟨u, hu, hF⟩ := hS.recurrent hA hrec h (.inl fun _ hv ↦ hv)
   obtain ⟨d, ⟨hdu, v, hv, hvu, h'⟩, hz⟩ := hF (F u)
   refine ⟨u, v, hvu, hz _ ?_⟩
   rcases h' with ⟨hdv, h'⟩ | ⟨-, hle, -⟩

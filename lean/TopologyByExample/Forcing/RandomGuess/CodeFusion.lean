@@ -16,8 +16,8 @@ In a model with the catching property, all countable elementary submodels which 
 parameters have generic conditions for the forcing which codes a set of countable ordinals of the
 ground model. This holds for each sequence of requirements which are met densely often.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -202,19 +202,16 @@ theorem exists_avoiding (h : IsGround V ι r U) (hP : IsCodes V W (points V U) (
   simp only [← hQl, forall_eq] at this
   exact mem_of_ar this
 
-/-- **Fusion.** Let `R k` be requirements such that below all nodes of each condition in the
-submodel there are conditions with a stronger property which is definable in the submodel. Then
-there are conditions whose restrictions to long nodes are contained in conditions in the submodel
-which meet the requirements. -/
-theorem exists_fusion (h : IsGround V ι r U) (hc : Catching V W U)
+/-- Interleave the given fusion steps with the avoidance of points in the submodel.
+The steps can use parameters outside the submodel. -/
+theorem exists_fusion_of_steps (h : IsGround V ι r U) (hc : Catching V W U)
     (hm : ArithModel W θ N) (hr : r ∈ N) (h1 : aleph1In V ∈ N) (hPV : powersetIn V ZFSet.omega ∈ N)
     (hY : Y ∈ W) (hP : IsCodes V W (points V U) (indices V Y) P) (hPN : P ∈ N)
     {R : ℕ → Set ℕ → Prop}
     (hRb : ∀ b ∈ reals W, Ar (reals W) fun p : ℕ × ℕ ↦ R p.1 (row b p.2))
-    (hR : ∀ k, ∀ G ∈ reals N, natSet G ∈ P → ∃ K : ZFSet.{u} → ZFSet.{u} → Prop,
-      BDef N (fun ρ ↦ K (ρ 0) (ρ 1)) ∧ (∀ i : ℕ, ∀ t ∈ treeOf G, ∃ F, natSet F ∈ P ∧
-        treeOf F ⊆ restrict (treeOf G) t ∧ K (zfNat i) (natSet F)) ∧
-      ∀ i ≥ k, ∀ F, natSet F ∈ P → K (zfNat i) (natSet F) → R k F)
+    (hstep : ∀ {S z z' f e e' b}, Lists V W N P (points V U) (indices V Y) S z z' f e e' b →
+      ∀ j k s, CodeCarries V P S z f b k s →
+        ∃ c a u, StepTo V P S z z' f e b k s c a u ∧ R j (row b c))
     {G₀ : Set ℕ} (hG₀ : G₀ ∈ reals N) (hGP : natSet G₀ ∈ P) :
     ∃ G ∈ reals W, natSet G ∈ P ∧ G ⊆ G₀ ∧ ∀ k, ∃ m, ∀ t ∈ treeOf G, m ≤ t.length →
       ∃ F ∈ reals N, natSet F ∈ P ∧ R k F ∧ restrict (treeOf G) t ⊆ treeOf F := by
@@ -247,35 +244,55 @@ theorem exists_fusion (h : IsGround V ι r U) (hc : Catching V W U)
     refine forall₂_congr fun t ht ↦ ⟨fun h6 ↦ ⟨ht, fun i hi h7 ↦ h6 i _ hi h7 rfl⟩, ?_⟩
     rintro ⟨-, h6⟩ i v hi hv rfl
     exact h6 i hi hv
-  have hR' (k : ℕ) (G : Set ℕ) (hG : G ∈ reals N) (hGP : natSet G ∈ P) :
-      ∃ K : ZFSet.{u} → ZFSet.{u} → Prop, BDef N (fun ρ ↦ K (ρ 0) (ρ 1)) ∧
-        (∀ i : ℕ, ∀ t ∈ treeOf G, ∃ F, natSet F ∈ P ∧ treeOf F ⊆ restrict (treeOf G) t ∧
-          K (zfNat i) (natSet F)) ∧
-        ∀ i ≥ k, ∀ F, natSet F ∈ P → K (zfNat i) (natSet F) → R' k F := by
+  have hR' (k : ℕ) (s : CodeState)
+      (hs : CodeCarries V P S z f b k s) :
+      ∃ c a u, StepTo V P S z z' f e b k s c a u ∧ R' k (row b c) := by
     by_cases hk : k % 2 = 0
     · have hk' : ¬ e' k := fun h2 ↦ by
         have := (he' k h2).1
         omega
-      obtain ⟨K, hK, hKd, hKR⟩ := hR (k / 2) G hG hGP
-      exact ⟨K, hK, hKd, fun i hi F hF h2 ↦ ⟨fun _ ↦ hKR i (by omega) F hF h2,
-        fun h ↦ (hk' h).elim⟩⟩
+      obtain ⟨c, a, u, hcu, hr⟩ := hstep hL (k / 2) k s hs
+      exact ⟨c, a, u, hcu, fun _ ↦ hr, fun h ↦ (hk' h).elim⟩
     · by_cases hk' : e' k
       · obtain ⟨-, l, hl, hlN, hlY, hz⟩ := he' k hk'
         obtain ⟨K, hK, hKa⟩ := par_avoid.bdef hm (h.stage_mem hm hr hPV hl hlN)
-        refine ⟨K, hK, fun i t ht ↦ ?_, fun i _ F _ h2 ↦ ⟨fun h ↦ (hk h).elim, fun _ ↦ ?_⟩⟩
-        · obtain ⟨F, hF, hFt⟩ := hP.exists_restrict hGP ht
+        obtain ⟨i, -, c, a, u, h2, hcu⟩ := hs.exists_step hm hP hPN hPV hL hK (fun i t ht ↦ by
+          obtain ⟨F, hF, hFt⟩ := hP.exists_restrict hs.mem ht
           obtain ⟨F', hFF, hFP, m, hm'⟩ := exists_avoiding h hP hF hl hlY
-          exact ⟨F', hFP, fun s hs ↦ hFt ▸ hFF hs, (hKa i F').mpr ⟨m, hm'⟩⟩
-        · rw [hz]
-          exact (hKa i F).mp h2
-      · refine ⟨fun i _ ↦ i = i, by bdef hne, fun i t ht ↦ hP.dense_restrict hGP
-          (K := fun _ ↦ _) (fun p hp ↦ ⟨p, hp, fun _ h ↦ h, rfl⟩) ht,
-          fun i _ F _ _ ↦ ⟨fun h ↦ (hk h).elim, fun h ↦ (hk' h).elim⟩⟩
-  obtain ⟨G, hG, hGP', hGG, hGk⟩ := hL.exists_generic hm hP hPN hPV (R := R') hR' hRb'
+          exact ⟨F', hFP, fun s hs ↦ hFt ▸ hFF hs, (hKa i F').mpr ⟨m, hm'⟩⟩) 0
+        refine ⟨c, a, u, hcu, fun h ↦ (hk h).elim, fun _ ↦ ?_⟩
+        rw [hz]
+        exact (hKa i _).mp h2
+      · obtain ⟨c, a, u, hcu, -⟩ := hs.exists_stepTo hm hP hPN hPV hL (K := fun p ↦ p = p)
+          (by bdef hne) fun p hp ↦ ⟨p, hp, fun _ h ↦ h, rfl⟩
+        exact ⟨c, a, u, hcu, fun h ↦ (hk h).elim, fun h ↦ (hk' h).elim⟩
+  obtain ⟨G, hG, hGP', hGG, hGk⟩ := hL.exists_generic_of_steps hm hP hPN hPV (R := R') hR' hRb'
     (fun j hj F hF h ↦ h.2 hj) hG₀ hGP
   refine ⟨G, hG, hGP', hGG, fun k ↦ (hGk (2 * k)).imp fun m h2 t ht hl ↦ ?_⟩
   obtain ⟨F, hF, hFP, h3, h4⟩ := h2 t ht hl
   refine ⟨F, hF, hFP, ?_, h4⟩
   simpa using h3.1 (by omega)
+
+/-- **Fusion.** Let `R k` be requirements such that below all nodes of each condition in the
+submodel there are conditions with a stronger property which is definable in the submodel. Then
+there are conditions whose restrictions to long nodes are contained in conditions in the submodel
+which meet the requirements. -/
+theorem exists_fusion (h : IsGround V ι r U) (hc : Catching V W U)
+    (hm : ArithModel W θ N) (hr : r ∈ N) (h1 : aleph1In V ∈ N) (hPV : powersetIn V ZFSet.omega ∈ N)
+    (hY : Y ∈ W) (hP : IsCodes V W (points V U) (indices V Y) P) (hPN : P ∈ N)
+    {R : ℕ → Set ℕ → Prop}
+    (hRb : ∀ b ∈ reals W, Ar (reals W) fun p : ℕ × ℕ ↦ R p.1 (row b p.2))
+    (hR : ∀ k, ∀ G ∈ reals N, natSet G ∈ P → ∃ K : ZFSet.{u} → ZFSet.{u} → Prop,
+      BDef N (fun ρ ↦ K (ρ 0) (ρ 1)) ∧ (∀ i : ℕ, ∀ t ∈ treeOf G, ∃ F, natSet F ∈ P ∧
+        treeOf F ⊆ restrict (treeOf G) t ∧ K (zfNat i) (natSet F)) ∧
+      ∀ i ≥ k, ∀ F, natSet F ∈ P → K (zfNat i) (natSet F) → R k F)
+    {G₀ : Set ℕ} (hG₀ : G₀ ∈ reals N) (hGP : natSet G₀ ∈ P) :
+    ∃ G ∈ reals W, natSet G ∈ P ∧ G ⊆ G₀ ∧ ∀ k, ∃ m, ∀ t ∈ treeOf G, m ≤ t.length →
+      ∃ F ∈ reals N, natSet F ∈ P ∧ R k F ∧ restrict (treeOf G) t ⊆ treeOf F := by
+  refine exists_fusion_of_steps h hc hm hr h1 hPV hY hP hPN hRb ?_ hG₀ hGP
+  intro S z z' f e e' b hL j k s hs
+  obtain ⟨K, hK, hKd, hKR⟩ := hR j _ ((hL.rows _).mpr ⟨_, rfl⟩) hs.mem
+  obtain ⟨i, hi, c, a, u, h1, hcu⟩ := hs.exists_step hm hP hPN hPV hL hK hKd j
+  exact ⟨c, a, u, hcu, hKR i hi _ hcu.carries.mem h1⟩
 
 end TopologyByExample.Forcing.RandomGuess

@@ -371,7 +371,8 @@ theorem exists_limit (R : Run h x S F b G L lv c) (hs : Stages (fun n t ↦ node
         rw [hlab ht]
         intro hf
         refine hi (k + 2) (by omega) u.length hk3 ⟨u, _, hs.full_of_pruned hB ((hq u).mp ht), rfl,
-          heavyList_actives (y := fun j ↦ seg x (l j)) (k := L 0), ?_⟩
+          heavyList_prior_actives (y := fun j ↦ seg x (l j)) (k := L 0)
+            (R.light (k + 2) u.length hk3), ?_⟩
         rw [keep, ite_eq_right (not_lt.mpr hk4), hk1] at h1 hf
         exact ⟨h1.big 0 fun hT ↦ (R.big_right hs hk2 hk3 hT).1.mono (by omega), hT, α, hα,
           (pair_mem_x hα).mpr rfl, hf⟩

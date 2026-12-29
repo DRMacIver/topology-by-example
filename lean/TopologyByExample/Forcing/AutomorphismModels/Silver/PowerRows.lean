@@ -5,11 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.ConvergenceModels.Power
 public import TopologyByExample.Forcing.Principles.TrivialAutomorphisms
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.AutomorphismModels.Silver.Iterand
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.ConvergenceModels.MoreIterationModels
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
+import TopologyByExample.Forcing.SouslinFree.Countable.ProperStep
 import TopologyByExample.Forcing.Universe.Splitting
 
 /-!
@@ -23,13 +27,11 @@ is added at the odd stages, then there are no Souslin trees. Otherwise the Sousl
 ground model remain. The collapse of the power set of `ω₁` to `ω₂` gives models of `2^ℵ₁ = 𝔠` with
 the same other values.
 
-* `exists_noTree_automorphismsInduced`: the model without Souslin trees.
-* `exists_tree_automorphismsInduced`: the model with a Souslin tree.
-* `exists_noTree_plain_automorphismsInduced`, `exists_tree_plain_automorphismsInduced`: the models
-  of `2^ℵ₁ = 𝔠`.
+Every model has small hitting subfamilies. In the models of `2^ℵ₁ = 𝔠`, small tests for filters
+give the splitting columns principle.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -41,78 +43,40 @@ namespace TopologyByExample.Forcing.TrivialInPowerRows
 open TransitiveModel ProperIteration ProperPreservation PartitionPromise PartitionForcing.Different
 open TrivialGluing Silver RowHitting
 
-/-- The values in the last model, if the iterand `C` preserves rows. -/
+/-- A single indexed row hypothesis gives the category and convergence conclusions. -/
 private theorem givesValues {C : Iterands.{u}}
-    (hC : ∀ M, Supplies (C M) fun N Q ↦ RowPreserving N.carrier Q) :
-    GivesValues cohens cohens C true false true true false false false := by
+    (hC : ∀ M, Supplies (C M) fun N Q ↦ IndexedRows.RowPreserving N.carrier Q) :
+    GivesValuesWith cohens cohens C true false true true false false false
+      SplittingColumns.Hitting := by
   intro M T hT hCH hTr hAll G hG
-  have hA := supplies_cohen_rowPreserving M aleph2In_mem isOrdinal_aleph2In
-  have hn : MeagreUniformityEqAleph1In (M.extend _ hG).carrier :=
-    csIter_meagreUniformityEqAleph1In hCH isLimitOrdinal_aleph2In.2.2 (fun _ hγ _ hK ↦
-      silverMix_stage (Φ := fun N Q ↦ RowPreserving N.carrier Q) hT hA
-        supplies_silver_rowPreserving hA (hC M) hγ hK) (ZFSet.mem_insert _ _) hG
+  have hA := SplittingColumns.supplies_cohen_rowPreserving (M := M) aleph2In_mem isOrdinal_aleph2In
+  obtain ⟨hn, hcol⟩ := hAll.uniformity_and_columns hCH (fun _ hγ _ hK ↦ silverMix_stage
+    (Φ := fun N Q ↦ IndexedRows.RowPreserving N.carrier Q) hT hA supplies_silver_indexedRows
+    hA (hC M) hγ hK) hG
   have hcov := hAll.not_meagreCovering hCH hG
     (cofinally_silverMix_left hT hTr (supplies_cohen_addsCohen M _ _))
-  exact .of_large
-    (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-    (iff_of_false Bool.false_ne_true
-      (not_not_intro (meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn)))
-    (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-    (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-    (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+  exact ⟨.of_small_uniformity hn hcov, hcol⟩
 
-/-- The models without Souslin trees, with either value of `2^ℵ₁`. -/
-private theorem exists_noTree (power : Bool) : ∃ N : CTM.{u},
-    (UniverseProfile.withoutTree power true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree_of_iterand isCatcher_cohen
-    (givesValues fun _ ↦ supplies_treePoset_rowPreserving _ _)
+/-- Cohen and Silver forcing together with the posets destroying Souslin trees. -/
+theorem exists_noTree_automorphismsInduced (power : Bool) :
+    ∃ N : CTM.{u},
+      (UniverseProfile.withoutTree power true false true true false false false).Holds N.carrier ∧
+        ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
+        SplittingColumns.Hitting power N :=
+  exists_noTree_of_iterand_with isCatcher_cohen
+    (givesValues fun _ ↦ (supplies_treePoset_totallyProper _ _).mono
+      fun _ _ ↦ IndexedRows.rowPreserving_of_totallyProper)
     isCatcher_cohen.isPicIn isCatcher_cohen.keepsEscape isCatcher_cohen.addsReal power
 
-/-- The models with a Souslin tree, with either value of `2^ℵ₁`. -/
-private theorem exists_tree (power : Bool) : ∃ N : CTM.{u},
-    (UniverseProfile.withTree power true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree_of_iterand isCatcher_cohen
-    (givesValues fun M ↦ supplies_cohen_rowPreserving M _ _)
+/-- Cohen and Silver forcing, preserving a Souslin tree of the ground model. -/
+theorem exists_tree_automorphismsInduced (power : Bool) :
+    ∃ N : CTM.{u},
+      (UniverseProfile.withTree power true false true true false false false).Holds N.carrier ∧
+        ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier ∧
+        SplittingColumns.Hitting power N :=
+  exists_tree_of_iterand_with isCatcher_cohen
+    (givesValues fun _ ↦ SplittingColumns.supplies_cohen_rowPreserving _ _)
     isCatcher_cohen.isPicIn isCatcher_cohen.keepsEscape isCatcher_cohen.preservesSouslin power
-
-/-- **Trivial automorphisms without Souslin trees.** A model of `𝔠 = ℵ₂ < 2^ℵ₁` with
-`𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡 = cov(ℳ) = ℵ₂`, without Souslin trees and without uncountable
-`Q`-sets, in which each automorphism of the subsets of `ω` modulo finite sets is induced by a
-relation with finite rows. -/
-theorem exists_noTree_automorphismsInduced : ∃ N : CTM.{u}, letI := N.model
-    (UniverseProfile.withoutTree true true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree true
-
-/-- **Trivial automorphisms with a Souslin tree.** A model of `𝔠 = ℵ₂ < 2^ℵ₁` with
-`𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡 = cov(ℳ) = ℵ₂`, with a Souslin tree and without uncountable `Q`-sets,
-in which each automorphism of the subsets of `ω` modulo finite sets is induced by a relation with
-finite rows. -/
-theorem exists_tree_automorphismsInduced : ∃ N : CTM.{u}, letI := N.model
-    (UniverseProfile.withTree true true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree true
-
-/-- A model of `2^ℵ₁ = 𝔠 = ℵ₂` with `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡 = cov(ℳ) = ℵ₂`, without Souslin
-trees and without uncountable `Q`-sets, in which each automorphism of the subsets of `ω` modulo
-finite sets is induced by a relation with finite rows. -/
-theorem exists_noTree_plain_automorphismsInduced : ∃ N : CTM.{u}, letI := N.model
-    (UniverseProfile.withoutTree false true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_noTree false
-
-/-- A model of `2^ℵ₁ = 𝔠 = ℵ₂` with `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡 = cov(ℳ) = ℵ₂`, with a Souslin
-tree and without uncountable `Q`-sets, in which each automorphism of the subsets of `ω` modulo
-finite sets is induced by a relation with finite rows. -/
-theorem exists_tree_plain_automorphismsInduced : ∃ N : CTM.{u}, letI := N.model
-    (UniverseProfile.withTree false true false true true false false false).Holds N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ AutomorphismsInducedIn N.carrier :=
-  exists_tree false
-
-assert_standard_axioms exists_noTree_plain_automorphismsInduced
-assert_standard_axioms exists_tree_plain_automorphismsInduced
 
 assert_standard_axioms exists_noTree_automorphismsInduced
 assert_standard_axioms exists_tree_automorphismsInduced

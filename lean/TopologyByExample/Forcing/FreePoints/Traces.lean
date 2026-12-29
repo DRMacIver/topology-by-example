@@ -10,17 +10,17 @@ public import TopologyByExample.Forcing.ConvergenceModels.StageReflect
 /-!
 # Traces of families of subsets of a countable set
 
-Consider a countable support iteration of length `ω₂` over a model of CH whose iterands satisfy the
-isomorphism condition, and let `T` be a set in the last model. For a countable set `Z` of the ground
-model, the subsets of `Z` which are read by a code with support in the stage `β`, and which are put
-into `T` by a condition with support in `β`, form a subset of `T` in the model of the stage `β`.
-Every subset of `Z` in `T` occurs at some stage.
+Consider a countable support iteration of proper posets of length `ω₂` with the `ℵ₂`-chain
+condition and CH at all proper initial stages. Let `T` be a set in the last model. For a
+countable set `Z` of the ground model, the subsets of `Z` which are read by a code with support
+in the stage `β`, and which are put into `T` by a condition with support in `β`, form a subset of
+`T` in the model of the stage `β`. Every subset of `Z` in `T` occurs at some stage.
 
 The arguments are those for sets of natural numbers in the Laver iteration written by Codex
 (OpenAI's AI model) under the direction of David R. MacIver, stated for all countable sets.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -36,7 +36,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
 
 /-- **Traces.** For each set `T` of the last model there is an increasing definable relation which
 says that a subset of the countable set `Z` is put into `T` by the stage `β`. -/
-theorem exists_trace (hAll : AllPic S) (hCH : CHIn M.carrier) {Z T : ZFSet.{u}}
+theorem exists_trace_of_chStages (hAll : CHStages S) {Z T : ZFSet.{u}}
     (hz : Z ∈ M.carrier) (hzc : IsCountableIn M.carrier Z) (hT : T ∈ (finalModel hG).carrier) :
     ∃ W : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 (finalModel hG).carrier W ∧
       (∀ a β γ, β ⊆ γ → W a β → W a γ) ∧
@@ -69,10 +69,11 @@ theorem exists_trace (hAll : AllPic S) (hCH : CHIn M.carrier) {Z T : ZFSet.{u}}
     exact ⟨τ, hτ, he, Early.mono hn hsub, p, hp, fun _ h ↦ hsub (hd h), h⟩
   · have ham := trans (M := (finalModel hG).carrier)
       (⟨σ, hs, hn, rfl⟩ : val G σ ∈ (finalModel hG).carrier) ha
-    obtain ⟨β, hb, τ, ht, he, hearly⟩ := appears hG hAll hCH hz hzc ham haZ
+    obtain ⟨β, hb, τ, ht, he, hearly⟩ := appears_of_chStages hG hAll hz hzc ham haZ
     rw [← he] at ha
     obtain ⟨p, hp, hf⟩ := (truth_mem hG (trans (codes_mem _ hz) ht) hs (code_name _ hz ht) hn).mp ha
-    have hc := countablyBounded_of_regular (ground_subset hG aleph2In_mem) (regular hG hAll hCH)
+    have hc := countablyBounded_of_regular (ground_subset hG aleph2In_mem)
+      (regular_of_chStages hG hAll)
       (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In omega_mem_aleph1In)
     obtain ⟨γ, hg, hd⟩ := bounded_support hG hc (hG.subset hp)
       ((mem_csIterP S (ZFSet.mem_insert _ _)).mp (hG.subset hp)).2.2.1
@@ -106,5 +107,15 @@ theorem exists_trace (hAll : AllPic S) (hCH : CHIn M.carrier) {Z T : ZFSet.{u}}
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp heq
     exact ⟨(truth_mem hG (trans (codes_mem _ hz) hτ) hs (code_name _ hz hτ) hn).mpr
       ⟨_, hp, hf⟩, (appears_iff hG hβ hz haZ).mp ⟨_, hτ, rfl, he⟩⟩
+
+@[inherit_doc exists_trace_of_chStages]
+theorem exists_trace (hAll : AllPic S) (hCH : CHIn M.carrier) {Z T : ZFSet.{u}}
+    (hz : Z ∈ M.carrier) (hzc : IsCountableIn M.carrier Z) (hT : T ∈ (finalModel hG).carrier) :
+    ∃ W : ZFSet.{u} → ZFSet.{u} → Prop, Definable2 (finalModel hG).carrier W ∧
+      (∀ a β γ, β ⊆ γ → W a β → W a γ) ∧
+      (∀ a ∈ T, a ⊆ Z → ∃ β ∈ aleph2In M.carrier, W a β) ∧
+      ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, Definable1 (stage hG hβ).carrier (W · β) ∧
+        ∀ a, a ⊆ Z → W a β → a ∈ T ∧ a ∈ (stage hG hβ).carrier :=
+  exists_trace_of_chStages hG (hAll.chStages hCH) hz hzc hT
 
 end TopologyByExample.Forcing.StageReflect

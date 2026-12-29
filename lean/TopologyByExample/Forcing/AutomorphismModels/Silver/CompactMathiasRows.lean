@@ -15,6 +15,7 @@ import TopologyByExample.Forcing.HitSystems.MathiasRows
 import TopologyByExample.Forcing.HitSystems.NoTreeHechlerRows
 import TopologyByExample.Forcing.HitSystems.SmallTree
 import TopologyByExample.Forcing.HitSystems.StemKeeps
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.OstaszewskiFull.Linked
 import TopologyByExample.Forcing.ProperModels.TreeReals
 import TopologyByExample.Forcing.SilverModels.FreeStages
@@ -121,10 +122,7 @@ theorem exists_qSet_mathias_compactDenseSystem (sh : Bool) :
   have hs := hAll.not_splitting hCH hG (hmath _ supplies_mathias_addsUnsplit)
   have hcov := hAll.not_meagreCovering hCH hG hcoh
   have hv : InvariantValues (M.extend _ hG).carrier false true true true true false false :=
-    .of_large (iff_of_false Bool.false_ne_true hs) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_allLarge hs hbd hcov
   exact ⟨M.extend _ hG, hv.holds_withQSet hc hQ
     (towerNumberEqAleph1In_of_keepsTowers hAll hCH htow hG) htree, hc,
     (existsHitSystemIn_iteration le_rfl hM.diamond hAll.proper (fun _ hγ _ hK ↦

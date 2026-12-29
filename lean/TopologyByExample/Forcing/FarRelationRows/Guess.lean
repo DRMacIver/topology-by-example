@@ -140,14 +140,8 @@ theorem definable_stageName :
     DefinablePred M.carrier fun ρ ↦ ρ 3 = stageName B (ρ 0) (ρ 1) := by
   have h0 := empty_mem M.carrier
   have hN := tripleNames_mem (M := M)
-  have h1 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) := by
-    have h : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦
-        (∀ x ∈ ρ 0, ∃ y ∈ ρ 1, x ∈ y) ∧ ∀ y ∈ ρ 1, ∀ x ∈ y, x ∈ ρ 0 := by zfdef
-    refine h.of_iff fun ρ _ ↦ ⟨fun ⟨h, h'⟩ ↦ ZFSet.ext fun x ↦ ?_, fun h ↦ ?_⟩
-    · exact ⟨fun hx ↦ ZFSet.mem_sUnion.mpr (h x hx), fun hx ↦
-        let ⟨y, hy, hxy⟩ := ZFSet.mem_sUnion.mp hx; h' y hy x hxy⟩
-    · rw [h]
-      exact ⟨fun x hx ↦ ZFSet.mem_sUnion.mp hx, fun y hy x hx ↦ ZFSet.mem_sUnion.mpr ⟨y, hy, hx⟩⟩
+  have h1 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 = ZFSet.sUnion (ρ 1) :=
+    (PureDelta0.isSUnion 1 0).toDefinablePred
   have h2 : DefinablePred M.carrier fun ρ : ℕ → ZFSet.{u} ↦ ρ 2 = guessName B (ρ 0) (ρ 1) := by
     refine DefinablePred.eq_value_of_mem (F := fun a P ↦ guessName B a P)
       (fun ha hP ↦ guessName_mem B ha hP) ?_

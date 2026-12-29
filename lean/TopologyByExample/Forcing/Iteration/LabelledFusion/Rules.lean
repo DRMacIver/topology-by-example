@@ -21,8 +21,8 @@ We state the hypotheses of this construction for arbitrary definable notions of 
 be refined, master conditions exist for them, and the property of the master conditions can be mixed
 over antichains. One step of the construction is a definable relation.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -90,13 +90,32 @@ theorem entry (i : ℕ) : ZFSet.pair (zfNat i) (stage w i) ∈ w :=
 
 end StageSequence
 
+/-- Dense extensions suffice for the usual preservation properties. -/
+def DenseMix (S : CSIterSpec M κ) (w : ZFSet.{u})
+    (Good : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
+  ∀ (i : ℕ) (hi : stage w i ∈ insert κ κ) (q : ZFSet.{u}), q ∈ (P S hi).P →
+    (∀ v, (P S hi).Le v q → ∃ v' e, (P S hi).Le v' v ∧ (P S hi).Le v' e ∧ Good (zfNat i) e) →
+    Good (zfNat i) q
+
+/-- Closure under mixing over a predense family. This form retains the support of
+each branch after the mixing stage and the exact common prefix. -/
+def BranchMix (S : CSIterSpec M κ) (w : ZFSet.{u})
+    (Good : ZFSet.{u} → ZFSet.{u} → Prop) : Prop :=
+  ∀ (i : ℕ) (hi : stage w i ∈ insert κ κ) (hl : stage w (i + 1) ∈ insert κ κ)
+    (q q' A : ZFSet.{u}), Good (zfNat i) q → q' ∈ (P S hl).P → restrict q' (stage w i) = q →
+    A ∈ M.carrier → IsPredenseBelow (P S hi) A q →
+    (∀ a ∈ A, ∃ e ∈ (P S hl).P, Good (zfNat (i + 1)) e ∧
+      ∀ v, (P S hl).Le v q' → (P S hi).Le (restrict v (stage w i)) a → (P S hl).Le v e) →
+    Good (zfNat (i + 1)) q'
+
 /-- The hypotheses for the fusion. The sequence `w` gives the stages, `L` is the set of labels,
 `Good` the property of the master conditions, `Sup i x t` says that `t` supports the label `x` at
 the start of step `i`, `Pre i x t` that it supports the label refined in step `i`, and `Ref i x' x`
 says that `x'` refines `x` and fulfils the task of step `i`. -/
 structure Rules (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ κ) (θ N w L : ZFSet.{u})
     (Good : ZFSet.{u} → ZFSet.{u} → Prop)
-    (Sup Pre Ref : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop) : Prop
+    (Sup Pre Ref : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop)
+    (mix : Prop := DenseMix S w Good) : Prop
     extends StageSequence S hβ θ N w where
   labels : L ∈ M.carrier
   labels_sub : L ⊆ N
@@ -107,9 +126,7 @@ structure Rules (S : CSIterSpec M κ) {β : ZFSet.{u}} (hβ : β ∈ insert κ �
   refDef : Definable3 M.carrier Ref
   preMono : ∀ {i x t t'}, Pre i x t → (P S hβ).Le t' t → Pre i x t'
   supMono : ∀ {i x t t'}, Sup i x t → (P S hβ).Le t' t → Sup i x t'
-  mixed : ∀ (i : ℕ) (hi : stage w i ∈ insert κ κ) (q : ZFSet.{u}), q ∈ (P S hi).P →
-    (∀ v, (P S hi).Le v q → ∃ v' e, (P S hi).Le v' v ∧ (P S hi).Le v' e ∧ Good (zfNat i) e) →
-    Good (zfNat i) q
+  mixed : mix
   refine_ : ∀ (i : ℕ) (hi : stage w i ∈ insert κ κ) (q s y a : ZFSet.{u}),
     IsNGenericIn M.carrier (P S hi) N q → Good (zfNat i) q → ZFSet.pair s y ∈ L →
     (P S hi).Le a q → (P S hi).Le a (restrict s (stage w i)) →

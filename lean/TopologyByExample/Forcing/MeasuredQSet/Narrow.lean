@@ -117,6 +117,12 @@ theorem narrow_two_pow (t : ℕ) : Narrow fun j ↦ 2 ^ (j + 2) ^ t := by
   refine ⟨1, (eventually_pow_le_k (t * 2)).mono fun j hj ↦ ⟨_, le_rfl, ?_⟩⟩
   rwa [← pow_mul, pow_one]
 
+/-- The number of places up to and including the current one is narrow. -/
+theorem narrow_succ : Narrow fun q ↦ q + 1 :=
+  (narrow_two_pow 1).mono (.of_forall fun q ↦ by
+    rw [pow_one]
+    exact (Nat.le_succ _).trans Nat.lt_two_pow_self.le)
+
 /-- Sums of narrow widths are narrow. -/
 theorem Narrow.add (hf : Narrow f) (hg : Narrow g) : Narrow fun j ↦ f j + g j := by
   have h1 {f : ℕ → ℕ} (hf : Narrow f) : Narrow fun j ↦ f j + 1 := by

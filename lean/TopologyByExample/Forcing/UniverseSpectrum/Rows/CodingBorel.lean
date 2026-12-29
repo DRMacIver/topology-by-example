@@ -76,7 +76,7 @@ open LaverAlternation MeasuredModel in
 theorem codes_borel_measured (sh : Bool) : (largeB true false true).Codes.{u} sh := by
   rintro M hGCH ⟨W, hW, hWT⟩
   have hCH := gchIn_implies_chIn hGCH
-  obtain ⟨U, D, F, s, hs, hD, hF⟩ := exists_isMeasured hCH
+  obtain ⟨U, D, F, hD, hF⟩ := exists_isMeasured hCH
   obtain ⟨S, hS, hT⟩ : ∃ S, IsAlternation F S ∧ ∀ G
       (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G),
         (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier) := by

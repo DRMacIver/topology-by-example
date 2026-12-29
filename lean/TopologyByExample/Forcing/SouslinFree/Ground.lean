@@ -151,7 +151,7 @@ theorem Book.aleph1_stage {M : CTM.{u}} (B : Book M) {α : ZFSet.{u}} (hα : B.I
 theorem Book.chIn_stage {M : CTM.{u}} (B : Book M) (hCH : CHIn M.carrier) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (B.poset (B.index_lt hβ)) K) : CHIn (M.extend _ hK).carrier := by
-  have hccc := fsIter_hasCCC M B.mem B.func β (B.index_lt hβ)
+  have hccc := B.hasCCC (B.index_lt hβ)
   have h := ch_ccc_powerset_omega_bound M _ hccc aleph1In_mem omega_subset_aleph1In
     (hasInjectionIn_funsIn_omega_aleph1_of_ch hCH) (hasInjectionIn_fsDomain_aleph1 hβ) hK
   unfold CHIn

@@ -61,6 +61,12 @@ theorem natSet_mono {F G : Set ℕ} (h : F ⊆ G) : natSet.{u} F ⊆ natSet G :=
 theorem subset_of_natSet {F G : Set ℕ} (h : natSet.{u} F ⊆ natSet G) : F ⊆ G := fun _ hn ↦
   zfNat_mem_natSet.mp (h (zfNat_mem_natSet.mpr hn))
 
+/-- Restricting a stronger condition at the same node preserves inclusion. -/
+theorem cut_subset_of (hP : IsCodes V W x Z Q.P) {R G F : Set ℕ} {t : Seq}
+    (hR : natSet R ∈ Q.P) (hRG : R ⊆ G) (ht : t ∈ treeOf R)
+    (h : restrict (treeOf G) t ⊆ treeOf F) : cut R t ⊆ F :=
+  hP.subset (hP.cut_mem hR ht) (treeOf_cut R t ▸ fun _ hs ↦ h ⟨hRG hs.1, hs.2⟩)
+
 /-- Tables of names give decisions. -/
 theorem decided_of_table (hP : IsCodes V W x Z Q.P)
     (hle : ∀ p q, Q.Le p q ↔ p ∈ Q.P ∧ q ∈ Q.P ∧ p ⊆ q)

@@ -15,8 +15,8 @@ import TopologyByExample.Forcing.Unpredictable.Relation
 /-!
 # Density of the induced parts of an automorphism
 
-Consider a countable support iteration of length `ω₂` over a model of CH whose iterands satisfy the
-isomorphism condition and preserve the rows used for escaping pairs. Suppose that the iterand is
+Consider a countable support iteration of length `ω₂` with the `ℵ₂` chain condition and CH at each
+proper initial stage. The iterands are proper and preserve escaping pairs. Suppose the iterand is
 Silver forcing at each stage of uncountable cofinality in the reaching set `U`. Let `Φ` in the last
 model lift an automorphism of the sets of natural numbers modulo finite sets.
 
@@ -26,8 +26,8 @@ model lift an automorphism of the sets of natural numbers modulo finite sets.
 * `exists_inducedOn_last`: in the last model each infinite set of natural numbers has an infinite
   subset on whose subsets a relation with finite rows induces `Φ`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -98,7 +98,7 @@ of uncountable cofinality in the reaching set `U` be Silver forcing. For each se
 numbers in the last model there are arbitrarily large stages in `U` whose models contain `c`, to
 which `Φ` and its induced parts reflect, and in which `Φ` is induced on the subsets of densely many
 infinite sets. -/
-theorem exists_locallyInduced_stage (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+theorem exists_locallyInduced_stage_of_chStages (hAll : ProperIteration.CHStages S)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
       KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     (hG : IsGeneric (last S) G)
@@ -135,8 +135,8 @@ theorem exists_locallyInduced_stage (hAll : ProperIteration.AllPic S) (hCH : CHI
   have hβ := union_mem_of_isOrdinal isOrdinal_aleph2In hβ₀ hβ₁
   have hap {a : ZFSet.{u}} (ha : a ∈ (M.extend _ hG).carrier) (haω : a ⊆ ZFSet.omega) :=
     (mem_powersetIn (M := (M.extend _ hG).carrier) omega_mem).mpr ⟨ha, haω⟩
-  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage
-    (T := fun i V ↦ Rel V i) (d := fun _ ↦ ZFSet.omega) hAll hCH hG hU hx hxn
+  obtain ⟨ξ, hξ, hξU, hβξ, hb, hR⟩ := exists_reflecting_stage_of_chStages
+    (T := fun i V ↦ Rel V i) (d := fun _ ↦ ZFSet.omega) hAll hG hU hx hxn
     (fun _ ↦ omega_mem) rel_def (by
       intro i a ha haω
       simp only [hxv, rel_iff hfV hw hc]
@@ -252,9 +252,32 @@ theorem exists_locallyInduced_stage (hAll : ProperIteration.AllPic S) (hCH : CHI
     rw [image_eq_img]
     exact hgi.2 e he heB⟩
 
+@[inherit_doc exists_locallyInduced_stage_of_chStages]
+theorem exists_locallyInduced_stage (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+    (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
+      KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
+    (hG : IsGeneric (last S) G)
+    (hU : letI := (M.extend _ hG).model
+      Reaching (M.extend _ hG).carrier U)
+    (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U →
+      CountablyBounded (M.extend _ hG).carrier ξ →
+        ∃ h : M.carrier ⊆ (At hξ hG).carrier,
+          (csIterStageQ M S hξ).eval (part_generic hξ hG) = Silver.silver h)
+    (hΦ : Φ ∈ (M.extend _ hG).carrier)
+    (hF : ZFSet.IsFunc (powersetIn (M.extend _ hG).carrier ZFSet.omega)
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) Φ)
+    (hL : LiftsAut (powersetIn (M.extend _ hG).carrier ZFSet.omega) ZFSet.omega Φ)
+    (hc : Real (M.extend _ hG).carrier c) (hβ₀ : β₀ ∈ aleph2In M.carrier) :
+    ∃ ξ, ∃ hξ : ξ ∈ aleph2In M.carrier, ξ ∈ U ∧ β₀ ∈ ξ ∧
+      CountablyBounded (M.extend _ hG).carrier ξ ∧ Real (At hξ hG).carrier c ∧
+      ReflectsTo (At hξ hG).carrier Φ ∧
+      LocalTo (At hξ hG).carrier (M.extend _ hG).carrier (ofFun Φ) ∧
+      LocallyInduced (At hξ hG).carrier Φ :=
+  exists_locallyInduced_stage_of_chStages (hAll.chStages hCH) hrow hG hU hS hΦ hF hL hc hβ₀
+
 /-- **Density in the last model.** Each infinite set of natural numbers in the last model has an
 infinite subset on whose subsets a relation with finite rows induces `Φ`. -/
-theorem exists_inducedOn_last (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+theorem exists_inducedOn_last_of_chStages (hAll : ProperIteration.CHStages S)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
       KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
     (hG : IsGeneric (last S) G)
@@ -272,8 +295,8 @@ theorem exists_inducedOn_last (hAll : ProperIteration.AllPic S) (hCH : CHIn M.ca
     ∃ b ⊆ c, Real (M.extend _ hG).carrier b ∧ b.Infinite ∧ ∃ g, Real (M.extend _ hG).carrier g ∧
       InducedOn (M.extend _ hG).carrier (ofFun Φ) b g := by
   have := M.model
-  obtain ⟨ξ, hξ, -, -, -, hcW, hRef, hloc, hd⟩ := exists_locallyInduced_stage hAll hCH hrow hG hU
-    hS hΦ hF hL hc (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
+  obtain ⟨ξ, hξ, -, -, -, hcW, hRef, hloc, hd⟩ := exists_locallyInduced_stage_of_chStages
+    hAll hrow hG hU hS hΦ hF hL hc (isOrdinal_aleph2In.isTransitive _ aleph1In_mem_aleph2In
       (omega_subset_aleph1In ZFSet.omega_zero))
   have := (At hξ hG).model
   have := (M.extend _ hG).model
@@ -284,5 +307,25 @@ theorem exists_inducedOn_last (hAll : ProperIteration.AllPic S) (hCH : CHIn M.ca
     ((hRef.inducedOn_iff (isFunction_of_isFunc hF)).mp ⟨hgf, fun e he heb ↦ by
       rw [← image_eq_img]
       exact h e he heb⟩)⟩
+
+@[inherit_doc exists_inducedOn_last_of_chStages]
+theorem exists_inducedOn_last (hAll : ProperIteration.AllPic S) (hCH : CHIn M.carrier)
+    (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K (hK : IsGeneric (stage S hγ) K),
+      KeepsEscape (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
+    (hG : IsGeneric (last S) G)
+    (hU : letI := (M.extend _ hG).model
+      Reaching (M.extend _ hG).carrier U)
+    (hS : ∀ ξ (hξ : ξ ∈ aleph2In M.carrier), ξ ∈ U →
+      CountablyBounded (M.extend _ hG).carrier ξ →
+        ∃ h : M.carrier ⊆ (At hξ hG).carrier,
+          (csIterStageQ M S hξ).eval (part_generic hξ hG) = Silver.silver h)
+    (hΦ : Φ ∈ (M.extend _ hG).carrier)
+    (hF : ZFSet.IsFunc (powersetIn (M.extend _ hG).carrier ZFSet.omega)
+      (powersetIn (M.extend _ hG).carrier ZFSet.omega) Φ)
+    (hL : LiftsAut (powersetIn (M.extend _ hG).carrier ZFSet.omega) ZFSet.omega Φ)
+    (hc : Real (M.extend _ hG).carrier c) (hci : c.Infinite) :
+    ∃ b ⊆ c, Real (M.extend _ hG).carrier b ∧ b.Infinite ∧ ∃ g, Real (M.extend _ hG).carrier g ∧
+      InducedOn (M.extend _ hG).carrier (ofFun Φ) b g :=
+  exists_inducedOn_last_of_chStages (hAll.chStages hCH) hrow hG hU hS hΦ hF hL hc hci
 
 end TopologyByExample.Forcing.TrivialInPowerRows

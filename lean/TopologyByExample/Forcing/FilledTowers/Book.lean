@@ -13,15 +13,13 @@ import TopologyByExample.Forcing.MixedIteration.Rule
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
-# An iteration with prescribed limit stages and free successor stages
+# The limit stages of the iteration
 
-Under GCH there is a finite support iteration of length `ω₂` with the following properties. At the
-stages which are not successors it uses relations with a given first-order property. At the
-successor stages every active iterand satisfies a given definable condition, and every name which
-satisfies the condition at all late stages is used cofinally often.
+The limit stages, including zero, form a set in the model. They occur
+cofinally often below the second uncountable cardinal.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -77,105 +75,5 @@ theorem exists_limitStage_above {β : ZFSet.{u}}
   exact ZFSet.mem_irrefl _ h1
 
 end
-
-/-- If in every iteration each stage which is not a successor has a relation on `ω₁` with a
-first-order property of the generic filter, the ordinal of the stage and a parameter, then some
-iteration uses relations with this property at these stages, uses at the other stages only
-relations whose names satisfy the definable condition `A`, and uses each name which satisfies `A`
-at all late stages cofinally often. -/
-theorem exists_book' (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΦ : PureFormula Φ) {c : ZFSet.{u}}
-    (hc : c ∈ M.carrier) {A : ZFSet.{u} → ZFSet.{u} → ZFSet.{u} → Prop}
-    (hA : Definable3 M.carrier fun α l F ↦
-      α ∈ aleph2In M.carrier ∧ F ∈ fsNicePreorders M.carrier ∧ A α l F)
-    (hex : ∀ (B : Book M) (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (K : Set ZFSet.{u})
-      (hK : IsGeneric (B.poset (B.index_lt hα)) K), ∃ R ∈ (M.extend _ hK).carrier,
-        R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
-        Φ (M.extend _ hK).carrier (stageEnv R (genericSet (B.poset (B.index_lt hα)) K)
-          (aleph1In M.carrier) (ZFSet.pair α c))) :
-    ∃ B : Book M, (∀ α ∈ limitStages M.carrier, ∀ (hα : α ∈ aleph2In M.carrier)
-      (K : Set ZFSet.{u}) (hK : IsGeneric (B.poset (B.index_lt hα)) K),
-        Φ (M.extend _ hK).carrier (stageEnv (B.rel hα K) (genericSet (B.poset (B.index_lt hα)) K)
-          (aleph1In M.carrier) (ZFSet.pair α c))) ∧
-      (∀ β ∈ aleph2In M.carrier, β ∉ limitStages M.carrier → B.Good β →
-        A β (fsIterLe M.carrier B.f β) (apply B.f β)) ∧
-      ∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-        (∀ α ∈ aleph2In M.carrier, α₀ ∈ α → A α (fsIterLe M.carrier B.f α) F) →
-        ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ α ∉ limitStages M.carrier ∧ apply B.f α = F := by
-  obtain ⟨φ, hφ⟩ := exists_formula_filter hΦ
-  obtain ⟨raw, hr, hrf, hrh⟩ := exists_fsBookkeeping_of_gch (M := M.carrier) hGCH
-  have hri := isFunction_of_isFunc hrf
-  have hNM : fsNicePreorders M.carrier ∈ M.carrier := fsNicePreorders_mem
-  have hbad : emptyRelationName M.carrier ∈ fsNicePreorders M.carrier := emptyRelationName_mem
-  have hTM : limitStages M.carrier ∈ M.carrier := limitStages_mem
-  let G (α l F : ZFSet.{u}) : Prop := (∃ γ ∈ α, α = insert γ γ ∧ ZFSet.pair γ F ∈ raw) ∧
-    α ∈ aleph2In M.carrier ∧ F ∈ fsNicePreorders M.carrier ∧ A α l F
-  have hG : Definable3 M.carrier G := by
-    have h : Definable2 M.carrier fun α F : ZFSet.{u} ↦
-        ∃ γ ∈ α, α = insert γ γ ∧ ZFSet.pair γ F ∈ raw := by zfdef
-    exact ((h.reindex (fun | 0 => 0 | _ => 2)).and hA).of_iff fun _ _ ↦ Iff.rfl
-  have hE : DefinablePred M.carrier (fun ρ ↦ ∃ F ∈ M.carrier, G (ρ 0) (ρ 1) F) :=
-    (DefinablePred.reindex hG (fun | 0 => 1 | 1 => 2 | _ => 0)).ex
-  let P (α l F : ZFSet.{u}) : Prop :=
-    (α ∈ limitStages M.carrier ∧ FSBook.Loc M.carrier φ (ZFSet.pair α c) α l ∅ F) ∨
-    (α ∉ limitStages M.carrier ∧
-      (G α l F ∨ ((¬ ∃ F' ∈ M.carrier, G α l F') ∧ F = emptyRelationName M.carrier)))
-  have hP : Definable3 M.carrier P := by
-    have hT : DefinablePred M.carrier (fun ρ : ℕ → ZFSet.{u} ↦ ρ 0 ∈ limitStages M.carrier) :=
-      (show Definable1 M.carrier (· ∈ limitStages M.carrier) by zfdef).reindex fun _ ↦ 0
-    exact (((hT.and (FSBook.definable_loc_pair (M := M.carrier) φ hc 0 1 2 0)).or
-      (hT.not.and (DefinablePred.or hG
-        (hE.not.and (DefinablePred.eq_const (trans hNM hbad) 2)))))).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨C, hC, hu, hs⟩ := FSBook.exists_choice (M := M.carrier) hNM FSBook.empty_nice hP
-  obtain ⟨book, hb, hbf, hbC⟩ := exists_dynamic_fsBook hC hu
-  let B : Book M := ⟨book, hb, hbf⟩
-  have hfree (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier) (hT : α ∉ limitStages M.carrier) :
-      G α (fsIterLe M.carrier book α) (apply book α) ∨
-        ((¬ ∃ F' ∈ M.carrier, G α (fsIterLe M.carrier book α) F') ∧
-          apply book α = emptyRelationName M.carrier) := by
-    refine ((hs _ _ _ (hbC α hα) ?_).resolve_left fun h ↦ hT h.1).2
-    by_cases h : ∃ F' ∈ M.carrier, G α (fsIterLe M.carrier book α) F'
-    · obtain ⟨F, -, hF⟩ := h
-      exact ⟨F, hF.2.2.1, .inr ⟨hT, .inl hF⟩⟩
-    · exact ⟨_, hbad, .inr ⟨hT, .inr ⟨h, rfl⟩⟩⟩
-  refine ⟨B, fun α hT hα ↦ ?_, fun β hβ hT hg ↦ ?_, fun F hF α₀ hα₀ h ↦ ?_⟩
-  · have hpM := pair_mem (trans aleph2In_mem hα) hc
-    have hreal (K : Set ZFSet.{u}) (hK : IsGeneric (B.poset (B.index_lt hα)) K) (F : ZFSet.{u})
-        (hF : F ∈ fsNicePreorders M.carrier) : Realize (M.extend _ hK).carrier φ
-          (FSBook.env' F (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier)
-            (ZFSet.pair α c)) ↔ Φ (M.extend _ hK).carrier (stageEnv (fsEvalRel M.carrier F
-              (genericSet (B.poset (B.index_lt hα)) K)) (genericSet (B.poset (B.index_lt hα)) K)
-                (aleph1In M.carrier) (ZFSet.pair α c)) := by
-      have hs : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-      have hG : genericSet (B.poset (B.index_lt hα)) K ∈ (M.extend _ hK).carrier :=
-        genericSet_mem_genericExtension _ hK.toIsFilter
-      exact hφ M.carrier _ (trans (M := (M.extend _ hK).carrier)) F (hs (trans hNM hF)) hF _ hG
-        (hs aleph1In_mem) _ (hs hpM) (fsEvalRel_mem_ext (N := (M.extend _ hK).carrier) hs hF hG)
-    have hF := apply_mem_codomain hbf hα
-    obtain ⟨F, hFN, hFl⟩ := FSBook.exists_loc_of_realize M φ hpM hb hbf hα
-      (Q := fun K hK R ↦ Φ (M.extend _ hK).carrier (stageEnv R
-        (genericSet (B.poset (B.index_lt hα)) K) (aleph1In M.carrier) (ZFSet.pair α c)))
-          hreal (hex B α hα)
-    have hl := ((hs _ _ _ (hbC α hα) ⟨F, hFN, .inl ⟨hT, hFl⟩⟩).resolve_right fun h ↦ h.1 hT).2
-    exact fun K hK ↦ (hreal K hK _ hF).mp
-      ((FSBook.loc_iff_realize M hb hbf hpM hF hα).mp hl K hK)
-  · rcases hfree β hβ hT with h | ⟨-, h⟩
-    · exact h.2.2.2
-    · let P := fsIterPoset M.carrier book hb hbf β (ZFSet.mem_insert_of_mem _ hβ)
-      have hg : FSStageGood M.carrier β (fsIterLe M.carrier book β) (apply book β) := hg
-      rw [h] at hg
-      exact (not_fsIsPreorder_emptyRelationName P.one_mem_P (P.le_refl ∅ P.one_mem_P) hg.1).elim
-  · obtain ⟨γ, hγ, hα₀γ, hrγ⟩ := hrh F hF α₀ hα₀
-    have hα : insert γ γ ∈ aleph2In M.carrier := isLimitOrdinal_aleph2In.2.2 γ hγ
-    have hlt : α₀ ∈ insert γ γ := ZFSet.mem_insert_of_mem _ hα₀γ
-    have hp : ZFSet.pair γ F ∈ raw :=
-      hrγ ▸ pair_apply_mem hri ((dom_eq_of_isFunc hrf).symm ▸ hγ)
-    have hFG : G (insert γ γ) (fsIterLe M.carrier book (insert γ γ)) F :=
-      ⟨⟨γ, ZFSet.mem_insert _ _, rfl, hp⟩, hα, hF, h _ hα hlt⟩
-    refine ⟨_, hα, hlt, insert_notMem_limitStages γ, ?_⟩
-    rcases hfree _ hα (insert_notMem_limitStages γ) with ⟨⟨δ, -, he, h'⟩, -⟩ | ⟨h', -⟩
-    · obtain rfl := eq_of_insert_self_eq he
-      exact hri.2 _ _ _ h' hp
-    · exact (h' ⟨F, trans hNM hF, hFG⟩).elim
 
 end TopologyByExample.Forcing.MixedTower

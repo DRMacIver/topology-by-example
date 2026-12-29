@@ -340,6 +340,13 @@ structure IsCountablePreorder (N : Set ZFSet.{u}) [TransitiveModel N] (R : ZFSet
   countable : ∀ A ∈ N, A ⊆ aleph1In N → (∀ ξ ∈ A, ∀ η ∈ A, ξ ≠ η →
     ¬∃ ρ ∈ aleph1In N, ZFSet.pair ρ ξ ∈ R ∧ ZFSet.pair ρ η ∈ R) → IsCountableIn N A
 
+/-- Each companion order can serve as a default order for a stage rule. -/
+theorem IsCountablePreorder.of_companion {N : Set ZFSet.{u}} [TransitiveModel N]
+    {I L R S : ZFSet.{u}} (hL : L ∈ N) (h : Forcing.Companion N I L R S) :
+    IsCountablePreorder N R := by
+  obtain ⟨h1, h2, h3⟩ := h.preorder
+  exact ⟨h1, h2, h3, fun _ hA hAW ↦ h.countable_antichain hL hA hAW⟩
+
 /-- The preorders of the class have countable antichains. -/
 private theorem isCountablePreorder_of_bounded {N : Set ZFSet.{u}} [TransitiveModel N]
     {R : ZFSet.{u}} (h : BoundedPreorder N (aleph1In N) R) : IsCountablePreorder N R := by

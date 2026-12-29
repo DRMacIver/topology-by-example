@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.ProperModels.Cohen
 public import TopologyByExample.Forcing.Unpredictable.Principle
 public import TopologyByExample.Forcing.Unpredictable.Swap
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.ProperModels.LimitStages
 import TopologyByExample.Forcing.Universe.Splitting
 
@@ -265,13 +266,8 @@ theorem realised_noSouslin_cohen_power_unpredictable : ∃ N : CTM.{u},
     (supplies_cohen_addsReal M hκ ho) hG
   have hn := souslinFree_meagreUniformityEqAleph1In hCH (supplies_cohen_rowPreserving M _ _) hG
   have hcov := hAll.not_meagreCovering hCH hG (supplies_cohen_addsCohen M _ _).cofinally_left
-  have hb := meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hn
   have hv : InvariantValues (M.extend _ hG).carrier true false true true false false false :=
-    .of_large (iff_of_true rfl (meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hn))
-      (iff_of_false Bool.false_ne_true (not_not_intro hb))
-      (iff_of_true rfl hcov) (iff_of_false Bool.false_ne_true (not_not_intro hn))
-      (mt dominatingNumberEqAleph1In_implies_meagreCoveringEqAleph1In hcov)
-      (not_borelIn_of_boundingNumberEqAleph1In hb)
+    .of_small_uniformity hn hcov
   refine ⟨M.extend _ hG, holds_withoutTree (hv.cell_withoutTree true hc (iff_of_true rfl hp)) hS hQ,
     hc, hp, ?_⟩
   exact unpredictabilityPrinciple_souslinFree hCH hA (isDetermined_cohen hκ ho)

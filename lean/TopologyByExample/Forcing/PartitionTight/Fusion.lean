@@ -6,11 +6,12 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Model.Elements
+public import TopologyByExample.Forcing.PartitionTight.FusionSteps
 public import TopologyByExample.Forcing.PartitionTight.Reorder
 import Mathlib.Data.Set.Finite.Lattice
 import Mathlib.Order.Interval.Finset.Nat
-import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.PPoint.LimitPairs
+import TopologyByExample.Forcing.PartitionTight.TotallyProper
 import TopologyByExample.Forcing.ProperModels.TraceReflect
 
 /-!
@@ -21,8 +22,8 @@ for every dense set some `q ≤ₙ p` has finitely many pieces in this set which
 We show that the forcing has the one-step preservation property for lines. The fusion takes care of
 all dense sets and all tables in a countable submodel, one at each step.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -367,31 +368,6 @@ theorem exists_meets {T : Set Node} {s : Node}
 
 /-! ### The theorem -/
 
-/-- The conditions `c` such that the pieces of `c` which are below members of `D` are predense
-below `c`. -/
-@[expose] def pieceSet (Q : ForcingPoset V) (K I D : ZFSet.{u}) : ZFSet.{u} :=
-  ZFSet.sep (fun c ↦ ∀ r ∈ Q.P, ZFSet.pair r c ∈ Q.le → ∃ t ∈ I, ∃ a ∈ Q.P,
-    ZFSet.pair t (ZFSet.pair a c) ∈ K ∧ (∃ d ∈ D, ZFSet.pair a d ∈ Q.le) ∧
-      ∃ r' ∈ Q.P, ZFSet.pair r' r ∈ Q.le ∧ ZFSet.pair r' a ∈ Q.le) Q.P
-
-theorem exists_pieceSet (h : Fusing V Q L K I) (hDV : D ∈ V)
-    (hD : ∀ r ∈ Q.P, ∃ d ∈ D, Q.Le d r) (n : ℕ) {r : ZFSet.{u}} (hr : r ∈ Q.P) :
-    ∃ c ∈ pieceSet Q K I D, ZFSet.pair (zfNat n) (ZFSet.pair c r) ∈ L := by
-  have hP := Q.P_mem
-  have hl := Q.le_mem
-  have hD' : ZFSet.sep (fun a ↦ ∃ d ∈ D, ZFSet.pair a d ∈ Q.le) Q.P ∈ V :=
-    sep_mem_of_definable (by zfdef) hP
-  obtain ⟨q, hq, E, -, hE, hpre⟩ := h.fin _ hD' ZFSet.sep_subset (fun a ha b hb ↦ by
-    obtain ⟨-, d, hd, had⟩ := ZFSet.mem_sep.mp ha
-    exact ZFSet.mem_sep.mpr ⟨hb.mem_left, d, hd, hb.trans had⟩) r hr (fun a ha ↦ by
-      obtain ⟨d, hd, hda⟩ := hD a ha.mem_left
-      exact ⟨d, ZFSet.mem_sep.mpr ⟨hda.mem_left, d, hd, Q.le_refl d hda.mem_left⟩, hda⟩) n
-  refine ⟨q, ZFSet.mem_sep.mpr ⟨(h.le n q r hq).mem_left, fun b _ hb ↦ ?_⟩, hq⟩
-  obtain ⟨a, ha, r', h1, h2⟩ := hpre b hb
-  obtain ⟨h3, t, ht, h4⟩ := hE a ha
-  obtain ⟨h5, h6⟩ := ZFSet.mem_sep.mp h3
-  exact ⟨t, ht, a, h5, h4, h6, r', h1.mem_left, h1, h2⟩
-
 variable {M : CTM.{u}} {B X : ZFSet.{u}}
 
 /-- **Forcings with fusion** and finitely many pieces have the one-step preservation property for
@@ -424,21 +400,7 @@ theorem preservesLines_of_fusing {Q : ForcingPoset M.carrier} (h : Fusing M.carr
     have hE : pieceSet Q K I D ∈ N := sep_mem_model hm hP (by bdef hne)
     obtain ⟨i, ⟨c, hcN, hcD, hc⟩, -⟩ := R.task _ _ (full_mem_fusionTasks A h hP hE
       fun m r hr ↦ exists_pieceSet h (hm.trans hD) hden m hr)
-    obtain ⟨hcP, hc'⟩ := ZFSet.mem_sep.mp hcD
-    obtain ⟨t, ht, a, haP, ha, had, r, -, hrv, hra⟩ :=
-      hc' v hv.mem_left (hv.trans ((hqp _).trans hc))
-    have htN := hIN t ht
-    obtain ⟨a', ha'N, ha'⟩ := hm.pick (sep_mem_model hm hP (R := fun a ↦
-      ZFSet.pair t (ZFSet.pair a c) ∈ K) (by bdef hne)) ⟨a, ZFSet.mem_sep.mpr ⟨haP, ha⟩⟩
-    obtain rfl := h.func _ _ _ _ ha (ZFSet.mem_sep.mp ha').2
-    obtain ⟨d, hdN, hd⟩ := hm.pick (sep_mem_model hm hD (R := fun d ↦ ZFSet.pair a d ∈ Q.le)
-      (by bdef hne)) (by
-        obtain ⟨d, hd, h1⟩ := had
-        exact ⟨d, ZFSet.mem_sep.mpr ⟨hd, h1⟩⟩)
-    obtain ⟨hdD, hd⟩ := ZFSet.mem_sep.mp hd
-    have hd : Q.Le a d := hd
-    have hra : Q.Le r a := hra
-    exact ⟨d, ZFSet.mem_inter.mpr ⟨hdD, hdN⟩, r, hra.mem_left, hrv, hra.trans hd⟩
+    exact h.predense_trace hm hP hl hK hIN hD hcN hcD v (hv.trans ((hqp _).trans hc))
   · -- The tables in the submodel.
     have hUV := hm.trans hU
     have hUs := strong_forced h hst hUV hfull.table

@@ -83,6 +83,6 @@ theorem mem_targets : T ∈ targets P ↔ T ∈ trees M.carrier ∧
 
 /-- The canonical target family satisfies the hypotheses for simultaneous marking. -/
 theorem sound (hc : HasCCC M.carrier P) : Sound P (targets P) :=
-  ⟨targets_mem P, ZFSet.sep_subset, hc, fun _ hg _ h ↦ (mem_targets.mp h).2 _ hg⟩
+  ⟨targets_mem P, ZFSet.sep_subset, hc⟩
 
 end TopologyByExample.Forcing.CaptureMarks

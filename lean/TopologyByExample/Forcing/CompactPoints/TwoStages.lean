@@ -14,7 +14,8 @@ import TopologyByExample.Forcing.CompactPoints.Preserve
 /-!
 # Free sequences from two consecutive stages
 
-We consider an iteration with the isomorphism condition and small conditions.
+We consider an iteration of proper posets with small conditions, the `ℵ₂`-chain condition
+and CH at all proper initial stages.
 
 * `ChosenAt S β E`: the iterand of `S` at the stage `β` is a copy of the order given by the
   choice `E`.
@@ -27,8 +28,8 @@ We consider an iteration with the isomorphism condition and small conditions.
   the relation of being far which it describes has a free sequence in the last model.
 * `chosenAt_withFree`: the iterands of `withFree B A` at the remaining stages.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -119,10 +120,32 @@ theorem KeepsRealsAt.reals_succ {β : ZFSet.{u}} (h : KeepsRealsAt S β)
   rw [CTM.eq_of_carrier_eq he]
   exact h hβ _ (generic_upTo hG hβ) H hH
 
-variable {B : FarRelationRows.Book M} (hAll : AllPic S) (hGCH : GCHIn M.carrier)
+variable {B : FarRelationRows.Book M} (hAll : CHStages S) (hGCH : GCHIn M.carrier)
   (hSm : (full S).P ⊆ PartitionForcing.Small M.carrier)
 
 include hAll hGCH hSm
+
+/-- The chosen iterand makes the formula true with a fixed ground parameter. -/
+theorem stage_makes_with {Ψ : Set ZFSet.{u} → ZFSet.{u} → Prop}
+    (hΨ : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ Ψ T (ρ 0)) {s : ZFSet.{u} → ZFSet.{u}}
+    (hs : ∀ β ∈ M.carrier, s β ∈ M.carrier)
+    (hsd : DefinablePred M.carrier fun ρ ↦ ρ 0 = s (ρ 1)) {β z : ZFSet.{u}}
+    (hz : z ∈ M.carrier) (hE : ChosenAt S β (choiceWith hΨ B hs hsd hz))
+    (hβ : β ∈ aleph2In M.carrier) (hβs : insert β β ∈ aleph2In M.carrier) {x : ZFSet.{u}}
+    (hx : ZFSet.pair (ZFSet.pair z
+      (powersetIn (stage hG hβ).carrier ZFSet.omega)) (decodeRel (stage hG hβ).carrier
+        (ZFSet.sUnion (s β)) (val (upTo (S := S) β G) (guessName B (ZFSet.sUnion (s β))
+          (poset (S := S) hβ).P))) = x)
+    (hQ : ∃ Q, GoodPoset (stage hG hβ) Q ∧ ∀ H (hH : IsGeneric Q H),
+      Ψ ((stage hG hβ).extend Q hH).carrier x) : Ψ (stage hG hβs).carrier x := by
+  subst hx
+  obtain ⟨hcc, hsm, hpw, -, -, h2⟩ :=
+    stage_facts_of_chStages hAll hGCH hSm hβ (generic_upTo hG hβ)
+  obtain ⟨H, hH, he⟩ := hE.exists_extend hG hβ hβs
+  obtain ⟨Q, hQ, hQh⟩ := hQ
+  rw [he]
+  exact choiceWith_of_poset hΨ B hs hsd (trans aleph2In_mem hβ) _ rfl (generic_upTo hG hβ)
+    hz hcc hsm hpw h2 Q hQ.small hQ.pic hQ.totallyProper hQh hH
 
 /-- **A formula becomes true.** If the iterand makes `Ψ` true for the relation guessed at an
 earlier stage, and some good poset does so, then `Ψ` is true in the next model. -/
@@ -138,13 +161,10 @@ theorem stage_makes {Ψ : Set ZFSet.{u} → ZFSet.{u} → Prop}
           (poset (S := S) hβ).P))) = x)
     (hQ : ∃ Q, GoodPoset (stage hG hβ) Q ∧ ∀ H (hH : IsGeneric Q H),
       Ψ ((stage hG hβ).extend Q hH).carrier x) : Ψ (stage hG hβs).carrier x := by
-  subst hx
-  obtain ⟨hcc, hsm, hpw, -, h1, h2⟩ := stage_facts hAll hGCH hSm hβ (generic_upTo hG hβ)
-  obtain ⟨H, hH, he⟩ := hE.exists_extend hG hβ hβs
-  obtain ⟨Q, hQ, hQh⟩ := hQ
-  rw [he]
-  exact choiceAt_of_poset hΨ B hs hsd (trans aleph2In_mem hβ) _ rfl (generic_upTo hG hβ) hcc hsm
-    hpw h1 h2 Q hQ.small hQ.pic hQ.totallyProper hQh hH
+  obtain ⟨-, -, -, -, h1, -⟩ :=
+    stage_facts_of_chStages hAll hGCH hSm hβ (generic_upTo hG hβ)
+  rw [h1] at hx
+  exact stage_makes_with hG hAll hGCH hSm hΨ hs hsd aleph1In_mem hE hβ hβs hx hQ
 
 /-- **The guess at later stages.** The relation guessed at the stage `α` is the same in the models
 of all later stages. -/
@@ -154,10 +174,9 @@ theorem decode_later {α β : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (hβ 
       (guessName B α (poset (S := S) hβ).P)) =
     decodeRel (stage hG hα).carrier α (val (upTo (S := S) α G)
       (guessName B α (poset (S := S) hα).P)) := by
-  have hCH := gchIn_implies_chIn hGCH
   obtain ⟨c, hc, ⟨hcf, hcs⟩, hcl⟩ := exists_list_of_small hGCH B.W_mem B.listing B.e_mem B.pairing
     hSm
-  obtain ⟨ν, -, -, hν, -⟩ := exists_guessing_relations hAll hCH B.g_mem B.guessing B.e_mem
+  obtain ⟨ν, -, -, hν, -⟩ := exists_guessing_relations_of_chStages hAll B.g_mem B.guessing B.e_mem
     B.pairing hc hcf hcs B.i_mem B.tripling
   have hv {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In M.carrier) (h : α ⊆ γ) :
       val (upTo (S := S) γ G) (guessName B α (poset (S := S) hγ).P) =
@@ -214,9 +233,12 @@ theorem hasFreeSequenceOver_of_chosenAt {α β γ δ : ZFSet.{u}} (hα' : α ∈
     subst hδ
     have h := h₁.keepsRealsAt ((supplies_choiceAt _ B hs hsd).mono fun _ _ h ↦ h.2)
     exact (h.reals_succ hG hs3 hs4).trans hr3
-  obtain ⟨-, -, -, -, h10, -⟩ := stage_facts hAll hGCH hSm hα' (generic_upTo hG hα')
-  obtain ⟨-, -, hpw3, hCH3, h13, -⟩ := stage_facts hAll hGCH hSm hs3 (generic_upTo hG hs3)
-  obtain ⟨-, -, hpw4, -, h14, -⟩ := stage_facts hAll hGCH hSm hs4 (generic_upTo hG hs4)
+  obtain ⟨-, -, -, -, h10, -⟩ :=
+    stage_facts_of_chStages hAll hGCH hSm hα' (generic_upTo hG hα')
+  obtain ⟨-, -, hpw3, hCH3, h13, -⟩ :=
+    stage_facts_of_chStages hAll hGCH hSm hs3 (generic_upTo hG hs3)
+  obtain ⟨-, -, hpw4, -, h14, -⟩ :=
+    stage_facts_of_chStages hAll hGCH hSm hs4 (generic_upTo hG hs4)
   have he3 : aleph1In (stage hG hs3).carrier = aleph1In (stage hG hα').carrier := h13.trans h10.symm
   have he4 : aleph1In (stage hG hs4).carrier = aleph1In (stage hG hα').carrier := h14.trans h10.symm
   have hm3 := stage_mono hG hα' hs3 hαγ

@@ -73,8 +73,7 @@ posets and Souslin trees, and the posets for codes. -/
   IsIterand F N hN Q ∨ ∃ (c g : ZFSet.{u}) (hc : c ∈ N.carrier) (hg : g ∈ N.carrier),
     Q = K.clubPoset N.carrier hN hc hg
 
-variable {F K} {S : CSIterSpec M (aleph2In M.carrier)} {U : ZFSet.{u} → Set ℕ} {s : ZFSet.{u}}
-  {hs : Width M.carrier Num.s' s}
+variable {F K} {S : CSIterSpec M (aleph2In M.carrier)} {U : ZFSet.{u} → Set ℕ}
 
 /-- The conditions of all iterands are subsets of one set of the ground model. -/
 theorem exists_base (F : SplittingPoset M) (K : ClubData M.carrier) : ∃ A ∈ M.carrier,
@@ -86,13 +85,12 @@ theorem exists_base (F : SplittingPoset M) (K : ClubData M.carrier) : ∃ A ∈ 
   rcases hQ with hQ | ⟨c, g, hc, hg, rfl⟩
   · exact SuppliedRates.subset_base h1 hQ hp
   · obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s
-    obtain ⟨s, hs⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s'
     exact fun z hz ↦ ZFSet.mem_union.mpr (.inl (ZFSet.mem_union.mpr (.inl
-      (Params.full_sub ((K.described hσ hs).poset_subset N.carrier hN hc hg p hp hz)))))
+      (Params.full_sub ((K.described hσ).poset_subset N.carrier hN hc hg p hp hz)))))
 
 /-- **All iterands have the one-step property for the tests with values of the ground model.** -/
 theorem exists_values_step (hM : IsMeasured M U K.D) (hU : K.Shuns U)
-    (hF : F.E = fullDescribed K.D hs) :
+    (hF : F.E = fullDescribed K.D) :
     ∃ z₀ ∈ M.carrier, ∀ (N : CTM.{u}) (hMN : M.carrier ⊆ N.carrier),
       aleph1In N.carrier = aleph1In M.carrier → K.Avoids N.carrier →
         ∀ δ ∈ aleph1In M.carrier, ∀ l ∈ M.carrier, IsRegularCardinalIn N.carrier l →
@@ -109,7 +107,7 @@ theorem exists_values_step (hM : IsMeasured M U K.D) (hU : K.Shuns U)
   · exact MeasuredModel.oneStepR_mono (h₂ N hMN h1 hav δ hδ l (hMN hl) hreg h1' hc hg hp) snd_mem
 
 /-- **All iterands have the one-step property for all points.** -/
-theorem exists_points_step (hM : IsMeasured M U K.D) (hF : F.E = fullDescribed K.D hs) :
+theorem exists_points_step (hM : IsMeasured M U K.D) (hF : F.E = fullDescribed K.D) :
     ∃ z₀ ∈ M.carrier, ∀ (N : CTM.{u}) (hMN : M.carrier ⊆ N.carrier),
       aleph1In N.carrier = aleph1In M.carrier → K.Avoids N.carrier → ∀ l ∈ M.carrier,
         IsRegularCardinalIn N.carrier l → aleph1In N.carrier ∈ l →
@@ -145,7 +143,7 @@ variable {G : Set ZFSet.{u}}
 
 /-- **The splitting number after the iteration.** -/
 theorem splittingNumberEqAleph1In_of_clubStages (hM : IsMeasured M U K.D) (hU : K.Shuns U)
-    (hF : F.E = fullDescribed K.D hs) (hprop : CSIterAllProper M S) (hS : ClubStages F K S)
+    (hF : F.E = fullDescribed K.D) (hprop : CSIterAllProper M S) (hS : ClubStages F K S)
     (hav : AvoidsAlong K S) (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
   obtain ⟨A, hA, hAs⟩ := exists_base F K
@@ -168,7 +166,7 @@ theorem splittingNumberEqAleph1In_of_clubStages (hM : IsMeasured M U K.D) (hU : 
 /-- **Borel's conjecture after an iteration with further iterands.** The iterands which are not of
 the given kind have the Laver property, and their conditions are subsets of a fixed set. -/
 theorem borelIn_of_clubStages_or {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hCH : CHIn M.carrier)
-    (hM : IsMeasured M U K.D) (hF : F.E = fullDescribed K.D hs) (hAll : AllPic S)
+    (hM : IsMeasured M U K.D) (hF : F.E = fullDescribed K.D) (hAll : AllPic S)
     (hlav : LaverStages S) (hS : ∀ γ (hγ : γ ∈ aleph2In M.carrier) L
       (hL : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) L),
         IsClubIterand F K (M.extend _ hL) (subset_genericExtension _ hL.one_mem)
@@ -197,7 +195,7 @@ theorem borelIn_of_clubStages_or {B : ZFSet.{u}} (hB : B ∈ M.carrier) (hCH : C
 
 /-- **Borel's conjecture after the iteration.** -/
 theorem borelIn_of_clubStages (hCH : CHIn M.carrier) (hM : IsMeasured M U K.D)
-    (hF : F.E = fullDescribed K.D hs) (hAll : AllPic S) (hlav : LaverStages S)
+    (hF : F.E = fullDescribed K.D) (hAll : AllPic S) (hlav : LaverStages S)
     (hS : ClubStages F K S) (hav : AvoidsAlong K S)
     (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     BorelIn (M.extend _ hG).carrier :=

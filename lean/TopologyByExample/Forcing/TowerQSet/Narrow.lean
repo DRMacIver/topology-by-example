@@ -57,8 +57,9 @@ theorem narrow_of_countableTraces {B : Book M} {A β : ZFSet.{u}} (hA : A ∈ M.
     (htr : CountableTraces (aleph1In M.carrier) (B.rel hβ (B.res G β)))
     (h : Narrow (M.extend _ hK).carrier A (aleph1In M.carrier)) :
     Narrow (M.extend _ hG).carrier A (aleph1In M.carrier) :=
-  narrow_step M B.mem B.func hA hβ _ hgood hG hK (robust_of_countableTraces M B.mem B.func hβ hgood
-    hK htr (subset_genericExtension _ hK.one_mem hA) h)
+  narrow_step M B.mem B.func hA hβ (B.index_succ hβ) hgood hG hK
+    (robust_of_countableTraces M B.mem B.func hβ hgood hK htr
+      (subset_genericExtension _ hK.one_mem hA) h)
 
 section Sources
 

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.HittingPrinciples
 public import TopologyByExample.Theorems.UniverseProperties.AlphaHittingFamilies
 import TopologyByExample.Theorems.MengerNotHurewicz
 import TopologyByExample.Theorems.SplittingCategory
@@ -25,8 +26,8 @@ the digit one at a given place. Along `X` these strings then converge, to one se
 `p`, and there is a sequence `z` different from all the limits. The initial segments of `z` with
 length in `X` form an infinite set almost disjoint from the sets given by the functions `p`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -199,6 +200,22 @@ private theorem exists_almostDisjoint_follow {I : Type} (hI : #I < splittingNumb
   have h7 := h3 q hkq
   rw [bit_seg z h6, hjuniq h1 h2, h4 hn] at h7
   exact hq h7
+
+/-- Small hitting subfamilies imply `𝔰 = ℵ₁`. -/
+theorem SmallHittingSubfamilies.splittingNumber_eq (h : SmallHittingSubfamilies) :
+    splittingNumber = ℵ₁ := by
+  refine le_antisymm (h.le_of_omegaHitting (H := fun f ↦ follow (steps f)) ?_ ?_)
+    aleph_one_le_splittingNumber
+  · intro Y hY
+    obtain ⟨f, hf⟩ := exists_follow Y hY
+    exact ⟨_, mem_range_self f, hf f Filter.EventuallyLE.rfl⟩
+  · intro I hi f
+    exact exists_almostDisjoint_follow hi (fun i ↦ steps (f i))
+      (fun _ ↦ strictMono_steps _) fun _ ↦ rfl
+
+/-- The splitting bound for small `ω`-hitting subfamilies. -/
+theorem SmallHitting.splittingNumber_eq (h : SmallHitting) : splittingNumber = ℵ₁ :=
+  h.smallHittingSubfamilies.splittingNumber_eq
 
 /-- If `𝔟 ≤ 𝔰` then some countable space has the property `α₂` but not `α₁`. -/
 theorem exists_two_not_one_of_boundingNumber_le_splittingNumber

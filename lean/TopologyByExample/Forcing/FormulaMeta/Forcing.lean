@@ -32,11 +32,44 @@ generic extension `V`. The result belongs to `P.completion`.
 
 The syntax elaborates to the ordinary named-parameter API. The tactic
 `uform_auto` checks definability. Supply parameters explicitly as names,
-even for ground sets.
+even for ground sets. Use `simp only [forcing_simps]` to reduce evaluations of the
+environment of names. For a predicate already expressed as a bounded formula,
+`ForcingPoset.cone_of_bounded` accepts the corresponding list of names directly.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/
+
+public section
+
+universe u
+
+namespace TopologyByExample.Forcing
+
+variable {M : CTM.{u}} {P : ForcingPoset M.carrier} {G : Set ZFSet.{u}}
+
+namespace ForcingPoset.Name
+
+@[simp, forcing_simps]
+theorem env_zero (σ : P.Name) (l : List P.Name) : env (σ :: l) 0 = σ := rfl
+
+@[simp, forcing_simps]
+theorem env_succ (σ : P.Name) (l : List P.Name) (i : ℕ) :
+    env (σ :: l) (i + 1) = env l i := rfl
+
+end ForcingPoset.Name
+
+open ForcingPoset in
+/-- Apply the forcing theorem to a bounded formula in a finite list of named arguments. -/
+theorem ForcingPoset.cone_of_bounded (P : ForcingPoset M.carrier) (l : List P.Name)
+    {R : (ℕ → ZFSet.{u}) → Prop} (h : PureDelta0 R) (hg : IsGeneric P G) :
+    R (fun i ↦ (Name.env l i).eval hg) →
+      ∃ c ∈ G, ∀ H, ∀ hh : IsGeneric P H, c ∈ H → R (fun i ↦ (Name.env l i).eval hh) :=
+  P.on_cone (Name.env l) _ (FormulaMeta.pureFormula_toUniform h.toPureFormula) hg
+
+end TopologyByExample.Forcing
+
+end
 
 public meta section
 

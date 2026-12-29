@@ -84,7 +84,8 @@ theorem path (hm : s.CanMove) (h : s.State ha g p A) :
     obtain ⟨D, hD, heq⟩ := hx'.restrict hy hab had
     exact ⟨_, (he _).mpr ⟨_, hb, _, _, _, rfl, hD⟩, hx'.move hD hv hj hz hab hjb hq hl heq⟩
   obtain ⟨F, hf, r, v, hf', hr, he₀, hm', hc'⟩ :=
-    NoNewReals.exists_graph_run hs h₀ hu hc (ZFSet.pair_mem_prod.mpr ⟨ha, hz⟩) (move_def P ho) ht
+    TransitiveModel.exists_graph_run hs h₀ hu hc (ZFSet.pair_mem_prod.mpr ⟨ha, hz⟩)
+      (move_def P ho) ht
   choose i hi g' p' A' hr' hg using fun m ↦ (he _).mp (hr m)
   have hstep (m : ℕ) := s.step hv (hi m) (hi (m + 1)) (by
     have hd := hm' m

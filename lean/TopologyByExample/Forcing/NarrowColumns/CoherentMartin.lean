@@ -79,21 +79,13 @@ theorem RowsFor.martin_tree (hW : W = aleph1In N) (hS : S ∈ N)
   · obtain ⟨x, hx, he⟩ := hit a ha
     exact ⟨x, sub hx, he⟩
 
-variable {M : CTM.{u}} {I : FSFrame M.carrier} {book raw : ZFSet.{u}}
+variable {M : CTM.{u}} {I : FSFrame M.carrier} {book : ZFSet.{u}}
   {hb : book ∈ M.carrier} {hbf : ZFSet.IsFunc I.L I.names book}
-
-theorem TreeBook.policy [I.AllPreorders] (h : TreeBook I S hb hbf raw)
-    (hW : I.W = aleph1In M.carrier) :
-    Policy I hb hbf raw (TreeAccept S I.W) :=
-  ⟨(h.toBook hW).ccc, fun α hα ↦ (h α hα).1, fun _ ↦ (h.toBook hW).good,
-    fun α hα K hK ha ↦ (((h α hα).2 K hK).resolve_right fun hn ↦ hn.1 ha).2⟩
 
 theorem reflects_tree (hl : Long I) {G : Set ZFSet.{u}}
     (hG : IsGeneric (I.poset book hb hbf I.L (ZFSet.mem_insert _ _)) G) :
-    Reflects I hb hbf hG (TreeAccept S I.W) := by
-  intro R _ _ h
-  obtain ⟨β, hβ⟩ := (ZFSet.eq_empty_or_nonempty I.L).resolve_left hl.lim.2.1
-  exact ⟨β, hβ, fun _ hα _ ↦ h.restrict (I.stage_subset_final hb hbf hα hG)⟩
+    Reflects I hb hbf hG (TreeAccept S I.W) :=
+  reflects_test (A := fun N R ↦ Linked N S I.W R) hl hG fun hs h A ha ↦ h A (hs ha)
 
 end TopologyByExample.Forcing.Tall
 

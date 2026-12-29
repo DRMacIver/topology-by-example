@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.CanjarIteration.Bounding
 public import TopologyByExample.Forcing.HechlerIteration.Poset
 public import TopologyByExample.Forcing.HechlerSouslin.Trees
 public import TopologyByExample.Forcing.JointProfiles.Values
+public import TopologyByExample.Forcing.Preservation.Continuum
 public import TopologyByExample.Forcing.RandomEscape.Decide
 public import TopologyByExample.Forcing.RandomEscape.Evaluation
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
@@ -18,6 +19,7 @@ import TopologyByExample.Forcing.CoherentTree.Models
 import TopologyByExample.Forcing.HechlerIteration.Preserve
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerSouslin.Model
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.RandomExtension.Borel
 import TopologyByExample.Forcing.SouslinExtension.Models
 import TopologyByExample.Forcing.Universe.AllLargePower
@@ -44,17 +46,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open TransitiveModel UniverseProfile
-
-/-- A small ccc extension of a model of CH in which CH fails satisfies `𝔠 = ℵ₂`. -/
-theorem continuumEqAleph2In_of_ccc {M : CTM.{u}} (hCH : CHIn M.carrier)
-    {P : ForcingPoset M.carrier} (hccc : HasCCC M.carrier P)
-    (hP : HasInjectionIn M.carrier P.P (aleph2In M.carrier)) {G : Set ZFSet.{u}}
-    (hG : IsGeneric P G) (h : ¬ CHIn (M.extend P hG).carrier) :
-    ContinuumEqAleph2In (M.extend P hG).carrier :=
-  ⟨hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem h,
-    (ccc_aleph2In_eq M P hccc hG).symm ▸
-      ch_ccc_powerset_omega_bound M P hccc aleph2In_mem (omega_subset_alephNatIn 2)
-        (hasInjectionIn_funsIn_omega_aleph2_of_ch hCH) hP hG⟩
 
 /-! ### Random forcing -/
 
@@ -83,13 +74,11 @@ theorem exists_fsRandom_tree (power : Bool) :
     fun h ↦ hd (chIn_implies_dominatingNumberEqAleph1In h)
   obtain ⟨N, hN, h⟩ := hM.exists_withTree_of_ccc hccc hasInjectionIn_fsDomain_aleph2 hG hc
     (fun _ hT hTS ↦ fsRandom_preserves_binarySouslinTree M hb hbf hst hκ hG hT hTS)
-    (.of_large (iff_of_true rfl (fsRandom_splittingNumberEqAleph1In M hCH hb hbf he hw hG))
-      (iff_of_false Bool.false_ne_true (not_not_intro hbd))
-      (iff_of_true rfl
-        (fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG))
-      (iff_of_true rfl
-        (fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hw hgd hi hif his hG)) hd
-      (not_borelIn_of_boundingNumberEqAleph1In hbd)) (by simp) (by simp)
+    (.of_iteratedRandom
+      (fsRandom_splittingNumberEqAleph1In M hCH hb hbf he hw hG) hbd
+      (fsRandom_not_meagreCoveringEqAleph1In M hb hbf hef hw hgd hi hif his hG)
+      (fsRandom_not_meagreUniformityEqAleph1In M hb hbf hef hw hgd hi hif his hG))
+    (by simp) (by simp)
   exact ⟨M, b', i, ⟨hi, hif, his⟩, G, hG, N, hM, hc, hN, h⟩
 
 /-! ### Hechler forcing -/
@@ -136,12 +125,9 @@ theorem exists_hechler_tree (power : Bool) :
   obtain ⟨N, hN, h⟩ := hM.exists_withTree_of_ccc hccc hasInjectionIn_fsDomain_aleph2 hG hc
     (fun T hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
       (fun β hβ _ Gβ hGβ ↦ ((hbook β hβ).choose_spec Gβ hGβ).1) hκ hG hT hTS)
-    (.of_large (iff_of_true rfl
-        (hsplit.splittingNumberEqAleph1In (subset_genericExtension P hG.one_mem hA)))
-      (iff_of_true rfl hB) (iff_of_true rfl hC)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hB))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hB)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hC)) (by simp) (by simp)
+    (.of_hechler
+      (hsplit.splittingNumberEqAleph1In (subset_genericExtension P hG.one_mem hA)) hB hC)
+    (by simp) (by simp)
   exact ⟨M, b, hb, hbf, G, hG, N, hM, hbook, hc, hN, h⟩
 
 /-! ### Large splitting number and small bounding number -/
@@ -188,10 +174,7 @@ theorem exists_canjar_tree (power : Bool) :
     (fun T hT hTS ↦ fsIter_sigmaCentred_preserves_binarySouslinTree M hb hbf
       (fun β hβ _ Gβ hGβ ↦ (CanjarIteration.stageGood M hb hbf hβ (hstage β hβ)).choose_spec Gβ hGβ)
       hκ hG hT hTS)
-    (.of_large (iff_of_false Bool.false_ne_true hs)
-      (iff_of_false Bool.false_ne_true (not_not_intro hbd)) (iff_of_true rfl hC)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_splittingNumberEqAleph1In hs)) hd
-      (not_borelIn_of_boundingNumberEqAleph1In hbd)) (by simp) (by simp)
+    (.of_canjar hs hbd hC) (by simp) (by simp)
   exact ⟨M, B, b, hb, hbf, G, hG, N, hM, hB, hinc, hU, hstage, hc, hN, h⟩
 
 /-! ### Models of forms of Martin's axiom -/

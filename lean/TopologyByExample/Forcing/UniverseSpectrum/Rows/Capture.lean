@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.AddOmegaOne.Bounds
 public import TopologyByExample.Forcing.Boolean.Lottery.Selection
 public import TopologyByExample.Forcing.Boolean.Steps
+public import TopologyByExample.Forcing.Capture.Models.Result
 public import TopologyByExample.Forcing.UniverseSpectrum.Rows.PowerBase
 import TopologyByExample.Forcing.Capture.Mixed.Final.Models
 import TopologyByExample.Forcing.Capture.Models.QSetNoTree
@@ -128,11 +129,10 @@ private theorem strict_of_ch_change {M N : CTM.{u}} (hM : CHIn M.carrier)
 of `2^ℵ₁ > 𝔠`. The change in CH witnesses strictness. -/
 theorem uniform_of_powerBase {x : Pattern} {sh : Bool}
     (build : ∀ {M : CTM.{u}}, PowerBase M → ∃ N : CTM.{u},
-      (x.ordinary true sh).Holds N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
-        Nonempty (M.History N)) (power : Bool) :
+      CaptureResult M N (x.ordinary true sh)) (power : Bool) :
     UniformlyPresented.{u} (x.ordinary power sh) := by
   refine builds_powerBase.trans (CTM.Builds.of_history (fun M _ ↦ byRequests _ M) fun M hM ↦ ?_)
-  obtain ⟨N, h, hc, ⟨t⟩⟩ := build hM
+  obtain ⟨N, h, ⟨t⟩, hc, -, -⟩ := build hM
   have key {K : CTM.{u}} (hK : (x.ordinary power sh).Holds K.carrier) (t : M.History K) :
       ∃ K : CTM.{u}, M.carrier ⊂ K.carrier ∧ (x.ordinary power sh).Holds K.carrier ∧
         Nonempty (M.History K) :=
@@ -147,11 +147,11 @@ which CH fails. -/
 theorem uniform_of_smallDiamond {v : UniverseProfile} (hc : v.ch = false)
     (build : ∀ {M : CTM.{u}}, DiamondIn M.carrier →
       HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier)) (aleph2In M.carrier) →
-      ∃ N : CTM.{u}, v.Holds N.carrier ∧ Nonempty (M.History N)) :
+      ∃ N : CTM.{u}, CaptureResult M N v) :
     UniformlyPresented.{u} v := by
   refine builds_smallDiamondBase.trans (CTM.Builds.of_history (fun M _ ↦ byRequests _ M) ?_)
   rintro M ⟨hCH, hD, hp⟩
-  obtain ⟨N, hv, ⟨t⟩⟩ := build hD hp
+  obtain ⟨N, hv, ⟨t⟩, -, -, -⟩ := build hD hp
   exact ⟨_, strict_of_ch_change hCH (fun h ↦ Bool.false_ne_true (hc.symm.trans (hv.ch.mpr h)))
     t.subset, hv, ⟨t⟩⟩
 

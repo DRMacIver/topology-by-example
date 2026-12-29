@@ -62,8 +62,7 @@ theorem exists_measuredSplitting_of {M : CTM.{u}} {x : ZFSet.{u}}
       (h : ∀ j, Uniform (Num.P j) (labels j) (patt j) j (r j)),
       D.r = r ∧ D.N = labels ∧ D.sys ≍ measuredSystem h ∧ D.sys.Thins ∧ TreeFacts D ∧ D.x = x ∧
         ∃ F : SplittingPoset M, F.𝒲 = widths M.carrier ∧ F.𝓑 = CreatureQSet.Bound M.carrier ∧
-          F.x = x ∧ ∃ (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s),
-            F.E = fullDescribed D hs := by
+          F.x = x ∧ F.s' = D.guardWidth ∧ F.E = fullDescribed D := by
   obtain ⟨D, r, h, h1, h2, h3, rfl⟩ := exists_measuredParams_of hx hav
   exact ⟨D, r, h, h1, h2, h3, System.Thins.of_heq (thins_measuredSystem h) h1 h2 h3,
     treeFacts D, rfl, exists_splittingPoset_fullDescribed (treeFacts D)⟩
@@ -74,8 +73,7 @@ theorem exists_measuredSplitting {M : CTM.{u}} (hCH : CHIn M.carrier) :
       (h : ∀ j, Uniform (Num.P j) (labels j) (patt j) j (r j)),
       D.r = r ∧ D.N = labels ∧ D.sys ≍ measuredSystem h ∧ D.sys.Thins ∧ TreeFacts D ∧
         ∃ F : SplittingPoset M, F.𝒲 = widths M.carrier ∧ F.𝓑 = CreatureQSet.Bound M.carrier ∧
-          F.x = D.x ∧ ∃ (s : ZFSet.{u}) (hs : Width M.carrier Num.s' s),
-            F.E = fullDescribed D hs := by
+          F.x = D.x ∧ F.s' = D.guardWidth ∧ F.E = fullDescribed D := by
   obtain ⟨D, r, h, h1, h2, h3⟩ := exists_measuredParams hCH
   exact ⟨D, r, h, h1, h2, h3, System.Thins.of_heq (thins_measuredSystem h) h1 h2 h3,
     treeFacts D, exists_splittingPoset_fullDescribed (treeFacts D)⟩

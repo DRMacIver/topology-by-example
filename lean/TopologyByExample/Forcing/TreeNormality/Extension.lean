@@ -22,8 +22,8 @@ the model `W` is. The other theorems give extensions of this kind which have the
 by the invariants of `W`: if `W` has two Souslin trees whose product is ccc, and if `W` is the last
 model of an iteration which preserves Souslin trees.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -83,47 +83,37 @@ theorem not_closedPartitionIn (h : TreeExtension W N) (ha : Avoiding W.carrier) 
   cases h with
   | mk hS hT hG => exact ha.not_closedPartitionIn W hS hT hG
 
-end TreeExtension
+/-- The common profile facts, even when no Souslin tree survives. -/
+theorem branchProperties (h : TreeExtension W N) : BranchProperties W.carrier N.carrier := by
+  cases h with
+  | mk hS hT hG => exact BranchProperties.of_generic W hS hT hG
 
-/-- Forcing with one of two Souslin trees whose product is ccc removes the uncountable
-`Q`-sets, and changes none of the other properties of the profile. -/
-private theorem removesQSets_extend (W : CTM.{u}) {S T : ZFSet.{u}} (hS : S ∈ W.carrier)
-    (hT : T ∈ W.carrier) (hSS : IsBinarySouslinTreeIn W.carrier S)
-    (hTT : IsBinarySouslinTreeIn W.carrier T)
-    (hc : HasCCC W.carrier (prodPoset (souslinTreePoset S hS hSS)
-      (souslinTreePoset T hT hTT)))
-    {G : Set ZFSet.{u}} (hG : IsGeneric (souslinTreePoset S hS hSS) G) :
-    RemovesQSets W.carrier (W.extend _ hG).carrier where
-  ch := souslinTree_chIn_iff W hS hSS hG
-  power := souslinTree_powerAleph1EqContinuumIn_iff W hS hSS hG
-  splitting := souslinTree_splittingNumberEqAleph1In_iff W hS hSS hG
-  tower := souslinTree_towerNumberEqAleph1In W hS hSS hG
-  bounding := souslinTree_boundingNumberEqAleph1In_iff W hS hSS hG
-  dominating := souslinTree_dominatingNumberEqAleph1In_iff W hS hSS hG
-  covering := souslinTree_meagreCoveringEqAleph1In_iff W hS hSS hG
-  uniformity := souslinTree_meagreUniformityEqAleph1In_iff W hS hSS hG
-  noQSet := souslinTree_not_existsQSetIn W hS hSS hG
-  not_borel := fun h h' ↦ h (borelIn_of_souslinTree W hS hSS hG h')
-  borel := fun hb h ↦ souslinTree_borelIn W hS hSS hG h hb
-  souslin := ⟨T, subset_genericExtension _ hG.one_mem hT,
-    prod_souslinTreePoset_hasCCC_preserves_binarySouslinTree W _ hT hTT hc hG⟩
-  partition := souslinTree_closedPartitionIn W hS hSS hG
+/-- Transport the cardinal characteristics across a branch extension. When the
+dominating number is small, the avoidance property suffices for a negative
+partition value. -/
+theorem cell {v : UniverseProfile} (hWN : TreeExtension W N) (h : v.Cell W.carrier)
+    (hB : v.borel = true → v.largeBounding = true)
+    (hP : v.closedPartition = false → v.largeDominating = true ∨ Avoiding W.carrier) :
+    v.Cell N.carrier := by
+  have hN := hWN.branchProperties
+  refine h.of_branch hN hB fun hv ↦ ?_
+  obtain hd | ha := hP hv
+  · exact not_closedPartitionIn_of_not_dominatingNumberEqAleph1In fun h' ↦
+      h.largeDominating.mp hd (hN.dominating.mp h')
+  · exact hWN.not_closedPartitionIn ha
+
+end TreeExtension
 
 namespace UniverseProfile
 
 variable {power s b d c n B P : Bool}
 
-/-- The profile of an extension by a Souslin tree. -/
+/-- The profile of a branch extension in which another tree survives. -/
 private theorem holds_of_treeExtension {W N : CTM.{u}} (hWN : TreeExtension W N)
     (hN : RemovesQSets W.carrier N.carrier) (h : (withTree power s b d c n B P).Cell W.carrier)
     (hB : B = true → b = true) (hP : P = false → d = true ∨ Avoiding W.carrier) :
-    (withTree power s b d c n B P).Holds N.carrier := by
-  refine (h.removesQSets hN hB fun hv ↦ ?_).holds hN.souslin hN.noQSet
-    (tower hN.noQSet) rfl rfl rfl rfl
-  obtain hd | ha := hP hv
-  · exact not_closedPartitionIn_of_not_dominatingNumberEqAleph1In fun h' ↦
-      h.largeDominating.mp hd (hN.dominating.mp h')
-  · exact hWN.not_closedPartitionIn ha
+    (withTree power s b d c n B P).Holds N.carrier :=
+  (hWN.cell h hB hP).holds hN.souslin hN.noQSet (tower hN.noQSet) rfl rfl rfl rfl
 
 /-- A model with a pair of Souslin trees whose product is ccc has an extension by a Souslin tree
 with the profile of its cell. -/
@@ -134,7 +124,7 @@ theorem exists_treeExtension_of_pair (W : CTM.{u})
   obtain ⟨S, T, hS, hT, hSS, hTT, hc⟩ := hT
   obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨_, .mk hS hSS hG,
-    holds_of_treeExtension (.mk hS hSS hG) (removesQSets_extend W hS hT hSS hTT hc hG) h hB hP⟩
+    holds_of_treeExtension (.mk hS hSS hG) (RemovesQSets.of_pair W hS hSS hG hT hTT hc) h hB hP⟩
 
 /-- If a model splits with supports over a model with two Souslin trees whose product is ccc, it has
 an extension by a Souslin tree with the profile of its cell and splitting reals with
@@ -149,7 +139,7 @@ theorem exists_treeExtension_of_pairOver {M : Set ZFSet.{u}} [TransitiveModel M]
   obtain ⟨S, hSM, T, hSc, hS, hT, hSS, hTT, hc⟩ := hT
   obtain ⟨G, hG, -⟩ := exists_generic W (souslinTreePoset S hS hSS) (ForcingPoset.one_mem_P _)
   exact ⟨_, .mk hS hSS hG,
-    holds_of_treeExtension (.mk hS hSS hG) (removesQSets_extend W hS hT hSS hTT hc hG) h hB hP,
+    holds_of_treeExtension (.mk hS hSS hG) (RemovesQSets.of_pair W hS hSS hG hT hTT hc) h hB hP,
     hs.souslinTree W hMW h1 hSM hSc hS hSS hG⟩
 
 end UniverseProfile

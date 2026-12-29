@@ -12,18 +12,18 @@ public import TopologyByExample.Forcing.ProperModels.Assembly
 /-!
 # Splitting columns after countable support iterations
 
-Consider a countable support iteration of length `ω₂` over a model of CH whose iterands satisfy the
-isomorphism condition and are row preserving. In the last model let `F` be a free filter and `K` a
-dense family of infinite sets of naturals. At some stage the model `N` contains the trace `F'` of
-`F` and a part `K'` of `K` which is dense for the sets in `N`. If all sets in `N` which contain `A`
-belong to `F`, then `A` meets every set in `N` which is positive for `F'`. A sequence of sets in `N`
-with this property consists of members of `F'`, so some member of `K'` meets all of them. Row
-preserving iterations keep this property of `K'`, so for two sets `A` and `B` of the last model as
-above there is a member of `K'` which meets both in infinite sets. Hence the `ℵ₁` sets of naturals
-in `N` test `F` and `K`.
+Consider a countable support iteration of proper row preserving posets of length `ω₂` with the
+`ℵ₂`-chain condition and CH at all proper initial stages. Let `F` be a free filter and `K` a
+dense family of infinite sets of naturals in the last model. At some stage the model `N` contains
+the trace `F'` of `F` and a part `K'` of `K` which is dense for the sets in `N`. If all sets in
+`N` which contain `A` belong to `F`, then `A` meets every set in `N` which is positive for `F'`.
+A sequence of sets in `N` with this property consists of members of `F'`, so some member of `K'`
+meets all of them. Row preserving iterations keep this property of `K'`, so for two sets `A` and
+`B` of the last model as above there is a member of `K'` which meets both in infinite sets. Hence
+the `ℵ₁` sets of naturals in `N` test `F` and `K`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -225,15 +225,14 @@ section Iteration
 
 variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u}}
 
-/-- **Small testing families after an iteration.** In a model obtained from a model of the continuum
-hypothesis by a countable support iteration of length `ω₂` of row preserving posets with the
-isomorphism condition, every free filter and every dense family of infinite sets of naturals are
-tested by at most `ℵ₁` sets. -/
-theorem smallTestsIn_iteration (hAll : AllPic S)
+/-- **Small testing families after an iteration.** In the final model of a row preserving
+iteration with CH at all proper initial stages and the `ℵ₂`-chain condition, every free filter and
+every dense family of infinite sets of naturals are tested by at most `ℵ₁` sets. -/
+theorem smallTestsIn_of_chStages (hAll : CHStages S)
     (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
       (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
       RowPreserving (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
-    (hCH : CHIn M.carrier) (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
     SmallTestsIn (M.extend _ hG).carrier := by
   intro F hF K hK hFf hKs hKd
   let W := (StageReflect.finalModel hG).carrier
@@ -258,14 +257,14 @@ theorem smallTestsIn_iteration (hAll : AllPic S)
     intro x hx
     have h1 : ∃ β ∈ aleph2In M.carrier, x ∈ val G φ → StageReflect.Trace S G φ x β := by
       by_cases h : x ∈ val G φ
-      · obtain ⟨β, hβ, h⟩ := StageReflect.trace_eventually hG hAll hCH hφ hφn h hx
+      · obtain ⟨β, hβ, h⟩ := StageReflect.trace_eventually_of_chStages hG hAll hφ hφn h hx
         exact ⟨β, hβ, fun _ ↦ h⟩
       · exact ⟨_, aleph1In_mem_aleph2In, fun h' ↦ (h h').elim⟩
     have h2 : ∃ β ∈ aleph2In M.carrier, IsInfiniteSubOmega x → ∃ t ∈ val G κ,
         (t ⊆ x ∧ IsInfiniteSubOmega t) ∧ StageReflect.Trace S G κ t β := by
       by_cases h : IsInfiniteSubOmega x
       · obtain ⟨t, ht, h'⟩ := hKd x ((mem_powersetIn omega_mem).mp hx).1 h
-        obtain ⟨β, hβ, h⟩ := StageReflect.trace_eventually hG hAll hCH hκ hκn ht (hKs ht)
+        obtain ⟨β, hβ, h⟩ := StageReflect.trace_eventually_of_chStages hG hAll hκ hκn ht (hKs ht)
         exact ⟨β, hβ, fun _ ↦ ⟨t, ht, h', h⟩⟩
       · exact ⟨_, aleph1In_mem_aleph2In, fun h' ↦ (h h').elim⟩
     obtain ⟨β, hβ, h1⟩ := h1
@@ -279,7 +278,8 @@ theorem smallTestsIn_iteration (hAll : AllPic S)
         h2' fun _ h ↦ h⟩
     · exact ⟨β, hβ, h1, h2⟩
     · exact ⟨β, hβ, h1, h2' ((isOrdinal_aleph2In.mem hβ).isTransitive _ h)⟩
-  obtain ⟨α, hα, -, hrefl⟩ := StageReflect.reflect hG hAll hCH hω (hasInjectionIn_refl hω) hT hex
+  obtain ⟨α, hα, -, hrefl⟩ := StageReflect.reflect_of_chStages hG hAll hω
+    (hasInjectionIn_refl hω) hT hex
     fun x _ ↦ hmono x
   let N := (StageReflect.stage hG hα).carrier
   have hNW : N ⊆ W := StageReflect.stage_subset hG hα
@@ -309,7 +309,7 @@ theorem smallTestsIn_iteration (hAll : AllPic S)
   have hJ : aleph1In M.carrier ∈ M.carrier := aleph1In_mem
   obtain ⟨g, hg, hgi⟩ : HasInjectionIn N (powersetIn N ZFSet.omega) (aleph1In M.carrier) := by
     rw [← ProperIteration.iter_aleph1 hAll.proper _ (StageReflect.stageGeneric hG hα)]
-    exact ProperIteration.csIter_ch S hCH hAll hα (StageReflect.stageGeneric hG hα)
+    exact hAll.ch hα (StageReflect.stageGeneric hG hα)
   have hcatch := catchesRows_positiveRows hF'N hF'f hK'd hgi
   have hcatch' := hcatch.preserved hAll.proper isLimitOrdinal_aleph2In.2.2 hrow
     (ZFSet.mem_insert_of_mem _ hα) (ZFSet.mem_insert _ _) (isOrdinal_aleph2In.isTransitive _ hα)
@@ -321,7 +321,8 @@ theorem smallTestsIn_iteration (hAll : AllPic S)
           obtain ⟨i, hi, hia⟩ := hp _ hF'f.1
           exact ⟨i, hi, hia⟩⟩ hK'N
   refine ⟨powersetIn N ZFSet.omega, hNW hR, fun x hx ↦ ?_,
-    StageReflect.small hG hAll hCH hα hω (hasInjectionIn_refl hω), fun A hA B hB hBω hBF ↦ ?_⟩
+    StageReflect.small_of_chStages hG hAll hα hω (hasInjectionIn_refl hω),
+    fun A hA B hB hBω hBF ↦ ?_⟩
   · obtain ⟨hx, hxω⟩ := (mem_powersetIn hωN).mp hx
     exact (mem_powersetIn omega_mem).mpr ⟨hNW hx, hxω⟩
   · obtain ⟨T, hT, h⟩ := exists_meetsBoth_of_catchesRows (W := W) hF'f hgi hcatch'
@@ -329,6 +330,15 @@ theorem smallTestsIn_iteration (hAll : AllPic S)
       (fun E hE hEω hAE ↦ (hF' E).mpr ⟨hFf.superset hA (hNW hE) hEω hAE, hE⟩) hB hBω
       fun E hE hEω hBE ↦ (hF' E).mpr ⟨hBF E ((mem_powersetIn hωN).mpr ⟨hE, hEω⟩) hBE, hE⟩
     exact ⟨T, hK' hT, h⟩
+
+/-- Small testing families from row preserving iterands satisfying the isomorphism condition. -/
+theorem smallTestsIn_iteration (hAll : AllPic S)
+    (hrow : ∀ γ (hγ : γ ∈ aleph2In M.carrier) K
+      (hK : IsGeneric (csIterPoset M S (ZFSet.mem_insert_of_mem _ hγ)) K),
+      RowPreserving (M.extend _ hK).carrier ((csIterStageQ M S hγ).eval hK))
+    (hCH : CHIn M.carrier) (hG : IsGeneric (csIterPoset M S (ZFSet.mem_insert _ _)) G) :
+    SmallTestsIn (M.extend _ hG).carrier :=
+  smallTestsIn_of_chStages (hAll.chStages hCH) hrow hG
 
 /-- Small testing families in the model given by an iterand which is row preserving, alternated with
 the poset destroying all Souslin trees. -/

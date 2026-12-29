@@ -183,6 +183,21 @@ theorem meets_dense (hX : IsGenExt N N' P R H) {Φ : ZFSet.{u} → Prop} (hΦ : 
   obtain ⟨q, h1, -, h2⟩ := hX.meets_below hΦ hp fun q hq _ ↦ hd q hq
   exact ⟨q, h1, h2⟩
 
+/-- A definable property which never holds in the generic filter fails below some condition
+of the filter. -/
+theorem exists_avoiding
+    (hX : IsGenExt N N' P R H) {Φ : ZFSet.{u} → Prop} (hΦ : Definable1 N Φ)
+    (h : ∀ p ∈ H, ¬ Φ p) : ∃ p ∈ H, ∀ q ∈ P, ZFSet.pair q p ∈ R → ¬ Φ q := by
+  have hP := hX.P_mem
+  have hR := hX.R_mem
+  obtain ⟨p, hp, hd⟩ := hX.meets_dense (Φ := fun p ↦ Φ p ∨ ∀ q ∈ P, ZFSet.pair q p ∈ R → ¬ Φ q)
+    (by tvdef [hΦ]) fun p hp ↦ by
+      by_cases hd : ∃ q ∈ P, ZFSet.pair q p ∈ R ∧ Φ q
+      · obtain ⟨q, hq, hqp, hqΦ⟩ := hd
+        exact ⟨q, hq, hqp, .inl hqΦ⟩
+      · exact ⟨p, hp, hX.le_refl p hp, .inr fun q hq hqp hqΦ ↦ hd ⟨q, hq, hqp, hqΦ⟩⟩
+  exact ⟨p, hp, hd.resolve_left (h p hp)⟩
+
 /-- A finite set works for `S` in the extension if densely many conditions provide the required
 finite subsets of `S`. -/
 theorem works_of_dense (hX : IsGenExt N N' P R H) (hi : IsIndexing (aleph1In N) e)

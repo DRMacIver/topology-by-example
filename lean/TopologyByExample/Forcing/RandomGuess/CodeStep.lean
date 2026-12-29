@@ -384,7 +384,8 @@ theorem exists_advance (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : 
     (htG : ∀ i, t i ∈ treeOf G) (htl : ∀ i, i ≤ (t i).length) {L : Set κ} (hL : L.Finite)
     (hLN : ∀ l ∈ L, Ar (reals N) fun i ↦ x l i = true) (hLY : L ⊆ Y) (k j : ℕ) :
     ∃ i ≥ k, ∃ F ∈ reals N, ∃ E ∈ reals N, ∃ u : Seq, natSet F ∈ P ∧ K (zfNat i) (natSet F) ∧
-      F ⊆ G ∧ E ∈ reals V ∧ weight (strings E) ≠ ∞ ∧ Within (treeOf F) (strings E) u.length ∧
+      F ⊆ G ∧ (∀ s ∈ treeOf F, s <+: t i ∨ t i <+: s) ∧
+      E ∈ reals V ∧ weight (strings E) ≠ ∞ ∧ Within (treeOf F) (strings E) u.length ∧
       u ∈ treeOf F ∧ Big (treeOf F) u ∧ t i <+: u ∧
       (∀ l ∈ L, u ++ [lab (x l) u.length] ∈ treeOf F) ∧
       piece (t i) u (strings E) ⊆ S ∧ ∀ j' < j, f j' → ∀ v ∈ piece (t i) u (strings E), ∀ n,
@@ -410,7 +411,7 @@ theorem exists_advance (hm : ArithModel W θ N) (hP : IsCodes V W x Y P) (hPN : 
       arith hAV [h7])
     (fun i ↦ h.weight_piece hP (htl _)) k j
   exact ⟨i + 1, by omega, _, row_mem hA hF _, _, row_mem hA hE _, u (i + 1), h.mem _, h.req _,
-    h.le _, h.light _, h.small _, h.within _, h.node _, h.big _, h.above _,
+    h.le _, h.stem _, h.light _, h.small _, h.within _, h.node _, h.big _, h.above _,
     fun l hl ↦ h.on _ l hl _ (h.node _) le_rfl (h.big _), h2, h3⟩
 
 end TopologyByExample.Forcing.RandomGuess

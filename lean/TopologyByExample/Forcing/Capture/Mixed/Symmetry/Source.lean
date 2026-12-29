@@ -72,17 +72,11 @@ theorem chainDataOfGoodBook (hP : PowerBase M)
   let W := (M.extend R hG).carrier
   let : TransitiveModel W := (M.extend R hG).model
   obtain ⟨hGt, hGp, hcarrier, -, hS_ccc⟩ := factor_symPrep_tok_first hP hG
-  have hgb' := hgb
-  obtain ⟨-, -, -, S_e, ho_e, I_e, -⟩ := hgb'
+  obtain ⟨S_e, ho_e, I_e, -⟩ := id hgb
   let C_e : Plan W false := ⟨κ, B_e, S_e, ho_e⟩
   have hBe_val : C_e.B = Bij.relabelSet (Bij.inv (evenBijGraph κ))
       (restrictFamily (anchors hGp) (evenSet κ)) := hBe_eq hGp
   let d := chainDataOfBook hκ hκ_lim hG hGt hGp hcarrier hS_ccc C_e rfl hBe_val I_e
-  have hκδ : d.κ ∈ d.δ := ZFSet.mem_insert d.κ d.κ
-  have hI_ccc : HasCCC W I_e.poset := by
-    have h1 := hor_left_ccc (d.hor_ccc hκδ)
-    have h2 : (d.realIter hκδ).poset = I_e.poset := by congr 1
-    rwa [← h2]
   have h1_p : aleph1In W = aleph1In M.carrier :=
     countablyClosed_aleph1In_eq M R (symPrep_closed hκ) hG
   have hsub_t : M.carrier ⊆ (M.extend _ hGt).carrier := subset_genericExtension _ hGt.one_mem
@@ -103,7 +97,7 @@ theorem chainDataOfGoodBook (hP : PowerBase M)
   have key : ∀ P, P = I_e.poset → ∀ hH : IsGeneric P H,
       HorProfile ((M.extend R hG).extend P hH).carrier := by
     rintro _ rfl hH
-    exact horProfile_of_goodBookIn hgb I_e hI_ccc hH
+    exact (bookFor_iff uniform_horProfile I_e).mp hgb H hH
   exact key _ (by congr 1) hH
 
 /-- The iterations below a generic filter `G` for the preparation, together with the values of

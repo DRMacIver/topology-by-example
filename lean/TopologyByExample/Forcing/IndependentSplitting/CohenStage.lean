@@ -21,8 +21,8 @@ levels of the pairs `(s ∩ δ, r ∩ δ)` are smaller than `α` and unbounded i
 `i` of `α` into `ω₁`. Then for all `δ` in a closed unbounded set the level of `(s ∩ δ, r ∩ δ)` is
 the supremum of the set of all `ξ < α` with `i(ξ) < δ`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -34,38 +34,40 @@ namespace TopologyByExample.IndependentSplitting
 open Forcing Forcing.TransitiveModel Forcing.Book CccPrecaliber
 open TopologyByExample.Forcing (mem_aleph1In_trans)
 
-variable {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {U : BookFrame M} {B : Book M U} {G : Set ZFSet.{u}}
   {α β a b p q x y s r d c e h i δ n w w' : ZFSet.{u}}
 
 /-! ### Copies of the poset of finite partial functions -/
 
 /-- The relation `c` in the ground model codes the finite partial functions from `ω₁` to `2` by
 countable ordinals. -/
-structure IsCohenCode (M : CTM.{u}) (c : ZFSet.{u}) : Prop where
+structure IsCohenCode (M : CTM.{u}) (c : ZFSet.{u})
+    (W : ZFSet.{u} := aleph1In M.carrier) : Prop where
   mem : c ∈ M.carrier
-  total : ∀ ξ ∈ aleph1In M.carrier, ∃ q ∈ cohen M.carrier, ZFSet.pair ξ q ∈ c
-  surj : ∀ q ∈ cohen M.carrier, ∃ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ q ∈ c
+  total : ∀ ξ ∈ W, ∃ q ∈ cohen M.carrier, ZFSet.pair ξ q ∈ c
+  surj : ∀ q ∈ cohen M.carrier, ∃ ξ ∈ W, ZFSet.pair ξ q ∈ c
 
 /-- The relation used at the stage `β` is always the order of the coded functions. -/
-def CohenAt (B : Book M) (c : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) : Prop :=
-  ∀ K : Set ZFSet.{u}, IsGeneric (B.poset (B.index_lt hβ)) K → ∀ ξ ∈ aleph1In M.carrier,
-    ∀ η ∈ aleph1In M.carrier, ∀ p ∈ cohen M.carrier, ∀ q ∈ cohen M.carrier, ZFSet.pair ξ p ∈ c →
+def CohenAt (B : Book M U) (c : ZFSet.{u}) (hβ : β ∈ aleph2In M.carrier) : Prop :=
+  ∀ K : Set ZFSet.{u}, IsGeneric (B.poset (B.index_lt hβ)) K → ∀ ξ ∈ U.frame.W,
+    ∀ η ∈ U.frame.W, ∀ p ∈ cohen M.carrier, ∀ q ∈ cohen M.carrier, ZFSet.pair ξ p ∈ c →
       ZFSet.pair η q ∈ c → (ZFSet.pair ξ η ∈ B.rel hβ K ↔ q ⊆ p)
 
 /-- Codes of larger functions are forced to be stronger. -/
 theorem CohenAt.nameMem {hβ : β ∈ aleph2In M.carrier} (hc : CohenAt B c hβ)
-    (hr : r ∈ fsDomain M.carrier β) (hw : w ∈ aleph1In M.carrier) (hw' : w' ∈ aleph1In M.carrier)
+    (hr : r ∈ U.frame.conds β) (hw : w ∈ U.frame.W) (hw' : w' ∈ U.frame.W)
     (hp : p ∈ cohen M.carrier) (hq : q ∈ cohen M.carrier) (h1 : ZFSet.pair w p ∈ c)
     (h2 : ZFSet.pair w' q ∈ c) (h : q ⊆ p) :
-    FSNameMem (fsDomain M.carrier β) (fsIterLe M.carrier B.f β) (apply B.f β) r w w' :=
-  (fsNameMem_iff_forall_generic M B.mem B.func (B.index_lt hβ) (name_mem hβ) hr hw hw').mpr
-    fun K hK _ ↦ (hc K hK w hw w' hw' p hp q hq h1 h2).mpr h
+    FSNameMem (U.frame.conds β) (U.frame.le B.f β) (apply B.f β) r w w' :=
+  (U.frame.nameMem_iff_forall_generic B.mem B.func (B.index_lt hβ)
+    (B.name_mem_label hβ) hr hw hw').mpr
+    fun K hK _ ↦ (rel_eq hβ K) ▸ (hc K hK w hw w' hw' p hp q hq h1 h2).mpr h
 
 /-- One coordinate of a condition can be strengthened. -/
-theorem exists_change (hα : B.Index α) (ha : a ∈ α) (hp : p ∈ fsDomain M.carrier α)
-    (hpw : ZFSet.pair a w ∈ p) (hw' : w' ∈ aleph1In M.carrier)
-    (h : FSNameMem (fsDomain M.carrier a) (fsIterLe M.carrier B.f a) (apply B.f a) (restrict p a)
-      w' w) : ∃ p' ∈ fsDomain M.carrier α, (B.poset hα).Le p' p ∧ ZFSet.pair a w' ∈ p' ∧
+theorem exists_change (hα : B.Index α) (ha : a ∈ α) (hp : p ∈ U.frame.conds α)
+    (hpw : ZFSet.pair a w ∈ p) (hw' : w' ∈ U.frame.W)
+    (h : FSNameMem (U.frame.conds a) (U.frame.le B.f a) (apply B.f a) (restrict p a)
+      w' w) : ∃ p' ∈ U.frame.conds α, (B.poset hα).Le p' p ∧ ZFSet.pair a w' ∈ p' ∧
         restrict p' a = restrict p a := by
   have ha2 := B.index_subset hα ha
   have hi := B.index_succ ha2
@@ -79,13 +81,13 @@ theorem exists_change (hα : B.Index α) (ha : a ∈ α) (hp : p ∈ fsDomain M.
   have hrr := restrict_restrict_of_subset (p := p) has
   have hap : apply (restrict p (insert a a)) a = w := apply_eq hi hpi
     (mem_restrict.mpr ⟨hpw, a, ZFSet.mem_insert _ _, w, rfl⟩)
-  have hle := insert_le (B := B) ha2 hr hw' hpi (by
+  have hle := insert_le_label (B := B) ha2 hr hw' hpi (by
     rw [hrr]; exact (B.poset hl).le_refl _ hr) fun _ _ ↦ by rwa [hap]
   have hu := (le_iff hi).mp hle |>.1
-  obtain ⟨h1, h2, -, h4⟩ := fsIter_compat_of_le_restrict (book := B.f) hα hi hs hp hu hle
+  obtain ⟨h1, h2, -, h4⟩ := U.frame.iter_compat_of_le_restrict (book := B.f) hα hi hs hp hu hle
   refine ⟨_, h1, h4, ZFSet.mem_union.mpr (.inl (ZFSet.mem_insert _ _)), ?_⟩
   rw [← restrict_restrict_of_subset has, h2]
-  exact Book.restrict_insert B ha2 hr hw' hu
+  exact (U.frame.insert_spec (book := B.f) ha2 hr hw').2.1
 
 /-! ### Initial segments of ordinals -/
 
@@ -122,7 +124,8 @@ variable (hG : IsGeneric (B.poset B.index_top) G)
 
 /-- At almost all places the level of a branch is the supremum of the ordinals which the injection
 puts below this place. -/
-theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi : i ∈ M.carrier)
+theorem exists_level_club [Book.Ccc B]
+    (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi : i ∈ M.carrier)
     (hif : ZFSet.IsFunc α (aleph1In M.carrier) i)
     (hii : ∀ β γ η, ZFSet.pair β η ∈ i → ZFSet.pair γ η ∈ i → β = γ)
     (hs : s ⊆ aleph1In M.carrier) (hr : r ⊆ aleph1In M.carrier) (hsα : s ∈ St hG (B.index_lt hα))
@@ -138,6 +141,7 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
   have hg := gs_mem hG hα'
   have hi' := hN hi
   have hαN := hN (B.index_mem hα')
+  have hW := hN U.frame.W_mem
   have hO := hN (aleph1In_mem (M := M.carrier))
   have h1 := aleph1_st hG hα'
   have hP := hN (nameSets_mem (M := M))
@@ -162,10 +166,10 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
     unfold IsLevel
     tvdef [hL₁, hL₂, hlim]
   -- a common bound for the closure properties
-  have hbdd {x E : ZFSet.{u}} (hT : IsTable ∅ (fsIterLe M.carrier B.f α) (B.res G α)
+  have hbdd {x E : ZFSet.{u}} (hT : IsTable ∅ (U.frame.le B.f α) (B.res G α)
       (aleph1In M.carrier) x E) {γ : ZFSet.{u}} (hγ : γ ∈ aleph1In M.carrier) :
       ∃ β ∈ aleph1In M.carrier, ∀ β', β ⊆ β' → γ ∈ x → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E ∧
-        ∀ b ∈ α, ∀ w ∈ aleph1In M.carrier, ZFSet.pair b w ∈ q →
+        ∀ b ∈ α, ∀ w ∈ U.frame.W, ZFSet.pair b w ∈ q →
           ∃ η ∈ β', ZFSet.pair b η ∈ i := by
     by_cases h : γ ∈ x
     · obtain ⟨q, hq, h2⟩ := (hT.mem_iff γ hγ).mp h
@@ -180,9 +184,9 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
     (∀ ξ ∈ α, ZFSet.pair ξ γ ∈ i → ∃ ν ∈ β, ∀ a ∈ α,
       IsLevel M (gs (G := G) hα') a (s ∩ ν) (r ∩ ν) → ξ ∈ a) ∧
     (∀ ξ ∈ α, ZFSet.pair ξ γ ∈ i → ∃ ξ' ∈ α, ∃ η ∈ β, ZFSet.pair ξ' η ∈ i ∧ ξ ∈ ξ') ∧
-    (γ ∈ s → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E₁ ∧ ∀ b ∈ α, ∀ w ∈ aleph1In M.carrier,
+    (γ ∈ s → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E₁ ∧ ∀ b ∈ α, ∀ w ∈ U.frame.W,
       ZFSet.pair b w ∈ q → ∃ η ∈ β, ZFSet.pair b η ∈ i) ∧
-    (γ ∈ r → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E₂ ∧ ∀ b ∈ α, ∀ w ∈ aleph1In M.carrier,
+    (γ ∈ r → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E₂ ∧ ∀ b ∈ α, ∀ w ∈ U.frame.W,
       ZFSet.pair b w ∈ q → ∃ η ∈ β, ZFSet.pair b η ∈ i)) (by tvdef [hLev]) fun γ hγ ↦ by
     rw [h1] at hγ ⊢
     obtain ⟨β₃, hβ₃, h3⟩ := hbdd (hT₁ ∅) hγ
@@ -260,9 +264,9 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
       · exact (ZFSet.mem_irrefl _ h3).elim
       · exact (ZFSet.mem_asymm h3 h5).elim
   have hstage {x E : ZFSet.{u}} (hE : E ∈ M.carrier) (hx : x ⊆ aleph1In M.carrier)
-      (hT : IsTable ∅ (fsIterLe M.carrier B.f α) (B.res G α) (aleph1In M.carrier) x E)
+      (hT : IsTable ∅ (U.frame.le B.f α) (B.res G α) (aleph1In M.carrier) x E)
       (h : ∀ γ ∈ δ, γ ∈ x → ∃ q ∈ gs (G := G) hα', ZFSet.pair q γ ∈ E ∧ ∀ b ∈ α,
-        ∀ w ∈ aleph1In M.carrier, ZFSet.pair b w ∈ q → ∃ η ∈ δ, ZFSet.pair b η ∈ i) :
+        ∀ w ∈ U.frame.W, ZFSet.pair b w ∈ q → ∃ η ∈ δ, ZFSet.pair b η ∈ i) :
       x ∩ δ ∈ St hG hμ' := by
     have hNμ := ground_subset hG hμ'
     have h2 := gs_mem hG hμ'
@@ -277,11 +281,11 @@ theorem exists_level_club (hα : α ∈ aleph2In M.carrier) (hl : IsLim α) (hi 
         refine ⟨q, (mem_gs hG hμ').mpr ⟨hqG, mem_domain_of_dom hα' hμ' (fun _ h ↦
           B.subset_of_mem hα' ha (hμs h)) hqd fun b w hbw ↦ ?_⟩, h5⟩
         obtain ⟨h7, h8⟩ := ZFSet.pair_mem_prod.mp
-          (((mem_fsDomain (B.index_mem hα')).mp hqd).2.1 hbw)
+          (((U.frame.mem_conds (B.index_mem hα')).mp hqd).2.1 hbw)
         obtain ⟨η, hη, h9⟩ := h6 b h7 w h8 hbw
         exact hmem h7 hη h9
       · obtain ⟨hqG, hqd⟩ := (mem_gs hG hμ').mp hq
-        exact (hT.mem_iff γ (mem_aleph1_trans hγ hδ1)).mpr ⟨q, ⟨hqG, domain_mono hα' hμ'
+        exact (hT.mem_iff γ (mem_aleph1_trans hγ hδ1)).mpr ⟨q, ⟨hqG, domain_mono_label hα' hμ'
           (fun _ h ↦ B.subset_of_mem hα' ha (hμs h)) hqd⟩, h5⟩
     rw [he]
     exact sep_mem_of_definable (by tvdef) h3

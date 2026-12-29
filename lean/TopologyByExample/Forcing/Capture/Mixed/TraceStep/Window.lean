@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Capture.Mixed.Basic.Interval
+public import TopologyByExample.Forcing.NoNewReals.NameChain
 public import TopologyByExample.Forcing.NoNewReals.Tower
 
 /-!

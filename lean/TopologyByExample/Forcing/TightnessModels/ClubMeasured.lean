@@ -38,7 +38,7 @@ open CreatureModel ProperPreservation LaverAlternation MeasuredModel
 open PartitionForcing hiding stagePoset
 open CreatureQSet hiding Avoiding part part_mem
 
-variable {M : CTM.{u}} {F : SplittingPoset M} {K : ClubData M.carrier} {σ s b b' k : ZFSet.{u}}
+variable {M : CTM.{u}} {F : SplittingPoset M} {K : ClubData M.carrier} {σ b b' k : ZFSet.{u}}
   {T : CSIterSpec M (aleph2In M.carrier)}
 
 /-- The iterands of the iteration are suitable if those at the free stages are. -/
@@ -50,10 +50,10 @@ theorem clubStages_withSplitting (hb : b ∈ M.carrier)
 
 /-- The posets for codes are suitable iterands. -/
 theorem supplies_clubSpec_isClubIterand (hσ : Width M.carrier Num.s σ)
-    (hs : Width M.carrier Num.s' s) (hb' : b' ∈ M.carrier) :
-    Supplies (clubSpec K hσ hs hb') fun N Q ↦
+    (hb' : b' ∈ M.carrier) :
+    Supplies (clubSpec K hσ hb') fun N Q ↦
       ∀ hN : M.carrier ⊆ N.carrier, IsClubIterand F K N hN Q :=
-  (K.described hσ hs).supplies_spec hb' fun _ _ _ _ hc hg _ ↦ .inr ⟨_, _, hc, hg, rfl⟩
+  (K.described hσ).supplies_spec hb' fun _ _ _ _ hc hg _ ↦ .inr ⟨_, _, hc, hg, rfl⟩
 
 /-- Souslin trees are suitable iterands. -/
 theorem supplies_treeSpec_isClubIterand (hb : b ∈ M.carrier) (hk : k ∈ M.carrier) :
@@ -94,23 +94,23 @@ theorem exists_qSet_measured_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   obtain ⟨M, hM⟩ := exists_isGround.{u} false
   have hCH := hM.ch
   obtain ⟨U, K, hK, hU⟩ := exists_measuredClubData hCH
-  obtain ⟨F, h𝒲, h𝓑, -, s, hs, hF⟩ := exists_splittingPoset_fullDescribed hK.facts
+  obtain ⟨F, h𝒲, h𝓑, -, -, hF⟩ := exists_splittingPoset_fullDescribed hK.facts
   obtain ⟨σ, hσ⟩ := exists_width_of_primrec (V := M.carrier) Num.primrec_s
   obtain ⟨b, hb, b', hb', hB, hfree⟩ := exists_servesFreeStages (hM.gch rfl)
-  have hR := isLocalizing_withClubs K hσ hs hb' h𝒲 h𝓑 (isLocalizing_laver F)
-  have hRI := supplies_withClubs K hσ hs hb'
-    (supplies_clubSpec_isClubIterand (F := F) hσ hs hb')
+  have hR := isLocalizing_withClubs K hσ hb' h𝒲 h𝓑 (isLocalizing_laver F)
+  have hRI := supplies_withClubs K hσ hb'
+    (supplies_clubSpec_isClubIterand (F := F) hσ hb')
     (supplies_laver.mono fun _ _ h _ ↦ .inl (.laver h))
   obtain ⟨T, hT, hTI, h, hS⟩ : ∃ T, F.IsLocalizing T ∧
       (Supplies T fun N Q ↦ ∀ hN : M.carrier ⊆ N.carrier, IsClubIterand F K N hN Q) ∧ (∀ G
       (hG : IsGeneric (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) G),
       (sh ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hG).carrier)) ∧
       ∀ β ∈ aleph2In M.carrier, ZFSet.pair β ∅ ∈ b →
-        SameStage (F.withSplitting hb T) (withClubs K hσ hs hb' (laverIterSpec M)) β := by
+        SameStage (F.withSplitting hb T) (withClubs K hσ hb' (laverIterSpec M)) β := by
     cases sh
     · exact ⟨_, hR, hRI, fun G hG ↦ iff_of_false Bool.false_ne_true (not_not_intro
         (existsSouslinTree_withSplitting hb hM hR
-          (supplies_withClubs_preservesSouslin K hσ hs hb'
+          (supplies_withClubs_preservesSouslin K hσ hb'
             (supplies_laver.mono fun N _ h ↦ h ▸ preservesSouslin_laver N)) hG)),
         fun β hβ h ↦ sameStage_withSplitting hb hB hβ h⟩
     · obtain ⟨k, hk, hkf⟩ := exists_digitCode M.carrier
@@ -123,10 +123,10 @@ theorem exists_qSet_measured_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
     (csIterPoset M (F.withSplitting hb T) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have htree := h G hG
   have hAll := hT.allPic hb
-  have hbd := hAll.not_bounding hCH hG (cofinally_of_sameStage_clubs K hσ hs hb' hfree hS
+  have hbd := hAll.not_bounding hCH hG (cofinally_of_sameStage_clubs K hσ hb' hfree hS
     (supplies_laver.mono fun _ _ h ↦ h ▸ addsDominating_laver))
   have hlav : LaverStages (F.withSplitting hb T) := fun α hα ↦ by
-    obtain ⟨β, hβ, hαβ, h⟩ := cofinally_of_sameStage_clubs K hσ hs hb' hfree hS supplies_laver α hα
+    obtain ⟨β, hβ, hαβ, h⟩ := cofinally_of_sameStage_clubs K hσ hb' hfree hS supplies_laver α hα
     exact ⟨β, hβ, hαβ, h hβ⟩
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd
@@ -140,7 +140,7 @@ theorem exists_qSet_measured_uniformisingTower (sh : Bool) : ∃ N : CTM.{u},
   have hP := not_closedPartitionIn_of_not_dominatingNumberEqAleph1In hd
   refine ⟨_, holds_withQSet ?_ htree hQ
     (CreatureTower.towerNumberEqAleph1In_of_meagreCoveringEqAleph1In hcov), hc,
-    existsUniformisingTowerIn_withSplitting K hσ hs hb hb' hCH h𝒲 h𝓑 hT hfree hS hG⟩
+    existsUniformisingTowerIn_withSplitting K hσ hb hb' hCH h𝒲 h𝓑 hT hfree hS hG⟩
   constructor <;> simp [withQSet, withTree, *]
 
 assert_standard_axioms exists_qSet_measured_uniformisingTower

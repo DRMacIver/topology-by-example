@@ -6,12 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactLSpaces.Internal
+public import TopologyByExample.Forcing.GenericLSpace.NodeSystems
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.SmallBounding
-import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
-import TopologyByExample.Forcing.GenericLSpace.Iterate
-import TopologyByExample.Forcing.GenericLSpace.NodeSystems
+import TopologyByExample.Forcing.HechlerSouslin.Catch
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.RandomTreeIteration.Reals
+import TopologyByExample.Forcing.RandomTreeIteration.SmallNumbers
 import TopologyByExample.Forcing.SouslinFree.Ground
 import TopologyByExample.Forcing.Universe.Partition
 
@@ -19,19 +20,19 @@ import TopologyByExample.Forcing.Universe.Partition
 # A compact L-space together with Souslin's hypothesis
 
 Start from a model of the generalised continuum hypothesis with generic nodes and iterate with
-finite supports in `ω₂` steps. The bookkeeping uses all ccc orders on `ω₁` which have countable
+finite supports in `ω₂` steps. The bookkeeping uses all ccc orders on `ω₁` which have uniform
 traces and keep the systems of sequences of nodes tight. All other stages use the poset of sequences
 that avoid narrow sets.
 
 The specialising posets of Souslin trees belong to the class, so there is no Souslin tree in the
 last model. The systems stay tight, and the pairs of numbers which fit the tasks still catch the
-columns; so the nodes give a compact L-space in the last model. As the stages have countable traces
+columns, so the nodes give a compact L-space in the last model. As the stages have uniform traces
 or clustered colourings, a sequence with long constant runs keeps this property, and each sequence
 of `ℵ₁` reals catches its own rows outside some unbounded set. Hence `𝔟 = 𝔰 = ℵ₁` and there is no
 uncountable `Q`-set. The other stages make `cov(ℳ)` and `non(ℳ)` larger than `ℵ₁`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -49,10 +50,7 @@ other stages use the poset of sequences that avoid narrow sets. In the last mode
 private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFSet.{u}}
     (hJ : J ∈ M.carrier) (hY : Y ∈ M.carrier) :
     ∃ B : Book M, B.KeepsSystems J Y ∧ (∀ I, B.Traced I) ∧
-      (∀ F ∈ fsNicePreorders M.carrier, ∀ α₀ ∈ aleph2In M.carrier,
-        (∀ (α : ZFSet.{u}) (hα : α ∈ aleph2In M.carrier), α₀ ∈ α →
-          FSBook.Always M B.mem B.func InClass (ZFSet.pair J Y) F hα) →
-        ∃ α ∈ aleph2In M.carrier, α₀ ∈ α ∧ apply B.f α = F) ∧
+      B.SchedulesNames InClass (ZFSet.pair J Y) ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,
         ¬ MeagreUniformityEqAleph1In (M.extend _ hG).carrier ∧
           ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
@@ -70,7 +68,7 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
     (pair_mem omega_mem (pair_mem FS_mem hL)) fun B α hα K hK ↦ by
       have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
       obtain ⟨R, hR, hRs, h⟩ := exists_isCopy (B.chIn_stage hCH hα hK) (hMK hL)
-      rw [ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hα)) hK] at hRs h
+      rw [B.aleph1_stage (B.index_lt hα) hK] at hRs h
       exact ⟨R, hR, hRs, (hspec _ _ _ _ (hMK hL)).mpr h⟩
   have hcopy {β : ZFSet.{u}} (hβ : β ∈ aleph2In M.carrier)
       (h : B.Uses Φ (ZFSet.pair ZFSet.omega (ZFSet.pair FS (levels j))) hβ) (K : Set ZFSet.{u})
@@ -94,30 +92,6 @@ private theorem exists_keeping (M : CTM.{u}) (hGCH : GCHIn M.carrier) {J Y : ZFS
     obtain ⟨α, hα, hγα, h⟩ := hBl γ hγ
     exact ⟨α, hα, hγα, hcopy hα h⟩
 
-/-- Catching in the model at a stage is kept in the final model. -/
-private theorem catches_top {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
-    (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G)
-    {I : ZFSet.{u}} (hI : I ∈ M.carrier) (hIc : IsCountableIn M.carrier I) {γ : ZFSet.{u}}
-    (hγ : γ ∈ aleph2In M.carrier) (hK : IsGeneric (B.poset (B.index_lt hγ)) (B.res G γ))
-    {r E : ZFSet.{u}} (hE : ∀ e ∈ E, e ⊆ I) (hr : r ∈ (M.extend _ hK).carrier)
-    (hEm : E ∈ (M.extend _ hK).carrier)
-    (hs : Spined (M.extend _ hK).carrier (aleph1In M.carrier) I r E)
-    (h : Catches (aleph1In M.carrier) r E (M.extend _ hK).carrier) :
-    Catches (aleph1In M.carrier) r E (M.extend _ hG).carrier :=
-  Book.catches_extend_traced hI hIc (hB I) hE (B.index_lt hγ) hK hr hEm hs h _
-    (isOrdinal_aleph2In.isTransitive _ hγ) B.index_top G hG rfl
-
-/-- If all stages of a finite support iteration over a model of the continuum hypothesis have
-countable traces or clustered colourings, then `𝔟 = 𝔰 = ℵ₁` in the final model, and there is no
-uncountable `Q`-set. -/
-private theorem small_of_traced {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
-    (hCH : CHIn M.carrier) (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G) :
-    BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
-      SplittingNumberEqAleph1In (M.extend _ hG).carrier ∧
-        ¬ ExistsQSetIn (M.extend _ hG).carrier :=
-  B.small_of_catches hCH hG fun _ hγ hK _ hr _ hEm hE hs h ↦
-    catches_top hB hG questions_mem isCountableIn_questions hγ hK hE hr hEm hs h
-
 /-- A sequence which catches a family with spines in the ground model does so in the final model. -/
 private theorem catches_ground {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
     (hB : ∀ I, B.Traced I) (hG : IsGeneric (B.poset B.index_top) G)
@@ -130,16 +104,17 @@ private theorem catches_ground {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
   have hK : IsGeneric (B.poset (B.index_lt h0)) (B.res G ∅) :=
     Book.res_generic B.index_top (B.index_lt h0) (isOrdinal_aleph2In.isTransitive _ h0) hG
   have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  refine catches_top hB hG hI hIc h0 hK hE (hMK hr) (hMK hEm) (fun e he ↦ ?_) fun X hX hXs hXu ↦ ?_
+  refine Book.catches_top (hB I) hG hI hIc h0 hK hE (hMK hr) (hMK hEm) (fun e he ↦ ?_)
+    fun X hX hXs hXu ↦ ?_
   · obtain ⟨σ, hσ, h⟩ := hs e he
     exact ⟨σ, hMK hσ, h⟩
   · exact h X (Book.no_new_zero hK aleph1In_mem hX hXs) hXs hXu
 
-/-- **A compact L-space with Souslin's hypothesis.** There is a model with a compact L-space in
-which there is no Souslin tree and no uncountable `Q`-set, `𝔟 = 𝔰 = ℵ₁`, `non(ℳ), cov(ℳ) > ℵ₁` and
-`2^ℵ₀ = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_ctm_compactLSpace_noSouslin :
-    ∃ N : CTM.{u}, CompactLSpaceIn N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier ∧
+/-- **A ground model for further forcing.** The specified nodes witness the compact L-space
+principle and Martin's axiom holds for small ccc posets with uniform families preserving their
+systems. -/
+theorem exists_ctm_nodeMartin :
+    ∃ (N : CTM.{u}) (S : ZFSet.{u}), IsGroundNodes N.carrier S ∧ NodeMartin N.carrier S ∧
       ¬ ExistsQSetIn N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
       SplittingNumberEqAleph1In N.carrier ∧ ¬ MeagreUniformityEqAleph1In N.carrier ∧
       ¬ MeagreCoveringEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
@@ -157,24 +132,34 @@ theorem exists_ctm_compactLSpace_noSouslin :
   have h1 : aleph1In N.carrier = aleph1In M.carrier := ccc_aleph1In_eq M P hccc hG
   have hs : M.carrier ⊆ N.carrier := subset_genericExtension _ hG.one_mem
   have h0 : (∅ : ZFSet.{u}) ∈ aleph1In M.carrier := omega_subset_aleph1In ZFSet.omega_zero
-  have hL : CompactLSpaceIn N.carrier := by
-    refine compactLSpaceIn_of_catches hg hs h1 (hB.allTight hY (allTight_nodeSystems hsp hg)
-      B.index_top hG _ _ _ ((mem_nodeSystems hsp).mpr ⟨∅, h0, rfl⟩)) hp hpt fun e he ↦ ?_
+  have hM := hB.nodeMartin hsp hg hhit hG
+  have hL : IsGroundNodes N.carrier S := by
+    have ht := hM.tight ∅ (h1.symm ▸ h0)
+    rw [objects_congr h1, lefts_congr h1, rights_congr h1] at ht
+    refine ⟨hs hg.mem, isLSpaceNodes_of_catches hg hs h1 ht hp hpt (fun e he ↦ ?_),
+      h1.symm ▸ hg.twin, hM.tight⟩
     obtain ⟨F, hF, hFe, h⟩ := hcat e he
     exact ⟨F, hF, hFe, catches_ground hBt hG (prod_mem omega_mem omega_mem)
       (hasInjectionIn_card_prod_self omega_mem (isCardinalIn_alephNatIn 0) fun _ h ↦ h)
       (fun _ h ↦ subset_of_mem_starts h) (fitRows_mem hg.mem hF finSets_mem hp
         (trans aleph1In_mem he))
       (starts_mem ZFSet.omega_zero) (spined_fitRows hFe) (h ∅ ZFSet.omega_zero)⟩
-  obtain ⟨hb, hsp', hQ⟩ := small_of_traced hCH hBt hG
+  obtain ⟨hb, hsp', hQ⟩ := Book.small_of_traced hCH (hBt _) hG
   have hnCH : ¬ CHIn N.carrier := mt chIn_implies_meagreCoveringEqAleph1In hcov
-  have h2 : HasInjectionIn N.carrier (aleph2In N.carrier) (powersetIn N.carrier ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h3, h4, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
-  exact ⟨N, hL, hB.not_existsBinarySouslinTreeIn hsp hg hhit hG, hQ, hb, hsp', hnon, hcov, ⟨h2, h3⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h4 h2⟩
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
+  exact ⟨N, S, hL, hM, hQ, hb, hsp', hnon, hcov, hc₂, hp₁⟩
+
+/-- **A compact L-space with Souslin's hypothesis.** There is a model with a compact L-space in
+which there is no Souslin tree and no uncountable `Q`-set, `𝔟 = 𝔰 = ℵ₁`, `non(ℳ), cov(ℳ) > ℵ₁` and
+`2^ℵ₀ = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_ctm_compactLSpace_noSouslin :
+    ∃ N : CTM.{u}, CompactLSpaceIn N.carrier ∧ ¬ ExistsBinarySouslinTreeIn N.carrier ∧
+      ¬ ExistsQSetIn N.carrier ∧ BoundingNumberEqAleph1In N.carrier ∧
+      SplittingNumberEqAleph1In N.carrier ∧ ¬ MeagreUniformityEqAleph1In N.carrier ∧
+      ¬ MeagreCoveringEqAleph1In N.carrier ∧ ContinuumEqAleph2In N.carrier ∧
+      PowerAleph1EqContinuumIn N.carrier := by
+  obtain ⟨N, S, hL, hM, h⟩ := exists_ctm_nodeMartin.{u}
+  exact ⟨N, ⟨S, hL.mem, hL.nodes⟩, hM.not_existsBinarySouslinTreeIn, h⟩
 
 /-- **The row.** A model with a compact L-space has `𝔰 = 𝔟 = ℵ₁` and `𝔡, cov(ℳ), non(ℳ) > ℵ₁`, with
 `2^ℵ₁ = 𝔠`, Souslin's hypothesis and no uncountable `Q`-set. -/

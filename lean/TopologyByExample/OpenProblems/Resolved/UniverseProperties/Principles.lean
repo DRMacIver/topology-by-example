@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Axioms.CichonDiagram
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.ProperForcingAxiom
-public import TopologyByExample.Forcing.AlphaModels.HittingSubfamilies
 public import TopologyByExample.Forcing.ConvergenceModels.SplittingDiamond
 public import TopologyByExample.Forcing.ConvergenceModels.TowerFamily
 public import TopologyByExample.Forcing.OstaszewskiTrees.CompactBridge

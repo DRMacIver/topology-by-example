@@ -103,7 +103,7 @@ private theorem isDenseIn_succ_of_keeps (hT : T ∈ M.carrier) {β : ZFSet.{u}}
       apply ρ c ∈ fsDomain M.carrier (insert β β) := apply_mem_codomain hρf hc
   obtain ⟨g, hg, hgf, hgr⟩ := exists_restrict M hδM hβM (fun _ h ↦ ZFSet.mem_insert_of_mem _ h)
     hρ hρf
-  have hccc := fsIter_hasCCC M hb hbf β (B.index_lt hβ)
+  have hccc := B.hasCCC (B.index_lt hβ)
   obtain ⟨K, hK, A, hA, hAs, hAc, hAK⟩ := exists_generic_uncountable M _ hccc h1 subset_rfl
     not_isCountableIn_aleph1In hg hgf
   have hκ := ccc_aleph1In_eq M _ hccc hK

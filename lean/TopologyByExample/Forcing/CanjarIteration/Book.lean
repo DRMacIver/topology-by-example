@@ -16,8 +16,8 @@ The property of a stage is expressed uniformly in all models, so that the bookke
 finite support iterations applies. The property is required only at the stages where the given
 family is still unbounded.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -69,16 +69,17 @@ theorem pure_stage : PureFormula.{u} (fun T ρ ↦
       fun ⟨a, b, c, d, e, f, g⟩ ↦ ⟨⟨a, b, c, d⟩, e, f, g⟩⟩
 
 /-- The property handed to the bookkeeping theorem. -/
-private def Property (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
+def stageProperty (T : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=
   ∃ W ∈ T, ∃ Q ∈ T, ∃ B ∈ T, ∃ q ∈ T, q = ZFSet.pair Q B ∧ ρ 2 = ZFSet.pair W q ∧
     ((∀ D ∈ T, (∀ n ∈ W, ∃ v ∈ W, ZFSet.pair n v ∈ D) →
       ∃ ξ ∈ ρ 1, ∀ m ∈ W, ∃ n ∈ W, m ⊆ n ∧ ∃ v ∈ W,
         ZFSet.pair n v ∈ D ∧ ZFSet.pair ξ (ZFSet.pair n v) ∈ B) →
       Stage T (ρ 1) W Q B (ρ 0))
 
-private theorem pure_property : PureFormula (Property.{u}) := by
+/-- The conditional requirement at a Canjar stage is first-order. -/
+theorem pure_stageProperty : PureFormula (stageProperty.{u}) := by
   have h := pure_stage.{u}.reindex (fun | 0 => 4 | 1 => 5 | 2 => 3 | 3 => 2 | _ => 1)
-  unfold Property
+  unfold stageProperty
   refine pure_ex (pure_ex (pure_ex (pure_ex (PureFormula.and ?_ (PureFormula.and ?_
     (PureFormula.imp ?_ ?_))))))
   · exact (PureDelta0.isPair 2 1 0).toPureFormula
@@ -86,9 +87,10 @@ private theorem pure_property : PureFormula (Property.{u}) := by
   · pure_terms
   · exact h.of_iff fun _ _ _ _ ↦ Iff.rfl
 
-private theorem property_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R O Q B : ZFSet.{u}}
+/-- For the bookkeeping parameters the requirement applies exactly when `B` is unbounded. -/
+theorem stageProperty_iff {T : Set ZFSet.{u}} [TransitiveModel T] {R O Q B : ZFSet.{u}}
     (hQ : Q ∈ T) (hB : B ∈ T) :
-    Property T (FSBook.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B))) ↔
+    stageProperty T (FSBook.env R O (ZFSet.pair ZFSet.omega (ZFSet.pair Q B))) ↔
       (Unbounded T O B → Stage T O ZFSet.omega Q B R) := by
   constructor
   · rintro ⟨W, _, Q', _, B', _, q, _, hq, hp, h⟩
@@ -110,6 +112,29 @@ theorem Stage.isSigmaCentredIn {N : Set ZFSet.{u}} [TransitiveModel N] {O R Q B 
       have hA := (mem_finSubsetsIn P.P_mem).mp hA
       ⟨hA.2.1, hA.2.2.finite⟩) h.refl h.trans hcol)
 
+/-- A Canjar stage can be required at any point of an iteration, including one which uses other
+orders. The requirement is vacuous if `B` has ceased to be unbounded. -/
+theorem exists_stageProperty (M : CTM.{u}) (hch : CHIn M.carrier) {B : ZFSet.{u}}
+    (hB : B ∈ M.carrier)
+    (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
+      ZFSet.pair ξ (ZFSet.pair n w) ∈ B)
+    {book α : ZFSet.{u}} (hb : book ∈ M.carrier)
+    (hbf : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) book)
+    (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (FSBook.before M hb hbf hα) K) :
+    ∃ R ∈ (M.extend _ hK).carrier, R ⊆ ZFSet.prod (aleph1In M.carrier) (aleph1In M.carrier) ∧
+      stageProperty (M.extend _ hK).carrier (FSBook.env R (aleph1In M.carrier)
+        (ZFSet.pair ZFSet.omega (ZFSet.pair rndBinSeqs B))) := by
+  have h1 := ccc_aleph1In_eq M _ (fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)) hK
+  have hch' := fsIter_chIn M hb hbf hα hch hK
+  have hB' : B ∈ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem hB
+  by_cases hu : Unbounded (M.extend _ hK).carrier (aleph1In M.carrier) B
+  · obtain ⟨R, hR, hRs, h⟩ := exists_stage hch' hB' (h1.symm ▸ hu) hdown
+    rw [h1] at hRs h
+    exact ⟨R, hR, hRs, (stageProperty_iff rndBinSeqs_mem hB').mpr fun _ ↦ h⟩
+  · exact ⟨∅, empty_mem _, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
+      (stageProperty_iff rndBinSeqs_mem hB').mpr fun h ↦ (hu h).elim⟩
+
 /-- The iteration has the stage property wherever the family is still unbounded. -/
 theorem exists_book (M : CTM.{u}) (hch : CHIn M.carrier) {B : ZFSet.{u}} (hB : B ∈ M.carrier)
     (hdown : ∀ ξ n v w, w ∈ v → ZFSet.pair ξ (ZFSet.pair n v) ∈ B →
@@ -122,22 +147,12 @@ theorem exists_book (M : CTM.{u}) (hch : CHIn M.carrier) {B : ZFSet.{u}} (hB : B
           Stage (M.extend _ hK).carrier (aleph1In M.carrier) ZFSet.omega rndBinSeqs B
             (fsEvalRel M.carrier (apply book α) (genericSet (FSBook.before M hb hbf hα) K)) := by
   have hQ : rndBinSeqs.{u} ∈ M.carrier := rndBinSeqs_mem
-  obtain ⟨book, hb, hbf, h⟩ := FSBook.exists_book M pure_property
+  obtain ⟨book, hb, hbf, h⟩ := FSBook.exists_book M pure_stageProperty
       (p := ZFSet.pair ZFSet.omega (ZFSet.pair rndBinSeqs B))
-      (pair_mem omega_mem (pair_mem hQ hB)) fun book hb hbf α hα K hK ↦ by
-    have hccc := fsIter_hasCCC M hb hbf α (ZFSet.mem_insert_of_mem _ hα)
-    have h1 : aleph1In (M.extend _ hK).carrier = aleph1In M.carrier :=
-      ccc_aleph1In_eq M _ hccc hK
-    have hch' : CHIn (M.extend _ hK).carrier := fsIter_chIn M hb hbf hα hch hK
-    have hB' : B ∈ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem hB
-    by_cases hu : Unbounded (M.extend _ hK).carrier (aleph1In M.carrier) B
-    · obtain ⟨R, hR, hRs, h⟩ := exists_stage hch' hB' (h1.symm ▸ hu) hdown
-      rw [h1] at hRs h
-      exact ⟨R, hR, hRs, (property_iff rndBinSeqs_mem hB').mpr fun _ ↦ h⟩
-    · exact ⟨∅, empty_mem _, fun _ h ↦ (ZFSet.notMem_empty _ h).elim,
-        (property_iff rndBinSeqs_mem hB').mpr fun h ↦ (hu h).elim⟩
+      (pair_mem omega_mem (pair_mem hQ hB)) fun _ hb hbf _ hα _ hK ↦
+        exists_stageProperty M hch hB hdown hb hbf hα hK
   exact ⟨book, hb, hbf, fun α hα K hK ↦
-    (property_iff (T := (M.extend _ hK).carrier) rndBinSeqs_mem
+    (stageProperty_iff (T := (M.extend _ hK).carrier) rndBinSeqs_mem
       (subset_genericExtension _ hK.one_mem hB)).mp (h α hα K hK)⟩
 
 section

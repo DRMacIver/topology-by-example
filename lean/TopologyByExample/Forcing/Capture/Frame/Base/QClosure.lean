@@ -61,7 +61,7 @@ structure Closed (V : Set ZFSet.{u}) [TransitiveModel V] (D : Params M)
 
 /-- One countable ordinal works for every parameter of the test. -/
 theorem exists_closed (hmv : M ⊆ V) (F : Frame V S X B) (hs : Stored V S B)
-    (hl : Localizes M V S B) (hv : D.Valid V) (hy : Y ∈ V) (he : e ∈ V)
+    (hl : Localizes M V S B) (hv : D.Valid V Num.s') (hy : Y ∈ V) (he : e ∈ V)
     (hi : IsInjection (pool V) ZFSet.omega e) (hH : H ∈ B) :
     ∃ δ, Closed V D S Y e H δ := by
   have h1 := hmv (aleph1In_mem (M := M))

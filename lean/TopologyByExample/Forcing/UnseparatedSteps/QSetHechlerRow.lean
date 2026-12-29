@@ -13,6 +13,7 @@ public import TopologyByExample.Forcing.UniverseSpectrum.TreeSentences.Sentences
 public import TopologyByExample.Forcing.UnseparatedSteps.Internal
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.ConvergenceModels.OmegaHitting
+import TopologyByExample.Forcing.JointProfiles.Category
 import TopologyByExample.Forcing.JointProfiles.Values
 import TopologyByExample.Forcing.SequentialModels.QSetSentence
 import TopologyByExample.Forcing.UnseparatedSteps.CopyTests
@@ -86,10 +87,7 @@ theorem exists_hechler_qSet_freeSequences : ∃ N : CTM.{u},
   have hcov := hAll.not_meagreCovering hCH hG (cofinally_withFreeAvoid D hB hb hT hGCH hs hbf
     (supplies_hechler_addsCohen M _ _) passesToCopies_addsCohen)
   have hv : InvariantValues (M.extend _ hG).carrier true true true true true false false :=
-    .of_large (iff_of_true rfl hsp) (iff_of_true rfl hbd) (iff_of_true rfl hcov)
-      (iff_of_true rfl (mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hbd))
-      (mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hbd)
-      (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)
+    .of_hechler hsp hbd hcov
   exact ⟨_, hv.holds_withQSet hc hQ
       (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In hsp)
       (iff_of_true rfl (noSouslinTree_withTree hA hGCH hG)), hc,

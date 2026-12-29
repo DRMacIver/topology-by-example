@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
-public import TopologyByExample.Forcing.LadderRows.Poset
+public import TopologyByExample.Forcing.LadderRows.Assignment
 import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.TreePoset.Params
 
@@ -20,8 +20,8 @@ ordinal `b ∈ N` closed under the function bounding the extensions of `p` in th
 contain a given finite set of triples. The ladder of `δ` has only finitely many points below `b`,
 and we prescribe the values there.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 public section
@@ -87,51 +87,23 @@ private theorem exists_bounds (S : System V E L) (hD : D ∈ V)
   obtain ⟨q, hq, h₁, h₂, h₃⟩ := h' h
   exact ⟨q, hq, h₁, h₂, fun f c h y k he ↦ mem_aleph1In_trans hβ (h₃ f c h y k he) hβ'⟩
 
-/-- **One step of the construction of a generic condition.** -/
-theorem System.exists_step (S : System V E L) (hN : Model V θ N)
-    (hE : Model.height V N ∈ E) (hp : p ∈ conds V (param (aleph1In V) E L)) (hpN : p ∈ N)
-    (hDN : D ∈ N) (hDs : D ⊆ conds V (param (aleph1In V) E L))
-    (hDd : (ladderPoset V (param (aleph1In V) E L)).IsDense D) (hΦN : Φ ∈ N)
-    (hΦf : Set.Finite {f | f ∈ Φ}) (hΦ : ∀ f ∈ Φ, Colour (aleph1In V) f) :
-    ∃ q ∈ D, q ∈ N ∧ p ⊆ q ∧ ∀ f ∈ Φ, ∀ n : ℕ, ∀ y k, tri (Model.height V N) (zfNat n) y ∈ L →
-      tri (Model.height V N) (zfNat n) k ∈ f → ¬ Def p f y → Def q f y → cell f y k ∈ q := by
-  set δ := Model.height V N with hδ
-  have h1 : aleph1In V ∈ V := aleph1In_mem
-  have h1N := hN.aleph1 hpN
-  have hωN := hN.omega_mem hpN
-  have hω : ZFSet.omega.{u} ∈ V := omega_mem
-  have hΦV := hN.trans hΦN
-  have hDV := hN.trans hDN
-  obtain ⟨hpV, hpg, -⟩ := S.mem_conds.mp hp
-  have hδ1 : δ ∈ aleph1In V := hN.height_mem
-  have hΦc : IsCountableIn V Φ := isCountableIn_of_isFiniteIn hΦV
-    ((mem_finSubsetsIn hΦV).mp ((mem_finSubsetsIn_iff hΦV).mpr ⟨fun _ h ↦ h, hΦf⟩)).2.2
-  set A := ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega) with hA
-  have hAV : A ∈ V := prod_mem hΦV (prod_mem h1 hω)
-  have hFN : finSubsetsIn V A ∈ N := TreePoset.model_finSubsets_mem hN
-    (Model.prod_mem hN hΦN (Model.prod_mem hN h1N hωN))
-  -- a bound for the given condition
-  obtain ⟨β₀, hβ₀N, hβ₀, hlow⟩ := hN.witness h1N (P := fun β ↦ Low β p) (pureDelta0_low 0 1) [p]
-    (by simpa using hpN) (fun _ _ ↦ Iff.rfl) (by
-      obtain ⟨β, hβ, h⟩ := S.exists_height hp
-      exact ⟨β, hβ, fun f c hc y k he ↦ h f y k (by subst he; exact hc)⟩)
-  -- an ordinal closed under the bounding function
-  have hB : Definable2 V (Bounds (finSubsetsIn V A) D p) :=
-    ((pureDelta0_bounds 2 3 4 0 1).toDefinable2 (M := V) [finSubsetsIn V A, D, p] (by
-      simp [hN.trans hFN, hDV, hpV])).of_iff fun _ _ ↦ Iff.rfl
-  obtain ⟨b, hbN, hb1, hβb, hb⟩ := hN.witness h1N (P := fun b ↦ β₀ ∈ b ∧ ∀ γ ∈ b, ∃ β ∈ b,
-      γ ∈ β ∧ ∃ β' ∈ β, Bounds (finSubsetsIn V A) D p γ β')
-    ((PureDelta0.mem 1 0).and (.ball 0 (.bex 1 ((PureDelta0.mem 1 0).and
-      (.bex 0 (pureDelta0_bounds 5 6 7 2 0)))))) [β₀, finSubsetsIn V A, D, p]
-    (by simp [hβ₀N, hFN, hDN, hpN]) (fun _ _ ↦ Iff.rfl) (by
-      obtain ⟨C, hC, hCc, hcl⟩ := exists_club_closed hB fun γ hγ ↦
-        exists_bounds S hDV hDs hpV hΦV hΦc hγ
-      obtain ⟨b, hb, hβb⟩ := hCc.2.1 β₀ hβ₀
-      exact ⟨b, hCc.1 hb, hβb, (hcl b hb).2⟩)
-  have hbδ : b ∈ δ := ZFSet.mem_inter.mpr ⟨hbN, hb1⟩
-  have hbo := isOrdinal_aleph1In.mem hb1
-  -- the points of the ladder below this ordinal
-  let s := ZFSet.sep (fun y ↦ ∃ n : ℕ, tri δ (zfNat n) y ∈ L) b
+/-- The points of a ladder below a fixed bound. -/
+@[expose] def segment (δ L b : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun y ↦ ∃ n : ℕ, tri δ (zfNat n) y ∈ L) b
+
+/-- The still unassigned values prescribed by a ladder below a smaller ordinal
+form a finite assignment. -/
+theorem System.ladder_assignment (S : System V E L) {δ b : ZFSet.{u}} (hE : δ ∈ E)
+    (hbδ : b ∈ δ) (hΦV : Φ ∈ V) (hΦf : Set.Finite {f | f ∈ Φ})
+    (hΦ : ∀ f ∈ Φ, Colour (aleph1In V) f) (p : ZFSet.{u}) :
+    Set.Finite {y | y ∈ segment δ L b} ∧
+      ∃ t, Assignment V t ∧ t ⊆ ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega) ∧
+        ∀ {f y k}, cell f y k ∈ t ↔ f ∈ Φ ∧ y ∈ segment δ L b ∧ k ∈ ZFSet.omega ∧
+          ¬ Def p f y ∧ ∃ n : ℕ, tri δ (zfNat n) y ∈ L ∧ tri δ (zfNat n) k ∈ f := by
+  have hδ1 := S.sub hE
+  have hb1 := isOrdinal_aleph1In.isTransitive _ hδ1 hbδ
+  let A := ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega)
+  let s := segment δ L b
   have hs : Set.Finite {y | y ∈ s} := by
     obtain ⟨m, hm⟩ := Filter.eventually_atTop.mp (S.tendsto δ hE b hbδ)
     have : {y | y ∈ s} ⊆ ⋃ n ∈ {n | n < m}, {y | tri δ (zfNat n) y ∈ L} := fun y hy ↦ by
@@ -140,11 +112,6 @@ theorem System.exists_step (S : System V E L) (hN : Model V θ N)
         n ∈ {n | n < m}) hn
     exact ((Set.finite_lt_nat m).biUnion fun n _ ↦
       Set.Subsingleton.finite fun y hy y' hy' ↦ S.uniq δ hE n y y' hy hy').subset this
-  obtain ⟨γ, hγ, hsγ⟩ := exists_bound_of_finite hs (ZFSet.sep_subset) hb1
-    (by
-      rcases lt_trichotomy_aleph1 zero_mem_aleph1 hb1 with h | h | h
-      exacts [h, (ZFSet.notMem_empty _ (h ▸ hβb)).elim, (ZFSet.notMem_empty _ h).elim])
-    fun γ hγ ↦ let ⟨β, hβ, h, _⟩ := hb γ hγ; ⟨β, hβ, h⟩
   -- the prescribed values
   let t := ZFSet.sep (fun z ↦ ∃ f y k, z = cell f y k ∧ y ∈ s ∧ ¬ Def p f y ∧
     ∃ n : ℕ, tri δ (zfNat n) y ∈ L ∧ tri δ (zfNat n) k ∈ f) A
@@ -176,26 +143,70 @@ theorem System.exists_step (S : System V E L) (hN : Model V θ N)
     refine (hΦf.biUnion fun f _ ↦ hs.biUnion fun y _ ↦ Set.Subsingleton.finite ?_).subset this
     rintro _ ⟨h, k, rfl⟩ _ ⟨h', k', rfl⟩
     rw [huniq h h']
+  have hAV : A ∈ V := prod_mem hΦV (prod_mem aleph1In_mem omega_mem)
+  have htV := trans (finSubsetsIn_mem hAV) ((mem_finSubsetsIn_iff hAV).mpr ⟨htA, htf⟩)
+  refine ⟨hs, t, ⟨htV, htf, ⟨_, hΦV, isCountableIn_of_finite hΦV hΦf, hΦ, _, hb1, ?_⟩,
+    fun _ _ _ _ ↦ huniq⟩, htA, fun {_ _ _} ↦ ht⟩
+  intro z hz
+  obtain ⟨f, hf, y, hy, k, hk, rfl⟩ := hcells hz
+  exact ZFSet.pair_mem_prod.mpr ⟨hf, ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hy).1, hk⟩⟩
+
+/-- **One step of the construction of a generic condition.** -/
+theorem System.exists_step (S : System V E L) (hN : Model V θ N)
+    (hE : Model.height V N ∈ E) (hp : p ∈ conds V (param (aleph1In V) E L)) (hpN : p ∈ N)
+    (hDN : D ∈ N) (hDs : D ⊆ conds V (param (aleph1In V) E L))
+    (hDd : (ladderPoset V (param (aleph1In V) E L)).IsDense D) (hΦN : Φ ∈ N)
+    (hΦf : Set.Finite {f | f ∈ Φ}) (hΦ : ∀ f ∈ Φ, Colour (aleph1In V) f) :
+    ∃ q ∈ D, q ∈ N ∧ p ⊆ q ∧ ∀ f ∈ Φ, ∀ n : ℕ, ∀ y k, tri (Model.height V N) (zfNat n) y ∈ L →
+      tri (Model.height V N) (zfNat n) k ∈ f → ¬ Def p f y → Def q f y → cell f y k ∈ q := by
+  set δ := Model.height V N with hδ
+  have h1 : aleph1In V ∈ V := aleph1In_mem
+  have h1N := hN.aleph1 hpN
+  have hωN := hN.omega_mem hpN
+  have hω : ZFSet.omega.{u} ∈ V := omega_mem
+  have hΦV := hN.trans hΦN
+  have hDV := hN.trans hDN
+  have hpV := (S.mem_conds.mp hp).1
+  have hδ1 : δ ∈ aleph1In V := hN.height_mem
+  have hΦc := isCountableIn_of_finite hΦV hΦf
+  set A := ZFSet.prod Φ (ZFSet.prod (aleph1In V) ZFSet.omega) with hA
+  have hAV : A ∈ V := prod_mem hΦV (prod_mem h1 hω)
+  have hFN : finSubsetsIn V A ∈ N := TreePoset.model_finSubsets_mem hN
+    (Model.prod_mem hN hΦN (Model.prod_mem hN h1N hωN))
+  have h0N : ∅ ∈ N := hN.countable_subset hωN isCountableIn_omega ZFSet.omega_zero
+  -- an ordinal closed under the bounding function
+  have hB : Definable2 V (Bounds (finSubsetsIn V A) D p) :=
+    ((pureDelta0_bounds 2 3 4 0 1).toDefinable2 (M := V) [finSubsetsIn V A, D, p] (by
+      simp [hN.trans hFN, hDV, hpV])).of_iff fun _ _ ↦ Iff.rfl
+  obtain ⟨b, hbN, hb1, h0b, hb⟩ := hN.witness h1N (P := fun b ↦ ∅ ∈ b ∧ ∀ γ ∈ b, ∃ β ∈ b,
+      γ ∈ β ∧ ∃ β' ∈ β, Bounds (finSubsetsIn V A) D p γ β')
+    ((PureDelta0.mem 1 0).and (.ball 0 (.bex 1 ((PureDelta0.mem 1 0).and
+      (.bex 0 (pureDelta0_bounds 5 6 7 2 0)))))) [∅, finSubsetsIn V A, D, p]
+    (by simp [h0N, hFN, hDN, hpN]) (fun _ _ ↦ Iff.rfl) (by
+      obtain ⟨C, hC, hCc, hcl⟩ := exists_club_closed hB fun γ hγ ↦
+        exists_bounds S hDV hDs hpV hΦV hΦc hγ
+      obtain ⟨b, hb, h0b⟩ := hCc.2.1 ∅ zero_mem_aleph1
+      exact ⟨b, hCc.1 hb, h0b, (hcl b hb).2⟩)
+  have hbδ : b ∈ δ := ZFSet.mem_inter.mpr ⟨hbN, hb1⟩
+  have hbo := isOrdinal_aleph1In.mem hb1
+  -- the points of the ladder below this ordinal
+  obtain ⟨hs, t, ht', htA, ht⟩ := S.ladder_assignment hE hbδ hΦV hΦf hΦ p
+  obtain ⟨γ, hγ, hsγ⟩ := exists_bound_of_finite hs ZFSet.sep_subset hb1 h0b
+    fun γ hγ ↦ let ⟨β, hβ, h, _⟩ := hb γ hγ; ⟨β, hβ, h⟩
   have hδN {y : ZFSet.{u}} (hy : y ∈ δ) : y ∈ N := (ZFSet.mem_inter.mp hy).1
   have hbN' : b ⊆ δ := (isOrdinal_aleph1In.mem hδ1).isTransitive _ hbδ
-  have htN : t ∈ N := hN.finite_mem hpN htf fun z hz ↦ by
-    obtain ⟨f, hf, y, hy, k, hk, rfl⟩ := hcells hz
+  have htN : t ∈ N := hN.finite_mem hpN ht'.finite fun z hz ↦ by
+    obtain ⟨f, hf, c, hc, rfl⟩ := ZFSet.mem_prod.mp (htA hz)
+    obtain ⟨y, -, k, hk, rfl⟩ := ZFSet.mem_prod.mp hc
+    have hy := (ht.mp hz).2.1
     exact hN.pair (hN.countable_subset hΦN hΦc hf) (hN.pair (hδN (hbN' (ZFSet.mem_sep.mp hy).1))
       (hN.countable_subset hωN isCountableIn_omega hk))
-  have htF : t ∈ finSubsetsIn V A := (mem_finSubsetsIn_iff hAV).mpr ⟨htA, htf⟩
+  have htF : t ∈ finSubsetsIn V A := (mem_finSubsetsIn_iff hAV).mpr ⟨htA, ht'.finite⟩
   -- some member of the dense set contains the prescribed values
   have hex : ∃ q ∈ D, p ⊆ q ∧ t ⊆ q := by
-    obtain ⟨Ψ, hΨ, hΨc, hΨf, hm⟩ := S.exists_colours hp
-    have hββ : β₀ ⊆ b := hbo.isTransitive _ hβb
-    obtain ⟨q, hq, hqg, hqc, hpq, htq, -⟩ := exists_extend S hpV hpg hb1
-      (fun f y k h ↦ hββ (hlow _ _ h _ _ rfl)) (union_mem hΦV hΨ)
-      (isCountableIn_union hΦV hΨ hΦc hΨc) (fun f hf ↦ (ZFSet.mem_union.mp hf).elim (hΦ f) (hΨf f))
-      (fun f y k h ↦ ZFSet.mem_union.mpr (.inr ((hm f).mpr ⟨y, k, h⟩))) (hN.trans htN) htf
-      (fun z hz ↦ by
-        obtain ⟨f, hf, y, hy, k, hk, rfl⟩ := hcells hz
-        exact ⟨f, ZFSet.mem_union.mpr (.inl hf), y, (ZFSet.mem_sep.mp hy).1, k, hk, rfl,
-          (ht.mp hz).2.2.2.1⟩) fun f y k k' h h' ↦ huniq h h'
-    obtain ⟨r, hr, hrq⟩ := hDd q (S.mem_conds.mpr ⟨hq, hqg, hqc⟩)
+    obtain ⟨q, hq, hpq, htq⟩ := ht'.extend S hp fun _ _ _ h hd ↦
+      ((ht.mp h).2.2.2.1 hd).elim
+    obtain ⟨r, hr, hrq⟩ := hDd q hq
     have := (le_iff.mp hrq).2.2
     exact ⟨r, hr, fun _ h ↦ this (hpq h), fun _ h ↦ this (htq h)⟩
   obtain ⟨β, hβb', -, β', hβ', hbd⟩ := hb γ hγ

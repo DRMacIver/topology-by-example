@@ -52,28 +52,34 @@ namespace Book
 
 variable {M : CTM.{u}} {B : Book M} {β : ZFSet.{u}} {G : Set ZFSet.{u}}
 
+section
+
+variable {U : BookFrame M} {B : Book M U}
+
 /-- Adding the largest element as last coordinate gives a stronger condition. -/
 theorem dom_insert_top (hβ : β ∈ aleph2In M.carrier) {q : ZFSet.{u}}
-    (hq : q ∈ fsDomain M.carrier (insert β β)) (hd : β ∉ dom q) :
+    (hq : q ∈ U.frame.conds (insert β β)) (hd : β ∉ dom q) :
     (B.poset (B.index_succ hβ)).Le (insert (ZFSet.pair β ∅) q) q := by
   have hi := B.index_succ hβ
-  have hqβ : q ∈ fsDomain M.carrier β := by
-    refine (mem_fsDomain_iff_dom_subset (B.index_mem (B.index_lt hβ)) (B.index_mem hi)
+  have hqβ : q ∈ U.frame.conds β := by
+    refine (U.frame.mem_conds_iff (B.index_mem (B.index_lt hβ)) (B.index_mem hi)
       fun _ h ↦ ZFSet.mem_insert_of_mem _ h).mpr ⟨hq, fun x hx ↦ ?_⟩
     obtain ⟨y, hy⟩ := mem_dom.mp hx
-    have := (ZFSet.pair_mem_prod.mp (((mem_fsDomain (B.index_mem hi)).mp hq).2.1 hy)).1
+    have := (ZFSet.pair_mem_prod.mp (((U.frame.mem_conds (B.index_mem hi)).mp hq).2.1 hy)).1
     rcases ZFSet.mem_insert_iff.mp this with rfl | h
     exacts [(hd hx).elim, h]
   have he : restrict q β = q := by
     ext z
     refine ⟨fun h ↦ (mem_restrict.mp h).1, fun h ↦ ?_⟩
     obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp
-      (((mem_fsDomain (B.index_mem (B.index_lt hβ))).mp hqβ).2.1 h)
+      (((U.frame.mem_conds (B.index_mem (B.index_lt hβ))).mp hqβ).2.1 h)
     exact mem_restrict.mpr ⟨h, x, hx, y, rfl⟩
-  refine insert_le hβ hqβ (omega_subset_alephNatIn 1 (zfNat_mem_omega 0)) hq ?_
+  refine insert_le_label hβ hqβ U.frame.zero hq ?_
     fun _ h ↦ (hd h).elim
   rw [he]
   exact (B.poset (B.index_lt hβ)).le_refl q hqβ
+
+end
 
 /-- The order at a successor stage in terms of restrictions and last coordinates. -/
 theorem le_of_restrict (hβ : β ∈ aleph2In M.carrier) {r p : ZFSet.{u}}
@@ -98,22 +104,28 @@ theorem le_of_restrict (hβ : β ∈ aleph2In M.carrier) {r p : ZFSet.{u}}
       · exact .inr (mem_restrict.mpr ⟨hz, x, hx, y, rfl⟩)
   exact he ▸ insert_le hβ hle.mem_left hζ hp hle h
 
+section
+
+variable {U : BookFrame M} {B : Book M U}
+
 /-- Below every condition of a generic filter there is one with a last coordinate. -/
 theorem exists_top (hβ : β ∈ aleph2In M.carrier) (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
     {p : ZFSet.{u}} (hp : p ∈ G) :
     ∃ q ∈ G, β ∈ dom q ∧ (B.poset (B.index_succ hβ)).Le q p := by
-  have hD : Definable1 M.carrier (fun q ↦ ∃ x ∈ aleph1In M.carrier, ZFSet.pair β x ∈ q) :=
+  have hD : Definable1 M.carrier (fun q ↦ ∃ x ∈ U.frame.W, ZFSet.pair β x ∈ q) :=
     ((PureDelta0.bex 2 (PureDelta0.pair_mem 2 0 1)).toDefinable1 (M := M.carrier)
-      [β, aleph1In M.carrier] (by simp [B.index_mem (B.index_lt hβ), aleph1In_mem])).of_iff
+      [β, U.frame.W] (by simp [B.index_mem (B.index_lt hβ), U.frame.W_mem])).of_iff
         fun _ _ ↦ Iff.rfl
   obtain ⟨q, hq, ⟨x, -, hx⟩, hqp⟩ := hG.meets_definable_denseBelow hp hD fun q hq _ ↦ by
     by_cases hd : β ∈ dom q
-    · exact ⟨q, hq, (B.poset _).le_refl q hq, _, (dom_apply (B.index_succ hβ) hq hd).1,
-        (dom_apply (B.index_succ hβ) hq hd).2⟩
+    · exact ⟨q, hq, (B.poset _).le_refl q hq, _, (dom_apply_label (B.index_succ hβ) hq hd).1,
+        (dom_apply_label (B.index_succ hβ) hq hd).2⟩
     · have h := dom_insert_top (B := B) hβ hq hd
-      exact ⟨_, h.mem_left, h, ∅, omega_subset_alephNatIn 1 (zfNat_mem_omega 0),
+      exact ⟨_, h.mem_left, h, ∅, U.frame.zero,
         ZFSet.mem_insert _ _⟩
   exact ⟨q, hq, mem_dom.mpr ⟨x, hx⟩, hqp⟩
+
+end
 
 end Book
 

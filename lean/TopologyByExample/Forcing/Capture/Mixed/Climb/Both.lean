@@ -53,7 +53,7 @@ theorem climb_both (ht : IsChain V θ T) (hi : i ∈ V) (ho : i.IsOrdinal) (hl :
     zfdef
   have hp := prod_mem hm ht.mem
   have hx := ZFSet.pair_mem_prod.mpr ⟨ha', hk⟩
-  obtain ⟨F, hf, r, v, he, hv, h0, hs, hh⟩ := NoNewReals.exists_graph_run hp hx hp
+  obtain ⟨F, hf, r, v, he, hv, h0, hs, hh⟩ := TransitiveModel.exists_graph_run hp hx hp
     (isCountableIn_prod hm ht.mem hc ht.countable) hx hd fun w hw x hx ↦ by
       obtain ⟨j, hj, A, hA, rfl⟩ := ZFSet.mem_prod.mp hw
       obtain ⟨k, hk, B, hB, rfl⟩ := ZFSet.mem_prod.mp hx

@@ -187,7 +187,6 @@ private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
     (hQk : ∀ i, HasCCC (M.extend _ hG).carrier (prodPoset Q (colPoset (M.extend _ hG).carrier
       (D i) ((hL.pair B.index_top hG).mem i)))) : HasFiltersIn (M.extend _ hG).carrier Q := by
   intro 𝒟 h𝒟 h𝒟i h𝒟d
-  have h1 := aleph1In_mem (M := M.carrier)
   have h2o := isOrdinal_aleph2In (M := M.carrier)
   have hsK {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
       (hK : IsGeneric (B.poset (B.index_lt hα)) K) :
@@ -245,20 +244,8 @@ private theorem Late.hasFilters (hL : Late B D) {G : Set ZFSet.{u}}
     rw [hval]
     rw [hcG, hcG, h1N] at hlk
     exact hlk.anti hKN
-  obtain ⟨H, hH, hHs, hH0, hHu, hHd, hHm⟩ :=
-    fsIter_stage_generic_filter M B.mem B.func hα (hL.good α hα) hG
-  rw [show fsEvalRel M.carrier (apply B.f α) _ = val G σ from hrel] at hHu hHd hHm
-  obtain ⟨H', hH', h3, h4, h5, h6, h7⟩ := fsIter_ma_sc_push_filter Q hπ hπf hπ0 hlπ hED hH hHs
-    hH0 hHd fun γ hγ ↦ by
-      have hγK := hsK hα hK (trans h1 hγ)
-      have h1M := hsK hα hK h1
-      have hEγ : ZFSet.sep (fun ξ ↦ ZFSet.pair γ ξ ∈ val G τ) (aleph1In M.carrier) ∈
-          (M.extend _ hK).carrier := sep_mem' h1M (by zfdef)
-      obtain ⟨η, hη, hηE⟩ := hHm _ hEγ fun ξ hξ ↦ by
-        obtain ⟨η, hη, h1, h2⟩ := hEd γ hγ ξ hξ
-        exact ⟨η, ZFSet.mem_sep.mpr ⟨hη, h1⟩, hη, h2⟩
-      exact ⟨η, hη, (ZFSet.mem_sep.mp hηE).2⟩
-  exact ⟨H', hH', h3, h4, h5, h6, fun D hD ↦ h7 D (ZFSet.mem_union.mpr (.inl hD))⟩
+  exact FilteredBook.filter_of_transfer B.mem B.func hα (hL.good α hα) hG hrel hEK Q hπ hπf hπ0
+    hlπ hEd (fun D hD ↦ hED D (ZFSet.mem_union.mpr (.inl hD)))
 
 /-- Uncountable cliques. -/
 private theorem Late.exists_clique (hL : Late B D) (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}

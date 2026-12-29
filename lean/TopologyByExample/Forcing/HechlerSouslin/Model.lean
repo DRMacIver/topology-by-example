@@ -12,6 +12,7 @@ public import TopologyByExample.Forcing.Universe.Properties
 import TopologyByExample.Forcing.HechlerIteration.Reals
 import TopologyByExample.Forcing.HechlerSouslin.Preserve
 import TopologyByExample.Forcing.HechlerSouslin.Stages
+import TopologyByExample.Forcing.Preservation.Power
 import TopologyByExample.Forcing.SouslinExtension.Cardinals
 
 /-!
@@ -72,7 +73,9 @@ theorem exists_ctm_martinAxiomTraces :
   obtain ⟨G, hG, -⟩ := exists_generic M P P.one_mem_P
   let N := (M.extend P hG).carrier
   have hsN : M.carrier ⊆ N := subset_genericExtension P hG.one_mem
-  have hTN : IsBinarySouslinTreeIn N S := stage_souslin hb hbf hbook hS hT hκ hG
+  have hactive := fun α hα ↦ (hbook α hα).imp_right (centredStage_of_hechler hb hbf)
+  have hTN : IsBinarySouslinTreeIn N S :=
+    stage_souslin hb hbf (fun α hα _ ↦ hactive α hα) hS hT hκ hG
   have hsplit := eventuallySplits_mixed M hb hbf hA hs (fun β hβ ↦ by
     have hF := apply_mem_codomain hbf hβ
     rcases hbook β hβ with h | h
@@ -82,15 +85,11 @@ theorem exists_ctm_martinAxiomTraces :
   rw [← ccc_aleph1In_eq M P hccc hG] at hsplit
   obtain ⟨hB, hC⟩ := not_bounding_and_not_meagreCovering M hb hbf hA hs hcof hG
   have hnCH : ¬ CHIn N := fun h ↦ hB (chIn_implies_boundingNumberEqAleph1In h)
-  have h2 : HasInjectionIn N (aleph2In N) (powersetIn N ZFSet.omega) :=
-    hasInjectionIn_cardSuccIn_of_not_hasInjectionIn (powersetIn_mem omega_mem) aleph1In_mem hnCH
-  obtain ⟨h0, h1, -⟩ := ccc_aleph2_poset_cardinal_bounds M P hccc hasInjectionIn_fsDomain_aleph2
-    hGCH hG
+  obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
   exact ⟨M.extend P hG, S, hsN hS, hTN, coherent_of_merging hS hT hm,
     fun Q hQc hQt hQ 𝒟 h𝒟 h𝒟i h𝒟d ↦
-      exists_filter hb hbf hbook hhit hS hT hG hQ hQc hQt h𝒟 h𝒟i h𝒟d, ⟨h2, h0⟩,
-    hasInjectionIn_trans (powersetIn_mem aleph1In_mem) aleph2In_mem (powersetIn_mem omega_mem)
-      h1 h2, hsplit.splittingNumberEqAleph1In (hsN hA), hB, hC⟩
+      exists_filter hb hbf (fun α hα _ ↦ hactive α hα) hhit hS hT hG hQ hQc hQt h𝒟 h𝒟i h𝒟d,
+      hc₂, hp₁, hsplit.splittingNumberEqAleph1In (hsN hA), hB, hC⟩
 
 /-- **Souslin's hypothesis with `𝔰 = ℵ₁ < 𝔟`.** There is a model of `𝔠 = 2^ℵ₁ = ℵ₂` with no Souslin
 tree and no uncountable `Q`-set, in which the splitting number is `ℵ₁`, and neither the bounding

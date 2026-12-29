@@ -38,6 +38,14 @@ private def doubleStep (M : Set ZFSet.{u}) [TransitiveModel M] (α r : ZFSet.{u}
 def double (M : Set ZFSet.{u}) [TransitiveModel M] (α : ZFSet.{u}) : ZFSet.{u} :=
   wfRec (doubleStep M) α
 
+/-- Doubling is unchanged by an extension which preserves the first uncountable ordinal. -/
+theorem double_eq_of_aleph1In_eq {N : Set ZFSet.{u}} [TransitiveModel N]
+    (h : aleph1In N = aleph1In M) : double N = double M := by
+  have he : doubleStep N = doubleStep M := by
+    funext α r
+    simp only [doubleStep, h]
+  exact funext fun α ↦ by rw [double, double, he]
+
 /-- The set of all doubling pairs. -/
 def doubleGraph (M : Set ZFSet.{u}) [TransitiveModel M] : ZFSet.{u} :=
   wfRecGraph (doubleStep M) (aleph1In M)

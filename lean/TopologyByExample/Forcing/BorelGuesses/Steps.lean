@@ -24,8 +24,8 @@ same functions on `ω₁`.
 So each profile with `2^ℵ₁ > 𝔠 = ℵ₂` gives a model in which Borel guesses are missed, with the same
 values of the other properties and with either value of `2^ℵ₁ > 𝔠`.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 public section
@@ -136,10 +136,12 @@ theorem separationPrincipleIn (hM : SeparationPrincipleIn M) : SeparationPrincip
   exact ⟨j, hj, fun b hb i hi hbi ↦
     mt (hR (isOrdinal_aleph1In.isTransitive _ hd hb) hi hγ hj).mpr (h' b hb i hi hbi)⟩
 
-/-- An extension without new functions on `ω₁` keeps the existence of splitting reals with
-supports. -/
-theorem supportedSplittingIn (hM : SupportedSplittingIn M) : SupportedSplittingIn N := by
-  obtain ⟨K, hK, r, hr, R, hR, hi, hc, hs, hq⟩ := hM
+/-- An extension without new functions on `ω₁` preserves the support requirements on a
+given family of splitting reals. -/
+theorem hasSupportsIn {K r R : ZFSet.{u}} (hR : R ∈ M)
+    (hM : HasSupportsIn M ZFSet.omega (aleph1In M) K r R) :
+    HasSupportsIn N ZFSet.omega (aleph1In N) K r R := by
+  obtain ⟨hc, hs, hq⟩ := hM
   have hW : aleph1In M ∈ M := aleph1In_mem
   have hWW := prod_mem hW hW
   have hW1 : HasInjectionIn M (aleph1In M) (aleph1In M) := hasInjectionIn_refl hW
@@ -147,9 +149,7 @@ theorem supportedSplittingIn (hM : SupportedSplittingIn M) : SupportedSplittingI
     fun z hz ↦ by
       obtain ⟨x, hx, y, hy, rfl⟩ := hE z hz
       exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-  refine ⟨K, h.subset hK, r, h.subset hr, R, h.subset hR, ?_, ?_, ?_, ?_⟩
-  · rw [h.powersetIn_omega_eq]
-    exact h.up hi
+  refine ⟨?_, ?_, ?_⟩
   · rw [h.aleph1In_eq]
     intro E hE hEr hEc
     obtain ⟨hEM, hEcM⟩ := h.countable_mem hE hWW (hsub hEr) hEc
@@ -167,6 +167,14 @@ theorem supportedSplittingIn (hM : SupportedSplittingIn M) : SupportedSplittingI
     refine ⟨a, h.subset ha, haf, fun f hf hff ↦ ?_⟩
     obtain ⟨δ, hδ, h1, h2, A, hA, E, hE, h3⟩ := hst f (h.mem _ hW f hf hff) hff
     exact ⟨δ, hδ, h1, h2, A, h.subset hA, E, h.subset hE, h3⟩
+
+/-- An extension without new functions on `ω₁` keeps the existence of splitting reals with
+supports. -/
+theorem supportedSplittingIn (hM : SupportedSplittingIn M) : SupportedSplittingIn N := by
+  obtain ⟨K, hK, r, hr, R, hR, hi, hs⟩ := hM
+  refine ⟨K, h.subset hK, r, h.subset hr, R, h.subset hR, ?_, h.hasSupportsIn hR hs⟩
+  rw [h.powersetIn_omega_eq]
+  exact h.up hi
 
 end NoNewAleph1Sequences
 

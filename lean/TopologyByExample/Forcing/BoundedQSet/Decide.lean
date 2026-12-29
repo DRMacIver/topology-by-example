@@ -16,8 +16,8 @@ import TopologyByExample.Forcing.FilterMiller.Param
 The coding forcing is proper, and every function on the natural numbers in its generic extensions
 is captured by slaloms of the ground model of any width tending to infinity.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -54,21 +54,23 @@ theorem finitelyDecisive_of_single {Q : ForcingPoset V} (h : ∀ p ∈ Q.P, p = 
 
 /-- If the data do not form a tower, then the forcing is trivial. -/
 theorem codePoset_single {hI : I ∈ V} {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
-    (h : ¬(IsCode e ∧ IsTower V I B A)) :
-    FinitelyDecisive V (codePoset V hI hB hA he hY) :=
+    {mode : GapDemand} (h : ¬(IsCode e ∧ IsTower V I B A mode)) :
+    FinitelyDecisive V (codePoset V hI hB hA he hY mode) :=
   finitelyDecisive_of_single fun _ hp ↦ (mem_codeP.mp hp).2.resolve_right fun h' ↦ h h'.1
 
 namespace Setting
 
-variable (S : Setting V B A e Y)
+variable {mode : GapDemand} (S : Setting V B A e Y mode)
+
+local notation "𝒞" => Cnd V B A e Y mode
 
 include S
 
 /-- Requirements given by dense open sets of the submodel can be met. -/
-theorem meets {r n : ZFSet.{u}} (hE : Open (Cnd V B A e Y) p E) (hEN : E ∈ N)
-    (hR : ∀ s ∈ E, ZFSet.pair n s ∈ R) (hr : r ∈ Cnd V B A e Y) (hrp : r ⊆ p) (hF : F ∈ V) {m₀ : ℕ}
+theorem meets {r n : ZFSet.{u}} (hE : Open 𝒞 p E) (hEN : E ∈ N)
+    (hR : ∀ s ∈ E, ZFSet.pair n s ∈ R) (hr : r ∈ 𝒞) (hrp : r ⊆ p) (hF : F ∈ V) {m₀ : ℕ}
     (hFm : F ⊆ zfNat m₀) (hf : ∀ k ∈ F, Free e r k) :
-    Meets V N (Cnd V B A e Y) e R n r F := by
+    Meets V N 𝒞 e R n r F := by
   refine ⟨E, hEN, hE.sub, hR, fun m w hw hwm ↦ ?_⟩
   obtain ⟨q, hq, hqr, hqF, hqw⟩ := S.coding.exists_fill hr hF ((mem_powersetIn omega_mem).mp hw).1 m
   have hFω {k} (hk : k ∈ F) : k ∈ ZFSet.omega :=
@@ -83,10 +85,10 @@ theorem meets {r n : ZFSet.{u}} (hE : Open (Cnd V B A e Y) p E) (hEN : E ∈ N)
     ⟨fun h ↦ ((hqw k hk hkF hkr).1 h).mono htq, fun h ↦ ((hqw k hk hkF hkr).2 h).mono htq⟩⟩
 
 /-- For all submodels containing a certain parameter there are generic conditions. -/
-private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈ N → Cnd V B A e Y ∈ N →
-    ∀ p ∈ Cnd V B A e Y, p ∈ N → ∃ q ∈ Cnd V B A e Y, q ⊆ p ∧
-      ∀ D ∈ N, D ⊆ Cnd V B A e Y → (∀ r ∈ Cnd V B A e Y, ∃ d ∈ D, d ⊆ r) →
-        ∀ v ∈ Cnd V B A e Y, v ⊆ q → ∃ d ∈ D, d ∈ N ∧ ∃ s ∈ Cnd V B A e Y, s ⊆ v ∧ s ⊆ d := by
+private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈ N → 𝒞 ∈ N →
+    ∀ p ∈ 𝒞, p ∈ N → ∃ q ∈ 𝒞, q ⊆ p ∧
+      ∀ D ∈ N, D ⊆ 𝒞 → (∀ r ∈ 𝒞, ∃ d ∈ D, d ⊆ r) →
+        ∀ v ∈ 𝒞, v ⊆ q → ∃ d ∈ D, d ∈ N ∧ ∃ s ∈ 𝒞, s ⊆ v ∧ s ⊆ d := by
   have hC := S.memC
   have hω := omega_mem (M := V)
   have hPω := powersetIn_mem hω
@@ -95,14 +97,14 @@ private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈
   have hf := definable_free S.meme
   have hn1 : zfNat.{u} 1 ∈ V := trans omega_mem (zfNat_mem_omega 1)
   obtain ⟨c₀, hc₀, hstep⟩ := exists_stepCode hC S.memA S.memB S.meme
-  obtain ⟨c₁, hc₁, hcorner⟩ := code_sections (V := V) (domains := [Cnd V B A e Y,
+  obtain ⟨c₁, hc₁, hcorner⟩ := code_sections (V := V) (domains := [𝒞,
     powersetIn V ZFSet.omega, powersetIn V ZFSet.omega]) hC (by simp [hC, hPω])
-    (R := fun ν ↦ Corner (Cnd V B A e Y) e (ν 1) (ν 2) (ν 3) (ν 0))
+    (R := fun ν ↦ Corner 𝒞 e (ν 1) (ν 2) (ν 3) (ν 0))
     (by unfold Corner; zfdef [hh, hf])
-  obtain ⟨c₂, hc₂, hdown⟩ := code_sections (V := V) (domains := [powersetIn V (Cnd V B A e Y)]) hC
+  obtain ⟨c₂, hc₂, hdown⟩ := code_sections (V := V) (domains := [powersetIn V 𝒞]) hC
     (by simp [hPC]) (R := fun ν ↦ ∃ d ∈ ν 1, ν 0 ⊆ d) (by zfdef)
-  obtain ⟨c₃, hc₃, hup⟩ := code_sections (V := V) (domains := [powersetIn V (Cnd V B A e Y),
-    Cnd V B A e Y]) hC (by simp [hC, hPC]) (R := fun ν ↦ ν 0 ∈ ν 1 ∧ ν 2 ⊆ ν 0) (by zfdef)
+  obtain ⟨c₃, hc₃, hup⟩ := code_sections (V := V) (domains := [powersetIn V 𝒞,
+    𝒞]) hC (by simp [hC, hPC]) (R := fun ν ↦ ν 0 ∈ ν 1 ∧ ν 2 ⊆ ν 0) (by zfdef)
   refine ⟨_, pair_mem hc₀ (pair_mem hc₁ (pair_mem hc₂ hc₃)), fun θ N hm hN hCN p hp hpN ↦ ?_⟩
   obtain ⟨n₀, hN⟩ := hm.unpair hN
   obtain ⟨n₁, hN⟩ := hm.unpair hN
@@ -113,11 +115,11 @@ private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈
   have hNV := hm.elem.1
   obtain ⟨ν, hνV, hν⟩ := ((isCountableIn_iff_empty_or_surj hm.elem.1).mp hm.elem.2.1).resolve_left
     fun h ↦ ZFSet.notMem_empty p (h ▸ hpN)
-  let G D := D ⊆ Cnd V B A e Y ∧ ∀ r ∈ Cnd V B A e Y, ∃ d ∈ D, d ⊆ r
+  let G D := D ⊆ 𝒞 ∧ ∀ r ∈ 𝒞, ∃ d ∈ D, d ⊆ r
   let R := ZFSet.pairSep (fun n s ↦ ∀ D ∈ N, ZFSet.pair n D ∈ ν → G D → ∃ d ∈ D, s ⊆ d)
-    ZFSet.omega (Cnd V B A e Y)
+    ZFSet.omega 𝒞
   have hR : R ∈ V := pairSep_mem (by unfold G; zfdef) hω hC
-  have hRi {n s} : ZFSet.pair n s ∈ R ↔ n ∈ ZFSet.omega ∧ s ∈ Cnd V B A e Y ∧
+  have hRi {n s} : ZFSet.pair n s ∈ R ↔ n ∈ ZFSet.omega ∧ s ∈ 𝒞 ∧
       ∀ D ∈ N, ZFSet.pair n D ∈ ν → G D → ∃ d ∈ D, s ⊆ d := by
     constructor
     · intro h
@@ -131,7 +133,7 @@ private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈
     fun n r hrN hr hrp F hF m hFm hf ↦ by
       by_cases hex : ∃ D ∈ N, ZFSet.pair (zfNat n) D ∈ ν ∧ G D
       · obtain ⟨D, hDN, hD, hG⟩ := hex
-        refine S.meets (p := p) (E := ZFSet.sep (fun s ↦ ∃ d ∈ D, s ⊆ d) (Cnd V B A e Y))
+        refine S.meets (p := p) (E := ZFSet.sep (fun s ↦ ∃ d ∈ D, s ⊆ d) 𝒞)
           ⟨ZFSet.sep_subset, fun r hr s hs hsr ↦ ?_, fun r hr _ ↦ ?_⟩
           (hdown [D] (.cons ⟨hDN, (mem_powersetIn hC).mpr ⟨hm.trans hDN, hG.1⟩⟩ .nil))
           (fun s hs ↦ ?_) hr hrp hF hFm hf
@@ -141,7 +143,7 @@ private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈
           exact ⟨d, ZFSet.mem_sep.mpr ⟨hG.1 hd, d, hd, fun _ h ↦ h⟩, hdr⟩
         · obtain ⟨hs, h⟩ := ZFSet.mem_sep.mp hs
           exact hRi.mpr ⟨zfNat_mem_omega n, hs, fun D' _ hD' _ ↦ huniq hD hD' ▸ h⟩
-      · exact S.meets (p := p) (E := Cnd V B A e Y) ⟨fun _ h ↦ h, fun _ _ s hs _ ↦ hs,
+      · exact S.meets (p := p) (E := 𝒞) ⟨fun _ h ↦ h, fun _ _ s hs _ ↦ hs,
           fun r hr _ ↦ ⟨r, hr, fun _ h ↦ h⟩⟩ hCN (fun s hs ↦ hRi.mpr ⟨zfNat_mem_omega n, hs,
             fun D hDN hD hG ↦ (hex ⟨D, hDN, hD, hG⟩).elim⟩) hr hrp hF hFm hf
   refine ⟨q, hq, hqp, fun D hDN hDC hDd v hv hvq ↦ ?_⟩
@@ -160,10 +162,10 @@ private theorem exists_parameter : ∃ c ∈ V, ∀ θ N, Model V θ N → c ∈
 end Setting
 
 /-- **The coding forcing is proper.** -/
-theorem codePoset_isProper {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V} :
-    IsProperIn V (codePoset V aleph1In_mem hB hA he hY) := by
-  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A
-  · have S : Setting V B A e Y := ⟨hB, hA, he, hY, h.1, h.2⟩
+theorem codePoset_isProper {hB : B ∈ V} {hA : A ∈ V} {he : e ∈ V} {hY : Y ∈ V}
+    {mode : GapDemand} : IsProperIn V (codePoset V aleph1In_mem hB hA he hY mode) := by
+  by_cases h : IsCode e ∧ IsTower V (aleph1In V) B A mode
+  · have S : Setting V B A e Y mode := ⟨hB, hA, he, hY, h.1, h.2⟩
     obtain ⟨c, hc, h⟩ := S.exists_parameter
     refine FilterMiller.isProperIn_of_param hc fun θ N hm hP _ hcN p hp hpN ↦ ?_
     obtain ⟨q, hq, hqp, h⟩ := h θ N hm hcN hP p hp hpN
