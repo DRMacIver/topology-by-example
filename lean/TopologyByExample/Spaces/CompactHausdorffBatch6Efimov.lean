@@ -12,6 +12,7 @@ import TopologyByExample.Theorems.AnnulusMap
 import TopologyByExample.Theorems.DiamondArrays
 import TopologyByExample.Theorems.IrreducibleBetween
 import TopologyByExample.Theorems.ProductBoxes
+import TopologyByExample.Theorems.ProductStageMetric
 
 /-!
 # Connected Fedorchuk compactum and Efimov diversity under diamond
@@ -134,131 +135,6 @@ private theorem exists_ne_in_open_unitI {V : Set UnitI} (hVo : IsOpen V) {t : Un
     have hsub : (t : ℝ) - δ - (t : ℝ) = -δ := by ring
     rw [hsub, abs_neg, abs_of_pos hδpos]
     exact hδlt
-
-/-- A fixed surjection `ℕ → Iio α` whenever `⊥ < α`. -/
-private def enumOrd (α : StageOrd) (hα : ⊥ < α) : ℕ → Iio α :=
-  let : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
-  let : Nonempty (Iio α) := ⟨⟨⊥, hα⟩⟩
-  Classical.choose (exists_surjective_nat (Iio α))
-
-private theorem enumOrd_surjective (α : StageOrd) (hα : ⊥ < α) :
-    Surjective (enumOrd α hα) := by
-  let : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
-  let : Nonempty (Iio α) := ⟨⟨⊥, hα⟩⟩
-  exact Classical.choose_spec (exists_surjective_nat (Iio α))
-
-/-- Continuous pseudometric on `Ambient` depending only on coordinates strictly below `α`. -/
-private def distBelow (α : StageOrd) (hα : ⊥ < α) (x y : Ambient) : ℝ :=
-  ∑' n : ℕ, (1 / 2 : ℝ) ^ (n + 1) * |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)|
-
-private theorem abs_sub_unitI_le_one (a b : UnitI) : |(a : ℝ) - (b : ℝ)| ≤ 1 := by
-  rw [abs_le]
-  constructor <;> linarith [a.property.1, a.property.2, b.property.1, b.property.2]
-
-private theorem summable_half_pow_succ : Summable (fun n : ℕ ↦ (1 / 2 : ℝ) ^ (n + 1)) :=
-  (summable_geometric_two).comp_injective Nat.succ_injective
-
-private theorem summable_distBelow_term (α : StageOrd) (hα : ⊥ < α) (x y : Ambient) :
-    Summable (fun n : ℕ ↦
-      (1 / 2 : ℝ) ^ (n + 1) * |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)|) := by
-  refine Summable.of_nonneg_of_le (fun n ↦ ?_) (fun n ↦ ?_) summable_half_pow_succ
-  · exact mul_nonneg (by positivity) (abs_nonneg _)
-  · calc (1 / 2 : ℝ) ^ (n + 1) * |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)|
-        ≤ (1 / 2 : ℝ) ^ (n + 1) * 1 :=
-          mul_le_mul_of_nonneg_left (abs_sub_unitI_le_one _ _) (by positivity)
-      _ = (1 / 2 : ℝ) ^ (n + 1) := mul_one _
-
-private theorem distBelow_nonneg (α : StageOrd) (hα : ⊥ < α) (x y : Ambient) :
-    0 ≤ distBelow α hα x y :=
-  tsum_nonneg fun _ ↦ mul_nonneg (by positivity) (abs_nonneg _)
-
-private theorem distBelow_le_one (α : StageOrd) (hα : ⊥ < α) (x y : Ambient) :
-    distBelow α hα x y ≤ 1 := by
-  have htsum : (∑' n : ℕ, (1 / 2 : ℝ) ^ (n + 1)) = 1 := by
-    have h1 : (fun n : ℕ ↦ (1 / 2 : ℝ) ^ (n + 1)) = fun n : ℕ ↦ (1 / 2 : ℝ) * (1 / 2 : ℝ) ^ n := by
-      ext n; ring
-    rw [h1, tsum_mul_left, tsum_geometric_two]
-    norm_num
-  calc distBelow α hα x y
-      ≤ ∑' n : ℕ, (1 / 2 : ℝ) ^ (n + 1) :=
-        (summable_distBelow_term α hα x y).tsum_le_tsum (fun n ↦ by
-          calc (1 / 2 : ℝ) ^ (n + 1) *
-                  |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)|
-              ≤ (1 / 2 : ℝ) ^ (n + 1) * 1 :=
-                mul_le_mul_of_nonneg_left (abs_sub_unitI_le_one _ _) (by positivity)
-            _ = (1 / 2 : ℝ) ^ (n + 1) := mul_one _) summable_half_pow_succ
-    _ = 1 := htsum
-
-private theorem distBelow_sat_left {α : StageOrd} (hα : ⊥ < α) {x₁ x₂ y : Ambient}
-    (hx : Agree α x₁ x₂) : distBelow α hα x₁ y = distBelow α hα x₂ y := by
-  unfold distBelow
-  congr 1
-  funext n
-  rw [hx (enumOrd α hα n).val (enumOrd α hα n).property]
-
-private theorem distBelow_eq_zero_iff (α : StageOrd) (hα : ⊥ < α) (x y : Ambient) :
-    distBelow α hα x y = 0 ↔ Agree α x y := by
-  constructor
-  · intro h ξ hξ
-    obtain ⟨n, hn⟩ := enumOrd_surjective α hα ⟨ξ, hξ⟩
-    have hle :
-        (1 / 2 : ℝ) ^ (n + 1) *
-          |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)| ≤ distBelow α hα x y :=
-      (summable_distBelow_term α hα x y).le_tsum n fun _ _ ↦
-        mul_nonneg (by positivity) (abs_nonneg _)
-    have hnonneg :
-        0 ≤ (1 / 2 : ℝ) ^ (n + 1) *
-          |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)| :=
-      mul_nonneg (by positivity) (abs_nonneg _)
-    have hterm :
-        (1 / 2 : ℝ) ^ (n + 1) *
-          |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)| = 0 := by linarith
-    have hpow : (1 / 2 : ℝ) ^ (n + 1) ≠ 0 := by positivity
-    have habs : |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)| = 0 :=
-      (mul_eq_zero.1 hterm).resolve_left hpow
-    have hsub : (x (enumOrd α hα n).val : ℝ) = (y (enumOrd α hα n).val : ℝ) :=
-      sub_eq_zero.1 (abs_eq_zero.1 habs)
-    rw [hn] at hsub
-    exact Subtype.ext hsub
-  · intro h
-    have hzero : ∀ n : ℕ,
-        (1 / 2 : ℝ) ^ (n + 1) *
-          |(x (enumOrd α hα n).val : ℝ) - (y (enumOrd α hα n).val : ℝ)| = 0 := fun n ↦ by
-      rw [h (enumOrd α hα n).val (enumOrd α hα n).property, sub_self, abs_zero, mul_zero]
-    simp only [distBelow, hzero, tsum_zero]
-
-private theorem distBelow_pos_iff (α : StageOrd) (hα : ⊥ < α) (x y : Ambient) :
-    0 < distBelow α hα x y ↔ ¬ Agree α x y := by
-  rw [← distBelow_eq_zero_iff α hα x y]
-  exact ⟨fun h ↦ h.ne', fun h ↦ lt_of_le_of_ne (distBelow_nonneg α hα x y) (Ne.symm h)⟩
-
-private theorem continuous_distBelow_left (α : StageOrd) (hα : ⊥ < α) (p : Ambient) :
-    Continuous (fun x : Ambient ↦ distBelow α hα x p) := by
-  refine continuous_tsum (fun n ↦ ?_) summable_half_pow_succ (fun n x ↦ ?_)
-  · exact continuous_const.mul
-      (((continuous_subtypeVal.comp (continuous_apply (enumOrd α hα n).val)).sub
-        continuous_const).abs)
-  · rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (1 / 2 : ℝ) ^ (n + 1)),
-      abs_abs]
-    calc (1 / 2 : ℝ) ^ (n + 1) * |(x (enumOrd α hα n).val : ℝ) - (p (enumOrd α hα n).val : ℝ)|
-        ≤ (1 / 2 : ℝ) ^ (n + 1) * 1 :=
-          mul_le_mul_of_nonneg_left (abs_sub_unitI_le_one _ _) (by positivity)
-      _ = (1 / 2 : ℝ) ^ (n + 1) := mul_one _
-
-private theorem exists_pos_distBelow_subset_of_isOpen {α : StageOrd} (hα : ⊥ < α) {p : Ambient}
-    {W : Set Ambient} (hWo : IsOpen W) (hsub : {y : Ambient | Agree α y p} ⊆ W) :
-    ∃ ε : ℝ, 0 < ε ∧ {y : Ambient | distBelow α hα y p < ε} ⊆ W := by
-  by_cases hne : Wᶜ.Nonempty
-  · have hKc : IsCompact Wᶜ := hWo.isClosed_compl.isCompact
-    obtain ⟨z, hzWc, hzMin⟩ :=
-      hKc.exists_isMinOn hne (continuous_distBelow_left α hα p).continuousOn
-    have hpos : 0 < distBelow α hα z p :=
-      (distBelow_pos_iff α hα z p).2 fun hag ↦ hzWc (hsub hag)
-    refine ⟨distBelow α hα z p, hpos, fun y hy ↦ ?_⟩
-    by_contra hyW
-    exact not_lt.2 (hzMin hyW) hy
-  · rw [not_nonempty_iff_eq_empty, compl_empty_iff] at hne
-    refine ⟨1, zero_lt_one, fun _ _ ↦ by rw [hne]; trivial⟩
 
 /-! ### Combinatorial data from diamond -/
 
@@ -719,7 +595,7 @@ private theorem enumTasks_infinite (α : StageOrd) (t : StageTask α × ℕ) (M 
 
 /-- Existence of an inner radius `a ∈ (0, b)` serving a single stage task inside the closed annulus
 `[a, b]` around `p`. -/
-private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl)
     (task : StageTask α) {b : ℝ} (hb : 0 < b) :
@@ -731,12 +607,12 @@ private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd} (hα : ⊥
             ∃ x ∈ decodeSet D tag β.val ∩ partialX F β.val β.property,
               ¬ Agree β.val x p ∧
               ∀ z ∈ partialX F α le_rfl, Agree β.val z x →
-                a ≤ distBelow α hα z p ∧ distBelow α hα z p ≤ b
+                a ≤ distBelow α z p ∧ distBelow α z p ≤ b
         | Sum.inr δ =>
             Agree δ.val p (F δ.val δ.property).1 →
             ∃ z ∈ partialX F α le_rfl,
               Agree δ.val z (F δ.val δ.property).1 ∧
-              a ≤ distBelow α hα z p ∧ distBelow α hα z p ≤ b) := by
+              a ≤ distBelow α z p ∧ distBelow α z p ≤ b) := by
   classical
   cases task with
   | inl bβ =>
@@ -745,10 +621,10 @@ private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd} (hα : ⊥
         IsAccBelow β.val (decodeSet D tag β.val ∩ partialX F β.val β.property) p ∧
         IsSingletonFiber F β.val p
     · rcases hact with ⟨hacc, hsing⟩
-      let K : Set Ambient := partialX F α le_rfl ∩ {z : Ambient | b ≤ distBelow α hα z p}
+      let K : Set Ambient := partialX F α le_rfl ∩ {z : Ambient | b ≤ distBelow α z p}
       have hKc : IsCompact K :=
         ((isClosed_partialX hV le_rfl).inter
-          (isClosed_le continuous_const (continuous_distBelow_left α hα p))).isCompact
+          (isClosed_le continuous_const (continuous_distBelow_left α p))).isCompact
       have hKimgClosed : IsClosed (proj β.val '' K) :=
         (hKc.image (continuous_proj β.val)).isClosed
       let W : Set Ambient := proj β.val ⁻¹' (proj β.val '' K)ᶜ
@@ -758,8 +634,8 @@ private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd} (hα : ⊥
       have hpW : p ∈ W := by
         rintro ⟨z, ⟨hzX, hzdist⟩, hzp⟩
         have hzag : Agree α z p := hsing z hzX (agree_iff_proj_eq.2 hzp)
-        have hzero : distBelow α hα z p = 0 := (distBelow_eq_zero_iff α hα z p).2 hzag
-        change b ≤ distBelow α hα z p at hzdist
+        have hzero : distBelow α z p = 0 := (distBelow_eq_zero_iff α z p).2 hzag
+        change b ≤ distBelow α z p at hzdist
         linarith
       obtain ⟨x, ⟨hxW, hxS⟩, hxne⟩ := hacc W hWo hWsat hpW
       let Kx : Set Ambient := partialX F α le_rfl ∩ {z : Ambient | Agree β.val z x}
@@ -769,17 +645,17 @@ private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd} (hα : ⊥
         obtain ⟨z, hzX, hzx⟩ := partialX_surj hV β.property le_rfl hxS.2
         exact ⟨z, hzX, hzx⟩
       obtain ⟨z₀, hz₀Kx, hz₀Min⟩ :=
-        hKxc.exists_isMinOn hKxne (continuous_distBelow_left α hα p).continuousOn
-      have hz₀pos : 0 < distBelow α hα z₀ p :=
-        (distBelow_pos_iff α hα z₀ p).2 fun hag ↦
+        hKxc.exists_isMinOn hKxne (continuous_distBelow_left α p).continuousOn
+      have hz₀pos : 0 < distBelow α z₀ p :=
+        (distBelow_pos_iff α z₀ p).2 fun hag ↦
           hxne (agree_trans (agree_symm hz₀Kx.2) (agree_mono β.property hag))
-      have hz₀lt : distBelow α hα z₀ p < b := by
+      have hz₀lt : distBelow α z₀ p < b := by
         by_contra hge
         push Not at hge
         have hz₀K : z₀ ∈ K := ⟨hz₀Kx.1, hge⟩
         have hproj : proj β.val x = proj β.val z₀ := (agree_iff_proj_eq.1 hz₀Kx.2).symm
         exact hxW ⟨z₀, hz₀K, hproj.symm⟩
-      refine ⟨distBelow α hα z₀ p, hz₀pos, hz₀lt, fun _ ↦ ⟨x, hxS, hxne, fun z hzX hzx ↦ ?_⟩⟩
+      refine ⟨distBelow α z₀ p, hz₀pos, hz₀lt, fun _ ↦ ⟨x, hxS, hxne, fun z hzX hzx ↦ ?_⟩⟩
       refine ⟨hz₀Min ⟨hzX, hzx⟩, ?_⟩
       by_contra hgt
       push Not at hgt
@@ -789,18 +665,18 @@ private theorem exists_stepRadius (D : FedorchukData) {α : StageOrd} (hα : ⊥
     · exact ⟨b / 2, half_pos hb, half_lt_self hb, fun h ↦ (hact h).elim⟩
   | inr δ =>
     by_cases hact : Agree δ.val p (F δ.val δ.property).1
-    · let U : Set Ambient := {y : Ambient | distBelow α hα y p < b}
-      have hUo : IsOpen U := isOpen_lt (continuous_distBelow_left α hα p) continuous_const
+    · let U : Set Ambient := {y : Ambient | distBelow α y p < b}
+      have hUo : IsOpen U := isOpen_lt (continuous_distBelow_left α p) continuous_const
       have hUsat : SatBelow α U := fun y₁ y₂ hy ↦ by
-        simp only [U, mem_ofPred_eq, distBelow_sat_left hα hy]
+        simp only [U, mem_ofPred_eq, distBelow_sat_left hy]
       have hpU : p ∈ U := by
-        change distBelow α hα p p < b
-        rw [(distBelow_eq_zero_iff α hα p p).2 (agree_refl α p)]
+        change distBelow α p p < b
+        rw [(distBelow_eq_zero_iff α p p).2 (agree_refl α p)]
         exact hb
       obtain ⟨z, ⟨hzU, hzX⟩, hzδ, hzne⟩ :=
         no_isolated_in_split_fiber hV δ.property le_rfl hp hact hUo hUsat hpU
-      have hzpos : 0 < distBelow α hα z p := (distBelow_pos_iff α hα z p).2 hzne
-      exact ⟨distBelow α hα z p, hzpos, hzU, fun _ ↦ ⟨z, hzX, hzδ, le_rfl, hzU.le⟩⟩
+      have hzpos : 0 < distBelow α z p := (distBelow_pos_iff α z p).2 hzne
+      exact ⟨distBelow α z p, hzpos, hzU, fun _ ↦ ⟨z, hzX, hzδ, le_rfl, hzU.le⟩⟩
     · exact ⟨b / 2, half_pos hb, half_lt_self hb, fun h ↦ (hact h).elim⟩
 
 /-- State of the `ℕ`-recursion building strictly decreasing annuli `[a r, b r]` at stage `α > ⊥`.
@@ -820,11 +696,11 @@ private structure RadiusRecState (r : ℕ) where
   outer_le : outer ≤ (1 / 2 : ℝ) ^ r
 
 /-- Full `ℕ`-recursion producing nested annuli `[a r, b r]` serving every task infinitely often. -/
-private def radiusRec (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private def radiusRec (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl) : ∀ r : ℕ, RadiusRecState r :=
   Nat.rec
-    (let h0 := exists_stepRadius D hα F hV hp (enumTasks α 0).1 zero_lt_one
+    (let h0 := exists_stepRadius D F hV hp (enumTasks α 0).1 zero_lt_one
      let a0 := Classical.choose h0
      have ha0 := Classical.choose_spec h0
      ⟨1, a0, zero_lt_one, ha0.1, ha0.2.1, by norm_num⟩)
@@ -835,52 +711,52 @@ private def radiusRec (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
         calc b' ≤ prev.outer / 2 := min_le_right _ _
           _ ≤ (1 / 2 : ℝ) ^ r / 2 := div_le_div_of_nonneg_right prev.outer_le (by norm_num)
           _ = (1 / 2 : ℝ) ^ (r + 1) := by ring
-      let hstep := exists_stepRadius D hα F hV hp (enumTasks α (r + 1)).1 hb'pos
+      let hstep := exists_stepRadius D F hV hp (enumTasks α (r + 1)).1 hb'pos
       let a' := Classical.choose hstep
       have ha' := Classical.choose_spec hstep
       ⟨b', a', hb'pos, ha'.1, ha'.2.1, hb'le⟩)
 
-private theorem radiusRec_outer_succ_lt_inner (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem radiusRec_outer_succ_lt_inner (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl) (r : ℕ) :
-    (radiusRec D hα F hV hp (r + 1)).outer < (radiusRec D hα F hV hp r).inner := by
+    (radiusRec D F hV hp (r + 1)).outer < (radiusRec D F hV hp r).inner := by
   dsimp only [radiusRec]
-  exact (min_le_left _ _).trans_lt (half_lt_self (radiusRec D hα F hV hp r).inner_pos)
+  exact (min_le_left _ _).trans_lt (half_lt_self (radiusRec D F hV hp r).inner_pos)
 
-/-- The stage-`α` splitting map `g_α : Ambient → [0, 1]` (for `⊥ < α`), continuous away from the
+/-- The stage-`α` splitting map `g_α : Ambient → [0, 1]`, continuous away from the
 `p`-fibre. -/
-private def stageMapPos (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private def stageMap (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl) (x : Ambient) : UnitI :=
   annulusMap
-    (fun r ↦ (radiusRec D hα F hV hp r).inner)
-    (fun r ↦ (radiusRec D hα F hV hp r).outer)
+    (fun r ↦ (radiusRec D F hV hp r).inner)
+    (fun r ↦ (radiusRec D F hV hp r).outer)
     (intervalSteps fun r ↦ denseUnitI (enumTasks α r).2)
-    (distBelow α hα x p)
+    (distBelow α x p)
 
-private theorem stageMapPos_sat (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_sat (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl) {x y : Ambient} (hxy : Agree α x y) :
-    stageMapPos D hα F hV hp x = stageMapPos D hα F hV hp y := by
-  unfold stageMapPos
-  rw [distBelow_sat_left hα hxy]
+    stageMap D F hV hp x = stageMap D F hV hp y := by
+  unfold stageMap
+  rw [distBelow_sat_left hxy]
 
-private theorem stageMapPos_cont (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_cont (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl) {x : Ambient} (hxp : ¬ Agree α x p) :
-    ContinuousAt (stageMapPos D hα F hV hp) x := by
-  have hpos : 0 < distBelow α hα x p := (distBelow_pos_iff α hα x p).2 hxp
+    ContinuousAt (stageMap D F hV hp) x := by
+  have hpos : 0 < distBelow α x p := (distBelow_pos_iff α x p).2 hxp
   obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hpos (one_half_lt_one : (1 / 2 : ℝ) < 1)
   have hφ := continuousAt_annulusMap
     (p := intervalSteps fun r ↦ denseUnitI (enumTasks α r).2)
-    (fun r ↦ (radiusRec D hα F hV hp r).inner_lt_outer)
-    (fun r ↦ radiusRec_outer_succ_lt_inner D hα F hV hp r)
-    ⟨r, (radiusRec D hα F hV hp r).inner_lt_outer.trans_le
-      (radiusRec D hα F hV hp r).outer_le |>.trans hr⟩
-  exact hφ.comp (f := fun y : Ambient ↦ distBelow α hα y p)
-    (continuous_distBelow_left α hα p).continuousAt
+    (fun r ↦ (radiusRec D F hV hp r).inner_lt_outer)
+    (fun r ↦ radiusRec_outer_succ_lt_inner D F hV hp r)
+    ⟨r, (radiusRec D F hV hp r).inner_lt_outer.trans_le
+      (radiusRec D F hV hp r).outer_le |>.trans hr⟩
+  exact hφ.comp (f := fun y : Ambient ↦ distBelow α y p)
+    (continuous_distBelow_left α p).continuousAt
 
-private theorem radiusRec_succ_spec (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem radiusRec_succ_spec (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl) (r' : ℕ) :
     match (enumTasks α (r' + 1)).1 with
@@ -890,20 +766,20 @@ private theorem radiusRec_succ_spec (D : FedorchukData) {α : StageOrd} (hα : �
         ∃ x ∈ decodeSet D tag β.val ∩ partialX F β.val β.property,
           ¬ Agree β.val x p ∧
           ∀ z ∈ partialX F α le_rfl, Agree β.val z x →
-            (radiusRec D hα F hV hp (r' + 1)).inner ≤ distBelow α hα z p ∧
-            distBelow α hα z p ≤ (radiusRec D hα F hV hp (r' + 1)).outer
+            (radiusRec D F hV hp (r' + 1)).inner ≤ distBelow α z p ∧
+            distBelow α z p ≤ (radiusRec D F hV hp (r' + 1)).outer
     | Sum.inr δ =>
         Agree δ.val p (F δ.val δ.property).1 →
         ∃ z ∈ partialX F α le_rfl,
           Agree δ.val z (F δ.val δ.property).1 ∧
-          (radiusRec D hα F hV hp (r' + 1)).inner ≤ distBelow α hα z p ∧
-          distBelow α hα z p ≤ (radiusRec D hα F hV hp (r' + 1)).outer := by
+          (radiusRec D F hV hp (r' + 1)).inner ≤ distBelow α z p ∧
+          distBelow α z p ≤ (radiusRec D F hV hp (r' + 1)).outer := by
   dsimp only [radiusRec]
-  exact (Classical.choose_spec (exists_stepRadius D hα F hV hp (enumTasks α (r' + 1)).1
-    (lt_min (half_pos (radiusRec D hα F hV hp r').inner_pos)
-      (half_pos (radiusRec D hα F hV hp r').outer_pos)))).2.2
+  exact (Classical.choose_spec (exists_stepRadius D F hV hp (enumTasks α (r' + 1)).1
+    (lt_min (half_pos (radiusRec D F hV hp r').inner_pos)
+      (half_pos (radiusRec D F hV hp r').outer_pos)))).2.2
 
-private theorem stageMapPos_spec1 (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_spec1 (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl)
     {tag : Bool} {β : StageOrd} (hβα : β ≤ α)
@@ -913,65 +789,65 @@ private theorem stageMapPos_spec1 (D : FedorchukData) {α : StageOrd} (hα : ⊥
     ∃ x ∈ decodeSet D tag β ∩ partialX F β hβα,
       ¬ Agree β x p ∧
       ∀ z ∈ partialX F α le_rfl, Agree β z x →
-        z ∈ U ∧ ¬ Agree α z p ∧ stageMapPos D hα F hV hp z = denseUnitI k := by
+        z ∈ U ∧ ¬ Agree α z p ∧ stageMap D F hV hp z = denseUnitI k := by
   have hsub : {y : Ambient | Agree α y p} ⊆ U := fun y hy ↦ (hUsat hy).2 hpU
-  obtain ⟨ε, hεpos, hεsub⟩ := exists_pos_distBelow_subset_of_isOpen hα hUo hsub
+  obtain ⟨ε, hεpos, hεsub⟩ := exists_pos_distBelow_subset_of_isOpen hUo hsub
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one hεpos (by norm_num : (1 / 2 : ℝ) < 1)
   obtain ⟨r, hrM, hrtk⟩ := enumTasks_infinite α (Sum.inl (tag, ⟨β, hβα⟩), k) (M + 1)
   obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
-  have hspec' := radiusRec_succ_spec D hα F hV hp r'
+  have hspec' := radiusRec_succ_spec D F hV hp r'
   have h1 : (enumTasks α (r' + 1)).1 = Sum.inl (tag, ⟨β, hβα⟩) := congrArg Prod.fst hrtk
   have h2 : (enumTasks α (r' + 1)).2 = k := congrArg Prod.snd hrtk
   rw [h1] at hspec'
   obtain ⟨x, hxS, hxne, hxfib⟩ := hspec' ⟨hacc, hsing⟩
   refine ⟨x, hxS, hxne, fun z hzX hzx ↦ ?_⟩
   obtain ⟨hlo, hhi⟩ := hxfib z hzX hzx
-  have houter_lt : (radiusRec D hα F hV hp (r' + 1)).outer < ε := by
-    calc (radiusRec D hα F hV hp (r' + 1)).outer
-        ≤ (1 / 2 : ℝ) ^ (r' + 1) := (radiusRec D hα F hV hp (r' + 1)).outer_le
+  have houter_lt : (radiusRec D F hV hp (r' + 1)).outer < ε := by
+    calc (radiusRec D F hV hp (r' + 1)).outer
+        ≤ (1 / 2 : ℝ) ^ (r' + 1) := (radiusRec D F hV hp (r' + 1)).outer_le
       _ ≤ (1 / 2 : ℝ) ^ M := pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
       _ < ε := hM
   have hzU : z ∈ U := hεsub (hhi.trans_lt houter_lt)
   have hznep : ¬ Agree α z p :=
-    (distBelow_pos_iff α hα z p).1 ((radiusRec D hα F hV hp (r' + 1)).inner_pos.trans_le hlo)
-  have hzg : stageMapPos D hα F hV hp z = denseUnitI k := by
-    unfold stageMapPos
+    (distBelow_pos_iff α z p).1 ((radiusRec D F hV hp (r' + 1)).inner_pos.trans_le hlo)
+  have hzg : stageMap D F hV hp z = denseUnitI k := by
+    unfold stageMap
     rw [annulusMap_eq_of_mem_Icc
-      (fun j ↦ (radiusRec D hα F hV hp j).inner_lt_outer)
-      (fun j ↦ radiusRec_outer_succ_lt_inner D hα F hV hp j) hlo hhi, h2]
+      (fun j ↦ (radiusRec D F hV hp j).inner_lt_outer)
+      (fun j ↦ radiusRec_outer_succ_lt_inner D F hV hp j) hlo hhi, h2]
   exact ⟨hzU, hznep, hzg⟩
 
-private theorem stageMapPos_spec2 (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_spec2 (D : FedorchukData) {α : StageOrd}
     (F : ∀ β, β < α → Ambient × (Ambient → UnitI)) (hV : ValidBefore F)
     {p : Ambient} (hp : p ∈ partialX F α le_rfl)
     {δ : StageOrd} (hδα : δ < α) (hpδ : Agree δ p (F δ hδα).1)
     (k : ℕ) {U : Set Ambient} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : p ∈ U) :
     ∃ z ∈ U ∩ partialX F α le_rfl,
       Agree δ z (F δ hδα).1 ∧ ¬ Agree α z p ∧
-      stageMapPos D hα F hV hp z = denseUnitI k := by
+      stageMap D F hV hp z = denseUnitI k := by
   have hsub : {y : Ambient | Agree α y p} ⊆ U := fun y hy ↦ (hUsat hy).2 hpU
-  obtain ⟨ε, hεpos, hεsub⟩ := exists_pos_distBelow_subset_of_isOpen hα hUo hsub
+  obtain ⟨ε, hεpos, hεsub⟩ := exists_pos_distBelow_subset_of_isOpen hUo hsub
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one hεpos (by norm_num : (1 / 2 : ℝ) < 1)
   obtain ⟨r, hrM, hrtk⟩ := enumTasks_infinite α (Sum.inr ⟨δ, hδα⟩, k) (M + 1)
   obtain ⟨r', rfl⟩ : ∃ r', r = r' + 1 := ⟨r - 1, by omega⟩
-  have hspec' := radiusRec_succ_spec D hα F hV hp r'
+  have hspec' := radiusRec_succ_spec D F hV hp r'
   have h1 : (enumTasks α (r' + 1)).1 = Sum.inr ⟨δ, hδα⟩ := congrArg Prod.fst hrtk
   have h2 : (enumTasks α (r' + 1)).2 = k := congrArg Prod.snd hrtk
   rw [h1] at hspec'
   obtain ⟨z, hzX, hzδ, hlo, hhi⟩ := hspec' hpδ
-  have houter_lt : (radiusRec D hα F hV hp (r' + 1)).outer < ε := by
-    calc (radiusRec D hα F hV hp (r' + 1)).outer
-        ≤ (1 / 2 : ℝ) ^ (r' + 1) := (radiusRec D hα F hV hp (r' + 1)).outer_le
+  have houter_lt : (radiusRec D F hV hp (r' + 1)).outer < ε := by
+    calc (radiusRec D F hV hp (r' + 1)).outer
+        ≤ (1 / 2 : ℝ) ^ (r' + 1) := (radiusRec D F hV hp (r' + 1)).outer_le
       _ ≤ (1 / 2 : ℝ) ^ M := pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
       _ < ε := hM
   have hzU : z ∈ U := hεsub (hhi.trans_lt houter_lt)
   have hznep : ¬ Agree α z p :=
-    (distBelow_pos_iff α hα z p).1 ((radiusRec D hα F hV hp (r' + 1)).inner_pos.trans_le hlo)
-  have hzg : stageMapPos D hα F hV hp z = denseUnitI k := by
-    unfold stageMapPos
+    (distBelow_pos_iff α z p).1 ((radiusRec D F hV hp (r' + 1)).inner_pos.trans_le hlo)
+  have hzg : stageMap D F hV hp z = denseUnitI k := by
+    unfold stageMap
     rw [annulusMap_eq_of_mem_Icc
-      (fun j ↦ (radiusRec D hα F hV hp j).inner_lt_outer)
-      (fun j ↦ radiusRec_outer_succ_lt_inner D hα F hV hp j) hlo hhi, h2]
+      (fun j ↦ (radiusRec D F hV hp j).inner_lt_outer)
+      (fun j ↦ radiusRec_outer_succ_lt_inner D F hV hp j) hlo hhi, h2]
   exact ⟨z, ⟨hzU, hzX⟩, hzδ, hznep, hzg⟩
 
 /-- Single-stage step constructor producing `(p_α, g_α)` from valid prior stages. -/
@@ -980,11 +856,7 @@ private def buildStep (D : FedorchukData) (α : StageOrd)
     Ambient × (Ambient → UnitI) := by
   classical
   exact if hV : ValidBefore F then
-    let p := chooseSplitPoint D F hV
-    if hα : ⊥ < α then
-      (p, stageMapPos D hα F hV (chooseSplitPoint_mem D F hV))
-    else
-      (p, fun _ ↦ denseUnitI 0)
+    (chooseSplitPoint D F hV, stageMap D F hV (chooseSplitPoint_mem D F hV))
   else
     (fun _ ↦ (0 : UnitI), fun _ ↦ denseUnitI 0)
 
@@ -1010,10 +882,13 @@ private def XStage (D : FedorchukData) (α : StageOrd) : Set Ambient :=
 private def XSet (D : FedorchukData) : Set Ambient :=
   {x : Ambient | ∀ β : StageOrd, Agree β x (splitPt D β) ∨ x β = splitMap D β x}
 
-private theorem stage_eq_buildStep (D : FedorchukData) (α : StageOrd) :
-    stage D α = buildStep D α (fun β _ ↦ stage D β) := by
-  unfold stage
-  rw [wellFounded_lt.fix_eq]
+private theorem stage_eq_of_validBefore (D : FedorchukData) (α : StageOrd)
+    (hV : ValidBefore (fun β (_ : β < α) ↦ stage D β)) :
+    stage D α = (chooseSplitPoint D _ hV, stageMap D _ hV (chooseSplitPoint_mem D _ hV)) := by
+  rw [show stage D α = buildStep D α (fun β _ ↦ stage D β) by
+    unfold stage
+    rw [wellFounded_lt.fix_eq]]
+  exact dite_eq_left hV
 
 /-- Every initial segment of `stage D` satisfies `ValidBefore`. -/
 private theorem validBefore_stage (D : FedorchukData) (α : StageOrd) :
@@ -1021,37 +896,23 @@ private theorem validBefore_stage (D : FedorchukData) (α : StageOrd) :
   refine wellFounded_lt.induction
     (C := fun α ↦ ValidBefore (fun β (_ : β < α) ↦ stage D β)) α fun α ih ↦ ?_
   refine ⟨fun β hβ ↦ ?_, fun β hβ x y hxy ↦ ?_, fun β hβ x hxp ↦ ?_⟩
-  · have hVβ := ih β hβ
-    have hst := stage_eq_buildStep D β
-    change (stage D β).1 ∈ XStage D β
-    rw [hst]
-    dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hVβ)]
-    split_ifs
-    · exact chooseSplitPoint_mem D _ hVβ
-    · exact chooseSplitPoint_mem D _ hVβ
-  · have hVβ := ih β hβ
-    have hst := stage_eq_buildStep D β
-    change (stage D β).2 x = (stage D β).2 y
-    rw [hst]
-    dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hVβ)]
-    split_ifs with hβpos
-    · exact stageMapPos_sat D hβpos _ hVβ (chooseSplitPoint_mem D _ hVβ) hxy
-    · rfl
-  · have hVβ := ih β hβ
-    have hst := stage_eq_buildStep D β
-    change ¬ Agree β x (stage D β).1 at hxp
-    rw [hst] at hxp ⊢
-    dsimp only [buildStep] at hxp ⊢
-    rw [dite_eq_left_of_eq_true (eq_true hVβ)] at hxp ⊢
-    by_cases hβpos : ⊥ < β
-    · rw [dite_eq_left_of_eq_true (eq_true hβpos)] at hxp ⊢
-      exact stageMapPos_cont D hβpos _ hVβ (chooseSplitPoint_mem D _ hVβ) hxp
-    · exfalso
-      have hβbot : β = ⊥ := le_antisymm (not_lt.1 hβpos) bot_le
-      subst hβbot
-      exact hxp fun ξ hξ ↦ (not_lt_bot hξ).elim
+  · change (stage D β).1 ∈ XStage D β
+    rw [stage_eq_of_validBefore D β (ih β hβ)]
+    exact chooseSplitPoint_mem D _ (ih β hβ)
+  · rw [stage_eq_of_validBefore D β (ih β hβ)]
+    exact stageMap_sat D _ (ih β hβ) (chooseSplitPoint_mem D _ (ih β hβ)) hxy
+  · change ¬ Agree β x (stage D β).1 at hxp
+    rw [stage_eq_of_validBefore D β (ih β hβ)] at hxp ⊢
+    exact stageMap_cont D _ (ih β hβ) (chooseSplitPoint_mem D _ (ih β hβ)) hxp
+
+private theorem splitPt_eq (D : FedorchukData) (α : StageOrd) :
+    splitPt D α = chooseSplitPoint D _ (validBefore_stage D α) :=
+  congrArg Prod.fst (stage_eq_of_validBefore D α (validBefore_stage D α))
+
+private theorem splitMap_eq (D : FedorchukData) (α : StageOrd) :
+    splitMap D α = stageMap D _ (validBefore_stage D α)
+      (chooseSplitPoint_mem D _ (validBefore_stage D α)) :=
+  congrArg Prod.snd (stage_eq_of_validBefore D α (validBefore_stage D α))
 
 private theorem splitPt_mem (D : FedorchukData) (α : StageOrd) :
     splitPt D α ∈ XStage D α :=
@@ -1121,13 +982,7 @@ private def Live (D : FedorchukData) (β : StageOrd) (x : Ambient) : Prop :=
 
 private theorem split_live (D : FedorchukData) (α : StageOrd) : Live D α (splitPt D α) := by
   have hV := validBefore_stage D α
-  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
-    dsimp only [splitPt]
-    rw [stage_eq_buildStep]
-    dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV)]
-    split_ifs <;> rfl
-  rw [hpt]
+  rw [splitPt_eq D α]
   exact (exists_active_split D _ hV).choose_spec.2.1
 
 /-- Every live point of `XStage D β` is eventually split at some stage `α ≥ β`. -/
@@ -1137,17 +992,10 @@ private theorem exists_split_above (D : FedorchukData) {β : StageOrd} {y : Ambi
   obtain ⟨α, hβα, hsched⟩ := D.sched_cofinal β γ β
   refine ⟨α, hβα.le, ?_⟩
   have hV := validBefore_stage D α
-  have hst := stage_eq_buildStep D α
-  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
-    dsimp only [splitPt]
-    rw [hst]
-    dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV)]
-    split_ifs <;> rfl
-  rw [hpt]
+  rw [splitPt_eq D α]
   exact (exists_active_split D _ hV).choose_spec.2.2 hβα.le hsched y hy ha hγ.symm
 
-private theorem splitMap_spec1 (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem splitMap_spec1 (D : FedorchukData) {α : StageOrd}
     {tag : Bool} {β : StageOrd} (hβα : β ≤ α)
     (hacc : IsAccBelow β (decodeSet D tag β ∩ XStage D β) (splitPt D α))
     (hsing : ∀ z ∈ XStage D α, Agree β z (splitPt D α) → Agree α z (splitPt D α))
@@ -1157,37 +1005,21 @@ private theorem splitMap_spec1 (D : FedorchukData) {α : StageOrd} (hα : ⊥ < 
       ∀ z ∈ XStage D α, Agree β z x →
         z ∈ U ∧ ¬ Agree α z (splitPt D α) ∧ splitMap D α z = denseUnitI k := by
   have hV := validBefore_stage D α
-  have hst := stage_eq_buildStep D α
-  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
-    dsimp only [splitPt]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  have hmp : splitMap D α = stageMapPos D hα (fun ξ _ ↦ stage D ξ) hV
-      (chooseSplitPoint_mem D _ hV) := by
-    dsimp only [splitMap]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  rw [hpt] at hacc hsing hpU ⊢
-  rw [hmp]
-  exact stageMapPos_spec1 D hα (fun ξ _ ↦ stage D ξ) hV (chooseSplitPoint_mem D _ hV)
+  rw [splitPt_eq D α] at hacc hsing hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_spec1 D (fun ξ _ ↦ stage D ξ) hV (chooseSplitPoint_mem D _ hV)
     hβα hacc hsing k hUo hUsat hpU
 
-private theorem splitMap_spec2 (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α)
+private theorem splitMap_spec2 (D : FedorchukData) {α : StageOrd}
     {δ : StageOrd} (hδα : δ < α) (hpδ : Agree δ (splitPt D α) (splitPt D δ))
     (k : ℕ) {U : Set Ambient} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : splitPt D α ∈ U) :
     ∃ z ∈ U ∩ XStage D α,
       Agree δ z (splitPt D δ) ∧ ¬ Agree α z (splitPt D α) ∧
       splitMap D α z = denseUnitI k := by
   have hV := validBefore_stage D α
-  have hst := stage_eq_buildStep D α
-  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
-    dsimp only [splitPt]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  have hmp : splitMap D α = stageMapPos D hα (fun ξ _ ↦ stage D ξ) hV
-      (chooseSplitPoint_mem D _ hV) := by
-    dsimp only [splitMap]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  rw [hpt] at hpδ hpU ⊢
-  rw [hmp]
-  exact stageMapPos_spec2 D hα (fun ξ _ ↦ stage D ξ) hV (chooseSplitPoint_mem D _ hV)
+  rw [splitPt_eq D α] at hpδ hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_spec2 D (fun ξ _ ↦ stage D ξ) hV (chooseSplitPoint_mem D _ hV)
     hδα hpδ k hUo hUsat hpU
 
 /-! ### Connectedness of every stage `XStage D α` and of the inverse limit `XSet D` -/
@@ -1433,12 +1265,12 @@ private theorem unsplit_fiber_closure (D : FedorchukData)
   exact (hu ⟨c, subset_closure hc, (agree_iff_proj_eq.mp hag).symm⟩).elim
 
 /-- If a subset `C ⊆ XSet D` has its `lam`-projection captured by `decodeSet D b lam`, then for
-every accumulation point `y ∈ XStage D lam` of `C` below `lam`, the entire `lam`-fibre over `y`
-lies in `closure C`. -/
+every accumulation point `y` of the decoded set below `lam`, the entire `lam`-fibre over `y` lies
+in `closure C`. -/
 private theorem fiber_subset_closure_of_decode (D : FedorchukData)
     {C : Set (XSet D)} {b : Bool} {lam : StageOrd}
     (hdec : ∀ x ∈ decodeSet D b lam ∩ XStage D lam, ∃ c ∈ C, Agree lam x c.val)
-    {y : Ambient} (hyX : y ∈ XStage D lam)
+    {y : Ambient}
     (hyAcc : IsAccBelow lam (decodeSet D b lam ∩ XStage D lam) y) :
     {x : XSet D | Agree lam x.val y} ⊆ closure C := by
   classical
@@ -1450,13 +1282,6 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
   have hα₀_mem : lam ≤ α₀ ∧ Agree lam (splitPt D α₀) y := wellFounded_lt.min_mem _ hexSplit
   have hα₀_min : ∀ β < α₀, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) y) := fun β hβ hmem ↦
     wellFounded_lt.not_lt_min _ hmem hβ
-  have hlampos : ⊥ < lam := by
-    by_contra h
-    have hlambot : lam = ⊥ := le_antisymm (not_lt.1 h) bot_le
-    subst hlambot
-    obtain ⟨x, _, hne⟩ := hyAcc Set.univ isOpen_univ (fun _ _ _ ↦ Iff.rfl) trivial
-    exact hne fun ξ hξ ↦ (not_lt_bot hξ).elim
-  have hα₀pos : ⊥ < α₀ := lt_of_lt_of_le hlampos hα₀_mem.1
   have hsing : ∀ z ∈ XStage D α₀, Agree lam z (splitPt D α₀) → Agree α₀ z (splitPt D α₀) :=
     fiber_singleton_of_min_split D hα₀_mem.1 hα₀_mem.2 hα₀_min
   have hacc_p : IsAccBelow lam (decodeSet D b lam ∩ XStage D lam) (splitPt D α₀) := by
@@ -1479,7 +1304,7 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
       have hpU_lt : splitPt D α₀ ∈ U_lt := (hU_lt_sat (agree_symm hwα₀)).2 hwU_lt
       obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := dense_range_denseUnitI.inter_open_nonempty V_eq hV_eq_o
         ⟨w α₀, hwV_eq⟩
-      obtain ⟨x, hxS, _, hxfib⟩ := splitMap_spec1 D hα₀pos hα₀_mem.1 hacc_p hsing k
+      obtain ⟨x, hxS, _, hxfib⟩ := splitMap_spec1 D hα₀_mem.1 hacc_p hsing k
         hU_lt_o hU_lt_sat hpU_lt
       obtain ⟨c, hcC, hcx⟩ := hdec x hxS
       have hcXα₀ : c.val ∈ XStage D α₀ := XSet_subset_XStage D α₀ c.property
@@ -1512,7 +1337,6 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
         obtain ⟨γ, hγβ⟩ := hex
         have hγge : Order.succ α₀ ≤ γ := hγβ.le_of_lt hβgt
         have hα₀ltγ : α₀ < γ := lt_of_lt_of_le (Order.lt_succ α₀) hγge
-        have hγpos : ⊥ < γ := lt_trans hα₀pos hα₀ltγ
         obtain ⟨U_lt, V_eq, hU_lt_o, hU_lt_sat, hwU_lt, hV_eq_o, hwV_eq, hUVsub⟩ :=
           exists_split_box_below hγβ hUo hUsat hwU
         let W' : Set Ambient :=
@@ -1536,7 +1360,7 @@ private theorem fiber_subset_closure_of_decode (D : FedorchukData)
           obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := dense_range_denseUnitI.inter_open_nonempty V_eq hV_eq_o
             ⟨w γ, hwV_eq⟩
           obtain ⟨u₀, ⟨huU_lt, huX⟩, huα₀, hune, hug⟩ :=
-            splitMap_spec2 D hγpos hα₀ltγ hpα₀ k hU_lt_o hU_lt_sat hpU_lt
+            splitMap_spec2 D hα₀ltγ hpα₀ k hU_lt_o hU_lt_sat hpU_lt
           obtain ⟨c, hcC, hcW'⟩ := ih γ hγβ.lt hγge u₀ huX huα₀ W' hW'o hW'sat
             ⟨⟨huU_lt, hune⟩, by change splitMap D γ u₀ ∈ V_eq; rw [hug]; exact hkV⟩
           have hcγ : c.val γ ∈ V_eq := by
@@ -2095,8 +1919,7 @@ private theorem hereditarilySeparableSpace_XSet (D : FedorchukData) :
         exact ⟨η₁, hη₁lam, agree_refl _ _⟩
       refine ⟨(xA η₁).val.val, ⟨hη₁U, hη₁in⟩, fun h ↦ hξne ?_⟩
       exact (hne ξ hξlam).trans (h ξ hξlam).symm
-  have hcl := fiber_subset_closure_of_decode D hdecC
-    (XSet_subset_XStage D lam (xA lam).val.property) hyAcc
+  have hcl := fiber_subset_closure_of_decode D hdecC hyAcc
   exact hxA_left lam (hcl (agree_refl lam (xA lam).val.val))⟩
 
 /-- Helper for `completelyNormalSpace_XSet`. -/
@@ -2152,7 +1975,7 @@ private theorem disjoint_closure_proj_of_separated (D : FedorchukData)
       isClosed_closure hqCl
   by_cases haccC : IsAccBelow lam (decodeSet D bC lam ∩ XStage D lam) b.val
   · have hbClC : b ∈ closure C :=
-      fiber_subset_closure_of_decode D hdecC' (XSet_subset_XStage D lam b.property) haccC
+      fiber_subset_closure_of_decode D hdecC' haccC
         (agree_refl lam b.val)
     exact disjoint_left.1 hAB (closure_mono hCA hbClC) hbB
   · obtain ⟨c, hcC, hcb⟩ := hnotAcc_mem hdecC hqClC haccC
@@ -2162,7 +1985,7 @@ private theorem disjoint_closure_proj_of_separated (D : FedorchukData)
       exact image_closure_subset_closure_image hπcont (mem_image_of_mem π (hBcl hbB))
     by_cases haccE : IsAccBelow lam (decodeSet D bE lam ∩ XStage D lam) c.val
     · have hcClE : c ∈ closure E :=
-        fiber_subset_closure_of_decode D hdecE' (XSet_subset_XStage D lam c.property) haccE
+        fiber_subset_closure_of_decode D hdecE' haccE
           (agree_refl lam c.val)
       exact disjoint_left.1 hBA (hCA hcC) (closure_mono hEB hcClE)
     · obtain ⟨e, heE, hec⟩ := hnotAcc_mem hdecE hqClE haccE
@@ -2289,7 +2112,7 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
     rw [decodeSet, hdecC]
     exact ⟨(f n).val, ⟨f n, hfnC, rfl⟩, agree_refl _ _⟩
   have hfib_sub : {z : XSet D | Agree lam z.val x.val} ⊆ closure C :=
-    fiber_subset_closure_of_decode D hdecC' (XSet_subset_XStage D lam x.property) hxAcc
+    fiber_subset_closure_of_decode D hdecC' hxAcc
   have hcl_sub : closure C ⊆ insert x (range f) := by
     refine closure_minimal (sdiff_subset.trans (subset_insert x (range f))) ?_
     rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
@@ -2386,7 +2209,7 @@ private theorem seqCompact_XSet (D : FedorchukData) (hd : D.freeze = true) :
     exact ⟨(f m).val, ⟨f m, ⟨mem_range_self _, hmx⟩, rfl⟩, agree_refl _ _⟩
   obtain ⟨y, hag, ν, hns⟩ := terminal_extension D hd lam x
   have hy : y ∈ closure C :=
-    fiber_subset_closure_of_decode D hdecC' (XSet_subset_XStage D lam x.property) hxAcc hag
+    fiber_subset_closure_of_decode D hdecC' hxAcc hag
   have hycl : MapClusterPt y atTop f := by
     apply mapClusterPt_iff_frequently.mpr
     intro U hU

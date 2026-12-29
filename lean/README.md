@@ -4082,6 +4082,15 @@ these projections are closed for T₁ factors. The lemmas on saturated sets
 apply to any relation, including agreement on a fixed factor together with
 the initial coordinates of a second factor.
 
+[`ProductBoxes.lean`](TopologyByExample/Theorems/ProductBoxes.lean) gives
+basic open neighborhoods below a stage and separates the last coordinate
+at a successor. [`ProductStageMetric.lean`](TopologyByExample/Theorems/ProductStageMetric.lean)
+pulls a compatible metric on a countable initial product back to the full
+product. Its zero sets are the fibers of the projection. For compact factors,
+each open set containing a fiber contains a whole pseudometric ball around it.
+[`AnnulusMap.lean`](TopologyByExample/Theorems/AnnulusMap.lean) interpolates
+along paths between prescribed values on disjoint closed annuli.
+
 ### Simultaneous diamond guesses
 
 [`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)
