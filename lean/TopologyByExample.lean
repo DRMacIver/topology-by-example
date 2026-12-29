@@ -3962,6 +3962,11 @@ public import TopologyByExample.Spaces.AnticompactCorkscrew
 public import TopologyByExample.Spaces.AnticompactCorkscrewValues
 public import TopologyByExample.Spaces.ArensBridgeTrees
 public import TopologyByExample.Spaces.ArensStrata
+public import TopologyByExample.Spaces.ArensWithBridges
+public import TopologyByExample.Spaces.BairePairTips
+public import TopologyByExample.Spaces.RationalTips
+public import TopologyByExample.Spaces.DoubledFenceEdges
+public import TopologyByExample.Spaces.KhalimskyEnds
 public import TopologyByExample.Spaces.BaloghValues
 public import TopologyByExample.Spaces.BernsteinSet
 public import TopologyByExample.Spaces.BipartiteChain
