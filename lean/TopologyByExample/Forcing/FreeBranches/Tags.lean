@@ -67,27 +67,34 @@ private theorem definable_codes (hW : W ∈ V) (hF : F ∈ V) : Definable2 V (Co
 
 local notation "HC" => heredCardLtIn V (aleph1In V)
 
+/-- The finite tests involving only ranks at most x are hereditarily countable. -/
+theorem finite_tests_hc (hx : x ∈ aleph1In V) : finSubsetsIn V (insert x x) ∈ HC := by
+  have hw := aleph1In_mem (M := V)
+  have hxv := trans hw hx
+  have hxc := isCountableIn_of_mem_aleph1In hx
+  have hxh := ordinal_mem_heredCardLtIn hw isCardinalIn_aleph1In hx
+  have hy := insert_mem hxv hxv
+  have hyc := isCountableIn_insert hxv hxv hxc
+  have hyh := insert_mem_heredCardLtIn hw isRegularCardinalIn_aleph1In omega_mem_aleph1In hxh hxh
+  refine mem_heredCardLtIn_of_subset hw isRegularCardinalIn_aleph1In omega_mem_aleph1In
+    (finSubsetsIn_mem hy) (fun a ha ↦ ?_) ⟨_, omega_mem_aleph1In,
+      isCountableIn_finSubsetsIn hy hyc⟩
+  obtain ⟨hm, ha, -⟩ := (mem_finSubsetsIn hy).mp ha
+  exact subset_mem_heredCardLtIn_of_mem hw isCardinalIn_aleph1In hm hyh ha
+
 private theorem tag_exists (hS : S ∈ V) (hs : ∀ y, ZFSet.pair y x ∈ S → y ∈ x)
     (hx : x ∈ aleph1In V) :
     ∃ z ∈ HC, Tag (· ∈ ·) (aleph1In V) (finSubsetsIn V (aleph1In V)) S z ∧ fst z = x := by
   have hw := aleph1In_mem (M := V)
   have hxv := trans hw hx
-  have hxc := isCountableIn_of_mem_aleph1In hx
   have hxh := ordinal_mem_heredCardLtIn hw isCardinalIn_aleph1In hx
   let u := ZFSet.sep (fun y ↦ ZFSet.pair y x ∈ S) x
   have hu : u ∈ V := sep_mem_of_definable (by zfdef) hxv
   have huh := subset_mem_heredCardLtIn_of_mem hw isCardinalIn_aleph1In hu hxh ZFSet.sep_subset
   have hy := insert_mem hxv hxv
-  have hyc := isCountableIn_insert hxv hxv hxc
-  have hyh := insert_mem_heredCardLtIn hw isRegularCardinalIn_aleph1In omega_mem_aleph1In hxh hxh
   let v := ZFSet.sep (Bound (aleph1In V) S) (finSubsetsIn V (insert x x))
   have hv : v ∈ V := sep_mem_of_definable (by unfold Bound; zfdef) (finSubsetsIn_mem hy)
-  have hfh : finSubsetsIn V (insert x x) ∈ HC := by
-    refine mem_heredCardLtIn_of_subset hw isRegularCardinalIn_aleph1In omega_mem_aleph1In
-      (finSubsetsIn_mem hy) (fun a ha ↦ ?_) ⟨_, omega_mem_aleph1In,
-        isCountableIn_finSubsetsIn hy hyc⟩
-    obtain ⟨hm, ha, -⟩ := (mem_finSubsetsIn hy).mp ha
-    exact subset_mem_heredCardLtIn_of_mem hw isCardinalIn_aleph1In hm hyh ha
+  have hfh := finite_tests_hc hx
   have hvh := subset_mem_heredCardLtIn_of_mem hw isCardinalIn_aleph1In hv hfh ZFSet.sep_subset
   refine ⟨_, pair_mem_heredCardLtIn hw isRegularCardinalIn_aleph1In omega_mem_aleph1In hxh
     (pair_mem_heredCardLtIn hw isRegularCardinalIn_aleph1In omega_mem_aleph1In huh hvh),
