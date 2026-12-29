@@ -71,9 +71,11 @@ private theorem centred {book raw B : ZFSet.{u}} {hb : book ∈ M.carrier}
 /-- A list of proposals, the corresponding iteration and its initial chain conditions. -/
 structure Schedule (M : CTM.{u}) (B : ZFSet.{u}) where
   rows : B ∈ M.carrier
+  /-- Names proposed cofinally often as input to the avoiding order. -/
   raw : ZFSet.{u}
   listed : ZFSet.IsFunc (frame M).L (frame M).names raw
   hit : ∀ F ∈ (frame M).names, ∀ β ∈ (frame M).L, ∃ α ∈ (frame M).L, β ∈ α ∧ apply raw α = F
+  /-- The list of names for the iterands built from the proposals. -/
   book : ZFSet.{u}
   mem : book ∈ M.carrier
   func : ZFSet.IsFunc (frame M).L (frame M).names book

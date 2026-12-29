@@ -32,7 +32,9 @@ open PartitionForcing (small_mem small_pair)
 
 /-- A formula specifying an order for a given argument. -/
 structure OrderScheme where
+  /-- The relation between the forcing order and its parameter. -/
   Matches : ∀ {V : Set ZFSet.{u}} [TransitiveModel V], ForcingPoset V → ZFSet.{u} → Prop
+  /-- The formula testing the order relation and parameter in the ground model. -/
   form : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop
   pure : PureFormula form
   holds : ∀ {V : Set ZFSet.{u}} [TransitiveModel V] {X r T : ZFSet.{u}}
