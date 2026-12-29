@@ -1121,6 +1121,38 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     # Reconstruct the same scores from the archive, with no reserve or graph.
     replay = ["score-release", "--dir", exp_dir, "--pool", pool_p, "--model-json", model]
     scores = json.loads(subprocess.check_output([bin_path, *replay]))
+    # Check counts and their use in the scores independently. Some faces
+    # have no named witness and one query has no positive literals.
+    support, queries, closures = (tmp_path / f"{stem}.json"
+                                  for stem in ["support", "queries", "closures"])
+    signed = [s["lits"] for s in scores] + [[1, 3, 5], [0, 2, 6, 11]]
+    queries.write_text(json.dumps(signed))
+    run("dump-closures", "--pool", pool_p, "--queries", queries, "--out", closures,
+        "--support-out", support)
+    counts = json.loads(support.read_text())
+    columns, _ = check["profile_columns"](pool_data, 4)
+    named_mask = sum(1 << i for i, p in enumerate(pool_data["profiles"]) if p["is_named"])
+    for q, values in zip(signed, counts["rows"], strict=True):
+        assert dict(zip(counts["names"], values, strict=True)) == pytest.approx(
+            check["support_features"](q, columns, named_mask))
+    profile_model = tmp_path / "with-support.json"
+    augmented = json.loads(model.read_text())
+    augmented.update(count_properties=pool_data["prop_ids"], numeric_features=[],
+                     numeric_means=[], numeric_stds=[])
+    augmented["strict_solve"]["weights"].update(
+        {name: (i + 1) / 25 for i, name in enumerate(counts["names"])})
+    with_profiles = [*replay[:-1], profile_model]
+    for digest in [None, "wrong"]:
+        profile_model.write_text(json.dumps(dict(augmented, pool_digest=digest)))
+        assert "original pool digest" in run(*with_profiles, fail=True)
+    augmented["pool_digest"] = counts["pool_digest"]
+    profile_model.write_text(json.dumps(augmented))
+    rescored = json.loads(subprocess.check_output([bin_path, *with_profiles]))
+    assert len(rescored) == len(scores)
+    for row, cl in zip(rescored, json.loads(closures.read_text())[:-2], strict=True):
+        assert row["p_strict_unsolved"] == pytest.approx(check["probability"](
+            row["lits"], cl, pool_data["prop_ids"], augmented, cols=columns, named=named_mask
+        ), abs=1e-12)
     for command in (choose, sweep, replay):
         assert "missing --holdout path" in run(*command, "--holdout", fail=True)
         assert "missing --holdout path" in run(*command, "--holdout", "--seed", "5", fail=True)

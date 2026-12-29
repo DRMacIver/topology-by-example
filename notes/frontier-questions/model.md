@@ -376,5 +376,37 @@ The tool checks the combined log odds on every training question before
 writing the coefficients. It uses only first attempts and ignores
 subsequent proof verdicts.
 
+## Counting examples
+
+The frequency of a sign measures how often we have examples with that
+property or its negation. A different count measures how often we have
+examples with all the other signs of the question. These frequencies
+depend on the collection of examples and on which of their properties
+we know.
+
+Adding `--support` to the update command appends eight features to the
+group of standardised counts. In each case count profiles, counting a
+profile with several names once. Apply $n \mapsto \log(1+n)$ to each
+count **before** taking the indicated summary over the conditions.
+
+| What a profile has to record | Which profiles count | Summaries |
+| --- | --- | --- |
+| One signed condition | All | Minimum and maximum |
+| One signed condition | With a named representative | Minimum and mean |
+| All remaining conditions after deleting a positive one | All | Minimum, or zero if there is no positive condition |
+| All remaining conditions after deleting any one | With a named representative | Minimum, maximum and mean |
+
+For a negative condition the first two rows count profiles recording
+the negation. An unknown value contributes nothing. On a question that
+passes the gap tests, every profile counted in either of the last two
+rows records the opposite of the condition dropped.
+
+Training and selection use the same pool. The fitted model carries
+its digest, since even on a fixed theory a different pool could change
+these counts. The weights with prefix `w:` multiply the summaries in
+the table. The fit absorbs their centring and scaling into the
+coefficients and intercept. [The independent check](crosscheck.py)
+reconstructs the counts directly from the recorded profiles.
+
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.

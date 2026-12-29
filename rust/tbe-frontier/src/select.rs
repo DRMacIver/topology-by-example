@@ -344,7 +344,7 @@ pub fn verify_portfolio(
     }
     let n = pool.prop_ids.len();
     let cols = ProfileColumns::from_bitsets(2 * n, pool.profiles.iter().map(|p| &p.bits));
-    let (scores, _) = load_scores_for_cfg(reserve, cfg)?;
+    let (scores, _) = load_scores_for_cfg(pool, reserve, cfg)?;
     let (mask, _, _) = build_eligible_mask_with_scores(reserve, dag, cfg, scores.as_deref());
     let buckets = compute_minhash_buckets(reserve, pool.profiles.len(), cfg.seed);
     let mut occupancy = Occupancy::default();
@@ -597,7 +597,11 @@ fn check_inputs(
 
 type Scores = (Option<Vec<f64>>, Option<Vec<f64>>);
 
-fn load_scores_for_cfg(reserve: &ScreenedReserve, cfg: &SelectConfig) -> Result<Scores, String> {
+fn load_scores_for_cfg(
+    pool: &BuiltPool,
+    reserve: &ScreenedReserve,
+    cfg: &SelectConfig,
+) -> Result<Scores, String> {
     if cfg.max_near_jaccard_pct.is_some_and(|p| p > 100) {
         return Err("near-witness Jaccard cap must be between 0 and 100".into());
     }
@@ -633,11 +637,7 @@ fn load_scores_for_cfg(reserve: &ScreenedReserve, cfg: &SelectConfig) -> Result<
     }
     match cfg.model_json.as_deref() {
         Some(p) => {
-            let scorer = CompiledScorer::from_json_file(
-                Path::new(p),
-                &reserve.prop_ids,
-                &reserve.kb_fingerprint,
-            )?;
+            let scorer = CompiledScorer::from_json_file(Path::new(p), pool)?;
             let (ps, pv) = scorer.score_all(&reserve.triples);
             Ok((Some(ps), pv))
         }
@@ -921,11 +921,12 @@ fn parse_lit_codes(prop_ids: &[String], raw: &[String]) -> Vec<u16> {
 
 /// Shared eligibility filter for both `select_portfolio` and `deep_verify_and_backfill`.
 pub fn build_eligible_mask(
+    pool: &BuiltPool,
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
     cfg: &SelectConfig,
 ) -> Result<(Vec<bool>, usize, usize), String> {
-    let (ps, _) = load_scores_for_cfg(reserve, cfg)?;
+    let (ps, _) = load_scores_for_cfg(pool, reserve, cfg)?;
     Ok(build_eligible_mask_with_scores(
         reserve,
         dag,
@@ -1041,7 +1042,7 @@ pub fn select_portfolio<'a>(
     check_inputs(pool, reserve, dag)?;
     let n = reserve.triples.len();
     let buckets = compute_minhash_buckets(reserve, pool.profiles.len(), cfg.seed);
-    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg)?;
+    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(pool, reserve, cfg)?;
     let (mask, eligible_triples, eligible_sccs) =
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
 
@@ -1321,7 +1322,7 @@ pub fn deep_verify_and_backfill(
     }
     let replaced_count = portfolio.items.len() - kept.len();
 
-    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(reserve, cfg)?;
+    let (p_strict_unsol, p_ver_unres) = load_scores_for_cfg(pool, reserve, cfg)?;
     let (mask, eligible_triples, eligible_sccs) =
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
     let (tier_allows, width): (Option<Vec<FxHashSet<u32>>>, usize) = match cfg.antichain_mode {
@@ -1680,7 +1681,7 @@ mod tests {
             held_out_components: hold,
             ..Default::default()
         };
-        let (mask, n, _) = build_eligible_mask(&reserve, &dag, &cfg).unwrap();
+        let (mask, n, _) = build_eligible_mask(&pool, &reserve, &dag, &cfg).unwrap();
         assert_eq!(mask, vec![false, false, true]);
         assert_eq!(n, 1);
         let conflict = Holdout::Equivalent(vec![vec![0, 3]]);

@@ -3,11 +3,14 @@
 //! JSON schema produced by tools/frontier_calibration.py:
 //!   - `numeric_features`: `["n:ar", "n:cs", "n:cp", "n:cn"]`
 //!   - `numeric_means` / `numeric_stds`: standardization parameters
+//!   - `pool_digest`: required for profile features (`w:*` in either head)
 //!   - `strict_solve`: `{ intercept, weights }` with keys `r:+p`, `r:-p`, `c:+p`, `c:-p`, `n:*`
 //!   - `verified_solve`: optional `{ intercept, weights }` with the same feature schema
 
 use crate::bitset::{lit_code, LitBits};
+use crate::pool::BuiltPool;
 use crate::screen::ScreenedTriple;
+use crate::support::{Features, Support, NAMES};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
@@ -23,6 +26,8 @@ pub struct LinearHead {
 pub struct SolveProbabilityModel {
     #[serde(default)]
     pub kb_fingerprint: Option<String>,
+    #[serde(default)]
+    pub pool_digest: Option<String>,
     /// After a vocabulary expansion, count consequences only on the
     /// predicates used to fit the three numeric closure features.
     #[serde(default)]
@@ -47,12 +52,14 @@ struct CompiledHead {
     w_cs: f64,
     w_cp: f64,
     w_cn: f64,
+    witness: Features,
 }
 
 /// Fast compiled scorer indexed directly by `tbe-frontier` literal codes.
 #[derive(Debug, Clone)]
 pub struct CompiledScorer {
     count_mask: LitBits,
+    support: Option<Support>,
     mean_ar: f64,
     std_ar: f64,
     mean_cs: f64,
@@ -101,6 +108,7 @@ fn compile_head(
     let mut w_cs = 0.0f64;
     let mut w_cp = 0.0f64;
     let mut w_cn = 0.0f64;
+    let mut witness = [0.; NAMES.len()];
 
     for (k, &w) in &head.weights {
         match k.as_str() {
@@ -109,6 +117,10 @@ fn compile_head(
             "n:cp" => w_cp = w,
             "n:cn" => w_cn = w,
             _ => {
+                if let Some(i) = NAMES.iter().position(|&name| name == k) {
+                    witness[i] = w;
+                    continue;
+                }
                 let (target, rest) = if let Some(t) = k.strip_prefix("r:") {
                     (&mut raw_w, t)
                 } else if let Some(t) = k.strip_prefix("c:") {
@@ -134,15 +146,12 @@ fn compile_head(
         w_cs,
         w_cp,
         w_cn,
+        witness,
     })
 }
 
 impl CompiledScorer {
-    pub fn from_json_file(
-        path: &Path,
-        prop_ids: &[String],
-        fingerprint: &str,
-    ) -> Result<Self, String> {
+    pub fn from_json_file(path: &Path, pool: &BuiltPool) -> Result<Self, String> {
         let text = fs::read_to_string(path)
             .map_err(|e| format!("failed to read model json {}: {e}", path.display()))?;
         let model: SolveProbabilityModel = serde_json::from_str(&text)
@@ -150,14 +159,23 @@ impl CompiledScorer {
         if model
             .kb_fingerprint
             .as_deref()
-            .is_some_and(|fp| fp != fingerprint)
+            .is_some_and(|fp| fp != pool.kb_fingerprint)
         {
             return Err("model was trained on a different knowledge base".into());
         }
-        Self::compile(&model, prop_ids)
+        Self::compile_with_pool(&model, &pool.prop_ids, Some(pool))
     }
 
+    /// Compile a model that depends only on the signed query and its closure.
     pub fn compile(model: &SolveProbabilityModel, prop_ids: &[String]) -> Result<Self, String> {
+        Self::compile_with_pool(model, prop_ids, None)
+    }
+
+    fn compile_with_pool(
+        model: &SolveProbabilityModel,
+        prop_ids: &[String],
+        pool: Option<&BuiltPool>,
+    ) -> Result<Self, String> {
         if model.numeric_features.len() != model.numeric_means.len()
             || model.numeric_features.len() != model.numeric_stds.len()
             || model
@@ -232,8 +250,21 @@ impl CompiledScorer {
             .map(|h| compile_head(h, &prop_idx, n_lits))
             .transpose()?;
 
+        let uses_profiles = std::iter::once(&model.strict_solve)
+            .chain(&model.verified_solve)
+            .any(|head| head.weights.keys().any(|name| name.starts_with("w:")));
+        let support = if uses_profiles || model.pool_digest.is_some() {
+            let pool = pool.ok_or("profile features require a pool")?;
+            if model.pool_digest.as_deref() != Some(&pool.digest()) {
+                return Err("profile features require the original pool digest".into());
+            }
+            Some(Support::new(pool))
+        } else {
+            None
+        };
         Ok(Self {
             count_mask,
+            support,
             mean_ar,
             std_ar,
             mean_cs,
@@ -269,6 +300,11 @@ impl CompiledScorer {
         z += head.w_cs * ((cs - self.mean_cs) / self.std_cs);
         z += head.w_cp * ((cp - self.mean_cp) / self.std_cp);
         z += head.w_cn * ((cn - self.mean_cn) / self.std_cn);
+        if let Some(support) = &self.support {
+            for (weight, value) in head.witness.iter().zip(support.features(lits)) {
+                z += weight * value;
+            }
+        }
         sigmoid(z)
     }
 
@@ -327,6 +363,7 @@ mod tests {
         weights.insert("n:cn".to_string(), 0.3);
         let mut model = SolveProbabilityModel {
             kb_fingerprint: None,
+            pool_digest: None,
             count_properties: None,
             numeric_features: vec![
                 "n:ar".to_string(),

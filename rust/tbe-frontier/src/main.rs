@@ -348,13 +348,7 @@ fn run() -> Result<(), String> {
                 mined.queries.retain(|q| !excluded.contains(q));
             }
             let model = value(rest, "--model-json")?
-                .map(|path| {
-                    CompiledScorer::from_json_file(
-                        Path::new(&path),
-                        &pool.prop_ids,
-                        &pool.kb_fingerprint,
-                    )
-                })
+                .map(|path| CompiledScorer::from_json_file(Path::new(&path), &pool))
                 .transpose()?;
             let ranking = match (model.as_ref(), number(rest, "--limit")?) {
                 (Some(m), Some(n)) => Some((m, n)),
@@ -893,11 +887,7 @@ fn run() -> Result<(), String> {
             let dir = required(rest, "--dir")?;
             let pool: BuiltPool = load_bin(&required(rest, "--pool")?)?;
             let model = required(rest, "--model-json")?;
-            let scorer = CompiledScorer::from_json_file(
-                Path::new(&model),
-                &pool.prop_ids,
-                &pool.kb_fingerprint,
-            )?;
+            let scorer = CompiledScorer::from_json_file(Path::new(&model), &pool)?;
             let holdout = read_holdout(rest)?.unwrap_or_else(|| Holdout::Equivalent(Vec::new()));
             let items = score_release(Path::new(&dir), &pool, &scorer, &holdout)?;
             serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
@@ -921,6 +911,19 @@ fn run() -> Result<(), String> {
                 let cl = exact_closure(&mut sat, n_props, q)
                     .map(|bits| bits.iter_ones().map(|i| i as u16).collect());
                 out.push(cl);
+            }
+            if let Some(path) = value(rest, "--support-out")? {
+                use tbe_frontier::support::{Support, NAMES};
+                let support = Support::new(&pool);
+                let rows: Vec<_> = queries.iter().map(|q| support.features(q)).collect();
+                save_json(
+                    &path,
+                    &serde_json::json!({
+                        "pool_digest": pool.digest(),
+                        "names": NAMES,
+                        "rows": rows,
+                    }),
+                )?;
             }
             save_json(&out_path, &out)?;
             let ok = out.iter().filter(|x| x.is_some()).count();

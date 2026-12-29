@@ -147,7 +147,26 @@ def largest_bucket(masks, profile_count, seed):
     return max(counts.values(), default=0)
 
 
-def probability(query, consequences, ids, model):
+def support_features(query, cols, named):
+    """Count all and named profiles supplying a sign or a one-sign deletion."""
+    def logs(masks):
+        return [math.log1p(mask.bit_count()) for mask in masks]
+
+    total = logs(cols[lit] for lit in query)
+    examples = logs(cols[lit] & named for lit in query)
+    faces = list(deletion_witnesses(query, cols))
+    positive = logs(mask for lit, mask in faces if lit % 2 == 0)
+    near = logs(mask & named for _, mask in faces)
+    return {
+        "w:min": min(total), "w:max": max(total),
+        "w:named-min": min(examples), "w:named-mean": math.fsum(examples) / len(query),
+        "w:drop-positive-min": min(positive, default=0),
+        "w:face-min": min(near), "w:face-max": max(near),
+        "w:face-mean": math.fsum(near) / len(query),
+    }
+
+
+def probability(query, consequences, ids, model, *, cols=None, named=None):
     """Recompute the linear predictor independently of the Rust scorer."""
     head = model["strict_solve"]
     weights = head["weights"]
@@ -164,6 +183,11 @@ def probability(query, consequences, ids, model):
     for key, mean, std in zip(model["numeric_features"], model["numeric_means"],
                               model["numeric_stds"], strict=True):
         terms.append(weights.get(key, 0) * (features[key] - mean) / std)
+    if any(key.startswith("w:") for key in weights):
+        if cols is None or named is None or not model.get("pool_digest"):
+            raise ValueError("profile features require the original pool")
+        support = support_features(query, cols, named)
+        terms.extend(weights[key] * support[key] for key in weights if key.startswith("w:"))
     return 1 / (1 + math.exp(math.fsum(terms)))
 
 
@@ -316,6 +340,7 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
         expected = read(dest)
 
     cols, high = profile_columns(pool, 340)
+    named = sum(1 << i for i, p in enumerate(pool["profiles"]) if p["is_named"])
     excluded = set(map(tuple, pool["excluded_queries"]))
     vocabulary = set(model["count_properties"])
     frequencies, pairs, triples, faces = Counter(), Counter(), Counter(), Counter()
@@ -332,7 +357,7 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
             raise ValueError(f"closure mismatch, contradiction or held-out overlap at rank {i}")
         if previous is not None and cl in previous:
             raise ValueError("release repeats an earlier question")
-        if not math.isclose(probability(q, cl, ids, model), row["p_strict_unsolved"],
+        if not math.isclose(probability(q, cl, ids, model, cols=cols, named=named), row["p_strict_unsolved"],
                             rel_tol=0, abs_tol=1e-12):
             raise ValueError(f"score mismatch at rank {i}")
         frequencies.update(props)
@@ -348,7 +373,6 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
           f"maximum triple frequency {max(triples.values())}, "
           f"maximum signed face frequency {max(faces.values())}.")
     print("Counts by arity", dict(sorted(Counter(map(len, queries)).items())))
-    named = sum(1 << i for i, p in enumerate(pool["profiles"]) if p["is_named"])
     with_named, complete = named_face_counts(queries, near, cols, named)
     print(f"{len(faces)} distinct signed faces. Named profiles witness {with_named} deletions, "
           f"including every deletion of {complete} questions.")

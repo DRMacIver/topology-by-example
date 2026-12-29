@@ -268,7 +268,7 @@ def expand_prior(model, prop_ids):
     return intercept, weights
 
 
-def adapt_head(prop_ids, names, x, y, prior, scales):
+def adapt_head(prop_ids, names, x, y, prior, scales, support=None):
     """Fit a regularised logistic correction with the prior logit as offset."""
     import numpy as np
     from scipy.optimize import minimize
@@ -287,6 +287,8 @@ def adapt_head(prop_ids, names, x, y, prior, scales):
     # Closure signs of each polarity, arity and negative raw signs. Use
     # training moments only. The offset coefficient starts at one.
     counts = np.column_stack((offset, x[:, -1], x[:, -2], x[:, -4], x[:, 1:n:2].sum(axis=1)))
+    if support is not None:
+        counts = np.column_stack((counts, support["rows"]))
     means, stds = counts.mean(axis=0), counts.std(axis=0)
     stds[stds < 1e-12] = 1
     scale = shape / stds
@@ -303,21 +305,25 @@ def adapt_head(prop_ids, names, x, y, prior, scales):
                    options={"maxiter": 500, "ftol": 1e-13, "gtol": 1e-7})
     if not fit.success:
         raise ValueError(f"logistic correction failed: {fit.message}")
-    adjustment = fit.x[1:6] * scale
-    extra, negative, positive, arity, neg_raw = adjustment
-    # Fold both the adjustment and the prior into a single ordinary Rust head.
+    start = 1 + len(scale)
+    adjustment = fit.x[1:start] * scale
+    extra, negative, positive, arity, neg_raw = adjustment[:5]
+    # Fold the sign counts into the literal weights. The profile counts
+    # remain separate since they depend on the conjunction as a whole.
     out = (1 + extra) * initial
-    out[:n] += fit.x[6:6+n] * raw + arity
+    out[:n] += fit.x[start:start+n] * raw + arity
     out[1:n:2] += neg_raw
-    out[n:] += fit.x[6+n:] * closed
+    out[n:] += fit.x[start+n:] * closed
     out[n::2] += positive
     out[n+1::2] += negative
     intercept = bias * (1 + extra) + fit.x[0] - adjustment @ means
-    if not np.allclose(intercept + x[:, :2*n] @ out,
+    if not np.allclose(intercept + x[:, :2*n] @ out + counts[:, 5:] @ adjustment[5:],
                        offset + fit.x[0] + design @ fit.x[1:], atol=1e-10, rtol=0):
         raise ValueError("folded predictor changed the fitted logits")
-    return {"intercept": float(intercept),
-            "weights": {name: float(w) for name, w in zip(names[:2*n], out, strict=True) if w}}
+    weights = {name: float(w) for name, w in zip(names[:2*n], out, strict=True) if w}
+    if support is not None:
+        weights.update(zip(support["names"], map(float, adjustment[5:]), strict=True))
+    return {"intercept": float(intercept), "weights": weights}
 
 
 def fit_model(args, items, labels):
@@ -329,8 +335,13 @@ def fit_model(args, items, labels):
     with tempfile.TemporaryDirectory() as tmp:
         q, c = Path(tmp) / "queries.json", Path(tmp) / "closures.json"
         q.write_text(json.dumps(queries))
-        subprocess.run([args.binary, "dump-closures", "--pool", args.pool,
-                        "--queries", q, "--out", c, "--fingerprint", kb["fingerprint"]], check=True)
+        cmd = [args.binary, "dump-closures", "--pool", args.pool,
+               "--queries", q, "--out", c, "--fingerprint", kb["fingerprint"]]
+        path = Path(tmp) / "support.json"
+        if args.support:
+            cmd.extend(["--support-out", path])
+        subprocess.run(cmd, check=True)
+        support = read(path) if args.support else None
         names, x = features(prop_ids, queries, read(c))
     if args.prior:
         prior = read(args.prior)
@@ -339,11 +350,12 @@ def fit_model(args, items, labels):
         scales = args.scales if args.scales is not None else [0.5, 0.2, 0.45, 0.17]
         return {
             "kb_fingerprint": kb["fingerprint"],
+            **({"pool_digest": support["pool_digest"]} if support is not None else {}),
             "sample_size": len(items),
             "scales": scales,
             "count_properties": prop_ids,
             "numeric_features": [], "numeric_means": [], "numeric_stds": [],
-            "strict_solve": adapt_head(prop_ids, names, x, labels["strict_solve"], prior, scales),
+            "strict_solve": adapt_head(prop_ids, names, x, labels["strict_solve"], prior, scales, support),
         }
     means, stds = standardize(x)
     return {
@@ -451,6 +463,8 @@ def main():
     fit.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     fit.add_argument("--seed", type=int, default=1773)
     fit.add_argument("--prior", type=Path, help="update a projected model using new first attempts")
+    fit.add_argument("--support", action="store_true",
+                     help="include example counts for individual signs and one-condition deletions")
     fit.add_argument("--scales", type=float, nargs=4, metavar=("SLOPE", "COUNT", "RAW", "CLOSURE"),
                      help="regularisation scales for the correction to --prior")
     sample = modes.add_parser("draw")
@@ -466,6 +480,8 @@ def main():
     args = parser.parse_args()
     if args.mode == "fit" and args.scales is not None and args.prior is None:
         parser.error("--scales requires --prior")
+    if args.mode == "fit" and args.support and args.prior is None:
+        parser.error("--support requires --prior")
     if args.mode == "draw":
         if args.items.is_dir():
             if not args.pool or not args.model_json or args.metadata:
