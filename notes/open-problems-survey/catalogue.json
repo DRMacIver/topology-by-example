@@ -19285,8 +19285,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Dow), Question 4, pp. 99–100",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 4, pp. 99–100; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "The affirmative answer is proved under the generalized continuum hypothesis, which is consistent with ZFC.",
+      "status_notes": "Half solved. Under GCH, U(κ) has a weak P_{κ⁺}-point for every singular κ. Whether ZFC proves this is not settled here. Baker and Kunen (Trans. Amer. Math. Soc. 353 (2001), 4083–4093) proved the regular case in ZFC and left the singular case open. Pearl (2003), pp. 99–100, words the remaining question as one about weak P_κ-points, but Baker and Kunen note that weak P_κ-points of βκ are already known to exist for singular κ. The open case is the one stated here.",
       "rank": 563,
       "id": "TBE-OP-0563"
     },
