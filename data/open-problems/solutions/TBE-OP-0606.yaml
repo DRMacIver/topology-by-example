@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0606
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenCoset.not_op0606
+points: 180
+notes: >-
+  On a nonempty zero-dimensional homogeneous compactum evaluation at a point from the
+  compact-open homeomorphism group is open. Each neighborhood condition on a homeomorphism
+  persists under changes supported sufficiently close to the point. Homeomorphisms supported
+  in that neighborhood move it to all nearby points. Thus the space is a quotient by the
+  closed point stabilizer. Apply this to the homogeneous row space in the library of
+  cellularity the successor of the continuum.

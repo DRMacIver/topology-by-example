@@ -20506,7 +20506,7 @@
       "source_id": "qagt-v35n2-p89-a-v",
       "locator": "Problem 6.8, p. 99",
       "axioms_or_forcing_note": "ZFC. Coset-space version of van Douwen's cellularity problem.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Negative in ZFC. Homogeneous zero-dimensional compacta are coset spaces, and the homogeneous row spaces have arbitrarily large cellularity.",
       "rank": 606,
       "id": "TBE-OP-0606"
     },
@@ -57663,7 +57663,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.5.3, Sec. 3.5, p. 181",
       "axioms_or_forcing_note": "ZFC (a p-homogeneous specialization of van Douwen's cellularity problem for homogeneous compacta).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Negative in ZFC. Taking a product of a homogeneous row space with a binary cube yields a compact p-homogeneous space of cellularity greater than the continuum.",
       "rank": 1919,
       "id": "TBE-OP-1919"
     },
