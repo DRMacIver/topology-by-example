@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4955
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ReapingZariski.op4955
+forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+points: 30
+notes: >-
+  Under the Miller principles take a family of at most ℵ₁ infinite subsets of the naturals
+  such that every subset contains or misses an entire member. The continuum is larger.
+  Regard the family as subsets of the additive reals. Every member is Zariski dense by the
+  argument for TBE-OP-3574, yet two disjoint nonempty open sets in a Hausdorff topology
+  cannot both meet every member. This proves negative consistency. The positive result under
+  CH recorded in the catalogue is outside this submission.
