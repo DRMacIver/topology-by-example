@@ -1,15 +1,32 @@
 problem_id: TBE-OP-2173
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.luzin
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the required condition cov(meagre) = ℵ₁ < 𝔠. This proves consistency of
-  the negation. It remains to establish consistency of the full conjunction, including
-  this cardinal requirement.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.luzin
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the required condition cov(meagre) = ℵ₁ < 𝔠. This proves consistency of
+      the negation. It remains to establish consistency of the full conjunction, including
+      this cardinal requirement.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.Forcing.SingularLuzin.op2173
+    forcing_declaration: TopologyByExample.Forcing.SingularLuzin.consistent
+    points: 30
+    notes: >-
+      A finite-support iteration of Hechler forcing at a strong limit cardinal κ of cofinality
+      ω₁ gives 𝔡 = cov(ℳ) = ℵ₁ < 𝔠. Each stage adds a fresh binary real. Every nowhere dense
+      tree misses a tail of these reals, and a countable union of bounded parts still has size
+      below κ. Transfer to ℝ through dense Gδ copies of Baire space. CH excludes the
+      conjunction.
