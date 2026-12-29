@@ -4540,7 +4540,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Classic Problem VI, p. 86",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "Open in Pearl (2003), Classic Problem VI, p. 86; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-08: reported resolved (no: Dow and Eisworth give a model of CH in which every countably tight compact Hausdorff space is sequential, while diamond gives a non-sequential one, so the Lean statement is independent of ZFC) by A. Dow and T. Eisworth, CH and the Moore-Mrowka problem, Topology Appl. (2015), arXiv:1409.0579; not yet formalised here. Equivalent to TBE-OP-0148: the two Lean statements are identical (reported in issue #46).",
+      "status_notes": "Independent of ZFC. Diamond gives a nonsequential example under CH. In the GCH ladder model every countably tight compact Hausdorff space is sequential. The consistency of the latter conclusion with CH was reported in the literature check of 2026-12-08, citing A. Dow and T. Eisworth, CH and the Moore-Mrowka problem, Topology Appl. (2015), arXiv:1409.0579. Equivalent to TBE-OP-0148: the two Lean statements are identical (reported in issue #46).",
       "rank": 48,
       "id": "TBE-OP-0048"
     },
@@ -6976,7 +6976,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8, Problem 4, p. 130",
       "axioms_or_forcing_note": "Conditional on CH (exists under diamond or clubsuit + CH; whether CH alone implies an Ostaszewski space is open)",
-      "status_notes": "Open as of 2026. Ostaszewski (1976) constructed such a space from diamond (or clubsuit + CH), and Weiss/Nyikos/Eisworth studied CH models without diamond, yet whether CH alone forces an Ostaszewski space remains open. Literature check 2026-12-09: reported independent of ZFC (consistent no) by T. Eisworth and J. Roitman, \"CH with no Ostaszewski spaces\", Trans. Amer. Math. Soc. 351(7) (1999) 2675-2693, doi:10.1090/S0002-9947-99-02407-1 (main theorem); caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Independent of ZFC. Diamond gives an Ostaszewski space. In the GCH ladder model the stated hypotheses force perfect normality and hence compactness. The literature check of 2026-12-09 reported the negative consistency result from secondary sources citing T. Eisworth and J. Roitman, CH with no Ostaszewski spaces, Trans. Amer. Math. Soc. 351(7) (1999), 2675–2693, doi:10.1090/S0002-9947-99-02407-1. The primary text was not checked.",
       "rank": 132,
       "id": "TBE-OP-0132"
     },
@@ -14045,7 +14045,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8, Problem 5, p. 130",
       "axioms_or_forcing_note": "Consistency of CH together with 'every perfectly normal countably compact Hausdorff space is compact' is open (refuted by diamond)",
-      "status_notes": "Open as of 2026. Weiss (1978) proved under MA + not-CH that every perfectly normal countably compact Hausdorff space is compact, whereas Ostaszewski's space refutes this under diamond; compatibility with CH remains open.",
+      "status_notes": "Independent of ZFC. The GCH ladder model satisfies CH and every perfectly normal countably compact Hausdorff space there is compact. Ostaszewski’s space under diamond gives the opposite answer, also under CH. Weiss (1978) obtained compactness under MA and the failure of CH.",
       "rank": 378,
       "id": "TBE-OP-0378",
       "difficulty": "D4",
@@ -32024,7 +32024,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C35, p. 17",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "The implication holds whenever CH fails. A countermodel requires CH together with the nonexistence of the specified locally compact space. Open in Pearl (2003), Contributed Problems C35, p. 17; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Independent of ZFC. The implication holds whenever CH fails. In the GCH ladder model every countably tight compact Hausdorff space is sequential, so a countably compact hereditarily separable locally compact Hausdorff space is closed in its one-point compactification. The question appeared in Pearl (2003), Contributed Problems C35, p. 17.",
       "rank": 1013,
       "id": "TBE-OP-1013"
     },
