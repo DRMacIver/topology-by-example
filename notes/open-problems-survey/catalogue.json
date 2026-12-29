@@ -128010,7 +128010,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.7, p. 25",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; part of Arhangel'skii's permanence study for Moscow groups.",
+      "status_notes": "Negative in ZFC. Arhangel’skii and Tkachenko, Topological Groups and Related Structures (2008), Example 6.8.8, p. 387, give a closed C-embedded subgroup of a Moscow group that is not Moscow. The proof here embeds a group of finitely supported vectors by initial segments in a Moscow product of discrete groups.",
       "rank": 4420,
       "id": "TBE-OP-4426"
     },
