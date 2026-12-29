@@ -1058,9 +1058,9 @@ private theorem exists_stepPiece {FD : FiberData F}
         notMem_empty p, continuous_const, fun _ _ _ ↦ rfl, fun _ _ ↦ rfl,
         fun h ↦ (hact h).elim⟩
 
-/-- Data returned by one `ℕ`-step of the disjoint bump-piece construction at stage `α > ⊥`. -/
+/-- Data returned by one `ℕ`-step of the disjoint bump-piece construction at stage `α`. -/
 private structure StepPiece (FD : FiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (p : Ambient F) (r : ℕ) where
+    (α : StageOrd) (p : Ambient F) (r : ℕ) where
   /-- Closed `SatBelow α` support `K_r` avoiding `p`. -/
   set : Set (Ambient F)
   /-- Continuous `SatBelow α` bump function `φ_r`, equal to `pt0` outside `K_r`. -/
@@ -1082,9 +1082,9 @@ private structure StepPiece (FD : FiberData F)
 
 /-- State for the `ℕ`-recursion building pairwise disjoint bump pieces `K_r`. -/
 private structure PieceRecState (FD : FiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (p : Ambient F) (r : ℕ) where
+    (α : StageOrd) (p : Ambient F) (r : ℕ) where
   /-- The bump piece chosen at step `r`. -/
-  piece : StepPiece FD α hα p r
+  piece : StepPiece FD α p r
   /-- Cumulative closed union `⋃ j ≤ r, K_j`, saturated below `α` and avoiding `p`. -/
   cumUnion : Set (Ambient F)
   /-- `cumUnion` is closed. -/
@@ -1098,11 +1098,11 @@ private structure PieceRecState (FD : FiberData F)
 
 /-- One step of the `ℕ`-recursion for `PieceRecState`. -/
 private def nextPieceState {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (r : ℕ)
-    (prev : PieceRecState FD α hα p r) :
-    PieceRecState FD α hα p (r + 1) := by
+    (prev : PieceRecState FD α p r) :
+    PieceRecState FD α p (r + 1) := by
   have hsub : {y : Ambient F | Agree α y p} ⊆ prev.cumUnionᶜ := fun y hy hyU ↦
     prev.cumNotMem ((prev.cumSat hy).1 hyU)
   have hexε := exists_pos_distBelow_subset_of_isOpen
@@ -1123,7 +1123,7 @@ private def nextPieceState {FD : FiberData F}
       have h3 : (1 / 2 : ℝ) ^ (r + 2) < (1 / 2 : ℝ) ^ (r + 1) := by
         rw [pow_succ]; linarith [show (0 : ℝ) < (1 / 2 : ℝ) ^ (r + 1) by positivity]
       exact (h1.trans h2).trans_lt h3
-  let pc : StepPiece FD α hα p (r + 1) :=
+  let pc : StepPiece FD α p (r + 1) :=
     ⟨K, φ, hP.1, hP.2.1, hKball, hP.2.2.2.1, hP.2.2.2.2.1, hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1⟩
   exact
     ⟨pc, prev.cumUnion ∪ K, prev.cumClosed.union hP.1,
@@ -1133,10 +1133,10 @@ private def nextPieceState {FD : FiberData F}
 
 /-- Full `ℕ`-recursion of `PieceRecState`. -/
 private def pieceRec {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) :
-    ∀ r : ℕ, PieceRecState FD α hα p r :=
+    ∀ r : ℕ, PieceRecState FD α p r :=
   Nat.rec
     (let ε : ℝ := (1 / 2 : ℝ)
      have hε : 0 < ε := by norm_num
@@ -1152,31 +1152,31 @@ private def pieceRec {FD : FiberData F}
          rw [pow_zero]; linarith
      ⟨⟨K, φ, hP.1, hP.2.1, hKball, hP.2.2.2.1, hP.2.2.2.2.1, hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1⟩,
        K, hP.1, hP.2.1, hP.2.2.2.1, Subset.rfl⟩)
-    (nextPieceState D hα Fst hV hp)
+    (nextPieceState D Fst hV hp)
 
 private theorem pieceRec_cumUnion_mono {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {i j : ℕ} (hij : i ≤ j) :
-    (pieceRec D hα Fst hV hp i).cumUnion ⊆ (pieceRec D hα Fst hV hp j).cumUnion := by
+    (pieceRec D Fst hV hp i).cumUnion ⊆ (pieceRec D Fst hV hp j).cumUnion := by
   induction hij with
   | refl => exact Subset.rfl
   | step _ ih => exact ih.trans subset_union_left
 
 private theorem pieceRec_disjoint {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {i j : ℕ} (hij : i < j) :
-    Disjoint (pieceRec D hα Fst hV hp i).piece.set (pieceRec D hα Fst hV hp j).piece.set := by
+    Disjoint (pieceRec D Fst hV hp i).piece.set (pieceRec D Fst hV hp j).piece.set := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_lt hij
   have hi_le : i ≤ i + r := Nat.le_add_right i r
-  have hsub_i : (pieceRec D hα Fst hV hp i).piece.set ⊆
-      (pieceRec D hα Fst hV hp (i + r)).cumUnion :=
-    (pieceRec D hα Fst hV hp i).pieceSub.trans (pieceRec_cumUnion_mono D hα Fst hV hp hi_le)
-  have hdisj : Disjoint (pieceRec D hα Fst hV hp (i + r)).cumUnion
-      (pieceRec D hα Fst hV hp (i + r + 1)).piece.set := by
+  have hsub_i : (pieceRec D Fst hV hp i).piece.set ⊆
+      (pieceRec D Fst hV hp (i + r)).cumUnion :=
+    (pieceRec D Fst hV hp i).pieceSub.trans (pieceRec_cumUnion_mono D Fst hV hp hi_le)
+  have hdisj : Disjoint (pieceRec D Fst hV hp (i + r)).cumUnion
+      (pieceRec D Fst hV hp (i + r + 1)).piece.set := by
     dsimp only [pieceRec, nextPieceState]
-    set prev := pieceRec D hα Fst hV hp (i + r)
+    set prev := pieceRec D Fst hV hp (i + r)
     have hexε := exists_pos_distBelow_subset_of_isOpen
       prev.cumClosed.isOpen_compl (fun y hy hyU ↦ prev.cumNotMem ((prev.cumSat hy).1 hyU))
     have hε₀pos : 0 < Classical.choose hexε := (Classical.choose_spec hexε).1
@@ -1192,57 +1192,57 @@ private theorem pieceRec_disjoint {FD : FiberData F}
     exact (Classical.choose_spec hexε).2 hlt hyU
   exact hdisj.mono_left hsub_i
 
-/-- The stage-`α` splitting map `g_α : Ambient F → F` (for `⊥ < α`), continuous away from the
+/-- The stage-`α` splitting map `g_α : Ambient F → F`, continuous away from the
 `p`-fibre. -/
-private def stageMapPos {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private def stageMap {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (x : Ambient F) : F := by
   classical
-  exact if h : ∃ r : ℕ, x ∈ (pieceRec D hα Fst hV hp r).piece.set then
-    (pieceRec D hα Fst hV hp (Classical.choose h)).piece.fn x
+  exact if h : ∃ r : ℕ, x ∈ (pieceRec D Fst hV hp r).piece.set then
+    (pieceRec D Fst hV hp (Classical.choose h)).piece.fn x
   else FD.pt0
 
-private theorem stageMapPos_eq_of_mem {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_eq_of_mem {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {r : ℕ} {x : Ambient F}
-    (hx : x ∈ (pieceRec D hα Fst hV hp r).piece.set) :
-    stageMapPos D hα Fst hV hp x = (pieceRec D hα Fst hV hp r).piece.fn x := by
+    (hx : x ∈ (pieceRec D Fst hV hp r).piece.set) :
+    stageMap D Fst hV hp x = (pieceRec D Fst hV hp r).piece.fn x := by
   classical
-  dsimp only [stageMapPos]
-  have hex : ∃ s : ℕ, x ∈ (pieceRec D hα Fst hV hp s).piece.set := ⟨r, hx⟩
+  dsimp only [stageMap]
+  have hex : ∃ s : ℕ, x ∈ (pieceRec D Fst hV hp s).piece.set := ⟨r, hx⟩
   rw [dite_eq_left_of_eq_true (eq_true hex)]
   have huniq : Classical.choose hex = r := by
     by_contra hne
     rcases lt_or_gt_of_ne hne with hlt | hgt
-    · exact disjoint_left.1 (pieceRec_disjoint D hα Fst hV hp hlt) (Classical.choose_spec hex) hx
-    · exact disjoint_left.1 (pieceRec_disjoint D hα Fst hV hp hgt) hx (Classical.choose_spec hex)
+    · exact disjoint_left.1 (pieceRec_disjoint D Fst hV hp hlt) (Classical.choose_spec hex) hx
+    · exact disjoint_left.1 (pieceRec_disjoint D Fst hV hp hgt) hx (Classical.choose_spec hex)
   rw [huniq]
 
-private theorem stageMapPos_sat {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_sat {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {x y : Ambient F} (hxy : Agree α x y) :
-    stageMapPos D hα Fst hV hp x = stageMapPos D hα Fst hV hp y := by
+    stageMap D Fst hV hp x = stageMap D Fst hV hp y := by
   classical
-  by_cases hx : ∃ r : ℕ, x ∈ (pieceRec D hα Fst hV hp r).piece.set
+  by_cases hx : ∃ r : ℕ, x ∈ (pieceRec D Fst hV hp r).piece.set
   · obtain ⟨r, hr⟩ := hx
-    have hry : y ∈ (pieceRec D hα Fst hV hp r).piece.set :=
-      ((pieceRec D hα Fst hV hp r).piece.sat hxy).1 hr
-    rw [stageMapPos_eq_of_mem D hα Fst hV hp hr, stageMapPos_eq_of_mem D hα Fst hV hp hry]
-    exact (pieceRec D hα Fst hV hp r).piece.fnSat x y hxy
-  · have hy : ¬ ∃ r : ℕ, y ∈ (pieceRec D hα Fst hV hp r).piece.set := by
+    have hry : y ∈ (pieceRec D Fst hV hp r).piece.set :=
+      ((pieceRec D Fst hV hp r).piece.sat hxy).1 hr
+    rw [stageMap_eq_of_mem D Fst hV hp hr, stageMap_eq_of_mem D Fst hV hp hry]
+    exact (pieceRec D Fst hV hp r).piece.fnSat x y hxy
+  · have hy : ¬ ∃ r : ℕ, y ∈ (pieceRec D Fst hV hp r).piece.set := by
       rintro ⟨r, hr⟩
-      exact hx ⟨r, ((pieceRec D hα Fst hV hp r).piece.sat hxy).2 hr⟩
-    dsimp only [stageMapPos]
+      exact hx ⟨r, ((pieceRec D Fst hV hp r).piece.sat hxy).2 hr⟩
+    dsimp only [stageMap]
     rw [dite_eq_right_of_eq_false (eq_false hx), dite_eq_right_of_eq_false (eq_false hy)]
 
-private theorem stageMapPos_cont {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_cont {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {x : Ambient F} (hx : ¬ Agree α x p) :
-    ContinuousAt (stageMapPos D hα Fst hV hp) x := by
+    ContinuousAt (stageMap D Fst hV hp) x := by
   classical
   have hdpos : 0 < distBelow α x p :=
     (distBelow_pos_iff α x p).2 hx
@@ -1253,36 +1253,36 @@ private theorem stageMapPos_cont {FD : FiberData F}
   have hV₀o : IsOpen V₀ :=
     isOpen_lt continuous_const (continuous_distBelow_left α p)
   have hxV₀ : x ∈ V₀ := half_lt_self hdpos
-  have hV₀disj : ∀ r ≥ M, ∀ y ∈ V₀, y ∉ (pieceRec D hα Fst hV hp r).piece.set := by
+  have hV₀disj : ∀ r ≥ M, ∀ y ∈ V₀, y ∉ (pieceRec D Fst hV hp r).piece.set := by
     intro r hr y hyV₀ hyK
     have h1 : distBelow α y p < (1 / 2 : ℝ) ^ r :=
-      (pieceRec D hα Fst hV hp r).piece.subBall hyK
+      (pieceRec D Fst hV hp r).piece.subBall hyK
     have h2 : (1 / 2 : ℝ) ^ r ≤ (1 / 2 : ℝ) ^ M :=
       pow_le_pow_of_le_one (by norm_num) (by norm_num) hr
     have h3 : distBelow α x p / 2 <
         distBelow α y p := hyV₀
     linarith
-  by_cases hex : ∃ r < M, x ∈ (pieceRec D hα Fst hV hp r).piece.set
+  by_cases hex : ∃ r < M, x ∈ (pieceRec D Fst hV hp r).piece.set
   · obtain ⟨r₀, hr₀M, hxr₀⟩ := hex
     let bad : Set (Ambient F) :=
-      ⋃ r ∈ (Finset.range M).erase r₀, (pieceRec D hα Fst hV hp r).piece.set
+      ⋃ r ∈ (Finset.range M).erase r₀, (pieceRec D Fst hV hp r).piece.set
     have hbadClosed : IsClosed bad :=
       ((Finset.range M).erase r₀).finite_toSet.isClosed_biUnion fun r _ ↦
-        (pieceRec D hα Fst hV hp r).piece.isClosed
+        (pieceRec D Fst hV hp r).piece.isClosed
     have hxNotBad : x ∉ bad := by
       simp only [bad, mem_iUnion, Finset.mem_erase, Finset.mem_range]
       rintro ⟨r, ⟨hne, _⟩, hxr⟩
       rcases lt_or_gt_of_ne hne with hlt | hgt
-      · exact disjoint_left.1 (pieceRec_disjoint D hα Fst hV hp hlt) hxr hxr₀
-      · exact disjoint_left.1 (pieceRec_disjoint D hα Fst hV hp hgt) hxr₀ hxr
+      · exact disjoint_left.1 (pieceRec_disjoint D Fst hV hp hlt) hxr hxr₀
+      · exact disjoint_left.1 (pieceRec_disjoint D Fst hV hp hgt) hxr₀ hxr
     let V : Set (Ambient F) := V₀ \ bad
     have hVo : IsOpen V := hV₀o.sdiff hbadClosed
     have hxV : x ∈ V := ⟨hxV₀, hxNotBad⟩
-    refine (pieceRec D hα Fst hV hp r₀).piece.fnCont.continuousAt.congr ?_
+    refine (pieceRec D Fst hV hp r₀).piece.fnCont.continuousAt.congr ?_
     filter_upwards [hVo.mem_nhds hxV] with y hy
-    by_cases hyr₀ : y ∈ (pieceRec D hα Fst hV hp r₀).piece.set
-    · exact (stageMapPos_eq_of_mem D hα Fst hV hp hyr₀).symm
-    · have hnone : ¬ ∃ r : ℕ, y ∈ (pieceRec D hα Fst hV hp r).piece.set := by
+    by_cases hyr₀ : y ∈ (pieceRec D Fst hV hp r₀).piece.set
+    · exact (stageMap_eq_of_mem D Fst hV hp hyr₀).symm
+    · have hnone : ¬ ∃ r : ℕ, y ∈ (pieceRec D Fst hV hp r).piece.set := by
         rintro ⟨r, hyr⟩
         by_cases hrM : r < M
         · by_cases hreq : r = r₀
@@ -1290,13 +1290,13 @@ private theorem stageMapPos_cont {FD : FiberData F}
           · exact hy.2 (mem_iUnion.2 ⟨r, mem_iUnion.2
               ⟨Finset.mem_erase.2 ⟨hreq, Finset.mem_range.2 hrM⟩, hyr⟩⟩)
         · exact hV₀disj r (not_lt.1 hrM) y hy.1 hyr
-      dsimp only [stageMapPos]
+      dsimp only [stageMap]
       rw [dite_eq_right_of_eq_false (eq_false hnone),
-        (pieceRec D hα Fst hV hp r₀).piece.fnOut y hyr₀]
-  · let bad : Set (Ambient F) := ⋃ r ∈ Finset.range M, (pieceRec D hα Fst hV hp r).piece.set
+        (pieceRec D Fst hV hp r₀).piece.fnOut y hyr₀]
+  · let bad : Set (Ambient F) := ⋃ r ∈ Finset.range M, (pieceRec D Fst hV hp r).piece.set
     have hbadClosed : IsClosed bad :=
       (Finset.range M).finite_toSet.isClosed_biUnion fun r _ ↦
-        (pieceRec D hα Fst hV hp r).piece.isClosed
+        (pieceRec D Fst hV hp r).piece.isClosed
     have hxNotBad : x ∉ bad := by
       simp only [bad, mem_iUnion, Finset.mem_range]
       rintro ⟨r, hrM, hxr⟩
@@ -1306,23 +1306,23 @@ private theorem stageMapPos_cont {FD : FiberData F}
     have hxV : x ∈ V := ⟨hxV₀, hxNotBad⟩
     refine (continuousAt_const (y := FD.pt0)).congr ?_
     filter_upwards [hVo.mem_nhds hxV] with y hy
-    have hnone : ¬ ∃ r : ℕ, y ∈ (pieceRec D hα Fst hV hp r).piece.set := by
+    have hnone : ¬ ∃ r : ℕ, y ∈ (pieceRec D Fst hV hp r).piece.set := by
       rintro ⟨r, hyr⟩
       by_cases hrM : r < M
       · exact hy.2 (mem_iUnion.2 ⟨r, mem_iUnion.2 ⟨Finset.mem_range.2 hrM, hyr⟩⟩)
       · exact hV₀disj r (not_lt.1 hrM) y hy.1 hyr
-    dsimp only [stageMapPos]
+    dsimp only [stageMap]
     rw [dite_eq_right_of_eq_false (eq_false hnone)]
 
 /-- Helper: given any task `t` and open `SatBelow α` neighbourhood `U` of `p`, find a step `r + 1`
 serving `t` whose piece `K_{r+1}` lies entirely inside `U`. -/
 private theorem exists_piece_in_nhds {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (t : StageTask F α)
     {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : p ∈ U) :
     ∃ r : ℕ, enumTasks F α (r + 1) = t ∧
-      (pieceRec D hα Fst hV hp (r + 1)).piece.set ⊆ U := by
+      (pieceRec D Fst hV hp (r + 1)).piece.set ⊆ U := by
   have hsub : {y : Ambient F | Agree α y p} ⊆ U := fun y hy ↦ (hUsat hy).2 hpU
   obtain ⟨η, hηpos, hηsub⟩ := exists_pos_distBelow_subset_of_isOpen hUo hsub
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one hηpos (by norm_num : (1 / 2 : ℝ) < 1)
@@ -1330,17 +1330,17 @@ private theorem exists_piece_in_nhds {FD : FiberData F}
   obtain ⟨r, rfl⟩ : ∃ r, s = r + 1 := ⟨s - 1, by omega⟩
   refine ⟨r, hst, fun z hz ↦ hηsub ?_⟩
   have h1 : distBelow α z p < (1 / 2 : ℝ) ^ (r + 1) :=
-    (pieceRec D hα Fst hV hp (r + 1)).piece.subBall hz
+    (pieceRec D Fst hV hp (r + 1)).piece.subBall hz
   have h2 : (1 / 2 : ℝ) ^ (r + 1) ≤ (1 / 2 : ℝ) ^ M :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
   exact (h1.trans_le h2).trans hM
 
-/-- Specification of `stageMapPos` at step `r + 1`: unpack the `exists_stepPiece` property. -/
+/-- Specification of `stageMap` at step `r + 1`: unpack the `exists_stepPiece` property. -/
 private theorem pieceRec_succ_spec {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (r : ℕ) :
-    let pc := (pieceRec D hα Fst hV hp (r + 1)).piece
+    let pc := (pieceRec D Fst hV hp (r + 1)).piece
     match enumTasks F α (r + 1) with
     | .t1D β k =>
         (IsAccBelow β.val (decode1D D β.val ∩ partialX Fst β.val β.property) p ∧
@@ -1380,7 +1380,7 @@ private theorem pieceRec_succ_spec {FD : FiberData F}
           (∀ z ∈ partialX Fst α le_rfl,
             Agree β.val z b → z ∈ pc.set ∧ pc.fn z = FD.denseSeq k₂) := by
   dsimp only [pieceRec, nextPieceState]
-  set prev := pieceRec D hα Fst hV hp r
+  set prev := pieceRec D Fst hV hp r
   have hexε := exists_pos_distBelow_subset_of_isOpen
     prev.cumClosed.isOpen_compl (fun y hy hyU ↦ prev.cumNotMem ((prev.cumSat hy).1 hyU))
   have hε₀pos : 0 < Classical.choose hexε := (Classical.choose_spec hexε).1
@@ -1389,8 +1389,8 @@ private theorem pieceRec_succ_spec {FD : FiberData F}
   exact (Classical.choose_spec (Classical.choose_spec
     (exists_stepPiece D Fst hV hp (enumTasks F α (r + 1)) hεpos))).2.2.2.2.2.2.2
 
-private theorem stageMapPos_spec1D {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_spec1D {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
     {β : StageOrd} (hβα : β ≤ α)
@@ -1399,37 +1399,37 @@ private theorem stageMapPos_spec1D {FD : FiberData F}
     {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : p ∈ U) :
     ∃ a ∈ decode1D D β ∩ partialX Fst β hβα, ¬ Agree β a p ∧
       ∀ z ∈ partialX Fst α le_rfl, Agree β z a →
-        z ∈ U ∧ ¬ Agree α z p ∧ stageMapPos D hα Fst hV hp z = FD.denseSeq k := by
+        z ∈ U ∧ ¬ Agree α z p ∧ stageMap D Fst hV hp z = FD.denseSeq k := by
   obtain ⟨r, hr, hKsub⟩ :=
-    exists_piece_in_nhds D hα Fst hV hp (StageTask.t1D ⟨β, hβα⟩ k) hUo hUsat hpU
-  have hspec := pieceRec_succ_spec D hα Fst hV hp r
+    exists_piece_in_nhds D Fst hV hp (StageTask.t1D ⟨β, hβα⟩ k) hUo hUsat hpU
+  have hspec := pieceRec_succ_spec D Fst hV hp r
   rw [hr] at hspec
   obtain ⟨a, haS, hane, hafib⟩ := hspec ⟨hacc, hsing⟩
   refine ⟨a, haS, hane, fun z hzX hza ↦ ?_⟩
   obtain ⟨hzK, hzfn⟩ := hafib z hzX hza
-  refine ⟨hKsub hzK, fun hag ↦ (pieceRec D hα Fst hV hp (r + 1)).piece.notMem
-    (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
-  rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
+  refine ⟨hKsub hzK, fun hag ↦ (pieceRec D Fst hV hp (r + 1)).piece.notMem
+    (((pieceRec D Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
+  rw [stageMap_eq_of_mem D Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_specSplit {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_specSplit {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
     {δ : StageOrd} (hδα : δ < α) (hpδ : Agree δ p (Fst δ hδα).1) (k : ℕ)
     {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : p ∈ U) :
     ∃ z ∈ U ∩ partialX Fst α le_rfl,
       Agree δ z (Fst δ hδα).1 ∧ ¬ Agree α z p ∧
-      stageMapPos D hα Fst hV hp z = FD.denseSeq k := by
+      stageMap D Fst hV hp z = FD.denseSeq k := by
   obtain ⟨r, hr, hKsub⟩ :=
-    exists_piece_in_nhds D hα Fst hV hp (StageTask.tSplit ⟨δ, hδα⟩ k) hUo hUsat hpU
-  have hspec := pieceRec_succ_spec D hα Fst hV hp r
+    exists_piece_in_nhds D Fst hV hp (StageTask.tSplit ⟨δ, hδα⟩ k) hUo hUsat hpU
+  have hspec := pieceRec_succ_spec D Fst hV hp r
   rw [hr] at hspec
   obtain ⟨z, hzX, hzδ, hzne, hzK, hzfn⟩ := hspec hpδ
   refine ⟨z, ⟨hKsub hzK, hzX⟩, hzδ, hzne, ?_⟩
-  rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
+  rw [stageMap_eq_of_mem D Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_spec2DLeft {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_spec2DLeft {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
     {β : StageOrd} (hβα : β ≤ α) (B : BasisIdx F α)
@@ -1441,20 +1441,20 @@ private theorem stageMapPos_spec2DLeft {FD : FiberData F}
     ∃ a ∈ partialX Fst β hβα, (∃ b ∈ partialX Fst β hβα, (a, b) ∈ decode2D D β ∧
       b ∈ sharpSet Fst β (proj α ⁻¹' B.val)) ∧ ¬ Agree β a p ∧
       ∀ z ∈ partialX Fst α le_rfl, Agree β z a →
-        z ∈ U ∧ ¬ Agree α z p ∧ stageMapPos D hα Fst hV hp z = FD.denseSeq k := by
+        z ∈ U ∧ ¬ Agree α z p ∧ stageMap D Fst hV hp z = FD.denseSeq k := by
   obtain ⟨r, hr, hKsub⟩ :=
-    exists_piece_in_nhds D hα Fst hV hp (StageTask.t2DLeft ⟨β, hβα⟩ B k) hUo hUsat hpU
-  have hspec := pieceRec_succ_spec D hα Fst hV hp r
+    exists_piece_in_nhds D Fst hV hp (StageTask.t2DLeft ⟨β, hβα⟩ B k) hUo hUsat hpU
+  have hspec := pieceRec_succ_spec D Fst hV hp r
   rw [hr] at hspec
   obtain ⟨a, ⟨haX, hab⟩, hane, hafib⟩ := hspec ⟨hacc, hsing⟩
   refine ⟨a, haX, hab, hane, fun z hzX hza ↦ ?_⟩
   obtain ⟨hzK, hzfn⟩ := hafib z hzX hza
-  refine ⟨hKsub hzK, fun hag ↦ (pieceRec D hα Fst hV hp (r + 1)).piece.notMem
-    (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
-  rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
+  refine ⟨hKsub hzK, fun hag ↦ (pieceRec D Fst hV hp (r + 1)).piece.notMem
+    (((pieceRec D Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
+  rw [stageMap_eq_of_mem D Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_spec2DRight {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_spec2DRight {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
     {β : StageOrd} (hβα : β ≤ α) (B : BasisIdx F α)
@@ -1466,20 +1466,20 @@ private theorem stageMapPos_spec2DRight {FD : FiberData F}
     ∃ b ∈ partialX Fst β hβα, (∃ a ∈ partialX Fst β hβα, (a, b) ∈ decode2D D β ∧
       a ∈ sharpSet Fst β (proj α ⁻¹' B.val)) ∧ ¬ Agree β b p ∧
       ∀ z ∈ partialX Fst α le_rfl, Agree β z b →
-        z ∈ U ∧ ¬ Agree α z p ∧ stageMapPos D hα Fst hV hp z = FD.denseSeq k := by
+        z ∈ U ∧ ¬ Agree α z p ∧ stageMap D Fst hV hp z = FD.denseSeq k := by
   obtain ⟨r, hr, hKsub⟩ :=
-    exists_piece_in_nhds D hα Fst hV hp (StageTask.t2DRight ⟨β, hβα⟩ B k) hUo hUsat hpU
-  have hspec := pieceRec_succ_spec D hα Fst hV hp r
+    exists_piece_in_nhds D Fst hV hp (StageTask.t2DRight ⟨β, hβα⟩ B k) hUo hUsat hpU
+  have hspec := pieceRec_succ_spec D Fst hV hp r
   rw [hr] at hspec
   obtain ⟨b, ⟨hbX, hab⟩, hane, hbfib⟩ := hspec ⟨hacc, hsing⟩
   refine ⟨b, hbX, hab, hane, fun z hzX hzb ↦ ?_⟩
   obtain ⟨hzK, hzfn⟩ := hbfib z hzX hzb
-  refine ⟨hKsub hzK, fun hag ↦ (pieceRec D hα Fst hV hp (r + 1)).piece.notMem
-    (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
-  rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
+  refine ⟨hKsub hzK, fun hag ↦ (pieceRec D Fst hV hp (r + 1)).piece.notMem
+    (((pieceRec D Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
+  rw [stageMap_eq_of_mem D Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_spec2DDiag {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+private theorem stageMap_spec2DDiag {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
     {β : StageOrd} (hβα : β ≤ α)
@@ -1491,25 +1491,25 @@ private theorem stageMapPos_spec2DDiag {FD : FiberData F}
       (a, b) ∈ decode2D D β ∩ (partialX Fst β hβα ×ˢ partialX Fst β hβα) ∧
       ¬ Agree β a p ∧ ¬ Agree β b p ∧ ¬ Agree β a b ∧
       (∀ z ∈ partialX Fst α le_rfl, Agree β z a →
-        z ∈ U ∧ ¬ Agree α z p ∧ stageMapPos D hα Fst hV hp z = FD.denseSeq k₁) ∧
+        z ∈ U ∧ ¬ Agree α z p ∧ stageMap D Fst hV hp z = FD.denseSeq k₁) ∧
       (∀ z ∈ partialX Fst α le_rfl, Agree β z b →
-        z ∈ U ∧ ¬ Agree α z p ∧ stageMapPos D hα Fst hV hp z = FD.denseSeq k₂) := by
+        z ∈ U ∧ ¬ Agree α z p ∧ stageMap D Fst hV hp z = FD.denseSeq k₂) := by
   obtain ⟨r, hr, hKsub⟩ :=
-    exists_piece_in_nhds D hα Fst hV hp (StageTask.t2DDiag ⟨β, hβα⟩ k₁ k₂) hUo hUsat hpU
-  have hspec := pieceRec_succ_spec D hα Fst hV hp r
+    exists_piece_in_nhds D Fst hV hp (StageTask.t2DDiag ⟨β, hβα⟩ k₁ k₂) hUo hUsat hpU
+  have hspec := pieceRec_succ_spec D Fst hV hp r
   rw [hr] at hspec
   obtain ⟨a, b, habR, hap, hbp, hab, hafib, hbfib⟩ := hspec ⟨hacc, hsing⟩
   refine ⟨a, b, habR, hap, hbp, hab, ?_, ?_⟩
   · intro z hzX hza
     obtain ⟨hzK, hzfn⟩ := hafib z hzX hza
-    refine ⟨hKsub hzK, fun hag ↦ (pieceRec D hα Fst hV hp (r + 1)).piece.notMem
-      (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
-    rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
+    refine ⟨hKsub hzK, fun hag ↦ (pieceRec D Fst hV hp (r + 1)).piece.notMem
+      (((pieceRec D Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
+    rw [stageMap_eq_of_mem D Fst hV hp hzK, hzfn]
   · intro z hzX hzb
     obtain ⟨hzK, hzfn⟩ := hbfib z hzX hzb
-    refine ⟨hKsub hzK, fun hag ↦ (pieceRec D hα Fst hV hp (r + 1)).piece.notMem
-      (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
-    rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
+    refine ⟨hKsub hzK, fun hag ↦ (pieceRec D Fst hV hp (r + 1)).piece.notMem
+      (((pieceRec D Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
+    rw [stageMap_eq_of_mem D Fst hV hp hzK, hzfn]
 
 /-! ### Transfinite recursion defining the inverse system and limit space -/
 
@@ -1519,10 +1519,7 @@ private def buildStep {FD : FiberData F} (D : IvanovData FD)
     Ambient F × (Ambient F → F) := by
   classical
   exact if hV : ValidBefore Fst then
-    let p := chooseSplitPoint D Fst hV
-    if hα : ⊥ < α then
-      (p, stageMapPos D hα Fst hV (chooseSplitPoint_mem D Fst hV))
-    else (p, fun _ ↦ FD.pt0)
+    (chooseSplitPoint D Fst hV, stageMap D Fst hV (chooseSplitPoint_mem D Fst hV))
   else (fun _ ↦ FD.pt0, fun _ ↦ FD.pt0)
 
 /-- The transfinite sequence of `(p_α, g_α)` pairs. -/
@@ -1530,10 +1527,14 @@ private def stage {FD : FiberData F} (D : IvanovData FD) :
     StageOrd → Ambient F × (Ambient F → F) :=
   wellFounded_lt.fix (buildStep D)
 
-private theorem stage_eq_buildStep {FD : FiberData F}
-    (D : IvanovData FD) (α : StageOrd) :
-    stage D α = buildStep D α (fun β _ ↦ stage D β) :=
-  wellFounded_lt.fix_eq (buildStep D) α
+private theorem stage_eq_of_validBefore {FD : FiberData F}
+    (D : IvanovData FD) (α : StageOrd)
+    (hV : ValidBefore (fun β (_ : β < α) ↦ stage D β)) :
+    stage D α = (chooseSplitPoint D _ hV, stageMap D _ hV (chooseSplitPoint_mem D _ hV)) := by
+  rw [show stage D α = buildStep D α (fun β _ ↦ stage D β) by
+    unfold stage
+    rw [wellFounded_lt.fix_eq]]
+  exact dite_eq_left hV
 
 /-- The split point at stage `α`. -/
 private def splitPt {FD : FiberData F} (D : IvanovData FD)
@@ -1556,16 +1557,10 @@ private theorem validBefore_stage {FD : FiberData F}
       (∀ x : Ambient F, ¬ Agree β x (stage D β).1 → ContinuousAt (stage D β).2 x) := by
     intro β hβ
     have hVβ := ih β hβ
-    rw [stage_eq_buildStep D β]
-    dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hVβ)]
-    by_cases hβpos : ⊥ < β
-    · rw [dite_eq_left_of_eq_true (eq_true hβpos)]
-      refine ⟨chooseSplitPoint_mem D _ hVβ, fun x y hxy ↦ ?_, fun x hx ↦ ?_⟩
-      · exact stageMapPos_sat D hβpos _ hVβ (chooseSplitPoint_mem D _ hVβ) hxy
-      · exact stageMapPos_cont D hβpos _ hVβ (chooseSplitPoint_mem D _ hVβ) hx
-    · rw [dite_eq_right_of_eq_false (eq_false hβpos)]
-      exact ⟨chooseSplitPoint_mem D _ hVβ, fun _ _ _ ↦ rfl, fun _ _ ↦ continuousAt_const⟩
+    rw [stage_eq_of_validBefore D β hVβ]
+    exact ⟨chooseSplitPoint_mem D _ hVβ,
+      fun _ _ hxy ↦ stageMap_sat D _ hVβ (chooseSplitPoint_mem D _ hVβ) hxy,
+      fun _ hx ↦ stageMap_cont D _ hVβ (chooseSplitPoint_mem D _ hVβ) hx⟩
   exact ⟨fun β hβ ↦ (hstep β hβ).1, fun β hβ ↦ (hstep β hβ).2.1, fun β hβ ↦ (hstep β hβ).2.2⟩
 
 /-- Stage-`α` closed subset of `Ambient F`. -/
@@ -1649,72 +1644,56 @@ private theorem XSet_surj {FD : FiberData F}
   exact (mem_iInter.1 hx ⟨α', mem_Ici.2 (le_max_left _ _)⟩).1 β
     ((Order.lt_succ β).trans_le (le_max_right _ _))
 
+private theorem splitPt_eq {FD : FiberData F} (D : IvanovData FD) (α : StageOrd) :
+    splitPt D α = chooseSplitPoint D _ (validBefore_stage D α) :=
+  congrArg Prod.fst (stage_eq_of_validBefore D α (validBefore_stage D α))
+
+private theorem splitMap_eq {FD : FiberData F} (D : IvanovData FD) (α : StageOrd) :
+    splitMap D α = stageMap D _ (validBefore_stage D α)
+      (chooseSplitPoint_mem D _ (validBefore_stage D α)) :=
+  congrArg Prod.snd (stage_eq_of_validBefore D α (validBefore_stage D α))
+
 private theorem exists_split_above {FD : FiberData F}
     (D : IvanovData FD) {β : StageOrd} {y : Ambient F} (hy : y ∈ XStage D β) :
     ∃ α ≥ β, Agree β (splitPt D α) y := by
   obtain ⟨γ, hγ⟩ := D.enumProj_surj β (proj β y)
   obtain ⟨α, hβα, hsched⟩ := D.sched_cofinal β γ β
   refine ⟨α, hβα.le, ?_⟩
-  have hV := validBefore_stage D α
-  have hst := stage_eq_buildStep D α
-  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
-    dsimp only [splitPt]
-    rw [hst]
-    dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV)]
-    by_cases hα : ⊥ < α
-    · rw [dite_eq_left_of_eq_true (eq_true hα)]
-    · rw [dite_eq_right_of_eq_false (eq_false hα)]
-  rw [hpt]
-  exact chooseSplitPoint_spec D (fun ξ _ ↦ stage D ξ) hV hβα.le hsched hy hγ.symm
+  rw [splitPt_eq D α]
+  exact chooseSplitPoint_spec D _ (validBefore_stage D α) hβα.le hsched hy hγ.symm
 
 /-- Global stage-`α` sharp core down to `β`. -/
 private def XSharp {FD : FiberData F} (D : IvanovData FD)
     (α β : StageOrd) (U : Set (Ambient F)) : Set (Ambient F) :=
   {y : Ambient F | ∀ z ∈ XStage D α, Agree β z y → z ∈ U}
 
-private theorem splitPt_and_splitMap_pos {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) :
-    let hV := validBefore_stage D α
-    splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV ∧
-    splitMap D α = stageMapPos D hα (fun ξ _ ↦ stage D ξ) hV (chooseSplitPoint_mem D _ hV) := by
-  have hV := validBefore_stage D α
-  have hst := stage_eq_buildStep D α
-  constructor
-  · dsimp only [splitPt]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  · dsimp only [splitMap]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-
 private theorem splitMap_spec1D {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
+    (D : IvanovData FD) {α : StageOrd} {β : StageOrd} (hβα : β ≤ α)
     (hacc : IsAccBelow β (decode1D D β ∩ XStage D β) (splitPt D α))
     (hsing : ∀ z ∈ XStage D α, Agree β z (splitPt D α) → Agree α z (splitPt D α))
     (k : ℕ) {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : splitPt D α ∈ U) :
     ∃ a ∈ decode1D D β ∩ XStage D β, ¬ Agree β a (splitPt D α) ∧
       ∀ z ∈ XStage D α, Agree β z a →
         z ∈ U ∧ ¬ Agree α z (splitPt D α) ∧ splitMap D α z = FD.denseSeq k := by
-  obtain ⟨hpt, hmp⟩ := splitPt_and_splitMap_pos D hα
-  rw [hpt] at hacc hsing hpU ⊢
-  rw [hmp]
-  exact stageMapPos_spec1D D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
+  rw [splitPt_eq D α] at hacc hsing hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_spec1D D (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα hacc hsing k hUo hUsat hpU
 
 private theorem splitMap_specSplit {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {δ : StageOrd} (hδα : δ < α)
+    (D : IvanovData FD) {α : StageOrd} {δ : StageOrd} (hδα : δ < α)
     (hpδ : Agree δ (splitPt D α) (splitPt D δ)) (k : ℕ)
     {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : splitPt D α ∈ U) :
     ∃ z ∈ U ∩ XStage D α,
       Agree δ z (splitPt D δ) ∧ ¬ Agree α z (splitPt D α) ∧
       splitMap D α z = FD.denseSeq k := by
-  obtain ⟨hpt, hmp⟩ := splitPt_and_splitMap_pos D hα
-  rw [hpt] at hpδ hpU ⊢
-  rw [hmp]
-  exact stageMapPos_specSplit D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
+  rw [splitPt_eq D α] at hpδ hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_specSplit D (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hδα hpδ k hUo hUsat hpU
 
 private theorem splitMap_spec2DLeft {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
+    (D : IvanovData FD) {α : StageOrd} {β : StageOrd} (hβα : β ≤ α)
     (B : BasisIdx F α)
     (hacc : IsAccBelow β {a : Ambient F | a ∈ XStage D β ∧
       ∃ b ∈ XStage D β, (a, b) ∈ decode2D D β ∧ b ∈ XSharp D α β (proj α ⁻¹' B.val)}
@@ -1726,14 +1705,13 @@ private theorem splitMap_spec2DLeft {FD : FiberData F}
       ¬ Agree β a (splitPt D α) ∧
       ∀ z ∈ XStage D α, Agree β z a →
         z ∈ U ∧ ¬ Agree α z (splitPt D α) ∧ splitMap D α z = FD.denseSeq k := by
-  obtain ⟨hpt, hmp⟩ := splitPt_and_splitMap_pos D hα
-  rw [hpt] at hacc hsing hpU ⊢
-  rw [hmp]
-  exact stageMapPos_spec2DLeft D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
+  rw [splitPt_eq D α] at hacc hsing hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_spec2DLeft D (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα B hacc hsing k hUo hUsat hpU
 
 private theorem splitMap_spec2DRight {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
+    (D : IvanovData FD) {α : StageOrd} {β : StageOrd} (hβα : β ≤ α)
     (B : BasisIdx F α)
     (hacc : IsAccBelow β {b : Ambient F | b ∈ XStage D β ∧
       ∃ a ∈ XStage D β, (a, b) ∈ decode2D D β ∧ a ∈ XSharp D α β (proj α ⁻¹' B.val)}
@@ -1745,14 +1723,13 @@ private theorem splitMap_spec2DRight {FD : FiberData F}
       ¬ Agree β b (splitPt D α) ∧
       ∀ z ∈ XStage D α, Agree β z b →
         z ∈ U ∧ ¬ Agree α z (splitPt D α) ∧ splitMap D α z = FD.denseSeq k := by
-  obtain ⟨hpt, hmp⟩ := splitPt_and_splitMap_pos D hα
-  rw [hpt] at hacc hsing hpU ⊢
-  rw [hmp]
-  exact stageMapPos_spec2DRight D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
+  rw [splitPt_eq D α] at hacc hsing hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_spec2DRight D (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα B hacc hsing k hUo hUsat hpU
 
 private theorem splitMap_spec2DDiag {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
+    (D : IvanovData FD) {α : StageOrd} {β : StageOrd} (hβα : β ≤ α)
     (hacc : IsAccDiagBelow β (decode2D D β ∩ (XStage D β ×ˢ XStage D β)) (splitPt D α))
     (hsing : ∀ z ∈ XStage D α, Agree β z (splitPt D α) → Agree α z (splitPt D α))
     (k₁ k₂ : ℕ) {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U)
@@ -1764,10 +1741,9 @@ private theorem splitMap_spec2DDiag {FD : FiberData F}
         z ∈ U ∧ ¬ Agree α z (splitPt D α) ∧ splitMap D α z = FD.denseSeq k₁) ∧
       (∀ z ∈ XStage D α, Agree β z b →
         z ∈ U ∧ ¬ Agree α z (splitPt D α) ∧ splitMap D α z = FD.denseSeq k₂) := by
-  obtain ⟨hpt, hmp⟩ := splitPt_and_splitMap_pos D hα
-  rw [hpt] at hacc hsing hpU ⊢
-  rw [hmp]
-  exact stageMapPos_spec2DDiag D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
+  rw [splitPt_eq D α] at hacc hsing hpU ⊢
+  rw [splitMap_eq D α]
+  exact stageMap_spec2DDiag D (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα hacc hsing k₁ k₂ hUo hUsat hpU
 
 /-! ### Master 1D Closure Theorem -/
@@ -1827,7 +1803,7 @@ private theorem satBelow_pullback_step {FD : FiberData F}
 lies in the stage closure of `C`, it remains in the stage-`β` closure of `C` for every
 `β ≥ Order.succ α₀`. -/
 private theorem postSplit_closure_1D {FD : FiberData F}
-    (D : IvanovData FD) {C : Set (XSet D)} {α₀ : StageOrd} (hα₀pos : ⊥ < α₀)
+    (D : IvanovData FD) {C : Set (XSet D)} {α₀ : StageOrd}
     (hbase : ∀ w ∈ XStage D (Order.succ α₀), Agree α₀ w (splitPt D α₀) →
       ∀ U : Set (Ambient F), IsOpen U → SatBelow (Order.succ α₀) U → w ∈ U →
       ∃ c ∈ C, c.val ∈ U) :
@@ -1864,7 +1840,6 @@ private theorem postSplit_closure_1D {FD : FiberData F}
       obtain ⟨γ, hγβ⟩ := hex
       have hγge : Order.succ α₀ ≤ γ := hγβ.le_of_lt hβgt
       have hα₀ltγ : α₀ < γ := lt_of_lt_of_le (Order.lt_succ α₀) hγge
-      have hγpos : ⊥ < γ := lt_trans hα₀pos hα₀ltγ
       obtain ⟨U_lt, V_eq, hU_lt_o, hU_lt_sat, hwU_lt, hV_eq_o, hwV_eq, hUVsub⟩ :=
         exists_split_box_below hγβ hUo hUsat hwU
       let W' := U_lt ∩ {z : Ambient F | ¬ Agree γ z (splitPt D γ)} ∩ (splitMap D γ ⁻¹' V_eq)
@@ -1877,7 +1852,7 @@ private theorem postSplit_closure_1D {FD : FiberData F}
         obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty V_eq hV_eq_o
           ⟨w γ, hwV_eq⟩
         obtain ⟨u₀, ⟨huU_lt, huX⟩, huα₀, hune, hug⟩ :=
-          splitMap_specSplit D hγpos hα₀ltγ hpα₀ k hU_lt_o hU_lt_sat hpU_lt
+          splitMap_specSplit D hα₀ltγ hpα₀ k hU_lt_o hU_lt_sat hpU_lt
         obtain ⟨c, hcC, hcW'⟩ := ih γ hγβ.lt hγge u₀ huX huα₀ W' hW'o hW'sat
           ⟨⟨huU_lt, hune⟩, by change splitMap D γ u₀ ∈ V_eq; rw [hug]; exact hkV⟩
         have hcγ : c.val γ ∈ V_eq := by
@@ -1907,13 +1882,6 @@ private theorem fiber_subset_closure_of_decode1D {FD : FiberData F}
   have hα₀_mem : lam ≤ α₀ ∧ Agree lam (splitPt D α₀) y := wellFounded_lt.min_mem _ hexSplit
   have hα₀_min : ∀ β < α₀, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) y) := fun β hβ hmem ↦
     wellFounded_lt.not_lt_min _ hmem hβ
-  have hlampos : ⊥ < lam := by
-    by_contra h
-    have hlambot : lam = ⊥ := le_antisymm (not_lt.1 h) bot_le
-    subst hlambot
-    obtain ⟨x, _, hne⟩ := hyAcc Set.univ isOpen_univ (fun _ _ _ ↦ Iff.rfl) trivial
-    exact hne fun ξ hξ ↦ (not_lt_bot hξ).elim
-  have hα₀pos : ⊥ < α₀ := lt_of_lt_of_le hlampos hα₀_mem.1
   have hsing : ∀ z ∈ XStage D α₀, Agree lam z (splitPt D α₀) → Agree α₀ z (splitPt D α₀) :=
     fiber_singleton_of_min_split D hα₀_mem.1 hα₀_mem.2 hα₀_min
   have hacc_p : IsAccBelow lam (decode1D D lam ∩ XStage D lam) (splitPt D α₀) := by
@@ -1930,13 +1898,13 @@ private theorem fiber_subset_closure_of_decode1D {FD : FiberData F}
     have hpU_lt : splitPt D α₀ ∈ U_lt := (hU_lt_sat (agree_symm hwα₀)).2 hwU_lt
     obtain ⟨_, hkV, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty V_eq hV_eq_o ⟨w α₀, hwV_eq⟩
     obtain ⟨a, haS, _, hafib⟩ :=
-      splitMap_spec1D D hα₀pos hα₀_mem.1 hacc_p hsing k hU_lt_o hU_lt_sat hpU_lt
+      splitMap_spec1D D hα₀_mem.1 hacc_p hsing k hU_lt_o hU_lt_sat hpU_lt
     obtain ⟨c, hcC, hca⟩ := hdec a haS
     have hcXα₀ : c.val ∈ XStage D α₀ := XSet_subset_XStage D α₀ c.property
     have ⟨hcU_lt, hcne, hcg⟩ := hafib c.val hcXα₀ (agree_symm hca)
     have hcα₀ : c.val α₀ = FD.denseSeq k := (c.property α₀).resolve_left hcne |> fun h ↦ h.trans hcg
     exact ⟨c, hcC, hUVsub c.val hcU_lt (hcα₀.symm ▸ hkV)⟩
-  have hstageCl := postSplit_closure_1D D hα₀pos hbase
+  have hstageCl := postSplit_closure_1D D hbase
   intro x hxy
   rw [mem_closure_iff]
   intro O hOo hxO
@@ -2637,7 +2605,6 @@ stage closure of `C` at stage `Order.succ (max α₁ α₂)`, it remains in the 
 for every `β ≥ Order.succ (max α₁ α₂)`. -/
 private theorem postSplit_closure_2D {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D × XSet D)} {α₁ α₂ : StageOrd}
-    (hα₁pos : ⊥ < α₁)
     (hbase : ∀ w₁ ∈ XStage D (Order.succ (max α₁ α₂)), ∀ w₂ ∈ XStage D (Order.succ (max α₁ α₂)),
       Agree α₁ w₁ (splitPt D α₁) → Agree α₂ w₂ (splitPt D α₂) →
       ∀ U V : Set (Ambient F), IsOpen U → SatBelow (Order.succ (max α₁ α₂)) U → w₁ ∈ U →
@@ -2700,7 +2667,6 @@ private theorem postSplit_closure_2D {FD : FiberData F}
       have hγge : Order.succ (max α₁ α₂) ≤ γ := hγβ.le_of_lt hβgt
       have hα₁ltγ : α₁ < γ := (le_max_left α₁ α₂).trans_lt ((Order.lt_succ _).trans_le hγge)
       have hα₂ltγ : α₂ < γ := (le_max_right α₁ α₂).trans_lt ((Order.lt_succ _).trans_le hγge)
-      have hγpos : ⊥ < γ := lt_trans hα₁pos hα₁ltγ
       obtain ⟨U_lt, A_eq, hU_lt_o, hU_lt_sat, hw₁U_lt, hA_eq_o, hw₁A, hUAsub⟩ :=
         exists_split_box_below hγβ hUo hUsat hw₁U
       obtain ⟨V_lt, B_eq, hV_lt_o, hV_lt_sat, hw₂V_lt, hB_eq_o, hw₂B, hVBsub⟩ :=
@@ -2719,7 +2685,7 @@ private theorem postSplit_closure_2D {FD : FiberData F}
           have hpT : splitPt D γ ∈ T_lt := (hT_sat (agree_symm hwp)).2 hwT
           obtain ⟨_, hkE, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty E_eq hE_o ⟨w γ, hwE⟩
           obtain ⟨u, ⟨huT, huX⟩, huα₀, hune, hug⟩ :=
-            splitMap_specSplit D hγpos hα₀γ hpα₀ k hT_o hT_sat hpT
+            splitMap_specSplit D hα₀γ hpα₀ k hT_o hT_sat hpT
           exact ⟨u, huX, huα₀, ⟨huT, hune⟩, by change splitMap D γ u ∈ E_eq; rw [hug]; exact hkE⟩
         · have hwγ : w γ = splitMap D γ w := (hwX γ hγβ.lt).resolve_left hwp
           exact ⟨w, XStage_anti D hγβ.lt.le hwX, hwα₀,
@@ -2743,7 +2709,6 @@ private theorem postSplit_closure_2D {FD : FiberData F}
 `XSet D × XSet D` lies in `closure C`. -/
 private theorem fiberProd_subset_closure_of_base {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D × XSet D)} {α₁ α₂ : StageOrd}
-    (hα₁pos : ⊥ < α₁)
     (hbase : ∀ w₁ ∈ XStage D (Order.succ (max α₁ α₂)), ∀ w₂ ∈ XStage D (Order.succ (max α₁ α₂)),
       Agree α₁ w₁ (splitPt D α₁) → Agree α₂ w₂ (splitPt D α₂) →
       ∀ U V : Set (Ambient F), IsOpen U → SatBelow (Order.succ (max α₁ α₂)) U → w₁ ∈ U →
@@ -2751,7 +2716,7 @@ private theorem fiberProd_subset_closure_of_base {FD : FiberData F}
         ∃ c ∈ C, c.1.val ∈ U ∧ c.2.val ∈ V) :
     ∀ z : XSet D × XSet D, Agree α₁ z.1.val (splitPt D α₁) → Agree α₂ z.2.val (splitPt D α₂) →
       z ∈ closure C := by
-  have hcl := postSplit_closure_2D D hα₁pos hbase
+  have hcl := postSplit_closure_2D D hbase
   intro z hz₁ hz₂
   rw [mem_closure_iff]
   intro O hOo hzO
@@ -2793,7 +2758,7 @@ private theorem fiberProd_subset_closure_of_base {FD : FiberData F}
 /-- Sharp-core induction along `Order.succ α₁ ≤ γ ≤ α₂` when `u` splits first (`α₁ < α₂`). -/
 private theorem sharp_induction_left {FD : FiberData F}
     (D : IvanovData FD) {lam α₁ α₂ : StageOrd} {u v : Ambient F}
-    (hlampos : ⊥ < lam) (hα₁_ge : lam ≤ α₁) (hα₁ltα₂ : α₁ < α₂)
+    (hα₁_ge : lam ≤ α₁) (hα₁ltα₂ : α₁ < α₂)
     (hα₁_ag : Agree lam (splitPt D α₁) u)
     (hα₁_min : ∀ β < α₁, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) u))
     (hα₂_min : ∀ β < α₂, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) v))
@@ -2812,7 +2777,6 @@ private theorem sharp_induction_left {FD : FiberData F}
       ∀ Wv : Set (Ambient F), IsOpen Wv → SatBelow lam Wv → v ∈ Wv →
       ∃ a ∈ XStage D lam, ∃ b ∈ XStage D lam,
         (a, b) ∈ decode2D D lam ∧ a ∈ XSharp D γ lam U ∧ b ∈ Wv ∧ ¬ Agree lam b v := by
-  have hα₁pos : ⊥ < α₁ := lt_of_lt_of_le hlampos hα₁_ge
   have hsing₁ : ∀ z ∈ XStage D α₁, Agree lam z (splitPt D α₁) → Agree α₁ z (splitPt D α₁) :=
     fiber_singleton_of_min_split D hα₁_ge hα₁_ag hα₁_min
   have hsingv : ∀ z ∈ XStage D α₁, Agree lam z v → Agree α₁ z v := fun z hz hzv ↦
@@ -2861,7 +2825,7 @@ private theorem sharp_induction_left {FD : FiberData F}
       exact ⟨a, ⟨haW, haX, b, hbX, habD, hbSh⟩, fun h ↦ hau (agree_trans h hα₁_ag)⟩
     obtain ⟨_, hkA, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty A_eq hA_eq_o ⟨w₁ α₁, hw₁A⟩
     obtain ⟨a, haX, ⟨b, hbX, habD, hbSh⟩, hap, hafib⟩ :=
-      splitMap_spec2DLeft D hα₁pos hα₁_ge B haccL hsing₁ k hU_lt'_o hU_lt'_sat hpU_lt'
+      splitMap_spec2DLeft D hα₁_ge B haccL hsing₁ k hU_lt'_o hU_lt'_sat hpU_lt'
     have haNotE : a ∉ E_bad := by
       obtain ⟨z, hzX, hza⟩ := XStage_surj D hα₁_ge haX
       have hzU' := (hafib z hzX hza).1
@@ -2902,7 +2866,6 @@ private theorem sharp_induction_left {FD : FiberData F}
       obtain ⟨δ, hδγ⟩ := hex
       have hδge : Order.succ α₁ ≤ δ := hδγ.le_of_lt hγgt
       have hα₁ltδ : α₁ < δ := (Order.lt_succ α₁).trans_le hδge
-      have hδpos : ⊥ < δ := lt_trans hα₁pos hα₁ltδ
       obtain ⟨U_lt, A_eq, hU_lt_o, hU_lt_sat, hw₁U_lt, hA_eq_o, hw₁A, hUAsub⟩ :=
         exists_split_box_below hδγ hUo hUsat hw₁U
       let W' := U_lt ∩ {z : Ambient F | ¬ Agree δ z (splitPt D δ)} ∩ (splitMap D δ ⁻¹' A_eq)
@@ -2918,7 +2881,7 @@ private theorem sharp_induction_left {FD : FiberData F}
         have hpU_lt : splitPt D δ ∈ U_lt := (hU_lt_sat (agree_symm hwp)).2 hw₁U_lt
         obtain ⟨_, hkA, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty A_eq hA_eq_o ⟨w₁ δ, hw₁A⟩
         obtain ⟨u₀, ⟨huU_lt, huX⟩, huα₁, hune, hug⟩ :=
-          splitMap_specSplit D hδpos hα₁ltδ hpα₁ k hU_lt_o hU_lt_sat hpU_lt
+          splitMap_specSplit D hα₁ltδ hpα₁ k hU_lt_o hU_lt_sat hpU_lt
         obtain ⟨a, haX, b, hbX, habD, haSh, hbWv, hbv⟩ :=
           ih δ hδγ.lt hδge (hδγ.lt.le.trans hγle) u₀ huX huα₁ W' hW'o hW'sat
             ⟨⟨huU_lt, hune⟩, by change splitMap D δ u₀ ∈ A_eq; rw [hug]; exact hkA⟩
@@ -2935,7 +2898,7 @@ private theorem sharp_induction_left {FD : FiberData F}
 /-- Sharp-core induction along `Order.succ α₂ ≤ γ ≤ α₁` when `v` splits first (`α₂ < α₁`). -/
 private theorem sharp_induction_right {FD : FiberData F}
     (D : IvanovData FD) {lam α₁ α₂ : StageOrd} {u v : Ambient F}
-    (hlampos : ⊥ < lam) (hα₂_ge : lam ≤ α₂) (hα₂ltα₁ : α₂ < α₁)
+    (hα₂_ge : lam ≤ α₂) (hα₂ltα₁ : α₂ < α₁)
     (hα₂_ag : Agree lam (splitPt D α₂) v)
     (hα₁_min : ∀ β < α₁, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) u))
     (hα₂_min : ∀ β < α₂, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) v))
@@ -2954,7 +2917,6 @@ private theorem sharp_induction_right {FD : FiberData F}
       ∀ Wu : Set (Ambient F), IsOpen Wu → SatBelow lam Wu → u ∈ Wu →
       ∃ a ∈ XStage D lam, ∃ b ∈ XStage D lam,
         (a, b) ∈ decode2D D lam ∧ b ∈ XSharp D γ lam V ∧ a ∈ Wu ∧ ¬ Agree lam a u := by
-  have hα₂pos : ⊥ < α₂ := lt_of_lt_of_le hlampos hα₂_ge
   have hsing₂ : ∀ z ∈ XStage D α₂, Agree lam z (splitPt D α₂) → Agree α₂ z (splitPt D α₂) :=
     fiber_singleton_of_min_split D hα₂_ge hα₂_ag hα₂_min
   have hsingu : ∀ z ∈ XStage D α₂, Agree lam z u → Agree α₂ z u := fun z hz hzu ↦
@@ -3003,7 +2965,7 @@ private theorem sharp_induction_right {FD : FiberData F}
       exact ⟨b, ⟨hbW, hbX, a, haX, habD, haSh⟩, fun h ↦ hbv (agree_trans h hα₂_ag)⟩
     obtain ⟨_, hkB, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty B_eq hB_eq_o ⟨w₂ α₂, hw₂B⟩
     obtain ⟨b, hbX, ⟨a, haX, habD, haSh⟩, hbp, hbfib⟩ :=
-      splitMap_spec2DRight D hα₂pos hα₂_ge B haccR hsing₂ k hV_lt'_o hV_lt'_sat hpV_lt'
+      splitMap_spec2DRight D hα₂_ge B haccR hsing₂ k hV_lt'_o hV_lt'_sat hpV_lt'
     have hbNotE : b ∉ E_bad := by
       obtain ⟨z, hzX, hzb⟩ := XStage_surj D hα₂_ge hbX
       have hzV' := (hbfib z hzX hzb).1
@@ -3044,7 +3006,6 @@ private theorem sharp_induction_right {FD : FiberData F}
       obtain ⟨δ, hδγ⟩ := hex
       have hδge : Order.succ α₂ ≤ δ := hδγ.le_of_lt hγgt
       have hα₂ltδ : α₂ < δ := (Order.lt_succ α₂).trans_le hδge
-      have hδpos : ⊥ < δ := lt_trans hα₂pos hα₂ltδ
       obtain ⟨V_lt, B_eq, hV_lt_o, hV_lt_sat, hw₂V_lt, hB_eq_o, hw₂B, hVBsub⟩ :=
         exists_split_box_below hδγ hVo hVsat hw₂V
       let W' := V_lt ∩ {z : Ambient F | ¬ Agree δ z (splitPt D δ)} ∩ (splitMap D δ ⁻¹' B_eq)
@@ -3060,7 +3021,7 @@ private theorem sharp_induction_right {FD : FiberData F}
         have hpV_lt : splitPt D δ ∈ V_lt := (hV_lt_sat (agree_symm hwp)).2 hw₂V_lt
         obtain ⟨_, hkB, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty B_eq hB_eq_o ⟨w₂ δ, hw₂B⟩
         obtain ⟨u₀, ⟨huV_lt, huX⟩, huα₂, hune, hug⟩ :=
-          splitMap_specSplit D hδpos hα₂ltδ hpα₂ k hV_lt_o hV_lt_sat hpV_lt
+          splitMap_specSplit D hα₂ltδ hpα₂ k hV_lt_o hV_lt_sat hpV_lt
         obtain ⟨a, haX, b, hbX, habD, hbSh, haWu, hau⟩ :=
           ih δ hδγ.lt hδge (hδγ.lt.le.trans hγle) u₀ huX huα₂ W' hW'o hW'sat
             ⟨⟨huV_lt, hune⟩, by change splitMap D δ u₀ ∈ B_eq; rw [hug]; exact hkB⟩
@@ -3080,7 +3041,6 @@ with off-diagonal pairs and single-value avoiding closed sets `E_left, E_right`,
 lies in `closure C`. -/
 private theorem mem_closure_2D_of_decode {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D × XSet D)} {lam : StageOrd}
-    (hlampos : ⊥ < lam)
     (hdec : ∀ a b : Ambient F, (a, b) ∈ decode2D D lam →
       ∃ c ∈ C, Agree lam a c.1.val ∧ Agree lam b c.2.val)
     {u v : XSet D}
@@ -3109,8 +3069,6 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
     wellFounded_lt.not_lt_min _ hmem hβ
   have hα₂_min : ∀ β < α₂, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) v.val) := fun β hβ hmem ↦
     wellFounded_lt.not_lt_min _ hmem hβ
-  have hα₁pos : ⊥ < α₁ := lt_of_lt_of_le hlampos hα₁_mem.1
-  have hα₂pos : ⊥ < α₂ := lt_of_lt_of_le hlampos hα₂_mem.1
   have hsing₁ : ∀ z ∈ XStage D α₁, Agree lam z (splitPt D α₁) → Agree α₁ z (splitPt D α₁) :=
     fiber_singleton_of_min_split D hα₁_mem.1 hα₁_mem.2 hα₁_min
   have hsing₂ : ∀ z ∈ XStage D α₂, Agree lam z (splitPt D α₂) → Agree α₂ z (splitPt D α₂) :=
@@ -3126,7 +3084,7 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
     fun W₁ W₂ h1 h2 h3 h4 h5 h6 ↦ by
       obtain ⟨a, haX, b, hbX, habD, haW, hbW, hau, hbv, _⟩ := hacc2D W₁ W₂ h1 h2 h3 h4 h5 h6
       exact ⟨a, haX, b, hbX, habD, haW, hbW, hau, hbv⟩
-  apply fiberProd_subset_closure_of_base D hα₁pos _ (u, v) huα₁ hvα₂
+  apply fiberProd_subset_closure_of_base D _ (u, v) huα₁ hvα₂
   rcases lt_trichotomy α₁ α₂ with hlt | hEq | hgt
   · -- Case `α₁ < α₂`: `u` splits before `v`.
     have hmax : max α₁ α₂ = α₂ := max_eq_right hlt.le
@@ -3154,7 +3112,7 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
       (isOpen_of_mem_countableBasis B₀.property).preimage (continuous_proj α₂)
     have hB₀sat : SatBelow α₂ (proj α₂ ⁻¹' B₀.val) := fun _ _ hy ↦ by
       simp only [mem_preimage, agree_iff_proj_eq.1 hy]
-    have hsharp := sharp_induction_left D hlampos hα₁_mem.1 hlt hα₁_mem.2 hα₁_min hα₂_min
+    have hsharp := sharp_induction_left D hα₁_mem.1 hlt hα₁_mem.2 hα₁_min hα₂_min
       (XSet_subset_XStage D α₁ v.property) hacc2D' hElcl hElsat huEl hElspec
       α₂ (Order.succ_le_of_lt hlt) le_rfl w₁ (XStage_anti D (Order.lt_succ α₂).le hw₁X) hw₁α₁
       (proj α₂ ⁻¹' B₀.val) hB₀o hB₀sat hw₁B₀
@@ -3170,7 +3128,7 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
     have hpV_lt : splitPt D α₂ ∈ V_lt := (hV_lt_sat (agree_symm hw₂α₂)).2 hw₂V_lt
     obtain ⟨_, hkB, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty B_eq hB_eq_o ⟨w₂ α₂, hw₂B⟩
     obtain ⟨b, _, ⟨a, _, habD, haSh⟩, _, hbfib⟩ :=
-      splitMap_spec2DRight D hα₂pos hα₂_mem.1 B₀ haccR hsing₂ k hV_lt_o hV_lt_sat hpV_lt
+      splitMap_spec2DRight D hα₂_mem.1 B₀ haccR hsing₂ k hV_lt_o hV_lt_sat hpV_lt
     obtain ⟨c, hcC, hca, hcb⟩ := hdec a b habD
     have hc₁U₁ : c.1.val ∈ U₁ :=
       hB₀sub (haSh c.1.val (XSet_subset_XStage D α₂ c.1.property) (agree_symm hca))
@@ -3207,7 +3165,7 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
     obtain ⟨_, hk₁A, ⟨k₁, rfl⟩⟩ := FD.dense_range.inter_open_nonempty A_eq hA_eq_o ⟨w₁ α₁, hw₁A⟩
     obtain ⟨_, hk₂B, ⟨k₂, rfl⟩⟩ := FD.dense_range.inter_open_nonempty B_eq hB_eq_o ⟨w₂ α₁, hw₂B⟩
     obtain ⟨a, b, ⟨habD, _, _⟩, _, _, _, hafib, hbfib⟩ :=
-      splitMap_spec2DDiag D hα₁pos hα₁_mem.1 haccD hsing₁ k₁ k₂
+      splitMap_spec2DDiag D hα₁_mem.1 haccD hsing₁ k₁ k₂
         (hU_lt_o.inter hV_lt_o) (Saturated.inter hU_lt_sat hV_lt_sat) ⟨hpU_lt, hpV_lt⟩
     obtain ⟨c, hcC, hca, hcb⟩ := hdec a b habD
     have ⟨hc₁UV, hc₁ne, hc₁g⟩ :=
@@ -3245,7 +3203,7 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
       (isOpen_of_mem_countableBasis B₀.property).preimage (continuous_proj α₁)
     have hB₀sat : SatBelow α₁ (proj α₁ ⁻¹' B₀.val) := fun _ _ hy ↦ by
       simp only [mem_preimage, agree_iff_proj_eq.1 hy]
-    have hsharp := sharp_induction_right D hlampos hα₂_mem.1 hgt hα₂_mem.2 hα₁_min hα₂_min
+    have hsharp := sharp_induction_right D hα₂_mem.1 hgt hα₂_mem.2 hα₁_min hα₂_min
       (XSet_subset_XStage D α₂ u.property) hacc2D' hErcl hErsat hvEr hErspec
       α₁ (Order.succ_le_of_lt hgt) le_rfl w₂ (XStage_anti D (Order.lt_succ α₁).le hw₂X) hw₂α₂
       (proj α₁ ⁻¹' B₀.val) hB₀o hB₀sat hw₂B₀
@@ -3261,7 +3219,7 @@ private theorem mem_closure_2D_of_decode {FD : FiberData F}
     have hpU_lt : splitPt D α₁ ∈ U_lt := (hU_lt_sat (agree_symm hw₁α₁)).2 hw₁U_lt
     obtain ⟨_, hkA, ⟨k, rfl⟩⟩ := FD.dense_range.inter_open_nonempty A_eq hA_eq_o ⟨w₁ α₁, hw₁A⟩
     obtain ⟨a, _, ⟨b, _, habD, hbSh⟩, _, hafib⟩ :=
-      splitMap_spec2DLeft D hα₁pos hα₁_mem.1 B₀ haccL hsing₁ k hU_lt_o hU_lt_sat hpU_lt
+      splitMap_spec2DLeft D hα₁_mem.1 B₀ haccL hsing₁ k hU_lt_o hU_lt_sat hpU_lt
     obtain ⟨c, hcC, hca, hcb⟩ := hdec a b habD
     have hc₂V₁ : c.2.val ∈ V₁ :=
       hB₀sub (hbSh c.2.val (XSet_subset_XStage D α₁ c.2.property) (agree_symm hcb))
@@ -3776,7 +3734,7 @@ private theorem hereditarilySeparableSpace_prod_XSet
     intro a b hab; rw [hdec2] at hab
     obtain ⟨η, hη, ha, hb⟩ := hab
     exact ⟨z η, ⟨η, hη, rfl⟩, ha, hb⟩
-  exact hz_left lam (mem_closure_2D_of_decode D hlamlim.bot_lt hdecC hacc2D
+  exact hz_left lam (mem_closure_2D_of_decode D hdecC hacc2D
     hElcl hElsat huEl hElspec hErcl hErsat hvEr hErspec)⟩
 
 /-! ### Connectedness for preconnected fibres -/
