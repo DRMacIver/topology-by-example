@@ -1,7 +1,8 @@
 # Terminal paths and sequential compacta
 
 The [model](../../../lean/TopologyByExample/Forcing/CompactChains/Result.lean)
-satisfies CH and separates $A$ from $N$.
+satisfies GCH and separates $A$ from $N$. A [second construction](higher-paths.md)
+retains the separation at large bounding number, with $K$ as well.
 
 * Every countably tight compact Hausdorff space is sequential.
 * Some perfectly normal, countably compact Hausdorff space is noncompact.

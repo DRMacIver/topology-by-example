@@ -31,15 +31,15 @@ $T_1$ spaces ($F$). See the [definitions](../universe-properties.md#fourteen-pro
 Assuming GCH, the rules fix ~L, ~K, T, J, ~V, I, ~Mp, ~Al, ~Tr.
 A ⇒ B now follows and is undecided without the assumptions.
 
-The rules imply 2 of the 20 implications. Countermodels refute 8, leaving 10 undecided.
+The rules imply 2 of the 20 implications. Countermodels refute 14, leaving 4 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | N | A | B | Hp | F |
 |---|:---:|:---:|:---:|:---:|:---:|
-| N | — | ? | ? | ? | ? |
-| A | 2 | — | Y | ? | ? |
-| B | 2 | ? | — | ? | ? |
+| N | — | ? | ? | 2 | 2 |
+| A | 3 | — | Y | 2 | 2 |
+| B | 3 | ? | — | 2 | 2 |
 | Hp | 1 | 1 | 1 | — | ? |
 | F | 1 | 1 | 1 | Y | — |
 
@@ -48,19 +48,30 @@ Each string uses the column order above. A question mark leaves that property un
 | No. | Signs | Countermodel |
 |---:|---|---|
 | 1 | `---++` | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
-| 2 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
+| 2 | `+++--` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
+| 3 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
 
 The same entries result if we assume CH alone. Agreement on the
 undecided entries records a gap in our knowledge. We have no proof that
 the two assumptions give exactly the same implications.
 
-All five properties take both values under GCH. In addition to the two
-models above, the [point family construction](../../../lean/TopologyByExample/Forcing/PointChains/Result.lean)
-gives $N$. [Ladder uniformisation](../../../lean/TopologyByExample/Forcing/LadderRows/CH.lean)
-gives $¬Hp$ and $¬F$, with or without a Souslin tree. The
-[terminal path construction](terminal-paths.md) gives $A,B,¬N$.
-These constructions give separate witnesses. Combining their conclusions
-would require a joint construction.
+In fact the first two models already give opposite values of all five
+properties. The [second model](../../../lean/TopologyByExample/Forcing/LadderChains/Result.lean)
+combines three point principles with ladder uniformisation. The point
+family principle gives $N$. The two free sequence principles give $A$,
+and $J$ gives $B$ in conjunction with $A$. Uniformisation gives
+$¬Hp$ and $¬F$. Thus one construction accounts for six counterexamples
+in the table. The [terminal path construction](terminal-paths.md)
+adds the counterexamples to $A ⇒ N$ and $B ⇒ N$.
+
+The combined construction assigns different stages of a single
+countable support iteration to the three tasks. At designated limits
+handle point families. At other limits start two successive stages
+for a far relation. Use double successors to uniformise ladder
+colourings. [Tagging the names](../../../lean/TopologyByExample/Forcing/LadderChains/Book.lean)
+ensures each request occurs arbitrarily late at the right kind of stage.
+For the [fusion argument](../../../lean/TopologyByExample/Forcing/LadderChains/Fusion.lean)
+use heights outside the stationary set carrying the ladder system.
 
 The distinction between CH and GCH matters in the proofs.
 The [point and compactness iterations](../../../lean/TopologyByExample/Forcing/NoNewReals/GCH.lean)
@@ -116,21 +127,20 @@ No conjunction of two or more exact literals is needed.
 
 ## Other examples
 
-Here are three more strict strengthenings. In each case there are models
+Here are four more strict strengthenings. In each case there are models
 of the assumption with the premise true, others with the conclusion false,
 and countermodels to the implication without the assumption.
 
-* Under $\mathfrak t=\mathfrak c$ ($TC$), both $L ⇒ N$ and $Tr ⇒ N$
-  hold. Either premise rules out CH. Consequently $\mathfrak t>\aleph_1$,
-  which gives $N$.
+* Under $\mathfrak t=\mathfrak c$ ($TC$), each of $L,K,Tr$ implies $N$.
+  Each premise rules out CH. Consequently $\mathfrak t>\aleph_1$,
+  which gives $N$. For $K$, the [countermodel](higher-paths.md)
+  has $\mathfrak t=\aleph_1<\mathfrak c=\aleph_2$.
 * Under [the small hitting subfamily principle](../../../lean/TopologyByExample/Theorems/HittingPrinciples.lean)
   ($HS$), $K ⇒ Al$. Indeed $K$ gives $\mathfrak b>\aleph_1$.
   Together with $HS$ this gives $Al$.
 
-Two other consequences of $\mathfrak t=\mathfrak c$ call for care.
-$K ⇒ N$ follows because $K$ gives $\mathfrak b>\aleph_1$ and hence
-rules out CH. Also $F ⇒ I$ follows because $F$ under this assumption
-forces CH. The latter implication has an unconditional countermodel,
+Under $\mathfrak t=\mathfrak c$ we also get $F ⇒ I$ because $F$
+under this assumption forces CH. This implication has an unconditional countermodel,
 but we lack a witness to $¬I$ under $\mathfrak t=\mathfrak c$.
 The assumption might already give $I$.
 

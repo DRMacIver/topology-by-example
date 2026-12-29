@@ -444,7 +444,7 @@ gives ¬A, both with Martin's axiom. Only two one-sided results still use a supe
 Including drafts checked by a second reader brings the total to 995.
 
 A combination of all 27 properties needs all its values in one model.
-Twenty-one of the 47,964 allowed assignments are realised in this sense in Lean.
+Twenty-two of the 47,964 allowed assignments are realised in this sense in Lean.
 Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
 in which B fails.
 The [minimum clause basis](topological-models/basis.md) describes the current
@@ -452,9 +452,9 @@ propositional constraints on these assignments.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
-leaves 46 implications undecided by the Lean results, counting a contrapositive only once.
-Of these, 40 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 865 signed triples
+leaves 45 implications undecided by the Lean results, counting a contrapositive only once.
+Of these, 39 remain undecided even with the drafts. The
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 849 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

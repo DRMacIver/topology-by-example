@@ -58,12 +58,10 @@ The extra factor $Hu$ in $K=Hu\land N\land Hp$ does not help.
 In particular the model answers the question whether $L$ and $Hp$ have
 to agree when $Hu,N,O$ hold.
 
-For the remaining prediction $K=Hu ∧ L ∧ N$ we know $K ⇒ Hu$.
-Two of the remaining questions are exactly $K ⇒ L$ and $K ⇒ N$. For the
-converse, seek a model with $Hu,L,N$ in which some hereditarily separable
-compact Hausdorff space fails to be perfectly normal. The proposed
-equation would leave **30,884** of the
-[47,964 allowed assignments](universe-implications.md).
+The [terminal path space at larger continuum](topological-models/higher-paths.md)
+refutes $K=Hu ∧ L ∧ N$ and $K=L ∧ N$ at once. The model has $K$ and
+$¬N$ regardless of the value of $L$. The first proposed equation would
+have left **30,884** of the [47,964 allowed assignments](universe-implications.md).
 
 ## Six predictions refuted by the terminal path model
 
@@ -101,7 +99,6 @@ equation alone would remove from 47,964. These counts overlap.
 | $I=BN$ | 2/2 | Lean | 16,944 |
 | $K=L ∧ B$ | 4/4 | Lean | 19,068 |
 | $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,256 |
-| $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 17,080 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 18,735 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
 
@@ -149,7 +146,7 @@ The [labelled crossing model](topological-models/handoff.md#b-without-j)
 gives $K,L,N,T,B,¬J,¬X,¬V$. In particular $B$ holds while $J$ fails,
 refuting the earlier guess $J=E ∨ B$.
 
-Of the six guesses in the table, at most **five** fit together with
+Of the five guesses in the table, at most **four** fit together with
 the Lean records. The two largest groups omit $T=X ∨ (B ∧ ¬V)$ and
 $K=L ∧ B$ respectively. Both groups still fit when the drafts are
 included. Counting equations rewards redundant guesses, so I would
@@ -199,11 +196,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 8 | 6 |
-| Through reviewed drafts, all inputs witnessed | 2 | 6 | 5 |
-| All records, all inputs witnessed | 2 | 1 | 4 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 97 |
-| All records, allowing guesses (`--include-partial`) | 2 | 21 | 361 |
+| Lean only, all inputs witnessed | 2 | 7 | 6 |
+| Through reviewed drafts, all inputs witnessed | 2 | 6 | 4 |
+| All records, all inputs witnessed | 2 | 1 | 3 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 96 |
+| All records, allowing guesses (`--include-partial`) | 2 | 21 | 313 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

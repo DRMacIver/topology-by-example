@@ -21,7 +21,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Allowed | Full |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 6 | 2 |
-| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | ± | N | Y | ± | ± | Y | N | Y | ± | ± | N | N | N | 18 | 1 |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | ± | N | Y | ± | ± | Y | N | Y | ± | ± | N | N | N | 18 | 2 |
 | `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | ± | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ± | ± | − | N | N | − | N | ± | 196 | 0 |
 | `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | + | + | ± | ± | − | ± | N | − | N | ± | 1568 | 0 |
@@ -133,6 +133,7 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | − | − | − | − | − | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.TrivialAutomorphisms.exists_ctm_diamond` |
 | `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | − | + | − | + | + | + | + | − | + | − | − | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
 | `realised_random_bounding` | `--+-++-++----` | − | − | − | − | − | − | + | + | − | + | + | − | − | + | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
 | `realised_cohen_power` | `-++--++-+----` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen_power)` |
 | `realised_cohen` | `--+--++-+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen)` |

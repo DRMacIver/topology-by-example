@@ -29,14 +29,14 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 221 prime implicates on the
 27 variables and a minimum equivalent set of 48 clauses. They admit 47,964
-total assignments. Twenty-one have a single simultaneous model witness so
+total assignments. Twenty-two have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
 [equation search](../universe-functions.md) keep informal evidence separate.
 
 Of the 182 [directed implications](pairs.md) between distinct further
-properties, two hold, seventeen models refute 172 and eight remain undecided.
+properties, two hold, seventeen models refute 173 and seven remain undecided.
 The implications are $F ⇒ J$ via $E$, and [$F ⇒ Hp$](first-countable.md).
 The latter rules out 1,792 assignments that remained possible after the
 case $\mathfrak b>\aleph_1$.
@@ -68,7 +68,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 100 interpretation claims, 338 signed
-rules and 1,069 joint model claims. Each record must use the same existential
+rules and 1,071 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -496,10 +496,25 @@ of ordinal intervals in its remainder. They allow us to require a joint
 closure property in the choice of the point forcing at each pair of
 stages. The iteration then preserves the space while giving both FP
 and SQ. The [model theorem](../../../lean/TopologyByExample/Forcing/CompactChains/Result.lean)
-uses the same existential witness for CH, the two free sequence
+uses the same existential witness for GCH, the two free sequence
 principles and the noncompact space. Only the forward direction of the
 [interpretation](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/TrackedRule.lean)
 is needed.
+
+### K without N
+
+[Complete the terminal path space](higher-paths.md) after adding
+dominating reals. The strengthened ground construction confines each
+compact subset of the remainder to finitely many rows. A condition
+on the old clopens lets us recover the necessary closure properties
+of the completed space throughout the iteration. It gives $¬N$
+alongside FP, SQ, TI and $\mathfrak b=\aleph_2$. Thus $K$ holds
+in the same model. It also satisfies $A,B,J$.
+
+For comparison, with $\mathfrak t=\mathfrak c$ each of $K,L,Tr$
+implies $N$. The [conditional implications](conditional.md)
+include a comparison under GCH, where a combined point and ladder
+iteration gives a complete assignment with $N,A,B,¬Hp,¬F$.
 
 ### A Souslin tree after adding a branch
 
