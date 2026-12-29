@@ -5,14 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.Tracked.Space
+public import TopologyByExample.Forcing.Tracked.Lines
+public import TopologyByExample.Forcing.Tracked.Persists
+public import TopologyByExample.Forcing.Tracked.Saturation
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 import TopologyByExample.Forcing.Tracked.Diamond
 import TopologyByExample.Forcing.Tracked.Construction
 import TopologyByExample.Forcing.Tracked.Extension
 import TopologyByExample.Forcing.Tracked.Good
 import TopologyByExample.Forcing.Tracked.Avoidance
-import TopologyByExample.Forcing.Tracked.Saturation
 
 /-!
 # The ground-model compactification from diamond
@@ -48,6 +49,16 @@ private theorem transfer_lines (ho : aleph1In W = aleph1In V)
   rw [hr] at hp
   exact hl d hd hne p hp i hi hn
 
+/-- A saturated table with continuous lines keeps all its compactification
+properties when there are no new countable subsets of old sets. -/
+theorem Splits.persists (h : Splits V H (aleph1In V)) (hs : Saturated V H)
+    (hl : Lines V H (aleph1In V)) : (space V H).Persists V := by
+  intro W _ hsub ho hn
+  obtain ⟨he, hw, hs', hr, -⟩ := transfer hsub ho hn h hs
+  have hl' := transfer_lines ho hr he hl
+  rw [← he]
+  exact hw.good hs' (hl'.track hs' hw) exists_end
+
 /-- Construct a compactification in a model of diamond. Only the countable
 adherence conclusion `T.Close` requires a separate preservation argument. -/
 theorem exists_space (hd : DiamondIn V) (hc : CHIn V) :
@@ -58,11 +69,6 @@ theorem exists_space (hd : DiamondIn V) (hc : CHIn V) :
   obtain ⟨H, h, hf, ht⟩ := exists_construction hg
   have hl := hf.lines h aleph1In_mem subset_rfl isOrdinal_aleph1In
   have hs := hg.saturated h ht
-  refine ⟨_, h.good hs (hl.track hs h) exists_end, hg.close h ht, ?_⟩
-  intro W _ hsub ho hn
-  obtain ⟨he, hw, hs', hr, -⟩ := transfer hsub ho hn h hs
-  have hl' := transfer_lines ho hr he hl
-  rw [← he]
-  exact hw.good hs' (hl'.track hs' hw) exists_end
+  exact ⟨_, h.good hs (hl.track hs h) exists_end, hg.close h ht, h.persists hs hl⟩
 
 end TopologyByExample.Forcing.Tracked

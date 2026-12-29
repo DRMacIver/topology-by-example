@@ -30,7 +30,7 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {H f x a : ZFSet.{u}}
 
-private theorem exists_closed_nodes (hf : f ∈ V) (hfn : ZFSet.IsFunc (branches V) (aleph1In V) f) :
+theorem exists_closed_nodes (hf : f ∈ V) (hfn : ZFSet.IsFunc (branches V) (aleph1In V) f) :
     ∃ a ∈ aleph1In V, ∀ p ∈ nodes V a, apply f p ∈ a := by
   have hr := branches_mem (V := V)
   have hbound (a) (ha : a ∈ aleph1In V) :
@@ -55,7 +55,7 @@ private theorem exists_closed_nodes (hf : f ∈ V) (hfn : ZFSet.IsFunc (branches
   obtain ⟨j, hj, -, k, hk, h⟩ := hlim i hi
   exact ho.isTransitive.mem_trans (h p hb hn) (ho.isTransitive.mem_trans hk hj)
 
-private theorem node_of_unbounded (hx : Path V x) (ha : a ∈ aleph1In V) (hd : ¬ dom x ⊆ a) :
+theorem node_of_unbounded (hx : Path V x) (ha : a ∈ aleph1In V) (hd : ¬ dom x ⊆ a) :
     restrict x a ∈ nodes V a := by
   have hm := trans aleph1In_mem ha
   have ho := isOrdinal_aleph1In (M := V)
