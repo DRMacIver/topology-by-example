@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2399
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneMotions.op2399
+points: 60
+notes: >-
+  Take the orientation-preserving motion group of the Euclidean plane. It is metabelian. In
+  a continuous homomorphism to a Hausdorff group either the translations are killed or a
+  circle of translations maps away from the identity by conjugacy. In the second case
+  commuting translations with small rotations shows that only bounded translations map into
+  a sufficiently small identity neighborhood. Compact balls then give a closed translation
+  image, and compactness of rotations gives a closed image for the whole group. This proves
+  h-completeness. For categorical compactness pair each integer translation n with the
+  function sending t to exp(int) in the product of circles indexed by real t. The graph is
+  closed but its projection is a countably infinite subgroup of a compact group and cannot
+  be closed.

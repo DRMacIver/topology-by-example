@@ -71163,8 +71163,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 36, p. 396",
-      "axioms_or_forcing_note": "ZFC open; nilpotent h-complete groups and solvable c-compact groups are known to be compact.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Disproved in ZFC. Nilpotent h-complete groups and solvable c-compact groups are known to be compact.",
+      "status_notes": "No in ZFC. The group of orientation-preserving Euclidean plane motions is solvable and h-complete but fails categorical compactness.",
       "rank": 2399,
       "id": "TBE-OP-2399"
     },
