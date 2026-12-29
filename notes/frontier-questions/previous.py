@@ -115,7 +115,7 @@ def historical(codes):
     return rows
 
 
-def closures(work, binary, rows):
+def closures(work, binary, rows, *, fingerprint=RELEASE_KB):
     """Keep only a bit mask per satisfiable closure. Bound the size of the JSON batches."""
     with tempfile.TemporaryDirectory() as tmp:
         source, dest = Path(tmp) / "questions.json", Path(tmp) / "closures.json"
@@ -124,7 +124,7 @@ def closures(work, binary, rows):
             source.write_text(json.dumps(batch))
             subprocess.run([
                 binary, "dump-closures", "--pool", work / "pool.bin",
-                "--queries", source, "--fingerprint", RELEASE_KB, "--out", dest,
+                "--queries", source, "--fingerprint", fingerprint, "--out", dest,
             ], check=True)
             for row, result in zip(batch, json.loads(dest.read_bytes()), strict=True):
                 if result is not None:

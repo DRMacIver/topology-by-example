@@ -269,6 +269,21 @@ to check. It returns the surviving lists. Only the conditions transfer
 from the earlier search. A question can cease to be a minimal gap when
 the pool changes.
 
+More clauses can also reveal a relation between two questions without
+settling either of them. We therefore repeat the historical comparison
+and the implication tests for reserved questions in the later library.
+An inconsistent reserved question in that library has no satisfying
+assignment to compare. We keep all exclusions from the original library.
+
+Finally, consider the remaining candidates. If the later clauses show
+that every space witnessing one question would also witness another,
+we check whether the original clauses already show this. If so, the
+graph already prevents selecting both. Otherwise we exclude the
+stronger question. When both implications are new, this can remove
+both questions. This conservative rule lets us keep the graph with
+its original construction edges. The later comparison of implications
+uses only consequences for the same space.
+
 For each failure, we compute the closure of the question under the
 **original** 8,033 clauses and exclude all candidates with that closure.
 [The additional exclusions](later.json) give one representative
@@ -292,8 +307,13 @@ Back in the release checkout, after the historical comparison, run
 ```sh
 uv run python notes/frontier-questions/later.py WORK OUT LATER
 cmp WORK/later.json notes/frontier-questions/later.json
-uv run python notes/frontier-questions/crosscheck.py LATER --compare "$archive"
+uv run python notes/frontier-questions/later.py WORK OUT LATER --archive "$archive"
 ```
+
+The last command uses CaDiCaL to check the release independently.
+It checks the profile tests, historical repeats, implications between
+selected questions and separation from earlier attempts and catalogue
+targets. It does not need the computed list of additional exclusions.
 
 ## Side conditions on constructions
 

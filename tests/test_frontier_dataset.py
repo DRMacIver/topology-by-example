@@ -375,6 +375,90 @@ def test_later_library_exclusions_preserve_the_release_equivalence_classes(monke
         assert list(later["reasons"]([0, 2, 4], solver, [0] * 6, 0)) == ["missing deletion"]
 
 
+def test_later_implications_in_both_directions_and_exact_reuse(monkeypatch):
+    directory = REPO_ROOT / "notes/frontier-questions"
+    monkeypatch.syspath_prepend(str(directory))
+    later = runpy.run_path(str(directory / "later.py"))
+    linked, extra = later["questions_with_links"], later["new_implications"]
+
+    def mask(*lits):
+        return sum(1 << i for i in lits)
+
+    # The pilot may return as written, unless also implied by another held-out question.
+    pilot, stronger, weaker, unrelated = (0, 2), (0, 2, 4), (0, 6), (2, 5)
+    candidates = {pilot: mask(0, 2, 6), stronger: mask(0, 2, 4, 6),
+                  weaker: mask(0, 6), unrelated: mask(2, 5)}
+    attempts = {pilot: candidates[pilot]}
+    assert linked(candidates, {}, attempts, 4) == {stronger, weaker}
+    assert linked(candidates, attempts, attempts, 4) == {pilot, stronger, weaker}
+    more = {**attempts, stronger: candidates[stronger]}
+    assert linked(candidates, {}, more, 4) == {pilot, stronger, weaker}
+    # One new sign makes the last question imply both the pilot and its weakening.
+    second = candidates | {unrelated: mask(2, 5, 0, 6)}
+    assert extra(candidates, candidates, 4) == set()
+    assert extra(candidates, second, 4) == {unrelated}
+    with pytest.raises(ValueError, match="unaligned"):
+        extra(attempts, candidates, 4)
+
+
+def test_later_exclusions_ignore_unavailable_targets_and_deduplicate(monkeypatch):
+    directory = REPO_ROOT / "notes/frontier-questions"
+    monkeypatch.syspath_prepend(str(directory))
+    later = runpy.run_path(str(directory / "later.py"))
+    qs = [(0, i) for i in range(2, 26, 2)]
+    first = {q: 1 | (1 << q[1]) for q in qs}
+    second = first.copy()
+    del second[qs[0]]  # Contradiction already removed separately.
+    second[qs[2]] |= first[qs[1]]  # A new implication to a historical question.
+    second[qs[10]] |= first[qs[9]]  # An implication across a byte boundary.
+    pilot = (4, 9)
+    new = ({pilot: (1 << 4) | (1 << 9) | first[qs[11]]}, {})
+    # Only the later library connects the last question to the pilot.
+    check = later["exclusions"]
+    args = (first, second, ({}, {}), new, {first[qs[1]]})
+    with pytest.raises(ValueError, match="contradictions"):
+        check(*args, set(), 13)
+    assert check(*args, {qs[0]}, 13) == {qs[1], qs[10], qs[11]}
+
+
+def test_later_archive_separates_every_fresh_question(monkeypatch, tmp_path):
+    directory = REPO_ROOT / "notes/frontier-questions"
+    monkeypatch.syspath_prepend(str(directory))
+    later = runpy.run_path(str(directory / "later.py"))
+    check = later["check_archive_links"]
+    kb = dict(fingerprint="test", properties=[dict(id=p, lean=p) for p in "abcde"])
+    rows = [dict(literals=list(names)) for names in ("abc", "ade")]
+    payload = {
+        "properties.json": json.dumps([dict(id=p, lean_expr=p) for p in "abcde"]),
+        "questions.jsonl": "\n".join(json.dumps(q) for q in rows),
+    }
+    monkeypatch.setattr("topology_by_example.evaluations.read_bundle",
+                        lambda path: ({"kb_fingerprint": later["RELEASE_KB"]}, payload))
+    # Each question has its own three deletion witnesses with explicit negations.
+    profiles = []
+    for q in ((0, 2, 4), (0, 6, 8)):
+        for omitted in q:
+            mask = sum(1 << (lit ^ (lit == omitted)) for lit in q)
+            profiles.append(dict(is_shadow=False, coverage=3, bits=dict(words=[mask])))
+    pool = dict(kb_fingerprint="test", prop_ids=list("abcde"), profiles=profiles, zfc_clauses=[])
+    archive = tmp_path / "test.tar.gz"
+    held = [(0, 2, 4)]
+    allowed = set(held)
+    historical = []
+    monkeypatch.setitem(check.__globals__, "target_lists", lambda work: ([], held, allowed))
+    monkeypatch.setitem(check.__globals__, "historical", lambda code: historical)
+    check(archive, tmp_path, kb, pool)
+    held.append((2, 8))
+    check(archive, tmp_path, kb, pool)
+    pool["zfc_clauses"].append([7, 2])  # d implies b, so ade now implies the held-out be.
+    with pytest.raises(ValueError, match="implies a held-out"):
+        check(archive, tmp_path, kb, pool)
+    pool["zfc_clauses"].clear()
+    historical.append((0, 6, 8))
+    with pytest.raises(ValueError, match="historical repeat"):
+        check(archive, tmp_path, kb, pool)
+
+
 def test_later_construction_comparison(monkeypatch, tmp_path):
     directory = REPO_ROOT / "notes/frontier-questions"
     monkeypatch.syspath_prepend(str(directory))
