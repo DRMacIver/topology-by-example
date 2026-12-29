@@ -1,0 +1,26 @@
+slug: frontier-questions
+title: "Topology by Example: Frontier Questions Evaluation Set"
+short_title: "Frontier Questions"
+version: "1.0.0"
+date: "2026-12-29"
+summary: "10,000 existence questions in general topology. Each combines three to six conditions and has a known example after any one condition is dropped. Includes definitions and checked Lean 4 statements."
+zero_shadow: true
+canary_guid: "tbe-eval-frontier-questions-canary:7a9f3e21-4c8b-4d1a-9e6f-2b5c8d0a1f3e"
+license: "CC BY 4.0 (data and prose) / Apache-2.0 (code)"
+schema_files:
+  - CANARY.txt
+  - CITATION.bib
+  - LICENSE
+  - README.md
+  - manifest.json
+  - properties.json
+  - questions.csv
+  - questions.jsonl
+versions:
+  - version: "1.0.0"
+    date: "2026-12-29"
+    summary: "The first release uses 285 properties. The questions appear in the same order in the CSV and JSON Lines files."
+    tarball: releases/tbe-eval-frontier-questions-v1.0.0.tar.gz
+    sha256: b7f923d16913db4f7d5057e601f7b3bac1fea8d6d11e12db7031725d355d68c4
+    size_bytes: 1249426
+    question_count: 10000
