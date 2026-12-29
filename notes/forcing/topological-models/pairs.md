@@ -9,7 +9,9 @@ first-countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. Then
 The [fourteen statements](../universe-properties.md#fourteen-properties-without-a-known-translation)
 give $14·13=182$ questions $P ⇒ Q$ with $P$ and $Q$ distinct. Here both letters occur
 positively. For conclusions such as $Al ⇒ ¬Mp$ see the
-[signed implications](../universe-implications.md).
+[signed implications](../universe-implications.md). For implications
+under GCH and other additional hypotheses see the
+[conditional tables](conditional.md).
 
 ## Why F implies J
 
@@ -78,9 +80,9 @@ Each string uses the column order above. A question mark leaves that property un
 | 5 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
 | 6 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
 | 7 | `---+-++-?++--?` | `TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)` |
-| 8 | `---++++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_ch_points_noncompact` |
+| 8 | `---++++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
 | 9 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
-| 10 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| 10 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | 11 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
 | 12 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
 | 13 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
@@ -100,7 +102,7 @@ refutes both $N ⇒ A$ and $K ⇒ A$. Martin's axiom at $\aleph_1$ gives $K$
 and $N$ there. The compactum is countably tight and fails to be sequential.
 In [four models with a uniformising tower](handoff.md#a-without-j), $A$
 and $N$ hold but $J$ fails.
-The [terminal path model](terminal-paths.md) gives $A$ with $¬N$ under CH.
+The [terminal path model](terminal-paths.md) gives $A$ with $¬N$ under GCH.
 It preserves a perfectly normal countably compact noncompact space
 while forcing both free sequence principles that suffice for $A$.
 The [random extension](handoff.md#tr-without-b) gives $Tr$ with $¬B$.

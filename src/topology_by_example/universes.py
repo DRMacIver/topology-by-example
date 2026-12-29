@@ -10,7 +10,7 @@
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
-    uv run python -m topology_by_example.universes pairs [--csv]         # directed implications among the fourteen
+    uv run python -m topology_by_example.universes pairs [--assume GCH] [--csv]  # among the fourteen
     uv run python -m topology_by_example.universes functions [--joint lean]
     uv run python -m topology_by_example.universes check                  # the classification against the ledger
 
@@ -1165,7 +1165,15 @@ def pairs_command(universe: Universe, arguments: argparse.Namespace) -> int:
     """show the proof or a simultaneous countermodel for each implication between further properties"""
     from .universe_pairs import PairTable
 
-    pairs = PairTable(universe)
+    try:
+        assumed = universe.literals(arguments.assume) if arguments.assume is not None else ()
+        pairs = PairTable(universe, assumed)
+    except ValueError as error:
+        print(error, file=sys.stderr)
+        return 1
+    if arguments.conditions:
+        pairs.write_conditions(sys.stdout, as_csv=arguments.csv)
+        return 0
     write = pairs.write_csv if arguments.csv else pairs.write_table
     write(sys.stdout)
     return 0
@@ -1330,6 +1338,12 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
     parsers["table"].set_defaults(level="ordinary")
     parsers["matrix"].set_defaults(level="lean")
     parsers["pairs"].set_defaults(level="lean")
+    comparison = parsers["pairs"].add_mutually_exclusive_group()
+    comparison.add_argument("--assume", metavar="VALUES",
+                            help="omit properties fixed by these assumptions and compare the remaining "
+                                 "implications with the unconditional table (e.g. GCH or '~Hu,O')")
+    comparison.add_argument("--conditions", action="store_true",
+                            help="minimal additional assumptions among the thirteen exact properties")
     parsers["pairs"].add_argument("--csv", action="store_true",
                                   help="one row per direction with the named rules and countermodel")
     parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")

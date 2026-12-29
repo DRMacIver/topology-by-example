@@ -130,9 +130,9 @@ The exact signs are in the order BN, X, D, C, Hu, Me, R, M, E, Z, Co, O, Pa.
 
 | Profile | Exact | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr | Witness |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---|
-| `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | − | − | − | − | − | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
-| `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.exists_ctm_diamondStat` |
-| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_ch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
+| `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | − | − | − | − | − | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| `realised_continuumHypothesis_tree` | `+++-----+---+` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.TrivialAutomorphisms.exists_ctm_diamond` |
+| `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | − | − | − | + | − | − | + | − | + | + | + | − | − | − | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
 | `realised_random_bounding` | `--+-++-++----` | − | − | − | − | − | − | + | + | − | + | + | − | − | + | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
 | `realised_cohen_power` | `-++--++-+----` | − | − | − | + | − | − | + | − | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen_power)` |
 | `realised_cohen` | `--+--++-+----` | − | − | − | − | − | − | + | + | − | + | + | − | − | − | `TopologyByExample.Forcing.UniverseProfile.exists_cohen_separation_filtration (realised_cohen)` |

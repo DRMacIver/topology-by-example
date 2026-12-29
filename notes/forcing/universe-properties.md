@@ -375,7 +375,10 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   questions listed as open.
 * `pairs` gives the [directed implications](topological-models/pairs.md) between the
   fourteen further properties. Use `pairs --csv` for a proof or a countermodel
-  and its supporting rules for each settled question.
+  and its supporting rules for each settled question. Use `pairs --assume GCH`
+  to restrict the table to [properties left variable by GCH](topological-models/conditional.md),
+  or `pairs --conditions` for minimal additional hypotheses among the thirteen
+  exact properties.
 * `matrix` gives one row per exact profile and a column for each further property.
   Use `matrix --csv` for the full list of proof references, or add
   `--row realised_hechler_noTree` to inspect a particular profile.

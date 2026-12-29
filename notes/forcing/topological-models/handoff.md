@@ -61,11 +61,13 @@ uv run python -m topology_by_example.universes matrix --row realised_all_large_n
 uv run python -m topology_by_example.universes matrix --full --csv
 uv run python -m topology_by_example.universes basis
 uv run python -m topology_by_example.universes pairs --csv
+uv run python -m topology_by_example.universes pairs --assume GCH
+uv run python -m topology_by_example.universes pairs --conditions
 uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 99 interpretation claims, 337 signed
+Expect 101 exact profile claims, 100 interpretation claims, 338 signed
 rules and 1,069 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a

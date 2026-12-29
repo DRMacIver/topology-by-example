@@ -368,6 +368,48 @@ def test_directed_implications(capsys):
     assert not PairTable(Universe("lean", replace(tables, joint=[]))).models
 
 
+def test_conditional_pairs(capsys):
+    tables = Tables(
+        classes=[{"code": "P", "tier": "exact"},
+                 *({"code": s, "tier": "further"} for s in "ABCD")],
+        principles=[{"code": "H"}, {"code": "U"}],
+        aliases={"extra": "~P"},
+        theorems=[{"rule": "H => ~P", "theorem": "extra"},
+                  {"rule": "~P => D", "theorem": "fixed"},
+                  {"rule": "~P, A => B", "theorem": "gain"}],
+        joint=joint(before=dict(A=True, B=False),
+                    after=dict(H=True, B=True, C=False),
+                    alone=dict(P=False, A=True)),
+    )
+    # The first condition is a signed literal. Adding a second exact variable can
+    # also give a minimal conjunction without deciding either endpoint.
+    assert PairTable(Universe("lean", tables)).conditions() == {("A", "B"): [(("P", False),)]}
+    more = replace(tables, classes=tables.classes + [{"code": "Q", "tier": "exact"}],
+                   theorems=tables.theorems + [{"rule": "P, Q, C => B", "theorem": "other"}])
+    assert PairTable(Universe("lean", more)).conditions()["C", "B"] == [(("P", True), ("Q", True))]
+    assert tool.main(["pairs", "--assume", "extra", "--csv"], tables) == 0
+    rows = {(r["premise"], r["conclusion"]): r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert set(rows) == set(itertools.permutations("ABC", 2))
+    assert {r["assumed"] for r in rows.values()} == {"~P"}
+    assert rows["A", "B"]["status"] == "implied"
+    assert rows["A", "B"]["rules"] == "gain"
+    assert rows["A", "B"]["unconditional"] == "refuted"
+    # The countermodel must establish the hypothesis, even when it follows indirectly.
+    assert rows["B", "C"]["countermodel"] == "after"
+    assert rows["B", "C"]["rules"] == "extra"
+    # The record with A and the record with ¬C have no common witness.
+    assert rows["A", "C"]["status"] == "undetermined"
+    assert tool.main(["pairs", "--assume", "U,H"], tables) == 0
+    result = capsys.readouterr().out
+    assert "rules fix D" in result and "No checked model" in result
+    assert "A ⇒ B now follows and has a countermodel" in result
+    assert tool.main(["pairs", "--assume", "~P,A"], tables) == 0
+    assert "Fewer than two" in capsys.readouterr().out
+    for bad in ("P,extra", "P,H", "unknown"):
+        assert tool.main(["pairs", "--assume", bad], tables) == 1
+        assert capsys.readouterr().err
+
+
 def test_matrix(capsys):
     tables = Tables(
         classes=[{"code": "P", "tier": "exact"},
@@ -628,6 +670,61 @@ def test_matrix_proofs(tables):
             assert not r["rules"] and not r["countermodel"]
             assert u.allows(target.items()) and not u.witnesses(target.items())
 
+    conditional = page.with_name("conditional.md").read_text()
+    out = StringIO()
+    pair_table.write_conditions(out)
+    assert out.getvalue().strip() in conditional
+    out = StringIO()
+    pair_table.write_conditions(out, as_csv=True)
+    conditions = list(csv.DictReader(StringIO(out.getvalue())))
+    assert len(conditions) == 18
+    for r in conditions:
+        p, q = r["premise"], r["conclusion"]
+        assumed = dict(u.literals(r["assumed"]))
+        assert len(assumed) == 1 and assumed.keys() <= set(u.exact)
+        assert pair_table.status[p, q] == r["unconditional"] != "implied"
+        replay(assumed | {p: True}, r["rules"], {q: True})
+        assert u.witnesses((assumed | {p: True}).items())
+        assert u.witnesses((assumed | {q: False}).items())
+
+    for condition in ("CH", "GCH", "~Hu, ~O", "TC"):
+        assumed = dict(u.literals(condition))
+        sub = PairTable(u, assumed.items())
+        assert not set(sub.names).intersection(u.close(assumed))
+        out = StringIO()
+        sub.write_csv(out)
+        out.seek(0)
+        for r in csv.DictReader(out):
+            p, q = r["premise"], r["conclusion"]
+            assert dict(u.literals(r["assumed"])) == assumed
+            assert r["unconditional"] == pair_table.status[p, q]
+            target = assumed | {p: True, q: False}
+            if r["status"] == "refuted":
+                replay(matrix.direct[r["countermodel"]], r["rules"], target)
+            elif r["status"] == "implied":
+                replay(assumed | {p: True}, r["rules"], {q: True})
+            else:
+                assert u.allows(target.items()) and not u.witnesses(target.items())
+        if condition in ("CH", "GCH"):
+            assert sub.names == ["N", "A", "B", "Hp", "F"]
+            assert Counter(sub.status.values()) == {"implied": 2, "refuted": 8, "undetermined": 10}
+            assert {pq for pq, status in sub.status.items() if status == "implied"} == {("A", "B"), ("F", "Hp")}
+            if condition == "GCH":
+                out = StringIO()
+                sub.write_table(out)
+                assert out.getvalue().strip() in conditional
+        else:
+            strict = {pq for pq, status in sub.status.items()
+                      if status == "implied" and pair_table.status[pq] == "refuted"}
+            if condition == "TC":
+                assert strict == {("L", "N"), ("Tr", "N"), ("F", "I")}
+            else:
+                assert strict == {("T", "J"), ("Hp", "J")}
+            for p, q in strict:
+                assert u.witnesses((assumed | {p: True}).items())
+                if (p, q) != ("F", "I"):
+                    assert u.witnesses((assumed | {q: False}).items())
+
 
 @pytest.mark.integration
 def test_library_table_and_informal_evidence(tables, capsys):
@@ -827,13 +924,13 @@ def test_joint_families(tables):
     assert dict(O=False, B=True, A=False, N=False, J=True, F=True).items() <= lean.realised[key].items()
     assert checks[key]["target"].count("∃") == 1
     ch = " (realised_continuumHypothesis_souslinHypothesis)"
-    pp = prefix + "exists_ch_pointFamiliesFreeIn" + ch
-    sq = prefix + "exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn" + ch
-    assert dict(I=True, PP=True, N=True).items() <= lean.realised[pp].items()
-    assert dict(I=True, FP=True, SQ=True, B=True, A=True).items() <= lean.realised[sq].items()
+    pp = prefix + "exists_gch_pointFamiliesFreeIn" + ch
+    sq = prefix + "exists_gch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn" + ch
+    assert dict(GCH=True, I=True, PP=True, N=True).items() <= lean.realised[pp].items()
+    assert dict(GCH=True, I=True, FP=True, SQ=True, B=True, A=True).items() <= lean.realised[sq].items()
     assert "A" not in lean.realised[pp] and "N" not in lean.realised[sq]
-    tracked = prefix + "exists_ch_points_noncompact"
-    assert dict(BN=True, FP=True, SQ=True, O=True, A=True, N=False, B=True, J=True).items() <= (
+    tracked = prefix + "exists_gch_points_noncompact"
+    assert dict(GCH=True, BN=True, FP=True, SQ=True, O=True, A=True, N=False, B=True, J=True).items() <= (
         lean.realised[tracked].items())
     assert checks[tracked]["target"].count("∃") == 1
     for theorem, suffix in (("realised_all_large_borelGuessesMissed", ""),
@@ -1156,9 +1253,9 @@ def test_ladder_points(tables):
 def test_ch_without_souslin_trees_and_ranked_splitting(tables):
     lean = Universe("lean", tables)
     prefix = "TopologyByExample.Forcing."
-    name = "RandomTrees.IdealChains.exists_ch_ranked (realised_continuumHypothesis_souslinHypothesis)"
+    name = "RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)"
     ranked = lean.realised[prefix + name]
-    diamond = lean.realised[prefix + "exists_ctm_diamondStat"]
+    diamond = lean.realised["TopologyByExample.TrivialAutomorphisms.exists_ctm_diamond"]
     assert dict(BN=True, O=True, RK=True, B=False, N=False, F=True, Hp=True).items() <= ranked.items()
     assert {k for k in lean.properties if ranked[k] != diamond[k]} == {"O"}
 
@@ -1203,9 +1300,10 @@ def test_random_free_with_small_bounding_number(tables):
 @pytest.mark.integration
 def test_diamond_with_ladder_uniformisation(tables):
     lean = Universe("lean", tables)
-    key = "TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)"
+    key = "TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)"
     ladder = lean.realised[key]
-    stationary = lean.realised["TopologyByExample.Forcing.exists_ctm_diamondStat"]
+    stationary = lean.realised["TopologyByExample.TrivialAutomorphisms.exists_ctm_diamond"]
+    assert ladder["GCH"] and stationary["GCH"]
     assert dict(Dia=True, UL=True, J=True, B=False, T=True, Hp=False, F=False).items() <= ladder.items()
     assert {k for k in lean.properties if ladder[k] != stationary[k]} == {"Hp", "F"}
     search = Search(lean)
@@ -1265,7 +1363,7 @@ def test_universe_functions(tables):
     candidates = [eq for eq in full if eq.output != "BN"]
     checked = Search(verified)
     # The same CH extension rules out six equations, including N = C ∨ A.
-    tracked = "TopologyByExample.Forcing.UniverseProfile.exists_ch_points_noncompact"
+    tracked = "TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact"
     for eq in (third, Equation("B", ("X", "N", "T"), "0111-0-1"),
                Equation("N", ("E", "O", "B"), "01010001"),
                Equation("N", ("E", "T", "A"), "01110101"),

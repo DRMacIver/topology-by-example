@@ -121,7 +121,10 @@ Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and seventeen models refute 172 others.
-The [terminal path model](forcing/topological-models/terminal-paths.md) gives A with ¬N under CH.
+The [terminal path model](forcing/topological-models/terminal-paths.md) gives A with ¬N under GCH.
+The [conditional implications](forcing/topological-models/conditional.md) include $T ⇒ J$
+when $𝔟=ℵ₁$ and $Hp ⇒ J$ with a Souslin tree. Under GCH five properties remain
+variable. Of their twenty implications, two follow and eight have countermodels.
 The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,273
 refutations from the Lean results, leaving 46 gaps up to contraposition.
 Of these, 40 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)

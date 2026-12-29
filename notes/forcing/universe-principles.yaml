@@ -97,9 +97,12 @@ principles:
 - {code: TS, name: splitting along the nodes of a tree, lean: EfimovTree.TreeSplitting, model: TreeSplittingIn.exists_sentence}
 - {code: PP, name: families of points with free sequences, lean: PointFamiliesFree, model: PointFamiliesFreeIn.exists_sentence}
 - {code: RS, name: refined splitting along the nodes of a tree, lean: Forcing.EfimovSpace.RefinedSplittingIn, model: RefinedSplittingIn.exists_sentence}
+- {code: GCH, name: the generalised continuum hypothesis, lean: Cardinals.GCH, model: gchSentence}
 # Names used by the rules of universe-properties.yaml. A tilde means the negation.
 aliases:
   ch: BN
+  CH: BN
+  gch: GCH
   binary-souslin-tree: ~O
   splitting-number-aleph-one: D
   dominating-number-aleph-one: ~Me
@@ -129,6 +132,7 @@ bundles:
 # universe-principles/; checked: true marks one which a second reader has confirmed). The files
 # values-*.yaml in universe-principles/ add to these lists.
 rules:
+- {rule: 'GCH => BN', kind: lean}
 - {rule: 'UT => ~J', kind: lean}
 - {rule: 'WO, NS, Hu => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
