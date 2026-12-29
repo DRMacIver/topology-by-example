@@ -19,9 +19,7 @@ references:
 Every nonempty [zero-dimensional](../properties/zero-dimensional.md)
 compact Hausdorff space $K$ has a nonempty zero-dimensional compact
 Hausdorff cofactor $Y$ such that $K\times Y$ is
-[homogeneous](../properties/homogeneous.md). Consequently every nonempty
-compact Hausdorff space is a continuous image of a homogeneous compact
-Hausdorff space.
+[homogeneous](../properties/homogeneous.md).
 
 ## Proof
 
@@ -147,20 +145,10 @@ $M\times H\to M$ carrying $(\mathrm{mark},y)$ to $\mathrm{mark}$.
 We have therefore produced, for every $x\in H$, a homeomorphism
 $H\to M$ carrying $x$ to the same point. Composing two such maps shows
 that $H$ is homogeneous. Finally $K\times H\cong H$ by shifting the
-countably many copies of $K_0$ at level zero. Take $Y=H$.
+countably many copies of $K_0$ at level zero. Take $Y=H$. $\blacksquare$
 
-**Consequences.** Apply the theorem to the Stone–Čech remainder of the
-natural numbers to obtain TBE-OP-0283, and project the resulting product
-onto the remainder to refute TBE-OP-0274. Applying it to the space of
-ultrafilters on the natural numbers and projecting gives the negative
-answer to TBE-OP-0195. For arbitrary nonempty compact Hausdorff $X$,
-the Stone–Čech compactification of its underlying discrete set is
-zero-dimensional and compact Hausdorff, and the identity map to $X$
-extends to a continuous surjection. Apply the factor theorem to this
-compactification and compose the projection with the surjection. This
-proves TBE-OP-0072. The factor theorem itself proves TBE-OP-0400.
-
-$\blacksquare$
-
-The construction and its Lean formalization were developed by ChatGPT
-(OpenAI's GPT-6.3 Astra and GPT-6.2 models) under the direction of Vadim.
+For an arbitrary nonempty compact Hausdorff space $X$, the Stone–Čech
+compactification of its underlying discrete set is zero-dimensional, and
+the identity map extends to a continuous surjection onto $X$. Applying the
+theorem to this compactification and composing with the projection shows
+that $X$ is a continuous image of a homogeneous compact Hausdorff space.
