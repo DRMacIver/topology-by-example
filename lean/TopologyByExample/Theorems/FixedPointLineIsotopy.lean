@@ -29,7 +29,8 @@ open scoped unitInterval NNReal
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-private theorem tent_bijective [CompleteSpace E] (c v : E) (r : ℝ) (hv : ‖v‖ ≤ 1 / 2) :
+/-- A translation with a conical cutoff has a unique inverse image for every point. -/
+theorem tent_bijective [CompleteSpace E] (c v : E) (r : ℝ) (hv : ‖v‖ ≤ 1 / 2) :
     Function.Bijective (fun x ↦ x + max 0 (r - dist x c) • v) := by
   let f (w x : E) := w - max 0 (r - dist x c) • v
   have hf (w : E) : ContractingWith (1 / 2 : ℝ≥0) (f w) := by

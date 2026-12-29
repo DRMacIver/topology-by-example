@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.FixedPointCompactExtension
 public import TopologyByExample.Theorems.FixedPointLineIsotopy
 public import Mathlib.Analysis.Complex.Basic
-import all TopologyByExample.Theorems.FixedPointLineIsotopy
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

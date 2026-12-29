@@ -5597,6 +5597,7 @@ public import TopologyByExample.Theorems.TorusTrick.Extension
 public import TopologyByExample.Theorems.TorusTrick.Parametric.Correction
 public import TopologyByExample.Theorems.FixedPointCrossing.Pass
 public import TopologyByExample.Theorems.FixedPointPanel.Factor
+public import TopologyByExample.Theorems.FiniteTracks.Stationary
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation
