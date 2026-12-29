@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PL.Manifold.Directions
-public import TopologyByExample.Theorems.PL.Manifold.Purity
+public import TopologyByExample.Theorems.PL.Manifold.Pairing
 public import TopologyByExample.Theorems.PL.Links.Surface
 public import TopologyByExample.Theorems.PL.Euler.Local
 import TopologyByExample.Crosswalk.AssertDecl
@@ -35,20 +34,11 @@ variable {V : Type*} [Fintype V] {K : PreAbstractSimplicialComplex V}
 
 include h
 
-private theorem card_le_four : ∀ s ∈ K, s.card ≤ 4 := by
-  intro s hs
-  obtain ⟨t, _, ht, hst⟩ := pure_of_manifold h s hs
-  exact (Finset.card_le_card hst).trans_eq ht
-
 /-- A triangle in a triangulated three-manifold without boundary
 belongs to exactly two tetrahedra. -/
 theorem paired_triangles_of_manifold (t : Finset V) (ht : t ∈ cells K 3) :
-    (above (cells K 4) t).card = 2 := by
-  classical
-  let := Fintype.ofFinite K.faces
-  apply triangle_paired_of_chainSum (card_le_four h) ht
-  rw [chainSum_directions (n := 2) h]
-  norm_num
+    (above (cells K 4) t).card = 2 :=
+  paired_of_manifold (n := 2) h ht
 
 /-- Every vertex link of a triangulated three-manifold without boundary
 is a closed, dual-connected triangular surface of Euler characteristic two. -/
@@ -58,7 +48,7 @@ theorem spherical_links_of_manifold [DecidableEq V] (v : V) (hv : {v} ∈ K) :
   let := Fintype.ofFinite K.faces
   refine SphericalSurface.of_directions K (pure_of_manifold h)
     (paired_triangles_of_manifold h) (fun p _ ↦ simplyConnected_directions (n := 0) h p) v hv ?_
-  apply vertex_link_euler_of_chainSum (card_le_four h) hv
+  apply vertex_link_euler_of_chainSum (card_le_of_manifold h) hv
   rw [chainSum_directions (n := 2) h]
   norm_num
 
