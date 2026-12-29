@@ -57784,7 +57784,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.4.5 (group topologies), Sec. 4.4, p. 254",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No under the Proper Forcing Axiom. Every such group has a strictly finer nondiscrete group topology. The consistency proof is relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 1924,
       "id": "TBE-OP-1924"
     },
@@ -69623,7 +69623,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.4.8 (part 2, closed subgroup), Sec. 4.4, p. 255",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under the Proper Forcing Axiom, even with a closed normal subgroup. The consistency proof is relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 2345,
       "id": "TBE-OP-2345"
     },
@@ -81956,7 +81956,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.4.8 (part 2, subgroup), Sec. 4.4, p. 255",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under the Proper Forcing Axiom, even with a closed normal subgroup. The consistency proof is relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 2782,
       "id": "TBE-OP-2782"
     },

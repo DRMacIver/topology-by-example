@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1924
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofPGroups.op1924
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  PFA gives a closed normal subgroup of index ℵ₁. If it is uncountable, open it. Otherwise
+  the group has size ℵ₁, and a recursion gives a subgroup of uncountable index such that
+  each finite intersection of conjugates is uncountable. Opening all conjugates yields a
+  strictly finer nondiscrete group topology. Consistency is relative to a supercompact
+  cardinal. The ZFC question remains open.
