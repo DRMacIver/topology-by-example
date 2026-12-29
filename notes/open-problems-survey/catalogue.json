@@ -70736,7 +70736,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.6, Open Problem 8.6.1, p. 561",
       "axioms_or_forcing_note": "ZFC (Dow constructed a counterexample assuming 2^{aleph_0} = 2^{aleph_1}, Problem 8.6.F).",
-      "status_notes": "Tkachenko’s 2019 report on the book’s open problems (Questions Answers Gen. Topology 37, item 52) records the answer yes in ZFC, citing a handwritten note of A. Dow from 2008. No proof is recorded here.",
+      "status_notes": "Tkachenko’s 2019 report on the book’s open problems (Questions Answers Gen. Topology 37, item 52) records the answer yes in ZFC, citing a handwritten note of A. Dow from 2008. Only the consistency of the affirmative answer, from 2^{aleph_1} = aleph_2, is proved here; the ZFC proof is not formalised.",
       "rank": 2384,
       "id": "TBE-OP-2384"
     },

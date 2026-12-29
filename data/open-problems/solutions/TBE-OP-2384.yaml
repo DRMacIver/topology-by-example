@@ -1,5 +1,5 @@
 problem_id: TBE-OP-2384
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-29"
 contributor: "David R. MacIver"
@@ -15,4 +15,8 @@ notes: >-
   uncountable subset. The two regular P-spaces consist of singleton points together with
   nodes of the respective parities. Each is pseudo-ℵ₁-compact while the isolated diagonal
   pairs in the product form an uncountable discrete family of open sets. This gives the
-  affirmative consistency direction via GCH. The ZFC proof remains to be formalised.
+  affirmative consistency direction via GCH. The answer is already known. The catalogue
+  credits A. Dow with an example under 2^ℵ₀ = 2^ℵ₁ (Problem 8.6.F of Arhangel'skii and
+  Tkachenko's book), and Tkachenko's 2019 report (Questions Answers Gen. Topology 37,
+  item 52) says that Dow constructed such spaces in ZFC, citing a handwritten note of 2008.
+  Dow's constructions were not consulted. The ZFC proof remains to be formalised.
