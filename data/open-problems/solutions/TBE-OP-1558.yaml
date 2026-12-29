@@ -1,17 +1,33 @@
 problem_id: TBE-OP-1558
-resolution: consistent
-side: consistent
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op1558
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Under CH a countable Boolean group is sequential and non-Fréchet. One array of generators
-  consists of closed discrete rows. Every neighbourhood of the identity includes a tail of
-  every sufficiently high row, giving a strict van Douwen network. Hrušák and Shibakov
-  (2023) note that the Invariant Ideal Axiom gives the negative answer. That half is not
-  yet formalised here.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op1558
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a countable Boolean group is sequential and non-Fréchet. One array of generators
+      consists of closed discrete rows. Every neighbourhood of the identity includes a tail of
+      every sufficiently high row, giving a strict van Douwen network. Hrušák and Shibakov
+      (2023) note that the Invariant Ideal Axiom gives the negative answer. That half is not
+      yet formalised here.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1558
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      In the ideal model a countable Hausdorff non-Fréchet sequential group admits no van Douwen
+      network at the identity, hence no strict one. This gives the opposite side to the example
+      under CH, as in Hrušák and Shibakov, Convergent sequences in groups and ideals, Question
+      6.

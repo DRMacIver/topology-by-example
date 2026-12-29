@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0408
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0408_proved
+points: 180
+notes: The compact ordinal interval has a clopen basis; use a small homeomorphic copy, apply the homogeneous
+  extension theorem, and transport back. Mathematical construction developed with ChatGPT (GPT-6.3 Astra and
+  GPT-6.2); formalization of these consequences by GPT-6.2 under Vadim’s direction.

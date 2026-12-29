@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1540
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrLocal.op1540
+points: 60
+notes: >-
+  Write D for the countable sum of copies of ℤ/4 and E for the countable Boolean sum. A
+  homeomorphism from D to E × D would give continuous maps E → D → E composing to the
+  identity. After centring, the first sends a finite-index subgroup into the two-torsion of
+  D, which equals the doubles. The second vanishes on the doubles of a finite-index
+  subgroup. Pulling back these local conditions contradicts infinitude of E.

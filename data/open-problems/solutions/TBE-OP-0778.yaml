@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0778
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0778_proved
+points: 180
+notes: A nonempty direct factor is a retract by a constant section and the first projection. Mathematical construction
+  developed with ChatGPT (GPT-6.3 Astra and GPT-6.2); formalization of these consequences by GPT-6.2 under
+  Vadim’s direction.

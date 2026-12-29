@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3266
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrRank.op3266
+points: 60
+notes: >-
+  For continuous injections between bounded Bohr groups, cardinality of the subgroup of
+  q-multiples cannot decrease when it is infinite in the source. This follows by reflecting
+  the local bound to countable subgroups. With q = p^(k−1) the lower-exponent target factor
+  disappears, giving the required inequality.

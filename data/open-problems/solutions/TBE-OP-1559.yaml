@@ -1,16 +1,32 @@
 problem_id: TBE-OP-1559
-resolution: consistent
-side: consistent
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op1559
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Under CH a countable Boolean group is sequential and non-Fréchet. The strict van Douwen
-  network constructed for TBE-OP-1558 gives a van Douwen network at the identity. Hrušák
-  and Shibakov (2023) note that the Invariant Ideal Axiom gives the negative answer. That
-  half is not yet formalised here.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op1559
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a countable Boolean group is sequential and non-Fréchet. The strict van Douwen
+      network constructed for TBE-OP-1558 gives a van Douwen network at the identity. Hrušák
+      and Shibakov (2023) note that the Invariant Ideal Axiom gives the negative answer. That
+      half is not yet formalised here.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1559
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      In the ideal model, countably many sets with scattered closure capture all convergent
+      tails at the identity in the nonmetrizable case. A van Douwen network contradicts
+      minimality of the scattered rank. This complements the CH example. See Hrušák and
+      Shibakov, Invariant Ideal Axiom, Lemma 22.
