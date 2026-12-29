@@ -67856,7 +67856,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 17 locally convex case (?1042), p. 607",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "The counterexample for TBE-OP-1094 also rules out the more restrictive locally convex representation.",
       "rank": 2281,
       "id": "TBE-OP-2281"
     },
@@ -120750,7 +120750,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.6, Open Problem 8.6.8, p. 561",
       "axioms_or_forcing_note": "ZFC (paratopological analogue of Theorem 8.6.18).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. A common finite root and lifting along decreasing chains of open subgroups give the product result.",
       "rank": 4163,
       "id": "TBE-OP-4169"
     },
@@ -120778,7 +120778,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.6, Open Problem 8.6.9 (first part), p. 561",
       "axioms_or_forcing_note": "ZFC (paratopological P-groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. Inversion is continuous, and the group embeds in a product of countable discrete groups.",
       "rank": 4164,
       "id": "TBE-OP-4170"
     },
@@ -120806,7 +120806,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.6, Open Problem 8.6.9 (second part), p. 561",
       "axioms_or_forcing_note": "ZFC (paratopological analogue of Theorem 8.6.12).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. Every continuous real function factors through a countable discrete quotient by an open normal subgroup.",
       "rank": 4165,
       "id": "TBE-OP-4171"
     },
