@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3029
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerAnalytic.op3029
+forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+points: 30
+notes: >-
+  In the Miller model the finite powers of the Hurewicz generating set are Menger.
+  Continuous word maps cover its subgroup by countably many Menger images. Being Borel in a
+  Polish group, the subgroup is analytic, so the Hurewicz theorem on analytic Menger spaces
+  makes it sigma-compact. The proof includes the analytic step by a splitting tree with
+  locally finite levels. Existence in another model remains open here.

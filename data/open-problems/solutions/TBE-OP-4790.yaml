@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4790
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerMax.op4790
+forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+points: 10
+notes: >-
+  Under the Miller principles, finite powers of a Menger space of reals are Menger. The
+  downward closure under eventual domination by finite maxima of a continuous image is a
+  countable union of continuous images of these powers times a Cantor cube. The pieces
+  record the length of the tuple, the cutoff and a bound on the finitely many initial
+  coordinates. Menger productivity gives the required finite selection property. The ZFC
+  question remains open.
