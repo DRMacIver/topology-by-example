@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0690
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrLayers.op690
+points: 180
+notes: >-
+  A Bohr homeomorphism between bounded abelian groups preserves the cardinalities of
+  infinite successive quotients of the p-torsion filtration and takes finite invariants to
+  finite invariants. Extend height-preserving maps from the p-torsion and use induction on
+  the exponent to obtain a homomorphism with finite kernel and cokernel. Separating the
+  nonzero kernel elements by characters yields isomorphic finite-index subgroups.
