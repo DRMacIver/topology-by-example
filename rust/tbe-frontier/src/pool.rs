@@ -116,19 +116,37 @@ pub fn exact_closure(sat: &mut SatSolver, n_props: usize, seed: &[u16]) -> Optio
 
 /// A plain array excludes equivalent conjunctions. An explicit `incomparable_to`
 /// list also excludes either direction of implication on the very same space.
+/// A mixed policy can guard pilots in both directions and separately prevent
+/// repeats from earlier public lists without discarding all their relatives.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged, deny_unknown_fields)]
 pub enum Holdout {
     Equivalent(Vec<Vec<u16>>),
-    Incomparable { incomparable_to: Vec<Vec<u16>> },
+    Incomparable {
+        incomparable_to: Vec<Vec<u16>>,
+    },
+    Mixed {
+        incomparable_to: Vec<Vec<u16>>,
+        exclude_equivalent: Vec<Vec<u16>>,
+    },
 }
 
 impl Holdout {
-    pub fn queries(&self) -> &[Vec<u16>] {
+    /// Queries subject to both implication tests, then those subject to equality only.
+    fn groups(&self) -> (&[Vec<u16>], &[Vec<u16>]) {
         match self {
-            Self::Equivalent(q) => q,
-            Self::Incomparable { incomparable_to } => incomparable_to,
+            Self::Equivalent(q) => (&[], q),
+            Self::Incomparable { incomparable_to } => (incomparable_to, &[]),
+            Self::Mixed {
+                incomparable_to,
+                exclude_equivalent,
+            } => (incomparable_to, exclude_equivalent),
         }
+    }
+
+    pub fn question_count(&self) -> usize {
+        let (both, exact) = self.groups();
+        both.len() + exact.len()
     }
 
     /// A implies B precisely when A's closure contains all of B's literals.
@@ -138,21 +156,23 @@ impl Holdout {
         pool: &BuiltPool,
         candidates: impl Iterator<Item = (&'a [u16], &'a LitBits)> + Clone,
     ) -> Result<Vec<bool>, String> {
-        let excluded = excluded_closures(pool, self.queries())?;
+        let (both, exact) = self.groups();
+        let duplicates = excluded_closures(pool, exact)?;
         if matches!(self, Self::Equivalent(_)) {
-            return Ok(candidates.map(|(_, c)| excluded.contains(c)).collect());
+            return Ok(candidates.map(|(_, c)| duplicates.contains(c)).collect());
         }
+        let excluded = excluded_closures(pool, both)?;
         let width = 2 * pool.prop_ids.len();
         let held = ProfileColumns::from_bitsets(width, &excluded);
         let mut mask = Vec::new();
-        for (q, _) in candidates.clone() {
+        for (q, c) in candidates.clone() {
             if q.is_empty() || q.iter().any(|&l| l as usize >= width) {
                 return Err("invalid candidate literal".into());
             }
-            mask.push(held.any_match_slice(q));
+            mask.push(duplicates.contains(c) || held.any_match_slice(q));
         }
         let cols = ProfileColumns::from_bitsets(width, candidates.map(|(_, c)| c));
-        for q in self.queries() {
+        for q in both {
             for i in cols.matching_indices(q) {
                 mask[i as usize] = true;
             }
@@ -162,6 +182,9 @@ impl Holdout {
 }
 
 fn excluded_closures(pool: &BuiltPool, queries: &[Vec<u16>]) -> Result<FxHashSet<LitBits>, String> {
+    if queries.is_empty() {
+        return Ok(FxHashSet::default());
+    }
     let n = pool.prop_ids.len();
     let mut solver = solver_from_clauses(n, &pool.zfc_clauses);
     let mut excluded = FxHashSet::default();

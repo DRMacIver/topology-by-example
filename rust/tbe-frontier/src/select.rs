@@ -1656,6 +1656,28 @@ mod tests {
             hold_out(&pool, &reserve, &dag, &strict).unwrap(),
             vec![0, 1, 3]
         );
+        // The public repeat is equivalent to the last item. Its weaker
+        // relative (item 1) remains eligible. A separate pilot rules out
+        // items 0 and 2, since both force p3.
+        let mixed: Holdout =
+            serde_json::from_str(r#"{"incomparable_to":[[6]],"exclude_equivalent":[[0,2,4]]}"#)
+                .unwrap();
+        assert_eq!(mixed.question_count(), 2);
+        assert_eq!(
+            hold_out(&pool, &reserve, &dag, &mixed).unwrap(),
+            vec![0, 2, 3]
+        );
+        for bad in [
+            r#"{"incomparable_to":[[6]],"exclude_equivalent":[[0,1]]}"#,
+            r#"{"incomparable_to":[[0,1]],"exclude_equivalent":[[6]]}"#,
+        ] {
+            let invalid: Holdout = serde_json::from_str(bad).unwrap();
+            assert!(hold_out(&pool, &reserve, &dag, &invalid).is_err());
+        }
+        assert!(serde_json::from_str::<Holdout>(
+            r#"{"incomparable_to":[[6]],"exclude_equivalents":[[0,4]]}"#
+        )
+        .is_err());
         assert!(serde_json::from_str::<Holdout>(r#"{"incomparable_to":[],"typo":1}"#).is_err());
         reserve.triples[0].lits = vec![u16::MAX];
         assert!(hold_out(&pool, &reserve, &dag, &strict).is_err());

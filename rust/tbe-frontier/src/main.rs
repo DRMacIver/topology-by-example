@@ -79,7 +79,7 @@ fn holdout_components(
     eprintln!(
         "held out {} components for {} excluded questions",
         components.len(),
-        holdout.queries().len()
+        holdout.question_count()
     );
     Ok(Some(components))
 }
