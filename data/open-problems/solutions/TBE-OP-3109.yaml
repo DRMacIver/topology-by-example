@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3109
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op3109
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond metacompactness of Cₚ(X) need not pass to the square. In the example for
+  TBE-OP-3909 the space Cₚ(X) is regular and Lindelöf, hence paracompact and so metacompact,
+  while its square is not even σ-metacompact. The same answer holds for TBE-OP-4397, which is
+  equivalent. The positive consistency direction and the compact case TBE-OP-3873 remain open.

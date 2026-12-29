@@ -67662,8 +67662,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 55, Problem 6, p. 596",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "OPIT II Ch. 55 Problem 6; weaker conclusion than Arhangel'skii's Problem 6.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "OPIT II Ch. 55 Problem 6; weaker conclusion than Arhangel'skii's Problem 6. Under diamond the square of a Lindelöf Cₚ(X) can fail to be metacompact, and even σ-metacompact (TBE-OP-3909). The compact case is TBE-OP-3108.",
       "rank": 2274,
       "id": "TBE-OP-2274"
     },
@@ -91200,8 +91200,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 55, Problem 5, p. 596",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6. TBE-OP-4397, the same question for orthocompactness, is equivalent.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6. TBE-OP-4397, the same question for orthocompactness, is equivalent. Under diamond Cₚ(X) can be metacompact with a square which is not even σ-metacompact. The compact case is TBE-OP-3873.",
       "rank": 3109,
       "id": "TBE-OP-3109"
     },
@@ -113421,8 +113421,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.14 (general case), p. 549",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "Under diamond the space constructed for TBE-OP-0076 has Lindelöf Cₚ(X) whose square is not σ-metacompact. The compact case is TBE-OP-4149. Whether the square must be meta-Lindelöf (TBE-OP-3201) remains open.",
       "rank": 3903,
       "id": "TBE-OP-3909"
     },
@@ -127198,7 +127198,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.5.11 (orthocompact), p. 454",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Equivalent to TBE-OP-3109 since the square is a pointwise function space on a disjoint sum and TBE-OP-3534 applies to both. Preservation by squaring remains open. The source prints the conclusion as hereditarily orthocompact in both versions of the question. This entry takes the plain version to ask for orthocompactness of the square, in parallel with the hereditary version TBE-OP-4565.",
+      "status_notes": "Equivalent to TBE-OP-3109 since the square is a pointwise function space on a disjoint sum and TBE-OP-3534 applies to both. Preservation by squaring fails under diamond (TBE-OP-3109); the positive consistency direction remains open. The source prints the conclusion as hereditarily orthocompact in both versions of the question. This entry takes the plain version to ask for orthocompactness of the square, in parallel with the hereditary version TBE-OP-4565.",
       "rank": 4391,
       "id": "TBE-OP-4397"
     },
@@ -127224,8 +127224,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.13 (general case), p. 549",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "Under diamond the example for TBE-OP-3909 has σ-metacompact Cₚ(X) whose square is not σ-metacompact. The compact case is TBE-OP-4563.",
       "rank": 4392,
       "id": "TBE-OP-4398"
     },
