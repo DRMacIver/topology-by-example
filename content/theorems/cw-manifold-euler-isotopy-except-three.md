@@ -35,3 +35,7 @@ In dimension two use the
 In dimensions at least four use the
 [isotopy theorem by cancellation](cw-manifold-euler-isotopy-from-dimension-four.md).
 $\blacksquare$
+
+In dimension three a [triangulation](closed-three-manifold-triangulation.md)
+allows a different construction, giving the
+[same criterion in every dimension](cw-topological-manifold-euler-isotopy.md).

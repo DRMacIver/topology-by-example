@@ -77,3 +77,8 @@ with none. $\blacksquare$
 
 For $N\ge3$ one may assume in addition that
 [no return to the disk starts or ends on its boundary](three-dimensional-boundary-removal.md).
+
+The [construction by matching faces](closed-three-manifold-motion.md)
+gives a fixed-point-free endpoint on $X$ without the cancellation
+hypothesis. Cancelling two specified fixed points of a given map
+with prescribed support is a separate local requirement.

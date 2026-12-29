@@ -1,0 +1,24 @@
+problem_id: TBE-OP-11643
+resolution: disproved
+points: 360
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CWHomeomorphism.op11643
+notes: >-
+  A compact homogeneous CW-complex with Euler characteristic zero
+  admits a fixed-point-free homeomorphism. If every homeomorphism
+  had a fixed point, the space would be nonempty and connected.
+  Homogeneity transports a chart in a top-dimensional cell to every
+  point. On a connected closed manifold with a CW structure, vanishing
+  Euler characteristic gives an isotopy from the identity to a
+  fixed-point-free homeomorphism. In dimension three a finite
+  triangulation exists by a classical theorem of Moise. Its proof here
+  is ported from version 1.0.0 of DifferentialGeometry, by the
+  DifferentialGeometry contributors, whose incorporated sources are
+  credited in lean/Moise/README.md. The remaining steps are proved in
+  this library. A matching of incident faces and two isotopies on
+  the barycentric subdivision then give a motion without fixed points
+  at every positive time.

@@ -14,7 +14,11 @@ uv run python tools/algebraic_topology.py --compiled --out work/topology-compile
 The [scanner](../../tools/algebraic_topology.py) uses tracked paths for Lean,
 prose and software. The content and award loaders read the filesystem.
 An untracked module in the build graph can also stop the compiled
-pass. Check `git status --short` before and after the survey.
+pass. Module names are relative to the source roots in
+[the Lake configuration](../../lean/lakefile.toml). For instance
+`lean/Moise/DifferentialGeometry/Topology/PiecewiseLinear/ChartGluing.lean`
+gives `DifferentialGeometry.Topology.PiecewiseLinear.ChartGluing`.
+Check `git status --short` before and after the survey.
 `manifest.json` records the mode, row counts and digests, with the
 commit and a change flag for selected directories at each end. This
 flag omits some paths including root files and `rust/`.

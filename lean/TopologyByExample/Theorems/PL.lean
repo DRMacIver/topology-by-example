@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.PL.Geometric.Charts
+public import TopologyByExample.Theorems.PL.Geometric.Triangulation
 public import TopologyByExample.Theorems.PL.LocallyFinite.Recognition
 public import TopologyByExample.Theorems.PL.Surface.VertexGraph
 public import TopologyByExample.Theorems.PL.Triangulation.Charted
@@ -15,6 +17,7 @@ public import TopologyByExample.Theorems.PL.Triangulation.Small
 # Triangulations, links and isotopies
 
 * `PL.Triangulation` uses the weak topology and allows any number of vertices.
+* `PL.Geometric.homeomorph` identifies finite geometric complexes with abstract realizations.
 * `PL.three_iff_spherical_restrictions` recognises three-manifolds by their vertex links.
 * `PL.Triangulation.motion_of_three` moves every point at every positive time.
 * `PL.FinitelyTriangulable.isotopy_iff_eulerCharacteristicZero` gives the criterion for

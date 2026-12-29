@@ -21,7 +21,11 @@ for [manifolds with boundary](../properties/topological-manifold-with-boundary.m
 The cells must give the topology of the manifold itself. A homotopy
 equivalence with a CW-complex does not suffice.
 
-Already the compact case raises two questions. In dimension four one
+In dimension three a compact manifold without boundary has a
+[finite triangulation](../theorems/closed-three-manifold-triangulation.md)
+and hence a [CW structure](../theorems/closed-three-manifold-cw.md).
+
+The compact case still raises two questions. In dimension four one
 can ask even about a closed manifold. In dimensions at least five a
 closed manifold admits a finite CW structure, but the argument using
 a mapping cylinder leaves the case of nonempty boundary.

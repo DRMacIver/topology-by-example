@@ -332982,10 +332982,10 @@
       "source_id": "Topology by Example",
       "locator": "Compact Connected CW-Complexes, classification of property combinations.",
       "axioms_or_forcing_note": "",
-      "status_notes": "The signed conditions occur in 46 candidate profiles of Compact Connected CW-Complexes. Lefschetz theory applied to the identity gives no nonzero Lefschetz number here. A fixed-point-free self-map alone does not settle the condition on homeomorphisms. The library reduces the question to dimension three, where the classical smoothing of three-manifolds would give a negative answer.",
+      "status_notes": "Negative in ZFC. Every compact homogeneous CW-complex of Euler characteristic zero admits a fixed-point-free homeomorphism. Such a complex on which every homeomorphism had a fixed point would be a nonempty connected closed manifold, and there the identity is isotopic to a fixed-point-free homeomorphism exactly when the Euler characteristic vanishes. In dimension three the proof uses Moise's triangulation theorem. The signed conditions occurred in 46 candidate profiles of Compact Connected CW-Complexes when the question was listed. The last 21 of them are now excluded.",
       "rank": 11596,
       "id": "TBE-OP-11643",
-      "literature_search": "I checked the Compact Connected CW-Complexes monograph, the recorded examples and the catalogue of problems and solutions. I did not make a systematic search of the wider literature.",
+      "literature_search": "The Compact Connected CW-Complexes monograph, the recorded examples and the catalogue of problems and solutions were checked. A short search of the wider literature found no statement covering all dimensions. In dimension three the answer follows from the classical smoothing of three-manifolds and a nowhere vanishing vector field. In dimensions at least five it follows from a theorem of Kelly (The Nielsen number as an isotopy invariant, Topology and its Applications 62, 1995), consulted only as described by Jiang, Wang and Wu (arXiv math/9610220). No source was found for topological four-manifolds.",
       "bounty": 360
     },
     {

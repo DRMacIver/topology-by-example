@@ -3,7 +3,7 @@ series: Topology by Example
 status: wip
 title: Compact Connected CW-Complexes
 subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
-version: "0.11.0"
+version: "0.12.0"
 date: "2026-12-29"
 slice: compact-connected-cw-complexes
 summary: >-
@@ -29,14 +29,16 @@ summary: >-
   fixed-point dichotomies, the characterisation of homogeneous nontrivial
   connected finite graphs as the circle, and fixed-point obstructions for
   H-spaces and homogeneous complexes---reduce the 524,288 truth assignments
-  to 412 candidates. Examples in ZFC realise 390 of these, leaving 22
-  unresolved. The classification is complete for nonhomogeneous complexes,
+  to 391 candidates. Examples in ZFC realise 390 of these. The remaining
+  profile asks for a homogeneous complex of the homotopy type of a torus
+  without a compatible group law. The classification is complete for nonhomogeneous complexes,
   for acyclic complexes and in covering dimension at most one. A compact
   connected CW H-space has the fixed-point property exactly when it is
-  contractible. On a nonempty closed connected CW manifold of dimension
-  other than three, vanishing Euler characteristic is equivalent to an
-  isotopy of the identity to a fixed-point-free homeomorphism. Among closed
+  contractible. On a nonempty closed connected manifold with a CW structure,
+  vanishing Euler characteristic is equivalent to an isotopy from the
+  identity to a fixed-point-free homeomorphism. In dimension three a
+  triangulation gives a motion without fixed points at any positive time.
+  Among closed
   aspherical manifolds with nonzero Euler characteristic and vanishing
   first homology, each of the three possible pairs of fixed-point properties
   occurs both with and without torsion in integral homology.
-  A separate index lists every unresolved profile.

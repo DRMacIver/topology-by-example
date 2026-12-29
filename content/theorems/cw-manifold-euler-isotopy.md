@@ -25,3 +25,9 @@ Conversely, give $X$ a compatible metric, possible since it is a
 compact CW-complex. If $\chi(X)=0$, the
 [small isotopy theorem](cw-manifold-small-isotopies.md) supplies the
 desired isotopy. $\blacksquare$
+
+Without choosing a differentiable atlas, the
+[criterion for topological manifolds](cw-topological-manifold-euler-isotopy.md)
+characterises when an isotopy can have a fixed-point-free endpoint.
+In [dimension three](closed-three-manifold-motion.md) the entire
+isotopy can still avoid fixed points at every positive time.

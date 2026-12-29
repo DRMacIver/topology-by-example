@@ -35,6 +35,15 @@ their text is not reproduced.
 
 ## Third-party material
 
+- **Three-dimensional PL approximation and triangulation** in
+  [lean/Moise/](lean/Moise/). The code comes from the DifferentialGeometry
+  contributors' [v1.0.0 release](https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f)
+  under [Apache-2.0](lean/Moise/LICENSE). The [port notes](lean/Moise/README.md)
+  and [original notice](lean/Moise/NOTICE) credit the incorporated work of
+  Álvaro Begué, Ayush Khaitan, the ClassificationOfSurfaces contributors,
+  Steven Sivek and Kai Lam. We selected the PL arguments, shortened and
+  split modules, narrowed imports and adapted the proofs to our Lean and
+  Mathlib versions.
 - **Quadratic complex dynamics** in [lean/ComplexDynamics/](lean/ComplexDynamics/).
   The [port notes](lean/ComplexDynamics/README.md) record the source revisions,
   licence files, proof dependencies, adaptations and the parts developed here.
