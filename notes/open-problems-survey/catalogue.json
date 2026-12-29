@@ -99723,7 +99723,7 @@
       ],
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 8.4, p. 660; Ch. 9 Problem 9K(4) Notes, p. 761",
-      "axioms_or_forcing_note": "Known for compact quasi-F-spaces; open in the non-compact Tychonoff category ziTYCH.",
+      "axioms_or_forcing_note": "Refuted in ZFC as stated. With all maps z-irreducible, projectivity holds for compact spaces (Porter and Woods, Problem 9K) and for all Tychonoff spaces (TBE-OP-11749).",
       "status_notes": "The statement here lets the map to be lifted be any continuous map, and is refuted. In the source projectivity is taken in a category whose maps are all z-irreducible; that form is TBE-OP-11749.",
       "rank": 3415,
       "id": "TBE-OP-3415"
@@ -335918,13 +335918,13 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 8.4, p. 660; Ch. 9 Problem 9K(4) Notes, p. 761",
       "axioms_or_forcing_note": "The definition of z-irreducible is stated from the description of Problem 9K of the source.",
-      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3415, which was settled in a form that differs from this question.",
+      "status_notes": "Yes in ZFC. Henriksen, Vermeer and Woods (1987, Theorem 4.3) showed that the quasi-F-spaces are the projective objects of this category. The formal proof obtains the lift by intersecting closed subsets of each compact fibre. Follow-up to TBE-OP-3415, which was settled in a form that differs from this question.",
       "rank": 11702,
       "id": "TBE-OP-11749",
       "follow_up_to": "TBE-OP-3415",
-      "literature_search": "No dedicated literature search was made for this form of the question.",
+      "literature_search": "Answered by Theorem 4.3 of Henriksen, Vermeer and Woods, Quasi F-covers of Tychonoff spaces, Trans. Amer. Math. Soc. 303 (1987), 779–804. The theorem was checked through its citation by Jeon and Kim (2016), not in the original.",
       "difficulty": "D3",
-      "difficulty_reason": "The compact theory of quasi-F covers is known; the question is the extension to all Tychonoff spaces."
+      "difficulty_reason": "The compact theory of quasi-F covers is known, and the extension to all Tychonoff spaces is in Henriksen, Vermeer and Woods (1987)."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SourceVariants.TrdimProductCantorSetInvariantOfNormalProduct",
