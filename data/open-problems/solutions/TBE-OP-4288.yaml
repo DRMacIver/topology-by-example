@@ -1,15 +1,34 @@
 problem_id: TBE-OP-4288
-resolution: consistent
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4288_of_borelConjecture"
-forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
-points: 30
-notes: >-
-  In the Laver model every strong measure zero subset of the integer sequences
-  is countable, so is eventually bounded. This gives only the negative
-  consistency direction.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4288_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model every strong measure zero subset of the integer sequences
+      is countable, so is eventually bounded. This gives only the negative
+      consistency direction.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RowSubgroup.exists_subgroup
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH partition the positive coordinates into rows. Every nonzero member of the
+      subgroup has infinitely many nonzero entries on each row, but for every selection of one
+      entry per row a generator vanishes at all selected entries and has nonzero first
+      coordinate. The corresponding covers rule out Rothberger. Compactness of the space of
+      forbidden patterns permits finite selections that work simultaneously, giving Menger. The
+      construction preserves strong measure zero and ensures unboundedness. The Borel conjecture
+      gives the opposite side.

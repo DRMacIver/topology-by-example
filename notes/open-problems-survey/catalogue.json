@@ -118574,7 +118574,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 10.4, Sec. 10, p. 17 (also pearl-2007-open-problems-ii, Ch. 9, Problem 10.4, p. 103)",
       "axioms_or_forcing_note": "Consistency over ZFC for additive subgroups of ℤ^ℕ.",
-      "status_notes": "Open consistency question; probes the interaction between algebraic group structure, strong measure zero, and Menger covering. Literature check 2026-12-09: reported consistent (yes) by T. Weiss, Topology Appl. 156 (2008) 138-141, and under MA by R. Pol (reported in issue #47; Update 16 in Tsaban, arXiv:math/0609601v5, read); not yet formalised here. The Lean statement is a plain existential, so a consistency result does not prove it.",
+      "status_notes": "Independent of ZFC. CH gives an unbounded strong measure zero subgroup failing Menger. Under the Borel conjecture all strong measure zero subgroups are countable and hence bounded. Literature check 2026-12-09: reported consistent (yes) by T. Weiss, Topology Appl. 156 (2008) 138-141, and under MA by R. Pol (reported in issue #47; Update 16 in Tsaban, arXiv:math/0609601v5, read).",
       "rank": 4086,
       "id": "TBE-OP-4092"
     },
@@ -124099,7 +124099,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 10.5, Sec. 10, p. 17 (also pearl-2007-open-problems-ii, Ch. 9, Problem 10.5, p. 103)",
       "axioms_or_forcing_note": "Consistency over ZFC for additive subgroups of ℤ^ℕ separating Menger+SMZ from Rothberger.",
-      "status_notes": "Open consistency question; paired with Problem 10.4 on subgroups of ℤ^ℕ.",
+      "status_notes": "Independent of ZFC. Under CH there is a strong measure zero, unbounded Menger subgroup of the integer sequences failing Rothberger. Under the Borel conjecture every strong measure zero subgroup is countable and hence bounded.",
       "rank": 4282,
       "id": "TBE-OP-4288"
     },

@@ -1,15 +1,33 @@
 problem_id: TBE-OP-4092
-resolution: consistent
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4092_of_borelConjecture"
-forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
-points: 30
-notes: >-
-  In the Laver model every strong measure zero subset of the integer sequences
-  is countable, so is eventually bounded. The positive consistency direction
-  is still open here.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4092_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model every strong measure zero subset of the integer sequences
+      is countable, so is eventually bounded. The positive consistency direction
+      is still open here.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseSubgroup.exists_subgroup
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Construct an unbounded strong measure zero subgroup of the integer sequences under CH. At
+      each stage ensure the prefix covers work for all finite perturbations and use sparse
+      supports with large entries to preclude cancellations. On the clopen part with nonzero
+      first coordinate the successive positions of nonzero entries obstruct Menger. This
+      supplies the positive side of the consistency result reported in the catalogue. The Borel
+      conjecture gives the opposite side.
