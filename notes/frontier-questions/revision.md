@@ -328,6 +328,29 @@ intercept for the log odds of **proposing an answer**, so the
 intercept has the opposite sign to the one above. The coefficients
 already include this adjustment.
 
+### Pilot F
+
+We used the [second additional shortlist](further-shortlist.sha256)
+after the construction sweep, while the bounded search was in progress.
+We excluded earlier attempts and comparable questions, repeats of
+historical questions and failures of the tests on the later library.
+There were 7,723 candidates with three or four conditions and 6,754
+with five or six.
+
+We sorted each list by decreasing score under the fifth update.
+We took turns between the two lists, visiting a shorter question
+first at equal positions. We required mutual incomparability,
+distinct property sets, the frequency limits used in pilot E and
+at most 100 groups of pairwise conflicting questions. We took
+500 from each list, using 287 properties in all.
+
+Using seed `17732607`, we drew 12 from each fifth of each list.
+The 120 questions comprised two triples, 58 with four conditions,
+42 with five and 18 with six. We recorded both forecasts before
+sending the packets to the readers. The [rule for choosing
+between them](https://github.com/DRMacIver/topology-by-example/blob/ac4fdf3552c86872a6d0ea1248262fb86e5232de/notes/frontier-questions/revision.md#calibrating-on-successive-pilots)
+was in place before the shortlist was complete.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
@@ -387,6 +410,13 @@ Its clauses contradicted nine. For 73 questions, some witness to a
 deletion left the omitted sign unknown. For 82, a profile recording
 at least 340 signs had none opposed to the question.
 
+The bounded search found opposite answers under different hypotheses
+for 28 of the 18,000, and a further 320 with conditional results. It
+finished without timeouts or errors. All 17,652 remaining questions
+passed the tests for possible images under the 626 operator programs.
+This count precedes the exclusions for development, previous datasets
+and changes to the library.
+
 ### Searching for promising completions
 
 Which partial assignments are likely to admit a high-scoring extension
@@ -437,6 +467,27 @@ and the exclusion of high-coverage profiles with no opposing sign.
 It also checked that each four-condition question belonged to the
 right group. All 274,784 inputs of these arities to the earlier
 construction sweeps appeared in this search.
+
+Removing the earlier inputs left 3,556,155 candidates. We used the
+third update for the preliminary ranking, keeping at most 34,000
+per property, 4,200 per pair and 310,000 overall. We put these
+310,000 and the 198,844 results of the search for completions through
+the same construction sweep as the first two expansions.
+
+| Source | Conditions | Survived |
+| --- | ---: | ---: |
+| Short questions | 3 | 2,144 |
+| Short questions | 4 | 282,832 |
+| Completions | 5 | 48,847 |
+| Completions | 6 | 34,613 |
+
+Of these 368,436 questions, 347,575 passed the exact tests before
+deduplication. We kept 18,000 in order of the fourth update, with
+the same frequency and equivalence limits as for the first two
+expansions. This [second shortlist](further-shortlist.sha256)
+contains 220 triples, 8,793 questions with four conditions, 5,974
+with five and 3,013 with six. The two new shortlists together
+contributed 36,000 distinct lists of conditions.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
