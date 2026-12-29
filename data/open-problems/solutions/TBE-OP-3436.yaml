@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3436
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofBranches.op3436
+points: 60
+notes: >-
+  On finite binary words use the tournament of the Hrušák–Martínez-Ruiz construction. The
+  tournament, the recursion giving alternating pairs, the coding of linear orders by
+  branches and the passage from a tournament to a continuous weak selection are imported
+  from Lucas Wiman’s formalisation for TBE-OP-0906; the bound on the number of closed sets
+  is a lemma of Deklan Webster. For each linear order of the words, reserve a branch with
+  two limits approached by sequences whose paired order comparisons alternate. A Bernstein
+  recursion of length continuum adds points on other branches with prescribed comparison
+  profiles, meeting enough closed relations to make the square Lindelöf. The space of
+  TBE-OP-0906 itself is not Lindelöf. The tournament extends to a continuous weak selection,
+  while open order rays would force the paired comparisons to stabilise. No published answer
+  was found in a brief search.

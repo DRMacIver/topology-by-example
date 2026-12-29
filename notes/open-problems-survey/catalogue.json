@@ -100316,7 +100316,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.45 (Gutev Q2; Gutev–Nogura Q6), p. 566",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Connected to the normality and Lindelöfness criteria for weak orderability of spaces with continuous weak selections.",
+      "status_notes": "No. A separable space of finite binary words and branch points has a continuous weak selection and a Lindelöf square, but pairs of convergent sequences obstruct every possible weak order. The source records that the answer is yes when the diagonal is a G_δ-set.",
       "rank": 3436,
       "id": "TBE-OP-3436"
     },
@@ -109073,7 +109073,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.47 (Gutev Q3; Gutev–Nogura Q7), p. 567",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Separable collectionwise Hausdorff variant of the weak orderability problem.",
+      "status_notes": "No. The counterexample to TBE-OP-3436 has a countable dense set of words and is collectionwise Hausdorff. The source records that the answer is yes when the space of unordered pairs [X]² is collectionwise Hausdorff.",
       "rank": 3748,
       "id": "TBE-OP-3748"
     },
