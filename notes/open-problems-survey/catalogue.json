@@ -46616,8 +46616,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.4, Open Problem 7.4.1, p. 452",
-      "axioms_or_forcing_note": "ZFC (Sipacheva constructed a countable example assuming a selective ultrafilter).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The source remarks (p. 453) that Sipacheva constructed a countable example assuming a free selective ultrafilter. A P-filter whose space is not a k-space suffices, and one exists in ZFC.",
+      "status_notes": "Affirmative in ZFC. The same countable filter space answers TBE-OP-1528 and TBE-OP-1937. The direct limit property for spaces of P-filters is due to Sipacheva (1996), as stated in her Free Boolean Topological Groups (2015), Theorem 5.2.",
       "rank": 1528,
       "id": "TBE-OP-1528"
     },
@@ -58164,8 +58164,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.4, Open Problem 7.4.2, p. 452",
-      "axioms_or_forcing_note": "ZFC (Sipacheva constructed a countable example assuming a selective ultrafilter).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The source remarks (p. 453) that Sipacheva constructed a countable example assuming a free selective ultrafilter. A P-filter whose space is not a k-space suffices, and one exists in ZFC.",
+      "status_notes": "Affirmative in ZFC. The same countable filter space answers TBE-OP-1528 and TBE-OP-1937. The direct limit property for spaces of P-filters is due to Sipacheva (1996), as stated in her Free Boolean Topological Groups (2015), Theorem 5.2.",
       "rank": 1937,
       "id": "TBE-OP-1937"
     },
