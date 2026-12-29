@@ -16800,7 +16800,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.36, p. 265",
       "axioms_or_forcing_note": "ZFC question; Uspenskij proved Iso(U_1) is totally minimal and Roelcke-precompact, while Iso(U) is not Roelcke-precompact.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. Ghadernezhad and de la Nuez González (arXiv:1909.03136v3, Theorem C) prove that the group is totally minimal; the journal version of their paper omits the proof.",
       "rank": 475,
       "id": "TBE-OP-0475"
     },
