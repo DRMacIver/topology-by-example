@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Data.Set.Finite.Range
 public import Mathlib.Dynamics.PeriodicPts.Defs
-import Mathlib.Data.Set.Function
+public import TopologyByExample.Theorems.ForwardOrbits
 
 /-!
 # Finite forward orbits
@@ -28,25 +28,11 @@ namespace TopologyByExample
 
 variable {X : Type*} {f : X → X} {x : X}
 
-/-- Adding the initial value to the strict forward orbit gives the full orbit. -/
-theorem range_iterate_eq_insert (f : X → X) (x : X) :
-    (range fun n : ℕ ↦ f^[n] x) = insert x (range fun n : ℕ ↦ f^[n] (f x)) := by
-  ext y
-  constructor
-  · rintro ⟨_ | n, rfl⟩
-    · exact Or.inl rfl
-    · exact Or.inr ⟨n, rfl⟩
-  · rintro (rfl | ⟨n, rfl⟩)
-    · exact ⟨0, rfl⟩
-    · exact ⟨n + 1, rfl⟩
-
 /-- A finite invariant set containing the starting point contains the
 whole orbit and in particular certifies its finiteness. -/
 theorem finite_range_iterate_of_mapsTo {S : Set X} (hs : S.Finite) (hx : x ∈ S)
-    (hf : MapsTo f S S) : (range fun n : ℕ ↦ f^[n] x).Finite := by
-  apply hs.subset
-  rintro _ ⟨n, rfl⟩
-  exact hf.iterate n hx
+    (hf : MapsTo f S S) : (range fun n : ℕ ↦ f^[n] x).Finite :=
+  hs.subset (range_iterate_subset_of_mapsTo hf hx)
 
 /-- Once a periodic point is reached, the orbit is finite. -/
 theorem finite_range_iterate_of_periodic {m p : ℕ} (hp : 0 < p)
