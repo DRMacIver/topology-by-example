@@ -6128,6 +6128,12 @@ public import TopologyByExample.Theorems.StarCoverRefinements
 public import TopologyByExample.Theorems.StarCoverSums
 public import TopologyByExample.Theorems.StarCoverUnion
 public import TopologyByExample.Theorems.StarCovering
+public import TopologyByExample.Theorems.StarDiscreteClosures
+public import TopologyByExample.Theorems.StarLocalFiniteness
+public import TopologyByExample.Theorems.THalfClosedPoints
+public import TopologyByExample.Theorems.StarExtentClosures
+public import TopologyByExample.Theorems.StarDiscreteExpansion
+public import TopologyByExample.Theorems.NormalStars
 public import TopologyByExample.Theorems.StarHausdorff
 public import TopologyByExample.Theorems.StarSeparated
 public import TopologyByExample.Theorems.StrategicMengerHurewicz
@@ -6363,6 +6369,7 @@ public import TopologyByExample.Spaces.PuncturedBetaNat
 public import TopologyByExample.Spaces.PuncturedContinuumCube
 public import TopologyByExample.Spaces.PuncturedFanUltrafilterAttachment
 public import TopologyByExample.Spaces.PuncturedFedorchuk
+public import TopologyByExample.Spaces.PuncturedColumns
 public import TopologyByExample.Spaces.PuncturedOrdinalCone
 public import TopologyByExample.Spaces.PuncturedRigidSquareSum
 public import TopologyByExample.Spaces.QuasicomponentPairs

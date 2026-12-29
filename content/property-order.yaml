@@ -150,3 +150,12 @@
 - locally-countable-network
 - locally-countable-k-network
 - sigma-locally-finite-k-network
+# Star covers and closed points
+- star-compact
+- star-lindelof
+- t-half
+- quasi-regular
+- r0
+- feebly-compact
+- collectionwise-normal
+- pseudonormal

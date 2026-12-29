@@ -2523,3 +2523,12 @@
   note: Only countable π-character and the σ-locally finite network and
       k-network conditions have a recorded pi-Base cross-id, so only part
       of the study can be compared.
+- slice: star-covers
+  source: pi-base
+  kind: columns
+  subject: star-covers
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Star-compactness, star-Lindelöfness, T₁/₂, quasi-regularity and feeble
+    compactness have no recorded pi-Base cross-id, so only part of the study
+    can be compared.

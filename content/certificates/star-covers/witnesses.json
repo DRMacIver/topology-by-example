@@ -1,0 +1,653 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "witnesses": [
+    {
+      "pattern": "0000000000",
+      "recipe": "sum(scott-leaves, wide-psi)"
+    },
+    {
+      "pattern": "0000000001",
+      "recipe": "sum(sum(cube-chain, discrete-reals), scott-leaves)"
+    },
+    {
+      "pattern": "0000000011",
+      "recipe": "sum(discrete-reals, scott-leaves)"
+    },
+    {
+      "pattern": "0000000100",
+      "recipe": "sum(sum(indiscrete-reals, sierpinski-space), wide-psi)"
+    },
+    {
+      "pattern": "0000001000",
+      "recipe": "sum(doubled-discrete-reals, private-extension(cofinal-rows))"
+    },
+    {
+      "pattern": "0000001001",
+      "recipe": "sum(sum(indiscrete-power-prod(successor-edge-plank), rationals), scott-leaves)"
+    },
+    {
+      "pattern": "0000001011",
+      "recipe": "sum(sum(doubled-discrete-reals, rationals), scott-leaves)"
+    },
+    {
+      "pattern": "0000001100",
+      "recipe": "sum(sum(indiscrete-power-prod(successor-edge-plank), non-urysohn-space), sierpinski-space)"
+    },
+    {
+      "pattern": "0000011000",
+      "recipe": "sum(sum(doubled-discrete-reals, multi-fan), scott-leaves)"
+    },
+    {
+      "pattern": "0000011001",
+      "recipe": "sum(indiscrete-power-prod(successor-edge-plank), scott-leaves)"
+    },
+    {
+      "pattern": "0000011011",
+      "recipe": "sum(doubled-discrete-reals, scott-leaves)"
+    },
+    {
+      "pattern": "0000011100",
+      "recipe": "sum(sum(indiscrete-power-prod(successor-edge-plank), multi-fan), sierpinski-space)"
+    },
+    {
+      "pattern": "0000011101",
+      "recipe": "sum(indiscrete-power-prod(successor-edge-plank), sierpinski-space)"
+    },
+    {
+      "pattern": "0000100000",
+      "recipe": "sum(sum(cofinite-reals, odd-even), wide-psi)"
+    },
+    {
+      "pattern": "0000100001",
+      "recipe": "sum(discrete-reals, indiscrete-continuum-prod(opc-rationals))"
+    },
+    {
+      "pattern": "0000100100",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), wide-psi)"
+    },
+    {
+      "pattern": "0000101000",
+      "recipe": "sum(sum(cofinite-reals, doubled-discrete-reals), rationals)"
+    },
+    {
+      "pattern": "0000101001",
+      "recipe": "sum(sum(doubled-discrete-reals, indiscrete-continuum-prod(opc-rationals)), rationals)"
+    },
+    {
+      "pattern": "0000101100",
+      "recipe": "sum(sum(cofinite-reals, indiscrete-power-prod(successor-edge-plank)), non-urysohn-space)"
+    },
+    {
+      "pattern": "0000111000",
+      "recipe": "sum(cofinite-reals, doubled-discrete-reals)"
+    },
+    {
+      "pattern": "0000111001",
+      "recipe": "sum(doubled-discrete-reals, indiscrete-continuum-prod(opc-rationals))"
+    },
+    {
+      "pattern": "0000111100",
+      "recipe": "sum(cofinite-reals, indiscrete-power-prod(successor-edge-plank))"
+    },
+    {
+      "pattern": "0000111101",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), indiscrete-power-prod(successor-edge-plank))"
+    },
+    {
+      "pattern": "0001000000",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), odd-even), wide-psi)"
+    },
+    {
+      "pattern": "0001000001",
+      "recipe": "sum(sum(cube-chain, discrete-reals), discrete-tail-extension(sierpinski-space))"
+    },
+    {
+      "pattern": "0001000011",
+      "recipe": "sum(discrete-reals, discrete-tail-extension(sierpinski-space))"
+    },
+    {
+      "pattern": "0001000100",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), wide-psi)"
+    },
+    {
+      "pattern": "0001001000",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), doubled-discrete-reals), non-urysohn-space)"
+    },
+    {
+      "pattern": "0001001001",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), indiscrete-power-prod(successor-edge-plank)), rationals)"
+    },
+    {
+      "pattern": "0001001011",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), doubled-discrete-reals), rationals)"
+    },
+    {
+      "pattern": "0001001100",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), indiscrete-power-prod(successor-edge-plank)), non-urysohn-space)"
+    },
+    {
+      "pattern": "0001011000",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), doubled-discrete-reals), multi-fan)"
+    },
+    {
+      "pattern": "0001011001",
+      "recipe": "sum(sum(cube-chain, discrete-tail-extension(sierpinski-space)), doubled-discrete-reals)"
+    },
+    {
+      "pattern": "0001011011",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), doubled-discrete-reals)"
+    },
+    {
+      "pattern": "0001011100",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), indiscrete-power-prod(successor-edge-plank)), multi-fan)"
+    },
+    {
+      "pattern": "0001011101",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), indiscrete-power-prod(successor-edge-plank))"
+    },
+    {
+      "pattern": "0001100000",
+      "recipe": "sum(odd-even, wide-psi)"
+    },
+    {
+      "pattern": "0001100001",
+      "recipe": "sum(doubled-discrete-reals, iterated-bing)"
+    },
+    {
+      "pattern": "0001100011",
+      "recipe": "sum(discrete-reals, odd-even)"
+    },
+    {
+      "pattern": "0001100100",
+      "recipe": "sum(indiscrete-reals, wide-psi)"
+    },
+    {
+      "pattern": "0001101000",
+      "recipe": "sum(doubled-discrete-reals, non-urysohn-space)"
+    },
+    {
+      "pattern": "0001101001",
+      "recipe": "sum(indiscrete-power-prod(successor-edge-plank), rationals)"
+    },
+    {
+      "pattern": "0001101011",
+      "recipe": "sum(doubled-discrete-reals, rationals)"
+    },
+    {
+      "pattern": "0001101100",
+      "recipe": "sum(indiscrete-power-prod(successor-edge-plank), non-urysohn-space)"
+    },
+    {
+      "pattern": "0001111000",
+      "recipe": "sum(doubled-discrete-reals, multi-fan)"
+    },
+    {
+      "pattern": "0001111001",
+      "recipe": "sum(cube-chain, doubled-discrete-reals)"
+    },
+    {
+      "pattern": "0001111011",
+      "recipe": "doubled-discrete-reals"
+    },
+    {
+      "pattern": "0001111100",
+      "recipe": "sum(indiscrete-power-prod(successor-edge-plank), multi-fan)"
+    },
+    {
+      "pattern": "0001111101",
+      "recipe": "indiscrete-power-prod(successor-edge-plank)"
+    },
+    {
+      "pattern": "0010000000",
+      "recipe": "sum(private-extension(cofinal-rows), wide-psi)"
+    },
+    {
+      "pattern": "0010000001",
+      "recipe": "sum(sum(cube-chain, discrete-reals), sierpinski-space)"
+    },
+    {
+      "pattern": "0010000011",
+      "recipe": "sum(discrete-reals, sierpinski-space)"
+    },
+    {
+      "pattern": "0010000100",
+      "recipe": "sum(sierpinski-space, wide-psi)"
+    },
+    {
+      "pattern": "0010100000",
+      "recipe": "sum(cofinite-reals, discrete-reals)"
+    },
+    {
+      "pattern": "0010100100",
+      "recipe": "sum(cofinite-reals, wide-psi)"
+    },
+    {
+      "pattern": "0011100000",
+      "recipe": "sum(rationals, wide-psi)"
+    },
+    {
+      "pattern": "0011100001",
+      "recipe": "sum(cube-chain, discrete-reals)"
+    },
+    {
+      "pattern": "0011100011",
+      "recipe": "discrete-reals"
+    },
+    {
+      "pattern": "0011100100",
+      "recipe": "wide-psi"
+    },
+    {
+      "pattern": "0100000000",
+      "recipe": "sum(sum(apex-rows, odd-even), scott-leaves)"
+    },
+    {
+      "pattern": "0100000001",
+      "recipe": "sum(iterated-bing, scott-leaves)"
+    },
+    {
+      "pattern": "0100000100",
+      "recipe": "sum(sum(apex-rows, indiscrete-continuum-prod(mad-psi-space)), sierpinski-space)"
+    },
+    {
+      "pattern": "0100001000",
+      "recipe": "sum(punctured-columns, scott-leaves)"
+    },
+    {
+      "pattern": "0100001001",
+      "recipe": "sum(sum(cube-chain, rationals), scott-leaves)"
+    },
+    {
+      "pattern": "0100001011",
+      "recipe": "sum(rationals, scott-leaves)"
+    },
+    {
+      "pattern": "0100001100",
+      "recipe": "sum(sum(indiscrete-reals, punctured-columns), sierpinski-space)"
+    },
+    {
+      "pattern": "0100011000",
+      "recipe": "sum(sum(multi-fan, odd-even), scott-leaves)"
+    },
+    {
+      "pattern": "0100011001",
+      "recipe": "sum(indiscrete-continuum-prod(mad-psi-space), scott-leaves)"
+    },
+    {
+      "pattern": "0100011011",
+      "recipe": "sum(odd-even, scott-leaves)"
+    },
+    {
+      "pattern": "0100011100",
+      "recipe": "sum(sum(indiscrete-continuum-prod(mad-psi-space), multi-fan), sierpinski-space)"
+    },
+    {
+      "pattern": "0100011101",
+      "recipe": "sum(indiscrete-continuum-prod(mad-psi-space), sierpinski-space)"
+    },
+    {
+      "pattern": "0100100000",
+      "recipe": "sum(sum(apex-rows, cofinite-reals), odd-even)"
+    },
+    {
+      "pattern": "0100100001",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), iterated-bing)"
+    },
+    {
+      "pattern": "0100100100",
+      "recipe": "sum(sum(apex-rows, cofinite-reals), indiscrete-continuum-prod(mad-psi-space))"
+    },
+    {
+      "pattern": "0100101000",
+      "recipe": "sum(sum(cofinite-reals, odd-even), rationals)"
+    },
+    {
+      "pattern": "0100101001",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), rationals)"
+    },
+    {
+      "pattern": "0100101100",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), punctured-columns)"
+    },
+    {
+      "pattern": "0100111000",
+      "recipe": "sum(cofinite-reals, odd-even)"
+    },
+    {
+      "pattern": "0100111001",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), odd-even)"
+    },
+    {
+      "pattern": "0100111100",
+      "recipe": "sum(cofinite-reals, indiscrete-continuum-prod(mad-psi-space))"
+    },
+    {
+      "pattern": "0100111101",
+      "recipe": "sum(indiscrete-continuum-prod(mad-psi-space), indiscrete-continuum-prod(opc-rationals))"
+    },
+    {
+      "pattern": "0101000000",
+      "recipe": "sum(sum(apex-rows, discrete-tail-extension(sierpinski-space)), odd-even)"
+    },
+    {
+      "pattern": "0101000001",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), iterated-bing)"
+    },
+    {
+      "pattern": "0101000100",
+      "recipe": "sum(sum(apex-rows, discrete-tail-extension(sierpinski-space)), punctured-columns)"
+    },
+    {
+      "pattern": "0101001000",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), multi-fan), rationals)"
+    },
+    {
+      "pattern": "0101001001",
+      "recipe": "sum(sum(cube-chain, discrete-tail-extension(sierpinski-space)), rationals)"
+    },
+    {
+      "pattern": "0101001011",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), rationals)"
+    },
+    {
+      "pattern": "0101001100",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), punctured-columns)"
+    },
+    {
+      "pattern": "0101011000",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), multi-fan), odd-even)"
+    },
+    {
+      "pattern": "0101011001",
+      "recipe": "sum(sum(cube-chain, discrete-tail-extension(sierpinski-space)), odd-even)"
+    },
+    {
+      "pattern": "0101011011",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), odd-even)"
+    },
+    {
+      "pattern": "0101011100",
+      "recipe": "sum(sum(discrete-tail-extension(sierpinski-space), indiscrete-continuum-prod(mad-psi-space)), multi-fan)"
+    },
+    {
+      "pattern": "0101011101",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), indiscrete-continuum-prod(mad-psi-space))"
+    },
+    {
+      "pattern": "0101100000",
+      "recipe": "sum(apex-rows, odd-even)"
+    },
+    {
+      "pattern": "0101100001",
+      "recipe": "sum(iterated-bing, odd-even)"
+    },
+    {
+      "pattern": "0101100100",
+      "recipe": "sum(apex-rows, indiscrete-continuum-prod(mad-psi-space))"
+    },
+    {
+      "pattern": "0101101000",
+      "recipe": "sum(non-urysohn-space, odd-even)"
+    },
+    {
+      "pattern": "0101101001",
+      "recipe": "sum(indiscrete-continuum-prod(mad-psi-space), rationals)"
+    },
+    {
+      "pattern": "0101101011",
+      "recipe": "sum(odd-even, rationals)"
+    },
+    {
+      "pattern": "0101101100",
+      "recipe": "sum(indiscrete-reals, punctured-columns)"
+    },
+    {
+      "pattern": "0101111000",
+      "recipe": "sum(multi-fan, odd-even)"
+    },
+    {
+      "pattern": "0101111001",
+      "recipe": "sum(cube-chain, odd-even)"
+    },
+    {
+      "pattern": "0101111011",
+      "recipe": "odd-even"
+    },
+    {
+      "pattern": "0101111100",
+      "recipe": "sum(indiscrete-continuum-prod(mad-psi-space), multi-fan)"
+    },
+    {
+      "pattern": "0101111101",
+      "recipe": "indiscrete-continuum-prod(mad-psi-space)"
+    },
+    {
+      "pattern": "0110000000",
+      "recipe": "sum(iterated-bing, private-extension(cofinal-rows))"
+    },
+    {
+      "pattern": "0110000001",
+      "recipe": "sum(iterated-bing, sierpinski-space)"
+    },
+    {
+      "pattern": "0110000100",
+      "recipe": "sum(sum(apex-rows, punctured-columns), sierpinski-space)"
+    },
+    {
+      "pattern": "0110001000",
+      "recipe": "sum(private-extension(cofinal-rows), rationals)"
+    },
+    {
+      "pattern": "0110001001",
+      "recipe": "sum(sum(cube-chain, rationals), sierpinski-space)"
+    },
+    {
+      "pattern": "0110001011",
+      "recipe": "sum(rationals, sierpinski-space)"
+    },
+    {
+      "pattern": "0110001100",
+      "recipe": "sum(punctured-columns, sierpinski-space)"
+    },
+    {
+      "pattern": "0110100000",
+      "recipe": "sum(cofinite-reals, iterated-bing)"
+    },
+    {
+      "pattern": "0110100100",
+      "recipe": "sum(sum(apex-rows, cofinite-reals), punctured-columns)"
+    },
+    {
+      "pattern": "0110101000",
+      "recipe": "sum(cofinite-reals, rationals)"
+    },
+    {
+      "pattern": "0110101100",
+      "recipe": "sum(cofinite-reals, punctured-columns)"
+    },
+    {
+      "pattern": "0111100000",
+      "recipe": "sum(apex-rows, rationals)"
+    },
+    {
+      "pattern": "0111100001",
+      "recipe": "iterated-bing"
+    },
+    {
+      "pattern": "0111100100",
+      "recipe": "sum(apex-rows, punctured-columns)"
+    },
+    {
+      "pattern": "0111101000",
+      "recipe": "sum(multi-fan, rationals)"
+    },
+    {
+      "pattern": "0111101001",
+      "recipe": "sum(cube-chain, rationals)"
+    },
+    {
+      "pattern": "0111101011",
+      "recipe": "rationals"
+    },
+    {
+      "pattern": "0111101100",
+      "recipe": "punctured-columns"
+    },
+    {
+      "pattern": "1100000000",
+      "recipe": "sum(apex-rows, scott-leaves)"
+    },
+    {
+      "pattern": "1100000100",
+      "recipe": "sum(sum(apex-rows, indiscrete-reals), sierpinski-space)"
+    },
+    {
+      "pattern": "1100001000",
+      "recipe": "sum(non-urysohn-space, scott-leaves)"
+    },
+    {
+      "pattern": "1100001100",
+      "recipe": "sum(sum(indiscrete-reals, non-urysohn-space), sierpinski-space)"
+    },
+    {
+      "pattern": "1100011000",
+      "recipe": "sum(multi-fan, scott-leaves)"
+    },
+    {
+      "pattern": "1100011001",
+      "recipe": "sum(cube-chain, scott-leaves)"
+    },
+    {
+      "pattern": "1100011011",
+      "recipe": "scott-leaves"
+    },
+    {
+      "pattern": "1100011100",
+      "recipe": "sum(cofinite-reals, discrete-tail-extension(sierpinski-space))"
+    },
+    {
+      "pattern": "1100011101",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), sierpinski-space)"
+    },
+    {
+      "pattern": "1100011111",
+      "recipe": "sum(indiscrete-reals, sierpinski-space)"
+    },
+    {
+      "pattern": "1100100100",
+      "recipe": "sum(apex-rows, indiscrete-continuum-prod(opc-rationals))"
+    },
+    {
+      "pattern": "1100101100",
+      "recipe": "sum(indiscrete-continuum-prod(opc-rationals), non-urysohn-space)"
+    },
+    {
+      "pattern": "1100111100",
+      "recipe": "sum(cofinite-reals, indiscrete-reals)"
+    },
+    {
+      "pattern": "1100111101",
+      "recipe": "indiscrete-continuum-prod(opc-rationals)"
+    },
+    {
+      "pattern": "1101000100",
+      "recipe": "sum(apex-rows, discrete-tail-extension(sierpinski-space))"
+    },
+    {
+      "pattern": "1101001100",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), non-urysohn-space)"
+    },
+    {
+      "pattern": "1101011100",
+      "recipe": "sum(discrete-tail-extension(sierpinski-space), multi-fan)"
+    },
+    {
+      "pattern": "1101011101",
+      "recipe": "sum(cube-chain, discrete-tail-extension(sierpinski-space))"
+    },
+    {
+      "pattern": "1101011111",
+      "recipe": "discrete-tail-extension(sierpinski-space)"
+    },
+    {
+      "pattern": "1101100100",
+      "recipe": "sum(apex-rows, indiscrete-reals)"
+    },
+    {
+      "pattern": "1101101100",
+      "recipe": "sum(indiscrete-reals, non-urysohn-space)"
+    },
+    {
+      "pattern": "1101111100",
+      "recipe": "sum(indiscrete-reals, multi-fan)"
+    },
+    {
+      "pattern": "1101111101",
+      "recipe": "sum(cube-chain, indiscrete-reals)"
+    },
+    {
+      "pattern": "1101111111",
+      "recipe": "indiscrete-reals"
+    },
+    {
+      "pattern": "1110000000",
+      "recipe": "sum(apex-rows, private-extension(cofinal-rows))"
+    },
+    {
+      "pattern": "1110000100",
+      "recipe": "sum(apex-rows, sierpinski-space)"
+    },
+    {
+      "pattern": "1110001000",
+      "recipe": "private-extension(cofinal-rows)"
+    },
+    {
+      "pattern": "1110001100",
+      "recipe": "sum(non-urysohn-space, sierpinski-space)"
+    },
+    {
+      "pattern": "1110011100",
+      "recipe": "sum(multi-fan, sierpinski-space)"
+    },
+    {
+      "pattern": "1110011101",
+      "recipe": "sum(cube-chain, sierpinski-space)"
+    },
+    {
+      "pattern": "1110011111",
+      "recipe": "sierpinski-space"
+    },
+    {
+      "pattern": "1110100100",
+      "recipe": "sum(apex-rows, cofinite-reals)"
+    },
+    {
+      "pattern": "1110101100",
+      "recipe": "sum(cofinite-reals, non-urysohn-space)"
+    },
+    {
+      "pattern": "1110111100",
+      "recipe": "cofinite-reals"
+    },
+    {
+      "pattern": "1111100100",
+      "recipe": "apex-rows"
+    },
+    {
+      "pattern": "1111101100",
+      "recipe": "non-urysohn-space"
+    },
+    {
+      "pattern": "1111111100",
+      "recipe": "multi-fan"
+    },
+    {
+      "pattern": "1111111101",
+      "recipe": "cube-chain"
+    },
+    {
+      "pattern": "1111111111",
+      "recipe": "cantor-set"
+    }
+  ]
+}

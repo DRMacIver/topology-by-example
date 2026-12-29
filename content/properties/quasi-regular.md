@@ -1,6 +1,6 @@
 ---
 name: Quasi-regular
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.QuasiRegularSpace X)
 lean_invariant: TopologyByExample.QuasiRegularSpace.invariant
