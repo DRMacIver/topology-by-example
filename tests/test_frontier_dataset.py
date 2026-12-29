@@ -370,7 +370,7 @@ def test_comparison_uses_signed_names_and_preserves_unknowns():
 
 def test_comparison_counts_questions_once_per_profile_filter():
     compare = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["compare_library"]
-    ids = [f"p{i}" for i in range(341)]
+    ids = [f"p{i}" for i in range(342)]
     kb = dict(fingerprint="later", properties=[dict(id=p, lean=p) for p in ids])
     glossary = [dict(id=p, lean_expr=p) for p in ids[:2]]
     rows = [dict(literals=ids[:2])]
@@ -391,6 +391,19 @@ def test_comparison_counts_questions_once_per_profile_filter():
             assert compare(kb, pool, solver, glossary, rows) == expected
         pool["profiles"] = [profile(i, 341, reverse=True) for i in (0, 1)]
         assert compare(kb, pool, solver, glossary, rows) == dict(neither=1)
+
+    # The profile records p1 through p340. Neither requested sign is
+    # explicitly contradicted, but the clause forbids both together with p1.
+    # Both deletions lack witnesses and count as one affected question.
+    query = ["p0", "p341"]
+    glossary = [dict(id=p, lean_expr=p) for p in query]
+    pool = dict(kb_fingerprint="later", prop_ids=ids, profiles=[profile(0, 341)])
+    with Glucose4(bootstrap_with=[[-1, -2, -342]]) as solver:
+        assert solver.solve(assumptions=[1, 342])
+        assert not solver.solve(assumptions=[1, 2, 342])
+        assert compare(kb, pool, solver, glossary, [dict(literals=query)]) == dict(
+            neither=1, missing_face=1, high_coverage=1,
+        )
 
 
 def test_independent_frontier_check_finds_nonunit_consequences():

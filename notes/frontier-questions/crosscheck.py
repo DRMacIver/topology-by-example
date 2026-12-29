@@ -76,15 +76,15 @@ def deletion_witnesses(query, cols):
 
 def check_faces(query, cols, high):
     """Check minimality, explicit counterexamples to each sign and the coverage veto."""
-    compatible = high
+    unopposed = high
     near = 0
     for lit, face in deletion_witnesses(query, cols):
-        compatible &= ~cols[lit ^ 1]
+        unopposed &= ~cols[lit ^ 1]
         if not face or face & cols[lit] or face & ~cols[lit ^ 1]:
             raise ValueError("expected a witnessed face with the missing sign always reversed")
         near |= face
-    if compatible:
-        raise ValueError("compatible high-coverage profile")
+    if unopposed:
+        raise ValueError("a high-coverage profile records no opposite sign")
     return near
 
 
@@ -428,10 +428,10 @@ def compare_library(kb, pool, solver, glossary, questions):
     for row in questions:
         query = [codes[lit] for lit in row["literals"]]
         witnesses = -1
-        compatible = high
+        unopposed = high
         for lit in query:
             witnesses &= cols[lit]
-            compatible &= ~cols[lit ^ 1]
+            unopposed &= ~cols[lit ^ 1]
         if not solver.solve(assumptions=[dimacs(lit) for lit in query]):
             if witnesses:
                 raise ValueError("a witnessed conjunction contradicts the comparison library")
@@ -447,7 +447,7 @@ def compare_library(kb, pool, solver, glossary, questions):
                 counts["missing_face"] += 1
             if any(face & ~cols[lit ^ 1] for lit, face in faces):
                 counts["undecided"] += 1
-            if compatible:
+            if unopposed:
                 counts["high_coverage"] += 1
     return counts
 
@@ -487,9 +487,10 @@ def main():
             print(f"Release {manifest['kb_fingerprint']} against {pool['kb_fingerprint']}. "
                   f"Of {manifest['question_count']} questions, {counts['witnesses']} have a witness, "
                   f"{counts['contradictions']} contradict the clauses and {counts['neither']} have neither.")
-            print(f"Among the remaining questions, {counts['missing_face']} have an unwitnessed deletion, "
-                  f"{counts['undecided']} have a deletion witness leaving the omitted sign undecided "
-                  f"and {counts['high_coverage']} are compatible with a profile of coverage at least 340. "
+            print(f"Among the remaining questions, {counts['missing_face']} have at least one unwitnessed deletion "
+                  f"and {counts['undecided']} have a deletion witness leaving the omitted sign undecided. "
+                  f"For {counts['high_coverage']} of these questions, a profile with at least 340 known signs "
+                  "records no opposite sign. "
                   "These counts can overlap.")
             return
         if pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]:

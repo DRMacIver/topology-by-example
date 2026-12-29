@@ -297,11 +297,16 @@ agree. It counts questions witnessed by a profile and questions ruled out
 by the unconditional clauses. Among the remaining questions, it counts
 how many have each of the following features. The counts can overlap.
 
-* A single deletion has no witness.
+* At least one list obtained by dropping a single condition has no witness.
 * A witness to a deletion leaves the omitted sign undecided.
-* A profile with at least 340 known signs contradicts none of the conditions.
+* A profile with at least 340 known signs records no sign opposite to a
+  condition in the question.
 
-For example, adding a partial profile can disqualify a question from
+The last test uses only recorded signs. For example, a profile may record
+$C$ and leave $A$ and $B$ undecided. It records no sign opposite to
+$A$ or $B$ even if the clauses rule out $A \land B \land C$.
+
+Adding a partial profile can disqualify a question from
 a fresh search while leaving its answer unknown. The comparison reports
 only totals. It omits the operator sweep and bounded queries.
 
