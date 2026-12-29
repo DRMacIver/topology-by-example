@@ -33160,8 +33160,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems Q1, p. 51",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems Q1, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Affirmative in ZFC.",
+      "status_notes": "Answered affirmatively in ZFC by F. Galvin and P. Simon (A Čech function in ZFC, Fund. Math. 193 (2007), 181–188). R. Price had shown the consistency of a positive answer. The proof here reserves columns in an independent binary family.",
       "rank": 1053,
       "id": "TBE-OP-1053"
     },
@@ -86737,7 +86737,6 @@
       "tier": "B",
       "statement_prose": "Whenever omega_1 embeds in a first-countable T3 space X, does the embedded copy of omega_1 have character at most aleph_1 in X? The source asks this under the negation of the Kurepa Hypothesis (no aleph_1-Kurepa tree); TBE-OP-11179 asks it as posed.",
       "standing_assumptions": [
-        "Negation of the Kurepa Hypothesis",
         "First-countable T3 space containing omega_1"
       ],
       "origin_authors": [
@@ -86746,8 +86745,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2, p. 102",
-      "axioms_or_forcing_note": "Conditional ZFC implication; both statements have parallel consistency proofs via Levy collapse of an inaccessible cardinal, while a direct ZFC implication remains open.",
-      "status_notes": "Open in ZFC as of 2026. Originally posed conditionally on ¬KH (no ℵ₁-Kurepa tree); restated 2026-12-14 as the plain statement, for which a proof from ¬KH (no ℵ₁-Kurepa tree) earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "Negative under V = L. The positive consistency direction, reported via the Lévy collapse of an inaccessible, remains to be verified here.",
+      "status_notes": "Under V = L there is a regular first-countable Hausdorff space containing a copy of ω₁ of character greater than ℵ₁. Fleissner (1977) obtained such a space from ◇⁺. This settles one consistency direction of the unconditional statement. The source question under the failure of the Kurepa hypothesis is TBE-OP-11179.",
       "rank": 2951,
       "id": "TBE-OP-2951"
     },
