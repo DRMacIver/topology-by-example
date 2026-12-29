@@ -51994,7 +51994,7 @@
       "source_id": "qagt-v31n2-p79-kalapodi",
       "locator": "Question (second part), p. 83",
       "axioms_or_forcing_note": "ZFC implication. Kalapodi and Tzannes showed regular is equivalent to Tychonoff extremally disconnected via absolutes, while upgrading to normality remains open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Under V = L no crowded irresolvable Baire space exists, so the implication holds vacuously. This leaves open the implication in the presence of a regular example.",
       "rank": 1718,
       "id": "TBE-OP-1718"
     },
@@ -63841,7 +63841,7 @@
       "source_id": "qagt-v31n2-p79-kalapodi",
       "locator": "Question (first part), p. 83",
       "axioms_or_forcing_note": "ZFC implication (in models with measurable cardinals, both exist via Kunen-Szymanski-Tall; whether every model with a Hausdorff example also has a regular example is open).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Under V = L the Hausdorff example in the premise cannot exist. This gives a vacuous positive consistency result and leaves the implication with a true premise open.",
       "rank": 2137,
       "id": "TBE-OP-2137"
     },
@@ -75037,7 +75037,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 9, p. 53",
       "axioms_or_forcing_note": "Compact Hausdorff dense-in-itself spaces are always resolvable (Hewitt); whether pseudocompactness already forces resolvability for dense-in-itself Tychonoff spaces is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under V = L every crowded pseudocompact Tychonoff space is resolvable, since it is Baire. The existence of a counterexample in other models remains open.",
       "rank": 2537,
       "id": "TBE-OP-2537"
     },

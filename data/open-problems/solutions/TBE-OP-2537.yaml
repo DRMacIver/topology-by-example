@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2537
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireImplications.op2537
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Every pseudocompact Tychonoff space is Baire. Under V = L the consequence of Kunen,
+  Szymański and Tall formalized by Deklan Webster gives resolvability whenever the space is
+  crowded. This rules out the requested example under V = L and leaves its existence in
+  other models open.

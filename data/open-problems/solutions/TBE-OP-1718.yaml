@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1718
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireImplications.op1718
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Use the consequence of Kunen, Szymański and Tall formalized by Deklan Webster. Under V = L
+  every crowded Baire space is resolvable, so there is no regular example satisfying the
+  premise. The implication holds vacuously in that model. The question in the presence of a
+  regular example is left open.

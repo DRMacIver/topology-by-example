@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2137
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireImplications.op2137
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  By the consequence of Kunen, Szymański and Tall formalized by Deklan Webster, V = L rules
+  out even a Hausdorff crowded irresolvable Baire space. This proves the implication
+  vacuously in that model. The general implication when the premise holds is left open.
