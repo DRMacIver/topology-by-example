@@ -147,6 +147,30 @@ pub struct ProfileColumns {
     pub cols: Vec<u64>,
 }
 
+#[inline]
+fn compatible_word<const ONE_DELETION: bool>(
+    mask: u64,
+    cols: impl Iterator<Item = (u64, u64)>,
+) -> u64 {
+    let mut all = mask;
+    let mut deleted = 0;
+    for (yes, no) in cols {
+        if ONE_DELETION {
+            // Keep a previous deletion by matching this sign, or delete
+            // this sign from the prefix that has matched in full.
+            deleted = (deleted & yes) | (all & !no);
+            all &= yes;
+        } else {
+            all &= !no;
+        }
+    }
+    if ONE_DELETION {
+        deleted
+    } else {
+        all
+    }
+}
+
 impl ProfileColumns {
     pub fn from_bitsets<'a>(
         n_lits: usize,
@@ -187,73 +211,65 @@ impl ProfileColumns {
         }
     }
 
-    /// True iff at least one profile does NOT explicitly contradict `lits`.
-    /// When `false`, every profile sets `lit_neg(l)` for some `l` in `lits`,
-    /// so `max_compat_cov == -1` with zero SAT calls.
-    #[inline]
+    /// True iff a profile does not explicitly contradict any requested sign.
     pub fn has_explicit_compat(&self, lits: &[u16]) -> bool {
-        if self.n_profiles == 0 {
-            return false;
-        }
-        for w in 0..self.n_words {
-            let mut bad = 0u64;
-            for &l in lits {
-                bad |= self.cols[lit_neg(l) as usize * self.n_words + w];
-            }
-            if (!bad & self.word_mask(w)) != 0 {
-                return true;
-            }
-        }
-        false
+        self.compatible::<false>(lits)
     }
 
-    /// True iff at least one profile matches all `lits` except `drop_i` AND does NOT
-    /// explicitly set `lit_neg(lits[drop_i])` (i.e. is explicitly 1-fact-away from `lits`).
-    #[inline]
+    /// True iff some deletion has a witness that does not explicitly
+    /// contradict the omitted sign. A full witness counts too.
     pub fn has_explicit_1miss_compat(&self, lits: &[u16]) -> bool {
-        if self.n_profiles == 0 || lits.is_empty() {
-            return false;
-        }
-        for drop_i in 0..lits.len() {
-            let neg_miss = lit_neg(lits[drop_i]) as usize;
-            for w in 0..self.n_words {
-                let mut m = self.word_mask(w) & !self.cols[neg_miss * self.n_words + w];
-                if m == 0 {
-                    continue;
-                }
-                for (j, &l) in lits.iter().enumerate() {
-                    if j != drop_i {
-                        m &= self.cols[l as usize * self.n_words + w];
-                        if m == 0 {
-                            break;
-                        }
-                    }
-                }
-                if m != 0 {
-                    return true;
-                }
-            }
-        }
-        false
+        self.compatible::<true>(lits)
     }
 
-    // The operator sweep tests millions of profiles per query. Intersect
-    // whole blocks before branching so the compiler can vectorize the
-    // common case of a query without a witness.
-    fn any_match_fixed<const N: usize>(&self, lits: [u16; N]) -> bool {
+    fn compatible<const ONE_DELETION: bool>(&self, lits: &[u16]) -> bool {
+        // Give the compiler a fixed number of columns in the hot loops.
+        match *lits {
+            [a, b] => self.compatible_fixed::<ONE_DELETION, 2>([a, b]),
+            [a, b, c] => self.compatible_fixed::<ONE_DELETION, 3>([a, b, c]),
+            [a, b, c, d] => self.compatible_fixed::<ONE_DELETION, 4>([a, b, c, d]),
+            [a, b, c, d, e] => self.compatible_fixed::<ONE_DELETION, 5>([a, b, c, d, e]),
+            [a, b, c, d, e, f] => self.compatible_fixed::<ONE_DELETION, 6>([a, b, c, d, e, f]),
+            _ => self.any_word(|w, mask| {
+                let cols = lits.iter().map(|&lit| {
+                    (
+                        self.col(lit as usize)[w],
+                        self.col(lit_neg(lit) as usize)[w],
+                    )
+                });
+                compatible_word::<ONE_DELETION>(mask, cols)
+            }),
+        }
+    }
+
+    fn compatible_fixed<const ONE_DELETION: bool, const N: usize>(&self, lits: [u16; N]) -> bool {
+        let cols = lits.map(|l| (self.col(l as usize), self.col(lit_neg(l) as usize)));
+        self.any_word(|w, mask| {
+            compatible_word::<ONE_DELETION>(mask, cols.iter().map(|&(yes, no)| (yes[w], no[w])))
+        })
+    }
+
+    // Intersect whole blocks before branching so the compiler can vectorize
+    // the common case of a query without a witness. Mask the last partial word.
+    #[inline]
+    fn any_word(&self, hits_in: impl Fn(usize, u64) -> u64) -> bool {
         const BLOCK: usize = 16;
-        let cols = lits.map(|lit| self.col(lit as usize));
         let full = (self.n_profiles / 64) / BLOCK * BLOCK;
         for start in (0..full).step_by(BLOCK) {
             let mut hits = 0;
             for w in start..start + BLOCK {
-                hits |= cols.iter().fold(u64::MAX, |m, col| m & col[w]);
+                hits |= hits_in(w, u64::MAX);
             }
             if hits != 0 {
                 return true;
             }
         }
-        (full..self.n_words).any(|w| cols.iter().fold(self.word_mask(w), |m, col| m & col[w]) != 0)
+        (full..self.n_words).any(|w| hits_in(w, self.word_mask(w)) != 0)
+    }
+
+    fn any_match_fixed<const N: usize>(&self, lits: [u16; N]) -> bool {
+        let cols = lits.map(|lit| self.col(lit as usize));
+        self.any_word(|w, mask| cols.iter().fold(mask, |m, col| m & col[w]))
     }
 
     /// Is there a profile recording every sign in the query?
@@ -396,6 +412,53 @@ impl ProfileColumns {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn compatibility_matches_direct_profiles_with_unknown_signs() {
+        let signed = [0, 3, 4, 7, 9, 10, 13];
+        for n in [0, 1, 63, 64, 65, 1023, 1024, 1025] {
+            // All early profiles record every opposite. The final profile
+            // has every possible combination of true, false and unknown.
+            let mut base = LitBits::new(14);
+            for &l in &signed {
+                base.set(lit_neg(l) as usize);
+            }
+            let mut cols = ProfileColumns::from_bitsets(14, std::iter::repeat_n(&base, n));
+            for state in 0..3usize.pow(signed.len() as u32) {
+                let mut code = state;
+                let mut row = LitBits::new(14);
+                for &l in &signed {
+                    let sign = code % 3;
+                    code /= 3;
+                    for (bit, present) in [(l, sign == 1), (lit_neg(l), sign == 2)] {
+                        if present {
+                            row.set(bit as usize);
+                        }
+                        if n != 0 {
+                            let w = bit as usize * cols.n_words + cols.n_words - 1;
+                            let flag = 1 << ((n - 1) % 64);
+                            if present {
+                                cols.cols[w] |= flag;
+                            } else {
+                                cols.cols[w] &= !flag;
+                            }
+                            cols.cols[w] |= !cols.word_mask(cols.n_words - 1);
+                        }
+                    }
+                }
+                for k in 0..=signed.len() {
+                    let q = &signed[..k];
+                    let ok = n > 0 && !row.contradicts_slice(q);
+                    let covered = q.iter().filter(|&&l| row.has(l as usize)).count();
+                    assert_eq!(cols.has_explicit_compat(q), ok);
+                    assert_eq!(
+                        cols.has_explicit_1miss_compat(q),
+                        ok && k > 0 && covered + 1 >= k
+                    );
+                }
+            }
+        }
+    }
 
     #[test]
     fn witness_search_handles_block_boundaries_and_padding() {
