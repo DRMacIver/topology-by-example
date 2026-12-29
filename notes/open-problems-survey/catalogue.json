@@ -71108,7 +71108,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 25(i), p. 393",
       "axioms_or_forcing_note": "ZFC open; Shakhmatov constructed a ZFC pseudocompact abelian group without convergent sequences, but universality across all groups in P is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under GCH. A bounded quotient and a matrix of characters on the kernel give a pseudocompact group topology without nontrivial convergent sequences. The ZFC question remains open.",
       "rank": 2397,
       "id": "TBE-OP-2397"
     },
@@ -95576,7 +95576,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 18(ii), p. 392",
       "axioms_or_forcing_note": "ZFC open; strengthens the corresponding problem for pseudocompactable abelian groups.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under GCH, even for a pseudocompactable abelian group and any divisible subgroup. At least one of the subgroup and the quotient then admits a pseudocompact Hausdorff group topology without nontrivial convergent sequences. The ZFC question remains open.",
       "rank": 3267,
       "id": "TBE-OP-3267"
     },
