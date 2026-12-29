@@ -154,6 +154,18 @@ The [three possible Lefschetz numbers](../spaces/permuted-power-bundle/results/l
 are $1$, $\chi(M)$ and $\chi(M)^{18}$. In particular the total space
 [has the fixed-point property](../spaces/permuted-power-bundle/fixed-point-property.md).
 
+Changing the base while retaining the fibre $M^{17}$ gives the
+[permuted power bundle over a reflected triangle pair](../spaces/reflected-power-bundle/index.md).
+Here [first homology vanishes](../spaces/reflected-power-bundle/trivial-first-homology.md)
+and [fifth homology contains an element of order three](../spaces/reflected-power-bundle/results/fifth-homology.md).
+The base is a [retract with a fixed-point-free homeomorphism](../spaces/reflected-power-bundle/results/motion.md).
+Composing the retraction, this homeomorphism and the inclusion gives
+a [continuous map without fixed points](../spaces/reflected-power-bundle/fixed-point-property.md).
+Yet every homeomorphism of the total space is
+[homotopic to the identity](../spaces/reflected-power-bundle/results/homeomorphisms.md)
+and hence [fixes a point](../spaces/reflected-power-bundle/homeomorphism-fixed-point-property.md)
+by the [nonvanishing of the Euler characteristic](../spaces/reflected-power-bundle/euler-characteristic-zero.md).
+
 ## Fixed points on H-spaces
 
 A compact connected CW-complex admitting an H-space structure has the

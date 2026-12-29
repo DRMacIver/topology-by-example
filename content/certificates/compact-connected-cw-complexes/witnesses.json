@@ -1552,6 +1552,10 @@
     {
       "recipe": "marked-triangle-cover",
       "pattern": "0000110000100001011"
+    },
+    {
+      "recipe": "reflected-power-bundle",
+      "pattern": "0000110001000001011"
     }
   ]
 }
