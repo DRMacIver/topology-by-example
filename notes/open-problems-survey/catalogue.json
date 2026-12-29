@@ -30349,7 +30349,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 12, p. 583",
       "axioms_or_forcing_note": "Open in ZFC; consistent examples exist under CH, MA, and small-cardinal hypotheses, while ZFC existence remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent in ZFC to the negation of TBE-OP-0735. A counterexample to productivity gives a single space with a bad power by labelling the factors in a first-countable countably compact space. Such an example exists under CH. Its existence in ZFC remains open.",
       "rank": 954,
       "id": "TBE-OP-0954"
     },

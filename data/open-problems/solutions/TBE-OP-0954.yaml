@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0954
+resolution: equivalent
+equivalent_to: TBE-OP-0735
+negated: true
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstCountablePower.equivalence
+points: 60
+notes: >-
+  A product of first-countable countably compact Hausdorff spaces is the continuous image of
+  a power of one first-countable countably compact regular Hausdorff space. Label the
+  factors by Gδ points of a well-order with a greatest element. Allow just the labelled
+  coordinate to vary at each point. The resulting space is sequentially compact with Gδ
+  points. This gives the equivalence in ZFC. The CH counterexample to productivity therefore
+  gives a single space with a bad power. The ZFC existence question remains open.
