@@ -9,6 +9,7 @@ public import TopologyByExample.Operators.CocountableExtensionGames
 public import TopologyByExample.Theorems.SectionGames
 import TopologyByExample.Theorems.GroupableClosedSubspaces
 import all TopologyByExample.Theorems.PointGames
+import TopologyByExample.Theorems.SaturatedSubspaces
 
 /-!
 # Extensions by uncountably many private copies of a space
@@ -396,84 +397,42 @@ theorem kcSpace_iff [Nonempty X] :
 
 /-! ### Compact saturated sets -/
 
-/-- Saturated subsets of a subspace are saturated in the whole space if each point outside the
-subspace is missed by a neighbourhood of each point inside. -/
-private theorem isSaturated_image {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    {f : Y → Z} (hf : IsEmbedding f)
-    (h : ∀ y z, (∀ U, IsOpen U → f y ∈ U → z ∈ U) → z ∈ range f) {S : Set Y}
-    (hS : IsSaturated S) : IsSaturated (f '' S) := by
-  rw [isSaturated_iff_forall_specLE] at hS ⊢
-  rintro _ ⟨y, hy, rfl⟩ z hz
-  rw [specLE_iff_forall_isOpen] at hz
-  obtain ⟨w, rfl⟩ := h y z hz
-  refine mem_image_of_mem f (hS y hy w (specLE_iff_forall_isOpen.mpr fun U hU hyU ↦ ?_))
-  obtain ⟨O, hO, rfl⟩ := hf.isInducing.isOpen_iff.mp hU
-  exact hz O hO hyU
-
-private theorem coherentSpace_of_embedding {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    [CoherentSpace Z] {f : Y → Z} (hf : IsEmbedding f)
-    (h : ∀ y z, (∀ U, IsOpen U → f y ∈ U → z ∈ U) → z ∈ range f) : CoherentSpace Y where
-  isCompact_inter K L hK hsK hL hsL := by
-    rw [hf.isCompact_iff, image_inter hf.injective]
-    exact CoherentSpace.isCompact_inter _ _ (hK.image hf.continuous) (isSaturated_image hf h hsK)
-      (hL.image hf.continuous) (isSaturated_image hf h hsL)
-
-private theorem wellFilteredSpace_of_embedding {Y Z : Type*} [TopologicalSpace Y]
-    [TopologicalSpace Z] [WellFilteredSpace Z] {f : Y → Z} (hf : IsEmbedding f)
-    (h : ∀ y z, (∀ U, IsOpen U → f y ∈ U → z ∈ U) → z ∈ range f) : WellFilteredSpace Y where
-  exists_subset_of_sInter_subset 𝒦 hne hd hK U hU hsub := by
-    obtain ⟨O, hO, rfl⟩ := hf.isInducing.isOpen_iff.mp hU
-    have hd' : DirectedOn (· ⊇ ·) (image f '' 𝒦) := by
-      rintro _ ⟨K, hK, rfl⟩ _ ⟨L, hL, rfl⟩
-      obtain ⟨M, hM, h1, h2⟩ := hd K hK L hL
-      exact ⟨_, mem_image_of_mem _ hM, image_mono h1, image_mono h2⟩
-    have hz (z) (hz : z ∈ ⋂₀ (image f '' 𝒦)) : z ∈ O := by
-      obtain ⟨K₀, hK₀⟩ := hne
-      obtain ⟨y, -, rfl⟩ := hz _ (mem_image_of_mem _ hK₀)
-      exact hsub fun K hK ↦ hf.injective.mem_set_image.mp (hz _ (mem_image_of_mem _ hK))
-    obtain ⟨_, ⟨K, hK𝒦, rfl⟩, hs⟩ := WellFilteredSpace.exists_subset_of_sInter_subset
-      (image f '' 𝒦) (hne.image _) hd' (forall_mem_image.mpr fun K hK' ↦
-        ⟨(hK K hK').1.image hf.continuous, isSaturated_image hf h (hK K hK').2⟩) O hO hz
-    exact ⟨K, hK𝒦, image_subset_iff.mp hs⟩
-
-private theorem range_of_specializes_incl (y : PrivateCocountableExtension X N)
-    (z : CocountableExtension X N) (h : ∀ U, IsOpen U → incl y ∈ U → z ∈ U) : z ∈ range incl := by
+private theorem saturated_range_incl :
+    IsSaturated (range (incl : PrivateCocountableExtension X N → CocountableExtension X N)) := by
+  apply isSaturated_range_iff.mpr
+  intro y z h
   obtain x | ⟨⟨_ | x, a⟩, n⟩ := z
   · exact ⟨base x, rfl⟩
-  · refine (h _ (CocountableExtension.isClopen_copy (none, a)).1.isOpen_compl ?_ (by simp)).elim
+  · refine (specLE_iff_forall_isOpen.mp h _
+      (CocountableExtension.isClopen_copy (none, a)).1.isOpen_compl ?_ (by simp)).elim
     cases y <;> simp [incl]
   · exact ⟨copy (x, a) n, rfl⟩
 
-private theorem range_of_specializes_base (x : X) (z : PrivateCocountableExtension X N)
-    (h : ∀ U, IsOpen U → base x ∈ U → z ∈ U) :
-    z ∈ range (base : X → PrivateCocountableExtension X N) := by
-  cases z with
-  | base y => exact ⟨y, rfl⟩
-  | copy j n =>
-    exact (h _ (isClosed_copies (countable_singleton j)).isOpen_compl (by simp) (by simp)).elim
-
-private theorem range_of_specializes_copy (j : X × I) (n : N) (z : PrivateCocountableExtension X N)
-    (h : ∀ U, IsOpen U → copy j n ∈ U → z ∈ U) :
-    z ∈ range (copy j : N → PrivateCocountableExtension X N) :=
-  h _ (isOpenEmbedding_copy j).isOpen_range (mem_range_self n)
+private theorem saturated_range_base :
+    IsSaturated (range (base : X → PrivateCocountableExtension X N)) := by
+  apply isSaturated_range_iff.mpr
+  rintro x (y | ⟨j, n⟩) h
+  · exact mem_range_self y
+  · exact (specLE_iff_forall_isOpen.mp h _
+      (isClosed_copies (countable_singleton j)).isOpen_compl (by simp) (by simp)).elim
 
 theorem coherentSpace_iff [Nonempty X] :
     CoherentSpace (PrivateCocountableExtension X N) ↔ CoherentSpace X ∧ CoherentSpace N := by
-  have hc := isClosedEmbedding_copy (N := N) (Classical.arbitrary X, I₀)
-  refine ⟨fun _ ↦ ⟨coherentSpace_of_embedding
-    (isClosedEmbedding_base (X := X) (N := N)).isEmbedding range_of_specializes_base,
-    coherentSpace_of_embedding hc.isEmbedding (range_of_specializes_copy _)⟩, fun h ↦ ?_⟩
+  have hc := isOpenEmbedding_copy (N := N) (Classical.arbitrary X, I₀)
+  refine ⟨fun _ ↦ ⟨CoherentSpace.of_saturated_range
+    (isClosedEmbedding_base (X := X) (N := N)).isInducing saturated_range_base,
+    CoherentSpace.of_isOpenEmbedding hc⟩, fun h ↦ ?_⟩
   have := CocountableExtension.coherentSpace_iff.mpr h
-  exact coherentSpace_of_embedding isClosedEmbedding_incl.isEmbedding range_of_specializes_incl
+  exact CoherentSpace.of_saturated_range isClosedEmbedding_incl.isInducing saturated_range_incl
 
 theorem wellFilteredSpace_iff [Nonempty X] : WellFilteredSpace (PrivateCocountableExtension X N) ↔
     WellFilteredSpace X ∧ WellFilteredSpace N := by
-  have hc := isClosedEmbedding_copy (N := N) (Classical.arbitrary X, I₀)
-  refine ⟨fun _ ↦ ⟨wellFilteredSpace_of_embedding
-    (isClosedEmbedding_base (X := X) (N := N)).isEmbedding range_of_specializes_base,
-    wellFilteredSpace_of_embedding hc.isEmbedding (range_of_specializes_copy _)⟩, fun h ↦ ?_⟩
+  have hc := isOpenEmbedding_copy (N := N) (Classical.arbitrary X, I₀)
+  refine ⟨fun _ ↦ ⟨WellFilteredSpace.of_saturated_range
+    (isClosedEmbedding_base (X := X) (N := N)).isInducing saturated_range_base,
+    WellFilteredSpace.of_isOpenEmbedding hc⟩, fun h ↦ ?_⟩
   have := CocountableExtension.wellFilteredSpace_iff.mpr h
-  exact wellFilteredSpace_of_embedding isClosedEmbedding_incl.isEmbedding range_of_specializes_incl
+  exact WellFilteredSpace.of_saturated_range isClosedEmbedding_incl.isInducing saturated_range_incl
 
 /-! ### Regular open sets, the Baire property and local compactness -/
 
