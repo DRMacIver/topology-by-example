@@ -5,8 +5,8 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
+import Mathlib.Algebra.Group.Equiv.Basic
 import Mathlib.Basic.Countable.Basic
-import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.EquivFin
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Data
 import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Integers
@@ -20,10 +20,9 @@ The graph determines the integer coordinate on each fibre up to translation
 and reflection. Transposition edges force a common slope on all fibres.
 
 The graph and the classification of its automorphisms are adapted from Evgenii Pavlov's
-`HomeomorphismProfilesPart04`, written by
-Antigravity (Google's Gemini 4 Neon) working under their direction.
-The arguments for translation, connectedness and integer walks were rewritten
-to use the shared lemmas.
+`HomeomorphismProfilesPart04`, written by Antigravity (Google's Gemini 4 Neon) working under
+their direction. The arguments for translation, connectedness, integer walks and excluding
+unwanted automorphisms were rewritten to use the shared lemmas.
 
 This file was factored out and revised by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
@@ -370,13 +369,7 @@ private theorem s3Int_aut_classify (f : S3IntG ≃ S3IntG)
       rw [hsnd, hσs]
     have hbase : (f (1, 1)).2 = 1 ∧ sOf 1 = sOf 1 :=
       ⟨by change (f 1).2 = 1; rw [h1]; rfl, rfl⟩
-    intro σ
-    obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
-    induction l using List.reverseRecOn with
-    | nil => exact hbase
-    | append_singleton l τ ih =>
-      rw [List.prod_append, List.prod_singleton]
-      exact hstep_t l.prod τ (hl τ (by simp)) (ih fun a ha ↦ hl a (by simp [ha]))
+    exact s3_induction hbase hstep_t
   let αFun : S3 → S3 := fun σ ↦ (f (σ, 1)).1
   have hα_inj : Injective αFun := fun σ₁ σ₂ h ↦ by
     have heq : f (σ₁, 1) = f (σ₂, 1) :=
@@ -394,13 +387,16 @@ private theorem s3Int_aut_classify (f : S3IntG ≃ S3IntG)
     simp only [hne, decide_false, Bool.false_eq_true, ↓reduceIte]
     exact Multiplicative.toAdd.injective (by simp)
 
-private theorem s3Int_central :
-    HasCentralTranslates s3IntIsGen {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} := by
-  refine int_central.prod ?_ (fun _ hp ↦ hp.2)
-  rintro p (⟨_, hg⟩ | ⟨_, h | h⟩)
+private theorem s3Int_proj (p : S3IntG) :
+    s3IntIsGen p → p.2 = 1 ∨ intIsGen p.2 := by
+  rintro (⟨_, hg⟩ | ⟨_, h | h⟩)
   · exact Or.inr hg
   · exact Or.inl (Multiplicative.toAdd.injective h)
   · exact Or.inr h
+
+private theorem s3Int_central :
+    HasCentralTranslates s3IntIsGen {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} :=
+  int_central.prod s3Int_proj (fun _ hp ↦ hp.2)
 
 private def s3IntGraphData : RegularGraphData where
   G := S3IntG
@@ -416,22 +412,8 @@ private def s3IntGraphData : RegularGraphData where
     · exact ht.1 rfl
   gen_inv := fun _ h ↦ s3IntIsGen_inv h
   gen_conj := s3IntIsGen_conj
-  connected := fun P hP x y ↦ by
-    have hz : ∀ (σ : S3) (z : IntG), P (σ, z) ↔ P (σ, 1) := by
-      intro σ z
-      refine int_connected (fun w ↦ P (σ, w)) ?_ z 1
-      exact fun a b h ↦ hP _ _ (Or.inl ⟨inv_mul_cancel σ, h⟩)
-    have hs3 : ∀ σ : S3, P (σ, 1) ↔ P (1, 1) := by
-      intro σ
-      obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
-      induction l using List.reverseRecOn with
-      | nil => rfl
-      | append_singleton l τ ih =>
-        rw [List.prod_append, List.prod_singleton]
-        have he : s3IntIsGen ((l.prod, (1 : IntG))⁻¹ * (l.prod * τ, 1)) :=
-          Or.inr ⟨by simpa using hl τ (by simp), Or.inl (by simp)⟩
-        exact (hP _ _ he).symm.trans (ih fun a ha ↦ hl a (by simp [ha]))
-    exact ((hz x.1 x.2).trans (hs3 x.1)).trans ((hz y.1 y.2).trans (hs3 y.1)).symm
+  connected := s3_connected_prod (S := intIsGen) int_connected
+    (fun _ h ↦ Or.inl ⟨rfl, h⟩) (fun _ h ↦ Or.inr ⟨h, Or.inl rfl⟩)
   Reserved := {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1}
   one_not_reserved := fun h ↦ h.1 rfl
   avoid_pair := s3Int_central.avoid_pair
@@ -449,62 +431,12 @@ private def s3IntGraphData : RegularGraphData where
       apply hne
       exact Equiv.ext fun ⟨σ, z⟩ ↦ by simpa only [Equiv.refl_apply, hst, ↓reduceIte] using hα σ z
     exact ⟨⟨(α, s), hα1, hor⟩, hα⟩
-  kill_step := fun k D T ↦ by
-    let B : ℤ := (((D.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) +
-      (((T.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) + 10
-    have hσ_ex : ∃ σ₀ : S3, k.val.2 = false ∨ k.val.1 σ₀ ≠ σ₀ := by
-      rcases k.property.2 with hαne | hs
-      · by_contra! hall
-        exact hαne (Equiv.ext fun σ ↦ (hall σ).2)
-      · exact ⟨1, Or.inl hs⟩
-    obtain ⟨σ₀, hσ₀⟩ := hσ_ex
-    let w : S3IntG := (σ₀, Multiplicative.ofAdd B)
-    let v0 : S3IntG := (k.val.1 σ₀,
-      if k.val.2 then Multiplicative.ofAdd B else (Multiplicative.ofAdd B)⁻¹)
-    refine ⟨w, {v0}, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro t ht hm
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * w).2 = Multiplicative.toAdd t.2 + B := by
-        simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, w]
-      omega
-    · intro t ht hr
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * w).2 = 0 := by rw [hr.2]; rfl
-      simp only [w, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-    · intro t ht d hd hg
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      rcases hg with ⟨_, h | h⟩ | ⟨_, h | h | h⟩ <;>
-        simp only [w, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · intro v hv hm
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have h1 : (Multiplicative.toAdd v0.2).natAbs = B.natAbs := by
-        dsimp only [v0]; split_ifs <;> simp
-      omega
-    · intro v hv t ht hvt
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 := congrArg Prod.fst hvt
-      have h2 := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) hvt
-      rcases hσ₀ with hfalse | hαne
-      · exfalso
-        simp only [v0, w, hfalse, Bool.false_eq_true, ↓reduceIte, Prod.snd_mul,
-          toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-        omega
-      · cases hs : k.val.2
-        · exfalso
-          simp only [v0, w, hs, Bool.false_eq_true, ↓reduceIte, Prod.snd_mul,
-            toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-          omega
-        · simp only [v0, w, hs, ↓reduceIte, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h2
-          have ht2 : t.2 = 1 := Multiplicative.toAdd.injective (by
-            change Multiplicative.toAdd t.2 = 0; omega)
-          refine ⟨fun ht1 ↦ hαne (by simpa [v0, w, ht1] using h1), ht2⟩
-    · intro f hf
-      rw [Finset.mem_singleton]
-      exact hf σ₀ (Multiplicative.ofAdd B)
+  kill_step := by
+    rintro ⟨⟨α, b⟩, _, h⟩
+    cases b
+    · exact int_central.kill_prod s3Int_proj α (Equiv.inv IntG) (.inr int_exclude_inv)
+    · exact int_central.kill_prod s3Int_proj α (Equiv.refl IntG)
+        (.inl ⟨h.resolve_right (by simp), rfl⟩)
 
 /-- A nonabelian, non-torsion example for the thin contact topology. -/
 public theorem exists_perm_integer_graph :

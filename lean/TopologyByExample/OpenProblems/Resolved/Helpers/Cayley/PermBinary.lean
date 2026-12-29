@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov, David R. MacIver
 module
 
 import Mathlib.Basic.Countable.Basic
-import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Fintype.EquivFin
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
@@ -27,7 +26,7 @@ reserved points project to the identity.
 The graph and the classification of its automorphisms are adapted from Evgenii Pavlov's
 `HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`, written by
 Antigravity (Google's Gemini 4 Neon) working under their direction. The arguments for
-translation, for connectedness along the Boolean factor and for excluding unwanted
+translation, for connectedness and for excluding unwanted
 automorphisms were rewritten to use the shared lemmas.
 
 This file was factored out and revised by Codex (OpenAI's AI model) working under the
@@ -613,13 +612,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
         exact eq_mul_of_inv_mul_eq h'
       rw [heq]; simp only [Prod.snd_mul, hσ2, mul_one]
     have hbase : (f (1, 1)).2 = 1 := by change (f 1).2 = 1; rw [h1]; rfl
-    intro σ
-    obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
-    induction l using List.reverseRecOn with
-    | nil => exact hbase
-    | append_singleton l τ ih =>
-      rw [List.prod_append, List.prod_singleton]
-      exact hstep_t l.prod τ (hl τ (by simp)) (ih fun a ha ↦ hl a (by simp [ha]))
+    exact s3_induction hbase hstep_t
   let αFun : S3 → S3 := fun σ ↦ (f (σ, 1)).1
   have hα_inj : Injective αFun := fun σ₁ σ₂ h ↦ by
     have heq : f (σ₁, 1) = f (σ₂, 1) := Prod.ext h ((hs3_pres σ₁).trans (hs3_pres σ₂).symm)
@@ -657,22 +650,8 @@ private def s3z2GraphData : RegularGraphData where
     · exact ht.1 rfl
   gen_inv := fun _ h ↦ s3z2IsGen_inv h
   gen_conj := s3z2IsGen_conj
-  connected := fun P hP x y ↦ by
-    have hz2 : ∀ (σ : S3) (v : Z2G), P (σ, v) ↔ P (σ, 1) := by
-      intro σ v
-      refine z2_connected (fun w ↦ P (σ, w)) ?_ v 1
-      exact fun a b h ↦ hP _ _ (Or.inl ⟨inv_mul_cancel σ, h⟩)
-    have hs3 : ∀ σ : S3, P (σ, 1) ↔ P (1, 1) := by
-      intro σ
-      obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
-      induction l using List.reverseRecOn with
-      | nil => rfl
-      | append_singleton l τ ih =>
-        rw [List.prod_append, List.prod_singleton]
-        have he : s3z2IsGen ((l.prod, (1 : Z2G))⁻¹ * (l.prod * τ, 1)) := by
-          right; exact ⟨by simpa using hl τ (by simp), Or.inl (by simp)⟩
-        exact (hP _ _ he).symm.trans (ih fun a ha ↦ hl a (by simp [ha]))
-    exact ((hz2 x.1 x.2).trans (hs3 x.1)).trans ((hz2 y.1 y.2).trans (hs3 y.1)).symm
+  connected := s3_connected_prod (S := fun g : Z2G ↦ z2IsGenA (Multiplicative.toAdd g)) z2_connected
+    (fun _ h ↦ Or.inl ⟨rfl, h⟩) (fun _ h ↦ Or.inr ⟨h, Or.inl rfl⟩)
   Reserved := {p : S3Z2G | p.1 ≠ 1 ∧ p.2 = 1}
   one_not_reserved := fun h ↦ h.1 rfl
   avoid_pair := s3z2_central.avoid_pair
@@ -686,38 +665,8 @@ private def s3z2GraphData : RegularGraphData where
       intro heq; subst heq; apply hne
       exact Equiv.ext fun ⟨σ, v⟩ ↦ hα σ v
     exact ⟨⟨α, hα1, hαne⟩, hα⟩
-  kill_step := fun α D T ↦ by
-    have hne : ∃ σ₀ : S3, α.val σ₀ ≠ σ₀ := by
-      by_contra! hall
-      exact α.property.2 (Equiv.ext hall)
-    obtain ⟨σ₀, hσ₀⟩ := hne
-    let E := insert 1 (D.image Prod.snd)
-    let U := insert 1 (T.image Prod.snd)
-    obtain ⟨w, hw, -, he⟩ := z2_central.avoid_pt E U
-    have hd (d) (h : d ∈ D) : d.2 ∈ E :=
-      Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ h)
-    have ht (t) (h : t ∈ T) : t.2 ∈ U :=
-      Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ h)
-    refine ⟨(σ₀, w), {(α.val σ₀, w)}, fun t h h' ↦ hw _ (ht _ h) (hd _ h'), ?_, ?_, ?_, ?_,
-      fun f hf ↦ Finset.mem_singleton.mpr (hf σ₀ w)⟩
-    · intro t h hr
-      apply hw _ (ht t h)
-      change (t * (σ₀, w)).2 ∈ E
-      rw [hr.2]
-      exact Finset.mem_insert_self ..
-    · intro t h d h' hg
-      rcases s3z2_proj _ hg with heq | hgen
-      · exact hw _ (ht t h) ((inv_mul_eq_one.mp heq : d.2 = t.2 * w) ▸ hd d h')
-      · exact he _ (ht t h) _ (hd d h') hgen
-    · intro v hv hm
-      obtain rfl := Finset.mem_singleton.mp hv
-      exact hw 1 (Finset.mem_insert_self ..) (by rw [one_mul]; exact hd _ hm)
-    · intro v hv t _ hvt
-      obtain rfl := Finset.mem_singleton.mp hv
-      have h1 : α.val σ₀ = t.1 * σ₀ := congrArg Prod.fst hvt
-      have h2 : w = t.2 * w := congrArg Prod.snd hvt
-      exact ⟨fun ht1 ↦ hσ₀ (by rw [h1, ht1, one_mul]), mul_right_cancel
-        (h2.symm.trans (one_mul w).symm)⟩
+  kill_step := fun α ↦ z2_central.kill_prod s3z2_proj α.val (Equiv.refl Z2G)
+    (.inl ⟨α.property.2, rfl⟩)
 
 /-- A nonabelian torsion example for both contact topologies. -/
 public theorem exists_perm_binary_graph :

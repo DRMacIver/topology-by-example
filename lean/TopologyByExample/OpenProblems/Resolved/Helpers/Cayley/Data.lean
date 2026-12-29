@@ -23,7 +23,8 @@ The structure `RegularGraphData` and the conditions `CanExclude` and `HasEscapin
 adapted from Evgenii Pavlov's `HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`,
 written by Antigravity (Google's Gemini 4 Neon) working under their direction. The central
 translation property and its consequences, including the exclusion of inversion, replace
-separate calculations in those files.
+separate calculations in those files. The exclusion of a product of permutations generalises
+their arguments for the two products with the symmetric group.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -214,6 +215,58 @@ public theorem prod {A : Type} [Group A] (h : HasCentralTranslates P R)
     · have : d.2 = t.2 * w := inv_mul_eq_one.mp he
       exact hne (this ▸ hD d hd)
     · exact hP d.2 (hD d hd) hp
+
+/-- Exclude a product of permutations by looking at the second coordinate.
+If only the first factor moves, a coincidence with a translate forces the
+translation to be a nonidentity element of the first factor, hence reserved. -/
+public theorem kill_prod {A : Type} [Group A] (h : HasCentralTranslates P ∅)
+    {Q : A × G → Prop} (hQ : ∀ p, Q p → p.2 = 1 ∨ P p.2) (α : A ≃ A) (β : G ≃ G)
+    (hm : (α ≠ Equiv.refl A ∧ β = Equiv.refl G) ∨
+      CanExclude P ∅ (fun f ↦ ∀ x, f x = β x)) :
+    CanExclude Q {p | p.1 ≠ 1 ∧ p.2 = 1}
+      (fun f ↦ ∀ σ x, f (σ, x) = (α σ, β x)) := by
+  classical
+  intro D T
+  let E := insert 1 (D.image Prod.snd)
+  let U := insert 1 (T.image Prod.snd)
+  have hd (d) (h : d ∈ D) : d.2 ∈ E :=
+    Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ h)
+  have ht (t) (h : t ∈ T) : t.2 ∈ U :=
+    Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ h)
+  obtain ⟨σ, w, hw, he, hβ, hσ⟩ : ∃ (σ : A) (w : G),
+      (∀ t ∈ U, t * w ∉ E) ∧ (∀ t ∈ U, ∀ d ∈ E, ¬P (d⁻¹ * (t * w))) ∧
+      β w ∉ E ∧ (∀ t ∈ U, β w = t * w → α σ ≠ σ ∧ t = 1) := by
+    rcases hm with ⟨hα, rfl⟩ | hk
+    · obtain ⟨σ, hs⟩ : ∃ σ, α σ ≠ σ := by
+        by_contra! he
+        exact hα (Equiv.ext he)
+      obtain ⟨w, hw, -, he⟩ := h.avoid_pt E U
+      refine ⟨σ, w, hw, he, ?_, fun t _ htw ↦ ⟨hs, ?_⟩⟩
+      · simpa using hw 1 (Finset.mem_insert_self ..)
+      · exact mul_right_cancel (htw.symm.trans (one_mul w).symm)
+    · obtain ⟨w, C, hw, -, he, hc, hsep, hf⟩ := hk E U
+      have hw' := hf β (fun _ ↦ rfl)
+      exact ⟨1, w, hw, he, hc _ hw',
+        fun t h h' ↦ (Set.notMem_empty _ (hsep _ hw' t h h')).elim⟩
+  refine ⟨(σ, w), {(α σ, β w)}, fun t h h' ↦ hw _ (ht _ h) (hd _ h'), ?_, ?_, ?_, ?_,
+    fun f hf ↦ Finset.mem_singleton.mpr (hf σ w)⟩
+  · intro t h hr
+    apply hw _ (ht t h)
+    change (t * (σ, w)).2 ∈ E
+    rw [hr.2]
+    exact Finset.mem_insert_self ..
+  · intro t h d h' hg
+    rcases hQ _ hg with heq | hgen
+    · exact hw _ (ht t h) ((inv_mul_eq_one.mp heq : d.2 = t.2 * w) ▸ hd d h')
+    · exact he _ (ht t h) _ (hd d h') hgen
+  · intro v hv hm
+    obtain rfl := Finset.mem_singleton.mp hv
+    exact hβ (hd _ hm)
+  · intro v hv t h hvt
+    obtain rfl := Finset.mem_singleton.mp hv
+    have h1 : α σ = t.1 * σ := congrArg Prod.fst hvt
+    obtain ⟨hne, heq⟩ := hσ _ (ht t h) (congrArg Prod.snd hvt)
+    exact ⟨fun ht1 ↦ hne (by rw [h1, ht1, one_mul]), heq⟩
 
 end HasCentralTranslates
 
