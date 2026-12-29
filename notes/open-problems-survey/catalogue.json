@@ -119231,9 +119231,9 @@
         "T. Banakh"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.5, p. 660",
+      "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 3.5, p. 659",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Yes in ZFC. In the plank (ω₁+1) × (ω₂+1) keep the corner and delete the rest of the right edge.",
       "rank": 4109,
       "id": "TBE-OP-4115"
     },
