@@ -222,11 +222,12 @@ $K ⇒ ¬I$. The last column counts how many of the proposals involve only the f
 
 **My strongest candidate is $I ⇒ ¬Al$.** Here $I$ is Šapirovskiĭ's trilemma
 and $Al$ is the implication from $α₂$ to $α₁$. The
-[Lean argument](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
-gives a restriction on any counterexample,
+[splitting bounds](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
+and the [countable subset argument](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/CountableSubsets.lean)
+give restrictions on any counterexample. In particular,
 
 $$
-\aleph_\omega < \mathfrak s < \mathfrak b = \mathfrak d \le \mathfrak c,
+\aleph_\omega < \mathfrak s < \mathfrak b = \mathfrak d < \mathfrak c,
 \qquad
 \operatorname{cof}([\mathfrak s]^{\aleph_0},\subseteq) > \mathfrak s.
 $$
@@ -239,6 +240,56 @@ subsets of $\mathfrak s$, in particular if $\mathfrak s < \aleph_\omega$.
 Equality with $\aleph_\omega$ is impossible. A countable product of sequentially
 compact Cantor cubes is sequentially compact, so a countable sum of cardinals
 below $\mathfrak s$ stays below $\mathfrak s$.
+
+The strict upper bound on $\mathfrak d$ comes from a stronger restriction.
+For **some** $\kappa<\mathfrak b$ a family cofinal among the countable
+subsets of $\kappa$ must have size **strictly above** $\mathfrak b$.
+There are at most $\mathfrak c$ countable subsets, so this implies
+$\mathfrak b<\mathfrak c$.
+
+To see the restriction, first assume just $Al$, and take any set $X$
+of cardinality less than $\mathfrak b$. In any list of $\mathfrak b$
+countable subsets of $X$, one countable set contains $\mathfrak b$
+entries. Here is the [matrix argument](../../lean/TopologyByExample/Theorems/UniverseProperties/AlphaMatrices.lean).
+Suppose the conclusion fails. Discard the fewer than $\mathfrak b$ empty
+entries. Represent elements of $X$ by binary sequences and write each
+remaining entry as an infinite binary matrix, one row per element,
+repeating rows if necessary.
+
+Number the finite square binary matrices. To each infinite matrix assign
+a graph on the naturals whose value at $n$ is an index $k≥n$ of a square
+truncation. Choose these values above the corresponding terms of an
+unbounded family of $\mathfrak b$ functions. Isolate all pairs $(n,k)$
+and give the extra point neighbourhoods missing finitely many graphs
+and finitely many points. This space fails $\alpha_1$, since a convergent
+set containing almost all of each column would give a common eventual
+bound for the graphs.
+
+For $\alpha_2$, take countably many infinite sets of pairs each meeting
+every graph only finitely. In each set choose a sequence of distinct pairs
+whose matrices, extended by zero, converge entrywise. Only countably many
+elements of $X$ occur as rows of the limits. Hence fewer than $\mathfrak b$
+graphs have all their rows among these elements. For any other element
+$x$ of $X$ and any row $r$, consider the pairs $n≤k$ whose matrix of index
+$k$ agrees with $x$ in row $r$ as far as the matrix extends. Each sequence
+contains only finitely many such pairs. A fixed bit eventually distinguishes
+the rows, and only finitely many pairs with $n≤k$ have matrices too small
+to see the bit. Each remaining graph lies in one of these sets of pairs.
+There are fewer than $\mathfrak b$ such tests. Bound the last exceptions
+for all tests and exceptional graphs by one function on the sequence
+indices, up to finitely many indices for each test or graph. Removing the
+indicated finite initial segments leaves a union converging to the extra point.
+
+Consequently the [cofinality cannot equal $\mathfrak b$](../../lean/TopologyByExample/Theorems/UniverseProperties/AlphaCofinality.lean).
+Given a cofinal list of that length with no smaller cofinal subfamily,
+choose at each step a countable set contained in no earlier entry. Each
+countable set contains fewer than $\mathfrak b$ of the choices, a contradiction.
+If all these cofinalities were at most $\mathfrak b$, they would therefore
+all be smaller. Starting at $\mathfrak s$, [close under these cofinalities](../../lean/TopologyByExample/Theorems/UniverseProperties/CofinalClosure.lean)
+for $\omega_1$ steps. Regularity keeps the size below $\mathfrak b$, and every
+countable subset of the union is covered at some stage. This gives a cardinal
+$\mathfrak s≤\lambda<\mathfrak b$ with a cofinal family of its own size,
+contradicting $I$ by the splitting tower.
 
 There is a further consequence outside this Lean argument. By the covering result
 discussed by [Hart, *Efimov's Problem*, §3](https://fa.ewi.tudelft.nl/~hart/37/publications/the_papers/efimov.pdf#page=4),
