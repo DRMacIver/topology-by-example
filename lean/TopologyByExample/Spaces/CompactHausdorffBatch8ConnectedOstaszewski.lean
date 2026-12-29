@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.ParacompactScattered
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.AnnulusMap
 import TopologyByExample.Theorems.IrreducibleBetween
 import TopologyByExample.Theorems.ProductBoxes
 
@@ -232,152 +233,6 @@ private theorem exists_pos_distBelow_subset_of_isOpen {α : StageOrd} (hα : ⊥
     exact not_lt.2 (hzMin hyW) hy
   · rw [not_nonempty_iff_eq_empty, compl_empty_iff] at hne
     refine ⟨1, zero_lt_one, fun _ _ ↦ by rw [hne]; trivial⟩
-
-/-! ### Continuous piecewise-linear annulus map on `(0, ∞)` -/
-
-/-- Clamped linear interpolation from `(x₀, y₀)` to `(x₁, y₁)` valued in `[0, 1]`. -/
-private def lerpUnitI (x₀ x₁ : ℝ) (y₀ y₁ : UnitI) (t : ℝ) : UnitI :=
-  let lam : ℝ := max 0 (min 1 ((t - x₀) / (x₁ - x₀)))
-  ⟨(1 - lam) * (y₀ : ℝ) + lam * (y₁ : ℝ), by
-    have h0 : 0 ≤ lam := le_max_left _ _
-    have h1 : lam ≤ 1 := max_le zero_le_one (min_le_left _ _)
-    constructor
-    · nlinarith [y₀.property.1, y₁.property.1]
-    · nlinarith [y₀.property.2, y₁.property.2]⟩
-
-private theorem continuous_lerpUnitI (x₀ x₁ : ℝ) (y₀ y₁ : UnitI) :
-    Continuous (lerpUnitI x₀ x₁ y₀ y₁) := by
-  refine Continuous.subtype_mk ?_ _
-  have hlam : Continuous (fun t : ℝ ↦ max 0 (min 1 ((t - x₀) / (x₁ - x₀)))) :=
-    continuous_const.max (continuous_const.min ((continuous_id.sub continuous_const).div_const _))
-  exact ((continuous_const.sub hlam).mul continuous_const).add (hlam.mul continuous_const)
-
-private theorem lerpUnitI_of_le {x₀ x₁ : ℝ} (hx : x₀ < x₁) (y₀ y₁ : UnitI) {t : ℝ} (ht : t ≤ x₀) :
-    lerpUnitI x₀ x₁ y₀ y₁ t = y₀ := by
-  apply Subtype.ext
-  dsimp only [lerpUnitI]
-  have hdiv : (t - x₀) / (x₁ - x₀) ≤ 0 := div_nonpos_of_nonpos_of_nonneg (by linarith) (by linarith)
-  have hmin : min (1 : ℝ) ((t - x₀) / (x₁ - x₀)) ≤ 0 := (min_le_right _ _).trans hdiv
-  rw [max_eq_left hmin]
-  ring
-
-private theorem lerpUnitI_of_ge {x₀ x₁ : ℝ} (hx : x₀ < x₁) (y₀ y₁ : UnitI) {t : ℝ} (ht : x₁ ≤ t) :
-    lerpUnitI x₀ x₁ y₀ y₁ t = y₁ := by
-  apply Subtype.ext
-  dsimp only [lerpUnitI]
-  have hdiv : 1 ≤ (t - x₀) / (x₁ - x₀) := (one_le_div (by linarith)).2 (by linarith)
-  rw [min_eq_left hdiv, max_eq_right zero_le_one]
-  ring
-
-/-- Piecewise-linear function on `(0, ∞)` equal to `v r` on every annulus `[a r, b r]` and linearly
-interpolating on each gap `[b (r + 1), a r]`. -/
-private def annulusMap (a b : ℕ → ℝ) (v : ℕ → UnitI) (t : ℝ) : UnitI := by
-  classical
-  exact if b 0 ≤ t then v 0
-  else if h : ∃ r : ℕ, b (r + 1) < t then
-    let r := Nat.find h
-    lerpUnitI (b (r + 1)) (a r) (v (r + 1)) (v r) t
-  else v 0
-
-private theorem seq_anti_of_step {a b : ℕ → ℝ}
-    (hab : ∀ r, a r < b r) (hba : ∀ r, b (r + 1) < a r) :
-    StrictAnti b :=
-  strictAnti_nat_of_succ_lt fun r ↦ (hba r).trans (hab r)
-
-private theorem exists_lt_of_le_half_pow {b : ℕ → ℝ} (hb_le : ∀ r, b r ≤ (1 / 2 : ℝ) ^ r)
-    {t : ℝ} (ht : 0 < t) : ∃ r : ℕ, b r < t := by
-  obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one ht (by norm_num : (1 / 2 : ℝ) < 1)
-  exact ⟨r, (hb_le r).trans_lt hr⟩
-
-private theorem annulusMap_eq_of_mem_Icc {a b : ℕ → ℝ} {v : ℕ → UnitI}
-    (hab : ∀ r, a r < b r) (hba : ∀ r, b (r + 1) < a r)
-    {r : ℕ} {t : ℝ} (hat : a r ≤ t) (htb : t ≤ b r) :
-    annulusMap a b v t = v r := by
-  classical
-  have hbAnti : StrictAnti b := seq_anti_of_step hab hba
-  dsimp only [annulusMap]
-  by_cases h0 : b 0 ≤ t
-  · have hr0 : r = 0 := by
-      by_contra hne
-      have hlt : b r < b 0 := hbAnti (Nat.pos_of_ne_zero hne)
-      linarith
-    subst hr0
-    simp only [h0, ↓reduceIte]
-  · simp only [h0, ↓reduceIte]
-    have hex : ∃ k : ℕ, b (k + 1) < t := ⟨r, (hba r).trans_le hat⟩
-    rw [dite_eq_left_of_eq_true (eq_true hex)]
-    have hfind : Nat.find hex = r := by
-      apply le_antisymm
-      · exact Nat.find_min' hex ((hba r).trans_le hat)
-      · by_contra hlt
-        push Not at hlt
-        have hspec : b (Nat.find hex + 1) < t := Nat.find_spec hex
-        have hle : Nat.find hex + 1 ≤ r := hlt
-        have hbge : b r ≤ b (Nat.find hex + 1) := hbAnti.antitone hle
-        linarith
-    rw [hfind]
-    exact lerpUnitI_of_ge (hba r) (v (r + 1)) (v r) hat
-
-private theorem annulusMap_eq_of_gt_a0 {a b : ℕ → ℝ} {v : ℕ → UnitI}
-    (hab : ∀ r, a r < b r) (hba : ∀ r, b (r + 1) < a r)
-    {t : ℝ} (ht : a 0 < t) :
-    annulusMap a b v t = v 0 := by
-  by_cases h0 : b 0 ≤ t
-  · classical
-    dsimp only [annulusMap]
-    simp only [h0, ↓reduceIte]
-  · exact annulusMap_eq_of_mem_Icc hab hba ht.le (le_of_not_ge h0)
-
-private theorem annulusMap_eq_lerp_of_mem_Ioo {a b : ℕ → ℝ} {v : ℕ → UnitI}
-    (hab : ∀ r, a r < b r) (hba : ∀ r, b (r + 1) < a r)
-    {r : ℕ} {t : ℝ} (ht1 : a (r + 1) < t) (ht2 : t < b r) :
-    annulusMap a b v t = lerpUnitI (b (r + 1)) (a r) (v (r + 1)) (v r) t := by
-  classical
-  have hbAnti : StrictAnti b := seq_anti_of_step hab hba
-  by_cases hle : t ≤ b (r + 1)
-  · rw [annulusMap_eq_of_mem_Icc hab hba ht1.le hle,
-      lerpUnitI_of_le (hba r) (v (r + 1)) (v r) hle]
-  · push Not at hle
-    have hnot0 : ¬ b 0 ≤ t := not_le.2 (ht2.trans_le (hbAnti.antitone (Nat.zero_le r)))
-    dsimp only [annulusMap]
-    simp only [hnot0, ↓reduceIte]
-    have hex : ∃ k : ℕ, b (k + 1) < t := ⟨r, hle⟩
-    rw [dite_eq_left_of_eq_true (eq_true hex)]
-    have hfind : Nat.find hex = r := by
-      apply le_antisymm
-      · exact Nat.find_min' hex hle
-      · by_contra hlt
-        push Not at hlt
-        have hspec : b (Nat.find hex + 1) < t := Nat.find_spec hex
-        have hle' : Nat.find hex + 1 ≤ r := hlt
-        have hbge : b r ≤ b (Nat.find hex + 1) := hbAnti.antitone hle'
-        linarith
-    rw [hfind]
-
-private theorem continuousAt_annulusMap {a b : ℕ → ℝ} {v : ℕ → UnitI}
-    (hab : ∀ r, a r < b r) (hba : ∀ r, b (r + 1) < a r)
-    (hb_le : ∀ r, b r ≤ (1 / 2 : ℝ) ^ r) {t : ℝ} (ht : 0 < t) :
-    ContinuousAt (annulusMap a b v) t := by
-  classical
-  by_cases hgt : a 0 < t
-  · refine (continuousAt_const (y := v 0)).congr ?_
-    filter_upwards [isOpen_Ioi.mem_nhds hgt] with s hs
-    exact (annulusMap_eq_of_gt_a0 hab hba hs).symm
-  · push Not at hgt
-    have hex : ∃ r : ℕ, a (r + 1) < t := by
-      obtain ⟨k, hk⟩ := exists_lt_of_le_half_pow hb_le ht
-      exact ⟨k, ((hab (k + 1)).trans ((hba k).trans (hab k))).trans hk⟩
-    let r := Nat.find hex
-    have h1 : a (r + 1) < t := Nat.find_spec hex
-    have h2 : t < b r := by
-      cases hr : r with
-      | zero => exact hgt.trans_lt (hab 0)
-      | succ r' =>
-        have hnot : ¬ a (r' + 1) < t := Nat.find_min hex (by omega)
-        exact (not_lt.1 hnot).trans_lt (hab (r' + 1))
-    refine (continuous_lerpUnitI (b (r + 1)) (a r) (v (r + 1)) (v r)).continuousAt.congr ?_
-    filter_upwards [isOpen_Ioo.mem_nhds ⟨h1, h2⟩] with s hs
-    exact (annulusMap_eq_lerp_of_mem_Ioo hab hba hs.1 hs.2).symm
 
 /-! ### Combinatorial data from diamond -/
 
@@ -811,7 +666,7 @@ private def stageMapPos (D : ConnOstData) {α : StageOrd} (hα : ⊥ < α)
   annulusMap
     (fun r ↦ (radiusRec D hα F hV r).inner)
     (fun r ↦ (radiusRec D hα F hV r).outer)
-    (fun r ↦ denseUnitI (enumTasks α r).2)
+    (intervalSteps fun r ↦ denseUnitI (enumTasks α r).2)
     (distBelow α hα x infty)
 
 private theorem stageMapPos_sat (D : ConnOstData) {α : StageOrd} (hα : ⊥ < α)
@@ -826,19 +681,15 @@ private theorem stageMapPos_cont (D : ConnOstData) {α : StageOrd} (hα : ⊥ < 
     {x : Ambient} (hxp : ¬ Agree α x infty) :
     ContinuousAt (stageMapPos D hα F hV) x := by
   have hpos : 0 < distBelow α hα x infty := (distBelow_pos_iff α hα x infty).2 hxp
+  obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hpos (one_half_lt_one : (1 / 2 : ℝ) < 1)
   have hφ := continuousAt_annulusMap
-    (v := fun r ↦ denseUnitI (enumTasks α r).2)
+    (p := intervalSteps fun r ↦ denseUnitI (enumTasks α r).2)
     (fun r ↦ (radiusRec D hα F hV r).inner_lt_outer)
     (fun r ↦ radiusRec_outer_succ_lt_inner D hα F hV r)
-    (fun r ↦ (radiusRec D hα F hV r).outer_le)
-    hpos
-  exact ContinuousAt.comp
-    (g := annulusMap
-      (fun r ↦ (radiusRec D hα F hV r).inner)
-      (fun r ↦ (radiusRec D hα F hV r).outer)
-      (fun r ↦ denseUnitI (enumTasks α r).2))
-    (f := fun y : Ambient ↦ distBelow α hα y infty)
-    hφ (continuous_distBelow_left α hα infty).continuousAt
+    ⟨r, (radiusRec D hα F hV r).inner_lt_outer.trans_le
+      (radiusRec D hα F hV r).outer_le |>.trans hr⟩
+  exact hφ.comp (f := fun y : Ambient ↦ distBelow α hα y infty)
+    (continuous_distBelow_left α hα infty).continuousAt
 
 private theorem radiusRec_succ_spec (D : ConnOstData) {α : StageOrd} (hα : ⊥ < α)
     (F : ∀ β, β < α → Ambient → UnitI) (hV : ValidBefore F) (r' : ℕ) :
