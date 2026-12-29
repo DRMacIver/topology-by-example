@@ -74,7 +74,9 @@ theorem compress_chart_compact {e : V → X} (he : IsOpenEmbedding e)
   exact hsub' (mem_ball_zero_iff.mpr (hxc.trans_lt hca'))
 
 open CWComplexes in
-private theorem move_chart_to_dense {e : V → X} (he : IsOpenEmbedding e)
+/-- Compress a compact set in an open chart box into a prescribed dense open set,
+leaving the complement of the box fixed. -/
+theorem move_chart_to_dense {e : V → X} (he : IsOpenEmbedding e)
     (hK : IsCompact K) (hs : K ⊆ e '' ball 0 1) (hU : IsOpen U) (hd : Dense U) :
     ∃ ψ : X ≃ₜ X, (∀ x, x ∉ e '' ball 0 1 → ψ x = x) ∧ MapsTo ψ K U := by
   obtain ⟨_, hz, a, ha, rfl⟩ := hd.exists_mem_open
