@@ -162,7 +162,7 @@ def export_extra_pool(content: Content) -> dict[str, Any]:
         study_recipes.update(recipe for recipe in recipes if recipe)
     with closing(pc._joint_theory(content, variables, base_rules, guards)) as theory:
         profiles = {k: theory.consequences(v, k) for k, v in profiles.items()}
-        profiles.update(pc.constructions(content, theory, profiles, study_recipes))
+        profiles.update(pc.constructions(content, theory, profiles, study_recipes, compact=True))
         # Keep side conditions for the constructions. Only whole clauses on
         # property variables can be passed to the Rust propositional solver.
         plain = (c for c in theory.rules if all(inv_var[abs(l)] in content.properties for l in c))
