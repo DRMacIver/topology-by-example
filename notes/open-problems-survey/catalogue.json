@@ -72756,8 +72756,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 38, p. 397",
-      "axioms_or_forcing_note": "Known affirmatively for Sym(N) (countable sets); open for all uncountable sets.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes in ZFC (Banakh, Guran and Protasov 2012). On the symmetric group of any infinite set the Zariski topology is the topology of pointwise convergence.",
       "rank": 2455,
       "id": "TBE-OP-2455"
     },
@@ -104164,8 +104164,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 44, p. 398",
-      "axioms_or_forcing_note": "ZFC open; proved for countable families E, while the bound |E| < 2^{|G|} is sharp.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Refuted in ZFC. The answer is positive for countable families E.",
+      "status_notes": "No in ZFC. In the additive group of the reals, the family of all subsets of the natural numbers is a counterexample.",
       "rank": 3574,
       "id": "TBE-OP-3574"
     },
@@ -114404,8 +114404,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 43, p. 398",
-      "axioms_or_forcing_note": "ZFC open; solved affirmatively for abelian groups (Dikranjan-Shakhmatov).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Refuted in ZFC by a product of finite nonabelian groups. The answer is positive for abelian groups (Dikranjan-Shakhmatov).",
+      "status_notes": "No in ZFC. In a compact group built from copies of S₃, no precompact Hausdorff group topology realises the P_G-closure of one countable set. The same example answers TBE-OP-3987.",
       "rank": 3938,
       "id": "TBE-OP-3944"
     },
@@ -115609,8 +115609,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 42, p. 397",
-      "axioms_or_forcing_note": "Known affirmatively for abelian groups in the precompact setting; open for arbitrary groups of size <= 2^c.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Refuted in ZFC by a product of finite nonabelian groups. For abelian groups the answer is positive, with a precompact topology (Dikranjan-Shakhmatov).",
+      "status_notes": "No in ZFC. In a product of finite groups, no Hausdorff group topology realises the Markov closure of one countable set. The same example answers the precompact version, TBE-OP-3944.",
       "rank": 3981,
       "id": "TBE-OP-3987"
     },

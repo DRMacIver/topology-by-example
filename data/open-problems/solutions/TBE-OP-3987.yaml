@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3987
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkovLimits.not_markov
+points: 60
+notes: >-
+  For some group of size at most 2^𝔠 no Hausdorff group topology realises the Markov closure
+  of one countable set. Fix a free ultrafilter p on the naturals. Take copies of S₃ indexed
+  by the sets outside p, and a central factor {1,-1}. Term n is the transposition (01) in
+  each coordinate containing n and trivial elsewhere. It tends along p to the identity in the
+  product topology. The limit along p of the signs at the finite initial segments is a
+  homomorphism equal to -1 on every term. Twisting the central factor by it gives another
+  compact Hausdorff group topology, in which the terms tend to the central element -1. Every
+  unconditionally closed superset therefore contains both points. In any Hausdorff group
+  topology, conjugating the transposition (12) supported at a coordinate S shows that neither
+  central point is in the closure of the terms indexed by S. Hence closure at a central point
+  forces convergence along p to it, and both points cannot lie in the closure.
