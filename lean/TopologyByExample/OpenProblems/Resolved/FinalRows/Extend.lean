@@ -112,8 +112,8 @@ theorem extend_total {M : Type} [AddCommGroup M] [DivisibleBy A ℤ]
   refine ⟨e, fun c ↦ ?_⟩
   exact (DFunLike.congr_fun he (F.rangeRestrict c)).trans (DFunLike.congr_fun hv c)
 
-/-- Any order-preserving assignment of distinct coordinates on an essential
-independent family extends to an embedding. -/
+/-- Sending the members of an essential independent family to elements of the
+same additive order on distinct coordinates extends to an embedding. -/
 theorem embed [LinearOrder J] [DivisibleBy A ℤ] {f : J → G}
     (hf : Independent f) (he : Essential f) (u : J ↪ I) (v : J → A)
     (hv : ∀ i, addOrderOf (f i) = addOrderOf (v i)) :
