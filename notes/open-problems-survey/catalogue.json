@@ -42783,8 +42783,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Watson/Gruenhage), p. 105",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson/Gruenhage), p. 105; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "The positive consistency direction follows from GCH.",
+      "status_notes": "Under GCH there is a Tychonoff space of size ℵ₁ whose connected sets with at least two points are precisely the cocountable subsets. Existence in ZFC remains open.",
       "rank": 1393,
       "id": "TBE-OP-1393"
     },

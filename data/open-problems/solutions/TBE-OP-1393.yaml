@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1393
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Gruenhage.op1393
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Under GCH construct a Tychonoff space of ℵ₁ rows in the product of ω₂ real lines.
+  Stationary repetitions preserve countable patterns. The construction gives a coordinate
+  with a dense zero fibre on each uncountable set. The connected sets with at least two
+  points are exactly the cocountable subsets. This adapts Deklan Webster’s cofinite
+  construction for TBE-OP-2577. Existence in ZFC remains open.
