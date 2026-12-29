@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1512
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrLayers.op1512
+points: 60
+notes: >-
+  Let K be a Boolean cube of cardinality greater than the continuum with a dense sequence.
+  Take K at infinity and add a single isolated point at each integer level over the
+  corresponding term of that sequence. Suppose a Cantor cube maps onto this compactum. Each
+  isolated point is the value at some input of finite support, and the value is determined by
+  finitely many coordinates. The compact subcube on the countable union of those coordinates
+  would project onto K, which is too large. A Bohr group does map onto the compactum. Take the
+  product of K and the countable Boolean direct sum. The position of the least missing bit of
+  the second component partitions the group into countably many clopen pieces. Project the
+  first piece onto K and send each other piece to an isolated point. By contrast, compact
+  images of pseudocompact groups are dyadic. The proof uses a lemma from Lucas Wiman's
+  solution of TBE-OP-3311.
