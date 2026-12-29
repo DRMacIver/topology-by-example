@@ -71846,7 +71846,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 3.11(a), p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; every regular paratopological group is Tychonoff (Banakh-Ravsky), and the Sorgenfrey line is submetrizable, but submetrizability in general remains open. Reported in issue #47 as answered in the literature; a formalisation has been proposed in pull request #55 (noted 2026-12-09; not reviewed here). Since formalised; see the solutions list.",
+      "status_notes": "Positive answer in ZFC, from the literature (T. Banakh and A. Ravsky, arXiv:1410.1504); formalised here. The semitopological case has a negative answer (TBE-OP-3962).",
       "rank": 2423,
       "id": "TBE-OP-2423"
     },
@@ -114908,7 +114908,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 3.11(b), p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; semitopological variant of Arhangel'skii Problem 3.11(a).",
+      "status_notes": "Negative in ZFC: there is a regular T₁ first-countable abelian semitopological group with a clopen base and no coarser metrizable topology. The paratopological case, Problem 3.11(a), has a positive answer (TBE-OP-2423).",
       "rank": 3956,
       "id": "TBE-OP-3962"
     },
