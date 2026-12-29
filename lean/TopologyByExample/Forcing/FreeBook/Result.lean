@@ -28,13 +28,14 @@ namespace TopologyByExample.Forcing.FreeBook
 
 open UniverseProfile CoherentNormality
 
-/-- Free or bounded sets, separation and unpredictability hold together
+/-- Free or bounded sets, separation, unpredictability and supported splitting hold together
 with a small splitting number, large bounding and meagre covering numbers,
 and the strict power gap. -/
 theorem exists_hechler_power :
     ∃ N : CTM.{u}, (withoutTree true true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier ∧
-      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
+      SplittingCompacta.SupportedSplittingIn N.carrier := by
   obtain ⟨M, hc, hp, h⟩ := FreeBranches.exists_prepared.{u}
   exact exists_profile hc hp h
 

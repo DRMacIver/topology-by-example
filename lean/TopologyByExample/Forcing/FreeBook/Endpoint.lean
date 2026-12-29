@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Forcing.FreeBook.Iteration
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.SplittingCompacta.Internal
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.FreeBook.Splitting
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.FreeHechler.Separation
 import TopologyByExample.Forcing.FreeHechler.Souslin
@@ -38,13 +40,14 @@ namespace TopologyByExample.Forcing.FreeBook
 open TransitiveModel Hechler CoherentNormality UniverseProfile
 
 /-- The prepared model yields free or bounded sets together with separation,
-unpredictability, `𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = ℵ₂ < 2^ℵ₁`. -/
+unpredictability, supported splitting, `𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = ℵ₂ < 2^ℵ₁`. -/
 theorem exists_profile {M : CTM.{u}} (hCH : CHIn M.carrier)
     (hl : ¬ HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
       (aleph2In M.carrier)) (h : Prepared M) :
     ∃ N : CTM.{u}, (withoutTree true true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier ∧
-      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
+      SplittingCompacta.SupportedSplittingIn N.carrier := by
   obtain ⟨B, A, ha, hg, hcof, hf⟩ := exists_free_hechler M hCH h
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
   obtain ⟨X, hX, hx⟩ := exists_eventuallySplits hCH
@@ -59,7 +62,8 @@ theorem exists_profile {M : CTM.{u}} (hCH : CHIn M.carrier)
   have hF := hf G hG
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
-  refine ⟨M.extend _ hG, ?_, hc, hF, ha.separation hg hG, ha.unpredictability hg hG⟩
+  refine ⟨M.extend _ hG, ?_, hc, hF, ha.separation hg hG, ha.unpredictability hg hG,
+    supportedSplittingIn ha hg hG hc.2⟩
   exact (InvariantValues.of_large (iff_of_true rfl (ha.splitting hg hG)) (iff_of_true rfl hb)
     (iff_of_true rfl hcov) (iff_of_true rfl hn) hd
     (not_borelIn_of_not_meagreCoveringEqAleph1In hcov)).holds_withoutTree h0 (iff_of_true rfl hp)
