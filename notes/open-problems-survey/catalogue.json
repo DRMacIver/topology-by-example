@@ -114432,8 +114432,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 5.2, p. 428",
-      "axioms_or_forcing_note": "ZFC open; holds whenever G is locally compact.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "False in ZFC. The locally compact case is unaffected.",
+      "status_notes": "No. Translation of ℤ^ℕ on itself gives a canonical continuous bijection that is not open.",
       "rank": 3939,
       "id": "TBE-OP-3945"
     },
@@ -120945,7 +120945,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 5.3, p. 428",
-      "axioms_or_forcing_note": "ZFC open; weaker algebraic consequence of Question 5.2.",
+      "axioms_or_forcing_note": "ZFC open. It would follow from Question 5.2, but that is false (TBE-OP-3945), by an example whose free G-group is algebraically free.",
       "status_notes": "Open in ZFC.",
       "rank": 4170,
       "id": "TBE-OP-4176"
