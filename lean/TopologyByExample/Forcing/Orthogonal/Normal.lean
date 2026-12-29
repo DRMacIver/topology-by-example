@@ -144,11 +144,17 @@ private theorem intervals {E F : Set (GammaN A)} {U V : Set OmegaOne}
   choose ξ hξ using aux
   exact ⟨ξ, fun i ↦ (hξ i).1, fun i ↦ (hξ i).2⟩
 
-/-- **Weak separation and `ℵ₁ < 𝔟` make the NSV space completely normal** when the club
-posets of its tower are `σ`-centred. -/
-theorem completelyNormalSpace_gammaN_of_weakSeparation (hA : IsIncreasingOmega1Tower A)
-    (hSC : ∀ C : Set OmegaOne, IsClub C → SetTheory.IsSigmaCentred (nsvPoset A C))
-    (h : WeakSeparation) (hb : ℵ₁ < boundingNumber) :
+/-- Separate the traces of intervals on the two sides of each separation
+problem using a single set of integers. The two bounded cases require no
+hypothesis on these traces. -/
+theorem completelyNormalSpace_gammaN_of_interval_separation (hA : IsIncreasingOmega1Tower A)
+    (h : ∀ C : Set OmegaOne, IsClub C → ∀ E F : Set OmegaOne, Disjoint E F →
+      ∀ ξ : OmegaOne → OmegaOne,
+        (∀ i ∈ E, ξ i < i ∧ Ioc (ξ i) i ⊆ Cᶜ) →
+        (∀ i ∈ F, ξ i < i ∧ Ioc (ξ i) i ⊆ Cᶜ) →
+        (∀ i ∈ E, ∀ j ∈ F, Disjoint (Ioc (ξ i) i) (Ioc (ξ j) j)) →
+        ∃ H : Set ℕ, (∀ i ∈ E, ∀ᶠ n in atTop, n ∈ A i \ A (ξ i) → n ∈ H) ∧
+          ∀ i ∈ F, ∀ᶠ n in atTop, n ∈ A i \ A (ξ i) → n ∉ H) :
     CompletelyNormalSpace (GammaN A) := by
   refine ⟨fun E F hEF hFE ↦ separatedNhds_iff_disjoint.mp ?_⟩
   by_cases hE : BddAbove {α : OmegaOne | idx α ∈ E}
@@ -172,11 +178,11 @@ theorem completelyNormalSpace_gammaN_of_weakSeparation (hA : IsIncreasingOmega1T
   obtain ⟨ξ, hξ, hξ'⟩ := intervals (hu.inter hc.isOpen_compl) (hv.inter hc.isOpen_compl)
     (fun _ hi ↦ ⟨heu hi, fun hi' ↦ disjoint_left.mp hFE hi.1 hi'.2⟩)
     (fun _ hi ↦ ⟨hfv hi, fun hi' ↦ disjoint_left.mp hEF hi'.1 hi.1⟩) hd
-  obtain ⟨W, hw⟩ := nsv_separators hA (hSC C (isClub_common_closure' hA hE hF))
-  obtain ⟨H, hh, hh'⟩ := h.separate (X := fun i ↦ A i \ A (ξ i)) hb hd W fun i hi j hj ↦
-    hw _ _ _ _ (hξ i hi).1 (hξ' j hj).1
-      ((hξ i hi).2.trans inter_subset_right) ((hξ' j hj).2.trans inter_subset_right)
-      (huv.mono ((hξ i hi).2.trans inter_subset_left) ((hξ' j hj).2.trans inter_subset_left))
+  obtain ⟨H, hh, hh'⟩ := h C (isClub_common_closure' hA hE hF) _ _ hd ξ
+    (fun i hi ↦ ⟨(hξ i hi).1, (hξ i hi).2.trans inter_subset_right⟩)
+    (fun j hj ↦ ⟨(hξ' j hj).1, (hξ' j hj).2.trans inter_subset_right⟩)
+    (fun i hi j hj ↦ huv.mono ((hξ i hi).2.trans inter_subset_left)
+      ((hξ' j hj).2.trans inter_subset_left))
   have he := side_covers (O := U) (ξ := ξ) hA (fun i hi ↦
     ⟨(hξ i hi).1, (hξ i hi).2.trans inter_subset_left⟩) hh
   have hf := side_covers (O := V) (H := Hᶜ) (ξ := ξ) hA (fun j hj ↦
@@ -194,6 +200,17 @@ theorem completelyNormalSpace_gammaN_of_weakSeparation (hA : IsIncreasingOmega1T
   cases x with
   | nat n => exact hy' hx'
   | idx i => exact disjoint_left.mp huv hx' hy'
+
+/-- **Weak separation and `ℵ₁ < 𝔟` make the NSV space completely normal** when the club
+posets of its tower are `σ`-centred. -/
+theorem completelyNormalSpace_gammaN_of_weakSeparation (hA : IsIncreasingOmega1Tower A)
+    (hSC : ∀ C : Set OmegaOne, IsClub C → SetTheory.IsSigmaCentred (nsvPoset A C))
+    (h : WeakSeparation) (hb : ℵ₁ < boundingNumber) :
+    CompletelyNormalSpace (GammaN A) := by
+  refine completelyNormalSpace_gammaN_of_interval_separation hA fun C hc E F hd ξ he hf hi ↦ ?_
+  obtain ⟨W, hw⟩ := nsv_separators hA (hSC C hc)
+  exact h.separate (X := fun i ↦ A i \ A (ξ i)) hb hd W fun i h j h' ↦
+    hw _ _ _ _ (he i h).1 (hf j h').1 (he i h).2 (hf j h').2 (hi i h j h')
 
 end TopologyByExample.GammaNSpace
 

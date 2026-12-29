@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.FreeBranches
 open TransitiveModel FarRelationRows
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {I W F R S i j x y z w a b : ZFSet.{u}}
+  {I J W F R S i j x y z w a b : ZFSet.{u}} {test : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- The tag at a label on a branch. -/
 @[expose] def At (R i z y : ZFSet.{u}) : Prop := ZFSet.pair i (ZFSet.pair z y) ∈ R
@@ -39,9 +39,9 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
   ZFSet.pairSep (fun x y ↦ ∃ z ∈ i, fst z = x ∧ At R i z y) W W
 
 /-- Two labels are related if they witness an edge on some branch. -/
-@[expose] def rel (W I R : ZFSet.{u}) :=
+@[expose] def rel (test : ZFSet.{u} → ZFSet.{u} → Prop) (W I R : ZFSet.{u}) :=
   ZFSet.pairSep (fun x y ↦ x ∈ y ∧ ∃ i ∈ I, ∃ z ∈ i, ∃ w ∈ i,
-    At R i z x ∧ At R i w y ∧ fst z ∈ fst (snd w)) W W
+    At R i z x ∧ At R i w y ∧ test (fst z) (fst (snd w))) W W
 
 theorem graph_mem (hw : W ∈ V) (hr : R ∈ V) (hi : i ∈ V) : graph W R i ∈ V := by
   refine pairSep_mem ?_ hw hw
@@ -49,13 +49,14 @@ theorem graph_mem (hw : W ∈ V) (hr : R ∈ V) (hi : i ∈ V) : graph W R i ∈
   zfdef [definable_fst (V := V)]
   exact fun _ h ↦ fst_mem h
 
-theorem rel_mem (hw : W ∈ V) (hI : I ∈ V) (hr : R ∈ V) : rel W I R ∈ V := by
+theorem rel_mem (ht : Definable2 V test) (hw : W ∈ V) (hI : I ∈ V) (hr : R ∈ V) :
+    rel test W I R ∈ V := by
   refine pairSep_mem ?_ hw hw
   unfold At
-  zfdef [definable_fst (V := V), definable_snd (V := V)] <;>
+  zfdef [ht, definable_fst (V := V), definable_snd (V := V)] <;>
     first | exact fun _ h ↦ fst_mem h | exact fun _ h ↦ snd_mem h
 
-theorem rel_sub (h : a ∈ rel W I R) :
+theorem rel_sub (h : a ∈ rel test W I R) :
     ∃ x ∈ W, ∃ y ∈ W, a = ZFSet.pair x y ∧ x ∈ y := by
   obtain ⟨x, hx, y, hy, rfl, h, -⟩ := ZFSet.mem_pairSep.mp h
   exact ⟨x, hx, y, hy, rfl, h⟩
@@ -75,7 +76,7 @@ theorem at_of_record (hs : R ⊆ records I W) (ha : a ∈ R) :
   unfold At
   rwa [← (mark_parts hv).2.2, ← he]
 
-theorem At.graph (h : At R i z y) (hs : R ⊆ records I W) (hc : Codes W F S i) :
+theorem At.graph (h : At R i z y) (hs : R ⊆ records I W) (hc : Codes test W F S i) :
     ZFSet.pair (fst z) y ∈ graph W R i := by
   obtain ⟨-, hz, hy⟩ := h.parts hs
   exact pair_mem_pairSep.mpr ⟨(hc.1 _ hz).1, hy, z, hz, rfl, h⟩
@@ -93,8 +94,8 @@ theorem At.copy (ha : At R i z x) (hb : At R i w y) (hb' : At R j b y)
   ((hc.atMarks hb hb').2 (by rw [snd_pair, snd_pair])).2 _ ha (by rwa [snd_pair, snd_pair])
 
 /-- Pull an edge back to any branch through its target. -/
-theorem pull (hs : R ⊆ records I W) (hc : Coherent R) (hd : Codes W F S i)
-    (hb : At R i w y) (he : ZFSet.pair x y ∈ rel W I R) :
+theorem pull (hs : R ⊆ records I W) (hc : Coherent R) (hd : Codes test W F S i)
+    (hb : At R i w y) (he : ZFSet.pair x y ∈ rel test W J R) :
     ∃ z ∈ i, At R i z x ∧ ZFSet.pair (fst z) (fst w) ∈ S := by
   obtain ⟨-, -, hxy, j, -, z, -, b, -, hz, h, hzb⟩ := pair_mem_pairSep.mp he
   obtain rfl := h.same hb hc
@@ -115,9 +116,9 @@ theorem graph_func (hw : W.IsOrdinal) (hc : Coherent R) : IsFunction (graph W R 
   · exact hl
   exact (ZFSet.mem_irrefl a (by simpa only [hza, hwa] using h'.before h hc hl)).elim
 
-theorem graph_step (hw : W.IsOrdinal) (hc : Coherent R) (hd : Codes W F S i)
+theorem graph_step (hw : W.IsOrdinal) (hc : Coherent R) (hd : Codes test W F S i)
     (hi : i ∈ I) (ha : ZFSet.pair a x ∈ graph W R i) (hb : ZFSet.pair b y ∈ graph W R i)
-    (hl : a ∈ b) : x ∈ y ∧ (ZFSet.pair a b ∈ S → ZFSet.pair x y ∈ rel W I R) := by
+    (hl : a ∈ b) : x ∈ y ∧ (ZFSet.pair a b ∈ S → ZFSet.pair x y ∈ rel test W I R) := by
   obtain ⟨ha, hx, z, hz, rfl, h⟩ := pair_mem_pairSep.mp ha
   obtain ⟨-, hy, w, hw', rfl, h'⟩ := pair_mem_pairSep.mp hb
   have hxy : x ∈ y := by

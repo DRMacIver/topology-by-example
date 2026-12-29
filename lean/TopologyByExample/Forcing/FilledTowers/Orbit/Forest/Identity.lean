@@ -93,6 +93,31 @@ private theorem coloured (ht : Table O C E) (hf : IsInjection (ZFSet.prod O ZFSe
   obtain ⟨-, n, hn, h⟩ := ZFSet.mem_sep.mp hp'
   exact ⟨n, hn, p, hp, h⟩
 
+/-- At the identity translate, a generic filter gives a countable
+cover by sets containing no edges. -/
+theorem Order.colouring [TransitiveModel N] (h : Order V O C f E R W) (ht : Table O C E)
+    (hf : IsInjection (ZFSet.prod O ZFSet.omega) O f) (ha : Active V O C R) (ho : O ∈ V)
+    (hc : C ∈ V) (hm : f ∈ V) (he : E ∈ V) (hr : R ∈ V)
+    (hg : IsGenericSet V O W H) (hs : V ⊆ N) (hH : H ∈ N) :
+    ∃ X ∈ N, (∀ i ∈ O, ∃ n ∈ ZFSet.omega, ZFSet.pair n i ∈ X) ∧
+      ∀ n ∈ ZFSet.omega, ∀ i ∈ O, ∀ j ∈ O, ZFSet.pair n i ∈ X → ZFSet.pair n j ∈ X →
+        i ∈ j → ¬ Edge R ∅ i j := by
+  let Col (n i : ZFSet.{u}) := ∃ p ∈ H, Assign O C f R (neg E p) ∅ i n
+  have hcol : Definable2 N Col := by
+    unfold Definable2 Col neg pairSnd
+    zfparams [hH, hs ho, hs hc, hs hm, hs he, hs hr] using [uniform_assign]
+  refine ⟨_, pairSep_mem hcol omega_mem (hs ho), fun i hi ↦ ?_, ?_⟩
+  · obtain ⟨n, hn, h⟩ := coloured ht hf h ha ho hc hm he hr hg hi
+    exact ⟨n, hn, pair_mem_pairSep.mpr ⟨hn, hi, h⟩⟩
+  intro n hn i hi j hj hi' hj' hij hEdge
+  obtain ⟨-, -, p, hp, h₁⟩ := pair_mem_pairSep.mp hi'
+  obtain ⟨-, -, q, hq, h₂⟩ := pair_mem_pairSep.mp hj'
+  obtain ⟨r, hr, hp', hq'⟩ := hg.dir p hp q hq
+  have h₁' := (h r (hg.sub hr) p (hg.sub hp)).mp hp' ha ∅ ht.blocks.empty i hi n hn h₁
+  have h₂' := (h r (hg.sub hr) q (hg.sub hq)).mp hq' ha ∅ ht.blocks.empty j hj n hn h₂
+  exact h₁'.1 _ ht.blocks.empty i hi _ ht.blocks.empty j hj n hn h₁'.2 h₂'.2
+    ⟨hij, hEdge, (trim_empty _ _ _ _).symm⟩
+
 /-- A generic filter at an active stage destroys any Souslin order presented
 at the identity translate. -/
 theorem Order.destroys [TransitiveModel N] (h : Order V O C f E R W) (ht : Table O C E)
@@ -103,25 +128,20 @@ theorem Order.destroys [TransitiveModel N] (h : Order V O C f E R W) (ht : Table
     ¬ IsSouslinOrder N O D := by
   subst O
   intro ht'
-  let Col (n i : ZFSet.{u}) := ∃ p ∈ H, Assign (aleph1In N) C f R (neg E p) ∅ i n
-  have hcol : Definable2 N Col := by
-    unfold Definable2 Col neg pairSnd
-    zfparams [hH, hs ho, hs hc, hs hm, hs he, hs hr] using [uniform_assign]
+  obtain ⟨X, hx, hcol, hs'⟩ := h.colouring ht hf ha ho hc hm he hr hg hs hH
+  let Col (n i : ZFSet.{u}) := ZFSet.pair n i ∈ X
+  have hd' : Definable2 N Col := by unfold Col; zfdef
   refine not_isCountableIn_aleph1In (M := N)
-    (isCountableIn_of_cover omega_mem (hs ho) isCountableIn_omega hcol ?_
-      fun _ hi ↦ coloured ht hf h ha ho hc hm he hr hg hi)
+    (isCountableIn_of_cover omega_mem (hs ho) isCountableIn_omega hd' ?_ fun _ hi ↦ hcol _ hi)
   intro n hn
   have hnm := trans (omega_mem (M := N)) hn
   have hi : ZFSet.sep (Col n) (aleph1In N) ∈ N :=
-    sep_mem_of_definable (by zfdef [hcol]) aleph1In_mem
+    sep_mem_of_definable (by zfdef [hd']) aleph1In_mem
   refine ht'.countable_antichain hi ZFSet.sep_subset ?_
   intro i hi j hj hij
-  obtain ⟨hi, p, hp, h₁⟩ := ZFSet.mem_sep.mp hi
-  obtain ⟨hj, q, hq, h₂⟩ := ZFSet.mem_sep.mp hj
-  obtain ⟨r, hr, hp', hq'⟩ := hg.dir p hp q hq
-  have h₁' := (h r (hg.sub hr) p (hg.sub hp)).mp hp' ha ∅ ht.blocks.empty i hi n hn h₁
-  have h₂' := (h r (hg.sub hr) q (hg.sub hq)).mp hq' ha ∅ ht.blocks.empty j hj n hn h₂
-  exact h₁'.1 _ ht.blocks.empty i hi _ ht.blocks.empty j hj n hn h₁'.2 h₂'.2
-    ⟨(ht'.mem hij).2.2, (edge_iff ht.zero ht' hd hi hj).mpr hij, (trim_empty _ _ _ _).symm⟩
+  obtain ⟨hi, h₁⟩ := ZFSet.mem_sep.mp hi
+  obtain ⟨hj, h₂⟩ := ZFSet.mem_sep.mp hj
+  exact hs' n hn i hi j hj h₁ h₂ (ht'.mem hij).2.2
+    ((edge_iff ht.zero ht'.indexTree hd hi hj).mpr hij)
 
 end TopologyByExample.Forcing.MixedTower.Orbit.Forest

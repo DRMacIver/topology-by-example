@@ -30,6 +30,7 @@ principles:
 - {code: HB, name: hitting below the bounding number, lean: Alpha.HittingBelowBounding, model: HittingBelowBoundingIn.exists_sentence}
 - {code: HS, name: small hitting subfamilies, lean: UniversePrinciple.HS, model: SmallHittingSubfamiliesIn.exists_sentence}
 - {code: IP, name: inseparable steps, lean: TightnessKept.InseparableSteps, model: InseparableStepsIn.exists_sentence}
+- {code: LT, name: a labelled tower, lean: OrdinalCombinatorics.ExistsLabelledTower, model: OrbitUT.LabelledIn.exists_sentence}
 - {code: UT, name: a uniformising tower, lean: OrdinalCombinatorics.ExistsUniformisingTower, model: ExistsUniformisingTowerIn.exists_sentence}
 - {code: FG, name: fan guessing, lean: Capturing.FanGuessing, model: FanGuessingIn.exists_sentence}
 - {code: GF, name: guided prediction along paths, lean: Capturing.Guided.Principle, model: FanIteration.GuidedIn.exists_sentence}
@@ -134,11 +135,13 @@ bundles:
 # values-*.yaml in universe-principles/ add to these lists.
 rules:
 - {rule: 'GCH => BN', kind: lean}
+- {rule: 'LT, Hu => ~J', kind: lean}
 - {rule: 'UT => ~J', kind: lean}
 - {rule: 'WO, NS, Hu => ~J', kind: lean}
 - {rule: 'BN, ~O => ~A', kind: lean}
 - {rule: 'BN, ~O => ~SA', kind: lean}
 - {rule: 'LS => CD', kind: lean}
+- {rule: 'LS, Hu => E', kind: lean}
 - {rule: '~WB, Hu => ~E', kind: lean}
 - {rule: 'Hu => ~PT', kind: lean}
 - {rule: 'C => ~Al', kind: lean}
@@ -162,6 +165,7 @@ rules:
 - {rule: 'C, O1, SZ => B', kind: lean}
 - {rule: 'Co, O1 => B', kind: lean}
 - {rule: 'SA, J => B', kind: lean}
+- {rule: 'C, SA => B', kind: lean}
 - {rule: 'TT => TF', kind: lean}
 - {rule: 'J => ~NM', kind: lean}
 - {rule: 'C, NS => NM', kind: lean}

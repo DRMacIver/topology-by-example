@@ -54,20 +54,20 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 6 | 6 | 12 | 6 | 6 | 8 | 6 | 6 | 17 | 8 | 6 | 6 | 14 |
-| N | 1 | — | 1 | 1 | 10 | 10 | 8 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| K | 19 | 15 | — | 12 | 13 | ? | 8 | 8 | 12 | 17 | 8 | 8 | 8 | 14 |
-| T | 3 | 4 | 3 | — | 4 | 4 | 8 | 3 | 4 | 3 | 3 | 3 | 3 | 3 |
-| A | 1 | 15 | 1 | 1 | — | ? | 16 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| B | 1 | 9 | 1 | 1 | 9 | — | 8 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| J | 1 | 4 | 1 | 1 | 4 | 4 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| V | 1 | 5 | 1 | 1 | 5 | 5 | 12 | — | 1 | 1 | 1 | 1 | 1 | 2 |
-| I | 3 | 9 | 3 | ? | 9 | 10 | ? | 3 | — | 3 | 3 | 3 | 3 | 3 |
-| Hp | 4 | 4 | 4 | 5 | 4 | 4 | 8 | 4 | 4 | — | 8 | 5 | 4 | 4 |
-| F | 4 | 4 | 4 | 5 | 4 | 4 | Y | 4 | 4 | Y | — | 5 | 4 | 4 |
-| Mp | 2 | 4 | 2 | 2 | 4 | 4 | ? | 4 | 2 | 2 | 2 | — | 2 | 2 |
-| Al | 7 | 7 | 7 | 11 | 7 | 7 | 18 | 7 | 7 | 18 | 18 | 7 | — | 11 |
-| Tr | 1 | 5 | 1 | 1 | 5 | 5 | 8 | 8 | 1 | 1 | 1 | 1 | 1 | — |
+| L | — | 5 | 5 | 12 | 5 | 5 | 7 | 5 | 5 | 17 | 7 | 5 | 5 | 14 |
+| N | 1 | — | 1 | 1 | 10 | 10 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| K | 19 | 15 | — | 12 | 11 | ? | 7 | 7 | 12 | 17 | 7 | 7 | 7 | 13 |
+| T | 3 | 3 | 3 | — | 3 | 3 | 7 | 3 | 3 | 8 | 7 | 5 | 3 | 3 |
+| A | 1 | 15 | 1 | 1 | — | ? | 16 | 13 | 1 | 1 | 1 | 1 | 1 | 2 |
+| B | 1 | 9 | 1 | 1 | 9 | — | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| J | 1 | 3 | 1 | 1 | 3 | 3 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
+| V | 1 | 4 | 1 | 1 | 4 | 4 | 12 | — | 1 | 1 | 1 | 1 | 1 | 2 |
+| I | 8 | 8 | 8 | ? | 8 | 8 | ? | 8 | — | 8 | 8 | 8 | 8 | 8 |
+| Hp | 3 | 3 | 3 | 4 | 3 | 3 | 7 | 3 | 3 | — | 7 | 4 | 3 | 3 |
+| F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | Y | — | 4 | 3 | 3 |
+| Mp | 2 | 3 | 2 | 2 | 3 | 3 | ? | 3 | 2 | 2 | 2 | — | 2 | 2 |
+| Al | 6 | 6 | 6 | 15 | 6 | 6 | 18 | 6 | 6 | 18 | 18 | 6 | — | 13 |
+| Tr | 1 | 4 | 1 | 1 | 4 | 4 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
 
@@ -75,17 +75,17 @@ Each string uses the column order above. A question mark leaves that property un
 |---:|---|---|
 | 1 | `-+--++++-----+` | `TopologyByExample.Forcing.CompactPoints.exists_cohen_ladder_points (realised_noSouslin_cohen)` |
 | 2 | `-+--++++---+--` | `TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points (realised_miller_noTree)` |
-| 3 | `-+-++++-+-----` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
-| 4 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
-| 5 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
-| 6 | `+--+--+--++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_free (realised_random_keeping_power)` |
-| 7 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
-| 8 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 3 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
+| 4 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
+| 5 | `+--+--+--++--?` | `TopologyByExample.Forcing.FreeBook.exists_narrow_power (realised_narrow_noTree_power)` |
+| 6 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
+| 7 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 8 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | 9 | `---+-++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
 | 10 | `-+-+--+-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn` |
-| 11 | `-----?+?-++-+-` | `TopologyByExample.Forcing.UniverseProfile.exists_laver_separation (realised_laver)` |
+| 11 | `++++-?--?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_filling (realised_largeTowerNumber_noTree)` |
 | 12 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
-| 13 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
+| 13 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
 | 14 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
 | 15 | `?-+-+++?-??-+?` | `TopologyByExample.Forcing.Tracked.exists_higher_noncompact` |
 | 16 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
@@ -170,6 +170,43 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | I | T, J |
 | Mp | J |
 
+### A selection test for failure of B
+
+Let $X$ be a completely normal compact Hausdorff space. Suppose $s_n$
+are infinite subsets of $X$, none containing a convergent sequence
+of distinct points. For example, take any infinite subsets of the
+range of a sequence witnessing the failure of $B$. There is a
+[selection](../../../lean/TopologyByExample/Theorems/ClusterSelection.lean)
+$t\subseteq\bigcup_n s_n$ meeting infinitely many $s_n$ in infinite
+sets, with the following property. Whenever $F$ is closed, $U$ is open
+and $F\subseteq U$, if $s_n\setminus F$ is finite for every $n$ then
+$t\setminus U$ is finite. In particular, every clopen set meeting each
+$s_n$ in a finite set meets $t$ in a finite set.
+
+Each $s_n$ has infinitely many accumulation points. Otherwise we could
+isolate one of them from the rest by a closed neighbourhood. Any
+sequence of distinct points of $s_n$ in that neighbourhood would
+converge to this point by compactness. Choose distinct accumulation
+points, one from each row, then pass to infinitely many rows so the
+chosen points have pairwise disjoint open neighbourhoods $V_i$.
+Write $P$ for these points and $Z$ for the complement of $\bigcup_i V_i$.
+The sets $P$ and $Z\setminus\overline P$ are separated. By complete
+normality there is an open set $O$ containing $P$ with
+$\overline O\cap Z\subseteq\overline P$. Select from each retained row
+all its points in $O\cap V_i$. The closed set $F$ contains
+$\overline P$, so the compact set $\overline O\setminus U$ is covered
+by finitely many $V_i$. Only the corresponding rows can contribute
+errors, finitely many each.
+
+If $X$ has no nontrivial convergent sequences anywhere, every Hausdorff
+continuous image has [the $\alpha_3$ property](../../../lean/TopologyByExample/Theorems/AlphaImages.lean).
+Indeed, given countably many countably infinite sets converging to one
+point in the image, lift them by a section. For each open neighbourhood
+of the point take a smaller closed neighbourhood and apply the test to
+their inverse images. The selected set maps injectively to a set
+converging to the same point and meeting infinitely many of the
+original sets in infinite sets.
+
 ### Restrictions on a counterexample to K ⇒ B
 
 If $K$ holds but $B$ fails then either $2^{\aleph_1}=\mathfrak c$
@@ -178,6 +215,33 @@ With $2^{\aleph_1}>\mathfrak c$, the closure of any sequence
 witnessing failure of $B$ has countable spread and cannot be
 hereditarily separable. A [compact image of a closed subspace](conditional.md#separability-and-countable-spread)
 of this closure then refutes $L$.
+
+### Restrictions on a counterexample to A ⇒ B
+
+Assume $A$ and suppose a sequence in a completely normal compact
+Hausdorff space has no convergent subsequence. Then its closure
+$K$ is a separable completely normal compactum. It cannot be countably
+tight, since $A$ would make it sequential and hence sequentially compact.
+Consequently $\mathfrak t=\aleph_1$ by the
+[subsequence argument](conditional.md#large-tower-number). Also $J$
+fails, so there is an uncountable $Q$-set and $2^{\aleph_1}=\mathfrak c$.
+
+In fact $K$ [cannot be Moscow](../../../lean/TopologyByExample/Theorems/CountableSpread/Moscow.lean).
+This means some point in the closure of an open set belongs to no
+$G_\delta$ contained in that closure. To see this, first note that
+no closed subspace maps continuously onto $2^{\omega_1}$. Such a
+surjection would be closed and preserve complete normality, which
+the cube lacks. The [convergent free sequence theorem](../../../lean/TopologyByExample/Theorems/ConvergentFreeSequence.lean)
+therefore gives a free sequence of length $\omega_1$ with limit $p$.
+Split the sequence into two cofinal parts. Freeness separates them,
+so they have disjoint open neighbourhoods $U$ and $V$. Then
+$p\in\overline U$, but each $G_\delta$ containing $p$ contains a
+tail of the sequence and thus meets $V$.
+
+This rules out a [proposed construction by projections](../universe-principles/open-implications.md#83-an-obstruction-to-preserving-countable-closures).
+If a projection captures the closure of a countable dense subset of $U$
+in the sense described there, its fibre over the image of $p$ would
+be precisely such a $G_\delta$ contained in $\overline U$.
 
 ### Restrictions on a counterexample to Mp ⇒ J
 

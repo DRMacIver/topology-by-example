@@ -5,21 +5,21 @@ from __future__ import annotations
 import csv
 from collections import Counter, defaultdict
 from collections.abc import Iterable
-from itertools import permutations
+from itertools import combinations, permutations
 from typing import TextIO
 
 from pysat.examples.hitman import Hitman
 
 from .universe_basis import prime_implicates
 from .universe_matrix import ModelEvidence, Witness
-from .universes import Literal, Pattern, Universe, negate, show
+from .universes import Literal, Pattern, Universe, negate, patterns, show
 
 Pair = tuple[str, str]
 
 
-def _cover(available: dict[Pair, list[Witness]]) -> list[Witness]:
+def _cover[K](available: dict[K, list[Witness]]) -> tuple[list[Witness], dict[K, int]]:
     """Find a smallest set of witnesses covering every refutation at its best assumption level."""
-    covered: dict[Witness, set[Pair]] = {}
+    covered: dict[Witness, set[K]] = {}
     for pair, witnesses in available.items():
         for w in witnesses:
             covered.setdefault(w, set()).add(pair)
@@ -30,11 +30,16 @@ def _cover(available: dict[Pair, list[Witness]]) -> list[Witness]:
         if not any(covered[w] <= covered[v] for v in kept):
             kept.append(w)
     if not kept:
-        return []
+        return [], {}
     requests = [[i for i, w in enumerate(kept) if pair in covered[w]] for pair in available]
     with Hitman(bootstrap_with=requests, htype="sorted") as solver:
         chosen = solver.get()
-    return [kept[i] for i in sorted(chosen)]
+    models = [kept[i] for i in sorted(chosen)]
+    index = {
+        pair: next(i for i, w in enumerate(models, 1) if w in witnesses)
+        for pair, witnesses in available.items()
+    }
+    return models, index
 
 
 class PairTable:
@@ -56,23 +61,68 @@ class PairTable:
         self.status: dict[Pair, str] = {}
         available: dict[Pair, list[Witness]] = {}
         for p, q in permutations(self.names, 2):
-            pattern = (*hypotheses, (p, True), (q, False))
-            if not universe.allows(pattern):
-                self.status[p, q] = "implied"
-                continue
-            models = [w for w in self.eligible
-                      if evidence.known[w.label].get(p) is True and evidence.known[w.label].get(q) is False]
-            if not models:
-                self.status[p, q] = "undetermined"
-                continue
-            self.status[p, q] = "refuted"
-            ordinary = [w for w in models if not w.supercompact]
-            available[p, q] = ordinary or models
-        self.models = _cover(available)
-        self.index = {
-            pair: next(i for i, w in enumerate(self.models, 1) if w in witnesses)
-            for pair, witnesses in available.items()
-        }
+            status, models = self._candidates(((p, True), (q, False)))
+            self.status[p, q] = {"excluded": "implied", "witnessed": "refuted"}.get(status, status)
+            if models:
+                available[p, q] = models
+        self.models, self.index = _cover(available)
+
+    def _candidates(self, pattern: Pattern) -> tuple[str, list[Witness]]:
+        """Require one witness for the additional assumptions and both signs."""
+        if not self.evidence.universe.allows((*self.assumed.items(), *pattern)):
+            return "excluded", []
+        (p, a), (q, b) = pattern
+        known = self.evidence.known
+        models = [w for w in self.eligible
+                  if known[w.label].get(p) is a and known[w.label].get(q) is b]
+        if not models:
+            return "undetermined", []
+        return "witnessed", [w for w in models if not w.supercompact] or models
+
+    def write_signed(self, output: TextIO, *, as_csv: bool = False) -> None:
+        """Distinguish all four possible joint values, up to contraposition."""
+        status = {}
+        available = {}
+        for pattern in patterns(self.names, 2):
+            state, candidates = self._candidates(pattern)
+            status[pattern] = state
+            if candidates:
+                available[pattern] = candidates
+        models, index = _cover(available)
+        if as_csv:
+            writer = csv.writer(output, lineterminator="\n")
+            writer.writerow(["assumed", "pattern", "status", "number", "model", "large_cardinal", "rules"])
+            for pattern, state in status.items():
+                number = index.get(pattern)
+                model = models[number - 1] if number else None
+                rules = self._rules(pattern, model, state == "excluded")
+                writer.writerow([show(self.assumed.items()), show(pattern), state, number or "",
+                                 model.label if model else "",
+                                 "supercompact cardinal" if model and model.supercompact else "",
+                                 " | ".join(rules)])
+            return
+        counts = Counter(status.values())
+        self._write_assumptions(output)
+        print(f"Of {len(status)} signed pairs, {counts['excluded']} are excluded, "
+              f"{counts['witnessed']} have witnesses and {counts['undetermined']} are undecided.", file=output)
+        if not status:
+            return
+        print("\nThe signs follow the order of the properties. × means excluded, "
+              "a number identifies a model and ? means undecided.\n", file=output)
+        print("| Pair | ++ | +− | −+ | −− |\n|---|---:|---:|---:|---:|", file=output)
+        for p, q in combinations(self.names, 2):
+            cells = [str(index.get(pair, "×" if status[pair] == "excluded" else "?"))
+                     for pair in patterns((p, q), 2)]
+            print(f"| {p}, {q} | " + " | ".join(cells) + " |", file=output)
+        self._write_key(output, models, signed=True)
+
+    def _rules(self, pattern: Pattern, model: Witness | None, excluded: bool) -> list[str]:
+        if model:
+            return self.evidence.rules(self.evidence.direct[model.label], self.assumed | dict(pattern))
+        if excluded:
+            (p, a), (q, b) = pattern
+            return self.evidence.rules(self.assumed | {p: a}, {q: not b})
+        return []
 
     def conditions(self) -> dict[Pair, list[Pattern]]:
         """Find minimal extra hypotheses among the signed exact properties.
@@ -117,8 +167,7 @@ class PairTable:
             return str(self.index[p, q])
         return "Y" if self.status[p, q] == "implied" else "?"
 
-    def write_table(self, output: TextIO) -> None:
-        """Give a compact table and the key to its countermodels."""
+    def _write_assumptions(self, output: TextIO) -> None:
         if self.baseline:
             print(f"Assuming {show(self.assumed.items())}, the rules fix "
                   f"{show(self.fixed.items()) or 'none of the fourteen properties'}.", file=output)
@@ -126,6 +175,11 @@ class PairTable:
                 print("No checked model witnesses all the assumptions together.", file=output)
             elif all(w.supercompact for w in self.eligible):
                 print("All recorded witnesses for these assumptions require a supercompact cardinal.", file=output)
+
+    def write_table(self, output: TextIO) -> None:
+        """Give a compact table and the key to its countermodels."""
+        self._write_assumptions(output)
+        if self.baseline:
             for (p, q), status in self.status.items():
                 if status != "implied":
                     continue
@@ -148,12 +202,16 @@ class PairTable:
         print("|---|" + ":---:|" * len(self.names), file=output)
         for p in self.names:
             print(f"| {p} | " + " | ".join(self._symbol(p, q) for q in self.names) + " |", file=output)
-        if not self.models:
+        self._write_key(output, self.models)
+
+    def _write_key(self, output: TextIO, models: list[Witness], *, signed: bool = False) -> None:
+        if not models:
             return
-        print("\nEach string uses the column order above. A question mark leaves that property "
-              "unspecified.\n", file=output)
-        print("| No. | Signs | Countermodel |\n|---:|---|---|", file=output)
-        for i, w in enumerate(self.models, 1):
+        order = ", ".join(self.names) if signed else "the column order above"
+        title = "Model" if signed else "Countermodel"
+        print(f"\nEach string uses {order}. A question mark leaves that property unspecified.\n", file=output)
+        print(f"| No. | Signs | {title} |\n|---:|---|---|", file=output)
+        for i, w in enumerate(models, 1):
             values = self.evidence.known[w.label]
             signs = "".join("+" if values.get(p) else "-" if p in values else "?" for p in self.names)
             assumption = " (supercompact cardinal)" if w.supercompact else ""
@@ -168,12 +226,7 @@ class PairTable:
         for (p, q), status in self.status.items():
             number = self.index.get((p, q))
             model = self.models[number - 1] if number else None
-            if model:
-                rules = self.evidence.rules(self.evidence.direct[model.label], self.assumed | {p: True, q: False})
-            elif status == "implied":
-                rules = self.evidence.rules(self.assumed | {p: True}, {q: True})
-            else:
-                rules = []
+            rules = self._rules(((p, True), (q, False)), model, status == "implied")
             comparison = [show(self.assumed.items()), self.baseline.status[p, q]] if self.baseline else []
             writer.writerow([p, q, status, number or "", model.label if model else "",
                              "supercompact cardinal" if model and model.supercompact else "",

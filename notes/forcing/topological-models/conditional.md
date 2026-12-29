@@ -161,6 +161,87 @@ existential tests fails to predict. This gives $Hp$. The [proof with weighted la
 explains how these uses of the coordinates coexist with diamond, which
 gives $¬N,¬A,¬B$. Thus all five signs hold in a single model.
 
+### Joint values under GCH
+
+For a pair of statements, the two implications test only the two
+combinations with opposite signs. We can also ask whether both can hold
+or both can fail. The following table tests all four combinations and
+numbers its models separately.
+
+Assuming GCH, the rules fix ~L, ~K, T, J, ~V, I, ~Mp, ~Al, ~Tr.
+Of 40 signed pairs, 2 are excluded, 35 have witnesses and 3 are undecided.
+
+The signs follow the order of the properties. × means excluded, a number identifies a model and ? means undecided.
+
+| Pair | ++ | +− | −+ | −− |
+|---|---:|---:|---:|---:|
+| N, A | 2 | 7 | 8 | 1 |
+| N, B | 2 | 7 | 6 | 1 |
+| N, Hp | 5 | 2 | 1 | 4 |
+| N, F | ? | 2 | 1 | 3 |
+| A, B | 2 | × | 6 | 1 |
+| A, Hp | 5 | 2 | 1 | 4 |
+| A, F | ? | 2 | 1 | 3 |
+| B, Hp | 5 | 2 | 1 | 4 |
+| B, F | ? | 2 | 1 | 3 |
+| Hp, F | 1 | 3 | × | 2 |
+
+Each string uses N, A, B, Hp, F. A question mark leaves that property unspecified.
+
+| No. | Signs | Model |
+|---:|---|---|
+| 1 | `---++` | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
+| 2 | `+++--` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
+| 3 | `---+-` | `TopologyByExample.Forcing.VariableLadders.exists_gch_unpredictable` |
+| 4 | `-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| 5 | `++++?` | `TopologyByExample.Forcing.FlipPoints.exists_gch_points_unpredictable` |
+| 6 | `--+??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
+| 7 | `+--??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn` |
+| 8 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
+
+The only missing combinations ask whether $F$ can hold with $N$, with
+$A$ or with $B$. The same three combinations are missing under CH alone.
+A model of $F$ with $A$ under either assumption would also give $F$ with $B$.
+
+The [fifth model](../../../lean/TopologyByExample/Forcing/FlipPoints/Result.lean)
+has $N,A,B,Hp$ simultaneously. Use the
+[three point principles](../../../lean/TopologyByExample/Forcing/CoinChains/Result.lean)
+as before, but replace the uniformisation stages by countably closed
+orders adding subsets of $\omega_1$. The iteration adds no reals and
+preserves GCH. We use the extra subsets to establish the unpredictability
+principle and hence $Hp$.
+
+Fix a stationary set $E\subseteq\omega_1$ and a test $Q$. At $\delta\in E$,
+a function $r:\omega_1\to\omega_1$ gives a yes answer to question $m$ if
+$Q(\delta,m,a,r(a))$ for some $a<\delta$. We seek a set $D$ such
+that for every $r$ the points $\delta\in E$ at which infinitely many
+answers are wrong about $\delta\in D$ form a stationary set. We test
+stationarity by asking, for each function $h:\omega_1\to\omega_1$, for
+a positive such $\delta$ closed under $h$.
+
+The $\aleph_2$ [chain condition](../../../lean/TopologyByExample/Forcing/FlipPoints/Last.lean)
+puts $E$ and the relevant part of $Q$ in an intermediate model, since
+we only need the restriction of $Q$ to $\omega_1^4$. Take a later
+[bit stage](../../../lean/TopologyByExample/Forcing/CoinChains/Decisions.lean)
+and let $D$ be its generic set. Suppose some condition and names for
+$r,h$ witness failure. In the model just before that stage take a
+countable elementary submodel containing the parameters and with height
+$\delta\in E$. Its [intersection with the ground structure](../../../lean/TopologyByExample/Forcing/FlipPoints/Hull.lean)
+belongs to the ground model, since no countable sets of ground elements
+have been added.
+
+Meet the dense sets of the countable model by a descending chain in the
+bit order. Its union leaves the bit at $\delta$ free. Choose two lower
+bounds making opposite decisions. The [same filter](../../../lean/TopologyByExample/Forcing/FlipPoints/Choice.lean)
+on the countable part of the iteration works for both bounds. The prefix can also decide $\delta\in E$ and the countably many entries
+$Q(\delta,m,a,i)$ with $a,i<\delta$ without choosing the bit. The
+[extension argument](../../../lean/TopologyByExample/Forcing/CoinChains/Join.lean)
+lifts both choices through the tail while retaining a common witness
+in each dense set of the ground submodel. Consequently both readings
+of $h$ and $r$ map $\delta$ into itself and the two readings of $r$
+agree below $\delta$. The [answers coincide](../../../lean/TopologyByExample/Forcing/CoinChains/Read.lean)
+at $\delta$. They cannot be eventually correct for both decisions.
+
 ## Conjunctions of the thirteen exact properties
 
 Here are all the minimal additional hypotheses of this form that give
@@ -171,16 +252,18 @@ for the codes. A tilde denotes negation.
 
 | Implication | Each alternative suffices | Without assumptions |
 |---|---|---|
-| A ⇒ B | `BN` or `E` or `X` | undetermined |
+| A ⇒ B | `BN` or `C` or `Co` or `E` or `X` | undetermined |
 | Hp ⇒ J | `~M` or `~O` | refuted |
 | I ⇒ J | `D` or `~M` or `~Me` or `Pa` | undetermined |
 | I ⇒ T | `D` or `~M` or `~Me` or `Pa` | undetermined |
 | T ⇒ J | `D` or `~Hu` or `~M` or `~Me` or `Pa` | refuted |
 
-For each of the eighteen alternatives there is a model of the hypothesis
-with the premise true and a model of it with the conclusion false. Thus
-neither endpoint is fixed. The [unconditional table](pairs.md#the-implication-table)
-supplies the countermodels for the two strict strengthenings.
+Each of the twenty alternatives has a model of the hypothesis with
+the premise true. Eighteen also have a model of it with the conclusion
+false. For the other two, $C$ and $Co$ in the first line, we do not
+know whether $B$ already follows from the hypothesis alone. The
+[unconditional table](pairs.md#the-implication-table) supplies the
+countermodels for the two strict strengthenings.
 
 * For $T ⇒ J$, either $\mathfrak b=\aleph_1$ or $\mathfrak s=\aleph_1$
   suffices. In either case $T$ forces $2^{\aleph_1}>\mathfrak c$, which gives $J$.
@@ -193,15 +276,51 @@ supplies the countermodels for the two strict strengthenings.
   Each of $¬M,¬Me,Pa$ implies $\mathfrak s=\aleph_1$.
 * For $A ⇒ B$ it suffices to have $J$, as above. Each of CH,
   $2^{\aleph_1}>\mathfrak c$ and the absence of uncountable $Q$-sets
-  gives $J$.
+  gives $J$. The other two cases use the subsequence argument below.
 
 The scope of the calculation is the [checked rules](../universe-theorems.yaml).
 Suppose a conjunction $H$ of signed exact properties leaves $P$ and $Q$
 unfixed, and gives $P ⇒ Q$. A minimal exclusion contained in
 $H ∧ P ∧ ¬Q$ must use both $P$ and $¬Q$. Conversely each such exclusion
 gives a sufficient condition minimal under deletion. Filtering the
-[223 prime implicates](basis.md) this way gives exactly the table above.
+[225 prime implicates](basis.md) this way gives exactly the table above.
 No conjunction of two or more exact literals is needed.
+
+## Large tower number
+
+**$C ∧ A ⇒ B$.** Assume $\mathfrak t>\aleph_1$. This gives
+$\mathfrak p>\aleph_1$. In fact we can replace $A$ by sequential
+compactness of all countably tight compact Hausdorff spaces.
+
+Take a sequence $d$ in a completely normal compact Hausdorff space
+and work in $K=\overline{\operatorname{ran} d}$. The countably tight
+case follows by hypothesis. Otherwise, as in the
+[argument about Moscow spaces](pairs.md#restrictions-on-a-counterexample-to-a--b),
+there is a free sequence $(x_\xi)_{\xi<\omega_1}$ in $K$ converging
+to a point $p$. For each $\xi$, choose a closed neighbourhood $N_\xi$
+of $p$ missing the closure of $\{x_\eta:\eta<\xi\}$. This is possible
+because $p$ belongs to the closure of every tail.
+
+Put $F=\bigcap_\xi N_\xi$. The closure of the free sequence meets $F$
+only at $p$. Indeed, any other point has a neighbourhood missing a
+tail, so if in the closure it must be in the closure of an initial
+segment. Thus the range of the free sequence and $F\setminus\{p\}$
+are separated sets. Complete normality gives an open neighbourhood $U$
+of the range with $\overline U\cap F=\{p\}$. We can remove $p$ from
+$U$ since it is outside the range.
+
+Every finite intersection of the $N_\xi$ contains a neighbourhood
+of $p$. Its interior meets $U$ in a nonempty open set with $p$ in
+its closure. Hence infinitely many terms of $d$ lie in that intersection
+and in $U$. As $\mathfrak p>\aleph_1$, some infinite set of indices
+is almost contained in each $\{n:d_n\in U\cap N_\xi\}$. The resulting
+subsequence can have no cluster point outside $\overline U\cap F$.
+Compactness gives convergence to $p$.
+
+The [subsequence argument](../../../lean/TopologyByExample/Theorems/FreeSubsequence.lean)
+applies even when $J$ fails, as it can under
+[Martin's axiom](handoff.md#b-without-j). Thus $A ⇒ B$ also holds
+under $Co$, which implies $C$.
 
 ## Separability and countable spread
 
@@ -277,6 +396,7 @@ Run these commands at the repository root.
 
 ```sh
 uv run python -m topology_by_example.universes pairs --assume GCH
+uv run python -m topology_by_example.universes pairs --assume GCH --signed
 uv run python -m topology_by_example.universes pairs --assume 'X, L'
 uv run python -m topology_by_example.universes pairs --assume CH --csv
 uv run python -m topology_by_example.universes pairs --assume '~Hu,~O'
@@ -289,8 +409,9 @@ For a countermodel one theorem must witness all of the assumptions, the
 premise and the negated conclusion, directly or by the indicated rules.
 For an implication the rules are applied to the assumptions and premise.
 An undecided entry allows a Boolean assignment satisfying the rules but
-lacks a simultaneous witness. The CSV gives the unconditional status for
-comparison. The last command lists each minimal alternative separately,
+lacks a simultaneous witness. The directed pair CSV gives the unconditional status for
+comparison. Add `--signed` to test every joint value and `--csv` to
+identify the model or rules deciding each case. The last command lists each minimal alternative separately,
 with its proof references.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.HechlerSplitting.Transfer
+import Mathlib.Data.Set.Finite.Lemmas
 import TopologyByExample.Forcing.PartitionForcing.Definability
 
 /-!
@@ -66,7 +67,7 @@ private noncomputable def generated (O R : ZFSet.{u}) (s : ℕ → ZFSet.{u}) :=
 omit [TransitiveModel V] in
 private theorem generic (hr : IsPre O R) (s : ℕ → ZFSet.{u}) (hs : ∀ n, s n ∈ O)
     (h : ∀ m n, m ≤ n → ZFSet.pair (s n) (s m) ∈ R)
-    (hd : ∀ D : Dense V O R, ∃ n, s n ∈ D.val) :
+    (hd : ∀ D : Dense V O R, ∃ n, ∃ b ∈ D.val, ZFSet.pair (s n) b ∈ R) :
     IsGenericSet V O R (generated O R s) ∧ ∀ n, s n ∈ generated O R s := by
   have he (n) : s n ∈ generated O R s := ZFSet.mem_sep.mpr ⟨hs n, n, hr.refl _ (hs n)⟩
   refine ⟨⟨ZFSet.sep_subset, ZFSet.mem_sep.mpr ⟨hr.zero, 0, hr.top _ (hs 0)⟩,
@@ -77,8 +78,8 @@ private theorem generic (hr : IsPre O R) (s : ℕ → ZFSet.{u}) (hs : ∀ n, s 
     obtain ⟨n, hn⟩ := (ZFSet.mem_sep.mp hb).2
     exact ⟨_, he (max m n), hr.trans _ _ _ (h _ _ (le_max_left _ _)) hm,
       hr.trans _ _ _ (h _ _ (le_max_right _ _)) hn⟩
-  · obtain ⟨n, hn⟩ := hd ⟨D, hD, hd'⟩
-    exact ⟨_, he n, hn⟩
+  · obtain ⟨n, b, hb, hn⟩ := hd ⟨D, hD, hd'⟩
+    exact ⟨b, ZFSet.mem_sep.mpr ⟨hr.right hn, n, hn⟩, hb⟩
 
 /-- Whenever the left side forces the test `i`, the right side is compatible with `j`. -/
 def Test (O R S : ZFSet.{u}) (C : ZFSet.{u} → ZFSet.{u} → Prop) (i j : ZFSet.{u}) : Prop :=
@@ -142,9 +143,13 @@ theorem exists_tested (hv : V.Countable) (hw : W.Countable)
   have ha (n) : a n ∈ O := (s n).property.1
   have hb (n) : b n ∈ O := (s n).property.2.1
   obtain ⟨hg, hga⟩ := generic hr a ha (fun _ _ h ↦ (hchain _ _ h).1) (V := V)
-    fun d ↦ hh (.inl d)
+    fun d ↦ by
+      obtain ⟨n, hn⟩ := hh (.inl d)
+      exact ⟨n, a n, hn, hr.refl _ (ha n)⟩
   obtain ⟨hg', hgb⟩ := generic hs b hb (fun _ _ h ↦ (hchain _ _ h).2) (V := W)
-    fun d ↦ hh (.inr d)
+    fun d ↦ by
+      obtain ⟨n, hn⟩ := hh (.inr d)
+      exact ⟨n, b n, hn, hs.refl _ (hb n)⟩
   refine ⟨_, _, hg, hg', ?_, ?_, fun _ _ hj ↦ ?_, fun _ _ hj ↦ ?_⟩
   · simpa only [a, h0] using hga 0
   · simpa only [b, h0] using hgb 0
@@ -210,6 +215,77 @@ theorem Transport.exists_pair (h : Transport O R S C) (h' : Transport O S R (fli
       (hr.left hip) (hs.left hjq) hc
   exact ⟨g, g', hg, hg', hg.up i hi p hip, hg'.up j hj q hjq, fun a ha b hb hm ↦
     ⟨hl a b hb (h.test ha hb hm), hr b a ha (h'.test hb ha hm)⟩⟩
+
+section Family
+
+variable {ι J : Type*} [Finite ι] [Nonempty ι] [Countable J]
+  {V : ι → Set ZFSet.{u}} [∀ i, TransitiveModel (V i)] {R : ι → ZFSet.{u}}
+  {A : (ι → ZFSet.{u}) → Prop}
+
+/-- Construct finitely many generic filters meeting additional countably many
+joint requests. The starting tuple and cofinally many tuples in the filters
+satisfy `A`. Every filter sees the same conditions of `K`. -/
+theorem exists_family (hv : ∀ i, (V i).Countable) (ho : ∀ i, O ∈ V i)
+    (hr : ∀ i, R i ∈ V i) (pre : ∀ i, IsPre O (R i))
+    (meet : ∀ x, (∀ i, x i ∈ O) → A x → ∀ i, ∀ D ∈ V i,
+      (∀ a ∈ O, ∃ b ∈ D, ZFSet.pair b a ∈ R i) →
+      ∃ y, (∀ j, ZFSet.pair (y j) (x j) ∈ R j) ∧ A y ∧
+        ∃ b ∈ D, ZFSet.pair (y i) b ∈ R i)
+    (test : ∀ x, (∀ i, x i ∈ O) → A x → ∀ i j, ∀ t ∈ K,
+      ZFSet.pair (x i) t ∈ R i → ∃ b, ZFSet.pair b (x j) ∈ R j ∧ ZFSet.pair b t ∈ R j)
+    (D : J → (ι → ZFSet.{u}) → Prop)
+    (dense : ∀ x, (∀ i, x i ∈ O) → A x → ∀ k,
+      ∃ y, (∀ j, ZFSet.pair (y j) (x j) ∈ R j) ∧ A y ∧ D k y)
+    {p : ι → ZFSet.{u}} (hp : ∀ i, p i ∈ O) (ha : A p) :
+    ∃ g : ι → ZFSet.{u}, (∀ i, IsGenericSet (V i) O (R i) (g i)) ∧
+      (∀ i, p i ∈ g i) ∧ (∀ i j, ∀ t ∈ K, t ∈ g i → t ∈ g j) ∧
+      (∀ x : ι → ZFSet.{u}, (∀ i, x i ∈ g i) → ∃ y, (∀ i, y i ∈ g i) ∧
+        (∀ i, ZFSet.pair (y i) (x i) ∈ R i) ∧ A y) ∧
+      ∀ k, ∃ x, (∀ i, x i ∈ g i) ∧ D k x := by
+  let X := {x : ι → ZFSet.{u} // (∀ i, x i ∈ O) ∧ A x}
+  let L (x y : X) := ∀ i, ZFSet.pair (x.val i) (y.val i) ∈ R i
+  have : ∀ i, Countable (Dense (V i) O (R i)) :=
+    fun i ↦ (show (Dense (V i) O (R i)).Countable from (hv i).mono fun _ h ↦ h.1).to_subtype
+  have : Nonempty ((Σ i, Dense (V i) O (R i)) ⊕ J) := by
+    obtain ⟨i⟩ := ‹Nonempty ι›
+    exact ⟨.inl ⟨i, O, ho i, fun _ h ↦ ⟨_, h, (pre i).refl _ h⟩⟩⟩
+  let tasks : (Σ i, Dense (V i) O (R i)) ⊕ J → X → Prop
+    | .inl d, x => ∃ b ∈ d.2.val, ZFSet.pair (x.val d.1) b ∈ R d.1
+    | .inr k, x => D k x.val
+  have step d (x : X) : ∃ y, L y x ∧ tasks d y := by
+    rcases d with ⟨i, d⟩ | k
+    · obtain ⟨y, h, a, b⟩ := meet _ x.property.1 x.property.2 i _ d.property.1 d.property.2
+      exact ⟨⟨y, fun j ↦ (pre j).left (h j), a⟩, h, b⟩
+    · obtain ⟨y, h, a, b⟩ := dense _ x.property.1 x.property.2 k
+      exact ⟨⟨y, fun j ↦ (pre j).left (h j), a⟩, h, b⟩
+  obtain ⟨s, h0, chain, hit⟩ := exists_chain_meeting (r := L)
+    (fun x i ↦ (pre i).refl _ (x.property.1 i))
+    (fun _ _ _ f g i ↦ (pre i).trans _ _ _ (f i) (g i)) tasks step ⟨p, hp, ha⟩
+  let a (i : ι) (n : ℕ) := (s n).val i
+  have hs (i n) : a i n ∈ O := (s n).property.1 i
+  have hg (i) := generic (pre i) (a i) (hs i) (fun _ _ h ↦ chain _ _ h i)
+    (V := V i) fun d ↦ hit (.inl ⟨i, d⟩)
+  refine ⟨fun i ↦ generated O (R i) (a i), fun i ↦ (hg i).1, fun i ↦ ?_, ?_, ?_, ?_⟩
+  · have e : a i 0 = p i := by simp [a, h0]
+    exact e ▸ (hg i).2 0
+  · intro i j t ht hi
+    let C (b c : ZFSet.{u}) := ∃ x, (∀ k, x k ∈ O) ∧ A x ∧ x i = b ∧ x j = c
+    have tt : Test O (R i) (R j) C t t := by
+      rintro b - c - ⟨x, hx, ax, rfl, rfl⟩
+      exact test x hx ax i j t ht
+    exact transfer_test (ho j) (hr j) (pre j) (a i) (a j) (hs i) (hs j)
+      (fun n ↦ ⟨_, (s n).property.1, (s n).property.2, rfl, rfl⟩) (pre i)
+      (fun _ _ h ↦ ⟨chain _ _ h i, chain _ _ h j⟩) (hg j).1 (ZFSet.mem_sep.mp hi).1 tt hi
+  · intro x hx
+    choose n hn using fun i ↦ (ZFSet.mem_sep.mp (hx i)).2
+    obtain ⟨j, -, hj⟩ := Set.exists_max_image Set.univ n Set.finite_univ Set.univ_nonempty
+    exact ⟨_, fun i ↦ (hg i).2 (n j), fun i ↦ (pre i).trans _ _ _
+      (chain _ _ (hj i trivial) i) (hn i), (s (n j)).property.2⟩
+  · intro k
+    obtain ⟨n, hn⟩ := hit (.inr k)
+    exact ⟨_, fun i ↦ (hg i).2 n, hn⟩
+
+end Family
 
 end Pairing
 end TopologyByExample.Forcing

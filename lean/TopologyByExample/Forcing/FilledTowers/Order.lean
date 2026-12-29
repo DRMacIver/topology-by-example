@@ -204,7 +204,8 @@ theorem definable_normal (ok : D.Ok N.carrier) (hα : B.Index α) (m : ℕ) :
   have hm : zfNat.{u} m ∈ N.carrier := trans hω (zfNat_mem_omega m)
   refine ⟨fun p ↦ ∃ n ∈ ZFSet.omega.{u}, zfNat.{u} m ⊆ n ∧ ∃ L ∈ D.X,
     (∀ x ∈ L, ∃ ζ ∈ dom p, ∃ ν ∈ N.carrier, x = ZFSet.pair ζ ν) ∧
-    (∀ δ ∈ dom p, δ ∉ D.T → ∃ θ ∈ dom p, θ ∈ D.T ∧ θ ∈ δ ∧ ∀ ζ ∈ D.T, ζ ∈ δ → ζ ∈ θ ∨ ζ = θ) ∧
+    (∀ δ ∈ dom p, δ ∉ D.T → δ ≠ ∅ →
+      ∃ θ ∈ dom p, θ ∈ D.T ∧ θ ∈ δ ∧ ∀ ζ ∈ D.T, ζ ∈ δ → ζ ∈ θ ∨ ζ = θ) ∧
     ∀ γ ∈ dom p, γ ∈ D.T → ∀ a ∈ aleph1In N.carrier, ZFSet.pair γ a ∈ p →
       ((∀ i ∈ ZFSet.omega.{u}, ∀ j ∈ ZFSet.omega.{u},
         ZFSet.pair γ (ZFSet.pair a (ZFSet.pair i j)) ∈ D.S → i ∈ n ∧ j ∈ n) ∧

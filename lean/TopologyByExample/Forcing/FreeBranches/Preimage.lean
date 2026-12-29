@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.FreeBranches
 open TransitiveModel FarRelationRows
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {I W F D R S E i Y c y : ZFSet.{u}}
+  {I J W F D R S E i Y c y : ZFSet.{u}} {test : ZFSet.{u} → ZFSet.{u} → Prop}
 
 /-- Ranks whose labels belong to a specified set. -/
 @[expose] def pre (W E Y : ZFSet.{u}) :=
@@ -65,9 +65,9 @@ theorem countable_of_pre (he : E ∈ V) (hy : Y ∈ V) (hw : W ∈ V) (hf : IsFu
 
 /-- A common upper bound for labels yields one for the corresponding ranks. -/
 private theorem ranks_bound (hs : R ⊆ records I W) (hc : Coherent R)
-    (hd : Indexed W F D I) (hD : Codes W F S i) (hf : c ∈ F)
+    (hd : Indexed test W F D J) (hD : Codes test W F S i) (hf : c ∈ F)
     (hma : ∃ a ∈ c, ∀ b ∈ c, b ∈ a ∨ b = a)
-    (hb : ∀ a ∈ c, ∃ x, ZFSet.pair a x ∈ graph W R i ∧ ZFSet.pair x y ∈ rel W I R) :
+    (hb : ∀ a ∈ c, ∃ x, ZFSet.pair a x ∈ graph W R i ∧ ZFSet.pair x y ∈ rel test W J R) :
     Bound W S c := by
   obtain ⟨a, ha, hmax⟩ := hma
   obtain ⟨x, hg, he⟩ := hb a ha
@@ -86,9 +86,9 @@ private theorem ranks_bound (hs : R ⊆ records I W) (hc : Coherent R)
 
 /-- Finite boundedness descends along each branch. -/
 theorem pre_bounded (hw : W ∈ V) (ho : W.IsOrdinal) (hne : ∅ ∈ W) (hs : R ⊆ records I W)
-    (hc : Coherent R) (hd : Indexed W (finSubsetsIn V W) D I)
-    (hD : Codes W (finSubsetsIn V W) S i) (hY : Y ∈ V)
-    (hb : BoundedSetIn V W (rel W I R) Y) :
+    (hc : Coherent R) (hd : Indexed test W (finSubsetsIn V W) D J)
+    (hD : Codes test W (finSubsetsIn V W) S i) (hY : Y ∈ V)
+    (hb : BoundedSetIn V W (rel test W J R) Y) :
     BoundedSetIn V W S (pre W (graph W R i) Y) := by
   intro c hm hf
   obtain ⟨hsub, hfin⟩ := (finitePartIn_iff hm).mp hf

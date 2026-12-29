@@ -61,7 +61,7 @@ to agree when $Hu,N,O$ hold.
 The [terminal path space at larger continuum](topological-models/higher-paths.md)
 refutes $K=Hu ∧ L ∧ N$ and $K=L ∧ N$ at once. The model has $K$ and
 $¬N$ regardless of the value of $L$. The first proposed equation would
-have left **30,722** of the [47,640 allowed assignments](universe-implications.md).
+have left **30,554** of the [47,360 allowed assignments](universe-implications.md).
 
 ## Six predictions refuted by the terminal path model
 
@@ -93,13 +93,13 @@ $N$ holds while $A$ and $B$ fail.
 Each row survives **individually** when we use every record, including
 unreviewed drafts. Every input allowed by the rules has a joint witness
 of the inputs and output. The last column counts the assignments the
-equation alone would remove from 47,640. These counts overlap.
+equation alone would remove from 47,360. These counts overlap.
 
 | Candidate | Inputs witnessed | Weakest evidence needed to cover them | Would remove |
 |---|---:|---|---:|
-| $I=BN$ | 2/2 | Lean | 16,836 |
-| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
-| $Co=B ∧ Hp ∧ ¬F$ | 6/6 | Lean | 11,171 |
+| $I=BN$ | 2/2 | Lean | 16,696 |
+| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,334 |
+| $Co=B ∧ Hp ∧ ¬F$ | 6/6 | Lean | 11,143 |
 
 No equation on this list uses only the fourteen further properties.
 The [label construction](topological-models/label-covers.md) gives $K$ with $¬L$.
@@ -128,7 +128,7 @@ in that bit with different outputs. This adds just one equation.
   separable compact Hausdorff spaces is equivalent to sequential compactness
   of all completely normal compact Hausdorff spaces. Both answers for $B$
   have Lean witnesses there. The only missing input of eight is $¬Hu,¬O,B$.
-  The equation would remove 16,840 assignments.
+  The equation would remove 16,700 assignments.
 
 The [guided ladder models](topological-models/handoff.md#combining-prediction-with-ladder-uniformisation)
 at $¬X$ have $J,¬BN,¬X,¬B,¬F$. They refute both $J=BN ∨ B ∨ F$ and
@@ -202,13 +202,13 @@ The `large_cardinal` column in the CSV names it.
 | Through reviewed drafts, all inputs witnessed | 2 | 0 | 2 |
 | All records, all inputs witnessed | 2 | 0 | 2 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 19 | 92 |
-| All records, allowing guesses (`--include-partial`) | 2 | 20 | 230 |
+| All records, allowing guesses (`--include-partial`) | 2 | 20 | 212 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation
 can also disappear when a draft supplies a counterexample.
 
-For comparison, among the 47,640 assignments the only property determined
+For comparison, among the 47,360 assignments the only property determined
 by all the others is $BN$. Its minimal sets of arguments, even without the
 arity bound, give $BN=I ∧ D=I ∧ Pa=I ∧ ¬Me=I ∧ ¬M$ by $BN ⇒ I$ and
 [`I_dichotomy`](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean).

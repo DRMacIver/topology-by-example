@@ -1,8 +1,8 @@
 # Continuing the forcing experiments
 
-This branch, `codex/topological-universe-models`, builds on
-[PR 1776](https://github.com/DRMacIver/topology-by-example/pull/1776)
-at `a0bf2c0975`. The main library includes the branch transfer for 1S,
+[PR 2483](https://github.com/DRMacIver/topology-by-example/pull/2483)
+continues [PR 2209](https://github.com/DRMacIver/topology-by-example/pull/2209)
+at `7a7871fdfc`. The main library includes the branch transfer for 1S,
 the narrow validity proofs and both 6BQ models. The theorem table
 records their simultaneous conclusions.
 
@@ -15,20 +15,20 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 384 | Two models of the same exact profile with opposite signs |
-| One sign known | 278 | One model, including two conditional positive witnesses |
-| Neither sign known | 153 | No witness recorded for either sign |
+| Independent | 401 | Two models of the same exact profile with opposite signs |
+| One sign known | 264 | A model for just one sign |
+| Neither sign known | 150 | No witness recorded for either sign |
 
-All **983 of 1,414** settled questions have answers without a large
-cardinal assumption. Only two one-sided witnesses still need a
-supercompact cardinal. These give A and B with a Souslin tree and
-large tower number. The
-[column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 431 gaps are. A fresh model in a column with one sign known
+Of the **1,000 of 1,414** questions settled here, 999 have answers without a
+large cardinal assumption. With a Souslin tree and large tower number, the
+positive witnesses to A and B use a supercompact cardinal. There is an
+[unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
+The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 414 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
-The broader [SAT calculation](basis.md) gives 223 prime implicates on the
-27 variables and a minimum equivalent set of 49 clauses. They admit 47,640
+The broader [SAT calculation](basis.md) gives 225 prime implicates on the
+27 variables and a minimum equivalent set of 50 clauses. They admit 47,360
 total assignments. Twenty-three have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
@@ -43,11 +43,36 @@ case $\mathfrak b>\aleph_1$.
 The [covering algebra](label-covers.md) separates $K$ from $L$ and the
 [capturing compactum](conditional.md#n-without-a-or-b-under-gch) separates $N$ from $B$.
 Under either CH or GCH [all 20 directions](conditional.md) between the five
-properties with variable values have answers. An additional
+properties with variable values have answers. Among the forty possible
+[signed pairs](conditional.md#joint-values-under-gch), two are excluded
+and thirty-five have witnesses. A point iteration with free bits gives
+$N,A,B,Hp$ simultaneously. At [large tower number](conditional.md#large-tower-number),
+$A ⇒ B$ follows even without $J$, excluding 280 further assignments. An additional
 [argument from countable spread](conditional.md#separability-and-countable-spread)
 gives $K ∧ L ⇒ B$ under $2^{\aleph_1}>\mathfrak c$, excluding 324
 assignments on the 27 properties. A [joint model](free-branches.md)
-satisfies all three hypotheses, with $A,J,N$ as well.
+satisfies all three hypotheses, with $A,J,N$ as well. Two
+[variants](free-branches.md#keeping-a-small-bounding-number) with
+$\mathfrak b=\aleph_1$ give $L,A,B,J,N$ and $¬K$ for
+`realised_bigFamilies_cohen_noTree_power` and `realised_narrow_noTree_power`.
+The [finite support variant](free-branches.md#small-splitting-and-large-bounding)
+gives $L,¬A,¬B,¬N$ in `realised_hechler_noTree_power` and
+`realised_narrow_noTree_power`. Thus both signs of $B$ occur in each.
+A [different iteration](free-qset.md) gives $L$ in `realised_hechler_qset_noTree`,
+where the covered node construction gives $¬L$. The [moving branch](orbit.md)
+gives $L$ with $¬A$ in `realised_tower_qset_noTree`. Again the covered node
+construction gives $¬L$ in that profile.
+[Labelled towers](labelled-towers.md) give $¬J$ at the same cardinal values
+with either choice of the Souslin hypothesis. In the absence of Souslin
+trees they also give $L$, witnessing $¬C,L,¬J$ in a single extension.
+The [permutation tower](orbit.md#permuting-the-promises) gives $¬Tr$
+in those two profiles. Its model without Souslin trees witnesses $¬C,L,¬Tr$.
+
+A [diagonal automorphism](orbit.md#a-diagonal-automorphism) gives $¬Tr$
+in the profile `realised_qset_tree`, with a small nonmeagre set.
+
+A [forest with countable traces](#countable-traces-in-the-power-gap) gives
+$¬Tr$ with a small nonmeagre set, no Souslin trees and $\mathfrak c<2^{\aleph_1}$.
 
 ## Reproduce the calculation
 
@@ -70,13 +95,14 @@ uv run python -m topology_by_example.universes matrix --full --csv
 uv run python -m topology_by_example.universes basis
 uv run python -m topology_by_example.universes pairs --csv
 uv run python -m topology_by_example.universes pairs --assume GCH
+uv run python -m topology_by_example.universes pairs --assume GCH --signed
 uv run python -m topology_by_example.universes pairs --conditions
 uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 105 interpretation claims, 341 signed
-rules and 1,076 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 106 interpretation claims, 344 signed
+rules and 1,097 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -728,6 +754,119 @@ to conflict at comparable nodes, the fresh flag would have to be
 discarded at the lower rank. The lower node then did not move, giving
 a conflict in a single prescription.
 
+### Permutation towers without Q-sets
+
+In each of the following four models the continuum is $\aleph_2$, there
+are no Souslin trees and the permutation tower gives $¬Tr$.
+
+For [the Hechler model](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Model.lean)
+with $2^{\aleph_1}=\mathfrak c$, retain the forest orders from the
+preceding construction and omit the orders coding subsets of a $Q$-set.
+This gives more freedom to change the coins. If $K$ is a countable
+elementary submodel containing the parameters, a flip in **any** block
+outside $K$ preserves the generic filter on $K$. Indeed, every forest
+label used in a condition in $K$ has height below $K\cap\omega_1$.
+By the ccc, the names in $K$ for the tree relations below this height
+give the same answers after the change. Thus the translated labels
+[agree at these heights](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Fixed.lean).
+
+Suppose $(x_i)_{i<\omega_1}$ enumerates distinct points of a $Q$-set.
+For each $i$ take a [countable hull](../../../lean/TopologyByExample/Forcing/FreeHechler/HullTests.lean)
+$K_i$ containing $i$, the parameters and a name for the sequence of
+sets of finite prefixes of the $x_i$. Put $\delta(i)=K_i\cap\omega_1$.
+Mark $x_i$ according to the first coin in block $\delta(i)$. Some
+condition forces a name for a countable family of closed sets to
+recover exactly this marking by their union, relative to the sequence.
+Take a second countable elementary submodel $K$ containing the condition,
+the parameters and this last name. Set $i=K\cap\omega_1$.
+Then $\delta(i)>i$, so $\delta(i)$ belongs to neither $K$ nor $K_i$.
+Changing the chosen coin preserves the condition and the family of
+closed sets by agreement on $K$, and preserves $x_i$ by agreement
+on $K_i$. This [contradicts the marking](../../../lean/TopologyByExample/Forcing/FreeHechler/Outside.lean).
+
+For $2^{\aleph_1}>\mathfrak c$, use the
+[common relation](free-branches.md) at cofinally many stages of the
+[permutation tower iteration](../../../lean/TopologyByExample/Forcing/FreeTower/Schedule.lean).
+This gives the free or bounded principle and hence $L$. The strict
+inequality already rules out uncountable $Q$-sets. The three choices
+of additional orders below all have $\mathfrak t=\aleph_1$.
+
+| Additional orders | $\mathfrak s$ | $\mathfrak b$ |
+|---|---|---|
+| [Hechler and full-section Laver–Prikry](../../../lean/TopologyByExample/Forcing/FreeTower/Large.lean) | $\aleph_2$ | $\aleph_2$ |
+| [Canjar](../../../lean/TopologyByExample/Forcing/FreeTower/Canjar.lean) | $\aleph_2$ | $\aleph_1$ |
+| [None required](../../../lean/TopologyByExample/Forcing/FreeTower/Small.lean) | $\aleph_1$ | $\aleph_1$ |
+
+For the small values the [preservation argument](../../../lean/TopologyByExample/Forcing/FreeTower/Catching.lean)
+uses the labelled catching condition with a single possible label.
+A set of pairs with this label carries exactly the information of its
+first projection, so the preservation theorems for the permutation tower
+and the common relation apply to the original unlabelled tests.
+
+### Small splitting and large bounding in the power gap
+
+For the fourth choice of the splitting and bounding numbers,
+$\mathfrak s=\aleph_1<\mathfrak b=\mathfrak c=\aleph_2<2^{\aleph_1}$,
+use the [common relation](free-branches.md) to organise specialisation.
+The [conclusion](../../../lean/TopologyByExample/Forcing/FreeTower/Orbit.lean)
+is again $¬Tr$ with no Souslin trees. Here we need only the colouring
+of the resulting forest.
+
+The key is to turn the thin relation $U$ into a forest. Keep an edge
+into $y$ only if, for every $z$ with $z\to y$, the predecessors of
+$z$ are exactly the predecessors of $y$ below $z$. The same test then
+holds at each such $z$, by applying the equality twice. The
+[pruned relation](../../../lean/TopologyByExample/Forcing/FreeTower/Prune.lean)
+is transitive and its predecessors are linearly ordered. An uncountable
+chain would contradict thinness since every finite subset would have a
+strict upper bound. Moreover the embeddings of thin forests survive
+pruning. Every edge into a marked point comes from a corresponding
+edge of the original forest. Pulling back these edges gives the
+predecessor equality at that point.
+
+Interleave Hechler forcing with the specialisation orders for
+[translates of these forests](../../../lean/TopologyByExample/Forcing/FreeTower/Common.lean).
+A Souslin tree in the final extension would yield a thin forest by
+discarding the edges out of a countable set of vertices. At a sufficiently
+late stage its code is among those embedded in the common relation.
+Pulling the [countable colouring](../../../lean/TopologyByExample/Forcing/FreeTower/Colour.lean)
+back to a cofinal set and deleting the countable exception would
+give an uncountable antichain in the original order.
+
+### Countable traces in the power gap
+
+The [next model](../../../lean/TopologyByExample/Forcing/TraceForest/Model.lean)
+has no Souslin trees and satisfies
+$\operatorname{non}(\mathcal M)=\aleph_1<\operatorname{cov}(\mathcal M)=\mathfrak c=\aleph_2<2^{\aleph_1}$.
+It gives $¬Tr$ in `realised_noSouslin_cohen_power`, where the
+[induced automorphism model](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/PowerRows.lean)
+gives $Tr$.
+
+We need the orders of finite partial colourings to have only countably many compatibility
+patterns on any countable set of conditions. For a function
+$g:\omega_1\to\omega_1$, [restrict the forest](../../../lean/TopologyByExample/Forcing/TraceForest/Gaps.lean)
+once more. Keep an edge from $x$ to $y$ if for every $x\leq\beta<y$
+with $g(\beta)\leq y$ there is a predecessor of $y$ strictly between
+$\beta$ and $g(\beta)$. Bound the vertices of the countable set by $\delta$.
+A vertex above both $\delta$ and $g(\delta)$ with any predecessor in the
+set now has a predecessor between $\delta$ and $g(\delta)$ with the same
+predecessors in the set. Thus [countably many representatives](../../../lean/TopologyByExample/Forcing/TraceForest/Types.lean)
+suffice, including one for the empty pattern if needed.
+
+Why do the embeddings still suffice to eliminate Souslin trees?
+In each image the [first vertices above a cut](../../../lean/TopologyByExample/Forcing/TraceForest/First.lean)
+pull back to an antichain, so their ordinals have a countable bound.
+The [preparation](../../../lean/TopologyByExample/Forcing/TraceForest/Ground.lean)
+alternates the embedding orders with countably closed orders adding
+eventual bounds on functions from $\omega_1$ to $\omega_1$. A ccc name for
+such a function has only countably many possible values at each argument,
+so a ground function bounds it pointwise. We can therefore take $g$ to
+dominate the bounds on first vertices eventually. Every predecessor of
+an image vertex is in the image. Following predecessors down to the first
+one above each cut shows that the edges [survive on a cofinal part](../../../lean/TopologyByExample/Forcing/TraceForest/Lift.lean).
+Interleaving these colouring orders with Cohen forcing gives the required
+covering number and a traced filtration, hence a nontrivial automorphism.
+
 ### Weak separation in 5Q
 
 A family of at most $\aleph_1$ subsets of $\omega$ has some of its members
@@ -882,6 +1021,72 @@ support. A later block stage reads it with the same enumeration of labels.
 If no earlier row has infinite intersection with the set, every finite
 union misses a point. Dense requirements then give infinitely many
 points of the set in the new row.
+
+### Keeping a tower and changing the tree
+
+One can arrange $¬A,¬J$ together in each of three extensions with
+$\mathfrak t=\mathfrak c=\aleph_2$. Start with a
+[$\sigma$-centred NSV tower](../../../lean/TopologyByExample/Forcing/NSVTower/CentredModel.lean)
+and a Souslin tree. Here the tower is a strictly increasing chain modulo
+finite sets of length $\omega_1$ whose separation orders for clubs are
+$\sigma$-centred. It survives ccc forcing and gives $¬J$ once
+$\mathfrak t>\aleph_1$. Keep the block and colouring stages of the preceding
+construction. These give $¬A$ in each case. The choice of orders on the
+reserved stages gives the three alternatives.
+
+* All ccc orders give [Martin's axiom](../../../lean/TopologyByExample/Forcing/DowCompacta/Models.lean).
+* The [$\sigma$-centred orders](../../../lean/TopologyByExample/Forcing/DowCompacta/TreeModel.lean)
+  suffice for the large tower number and allow us to keep the Souslin tree.
+* After adding one Cohen real, use the [filling axiom](../../../lean/TopologyByExample/Forcing/DowCompacta/FillingModel.lean).
+  The result satisfies Souslin's hypothesis and fails Martin's axiom.
+  It also gives $K,L,Hp$.
+
+**Keeping the tree.** In the second case, the whole iteration has ccc
+product with every ccc order. To see this,
+[run the same list of names](../../../lean/TopologyByExample/Forcing/DowCompacta/CentredRun.lean)
+over a ccc extension. Induct on stages. Agreement on the earlier orders
+gives the same forcing up to the current stage. Commuting the two generic
+filters now gives the same interpretation of the current name. A countable
+cover by centred sets persists. The finite conditions for the blocks and
+colourings also stay the same. For the colouring order, apply the earlier
+countable reduction argument *in the extension*. It applies to new families
+there because it only needs the preceding construction, even if the list
+of names misses new requests. Thus the lifted iteration is ccc and agrees
+with the old one. Taking the other order to be the Souslin tree proves
+the required preservation.
+
+**Keeping the filling family.** The Cohen real gives a family of partial
+functions indexed by $\omega_1$. On every unbounded set of indices and
+for arbitrarily large $n$, all values $v<n$ occur at coordinate $n$.
+[Complete the functions](../../../lean/TopologyByExample/Forcing/MixedIteration/Recurring.lean)
+and arrange that every initial pattern recurs cofinally. There are only
+countably many finite patterns, so one can discard a bounded initial
+segment to remove all patterns with bounded occurrence, then copy a
+remaining function into each vacated place. At reserved stages accept
+names preserving filling. The block orders are $\sigma$-centred.
+
+For the [colouring order](../../../lean/TopologyByExample/Forcing/DowCompacta/FillingColours.lean),
+take conditions indexed by an unbounded subset of $\omega_1$. A triple
+$(x,y,k)$ gives the pair $(x,y)$ one of its colours $k$. Call $(x,k)$ its tag.
+Thin to a common finite size bound, then maximise the finite set of tags
+common to an unbounded subfamily. Call the first coordinates of the
+remaining tags of each condition its petal. Any countable set meets the
+petals at only boundedly many indices. For arbitrarily large $n$ each
+$v<n$ occurs at unboundedly many remaining indices, since otherwise
+taking one bound for each sufficiently large $n$ would contradict filling
+on a tail.
+
+Choose a condition for each of these $n$ requests so that their union
+is a condition. Allow an extra countable set that all petals must miss.
+For one request, the available petals escape every finite union of rows,
+since each row is countable. The countable reduction gives a countable
+sample with the same property. Recursively solve the other requests
+with all the rows indexed by second coordinates in the sample added to
+the forbidden set. Now choose a member of the sample whose petal misses
+all rows indexed by the recursive solution. The two avoidances prevent
+conflicts between tags outside the root and the other side's rows.
+The common tags already satisfy every restriction on both sides.
+The union therefore works, as required for filling.
 
 ### Large tower number without Martin's axiom
 

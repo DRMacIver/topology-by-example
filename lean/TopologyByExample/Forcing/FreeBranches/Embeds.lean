@@ -10,8 +10,9 @@ public import TopologyByExample.Forcing.HereditaryRows.FreePoset
 /-!
 # Embeddings into a common thin relation
 
-A partial increasing map need only send edges to edges. Its image must have arbitrarily large
-points avoiding edges from any prescribed finite set in the common relation.
+A partial increasing map sends edges to edges and lifts all predecessors of any
+point in its image. Its image has arbitrarily large points avoiding edges from
+any prescribed finite set in the common relation.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -34,6 +35,10 @@ structure Embeds (V : Set ZFSet.{u}) [TransitiveModel V] (S e U : ZFSet.{u}) : P
   /-- Strict order and edges are preserved. -/
   step : ∀ {α x β y}, ZFSet.pair α x ∈ e → ZFSet.pair β y ∈ e → α ∈ β →
     x ∈ y ∧ (ZFSet.pair α β ∈ S → ZFSet.pair x y ∈ U)
+  /-- Every incoming edge at a point of the image comes from a source edge. -/
+  pull : ∀ β ∈ aleph1In V, ∀ y ∈ aleph1In V, ∀ x ∈ aleph1In V,
+    ZFSet.pair β y ∈ e → ZFSet.pair x y ∈ U →
+      ∃ α ∈ aleph1In V, ZFSet.pair α x ∈ e ∧ ZFSet.pair α β ∈ S
   /-- Arbitrarily high graph entries avoid edges from any fixed finite set. -/
   above : ∀ t ∈ V, FinitePartIn V (aleph1In V) t → ∀ γ ∈ aleph1In V,
     ∃ β ∈ aleph1In V, ∃ y ∈ aleph1In V, ZFSet.pair β y ∈ e ∧ γ ∈ β ∧ γ ∈ y ∧

@@ -20,6 +20,7 @@ promises with levels below `β`. The sets named by these promises have limits al
 the extension. The limits have names for the stage `β`, which are promises of level `μ`. So there is
 a finite set `E` of promises of level `μ` such that for each `n` and almost all `j` each promise of
 `p_j` with level below `β` names a set with the same numbers below `n` as a member of `E`.
+If there is no tower stage before `β`, no promise has level below `β` and `E` is empty.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
@@ -55,7 +56,7 @@ private theorem exists_promise_set {V : Set ZFSet.{u}} [TransitiveModel V] (ok :
 
 /-- The limits of the promises with levels below `β` of a sequence of conditions. -/
 theorem exists_limit_promises (ok : D.Ok N.carrier) (hF : D.Full N.carrier) (hβ : B.Index β)
-    (hβ0 : β = ∅ ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ) (hK : IsGeneric (B.poset hβ) K)
+    (hβ0 : (∀ ζ ∈ β, ζ ∉ D.T) ∨ β ∈ D.T ∧ ∃ μ, D.Prev β μ) (hK : IsGeneric (B.poset hβ) K)
     (hU : IsUltrafilterIn (N.extend _ hK).carrier U) (hA : A ∈ N.carrier)
     (hη : η ∈ aleph2In N.carrier) (hAd : A ⊆ fsDomain N.carrier (insert η η))
     (hAη : ∀ q ∈ A, η ∈ dom q) {J : ℕ} (hAJ : ∀ q ∈ A, ∃ g ∈ N.carrier, Lists D.toCode η β J q g)
@@ -63,11 +64,15 @@ theorem exists_limit_promises (ok : D.Ok N.carrier) (hF : D.Full N.carrier) (hβ
     ∃ E ∈ D.X, (∀ ζ ν, ZFSet.pair ζ ν ∈ E → D.Prev β ζ) ∧ ∀ n : ℕ, ∃ s ∈ U, ∀ j ∈ s,
       j ∈ ZFSet.omega → ∀ ζ ν, ZFSet.pair ζ ν ∈ low (D.pr η (apply (apply f j) η)) β →
         ∃ ζ' ν', ZFSet.pair ζ' ν' ∈ E ∧ ∀ i < n, i ∈ ev K ν' ↔ i ∈ ev K ν := by
-  rcases hβ0 with rfl | ⟨hβT, μ, hμ⟩
+  rcases hβ0 with h0 | ⟨hβT, μ, hμ⟩
   · obtain ⟨s, hs, -⟩ := hU.exists_subset (S := (∅ : Set ℕ)) Set.finite_empty (Y := fun _ ↦ ∅)
       fun _ h ↦ h.elim
-    exact ⟨∅, ok.empty, fun ζ ν h ↦ (ZFSet.notMem_empty _ h).elim, fun n ↦ ⟨s, hs,
-      fun j _ _ ζ ν h ↦ (ZFSet.notMem_empty _ (pair_mem_low.mp h).2).elim⟩⟩
+    refine ⟨∅, ok.empty, fun ζ ν h ↦ (ZFSet.notMem_empty _ h).elim, fun n ↦ ⟨s, hs,
+      fun j _ hj ζ ν h ↦ ?_⟩⟩
+    have hq := apply_mem_codomain hff hj
+    have ha := ((cond_spec (B.index_succ hη) (hAd hq)).2.2.2 η (hAη _ hq)).1
+    obtain ⟨hx, hζ⟩ := pair_mem_low.mp h
+    exact (h0 ζ hζ (ok.level _ (ok.prom η hη _ ha).1 ζ ν hx)).elim
   have hNV : N.carrier ⊆ (N.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
   have hω : ZFSet.omega.{u} ∈ N.carrier := omega_mem
   have hωV := hNV hω

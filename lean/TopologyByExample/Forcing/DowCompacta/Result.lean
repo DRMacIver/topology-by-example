@@ -29,9 +29,9 @@ open TransitiveModel
 variable {M : CTM.{u}} {p : Plan M.carrier} {b : Book M} {G : Set ZFSet.{u}}
   {N : ZFSet.{u} → CTM.{u}}
 
-theorem Along.complete (s : Along p b G N (aleph2In M.carrier)) :
+theorem Along.complete (s : Along p.toLayout b G N (aleph2In M.carrier)) :
     Complete (N (aleph2In M.carrier)).carrier (aleph2In M.carrier)
-      (history M p G (aleph2In M.carrier)) := by
+      (history M p.toLayout G (aleph2In M.carrier)) := by
   refine ⟨s.sound.rows, fun _ h ↦ s.special h, ?_⟩
   intro D hD hs hc hi
   have hn : ∃ x, x ∈ D := by

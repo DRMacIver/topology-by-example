@@ -405,6 +405,16 @@ def test_conditional_pairs(capsys):
     assert "A ⇒ B now follows and has a countermodel" in result
     assert tool.main(["pairs", "--assume", "~P,A"], tables) == 0
     assert "Fewer than two" in capsys.readouterr().out
+    assert tool.main(["pairs", "--signed", "--assume", "extra", "--csv"], tables) == 0
+    signed = {r["pattern"]: r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert len(signed) == 12
+    assert signed["A, ~B"]["status"] == "excluded"
+    assert signed["A, ~B"]["rules"] == "gain"
+    assert signed["A, B"]["model"] == "alone"
+    assert signed["A, ~C"]["status"] == signed["~A, ~B"]["status"] == "undetermined"
+    assert signed["B, ~C"]["model"] == "after"
+    assert tool.main(["pairs", "--signed", "--conditions"], tables) == 1
+    assert "--signed" in capsys.readouterr().err
     for bad in ("P,extra", "P,H", "unknown"):
         assert tool.main(["pairs", "--assume", bad], tables) == 1
         assert capsys.readouterr().err
@@ -539,7 +549,7 @@ def test_projected_basis(tables, capsys):
     for names, sizes, count in (
         (u.exact, {2: 46}, 18),
         (tool.studied(u, True), {2: 3, 3: 4}, 6),
-        (u.properties, {2: 85, 3: 83, 4: 54, 5: 1}, 49),
+        (u.properties, {2: 85, 3: 85, 4: 54, 5: 1}, 50),
     ):
         result = basis(u, names)
         assert Counter(map(len, result.primes)) == sizes
@@ -554,11 +564,11 @@ def test_projected_basis(tables, capsys):
     }
     assert tool.main(["basis", "--csv"], tables) == 0
     rows = list(csv.DictReader(StringIO(capsys.readouterr().out)))
-    assert len(rows) == 223
-    assert sum(row["in_basis"] == "true" for row in rows) == 49
+    assert len(rows) == 225
+    assert sum(row["in_basis"] == "true" for row in rows) == 50
     for c in result.clauses:
         if len(c) == 4:
-            # Each of the three four-literal clauses is essential even among all 223 primes.
+            # Each of the three four-literal clauses is essential even among all 225 primes.
             rest = [list(map(u.number, other)) for other in result.primes if other != c]
             with Solver(bootstrap_with=rest) as solver:
                 assert solver.solve(assumptions=list(map(u.number, negate(c))))
@@ -578,8 +588,42 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 384, "+": 82, "+†": 2, "−": 194, "?": 153,
+        "Y": 108, "N": 491, "±": 400, "±†": 1, "+": 71, "+†": 1, "−": 192, "?": 150,
     }
+    qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
+    assert qset.symbol == "±"
+    assert "FreeQSet.exists_hechler_qset" in qset.positive.label
+    assert "exists_ctm_coveredNodes_splitting_qset" in qset.negative.label
+    tower = matrix.profiles["realised_tower_qset_noTree"].answers["L"]
+    assert tower.symbol == "±"
+    assert "Orbit.exists_tower_qset" in tower.positive.label
+    assert "exists_ctm_coveredNodes_tower_qset" in tower.negative.label
+    for suffix in ("tree", "noTree"):
+        name = f"realised_tower_qset_{suffix}"
+        tightness = matrix.profiles[name].answers["J"]
+        assert tightness.symbol == "±"
+        assert f"{name}_inseparableSteps" in tightness.positive.label
+        assert f"OrbitUT.exists_labelled_{suffix}" in tightness.negative.label
+        remainder = matrix.profiles[name].answers["Tr"]
+        assert remainder.symbol == "±"
+        assert "exists_qSet_mathias_automorphismsInduced" in remainder.positive.label
+        assert f"OrbitTower.exists_{suffix}" in remainder.negative.label
+    for name, negative in (
+        ("hechler_noTree", "exists_nontrivialAutomorphism_hechler_noTree"),
+        ("mathias_cohen_noTree_power", "FreeTower.exists_large"),
+        ("bigFamilies_cohen_noTree_power", "FreeTower.exists_canjar"),
+        ("narrow_noTree_power", "FreeTower.exists_small"),
+        ("hechler_noTree_power", "FreeTower.exists_orbit"),
+        ("noSouslin_cohen_power", "TraceForest.exists_noTree"),
+    ):
+        remainder = matrix.profiles[f"realised_{name}"].answers["Tr"]
+        assert remainder.symbol == "±"
+        assert "TrivialInPowerRows." in remainder.positive.label
+        assert negative in remainder.negative.label
+    small = matrix.profiles["realised_qset_tree"].answers["Tr"]
+    assert small.symbol == "±"
+    assert "BranchingTower." in small.positive.label
+    assert "DiagonalQ.exists_joint" in small.negative.label
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
     matrix.write_table(report)
@@ -677,7 +721,8 @@ def test_matrix_proofs(tables):
     out = StringIO()
     pair_table.write_conditions(out, as_csv=True)
     conditions = list(csv.DictReader(StringIO(out.getvalue())))
-    assert len(conditions) == 18
+    assert len(conditions) == 20
+    missing = set()
     for r in conditions:
         p, q = r["premise"], r["conclusion"]
         assumed = dict(u.literals(r["assumed"]))
@@ -685,7 +730,11 @@ def test_matrix_proofs(tables):
         assert pair_table.status[p, q] == r["unconditional"] != "implied"
         replay(assumed | {p: True}, r["rules"], {q: True})
         assert u.witnesses((assumed | {p: True}).items())
-        assert u.witnesses((assumed | {q: False}).items())
+        negative = (assumed | {q: False}).items()
+        if not u.witnesses(negative):
+            assert u.allows(negative)
+            missing.add((r["assumed"], p, q))
+    assert missing == {("C", "A", "B"), ("Co", "A", "B")}
 
     for condition in ("CH", "GCH", "~Hu, ~O", "TC"):
         assumed = dict(u.literals(condition))
@@ -711,7 +760,28 @@ def test_matrix_proofs(tables):
             assert sub.status["B", "A"] == "refuted"
             assert sub.status["Hp", "F"] == "refuted"
             assert {pq for pq, status in sub.status.items() if status == "implied"} == {("A", "B"), ("F", "Hp")}
+            out = StringIO()
+            sub.write_signed(out, as_csv=True)
+            signed = list(csv.DictReader(StringIO(out.getvalue())))
+            assert len(signed) == 40
+            assert [r["pattern"] for r in signed] == [tool.show(p) for p in tool.patterns(sub.names, 2)]
+            assert {r["pattern"] for r in signed if r["status"] == "excluded"} == {"A, ~B", "~Hp, F"}
+            assert {r["pattern"] for r in signed if r["status"] == "undetermined"} == {"N, F", "A, F", "B, F"}
+            for r in signed:
+                assert dict(u.literals(r["assumed"])) == assumed
+                (p, a), (q, b) = u.literals(r["pattern"])
+                target = assumed | {p: a, q: b}
+                if r["status"] == "witnessed":
+                    assert not r["large_cardinal"]
+                    replay(matrix.direct[r["model"]], r["rules"], target)
+                elif r["status"] == "excluded":
+                    replay(assumed | {p: a}, r["rules"], {q: not b})
+                else:
+                    assert u.allows(target.items()) and not u.witnesses(target.items())
             if condition == "GCH":
+                out = StringIO()
+                sub.write_signed(out)
+                assert out.getvalue().strip() in conditional
                 out = StringIO()
                 sub.write_table(out)
                 assert out.getvalue().strip() in conditional
@@ -943,6 +1013,11 @@ def test_joint_families(tables):
                 Hp=False, F=False).items() <= lean.realised[ladders].items()
     assert set(lean.properties) <= lean.realised[ladders].keys()
     assert checks[ladders]["target"].count("∃") == checks[higher]["target"].count("∃") == 1
+    flips = "TopologyByExample.Forcing.FlipPoints.exists_gch_points_unpredictable"
+    assert dict(GCH=True, PP=True, FP=True, SQ=True, UC=False, N=True, A=True,
+                B=True, Hp=True).items() <= lean.realised[flips].items()
+    assert "F" not in lean.realised[flips]
+    assert checks[flips]["target"].count("∃") == 1
     dense = prefix + "exists_gch_normal_dense"
     assert dict(GCH=True, BN=True, CD=True, ST=True, J=True, A=False, N=False, B=True).items() <= (
         lean.realised[dense].items())
@@ -964,6 +1039,16 @@ def test_joint_families(tables):
         key = f"TopologyByExample.Forcing.UniverseProfile.{theorem} (realised_all_large{suffix})"
         assert dict(DC=True, TF=True, V=False, T=True, SE=True, UC=False, WB=True,
                     O=bool(suffix)).items() <= lean.realised[key].items()
+        assert checks[key]["target"].count("∃") == 1
+    for theorem, profile in (("exists_martin_tower", "martinAxiom"),
+                             ("exists_tree", "largeTowerNumber_tree"),
+                             ("exists_filling", "largeTowerNumber_noTree")):
+        key = f"TopologyByExample.Forcing.DowCompacta.{theorem} (realised_{profile})"
+        model = lean.realised[key]
+        assert dict(C2=True, NS=True, DW=True, C=True, A=False, J=False,
+                    Co=profile == "martinAxiom", O=theorem != "exists_tree").items() <= model.items()
+        if theorem == "exists_filling":
+            assert dict(FM=True, K=True, L=True, Hp=True).items() <= model.items()
         assert checks[key]["target"].count("∃") == 1
     for theorem, c2 in (("Tall.exists_filling_columns", False),
                         ("UniverseProfile.exists_largeTowerNumber_noTree_filling", True)):
@@ -1134,7 +1219,7 @@ def test_signed_universe_table(tables):
         ("refuted", "checked"): 2,
         ("refuted", "paper"): 4, ("undetermined", ""): 37,
     }
-    assert len(triples) == 83
+    assert len(triples) == 85
     assert all(f.level == "lean" for f in triples.values())
     assert {tool.implication(negate(p)) for p in triples
             if all(n not in u.exact for n, _ in p)} == {
@@ -1178,9 +1263,9 @@ def test_signed_universe_table(tables):
     assert (failure.status, failure.level) == ("refuted", "lean")
     assert u.realised[failure.evidence]["B"] and not u.realised[failure.evidence]["Tr"]
     lean = Universe("lean", tables)
-    assert lean.count(names=lean.properties) == 47640
-    assert lean.count(lean.literals("S2"), lean.properties) == 37582
-    assert lean.count(lean.literals("~P2"), lean.properties) == 43980
+    assert lean.count(names=lean.properties) == 47360
+    assert lean.count(lean.literals("S2"), lean.properties) == 37442
+    assert lean.count(lean.literals("~P2"), lean.properties) == 43820
     assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
     assert lean.close({"M": False})["LP"]
     assert lean.close({"CL": True})["LC"]
@@ -1191,8 +1276,33 @@ def test_signed_universe_table(tables):
     assert lean.close({"F": True})["Hp"]
     assert lean.close({"K": True, "L": True})["SZ"]
     assert lean.close({"K": True, "L": True, "X": True})["B"]
-    joint, = [m for name, m in lean.realised.items() if "FreeBranches.exists_joint (" in name]
-    assert all(joint[p] for p in ("X", "C2", "FB", "FP", "SQ", "TI", "PP", "K", "L", "A", "B", "J", "N"))
+    assert lean.close({"C": True, "SA": True})["B"]
+    assert lean.close({"C": True, "A": True})["B"]
+    assert lean.close({"LS": True, "Hu": True})["E"]
+    assert lean.allows(lean.literals("C, A, ~J"))
+    for model, small_s, small_b in (
+        ("exists_joint", False, False),
+        ("exists_filterMiller_joint", False, True),
+        ("exists_narrow_joint", True, True),
+    ):
+        joint, = [m for name, m in lean.realised.items() if f"FreeBranches.{model} (" in name]
+        assert all(joint[p] for p in ("X", "C2", "FB", "FP", "SQ", "TI", "PP", "L", "A", "B", "J", "N"))
+        assert joint["D"] is small_s
+        assert joint["Hu"] is not small_b
+        assert joint["K"] is not small_b
+    for model, gap, large_b in (
+        ("FreeBook.exists_hechler_power", True, True),
+        ("FreeBook.exists_narrow_power", True, False),
+        ("exists_hechler_noTree_freeOrBounded_splitting", False, True),
+        ("exists_smallBounding_noTree_freeOrBounded_splitting", False, False),
+    ):
+        joint, = [m for name, m in lean.realised.items() if f".{model} (" in name]
+        assert joint["X"] is gap
+        assert joint["Hu"] is large_b
+        assert all(joint[p] for p in ("C2", "D", "R", "LS", "FB", "SE", "L", "J"))
+        assert all(not joint[p] for p in ("UC", "A", "B", "N"))
+        if gap or not large_b:
+            assert not joint["K"]
     assert lean.witness(lean.literals("X, L, ~K, ~B"))
     assert lean.count(lean.literals("D, K, L, T, ~B"), lean.properties) == 0
     assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
@@ -1201,14 +1311,27 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17333, "checked": 114, "paper": 87,
-        "excluded": 3675, "undetermined": 2191,
+        "lean": 17412, "checked": 101, "paper": 82,
+        "excluded": 3677, "undetermined": 2128,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 874
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 751
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 813
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 690
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
+    for pattern in ("N, I, Hp", "A, I, Hp", "B, I, Hp"):
+        w = by_pattern[pattern].witness
+        assert w.level == "lean" and "FlipPoints.exists_gch_points_unpredictable" in w.evidence
+    small_tower = by_pattern["~C, L, ~J"].witness
+    assert small_tower.level == "lean"
+    assert "OrbitUT.exists_labelled_noTree" in small_tower.evidence
+    remainder = by_pattern["~C, L, ~Tr"].witness
+    assert remainder.level == "lean"
+    assert "OrbitTower.exists_noTree" in remainder.evidence
+    for pattern, variant in (("L, J, ~Tr", "large"), ("L, ~K, ~Tr", "canjar"), ("L, ~I, ~Tr", "small")):
+        together = by_pattern[pattern].witness
+        assert together.level == "lean"
+        assert f"FreeTower.exists_{variant}" in together.evidence
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~Al"].witness.level == "lean"
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
@@ -1349,7 +1472,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 20, 3: 230}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 20, 3: 203}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 3: 2}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
@@ -1373,7 +1496,7 @@ def test_universe_functions(tables):
                f" (realised_random_keeping{suffix})")
         assert dict(M=True, O=True, Hp=True, L=False).items() <= verified.realised[key].items()
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
-    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8460, 11592]
+    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8404, 11536]
     marked = "TopologyByExample.Forcing.MarkedTree.exists_model"
     for eq in (Equation("K", ("N", "Hp"), "0001"),
                Equation("K", ("Hu", "N", "Hp"), "00000001"),
@@ -1392,9 +1515,9 @@ def test_universe_functions(tables):
     def together(*equations):
         return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
 
-    assert together(other) == 30722
+    assert together(other) == 30554
     third = Equation("N", ("C", "A"), "0111")
-    assert together(other, third) == 16783
+    assert together(other, third) == 16615
     assert not search.compatible([other, third])
     candidates = [eq for eq in full if eq.output != "BN"]
     checked = Search(verified)
@@ -1440,7 +1563,7 @@ def test_universe_functions(tables):
         assert not checked.fits([eq], labels)
     candidate = Equation("N", ("O", "B", "F"), "00100011")
     assert all(candidate not in g and law not in g for g in groups)
-    assert together(candidate) == 47640 - 23429
+    assert together(candidate) == 47360 - 23149
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
         "lean": 7, "paper": 1,
     }

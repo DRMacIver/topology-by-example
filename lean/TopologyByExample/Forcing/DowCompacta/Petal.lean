@@ -47,6 +47,10 @@ def indices (d p : ZFSet.{u}) := ZFSet.sep (fun y ↦
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {d H p q R : ZFSet.{u}}
 
+theorem colour_finite {hd : d ∈ V} {hH : H ∈ V} (hp : p ∈ (colourOrder hd hH).P) :
+    {m | m ∈ p}.Finite :=
+  finite_of_mem_finSubsetsIn (triples_mem hd) ((mem_colour hd hH).mp hp).1
+
 theorem extra_subset : extra d R p ⊆
     (fun a ↦ ZFSet.pair (pairFst (pairFst a)) (pairSnd a)) '' {m | m ∈ p} := by
   rintro a ⟨⟨x, -, y, -, n, -, rfl, hp⟩, -⟩
@@ -84,12 +88,13 @@ theorem Fixed.avoids (hr : Fixed d R q) (hs : Safe d H q)
     ⟨b, ZFSet.mem_sep.mpr ⟨hb, a, ha, n, hn, hq⟩, hbx⟩
 
 /-- Disjointness in both directions gives a common extension by union. -/
-theorem compat_of_avoids {hd : d ∈ V} {hH : H ∈ V}
+theorem union_of_avoids {hd : d ∈ V} {hH : H ∈ V}
     (hp : p ∈ (colourOrder hd hH).P) (hq : q ∈ (colourOrder hd hH).P)
     (hrp : Fixed d R p) (hrq : Fixed d R q)
     (hpq : ∀ t ∈ petal d R p, ¬ Hit H (indices d q) t)
     (hqp : ∀ t ∈ petal d R q, ¬ Hit H (indices d p) t) :
-    (colourOrder hd hH).Compat p q := by
+    p ∪ q ∈ (colourOrder hd hH).P ∧ (colourOrder hd hH).Le (p ∪ q) p ∧
+      (colourOrder hd hH).Le (p ∪ q) q := by
   obtain ⟨hpf, hps⟩ := (mem_colour hd hH).mp hp
   obtain ⟨hqf, hqs⟩ := (mem_colour hd hH).mp hq
   have hu : p ∪ q ∈ (colourOrder hd hH).P := by
@@ -100,7 +105,16 @@ theorem compat_of_avoids {hd : d ∈ V} {hH : H ∈ V}
     · exact hrq.avoids hqs hpq hx hy ha hb hn h₁ h₂
     · exact hrp.avoids hps hqp hx hy ha hb hn h₁ h₂
     exact hqs _ hx _ hy _ ha _ hb _ hn h₁ h₂
-  exact ⟨_, hu, (colour_le hd hH).mpr ⟨hu, hp, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,
+  exact ⟨hu, (colour_le hd hH).mpr ⟨hu, hp, fun _ h ↦ ZFSet.mem_union.mpr (.inl h)⟩,
     (colour_le hd hH).mpr ⟨hu, hq, fun _ h ↦ ZFSet.mem_union.mpr (.inr h)⟩⟩
+
+/-- Two conditions avoiding each other's indices are compatible. -/
+theorem compat_of_avoids {hd : d ∈ V} {hH : H ∈ V}
+    (hp : p ∈ (colourOrder hd hH).P) (hq : q ∈ (colourOrder hd hH).P)
+    (hrp : Fixed d R p) (hrq : Fixed d R q)
+    (hpq : ∀ t ∈ petal d R p, ¬ Hit H (indices d q) t)
+    (hqp : ∀ t ∈ petal d R q, ¬ Hit H (indices d p) t) :
+    (colourOrder hd hH).Compat p q :=
+  ⟨_, union_of_avoids hp hq hrp hrq hpq hqp⟩
 
 end TopologyByExample.Forcing.DowCompacta

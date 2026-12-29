@@ -43,16 +43,17 @@ theorem FreeStage.present {V : Set ZFSet.{u}} [TransitiveModel V] {R : ZFSet.{u}
   exact ⟨_, pair_mem (pair_mem hs.mem he) (pair_mem hA hp), _, hs.mem, _, he, _, hA,
     _, hp, rfl, .inr ⟨hne, hs, rfl, rfl, hc⟩⟩
 
-/-- Iterate free set orders with a cofinal class of defaults described by `Φ`. -/
-theorem exists_free_mixed (M : CTM.{u}) (hGCH : GCHIn M.carrier)
-    (C : PresentationFamily.{u}) {a : ZFSet.{u}} (ha : a ∈ M.carrier)
-    {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop} (hΦ : PureFormula Φ)
-    (create : ∀ {V : Set ZFSet.{u}} [TransitiveModel V], M.carrier ⊆ V → CHIn V →
-      ∃ R ∈ V, R ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧ Φ V (FSBook.env R (aleph1In V) a))
-    (check : ∀ {V : Set ZFSet.{u}} [TransitiveModel V] {R}, M.carrier ⊆ V →
+/-- Free set orders can be interleaved with cofinally many default orders given by a formula.
+Both kinds of stages must be covered by the same family of presentations. -/
+@[expose] def Mixes (M : CTM.{u}) : Prop :=
+  ∀ (C : PresentationFamily.{u}) {a : ZFSet.{u}}, a ∈ M.carrier →
+    ∀ {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}, PureFormula Φ →
+    (∀ {V : Set ZFSet.{u}} [TransitiveModel V], M.carrier ⊆ V → CHIn V →
+      ∃ R ∈ V, R ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧ Φ V (FSBook.env R (aleph1In V) a)) →
+    (∀ {V : Set ZFSet.{u}} [TransitiveModel V] {R}, M.carrier ⊆ V →
       Φ V (FSBook.env R (aleph1In V) a) →
-      StageRule.IsCountablePreorder V R ∧ ∃ z ∈ V, C.holds V R z)
-    (free : ∀ {V : Set ZFSet.{u}} [TransitiveModel V] {R}, FreeStage V R → ∃ z ∈ V, C.holds V R z) :
+      StageRule.IsCountablePreorder V R ∧ ∃ z ∈ V, C.holds V R z) →
+    (∀ {V : Set ZFSet.{u}} [TransitiveModel V] {R}, FreeStage V R → ∃ z ∈ V, C.holds V R z) →
     ∃ (B : Book M) (A : ZFSet.{u}), B.HasPresentations A ∧ (∀ α ∈ aleph2In M.carrier, B.Good α) ∧
       (∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hα)) G,
         FreeStage (M.extend _ hg).carrier (B.rel hα G) ∨
@@ -60,7 +61,11 @@ theorem exists_free_mixed (M : CTM.{u}) (hGCH : GCHIn M.carrier)
       (∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
         ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hα)) G,
           Φ (M.extend _ hg).carrier (FSBook.env (B.rel hα G) (aleph1In M.carrier) a)) ∧
-      ∀ G, ∀ hg : IsGeneric (B.poset B.index_top) G, FreeOrBoundedIn (M.extend _ hg).carrier := by
+      ∀ G, ∀ hg : IsGeneric (B.poset B.index_top) G, FreeOrBoundedIn (M.extend _ hg).carrier
+
+/-- Under GCH, iterate free set orders with a cofinal class of defaults. -/
+theorem exists_free_mixed (M : CTM.{u}) (hGCH : GCHIn M.carrier) : Mixes M := by
+  intro C a ha Φ hΦ create check free
   let O := aleph1In M.carrier
   let d : EscapeData.{u} := ⟨O, ZFSet.prod O {∅}, {∅}, ∅, ∅⟩
   let r : StageRule.{u} := ⟨d, ∅, ∅, False, Φ, a⟩

@@ -8,10 +8,12 @@ module
 public import TopologyByExample.Forcing.CoherentNormality.Internal
 public import TopologyByExample.Forcing.FreeHechler.Iteration
 public import TopologyByExample.Forcing.HereditaryRows.Principle
+public import TopologyByExample.Forcing.SplittingCompacta.Internal
 public import TopologyByExample.Forcing.TreeNormality.UnpredictableModel
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
+import TopologyByExample.Forcing.FreeBook.Splitting
 import TopologyByExample.Forcing.FreeHechler.NoQ
 import TopologyByExample.Forcing.FreeHechler.Separation
 import TopologyByExample.Forcing.FreeHechler.Souslin
@@ -99,19 +101,31 @@ theorem hechler_profile_of_noTree {M : CTM.{u}} {B : Book M} {A : ZFSet.{u}} {G 
   have hn := mt meagreUniformityEqAleph1In_implies_boundingNumberEqAleph1In hb
   exact mixed_profile_of_noTree h hg hGCH hG true (iff_of_true rfl hb) hn hcov hT
 
-/-- Free or bounded sets, separation and unpredictability are jointly consistent with
-Souslin's hypothesis, no uncountable Q-sets, `𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and `𝔠 = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_hechler_noTree_freeOrBounded_separation :
+/-- Free or bounded sets, separation, unpredictability and supported splitting are jointly
+consistent with Souslin's hypothesis, no uncountable Q-sets, `𝔰 = ℵ₁ < 𝔟, cov(ℳ)` and
+`𝔠 = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_hechler_noTree_freeOrBounded_splitting :
     ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
       ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier ∧
-      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
+      SplittingCompacta.SupportedSplittingIn N.carrier := by
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨B, A, h, hg, hcof, hf⟩ := Book.exists_free_hechler M hGCH
   obtain ⟨G, hG, -⟩ := exists_generic M (B.poset B.index_top) (B.poset B.index_top).one_mem_P
   have hF := hf G hG
   obtain ⟨hp, hc, h'⟩ := hechler_profile_of_noTree h hg hGCH hG hcof
     hF.not_existsBinarySouslinTreeIn
-  exact ⟨_, hp, hc, hF, h'⟩
+  exact ⟨_, hp, hc, hF, h'.1, h'.2, FreeBook.supportedSplittingIn h hg hG hc.2⟩
+
+assert_standard_axioms exists_hechler_noTree_freeOrBounded_splitting
+
+/-- The same profile with free or bounded sets, separation and unpredictability. -/
+theorem exists_hechler_noTree_freeOrBounded_separation :
+    ∃ N : CTM.{u}, (withoutTree false true true true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier ∧
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier := by
+  obtain ⟨N, h, hc, hf, hs, hu, -⟩ := exists_hechler_noTree_freeOrBounded_splitting.{u}
+  exact ⟨N, h, hc, hf, hs, hu⟩
 
 assert_standard_axioms exists_hechler_noTree_freeOrBounded_separation
 
