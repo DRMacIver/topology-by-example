@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1040
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductExtension.op1040
+points: 60
+notes: >-
+  For each point take the maximum of the absolute value of the function over the compact
+  cube obtained by independently keeping each coordinate or substituting one of two marked
+  points. Three bounded continuous tests detect large maxima through variation on tails.
+  Extend the tests, then use the decay of their tail oscillations on compact cubes to build
+  a continuous majorant. Dividing by the majorant reduces extension to the bounded case. The
+  proof does not require the subspaces to be closed.

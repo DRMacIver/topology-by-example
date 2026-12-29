@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3068
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductExtension.op3068
+points: 60
+notes: >-
+  TBE-OP-1040 supplies C-embedding. For a normal cover, use a locally finite family of
+  normalized subordinate continuous functions. Control their simultaneous approximation by
+  finite prefixes using a continuous majorant. Apply the finite product hypotheses to the
+  relevant prefix covers and use locally finite cutoffs to combine the resulting
+  refinements.

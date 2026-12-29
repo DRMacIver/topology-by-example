@@ -32802,8 +32802,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 8, p. 37",
-      "axioms_or_forcing_note": "ZFC problem (property p(omega)); equivalent to p(gamma) for all infinite gamma, conjectured positive.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 8, p. 37).",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Yes in ZFC. Three bounded tests suffice to obtain a continuous majorant for an arbitrary real function on the subproduct.",
       "rank": 1040,
       "id": "TBE-OP-1040"
     },
@@ -90039,8 +90039,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 10, p. 38",
-      "axioms_or_forcing_note": "ZFC problem implied by a positive answer to p(omega).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 10, p. 38).",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Yes in ZFC, using the countable product extension theorem in TBE-OP-1040 and the finite prefix hypotheses.",
       "rank": 3068,
       "id": "TBE-OP-3068"
     },
@@ -90067,8 +90067,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 9, p. 38",
-      "axioms_or_forcing_note": "ZFC relativization of Nagami-Zenor countable product theorems.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 9, p. 38).",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Yes in ZFC. Finite prefix approximations combine to give exact extensions.",
       "rank": 3069,
       "id": "TBE-OP-3069"
     },
