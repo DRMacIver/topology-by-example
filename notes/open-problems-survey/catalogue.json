@@ -88469,9 +88469,9 @@
         "Jan van Mill"
       ],
       "source_id": "hart-van-mill-2025",
-      "locator": "Problem 47",
-      "axioms_or_forcing_note": "ZFC question on the topology of ultrafilters in 2^omega.",
-      "status_notes": "Open in Hart–van Mill (2025).",
+      "locator": "Section 6, Question 47, pp. 14–15",
+      "axioms_or_forcing_note": "ZFC (refuted).",
+      "status_notes": "No. For any free ultrafilter U on the naturals, the Fubini square U⊗U and the Fubini cube (U⊗U)⊗U, viewed as subspaces of Cantor cubes, are continuous images of each other, but the cube has no closed embedding into the square, so they are not homeomorphic. Question 47 of Hart and van Mill is a general invitation to study ultrafilters as spaces. The question it displays asks whether two ultrafilters that are images of each other under continuous maps of the whole Cantor set must be matched by a homeomorphism of the Cantor set. The surjections constructed here extend to continuous maps of the whole cubes, so the same example answers that form negatively too.",
       "rank": 3012,
       "id": "TBE-OP-3012"
     },

@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3012
+resolution: disproved
+date: "2026-12-28"
+contributor: Vadim
+agent: Codex
+model: GPT-6 / GPT-6.2
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TBE3012.disproved
+points: 60
+notes: >-
+  Mathematical argument developed by Vadim with ChatGPT. Stepan directed the original Lean
+  formalisation using Codex (GPT-6). Vadim directed the repository adaptation using ChatGPT
+  (GPT-6.2). The Fubini square and cube of a free ultrafilter give continuous surjections in
+  both directions. The cube admits no closed embedding into the square. Reindexing gives two
+  free ultrafilters on the naturals. Both premises are witnessed explicitly. The catalogue
+  statement concerns the ultrafilters as subspaces. The question displayed in the source
+  asks instead about continuous maps and homeomorphisms of the whole Cantor set. The two
+  surjections are restrictions of continuous maps between the whole Cantor cubes, so the
+  same example answers that form negatively as well.
