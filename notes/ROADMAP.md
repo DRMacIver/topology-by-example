@@ -114,10 +114,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 991 of the 1,414 questions.
-Of these, 599 follow from the rules and 392 have models of both signs. The
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 993 of the 1,414 questions.
+Of these, 599 follow from the rules and 394 have models of both signs. The
 positive witness for A with large tower number and a Souslin tree uses a supercompact
-cardinal. The other 990 answers need none. Including drafts checked by a second reader gives 999.
+cardinal. The other 992 answers need none. Including drafts checked by a second reader gives 1,001.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
@@ -173,7 +173,9 @@ A [moving list of reals](forcing/topological-models/orbit.md) gives $L$ with $¬
 [Labelled towers](forcing/topological-models/labelled-towers.md) give $¬J$ in both
 tower profiles with an uncountable $Q$-set and large splitting number. The model
 with no Souslin trees also gives $L$.
-For 273 of the remaining questions one sign is witnessed. For 150 neither sign is known.
+A [permutation tower](forcing/topological-models/orbit.md#permuting-the-promises)
+gives $¬Tr$ for both choices of the Souslin hypothesis in those profiles.
+For 271 of the remaining questions one sign is witnessed. For 150 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

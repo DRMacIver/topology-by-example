@@ -79,15 +79,15 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,592 |
 | Excluded with every pair allowed | 85 |
-| Witnessed in Lean | 17,366 |
+| Witnessed in Lean | 17,367 |
 | Ordinary model arguments | 0 |
 | Drafts checked by a second reader | 103 |
 | Drafts awaiting a second reading | 87 |
 | Unwitnessed, with at least one unwitnessed pair | 1,315 |
-| Unwitnessed, with every pair witnessed | 852 |
+| Unwitnessed, with every pair witnessed | 851 |
 
-The last line is where to look for questions specific to triples. In 729
-of these cases all three pairs have Lean witnesses. Restricting the 852
+The last line is where to look for questions specific to triples. In 728
+of these cases all three pairs have Lean witnesses. Restricting the 851
 to the fourteen further properties leaves 301. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
@@ -97,6 +97,8 @@ give $¬A,¬J$ at $\mathfrak t>\aleph_1$ with Martin's axiom, with a
 Souslin tree, and with neither.
 For $\mathfrak t=\aleph_1$, the [labelled tower](topological-models/labelled-towers.md)
 with free sets gives $L,¬J$. This supplies the triple $¬C,L,¬J$.
+The [permutation tower](topological-models/orbit.md#permuting-the-promises)
+with free sets gives $¬C,L,¬Tr$.
 A [common relation](topological-models/free-branches.md)
 gives $K,L,X$ in one model. The [small bounding number variants](topological-models/free-branches.md#keeping-a-small-bounding-number)
 give $¬K,L,X$ with $A,B,J,N$ and either value of $D$. A
@@ -519,7 +521,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 852 cases, keep the gap entries in which none of
+To reproduce the 851 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -532,8 +534,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,087 [joint records](universe-theorems.yaml).
-These 1,188 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,089 [joint records](universe-theorems.yaml).
+These 1,190 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -541,8 +543,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,225 records. The two draft levels
-bring it to 1,914 and 1,998 respectively. All are kept separate from
+for named models, bringing the total to 1,227 records. The two draft levels
+bring it to 1,916 and 2,000 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

@@ -201,4 +201,74 @@ This follows by choosing each fresh centre in the subset, which still
 gives a legal block for the larger request. Thus the compactum has
 the required capture property in the same model.
 
+## Permuting the promises
+
+We can obtain an uncountable $Q$-set and the same cardinal values
+with a [nontrivial automorphism](../../../lean/TopologyByExample/Forcing/OrbitTower/Model.lean)
+of $\mathcal P(\omega)/\mathrm{fin}$. This gives $¬Tr$ by Stone duality.
+With all four kinds of product we get $¬C,L,¬Tr$ together. If we omit
+the free set products, a second Souslin tree can survive. The
+[Mathias iterations](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/MathiasRow.lean)
+give $Tr$ in both profiles.
+
+In place of the stages used to construct the Dow compactum, reserve a
+cofinal set of stages for a [tower of permutations](../../../lean/TopologyByExample/Forcing/FilledTowers/Automorphism.lean).
+Put the first tower stage at $1$ and include every nonzero limit stage.
+Stage $0$ remains available for the tree. A tower condition has a finite
+permutation as stem and a finite set of promises. A promise $(\zeta,\nu)$
+refers to an earlier tower permutation and a countable name for a set of
+integers. It asks that the two permutations send this set to the
+same set modulo finite error, and that every sufficiently late cut of
+the new permutation be a cut of the earlier one.
+
+There is a difficulty in specifying the action. A change of branch can
+move conditions appearing in $\nu$. So the action on a label must
+take account of the names attached to it. But we use the action to
+determine which names a change fixes.
+
+Keep label zero for the weakest condition. At a tower stage $\beta$,
+[number the positive labels](../../../lean/TopologyByExample/Forcing/OrbitTower/Numbers.lean)
+by triples $(a,\xi,d)\in W\times W\times\Gamma$. Here $a$ is a label
+in the original enumeration of stems and promises. For a change $g$
+send the triple to
+$$
+  \bigl(a,\xi,d\mathbin\triangle
+  (g\setminus(C_\beta\setminus(\xi+1)))\bigr).
+$$
+The function recovering $\xi$ from the label can be included in every
+elementary submodel used to choose the sets of heights. Thus for a
+label in such a submodel $K$ we have $\xi<K\cap W$. If $\beta\in K$
+as well, the flip at $K\cap W$ fixes that label. The argument for
+[fixing conditions](../../../lean/TopologyByExample/Forcing/OrbitHulls/Local.lean)
+therefore still works.
+
+Now give $(a,\xi,d)$ the stem of $a$. Inspect all conditions used by
+the promises of $a$. If some flip at a member of $C_\beta$ above
+$\xi$ moves one of them, give the new label no promises. Otherwise
+[translate all the promises](../../../lean/TopologyByExample/Forcing/OrbitTower/Changes.lean)
+by $d$, acting on the conditions in the names and keeping their
+levels unchanged. The test uses a countable family in the prefix
+of length $\beta$. Some $\xi$ therefore passes it, so taking
+$d=\varnothing$ recovers every original entry.
+
+The omitted part of $g$ is a finite union of singleton changes fixing
+all the relevant conditions. Hence changing the label translates its
+promises by exactly the action of $g$. Translation commutes with
+restricting the promises to earlier levels. In particular, if a
+condition uses a single family of promises restricted at the various
+coordinates, its translate does too. These are the normal conditions
+used to read the permutations. Their stems do not change. In the moved
+filter the translated names have their original values, so the
+[comparison of conditions](../../../lean/TopologyByExample/Forcing/OrbitTower/Transport.lean)
+is preserved.
+
+The [cofinal tower](../../../lean/TopologyByExample/Forcing/OrbitTower/Regular.lean)
+now gives the automorphism. For the variant with a Souslin tree, take
+the two trees of the [independent pair](../../../lean/TopologyByExample/Forcing/OrbitPair/Result.lean)
+and use just the first at stage zero. The product of the iteration
+with the second tree stays ccc. At the ordinary stages this follows
+from the product test for the first three kinds of orders, and at
+tower stages from the compatibility argument for normal conditions.
+Thus the second tree [is still Souslin](../../../lean/TopologyByExample/Forcing/OrbitTower/Tree.lean).
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

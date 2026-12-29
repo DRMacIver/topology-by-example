@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 391, "±†": 1, "+": 80, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 393, "±†": 1, "+": 78, "+†": 1, "−": 192, "?": 150,
     }
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
@@ -594,6 +594,10 @@ def test_matrix_proofs(tables):
         assert tightness.symbol == "±"
         assert f"{name}_inseparableSteps" in tightness.positive.label
         assert f"OrbitUT.exists_labelled_{suffix}" in tightness.negative.label
+        remainder = matrix.profiles[name].answers["Tr"]
+        assert remainder.symbol == "±"
+        assert "exists_qSet_mathias_automorphismsInduced" in remainder.positive.label
+        assert f"OrbitTower.exists_{suffix}" in remainder.negative.label
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
     matrix.write_table(report)
@@ -1255,17 +1259,20 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17366, "checked": 103, "paper": 87,
-        "excluded": 3677, "undetermined": 2167,
+        "lean": 17367, "checked": 103, "paper": 87,
+        "excluded": 3677, "undetermined": 2166,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 852
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 729
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 851
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 728
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     small_tower = by_pattern["~C, L, ~J"].witness
     assert small_tower.level == "lean"
     assert "OrbitUT.exists_labelled_noTree" in small_tower.evidence
+    remainder = by_pattern["~C, L, ~Tr"].witness
+    assert remainder.level == "lean"
+    assert "OrbitTower.exists_noTree" in remainder.evidence
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~Al"].witness.level == "lean"
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):
