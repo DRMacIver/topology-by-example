@@ -194,6 +194,19 @@ def test_release_minhash_matches_rust_bands_and_unsigned_wraparound():
             bucket([invalid], 100, 1773)
 
 
+def test_named_witnesses_count_deletions_even_for_shared_faces():
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    queries = [[0, 3, 4], [0, 3, 6]]
+    # The shared face [0, 3] has two named witnesses. The only witness for
+    # [0, 6], where we drop the negative sign 3, is the anonymous profile.
+    profiles = [{1, 3, 4, 6}, {0, 2, 4}, {0, 3, 5, 7}, {0, 2, 6}, {0, 3, 5, 7, 8}]
+    cols = [sum(1 << i for i, profile in enumerate(profiles) if lit in profile) for lit in range(10)]
+    near = [check["check_faces"](q, cols, 0) for q in queries]
+    assert check["named_face_counts"](queries, near, cols, 0b10111) == (5, 1)
+    assert check["named_face_counts"](queries, near, cols, 0b11111) == (6, 2)
+    assert check["named_face_counts"](queries, near, cols, 0) == (0, 0)
+
+
 def test_sharing_bound_counts_pairs_once_and_groups_only_opposing_closures():
     bound = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["sharing_bound"]
     # Four complete sign patterns conflict pairwise, twice for opposite

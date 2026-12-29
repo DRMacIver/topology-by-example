@@ -78,6 +78,19 @@ def check_faces(query, cols, high):
     return near
 
 
+def named_face_counts(queries, near, cols, named):
+    """Count witnessed deletions with multiplicity and questions covered at every deletion."""
+    total = complete = 0
+    for query, witnesses in zip(queries, near, strict=True):
+        # check_faces established that a deletion witness contradicts exactly
+        # the omitted sign. Several named witnesses still count only once.
+        available = witnesses & named
+        count = sum(bool(available & cols[lit ^ 1]) for lit in query)
+        total += count
+        complete += count == len(query)
+    return total, complete
+
+
 def maximum_jaccard(masks):
     """Largest intersection/union ratio among distinct rows of the release."""
     ordered = sorted(masks, key=int.bit_count)
@@ -274,6 +287,10 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
           f"maximum triple frequency {max(triples.values())}, "
           f"maximum signed face frequency {max(faces.values())}.")
     print("Counts by arity", dict(sorted(Counter(map(len, queries)).items())))
+    named = sum(1 << i for i, p in enumerate(pool["profiles"]) if p["is_named"])
+    with_named, complete = named_face_counts(queries, near, cols, named)
+    print(f"{len(faces)} distinct signed faces. Named profiles witness {with_named} deletions, "
+          f"including every deletion of {complete} questions.")
     property_sets = {tuple(lit // 2 for lit in q) for q in queries}
     if len(property_sets) != len(queries):
         raise ValueError("repeated property set ignoring signs")
