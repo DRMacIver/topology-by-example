@@ -29,7 +29,7 @@ is useful precisely when it supplies the missing sign or additional joint inform
 
 The broader [SAT calculation](basis.md) gives 221 prime implicates on the
 27 variables and a minimum equivalent set of 48 clauses. They admit 47,964
-total assignments. Twenty-two have a single simultaneous model witness so
+total assignments. Twenty-three have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
 [implication audit](../universe-implications.md) and
@@ -67,8 +67,8 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 101 interpretation claims, 340 signed
-rules and 1,072 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 102 interpretation claims, 340 signed
+rules and 1,073 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See

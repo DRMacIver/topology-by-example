@@ -31,16 +31,16 @@ $T_1$ spaces ($F$). See the [definitions](../universe-properties.md#fourteen-pro
 Assuming GCH, the rules fix ~L, ~K, T, J, ~V, I, ~Mp, ~Al, ~Tr.
 A ⇒ B now follows and is undecided without the assumptions.
 
-The rules imply 2 of the 20 implications. Countermodels refute 15, leaving 3 undecided.
+The rules imply 2 of the 20 implications. Countermodels refute 16, leaving 2 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | N | A | B | Hp | F |
 |---|:---:|:---:|:---:|:---:|:---:|
 | N | — | ? | ? | 2 | 2 |
-| A | 4 | — | Y | 2 | 2 |
-| B | 3 | 3 | — | 2 | 2 |
-| Hp | 1 | 1 | 1 | — | ? |
+| A | 5 | — | Y | 2 | 2 |
+| B | 4 | 4 | — | 2 | 2 |
+| Hp | 1 | 1 | 1 | — | 3 |
 | F | 1 | 1 | 1 | Y | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
@@ -49,8 +49,9 @@ Each string uses the column order above. A question mark leaves that property un
 |---:|---|---|
 | 1 | `---++` | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
 | 2 | `+++--` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
-| 3 | `--+??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
-| 4 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
+| 3 | `---+-` | `TopologyByExample.Forcing.VariableLadders.exists_gch_unpredictable` |
+| 4 | `--+??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
+| 5 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
 
 The same entries result if we assume CH alone. Agreement on the
 undecided entries records a gap in our knowledge. We have no proof that
@@ -86,7 +87,7 @@ and the required tree information.
 
 ### B without A under GCH
 
-The [third model](../../../lean/TopologyByExample/Forcing/Tracked/OnePoint/Result.lean)
+The [fourth model](../../../lean/TopologyByExample/Forcing/Tracked/OnePoint/Result.lean)
 shows that the implication from $A$ to $B$ is strict under GCH.
 The extension has a countably compact dense system, which gives
 $¬A$ and $¬N$. It also satisfies a free sequence principle for
@@ -131,6 +132,24 @@ In the extension $ST$ supplies a free sequence of pairs for the
 far relation of $s$. But $J$ gives countable tightness in the closure
 of the range, which [rules out this free sequence](../../../lean/TopologyByExample/Forcing/Tracked/Selections/Bridge.lean).
 Thus $B$ holds.
+
+### Hp without F under GCH
+
+The [third model](../../../lean/TopologyByExample/Forcing/VariableLadders/Result.lean)
+shows that $F ⇒ Hp$ is strict even with GCH and diamond. The construction
+uses a ladder system with natural numbers attached to its edges. Every
+partition of the tips into two classes admits neighbourhoods separating
+the classes. No choice of neighbourhoods separates all the tips from
+one another. This gives a normal first-countable $T_1$ space witnessing
+$¬F$.
+
+Why does the same model satisfy $Hp$? In the forcing, each partition is
+handled at its own coordinate. For each fixed relation in the
+[unpredictability principle](../../../lean/TopologyByExample/Forcing/VariableLadders/Unpredictable.lean),
+a fresh coordinate supplies a set that the corresponding sequence of
+existential tests fails to predict. This gives $Hp$. The [proof with weighted ladders](weighted-ladders.md)
+explains how these uses of the coordinates coexist with diamond, which
+gives $¬N,¬A,¬B$. Thus all five signs hold in a single model.
 
 ## Conjunctions of the thirteen exact properties
 

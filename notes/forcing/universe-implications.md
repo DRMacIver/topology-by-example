@@ -79,16 +79,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,592 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,259 |
+| Witnessed in Lean | 17,275 |
 | Ordinary model arguments | 0 |
 | Drafts checked by a second reader | 121 |
-| Drafts awaiting a second reading | 102 |
+| Drafts awaiting a second reading | 87 |
 | Unwitnessed, with at least one unwitnessed pair | 1,403 |
-| Unwitnessed, with every pair witnessed | 840 |
+| Unwitnessed, with every pair witnessed | 839 |
 
-The last line is where to look for questions specific to triples. In 719
-of these cases all three pairs have Lean witnesses. Restricting the 840
-to the fourteen further properties leaves 280. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 718
+of these cases all three pairs have Lean witnesses. Restricting the 839
+to the fourteen further properties leaves 279. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -99,8 +99,10 @@ gives $A,¬N$ together with $B,I,O$ under CH. This also refutes $O ∧ B ⇒ N$.
 with a large bounding number gives $K,A,B,J,¬N$. The combined
 [ladder and point model](topological-models/conditional.md) gives $N,A,B,¬Hp,¬F$
 under GCH. The [thinning construction](topological-models/conditional.md#b-without-a-under-gch)
-gives $B,¬A,¬N$ under GCH.
-In the
+gives $B,¬A,¬N$ under GCH. The
+[weighted ladders](topological-models/conditional.md#hp-without-f-under-gch)
+give $Hp,¬F$ under GCH together with $¬N,¬A,¬B$. This includes the
+triples $¬L,Hp,¬F$ and $E,Hp,¬F$. In the
 [Miller iteration with ladder uniformisation](../../lean/TopologyByExample/Forcing/LadderPoints/Miller.lean),
 the point and sequence principles give $N,A,B$ while the Miller principles give
 $Mp$. Thus each of $N ⇒ ¬Mp$, $A ⇒ ¬Mp$ and $B ⇒ ¬Mp$ has a counterexample.
@@ -493,7 +495,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 840 cases, keep the gap entries in which none of
+To reproduce the 839 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -506,8 +508,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,072 [joint records](universe-theorems.yaml).
-These 1,173 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,073 [joint records](universe-theorems.yaml).
+These 1,174 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -515,8 +517,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,210 records. The two draft levels
-bring it to 1,899 and 1,983 respectively. All are kept separate from
+for named models, bringing the total to 1,211 records. The two draft levels
+bring it to 1,900 and 1,984 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

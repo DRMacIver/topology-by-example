@@ -431,6 +431,7 @@ interpretations:
   Dia: {predicate: DiamondIn, proof: TopologyByExample.Forcing.diamondIn_univ_iff}
   ~E: {predicate: ExistsQSetIn, proof: TopologyByExample.UniverseProperty.qSet_iff_not_E}
   EG: {predicate: Runs.ExistsGuessIn, proof: TopologyByExample.Forcing.Runs.existsGuessIn_univ_iff}
+  ~F: {predicate: VariableLadders.WitnessIn, proof: TopologyByExample.UniverseProperty.not_F_of_variableLadders, forward: true}
   FB: {predicate: FreeOrBoundedIn, proof: TopologyByExample.Forcing.FreeOrBoundedIn.freeOrBounded, forward: true}
   FG: {predicate: Capturing.FanGuessingIn, proof: TopologyByExample.Forcing.Capturing.FanGuessingIn.fanGuessing, forward: true}
   FM: {predicate: FillingMartinAxiomIn, proof: TopologyByExample.Forcing.fillingMartinAxiomIn_univ_iff}
@@ -723,6 +724,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact, also: 'GCH, FP, SQ, ~N'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points, also: 'GCH, UL, PP, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense, also: 'GCH, CD, ST'}
+- {theorem: TopologyByExample.Forcing.VariableLadders.exists_gch_unpredictable, also: 'GCH, ~UC, ~F, Dia'}
 - {theorem: TopologyByExample.Forcing.Tracked.exists_higher_noncompact, also: '~N, FP, SQ, TI, Hu, C2, ~X, R, ~Z, D, ~C, SH, US'}
 - {theorem: TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, RK, DP, WB, SE, ~UC', project: gchProfile}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}

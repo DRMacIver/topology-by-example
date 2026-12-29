@@ -100,6 +100,7 @@ equation alone would remove from 47,964. These counts overlap.
 | $K=L ∧ B$ | 4/4 | Lean | 19,068 |
 | $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,256 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
+| $Co=B ∧ Hp ∧ ¬F$ | 6/6 | Lean | 11,171 |
 
 Among the fourteen further properties only $K=L ∧ B$ remains on this list.
 The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
@@ -148,18 +149,18 @@ refuting the earlier guess $J=E ∨ B$.
 The [thinning construction](topological-models/conditional.md#b-without-a-under-gch)
 disproves $B=A ∨ (¬X ∧ T)$. GCH gives $X$ while the model has $B$ and $¬A$.
 
-Of the four guesses in the table, at most **three** fit together with
-the Lean records. The two largest groups omit $T=X ∨ (B ∧ ¬V)$ and
-$K=L ∧ B$ respectively. Both groups still fit when the drafts are
-included. Counting equations rewards redundant guesses, so I would
-not select conjectures simply by group size.
+Of the five guesses in the table, at most **three** fit together with
+the Lean records. Each of the three largest groups includes $I=BN$
+and $K=Co ∨ (A ∧ L)$, together with one of the other three guesses.
+All three groups still fit when the drafts are included. Counting
+equations rewards redundant guesses, so group size alone is a poor
+guide to which conjectures to study.
 
-One unreviewed model deserves particular attention.
-[`varying-CH-T`](universe-principles/normality-3.md) gives $Hp,¬F,¬L,¬C,E,¬N$.
-It is the sole obstruction among the records to each of $Hp=L ∨ F$,
-$F=E ∧ Hp$ and $F=¬C ∧ Hp$. All three have Lean witnesses at all four
-inputs. The same draft also contradicts $F=¬N ∧ Hp$, as does
-`pfa-tree-then-tree-F`.
+The [weighted ladder construction](topological-models/conditional.md#hp-without-f-under-gch)
+gives $Hp,¬F,¬N,¬L,¬C,¬K,E$ together. It disproves each of $Hp=L ∨ F$,
+$F=E ∧ Hp$, $F=¬C ∧ Hp$, $F=¬K ∧ Hp$ and $F=¬N ∧ Hp$.
+It also supplies the input $¬B,Hp,¬F$ for $Co=B ∧ Hp ∧ ¬F$.
+The output is $¬Co$ in this model.
 
 ## Search and reproduction
 
@@ -198,10 +199,10 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 7 | 5 |
-| Through reviewed drafts, all inputs witnessed | 2 | 6 | 3 |
-| All records, all inputs witnessed | 2 | 1 | 2 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 96 |
+| Lean only, all inputs witnessed | 2 | 3 | 6 |
+| Through reviewed drafts, all inputs witnessed | 2 | 2 | 4 |
+| All records, all inputs witnessed | 2 | 1 | 3 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 97 |
 | All records, allowing guesses (`--include-partial`) | 2 | 21 | 267 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
