@@ -15724,8 +15724,8 @@
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 97, p. 54",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "axioms_or_forcing_note": "CH suffices for a positive answer.",
+      "status_notes": "Alas, Junqueira, Tkachuk and Wilson, Theorem 3.7 (doi:10.1007/s13398-018-0515-y), gives the positive direction under CH. Negative consistency remains open. Surveyed in Tkachuk’s Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 437,
       "id": "TBE-OP-0437"
     },
@@ -52253,8 +52253,8 @@
       ],
       "source_id": "moore-l-space-problem",
       "locator": "Question 6.10",
-      "axioms_or_forcing_note": "ZFC / PFA question on the Tukey order.",
-      "status_notes": "Open in Moore (2006).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "A common lower bound uses pairs of rows and the disjoint sum of the columns. Cofinality in each copy of ω₁ excludes a reduction to the specified direct sum.",
       "rank": 1727,
       "id": "TBE-OP-1727"
     },

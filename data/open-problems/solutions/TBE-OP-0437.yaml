@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0437
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CpStar.op0437
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Following Alas, Junqueira, Tkachuk and Wilson, Star countable spaces and ω-domination of
+  discrete subspaces, Theorem 3.7 (doi:10.1007/s13398-018-0515-y). Star countability rules
+  out a free sequence of length ω₁ in K. Under CH the closure of ℵ₁ evaluation sites then
+  admits a separating family of size at most ℵ₁. Pairs agreeing on initial segments of the
+  separating family exclude an uncountable closed discrete subspace of Cₚ(K). Baturov’s
+  theorem gives Lindelöfness. This supplies the positive consistency direction only.
