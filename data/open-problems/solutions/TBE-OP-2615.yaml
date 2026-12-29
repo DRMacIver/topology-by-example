@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2615
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitTernary.op2615
+points: 60
+notes: >-
+  Compare ternary sequences cyclically at their first different digit. Split each branch
+  into two points, approached respectively from its predecessors and successors. An open set
+  containing both points contains the whole inverse image of a cylinder, giving compactness.
+  The comparison has open strict rays. For any proposed linear order with open rays, Baire
+  category makes the order of the two copies and a neighbourhood length uniform on a
+  somewhere dense set. Three branches in this set would force a cycle in the order. The
+  example uses separate continuity.

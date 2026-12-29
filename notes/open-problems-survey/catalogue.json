@@ -77280,7 +77280,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.33 (compact case), p. 562",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Weakens joint continuity in the van Mill–Wattel theorem to separate continuity.",
+      "status_notes": "Separate continuity does not suffice. The split ternary space is compact Hausdorff and admits a separately continuous weak selection, but has no coarser order topology.",
       "rank": 2615,
       "id": "TBE-OP-2615"
     },
@@ -108962,7 +108962,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.33 (countably compact case), p. 562",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Countably compact counterpart to Problem 4.33.",
+      "status_notes": "The compact Hausdorff counterexample to TBE-OP-2615 also applies to the countably compact question.",
       "rank": 3744,
       "id": "TBE-OP-3744"
     },

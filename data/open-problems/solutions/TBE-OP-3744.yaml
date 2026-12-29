@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3744
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitTernary.op3744
+points: 60
+notes: >-
+  The split ternary space from TBE-OP-2615 is compact Hausdorff, hence countably compact.
+  Strict comparison rays are open on both sides, giving separate continuity. The cyclic
+  comparison of branches obstructs weak orderability.
