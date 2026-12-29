@@ -4074,6 +4074,14 @@ provide the finite-boundary basis and its unbounded finite lower bounds.
 inverse limit, its retained stages, branch points, universality, boundary order
 and complete property profile.
 
+### Simultaneous diamond guesses
+
+[`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)
+codes a countable family of arrays on `ω₁ × ω₁` by one set of ordinals.
+In any prescribed club a diamond sequence guesses all their initial squares
+correctly at a common limit stage. The corollaries for countable sets of rows
+serve the zero-dimensional, connected and measure-carrying Fedorchuk constructions.
+
 ### Nyikos's diamond Dowker space
 
 `Axioms/Diamond.lean`, `Theorems/DiamondLadders.lean` and
