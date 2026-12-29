@@ -46846,9 +46846,9 @@
         "S. A. Antonyan"
       ],
       "source_id": "pearl-2007-open-problems-ii",
-      "locator": "Ch. 43 (Megrelishvili), Question 4.5, p. 427",
-      "axioms_or_forcing_note": "ZFC open; open even for tau = aleph_0, whereas locally compact sigma-compact groups admit universal G-spaces of every weight (Antonyan-de Vries).",
-      "status_notes": "Open in ZFC.",
+      "locator": "Ch. 43 (Megrelishvili), Question 4.5, p. 428",
+      "axioms_or_forcing_note": "ZFC. The counterexample has weight ℶ_ω. For locally compact σ-compact groups universal G-spaces of every weight exist (Antonyan and de Vries).",
+      "status_notes": "Disproved in ZFC. For a product of ℶ_ω discrete integer groups, even the compact metrizable actions cannot all embed in one compact action of weight at most ℶ_ω. The source also singles out τ = ℵ₀, which the Lean theorem does not treat. A similar argument for the countable power of the integers appears to give a negative answer there too, but it has not been formalised.",
       "rank": 1536,
       "id": "TBE-OP-1536"
     },
@@ -70792,7 +70792,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.8, Open Problem 8.8.5, p. 569",
       "axioms_or_forcing_note": "ZFC (universality for R-factorizable groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Proved in ZFC. The ℵ₁ power of the homeomorphism group of the Hilbert cube is such a group.",
       "rank": 2386,
       "id": "TBE-OP-2386"
     },
