@@ -19,7 +19,7 @@ awards:
       therefore lies in the selected open sets eventually. This would imply the selection
       principle in TBE-OP-0577, contradicted under CH by the last-position construction. The
       opposite consistency direction remains open.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -32,4 +32,7 @@ awards:
     notes: >-
       In the Laver model a continuous real image coding the sublevel sets has size below 𝔟. Two
       bounding arguments give a subsequence and clopen shrinks on which to lower continuous
-      majorants. They converge pointwise to zero. CH supplies the opposite half.
+      majorants. They converge pointwise to zero. CH supplies the opposite half. The result also
+      follows from B. Tsaban and L. Zdomskyy, Hereditarily Hurewicz spaces and Arhangel'skii
+      sheaf amalgamations, Corollary 24 (wQN-spaces are QN-spaces in the Laver model), and the
+      theorem of H. Ohta and M. Sakai that perfectly normal QN-spaces have (USC).
