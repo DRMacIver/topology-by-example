@@ -49,7 +49,7 @@ local notation "H" => genericSet P G
 abbrev proposed (p : Plan M) (U : Set ZFSet.{u}) [TransitiveModel U] (α X : ZFSet.{u}) :=
   OrbitProduct.order W Γ p.e (p.orders U α X)
 
-theorem proposed_up (s : p.Core B) {N : Set ZFSet.{u}} [TransitiveModel N]
+theorem proposed_up (p : Plan M) (a : Action P W p.A) {N : Set ZFSet.{u}} [TransitiveModel N]
     (hs : V ⊆ N) (hw : aleph1In N = W)
     (ht : ∀ g ∈ Γ, apply p.k α = zfNat 3 →
       FreePoset.Thin N (p.parameter V α (genericSet P (move P p.A g G)))) :
@@ -63,7 +63,7 @@ theorem proposed_up (s : p.Core B) {N : Set ZFSet.{u}} [TransitiveModel N]
     rwa [flips_eq hv h₁, h₁] at h
   have hu : ∀ d ∈ Γ, OrbitProduct.Test N (apply (p.orders V α H) d) := by
     intro g hg
-    rw [at_orders (s.action (B.index_lt hα)) hv h₁ hg hG]
+    rw [at_orders a hv h₁ hg hG]
     exact OrbitProduct.select_up hs (hw.trans h₁.symm) _ _ _ _ (ht g hg)
   have h := hc.ccc_of_test (A := p.orders V α H)
   rw [flips_eq (hv.trans hs) hw, hw] at h
@@ -76,7 +76,8 @@ theorem Core.through (s : p.Core B) (hn : α ≠ ∅) (ha : Reliable B p.F p.U p
   have hu : V ⊆ (M.extend _ hl).carrier := by
     subst G
     exact Book.extend_mono B.index_top hi (B.index_subset hi) hl hG
-  refine proposed_up (hα := hα) hG s hu (B.aleph1_stage B.index_top hl) fun g hg hk ↦ ?_
+  refine proposed_up (hα := hα) hG p (s.action hi) hu (B.aleph1_stage B.index_top hl) ?_
+  intro g hg hk
   have a := s.action hi
   have b := s.action B.index_top
   have hr' : B.res (move (B.poset B.index_top) p.A g L) α = move P p.A g G := by
