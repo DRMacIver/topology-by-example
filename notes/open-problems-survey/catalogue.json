@@ -168448,7 +168448,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011011000101100010110000000",
       "axioms_or_forcing_note": "Under PFA with tower number equal to the continuum every countably tight compact Hausdorff space is sequential.",
-      "status_notes": "Under PFA with tower number equal to the continuum every countably tight compact Hausdorff space is sequential. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "status_notes": "Independent of ZFC. CH rules out this profile. In the Hechler model with an uncountable Q-set and a countably compact dense system, a disjoint sum of two scattered compacta realizes it.",
       "rank": 5895,
       "id": "TBE-OP-5942",
       "difficulty": "D4"
