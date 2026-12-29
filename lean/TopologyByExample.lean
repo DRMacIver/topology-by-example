@@ -5573,6 +5573,7 @@ public import TopologyByExample.Theorems.FixedPointExterior
 public import TopologyByExample.Theorems.FixedPointGermExtension
 public import TopologyByExample.Theorems.FixedPointGraphIsotopy
 public import TopologyByExample.Theorems.FixedPointMeagre
+public import TopologyByExample.Theorems.FixedPointMoveOffFlats
 public import TopologyByExample.Theorems.FixedPointPivotChart
 public import TopologyByExample.Theorems.FixedPointPlacement
 public import TopologyByExample.Theorems.FixedPointStripMatch
