@@ -58987,7 +58987,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 46, p. 400",
-      "axioms_or_forcing_note": "ZFC open; simplest test case separating weak isomorphism from weak Bohr-homeomorphism for bounded abelian groups.",
+      "axioms_or_forcing_note": "Refuted in ZFC; simplest test case separating weak isomorphism from weak Bohr-homeomorphism for bounded abelian groups.",
       "status_notes": "No. For every uncountable index set even a continuous injection is impossible. A compact lifting argument, the Δ-system lemma and Ramsey thinning reduce this to the obstruction in TBE-OP-0899.",
       "rank": 1965,
       "id": "TBE-OP-1965"
@@ -83491,7 +83491,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 47, p. 400",
       "axioms_or_forcing_note": "Refuted in ZFC. Essential order and p-ranks therefore do not classify bounded abelian groups up to weak Bohr-homeomorphism.",
-      "status_notes": "No. For p = s = 2 and a sufficiently large index set, even a continuous injection from the first group to the second is impossible. A partition argument reduces this to the obstruction in TBE-OP-0899. The source asks about each cardinal, prime and exponent, and whether the answer can depend on the prime; this refutes only the uniform statement and does not treat odd primes.",
+      "status_notes": "No. For p = s = 2 and a sufficiently large index set, even a continuous injection from the first group to the second is impossible. A partition argument reduces this to the obstruction in TBE-OP-0899. The source asks about each cardinal, prime and exponent, and whether the answer can depend on the prime; this refutes only the uniform statement and does not treat odd primes. For p = s = 2 the argument for TBE-OP-1965 covers every uncountable cardinal.",
       "rank": 2836,
       "id": "TBE-OP-2836"
     },
@@ -95548,7 +95548,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 48, p. 401",
       "axioms_or_forcing_note": "ZFC open; a positive answer yields a strong negative answer to Questions 46 and 47.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in general. For p = k = 2 and lambda = omega the inequality holds, by the obstruction proved for TBE-OP-1965.",
       "rank": 3266,
       "id": "TBE-OP-3266"
     },
