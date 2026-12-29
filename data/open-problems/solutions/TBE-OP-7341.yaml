@@ -8,6 +8,7 @@ model: "GPT-6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedGraphs.op7341
 points: 30
 notes: >-
-  Specify the graph on countable projections in a product of more than continuum many lines.
+  Over Deklan Webster’s biconnected group, specify the graph on countable projections in a
+  product of more than continuum many lines.
   The ccc of the ambient product reduces any separation to countably many coordinates.
   Density forces any base to involve every coordinate.

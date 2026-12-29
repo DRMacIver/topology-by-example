@@ -9,5 +9,5 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedGraphs.op73
 points: 30
 notes: >-
   The connected graph construction over Deklan Webster’s biconnected group with a direct sum
-  as target gives a meagre group. Points with a fixed finite bound on the size of their
-  supports form a nowhere dense set.
+  as target gives a group that is not Baire. For each n the points with some coordinate
+  above n form a dense open set, but finite supports leave no point in all of these sets.
