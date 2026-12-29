@@ -1215,6 +1215,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.realised_mathias_cohen_noTree_compactDenseSystem, profiles: [realised_all_large_noTree, realised_mathias_cohen_noTree_power], args: [X], also: 'C2, CD, NP, MG'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_tree_tracedFiltration, profiles: [realised_cohen, realised_cohen_power], args: [X], also: 'C2, FT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noSouslin_cohen_tracedFiltration, profile: realised_noSouslin_cohen, also: 'C2, FT'}
+- {theorem: TopologyByExample.Forcing.TraceForest.exists_noTree, profile: realised_noSouslin_cohen_power, also: 'C2, FT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'S2, SL, FB'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded_splitting, profile: realised_noSouslin_narrow, also: 'C2, FB, SE, ~UC, LS'}
 - {theorem: TopologyByExample.Forcing.FreeBook.exists_narrow_power, profile: realised_narrow_noTree_power, also: 'C2, FB, SE, ~UC, LS'}

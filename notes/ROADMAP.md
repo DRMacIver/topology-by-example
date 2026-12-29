@@ -114,10 +114,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 999 of the 1,414 questions.
-Of these, 599 follow from the rules and 400 have models of both signs. The
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 1,000 of the 1,414 questions.
+Of these, 599 follow from the rules and 401 have models of both signs. The
 positive witness for A with large tower number and a Souslin tree uses a supercompact
-cardinal. The other 998 answers need none. Including drafts checked by a second reader gives 1,007.
+cardinal. The other 999 answers need none. Including drafts checked by a second reader gives 1,008.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
@@ -185,7 +185,9 @@ A [pruned forest](forcing/topological-models/handoff.md#small-splitting-and-larg
 gives $¬Tr$ with small splitting and large bounding in the power gap.
 A [diagonal automorphism](forcing/topological-models/orbit.md#a-diagonal-automorphism)
 gives $¬Tr$ with a small nonmeagre set, an uncountable $Q$-set and a Souslin tree.
-For 265 of the remaining questions one sign is witnessed. For 150 neither sign is known.
+A [forest with countable traces](forcing/topological-models/handoff.md#countable-traces-in-the-power-gap)
+gives $¬Tr$ with a small nonmeagre set, no Souslin trees and $𝔠=ℵ₂<2^{ℵ₁}$.
+For 264 of the remaining questions one sign is witnessed. For 150 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

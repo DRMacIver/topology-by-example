@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 400 | Two models of the same exact profile with opposite signs |
-| One sign known | 265 | A model for just one sign |
+| Independent | 401 | Two models of the same exact profile with opposite signs |
+| One sign known | 264 | A model for just one sign |
 | Neither sign known | 150 | No witness recorded for either sign |
 
-Of the **999 of 1,414** questions settled here, 998 have answers without a
+Of the **1,000 of 1,414** questions settled here, 999 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
 The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 415 gaps are. A fresh model in a column with one sign known
+show where the 414 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 225 prime implicates on the
@@ -71,6 +71,9 @@ in those two profiles. Its model without Souslin trees witnesses $¬C,L,¬Tr$.
 A [diagonal automorphism](orbit.md#a-diagonal-automorphism) gives $¬Tr$
 in the profile `realised_qset_tree`, with a small nonmeagre set.
 
+A [forest with countable traces](#countable-traces-in-the-power-gap) gives
+$¬Tr$ with a small nonmeagre set, no Souslin trees and $\mathfrak c<2^{\aleph_1}$.
+
 ## Reproduce the calculation
 
 Use the pinned toolchain and cached Mathlib as in [the Lean guide](../../../docs/agents/lean.md).
@@ -99,7 +102,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,096 joint model claims. Each record must use the same existential
+rules and 1,097 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -829,6 +832,40 @@ late stage its code is among those embedded in the common relation.
 Pulling the [countable colouring](../../../lean/TopologyByExample/Forcing/FreeTower/Colour.lean)
 back to a cofinal set and deleting the countable exception would
 give an uncountable antichain in the original order.
+
+### Countable traces in the power gap
+
+The [next model](../../../lean/TopologyByExample/Forcing/TraceForest/Model.lean)
+has no Souslin trees and satisfies
+$\operatorname{non}(\mathcal M)=\aleph_1<\operatorname{cov}(\mathcal M)=\mathfrak c=\aleph_2<2^{\aleph_1}$.
+It gives $¬Tr$ in `realised_noSouslin_cohen_power`, where the
+[induced automorphism model](../../../lean/TopologyByExample/Forcing/AutomorphismModels/Silver/PowerRows.lean)
+gives $Tr$.
+
+We need the orders of finite partial colourings to have only countably many compatibility
+patterns on any countable set of conditions. For a function
+$g:\omega_1\to\omega_1$, [restrict the forest](../../../lean/TopologyByExample/Forcing/TraceForest/Gaps.lean)
+once more. Keep an edge from $x$ to $y$ if for every $x\leq\beta<y$
+with $g(\beta)\leq y$ there is a predecessor of $y$ strictly between
+$\beta$ and $g(\beta)$. Bound the vertices of the countable set by $\delta$.
+A vertex above both $\delta$ and $g(\delta)$ with any predecessor in the
+set now has a predecessor between $\delta$ and $g(\delta)$ with the same
+predecessors in the set. Thus [countably many representatives](../../../lean/TopologyByExample/Forcing/TraceForest/Types.lean)
+suffice, including one for the empty pattern if needed.
+
+Why do the embeddings still suffice to eliminate Souslin trees?
+In each image the [first vertices above a cut](../../../lean/TopologyByExample/Forcing/TraceForest/First.lean)
+pull back to an antichain, so their ordinals have a countable bound.
+The [preparation](../../../lean/TopologyByExample/Forcing/TraceForest/Ground.lean)
+alternates the embedding orders with countably closed orders adding
+eventual bounds on functions from $\omega_1$ to $\omega_1$. A ccc name for
+such a function has only countably many possible values at each argument,
+so a ground function bounds it pointwise. We can therefore take $g$ to
+dominate the bounds on first vertices eventually. Every predecessor of
+an image vertex is in the image. Following predecessors down to the first
+one above each cut shows that the edges [survive on a cofinal part](../../../lean/TopologyByExample/Forcing/TraceForest/Lift.lean).
+Interleaving these colouring orders with Cohen forcing gives the required
+covering number and a traced filtration, hence a nontrivial automorphism.
 
 ### Weak separation in 5Q
 

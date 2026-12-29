@@ -588,7 +588,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 399, "±†": 1, "+": 72, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 400, "±†": 1, "+": 71, "+†": 1, "−": 192, "?": 150,
     }
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
@@ -614,6 +614,7 @@ def test_matrix_proofs(tables):
         ("bigFamilies_cohen_noTree_power", "FreeTower.exists_canjar"),
         ("narrow_noTree_power", "FreeTower.exists_small"),
         ("hechler_noTree_power", "FreeTower.exists_orbit"),
+        ("noSouslin_cohen_power", "TraceForest.exists_noTree"),
     ):
         remainder = matrix.profiles[f"realised_{name}"].answers["Tr"]
         assert remainder.symbol == "±"

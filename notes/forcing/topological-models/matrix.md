@@ -3,10 +3,10 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 399 pairs of opposite witnesses settle 998 questions
+The 599 forced answers and 400 pairs of opposite witnesses settle 999 questions
 without large cardinals. Assuming a supercompact cardinal gives the remaining
 sign of A with a large tower number and a Souslin tree, bringing the total
-to 999. Signs in different columns can come from different extensions.
+to 1,000. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -81,7 +81,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_qset_narrow_tree` | `--+--+++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | N | ± | 112 | 0 |
 | `realised_qset_narrow_noTree` | `--+--+++---+-` | ± | ± | N | N | ± | ± | ± | − | N | ? | N | − | N | ± | 448 | 0 |
 | `realised_narrow_noTree_power` | `-++--++++--+-` | + | ± | N | Y | ± | ± | Y | N | N | + | ± | − | N | ± | 144 | 0 |
-| `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | − | N | + | 72 | 0 |
+| `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | − | N | ± | 72 | 0 |
 | `realised_cohen_power` | `-++--++-+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 24 | 1 |
 | `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 144 | 1 |
 | `realised_qset_tree` | `--+--++------` | N | ± | N | N | − | − | ± | ± | N | N | N | − | N | ± | 112 | 0 |
