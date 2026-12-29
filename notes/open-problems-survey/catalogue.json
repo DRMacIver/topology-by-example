@@ -36563,8 +36563,8 @@
       ],
       "source_id": "leiderman-morris-2017-separable-quotient-groups",
       "locator": "Problem 4.16",
-      "axioms_or_forcing_note": "ZFC question; Xie–Yang (2026) used Baireness to construct reflexive examples, leaving this implication open.",
-      "status_notes": "Open in Leiderman–Morris–Tkachenko (2017).",
+      "axioms_or_forcing_note": "Disproved in ZFC. Xie–Yang (2026) used Baireness to construct reflexive examples.",
+      "status_notes": "No in ZFC. A meagre precompact Boolean group with only finite compact subsets is Pontryagin reflexive.",
       "rank": 1174,
       "id": "TBE-OP-1174"
     },
