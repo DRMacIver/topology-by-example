@@ -36506,7 +36506,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 19 (Tkachenko), Unknown in Section 2.3(b), p. 522",
       "axioms_or_forcing_note": "ZFC (Koszmider-Tomita-Watson constructed a forcing model of CH with a countably compact free abelian group of size 2^c; ZFC existence is open)",
-      "status_notes": "Open in ZFC; higher-cardinality companion to Tkachenko's size-c free abelian group problem.",
+      "status_notes": "The free abelian group of rank 2^𝔠 has a Hausdorff countably compact group topology in ZFC. A family of ultrafilters admitting disjoint labels in each countable subsystem lets the Fraga–Rodrigues construction work at this rank.",
       "rank": 1172,
       "id": "TBE-OP-1172"
     },

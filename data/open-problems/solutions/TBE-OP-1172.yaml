@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1172
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HighRank.high_rank
+points: 60
+notes: >-
+  In ZFC the free abelian group of rank 2^𝔠 admits a Hausdorff countably compact group
+  topology with only eventually constant convergent sequences. Use the Fraga–Rodrigues
+  fusion construction with ultrafilters indexed by subsets of the reals. Each countable
+  subfamily has disjoint block labels, since one sequence of reals distinguishes the
+  membership patterns of all the sets in the subfamily.
