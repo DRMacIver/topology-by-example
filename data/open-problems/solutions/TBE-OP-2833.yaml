@@ -10,7 +10,10 @@ points: 60
 notes: >-
   On the product of ℝ, a countable direct sum of copies of ℚ/ℤ and a direct sum of continuum
   many copies of each finite cyclic group, construct a countably compact Hausdorff group
-  topology by extending the Fraga–Rodrigues method to cyclic generators of mixed orders. The
+  topology by extending the Fraga–Rodrigues method (arXiv:2608.17317, preprint; Lean companion
+  ported by Lucas Wiman) to cyclic generators of mixed orders. The
   maximal divisible subgroup has countably infinite two-torsion, which would be closed. The
   reduced quotient is torsion of unbounded exponent. Neither admits a countably compact
-  Hausdorff group topology.
+  Hausdorff group topology. Under Martin's Axiom the topology on the product already follows
+  from the Dikranjan–Tkachenko characterisation, as quoted in arXiv:1909.03340. The proof here
+  is in ZFC. The pseudocompact alternative, Question 18(ii), is not addressed.

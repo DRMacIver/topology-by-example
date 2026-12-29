@@ -83403,7 +83403,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 18(i), p. 392",
-      "axioms_or_forcing_note": "ZFC counterexample.",
+      "axioms_or_forcing_note": "ZFC counterexample. Question 18(ii), the pseudocompact version (TBE-OP-3267), is not addressed.",
       "status_notes": "False in ZFC. In a single countably compact abelian group the maximal divisible subgroup has countably infinite two-torsion and the reduced quotient is torsion of unbounded exponent. Neither group admits a countably compact Hausdorff group topology.",
       "rank": 2833,
       "id": "TBE-OP-2833"
