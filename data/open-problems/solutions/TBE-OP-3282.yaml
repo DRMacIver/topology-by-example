@@ -1,13 +1,32 @@
 problem_id: TBE-OP-3282
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.TwoThinMatchingGroup.op3282"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 30
-notes: >-
-  Under CH assign each finite coloring of the naturals a separate almost-disjoint support. Swaps within one infinite monochromatic part obstruct a thin cover. Each finite list of words in these generators preserves pairs away from finitely many points. Consistency of nonexistence remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.TwoThinMatchingGroup.op3282"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH assign each finite coloring of the naturals a separate almost-disjoint support. Swaps within one infinite monochromatic part obstruct a thin cover. Each finite list of words in these generators preserves pairs away from finitely many points. Consistency of nonexistence remains open.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ThinAction.op3282MA
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 30
+    notes: >-
+      Under MA(ℵ₁) every two-thin action on the naturals of size ℵ₁ admits a partition into two
+      thin sets. For finitely many permutations at once, the graph of nontrivial moves is a
+      matching outside a finite invariant set. Conditions colour such a set, and extensions
+      properly colour new vertices along old matchings. Conditions with the same finite coloured
+      domain are compatible by two-colouring the union of two partial matchings. Thus the poset
+      is ccc. Each permutation eventually has only finitely many conflicts. Together with the
+      earlier CH construction this proves independence.
