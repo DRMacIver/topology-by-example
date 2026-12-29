@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0563
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.WeakPPoints.Singular.op0563
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Under GCH use binary strings indexed by the singular cardinal κ, with pairs coloured by
+  first difference. Build the independent matrix from tables on bounded prefixes. The strong
+  limit property makes all exceptions on bounded levels small. Apply the Baker–Kunen
+  refinement argument, then avoid each family of at most κ other uniform ultrafilters by
+  induction on its size. At each step GCH bounds the number of labels seen by any member of
+  the family. The ZFC question remains open.
