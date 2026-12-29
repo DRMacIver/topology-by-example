@@ -3636,6 +3636,12 @@ public import TopologyByExample.Operators.ChoquetTransfers
 public import TopologyByExample.Operators.CircleEuler
 public import TopologyByExample.Operators.CircleExtension
 public import TopologyByExample.Operators.ClosedExtensionSingletons
+public import TopologyByExample.Operators.ClosedExtensionNetworks
+public import TopologyByExample.Operators.CofiniteLayerNetworks
+public import TopologyByExample.Operators.ClosedExtensionDiscrete
+public import TopologyByExample.Operators.SupportCompactness
+public import TopologyByExample.Operators.SupportNetworks
+public import TopologyByExample.Operators.SupportChainConditions
 public import TopologyByExample.Operators.ClosedPointBounds
 public import TopologyByExample.Operators.ClosureCoverExtensions
 public import TopologyByExample.Operators.ClosureCoverFibres
@@ -5077,6 +5083,11 @@ public import TopologyByExample.Spaces.GatedWindow
 public import TopologyByExample.Spaces.GenericLuzinSelection
 public import TopologyByExample.Spaces.GenericRows
 public import TopologyByExample.Spaces.RowwiseCofinite
+public import TopologyByExample.Spaces.FiniteSetWords
+public import TopologyByExample.Spaces.FiniteSetWordsCharacter
+public import TopologyByExample.Spaces.LinkedGridRows
+public import TopologyByExample.Spaces.AllSequenceTips
+public import TopologyByExample.Spaces.CantorIntervals
 public import TopologyByExample.Spaces.GenericTails
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GoodManifoldPart01
