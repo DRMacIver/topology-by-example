@@ -80739,7 +80739,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 91, p. 42",
       "axioms_or_forcing_note": "ZFC. Marciszewski-Pol showed C_p([0, 1]^c) has a sigma-discrete network, so X embeds in such a K, though not necessarily densely.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "No in ZFC. For ℕ with a weak P-point of the remainder of βℕ adjoined, every Hausdorff compactification K has nonperfect Cₚ(K), which rules out a σ-discrete network.",
       "rank": 2738,
       "id": "TBE-OP-2738"
     },
@@ -91547,7 +91547,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 92, p. 42",
       "axioms_or_forcing_note": "ZFC. Countable restriction of Problem 91.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "No in ZFC. For ℕ with a weak P-point of the remainder of βℕ adjoined, every Hausdorff compactification K has nonperfect Cₚ(K), which rules out a σ-discrete network.",
       "rank": 3121,
       "id": "TBE-OP-3121"
     },
@@ -91736,7 +91736,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 93, p. 43",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "No in ZFC. For ℕ with a weak P-point of the remainder of βℕ adjoined, every Hausdorff compactification K has nonperfect Cₚ(K).",
       "rank": 3128,
       "id": "TBE-OP-3128"
     },
@@ -102303,7 +102303,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 94, p. 43",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "No in ZFC. For ℕ with a weak P-point of the remainder of βℕ adjoined, every Hausdorff compactification K has nonperfect Cₚ(K).",
       "rank": 3507,
       "id": "TBE-OP-3507"
     },
