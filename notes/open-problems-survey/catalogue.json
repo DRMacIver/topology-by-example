@@ -44791,7 +44791,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.4.19, p. 546",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Yaschenko (1992a, attributed to Arhangel'skii); under MA + not-CH, Z = C_p(X) itself is Lindelof.",
+      "status_notes": "Published in Yaschenko (1992a, attributed to Arhangel'skii). Under MA + not-CH one can take Z = Cₚ(X). This also works in the marked tree model by the thin set principle and 𝔱 > ℵ₁. The ZFC question remains open.",
       "rank": 1463,
       "id": "TBE-OP-1463",
       "difficulty": "D4",
