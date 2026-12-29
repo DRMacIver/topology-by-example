@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Metacompactness
 public import Mathlib.Topology.AlexandrovDiscrete
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Covering and separation properties of the chain extension
@@ -185,17 +186,6 @@ theorem quasiSober_iff : QuasiSober (ChainExtension X) ↔ QuasiSober X := by
     hc.closure_eq] at hg
   exact ⟨base x, hg⟩
 
-private theorem preconnected_preimage {S : Set X} (h : IsPreconnected S) :
-    IsPreconnected ((retract : Space d → X) ⁻¹' S) := by
-  apply isPreconnected_closed_iff.mpr
-  rintro A B ha hb hcov ⟨a, has, ha'⟩ ⟨b, hbs, hb'⟩
-  obtain ⟨x, hx, hxa, hxb⟩ := isPreconnected_closed_iff.mp h _ _
-    (ha.preimage continuous_base) (hb.preimage continuous_base)
-    (fun x hx ↦ hcov (show base x ∈ retract ⁻¹' S from hx))
-    ⟨retract a, has, (specializes_retract a).mem_closed ha ha'⟩
-    ⟨retract b, hbs, (specializes_retract b).mem_closed hb hb'⟩
-  exact ⟨base x, hx, hxa, hxb⟩
-
 /-- Local connectedness is preserved. -/
 theorem locallyConnected [LocallyConnectedSpace X] :
     LocallyConnectedSpace (ChainExtension X) := by
@@ -208,7 +198,8 @@ theorem locallyConnected [LocallyConnectedSpace X] :
     obtain ⟨S, hSW, ho, hx, hc⟩ := locallyConnectedSpace_iff_subsets_isOpen_isConnected.mp
       (inferInstance : LocallyConnectedSpace X) x _ (hW.1.mem_nhds hz)
     exact ⟨retract ⁻¹' S, (ho.preimage continuous_retract).mem_nhds hx,
-      preconnected_preimage hc.isPreconnected, fun a ha ↦ hWU (mem_of_retract hW (hSW ha))⟩
+      isPreconnected_preimage_of_specializes continuous_base (fun _ ↦ rfl)
+        specializes_retract hc.isPreconnected, fun a ha ↦ hWU (mem_of_retract hW (hSW ha))⟩
   | node n i =>
     have hi : node n i ∈ (node n : Fin (2 * n + 1) → Space d) '' Ici i :=
       ⟨i, mem_Ici.mpr le_rfl, rfl⟩
