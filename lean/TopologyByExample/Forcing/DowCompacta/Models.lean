@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.DowCompacta.FillingModel
 public import TopologyByExample.Forcing.DowCompacta.Result
 public import TopologyByExample.Forcing.Universe.Realised
 public import TopologyByExample.Forcing.Preservation.Continuum
