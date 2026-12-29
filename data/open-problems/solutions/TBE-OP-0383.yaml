@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0383
+resolution: disproved
+date: "2026-12-29"
+contributor: Vadim
+agent: Codex
+model: GPT-6
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TBE0383.disproved
+points: 180
+notes: >-
+  A continuous real function on a subspace of the free ultrafilters on
+  the naturals has no clopen separator between its zero set and its
+  superlevel set at one. The construction codes countable supports by
+  an independent family and uses a Fubini limit to contradict clopen
+  separation. The associated two cozero sets witness failure of the
+  catalogue definition. Developed with ChatGPT under Vadim's direction.
