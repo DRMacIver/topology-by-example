@@ -351,6 +351,16 @@ sending the packets to the readers. The [rule for choosing
 between them](https://github.com/DRMacIver/topology-by-example/blob/ac4fdf3552c86872a6d0ea1248262fb86e5232de/notes/frontier-questions/revision.md#calibrating-on-successive-pilots)
 was in place before the shortlist was complete.
 
+The implication checks used the same 8,033 unconditional clauses as
+the rest of the search. Before reading the responses, we repeated
+the checks with [the later library](model.md#two-more-shortlists-and-a-second-library-snapshot).
+This gave two implications within F, three from earlier development
+questions to F and seven from F to the initial pilots or catalogue
+targets. Six questions in F participate in at least one such link.
+We will also report the comparison on the other 114. The decision
+rule above uses all 120. For the final selection we will check for
+overlap in both libraries.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
@@ -488,6 +498,14 @@ expansions. This [second shortlist](further-shortlist.sha256)
 contains 220 triples, 8,793 questions with four conditions, 5,974
 with five and 3,013 with six. The two new shortlists together
 contributed 36,000 distinct lists of conditions.
+
+The independent check of the second shortlist found 350 distinct
+properties and verified the witnesses to every deletion. Checking
+the 18,000 questions against the later library disqualified 121.
+The clauses now ruled out 31. Of the rest, 14 had a deletion with
+a witness leaving the omitted sign unknown, and 78 had a profile
+with at least 340 known signs and no opposing sign. Two questions
+failed both tests.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
