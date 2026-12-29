@@ -303,6 +303,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * `Spaces/CantorBranchDouble`, `SplitTreeTraces`, `SplitTreeImages`
   and `DoubledKatetovRemainder` give spaces with uncountably many
   clopen sets and different restrictions on real images.
+* `Spaces/ArensWithBridges`, `BairePairTips`, `RationalTips` and
+  `DoubledFenceEdges` adjoin dense isolated points to study convergence,
+  real images and limit point compactness. `Spaces/KhalimskyEnds` treats
+  open and closed singletons in two ordinal spaces.
 * `Spaces/SequenceSelectionExamples`, `FenceFamilies`, `AlphaFence`,
   `Operators/AlphaBases` and `Theorems/CompactLayerCount` treat selection
   properties and bases. `Operators/TwoPoleDeleted` and `TwoPoleBounds`
