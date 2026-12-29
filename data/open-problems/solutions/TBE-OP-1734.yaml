@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1734
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OmegaFar.op1734
+forcing_declaration: TopologyByExample.Forcing.diamondStatGchConsistentWithZFC
+points: 30
+notes: >-
+  With diamond for stationary systems and GCH, avoid every countable nowhere dense set,
+  including all the discrete ones. If compact pieces high up an unbounded function map onto
+  cubes with 𝔠⁺ coordinates, separate coordinates that agree on a given countable set.
+  Otherwise Šapirovskiĭ’s theorem gives small local π-bases. Closing under countably many
+  choices permits a diamond construction meeting the avoidance requirements. A positive
+  answer was already known to be consistent. Dow records beside the question that it follows
+  from Martin’s axiom by van Mill (Weak P-points in Čech–Stone compactifications, 1982) and
+  that 𝔟 = 𝔠 suffices, which covers CH. The proof here is a different one. The ZFC question
+  is not settled here.
