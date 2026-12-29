@@ -11,6 +11,7 @@ import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import TopologyByExample.Theorems.PartialGroup
 import TopologyByExample.Theorems.PartialSober
 import TopologyByExample.Theorems.CoveringClosures
+import TopologyByExample.Theorems.DiscreteCoversDimension
 
 /-!
 # Finite point closures of staged labellings
@@ -107,25 +108,11 @@ theorem metacompact : MetacompactSpace (Space G) where
       obtain ⟨u, hu, hx⟩ := (show x ∈ ⋃₀ U by rw [hc]; trivial)
       exact ⟨u, hu, (ho u hu).nhdsKer_subset.mpr (singleton_subset_iff.mpr hx)⟩
 
-/-- Points with the same finite closure size form a discrete subspace. -/
+/-- The finite closures give a countable cover by discrete subspaces. -/
 theorem countableDimensional : CountableDimensionalSpace (Space G) := by
   have : AlexandrovDiscrete (Space G) := alexandrov
-  have : T0Space (Space G) := t0
-  let S (n : ℕ) := {x : Space G | (closure {x}).ncard = n}
-  refine ⟨S, eq_univ_of_forall fun x ↦ mem_iUnion.mpr ⟨_, rfl⟩, fun n ↦ ?_⟩
-  have : DiscreteTopology (S n) := by
-    refine discreteTopology_iff_isOpen_singleton.mpr fun x ↦ ?_
-    have he : Subtype.val ⁻¹' nhdsKer {x.val} = ({x} : Set (S n)) := by
-      refine Subset.antisymm ?_
-        (singleton_subset_iff.mpr (mem_nhdsKer_singleton.mpr specializes_rfl))
-      intro y hy
-      have hs := specializes_iff_closure_subset.mp (mem_nhdsKer_singleton.mp hy)
-      have he := eq_of_subset_of_ncard_le hs (y.property.trans x.property.symm).le
-        (finite_closure y.val)
-      exact Subtype.ext (inseparable_iff_closure_eq.mpr he.symm).eq
-    rw [← he]
-    exact isOpen_nhdsKer.preimage continuous_subtypeVal
-  infer_instance
+  have : SigmaDiscreteSpace (Space G) := SigmaDiscreteSpace.of_finite_closures finite_closure
+  exact SigmaDiscreteSpace.countableDimensional
 
 /-- The compact-open homeomorphism group has continuous composition and inversion. -/
 theorem compactOpen : CompactOpenHomeoGroup (Space G) := by
