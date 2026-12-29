@@ -85,6 +85,20 @@ in a common chart. Each contributes
 to the Lefschetz number. If their sum is zero, one can
 [cancel pairs of opposite signs](../theorems/manifold-affine-pair-removal.md)
 until no fixed point remains.
+
+In dimension three one can again arrange
+[finitely many affine fixed points](../theorems/three-dimensional-stationary-affine.md),
+each stationary throughout the isotopy. When $\chi=0$, it
+[suffices to cancel a source and a sink](../theorems/three-dimensional-prepared-removal.md)
+joined by an arc bounding a disk with its image, after removing
+the parts the two arcs share. One can
+[arrange the disk](../theorems/three-dimensional-prepared-disk.md)
+so that in a prescribed finite time interval each orbit meets
+it at most three times. A continuous function then
+[orders short returns](../theorems/three-dimensional-return-order.md).
+If no point returns in one step to a higher point of the same
+vertical segment, the [pair can be cancelled](../theorems/three-dimensional-vertical-return.md).
+
 In any dimension, if the manifold admits a real $C^1$ atlas and
 $\chi=0$, there is even an
 [arbitrarily small isotopy](../theorems/cw-manifold-small-isotopies.md)

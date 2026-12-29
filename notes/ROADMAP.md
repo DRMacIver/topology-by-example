@@ -13,7 +13,10 @@ now has 390 witnesses among 412 candidates. The change from 374 of 443
 consists of 16 more assignments realised and 31 excluded. Every remaining
 assignment requires homogeneity. For 21 of the 22 the obstruction to
 a [fixed-point-free homeomorphism](../content/theorems/cw-homogeneous-homeomorphisms-three.md)
-has reduced to dimension three (TBE-OP-11643). The last asks for a
+has reduced to dimension three (TBE-OP-11643). The [remaining local problem](../content/theorems/three-dimensional-prepared-removal.md)
+is to remove a source and a sink on opposite ends of a coordinate segment.
+The argument [works for a disk without upward returns on verticals](../content/theorems/three-dimensional-vertical-return.md).
+The last assignment asks for a
 homotopy torus admitting no topological group law.
 The [H-space theorem](../content/theorems/cw-compact-connected-h-space-euler-zero-no-fixed-point-property.md)
 settles TBE-OP-11640. The [guide to the examples](algebraic-topology/examples.md)

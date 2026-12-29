@@ -1,0 +1,793 @@
+\chapter{A source and a sink in dimension three}
+\label{chap:cw-pairs-three}
+
+A line and a plane in three-space can meet in a point which
+persists under every sufficiently small change of coordinates.
+This matters twice in \Cref{chap:cw-isotopies}. When preparing
+the two grids one wants control of the map near every crossing
+of an edge with a plane. When cancelling a pair one would like
+to move an arc through a succession of disks without meeting
+a second arc. We shall deal with crossings directly in both
+constructions. At the end a different problem remains, that
+of moving the two arcs \emph{onto} one another.
+
+Throughout this chapter $M$ is a nonempty compact connected
+metric three-manifold without boundary. A chart is an open
+embedding of $\R^3$ in $M$. All isotopies start at the identity
+and both the maps and their inverses are jointly continuous in
+time and position. A motion supported in $O$ fixes each point
+outside $O$ at every time. We use the maximum norm in coordinates.
+
+\section{Finitely many stationary points}
+\label{sec:cw-stationary}
+
+\begin{theorem}
+\label{thm:cw-three-stationary}
+Given $\varepsilon>0$ there are a chart $e$, a finite set
+$S\subset\R^3$ and an isotopy $J_t$ of $M$ such that
+\[
+ d(J_1(x),x)<\varepsilon\quad(x\in M),\qquad
+ \operatorname{Fix}(J_1)=e(S),\qquad J_t|_{e(S)}=1_{e(S)}.
+\]
+For each $u\in S$ there is a linear map $A_u$ with
+$J_1(e(u+v))=e(u+A_uv)$ for all sufficiently small $v$.
+\end{theorem}
+
+We shall choose the homeomorphism first and then straighten
+the tracks of its fixed points. Only the displacement of the
+final map is bounded in the theorem. The isotopy used to find
+that map will be small throughout.
+
+\subsection*{Extending a small motion}
+
+We need the following local fact. A sufficiently small isotopy
+$F_t$ has the property that for every fixed point $x$ of $F_1$
+and every neighbourhood $U$ of $x$ there is a homeomorphism
+agreeing with $F_1$ near $x$ and fixing $M\setminus U$
+pointwise. It is important here that the chart in which we shall
+work can be chosen \emph{after} the smallness requirement.
+
+Here are the ingredients of the extension. Write $B_r$ for
+the open coordinate ball of radius $r$ about the origin.
+The \law{three-dimensional-torus-trick}{torus trick} supplies a
+constant $R>\pi$ such that a sufficiently small displacement
+of the inclusion $B_R\to\R^3$ by an open embedding extends
+from $\overline B_{\pi/8}$ to a homeomorphism of $\R^3$.
+The displacement of this extension can be bounded by any
+prescribed positive constant if the original bound is small enough.
+
+To see where the torus enters, consider the complement of
+open cubes of radius $3\pi/4$ about the lattice
+$(\pi,\pi,\pi)+2\pi\mathbb Z^3$. On a neighbourhood of this
+complement we construct a $2\pi$-periodic local homeomorphism
+$P$ to $\R^3$. It is the identity on $\overline B_{\pi/4}$.
+The device for making one variable periodic is a map $A(t,v)$.
+Write
+\[
+ u+iw=\exp(v+it),\qquad c=\tfrac12\exp(-\pi/2),\qquad
+ \theta=\arctan\frac{w}{\max(c,u)}.
+\]
+Continue the logarithm from $[c,\infty)$ to the left with
+slope one to get a homeomorphism $L$ of the real line. Put
+\[
+ A(t,v)=(\theta,L(u)-\log\cos\theta).
+\]
+The change from $(u,w)$ to the last pair is a homeomorphism
+onto $(-\pi/2,\pi/2)\times\R$. Recover $L(u)$ using the first
+coordinate, then recover $u$ and finally $w$. Thus $A$ is a
+local homeomorphism. If $|t|<\pi/3$ and $|v|<\pi/2$ we have
+$u>c$, so $A(t,v)=(t,v)$.
+
+Reduce coordinates modulo $2\pi$ into $[-\pi,\pi)$. Where
+$|z|<\pi/3$ set
+\[
+ (b,d)=A(y,z),\qquad (p,q)=A(x,b),\qquad P(x,y,z)=(p,q,d).
+\]
+Use the cyclic formulas where $|x|<\pi/3$ or $|y|<\pi/3$.
+For example if both $x$ and $z$ are small, the first formula
+gives $(x,b,d)$ since $|b|<\pi/2$. The formula beginning with
+$A(z,x)=(z,x)$ gives the same result. Periodicity takes care
+of jumps in the other representatives.
+
+Every point in the closed exterior has a reduced coordinate
+of absolute value at most $\pi/4$. The image of this exterior
+is bounded by compactness on a period cube. Take $R$ large
+enough to include that image in $B_R$. By the same compactness
+there is a common injectivity radius about all exterior points.
+For any sufficiently small $\eta>0$, the images $P(B(x,\eta))$
+contain balls of a common positive radius about $P(x)$.
+Indeed a local inverse working into a half-sized ball works
+also for nearby centres, after decreasing the target radius.
+
+For a sufficiently small perturbation $h$ on $B_R$, define
+$g(x)$ by
+\[
+ P(g(x))=h(P(x)),\qquad \|g(x)-x\|<\eta.
+\]
+Taking $3\eta$ below the common injectivity radius makes the
+choice unique and $g$ injective. Equal values force the same
+image under $P$ at points less than $2\eta$ apart. The local
+inverses show that $g$ is a local homeomorphism in the open
+exterior. Finally
+\law{simultaneous-annular-extension}{fill the holes}, keeping
+$g$ outside the open cubes of radius $7\pi/8$. The filling lemma
+allows an arbitrarily small bound on displacement by a suitable
+initial choice of $\eta$, using the exterior of the closed cubes
+of radius $13\pi/16$ for its input. The retained set contains
+$\overline B_{\pi/8}$, where the lift agrees with $h$ provided
+$\eta<\pi/32$. There is an extra advantage to these formulas.
+On $(a,y,0)$ with $|a|\le\pi/8$, the first coordinate of $P$
+is $a$, for every $y$. If $h$ fixes the part of the plane
+$x=a$ in its domain, the extended map fixes this entire line.
+
+An extension $H$ of bounded displacement can now be
+\law{radial-compactification}{confined to a ball}. For
+$0<r<s$ conjugate it by
+\[
+ B(x)=\frac{s x}{s+\max(\|x\|-r,0)}.
+\]
+This maps $\R^3$ homeomorphically onto $B_s$ and is the identity
+on $\overline B_r$. Writing $B(x)=p(x)x$, the denominator is
+$1$-Lipschitz and dominates $\|x\|$, whence
+\[
+ \|B(x)-B(y)\|\le 2p(y)\|x-y\|.
+\]
+Thus the displacement of $BHB^{-1}$ at $B(y)$ tends to zero
+as $\|y\|\to\infty$. The same holds for its inverse. Extension
+by the identity across the sphere gives a homeomorphism.
+
+Take $r=1/2$, $s=1$ and bound the displacement of $H$ by $1/4$.
+In any chart we have now extended a sufficiently small displacement
+on $\overline B_R$ from the smaller ball $B_{1/4}$ by a map
+supported in $\overline B_1$. Use finitely many such small balls
+covering $M$. Compactness of the larger coordinate cubes makes
+one smallness requirement on the isotopy suffice in all these
+charts. At a fixed point in a small ball, conjugate the extension
+by a radial compression about that point, identical sufficiently
+near it, carrying the support into the prescribed neighbourhood.
+The compression itself can be made the identity at all
+sufficiently large radii. This proves the required
+\law{three-dimensional-small-fixed-germs}{local extension property}.
+
+\subsection*{An edge meeting a plane}
+
+We need to use the cylinder construction of
+\Cref{sec:cw-isolation} with a square as base. In the two grids
+the forbidden contacts are those with $p+q\le2$. Apart from
+moving a point off a plane, the only case to check is separation
+of two edges. The \law{three-dimensional-chart-lines}{disjunction
+of chart lines} gives this separation. One can see why there is
+enough room by making the first coordinate vary on every
+nontrivial subarc of the obstacle in the working chart. A shear
+fixing the first axis and separating countably many dense
+parameters suffices. Each closed transverse section of the
+obstacle is then totally disconnected. Two points of a plane
+disk outside this section can be joined in its complement.
+Successive small transverse translations of the axis can
+therefore be joined continuously, making each transition in a
+short interval of the first coordinate.
+
+The delicate contacts have $p+q=3$, with one edge and one
+square. Here is how to obtain an
+\law{three-dimensional-affine-edge}{affine neighbourhood of
+every contact}. Take a compact part $K$ of an edge and a
+compactly supported homeomorphism $H$ of three-space. The
+target plane is $P=\R^2\times\{0\}$. First make an arbitrarily
+small postcomposition in a relatively compact neighbourhood
+of $H(K)$, obtaining $F$ with
+\law{affine-inverse-on-countable-set}{inverse affine near a
+countable dense set} of points of the plane in that neighbourhood.
+In a smaller compact neighbourhood of $F(K)$ the exceptional
+set $D$ in the plane where the inverse has no affine
+neighbourhood is therefore compact and nowhere dense in $P$.
+
+The \law{sparse-plane-avoidance}{avoidance lemma for plane sets}
+gives a small homeomorphism $g$ with finitely many affine formulas
+carrying $K$ off $F^{-1}(D)$. The distinction between $D$ and
+$F^{-1}(D)$ is essential. There is no assumption that the
+latter set lies in a plane. In coordinates along the line, on
+each sufficiently short interval one can choose a constant
+transverse offset missing $F^{-1}(D)$. Otherwise an open square
+in one transverse plane would embed in $D$, contradicting
+invariance of domain. To join successive offsets, one uses the
+\law{sparse-plane-detour}{detour across a box}. After an
+affine change, a shear pushes the sloping connector onto two
+edges of a square face. The
+\law{cubical-wall-sparse-track}{two-path lemma on the boundary
+of the box} moves this path off the forbidden set while leaving
+the attached rays fixed. Finitely many such detours in disjoint
+slabs suffice.
+
+Now $Fg$ has finitely many affine formulas near all contacts.
+Use a small translation of the source line so that the distinct
+formulas give different values at a chosen point on the translated
+line. This excludes finitely many proper affine subspaces of
+translations. Each two formulas now agree on the line at most
+once. A small vertical translation of the target makes all
+these exceptional parameters miss the plane. Near any remaining
+contact exactly one formula applies, by continuity. Compactness
+ensures all contacts are still in the selected neighbourhoods.
+Both translations can be
+\law{affine-plane-contacts}{cut off locally}. The precompositions
+can be written as small postcompositions by conjugating them
+by the current homeomorphism. Applying the same construction to
+the inverse handles the target edges.
+This gives the required \law{cylinder-contact-grids}{two grids}
+and hence the \law{cylinder-fixed-point-sweep}{cylinder comparison}
+in dimension three.
+
+\begin{proof}[Proof of \Cref{thm:cw-three-stationary}]
+Choose $0<\delta\le\varepsilon$ such that every ball of radius
+$\delta$ lies in a chart. Start with an isotopy $F_t$ moving
+all points less than $\delta/3$ at all times, sufficiently
+small for the local extension property. By the
+\law{manifold-generic-coincidences}{generic coincidence theorem}
+we may require $K=\operatorname{Fix}(F_1)$ to have finite covers
+by pairwise disjoint open chart boxes of arbitrarily small
+diameter. In particular $K$ is totally disconnected. As in
+\Cref{sec:cw-common-chart}, \law{manifold-placement-perfect-set}{place
+$K$ in a perfect set}, here a closed coordinate segment.
+Absorb the change of coordinates into the chart $e$.
+
+Use \law{manifold-isolation-on-a-line}{isolation on a line}
+with the comparison just obtained. More explicitly, choose a
+fine subdivision along the line with no cut meeting $K$.
+Equal steps are possible, since a generic translate of a
+lattice in the line misses a compact nowhere dense set. Take
+closed cubes with these intervals as axes, keeping only the
+finitely many meeting $K$. We can require each cube to have
+image under $e$ of diameter less than $\delta/3$, and image
+under $F_1e$ in the chart.
+
+Within each cube the local extension property at one fixed
+point and the \law{manifold-chart-germ-extension}{extension
+from a germ} give a compactly supported coordinate model.
+Apply the cylinder comparison to a slightly smaller cube
+containing all the fixed points in its interior. The coordinate
+changes used to concentrate returns can be confined to the
+larger cube by radial compactification and cutting off the
+normalised shear as a function of radius. The comparison gives
+one change in the smaller cube and one of arbitrarily small
+displacement. Confine the latter to the larger cube, preserving
+its values near the smaller one. The positive displacement
+gap of the old map on the intervening closed collar excludes
+new fixed points there.
+
+These precompositions and postcompositions, including the
+coordinate changes on either side, are supported inside the
+respective cubes. Use Alexander's trick in each cube and combine
+over their disjoint interiors. The resulting motions $P_t,Q_t$
+each move points by less than $\delta/3$. The end map of
+$Q_t F_t P_t$ has the desired finite fixed set with affine
+germs in $e$. Every track lies in a chart by the choice of
+$\delta$. The \law{stationary-finite-isotopy}{finite stationarity
+theorem} leaves the end map unchanged and straightens the
+tracks of all its fixed points at once.
+
+For the last step one contracts each of the finitely many loops
+in its own chart. The contractions can be chosen so that points
+at the same pair of parameters on different squares remain
+distinct. Indeed a square has dimension two, so the moving point
+in three coordinates can be perturbed off a prescribed point
+depending continuously on the same parameters, keeping the
+boundary conditions. Lifting the simultaneous contractions by
+short supported translations gives a loop of homeomorphisms
+tracing the prescribed loops. Composing with its inverse at
+each time makes the tracks stationary.
+\end{proof}
+
+\section{Moving the image of an arc}
+\label{sec:cw-image-arc}
+
+Suppose now that $M$ has a CW structure and $\chi(M)=0$.
+If the fixed set in \Cref{thm:cw-three-stationary} is nonempty,
+take two points of opposite index at minimum distance in the
+chart, as in \Cref{sec:cw-pairs}. The open segment between
+them misses all other fixed points. By an affine change of
+coordinates let the negative and positive points be
+$p=(0,0,0)$ and $q=(1,0,0)$, respectively. Write
+\[
+ C(s)=(s,0,0),\quad 0\le s\le1,\qquad
+ O=M\setminus\{\text{the remaining fixed points}\}.
+\]
+
+\paragraph{Normalising the ends.}
+The stationary condition gives a useful extra restriction on
+each linear part $A$. Recall the reduction of \Cref{sec:cw-pairs}
+to a diagonal matrix with entries $c,a,b$, where $c=2$ at
+the negative point and $c=1/2$ at the positive one, and
+$a,b\in\{-1/2,1/2\}$. The regular paths used there allow a
+simultaneous sign change of $a,b$, so assume $b=1/2$.
+
+If $a=-1/2$, apply the
+\law{complementary-germ-index}{complementary germ theorem}.
+Stationarity forces the local contribution of the complementary
+germ $I-A$ to be $1$. But subtracting the regular path from the
+identity joins it to $\operatorname{diag}(1-c,3/2,1/2)$.
+There is a straight path from this last matrix to
+$\operatorname{diag}(0,2,0)$ with no nonzero fixed vector at
+any time. The local contribution is constant along it and
+equals $-1$ at the end, a contradiction. Thus both transverse
+entries may be taken positive. To change the transverse block
+from $I/2$ to $2I$ at the source use two segments through a
+quarter turn $R$. For $s I+tR$ the two determinants are
+$s^2+t^2$ and $(1-s)^2+t^2$, both positive along the path.
+
+Realise the two regular paths by the local changes of linear
+part from \Cref{sec:cw-pairs}, straightening the tracked fixed
+points once more. This \law{stationary-source-sink}{normalisation}
+gives an isotopy $F_t$ supported in $O$, fixing $p,q$ throughout,
+whose end map doubles about $p$ and halves about $q$ near
+these points.
+
+Take a \law{three-dimensional-forward-isotopy}{forward motion}
+$T_t$ supported in $O$ and fixing both ends, with the same
+final germs and with $T_1 C(s)=C(\tau(s))$, where
+$\tau(s)>s$ for $0<s<1$. Then $T_t F_t^{-1}$ fixes both
+ends and is the identity near them at time one. Use the
+\law{three-dimensional-end-collars}{end collar lemma} to
+write
+\[
+ T_1 F_1^{-1}=G_1 D_1.
+\]
+Here both motions are supported in $O$, the map $f=D_1 F_1$
+retains all the fixed points and fixed germs of $F_1$, and
+$G_t$ is stationary on a common neighbourhood of the ends.
+In particular
+\[
+                 G_1 f C(s)=C(\tau(s)).
+\]
+This equation specifies a destination for the image arc.
+Applying $G_1$ directly would give $T_1$, which can have
+many other fixed points. We need the action on the arc
+without this effect on the rest of the manifold.
+
+\subsection*{Passing a panel through a line}
+
+We record the geometric device used in moving the image arc.
+Work in an open set $U$ containing no fixed points of the
+current map $k$. A panel has the form
+\[
+ D_s=\{(s,0,z): l(s)\le z\le r(s)\},\qquad
+ D=\bigcup_{u\le s\le v}D_s\subset U
+\]
+in a chart, where $l,r$ are continuous, with $l\le r$ on $[u,v]$
+and equality at the two ends. Write $\beta,\gamma$ for the lower and upper edges.
+Suppose a compact set $A$ on a coordinate line, possibly in
+a different chart, fulfils
+\[
+ A\cap(\beta([u,v])\cup\gamma([u,v]))=\varnothing,
+ \qquad k(A)=\beta([u,v])\cup B,
+\]
+with $B$ compact and missing every nondegenerate $D_s$.
+
+\begin{lemma}
+\label{lem:cw-panel}
+There are motions $P_t,Q_t$ supported in compact subsets of
+$U$ such that $P_1$ fixes $A$ pointwise, $Q_1$ fixes $B$
+pointwise, $Q_1\beta=\gamma$ and
+$\operatorname{Fix}(Q_1 k P_1)=\operatorname{Fix}(k)$.
+\end{lemma}
+
+\begin{proof}
+We are free to change the chart between the two edges.
+Consider the compact parameter sets
+\[
+ K=\{s:D_s\cap A\ne\varnothing\},\qquad
+ T=\{s:k^{-1}\beta(s)\in D\}.
+\]
+By changing the chart we can ensure both have empty interior.
+Indeed allow isotopies supported in $U$ off $B$ and the two
+edges. They form a complete space with the uniform metric on
+maps and inverses. For each rational $s$ the conditions that
+$D_s$ miss $A$ and that the whole panel miss $k^{-1}\beta(s)$
+are open and dense in this space. For the first, separate
+chart lines as above. For the second, use the inverse of a
+small local translation taking the point off the panel. All
+contacts to be removed lie in the allowed open set. Apply
+Baire's theorem to impose these conditions simultaneously.
+
+Next reparametrise the interior of the panel so that $K$ and
+$T$ become disjoint. Choose an increasing homeomorphism $h$ of
+the real line arbitrarily close to the identity with
+$h(K)\cap T=\varnothing$. To find it, take a fine partition
+with cuts off $K$, use a continuous nondecreasing map that is
+constant on the part of $K$ in each interval and translate its
+finitely many values off $T$. A small positive admixture of
+the identity restores strict increase.
+
+Let $d$ be half the distance in coordinates to the complement
+of $u<s<v$, $l(s)<z<r(s)$. Keeping the other coordinates,
+replace $s$ by $\max(s-d,\min(s+d,h(s)))$. This is a
+homeomorphism because it is strictly increasing on lines of
+constant $w,z$ and of bounded displacement. Use its inverse
+in the chart. The edges and the panel as a set are unchanged,
+so $T$ stays the same. On the compact contact set $d$ has a
+positive lower bound if the set is nonempty. Thus for $h$ close
+enough to the identity the new first coordinates of these points
+are exactly $h(K)$. Call this set $K$ again.
+
+Let $E$ be the union of the segments with $s\in K$.
+Then $k(E)\cap E$ misses $k(A)$. Otherwise a point of
+$E\cap A$ maps into $E$, necessarily to $\beta(s)$ for some
+$s\in K$, since $B$ misses $E$. This would give $s\in T$.
+The \law{three-dimensional-parallel-lines}{separation theorem
+for parallel families} applies to $E$ and $k(E)$ because $K$
+is nowhere dense. A small postcomposition $J$ supported in
+a compact neighbourhood of their intersection in
+$U\setminus k(A)$ gives $g=Jk$ with $g(E)\cap E=\varnothing$.
+Choose its displacement below the minimum displacement of
+$k^{-1}$ there if the neighbourhood is nonempty. Thus $g$
+has the same fixed points as $k$ and agrees with $k$ on $A$.
+
+Take an open neighbourhood $V\subseteq U$ of $E$ with
+$g(V)\cap V=\varnothing$. Choose a continuous cutoff $\theta$
+in $[0,1]$ equal to one on $K$ and zero unless $D_s\subset V$.
+The latter condition is open in the parameter by compactness.
+Put $m=l+\theta(r-l)$.
+
+Use vertical motions taking the lower edge first to height
+$m$ and then to height $r$, with end maps $H,L$ respectively.
+The first can be supported in $V\setminus B$, since that set
+contains every nondegenerate segment between $l$ and $m$.
+Thus $Hg$ still has the same fixed points. The segments between
+$m$ and $r$ miss $A$, so the second motion can be supported in
+$U\setminus(A\cup B)$. Conjugation by $L$ leaves each fixed
+point alone. Hence $P_1=L^{-1}$ and $Q_1=LHJ$ have all the
+required properties. Both motions can be taken with compact
+support in $U$ by
+\law{three-dimensional-panel-crossing}{choosing the vertical
+margins inside the patch}.
+\end{proof}
+
+An \law{three-dimensional-arc-panels}{ambient motion of an arc}
+stationary on an open neighbourhood of the ends factors on
+the arc into finitely many such panel moves. Take the initial
+arc to be a coordinate interval. The allowed open set $U$
+must miss the stationary remainder $B$ and contain the tracks
+of all interior points of the active interval, including any
+individually stationary points.
+One ingredient is the \law{three-dimensional-axis-extension}{supported
+extension along a line}, using the fixed lines in the torus
+construction. In a short time interval the change in the
+moving chart is small. Cover the part of the arc requiring
+changes by finitely many disjoint closed parameter intervals
+with ends in the stationary region. On each, the extension
+along a line localises the change inside a thin coordinate box. Two successive
+moves, first to a raised arc and then back down in the changed
+chart, implement the local change.
+
+When both the initial and final arcs miss $A$, each intermediate
+arc can be made to miss $A$ by disjunction of chart lines,
+carrying the remaining panels along with it. At each step add
+the unchanged portions of the image arc to the protected
+compact set $B$. This gives the
+\law{three-dimensional-arc-motion}{motion of the entire image
+subarc} by \Cref{lem:cw-panel}.
+
+In fact one can allow \law{three-dimensional-initial-contacts}{contacts
+on the initial arc}. Use a sufficiently small postcomposition
+supported near those contacts and off the final arc. This
+separates the initial arc from $A$ and preserves the fixed set
+by the displacement bound on the inverse. Conjugate the
+prescribed motion by this postcomposition. Its destination
+is unchanged.
+
+\paragraph{Raising the destination.}
+Return to $G_1 f C=C\tau$. Choose $0<a<v<1$ so that $G_t$ is
+stationary on a neighbourhood of $f C([0,a]\cup[v,1])$.
+There is a $b$ with $v<b<1$ and $\tau([a,v])\subset(a,b)$
+by strict advance, compactness and injectivity. For $a\le s\le b$
+choose transverse squares
+\[
+ E_s=\{(s,w,z): |w|,|z|\le r\}
+\]
+with a common $r>0$ so small that $E_s\subset O\setminus\{p,q\}$
+and $f(E_s)\cap E_s=\varnothing$. This is possible by
+compactness since $f(C(s))\ne C(s)$ on the closed interval.
+Put
+\[
+ l(s)=\max(0,\min(r/2,s-a,b-s)),\qquad B(s)=(s,0,l(s)).
+\]
+Move $C$ to $B$ by a vertical motion with end map $R$
+preserving each square and supported on their union.
+A new fixed point of $Rf$ would require $x,f(x)$ in a common
+square.
+
+The conjugated motion $R G_t R^{-1}$ takes $Rf C(s)$ to
+$B(\tau(s))$. On $[a,v]$ the destination now misses the
+entire source arc. Apply the preceding panel argument with
+$A=C([0,1])$, protecting the image of the tails. Thus by
+\law{three-dimensional-side-tent}{moving the image onto a
+raised graph} we obtain a map $h$ with the same fixed points
+and germs and $h C(s)=B(\tau(s))$.
+
+\section{Ordering the returns to the disk}
+\label{sec:cw-returns-three}
+
+We may speed up $h$ on the source without losing the strict
+advance. Precompose along $C$ by an increasing reparametrisation
+$\rho\ge 1_{[0,1]}$ fixing the two tails near $0,1$ and
+satisfying $\rho(a)>b$. Interpolate towards the identity
+transversely in a tube where $h$ increases the first coordinate.
+The tube exists by compactness away from the ends, and the
+precomposition preserves it. The new map takes $C([a,1])$
+into $C((b,1])$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.91cm,y=0.91cm]
+  \fill[accentteal!10] (3,0) -- (4.65,1.65) -- (6.85,1.65)
+      -- (8.5,0) -- cycle;
+  \draw[very thick,linknavy] (0,0) -- (11.5,0);
+  \draw[very thick,accentteal] (3,0) -- (4.65,1.65) --
+      (6.85,1.65) -- (8.5,0);
+  \foreach \x/\lab in {0/p,3/{C(a)},8.5/{C(b)},11.5/q}{
+    \fill[linknavy] (\x,0) circle (1.65pt);
+    \node[below=3pt] at (\x,0) {$\lab$};
+  }
+  \node[accentteal] at (5.75,0.77) {$D$};
+  \node[linknavy,below left=2pt] at (5.75,0) {$C(s_1)$};
+  \node[linknavy,below=3pt] at (1.4,0) {$C(s_0)$};
+  \node[above right=1pt,accentteal] at (5.75,1.65) {$gC(s_0)$};
+  \node[above right=1pt,linknavy] at (9.9,0) {$gC(s_1)$};
+  \draw[thick,amber,-stealth] (1.4,0) .. controls (1.6,2.5)
+      and (4.1,3.0) .. (5.75,1.65);
+  \draw[thick,amber,-stealth] (5.75,0) .. controls (6.4,-1.85)
+      and (9.3,-1.85) .. (9.9,0);
+  \foreach \x/\y in {1.4/0,5.75/0,5.75/1.65,9.9/0}{
+    \fill[amber] (\x,\y) circle (1.9pt);
+  }
+\end{tikzpicture}
+\caption{After acceleration, a point on the raised side comes
+from the initial tail. A point on the lower side goes to the
+final tail. The arrows indicate values of the map.}
+\label{fig:cw-disk}
+\end{figure}
+
+Write $D=\{(s,0,z):a\le s\le b,\ 0\le z\le l(s)\}$ and
+$S=C([a,b])\cup B([a,b])$ for its boundary. The image of
+$S$ can meet $S$, but no such intersection is on the image
+of $C([0,1])$. Indeed the preimage would have to lie in
+$S\cap C([0,1])=C([a,b])$, already moved past $b$. Apply
+\law{three-dimensional-free-loop}{separation of the boundary
+loop} by a small postcomposition fixing the image of the
+whole arc. The two parts of the boundary are on chart lines,
+using the shear adding $l(s)$ to the last coordinate for $B$.
+As before the minimum displacement of the inverse on the
+compact support protects the fixed set.
+
+\begin{lemma}
+\label{lem:cw-sparse}
+Let $D$ be a compact subset of a coordinate plane, $f$ a
+homeomorphism of $M$, and $N$ a nonnegative integer. In any
+open neighbourhood of
+\[
+                 \bigcup_{n=1}^N(f^n(D)\cap D)
+\]
+there is an arbitrarily small supported isotopy whose final
+map postcomposed with $f$ gives a homeomorphism $g$ with the
+following two properties.
+\begin{enumerate}
+\item No point of $D$ has period at most $N$.
+\item For any $x\in M$ at most three of the points
+$g^i(x)$, counted by times $0\le i\le N$, lie in $D$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Shrink the allowed neighbourhood to one with closure still
+inside the original, retaining all the indicated return targets.
+This containment persists under small changes of the map.
+We impose finitely many open conditions on pairs $(g,x)$,
+each for all $x\in D$. Locally it suffices to impose such a
+condition on a compact relative neighbourhood of a single
+$x$, by an arbitrarily small change of every sufficiently
+nearby $g$. Indeed take a finite subcover of $D$ by relative
+interiors and intersect the corresponding neighbourhoods of
+the starting map. In this intersection each requirement on
+a compact piece is open and dense, so all hold on a dense set.
+Use the uniform topology on the correcting isotopies and their
+inverses throughout.
+
+First exclude periods inductively. At a point $x$ of exact
+period $n\le N$ take a small chart ball disjoint from its
+first $n-1$ forward images. Its closure can be taken in the
+allowed open set. On a compact relative neighbourhood of $x$
+in this ball, use
+\law{isotopy-avoidance-coordinate-hyperplanes}{avoidance on a
+coordinate plane} to find a small motion with end map $A$
+different from $g^n$ at every such point. The motion is supported
+in the ball. Replacing $g$ by $A^{-1}g$ changes only the last
+step of these $n$ iterates, removing the period there.
+
+Fix $0<i<j<k\le N$ and a point $x$ with all four visits at
+$0,i,j,k$. The iterates through time $k$ are distinct. Take
+a small chart ball $V$ at $x$ with disjoint closed images
+at times $0,\ldots,k$ and with the images at $i,j,k$ in the
+allowed open set. For a compact relative neighbourhood of
+$x$ in $D\cap V$, there are three arbitrarily small motions
+in $V$ with end maps $A,B,C$ such that each $y$ of this
+neighbourhood satisfies at least one of
+\[
+ A(y)\in g^{-i}(M\setminus D),\qquad
+ B(y)\in g^{-j}(M\setminus D),\qquad
+ C(y)\in g^{-k}(M\setminus D).
+\]
+Indeed each target is open and dense. Use three translates
+of a fine cubical grid in the chart with pairwise disjoint
+sets of wall coordinates, all omitting zero. A point on the
+coordinate plane can meet walls of at most two grids. The open
+cubes therefore give a cover, which can be shrunk to a compact
+cover. In each grid compress each compact piece into the
+corresponding target inside its open cube. This is a radial
+compression in coordinates centred at a target point. Motions
+within a grid are on disjoint cubes, so their displacement
+is controlled by the mesh.
+
+Postcompose $g$ by the product of
+\[
+ g^i A g^{-i},\qquad
+ g^j B A^{-1}g^{-j},\qquad
+ g^k C B^{-1}g^{-k}.
+\]
+The supports are disjoint. The three iterates of $y$ become
+$g^i A(y),g^j B(y),g^k C(y)$, at least one outside $D$.
+This removes the fourfold visit on the chosen compact piece.
+Apply the local argument for all the triples. Counting from
+the first visit proves the
+\law{sparse-planar-returns}{asserted bound}.
+\end{proof}
+
+Apply \Cref{lem:cw-sparse} to the disk of \Cref{fig:cw-disk}.
+We can make the correction away from the entire image of $C$.
+Indeed this image meets $D$ in $B([a,b])$. The image parameter
+covers $[0,1]$ by the intermediate value theorem, and every
+point on the raised side comes from $C([0,a))$ by acceleration.
+Each earlier preimage remains there by strict advance and the
+equality of $B,C$ on that initial interval. No positive return
+from $D$ to $D$ can land on this side. Conversely, no such return
+starts on $C([a,b])$, whose image lies beyond $b$ on the axis
+and stays there. Take the correction small enough to keep
+$S$ disjoint from its image and to preserve the fixed set, using
+the displacement of the inverse on a compact neighbourhood of
+$D$ in $O\setminus\{p,q\}$.
+
+Call the resulting map $g$ and write
+$g C(s)=B(\sigma(s))$. Thus $\sigma(s)>s$ in the interior,
+and $\sigma(s)>b$ for $s\ge a$. All the changes made since
+normalisation give a \law{three-dimensional-prepared-disk}{single
+postcomposition} by an isotopy supported in $O$. Indeed for
+a current map $k$ we can write
+\[
+               Q_1 k P_1=(Q_1 k P_1 k^{-1})k .
+\]
+The motion $Q_t k P_t k^{-1}$ is still supported in $O$, since
+$k$ preserves $O$. These changes have left all fixed germs intact.
+
+\begin{proposition}
+\label{prop:cw-return-order}
+Let $3m\le N$. Given disjoint compact subsets $L,H$ of the
+raised and lower sides respectively, there is a continuous
+$r\colon M\to[0,2]$ equal to $0$ on $L$ and $2$ on $H$ with
+\[
+ x,g^n(x)\in D,\quad 1\le n\le m
+ \quad\Longrightarrow\quad r(x)+1\le r(g^n(x)).
+\]
+\end{proposition}
+
+\begin{proof}
+The arrows $x\to g^n(x)$ for these returns form a compact
+relation, a finite union of graphs on compact sets.
+Three successive arrows would give four visits in an interval
+of length at most $3m$. We give the
+\law{compact-relation-order}{ordering argument} explicitly.
+
+Write $A,B$ for the sets of initial and terminal points of
+arrows, and $E$ for the terminal points of arrows starting
+in $B$. These are compact by projection. The sets $A\cup L$
+and $E\cup H$ are disjoint, since an arrow starting in $E$
+would complete a chain of three and since no arrow ends in
+$L$ or starts in $H$. Choose continuous $u\colon M\to[0,1]$
+equal to zero on the first set and one on the second.
+
+Let $K$ be the compact set of initial points of arrows ending
+where $u\le 1/2$. Then $K$ misses $B$. Choose continuous
+$v\colon M\to[0,1]$ equal to zero on $K\cup L$ and one on
+$B\cup H$. Now $r=v+\min(1,2u)$ has the required values on
+$L,H$.
+On an arrow $x\to y$ we have $r(x)=v(x)$ and $r(y)=1+\min(1,2u(y))$.
+If $u(y)\le1/2$, then $v(x)=0$. Otherwise $r(y)=2\ge 1+v(x)$.
+This proves the \law{three-dimensional-return-order}{uniform
+increase on returns}.
+\end{proof}
+
+\section{The remaining cancellation}
+\label{sec:cw-prepared-pair}
+
+\begin{theorem}
+\label{thm:cw-prepared-removal}
+Suppose $M$ has a CW structure and $\chi(M)=0$. Fix a
+nonnegative integer $N$. Consider any open $O\subseteq M$
+and end map $g$ of an isotopy supported in $O$ with the
+following properties.
+
+The only fixed points in $O$ are the ends $p,q$ of a coordinate
+segment $C$ in $O$, with doubling and halving germs respectively.
+Write $g C(s)=B(\sigma(s))$, with $B(s)=(s,0,l(s))$. The
+continuous height $l$ is positive on $(a,b)$ and zero elsewhere,
+where $0<a<b<1$. The map $\sigma\colon[0,1]\to[0,1]$ advances
+strictly in the interior and takes $[a,1]$ into $(b,1]$.
+The closed disk $D$ between the sides over $[a,b]$ lies in
+$O$. Its boundary misses its image, and both conclusions
+of \Cref{lem:cw-sparse} hold for $g,D,N$.
+
+Assume in every such case there is an isotopy $K_t$
+supported in $O$ with $K_1$ the identity near each fixed
+point outside $O$ and
+\[
+       \operatorname{Fix}(K_1g)=\operatorname{Fix}(g)\setminus\{p,q\}.
+\]
+Then the identity of $M$ is isotopic to a homeomorphism
+without fixed points.
+\end{theorem}
+
+\begin{proof}
+Apply the construction from \Cref{thm:cw-three-stationary}
+through \Cref{sec:cw-returns-three}. If any fixed points
+remain, this produces exactly the data of the hypothesis for
+a closest opposite pair. Apply $K_t$. The other fixed points
+are still stationary throughout the composite isotopy, with
+affine germs in a single chart at the end. Thus we can
+repeat, reducing the finite set by two each time.
+This proves the \law{three-dimensional-prepared-removal}{reduction}.
+\end{proof}
+
+\begin{proposition}
+\label{prop:cw-upright}
+In \Cref{thm:cw-prepared-removal}, even without the visit
+bounds, suppose
+\[
+ g(s,0,z)\ne(s,0,v)
+ \qquad(a\le s\le b,\ 0\le z\le v\le l(s)).
+\]
+Then the \law{three-dimensional-vertical-return}{pair can be
+removed} as required there.
+\end{proposition}
+
+\begin{proof}
+In chart coordinates, the conditions that $g$ carry one point
+to another, that their first two coordinates coincide, and
+that the last coordinate weakly increase define a closed
+relation. Its complement contains the square of the compact
+coordinate disk. By the tube lemma that complement contains
+the square of an open neighbourhood of the disk. Shrink the
+neighbourhood to one with compact closure in the chart and
+in $O\setminus\{p,q\}$.
+
+Use a vertical motion in this neighbourhood carrying the
+axis to the graph, preserving the first two coordinates
+and weakly increasing the last one. For its end map $J$ the
+equality $g(x)=J(x)$ is impossible in the neighbourhood,
+since $J(x)$ remains there. Everywhere else $J(x)=x$.
+Thus $J^{-1}g$ has precisely the same fixed points, with
+unchanged germs, and takes $C(s)$ to $C(\sigma(s))$.
+
+At the doubling end change the transverse linear part from
+$2I$ to $I/2$ by the regular path through a quarter turn.
+Make the change first in the transverse plane through the
+endpoint and taper the precomposition off in the axial
+coordinate, fixing the axis. In this region a fixed point
+must have first coordinate zero, where the change introduces
+no other fixed vector. We now have the transverse contractions
+required by \Cref{prop:cw-forward}. Applying it gives the
+\law{three-dimensional-source-sink-cancellation}{cancellation
+along the invariant interval}.
+\end{proof}
+
+It would suffice to have a function increasing strictly on
+one-step returns and nonincreasing up every vertical segment.
+For $N\ge 3$, \Cref{prop:cw-return-order} with $m=1$ gives
+the first condition. We can prescribe the extreme values away
+from the common ends, but have no such control at intermediate
+heights.

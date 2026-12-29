@@ -2944,6 +2944,16 @@ arc connectedness of indiscrete locally arc-connected spaces.
     even in dimension three. `DirectionalCancellation/Remove` treats a
     forward invariant arc in a chart. `ManifoldLowHomology` and
     `CWThreeManifoldHSpace` constrain a possible three-dimensional example.
+  - In dimension three, `FixedPointCubical/DustAvoid` and
+    `PlaneContacts/Dimension` supply the missing edge position for the
+    cylinder argument. `TorusTrick/Extension` localises small changes in
+    charts. `LocalIsolation` and `FiniteTracks/Stationary` yield the finite
+    fixed set in `PairCancellation/Stationary`. `FixedPointPanelContact/Arc`
+    permits motions of the image of a joining arc. `PlaneReturns/Sparse`
+    limits returns to a planar disk. See `PairCancellation/Prepared`
+    and `PreparedOrder` for the resulting disk and the order on it,
+    `PreparedRemoval` for the conditional reduction and `Upright` for
+    cancellation in the absence of upward returns on vertical segments.
   - `Theorems/CWHSpaceCover` passes the fixed-point property and vanishing Euler
     characteristic of a compact connected CW H-space to a member of a finite
     closed cover by path-connected CW pieces with finite intersections.

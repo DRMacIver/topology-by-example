@@ -549,36 +549,25 @@ is supplied, \Cref{thm:cw-small-isotopies} gives the motion
 even at every positive time. \Cref{prop:cw-three-torsion}
 also restricts the possibilities when first homology vanishes.
 
-One can move any prescribed proper compact subset by a homeomorphism
-isotopic to the identity. Thus one can put the entire fixed set inside
-a single chart ball. To apply the degree argument of
-\Cref{sec:cw-small-maps}, however, one needs control of the image
-of the ball as well. One can achieve this control with finitely
-many balls. There is an arbitrarily small isotopy from the identity
-whose final fixed set lies in the interiors of disjoint closed
-coordinate cubes. Each cube and all its images and inverse images
-during the isotopy lie in a single chart. The sum of the local
-indices vanishes, but the index in an individual cube could be
-nonzero. Even in a cube of index zero, extending a map of directions
-does not ensure that the modified map is one-to-one.
+The dimension bound in \Cref{sec:cw-common-chart} appears
+when projecting a line into two coordinates. Double points
+may prescribe incompatible orders on a fibre. Instead,
+\Cref{thm:cw-three-stationary} gives an arbitrarily small
+homeomorphism with finitely many fixed points in one chart,
+affine near each of them, together with an isotopy from the
+identity fixing those points throughout. When $\chi=0$,
+if any fixed points remain, we can select an opposite pair
+and give it the form of a source and a sink.
 
-By \Cref{thm:cw-meagre} one can also prescribe a meagre set to be
-moved and choose a single isotopy for which the endpoint fixed set
-admits disjoint box covers at every scale. This allows the fixed
-points to be confined to the union of the top-dimensional open
-cells whenever the complementary skeleton is nowhere dense.
-The compact manifold itself is a Baire space, so this argument
-cannot exhaust it by countably many nowhere dense sets.
-
-The dimensional restriction in the approximation argument of
-\Cref{sec:cw-common-chart} is significant. For a line the
-projection omitting a coordinate has only two coordinates in
-dimension three. Its double points may prescribe incompatible
-orders on a fibre. In the cancellation step a square moving
-one arc past another has dimensions adding to three with the
-protected arc, leaving no strict inequality for the translation
-argument. \Cref{prop:cw-forward} avoids that step for a map
-that already carries a suitable arc forward along itself.
+\Cref{thm:cw-prepared-removal} reduces the remaining step to
+the disk in \Cref{fig:cw-disk}. We may require that the
+boundary be disjoint from its image and that an orbit visit
+the disk at most three times in any prescribed finite time
+window. The \emph{length} of this window can be fixed in
+advance. The \emph{map} can depend on that length. If there
+is no upward return on a vertical segment,
+\Cref{prop:cw-upright} removes the pair. The general case
+still requires a cancellation argument.
 
 In the example of \Cref{sec:cw-eighty} an explicit
 symmetry of the triangulation avoids both difficulties.
