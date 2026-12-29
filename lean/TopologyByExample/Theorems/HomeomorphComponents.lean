@@ -26,3 +26,21 @@ theorem Homeomorph.image_connectedComponent_eq (h : X ≃ₜ Y) (x : X) :
     h '' connectedComponent x = connectedComponent (h x) := by
   simpa only [connectedComponentIn_univ, image_univ, EquivLike.range_eq_univ] using
     h.image_connectedComponentIn (mem_univ x)
+
+/-- Restrict a homeomorphism to a component and its image component. -/
+@[expose] def Homeomorph.connectedComponentCongr (h : X ≃ₜ Y) (x : X) :
+    connectedComponent x ≃ₜ connectedComponent (h x) :=
+  h.subtype fun _ ↦ by rw [← h.image_connectedComponent_eq, h.injective.mem_set_image]
+
+/-- Nontriviality of a component is invariant under homeomorphisms. -/
+theorem Homeomorph.nontrivial_connectedComponent_iff (h : X ≃ₜ Y) (x : X) :
+    (connectedComponent (h x)).Nontrivial ↔ (connectedComponent x).Nontrivial := by
+  rw [← h.image_connectedComponent_eq, image_nontrivial h.injective]
+
+/-- Removing a point disconnects its component exactly when removing its image
+disconnects the image component. -/
+theorem Homeomorph.isPreconnected_punctured_component_iff (h : X ≃ₜ Y) (x : X) :
+    IsPreconnected (connectedComponent (h x) \ {h x}) ↔
+      IsPreconnected (connectedComponent x \ {x}) := by
+  rw [← h.image_connectedComponent_eq, ← image_singleton, ← image_sdiff h.injective,
+    h.isPreconnected_image]

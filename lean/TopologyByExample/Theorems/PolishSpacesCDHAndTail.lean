@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Countable dense homogeneity, residual base-space facts, and the Hilbert cube with a tail
@@ -1127,29 +1128,9 @@ private def nonCutEndpoints (X : Type*) [TopologicalSpace X] : Set X :=
 
 private lemma homeomorph_maps_nonCutEndpoints {X : Type*} [TopologicalSpace X] (h : X ≃ₜ X)
     {p : X} (hp : p ∈ nonCutEndpoints X) : h p ∈ nonCutEndpoints X := by
-  have hcomp : h '' connectedComponent p = connectedComponent (h p) := by
-    apply Subset.antisymm
-    · exact (isConnected_connectedComponent.isPreconnected.image h
-        h.continuous.continuousOn).subset_connectedComponent ⟨p, mem_connectedComponent, rfl⟩
-    · intro y hy
-      have hpre : h.symm y ∈ connectedComponent p := by
-        have := (isConnected_connectedComponent.isPreconnected.image h.symm
-          h.symm.continuous.continuousOn).subset_connectedComponent
-          (x := p) ⟨h p, mem_connectedComponent, h.symm_apply_apply p⟩
-        exact this ⟨y, hy, rfl⟩
-      exact ⟨h.symm y, hpre, h.apply_symm_apply y⟩
-  refine ⟨fun hsub ↦ hp.1 fun x hx y hy ↦ ?_, ?_⟩
-  · exact h.injective (hsub (hcomp ▸ ⟨x, hx, rfl⟩) (hcomp ▸ ⟨y, hy, rfl⟩))
-  · have hEq : connectedComponent (h p) \ {h p} = h '' (connectedComponent p \ {p}) := by
-      rw [← hcomp]
-      ext z
-      constructor
-      · rintro ⟨⟨x, hx, rfl⟩, hne⟩
-        exact ⟨x, ⟨hx, fun hEq ↦ hne (congrArg h hEq)⟩, rfl⟩
-      · rintro ⟨x, ⟨hx, hne⟩, rfl⟩
-        exact ⟨⟨x, hx, rfl⟩, fun hEq ↦ hne (h.injective hEq)⟩
-    rw [hEq]
-    exact hp.2.image h h.continuous.continuousOn
+  rw [nonCutEndpoints, mem_ofPred_eq, not_subsingleton_iff, h.nontrivial_connectedComponent_iff,
+    h.isPreconnected_punctured_component_iff]
+  exact ⟨not_subsingleton_iff.mp hp.1, hp.2⟩
 
 private lemma connectedComponent_sum_inl {A B : Type*} [TopologicalSpace A] [TopologicalSpace B]
     (a : A) : connectedComponent (Sum.inl a : A ⊕ B) = Sum.inl '' connectedComponent a := by
