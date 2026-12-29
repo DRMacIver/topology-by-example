@@ -779,6 +779,15 @@ For definitions, examples and queries see the [guide to the properties](../notes
   k-networks. `Spaces/RowwiseCofinite` gives a countable
   Fréchet–Urysohn space with a countable k-network and uncountable
   π-character.
+* `Theorems/DiscreteLayerIsolation` and `DiscreteLayerNetworks`
+  study isolation and networks in σ-discrete spaces. In first countable
+  σ-discrete spaces, `SigmaDiscreteCharacter` covers each compact set
+  by the saturations of countably many of its points. Together with
+  `CountableCompactType` this gives a countable outer base.
+  `LocalCCCNetworks` and `StarNetworkCCC` relate chain conditions,
+  local countability and star covers. `SigmaNetworkSaturations`
+  treats point saturations and `AlmostPPiWeight` treats π-bases of
+  hereditarily separable almost P-spaces.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
@@ -1169,7 +1178,9 @@ gives the requested conclusion of TBE-OP-3388.
   individual bits. `BinaryChevronCompact` proves compactness and sequential
   compactness for both. `BinaryChevronBranches` identifies the Cantor cube
   on the top level in the second topology and embeds the ultrafilter space of
-  the natural numbers there. `BinaryChevronExamples` collects the six
+  the natural numbers there. `BinaryChevronCantor` characterises density
+  of the isolated points and constructs Cantor retractions.
+  `BinaryChevronExamples` collects the six
   [examples](../content/families/binary-chevron/index.md).
 
 ### Initial chains and countable tightness
