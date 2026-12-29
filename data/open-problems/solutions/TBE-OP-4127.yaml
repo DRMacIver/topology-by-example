@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4127
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiscretePowers.op4127
+points: 60
+notes: >-
+  For each positive integer n use the Peng–Wu group whose nth power is nonseparable and
+  hereditarily Lindelöf. All its discrete subspaces there are countable. In the next power
+  independently scale the discrete tuples of columns by nonzero coefficient functions. The
+  countably many resulting discrete families have dense union. Taking n = 2016 gives the
+  required example, without asserting failure at 2018.

@@ -95740,8 +95740,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 3.3, p. 426",
-      "axioms_or_forcing_note": "ZFC open; a negative answer implies Q is not a V-group (resolving Question 2.3(2)).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. This proves weak normality for second countable spaces with the specified rational action.",
+      "status_notes": "Affirmative in ZFC by passing to the diagonal orbit space of ℝ × X and constructing a separator with uniform control along orbits.",
       "rank": 3273,
       "id": "TBE-OP-3273"
     },
@@ -119561,8 +119561,8 @@
       ],
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 77 (first part), p. 39",
-      "axioms_or_forcing_note": "ZFC. Moore built a ZFC non-d-separable space whose square is d-separable.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The general finite threshold uses scaled discrete tuples in the Peng–Wu groups.",
+      "status_notes": "For every positive n a Peng–Wu group has a non-d-separable nth power and a d-separable (n+1)st power. This includes the transition from 2016 to 2017. The additional condition in TBE-OP-4360 remains separate.",
       "rank": 4121,
       "id": "TBE-OP-4127"
     },

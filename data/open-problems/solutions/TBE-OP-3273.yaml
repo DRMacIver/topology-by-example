@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3273
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalAction.op3273
+points: 60
+notes: >-
+  Form the quotient of ℝ × X by diagonal rational translation. It is regular and second
+  countable. Separate the images of ℝ × A and ℝ × B there by a continuous function.
+  Maximizing its pullback minus the absolute value of the real coordinate gives a separator
+  on X that is Lipschitz along the rational orbits.
