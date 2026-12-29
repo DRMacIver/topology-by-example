@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3984
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BooleanTests.op3984
+points: 60
+notes: >-
+  Use the countable power of the group of order two. In a compact metrizable Boolean group
+  every Fσ locally quasi-convex Polishable subgroup H is countable modulo a compact subgroup
+  K. Quasi-convex neighbourhoods in the Polish group are subgroups, since characters take only
+  the values ±1. The Baire theorem places one such neighbourhood inside a translate of a
+  closed piece of H. Take the closure of its image for K. Exhaust H/K by finite subgroups.
+  Choose successively smaller neighbourhoods of these so that consecutive approximants must
+  agree, and use finitely many characters on the quotients to test each neighbourhood. The
+  concatenated tests characterize H/K and pull back to characterize H. That countable
+  subgroups of compact metrizable abelian groups, and subgroups countable modulo a compact
+  subgroup, are characterized is known (Dikranjan and Kunen; Dikranjan and Gabriyelyan). The
+  Boolean case is proved directly here, using Lucas Wiman's theorem that characters separate
+  the points of a compact abelian group. The circle does contain a subgroup of the required
+  kind, by TBE-OP-3309.

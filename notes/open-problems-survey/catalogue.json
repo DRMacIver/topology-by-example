@@ -72503,7 +72503,7 @@
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 4.4",
       "axioms_or_forcing_note": "ZFC question; proved for all arithmetic sequences by Dikranjan–Impieri.",
-      "status_notes": "Open in Dikranjan–Impieri (2013).",
+      "status_notes": "Yes in ZFC. An Fσ characterized subgroup t_u(T) is countable whenever u is not eventually zero. Asked by Dikranjan and Impieri (2013).",
       "rank": 2446,
       "id": "TBE-OP-2446"
     },
@@ -84542,7 +84542,7 @@
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 4.2(a)",
       "axioms_or_forcing_note": "ZFC descriptive-set-theoretic question on Borel complexity of Char(T).",
-      "status_notes": "Open in Dikranjan–Impieri (2013).",
+      "status_notes": "Yes in ZFC. The sequence 2^(n(n+3)) gives a characterized subgroup that is not G_{delta sigma}. Asked by Dikranjan and Impieri (2013).",
       "rank": 2873,
       "id": "TBE-OP-2873"
     },
@@ -96735,7 +96735,7 @@
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 4.2(b)",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Dikranjan–Impieri (2013).",
+      "status_notes": "Yes in ZFC. The sequence 2^(n(n+3)) is an example. Asked by Dikranjan and Impieri (2013).",
       "rank": 3308,
       "id": "TBE-OP-3308"
     },
@@ -96763,8 +96763,8 @@
       ],
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 2.22",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Dikranjan–Impieri (2013). Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.22): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Yes in ZFC. The points of the circle at which a suitable sequence of characters has summable chord lengths form such a subgroup. Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.22): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
       "rank": 3309,
       "id": "TBE-OP-3309"
     },
@@ -115497,8 +115497,8 @@
       ],
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 2.20",
-      "axioms_or_forcing_note": "ZFC question; Gabriyelyan proved this when X is not totally disconnected.",
-      "status_notes": "Open for totally disconnected infinite compact metrizable abelian groups.",
+      "axioms_or_forcing_note": "Proved in ZFC. Dikranjan and Impieri report an earlier proof by Gabriyelyan when X is not totally disconnected.",
+      "status_notes": "Yes in ZFC, for every infinite compact metrizable abelian group, including the totally disconnected ones.",
       "rank": 3977,
       "id": "TBE-OP-3983"
     },
@@ -115526,8 +115526,8 @@
       ],
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 2.21",
-      "axioms_or_forcing_note": "ZFC question; known for T^omega.",
-      "status_notes": "Open in Dikranjan–Impieri (2013). Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.21): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
+      "axioms_or_forcing_note": "Refuted in ZFC by a compact metrizable Boolean group. Such subgroups do exist in the countable power of the circle (Gabriyelyan) and in the circle itself (TBE-OP-3309).",
+      "status_notes": "No in ZFC. In the countable power of the two-element group every Fσ locally quasi-convex Polishable subgroup is characterized. Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.21): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
       "rank": 3978,
       "id": "TBE-OP-3984"
     },
