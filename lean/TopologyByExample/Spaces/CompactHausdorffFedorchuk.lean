@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SparseTwin085
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.DiamondArrays
 
 /-!
 # Fedorchuk's 1975 compactum under diamond
@@ -424,186 +425,9 @@ private theorem exists_fedorchukData (h : Diamond) : Nonempty FedorchukData := b
   choose enumProj henumProj using henum
   exact ⟨⟨false, d, code, fun α ↦ (eSched α).1, hsched_cof, enumProj, henumProj⟩⟩
 
-/-- The `b`-tagged countable set decoded from `D.d.guess β`, saturated below `β`. -/
-private def decodeSet (D : FedorchukData) (b : Bool) (β : StageOrd) : Set Ambient :=
-  {y : Ambient | ∃ η < β, ∀ ξ : Iio β,
-    D.code (b, η, ξ.val, y ξ.val) ∈ D.d.guess β ∧
-    ∀ v : Cantor, D.code (b, η, ξ.val, v) ∈ D.d.guess β → v = y ξ.val}
-
-private theorem satBelow_decodeSet (D : FedorchukData) (b : Bool) (β : StageOrd) :
-    SatBelow β (decodeSet D b β) := by
-  intro y₁ y₂ hy
-  simp only [decodeSet, mem_ofPred_eq]
-  exact exists_congr fun η ↦ and_congr_right fun _ ↦ forall_congr' fun ξ ↦ by
-    rw [hy ξ.val ξ.property]
-
-/-- Simultaneous diamond guessing for two `ω₁`-sequences of points in `Ambient` inside any club. -/
-private theorem exists_stage_decode_pair (D : FedorchukData)
-    (x₀ x₁ : StageOrd → Ambient) {K : Set StageOrd} (hK : IsClub K) :
-    ∃ lam ∈ K, IsSuccLimit lam ∧
-      decodeSet D false lam = {y : Ambient | ∃ η < lam, Agree lam y (x₀ η)} ∧
-      decodeSet D true lam = {y : Ambient | ∃ η < lam, Agree lam y (x₁ η)} := by
-  let E : Set StageOrd :=
-    {D.code (false, η, ξ, x₀ η ξ) | (η : StageOrd) (ξ : StageOrd)} ∪
-    {D.code (true, η, ξ, x₁ η ξ) | (η : StageOrd) (ξ : StageOrd)}
-  have hbd : ∀ β : StageOrd, ∃ γ : StageOrd,
-      ∀ η < β, ∀ ξ < β,
-        D.code (false, η, ξ, x₀ η ξ) < γ ∧ D.code (true, η, ξ, x₁ η ξ) < γ := by
-    intro β
-    let S : Set StageOrd :=
-      (⋃ η : Iio β, ⋃ ξ : Iio β, {D.code (false, η.val, ξ.val, x₀ η.val ξ.val)}) ∪
-      (⋃ η : Iio β, ⋃ ξ : Iio β, {D.code (true, η.val, ξ.val, x₁ η.val ξ.val)})
-    have : Countable (Iio β) := (countable_Iio_stageOrd β).to_subtype
-    have hSc : S.Countable :=
-      (Set.countable_iUnion fun _ ↦ Set.countable_iUnion fun _ ↦ countable_singleton _).union
-        (Set.countable_iUnion fun _ ↦ Set.countable_iUnion fun _ ↦ countable_singleton _)
-    obtain ⟨γ, hγ⟩ := exists_bound_of_countable hSc
-    refine ⟨γ, fun η hη ξ hξ ↦ ⟨?_, ?_⟩⟩
-    · exact hγ (Or.inl (mem_iUnion.2 ⟨⟨η, hη⟩, mem_iUnion.2 ⟨⟨ξ, hξ⟩, rfl⟩⟩))
-    · exact hγ (Or.inr (mem_iUnion.2 ⟨⟨η, hη⟩, mem_iUnion.2 ⟨⟨ξ, hξ⟩, rfl⟩⟩))
-  choose f hf using hbd
-  let C₁ : Set StageOrd := {lam | ∀ β < lam, f β < lam}
-  have hC₁ : IsClub C₁ := IsClub.diag cof_stageOrd_ne_aleph0 fun β ↦ isClub_Ioi (f β)
-  let C : Set StageOrd := (K ∩ {lam | IsSuccLimit lam}) ∩ C₁
-  have hC : IsClub C :=
-    (hK.inter cof_stageOrd_ne_aleph0 isClub_limitStages).inter cof_stageOrd_ne_aleph0 hC₁
-  obtain ⟨lam, hlamg, ⟨hlamK, hlamlim⟩, hlamC₁⟩ := D.d.stationary E hC
-  have hcode_lt : ∀ (b : Bool), ∀ η < lam, ∀ ξ < lam,
-      D.code (b, η, ξ, (if b then x₁ else x₀) η ξ) < lam := by
-    intro b η hη ξ hξ
-    let β := Order.succ (max η ξ)
-    have hβlam : β < lam := hlamlim.succ_lt (max_lt hη hξ)
-    have hηβ : η < β := Order.lt_succ_of_le (le_max_left η ξ)
-    have hξβ : ξ < β := Order.lt_succ_of_le (le_max_right η ξ)
-    cases b with
-    | false => exact (hf β η hηβ ξ hξβ).1.trans (hlamC₁ β hβlam)
-    | true => exact (hf β η hηβ ξ hξβ).2.trans (hlamC₁ β hβlam)
-  have hdec : ∀ b : Bool,
-      decodeSet D b lam = {y : Ambient | ∃ η < lam, Agree lam y ((if b then x₁ else x₀) η)} := by
-    intro b
-    ext y
-    simp only [decodeSet, mem_ofPred_eq]
-    constructor
-    · rintro ⟨η, hη, hy⟩
-      refine ⟨η, hη, fun ξ hξ ↦ ?_⟩
-      have hmem : D.code (b, η, ξ, y ξ) ∈ E := by
-        have h1 := (hy ⟨ξ, hξ⟩).1
-        rw [hlamg] at h1
-        exact h1.1
-      rcases hmem with ⟨η', ξ', heq⟩ | ⟨η', ξ', heq⟩
-      · have hinj := D.code.injective heq
-        cases b with
-        | false =>
-          have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
-          have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.2.1) hinj
-          have hveq : x₀ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2.2) hinj
-          simpa only [Bool.false_eq_true, ↓reduceIte, hηeq, hξeq] using hveq.symm
-        | true => exact (Bool.false_ne_true (congrArg Prod.fst hinj)).elim
-      · have hinj := D.code.injective heq
-        cases b with
-        | false => exact (Bool.false_ne_true (congrArg Prod.fst hinj).symm).elim
-        | true =>
-          have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
-          have hξeq : ξ' = ξ := congrArg (fun t ↦ t.2.2.1) hinj
-          have hveq : x₁ η' ξ' = y ξ := congrArg (fun t ↦ t.2.2.2) hinj
-          simpa only [↓reduceIte, hηeq, hξeq] using hveq.symm
-    · rintro ⟨η, hη, hagree⟩
-      refine ⟨η, hη, fun ξ ↦ ⟨?_, ?_⟩⟩
-      · rw [hlamg, hagree ξ.val ξ.property]
-        refine ⟨?_, hcode_lt b η hη ξ.val ξ.property⟩
-        cases b with
-        | false => exact Or.inl ⟨η, ξ.val, rfl⟩
-        | true => exact Or.inr ⟨η, ξ.val, rfl⟩
-      · intro v hv
-        rw [hlamg] at hv
-        rw [hagree ξ.val ξ.property]
-        rcases hv.1 with ⟨η', ξ', heq⟩ | ⟨η', ξ', heq⟩
-        · have hinj := D.code.injective heq
-          cases b with
-          | false =>
-            have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
-            have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.2.1) hinj
-            have hveq : x₀ η' ξ' = v := congrArg (fun t ↦ t.2.2.2) hinj
-            simpa only [Bool.false_eq_true, ↓reduceIte, hηeq, hξeq] using hveq.symm
-          | true => exact (Bool.false_ne_true (congrArg Prod.fst hinj)).elim
-        · have hinj := D.code.injective heq
-          cases b with
-          | false => exact (Bool.false_ne_true (congrArg Prod.fst hinj).symm).elim
-          | true =>
-            have hηeq : η' = η := congrArg (fun t ↦ t.2.1) hinj
-            have hξeq : ξ' = ξ.val := congrArg (fun t ↦ t.2.2.1) hinj
-            have hveq : x₁ η' ξ' = v := congrArg (fun t ↦ t.2.2.2) hinj
-            simpa only [↓reduceIte, hηeq, hξeq] using hveq.symm
-  exact ⟨lam, hlamK, hlamlim, hdec false, hdec true⟩
-
-/-- Simultaneous diamond guessing for two nonempty countable subsets of `Ambient` above a bound. -/
-private theorem exists_stage_decode_countable_pair (D : FedorchukData)
-    {C₀ C₁ : Set Ambient} (hC₀c : C₀.Countable) (hC₀ne : C₀.Nonempty)
-    (hC₁c : C₁.Countable) (hC₁ne : C₁.Nonempty) (μ : StageOrd) :
-    ∃ lam > μ,
-      decodeSet D false lam = {y : Ambient | ∃ c ∈ C₀, Agree lam y c} ∧
-      decodeSet D true lam = {y : Ambient | ∃ c ∈ C₁, Agree lam y c} := by
-  classical
-  have : Countable C₀ := hC₀c.to_subtype
-  have : Nonempty C₀ := hC₀ne.to_subtype
-  have : Countable C₁ := hC₁c.to_subtype
-  have : Nonempty C₁ := hC₁ne.to_subtype
-  obtain ⟨e₀, he₀⟩ := exists_surjective_nat C₀
-  obtain ⟨e₁, he₁⟩ := exists_surjective_nat C₁
-  have : Infinite StageOrd := Cardinal.aleph0_le_mk_iff.1 (by
-    rw [cardinal_stageOrd]; exact Cardinal.aleph0_le_aleph 1)
-  let emb : ℕ ↪ StageOrd := Infinite.natEmbedding StageOrd
-  obtain ⟨μ₀, hμ₀⟩ := exists_bound_of_countable (countable_range emb)
-  let x₀ : StageOrd → Ambient := fun η ↦
-    if h : ∃ n : ℕ, emb n = η then (e₀ (Classical.choose h)).val else hC₀ne.some
-  let x₁ : StageOrd → Ambient := fun η ↦
-    if h : ∃ n : ℕ, emb n = η then (e₁ (Classical.choose h)).val else hC₁ne.some
-  have hx₀_mem : ∀ η, x₀ η ∈ C₀ := fun η ↦ by
-    dsimp only [x₀]
-    split_ifs
-    · exact (e₀ _).property
-    · exact hC₀ne.some_mem
-  have hx₁_mem : ∀ η, x₁ η ∈ C₁ := fun η ↦ by
-    dsimp only [x₁]
-    split_ifs
-    · exact (e₁ _).property
-    · exact hC₁ne.some_mem
-  obtain ⟨lam, hlamgt, _, hdec0, hdec1⟩ :=
-    exists_stage_decode_pair D x₀ x₁ (isClub_Ioi (max μ μ₀))
-  change max μ μ₀ < lam at hlamgt
-  refine ⟨lam, lt_of_le_of_lt (le_max_left _ _) hlamgt, ?_, ?_⟩
-  · rw [hdec0]
-    ext y
-    constructor
-    · rintro ⟨η, _, hy⟩; exact ⟨x₀ η, hx₀_mem η, hy⟩
-    · rintro ⟨c, hc, hy⟩
-      obtain ⟨n, hn⟩ := he₀ ⟨c, hc⟩
-      have hlt : emb n < lam :=
-        (hμ₀ (mem_range_self n)).trans (lt_of_le_of_lt (le_max_right _ _) hlamgt)
-      refine ⟨emb n, hlt, ?_⟩
-      have hx : x₀ (emb n) = c := by
-        dsimp only [x₀]
-        have hex : ∃ m : ℕ, emb m = emb n := ⟨n, rfl⟩
-        rw [dite_eq_left_of_eq_true (eq_true hex)]
-        have hch : Classical.choose hex = n := emb.injective (Classical.choose_spec hex)
-        rw [hch, hn]
-      rwa [hx]
-  · rw [hdec1]
-    ext y
-    constructor
-    · rintro ⟨η, _, hy⟩; exact ⟨x₁ η, hx₁_mem η, hy⟩
-    · rintro ⟨c, hc, hy⟩
-      obtain ⟨n, hn⟩ := he₁ ⟨c, hc⟩
-      have hlt : emb n < lam :=
-        (hμ₀ (mem_range_self n)).trans (lt_of_le_of_lt (le_max_right _ _) hlamgt)
-      refine ⟨emb n, hlt, ?_⟩
-      have hx : x₁ (emb n) = c := by
-        dsimp only [x₁]
-        have hex : ∃ m : ℕ, emb m = emb n := ⟨n, rfl⟩
-        rw [dite_eq_left_of_eq_true (eq_true hex)]
-        have hch : Classical.choose hex = n := emb.injective (Classical.choose_spec hex)
-        rw [hch, hn]
-      rwa [hx]
+/-- All extensions of the initial rows decoded with tag `b` at stage `β`. -/
+private abbrev decodeSet (D : FedorchukData) (b : Bool) (β : StageOrd) : Set Ambient :=
+  D.d.decodedRows D.code.toEmbedding b β
 
 /-! ### Stage partial systems and one-step Cantor-set splitting -/
 
@@ -2263,12 +2087,13 @@ private theorem hereditarilySeparableSpace_XSet (D : FedorchukData) :
   let K : Set StageOrd := {lam | ∀ β < lam, max (f1 β) (max (f2 β) (f3 β)) < lam}
   have hK : IsClub K :=
     IsClub.diag cof_stageOrd_ne_aleph0 fun β ↦ isClub_Ioi (max (f1 β) (max (f2 β) (f3 β)))
-  obtain ⟨lam, hlamK, hlamlim, hdec0, _⟩ :=
-    exists_stage_decode_pair D (fun η ↦ (xA η).val.val) (fun η ↦ (xA η).val.val) hK
+  obtain ⟨lam, hlamK, hlamlim, hdec⟩ :=
+    D.d.guess_rows D.code.toEmbedding (fun _ η ↦ (xA η).val.val) hK
+  have hdec0 := hdec false
   let C : Set (XSet D) := {z : XSet D | ∃ η < lam, z = (xA η).val}
   have hdecC : ∀ z ∈ decodeSet D false lam ∩ XStage D lam, ∃ c ∈ C, Agree lam z c.val := by
     intro z ⟨hzD, _⟩
-    rw [hdec0] at hzD
+    rw [decodeSet, hdec0] at hzD
     obtain ⟨η, hη, hagree⟩ := hzD
     exact ⟨(xA η).val, ⟨η, hη, rfl⟩, hagree⟩
   have hyAcc : IsAccBelow lam (decodeSet D false lam ∩ XStage D lam) (xA lam).val.val := by
@@ -2303,7 +2128,7 @@ private theorem hereditarilySeparableSpace_XSet (D : FedorchukData) :
       exact hB₀sub hη₀B₀ ⟨q, hq⟩
     have hη₀in : (xA η₀).val.val ∈ decodeSet D false lam ∩ XStage D lam := by
       refine ⟨?_, XSet_subset_XStage D lam (xA η₀).val.property⟩
-      rw [hdec0]
+      rw [decodeSet, hdec0]
       exact ⟨η₀, hη₀lam, agree_refl _ _⟩
     by_cases hne : ¬ Agree lam (xA η₀).val.val (xA lam).val.val
     · exact ⟨(xA η₀).val.val, ⟨hη₀U, hη₀in⟩, hne⟩
@@ -2333,7 +2158,7 @@ private theorem hereditarilySeparableSpace_XSet (D : FedorchukData) :
         exact hB₀sub hη₀B₀ ⟨q, hq⟩
       have hη₁in : (xA η₁).val.val ∈ decodeSet D false lam ∩ XStage D lam := by
         refine ⟨?_, XSet_subset_XStage D lam (xA η₁).val.property⟩
-        rw [hdec0]
+        rw [decodeSet, hdec0]
         exact ⟨η₁, hη₁lam, agree_refl _ _⟩
       refine ⟨(xA η₁).val.val, ⟨hη₁U, hη₁in⟩, fun h ↦ hξne ?_⟩
       exact (hne ξ hξlam).trans (h ξ hξlam).symm
@@ -2468,9 +2293,9 @@ private theorem completelyNormalSpace_XSet (D : FedorchukData) :
     have : Countable C := hCc.to_subtype
     have : Countable E := hEc.to_subtype
     obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepCoord)
-    obtain ⟨lam, hlamgt, hdecC, hdecE⟩ := exists_stage_decode_countable_pair D
-      (hCc.image Subtype.val) (hCne.image Subtype.val)
-      (hEc.image Subtype.val) (hEne.image Subtype.val) μ
+    obtain ⟨lam, hlamgt, _, hdecC, hdecE⟩ :=
+      D.d.guess_countable_pair D.code.toEmbedding (hCc.image Subtype.val) (hCne.image Subtype.val)
+        (hEc.image Subtype.val) (hEne.image Subtype.val) μ
     have hCEdisj_lam : ∀ c ∈ C, ∀ e ∈ E, ¬ Agree lam c.val e.val := by
       intro c hc e he hag
       let ξ := sepCoord (⟨c, hc⟩, ⟨e, he⟩)
@@ -2511,12 +2336,12 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
   choose sepX hsepX using hsepX
   have : Countable C := hCc.to_subtype
   obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepX)
-  obtain ⟨lam, hlamgt, hdecC, _⟩ := exists_stage_decode_countable_pair D
-    (hCc.image Subtype.val) (hCne.image Subtype.val)
-    (hCc.image Subtype.val) (hCne.image Subtype.val) μ
+  obtain ⟨lam, hlamgt, _, hdecC⟩ :=
+    D.d.guess_countable_set D.code.toEmbedding false (hCc.image Subtype.val)
+      (hCne.image Subtype.val) μ
   have hdecC' : ∀ z ∈ decodeSet D false lam ∩ XStage D lam, ∃ c ∈ C, Agree lam z c.val := by
     intro z ⟨hzD, _⟩
-    rw [hdecC] at hzD
+    rw [decodeSet, hdecC] at hzD
     rcases hzD with ⟨_, ⟨c, hcC, rfl⟩, hag⟩
     exact ⟨c, hcC, hag⟩
   have hxneC : ∀ c ∈ C, ¬ Agree lam c.val x.val := fun c hc hag ↦
@@ -2532,7 +2357,7 @@ private theorem not_hasNontrivialConvergentSequence_XSet (D : FedorchukData)
     obtain ⟨n, hnN, hnNe⟩ := hexn
     have hfnC : f n ∈ C := ⟨⟨n, rfl⟩, hnNe⟩
     refine ⟨(f n).val, ⟨hN n hnN, ?_, XSet_subset_XStage D lam (f n).property⟩, hxneC (f n) hfnC⟩
-    rw [hdecC]
+    rw [decodeSet, hdecC]
     exact ⟨(f n).val, ⟨f n, hfnC, rfl⟩, agree_refl _ _⟩
   have hfib_sub : {z : XSet D | Agree lam z.val x.val} ⊆ closure C :=
     fiber_subset_closure_of_decode D hdecC' (XSet_subset_XStage D lam x.property) hxAcc
@@ -2612,12 +2437,12 @@ private theorem seqCompact_XSet (D : FedorchukData) (hd : D.freeze = true) :
   choose sepX hsepX using hsepX
   have : Countable C := hCc.to_subtype
   obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepX)
-  obtain ⟨lam, hlamgt, hdecC, _⟩ := exists_stage_decode_countable_pair D
-    (hCc.image Subtype.val) (hCne.image Subtype.val)
-    (hCc.image Subtype.val) (hCne.image Subtype.val) μ
+  obtain ⟨lam, hlamgt, _, hdecC⟩ :=
+    D.d.guess_countable_set D.code.toEmbedding false (hCc.image Subtype.val)
+      (hCne.image Subtype.val) μ
   have hdecC' : ∀ z ∈ decodeSet D false lam ∩ XStage D lam, ∃ c ∈ C, Agree lam z c.val := by
     intro z ⟨hzD, _⟩
-    rw [hdecC] at hzD
+    rw [decodeSet, hdecC] at hzD
     rcases hzD with ⟨_, ⟨c, hcC, rfl⟩, hag⟩
     exact ⟨c, hcC, hag⟩
   have hxneC : ∀ c ∈ C, ¬ Agree lam c.val x.val := fun c hc hag ↦
@@ -2628,7 +2453,7 @@ private theorem seqCompact_XSet (D : FedorchukData) (hd : D.freeze = true) :
     obtain ⟨m, hm, hmx⟩ := ((mapClusterPt_iff_frequently.mp hx _ hUsub).and_eventually hne).exists
     refine ⟨(f m).val, ⟨hm, ?_, XSet_subset_XStage D lam (f m).property⟩,
       hxneC (f m) ⟨mem_range_self _, hmx⟩⟩
-    rw [hdecC]
+    rw [decodeSet, hdecC]
     exact ⟨(f m).val, ⟨f m, ⟨mem_range_self _, hmx⟩, rfl⟩, agree_refl _ _⟩
   obtain ⟨y, hag, ν, hns⟩ := terminal_extension D hd lam x
   have hy : y ∈ closure C :=
