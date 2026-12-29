@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 393, "±†": 1, "+": 78, "+†": 1, "−": 192, "?": 150,
+        "Y": 108, "N": 491, "±": 397, "±†": 1, "+": 74, "+†": 1, "−": 192, "?": 150,
     }
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
@@ -598,6 +598,16 @@ def test_matrix_proofs(tables):
         assert remainder.symbol == "±"
         assert "exists_qSet_mathias_automorphismsInduced" in remainder.positive.label
         assert f"OrbitTower.exists_{suffix}" in remainder.negative.label
+    for name, negative in (
+        ("hechler_noTree", "exists_nontrivialAutomorphism_hechler_noTree"),
+        ("mathias_cohen_noTree_power", "FreeTower.exists_large"),
+        ("bigFamilies_cohen_noTree_power", "FreeTower.exists_canjar"),
+        ("narrow_noTree_power", "FreeTower.exists_small"),
+    ):
+        remainder = matrix.profiles[f"realised_{name}"].answers["Tr"]
+        assert remainder.symbol == "±"
+        assert "TrivialInPowerRows." in remainder.positive.label
+        assert negative in remainder.negative.label
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
     matrix.write_table(report)
@@ -1259,12 +1269,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17367, "checked": 103, "paper": 87,
-        "excluded": 3677, "undetermined": 2166,
+        "lean": 17374, "checked": 102, "paper": 87,
+        "excluded": 3677, "undetermined": 2160,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 851
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 728
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 845
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 722
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     small_tower = by_pattern["~C, L, ~J"].witness
@@ -1273,6 +1283,10 @@ def test_signed_universe_table(tables):
     remainder = by_pattern["~C, L, ~Tr"].witness
     assert remainder.level == "lean"
     assert "OrbitTower.exists_noTree" in remainder.evidence
+    for pattern, variant in (("L, J, ~Tr", "large"), ("L, ~K, ~Tr", "canjar"), ("L, ~I, ~Tr", "small")):
+        together = by_pattern[pattern].witness
+        assert together.level == "lean"
+        assert f"FreeTower.exists_{variant}" in together.evidence
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~Al"].witness.level == "lean"
     for pattern in ("~M, ~E, Hp", "~M, ~J, Hp"):

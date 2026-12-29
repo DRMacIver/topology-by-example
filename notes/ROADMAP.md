@@ -114,10 +114,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 993 of the 1,414 questions.
-Of these, 599 follow from the rules and 394 have models of both signs. The
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 997 of the 1,414 questions.
+Of these, 599 follow from the rules and 398 have models of both signs. The
 positive witness for A with large tower number and a Souslin tree uses a supercompact
-cardinal. The other 992 answers need none. Including drafts checked by a second reader gives 1,001.
+cardinal. The other 996 answers need none. Including drafts checked by a second reader gives 1,005.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
@@ -175,7 +175,10 @@ tower profiles with an uncountable $Q$-set and large splitting number. The model
 with no Souslin trees also gives $L$.
 A [permutation tower](forcing/topological-models/orbit.md#permuting-the-promises)
 gives $¬Tr$ for both choices of the Souslin hypothesis in those profiles.
-For 271 of the remaining questions one sign is witnessed. For 150 neither sign is known.
+[Four more permutation towers](forcing/topological-models/handoff.md#permutation-towers-without-q-sets)
+give $¬Tr$ without uncountable $Q$-sets or Souslin trees. Three of them also give
+$L$ and $2^{ℵ₁}>𝔠$.
+For 267 of the remaining questions one sign is witnessed. For 150 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

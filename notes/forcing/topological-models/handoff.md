@@ -15,11 +15,11 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 394 | Two models of the same exact profile with opposite signs |
-| One sign known | 271 | A model for just one sign |
+| Independent | 398 | Two models of the same exact profile with opposite signs |
+| One sign known | 267 | A model for just one sign |
 | Neither sign known | 150 | No witness recorded for either sign |
 
-Of the **993 of 1,414** questions settled here, 992 have answers without a
+Of the **997 of 1,414** questions settled here, 996 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
@@ -92,7 +92,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,089 joint model claims. Each record must use the same existential
+rules and 1,093 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -743,6 +743,55 @@ Translation respects this order. If two translated prescriptions were
 to conflict at comparable nodes, the fresh flag would have to be
 discarded at the lower rank. The lower node then did not move, giving
 a conflict in a single prescription.
+
+### Permutation towers without Q-sets
+
+In each of the following four models the continuum is $\aleph_2$, there
+are no Souslin trees and the permutation tower gives $¬Tr$.
+
+For [the Hechler model](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Model.lean)
+with $2^{\aleph_1}=\mathfrak c$, retain the forest orders from the
+preceding construction and omit the orders coding subsets of a $Q$-set.
+This gives more freedom to change the coins. If $K$ is a countable
+elementary submodel containing the parameters, a flip in **any** block
+outside $K$ preserves the generic filter on $K$. Indeed, every forest
+label used in a condition in $K$ has height below $K\cap\omega_1$.
+By the ccc, the names in $K$ for the tree relations below this height
+give the same answers after the change. Thus the translated labels
+[agree at these heights](../../../lean/TopologyByExample/Forcing/FilledTowers/Orbit/Fixed.lean).
+
+Suppose $(x_i)_{i<\omega_1}$ enumerates distinct points of a $Q$-set.
+For each $i$ take a [countable hull](../../../lean/TopologyByExample/Forcing/FreeHechler/HullTests.lean)
+$K_i$ containing $i$, the parameters and a name for the sequence of
+sets of finite prefixes of the $x_i$. Put $\delta(i)=K_i\cap\omega_1$.
+Mark $x_i$ according to the first coin in block $\delta(i)$. Some
+condition forces a name for a countable family of closed sets to
+recover exactly this marking by their union, relative to the sequence.
+Take a second countable elementary submodel $K$ containing the condition,
+the parameters and this last name. Set $i=K\cap\omega_1$.
+Then $\delta(i)>i$, so $\delta(i)$ belongs to neither $K$ nor $K_i$.
+Changing the chosen coin preserves the condition and the family of
+closed sets by agreement on $K$, and preserves $x_i$ by agreement
+on $K_i$. This [contradicts the marking](../../../lean/TopologyByExample/Forcing/FreeHechler/Outside.lean).
+
+For $2^{\aleph_1}>\mathfrak c$, use the
+[common relation](free-branches.md) at cofinally many stages of the
+[permutation tower iteration](../../../lean/TopologyByExample/Forcing/FreeTower/Schedule.lean).
+This gives the free or bounded principle and hence $L$. The strict
+inequality already rules out uncountable $Q$-sets. The three choices
+of additional orders below all have $\mathfrak t=\aleph_1$.
+
+| Additional orders | $\mathfrak s$ | $\mathfrak b$ |
+|---|---|---|
+| [Hechler and full-section Laver–Prikry](../../../lean/TopologyByExample/Forcing/FreeTower/Large.lean) | $\aleph_2$ | $\aleph_2$ |
+| [Canjar](../../../lean/TopologyByExample/Forcing/FreeTower/Canjar.lean) | $\aleph_2$ | $\aleph_1$ |
+| [None required](../../../lean/TopologyByExample/Forcing/FreeTower/Small.lean) | $\aleph_1$ | $\aleph_1$ |
+
+For the small values the [preservation argument](../../../lean/TopologyByExample/Forcing/FreeTower/Catching.lean)
+uses the labelled catching condition with a single possible label.
+A set of pairs with this label carries exactly the information of its
+first projection, so the preservation theorems for the permutation tower
+and the common relation apply to the original unlabelled tests.
 
 ### Weak separation in 5Q
 
