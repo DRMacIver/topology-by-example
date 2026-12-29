@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1512
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BohrLayers.op1512
+points: 60
+notes: >-
+  Use a Boolean cube K of cardinality greater than the continuum with a countable dense
+  sequence. Take K at infinity and add a single isolated point at each integer level over
+  the corresponding term of that sequence. A surjection from a Cantor cube could hit the
+  isolated points at finite-support inputs. The compact subcube on the countable union of
+  those supports would project onto K, which is too large. A Bohr group does map onto this
+  compactum. Take K times the countable Boolean direct sum and use the least missing bit of
+  the second component to choose between the copy of K and the isolated points.
