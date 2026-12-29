@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.FreeBook.Result
 public import TopologyByExample.Forcing.FreeBranches.Iteration
 public import TopologyByExample.Forcing.FreeQSet.Result
+public import TopologyByExample.Forcing.Orbit.Result
 public import TopologyByExample.Forcing.ThinSets.Joint.Iteration
 public import TopologyByExample.Forcing.ThinSets.Joint.Omitted
 import TopologyByExample.Crosswalk.AssertDecl
