@@ -53009,7 +53009,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 2, p. 65",
       "axioms_or_forcing_note": "ZFC game-vs-selection equivalence problem for countable irresolvable spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 2, p. 65).",
+      "status_notes": "Independent of ZFC. CH gives a counterexample. An ultrafilter containing every dense set would be rapid after an injection into ℕ if dense selections were possible from all cofinite tails. Miller reaping and grouping compress it to an image with a small generating family, contradicting ℵ₁ < 𝔡. Thus the selection and game conditions are equivalent in the Miller model.",
       "rank": 1754,
       "id": "TBE-OP-1754"
     },
@@ -64177,7 +64177,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 11, Question 24, p. 550",
       "axioms_or_forcing_note": "Open in ZFC; holds under MA (in particular CH), while ZFC existence remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Independent of ZFC. CH gives a positive answer. In the Miller model every free ultrafilter has a free finite-to-one image of character at most ℵ₁. This is less than the continuum, so no point has the requested character property.",
       "rank": 2149,
       "id": "TBE-OP-2149"
     },
@@ -108680,7 +108680,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems A8, p. 8",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems A8, p. 8; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Independent of ZFC. GCH gives a positive answer. Near coherence in the Miller model gives a common free finite-to-one image with a fixed ultrafilter. There are only continuum many pairs of maps, so sequences of principal ultrafilters produce a cover by fewer than 2^𝔠 cluster sets.",
       "rank": 3734,
       "id": "TBE-OP-3734"
     },
@@ -123714,7 +123714,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P10, p. 47",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P10, p. 47; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Formalization corrected on 2026-12-11 (issue #46). The sequences must differ from their limits on sets in the corresponding ultrafilters.",
+      "status_notes": "Independent of ZFC. CH gives a positive answer. In the Miller model uncountably many members of any family of size 2^𝔠 share a free finite-to-one image. Sequences of principal ultrafilters witness a common limit distinct from every term, contradicting the prescribed separation. The formulation corrected on 2026-12-11 (issue #46) requires the sequences to differ from their limits on sets in the corresponding ultrafilters.",
       "rank": 4268,
       "id": "TBE-OP-4274"
     },
@@ -123741,7 +123741,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems P11, p. 47",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems P11, p. 47; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Independent of ZFC. CH gives a positive answer. In the Miller model uncountably many members share a common free image. Taking its singleton before and after deleting countably many members contradicts the closure condition, even without the weak P-point assumption.",
       "rank": 4269,
       "id": "TBE-OP-4275"
     },

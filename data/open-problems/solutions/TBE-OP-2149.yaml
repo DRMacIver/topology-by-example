@@ -1,13 +1,28 @@
 problem_id: TBE-OP-2149
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.CharacterBoundsCH.op2149"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 30
-notes: >-
-  Under CH every free ultrafilter on the integers has character exactly the continuum by the uniform lower bound and the Stone basis. Any free point then works for every map. The consistency of failure remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.CharacterBoundsCH.op2149"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH every free ultrafilter on the integers has character exactly the continuum by the uniform lower bound and the Stone basis. Any free point then works for every map. The consistency of failure remains open.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op2149
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    points: 30
+    notes: >-
+      In the Miller model every free ultrafilter has a free finite-to-one image of character at
+      most ℵ₁. This is less than the continuum, so no point has the requested character
+      property.
