@@ -1567,8 +1567,8 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
 
     Overlaps Python preparation of group N+1 with Rust rendering of group N, in two
     lanes of one Rust thread pool at a time, each with at most half the processors (the last
-    group all of them, if the other lane has ended). With ``one_ahead``, at most one group waits
-    prepared for a lane, for a caller that has nothing else to do meanwhile."""
+    group all of them, if the other lane has ended). With ``one_ahead``, from the space pages on,
+    at most one group waits prepared for a lane, for a caller that has nothing else to do meanwhile."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
     # Dynamic 2-lane work queue across distinct directories: launch `lean-pages` FIRST (0.06s

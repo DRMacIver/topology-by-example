@@ -69,7 +69,7 @@ def return_freed_memory() -> None:
         import ctypes
 
         ctypes.CDLL(None).malloc_trim(0)
-    except (OSError, AttributeError):
+    except (OSError, AttributeError, TypeError):  # (TypeError: Windows has no CDLL(None))
         pass
 
 
@@ -103,7 +103,7 @@ def start_method() -> str:
 
     A forked process has only the thread that forked it, so it must not wait for anything
     another thread held. The processes of a build do not: the parts of the model
-    (``build._aside``) derive rows and return them through a pipe; a rendering worker renders its
+    (``build._aside``) derive rows and leave them in a temporary file; a rendering worker renders its
     pages one by one without the extension's thread pool (``_render_chunk``), and all the workers
     are forked before this process starts its own rendering threads. The interpreter and the
     allocator see to their own locks. So the test suite, whose pytest-xdist workers always have
@@ -337,6 +337,9 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                 result.write(payload)
                 result.flush()
                 code = 0
+            except BaseException:
+                traceback.print_exc()
+                raise
             finally:
                 os._exit(code)
         os.close(w_fd)
