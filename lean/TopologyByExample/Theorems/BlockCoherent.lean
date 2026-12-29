@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.BlockCover
 public import TopologyByExample.Theorems.CompactLevels
 public import TopologyByExample.Theorems.CoherentLimits
 public import Mathlib.Topology.Maps.Proper.Basic
+import TopologyByExample.Theorems.SaturatedSubspaces
 import all TopologyByExample.Theorems.CompactLevels
 import Mathlib.Order.Interval.Finset.Nat
 import TopologyByExample.Theorems.FiniteProperCoverings
@@ -90,14 +91,9 @@ theorem proper : IsProperMap (project (G := G)) :=
   quotient_covering.isProperMap_of_finite
 
 /-- Pull the compact saturated sets back to the total space and project their intersection. -/
-theorem coherent : CoherentSpace (Space G) where
-  isCompact_inter K L hk sk hl sl := by
-    have sat {A : Set (Space G)} (hA : IsSaturated A) : IsSaturated (project ⁻¹' A) :=
-      isSaturated_iff_forall_specLE.mpr fun _ hx _ h ↦
-        isSaturated_iff_forall_specLE.mp hA _ hx _ (SpecLE.map quotient_covering.continuous h)
-    have h := total_coherent.isCompact_inter _ _ (proper.isCompact_preimage hk) (sat sk)
-      (proper.isCompact_preimage hl) (sat sl)
-    have hi := h.image quotient_covering.continuous
-    rwa [← preimage_inter, image_preimage_eq _ quotient_covering.surjective] at hi
+theorem coherent : CoherentSpace (Space G) := by
+  have : CoherentSpace (Total G) := total_coherent
+  exact .of_surjective quotient_covering.continuous quotient_covering.surjective
+    proper.isCompact_preimage
 
 end TopologyByExample.CompactBlocks

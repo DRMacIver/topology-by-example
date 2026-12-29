@@ -16,7 +16,8 @@ For a map inducing the topology on its domain, each saturated set is a union
 of fibres. If the range is saturated, the images of saturated sets are again
 saturated. This lets us test coherence and well-filteredness in the codomain
 without assuming injectivity. For embeddings with locally closed range, see
-`Theorems/Subspaces/Saturation`.
+`Theorems/Subspaces/Saturation`. Coherence also descends along a continuous surjection
+for which preimages of compact sets are compact.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -67,6 +68,16 @@ theorem CoherentSpace.of_saturated_range [CoherentSpace Y] (hf : IsInducing f)
     rw [hf.isCompact_iff, ← sl.preimage_image hf, image_inter_preimage]
     exact CoherentSpace.isCompact_inter _ _ (hk.image hf.continuous) (sk.image hf hr)
       (hl.image hf.continuous) (sl.image hf hr)
+
+/-- Coherence descends along a continuous surjection whose compact sets have compact
+preimages. The map need not be closed. -/
+theorem CoherentSpace.of_surjective [CoherentSpace X] (hf : Continuous f)
+    (hs : Function.Surjective f) (hc : ∀ {K : Set Y}, IsCompact K → IsCompact (f ⁻¹' K)) :
+    CoherentSpace Y where
+  isCompact_inter K L hk sk hl sl := by
+    have h := CoherentSpace.isCompact_inter _ _ (hc hk) (sk.preimage hf) (hc hl) (sl.preimage hf)
+    rw [← preimage_inter] at h
+    simpa only [image_preimage_eq _ hs] using h.image hf
 
 /-- Well-filteredness passes to induced topologies with saturated range. -/
 theorem WellFilteredSpace.of_saturated_range [WellFilteredSpace Y] (hf : IsInducing f)
