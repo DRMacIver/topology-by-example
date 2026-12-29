@@ -43020,7 +43020,7 @@
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 3.3, p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; Sanchis calls this perhaps the boldest open problem related to Glicksberg's theorem for bounded subsets.",
+      "status_notes": "Resolved negatively in ZFC by two zero-dimensional spaces given by filters on a set of rows (see the solution record). Sanchis calls this perhaps the boldest open problem related to Glicksberg’s theorem for bounded subsets.",
       "rank": 1401,
       "id": "TBE-OP-1401"
     },
@@ -79565,7 +79565,7 @@
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 3.12, p. 13",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved negatively in ZFC, already for two factors (see the solution record).",
       "rank": 2696,
       "id": "TBE-OP-2696"
     },
@@ -119401,7 +119401,7 @@
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.21, p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in general; known when either A or B is pseudocompact or when X is a c_r-space.",
+      "status_notes": "Resolved negatively in ZFC by two zero-dimensional spaces given by filters on a set of rows (see the solution record). The answer is yes when either A or B is pseudocompact or when X is a c_r-space.",
       "rank": 4115,
       "id": "TBE-OP-4121"
     },
@@ -119428,8 +119428,8 @@
       ],
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.22, p. 8",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "axioms_or_forcing_note": "CH gives a counterexample.",
+      "status_notes": "CH gives a C-compact strongly bounded subset of a Tychonoff space that is not strongly C-compact. The ZFC question is not settled here. By Theorem 2.19 of the source, this question is equivalent to TBE-OP-4353.",
       "rank": 4116,
       "id": "TBE-OP-4122"
     },
@@ -125905,8 +125905,8 @@
       ],
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.24, p. 9",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; properties (b) and (c) coincide for locally bounded spaces.",
+      "axioms_or_forcing_note": "CH suffices.",
+      "status_notes": "CH gives a Tychonoff space with property (b) and without property (c). Existence in ZFC is not settled here. Properties (b) and (c) coincide for locally bounded spaces. Any such space also gives a negative answer to TBE-OP-4122.",
       "rank": 4345,
       "id": "TBE-OP-4351"
     },
@@ -125934,7 +125934,7 @@
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.25, p. 9",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Resolved in ZFC: there is such a space, built from filters on a set of rows (see the solution record).",
       "rank": 4346,
       "id": "TBE-OP-4352"
     },
@@ -125962,8 +125962,8 @@
       ],
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.20, p. 8",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in general; true when X is a c_r-space.",
+      "axioms_or_forcing_note": "CH gives a counterexample, using Theorem 2.19 of the source.",
+      "status_notes": "True when X is a c_r-space. By Theorem 2.19 of the source, a set B has C-compact product with every pseudocompact space exactly when it is C-compact and strongly bounded, so this question is equivalent to TBE-OP-4122 and has a negative answer under CH. That theorem has not been formalised here. The ZFC question is not settled here.",
       "rank": 4347,
       "id": "TBE-OP-4353"
     },
