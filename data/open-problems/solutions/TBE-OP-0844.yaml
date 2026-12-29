@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0844
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreCp.not_op0844
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under diamond build a separable Tychonoff Moore space on countably many isolated finite
+  strings and ℵ₁ branches, each approached by its prefixes. A branch added at a given stage
+  is chosen so that previously selected functions missing the predicted basic open sets of
+  Cₚ converge on that branch with a limit continuous in the branch variable. Functions
+  failing this on a nonempty open set are excluded. When the prediction is correct, a finite
+  list of evaluation conditions covering the selected function can be replaced by one in the
+  prediction, a contradiction. Thus Cₚ is Lindelöf. The uncountable discrete family of
+  branches rules out metrizability of the separable space. The positive consistency
+  direction remains open.
