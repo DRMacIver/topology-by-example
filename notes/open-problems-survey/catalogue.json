@@ -70540,8 +70540,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.7, Open Problem 8.7.4, p. 565",
-      "axioms_or_forcing_note": "ZFC (affirmative for abelian groups by Problem 8.7.A).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The abelian case is affirmative by Problem 8.7.A of the source.",
+      "status_notes": "Negative in ZFC. A nonabelian group admits an ω-narrow Hausdorff group topology but has a real test function continuous in every Hausdorff group topology that cannot factor through any second-countable Hausdorff group.",
       "rank": 2377,
       "id": "TBE-OP-2377"
     },

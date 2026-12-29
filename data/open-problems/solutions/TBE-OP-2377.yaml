@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2377
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ForcedCoordinates.op2377
+points: 60
+notes: >-
+  For each countable ordinal i, read an integer word of finite support on ω₁ by its
+  restriction through i and its total sum. Give each observation a three-point fibre. Use
+  the permutation group shifting observations by one common word with arbitrary permutations
+  of the fibres, times an independent product of three-point permutation groups. The actions
+  give an ω-narrow Hausdorff topology. In every Hausdorff group topology the observations
+  are locally constant, since moving a fibre off itself forces a conjugated transposition to
+  commute with a second one. A real function tests a permutation at the first nonzero
+  coefficient when the total is nonzero. Factoring it would retain uncountably many
+  noncommuting pairs that commute across indices, impossible in a second-countable Hausdorff
+  group.
