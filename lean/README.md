@@ -307,6 +307,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `DoubledFenceEdges` adjoin dense isolated points to study convergence,
   real images and limit point compactness. `Spaces/KhalimskyEnds` treats
   open and closed singletons in two ordinal spaces.
+* `Spaces/LabelledLevels`, `SharedTailBridges`, `RowTailBridges` and
+  `WideTailBridges` vary the neighbourhoods at the ends of labelled
+  sequences. `Spaces/CappedTrees` and `CappedTreeSequences` study
+  convergence of injective sequences in a space of well-founded trees.
 * `Spaces/SequenceSelectionExamples`, `FenceFamilies`, `AlphaFence`,
   `Operators/AlphaBases` and `Theorems/CompactLayerCount` treat selection
   properties and bases. `Operators/TwoPoleDeleted` and `TwoPoleBounds`
