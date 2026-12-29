@@ -119171,7 +119171,7 @@
       "logical_type": "Type A (ZFC)",
       "importance_score": 77,
       "tier": "B",
-      "statement_prose": "Is every Hausdorff space with a point-regular cs*-network a sequence-covering compact image of a metrizable space?",
+      "statement_prose": "Does every Hausdorff space with a point-regular cs*-network admit a continuous surjection onto it from a metrizable space, with compact fibres and with every convergent sequence together with its limit the image of a compact set?",
       "standing_assumptions": [
         "Hausdorff space with a point-regular cs*-network"
       ],
@@ -119184,7 +119184,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 68 (Lin), Question 4, p. 732",
       "axioms_or_forcing_note": "ZFC (every sequence-covering compact image of a metrizable space has a point-regular cs*-network).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The answer is yes for the definition used here. Lin and Zhang call this pseudo-sequence-covering and cite the characterization on page 6 of arXiv:1512.08686v2, item (4). With their other definition requiring each sequence to lift term by term the answer is no. Attaching a convergent sequence at every point of a Cantor set gives a counterexample to that stronger assertion.",
       "rank": 4107,
       "id": "TBE-OP-4113"
     },
@@ -131203,7 +131203,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 5.2",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected 2026-12-09 (reported in issue #46): the shared notion of point-discrete family held vacuously for any family containing the empty set, so the whole power set was a sigma-point-discrete cs-network of every space and the statement was refutable for that reason; empty members are now ignored. The conclusion also omitted the alternative of Lin-Zhang Question 5.2 (a sigma-compact-finite cs-network or a sigma-compact-finite cs*-network); it now has both alternatives, as in the source (arXiv:1512.08686v2). Issue #46 also suggested that Lin and Zhang's standing assumptions (T1 or regular spaces) be added; the source's conventions have not been checked here.",
+      "status_notes": "Trimming each point-discrete layer gives the cs-network alternative in ZFC, even without separation assumptions. Lean statement corrected 2026-12-09 (reported in issue #46): the shared notion of point-discrete family held vacuously for any family containing the empty set, so the whole power set was a sigma-point-discrete cs-network of every space and the statement was refutable for that reason; empty members are now ignored. The conclusion also omitted the alternative of Lin-Zhang Question 5.2 (a sigma-compact-finite cs-network or a sigma-compact-finite cs*-network); it now has both alternatives, as in the source (arXiv:1512.08686v2). Issue #46 also suggested that Lin and Zhang's standing assumptions (T1 or regular spaces) be added; page 2 of arXiv:1512.08686v2 assumes Hausdorff spaces. The proof also applies with that assumption.",
       "rank": 4534,
       "id": "TBE-OP-4557"
     },

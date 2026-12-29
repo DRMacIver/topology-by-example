@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4113
+resolution: literature_resolution
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NetworkRanks.op4113
+points: 60
+notes: >-
+  For the recorded definition a compact set must map onto the sequence together with its
+  limit. This is the pseudo-sequence-covering characterization cited in Lin and Zhang,
+  arXiv:1512.08686v2, p. 6, item (4). The proof here ranks network members by common
+  memberships and trims them to point-finite covers. Codes for these covers have compact
+  fibres and the required compact lifts. Requiring a convergent lift term by term instead
+  gives a false statement, as shown by NetworkLifting.not_lifting using a convergent
+  sequence attached at every point of a Cantor set.
