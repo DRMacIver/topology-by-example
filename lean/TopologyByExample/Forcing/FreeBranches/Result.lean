@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreeBranches.Iteration
-public import TopologyByExample.Forcing.ThinSets.Joint.Result
+public import TopologyByExample.Forcing.ThinSets.Joint.Iteration
+public import TopologyByExample.Forcing.ThinSets.Joint.Omitted
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.FreeBranches.Step
 

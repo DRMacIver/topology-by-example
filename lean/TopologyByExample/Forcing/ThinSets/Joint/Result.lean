@@ -5,9 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FreeBranches.Result
 public import TopologyByExample.Forcing.ThinSets.Joint.Iteration
+public import TopologyByExample.Forcing.ThinSets.Joint.Omitted
 import TopologyByExample.Crosswalk.AssertDecl
-import TopologyByExample.Forcing.JointPoints.Stage
 
 /-!
 # Joint iterands for the point and thin set principles
@@ -15,7 +16,8 @@ import TopologyByExample.Forcing.JointPoints.Stage
 The forcing for all omitted points supplies the remaining factor of the
 joint iterand. In a model without Souslin trees the four conclusions hold
 simultaneously for every partner of this iteration and both choices of the
-power of `ℵ₁`.
+power of `ℵ₁`. The free or bounded principle can also be obtained
+in the model with large splitting, bounding and covering numbers.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -28,14 +30,6 @@ universe u
 namespace TopologyByExample.Forcing
 
 open FarRelationRows
-
-/-- One forcing adds free sequences for all relations admitting an omitted point. -/
-theorem FarRelationRows.Joint.omitted_hasStage : Joint.omitted.{u}.HasStage := by
-  intro N _
-  obtain ⟨Q, ho, hp, ht, hf⟩ := CompactPoints.Joint.exists_stagePoset N
-  refine ⟨Q, ho, hp, ht, fun R _ hs h ↦ ?_⟩
-  obtain ⟨F, z, h⟩ := h
-  exact hf R F z hs h
 
 /-- Simultaneously obtain free sequences for splitting relations, the sequential
 compact point principle, thin sets, and free sets of points. -/
