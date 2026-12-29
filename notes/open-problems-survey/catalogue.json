@@ -71651,7 +71651,7 @@
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.17, p. 7",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open (Arhangel'skii-Tkachenko Open Problem 6.10.2).",
+      "status_notes": "Open. This is a special case of Arhangel’skii–Tkachenko Open Problem 6.10.1.",
       "rank": 2416,
       "id": "TBE-OP-2416"
     },
@@ -136082,7 +136082,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.10, Open Problem 6.10.5 (part a), p. 406",
       "axioms_or_forcing_note": "ZFC (holds for topological groups by Problem 6.10.G(a)).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Resolved negatively in ZFC: a Tychonoff abelian paratopological group can have an infinite C-compact subset A whose generated subgroup is discrete, so A is not C-compact there. The assertion holds for topological groups.",
       "rank": 4709,
       "id": "TBE-OP-4734"
     },
@@ -136744,7 +136744,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.10, Open Problem 6.10.5 (part b), p. 406",
       "axioms_or_forcing_note": "ZFC (holds for topological groups by Problem 6.10.G(b)).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Resolved negatively in ZFC: a Tychonoff abelian paratopological group can have an infinite C-compact subset A for which the subspace A A^{-1} A is discrete, so A is not C-compact there. A negative answer to TBE-OP-4734 already implies this one, since A A^{-1} A lies in the generated subgroup.",
       "rank": 4733,
       "id": "TBE-OP-4764"
     },
