@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Orbit.Profile
-public import TopologyByExample.Forcing.Orbit.Free
 public import TopologyByExample.Forcing.OrbitDow.Result
+public import TopologyByExample.Forcing.OrbitTower.Model
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.Constructible.Consequences
-import TopologyByExample.Forcing.FreeHechler.Souslin
 
 /-!
 # Free sets, a Q-set and a Dow compactum with small tower number
@@ -30,17 +29,6 @@ universe u
 namespace TopologyByExample.Forcing.Orbit
 
 open TransitiveModel UniverseProfile
-
-variable {M : CTM.{u}} {B : Book M} {p : Plan M} {G : Set ZFSet.{u}}
-
-/-- The profile follows from the regular stages alone. -/
-theorem Plan.Regular.profile (s : p.Regular B) (hG : IsGeneric (B.poset B.index_top) G) :
-    (withQSet false true true true true false false true).Holds (M.extend _ hG).carrier ∧
-      ContinuumEqAleph2In (M.extend _ hG).carrier ∧ FreeOrBoundedIn (M.extend _ hG).carrier := by
-  have hf := s.freeOrBoundedIn hG
-  have ht := hf.not_existsBinarySouslinTreeIn
-  obtain ⟨h, hc⟩ := s.profile_of_tree hG (sh := true) (by simp [ht])
-  exact ⟨h, hc, hf⟩
 
 /-- The Dow construction uses the intervening stages of this very iteration. -/
 theorem exists_tower_qset :
