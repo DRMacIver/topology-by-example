@@ -46616,8 +46616,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.4, Open Problem 7.4.1, p. 452",
-      "axioms_or_forcing_note": "ZFC (Sipacheva constructed a countable example assuming a selective ultrafilter).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The construction uses a P-filter obtained from proportions on finite blocks. It requires no selective ultrafilter.",
+      "status_notes": "Affirmative in ZFC. The same countable filter space answers TBE-OP-1528 and TBE-OP-1937.",
       "rank": 1528,
       "id": "TBE-OP-1528"
     },
@@ -58164,8 +58164,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.4, Open Problem 7.4.2, p. 452",
-      "axioms_or_forcing_note": "ZFC (Sipacheva constructed a countable example assuming a selective ultrafilter).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The construction uses a P-filter obtained from proportions on finite blocks. It requires no selective ultrafilter.",
+      "status_notes": "Affirmative in ZFC. The same countable filter space answers TBE-OP-1528 and TBE-OP-1937.",
       "rank": 1937,
       "id": "TBE-OP-1937"
     },

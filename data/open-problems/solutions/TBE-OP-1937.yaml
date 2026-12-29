@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1937
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilterWords.op1937
+points: 60
+notes: >-
+  The countable sparse filter space is cosmic and Tychonoff but fails to be a k-space. Its
+  filter has pseudointersections for countable families. This permits testing closedness
+  with compact word images built from a cofinite compactification. The resulting group
+  topology proves the direct limit property for the Markov free topological group in ZFC.
