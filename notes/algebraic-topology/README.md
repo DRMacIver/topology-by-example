@@ -10,6 +10,8 @@ complexes and come apart among the other examples.
 * [Library guide](library.md) follows the definitions through the
   comparison theorems, calculation tools and their dependencies.
   It also covers related mathematics outside the main library.
+* [Triangulations and motion](pl-topology.md) gives the recognition
+  and isotopy theorems and the reusable parts of their proofs.
 * [Worked examples and classification](examples.md) connects
   the constructions to particular implications and to the study
   of compact connected CW-complexes.
@@ -75,7 +77,9 @@ version 0.9.0. They include the
 [aspherical manifold question](../../content/problems/aspherical-rationally-acyclic-manifold.md).
 All remaining assignments require homogeneity. The
 [dimension reduction](../../content/theorems/cw-homogeneous-homeomorphisms-three.md)
-restricts 21 of them to three-manifolds. The last asks for a
+restricts 21 of them to three-manifolds. A
+[triangulation](../../content/theorems/triangulated-three-manifold-motion.md)
+would exclude all 21. The last asks for a
 [homotopy torus](../../content/theorems/cw-abelian-aspherical-torus.md)
 with no compatible topological group law.
 In the Polish study the [orbit obstruction for compact curves](../../content/theorems/nondegenerate-contractible-compact-metrizable-dim-one-not-open-orbits.md)
