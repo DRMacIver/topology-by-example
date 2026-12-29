@@ -15,8 +15,8 @@ import Mathlib.Tactic.TypeStar
 /-!
 # Compact witnesses on duplicates and private extensions
 
-The finite-exception lemma handles arbitrary bases, including spaces
-in which finite sets need not be closed.
+The finite-exception lemma handles duplicates and finite leaf extensions
+over arbitrary bases. For private extensions both maps are proper.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -95,28 +95,16 @@ end FiniteLeafExtension
 
 namespace PrivateExtension
 
-private theorem compact_preimage (K : Set X) (hk : IsCompact K) : IsCompact (proj ⁻¹' K) := by
-  refine isCompact_of_finite_subcover fun U ho hc ↦ ?_
-  obtain ⟨s, hs⟩ := (hk.image embedding.continuous).elim_finite_subcover U ho
-    ((image_subset_iff.mpr fun _ h ↦ h).trans hc)
-  exact ⟨s, fun y hy ↦ expand_subset (isOpen_biUnion fun i _ ↦ ho i)
-    (show y ∈ expand _ from hs ⟨proj y, hy, rfl⟩)⟩
-
-private theorem finite_exceptions (x : X) (W : Set (PrivateExtension X))
-    (ho : IsOpen W) (hs : proj ⁻¹' {x} ⊆ W) : ∃ U ∈ 𝓝 x, (proj ⁻¹' U \ W).Finite := by
-  refine ⟨base ⁻¹' W, ho.1.mem_nhds (hs (show base x ∈ proj ⁻¹' {x} from rfl)), ?_⟩
-  exact finite_empty.subset fun _ hy ↦ (hy.2 (expand_subset ho hy.1)).elim
-
 /-- Private extensions preserve and reflect countable type. -/
 theorem countableType_iff : CountableTypeSpace (PrivateExtension X) ↔ CountableTypeSpace X :=
   ⟨fun h ↦ h.preimage embedding.isProperMap,
-    fun h ↦ h.preimage_finite_exceptions continuous_proj compact_preimage finite_exceptions⟩
+    fun h ↦ h.preimage isProperMap_proj⟩
 
 /-- Private extensions preserve and reflect pointwise countable type. -/
 theorem pointwiseCountableType_iff :
     PointwiseCountableType (PrivateExtension X) ↔ PointwiseCountableType X :=
   ⟨fun h ↦ h.preimage embedding.isProperMap,
-    fun h ↦ h.preimage_finite_exceptions continuous_proj compact_preimage finite_exceptions⟩
+    fun h ↦ h.preimage isProperMap_proj⟩
 
 /-- A private leaf supplies a nonempty compact open set precisely for a nonempty base. -/
 theorem compactCountableCharacter_iff :
