@@ -90095,8 +90095,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37",
-      "axioms_or_forcing_note": "ZFC problem; known when Y is metrizable (Gutev-Ohta).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37). The converse, Question 7(i), holds in ZFC (TBE-OP-3071). Since C-embedding is the conjunction of C*- and U^ω-embedding, this question asks equivalently whether A × Y must be C-embedded in X × Y.",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Yes in ZFC. A running sum of large changes between successive approximations, tested by bounded extensions, gives the continuous majorant. Together with TBE-OP-3071 this shows that C*-, U^ω- and C-embedding of A × Y in X × Y are equivalent when A is C-embedded in X and Y is stratifiable. Gutev and Ohta had proved the case of metrizable Y.",
       "rank": 3070,
       "id": "TBE-OP-3070"
     },
@@ -90125,7 +90125,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 7(i), p. 37",
       "axioms_or_forcing_note": "Proved in ZFC.",
-      "status_notes": "Yes in ZFC, even with C-embedding in the conclusion. A stratification supplies locally uniform approximations by interpolation. Gutev and Ohta had proved the case of metrizable Y.",
+      "status_notes": "Yes in ZFC, even with C-embedding in the conclusion. A stratification supplies locally uniform approximations by interpolation. Gutev and Ohta had proved the case of metrizable Y. The converse, Question 7(ii), also holds in ZFC (TBE-OP-3070).",
       "rank": 3071,
       "id": "TBE-OP-3071"
     },
@@ -100921,7 +100921,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 4, p. 36",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Even the case where X or Y is a paracompact M-space is noted as open in Question 6.",
+      "status_notes": "Open. The answer is yes when Y is stratifiable (TBE-OP-3070 and TBE-OP-3071). Even the case where X or Y is a paracompact M-space is noted as open in Question 6.",
       "rank": 3458,
       "id": "TBE-OP-3458"
     },
