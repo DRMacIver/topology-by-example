@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3425
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiscreteLimits.op3425
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH every nonempty compact subset of ℕ* contains a point outside the closure of every
+  countable discrete subset omitting it. Enumerate countable clopen families isolating
+  discrete sets. Finite lists of clopen witnesses permit simultaneous avoidance of any
+  bounded number of isolated sets at each step. Separation of disjoint countable unions of
+  clopens and compactness finish the argument. This covers the stated intersection. It does
+  not address all countable subsets, and the ZFC question remains open.

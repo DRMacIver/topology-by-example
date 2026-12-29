@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0986
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemoteGood.op986
+points: 60
+notes: >-
+  In ZFC let μ be infinite and at least the sizes of X and its topology. Use κ = 2^μ
+  discrete copies of X and give each forbidden set a block of 2^κ independent columns of
+  nonempty open sets. For each finite list of earlier choices, at most κ columns can fail to
+  hit their joint open set often enough. Indeed, among more failing columns one can combine
+  compatible witnessing prescriptions and assign the columns all possible open values
+  simultaneously. Shrink the chosen column by complete regularity on each good summand.
+  Compactness gives a point of the Stone–Čech remainder avoiding every nowhere dense set.

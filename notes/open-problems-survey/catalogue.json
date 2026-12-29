@@ -31265,8 +31265,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Dow), Question 3, p. 99",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 3, p. 99; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. TBE-OP-2996 is equivalent to this problem.",
+      "axioms_or_forcing_note": "ZFC via independent columns of open sets on a discrete sum.",
+      "status_notes": "Dow’s Question 3 has an affirmative ZFC answer. For μ infinite bounding both the number of points and the number of opens of X, a discrete factor of size 2^μ suffices. TBE-OP-2996 is equivalent to this problem.",
       "rank": 986,
       "id": "TBE-OP-0986"
     },
@@ -88030,8 +88030,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 3, p. 7",
-      "axioms_or_forcing_note": "If kappa is sufficiently large relative to X, Dow asked whether kappa x X must always acquire a remote point; open in ZFC.",
-      "status_notes": "Equivalent to TBE-OP-0986 by passage to the Stone–Čech compactification of the second factor. Dow’s question remains open in ZFC.",
+      "axioms_or_forcing_note": "Affirmative in ZFC by TBE-OP-0986.",
+      "status_notes": "Equivalent to TBE-OP-0986 by passing to the Stone–Čech compactification of the second factor. The affirmative solution of that problem applies in particular to the compact case.",
       "rank": 2996,
       "id": "TBE-OP-2996"
     },
@@ -100003,8 +100003,8 @@
       ],
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 59",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Hart–van Mill (2025). Formalization corrected on 2026-12-11 (issue #46). The chain has ordinal length of size at most the continuum and uncountable cofinality. Discrete sets are taken within the intersection.",
+      "axioms_or_forcing_note": "Positive under CH. The ZFC question remains open.",
+      "status_notes": "Open in Hart–van Mill (2025). Formalization corrected on 2026-12-11 (issue #46). The chain has ordinal length of size at most the continuum and uncountable cofinality. Discrete sets are taken within the intersection. Under CH the required point exists in every nonempty compact subset of the remainder.",
       "rank": 3425,
       "id": "TBE-OP-3425"
     },
