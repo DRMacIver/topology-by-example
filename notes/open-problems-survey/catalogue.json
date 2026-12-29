@@ -5349,8 +5349,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 6, p. 605",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Also EGT p. 135 and Tkachuk Vol. 2; one of the classic unsolved problems on covering properties of function spaces.",
+      "axioms_or_forcing_note": "Half solved. A negative answer is consistent, since it holds under diamond. The unpaid half is the consistency of a positive answer.",
+      "status_notes": "Also EGT p. 135 and Tkachuk Vol. 2. Under diamond there is a Lindelöf Cₚ(X) whose square is not Lindelöf. For strongly zero-dimensional X the square of a Lindelöf Cₚ(X) is Lindelöf (Okunev, Open Mathematics 9 (2011), 978–983). The compact case is TBE-OP-0157.",
       "rank": 76,
       "id": "TBE-OP-0076"
     },
@@ -6390,8 +6390,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 7, p. 606",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Also EGT p. 135; by Reznichenko's theorem, normality of C_p(X) already implies strong covering constraints on X.",
+      "axioms_or_forcing_note": "Half solved. A negative answer is consistent, since it holds under diamond. The unpaid half is the consistency of a positive answer.",
+      "status_notes": "Also EGT p. 135; by Reznichenko's theorem, normality of C_p(X) already implies strong covering constraints on X. Under diamond there is a Lindelöf Cₚ(X) whose square is not normal. The compact case is TBE-OP-0222.",
       "rank": 112,
       "id": "TBE-OP-0112"
     },
@@ -33810,8 +33810,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §4.1, p. 127",
-      "axioms_or_forcing_note": "ZFC (central productivity problem in C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Countable-power strengthening of the classic square-productivity question for Lindelof C_p(X).",
+      "axioms_or_forcing_note": "Half solved. A negative answer is consistent, since it holds under diamond. The unpaid half is the consistency of a positive answer.",
+      "status_notes": "Under diamond the example for TBE-OP-0076 has a countable power that is not Lindelöf. The source asks about the square as well, which is TBE-OP-0076.",
       "rank": 1076,
       "id": "TBE-OP-1076"
     },
@@ -126804,8 +126804,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 31, Problem 5, p. 605",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Restated in EGT p. 135; open for general infinite Tychonoff spaces.",
+      "axioms_or_forcing_note": "Half solved. A negative answer is consistent, since it holds under diamond. The unpaid half is the consistency of a positive answer.",
+      "status_notes": "Restated in EGT p. 135. Under diamond the example for TBE-OP-0076 has no such surjection. The compact case is TBE-OP-3871.",
       "rank": 4377,
       "id": "TBE-OP-4383"
     },
