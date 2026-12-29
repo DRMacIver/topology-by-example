@@ -114152,7 +114152,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.6, Open Problem 7.6.12, p. 475",
       "axioms_or_forcing_note": "ZFC (free topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. A countable succession of extensions by convergent sequences gives a crowded nonseparable σ-closed-discrete Tychonoff space whose Markov free group has countable tightness.",
       "rank": 3929,
       "id": "TBE-OP-3935"
     },
