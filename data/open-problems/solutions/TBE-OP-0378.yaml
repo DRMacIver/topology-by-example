@@ -1,15 +1,30 @@
 problem_id: TBE-OP-0378
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0378
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 90
-notes: >-
-  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
-  Its perfect normality and countable compactness refute the compactness assertion under
-  diamond, which also implies CH.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0378
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 90
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      Its perfect normality and countable compactness refute the compactness assertion under
+      diamond, which also implies CH.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.nyikos
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.consistent
+    points: 90
+    notes: >-
+      In the GCH ladder model CH holds and the point family principle makes every perfectly
+      normal countably compact Hausdorff space compact. The diamond example gives the opposite
+      side, completing independence.

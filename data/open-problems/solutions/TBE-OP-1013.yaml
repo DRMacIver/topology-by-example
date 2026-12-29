@@ -1,14 +1,30 @@
 problem_id: TBE-OP-1013
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.FailureOfContinuumPremises.locallyCompact
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  The failure of CH rules out the CH premise, so the implication holds. The other
-  direction requires a model of CH in which the conclusion fails.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FailureOfContinuumPremises.locallyCompact
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The failure of CH rules out the CH premise, so the implication holds. The other
+      direction requires a model of CH in which the conclusion fails.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.no_locallyCompactExample
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.ChFreePoints.consistent
+    points: 30
+    notes: >-
+      In the GCH ladder model every countably tight compact Hausdorff space is sequential. The
+      one-point compactification of the proposed space is hereditarily separable and hence
+      countably tight. The original countably compact space is sequentially closed there and
+      thus closed, so compact. This gives the countermodel with CH and completes independence.
