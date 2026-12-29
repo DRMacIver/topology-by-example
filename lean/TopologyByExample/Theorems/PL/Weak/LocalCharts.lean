@@ -28,10 +28,10 @@ open Set Topology Filter
 
 variable {X Y M : Type*} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace M]
 
-/-- Restrict an ambient chart along an embedding whose range contains a neighborhood
-of the image of the point. -/
-theorem At.pull_of_range_mem_nhds {x : X} {f : X → Y} (hf : IsEmbedding f)
-    (hr : range f ∈ 𝓝 (f x)) (h : At (f x) M) : At x M := by
+/-- An embedding preserves the local model at any point mapped to the
+interior of its range. -/
+theorem at_iff_of_range_mem_nhds {x : X} {f : X → Y} (hf : IsEmbedding f)
+    (hr : range f ∈ 𝓝 (f x)) : At (f x) M ↔ At x M := by
   let U := f ⁻¹' interior (range f)
   have hu : IsOpen U := isOpen_interior.preimage hf.continuous
   have hx : x ∈ U := mem_interior_iff_mem_nhds.mpr hr
@@ -41,7 +41,17 @@ theorem At.pull_of_range_mem_nhds {x : X} {f : X → Y} (hf : IsEmbedding f)
     change IsOpen (f '' (f ⁻¹' interior (range f)))
     rw [image_preimage_eq_of_subset interior_subset]
     exact isOpen_interior
-  exact (At.pull (x := (⟨x, hx⟩ : U)) hi h).push hu.isOpenEmbedding_subtypeVal
+  constructor
+  · intro h
+    exact (At.pull (x := (⟨x, hx⟩ : U)) hi h).push hu.isOpenEmbedding_subtypeVal
+  · intro h
+    exact (At.pull (x := (⟨x, hx⟩ : U)) hu.isOpenEmbedding_subtypeVal h).push hi
+
+/-- Restrict an ambient chart along an embedding whose range contains a neighborhood
+of the image of the point. -/
+theorem At.pull_of_range_mem_nhds {x : X} {f : X → Y} (hf : IsEmbedding f)
+    (hr : range f ∈ 𝓝 (f x)) (h : At (f x) M) : At x M :=
+  (at_iff_of_range_mem_nhds hf hr).mp h
 
 /-- A space admitting charts into a locally compact model at every point is locally compact.
 In particular Euclidean charts suffice, without a second countability assumption. -/

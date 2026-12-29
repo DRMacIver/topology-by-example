@@ -6078,6 +6078,7 @@ public import TopologyByExample.Theorems.OrdinalRank
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OrdinalSums
 public import TopologyByExample.Theorems.OscillatoryGraphTopology
+public import TopologyByExample.Theorems.PL
 public import TopologyByExample.Theorems.PLimitClosure
 public import TopologyByExample.Theorems.PSpaceParacompact
 public import TopologyByExample.Theorems.PSpaceProducts
