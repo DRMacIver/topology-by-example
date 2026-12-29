@@ -16629,7 +16629,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "Question 3.19(i), p. 15",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 42(2) (2024).",
+      "status_notes": "Negative in ZFC. The countable power of a Raĭkov complete minimal group can fail to be minimal, as in TBE-OP-2001. The question is surveyed in QAGT 42(2) (2024).",
       "rank": 469,
       "id": "TBE-OP-0469"
     },
@@ -16658,7 +16658,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "Question 3.19(ii), p. 15",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 42(2) (2024).",
+      "status_notes": "Negative in ZFC. There is a sequence of locally compact minimal groups whose product is not minimal. Surveyed in QAGT 42(2) (2024).",
       "rank": 470,
       "id": "TBE-OP-0470"
     },
@@ -22787,7 +22787,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.24, p. 252",
       "axioms_or_forcing_note": "ZFC question; finite products are minimal (complete minimal groups are perfectly minimal), and arbitrary products of center-free minimal groups or totally minimal h-complete groups are minimal.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. A product of locally compact, hence Raĭkov complete, minimal groups can fail to be minimal; by TBE-OP-2001 even a countable power can.",
       "rank": 686,
       "id": "TBE-OP-0686"
     },
@@ -60012,7 +60012,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.24 (countable power), p. 252",
       "axioms_or_forcing_note": "ZFC specialization of Uspenskij's Question 3.24.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC by encoding a sequence of actions in one Raĭkov complete minimal group. This also refutes the arbitrary power assertion in TBE-OP-0469.",
       "rank": 2001,
       "id": "TBE-OP-2001"
     },
