@@ -40374,8 +40374,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Chattanooga 1996, Problem 8, p. 154",
-      "axioms_or_forcing_note": "ZFC (Dow-Hart 2001 proved yes for weight <= aleph_1; general case open)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every continuum image of N* is also a continuous image of the half-line remainder H*.",
+      "axioms_or_forcing_note": "Independent of ZFC in the literature: true under CH (Dow–Hart 2001), false under OCA (Dow–Hart 2008).",
+      "status_notes": "Half solved: true under CH, since every continuum image of ℕ* then has weight at most ℵ₁ and every continuum of that weight is a continuous image of ℍ* (Dow and Hart, Trans. Amer. Math. Soc. 353 (2001), 1819–1838). The negation is consistent in the literature: under OCA there is a separable continuum that is not a continuous image of ℍ* (Dow and Hart, A separable non-remainder of ℍ, Proc. Amer. Math. Soc. 136 (2008), 4057–4063, arXiv:0708.0838). That half remains to be formalised.",
       "rank": 1308,
       "id": "TBE-OP-1308"
     },
@@ -76778,8 +76778,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 14 (Farah), Section 4, p. 138",
-      "axioms_or_forcing_note": "Under CH, every at-most-two-to-one continuous Hausdorff image of N* is homeomorphic to N* by Parovicenko's theorem; open in ZFC.",
-      "status_notes": "True under CH; open in ZFC (Farah Ch. 14, Section 4). Lean statement and prose corrected on 2026-12-09: strengthened fiber size from <= 2 to = 2 (exact two-to-one), matching Farah Ch. 14, Section 4, p. 138 (at-most-two-to-one is refuted in ZFC by a one-pair quotient).",
+      "axioms_or_forcing_note": "Independent of ZFC in the literature: true under CH (Dow–Techanie 2005), consistently false (Dow–Shelah 2009).",
+      "status_notes": "Half solved: true under CH (Dow and Techanie, Fund. Math. 186 (2005), 177–192). The negation is consistent in the literature (Dow and Shelah, More on tie-points and homeomorphism in N*, Fund. Math. 203 (2009), 191–210, arXiv:0711.3038, Corollary 1.1). That half remains to be formalised. Farah (Ch. 14, Section 4, p. 138) recorded it as unknown in 2007. Lean statement and prose corrected on 2026-12-09: strengthened fibre size from <= 2 to = 2 (exact two-to-one), matching Farah; the at-most-two-to-one version is refuted in ZFC by a one-pair quotient.",
       "rank": 2597,
       "id": "TBE-OP-2597"
     },
