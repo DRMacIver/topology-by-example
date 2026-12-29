@@ -38,7 +38,7 @@ this stage. -/
 @[expose] def Carries (V : Set ZFSet.{u}) [TransitiveModel V] (R S : ZFSet.{u}) : Prop :=
   Thin V S → ∃ U, Thin V U ∧ (U = ∅ ∨ Uses V U R) ∧ ∃ e ∈ V, Embeds V S e U
 
-private theorem Lists.table (h : Lists M D) (hf : F ∈ fsNicePreorders M.carrier) :
+theorem Lists.table (h : Lists M D) (hf : F ∈ fsNicePreorders M.carrier) :
     ∃ x, (∀ G a b, a ∈ aleph1In M.carrier → b ∈ aleph1In M.carrier →
       (ZFSet.pair a b ∈ fsEvalRel M.carrier F G ↔
         ∃ p ∈ G, ZFSet.pair p (ZFSet.pair a b) ∈ x)) ∧

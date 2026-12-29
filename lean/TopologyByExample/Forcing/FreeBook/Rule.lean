@@ -60,6 +60,9 @@ private theorem uniform_embeds : Uniform.{u} fun V _ ρ ↦ Embeds V (ρ 0) (ρ 
       (∀ α ∈ aleph1In V, ∀ x ∈ aleph1In V, ∀ β ∈ aleph1In V, ∀ y ∈ aleph1In V,
         ZFSet.pair α x ∈ ρ 1 → ZFSet.pair β y ∈ ρ 1 → α ∈ β →
           x ∈ y ∧ (ZFSet.pair α β ∈ ρ 0 → ZFSet.pair x y ∈ ρ 2)) ∧
+      (∀ β ∈ aleph1In V, ∀ y ∈ aleph1In V, ∀ x ∈ aleph1In V,
+        ZFSet.pair β y ∈ ρ 1 → ZFSet.pair x y ∈ ρ 2 →
+          ∃ α ∈ aleph1In V, ZFSet.pair α x ∈ ρ 1 ∧ ZFSet.pair α β ∈ ρ 0) ∧
       (∀ t ∈ V, FinitePartIn V (aleph1In V) t → ∀ γ ∈ aleph1In V,
         ∃ β ∈ aleph1In V, ∃ y ∈ aleph1In V, ZFSet.pair β y ∈ ρ 1 ∧ γ ∈ β ∧ γ ∈ y ∧
           ∀ x ∈ t, ZFSet.pair x y ∉ ρ 2) := by
@@ -68,12 +71,12 @@ private theorem uniform_embeds : Uniform.{u} fun V _ ρ ↦ Embeds V (ρ 0) (ρ 
   apply h.of_iff
   intro V _ ρ _
   constructor
-  · rintro ⟨hs, hf, h, ha⟩
-    refine ⟨hs, hf, fun h1 h2 ↦ ?_, ha⟩
+  · rintro ⟨hs, hf, h, hp, ha⟩
+    refine ⟨hs, hf, fun h1 h2 ↦ ?_, hp, ha⟩
     obtain ⟨hα, hx⟩ := ZFSet.pair_mem_prod.mp (hs h1)
     obtain ⟨hβ, hy⟩ := ZFSet.pair_mem_prod.mp (hs h2)
     exact h _ hα _ hx _ hβ _ hy h1 h2
-  · exact fun e ↦ ⟨e.sub, e.func, fun _ _ _ _ _ _ _ _ ↦ e.step, e.above⟩
+  · exact fun e ↦ ⟨e.sub, e.func, fun _ _ _ _ _ _ _ _ ↦ e.step, e.pull, e.above⟩
 
 theorem uniform_covers : Uniform.{u} fun V _ ρ ↦ Covers V (ρ 0) (ρ 1) (ρ 2) := by
   unfold Covers

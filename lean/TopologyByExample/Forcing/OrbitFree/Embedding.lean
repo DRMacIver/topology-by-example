@@ -52,7 +52,7 @@ embedding, including the extension condition used to read off free sets. -/
 theorem embeds (d : Data V A C j S) (hg : g ∈ Γ) (hgc : g ⊆ C) :
     embedding V A j g ∈ V ∧ Embeds V (apply S g) (embedding V A j g) (amalgam V A C j S) := by
   have he := embedding_mem d.branch d.code (mem_of_mem_finSubsetsIn aleph1In_mem hg)
-  refine ⟨he, ?_, ⟨?_, ?_⟩, ?_, ?_⟩
+  refine ⟨he, ?_, ⟨?_, ?_⟩, ?_, ?_, ?_⟩
   · intro z hz
     obtain ⟨α, ha, x, hx, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hx⟩
@@ -66,6 +66,11 @@ theorem embeds (d : Data V A C j S) (hg : g ∈ Γ) (hgc : g ⊆ C) :
     obtain ⟨hb, hy, rfl⟩ := pair_mem_pairSep.mp hy
     exact ⟨d.inc _ hg _ ha _ hb hl, fun hr ↦ pair_mem_pairSep.mpr
       ⟨hx, hy, g, hg, hgc, α, ha, β, hb, rfl, rfl, hr⟩⟩
+  · intro β hb y _ x _ he hxy
+    obtain rfl := (pair_mem_pairSep.mp he).2.2
+    obtain ⟨α, ha, rfl, hs⟩ := d.pull hg hgc hb hxy
+    have hw := isOrdinal_aleph1In.isTransitive _ hb ha
+    exact ⟨_, hw, pair_mem_pairSep.mpr ⟨hw, d.value _ hg _ hw, rfl⟩, hs⟩
   intro t ht hf γ hγ
   have hp := pre_mem aleph1In_mem he ht
   obtain ⟨β, hb, hl, h⟩ := (d.thin _ hg hgc).above _ hp ((finitePartIn_iff hp).mpr

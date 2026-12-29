@@ -66,7 +66,12 @@ theorem embeds (hg : IsGeneric ((prep hI).lift inc) G) (hr : Ranked I W) (hi : i
   have hw := aleph1In_mem (M := M)
   have ho := isOrdinal_aleph1In (M := M)
   refine ⟨by rw [he]; exact graph_sub, graph_func ho H.coherent,
-    graph_step ho H.coherent hd hj, fun t htm htf γ hγ ↦ ?_⟩
+    graph_step ho H.coherent hd hj, ?_, fun t htm htf γ hγ ↦ ?_⟩
+  · rw [he]
+    intro β _ y _ x _ h hxy
+    obtain ⟨-, -, z, -, rfl, hz⟩ := pair_mem_pairSep.mp h
+    obtain ⟨w, hw, hwx, hs⟩ := pull H.records_sub H.coherent hd hz hxy
+    exact ⟨_, (hd.1 w hw).1, hwx.graph H.records_sub hd, hs⟩
   rw [he] at htf hγ ⊢
   let e := graph W (trace hI G) i
   have hc : pre W e t ∈ F := mem_finSubsetsIn_of_finite hw

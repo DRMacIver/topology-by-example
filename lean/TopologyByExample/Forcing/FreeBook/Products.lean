@@ -40,7 +40,7 @@ In particular all finite sets used in the last condition are absolute. -/
 theorem FreeBranches.Embeds.of_aleph1_eq {V Z : Set ZFSet.{u}} [TransitiveModel V]
     [TransitiveModel Z] {S e U : ZFSet.{u}} (h : FreeBranches.Embeds V S e U)
     (hw : aleph1In Z = aleph1In V) : FreeBranches.Embeds Z S e U := by
-  refine ⟨hw.symm ▸ h.sub, h.func, h.step, fun t ht hf ↦ ?_⟩
+  refine ⟨hw.symm ▸ h.sub, h.func, h.step, by rw [hw]; exact h.pull, fun t ht hf ↦ ?_⟩
   rw [hw] at hf ⊢
   obtain ⟨hs, hfin⟩ := (finitePartIn_iff ht).mp hf
   have hm := mem_of_mem_finSubsetsIn aleph1In_mem
