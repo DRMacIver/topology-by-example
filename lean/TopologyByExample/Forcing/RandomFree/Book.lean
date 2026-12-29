@@ -33,11 +33,12 @@ variable {M : CTM.{u}} {A : ZFSet.{u}} {B : Book M}
 local notation "W" => aleph1In M.carrier
 
 /-- At a stage with ground family `A`, select an order for the proposal `S`. -/
-@[expose] def Request (M : CTM.{u}) (A : ZFSet.{u}) (V : Set ZFSet.{u}) [TransitiveModel V]
-    (R S : ZFSet.{u}) : Prop := Selects V (aleph1In M.carrier) ZFSet.omega A R S
+@[expose] def Request (M : CTM.{u}) (A : ZFSet.{u}) (V : Set ZFSet.{u}) (R S : ZFSet.{u}) : Prop :=
+  Selects V (aleph1In M.carrier) ZFSet.omega A R S
 
 /-- The bookkeeping rule uses one ground model parameter. -/
-theorem companion_formula (ha : A ∈ M.carrier) : Book.CompanionFormula M (Request M A) := by
+theorem companion_formula (ha : A ∈ M.carrier) :
+    Book.CompanionFormula M (fun V _ ↦ Request M A V) := by
   refine ⟨_, pair_mem omega_mem ha,
     fun V _ R S O p ↦ ∃ w a, p = ZFSet.pair w a ∧ Selects V O w a R S,
     TreePoset.Uniform.of_pure (PureFormula.bex_pair 3 (pure_selects 4 1 0 2 3)), ?_⟩
@@ -51,7 +52,7 @@ theorem companion_formula (ha : A ∈ M.carrier) : Book.CompanionFormula M (Requ
 /-- The two properties of the iteration used at later stages. -/
 structure Schedule (M : CTM.{u}) (A : ZFSet.{u}) (B : Book M) : Prop where
   /-- All requests occur arbitrarily late. -/
-  late : B.SchedulesCompanions (Request M A)
+  late : B.SchedulesCompanions (fun V _ ↦ Request M A V)
   /-- Every iterand preserves the unbounded family. -/
   kept : ∀ α, ∀ hα : α ∈ aleph2In M.carrier, ∀ K,
     ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
