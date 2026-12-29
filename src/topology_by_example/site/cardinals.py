@@ -6,8 +6,8 @@ from ..classic_six import Ledger
 from ..content import consistency_covered, space_requirements, witness_only
 
 
-_TREE = ("TBE-OP-11195", "Formalisation problem. Can changing the tree ultrafilters "
-         "give π-weights ℵ₁ and 𝔠 in the same model with ℵ₁ < 𝔠?")
+_TREE = ("TBE-OP-11195", "Changing the tree ultrafilters can "
+         "give π-weights ℵ₁ and 𝔠 in the same model with ℵ₁ < 𝔠.")
 _NOVAK = ("TBE-OP-11197", "Formalisation problem. Can two choices in Novák’s construction "
           "give extent ℵ₀ for the square and the countable power in one case, "
           "and 𝔠 for both in the other?")
