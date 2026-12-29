@@ -96763,8 +96763,8 @@
       ],
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 2.22",
-      "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Dikranjan–Impieri (2013). Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.22): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
+      "axioms_or_forcing_note": "The circle admits such a subgroup in ZFC.",
+      "status_notes": "Yes in ZFC by summability of chord lengths with unit weights. Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.22): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
       "rank": 3309,
       "id": "TBE-OP-3309"
     },
@@ -115497,8 +115497,8 @@
       ],
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 2.20",
-      "axioms_or_forcing_note": "ZFC question; Gabriyelyan proved this when X is not totally disconnected.",
-      "status_notes": "Open for totally disconnected infinite compact metrizable abelian groups.",
+      "axioms_or_forcing_note": "Proved in ZFC. Earlier, Gabriyelyan proved this when X is not totally disconnected.",
+      "status_notes": "Yes in ZFC, including for totally disconnected infinite compact metrizable abelian groups.",
       "rank": 3977,
       "id": "TBE-OP-3983"
     },
@@ -115526,8 +115526,8 @@
       ],
       "source_id": "dikranjan-impieri-2013-borel-characterized-subgroups",
       "locator": "Question 2.21",
-      "axioms_or_forcing_note": "ZFC question; known for T^omega.",
-      "status_notes": "Open in Dikranjan–Impieri (2013). Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.21): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
+      "axioms_or_forcing_note": "The universal assertion fails in ZFC for a compact metrizable Boolean group. The existence result for the countable power of the circle remains valid.",
+      "status_notes": "No in ZFC. For the countable power of the two-element group every Fσ locally quasi-convex Polishable subgroup is characterized. Lean definition IsLocallyQuasiConvexPolishable and statement corrected on 2026-12-09 against Dikranjan–Impieri (arXiv:1309.6228, Eq. (6) & Question 2.21): replaced IsOpen V with V ∈ 𝓝 1, added Injective φ, and conjoined IsFSigma.",
       "rank": 3978,
       "id": "TBE-OP-3984"
     },

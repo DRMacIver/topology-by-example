@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3309
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SummableTests.op3309
+points: 60
+notes: >-
+  On the circle local connectedness allows precise oscillations in the summability
+  construction, with all weights one. Take the bipolar of a small neighborhood in the Polish
+  topology. Powers of signed finite products of the characters force every such product to
+  stay close to one on the bipolar. Choose signs giving each factor nonnegative imaginary
+  part. Each multiplication increases the imaginary part by at least a quarter of the new
+  chord length, so the entire sum of chord lengths is small. This gives a quasi-convex
+  neighborhood base.
