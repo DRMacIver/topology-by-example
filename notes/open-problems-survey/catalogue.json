@@ -83480,7 +83480,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 47, p. 400",
       "axioms_or_forcing_note": "ZFC open; a positive answer for all primes would completely classify weak Bohr-homeomorphism of bounded abelian groups via essential order and p-ranks.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. For p = s = 2 and a sufficiently large index set, even a continuous injection from the first group to the second is impossible. A partition argument reduces this to the obstruction in TBE-OP-0899.",
       "rank": 2836,
       "id": "TBE-OP-2836"
     },
