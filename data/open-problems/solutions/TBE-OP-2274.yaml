@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2274
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op2274
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond the Lindelöf function space constructed for TBE-OP-0076 has a square which
+  is not even σ-metacompact. In any proposed σ-point-finite expansion of its uncountable
+  closed discrete family of plane projections, fix one layer and a common basic patch on
+  uncountably many labels. The Luzin property and Lindelöfness give a condensation point of
+  the first coordinates whose large levels are locally constant and unbounded on those
+  labels. Pasting a different projection at each large level gives a point in infinitely
+  many members of that layer. The original regular Lindelöf space is metacompact. The
+  positive consistency direction remains open.

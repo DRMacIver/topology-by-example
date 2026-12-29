@@ -67662,8 +67662,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 55, Problem 6, p. 596",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "OPIT II Ch. 55 Problem 6; weaker conclusion than Arhangel'skii's Problem 6.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "OPIT II Ch. 55 Problem 6; weaker conclusion than Arhangel'skii's Problem 6.Under diamond the example for TBE-OP-0076 has a square which fails even σ-metacompactness.",
       "rank": 2274,
       "id": "TBE-OP-2274"
     },
@@ -91200,8 +91200,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 55, Problem 5, p. 596",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6. TBE-OP-4397, the same question for orthocompactness, is equivalent.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "OPIT II Ch. 55 Problem 5; metacompact analogue of Arhangel'skii's Problem 6. TBE-OP-4397, the same question for orthocompactness, is equivalent.Under diamond the example for TBE-OP-0076 has a square which fails even σ-metacompactness.",
       "rank": 3109,
       "id": "TBE-OP-3109"
     },
@@ -113421,8 +113421,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.14 (general case), p. 549",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "Under diamond the example for TBE-OP-0076 has a square which fails even σ-metacompactness.",
       "rank": 3903,
       "id": "TBE-OP-3909"
     },
@@ -127224,8 +127224,8 @@
       ],
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.5.13 (general case), p. 549",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Negative under diamond. The positive consistency direction remains open.",
+      "status_notes": "Under diamond the example for TBE-OP-0076 has a square which fails even σ-metacompactness.",
       "rank": 4392,
       "id": "TBE-OP-4398"
     },
