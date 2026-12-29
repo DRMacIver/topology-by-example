@@ -737,6 +737,14 @@ For definitions, examples and queries see the [guide to the properties](../notes
   strong Fréchet–Urysohn selection to obtain local second countability.
   `StarLocalCCC` passes from the local to the global countable chain
   condition in star-Lindelöf Gδ spaces.
+  `Operators/LocalCountabilityQuotients` proves invariance of five
+  local countability properties under inducing surjections.
+* `Spaces/LabelledCones`, `ParticularPointLayers` and
+  `RefinedRationalColumns` separate local separability, the local
+  Lindelöf property and σ-locally finite π-bases in spaces with
+  σ-locally finite k-networks. `Slices/SumSeparation` gives the
+  single-failure and maximality criteria for realising combinations
+  of properties by disjoint sums.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart

@@ -3742,6 +3742,7 @@ public import TopologyByExample.Operators.LindelofExtensionMaps
 public import TopologyByExample.Operators.LindelofLeaves
 public import TopologyByExample.Operators.LindelofPrivate
 public import TopologyByExample.Operators.LindelofShared
+public import TopologyByExample.Operators.LocalCountabilityQuotients
 public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.LocallyFinitePiCylinders
 public import TopologyByExample.Operators.LocallyFinitePiExtensions
@@ -3952,6 +3953,7 @@ public import TopologyByExample.Slices.S6.Complete
 public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
+public import TopologyByExample.Slices.SumSeparation
 public import TopologyByExample.Spaces.AlephOneDeletionToronto
 public import TopologyByExample.Spaces.AmalgamBouquetValues
 public import TopologyByExample.Spaces.AntichainStrataBases
@@ -4038,6 +4040,7 @@ public import TopologyByExample.Spaces.IvanovNotLocallyConnected
 public import TopologyByExample.Spaces.JonesChainValues
 public import TopologyByExample.Spaces.KannanResolvable
 public import TopologyByExample.Spaces.KatetovBridgeTree
+public import TopologyByExample.Spaces.LabelledCones
 public import TopologyByExample.Spaces.LambdaPrimeFan
 public import TopologyByExample.Spaces.LambdaPrimeFanCharacter
 public import TopologyByExample.Spaces.LambdaPrimeFanStrict
@@ -4078,6 +4081,7 @@ public import TopologyByExample.Spaces.OrientationWeight
 public import TopologyByExample.Spaces.Orientations
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
 public import TopologyByExample.Spaces.PLots
+public import TopologyByExample.Spaces.ParticularPointLayers
 public import TopologyByExample.Spaces.PixleyRoyDevelopment
 public import TopologyByExample.Spaces.PortBouquetHubs
 public import TopologyByExample.Spaces.PrimeIdealNodec
@@ -4090,6 +4094,7 @@ public import TopologyByExample.Spaces.RationalRealScattered
 public import TopologyByExample.Spaces.RationalTree
 public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
+public import TopologyByExample.Spaces.RefinedRationalColumns
 public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Spaces.RudinManifoldValues
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
