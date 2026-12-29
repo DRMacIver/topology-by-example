@@ -51748,7 +51748,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685",
       "axioms_or_forcing_note": "Large cardinals (Good and Knight proved that a non-CWH MCP space implies a measurable cardinal, and that two measurable cardinals yield such a space).",
-      "status_notes": "Half solved. Good and Knight’s lower bound is formalised here and rules out the example in a model without Grothendieck universes. The unpaid half is a certified model with such a space; Good and Knight construct one from two measurable cardinals, which is not yet formalised here. Whether one measurable cardinal suffices is TBE-OP-11171. Formalization corrected on 2026-12-11 (issue #46): the question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement.",
+      "status_notes": "Independent, relative to a supercompact cardinal. Good and Knight’s lower bound rules out the example in a model without Grothendieck universes. They also construct an example from two measurable cardinals. The example formalised here, a grid with row and column ultrafilters, uses a supercompact cardinal, which is a stronger hypothesis. Whether one measurable cardinal suffices is TBE-OP-11171. Formalization corrected on 2026-12-11 (issue #46): the question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement.",
       "rank": 1709,
       "id": "TBE-OP-1709"
     },
