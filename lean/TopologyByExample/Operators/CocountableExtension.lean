@@ -15,6 +15,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SeparationVariants
 public import Mathlib.Topology.Compactness.SigmaCompact
 import all TopologyByExample.Theorems.PointGames
+import TopologyByExample.Theorems.SaturatedSubspaces
 
 /-!
 # Extensions by uncountably many copies of a space
@@ -459,106 +460,45 @@ theorem kcSpace_iff : KCSpace (CocountableExtension X N) ↔ KCSpace X ∧ KCSpa
 
 /-! ### Compact saturated sets -/
 
-private theorem isSaturated_iff {Y : Type*} [TopologicalSpace Y] {S : Set Y} :
-    IsSaturated S ↔ ∀ x ∈ S, ∀ y, (∀ U, IsOpen U → x ∈ U → y ∈ U) → y ∈ S := by
-  simp only [isSaturated_iff_forall_specLE, specLE_iff_forall_isOpen]
-
-private theorem isSaturated_preimage {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    {f : Y → Z} (hf : Continuous f) {S : Set Z} (hS : IsSaturated S) : IsSaturated (f ⁻¹' S) :=
-  isSaturated_iff.mpr fun _ hx _ hy ↦ isSaturated_iff.mp hS _ hx _ fun _ hU ↦
-    hy _ (hU.preimage hf)
-
-private theorem isSaturated_base {S : Set X} (hS : IsSaturated S) :
-    IsSaturated (base '' S : Set (CocountableExtension X N)) := by
-  refine isSaturated_iff.mpr ?_
-  rintro _ ⟨x, hx, rfl⟩ q hq
-  cases q with
-  | base y =>
-    exact mem_image_of_mem _ (isSaturated_iff.mp hS x hx y fun U hU h ↦
-      base_mem_join.mp (hq _ (isOpen_lift hU) (base_mem_join.mpr h)))
-  | copy j n => simpa using hq _ (isClopen_copy j).1.isOpen_compl (by simp)
-
-private theorem isSaturated_copy (j : Index X) {S : Set N} (hS : IsSaturated S) :
-    IsSaturated (copy j '' S : Set (CocountableExtension X N)) := by
-  refine isSaturated_iff.mpr ?_
-  rintro _ ⟨n, hn, rfl⟩ q hq
-  obtain ⟨m, rfl⟩ : q ∈ range (copy j) :=
-    hq _ (isOpenEmbedding_copy j).isOpen_range (mem_range_self n)
-  exact mem_image_of_mem _ (isSaturated_iff.mp hS n hn m fun U hU h ↦
-    (isOpenEmbedding_copy j).injective.mem_set_image.mp
-      (hq _ ((isOpenEmbedding_copy j).isOpenMap _ hU) (mem_image_of_mem _ h)))
-
-private theorem coherentSpace_of_saturated {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    [CoherentSpace Z] {f : Y → Z} (hf : IsEmbedding f)
-    (hs : ∀ S, IsSaturated S → IsSaturated (f '' S)) : CoherentSpace Y where
-  isCompact_inter K L hK hsK hL hsL := by
-    rw [hf.isCompact_iff, image_inter hf.injective]
-    exact CoherentSpace.isCompact_inter _ _ (hK.image hf.continuous) (hs _ hsK)
-      (hL.image hf.continuous) (hs _ hsL)
-
-private theorem wellFilteredSpace_of_saturated {Y Z : Type*} [TopologicalSpace Y]
-    [TopologicalSpace Z] [WellFilteredSpace Z] {f : Y → Z} (hf : IsEmbedding f)
-    (hs : ∀ S, IsSaturated S → IsSaturated (f '' S)) : WellFilteredSpace Y where
-  exists_subset_of_sInter_subset 𝒦 hne hd hK U hU hsub := by
-    obtain ⟨O, hO, rfl⟩ := hf.isInducing.isOpen_iff.mp hU
-    have hd' : DirectedOn (· ⊇ ·) (image f '' 𝒦) := by
-      rintro _ ⟨K, hK, rfl⟩ _ ⟨L, hL, rfl⟩
-      obtain ⟨M, hM, h1, h2⟩ := hd K hK L hL
-      exact ⟨_, mem_image_of_mem _ hM, image_mono h1, image_mono h2⟩
-    have hz (z) (hz : z ∈ ⋂₀ (image f '' 𝒦)) : z ∈ O := by
-      obtain ⟨K₀, hK₀⟩ := hne
-      obtain ⟨y, -, rfl⟩ := hz _ (mem_image_of_mem _ hK₀)
-      exact hsub fun K hK ↦ hf.injective.mem_set_image.mp (hz _ (mem_image_of_mem _ hK))
-    obtain ⟨_, ⟨K, hK𝒦, rfl⟩, h⟩ := WellFilteredSpace.exists_subset_of_sInter_subset (image f '' 𝒦)
-      (hne.image _) hd' (forall_mem_image.mpr fun K h ↦
-        ⟨(hK K h).1.image hf.continuous, hs _ (hK K h).2⟩) O hO hz
-    exact ⟨K, hK𝒦, image_subset_iff.mp h⟩
+private theorem saturated_range_base :
+    IsSaturated (range (base : X → CocountableExtension X N)) := by
+  apply isSaturated_range_iff.mpr
+  rintro x (y | ⟨j, n⟩) h
+  · exact mem_range_self y
+  · simpa using specLE_iff_forall_isOpen.mp h _ (isClopen_copy j).1.isOpen_compl (by simp)
 
 theorem coherentSpace_iff :
     CoherentSpace (CocountableExtension X N) ↔ CoherentSpace X ∧ CoherentSpace N := by
   have hb := isClosedEmbedding_base (X := X) (N := N)
-  have hc := isClosedEmbedding_copy (X := X) (N := N) (none, Classical.arbitrary I)
-  refine ⟨fun _ ↦ ⟨coherentSpace_of_saturated hb.isEmbedding fun _ ↦ isSaturated_base,
-    coherentSpace_of_saturated hc.isEmbedding fun _ ↦ isSaturated_copy _⟩,
+  have hc := isOpenEmbedding_copy (X := X) (N := N) (none, Classical.arbitrary I)
+  refine ⟨fun _ ↦ ⟨CoherentSpace.of_saturated_range hb.isInducing saturated_range_base,
+    CoherentSpace.of_isOpenEmbedding hc⟩,
     fun ⟨_, _⟩ ↦ ⟨fun K L hK hsK hL hsL ↦ ?_⟩⟩
   obtain ⟨h1, h2, h3⟩ := isCompact_iff.mp hK
   obtain ⟨k1, -, k3⟩ := isCompact_iff.mp hL
   refine isCompact_iff.mpr ⟨?_, h2.subset fun j ⟨n, hn⟩ ↦ ⟨n, hn.1⟩, fun j ↦ ?_⟩
-  · exact CoherentSpace.isCompact_inter _ _ h1 (isSaturated_preimage continuous_base hsK) k1
-      (isSaturated_preimage continuous_base hsL)
-  · exact CoherentSpace.isCompact_inter _ _ (h3 j) (isSaturated_preimage (continuous_copy j) hsK)
-      (k3 j) (isSaturated_preimage (continuous_copy j) hsL)
-
-private theorem exists_trace {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    [WellFilteredSpace Y] {f : Y → Z} (hf : IsClosedEmbedding f) {𝒦 : Set (Set Z)}
-    (hne : 𝒦.Nonempty) (hd : DirectedOn (· ⊇ ·) 𝒦) (hK : ∀ K ∈ 𝒦, IsCompact K ∧ IsSaturated K)
-    {U : Set Z} (hU : IsOpen U) (hsub : ⋂₀ 𝒦 ⊆ U) : ∃ K ∈ 𝒦, f ⁻¹' K ⊆ f ⁻¹' U := by
-  have hd' : DirectedOn (· ⊇ ·) (preimage f '' 𝒦) := by
-    rintro _ ⟨K, hK, rfl⟩ _ ⟨L, hL, rfl⟩
-    obtain ⟨M, hM, h1, h2⟩ := hd K hK L hL
-    exact ⟨_, mem_image_of_mem _ hM, preimage_mono h1, preimage_mono h2⟩
-  obtain ⟨_, ⟨K, hK𝒦, rfl⟩, h⟩ := WellFilteredSpace.exists_subset_of_sInter_subset
-    (preimage f '' 𝒦) (hne.image _) hd' (forall_mem_image.mpr fun K h ↦
-      ⟨hf.isCompact_preimage (hK K h).1,
-      isSaturated_preimage hf.continuous (hK K h).2⟩) _ (hU.preimage hf.continuous) fun y hy ↦
-        hsub fun K hK ↦ hy _ (mem_image_of_mem _ hK)
-  exact ⟨K, hK𝒦, h⟩
+  · exact CoherentSpace.isCompact_inter _ _ h1 (hsK.preimage continuous_base) k1
+      (hsL.preimage continuous_base)
+  · exact CoherentSpace.isCompact_inter _ _ (h3 j) (hsK.preimage (continuous_copy j))
+      (k3 j) (hsL.preimage (continuous_copy j))
 
 theorem wellFilteredSpace_iff :
     WellFilteredSpace (CocountableExtension X N) ↔ WellFilteredSpace X ∧ WellFilteredSpace N := by
   classical
   have hb := isClosedEmbedding_base (X := X) (N := N)
-  have hc := isClosedEmbedding_copy (X := X) (N := N) (none, Classical.arbitrary I)
-  refine ⟨fun _ ↦ ⟨wellFilteredSpace_of_saturated hb.isEmbedding fun _ ↦ isSaturated_base,
-    wellFilteredSpace_of_saturated hc.isEmbedding fun _ ↦ isSaturated_copy _⟩,
+  have hc := isOpenEmbedding_copy (X := X) (N := N) (none, Classical.arbitrary I)
+  refine ⟨fun _ ↦ ⟨WellFilteredSpace.of_saturated_range hb.isInducing saturated_range_base,
+    WellFilteredSpace.of_isOpenEmbedding hc⟩,
     fun ⟨_, _⟩ ↦ ⟨fun 𝒦 hne hd hK U hU hsub ↦ ?_⟩⟩
-  obtain ⟨K₁, hK₁, h₁⟩ := exists_trace isClosedEmbedding_base hne hd hK hU hsub
+  obtain ⟨K₁, hK₁, h₁⟩ :=
+    WellFilteredSpace.exists_preimage_subset isClosedEmbedding_base.isProperMap hne hd hK hU hsub
   have key (F : Finset (Index X)) : ∃ K ∈ 𝒦, K ⊆ K₁ ∧ ∀ j ∈ F, copy j ⁻¹' K ⊆ copy j ⁻¹' U := by
     induction F using Finset.induction with
     | empty => exact ⟨K₁, hK₁, Subset.rfl, by simp⟩
     | insert j F _ ih =>
       obtain ⟨K, hK', hs, hF⟩ := ih
-      obtain ⟨L, hL, hj⟩ := exists_trace (isClosedEmbedding_copy j) hne hd hK hU hsub
+      obtain ⟨L, hL, hj⟩ := WellFilteredSpace.exists_preimage_subset
+        (isClosedEmbedding_copy j).isProperMap hne hd hK hU hsub
       obtain ⟨M, hM, hMK, hML⟩ := hd K hK' L hL
       refine ⟨M, hM, hMK.trans hs, fun i hi ↦ ?_⟩
       rcases Finset.mem_insert.mp hi with rfl | hi
