@@ -6,7 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreeBranches.Embeds
-public import TopologyByExample.Forcing.ProperIteration.Pic
+public import TopologyByExample.Forcing.FreeBranches.Requirement
+import TopologyByExample.Forcing.FreeBranches.RowTests
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.HereditaryRows.FreeCopy
 import TopologyByExample.Forcing.Proper.Closed
@@ -27,7 +28,7 @@ universe u
 
 namespace TopologyByExample.Forcing.FreeBranches
 
-open TransitiveModel FreePoset ProperIteration
+open TransitiveModel FreePoset ProperIteration ProperPreservation
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {S e U : ZFSet.{u}}
 
@@ -90,14 +91,18 @@ private theorem pic (hu : Thin V U) (hr : R ∈ V)
 
 /-- Under CH one poset satisfying the proper isomorphism condition adds an unbounded free set
 for each of the relations embedded in `U`. -/
-theorem successor (N : CTM.{u}) (hc : CHIn N.carrier) {I U : ZFSet.{u}} (_hI : I ∈ N.carrier)
+theorem successor (N : CTM.{u}) (hc : CHIn N.carrier) {I U rows r : ZFSet.{u}}
+    (hrows : rows ∈ N.carrier) (hr' : r ∈ N.carrier) (ha : Admissible N.carrier rows r)
     (hu : Thin N.carrier U) (h : ∀ S ∈ I, ∃ e ∈ N.carrier, Embeds N.carrier S e U) :
-    ∃ Q : ForcingPoset N.carrier, Q.one = ∅ ∧ IsPicIn N.carrier Q ∧
+    ∃ Q : ForcingPoset N.carrier, Q.one = ∅ ∧ IsPicIn N.carrier Q ∧ HasTests N.carrier Q rows r ∧
       ∀ S ∈ I, ∀ G (hg : IsGeneric Q G), ∃ A ∈ (N.extend Q hg).carrier,
         A ⊆ aleph1In N.carrier ∧ (∀ γ ∈ aleph1In N.carrier, ∃ α ∈ A, γ ∈ α) ∧
           ∀ α ∈ A, ∀ β ∈ A, α ∈ β → ZFSet.pair α β ∉ S := by
   obtain ⟨R, hr, hs, c, hcm, hcopy⟩ := hu.exists_isCopy hc
-  refine ⟨order hr hs hcopy, rfl, pic hu hr hs hcm hcopy, ?_⟩
+  refine ⟨order hr hs hcopy, rfl, pic hu hr hs hcm hcopy, ?_, ?_⟩
+  · rcases ha with hdir | ⟨p, hpV, hp, rfl, rfl⟩
+    · exact directedTests rfl hcopy hu hcm hrows hr' hdir
+    exact intervalTests rfl hcopy hu hcm hpV hp
   intro S hS G hg
   obtain ⟨e, he, hemb⟩ := h S hS
   let H := genericSet (order hr hs hcopy) G
