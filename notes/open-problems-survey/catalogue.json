@@ -117726,8 +117726,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section b-7, p. 52",
-      "axioms_or_forcing_note": "Open in ZFC; known under additional cardinal arithmetic hypotheses.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Over GCH add ℵ₄ subsets of ℵ₂, preserving CH and the power of ℵ₁. Equal powers at ℵ₂ and ℵ₃ allow the counterexample.",
+      "status_notes": "Independent. GCH gives equality. A space cleavable over Cantor space can consistently have cardinality ℵ₃ and a dense subset of size ℵ₂ when 2^𝔠 = ℵ₂.",
       "rank": 4056,
       "id": "TBE-OP-4062"
     },
@@ -117754,8 +117754,8 @@
       ],
       "source_id": "encyclopedia-general-topology",
       "locator": "Section b-7, p. 52",
-      "axioms_or_forcing_note": "Open in ZFC; related to tight cardinality bounds for closures in cleavable spaces.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "CH with equal powers at ℵ₁ and ℵ₂ gives a counterexample. GCH implies the bound.",
+      "status_notes": "Independent. GCH gives the bound. Consistently a space of size ℵ₂ cleavable over Cantor space has a dense subset of size continuum, with CH.",
       "rank": 4057,
       "id": "TBE-OP-4063"
     },
