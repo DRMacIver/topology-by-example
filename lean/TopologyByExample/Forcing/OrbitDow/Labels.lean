@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.DowCompacta.Labelling
 public import TopologyByExample.Forcing.DowCompacta.Stages
-public import TopologyByExample.Forcing.OrbitProduct.Action
+public import TopologyByExample.Forcing.OrbitProduct.Values
 
 /-!
 # Shift-invariant labels for neighbourhood orders
@@ -26,65 +26,12 @@ universe u
 
 namespace TopologyByExample.Forcing.OrbitDow
 
-open TransitiveModel DowCompacta Orbit
+open TransitiveModel DowCompacta
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {e : ZFSet.{u}}
 
 local notation "W" => aleph1In V
-local notation "Γ" => finSubsetsIn V W
 local notation "κ" => aleph2In V
-
-private theorem exists_array_values (h : OrbitProduct.Codes V e) :
-    ∃ w ∈ V, apply w ∅ = ∅ ∧ (∀ i ∈ W, ∃ j ∈ W, apply w j = i) ∧
-      ∀ g ∈ Γ, ∀ i ∈ W, apply w (apply (OrbitProduct.shift W Γ e g) i) = apply w i := by
-  classical
-  have hw := aleph1In_mem (M := V)
-  have hΓ := finSubsetsIn_mem hw
-  have h₀ := omega_subset_aleph1In (M := V) ZFSet.omega_zero
-  let P (i t : ZFSet.{u}) := ∀ a ∈ W, a ∈ t ↔ ∃ d ∈ Γ, a ∈ apply (apply e i) d
-  have he := h.mem
-  obtain ⟨w, hm, hf, hp⟩ := exists_selector_of_definable hw (powersetIn_mem hw)
-    (P := P) (by unfold P; zfdef) fun i hi ↦ by
-      have hi' := trans hw hi
-      let t := ZFSet.sep (fun a ↦ ∃ d ∈ Γ, a ∈ apply (apply e i) d) W
-      have ht : t ∈ V := sep_mem_of_definable (by zfdef) hw
-      exact ⟨t, (mem_powersetIn hw).mpr ⟨ht, ZFSet.sep_subset⟩,
-        fun a ha ↦ ZFSet.mem_sep.trans (and_iff_right ha)⟩
-  have iff (i) (hi : i ∈ W) (a) : a ∈ apply w i ↔ ∃ d ∈ Γ, a ∈ apply (apply e i) d := by
-    by_cases ha : a ∈ W
-    · exact hp i hi a ha
-    refine iff_of_false (fun hh ↦ ha (((mem_powersetIn hw).mp (apply_mem_codomain hf hi)).2 hh)) ?_
-    rintro ⟨d, -, hd⟩
-    exact ha (isOrdinal_aleph1In.isTransitive _ (h.value hi d) hd)
-  refine ⟨w, hm, ?_, ?_, ?_⟩
-  · refine ZFSet.ext fun a ↦ iff_of_false ?_ (ZFSet.notMem_empty _)
-    intro ha
-    obtain ⟨d, -, hd⟩ := (iff _ h₀ a).mp ha
-    rw [h.zero, apply_eq_empty_of_notMem_dom (by simp)] at hd
-    exact ZFSet.notMem_empty _ hd
-  · intro i hi
-    let f (d : ZFSet.{u}) := if d = ∅ then i else ∅
-    obtain ⟨j, hj, hv⟩ := h.exists_values (Set.finite_singleton ∅)
-      (by rintro _ rfl; exact empty_mem_finSubsetsIn hw) f
-      (by rintro _ rfl; simpa [f] using hi) (fun d hd ↦ ite_eq_right hd)
-    refine ⟨j, hj, ZFSet.ext fun a ↦ (iff j hj a).trans ⟨?_, fun ha ↦
-      ⟨∅, empty_mem_finSubsetsIn hw, by simpa [hv, f] using ha⟩⟩⟩
-    rintro ⟨d, -, hd⟩
-    rw [hv] at hd
-    unfold f at hd
-    split at hd
-    · exact hd
-    exact (ZFSet.notMem_empty _ hd).elim
-  intro g hg i hi
-  ext a
-  rw [iff _ (apply_mem_codomain (h.func hg) hi), iff _ hi]
-  constructor
-  · rintro ⟨d, hd, ha⟩
-    rw [h.shift_value hg hi hd] at ha
-    exact ⟨_, add_fin hw hd hg, ha⟩
-  rintro ⟨d, hd, ha⟩
-  refine ⟨_, add_fin hw hd hg, ?_⟩
-  rwa [h.shift_value hg hi (add_fin hw hd hg), Orbit.add_right_cancel]
 
 /-- The entire table is invariant, including the codes used to read the history. -/
 @[expose] def Stable (V : Set ZFSet.{u}) [TransitiveModel V] (e v : ZFSet.{u}) : Prop :=
@@ -99,7 +46,7 @@ theorem exists_stable (h : OrbitProduct.Codes V e) :
   have hκ := aleph2In_mem (M := V)
   have hc := codes_mem hκ
   have h₀ := omega_subset_aleph1In (M := V) ZFSet.omega_zero
-  obtain ⟨w, hw', h0, ho, hs⟩ := exists_array_values h
+  obtain ⟨w, hw', -, h0, ho, hs⟩ := h.exists_array_values
   obtain ⟨u, hu, he⟩ := exists_labels V
   let P (d f : ZFSet.{u}) := ∀ i ∈ W,
     Decodes (codes V κ) ∅ (apply u d) (apply w i) (apply f i)
