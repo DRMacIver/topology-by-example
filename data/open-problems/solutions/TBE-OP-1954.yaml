@@ -1,5 +1,5 @@
 problem_id: TBE-OP-1954
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 date: "2026-12-29"
 contributor: "David R. MacIver"
@@ -14,5 +14,10 @@ notes: >-
   countable projections, hence are pseudocompact. Guessed families of finite sums and
   corrections using triangular marker columns make each factor Fréchet–Urysohn. Eventual
   disagreement of pairs on the auxiliary columns defines a sequentially closed set omitting
-  zero with zero in its closure. The product is therefore not sequential. The affirmative
-  consistency direction remains open.
+  zero with zero in its closure. The product is therefore not sequential. Consistent
+  counterexamples were known. Shakhmatov's notes to Problem L8 in Pearl's Problems from
+  Topology Proceedings (2003) report, in a forcing model of MA + ¬CH, dense pseudocompact
+  subgroups G of 2^{ω₁} with Gⁿ hereditarily separable and Fréchet–Urysohn but Gⁿ⁺¹ of
+  uncountable tightness. Then Gⁿ and G are pseudocompact sequential groups with a
+  nonsequential product. The construction here is different and uses ♦. The consistency of
+  the affirmative answer is not settled here.
