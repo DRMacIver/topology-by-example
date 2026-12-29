@@ -88220,8 +88220,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem D10 (part 1), p. 109",
-      "axioms_or_forcing_note": "ZFC (holds under CH; open in ZFC without CH)",
-      "status_notes": "Independent of ZFC. CH gives the implication. After adding ℵ₂ Cohen reals, one Cohen row splits all finite intersections of a cofinal family of basic clopen neighbourhoods chosen inside a decreasing chain. Compactness gives two points in the intersection whenever it is nonempty. The model still has P-points since 𝔡 = 𝔠.",
+      "axioms_or_forcing_note": "Holds under CH; fails after adding ℵ₂ Cohen reals to a model of GCH",
+      "status_notes": "Independent of ZFC. CH gives the implication. After adding ℵ₂ Cohen reals, one Cohen row splits all finite intersections of a cofinal family of basic clopen neighbourhoods chosen inside a decreasing chain. Compactness gives two points in the intersection whenever it is nonempty. The model still has P-points since 𝔡 = 𝔠. Lean statement corrected 2026-12-09 (reported in issue #46): a chain of length c was encoded only as a well-ordered index type of cardinality c, which allows longer order types; every initial segment of the index type now has cardinality less than c.",
       "rank": 3003,
       "id": "TBE-OP-3003"
     },
@@ -99975,7 +99975,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem D10 (part 2), p. 109",
       "axioms_or_forcing_note": "Conditional on MA + not-CH",
-      "status_notes": "Independent relative to a supercompact cardinal. The catalogue asks for the plain homogeneity statement. In the Cohen extension this holds vacuously because there are no chain points. This gives no positive example under MA + ¬CH. The earlier PFA model provides the opposite direction.",
+      "status_notes": "Independent relative to a supercompact cardinal. The catalogue asks for the plain homogeneity statement. In the Cohen extension this holds vacuously because there are no chain points. This gives no positive example under MA + ¬CH. The earlier PFA model provides the opposite direction. Originally posed conditionally on MA + ¬CH; restated 2026-12-14 as the plain statement.",
       "rank": 3424,
       "id": "TBE-OP-3424"
     },

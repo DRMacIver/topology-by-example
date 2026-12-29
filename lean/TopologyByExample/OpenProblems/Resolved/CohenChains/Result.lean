@@ -24,7 +24,7 @@ linear orders.
 
 In the same model P-points exist by Ketonen's theorem. Thus TBE-OP-3003
 fails, while the homogeneity assertion in TBE-OP-3424 holds vacuously.
-The latter leaves the original question under MA and ¬CH open.
+The latter says nothing about homogeneity under MA and ¬CH.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
