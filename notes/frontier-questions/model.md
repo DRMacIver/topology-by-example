@@ -104,10 +104,28 @@ The 18 inconsistent questions cannot pass the satisfiability test.
 The other 966 have 963 distinct closures, all excluded. The independent
 [CaDiCaL check](crosscheck.py) covers both the conflicts and the closures.
 
-The selection file `exclusions.json` adds the satisfiable catalogue
-targets to the pilot holdout. Of 5,507 distinct signed targets, 4,863
-are satisfiable with 4,639 distinct closures. No catalogue target
-contributes a training label.
+The file `exclusions.json` adds the satisfiable catalogue targets with
+two to six conditions to the pilot holdout. Of 5,507 distinct signed
+targets, 4,863 are satisfiable with 4,639 distinct closures. No catalogue
+target contributes a training label.
+
+The mining limit of six conditions suffices for exact matches. It
+does not suffice for implications. A longer question can imply a
+shorter one, and a few conditions can force many others. The `prepare`
+stage of [the search](search.sh) passes `--long-targets` to include
+the generated targets in `extra_pool.json` and the existence questions
+in `kb.json` with seven to fifteen conditions. The two sources give 998
+additional conjunctions. Of these, 936 are satisfiable with 929 distinct
+closures, eight already present among the shorter catalogue targets.
+
+This writes `extended-exclusions.json` with 6,523 distinct satisfiable
+closures across both groups and the pilots. The pinned shortlists and
+first width calculation still use their original inputs. For a selection
+including the longer targets, use `--holdout WORK/extended-exclusions.json`
+from selection through export and the validation draw. Pass
+`--long-targets` to [the independent check](crosscheck.py) to replay
+the additional exclusions, including both directions of implication
+when checking the unpacked archive with `--bundle`.
 
 We also exclude one-way implications. A construction for a stronger
 question would answer a weaker one. Conversely, a refutation of the

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import mmap
 import subprocess
 from pathlib import Path
 
@@ -49,6 +50,32 @@ def satisfiable_targets(queries, closures):
     return keep, len(distinct)
 
 
+def longer_targets(kb, pool, extra):
+    """Recover catalogue conjunctions beyond the mining limit of six signs."""
+    # The pinned export puts this array after hundreds of MB of profiles.
+    # Decode only its tail. The replay separately pins the signed targets.
+    with extra.open("rb") as stream, mmap.mmap(stream.fileno(), 0, access=mmap.ACCESS_READ) as data:
+        offset = data.rfind(b'"excluded_queries":')
+        if offset < 0:
+            raise ValueError("missing catalogue queries in extra pool")
+        generated = json.loads(b"{" + data[offset:])["excluded_queries"]
+    ids = pool["prop_ids"]
+    if ids != [p["id"] for p in kb["properties"]] or len(ids) != len(set(ids)):
+        raise ValueError("catalogue and pool property orders disagree")
+    codes = {pid: 2 * i for i, pid in enumerate(ids)}
+    targets = set()
+    rows = [p["facts"] for p in kb["open_problems"] if p["kind"] == "existence"]
+    for facts in generated + rows:
+        if any(pid not in codes or type(value) is not bool for pid, value in facts):
+            raise ValueError("invalid catalogue condition")
+        q = tuple(sorted({codes[pid] + (not value) for pid, value in facts}))
+        if len(q) >= 2:
+            targets.add(q)
+    if {q for q in targets if len(q) <= 6} != set(map(tuple, pool["excluded_queries"])):
+        raise ValueError("catalogue queries disagree with mining exclusions")
+    return [list(q) for q in sorted(targets) if len(q) > 6]
+
+
 def exclusions(work, binary, name, queries, expected):
     """Keep a separate record of conflicts and closures for the second solver."""
     source, dest = work / f"{name}.json", work / f"{name}-closures.json"
@@ -68,11 +95,14 @@ def exclusions(work, binary, name, queries, expected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path, help="directory containing kb.json, pool.bin and pool.json")
+    parser.add_argument("--long-targets", action="store_true",
+                        help="also prepare extended-exclusions.json using extra_pool.json")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
     work = args.work
+    kb = json.loads((work / "kb.json").read_bytes())
     model, pilots, excluded = prepare(
-        json.loads((work / "kb.json").read_bytes()),
+        kb,
         *(json.loads((HERE / name).read_bytes())
           for name in ("vocabulary.json", "model.json", "holdout.json")),
     )
@@ -87,6 +117,11 @@ def main():
     (work / "holdout.json").write_text(json.dumps(holdout) + "\n")
     policy = {"incomparable_to": holdout + catalogue}
     (work / "exclusions.json").write_text(json.dumps(policy) + "\n")
+    if args.long_targets:
+        queries = longer_targets(kb, pool, work / "extra_pool.json")
+        longer = exclusions(work, args.binary, "long-targets", queries, (998, 936, 929))
+        extended = {"incomparable_to": holdout + catalogue + longer}
+        (work / "extended-exclusions.json").write_text(json.dumps(extended) + "\n")
 
 
 if __name__ == "__main__":

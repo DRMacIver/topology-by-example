@@ -58,7 +58,9 @@ for stage in "$@"; do
             ;;
         prepare)
             (cd "$work" && sha256sum --check -) < "$here/inputs.sha256"
-            "$python" "$here/prepare.py" "$work"
+            # Keep the original exclusion file for the pinned shortlists.
+            # A separate file also covers targets beyond the mining limit.
+            "$python" "$here/prepare.py" "$work" --long-targets
             ;;
         mine)
             mkdir -p "$work/mined"

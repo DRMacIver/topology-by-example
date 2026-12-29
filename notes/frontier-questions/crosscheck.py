@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter, defaultdict
 from fractions import Fraction
+import hashlib
 from itertools import combinations
 import json
 import math
@@ -11,6 +12,9 @@ import subprocess
 import tempfile
 
 from pysat.solvers import Cadical195
+
+# Independently enumerated from the pinned open problems and generated targets.
+LONG_TARGETS_SHA256 = "c6361c80dc3bc1dcdc709f03db397563134eb79e06c876040d06e964b8fef83e"
 
 
 def dimacs(lit):
@@ -188,13 +192,14 @@ def sharing_bound(closures):
     return sum(degrees) // 2, len(groups)
 
 
-def check_release(work, bundle, binary, pool, solver, held_out):
+def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=False):
     """Use the unpacked archive and rebuilt pool, without any screening files."""
     ids = pool["prop_ids"]
     model = read(work / "scoring.json")
+    policy = work / ("extended-exclusions.json" if long_targets else "exclusions.json")
     scores = json.loads(subprocess.check_output([
         binary, "score-release", "--dir", bundle, "--pool", work / "pool.bin",
-        "--model-json", work / "scoring.json", "--holdout", work / "exclusions.json",
+        "--model-json", work / "scoring.json", "--holdout", policy,
     ]))
     codes = {prefix + pid: 2 * i + sign for i, pid in enumerate(ids)
              for sign, prefix in enumerate(("", "~"))}
@@ -232,7 +237,7 @@ def check_release(work, bundle, binary, pool, solver, held_out):
         triples.update(combinations(props, 3))
         faces.update(combinations(q, len(q) - 1))
         closures.append(cl)
-    other = read(work / "exclusions.json")["incomparable_to"]
+    other = read(policy)["incomparable_to"]
     check_antichain(queries, closures, len(ids), other, held_out)
     print(f"Checked {len(queries)} questions, {sum(map(len, queries))} faces, "
           f"{len(frequencies)} properties, maximum frequency {max(frequencies.values())}, "
@@ -248,11 +253,17 @@ def check_release(work, bundle, binary, pool, solver, held_out):
           f"At most {bound} questions can share a single witness.")
 
 
-def check_exclusions(work, pool, solver):
+def check_exclusions(work, pool, solver, *, long_targets=False):
     """Recover all withheld equivalence classes without trusting the selection file."""
     signed = []
     valid = set()
-    for name, queries in (("pilots", read(work / "pilots.json")), ("catalogue", pool["excluded_queries"])):
+    groups = [("pilots", read(work / "pilots.json")), ("catalogue", pool["excluded_queries"])]
+    if long_targets:
+        data = (work / "long-targets.json").read_bytes()
+        if hashlib.sha256(data).hexdigest() != LONG_TARGETS_SHA256:
+            raise ValueError("long catalogue targets mismatch")
+        groups.append(("long-targets", json.loads(data)))
+    for name, queries in groups:
         results = [closure(solver, q) for q in queries]
         if [None if cl is None else list(cl) for cl in results] != read(work / f"{name}-closures.json"):
             raise ValueError(f"{name} replay mismatch")
@@ -260,12 +271,14 @@ def check_exclusions(work, pool, solver):
         if name == "pilots" and keep != read(work / "holdout.json"):
             raise ValueError("pilot holdout mismatch")
         signed.extend(keep)
+        if name == "catalogue" and {"incomparable_to": signed} != read(work / "exclusions.json"):
+            raise ValueError("combined exclusions mismatch")
         classes = {cl for cl in results if cl is not None}
         valid.update(classes)
         print(f"Checked {len(queries)} entries from {name}, {results.count(None)} inconsistent, "
               f"{len(classes)} distinct satisfiable closures.", flush=True)
-    if {"incomparable_to": signed} != read(work / "exclusions.json"):
-        raise ValueError("combined exclusions mismatch")
+    if long_targets and {"incomparable_to": signed} != read(work / "extended-exclusions.json"):
+        raise ValueError("extended exclusions mismatch")
     return valid
 
 
@@ -307,8 +320,12 @@ def main():
     mode.add_argument("--bundle", type=Path, help="also check this unpacked release directory")
     mode.add_argument("--compare", type=Path, metavar="ARCHIVE",
                       help="compare a release tarball with this library instead of replaying selection")
+    parser.add_argument("--long-targets", action="store_true",
+                        help="include catalogue targets with more than six conditions in the replay")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
+    if args.compare and args.long_targets:
+        parser.error("--long-targets requires a replay on the pinned library")
     work = args.work
     pool = read(work / "pool.json")
     if (not pool["zero_shadow"] or pool["shadow_rule_ids"] or pool["shadow_space_ids"]
@@ -333,9 +350,9 @@ def main():
         if pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]:
             raise ValueError("wrong scoring library")
         check_pilot_inputs(work, pool["prop_ids"], Path(__file__).resolve().parent)
-        valid = check_exclusions(work, pool, solver)
+        valid = check_exclusions(work, pool, solver, long_targets=args.long_targets)
         if args.bundle:
-            check_release(work, args.bundle, args.binary, pool, solver, valid)
+            check_release(work, args.bundle, args.binary, pool, solver, valid, long_targets=args.long_targets)
 
 
 if __name__ == "__main__":

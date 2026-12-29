@@ -107,6 +107,69 @@ def test_replay_includes_catalogue_equivalents_in_addition_to_pilots(tmp_path):
                 check["check_exclusions"](tmp_path, pool, solver)
 
 
+def test_long_catalogue_uses_both_sources_and_checks_the_mining_cutoff(tmp_path):
+    longer = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))["longer_targets"]
+    ids = list("abcdefgh")
+    seven = [[p, True] for p in ids[:7]]
+    six = seven[:6]
+    eight = seven + [["h", False]]
+    pool = {"prop_ids": ids, "excluded_queries": [list(range(0, 12, 2))]}
+    kb = {"properties": [{"id": p} for p in ids], "open_problems": [
+        {"kind": "existence", "facts": eight},
+        {"kind": "existence", "facts": list(reversed(seven))},
+        {"kind": "cell", "facts": [["a", False]]},
+    ]}
+    path = tmp_path / "extra_pool.json"
+    path.write_text(json.dumps({"extra_profiles": [], "excluded_queries": [six + six[:1], seven],
+                                "condition_transfers": []}))
+    assert longer(kb, pool, path) == [list(range(0, 14, 2)), [*range(0, 14, 2), 15]]
+    with pytest.raises(ValueError, match="mining exclusions"):
+        longer(kb, dict(pool, excluded_queries=[]), path)
+    with pytest.raises(ValueError, match="orders"):
+        longer(kb, dict(pool, prop_ids=ids[::-1]), path)
+    for fact in (["a", 1], ["unknown", True]):
+        path.write_text(json.dumps({"excluded_queries": [seven + [fact]]}))
+        with pytest.raises(ValueError, match="invalid catalogue"):
+            longer(kb, pool, path)
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="missing catalogue"):
+        longer(kb, pool, path)
+
+
+def test_extended_replay_preserves_shortlists_and_checks_both_directions(tmp_path, monkeypatch):
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    replay = check["check_exclusions"]
+    long = list(range(0, 14, 2))
+    pool = {"excluded_queries": [[14, 16]]}
+    short = [[18, 20], [14, 16]]
+    for name, data in {
+        "pilots": short[:1], "pilots-closures": short[:1], "holdout": short[:1],
+        "catalogue-closures": short[1:], "exclusions": {"incomparable_to": short},
+        "long-targets": [long], "long-targets-closures": [long],
+        "extended-exclusions": {"incomparable_to": [*short, long]},
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    digest = hashlib.sha256((tmp_path / "long-targets.json").read_bytes()).hexdigest()
+    monkeypatch.setitem(replay.__globals__, "LONG_TARGETS_SHA256", digest)
+    # A single positive sign on the last variable forces the whole long target.
+    with Cadical195(bootstrap_with=[[-12, i] for i in range(1, 8)]) as solver:
+        assert len(replay(tmp_path, pool, solver)) == 2
+        extended = replay(tmp_path, pool, solver, long_targets=True)
+        assert extended == set(map(tuple, [*short, long]))
+        for question, match in [([0, 2, 4], "target implies"), ([22], "implies a held-out")]:
+            cl = check["closure"](solver, question)
+            with pytest.raises(ValueError, match=match):
+                check["check_antichain"]([question], [cl], 12, [*short, long], extended)
+        (tmp_path / "extended-exclusions.json").write_text(json.dumps({"incomparable_to": short}))
+        with pytest.raises(ValueError, match="extended exclusions"):
+            replay(tmp_path, pool, solver, long_targets=True)
+        (tmp_path / "long-targets.json").write_text("[]")
+        with pytest.raises(ValueError, match="long catalogue"):
+            replay(tmp_path, pool, solver, long_targets=True)
+
+
 def test_near_witness_similarity_checks_every_relevant_pair():
     from fractions import Fraction
 
