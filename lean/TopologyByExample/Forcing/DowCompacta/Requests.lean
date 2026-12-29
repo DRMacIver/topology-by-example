@@ -33,7 +33,7 @@ variable {M : CTM.{u}} {p : Plan M.carrier} {b : Book M} {G : Set ZFSet.{u}}
 
 namespace Along
 
-variable (s : Along p b G N (aleph2In M.carrier))
+variable (s : Along p.toLayout b G N (aleph2In M.carrier))
 
 include s
 
@@ -66,7 +66,7 @@ theorem late (hz : Z ∈ (N (aleph2In M.carrier)).carrier)
 
 theorem requested (hD : D ∈ (N (aleph2In M.carrier)).carrier) (hs : D ⊆ aleph2In M.carrier)
     (hc : IsCountableIn (N (aleph2In M.carrier)).carrier D) (hne : ∃ x, x ∈ D) :
-    ∃ d ∈ aleph2In M.carrier, d ∈ p.block ∧ request M p G d = D := by
+    ∃ d ∈ aleph2In M.carrier, d ∈ p.block ∧ request M p.toLayout G d = D := by
   have hw := hasInjectionIn_trans hD omega_mem aleph1In_mem hc
     (hasInjectionIn_of_subset omega_mem omega_subset_aleph1In)
   obtain ⟨δ, hδ, hsδ⟩ := exists_bound_of_hasInjectionIn_aleph1_aleph2 hD

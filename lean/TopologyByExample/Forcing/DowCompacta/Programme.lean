@@ -28,10 +28,14 @@ open TransitiveModel
 
 variable {M : CTM.{u}}
 
+/-- The instructions at a single stage, on the given list of names. -/
+def Follows (p : Layout M.carrier) (b : Book M) (d : ZFSet.{u}) (hd : d ∈ aleph2In M.carrier) :
+    Prop :=
+  d ∉ p.free → Instructions p.v p.block p.m b (apply p.raw d) (apply b.f d) d hd
+
 /-- The iteration satisfies the plan at all neighbourhood stages. -/
 def Runs (p : Plan M.carrier) (b : Book M) : Prop :=
-  ∀ d, ∀ hd : d ∈ aleph2In M.carrier, d ∉ p.free →
-    Instructions p.v p.block p.m b (apply p.raw d) (apply b.f d) d hd
+  ∀ d, ∀ hd : d ∈ aleph2In M.carrier, Follows p.toLayout b d hd
 
 theorem Plan.exists_run (p : Plan M.carrier) {L : Book.Rule M} (h : L.Followable) :
     ∃ b : Book M, Runs p b ∧ ∀ d, ∀ hd : d ∈ aleph2In M.carrier, d ∈ p.free →

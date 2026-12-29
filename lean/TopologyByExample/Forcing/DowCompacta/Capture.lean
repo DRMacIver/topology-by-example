@@ -52,7 +52,7 @@ private theorem uncovered_of_not_captured (ha : a ∈ V) (hD : D ∈ U) (hs : a 
   obtain ⟨x, hx, hxt⟩ := ht'
   exact Set.mem_iUnion₂.mpr ⟨x, hx, htd, (he _ (hsub hx) _ (ht htd)).mp hxt⟩
 
-variable {M : CTM.{u}} {p : Plan M.carrier} {b : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {p : Layout M.carrier} {b : Book M} {G : Set ZFSet.{u}}
   {N : ZFSet.{u} → CTM.{u}}
 
 namespace Along

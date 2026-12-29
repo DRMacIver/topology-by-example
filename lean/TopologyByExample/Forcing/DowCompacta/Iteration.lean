@@ -33,24 +33,24 @@ open TransitiveModel
 variable {M : CTM.{u}}
 
 /-- The relation up to a stage as read from the ambient filter. -/
-def history (M : CTM.{u}) (p : Plan M.carrier) (G : Set ZFSet.{u}) (a : ZFSet.{u}) :=
+def history (M : CTM.{u}) (p : Layout M.carrier) (G : Set ZFSet.{u}) (a : ZFSet.{u}) :=
   square (aleph1In M.carrier) p.v p.block (cut (fsFrame M.carrier) G a) a
 
 /-- The set named for the stage, interpreted in the intermediate extension. -/
-def request (M : CTM.{u}) (p : Plan M.carrier) (G : Set ZFSet.{u}) (a : ZFSet.{u}) :=
+def request (M : CTM.{u}) (p : Layout M.carrier) (G : Set ZFSet.{u}) (a : ZFSet.{u}) :=
   targets a (apply p.v (apply p.m a))
     ((fsFrame M.carrier).eval (apply p.raw a) (cut (fsFrame M.carrier) G a))
 
 /-- An initial segment where the prescribed names are good. -/
-structure Along (p : Plan M.carrier) (b : Book M) (G : Set ZFSet.{u})
+structure Along (p : Layout M.carrier) (b : Book M) (G : Set ZFSet.{u})
     (N : ZFSet.{u} → CTM.{u}) (d : ZFSet.{u}) : Prop where
   levels : Levels (fsFrame M.carrier) b.mem b.func G N d
-  runs : Runs p b
+  runs : ∀ a ∈ d, ∀ ha : a ∈ aleph2In M.carrier, Follows p b a ha
   accepted : ∀ a ∈ d, a ∉ p.free → b.Good a
 
 namespace Along
 
-variable {p : Plan M.carrier} {b : Book M} {G : Set ZFSet.{u}} {N : ZFSet.{u} → CTM.{u}}
+variable {p : Layout M.carrier} {b : Book M} {G : Set ZFSet.{u}} {N : ZFSet.{u} → CTM.{u}}
   {d a : ZFSet.{u}} (s : Along p b G N d)
 
 include s
@@ -87,7 +87,7 @@ theorem rule (ha : a ∈ d) (hn : a ∉ p.free) :
   have ha' := ZFSet.mem_insert_of_mem d ha
   dsimp only
   rw [s.levels.ext _ ha', s.levels.filter_eq ha']
-  exact s.runs _ (s.levels.lt ha) hn _ (s.levels.gen a ha')
+  exact s.runs _ ha (s.levels.lt ha) hn _ (s.levels.gen a ha')
 
 theorem blocks (ha : a ∈ d) (hB : a ∈ p.block) :
     let ha' := ZFSet.mem_insert_of_mem d ha
