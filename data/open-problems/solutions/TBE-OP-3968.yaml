@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3968
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TailCommutators.op3968
+points: 60
+notes: >-
+  Take the restricted direct product of countably many copies of S₃. Partial products of a
+  nonidentity coordinate commutator have no limit in the group, since the pointwise limit
+  has infinite support. Under every abstract homomorphism to a countably compact Hausdorff
+  group they converge. Two rounds of finite right approximation allow tail elements to be
+  adjusted into a small neighbourhood without changing their commutator, using disjoint
+  supports. Thus tail commutators have arbitrarily small image. Countable compactness gives
+  convergence. Applying this to the inverse bijection followed by each coordinate projection
+  contradicts closedness and continuity. This countable example works in ZFC, including
+  under MA.
