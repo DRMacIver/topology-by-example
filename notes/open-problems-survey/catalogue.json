@@ -22900,7 +22900,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 51, p. 401",
       "axioms_or_forcing_note": "Refines van Douwen's Bohr homeomorphism problem (solved negatively by Kunen and Dikranjan-Watson).",
-      "status_notes": "Yes in ZFC. The infinite successive quotients of the p-torsion filtration have the same cardinalities under a Bohr homeomorphism. The corresponding finite-index subgroups can be chosen isomorphic.",
+      "status_notes": "Yes in ZFC. The infinite successive quotients of the p-torsion filtration have the same cardinalities under a Bohr homeomorphism. Matching these layers up to finite errors gives isomorphic finite-index subgroups.",
       "rank": 690,
       "id": "TBE-OP-0690"
     },
@@ -46963,7 +46963,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 49(i), p. 401",
-      "axioms_or_forcing_note": "ZFC open; the two groups are weakly isomorphic (hence weakly Bohr-homeomorphic) yet not almost isomorphic.",
+      "axioms_or_forcing_note": "Refuted in ZFC; the two groups are weakly isomorphic (hence weakly Bohr-homeomorphic) yet not almost isomorphic.",
       "status_notes": "No. A Bohr homeomorphism would exhibit the infinite Boolean factor as a continuous retract of the countable sum of cyclic groups of order four. Local restrictions on the images of torsion and multiples rule this out.",
       "rank": 1540,
       "id": "TBE-OP-1540"
@@ -58959,7 +58959,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 50, p. 401",
-      "axioms_or_forcing_note": "ZFC open; an affirmative answer implies weak Bohr-homeomorphism coincides with weak isomorphism on bounded abelian groups.",
+      "axioms_or_forcing_note": "Proved in ZFC. Hence weak Bohr-homeomorphism coincides with weak isomorphism on bounded abelian groups.",
       "status_notes": "Yes in ZFC, even for continuous injections. The p-torsion filtration gives a homomorphism with finite kernel, which is injective on a finite-index subgroup.",
       "rank": 1964,
       "id": "TBE-OP-1964"
@@ -71249,7 +71249,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 49(ii), p. 401",
-      "axioms_or_forcing_note": "ZFC open; holds for bounded abelian groups of square-free essential order.",
+      "axioms_or_forcing_note": "Refuted in ZFC; holds for bounded abelian groups of square-free essential order.",
       "status_notes": "No. The bounded abelian groups of TBE-OP-1540 embed algebraically into each other, giving mutual Bohr embeddings, but their Bohr spaces are not homeomorphic.",
       "rank": 2402,
       "id": "TBE-OP-2402"
@@ -83491,7 +83491,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 47, p. 400",
       "axioms_or_forcing_note": "Refuted in ZFC. Essential order and p-ranks therefore do not classify bounded abelian groups up to weak Bohr-homeomorphism.",
-      "status_notes": "No. For p = s = 2 and a sufficiently large index set, even a continuous injection from the first group to the second is impossible. A partition argument reduces this to the obstruction in TBE-OP-0899. The source asks about each cardinal, prime and exponent, and whether the answer can depend on the prime; this refutes only the uniform statement and does not treat odd primes. For p = s = 2 the argument for TBE-OP-1965 covers every uncountable cardinal.",
+      "status_notes": "No. For p = s = 2 and a sufficiently large index set, even a continuous injection from the first group to the second is impossible. A partition argument reduces this to the obstruction in TBE-OP-0899. The source asks about each cardinal, prime and exponent, and whether the answer can depend on the prime; the Lean theorem here refutes only the uniform statement. The inequality of TBE-OP-3266 gives a negative answer for every uncountable cardinal, every prime and every s > 1. For kappa = omega the groups embed algebraically in each other, so the answer is yes, and it never depends on the prime.",
       "rank": 2836,
       "id": "TBE-OP-2836"
     },
@@ -95547,8 +95547,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 48, p. 401",
-      "axioms_or_forcing_note": "ZFC open; a positive answer yields a strong negative answer to Questions 46 and 47.",
-      "status_notes": "Open in general. For p = k = 2 and lambda = omega the inequality holds, by the obstruction proved for TBE-OP-1965.",
+      "axioms_or_forcing_note": "Proved in ZFC; this gives a strong negative answer to Questions 46 and 47.",
+      "status_notes": "Yes in ZFC, even for continuous injections. Between bounded abelian groups with their Bohr topologies, a continuous injection cannot decrease the cardinality of an infinite subgroup of q-multiples. Taking q = p^(k−1) gives the inequality.",
       "rank": 3266,
       "id": "TBE-OP-3266"
     },
