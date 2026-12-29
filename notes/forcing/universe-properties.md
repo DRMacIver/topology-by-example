@@ -399,7 +399,7 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 47,640 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 47,360 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
 For each further property, a profile can force a sign, admit witnesses of both
@@ -460,7 +460,7 @@ tower number profile with a Souslin tree.
 Including drafts checked by a second reader brings the total to 996.
 
 A combination of all 27 properties needs all its values in one model.
-Twenty-three of the 47,640 allowed assignments are realised in this sense in Lean.
+Twenty-three of the 47,360 allowed assignments are realised in this sense in Lean.
 Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
 in which B fails.
 The [minimum clause basis](topological-models/basis.md) describes the current

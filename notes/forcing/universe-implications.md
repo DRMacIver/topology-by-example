@@ -57,7 +57,7 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Mp | Me |
 | Al | Hu, ~Mp |
 
-There are 83 exclusions of three signed properties for which no pair is already
+There are 85 exclusions of three signed properties for which no pair is already
 excluded. In 24 of these every pair is witnessed using Lean. The drafts add no
 further such cases. Four exclusions concern only the fourteen further properties.
 Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
@@ -78,12 +78,12 @@ the pairs need not give a model of the triple.
 | First evidence | Triples |
 |---|---:|
 | Excluded by a pair | 3,592 |
-| Excluded with every pair allowed | 83 |
+| Excluded with every pair allowed | 85 |
 | Witnessed in Lean | 17,365 |
 | Ordinary model arguments | 0 |
 | Drafts checked by a second reader | 103 |
 | Drafts awaiting a second reading | 87 |
-| Unwitnessed, with at least one unwitnessed pair | 1,317 |
+| Unwitnessed, with at least one unwitnessed pair | 1,315 |
 | Unwitnessed, with every pair witnessed | 853 |
 
 The last line is where to look for questions specific to triples. In 730
@@ -167,7 +167,8 @@ gives $F ∧ Hu ⇒ ¬UC$, and $¬UC ⇒ Hp$ applies. When $\mathfrak b=\aleph_1
 allows an unbounded scale to take the place of this prediction argument.
 The two steps removed 5,460 and 1,792 assignments respectively, leaving
 47,964. The [countable spread argument](topological-models/conditional.md#separability-and-countable-spread)
-then removed 324 more, leaving **47,640**.
+then removed 324 more, leaving 47,640. At [large tower number](topological-models/conditional.md#large-tower-number)
+$A ⇒ B$ rules out another 280 assignments. This leaves **47,360**.
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
 have the same Lean countermodel.** The
@@ -185,7 +186,7 @@ in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $M ∧ ¬F ⇒ ¬Mp$ | 13,128 |
+| $M ∧ ¬F ⇒ ¬Mp$ | 13,008 |
 | $¬A ∧ Tr ⇒ F$ | 12,376 |
 | $¬N ∧ B ⇒ F$ | 11,930 |
 | $M ∧ B ⇒ ¬V$ | 10,726 |
@@ -208,14 +209,14 @@ for $\mathfrak c=\aleph_2$.
 
 | Assumption | Allowed assignments to the 27 properties |
 |---|---:|
-| $S2$ | 37,582 |
-| $¬P2$ | 43,980 |
-| $S2 ∧ ¬P2$ | 37,302 |
-| $C2$ | 23,574 |
+| $S2$ | 37,442 |
+| $¬P2$ | 43,820 |
+| $S2 ∧ ¬P2$ | 37,202 |
+| $C2$ | 23,534 |
 
-Thus 10,058 assignments require $\mathfrak s>\aleph_2$, and 3,660 require
-$P2$. Comparing the two sets of assignments gives 3,380 requiring both.
-For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
+Thus 9,918 assignments require $\mathfrak s>\aleph_2$, and 3,540 require
+$P2$. Comparing the two sets of assignments gives 3,300 requiring both.
+For example all 240 assignments with $C,T,V$ require both, since $S2,P2$
 would contradict $T$. All 4,104 with $I,Al$ require large splitting number,
 with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless

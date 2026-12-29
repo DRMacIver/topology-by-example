@@ -222,6 +222,9 @@ Assume $A$ and suppose a sequence in a completely normal compact
 Hausdorff space has no convergent subsequence. Then its closure
 $K$ is a separable completely normal compactum. It cannot be countably
 tight, since $A$ would make it sequential and hence sequentially compact.
+Consequently $\mathfrak t=\aleph_1$ by the
+[subsequence argument](conditional.md#large-tower-number). Also $J$
+fails, so there is an uncountable $Q$-set and $2^{\aleph_1}=\mathfrak c$.
 
 In fact $K$ [cannot be Moscow](../../../lean/TopologyByExample/Theorems/CountableSpread/Moscow.lean).
 This means some point in the closure of an open set belongs to no

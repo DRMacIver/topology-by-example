@@ -114,31 +114,32 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 983 of the 1,414 questions.
-Of these, 599 follow from the rules and 384 have models of both signs. All 983
-are settled without large cardinals.
-Including drafts checked by a second reader gives 995.
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 988 of the 1,414 questions.
+Of these, 599 follow from the rules and 389 have models of both signs. The
+positive witness for A with large tower number and a Souslin tree uses a supercompact
+cardinal. The other 987 answers need none. Including drafts checked by a second reader gives 996.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
 The [terminal path model](forcing/topological-models/terminal-paths.md) gives A with ¬N under GCH.
 The [larger continuum version](forcing/topological-models/higher-paths.md) gives K with ¬N.
 The [conditional implications](forcing/topological-models/conditional.md) include $T ⇒ J$
-when $𝔟=ℵ₁$ and $Hp ⇒ J$ with a Souslin tree. Under GCH five properties remain
+when $𝔟=ℵ₁$, $Hp ⇒ J$ with a Souslin tree and $A ⇒ B$ when $𝔱>ℵ₁$.
+Under GCH five properties remain
 variable. Of their twenty implications, two follow and eighteen have countermodels.
 The same answers hold under CH. [Countable spread](forcing/topological-models/conditional.md#separability-and-countable-spread)
 gives $K ∧ L ⇒ B$ when $2^{\aleph_1}>\mathfrak c$.
 The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,276
 refutations from the Lean results, leaving 43 gaps up to contraposition.
 Of these, 37 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 883 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 853 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
 give $Hp ∧ ¬M ⇒ E$. [First-countable separation](forcing/topological-models/first-countable.md)
-gives $F ⇒ Hp$. Of 47,640 allowed assignments, 10,058 require splitting number above $\aleph_2$.
+gives $F ⇒ Hp$. Of 47,360 allowed assignments, 9,918 require splitting number above $\aleph_2$.
 Twenty-three assignments have a single model witnessing all 27 signs.
 [Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
 give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
@@ -167,7 +168,7 @@ gives the other sign of Tr for the Hechler profile with a Q-set and a Souslin tr
 give a complete assignment with Tr, F and ¬B.
 [Labelled crossing with an NSV tower](forcing/topological-models/handoff.md#b-without-j)
 gives B with ¬J under Martin's axiom.
-For 277 of the remaining questions one sign is witnessed. For 154 neither sign is known.
+For 276 of the remaining questions one sign is witnessed. For 150 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces

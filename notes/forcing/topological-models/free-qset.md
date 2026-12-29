@@ -204,4 +204,37 @@ set is the same on both sides. But the two versions of $r_\xi$ are
 [eventually complementary](../../../lean/TopologyByExample/Forcing/FreeQSet/Opposite.lean),
 a contradiction.
 
+## Why the stronger splitting property fails
+
+In this model supported splitting ($LS$) fails. In fact,
+[the support condition](../../../lean/TopologyByExample/Theorems/SplittingCompacta/Supports.lean)
+on the first differences of countable relations already rules out
+uncountable $Q$-sets when $\mathfrak b>\aleph_1$.
+
+Suppose otherwise and choose distinct points $x_\xi$ of a $Q$-set in
+Cantor space for $\xi<\omega_1$. Write the bits of $x_\xi$ in the odd
+places of one row, leaving the even places zero. Choose distinct
+indices $i_\xi$ for splitting reals, each outside the countable
+support of its row. Choose an infinite side $a_\xi$ of each real,
+either the real or its complement.
+
+By [continuous reading on a small Q-set](../../../lean/TopologyByExample/Theorems/RothbergerQSet.lean)
+there are continuous tests $g_n$ on Cantor space such that for each $\xi$,
+eventually $g_n(x_\xi)=1$ exactly when $n\in a_\xi$. The tests have
+discrete range. At each $x_\xi$ choose a length sufficient to determine
+$g_n$ there. Since $\aleph_1<\mathfrak b$, a strictly increasing sequence
+$d(n)$ of lengths eventually suffices at each $x_\xi$.
+
+Two common countable relations now [read these tests](../../../lean/TopologyByExample/Theorems/UniverseProperties/FirstDifferences.lean).
+One maps $2d(n)$ to $n$. In the other, for each $n$ and each point $y$
+of a fixed countable dense set, write the odd bits of the row for $y$
+and put a marker at $2d(n)$ if $g_n(y)=1$. A first disagreement with
+the row for $x_\xi$ at $2d(n)$ occurs precisely for a marked row whose
+point shares the first $d(n)$ bits with $x_\xi$. For large $n$ such a
+row exists exactly when $n\in a_\xi$.
+
+Choose $i_\xi$ outside the supports of both common relations. Its
+real would have to split a set differing only finitely from $a_\xi$,
+[an impossibility](../../../lean/TopologyByExample/Theorems/UniverseProperties/SupportedSplittingQSet.lean).
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

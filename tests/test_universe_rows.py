@@ -539,7 +539,7 @@ def test_projected_basis(tables, capsys):
     for names, sizes, count in (
         (u.exact, {2: 46}, 18),
         (tool.studied(u, True), {2: 3, 3: 4}, 6),
-        (u.properties, {2: 85, 3: 83, 4: 54, 5: 1}, 49),
+        (u.properties, {2: 85, 3: 85, 4: 54, 5: 1}, 50),
     ):
         result = basis(u, names)
         assert Counter(map(len, result.primes)) == sizes
@@ -554,11 +554,11 @@ def test_projected_basis(tables, capsys):
     }
     assert tool.main(["basis", "--csv"], tables) == 0
     rows = list(csv.DictReader(StringIO(capsys.readouterr().out)))
-    assert len(rows) == 223
-    assert sum(row["in_basis"] == "true" for row in rows) == 49
+    assert len(rows) == 225
+    assert sum(row["in_basis"] == "true" for row in rows) == 50
     for c in result.clauses:
         if len(c) == 4:
-            # Each of the three four-literal clauses is essential even among all 223 primes.
+            # Each of the three four-literal clauses is essential even among all 225 primes.
             rest = [list(map(u.number, other)) for other in result.primes if other != c]
             with Solver(bootstrap_with=rest) as solver:
                 assert solver.solve(assumptions=list(map(u.number, negate(c))))
@@ -681,7 +681,8 @@ def test_matrix_proofs(tables):
     out = StringIO()
     pair_table.write_conditions(out, as_csv=True)
     conditions = list(csv.DictReader(StringIO(out.getvalue())))
-    assert len(conditions) == 18
+    assert len(conditions) == 20
+    missing = set()
     for r in conditions:
         p, q = r["premise"], r["conclusion"]
         assumed = dict(u.literals(r["assumed"]))
@@ -689,7 +690,11 @@ def test_matrix_proofs(tables):
         assert pair_table.status[p, q] == r["unconditional"] != "implied"
         replay(assumed | {p: True}, r["rules"], {q: True})
         assert u.witnesses((assumed | {p: True}).items())
-        assert u.witnesses((assumed | {q: False}).items())
+        negative = (assumed | {q: False}).items()
+        if not u.witnesses(negative):
+            assert u.allows(negative)
+            missing.add((r["assumed"], p, q))
+    assert missing == {("C", "A", "B"), ("Co", "A", "B")}
 
     for condition in ("CH", "GCH", "~Hu, ~O", "TC"):
         assumed = dict(u.literals(condition))
@@ -1148,7 +1153,7 @@ def test_signed_universe_table(tables):
         ("refuted", "checked"): 2,
         ("refuted", "paper"): 4, ("undetermined", ""): 37,
     }
-    assert len(triples) == 83
+    assert len(triples) == 85
     assert all(f.level == "lean" for f in triples.values())
     assert {tool.implication(negate(p)) for p in triples
             if all(n not in u.exact for n, _ in p)} == {
@@ -1192,9 +1197,9 @@ def test_signed_universe_table(tables):
     assert (failure.status, failure.level) == ("refuted", "lean")
     assert u.realised[failure.evidence]["B"] and not u.realised[failure.evidence]["Tr"]
     lean = Universe("lean", tables)
-    assert lean.count(names=lean.properties) == 47640
-    assert lean.count(lean.literals("S2"), lean.properties) == 37582
-    assert lean.count(lean.literals("~P2"), lean.properties) == 43980
+    assert lean.count(names=lean.properties) == 47360
+    assert lean.count(lean.literals("S2"), lean.properties) == 37442
+    assert lean.count(lean.literals("~P2"), lean.properties) == 43820
     assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
     assert lean.close({"M": False})["LP"]
     assert lean.close({"CL": True})["LC"]
@@ -1205,6 +1210,10 @@ def test_signed_universe_table(tables):
     assert lean.close({"F": True})["Hp"]
     assert lean.close({"K": True, "L": True})["SZ"]
     assert lean.close({"K": True, "L": True, "X": True})["B"]
+    assert lean.close({"C": True, "SA": True})["B"]
+    assert lean.close({"C": True, "A": True})["B"]
+    assert lean.close({"LS": True, "Hu": True})["E"]
+    assert lean.allows(lean.literals("C, A, ~J"))
     for model, small_s, small_b in (
         ("exists_joint", False, False),
         ("exists_filterMiller_joint", False, True),
@@ -1237,7 +1246,7 @@ def test_signed_universe_table(tables):
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
         "lean": 17365, "checked": 103, "paper": 87,
-        "excluded": 3675, "undetermined": 2170,
+        "excluded": 3677, "undetermined": 2168,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 853
@@ -1408,7 +1417,7 @@ def test_universe_functions(tables):
                f" (realised_random_keeping{suffix})")
         assert dict(M=True, O=True, Hp=True, L=False).items() <= verified.realised[key].items()
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
-    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8460, 11592]
+    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8404, 11536]
     marked = "TopologyByExample.Forcing.MarkedTree.exists_model"
     for eq in (Equation("K", ("N", "Hp"), "0001"),
                Equation("K", ("Hu", "N", "Hp"), "00000001"),
@@ -1427,9 +1436,9 @@ def test_universe_functions(tables):
     def together(*equations):
         return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
 
-    assert together(other) == 30722
+    assert together(other) == 30554
     third = Equation("N", ("C", "A"), "0111")
-    assert together(other, third) == 16783
+    assert together(other, third) == 16615
     assert not search.compatible([other, third])
     candidates = [eq for eq in full if eq.output != "BN"]
     checked = Search(verified)
@@ -1475,7 +1484,7 @@ def test_universe_functions(tables):
         assert not checked.fits([eq], labels)
     candidate = Equation("N", ("O", "B", "F"), "00100011")
     assert all(candidate not in g and law not in g for g in groups)
-    assert together(candidate) == 47640 - 23429
+    assert together(candidate) == 47360 - 23149
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
         "lean": 7, "paper": 1,
     }

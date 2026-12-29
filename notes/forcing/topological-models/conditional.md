@@ -171,16 +171,18 @@ for the codes. A tilde denotes negation.
 
 | Implication | Each alternative suffices | Without assumptions |
 |---|---|---|
-| A ⇒ B | `BN` or `E` or `X` | undetermined |
+| A ⇒ B | `BN` or `C` or `Co` or `E` or `X` | undetermined |
 | Hp ⇒ J | `~M` or `~O` | refuted |
 | I ⇒ J | `D` or `~M` or `~Me` or `Pa` | undetermined |
 | I ⇒ T | `D` or `~M` or `~Me` or `Pa` | undetermined |
 | T ⇒ J | `D` or `~Hu` or `~M` or `~Me` or `Pa` | refuted |
 
-For each of the eighteen alternatives there is a model of the hypothesis
-with the premise true and a model of it with the conclusion false. Thus
-neither endpoint is fixed. The [unconditional table](pairs.md#the-implication-table)
-supplies the countermodels for the two strict strengthenings.
+Each of the twenty alternatives has a model of the hypothesis with
+the premise true. Eighteen also have a model of it with the conclusion
+false. For the other two, $C$ and $Co$ in the first line, we do not
+know whether $B$ already follows from the hypothesis alone. The
+[unconditional table](pairs.md#the-implication-table) supplies the
+countermodels for the two strict strengthenings.
 
 * For $T ⇒ J$, either $\mathfrak b=\aleph_1$ or $\mathfrak s=\aleph_1$
   suffices. In either case $T$ forces $2^{\aleph_1}>\mathfrak c$, which gives $J$.
@@ -193,15 +195,51 @@ supplies the countermodels for the two strict strengthenings.
   Each of $¬M,¬Me,Pa$ implies $\mathfrak s=\aleph_1$.
 * For $A ⇒ B$ it suffices to have $J$, as above. Each of CH,
   $2^{\aleph_1}>\mathfrak c$ and the absence of uncountable $Q$-sets
-  gives $J$.
+  gives $J$. The other two cases use the subsequence argument below.
 
 The scope of the calculation is the [checked rules](../universe-theorems.yaml).
 Suppose a conjunction $H$ of signed exact properties leaves $P$ and $Q$
 unfixed, and gives $P ⇒ Q$. A minimal exclusion contained in
 $H ∧ P ∧ ¬Q$ must use both $P$ and $¬Q$. Conversely each such exclusion
 gives a sufficient condition minimal under deletion. Filtering the
-[223 prime implicates](basis.md) this way gives exactly the table above.
+[225 prime implicates](basis.md) this way gives exactly the table above.
 No conjunction of two or more exact literals is needed.
+
+## Large tower number
+
+**$C ∧ A ⇒ B$.** Assume $\mathfrak t>\aleph_1$. This gives
+$\mathfrak p>\aleph_1$. In fact we can replace $A$ by sequential
+compactness of all countably tight compact Hausdorff spaces.
+
+Take a sequence $d$ in a completely normal compact Hausdorff space
+and work in $K=\overline{\operatorname{ran} d}$. The countably tight
+case follows by hypothesis. Otherwise, as in the
+[argument about Moscow spaces](pairs.md#restrictions-on-a-counterexample-to-a--b),
+there is a free sequence $(x_\xi)_{\xi<\omega_1}$ in $K$ converging
+to a point $p$. For each $\xi$, choose a closed neighbourhood $N_\xi$
+of $p$ missing the closure of $\{x_\eta:\eta<\xi\}$. This is possible
+because $p$ belongs to the closure of every tail.
+
+Put $F=\bigcap_\xi N_\xi$. The closure of the free sequence meets $F$
+only at $p$. Indeed, any other point has a neighbourhood missing a
+tail, so if in the closure it must be in the closure of an initial
+segment. Thus the range of the free sequence and $F\setminus\{p\}$
+are separated sets. Complete normality gives an open neighbourhood $U$
+of the range with $\overline U\cap F=\{p\}$. We can remove $p$ from
+$U$ since it is outside the range.
+
+Every finite intersection of the $N_\xi$ contains a neighbourhood
+of $p$. Its interior meets $U$ in a nonempty open set with $p$ in
+its closure. Hence infinitely many terms of $d$ lie in that intersection
+and in $U$. As $\mathfrak p>\aleph_1$, some infinite set of indices
+is almost contained in each $\{n:d_n\in U\cap N_\xi\}$. The resulting
+subsequence can have no cluster point outside $\overline U\cap F$.
+Compactness gives convergence to $p$.
+
+The [subsequence argument](../../../lean/TopologyByExample/Theorems/FreeSubsequence.lean)
+applies even when $J$ fails, as it can under
+[Martin's axiom](handoff.md#b-without-j). Thus $A ⇒ B$ also holds
+under $Co$, which implies $C$.
 
 ## Separability and countable spread
 

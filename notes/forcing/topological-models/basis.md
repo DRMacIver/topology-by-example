@@ -14,7 +14,7 @@ Equivalently, its negation is a minimal excluded combination of signs.
 |---|---:|---:|---:|---:|---:|---:|
 | 13 exact | 101 | 46 | 0 | 0 | 0 | 18 |
 | 14 further | 5,440 | 3 | 4 | 0 | 0 | 6 |
-| All 27 | 47,640 | 85 | 83 | 54 | 1 | 49 |
+| All 27 | 47,360 | 85 | 85 | 54 | 1 | 50 |
 
 There are no prime implicates of larger arity. This is a calculation on
 the available rules. Additional theorems could rule out more assignments.
@@ -34,7 +34,7 @@ and F imply B. Deriving the first clause uses E, which is among the
 thirteen properties eliminated from this projection. Merely dropping
 the rules mentioning E would lose it.
 
-## The 49 clauses on all 27 properties
+## The 50 clauses on all 27 properties
 
 A tilde means negation. Every entry on the right is a separate conclusion
 from the conjunction on the left. These clauses suffice to reconstruct
@@ -59,6 +59,7 @@ projection.
 | Mp | Me |
 | R | Me, ~Z |
 | V | ~X |
+| A, C | B |
 | A, J | B |
 | A, X | O |
 | Al, T | ~V |
@@ -74,7 +75,7 @@ projection.
 
 The last three clauses are necessary even if all the exclusions of pairs
 and triples are given for free. Each has a Boolean counterexample to
-itself satisfying all 222 other prime implicates.
+itself satisfying all 224 other prime implicates.
 
 The only five-literal prime is $D ∧ K ∧ L ∧ T ⇒ B$. It follows by
 combining $D ∧ T ⇒ X$ with the
@@ -98,11 +99,11 @@ Then compare the two counts of allowed assignments, projecting the
 original rules onto the selected variables. Inclusion and equal
 cardinality give equality.
 
-For the lower bound, find 49 excluded assignments such that for each
+For the lower bound, find 50 excluded assignments such that for each
 pair the signs on which they agree extend to an allowed assignment.
 Any clause violated by two of them would use only those common signs
 and hence would exclude the allowed extension too. Thus each clause
-in any equivalent conjunction can eliminate at most one of these 49.
+in any equivalent conjunction can eliminate at most one of these 50.
 The same check works for the bounds 18 and 6. The minimum is over
 conjunctive normal forms on **the retained variables alone**, counting
 clauses of any length. It need not be a minimum number of mathematical

@@ -139,6 +139,7 @@ rules:
 - {rule: 'BN, ~O => ~A', kind: lean}
 - {rule: 'BN, ~O => ~SA', kind: lean}
 - {rule: 'LS => CD', kind: lean}
+- {rule: 'LS, Hu => E', kind: lean}
 - {rule: '~WB, Hu => ~E', kind: lean}
 - {rule: 'Hu => ~PT', kind: lean}
 - {rule: 'C => ~Al', kind: lean}
@@ -162,6 +163,7 @@ rules:
 - {rule: 'C, O1, SZ => B', kind: lean}
 - {rule: 'Co, O1 => B', kind: lean}
 - {rule: 'SA, J => B', kind: lean}
+- {rule: 'C, SA => B', kind: lean}
 - {rule: 'TT => TF', kind: lean}
 - {rule: 'J => ~NM', kind: lean}
 - {rule: 'C, NS => NM', kind: lean}

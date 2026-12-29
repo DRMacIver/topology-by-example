@@ -24,9 +24,9 @@ Allowed counts the assignments to all further properties consistent with the rul
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|---:|---:|
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 6 | 3 |
 | `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | ± | N | Y | ± | ± | Y | N | Y | ± | ± | N | N | N | 18 | 2 |
-| `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | ± | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
-| `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | ±† | +† | ± | ± | − | N | N | − | N | ± | 196 | 0 |
-| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | ± | + | ± | ± | − | ± | N | − | N | ± | 1568 | 0 |
+| `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | ± | + | ± | ± | − | Y | N | − | N | ± | 168 | 0 |
+| `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | ±† | +† | ± | ± | − | N | N | − | N | ± | 168 | 0 |
+| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | ± | + | ± | ± | − | ± | N | − | N | ± | 1344 | 0 |
 | `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 72 | 0 |
 | `realised_all_large` | `----+++++----` | N | N | N | ± | N | ± | Y | ± | − | ± | ± | − | − | ± | 240 | 0 |
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | ± | ± | ± | Y | ± | − | + | ± | − | − | ± | 2880 | 0 |
