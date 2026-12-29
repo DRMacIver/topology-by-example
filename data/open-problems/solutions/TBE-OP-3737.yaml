@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3737
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DSeven.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  The GCH case recorded in the catalogue holds for all six invariants together. A compact
+  exhaustion and limits along an ultrafilter rule out the strong limits of countable
+  cofinality that could violate the power equalities. The question without GCH remains open.

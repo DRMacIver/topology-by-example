@@ -108761,7 +108761,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem D7, p. 109",
       "axioms_or_forcing_note": "ZFC (holds under GCH; open in ZFC)",
-      "status_notes": "Open in ZFC as of 2026. Generalizes de Groot's omega-power cardinal invariance question to Stone-Cech remainders of locally compact sigma-compact spaces.",
+      "status_notes": "Under GCH all six invariants of the remainder are unchanged on taking their countable powers. Van Douwen’s question in ZFC remains open.",
       "rank": 3737,
       "id": "TBE-OP-3737"
     },
