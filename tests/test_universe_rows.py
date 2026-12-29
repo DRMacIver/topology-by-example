@@ -539,7 +539,7 @@ def test_projected_basis(tables, capsys):
     for names, sizes, count in (
         (u.exact, {2: 46}, 18),
         (tool.studied(u, True), {2: 3, 3: 4}, 6),
-        (u.properties, {2: 85, 3: 83, 4: 53}, 48),
+        (u.properties, {2: 85, 3: 83, 4: 54, 5: 1}, 49),
     ):
         result = basis(u, names)
         assert Counter(map(len, result.primes)) == sizes
@@ -554,11 +554,11 @@ def test_projected_basis(tables, capsys):
     }
     assert tool.main(["basis", "--csv"], tables) == 0
     rows = list(csv.DictReader(StringIO(capsys.readouterr().out)))
-    assert len(rows) == 221
-    assert sum(row["in_basis"] == "true" for row in rows) == 48
+    assert len(rows) == 223
+    assert sum(row["in_basis"] == "true" for row in rows) == 49
     for c in result.clauses:
         if len(c) == 4:
-            # Each of the two four-literal clauses is essential even among all 221 primes.
+            # Each of the three four-literal clauses is essential even among all 223 primes.
             rest = [list(map(u.number, other)) for other in result.primes if other != c]
             with Solver(bootstrap_with=rest) as solver:
                 assert solver.solve(assumptions=list(map(u.number, negate(c))))
@@ -1178,9 +1178,9 @@ def test_signed_universe_table(tables):
     assert (failure.status, failure.level) == ("refuted", "lean")
     assert u.realised[failure.evidence]["B"] and not u.realised[failure.evidence]["Tr"]
     lean = Universe("lean", tables)
-    assert lean.count(names=lean.properties) == 47964
-    assert lean.count(lean.literals("S2"), lean.properties) == 37834
-    assert lean.count(lean.literals("~P2"), lean.properties) == 44304
+    assert lean.count(names=lean.properties) == 47640
+    assert lean.count(lean.literals("S2"), lean.properties) == 37582
+    assert lean.count(lean.literals("~P2"), lean.properties) == 43980
     assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
     assert lean.close({"M": False})["LP"]
     assert lean.close({"CL": True})["LC"]
@@ -1189,6 +1189,9 @@ def test_signed_universe_table(tables):
     assert lean.close({"C2": True, "MB": True})["J"]
     assert not lean.close({"F": True, "Hu": True})["UC"]
     assert lean.close({"F": True})["Hp"]
+    assert lean.close({"K": True, "L": True})["SZ"]
+    assert lean.close({"K": True, "L": True, "X": True})["B"]
+    assert lean.count(lean.literals("D, K, L, T, ~B"), lean.properties) == 0
     assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_martin_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
@@ -1367,7 +1370,7 @@ def test_universe_functions(tables):
                f" (realised_random_keeping{suffix})")
         assert dict(M=True, O=True, Hp=True, L=False).items() <= verified.realised[key].items()
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
-    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8568, 11592]
+    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8460, 11592]
     marked = "TopologyByExample.Forcing.MarkedTree.exists_model"
     for eq in (Equation("K", ("N", "Hp"), "0001"),
                Equation("K", ("Hu", "N", "Hp"), "00000001"),
@@ -1386,7 +1389,7 @@ def test_universe_functions(tables):
     def together(*equations):
         return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
 
-    assert together(other) == 30884
+    assert together(other) == 30722
     third = Equation("N", ("C", "A"), "0111")
     assert together(other, third) == 16783
     assert not search.compatible([other, third])
@@ -1434,7 +1437,7 @@ def test_universe_functions(tables):
         assert not checked.fits([eq], labels)
     candidate = Equation("N", ("O", "B", "F"), "00100011")
     assert all(candidate not in g and law not in g for g in groups)
-    assert together(candidate) == 47964 - 23591
+    assert together(candidate) == 47640 - 23429
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
         "lean": 7, "paper": 1,
     }

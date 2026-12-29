@@ -156,8 +156,9 @@ Both exclusions have Lean models of all three pairs.
 gives $F ∧ Hu ⇒ ¬UC$, and $¬UC ⇒ Hp$ applies. When $\mathfrak b=\aleph_1$,
 [decomposing punctured compact neighbourhoods](topological-models/first-countable.md#splitting-a-puncture)
 allows an unbounded scale to take the place of this prediction argument.
-The two steps remove 5,460 and 1,792 assignments respectively, leaving
-**47,964**.
+The two steps removed 5,460 and 1,792 assignments respectively, leaving
+47,964. The [countable spread argument](topological-models/conditional.md#separability-and-countable-spread)
+then removed 324 more, leaving **47,640**.
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
 have the same Lean countermodel.** The
@@ -175,14 +176,15 @@ in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
-| $¬A ∧ Tr ⇒ F$ | 12,484 |
+| $M ∧ ¬F ⇒ ¬Mp$ | 13,128 |
+| $¬A ∧ Tr ⇒ F$ | 12,376 |
 | $¬N ∧ B ⇒ F$ | 11,930 |
 | $M ∧ B ⇒ ¬V$ | 10,726 |
-| $K ∧ ¬A ⇒ Co$ | 10,480 |
+| $¬C ∧ ¬E ⇒ ¬Hp$ | 10,304 |
+| $B ∧ ¬I ⇒ ¬Hp$ | 10,304 |
 
 The [capturing model](topological-models/capturing.md) refutes the earlier
-candidate $¬C ∧ N ⇒ A$, which would have removed 13,678 assignments.
+candidate $¬C ∧ N ⇒ A$, which would now remove 13,516 assignments.
 
 **Restrictions on any realisation.** Three more
 [Lean implications](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
@@ -197,15 +199,15 @@ for $\mathfrak c=\aleph_2$.
 
 | Assumption | Allowed assignments to the 27 properties |
 |---|---:|
-| $S2$ | 37,834 |
-| $¬P2$ | 44,304 |
-| $S2 ∧ ¬P2$ | 37,554 |
-| $C2$ | 23,718 |
+| $S2$ | 37,582 |
+| $¬P2$ | 43,980 |
+| $S2 ∧ ¬P2$ | 37,302 |
+| $C2$ | 23,574 |
 
-Thus 10,130 assignments require $\mathfrak s>\aleph_2$, and 3,660 require
+Thus 10,058 assignments require $\mathfrak s>\aleph_2$, and 3,660 require
 $P2$. Comparing the two sets of assignments gives 3,380 requiring both.
 For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
-would contradict $T$. All 4,140 with $I,Al$ require large splitting number,
+would contradict $T$. All 4,104 with $I,Al$ require large splitting number,
 with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
 explicitly assumed.
@@ -308,7 +310,11 @@ failure of this cofinality equality at a cardinal of uncountable cofinality enta
 an inner model with a measurable cardinal. This makes an ordinary forcing search
 from a small ground model a poor way of attacking this particular implication.
 
-**I would also try $Co ⇒ B$.** $Co$ is equivalent to $\mathrm{MA}(\aleph_1)$ and implies $K$.
+**I would also try $Co ⇒ B$.** $Co$ is equivalent to $\mathrm{MA}(\aleph_1)$
+and implies both $K$ and $L$. The [countable spread theorem](topological-models/conditional.md#separability-and-countable-spread)
+now gives $B$ from $K,L$ whenever every separable completely normal compact
+Hausdorff space has countable spread. In particular, a counterexample to
+$Co ⇒ B$ requires such a space with an uncountable discrete subspace.
 A compact Hausdorff witness against $B$ in a universe satisfying $K$ cannot be
 hereditarily separable. Otherwise $K$ makes it perfectly normal, hence each point is
 a $G_δ$. In a compact Hausdorff space this gives first countability and therefore

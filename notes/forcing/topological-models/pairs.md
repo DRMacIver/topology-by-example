@@ -170,6 +170,15 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | I | T, J |
 | Mp | J |
 
+### Restrictions on a counterexample to K ⇒ B
+
+If $K$ holds but $B$ fails then either $2^{\aleph_1}=\mathfrak c$
+or some perfectly normal compact Hausdorff space is nonseparable.
+With $2^{\aleph_1}>\mathfrak c$, the closure of any sequence
+witnessing failure of $B$ has countable spread and cannot be
+hereditarily separable. A [compact image of a closed subspace](conditional.md#separability-and-countable-spread)
+of this closure then refutes $L$.
+
 ### Restrictions on a counterexample to Mp ⇒ J
 
 At continuum $\aleph_2$ the [Miller approximation principle](../../../lean/TopologyByExample/Theorems/MillerProductPrinciples.lean)

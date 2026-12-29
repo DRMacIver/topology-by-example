@@ -120,24 +120,26 @@ are settled without large cardinals.
 Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
-topological properties the rules give F ⇒ J and F ⇒ Hp, and seventeen models refute 173 others.
+topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
 The [terminal path model](forcing/topological-models/terminal-paths.md) gives A with ¬N under GCH.
 The [larger continuum version](forcing/topological-models/higher-paths.md) gives K with ¬N.
 The [conditional implications](forcing/topological-models/conditional.md) include $T ⇒ J$
 when $𝔟=ℵ₁$ and $Hp ⇒ J$ with a Souslin tree. Under GCH five properties remain
-variable. Of their twenty implications, two follow and fourteen have countermodels.
-The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,274
-refutations from the Lean results, leaving 45 gaps up to contraposition.
-Of these, 39 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 849 unwitnessed, allowed triples with every pair witnessed, including drafts.
+variable. Of their twenty implications, two follow and eighteen have countermodels.
+The same answers hold under CH. [Countable spread](forcing/topological-models/conditional.md#separability-and-countable-spread)
+gives $K ∧ L ⇒ B$ when $2^{\aleph_1}>\mathfrak c$.
+The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,276
+refutations from the Lean results, leaving 43 gaps up to contraposition.
+Of these, 37 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 883 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
 give $¬L,¬Hp,O$ with $C$ or with either value of $D$ under $¬C$.
 [Finite selections from a small nonmeagre set](forcing/universe-principles/clopen-cones.md)
 give $Hp ∧ ¬M ⇒ E$. [First-countable separation](forcing/topological-models/first-countable.md)
-gives $F ⇒ Hp$. Of 47,964 allowed assignments, 10,130 require splitting number above $\aleph_2$.
-Twenty-two assignments have a single model witnessing all 27 signs.
+gives $F ⇒ Hp$. Of 47,640 allowed assignments, 10,058 require splitting number above $\aleph_2$.
+Twenty-three assignments have a single model witnessing all 27 signs.
 [Weighted hits](forcing/topological-models/research.md#weighted-hits-in-2bq-and-6bq)
 give countably compact dense systems with Borel's conjecture and an uncountable $Q$-set.
 [Weak separation](forcing/topological-models/handoff.md#weak-separation-in-5q) gives the missing

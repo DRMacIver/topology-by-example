@@ -173,6 +173,7 @@ rules:
 - {rule: 'EG, ~O => ~SA', theorem: TopologyByExample.UniversePrinciple.EG_and_not_O_imp_not_SA}
 - {rule: 'A => SA', theorem: TopologyByExample.UniversePrinciple.A_imp_SA}
 - {rule: 'SZ => K', theorem: TopologyByExample.UniversePrinciple.SZ_imp_K}
+- {rule: 'K, L => SZ', theorem: TopologyByExample.UniversePrinciple.K_and_L_imp_SZ}
 - {rule: 'US => J', theorem: TopologyByExample.UniversePrinciple.unseparatedSteps_imp_J}
 - {rule: 'FP, US => B', theorem: TopologyByExample.UniversePrinciple.B_of_unseparatedSteps}
 - {rule: 'NA => ~Tr', theorem: TopologyByExample.SetTheory.NontrivialAutomorphism.not_tr}

@@ -200,8 +200,56 @@ Suppose a conjunction $H$ of signed exact properties leaves $P$ and $Q$
 unfixed, and gives $P ⇒ Q$. A minimal exclusion contained in
 $H ∧ P ∧ ¬Q$ must use both $P$ and $¬Q$. Conversely each such exclusion
 gives a sufficient condition minimal under deletion. Filtering the
-[221 prime implicates](basis.md) this way gives exactly the table above.
+[223 prime implicates](basis.md) this way gives exactly the table above.
 No conjunction of two or more exact literals is needed.
+
+## Separability and countable spread
+
+**$K ∧ L ∧ X ⇒ B$.** Assume $2^{\aleph_1}>\mathfrak c$. Take a sequence
+in a completely normal compact Hausdorff space. The closure of its
+range is separable and completely normal, so it has countable spread
+by [Jones's inequality](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PrincipleRules.lean).
+Indeed, an uncountable discrete subspace would give at least
+$2^{\aleph_1}$ different open traces on a countable dense set.
+By $L$ the closure is hereditarily separable, as shown below.
+Then $K$ makes it perfectly normal and hence first countable.
+Compactness now gives a convergent subsequence. The
+[formal argument](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/CountableSpreadRules.lean)
+works whenever separable completely normal compact Hausdorff spaces
+have countable spread.
+
+In fact, [$L$ is equivalent](../../../lean/TopologyByExample/Theorems/CountableSpread/Perfect.lean)
+to hereditary separability of every compact Hausdorff space of
+countable spread. One direction follows because a perfectly normal
+compact Hausdorff space is hereditarily Lindelöf and so has countable
+spread. For the converse assume $L$ and suppose such a space of
+countable spread has a nonseparable subspace. In that subspace
+choose $x_\alpha$ for $\alpha<\omega_1$, each outside the closure of
+its predecessors. Take a continuous function $f_\alpha$ with value
+one at $x_\alpha$ and zero on the predecessors.
+
+Map the [closure of the sequence](../../../lean/TopologyByExample/Theorems/CountableSpread/Image.lean)
+into $\mathbb R^{\omega_1}$ by these functions. A compact Hausdorff
+space of countable spread has countable tightness. Hence every
+point in the closure is already in the closure of a countable initial
+segment. Its image therefore has [bounded support](../../../lean/TopologyByExample/Theorems/CountableSpread/Support.lean).
+The image is nonseparable since countably many points use only a
+bounded set of coordinates while each coordinate takes the value one.
+
+The image is the union of an increasing chain of $\omega_1$ closed
+metrizable subspaces, obtained by bounding the support. A right-separated
+sequence of length $\omega_1$ could meet each subspace only countably
+often. [Thin the sequence](../../../lean/TopologyByExample/Theorems/CountableSpread/ClosedChain.lean)
+so that each new term lies outside a closed member of the chain
+containing all previous terms. This gives an uncountable discrete
+subspace, which lifts to one in the original space. Consequently the
+image is hereditarily Lindelöf and thus perfectly normal by compactness
+and the Hausdorff property. This contradicts $L$.
+
+There are models realising each pair among $K,L,X$. The recorded
+models do not yet give a simultaneous witness to all three. Thus this
+argument does not by itself show a strict strengthening of either
+$K ⇒ B$ or $L ⇒ B$.
 
 ## Other examples
 
@@ -228,6 +276,7 @@ Run these commands at the repository root.
 
 ```sh
 uv run python -m topology_by_example.universes pairs --assume GCH
+uv run python -m topology_by_example.universes pairs --assume 'X, L'
 uv run python -m topology_by_example.universes pairs --assume CH --csv
 uv run python -m topology_by_example.universes pairs --assume '~Hu,~O'
 uv run python -m topology_by_example.universes pairs --assume TC

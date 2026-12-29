@@ -27,8 +27,8 @@ large tower number. The
 show where the 431 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
-The broader [SAT calculation](basis.md) gives 221 prime implicates on the
-27 variables and a minimum equivalent set of 48 clauses. They admit 47,964
+The broader [SAT calculation](basis.md) gives 223 prime implicates on the
+27 variables and a minimum equivalent set of 49 clauses. They admit 47,640
 total assignments. Twenty-three have a single simultaneous model witness so
 far. The clause computation and projection are external to Lean. The
 Lean checks cover the original statements used as input. The
@@ -43,7 +43,10 @@ case $\mathfrak b>\aleph_1$.
 The [covering algebra](label-covers.md) separates $K$ from $L$ and the
 [capturing compactum](conditional.md#n-without-a-or-b-under-gch) separates $N$ from $B$.
 Under either CH or GCH [all 20 directions](conditional.md) between the five
-properties with variable values have answers.
+properties with variable values have answers. An additional
+[argument from countable spread](conditional.md#separability-and-countable-spread)
+gives $K ∧ L ⇒ B$ under $2^{\aleph_1}>\mathfrak c$, excluding 324
+assignments on the 27 properties.
 
 ## Reproduce the calculation
 
@@ -71,7 +74,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 105 interpretation claims, 340 signed
+Expect 101 exact profile claims, 105 interpretation claims, 341 signed
 rules and 1,075 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
