@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.TinyBundle017
 import TopologyByExample.Theorems.CdhPairsComponents
 import TopologyByExample.Theorems.PolishSpacesSmallStrata
 public import TopologyByExample.Theorems.TinyBundle039
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # `TopologyByExample.Theorems.LeafBundle029`
@@ -149,11 +150,6 @@ namespace TopologyByExample.PolishSpaces
 
 variable {X : Type*} [TopologicalSpace X]
 
-private theorem component_image (h : X ≃ₜ X) (x : X) :
-    h '' connectedComponent x = connectedComponent (h x) := by
-  simpa only [connectedComponentIn_univ, image_univ,
-      EquivLike.range_eq_univ] using h.image_connectedComponentIn (mem_univ x)
-
 variable [SecondCountableTopology X] [CountableDenseHomogeneousSpace X]
 
 variable [HomogeneousSpace X]
@@ -166,7 +162,7 @@ private theorem component_interior (ht : ¬TotallyDisconnectedSpace X) (x : X) :
   have step (b : X) : ∃ c ∈ connectedComponent b, c ≠ b := by
     obtain ⟨h,hh⟩ := HomogeneousSpace.out u b
     refine ⟨h v,?_,fun eq ↦ huv (h.injective (hh.trans eq.symm))⟩
-    rw [← hh,← component_image,← connectedComponent_eq hu]
+    rw [← hh, ← h.image_connectedComponent, ← connectedComponent_eq hu]
     exact mem_image_of_mem _ hv
   choose f hf hne using step
   obtain ⟨D,hd,hd'⟩ := exists_countable_dense X
@@ -186,7 +182,7 @@ private theorem component_interior (ht : ¬TotallyDisconnectedSpace X) (x : X) :
   obtain ⟨c,he,hc,hne⟩ := paired b hb
   have hm : g c ∈ insert (g b) B := hg ▸ mem_image_of_mem g he
   apply hs (hm.resolve_left fun h ↦ hne (g.injective h))
-  rw [← component_image]
+  rw [← g.image_connectedComponent]
   exact mem_image_of_mem g hc
 
 /-- In a homogeneous second-countable CDH space which is not totally disconnected,
@@ -198,15 +194,14 @@ theorem homogeneous_cdh_components_open (ht : ¬TotallyDisconnectedSpace X)
   obtain ⟨f,hf⟩ := HomogeneousSpace.out q y
   refine ⟨_,?_,f.isOpenMap _ isOpen_interior,q,hq,hf⟩
   apply (image_mono interior_subset).trans
-  conv_lhs => rw [connectedComponent_eq (interior_subset hq),component_image,hf]
+  conv_lhs => rw [connectedComponent_eq (interior_subset hq), f.image_connectedComponent, hf]
   rw [connectedComponent_eq hy]
 
 omit [SecondCountableTopology X] [CountableDenseHomogeneousSpace X] in
 private theorem component_equiv (x y : X) :
     Nonempty (connectedComponent x ≃ₜ connectedComponent y) := by
-  obtain ⟨h,hh⟩ := HomogeneousSpace.out x y
-  exact ⟨h.subtype fun z ↦ by
-    rw [← hh,← component_image,h.injective.mem_set_image]⟩
+  obtain ⟨h, rfl⟩ := HomogeneousSpace.out x y
+  exact ⟨h.connectedComponentCongr x⟩
 
 /-- When all components are open in a second-countable homogeneous CDH space, each is CDH. -/
 theorem cdh_component_of_open (ho : ∀ x : X, IsOpen (connectedComponent x)) (x : X) :
@@ -255,9 +250,7 @@ theorem cdh_component_of_open (ho : ∀ x : X, IsOpen (connectedComponent x)) (x
   intro A B hA hdA hB hdB
   obtain ⟨f,hf⟩ := CountableDenseHomogeneousSpace.out (lift A) (lift B)
     (count hA) (dense hdA) (count hB) (dense hdB)
-  let g : (idx x).val ≃ₜ (idx (f x)).val := f.subtype fun z ↦ by
-    change z ∈ connectedComponent x ↔ f z ∈ connectedComponent (f x)
-    rw [← component_image,f.injective.mem_set_image]
+  let g : (idx x).val ≃ₜ (idx (f x)).val := f.connectedComponentCongr x
   let F := ((e (idx x)).trans g).trans (e (idx (f x))).symm
   refine ⟨F, ?_⟩
   suffices heq : ∀ a, g (e (idx x) a) ∈ e (idx (f x)) '' B ↔ a ∈ A by
@@ -296,7 +289,7 @@ theorem nontrivial_component_cdh (x : X) (hn : ¬ (connectedComponent x).Subsing
     intro a b
     obtain ⟨f,hf⟩ := HomogeneousSpace.out a.val b.val
     have heq : f '' connectedComponent y = connectedComponent y := by
-      conv_lhs => rw [connectedComponent_eq a.property,component_image,hf]
+      conv_lhs => rw [connectedComponent_eq a.property, f.image_connectedComponent, hf]
       exact (connectedComponent_eq b.property).symm
     exact ⟨f.subtype fun z ↦ (f.injective.mem_set_image (s := connectedComponent y)).symm.trans
       (by rw [heq]),Subtype.ext hf⟩

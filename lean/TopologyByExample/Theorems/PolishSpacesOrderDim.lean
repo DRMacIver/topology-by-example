@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.PolishSpacesExamples
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Orderability, dimension, and real-line embeddability theorems for Polish spaces
@@ -2005,21 +2006,6 @@ private theorem nonempty_homeomorph_real_of_open_ordConnected {W : Set ℝ} (hWo
   · have hW_eq : W = univ := hWord.isPreconnected.eq_univ_of_unbounded hbl hbu
     exact ⟨(Homeomorph.setCongr hW_eq).trans (Homeomorph.Set.univ ℝ)⟩
 
-/-- Autohomeomorphisms map connected components to connected components. -/
-private theorem image_connectedComponent_homeomorph (e : X ≃ₜ X) (x : X) :
-    e '' connectedComponent x = connectedComponent (e x) := by
-  apply Subset.antisymm
-  · have himg : IsPreconnected (e '' connectedComponent x) :=
-      isPreconnected_connectedComponent.image e e.continuous.continuousOn
-    exact himg.subset_connectedComponent ⟨x, mem_connectedComponent, rfl⟩
-  · intro y hy
-    have h1 : e.symm y ∈ connectedComponent x := by
-      have hsub := (isPreconnected_connectedComponent.image e.symm
-        e.symm.continuous.continuousOn).subset_connectedComponent ⟨e x, mem_connectedComponent, rfl⟩
-      have : e.symm y ∈ connectedComponent (e.symm (e x)) := hsub ⟨y, hy, rfl⟩
-      simpa only [Homeomorph.symm_apply_apply] using this
-    exact ⟨e.symm y, h1, e.apply_symm_apply y⟩
-
 /-- In a homogeneous space embedded in `ℝ`, the image of any nontrivial connected component has no
 minimum and no maximum, hence is open in `ℝ`. -/
 private theorem isOpen_image_connectedComponent_of_homogeneous [HomogeneousSpace X]
@@ -2033,17 +2019,10 @@ private theorem isOpen_image_connectedComponent_of_homogeneous [HomogeneousSpace
       f l < f q → f q < f r → IsPreconnected (C \ {p}) → False := by
     intro p q l r hp hq hl hr hlq hqr hCp_conn
     obtain ⟨e, he⟩ := HomogeneousSpace.out p q
-    have heC : e '' C = C := by
-      have h1 : connectedComponent p = C := (connectedComponent_eq hp).symm
-      have h2 : connectedComponent q = C := (connectedComponent_eq hq).symm
-      calc e '' C = e '' connectedComponent p := by rw [h1]
-        _ = connectedComponent (e p) := image_connectedComponent_homeomorph e p
-        _ = C := by rw [he, h2]
     have hCq_conn : IsPreconnected (C \ {q}) := by
-      have himg : e '' (C \ {p}) = C \ {q} := by
-        rw [image_sdiff e.injective, heC, image_singleton, he]
-      rw [← himg]
-      exact hCp_conn.image e e.continuous.continuousOn
+      rw [show C = connectedComponent q from connectedComponent_eq hq, ← he,
+        e.isPreconnected_punctured_component_iff, ← connectedComponent_eq hp]
+      exact hCp_conn
     have hcov : C \ {q} ⊆ f ⁻¹' Iio (f q) ∪ f ⁻¹' Ioi (f q) := fun z ⟨_, hzq⟩ ↦
       lt_or_gt_of_ne fun h ↦ hzq (hf.injective h)
     have hne1 : ((C \ {q}) ∩ f ⁻¹' Iio (f q)).Nonempty :=
@@ -2137,14 +2116,14 @@ private theorem homogeneous_embeddableInRealLine_not_totallyDisconnected_homeomo
     intro y hy
     obtain ⟨e, he⟩ := HomogeneousSpace.out c y
     have hcomp_eq : e '' connectedComponent c = connectedComponent y :=
-      he ▸ image_connectedComponent_homeomorph e c
+      he ▸ e.image_connectedComponent c
     refine Filter.mem_of_superset ((e.isOpenMap U₀ hU₀o).mem_nhds ⟨c, hcU₀, he⟩) ?_
     rw [connectedComponent_eq hy, ← hcomp_eq, ← connectedComponent_eq hcC]
     exact image_mono hU₀sub
   have hcomp_nt : ∀ x : X, (connectedComponent x).Nontrivial := fun x ↦ by
     obtain ⟨e, he⟩ := HomogeneousSpace.out x₀ x
-    rw [← he, ← image_connectedComponent_homeomorph e x₀]
-    exact ⟨e a, ⟨a, ha, rfl⟩, e b, ⟨b, hb, rfl⟩, fun h ↦ hab (e.injective h)⟩
+    rw [← he, e.nontrivial_connectedComponent_iff]
+    exact ⟨a, ha, b, hb, hab⟩
   have hcomp_img_open : ∀ x : X, IsOpen (f '' connectedComponent x) := fun x ↦
     isOpen_image_connectedComponent_of_homogeneous hf (hcomp_nt x)
   let ι : Type := {W : Set ℝ // ∃ x : X, W = f '' connectedComponent x}
