@@ -82,7 +82,7 @@ private theorem run [LocallyCompactSpace X] (H : Clear f O C B e a b l r)
   exact (congrArg (K.map 1) (hj _ (Or.inl ⟨s, ht, rfl⟩))).trans (he s ht)
 
 
-/-- Move through a source on a chart line while preserving the fixed set. -/
+/-- Move through a source on finitely many chart lines while preserving the fixed set. -/
 theorem Clear.realize [CompactSpace X] (H : Clear f O C B e a b l r) :
     Realized f O C B e a b l r := by
   obtain ⟨g, h, Hg, hn, hd⟩ := H.separate
