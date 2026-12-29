@@ -8,18 +8,18 @@ module
 public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 
 /-!
-# Point-countable bases and weak bases for Hausdorff spaces
+# Bases, networks and quotient maps for Hausdorff spaces
 
-Lin and Zhang use Hausdorff spaces throughout their survey. The statements
-of TBE-OP-4375, TBE-OP-4378 and TBE-OP-3102 omit this assumption. We include
-it here. For Question 4.3 we also assume regularity, as in the theorem of
+Lin and Zhang use Hausdorff spaces throughout their survey. We restore
+this assumption in the questions corresponding to TBE-OP-4375, 4378,
+3102, 4374 and 3863. For Question 4.3 we also assume regularity, as in the theorem of
 Arhangel'skii that precedes the question.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
 -/
 
-open Set Function
+open Set Function Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.SpmAndArxivSurveys
 
@@ -45,5 +45,22 @@ Arhangel'skii quoted before it [lin-zhang-2015-point-countable-questions]. -/
   ∀ (X : Type) [TopologicalSpace X] [T3Space X], IsFeeblyCompact X →
     (∃ (M : Type) (_ : MetricSpace M) (f : M → X), IsQuotientSMap f) →
     HasPointCountableBase X
+
+/-- Lin and Zhang, Question 2.3, with Hausdorff domain and range
+[lin-zhang-2015-point-countable-questions]. -/
+@[expose] public def LinZhangHausdorffClosedImageCompactCountableKNetwork : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y] (f : X → Y),
+    IsKSpace X → Continuous f → IsClosedMap f → Surjective f →
+    (∃ ℋ : Set (Set X), IsCompactCountable ℋ ∧ IsKNetworkFamily ℋ) →
+    ∃ 𝒬 : Set (Set Y), IsCompactCountable 𝒬 ∧ IsKNetworkFamily 𝒬
+
+/-- Lin and Zhang, Question 4.12, for a Hausdorff quotient
+[lin-zhang-2015-point-countable-questions]. -/
+@[expose] public def LinZhangHausdorffQuotientCompactImageCompactCovering : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X],
+    (∃ (M : Type) (_ : MetricSpace M) (_ : SeparableSpace M) (f : M → X),
+      IsQuotientMap f ∧ IsCompactFiberMap f) →
+    ∃ (N : Type) (_ : MetricSpace N) (_ : SeparableSpace N) (g : N → X),
+      IsQuotientMap g ∧ IsCompactFiberMap g ∧ IsCompactCoveringMap g
 
 end TopologyByExample.OpenProblems.SpmAndArxivSurveys

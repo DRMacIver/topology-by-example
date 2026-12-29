@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11725,
+  "total_problems": 11727,
   "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 972,
-      "B": 5583,
+      "B": 5585,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10710,
+      "Type A (ZFC)": 10712,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4884,
+      "literature": 4886,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1182,
       "Wave 3 (Monographs)": 1030,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1396
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1398
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1390
+        "count": 1392
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -492,7 +492,7 @@
       "WeakBaseQuestion": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
-        "count": 3
+        "count": 5
       }
     }
   },
@@ -759,9 +759,9 @@
     {
       "source_id": "lin-zhang-2015-point-countable-questions",
       "title": "Some New Questions on Point-countable Covers and Sequence-covering Mappings",
-      "problems_cited": 30,
+      "problems_cited": 32,
       "status": "mined-cited",
-      "note": "30 catalogue statements refer to this source, including Questions 2.6, 3.7 and 4.3 with separation assumptions."
+      "note": "32 catalogue statements refer to this source, including Questions 2.3, 2.6, 3.7, 4.3 and 4.12 with separation assumptions."
     },
     {
       "source_id": "lipham-2018",
@@ -112159,7 +112159,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.12",
       "axioms_or_forcing_note": "ZFC question; known to hold when the image is regular.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "A finite-to-one quotient of a countable metric space gives a counterexample without Hausdorffness. Lin and Zhang assume Hausdorff spaces on p. 2 of arXiv:1512.08686v2. See TBE-OP-11777.",
       "rank": 3857,
       "id": "TBE-OP-3863"
     },
@@ -126554,7 +126554,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 2.3",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Identifying the closed points of an uncountable sum of Sierpiński pairs refutes the statement as recorded. Lin and Zhang assume Hausdorff spaces on p. 2 of arXiv:1512.08686v2. See TBE-OP-11776 for their version.",
       "rank": 4368,
       "id": "TBE-OP-4374"
     },
@@ -336755,6 +336755,72 @@
       "id": "TBE-OP-11775",
       "literature_search": "A brief search in December 2026 found no published answer.",
       "follow_up_to": "TBE-OP-2686"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.LinZhangHausdorffClosedImageCompactCountableKNetwork",
+      "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/WeakBaseQuestion.lean",
+      "lean_line": 51,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Compact-countable k-networks under closed maps of Hausdorff k-spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Let X be a Hausdorff k-space with a compact-countable k-network. Must every Hausdorff continuous closed image of X have a compact-countable k-network?",
+      "standing_assumptions": [
+        "The domain and range are Hausdorff."
+      ],
+      "origin_authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2015-point-countable-questions",
+      "locator": "Question 2.3, p. 4, with the standing assumptions on p. 2",
+      "axioms_or_forcing_note": "ZFC question.",
+      "status_notes": "Neither the sum of Sierpiński pairs nor its image in TBE-OP-4374 is Hausdorff.",
+      "rank": 11729,
+      "id": "TBE-OP-11776",
+      "follow_up_to": "TBE-OP-4374",
+      "bounty": 60,
+      "difficulty": "D3",
+      "difficulty_reason": "A closed map may have noncompact fibres. Pulling a compact set back need not give a compact set on which to use compact-countability.",
+      "literature_search": "Checked the separation convention, the definition of compact-countability and Question 2.3 in Lin and Zhang, arXiv:1512.08686v2. No resolution in the Hausdorff case was found in the catalogue."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.LinZhangHausdorffQuotientCompactImageCompactCovering",
+      "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/WeakBaseQuestion.lean",
+      "lean_line": 59,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Compact-covering maps onto Hausdorff quotients of separable metric spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Suppose a Hausdorff space X is a quotient of a separable metric space by a map with compact fibres. Is there such a representation in which every compact subset of X is the image of a compact subset of the domain?",
+      "standing_assumptions": [
+        "The quotient is Hausdorff and both domains are separable metric."
+      ],
+      "origin_authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2015-point-countable-questions",
+      "locator": "Question 4.12, p. 12, with the standing assumptions on p. 2",
+      "axioms_or_forcing_note": "ZFC question; known to hold when the image is regular.",
+      "status_notes": "The example for TBE-OP-3863 uses sequences with distinct limits. Lin and Zhang report an affirmative answer for regular Hausdorff quotients.",
+      "rank": 11730,
+      "id": "TBE-OP-11777",
+      "follow_up_to": "TBE-OP-3863",
+      "bounty": 60,
+      "difficulty": "D3",
+      "difficulty_reason": "Lifting compact sets is stronger than compactness of the individual fibres. The known regular case uses additional separation.",
+      "literature_search": "Checked the separation convention, Question 4.12 and its discussion of the regular case in Lin and Zhang, arXiv:1512.08686v2. No resolution for general Hausdorff quotients was found in the catalogue."
     }
   ],
   "legacy_points": {

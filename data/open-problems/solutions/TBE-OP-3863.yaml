@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3863
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PairFan.op3863
+points: 60
+notes: >-
+  A countable sum of convergent sequences maps by a finite-to-one quotient onto a space with
+  a point x and countably many rows converging to x. Every diagonal choosing one isolated
+  point per row is closed. For a compact-covering map with compact fibres from a metric
+  space, compact lifts of the rows with x yield a diagonal approaching the compact fibre of
+  x, a contradiction. The target fails the standing Hausdorff assumption of Lin and Zhang.
+  See TBE-OP-11777.
