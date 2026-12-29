@@ -29,7 +29,8 @@ namespace TopologyByExample.FixedPointIndex.Cancellation
 
 variable {n : ℕ} {S : Set (D n)} {x y : D n}
 
-private theorem send_vector {E : Type} [AddCommGroup E] [Module ℝ E] {u v : E}
+/-- An automorphism taking one prescribed nonzero vector to another. -/
+theorem send_vector {E : Type} [AddCommGroup E] [Module ℝ E] {u v : E}
     (hu : u ≠ 0) (hv : v ≠ 0) :
     ∃ L : E ≃ₗ[ℝ] E, L u = v := by
   let p := LinearEquiv.toSpanNonzeroSingleton ℝ E u hu
