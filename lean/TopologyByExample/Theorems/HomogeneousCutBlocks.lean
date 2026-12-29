@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.HomogeneousCutStabilizers
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Inheriting countable dense homogeneity through open blocks
@@ -92,12 +93,8 @@ Every component of a separable CDH space is CDH. -/
 theorem cdh_component (p : X) : CountableDenseHomogeneousSpace (connectedComponent p) := by
   by_cases ht : (connectedComponent p).Nontrivial
   · apply cdh_open_block (isClopen_component ht).isOpen ⟨p, mem_connectedComponent⟩
-    have h (e : X ≃ₜ X) : e '' connectedComponent p = connectedComponent (e p) := by
-      ext z
-      obtain ⟨w, rfl⟩ := e.surjective z
-      rw [e.injective.mem_set_image, map_component_iff]
     intro f g
-    rw [h, h]
+    rw [f.image_connectedComponent, g.image_connectedComponent]
     exact connectedComponent_disjoint
   have : Subsingleton (connectedComponent p) :=
     ⟨fun x y ↦ Subtype.ext (Set.not_nontrivial_iff.mp ht x.property y.property)⟩

@@ -9,6 +9,7 @@ public import TopologyByExample.OpenProblems.HomeomorphismProfiles
 import TopologyByExample.Spaces.VanMill.Main
 import TopologyByExample.Theorems.HomeomorphismGroupExamples
 import TopologyByExample.Theorems.TinyBundle055
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart10`
@@ -1264,21 +1265,6 @@ private theorem ref_not_homeo_cc_of_separable {I : IdealRef} (hle : I.sets ⊆ I
 
 /-! ### Disjoint-union helpers: triples, countable spectrum, and invariant sums -/
 
-private theorem homeo_image_connectedComponent {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] (e : X ≃ₜ Y) (x : X) :
-    e '' connectedComponent x = connectedComponent (e x) := by
-  apply Subset.antisymm
-  · exact (isPreconnected_connectedComponent.image e
-      e.continuous.continuousOn).subset_connectedComponent
-      ⟨x, mem_connectedComponent, rfl⟩
-  · intro y hy
-    have h1 : e.symm y ∈ connectedComponent x := by
-      have h2 := (isPreconnected_connectedComponent.image e.symm
-        e.symm.continuous.continuousOn).subset_connectedComponent
-        (x := x) ⟨e x, mem_connectedComponent, e.symm_apply_apply x⟩
-      exact h2 ⟨y, hy, rfl⟩
-    exact ⟨e.symm y, h1, e.apply_symm_apply y⟩
-
 private abbrev Triple (X : Type) := Fin 3 × X
 
 private theorem triple_homeo_perm {I : IdealRef} (e : Triple (Ref I) ≃ₜ Triple (Ref I)) :
@@ -1588,7 +1574,7 @@ private theorem spectrum_homeo_fiber (e : Spectrum ≃ₜ Spectrum) :
   have := ref_connected (I_cb n)
   let m : ℕ := (e ⟨n, ⟨0⟩⟩).1
   have hmap : e '' range (specMk n) = range (specMk m) := by
-    have h1 := homeo_image_connectedComponent e (⟨n, ⟨0⟩⟩ : Spectrum)
+    have h1 := e.image_connectedComponent (⟨n, ⟨0⟩⟩ : Spectrum)
     rw [spectrum_connectedComponent n ⟨0⟩, spectrum_connectedComponent m (e ⟨n, ⟨0⟩⟩).2] at h1
     exact h1
   have hmn : n = m := by
@@ -1895,7 +1881,7 @@ private theorem sum_preserves_inl_of_component_nonhomeo {X Y : Type}
       have himg : e '' connectedComponent (Sum.inl x : X ⊕ Y) =
           connectedComponent (Sum.inr y : X ⊕ Y) := by
         rw [← he]
-        exact homeo_image_connectedComponent e (Sum.inl x)
+        exact e.image_connectedComponent (Sum.inl x)
       let eM : connectedComponent (Sum.inl x : X ⊕ Y) ≃ₜ
           connectedComponent (Sum.inr y : X ⊕ Y) :=
         (e.image (connectedComponent (Sum.inl x : X ⊕ Y))).trans (Homeomorph.setCongr himg)

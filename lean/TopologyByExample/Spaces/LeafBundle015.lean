@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.RigidRetraction
 import all TopologyByExample.Theorems.RigidRetraction
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # `TopologyByExample.Spaces.LeafBundle015`
@@ -210,18 +211,6 @@ theorem compactSpace : CompactSpace Point := by
       obtain ⟨j, hj, hpj⟩ := mem_iUnion₂.1 (ht hmem)
       exact mem_iUnion₂.2 ⟨j, Finset.mem_insert_of_mem hj, hpj⟩
 
-private theorem homeomorph_image_connectedComponent (h : Point ≃ₜ Point) (p : Point) :
-    h '' connectedComponent p = connectedComponent (h p) := by
-  apply Subset.antisymm
-  · exact (isPreconnected_connectedComponent.image _
-      h.continuous.continuousOn).subset_connectedComponent ⟨p, mem_connectedComponent, rfl⟩
-  · intro q hq
-    have hpre : h.symm '' connectedComponent (h p) ⊆ connectedComponent p :=
-      (isPreconnected_connectedComponent.image _
-        h.symm.continuous.continuousOn).subset_connectedComponent
-        ⟨h p, mem_connectedComponent, h.symm_apply_apply p⟩
-    exact ⟨h.symm q, hpre ⟨q, hq, rfl⟩, h.apply_symm_apply q⟩
-
 private theorem connectedComponent_apex : connectedComponent apex = {apex} := by
   apply Subset.antisymm _ (singleton_subset_iff.2 mem_connectedComponent)
   intro p hp
@@ -270,7 +259,7 @@ private theorem homeomorph_apex (h : Point ≃ₜ Point) : h apex = apex := by
   cases hx : h apex with
   | apex => exact hne hx
   | piece n b x =>
-    have himg := homeomorph_image_connectedComponent h apex
+    have himg := h.image_connectedComponent apex
     rw [connectedComponent_apex, hx, connectedComponent_piece, image_singleton, hx] at himg
     obtain ⟨y, hy⟩ := exists_ne x
     have hmem : piece n b y ∈ ({piece n b x} : Set Point) :=
@@ -286,7 +275,7 @@ private theorem homeomorph_piece_action (h : Point ≃ₜ Point) (n : ℕ) (b : 
   | apex => exact (hx0 hval).elim
   | piece m c y =>
     have himg : h '' (piece n b '' univ) = piece m c '' univ := by
-      have := homeomorph_image_connectedComponent h (piece n b (RigidSubtree.root n))
+      have := h.image_connectedComponent (piece n b (RigidSubtree.root n))
       rwa [connectedComponent_piece, hval, connectedComponent_piece] at this
     have hmem : ∀ x : RigidSubtree n, ∃ z : RigidSubtree m, h (piece n b x) = piece m c z := by
       intro x

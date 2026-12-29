@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.RigidAttachments
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Hausdorff torsion homeomorphism group spaces failing compact-open continuity
@@ -225,18 +226,6 @@ theorem not_connectedSpace : ¬PreconnectedSpace Point := by
   simp only [hood, Fin.isValue, mem_ofPred_eq, Fin.reduceEq, nonpos_iff_eq_zero, one_ne_zero,
       and_self, Nat.unpair_zero, Prod.fst_zero, or_self] at h0
 
-private theorem homeomorph_image_connectedComponent {X : Type*} [TopologicalSpace X]
-    (h : X ≃ₜ X) (p : X) : h '' connectedComponent p = connectedComponent (h p) := by
-  apply Subset.antisymm
-  · exact (isPreconnected_connectedComponent.image _
-      h.continuous.continuousOn).subset_connectedComponent ⟨p, mem_connectedComponent, rfl⟩
-  · intro q hq
-    have hpre : h.symm '' connectedComponent (h p) ⊆ connectedComponent p :=
-      (isPreconnected_connectedComponent.image _
-        h.symm.continuous.continuousOn).subset_connectedComponent
-        ⟨h p, mem_connectedComponent, h.symm_apply_apply p⟩
-    exact ⟨h.symm q, hpre ⟨q, hq, rfl⟩, h.apply_symm_apply q⟩
-
 private theorem connectedComponent_apex : connectedComponent apex = {apex} := by
   apply Subset.antisymm _ (singleton_subset_iff.2 mem_connectedComponent)
   intro p hp
@@ -284,7 +273,7 @@ private theorem homeomorph_apex (h : Point ≃ₜ Point) : h apex = apex := by
   cases hx : h apex with
   | apex => exact hne hx
   | piece j c x =>
-    have himg := homeomorph_image_connectedComponent h apex
+    have himg := h.image_connectedComponent apex
     rw [connectedComponent_apex, hx, connectedComponent_piece, image_singleton, hx] at himg
     obtain ⟨y, hy⟩ := exists_ne x
     have hmem : piece j c y ∈ ({piece j c x} : Set Point) :=
@@ -304,7 +293,7 @@ private theorem homeomorph_piece_action (h : Point ≃ₜ Point) (j : ℕ) (c : 
   | apex => exact (hx0 hval).elim
   | piece m d y =>
     have himg : h '' (piece j c '' univ) = piece m d '' univ := by
-      have := homeomorph_image_connectedComponent h (piece j c (RigidSubtree.root j))
+      have := h.image_connectedComponent (piece j c (RigidSubtree.root j))
       rwa [connectedComponent_piece, hval, connectedComponent_piece] at this
     have hmem : ∀ x : RigidSubtree j, ∃ z : RigidSubtree m, h (piece j c x) = piece m d z := by
       intro x
@@ -679,7 +668,7 @@ private theorem double_homeomorph_apex (h : DoublePoint ≃ₜ DoublePoint) (b :
         ext ⟨b', p'⟩; simp
       have hcc_p : connectedComponent (c, piece j d x) = {c} ×ˢ (piece j d '' univ) := by
         rw [connectedComponent_prod, connectedComponent_bool, connectedComponent_piece]
-      have himg := homeomorph_image_connectedComponent h (b, apex)
+      have himg := h.image_connectedComponent (b, apex)
       rw [hcc_b, hval, hcc_p, image_singleton, hval] at himg
       obtain ⟨y, hy⟩ := exists_ne x
       have hmem : (c, piece j d y) ∈ ({(c, piece j d x)} : Set DoublePoint) :=
@@ -708,7 +697,7 @@ theorem double_torsionHomeomorphismGroup : TorsionHomeomorphismGroup DoublePoint
         have h2 := h.injective this.symm
         cases congrArg Prod.snd h2
       | piece m d y =>
-        have himg := homeomorph_image_connectedComponent h (b, piece j c (RigidSubtree.root j))
+        have himg := h.image_connectedComponent (b, piece j c (RigidSubtree.root j))
         rw [hcc, hval, hcc] at himg
         have hmem : ∀ x : RigidSubtree j,
             ∃ z : RigidSubtree m, h (b, piece j c x) = (b', piece m d z) := by
