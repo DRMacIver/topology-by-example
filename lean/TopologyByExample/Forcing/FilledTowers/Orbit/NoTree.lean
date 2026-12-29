@@ -90,7 +90,7 @@ theorem noTree (hs : c.switch ≠ ∅) (hg : IsGeneric (B.poset B.index_top) G) 
   obtain ⟨β, hβ, hγβ, hu, hu', he, htag⟩ := h.late _ hf _ (zfNat_mem_omega 2) _ hγ
   have hq : c.Task β := fun h ↦ (by decide : 2 ≠ 1)
     (zfNat_injective (show zfNat 2 = zfNat 1 from htag.symm.trans h))
-  have hsp : c.Special β := ⟨hs, fun h ↦ (by decide : 2 ≠ 0)
+  have hsp : c.Special β := ⟨hs, .inl fun h ↦ (by decide : 2 ≠ 0)
     (zfNat_injective (show zfNat 2 = zfNat 0 from htag.symm.trans h))⟩
   have hi := B.index_lt hβ
   have hsub := B.subset_of_mem B.index_top hβ

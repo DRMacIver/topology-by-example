@@ -13,11 +13,12 @@ import TopologyByExample.Forcing.Model.Elements
 /-!
 # Ground parameters for the iteration with changes of blocks
 
-The predecessor of each late successor carries a task. Tag zero
-requests coding of a zeroth row, and tag one requests Hechler forcing.
-Larger tags request specialisation of the relations when enabled and
-coding of the zeroth row otherwise. The tests for matching generic filters
-use the whole schedule and the two tables of codes as parameters.
+The predecessor of each late successor carries a task. Tag one requests
+Hechler forcing. At other tags, the switch permits three schedules.
+Switch zero codes a zeroth row, switch one codes at tag zero and specialises
+at larger tags, and switch two specialises at every task. The tests for
+matching generic filters use the whole schedule and the two tables of
+codes as parameters.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -62,10 +63,10 @@ def proposal (c : Config.{u}) (α : ZFSet.{u}) := apply c.raw (ZFSet.sUnion α)
 value requests an order built from the scheduled name. -/
 def Task (c : Config.{u}) (α : ZFSet.{u}) := apply c.tag (ZFSet.sUnion α) ≠ insert ∅ ∅
 
-/-- At a task stage, use the specialisation order if enabled and the tag
-is nonzero. The tag zero always requests a `Q`-set order. -/
+/-- Choose the specialisation order at nonzero tags for switch one
+and at all tags for larger switches. -/
 def Special (c : Config.{u}) (α : ZFSet.{u}) :=
-  c.switch ≠ ∅ ∧ apply c.tag (ZFSet.sUnion α) ≠ ∅
+  c.switch ≠ ∅ ∧ (apply c.tag (ZFSet.sUnion α) ≠ ∅ ∨ c.switch ≠ insert ∅ ∅)
 
 /-- Whether a stage codes a subset or specialises a forest. -/
 def Coding (c : Config.{u}) (O α : ZFSet.{u}) := α ∉ c.D.T ∧ α ∉ O ∧ c.Task α

@@ -32,18 +32,10 @@ open TransitiveModel
 
 open Hechler
 
-theorem exists_config_with (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier)
-    (sh : Bool) : ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier ∧
-      (c.switch ≠ ∅ ↔ sh = true) := by
-  let s : ZFSet.{u} := if sh then insert ∅ ∅ else ∅
-  have hs' : s ∈ M.carrier := by
-    unfold s
-    split
-    exacts [insert_mem (empty_mem _) (empty_mem _), empty_mem _]
-  have he' : s ≠ ∅ ↔ sh = true := by
-    cases sh
-    · exact iff_of_false (fun h ↦ h rfl) Bool.false_ne_true
-    exact iff_of_true empty_ne_zfNat_one.symm rfl
+/-- Choose the schedule with any prescribed switch. -/
+theorem exists_config_of_switch (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier)
+    {s : ZFSet.{u}} (hs' : s ∈ M.carrier) :
+    ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier ∧ c.switch = s := by
   obtain ⟨D, ht, ok, full⟩ := exists_code hch limitStages_mem limitStages_subset
     (fun _ ↦ exists_limitStage_above) fun _ ↦ exists_prev
   obtain ⟨A, ha⟩ := Hechler.exists_listing hch
@@ -54,7 +46,7 @@ theorem exists_config_with (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.
     fsNicePreorders_mem FSBook.empty_nice (hasInjectionIn_fsNicePreorders_aleph2_of_gch hgch)
     omega_mem ZFSet.omega_zero (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 2))
   refine ⟨⟨D, L, A, C, E, raw, tag, fsDomain M.carrier (aleph2In M.carrier), s⟩,
-    ⟨ok, full, ha, hl, hv, ?_, hc, hb, he, hu, hr, hq, hs', rfl, ?_⟩, ht, he'⟩
+    ⟨ok, full, ha, hl, hv, ?_, hc, hb, he, hu, hr, hq, hs', rfl, ?_⟩, ht, rfl⟩
   · simpa only [ht, e] using hs
   intro F hF t hτ α hα
   obtain ⟨δ, hδ, hαδ, ho⟩ : ∃ δ ∈ aleph2In M.carrier, α ∈ insert δ δ ∧
@@ -69,6 +61,22 @@ theorem exists_config_with (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.
     ht ▸ insert_notMem_limitStages _, fun h ↦ ho (isOrdinal_aleph1In.isTransitive _ h
       (ZFSet.mem_insert_of_mem _ hδγ)), ?_⟩
   simpa only [Config.proposal, sUnion_insert_self (isOrdinal_aleph2In.mem hγ)] using And.intro hr hq
+
+theorem exists_config_with (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier)
+    (sh : Bool) : ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier ∧
+      (c.switch ≠ ∅ ↔ sh = true) ∧ (c.switch ≠ ∅ → c.switch = insert ∅ ∅) := by
+  let s : ZFSet.{u} := if sh then insert ∅ ∅ else ∅
+  have hs' : s ∈ M.carrier := by
+    unfold s
+    split
+    exacts [insert_mem (empty_mem _) (empty_mem _), empty_mem _]
+  have he' : s ≠ ∅ ↔ sh = true := by
+    cases sh
+    · exact iff_of_false (fun h ↦ h rfl) Bool.false_ne_true
+    exact iff_of_true empty_ne_zfNat_one.symm rfl
+  obtain ⟨c, hc, ht, hcs⟩ := exists_config_of_switch M hch hgch hs'
+  refine ⟨c, hc, ht, hcs.symm ▸ he', fun h ↦ hcs.trans ?_⟩
+  exact ite_eq_left (he'.mp (hcs ▸ h))
 
 theorem exists_config (M : CTM.{u}) (hch : CHIn M.carrier) (hgch : GCHIn M.carrier) :
     ∃ c : Config.{u}, c.Valid M ∧ c.D.T = limitStages M.carrier := by

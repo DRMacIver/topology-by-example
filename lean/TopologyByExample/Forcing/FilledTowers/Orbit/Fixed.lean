@@ -15,12 +15,12 @@ import TopologyByExample.Forcing.FilledTowers.Orbit.Forest.Common
 /-!
 # Conditions in the submodel are fixed
 
-Take a countable submodel with height δ. At each task in the submodel
-the translated relations agree on pairs below δ when only block δ is
-changed. A code in the submodel therefore retains its interpretation.
-For a `Q`-set task this uses agreement on the zeroth rows and the fact
-that the promised branches have indices below δ. For specialisation all
-marks have height below δ, where changes on block δ are discarded.
+Take a countable submodel with height κ. At each task in the submodel
+the translated relations agree on pairs below κ when only block δ
+outside the submodel is changed. For specialisation all marks have
+height below κ, so these changes are discarded. For a `Q`-set task we
+also assume δ = κ, using agreement on the zeroth rows and the fact
+that the promised branches have indices below κ.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -40,20 +40,24 @@ section
 variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {α θ K R X : ZFSet.{u}}
   {G : Set ZFSet.{u}}
 
-/-- Changes confined to the first block outside the submodel fix all its conditions. -/
-def Config.Fixed (c : Config.{u}) (B : Book M) (K : ZFSet.{u}) {α : ZFSet.{u}} (hi : B.Index α) :=
-  ∀ g ∈ c.C, Only (aleph1In M.carrier) (K ∩ aleph1In M.carrier) g ∅ →
+/-- Changes confined to block δ fix all conditions in K. -/
+def Config.FixedAt (c : Config.{u}) (B : Book M) (K δ : ZFSet.{u}) {α : ZFSet.{u}}
+    (hi : B.Index α) : Prop :=
+  ∀ g ∈ c.C, Only (aleph1In M.carrier) δ g ∅ →
     ∀ {G H}, IsGeneric (B.poset hi) G → IsGeneric (B.poset hi) H →
     c.Paired B g α G H → ∀ p ∈ K, p ∈ G ↔ p ∈ H
 
-/-- The initial parts of all translated relations are unchanged by a
-change confined to the first block outside the submodel. -/
-theorem Follows.initial (h : Follows c B) (k : B.Submodel c.A θ K)
-    (hn : c.raw ∈ K) (hk : α ∈ K) (hi : B.Index α) (hf : c.Fixed B K hi)
+/-- Changes confined to the first block outside the submodel fix all its conditions. -/
+def Config.Fixed (c : Config.{u}) (B : Book M) (K : ZFSet.{u}) {α : ZFSet.{u}} (hi : B.Index α) :=
+  c.FixedAt B K (K ∩ aleph1In M.carrier) hi
+
+/-- A change fixing conditions in K preserves the initial parts of all translated relations. -/
+theorem Follows.initial {δ : ZFSet.{u}} (h : Follows c B) (k : B.Submodel c.A θ K)
+    (hn : c.raw ∈ K) (hk : α ∈ K) (hi : B.Index α) (hf : c.FixedAt B K δ hi)
     (hg : IsGeneric (B.poset hi) G)
     (hr : c.Tables (B.ext α G) (aleph1In M.carrier) α (B.gset α G) R X)
     (a) (ha : a ∈ c.C) (b) (hb : b ∈ c.C)
-    (e : Only (aleph1In M.carrier) (K ∩ aleph1In M.carrier) a b)
+    (e : Only (aleph1In M.carrier) δ a b)
     (i) (hi' : i ∈ K ∩ aleph1In M.carrier) (j) (hj : j ∈ K ∩ aleph1In M.carrier) :
     ZFSet.pair a (ZFSet.pair i j) ∈ R ↔ ZFSet.pair b (ZFSet.pair i j) ∈ R := by
   have hc := h.table.blocks
@@ -64,7 +68,7 @@ theorem Follows.initial (h : Follows c B) (k : B.Submodel c.A θ K)
   have hb' := h.carries α b hb
   obtain ⟨L, hl, h₁⟩ := h.exists_image ha ha' hi hg
   obtain ⟨T, ht, h₂⟩ := h.exists_image hb hb' hi hg
-  have hm : Only (aleph1In M.carrier) (K ∩ aleph1In M.carrier) (mix a b) ∅ := by
+  have hm : Only (aleph1In M.carrier) δ (mix a b) ∅ := by
     intro j hj hj' n hn
     simp only [mem_mix, e j hj hj' n hn, iff_self, not_true_eq_false, ZFSet.notMem_empty]
   have eq := hf _ (hc.add ha hb) hm hl ht (h.difference ha hi hg hl h₁ h₂)
@@ -103,10 +107,12 @@ private theorem level_below (i) (hi : i ∈ aleph1In M.carrier) (n) (hn : n ∈ 
 
 include hn hc
 
-private theorem same_code (hi : B.Index α) (hh : IsGeneric (B.poset hi) H) (hβ : β ∈ α)
-    (hk : β ∈ K) (hf : c.Fixed B K (B.index_of_mem hi hβ))
+private theorem same_code {δ : ZFSet.{u}} (hi : B.Index α) (hh : IsGeneric (B.poset hi) H)
+    (hβ : β ∈ α)
+    (hk : β ∈ K) (hf : c.FixedAt B K δ (B.index_of_mem hi hβ))
+    (heq : ¬ c.Special β → δ = K ∩ aleph1In M.carrier)
     (hq : c.Coding (aleph1In M.carrier) β) (h0 : g ∈ c.C)
-    (ho : Only (aleph1In M.carrier) (K ∩ aleph1In M.carrier) g ∅)
+    (ho : Only (aleph1In M.carrier) δ g ∅)
     (hu : i ∈ K ∩ aleph1In M.carrier) (hj : j ∈ aleph1In M.carrier)
     (he : Match (aleph1In M.carrier) c.C c.E g i j) : i ∈ B.coord H β ↔ j ∈ B.coord H β := by
   have hβ' := B.index_subset hi hβ
@@ -138,6 +144,8 @@ private theorem same_code (hi : B.Index α) (hh : IsGeneric (B.poset hi) H) (hβ
       have e := hf' a ha b hb hm
       exact hne (and_congr (e x (hd'.isTransitive _ hy' hx) y hy')
         (not_congr (e _ h₀ _ h₀)))
+    have hδ := heq hsp
+    subst δ
     have hr := (h.layout.gives_iff.mp hs.2.2.2).reads
     have ht' : Together (aleph1In M.carrier) c.C
         (zeroth (aleph1In M.carrier) c.C S) g ∅ := by
@@ -151,16 +159,18 @@ private theorem same_code (hi : B.Index α) (hh : IsGeneric (B.poset hi) H) (hβ
     exact ⟨(hw.separate hsp i hv j hj).mpr h₁, (hw.separate hsp j hj i hv).mpr h₂⟩
   exact ⟨fun hx ↦ hu.up _ hx _ he'.1, fun hx ↦ hu.up _ hx _ he'.2⟩
 
-theorem fixed (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K)
-    (hout : ∀ n ∈ ZFSet.omega, apply c.L.stage (ZFSet.pair (K ∩ aleph1In M.carrier) n) ∉ K)
-    (hi : B.Index α) : c.Fixed B K hi := by
+private theorem fixedAt {δ : ZFSet.{u}}
+    (heq : ∀ β, ¬ c.Special β → δ = K ∩ aleph1In M.carrier)
+    (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K)
+    (hout : ∀ n ∈ ZFSet.omega, apply c.L.stage (ZFSet.pair δ n) ∉ K)
+    (hi : B.Index α) : c.FixedAt B K δ hi := by
   induction α using ZFSet.inductionOn with
   | _ α ih =>
   intro g h0 ho G H hg hh hp
   have hj : ∀ β ∈ K, β ∉ changes (aleph1In M.carrier) c.L.stage g := by
     intro β hk he
     obtain ⟨-, i, hu, n, hn, rfl, ht⟩ := ZFSet.mem_sep.mp he
-    by_cases e : i = K ∩ aleph1In M.carrier
+    by_cases e : i = δ
     · exact hout _ hn (e ▸ hk)
     exact toggle_empty (((ho _ hu e).toggle hn).mp ht)
   have eq (β) (hβ : β ∈ α) (hk : β ∈ K) (i) (hu : i ∈ K ∩ aleph1In M.carrier) :
@@ -173,7 +183,7 @@ theorem fixed (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K
     obtain ⟨hki, hv⟩ := ZFSet.mem_inter.mp hu
     by_cases hq : c.Coding (aleph1In M.carrier) β
     · obtain ⟨j, hν, he⟩ := h.table.total h0 hv
-      have e := h.same_code k hn hc hd hi hh hβ hk hf hq h0 ho hu hν he
+      have e := h.same_code k hn hc hd hi hh hβ hk hf (heq β) hq h0 ho hu hν he
       exact (hp β hβ _ hv _ hν (by rwa [Config.Pair, ite_eq_left hq])).trans e.symm
     have heq := hf g h0 ho hg' hh' (hp.res hi hi' hs hg hh)
     refine hp β hβ i hv i hv ?_
@@ -182,6 +192,21 @@ theorem fixed (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K
       hk hki hv hg' hh' heq
   exact fun p hk ↦ ⟨k.transfer hi hg hh (fun _ hβ hk i hi ↦ (eq _ hβ hk i hi).mp) p hk,
     k.transfer hi hh hg (fun _ hβ hk i hi ↦ (eq _ hβ hk i hi).mpr) p hk⟩
+
+theorem fixed (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K)
+    (hout : ∀ n ∈ ZFSet.omega, apply c.L.stage (ZFSet.pair (K ∩ aleph1In M.carrier) n) ∉ K)
+    (hi : B.Index α) : c.Fixed B K hi := by
+  exact h.fixedAt k hn hc hd (fun _ _ ↦ rfl) ha he hx hout hi
+
+/-- Without `Q`-set coding, changes on any one block outside K fix its conditions. -/
+theorem fixedOutside (ha : c.A ∈ K) (he : c.D.E ∈ K) (hx : ZFSet.sUnion c.D.X ∈ K)
+    (hs : ∀ β, c.Special β) {δ : ZFSet.{u}} (hδ : δ ∈ aleph1In M.carrier)
+    (hout : δ ∉ K) (hi : B.Index α) : c.FixedAt B K δ hi := by
+  refine h.fixedAt k hn hc hd (fun β hb ↦ (hb (hs β)).elim) ha he hx ?_ hi
+  intro n hn' hK
+  have hy := apply_mem_codomain h.layout.stage.1 (ZFSet.pair_mem_prod.mpr ⟨hδ, hn'⟩)
+  exact hout (ZFSet.mem_inter.mp (h.level_below k hd δ hδ n hn'
+    (ZFSet.mem_inter.mpr ⟨hK, hy⟩))).1
 
 end Follows
 

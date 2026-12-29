@@ -42,10 +42,12 @@ private theorem unchanged (m : Move C O g d e) (hi : i ∈ O) (hn : n ∈ ZFSet.
     (m _ ha _ (apply_mem_codomain hf (ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩))).mp he, ?_⟩
   rw [trim_mix, trim_eq hc hg hc.empty ho hu, trim_empty, mix_empty]
 
+variable {κ : ZFSet.{u}}
+
 private theorem fixed_marks (m : Move C O g d e)
-    (hl : ∀ a ∈ C, ∀ y ∈ O, ZFSet.pair a y ∈ d → y ∈ k)
-    (hr : ∀ i ∈ O, ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair i n) ∈ k → i ∈ k)
-    (hu : ∀ i ∈ k, ¬ Needed O C R i k)
+    (hl : ∀ a ∈ C, ∀ y ∈ O, ZFSet.pair a y ∈ d → y ∈ κ)
+    (hr : ∀ i ∈ O, ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair i n) ∈ κ → i ∈ κ)
+    (hu : ∀ i ∈ κ, ¬ Needed O C R i k)
     (hi : i ∈ O) (hn : n ∈ ZFSet.omega) :
     Mark O C f R d a i n ↔ Mark O C f R e a i n := by
   have hy := apply_mem_codomain hf (ZFSet.pair_mem_prod.mpr ⟨hi, hn⟩)
@@ -62,9 +64,9 @@ private theorem fixed_marks (m : Move C O g d e)
 omit hc in
 theorem Order.fixed (h : Order V O C f E R W) (ht : Table O C E)
     (hp : p ∈ O) (hq : q ∈ O) (m : Match O C E g p q)
-    (hl : ∀ a ∈ C, ∀ y ∈ O, ZFSet.pair a y ∈ neg E p → y ∈ k)
-    (hr : ∀ i ∈ O, ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair i n) ∈ k → i ∈ k)
-    (hu : ∀ i ∈ k, ¬ Needed O C R i k) :
+    (hl : ∀ a ∈ C, ∀ y ∈ O, ZFSet.pair a y ∈ neg E p → y ∈ κ)
+    (hr : ∀ i ∈ O, ∀ n ∈ ZFSet.omega, apply f (ZFSet.pair i n) ∈ κ → i ∈ κ)
+    (hu : ∀ i ∈ κ, ¬ Needed O C R i k) :
     ZFSet.pair p q ∈ W ∧ ZFSet.pair q p ∈ W := by
   have hm {a i n} (hi : i ∈ O) (hn : n ∈ ZFSet.omega) :=
     fixed_marks (a := a) ht.blocks hg ho hf m.2 hl hr hu hi hn
