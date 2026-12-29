@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 
-public import Mathlib.Topology.Separation.Regular
+public import TopologyByExample.Theorems.BoundaryBumping
 
 /-!
 # Separating components in compact Hausdorff spaces
@@ -29,16 +29,8 @@ variable {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X]
 /-- Compact Hausdorff components can be separated from closed sets by clopens. -/
 theorem clopen_separation {F G : Set X} (hf : IsClosed F) (hg : IsClosed G)
     (hd : ∀ x ∈ F, ∀ y ∈ G, y ∉ connectedComponent x) :
-    ∃ U, IsClopen U ∧ F ⊆ U ∧ Disjoint U G := by
-  let q : X → ConnectedComponents X := ConnectedComponents.mk
-  have hq : Continuous q := ConnectedComponents.continuous_coe
-  have hs : q '' F ⊆ (q '' G)ᶜ := by
-    rintro _ ⟨x, hx, rfl⟩ ⟨y, hy, he⟩
-    exact hd x hx y hy (ConnectedComponents.coe_eq_coe'.mp he)
-  obtain ⟨C, hc, hf', hg'⟩ := exists_clopen_of_closed_subset_open (hf.isCompact.image hq).isClosed
-    (hg.isCompact.image hq).isClosed.isOpen_compl hs
-  exact ⟨q ⁻¹' C, hc.preimage hq, image_subset_iff.mp hf',
-    disjoint_left.mpr fun _ hx hy ↦ hg' hx (mem_image_of_mem q hy)⟩
+    ∃ U, IsClopen U ∧ F ⊆ U ∧ Disjoint U G :=
+  exists_isClopen_of_disjoint_connectedComponents hf hg hd
 
 /-- The union in the ambient space of all components of `A` that meet `F`. -/
 def hull (A F : Set X) : Set X :=

@@ -2643,10 +2643,12 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   Hausdorff `Y` is not normal when the graph of a map `X → Y` and a horizontal line cannot be
   separated by convergent sequences; so `W × (W + 1)` is not normal for a well order `W` with no
   maximum whose countable sets are bounded.
-- `TopologyByExample/Theorems/SierpinskiContinuum.lean`: boundary bumping and Sierpiński's
-  theorem: a compact preconnected subset of a Hausdorff space covered by countably many pairwise
-  disjoint closed sets meets at most one of them; so a countable T₁ space has only constant
-  paths.
+- [Boundary bumping](TopologyByExample/Theorems/BoundaryBumping.lean). In a Hausdorff space,
+  let a preconnected set `D` meet the complement of an open set `U`. If a compact set `K`
+  contains `D ∩ U`, every component of `K` meeting `D` also meets the complement of `U`.
+- [Sierpiński's theorem](TopologyByExample/Theorems/ForcingBaseTwin092.lean). A compact
+  preconnected subset of a Hausdorff space covered by countably many pairwise disjoint
+  closed sets meets at most one of them. Hence a countable T₁ space has only constant paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it; continuous images and open subspaces inherit it.
 - [Banach and Fréchet spaces](../notes/banach-spaces/library.md). In
