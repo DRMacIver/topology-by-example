@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tracked.Boundary.Lifting
 public import TopologyByExample.Forcing.Tracked.Completion
-public import TopologyByExample.Forcing.Tracked.Exception.Selection
+public import TopologyByExample.Forcing.Tracked.Exceptions
 import TopologyByExample.Forcing.Tracked.Compact
 
 /-!

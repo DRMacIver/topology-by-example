@@ -52,7 +52,7 @@ theorem exists_gch_ladder_points :
   have hsm := small S hb hI ha
   have hn {α} (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)) :=
     noNew S hb hI hlim ha hg hs hd hα
-  let P : Paired hb A := .of_orders hb (fun i ↦ IsLimitOrdinal i ∧ i ∉ I)
+  let P : Paired hb A := .ofOrders hb (fun i ↦ IsLimitOrdinal i ∧ i ∉ I)
     (fun _ ↦ ha) (fun _ ↦ hsm) hn
     (fun hβ h ↦ .trans (.mix_left _ (ZFSet.mem_sep.mpr ⟨hβ, pairStage_limit h.1⟩))
       (.trans (.mix_right _ h.2) (.mix_left _ (ZFSet.mem_sep.mpr ⟨hβ, h.1⟩))))

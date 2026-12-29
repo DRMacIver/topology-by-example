@@ -62,7 +62,7 @@ structure Paired (hb : b ∈ M.carrier) (S : CSIterSpec M (aleph2In M.carrier)) 
           ∃ A : Presentation ((csIterStageQ M S hs).eval hG), A.R = R
 
 /-- Any designated pairs using the two unrestricted orders suffice. -/
-@[expose] def Paired.of_orders (hb : b ∈ M.carrier) {S : CSIterSpec M (aleph2In M.carrier)}
+@[expose] def Paired.ofOrders (hb : b ∈ M.carrier) {S : CSIterSpec M (aleph2In M.carrier)}
     (site : ZFSet.{u} → Prop) (ha : CHIn M.carrier → CHStages S)
     (hsm : CHIn M.carrier → ∀ α (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
       (csIterPoset M S hα).P ⊆ PartitionForcing.Small M.carrier)
@@ -89,7 +89,7 @@ structure Paired (hb : b ∈ M.carrier) (S : CSIterSpec M (aleph2In M.carrier)) 
 
 /-- The compact point iteration with no restriction on the prepared list. -/
 @[expose] def unguarded (hb : b ∈ M.carrier) : Paired hb (iteration hb) :=
-  .of_orders hb IsLimitOrdinal (pic hb).chStages (small_conditions hb) (noNew_iteration hb)
+  .ofOrders hb IsLimitOrdinal (pic hb).chStages (small_conditions hb) (noNew_iteration hb)
     (fun hβ hl ↦ same_first hb (ZFSet.mem_sep.mpr ⟨hβ, hl⟩)) (same_second hb)
 
 end TopologyByExample.Forcing.CompactPoints.Cells
