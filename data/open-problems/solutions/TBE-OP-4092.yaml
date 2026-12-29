@@ -1,15 +1,36 @@
 problem_id: TBE-OP-4092
-resolution: consistent
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4092_of_borelConjecture"
-forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
-points: 30
-notes: >-
-  In the Laver model every strong measure zero subset of the integer sequences
-  is countable, so is eventually bounded. The positive consistency direction
-  is still open here.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.not_op4092_of_borelConjecture"
+    forcing_declaration: "TopologyByExample.Forcing.borelConjectureConsistent"
+    points: 30
+    notes: >-
+      In the Laver model every strong measure zero subset of the integer sequences
+      is countable, so is eventually bounded. The positive consistency direction
+      is still open here.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseSubgroup.exists_subgroup
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The other half: under CH there is an unbounded strong measure zero subgroup of the
+      integer sequences failing Menger. The consistency of such a subgroup is a theorem of
+      Tomasz Weiss, A note on unbounded strongly measure zero subgroups of the Baer–Specker
+      group, Topology Appl. 156 (2008), no. 1, 138–141. The construction here adds one
+      generator at a time. At each stage the prefix covers are kept valid for all finite
+      perturbations of the subgroup, and the generators have sparse supports with entries
+      large enough to preclude cancellation. On the clopen part with nonzero first coordinate
+      the positions of the successive nonzero entries obstruct Menger. With the first award,
+      the statement is independent of ZFC.
