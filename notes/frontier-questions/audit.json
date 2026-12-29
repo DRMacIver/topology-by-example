@@ -1,0 +1,133 @@
+{
+  "n": 120,
+  "mean_predicted_unsolved": 0.5756138872970981,
+  "unsolved": 40,
+  "verified": 79,
+  "yes": 66,
+  "no": 13,
+  "independent": 1,
+  "immediate": 4,
+  "missing_proof": 1,
+  "rejected_proof": 0,
+  "immediate_wilson95": [
+    0.0130375510983506,
+    0.082580337559106
+  ],
+  "unsolved_wilson95": [
+    0.25531740501258443,
+    0.4216889837936501
+  ],
+  "without_verified_resolution_wilson95": [
+    0.26290438368564517,
+    0.4302516856802777
+  ],
+  "strata": [
+    {
+      "n": 24,
+      "mean_predicted_unsolved": 0.37185857559377766,
+      "unsolved": 2,
+      "verified": 22,
+      "yes": 20,
+      "no": 2,
+      "independent": 0,
+      "immediate": 0,
+      "missing_proof": 0,
+      "rejected_proof": 0
+    },
+    {
+      "n": 24,
+      "mean_predicted_unsolved": 0.4552500448077619,
+      "unsolved": 5,
+      "verified": 19,
+      "yes": 15,
+      "no": 4,
+      "independent": 0,
+      "immediate": 2,
+      "missing_proof": 0,
+      "rejected_proof": 0
+    },
+    {
+      "n": 24,
+      "mean_predicted_unsolved": 0.5615354460086384,
+      "unsolved": 5,
+      "verified": 18,
+      "yes": 16,
+      "no": 2,
+      "independent": 1,
+      "immediate": 1,
+      "missing_proof": 1,
+      "rejected_proof": 0
+    },
+    {
+      "n": 24,
+      "mean_predicted_unsolved": 0.6805712975291716,
+      "unsolved": 12,
+      "verified": 12,
+      "yes": 9,
+      "no": 3,
+      "independent": 0,
+      "immediate": 0,
+      "missing_proof": 0,
+      "rejected_proof": 0
+    },
+    {
+      "n": 24,
+      "mean_predicted_unsolved": 0.8088540725461408,
+      "unsolved": 16,
+      "verified": 8,
+      "yes": 6,
+      "no": 2,
+      "independent": 0,
+      "immediate": 1,
+      "missing_proof": 0,
+      "rejected_proof": 0
+    }
+  ],
+  "readers": [
+    {
+      "n": 40,
+      "mean_predicted_unsolved": 0.5767113939660542,
+      "unsolved": 16,
+      "verified": 24,
+      "yes": 20,
+      "no": 4,
+      "independent": 0,
+      "immediate": 0,
+      "missing_proof": 0,
+      "rejected_proof": 0
+    },
+    {
+      "n": 40,
+      "mean_predicted_unsolved": 0.5698015871971474,
+      "unsolved": 15,
+      "verified": 25,
+      "yes": 22,
+      "no": 3,
+      "independent": 0,
+      "immediate": 2,
+      "missing_proof": 0,
+      "rejected_proof": 0
+    },
+    {
+      "n": 40,
+      "mean_predicted_unsolved": 0.5803286807280926,
+      "unsolved": 9,
+      "verified": 30,
+      "yes": 24,
+      "no": 6,
+      "independent": 1,
+      "immediate": 2,
+      "missing_proof": 1,
+      "rejected_proof": 0
+    }
+  ],
+  "brier": 0.24110693958877252,
+  "log_loss": 0.6807110981170506,
+  "auc": 0.7587499999999999,
+  "platt_slope": 1.2482147516317328,
+  "platt_intercept": 1.246926337660762,
+  "platt_in_sample_brier": 0.17953360657130832,
+  "platt_in_sample_log_loss": 0.5414838162905443,
+  "platt_held_out_reader_brier": 0.1878889123171523,
+  "platt_held_out_reader_log_loss": 0.5641587590791329
+}

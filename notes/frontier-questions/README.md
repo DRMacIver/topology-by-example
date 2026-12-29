@@ -463,7 +463,9 @@ six. Each frequency limit is attained, and the largest Jaccard
 similarity is exactly $9/10$. Of the 10,000 questions, 6,679 have
 exactly one negative condition and 298 have none. The mean predicted
 probability of an UNSOLVED response is 57.8%. The [blind trial](validation.md)
-tests this prediction on a stratified sample.
+tested this prediction on a stratified sample. The [trial report](audit.md)
+compares the predictions with the first responses and gives the results
+of the subsequent proof checks.
 
 Dropping one condition at a time gives 49,552 lists, of which
 43,675 are distinct. Every list has a witness. Counting repetitions,
