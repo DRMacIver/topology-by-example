@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1526
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltraWords.op1526
+points: 60
+notes: >-
+  The homomorphism argument of TBE-OP-1140 also works with arbitrary countably compact
+  Hausdorff target groups. The precompact Boolean example has no nontrivial convergent
+  sequence and gives a ZFC counterexample even with this wider choice of factors.
