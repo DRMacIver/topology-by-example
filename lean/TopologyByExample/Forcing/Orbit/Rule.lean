@@ -43,7 +43,7 @@ open IndependentSplitting
     S = OrbitProduct.order (aleph1In V) (finSubsetsIn V (aleph1In V)) e
       (factors V (fsDomain V α) A (apply C α) (apply F α) D z j (apply k α) L H))
 
-private theorem uniform_rule : Uniform.{u} fun V _ ρ ↦
+theorem uniform_rule : Uniform.{u} fun V _ ρ ↦
     Rule V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) (ρ 6) (ρ 7) (ρ 8) (ρ 9) (ρ 10) (ρ 11) (ρ 12) := by
   unfold Rule
   uform_auto [OrbitProduct.term_order, term_factors, term_fsDomain]

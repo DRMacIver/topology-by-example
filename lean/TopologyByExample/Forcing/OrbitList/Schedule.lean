@@ -41,11 +41,11 @@ structure Lists (M : CTM.{u}) (F U k c : ZFSet.{u}) : Prop where
   func : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) F
   /-- The second name at each stage. -/
   upper : ZFSet.IsFunc (aleph2In M.carrier) (fsNicePreorders M.carrier) U
-  /-- The tag at each stage. -/
-  tag : ZFSet.IsFunc (aleph2In M.carrier) (zfNat 4) k
+  /-- Tags zero through three request products. Tag four is available for other stages. -/
+  tag : ZFSet.IsFunc (aleph2In M.carrier) (zfNat 5) k
   /-- Distinct finite sets have distinct codes. -/
   code : IsInjection (finSubsetsIn M.carrier (aleph1In M.carrier)) (aleph1In M.carrier) c
-  /-- Every pair occurs cofinally often for each tag. -/
+  /-- Every pair occurs cofinally often for each product tag. -/
   late : ∀ f ∈ fsNicePreorders M.carrier, ∀ u ∈ fsNicePreorders M.carrier, ∀ j ∈ zfNat 4,
     ∀ γ ∈ aleph2In M.carrier, ∃ α ∈ aleph2In M.carrier,
       γ ∈ α ∧ apply F α = f ∧ apply U α = u ∧ apply k α = j
@@ -56,7 +56,8 @@ local notation "κ" => aleph2In M.carrier
 local notation "N" => fsNicePreorders M.carrier
 
 /-- List the pairs with their tags, then project to the two names. -/
-theorem exists_lists (hg : GCHIn M.carrier) : ∃ F U k c, Lists M F U k c := by
+theorem exists_four (hg : GCHIn M.carrier) :
+    ∃ F U k c, Lists M F U k c ∧ ZFSet.IsFunc κ (zfNat 4) k := by
   have hw := aleph1In_mem (M := M.carrier)
   have hκ := aleph2In_mem (M := M.carrier)
   have hn := fsNicePreorders_mem (M := M.carrier)
@@ -79,12 +80,18 @@ theorem exists_lists (hg : GCHIn M.carrier) : ∃ F U k c, Lists M F U k c := by
       exact ⟨u, hu, f, hf, h⟩
   obtain ⟨c, hc, hc'⟩ := hasInjectionIn_finSubsetsIn hw hw isCardinalIn_aleph1In
     omega_subset_aleph1In (hasInjectionIn_refl hw)
-  refine ⟨F, U, k, c, hf, hu, hk, hc, hff, huf, hkf, hc', fun f hf u hu j hj γ hγ ↦ ?_⟩
+  have h5 : zfNat 4 ⊆ zfNat 5 := subset_insert_self _
+  refine ⟨F, U, k, c, ⟨hf, hu, hk, hc, hff, huf, isFunc_mono hkf h5, hc',
+    fun f hf u hu j hj γ hγ ↦ ?_⟩, hkf⟩
   obtain ⟨α, hα, hγα, ha, htag⟩ := hl _ (ZFSet.pair_mem_prod.mpr ⟨hf, hu⟩) j hj γ hγ
   obtain ⟨_, -, h₁⟩ := hh α hα
   obtain ⟨_, -, h₂⟩ := hh' α hα
   exact ⟨α, hα, hγα, (ZFSet.pair_inj.mp (h₁.symm.trans ha)).1,
     (ZFSet.pair_inj.mp (h₂.symm.trans ha)).2, htag⟩
+
+theorem exists_lists (hg : GCHIn M.carrier) : ∃ F U k c, Lists M F U k c := by
+  obtain ⟨F, U, k, c, h, -⟩ := exists_four hg
+  exact ⟨F, U, k, c, h⟩
 
 namespace Lists
 
