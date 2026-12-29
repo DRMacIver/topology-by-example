@@ -1,7 +1,7 @@
 ---
 name: Pseudonormal
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000165
 lean: TopologyByExample.PseudonormalSpace X
