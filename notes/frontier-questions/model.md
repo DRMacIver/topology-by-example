@@ -159,6 +159,56 @@ When comparing configurations with `tbe-frontier sweep`, pass the same
 components once and applies them to every configuration. If a configuration
 already lists excluded components, they must agree with the supplied file.
 
+## Optional comparison with earlier public questions
+
+The release uses the pilot and catalogue exclusions described above.
+We also checked how often the shortlists repeat earlier public questions.
+[previous.py](previous.py) compares signed conditions from the retired
+triples release, the [earlier experiments](https://github.com/DRMacIver/topology-by-example/pull/1754)
+and the studies it lists under `notes/`. It uses no responses. There
+are 110,193 distinct nonempty conjunctions in those sources. On the
+pinned library 105,249 are satisfiable and give 72,039 distinct sets of
+consequences. Different lists, even of different lengths, can have the
+same consequences.
+
+Of the 149,058 questions in the five pinned shortlists, 267 occur
+verbatim up to the order of the conditions. Including other equivalent
+formulations brings the count to 572, with 501 distinct closures.
+[previous.json](previous.json) records one earlier question per shared
+closure using the signed codes of the release pool.
+
+Of the 572 questions, 419 pass both implication tests against the targets
+in `extended-exclusions.json`. They have 348 distinct closures. Applying
+both tests again with those closures as targets would also exclude 3,758
+other shortlisted questions that pass the first two tests. These counts
+precede the bounded search and the graph exclusions.
+
+For a separate selection from the five shortlists that excludes
+historical repeats, run
+`uv run python notes/frontier-questions/prepare.py WORK --history`.
+Use `--holdout WORK/history-exclusions.json` throughout that selection
+and its replay. The `incomparable_to` array still covers every satisfiable
+pilot and catalogue target, including the longer ones. The additional
+`exclude_equivalent` array tests only for repeats from the earlier lists.
+As with the other exclusions, selection withholds a graph component
+if any of its members passes this test.
+Use `crosscheck.py WORK --history --bundle DIR` to verify both rules
+with CaDiCaL on an unpacked selection of 10,000 questions.
+
+To rebuild the index, start with a full checkout of this repository,
+fetch the earlier experiments and use the five pinned shortlists in
+`WORK`. For a direct count on a tarball, the last command needs only the
+rebuilt `kb.json` and `pool.json` in `WORK`. It uses CaDiCaL to compare
+against all the earlier questions independently of the index and
+reports totals without identifying any release item.
+
+```sh
+git fetch origin refs/pull/1754/head
+uv run python notes/frontier-questions/previous.py WORK
+cmp WORK/previous.json notes/frontier-questions/previous.json
+uv run python notes/frontier-questions/previous.py WORK --archive "$archive"
+```
+
 ## Side conditions on constructions
 
 Some equivalences require nonempty arguments, but a separate Lean proof

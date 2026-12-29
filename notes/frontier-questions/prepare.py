@@ -97,6 +97,8 @@ def main():
     parser.add_argument("work", type=Path, help="directory containing kb.json, pool.bin and pool.json")
     parser.add_argument("--long-targets", action="store_true",
                         help="also prepare extended-exclusions.json using extra_pool.json")
+    parser.add_argument("--history", action="store_true",
+                        help="also prepare history-exclusions.json with longer targets and historical repeats")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
     work = args.work
@@ -117,11 +119,16 @@ def main():
     (work / "holdout.json").write_text(json.dumps(holdout) + "\n")
     policy = {"incomparable_to": holdout + catalogue}
     (work / "exclusions.json").write_text(json.dumps(policy) + "\n")
-    if args.long_targets:
+    if args.long_targets or args.history:
         queries = longer_targets(kb, pool, work / "extra_pool.json")
         longer = exclusions(work, args.binary, "long-targets", queries, (998, 936, 929))
         extended = {"incomparable_to": holdout + catalogue + longer}
         (work / "extended-exclusions.json").write_text(json.dumps(extended) + "\n")
+        if args.history:
+            previous = json.loads((HERE / "previous.json").read_bytes())
+            repeats = exclusions(work, args.binary, "historical", previous, (501, 501, 501))
+            policy = dict(extended, exclude_equivalent=repeats)
+            (work / "history-exclusions.json").write_text(json.dumps(policy) + "\n")
 
 
 if __name__ == "__main__":

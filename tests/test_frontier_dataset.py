@@ -87,6 +87,31 @@ def test_release_holdout_skips_unsatisfiable_pilots_and_counts_equivalences():
         holdout(pilots, [[0, 2, 4], [0, 2], None])
 
 
+def test_replay_closure_matches_all_models_across_successive_queries():
+    from itertools import product
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    # The first two clauses force a without a unit clause. Assuming b
+    # propagates a, then c and d. Forcing e adds f as a consequence.
+    clauses = [[1, 2], [1, -2], [-1, 3], [-3, 4], [-3, -5, 6]]
+
+    def signs(values):
+        return {2 * i + x for i, x in enumerate(values) if x is not None}
+
+    valid = []
+    for v in product((0, 1), repeat=6):
+        true_literals = {-(i + 1) if neg else i + 1 for i, neg in enumerate(v)}
+        if all(true_literals.intersection(clause) for clause in clauses):
+            valid.append(signs(v))
+    with Cadical195(bootstrap_with=clauses) as solver:
+        for assignment in product((None, 0, 1), repeat=6):
+            q = signs(assignment)
+            extensions = [m for m in valid if q <= m]
+            expected = tuple(sorted(set.intersection(*extensions))) if extensions else None
+            assert check["closure"](solver, sorted(q)) == expected
+
+
 def test_replay_includes_catalogue_equivalents_in_addition_to_pilots(tmp_path):
     from pysat.solvers import Cadical195
 
@@ -168,6 +193,78 @@ def test_extended_replay_preserves_shortlists_and_checks_both_directions(tmp_pat
         (tmp_path / "long-targets.json").write_text("[]")
         with pytest.raises(ValueError, match="long catalogue"):
             replay(tmp_path, pool, solver, long_targets=True)
+
+
+def test_historical_questions_match_the_pinned_replay():
+    directory = REPO_ROOT / "notes/frontier-questions"
+    earlier = json.loads((directory / "previous.json").read_bytes())
+    check = runpy.run_path(str(directory / "crosscheck.py"))
+    assert hashlib.sha256((json.dumps(earlier) + "\n").encode()).hexdigest() == check["EARLIER_SHA256"]
+    assert len(earlier) == 501
+    assert list(map(tuple, earlier)) == sorted(set(map(tuple, earlier)))
+    for row in earlier:
+        props = [lit // 2 for lit in row]
+        assert props and props == sorted(set(props))
+        assert all(type(lit) is int and 0 <= lit < 2 * 394 for lit in row)
+
+
+def test_history_index_compares_closures_and_keeps_one_earlier_representative(monkeypatch):
+    directory = REPO_ROOT / "notes/frontier-questions"
+    monkeypatch.syspath_prepend(str(directory))
+    previous = runpy.run_path(str(directory / "previous.py"))
+    codes = previous["encoder"]({"properties": [{"id": p} for p in "abcd"]})
+    assert codes(["~d", "a", "~b", "c"]) == (0, 3, 4, 7)
+    with pytest.raises(ValueError, match="signed question"):
+        codes(["a", "~a"])
+    # a and b are equivalent, so two differently worded earlier questions
+    # and two candidates all share the closure {a, b, c}. Omit a weaker one.
+    earlier = [((0, 4), 21), ((2, 4), 21)]
+    candidates = [((0, 2, 4), 21), ((2, 4), 21), ((4,), 16)]
+    assert previous["overlaps"](earlier, candidates) == ([(0, 4)], 2)
+    pool = {"prop_ids": list("abcd"), "zfc_clauses": [[1, 2], [0, 3]]}
+    check = previous["check_archive"]
+    release = [q for q, _ in candidates]
+    assert check(pool, release, [q for q, _ in earlier]) == (1, 2)
+    # All three imply c. The equivalent one is last in release order.
+    assert check(pool, release, [(4,)]) == (1, 1)
+    assert check(pool, release, [(0, 4), (4,)]) == (2, 3)
+    # Two incomparable stronger questions also imply c, but neither is equivalent.
+    assert check(pool, [(0, 4), (1, 4)], [(4,)]) == (0, 0)
+    assert check(pool, release, [(0,), (4, 6), (0, 3)]) == (0, 0)
+    with pytest.raises(ValueError, match="inconsistent release"):
+        check(pool, [(0, 3)], [])
+
+
+def test_history_replay_checks_both_groups_and_keeps_their_rules_distinct(tmp_path, monkeypatch):
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    replay = check["check_previous"]
+    earlier = [[0, 4]]
+    strict = {"incomparable_to": [[6]]}
+    mixed = dict(strict, exclude_equivalent=earlier)
+    for name, data in {
+        "historical": earlier, "historical-closures": [[0, 2, 4]],
+        "extended-exclusions": strict, "history-exclusions": mixed,
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    digest = hashlib.sha256((tmp_path / "historical.json").read_bytes()).hexdigest()
+    monkeypatch.setitem(replay.__globals__, "EARLIER_SHA256", digest)
+    with Cadical195(bootstrap_with=[[-1, 2], [4, -4]]) as solver:
+        result = replay(tmp_path, solver)
+        assert result == {(0, 2, 4)}
+        assert check["closure"](solver, [2, 4]) not in result
+        assert check["closure"](solver, [0, 2, 4]) in result
+        for invalid in (strict, dict(mixed, incomparable_to=[])):
+            (tmp_path / "history-exclusions.json").write_text(json.dumps(invalid))
+            with pytest.raises(ValueError, match="history exclusions"):
+                replay(tmp_path, solver)
+        (tmp_path / "historical-closures.json").write_text(json.dumps(earlier))
+        with pytest.raises(ValueError, match="earlier closure"):
+            replay(tmp_path, solver)
+        (tmp_path / "historical.json").write_text("[]")
+        with pytest.raises(ValueError, match="earlier questions"):
+            replay(tmp_path, solver)
 
 
 def test_near_witness_similarity_checks_every_relevant_pair():
@@ -958,6 +1055,12 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     weaker = [preferred[:-1]]
     disjoint.write_text(json.dumps(weaker))
     assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", disjoint])) == scores
+    disjoint.write_text(json.dumps({"incomparable_to": [], "exclude_equivalent": weaker}))
+    assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", disjoint])) == scores
+    disjoint.write_text(json.dumps({"incomparable_to": [], "exclude_equivalent": [preferred]}))
+    assert "holdout overlap" in run(*replay, "--holdout", disjoint, fail=True)
+    disjoint.write_text(json.dumps({"incomparable_to": weaker, "exclude_equivalent": []}))
+    assert "holdout overlap" in run(*replay, "--holdout", disjoint, fail=True)
     disjoint.write_text(json.dumps({"incomparable_to": weaker}))
     assert "holdout overlap" in run(*replay, "--holdout", disjoint, fail=True)
     assert "supplied holdout" in run("verify-portfolio", *graph, "--portfolio", sel_p,

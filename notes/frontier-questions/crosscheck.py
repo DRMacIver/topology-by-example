@@ -15,6 +15,7 @@ from pysat.solvers import Cadical195
 
 # Independently enumerated from the pinned open problems and generated targets.
 LONG_TARGETS_SHA256 = "c6361c80dc3bc1dcdc709f03db397563134eb79e06c876040d06e964b8fef83e"
+EARLIER_SHA256 = "2f752586715047b2a2b77e35ac10d376e87929fcb9a19088e59fe561cb3f28c1"
 
 
 def dimacs(lit):
@@ -25,9 +26,12 @@ def dimacs(lit):
 def closure(solver, query):
     """A literal is forced iff its opposite admits no model extending the query."""
     assumptions = [dimacs(lit) for lit in query]
-    if not solver.solve(assumptions=assumptions):
+    # Unit propagation can certify many signs at once. A consistent trail
+    # can still have no model, and further signs can require a SAT check.
+    consistent, implied = solver.propagate(assumptions=assumptions)
+    if not consistent or not solver.solve(assumptions=assumptions):
         return None
-    forced = set(assumptions)
+    forced = set(assumptions).union(implied)
     candidates = set(solver.get_model()) - forced
     while candidates:
         lit = candidates.pop()
@@ -234,11 +238,13 @@ def sharing_bound(closures):
     return sum(degrees) // 2, len(groups)
 
 
-def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=False):
+def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=False, previous=None):
     """Use the unpacked archive and rebuilt pool, without any screening files."""
     ids = pool["prop_ids"]
     model = read(work / "scoring.json")
     policy = work / ("extended-exclusions.json" if long_targets else "exclusions.json")
+    if previous is not None:
+        policy = work / "history-exclusions.json"
     scores = json.loads(subprocess.check_output([
         binary, "score-release", "--dir", bundle, "--pool", work / "pool.bin",
         "--model-json", work / "scoring.json", "--holdout", policy,
@@ -271,6 +277,8 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
         cl = closure(solver, q)
         if cl is None or cl in held_out or list(cl) != result:
             raise ValueError(f"closure mismatch, contradiction or held-out overlap at rank {i}")
+        if previous is not None and cl in previous:
+            raise ValueError("release repeats an earlier question")
         if not math.isclose(probability(q, cl, ids, model), row["p_strict_unsolved"],
                             rel_tol=0, abs_tol=1e-12):
             raise ValueError(f"score mismatch at rank {i}")
@@ -332,6 +340,23 @@ def check_exclusions(work, pool, solver, *, long_targets=False):
     return valid
 
 
+def check_previous(work, solver):
+    """Check repeats separately, leaving implications to and from the earlier studies eligible."""
+    data = (work / "historical.json").read_bytes()
+    if hashlib.sha256(data).hexdigest() != EARLIER_SHA256:
+        raise ValueError("earlier questions mismatch")
+    rows = json.loads(data)
+    results = [closure(solver, q) for q in rows]
+    if (None in results or len(set(results)) != len(rows)
+            or list(map(list, results)) != read(work / "historical-closures.json")):
+        raise ValueError("earlier closure mismatch")
+    expected = dict(read(work / "extended-exclusions.json"), exclude_equivalent=rows)
+    if read(work / "history-exclusions.json") != expected:
+        raise ValueError("history exclusions mismatch")
+    print(f"Checked {len(rows)} earlier satisfiable questions with distinct closures.", flush=True)
+    return set(results)
+
+
 def compare_library(kb, pool, solver, glossary, questions):
     """Count direct witnesses and Boolean contradictions without revealing individual answers."""
     ids = pool["prop_ids"]
@@ -372,10 +397,12 @@ def main():
                       help="compare a release tarball with this library instead of replaying selection")
     parser.add_argument("--long-targets", action="store_true",
                         help="include catalogue targets with more than six conditions in the replay")
+    parser.add_argument("--history", action="store_true",
+                        help="also check the longer targets and reject historical repeats")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
-    if args.compare and args.long_targets:
-        parser.error("--long-targets requires a replay on the pinned library")
+    if args.compare and (args.long_targets or args.history):
+        parser.error("--long-targets and --history require a replay on the pinned library")
     work = args.work
     pool = read(work / "pool.json")
     if (not pool["zero_shadow"] or pool["shadow_rule_ids"] or pool["shadow_space_ids"]
@@ -400,9 +427,11 @@ def main():
         if pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]:
             raise ValueError("wrong scoring library")
         check_pilot_inputs(work, pool["prop_ids"], Path(__file__).resolve().parent)
-        valid = check_exclusions(work, pool, solver, long_targets=args.long_targets)
+        valid = check_exclusions(work, pool, solver, long_targets=args.long_targets or args.history)
+        previous = check_previous(work, solver) if args.history else None
         if args.bundle:
-            check_release(work, args.bundle, args.binary, pool, solver, valid, long_targets=args.long_targets)
+            check_release(work, args.bundle, args.binary, pool, solver, valid,
+                          long_targets=args.long_targets, previous=previous)
 
 
 if __name__ == "__main__":
