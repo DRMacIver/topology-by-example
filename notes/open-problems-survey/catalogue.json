@@ -36563,8 +36563,8 @@
       ],
       "source_id": "leiderman-morris-2017-separable-quotient-groups",
       "locator": "Problem 4.16",
-      "axioms_or_forcing_note": "ZFC question; Xie–Yang (2026) used Baireness to construct reflexive examples, leaving this implication open.",
-      "status_notes": "Open in Leiderman–Morris–Tkachenko (2017).",
+      "axioms_or_forcing_note": "Disproved in ZFC. Baire precompact groups without infinite compact subsets are reflexive, but reflexivity does not imply the Baire property.",
+      "status_notes": "Asked in Leiderman–Morris–Tkachenko (2017). No in ZFC: M. V. Ferrer, S. Hernández and M. Tkachenko, On convergent sequences in dual groups, RACSAM 114 (2020), article 71, Theorem 3.9, arXiv:1908.03415, give a precompact reflexive abelian group of the first category. The formal proof uses a different example, a meagre precompact Boolean group with only finite compact subsets.",
       "rank": 1174,
       "id": "TBE-OP-1174"
     },
