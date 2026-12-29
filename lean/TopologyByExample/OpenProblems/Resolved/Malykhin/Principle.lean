@@ -42,7 +42,7 @@ structure Obstruction (I D C : Set (Set ℕ)) (f : ℕ → ℕ → ℕ) : Prop w
   extract : ∀ A : Set ℕ, (∃ d ∈ D, ∀ a ∈ A, ∀ b, b ∈ d ∨ f a b ∈ d) ∨
     ∃ c ∈ C, (c ∩ A).Infinite
 
-/-- The ideal dichotomy used in the solution to Malykhin's problem. -/
+/-- The ideal dichotomy: no ideal and pair of families form an obstruction. -/
 def Dichotomy : Prop :=
   ∀ (I D C : Set (Set ℕ)) (f : ℕ → ℕ → ℕ), ¬ Obstruction I D C f
 
