@@ -1,0 +1,12 @@
+problem_id: TBE-OP-1514
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactGraph.op1514
+points: 60
+notes: >-
+  A sequential space has countable tightness. Apply the result for countably compact groups
+  of countable tightness in TBE-OP-1513.
