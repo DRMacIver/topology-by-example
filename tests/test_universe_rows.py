@@ -496,8 +496,8 @@ def test_projected_basis(tables, capsys):
     u = Universe("lean", tables)
     for names, sizes, count in (
         (u.exact, {2: 46}, 18),
-        (tool.studied(u, True), {2: 2, 3: 6, 4: 1}, 8),
-        (u.properties, {2: 84, 3: 87, 4: 55}, 48),
+        (tool.studied(u, True), {2: 3, 3: 4}, 6),
+        (u.properties, {2: 85, 3: 83, 4: 53}, 48),
     ):
         result = basis(u, names)
         assert Counter(map(len, result.primes)) == sizes
@@ -508,15 +508,15 @@ def test_projected_basis(tables, capsys):
     assert tool.main(["basis", "--further"], tables) == 0
     assert set(capsys.readouterr().out.splitlines()[2:]) == {
         "A, J => B", "F => J", "Al => ~Mp", "Mp, T => ~V", "Al, T => ~V",
-        "F, K => Hp", "Al, F => Hp", "F, T, V => Hp",
+        "F => Hp",
     }
     assert tool.main(["basis", "--csv"], tables) == 0
     rows = list(csv.DictReader(StringIO(capsys.readouterr().out)))
-    assert len(rows) == 226
+    assert len(rows) == 221
     assert sum(row["in_basis"] == "true" for row in rows) == 48
     for c in result.clauses:
         if len(c) == 4:
-            # Each of the two four-literal clauses is essential even among all 226 primes.
+            # Each of the two four-literal clauses is essential even among all 221 primes.
             rest = [list(map(u.number, other)) for other in result.primes if other != c]
             with Solver(bootstrap_with=rest) as solver:
                 assert solver.solve(assumptions=list(map(u.number, negate(c))))
@@ -609,7 +609,7 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 1, "refuted": 171, "undetermined": 10}
+    assert Counter(r["status"] for r in answers) == {"implied": 2, "refuted": 171, "undetermined": 9}
     assert len(pair_table.models) == 16
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
@@ -621,7 +621,7 @@ def test_matrix_proofs(tables):
             assert not claims.get(label, {}).get("supercompact")
             replay(matrix.direct[label], r["rules"], target)
         elif r["status"] == "implied":
-            assert (p, q) == ("F", "J")
+            assert (p, q) in {("F", "J"), ("F", "Hp")}
             assert not r["countermodel"]
             replay({p: True}, r["rules"], {q: True})
         else:
@@ -988,16 +988,15 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 84, ("refuted", "lean"): 1272,
+        ("implied", "lean"): 85, ("refuted", "lean"): 1272,
         ("refuted", "checked"): 2,
-        ("refuted", "paper"): 4, ("undetermined", ""): 42,
+        ("refuted", "paper"): 4, ("undetermined", ""): 41,
     }
-    assert len(triples) == 87
+    assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
     assert {tool.implication(negate(p)) for p in triples
             if all(n not in u.exact for n, _ in p)} == {
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
-                "F, K => Hp", "Al, F => Hp",
             }
     for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B", "Co, A", "~O, B",
                     "~N, B", "~A, B", "K, ~A", "N, ~A", "A, ~J", "~J, Tr", "N, I", "A, I", "B, I"):
@@ -1036,9 +1035,9 @@ def test_signed_universe_table(tables):
     assert (failure.status, failure.level) == ("refuted", "lean")
     assert u.realised[failure.evidence]["B"] and not u.realised[failure.evidence]["Tr"]
     lean = Universe("lean", tables)
-    assert lean.count(names=lean.properties) == 49756
-    assert lean.count(lean.literals("S2"), lean.properties) == 39476
-    assert lean.count(lean.literals("~P2"), lean.properties) == 46042
+    assert lean.count(names=lean.properties) == 47964
+    assert lean.count(lean.literals("S2"), lean.properties) == 37834
+    assert lean.count(lean.literals("~P2"), lean.properties) == 44304
     assert lean.count(lean.literals("S2, C, V, T"), lean.properties) == 0
     assert lean.close({"M": False})["LP"]
     assert lean.close({"CL": True})["LC"]
@@ -1046,15 +1045,15 @@ def test_signed_universe_table(tables):
     assert lean.close({"M": False, "Hp": True})["E"]
     assert lean.close({"C2": True, "MB": True})["J"]
     assert not lean.close({"F": True, "Hu": True})["UC"]
-    assert lean.close({"F": True, "Hu": True})["Hp"]
-    assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 1792
+    assert lean.close({"F": True})["Hp"]
+    assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_martin_splitting_power" in name]
     assert all(model10[p] for p in ("S2", "P2", "C", "Co", "K"))
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
         "lean": 17161, "checked": 123, "paper": 102,
-        "excluded": 3633, "undetermined": 2381,
+        "excluded": 3675, "undetermined": 2339,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
     assert sum(all(p.level for p in t.pairs) for t in gaps) == 852
@@ -1200,7 +1199,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 22, 3: 490}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 22, 3: 488}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 2, 3: 9}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
@@ -1224,7 +1223,7 @@ def test_universe_functions(tables):
                f" (realised_random_keeping{suffix})")
         assert dict(M=True, O=True, Hp=True, L=False).items() <= verified.realised[key].items()
     assert [level for level, _, _ in search.evidence(law)] == ["lean"] * 8
-    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [9072, 11592]
+    assert [n for _, _, n in search.evidence(law)] == [0] * 6 + [8568, 11592]
     marked = "TopologyByExample.Forcing.MarkedTree.exists_model"
     for eq in (Equation("K", ("N", "Hp"), "0001"),
                Equation("K", ("Hu", "N", "Hp"), "00000001"),
@@ -1240,9 +1239,9 @@ def test_universe_functions(tables):
     def together(*equations):
         return u.count(names=u.properties, also=[clause for eq in equations for clause in eq.clauses()])
 
-    assert together(other) == 32676
+    assert together(other) == 30884
     third = Equation("N", ("C", "A"), "0111")
-    assert together(other, third) == 17720
+    assert together(other, third) == 16783
     assert search.compatible([other, third])
     candidates = [eq for eq in full if eq.output != "BN"]
     checked = Search(verified)
@@ -1264,7 +1263,7 @@ def test_universe_functions(tables):
     assert Equation("K", ("Co", "L", "A"), "0001--11") in full
     candidate = Equation("N", ("O", "B", "F"), "00100011")
     assert all(candidate in g and law not in g for g in groups)
-    assert together(candidate) == 49756 - 24446
+    assert together(candidate) == 47964 - 23591
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
         "lean": 7, "paper": 1,
     }

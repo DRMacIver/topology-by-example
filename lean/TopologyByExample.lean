@@ -9625,5 +9625,6 @@ public import TopologyByExample.Theorems.UniverseProperties.CompactNeighbourhood
 public import TopologyByExample.Theorems.UniverseProperties.HittingChains
 public import TopologyByExample.Theorems.UniverseProperties.MengerRectangles
 public import TopologyByExample.Theorems.UniverseProperties.PrefixCodes
+public import TopologyByExample.Theorems.UniverseProperties.Punctures.Decomposition
 public import TopologyByExample.Theorems.UniverseProperties.TowerApproximation
 public import TopologyByExample.Theorems.UniverseProperties.UnboundedTower

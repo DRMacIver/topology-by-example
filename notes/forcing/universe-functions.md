@@ -66,9 +66,9 @@ $$
 $$
 
 Each record, including the drafts, has a completion satisfying both.
-The first equation would leave **32,676** of the
-[49,756 allowed assignments](universe-implications.md). Adding the
-second would leave **17,720**. The counts are conditional.
+The first equation would leave **30,884** of the
+[47,964 allowed assignments](universe-implications.md). Adding the
+second would leave **16,783**. The counts are conditional.
 Neither equation has been added to the rules.
 
 **$K$.** The implication $K ⇒ Hu$ is known. Two of the remaining
@@ -86,30 +86,30 @@ gives $C,¬A,N$. Thus all four inputs for this equation have Lean witnesses.
 For $C,A$ the [large tower model](topological-models/handoff.md#large-tower-number-without-martins-axiom)
 and the [model of Martin's axiom](topological-models/handoff.md#martins-axiom-and-compact-points)
 give witnesses for both values of $Co$ without large cardinal assumptions.
-There are two distinct targets. Proving $A ⇒ N$ would remove 8,856 assignments.
-Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 14,248.
+There are two distinct targets. Proving $A ⇒ N$ would remove 8,571 assignments.
+Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 13,678.
 
 ## The complete shortlist
 
 Each row survives **individually** when we use every record, including
 unreviewed drafts. Every input allowed by the rules has a joint witness
 of the inputs and output. The last column counts the assignments the
-equation alone would remove from 49,756. These counts overlap.
+equation alone would remove from 47,964. These counts overlap.
 
 | Candidate | Inputs witnessed | Weakest evidence needed to cover them | Would remove |
 |---|---:|---|---:|
-| $I=BN$ | 2/2 | Lean | 17,344 |
-| $K=L ∧ B$ | 4/4 | Lean | 19,404 |
-| $N=C ∨ A$ | 4/4 | Lean | 23,104 |
-| $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,424 |
+| $I=BN$ | 2/2 | Lean | 16,944 |
+| $K=L ∧ B$ | 4/4 | Lean | 19,068 |
+| $N=C ∨ A$ | 4/4 | Lean | 22,249 |
+| $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,256 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 17,080 |
-| $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 19,346 |
-| $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 23,730 |
-| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,886 |
-| $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 23,944 |
-| $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 24,236 |
-| $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 24,446 |
-| $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 23,744 |
+| $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 18,735 |
+| $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 22,834 |
+| $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
+| $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 23,089 |
+| $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 23,340 |
+| $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 23,591 |
+| $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 22,889 |
 
 Among the fourteen further properties only $K=L ∧ B$ remains on this list.
 The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
@@ -211,13 +211,13 @@ The `large_cardinal` column in the CSV names it.
 | Through reviewed drafts, all inputs witnessed | 2 | 7 | 9 |
 | All records, all inputs witnessed | 2 | 2 | 9 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 21 | 102 |
-| All records, allowing guesses (`--include-partial`) | 2 | 22 | 490 |
+| All records, allowing guesses (`--include-partial`) | 2 | 22 | 488 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation
 can also disappear when a draft supplies a counterexample.
 
-For comparison, among the 49,756 assignments the only property determined
+For comparison, among the 47,964 assignments the only property determined
 by all the others is $BN$. Its minimal sets of arguments, even without the
 arity bound, give $BN=I ∧ D=I ∧ Pa=I ∧ ¬Me=I ∧ ¬M$ by $BN ⇒ I$ and
 [`I_dichotomy`](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean).

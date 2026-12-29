@@ -185,7 +185,7 @@ from the hypothesis, and the hypothesis is what the forcing library certifies.
 | J | Every separable completely normal compact Hausdorff space is countably tight. | [no uncountable $Q$-set, or OCA for sets of size $\aleph_1$](../../lean/TopologyByExample/Theorems/CompletelyNormalTightness.lean) | $\mathrm{MA}(\aleph_1)$ with an NSV tower | pages |
 | V | Every separable sequentially compact Hausdorff compactum has size at most $\mathfrak c$. | the two-column principle | [$2^{\mathfrak t}>\mathfrak c$](../../lean/TopologyByExample/Theorems/TowerTreeCompactum.lean) | 4999 |
 | I | Every infinite compact Hausdorff space contains $\beta\mathbb N$, a point of countable $\pi$-character or a nontrivial convergent sequence. | CH | $\mathfrak s=\aleph_1$ without CH | 0562 |
-| Hp | Every completely normal Corson compactum is hereditarily paracompact. | $\diamondsuit$ for stationary systems | An uncountable $Q$-set together with either [a Souslin tree](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) or [a nonmeagre set of size $\aleph_1$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/MeagreConesRule.lean) | 4813 |
+| Hp | Every completely normal Corson compactum is hereditarily paracompact. | [First-countable separation $F$](topological-models/first-countable.md), in particular under $\diamondsuit$ for stationary systems | An uncountable $Q$-set together with either [a Souslin tree](../../lean/TopologyByExample/OpenProblems/Resolved/CorsonSouslinQ/Answers.lean) or [a nonmeagre set of size $\aleph_1$](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/MeagreConesRule.lean) | 4813 |
 | F | Every normal first countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. | $\diamondsuit$ for stationary systems | $\sigma$-centred axiom without CH | 3688 |
 | Mp | The product of two Menger subspaces of $\mathbb R$ is Menger. | the Miller principles | CH | 0145 |
 | Al | Every $\alpha_2$ space is $\alpha_1$. | the Laver principles | [$\mathfrak t=\mathfrak b$](../../lean/TopologyByExample/Theorems/TowerAlpha.lean) | 11573 |
@@ -396,7 +396,7 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 49,756 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 47,964 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
 For each further property, a profile can force a sign, admit witnesses of both
@@ -441,7 +441,7 @@ gives ¬A, both with Martin's axiom. Only two one-sided results still use a supe
 Including drafts checked by a second reader brings the total to 995.
 
 A combination of all 27 properties needs all its values in one model.
-Twenty-one of the 49,756 allowed assignments are realised in this sense in Lean.
+Twenty-one of the 47,964 allowed assignments are realised in this sense in Lean.
 Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
 in which B fails.
 The [minimum clause basis](topological-models/basis.md) describes the current
@@ -449,8 +449,8 @@ propositional constraints on these assignments.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
-leaves 48 implications undecided by the Lean results, counting a contrapositive only once.
-Of these, 42 remain undecided even with the drafts. The
+leaves 47 implications undecided by the Lean results, counting a contrapositive only once.
+Of these, 41 remain undecided even with the drafts. The
 [triple audit](universe-implications.md#which-triples-are-missing) leaves 852 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 

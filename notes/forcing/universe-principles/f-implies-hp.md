@@ -1,7 +1,10 @@
 # Does F imply Hp?
 
 Labels, codes, F, F+, Hp as in [normality.md](normality.md) ("N1"); UC, UF as in [normality-2.md](normality-2.md) ("N2"); "N3" is [normality-3.md](normality-3.md).
-**The question is not settled.** F => Hp is proved here in ZFC for several classes of compacta, and for all completely normal Corson compacta if s1 < b(omega1) (Part II, Theorem 4). Part I has the results by filtrations and those for b = aleph1, Part II describes a counterexample by compact G_delta sets around the tips, and Part III gives a normal form and three further approaches.
+**Update.** The [proof for all Corson compacta](../topological-models/first-countable.md)
+now gives F ⇒ Hp in Lean. This manuscript records the earlier partial results.
+
+F => Hp is proved here in ZFC for several classes of compacta, and for all completely normal Corson compacta if s1 < b(omega1) (Part II, Theorem 4). Part I has the results by filtrations and those for b = aleph1, Part II describes a counterexample by compact G_delta sets around the tips, and Part III gives a normal form and three further approaches.
 Within each part the numbers of sections and theorems refer to that part. The proofs of Part I were read by a second person ([normality-check-8.md](normality-check-8.md), whose repairs are included); those of Parts II and III have had no second reader.
 Theorem 5 of N2 is false as stated ([normality-check-6.md](normality-check-6.md), section 7), and Theorems 4 and 5 of N2 are not used in Part I. Step 1 of the proof of N2, Theorem 1 (reduction to weight aleph1) is used.
 
@@ -381,4 +384,4 @@ Then every member of A would be joined to min A or to this one c by a finite des
 *Stops:* k_c is not bounded on compact sets which do not contain {c}. The sets A containing c and a fixed x > c, with k_c(A) tending to infinity, converge to members of Z_c containing x. So F cannot be applied to k_c alone. It can be applied to min(k_c(A), min over x in A, x > c, of r(x)) for any r : omega1 -> omega, but then the upper members of A enter again.
 In the language of Part II: F applies to the k_c iff the Z_c can be normalised, and Theorem 2 of Part II says that such sets accumulate at tips.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

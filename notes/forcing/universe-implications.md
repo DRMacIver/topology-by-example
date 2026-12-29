@@ -13,7 +13,8 @@ properties might be functions of up to three others and identifies models
 where the candidate equations make conflicting predictions.
 
 **Among the fourteen further properties, the only one-premise implications obtained from
-the rules are $F ⇒ J$ and $Al ⇒ ¬Mp$, and their contrapositives.** Thus $¬J ⇒ ¬F$ and
+the rules are $F ⇒ J$, [$F ⇒ Hp$](topological-models/first-countable.md) and
+$Al ⇒ ¬Mp$, and their contrapositives.** Thus $¬J ⇒ ¬F$, $¬Hp ⇒ ¬F$ and
 $Mp ⇒ ¬Al$. The first goes through $E$, one of the thirteen properties with exact
 translations. Looking only at rules mentioning the fourteen would miss it.
 
@@ -25,17 +26,17 @@ of letters gives four questions. Both signs of every single letter are witnessed
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
 | One of each | 36 | 669 | 3 | 20 | 728 |
-| Two of the fourteen further properties | 2 | 337 | 3 | 22 | 364 |
-| All pairs | 84 | 1,272 | 6 | 42 | 1,404 |
+| Two of the fourteen further properties | 3 | 337 | 3 | 21 | 364 |
+| All pairs | 85 | 1,272 | 6 | 41 | 1,404 |
 
-There are **48 gaps using only the Lean results**, of which 6 have proposed
+There are **47 gaps using only the Lean results**, of which 6 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
-## A short list generating all 84 implications
+## A short list generating all 85 implications
 
 Each conclusion in a row follows separately. Close this list under transitivity and
-contraposition. This gives exactly the 84 clauses obtained by projecting all the
+contraposition. This gives exactly the 85 clauses obtained by projecting all the
 rules, including rules with more than one premise. A tilde denotes negation.
 
 | Premise | Conclusions |
@@ -51,18 +52,17 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Pa | ~Me |
 | K | Hu, O |
 | L | M, O |
-| F | E |
+| F | E, Hp |
 | E | J |
 | Mp | Me |
 | Al | Hu, ~Mp |
 
-There are 87 exclusions of three signed properties for which no pair is already
+There are 83 exclusions of three signed properties for which no pair is already
 excluded. In 24 of these every pair is witnessed using Lean. The drafts add no
-further such cases. Six exclusions concern only the fourteen further properties.
+further such cases. Four exclusions concern only the fourteen further properties.
 Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
 We cannot yet say that $J$ is necessary in the first, since $A ⇒ B$ is undecided.
-Two more give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$. The final two are
-$F ∧ K ⇒ Hp$ and $F ∧ Al ⇒ Hp$, both consequences of $F ∧ Hu ⇒ Hp$.
+The other two give $T ∧ V ⇒ ¬Al$ and $T ∧ V ⇒ ¬Mp$.
 
 Further examples are $X ∧ A ⇒ O$, $X ∧ N ⇒ O$, $T ∧ D ⇒ X$ and
 $T ∧ V ⇒ Hu ∧ Me ∧ M ∧ ¬D$. For the last one, $V$ rules out $X$, and each of
@@ -77,13 +77,13 @@ the pairs need not give a model of the triple.
 
 | First evidence | Triples |
 |---|---:|
-| Excluded by a pair | 3,546 |
-| Excluded with every pair allowed | 87 |
+| Excluded by a pair | 3,592 |
+| Excluded with every pair allowed | 83 |
 | Witnessed in Lean | 17,161 |
 | Ordinary model arguments | 0 |
 | Drafts checked by a second reader | 123 |
 | Drafts awaiting a second reading | 102 |
-| Unwitnessed, with at least one unwitnessed pair | 1,529 |
+| Unwitnessed, with at least one unwitnessed pair | 1,487 |
 | Unwitnessed, with every pair witnessed | 852 |
 
 The last line is where to look for questions specific to triples. In 733
@@ -143,11 +143,12 @@ proves in Lean that a nonmeagre set of size $\aleph_1$ gives Lindelöf
 cones with finite selections. An uncountable $Q$-set would then refute $Hp$.
 Both exclusions have Lean models of all three pairs.
 
-**$F ∧ Hu ⇒ Hp$.** The [finite prefix proof](topological-models/pairs.md#the-bounding-number-in-f--hp)
-gives $F ∧ Hu ⇒ ¬UC$ and the existing rule $¬UC ⇒ Hp$ applies.
-This removes 5,460 assignments, leaving **49,756**. The four new
-three-letter exclusions all conclude $Hp$ from $F$ together with one
-of $Hu,K,Al,Z$. The pair $F,¬Hp$ is still missing.
+**$F ⇒ Hp$.** The [finite prefix proof](topological-models/first-countable.md#large-bounding-number)
+gives $F ∧ Hu ⇒ ¬UC$, and $¬UC ⇒ Hp$ applies. When $\mathfrak b=\aleph_1$,
+[decomposing punctured compact neighbourhoods](topological-models/first-countable.md#splitting-a-puncture)
+allows an unbounded scale to take the place of this prediction argument.
+The two steps remove 5,460 and 1,792 assignments respectively, leaving
+**47,964**.
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
 have the same Lean countermodel.** The
@@ -165,9 +166,9 @@ in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $¬C ∧ N ⇒ A$ | 14,248 |
+| $¬C ∧ N ⇒ A$ | 13,678 |
 | $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
-| $O ∧ B ⇒ N$ | 12,664 |
+| $O ∧ B ⇒ N$ | 12,254 |
 | $¬A ∧ Tr ⇒ F$ | 12,484 |
 | $¬N ∧ B ⇒ F$ | 11,930 |
 
@@ -184,20 +185,20 @@ for $\mathfrak c=\aleph_2$.
 
 | Assumption | Allowed assignments to the 27 properties |
 |---|---:|
-| $S2$ | 39,476 |
-| $¬P2$ | 46,042 |
-| $S2 ∧ ¬P2$ | 39,196 |
-| $C2$ | 24,956 |
+| $S2$ | 37,834 |
+| $¬P2$ | 44,304 |
+| $S2 ∧ ¬P2$ | 37,554 |
+| $C2$ | 23,718 |
 
-Thus 10,280 assignments require $\mathfrak s>\aleph_2$, and 3,714 require
-$P2$. Comparing the two sets of assignments gives 3,434 requiring both.
+Thus 10,130 assignments require $\mathfrak s>\aleph_2$, and 3,660 require
+$P2$. Comparing the two sets of assignments gives 3,380 requiring both.
 For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
 would contradict $T$. All 4,140 with $I,Al$ require large splitting number,
 with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
 explicitly assumed.
 
-## The 42 gaps even allowing informal arguments
+## The 41 gaps even allowing informal arguments
 
 Each entry is a proposed conclusion for the premise in the first column. Read each
 also in contrapositive form. For example, the entry $¬K$ in the $I$ row includes
@@ -216,7 +217,6 @@ $K ⇒ ¬I$. The last column counts how many of the proposals involve only the f
 | N | B | 1 |
 | T | ~V | 1 |
 | V | ~Al | 1 |
-| F | Hp | 1 |
 
 ## Which would I try to prove?
 
@@ -297,16 +297,7 @@ failure of this cofinality equality at a cardinal of uncountable cofinality enta
 an inner model with a measurable cardinal. This makes an ordinary forcing search
 from a small ground model a poor way of attacking this particular implication.
 
-**I would also try $F ⇒ Hp$ and $Co ⇒ B$.** For the first,
-[the case $\mathfrak b>\aleph_1$](topological-models/pairs.md#the-bounding-number-in-f--hp)
-is proved. The [finite filtration argument](universe-principles/f-implies-hp.md) gives substantial
-positive evidence on paper. It treats completely normal Corson compacta with a
-finite filtration by locally ccc strata, including scattered compacta of finite
-height. Its stronger conclusion when $\mathfrak b = \aleph_1$ would force a
-counterexample in that case to have a nonempty compact subspace with no nonempty
-hereditarily paracompact open part. These are draft results.
-
-For the second, $Co$ is equivalent to $\mathrm{MA}(\aleph_1)$ and implies $K$.
+**I would also try $Co ⇒ B$.** $Co$ is equivalent to $\mathrm{MA}(\aleph_1)$ and implies $K$.
 A compact Hausdorff witness against $B$ in a universe satisfying $K$ cannot be
 hereditarily separable. Otherwise $K$ makes it perfectly normal, hence each point is
 a $G_δ$. In a compact Hausdorff space this gives first countability and therefore
@@ -355,10 +346,8 @@ $$
 $$
 This strengthens the [reduction in §10.1](universe-principles/joint-values-1.md).
 It rules out $Al$, which requires $\mathfrak s<\mathfrak b$, and $Mp$, which
-requires $\mathfrak b\le\mathfrak r<\mathfrak d$. Without the rule $Hp ∧ ¬M ⇒ E$, these two exclusions remove
-2,760 and 3,040 assignments respectively.
-The two sets removed are disjoint since $Al$ and $Mp$ are incompatible.
-Neither exclusion settles a pair. In particular $V$ and $Al$ could still hold
+requires $\mathfrak b\le\mathfrak r<\mathfrak d$. The two sets of excluded assignments are disjoint since $Al$ and $Mp$ are
+incompatible. Neither exclusion settles a pair. In particular $V$ and $Al$ could still hold
 together with $¬T$.
 
 Here is the [proof of the bound on $\mathfrak d$](../../lean/TopologyByExample/Theorems/UniverseProperties/MaskedMatrix.lean).

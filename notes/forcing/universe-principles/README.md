@@ -59,7 +59,7 @@ Other Lean paths in the manuscripts are those of the time of writing, and some f
 - [F and Hp, part 3: Hp does not imply F](normality-3.md); reports [1](normality-check-6.md), [2](normality-check-8.md), [3](normality-check-9.md)
 - [F and Hp, part 4: more rows with Hp and not F](normality-4.md); [report](normality-check-7.md)
 - [F and Hp, part 5: finite antichains](normality-5.md)
-- [Does F imply Hp?](f-implies-hp.md)
+- [Does F imply Hp?](f-implies-hp.md) The [full proof](../topological-models/first-countable.md) now gives F ⇒ Hp.
 
 ### L, N and K
 
@@ -220,4 +220,4 @@ Other Lean paths in the manuscripts are those of the time of writing, and some f
 - [Tr in the rows with a large power](notebooks/trivial-power.md) and [in cell 9 with a Q-set](notebooks/trivial-miller-q.md)
 - [The forcing axiom for the proper posets which keep a Souslin tree](notebooks/pfa-tree.md)
 
-These notes were written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+These notes were written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

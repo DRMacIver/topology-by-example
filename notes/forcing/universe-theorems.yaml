@@ -204,6 +204,7 @@ rules:
 - {rule: 'Fp => F', theorem: TopologyByExample.UniversePrinciple.Fp_imp_F}
 - {rule: 'F, Hu => ~UC', theorem: TopologyByExample.UniverseRules.F_and_Hu_imp_not_UC}
 - {rule: '~UC => Hp', theorem: TopologyByExample.UniverseRules.not_UC_imp_Hp}
+- {rule: 'F => Hp', theorem: TopologyByExample.UniverseRules.F_imp_Hp}
 - {rule: '~UC => E', theorem: TopologyByExample.UniverseRules.not_UC_imp_E}
 - {rule: 'UL => UC', theorem: TopologyByExample.CoherentNormality.not_unpredictabilityPrinciple_of_ladderUniformisation}
 - {rule: 'C2, NE => ~SH', theorem: TopologyByExample.UniversePrinciple.C2_and_NE_imp_not_SH}

@@ -1,8 +1,10 @@
 # Implications between the fourteen topological properties
 
-**The one implication proved so far is $F ⇒ J$.** Every normal first countable
-$T_1$ space being $\aleph_1$-collectionwise Hausdorff implies that every
-separable completely normal compact Hausdorff space has countable tightness.
+**Two implications hold, $F ⇒ J$ and $F ⇒ Hp$.** Assume every normal
+first-countable $T_1$ space is $\aleph_1$-collectionwise Hausdorff. Then
+
+* every separable completely normal compact Hausdorff space has countable tightness, and
+* every completely normal Corson compactum is hereditarily paracompact.
 
 The [fourteen statements](../universe-properties.md#fourteen-properties-without-a-known-translation)
 give $14·13=182$ questions $P ⇒ Q$ with $P$ and $Q$ distinct. Here both letters occur
@@ -27,9 +29,24 @@ In a $Q$-set every subset is relatively $F_σ$.
   Coding these points by sequences from the dense countable set gives
   an uncountable $Q$-set.
 
+## Why F implies Hp
+
+The [proof for Corson compacta](first-countable.md) splits at the
+bounding number. For $\mathfrak b>\aleph_1$ a counterexample would
+predict every subset of a stationary set from finite words. Attaching
+the corresponding sequences of words to their limits gives a normal
+first-countable space contradicting $F$.
+
+For $\mathfrak b=\aleph_1$ the proof works directly with neighbourhoods
+of a closed discrete set. Each punctured compact neighbourhood splits
+into a relatively closed part and its complement, each partitioned into
+clopen pieces lying inside $\sigma$-compact sets missing the centre.
+Labelling these pieces by an unbounded scale lets us use $F$ to
+separate the points.
+
 ## The implication table
 
-The rules imply 1 of the 182 implications. Countermodels refute 171, leaving 10 undecided.
+The rules imply 2 of the 182 implications. Countermodels refute 171, leaving 9 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
@@ -45,7 +62,7 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 | V | 1 | 4 | 1 | 1 | 4 | 4 | 10 | — | 1 | 1 | 1 | 1 | 1 | 2 |
 | I | 9 | 9 | 9 | ? | 9 | 9 | ? | 9 | — | 9 | 9 | 9 | 9 | 9 |
 | Hp | 3 | 3 | 3 | 4 | 3 | 3 | 8 | 3 | 3 | — | 8 | 4 | 3 | 3 |
-| F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | ? | — | 4 | 3 | 3 |
+| F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | Y | — | 4 | 3 | 3 |
 | Mp | 2 | 3 | 2 | 2 | 3 | 3 | ? | 3 | 2 | 2 | 2 | — | 2 | 2 |
 | Al | 6 | 6 | 6 | 16 | 6 | 6 | 16 | 6 | 6 | 16 | 16 | 6 | — | 11 |
 | Tr | 1 | 4 | 1 | 1 | 4 | 4 | 8 | 8 | 1 | 1 | 1 | 1 | 1 | — |
@@ -94,7 +111,7 @@ both hold while $Hp$ fails.
 
 ## Where evidence is missing
 
-For the remaining ten questions even the informal arguments recorded here
+For the remaining nine questions even the informal arguments recorded here
 give no answer. Each entry on the right is a separate proposed conclusion.
 
 | Premise | Conclusions |
@@ -103,7 +120,6 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | K | L, N, B |
 | A | N, B |
 | I | T, J |
-| F | Hp |
 | Mp | J |
 
 ### Compact neighbourhoods and K ⇒ N
@@ -131,51 +147,6 @@ A compact hereditarily separable neighbourhood in this complement, together
 with $U$, would contain a closed neighbourhood of the same point in the
 whole space. This closed neighbourhood would be hereditarily separable,
 Lindelöf and countably compact, hence compact. That would put the point in $U$.
-
-### The bounding number in F ⇒ Hp
-
-[If $F$ holds and $\mathfrak b>\aleph_1$, then $Hp$ holds](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/PrefixRules.lean).
-Consequently $F$ with either $K$ or $Al$ implies $Hp$. The same follows
-from $F,T,V$ together, since $T,V$ imply $Hu$. All three restrictions
-are needed in the [projection onto the fourteen properties](basis.md).
-Any counterexample to $F ⇒ Hp$ must have $\mathfrak b=\aleph_1$.
-
-Here is the argument. Failure of $Hp$ gives a stationary set of countable
-ordinals and a relation $Q$. Denote the stationary set by $S$.
-For each $A⊆S$ there are functions $r,h$ on $\omega_1$ with the following
-property. If $e∈S$ is nonzero and closed under $h$, then $e∈A$ is equivalent to
-
-$$
-\exists n\ \forall m>n\ \exists a<e\quad Q(e,m,a,r(a)).
-$$
-
-At every nonzero height in $S$, enumerate the ordinals below it.
-The word of length $n$ records the first $n$ entries and the finite table of $Q$ at that
-height for $m<n$ and arguments among those entries. Call a predicate
-readable if a function of the words eventually gives its correct truth
-value at each height.
-
-* [Readable predicates are closed under countable Boolean operations](../../../lean/TopologyByExample/Theorems/UniverseProperties/PrefixRead.lean).
-  For a countable intersection, each height gives a sequence of lengths
-  beyond which the individual readings are correct. Since $\mathfrak b>\aleph_1$,
-  one function eventually dominates every such sequence. Test all indices
-  below the word length whose bound has been reached. The finitely many
-  exceptions at a fixed height eventually read correctly too.
-* [Every subset is readable](../../../lean/TopologyByExample/Theorems/UniverseProperties/PrefixCodes.lean).
-  Closure under $r,h$ is readable by checking their values against the
-  enumeration. At closed heights the displayed test now uses only countable
-  operations. Otherwise an image of an entry bounds $e$ from above. This
-  leaves countably many candidates. Comparing the enumerated ranges
-  identifies the height and hence decides membership.
-
-Attach each height to the sequence of its finite words. Words are isolated
-and tails form a neighbourhood base at the attached point. The readers
-separate every binary partition of the heights, giving a normal first
-countable $T_1$ space. By $F$ the closed discrete set of heights has
-disjoint neighbourhoods. Pick one word per height in its neighbourhood.
-The selected words must be distinct. Pressing down on their largest
-ordinal entries, using zero for an empty word, bounds all entries on a
-stationary subset. Only countably many such words exist, a contradiction.
 
 ### Restrictions on a counterexample to Mp ⇒ J
 

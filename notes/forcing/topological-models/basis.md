@@ -13,33 +13,26 @@ Equivalently, its negation is a minimal excluded combination of signs.
 | Properties retained | Allowed assignments | Binary primes | Ternary primes | Four-literal primes | Minimum clauses |
 |---|---:|---:|---:|---:|---:|
 | 13 exact | 101 | 46 | 0 | 0 | 18 |
-| 14 further | 5,728 | 2 | 6 | 1 | 8 |
-| All 27 | 49,756 | 84 | 87 | 55 | 48 |
+| 14 further | 5,440 | 3 | 4 | 0 | 6 |
+| All 27 | 47,964 | 85 | 83 | 53 | 48 |
 
 There are no prime implicates of larger arity. This is a calculation on
 the available rules. Additional theorems could rule out more assignments.
 For the exact properties, all 101 assignments have Lean witnesses.
 
-## The eight clauses on the fourteen further properties
+## The six clauses on the fourteen further properties
 
 * F implies J.
 * A and J together imply B.
 * Al and Mp cannot both hold.
 * T and V together rule out Al.
 * T and V together rule out Mp.
-* F with Al implies Hp.
-* F with K implies Hp.
-* F with both T and V implies Hp.
+* [F implies Hp](first-countable.md).
 
-For example, the first two also give the ninth prime implicate, that A
+For example, the first two also give the seventh prime implicate, that A
 and F imply B. Deriving the first clause uses E, which is among the
 thirteen properties eliminated from this projection. Merely dropping
 the rules mentioning E would lose it.
-
-The last three clauses follow from
-[F and Hu implying Hp](pairs.md#the-bounding-number-in-f--hp).
-Each of Al and K implies Hu. If T and V both hold, V rules out X,
-and T without X implies Hu. All three clauses are needed after eliminating Hu.
 
 ## The 48 clauses on all 27 properties
 
@@ -56,7 +49,7 @@ projection.
 | Co | C, Hp, K, L |
 | ~D | M, Me |
 | E | J |
-| F | E |
+| F | E, Hp |
 | X | E, T |
 | Hu | M, Me |
 | K | Hu, O |
@@ -72,7 +65,6 @@ projection.
 | D, I | BN |
 | D, T | X |
 | Hp, ~E | M, O |
-| F, Hu | Hp |
 | T, ~Hu | X |
 | Mp, T | ~V |
 | N, X | O |
@@ -81,7 +73,7 @@ projection.
 
 The last two clauses are necessary even if all the exclusions of pairs
 and triples are given for free. Each has a Boolean counterexample to
-itself satisfying all 225 other prime implicates.
+itself satisfying all 220 other prime implicates.
 
 ## Checking both bounds
 
@@ -104,7 +96,7 @@ pair the signs on which they agree extend to an allowed assignment.
 Any clause violated by two of them would use only those common signs
 and hence would exclude the allowed extension too. Thus each clause
 in any equivalent conjunction can eliminate at most one of these 48.
-The same check works for the bounds 18 and 8. The minimum is over
+The same check works for the bounds 18 and 6. The minimum is over
 conjunctive normal forms on **the retained variables alone**, counting
 clauses of any length. It need not be a minimum number of mathematical
 theorems.

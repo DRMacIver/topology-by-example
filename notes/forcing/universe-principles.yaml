@@ -187,6 +187,7 @@ rules:
 - {rule: 'CN => SP', kind: lean}
 - {rule: 'F, Hu => ~UC', kind: lean}
 - {rule: '~UC => Hp', kind: lean}
+- {rule: 'F => Hp', kind: lean}
 - {rule: 'SR, SZ => B', kind: lean}
 - {rule: 'SR => J', kind: lean}
 - {rule: 'Fp => F', kind: lean}
