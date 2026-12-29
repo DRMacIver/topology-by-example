@@ -123066,8 +123066,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 79, p. 119",
-      "axioms_or_forcing_note": "Balcar and Stepanek (1986) proved this for kappa = aleph_0; open for uncountable non-measurable kappa.",
-      "status_notes": "Open in ZFC; has applications to products of almost Lindelof spaces. Formalization corrected on 2026-12-11 (issue #46). The usual definition of measurable cardinal applies only to uncountable κ. Issue #46 also notes that if 'nonmeasurable' means 'carries no countably complete free ultrafilter', the present encoding (no κ-complete free ultrafilter on κ, the usual non-measurability) is wider and is claimed to admit a counterexample from a strongly compact cardinal (paper argument only). Which reading the source intends has not been checked here.",
+      "axioms_or_forcing_note": "Balcar and Stepanek (1986) proved this for kappa = aleph_0. A supercompact cardinal gives a counterexample for an uncountable power-set cardinal with nonmeasurability as stated here.",
+      "status_notes": "Open in ZFC; has applications to products of almost Lindelof spaces. Formalization corrected on 2026-12-11 (issue #46). The usual definition of measurable cardinal applies only to uncountable κ. Issue #46 also notes that if 'nonmeasurable' means 'carries no countably complete free ultrafilter', the present encoding (no κ-complete free ultrafilter on κ, the usual non-measurability) is wider. Issue #46 suggests a counterexample from a strongly compact cardinal. The formal counterexample uses a supercompact cardinal and does not address the narrower reading. Which reading the source intends has not been checked here.",
       "rank": 4245,
       "id": "TBE-OP-4251"
     },

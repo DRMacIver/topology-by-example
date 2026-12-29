@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4251
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FineMeasures.op4251
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+points: 30
+notes: >-
+  Formalize the counterexample suggested in issue #46 using a supercompact cardinal. Take κ
+  to be the size of a power set above the supercompact. Intersecting the ultrafilter
+  decisions on the individual coordinates rules out a free κ-complete ultrafilter. Push a
+  fine measure forward by taking upper bounds to obtain a countably complete uniform
+  ultrafilter on κ⁺. It has just one ultrafilter extension. This leaves the ZFC question
+  open and does not address the alternative convention excluding all countably complete free
+  ultrafilters on κ.
