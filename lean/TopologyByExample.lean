@@ -4706,6 +4706,7 @@ public import TopologyByExample.Theorems.CWHopfProjection
 public import TopologyByExample.Theorems.CWHopfTensorMap
 public import TopologyByExample.Theorems.CWHopfTotal
 public import TopologyByExample.Theorems.CWLefschetz
+public import TopologyByExample.Theorems.ManifoldHighIsotopy
 public import TopologyByExample.Theorems.CWManifoldIsotopy
 public import TopologyByExample.Theorems.CWMonotoneNormal
 public import TopologyByExample.Theorems.CWNormal
