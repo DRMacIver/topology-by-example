@@ -157,7 +157,9 @@ def probability(query, consequences, ids, model):
     features = {"n:ar": len(query), "n:cs": len(projected), "n:cp": positives,
                 "n:cn": len(projected) - positives}
     terms = [head["intercept"]]
-    for prefix, lits in (("r", query), ("c", projected)):
+    # The vocabulary mask restricts the three closure counts. An explicit
+    # coefficient on a newly added predicate still contributes to the logit.
+    for prefix, lits in (("r", query), ("c", consequences)):
         terms.extend(weights.get(f"{prefix}:{'+-'[lit % 2]}{ids[lit // 2]}", 0) for lit in lits)
     for key, mean, std in zip(model["numeric_features"], model["numeric_means"],
                               model["numeric_stds"], strict=True):

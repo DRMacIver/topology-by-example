@@ -81,13 +81,13 @@ Refitting the original model would also require the individual responses.
 
 ## Applying the model after the library expanded
 
-The release search uses fingerprint `fe99f4c4868dff6c`. The library now
-has 394 predicates and their order has changed. We keep the original
-313 as the vocabulary for questions, since we have no pilot responses
-about the other 81. We use all 394 when deriving consequences, checking
-consistency and looking for witnesses. We project the resulting closure
-onto the 313 predicates before counting positive and negative literals
-for the model. This keeps the units of the fitted features. New
+The search uses fingerprint `fe99f4c4868dff6c`. The library now
+has 394 predicates and their order has changed. The first five shortlists
+used only the original 313 as the vocabulary for questions. The original
+pilots did not cover the other 81. We use all 394 when deriving
+consequences, checking consistency and looking for witnesses. The
+original model counts positive and negative consequences only on the
+313 predicates it saw in training. This keeps the units of the fitted features. New
 implications between the original predicates can still change a score.
 No coefficient was refitted.
 
@@ -325,6 +325,56 @@ OPENBLAS_NUM_THREADS=1 uv run tools/frontier_calibration.py \
   --items items.json --ratings ratings.json --out fitted.json fit \
   --kb kb.json --pool pool.bin --seed 1773
 ```
+
+## Updating a fit after a trial
+
+The [first trial](https://github.com/DRMacIver/topology-by-example/blob/065cdcfc7b7d1d745c8bceaf2c7705445edca91f/notes/frontier-questions/audit.md)
+gave fewer UNSOLVED responses than predicted in every fifth of the
+sample. The ranking still carried information. For the next search we
+use the old log odds of a proposed answer as a starting value and
+estimate a correction from new first attempts. The trial used for this
+correction becomes development data. The [protocol](validation.md)
+requires separate questions and readers to assess the revised selection.
+
+Let $z$ be the original log odds of a proposed answer and $y$ the indicator
+that a reader proposed one. For the update, form a row $x$ from
+
+* $z$ centred at its training mean,
+* four standardised counts, namely the negative and positive consequences
+  across all 394 predicates, the number of conditions and the number of
+  negative conditions,
+* the signed indicators for the question, and
+* the signed indicators for its exact closure.
+
+Multiply the four groups of features by the four scales in the command
+below. Fit an intercept $b$ and coefficients $w$ by minimising
+
+$$
+\sum_i \bigl(\log(1+\exp(u_i))-y_i u_i\bigr) + \tfrac12 \|w\|^2,
+\qquad u_i=z_i+b+x_i w.
+$$
+
+Smaller scales penalise changes to the corresponding coefficients more
+strongly. In particular, the prior slope is pulled towards one. A zero
+scale suppresses that correction. The resulting prediction of UNSOLVED
+is $1/(1+\exp(u))$.
+
+For example, to update the first fit on a separate set of attempts
+with the same input format as above, run
+
+```sh
+OPENBLAS_NUM_THREADS=1 uv run tools/frontier_calibration.py \
+  --items items.json --ratings ratings.json --out updated.json fit \
+  --kb kb.json --pool pool.bin --prior scoring.json --scales 0.5 0.2 0.45 0.17
+```
+
+The prior here is the projected model from `prepare`. The command
+expands each count into its signed indicators and incorporates centring
+into the intercept. The prior still counts closure signs on its own
+vocabulary. The correction can learn effects of additional properties.
+The tool checks the combined log odds on every training question before
+writing the coefficients. It uses only first attempts and ignores
+subsequent proof verdicts.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.

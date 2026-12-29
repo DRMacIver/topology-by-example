@@ -1206,6 +1206,37 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         read_bundle(archive)
 
 
+def test_frontier_prior_expansion_preserves_scores_on_an_enlarged_vocabulary():
+    expand = runpy.run_path(str(REPO_ROOT / "tools/frontier_calibration.py"))["expand_prior"]
+    score = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["probability"]
+    ids = ["new", "a", "b"]
+    prior = dict(
+        count_properties=["b", "a"], numeric_features=["n:ar", "n:cs", "n:cn", "n:cp"],
+        numeric_means=[2, 1, 1, 0], numeric_stds=[1, 2, 1, 0.5],
+        strict_solve=dict(intercept=0.5, weights={
+            "r:-new": 1, "c:+a": 0.5, "c:-new": -1, "n:ar": 0.2, "n:cs": -1, "n:cn": 1, "n:cp": -1,
+        }),
+    )
+    # Both new signs count towards arity. Neither counts towards closure size.
+    bias, weights = expand(prior, ids)
+    assert bias == pytest.approx(-0.4)
+    assert weights["r:-new"] == pytest.approx(1.2)
+    assert weights["c:-new"] == -1 and weights["c:+new"] == 0
+    assert weights["c:+a"] == -2 and weights["c:-b"] == 0.5
+    folded = dict(count_properties=ids, numeric_features=[], numeric_means=[], numeric_stds=[],
+                  strict_solve=dict(intercept=bias, weights=dict(weights)))
+    for query, closure in [([1, 2], [1, 2, 5]), ([2, 4], [0, 2, 4]), ([5], [1, 3, 5])]:
+        assert score(query, closure, ids, prior) == pytest.approx(score(query, closure, ids, folded))
+
+    for bad in (["a", "a"], ["typo"], []):
+        with pytest.raises(ValueError, match="vocabulary"):
+            expand(dict(prior, count_properties=bad), ids)
+    with pytest.raises(ValueError, match="weight"):
+        expand(dict(prior, strict_solve=dict(intercept=0, weights={"c:+typo": 1})), ids)
+    with pytest.raises(ValueError, match="standardisation"):
+        expand(dict(prior, numeric_stds=[1, 2, 0, 3]), ids)
+
+
 def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, monkeypatch):
     calibration = runpy.run_path(str(REPO_ROOT / "tools" / "frontier_calibration.py"))
     args = SimpleNamespace(kb=tmp_path / "kb.json", metadata=tmp_path / "properties.json",

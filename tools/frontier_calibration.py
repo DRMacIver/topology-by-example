@@ -12,6 +12,9 @@ rejects a proof. For earlier runs with combined ratings, verified is a boolean.
 
 For a draw, --items may also name an unpacked release directory. In that
 case --pool and --model-json reconstruct the scores in release order.
+
+For a subsequent fit, --prior takes a model projected to the current
+library. This mode uses only first attempts as labels for the update.
 """
 from __future__ import annotations
 
@@ -232,6 +235,91 @@ def fit_head(names, x, y, seed):
     }
 
 
+def expand_prior(model, prop_ids):
+    """Express the old solve logit in signed indicators of the current library.
+
+    Each represented sign contributes one to its count. This absorbs the old
+    standardisation without counting any newly added predicates by mistake.
+    """
+    head = model["strict_solve"]
+    intercept = head["intercept"]
+    weights = Counter(head["weights"])
+    counted = model.get("count_properties", prop_ids)
+    if (not counted or len(set(counted)) != len(counted)
+            or not set(counted) <= set(prop_ids)):
+        raise ValueError("invalid prior count vocabulary")
+    seen = set()
+    for key, mean, std in zip(model["numeric_features"], model["numeric_means"],
+                              model["numeric_stds"], strict=True):
+        if key not in NUMERIC or key in seen or not math.isfinite(std) or std <= 0:
+            raise ValueError("invalid prior standardisation")
+        seen.add(key)
+        step = weights.pop(key, 0) / std
+        intercept -= mean * step
+        signs = {"n:ar": "+-", "n:cs": "+-", "n:cp": "+", "n:cn": "-"}[key]
+        kind, names = ("r", prop_ids) if key == "n:ar" else ("c", counted)
+        for name in names:
+            for sign in signs:
+                weights[f"{kind}:{sign}{name}"] += step
+    permitted = {f"{k}:{s}{p}" for k in "rc" for s in "+-" for p in prop_ids}
+    if (not weights.keys() <= permitted or not math.isfinite(intercept)
+            or any(not math.isfinite(v) for v in weights.values())):
+        raise ValueError("unknown or invalid prior weight")
+    return intercept, weights
+
+
+def adapt_head(prop_ids, names, x, y, prior, scales):
+    """Fit a regularised logistic correction with the prior logit as offset."""
+    import numpy as np
+    from scipy.optimize import minimize
+    from scipy.special import expit
+
+    if any(not math.isfinite(v) or v < 0 for v in scales):
+        raise ValueError("expected finite, nonnegative scales")
+    if len(set(y)) != 2:
+        raise ValueError("need both proposed answers and unsolved questions")
+    slope, shape, raw, closed = scales
+    y = np.asarray(y, dtype=float)
+    n = 2 * len(prop_ids)
+    bias, weights = expand_prior(prior, prop_ids)
+    initial = np.array([weights[name] for name in names[:2*n]])
+    offset = bias + x[:, :2*n] @ initial
+    # Closure signs of each polarity, arity and negative raw signs. Use
+    # training moments only. The offset coefficient starts at one.
+    counts = np.column_stack((offset, x[:, -1], x[:, -2], x[:, -4], x[:, 1:n:2].sum(axis=1)))
+    means, stds = counts.mean(axis=0), counts.std(axis=0)
+    stds[stds < 1e-12] = 1
+    scale = shape / stds
+    scale[0] = slope
+    design = np.column_stack(((counts - means) * scale, raw * x[:, :n], closed * x[:, n:2*n]))
+
+    def objective(params):
+        z = offset + params[0] + design @ params[1:]
+        residual = expit(z) - y
+        loss = np.logaddexp(0, z).sum() - z @ y + 0.5 * (params[1:] @ params[1:])
+        return loss, np.r_[residual.sum(), design.T @ residual + params[1:]]
+
+    fit = minimize(objective, np.zeros(design.shape[1] + 1), method="L-BFGS-B", jac=True,
+                   options={"maxiter": 500, "ftol": 1e-13, "gtol": 1e-7})
+    if not fit.success:
+        raise ValueError(f"logistic correction failed: {fit.message}")
+    adjustment = fit.x[1:6] * scale
+    extra, negative, positive, arity, neg_raw = adjustment
+    # Fold both the adjustment and the prior into a single ordinary Rust head.
+    out = (1 + extra) * initial
+    out[:n] += fit.x[6:6+n] * raw + arity
+    out[1:n:2] += neg_raw
+    out[n:] += fit.x[6+n:] * closed
+    out[n::2] += positive
+    out[n+1::2] += negative
+    intercept = bias * (1 + extra) + fit.x[0] - adjustment @ means
+    if not np.allclose(intercept + x[:, :2*n] @ out,
+                       offset + fit.x[0] + design @ fit.x[1:], atol=1e-10, rtol=0):
+        raise ValueError("folded predictor changed the fitted logits")
+    return {"intercept": float(intercept),
+            "weights": {name: float(w) for name, w in zip(names[:2*n], out, strict=True) if w}}
+
+
 def fit_model(args, items, labels):
     kb = read(args.kb)
     prop_ids = [p["id"] for p in kb["properties"]]
@@ -244,6 +332,19 @@ def fit_model(args, items, labels):
         subprocess.run([args.binary, "dump-closures", "--pool", args.pool,
                         "--queries", q, "--out", c, "--fingerprint", kb["fingerprint"]], check=True)
         names, x = features(prop_ids, queries, read(c))
+    if args.prior:
+        prior = read(args.prior)
+        if prior.get("kb_fingerprint") != kb["fingerprint"]:
+            raise ValueError("project the prior to the current knowledge base first")
+        scales = args.scales if args.scales is not None else [0.5, 0.2, 0.45, 0.17]
+        return {
+            "kb_fingerprint": kb["fingerprint"],
+            "sample_size": len(items),
+            "scales": scales,
+            "count_properties": prop_ids,
+            "numeric_features": [], "numeric_means": [], "numeric_stds": [],
+            "strict_solve": adapt_head(prop_ids, names, x, labels["strict_solve"], prior, scales),
+        }
     means, stds = standardize(x)
     return {
         "kb_fingerprint": kb["fingerprint"],
@@ -349,6 +450,9 @@ def main():
     fit.add_argument("--pool", type=Path, required=True)
     fit.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     fit.add_argument("--seed", type=int, default=1773)
+    fit.add_argument("--prior", type=Path, help="update a projected model using new first attempts")
+    fit.add_argument("--scales", type=float, nargs=4, metavar=("SLOPE", "COUNT", "RAW", "CLOSURE"),
+                     help="regularisation scales for the correction to --prior")
     sample = modes.add_parser("draw")
     sample.add_argument("--kb", type=Path, required=True)
     sample.add_argument("--metadata", type=Path, help="property metadata for a portfolio JSON file")
@@ -360,6 +464,8 @@ def main():
     audit = modes.add_parser("audit")
     audit.add_argument("--verification", type=Path, help="separate JSON output of verify-answers")
     args = parser.parse_args()
+    if args.mode == "fit" and args.scales is not None and args.prior is None:
+        parser.error("--scales requires --prior")
     if args.mode == "draw":
         if args.items.is_dir():
             if not args.pool or not args.model_json or args.metadata:
