@@ -46,10 +46,12 @@ private theorem shrink_continuous {v : E → E} (hv : Continuous v)
       (continuous_snd.continuousAt.sub continuousAt_const)).add continuousAt_const))
 
 /-- A homeomorphism fixed off a ball is the endpoint of an isotopy
-fixed off that same ball with the same displacement bound. -/
-theorem alexander_controlled [ProperSpace E] {φ : E ≃ₜ E} (hr : 0 < r)
+fixed off that same ball with the same displacement bound.
+If the centre is fixed it stays fixed throughout. -/
+theorem alexander_controlled_center [ProperSpace E] {φ : E ≃ₜ E} (hr : 0 < r)
     (hφ : ∀ x, x ∉ ball p r → φ x = x) :
     ∃ H ∈ supportedIn (ball p r), H.map 1 = φ ∧
+      (φ p = p → ∀ t, H.map t p = p) ∧
       ∀ δ : ℝ, (∀ x, dist (φ x) x < δ) → ∀ t x, dist (H.map t x) x < δ := by
   let v (x) := φ x - x
   have hb (x) : ‖v x‖ ≤ r + r := by
@@ -88,7 +90,7 @@ theorem alexander_controlled [ProperSpace E] {φ : E ≃ₜ E} (hr : 0 < r)
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, Real.norm_of_nonneg t.property.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) t.property.2).trans (hb _)
   obtain ⟨H, hH⟩ := exists_of_bounded f hc h₀ hbij hdist
-  refine ⟨H, fun t x hx ↦ ?_, Homeomorph.ext fun x ↦ ?_, ?_⟩
+  refine ⟨H, fun t x hx ↦ ?_, Homeomorph.ext fun x ↦ ?_, ?_, ?_⟩
   · rw [hH]
     by_cases ht : t.val = 0
     · simp [f, ht]
@@ -102,12 +104,24 @@ theorem alexander_controlled [ProperSpace E] {φ : E ≃ₜ E} (hr : 0 < r)
     simp [f, v, hφ _ hg]
   · rw [hH]
     simp [f, g, v]
+  · intro hp t
+    rw [hH]
+    simp [f, v, g, hp]
   · intro δ hδ t x
     rw [hH, dist_eq_norm]
     unfold f
     rw [add_sub_cancel_left, norm_smul, Real.norm_of_nonneg t.property.1]
     exact (mul_le_of_le_one_left (norm_nonneg _) t.property.2).trans_lt
       (by simpa only [dist_eq_norm] using hδ (g t x))
+
+/-- A homeomorphism fixed off a ball is the endpoint of an isotopy
+fixed off that same ball with the same displacement bound. -/
+theorem alexander_controlled [ProperSpace E] {φ : E ≃ₜ E} (hr : 0 < r)
+    (hφ : ∀ x, x ∉ ball p r → φ x = x) :
+    ∃ H ∈ supportedIn (ball p r), H.map 1 = φ ∧
+      ∀ δ : ℝ, (∀ x, dist (φ x) x < δ) → ∀ t x, dist (H.map t x) x < δ := by
+  obtain ⟨H, hs, he, -, hd⟩ := alexander_controlled_center hr hφ
+  exact ⟨H, hs, he, hd⟩
 
 /-- A homeomorphism fixed off a ball is the endpoint of an isotopy
 fixed off that same ball. -/
