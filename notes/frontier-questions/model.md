@@ -193,8 +193,10 @@ case applies to questions mined with `--no-any-1miss`.
 
 The [independent check](crosscheck.py) with `--bundle` recovers the sets
 of deletion witnesses from the pool and reports their maximum Jaccard
-similarity as an exact fraction. It also counts distinct property sets
-and bounds the number of questions that one example can answer positively.
+similarity as an exact fraction. It recomputes the largest MinHash
+bucket from the profile indices and seed 1773, with no access to the
+original bucket assignments. It checks that the property sets are
+distinct and bounds the number of questions that one example can answer positively.
 It groups the questions so that every pair in a group forces opposite
 signs of at least one property. A single space can therefore witness at most one
 question in each group. The number of groups is an upper bound and

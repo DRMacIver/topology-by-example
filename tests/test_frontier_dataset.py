@@ -180,6 +180,20 @@ def test_near_witness_similarity_checks_every_relevant_pair():
     assert maximum([7, 1, 2, 4, 7]) == 1
 
 
+def test_release_minhash_matches_rust_bands_and_unsigned_wraparound():
+    bucket = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["largest_bucket"]
+    # Maxima from compute_minhash_buckets on these eight sets in a 100-profile pool.
+    masks = [7, 14, 28, 63, 112, 224, 448, 896]
+    assert bucket(masks, 100, 0) == 3
+    assert bucket(masks, 100, 1773) == 2
+    assert bucket(masks, 100, 2**64 - 1) == 4
+    assert bucket([1 << i for i in range(100)], 100, 1773) == 1
+    assert bucket([1 << 99] * 5, 100, 1773) == 5
+    for invalid in (0, -1, 1 << 100):
+        with pytest.raises(ValueError, match="nonempty set"):
+            bucket([invalid], 100, 1773)
+
+
 def test_sharing_bound_counts_pairs_once_and_groups_only_opposing_closures():
     bound = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["sharing_bound"]
     # Four complete sign patterns conflict pairwise, twice for opposite

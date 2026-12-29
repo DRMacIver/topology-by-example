@@ -95,6 +95,35 @@ def maximum_jaccard(masks):
     return Fraction(best, total)
 
 
+def largest_bucket(masks, profile_count, seed):
+    """Recompute the four MinHash bands from witnessed faces in pool order."""
+    def mix(x):
+        # SplitMix64 uses unsigned arithmetic, including on both products.
+        word = (1 << 64) - 1
+        x = (x + 0x9e3779b97f4a7c15) & word
+        x = (x ^ (x >> 30)) * 0xbf58476d1ce4e5b9 & word
+        x = (x ^ (x >> 27)) * 0x94d049bb133111eb & word
+        return x ^ (x >> 31)
+
+    def members(mask):
+        if mask <= 0 or mask.bit_length() > profile_count:
+            raise ValueError("expected a nonempty set of witnesses in the pool")
+        for i, byte in enumerate(mask.to_bytes((mask.bit_length() + 7) // 8, "little")):
+            while byte:
+                yield 8 * i + byte.bit_length() - 1
+                byte ^= 1 << (byte.bit_length() - 1)
+
+    salts = [mix(seed + offset) for offset in range(11, 26, 2)]
+    hashes = [[mix(i ^ salt) & 0xffffffff for i in range(profile_count)] for salt in salts]
+    counts = Counter()
+    for mask in masks:
+        indices = list(members(mask))
+        minima = [min(map(column.__getitem__, indices)) for column in hashes]
+        for band in range(4):
+            counts[band, minima[band], minima[band + 4]] += 1
+    return max(counts.values(), default=0)
+
+
 def probability(query, consequences, ids, model):
     """Recompute the linear predictor independently of the Rust scorer."""
     head = model["strict_solve"]
@@ -246,8 +275,12 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
           f"maximum signed face frequency {max(faces.values())}.")
     print("Counts by arity", dict(sorted(Counter(map(len, queries)).items())))
     property_sets = {tuple(lit // 2 for lit in q) for q in queries}
+    if len(property_sets) != len(queries):
+        raise ValueError("repeated property set ignoring signs")
+    similarity = maximum_jaccard(near)
+    bucket = largest_bucket(near, len(pool["profiles"]), 1773)
     print(f"{len(property_sets)} distinct property sets ignoring signs. "
-          f"Maximum near-witness Jaccard similarity {maximum_jaccard(near)}.")
+          f"Maximum near-witness Jaccard similarity {similarity}, largest MinHash bucket {bucket}.")
     pairs_in_conflict, bound = sharing_bound(closures)
     print(f"{pairs_in_conflict} of {math.comb(len(queries), 2)} pairs force opposing signs. "
           f"At most {bound} questions can share a single witness.")
