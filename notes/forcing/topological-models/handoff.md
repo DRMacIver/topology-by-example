@@ -24,7 +24,7 @@ large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
 The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 421 gaps are. A fresh model in a column with one sign known
+show where the 415 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 225 prime implicates on the
@@ -43,7 +43,10 @@ case $\mathfrak b>\aleph_1$.
 The [covering algebra](label-covers.md) separates $K$ from $L$ and the
 [capturing compactum](conditional.md#n-without-a-or-b-under-gch) separates $N$ from $B$.
 Under either CH or GCH [all 20 directions](conditional.md) between the five
-properties with variable values have answers. At [large tower number](conditional.md#large-tower-number),
+properties with variable values have answers. Among the forty possible
+[signed pairs](conditional.md#joint-values-under-gch), two are excluded
+and thirty-five have witnesses. A point iteration with free bits gives
+$N,A,B,Hp$ simultaneously. At [large tower number](conditional.md#large-tower-number),
 $A ⇒ B$ follows even without $J$, excluding 280 further assignments. An additional
 [argument from countable spread](conditional.md#separability-and-countable-spread)
 gives $K ∧ L ⇒ B$ under $2^{\aleph_1}>\mathfrak c$, excluding 324
@@ -89,13 +92,14 @@ uv run python -m topology_by_example.universes matrix --full --csv
 uv run python -m topology_by_example.universes basis
 uv run python -m topology_by_example.universes pairs --csv
 uv run python -m topology_by_example.universes pairs --assume GCH
+uv run python -m topology_by_example.universes pairs --assume GCH --signed
 uv run python -m topology_by_example.universes pairs --conditions
 uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 106 interpretation claims, 344 signed
-rules and 1,095 joint model claims. Each record must use the same existential
+rules and 1,096 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See

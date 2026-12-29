@@ -748,6 +748,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, FP, SQ', project: gchProfile}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact, also: 'GCH, FP, SQ, ~N'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points, also: 'GCH, UL, PP, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.FlipPoints.exists_gch_points_unpredictable, also: 'GCH, PP, FP, SQ, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense, also: 'GCH, CD, ST'}
 - {theorem: TopologyByExample.Forcing.VariableLadders.exists_gch_unpredictable, also: 'GCH, ~UC, ~F, Dia'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn, also: 'GCH, PP, ~B'}

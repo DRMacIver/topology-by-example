@@ -24,17 +24,17 @@ import TopologyByExample.Forcing.SouslinFree.Ground
 /-!
 # The filtration of the reals of a finite support iteration
 
-Consider a finite support iteration of length `ω₂` over a model of the continuum hypothesis. At each
-stage the iterand either has only countably many compatibility traces on every countable set,
-or adds no subset of `ω`. We show that the subsets of `ω` in the extensions by the stages form a
-filtration with countable traces.
+Start with the continuum hypothesis and iterate ccc orders of size at most `ℵ₁` with finite
+supports for `ω₂` stages. Each iterand either has only countably many compatibility traces on
+every countable set or adds no subset of `ω`. We show that the subsets of `ω` in the extensions
+by the stages form a filtration with countable traces.
 
 Let `x` be a subset of `ω` in the extension by the stage `α`, and let `β < α`. By induction on `α`
-there are countably many subsets of `x` in the extension by `β` which contain all others. At a
-successor read a table of decisions for the complement of `x` on countably many compatibility
-traces. At a limit of countable cofinality consider sets of numbers forced into `x` by the
-members of the generic filter with support in `γ`, for countably many `γ`. At other limits `x`
-belongs to an earlier extension.
+we find in the later extension a countable family of subsets of `x`, each in the extension by
+`β`, cofinal under inclusion among all such subsets. At a successor read a table of decisions for
+the complement of `x` on countably many compatibility traces. At a limit of countable cofinality
+consider sets of numbers forced into `x` by the members of the generic filter with support in
+`γ`, for countably many `γ`. At other limits `x` belongs to an earlier extension.
 
 This file was written by Claude (Anthropic's AI model) and revised by Codex
 (OpenAI's AI model) working under the direction of David R. MacIver.
@@ -476,10 +476,10 @@ private theorem row_iff (hα : α ∈ aleph2In M.carrier) (hG : IsGeneric (B.pos
     rw [mem_genericSet hK.subset, ZFSet.mem_inter, ZFSet.pair_mem_prod]
     exact ⟨fun h ↦ ⟨h.1, h.2, hG.subset h.1.1, hn⟩, fun h ↦ ⟨h.1, h.2.1⟩⟩
 
-/-- **The filtration of an iteration.** Consider a finite support iteration of length `ω₂` over a
-model of the continuum hypothesis whose iterands either have countable traces or add no subset
-of `ω`. In the extension the subsets of `ω` have a filtration of length `ω₂` with countable
-traces. -/
+/-- **The filtration of an iteration.** Consider a finite support iteration of length `ω₂` of ccc
+orders of size at most `ℵ₁` over a model of CH. The iterands either have countable traces or add
+no subset of `ω`. In the extension the subsets of `ω` have a filtration of length `ω₂` with
+countable traces. -/
 theorem TraceSteps.tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.TraceSteps)
     (hG : IsGeneric (B.poset B.index_top) G) : TracedFiltrationIn (M.extend _ hG).carrier := by
   let P := B.poset B.index_top

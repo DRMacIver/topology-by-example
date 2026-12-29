@@ -54,19 +54,19 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 5 | 5 | 5 | 5 | 5 | 7 | 7 | 5 | 17 | 7 | 5 | 5 | 13 |
+| L | — | 5 | 5 | 12 | 5 | 5 | 7 | 5 | 5 | 17 | 7 | 5 | 5 | 14 |
 | N | 1 | — | 1 | 1 | 10 | 10 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
-| K | 19 | 14 | — | 14 | 11 | ? | 7 | 7 | 12 | 17 | 7 | 7 | 7 | 12 |
-| T | 3 | 3 | 3 | — | 3 | 3 | 7 | 3 | 3 | 8 | 7 | 6 | 3 | 3 |
-| A | 1 | 14 | 1 | 1 | — | ? | 15 | 12 | 1 | 1 | 1 | 1 | 1 | 2 |
+| K | 19 | 15 | — | 12 | 11 | ? | 7 | 7 | 12 | 17 | 7 | 7 | 7 | 13 |
+| T | 3 | 3 | 3 | — | 3 | 3 | 7 | 3 | 3 | 8 | 7 | 5 | 3 | 3 |
+| A | 1 | 15 | 1 | 1 | — | ? | 16 | 13 | 1 | 1 | 1 | 1 | 1 | 2 |
 | B | 1 | 9 | 1 | 1 | 9 | — | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
 | J | 1 | 3 | 1 | 1 | 3 | 3 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| V | 1 | 4 | 1 | 1 | 4 | 4 | 16 | — | 1 | 1 | 1 | 1 | 1 | 2 |
+| V | 1 | 4 | 1 | 1 | 4 | 4 | 12 | — | 1 | 1 | 1 | 1 | 1 | 2 |
 | I | 8 | 8 | 8 | ? | 8 | 8 | ? | 8 | — | 8 | 8 | 8 | 8 | 8 |
 | Hp | 3 | 3 | 3 | 4 | 3 | 3 | 7 | 3 | 3 | — | 7 | 4 | 3 | 3 |
 | F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | Y | — | 4 | 3 | 3 |
 | Mp | 2 | 3 | 2 | 2 | 3 | 3 | ? | 3 | 2 | 2 | 2 | — | 2 | 2 |
-| Al | 6 | 6 | 6 | 14 | 6 | 6 | 18 | 6 | 6 | 18 | 18 | 6 | — | 12 |
+| Al | 6 | 6 | 6 | 15 | 6 | 6 | 18 | 6 | 6 | 18 | 18 | 6 | — | 13 |
 | Tr | 1 | 4 | 1 | 1 | 4 | 4 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
@@ -77,18 +77,18 @@ Each string uses the column order above. A question mark leaves that property un
 | 2 | `-+--++++---+--` | `TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points (realised_miller_noTree)` |
 | 3 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
 | 4 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
-| 5 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
+| 5 | `+--+--+--++--?` | `TopologyByExample.Forcing.FreeBook.exists_narrow_power (realised_narrow_noTree_power)` |
 | 6 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
 | 7 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
 | 8 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
 | 9 | `---+-++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
 | 10 | `-+-+--+-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn` |
 | 11 | `++++-?--?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_filling (realised_largeTowerNumber_noTree)` |
-| 12 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
-| 13 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
-| 14 | `?-+-+++?-??-+?` | `TopologyByExample.Forcing.Tracked.exists_higher_noncompact` |
-| 15 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
-| 16 | `-+--??-+-----?` | `TopologyByExample.Forcing.Tall.exists_sigma_columns_nsv (realised_largeTowerNumber_tree)` |
+| 12 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
+| 13 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
+| 14 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
+| 15 | `?-+-+++?-??-+?` | `TopologyByExample.Forcing.Tracked.exists_higher_noncompact` |
+| 16 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
 | 17 | `+++??????--?-?` | `TopologyByExample.Forcing.MarkedTree.exists_model` |
 | 18 | `-?--??-?----+?` | `TopologyByExample.LongHitting.exists_hitting_tower (realised_hechler_qset_tree)` |
 | 19 | `-?+???????????` | `TopologyByExample.Forcing.LabelCovers.exists_freeBlocksIn_labelsIn` |

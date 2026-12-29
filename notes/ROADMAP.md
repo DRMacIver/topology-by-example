@@ -127,12 +127,15 @@ The [conditional implications](forcing/topological-models/conditional.md) includ
 when $𝔟=ℵ₁$, $Hp ⇒ J$ with a Souslin tree and $A ⇒ B$ when $𝔱>ℵ₁$.
 Under GCH five properties remain
 variable. Of their twenty implications, two follow and eighteen have countermodels.
-The same answers hold under CH. [Countable spread](forcing/topological-models/conditional.md#separability-and-countable-spread)
+The same answers hold under CH. Of the [forty signed pairs](forcing/topological-models/conditional.md#joint-values-under-gch)
+under either assumption, two are impossible and thirty-five have witnesses.
+A model of GCH with $N,A,B,Hp$ leaves just $F$ with each of $N,A,B$ to decide.
+[Countable spread](forcing/topological-models/conditional.md#separability-and-countable-spread)
 gives $K ∧ L ⇒ B$ when $2^{\aleph_1}>\mathfrak c$.
 The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,276
 refutations from the Lean results, leaving 43 gaps up to contraposition.
 Of these, 37 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 852 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 813 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)

@@ -79,20 +79,23 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,592 |
 | Excluded with every pair allowed | 85 |
-| Witnessed in Lean | 17,374 |
+| Witnessed in Lean | 17,412 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 102 |
-| Drafts awaiting a second reading | 87 |
+| Drafts checked by a second reader | 101 |
+| Drafts awaiting a second reading | 82 |
 | Unwitnessed, with at least one unwitnessed pair | 1,315 |
-| Unwitnessed, with every pair witnessed | 845 |
+| Unwitnessed, with every pair witnessed | 813 |
 
-The last line is where to look for questions specific to triples. In 722
-of these cases all three pairs have Lean witnesses. Restricting the 845
-to the fourteen further properties leaves 299. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 690
+of these cases all three pairs have Lean witnesses. Restricting the 813
+to the fourteen further properties leaves 291. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
-**Joint proofs in Lean.** The [compact neighbourhood iterations](topological-models/handoff.md#keeping-a-tower-and-changing-the-tree)
+**Joint proofs in Lean.** Under GCH the [point iteration with free bits](topological-models/conditional.md#joint-values-under-gch)
+gives $N,A,B,Hp$ together. In particular all three of $N,A,B$ are
+compatible with $I$ and $Hp$ simultaneously.
+The [compact neighbourhood iterations](topological-models/handoff.md#keeping-a-tower-and-changing-the-tree)
 give $¬A,¬J$ at $\mathfrak t>\aleph_1$ with Martin's axiom, with a
 Souslin tree, and with neither.
 For $\mathfrak t=\aleph_1$, the [labelled tower](topological-models/labelled-towers.md)
@@ -512,7 +515,7 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, a witness and evidence for each pair. At a given level
 the search prefers witnesses without a recorded large cardinal assumption.
 The `large_cardinal` field gives the hypothesis for the selected construction.
-Among the Lean results only $¬O,A$ and 50 triples still require
+Among the Lean results only $¬O,A$ and 49 triples still require
 a supercompact cardinal. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
 gives $¬O,B$ without that assumption. The
 [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
@@ -523,7 +526,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 845 cases, keep the gap entries in which none of
+To reproduce the 813 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -536,8 +539,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,095 [joint records](universe-theorems.yaml).
-These 1,196 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,096 [joint records](universe-theorems.yaml).
+These 1,197 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -545,8 +548,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,233 records. The two draft levels
-bring it to 1,922 and 2,006 respectively. All are kept separate from
+for named models, bringing the total to 1,234 records. The two draft levels
+bring it to 1,923 and 2,007 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

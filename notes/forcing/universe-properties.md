@@ -377,7 +377,8 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   fourteen further properties. Use `pairs --csv` for a proof or a countermodel
   and its supporting rules for each settled question. Use `pairs --assume GCH`
   to restrict the table to [properties left variable by GCH](topological-models/conditional.md),
-  or `pairs --conditions` for minimal additional hypotheses among the thirteen
+  adding `--signed` to see the four possible joint values of each pair.
+  Use `pairs --conditions` for minimal additional hypotheses among the thirteen
   exact properties.
 * `matrix` gives one row per exact profile and a column for each further property.
   Use `matrix --csv` for the full list of proof references, or add
@@ -483,7 +484,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 43 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 37 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 845 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 813 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and
