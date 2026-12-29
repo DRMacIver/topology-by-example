@@ -34,12 +34,14 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V] {H f n p : ZFSet.{u}}
 private def Hits (T : Space.{u}) (f n p : ZFSet.{u}) : Prop :=
   ∀ b ∈ T.B, p ∈ b → ∃ m ∈ ZFSet.omega, n ∈ m ∧ apply f m ∈ b
 
-private theorem common_point {T : Space.{u}} (hK : T.K ∈ V) (hB : T.B ∈ V) (hs : T.X ⊆ T.K)
+/-- Every sequence in the compactification has a cluster point. -/
+theorem Space.cluster_of_compact {T : Space.{u}} (hK : T.K ∈ V) (hB : T.B ∈ V)
     (hc : ∀ F ∈ V, (∀ D ∈ F, T.Closed D) →
       (∀ J ∈ V, J ⊆ F → IsFiniteIn V J → ∃ x ∈ T.K, ∀ D ∈ J, x ∈ D) →
       ∃ x ∈ T.K, ∀ D ∈ F, x ∈ D)
-    (hf : f ∈ V) (hfn : ZFSet.IsFunc ZFSet.omega T.X f) :
-    ∃ p ∈ T.K, ∀ n ∈ ZFSet.omega, Hits T f n p := by
+    (hf : f ∈ V) (hfn : ZFSet.IsFunc ZFSet.omega T.K f) :
+    ∃ p ∈ T.K, ∀ n ∈ ZFSet.omega, ∀ b ∈ T.B, p ∈ b →
+      ∃ m ∈ ZFSet.omega, n ∈ m ∧ apply f m ∈ b := by
   have hω := omega_mem (M := V)
   let F := ZFSet.sep (fun D ↦ ∃ n ∈ ZFSet.omega, ∀ p ∈ T.K, p ∈ D ↔ Hits T f n p)
     (powersetIn V T.K)
@@ -55,7 +57,7 @@ private theorem common_point {T : Space.{u}} (hK : T.K ∈ V) (hB : T.B ∈ V) (
     obtain ⟨m, hm, hm'⟩ := bound_finite_family isLimitOrdinal_omega hfin.finite
       (P := fun D n ↦ ∀ p ∈ T.K, p ∈ D ↔ Hits T f n p)
       fun _ hd ↦ (ZFSet.mem_sep.mp (hj hd)).2
-    have hx := hs (apply_mem_codomain hfn hm)
+    have hx := apply_mem_codomain hfn hm
     refine ⟨_, hx, fun D hd ↦ ?_⟩
     obtain ⟨n, hn, he⟩ := hm' D hd
     exact (he _ hx).mpr fun _ _ hb ↦ ⟨m, hm, hn, hb⟩
@@ -106,7 +108,8 @@ theorem Saturated.cluster (hs : Saturated V H) (h : Splits V H (aleph1In V))
   have hB : (space V H).B ∈ V := base_mem h.mem aleph1In_mem
   have hK := paths_mem (V := V)
   have hX : ends V ⊆ paths V := fun _ hx ↦ (ZFSet.mem_sdiff.mp hx).1
-  obtain ⟨p, hp, hh⟩ := common_point (T := space V H) hK hB hX hc hf hfn
+  obtain ⟨p, hp, hh⟩ :=
+    Space.cluster_of_compact (T := space V H) hK hB hc hf (isFunc_mono_right hfn hX)
   by_cases hr : p ∈ branches V
   · have hm := trans branches_mem hr
     have hω := omega_mem (M := V)
