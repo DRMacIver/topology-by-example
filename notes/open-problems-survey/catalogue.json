@@ -123934,7 +123934,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 5.15 (strongly zero-dimensional case, Costantini–Gutev Q1), p. 572",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Strongly zero-dimensional case of Problem 5.15.",
+      "status_notes": "Settled in the negative. The space of oscillating convergent grid sequences is strongly zero-dimensional and completely metrizable, and its limit fibres preclude a continuous proximal selector. As in the source, the metric defining the proximity is any compatible metric; the one used is not complete.",
       "rank": 4276,
       "id": "TBE-OP-4282"
     },
