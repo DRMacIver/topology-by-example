@@ -100382,7 +100382,7 @@
       "source_id": "spm-bulletin-11",
       "locator": "Problem 3.5",
       "axioms_or_forcing_note": "Consistency question on M-invariance of U_fin(O, O) = S_fin(O, O).",
-      "status_notes": "Open in SPM Bulletin Issue 11.",
+      "status_notes": "No in ZFC. Among Lindelöf Tychonoff spaces, M-equivalence preserves the Menger property. The proof recovers each separable metrizable image by point evaluations and countably many closed subspaces.",
       "rank": 3439,
       "id": "TBE-OP-3439"
     },
@@ -114846,7 +114846,7 @@
       "source_id": "qagt-v33n2-p61-protasov",
       "locator": "Question 2, p. 66",
       "axioms_or_forcing_note": "ZFC. Known for kappa-small subsets whenever aleph_0 <= kappa <= cf(|G|) and immediate when cf(|G|) = ω; open for kappa = |G| of singular cardinality with uncountable cofinality.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Yes in ZFC. A symmetric test on ordinal normal forms partitions an infinite group into countably many sets small on both sides.",
       "rank": 3954,
       "id": "TBE-OP-3960"
     },

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-3960
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallSubsets.op3960
+points: 60
+notes: >-
+  Read colours of the ranks in a group normal form in both directions. High markers avoid
+  the translates of each fixed level. When ranks of translating sets are unbounded, take a
+  cofinal family of markers from those sets. For bounded ranks, a countable set of higher
+  markers suffices.
