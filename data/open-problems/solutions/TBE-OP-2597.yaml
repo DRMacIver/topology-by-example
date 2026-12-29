@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2597
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoToOne.homeomorphic
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH every exactly two-to-one continuous Hausdorff image of the natural-number
+  remainder is homeomorphic to it. Use clopen sets to separate fibres in finitely many
+  layers, then verify the hypotheses of Parovičenko’s theorem. This is the CH result of Alan
+  Dow and Geta Techanie, Two to one continuous images of N*, Fund. Math. 186 (2005),
+  177–192. The ZFC question remains open.

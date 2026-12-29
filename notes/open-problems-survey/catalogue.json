@@ -40355,7 +40355,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Chattanooga 1996, Problem 8, p. 154",
       "axioms_or_forcing_note": "ZFC (Dow-Hart 2001 proved yes for weight <= aleph_1; general case open)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every continuum image of N* is also a continuous image of the half-line remainder H*.",
+      "status_notes": "Under CH every continuum image of ℕ* has weight at most ℵ₁. The Dow–Hart theorem makes every continuum of this weight a continuous image of ℍ*. The implication remains open in ZFC.",
       "rank": 1308,
       "id": "TBE-OP-1308"
     },

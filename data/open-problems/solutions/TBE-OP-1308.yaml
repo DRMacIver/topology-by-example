@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1308
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RayRemainder.image_under_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Prove the Dow–Hart theorem that every continuum of weight at most aleph-one is a
+  continuous image of the half-line remainder. The construction uses finite loops with
+  countably many requirements at each stage. Under CH the weight bound applies to every
+  continuous image of the natural-number remainder. The general question remains open in
+  ZFC.
