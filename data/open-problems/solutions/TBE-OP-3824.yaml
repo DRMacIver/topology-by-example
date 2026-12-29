@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3824
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FanK.op3824
+points: 60
+notes: >-
+  Pass to a closed σ-locally countable k-network. The k-space is sequential. If finite
+  unions through a point fail to supply sequential neighbourhoods, thin disjoint sequences
+  converging there until compact sets meet only finitely many branches. This gives a
+  forbidden closed sequential fan. Restrict each finite union to points witnessed by a
+  network member meeting every part and meeting only countably many members of the layer.
+  These families are locally countable and finite intersections give a weak base.

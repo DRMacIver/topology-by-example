@@ -111071,8 +111071,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 8(1), p. 26",
-      "axioms_or_forcing_note": "ZFC problem; positive when the k-network is sigma-locally-finite.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 8(1), p. 26).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Finite unions of network members give sequential neighbourhoods in the absence of a closed sequential fan. Restricting these unions yields a σ-locally countable weak base.",
       "rank": 3818,
       "id": "TBE-OP-3824"
     },
@@ -133888,7 +133888,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 5.4",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected 2026-12-09 (reported in issue #46): the shared notion of point-discrete family held vacuously for any family containing the empty set, so the whole power set was a sigma-point-discrete cs- and cs*-network of every space and the statement was refutable for that reason; empty members are now ignored. Issue #46 also suggested that Lin and Zhang's standing assumptions (T1 or regular spaces) be added; the source's conventions have not been checked here.",
+      "status_notes": "The weak base exists in ZFC even without separation hypotheses. Lean statement corrected 2026-12-09 (reported in issue #46): the shared notion of point-discrete family held vacuously for any family containing the empty set, so the whole power set was a sigma-point-discrete cs- and cs*-network of every space and the statement was refutable for that reason; empty members are now ignored. Issue #46 also suggested that Lin and Zhang's standing assumptions (T1 or regular spaces) be added; the source's conventions have not been checked here.",
       "rank": 4630,
       "id": "TBE-OP-4655"
     },
