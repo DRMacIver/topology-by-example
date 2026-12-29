@@ -48204,8 +48204,8 @@
       ],
       "source_id": "leiderman-morris-2017-separable-quotient-groups",
       "locator": "The Separable Quotient Problem for Topological Groups (2017/2019)",
-      "axioms_or_forcing_note": "Positive for Lindelof Sigma-groups; open for general Lindelof Hausdorff groups because R-factorizability yields continuous surjections that need not be open quotient maps.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. Proposition 3.2 for Lindelöf Σ-groups guarantees an infinite separable quotient with a countable network. It does not guarantee a metrizable quotient.",
+      "status_notes": "A σ-compact Hausdorff group of elementary shears has a nonconstant path and no nontrivial metrizable quotient. The Lindelöf condition here restricts the setting of Problem 1.23 in arXiv:1707.09546.",
       "rank": 1584,
       "id": "TBE-OP-1584"
     },
