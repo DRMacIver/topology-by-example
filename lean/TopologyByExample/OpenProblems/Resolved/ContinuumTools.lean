@@ -7,8 +7,7 @@ module
 
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Separation.Regular
-import TopologyByExample.Theorems.Consolidated.DoubleMidset
-import Mathlib.Tactic
+import TopologyByExample.Theorems.BoundaryBumping
 
 /-!
 # Boundary bumping and limits of continua
@@ -17,7 +16,8 @@ Boundary bumping for relatively open parts of a subcontinuum, and the limit of a
 connected sets along an ultrafilter in a compact Hausdorff space, which is again connected.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The boundary bumping argument was refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 open Set Topology Filter
@@ -29,29 +29,8 @@ variable {X : Type*} [TopologicalSpace X]
 /-- Boundary bumping for a relatively open part of a subcontinuum. -/
 public theorem bump [T2Space X] {Q O : Set X} (hQ : IsCompact Q) (hQc : IsConnected Q)
     (hO : IsOpen O) (hne : ¬ Q ⊆ O) {z : X} (hzQ : z ∈ Q) (hzO : z ∈ O) :
-    ∃ C ⊆ closure O ∩ Q, IsCompact C ∧ IsConnected C ∧ z ∈ C ∧ ∃ w ∈ C, w ∉ O := by
-  have : CompactSpace Q := isCompact_iff_compactSpace.1 hQ
-  have : ConnectedSpace Q := isConnected_iff_connectedSpace.1 hQc
-  let U : Set Q := Subtype.val ⁻¹' O
-  have hU : IsOpen U := hO.preimage continuous_subtypeVal
-  have hUne : U ≠ univ := fun h ↦ hne fun y hy ↦ by
-    have : (⟨y, hy⟩ : Q) ∈ U := h ▸ mem_univ _
-    exact this
-  have hz : (⟨z, hzQ⟩ : Q) ∈ closure U := subset_closure hzO
-  obtain ⟨w, hw, hw'⟩ := DoubleMidset.boundary_bumping hU hUne hz
-  let C := Subtype.val '' connectedComponentIn (closure U) ⟨z, hzQ⟩
-  have hCc : IsConnected C :=
-    (isConnected_connectedComponentIn_iff.2 hz).image _ continuous_subtypeVal.continuousOn
-  have hsub : C ⊆ closure O ∩ Q := by
-    rintro _ ⟨y, hy, rfl⟩
-    refine ⟨?_, y.property⟩
-    have h2 := image_closure_subset_closure_image (continuous_subtypeVal (p := (· ∈ Q)))
-      (mem_image_of_mem _ (connectedComponentIn_subset _ _ hy))
-    exact closure_mono (image_preimage_subset _ _) h2
-  have hcl : closure C ⊆ closure O ∩ Q :=
-    closure_minimal hsub (isClosed_closure.inter hQ.isClosed)
-  exact ⟨closure C, hcl, hQ.of_isClosed_subset isClosed_closure fun y hy ↦ (hcl hy).2, hCc.closure,
-    subset_closure ⟨_, mem_connectedComponentIn hz, rfl⟩, w, subset_closure ⟨w, hw, rfl⟩, hw'.2⟩
+    ∃ C ⊆ closure O ∩ Q, IsCompact C ∧ IsConnected C ∧ z ∈ C ∧ ∃ w ∈ C, w ∉ O :=
+  hQc.isPreconnected.exists_compact_connected_sdiff hQ hO hne ⟨hzQ, hzO⟩
 
 /-- Components of closed sets are closed. -/
 public theorem isClosed_component {F : Set X} (hF : IsClosed F) (z : X) :

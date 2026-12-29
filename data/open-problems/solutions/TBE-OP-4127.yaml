@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4127
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DiscretePowers.op4127
+points: 60
+notes: >-
+  Tkachuk’s Problem 77, first part (Sixteen years of Cₚ-theory, p. 39). Peng and Wu (A
+  Lindelöf group with non-Lindelöf square, Adv. Math. 325 (2018), 215–242) proved that for
+  each positive n there is a group whose nth power is an L-space and whose next power is not
+  Lindelöf. The proof uses the variant of their groups in TopologyByExample.PengWuPowers.
+  The nth power is hereditarily Lindelöf and nonseparable. Its discrete subspaces are
+  countable, so it is not d-separable. In the next power scale the coordinates of a closed
+  discrete family of tuples of columns independently by nonzero coefficient functions. This
+  gives countably many discrete families with dense union. Take n = 2016. Nothing is proved
+  about the 2018th power, which is the subject of TBE-OP-4360.

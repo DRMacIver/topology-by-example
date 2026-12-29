@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 Evgenii Pavlov, David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
@@ -12,10 +12,14 @@ import Mathlib.Data.Int.Init
 /-!
 # Rigidity of the two-way infinite path
 
-The successive differences of a walk on the integer line are signs. A change of sign
-would immediately retrace an edge, so a walk without backtracking has constant slope.
+The successive differences of a unit-step walk on the integer line are `1` or `-1`. A change of
+sign would immediately retrace an edge, so a walk without backtracking has constant slope.
 This gives the same rigidity argument for contact graphs and for projections of their
 automorphisms to an integer coordinate.
+
+The statements generalise and replace private lemmas of Evgenii Pavlov's homeomorphism-profile
+solutions (`int_line_iso`, `int_inj_step_lin` and `intEdge_aut`), written by Antigravity
+(Google's Gemini 4 Neon) working under their direction.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

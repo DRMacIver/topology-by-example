@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1138
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MoscowObstruction.op1138
+points: 60
+notes: >-
+  No in ZFC. The question is Open Problem 6.8.2, p. 388, of Arhangel’skii and Tkachenko,
+  Topological Groups and Related Structures (2008). A closed embedding is an embedding. The
+  isometry group constructed for TBE-OP-0865 admits no embedding in a Hausdorff Moscow
+  group.

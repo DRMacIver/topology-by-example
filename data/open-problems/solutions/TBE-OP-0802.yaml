@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0802
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op0802
+points: 180
+notes: >-
+  Use markers and tagged finite words as in TBE-OP-0615. Distinct points of a fibre can be
+  separated in the ambient space, even over a T₁ target. Thus the successive domains are T₁.
+  At infinity the required label is displayed and a fresh tag permits lifting through a
+  change of that label. The compact fibres remain Hausdorff. Chaber’s 1988 characterization
+  of all T₁ spaces with point-countable bases concerns the class MOCI, whose compact fibres
+  need not be Hausdorff. The last two maps use the flag construction, which extends the
+  two-step method of Deklan Webster’s MobiSeparable.

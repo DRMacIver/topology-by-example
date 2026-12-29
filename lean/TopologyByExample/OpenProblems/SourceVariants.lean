@@ -361,4 +361,50 @@ def PrzymusinskiAllFinitePowersParacompactExactLindelofPowers : Prop :=
       (∀ n : ℕ, ParacompactSpace (Fin n → X)) ∧ ¬ ParacompactSpace (ℕ → X) ∧
       (∀ n : ℕ, 1 ≤ n → (LindelofSpace (Fin n → X) ↔ n ≤ k))
 
+/-- The perfectly normal form of Nyikos's question on locally connected continua
+[pearl-2003-topology-proceedings-problems, Contributed Problems F29, p. 29; Type A (ZFC)].
+Is there in ZFC a perfectly normal, locally connected continuum without a base of open sets
+whose closures are locally connected? TBE-OP-4466 omits perfect normality, which the source
+gives as a preference. -/
+def PearlF29PerfectlyNormalContinuumNoLcClosureBase : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    IsContinuum X ∧ PerfectlyNormalSpace X ∧ LocallyConnectedSpace X ∧
+    ¬ ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, LocallyConnectedSpace ↥(closure U)
+
+/-- The three-space form of the bottleneck problem for countable spaces
+[pearl-2007-open-problems-ii, Ch. 63, Question 2.7, p. 685; Type A (ZFC)]. Do there exist
+three topologies on `ℕ` such that every topology on `ℕ` is comparable under topological
+embeddability with at least one of them? TBE-OP-2686 gives four. -/
+def GalwayThreeSpaceBottleneckCountable : Prop :=
+  ∃ t : Fin 3 → TopologicalSpace ℕ, ∀ s : TopologicalSpace ℕ, ∃ i : Fin 3,
+    (∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ s (t i) e) ∨ ∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ (t i) s e
+
+/-- Uniform ultrafilters extending a countably complete filter on `κ⁺`, when `κ` carries no
+free countably complete ultrafilter [van-mill-reed-1990-open-problems, Ch. 7 (Hart-van Mill),
+Question 79, p. 119; Type A (ZFC)]. TBE-OP-4251 excludes only free `κ`-complete
+ultrafilters. -/
+def HartVanMillFilterUltrafilterCountNoCountablyCompleteUltrafilter : Prop :=
+  ∀ (κ μ : Type) (ℱ : Filter μ),
+    Infinite κ →
+    (∀ U : Ultrafilter κ, (∀ A : ℕ → Set κ, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
+      ∃ x : κ, U = pure x) →
+    #μ = Order.succ #κ →
+    ℱ ≠ ⊥ →
+    (∀ A ∈ ℱ, #A = #μ) →
+    (∀ A : ℕ → Set μ, (∀ n, A n ∈ ℱ) → (⋂ n, A n) ∈ ℱ) →
+    #{u : Ultrafilter μ | (∀ A ∈ u, #A = #μ) ∧ ∀ A ∈ ℱ, A ∈ u} =
+      (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ #μ)
+
+/-- Banakh–Choban Problem 1 with the covering dimension used by its source
+[banakh-choban-2012-topological-algebra-problems, Problem 1; Type A (ZFC)].
+Is every infinite Hausdorff topological group `G` a topological quotient of a Hausdorff
+topological group `H` with `dim H = 0` and `w(H) = w(G)`? TBE-OP-0687 asks only for a base of
+clopen sets. -/
+def BanakhChobanQuotientOfStronglyZeroDimSameWeight : Prop :=
+  ∀ (G : Type) [Group G] [TopologicalSpace G],
+    IsTopologicalGroup G → T2Space G → Infinite G →
+    ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H),
+      IsTopologicalGroup H ∧ T2Space H ∧ StronglyZeroDimensional H ∧ topWeight H = topWeight G ∧
+      ∃ φ : H →* G, Continuous φ ∧ IsOpenMap φ ∧ Function.Surjective φ
+
 end TopologyByExample.OpenProblems.SourceVariants

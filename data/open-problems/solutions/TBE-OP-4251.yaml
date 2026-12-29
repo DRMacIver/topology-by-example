@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4251
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FineMeasures.op4251
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+points: 30
+notes: >-
+  Lucas Wiman suggested in issue #46 that a strongly compact cardinal should give a
+  counterexample. The proof here uses a supercompact cardinal and a different κ, the size of
+  a power set above the supercompact. Intersecting the ultrafilter decisions on the
+  individual coordinates rules out a free κ-complete ultrafilter. Push a fine measure
+  forward by taking upper bounds to obtain a countably complete uniform ultrafilter on κ⁺.
+  It has just one ultrafilter extension. The translation of coded ultrafilters is adapted
+  from Deklan Webster’s SupercompactMeasurable module. The consistency is relative to that
+  of a supercompact cardinal, and the consistency of a positive answer is not treated here.
+  The source does not define “nonmeasurable” at the question. The convention excluding all
+  countably complete free ultrafilters on κ is TBE-OP-11776.

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4764
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PairedCone.op4764
+points: 20
+notes: >-
+  Answers item (b) of Arhangel’skii–Tkachenko, Open Problem 6.10.5, negatively. Use a free
+  abelian group on two sorts of coordinates, indexed by reals and by ordered pairs of reals.
+  Nonnegative increments whose totals over the two sorts agree, and which vanish on a
+  prescribed finite set of coordinates, give a Tychonoff paratopological group topology. The
+  first-sort units form a C-compact subset. For a continuous real function and a sequence of
+  distinct units, adding a suitable fixed unit and one pair coordinate to each term gives a
+  sequence that converges to the fixed unit and has asymptotically the same values. The
+  triple product A A⁻¹ A lies in the generated subgroup, which is discrete, and the set of
+  units is infinite, so some continuous real function on the triple product is unbounded on
+  the units.

@@ -33,6 +33,8 @@ Consolidated from 17 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The rules for the four contact colours were factored out by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 -- Source: AgyHomeo2Dinf.lean

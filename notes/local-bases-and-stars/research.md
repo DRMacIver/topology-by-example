@@ -1,0 +1,63 @@
+# Local bases, isolated points and stars
+
+## Starting point
+
+Take arbitrary topological spaces, including the empty space. Use the
+273 properties counted at `4412d00cca` and the [81 additions](../property-expansion/properties.txt)
+as two separate lists. The question is how many assignments on a
+roughly balanced selection survive the known implications but fail to
+have a topological example.
+
+For a first test, the following command uses all the intervening
+properties in the catalogue, including those outside the five named
+ones.
+
+```sh
+uv run python -m topology_by_example.rows project --properties dense-isolated-points,locally-ccc,locally-separable,countable-pi-character,sigma-locally-finite-pi-base
+```
+
+The starting projection has 18 possibilities with 15 unconditional
+examples in the row index. Each missing combination requires the
+isolated points to be dense, and each fails either local separability
+or countable π-character despite the local countable chain condition.
+The open singletons in a ccc neighbourhood exclude both failures.
+The checked projection now has exactly 15 possibilities and a ZFC
+example for each.
+
+On star-compactness,
+feeble compactness, quasi-regularity and R₀ the starting projection
+allows all sixteen assignments. Again, the two ways of finding small
+closed sets suggest restrictions invisible in the single-premise
+implications.
+
+## A larger local test
+
+Include both kinds of network and their local counterparts. This
+intentionally favours the recent additions, with seven out of ten.
+The following command gives 138 candidates at the starting revision,
+of which 47 are witnessed in ZFC in the row index. After the
+neighbourhood implications the same projection has 72 candidates.
+Thus 66 exclusions require no new examples. Of the remaining 25
+assignments without indexed ZFC examples, one has a conditional
+example. The next step is to realise these assignments, including
+that one, by ZFC constructions.
+
+```sh
+uv run python -m topology_by_example.rows project --properties dense-isolated-points,locally-ccc,locally-lindelof,locally-separable,countable-pi-character,sigma-locally-finite-network,sigma-locally-finite-pi-base,locally-countable-network,locally-countable-k-network,sigma-locally-finite-k-network
+```
+
+## Arguments and next tests
+
+* [Countability on neighbourhoods](parcels/neighbourhoods.md)
+* [Star selections and locally finite families](parcels/stars.md)
+
+The objective is to settle a joint projection. For the upper bound,
+enter the proved implications and project the full implication theory
+again. For the lower bound, on properties preserved and reflected by
+finite disjoint sums it suffices to maximise the positive requirements
+for each individual failure and to supply a space with every property. A space supplying that failure need only
+satisfy the required positive properties. Unspecified properties cannot
+block a failure supplied by another summand. Check the full resulting
+assignments by replaying the constructions.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

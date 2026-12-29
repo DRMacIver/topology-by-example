@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1054
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConnectedFilter.op1054
+points: 60
+notes: >-
+  Layer n consists of the sequences on the indices from n onwards that are eventually equal
+  to n. Give this countable set a Hausdorff topology in which basic neighbourhoods fix
+  finitely many values and reach only the same or lower layers. Extend to an ultrafilter the
+  filter of sets containing dense open subsets of all sufficiently high layers. For each
+  ultrafilter member keep the points lying in the interior of the closure taken in their own
+  layer. This preserves membership, and any two nonempty relatively open subsets of what
+  remains have intersecting relative closures. Thus the free ultrafilter has a connected
+  base. This does not establish the regular case.

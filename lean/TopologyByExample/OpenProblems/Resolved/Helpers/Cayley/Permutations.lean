@@ -5,7 +5,7 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.BigOperators.Group.List.Basic
+public import Mathlib.Algebra.Group.Prod
 public import Mathlib.GroupTheory.Perm.Fin
 
 /-!
@@ -14,8 +14,13 @@ public import Mathlib.GroupTheory.Perm.Fin
 The same elementary facts about transpositions are used by the two-way
 contact graphs and the three-way contact hypergraphs.
 
-These proofs were written by Antigravity (Google's Gemini 4 Neon) under the direction of
-Evgenii Pavlov. This file was factored out by Codex (OpenAI's AI model) working under the
+The facts about transpositions are adapted from Evgenii Pavlov's `HomeomorphismProfilesPart03`,
+`HomeomorphismProfilesPart04` and `HomeomorphismProfilesPart06Engine`, written by
+Antigravity (Google's Gemini 4 Neon) working under their direction. The induction principle
+replaces their use of words in the transpositions, and the connectedness of product graphs
+generalises their arguments for the two products in the first two files.
+
+This file was factored out and revised by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
 -/
 
@@ -66,12 +71,32 @@ public theorem not_comm_prod (G : Type) [Group G] :
 /-- The three transpositions as a finite set. -/
 @[expose] public def s3TranspSet : Finset S3 := Finset.univ.filter IsTransp
 
-/-- Write each permutation as a word in the transpositions. -/
-public theorem s3_gen_by_transp (σ : S3) :
-    ∃ l : List S3, (∀ τ ∈ l, IsTransp τ) ∧ l.prod = σ := by
+/-- Starting at the identity, right multiplication by transpositions reaches every
+permutation. -/
+public theorem s3_induction {P : S3 → Prop} (base : P 1)
+    (step : ∀ σ τ, IsTransp τ → P σ → P (σ * τ)) (σ : S3) : P σ := by
+  have first (τ) (h : IsTransp τ) : P τ := by simpa using step 1 τ h base
   rcases s3_gen_transp σ with rfl | h | ⟨τ, ρ, ht, hr, rfl⟩
-  · exact ⟨[], by simp, rfl⟩
-  · exact ⟨[σ], by simpa using h, by simp⟩
-  · exact ⟨[τ, ρ], by simpa using And.intro ht hr, by simp⟩
+  · exact base
+  · exact first _ h
+  · exact step τ ρ hr (first _ ht)
+
+/-- A product graph is connected if it contains all edges within each copy of the
+connected second factor and the transposition edges over the identity. -/
+public theorem s3_connected_prod {G : Type} [Group G] {S : G → Prop} {T : S3 × G → Prop}
+    (connected : ∀ P : G → Prop, (∀ x y, S (x⁻¹ * y) → (P x ↔ P y)) → ∀ x y, P x ↔ P y)
+    (vert : ∀ g, S g → T (1, g)) (horiz : ∀ τ, IsTransp τ → T (τ, 1))
+    (P : S3 × G → Prop) (hP : ∀ x y, T (x⁻¹ * y) → (P x ↔ P y)) (x y) : P x ↔ P y := by
+  have fiber (σ : S3) (v : G) : P (σ, v) ↔ P (σ, 1) := by
+    refine connected (fun w ↦ P (σ, w)) ?_ v 1
+    intro a b h
+    apply hP
+    simpa only [Prod.inv_mk, Prod.mk_mul_mk, inv_mul_cancel] using vert _ h
+  have row : ∀ σ, P (σ, 1) ↔ P (1, 1) := by
+    refine s3_induction Iff.rfl ?_
+    intro σ τ ht ih
+    refine (hP _ _ ?_).symm.trans ih
+    simpa only [Prod.inv_mk, Prod.mk_mul_mk, inv_mul_cancel, inv_mul_cancel_left] using horiz _ ht
+  exact ((fiber x.1 x.2).trans (row x.1)).trans ((fiber y.1 y.2).trans (row y.1)).symm
 
 end TopologyByExample.OpenProblems.Solutions.AgyHomeoContactGroups

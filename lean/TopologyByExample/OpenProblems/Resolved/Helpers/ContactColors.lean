@@ -8,22 +8,28 @@ module
 public import Mathlib.Data.Finset.Basic
 
 /-!
-# Four colors for contact topologies
+# Four colours for contact topologies
 
 The common rules apply both to group actions and to the regular action of a
-group on itself. A point can match two colors by retaining the selected
-singleton of each, provided this does not join colors zero and two.
+group on itself. The colour set matching two points consists of colour one and the
+singleton selected for each point. It is legal provided this does not join colours
+zero and two.
 
-The original proofs were written by Antigravity (Google's Gemini 4 Neon) under the
-direction of Evgenii Pavlov. This file was written by Codex (OpenAI's AI model)
-working under the direction of David R. MacIver.
+The definitions and lemmas are adapted from the private copies in Evgenii Pavlov's
+`HomeomorphismProfiles`, `HomeomorphismProfilesPart02`, `HomeomorphismProfilesPart03` and
+`HomeomorphismProfilesPart04`, written by Antigravity (Google's Gemini 4 Neon) working under
+their direction. The matching set is now stated as a union of selections, and its two
+containment lemmas replace separate membership tests in those files.
+
+This file was factored out and revised by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
 -/
 
 @[expose] public section
 
 namespace TopologyByExample.OpenProblems.Solutions.ContactColors
 
-/-- The allowed nonempty sets of colors. Colors zero and two must stay apart. -/
+/-- The allowed nonempty sets of colours. Colours zero and two must stay apart. -/
 def Legal (A : Finset (Fin 4)) : Prop :=
   A.Nonempty ∧ ¬({0, 2} ⊆ A) ∧ ((1 : Fin 4) ∈ A ∨ A = {0} ∨ A = {2} ∨ A = {3})
 
@@ -31,14 +37,14 @@ def Legal (A : Finset (Fin 4)) : Prop :=
 def isContactSing (A : Finset (Fin 4)) : Prop :=
   A = {0} ∨ A = {2}
 
-/-- Keep a singleton, and otherwise select color one. -/
+/-- Keep the singletons of colours zero, two and three, and otherwise select colour one. -/
 def pick1 (A : Finset (Fin 4)) : Finset (Fin 4) :=
   if A = {0} then {0}
   else if A = {2} then {2}
   else if A = {3} then {3}
   else {1}
 
-/-- To match two points, retain the selected colors and include color one. -/
+/-- To match two points, retain the selected colours and include colour one. -/
 def meet2 (A B : Finset (Fin 4)) : Finset (Fin 4) :=
   insert 1 (pick1 A ∪ pick1 B)
 
@@ -62,7 +68,7 @@ theorem pick1_legal (A : Finset (Fin 4)) : Legal (pick1 A) := by
   · exact legal_sing1
 
 /-- The selection rule works with either the graph or the hypergraph restriction
-on simultaneous colors. It needs only the alternatives for color one. -/
+on simultaneous colours. It needs only the alternatives for colour one. -/
 theorem pick1_subset_of_choice {A : Finset (Fin 4)}
     (hA : 1 ∈ A ∨ A = {0} ∨ A = {2} ∨ A = {3}) : pick1 A ⊆ A := by
   unfold pick1; split_ifs with h0 h2 h3

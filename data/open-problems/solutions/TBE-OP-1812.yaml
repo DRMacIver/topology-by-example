@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1812
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op1812
+points: 60
+notes: >-
+  Pass a point-countable base down the given finite chain by taking open images and using
+  compactness of the fibres. The marker, word and flag constructions give exactly four maps
+  with Hausdorff intermediate spaces, independently of the length of the original chain.

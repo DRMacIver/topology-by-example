@@ -600,7 +600,7 @@ theorem levels_realised (h : Hyp) (a : Atom) (l : List Atom) :
 /-- Compress the cardinal levels of a sum to a dense rank. -/
 def rank (p : Recipe) : Rank8 :=
   let v := levels p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 v
 
 /-- Rank evaluation of the disjoint sums is sound. -/
 theorem rank_realised (h : Hyp) (p : Recipe) :

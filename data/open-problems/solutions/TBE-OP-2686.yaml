@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2686
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FourSpaces.op2686
+points: 60
+notes: >-
+  Use the discrete, cofinite and initial segment spaces together with a countable host for
+  all topologies on ℕ having only countably many opens. The host codes membership decisions
+  by finite tables. Any countable space avoiding the first three has a well-quasi-ordered
+  specialization preorder and consequently only countably many open sets. Thus one of the
+  first three spaces embeds in the given space or the given space embeds in the fourth.

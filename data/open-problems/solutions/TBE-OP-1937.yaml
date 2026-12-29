@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1937
+resolution: literature_resolution
+side: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilterWords.op1937
+points: 60
+notes: >-
+  Arhangel’skii and Tkachenko, Topological Groups and Related Structures (2008), Open
+  Problem 7.4.2, p. 452. The countable witness for TBE-OP-1528 is also cosmic. It is the
+  sparse filter space from TBE-OP-3218, which is Tychonoff but fails to be a k-space. Its
+  filter is a P-filter, and Sipacheva’s Free Boolean Topological Groups (2015), Theorem 5.2,
+  states that the free topological group over the space of a filter on ω has the direct
+  limit property exactly when the filter is a P-filter, citing her 1996 paper On free
+  topological groups with the inductive limit topologies. The Lean proof establishes the
+  direction needed here.

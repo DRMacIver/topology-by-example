@@ -731,6 +731,12 @@ For definitions, examples and queries see the [guide to the properties](../notes
   compact subsets. `Theorems/LocalCountability*` treats neighbourhoods
   with countable bases, networks, k-networks, countable dense sets,
   the countable chain condition, the Lindelöf property or σ-compactness.
+* `Theorems/LocalPiBaseCriteria` and `LocalIsolatedPi` give countable
+  π-bases on open neighbourhoods. `LocalLindelofNetworks` restricts
+  networks to Lindelöf neighbourhoods, and `LocalNetworkLimits` uses
+  strong Fréchet–Urysohn selection to obtain local second countability.
+  `StarLocalCCC` passes from the local to the global countable chain
+  condition in star-Lindelöf Gδ spaces.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
@@ -2643,10 +2649,12 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   Hausdorff `Y` is not normal when the graph of a map `X → Y` and a horizontal line cannot be
   separated by convergent sequences; so `W × (W + 1)` is not normal for a well order `W` with no
   maximum whose countable sets are bounded.
-- `TopologyByExample/Theorems/SierpinskiContinuum.lean`: boundary bumping and Sierpiński's
-  theorem: a compact preconnected subset of a Hausdorff space covered by countably many pairwise
-  disjoint closed sets meets at most one of them; so a countable T₁ space has only constant
-  paths.
+- [Boundary bumping](TopologyByExample/Theorems/BoundaryBumping.lean). In a Hausdorff space,
+  let a preconnected set `D` meet the complement of an open set `U`. If a compact set `K`
+  contains `D ∩ U`, every component of `K` meeting `D` also meets the complement of `U`.
+- [Sierpiński's theorem](TopologyByExample/Theorems/ForcingBaseTwin092.lean). A compact
+  preconnected subset of a Hausdorff space covered by countably many pairwise disjoint
+  closed sets meets at most one of them. Hence a countable T₁ space has only constant paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it; continuous images and open subspaces inherit it.
 - [Banach and Fréchet spaces](../notes/banach-spaces/library.md). In

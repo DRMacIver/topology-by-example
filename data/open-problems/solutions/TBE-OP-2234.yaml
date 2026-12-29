@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2234
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorRows.op2234
+points: 60
+notes: >-
+  This is Problem 14(a) of C. Liu and Y. Tanaka’s chapter in Open Problems in Topology II
+  (2007), p. 28, where all spaces are regular and T₁. The answer is negative. Take a Cantor
+  set for each point of the Cantor set (the rows), and a convergent sequence for each code
+  of a sequence of distinct rows. Glue the nth term to the copy of the code in the nth row.
+  The quotient is Hausdorff with a clopen base, and its fibres have at most two points. The
+  set of limits is closed but is not a Gδ. Otherwise the union of the rows would be a
+  countable union of closed sets, and by Baire category one of them would contain the same
+  open patch in infinitely many rows. A code in that patch for a sequence of those rows
+  would force a limit into that closed set.

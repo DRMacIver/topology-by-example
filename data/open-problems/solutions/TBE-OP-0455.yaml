@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0455
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalAbelian.op455
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Proves the positive case under GCH, a theorem of Shkarin. At an uncountable weight κ, the
+  tagged seminorm argument works whenever 2^λ ≤ κ for every infinite λ < κ, and GCH gives
+  this at every uncountable κ. At countable weight use the graph of inversion inside the
+  square of the universal abelian paratopological group constructed by Deklan Webster for
+  TBE-OP-1928. Inversion on the graph is the coordinate swap and embeddings from topological
+  groups lift to it. The completion and cardinal estimates adapt their modules on universal
+  metric spaces. Existence for all infinite weights in ZFC is not settled here.
