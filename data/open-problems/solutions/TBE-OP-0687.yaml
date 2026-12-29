@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0687
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ZeroDimensionalCover.op0687
+points: 180
+notes: >-
+  Put κ = w(G). Use a dense set with κ copies of each label and permutations that
+  approximate left translation at finer neighbourhoods, allowing a fixed loss of precision
+  and finitely many initial exceptions. The resulting subgroup of G times the product of
+  permutation groups projects openly onto G. Recursive clopen cuts using the sampled
+  approximations refine neighbourhoods of the identity, so the group is zero-dimensional.
+  There are only κ coordinates and each permutation factor has weight at most κ. The open
+  projection supplies the reverse inequality.
