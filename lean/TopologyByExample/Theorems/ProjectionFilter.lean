@@ -113,8 +113,7 @@ private theorem filter_inputs {ι : Type} [Infinite ι] (F : Filter ι) [F.NeBot
   have : CountableDimensionalSpace Y := tree_countable
   have : CompactOpenHomeoGroup Y := tree_group hF hsmall
   let H : Tag.Contraction (hub : Y) := contraction hF Fan.radial (fun _ _ _ ↦ trivial)
-  have : ContractibleSpace Y :=
-    (contractible_iff_id_nullhomotopic Y).mpr ⟨hub, ⟨H.toHomotopy.symm⟩⟩
+  have : ContractibleSpace Y := H.contractibleSpace
   let s := Classical.arbitrary Tag.S
   let W := Tagged F univ root s
   have emb : IsClosedEmbedding (fun z : W ↦ (retractLeft z, retractRight z)) := Tag.axes

@@ -116,8 +116,7 @@ theorem inputs [CompactSpace X] [∀ i, ConnectedSpace {x // x ≠ (a i).o}]
   have := sphere_cwComplexSpace
   have := sphere_simplyConnected
   have := cw_locallyPathConnected (X := Tag.S)
-  have : ContractibleSpace Y :=
-    (contractible_iff_id_nullhomotopic Y).mpr ⟨hub, ⟨H.toHomotopy.symm⟩⟩
+  have : ContractibleSpace Y := H.contractibleSpace
   have emb : IsClosedEmbedding (fun z : W ↦ (retractLeft z, retractRight z)) := Tag.axes
   have : T2Space W := emb.isEmbedding.t2Space
   have : LocallyPathConnectedSpace W :=

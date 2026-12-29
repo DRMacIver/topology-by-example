@@ -74,8 +74,7 @@ private theorem inputs (ι : Type) [Infinite ι] (hc : #ι ≤ 𝔠)
   have : FrechetUrysohnSpace Y := Fan.frechet isOpen_compl_singleton
   have : CompactOpenHomeoGroup Y := group endpoint_ne
   let H : Tag.Contraction (hub : Y) := Fan.contraction le_rfl Fan.radial radial_preserves
-  have : ContractibleSpace Y :=
-    (contractible_iff_id_nullhomotopic Y).mpr ⟨hub, ⟨H.toHomotopy.symm⟩⟩
+  have : ContractibleSpace Y := H.contractibleSpace
   let s := Classical.arbitrary Tag.S
   let W := WithSphere ι root endpoint s
   have he : IsClosedEmbedding (fun z : W ↦ (retractLeft z, retractRight z)) := Tag.axes
