@@ -151,13 +151,6 @@ theorem subEdgePt_coord_eq_parent {n c p : ℕ} (hc : c ≠ 0) (hp : parent c = 
   · simp only [subEdgePt, ha0, ↓reduceIte]
     rw [edgeCoord_of_ne hc t ha, hp, hs]
 
-theorem lt_childEdge (k : ℕ) (j : Fin (k + 1)) : k < childEdge k j := by
-  unfold childEdge
-  rcases Nat.eq_zero_or_pos k with rfl | hk
-  · omega
-  · have := le_tri_of_pos hk
-    omega
-
 theorem mem_ancestors_parent {c : ℕ} (hc : c ≠ 0) : parent c ∈ ancestors c := by
   have h := mem_ancestors_self (parent c)
   rw [← strictAncestors_eq_ancestors_parent hc] at h
