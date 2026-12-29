@@ -1,25 +1,25 @@
 {
   "schema_version": "2.0",
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11720,
-  "total_modules": 83,
+  "total_problems": 11723,
+  "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 972,
-      "B": 5578,
+      "B": 5581,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10705,
+      "Type A (ZFC)": 10708,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4879,
+      "literature": 4882,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1181,
       "Wave 3 (Monographs)": 1030,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1395
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1386
+        "count": 1389
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -488,6 +488,11 @@
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.FilamentQuestion",
         "count": 1
+      },
+      "WeakBaseQuestion": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
+        "count": 3
       }
     }
   },
@@ -754,9 +759,9 @@
     {
       "source_id": "lin-zhang-2015-point-countable-questions",
       "title": "Some New Questions on Point-countable Covers and Sequence-covering Mappings",
-      "problems_cited": 27,
+      "problems_cited": 30,
       "status": "mined-cited",
-      "note": "27 open problem(s) directly formalized and cited from this source."
+      "note": "30 catalogue statements refer to this source, including Questions 2.6, 3.7 and 4.3 with the standing Hausdorff assumption."
     },
     {
       "source_id": "lipham-2018",
@@ -90999,7 +91004,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 4.3",
       "axioms_or_forcing_note": "ZFC question; Arhangel'skii proved this for pseudo-open s-images.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "A compact regular quotient with indistinguishable points refutes the recorded statement. Lin and Zhang assume Hausdorff spaces throughout arXiv:1512.08686v2. Question 4.3 itself does not impose regularity. See TBE-OP-11773.",
       "rank": 3102,
       "id": "TBE-OP-3102"
     },
@@ -126577,7 +126582,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 2.6",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "Without separation hypotheses two sheets over the Cantor square give a counterexample. Lin and Zhang assume Hausdorff spaces on page 2 of arXiv:1512.08686v2. That version is true, as shown in TBE-OP-11771.",
       "rank": 4369,
       "id": "TBE-OP-4375"
     },
@@ -126663,7 +126668,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 3.7",
       "axioms_or_forcing_note": "ZFC question; holds when 'weak base' is replaced by 'base'.",
-      "status_notes": "Open in Lin–Zhang (2015).",
+      "status_notes": "The recorded regularity hypothesis allows a space with indistinguishable points. Forgetting tags gives a counterexample. Lin and Zhang assume all spaces Hausdorff on page 2 of arXiv:1512.08686v2. See TBE-OP-11772 for that version.",
       "rank": 4372,
       "id": "TBE-OP-4378"
     },
@@ -336589,6 +336594,106 @@
       "difficulty_reason": "The construction for finite m in TBE-OP-1194 may extend to infinitely many components of the second kind.",
       "literature_search": "A brief search on 2026-12-28 found no published answer. Przymusiński’s 1980 paper on normality and paracompactness in finite and countable products could not be consulted.",
       "follow_up_to": "TBE-OP-1194"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.LinZhangHausdorffPointCountableWeakBaseFiniteToOneClosedImage",
+      "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/WeakBaseQuestion.lean",
+      "lean_line": 28,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Point-countable weak bases under finite-to-one closed maps of Hausdorff spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Let f be a continuous finite-to-one closed surjection between Hausdorff spaces. If the domain has a point-countable weak base, must the range have one?",
+      "standing_assumptions": [
+        "Both spaces are Hausdorff. The map is continuous and onto."
+      ],
+      "origin_authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2015-point-countable-questions",
+      "locator": "Question 2.6, p. 5, with the standing assumptions on p. 2 and Definition 1.2(2)",
+      "axioms_or_forcing_note": "ZFC question.",
+      "status_notes": "The assertion holds even for a T₁ source and a Hausdorff target. Closedness controls saturations near a finite fibre, and minimal covers give point-countability.",
+      "rank": 11724,
+      "id": "TBE-OP-11771",
+      "follow_up_to": "TBE-OP-4375",
+      "literature_search": "Checked Question 2.6 and the standing assumptions in Lin and Zhang, arXiv:1512.08686v2. The counterexample to TBE-OP-4375 does not satisfy these assumptions.",
+      "difficulty": "D1",
+      "difficulty_reason": "The preservation argument for a T₁ source and Hausdorff target applies directly.",
+      "bounty": 15
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.LinZhangHausdorffSequenceCoveringClosedWeakBase",
+      "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/WeakBaseQuestion.lean",
+      "lean_line": 36,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Point-countable weak bases under sequence-covering closed maps of Hausdorff spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Let f be a continuous closed surjection from a regular Hausdorff space X onto a Hausdorff space Y. Suppose each convergent sequence in Y lifts term by term to a convergent sequence in X. If X has a point-countable weak base, must Y have one?",
+      "standing_assumptions": [
+        "The domain is regular Hausdorff and the range is Hausdorff."
+      ],
+      "origin_authors": [
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2015-point-countable-questions",
+      "locator": "Question 3.7, p. 8, with the standing assumptions on p. 2 and Definition 1.3(4)",
+      "axioms_or_forcing_note": "ZFC question; holds when 'weak base' is replaced by 'base'.",
+      "status_notes": "The tagged domain in TBE-OP-4378 fails the Hausdorff assumption. The finite-to-one argument of TBE-OP-11771 uses finite covers of fibres.",
+      "rank": 11725,
+      "id": "TBE-OP-11772",
+      "follow_up_to": "TBE-OP-4378",
+      "bounty": 60,
+      "difficulty": "D3",
+      "difficulty_reason": "Lifts may converge to different points of an infinite fibre. The finite-cover argument does not give one point-countable family in the image.",
+      "literature_search": "Checked the standing assumptions, the sequence-lifting definition and Question 3.7 in Lin and Zhang, arXiv:1512.08686v2. No resolution of this Hausdorff version was found in the catalogue."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SpmAndArxivSurveys.LinZhangHausdorffFeeblyCompactQuotientSImage",
+      "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/WeakBaseQuestion.lean",
+      "lean_line": 44,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Point-countable bases of Hausdorff feebly compact quotient s-images of metric spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 80,
+      "tier": "B",
+      "statement_prose": "Suppose a Hausdorff feebly compact space is a quotient of a metric space by a map with separable fibres. Must the quotient have a point-countable base?",
+      "standing_assumptions": [
+        "The quotient is Hausdorff and feebly compact."
+      ],
+      "origin_authors": [
+        "Alexander V. Arhangel'skii",
+        "Shou Lin",
+        "Jing Zhang"
+      ],
+      "source_id": "lin-zhang-2015-point-countable-questions",
+      "locator": "Question 4.3, p. 10, with the standing assumptions on p. 2 and Definition 1.3(1)",
+      "axioms_or_forcing_note": "ZFC. The preceding discussion treats the regular pseudo-open case.",
+      "status_notes": "Question 4.3 assumes Hausdorffness and does not explicitly require regularity. The example for TBE-OP-3102 has indistinguishable points.",
+      "rank": 11726,
+      "id": "TBE-OP-11773",
+      "follow_up_to": "TBE-OP-3102",
+      "bounty": 60,
+      "difficulty": "D3",
+      "difficulty_reason": "A quotient need not be pseudo-open. The pseudo-open case mentioned in the survey also assumes regularity.",
+      "literature_search": "Checked the standing assumptions and Question 4.3 of Lin and Zhang, arXiv:1512.08686v2, including the preceding discussion. No resolution of this Hausdorff version was found in the catalogue."
     }
   ],
   "legacy_points": {

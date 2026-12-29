@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4378
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TaggedClasses.op4378
+points: 60
+notes: >-
+  The domain is regular in the sense of RegularSpace, with indistinguishable tags over each
+  point of the one-point compactification of an uncountable discrete space. At infinity use
+  pairs of tags. At one member require the companion and a tail of a tagged sequence, at the
+  other the whole class. This weak base is point-countable. Forgetting tags is a closed map
+  admitting termwise lifts, and its image has no point-countable weak base. The Hausdorff
+  question is TBE-OP-11772.

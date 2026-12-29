@@ -1,0 +1,17 @@
+problem_id: TBE-OP-11771
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakHausdorff.op11771
+points: 0
+points_waived: true
+notes: >-
+  For a T₁ source and Hausdorff target choose one weak neighbourhood around each point of
+  the finite fibre, avoiding the other points. Closedness and a shrinking sequence force
+  smaller weak neighbourhoods whose saturations lie within the chosen union. Centring the
+  resulting images on indispensable members of finite covers gives a point-countable weak
+  base. This proves the survey question with its Hausdorff assumptions. The version without
+  separation hypotheses is TBE-OP-4375.

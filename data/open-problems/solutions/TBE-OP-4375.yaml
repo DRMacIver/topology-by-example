@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4375
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WeakSheets.op4375
+points: 60
+notes: >-
+  The recorded statement has no separation hypotheses. Identify the original Cantor squares
+  of two sheets and their countably many levels while keeping two families of isolated tags
+  distinct. The weak neighbourhoods at level points include nearby originals. They give
+  closedness of the projection and prevent T₁ separation. Any point-countable weak base on
+  the image would have just countably many sets assigned on all the levels. Avoiding a row
+  of tags forces countability on a row of originals, and repeating in the other direction
+  yields a contradiction. Lin and Zhang assume Hausdorff spaces on page 2. Their version has
+  a positive answer in TBE-OP-11771.

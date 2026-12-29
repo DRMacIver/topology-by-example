@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3102
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TaggedClasses.op3102
+points: 60
+notes: >-
+  The metric presentation uses dense partitions to produce indistinguishable tags and
+  convergent sequences to enforce the cofinite neighbourhoods at infinity. The quotient is
+  compact and satisfies RegularSpace. Each fibre lies in at most two separable metric
+  summands. The uncountable character at infinity precludes a point-countable base. This
+  does not settle the Hausdorff statement in TBE-OP-11773.
