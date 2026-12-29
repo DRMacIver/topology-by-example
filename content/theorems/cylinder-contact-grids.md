@@ -3,11 +3,11 @@ name: Preparing two grids for comparison on the base of a cylinder
 kind: general
 concerns: {properties: [compact]}
 status: lean
-lean: TopologyByExample.FixedPointIndex.Sweep.Grid.prepare
+lean: TopologyByExample.FixedPointIndex.Sweep.Grid.prepare_of_two
 ---
 ## Statement
 
-Let $m\ge3$, $E=\mathbb R^m\times\mathbb R$ and
+Let $m\ge2$, $E=\mathbb R^m\times\mathbb R$ and
 $C=[-1/4,1/4]^m$. A grid has finitely many
 [compact](../properties/compact.md) patches in $C$, each assigned
 a dimension $k\in\{0,\ldots,m\}$. A $k$-patch lies in a finite
@@ -42,8 +42,15 @@ than $\varepsilon$ with the following properties. Write $G=LH$.
 their copies at height zero. For $k=m,m-1,\ldots,0$, separate
 the image of the union of source patches of dimension at most $k$
 from the union of target patches of dimension at most $m-k$.
-The [disjunction theorem](manifold-disjunction-on-flats.md)
-applies in dimension $m+1$. We can take the change arbitrarily
+For $m\ge3$ use the
+[disjunction theorem](manifold-disjunction-on-flats.md) in
+dimension $m+1$. For $m=2$ use
+[separation of chart lines](three-dimensional-chart-lines.md)
+when $k=1$. When $k=0$ or $k=2$, one set is finite and the
+other has empty interior. Move the finitely many points off it
+in disjoint balls by small local translations, taking the inverse
+change if it is the target set that is finite.
+We can take the change arbitrarily
 small and supported in a compact neighbourhood of the target
 inside $O$. Disjointness for any previously separated compact
 pair persists under all sufficiently small changes.
@@ -68,6 +75,11 @@ intersection with another edge, so we can choose $K$ disjoint
 from all other edges. We can also avoid the target edges,
 since $1+1<m+1$. Compactness keeps new
 contacts off the rest of the source edge for small changes.
+
+For $m=2$ the [edge positioning theorem](three-dimensional-affine-edge.md)
+now gives a small postcomposition making $F$ affine near every
+contact of $K$ with the target plane. For $m\ge3$ we give
+the construction next.
 
 Parametrise the line of the edge by one of its nonconstant
 coordinates $t$, and write $f(t)$ for the height of its image.

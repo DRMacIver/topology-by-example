@@ -3,11 +3,11 @@ name: Reducing the fixed point problem in a cylinder to finitely many affine ger
 kind: general
 concerns: {properties: [compact]}
 status: lean
-lean: TopologyByExample.FixedPointIndex.Sweep.sweep
+lean: TopologyByExample.FixedPointIndex.Sweep.sweep_of_two
 ---
 ## Statement
 
-Let $m\ge3$. Give $E=\mathbb R^m\times\mathbb R$ the maximum norm
+Let $m\ge2$. Give $E=\mathbb R^m\times\mathbb R$ the maximum norm
 and write $D=[-1,1]^m\times[0,1]$. Suppose $H$ is a compactly
 supported homeomorphism of $E$ satisfying two conditions.
 

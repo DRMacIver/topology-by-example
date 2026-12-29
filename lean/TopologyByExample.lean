@@ -5612,6 +5612,7 @@ public import TopologyByExample.Theorems.PairCancellation.Terminal.Free
 public import TopologyByExample.Theorems.PairCancellation.Preparation.Tent
 public import TopologyByExample.Theorems.PlaneReturns.Sparse
 public import TopologyByExample.Theorems.FixedPointCubical.AvoidResidual
+public import TopologyByExample.Theorems.PlaneContacts.Dimension
 public import TopologyByExample.Theorems.PairCancellation.Reduction
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
