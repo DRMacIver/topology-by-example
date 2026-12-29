@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 385, "±†": 1, "+": 83, "+†": 1, "−": 194, "?": 151,
+        "Y": 108, "N": 491, "±": 386, "±†": 1, "+": 83, "+†": 1, "−": 194, "?": 150,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
@@ -1211,6 +1211,9 @@ def test_signed_universe_table(tables):
         assert joint["D"] is small_s
         assert joint["Hu"] is not small_b
         assert joint["K"] is not small_b
+    power, = [m for name, m in lean.realised.items() if "FreeBook.exists_hechler_power (" in name]
+    assert all(power[p] for p in ("X", "C2", "D", "Hu", "R", "LS", "FB", "SE", "L", "J"))
+    assert all(not power[p] for p in ("UC", "A", "B", "K", "N"))
     assert lean.witness(lean.literals("X, L, ~K, ~B"))
     assert lean.count(lean.literals("D, K, L, T, ~B"), lean.properties) == 0
     assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
@@ -1219,12 +1222,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17363, "checked": 104, "paper": 87,
-        "excluded": 3675, "undetermined": 2171,
+        "lean": 17365, "checked": 103, "paper": 87,
+        "excluded": 3675, "undetermined": 2170,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 854
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 731
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 853
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 730
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"

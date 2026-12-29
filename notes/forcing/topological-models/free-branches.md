@@ -69,26 +69,33 @@ shared indices. Taking both together merely duplicates branches.
 
 Suppose an unbounded set of labels has each pair on a common branch.
 [One branch carries them all](../../../lean/TopologyByExample/Forcing/FreeBranches/Capture.lean).
-Otherwise any index in use can be challenged by exhibiting a label of
-the set which occurs elsewhere and is missing at that index. Once the
-index and the label occur, the absence is permanent.
+The proof works even in a [further ccc extension](../../../lean/TopologyByExample/Forcing/FreeBranches/CccCapture.lean).
 
-Take a condition in the generic filter with at least one record. By
-the forcing theorem it can be strengthened in the filter so that,
-below the new condition, such a challenge can always be met for any
-index in use. Indeed a condition in the filter forcing failure at a
-particular index would contradict the assumed absence of a covering
-branch. In the ground model, successively handle the countably many
-indices of a condition. Repeat this for the indices introduced in the
-process. The [union](../../../lean/TopologyByExample/Forcing/FreeBranches/Fusion.lean)
-after countably many rounds witnesses failure for every index in use
-there. This is dense, so take such a condition in the filter.
+Otherwise choose for each index $i$ a label in the chain missing from
+$i$. By the countable chain condition there is in the model just after
+the preparation a countable set of possibilities for each missing label.
+In that model give each index a countable ordinal strictly above its
+possibilities as a cutoff.
 
-Pick a label in the set above all labels of this condition. Its branch
-must carry all the earlier labels from the set, by pairwise agreement.
-The old part is copied from a single index of the condition. That
-index is in use since there is at least one witnessed label. Its own
-missing label gives a contradiction.
+Start with a condition in the preparation filter recording at least
+one label of the chain. Strengthen it in the filter to a condition $q$
+such that, for every index in use in $q$, some label of $q$ is above
+its cutoff. This label can occur on any index. The request can be
+expressed by a name for the cutoffs, and can always be met in the
+filter for each index separately. To meet all requests, first strengthen
+in the filter to force that each request can be met densely. In the
+ground model deal with the countably many indices of a condition, then
+repeat for indices introduced along the way. The
+[union](../../../lean/TopologyByExample/Forcing/FreeBranches/Fusion.lean)
+of the resulting sequence works. This makes the desired conditions
+dense below the strengthening.
+
+Pick a label of the chain above all labels of $q$. On its branch
+every earlier label of the chain occurs. The part through the labels
+of $q$ is copied from one index $i$ of $q$. This index is in use
+since at least the starting label must be copied. So the label chosen
+as missing from $i$ is below some label of $q$ and must also be copied
+from $i$, a contradiction.
 
 ## The common relation
 
@@ -217,5 +224,170 @@ suitable strengthening of the first coordinate this code works for
 the original table. By properness of the combined order these
 [local tests give row preservation](../../../lean/TopologyByExample/Forcing/FreeBranches/Preservation.lean).
 The final models again satisfy $L,A,B,J,N$.
+
+## Small splitting and large bounding
+
+A [fourth model](../../../lean/TopologyByExample/Forcing/FreeBook/Result.lean)
+satisfies $L$ and
+$$
+\mathfrak s=\aleph_1<\mathfrak b=\operatorname{cov}(\mathcal M)
+=\mathfrak c=\aleph_2<2^{\aleph_1}.
+$$
+We separate the two kinds of forcing used above. First do all the
+countably closed preparations. Then use finite supports to add free
+sets and Hechler reals. The difficulty is that the relations for which
+we need free sets can depend on reals added in the second iteration.
+
+### Preparing names
+
+Work first with one preparation over a ground model $V$. It must
+handle every ccc preorder $P$ on $W$ with top $0$ simultaneously.
+An order of size at most $\aleph_1$ has such a
+[presentation](../../../lean/TopologyByExample/Forcing/FreeBranches/Presentation.lean)
+by pulling back its order along a surjection.
+
+For a name for a thin relation, arrange that it
+[always names a thin relation](../../../lean/TopologyByExample/Forcing/FreeBranches/TotalName.lean)
+by using the empty relation as a fallback. A
+[tag at rank $\alpha$](../../../lean/TopologyByExample/Forcing/FreeBranches/NamedTags.lean)
+now includes the order on conditions below $\alpha$ in the ordinal
+numbering. For the predecessor and upper bound tests, record antichains
+of conditions giving positive answers. There are countably many tests,
+each antichain is countable and all conditions are countable ordinals,
+so a tag is still hereditarily countable. Use the
+[family of indices](../../../lean/TopologyByExample/Forcing/FreeBranches/AllIndices.lean)
+with tags at all ranks, each recording a single order whose forcing
+relation certifies that the tags describe a thin relation.
+
+Let $H$ be generic for this preparation and $G$ generic for $P$
+over $V[H]$. In $V[H][G]$ keep the indices
+[matching $P$](../../../lean/TopologyByExample/Forcing/FreeBranches/Matching.lean).
+The order $P$ is still ccc after countably closed forcing. Thus every
+cofinal chain of labels on these branches is captured by one branch.
+The capturing index must also match $P$, since its tags agree with
+tags recording $P$ at unboundedly many ranks.
+
+### Preserving thinness in the product
+
+If $S$ is thin in $V[G]$, it is
+[still thin in $V[H][G]$](../../../lean/TopologyByExample/Forcing/FreeBranches/ClosedProduct.lean).
+This works for any countably closed forcing in place of the preparation.
+The point is that the proof uses countable closure in $V$. After adding
+$G$ first, sequences of old conditions can be new.
+
+Only an uncountable bounded set could spoil thinness. Suppose one
+exists, and in $V[H]$ take a table of positive $P$-decisions for
+membership in such a set below a condition $p$ in $G$. For each
+$\gamma<W$ pick a countable predense family below $p$ deciding
+members above $\gamma$. This part of the table belongs to $V$.
+The parts satisfy a [finite test](../../../lean/TopologyByExample/Forcing/FreeBranches/ReadDecisions.lean).
+Any refinement below $p$ of finitely many decisions can be refined
+further to give a common strict upper bound in the old name for $S$.
+
+The test only uses ground model data. By
+[countable closure](../../../lean/TopologyByExample/Forcing/FreeBranches/ReflectDecisions.lean)
+we can find in $V$ a table with the same properties. Starting below
+a condition forcing success, choose one old part at a time by
+strengthening the closed coordinate, taking lower bounds at countable
+limits. The union need only pass finite tests and supply a predense
+family above every $\gamma$. Reading it with $G$ now gives a
+[cofinal bounded set](../../../lean/TopologyByExample/Forcing/FreeBranches/RealiseDecisions.lean)
+in $V[G]$, a contradiction.
+
+Thus each decoded relation remains thin. Commuting the two generic
+filters lets us use the density argument for fresh labels over $V[G]$.
+The [common relation construction](../../../lean/TopologyByExample/Forcing/FreeBranches/Simultaneous.lean)
+now supplies one thin relation in $V[H][G]$ and partial maps for
+every thin relation in $V[G]$.
+
+### Scheduling the free sets
+
+Choose a ground model with definable choice, CH and
+$2^{\aleph_1}>\aleph_2$. Iterate these
+[preparations](../../../lean/TopologyByExample/Forcing/FreeBranches/Preparation.lean)
+with countable supports for $\omega_2$ steps. Write $V_\alpha$
+for the intermediate models and $U$ for the final model.
+Countable closure and the proper isomorphism condition preserve CH
+and the strict power inequality.
+
+Over $U$ build a finite support iteration of length $\omega_2$.
+At each stage $\alpha$ the preceding order $P_\alpha$ is ccc, on a
+fixed set of size at most $\aleph_1$. Consider all decision tables
+for relations on $W$ available in $V_\alpha$. Even if the order
+itself appears later, it belongs to some $V_\beta$ for $\beta\ge\alpha$
+below $\omega_2$, by bounded supports and the $\aleph_2$ chain condition.
+There it is already ccc. Given $G_\alpha$ generic over $U$, each
+thin relation read from these tables is thin in $V_\beta[G_\alpha]$.
+The preparation at $\beta$ supplies their common thin relation in
+$V_{\beta+1}[G_\alpha]$. The [remaining tail](../../../lean/TopologyByExample/Forcing/Iteration/CS/Closed.lean)
+is countably closed over $V_{\beta+1}$. Apply the product argument
+again to keep the common relation thin in $U[G_\alpha]$.
+
+The [families of tables](../../../lean/TopologyByExample/Forcing/FreeBook/Prepared.lean)
+form a sequence in $U$. Schedule cofinally many stages for Hechler
+forcing and cofinally many for adding free sets for these common
+relations. If the common relation is empty, each partial map already
+has an uncountable free domain and a Hechler stage will do.
+Every thin relation in the final extension has a
+[bounded decision table](../../../lean/TopologyByExample/Forcing/FreeBook/Schedules.lean)
+available at all sufficiently late stages. Its inverse image of
+a generic free set gives the required uncountable free set. Thus
+the free or bounded principle holds, giving $L$ and ruling out
+Souslin trees. The [Hechler stages](../../../lean/TopologyByExample/Forcing/FreeBook/Endpoint.lean)
+raise both bounding and meagre covering to $\aleph_2$, while the
+ccc and the size of the iteration give the desired continuum and
+preserve the power gap.
+
+### The support of a splitting real
+
+The same model gives $¬A,¬B,¬N$ by
+[supported splitting](../../../lean/TopologyByExample/Forcing/FreeBook/Splitting.lean).
+Write $\kappa=\omega_2$. Fix an injection $\pi:\kappa\times\omega\to\kappa$
+and let bit $n$ of row $i$ be the
+[bit of the generic filter](../../../lean/TopologyByExample/Forcing/FreeHechler/Flip.lean)
+at stage $\pi(i,n)$. It records whether the filter contains the least
+ordinal with an incompatible partner in that stage order.
+The proof works with the presentations of the
+stage orders already used to show $\mathfrak s=\aleph_1$.
+
+For a countable elementary submodel $K$ containing these parameters
+we allow $K\cap\kappa$ as support for relations on $W$ read by old
+decision tables using only conditions in $K$. Take the models from
+a fixed family of [Skolem hulls](../../../lean/TopologyByExample/Forcing/FreeBook/Hulls.lean)
+in a sufficiently large well-ordered $H(\theta)$. Given a name for
+a relation $Z$, fix a table $D$ of countable antichains giving the
+positive decisions for its pairs. Take $K_\delta$ to be the hull
+of the common parameters, $D$ and all ordinals below $\delta$.
+For countable $\delta$ this hull contains each condition of each
+entry indexed below $\delta$. Thus $Z\cap\delta^2$ has support
+$K_\delta\cap\kappa$. This gives countable supports for countable
+relations by taking $\delta$ sufficiently large.
+
+More precisely, code $K_{\omega_1}$ injectively into $W$ and
+let $a:W\to\kappa$ recover its ordinals below $\kappa$ from their codes.
+Choose a bound in $W$ on the codes for each $K_\xi$, $\xi<W$.
+Given any $f:W\to W$ in the extension take a nonzero limit
+$\delta<W$ closed under $f$ and the function giving the bounds.
+By continuity $a[\delta]$ contains $K_\delta\cap\kappa$. This is
+the [sequence condition](../../../lean/TopologyByExample/Forcing/FreeBook/Chain.lean)
+on supports.
+
+Finally consider an infinite set of
+[first-difference levels](../../../lean/TopologyByExample/Forcing/SplittingCompacta/Internal.lean)
+read from three supported relations. Row $i$ must split it whenever
+$i$ lies outside their three supports. By elementarity and injectivity
+every $\pi(i,n)$ then lies outside the union of the three models.
+Suppose some condition forces that the levels are infinite but
+one colour is missing past a fixed integer. Through this condition
+choose [two generic filters](../../../lean/TopologyByExample/Forcing/FreeBook/Simultaneous.lean)
+agreeing on all three models and giving opposite bits off the union
+apart from finitely many stages. Indeed, in the construction for a
+single model, at each stage belonging to some model use one of those
+containing the stage with largest intersection with $W$. Agreement on
+its countable ordinals gives the required agreement at this stage for
+all the others. Outside the union use any model to get opposite bits.
+The two filters give the same three relations and hence the same
+infinite set of levels. Their rows are eventually complementary,
+contradicting the forced omission.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
