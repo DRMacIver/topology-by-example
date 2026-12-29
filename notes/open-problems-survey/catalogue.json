@@ -66702,7 +66702,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Nyikos Survey Note, Para-Lindelöf spaces, p. 136",
       "axioms_or_forcing_note": "ZFC (Palenz proved metrizability under monotone normality)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether para-Lindelofness combined with a sigma-locally countable base forces metrizability.",
+      "status_notes": "Open in ZFC as of 2026. Asks whether para-Lindelofness combined with a sigma-locally countable base forces metrizability. In Model 7a linked sequences give a normal para-Lindelöf Moore space with a σ-locally countable base that fails collectionwise normality. This rules out metrizability. Navy’s example under MA + ¬CH (same source, p. 137) also gives this side.",
       "rank": 2240,
       "id": "TBE-OP-2240"
     },
@@ -75858,7 +75858,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question E3(a), p. 28",
       "axioms_or_forcing_note": "Consistent examples exist under CH (Fleissner 1982) and under MA + not-CH (Navy 1981); without first-countability a ZFC example exists (Navy). Open in ZFC.",
-      "status_notes": "Open in ZFC. Also listed in pearl-2003-topology-proceedings-problems (Nyikos Survey Note, Navy's Problem 1, p. 137).",
+      "status_notes": "Open in ZFC. Also listed in pearl-2003-topology-proceedings-problems (Nyikos Survey Note, Navy's Problem 1, p. 137). In Model 7a linked sequences give a normal para-Lindelöf Moore space with a σ-locally countable base that fails collectionwise normality. This also gives regularity and first countability, while ruling out paracompactness.",
       "rank": 2565,
       "id": "TBE-OP-2565"
     },
@@ -87202,7 +87202,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question E3(b), p. 28",
       "axioms_or_forcing_note": "Consistent examples exist under CH (Fleissner 1982) and under MA + not-CH (Navy 1981); open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Open in ZFC. In Model 7a linked sequences give a normal para-Lindelöf Moore space with a σ-locally countable base that fails collectionwise normality. The example is first countable and cannot be paracompact.",
       "rank": 2967,
       "id": "TBE-OP-2967",
       "difficulty": "D4",
@@ -87381,7 +87381,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 14, p. 41",
       "axioms_or_forcing_note": "Para-Lindelof examples exist under MA + not-CH (Navy) and under CH (Fleissner), while Fleissner's SCH example is not para-Lindelof. Open in ZFC.",
-      "status_notes": "Open ZFC implication. Also listed in pearl-2003-topology-proceedings-problems (Nyikos Survey Note, Moore spaces, p. 137).",
+      "status_notes": "Open ZFC implication. Also listed in pearl-2003-topology-proceedings-problems (Nyikos Survey Note, Moore spaces, p. 137). In Model 7a linked sequences give a normal para-Lindelöf Moore space with a σ-locally countable base that fails collectionwise normality. The example establishes the consequent directly. The remaining half asks for a model with a nonmetrizable normal Moore space but no para-Lindelöf one.",
       "rank": 2973,
       "id": "TBE-OP-2973"
     },
