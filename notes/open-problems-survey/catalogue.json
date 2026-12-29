@@ -114433,8 +114433,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 5.2, p. 428",
-      "axioms_or_forcing_note": "ZFC open; holds whenever G is locally compact.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "False in ZFC. The locally compact case is unaffected.",
+      "status_notes": "No. Translation of ℤ^ℕ on itself gives a canonical continuous bijection that is not open.",
       "rank": 3939,
       "id": "TBE-OP-3945"
     },
