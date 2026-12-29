@@ -127,6 +127,23 @@ When comparing configurations with `tbe-frontier sweep`, pass the same
 components once and applies them to every configuration. If a configuration
 already lists excluded components, they must agree with the supplied file.
 
+## Side conditions on constructions
+
+Some equivalences require nonempty arguments, but a separate Lean proof
+establishes the forward implication for every argument. The
+[exporter](../../src/topology_by_example/query_kb.py) records the conditions
+of each direction separately using
+[`clause_conditions`](../../src/topology_by_example/content.py).
+The [Rust index](../../rust/tbe-query-core/src/kb.rs) also requires the
+conditions on the whole theorem. This can miss consequences for inputs
+whose nonemptiness is unknown.
+
+The independent [joint image check](images.py) applies the conditions
+of each direction. It tests whether a single assignment of signs to
+the input properties admits all the requested images simultaneously.
+The images may have different signs. An assignment passing this test
+need not come from an actual topological space.
+
 ## Checking diversity and later library changes
 
 The search uses `--no-any-1miss` so every profile witnessing a

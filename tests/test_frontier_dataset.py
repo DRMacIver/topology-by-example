@@ -298,6 +298,39 @@ def test_joint_image_check_applies_a_guarded_implication_only_under_its_guard():
         assert list(check["conflicts"](solver, [[2], [0, 2], [1, 2], [1, 3]])) == [2]
 
 
+def test_joint_image_check_keeps_the_unconditional_direction_of_a_guarded_law():
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    pool = dict(kb_fingerprint="f", zero_shadow=True, prop_ids=["a", "empty-space-property"],
+                cond_ids=["nonempty", "nontrivial"], zfc_clauses=[],
+                cond_triggers=[], op_cond_transfers=[])
+    op = dict(id="extension", arity=1, stub=False)
+    guard = [["arg1", "nonempty"]]
+
+    def a(role, positive):
+        return dict(role=role, property="a", positive=positive)
+
+    # A separate forward proof lets A pass to the image even for an empty
+    # input. The converse still requires a nonempty input.
+    law = dict(operator="extension", axioms=[], conditions=guard, rule="iff-all",
+               forward_lean_expr="forward", clauses=[
+                   dict(conditions=[], literals=[a("arg1", False), a("result", True)]),
+                   dict(conditions=guard, literals=[a("result", False), a("arg1", True)]),
+               ])
+
+    def rejected(image_has_a):
+        fixed = dict(operator="extension", axioms=[], conditions=[],
+                     clauses=[dict(conditions=[], literals=[a("result", image_has_a)])])
+        kb = dict(fingerprint="f", implications=[], operators=[op], transfers=[law, fixed])
+        with Minisat22() as solver:
+            check["setup"](solver, kb, pool, bases=[])
+            return list(check["conflicts"](solver, [[0, 2], [0, 3], [1, 2], [1, 3]]))
+
+    assert rejected(False) == [0, 1]
+    assert rejected(True) == [3]
+
+
 def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
     src = tmp_path / "bundle"
     src.mkdir()
