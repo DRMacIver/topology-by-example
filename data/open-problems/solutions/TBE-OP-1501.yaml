@@ -1,18 +1,35 @@
 problem_id: TBE-OP-1501
-resolution: consistent
-side: consistent_not
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op1501_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  The countably compact group of sequential order two under CH in TBE-OP-0483 is normal.
-  Disjoint closed sets have disjoint ambient closures by separation in the fibres, which are
-  translates of a Σ-product, so normality follows from the compact ambient space. The
-  positive statement holds in the model of A. Shibakov, No interesting sequential groups
-  (Topology Appl. 228 (2017)), where every countably compact sequential group is Fréchet.
-  That side is not formalised here.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op1501_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The countably compact group of sequential order two under CH in TBE-OP-0483 is normal.
+      Disjoint closed sets have disjoint ambient closures by separation in the fibres, which are
+      translates of a Σ-product, so normality follows from the compact ambient space. The
+      positive statement holds in the model of A. Shibakov, No interesting sequential groups
+      (Topology Appl. 228 (2017)), where every countably compact sequential group is Fréchet.
+      That side is not formalised here.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1501
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      In the ideal model the Fréchet conclusion holds for every countably compact sequential
+      Hausdorff group without the normality assumption. This complements the normal CH
+      counterexample. Consistency was known from A. Shibakov, No interesting sequential groups
+      (Topology Appl. 228 (2017)). It also follows from Theorem 36 of M. Hrušák and A. Shibakov
+      (QAGT 41(1), 2023) under the Invariant Ideal Axiom.

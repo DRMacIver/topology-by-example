@@ -1,22 +1,39 @@
 problem_id: TBE-OP-0483
-resolution: literature_resolution
-side: consistent
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op0483_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Under CH construct a Boolean graph group with countably supported corrections, using the
-  character selection of TBE-OP-0679 and the graph of TBE-OP-0663. The characters preserve
-  selected limits off countably many exceptional coordinates. Sequential limits in the fibre
-  over a closure point accumulate at that point, and a second limit in the Fréchet fibre
-  suffices. A marked array witnesses failure of the Fréchet property. The consistency of
-  such groups was known: A. Shibakov, Sequential topological groups of any sequential order
-  under CH (Fund. Math. 1998), has groups of every sequential order. There is no ZFC
-  example, since in the model of A. Shibakov, No interesting sequential groups (Topology
-  Appl. 228 (2017)), Theorem 2, every sequential group of sequential order below ω₁ is
-  Fréchet. That side is not formalised here.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SequentialMasks.op0483_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Under CH construct a Boolean graph group with countably supported corrections, using the
+      character selection of TBE-OP-0679 and the graph of TBE-OP-0663. The characters preserve
+      selected limits off countably many exceptional coordinates. Sequential limits in the fibre
+      over a closure point accumulate at that point, and a second limit in the Fréchet fibre
+      suffices. A marked array witnesses failure of the Fréchet property. The consistency of
+      such groups was known: A. Shibakov, Sequential topological groups of any sequential order
+      under CH (Fund. Math. 1998), has groups of every sequential order. There is no ZFC
+      example, since in the model of A. Shibakov, No interesting sequential groups (Topology
+      Appl. 228 (2017)), Theorem 2, every sequential group of sequential order below ω₁ is
+      Fréchet. That side is not formalised here.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op483
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 90
+    notes: >-
+      In the ideal model, the dichotomy and ℵ₁ < 𝔟 imply that every separable Hausdorff sequential
+      group of order at most two is metrizable, using small separating families on quotients.
+      Countable tightness then gives the Fréchet property without separability. This complements
+      the CH example. Consistency was known from A. Shibakov, No interesting sequential groups
+      (Topology Appl. 228 (2017)), Theorem 2.

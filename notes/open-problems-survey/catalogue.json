@@ -12461,7 +12461,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 19 (general), p. 13",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023). TBE-OP-0683 is equivalent to the negation of this statement. The Invariant Ideal Axiom implies a positive answer (Theorem 36 of the source); this is not formalised here.",
+      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023). TBE-OP-0683 is equivalent to the negation of this statement. The Invariant Ideal Axiom implies a positive answer (Theorem 36 of the source). The ideal model here gives the affirmative consistency direction by metrizing all countable precompact subgroups of Hausdorff sequential groups.",
       "rank": 323,
       "id": "TBE-OP-0323"
     },
@@ -16686,7 +16686,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 19 (ℤ), p. 13",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Open in ZFC; surveyed in QAGT 41(1) (2023), Question 19. A positive answer is consistent by Shibakov (arXiv:1903.09236, Theorem 1), and holds in the ideal model here for all precompact sequential Hausdorff groups.",
       "rank": 471,
       "id": "TBE-OP-0471"
     },
@@ -17028,12 +17028,12 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "QAGT Vol. 41, No. 1 (2023), pp. 29-46",
-      "axioms_or_forcing_note": "Independent of ZFC according to the literature: such groups exist under CH, and none exists in a model of Shibakov.",
-      "status_notes": "Under CH there is a normal countably compact Hausdorff Boolean group of sequential order two. Shibakov (Fund. Math. 1998) already had groups of every sequential order under CH. There is no ZFC example: in the model of Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)), Theorem 2, every sequential group of sequential order below ω₁, countable or not, is Fréchet. That side is not yet formalised here.",
+      "axioms_or_forcing_note": "Independent of ZFC: such groups exist under CH, and none exists in a model of Shibakov.",
+      "status_notes": "Under CH there is a normal countably compact Hausdorff Boolean group of sequential order two. Shibakov (Fund. Math. 1998) already had groups of every sequential order under CH. There is no ZFC example: in the model of Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)), Theorem 2, every sequential group of sequential order below ω₁, countable or not, is Fréchet. The ideal model here excludes sequential order two in every Hausdorff group.",
       "rank": 483,
       "id": "TBE-OP-0483",
       "difficulty": "D4",
-      "difficulty_reason": "The CH direction is formalised. The remaining direction needs a formalisation of Shibakov’s forcing model without groups of intermediate sequential order.",
+      "difficulty_reason": "Both consistency directions are formalised.",
       "bounty": 180
     },
     {
@@ -27654,8 +27654,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.6 (general), Sec. 4.7, p. 282",
-      "axioms_or_forcing_note": "Independent of ZFC according to the literature. CH suffices for a counterexample.",
-      "status_notes": "Under CH the normal countably compact Boolean group of sequential order two in TBE-OP-0483 gives a counterexample. Shakhmatov and Shibakov (arXiv:1903.08041) already had counterexamples under ♦. The affirmative statement holds in the model of Shibakov (Topology Appl. 228 (2017)), not yet formalised here. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems L11, p. 40). Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 10.17, p. 44; Ch. 17 (Shakhmatov), Question 7.5, p. 477).",
+      "axioms_or_forcing_note": "Independent of ZFC. CH suffices for a counterexample.",
+      "status_notes": "Under CH the normal countably compact Boolean group of sequential order two in TBE-OP-0483 gives a counterexample. Shakhmatov and Shibakov (arXiv:1903.08041) already had counterexamples under ♦. The affirmative statement holds in the model of Shibakov (Topology Appl. 228 (2017)). It also follows from the ideal dichotomy in the model used here. Also listed in pearl-2003-topology-proceedings-problems (Contributed Problems L11, p. 40). Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 10.17, p. 44; Ch. 17 (Shakhmatov), Question 7.5, p. 477).",
       "rank": 858,
       "id": "TBE-OP-0858"
     },
@@ -27935,8 +27935,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.20 (sequential case), p. 691",
-      "axioms_or_forcing_note": "ZFC (distinct from Malykhin's problem due to the countably compact hypothesis).",
-      "status_notes": "No under CH, even for the Fréchet–Urysohn group of TBE-OP-0663. The affirmative statement holds in the model of Shibakov, No interesting sequential groups (2017), not yet formalised here.",
+      "axioms_or_forcing_note": "Independent of ZFC. CH suffices for a counterexample, and the affirmative statement holds in the ideal model.",
+      "status_notes": "No under CH, even for the Fréchet–Urysohn group of TBE-OP-0663. The affirmative statement holds in the model of Shibakov, No interesting sequential groups (2017). It also follows from the ideal dichotomy in the model used here.",
       "rank": 868,
       "id": "TBE-OP-0868"
     },
@@ -28561,7 +28561,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 21(a), p. 13",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "No in the ideal model, since every countably compact Hausdorff sequential group and all its subspaces are Fréchet–Urysohn. This was known under the Invariant Ideal Axiom (QAGT 41(1) (2023), Theorem 36). The other consistency direction remains open.",
       "rank": 890,
       "id": "TBE-OP-0890"
     },
@@ -45861,7 +45861,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.6 (normal case), Sec. 4.7, p. 282",
       "axioms_or_forcing_note": "CH suffices for a counterexample. The affirmative statement holds in a model of Shibakov.",
-      "status_notes": "Under CH the example for TBE-OP-0858 is normal. The affirmative statement follows from that of TBE-OP-0858, which holds in the model of Shibakov (Topology Appl. 228 (2017)), not yet formalised here.",
+      "status_notes": "Under CH the example for TBE-OP-0858 is normal. The affirmative statement follows from that of TBE-OP-0858, which holds in the model of Shibakov (Topology Appl. 228 (2017)). It also follows from the ideal dichotomy in the model used here.",
       "rank": 1501,
       "id": "TBE-OP-1501"
     },
@@ -47447,7 +47447,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 21(b), p. 13",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "No in the ideal model, since every pseudocompact Hausdorff sequential group and all its subspaces are Fréchet–Urysohn. This was known under the Invariant Ideal Axiom (QAGT 41(1) (2023), Theorem 36). The other consistency direction remains open.",
       "rank": 1557,
       "id": "TBE-OP-1557"
     },
@@ -59924,11 +59924,11 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 7.4(i), p. 477",
       "axioms_or_forcing_note": "Independent of ZFC according to the literature.",
-      "status_notes": "Independent according to the literature. Under ♦ Shakhmatov and Shibakov (arXiv:1903.08041), Theorem 1, have countably compact groups of every sequential order up to ω₁. In the model of Shibakov (Topology Appl. 228 (2017)) no sequential group has sequential order strictly between 1 and ω₁. Not yet formalised here.",
+      "status_notes": "Independent according to the literature. Under ♦ Shakhmatov and Shibakov (arXiv:1903.08041), Theorem 1, have countably compact groups of every sequential order up to ω₁. In the model of Shibakov (Topology Appl. 228 (2017)) no sequential group has sequential order strictly between 1 and ω₁. In the ideal model here the requested family is impossible already at order two. The positive consistency result remains to be formalised.",
       "rank": 1998,
       "id": "TBE-OP-1998",
       "difficulty": "D4",
-      "difficulty_reason": "Open ZFC problem; CH constructions and model-dependent order dichotomies leave the precompact case open.",
+      "difficulty_reason": "The negative direction is formalised. The positive direction needs a formalisation of the construction of Shakhmatov and Shibakov under ♦.",
       "bounty": 60
     },
     {
@@ -71963,7 +71963,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 7.4(ii), p. 477",
       "axioms_or_forcing_note": "Independent of ZFC according to the literature.",
-      "status_notes": "Independent according to the literature. Under ♦ Shakhmatov and Shibakov (arXiv:1903.08041), Theorem 1, have countably compact groups of every sequential order up to ω₁. In the model of Shibakov (Topology Appl. 228 (2017)) no sequential group has sequential order strictly between 1 and ω₁. Not yet formalised here.",
+      "status_notes": "Independent according to the literature. Under ♦ Shakhmatov and Shibakov (arXiv:1903.08041), Theorem 1, have countably compact groups of every sequential order up to ω₁. In the model of Shibakov (Topology Appl. 228 (2017)) no sequential group has sequential order strictly between 1 and ω₁. In the ideal model here the requested family is impossible already at order two. The positive consistency result remains to be formalised.",
       "rank": 2427,
       "id": "TBE-OP-2427"
     },
