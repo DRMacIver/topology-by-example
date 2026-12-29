@@ -3432,7 +3432,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28, Problem 6, p. 244",
       "axioms_or_forcing_note": "Refuted consistently (Shelah/Gorelic built Lindelof T3 spaces with G_delta points of size > c); consistency of the upper bound |X| <= c is open",
-      "status_notes": "Open as of 2026. Shelah (and Gorelic under CH) showed that arbitrarily large or aleph_2-sized Lindelof regular spaces with G_delta-points can exist consistently, while Tall and Scheepers-Tall studied whether collapsing a supercompact/huge cardinal makes |X| <= c hold consistently.",
+      "status_notes": "Half solved. The bound fails consistently with CH, formalised here by an ℵ₂-sized Rothberger space. Shelah forced a zero-dimensional Lindelöf space with G_delta points of size aleph_2, and Gorelic one of size 2^{aleph_1}, which can be arbitrarily large, consistently with CH. The consistency of the upper bound remains open. Tall obtained it for indestructibly Lindelöf spaces by collapsing a supercompact cardinal, and Scheepers from a measurable cardinal. Usuba (Fund. Math. 237 (2017), 249–260) shows that with CH the bound for regular spaces needs at least the consistency of a weakly compact cardinal.",
       "rank": 9,
       "id": "TBE-OP-0009",
       "difficulty": "D5",
@@ -24574,7 +24574,7 @@
       "source_id": "qagt-v29n2-p91-tall",
       "locator": "Problem 4.10, p. 7",
       "axioms_or_forcing_note": "Consistency question over ZFC (proved consistent for Rothberger spaces from a measurable cardinal by Scheepers)",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Half solved. The bound fails consistently with CH, formalised here by an ℵ₂-sized Hausdorff Rothberger space with G_delta points. Scheepers and Tall (Fund. Math. 210 (2010), 1–46) had shown that Gorelic's space of size 2^{aleph_1} is Rothberger. The consistency of the upper bound for Menger spaces is the question asked by Tall and is not settled here.",
       "rank": 749,
       "id": "TBE-OP-0749"
     },
