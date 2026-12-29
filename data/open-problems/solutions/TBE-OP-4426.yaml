@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4426
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MoscowInitial.op4426
+points: 60
+notes: >-
+  Embed the group of finitely supported vectors over the field of three elements on ω₁ by
+  all its initial segments in a product of discrete groups. Every continuous real function
+  on this subgroup factors through an initial segment, so it extends to the product. The
+  product is Moscow. On the subgroup the two possible leading coefficients give disjoint
+  open sets meeting every Gδ containing zero, which rules out the Moscow property.

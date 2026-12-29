@@ -128022,7 +128022,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.7, p. 25",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; part of Arhangel'skii's permanence study for Moscow groups.",
+      "status_notes": "Negative in ZFC. The initial-segment representation of a group of finitely supported vectors gives a C-embedded non-Moscow subgroup of a Moscow product of discrete groups.",
       "rank": 4420,
       "id": "TBE-OP-4426"
     },
