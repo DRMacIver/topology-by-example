@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4957
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseProjection.op4957
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Use the Hajnal–Juhász subgroup of the Boolean cube under CH. It is hereditarily separable,
+  completely normal and countably compact but noncompact. For each continuous real map,
+  cylinders about a countable dense set use only a countable initial segment of coordinates.
+  The projection to this segment is open and onto. Density then gives a continuous factor
+  through this second-countable group. This supplies the positive consistency direction for
+  the normal separable version. The ZFC question remains open.
