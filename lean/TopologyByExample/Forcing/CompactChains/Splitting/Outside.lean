@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CompactChains.Splitting.Listing
+public import TopologyByExample.Forcing.SymmetricSystems.InfPoset
 import TopologyByExample.Forcing.JointFar.TameStage
 import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 
@@ -15,7 +16,8 @@ import TopologyByExample.Forcing.Combinatorics.InfiniteSets
 For a splitting far relation, an infinite subset of the integers can
 always be thinned to a set far from a member of a prescribed ultrafilter.
 Apply this at each countable ordinal to a pseudointersection of the
-earlier sets. The filter generated modulo finite sets by the resulting
+earlier sets. At each step one can further impose a specified thinning
+requirement. The filter generated modulo finite sets by the resulting
 tower extends to the desired ultrafilter.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -32,20 +34,23 @@ open TransitiveModel FarRelationRows SymmetricSystems
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {r R : ZFSet.{u}}
 
+variable {D : ZFSet.{u} → ZFSet.{u} → Prop}
+
 private theorem tower (L : ListOf V r) (S : FarRel V R)
-    (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R) :
+    (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R) (hD : Definable2 V D)
+    (hdense : ∀ α ∈ aleph1In V, ∀ q ∈ infs V, ∃ a ∈ infs V, a ⊆ q ∧ D α a) :
     ∃ f ∈ V, (∀ α ∈ aleph1In V, apply f α ∈ infs V) ∧
       (∀ α ∈ aleph1In V, ∀ β ∈ α, AlmostSubset (apply f α) (apply f β)) ∧
-      ∀ α ∈ aleph1In V, ∃ W ∈ apply r α, Far R W (apply f α) := by
+      ∀ α ∈ aleph1In V, D α (apply f α) ∧ ∃ W ∈ apply r α, Far R W (apply f α) := by
   have h1 := aleph1In_mem (M := V)
   have ho := isOrdinal_aleph1In (M := V)
   let Step (α f a : ZFSet.{u}) := (∀ β ∈ α, AlmostSubset a (apply f β)) ∧
-    ∃ W ∈ apply r α, Far R W a
+    D α a ∧ ∃ W ∈ apply r α, Far R W a
   have hd : Definable3 V Step := by
     have hr := L.mem
     have hR := S.rel_mem
     unfold Step Far
-    zfdef [definable2_almostSubset]
+    zfdef [definable2_almostSubset, hD]
   obtain ⟨f, hf, hp⟩ := exists_ord_seq_of_step h1 ho infs_mem omega_mem_infs hd
     fun α hα g hg hgf hprev ↦ by
       have hi (β) (hβ : β ∈ α) := (mem_infs.mp (apply_mem_codomain hgf hβ)).2
@@ -58,8 +63,10 @@ private theorem tower (L : ListOf V r) (S : FarRel V R)
         (ho.mem hα) (isCountableIn_of_mem_aleph1In hα) hg hi ha
       obtain ⟨W, hW, a, ha, haq, hf⟩ := Joint.exists_apart_mem S hs (L.ultra α hα)
         (mem_infs.mpr ⟨hq, hiq⟩)
-      exact ⟨a, ha, fun β hβ ↦ (AlmostSubset.of_subset haq).trans (ht β hβ) (infs_omega ha),
-        W, hW, hf⟩
+      obtain ⟨b, hb, hba, hD⟩ := hdense α hα a ha
+      exact ⟨b, hb, fun β hβ ↦
+        (AlmostSubset.of_subset (hba.trans haq)).trans (ht β hβ) (infs_omega hb), hD, W, hW,
+        S.mono_right ((L.ultra α hα).sub hW) (infs_sub hb) (infs_sub ha) hba hf⟩
   obtain ⟨hf, hff⟩ := (mem_funsIn h1 infs_mem).mp hf
   refine ⟨f, hf, fun _ h ↦ apply_mem_codomain hff h, fun α hα β hβ ↦ ?_,
     fun α hα ↦ (hp α hα).2⟩
@@ -68,12 +75,14 @@ private theorem tower (L : ListOf V r) (S : FarRel V R)
     ((dom_eq_of_isFunc hff).symm ▸ ho.isTransitive _ hα hβ) hβ] at ht
   exact ht
 
-/-- A point separated by the relation from every point of the given list. -/
-theorem ListOf.outside (L : ListOf V r) (hCH : CHIn V) (S : FarRel V R)
-    (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R) :
-    ∃ z ∈ V, Joint.IsUltra V z ∧
-      ∀ α ∈ aleph1In V, ∃ W ∈ apply r α, ∃ a ∈ z, Far R W a := by
-  obtain ⟨f, hf, hi, ha, hw⟩ := tower L S hs
+/-- A free ultrafilter outside the list, meeting all prescribed thinning requirements. -/
+theorem ListOf.outside_of_dense (L : ListOf V r) (hCH : CHIn V) (S : FarRel V R)
+    (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R) (hD : Definable2 V D)
+    (hdense : ∀ α ∈ aleph1In V, ∀ q ∈ infs V, ∃ a ∈ infs V, a ⊆ q ∧ D α a) :
+    ∃ z ∈ V, Joint.IsUltra V z ∧ (∀ A ∈ z, IsInfiniteSubOmega A) ∧
+      (∀ α ∈ aleph1In V, ∃ W ∈ apply r α, ∃ a ∈ z, Far R W a) ∧
+      ∀ α ∈ aleph1In V, ∃ a ∈ z, D α a := by
+  obtain ⟨f, hf, hi, ha, hw⟩ := tower L S hs hD hdense
   have h1 := aleph1In_mem (M := V)
   let F := ZFSet.sep (fun A ↦ ∃ α ∈ aleph1In V, AlmostSubset (apply f α) A) (realsIn V)
   have hF : F ∈ V := sep_mem_of_definable (by zfdef [definable2_almostSubset]) realsIn_mem
@@ -94,8 +103,28 @@ theorem ListOf.outside (L : ListOf V r) (hCH : CHIn V) (S : FarRel V R)
       ((ha γ hγ α hαγ).trans ht hg).inter ((ha γ hγ β hβγ).trans ht' hg) hg⟩
   obtain ⟨z, hz, hU, hFz⟩ := Joint.exists_isUltra hCH hF ZFSet.sep_subset hFi hF0
     ⟨_, hm _ omega_mem_aleph1In⟩
-  refine ⟨z, hz, hU, fun α hα ↦ ?_⟩
-  obtain ⟨W, hW, h⟩ := hw α hα
-  exact ⟨W, hW, _, hFz (hm α hα), h⟩
+  refine ⟨z, hz, hU, fun A hA ↦ ?_, fun α hα ↦ ?_,
+    fun α hα ↦ ⟨_, hFz (hm α hα), (hw α hα).1⟩⟩
+  · refine ⟨sub_omega (hU.sub hA), fun n hn ↦ ?_⟩
+    by_contra he
+    have hc : co A ∈ z := hFz (ZFSet.mem_sep.mpr
+      ⟨co_mem (hU.sub hA), _, omega_mem_aleph1In, n, hn, fun m hm hnm ↦ mem_co.mpr
+        ⟨infs_omega (hi _ omega_mem_aleph1In) hm, fun hm' ↦ he ⟨m, hm', hnm⟩⟩⟩)
+    refine hU.empty ?_
+    have h : A ∩ co A = ∅ := ZFSet.ext fun _ ↦
+      ⟨fun h ↦ ((mem_co.mp (ZFSet.mem_inter.mp h).2).2 (ZFSet.mem_inter.mp h).1).elim,
+        fun h ↦ (ZFSet.notMem_empty _ h).elim⟩
+    exact h ▸ hU.inter A hA _ hc
+  · obtain ⟨W, hW, h⟩ := (hw α hα).2
+    exact ⟨W, hW, _, hFz (hm α hα), h⟩
+
+/-- A point separated by the relation from every point of the given list. -/
+theorem ListOf.outside (L : ListOf V r) (hCH : CHIn V) (S : FarRel V R)
+    (hs : IsSplittingFarOn ZFSet.omega (realsIn V) R) :
+    ∃ z ∈ V, Joint.IsUltra V z ∧
+      ∀ α ∈ aleph1In V, ∃ W ∈ apply r α, ∃ a ∈ z, Far R W a := by
+  obtain ⟨z, hz, hu, -, ha, -⟩ := L.outside_of_dense hCH S hs (D := fun _ _ ↦ True)
+    (by zfdef) fun _ _ q hq ↦ ⟨q, hq, fun _ h ↦ h, trivial⟩
+  exact ⟨z, hz, hu, ha⟩
 
 end TopologyByExample.Forcing.CompactPoints.Cells.Splitting

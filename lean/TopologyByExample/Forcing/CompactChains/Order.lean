@@ -53,9 +53,9 @@ theorem exists_coding (Q : ForcingPoset V) (hQ : Q.P ⊆ PartitionForcing.Small 
   have hm := codedOrder_mem (Q := Q) hκ hs
   exact ⟨_, hm, L.isOrderOn, ⟨Coding.ofLists (pairs_mem hκ) hm L.isOrderOn hκ hs L rfl⟩⟩
 
-theorem Initial.exists_order (E : Initial V R k z) :
+theorem Initial.exists_order_for (E : Initial V R k z) :
     ∃ r, ∃ (hr : r ∈ V) (ho : IsOrderOn (pairs κ) r),
-      ∃ A : Preparation (orderPoset (pairs_mem hκ) hr ho), A.R = R := by
+      ∃ A : Preparation (orderPoset (pairs_mem hκ) hr ho), A.R = R ∧ A.k = k ∧ A.z = z := by
   have hs : E.poset.P ⊆ PartitionForcing.Small V := by
     intro c hc
     obtain ⟨hc, hs, hcc, -⟩ := (mem_closers aleph1In_mem).mp hc
@@ -63,7 +63,14 @@ theorem Initial.exists_order (E : Initial V R k z) :
       (ordinal_mem_heredCardLtIn aleph2In_mem isCardinalIn_aleph2In aleph1In_mem_aleph2In)
       (hs hξ)
   obtain ⟨r, hr, ho, ⟨C⟩⟩ := exists_coding hκ hpair hpw E.poset hs
-  exact ⟨r, hr, ho, ⟨R, k, z, E.poset.one, E, E.poset.one_mem_P, E.poset.le_one, C⟩, rfl⟩
+  exact ⟨r, hr, ho, ⟨R, k, z, E.poset.one, E, E.poset.one_mem_P, E.poset.le_one, C⟩, rfl,
+    rfl, rfl⟩
+
+theorem Initial.exists_order (E : Initial V R k z) :
+    ∃ r, ∃ (hr : r ∈ V) (ho : IsOrderOn (pairs κ) r),
+      ∃ A : Preparation (orderPoset (pairs_mem hκ) hr ho), A.R = R := by
+  obtain ⟨r, hr, ho, A, hA, -⟩ := E.exists_order_for hκ hpair hpw
+  exact ⟨r, hr, ho, A, hA⟩
 
 theorem Prepared.exists_order (E : Prepared V R k I) (hs : R ⊆ ZFSet.prod (realsIn V) (realsIn V)) :
     ∃ r, ∃ (hr : r ∈ V) (ho : IsOrderOn (pairs κ) r),

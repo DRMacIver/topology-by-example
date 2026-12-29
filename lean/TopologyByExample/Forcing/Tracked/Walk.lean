@@ -44,19 +44,19 @@ structure Walk (V : Set ZFSet.{u}) [TransitiveModel V] (T : Space.{u})
   early : ∀ α ∈ aleph1In V, ∃ W ∈ realsIn V, Around V R z W ∧
     ∀ c ∈ α, ¬ Sees V T k E W (apply t c)
 
-theorem exists_walk (hT : T.Good V) (hc : T.Close V) (S : PointList V R k) (hz : z ∈ V)
+theorem exists_walk (hT : T.WithTracks V) (hc : T.Close V) (S : PointList V R k) (hz : z ∈ V)
     (hzu : IsUltra V (· ∈ z)) (hE : E ∈ V) (hs : sectionAt V T R k z E ⊆ T.R)
     (hp : p ∈ sectionAt V T R k z E) : ∃ t, Walk V T R k z E t := by
   obtain ⟨t, ht, htf, h1, h2⟩ := hT.track _ (section_mem hT.toInternal S hz hE)
     closed_sectionAt hs p hp
   refine ⟨t, ht, htf, fun W hW hi ↦ ?_, fun α hα ↦ ?_⟩
   · have ha : Sees V T k E W p := fun b hb hpb ↦ (ZFSet.mem_sep.mp hp).2 b hb hpb W hW hi
-    obtain ⟨d, hd, hds, hdc, had⟩ := Space.tight_of_close hT hc
+    obtain ⟨d, hd, hds, hdc, had⟩ := Space.tight_of_close hT.toGood hc
       (projection_mem hT.toInternal S hE hW) ZFSet.sep_subset (sees_iff.mp ha)
     obtain ⟨α, hα, hh⟩ := h1 d hd (fun _ h ↦ ZFSet.sep_subset (hds h)) hdc had
     exact ⟨α, hα, fun c hcc hac ↦ sees_iff.mpr ((hh c hcc hac).mono hds)⟩
   · obtain ⟨A, hA, hcl, hm, hh⟩ := h2 α hα
-    obtain ⟨W, hW, hi, hw⟩ := miss_projection hT S hz hzu hE hA hcl.1 hm
+    obtain ⟨W, hW, hi, hw⟩ := miss_projection hT.toGood S hz hzu hE hA hcl.1 hm
     exact ⟨W, hW, hi, fun c hca ↦ hw _ (hh c hca)⟩
 
 /-- The two sequences of neighbourhoods. -/

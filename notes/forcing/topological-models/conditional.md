@@ -31,15 +31,15 @@ $T_1$ spaces ($F$). See the [definitions](../universe-properties.md#fourteen-pro
 Assuming GCH, the rules fix ~L, ~K, T, J, ~V, I, ~Mp, ~Al, ~Tr.
 A ⇒ B now follows and is undecided without the assumptions.
 
-The rules imply 2 of the 20 implications. Countermodels refute 14, leaving 4 undecided.
+The rules imply 2 of the 20 implications. Countermodels refute 15, leaving 3 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | N | A | B | Hp | F |
 |---|:---:|:---:|:---:|:---:|:---:|
 | N | — | ? | ? | 2 | 2 |
-| A | 3 | — | Y | 2 | 2 |
-| B | 3 | ? | — | 2 | 2 |
+| A | 4 | — | Y | 2 | 2 |
+| B | 3 | 3 | — | 2 | 2 |
 | Hp | 1 | 1 | 1 | — | ? |
 | F | 1 | 1 | 1 | Y | — |
 
@@ -49,7 +49,8 @@ Each string uses the column order above. A question mark leaves that property un
 |---:|---|---|
 | 1 | `---++` | `TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked (realised_continuumHypothesis_souslinHypothesis)` |
 | 2 | `+++--` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
-| 3 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
+| 3 | `--+??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
+| 4 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
 
 The same entries result if we assume CH alone. Agreement on the
 undecided entries records a gap in our knowledge. We have no proof that
@@ -82,6 +83,54 @@ after the iteration. Set forcing over a model of GCH leaves GCH true above
 some cardinal. Collapse a sufficiently high successor to $ℵ₂$ without
 adding sequences of length $ω₁$. This keeps CH, the ladder uniformisation
 and the required tree information.
+
+### B without A under GCH
+
+The [third model](../../../lean/TopologyByExample/Forcing/Tracked/OnePoint/Result.lean)
+shows that the implication from $A$ to $B$ is strict under GCH.
+The extension has a countably compact dense system, which gives
+$¬A$ and $¬N$. It also satisfies a free sequence principle for
+splitting relations admitting a particular thinning ($ST$).
+
+Here is why thinning is relevant. Suppose $s$ is a sequence without
+a convergent subsequence in a completely normal compact Hausdorff
+space. Work in the closure of its range. Call two sets of indices
+*far* if their images have disjoint closures. Every infinite set of
+indices contains two infinite subsets which are far.
+
+Take a list of points in this compactum and attach a label below
+$\omega_1$ to each. Let $\mathcal B$ be a family of sets of labels
+such that some member catches infinitely many terms of any sequence
+of labels. Starting from any infinite set $q$ of indices, one can
+[thin to an infinite subset](../../../lean/TopologyByExample/Forcing/Tracked/Selections/Thinning.lean)
+$r$ with one of two outcomes.
+
+* The closure of $s[r]$ misses the closure of the list.
+* For some $b\in\mathcal B$, every set of indices whose image closure
+  misses the closure of the points labelled in $b$ meets $r$ only
+  finitely often.
+
+Indeed, if the two original closures have finite intersection, thin
+away from each of those finitely many points. Otherwise use
+[hereditary normality](../../../lean/TopologyByExample/Forcing/Tracked/Selections/Shrinking.lean)
+to select a sequence of distinct points from the list with all its
+cluster points in the intersection. Restrict to infinitely many
+labels caught by a single $b$. To see that the new cluster set is
+infinite, use the same shrinking lemma to select distinct terms of $s$
+with all their cluster points in this set. If the set were finite,
+thinning away from its points would contradict compactness. Apply
+the selection argument again, this time choosing from $s[q]$.
+The resulting indices give the second outcome.
+
+The [iteration](../../../lean/TopologyByExample/Forcing/Tracked/Selections/Result.lean)
+uses the compact clopen neighbourhoods in a one-point compactification
+to supply the family of labels. In preparing a free sequence it uses
+the two outcomes to keep a section from lying entirely in the
+remainder. This restriction lets it preserve the dense system.
+In the extension $ST$ supplies a free sequence of pairs for the
+far relation of $s$. But $J$ gives countable tightness in the closure
+of the range, which [rules out this free sequence](../../../lean/TopologyByExample/Forcing/Tracked/Selections/Bridge.lean).
+Thus $B$ holds.
 
 ## Conjunctions of the thirteen exact properties
 

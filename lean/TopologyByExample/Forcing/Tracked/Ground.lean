@@ -64,11 +64,11 @@ adherence conclusion `T.Close` requires a separate preservation argument. -/
 theorem exists_space (hd : DiamondIn V) (hc : CHIn V) :
     ∃ T : Space.{u}, T.Good V ∧ T.Close V ∧
       ∀ (W : Set ZFSet.{u}) [TransitiveModel W], V ⊆ W → aleph1In W = aleph1In V →
-        (∀ A ∈ V, ∀ x ∈ W, x ⊆ A → IsCountableIn W x → x ∈ V) → T.Good W := by
+        (∀ A ∈ V, ∀ x ∈ W, x ⊆ A → IsCountableIn W x → x ∈ V) → T.WithTracks W := by
   obtain ⟨g, hg⟩ := exists_guesses hd hc
   obtain ⟨H, h, hf, ht⟩ := exists_construction hg
   have hl := hf.lines h aleph1In_mem subset_rfl isOrdinal_aleph1In
   have hs := hg.saturated h ht
-  exact ⟨_, h.good hs (hl.track hs h) exists_end, hg.close h ht, h.persists hs hl⟩
+  exact ⟨_, (h.good hs (hl.track hs h) exists_end).toGood, hg.close h ht, h.persists hs hl⟩
 
 end TopologyByExample.Forcing.Tracked

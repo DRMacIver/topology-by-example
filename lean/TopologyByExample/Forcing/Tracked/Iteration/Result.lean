@@ -41,22 +41,23 @@ theorem exists_last_gch (h : GCHIn M.carrier) (hT : T.Good M.carrier)
       SeqCompactPointsFullIn N.carrier ∧ T.Good N.carrier ∧ T.Close N.carrier := by
   obtain ⟨b, hb, hbook⟩ := exists_pairBook h
   have ht := hT.toInternal
-  have hp := (Schedule.pic ht hb).proper
-  have hclose := close_iteration hT hc hl hp (Schedule.noNew ht hb) (Schedule.supplies ht hb)
-    (close_of_points T)
+  let P := Schedule.unrestricted hb
+  have hp := (Schedule.pic ht hb P).proper
+  have hclose := close_iteration hT hc (fun _ _ hs ho hn ↦ (hl _ hs ho hn).toGood) hp
+    (Schedule.noNew ht hb P) (Schedule.supplies ht hb P) (close_of_points T)
   have hready : Schedule.Prepares ht hb := by
     intro β hβ G hG A hch H hH hn
-    have hno := Schedule.noNew ht hb (ZFSet.mem_insert_of_mem _ hβ)
+    have hno := Schedule.noNew ht hb P (ZFSet.mem_insert_of_mem _ hβ)
     have hl' := hl.mono (W := (M.extend _ hG).carrier) (subset_genericExtension _ hG.one_mem)
       (aleph1_stage hp _ hG) (hno _ hG)
-    exact prepared_joint A hch (hl.stage hp hno hG) (hclose _ _ _ hG) hl' hH hn
+    exact prepared_joint A hch (hl.stage hp hno hG).toGood (hclose _ _ _ hG) hl' hH hn
   obtain ⟨G, hG, -⟩ := exists_generic M
-    (csIterPoset M (Schedule.iteration ht hb) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
+    (csIterPoset M (Schedule.iteration ht hb P) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hch := gchIn_implies_chIn h
   obtain ⟨-, hf, hs⟩ := Schedule.last ht hb hch hbook hready hG
-  have hg := (Schedule.noNew ht hb _).gchIn_of_small hG h
-    ((Schedule.pic ht hb).aleph2CC hch) (Schedule.small ht hb hch _ _)
-  exact ⟨M.extend _ hG, hg, hf, hs, hl.stage hp (Schedule.noNew ht hb _) hG,
+  have hg := (Schedule.noNew ht hb P _).gchIn_of_small hG h
+    ((Schedule.pic ht hb P).aleph2CC hch) (Schedule.small ht hb P hch _ _)
+  exact ⟨M.extend _ hG, hg, hf, hs, (hl.stage hp (Schedule.noNew ht hb P _) hG).toGood,
     hclose _ _ _ hG⟩
 
 /-- Keep the compactification and closure along the fibres while forcing

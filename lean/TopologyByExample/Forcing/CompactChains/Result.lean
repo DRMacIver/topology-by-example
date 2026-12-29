@@ -8,6 +8,9 @@ module
 public import TopologyByExample.Forcing.CompactChains.Last.Compact
 public import TopologyByExample.Forcing.CompactChains.Last.Splitting
 public import TopologyByExample.Forcing.Tracked.Higher.Model
+public import TopologyByExample.Forcing.Tracked.OnePoint.Result
+public import TopologyByExample.Forcing.Tracked.Selections.Bridge
+public import TopologyByExample.Forcing.Tracked.Selections.Sentence
 public import TopologyByExample.Forcing.Tracked.Sentence
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl

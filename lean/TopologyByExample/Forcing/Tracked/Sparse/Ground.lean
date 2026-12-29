@@ -45,7 +45,7 @@ theorem exists_sparse_ground (hd : DiamondIn V) (hc : CHIn V) :
   obtain ⟨H, h, hf, ht, hs⟩ := exists_construction_with hg hw
   have hl := hf.lines h aleph1In_mem subset_rfl isOrdinal_aleph1In
   have hs' := hg.saturated h ht
-  have hh := h.good hs' (hl.track hs' h) exists_end
+  have hh := (h.good hs' (hl.track hs' h) exists_end).toGood
   exact ⟨H, h, fun a ha s hn ↦ (hs a ha s hn).2, hl, hh, hg.close h ht,
     fun _ ↦ hw.covered h hh (fun a ha s hn ↦ (hs a ha s hn).1)⟩
 

@@ -35,16 +35,17 @@ open ProperIteration NoNewReals CompactPoints.Cells
 
 variable {M : CTM.{u}} {T : Space.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
 
-theorem Space.Persists.stage (hl : T.Persists M.carrier) (hprop : CSIterAllProper M S)
+theorem Space.Stable.stage {C : ∀ W : Set ZFSet.{u}, [TransitiveModel W] → Prop}
+    (hl : Space.Stable M.carrier C) (hprop : CSIterAllProper M S)
     {a : ZFSet.{u}} {ha : a ∈ insert κ κ} (hno : NoNew (csIterPoset M S ha))
     {G : Set ZFSet.{u}} (hG : IsGeneric (csIterPoset M S ha) G) :
-    T.Good (M.extend _ hG).carrier :=
+    C (M.extend _ hG).carrier :=
   hl _ (subset_genericExtension _ hG.one_mem) (aleph1_stage hprop ha hG) (hno _ hG)
 
 /-- Closure along the fibres persists at every stage if the posets with
 joint presentations preserve it at a single step. -/
 theorem close_iteration (hT : T.Good M.carrier) (hc : T.Close M.carrier)
-    (hl : T.Persists M.carrier) (hprop : CSIterAllProper M S)
+    (hl : Space.Stable M.carrier T.Good) (hprop : CSIterAllProper M S)
     (hno : ∀ {a} (ha : a ∈ insert κ κ), NoNew (csIterPoset M S ha))
     (hs : Supplies S fun N Q ↦ IsCountablyClosedIn N.carrier Q ∨
       ∃ A : Presentation Q, Joint N.carrier T A.R A.k A.I)

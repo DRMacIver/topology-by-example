@@ -47,7 +47,7 @@ theorem boundary_ready (h0 : Splits V H (aleph1In V)) (hr : Labelled V H)
   obtain ⟨F, h, g⟩ := exists_extension hsub ho h0 hr
   have hline := g.lines hl
   have hs := g.saturated h0 h hline hh
-  have ht' := h.good hs (hline.track hs h) exists_end
+  have ht' := (h.good hs (hline.track hs h) exists_end).toGood
   have hp := h.persists hs hline
   have lifted := g.lifting h
   have hc' := Boundary.close_of_lifted_fibres hsub ho ht hc ht' lifted

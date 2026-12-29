@@ -98,14 +98,14 @@ end Track
 
 /-- At an omitted ultrafilter every section of the product closure in the
 remainder is witnessed throughout a late fibre by a countable relation. -/
-theorem reachesUltra (hT : T.Good V) (hc : T.Close V) (S : PointList V R k)
+theorem reachesUltra (hT : T.WithTracks V) (hc : T.Close V) (S : PointList V R k)
     (hF : NoFree V R) (hz : z ∈ V) (hzu : IsUltra V (· ∈ z)) :
     ReachesUltra V T R k z := by
   intro E hE _ p hp hh
   by_cases ha : T.Adh (Track.sectionAt V T R k z E ∩ T.X) p
-  · exact Track.reached hT hc S hF hz hzu hE hp ha
-  obtain ⟨F, hFv, hs, hpF⟩ := Track.supported hT S hzu hE hp hh ha
+  · exact Track.reached hT.toGood hc S hF hz hzu hE hp ha
+  obtain ⟨F, hFv, hs, hpF⟩ := Track.supported hT.toGood S hzu hE hp hh ha
   obtain ⟨t, ht⟩ := Track.exists_walk hT hc S hz hzu hFv hs hpF
-  exact (ht.not_noFree hT S hz hzu hFv hF).elim
+  exact (ht.not_noFree hT.toGood S hz hzu hFv hF).elim
 
 end TopologyByExample.Forcing.Tracked

@@ -454,7 +454,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 45 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 39 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 849 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 840 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

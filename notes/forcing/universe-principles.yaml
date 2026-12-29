@@ -92,6 +92,7 @@ principles:
 - {code: CV, name: the covered nodes principle, lean: CompactLSpaces.CoveredNodesPrinciple, model: CoveredNodesIn.exists_sentence}
 - {code: NA, name: a nontrivial automorphism from a tower, lean: SetTheory.NontrivialAutomorphism, model: NontrivialAutomorphismIn.exists_sentence}
 - {code: SQ, name: sequentially closed families have compact points, lean: SeqCompactPointsFull, model: SeqCompactPointsFullIn.exists_sentence}
+- {code: ST, name: free sequences for splitting relations admitting thinning, lean: 'Forcing.Tracked.Selections.Principle Set.univ', model: Tracked.Selections.Principle.exists_sentence}
 - {code: MT, name: the marked tree principle, lean: MarkedTreePrinciple, model: MarkedTreeIn.exists_sentence}
 - {code: TI, name: the thin set principle, lean: ThinSetPrinciple, model: ThinSetPrincipleIn.exists_sentence}
 - {code: TS, name: splitting along the nodes of a tree, lean: EfimovTree.TreeSplitting, model: TreeSplittingIn.exists_sentence}
@@ -193,6 +194,7 @@ rules:
 - {rule: '~UC => Hp', kind: lean}
 - {rule: 'F => Hp', kind: lean}
 - {rule: 'SR, SZ => B', kind: lean}
+- {rule: 'ST, J => B', kind: lean}
 - {rule: 'SR => J', kind: lean}
 - {rule: 'Fp => F', kind: lean}
 - {rule: 'EG => ~K', kind: lean}

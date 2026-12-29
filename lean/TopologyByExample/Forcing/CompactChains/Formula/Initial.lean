@@ -67,34 +67,52 @@ theorem closedOrder : Uniform.{u} fun V _ ρ ↦ ClosedOrder V (ρ 0) (ρ 1) (ρ
   unfold ctbl CloserLe Adh In Far realsIn
   uform_auto
 
-/-- A named order suitable for adding a sequence of levels. -/
-@[expose] def First (V : Set ZFSet.{u}) [TransitiveModel V] (r R : ZFSet.{u}) : Prop :=
-  ∃ k ∈ V, ∃ z ∈ V, Initial V R k z ∧ ∃ o ∈ V, Top V R k z o ∧
+/-- A preparatory order with a specified list and omitted point. -/
+@[expose] def FirstFor (V : Set ZFSet.{u}) [TransitiveModel V] (r R k z : ZFSet.{u}) : Prop :=
+  Initial V R k z ∧ ∃ o ∈ V, Top V R k z o ∧
     Encodes V r (closers V (aleph1In V) R k z) (CloserLe V R k) o
 
-theorem first : Uniform.{u} fun V _ ρ ↦ First V (ρ 0) (ρ 1) := by
+theorem firstFor : Uniform.{u} fun V _ ρ ↦ FirstFor V (ρ 0) (ρ 1) (ρ 2) (ρ 3) := by
   have h : Uniform.{u} fun V _ ρ ↦
-      ∃ k ∈ V, ∃ z ∈ V, Initial V (ρ 1) k z ∧ ∃ o ∈ V, Top V (ρ 1) k z o ∧
-        ∃ P ∈ V, ∃ L ∈ V, ClosedOrder V (ρ 1) k z P L ∧
+      Initial V (ρ 1) (ρ 2) (ρ 3) ∧ ∃ o ∈ V, Top V (ρ 1) (ρ 2) (ρ 3) o ∧
+        ∃ P ∈ V, ∃ L ∈ V, ClosedOrder V (ρ 1) (ρ 2) (ρ 3) P L ∧
           ∃ κ ∈ V, ∃ s ∈ V, Encoded V P L o κ s (ρ 0) := by
     uform_auto [initial, top, closedOrder, encoded]
-  exact h.of_iff fun _ _ _ _ ↦ by simp only [First, Encodes, ClosedOrder, and_assoc]
+  exact h.of_iff fun _ _ _ _ ↦ by simp only [FirstFor, Encodes, ClosedOrder, and_assoc]
 
-theorem first_iff (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) :
-    First V r R ↔ ∃ A : Preparation (orderPoset hX hr ho), A.R = R := by
+theorem firstFor_iff {k z : ZFSet.{u}} (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) :
+    FirstFor V r R k z ↔ ∃ A : Preparation (orderPoset hX hr ho),
+      A.R = R ∧ A.k = k ∧ A.z = z := by
   constructor
-  · rintro ⟨k, -, z, -, E, o, -, ⟨hm, ht⟩, h⟩
+  · rintro ⟨E, o, -, ⟨hm, ht⟩, h⟩
     have ht' (p) (hp : p ∈ E.poset.P) : E.poset.Le p o :=
       (descend_le E.points E.mem E.ultra).mpr ⟨hp, hm, ht p hp⟩
     obtain ⟨c⟩ := (encodes_iff hX hr ho (withTop E.poset hm ht')
       (E := CloserLe V R k) rfl).mp h
-    exact ⟨⟨R, k, z, o, E, hm, ht', c⟩, rfl⟩
-  · rintro ⟨A, rfl⟩
-    exact ⟨_, A.start.points.filt_mem, _, A.start.mem, A.start,
-      A.o, trans A.start.poset.P_mem A.mem,
+    exact ⟨⟨R, k, z, o, E, hm, ht', c⟩, rfl, rfl, rfl⟩
+  · rintro ⟨A, rfl, rfl, rfl⟩
+    exact ⟨A.start, A.o, trans A.start.poset.P_mem A.mem,
       ⟨A.mem, fun p hp ↦ (descend_le A.start.points A.start.mem A.start.ultra).mp
         (A.top p hp) |>.2.2⟩,
       (encodes_iff hX hr ho (withTop A.start.poset A.mem A.top) rfl).mpr ⟨A.coding⟩⟩
+
+/-- A named order suitable for adding a sequence of levels. -/
+@[expose] def First (V : Set ZFSet.{u}) [TransitiveModel V] (r R : ZFSet.{u}) : Prop :=
+  ∃ k ∈ V, ∃ z ∈ V, FirstFor V r R k z
+
+theorem first : Uniform.{u} fun V _ ρ ↦ First V (ρ 0) (ρ 1) := by
+  unfold First
+  uform_auto [firstFor]
+
+theorem first_iff (hX : X ∈ V) (hr : r ∈ V) (ho : IsOrderOn X r) :
+    First V r R ↔ ∃ A : Preparation (orderPoset hX hr ho), A.R = R := by
+  constructor
+  · rintro ⟨k, -, z, -, h⟩
+    obtain ⟨A, hA, -⟩ := (firstFor_iff hX hr ho).mp h
+    exact ⟨A, hA⟩
+  · rintro ⟨A, rfl⟩
+    exact ⟨_, A.start.points.filt_mem, _, A.start.mem,
+      (firstFor_iff hX hr ho).mpr ⟨A, rfl, rfl, rfl⟩⟩
 
 /-- The formula on order relations used for the preparatory stage. -/
 def firstForm (V : Set ZFSet.{u}) (ρ : ℕ → ZFSet.{u}) : Prop :=

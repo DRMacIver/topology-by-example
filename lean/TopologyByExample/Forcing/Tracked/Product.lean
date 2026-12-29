@@ -64,7 +64,7 @@ theorem near_iff (S : PointList V R k) :
   unfold NearUltra JointAdh Around Inside
   simp only [mem_filterAt S]
 
-private theorem tight_box (hT : T.Good V) (S : PointList V R k) (hF : NoFree V R)
+theorem tight_box (hT : T.Good V) (S : PointList V R k) (hF : NoFree V R)
     (hz : z ∈ V) (hzu : IsUltra V (· ∈ z)) (hE : E ∈ V) (hb : b ∈ T.B)
     (h : ∀ W ∈ realsIn V, Around V R z W →
       ∃ y ∈ T.X, ∃ η ∈ aleph1In V, y ∈ b ∧ In k η W ∧ ZFSet.pair y η ∈ E) :

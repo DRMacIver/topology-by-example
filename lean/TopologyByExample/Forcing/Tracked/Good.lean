@@ -53,7 +53,7 @@ theorem Splits.good (h : Splits V H (aleph1In V)) (hs : Saturated V H)
         ∀ d ∈ aleph1In V, ∃ W ∈ V, (space V H).Clopen W ∧ (∀ x ∈ W, x ∉ G) ∧
           ∀ c ∈ d, apply t c ∈ W)
     (hn : ∀ p ∈ branches V, ∀ a ∈ aleph1In V, ∃ x ∈ ends V, restrict x a = restrict p a) :
-    (space V H).Good V where
+    (space V H).WithTracks V where
   k_mem := paths_mem
   x_mem := ends_mem
   r_mem := branches_mem

@@ -99,7 +99,6 @@ equation alone would remove from 47,964. These counts overlap.
 | $I=BN$ | 2/2 | Lean | 16,944 |
 | $K=L ∧ B$ | 4/4 | Lean | 19,068 |
 | $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,256 |
-| $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 18,735 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
 
 Among the fourteen further properties only $K=L ∧ B$ remains on this list.
@@ -146,7 +145,10 @@ The [labelled crossing model](topological-models/handoff.md#b-without-j)
 gives $K,L,N,T,B,¬J,¬X,¬V$. In particular $B$ holds while $J$ fails,
 refuting the earlier guess $J=E ∨ B$.
 
-Of the five guesses in the table, at most **four** fit together with
+The [thinning construction](topological-models/conditional.md#b-without-a-under-gch)
+disproves $B=A ∨ (¬X ∧ T)$. GCH gives $X$ while the model has $B$ and $¬A$.
+
+Of the four guesses in the table, at most **three** fit together with
 the Lean records. The two largest groups omit $T=X ∨ (B ∧ ¬V)$ and
 $K=L ∧ B$ respectively. Both groups still fit when the drafts are
 included. Counting equations rewards redundant guesses, so I would
@@ -196,11 +198,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 7 | 6 |
-| Through reviewed drafts, all inputs witnessed | 2 | 6 | 4 |
-| All records, all inputs witnessed | 2 | 1 | 3 |
+| Lean only, all inputs witnessed | 2 | 7 | 5 |
+| Through reviewed drafts, all inputs witnessed | 2 | 6 | 3 |
+| All records, all inputs witnessed | 2 | 1 | 2 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 96 |
-| All records, allowing guesses (`--include-partial`) | 2 | 21 | 313 |
+| All records, allowing guesses (`--include-partial`) | 2 | 21 | 267 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

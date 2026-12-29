@@ -10,10 +10,11 @@ public import TopologyByExample.Forcing.Cardinals.AlephOneBounds
 /-!
 # A compactification with decreasing fibres and distinguished continuations
 
-The points of the dense space are terminal paths. For a path in the remainder, its
-restrictions to countable heights determine decreasing closed subsets of the dense
-space. These subsets allow a tightness condition at the remainder to be expressed
-using only sets of the model.
+Each point of the remainder has a decreasing family of closed subsets of the
+dense space, indexed by the countable ordinals. Examples are terminal paths
+agreeing with a given path up to a prescribed height, and ordinal tails for a
+one-point compactification. The families express a tightness condition using
+only sets of the model.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -27,24 +28,24 @@ namespace TopologyByExample.Forcing.Tracked
 
 open TransitiveModel
 
-/-- The sets describing the topology and the fibres of the countable projections. -/
+/-- The sets describing the topology and the decreasing families. -/
 structure Space where
-  /-- All paths. -/
+  /-- The compact space. -/
   K : ZFSet.{u}
-  /-- Terminal paths. -/
+  /-- The dense subspace. -/
   X : ZFSet.{u}
-  /-- Paths in the remainder. -/
+  /-- The remainder. -/
   R : ZFSet.{u}
   /-- A clopen base of the compactification. -/
   B : ZFSet.{u}
-  /-- Incidence of terminal paths with fibres over paths in the remainder. -/
+  /-- Incidence of points of the dense space with the closed sets over the remainder. -/
   tails : ZFSet.{u}
 
 namespace Space
 
 variable (T : Space.{u})
 
-/-- The terminal path agrees with the path in the remainder up to the indicated height. -/
+/-- The point belongs to the closed set at the indicated height over the given point. -/
 @[expose] def At (p a x : ZFSet.{u}) : Prop :=
   ZFSet.pair (ZFSet.pair p a) x ∈ T.tails
 
@@ -68,13 +69,13 @@ structure Internal (V : Set ZFSet.{u}) : Prop where
   b_mem : T.B ∈ V
   tails_mem : T.tails ∈ V
 
-/-- Every subset of the terminal paths has a countable dense subset. -/
+/-- Every subset of the dense space has a countable dense subset. -/
 @[expose] def HS (V : Set ZFSet.{u}) : Prop :=
   ∀ D ∈ V, D ⊆ T.X → ∃ d ∈ V, d ⊆ D ∧ IsCountableIn V d ∧ ∀ x ∈ D, T.Adh d x
 
 variable (V : Set ZFSet.{u}) [TransitiveModel V]
 
-/-- A set reaching all heights along a path contains a countable part adhering to it. -/
+/-- A set reaching all heights over a point contains a countable part adhering to it. -/
 @[expose] def Close : Prop :=
   ∀ D ∈ V, D ⊆ T.X → ∀ p ∈ T.R,
     (∀ a ∈ aleph1In V, ∃ x ∈ D, T.At p a x) →
@@ -115,6 +116,10 @@ structure Good : Prop extends T.Internal V where
     ∃ E ∈ V, E ⊆ T.R ∧ IsCountableIn V E ∧ ∃ C ∈ V, C ⊆ T.B ∧ IsCountableIn V C ∧
       ∀ x ∈ T.X, (∃ p ∈ E, T.At p (apply f p) x) ∨
         ∀ b ∈ T.B, x ∈ b → ∃ c ∈ C, x ∈ c ∧ c ⊆ b
+
+/-- The additional property used when preparing lists without a restriction
+on the omitted point. A track separates a section supported in the remainder. -/
+structure WithTracks : Prop extends T.Good V where
   track : ∀ G ∈ V, T.Closed G → G ⊆ T.R → ∀ p ∈ G,
     ∃ t ∈ V, ZFSet.IsFunc (aleph1In V) T.R t ∧
       (∀ D ∈ V, D ⊆ T.X → IsCountableIn V D → T.Adh D p →

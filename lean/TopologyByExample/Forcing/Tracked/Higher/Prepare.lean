@@ -66,8 +66,8 @@ private theorem two_orders (hr : A.Ready N.carrier) (h : A.Holds N.carrier)
       ∃ I, Prepared (N.extend _ hH).carrier R k I ∧ Joint (N.extend _ hH).carrier T R k I := by
     have hu := reachesUltra hT' hC' (PointList.extend E.points hP hH) hn
       (subset_genericExtension _ hH.one_mem E.mem) (isUltra_iff he E.ultra)
-    exact exists_joint hc E.points E.mem E.ultra E.away E.noFree hH hT hT' hC' hn hu
-  obtain ⟨P, hp, hh⟩ := exists_point h' (R := R) (he.symm ▸ hR) hT' hC' (hk.extend ht hH)
+    exact exists_joint hc E.points E.mem E.ultra E.away E.noFree hH hT hT'.toGood hC' hn hu
+  obtain ⟨P, hp, hh⟩ := exists_point h' (R := R) (he.symm ▸ hR) hT'.toGood hC' (hk.extend ht hH)
     fun hn ↦ ⟨k, hh hn⟩
   refine ⟨h', P, hp, fun G hG ↦ ?_⟩
   obtain ⟨h, hf⟩ := hh G hG

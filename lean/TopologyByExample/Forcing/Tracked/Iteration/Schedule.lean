@@ -11,8 +11,8 @@ public import TopologyByExample.Forcing.CompactChains.Schedule
 /-!
 # Paired stages with the joint closure requirement
 
-Only the point orders need an extra test. At the limits and at all
-unassigned stages we use the countably closed preparatory orders.
+At the limits and at all unassigned stages we use a countably closed
+preparatory order. The choice may depend on the fixed compactification.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -37,38 +37,51 @@ theorem pointStages_mem {V : Set ZFSet.{u}} [TransitiveModel V] {κ : ZFSet.{u}}
     pointStages κ ∈ V :=
   sdiff_mem (slots_mem hκ) (limits_mem hκ)
 
+/-- A rule for the preparatory stages. -/
+structure PreparationRule (M : CTM.{u}) where
+  /-- The selected orders use the same underlying set as the point orders. -/
+  rule : NamedOrder.Choice M (NamedOrder.pairs (PartitionForcing.Small M.carrier))
+  supplies : Supplies rule.orders.spec fun N Q ↦
+    IsCountablyClosedIn N.carrier Q ∧ IsPicIn N.carrier Q
+
+/-- The unrestricted rule, preparing any available list. -/
+@[expose] def unrestricted : PreparationRule M :=
+  ⟨firstScheme.choice M hb, supplies_first hb⟩
+
+variable (P : PreparationRule M)
+
 /-- The iteration over the fixed space. -/
 @[expose] def iteration : CSIterSpec M (aleph2In M.carrier) :=
-  mix (choice hT hb).orders.spec (firstScheme.choice M hb).orders.spec
+  mix (choice hT hb).orders.spec P.rule.orders.spec
     (pointStages_mem aleph2In_mem)
 
 theorem first (hβ : β ∈ limits (aleph2In M.carrier)) :
-    SameStage (iteration hT hb) (firstScheme.choice M hb).orders.spec β :=
+    SameStage (iteration hT hb P) P.rule.orders.spec β :=
   .mix_right _ fun h ↦ (ZFSet.mem_sdiff.mp h).2 hβ
 
 theorem second (hβ : β ∈ aleph2In M.carrier) (hl : IsLimitOrdinal β) :
-    SameStage (iteration hT hb) (choice hT hb).orders.spec (insert β β) := by
+    SameStage (iteration hT hb P) (choice hT hb).orders.spec (insert β β) := by
   have hm := (isLimitOrdinal_aleph2In (M := M.carrier)).2.2 _ hβ
   refine .mix_left _ (ZFSet.mem_sdiff.mpr ⟨ZFSet.mem_sep.mpr ⟨hm, pairStage_succ hl⟩, ?_⟩)
   exact fun h ↦ ZFSet.mem_irrefl _ ((ZFSet.mem_sep.mp h).2.2.2 _ (ZFSet.mem_insert _ _))
 
-theorem pic : AllPic (iteration hT hb) :=
+theorem pic : AllPic (iteration hT hb P) :=
   allPic_mix _ ((supplies_choice hT hb).mono fun _ _ h ↦ h.eligible.proper.1)
-    ((supplies_first hb).mono fun _ _ h ↦ h.2)
+    (P.supplies.mono fun _ _ h ↦ h.2)
 
 theorem small (hCH : CHIn M.carrier) :
     ∀ α (hα : α ∈ insert (aleph2In M.carrier) (aleph2In M.carrier)),
-      (csIterPoset M (iteration hT hb) hα).P ⊆ PartitionForcing.Small M.carrier :=
-  Iterand.small_conditions_of_stage _ ((pic hT hb).aleph2CC hCH)
-    (.mix _ (choice hT hb).orders.names_small (firstScheme.choice M hb).orders.names_small)
+      (csIterPoset M (iteration hT hb P) hα).P ⊆ PartitionForcing.Small M.carrier :=
+  Iterand.small_conditions_of_stage _ ((pic hT hb P).aleph2CC hCH)
+    (.mix _ (choice hT hb).orders.names_small P.rule.orders.names_small)
 
 /-- Each iterand is countably closed or is a coded copy of a point order satisfying
 the joint closure condition. -/
-theorem supplies : Supplies (iteration hT hb) fun N Q ↦
+theorem supplies : Supplies (iteration hT hb P) fun N Q ↦
     IsCountablyClosedIn N.carrier Q ∨
       ∃ A : Presentation Q, Joint N.carrier T A.R A.k A.I := by
   refine supplies_mix _ ((supplies_choice hT hb).mono ?_)
-    ((supplies_first hb).mono fun _ _ h ↦ .inl h.1)
+    (P.supplies.mono fun _ _ h ↦ .inl h.1)
   intro N Q h
   rcases h with h | h
   · exact .inr h

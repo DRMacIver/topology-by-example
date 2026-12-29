@@ -41,6 +41,31 @@ variable {M : CTM.{u}} {b R α β : ZFSet.{u}} (hb : b ∈ M.carrier)
     (β : ZFSet.{u}) : ZFSet.{u} :=
   val (upTo (S := S) β G) (aux b β (csIterP M S β))
 
+include hCH in
+/-- Any relation in the final model on the ground reals can be listed
+at a designated pair after any given stage. -/
+theorem occurs_final {site : ZFSet.{u} → Prop} (hpaired : PairBookOn M.carrier b site)
+    (hcc : HasAleph2CC M.carrier (full S)) (hsmall : (full S).P ⊆ PartitionForcing.Small M.carrier)
+    (hα : α ∈ aleph2In M.carrier) (hR : R ∈ (finalModel hG).carrier)
+    (hs : R ⊆ ZFSet.prod (realsIn M.carrier) (realsIn M.carrier)) :
+    ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ site β ∧ relationAt hb hG β = R ∧
+      relationAt hb hG (insert β β) = R := by
+  have hr := PartitionForcing.reals_small hCH
+  obtain ⟨τ, hτ, γ, hγ, hv⟩ := exists_late_name hcc
+    hsmall hG (SymmetricSystems.hered_prod hr hr) hR hs
+  obtain ⟨μ, hμ, hαμ, hγμ⟩ : ∃ μ ∈ aleph2In M.carrier, α ⊆ μ ∧ γ ⊆ μ := by
+    rcases (isOrdinal_aleph2In.mem hα).mem_or_subset (isOrdinal_aleph2In.mem hγ) with h | h
+    · exact ⟨γ, hγ, (isOrdinal_aleph2In.mem hγ).isTransitive _ h, fun _ h ↦ h⟩
+    exact ⟨α, hα, fun _ h ↦ h, h⟩
+  obtain ⟨β, hβ, hμβ, hl, he, he'⟩ := hpaired τ hτ μ hμ
+  have key (δ) (hδ : δ ∈ aleph2In M.carrier) (h : β ⊆ δ) (he : apply b δ = τ) :
+      relationAt hb hG δ = R := by
+    obtain ⟨hτn, ht⟩ := hv δ hδ (hγμ.trans (hμβ.trans h))
+    unfold relationAt
+    rw [aux_eq (he.symm ▸ hτn), he, ht]
+  exact ⟨β, hβ, hαμ.trans hμβ, hl, key β hβ (fun _ h ↦ h) he,
+    key _ (isLimitOrdinal_aleph2In.2.2 _ hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) he'⟩
+
 namespace Paired
 
 variable {hb}
@@ -59,21 +84,8 @@ theorem occurs (hα : α ∈ aleph2In M.carrier) (hR : R ∈ (stage hG hα).carr
     ∃ β ∈ aleph2In M.carrier, α ⊆ β ∧ P.site β ∧ relationAt hb hG β = R ∧
       relationAt hb hG (insert β β) = R := by
   rw [P.reals_stage hG hα] at hs
-  have hr := PartitionForcing.reals_small hCH
-  obtain ⟨τ, hτ, γ, hγ, hv⟩ := exists_late_name (P.stages hCH).aleph2CC
-    (P.small hCH _ _) hG (SymmetricSystems.hered_prod hr hr) (stage_subset hG hα hR) hs
-  obtain ⟨μ, hμ, hαμ, hγμ⟩ : ∃ μ ∈ aleph2In M.carrier, α ⊆ μ ∧ γ ⊆ μ := by
-    rcases (isOrdinal_aleph2In.mem hα).mem_or_subset (isOrdinal_aleph2In.mem hγ) with h | h
-    · exact ⟨γ, hγ, (isOrdinal_aleph2In.mem hγ).isTransitive _ h, fun _ h ↦ h⟩
-    exact ⟨α, hα, fun _ h ↦ h, h⟩
-  obtain ⟨β, hβ, hμβ, hl, he, he'⟩ := hpaired τ hτ μ hμ
-  have key (δ) (hδ : δ ∈ aleph2In M.carrier) (h : β ⊆ δ) (he : apply b δ = τ) :
-      relationAt hb hG δ = R := by
-    obtain ⟨hτn, ht⟩ := hv δ hδ (hγμ.trans (hμβ.trans h))
-    unfold relationAt
-    rw [aux_eq (he.symm ▸ hτn), he, ht]
-  exact ⟨β, hβ, hαμ.trans hμβ, hl, key β hβ (fun _ h ↦ h) he,
-    key _ (isLimitOrdinal_aleph2In.2.2 _ hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) he'⟩
+  exact occurs_final hb hCH hG hpaired (P.stages hCH).aleph2CC (P.small hCH _ _) hα
+    (stage_subset hG hα hR) hs
 
 end Paired
 

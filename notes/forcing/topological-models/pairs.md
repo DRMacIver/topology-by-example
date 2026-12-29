@@ -54,20 +54,20 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 6 | 6 | 6 | 6 | 6 | 8 | 6 | 6 | 16 | 8 | 6 | 6 | 12 |
-| N | 1 | — | 1 | 1 | 11 | ? | 8 | 8 | 1 | 1 | 1 | 1 | 1 | 2 |
-| K | ? | 13 | — | 13 | 11 | ? | 8 | 8 | 10 | 16 | 8 | 8 | 8 | 10 |
-| T | 3 | 3 | 3 | — | 3 | 3 | 8 | 3 | 3 | 9 | 8 | 5 | 3 | 3 |
+| L | — | 5 | 5 | 5 | 5 | 5 | 7 | 7 | 5 | 16 | 7 | 5 | 5 | 12 |
+| N | 1 | — | 1 | 1 | 11 | ? | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| K | ? | 13 | — | 13 | 11 | ? | 7 | 7 | 10 | 16 | 7 | 7 | 7 | 10 |
+| T | 3 | 3 | 3 | — | 3 | 3 | 7 | 3 | 3 | 8 | 7 | 6 | 3 | 3 |
 | A | 1 | 13 | 1 | 1 | — | ? | 14 | 10 | 1 | 1 | 1 | 1 | 1 | 2 |
-| B | 1 | 7 | 1 | 1 | 7 | — | 8 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| B | 1 | 9 | 1 | 1 | 9 | — | 7 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
 | J | 1 | 3 | 1 | 1 | 3 | 3 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
 | V | 1 | 4 | 1 | 1 | 4 | 4 | 15 | — | 1 | 1 | 1 | 1 | 1 | 2 |
-| I | 9 | 9 | 9 | ? | 9 | 9 | ? | 9 | — | 9 | 9 | 9 | 9 | 9 |
-| Hp | 3 | 3 | 3 | 4 | 3 | 3 | 8 | 3 | 3 | — | 8 | 4 | 3 | 3 |
+| I | 8 | 8 | 8 | ? | 8 | 8 | ? | 8 | — | 8 | 8 | 8 | 8 | 8 |
+| Hp | 3 | 3 | 3 | 4 | 3 | 3 | 7 | 3 | 3 | — | 7 | 4 | 3 | 3 |
 | F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | Y | — | 4 | 3 | 3 |
 | Mp | 2 | 3 | 2 | 2 | 3 | 3 | ? | 3 | 2 | 2 | 2 | — | 2 | 2 |
-| Al | 5 | 5 | 5 | 13 | 5 | 5 | 17 | 5 | 5 | 17 | 17 | 5 | — | 10 |
-| Tr | 1 | 4 | 1 | 1 | 4 | 4 | 8 | 8 | 1 | 1 | 1 | 1 | 1 | — |
+| Al | 6 | 6 | 6 | 13 | 6 | 6 | 17 | 6 | 6 | 17 | 17 | 6 | — | 10 |
+| Tr | 1 | 4 | 1 | 1 | 4 | 4 | 7 | 7 | 1 | 1 | 1 | 1 | 1 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
 
@@ -77,11 +77,11 @@ Each string uses the column order above. A question mark leaves that property un
 | 2 | `-+--++++---+--` | `TopologyByExample.Forcing.CompactPoints.exists_miller_ladder_points (realised_miller_noTree)` |
 | 3 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
 | 4 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
-| 5 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
-| 6 | `+-----+--++--?` | `TopologyByExample.Forcing.UniverseProfile.realised_random_martin_freeOrBounded (realised_random_martin)` |
-| 7 | `---+-++-?++--?` | `TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)` |
-| 8 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
-| 9 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| 5 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
+| 6 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
+| 7 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 8 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_gch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| 9 | `---+-++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
 | 10 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
 | 11 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
 | 12 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
@@ -96,7 +96,9 @@ large cardinal assumptions. To check an entry, look up its number. The
 string has a plus at the premise and a minus at the conclusion. For
 example, $L ⇒ N$ fails in a model with $L$ and $¬N$. That same model
 also refutes $L ⇒ K$. The [self-projecting tree](../../../lean/TopologyByExample/Forcing/SelfTree/Model.lean)
-provides a single model with $B$, $¬N$ and $¬A$.
+provides a single model with $B$, $¬N$ and $¬A$. The
+[thinning construction](conditional.md#b-without-a-under-gch) gives
+the same three signs with GCH.
 The [Dow compactum model](handoff.md#a-nonsequential-compactum-with-martins-axiom)
 refutes both $N ⇒ A$ and $K ⇒ A$. Martin's axiom at $\aleph_1$ gives $K$
 and $N$ there. The compactum is countably tight and fails to be sequential.

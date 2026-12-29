@@ -37,32 +37,34 @@ variable {M : CTM.{u}} {T : Space.{u}} {b : ZFSet.{u}}
 /-- Each preparation supplies a list with joint closure whenever the relation
 still has no free sequence after that stage. -/
 @[expose] def Prepares : Prop :=
-  ∀ {β} (hβ : β ∈ aleph2In M.carrier) {G} (hG : IsGeneric (before (iteration hT hb) hβ) G)
-    (A : Preparation ((csIterStageQ M (iteration hT hb) hβ).eval hG)),
+  ∀ {β} (hβ : β ∈ aleph2In M.carrier) {G}
+    (hG : IsGeneric (before (iteration hT hb (unrestricted hb)) hβ) G)
+    (A : Preparation ((csIterStageQ M (iteration hT hb (unrestricted hb)) hβ).eval hG)),
     CHIn (M.extend _ hG).carrier →
-    ∀ {H} (hH : IsGeneric ((csIterStageQ M (iteration hT hb) hβ).eval hG) H),
+    ∀ {H} (hH : IsGeneric ((csIterStageQ M (iteration hT hb (unrestricted hb)) hβ).eval hG) H),
       NoFree ((M.extend _ hG).extend _ hH).carrier A.R →
         ∃ k I, Prepared ((M.extend _ hG).extend _ hH).carrier A.R k I ∧
           Joint ((M.extend _ hG).extend _ hH).carrier T A.R k I
 
 /-- The two-step argument with the joint condition on the list and levels. -/
-def paired (h : Prepares hT hb) : Paired hb (iteration hT hb) where
+def paired (h : Prepares hT hb) :
+    Paired hb (iteration hT hb (unrestricted hb)) where
   test V _ := Joint V T
   site := IsLimitOrdinal
-  stages := (pic hT hb).chStages
-  small := small hT hb
-  noNew := noNew hT hb
-  first hβ hl := first hT hb (ZFSet.mem_sep.mpr ⟨hβ, hl⟩)
+  stages := (pic hT hb (unrestricted hb)).chStages
+  small := small hT hb (unrestricted hb)
+  noNew := noNew hT hb (unrestricted hb)
+  first hβ hl := first hT hb (unrestricted hb) (ZFSet.mem_sep.mpr ⟨hβ, hl⟩)
   prepare := h
   select := by
     intro β hβ hl hs G hG hcc hm h₁ R k I he E J hR
-    rw [(choice hT hb).orders.eval_of_sameStage (second hT hb hβ hl) hs hG]
+    rw [(choice hT hb).orders.eval_of_sameStage (second hT hb (unrestricted hb) hβ hl) hs hG]
     exact chosen hT hb (trans aleph2In_mem hs) _ rfl hcc hm hG h₁ he E J hR
 
 /-- Both principles follow in the last model, with CH. -/
 theorem last (hCH : CHIn M.carrier) (hbook : PairBook M.carrier b)
     (h : Prepares hT hb) {G : Set ZFSet.{u}}
-    (hG : IsGeneric (StageReflect.full (iteration hT hb)) G) :
+    (hG : IsGeneric (StageReflect.full (iteration hT hb (unrestricted hb))) G) :
     CHIn (finalModel hG).carrier ∧ SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
       SeqCompactPointsFullIn (finalModel hG).carrier := by
   let P := paired hT hb h

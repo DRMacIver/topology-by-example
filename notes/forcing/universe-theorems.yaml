@@ -202,6 +202,7 @@ rules:
 - {rule: 'LB => ~Tr', theorem: TopologyByExample.UniverseRules.LB_imp_not_Tr}
 - {rule: 'SR => J', theorem: TopologyByExample.UniversePrinciple.SR_imp_J}
 - {rule: 'SR, SZ => B', theorem: TopologyByExample.UniversePrinciple.SR_and_SZ_imp_B}
+- {rule: 'ST, J => B', theorem: TopologyByExample.UniverseRules.ST_and_J_imp_B}
 - {rule: 'Fp => F', theorem: TopologyByExample.UniversePrinciple.Fp_imp_F}
 - {rule: 'F, Hu => ~UC', theorem: TopologyByExample.UniverseRules.F_and_Hu_imp_not_UC}
 - {rule: '~UC => Hp', theorem: TopologyByExample.UniverseRules.not_UC_imp_Hp}
@@ -389,6 +390,7 @@ statements:
   SO: TopologyByExample.ExistsSubOstaszewskiSpace
   SP: TopologyByExample.ConeSpaces.SlalomProperty
   SQ: TopologyByExample.SeqCompactPointsFull
+  ST: 'TopologyByExample.Forcing.Tracked.Selections.Principle (Set.univ : Set ZFSet.{0})'
   HB: TopologyByExample.Alpha.HittingBelowBounding
   MT: TopologyByExample.MarkedTreePrinciple
   TI: TopologyByExample.ThinSetPrinciple
@@ -487,6 +489,7 @@ interpretations:
   SO: {predicate: SubOstaszewski.ExistsDenseSystemIn, proof: TopologyByExample.UniversePrinciple.denseSystem_imp_SO, forward: true}
   SP: {predicate: SlalomPropertyIn, proof: TopologyByExample.Forcing.slalomPropertyIn_univ_iff}
   SQ: {predicate: SeqCompactPointsFullIn, proof: TopologyByExample.Forcing.seqCompactPointsFullIn_univ_iff}
+  ST: {predicate: Tracked.Selections.Principle, proof: Iff.rfl}
   SU: {predicate: SelectivePseudointersectionsIn, proof: TopologyByExample.Forcing.selectivePseudointersectionsIn_univ_iff}
   TC: {predicate: TowerNumberEqContinuumIn, proof: TopologyByExample.Forcing.towerNumberEqContinuumIn_univ_iff}
   TF: {predicate: TowerFamily.LargeTowerFamilyIn, proof: TopologyByExample.Forcing.TowerFamily.largeTowerFamilyIn_univ}
@@ -719,6 +722,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, FP, SQ', project: gchProfile}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact, also: 'GCH, FP, SQ, ~N'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points, also: 'GCH, UL, PP, FP, SQ'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense, also: 'GCH, CD, ST'}
 - {theorem: TopologyByExample.Forcing.Tracked.exists_higher_noncompact, also: '~N, FP, SQ, TI, Hu, C2, ~X, R, ~Z, D, ~C, SH, US'}
 - {theorem: TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, RK, DP, WB, SE, ~UC', project: gchProfile}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}

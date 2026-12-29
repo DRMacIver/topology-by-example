@@ -58,7 +58,7 @@ theorem restores_of_covered (hA : A.T.Internal V) (h : T.Good V) (hl : A.Lifting
   intro W _ hsub ho hn hcl
   have ha : A.T.Internal W := ⟨hsub hA.k_mem, hsub hA.x_mem, hsub hA.r_mem,
     hsub hA.b_mem, hsub hA.tails_mem⟩
-  refine holds_of_close ha (hp W hsub ho hn) hl ?_ hcl ?_
+  refine holds_of_close ha (hp W hsub ho hn).toGood hl ?_ hcl ?_
   · rw [hj, hr]
     exact fun _ hJ ↦ exception_sub hJ
   · rw [hj] at hc ⊢

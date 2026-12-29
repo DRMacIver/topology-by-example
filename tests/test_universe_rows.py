@@ -707,7 +707,8 @@ def test_matrix_proofs(tables):
                 assert u.allows(target.items()) and not u.witnesses(target.items())
         if condition in ("CH", "GCH"):
             assert sub.names == ["N", "A", "B", "Hp", "F"]
-            assert Counter(sub.status.values()) == {"implied": 2, "refuted": 14, "undetermined": 4}
+            assert Counter(sub.status.values()) == {"implied": 2, "refuted": 15, "undetermined": 3}
+            assert sub.status["B", "A"] == "refuted"
             assert {pq for pq, status in sub.status.items() if status == "implied"} == {("A", "B"), ("F", "Hp")}
             if condition == "GCH":
                 out = StringIO()
@@ -941,6 +942,10 @@ def test_joint_families(tables):
                 Hp=False, F=False).items() <= lean.realised[ladders].items()
     assert set(lean.properties) <= lean.realised[ladders].keys()
     assert checks[ladders]["target"].count("∃") == checks[higher]["target"].count("∃") == 1
+    dense = prefix + "exists_gch_normal_dense"
+    assert dict(GCH=True, BN=True, CD=True, ST=True, J=True, A=False, N=False, B=True).items() <= (
+        lean.realised[dense].items())
+    assert checks[dense]["target"].count("∃") == 1
     for theorem, suffix in (("realised_all_large_borelGuessesMissed", ""),
                             ("exists_all_large_noTree_free", "_noTree")):
         key = f"TopologyByExample.Forcing.UniverseProfile.{theorem} (realised_all_large{suffix})"
@@ -1176,12 +1181,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17249, "checked": 122, "paper": 102,
-        "excluded": 3675, "undetermined": 2252,
+        "lean": 17259, "checked": 121, "paper": 102,
+        "excluded": 3675, "undetermined": 2243,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 849
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 728
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 840
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 719
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1324,9 +1329,9 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 21, 3: 313}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 21, 3: 267}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 1, 3: 3}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 1, 3: 2}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
     former = Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111")
@@ -1382,7 +1387,11 @@ def test_universe_functions(tables):
                Equation("N", ("O", "B", "F"), "00100011")):
         assert eq not in partial
         assert not checked.fits([eq], tracked)
-    assert [len(g) for g in checked.largest(candidates)] == [4, 4]
+    dense = "TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense"
+    law_b = Equation("B", ("X", "T", "A"), "0111--01")
+    assert law_b not in partial
+    assert not checked.fits([law_b], dense)
+    assert [len(g) for g in checked.largest(candidates)] == [3, 3]
     # The self-projecting tree rules out K = B ∧ Hp while realising B with ¬O.
     key = "TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)"
     assert not checked.fits([Equation("K", ("B", "Hp"), "0001")], key)
@@ -1394,7 +1403,7 @@ def test_universe_functions(tables):
                             "TopologyByExample.Forcing.Tall.exists_filling_columns "
                             "(realised_largeTowerNumber_noTree)")
     groups = search.largest(candidates)
-    assert [len(g) for g in groups] == [4, 4]
+    assert [len(g) for g in groups] == [3, 3]
     assert {next(iter(set(candidates) - set(g))) for g in groups} == {
         Equation("K", ("L", "B"), "0001"), Equation("T", ("X", "B", "V"), "00101-1-"),
     }
