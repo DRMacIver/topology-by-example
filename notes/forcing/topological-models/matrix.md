@@ -3,10 +3,10 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 389 pairs of opposite witnesses settle 988 questions
+The 599 forced answers and 391 pairs of opposite witnesses settle 990 questions
 without large cardinals. Assuming a supercompact cardinal gives the remaining
 sign of A with a large tower number and a Souslin tree, bringing the total
-to 989. Signs in different columns can come from different extensions.
+to 991. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -30,8 +30,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 72 | 0 |
 | `realised_all_large` | `----+++++----` | N | N | N | ± | N | ± | Y | ± | − | ± | ± | − | − | ± | 240 | 0 |
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | ± | ± | ± | Y | ± | − | + | ± | − | − | ± | 2880 | 0 |
-| `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | + | ? | − | N | N | − | − | + | 560 | 0 |
-| `realised_tower_qset_noTree` | `----++++---+-` | ± | ± | ± | − | ± | ± | + | ? | ? | − | N | − | − | + | 4480 | 0 |
+| `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | ± | ? | − | N | N | − | − | + | 560 | 0 |
+| `realised_tower_qset_noTree` | `----++++---+-` | ± | ± | ± | − | ± | ± | ± | ? | ? | − | N | − | − | + | 4480 | 0 |
 | `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | + | ± | ± | Y | ± | + | Y | N | ? | + | ± | − | − | + | 792 | 0 |
 | `realised_capture_power` | `-+--++-++----` | N | N | N | Y | N | ? | Y | N | ? | + | + | − | − | − | 72 | 0 |
 | `realised_capture_power_noTree` | `-+--++-++--+-` | ? | ? | ? | Y | ? | ? | Y | N | ? | ? | ? | − | − | − | 792 | 0 |

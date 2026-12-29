@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 390 | Two models of the same exact profile with opposite signs |
-| One sign known | 275 | A model for just one sign |
+| Independent | 392 | Two models of the same exact profile with opposite signs |
+| One sign known | 273 | A model for just one sign |
 | Neither sign known | 150 | No witness recorded for either sign |
 
-Of the **989 of 1,414** questions settled here, 988 have answers without a
+Of the **991 of 1,414** questions settled here, 990 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
 The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 425 gaps are. A fresh model in a column with one sign known
+show where the 423 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 225 prime implicates on the
@@ -59,6 +59,9 @@ A [different iteration](free-qset.md) gives $L$ in `realised_hechler_qset_noTree
 where the covered node construction gives $¬L$. The [moving branch](orbit.md)
 gives $L$ with $¬A$ in `realised_tower_qset_noTree`. Again the covered node
 construction gives $¬L$ in that profile.
+[Labelled towers](labelled-towers.md) give $¬J$ at the same cardinal values
+with either choice of the Souslin hypothesis. In the absence of Souslin
+trees they also give $L$, witnessing $¬C,L,¬J$ in a single extension.
 
 ## Reproduce the calculation
 
@@ -86,8 +89,8 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 105 interpretation claims, 343 signed
-rules and 1,085 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 106 interpretation claims, 344 signed
+rules and 1,087 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See

@@ -114,10 +114,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 989 of the 1,414 questions.
-Of these, 599 follow from the rules and 390 have models of both signs. The
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 991 of the 1,414 questions.
+Of these, 599 follow from the rules and 392 have models of both signs. The
 positive witness for A with large tower number and a Souslin tree uses a supercompact
-cardinal. The other 988 answers need none. Including drafts checked by a second reader gives 997.
+cardinal. The other 990 answers need none. Including drafts checked by a second reader gives 999.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
@@ -132,7 +132,7 @@ gives $K ∧ L ⇒ B$ when $2^{\aleph_1}>\mathfrak c$.
 The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,276
 refutations from the Lean results, leaving 43 gaps up to contraposition.
 Of these, 37 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 853 unwitnessed, allowed triples with every pair witnessed, including drafts.
+leaves 852 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
@@ -170,7 +170,10 @@ give a complete assignment with Tr, F and ¬B.
 gives B with ¬J under Martin's axiom.
 A [moving list of reals](forcing/topological-models/orbit.md) gives $L$ with $¬A$ in
 `realised_tower_qset_noTree`, with an uncountable $Q$-set and $𝔱=ℵ₁<𝔰=𝔠=ℵ₂$.
-For 275 of the remaining questions one sign is witnessed. For 150 neither sign is known.
+[Labelled towers](forcing/topological-models/labelled-towers.md) give $¬J$ in both
+tower profiles with an uncountable $Q$-set and large splitting number. The model
+with no Souslin trees also gives $L$.
+For 273 of the remaining questions one sign is witnessed. For 150 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces
