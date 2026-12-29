@@ -90096,8 +90096,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37",
-      "axioms_or_forcing_note": "ZFC problem; known when Y is metrizable (Gutev-Ohta).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37).",
+      "axioms_or_forcing_note": "Proved in ZFC for stratifiable Y.",
+      "status_notes": "Yes in ZFC. Together with TBE-OP-3071 and the stronger unrestricted extension result there, this makes bounded extension, unrestricted extension and majorization equivalent on the product under the stated hypotheses.",
       "rank": 3070,
       "id": "TBE-OP-3070"
     },
