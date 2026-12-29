@@ -45101,8 +45101,8 @@
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.5, p. 462",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "axioms_or_forcing_note": "CH suffices for existence.",
+      "status_notes": "Half solved: such a space exists under CH, and it can be chosen Fréchet–Urysohn. Existence in ZFC remains open. The source attributes the question to Arhangel'skii (1998b).",
       "rank": 1474,
       "id": "TBE-OP-1474"
     },
