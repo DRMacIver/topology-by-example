@@ -15,8 +15,8 @@ Consolidated from 6 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
-The crossing arguments were refactored by Codex (OpenAI's AI model) working under the
-direction of David R. MacIver.
+The crossing and triod arguments were refactored by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 -- Source: DoubleMidset/Centers.lean
@@ -2122,20 +2122,20 @@ theorem uses_of_same (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) {e v :
 theorem sign_tip_leg (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) {a v : T} (ha : IsTip a)
     {κ : ℝ → T} (hκ : IsEdgeParam κ) (hκ0 : κ 0 = v) {tp tq : ℝ} (h0 : 0 ≤ tp) (h1 : tp < tq)
     (h2 : tq ≤ 1) : sgnf (κ tp) (κ tq) a < 0 ↔ ¬ dist a (κ 1) < dist a v := by
-  have hI1 : tp ∈ Icc (0 : ℝ) 1 := ⟨h0, by linarith⟩
-  have hI2 : tq ∈ Icc (0 : ℝ) 1 := ⟨by linarith, h2⟩
+  have hI1 : tp ∈ Icc (0 : ℝ) 1 := ⟨h0, h1.le.trans h2⟩
+  have hI2 : tq ∈ Icc (0 : ℝ) 1 := ⟨h0.trans h1.le, h2⟩
   change dist a (κ tp) - dist a (κ tq) < 0 ↔ _
   rcases tip_strictMono hT hDMP hbr ha hκ with hm | hm
   · have := hm hI1 hI2 h1
     have h01 : dist a (κ 0) < dist a (κ 1) := hm ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩
       zero_lt_one
     rw [hκ0] at h01
-    exact ⟨fun _ => not_lt.2 h01.le, fun _ => by linarith⟩
+    exact ⟨fun _ => not_lt.2 h01.le, fun _ => sub_neg.mpr this⟩
   · have := hm hI1 hI2 h1
     have h01 : dist a (κ 1) < dist a (κ 0) := hm ⟨le_rfl, zero_le_one⟩ ⟨zero_le_one, le_rfl⟩
       zero_lt_one
     rw [hκ0] at h01
-    exact ⟨fun h => by linarith, fun h => absurd h01 h⟩
+    exact ⟨fun h => absurd (sub_neg.mp h).le this.not_ge, fun h => absurd h01 h⟩
 
 omit [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T]
   [Nontrivial T] hT [MetricSpace T] in
@@ -2273,24 +2273,21 @@ theorem not_hasDMP_of_branched (hbr : ∃ v : T, IsBranchPoint v) : ¬ HasDMP T 
     have hφc : Continuous φ := continuous_const.dist hκ.arc.1
     have hφ0 : φ 0 = 0 := by simp only [φ, hκ0, dist_self]
     have hφ1 : 0 < φ 1 := dist_pos.2 (by rw [← hκ0]; exact hκ.arc.ne)
-    obtain ⟨tp, htp, hp⟩ := intermediate_value_Ioo zero_le_one hφc.continuousOn
-      (show φ 1 / 3 ∈ Ioo (φ 0) (φ 1) by rw [hφ0]; constructor <;> linarith)
+    obtain ⟨r, h0r, hr1⟩ := exists_between (hφ0.trans_lt hφ1)
+    obtain ⟨s, hrs, hs1⟩ := exists_between hr1
+    obtain ⟨tp, htp, hp⟩ :=
+      intermediate_value_Ioo zero_le_one hφc.continuousOn (show r ∈ Ioo (φ 0) (φ 1) from ⟨h0r, hr1⟩)
     obtain ⟨tq, htq, hq⟩ := intermediate_value_Ioo zero_le_one hφc.continuousOn
-      (show 2 * φ 1 / 3 ∈ Ioo (φ 0) (φ 1) by rw [hφ0]; constructor <;> linarith)
+      (show s ∈ Ioo (φ 0) (φ 1) from ⟨h0r.trans hrs, hs1⟩)
+    have hvpq : φ tp < φ tq := hp.trans_lt (hrs.trans_eq hq.symm)
     have hmono : MonotoneOn φ (Icc 0 1) := lemma_4_3 hT.noSCC hD2 hv hκ.arc hκ0
-    have hpq : tp < tq := by
-      by_contra hc; push Not at hc
-      have := hmono (Ioo_subset_Icc_self htq) (Ioo_subset_Icc_self htp) hc
-      simp only [φ] at hp hq this; linarith
-    have hvpq : dist v (κ tp) < dist v (κ tq) := by
-      have h1 : φ tp = φ 1 / 3 := hp
-      have h2 : φ tq = 2 * φ 1 / 3 := hq
-      change φ tp < φ tq; rw [h1, h2]; linarith
+    have hpq : tp < tq := lt_of_not_ge fun h =>
+      hvpq.not_ge (hmono (Ioo_subset_Icc_self htq) (Ioo_subset_Icc_self htp) h)
     obtain ⟨-, heven⟩ := column_even hT hDMP hbr hB hκ hκ0 htp.1 hpq htq.2 hvpq
     unfold oddCount at heven
     rw [hOdd, hset] at heven
     have hP := count_four (hvt hcj) (hvt ha) (hvt hb) hca hcb hab
-      (fun u => sgnf (κ tp) (κ tq) u < 0) (by change dist v (κ tp) - dist v (κ tq) < 0; linarith)
+      (fun u => sgnf (κ tp) (κ tq) u < 0) (sub_neg.mpr hvpq)
       (by
         show ¬ sgnf (κ tp) (κ tq) cj < 0
         rw [sign_tip_leg hT hDMP hbr hcj hκ hκ0 htp.1.le hpq htq.2.le, hκ1, dist_self,
@@ -2299,12 +2296,12 @@ theorem not_hasDMP_of_branched (hbr : ∃ v : T, IsBranchPoint v) : ¬ HasDMP T 
       heven
     rw [sign_tip_leg hT hDMP hbr ha hκ hκ0 htp.1.le hpq htq.2.le,
       sign_tip_leg hT hDMP hbr hb hκ hκ0 htp.1.le hpq htq.2.le, hκ1, not_not] at hP
-    tauto
+    exact not_not.symm.trans (not_congr hP)
   have col1 := hcolumn hκ₁ hκ₁0 hκ₁1 ht₁ ht₂ ht₃ hc12 hc13 hc23 rfl
-  have col2 := hcolumn hκ₂ hκ₂0 hκ₂1 ht₂ ht₁ ht₃ hc12.symm hc23 hc13 (by
-    ext u; simp only [mem_insert_iff, mem_singleton_iff]; tauto)
-  have col3 := hcolumn hκ₃ hκ₃0 hκ₃1 ht₃ ht₁ ht₂ hc13.symm hc23.symm hc12 (by
-    ext u; simp only [mem_insert_iff, mem_singleton_iff]; tauto)
+  have col2 := hcolumn hκ₂ hκ₂0 hκ₂1 ht₂ ht₁ ht₃ hc12.symm hc23 hc13
+    (by rw [Set.insert_comm c₁ c₂])
+  have col3 := hcolumn hκ₃ hκ₃0 hκ₃1 ht₃ ht₁ ht₂ hc13.symm hc23.symm hc12
+    (by rw [pair_comm c₂ c₃, Set.insert_comm c₁ c₃])
   -- rows: no tip has three `↓`
   have hne₁₂ : κ₁ '' Icc 0 1 ≠ κ₂ '' Icc 0 1 := by rw [hκℓ₁, hκℓ₂]; exact h12
   have hne₁₃ : κ₁ '' Icc 0 1 ≠ κ₃ '' Icc 0 1 := by rw [hκℓ₁, hκℓ₃]; exact h13
@@ -2317,30 +2314,11 @@ theorem not_hasDMP_of_branched (hbr : ∃ v : T, IsBranchPoint v) : ¬ HasDMP T 
   have row3 := row ht₃ ht₁ hc13.symm
   have diag : ∀ {c : T}, IsTip c → dist c c < dist c v := by
     intro c hc; rw [dist_self]; exact dist_pos.2 (hvt hc).symm
-  -- strictness of `↑`
-  have strict : ∀ {c c' : T} {κ : ℝ → T}, IsTip c → IsEdgeParam κ → κ 0 = v → κ 1 = c' →
-      ¬ dist c c' < dist c v → dist c v < dist c c' := by
-    intro c c' κ hc hκ hκ0 hκ1 h
-    rcases lt_or_eq_of_le (not_lt.1 h) with h' | h'
-    · exact h'
-    · exfalso
-      have hinj := prop_8_2_a hT hDMP hbr hc (hκ.isEdge hT)
-      have := hinj ⟨0, ⟨le_rfl, zero_le_one⟩, rfl⟩ ⟨1, ⟨zero_le_one, le_rfl⟩, rfl⟩
-        (by rw [hκ0, hκ1]; exact h')
-      exact hκ.arc.ne this
-  have s12 := fun h => strict ht₁ hκ₂ hκ₂0 hκ₂1 h
-  have s13 := fun h => strict ht₁ hκ₃ hκ₃0 hκ₃1 h
-  have s21 := fun h => strict ht₂ hκ₁ hκ₁0 hκ₁1 h
-  have s23 := fun h => strict ht₂ hκ₃ hκ₃0 hκ₃1 h
-  have s31 := fun h => strict ht₃ hκ₁ hκ₁0 hκ₁1 h
-  have s32 := fun h => strict ht₃ hκ₂ hκ₂0 hκ₂1 h
-  have d12 := dist_comm c₁ c₂
-  have d13 := dist_comm c₁ c₃
-  have d23 := dist_comm c₂ c₃
-  have dv1 := dist_comm c₁ v
-  have dv2 := dist_comm c₂ v
-  have dv3 := dist_comm c₃ v
-  -- (iii) the cycle
+  -- An asymmetric comparison orders the distances to the center.
+  have closer {a b : T} (hab : dist a b < dist a v) (hba : ¬ dist b a < dist b v) :
+      dist b v < dist a v :=
+    (not_lt.mp hba).trans_lt ((dist_comm b a).trans_lt hab)
+  -- Either orientation of the cycle would give a strict cycle of real numbers.
   by_cases D21 : dist c₂ c₁ < dist c₂ v
   · have nD31 : ¬ dist c₃ c₁ < dist c₃ v := col1.1 D21
     have nD23 : ¬ dist c₂ c₃ < dist c₂ v := fun h => row2 ⟨D21, diag ht₂, h⟩
@@ -2348,13 +2326,13 @@ theorem not_hasDMP_of_branched (hbr : ∃ v : T, IsBranchPoint v) : ¬ HasDMP T 
     have nD12 : ¬ dist c₁ c₂ < dist c₁ v := fun h => row1 ⟨diag ht₁, h, D13⟩
     have D32 : dist c₃ c₂ < dist c₃ v := by
       by_contra h; exact nD12 (col2.2 h)
-    linarith [s12 nD12, s31 nD31, s23 nD23]
+    exact (closer D21 nD12).asymm ((closer D32 nD23).trans (closer D13 nD31))
   · have D31 : dist c₃ c₁ < dist c₃ v := by by_contra h; exact D21 (col1.2 h)
     have nD32 : ¬ dist c₃ c₂ < dist c₃ v := fun h => row3 ⟨D31, h, diag ht₃⟩
     have D12 : dist c₁ c₂ < dist c₁ v := col2.2 nD32
     have nD13 : ¬ dist c₁ c₃ < dist c₁ v := fun h => row1 ⟨diag ht₁, D12, h⟩
     have D23 : dist c₂ c₃ < dist c₂ v := by by_contra h; exact nD13 (col3.2 h)
-    linarith [s21 D21, s13 nD13, s32 nD32]
+    exact (closer D31 nD13).asymm ((closer D23 nD32).trans (closer D12 D21))
 
 end TopologyByExample.DoubleMidset
 
