@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3794
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRanked.op3794_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Take the one-point compactification of the Jakovlev space for TBE-OP-2126. A closed subset
+  is compact exactly when its ranks are bounded. For bounded ranks the top layer is finite,
+  since an infinite subset would have an accumulation point of higher rank. Remove compact
+  open neighbourhoods of that layer and induct. Thus the tails of the rank function together
+  with infinity give a countable weak base at infinity. The compactum has cardinality
+  greater than the continuum under CH. The ZFC question remains open.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2689
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParitySemi.op2689_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The CH space for TBE-OP-2540 has symmetric neighbourhood bases. For each closed set take
+  the union of the interiors of the nth neighbourhoods at its points. Every outside point
+  has a basic neighbourhood missing the set. Symmetry therefore excludes that point from the
+  corresponding union. This gives the required semi-stratification while retaining
+  Lindelöfness and uncountable net weight. The ZFC question remains open.
