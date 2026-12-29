@@ -84587,7 +84587,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 16, p. 392",
       "axioms_or_forcing_note": "Equivalent to asking whether every abelian group embeds as a direct summand into an abelian group in class C.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes under CH for groups of arbitrary size. One can take the complementary factor to be a direct sum of copies of ℚ × ℚ/ℤ. The ZFC question remains open.",
       "rank": 2875,
       "id": "TBE-OP-2875"
     },
