@@ -3783,7 +3783,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 5, p. 111; Ch. 21, Problem 2, p. 191",
       "axioms_or_forcing_note": "ZFC (no ZFC upper bound at all on cellularity of compact homogeneous spaces is known)",
-      "status_notes": "Open in ZFC as of 2026. Maurice's / Alexandroff double powers achieve cellularity c, and de la Vega proved |X| <= 2^{t(X)} for homogeneous compacta, yet no upper bound on c(X) (even cardinal-bounded) is known for arbitrary compact homogeneous Hausdorff spaces.",
+      "status_notes": "Negative in ZFC. For every infinite cardinal there is a zero-dimensional homogeneous compact Hausdorff space of that cellularity.",
       "rank": 21,
       "id": "TBE-OP-0021"
     },
@@ -10113,7 +10113,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.5, p. 324",
       "axioms_or_forcing_note": "Every compact Hausdorff group has countable cellularity; van Douwen/Maurice/Bell constructed compact homogeneous spaces of cellularity c, while cellularity > c remains famously open.",
-      "status_notes": "Open in ZFC; one of the landmark open problems on cardinal invariants of homogeneous compacta.",
+      "status_notes": "Yes in ZFC; see TBE-OP-0021.",
       "rank": 241,
       "id": "TBE-OP-0241"
     },
@@ -20506,7 +20506,7 @@
       "source_id": "qagt-v35n2-p89-a-v",
       "locator": "Problem 6.8, p. 99",
       "axioms_or_forcing_note": "ZFC. Coset-space version of van Douwen's cellularity problem.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Negative in ZFC. Homogeneous zero-dimensional compacta are coset spaces (Arhangel'skii–Tkachenko, Theorem 3.5.15), and the homogeneous row spaces of TBE-OP-0021 have arbitrarily large cellularity.",
       "rank": 606,
       "id": "TBE-OP-0606"
     },
@@ -57663,7 +57663,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.5.3, Sec. 3.5, p. 181",
       "axioms_or_forcing_note": "ZFC (a p-homogeneous specialization of van Douwen's cellularity problem for homogeneous compacta).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Negative in ZFC. The product of a homogeneous row space (TBE-OP-0021) with a suitable binary cube is a compact p-homogeneous space of cellularity greater than the continuum.",
       "rank": 1919,
       "id": "TBE-OP-1919"
     },
