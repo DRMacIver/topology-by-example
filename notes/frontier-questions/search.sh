@@ -4,7 +4,8 @@
 # To construct the graph, build the release binary and use the following stages.
 #   inputs prepare mine rank combine sweep shortlist screen
 #   wide-mine wide-rank wide-combine wide-sweep wide-shortlist wide-screen
-#   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen merge dag
+#   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen
+#   balance-mine balance-rank balance-combine balance-sweep balance-shortlist balance-screen merge dag
 # Insert first-width after screen to check the first graph separately.
 set -euo pipefail
 
@@ -171,12 +172,44 @@ for stage in "$@"; do
                 --deep-query --query-timeout-ms 0 --out "$work/plus-reserve.bin" \
                 --summary-out "$work/plus-screen.json"
             ;;
+        balance-mine)
+            mine_batch balance-four 4 --anchors "$A4_BALANCE"
+            mine_batch balance-five 5 --anchor-pairs "$A5_BALANCE"
+            mine_batch balance-six 6 --anchor-triples "$A6_BALANCE"
+            ;;
+        balance-rank)
+            for label in balance-four balance-five balance-six; do
+                echo "Ranking $label"
+                "$bin" filter-mined "${pool[@]}" --mined "$work/mined/$label.bin" \
+                    --exclude-mined "$work/combined.bin,$work/wide.bin,$work/plus.bin" --zero-compat-cov 340 \
+                    --dedup-closures "${model[@]}" "${holdout[@]}" --limit 30000 \
+                    --property-cap 2300 --pair-cap 300 --out "$work/ranked/$label.bin"
+            done
+            ;;
+        balance-combine)
+            combine "$work/balance.bin" balance-four balance-five balance-six
+            ;;
+        balance-sweep)
+            "$bin" sweep-mined "${inputs[@]}" --mined "$work/balance.bin" \
+                --out-dir "$work/unhit-balance"
+            ;;
+        balance-shortlist)
+            "$bin" filter-mined "${pool[@]}" --mined "$work/unhit-balance/balance.bin" \
+                --dedup-closures "${model[@]}" "${holdout[@]}" --limit 20000 \
+                --property-cap 1250 --pair-cap 160 --out "$work/balance-short.bin"
+            ;;
+        balance-screen)
+            (cd "$work" && sha256sum --check -) < "$here/balance-shortlist.sha256"
+            "$bin" screen "${inputs[@]}" --mined "$work/balance-short.bin" --skip-op-sweep \
+                --deep-query --query-timeout-ms 0 --out "$work/balance-reserve.bin" \
+                --summary-out "$work/balance-screen.json"
+            ;;
         merge)
-            "$bin" merge-reserves --reserves "$work/reserve.bin,$work/wide-reserve.bin,$work/plus-reserve.bin" \
-                --out "$work/complete.bin" --summary-out "$work/complete.json"
+            "$bin" merge-reserves --reserves "$work/reserve.bin,$work/wide-reserve.bin,$work/plus-reserve.bin,$work/balance-reserve.bin" \
+                --out "$work/all-reserves.bin" --summary-out "$work/all-reserves.json"
             ;;
         dag)
-            "$bin" dag "${inputs[@]}" --reserve "$work/complete.bin" --out "$work/complete-dag.bin"
+            "$bin" dag "${inputs[@]}" --reserve "$work/all-reserves.bin" --out "$work/all-reserves-dag.bin"
             ;;
         *)
             echo "Unknown stage $stage" >&2
