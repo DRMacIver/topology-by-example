@@ -75,7 +75,7 @@ private theorem uniform_embeds : Uniform.{u} fun V _ ρ ↦ Embeds V (ρ 0) (ρ 
     exact h _ hα _ hx _ hβ _ hy h1 h2
   · exact fun e ↦ ⟨e.sub, e.func, fun _ _ _ _ _ _ _ _ ↦ e.step, e.above⟩
 
-private theorem uniform_covers : Uniform.{u} fun V _ ρ ↦ Covers V (ρ 0) (ρ 1) (ρ 2) := by
+theorem uniform_covers : Uniform.{u} fun V _ ρ ↦ Covers V (ρ 0) (ρ 1) (ρ 2) := by
   unfold Covers
   uform_auto [uniform_thin, uniform_embeds]
 

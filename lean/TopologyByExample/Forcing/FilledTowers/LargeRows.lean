@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FilledTowers.Profiles
 public import TopologyByExample.Forcing.FilledTowers.TraceEndpoint
+public import TopologyByExample.Forcing.TowerQSet.Book
 import TopologyByExample.Forcing.Constructible.Consequences
 import TopologyByExample.Forcing.FilledTowers.Schedule
 import TopologyByExample.Forcing.HechlerSouslin.Model
@@ -44,13 +45,13 @@ namespace MixedTower
 
 variable {M : CTM.{u}} {B : Book M}
 
-private noncomputable abbrev fullSections (M : CTM.{u}) :=
+noncomputable abbrev fullSections (M : CTM.{u}) :=
   ZFSet.prod (aleph1In M.carrier) ZFSet.omega
 
-private theorem fullSections_mem : fullSections M ∈ M.carrier :=
+theorem fullSections_mem : fullSections M ∈ M.carrier :=
   prod_mem aleph1In_mem omega_mem
 
-private theorem large_of_cofinal (hCH : CHIn M.carrier)
+theorem large_of_cofinal (hCH : CHIn M.carrier)
     (hh : ∀ γ ∈ aleph2In M.carrier, ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, γ ∈ β ∧
       Hechler.AlwaysCopy M B.mem B.func (apply B.f β) hβ)
     (hp : ∀ γ ∈ aleph2In M.carrier, ∃ β, ∃ hβ : β ∈ aleph2In M.carrier, γ ∈ β ∧

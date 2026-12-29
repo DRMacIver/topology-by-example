@@ -58,8 +58,13 @@ private theorem Lists.table (h : Lists M D) (hf : F ∈ fsNicePreorders M.carrie
     obtain ⟨p, hp, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hp, hy⟩
 
-theorem Follows.companions (h : Follows B Φ D J a) (hl : Lists M D)
-    (hj : ∀ γ ∈ aleph2In M.carrier, ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply J α ≠ ∅) :
+/-- It suffices to treat all the current decision tables at cofinally many stages. -/
+theorem Lists.companions (hl : Lists M D)
+    (hj : ∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
+      ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hα)) G,
+        ∃ U, Thin (M.extend _ hg).carrier U ∧
+          Covers (M.extend _ hg).carrier (apply D α) (genericSet (B.poset (B.index_lt hα)) G) U ∧
+          (U = ∅ ∨ Uses (M.extend _ hg).carrier U (B.rel hα G))) :
     B.SchedulesCompanions Carries := by
   intro F hf γ hγ
   obtain ⟨x, hx, δ, hδ, hs⟩ := hl.table hf
@@ -68,11 +73,20 @@ theorem Follows.companions (h : Follows B Φ D J a) (hl : Lists M D)
   have ht {ξ} (hξ : ξ ∈ aleph2In M.carrier) (hs : ξ ⊆ β) : ξ ∈ α :=
     (isOrdinal_aleph2In.mem hξ).mem_of_subset_of_mem (isOrdinal_aleph2In.mem hα) hs hβα
   refine ⟨α, hα, ht hγ hγβ, fun G hg hS ↦ ?_⟩
-  obtain ⟨he, -⟩ | ⟨-, U, -, hu, hc, hr⟩ := h α hα G hg
-  · exact (hαj he).elim
-  refine ⟨U, hu, hr.imp_left (·.1), hc x (hs α hα (ht hδ hδβ)) _ hS.mem ?_ hS⟩
+  obtain ⟨U, hu, hc, hr⟩ := hαj G hg
+  refine ⟨U, hu, hr, hc x (hs α hα (ht hδ hδβ)) _ hS.mem ?_ hS⟩
   rw [B.aleph1_stage (B.index_lt hα) hg]
   exact fun a ha b hb ↦ hx _ a b ha hb
+
+theorem Follows.companions (h : Follows B Φ D J a) (hl : Lists M D)
+    (hj : ∀ γ ∈ aleph2In M.carrier, ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply J α ≠ ∅) :
+    B.SchedulesCompanions Carries := by
+  refine hl.companions fun γ hγ ↦ ?_
+  obtain ⟨α, hα, hγα, hαj⟩ := hj γ hγ
+  refine ⟨α, hα, hγα, fun G hg ↦ ?_⟩
+  obtain ⟨he, -⟩ | ⟨-, U, -, hu, hc, hr⟩ := h α hα G hg
+  · exact (hαj he).elim
+  exact ⟨U, hu, hc, hr.imp_left (·.1)⟩
 
 theorem Follows.default (h : Follows B Φ D J a)
     {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (he : apply J α = ∅) :

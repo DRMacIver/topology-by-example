@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.FreeBook
 
 open TransitiveModel FreePoset
 
-private theorem freeOrBounded {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+theorem freeOrBounded {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
     (hB : B.SchedulesCompanions Carries) (hgood : ∀ α ∈ aleph2In M.carrier, B.Good α)
     (hG : IsGeneric (B.poset B.index_top) G) : FreeOrBoundedIn (M.extend _ hG).carrier := by
   have h1 := B.aleph1_stage B.index_top hG
