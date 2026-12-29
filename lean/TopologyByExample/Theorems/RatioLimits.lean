@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.RatioCompact
 public import TopologyByExample.Theorems.RatioCover
 public import TopologyByExample.Theorems.CoherentLimits
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 
 /-!
 # Ultrafilter limits in the quotient of words with bounded ratios
@@ -104,16 +105,6 @@ theorem locallyCompact : LocallyCompactSpace (Space G) := by
 /-- Quasi-sobriety descends along the covering charts. -/
 theorem quasiSober : QuasiSober (Space G) := by
   have : QuasiSober (Total G) := total_quasiSober
-  have hq := quotient_covering (G := G)
-  let e := hq.isLocalHomeomorph.localInverseAt
-  have hc : ⋃ x, (e x).source = univ := by
-    apply eq_univ_of_forall
-    intro y
-    obtain ⟨x, rfl⟩ := hq.surjective y
-    exact mem_iUnion.mpr ⟨x, hq.isLocalHomeomorph.apply_self_mem_localInverseAt_source⟩
-  apply (IsOpenCover.of_sets (fun x ↦ (e x).open_source) hc).quasiSober_iff_forall.mpr
-  intro x
-  have : QuasiSober (e x).target := (e x).open_target.isOpenEmbedding_subtypeVal.quasiSober
-  exact (e x).toHomeomorphSourceTarget.isOpenEmbedding.quasiSober
+  exact quotient_covering.isLocalHomeomorph.quasiSober quotient_covering.surjective
 
 end TopologyByExample.RatioBlocks

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.StageCover
 public import TopologyByExample.Theorems.Metacompactness
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import TopologyByExample.Theorems.PartialGroup
 import TopologyByExample.Theorems.PartialSober
 import TopologyByExample.Theorems.CoveringClosures
@@ -82,11 +83,7 @@ theorem alexandrov : AlexandrovDiscrete (Space G) :=
 /-- The open charts of the quotient are T₀. -/
 theorem t0 : T0Space (Space G) := by
   have : T0Space (Total G) := total_t0
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨a, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, ha, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph a
-  exact ⟨e.target, he.symm ▸ e.map_source ha, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+  exact quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 /-- Every specialisation of an orbit lifts to a specialisation of a given representative. -/
 theorem finite_closure (x : Space G) : (closure {x}).Finite := by
