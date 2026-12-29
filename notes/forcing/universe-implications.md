@@ -527,8 +527,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,082 [joint records](universe-theorems.yaml).
-These 1,183 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,083 [joint records](universe-theorems.yaml).
+These 1,184 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -536,8 +536,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,220 records. The two draft levels
-bring it to 1,909 and 1,993 respectively. All are kept separate from
+for named models, bringing the total to 1,221 records. The two draft levels
+bring it to 1,910 and 1,994 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

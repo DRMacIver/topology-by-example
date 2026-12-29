@@ -390,4 +390,23 @@ The two filters give the same three relations and hence the same
 infinite set of levels. Their rows are eventually complementary,
 contradicting the forced omission.
 
+### The two choices of bounding number
+
+We can keep $L,¬A,¬B,¬N$ with $\mathfrak s=\mathfrak b=\aleph_1$.
+In the finite support iteration replace the Hechler stages by the
+[forcing of sequences avoiding narrow sets](../../../lean/TopologyByExample/Forcing/FreeNarrow/Iteration.lean).
+These stages still give $\operatorname{cov}(\mathcal M)=
+\operatorname{non}(\mathcal M)=\aleph_2$. Both kinds of stage
+preserve the catching families used to keep the bounding number
+small. Their presentations again allow the simultaneous agreement
+argument above.
+
+For either value of $\mathfrak b$ we can also have
+$2^{\aleph_1}=\mathfrak c=\aleph_2$. Starting from GCH,
+[schedule individual thin relations](../../../lean/TopologyByExample/Forcing/FreeHechler/Mixed.lean).
+The same support argument applies in the
+[Hechler](../../../lean/TopologyByExample/Forcing/FreeHechler/Endpoint.lean)
+and [narrow](../../../lean/TopologyByExample/Forcing/HereditaryRows/NarrowRow.lean)
+cases.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

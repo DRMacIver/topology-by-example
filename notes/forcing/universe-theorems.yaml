@@ -725,7 +725,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.OCAZFC.exists_ctm_oca_ma_aleph1, also: 'OC, MA, C2, ~X', project: openMartin}
 - {theorem: TopologyByExample.Forcing.exists_ctm_pfa_of_supercompact, also: 'PF, MA, O1, C2, ~X, TC', project: proper, supercompact: true}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_coveredNodes, profile: realised_hechler_noTree, also: 'C2, CV, SE, ~UC'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_separation, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_splitting, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC, LS'}
 - {theorem: TopologyByExample.Forcing.FreeBook.exists_hechler_power, profile: realised_hechler_noTree_power, also: 'C2, FB, SE, ~UC, LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, PP', project: gchProfile}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, FP, SQ', project: gchProfile}
@@ -1198,7 +1198,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_cohen_tree_tracedFiltration, profiles: [realised_cohen, realised_cohen_power], args: [X], also: 'C2, FT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_noSouslin_cohen_tracedFiltration, profile: realised_noSouslin_cohen, also: 'C2, FT'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_splittingNumberSmall_freeOrBounded, profile: realised_all_large_noTree, also: 'S2, SL, FB'}
-- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded_separation, profile: realised_noSouslin_narrow, also: 'C2, FB, SE, ~UC'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_smallBounding_noTree_freeOrBounded_splitting, profile: realised_noSouslin_narrow, also: 'C2, FB, SE, ~UC, LS'}
+- {theorem: TopologyByExample.Forcing.FreeBook.exists_narrow_power, profile: realised_narrow_noTree_power, also: 'C2, FB, SE, ~UC, LS'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_free, profile: realised_all_large, also: 'C2, FP, MG, SE, ~UC, WB, TF, DC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_all_large_noTree_free, profile: realised_all_large_noTree, also: 'C2, FP, MG, GK, SE, ~UC, FB, WB, TF, DC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_not_hitting, profile: realised_laver_power, also: 'C2, ~HS'}

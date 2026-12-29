@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 386, "±†": 1, "+": 83, "+†": 1, "−": 194, "?": 150,
+        "Y": 108, "N": 491, "±": 387, "±†": 1, "+": 82, "+†": 1, "−": 194, "?": 150,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
@@ -1211,9 +1211,19 @@ def test_signed_universe_table(tables):
         assert joint["D"] is small_s
         assert joint["Hu"] is not small_b
         assert joint["K"] is not small_b
-    power, = [m for name, m in lean.realised.items() if "FreeBook.exists_hechler_power (" in name]
-    assert all(power[p] for p in ("X", "C2", "D", "Hu", "R", "LS", "FB", "SE", "L", "J"))
-    assert all(not power[p] for p in ("UC", "A", "B", "K", "N"))
+    for model, gap, large_b in (
+        ("FreeBook.exists_hechler_power", True, True),
+        ("FreeBook.exists_narrow_power", True, False),
+        ("exists_hechler_noTree_freeOrBounded_splitting", False, True),
+        ("exists_smallBounding_noTree_freeOrBounded_splitting", False, False),
+    ):
+        joint, = [m for name, m in lean.realised.items() if f".{model} (" in name]
+        assert joint["X"] is gap
+        assert joint["Hu"] is large_b
+        assert all(joint[p] for p in ("C2", "D", "R", "LS", "FB", "SE", "L", "J"))
+        assert all(not joint[p] for p in ("UC", "A", "B", "N"))
+        if gap or not large_b:
+            assert not joint["K"]
     assert lean.witness(lean.literals("X, L, ~K, ~B"))
     assert lean.count(lean.literals("D, K, L, T, ~B"), lean.properties) == 0
     assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
