@@ -5567,6 +5567,7 @@ public import TopologyByExample.Theorems.FirstCountableNormalCwhSingular
 public import TopologyByExample.Theorems.FixedMore
 public import TopologyByExample.Theorems.FixedPointAmbientApprox
 public import TopologyByExample.Theorems.FixedPointBoxes
+public import TopologyByExample.Theorems.FixedPointBoxLimit
 public import TopologyByExample.Theorems.FixedPointCancelPair
 public import TopologyByExample.Theorems.FixedPointCommonChart
 public import TopologyByExample.Theorems.FixedPointDense
