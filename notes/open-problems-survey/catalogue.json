@@ -109373,7 +109373,7 @@
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Conjecture 13.5",
       "axioms_or_forcing_note": "Consistency conjecture: Tsaban conjectures that a separating set of reals exists consistently, and notes that by the consistency of Borel's Conjecture this cannot be proved in ZFC (reported in issue #46).",
-      "status_notes": "Open in Tsaban (2003). Catalogue corrected 2026-12-18 (reported in issue #46): the axioms note described this as a ZFC conjecture; Tsaban conjectures only consistency.",
+      "status_notes": "Open in Tsaban (2003). Catalogue corrected 2026-12-18 (reported in issue #46): the axioms note described this as a ZFC conjecture; Tsaban conjectures only consistency. The separation holds under CH by a marked γ-set construction and fails under Borel’s conjecture.",
       "rank": 3759,
       "id": "TBE-OP-3759"
     },
