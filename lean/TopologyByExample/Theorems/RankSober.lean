@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.RankCompact
 public import TopologyByExample.Theorems.CoherentLimits
 public import TopologyByExample.Theorems.LimitSober
 public import Mathlib.Topology.Maps.Proper.Basic
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import Mathlib.Order.Interval.Finset.Nat
 
 /-!
@@ -41,11 +42,7 @@ theorem total_t0 : T0Space (Total G) := by
 /-- Each orbit has an open chart in the space of words. -/
 theorem t0 [Group G] : T0Space (Space G) := by
   have : T0Space (Total G) := total_t0
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨y, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, hy, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph y
-  exact ⟨e.target, he.symm ▸ e.map_source hy, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+  exact quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 variable [Finite G]
 

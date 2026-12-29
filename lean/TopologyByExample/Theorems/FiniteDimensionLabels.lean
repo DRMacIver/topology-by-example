@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.FiniteLabels
 public import TopologyByExample.Theorems.PolishSpacesProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 public import Mathlib.Topology.AlexandrovDiscrete
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 import TopologyByExample.Theorems.PartialGroup
 import TopologyByExample.Theorems.PartialSober
 import Mathlib.Tactic.TypeStar
@@ -58,11 +59,7 @@ theorem alexandrov : AlexandrovDiscrete (Space G) := by
 /-- Open charts in the quotient inherit T₀ from the space of partial labels. -/
 theorem t0 : T0Space (Space G) := by
   have : T0Space (PartialLabels.Total G) := PartialLabels.total_t0
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨y, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, hy, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph y
-  exact ⟨e.target, he.symm ▸ e.map_source hy, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+  exact quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 /-- Every specialisation of an orbit is represented by a restriction of
 any chosen representative. In particular there are only finitely many. -/
