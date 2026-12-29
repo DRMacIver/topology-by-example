@@ -121,8 +121,9 @@ list of points in a model of the continuum hypothesis, and let `z` be an ultrafi
 point of the list has a member far from a member of `z`. If there is no free sequence, then the
 extension by the poset of countable sets of points with `z` in their closures has a decreasing
 sequence of closed sets of points as in the definition of `PointSetting`, and all hypotheses of the
-second step on this sequence are satisfied. -/
-theorem exists_closed_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
+second step on this sequence are satisfied. The levels form a base in the sense that
+the closure of each member of the generic filter contains a level. -/
+theorem exists_closed_pointSetting_base (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
     (hz : z ∈ M.carrier) (hzu : IsUltra M.carrier (· ∈ z))
     (haway : ∀ ξ ∈ aleph1In M.carrier, ∃ A ∈ realsIn M.carrier, In k ξ A ∧
       ∃ a ∈ realsIn M.carrier, a ∈ z ∧ Far R A a) (hF : NoFree M.carrier R)
@@ -130,7 +131,8 @@ theorem exists_closed_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carri
     ∃ I, PointList (M.extend _ hG).carrier R k ∧ LevelClosed (M.extend _ hG).carrier R k I ∧
       PointSetting (M.extend _ hG).carrier R k I ∧ CHIn (M.extend _ hG).carrier ∧
       Close (M.extend _ hG).carrier R k I ∧ Pointed (M.extend _ hG).carrier R k I ∧
-        Supplied (M.extend _ hG).carrier R k I := by
+        Supplied (M.extend _ hG).carrier R k I ∧
+      ∀ b ∈ G, ∃ γ ∈ aleph1In M.carrier, ∀ ξ, At I ξ γ → Adh M.carrier R k b (In k ξ) := by
   have hP := descend_isCountablyClosed S hz hzu hF
   have S' := S.extend hP hG
   have hsub : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
@@ -240,7 +242,7 @@ theorem exists_closed_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carri
     refine hat.mpr ⟨h1 ▸ hξ, h1 ▸ hα, (adh_iff hr).mp (S'.adh_trans ZFSet.sep_subset ?_ h)⟩
     exact fun η hη ↦ (adh_iff hr).mpr (hat.mp (ZFSet.mem_sep.mp hη).2).2.2
   refine ⟨I, S', hlevel, hS, countablyClosed_preserves_chIn M _ hP hG hCH,
-    fun H hH hHs hHI ↦ ?_, hpt, hS.supplied hpt⟩
+    fun H hH hHs hHI ↦ ?_, hpt, hS.supplied hpt, fun _ hb ↦ hbase hb⟩
   · -- a set of points which meets all sets of the sequence
     rw [h1] at hHs hHI
     obtain ⟨D, hD, hDm, hDH⟩ := exists_monotone_relation M _ hG h1M hH
@@ -264,6 +266,20 @@ theorem exists_closed_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carri
       exact ⟨c, hsub hcM, fun ξ hξ ↦ (hDH ξ (hcs hξ)).mpr ⟨b, hb, hcD ξ hξ⟩,
         hcc.in_larger_model hsub, β, hβ, fun ξ _ hξβ ↦
           S.adh_trans ((mem_closers aleph1In_mem).mp (hG.subset hb)).2.1 hcb (hβb ξ hξβ)⟩
+
+/-- The closed levels with the hypotheses for the second forcing. -/
+theorem exists_closed_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
+    (hz : z ∈ M.carrier) (hzu : IsUltra M.carrier (· ∈ z))
+    (haway : ∀ ξ ∈ aleph1In M.carrier, ∃ A ∈ realsIn M.carrier, In k ξ A ∧
+      ∃ a ∈ realsIn M.carrier, a ∈ z ∧ Far R A a) (hF : NoFree M.carrier R)
+    (hG : IsGeneric (descend S hz hzu) G) :
+    ∃ I, PointList (M.extend _ hG).carrier R k ∧ LevelClosed (M.extend _ hG).carrier R k I ∧
+      PointSetting (M.extend _ hG).carrier R k I ∧ CHIn (M.extend _ hG).carrier ∧
+      Close (M.extend _ hG).carrier R k I ∧ Pointed (M.extend _ hG).carrier R k I ∧
+        Supplied (M.extend _ hG).carrier R k I := by
+  obtain ⟨I, hl, hc, hs, hCH', hC, hp, hu, -⟩ :=
+    exists_closed_pointSetting_base hCH S hz hzu haway hF hG
+  exact ⟨I, hl, hc, hs, hCH', hC, hp, hu⟩
 
 /-- The point setting with the hypotheses for the second forcing. -/
 theorem exists_pointSetting (hCH : CHIn M.carrier) (S : PointList M.carrier R k)
