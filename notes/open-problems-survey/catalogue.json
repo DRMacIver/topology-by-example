@@ -28794,7 +28794,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 54, p. 402",
       "axioms_or_forcing_note": "True for finitely generated subgroups; Givens proved every infinite Bohr group has a closed countable non-retract subset (not a subgroup), leaving countable subgroups open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. In the Bohr topology of the direct sum D of countably many copies of ℤ/4, the subgroup 2D is not a retract. The proof uses a uniform bound on finite lists of character extensions and the Hales–Jewett theorem.",
       "rank": 899,
       "id": "TBE-OP-0899"
     },
