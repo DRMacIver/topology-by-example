@@ -4716,6 +4716,7 @@ public import TopologyByExample.Theorems.CWNormal
 public import TopologyByExample.Theorems.CWSubmetrizable
 public import TopologyByExample.Theorems.CWSums
 public import TopologyByExample.Theorems.CWTorsion
+public import TopologyByExample.Theorems.TorusRigidity.Dynamics
 public import TopologyByExample.Theorems.CWTorus
 public import TopologyByExample.Theorems.CantorBendixsonRank
 public import TopologyByExample.Theorems.CantorCubeSequences
