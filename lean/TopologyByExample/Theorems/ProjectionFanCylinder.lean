@@ -84,8 +84,7 @@ theorem inputs_compactProduct : Inputs (Generators.changes [23, 27]) := by
     exact Fan.countableDim
   let H : Tag.Contraction (hub : Fan.Bouquet) :=
     Fan.contraction le_rfl MetricStar.contract fun _ _ _ ↦ trivial
-  have : ContractibleSpace Fan.Bouquet :=
-    (contractible_iff_id_nullhomotopic Fan.Bouquet).mpr ⟨hub, ⟨H.toHomotopy.symm⟩⟩
+  have : ContractibleSpace Fan.Bouquet := H.contractibleSpace
   let W := Fan.Bouquet × Tag.S
   have : SimplyConnectedSpace W := prod_simplyConnected_iff.mpr
     ⟨inferInstance, sphere_simplyConnected⟩

@@ -69,8 +69,7 @@ private theorem metric_inputs (ι : Type) [Uncountable ι] (hc : #ι ≤ 𝔠 �
   have : CountableDimensionalSpace X := tree_countable
   have : CompactOpenHomeoGroup X := tree_group bot_le fun D h ↦ ⟨∅, trivial, by simpa⟩
   let H : Tag.Contraction (hub : X) := Fan.contraction bot_le radial fun _ _ _ ↦ trivial
-  have : ContractibleSpace X :=
-    (contractible_iff_id_nullhomotopic X).mpr ⟨hub, ⟨H.toHomotopy.symm⟩⟩
+  have : ContractibleSpace X := H.contractibleSpace
   let s := Classical.arbitrary Tag.S
   let W := Tagged (⊥ : Filter ι) univ root s
   have he : IsClosedEmbedding (fun z : W ↦ (retractLeft z, retractRight z)) := Tag.axes

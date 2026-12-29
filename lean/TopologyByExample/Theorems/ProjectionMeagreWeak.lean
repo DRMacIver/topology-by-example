@@ -183,6 +183,6 @@ def contraction (b : Bool) : Tag.Contraction (root b) where
     exact le_antisymm (coord_geodesic_le _ _ e) (coord_nonneg _ _)
 
 instance (b : Bool) : ContractibleSpace (Tree b) :=
-  (contractible_iff_id_nullhomotopic _).mpr ⟨root b, ⟨(contraction b).toHomotopy.symm⟩⟩
+  (contraction b).contractibleSpace
 
 end TopologyByExample.IndependentProjection.WeakTree
