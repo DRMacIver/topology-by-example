@@ -5600,6 +5600,7 @@ public import TopologyByExample.Theorems.FixedPointCrossing.Pass
 public import TopologyByExample.Theorems.FixedPointPanel.Factor
 public import TopologyByExample.Theorems.FixedPointCancellation.Orientation.Dilation
 public import TopologyByExample.Theorems.FiniteTracks.Stationary
+public import TopologyByExample.Theorems.PairCancellation.Induction
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation
