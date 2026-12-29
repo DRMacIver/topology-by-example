@@ -33,13 +33,6 @@ open PPointLimit
 variable {M : CTM.{u}} {D : Edges.{u}}
 variable {B a b r w T s x i j m t u z K θ q p n : ZFSet.{u}}
 
-theorem ordinal_lower {x y z : ZFSet.{u}} (hx : ZFSet.IsOrdinal x) (hy : ZFSet.IsOrdinal y)
-    (hz : ZFSet.IsOrdinal z) (h : x ⊆ y) (h' : y ∈ z) : x ∈ z := by
-  rcases hx.mem_trichotomous hy with hxy | rfl | hyx
-  · exact hz.subset_of_mem h' hxy
-  · exact h'
-  exact (ZFSet.mem_irrefl _ (h hyx)).elim
-
 namespace Run
 
 variable (h : Run M D B)
@@ -97,7 +90,7 @@ theorem Grants.win (hg : h.Grants K a q (h.projected a b r w T) i s)
     (ZFSet.mem_inter.mp (hω.subset_of_mem hy hm)).1)) hzK
   obtain ⟨t, htK, u, huK, rfl, hT, hu, hb, hr, ht', ⟨l, hl, hlm, hw⟩, hmore⟩ :=
     receipt_witness hK hs hk ht
-  have hl' := ordinal_lower (isOrdinal_aleph1In.mem hl) ((hω.mem hy).mem hm) (hω.mem hy) hlm hm
+  have hl' := (isOrdinal_aleph1In.mem hl).mem_of_subset_of_mem (hω.mem hy) hlm hm
   exact ⟨u, huK, hu, hb, hr, hz,
     ⟨l, hl', t, hT, htK, hw, fun _ hx ↦ hb (ht' hx), ht'⟩, fun h ↦ ⟨m, hm, hmore h⟩⟩
 
