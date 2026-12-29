@@ -62,6 +62,15 @@ public theorem int_connected (P : IntG → Prop)
   have const := IntegerPath.eq_apply_zero (g := fun n ↦ P (Multiplicative.ofAdd n)) step
   exact Iff.of_eq ((const x.toAdd).trans (const y.toAdd).symm)
 
+/-- Reflection can be separated from any finite list of translations. -/
+public theorem int_exclude_inv : CanExclude intIsGen ∅ (fun f ↦ ∀ x, f x = x⁻¹) :=
+  int_central.kill_inversion (by
+    intro x y h
+    apply Multiplicative.toAdd.injective
+    have h' := congrArg Multiplicative.toAdd h
+    simp only [toAdd_mul] at h'
+    omega)
+
 /-- The two-way infinite path on the integers. -/
 private def intGraphData : RegularGraphData where
   G := IntG
@@ -98,12 +107,7 @@ private def intGraphData : RegularGraphData where
     · exact (hne (Equiv.ext fun x ↦ Multiplicative.toAdd.injective
         (hid (Multiplicative.toAdd x)))).elim
     · exact ⟨(), fun x ↦ hneg (Multiplicative.toAdd x)⟩
-  kill_step := fun _ ↦ int_central.kill_inversion (by
-    intro x y h
-    apply Multiplicative.toAdd.injective
-    have h' := congrArg Multiplicative.toAdd h
-    simp only [toAdd_mul] at h'
-    omega)
+  kill_step := fun _ ↦ int_exclude_inv
 
 /-- The infinite path gives an abelian, non-torsion example for both topologies. -/
 public theorem exists_integer_graph :
