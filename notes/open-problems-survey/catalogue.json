@@ -12657,7 +12657,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Bing's Question 12, p. 272",
       "axioms_or_forcing_note": "ZFC. Kinoshita (1953) gave a contractible continuum with a fixed-point-free continuous self-map, and Łysko (1972) one with a fixed-point-free homeomorphism.",
-      "status_notes": "Answered negatively by J. M. Łysko in 1972 with a continuum of dimension 3, as the source records on p. 272. The Lean proof uses a two-sided shift on a contractible metric continuum. The two-dimensional question (TBE-OP-1227) and the periodic case (TBE-OP-1598) are separate.",
+      "status_notes": "Answered negatively by J. M. Łysko in 1972 with a continuum of dimension 3, as the source records on p. 272. The Lean proof uses a two-sided shift on a contractible metric continuum. The two-dimensional question (TBE-OP-1227) is separate. The periodic case (TBE-OP-1598) also has a negative answer.",
       "rank": 330,
       "id": "TBE-OP-0330"
     },
@@ -48595,8 +48595,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 112, p. 383",
-      "axioms_or_forcing_note": "ZFC open problem; while Kinoshita's contractible continuum fails general FPP, periodic homeomorphisms remain open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. The counterexample has a fixed-point-free homeomorphism whose sixth power is the identity.",
+      "status_notes": "Negative. An equivariant null-homotopic self-map of a three-sphere yields a contractible metric continuum with a fixed-point-free homeomorphism whose sixth power is the identity. No bound on the dimension is asserted. The disk-like case (TBE-OP-1599) is separate.",
       "rank": 1598,
       "id": "TBE-OP-1598"
     },
