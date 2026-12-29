@@ -86885,7 +86885,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 8, Theorem 8.13, p. 81",
       "axioms_or_forcing_note": "PFA gives a positive answer (Todorčević, Theorem 8.13); diamond gives a negative answer.",
-      "status_notes": "No under diamond: a single coherent sequence defeats every uniform ultrafilter. Yes under PFA (Todorčević, Theorem 8.13, p. 81), so both directions are known. The source proves this as a theorem and remarks (p. 86) that large cardinals are not needed for its consistency. The positive direction is not yet formalised here.",
+      "status_notes": "No under diamond: a single coherent sequence defeats every uniform ultrafilter. Yes under PFA (Todorčević, Theorem 8.13, p. 81), so both directions are known. The source proves this as a theorem and remarks (p. 86) that large cardinals are not needed for its consistency. Both directions are formalised here, the positive one from PFA together with its consequences 2^ℵ₁ = 𝔠 = ℵ₂, whose consistency is established relative to a supercompact cardinal. Removing the large cardinal is not formalised here.",
       "rank": 2956,
       "id": "TBE-OP-2956"
     },
