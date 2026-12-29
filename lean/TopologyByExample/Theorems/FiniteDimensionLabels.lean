@@ -12,6 +12,7 @@ public import Mathlib.Topology.AlexandrovDiscrete
 import TopologyByExample.Theorems.PartialGroup
 import TopologyByExample.Theorems.PartialSober
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.CoveringClosures
 
 /-!
 # Discrete levels of finite labellings
@@ -67,19 +68,8 @@ theorem t0 : T0Space (Space G) := by
 /-- Every specialisation of an orbit is represented by a restriction of
 any chosen representative. In particular there are only finitely many. -/
 theorem finite_closure (x : Space G) : (closure {x}).Finite := by
-  have : AlexandrovDiscrete (Total G) := total_alexandrov
-  have hq := quotient_covering (G := G)
-  obtain ⟨a, rfl⟩ := hq.surjective x
-  refine ((finite_closure_total a).image project).subset ?_
-  intro y hy
-  obtain ⟨b, rfl⟩ := hq.surjective y
-  have ho : IsOpen (project '' nhdsKer {b}) := hq.isCoveringMap.isOpenMap _ isOpen_nhdsKer
-  obtain ⟨c, hc, he⟩ := (specializes_iff_mem_closure.mpr hy).mem_open ho
-    (mem_image_of_mem _ (subset_nhdsKer (mem_singleton b)))
-  obtain ⟨g, hg⟩ := hq.apply_eq_iff_mem_orbit.mp he.symm
-  refine ⟨g • b, specializes_iff_mem_closure.mp ?_, hq.map_smul g⟩
-  rw [← hg]
-  exact (mem_nhdsKer_singleton.mp hc).map (hq.continuous_const_smul g)
+  obtain ⟨a, rfl⟩ := quotient_covering.surjective x
+  exact quotient_covering.isCoveringMap.finite_closure (finite_closure_total a)
 
 /-- A least neighbourhood isolates its generator among points whose
 closures have the same size. -/
