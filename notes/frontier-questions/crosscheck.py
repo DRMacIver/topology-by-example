@@ -64,16 +64,22 @@ def profile_columns(pool, min_coverage):
     return [int.from_bytes(col, "little") for col in cols], high
 
 
-def check_faces(query, cols, high):
-    """Check minimality, explicit counterexamples to each sign and the coverage veto."""
-    compatible = high
-    near = 0
+def deletion_witnesses(query, cols):
+    """Pair each omitted sign with the profiles witnessing all the other signs."""
     for lit in query:
-        compatible &= ~cols[lit ^ 1]
         face = -1
         for other in query:
             if other != lit:
                 face &= cols[other]
+        yield lit, face
+
+
+def check_faces(query, cols, high):
+    """Check minimality, explicit counterexamples to each sign and the coverage veto."""
+    compatible = high
+    near = 0
+    for lit, face in deletion_witnesses(query, cols):
+        compatible &= ~cols[lit ^ 1]
         if not face or face & cols[lit] or face & ~cols[lit ^ 1]:
             raise ValueError("expected a witnessed face with the missing sign always reversed")
         near |= face
@@ -206,7 +212,7 @@ def check_pilot_inputs(work, ids, frozen):
         raise ValueError("signed pilot mismatch")
 
 
-def sharing_bound(closures):
+def sharing_groups(closures):
     """Group questions so each pair in a group forces opposite signs."""
     # A column has one bit per question. The sign bit is the low bit
     # of a literal code, so flipping that bit finds the opposite column.
@@ -235,7 +241,52 @@ def sharing_bound(closures):
                 break
         else:
             groups.append(1 << i)
-    return sum(degrees) // 2, len(groups)
+    return sum(degrees) // 2, groups
+
+
+def sharing_bound(closures):
+    count, groups = sharing_groups(closures)
+    return count, len(groups)
+
+
+def maximum_shared(queries, pool, groups):
+    """Maximise simultaneous satisfaction in the unconditional propositional theory."""
+    from pysat.examples.rc2 import RC2
+    from pysat.formula import WCNF
+
+    width = len(pool["prop_ids"])
+    theory = [[dimacs(lit) for lit in row] for row in pool["zfc_clauses"]]
+    formula = WCNF()
+    for clause in theory:
+        formula.append(clause)
+    # Allocate one indicator per question after the property variables.
+    # A true indicator requires every sign of its question.
+    for i, row in enumerate(queries, width + 1):
+        for lit in row:
+            formula.append([-i, dimacs(lit)])
+    # At most one member of each group can hold. Its disjunction therefore
+    # earns exactly the same reward as the sum of its indicators.
+    for mask in groups:
+        indicators = []
+        while mask:
+            bit = mask & -mask
+            index = bit.bit_length() - 1
+            indicators.append(width + index + 1)
+            mask ^= bit
+        formula.append(indicators, weight=1)
+    with RC2(formula, solver="cadical195") as solver:
+        model = solver.compute()
+        if model is None:
+            raise ValueError("inconsistent background theory")
+        optimum = len(groups) - solver.cost
+    # Check the optimum on the original conditions, discarding auxiliary variables.
+    signs = {v for v in model if abs(v) <= width}
+    if any(not signs.intersection(clause) for clause in theory):
+        raise ValueError("invalid assignment to properties")
+    count = sum(all(dimacs(lit) in signs for lit in row) for row in queries)
+    if count != optimum:
+        raise ValueError("maximum disagrees with the number of satisfied questions")
+    return count
 
 
 def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=False, previous=None):
@@ -306,9 +357,11 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
     bucket = largest_bucket(near, len(pool["profiles"]), 1773)
     print(f"{len(property_sets)} distinct property sets ignoring signs. "
           f"Maximum near-witness Jaccard similarity {similarity}, largest MinHash bucket {bucket}.")
-    pairs_in_conflict, bound = sharing_bound(closures)
+    pairs_in_conflict, groups = sharing_groups(closures)
+    maximum = maximum_shared(queries, pool, groups)
     print(f"{pairs_in_conflict} of {math.comb(len(queries), 2)} pairs force opposing signs. "
-          f"At most {bound} questions can share a single witness.")
+          f"The grouping bound is {len(groups)}. A single assignment satisfying the unconditional "
+          f"clauses can satisfy at most {maximum} questions, and this Boolean maximum is attained.")
 
 
 def check_exclusions(work, pool, solver, *, long_targets=False):
@@ -358,7 +411,7 @@ def check_previous(work, solver):
 
 
 def compare_library(kb, pool, solver, glossary, questions):
-    """Count direct witnesses and Boolean contradictions without revealing individual answers."""
+    """Compare direct witnesses, Boolean contradictions and the remaining profile tests."""
     ids = pool["prop_ids"]
     predicates = {p["id"]: p["lean"] for p in kb["properties"]}
     if (kb["fingerprint"] != pool["kb_fingerprint"] or list(predicates) != ids
@@ -370,13 +423,15 @@ def compare_library(kb, pool, solver, glossary, questions):
         raise ValueError("inconsistent comparison library")
     codes = {prefix + pid: 2 * i + sign for i, pid in enumerate(ids)
              for sign, prefix in enumerate(("", "~"))}
-    cols, _ = profile_columns(pool, len(ids) + 1)
+    cols, high = profile_columns(pool, 340)
     counts = Counter()
     for row in questions:
         query = [codes[lit] for lit in row["literals"]]
         witnesses = -1
+        compatible = high
         for lit in query:
             witnesses &= cols[lit]
+            compatible &= ~cols[lit ^ 1]
         if not solver.solve(assumptions=[dimacs(lit) for lit in query]):
             if witnesses:
                 raise ValueError("a witnessed conjunction contradicts the comparison library")
@@ -385,6 +440,15 @@ def compare_library(kb, pool, solver, glossary, questions):
             counts["witnesses"] += 1
         else:
             counts["neither"] += 1
+            # With no full witness, a deletion witness either reverses the
+            # omitted sign or leaves it undecided. Count each question once per test.
+            faces = list(deletion_witnesses(query, cols))
+            if any(not face for _, face in faces):
+                counts["missing_face"] += 1
+            if any(face & ~cols[lit ^ 1] for lit, face in faces):
+                counts["undecided"] += 1
+            if compatible:
+                counts["high_coverage"] += 1
     return counts
 
 
@@ -423,6 +487,10 @@ def main():
             print(f"Release {manifest['kb_fingerprint']} against {pool['kb_fingerprint']}. "
                   f"Of {manifest['question_count']} questions, {counts['witnesses']} have a witness, "
                   f"{counts['contradictions']} contradict the clauses and {counts['neither']} have neither.")
+            print(f"Among the remaining questions, {counts['missing_face']} have an unwitnessed deletion, "
+                  f"{counts['undecided']} have a deletion witness leaving the omitted sign undecided "
+                  f"and {counts['high_coverage']} are compatible with a profile of coverage at least 340. "
+                  "These counts can overlap.")
             return
         if pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]:
             raise ValueError("wrong scoring library")
