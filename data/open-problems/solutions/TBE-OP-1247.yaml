@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1247
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.Triangle.not_weiss
+forcing_declaration: TopologyByExample.Forcing.Triangle.consistent
+points: 30
+notes: >-
+  Force a binary matrix on the finite subsets of ω₂ using countable conditions. Old squares
+  represent all new rows on the old bits. Capturing basic neighborhoods on a countable
+  square gives a regular T₁ Lindelöf space of size ℵ₂. For each family of ℵ₁ rows there is a
+  column above all their labels in which every row has a one but some row vanishes on each
+  prescribed countable initial segment. The sets testing a single one in that column cover
+  the family without a countable subcover. This proves negative consistency and leaves
+  positive consistency unsettled here.

@@ -24744,7 +24744,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28, Problem 9, p. 245",
       "axioms_or_forcing_note": "ZFC (consistent counterexamples exist under CH or forcing; ZFC counterexample vs consistency of positive answer is open)",
-      "status_notes": "Open as of 2026. Tall conjectured a ZFC counterexample exists, while partial reflection results hold for spaces of small character or under PFA/large-cardinal reflection.",
+      "status_notes": "Negative consistency is formalised here by forcing a regular T₁ Lindelöf space of size ℵ₂ with no Lindelöf subspace of size ℵ₁. The consistency of the positive answer remains open here. Tall conjectured a ZFC counterexample exists, while partial reflection results hold for spaces of small character or under PFA/large-cardinal reflection.",
       "rank": 755,
       "id": "TBE-OP-0755",
       "difficulty": "D4",
@@ -38631,7 +38631,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 5 (Weiss), Question B6, p. 81",
       "axioms_or_forcing_note": "Smallest cardinality instance of the Hajnal–Juhász Lindelöf subspace problem.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Negative consistency via the same ℵ₂-sized counterexample as in TBE-OP-0755. The consistency of the positive answer remains open here.",
       "rank": 1247,
       "id": "TBE-OP-1247"
     },
