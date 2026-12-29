@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PairCancellation.Transport
 public import TopologyByExample.Theorems.PairCancellation.Induction
-public import TopologyByExample.Theorems.FixedPointSweep.Comparison
+public import TopologyByExample.Theorems.PlaneContacts.Dimension
 import TopologyByExample.Theorems.FixedPointCancellation.Three.Forward.Target
 import TopologyByExample.Crosswalk.AssertDecl
 
@@ -61,15 +61,16 @@ theorem Transport.radial (h : Transport X) : RadialRemoval X := by
     rw [comp_apply, hh]
     exact hm s hss
   have hr : Radial (J.map 1) e := ⟨h₀, h₁⟩
-  exact (h.remove he hw hw₀ hw₁ hs' ho ha hf' ht' (hr.post he hd) hmv).post
+  have hO : MapsTo f O O :=
+    (Isotopy.mapsTo_supportedIn hd.support 1).comp (Isotopy.mapsTo_supportedIn hs 1)
+  exact (h.remove he hw hw₀ hw₁ hs' ho hO ha hf' ht' (hr.post he hd) hmv).post
     hd.support hd.fixed hd.last
 
-/-- Only single-edge positioning and a relative arc transport are needed
-for the three-dimensional case. -/
+/-- Relative arc transport suffices for a fixed-point-free motion in dimension three. -/
 theorem Transport.free [ConnectedSpace X] [CWComplexSpace X] (h : Transport X)
-    (hw : EdgePosition 2) (hc : ∀ x : X, ∃ e : V 3 → X, IsOpenEmbedding e ∧ e 0 = x)
+    (hc : ∀ x : X, ∃ e : V 3 → X, IsOpenEmbedding e ∧ e 0 = x)
     (hχ : EulerCharacteristicZeroSpace X) : ∃ F : Isotopy X, ∀ x, F.map 1 x ≠ x :=
-  RadialRemoval.reduce h.radial (sweep_of_edges le_rfl hw) hc hχ
+  RadialRemoval.reduce h.radial (sweep_of_two le_rfl) hc hχ
 
 assert_standard_axioms Transport.free
 

@@ -55,12 +55,12 @@ def Advances (f : X → X) (e : Space → X) : Prop :=
   ∀ s ∈ Icc (0 : ℝ) 1, ∃ u ∈ Icc (0 : ℝ) 1,
     f (e (s, 0)) = e (u, 0) ∧ (s ∈ Ioo (0 : ℝ) 1 → s < u)
 
-/-- Relative transport of a parametrised arc, allowing the final arc
-to overlap the original one. -/
+/-- Relative transport of a parametrised arc within a forward invariant
+open set, allowing the final arc to overlap the original one. -/
 def Transport (X : Type) [MetricSpace X] : Prop :=
   ∀ {e : Space → X} {O W : Set X} {f : X ≃ₜ X} {G : Isotopy X}, IsOpenEmbedding e →
     IsOpen W → e 0 ∈ W → e (1, 0) ∈ W → (∀ t x, x ∈ W → G.map t x = x) →
-    IsOpen O → (∀ s ∈ Icc (0 : ℝ) 1, e (s, 0) ∈ O) →
+    IsOpen O → MapsTo f O O → (∀ s ∈ Icc (0 : ℝ) 1, e (s, 0) ∈ O) →
     (∀ x ∈ O, f x = x → x = e 0 ∨ x = e (1, 0)) →
     (∀ t s, s ∈ Ioo (0 : ℝ) 1 → G.map t (f (e (s, 0))) ∈ O) →
     Radial f e → Advances (G.map 1 ∘ f) e →
@@ -70,12 +70,12 @@ theorem Transport.remove (h : Transport X) (he : IsOpenEmbedding e)
     {W : Set X} {G : Isotopy X}
     (hw : IsOpen W) (hx : e 0 ∈ W) (hy : e (1, 0) ∈ W)
     (hg : ∀ t x, x ∈ W → G.map t x = x)
-    (ho : IsOpen O) (ha : ∀ s ∈ Icc (0 : ℝ) 1, e (s, 0) ∈ O)
+    (ho : IsOpen O) (hO : MapsTo f O O) (ha : ∀ s ∈ Icc (0 : ℝ) 1, e (s, 0) ∈ O)
     (hf : ∀ x ∈ O, f x = x → x = e 0 ∨ x = e (1, 0))
     (ht : ∀ t s, s ∈ Ioo (0 : ℝ) 1 → G.map t (f (e (s, 0))) ∈ O)
     (hr : Radial f e) (hm : Advances (G.map 1 ∘ f) e) :
     Removable f O (e 0) (e (1, 0)) := by
-  obtain ⟨K, hk, hm'⟩ := h he hw hx hy hg ho ha hf ht hr hm
+  obtain ⟨K, hk, hm'⟩ := h he hw hx hy hg ho hO ha hf ht hr hm
   have h' := hr.post he hk
   exact (remove_axis (f := f.trans (K.map 1)) he ho ha hm' h'.left h'.right).post
     hk.support hk.fixed hk.last
