@@ -4401,6 +4401,14 @@ public import TopologyByExample.Theorems.DenseSplitting
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiagonalPowers
 public import TopologyByExample.Theorems.DiscreteCovers
+public import TopologyByExample.Theorems.LocalCCCNetworks
+public import TopologyByExample.Theorems.StarNetworkCCC
+public import TopologyByExample.Theorems.DiscreteLayerNetworks
+public import TopologyByExample.Theorems.DiscreteLayerIsolation
+public import TopologyByExample.Theorems.AlmostPPiWeight
+public import TopologyByExample.Theorems.SigmaNetworkSaturations
+public import TopologyByExample.Theorems.CountableCompactType
+public import TopologyByExample.Theorems.SigmaDiscreteCharacter
 public import TopologyByExample.Theorems.DiscreteCoversCategory
 public import TopologyByExample.Theorems.DiscreteCoversComplete
 public import TopologyByExample.Theorems.DiscreteCoversNetwork
@@ -4613,6 +4621,7 @@ public import TopologyByExample.Spaces.BiconnectedGroups.Recursion
 public import TopologyByExample.Spaces.BiconnectedGroups.Submetrizable
 public import TopologyByExample.Spaces.BinaryLeafTree
 public import TopologyByExample.Spaces.BinaryPrefix
+public import TopologyByExample.Spaces.BinaryChevronCantor
 public import TopologyByExample.Spaces.BingExampleHCone
 public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
