@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.BundlePart05
 public import TopologyByExample.Theorems.FiniteT0
+import TopologyByExample.Theorems.PreconnectedPairs
 
 /-!
 # Biconnected finite T₀ spaces without extremal disconnectedness
@@ -94,19 +95,8 @@ theorem semiregularSpace_of_finite_t0_biconnected_not_ed [Finite X] [T0Space X]
 
 /-- A two-point set `{s, t}` with `s ⤳ t` is preconnected. -/
 private theorem isPreconnected_pair_of_specializes {s t : X} (h : s ⤳ t) :
-    IsPreconnected ({s, t} : Set X) := by
-  intro U V hU hV hcov ⟨x, hx, hxU⟩ ⟨y, hy, hyV⟩
-  rcases hcov (mem_insert_of_mem s rfl) with htU | htV
-  · have hsU : s ∈ U := h.mem_open hU htU
-    rcases mem_insert_iff.mp hy with hy | hy
-    · exact ⟨y, mem_insert_iff.mpr (Or.inl hy), hy ▸ hsU, hyV⟩
-    · rw [mem_singleton_iff] at hy
-      exact ⟨y, mem_insert_of_mem s (mem_singleton_iff.mpr hy), hy ▸ htU, hyV⟩
-  · have hsV : s ∈ V := h.mem_open hV htV
-    rcases mem_insert_iff.mp hx with hx | hx
-    · exact ⟨x, mem_insert_iff.mpr (Or.inl hx), hxU, hx ▸ hsV⟩
-    · rw [mem_singleton_iff] at hx
-      exact ⟨x, mem_insert_of_mem s (mem_singleton_iff.mpr hx), hxU, hx ▸ htV⟩
+    IsPreconnected ({s, t} : Set X) :=
+  isPreconnected_pair_iff.mpr (Or.inl h)
 
 /-- In a finite connected space, two disjoint nontrivial preconnected subsets refute
 biconnectedness (by extending one maximally away from the other). -/
