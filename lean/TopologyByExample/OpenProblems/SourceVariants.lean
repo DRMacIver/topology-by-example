@@ -361,4 +361,14 @@ def PrzymusinskiAllFinitePowersParacompactExactLindelofPowers : Prop :=
       (∀ n : ℕ, ParacompactSpace (Fin n → X)) ∧ ¬ ParacompactSpace (ℕ → X) ∧
       (∀ n : ℕ, 1 ≤ n → (LindelofSpace (Fin n → X) ↔ n ≤ k))
 
+/-- The perfectly normal form of Nyikos's question on locally connected continua
+[pearl-2003-topology-proceedings-problems, Contributed Problems F29, p. 29; Type A (ZFC)].
+Is there in ZFC a perfectly normal, locally connected continuum without a base of open sets
+whose closures are locally connected? TBE-OP-4466 omits perfect normality, which the source
+gives as a preference. -/
+def PearlF29PerfectlyNormalContinuumNoLcClosureBase : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    IsContinuum X ∧ PerfectlyNormalSpace X ∧ LocallyConnectedSpace X ∧
+    ¬ ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, LocallyConnectedSpace ↥(closure U)
+
 end TopologyByExample.OpenProblems.SourceVariants

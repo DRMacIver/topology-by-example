@@ -3,23 +3,23 @@
   "generated": "2026-12-28",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11720,
+  "total_problems": 11721,
   "total_modules": 83,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 972,
-      "B": 5578,
+      "B": 5579,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10705,
+      "Type A (ZFC)": 10706,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4879,
+      "literature": 4880,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -29,7 +29,7 @@
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1181,
       "Wave 3 (Monographs)": 1030,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1392
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1393
     },
     "by_domain": {
       "set-theoretic-topology": {
@@ -38,7 +38,7 @@
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
-        "count": 2634
+        "count": 2635
       },
       "cp-theory-function-spaces": {
         "label": "C_p-Theory & Function Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 24
+        "count": 25
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -129111,8 +129111,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems F29, p. 29",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems F29, p. 29; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC. The construction uses an uncountable product of planar sets.",
+      "status_notes": "Affirmative. Pearl F29 asks for an example that is preferably first countable or, better, perfectly normal, and notes a positive answer under CH. Topology Proceedings 12 (1987), p. 358, reports a first countable example by G. Gruenhage, and a perfectly normal one under CH. The formal proof uses a different space, the continuum of increasing combs, in which no nonempty open subset of a certain open slab has locally connected closure. That space is not first countable. The perfectly normal form in ZFC is TBE-OP-11771.",
       "rank": 4460,
       "id": "TBE-OP-4466"
     },
@@ -336589,6 +336589,37 @@
       "difficulty_reason": "The construction for finite m in TBE-OP-1194 may extend to infinitely many components of the second kind.",
       "literature_search": "A brief search on 2026-12-28 found no published answer. Przymusiński’s 1980 paper on normality and paracompactness in finite and countable products could not be consulted.",
       "follow_up_to": "TBE-OP-1194"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.PearlF29PerfectlyNormalContinuumNoLcClosureBase",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 369,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Perfectly normal locally connected continua without locally connected closure bases",
+      "domain": "continua-dimension",
+      "domain_label": "Continua, Hyperspaces & Dimension Theory",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Does there exist in ZFC a perfectly normal, locally connected continuum admitting no basis of open sets with locally connected closures?",
+      "standing_assumptions": [
+        "Compact connected Hausdorff space",
+        "Perfectly normal",
+        "Locally connected"
+      ],
+      "origin_authors": [
+        "P. J. Nyikos"
+      ],
+      "source_id": "pearl-2003-topology-proceedings-problems",
+      "locator": "Contributed Problems F29, p. 29 (perfectly normal form; follow-up to TBE-OP-4466)",
+      "axioms_or_forcing_note": "Topology Proceedings 12 (1987), p. 358, reports an example under CH by G. Gruenhage. It is not formalised here.",
+      "status_notes": "Follow-up to TBE-OP-4466. The source prefers a first countable or, better, a perfectly normal example. Metrizable locally connected continua have a base of open sets with locally connected closures, so an example would be a nonmetrizable perfectly normal locally connected continuum; compare TBE-OP-0399 and TBE-OP-1781.",
+      "rank": 11724,
+      "id": "TBE-OP-11771",
+      "literature_search": "The F29 entries in Topology Proceedings 11 and 12 and in Pearl (2003) were read. A brief search in December 2026 found no ZFC answer.",
+      "follow_up_to": "TBE-OP-4466"
     }
   ],
   "legacy_points": {
