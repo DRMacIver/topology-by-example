@@ -30397,7 +30397,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 10 (Rudin), Conjecture 3, p. 186",
       "axioms_or_forcing_note": "Dowker (1952) proved any witness requires |S| >= aleph_2 and yields a 1-dimensional connected normal non-CWN simplicial complex without Bing's G. Open in ZFC.",
-      "status_notes": "Classic 1952 Dowker problem highlighted as Rudin's Conjecture 3; open.",
+      "status_notes": "Consistent via a Dowker filter on a set of size ℵ₂. A matrix of directed graphs supplies both the mutual pairs and the asymmetric assignments across cuts. The existence question in ZFC remains open.",
       "rank": 955,
       "id": "TBE-OP-0955"
     },
