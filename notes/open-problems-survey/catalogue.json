@@ -320192,7 +320192,7 @@
       "source_id": "Topology by Example",
       "locator": "the tree layer and its attachments to the continuum power of the naturals and βℕ",
       "axioms_or_forcing_note": "An informal route uses an iteration of Sacks forcing over CH to retain a family of small ultrafilter bases and an independent family of tests for the large value.",
-      "status_notes": "The topology is formalised in TreePiWeights. The simultaneous assertion is equivalent in ZFC to ℵ₁ < 𝔠, 𝔡 = ℵ₁ and the existence of a countably infinite sequence of pairwise Rudin–Keisler incomparable ultrafilters on ℕ with bases of size at most ℵ₁. The consistency of the joint hypotheses remains to be formalised. An open dense copy transfers the π-weight to either attachment.",
+      "status_notes": "The topology is formalised in TreePiWeights. The simultaneous assertion is equivalent in ZFC to ℵ₁ < 𝔠, 𝔡 = ℵ₁ and the existence of a countably infinite sequence of pairwise Rudin–Keisler incomparable ultrafilters on ℕ with bases of size at most ℵ₁. These hypotheses hold together after a short mixed Hechler and Mathias iteration over a Cohen extension. The incomparable ultrafilters come from parallel towers spaced using a dominating family. An open dense copy transfers the π-weight to either attachment.",
       "rank": 11148,
       "id": "TBE-OP-11195",
       "difficulty": "D1",
