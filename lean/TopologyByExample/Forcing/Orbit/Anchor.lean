@@ -25,7 +25,7 @@ namespace TopologyByExample.Forcing.Orbit
 open TransitiveModel
 
 variable {M : CTM.{u}} {B : Book M}
-  {R D π N z j e C A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {R D π N z j e C Y A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 local notation "W" => aleph1In M.carrier
 local notation "Γ" => finSubsetsIn M.carrier W
@@ -36,8 +36,8 @@ open OrbitTree
 /-- Fixing all conditions in a given countable family by each sufficiently high
 singleton flip yields an anchor. Decide a branch node high enough to see every
 flip which might affect the family. -/
-theorem Table.anchored (t : Table M.carrier π e C A)
-    (l : Layout M.carrier R D π N z j e C) (f : First B R)
+theorem Table.anchored (t : Table M.carrier π e C Y A)
+    (l : Layout M.carrier R D π N z j e C Y) (f : First B R)
     {hα : B.Index α} (a : Action (B.poset hα) W A) (hpos : ∅ ∈ α)
     (hG : IsGeneric (B.poset hα) G)
     (hfix : ∀ E ∈ M.carrier, E ⊆ fsDomain M.carrier α → IsCountableIn M.carrier E →

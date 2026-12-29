@@ -64,16 +64,16 @@ theorem Runs.anchor (s : q.Runs B) : First B p.R :=
   (s.first (omega_subset_alephNatIn 2 ZFSet.omega_zero) (.inl rfl)).first
 
 theorem Runs.equivariant (s : q.Runs B) (a : Action P W p.A) :
-    Equivariant B p.π p.e p.C p.A hα := by
+    Equivariant B p.π p.e p.C p.Y p.A hα := by
   by_cases h₀ : α = ∅ ∨ apply p.k α ∈ zfNat 3
-  · exact (s.first hα h₀).equivariant s.anchor a
+  · exact (s.first hα h₀).equivariant s.anchor a (Orbit.Plan.plain q.plain _)
   have hn : α ≠ ∅ := fun h ↦ h₀ (.inl h)
   intro G hG g hg i hi j hj h
   have hc := p.layout.codes
   have hs := off_mem hg (apply p.C α)
   have hi' := apply_mem_codomain (hc.func hs) hi
   have hj' := apply_mem_codomain (hc.func hs) hj
-  rw [labels_later hn]
+  rw [labels_later hn (Orbit.Plan.plain q.plain _)]
   by_cases hk : apply p.k α ∈ zfNat 4
   swap
   · rw [s.reserved hn hk (a.generic hg hG), pair_copy, q.stable _ hs _ hi, q.stable _ hs _ hj]

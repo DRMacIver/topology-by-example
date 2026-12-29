@@ -82,7 +82,7 @@ private theorem schedule (hg : GCHIn M.carrier) (hX : X ∈ M.carrier) (hn : ∅
 /-- Fix the tree and the family of ground orders before choosing the book. -/
 theorem exists_plan (h : OrbitTree.Start M.carrier R D π N z j) (hg : GCHIn M.carrier)
     (hX : X ∈ M.carrier) (hn : ∅ ≠ X) (hp : ∀ S ∈ X, Hechler.IsPre W S) :
-    ∃ p : Orbit.Plan M, p.R = R ∧ p.D = D ∧ p.N = N ∧ p.z = z ∧
+    ∃ p : Orbit.Plan M, p.R = R ∧ p.D = D ∧ p.N = N ∧ p.z = z ∧ p.Y = ∅ ∧
       ∃ w ∈ M.carrier, OrbitReserve.Labels W w ∧
         (∀ g ∈ Γ, ∀ i ∈ W, apply w (apply (OrbitProduct.shift W Γ p.e g) i) = apply w i) ∧
         ∃ d ∈ M.carrier, (∀ α ∈ κ, apply d α ∈ X) ∧
@@ -92,9 +92,9 @@ theorem exists_plan (h : OrbitTree.Start M.carrier R D π N z j) (hg : GCHIn M.c
   obtain ⟨w, hw, hfw, hw0, honto, hshift⟩ := he.exists_array_values
   obtain ⟨L, hL⟩ := OrbitSelection.exists_list M.carrier
   obtain ⟨C, hc, -, hfix⟩ := OrbitHulls.exists_sets hl h
-  have l : Orbit.Layout M.carrier R D π N z j e C := ⟨h, he, hc⟩
+  have l : Orbit.Layout M.carrier R D π N z j e C ∅ := ⟨h, he, hc, .empty⟩
   obtain ⟨A, ha⟩ := l.table
-  exact ⟨⟨R, D, π, N, z, j, e, C, A, F, U, k, c, L, hg, l, ha, hl, hfix l ha, hL⟩,
-    rfl, rfl, rfl, rfl, w, hw, ⟨hfw, hw0, honto⟩, hshift, hd⟩
+  exact ⟨⟨R, D, π, N, z, j, e, C, ∅, A, F, U, k, c, L, hg, l, ha, hl, hfix l ha, hL⟩,
+    rfl, rfl, rfl, rfl, rfl, w, hw, ⟨hfw, hw0, honto⟩, hshift, hd⟩
 
 end TopologyByExample.Forcing.OrbitTimetable

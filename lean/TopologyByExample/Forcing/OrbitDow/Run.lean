@@ -40,7 +40,7 @@ theorem Prepared.exists_run (s : Prepared p q) :
     hb α hα (hl.exists_name B _ (apply_mem_codomain q.func hα) α hα)
   have runs (α) (hα : α ∈ aleph2In M.carrier) : DowCompacta.Follows q B α hα :=
     (both α hα).2
-  refine ⟨B, p.regular_of_earlier B ?_ ?_, runs⟩
+  refine ⟨B, p.regular_of_earlier B (fun α _ _ ↦ Orbit.Plan.plain s.plain α) ?_ ?_, runs⟩
   · intro α hα ha
     exact h B _ _ hα ((both α hα).1 (ha.elim (fun he ↦ he.symm ▸ s.zero) (s.active _ hα).mpr))
   intro α hα hn hk ih

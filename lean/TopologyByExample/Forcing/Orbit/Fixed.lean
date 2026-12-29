@@ -24,7 +24,7 @@ namespace TopologyByExample.Forcing.Orbit
 open TransitiveModel
 
 variable {M : CTM.{u}} {B : Book M}
-  {R D π N z j e C A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {R D π N z j e C Y A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 local notation "W" => aleph1In M.carrier
 local notation "Γ" => finSubsetsIn M.carrier W
@@ -55,7 +55,7 @@ theorem above_of_eq (hg : g ∈ Γ) (hh : h ∈ Γ) (hξ : ξ ∈ W)
   rwa [add_assoc, add_comm g, add_left_cancel]
 
 /-- A condition fixed separately at each changed position is fixed by the whole change. -/
-theorem Table.fixed (t : Table M.carrier π e C A) (l : Layout M.carrier R D π N z j e C)
+theorem Table.fixed (t : Table M.carrier π e C Y A) (l : Layout M.carrier R D π N z j e C Y)
     (hg : g ∈ Γ) (hp : p ∈ fsDomain M.carrier κ)
     (hfix : ∀ δ ∈ g, apply (apply A {δ}) p = p) :
     apply (apply A g) p = p := by

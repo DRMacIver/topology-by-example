@@ -25,31 +25,31 @@ namespace TopologyByExample.Forcing.Orbit
 open TransitiveModel
 
 variable {M : CTM.{u}} {B : Book M}
-  {R D π N z j e C A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {R D π N z j e C Y A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 local notation "W" => aleph1In M.carrier
 local notation "Γ" => finSubsetsIn M.carrier W
 local notation "κ" => aleph2In M.carrier
 
 /-- Translating an earlier generic and changing both labels preserves a comparison. -/
-@[expose] def Equivariant (B : Book M) (π e C A : ZFSet.{u}) {β : ZFSet.{u}}
+@[expose] def Equivariant (B : Book M) (π e C Y A : ZFSet.{u}) {β : ZFSet.{u}}
     (hβ : β ∈ aleph2In M.carrier) : Prop :=
   ∀ H, IsGeneric (B.poset (B.index_lt hβ)) H →
   ∀ g ∈ finSubsetsIn M.carrier (aleph1In M.carrier),
   ∀ i ∈ aleph1In M.carrier, ∀ k ∈ aleph1In M.carrier,
     ZFSet.pair i k ∈ B.rel hβ H →
-    ZFSet.pair (apply (labels M.carrier π e C β g) i) (apply (labels M.carrier π e C β g) k) ∈
+    ZFSet.pair (apply (labels M.carrier π e C Y β g) i) (apply (labels M.carrier π e C Y β g) k) ∈
       B.rel hβ (move (B.poset (B.index_lt hβ)) A g H)
 
 namespace Table
 
-variable (t : Table M.carrier π e C A) (l : Layout M.carrier R D π N z j e C)
+variable (t : Table M.carrier π e C Y A) (l : Layout M.carrier R D π N z j e C Y)
 
 include t l
 
 private theorem mono (hα : B.Index α)
     (ha : ∀ β ∈ α, ∀ hb : β ∈ κ, Action (B.poset (B.index_lt hb)) W A)
-    (he : ∀ β ∈ α, ∀ hb : β ∈ κ, Equivariant B π e C A hb)
+    (he : ∀ β ∈ α, ∀ hb : β ∈ κ, Equivariant B π e C Y A hb)
     (hg : g ∈ Γ) (hle : (B.poset hα).Le p q) :
     (B.poset hα).Le (apply (apply A g) p) (apply (apply A g) q) := by
   have hs := B.index_subset hα
@@ -83,7 +83,7 @@ private theorem mono (hα : B.Index α)
 
 /-- Equivariance of all earlier comparisons gives an action on the iteration. -/
 theorem action (hα : B.Index α)
-    (he : ∀ β ∈ α, ∀ hb : β ∈ κ, Equivariant B π e C A hb) :
+    (he : ∀ β ∈ α, ∀ hb : β ∈ κ, Equivariant B π e C Y A hb) :
     Action (B.poset hα) W A := by
   induction α using ZFSet.inductionOn with
   | h α ih =>

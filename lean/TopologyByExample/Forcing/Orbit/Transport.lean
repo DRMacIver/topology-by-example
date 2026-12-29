@@ -69,7 +69,8 @@ theorem At.product {hα : α ∈ κ} (r : p.At B hα) (hn : α ≠ ∅)
     (B.aleph1_stage _ hG), B.aleph1_stage _ hG]
 
 theorem At.equivariant {hα : α ∈ κ} (r : p.At B hα) (s : First B p.R)
-    (a : Action (B.poset (B.index_lt hα)) W p.A) : Equivariant B p.π p.e p.C p.A hα := by
+    (a : Action (B.poset (B.index_lt hα)) W p.A) (hY : α ∉ dom p.Y) :
+    Equivariant B p.π p.e p.C p.Y p.A hα := by
   by_cases hn : α = ∅
   · subst α
     exact s.equivariant p.layout _ a
@@ -78,7 +79,7 @@ theorem At.equivariant {hα : α ∈ κ} (r : p.At B hα) (s : First B p.R)
   have ht := r.product hn (a.generic hg hG)
   simp only [a.extension_eq hg hG] at ht
   rw [r.product hn hG] at h
-  rw [ht, labels_later hn]
+  rw [ht, labels_later hn hY]
   exact (p.layout.codes.order_iff (off_mem hg _) hi hy
     (orders_move (V := (M.extend _ hG).carrier) s a hpos (B.subset_ext _ hG)
       (B.aleph1_stage _ hG) hg hG

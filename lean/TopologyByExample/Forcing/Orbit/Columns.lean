@@ -23,7 +23,7 @@ namespace TopologyByExample.Forcing.Orbit
 open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
-  {R D π N z j e C A p q i α β g h : ZFSet.{u}}
+  {R D π N z j e C Y A p q i α β g h : ZFSet.{u}}
 
 local notation "W" => aleph1In V
 local notation "Γ" => finSubsetsIn V W
@@ -31,7 +31,7 @@ local notation "κ" => aleph2In V
 
 namespace Table
 
-variable (t : Table V π e C A) (l : Layout V R D π N z j e C)
+variable (t : Table V π e C Y A) (l : Layout V R D π N z j e C Y)
   (hg : g ∈ finSubsetsIn V (aleph1In V)) (hp : p ∈ fsDomain V (aleph2In V))
 
 include t hg hp
@@ -41,7 +41,7 @@ theorem point : apply (apply A g) p ∈ fsDomain V κ := (t.map g hg p hp).1
 theorem support : dom (apply (apply A g) p) = dom p := (t.map g hg p hp).2.1
 
 theorem value (hβ : β ∈ dom p) :
-    apply (apply (apply A g) p) β = apply (labels V π e C β g) (apply p β) :=
+    apply (apply (apply A g) p) β = apply (labels V π e C Y β g) (apply p β) :=
   (t.map g hg p hp).2.2 β hβ
 
 omit hp in

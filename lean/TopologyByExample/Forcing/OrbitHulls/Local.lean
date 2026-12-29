@@ -29,7 +29,7 @@ namespace TopologyByExample.Forcing.OrbitHulls
 
 open TransitiveModel Elementary
 
-variable {V : Set ZFSet.{u}} [TransitiveModel V] {R D π N z j e C A f θ K p : ZFSet.{u}}
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {R D π N z j e C Y A b f θ K p : ZFSet.{u}}
 
 local notation "W" => aleph1In V
 local notation "κ" => aleph2In V
@@ -37,8 +37,9 @@ local notation "κ" => aleph2In V
 theorem elem (hm : PPointLimit.Model V θ K) (hf : f ∈ K) : ElemModel V θ K :=
   ⟨⟨hm.mem, hm.regular, hm.large⟩, hm.elem.1, hm.elem.2.2, f, hf⟩
 
-theorem fixed_of_mem (l : Orbit.Layout V R D π N z j e C) (a : Orbit.Table V π e C A)
+theorem fixed_of_mem (l : Orbit.Layout V R D π N z j e C Y) (a : Orbit.Table V π e C Y A)
     (hm : PPointLimit.Model V θ K) (hf : f ∈ K)
+    (hbK : b ∈ K) (hy : Orbit.BoundedAt V Y C b)
     (hb : ∀ i ∈ W, apply f i ∈ W ∧ ∀ δ ∈ W, apply f i ∈ δ → apply (apply π {δ}) i = i)
     (hc : ∀ α ∈ κ, α ∈ K → K ∩ W ∈ apply C α)
     (hp : p ∈ fsDomain V κ) (hpk : p ∈ K) :
@@ -58,7 +59,11 @@ theorem fixed_of_mem (l : Orbit.Layout V R D π N z j e C) (a : Orbit.Table V π
     exact (hb _ hi).2 _ hm.height_mem
       (ZFSet.mem_inter.mpr ⟨h.lookup hf (h.lookup hpk hk), (hb _ hi).1⟩)
   have hβκ := (ZFSet.pair_mem_prod.mp (hpd.2.1 (pair_apply_mem hpd.2.2.1 hβ))).1
-  exact l.fixed h0 (fun x hx ↦ (ZFSet.mem_singleton.mp hx) ▸ hc _ hβκ hk) hi
+  by_cases hs : β ∈ dom Y
+  · rw [Orbit.labels_local h0 hs]
+    obtain ⟨hm, hfix⟩ := hy β hs _ hi
+    exact hfix _ (hc _ hβκ hk) (ZFSet.mem_inter.mpr ⟨h.lookup hbK (h.lookup hpk hk), hm⟩)
+  exact l.fixed h0 hs (fun x hx ↦ (ZFSet.mem_singleton.mp hx) ▸ hc _ hβκ hk) hi
 
 /-- At arguments in the submodel, all conditions of a nice name in the
 submodel are themselves members. -/

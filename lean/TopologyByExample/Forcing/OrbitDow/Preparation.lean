@@ -35,6 +35,7 @@ local notation "κ" => aleph2In M.carrier
 
 /-- Data connecting two schedules chosen before the iteration starts. -/
 structure Prepared (p : Orbit.Plan M) (q : DowCompacta.Layout M.carrier) : Prop where
+  plain : p.Y = ∅
   zero : ∅ ∈ q.free
   active : ∀ d ∈ κ, d ∈ q.free ↔ apply p.k d ∈ zfNat 4
   stable : Stable M.carrier p.e q.v
@@ -66,13 +67,13 @@ theorem exists_prepared (hg : GCHIn M.carrier) (hd : DiamondIn M.carrier) :
   obtain ⟨F, U, k, c, hlist, hact⟩ := s.lists hg hA fun _ h₁ h₂ h₃ ↦
     ZFSet.mem_sep.mpr ⟨h₁, h₂, h₃⟩
   obtain ⟨C, hc, -, hfix⟩ := OrbitHulls.exists_sets hlist p.layout.start
-  have l : Orbit.Layout M.carrier p.R p.D p.π p.N p.z p.j p.e C :=
-    ⟨p.layout.start, p.layout.codes, hc⟩
+  have l : Orbit.Layout M.carrier p.R p.D p.π p.N p.z p.j p.e C ∅ :=
+    ⟨p.layout.start, p.layout.codes, hc, .empty⟩
   obtain ⟨T, ht⟩ := l.table
   let p' : Orbit.Plan M := {p with
-    F := F, U := U, k := k, c := c, C := C, A := T
+    F := F, U := U, k := k, c := c, C := C, Y := ∅, A := T
     layout := l, table := ht, lists := hlist, fixed := hfix l ht}
-  refine ⟨p', q, show ∅ ∈ A from ZFSet.mem_sep.mpr ⟨h₀, fun hh ↦ hh.2.1 rfl, s.zero⟩,
+  refine ⟨p', q, rfl, show ∅ ∈ A from ZFSet.mem_sep.mpr ⟨h₀, fun hh ↦ hh.2.1 rfl, s.zero⟩,
     hact, hstable, s.same, fun Z hz hs δ hδ hn a ha ↦ ?_⟩
   obtain ⟨d, h, had, hd, -, hm, he⟩ := s.late _ hz hs _ h₀ _ hδ _ ha
   exact ⟨d, h, had, show d ∈ B from ZFSet.mem_sep.mpr ⟨h, hd, fun hh ↦ hn (hm.symm.trans hh)⟩,

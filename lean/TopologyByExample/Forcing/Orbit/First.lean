@@ -24,7 +24,7 @@ namespace TopologyByExample.Forcing.Orbit
 open TransitiveModel
 
 variable {M : CTM.{u}} {B : Book M}
-  {R D π N z j e C A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
+  {R D π N z j e C Y A p q i α β g h : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 local notation "W" => aleph1In M.carrier
 local notation "Γ" => finSubsetsIn M.carrier W
@@ -38,12 +38,12 @@ structure First (B : Book M) (R : ZFSet.{u}) : Prop where
   eq : ∀ h₀ : ∅ ∈ aleph2In M.carrier, ∀ K, IsGeneric (B.poset (B.index_lt h₀)) K →
     B.rel h₀ K = R
 
-variable (t : Table M.carrier π e C A) (l : Layout M.carrier R D π N z j e C)
+variable (t : Table M.carrier π e C Y A) (l : Layout M.carrier R D π N z j e C Y)
   (f : First B R) {hα : B.Index α} (a : Action (B.poset hα) (aleph1In M.carrier) A)
 
 include f l in
 theorem First.equivariant (h₀ : ∅ ∈ κ) (a₀ : Action (B.poset (B.index_lt h₀)) W A) :
-    Equivariant B π e C A h₀ := by
+    Equivariant B π e C Y A h₀ := by
   intro H hH g hg i hi k hk h
   rw [f.eq h₀ H hH] at h
   rw [f.eq h₀ _ (a₀.generic hg hH), labels_zero]

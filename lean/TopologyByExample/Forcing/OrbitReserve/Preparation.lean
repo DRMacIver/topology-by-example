@@ -56,9 +56,9 @@ theorem exists_scheme (hv : V ⊆ M.carrier) (hw : W = aleph1In V) (hh : CHIn V)
       ∃ q : Scheme p, q.t = t ∧ q.Support U ∧
         ∀ Q : ForcingPoset M.carrier, Q.P = W → Q.one = ∅ → Shield V c Q → Q.le ∈ q.X := by
   obtain ⟨Y, hy, hp, hm, hb⟩ := OrbitPool.exists_pool hv hw hc hs
-  obtain ⟨p, hr, hd, hx, hz, w, hw', hl, hv', d, he, hvd, hlate⟩ :=
+  obtain ⟨p, hr, hd, hx, hz, hplain, w, hw', hl, hv', d, he, hvd, hlate⟩ :=
     OrbitTimetable.exists_plan h hg hy (nonempty hv hw hh hc hm) hp
-  let q : Scheme p := ⟨t, Y, w, d, ht, hy, hw', he, hp, hl, hv', hvd, hlate⟩
+  let q : Scheme p := ⟨t, Y, w, d, hplain, ht, hy, hw', he, hp, hl, hv', hvd, hlate⟩
   refine ⟨p, hd, hx, hz, q, rfl, ⟨hpt, ?_, hb⟩, fun Q hq ho ↦ (hm Q hq ho).mpr⟩
   intro i
   have hf : first p.layout.start = first h := ForcingPoset.ext rfl hr rfl

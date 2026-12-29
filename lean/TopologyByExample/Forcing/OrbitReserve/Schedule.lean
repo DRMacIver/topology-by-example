@@ -41,6 +41,7 @@ structure Scheme (p : Orbit.Plan M) where
   w : ZFSet.{u}
   /-- Requests for the reserved stages. -/
   d : ZFSet.{u}
+  plain : p.Y = ∅
   flag : t ∈ M.carrier
   mem : X ∈ M.carrier
   values : w ∈ M.carrier

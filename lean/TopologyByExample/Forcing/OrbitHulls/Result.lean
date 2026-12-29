@@ -62,22 +62,22 @@ private theorem through {δ ξ : ZFSet.{u}} (hδ : δ ∈ W) (hξ : ξ ∈ δ) :
 
 /-- Choose all the sets of heights before specifying the action table or
 the enumeration of product conditions. -/
-theorem exists_sets (h : OrbitList.Lists M F U k c)
+theorem exists_sets_for {b : ZFSet.{u}} (hb' : b ∈ M.carrier) (h : OrbitList.Lists M F U k c)
     (hs : OrbitTree.Start M.carrier R D π N z j) :
     ∃ C ∈ M.carrier, ZFSet.IsFunc κ (powersetIn M.carrier W) C ∧
-      ∀ {e A}, Orbit.Layout M.carrier R D π N z j e C → Orbit.Table M.carrier π e C A →
-        Fixed M F U c C A := by
+      ∀ {e Y A}, Orbit.Layout M.carrier R D π N z j e C Y → Orbit.BoundedAt M.carrier Y C b →
+        Orbit.Table M.carrier π e C Y A → Fixed M F U c C A := by
   obtain ⟨f, hf, hb⟩ := exists_bounds hs
   obtain ⟨d, hd, hl⟩ := exists_codes (V := M.carrier)
   obtain ⟨H, hH, hK, hE⟩ := exists_family (fsDomain_mem (aleph2In_mem (M := M.carrier)))
-    [F, U, c, d, f] (by simp [h.mem, h.upper_mem, h.code_mem, hd, hf])
+    [F, U, c, d, f, b] (by simp [h.mem, h.upper_mem, h.code_mem, hd, hf, hb'])
   simp only [List.forall_mem_cons, List.not_mem_nil, false_implies, forall_const, and_true] at hK
   obtain ⟨C, hc, hcf, hh⟩ := exists_heights hH
-  refine ⟨C, hc, hcf, fun {e A} l a ↦ ?_⟩
+  refine ⟨C, hc, hcf, fun {e Y A} l hy a ↦ ?_⟩
   have fix (K) (hk : K ∈ H) (p) (hp : p ∈ fsDomain M.carrier κ) (hpk : p ∈ K) :
       apply (apply A {K ∩ W}) p = p := by
-    obtain ⟨⟨θ, hm⟩, -, -, -, -, hf⟩ := hK K hk
-    exact fixed_of_mem l a hm hf hb (fun α hα hαK ↦
+    obtain ⟨⟨θ, hm⟩, -, -, -, -, hf, hbK⟩ := hK K hk
+    exact fixed_of_mem l a hm hf hbK hy hb (fun α hα hαK ↦
       (hh α hα _).mpr ⟨hm.height_mem, K, hk, hαK, rfl⟩) hp hpk
   refine ⟨fun E hm hs hc ↦ ?_, fun α hα E hm hs hc ↦ ?_,
     fun α hα ξ _ δ hδ hξ i hi r hr p hp ↦ ?_, fun α hα ξ _ δ hδ hξ t ht hs p hp ↦ ?_⟩
@@ -106,6 +106,15 @@ theorem exists_sets (h : OrbitList.Lists M F U k c)
     have hi := ZFSet.mem_inter.mpr ⟨he.lookup hc htK, apply_mem_codomain h.code.1 ht⟩
     have hw := entries hm (apply_mem_codomain h.upper hα) (he.lookup hu hαK) hi hi hp
     exact fix K hk p hw.1 hw.2
+
+/-- The ordinary product actions suffice if there are no additional stages. -/
+theorem exists_sets (h : OrbitList.Lists M F U k c)
+    (hs : OrbitTree.Start M.carrier R D π N z j) :
+    ∃ C ∈ M.carrier, ZFSet.IsFunc κ (powersetIn M.carrier W) C ∧
+      ∀ {e A}, Orbit.Layout M.carrier R D π N z j e C ∅ → Orbit.Table M.carrier π e C ∅ A →
+        Fixed M F U c C A := by
+  obtain ⟨C, hc, hf, h⟩ := exists_sets_for (empty_mem M.carrier) h hs
+  exact ⟨C, hc, hf, fun l a ↦ h l (Orbit.boundedAt_empty _ _) a⟩
 
 assert_standard_axioms exists_sets
 

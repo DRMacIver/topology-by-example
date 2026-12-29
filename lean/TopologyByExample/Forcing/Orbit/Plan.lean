@@ -43,6 +43,8 @@ structure Plan (M : CTM.{u}) where
   e : ZFSet.{u}
   /-- For each stage, the heights of elementary submodels containing it. -/
   C : ZFSet.{u}
+  /-- Other label actions at designated stages, indexed by stage and then by change. -/
+  Y : ZFSet.{u}
   /-- The table giving the action of every finite change on conditions. -/
   A : ZFSet.{u}
   /-- Names for sets of ordinals or binary relations. -/
@@ -56,8 +58,8 @@ structure Plan (M : CTM.{u}) where
   /-- The ordinal listing from which individual orders are selected. -/
   L : ZFSet.{u}
   gch : GCHIn M.carrier
-  layout : Layout M.carrier R D π N z j e C
-  table : Table M.carrier π e C A
+  layout : Layout M.carrier R D π N z j e C Y
+  table : Table M.carrier π e C Y A
   lists : OrbitList.Lists M F U k c
   fixed : OrbitHulls.Fixed M F U c C A
   listing : OrbitSelection.Listing M.carrier L
@@ -65,6 +67,9 @@ structure Plan (M : CTM.{u}) where
 namespace Plan
 
 variable {M : CTM.{u}}
+
+theorem plain {p : Plan M} (h : p.Y = ∅) (α : ZFSet.{u}) : α ∉ dom p.Y :=
+  h.symm ▸ outside_empty α
 
 /-- All parameters can be chosen in advance, including the action at
 every future stage and all the sets of positions for possible flips. -/
@@ -75,9 +80,9 @@ theorem exists_plan (hg : GCHIn M.carrier) (hd : DiamondIn M.carrier) :
   obtain ⟨e, he⟩ := OrbitProduct.exists_codes M.carrier
   obtain ⟨L, hL⟩ := OrbitSelection.exists_list M.carrier
   obtain ⟨C, hc, -, hfix⟩ := OrbitHulls.exists_sets hl hs
-  have l : Layout M.carrier R D π N z j e C := ⟨hs, he, hc⟩
+  have l : Layout M.carrier R D π N z j e C ∅ := ⟨hs, he, hc, .empty⟩
   obtain ⟨A, ha⟩ := l.table
-  exact ⟨⟨R, D, π, N, z, j, e, C, A, F, U, k, c, L, hg, l, ha, hl, hfix l ha, hL⟩⟩
+  exact ⟨⟨R, D, π, N, z, j, e, C, ∅, A, F, U, k, c, L, hg, l, ha, hl, hfix l ha, hL⟩⟩
 
 end Plan
 

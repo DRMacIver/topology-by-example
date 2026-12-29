@@ -55,8 +55,8 @@ private theorem tested_forward (hx : x ∈ α) (hb : x ∈ q.block)
   refine ⟨_, apply_mem_codomain (p.layout.func hg x) hi,
     ⟨_, (mem_genericSet (a.generic hg hG).subset).mpr ((a.back hg (hG.subset h)).mpr h), hh⟩, ?_⟩
   have hn : x ≠ ∅ := fun e ↦ q.disjoint _ hb (e.symm ▸ s.zero)
-  rw [labels_later hn, s.stable x (isOrdinal_aleph2In.isTransitive _ hα hx) _
-    (off_mem hg _) _ hi]
+  rw [labels_later hn (Plan.plain s.plain _), s.stable x
+    (isOrdinal_aleph2In.isTransitive _ hα hx) _ (off_mem hg _) _ hi]
   exact he
 
 private theorem square_eq (hg : g ∈ Γ) (hG : IsGeneric (B.poset (B.index_lt hα)) G) :
@@ -74,7 +74,7 @@ private theorem square_eq (hg : g ∈ Γ) (hG : IsGeneric (B.poset (B.index_lt h
   rwa [a.move_mul hg hg, add_self, a.move_empty hG] at he
 
 theorem equivariant (hn : α ≠ ∅) (hd : α ∉ q.free) (h : Follows q B α hα) :
-    Equivariant B p.π p.e p.C p.A hα := by
+    Equivariant B p.π p.e p.C p.Y p.A hα := by
   intro G hG g hg i hi k hk hik
   let P := B.poset (B.index_lt hα)
   let H := move P p.A g G
@@ -90,9 +90,9 @@ theorem equivariant (hn : α ≠ ∅) (hd : α ∉ q.free) (h : Follows q B α h
   unfold DowCompacta.Rule at ht hu
   rw [s.square_eq (hα := hα) a hg hG] at ht
   have hl (j) (hj : j ∈ W) :
-      apply (apply q.v α) (apply (labels M.carrier p.π p.e p.C α g) j) =
+      apply (apply q.v α) (apply (labels M.carrier p.π p.e p.C p.Y α g) j) =
         apply (apply q.v α) j := by
-    rw [labels_later hn, s.stable _ hα _ (off_mem hg _) _ hj]
+    rw [labels_later hn (Plan.plain s.plain _), s.stable _ hα _ (off_mem hg _) _ hj]
   have hi' := apply_mem_codomain (p.layout.func hg α) hi
   have hk' := apply_mem_codomain (p.layout.func hg α) hk
   by_cases hb : α ∈ q.block
