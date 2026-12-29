@@ -8353,7 +8353,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 4.3 (ZFC), p. 118",
       "axioms_or_forcing_note": "ZFC existence problem; consistent with both CH (in L via morasses, Koepke-Martinez) and not-CH (Baumgartner-Shelah forcing).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 11 (Bagaria), Problem 4.3 (ZFC), p. 118).",
+      "status_notes": "Half solved: existence is consistent with ZFC (Baumgartner–Shelah 1987, Martínez 1992, Koepke–Martínez 1995). The formalised proof forces a partial order on ω₂ with compact clopen principal ideals. The consistency of non-existence and existence in ZFC remain open. Surveyed in Open Problems in Topology II (Ch. 11 (Bagaria), Problem 4.3 (ZFC), p. 118).",
       "rank": 180,
       "id": "TBE-OP-0180"
     },
@@ -50789,8 +50789,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 4.5, p. 119; also encyclopedia-general-topology, g-8, p. 352",
-      "axioms_or_forcing_note": "Juhász–Soukup–Weiss constructed a ZFC LCS space with ℵ_1 isolated points and height ω_2; lifting this ZFC construction one cardinal higher to ℵ_2 isolated points and height ω_3 is open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Juhász, Shelah, Soukup and Szentmiklóssy constructed in ZFC an LCS space with ℵ₁ isolated points and height ω₂. Their method gives ℵ₂ isolated points and height ω₃ when 2^ℵ₁ = ℵ₂ or 2^ℵ₀ > ℵ₂. The remaining case, 2^ℵ₀ ≤ ℵ₂ < 2^ℵ₁, is open.",
+      "status_notes": "Half solved: existence is consistent with ZFC. It follows from 2^ℵ₁ = ℵ₂ (Juhász–Shelah–Soukup–Szentmiklóssy 2003). The formalised proof uses the forcing for TBE-OP-0180 at the next cardinal. The consistency of non-existence and existence in ZFC remain open.",
       "rank": 1676,
       "id": "TBE-OP-1676"
     },
