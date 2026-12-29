@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public meta import Lean.Elab.Tactic.Basic
 public import Mathlib.Computability.Primrec.List
 
 /-!
@@ -15,8 +16,8 @@ projections and preimages under primitive recursive functions. Such a family con
 are defined by arithmetical formulas from its members. The sets of natural numbers in a countable
 elementary submodel form a family of this kind.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -161,23 +162,45 @@ end Ar
 theorem primrec_self : Primrec (fun a : α ↦ a) := Primrec.id
 
 
-/-- Prove that a property is arithmetical in members of the family, or that a function is
-primitive recursive, from the shape of the expression. The arguments are the closure properties of
-the family, followed by known facts of these kinds. -/
-syntax "arith " ident ("[" term,* "]")? : tactic
+meta section
 
-open Lean in
-macro_rules
-| `(tactic| arith $h:ident) => `(tactic| arith $h:ident [])
-| `(tactic| arith $h:ident [$hs,*]) => do
-  let alts ← hs.getElems.mapM fun t ↦ `(tactic| first
+open Lean Elab Tactic
+
+/-- Try the logical rules immediately on predicates. For primitive recursive functions,
+recognize variables, constants and tuple projections before trying the supplied facts. -/
+elab "arith_shape " logic:tactic : tactic => withMainContext do
+  let target := (← instantiateMVars (← getMainTarget)).consumeMData
+  unless target.isAppOf ``Primrec do return ← evalTactic logic
+  let f := target.appArg!.consumeMData
+  let body := (mkApp f (mkBVar 0)).headBeta.consumeMData
+  if body.isBVar then
+    evalTactic (← `(tactic| with_reducible exact primrec_self))
+  else if !body.hasLooseBVars then
+    evalTactic (← `(tactic| with_reducible exact Primrec.const _))
+  else match body.getAppFn.constName? with
+    | some ``Prod.fst =>
+      if body.isApp && body.appArg!.isBVar then
+        evalTactic (← `(tactic| with_reducible exact Primrec.fst))
+      else evalTactic (← `(tactic| with_reducible refine Primrec.fst.comp ?_))
+    | some ``Prod.snd =>
+      if body.isApp && body.appArg!.isBVar then
+        evalTactic (← `(tactic| with_reducible exact Primrec.snd))
+      else evalTactic (← `(tactic| with_reducible refine Primrec.snd.comp ?_))
+    | some ``Prod.mk => evalTactic (← `(tactic| with_reducible refine Primrec.pair ?_ ?_))
+    | _ => failure
+
+/-- The arithmetic tactics share the primitive recursive rules. Each supplies the
+composition theorem and the logical closure rules for its own notion of definability. -/
+def arithTactic (hs : Array (TSyntax `term)) (comp : TSyntax `term) (logic : TSyntax `tactic) :
+    MacroM (TSyntax `tactic) := do
+  let alts ← hs.mapM fun t ↦ `(tactic| first
     | with_reducible exact $t
     | with_reducible refine Primrec.comp $t ?_
     | with_reducible refine Primrec₂.comp $t ?_ ?_
-    | with_reducible refine Ar.comp $h $t ?_)
+    | with_reducible refine $comp $t ?_)
   let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
     `(tactic| first | ($a:tactic) | ($b:tactic))
-  `(tactic| repeat' ((try beta_reduce); first
+  let step ← `(tactic| ((try beta_reduce); first
     | with_reducible exact primrec_self
     | with_reducible exact Primrec.id
     | with_reducible exact Primrec.fst
@@ -200,6 +223,25 @@ macro_rules
     | with_reducible refine Primrec.succ.comp ?_
     | with_reducible refine Primrec.nat_add.comp ?_ ?_
     | with_reducible refine Primrec.nat_sub.comp ?_ ?_
+    | ($logic:tactic)))
+  -- If a supplied rule needs priority or the caller expects residual goals, use
+  -- the original order throughout.
+  `(tactic| first
+    | ((repeat' (first | arith_shape ($logic:tactic) | ($step:tactic))); done)
+    | repeat' ($step:tactic))
+
+end
+
+/-- Prove that a property is arithmetical in members of the family, or that a function is
+primitive recursive, from the shape of the expression. The arguments are the closure properties of
+the family, followed by known facts of these kinds. -/
+syntax "arith " ident ("[" term,* "]")? : tactic
+
+open Lean in
+macro_rules
+| `(tactic| arith $h:ident) => `(tactic| arith $h:ident [])
+| `(tactic| arith $h:ident [$hs,*]) => do
+  arithTactic hs.getElems (← `(term| Ar.comp $h)) (← `(tactic| first
     | with_reducible refine Ar.and $h ?_ ?_
     | with_reducible refine Ar.or $h ?_ ?_
     | with_reducible refine Ar.not $h ?_
