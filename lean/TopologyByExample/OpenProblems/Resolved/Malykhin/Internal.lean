@@ -10,10 +10,10 @@ public import TopologyByExample.Forcing.FilterLaver.Poset
 /-!
 # Obstructions to the ideal dichotomy in transitive models
 
-A family of tests on a positive set has infinitely many points in each
-row. Missing almost all the points in one row is necessary for membership
-in the ideal. The test rows can also avoid any prescribed countable list
-of members of the ideal modulo finite sets.
+For any list of members of the ideal with positive union, take
+countably many infinite sets of indices. For each member Y of the
+ideal, one of the sets consists, with finitely many exceptions, of
+indices of members of the list having a point outside Y.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -36,18 +36,18 @@ def IdealIn (V : Set ZFSet.{u}) [TransitiveModel V] (I : ZFSet.{u}) : Prop :=
   I ⊆ powersetIn V ZFSet.omega ∧ ZFSet.omega ∉ I ∧ (∀ k ∈ ZFSet.omega, k ∈ I) ∧
     (∀ X ∈ I, ∀ Y ∈ V, Y ⊆ X → Y ∈ I) ∧ (∀ X ∈ I, ∀ Y ∈ I, X ∪ Y ∈ I)
 
-/-- The witnesses to the test property for the set X and the list F. -/
-def Tests (I X F E : ZFSet.{u}) : Prop :=
-  (∀ i ∈ ZFSet.omega, (Often fun k ↦ ZFSet.pair i k ∈ E) ∧
-    (∀ k ∈ ZFSet.omega, ZFSet.pair i k ∈ E → k ∈ X) ∧
-    ∀ j ∈ ZFSet.omega, ¬ Often fun k ↦ ZFSet.pair i k ∈ E ∧ ZFSet.pair j k ∈ F) ∧
-  ∀ Y ∈ I, ∃ i ∈ ZFSet.omega, ¬ Often fun k ↦ ZFSet.pair i k ∈ E ∧ k ∈ Y
+/-- Sets of indices testing whether the rows of F leave a given member of I. -/
+def Tests (I F E : ZFSet.{u}) : Prop :=
+  (∀ i ∈ ZFSet.omega, Often fun j ↦ ZFSet.pair i j ∈ E) ∧
+    ∀ Y ∈ I, ∃ i ∈ ZFSet.omega, ¬ Often fun j ↦ ZFSet.pair i j ∈ E ∧
+      ¬ ∃ k ∈ ZFSet.omega, k ∉ Y ∧ ZFSet.pair j k ∈ F
 
-/-- Countably many tests on any positive set suffice, even with exclusions. -/
-def TestedIn (V : Set ZFSet.{u}) [TransitiveModel V] (I : ZFSet.{u}) : Prop :=
-  ∀ X ∈ powersetIn V ZFSet.omega, X ∉ I → ∀ F ∈ V,
+/-- Countably many tests suffice for every list of small sets with positive union. -/
+def TestedIn (V : Set ZFSet.{u}) (I : ZFSet.{u}) : Prop :=
+  ∀ F ∈ V, F ⊆ ZFSet.prod ZFSet.omega ZFSet.omega →
     (∀ j ∈ ZFSet.omega, ¬ Positive I fun k ↦ ZFSet.pair j k ∈ F) →
-      ∃ E ∈ V, Tests I X F E
+    (Positive I fun k ↦ ∃ j ∈ ZFSet.omega, ZFSet.pair j k ∈ F) →
+      ∃ E ∈ V, E ⊆ ZFSet.prod ZFSet.omega ZFSet.omega ∧ Tests I F E
 
 /-- One set in D meets every positive row in a positive set. -/
 def SplitsIn (V : Set ZFSet.{u}) (I D : ZFSet.{u}) : Prop :=
@@ -76,7 +76,9 @@ def ObstructionIn (V : Set ZFSet.{u}) [TransitiveModel V] (I D C f : ZFSet.{u}) 
   ∀ A ∈ powersetIn V ZFSet.omega,
     (∃ d ∈ D, ∀ a ∈ A, ∀ b ∈ ZFSet.omega, ∀ z ∈ ZFSet.omega,
       ZFSet.pair (ZFSet.pair a b) z ∈ f → b ∈ d ∨ z ∈ d) ∨
-    ∃ c ∈ C, Often fun k ↦ k ∈ c ∧ k ∈ A
+    ∃ E ∈ V, (∀ i ∈ ZFSet.omega, (Often fun k ↦ ZFSet.pair i k ∈ E) ∧
+      ∀ k ∈ ZFSet.omega, ZFSet.pair i k ∈ E → k ∈ A) ∧
+      ∀ d ∈ D, ∃ i ∈ ZFSet.omega, ¬ Often fun k ↦ ZFSet.pair i k ∈ E ∧ k ∈ d
 
 /-- The ideal dichotomy in a transitive model. -/
 def DichotomyIn (V : Set ZFSet.{u}) [TransitiveModel V] : Prop :=

@@ -31,21 +31,6 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 
 variable {L W : ZFSet.{u}}
 
-/-- A definable tail property for each stem holds uniformly on a tail. -/
-theorem uniform_stems {P : ZFSet.{u} → ZFSet.{u} → Prop} (hd : Definable2 V P)
-    (h : ∀ s ∈ FS, ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → P s η) :
-    ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ FS, P s η := by
-  have hw : ZFSet.omega.{u} ∈ V := omega_mem
-  have h1 : aleph1In V ∈ V := aleph1In_mem
-  have hF : FS.{u} ∈ V := FS_mem
-  obtain ⟨β, hβ, hb⟩ := exists_bound_of_definable h1 hw
-    (fun K hK ↦ Tower.exists_subset_aleph1 hK) hF isCountableIn_finSeqs_omega
-    (R := fun s ξ ↦ ∀ η ∈ aleph1In V, ξ ∈ η → P s η)
-    (by zfdef; exact hd.reindex (fun | 0 => 1 | _ => 0)) h
-  refine ⟨β, hβ, fun η hη hlt s hs ↦ ?_⟩
-  obtain ⟨γ, hγ, h⟩ := hb s hs
-  exact h η hη ((isOrdinal_aleph1In.mem hη).isTransitive _ hlt hγ)
-
 theorem Splitting.diagonals (h : Splitting V I (aleph1In V) L)
     (hi : I ∈ V) (hl : L ∈ V) (hw : W ∈ V) :
     ∃ ξ ∈ aleph1In V, ∀ η ∈ aleph1In V, ξ ∈ η → ∀ s ∈ FS, Positive I (Diag W s) →
