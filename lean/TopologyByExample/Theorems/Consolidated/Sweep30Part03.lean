@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.CWCompactLandmarks
 public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 import Mathlib.Tactic.Lemma
+import TopologyByExample.Theorems.DenseInjectiveSequence
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -894,60 +895,15 @@ theorem prod_compl_singleton_preconnected [PreconnectedSpace X] [PreconnectedSpa
       Or.inl ⟨trivial, rfl⟩, Or.inr ⟨rfl, trivial⟩,
       (hrow b).union (x, b) ⟨trivial, rfl⟩ ⟨rfl, trivial⟩ (hcol x)⟩
 
-/-- Every nonempty second-countable `T₁` space without isolated points admits an injective sequence
+/-- Every nonempty separable `T₁` space without isolated points admits an injective sequence
 with dense range. -/
-theorem exists_injective_dense_seq [SecondCountableTopology X] [T1Space X] [Nonempty X]
+theorem exists_injective_dense_seq [SeparableSpace X] [T1Space X] [Nonempty X]
     (hnoIso : ¬HasIsolatedPoint X) : ∃ d : ℕ → X, Injective d ∧ Dense (range d) := by
-  classical
-  obtain ⟨B, hBc, -, hBbas⟩ := exists_countable_basis X
-  let Bne : Set (Set X) := {U ∈ B | U.Nonempty}
-  have hBne_c : Bne.Countable := hBc.mono fun _ h ↦ h.1
-  have hBne_ne : Bne.Nonempty := by
+  have : Infinite X := by
+    refine ⟨fun h ↦ ?_⟩
     obtain ⟨x⟩ := ‹Nonempty X›
-    obtain ⟨U, hUB, hxU, _⟩ := hBbas.exists_subset_of_mem_open (mem_univ x) isOpen_univ
-    exact ⟨U, hUB, x, hxU⟩
-  obtain ⟨U, hUrange⟩ := hBne_c.exists_eq_range hBne_ne
-  have hUmem : ∀ n, U n ∈ Bne := fun n ↦ hUrange ▸ ⟨n, rfl⟩
-  have hUopen : ∀ n, IsOpen (U n) := fun n ↦ hBbas.isOpen (hUmem n).1
-  have hUinf : ∀ n, (U n).Infinite := fun n hfin ↦ by
-    obtain ⟨x, hxU⟩ := (hUmem n).2
-    have hcl : IsClosed (U n \ {x}) := (hfin.subset sdiff_subset).isClosed
-    have hx_open : IsOpen ({x} : Set X) := by
-      have heq : ({x} : Set X) = U n ∩ (U n \ {x})ᶜ := by
-        ext z
-        simp only [mem_singleton_iff, mem_inter_iff, mem_compl_iff, Set.mem_sdiff]
-        constructor
-        · rintro rfl; exact ⟨hxU, fun h ↦ h.2 rfl⟩
-        · rintro ⟨hzU, h⟩; by_contra hne; exact h ⟨hzU, hne⟩
-      rw [heq]
-      exact (hUopen n).inter hcl.isOpen_compl
-    exact hnoIso ⟨⟨x, hx_open⟩⟩
-  have hstep : ∀ (n : ℕ) (S : Finset X), ∃ x ∈ U n, x ∉ S := fun n S ↦
-    ((hUinf n).sdiff S.finite_toSet).nonempty
-  let d : ℕ → X := Nat.lt_wfRel.wf.fix fun n rec ↦
-    (hstep n ((Finset.range n).attach.image
-      fun k ↦ rec k.val (Finset.mem_range.1 k.property))).choose
-  have hd_spec : ∀ n : ℕ, d n ∈ U n ∧ ∀ k < n, d n ≠ d k := fun n ↦ by
-    have heq : d n = (hstep n ((Finset.range n).attach.image fun k ↦ d k.val)).choose := by
-      simpa [d] using WellFounded.fix_eq Nat.lt_wfRel.wf
-        (fun m rec ↦ (hstep m ((Finset.range m).attach.image fun k ↦
-          rec k.val (Finset.mem_range.1 k.property))).choose) n
-    have hspec := (hstep n ((Finset.range n).attach.image fun k ↦ d k.val)).choose_spec
-    rw [← heq] at hspec
-    refine ⟨hspec.1, fun k hk heq' ↦ hspec.2 ?_⟩
-    rw [Finset.mem_image]
-    exact ⟨⟨k, Finset.mem_range.2 hk⟩, Finset.mem_attach _ _, heq'.symm⟩
-  refine ⟨d, fun i j hij ↦ ?_, ?_⟩
-  · by_contra hne
-    rcases lt_or_gt_of_ne hne with hlt | hgt
-    · exact (hd_spec j).2 i hlt hij.symm
-    · exact (hd_spec i).2 j hgt hij
-  · rw [dense_iff_inter_open]
-    intro V hVo ⟨x, hxV⟩
-    obtain ⟨W, hWB, hxW, hWV⟩ := hBbas.exists_subset_of_mem_open hxV hVo
-    have hWmem : W ∈ range U := hUrange ▸ ⟨hWB, x, hxW⟩
-    obtain ⟨n, rfl⟩ := hWmem
-    exact ⟨d n, hWV (hd_spec n).1, n, rfl⟩
+    exact hnoIso ⟨⟨x, isOpen_discrete _⟩⟩
+  exact exists_injective_denseRange_of_infinite X
 
 /-- A countable disjoint union of totally path-disconnected spaces is totally path-disconnected. -/
 theorem sigma_totallyPathDisconnected {F : ℕ → Type*} [∀ n, TopologicalSpace (F n)]
@@ -1761,15 +1717,10 @@ theorem finiteDimensional_of_isClosedEmbedding {f : X → Y} (hf : IsClosedEmbed
   obtain ⟨n, hn⟩ := FiniteDimensionalSpace.out (X := Y)
   exact ⟨n, coveringDimLe_of_isClosedEmbedding hf hn⟩
 
-/-- An infinite separable T₁ space admits an injective sequence with dense range. -/
-theorem exists_dense_injection [SeparableSpace X] [T1Space X] [Infinite X] :
-    ∃ d : ℕ → X, Injective d ∧ Dense (range d) := by
-  obtain ⟨S, hSc, hSd⟩ := exists_countable_dense X
-  have _ : Countable S := hSc.to_subtype
-  have _ : Infinite S := hSd.infinite.to_subtype
-  obtain ⟨e⟩ : Nonempty (ℕ ≃ S) := nonempty_equiv_of_countable
-  exact ⟨Subtype.val ∘ e, Subtype.val_injective.comp e.injective,
-    by simpa [range_comp, e.surjective.range_eq] using hSd⟩
+/-- An infinite separable space admits an injective sequence with dense range. -/
+theorem exists_dense_injection [SeparableSpace X] [Infinite X] :
+    ∃ d : ℕ → X, Injective d ∧ Dense (range d) :=
+  exists_injective_denseRange_of_infinite X
 
 /-! ### Sum transfer lemmas -/
 
