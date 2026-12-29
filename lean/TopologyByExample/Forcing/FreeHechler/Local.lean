@@ -86,7 +86,8 @@ theorem read_code (b : ElemBridge V W θ K) (ha : A ∈ K) (hf : P ∈ K)
   refine ⟨a, ha', f, hf', ⟨h1, h2, ht⟩, (b.mem ha' ha).mp h1, (b.mem hf' hf).mp h2, ?_⟩
   rwa [b.mem (k.pair hp hx) he, b.pair hp hx, hfix, b.pair ha' hf'] at ht
 
-private theorem agree (b : ElemBridge V W θ K) (hk : CountableElemModel V θ K)
+/-- The free relations agree below the height of the source model. -/
+theorem agree (b : ElemBridge V W θ K) (hk : CountableElemModel V θ K)
     (ho : aleph1In V = aleph1In W) (hb : b.map (aleph1In V) = aleph1In W)
     (hfix : ∀ x ∈ K ∩ aleph1In V, b.map x = x) (hS : S ∈ K) :
     FreePoset.Agree V W S (b.map S) (K ∩ aleph1In V) := by
@@ -112,7 +113,8 @@ private theorem agree (b : ElemBridge V W θ K) (hk : CountableElemModel V θ K)
 
 open Hechler FreePoset
 
-private theorem fixed_bound (b : ElemBridge V W θ K)
+/-- The bridge fixes a Hechler bound since it fixes each finite stem. -/
+theorem fixed_bound (b : ElemBridge V W θ K)
     (hfs : ∀ x ∈ FS, b.map x = x) {φ : ZFSet.{u}} (hφ : φ ∈ K)
     (h : φ ∈ funsIn V FS ZFSet.omega) : b.map φ = φ := by
   obtain ⟨hv, hf⟩ := (mem_funsIn FS_mem omega_mem).mp h
@@ -123,7 +125,8 @@ private theorem fixed_bound (b : ElemBridge V W θ K)
   obtain ⟨hk, hk'⟩ := b.source.unpair (b.source.countable_sub hφ hc hx)
   rw [b.pair hk hk', hfs _ hs, b.fixed_omega hn]
 
-private theorem fixed_promise (b : ElemBridge V W θ K)
+/-- Each promise is fixed and is a subset of the common height. -/
+theorem fixed_promise (b : ElemBridge V W θ K)
     (hfix : ∀ x ∈ K ∩ aleph1In V, b.map x = x) (hS : Thin V S)
     {F : ZFSet.{u}} (hk : F ∈ K) (h : F ∈ promises V S) :
     b.map F = F ∧ ∀ z ∈ F, z ⊆ K ∩ aleph1In V := by

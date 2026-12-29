@@ -104,6 +104,45 @@ theorem IsLift.top (h : B.IsLift hb C) (hK : IsGeneric (C.poset C.index_top) K) 
     exact h.poset _ _ _
   exact Product.commute_eq hb (he h.two _ _) hK
 
+/-- Agreement of all the earlier acceptance tests suffices to identify the order on
+one initial segment of the iteration. -/
+theorem poset_eq_of_good (hb : IsGeneric T b) {C : Book (M.extend T hb)}
+    (h1 : aleph1In (M.extend T hb).carrier = aleph1In M.carrier) (hf : C.f = B.f)
+    {α} (hα : B.Index α) (hα' : C.Index α)
+    (hg : ∀ β ∈ α, B.Good β) (hc : ∀ β ∈ α, C.Good β) :
+    C.poset hα' = (B.poset hα).after hb := by
+  induction α using ZFSet.inductionOn with
+  | _ α ih =>
+  have hs : M.carrier ⊆ (M.extend _ hb).carrier := subset_genericExtension _ hb.one_mem
+  have hd := fsDomain_eq_of_subset hs h1 (B.index_mem hα)
+  refine ForcingPoset.ext hd ?_ rfl
+  have pair (p q) : ZFSet.pair p q ∈ fsIterLe (M.extend T hb).carrier C.f α ↔
+      ZFSet.pair p q ∈ fsIterLe M.carrier B.f α := by
+    rw [mem_fsIterLe_iff (C.index_subset hα') (C.index_mem hα'),
+      mem_fsIterLe_iff (B.index_subset hα) (B.index_mem hα), hd]
+    refine and_congr_right fun _ ↦ and_congr_right fun hq ↦ and_congr_right fun _ ↦ ?_
+    refine forall_congr' fun β ↦ forall_congr' fun hβ ↦ ?_
+    have hβα := ((mem_fsDomain_iff_dom_subset (B.index_mem hα) (B.index_mem hα)
+      (fun _ h ↦ h)).mp hq).2 hβ
+    have hm := B.index_subset hα hβα
+    have hn := C.index_subset hα' hβα
+    have he := ih β hβα (B.index_lt hm) (C.index_lt hn)
+      (fun _ h ↦ hg _ ((B.index_ordinal hα).isTransitive _ hβα h))
+      (fun _ h ↦ hc _ ((B.index_ordinal hα).isTransitive _ hβα h))
+    have hgood := hc β hβα
+    have heq : fsIterLe (M.extend T hb).carrier C.f β = fsIterLe M.carrier B.f β :=
+      congrArg ForcingPoset.le he
+    have ho := hg β hβα
+    rw [good_standard] at hgood ho
+    rw [iff_true_intro hgood, iff_true_intro ho, true_implies, true_implies, heq, hf,
+      fsDomain_eq_of_subset hs h1 (trans aleph2In_mem hm)]
+  ext z
+  constructor <;> intro hz
+  · obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp ((C.poset hα').le_subset hz)
+    exact (pair p q).mp hz
+  · obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp ((B.poset hα).le_subset hz)
+    exact (pair p q).mpr hz
+
 /-- If all stages remain ccc after the extra forcing, the original names
 define the same iteration in the extension. -/
 theorem exists_lift (hg : ∀ α ∈ aleph2In M.carrier, B.Good α)
@@ -119,40 +158,19 @@ theorem exists_lift (hg : ∀ α ∈ aleph2In M.carrier, B.Good α)
   let C : Book N := ⟨B.f, hs B.mem, by
     rw [show aleph2In N.carrier = _ from h2]
     exact isFunc_mono B.func (fsNicePreorders_mono hs h1 h2)⟩
-  refine ⟨C, h1, h2, rfl, ?_⟩
-  intro α
-  induction α using ZFSet.inductionOn with
-  | _ α ih =>
-  intro hα hα'
-  have hd := fsDomain_eq_of_subset hs h1 (B.index_mem hα)
-  refine ForcingPoset.ext hd ?_ rfl
-  have pair (p q) : ZFSet.pair p q ∈ fsIterLe N.carrier C.f α ↔
-      ZFSet.pair p q ∈ fsIterLe M.carrier B.f α := by
-    rw [mem_fsIterLe_iff (C.index_subset hα') (C.index_mem hα'),
-      mem_fsIterLe_iff (B.index_subset hα) (B.index_mem hα), hd]
-    refine and_congr_right fun _ ↦ and_congr_right fun hq ↦ and_congr_right fun _ ↦ ?_
-    refine forall_congr' fun β ↦ forall_congr' fun hβ ↦ ?_
-    have hβα := ((mem_fsDomain_iff_dom_subset (B.index_mem hα) (B.index_mem hα)
-      (fun _ h ↦ h)).mp hq).2 hβ
-    have hm := B.index_subset hα hβα
-    have hn := C.index_subset hα' hβα
-    have he := ih β hβα (B.index_lt hm) (C.index_lt hn)
-    have hc : C.Good β := (C.good_iff hn).mpr fun K hK ↦ by
-      obtain ⟨hK₀, hb', he', hr⟩ := stage_eq hb h1 rfl he hK
-      rw [he', hr, h1]
-      exact h β hm _ hK₀ _ hb'
-    have heq : fsIterLe N.carrier C.f β = fsIterLe M.carrier B.f β :=
-      congrArg ForcingPoset.le he
-    have ho := hg β hm
-    rw [good_standard] at hc ho
-    rw [iff_true_intro hc, iff_true_intro ho, true_implies, true_implies, heq,
-      fsDomain_eq_of_subset hs h1 (trans aleph2In_mem hm)]
-  ext z
-  constructor <;> intro hz
-  · obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp ((C.poset hα').le_subset hz)
-    exact (pair p q).mp hz
-  · obtain ⟨p, -, q, -, rfl⟩ := ZFSet.mem_prod.mp ((B.poset hα).le_subset hz)
-    exact (pair p q).mpr hz
+  have active (α) (hα : α ∈ aleph2In M.carrier) : C.Good α := by
+    induction α using ZFSet.inductionOn with
+    | _ α ih =>
+    have hα' : α ∈ aleph2In N.carrier := h2.symm ▸ hα
+    have he := poset_eq_of_good hb h1 rfl (B.index_lt hα) (C.index_lt hα')
+      (fun _ h ↦ hg _ (isOrdinal_aleph2In.isTransitive _ hα h))
+      (fun _ h ↦ ih _ h (isOrdinal_aleph2In.isTransitive _ hα h))
+    refine (C.good_iff hα').mpr fun K hK ↦ ?_
+    obtain ⟨hK₀, hb', he', hr⟩ := stage_eq hb h1 rfl he hK
+    rw [he', hr, h1]
+    exact h α hα _ hK₀ _ hb'
+  exact ⟨C, h1, h2, rfl, fun _ ha ha' ↦ poset_eq_of_good hb h1 rfl ha ha'
+    (fun _ h ↦ hg _ (B.index_subset ha h)) (fun _ h ↦ active _ (B.index_subset ha h))⟩
 
 assert_standard_axioms exists_lift
 

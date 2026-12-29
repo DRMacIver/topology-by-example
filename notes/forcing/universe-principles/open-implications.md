@@ -178,16 +178,91 @@ So each infinite b in omega contains (apply this in cl b) an almost disjoint fam
 * *Contradiction inside one P.* Selections H_0, H_1 of points on successor levels have limits in common on a club of levels, since P is indecomposable. T5 only separates outside these common limits, so pressing down gives nothing.
 * *Countably tight quotients.* A applies to every countably tight quotient of K; there each b has a subsequence which converges, so its limits in K lie in one fibre. **Stop:** nothing excludes that the first quotient of uncountable tightness appears at a limit of cofinality omega1.
 
-### 8.3 A universe with A and ~B: plan (LEAD) and exact stop
-Start with a countably tight T5 space X of weight aleph1 as Dow's, in a ground model with CH and diamond. Iterate with countable supports: the posets T(X) of Dow and Eisworth (jv1, section 8), and for each separated pair (H,L) in X a poset which separates it. A holds as in jv1, 8.2, if the coding posets have what is used there. For ~B one wants to keep
- (CC) *for each countable D in X there is d < omega1 such that, if x|d is a limit of D|d, then the whole fibre over x|d is in cl D.*
-(CC) excludes convergent sequences. A step which adds no new countable sets of points keeps it, and T(X) is of this kind. It is not proved for the coding posets or at limits.
-*What is favourable.* For the generic P u {p} there is, for a club of d, only one point of X_d in trouble, namely p|d (by 8.1.3), as for the uniformising tower.
-**Lemma (PROVED HERE).** *Suppose that each sequence (z_d), d in a stationary S, with z_d not in the closure of the earlier terms, has a stationary subsequence which converges to one point p. Let H be a subset of X and (N_d) a continuous chain of countable elementary submodels containing H, N_d n omega1 = d. Then for a club of d each h in H \ cl(H n N_d) has h|d = p|d for some p in N_d.*
-Proof. Otherwise choose such h_d for d in a stationary set, without such a p. On a club h_c is in N_d for c < d, so h_d is not in the closure of the earlier ones. Let (h_d), d in S'', converge to p. For each coordinate x all but countably many d in S'' have h_d(x) = p(x); so for d in S'' and in a club, h_d|d = p|d and p is in N_d. Contradiction. QED
-So under this hypothesis a pair (H,L) has only countably many points in trouble at each level.
-**Exact stop.** In a fusion f_0, f_1, ... in N for the poset separating (H,L), f_n puts neighbourhoods V_n of points h_n of H into the open set, with h_n converging to p|d in X_d. At later levels the V_n are split, and may have limits over p|d which are not limits of (h_n). At such a point the limit of the f_n is not continuous, although the point need not be in cl H, so the limit is not a condition. B3 2.1 gives good V_n in the final space, but only at a level above d. For the uniformising tower this does not occur, because the fibre is not split again.
-*Idea, not worked out:* let all later nodes over p|d split a sequence of clopen blocks converging to p|d only blockwise. It is not known whether such a space can have (CC). Also open: that the hypothesis of the Lemma, and (CC), pass T(X), the coding posets and limits.
+### 8.3 An obstruction to preserving countable closures
+
+One proposed construction started with a countably tight T5 compactum of weight
+$\aleph_1$ under CH and diamond. It would iterate the posets of Dow and Eisworth
+from jv1, section 8, together with orders adding open separators. To prevent
+convergent sequences the proposal was to preserve the following condition on
+the projections of $X$ onto its first countably many coordinates.
+
+**(CC)** For each countable $D\subseteq X$ there is $\delta<\omega_1$ such that
+the projection to $\delta$ is injective on $D$ and, whenever $x|\delta$ is a
+limit point of $D|\delta$, the whole fibre over $x|\delta$ lies in $\overline D$.
+
+Here $X$ is embedded in a product of $\omega_1$ metrizable spaces. The injectivity
+clause makes explicit that the projection must distinguish the members of $D$.
+Equivalently one can omit the clause and count an infinitely repeated projected
+value as a limit. One can then increase the height to distinguish all pairs
+from $D$. Without either convention the height zero would suffice for every $D$.
+
+**[Obstruction](../../../lean/TopologyByExample/Theorems/CountableSpread/Moscow.lean).**
+A separable T5 compactum satisfying (CC) has countable tightness.
+Indeed, suppose otherwise. Take $P$, $p$ and $g$ as in 8.1.1. Choose one point
+on each of $\omega_1$ levels of $P$, taking each level strictly above the
+supremum of the earlier ones. This gives a discrete subspace, by taking inverse
+images of isolating ordinal intervals. By 8.1.3 the sequence converges to $p$.
+
+Partition the sequence into two uncountable sets. These are separated, so they
+have disjoint open neighbourhoods $U$ and $V$. The point $p$ is in both closures.
+Take a countable dense subset $D$ of $U$ and apply (CC). Every neighbourhood of
+$p|\delta$ meets infinitely many points of $D|\delta$, since $p\notin D$
+and the projection is injective on $D$. Thus the fibre over $p|\delta$ lies
+in $\overline U$. But $p|\delta$ has a countable neighbourhood base. All but
+countably many terms of the sequence therefore have exactly this projection.
+In particular the fibre meets $V$, a contradiction.
+
+In fact the argument only needs $p$ to belong to a $G_\delta$ contained in
+$\overline U$. Also (CC) passes to closed subspaces. Consequently it cannot
+hold in a T5 counterexample to B under A, by applying the obstruction to the
+closure of a sequence without a converging subsequence.
+
+Here is a weaker observation about projections which does not use (CC).
+This separate argument is informal.
+
+**Lemma.** Suppose every left-separated sequence indexed by a stationary set
+in $\omega_1$ has a stationary subsequence converging to a point of $X$.
+Let $H\subseteq X$ and let $(N_\delta)$ be a continuous increasing chain of
+countable elementary submodels of a sufficiently large $H(\theta)$, containing
+$H$, the space and the projection system. Assume $N_\delta\in N_{\delta+1}$.
+For club many $\delta$ the set
+$$
+Z_\delta=\{h|\delta:h\in H\setminus\overline{H\cap N_\delta}\}
+$$
+is countable.
+
+*Proof.* Suppose $Z_\delta$ is uncountable on a stationary set $S$. Write
+$N=\bigcup_\delta N_\delta$. Each $Z_\delta$ belongs to $N$, by the assumption
+on the models. The projection of $Z_\gamma$ to $\delta$ is contained in
+$Z_\delta$ whenever $\delta<\gamma$.
+
+If on a stationary subset of $S$ some strictly shorter projection of $Z_\delta$
+is uncountable, press down to take the same shorter height on that subset.
+Recursively choose
+$h_\delta\in (H\cap N)\setminus\overline{H\cap N_\delta}$
+with distinct projections at that height. This is possible by elementarity,
+since an uncountable set belonging to $N$ has uncountably many elements in $N$.
+
+Otherwise thin $S$ to a stationary subset on which all strictly shorter
+projections are countable. For each $\delta$ there, let $\gamma$ be the next
+member of the subset. By elementarity choose $h_\delta$ as above with
+$h_\delta|\delta$ outside the projection of $Z_\gamma$ to $\delta$.
+No later chosen point has this prefix.
+
+In either case, after intersecting with a club, all earlier chosen points
+belong to $N_\delta$ at stage $\delta$, so the sequence is left-separated.
+Pass to a stationary subsequence converging to $p$. At each coordinate all
+sufficiently late terms agree with $p$ there, by first countability. Taking
+a club of closure points for these bounds gives stationarily many $\delta$
+with $h_\delta|\delta=p|\delta$, contradicting both constructions. $\square$
+
+This bounds the number of exceptional projections for a pair of sets on a club.
+It does not place their limiting branches in the individual countable models.
+
+The remaining issue is to prevent convergent sequences while allowing the
+separator of two cofinal subsequences to split the fibres in the obstruction.
+For a countable dense subset of one of the separating open sets, even the
+single fibre over the common limit must escape capture at every countable height.
 
 ## 9. CH with a Souslin tree and property B
 In the row with CH and a Souslin tree B fails in the known models (diamond gives ~B). It is not known whether CH and a Souslin tree refute B. "File 12" = `property-B-proof-side-12.md`, "file 13" = `property-B-13.md`. ct = countably tight;

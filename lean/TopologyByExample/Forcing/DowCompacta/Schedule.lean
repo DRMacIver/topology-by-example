@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.DowCompacta
 open TransitiveModel
 
 /-- The data chosen in the ground model before the orders are defined. -/
-structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] where
+structure Layout (V : Set ZFSet.{u}) [TransitiveModel V] where
   /-- The stages reserved for other iterands. -/
   free : ZFSet.{u}
   /-- The stages for adding blocks. -/
@@ -52,6 +52,9 @@ structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] where
   disjoint : ∀ d ∈ block, d ∉ free
   free_not_limit : ∀ d ∈ free, ¬ IsLimitOrdinal d
   block_not_limit : ∀ d ∈ block, ¬ IsLimitOrdinal d
+
+/-- In the original ground model every proposed order and request occurs cofinally. -/
+structure Plan (V : Set ZFSet.{u}) [TransitiveModel V] extends Layout V where
   reserve : ∀ F ∈ fsNicePreorders V, ∀ a ∈ aleph2In V,
     ∃ d ∈ aleph2In V, a ∈ d ∧ d ∈ free ∧ apply raw d = F
   requests : ∀ F ∈ fsNicePreorders V, ∀ δ ∈ aleph2In V, δ ≠ ∅ → ∀ a ∈ aleph2In V,
@@ -77,20 +80,22 @@ theorem exists_plan (hp : HasInjectionIn V (powersetIn V (aleph1In V)) (aleph2In
   have hB : B ∈ V := sep_mem_of_definable (by zfdef [hl]) h₂
   have hn (x : ZFSet.{u}) : ¬ IsLimitOrdinal (insert x x) :=
     fun h ↦ ZFSet.mem_irrefl _ (h.2.2 x (ZFSet.mem_insert _ _))
-  refine ⟨⟨A, B, v, m, r, hA, hB, hv, hm, hr, hrf, fun d hd ↦
+  refine ⟨⟨⟨A, B, v, m, r, hA, hB, hv, hm, hr, hrf, fun d hd ↦
     ⟨aleph1In_mem, apply_mem hv (trans h₂ hd), hs _ hd⟩, fun d hd h ↦
       (ZFSet.mem_sep.mp hd).2.2 (ZFSet.mem_sep.mp h).2.2, fun _ h ↦ (ZFSet.mem_sep.mp h).2.1,
-    fun _ h ↦ (ZFSet.mem_sep.mp h).2.1, ?_, ?_⟩⟩
+    fun _ h ↦ (ZFSet.mem_sep.mp h).2.1⟩, ?_, ?_⟩⟩
   · intro F hF y hy
     obtain ⟨x, hx, hyx, hf, he⟩ := hh F hF _ h₀ y hy
     have hx' := isLimitOrdinal_aleph2In.2.2 x hx
     exact ⟨_, hx', ZFSet.mem_insert_of_mem _ hyx,
-      ZFSet.mem_sep.mpr ⟨hx', hn x, (hmt _ hx').trans he⟩, (hra _ hx').trans hf⟩
+      show insert x x ∈ A from ZFSet.mem_sep.mpr ⟨hx', hn x, (hmt _ hx').trans he⟩,
+      (hra _ hx').trans hf⟩
   intro F hF δ hδ hne y hy
   obtain ⟨x, hx, hyx, hf, he⟩ := hh F hF _ hδ y hy
   have hx' := isLimitOrdinal_aleph2In.2.2 x hx
   have htag := (hmt _ hx').trans he
   exact ⟨_, hx', ZFSet.mem_insert_of_mem _ hyx,
-    ZFSet.mem_sep.mpr ⟨hx', hn x, htag ▸ hne⟩, (hra _ hx').trans hf, htag⟩
+    show insert x x ∈ B from ZFSet.mem_sep.mpr ⟨hx', hn x, htag ▸ hne⟩,
+    (hra _ hx').trans hf, htag⟩
 
 end TopologyByExample.Forcing.DowCompacta

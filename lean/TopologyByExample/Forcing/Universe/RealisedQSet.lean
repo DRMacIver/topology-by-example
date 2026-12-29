@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.DiagonalQ.Model
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Forcing.BorelConjecture.LargeCovering
 import TopologyByExample.Forcing.QSetIteration.Model
@@ -16,6 +17,8 @@ import TopologyByExample.Forcing.Universe.Splitting
 
 A finite support iteration makes the reals of a ground model of size `ℵ₁` into a `Q`-set, and
 keeps `ℵ₁` Cohen reals nonmeagre. This gives two profiles, with and without a Souslin tree.
+For the case with a tree, `DiagonalQ.exists_joint` also gives a nontrivial automorphism of
+`𝒫(ω)/Fin` in the same profile.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

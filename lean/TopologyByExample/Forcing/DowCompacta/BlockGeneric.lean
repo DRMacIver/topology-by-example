@@ -107,21 +107,25 @@ theorem exists_trace {y : ZFSet.{u}} (hy : y ∈ d) :
   rw [Forbids, pairFst_pair, pairSnd_pair]
   exact .inr ⟨zfNat_one_ne_empty, hyt⟩
 
-/-- The new neighbourhood meets the scheduled set outside every prescribed finite set. -/
-theorem selected_unbounded (o : ZFSet.IsOrdinal d) (hR : Rows V d H) (hs : D ⊆ d)
-    (hu : Uncovered d (finSubsetsIn V d) H D) {R : ZFSet.{u}} (hf : R ∈ finSubsetsIn V d) :
-    ∃ t ∈ D, t ∉ R ∧ Selected H G t := by
+/-- The new neighbourhood meets each uncovered old subset of the scheduled set
+outside every prescribed finite set. -/
+theorem selected_unbounded_of_subset (o : ZFSet.IsOrdinal d) (hR : Rows V d H) (hs : D ⊆ d)
+    {E : ZFSet.{u}} (hE : E ∈ V) (he : E ⊆ D) (hu : Uncovered d (finSubsetsIn V d) H E)
+    {R : ZFSet.{u}} (hf : R ∈ finSubsetsIn V d) : ∃ t ∈ E, t ∉ R ∧ Selected H G t := by
   have hRV := mem_of_mem_finSubsetsIn hd hf
   have hm := blocks_mem (finSubsetsIn_mem hd) hH hD
   have hsm := finSubsetsIn_mem hm
   have hpm := finSubsetsIn_mem (tags_mem hd)
   obtain ⟨_, hp, s, -, P, -, rfl, x, hx, hnx, hcov⟩ := hG.meets_of_refinements
     (F := fun p ↦ ∃ s ∈ finSubsetsIn V (blocks (finSubsetsIn V d) H D),
-      ∃ P ∈ finSubsetsIn V (tags d), p = ZFSet.pair s P ∧ ∃ x ∈ D, x ∉ R ∧ Covered H s x)
+      ∃ P ∈ finSubsetsIn V (tags d), p = ZFSet.pair s P ∧ ∃ x ∈ E, x ∉ R ∧ Covered H s x)
     (by unfold Covered Inside Hit pairFst pairSnd; zfdef) (by
       intro q hq
       obtain ⟨s, hsf, P, hP, rfl⟩ := ZFSet.mem_prod.mp (hG.subset hq)
-      obtain ⟨b, hb, hr, x, hx, hnx, hin⟩ := exists_block hd o hR hs hu hP hf
+      obtain ⟨b, hb', hr, x, hx, hnx, hin⟩ := exists_block hd o hR (he.trans hs) hu hP hf
+      have hb : b ∈ blocks (finSubsetsIn V d) H D := by
+        obtain ⟨y, hy, h⟩ := mem_blocks.mp hb'
+        exact mem_blocks.mpr ⟨y, he hy, h⟩
       have hw := insert_mem_finSubsetsIn hm hb hsf
       refine ⟨_, ZFSet.pair_mem_prod.mpr ⟨hw, hP⟩, (block_le hd hH hD).mpr
         ⟨hw, hP, hsf, hP, fun _ h ↦ ZFSet.mem_insert_of_mem _ h, fun _ h ↦ h, ?_⟩,
@@ -129,5 +133,11 @@ theorem selected_unbounded (o : ZFSet.IsOrdinal d) (hR : Rows V d H) (hs : D ⊆
       intro a ha hn
       rwa [(ZFSet.mem_insert_iff.mp ha).resolve_right hn])
   exact ⟨x, hx, hnx, s, P, hp, hcov⟩
+
+/-- The new neighbourhood meets the scheduled set outside every prescribed finite set. -/
+theorem selected_unbounded (o : ZFSet.IsOrdinal d) (hR : Rows V d H) (hs : D ⊆ d)
+    (hu : Uncovered d (finSubsetsIn V d) H D) {R : ZFSet.{u}} (hf : R ∈ finSubsetsIn V d) :
+    ∃ t ∈ D, t ∉ R ∧ Selected H G t :=
+  selected_unbounded_of_subset hG o hR hs hD (fun _ h ↦ h) hu hf
 
 end TopologyByExample.Forcing.DowCompacta

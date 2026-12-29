@@ -10,7 +10,7 @@
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
-    uv run python -m topology_by_example.universes pairs [--assume GCH] [--csv]  # among the fourteen
+    uv run python -m topology_by_example.universes pairs [--assume GCH] [--signed] [--csv]  # among the fourteen
     uv run python -m topology_by_example.universes functions [--joint lean]
     uv run python -m topology_by_example.universes check                  # the classification against the ledger
 
@@ -1171,6 +1171,12 @@ def pairs_command(universe: Universe, arguments: argparse.Namespace) -> int:
     except ValueError as error:
         print(error, file=sys.stderr)
         return 1
+    if arguments.signed:
+        if arguments.conditions:
+            print("--signed cannot be combined with --conditions", file=sys.stderr)
+            return 1
+        pairs.write_signed(sys.stdout, as_csv=arguments.csv)
+        return 0
     if arguments.conditions:
         pairs.write_conditions(sys.stdout, as_csv=arguments.csv)
         return 0
@@ -1344,8 +1350,10 @@ def main(argv: Sequence[str] | None = None, tables: Tables | None = None) -> int
                                  "implications with the unconditional table (e.g. GCH or '~Hu,O')")
     comparison.add_argument("--conditions", action="store_true",
                             help="minimal additional assumptions among the thirteen exact properties")
+    parsers["pairs"].add_argument("--signed", action="store_true",
+                                  help="show all four joint values for every pair of remaining properties")
     parsers["pairs"].add_argument("--csv", action="store_true",
-                                  help="one row per direction with the named rules and countermodel")
+                                  help="one row per direction or signed pair, with the named rules and model")
     parsers["matrix"].add_argument("--row", help="a profile theorem, e.g. realised_hechler_noTree")
     view = parsers["matrix"].add_mutually_exclusive_group()
     view.add_argument("--full", action="store_true", help="only complete assignments witnessed by one model")

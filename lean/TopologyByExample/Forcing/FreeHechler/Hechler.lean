@@ -40,7 +40,8 @@ variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
     (e e' p q : ZFSet.{u}) : Prop :=
   ∃ s φ ψ, Code V e p s φ ∧ Code W e' q s ψ
 
-private theorem meet (h : IsCopy V R O e) (he : e ∈ V) (hr : R ∈ V) (ho : O ∈ V)
+/-- Meet a dense set while also respecting a prescribed external bound. -/
+theorem meet (h : IsCopy V R O e) (he : e ∈ V) (hr : R ∈ V) (ho : O ∈ V)
     (hp : p ∈ O)
     (hc : Code V e p s φ) (hd : D ∈ V) (dense : ∀ a ∈ O, ∃ b ∈ D, ZFSet.pair b a ∈ R)
     (pre : IsPre O R) {ψ : ZFSet.{u}} (hψ : ZFSet.IsFunc FS ZFSet.omega ψ) :

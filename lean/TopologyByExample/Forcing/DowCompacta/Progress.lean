@@ -26,7 +26,7 @@ namespace TopologyByExample.Forcing.DowCompacta
 
 open TransitiveModel
 
-variable {M : CTM.{u}} {p : Plan M.carrier} {b : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {p : Layout M.carrier} {b : Book M} {G : Set ZFSet.{u}}
   {N : ZFSet.{u} → CTM.{u}} {d a : ZFSet.{u}}
 
 namespace Along

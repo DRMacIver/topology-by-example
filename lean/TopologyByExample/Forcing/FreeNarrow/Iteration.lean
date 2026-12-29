@@ -35,7 +35,7 @@ namespace Book
 open Narrow
 
 /-- Mix the free set orders with cofinally many narrow orders. -/
-theorem exists_free_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+theorem Mixes.narrow {M : CTM.{u}} (hmix : Mixes M) :
     ∃ (B : Book M) (A : ZFSet.{u}), B.HasPresentations A ∧ (∀ α ∈ aleph2In M.carrier, B.Good α) ∧
       B.Kept questions ∧ ∀ G, ∀ hg : IsGeneric (B.poset B.index_top) G,
         ¬ MeagreUniformityEqAleph1In (M.extend _ hg).carrier ∧
@@ -49,7 +49,7 @@ theorem exists_free_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
   obtain ⟨Φ, hΦ, hspec⟩ := Narrow.exists_property.{u}
   have hp := pair_mem omega_mem (pair_mem FS_mem hL)
-  obtain ⟨B, A, ha, hg, cases, late, hf⟩ := exists_free_mixed M hGCH
+  obtain ⟨B, A, ha, hg, cases, late, hf⟩ := hmix
     (freeHechler.sum family) hp hΦ (fun {V _} hV hCH ↦ by
       obtain ⟨R, hr, hr', h⟩ := Narrow.exists_isCopy hCH (hV hL)
       exact ⟨R, hr, hr', (hspec V _ _ _ (hV hL)).mpr h⟩) (fun {V _ R} hV h ↦ by
@@ -78,6 +78,25 @@ theorem exists_free_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
     exact ⟨α, hα, hγα, fun K hK ↦
       (hspec (M.extend _ hK).carrier _ _ _ (B.subset_ext _ hK hL)).mp (h K hK)⟩) hG
   exact ⟨hn, hc, hf G hG⟩
+
+/-- The iteration with narrow copies over a ground satisfying GCH. -/
+theorem exists_free_narrow (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+    ∃ (B : Book M) (A : ZFSet.{u}), B.HasPresentations A ∧ (∀ α ∈ aleph2In M.carrier, B.Good α) ∧
+      B.Kept questions ∧ ∀ G, ∀ hg : IsGeneric (B.poset B.index_top) G,
+        ¬ MeagreUniformityEqAleph1In (M.extend _ hg).carrier ∧
+        ¬ MeagreCoveringEqAleph1In (M.extend _ hg).carrier ∧
+        FreeOrBoundedIn (M.extend _ hg).carrier :=
+  (exists_free_mixed M hGCH).narrow
+
+/-- The preserved catching families keep the bounding number small. -/
+theorem bounding_of_kept_questions {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}}
+    (hCH : CHIn M.carrier) (hkept : B.Kept questions)
+    (hG : IsGeneric (B.poset B.index_top) G) :
+    BoundingNumberEqAleph1In (M.extend _ hG).carrier :=
+  (B.small_of_catches hCH hG fun _ hγ hK _ hr _ hEm hE hs h ↦
+    catches_extend_kept questions_mem isCountableIn_questions hkept hE
+      (B.index_lt hγ) hK hr hEm hs h _ (isOrdinal_aleph2In.isTransitive _ hγ)
+        B.index_top G hG rfl).1
 
 end Book
 

@@ -57,7 +57,7 @@ rules, including rules with more than one premise. A tilde denotes negation.
 | Mp | Me |
 | Al | Hu, ~Mp |
 
-There are 83 exclusions of three signed properties for which no pair is already
+There are 85 exclusions of three signed properties for which no pair is already
 excluded. In 24 of these every pair is witnessed using Lean. The drafts add no
 further such cases. Four exclusions concern only the fourteen further properties.
 Two give $A ∧ J ⇒ B$ and $A ∧ F ⇒ B$. The second follows from the first.
@@ -78,22 +78,39 @@ the pairs need not give a model of the triple.
 | First evidence | Triples |
 |---|---:|
 | Excluded by a pair | 3,592 |
-| Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,333 |
+| Excluded with every pair allowed | 85 |
+| Witnessed in Lean | 17,412 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 114 |
-| Drafts awaiting a second reading | 87 |
-| Unwitnessed, with at least one unwitnessed pair | 1,317 |
-| Unwitnessed, with every pair witnessed | 874 |
+| Drafts checked by a second reader | 101 |
+| Drafts awaiting a second reading | 82 |
+| Unwitnessed, with at least one unwitnessed pair | 1,315 |
+| Unwitnessed, with every pair witnessed | 813 |
 
-The last line is where to look for questions specific to triples. In 751
-of these cases all three pairs have Lean witnesses. Restricting the 874
-to the fourteen further properties leaves 310. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 690
+of these cases all three pairs have Lean witnesses. Restricting the 813
+to the fourteen further properties leaves 291. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
-**Joint proofs in Lean.** A [common relation](topological-models/free-branches.md)
-gives $K,L,X$ in one model. The [two chain constructions](topological-models/handoff.md#point-families-under-ch)
+**Joint proofs in Lean.** Under GCH the [point iteration with free bits](topological-models/conditional.md#joint-values-under-gch)
+gives $N,A,B,Hp$ together. In particular all three of $N,A,B$ are
+compatible with $I$ and $Hp$ simultaneously.
+The [compact neighbourhood iterations](topological-models/handoff.md#keeping-a-tower-and-changing-the-tree)
+give $¬A,¬J$ at $\mathfrak t>\aleph_1$ with Martin's axiom, with a
+Souslin tree, and with neither.
+For $\mathfrak t=\aleph_1$, the [labelled tower](topological-models/labelled-towers.md)
+with free sets gives $L,¬J$. This supplies the triple $¬C,L,¬J$.
+The [permutation tower](topological-models/orbit.md#permuting-the-promises)
+with free sets gives $¬C,L,¬Tr$. With a
+[strict power inequality](topological-models/handoff.md#permutation-towers-without-q-sets),
+other permutation towers give $X,L,¬Tr$ together with $J$, $¬K$ or $¬I$.
+A [common relation](topological-models/free-branches.md)
+gives $K,L,X$ in one model. The [small bounding number variants](topological-models/free-branches.md#keeping-a-small-bounding-number)
+give $¬K,L,X$ with $A,B,J,N$ and either value of $D$. A
+[finite support variant](topological-models/free-branches.md#small-splitting-and-large-bounding)
+gives $L,¬A,¬B,¬N$ with $X,D$ and $\mathfrak b=\operatorname{cov}(\mathcal M)=\aleph_2$.
+In particular it witnesses both $R,L,¬B$ and $R,L,¬N$.
+The [two chain constructions](topological-models/handoff.md#point-families-under-ch)
 give $N,I$ and $A,B,I$ respectively. The [terminal path model](topological-models/terminal-paths.md)
 gives $A,¬N$ together with $B,I,O$ under CH. This also refutes $O ∧ B ⇒ N$.
 [Completing the path space](topological-models/higher-paths.md) in a model
@@ -159,7 +176,8 @@ gives $F ∧ Hu ⇒ ¬UC$, and $¬UC ⇒ Hp$ applies. When $\mathfrak b=\aleph_1
 allows an unbounded scale to take the place of this prediction argument.
 The two steps removed 5,460 and 1,792 assignments respectively, leaving
 47,964. The [countable spread argument](topological-models/conditional.md#separability-and-countable-spread)
-then removed 324 more, leaving **47,640**.
+then removed 324 more, leaving 47,640. At [large tower number](topological-models/conditional.md#large-tower-number)
+$A ⇒ B$ rules out another 280 assignments. This leaves **47,360**.
 
 **The implications from $M ∧ O$, $Hu ∧ O$ and $¬D ∧ O$ to $Hp$ all
 have the same Lean countermodel.** The
@@ -177,7 +195,7 @@ in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $M ∧ ¬F ⇒ ¬Mp$ | 13,128 |
+| $M ∧ ¬F ⇒ ¬Mp$ | 13,008 |
 | $¬A ∧ Tr ⇒ F$ | 12,376 |
 | $¬N ∧ B ⇒ F$ | 11,930 |
 | $M ∧ B ⇒ ¬V$ | 10,726 |
@@ -200,14 +218,14 @@ for $\mathfrak c=\aleph_2$.
 
 | Assumption | Allowed assignments to the 27 properties |
 |---|---:|
-| $S2$ | 37,582 |
-| $¬P2$ | 43,980 |
-| $S2 ∧ ¬P2$ | 37,302 |
-| $C2$ | 23,574 |
+| $S2$ | 37,442 |
+| $¬P2$ | 43,820 |
+| $S2 ∧ ¬P2$ | 37,202 |
+| $C2$ | 23,534 |
 
-Thus 10,058 assignments require $\mathfrak s>\aleph_2$, and 3,660 require
-$P2$. Comparing the two sets of assignments gives 3,380 requiring both.
-For example all 280 assignments with $C,T,V$ require both, since $S2,P2$
+Thus 9,918 assignments require $\mathfrak s>\aleph_2$, and 3,540 require
+$P2$. Comparing the two sets of assignments gives 3,300 requiring both.
+For example all 240 assignments with $C,T,V$ require both, since $S2,P2$
 would contradict $T$. All 4,104 with $I,Al$ require large splitting number,
 with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
@@ -497,16 +515,18 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, a witness and evidence for each pair. At a given level
 the search prefers witnesses without a recorded large cardinal assumption.
 The `large_cardinal` field gives the hypothesis for the selected construction.
-Among the Lean results only $¬O,A$ and 52 triples still require
+Among the Lean results only $¬O,A$ and 49 triples still require
 a supercompact cardinal. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
 gives $¬O,B$ without that assumption. The
 [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
-supplies $Co,A$ without this assumption. Some of the drafts assume a Mahlo or an inaccessible cardinal. The triple CSV gives the
+supplies $Co,A$. With the [large tower implication](topological-models/conditional.md#large-tower-number)
+it also gives $Co,A,B$ and $A,B,Hp$ without a large cardinal assumption.
+Some of the drafts assume a Mahlo or an inaccessible cardinal. The triple CSV gives the
 same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 874 cases, keep the gap entries in which none of
+To reproduce the 813 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -519,8 +539,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,076 [joint records](universe-theorems.yaml).
-These 1,177 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,097 [joint records](universe-theorems.yaml).
+These 1,198 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -528,8 +548,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,214 records. The two draft levels
-bring it to 1,903 and 1,987 respectively. All are kept separate from
+for named models, bringing the total to 1,235 records. The two draft levels
+bring it to 1,924 and 2,008 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

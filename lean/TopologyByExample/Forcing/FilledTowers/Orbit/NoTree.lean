@@ -43,7 +43,7 @@ variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {β R X : ZFSet.{u}}
   {G : Set ZFSet.{u}} (h : Follows c B)
 include h
 
-private theorem active (hβ : β ∈ aleph2In M.carrier)
+theorem active (hβ : β ∈ aleph2In M.carrier)
     (hg : IsGeneric (B.poset (B.index_lt hβ)) G)
     (hr : c.Tables (B.ext β G) (aleph1In M.carrier) β (B.gset β G) R X)
     (hf : c.proposal β ∈ fsNicePreorders M.carrier)
@@ -65,7 +65,7 @@ private theorem active (hβ : β ∈ aleph2In M.carrier)
   exact ha H hh
 
 /-- With specialisation enabled the iteration leaves no Souslin tree. -/
-theorem noTree (hs : c.switch ≠ ∅) (hg : IsGeneric (B.poset B.index_top) G) :
+theorem noTree (hlists : c.Lists M) (hs : c.switch ≠ ∅) (hg : IsGeneric (B.poset B.index_top) G) :
     ¬ ExistsBinarySouslinTreeIn (M.extend _ hg).carrier := by
   rintro ⟨T, ht, hT⟩
   have := ext_model B.index_top hg
@@ -87,10 +87,10 @@ theorem noTree (hs : c.switch ≠ ∅) (hg : IsGeneric (B.poset B.index_top) G) 
   obtain ⟨F, hf, γ, hγ, hl⟩ := FilteredBook.exists_name B.mem B.func hφ hm
     (fun _ _ h _ _ h' ↦ h'.imp_right fun h'' ↦ IsSouslinOrder.anti h'' h)
     (fun _ _ _ _ ↦ .inl rfl) hg hd hs' (.inr hD)
-  obtain ⟨β, hβ, hγβ, hu, hu', he, htag⟩ := h.late _ hf _ (zfNat_mem_omega 2) _ hγ
+  obtain ⟨β, hβ, hγβ, hu, hu', he, htag⟩ := hlists _ hf _ (zfNat_mem_omega 2) _ hγ
   have hq : c.Task β := fun h ↦ (by decide : 2 ≠ 1)
     (zfNat_injective (show zfNat 2 = zfNat 1 from htag.symm.trans h))
-  have hsp : c.Special β := ⟨hs, fun h ↦ (by decide : 2 ≠ 0)
+  have hsp : c.Special β := ⟨hs, .inl fun h ↦ (by decide : 2 ≠ 0)
     (zfNat_injective (show zfNat 2 = zfNat 0 from htag.symm.trans h))⟩
   have hi := B.index_lt hβ
   have hsub := B.subset_of_mem B.index_top hβ
@@ -99,7 +99,18 @@ theorem noTree (hs : c.switch ≠ ∅) (hg : IsGeneric (B.poset B.index_top) G) 
   have hbase := subset_ext hi hk
   obtain ⟨R, hr, X, -, ht, hw⟩ := h.coding _ hβ ⟨hu, hu', hq⟩ _ hk
   obtain ⟨ha, hv⟩ := hl β hβ hγβ
-  have hact := h.active hβ hk ht (he.symm ▸ hf) (by rw [he]; exact ha)
+  have hact := h.active hβ hk ht (he.symm ▸ hf) (by
+    rw [he]
+    intro H hh
+    rcases ha H hh with hfull | hs
+    · exact .inl hfull
+    right
+    have := ext_model hi hh
+    change IsSouslinOrder (B.ext β H) (aleph1In M.carrier) _ at hs
+    have e : aleph1In (B.ext β H) = aleph1In M.carrier :=
+      ccc_aleph1In_eq M _ (B.hasCCC hi) hh
+    rw [← e] at hs ⊢
+    exact hs.indexTree)
   apply (hw.special hsp).destroys h.table h.layout.stage hact (hbase ho)
     (hbase h.group) (hbase h.inside.stage) (hbase h.codes) hr
     (coord_generic B.index_top hg hβ (h.good hβ)) (ext_res_subset B.index_top hi hsub hg)

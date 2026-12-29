@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FlipPoints.Result
 public import TopologyByExample.Forcing.LadderChains.Result
 public import TopologyByExample.Forcing.PointChains.Last
 public import TopologyByExample.Forcing.SplittingLimit.Result
@@ -21,6 +22,10 @@ reals. Both occur at some stage. Choose a later limit stage at which
 the list gives the right name for the set of points. Either there is
 already an uncountable free set or the chosen iterand adds one. It
 remains free and uncountable in the final model.
+
+For GCH with both compact point principles and the point family principle,
+see also `UniverseProfile.exists_gch_ladder_points` for ladder uniformisation
+and `FlipPoints.exists_gch_points_unpredictable` for unpredictability.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

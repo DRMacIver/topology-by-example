@@ -13,8 +13,8 @@ import TopologyByExample.Forcing.PartitionForcing.Definability
 /-!
 # Synchronising free sets
 
-Match two stems on a countable ordinal. When a dense set on one side requires new points,
-avoid the promises from the other side, including the sets of predecessors of its high
+Match stems on a countable ordinal. When a dense set on one side requires new points,
+avoid the promises from the other sides, including the sets of predecessors of their high
 stem points. A finite colouring of the countable ordinal lists these obstructions.
 A finite part of such a colouring either witnesses that a colour class is unbounded
 for the relation, or permits a suitable condition in the dense set.
@@ -31,7 +31,7 @@ namespace TopologyByExample.Forcing.FreePoset
 open TransitiveModel
 
 variable {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
-  {δ S T O R R' e e' p q D s F U : ZFSet.{u}}
+  {δ S T O R R' e e' p q D s F : ZFSet.{u}}
 
 /-- The data of the two free set orders agree on the countable ordinal `δ`. -/
 structure Agree (V W : Set ZFSet.{u}) [TransitiveModel V] [TransitiveModel W]
@@ -65,15 +65,20 @@ theorem Agree.symm (h : Agree V W S T δ) : Agree W V T S δ := by
     (S T e e' δ p q : ZFSet.{u}) : Prop :=
   ∃ s F t H, Code V S e p s F ∧ Code W T e' q t H ∧ s ∩ δ = t ∩ δ
 
-private theorem meet (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e ∈ V)
+/-- Meet the dense set while avoiding any finite family of external obstructions.
+Every finite piece of an obstruction below `δ` must have a common bound. -/
+theorem meet_avoiding (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e ∈ V)
     (hr : R ∈ V) (ho : O ∈ V) (hp : p ∈ O) (hc : Code V S e p s F) (hd : D ∈ V)
     (dense : ∀ a ∈ O, ∃ b ∈ D, ZFSet.pair b a ∈ R) (pre : Hechler.IsPre O R)
-    (ha : Agree V W S T δ) (hs : Thin V S) (ht : Thin W T) (hu : U ∈ promises W T) :
+    (hδ₁ : δ ∈ aleph1In V) (hne : δ ≠ ∅) (hs : Thin V S)
+    {U : Set ZFSet.{u}} (hu : U.Finite)
+    (hbnd : ∀ z ∈ U, ∀ c ∈ finSubsetsIn V δ, c ⊆ z →
+      ∃ a ∈ aleph1In V, ∀ x ∈ c, ZFSet.pair x a ∈ S) :
     ∃ r ∈ D, ZFSet.pair r p ∈ R ∧ ∃ t H, Code V S e r t H ∧
       ∀ x ∈ t, x ∈ δ → x ∉ s → ∀ z ∈ U, x ∉ z := by
   classical
   have hw := aleph1In_mem (M := V)
-  have hδ := trans hw ha.left
+  have hδ := trans hw hδ₁
   have hB := boundedSets_mem hs.mem
   have hA := freeParts_mem hs.mem
   have hP := promises_mem hs.mem
@@ -81,7 +86,8 @@ private theorem meet (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e �
   have hpv := trans ho hp
   have hsv := (mem_freeParts.mp hc.1).1
   have hS := hs.mem
-  obtain ⟨_, huB, n, f, -, -, hfn, hfs⟩ := (mem_finSubsetsIn (boundedSets_mem ht.mem)).mp hu
+  obtain ⟨U', -, ⟨n, f, -, -, hfn, hfs⟩, heU⟩ :=
+    exists_isFiniteIn_of_finite hu fun _ _ ↦ Set.mem_univ _
   let m := zfNat.{u} n
   have hm : m ∈ V := zfNat_mem n
   let P (B : ZFSet.{u}) := (∃ c ∈ finSubsetsIn V δ, ∃ i ∈ m, (∀ x ∈ c, ZFSet.pair x i ∈ B) ∧
@@ -120,7 +126,7 @@ private theorem meet (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e �
     · push Not at good
       obtain ⟨i, hi, hn⟩ := good
       have hiA : A i ⊆ aleph1In V := ZFSet.sep_subset.trans
-        (isOrdinal_aleph1In.isTransitive _ ha.left)
+        (isOrdinal_aleph1In.isTransitive _ hδ₁)
       obtain ⟨c, -, hn'⟩ := not_forall₂.mp
         (fun hb ↦ hn (mem_boundedSets.mpr ⟨hAs i hi, hiA, hb⟩))
       obtain ⟨hca, hn'⟩ := not_imp.mp hn'
@@ -138,13 +144,11 @@ private theorem meet (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e �
     · exact ZFSet.mem_insert_of_mem _ (Exists.choose_spec ‹∃ i ∈ m, x ∈ apply f i›).1
     · exact ZFSet.mem_insert _ _
   obtain ⟨B, -, hP, hb⟩ := external_open_cover hδ (insert_mem hm hm)
-    (isCountableIn_of_mem_aleph1In ha.left)
-    (isCountableIn_of_finite (insert_mem hm hm) (finite_zfNat (n + 1))) ha.nonempty
+    (isCountableIn_of_mem_aleph1In hδ₁)
+    (isCountableIn_of_finite (insert_mem hm hm) (finite_zfNat (n + 1))) hne
     (P := P) (by unfold P; zfdef) hcover hg
   rcases hP with ⟨c, hc', i, hi, hic, hn⟩ | ⟨r, hrd, hrp, t, htt, H, hH, het, hx⟩
-  · refine (hn ((ha.bounded c hc').mpr ?_)).elim
-    have hwδ := trans aleph1In_mem ha.right
-    obtain ⟨hcd, hcf⟩ := (mem_finSubsetsIn_iff hδ).mp hc'
+  · refine (hn (hbnd _ ((heU _).mp (apply_mem_codomain hfn hi)) c hc' ?_)).elim
     have hsub : c ⊆ apply f i := by
       intro x h
       have heq := hb _ _ (hic x h)
@@ -153,11 +157,9 @@ private theorem meet (h : IsCopy (freeParts V S) (promises V S) R O e) (he : e �
       · subst i
         exact (Exists.choose_spec ‹∃ i ∈ m, x ∈ apply f i›).2
       · exact (ZFSet.mem_irrefl _ (heq ▸ hi : m ∈ m)).elim
-    obtain ⟨z, hz, hzc⟩ := (mem_boundedSets.mp (huB (apply_mem_codomain hfn hi))).2.2 _
-      (mem_of_mem_finSubsetsIn hwδ (mem_finSubsetsIn_of_finite hwδ hcf hcd)) hsub hcf
-    exact ⟨z, hz, fun x h ↦ (hzc x h).2⟩
+    exact hsub
   · refine ⟨r, hrd, hrp, t, H, ⟨htt, hH, het⟩, fun x hxd hxt hxs z hz hxz ↦ ?_⟩
-    obtain ⟨i, hi, hiz⟩ := hfs z hz
+    obtain ⟨i, hi, hiz⟩ := hfs z ((heU z).mpr hz)
     have hg' : ∃ i ∈ m, x ∈ apply f i :=
       ⟨i, hi, by rw [apply_eq_of_mem (isFunction_of_isFunc hfn) hiz]; exact hxz⟩
     have heq := hb _ _ (hx x hxd hxt hxs)
@@ -177,23 +179,40 @@ theorem Agree.restrict (h : Agree V W S T δ) (hs : s ∈ freeParts V S) :
   obtain ⟨hys, hyd⟩ := ZFSet.mem_inter.mp hy
   exact hc _ hxs _ hys hxy ((h.relation _ hxd _ hyd).mpr hyx)
 
-/-- Free stems can be synchronised while testing all conditions entirely supported by `δ`. -/
-theorem projects {K : ZFSet.{u}} (h : IsCopy (freeParts V S) (promises V S) R O e)
-    (h' : IsCopy (freeParts W T) (promises W T) R' O e') (he : e ∈ V)
-    (hr : R ∈ V) (ho : O ∈ V) (pre : Hechler.IsPre O R)
-    (ha : Agree V W S T δ) (hs : Thin V S) (ht : Thin W T) (hk : K ⊆ O)
-    (agree : ∀ i ∈ K, ∃ t H, Code V S e i t H ∧ Code W T e' i t H ∧ t ⊆ δ ∧
-      ∀ z ∈ H, z ⊆ δ) :
-    Pairing.Projects V O R R' K (Match V W S T e e' δ) where
-  meet p hp q hq hm D hd hD := by
-    obtain ⟨s, F, t, H, hc, hc', hst⟩ := hm
-    obtain ⟨-, htw, htf, htf'⟩ := mem_freeParts.mp hc'.1
-    let L y := ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ T) (aleph1In W)
-    have hB := boundedSets_mem ht.mem
-    obtain ⟨U, hu, hul⟩ := exists_mem_finSubsetsIn hB (htf.image L)
-      fun _ ⟨_, hy, eq⟩ ↦ eq ▸ ht.preds_mem (htw hy)
-    obtain ⟨r, hrd, hrp, a, A, hca, hav⟩ :=
-      meet h he hr ho hp hc hd hD pre ha hs ht (union_mem_finSubsetsIn hB hc'.2.1 hu)
+/-- A matching condition contributes its promises and the predecessor sets of its
+stem points. Avoiding these obstructions suffices to extend the match. -/
+theorem obstacles (h : IsCopy (freeParts V S) (promises V S) R O e)
+    (h' : IsCopy (freeParts W T) (promises W T) R' O e') (pre : Hechler.IsPre O R)
+    (hp : p ∈ O) (hq : q ∈ O) (hc : Code V S e p s F)
+    (hm : Match V W S T e e' δ p q) (ha : Agree V W S T δ) (ht : Thin W T) :
+    ∃ U : Set ZFSet.{u}, U.Finite ∧
+      (∀ z ∈ U, ∀ c ∈ finSubsetsIn V δ, c ⊆ z →
+        ∃ a ∈ aleph1In V, ∀ x ∈ c, ZFSet.pair x a ∈ S) ∧
+      ∀ r a A, ZFSet.pair r p ∈ R → Code V S e r a A →
+        (∀ x ∈ a, x ∈ δ → x ∉ s → ∀ z ∈ U, x ∉ z) →
+        ∃ z, ZFSet.pair z q ∈ R' ∧ Match V W S T e e' δ r z := by
+  obtain ⟨s', F', t, H, hd, hc', hst⟩ := hm
+  have hss := ((h.le_iff _ hp _ hp _ hc.1 _ hd.1 _ hc.2.1 _ hd.2.1
+    hc.2.2 hd.2.2).mp (pre.refl _ hp)).1
+  have hss' := ((h.le_iff _ hp _ hp _ hd.1 _ hc.1 _ hd.2.1 _ hc.2.1
+    hd.2.2 hc.2.2).mp (pre.refl _ hp)).1
+  have heq : s' = s := ZFSet.ext fun _ ↦ ⟨(hss ·), (hss' ·)⟩
+  subst s'
+  obtain ⟨-, htw, htf, htf'⟩ := mem_freeParts.mp hc'.1
+  let L y := ZFSet.sep (fun x ↦ ZFSet.pair x y ∈ T) (aleph1In W)
+  have hB := boundedSets_mem ht.mem
+  obtain ⟨U, hu, hul⟩ := exists_mem_finSubsetsIn hB (htf.image L)
+    fun _ ⟨_, hy, eq⟩ ↦ eq ▸ ht.preds_mem (htw hy)
+  have hU := union_mem_finSubsetsIn hB hc'.2.1 hu
+  refine ⟨{z | z ∈ H ∪ U}, finite_of_mem_finSubsetsIn hB hU, ?_, ?_⟩
+  · intro z hz c hcf hcz
+    have hwδ := trans aleph1In_mem ha.right
+    obtain ⟨hcd, hfin⟩ := (mem_finSubsetsIn_iff (trans aleph1In_mem ha.left)).mp hcf
+    obtain ⟨a, hwa, hac⟩ :=
+      (mem_boundedSets.mp (subset_of_mem_finSubsetsIn hB hU hz)).2.2 _
+        (mem_of_mem_finSubsetsIn hwδ (mem_finSubsetsIn_of_finite hwδ hfin hcd)) hcz hfin
+    exact (ha.bounded c hcf).mpr ⟨a, hwa, fun x hx ↦ (hac x hx).2⟩
+  · intro r a A hrp hca hav
     have hsa := ((h.le_iff _ (pre.left hrp) _ hp _ hca.1 _ hc.1 _ hca.2.1 _ hc.2.1
       hca.2.2 hc.2.2).mp hrp).1
     obtain ⟨_, hw, hf, hfree⟩ := mem_freeParts.mp (ha.restrict hca.1)
@@ -219,7 +238,7 @@ theorem projects {K : ZFSet.{u}} (h : IsCopy (freeParts V S) (promises V S) R O 
         exact hfree _ ((ZFSet.mem_union.mp hx).elim (fun hxt ↦
           ZFSet.mem_inter.mpr ⟨hsa ((hsd hxd).mpr hxt), hxd⟩) id) _ hyd hxy hT
     obtain ⟨z, hz, hzb⟩ := h'.surj _ hby _ hc'.2.1
-    refine ⟨r, hrd, z, hrp, (h'.le_iff _ hz _ hq _ hby _ hc'.1 _ hc'.2.1 _ hc'.2.1
+    refine ⟨z, (h'.le_iff _ hz _ hq _ hby _ hc'.1 _ hc'.2.1 _ hc'.2.1
       hzb hc'.2.2).mpr ⟨fun _ hx ↦ ZFSet.mem_union.mpr (.inl hx), fun _ hx ↦ hx, ?_⟩,
       a, A, _, H, hca, ⟨hby, hc'.2.1, hzb⟩, ?_⟩
     · intro x hx hxt y hy
@@ -230,6 +249,23 @@ theorem projects {K : ZFSet.{u}} (h : IsCopy (freeParts V S) (promises V S) R O 
       obtain ⟨hx, hxd⟩ := ZFSet.mem_inter.mp h
       exact (ZFSet.mem_union.mp hx).elim
         (fun hxt ↦ ZFSet.mem_inter.mpr ⟨hsa ((hsd hxd).mpr hxt), hxd⟩) id
+
+/-- Free stems can be synchronised while testing all conditions entirely supported by `δ`. -/
+theorem projects {K : ZFSet.{u}} (h : IsCopy (freeParts V S) (promises V S) R O e)
+    (h' : IsCopy (freeParts W T) (promises W T) R' O e') (he : e ∈ V)
+    (hr : R ∈ V) (ho : O ∈ V) (pre : Hechler.IsPre O R)
+    (ha : Agree V W S T δ) (hs : Thin V S) (ht : Thin W T) (hk : K ⊆ O)
+    (agree : ∀ i ∈ K, ∃ t H, Code V S e i t H ∧ Code W T e' i t H ∧ t ⊆ δ ∧
+      ∀ z ∈ H, z ⊆ δ) :
+    Pairing.Projects V O R R' K (Match V W S T e e' δ) where
+  meet p hp q hq hm D hd hD := by
+    obtain ⟨s, hs', F, hf, hc⟩ := h.total _ hp
+    have hc' : Code V S e p s F := ⟨hs', hf, hc⟩
+    obtain ⟨U, hu, hb, hmatch⟩ := obstacles h h' pre hp hq hc' hm ha ht
+    obtain ⟨r, hrd, hrp, a, A, hca, hav⟩ :=
+      meet_avoiding h he hr ho hp hc' hd hD pre ha.left ha.nonempty hs hu hb
+    obtain ⟨z, hz, hmatch⟩ := hmatch r a A hrp hca hav
+    exact ⟨r, hrd, z, hrp, hz, hmatch⟩
   test p hp q hq hm i hi hpi := by
     obtain ⟨s, F, t, H, hc, hc', hst⟩ := hm
     obtain ⟨a, A, ha, ha', haδ, hAδ⟩ := agree i hi

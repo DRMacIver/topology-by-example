@@ -375,7 +375,8 @@ are listed in [universe-theorems.yaml](universe-theorems.yaml).
   fourteen further properties. Use `pairs --csv` for a proof or a countermodel
   and its supporting rules for each settled question. Use `pairs --assume GCH`
   to restrict the table to [properties left variable by GCH](topological-models/conditional.md),
-  or `pairs --conditions` for minimal additional hypotheses among the thirteen
+  adding `--signed` to see the four possible joint values of each pair.
+  Use `pairs --conditions` for minimal additional hypotheses among the thirteen
   exact properties.
 * `matrix` gives one row per exact profile and a column for each further property.
   Use `matrix --csv` for the full list of proof references, or add
@@ -397,7 +398,7 @@ each stopped.
 
 ### The state of the calculation
 
-The implications proved in Lean allow 47,640 combinations of the 27 properties. They leave 101
+The implications proved in Lean allow 47,360 combinations of the 27 properties. They leave 101
 assignments to the thirteen exact properties, and each of these is realised by a model in Lean.
 
 For each further property, a profile can force a sign, admit witnesses of both
@@ -407,44 +408,73 @@ counts only profiles that force a sign. Run
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 9 | 64 | 5 | 23 |
+| L | 11 | 64 | 6 | 20 |
 | N | 52 | 26 | 17 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
-| A | 44 | 23 | 28 (1†) | 6 |
-| B | 24 | 0 | 53 (1†) | 24 |
-| J | 27 | 66 | 4 | 4 |
+| A | 46 (1†) | 23 | 26 | 6 |
+| B | 26 | 0 | 51 (1†) | 24 |
+| J | 29 | 66 | 2 | 4 |
 | V | 16 | 34 | 17 | 34 |
 | I | 0 | 68 | 7 | 26 |
 | Hp | 39 | 22 | 28 | 12 |
 | F | 58 | 35 | 6 | 2 |
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
-| Tr | 77 | 2 | 18 | 4 |
-| Total | 384 | 599 | 278 (2†) | 153 |
+| Tr | 86 | 2 | 9 | 4 |
+| Total | 401 (1†) | 599 | 264 (1†) | 150 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 384 further pairs there are witnesses on both sides. In particular the
+For 401 further pairs there are witnesses on both sides. In particular the
 [Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
 gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
 The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
 gives L in both random models with a small bounding number and no Souslin tree.
 [Ranked splitting](topological-models/handoff.md#splitting-with-countably-supported-codes)
 gives counterexamples to B in six more random extensions.
-This gives **983 settled pairs without a large cardinal hypothesis**.
-Of the remaining 431 pairs, 278 have a witness on one side and 153 have neither.
-A [common relation](topological-models/free-branches.md) gives $K,L$ together
-with $2^{\aleph_1}>\mathfrak c$.
+The [compact neighbourhood iterations](topological-models/handoff.md#keeping-a-tower-and-changing-the-tree)
+give ¬A and ¬J together in both large tower number profiles without Martin's axiom.
+A [Q-set iteration](topological-models/free-qset.md) gives L with an uncountable
+$Q$-set and $\mathfrak s=\aleph_1<\mathfrak b=\mathfrak c=\aleph_2$.
+A [moving list](topological-models/orbit.md) gives L and ¬A together with an
+uncountable $Q$-set and $\mathfrak t=\aleph_1<\mathfrak s=\mathfrak b=\mathfrak c=\aleph_2$.
+The [labelled tower models](topological-models/labelled-towers.md)
+refute J at these cardinal values with or without a Souslin tree.
+At the same values, a [permutation tower](topological-models/orbit.md#permuting-the-promises)
+gives $¬Tr$ for either choice of the Souslin hypothesis.
+[Four more towers](topological-models/handoff.md#permutation-towers-without-q-sets)
+give $¬Tr$ without uncountable $Q$-sets or Souslin trees, three of them together
+with $L$ and $2^{\aleph_1}>\mathfrak c$.
+A [pruned forest](topological-models/handoff.md#small-splitting-and-large-bounding-in-the-power-gap)
+gives $¬Tr$ in a fourth profile with that power inequality and no Souslin trees.
+A [diagonal automorphism](topological-models/orbit.md#a-diagonal-automorphism)
+gives $¬Tr$ with a small nonmeagre set, an uncountable $Q$-set and a Souslin tree.
+A [forest with countable traces](topological-models/handoff.md#countable-traces-in-the-power-gap)
+gives $¬Tr$ with a small nonmeagre set, no Souslin trees and $\mathfrak c=\aleph_2<2^{\aleph_1}$.
+This gives **999 settled pairs without a large cardinal hypothesis**.
+Assuming a supercompact cardinal gives A with a large tower number and a
+Souslin tree, settling one more pair. With that assumption 264 pairs have a
+witness on one side and 150 have neither.
+The [common relation construction](topological-models/free-branches.md) gives
+$K,L$ together with $2^{\aleph_1}>\mathfrak c$. Its two variants with
+$\mathfrak b=\aleph_1$ give $L,¬K$ with the same strict power inequality
+and either value of the splitting number at continuum $\aleph_2$.
+The [fourth model](topological-models/free-branches.md#small-splitting-and-large-bounding)
+keeps $L$ with $\mathfrak s=\aleph_1<\mathfrak b=\mathfrak c=\aleph_2<2^{\aleph_1}$
+and refutes $A,B,N$ together. The [narrow variant](topological-models/free-branches.md#the-two-choices-of-bounding-number)
+does the same with $\mathfrak b=\aleph_1$ as well.
 The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
 gives A and the [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
-gives ¬A, both with Martin's axiom. Only two one-sided results still use a supercompact cardinal.
-Including drafts checked by a second reader brings the total to 995.
+gives ¬A, both with Martin's axiom. The only remaining use of a
+supercompact cardinal outside the 1,000 settled pairs is for B in the large
+tower number profile with a Souslin tree.
+Including drafts checked by a second reader brings the total to 1,008.
 
 A combination of all 27 properties needs all its values in one model.
-Twenty-three of the 47,640 allowed assignments are realised in this sense in Lean.
+Twenty-three of the 47,360 allowed assignments are realised in this sense in Lean.
 Among them is a [model of CH without Souslin trees](topological-models/handoff.md#ch-without-souslin-trees)
 in which B fails.
 The [minimum clause basis](topological-models/basis.md) describes the current
@@ -454,7 +484,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 43 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 37 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 874 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 813 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

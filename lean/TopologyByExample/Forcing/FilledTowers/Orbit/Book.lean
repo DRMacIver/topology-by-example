@@ -107,30 +107,38 @@ end Tables
 
 /-! ### The uniform order on the free stages -/
 
-open Book Hechler FSFrame
+open Book Hechler FSFrame TreePoset
 
 variable {M : CTM.{u}} {B : Book M} {c : Config.{u}} {β : ZFSet.{u}}
 
-private def Free (V : Set ZFSet.{u}) (r β G O i j : ZFSet.{u}) :=
+/-- The pointwise test for a comparison at a free stage. -/
+def Free (V : Set ZFSet.{u}) (r β G O i j : ZFSet.{u}) :=
   let c := Config.unpack r
   (β ∈ O → Coin.Le i j) ∧
   (β ∉ O → ¬ c.Task β → OrderAt c.A β G i j) ∧
   (β ∉ O → c.Task β → ∃ R ∈ V, ∃ X ∈ V,
     Tabulated V r O β G R X ∧ c.Compare V O β R X i j)
 
-theorem exists_book (h : c.Valid M) : ∃ B : Book M, Follows c B := by
-  have hr := Book.followable_order h.pack_mem (fun V _ ↦ Free V) (by
-    simp only [Free, Config.Compare, Config.Special, Config.Task, Coin.Le, pos, neg,
-      Config.unpack]
-    uform_auto [term_fst, term_snd, term_zeroth, uniform_orderAt, uniform_tabulated,
-      uniform_le, Forest.uniform_step])
-  obtain ⟨B, ht, hB⟩ := exists_default_book h.ok hr
-  refine ⟨B, h, ht, fun β hβ hn ho G hg i hi j hj ↦ ?_,
+theorem uniform_free : Uniform.{u} fun V _ ρ ↦
+    Free V (ρ 0) (ρ 1) (ρ 2) (ρ 3) (ρ 4) (ρ 5) := by
+  simp only [Free, Config.Compare, Config.Special, Config.Task, Coin.Le, pos, neg,
+    Config.unpack]
+  uform_auto [term_fst, term_snd, term_zeroth, uniform_orderAt, uniform_tabulated,
+    uniform_le, Forest.uniform_step]
+
+/-- The comparisons at the free stages suffice to identify the orbit rules. -/
+theorem follows_of_orders (h : c.Valid M) (ht : IsTower c.D B)
+    (hB : ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, β ∉ c.D.T →
+      ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hβ)) G, ∀ i ∈ aleph1In M.carrier,
+        ∀ j ∈ aleph1In M.carrier, ZFSet.pair i j ∈ B.rel hβ G ↔
+          Free (M.extend _ hg).carrier c.pack β (B.gset β G) (aleph1In M.carrier) i j) :
+    Follows c B := by
+  refine ⟨h, ht, fun β hβ hn ho G hg i hi j hj ↦ ?_,
     fun β hβ hn ho hq G hg i hi j hj ↦ ?_, fun β hβ hq G hg ↦ ?_⟩
-  · have e := (hB β hβ hn).choose_spec.2 G hg i hi j hj
+  · have e := (hB β hβ hn) G hg i hi j hj
     simp only [Free, ho, true_implies, not_true_eq_false, false_implies, and_true] at e
     exact e
-  · have e := (hB β hβ hn).choose_spec.2 G hg i hi j hj
+  · have e := (hB β hβ hn) G hg i hi j hj
     simp only [Free, Config.unpack_pack, ho, hq, not_false_eq_true, false_implies, true_implies,
       true_and, and_true] at e
     exact e
@@ -138,12 +146,17 @@ theorem exists_book (h : c.Valid M) : ∃ B : Book M, Follows c B := by
   have hm := subset_ext (B.index_lt hβ) hg
   obtain ⟨R, hr, X, hx, ho⟩ := h.exists_tables hm (hm (trans aleph2In_mem hβ)) (gset_mem_ext _ hg)
   refine ⟨_, hr, _, hx, ho, fun i hi j hj ↦ ?_⟩
-  have e := (hB β hβ hq.1).choose_spec.2 G hg i hi j hj
+  have e := (hB β hβ hq.1) G hg i hi j hj
   simp only [Free, Tabulated, Config.unpack_pack, hq.2.1, hq.2.2, not_false_eq_true,
     not_true_eq_false, false_implies, true_implies, true_and] at e
   refine e.trans ⟨?_, fun hl ↦ ⟨_, hr, _, hx, ho, hl⟩⟩
   rintro ⟨S, -, Z, -, ht, hl⟩
   obtain ⟨rfl, rfl⟩ := ho.unique ht
   exact hl
+
+theorem exists_book (h : c.Valid M) : ∃ B : Book M, Follows c B := by
+  have hr := Book.followable_order h.pack_mem (fun V _ ↦ Free V) uniform_free
+  obtain ⟨B, ht, hB⟩ := exists_default_book h.ok hr
+  exact ⟨B, follows_of_orders h ht fun β hβ hn ↦ (hB β hβ hn).choose_spec.2⟩
 
 end TopologyByExample.Forcing.MixedTower.Orbit

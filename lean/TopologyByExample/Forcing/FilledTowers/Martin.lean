@@ -29,27 +29,26 @@ namespace TopologyByExample.Forcing.MixedTower
 
 open TransitiveModel
 
+/-- Any cofinal set of tower stages contains consecutive pairs above every stage. -/
+theorem exists_prev_above_of_cofinal {N : CTM.{u}} {D : Code.{u}}
+    (hT : ∀ β ∈ aleph2In N.carrier, ∃ ζ ∈ D.T, β ∈ ζ) (hs : D.T ⊆ aleph2In N.carrier)
+    {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In N.carrier) :
+    ∃ ζ ∈ D.T, ∃ β, γ ∈ β ∧ D.Prev ζ β := by
+  obtain ⟨β, hβ, hγβ⟩ := hT γ hγ
+  obtain ⟨α, hα, hβα⟩ := hT β (hs hβ)
+  obtain ⟨ζ, hζ, hprev, -⟩ := D.exists_next hβ hα (isOrdinal_aleph2In.mem (hs hα)) hβα
+  exact ⟨ζ, hζ, β, hγβ, hprev⟩
+
 /-- Above every stage there are a stage `ζ` with a tower forcing and a last such stage before
 `ζ`. -/
 theorem exists_prev_above {N : CTM.{u}} {D : Code.{u}} (hT : D.T = limitStages N.carrier)
     {γ : ZFSet.{u}} (hγ : γ ∈ aleph2In N.carrier) :
     ∃ ζ ∈ D.T, ∃ β, γ ∈ β ∧ D.Prev ζ β := by
-  obtain ⟨β, hβ, hγβ⟩ := exists_limitStage_above hγ
-  have hβ2 := limitStages_subset hβ
-  obtain ⟨α, hα, hβα⟩ := exists_limitStage_above hβ2
-  -- the least such stage above `β`
-  let S := ZFSet.sep (fun x ↦ β ∈ x) (limitStages N.carrier)
-  obtain ⟨ζ, hζ, hmin⟩ := ZFSet.regularity S fun h ↦
-    ZFSet.notMem_empty α (h ▸ ZFSet.mem_sep.mpr ⟨hα, hβα⟩)
-  obtain ⟨hζT, hβζ⟩ := ZFSet.mem_sep.mp hζ
-  refine ⟨ζ, hT ▸ hζT, β, hγβ, hT ▸ hβ, hβζ, fun x hx hxζ ↦ ?_⟩
-  rw [hT] at hx
-  rcases (isOrdinal_aleph2In.mem (limitStages_subset hx)).mem_trichotomous
-    (isOrdinal_aleph2In.mem hβ2) with h | h | h
-  · exact .inl h
-  · exact .inr h
-  · exact (ZFSet.notMem_empty x
-      (hmin ▸ ZFSet.mem_inter.mpr ⟨ZFSet.mem_sep.mpr ⟨hx, h⟩, hxζ⟩)).elim
+  refine exists_prev_above_of_cofinal ?_ ?_ hγ
+  · rw [hT]
+    exact fun _ ↦ exists_limitStage_above
+  · rw [hT]
+    exact limitStages_subset
 
 /-- Over a model of GCH there is an iteration with tower forcings at the stages which are not
 successors whose final model satisfies Martin's axiom at `ℵ₁`. -/

@@ -61,7 +61,8 @@ private theorem stable (hg : IsGeneric (B.poset B.index_top) G)
   simpa only [mix_empty] using he.point_eq h.table.blocks hi ∅
 
 /-- The final extension has an uncountable `Q`-set. -/
-theorem qSet (hg : IsGeneric (B.poset B.index_top) G) :
+theorem qSet (hlists : c.Lists M) (hsw : c.switch ≠ ∅ → c.switch = insert ∅ ∅)
+    (hg : IsGeneric (B.poset B.index_top) G) :
     ExistsQSetIn (M.extend _ hg).carrier := by
   have := ext_model B.index_top hg
   have hm := subset_ext B.index_top hg
@@ -72,14 +73,14 @@ theorem qSet (hg : IsGeneric (B.poset B.index_top) G) :
   refine ha.existsQSetIn_of_separating (fun _ h ↦ h) rfl fun S hS _ hs ↦ ?_
   rw [e1] at hs
   obtain ⟨F, hf, γ, hγ, hn⟩ := Avoid.exists_row_name M B.mem B.func hg hS hs
-  obtain ⟨β, hβ, hγβ, ht, ho, hf', hq⟩ := h.late _ hf _ ZFSet.omega_zero _ hγ
+  obtain ⟨β, hβ, hγβ, ht, ho, hf', hq⟩ := hlists _ hf _ ZFSet.omega_zero _ hγ
   have hj := B.index_lt hβ
   have hu := B.subset_of_mem B.index_top hβ
   have hk := res_generic B.index_top hj hu hg
   have := ext_model hj hk
   have ht' : c.Task β := fun e ↦ empty_ne_zfNat_one (hq.symm.trans e)
   obtain ⟨Y, hy, X, hx', hx, hw⟩ := h.coding _ hβ ⟨ht, ho, ht'⟩ _ hk
-  have hsp : ¬ c.Special β := fun h ↦ h.2 hq
+  have hsp : ¬ c.Special β := fun h ↦ h.2.elim (· hq) (· (hsw h.1))
   let R := zeroth (aleph1In M.carrier) c.C Y
   have hk' := subset_ext hj hk
   have hr : R ∈ B.ext β (B.res G β) := zeroth_mem (hk' aleph1In_mem) (hk' h.group) hy

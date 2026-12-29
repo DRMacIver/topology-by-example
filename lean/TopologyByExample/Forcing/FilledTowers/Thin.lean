@@ -16,8 +16,9 @@ import TopologyByExample.Forcing.TowerAutomorphisms.Thin
 
 Each uncountable set of normal conditions of the stage `η + 1` with `η` in `D.T` has an uncountable
 subset whose members have the same last stem and the same number of promises at `η` with levels
-below `β`, and whose supports have only `η` and coordinates below `β` in common in pairs. Here `β`
-is `0`, or a stage in `D.T` such that the last stage of `D.T` before it belongs to all supports.
+below `β`, and whose supports have only `η` and coordinates below `β` in common in pairs. Either
+no tower stage precedes `β`, or `β` is a tower stage whose preceding tower stage belongs to all
+supports.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.

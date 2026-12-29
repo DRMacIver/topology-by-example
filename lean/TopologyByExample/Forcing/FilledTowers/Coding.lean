@@ -45,12 +45,12 @@ level is the last stage of `D.T` before it. -/
 
 /-- The members of `ν` are pairs of a number and a condition with domain in each stage of `T` after
 `ζ`. -/
-private def At (N : Set ZFSet.{u}) [TransitiveModel N] (T ζ ν : ZFSet.{u}) : Prop :=
+@[expose] def At (N : Set ZFSet.{u}) [TransitiveModel N] (T ζ ν : ZFSet.{u}) : Prop :=
   ∀ γ ∈ T, ζ ∈ γ → ∀ y ∈ ν, ∃ i ∈ ZFSet.omega.{u}, ∃ t ∈ fsDomain N (aleph2In N),
     y = ZFSet.pair i t ∧ ∀ z ∈ t, ∃ β ∈ γ, ∃ a ∈ aleph1In N, z = ZFSet.pair β a
 
 /-- The promises. -/
-private noncomputable def promises (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) :
+@[expose] noncomputable def promises (N : Set ZFSet.{u}) [TransitiveModel N] (T : ZFSet.{u}) :
     ZFSet.{u} :=
   ZFSet.sep (fun x ↦ ∃ ζ ∈ T, ∃ ν ∈ names N, x = ZFSet.pair ζ ν ∧ At N T ζ ν)
     (ZFSet.prod T (names N))
@@ -66,12 +66,12 @@ private theorem definable_at (hT : T ∈ N) : Definable2 N (At N T) := by
   unfold At
   zfdef
 
-private theorem promises_mem (hT : T ∈ N) : promises N T ∈ N := by
+theorem promises_mem (hT : T ∈ N) : promises N T ∈ N := by
   have hn := names_mem (N := N)
   have hA := definable_at hT
   exact sep_mem_of_definable (by zfdef [hA]) (prod_mem hT hn)
 
-private theorem pair_mem_promises {ζ ν : ZFSet.{u}} : ZFSet.pair ζ ν ∈ promises N T ↔
+theorem pair_mem_promises {ζ ν : ZFSet.{u}} : ZFSet.pair ζ ν ∈ promises N T ↔
     ζ ∈ T ∧ ν ∈ names N ∧ At N T ζ ν := by
   refine ZFSet.mem_sep.trans ⟨?_, fun ⟨h1, h2, h3⟩ ↦
     ⟨ZFSet.pair_mem_prod.mpr ⟨h1, h2⟩, ζ, h1, ν, h2, rfl, h3⟩⟩
@@ -79,12 +79,12 @@ private theorem pair_mem_promises {ζ ν : ZFSet.{u}} : ZFSet.pair ζ ν ∈ pro
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨h1, h2, h3⟩
 
-private theorem mem_promises {x : ZFSet.{u}} (hx : x ∈ promises N T) :
+theorem mem_promises {x : ZFSet.{u}} (hx : x ∈ promises N T) :
     ∃ ζ ∈ T, ∃ ν ∈ names N, x = ZFSet.pair ζ ν ∧ At N T ζ ν :=
   (ZFSet.mem_sep.mp hx).2
 
 /-- The conditions named in a promise of level `ζ` belong to each stage of `T` after `ζ`. -/
-private theorem At.mem {ζ ν i t γ : ZFSet.{u}} (h : At N T ζ ν) (hT : T ⊆ aleph2In N) (hγ : γ ∈ T)
+theorem At.mem {ζ ν i t γ : ZFSet.{u}} (h : At N T ζ ν) (hT : T ⊆ aleph2In N) (hγ : γ ∈ T)
     (hζ : ζ ∈ γ) (hx : ZFSet.pair i t ∈ ν) : i ∈ ZFSet.omega ∧ t ∈ fsDomain N γ := by
   obtain ⟨i', hi, t', ht, he, hs⟩ := h γ hγ hζ _ hx
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
@@ -144,11 +144,12 @@ private theorem pre_inj (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
   exact ZFSet.pair_mem_prod.mpr (ha.mem hTs hδT hζδ hy)
 
 /-- Under the continuum hypothesis there is a coding for a cofinal set `T` of stages, if before each
-other stage there is a last stage in `T`. -/
-theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
+other nonzero stage there is a last stage in `T`. -/
+theorem exists_code_of_nonzero (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
     (hcof : ∀ β ∈ aleph2In N, ∃ γ ∈ T, β ∈ γ)
-    (hprev : ∀ δ ∈ aleph2In N, δ ∉ T → ∃ θ ∈ T, θ ∈ δ ∧ ∀ ζ ∈ T, ζ ∈ δ → ζ ∈ θ ∨ ζ = θ) :
-    ∃ D : Code.{u}, D.T = T ∧ D.Ok N ∧ D.Full N := by
+    (hprev : ∀ δ ∈ aleph2In N, δ ∉ T → δ ≠ ∅ →
+      ∃ θ ∈ T, θ ∈ δ ∧ ∀ ζ ∈ T, ζ ∈ δ → ζ ∈ θ ∨ ζ = θ) :
+    ∃ D : Code.{u}, D.T = T ∧ D.Ok N ∧ D.Full N ∧ D.X = finSubsetsIn N (promises N T) := by
   have h1 := aleph1In_mem (M := N)
   have h2 := aleph2In_mem (M := N)
   have hω : ZFSet.omega.{u} ∈ N := omega_mem
@@ -250,7 +251,7 @@ theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
   refine ⟨D, rfl, ⟨hSN, hEN, hX, hT, hTs, fun β a x hx ↦ ((hEm β a x).mp hx).2.2.1,
     fun β hβ a ha ↦ ?_, fun β hβ a ha ↦ ?_, fun β hβ k f hf L hL hLβ ↦ ?_, fun β hβ ↦ ?_,
     fun L hL ↦ hfin hL, fun L hL x hx ↦ ?_, fun γ hγ L hL ζ hζ ν hx i t h ↦ ?_, h0X,
-    fun L hL L' hL' ↦ ?_, fun L hL γ hγ ↦ ?_, hprev⟩, fun γ hγ ζ hζ ν hν ↦ ?_⟩
+    fun L hL L' hL' ↦ ?_, fun L hL γ hγ ↦ ?_, hprev⟩, fun γ hγ ζ hζ ν hν ↦ ?_, rfl⟩
   · obtain ⟨s, hs, L, -, h, -⟩ := hex hβ ha
     rw [(hval hβ ha h).1]
     exact (ZFSet.mem_sep.mp hs).2.isStem
@@ -308,5 +309,15 @@ theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
     have hsN := singleton_mem (pair_mem (trans h2 hζ2) hν.1)
     refine hXm.mpr ⟨hsN, fun x hx ↦ ZFSet.mem_singleton.mp hx ▸ hpr, isFiniteIn_of_finite hsN
       ((Set.finite_singleton (ZFSet.pair ζ ν)).subset fun x hx ↦ ZFSet.mem_singleton.mp hx)⟩
+
+/-- Under the continuum hypothesis there is a coding for a cofinal set `T` of stages, if before each
+other stage there is a last stage in `T`. -/
+theorem exists_code (hCH : CHIn N) (hT : T ∈ N) (hTs : T ⊆ aleph2In N)
+    (hcof : ∀ β ∈ aleph2In N, ∃ γ ∈ T, β ∈ γ)
+    (hprev : ∀ δ ∈ aleph2In N, δ ∉ T → ∃ θ ∈ T, θ ∈ δ ∧ ∀ ζ ∈ T, ζ ∈ δ → ζ ∈ θ ∨ ζ = θ) :
+    ∃ D : Code.{u}, D.T = T ∧ D.Ok N ∧ D.Full N := by
+  obtain ⟨D, he, ok, hf, -⟩ := exists_code_of_nonzero hCH hT hTs hcof
+    fun δ hδ ht _ ↦ hprev δ hδ ht
+  exact ⟨D, he, ok, hf⟩
 
 end TopologyByExample.Forcing.MixedTower

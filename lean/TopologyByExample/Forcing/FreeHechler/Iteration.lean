@@ -53,7 +53,7 @@ namespace Book
 
 /-- There is an iteration with presentations at all stages, cofinally many Hechler copies and
 enough stages with free set orders for free or bounded sets in the final extension. -/
-theorem exists_free_hechler (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+theorem Mixes.hechler {M : CTM.{u}} (h : Mixes M) :
     ∃ (B : Book M) (A : ZFSet.{u}), B.HasPresentations A ∧ (∀ α ∈ aleph2In M.carrier, B.Good α) ∧
       (∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
         Hechler.AlwaysCopy M B.mem B.func (apply B.f α) hα) ∧
@@ -63,7 +63,7 @@ theorem exists_free_hechler (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
         Hechler.Raw V (FSBook.env R (aleph1In V) Hechler.FS) := by
     obtain ⟨R, hR, hs, he⟩ := Hechler.exists_isCopy hc
     exact ⟨R, hR, hs, Hechler.raw_iff.mpr he⟩
-  obtain ⟨B, A, ha, hg, -, late, hf⟩ := exists_free_mixed M hGCH freeHechler Hechler.FS_mem
+  obtain ⟨B, A, ha, hg, -, late, hf⟩ := h freeHechler Hechler.FS_mem
     Hechler.pureFormula_raw create (fun {V _ _} _ h ↦ by
       obtain ⟨e, he, hc⟩ := Hechler.raw_iff.mp h
       have hA := Hechler.FS_mem (N := V)
@@ -73,6 +73,14 @@ theorem exists_free_hechler (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
   refine ⟨B, A, ha, hg, fun γ hγ ↦ ?_, hf⟩
   obtain ⟨α, hα, hγα, h⟩ := late γ hγ
   exact ⟨α, hα, hγα, fun K hK ↦ Hechler.raw_iff.mp (h K hK)⟩
+
+/-- The iteration with Hechler copies over a ground satisfying GCH. -/
+theorem exists_free_hechler (M : CTM.{u}) (hGCH : GCHIn M.carrier) :
+    ∃ (B : Book M) (A : ZFSet.{u}), B.HasPresentations A ∧ (∀ α ∈ aleph2In M.carrier, B.Good α) ∧
+      (∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
+        Hechler.AlwaysCopy M B.mem B.func (apply B.f α) hα) ∧
+      ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G, FreeOrBoundedIn (M.extend _ hG).carrier :=
+  (exists_free_mixed M hGCH).hechler
 
 end Book
 

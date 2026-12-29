@@ -1267,7 +1267,7 @@ impl PyCataloguePages {
                                 mpages[mi],
                                 tbe_kernels::leanhl::fragment(&d.anchor)
                             );
-                            (code, d.namespace.clone(), d.opens.clone(), Some(href))
+                            (code, d.namespace.clone(), d.opens.to_vec(), Some(href))
                         } else {
                             let raw: String = fallback_lean_src.call1((p_obj,))?.extract()?;
                             (raw, lean_module.clone(), Vec::new(), None)

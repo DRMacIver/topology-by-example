@@ -59,6 +59,20 @@ def die_with_parent() -> None:
         pass
 
 
+def return_freed_memory() -> None:
+    """Give the pages of freed memory back to the system (glibc; elsewhere nothing).
+
+    What the native renderer and the kernels free on their threads stays with this process: over
+    1 GB once the real site has rendered (measured 2026-12-29), which counts against the machine
+    while the processes of the next step work. It takes about 0.1 s."""
+    try:
+        import ctypes
+
+        ctypes.CDLL(None).malloc_trim(0)
+    except (OSError, AttributeError, TypeError):  # (TypeError: Windows has no CDLL(None))
+        pass
+
+
 def default_jobs() -> int:
     """The number of processes a build uses unless told: ``$TBX_SITE_JOBS`` if set, else the CPUs
     this process may use, at most :data:`MAX_DEFAULT_JOBS`."""
@@ -89,7 +103,7 @@ def start_method() -> str:
 
     A forked process has only the thread that forked it, so it must not wait for anything
     another thread held. The processes of a build do not: the parts of the model
-    (``build._aside``) derive rows and return them through a pipe; a rendering worker renders its
+    (``build._aside``) derive rows and leave them in a temporary file; a rendering worker renders its
     pages one by one without the extension's thread pool (``_render_chunk``), and all the workers
     are forked before this process starts its own rendering threads. The interpreter and the
     allocator see to their own locks. So the test suite, whose pytest-xdist workers always have
@@ -303,8 +317,13 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
         # while the parent renders the ~31k native Rust pages.
         import select
         import signal
+        import tempfile
         import time
 
+        # the worker leaves its pages' scans in a file and ends (the pipe only says that it has):
+        # one that waited to hand them over, while this process does its own part, would keep over
+        # 1 GB of its own (measured 2026-12-29)
+        result = tempfile.TemporaryFile()
         r_fd, w_fd = os.pipe()
         with warnings.catch_warnings():
             warnings.simplefilter("ignore", DeprecationWarning)
@@ -315,9 +334,12 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                 gc.disable()  # (it renders some hundreds of pages and ends)
                 os.close(r_fd)
                 payload = _rendered(site, stop)
-                with os.fdopen(w_fd, "wb") as f:
-                    f.write(payload)
+                result.write(payload)
+                result.flush()
                 code = 0
+            except BaseException:
+                traceback.print_exc()
+                raise
             finally:
                 os._exit(code)
         os.close(w_fd)
@@ -332,7 +354,6 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                         later[name] = current[n:]
                         del current[n:]
             deadline = (time.monotonic() + FORCED_FORK_TIMEOUT) if forced_fork() else None
-            chunks_raw: list[bytes] = []
             try:
                 while True:
                     if deadline is not None:
@@ -340,10 +361,8 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
                         if rem <= 0 or not select.select([r_fd], [], [], rem)[0]:
                             os.kill(pid, signal.SIGKILL)
                             raise TimeoutError
-                    chunk_b = os.read(r_fd, 1 << 20)
-                    if not chunk_b:
+                    if not os.read(r_fd, 1):
                         break
-                    chunks_raw.append(chunk_b)
             finally:
                 os.close(r_fd)
                 r_fd = -1
@@ -366,7 +385,9 @@ def render_pages(site: Site, jobs: int, method: str | None = None,
             except OSError:
                 pass
             raise
-        data = b"".join(chunks_raw)
+        with result:
+            result.seek(0)
+            data = result.read()
         if status != 0 or not data:
             raise SiteError(f"a process rendering pages stopped unexpectedly (status {status})")
         ok, payload_val = pickle.loads(data)
