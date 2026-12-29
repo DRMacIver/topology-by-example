@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0317
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SingularGroup.not_algebraic
+points: 180
+notes: >-
+  The Boolean direct sum of rank ℶ_ω satisfies PS and CC as defined. Its exponent is two and
+  the tested subgroups are trivial or the entire group. A countably compact Hausdorff group
+  cannot have uncountable strong limit size of countable cofinality. The closures of a
+  countable cover by smaller sets remain small, whereas every nonempty open set has finitely
+  many translates covering the group. This contradicts the Baire property. The size
+  restriction in TBE-OP-0668 excludes this example.

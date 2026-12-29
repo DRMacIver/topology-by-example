@@ -12292,8 +12292,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 11, p. 391",
-      "axioms_or_forcing_note": "ZFC open; necessity of PS and CC is proved in ZFC; sufficiency is consistently true up to size 2^c.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC refutation for the unrestricted statement. The case of size at most 2^𝔠 is TBE-OP-0668.",
+      "status_notes": "False for the stated conditions. The Boolean group of size ℶ_ω satisfies both algebraic tests but admits no countably compact Hausdorff group topology. Here CC asks only for finiteness or cardinality at least 𝔠. The example does not address an additional admissibility requirement or the size bound in TBE-OP-0668.",
       "rank": 317,
       "id": "TBE-OP-0317"
     },
