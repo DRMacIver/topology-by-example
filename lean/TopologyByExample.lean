@@ -5576,6 +5576,7 @@ public import TopologyByExample.Theorems.FixedPointMeagre
 public import TopologyByExample.Theorems.FixedPointMoveOffFlats
 public import TopologyByExample.Theorems.FixedPointPivotChart
 public import TopologyByExample.Theorems.FixedPointPlacement
+public import TopologyByExample.Theorems.FixedPointSweep.Isolation
 public import TopologyByExample.Theorems.FixedPointStripMatch
 public import TopologyByExample.Theorems.FixedSpecializations
 public import TopologyByExample.Theorems.FlatBundle.Euler

@@ -67,11 +67,12 @@ private theorem taper_bound (L : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 ≤ c)
 
 variable [ProperSpace E]
 
-/-- A linear perturbation, realized exactly on the half ball. -/
-theorem linear_perturb (L : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 ≤ c) (hc' : 3 * c < 1)
+/-- A linear perturbation with the transition following straight segments. -/
+theorem linear_perturb_segment (L : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 ≤ c) (hc' : 3 * c < 1)
     (h : ∀ x, ‖L x‖ ≤ c * ‖x‖) :
     ∃ g : E ≃ₜ E, (∀ x, 1 ≤ ‖x‖ → g x = x) ∧
-      ∀ x, ‖x‖ ≤ 1 / 2 → g x = x + L x := by
+      (∀ x, ‖x‖ ≤ 1 / 2 → g x = x + L x) ∧
+      ∀ x, ∃ t ∈ Icc (0 : ℝ) 1, g x = x + t • L x := by
   obtain ⟨g, hg⟩ := perturb (fun x ↦ taper x • L x) (by positivity) hc' (fun x y ↦ by
     rcases le_total ‖y‖ 1 with hy | hy
     · exact taper_bound L hc h x y hy
@@ -80,9 +81,18 @@ theorem linear_perturb (L : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 ≤ c) (hc' : 3 *
       exact taper_bound L hc h y x hx
     rw [taper_zero hx, taper_zero hy, zero_smul, zero_smul, sub_zero, norm_zero]
     positivity)
-  refine ⟨g, fun x hx ↦ ?_, fun x hx ↦ ?_⟩
+  refine ⟨g, fun x hx ↦ ?_, fun x hx ↦ ?_, fun x ↦
+    ⟨taper x, ⟨le_min zero_le_one (le_max_right _ _), min_le_left _ _⟩, hg x⟩⟩
   · rw [hg, taper_zero hx, zero_smul, add_zero]
   rw [hg, taper_one hx, one_smul]
+
+/-- A linear perturbation, realized exactly on the half ball. -/
+theorem linear_perturb (L : E →ₗ[ℝ] E) {c : ℝ} (hc : 0 ≤ c) (hc' : 3 * c < 1)
+    (h : ∀ x, ‖L x‖ ≤ c * ‖x‖) :
+    ∃ g : E ≃ₜ E, (∀ x, 1 ≤ ‖x‖ → g x = x) ∧
+      ∀ x, ‖x‖ ≤ 1 / 2 → g x = x + L x := by
+  obtain ⟨g, hg, h₁, _⟩ := linear_perturb_segment L hc hc' h
+  exact ⟨g, hg, h₁⟩
 
 /-- A compactly supported homeomorphism agreeing with a translation near a point. -/
 theorem local_translation (a b : E) :
