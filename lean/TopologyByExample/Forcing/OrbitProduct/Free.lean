@@ -112,16 +112,23 @@ private theorem combine (hS : Thin V S) (hs : s ∈ freeParts V S) (hf : F ∈ p
   intro α hα hn z hz h
   exact hold _ ((ZFSet.mem_union.mp hα).resolve_right hn) (fun h ↦ hn (hrt h)) (.inl ⟨z, hz, h⟩)
 
-/-- On a suitable cofinal set the finite free conditions satisfy the compatibility test. -/
-theorem free (hs : Thin V S) (he : e ∈ V)
-    (hc : IsCopy (freeParts V S) (promises V S) R W e)
+/-- The promise set may come from a smaller model. The argument only needs
+bounded promises and closure under pairwise unions. -/
+theorem free {P : ZFSet.{u}} (hs : Thin V S) (he : e ∈ V)
+    (hc : IsCopy (freeParts V S) P R W e)
+    (hp : P ∈ V) (hsubP : P ⊆ promises V S) (huP : ∀ p ∈ P, ∀ q ∈ P, p ∪ q ∈ P)
     (hj : J ∈ V) (hsub : J ⊆ W) (hu : IsCofinalAleph1In V J)
     (hz : Z ∈ V) (hf : ZFSet.IsFunc J W Z) :
     ∃ K ∈ V, K ⊆ J ∧ IsCofinalAleph1In V K ∧
       Large V K fun i j ↦ Meet W R (apply Z i) (apply Z j) := by
-  obtain ⟨a, ha, b, hb, haf, hbf, hab⟩ := hc.exists_coordinates hs he hj hz hf
+  have hparts := freeParts_mem hs.mem
+  obtain ⟨a, ha, haf, hab'⟩ := exists_selector_of_definable hj hparts
+    (P := fun i s ↦ ∃ F ∈ P, ZFSet.pair (apply Z i) (ZFSet.pair s F) ∈ e) (by zfdef)
+    fun i hi ↦ hc.total _ (apply_mem_codomain hf hi)
+  obtain ⟨b, hb, hbf, hab⟩ := exists_selector_of_definable hj hp
+    (P := fun i F ↦ ZFSet.pair (apply Z i) (ZFSet.pair (apply a i) F) ∈ e) (by zfdef) hab'
   obtain ⟨K, hk, hkj, hku, ρ, -, hr, hlate, k, Q, hq, hqb, hqc⟩ :=
-    exists_uniform hs hj hsub hu ha hb haf hbf
+    exists_uniform hs hj hsub hu ha hb haf (isFunc_mono hbf hsubP)
   have ha' {i} (hi : i ∈ K) := apply_mem_codomain haf (hkj hi)
   have hb' {i} (hi : i ∈ K) := apply_mem_codomain hbf (hkj hi)
   refine ⟨K, hk, hkj, hku, fun U hU hK 𝒰 h𝒰 ↦ ?_⟩
@@ -135,13 +142,14 @@ theorem free (hs : Thin V S) (he : e ∈ V)
     by_cases h : α ∈ ρ
     · exact Eventually.of_forall fun _ hn ↦ (hn h).elim
     exact (hmiss α (haw hα) (hl i hi (ZFSet.mem_sep.mp hiγ).2 _ hα h)).mono fun _ ht _ ↦ ht
-  obtain ⟨δ', hδ', hd⟩ := hs.exists_bound (hb' hi) (ha' hi)
+  obtain ⟨δ', hδ', hd⟩ := hs.exists_bound (hsubP (hb' hi)) (ha' hi)
   obtain ⟨γ', hγ', hl'⟩ := hlate δ' hδ'
   filter_upwards [h𝒰 _ hK, h𝒰 _ (RandomFree.tail hU hγ'), hmi] with j hja hjγ hmi
-  obtain ⟨h₁, h₂, h₃, h₄⟩ := combine hs (ha' hi) (hb' hi) (ha' hja) (hb' hja)
+  obtain ⟨h₁, -, h₃, h₄⟩ := combine hs (ha' hi) (hsubP (hb' hi)) (ha' hja) (hsubP (hb' hja))
     (hr _ hi) (hr _ hja) hd (hl' _ hja (ZFSet.mem_sep.mp hjγ).2) fun α hα hn h ↦ by
       obtain ⟨l, hl, h⟩ := hqc j hja α ((mem_freeParts.mp (ha' hi)).2.1 hα) h
       exact hmi α hα hn l hl h
+  have h₂ := huP _ (hb' hi) _ (hb' hja)
   obtain ⟨p, hp, hp'⟩ := hc.surj _ h₁ _ h₂
   exact ⟨p, hp, (hc.le_iff _ hp _ (apply_mem_codomain hf (hkj hi)) _ h₁ _ (ha' hi) _ h₂ _
     (hb' hi) hp' (hab i (hkj hi))).mpr h₃,

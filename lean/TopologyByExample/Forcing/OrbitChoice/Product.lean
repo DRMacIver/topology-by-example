@@ -63,14 +63,21 @@ theorem FreeQSet.Copy.isSigmaCentredIn (hc : FreeQSet.Copy V x R e) (hx : x ∈ 
 
 namespace OrbitChoice
 
+/-- Only the free set forcing needs information about its parameter in an extension. -/
+theorem Kind.classify (h : Kind V k x R) :
+    (∀ P : ForcingPoset V, P.P = aleph1In V → P.le = R → IsSigmaCentredIn V P) ∨
+      (k = zfNat 3 ∧ FreePoset.Thin V x ∧
+        ∃ e ∈ V, FreePoset.IsCopy (FreePoset.freeParts V x) (FreePoset.promises V x)
+          R (aleph1In V) e) := by
+  rcases h.2.2 with ⟨-, _, he, hc⟩ | ⟨-, hp⟩ | ⟨-, hx, -, _, he, hc⟩ | hlast
+  · exact .inl fun _ hP hR ↦ hc.isSigmaCentredIn hP hR he
+  · exact .inl fun _ hP hR ↦ hp.tower.isSigmaCentredIn hP hR
+  · exact .inl fun _ hP hR ↦ hc.isSigmaCentredIn hx he hP hR
+  exact .inr hlast
+
 /-- Every factor has the property used to prove the product chain condition. -/
-theorem Kind.good (h : Kind V k x R) : OrbitProduct.Good V R := by
-  have hs := OrbitProduct.good_of_centred h.1 h.pre
-  rcases h.2.2 with ⟨-, _, he, hc⟩ | ⟨-, hp⟩ | ⟨-, hx, -, _, he, hc⟩ | ⟨-, ht, hc⟩
-  · exact hs fun _ hP hR ↦ hc.isSigmaCentredIn hP hR he
-  · exact hs fun _ hP hR ↦ hp.tower.isSigmaCentredIn hP hR
-  · exact hs fun _ hP hR ↦ hc.isSigmaCentredIn hx he hP hR
-  exact .inr ⟨x, ht, hc⟩
+theorem Kind.good (h : Kind V k x R) : OrbitProduct.Good V R :=
+  h.classify.elim (OrbitProduct.good_of_centred h.1 h.pre) fun h ↦ .inr ⟨x, h.2⟩
 
 end OrbitChoice
 

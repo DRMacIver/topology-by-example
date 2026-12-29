@@ -49,7 +49,22 @@ theorem good_of_centred (hR : R ∈ V) (hp : Hechler.IsPre W R)
     fun _ _ _ ↦ hp.trans _ _ _, hp.top⟩
   exact .inl ⟨P, rfl, rfl, hs P rfl rfl⟩
 
-private theorem Good.thin (h : Good V R) (he : Codes V e) {d : ZFSet.{u}} (hd : d ∈ Γ)
+/-- The compatibility test on a cofinal subfamily. This version also makes sense
+for old factors in an extension with more promises. -/
+@[expose] def Test (V : Set ZFSet.{u}) [TransitiveModel V] (R : ZFSet.{u}) : Prop :=
+  ∀ {J Z}, J ∈ V → J ⊆ aleph1In V → IsCofinalAleph1In V J →
+    Z ∈ V → ZFSet.IsFunc J (aleph1In V) Z →
+    ∃ K ∈ V, K ⊆ J ∧ IsCofinalAleph1In V K ∧
+      Large V K fun i j ↦ Meet (aleph1In V) R (apply Z i) (apply Z j)
+
+theorem Good.test (h : Good V R) : Test V R := by
+  intro J Z hj hs hu hz hf
+  rcases h with ⟨_, h₁, h₂, h₃⟩ | ⟨_, h₁, _, h₂, h₃⟩
+  · exact centred h₁ h₂ h₃ hj hs hu hz hf
+  exact free h₁ h₂ h₃ (promises_mem h₁.mem) (fun _ hp ↦ hp)
+    (fun _ hp _ hq ↦ union_mem_finSubsetsIn (boundedSets_mem h₁.mem) hp hq) hj hs hu hz hf
+
+private theorem Test.thin (h : Test V R) (he : Codes V e) {d : ZFSet.{u}} (hd : d ∈ Γ)
     (hj : J ∈ V) (hs : J ⊆ W) (hu : IsCofinalAleph1In V J) :
     ∃ K ∈ V, K ⊆ J ∧ IsCofinalAleph1In V K ∧
       Large V K fun i j ↦ Meet W R (apply (apply e i) d) (apply (apply e j) d) := by
@@ -58,12 +73,7 @@ private theorem Good.thin (h : Good V R) (he : Codes V e) {d : ZFSet.{u}} (hd : 
   have hdv := trans (finSubsetsIn_mem hw) hd
   obtain ⟨Z, hz, hf, hh⟩ := exists_selector_of_definable hj hw
     (P := fun i a ↦ apply (apply e i) d = a) (by zfdef) fun i hi ↦ ⟨_, he.value (hs hi) d, rfl⟩
-  have haux : ∃ K ∈ V, K ⊆ J ∧ IsCofinalAleph1In V K ∧
-      Large V K fun i j ↦ Meet W R (apply Z i) (apply Z j) := by
-    rcases h with ⟨_, h₁, h₂, h₃⟩ | ⟨_, h₁, _, h₂, h₃⟩
-    · exact centred h₁ h₂ h₃ hj hs hu hz hf
-    exact free h₁ h₂ h₃ hj hs hu hz hf
-  obtain ⟨K, hk, hkJ, hku, h⟩ := haux
+  obtain ⟨K, hk, hkJ, hku, h⟩ := h hj hs hu hz hf
   refine ⟨K, hk, hkJ, hku, fun U hU hK 𝒰 h𝒰 ↦ ?_⟩
   filter_upwards [h𝒰 _ hK, h U hU hK 𝒰 h𝒰] with i hi hl
   filter_upwards [h𝒰 _ hK, hl] with j hj' h'
@@ -74,7 +84,7 @@ namespace Codes
 variable (he : Codes V e)
 include he
 
-private theorem root (h : ∀ d ∈ Γ, Good V (apply A d)) (hj : J ∈ V) (hs : J ⊆ W)
+private theorem root (h : ∀ d ∈ Γ, Test V (apply A d)) (hj : J ∈ V) (hs : J ⊆ W)
     (hu : IsCofinalAleph1In V J) (s : Finset ZFSet.{u}) (hg : ∀ d ∈ s, d ∈ Γ) :
     ∃ K ∈ V, K ⊆ J ∧ IsCofinalAleph1In V K ∧
       ∀ d ∈ s, Large V K fun i j ↦ Meet W (apply A d) (apply (apply e i) d)
@@ -85,7 +95,7 @@ private theorem root (h : ∀ d ∈ Γ, Good V (apply A d)) (hj : J ∈ V) (hs :
     obtain ⟨I, hi, hij, hci, hl⟩ := ih fun _ ha ↦ hg _ (Finset.mem_cons_of_mem ha)
     have hiw : I ⊆ W := fun _ ha ↦ hs (hij ha)
     have hd := hg d (Finset.mem_cons_self _ _)
-    obtain ⟨K, hk, hki, hck, hh⟩ := (h d hd).thin he hd hi hiw hci
+    obtain ⟨K, hk, hki, hck, hh⟩ := Test.thin (h d hd) he hd hi hiw hci
     refine ⟨K, hk, fun _ ha ↦ hij (hki ha), hck, fun t ht ↦ ?_⟩
     rcases Finset.mem_cons.mp ht with rfl | ht
     · exact hh
@@ -128,8 +138,8 @@ theorem meet (hp : ∀ d ∈ Γ, Hechler.IsPre W (apply A d)) (hi : i ∈ W) (hj
     (pair_mem_order hk hj).mpr fun d hd ↦ (hl d hd).2⟩
 
 /-- The product is a preorder with countable antichains. -/
-theorem ccc (hp : ∀ d ∈ Γ, Hechler.IsPre W (apply A d))
-    (hc : ∀ d ∈ Γ, Good V (apply A d)) :
+theorem ccc_of_test (hp : ∀ d ∈ Γ, Hechler.IsPre W (apply A d))
+    (hc : ∀ d ∈ Γ, Test V (apply A d)) :
     StageRule.IsCountablePreorder V (order W Γ e A) := by
   have hpre := he.pre hp
   refine ⟨hpre.refl, hpre.top, fun _ _ _ _ _ _ ↦ hpre.trans _ _ _, fun J hj hs ha ↦ ?_⟩
@@ -162,6 +172,11 @@ theorem ccc (hp : ∀ d ∈ Γ, Hechler.IsPre W (apply A d))
   refine ha i h₃ j h₄ hne (he.meet hp (hs h₃) (hs h₄) ?_)
   rw [hdom _ h₃, hdom _ h₄, hΔ _ (hki hiK) _ (hki hjK) hne]
   exact h₂
+
+theorem ccc (hp : ∀ d ∈ Γ, Hechler.IsPre W (apply A d))
+    (hc : ∀ d ∈ Γ, Good V (apply A d)) :
+    StageRule.IsCountablePreorder V (order W Γ e A) :=
+  he.ccc_of_test hp fun d hd ↦ (hc d hd).test
 
 end Codes
 
