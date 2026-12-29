@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 import TopologyByExample.Theorems.DiamondArrays
+import TopologyByExample.Theorems.IrreducibleBetween
 import TopologyByExample.Theorems.ProductStages
 
 /-!
@@ -163,11 +164,9 @@ private theorem isPreconnected_above (D : FedorchukData) {lam : StageOrd}
         exact (hx ⟨max lam β, le_max_left _ _, max_lt hlt h2⟩).1 γ (h1.trans_le (le_max_right _ _))
       rw [hEq]
       have : Nonempty (Ico lam α) := ⟨⟨lam, le_rfl, hlt⟩⟩
-      exact isPreconnected_iInter_of_directed
-        (fun β₁ β₂ ↦ ⟨⟨max β₁.val β₂.val, β₁.property.1.trans (le_max_left _ _),
-          max_lt β₁.property.2 β₂.property.2⟩,
-          above_anti D lam y (le_max_left _ _), above_anti D lam y (le_max_right _ _)⟩)
-        (fun β ↦ isClosed_above D _ _ _) fun β ↦ ih β.val β.property.2 β.property.1
+      exact isPreconnected_iInter_of_directed (s := fun β : Ico lam α ↦ above D lam y β.val)
+        (fun β ↦ isClosed_above D lam y β.val) (fun β ↦ ih β.val β.property.2 β.property.1)
+        (Antitone.directed_ge fun _ _ h ↦ above_anti D lam y h)
 
 private theorem isPreconnected_fibre (D : FedorchukData) {lam : StageOrd}
     {y : StageOrd → unitInterval} (hy : y ∈ XStage D lam) :
@@ -186,11 +185,9 @@ private theorem isPreconnected_fibre (D : FedorchukData) {lam : StageOrd}
         ((Order.lt_succ γ).trans_le (le_max_right _ _))
   rw [hEq]
   have : Nonempty (Ici lam) := ⟨⟨lam, self_mem_Ici⟩⟩
-  exact isPreconnected_iInter_of_directed
-    (fun β₁ β₂ ↦ ⟨⟨max β₁.val β₂.val, mem_Ici.2 ((mem_Ici.1 β₁.property).trans
-      (le_max_left _ _))⟩,
-      above_anti D lam y (le_max_left _ _), above_anti D lam y (le_max_right _ _)⟩)
-    (fun β ↦ isClosed_above D _ _ _) fun β ↦ isPreconnected_above D hy β.val β.property
+  exact isPreconnected_iInter_of_directed (s := fun β : Ici lam ↦ above D lam y β.val)
+    (fun β ↦ isClosed_above D lam y β.val) (fun β ↦ isPreconnected_above D hy β.val β.property)
+    (Antitone.directed_ge fun _ _ h ↦ above_anti D lam y h)
 
 /-- Infinite closed sets contain nontrivial connected sets. -/
 theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
