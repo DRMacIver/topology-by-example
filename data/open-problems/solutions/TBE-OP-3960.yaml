@@ -11,4 +11,5 @@ notes: >-
   Read colours of the ranks in a group normal form in both directions. High markers avoid
   the translates of each fixed level. When ranks of translating sets are unbounded, take a
   cofinal family of markers from those sets. For bounded ranks, a countable set of higher
-  markers suffices.
+  markers suffices. The ordinal length and normal form are from Deklan Webster's solution of
+  TBE-OP-4182, whose one-sided argument this extends.

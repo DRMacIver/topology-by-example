@@ -13,7 +13,8 @@ public import TopologyByExample.OpenProblems.Resolved.UltrametricLength
 Count the steps following immediate predecessors in the set of ranks.
 Above any given rank and below any limit of ranks the colours are
 unbounded. Take the maximum colour along the normal form, and use the
-same test on the inverse.
+same test on the inverse. The length and the one-sided form of this
+colouring come from Deklan Webster's solution of TBE-OP-4182.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

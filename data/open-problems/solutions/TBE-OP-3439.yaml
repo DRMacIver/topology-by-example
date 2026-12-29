@@ -15,7 +15,8 @@ awards:
       Menger space is Menger. Encode open covers of the Lindelöf Tychonoff space
       of the other generators in a metrizable group. This excludes the proposed
       pair in that model.
-  - resolution: disproved
+  - resolution: literature_resolution
+    side: disproved
     date: "2026-12-29"
     contributor: "David R. MacIver"
     github: "DRMacIver"
@@ -28,3 +29,5 @@ awards:
       separable metrizable image by its point evaluations. A countable family of continuous
       tests recovers each point of the image from a finite signed sum on a closed subspace of
       the Menger space. The image is therefore Menger, and the projective criterion applies.
+      The result follows from M. Krupski, arXiv:2208.05547, Theorem 1.1, since M-equivalent
+      spaces are l-equivalent. The proof here is direct.
