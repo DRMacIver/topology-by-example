@@ -19483,8 +19483,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 8 & Problem 18, pp. 72 & 80",
-      "axioms_or_forcing_note": "ZFC existence problem; equivalently asks for a locally compact T_4 space with BM(C_k(X)) undetermined.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 8 & Problem 18, pp. 72 & 80).",
+      "axioms_or_forcing_note": "Follows from MA for σ-centred partial orders and the failure of CH, as in Model 7a.",
+      "status_notes": "Affirmative consistently, using a ladder space with labels from an uncountable Q-set. ZFC existence remains open.",
       "rank": 570,
       "id": "TBE-OP-0570"
     },
@@ -30930,8 +30930,8 @@
       ],
       "source_id": "qagt-v29n2-p91-tall",
       "locator": "Problem 4.6, p. 6 (with Theorem 5.5, p. 8)",
-      "axioms_or_forcing_note": "Conditional on CH (indestructibility is characterized by ONE having no winning strategy in G_1^{omega_1}(O, O))",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC. Originally posed conditionally on CH; restated 2026-12-14 as the plain statement, for which a proof from CH earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "The equivalence needs no additional axioms.",
+      "status_notes": "The unconditional statement is equivalent over ZFC to TBE-OP-0533, the covering tree question. Originally posed conditionally on CH, it was restated 2026-12-14 as the plain statement.",
       "rank": 974,
       "id": "TBE-OP-0974"
     },

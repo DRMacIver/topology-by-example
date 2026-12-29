@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0974
+resolution: equivalent
+equivalent_to: TBE-OP-0533
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallTrees.equivalent
+points: 60
+notes: >-
+  A strategy for ONE gives a covering tree by enumerating a countable subcover at every
+  position. A covering branch gives a covering play. Conversely, given a tree without a
+  covering branch, ONE offers each successive family of children, recovering an index for
+  each response. Lindelöfness would bound any covering play at a countable stage. The
+  unconditional catalogue formulations are equivalent. Their truth remains open.
