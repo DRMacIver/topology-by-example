@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11724,
+  "total_problems": 11725,
   "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 972,
-      "B": 5582,
+      "B": 5583,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10709,
+      "Type A (ZFC)": 10710,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4883,
+      "literature": 4884,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1181,
+      "Wave 1 (OPIT I & II)": 1182,
       "Wave 3 (Monographs)": 1030,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1396
     },
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1389
+        "count": 1390
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 25
+        "count": 26
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -79281,8 +79281,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 2.7, p. 685",
-      "axioms_or_forcing_note": "ZFC (Ginsburg and Sands 1979 proved five minimal infinite spaces always suffice).",
-      "status_notes": "Open in ZFC as of 2026. The fixed-cardinality countable bottleneck problem asks whether fewer than five topologies on N can form a cross-section.",
+      "axioms_or_forcing_note": "ZFC. By Ginsburg and Sands (1979), five minimal infinite spaces always suffice.",
+      "status_notes": "Four countable topologies suffice. The discrete, cofinite and initial segment spaces cover one embedding direction. Every space avoiding these three embeds into a single countable space of finite tables. The source also asks about the class of all infinite spaces and about the least number of spaces for each infinite cardinality. This entry covers only the bound four for countable spaces. The three-space question for countable spaces is TBE-OP-11775.",
       "rank": 2686,
       "id": "TBE-OP-2686"
     },
@@ -82811,8 +82811,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.7, Open Problem 8.7.5, p. 565",
-      "axioms_or_forcing_note": "ZFC (factorizability over bounded-weight classes).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes. Every continuous real map on a Hausdorff ω-narrow group factors through a continuous homomorphism onto a Hausdorff topological group of weight at most the continuum. Tkachenko, Comment. Math. Univ. Carolin. 52 (2011), 309–315, restates the question as Problem 4.1 and proves the bound for weakly Lindelöf groups. TBE-OP-3951 is the same question.",
       "rank": 2812,
       "id": "TBE-OP-2812"
     },
@@ -114601,7 +114601,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L22, p. 41",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L22, p. 41; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Yes. This is equivalent to TBE-OP-2812, which has a positive answer.",
       "rank": 3945,
       "id": "TBE-OP-3951"
     },
@@ -336725,6 +336725,36 @@
       "difficulty": "D3",
       "difficulty_reason": "Arhangel’skii’s theorem covers pseudo-open maps, and a quotient map need not be pseudo-open.",
       "literature_search": "Lin and Zhang list the printed question again in their 2024 survey (Axioms 13, 728, Question 26) without an answer. A brief search in December 2026 found none for regular spaces."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.GalwayThreeSpaceBottleneckCountable",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 378,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Three-space bottleneck problem for countable spaces",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 81,
+      "tier": "B",
+      "statement_prose": "Do there exist three topologies on ℕ such that every topology on ℕ embeds in one of them or contains a copy of one of them?",
+      "standing_assumptions": [
+        "Countable infinite topological spaces (topologies on N)"
+      ],
+      "origin_authors": [
+        "A. E. McCluskey",
+        "T. B. M. McMaster"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 63, Question 2.7, p. 685 (countable case, three spaces; follow-up to TBE-OP-2686)",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Follow-up to TBE-OP-2686, where four topologies suffice. The source asks for the least number of spaces for each infinite cardinality. An informal count of countable Hausdorff and Noetherian T₁ spaces suggests that two do not suffice, which has not been formalised.",
+      "rank": 11728,
+      "id": "TBE-OP-11775",
+      "literature_search": "A brief search in December 2026 found no published answer.",
+      "follow_up_to": "TBE-OP-2686"
     }
   ],
   "legacy_points": {

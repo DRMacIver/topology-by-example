@@ -371,4 +371,12 @@ def PearlF29PerfectlyNormalContinuumNoLcClosureBase : Prop :=
     IsContinuum X ∧ PerfectlyNormalSpace X ∧ LocallyConnectedSpace X ∧
     ¬ ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, LocallyConnectedSpace ↥(closure U)
 
+/-- The three-space form of the bottleneck problem for countable spaces
+[pearl-2007-open-problems-ii, Ch. 63, Question 2.7, p. 685; Type A (ZFC)]. Do there exist
+three topologies on `ℕ` such that every topology on `ℕ` is comparable under topological
+embeddability with at least one of them? TBE-OP-2686 gives four. -/
+def GalwayThreeSpaceBottleneckCountable : Prop :=
+  ∃ t : Fin 3 → TopologicalSpace ℕ, ∀ s : TopologicalSpace ℕ, ∃ i : Fin 3,
+    (∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ s (t i) e) ∨ ∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ (t i) s e
+
 end TopologyByExample.OpenProblems.SourceVariants
