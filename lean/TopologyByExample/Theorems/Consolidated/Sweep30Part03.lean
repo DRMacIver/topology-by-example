@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.RigidAttachments
 public import TopologyByExample.Theorems.PolishSpacesAtlasBase
 import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PuncturedProducts
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part03`
@@ -873,26 +874,8 @@ theorem not_contractible_of_retract {i : Y → X} {r : X → Y}
 
 /-- In the product of two nontrivial preconnected spaces, every point-complement is preconnected. -/
 theorem prod_compl_singleton_preconnected [PreconnectedSpace X] [PreconnectedSpace Y]
-    [Nontrivial X] [Nontrivial Y] (p : X × Y) : IsPreconnected ({p}ᶜ : Set (X × Y)) := by
-  obtain ⟨a, ha⟩ := exists_ne p.1
-  obtain ⟨b, hb⟩ := exists_ne p.2
-  let col (x : X) : Set (X × Y) := {x} ×ˢ univ
-  let row (y : Y) : Set (X × Y) := univ ×ˢ {y}
-  have hcol (x : X) : IsPreconnected (col x) := isPreconnected_singleton.prod isPreconnected_univ
-  have hrow (y : Y) : IsPreconnected (row y) := isPreconnected_univ.prod isPreconnected_singleton
-  refine isPreconnected_of_forall (a, b) fun ⟨x, y⟩ hxy ↦ ?_
-  by_cases hx : x = p.1
-  · have hy : y ≠ p.2 := fun h ↦ hxy (Prod.ext hx h)
-    refine ⟨col a ∪ row y, union_subset
-      (fun z hz he ↦ ha ((mem_singleton_iff.1 hz.1).symm.trans (congrArg Prod.fst he)))
-      (fun z hz he ↦ hy ((mem_singleton_iff.1 hz.2).symm.trans (congrArg Prod.snd he))),
-      Or.inl ⟨rfl, trivial⟩, Or.inr ⟨trivial, rfl⟩,
-      (hcol a).union (a, y) ⟨rfl, trivial⟩ ⟨trivial, rfl⟩ (hrow y)⟩
-  · refine ⟨row b ∪ col x, union_subset
-      (fun z hz he ↦ hb ((mem_singleton_iff.1 hz.2).symm.trans (congrArg Prod.snd he)))
-      (fun z hz he ↦ hx ((mem_singleton_iff.1 hz.1).symm.trans (congrArg Prod.fst he))),
-      Or.inl ⟨trivial, rfl⟩, Or.inr ⟨rfl, trivial⟩,
-      (hrow b).union (x, b) ⟨trivial, rfl⟩ ⟨rfl, trivial⟩ (hcol x)⟩
+    [Nontrivial X] [Nontrivial Y] (p : X × Y) : IsPreconnected ({p}ᶜ : Set (X × Y)) :=
+  isPreconnected_compl_singleton_prod p
 
 /-- Every nonempty second-countable `T₁` space without isolated points admits an injective sequence
 with dense range. -/

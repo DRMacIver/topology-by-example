@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PuncturedProducts
 
 /-!
 # Rigid dendrite attachments and landmark rigid Polish spaces
@@ -4022,80 +4023,6 @@ private theorem squareDenseSeq_dense : Dense (range squareDenseSeq) := by
   exact ⟨squareDenseSeq (Nat.pair m₁ m₂), hUV ⟨by simpa [squareDenseSeq] using hm₁,
     by simpa only [squareDenseSeq, Nat.unpair_pair] using hm₂⟩, Nat.pair m₁ m₂, rfl⟩
 
-/-- Every point-complement of the unit square `I × I` is connected. -/
-private theorem isPreconnected_compl_square (p : I × I) : IsPreconnected ({p}ᶜ : Set (I × I)) := by
-  let c1 : I := if p.1 = 0 then 1 else 0
-  let c2 : I := if p.2 = 0 then 1 else 0
-  have hc1 : c1 ≠ p.1 := by
-    dsimp [c1]; split_ifs with h <;> [exact h ▸ one_ne_zero; exact Ne.symm h]
-  have hc2 : c2 ≠ p.2 := by
-    dsimp [c2]; split_ifs with h <;> [exact h ▸ one_ne_zero; exact Ne.symm h]
-  let base : I × I := (c1, c2)
-  have hbase : base ∈ ({p}ᶜ : Set (I × I)) := fun h ↦ hc1 (congrArg Prod.fst h)
-  have hseg : ∀ (a b : I), Continuous (fun t : I ↦
-      (⟨(1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ),
-        by nlinarith [t.property.1, t.property.2, a.property.1, b.property.1],
-        by nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩ : I)) :=
-    fun _ _ ↦ Continuous.subtype_mk (by fun_prop) _
-  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 hbase) ?_
-  intro q hq
-  by_cases h1 : q.1 ≠ p.1
-  · let mid : I × I := (q.1, c2)
-    let γ1 : Path q mid :=
-      { toFun := fun t ↦ (q.1, ⟨(1 - (t : ℝ)) * (q.2 : ℝ) + (t : ℝ) * (c2 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.2.property.1, c2.property.1],
-          by nlinarith [t.property.1, t.property.2, q.2.property.2, c2.property.2]⟩)
-        continuous_toFun := continuous_const.prodMk (hseg q.2 c2)
-        source' := by refine Prod.ext rfl (Subtype.ext ?_); simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero]
-        target' := by refine Prod.ext rfl (Subtype.ext ?_); simp [mid] }
-    let γ2 : Path mid base :=
-      { toFun := fun t ↦ (⟨(1 - (t : ℝ)) * (q.1 : ℝ) + (t : ℝ) * (c1 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.1.property.1, c1.property.1],
-          by nlinarith [t.property.1, t.property.2, q.1.property.2, c1.property.2]⟩, c2)
-        continuous_toFun := (hseg q.1 c1).prodMk continuous_const
-        source' := by refine Prod.ext (Subtype.ext ?_) rfl; simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero, mid]
-        target' := by refine Prod.ext (Subtype.ext ?_) rfl; simp [base] }
-    have hγ1_fst : ∀ s : I, (γ1 s).1 = q.1 := fun _ ↦ rfl
-    have hγ2_snd : ∀ s : I, (γ2 s).2 = c2 := fun _ ↦ rfl
-    refine ⟨base, rfl, γ1.trans γ2, ?_⟩
-    rintro _ ⟨t, rfl⟩ heq
-    rw [mem_singleton_iff] at heq
-    simp only [Path.trans_apply] at heq
-    split_ifs at heq
-    · exact h1 ((hγ1_fst _).symm.trans (congrArg Prod.fst heq))
-    · exact hc2 ((hγ2_snd _).symm.trans (congrArg Prod.snd heq))
-  · push Not at h1
-    have h2 : q.2 ≠ p.2 := fun h2 ↦ hq (Prod.ext h1 h2)
-    let mid : I × I := (c1, q.2)
-    let γ1 : Path q mid :=
-      { toFun := fun t ↦ (⟨(1 - (t : ℝ)) * (q.1 : ℝ) + (t : ℝ) * (c1 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.1.property.1, c1.property.1],
-          by nlinarith [t.property.1, t.property.2, q.1.property.2, c1.property.2]⟩, q.2)
-        continuous_toFun := (hseg q.1 c1).prodMk continuous_const
-        source' := by refine Prod.ext (Subtype.ext ?_) rfl; simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero]
-        target' := by refine Prod.ext (Subtype.ext ?_) rfl; simp [mid] }
-    let γ2 : Path mid base :=
-      { toFun := fun t ↦ (c1, ⟨(1 - (t : ℝ)) * (q.2 : ℝ) + (t : ℝ) * (c2 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.2.property.1, c2.property.1],
-          by nlinarith [t.property.1, t.property.2, q.2.property.2, c2.property.2]⟩)
-        continuous_toFun := continuous_const.prodMk (hseg q.2 c2)
-        source' := by refine Prod.ext rfl (Subtype.ext ?_); simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero, mid]
-        target' := by refine Prod.ext rfl (Subtype.ext ?_); simp [base] }
-    have hγ1_snd : ∀ s : I, (γ1 s).2 = q.2 := fun _ ↦ rfl
-    have hγ2_fst : ∀ s : I, (γ2 s).1 = c1 := fun _ ↦ rfl
-    refine ⟨base, rfl, γ1.trans γ2, ?_⟩
-    rintro _ ⟨t, rfl⟩ heq
-    rw [mem_singleton_iff] at heq
-    simp only [Path.trans_apply] at heq
-    split_ifs at heq
-    · exact h2 ((hγ1_snd _).symm.trans (congrArg Prod.snd heq))
-    · exact hc1 ((hγ2_fst _).symm.trans (congrArg Prod.fst heq))
-
 /-- Encode a finite list `L : List ℕ` as a sequence in `ℕ → I` with positive dyadic prefix and
 trailing zeros. -/
 def listToHilbert (L : List ℕ) : ℕ → I :=
@@ -4731,7 +4658,7 @@ theorem fixedPointProperty : FixedPointProperty RigidSquare := by
 
 /-- `RigidSquare` is rigid. -/
 theorem rigidSpace : RigidSpace RigidSquare :=
-  RigidAttachment.rigidSpace isPreconnected_compl_square squareDenseSeq_injective
+  RigidAttachment.rigidSpace isPreconnected_compl_singleton_prod squareDenseSeq_injective
     squareDenseSeq_dense
 
 /-- `RigidSquare` is not biconnected. -/
