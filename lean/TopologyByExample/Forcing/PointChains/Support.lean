@@ -118,10 +118,12 @@ theorem missing_mem (hC : C ∈ V) :
     X, hX, fun _ h ↦ h, isCountableIn_of_finite hX ?_, fun _ _ _ h _ _ _ ↦ h⟩
   exact (Set.finite_singleton ξ).subset fun _ h ↦ S.eq h
 
-/-- Outside a given test there are countably many points sampling every box
-except those in another test. -/
-theorem exists_sample (hW : W ∈ J) : ∃ C ∈ V, C ⊆ sec V natPairs τ ξ ∧ IsCountableIn V C ∧
-    (∀ t ∈ C, ∀ b ∈ W, ¬ Inside V ξ t b) ∧
+/-- Any set of points escaping every test has a countable subset sampling all
+boxes except those in a test. -/
+theorem exists_sample_of_large (hA : A ∈ V)
+    (hL : ∀ O ∈ J, ∃ x ∈ pts V X τ, ¬ InSome V X x O ∧
+      ∃ t ∈ sec V natPairs τ ξ, t ∈ A ∧ Picks x ξ t) :
+    ∃ C ∈ V, C ⊆ sec V natPairs τ ξ ∧ IsCountableIn V C ∧ C ⊆ A ∧
     ZFSet.sep (fun b ↦ ∀ t ∈ C, ¬ Inside V ξ t b) (bxs V X) ∈ J := by
   by_contra! hno
   let T := sec V natPairs τ ξ
@@ -130,7 +132,6 @@ theorem exists_sample (hW : W ∈ J) : ∃ C ∈ V, C ⊆ sec V natPairs τ ξ �
   have hJ := S.ideal.mem
   have hT : T ∈ V := S.points_mem
   have hZ : Z ∈ V := prod_mem hT hJ
-  have hw := trans hJ hW
   have hb := bxs_mem hX
   have hi := definable_inside (trans hX S.mem)
   have h1 := aleph1In_mem (M := V)
@@ -140,7 +141,7 @@ theorem exists_sample (hW : W ∈ J) : ∃ C ∈ V, C ⊆ sec V natPairs τ ξ �
     rw [fst_pair, snd_pair]
     exact ⟨ht, hO⟩
   let St (α r y : ZFSet.{u}) : Prop :=
-    (∀ b ∈ W, ¬ Inside V ξ (fst y) b) ∧ (∃ b ∈ snd y, Inside V ξ (fst y) b) ∧
+    fst y ∈ A ∧ (∃ b ∈ snd y, Inside V ξ (fst y) b) ∧
     (∃ b ∈ bxs V X, Inside V ξ (fst y) b ∧ ∀ v ∈ α, ∀ z ∈ Z,
       ZFSet.pair v z ∈ r → ¬ Inside V ξ (fst z) b) ∧
     ∀ v ∈ α, ∀ z ∈ Z, ZFSet.pair v z ∈ r → ∀ b ∈ snd z, ¬ Inside V ξ (fst y) b
@@ -172,25 +173,21 @@ theorem exists_sample (hW : W ∈ J) : ∃ C ∈ V, C ⊆ sec V natPairs τ ξ �
         obtain ⟨-, v, hv, rfl⟩ := (hCm t).mp ht
         exact (hprev v hv).1
     obtain ⟨W', hW', hcov⟩ := S.ideal.exists_compl S.fams (S.missing_mem hC) hCj
-    obtain ⟨x, hx, hxn⟩ := S.ideal.exists_avoid
-      (S.ideal.union S.fams hW' (S.ideal.union S.fams hW hU))
+    obtain ⟨x, hx, hxn, t, ht, htA, hxt⟩ := hL _ (S.ideal.union S.fams hW' hU)
     obtain ⟨b, hb, hbx⟩ := (hcov x hx).resolve_right fun ⟨b, h, h'⟩ ↦
       hxn ⟨b, ZFSet.mem_union.mpr (.inl h), h'⟩
     obtain ⟨hb, hmiss⟩ := ZFSet.mem_sep.mp hb
-    obtain ⟨t, ht, hxt⟩ := S.fams.exists_pick hx S.mem
     obtain ⟨U, hU, htU⟩ := S.covered ht
     refine ⟨ZFSet.pair t U, ZFSet.pair_mem_prod.mpr ⟨ht, hU⟩, ?_⟩
     simp only [St, fst_pair, snd_pair]
-    refine ⟨fun b h h' ↦ hxn ⟨b, ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inl h))),
-      (S.boxes_iff hxt).mpr h'⟩, htU, ⟨b, hb, (S.boxes_iff hxt).mp hbx, ?_⟩, ?_⟩
+    refine ⟨htA, htU, ⟨b, hb, (S.boxes_iff hxt).mp hbx, ?_⟩, ?_⟩
     · intro v hv z hz hp
       obtain rfl := apply_eq_of_mem hrF hp
       exact hmiss _ ((hCm _).mpr ⟨fst_mem (trans hZ hz), v, hv, rfl⟩)
     · intro v hv z hz hp b hb hi
       obtain rfl := apply_eq_of_mem hrF hp
       have hh := ZFSet.mem_sUnion.mpr ⟨_, (hEm _).mpr ⟨snd_mem (trans hZ hz), v, hv, rfl⟩, hb⟩
-      exact hxn ⟨b, ZFSet.mem_union.mpr (.inr (ZFSet.mem_union.mpr (.inr hh))),
-        (S.boxes_iff hxt).mpr hi⟩
+      exact hxn ⟨b, ZFSet.mem_union.mpr (.inr hh), (S.boxes_iff hxt).mpr hi⟩
   obtain ⟨hfV, hff⟩ := (mem_funsIn h1 hZ).mp hf
   have hfF := isFunction_of_isFunc hff
   set κ := aleph1In V
@@ -228,6 +225,24 @@ theorem exists_sample (hW : W ∈ J) : ∃ C ∈ V, C ⊆ sec V natPairs τ ξ �
   · exact ⟨_, ZFSet.mem_sep.mpr ⟨(hz (hfZ hv)).1, v, hv, rfl⟩, rfl⟩
   · rcases (hO.mem hv).mem_trichotomous (hO.mem hw) with e | e | e
     exacts [(hne hw e (h.symm.trans h')).elim, e, (hne hv e (h'.symm.trans h)).elim]
+
+/-- Outside a given test there are countably many points sampling every box
+except those in another test. -/
+theorem exists_sample (hW : W ∈ J) : ∃ C ∈ V, C ⊆ sec V natPairs τ ξ ∧ IsCountableIn V C ∧
+    (∀ t ∈ C, ∀ b ∈ W, ¬ Inside V ξ t b) ∧
+    ZFSet.sep (fun b ↦ ∀ t ∈ C, ¬ Inside V ξ t b) (bxs V X) ∈ J := by
+  let A := ZFSet.sep (fun t ↦ ∀ b ∈ W, ¬ Inside V ξ t b) (sec V natPairs τ ξ)
+  have hA : A ∈ V := by
+    have := trans S.ideal.mem hW
+    have hi := definable_inside (trans S.fams.index_mem S.mem)
+    exact sep_mem_of_definable (by zfdef [hi]) S.points_mem
+  obtain ⟨C, hc, hs, hcc, hCA, hj⟩ := S.exists_sample_of_large hA fun O hO ↦ by
+    obtain ⟨x, hx, hxn⟩ := S.ideal.exists_avoid (S.ideal.union S.fams hW hO)
+    obtain ⟨t, ht, hxt⟩ := S.fams.exists_pick hx S.mem
+    exact ⟨x, hx, fun ⟨b, hb, h⟩ ↦ hxn ⟨b, ZFSet.mem_union.mpr (.inr hb), h⟩,
+      t, ht, ZFSet.mem_sep.mpr ⟨ht, fun b hb h ↦ hxn
+        ⟨b, ZFSet.mem_union.mpr (.inl hb), (S.boxes_iff hxt).mpr h⟩⟩, hxt⟩
+  exact ⟨C, hc, hs, hcc, fun _ ht ↦ (ZFSet.mem_sep.mp (hCA ht)).2, hj⟩
 
 end Single
 
