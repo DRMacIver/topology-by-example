@@ -74,11 +74,14 @@ namespace Diagram
 
 variable (A : Diagram Q)
 
-/-- Meet one dense set while respecting a finite list of commitments. -/
-theorem move (hK : Model V θ K) (hP : Q.P ∈ K) (hs : Sample V A.points A.J K σ)
+/-- A small family of missed boxes suffices to extend the condition into the desired set
+while respecting all current commitments. -/
+theorem move_of_missed (hK : Model V θ K) (hP : Q.P ∈ K)
+    (hs : Sample V A.points A.J K σ)
     (hi : IsInfiniteSubOmega b) (hT : T ∈ V) (hc : ∀ t ∈ T, Converges σ b t)
     (hL : L ∈ finSubsetsIn V (ZFSet.prod T ZFSet.omega))
-    (hp : p ∈ Q.P) (hpK : p ∈ K) (hD : D ∈ K) (hDP : D ⊆ Q.P) (hd : Q.IsDense D) :
+    (hp : p ∈ Q.P) (hpK : p ∈ K) (hD : D ∈ K) (hDP : D ⊆ Q.P)
+    (hd : missed V {∅} (A.image D) (apply A.π p) ∈ A.J) :
     ∃ q ∈ D, q ∈ K ∧ Q.Le q p ∧ Respects V T L (apply A.π p) (apply A.π q) := by
   have hL' := (mem_finSubsetsIn_iff (prod_mem hT omega_mem)).mp hL
   let R := (fun x ↦ row (fst x) (snd x)) '' {x | x ∈ L}
@@ -95,8 +98,7 @@ theorem move (hK : Model V θ K) (hP : Q.P ∈ K) (hs : Sample V A.points A.J K 
   have hI := A.image_model hK hP hD
   have hIs : A.image D ⊆ A.single.poset.P := ZFSet.sep_subset
   have ho := (A.data hK hP).order
-  obtain ⟨m, hm, hm'⟩ := Sample.tail hs
-    (A.single.missed_dense hq (hK.trans hI) hIs (A.image_dense hd))
+  obtain ⟨m, hm, hm'⟩ := Sample.tail hs hd
     (A.single.test hK ho hq hqK hI hIs).1
   obtain ⟨r, hr, hr'⟩ := omega_max hn hm
   obtain ⟨l, hl, hrl⟩ := hi.2 r hr
@@ -114,6 +116,16 @@ theorem move (hK : Model V θ K) (hP : Q.P ∈ K) (hs : Sample V A.points A.J K 
   refine ⟨q, hq, hqK, (A.copy.le_iff _ (hDP hq) _ hp).mpr hle,
     fun t _ k _ hk ↦ hw.mono (h _ hi'' (ZFSet.mem_insert _ _) _ ?_)⟩
   exact ⟨_, hk, by simp only [fst_pair, snd_pair]⟩
+
+/-- Meet one dense set while respecting a finite list of commitments. -/
+theorem move (hK : Model V θ K) (hP : Q.P ∈ K) (hs : Sample V A.points A.J K σ)
+    (hi : IsInfiniteSubOmega b) (hT : T ∈ V) (hc : ∀ t ∈ T, Converges σ b t)
+    (hL : L ∈ finSubsetsIn V (ZFSet.prod T ZFSet.omega))
+    (hp : p ∈ Q.P) (hpK : p ∈ K) (hD : D ∈ K) (hDP : D ⊆ Q.P) (hd : Q.IsDense D) :
+    ∃ q ∈ D, q ∈ K ∧ Q.Le q p ∧ Respects V T L (apply A.π p) (apply A.π q) :=
+  A.move_of_missed hK hP hs hi hT hc hL hp hpK hD hDP
+    (A.single.missed_dense (A.copy.map_mem hp) (hK.trans (A.image_model hK hP hD))
+      ZFSet.sep_subset (A.image_dense hd))
 
 end Diagram
 

@@ -43,23 +43,22 @@ namespace Diagram
 
 variable (A : Diagram Q)
 
-theorem descend (hK : Model V θ K) (hP : Q.P ∈ K) (h : Represents V K C E)
-    (he : ∀ c ∈ C, apply E c = v c) (hN : N ∈ V) (hn : IsCountableIn V N) (ha : a ∈ N)
-    (hs : Sample V A.points A.J K σ) (hi : IsInfiniteSubOmega b)
-    (hT : T ∈ V) (hTN : T ⊆ N) (hc : ∀ t ∈ T, Converges σ b t)
-    (hp : p ∈ C) (hpQ : v p ∈ Q.P) :
-    ∃ W ∈ V, W ⊆ C ∧ p ∈ W ∧ (∀ x ∈ W, v x ∈ Q.P) ∧
+/-- Read the names visited in a run. -/
+@[expose] def visited (C f : ZFSet.{u}) : ZFSet.{u} :=
+  ZFSet.sep (fun c ↦ ∃ x ∈ ran f, c = fst x) C
+
+/-- Every run attending to each task arbitrarily late gives the required descent. -/
+theorem descend_of_run (hP : Q.P ∈ K) (h : Represents V K C E)
+    (he : ∀ c ∈ C, apply E c = v c) (ha : a ∈ N) (hTN : T ⊆ N)
+    {f : ZFSet.{u}} (hf : f ∈ V) (s w : ℕ → ZFSet.{u})
+    (hran : ∀ x, x ∈ ran f ↔ ∃ n, x = s n)
+    (hmem : ∀ n, s n ∈ states Q C E T) (hs0 : s 0 = ZFSet.pair p ∅)
+    (hstep : ∀ n, A.Task K C E N T (w n) (s n) (s (n + 1)))
+    (hw : ∀ z ∈ ZFSet.prod K (ZFSet.prod N N), ∀ i, ∃ j > i, w j = z) :
+    let W := visited C f
+    W ∈ V ∧ W ⊆ C ∧ p ∈ W ∧ (∀ x ∈ W, v x ∈ Q.P) ∧
       (∀ D ∈ K, D ⊆ Q.P → Q.IsDense D → ∃ x ∈ W, v x ∈ D) ∧
       ∃ r : ℕ → ZFSet.{u}, (∀ x, x ∈ W ↔ ∃ n, x = r n) ∧ Descent A N T v r := by
-  have h0 : ZFSet.pair p ∅ ∈ states Q C E T :=
-    ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sep.mpr ⟨hp, (he _ hp).symm ▸ hpQ⟩,
-      empty_mem_finSubsetsIn (prod_mem hT omega_mem)⟩
-  have ht := prod_mem hN hN
-  obtain ⟨f, hf, -, s, w, hran, hmem, hs0, hstep, hw⟩ := TreePoset.exists_run
-    (states_mem h hT) h0 (prod_mem hK.elem.1 ht)
-    (isCountableIn_prod hK.elem.1 ht hK.elem.2.1 (isCountableIn_prod hN hN hn hn))
-    (ZFSet.pair_mem_prod.mpr ⟨hP, ZFSet.pair_mem_prod.mpr ⟨ha, ha⟩⟩)
-    (A.definable_task h hK.elem.1 hN hT) fun _ hz _ hx ↦ A.next_task hK hP h hs hi hT hc hz hx
   choose r hr L _ hrel using fun n ↦ ZFSet.mem_prod.mp (hmem n)
   have hv (n) := he (r n) (ZFSet.mem_sep.mp (hr n)).1
   have hact (n) : ∃ D t g, w n = ZFSet.pair D (ZFSet.pair t g) ∧
@@ -83,12 +82,12 @@ theorem descend (hK : Model V θ K) (hP : Q.P ∈ K) (h : Represents V K C E)
     | succ j _ ih =>
       obtain ⟨_, _, _, _, h⟩ := hact j
       exact fun _ hx ↦ h.1 (ih hx)
-  let W := ZFSet.sep (fun c ↦ ∃ x ∈ ran f, c = fst x) C
+  let W := visited C f
   have hW : W ∈ V := by
     have hR := ran_mem hf
     exact sep_mem_of_definable (by zfdef [definable_fst]) h.names
   have hm (x) : x ∈ W ↔ ∃ n, x = r n := by
-    rw [ZFSet.mem_sep]
+    rw [show W = visited C f from rfl, visited, ZFSet.mem_sep]
     constructor
     · rintro ⟨_, y, hy, rfl⟩
       obtain ⟨n, rfl⟩ := (hran y).mp hy
@@ -96,7 +95,7 @@ theorem descend (hK : Model V θ K) (hP : Q.P ∈ K) (h : Represents V K C E)
     · rintro ⟨n, rfl⟩
       exact ⟨(ZFSet.mem_sep.mp (hr n)).1, _, (hran _).mpr ⟨n, rfl⟩, by rw [hrel, fst_pair]⟩
   have hp0 := (ZFSet.pair_inj.mp ((hrel 0).symm.trans hs0)).1
-  refine ⟨W, hW, ZFSet.sep_subset, (hm p).mpr ⟨0, hp0.symm⟩, ?_, ?_, r, hm, ?_, ?_⟩
+  refine ⟨hW, ZFSet.sep_subset, (hm p).mpr ⟨0, hp0.symm⟩, ?_, ?_, r, hm, ?_, ?_⟩
   · intro x hx
     obtain ⟨n, rfl⟩ := (hm x).mp hx
     exact hv n ▸ (ZFSet.mem_sep.mp (hr n)).2
@@ -116,6 +115,25 @@ theorem descend (hK : Model V θ K) (hP : Q.P ∈ K) (h : Represents V K C E)
     change Within V ∅ (row t k) (apply A.π (v (r n))) (apply A.π (v (r (n + 1))))
     rw [← hv, ← hv]
     exact h.2.2.2.2 t ht k hk (hmono (Nat.succ_le_succ hn) hL)
+
+theorem descend (hK : Model V θ K) (hP : Q.P ∈ K) (h : Represents V K C E)
+    (he : ∀ c ∈ C, apply E c = v c) (hN : N ∈ V) (hn : IsCountableIn V N) (ha : a ∈ N)
+    (hs : Sample V A.points A.J K σ) (hi : IsInfiniteSubOmega b)
+    (hT : T ∈ V) (hTN : T ⊆ N) (hc : ∀ t ∈ T, Converges σ b t)
+    (hp : p ∈ C) (hpQ : v p ∈ Q.P) :
+    ∃ W ∈ V, W ⊆ C ∧ p ∈ W ∧ (∀ x ∈ W, v x ∈ Q.P) ∧
+      (∀ D ∈ K, D ⊆ Q.P → Q.IsDense D → ∃ x ∈ W, v x ∈ D) ∧
+      ∃ r : ℕ → ZFSet.{u}, (∀ x, x ∈ W ↔ ∃ n, x = r n) ∧ Descent A N T v r := by
+  have h0 : ZFSet.pair p ∅ ∈ states Q C E T :=
+    ZFSet.pair_mem_prod.mpr ⟨ZFSet.mem_sep.mpr ⟨hp, (he _ hp).symm ▸ hpQ⟩,
+      empty_mem_finSubsetsIn (prod_mem hT omega_mem)⟩
+  have ht := prod_mem hN hN
+  obtain ⟨f, hf, -, s, w, hran, hmem, hs0, hstep, hw⟩ := TreePoset.exists_run
+    (states_mem h hT) h0 (prod_mem hK.elem.1 ht)
+    (isCountableIn_prod hK.elem.1 ht hK.elem.2.1 (isCountableIn_prod hN hN hn hn))
+    (ZFSet.pair_mem_prod.mpr ⟨hP, ZFSet.pair_mem_prod.mpr ⟨ha, ha⟩⟩)
+    (A.definable_task h hK.elem.1 hN hT) fun _ hz _ hx ↦ A.next_task hK hP h hs hi hT hc hz hx
+  exact ⟨_, A.descend_of_run hP h he ha hTN hf s w hran hmem hs0 hstep hw⟩
 
 end Diagram
 
