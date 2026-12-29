@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0469
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Rigidity.op0469
+points: 180
+notes: >-
+  Encode the sequence of actions from Webster’s nonminimal product construction in a central
+  extension of a restricted product of affine groups with a compact Boolean normal group.
+  Double commutators with diagonal translations force a common tail of trivial actions near
+  the identity in any coarser Hausdorff group topology. Recovering the topology on finitely
+  many remaining coordinates gives minimality. The group is Raĭkov complete. On its
+  countable power, place one action in each copy. The retract admits a strictly coarser
+  topology from the original product construction and the conjugation action remains
+  continuous, giving a strictly coarser Hausdorff group topology on the power.

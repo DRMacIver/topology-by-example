@@ -16629,7 +16629,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "Question 3.19(i), p. 15",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 42(2) (2024).",
+      "status_notes": "Negative in ZFC. The countable power of a Raĭkov complete minimal group can fail to be minimal, as in TBE-OP-2001. The question is surveyed in QAGT 42(2) (2024).",
       "rank": 469,
       "id": "TBE-OP-0469"
     },
@@ -60012,7 +60012,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.24 (countable power), p. 252",
       "axioms_or_forcing_note": "ZFC specialization of Uspenskij's Question 3.24.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC by encoding a sequence of actions in one Raĭkov complete minimal group. This also refutes the arbitrary power assertion in TBE-OP-0469.",
       "rank": 2001,
       "id": "TBE-OP-2001"
     },
