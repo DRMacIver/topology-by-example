@@ -32,7 +32,7 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {H : ZFSet.{u}}
 
-private theorem empty_branch : ∅ ∈ branches V := by
+theorem empty_branch : ∅ ∈ branches V := by
   have hr (i : ZFSet.{u}) : i ∉ ran (∅ : ZFSet.{u}) := by
     rintro h
     obtain ⟨a, ha⟩ := mem_ran.mp h
