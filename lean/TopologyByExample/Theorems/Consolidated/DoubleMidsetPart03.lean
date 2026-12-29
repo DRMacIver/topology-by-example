@@ -15,8 +15,8 @@ Consolidated from 6 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
-The crossing and triod arguments were refactored by Codex (OpenAI's AI model) working
-under the direction of David R. MacIver.
+The crossing, vertex count and triod arguments were refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 -- Source: DoubleMidset/Centers.lean
@@ -286,6 +286,48 @@ theorem lemma_7_2 (hDMP : HasDMP T) {x : T} (hx : x ∉ vertices T) {r : ℝ} (h
     · rw [max_eq_right h] at hρ; linarith [hρ.2]
     · rw [min_eq_right h] at hρ; linarith [hρ.1]
 
+omit hT [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] in
+theorem IsTip.mem_oddVertices {e : T} (he : IsTip e) : e ∈ oddVertices T :=
+  ⟨Or.inl he, 1, by rw [he]; rfl, odd_one⟩
+
+omit [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] hT in
+/-- When all signs except one agree with a fixed function, only the exceptional vertex can
+change the count. The reference function need not come from the same pair of sites. -/
+private theorem count_of_frozen_signs {e s b : T} {f : T → ℝ} (he : e ∈ oddVertices T)
+    (hfin : (vertices T).Finite) (hfroz : ∀ u ∈ vertices T \ {e}, 0 < sgnf s b u * f u)
+    (hsb : s ≠ b) (he0 : sgnf s b e ≠ 0) :
+    IsStrictPair s b ∧ oddCount s b =
+      {u | u ∈ oddVertices T ∧ u ≠ e ∧ f u < 0}.ncard + if sgnf s b e < 0 then 1 else 0 := by
+  refine ⟨⟨hsb, fun u hu => ?_⟩, ?_⟩
+  · by_cases hue : u = e
+    · exact hue ▸ he0
+    · exact left_ne_zero_of_mul (hfroz u ⟨hu, hue⟩).ne'
+  · let S := {u | u ∈ oddVertices T ∧ sgnf s b u < 0}
+    have hEq : {u | u ∈ oddVertices T ∧ u ≠ e ∧ f u < 0} = S \ {e} := by
+      ext u
+      constructor
+      · rintro ⟨hu, hne, hf⟩
+        exact ⟨⟨hu, (neg_iff_neg_of_mul_pos (hfroz u ⟨hu.1, hne⟩)).mpr hf⟩, hne⟩
+      · rintro ⟨⟨hu, hneg⟩, hne⟩
+        exact ⟨hu, hne, (neg_iff_neg_of_mul_pos (hfroz u ⟨hu.1, hne⟩)).mp hneg⟩
+    rw [hEq]
+    by_cases hneg : sgnf s b e < 0
+    · rw [ite_eq_left hneg]
+      have hS : S.Finite := hfin.subset fun _ hu => hu.1.1
+      exact (ncard_sdiff_singleton_add_one (show e ∈ S from ⟨he, hneg⟩) hS).symm
+    · have h : e ∉ S := fun h => hneg h.2
+      rw [ite_eq_right hneg, add_zero, sdiff_singleton_eq_self h]
+      rfl
+
+omit [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] hT in
+/-- Frozen vertex signs determine strictness and the count `N`. -/
+theorem count_of_frozen {e s a b : T} (he : e ∈ oddVertices T) (hfin : (vertices T).Finite)
+    (hfroz : ∀ u ∈ vertices T \ {e}, 0 < sgnf s b u * sgnf a b u) (hsb : s ≠ b)
+    (he0 : sgnf s b e ≠ 0) :
+    IsStrictPair s b ∧ oddCount s b =
+      {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf a b u < 0}.ncard + if sgnf s b e < 0 then 1 else 0 :=
+  count_of_frozen_signs he hfin hfroz hsb he0
+
 set_option linter.longDeclaration false in
 /-- **Lemma 7.1 (tips are not centers).** No tip of `T` is the center of a spherical arc. -/
 theorem lemma_7_1 (hDMP : HasDMP T) {x : T} (hx : IsTip x) {I : Set T} {r : ℝ} :
@@ -519,59 +561,24 @@ theorem lemma_7_1 (hDMP : HasDMP T) {x : T} (hx : IsTip x) {I : Set T} {r : ℝ}
     rcases hfzero u h0 with h | h
     · exact hu.2 h
     · exact hyV (h ▸ hu.1)
-  have hev : ∀ᶠ b in 𝓝 q, ∀ u ∈ vertices T \ {x}, 0 < sgnf p b u * f u := by
-    refine (eventually_all_finite hT.vertices_finite.sdiff).2 fun u hu => ?_
-    have hc : Continuous fun b => sgnf p b u * f u :=
-      (continuous_sgnf_param continuous_const continuous_id continuous_const).mul continuous_const
-    exact hc.continuousAt.eventually (lt_mem_nhds (mul_self_pos.2 (hfu u hu)))
-  obtain ⟨ε, hε, hεb⟩ := Metric.eventually_nhds_iff.1 hev
-  obtain ⟨η, hη, hηk⟩ := Metric.continuous_iff.1 hk.1 τ ε hε
-  set tb := τ - min (η / 2) (τ / 2)
-  have hm1' : min (η / 2) (τ / 2) ≤ η / 2 := min_le_left _ _
-  have hm2' : min (η / 2) (τ / 2) ≤ τ / 2 := min_le_right _ _
-  have hm3' : 0 < min (η / 2) (τ / 2) := lt_min (by linarith) (by linarith)
-  have htb : tb ∈ Ico (0 : ℝ) τ := ⟨by simp only [tb]; linarith, by simp only [tb]; linarith⟩
+  have hc : Continuous fun t => (p, k t) := continuous_const.prodMk hk.1
+  have hev := (hc.tendsto τ).eventually (sign_persist hT.vertices_finite.sdiff hfu)
+  obtain ⟨tb, ⟨htb0, hsignb⟩, hlt⟩ :=
+    (((eventually_gt_nhds hτpos).and hev).filter_mono nhdsWithin_le_nhds |>.and
+      (self_mem_nhdsWithin (s := Iio τ))).exists
+  have htb : tb ∈ Ico (0 : ℝ) τ := ⟨htb0.le, hlt⟩
   set b := k tb
-  have hbq : dist b q < ε := hηk tb (by
-    rw [Real.dist_eq, abs_lt]; constructor <;> simp only [tb] <;> linarith)
-  have hsignb := hεb hbq
   have hxb : dist x b < r := hbelow tb htb
   have hbp : p ≠ b := fun e => hkout tb ⟨htb.1, htb.2.trans_le hτ1⟩ (show b ∈ I₀ from e ▸ hpI₀)
   have hpbx : 0 < sgnf p b x := by
-    change 0 < dist x p - dist x b; rw [hxp]; linarith
-  have hstr : IsStrictPair p b := by
-    refine ⟨hbp, fun u hu h0 => ?_⟩
-    by_cases hux : u = x
-    · rw [hux] at h0; linarith
-    · have := hsignb u ⟨hu, hux⟩; rw [h0, zero_mul] at this; exact lt_irrefl _ this
-  have hcount : oddCount p b = {u | u ∈ oddVertices T ∧ u ≠ x ∧ f u < 0}.ncard := by
-    unfold oddCount; congr 1; ext u
-    simp only [mem_ofPred_eq]
-    constructor
-    · rintro ⟨hu, hbu⟩
-      have hux : u ≠ x := fun e => by rw [e] at hbu; linarith
-      have := hsignb u ⟨hu.1, hux⟩
-      refine ⟨hu, hux, ?_⟩
-      by_contra hc; push Not at hc; nlinarith
-    · rintro ⟨hu, hux, hfu'⟩
-      have := hsignb u ⟨hu.1, hux⟩
-      refine ⟨hu, ?_⟩
-      by_contra hc; push Not at hc; nlinarith
-  have hodd : Odd (oddCount p b) := by rw [hcount, Nat.odd_iff]; omega
+    change 0 < dist x p - dist x b
+    rw [hxp]
+    exact sub_pos.mpr hxb
+  obtain ⟨hstr, hcount⟩ := count_of_frozen_signs (f := f) hx.mem_oddVertices
+    hT.vertices_finite hsignb hbp hpbx.ne'
+  rw [ite_eq_right hpbx.not_gt, add_zero] at hcount
+  have hodd : Odd (oddCount p b) := by rw [hcount, Nat.odd_iff]; exact hpar.symm
   exact (Nat.not_even_iff_odd.2 hodd) (lemma_6_3 hT hDMP hI₀ hI₀ab hpI₀ hpα hpβ hxb.ne hstr)
-
-omit hT [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] in
-theorem IsTip.mem_oddVertices {e : T} (he : IsTip e) : e ∈ oddVertices T :=
-  ⟨Or.inl he, 1, by rw [he]; rfl, odd_one⟩
-
-omit [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] hT in
-/-- Signs at finitely many points persist for nearby sites. -/
-theorem sign_persist {F : Set T} (hF : F.Finite) {a b : T} (h : ∀ u ∈ F, sgnf a b u ≠ 0) :
-    ∀ᶠ p : T × T in 𝓝 (a, b), ∀ u ∈ F, 0 < sgnf p.1 p.2 u * sgnf a b u := by
-  refine (eventually_all_finite hF).2 fun u hu => ?_
-  have hc : Continuous fun p : T × T => sgnf p.1 p.2 u * sgnf a b u :=
-    (continuous_sgnf_param continuous_fst continuous_snd continuous_const).mul continuous_const
-  exact hc.continuousAt.eventually (lt_mem_nhds (mul_self_pos.2 (h u hu)))
 
 omit [ConnectedSpace T] [Nontrivial T] in
 /-- If the only zero on a subarc is a crossing, the endpoint signs are opposite. -/
@@ -592,9 +599,7 @@ private theorem IsCrossing.mul_neg_of_unique_zero {γ : ℝ → T} (hγ : IsArcP
     const_sign isPreconnected_Ioc (hf.comp hγ.1).continuousOn
       (fun t ht h => ht.1.ne' (hz t ⟨(haξ.trans ht.1).le, ht.2⟩ h))
       b ⟨hξb, le_rfl⟩ v ⟨hξv, (lt_min_iff.mp hv).1.le⟩
-  refine lt_of_not_ge fun h => (mul_pos hp hq).not_ge ?_
-  rw [mul_mul_mul_comm]
-  exact mul_nonpos_of_nonneg_of_nonpos h hn.le
+  exact neg_of_signs hp hq hn
 
 /-- For a spherical subarc of an edge the center is a crossing, and every other zero
 of the signed distance difference on the edge is internal to the subarc. -/
@@ -694,9 +699,10 @@ theorem lemma_7_3 (hDMP : HasDMP T) {ℓ : Set T} (hℓ : IsEdge ℓ) {k : ℝ �
     rintro z ⟨⟨tz, htz, rfl⟩, hz1, hz2⟩
     obtain ⟨tp, htp, hφp⟩ := intermediate_value_Ioo h1.le hφc.continuousOn
       (show φ tz ∈ Ioo (φ σ) (φ σ') from ⟨hz1, hz2⟩)
-    have htpz : k tp ≠ k tz := fun e' => by
-      have := hki ⟨by linarith [htp.1], by linarith [htp.2]⟩ ⟨by linarith [htz.1], htz.2.le⟩ e'
-      linarith [htp.2, htz.1]
+    have hne : ∀ t ∈ Ioo σ σ', k t ≠ k tz := fun t ht h =>
+      (ht.2.trans htz.1).ne
+        (hki (hI01 (Ioo_subset_Icc_self ht)) ⟨((h0.trans h1).trans htz.1).le, htz.2.le⟩ h)
+    have htpz := hne tp htp
     have heM : ∀ p', dist e p' = dist e (k tz) → e ∈ midset p' (k tz) := fun p' h => h
     -- `z` lies on the sphere
     have hzs : dist x (k tz) = r := by
@@ -705,10 +711,11 @@ theorem lemma_7_3 (hDMP : HasDMP T) {ℓ : Set T} (hℓ : IsEdge ℓ) {k : ℝ �
       have hs0 : sgnf (k tp) (k tz) (k tp) * sgnf (k tp) (k tz) (k tz) < 0 :=
         mul_neg_of_neg_of_pos (sgnf_left_neg htpz) (sgnf_right_pos htpz)
       obtain ⟨ρ', hρ', hρ'0⟩ := exists_zero_Ioo (continuous_sgnf _ _) hkc
-        (show tp < tz by linarith [htp.2, htz.1]) hs0
-      have hρ'01 : ρ' ∈ Ioo (0 : ℝ) 1 := ⟨by linarith [hρ'.1, htp.1], by linarith [hρ'.2, htz.2]⟩
-      have hey : e ≠ k ρ' := fun e' => by
-        have := hki ⟨zero_le_one, le_rfl⟩ (Ioo_subset_Icc_self hρ'01) e'; linarith [hρ'01.2]
+        (htp.2.trans htz.1) hs0
+      have hρ'01 : ρ' ∈ Ioo (0 : ℝ) 1 :=
+        ⟨(h0.trans htp.1).trans hρ'.1, hρ'.2.trans htz.2⟩
+      have hey : e ≠ k ρ' := fun h =>
+        hρ'01.2.ne' (hki ⟨zero_le_one, le_rfl⟩ (Ioo_subset_Icc_self hρ'01) h)
       have hM : midset (k tp) (k tz) = {e, k ρ'} := by
         have hsub : ({e, k ρ'} : Set T) ⊆ midset (k tp) (k tz) := by
           rintro w (rfl | rfl)
@@ -723,94 +730,37 @@ theorem lemma_7_3 (hDMP : HasDMP T) {ℓ : Set T} (hℓ : IsEdge ℓ) {k : ℝ �
         · rw [mem_singleton_iff] at h; exact hγ.interior ρ' hρ'01 (h ▸ hu.1)
       have hev := sign_persist hT.vertices_finite.sdiff hfu
       have hcont : Continuous fun t : ℝ => (k t, k tz) := hkc.prodMk continuous_const
-      obtain ⟨η, hη, hηb⟩ := Metric.eventually_nhds_iff.1 ((hcont.tendsto tp).eventually hev)
-      set η' := min (η / 2) (min ((tp - σ) / 2) ((σ' - tp) / 2))
-      have hη' : 0 < η' := lt_min (by linarith) (lt_min (by linarith [htp.1]) (by linarith [htp.2]))
-      have e1 : η' ≤ η / 2 := min_le_left _ _
-      have e2 : η' ≤ (tp - σ) / 2 := (min_le_right _ _).trans (min_le_left _ _)
-      have e3 : η' ≤ (σ' - tp) / 2 := (min_le_right _ _).trans (min_le_right _ _)
-      have hn₀ : ((vertices T \ {e}) ∩ {u | u ∈ oddVertices T ∧ sgnf (k tp) (k tz) u < 0}).Finite :=
-        hT.vertices_finite.sdiff.inter_of_left _
-      -- the two nearby sites
-      have hsite : ∀ t', |t' - tp| < η → t' ∈ Ioo σ σ' → t' ≠ tp →
-          IsStrictPair (k t') (k tz) ∧ (oddCount (k t') (k tz) =
-            {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf (k tp) (k tz) u < 0}.ncard +
-              if t' < tp then 1 else 0) := by
-        intro t' ht' ht'I hne'
-        have hsg := hηb (show dist t' tp < η by rw [Real.dist_eq]; exact ht')
+      have harc := hk.isArcBetween_Icc h0.le h1 (h2.trans h3).le
+      have hspharc : IsSphericalArc (k '' Icc σ σ') x r := ⟨harc.isArc, hr, hI⟩
+      -- The count is even on both sides of tp, but the contribution of e changes by one.
+      have hsite : ∀ᶠ t' in 𝓝 tp, t' ≠ tp →
+          Even ({u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf (k tp) (k tz) u < 0}.ncard +
+            if t' < tp then 1 else 0) := by
+        filter_upwards [(hcont.tendsto tp).eventually hev, Ioo_mem_nhds htp.1 htp.2]
+          with t' hsg ht'I hne'
         have hef : sgnf (k t') (k tz) e = φ t' - φ tp := by
           change dist e (k t') - dist e (k tz) = φ t' - φ tp
           rw [hφp]
         have hI' : t' ∈ Icc σ σ' := Ioo_subset_Icc_self ht'I
         have hIp : tp ∈ Icc σ σ' := Ioo_subset_Icc_self htp
         have hne0 : sgnf (k t') (k tz) e ≠ 0 := by
-          rw [hef]; intro h0
-          exact hne' (ha.injOn hI' hIp (by linarith))
-        have hk't : k t' ≠ k tz := fun e' => by
-          have := hki (hI01 hI') ⟨by linarith [htz.1], htz.2.le⟩ e'
-          linarith [ht'I.2, htz.1]
-        refine ⟨⟨hk't, fun u hu h0 => ?_⟩, ?_⟩
-        · by_cases hue : u = e
-          · rw [hue] at h0; exact hne0 h0
-          · have := hsg u ⟨hu, hue⟩; simp only at this; rw [h0, zero_mul] at this
-            exact lt_irrefl _ this
-        · unfold oddCount
-          have hset : ∀ u, u ∈ oddVertices T → u ≠ e →
-              (sgnf (k t') (k tz) u < 0 ↔ sgnf (k tp) (k tz) u < 0) := by
-            intro u hu hue
-            have := hsg u ⟨hu.1, hue⟩
-            simp only at this
-            constructor
-            · intro h; by_contra h'; push Not at h'; nlinarith
-            · intro h; by_contra h'; push Not at h'; nlinarith
-          by_cases hlt : t' < tp
-          · rw [ite_eq_left hlt]
-            have heneg : sgnf (k t') (k tz) e < 0 := by
-              rw [hef]; have := ha hI' hIp hlt; linarith
-            have : {u | u ∈ oddVertices T ∧ sgnf (k t') (k tz) u < 0} =
-                insert e {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf (k tp) (k tz) u < 0} := by
-              ext u; simp only [mem_ofPred_eq, mem_insert_iff]
-              constructor
-              · rintro ⟨hu, hu'⟩
-                by_cases hue : u = e
-                · exact Or.inl hue
-                · exact Or.inr ⟨hu, hue, (hset u hu hue).1 hu'⟩
-              · rintro (rfl | ⟨hu, hue, hu'⟩)
-                · exact ⟨he.mem_oddVertices, heneg⟩
-                · exact ⟨hu, (hset u hu hue).2 hu'⟩
-            rw [this, ncard_insert_of_notMem
-              (s := {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf (k tp) (k tz) u < 0})
-              (fun h => h.2.1 rfl)
-              (hT.vertices_finite.subset
-                (t := {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf (k tp) (k tz) u < 0})
-                fun _ hu => hu.1.1)]
-          · rw [ite_eq_right hlt, add_zero]
-            have hgt : tp < t' := lt_of_le_of_ne (not_lt.1 hlt) (Ne.symm hne')
-            have hepos : 0 < sgnf (k t') (k tz) e := by
-              rw [hef]; have := ha hIp hI' hgt; linarith
-            congr 1; ext u; simp only [mem_ofPred_eq]
-            constructor
-            · rintro ⟨hu, hu'⟩
-              have hue : u ≠ e := fun h => by rw [h] at hu'; linarith
-              exact ⟨hu, hue, (hset u hu hue).1 hu'⟩
-            · rintro ⟨hu, hue, hu'⟩; exact ⟨hu, (hset u hu hue).2 hu'⟩
-      have hspharc : IsSphericalArc (k '' Icc σ σ') x r :=
-        ⟨(hk.isArcBetween_Icc h0.le h1 (by linarith)).isArc, hr, hI⟩
-      have hev' : ∀ t' ∈ Ioo σ σ', IsStrictPair (k t') (k tz) → Even (oddCount (k t') (k tz)) :=
-        fun t' ht' hstr => lemma_6_3 hT hDMP hspharc (hk.isArcBetween_Icc h0.le h1 (by linarith))
-          ⟨t', Ioo_subset_Icc_self ht', rfl⟩
-          (fun e' => by have := hki (hI01 (Ioo_subset_Icc_self ht')) (hI01 ⟨le_rfl, h1.le⟩) e'
-                        linarith [ht'.1])
-          (fun e' => by have := hki (hI01 (Ioo_subset_Icc_self ht')) (hI01 ⟨h1.le, le_rfl⟩) e'
-                        linarith [ht'.2]) hzr hstr
-      obtain ⟨hsm, hcm⟩ := hsite (tp - η') (by rw [abs_lt]; constructor <;> linarith)
-        ⟨by linarith, by linarith⟩ (by linarith)
-      obtain ⟨hsp, hcp⟩ := hsite (tp + η') (by rw [abs_lt]; constructor <;> linarith)
-        ⟨by linarith, by linarith⟩ (by linarith)
-      have Em := hev' (tp - η') ⟨by linarith, by linarith⟩ hsm
-      have Ep := hev' (tp + η') ⟨by linarith, by linarith⟩ hsp
-      rw [hcm, ite_eq_left (by linarith)] at Em
-      rw [hcp, ite_eq_right (by linarith), add_zero] at Ep
+          rw [hef, sub_ne_zero]
+          exact fun heq => hne' (ha.injOn hI' hIp heq)
+        obtain ⟨hstr, hcount⟩ := count_of_frozen he.mem_oddVertices hT.vertices_finite hsg
+          (hne t' ht'I) hne0
+        have hEven := lemma_6_3 hT hDMP hspharc harc ⟨t', hI', rfl⟩
+          (fun h => ht'I.1.ne' (hki (hI01 hI') (hI01 ⟨le_rfl, h1.le⟩) h))
+          (fun h => ht'I.2.ne (hki (hI01 hI') (hI01 ⟨h1.le, le_rfl⟩) h)) hzr hstr
+        rw [hcount, hef] at hEven
+        simpa only [sub_neg, ha.lt_iff_lt hI' hIp] using hEven
+      obtain ⟨m, hm, hmlt⟩ := ((hsite.filter_mono nhdsWithin_le_nhds).and
+        (self_mem_nhdsWithin (s := Iio tp))).exists
+      obtain ⟨p, hp, hpgt⟩ := ((hsite.filter_mono nhdsWithin_le_nhds).and
+        (self_mem_nhdsWithin (s := Ioi tp))).exists
+      have Em := hm (mem_Iio.mp hmlt).ne
+      have Ep := hp (mem_Ioi.mp hpgt).ne'
+      rw [ite_eq_left (mem_Iio.mp hmlt)] at Em
+      rw [ite_eq_right (mem_Ioi.mp hpgt).not_gt, add_zero] at Ep
       exact (Nat.not_even_iff_odd.2 (Even.add_one Ep)) Em
     have hM' : ∀ pz ∈ k '' Ioo σ σ', dist e pz = dist e (k tz) → midset pz (k tz) = {e, x} := by
       rintro _ ⟨t, ht, rfl⟩ hpe
@@ -1139,49 +1089,6 @@ theorem noflip_core (hDMP : HasDMP T) (hbr : ∃ v : T, IsBranchPoint v) {e : T}
     obtain ⟨I, hI, hIV⟩ := exists_sphericalArc_in hT hV₁.1 hV₁m hb hr₁
       (subset_union_right.trans hsph₁)
     exact lemma_7_4 hT hDMP hbr hI hW₂ (hIV.trans hV₁W) (by rw [hW₂eq, hcy]; exact hyW)
-
-omit [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] hT in
-/-- Frozen vertex signs determine strictness and the count `N`. -/
-theorem count_of_frozen {e s a b : T} (he : e ∈ oddVertices T) (hfin : (vertices T).Finite)
-    (hfroz : ∀ u ∈ vertices T \ {e}, 0 < sgnf s b u * sgnf a b u) (hsb : s ≠ b)
-    (he0 : sgnf s b e ≠ 0) :
-    IsStrictPair s b ∧ oddCount s b =
-      {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf a b u < 0}.ncard + if sgnf s b e < 0 then 1 else 0 := by
-  have hset : ∀ u, u ∈ oddVertices T → u ≠ e → (sgnf s b u < 0 ↔ sgnf a b u < 0) := by
-    intro u hu hue
-    have := hfroz u ⟨hu.1, hue⟩
-    constructor
-    · intro h; by_contra h'; push Not at h'; nlinarith
-    · intro h; by_contra h'; push Not at h'; nlinarith
-  refine ⟨⟨hsb, fun u hu h0 => ?_⟩, ?_⟩
-  · by_cases hue : u = e
-    · rw [hue] at h0; exact he0 h0
-    · have := hfroz u ⟨hu, hue⟩; rw [h0, zero_mul] at this; exact lt_irrefl _ this
-  · unfold oddCount
-    by_cases hlt : sgnf s b e < 0
-    · rw [ite_eq_left hlt]
-      have : {u | u ∈ oddVertices T ∧ sgnf s b u < 0} =
-          insert e {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf a b u < 0} := by
-        ext u; simp only [mem_ofPred_eq, mem_insert_iff]
-        constructor
-        · rintro ⟨hu, hu'⟩
-          by_cases hue : u = e
-          · exact Or.inl hue
-          · exact Or.inr ⟨hu, hue, (hset u hu hue).1 hu'⟩
-        · rintro (rfl | ⟨hu, hue, hu'⟩)
-          · exact ⟨he, hlt⟩
-          · exact ⟨hu, (hset u hu hue).2 hu'⟩
-      rw [this, ncard_insert_of_notMem
-        (s := {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf a b u < 0}) (fun h => h.2.1 rfl)
-        (hfin.subset (t := {u | u ∈ oddVertices T ∧ u ≠ e ∧ sgnf a b u < 0})
-          fun _ hu => hu.1.1)]
-    · rw [ite_eq_right hlt, add_zero]
-      congr 1; ext u; simp only [mem_ofPred_eq]
-      constructor
-      · rintro ⟨hu, hu'⟩
-        have hue : u ≠ e := fun h => by rw [h] at hu'; exact hlt hu'
-        exact ⟨hu, hue, (hset u hu hue).1 hu'⟩
-      · rintro ⟨hu, hue, hu'⟩; exact ⟨hu, (hset u hu hue).2 hu'⟩
 
 /-- **Lemma 8.1 (no flip at a tip).** Let `T` be branched, `e` a tip, and `a, b` distinct edge
 points lying either in one open edge or in two open edges with a common end `v`. If
