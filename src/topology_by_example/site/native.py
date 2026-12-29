@@ -34,6 +34,7 @@ from markupsafe import Markup, escape as _markupsafe_escape
 from .. import _query
 from .check import Ids, Links, PageScan, _UNESCAPE_ATTR, native_page
 from .lean_pages import _FAST_ERR_KWS, _FAST_WORD_KWS, FAST_OPS, fragment
+from .parallel import return_freed_memory
 from .render import SiteError, lint_tex
 from .views import LeanCode, Pieces
 
@@ -1559,13 +1560,15 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
                        include_theorems: bool = False,
                        include_spaces: bool = False,
                        include_properties: bool = False,
-                       include_families: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
+                       include_families: bool = False,
+                       one_ahead: bool = False) -> Callable[[], tuple[dict[str, PageScan | None], list[tuple[str, str]]]]:
     """Start rendering, writing (below ``out``) and scanning native Rust page groups (Lean module
     pages, open-problem catalogue pages, and/or theorem pages) in background threads.
 
     Overlaps Python preparation of group N+1 with Rust rendering of group N, in two
     lanes of one Rust thread pool at a time, each with at most half the processors (the last
-    group all of them, if the other lane has ended)."""
+    group all of them, if the other lane has ended). With ``one_ahead``, at most one group waits
+    prepared for a lane, for a caller that has nothing else to do meanwhile."""
     host = _Host(site)
     compact = getattr(site, "_compact_links_mode", 0)
     # Dynamic 2-lane work queue across distinct directories: launch `lean-pages` FIRST (0.06s
@@ -1590,7 +1593,15 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
         with queue_cond:
             results.append(box)
             ready_jobs.append((name, obj, has_excluded, box))
-            queue_cond.notify()
+            queue_cond.notify_all()
+        return_freed_memory()  # (what preparing the group and rendering others meanwhile have freed)
+
+    def _await_lane() -> None:
+        """Wait until a lane has taken the last group: one that waits ready keeps the lanes busy,
+        and each holds hundreds of megabytes of tables."""
+        with queue_cond:
+            while one_ahead and ready_jobs:
+                queue_cond.wait()
 
     def _lane_worker(lane_idx: int) -> None:
         nonlocal active_lanes
@@ -1601,6 +1612,7 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
                 if not ready_jobs:
                     return
                 name, obj, has_excluded, box = ready_jobs.popleft()
+                queue_cond.notify_all()
                 # If no more jobs are queued and no other lane is running, use all cores.
                 mt = full_pool if (prep_done and not ready_jobs and active_lanes == 0) else per_pool
                 active_lanes += 1
@@ -1620,6 +1632,8 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
             finally:
                 with queue_cond:
                     active_lanes -= 1
+            obj = None
+            return_freed_memory()  # (a group's tables and pages are hundreds of megabytes)
 
     n_lanes = 2 if cpus >= 2 else 1
     threads = [threading.Thread(target=_lane_worker, args=(i,), name=f"native-lane-{i}") for i in range(n_lanes)]
@@ -1649,18 +1663,25 @@ def start_native_pages(site: Site, out: Path, resources: bool, *,
             with HOST_LOCK:
                 thm_obj = theorem_pages(site, content_url_map=content_url_map)
             _enqueue("theorem-pages", thm_obj, has_excluded=True)
+            del thm_obj
         if include_spaces:
+            _await_lane()
             with HOST_LOCK:
                 sp_obj = space_pages(site, content_url_map=content_url_map)
             _enqueue("space-pages", sp_obj, has_excluded=True)
+            del sp_obj
         if include_properties:
+            _await_lane()
             with HOST_LOCK:
                 prop_obj = property_pages(site, content_url_map=content_url_map)
             _enqueue("property-pages", prop_obj, has_excluded=True)
+            del prop_obj
         if include_families:
+            _await_lane()
             with HOST_LOCK:
                 fam_obj = family_pages(site, content_url_map=content_url_map)
             _enqueue("family-pages", fam_obj, has_excluded=True)
+            del fam_obj
     finally:
         with queue_cond:
             prep_done = True

@@ -1429,15 +1429,17 @@ impl PyExampleTable {
     #[new]
     fn new(studies: Vec<(String, Bound<'_, PyAny>)>, host: Py<PyAny>) -> PyResult<Self> {
         let mut theorem_index: FxHashMap<String, u32> = FxHashMap::default();
-        // (the ids are the model's own strings, the same object wherever a theorem is used)
+        // (the ids are the model's own strings, the same object wherever a theorem is used, and
+        // live as long as the model, whatever becomes of the tuples)
         let mut by_object: FxHashMap<usize, u32> = FxHashMap::default();
-        let mut uses = Vec::with_capacity(studies.len());
+        let mut table = Vec::with_capacity(studies.len());
+        let mut numbers = Vec::new();
         for (_, examples) in &studies {
-            let mut study = Vec::new();
+            let mut study = examples::Study::default();
             for used in examples.try_iter()? {
                 let used = used?;
                 let used = used.cast::<PyTuple>()?;
-                let mut numbers = Vec::with_capacity(used.len());
+                numbers.clear();
                 for t in used.iter() {
                     let at = t.as_ptr() as usize;
                     let n = match by_object.get(&at) {
@@ -1452,14 +1454,13 @@ impl PyExampleTable {
                     };
                     numbers.push(n);
                 }
-                study.push(numbers);
+                study.push(numbers.iter().copied());
             }
-            uses.push(study);
+            table.push(study);
         }
-        // (`by_object` is dropped here: an address means its string only while the lists live)
         let ids: Vec<String> = studies.into_iter().map(|(id, _)| id).collect();
         Ok(PyExampleTable {
-            table: Arc::new(examples::Table::new(uses)),
+            table: Arc::new(examples::Table::new(table)),
             host,
             study_index: ids.iter().enumerate().map(|(k, id)| (id.clone(), k as u32)).collect(),
             studies: ids,
@@ -1475,9 +1476,9 @@ impl PyExampleTable {
         };
         let mut out = Vec::new();
         for (k, study) in self.table.studies.iter().enumerate() {
-            if let Some(examples) = study.by_theorem.get(&t) {
+            if let Some(uses) = study.by_theorem.get(&t) {
                 let markup = self.markup(py, k as u32, root, examples::List::Theorem(t))?;
-                out.push((self.studies[k].clone(), examples.len(), markup));
+                out.push((self.studies[k].clone(), uses.count, markup));
             }
         }
         Ok(out)

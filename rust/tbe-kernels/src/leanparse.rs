@@ -7,6 +7,7 @@
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::fs;
 use std::path::Path;
+use std::sync::Arc;
 
 const CONTENT_CHECK: &str = "TopologyByExample.Generated.ContentCheck";
 
@@ -104,7 +105,8 @@ pub struct ParsedDecl {
     pub anchor: String,
     pub line: usize,
     pub namespace: String,
-    pub opens: Vec<String>,
+    /// shared by the consecutive items of a module with the same open namespaces
+    pub opens: Arc<[String]>,
     pub doc: Option<String>,
     pub statement: String,
     pub proof: Option<String>,
@@ -122,7 +124,7 @@ pub enum ParsedItem {
         text: String,
         line: usize,
         namespace: String,
-        opens: Vec<String>,
+        opens: Arc<[String]>,
     },
     Decl(ParsedDecl),
 }
@@ -733,6 +735,8 @@ fn doc_text(s: &str, opener: &str) -> String {
 struct Scope {
     stack: Vec<(bool, String)>, // true = namespace, false = section
     opens: Vec<Vec<String>>,
+    /// what `all_opens` gave last: most declarations of a module have the same open namespaces
+    last_opens: Arc<[String]>,
 }
 
 impl Scope {
@@ -740,6 +744,7 @@ impl Scope {
         Self {
             stack: Vec::new(),
             opens: vec![Vec::new()],
+            last_opens: Arc::from([]),
         }
     }
 
@@ -793,13 +798,22 @@ impl Scope {
         }
     }
 
-    fn all_opens(&self) -> Vec<String> {
-        let mut out = Vec::new();
-        for frame in &self.opens {
-            out.extend(frame.iter().cloned());
+    fn all_opens(&mut self) -> Arc<[String]> {
+        if !self.opens.iter().flatten().eq(self.last_opens.iter()) {
+            self.last_opens = self.opens.iter().flatten().cloned().collect();
         }
-        out
+        self.last_opens.clone()
     }
+}
+
+/// `s` without the white space at its end, and a line feed, in a buffer of exactly that size
+/// (pushing onto an exact copy would double it, for hundreds of thousands of kept texts).
+fn trimmed_line(s: &str) -> String {
+    let s = s.trim_end();
+    let mut out = String::with_capacity(s.len() + 1);
+    out.push_str(s);
+    out.push('\n');
+    out
 }
 
 fn is_import_line(s: &str) -> bool {
@@ -1165,16 +1179,13 @@ pub fn parse_module(
                     Some(sp) => &chunk[..sp],
                 };
                 if !raw_stmt.is_empty() {
-                    statement = raw_stmt.trim_end().to_string();
-                    statement.push('\n');
+                    statement = trimmed_line(raw_stmt);
                 }
                 if !certificate_mode {
                     if let Some(sp) = split {
                         let raw_pf = &chunk[sp..];
                         if !raw_pf.is_empty() {
-                            let mut pf = raw_pf.trim_end().to_string();
-                            pf.push('\n');
-                            proof = Some(pf);
+                            proof = Some(trimmed_line(raw_pf));
                         }
                     }
                 }
@@ -1262,6 +1273,8 @@ pub fn parse_module(
         seen.into_iter().collect()
     };
 
+    // (the library keeps every module: no room to grow)
+    items.shrink_to_fit();
     Ok(ParsedModule {
         name: name.to_string(),
         path: path.to_string(),

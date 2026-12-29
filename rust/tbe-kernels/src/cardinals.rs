@@ -537,12 +537,19 @@ impl Closure {
             .into_iter()
             .map(|(lo, hi)| (lo.map(|(k, s, t)| (k, s, keep(t))), hi.map(|(k, s, t)| (k, s, keep(t)))))
             .collect();
+        // (thousands of closures are kept: no room to grow)
+        let Graph { n, mut before, mut after, mut order, .. } = g;
+        before.iter_mut().chain(&mut after).for_each(Vec::shrink_to_fit);
+        order.shrink_to_fit();
+        trail_start.shrink_to_fit();
+        items.shrink_to_fit();
+        strings.shrink_to_fit();
         Closure {
-            n: g.n,
+            n,
             cells,
-            before: g.before,
-            after: g.after,
-            order: g.order,
+            before,
+            after,
+            order,
             trail_start,
             items,
             strings,
