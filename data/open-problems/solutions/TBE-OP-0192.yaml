@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0192
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedUltrafilters.op0192
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+points: 90
+notes: >-
+  Use the Kunen–Parsons space of ultrafilters concentrating on bounded initial segments. It
+  is an open, countably compact, noncompact subspace of the ultrafilter space and is locally
+  compact and extremally disconnected. A normal measure gives a limit of clopen separations
+  on the initial segments, proving normality. Countable compactness rules out
+  paracompactness. The proof uses a measurable cardinal and the certificate is relative to a
+  supercompact cardinal. The weak compactness version and existence in ZFC are not proved
+  here.

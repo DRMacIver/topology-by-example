@@ -8699,7 +8699,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 6, Question 43, p. 13",
       "axioms_or_forcing_note": "Kunen and Parsons proved beta kappa \\ U(kappa) is such a space whenever kappa is weakly compact. Existence in ZFC without large cardinals is open.",
-      "status_notes": "Open in 2025 (Hart-van Mill Question 43); consistent from a weakly compact cardinal.",
+      "status_notes": "The Kunen–Parsons construction gives the example here from a measurable cardinal, with consistency certified relative to a supercompact. The literature gives a weaker sufficient hypothesis. The ZFC question remains open.",
       "rank": 192,
       "id": "TBE-OP-0192",
       "difficulty": "D4",
@@ -51743,7 +51743,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685",
       "axioms_or_forcing_note": "Large cardinals (Good, Knight, and Stares proved a non-CWH MCP space implies a measurable cardinal, and two measurable cardinals yield such a space).",
-      "status_notes": "Open as of 2026. Formalization corrected on 2026-12-11 (issue #46). The monotone countable paracompactness question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement, for which a proof from the existence of a measurable cardinal earns half credit as a consistency result.",
+      "status_notes": "Open as of 2026. Formalization corrected on 2026-12-11 (issue #46). The monotone countable paracompactness question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement, for which a proof from the existence of a measurable cardinal earns half credit as a consistency result. The lower bound of Good, Knight and Stares rules out the example in a model without Grothendieck universes. The existence direction remains open here.",
       "rank": 1709,
       "id": "TBE-OP-1709"
     },
