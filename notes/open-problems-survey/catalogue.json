@@ -42787,9 +42787,9 @@
         "G. Gruenhage"
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
-      "locator": "New Classic Problems (Watson/Gruenhage), p. 105",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson/Gruenhage), p. 105; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "locator": "New Classic Problems (Watson/Gruenhage), p. 99",
+      "axioms_or_forcing_note": "GCH implies a positive answer; the proof uses only 2^ℵ₀ = ℵ₁ and 2^ℵ₁ = ℵ₂. Existence in ZFC is not settled here.",
+      "status_notes": "Listed as open in Pearl (2003), New Classic Problems (Watson/Gruenhage), which cites Gruenhage’s Question 4.8. Under GCH there is a Tychonoff space of size ℵ₁ whose connected sets with at least two points are precisely the cocountable subsets. Existence in ZFC is not settled here.",
       "rank": 1393,
       "id": "TBE-OP-1393"
     },
