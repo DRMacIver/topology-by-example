@@ -62925,8 +62925,8 @@
       ],
       "source_id": "qagt-v36n2-p69-bella",
       "locator": "Question 7.1, p. 77",
-      "axioms_or_forcing_note": "ZFC. Holds with L(X) in place of lL(X) and trivially for regular spaces.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "The counterexample assumes ℵ_ω ≤ 𝔠. The inequality holds with L(X) in place of lL(X) and for regular spaces.",
+      "status_notes": "Negative under ℵ_ω ≤ 𝔠. The construction uses TBE-OP-3410 to separate countable pseudocharacter from countable closed pseudocharacter while preserving countable linear Lindelöf degree. The positive consistency direction remains open.",
       "rank": 2105,
       "id": "TBE-OP-2105"
     },
