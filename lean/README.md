@@ -821,6 +821,13 @@ For definitions, examples and queries see the [guide to the properties](../notes
   study compact open sets and star covers. `Operators/PrivatePointSeparation`
   and `DensePrivateLeaves` supply the extensions used with
   `Spaces/LuzinHeightSeparation`, `LuzinHeights` and `HeightLeaves`.
+* `Theorems/ClosedCompactLayers`, `CoreCompactCovers`,
+  `CoreCompactTypeCovers` and `SubmetaLayers` give countable
+  decompositions from open refinements. `Spaces/TwinApexLayers`,
+  `TwinApex`, `RationalColumnBridges`, `MadMarkers`, `MadMarkerTests`,
+  `MadMarkerSpaces`, `SharedSequence`, `SharedSequenceNetworks`,
+  `SharedSequenceStars`, `StaircaseRows`, `GenericIntervals` and
+  `AllSequenceTipsCardinality` treat the examples for these results.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart

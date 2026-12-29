@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AllSequenceTips.Space
-  module: TopologyByExample.Spaces.AllSequenceTips
+  module: TopologyByExample.Spaces.AllSequenceTipsCardinality
 forms:
   subject: the space with a tip for each injective sequence of reals
 ---

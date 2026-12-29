@@ -40,7 +40,7 @@ open FenceApex.Point
 variable {X : Type*} [TopologicalSpace X]
 
 /-- Branching fences over a space, with an apex attached at the first edges. -/
-abbrev Over (X : Type*) [TopologicalSpace X] := FenceApex.Over X base
+abbrev Over (X : Type*) := FenceApex.Over X base
 
 instance [Nonempty X] : Nontrivial (Over X) := by
   obtain ⟨x⟩ := ‹Nonempty X›
