@@ -87256,7 +87256,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4 (Watson), Problem 69, p. 58",
       "axioms_or_forcing_note": "Steprans and Watson (1987) proved MA + not-CH implies BA(R^n, kappa) for all n >= 2 and kappa < c, whereas BA(R, aleph_1) is independent of MA + not-CH. Equivalence across dimensions >= 2 is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under CH the full space and a punctured space refute the premise in each source dimension. This proves the implication under CH. Its status in ZFC remains open.",
       "rank": 2969,
       "id": "TBE-OP-2969"
     },
@@ -135657,7 +135657,7 @@
       "source_id": "encyclopedia-general-topology",
       "locator": "Section c-12, p. 125",
       "axioms_or_forcing_note": "Open in ZFC; Ciesielski and Shelah built bounded countable-range examples, while finite range (necessarily of size >= 4) remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "If the continuum is at least ℵω, every finite colouring admits arbitrarily close symmetric pairs of equal colour about some point. This excludes the proposed example in that case. The ZFC question remains open.",
       "rank": 4694,
       "id": "TBE-OP-4719"
     },

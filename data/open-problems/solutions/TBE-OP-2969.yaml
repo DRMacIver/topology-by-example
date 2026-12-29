@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2969
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaumgartnerDimension.op2969
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the full Euclidean space and the complement of one point are both aleph-one dense
+  in every positive finite dimension. No ambient homeomorphism sends the former onto the
+  latter. This refutes the premise in each source dimension and hence proves the stated
+  transfer implication. The ZFC question and the case in which the premise holds remain
+  open.
