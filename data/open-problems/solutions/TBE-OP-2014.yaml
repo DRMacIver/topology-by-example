@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2014
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Widths.op2014_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Pseudocompactness gives bounded exponent. Under GCH the infinite subgroups tested by the
+  construction retain their cardinality under countable powers, by comparison with
+  homomorphic images. Count the cyclic generators of the sequence quotient by order, then
+  assign limits for all generators along one selective ultrafilter. The resulting Hausdorff
+  group topology is countably compact. This excludes the requested group under GCH. The ZFC
+  question remains open.
