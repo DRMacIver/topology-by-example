@@ -1,5 +1,5 @@
 problem_id: TBE-OP-2111
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-29"
 contributor: "David R. MacIver"
@@ -13,4 +13,7 @@ notes: >-
   Under CH a recursion builds an almost disjoint family and coordinates on the integers.
   Every infinite set meets a member infinitely often, and all continuous functions on the
   compactification agree on the remainder fibres of the coordinate map. The resulting
-  remainder is the prescribed compactum.
+  remainder is the prescribed compactum. The result under CH is known: Hrušák's survey
+  (Almost disjoint families and topology, Theorem 19) credits J. Kulesza and R. Levy
+  (Separation in Ψ-spaces, Topology Appl. 42 (1991), 101–107), using work of Baumgartner
+  and Weese (1982), with realising every continuous image of ℕ* under CH.
