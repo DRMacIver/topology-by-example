@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4169
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ParaInversion.op4169
+points: 60
+notes: >-
+  In a regular pseudo-ℵ₁-compact paratopological P-group inversion is continuous. Otherwise
+  an ω₁-recursion on identity neighbourhoods yields an uncountable discrete family of
+  nonempty open sets. For products, pass to a common finite root of the restricted
+  coordinates of uncountably many boxes. Decreasing chains of open subgroups in each root
+  factor let one lift agreement of cosets to intersection with the original neighbourhoods.
+  Stabilisation of increasing clopen covers in one coordinate at a time rules out
+  discreteness. Once inversion is continuous, the result also follows from Theorem 8.6.18 of
+  Arhangel’skii and Tkachenko’s book. The Lean proof is direct.
