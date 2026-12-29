@@ -83633,7 +83633,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 66 (Kozlov-Reznichenko-Sipacheva), Question 2.10, p. 720",
       "axioms_or_forcing_note": "ZFC (holds for every countable space with only one non-isolated point).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. TBE-OP-4184 is the same question from another source. The source remarks that every countable space is Mal'tsev, so the question is whether every nonempty countable Tychonoff space is retral.",
       "rank": 2841,
       "id": "TBE-OP-2841"
     },
@@ -121174,7 +121174,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.5(b), p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; countable counterpart of Arhangel'skii Problem 4.5(a).",
+      "status_notes": "The same question as TBE-OP-2841, by a proved equivalence. It remains open there.",
       "rank": 4178,
       "id": "TBE-OP-4184"
     },
