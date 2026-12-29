@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11164
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CycleParity.not_conjugate_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 60
+notes: >-
+  The clopen two-colouring obstruction from TBE-OP-1745 applies in ZFC. In particular the
+  two induced maps need not be conjugate under CH, giving the requested countermodel to the
+  conditional statement.
