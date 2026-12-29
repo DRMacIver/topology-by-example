@@ -51,8 +51,7 @@ theorem CoherentSpace.of_specializing_retraction {X Y : Type*} [TopologicalSpace
 /-- Coherence of a private extension passes to the original space. -/
 theorem PrivateExtension.coherent_base {X : Type*} [TopologicalSpace X]
     [CoherentSpace (PrivateExtension X)] : CoherentSpace X :=
-  .of_specializing_retraction embedding continuous_proj (fun _ ↦ rfl) fun _ ↦
-    specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
+  .of_specializing_retraction embedding continuous_proj proj_base specializes_base
 
 /-- Coherence of a chain extension passes to the original space. -/
 theorem ChainExtension.coherent_base {X : Type u} [TopologicalSpace X]

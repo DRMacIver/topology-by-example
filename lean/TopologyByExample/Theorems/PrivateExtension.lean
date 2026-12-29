@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # An extension by two isolated points over each original point
@@ -35,6 +36,10 @@ variable {X : Type*}
 /-- Forget the distinction between a point and its leaves. -/
 def proj : PrivateExtension X → X
   | base x | leaf x _ => x
+
+/-- The original copy is a section of the projection. -/
+theorem proj_base : Function.LeftInverse (proj : PrivateExtension X → X) base :=
+  fun _ ↦ rfl
 
 /-- Adjoin both leaves over each point of a set. -/
 def expand (S : Set X) : Set (PrivateExtension X) := proj ⁻¹' S
@@ -97,6 +102,14 @@ theorem expand_subset {U : Set (PrivateExtension X)} (ho : IsOpen U) :
   rintro (y | ⟨y, i⟩) h
   · exact h
   exact ho.2 y h i
+
+/-- Each point specializes to the original point in its fibre. -/
+theorem specializes_base (y : PrivateExtension X) : y ⤳ base (proj y) :=
+  specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
+
+/-- The map forgetting the leaves is proper. -/
+theorem isProperMap_proj : IsProperMap (proj : PrivateExtension X → X) :=
+  isProperMap_of_specializes embedding.continuous continuous_proj proj_base specializes_base
 
 instance [T0Space X] : T0Space (PrivateExtension X) where
   t0 a b h := by
