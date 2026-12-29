@@ -92382,8 +92382,8 @@
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 92, p. 53",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "axioms_or_forcing_note": "The proof assumes the continuum hypothesis.",
+      "status_notes": "Affirmative under CH. The ZFC problem remains open. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3152,
       "id": "TBE-OP-3152"
     },

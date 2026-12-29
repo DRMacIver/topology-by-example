@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3152
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongInterval.op3152
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The continuum hypothesis suffices. A compact resolution swallowing compact sets forces all
+  zero sets of X to be open by testing complementary selections of a series of continuous
+  functions. Compact families of countable subsets of ω₁ then show that all unions of ℵ₁
+  clopen sets are closed. Under CH one can choose a clopen set avoiding a given nonisolated
+  point for each member of the resolution. The resulting union has a continuous indicator
+  missed by the resolution. The ZFC question remains open.
