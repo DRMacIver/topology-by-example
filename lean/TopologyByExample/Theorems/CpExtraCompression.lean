@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.CpSeparable
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
 import TopologyByExample.Theorems.GDeltaProperties
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 
 /-!
 # Separability of the domain and countable pseudocharacter of the pointwise space
@@ -46,14 +46,12 @@ private theorem restrict_compression (hx : SeparableSpace X)
     have hfg : j ∘ f.toFun = j ∘ g.toFun := hD.denseRange_subtypeVal.equalizer
       (hj.comp f.toContinuousMap.continuous) (hj.comp g.toContinuousMap.continuous) heq
     exact isEmbedding_toFun.injective (funext fun x ↦ hi (congrFun hfg x))
-  let := TopologicalSpace.metrizableSpaceMetric Z
-  let := Encodable.ofCountable D
-  let := PiCountable.metricSpace (F := fun _ : D ↦ Z)
   let t := TopologicalSpace.induced e Pi.topologicalSpace
   refine ⟨t, continuous_iff_le_induced.mp he, ?_⟩
   let : TopologicalSpace (PointwiseFunctionSpace X Y) := t
   have h : IsEmbedding e := ⟨⟨rfl⟩, hinj⟩
   refine ⟨h.metrizableSpace, fun hs ↦ ?_⟩
+  let := TopologicalSpace.metrizableSpaceMetric Z
   have := UniformSpace.secondCountable_of_separable Z
   have := h.isInducing.secondCountableTopology
   infer_instance
