@@ -28,12 +28,14 @@ namespace TopologyByExample.Forcing.DowCompacta
 
 open TransitiveModel FSFrame
 
-variable {M : CTM.{u}} {p : Plan M.carrier} {b : Book M} {G : Set ZFSet.{u}}
+variable {M : CTM.{u}} {b : Book M} {G : Set ZFSet.{u}}
   {N : ZFSet.{u} → CTM.{u}} {Z D : ZFSet.{u}}
 
 namespace Along
 
-variable (s : Along p.toLayout b G N (aleph2In M.carrier))
+section
+
+variable {p : Layout M.carrier} (s : Along p b G N (aleph2In M.carrier))
 
 include s
 
@@ -63,6 +65,12 @@ theorem late (hz : Z ∈ (N (aleph2In M.carrier)).carrier)
     (isOrdinal_aleph2In.isTransitive _ hd) hqd
   exact ZFSet.mem_sep.trans ((and_iff_right hqd).trans
     ((and_iff_right hqL).symm.trans ZFSet.mem_sep.symm))
+
+end
+
+variable {p : Plan M.carrier} (s : Along p.toLayout b G N (aleph2In M.carrier))
+
+include s
 
 theorem requested (hD : D ∈ (N (aleph2In M.carrier)).carrier) (hs : D ⊆ aleph2In M.carrier)
     (hc : IsCountableIn (N (aleph2In M.carrier)).carrier D) (hne : ∃ x, x ∈ D) :

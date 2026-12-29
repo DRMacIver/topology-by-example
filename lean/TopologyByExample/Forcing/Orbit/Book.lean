@@ -72,13 +72,17 @@ theorem choice (p : Plan M) (hα : α ∈ κ)
   rw [← B.aleph1_stage (B.index_lt hα) hG]
   exact OrbitProduct.order_sub _ _ _ _
 
-theorem exists_book (p : Plan M) : ∃ B : Book M, p.Follows B := by
+/-- The rule can be interleaved with other iterands. It ignores the input name. -/
+theorem followable_rule (p : Plan M) :
+    ∃ L : Book.Rule M, L.Followable ∧ ∀ (B : Book M) F α, ∀ hα : α ∈ κ,
+      L B F (apply B.f α) α hα → p.At B hα := by
   obtain ⟨Ψ, hΨ, hspec⟩ := exists_rule.{u}
   have ht := p.layout.start
   have hl := p.lists
   have hm := pack_mem ht.mem p.table.mem p.layout.sets hl.mem ht.table ht.labels ht.numbers
     hl.tag_mem p.listing.mem p.layout.codes.mem
-  obtain ⟨B, hB⟩ := exists_generic_book M hΨ hm fun B α hα G hG ↦ by
+  refine ⟨_, Book.followable_filter hΨ hm ?_, fun B _ α hα hB G hG ↦ ?_⟩
+  · intro B α hα G hG
     have hv := B.subset_ext _ hG
     obtain ⟨S, hs, hsub, h⟩ := p.choice hα hG
     rw [← B.aleph1_stage (B.index_lt hα) hG] at hsub ⊢
@@ -87,14 +91,18 @@ theorem exists_book (p : Plan M) : ∃ B : Book M, p.Follows B := by
       (hv ht.mem) (hv p.table.mem) (hv p.layout.sets) (hv hl.mem) (hv ht.table)
       (hv ht.labels) (hv ht.numbers) (hv hl.tag_mem) (hv p.listing.mem)
       (hv p.layout.codes.mem)).mpr h⟩
-  refine ⟨B, fun α hα G hG ↦ ?_⟩
   have hv := B.subset_ext _ hG
-  have h := hB α hα G hG
+  have h := hB G hG
   rw [← B.aleph1_stage (B.index_lt hα) hG] at h
   exact (hspec (M.extend _ hG).carrier _ _ _ _ _ _ _ _ _ _ _ _ _ (B.rel_mem_ext hα hG)
     (genericSet_mem_genericExtension _ hG.toIsFilter) (hv (trans aleph2In_mem hα))
     (hv ht.mem) (hv p.table.mem) (hv p.layout.sets) (hv hl.mem) (hv ht.table)
     (hv ht.labels) (hv ht.numbers) (hv hl.tag_mem) (hv p.listing.mem) (hv p.layout.codes.mem)).mp h
+
+theorem exists_book (p : Plan M) : ∃ B : Book M, p.Follows B := by
+  obtain ⟨L, hL, h⟩ := p.followable_rule
+  obtain ⟨B, hB⟩ := hL.exists_book
+  exact ⟨B, fun α hα ↦ h B _ α hα (hB α hα).choose_spec.2⟩
 
 end Plan
 

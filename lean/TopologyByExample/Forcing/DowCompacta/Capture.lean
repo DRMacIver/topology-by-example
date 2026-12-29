@@ -81,30 +81,36 @@ theorem special (ha : a ∈ d) : ∃ c ∈ (N d).carrier, Special a (history M p
   exact ⟨c, s.final_mono (s.levels.next ha) hc,
     hid.special (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) he⟩
 
-theorem captured (ha : a ∈ d) (hb : a ∈ p.block) (he : request M p G a = D)
-    (hD : D ∈ (N d).carrier) (hi : ¬ IsFiniteIn (N d).carrier D) :
+/-- A single request captures every infinite subset present by that stage. -/
+theorem captured_of_subset (ha : a ∈ d) (hb : a ∈ p.block) (he : D ⊆ request M p G a)
+    (hDa : D ∈ (N a).carrier) (hD : D ∈ (N d).carrier) (hi : ¬ IsFiniteIn (N d).carrier D) :
     Captured (N d).carrier d (history M p G d) D := by
-  subst D
   let I := fsFrame M.carrier
   have ha' := ZFSet.mem_insert_of_mem d ha
-  have ht : request M p G a ⊆ a := targets_sub
+  have ht : D ⊆ a := he.trans targets_sub
   have hd := s.levels.stage ha'
   have had := (s.levels.ordinal (ZFSet.mem_insert _ _)).isTransitive _ ha
   by_contra hn
   have hu := uncovered_of_not_captured hd hD had ht (s.final_same ha') hi hn
   obtain ⟨hm, hf⟩ := s.slot ha (p.disjoint _ hb)
-  obtain ⟨K, hk, hsel⟩ := (s.blocks ha hb).selected (s.labels ha) ht
+  obtain ⟨K, hk, hsel⟩ := (s.blocks ha hb).selected (s.labels ha) targets_sub
     (s.levels.mono (s.levels.next ha) (ZFSet.mem_insert _ _)) hm hf
     (J := history M p G (insert a a)) fun _ h ↦ square_on (I := I) hb h
   refine hn ⟨_, ha, fun F _ hff ↦ ?_⟩
   obtain ⟨R, hR, hr⟩ := exists_mem_finSubsetsIn (S := {x | x ∈ F ∧ x ∈ a})
     hd (hff.finite.subset fun _ h ↦ h.1) fun _ h ↦ h.2
-  obtain ⟨t, htd, htr, htk⟩ := selected_unbounded hk (s.levels.ordinal ha')
-    (s.course.holds ha').rows ht hu hR
+  obtain ⟨t, htd, htr, htk⟩ := selected_unbounded_of_subset hk (s.levels.ordinal ha')
+    (s.course.holds ha').rows targets_sub hDa he hu hR
   have hit := (hsel t (ht htd)).mpr htk
   have same := s.final_same (s.levels.next ha)
   exact ⟨t, htd, (same a (ZFSet.mem_insert _ _) _ (ZFSet.mem_insert_of_mem _ (ht htd))).mp hit,
     fun h ↦ htr ((hr t).mpr ⟨h, ht htd⟩)⟩
+
+theorem captured (ha : a ∈ d) (hb : a ∈ p.block) (he : request M p G a = D)
+    (hD : D ∈ (N d).carrier) (hi : ¬ IsFiniteIn (N d).carrier D) :
+    Captured (N d).carrier d (history M p G d) D := by
+  subst D
+  exact s.captured_of_subset ha hb (fun _ h ↦ h) (s.request_mem ha) hD hi
 
 end Along
 
