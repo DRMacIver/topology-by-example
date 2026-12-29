@@ -47,21 +47,23 @@ excludes eight assignments from the Polish study. See the
 ### Compact connected CW-complexes, 29 December
 
 The [compact connected CW study](../content/slices/compact-connected-cw-complexes.md)
-now has 390 witnesses among 412 candidates. The change from 374 of 443
-consists of 16 more assignments realised and 31 excluded. Every remaining
-assignment requires homogeneity. For 21 of the 22 the obstruction to
-a [fixed-point-free homeomorphism](../content/theorems/cw-homogeneous-homeomorphisms-three.md)
-has reduced to dimension three (TBE-OP-11643). The [remaining local problem](../content/theorems/three-dimensional-prepared-removal.md)
-is to remove a source and a sink on opposite ends of a coordinate segment.
-The argument [works for a disk without upward returns on verticals](../content/theorems/three-dimensional-vertical-return.md).
-One can [clear the boundary of the disk](../content/theorems/three-dimensional-boundary-separation.md)
-and [prescribe time increments near it](../content/theorems/three-dimensional-disk-time.md).
-With compactly supported models for the chart changes at returns, two small
-coordinate changes give [finitely many regular vertical returns at distinct positions](../content/theorems/three-dimensional-regular-returns.md).
-The models [exist in the simply connected case](../content/theorems/simply-connected-chart-return.md).
-Removing upward returns without introducing fixed points remains unresolved.
-The last assignment asks for a
-homotopy torus admitting no topological group law.
+now has 390 witnessed assignments among 391 candidates. Of the 22 gaps
+in version 0.11.0, 21 required homogeneity, zero Euler characteristic
+and fixed points for every homeomorphism. [TBE-OP-11643](../data/open-problems/solutions/TBE-OP-11643.yaml)
+has a negative answer. A [compact homogeneous CW-complex of Euler
+characteristic zero admits a fixed-point-free homeomorphism](../content/theorems/cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md).
+The [Euler criterion for isotopies](../content/theorems/cw-topological-manifold-euler-isotopy.md)
+now covers all dimensions. In dimension three, [finite triangulation](../content/theorems/closed-three-manifold-triangulation.md)
+and a [pairing of faces](../content/theorems/simplicial-three-manifold-matching.md)
+give [arbitrarily small motions](../content/theorems/closed-three-manifold-motion.md).
+See the [PL guide](algebraic-topology/pl-topology.md) for the proof and
+the [source and licences](../lean/Moise/README.md) for the triangulation
+library. The separate local question of cancelling a prescribed
+[source and sink](../content/theorems/three-dimensional-prepared-removal.md)
+is unnecessary for this argument.
+
+The last [assignment](cw-complexes/remaining-profiles.md) asks for a
+homogeneous homotopy torus admitting no compatible topological group law.
 The [H-space theorem](../content/theorems/cw-compact-connected-h-space-euler-zero-no-fixed-point-property.md)
 settles TBE-OP-11640. The [guide to the examples](algebraic-topology/examples.md)
 and [work-in-progress monograph](../monographs/wip/compact-connected-cw-complexes/)
@@ -121,7 +123,7 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Biconnected Polish Spaces*** (`biconnected-polish-spaces`, `v0.2.0`). The [study](../content/slices/biconnected-polish-spaces.md) has **12 / 125** witnesses, including three profiles obtained with triple copies of rigid spaces.
    - ***Homeomorphism Groups*** (`homeomorphism-groups`, `v0.32.0`, `ambient: [t0]`): 23 properties of $\mathrm{Homeo}(X)$, **2,954** candidates, **2,104** ZFC witnesses and **850** unresolved candidates, formalising Arens's compact-open group theorems, Ford's strong local homogeneity, strong 2-homogeneity of connected compact metrizable CDH spaces, orbit and stabiliser obstructions, van Mill’s translation subgroup theorem and the structure of homeomorphisms crossing clopen partitions. The [74 minimal questions](homeomorphism-groups-study/obstructions.md) cover every remaining candidate, with examples for all 391 single-condition deletions. All 34 rigid profiles are realised. Both [van Mill’s group](../content/spaces/van-mill-boolean-group/index.md) and its [rigid puncture](../content/spaces/punctured-van-mill-group/index.md) have all 23 study properties settled.
    - ***[Weak Separation and Compact Subsets](../monographs/wip/weak-separation/)*** (`weak-separation`, `v0.2.0`) covers all 249 candidate profiles of 15 properties under diamond. There are 218 ZFC constructions and 10 opposite outcomes under diamond versus PFA with $\mathfrak t=\mathfrak c$ (relative to a supercompact on the latter side). The 21 remaining conditional profiles [reduce to four by finite sums](weak-separation-overnight.md).
-   - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.11.0`) studies 19 properties. There are **412** candidates, **390** ZFC witnesses and **22** unresolved assignments. The classification is complete for nonhomogeneous complexes. The fixed-point chapters cover H-spaces, isotopies of closed manifolds, and aspherical examples distinguishing the two fixed-point properties.
+   - ***Compact Connected CW-Complexes*** (`compact-connected-cw-complexes`, `v0.12.0`) studies 19 properties. There are **391** candidates and **390** ZFC witnesses. The one remaining profile asks for a homogeneous homotopy torus without a compatible group law. The fixed-point chapters cover H-spaces, isotopies of closed manifolds and aspherical examples distinguishing the two fixed-point properties.
    - ***Other Properties*** (`other-properties`, `v0.11.0`): 26-property merge of the six earlier smaller studies (**4,074** ZFC, **101** independent and **216** conditional out of **5,220** candidates).
    - ***Local Homotopy and Paths*** (`local-homotopy`, `v0.1.0`): 20 properties, **6,384** candidates, all with unconditional examples ([notes](local-homotopy-study/research.md)).
    - ***Homology and Networks*** (`homology-and-networks`, `v0.1.0`): 20 properties, **9,408** candidates, all with unconditional examples ([notes](homology-and-networks/research.md)).

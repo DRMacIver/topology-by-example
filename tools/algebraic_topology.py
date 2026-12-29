@@ -15,6 +15,7 @@ import json
 import os
 import re
 import subprocess
+import tomllib
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
@@ -202,12 +203,22 @@ def layer(path: Path) -> str:
     return "library"
 
 
+@functools.cache
+def _source_roots() -> tuple[Path, ...]:
+    """Resolve module names relative to Lake's source roots, including the separate books."""
+    with (REPO_ROOT / "lean" / "lakefile.toml").open("rb") as f:
+        libraries = tomllib.load(f)["lean_lib"]
+    roots = {Path("lean") / lib.get("srcDir", ".") for lib in libraries}
+    roots.add(Path("lean/Textbooks"))
+    return tuple(sorted(roots, key=lambda p: len(p.parts), reverse=True))
+
+
 def module(path: Path) -> str:
-    parts = path.with_suffix("").parts
-    if parts[0] != "lean":
-        return ".".join(parts)
-    offset = 2 if parts[1] in ("Vaught", "HilbertSmith", "Farhangi", "Textbooks") else 1
-    return ".".join(parts[offset:])
+    for root in _source_roots():
+        if path.is_relative_to(root):
+            path = path.relative_to(root)
+            break
+    return ".".join(path.with_suffix("").parts)
 
 
 def tracked_files():

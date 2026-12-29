@@ -1,4 +1,4 @@
-\chapter{A source and a sink in dimension three}
+\chapter{Moving every point in dimension three}
 \label{chap:cw-pairs-three}
 
 A line and a plane in three-space can meet in a point which
@@ -8,10 +8,17 @@ the two grids one wants control of the map near every crossing
 of an edge with a plane. When cancelling a pair one would like
 to move an arc through a succession of disks without meeting
 a second arc. We shall deal with crossings directly in both
-constructions. At the end a different problem remains, that
-of moving the two arcs \emph{onto} one another.
+constructions. Moving the two arcs \emph{onto} one another
+requires further control. We give a sufficient condition for
+this last step.
 
-Throughout this chapter $M$ is a nonempty compact connected
+For the existence of a fixed-point-free homeomorphism we have
+more freedom. We can choose the initial motion and the positions
+of all its fixed points. In \Cref{sec:cw-three-pairing,sec:cw-three-slide}
+we do so using a triangulation and prove \Cref{thm:cw-three-motion}
+without any condition on returns to a disk.
+
+Until \Cref{sec:cw-three-pairing}, $M$ is a nonempty compact connected
 metric three-manifold without boundary. A chart is an open
 embedding of $\R^3$ in $M$. All isotopies start at the identity
 and both the maps and their inverses are jointly continuous in
@@ -702,7 +709,7 @@ This proves the \law{three-dimensional-return-order}{uniform
 increase on returns}.
 \end{proof}
 
-\section{The remaining cancellation}
+\section{A sufficient condition for cancelling a prescribed pair}
 \label{sec:cw-prepared-pair}
 
 \begin{theorem}
@@ -790,4 +797,5 @@ one-step returns and nonincreasing up every vertical segment.
 For $N\ge 3$, \Cref{prop:cw-return-order} with $m=1$ gives
 the first condition. We can prescribe the extreme values away
 from the common ends, but have no such control at intermediate
-heights.
+heights. We leave this question about the given map $g$ here. The
+existence theorem below uses a different construction.

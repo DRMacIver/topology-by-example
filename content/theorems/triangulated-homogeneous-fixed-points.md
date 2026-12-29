@@ -23,3 +23,7 @@ the identity would give a point and
 [homogeneity would force three-dimensional charts](cw-homogeneous-homeomorphisms-three.md).
 But the [isotopy for triangulated three-manifolds](triangulated-three-manifold-motion.md)
 ends at a fixed-point-free homeomorphism. $\blacksquare$
+
+More generally, [a compact homogeneous CW-complex with vanishing
+Euler characteristic admits a fixed-point-free homeomorphism](cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md).
+One can dispense with both connectedness and the triangulation.

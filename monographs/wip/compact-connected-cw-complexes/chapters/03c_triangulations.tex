@@ -1,0 +1,392 @@
+\section{Pairing the faces of a triangulation}
+\label{sec:cw-three-pairing}
+
+We can choose where the fixed points occur if we construct the
+homeomorphism ourselves. There is a convenient choice on a triangulated
+manifold. Put one stationary point at the centre of each nonempty
+simplex. We shall pair these centres along disjoint edges of the
+barycentric subdivision and move points along all the edges at once.
+
+\begin{theorem}
+\label{thm:cw-three-motion}
+Let $M$ be any compact Hausdorff space locally homeomorphic to
+$\R^3$. It admits a finite triangulation. Given an open neighbourhood
+$W$ of the diagonal in $M\times M$, there is an isotopy from the
+identity with
+\[
+  (x,H_t(x))\in W \quad(0\le t\le1),\qquad
+  H_t(x)\ne x \quad(0<t\le1)
+\]
+for every $x\in M$.
+\end{theorem}
+
+Here we allow disconnected and even empty manifolds. In a compatible
+metric we can take $W=\{(x,y):d(x,y)<\varepsilon\}$ for any
+$\varepsilon>0$. There is no orientability hypothesis.
+
+\subsection*{Obtaining a finite complex}
+
+We use the three-dimensional triangulation theorem in the form
+given by piecewise linear (PL) approximation, gluing of charts and triangulation of
+compact PL manifolds \cite{differential-geometry-2026}. In dimension
+three a homeomorphism between open parts of second-countable PL
+manifolds can be approximated by a PL homeomorphism with the same
+domain and range, with error bounded by a prescribed positive continuous
+function in a compatible metric on the range. A finite cover by
+coordinate neighbourhoods gives a countable base for $M$. It is also
+locally compact. The chart gluing theorem uses approximation on overlaps
+to equip the union of two open pieces carrying PL atlases with a PL
+atlas. Induction on the finite cover gives a PL atlas on $M$. These coordinates need not be the ones we
+started with.
+
+For a nonempty $M$ take finitely many closed polytopes in these charts
+whose interiors cover $M$. The PL triangulation theorem allows one to
+adjoin one such polytope at a time to the part already triangulated.
+It gives a finite geometric simplicial complex and a continuous
+bijection of its underlying space onto $M$. For the empty manifold
+use the empty complex.
+
+Write $K$ for the abstract complex on the vertices of this geometric
+complex. We shall specify points by nonnegative weights of sum one
+supported on a face of $K$. Sending the weights to the corresponding
+affine combination gives every point of the geometric complex. If two
+combinations give the same point, it lies in the common face of their
+two simplices. Express it on that face and extend the coordinates by
+zero in each simplex. Affine independence gives uniqueness in both.
+Thus the weight description too gives a continuous bijection onto $M$,
+a homeomorphism by compactness and Hausdorffness. In particular $M$
+has a CW structure.
+
+\subsection*{Links}
+
+We give the details needed to use this triangulation. A face will
+always be nonempty. The \emph{link} of a face $s$ consists of faces
+disjoint from $s$ whose union with $s$ is a face. By invariance of
+dimension every maximal simplex is a tetrahedron, since its relative
+interior is open in $M$.
+
+The vertices of the barycentric subdivision are the faces $s$ of
+$K$, its simplices the chains of such faces. Let $D_s$ be the link
+of the vertex corresponding to $s$ in this subdivision. It has the
+homotopy type of $S^2$. Indeed the open star of the vertex is an
+open cone on $D_s$. Interleave two truncations of this cone and two
+balls in one coordinate chart, all centred at the vertex, in the order
+\[
+                    C_1\subset B_1\subset C_2\subset B_2 .
+\]
+On puncturing all four sets, each inclusion over two steps is a
+homotopy equivalence by radial deformation. Consequently the middle
+inclusion has both a left and a right homotopy inverse. The punctured
+ball retracts by deformation to a sphere and the punctured cone to
+its base at any fixed interior radius.
+
+For a triangle $s$, $D_s$ consists of a subdivided circle with one
+cone on it for each incident tetrahedron. Each cone adds one to the
+Euler characteristic, so there are precisely two such tetrahedra.
+For an edge $s$, $D_s$ is the suspension of the subdivided link of
+$s$ in $K$. This link must be connected. A separation would give
+a retraction onto two points and hence, on suspension, a retraction
+onto a circle, impossible on first homology.
+
+For a vertex $v$, $D_{\{v\}}$ is just the subdivision of its link.
+Thus the latter is a connected complex of triangles with Euler
+characteristic two. Each edge lies in exactly two triangles and each
+vertex link is a connected graph of valence two, hence a polygon.
+It follows that any two triangles are joined by a succession of
+triangles sharing edges. Indeed all triangles at any one vertex are
+so joined by going round the polygon. Distinct classes would have
+disjoint vertex sets, contrary to connectedness.
+
+By \emph{deleting} a vertex we mean taking the subcomplex of all
+faces which avoid it.
+
+\begin{lemma}
+\label{lem:cw-link-disc}
+Deleting any vertex of a vertex link leaves a disc homeomorphic to
+the cone on the polygon around the deleted vertex, relative to that
+polygon. The whole vertex link is a two-sphere.
+\end{lemma}
+
+\begin{proof}
+Call an edge exposed if it belongs to just one triangle of the family
+under consideration. At each vertex an even number of exposed edges
+meet, by counting two incidences per triangle there.
+
+Delete a vertex $v$ and its incident triangles. Each removed triangle
+has a surviving partner across the edge opposite $v$. The remaining
+triangles generate the deletion, their exposed edges form the polygon
+around $v$, and the alternating simplex count is now one. Indeed,
+besides $v$ we removed equally many edges and triangles.
+
+Colour surviving triangles by their components under edge adjacency,
+and give a removed triangle the colour of its partner. Across every
+edge avoiding $v$ the colours agree. At a neighbour $u$ of $v$ the
+only possible exposed edge for any colour in this extended colouring
+is $uv$. Parity rules this out. The original triangles were connected
+by shared edges, so there is only one colour.
+
+Peel away triangles along exposed edges, keeping the remaining family
+connected by shared edges, until one triangle remains. To see that a
+step is always possible, try a triangle with an exposed edge. If its
+removal disconnects the family there are just two components, each
+attached to it along one edge. Either component has another exposed
+edge by parity, and this edge was already exposed in the whole family.
+Try its triangle. If removal again disconnects the family, the
+component away from the first triangle is strictly smaller than the
+one just entered. Continuing in this way must succeed. Each nonempty
+remainder has an exposed edge where the last triangle was removed.
+
+Reverse the steps. Attaching along two edges adds one edge and one
+triangle. Attaching along one edge adds two edges, one triangle and
+at most one vertex. Since the alternating count starts and ends at
+one, the latter attachment always introduces a fresh vertex.
+Both operations preserve a disc with polygonal boundary. In a cone
+from $w$ on the old boundary, attaching $abc$ along $ab$ replaces
+the diagonal $ab$ of the resulting quadrilateral by $wc$. Attaching
+along $ac,cb$ replaces $wac,wcb,abc$ by $wab$ with $c$ as an interior
+point. In the first case draw both diagonals
+in a convex quadrilateral. In the second place $c$ inside $wab$.
+The identifications are affine on the triangles of these common
+refinements and fix the outside edges. Starting with a single triangle coned from
+its centre gives the relative assertion. Putting back the closed star
+of $v$ glues a second cone to the first along the polygon.
+\end{proof}
+
+\subsection*{A matching}
+
+We want pairs $p\subset q$ with $q$ obtained by adding a single
+vertex to $p$. Put vertices and triangles on one side, edges and
+tetrahedra on the other, joining faces that could form such a pair.
+Take any sets $A$ of vertices and $B$ of triangles. Let $C$ be all
+their neighbouring edges and $D$ all their neighbouring tetrahedra.
+
+At a vertex $v$ count the triangles of $B$ and edges of $C$ through
+$v$, obtaining $b_v$ and $c_v$. In the link these are $b_v$ edges
+on $c_v$ vertices, so $b_v\le3c_v$ by the planar graph bound. For
+$v\in A$ all vertices of the link occur. The entire link has
+$E=3V-6$ by $V-E+F=2$ and $3F=2E$, giving $b_v+6\le3c_v$ there.
+Summation and the triangle--tetrahedron incidence count give
+\[
+           3|B|+6|A|\le6|C|,\qquad 2|B|\le4|D|.
+\]
+Hence $|A|+|B|\le|C|+|D|$. Both counts are equalities for the
+whole complex. Hall's marriage theorem gives a perfect matching.
+In particular the alternating simplex count is zero.
+
+\section{Two homeomorphisms which never agree}
+\label{sec:cw-three-slide}
+
+The matched pairs are edges of the barycentric subdivision with no
+common endpoints. We shall construct isotopies $F_t,G_t$ from the
+identity and take $H_t=G_t^{-1}F_t$. It suffices to keep $F_t(x)$
+and $G_t(x)$ apart for every $x$ at every positive time.
+
+\subsection*{Motion in a simplex}
+
+Write $w_s$ for the weight of the face $s$ at a point of the
+subdivision. The positive weights are ordered by inclusion of their
+faces. Apply
+\[
+           f_t(a)=a-\frac{t}{8}\min(a,1-a)
+\]
+to each successive partial sum of the weights and then take successive
+differences. This gives $F_t$. The increasing homeomorphism $f_t$ fixes
+zero and one, so the support is unchanged. Inserting zero weights
+merely repeats partial sums. Thus the rules agree on common faces.
+The inverse uses $f_t^{-1}$, continuous also in $t$ by compactness
+applied to the bijection $(t,a)\mapsto(t,f_t(a))$ of the square.
+For $t>0$ every partial sum strictly between zero and one decreases.
+Exactly the vertices of the subdivision are fixed.
+
+\subsection*{Coordinates beyond the ends of an edge}
+
+For a matched pair $p\subset q$ put $A=w_p+w_q$ and $c=3/4$.
+The closed regions $A\ge c$ for different pairs are disjoint, since
+the sum of all the weights is one. Each contains the whole matched
+edge. To move its endpoints we need a little room beyond them.
+
+Denote by $C({>}p)$ the nonnegative weights supported on a chain
+of faces strictly containing $p$. Allow arbitrary total mass $|z|$
+for $z\in C({>}p)$, including zero. We claim a homeomorphism
+\[
+  C({>}p)\longrightarrow\R\times C({>}q),\qquad
+  z\longmapsto(r,U),\qquad
+  |z|=|r|+|U|,\quad w_q=\max(r,0).
+\]
+For $w_q>0$ it reads off $w_q$ and retains the other weights as $U$.
+There is a corresponding splitting of $C({<}q)$ into
+$\R\times C({<}p)$ with coordinates $(l,L)$ and $w_p=\max(l,0)$.
+
+To see this, restrict first to mass one. Removing $p$ from its
+strict cofaces gives the subdivision of the link of $p$. For the
+other splitting, take complements in $q$ of its proper nonempty
+subfaces to get the subdivision of the boundary of $q$, reversing
+order. In either case the distinguished vertex is the singleton
+$q\setminus p$.
+
+Before subdivision, deleting this vertex leaves a cone on its link
+relative to the link. For a simplex boundary the deletion is the
+opposite face, coned from its centre. For the link of a vertex use
+\Cref{lem:cw-link-disc}. For an edge the link is a polygon and
+deletion leaves a path between the two neighbours. For a triangle
+the link has two points and deletion leaves a point.
+
+Here is why subdivision preserves the assertion. Denote the
+distinguished vertex by $v$. In the original coordinates the
+deletion of $\{v\}$ in the subdivision consists precisely of points
+where $v$ is not the unique maximum. Indeed the original coordinates
+$x_i$ in terms of the subdivision weights $w_s$ are
+\[
+                x_i=\sum_{s\ni i}\frac{w_s}{|s|}.
+\]
+The vertices of maximum weight are precisely those belonging to
+every face of positive weight, hence those in the smallest such face.
+Thus the old deletion acquires a collar. Over a point $y$ of the
+old link we add the segment
+\[
+     (1-a)y+av,\qquad
+     0\le a\le\frac{\max_i y_i}{1+\max_i y_i}.
+\]
+Normalising the coordinates off $v$ recovers $y$ when $a>0$.
+At the upper endpoint $v$ ties for the maximum, which describes
+exactly the new link. Use half of each old cone radius to traverse
+the old cone and half for this segment. This gives a homeomorphism
+by compactness, fixing the new base under the indicated identification.
+For an empty link the deletion remains a point.
+
+We now have two cones with common base, the closed star and the
+deletion. For the upper splitting, the base is the mass-one section
+of $C({>}q)$, since no face lies strictly between $p$ and $q$.
+For the lower splitting use $C({<}p)$ instead.
+On the star take $(r,U)=(1-s,sb)$ at fraction $s$ of the
+way from the apex to a base point $b$. On the deletion take
+$(-(1-s),sb)$. For empty base use the two points $(\pm1,0)$.
+Extending by scaling gives the desired splitting, continuous with
+continuous inverse at zero by the mass formula.
+
+\subsection*{A slide in one coordinate}
+
+In the region $A\ge c$ split the weights into those strictly below
+$q$ and those strictly above $p$. They account for the whole chain,
+since $p$ or $q$ occurs and no face lies strictly between them.
+Using the two splittings, write
+\[
+       B=1-|L|-|U|=|l|+|r|,\qquad u=r-2\min(l,0).
+\]
+Keep $L,U$ fixed. The allowed part of the diamond $|l|+|r|=B$
+unfolds into an interval as in \Cref{fig:cw-slide}. The formulas are
+\begin{align*}
+         l&=B-|u|, & r&=B-|B-u|,\\
+         A&=\min(B,B+u,2B-u), & c-B&\le u\le2B-c .
+\end{align*}
+Conversely these formulas and the inverse splittings recover a point
+for every $u$ in this interval when $B\ge c$. If $w_p>0$ the lower
+chain ends at $p$ and fits the upper one. Otherwise $w_q>0$ and
+the upper chain starts at $q$.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+  \draw[thin,black!50,->] (-2.2,0)--(2.45,0) node[right] {$l$};
+  \draw[thin,black!50,->] (0,-2.1)--(0,2.2) node[above] {$r$};
+  \draw[dashed,black!40] (-0.5,1.5)--(-2,0)--(0,-2)--(1.5,-0.5);
+  \draw[very thick,accentteal] (1.5,-0.5)--(2,0)
+        (0,2)--(-0.5,1.5);
+  \draw[very thick,linknavy,-stealth] (2,0)--(0,2);
+  \foreach \x/\y in {1.5/-0.5,-0.5/1.5,2/0,0/2}
+    \fill[linknavy] (\x,\y) circle (1.7pt);
+  \node[right] at (1.37,-0.63) {\small $u=c-B$};
+  \node[left] at (-0.55,1.66) {\small $u=2B-c$};
+  \node[above right] at (1.99,0.06) {\small $u=0$};
+  \node[right] at (0.13,2.05) {\small $u=B$};
+  \begin{scope}[shift={(4.0,-0.72)}]
+    \draw[thin,black!50,->] (-0.3,0)--(6.6,0) node[right] {$u$};
+    \draw[thin,black!50,->] (0.9,-0.38)--(0.9,2.85)
+        node[above] {$A-c$};
+    \draw[very thick,accentteal] (0,0)--(0.9,1.75)
+         (4.5,1.75)--(5.4,0);
+    \draw[very thick,linknavy] (0.9,1.75)--(4.5,1.75);
+    \draw[dotted] (4.5,0)--(4.5,1.75);
+    \node[above] at (2.7,1.77) {$B-c$};
+    \node[below] at (0,-0.06) {\small $c-B$};
+    \node[below right] at (0.9,0) {\small $0$};
+    \node[below] at (4.5,-0.06) {\small $B$};
+    \node[below right] at (5.12,-0.06) {\small $2B-c$};
+    \draw[thick,amber,-stealth] (1.55,0.8)--(3.9,0.8);
+  \end{scope}
+\end{tikzpicture}
+\caption{The slide for fixed transverse coordinates, drawn for $B=1$.
+The central side runs from $p$ to $q$. On the short extensions the
+speed falls linearly to zero.}
+\label{fig:cw-slide}
+\end{figure}
+
+Define $G_t$ on this interval by
+\[
+                  u\longmapsto u+\frac{t}{2}(A-c).
+\]
+The endpoints are fixed and the slopes are at least $1/2$. Thus this
+is a homeomorphism. The rule is continuous on the closed region and
+agrees with the identity at $A=c$. Paste over the finitely many
+pairs, taking the identity elsewhere. As for $F_t$, compactness
+gives joint continuity of the inverse.
+
+\subsection*{Excluding coincidences}
+
+Suppose $F_t(x)=G_t(x)$ with $t>0$. Outside the interiors $A>c$
+this is impossible, since $G_t$ is the identity there and every
+vertex belongs to a matched edge. Within such a region $G_t$ strictly
+increases $u$. The same members of the pair must occur at $x$ and
+its image, since $F_t$ preserves support.
+
+If $p$ occurs, the weights below $p$ at both points are exactly $L$.
+Their sum is an unchanged partial sum less than one, hence zero.
+If $q$ occurs, the weights above $q$ are $U$, so the partial sum
+through $q$ is unchanged and positive, hence one.
+
+If only $p$ occurs then $u=w_p-B$ and $w_p$ is the first weight.
+It cannot increase under $F_t$. If only $q$ occurs then $u=2B-w_q$
+and $w_q$ is the last weight. It cannot decrease under $F_t$. Both
+contradict the increase of $u$ with $B$ unchanged. If both occur we
+are on the matched edge, with $A=B=1$ and $u=w_q$. Here $G_t$
+increases $u$ by $t/8$, whereas $F_t$ increases it by at most $t/16$.
+
+This proves that $H_t=G_t^{-1}F_t$ moves every point at each positive
+time. The inverse image of $W$ under $(t,x)\mapsto(x,H_t(x))$ is an
+open neighbourhood of $\{0\}\times M$. By compactness it contains
+$[0,\delta]\times M$ for some $\delta>0$. Replacing $t$ by $\delta t$
+finishes the proof of \Cref{thm:cw-three-motion}.
+
+\section{The Euler characteristic criterion}
+\label{sec:cw-euler-criterion}
+
+\begin{theorem}
+\label{thm:cw-isotopy}
+Let $M$ be a nonempty compact connected topological manifold without
+boundary admitting a CW structure. The identity on $M$ is isotopic to
+a fixed-point-free homeomorphism if and only if $\chi(M)=0$.
+\end{theorem}
+
+\begin{proof}
+Use \Cref{thm:cw-isotopy-bound} except in dimension three.
+In dimension three \Cref{thm:cw-three-motion} gives the isotopy,
+and the Lefschetz number of its final map is both zero and $\chi(M)$.
+\end{proof}
+
+\begin{corollary}
+\label{cor:cw-homogeneous-motion}
+A compact homogeneous CW-complex with Euler characteristic zero
+admits a fixed-point-free homeomorphism.
+\end{corollary}
+
+\begin{proof}
+Suppose instead that every homeomorphism has a fixed point.
+The identity gives nonemptiness. By the
+\law{compact-homogeneous-hfpp-implies-connected}{connectedness
+theorem for compact homogeneous spaces} the space is connected.
+A \law{cw-compact-homogeneous-implies-manifold}{compact homogeneous
+CW-complex is a manifold without boundary}. Indeed, one may take a
+chart in the interior of a top-dimensional cell and transport it to
+any desired point by a homeomorphism. Now \Cref{thm:cw-isotopy}
+gives a contradiction.
+\end{proof}

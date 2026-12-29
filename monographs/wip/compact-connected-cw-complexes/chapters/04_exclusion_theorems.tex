@@ -130,6 +130,8 @@ For every compact connected CW-complex $X$:
   \item $\mathrm{FPP} \Rightarrow \mathrm{HFPP}$, and
     $\mathrm{Grp} \land \mathrm{HFPP} \Rightarrow |X| \le 1$ (whereas $\R P^2$ is homogeneous and
     satisfies $\mathrm{FPP}$).
+  \item $\mathrm{Hom}\land\chi{=}0\Rightarrow\neg\mathrm{HFPP}$ by
+    \Cref{cor:cw-homogeneous-motion}.
   \item $\mathrm{Grp} \Rightarrow \mathrm{Hom} \Rightarrow \mathrm{FinO}$.
   \item \textbf{Subsingleton dichotomy:} if $|X| \le 1$, then $X$ is either the one-point space
     (contractible, satisfying every positive property except $\chi{=}0$, since $\chi(*) = 1$) or
@@ -188,32 +190,29 @@ vanishing in degrees $d$ and $d-1$ for $d\ge 2$ would imply vanishing
 modulo two in degree $d$. Rational acyclicity forces nonzero first
 integral homology, as illustrated by the real projective plane.
 
-\section{When every homeomorphism has a fixed point}
+\section{Homology and multiplication in dimension three}
 \label{sec:cw-three-forced}
 
-Suppose $X$ is homogeneous, $\chi(X)=0$ and every homeomorphism
-of $X$ has a fixed point. The identity gives a point of $X$.
-By homogeneity the dimension of a maximal cell gives a Euclidean
-model at every point. By \Cref{thm:cw-isotopy-bound} that dimension
-is three. Conversely a connected Hausdorff space with such charts
-is homogeneous. Local translations give open homeomorphism orbits,
-and a connected space has no partition into several open sets.
+The triangulation of \Cref{thm:cw-three-motion} lets us use the preceding
+homology arguments on any closed three-manifold. Every maximal cell
+of the triangulation has dimension three. The matching in
+\Cref{sec:cw-three-pairing} also gives $\chi(X)=0$.
 
 \begin{proposition}
 \label{prop:cw-three-torsion}
-Under these hypotheses, if $H_1(X;\Z)=0$ then $X$ has torsion-free
-integral homology. If $X$ is simply connected it admits an H-space
-structure.
+Let $X$ be a nonempty connected closed topological three-manifold.
+If $H_1(X;\Z)=0$ then $X$ has torsion-free integral homology.
+If $X$ is simply connected it admits an H-space structure.
 \end{proposition}
 
 \begin{proof}
 Suppose first that $H_1(X;\Z)=0$. In degree three the fundamental
-class argument gives nonvanishing over every field. A class
-restricting to zero in the local group at one point does so
-at every point, since this condition is locally constant in
-balls and $X$ is connected. Point detection makes the class
-zero. Thus restriction embeds top homology in a one-dimensional
-local group, so its dimension is exactly one. Higher homology
+class argument gives nonvanishing over every field $F$. For each
+$x\in X$, the group $H_3(X\setminus\{x\};F)$
+\law{manifold-punctured-top}{vanishes}. The long exact sequence of
+the pair therefore embeds $H_3(X;F)$ in the local group
+$H_3(X,X\setminus\{x\};F)$. The latter is a line by excision
+in a chart, so the restriction is an isomorphism. Higher homology
 vanishes by the dimension of the CW structure.
 In particular $H_3(X;\Z)$ has rank one and no $p$-torsion
 for any prime $p$, since $H_4(X;\mathbb F_p)=0$. Finite generation

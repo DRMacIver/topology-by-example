@@ -66,15 +66,36 @@ Moreover, a [rationally acyclic example with at least two points must have nonze
 The [real projective plane](../spaces/real-projective-plane/index.md)
 illustrates this distinction.
 
-In the nonempty homogeneous case, the identity can be
-[deformed to a map without fixed points](../theorems/cw-manifold-euler-motion.md)
-exactly when the Euler characteristic vanishes. The map can even be
-[arbitrarily close to the identity](../theorems/cw-manifold-small-maps.md).
-In [every dimension other than three](../theorems/cw-manifold-euler-isotopy-except-three.md)
-the deformation can be chosen to be an isotopy.
-In dimension one rotate the circle. In dimension two a
+## Moving every point
+
+A [compact homogeneous CW-complex of Euler characteristic zero admits a
+fixed-point-free homeomorphism](../theorems/cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md).
+For a nonempty compact connected homogeneous complex there is an exact
+criterion. The identity is
+[isotopic to a fixed-point-free homeomorphism](../theorems/cw-homogeneous-euler-isotopy.md)
+if and only if the Euler characteristic vanishes. The
+[criterion holds for all nonempty closed connected manifolds with a CW structure](../theorems/cw-topological-manifold-euler-isotopy.md).
+If the Euler characteristic vanishes, a deformation through continuous
+self-maps can end [at a fixed-point-free map arbitrarily close to the identity](../theorems/cw-manifold-small-maps.md).
+
+In dimension one rotate the
+[circle](../theorems/compact-connected-one-manifold-characterisation.md).
+In dimension two a
 [compatible differentiable atlas exists](../theorems/compact-surface-smoothing.md),
-and one can [move every point at every positive time](../theorems/cw-surface-small-isotopies.md).
+and for Euler characteristic zero one can
+[move every point at every positive time](../theorems/cw-surface-small-isotopies.md).
+
+Every closed topological three-manifold has a
+[finite triangulation](../theorems/closed-three-manifold-triangulation.md).
+Its [vertex links](../theorems/simplicial-three-manifold-links.md)
+allow a [pairing of the faces](../theorems/simplicial-three-manifold-matching.md)
+by inclusion in consecutive dimensions. Move points inside each simplex
+of the barycentric subdivision, leaving just the vertices fixed.
+A second motion slides points along the matched edges. The motions
+[never agree at positive time](../theorems/simplicial-three-manifold-slide.md),
+so composing the first with the inverse of the second gives
+[an isotopy without fixed points at every positive time](../theorems/closed-three-manifold-motion.md).
+The entire isotopy can be arbitrarily small.
 
 In dimensions at least four,
 [the same criterion holds for isotopies](../theorems/cw-manifold-euler-isotopy-from-dimension-four.md).
@@ -86,31 +107,34 @@ to the Lefschetz number. If their sum is zero, one can
 [cancel pairs of opposite signs](../theorems/manifold-affine-pair-removal.md)
 until no fixed point remains.
 
-In dimension three one can again arrange
-[finitely many affine fixed points](../theorems/three-dimensional-stationary-affine.md),
-each stationary throughout the isotopy. When $\chi=0$, it
-[suffices to cancel a source and a sink](../theorems/three-dimensional-prepared-removal.md)
-joined by an arc bounding a disk with its image, after removing
-the parts the two arcs share. One can
-[arrange the disk](../theorems/three-dimensional-prepared-disk.md)
-so that in a prescribed finite time interval each orbit meets
-it at most three times. A continuous function then
-[orders short returns](../theorems/three-dimensional-return-order.md).
+One can also study cancellation for a given pair in dimension three.
+It is possible to arrange [finitely many affine fixed points](../theorems/three-dimensional-stationary-affine.md),
+each stationary throughout the isotopy. For the source and sink
+in the [local cancellation argument](../theorems/three-dimensional-prepared-removal.md)
+one uses an auxiliary isotopy taking the image of the segment
+joining them forward along the segment and stationary near both ends.
+The [disk preparation](../theorems/three-dimensional-prepared-disk.md)
+changes the map away from those ends. For each prescribed bound $N$
+one can arrange that every orbit meets the disk at most three times
+in any $N+1$ successive iterates. A continuous function
+[orders returns of length at most $N/3$](../theorems/three-dimensional-return-order.md).
 If no point returns in one step to a higher point of the same
 vertical segment, the [pair can be cancelled](../theorems/three-dimensional-vertical-return.md).
+The triangulation argument avoids this extra condition by choosing
+the initial motion.
 
 In any dimension, if the manifold admits a real $C^1$ atlas and
 $\chi=0$, there is even an
 [arbitrarily small isotopy](../theorems/cw-manifold-small-isotopies.md)
 starting at the identity and moving every point at every positive time.
 
-Suppose $\chi=0$ and every homeomorphism has a fixed point.
-Then homogeneity forces the manifold to be
-[three-dimensional](../theorems/cw-homogeneous-homeomorphisms-three.md).
-If its first integral homology vanishes, then
-[all its integral homology groups are torsion-free](../theorems/cw-homogeneous-euler-zero-homeomorphisms-torsion-free.md).
-If it is simply connected, it must also
-[admit an H-space structure](../theorems/cw-homogeneous-euler-zero-homeomorphisms-h-space.md).
+The [CW structure](../theorems/closed-three-manifold-cw.md)
+and [vanishing Euler characteristic](../theorems/closed-three-manifold-euler.md)
+of a closed three-manifold have further consequences. In the nonempty
+connected case, trivial first integral homology implies that
+[all the integral homology groups are torsion-free](../theorems/closed-three-manifold-torsion-free.md).
+A simply connected closed three-manifold
+[admits an H-space structure](../theorems/closed-three-manifold-h-space.md).
 
 In positive dimension one can still prescribe a
 [meagre set of points to be moved](../theorems/manifold-small-isotopy-meagre.md)

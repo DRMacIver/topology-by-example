@@ -1,10 +1,21 @@
 # What remains in the compact connected CW study
 
-**Update for 0.11.0.** The [index](../../monographs/wip/compact-connected-cw-complexes/generated/frontier_triage.tex)
-has 22 unresolved assignments out of 412 candidates. All require
+**Update for 0.12.0.** The
+[fixed-point-free homeomorphism theorem](../../content/theorems/cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md)
+rules out the 21 assignments in version 0.11.0 requiring homogeneity,
+Euler characteristic zero and fixed points for every homeomorphism.
+There are 390 witnessed assignments and 391 candidates. The
+[remaining profile](../../monographs/wip/compact-connected-cw-complexes/generated/frontier_triage.tex)
+asks for a homogeneous aspherical H-space with infinite abelian
+fundamental group and no compatible group structure. Such a space
+would have the [homotopy type of a torus](../../content/theorems/cw-abelian-aspherical-torus.md).
+It could not admit a [transitive compact group action](../../content/theorems/cw-compact-transitive-torus.md).
+The earlier investigations below describe earlier versions.
+
+**Update for 0.11.0.** At this stage there were 22 unresolved assignments out of 412 candidates. All required
 homogeneity. For 21 of them the
 [fixed-point question reduces to three-manifolds](../../content/theorems/cw-homogeneous-homeomorphisms-three.md).
-The other asks for a homotopy torus without a compatible group structure.
+The other asked for a homotopy torus without a compatible group structure.
 The [examples guide](../algebraic-topology/examples.md) records the
 16 additional witnesses since version 0.10.0.
 

@@ -1,10 +1,12 @@
-\chapter{Research Frontiers and Unresolved Regions}
+\chapter{The last profile}
 \label{chap:frontier}
 
-The number of combinations of properties that occur lies between \CwZfcCount\ and \CwCandCount.
-Each of the \CwUnresCount\ remaining combinations needs either an example or
-an exclusion. The table assigns each of them to the first applicable
-family. A gap in this inventory need not be an open problem in the literature.
+Of the \CwCandCount\ candidates, \CwZfcCount\ are realised. The
+remaining profile asks for a homogeneous space of the homotopy type
+of a torus which admits no compatible topological group law.
+\Cref{tab:cw-frontier-triage} gives all nineteen conditions.
+This is a gap in the classification here. It need not be an open
+problem in the literature.
 
 \section{What the algebraic obstructions decide}
 
@@ -528,58 +530,27 @@ The formulas follow from the four label equations and the tests
 use the singleton pairs on nonedges. Thus the check includes every
 endomorphism and proves the required parity identity.
 
-\section{A question about homogeneous complexes}
-
-A top-dimensional open cell in a nonempty finite complex gives a Euclidean
-chart. Homogeneity carries that chart to every point. We must therefore
-look among closed topological manifolds, keeping the requirement of a
-finite cell structure.
-
-\paragraph{Fixed points at Euler characteristic zero.}
-Does every nonempty homogeneous compact connected CW-complex with $\chi=0$
-admit a fixed-point-free homeomorphism? An affirmative answer would
-exclude the entire first line of \Cref{tab:cw-frontier-triage}.
-By \Cref{thm:cw-small-maps}, all these complexes already admit
-fixed-point-free maps arbitrarily close to the identity.
-\Cref{thm:cw-isotopy-bound} reduces the homeomorphism question
-to dimension three. The remaining issue in this argument is to
-construct the motion for a topological three-manifold without
-assuming differentiable coordinates. If a real $C^1$ structure
-is supplied, \Cref{thm:cw-small-isotopies} gives the motion
-even at every positive time. \Cref{prop:cw-three-torsion}
-also restricts the possibilities when first homology vanishes.
-
-The dimension bound in \Cref{sec:cw-common-chart} appears
-when projecting a line into two coordinates. Double points
-may prescribe incompatible orders on a fibre. Instead,
-\Cref{thm:cw-three-stationary} gives an arbitrarily small
-homeomorphism with finitely many fixed points in one chart,
-affine near each of them, together with an isotopy from the
-identity fixing those points throughout. When $\chi=0$,
-if any fixed points remain, we can select an opposite pair
-and give it the form of a source and a sink.
-
-\Cref{thm:cw-prepared-removal} reduces the remaining step to
-the disk in \Cref{fig:cw-disk}. We may require that the
-boundary be disjoint from its image and that an orbit visit
-the disk at most three times in any prescribed finite time
-window. The \emph{length} of this window can be fixed in
-advance. The \emph{map} can depend on that length. If there
-is no upward return on a vertical segment,
-\Cref{prop:cw-upright} removes the pair. The general case
-still requires a cancellation argument.
-
-In the example of \Cref{sec:cw-eighty} an explicit
-symmetry of the triangulation avoids both difficulties.
-In \Cref{sec:cw-seifert-torus} a fibre translation does the same
-even in the presence of torsion in degree two.
-
 \section{A test for the homotopy torus}
 \label{sec:cw-homotopy-torus}
 
-The second line of \Cref{tab:cw-frontier-triage} asks for a
-homogeneous complex of the homotopy type of a torus without a
-compatible group law. How much symmetry can such a space have?
+The fixed-point condition can now be separated from the question
+of a group law. Every homogeneous complex of Euler characteristic
+zero in our classification admits a fixed-point-free homeomorphism
+by \Cref{cor:cw-homogeneous-motion}. This removes all twenty-one
+previously undecided combinations requiring the opposite conclusion.
+In dimension three the matching construction gives arbitrarily
+small such motions without choosing a differentiable atlas.
+
+A complex realising the remaining profile would be a homogeneous
+aspherical H-space with infinite abelian fundamental group.
+It would therefore have the homotopy type of a positive-dimensional
+torus. Homogeneity would make it a closed topological manifold.
+Its dimension would be at least two, since in dimension zero
+it would be a point and in dimension one it would be a circle.
+Both admit compatible group laws. The existence of a single fixed-point-free
+homeomorphism follows already from the Euler characteristic.
+How much further symmetry is compatible with the absence of
+a group law?
 
 \begin{theorem}
 \label{thm:cw-compact-transitive}
