@@ -111927,7 +111927,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 22 (after Theorem 22.3), p. 496",
       "axioms_or_forcing_note": "ZFC existence question; Bella and Spadaro obtained consistent examples.",
-      "status_notes": "Bella proved dis(X) >= c for Cech-complete compactly rooted crowded spaces and asked whether weakening Cech-completeness to Baire fails in ZFC. Formalization corrected on 2026-12-11 (issue #46). The crowded Baire space is nonempty.",
+      "status_notes": "Independent of ZFC. CH excludes such a discrete cover. In the Cohen model a nonmeagre subspace of Baire space of size ℵ₁ without isolated points contains a nonempty open Baire subspace. Singletons give the required cover.",
       "rank": 3849,
       "id": "TBE-OP-3855",
       "difficulty": "D4",
