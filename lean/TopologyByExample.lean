@@ -5160,6 +5160,7 @@ public import TopologyByExample.Theorems.Crossing.ResidualHeight
 public import TopologyByExample.Theorems.Crossing.Suslinian
 public import TopologyByExample.Theorems.THalfSobriety
 public import TopologyByExample.Theorems.TailStrata
+public import TopologyByExample.Theorems.SurfaceCircleCover
 public import TopologyByExample.Theorems.ThreeSphereProduct
 public import TopologyByExample.Theorems.TotallyCountablyCompact
 public import TopologyByExample.Theorems.TotallyCountablyCompactProducts
