@@ -46,7 +46,7 @@ theorem answers_mem (p : Plan M) : p.answers V α H ∈ V := by
   exact readings_mem (hv (fsDomain_mem (B.index_mem hα))) (hv p.table.mem)
     (hv (apply_mem p.lists.mem (B.index_mem hα))) (genericSet_mem_genericExtension _ hG.toIsFilter)
 
-theorem Regular.answer_zero (s : p.Regular B) :
+theorem Core.answer_zero (s : p.Core B) :
     apply (p.answers V α H) ∅ = B.listed hα (apply p.F α) G := by
   have hv : M.carrier ⊆ V := B.subset_ext _ hG
   have a := s.action hα
@@ -59,7 +59,7 @@ theorem branch_mem (p : Plan M) : branch W p.D (B.coord G ∅) ∈ V := by
   exact OrbitReals.read_mem (hv aleph1In_mem) (hv p.layout.start.table)
     (genericSet_mem_genericExtension _ hG.toIsFilter)
 
-theorem Regular.nodes (s : p.Regular B) (hpos : ∅ ∈ α) :
+theorem Core.nodes (s : p.Core B) (hpos : ∅ ∈ α) :
     ∀ g ∈ finSubsetsIn V (aleph1In V), ∀ ξ ∈ aleph1In V,
       node (add (branch W p.D (B.coord G ∅)) g) ξ ∈ p.N := by
   have hv : M.carrier ⊆ V := B.subset_ext _ hG

@@ -47,7 +47,7 @@ variable (hG : IsGeneric (B.poset (B.index_lt hα)) G)
 local notation "V" => CTM.carrier (CTM.extend M _ hG)
 local notation "H" => genericSet P G
 
-theorem Regular.amalgam_data (s : p.Regular B) (hn : α ≠ ∅)
+theorem Core.amalgam_data (s : p.Core B) (hn : α ≠ ∅)
     (ha : Accurate B p.F p.U p.c hα) :
     Data V (branch W p.D (B.coord G ∅)) (apply p.C α) p.j (p.answers V α H) := by
   have hv : M.carrier ⊆ V := B.subset_ext _ hG

@@ -45,11 +45,11 @@ variable {M : CTM.{u}} {B : Book M} {F U k c e : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 local notation "κ" => aleph2In M.carrier
 
-/-- The free or bounded set principle follows if accurate stages with the last tag
+/-- The free or bounded set principle follows if reliable stages with the last tag
 always supply the indicated factor. -/
 theorem Lists.freeOrBoundedIn (h : Lists M F U k c) (he : OrbitProduct.Codes M.carrier e)
     (hgood : ∀ α ∈ κ, B.Good α)
-    (hf : ∀ α, ∀ hα : α ∈ κ, α ≠ ∅ → apply k α = zfNat 3 → Accurate B F U c hα →
+    (hf : ∀ α, ∀ hα : α ∈ κ, α ≠ ∅ → apply k α = zfNat 3 → Reliable B F U c hα →
       ∀ H, ∀ hh : IsGeneric (B.poset (B.index_lt hα)) H,
         Serves (M.extend _ hh).carrier (B.rel hα H) (B.listed (B.index_lt hα) (apply F α) H) e)
     (hg : IsGeneric (B.poset B.index_top) G) : FreeOrBoundedIn (M.extend _ hg).carrier := by

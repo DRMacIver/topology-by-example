@@ -58,7 +58,7 @@ local notation "P" => B.poset (B.index_lt hα)
 
 /-- The orbit extension supplies a numbered order of the required kind.
 Hence the search along the ground list of names succeeds. -/
-theorem Regular.kind (s : p.Regular B) (hn : α ≠ ∅) (hG : IsGeneric P G)
+theorem Core.kind (s : p.Core B) (hn : α ≠ ∅) (hG : IsGeneric P G)
     (h : Valid (M.extend _ hG).carrier (apply p.k α)
       (p.parameter (M.extend _ hG).carrier α (genericSet P G))) :
     Kind (M.extend _ hG).carrier (apply p.k α)

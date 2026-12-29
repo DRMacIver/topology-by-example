@@ -47,7 +47,7 @@ local notation "H" => genericSet P G
 /-- The promise set in the distinguished factor gives the desired trace
 on the moving list. At every shared node all translates request the
 same decision. -/
-theorem Regular.separates (s : p.Regular B) (hn : α ≠ ∅) (hk : apply p.k α = zfNat 2) :
+theorem Core.separates (s : p.Core B) (hn : α ≠ ∅) (hk : apply p.k α = zfNat 2) :
     Separates V (B.rel hα G) (B.listed (B.index_lt hα) (apply p.F α) G)
       (branch W p.D (B.coord G ∅)) p.z p.e := by
   have hpos := empty_mem_of_isOrdinal (isOrdinal_aleph2In.mem hα) hn
@@ -62,7 +62,7 @@ theorem Regular.separates (s : p.Regular B) (hn : α ≠ ∅) (hk : apply p.k α
   have hs : p.parameter V α H ⊆ cantorRealsIn V := by
     rw [he]
     exact fun _ hx ↦ ran_subset_of_isFunc hi.1 (target_subset hx)
-  have hr := s.rule α hα (hk.symm ▸ zfNat_mem_iff.mpr (show 2 < 4 by decide))
+  have hr := s.small α hα (hk.symm ▸ zfNat_mem_iff.mpr (show 2 < 3 by decide))
   have h := s.kind (hα := hα) hn hG (.inr (.inr (.inl ⟨hk, hs⟩)))
   rw [hk, he] at h
   refine separates_of_target hi (s.nodes hG hpos) ?_
@@ -74,10 +74,15 @@ theorem Regular.separates (s : p.Regular B) (hn : α ≠ ∅) (hk : apply p.k α
     (ZFSet.empty_subset _) hξ (by rw [add_empty]; exact hx)
     (ZFSet.mem_insert _ _) (ZFSet.mem_insert _ _)
 
-theorem Regular.existsQSetIn (s : p.Regular B) (hg : IsGeneric (B.poset B.index_top) G) :
-    ExistsQSetIn (M.extend _ hg).carrier :=
-  OrbitTarget.existsQSetIn p.lists p.layout.codes p.layout.start s.good s.first.eq
+theorem Core.movingQSet (s : p.Core B) (hg : IsGeneric (B.poset B.index_top) G) :
+    OrbitReals.MovingQSet (M.extend _ hg).carrier (aleph1In M.carrier)
+      (branch (aleph1In M.carrier) p.D (B.coord G ∅)) p.z :=
+  OrbitTarget.movingQSet p.lists p.layout.codes p.layout.start s.good s.first.eq
     (fun _ hα hn hk _ hh ↦ s.separates (hα := hα) hh hn hk) hg
+
+theorem Core.existsQSetIn (s : p.Core B) (hg : IsGeneric (B.poset B.index_top) G) :
+    ExistsQSetIn (M.extend _ hg).carrier :=
+  (s.movingQSet hg).existsQSetIn
 
 end Plan
 

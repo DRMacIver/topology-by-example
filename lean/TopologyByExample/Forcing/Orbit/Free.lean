@@ -46,8 +46,8 @@ local notation "H" => genericSet P G
 
 /-- At an accurate stage the amalgam is thin. The identity branch embeds
 the relation requested at that stage into the amalgam. -/
-theorem Regular.serves (s : p.Regular B) (hn : α ≠ ∅) (hk : apply p.k α = zfNat 3)
-    (ha : Accurate B p.F p.U p.c hα) :
+theorem Core.serves (s : p.Core B) (hn : α ≠ ∅) (hk : apply p.k α = zfNat 3)
+    (ha : Accurate B p.F p.U p.c hα) (hr : p.At B hα) :
     Serves V (B.rel hα G) (B.listed (B.index_lt hα) (apply p.F α) G) p.e := by
   have hd := s.amalgam_data (hα := hα) hG hn ha
   have he : p.parameter V α H =
@@ -56,7 +56,6 @@ theorem Regular.serves (s : p.Regular B) (hn : α ≠ ∅) (hk : apply p.k α = 
     unfold parameter request
     rw [ite_eq_right hn', B.aleph1_stage _ hG, OrbitReals.read_eq hG]
   have ht := hd.amalgam_thin
-  have hr := s.rule α hα (hk.symm ▸ zfNat_mem_iff.mpr (show 3 < 4 by decide))
   have h := s.kind (hα := hα) hn hG (.inr (.inr (.inr ⟨hk, he.symm ▸ ht⟩)))
   rw [hk, he] at h
   have hb := hd.embeds (empty_mem_finSubsetsIn aleph1In_mem) (ZFSet.empty_subset _)
@@ -66,7 +65,8 @@ theorem Regular.serves (s : p.Regular B) (hn : α ≠ ∅) (hk : apply p.k α = 
 theorem Regular.freeOrBoundedIn (s : p.Regular B) (hg : IsGeneric (B.poset B.index_top) G) :
     FreeOrBoundedIn (M.extend _ hg).carrier :=
   p.lists.freeOrBoundedIn p.layout.codes s.good
-    (fun _ hα hn hk ha _ hh ↦ s.serves (hα := hα) hh hn hk ha) hg
+    (fun α hα hn hk ha _ hh ↦ s.serves (hα := hα) hh hn hk ha.1
+      (s.rule α hα (hk.symm ▸ zfNat_mem_iff.mpr (show 3 < 4 by decide)))) hg
 
 end Plan
 

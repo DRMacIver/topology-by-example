@@ -70,7 +70,7 @@ variable {M : CTM.{u}} {B : Book M} {F U k c e R D π N z j : ZFSet.{u}} {G : Se
 local notation "κ" => aleph2In M.carrier
 
 /-- The separation stages make the moving list into an uncountable Q-set. -/
-theorem existsQSetIn (h : OrbitList.Lists M F U k c) (he : OrbitProduct.Codes M.carrier e)
+theorem movingQSet (h : OrbitList.Lists M F U k c) (he : OrbitProduct.Codes M.carrier e)
     (hs : Start M.carrier R D π N z j)
     (hgood : ∀ α ∈ κ, B.Good α)
     (hfirst : ∀ h₀ : ∅ ∈ κ, ∀ K, IsGeneric (B.poset (B.index_lt h₀)) K → B.rel h₀ K = R)
@@ -78,10 +78,12 @@ theorem existsQSetIn (h : OrbitList.Lists M F U k c) (he : OrbitProduct.Codes M.
       ∀ H, ∀ hh : IsGeneric (B.poset (B.index_lt hα)) H,
         Separates (M.extend _ hh).carrier (B.rel hα H) (B.listed (B.index_lt hα) (apply F α) H)
           (branch (aleph1In M.carrier) D (B.coord H ∅)) z e)
-    (hg : IsGeneric (B.poset B.index_top) G) : ExistsQSetIn (M.extend _ hg).carrier := by
+    (hg : IsGeneric (B.poset B.index_top) G) :
+    OrbitReals.MovingQSet (M.extend _ hg).carrier (aleph1In M.carrier)
+      (branch (aleph1In M.carrier) D (B.coord G ∅)) z := by
   have h₀ : ∅ ∈ κ := omega_subset_alephNatIn 2 ZFSet.omega_zero
   have hc := coord_generic (hgood ∅ h₀) hfirst hg h₀
-  refine OrbitReals.existsQSetIn hg hs.table hs.labels hs.label (fun ξ hξ ↦ ?_) ?_
+  refine OrbitReals.movingQSet hg hs.table hs.labels hs.label (fun ξ hξ ↦ ?_) ?_
   · have hn := hs.node_mem hc (empty_mem_finSubsetsIn aleph1In_mem) hξ
     simpa only [Orbit.add_empty] using (show node (Orbit.add
       (branch (aleph1In M.carrier) D (B.coord G ∅)) ∅) ξ ∈ N from hn)
@@ -105,6 +107,6 @@ theorem existsQSetIn (h : OrbitList.Lists M F U k c) (he : OrbitProduct.Codes M.
       exact ⟨j, hj, hji⟩
   exact ⟨_, hℱ, hc, fun ξ hξ ↦ (ht ξ hξ).2.trans (hh _ (ht ξ hξ).1)⟩
 
-assert_standard_axioms existsQSetIn
+assert_standard_axioms movingQSet
 
 end TopologyByExample.Forcing.OrbitTarget

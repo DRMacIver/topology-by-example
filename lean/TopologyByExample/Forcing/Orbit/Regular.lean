@@ -30,12 +30,16 @@ local notation "κ" => aleph2In M.carrier
 
 namespace Plan
 
-/-- Stage information needed for the conclusions. Intervening stages can use
-other orders provided they respect the same action. -/
-structure Regular (p : Plan M) (B : Book M) : Prop where
+/-- The first three kinds of stages give the cardinal characteristics
+and the moving Q-set, even with different free set stages. -/
+structure Core (p : Plan M) (B : Book M) : Prop where
   first : First B p.R
   good : ∀ α ∈ κ, B.Good α
   action : ∀ {α}, ∀ hα : B.Index α, Action (B.poset hα) W p.A
+  small : ∀ α, ∀ hα : α ∈ κ, apply p.k α ∈ zfNat 3 → p.At B hα
+
+/-- The regular iteration also schedules all free set products. -/
+structure Regular (p : Plan M) (B : Book M) : Prop extends p.Core B where
   rule : ∀ α, ∀ hα : α ∈ κ, apply p.k α ∈ zfNat 4 → p.At B hα
 
 theorem regular_of_earlier (p : Plan M) (B : Book M)
@@ -56,8 +60,9 @@ theorem regular_of_earlier (p : Plan M) (B : Book M)
       obtain ⟨hb, he⟩ := h' α hα (fun e ↦ hc (.inl e)) (fun b ↦ hc (.inr b))
         fun β hβ ↦ (ii β hβ).1
       exact ⟨hb, he a⟩
-  exact ⟨s, fun α hα ↦ (both α hα).1, fun hα ↦ p.table.action p.layout hα
-    (fun β _ hb ↦ (both β hb).2), fun α hα hk ↦ h α hα (.inr hk)⟩
+  exact ⟨⟨s, fun α hα ↦ (both α hα).1, fun hα ↦ p.table.action p.layout hα
+    (fun β _ hb ↦ (both β hb).2), fun α hα hk ↦ h α hα
+      (.inr (ZFSet.mem_insert_of_mem _ hk))⟩, fun α hα hk ↦ h α hα (.inr hk)⟩
 
 theorem regular_of (p : Plan M) (B : Book M)
     (h : ∀ α, ∀ hα : α ∈ κ, (α = ∅ ∨ apply p.k α ∈ zfNat 4) → p.At B hα)

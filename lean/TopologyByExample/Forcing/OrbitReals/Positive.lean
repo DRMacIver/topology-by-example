@@ -61,8 +61,19 @@ private theorem moving_list (hG : IsGeneric (B.poset B.index_top) G)
   rw [he ξ hξ, he η hη] at h
   exact (ZFSet.pair_inj.mp (hi.apply_inj (hn ξ hξ) (hn η hη) h)).1
 
+/-- The Q-set is precisely the list of labels along the generic branch. -/
+@[expose] def MovingQSet (V : Set ZFSet.{u}) [TransitiveModel V] (W b z : ZFSet.{u}) : Prop :=
+  ∃ U ∈ V, IsInjection W (cantorRealsIn V) U ∧
+    (∀ ξ ∈ W, apply U ξ = apply z (node b ξ)) ∧
+    ¬ IsCountableIn V (ran U) ∧ IsQSetIn V (ran U)
+
+theorem MovingQSet.existsQSetIn {V : Set ZFSet.{u}} [TransitiveModel V] {W b : ZFSet.{u}}
+    (h : MovingQSet V W b z) : ExistsQSetIn V := by
+  obtain ⟨_, hu, -, -, hc, hq⟩ := h
+  exact ⟨_, ran_mem hu, hc, hq⟩
+
 /-- A trace on the moving list for each nice name yields an uncountable Q-set. -/
-theorem existsQSetIn (hG : IsGeneric (B.poset B.index_top) G)
+theorem movingQSet (hG : IsGeneric (B.poset B.index_top) G)
     (hd : D ∈ M.carrier) (hz : z ∈ M.carrier) (hi : IsInjection N (cantorRealsIn M.carrier) z)
     (hn : ∀ ξ ∈ aleph1In M.carrier,
       node (branch (aleph1In M.carrier) D (B.coord G ∅)) ξ ∈ N)
@@ -71,11 +82,12 @@ theorem existsQSetIn (hG : IsGeneric (B.poset B.index_top) G)
         ∀ ξ ∈ aleph1In M.carrier, ZFSet.pair ξ ξ ∈ B.listed B.index_top F G ↔
           ∃ T ∈ ℱ, InTreeBody (apply z (node (branch (aleph1In M.carrier) D
             (B.coord G ∅)) ξ)) T) :
-    ExistsQSetIn (M.extend _ hG).carrier := by
+    MovingQSet (M.extend _ hG).carrier (aleph1In M.carrier)
+      (branch (aleph1In M.carrier) D (B.coord G ∅)) z := by
   obtain ⟨U, hu, hi, he⟩ := moving_list hG hd hz hi hn
   have hv := ccc_aleph1In_eq M _ (B.hasCCC B.index_top) hG
   have hw := B.subset_ext B.index_top hG aleph1In_mem
-  refine ⟨ran U, ran_mem hu, fun hc ↦ ?_, ran_subset_of_isFunc hi.1, fun Y hy _ ↦ ?_⟩
+  refine ⟨U, hu, hi, he, fun hc ↦ ?_, ran_subset_of_isFunc hi.1, fun Y hy _ ↦ ?_⟩
   · apply not_isCountableIn_aleph1In (M := (M.extend _ hG).carrier)
     rw [hv]
     exact isCountableIn_of_injective (R := fun y ξ ↦ ZFSet.pair ξ y ∈ U)

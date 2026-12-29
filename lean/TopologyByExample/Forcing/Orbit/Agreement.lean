@@ -43,7 +43,7 @@ local notation "P" => B.poset (B.index_lt hα)
 
 variable {b F i j : ZFSet.{u}}
 
-theorem Regular.agree (s : p.Regular B) (hG : IsGeneric P G)
+theorem Core.agree (s : p.Core B) (hG : IsGeneric P G)
     (hg : g ∈ Γ) (hgc : g ⊆ apply p.C α) (hh : h ∈ Γ) (hhc : h ⊆ apply p.C α)
     (hξ : ξ ∈ W) (he : node (add b g) ξ = node (add b h) ξ)
     (hf : ∀ δ ∈ apply p.C α, ξ ∈ δ →
@@ -67,7 +67,7 @@ theorem Regular.agree (s : p.Regular B) (hG : IsGeneric P G)
   rw [hx, add_left_cancel] at hy
   rw [hy]
 
-theorem Regular.edge (s : p.Regular B) (hG : IsGeneric P G)
+theorem Core.edge (s : p.Core B) (hG : IsGeneric P G)
     (hg : g ∈ Γ) (hgc : g ⊆ apply p.C α) (hh : h ∈ Γ) (hhc : h ⊆ apply p.C α)
     (hξ : ξ ∈ W) (he : node (add b g) ξ = node (add b h) ξ)
     (hi : i ∈ insert ξ ξ) (hj : j ∈ insert ξ ξ) :

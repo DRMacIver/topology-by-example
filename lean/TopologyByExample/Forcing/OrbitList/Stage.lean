@@ -44,6 +44,13 @@ common strict upper bound tests. -/
     ∀ t ∈ Γ, ZFSet.pair (apply c t) (apply c t) ∈ B.listed (B.index_lt hα) (apply U α) G ↔
       FreeBranches.Bound W (B.listed (B.index_lt hα) (apply F α) G) t
 
+/-- Forcing further with the actual tail keeps the scheduled relation thin.
+This extra conclusion will be used when some posets must be preserved. -/
+@[expose] def Reliable (B : Book M) (F U c : ZFSet.{u}) {α} (hα : α ∈ κ) : Prop :=
+  Accurate B F U c hα ∧ ∀ G, ∀ hg : IsGeneric (B.poset B.index_top) G,
+    FreePoset.Thin (M.extend _ hg).carrier
+      (B.listed (B.index_lt hα) (apply F α) (B.res G α))
+
 variable {B : Book M} {F U k c S γ : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- Each thin relation appearing in a particular final extension occurs arbitrarily
@@ -51,7 +58,7 @@ late with correct tests for all generics over the prefix. -/
 theorem Lists.stage (h : Lists M F U k c) (hg : IsGeneric (B.poset B.index_top) G)
     (hs : FreePoset.Thin (M.extend _ hg).carrier S) (hγ : γ ∈ κ) :
     ∃ α, ∃ hα : α ∈ κ, γ ∈ α ∧ apply k α = zfNat 3 ∧
-      B.listed (B.index_lt hα) (apply F α) (B.res G α) = S ∧ Accurate B F U c hα := by
+      B.listed (B.index_lt hα) (apply F α) (B.res G α) = S ∧ Reliable B F U c hα := by
   obtain ⟨f, hf, u, hu, he, ht⟩ := h.exists_names hg hs
   obtain ⟨β, hβ, hb⟩ := fsNicePreorder_support_bound hf
   obtain ⟨δ, hδ, hd⟩ := fsNicePreorder_support_bound hu
@@ -67,7 +74,12 @@ theorem Lists.stage (h : Lists M F U k c) (hg : IsGeneric (B.poset B.index_top) 
       B.listed hi f (B.res K α) = B.listed B.index_top f K :=
     FilteredBook.evalRel_eq B.mem B.func hα hβ (fun _ h ↦ hηα' (hξη (hβξ h))) hb hk
       (Book.res_generic B.index_top hi (B.index_subset hi) hk) rfl
-  refine ⟨α, hα, hγα, hk, hf' ▸ (eql hg).trans he, fun K hK ↦ ?_⟩
+  refine ⟨α, hα, hγα, hk, hf' ▸ (eql hg).trans he, ⟨?_, ?_⟩⟩
+  swap
+  · intro L hl
+    rw [hf', eql hl]
+    exact (ht L hl).1
+  intro K hK
   obtain ⟨L, hl, -, rfl⟩ := Book.exists_extend B.index_top hi (B.index_subset hi) hK
     (empty_mem_fsDomain aleph2In_mem) (by rw [restrict_empty_left]; exact hK.one_mem)
   have eqr : B.listed hi u (B.res L α) = B.listed B.index_top u L :=

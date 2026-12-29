@@ -36,7 +36,7 @@ variable {p : Plan M}
 
 /-- No code for a fixed list of reals can record all the bits of the first
 branch. Turning the list into a Q-set would give such a code. -/
-theorem Regular.tower (s : p.Regular B) (hG : IsGeneric (B.poset B.index_top) G) :
+theorem Core.tower (s : p.Core B) (hG : IsGeneric (B.poset B.index_top) G) :
     TowerNumberEqAleph1In (M.extend _ hG).carrier := by
   have a := s.action B.index_top
   refine OrbitReals.towerNumberEqAleph1In hG p.layout.start.table a p.fixed.all fun δ hδ ↦ ?_
@@ -44,17 +44,17 @@ theorem Regular.tower (s : p.Regular B) (hG : IsGeneric (B.poset B.index_top) G)
     (omega_subset_alephNatIn 2 ZFSet.omega_zero)
 
 /-- The two cofinal families of orders which do not take parameters. -/
-theorem Regular.cardinals (s : p.Regular B) (hG : IsGeneric (B.poset B.index_top) G) :
+theorem Core.cardinals (s : p.Core B) (hG : IsGeneric (B.poset B.index_top) G) :
     ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
     ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier ∧
     ¬ SplittingNumberEqAleph1In (M.extend _ hG).carrier := by
   refine OrbitCardinals.cardinals p.lists p.layout.codes s.good ?_ hG
   intro α hα hn hk H hh
-  have hl : apply p.k α ∈ zfNat 4 := by
+  have hl : apply p.k α ∈ zfNat 3 := by
     rcases hk with h | h
-    · exact h.symm ▸ zfNat_mem_iff.mpr (show 0 < 4 by decide)
-    exact h.symm ▸ zfNat_mem_iff.mpr (show 1 < 4 by decide)
-  exact ⟨_, (s.rule α hα hl).later hn hh, factors_pre, _,
+    · exact h.symm ▸ zfNat_mem_iff.mpr (show 0 < 3 by decide)
+    exact h.symm ▸ zfNat_mem_iff.mpr (show 1 < 3 by decide)
+  exact ⟨_, (s.small α hα hl).later hn hh, factors_pre, _,
     s.kind (hα := hα) hn hh (hk.imp_right Or.inl)⟩
 
 end Plan
