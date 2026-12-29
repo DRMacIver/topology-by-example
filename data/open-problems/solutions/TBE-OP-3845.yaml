@@ -16,7 +16,7 @@ awards:
       (x_alpha)_{alpha < omega_1} in N^N eventually strictly dominating every earlier
       function in an enumeration of N^N; every compact K subset N^N is coordinatewise
       bounded and hence meets range x in a countable set.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -30,4 +30,5 @@ awards:
       Under MA(ℵ₁) with continuum ℵ₂ the two equalities hold and 𝔟 exceeds ℵ₁. Every ℵ₁-sized
       subfamily of a proposed K-Lusin set lies in a countable union of compact boxes by eventual
       boundedness. This contradicts the countable intersection condition and completes
-      independence with the CH proof.
+      independence with the CH proof. Bartoszyński and Halbeisen proved that a K-Lusin set
+      of size 𝔠 forces 𝔟 = ℵ₁.
