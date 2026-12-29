@@ -84,8 +84,9 @@ $$
 \end{aligned}
 $$
 The [test](../../tests/test_universe_rows.py) checks all six failures
-using this single model. The other direction $¬C ∧ N ⇒ A$ is still
-undecided and would remove 13,678 assignments.
+using this single model. The [capturing model](topological-models/conditional.md#n-without-a-or-b-under-gch)
+refutes $¬C ∧ N ⇒ A$ as well. Indeed, CH gives $¬C$ and in this extension
+$N$ holds while $A$ and $B$ fail.
 
 ## The complete shortlist
 
@@ -97,12 +98,14 @@ equation alone would remove from 47,964. These counts overlap.
 | Candidate | Inputs witnessed | Weakest evidence needed to cover them | Would remove |
 |---|---:|---|---:|
 | $I=BN$ | 2/2 | Lean | 16,944 |
-| $K=L ∧ B$ | 4/4 | Lean | 19,068 |
-| $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,256 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
 | $Co=B ∧ Hp ∧ ¬F$ | 6/6 | Lean | 11,171 |
 
-Among the fourteen further properties only $K=L ∧ B$ remains on this list.
+No equation on this list uses only the fourteen further properties.
+The [label construction](topological-models/label-covers.md) gives $K$ with $¬L$.
+Since $Co$ implies $L$, this refutes both $K=L ∧ B$ and $K=Co ∨ (A ∧ L)$.
+Each equation had models agreeing with all its individual predictions,
+covering four inputs in the first case and six in the second.
 The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
 gives $B,Hp,¬O$, hence $¬K$, disproving $K=B ∧ Hp$. No four-input equation meets these
 tests on the full list of 27. In particular, $T$ is not a function of $X,Hu,B,Al$.
@@ -113,9 +116,6 @@ model each. The former gives $T$ and the latter gives $¬T$.
 I would discount $I=BN$. We already know $BN ⇒ I$, and every positive
 example for $I$ comes with CH. This leaves the [same single gap](universe-implications.md#which-would-i-try-to-prove)
 behind many apparent regularities.
-For $K=Co ∨ (A ∧ L)$ the witness at $¬Co,A,L$
-comes from the [thin set argument](topological-models/handoff.md#thin-sets-with-a-large-tower-number)
-in the large tower number model with induced automorphisms.
 
 ### One more candidate
 
@@ -149,11 +149,10 @@ refuting the earlier guess $J=E ∨ B$.
 The [thinning construction](topological-models/conditional.md#b-without-a-under-gch)
 disproves $B=A ∨ (¬X ∧ T)$. GCH gives $X$ while the model has $B$ and $¬A$.
 
-Of the five guesses in the table, at most **three** fit together with
-the Lean records. Each of the three largest groups includes $I=BN$
-and $K=Co ∨ (A ∧ L)$, together with one of the other three guesses.
-All three groups still fit when the drafts are included. Counting
-equations rewards redundant guesses, so group size alone is a poor
+At most **two** of the three guesses in the table fit together with
+the Lean records. Either of the last two fits with $I=BN$, but they
+cannot hold together. Both pairs still fit when the drafts are included.
+Counting equations rewards redundant guesses, so group size alone is a poor
 guide to which conjectures to study.
 
 The [weighted ladder construction](topological-models/conditional.md#hp-without-f-under-gch)
@@ -199,11 +198,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 3 | 6 |
-| Through reviewed drafts, all inputs witnessed | 2 | 2 | 4 |
-| All records, all inputs witnessed | 2 | 1 | 3 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 97 |
-| All records, allowing guesses (`--include-partial`) | 2 | 21 | 267 |
+| Lean only, all inputs witnessed | 2 | 1 | 4 |
+| Through reviewed drafts, all inputs witnessed | 2 | 0 | 2 |
+| All records, all inputs witnessed | 2 | 0 | 2 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 19 | 92 |
+| All records, allowing guesses (`--include-partial`) | 2 | 20 | 230 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

@@ -26,10 +26,10 @@ of letters gives four questions. Both signs of every single letter are witnessed
 |---|---:|---:|---:|---:|---:|
 | Two of the thirteen exact properties | 46 | 266 | 0 | 0 | 312 |
 | One of each | 36 | 669 | 3 | 20 | 728 |
-| Two of the fourteen further properties | 3 | 339 | 3 | 19 | 364 |
-| All pairs | 85 | 1,274 | 6 | 39 | 1,404 |
+| Two of the fourteen further properties | 3 | 341 | 3 | 17 | 364 |
+| All pairs | 85 | 1,276 | 6 | 37 | 1,404 |
 
-There are **45 gaps using only the Lean results**, of which 6 have proposed
+There are **43 gaps using only the Lean results**, of which 6 have proposed
 countermodels. The counts concern the recorded mathematics. A gap carries no claim
 about the literature, independence or whether the question has been seriously studied.
 
@@ -79,16 +79,16 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,592 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,275 |
+| Witnessed in Lean | 17,321 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 121 |
+| Drafts checked by a second reader | 117 |
 | Drafts awaiting a second reading | 87 |
-| Unwitnessed, with at least one unwitnessed pair | 1,403 |
-| Unwitnessed, with every pair witnessed | 839 |
+| Unwitnessed, with at least one unwitnessed pair | 1,317 |
+| Unwitnessed, with every pair witnessed | 883 |
 
-The last line is where to look for questions specific to triples. In 718
-of these cases all three pairs have Lean witnesses. Restricting the 839
-to the fourteen further properties leaves 279. Many triples are witnessed by the
+The last line is where to look for questions specific to triples. In 760
+of these cases all three pairs have Lean witnesses. Restricting the 883
+to the fourteen further properties leaves 310. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
@@ -175,11 +175,14 @@ in its CSV entry. The counts overlap, sometimes heavily.
 
 | Candidate implication with all pairs witnessed | Assignments it would exclude |
 |---|---:|
-| $¬C ∧ N ⇒ A$ | 13,678 |
 | $M ∧ ¬F ⇒ ¬Mp$ | 13,200 |
 | $¬A ∧ Tr ⇒ F$ | 12,484 |
 | $¬N ∧ B ⇒ F$ | 11,930 |
 | $M ∧ B ⇒ ¬V$ | 10,726 |
+| $K ∧ ¬A ⇒ Co$ | 10,480 |
+
+The [capturing model](topological-models/capturing.md) refutes the earlier
+candidate $¬C ∧ N ⇒ A$, which would have removed 13,678 assignments.
 
 **Restrictions on any realisation.** Three more
 [Lean implications](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean)
@@ -207,7 +210,7 @@ with a [much stronger bound](#which-would-i-try-to-prove) available there.
 These are projections, so auxiliary principles are free to vary unless
 explicitly assumed.
 
-## The 39 gaps even allowing informal arguments
+## The 37 gaps even allowing informal arguments
 
 Each entry is a proposed conclusion for the premise in the first column. Read each
 also in contrapositive form. For example, the entry $¬K$ in the $I$ row includes
@@ -217,13 +220,12 @@ $K ⇒ ¬I$. The last column counts how many of the proposals involve only the f
 |---|---|---:|
 | I | BN, X, D, ~C, ~Hu, ~Me, ~R, ~M, E, ~Z, ~Co, Pa, ~L, ~K, T, J, ~V, ~Mp, ~Al, ~Tr | 8 |
 | Mp | ~C, ~Hu, ~R, ~Z, ~Co, ~L, ~K, J, ~Tr | 4 |
-| K | L, B | 2 |
+| K | B | 1 |
 | L | ~Al | 1 |
 | A | B | 1 |
 | Al | D | 0 |
 | C | B | 0 |
 | Co | B | 0 |
-| N | B | 1 |
 | T | ~V | 1 |
 | V | ~Al | 1 |
 
@@ -313,7 +315,8 @@ a $G_δ$. In a compact Hausdorff space this gives first countability and therefo
 [sequential compactness](../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/SignedImplications.lean).
 That removes the familiar hereditarily separable examples
 in [the attempts at $K ⇒ B$](universe-principles/joint-values-3.md). I have less
-confidence in $K ⇒ B$ or $N ⇒ B$ alone.
+confidence in $K ⇒ B$ alone. The [capturing model](topological-models/conditional.md#n-without-a-or-b-under-gch)
+refutes $N ⇒ B$ even under GCH.
 
 **A counterexample to $B ⇒ J$.** The [labelled crossing model](topological-models/handoff.md#b-without-j)
 has Martin's axiom at $\aleph_1$ and an NSV tower. The axiom and
@@ -340,8 +343,9 @@ $A ⇒ B$ would require $¬J$ and hence an uncountable $Q$-set.
   positive records for $Al$ have $\mathfrak c=\aleph_2$. The
   [exception](topological-models/handoff.md#al-without-j) gives $Al$ with
   $\mathfrak c=\aleph_3$ and $\mathfrak s=\aleph_1$.
-* For $K ⇒ L$ and $L ⇒ ¬Al$ the reviewed draft `joint-laver-noTree-power`
-  has $K ∧ Al$. Determining $L$ there would refute one of the two.
+* The [label construction](topological-models/label-covers.md) refutes $K ⇒ L$.
+  The reviewed draft `joint-laver-noTree-power` has $K ∧ Al$.
+  Proving $L$ there would refute $L ⇒ ¬Al$.
   For $T ⇒ ¬V$ I would concentrate on the case $\mathfrak h = \mathfrak d$
   by the argument below.
   I would leave these and the other unranked proposals undecided.
@@ -495,7 +499,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 839 cases, keep the gap entries in which none of
+To reproduce the 883 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -508,8 +512,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,073 [joint records](universe-theorems.yaml).
-These 1,174 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,075 [joint records](universe-theorems.yaml).
+These 1,176 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -517,8 +521,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,211 records. The two draft levels
-bring it to 1,900 and 1,984 respectively. All are kept separate from
+for named models, bringing the total to 1,213 records. The two draft levels
+bring it to 1,902 and 1,986 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

@@ -6,9 +6,9 @@ sequentially compact, then every separable completely normal compact
 Hausdorff space is countably tight. This is $T ⇒ J$. It has a
 [countermodel without the extra hypothesis](pairs.md#the-implication-table).
 
-With **GCH** the situation looks different. Nine properties have fixed
-values. Of the five that remain, $A ⇒ B$ is the only implication we can
-deduce beyond the unconditional table. Whether it needs any additional
+**CH and GCH give exactly the same answers for these pairs.** Nine properties
+have fixed values. Among the remaining five, precisely $A ⇒ B$ and $F ⇒ Hp$
+hold. The latter holds in ZFC. Whether $A ⇒ B$ needs an additional
 hypothesis is unresolved here.
 
 ## GCH and CH
@@ -31,14 +31,14 @@ $T_1$ spaces ($F$). See the [definitions](../universe-properties.md#fourteen-pro
 Assuming GCH, the rules fix ~L, ~K, T, J, ~V, I, ~Mp, ~Al, ~Tr.
 A ⇒ B now follows and is undecided without the assumptions.
 
-The rules imply 2 of the 20 implications. Countermodels refute 16, leaving 2 undecided.
+The rules imply 2 of the 20 implications. Countermodels refute 18, leaving 0 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | N | A | B | Hp | F |
 |---|:---:|:---:|:---:|:---:|:---:|
-| N | — | ? | ? | 2 | 2 |
-| A | 5 | — | Y | 2 | 2 |
+| N | — | 5 | 5 | 2 | 2 |
+| A | 6 | — | Y | 2 | 2 |
 | B | 4 | 4 | — | 2 | 2 |
 | Hp | 1 | 1 | 1 | — | 3 |
 | F | 1 | 1 | 1 | Y | — |
@@ -51,11 +51,12 @@ Each string uses the column order above. A question mark leaves that property un
 | 2 | `+++--` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
 | 3 | `---+-` | `TopologyByExample.Forcing.VariableLadders.exists_gch_unpredictable` |
 | 4 | `--+??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
-| 5 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
+| 5 | `+--??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn` |
+| 6 | `-++??` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_points_noncompact` |
 
-The same entries result if we assume CH alone. Agreement on the
-undecided entries records a gap in our knowledge. We have no proof that
-the two assumptions give exactly the same implications.
+Both implications follow under CH. Six models of GCH supply the
+eighteen counterexamples. Since they also satisfy CH, strengthening
+CH to GCH adds no implication between these properties.
 
 In fact the first two models already give opposite values of all five
 properties. The [second model](../../../lean/TopologyByExample/Forcing/LadderChains/Result.lean)
@@ -64,7 +65,8 @@ family principle gives $N$. The two free sequence principles give $A$,
 and $J$ gives $B$ in conjunction with $A$. Uniformisation gives
 $¬Hp$ and $¬F$. Thus one construction accounts for six counterexamples
 in the table. The [terminal path construction](terminal-paths.md)
-adds the counterexamples to $A ⇒ N$ and $B ⇒ N$.
+adds the counterexamples to $A ⇒ N$ and $B ⇒ N$. The fifth model gives
+$N$ with $¬A,¬B$.
 
 The combined construction assigns different stages of a single
 countable support iteration to the three tasks. At designated limits
@@ -84,6 +86,14 @@ after the iteration. Set forcing over a model of GCH leaves GCH true above
 some cardinal. Collapse a sufficiently high successor to $ℵ₂$ without
 adding sequences of length $ω₁$. This keeps CH, the ladder uniformisation
 and the required tree information.
+
+### N without A or B under GCH
+
+The [capturing construction](capturing.md) preserves a compactum while
+adding free sets for point families. These free sets imply $N$. The compactum
+is infinite, completely normal and hereditarily separable, with no nontrivial
+convergent sequence. This refutes $B$, hence also $A$ under CH. The same
+space directly refutes $A$ since it has countable tightness.
 
 ### B without A under GCH
 

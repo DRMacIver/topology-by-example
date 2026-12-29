@@ -409,6 +409,7 @@ interpretations:
   AI: {predicate: AutomorphismsInducedIn, proof: TopologyByExample.Forcing.automorphismsInducedIn_univ_iff}
   BE: {predicate: BoundingNumberEqContinuumIn, proof: TopologyByExample.Forcing.boundingNumberEqContinuumIn_univ_iff}
   BL: {predicate: BoundedLocalizationIn, proof: TopologyByExample.Forcing.BoundedLocalizationIn.univ_iff}
+  ~B: {predicate: CapturingIn, proof: TopologyByExample.UniverseProperty.not_B_of_capturing, forward: true}
   GCH: {predicate: GCHIn, proof: TopologyByExample.Cardinals.gchIn_univ_iff}
   BN: {predicate: CHIn, proof: TopologyByExample.UniverseProperty.ch_iff_BN}
   ~C: {predicate: TowerNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.tower_iff_not_C}
@@ -444,6 +445,8 @@ interpretations:
   ~Hu: {predicate: BoundingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.bounding_iff_not_Hu}
   IP: {predicate: InseparableStepsIn, proof: TopologyByExample.Forcing.InseparableStepsIn.univ_iff}
   IS: {predicate: TopologyByExample.IndependentSplitting.IndependentSplittingIn, proof: TopologyByExample.IndependentSplitting.independentSplittingIn_univ}
+  K: {predicate: LabelCovers.FreeBlocksIn, proof: TopologyByExample.UniverseProperty.K_of_freeBlocks, forward: true}
+  ~L: {predicate: LabelCovers.LabelsIn, proof: TopologyByExample.UniverseProperty.not_L_of_labels, forward: true}
   LB: {predicate: OneBoundLocalizationIn, proof: TopologyByExample.Forcing.OneBoundLocalizationIn.univ_iff}
   LC: {predicate: LindelofConesIn, proof: TopologyByExample.Forcing.lindelofConesIn_univ_iff}
   LP: {predicate: StrongLindelofConesIn, proof: TopologyByExample.Forcing.strongLindelofConesIn_univ_iff}
@@ -725,6 +728,8 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points, also: 'GCH, UL, PP, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense, also: 'GCH, CD, ST'}
 - {theorem: TopologyByExample.Forcing.VariableLadders.exists_gch_unpredictable, also: 'GCH, ~UC, ~F, Dia'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn, also: 'GCH, PP, ~B'}
+- {theorem: TopologyByExample.Forcing.LabelCovers.exists_freeBlocksIn_labelsIn, also: 'K, ~L'}
 - {theorem: TopologyByExample.Forcing.Tracked.exists_higher_noncompact, also: '~N, FP, SQ, TI, Hu, C2, ~X, R, ~Z, D, ~C, SH, US'}
 - {theorem: TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked, profile: realised_continuumHypothesis_souslinHypothesis, also: 'GCH, RK, DP, WB, SE, ~UC', project: gchProfile}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}

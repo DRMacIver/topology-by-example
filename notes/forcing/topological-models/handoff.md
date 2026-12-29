@@ -36,10 +36,14 @@ Lean checks cover the original statements used as input. The
 [equation search](../universe-functions.md) keep informal evidence separate.
 
 Of the 182 [directed implications](pairs.md) between distinct further
-properties, two hold, seventeen models refute 173 and seven remain undecided.
+properties, two hold, nineteen models refute 175 and five remain undecided.
 The implications are $F ⇒ J$ via $E$, and [$F ⇒ Hp$](first-countable.md).
 The latter rules out 1,792 assignments that remained possible after the
 case $\mathfrak b>\aleph_1$.
+The [covering algebra](label-covers.md) separates $K$ from $L$ and the
+[capturing compactum](conditional.md#n-without-a-or-b-under-gch) separates $N$ from $B$.
+Under either CH or GCH [all 20 directions](conditional.md) between the five
+properties with variable values have answers.
 
 ## Reproduce the calculation
 
@@ -67,8 +71,8 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 102 interpretation claims, 340 signed
-rules and 1,073 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 105 interpretation claims, 340 signed
+rules and 1,075 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
