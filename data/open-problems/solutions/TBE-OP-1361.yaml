@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1361
+resolution: literature_resolution
+side: disproved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCosetCounterexample.op1361_disproved
+points: 60
+notes: Negative answer. The homogeneous compactum of the counterexample for TBE-OP-1790 cannot be a direct
+  factor of a compact coset space, because a nonempty direct factor is a retract. J. van Mill and G. J. Ridderbos,
+  Notes on Retracts of Coset Spaces (2005), Example 4.1, https://staff.fnwi.uva.nl/j.vanmill/papers/papers2005/powerhom.pdf.
+  Formalized by ChatGPT GPT-6.2 under Vadim’s direction.

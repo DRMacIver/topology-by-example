@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0609
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0609_proved
+points: 180
+notes: Choose a discrete space with cardinality the successor of the continuum, and apply the one-point compactification
+  case. Mathematical construction developed with ChatGPT (GPT-6.3 Astra and GPT-6.2); formalization of these
+  consequences by GPT-6.2 under Vadim’s direction.
