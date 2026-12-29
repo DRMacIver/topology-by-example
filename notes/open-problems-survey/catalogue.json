@@ -67141,7 +67141,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Problem 11.6(a), p. 217",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; the last remaining unresolved question on MOBI from Arhangel'skii's 1966 survey.",
+      "status_notes": "For the recorded class without separation requirements on intermediate spaces or fibres, a perfect image of the Alexandroff duplicate of Cantor space fails first countability. This argument does not apply to the classes in TBE-OP-0616 and TBE-OP-0303.",
       "rank": 2256,
       "id": "TBE-OP-2256"
     },
@@ -90601,7 +90601,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Problem 11.6(b), p. 217",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; every known MOBI space belongs to generation 2, yet no finite upper bound is proved.",
+      "status_notes": "With arbitrary intermediate spaces and compact fibres, the recorded class consists exactly of the first-countable spaces. Three maps suffice. For chains with separation hypotheses see TBE-OP-1812 and TBE-OP-1035.",
       "rank": 3088,
       "id": "TBE-OP-3088",
       "difficulty": "D4",

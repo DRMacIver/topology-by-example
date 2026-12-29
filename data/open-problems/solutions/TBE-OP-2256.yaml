@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2256
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnrestrictedMobi.op2256
+points: 60
+notes: >-
+  By the construction for TBE-OP-3088 the Alexandroff duplicate of Cantor space belongs to
+  this unrestricted class. Collapse its non-isolated copy to the point at infinity of the
+  one-point compactification of an uncountable discrete space. This perfect image fails
+  first countability. The projection used to admit the domain allows non-Hausdorff fibres.
+  The separate question with Hausdorff intermediates and compact Hausdorff fibres is
+  TBE-OP-0616.
