@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1155
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1155
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  Fréchetness of all finite powers gives countable tightness of the countable power. In the
+  ideal model every countable subset embeds into a countable product of metrizable subspaces
+  of the original group. Thus the countable power is Fréchet. This complements the CH
+  example.

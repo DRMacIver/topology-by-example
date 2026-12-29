@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1571
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1571
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  Metrizability of countable Hausdorff Fréchet groups in the ideal model gives a sequence
+  capturing tails of any countable family converging to the same point. This proves α₁ even
+  without countable compactness, complementing the CH example.

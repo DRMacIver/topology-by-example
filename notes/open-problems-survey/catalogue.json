@@ -21915,7 +21915,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.7.1 (compact case), Sec. 4.7, p. 281",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "In the ideal model the double arrow cannot embed into a Hausdorff Fréchet–Urysohn group, since every separable subspace of such a group is metrizable. The opposite consistency direction remains open.",
       "rank": 656,
       "id": "TBE-OP-0656"
     },
@@ -22111,7 +22111,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.20 (Fréchet-Urysohn case), p. 691",
       "axioms_or_forcing_note": "ZFC (countably compact restriction of Malykhin's problem).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No under CH by a Boolean group obtained by extending a graph by a Σ-product. Under ♦ it also follows from Shibakov (arXiv:1903.09236, Theorem 2). The affirmative statement is consistent by Hrušák and Ramos-García’s model where every separable Fréchet group is metrizable.",
       "rank": 663,
       "id": "TBE-OP-0663"
     },
@@ -22538,7 +22538,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L9, p. 40",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L9, p. 40; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Under CH a countably compact Fréchet–Urysohn Boolean group can have a square which is not Fréchet–Urysohn. The affirmative statement is consistent: it follows from that of TBE-OP-0858, because the square of a countably compact sequential group is countably compact and sequential, and TBE-OP-0858 holds in the model of Shibakov (Topology Appl. 228 (2017)). Alternatively, countable tightness of the square together with metrizability of separable subspaces in the ideal model gives the Fréchet property. The solution printed in Pearl (2003), Contributed Problems L9, p. 40, is a countable group under CH, which is not countably compact.",
       "rank": 678,
       "id": "TBE-OP-0678"
     },
@@ -22566,7 +22566,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L15, p. 41",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L15, p. 41; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Under CH there is a countable Fréchet Boolean group failing α₃. Consistent examples were known (Shakhmatov 1990 with Cohen reals; Shibakov, arXiv:1903.09236, under ♦). There is no ZFC example: in the model of Hrušák and Ramos-García every separable Fréchet group is metrizable, so applying this to countable subgroups shows that every Fréchet–Urysohn group is α₁.",
       "rank": 679,
       "id": "TBE-OP-0679"
     },
@@ -35022,7 +35022,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.6.1 (countable case), Sec. 3.6, p. 193",
       "axioms_or_forcing_note": "ZFC (note that countable non-discrete Raikov-complete Frechet-Urysohn groups cannot be built from Malykhin's problem resolution alone, which only gives consistency of metrizability for countable Frechet-Urysohn groups).",
-      "status_notes": "Open in ZFC (cannot be refuted in ZFC after Hrusak--Ramos-Garcia 2014/2020; ZFC proof remains open).",
+      "status_notes": "CH gives a nonmetrizable countable Raĭkov-complete Fréchet–Urysohn Boolean group. In the model of Hrušák and Ramos-García (Adv. Math. 262, 2014) every countable Fréchet–Urysohn group is metrizable.",
       "rank": 1120,
       "id": "TBE-OP-1120",
       "difficulty": "D4",
@@ -36007,7 +36007,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems L10, p. 40",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems L10, p. 40; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Under CH a countable Hausdorff Boolean group can have all finite powers Fréchet–Urysohn while its countable power fails the property. The affirmative statement holds in the model of Hrušák and Ramos-García where every countable Fréchet group is metrizable, because the question reduces to countable subgroups. The second part of the source's question, for countably compact groups, is not covered by this entry.",
       "rank": 1155,
       "id": "TBE-OP-1155"
     },
@@ -47821,7 +47821,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Questions 4.2 and 4.3(a), p. 471",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; asks whether countable compactness collapses the alpha_i hierarchy in Frechet-Urysohn groups.",
+      "status_notes": "No under CH by the countably compact group of TBE-OP-0663. No sequence converging to zero captures the tails of all the coordinate rows. Shibakov (arXiv:1903.09236, Theorem 2) has a group failing α₃ under ♦. The affirmative statement is consistent by Hrušák and Ramos-García’s model where every separable Fréchet group is metrizable.",
       "rank": 1571,
       "id": "TBE-OP-1571"
     },

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0679
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op679
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  In the ideal model the ranges of countably many convergent sequences and their limit lie
+  in a metrizable subgroup. A single convergent sequence can contain tails of all of them.
+  Thus α₁ holds and there is no failure of α₃. This complements the CH example.

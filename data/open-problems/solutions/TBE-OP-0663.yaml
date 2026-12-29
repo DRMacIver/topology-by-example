@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0663
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op663
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  Under the ideal dichotomy every countable Hausdorff Fréchet group is metrizable. A
+  countable dense subgroup determines a countable local base in the ambient group. This
+  proves the separable case without countable compactness and complements the counterexample
+  under CH.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1120
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1120
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  In the ideal model every countable Hausdorff Fréchet group is metrizable, without any
+  completeness assumption. This complements the nonmetrizable Raĭkov-complete example under
+  CH.

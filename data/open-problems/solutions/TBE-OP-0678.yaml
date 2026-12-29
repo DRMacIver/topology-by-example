@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0678
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op678
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  A countably compact Hausdorff Fréchet group has a square of countable tightness. In the
+  ideal model each countable subspace of the square is metrizable by looking at the two
+  projections. These facts imply the Fréchet property of the square, complementing the CH
+  example.
