@@ -3,29 +3,29 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11726,
+  "total_problems": 11727,
   "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
-      "A": 972,
+      "A": 973,
       "B": 5584,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10711,
+      "Type A (ZFC)": 10712,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4885,
+      "literature": 4886,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
     },
     "by_wave": {
-      "Core": 7479,
+      "Core": 7480,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
       "Wave 1 (OPIT I & II)": 1183,
       "Wave 3 (Monographs)": 1030,
@@ -50,7 +50,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1678
+        "count": 1679
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 27
+        "count": 28
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -22814,8 +22814,8 @@
       ],
       "source_id": "banakh-choban-2012-topological-algebra-problems",
       "locator": "Some Open Problems in Topological Algebra, Problem 1",
-      "axioms_or_forcing_note": "Arhangel'skii proved every topological group is a quotient of a zero-dimensional group without weight preservation; preserving weight w(H) = w(G) remains open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. Arhangel’skii proved the quotient result without the weight requirement, and Tkachenko (1991, Theorem 1.1) proved it with equal weight for ind.",
+      "status_notes": "Affirmative in ZFC for zero-dimensional in the sense ind H = 0, by Tkachenko (Siberian Math. J. 32 (1991), 477–484). The formalised proof uses a subgroup of a product of the given group and permutation groups. The source defines zero-dimensional by dim = 0; that version is TBE-OP-11777.",
       "rank": 687,
       "id": "TBE-OP-0687"
     },
@@ -336787,6 +336787,36 @@
       "id": "TBE-OP-11776",
       "literature_search": "Question 79 was read in the source. A brief search in December 2026 found no paper that treats it directly.",
       "follow_up_to": "TBE-OP-4251"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.BanakhChobanQuotientOfStronglyZeroDimSameWeight",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 403,
+      "wave": "Core",
+      "title": "Every Hausdorff group as a quotient of a strongly zero-dimensional group of the same weight",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 87,
+      "tier": "A",
+      "statement_prose": "Is every infinite Hausdorff topological group G a continuous open homomorphic image of a Hausdorff topological group H with covering dimension dim H = 0 and the same weight?",
+      "standing_assumptions": [
+        "Infinite Hausdorff topological group G; zero-dimensional Hausdorff topological group H with topWeight H = topWeight G"
+      ],
+      "origin_authors": [
+        "M. M. Choban",
+        "T. Banakh"
+      ],
+      "source_id": "banakh-choban-2012-topological-algebra-problems",
+      "locator": "Some Open Problems in Topological Algebra, Problem 1",
+      "axioms_or_forcing_note": "ZFC question. The version with ind H = 0 is a theorem of Tkachenko (1991).",
+      "status_notes": "Follow-up to TBE-OP-0687. The source defines zero-dimensional by dim X = 0, and TBE-OP-0687 settles the version with ind H = 0. The answer is yes when G is metrizable, and in particular when w(G) = ℵ₀.",
+      "rank": 11730,
+      "id": "TBE-OP-11777",
+      "literature_search": "Problem 1 of the source and the introduction and Section 1 of Tkachenko’s 1991 paper, whose theorem is stated for ind, were read. A brief search in December 2026 found no treatment of the version with dim. This does not establish that it is unsettled.",
+      "follow_up_to": "TBE-OP-0687"
     }
   ],
   "legacy_points": {

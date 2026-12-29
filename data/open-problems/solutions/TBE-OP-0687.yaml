@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0687
+resolution: literature_resolution
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ZeroDimensionalCover.op0687
+points: 180
+notes: >-
+  This is Theorem 1.1 of M. G. Tkachenko, Zero-dimensional groups and factorization of
+  homomorphisms with respect to weight and dimension (Siberian Math. J. 32 (1991), 477–484),
+  which answers a question of Arhangel’skii. The proof here is different. Put κ = w(G). Use
+  a dense set with κ copies of each label and permutations that approximate left translation
+  at finer neighbourhoods, allowing a fixed loss of precision and finitely many initial
+  exceptions. The resulting subgroup of G times the product of permutation groups projects
+  openly onto G. Recursive clopen cuts using the sampled approximations refine
+  neighbourhoods of the identity, so the group has a base of clopen sets (ind = 0). There
+  are only κ coordinates and each permutation factor has weight at most κ. The open
+  projection supplies the reverse inequality. The source of the problem defines
+  zero-dimensional by dim = 0. That version is TBE-OP-11777.
