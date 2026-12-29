@@ -29,7 +29,8 @@ open CollarFill
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
 
-private theorem open_restrict {h : OpenPartialHomeomorph E E} {k : E ≃ₜ E}
+/-- The shell filling, including the value at the origin, is open on its domain. -/
+theorem open_restrict_fill {h : OpenPartialHomeomorph E E} {k : E ≃ₜ E}
     (hk : Shrink h k) (hh : Small h) :
     IsOpenMap ((ball 0 10).domRestrict (fill h k)) := by
   apply isOpenMap_iff_nhds_le.mpr
@@ -51,7 +52,7 @@ theorem fill_annulus (h : OpenPartialHomeomorph E E)
   obtain ⟨k, hk⟩ := Small.exists_shrink hh
   let p := (hk.injOn hh).toPartialEquiv (fill h k) (ball 0 10)
   let H := OpenPartialHomeomorph.ofContinuousOpenRestrict p (hk.continuousOn hh)
-    (open_restrict hk hh) isOpen_ball
+    (open_restrict_fill hk hh) isOpen_ball
   exact ⟨H, rfl, fill_zero h k, fun _ hx _ ↦ fill_collar h k hx, hk.mapsTo hh, hk.covers hh⟩
 
 assert_standard_axioms fill_annulus

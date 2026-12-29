@@ -42,7 +42,8 @@ theorem Shrink.zero (hk : Shrink h k) : k 0 = 0 := by
   have h₀ := hk.contract 0 (by norm_num)
   simpa using h₀
 
-private theorem contract_outer [ProperSpace E] (hh : Small h) {y : E}
+/-- The conjugated shell motion followed by the core motion contracts the outer annulus. -/
+theorem contract_outer [ProperSpace E] (hh : Small h) {y : E}
     (hy : 19 / 10 ≤ ‖y‖) (hy' : ‖y‖ ≤ 91 / 10)
     (he : ∀ x ∈ h.source, k (h x) = h (shell x)) :
     ‖core (k y)‖ ≤ 9 / 10 * ‖y‖ := by
