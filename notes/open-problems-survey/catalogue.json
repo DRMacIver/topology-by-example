@@ -52447,7 +52447,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 4, p. 7; Porter-Woods 1988",
       "axioms_or_forcing_note": "Weakening of remote points: while non-pseudocompact spaces without remote points exist, it is open whether every non-pseudocompact Tychonoff space has an omega-far point.",
-      "status_notes": "Open (Dow Question 4).",
+      "status_notes": "Affirmative under diamond for stationary systems and GCH. One can avoid all countable nowhere dense sets. The ZFC question remains open.",
       "rank": 1734,
       "id": "TBE-OP-1734"
     },
@@ -53030,8 +53030,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 7.7, p. 98",
-      "axioms_or_forcing_note": "ZFC problem; every analytic space satisfies Tau_Gamma, open for Tau*_Gamma on Cantor space.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.7, p. 98).",
+      "axioms_or_forcing_note": "The positive model uses a countable subcover for closed covers of size below cov(ℳ) in Polish spaces. The negative result uses CH.",
+      "status_notes": "Independent. The Cantor-space implication fails under CH and holds in a Cohen model where λ-sets have size at most ℵ₁ and cov(ℳ) exceeds ℵ₁.",
       "rank": 1755,
       "id": "TBE-OP-1755"
     },
@@ -109314,8 +109314,8 @@
       ],
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Problem 12.2",
-      "axioms_or_forcing_note": "ZFC question on ultrafilter-parametrized gamma-set properties.",
-      "status_notes": "Open in Tsaban (2003). Lean statement corrected on 2026-12-08: the hypothesis encoded delta_p as a strong selection property (for every sequence of omega-covers, a selection that contains each finite set for p-many n), which applied to a constant sequence gives gamma_p, so the statement was trivially true; delta_p now says, as in Tsaban's Section 12.1, that X lies in the closure of every open omega-cover under p-limits.",
+      "axioms_or_forcing_note": "False under CH. The positive consistency direction remains open here.",
+      "status_notes": "Open in Tsaban (2003). Lean statement corrected on 2026-12-08: the hypothesis encoded delta_p as a strong selection property (for every sequence of omega-covers, a selection that contains each finite set for p-many n), which applied to a constant sequence gives gamma_p, so the statement was trivially true; delta_p now says, as in Tsaban's Section 12.1, that X lies in the closure of every open omega-cover under p-limits. Under CH a δ-set without the γ-property refutes the corrected statement, using TBE-OP-2635.",
       "rank": 3757,
       "id": "TBE-OP-3757"
     },

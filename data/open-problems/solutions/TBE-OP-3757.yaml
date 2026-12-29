@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3757
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterLimits.not_all_gamma
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The downward closure of any family stable under limits along a free ultrafilter p is
+  stable under ordinary lower limits. Thus a δ-set has the δ_p property for every free p.
+  Under CH use a δ-set without the γ-property. By the result for TBE-OP-2635 it cannot have
+  the γ_p property for all free p. The positive consistency direction remains open here.
