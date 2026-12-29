@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3124
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PuncturedGroup.not_discretely_k
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH take a triangular family in a Boolean cube with hereditarily separable finite
+  powers of its generated group, and remove zero from that group. In the resulting function
+  space every discrete set is countable. All functions in its closure factor through one
+  countable initial projection of the punctured group with countable image. Evaluation on
+  representatives makes this closure first countable, hence a k-space. The increasing open
+  cover by points with some nonzero coordinate below a countable ordinal has no countable
+  subcover. Thus the whole function space fails to be Fréchet–Urysohn. This follows from the
+  counterexample to TBE-OP-1480, since Fréchet–Urysohn spaces are k-spaces. The generic
+  family, the separability of the powers and the hereditary Lindelöf property of the
+  function space come from Deklan Webster’s modules GenericCube, StrongCube and
+  StrongSCpNetwork. The consistency of a positive answer is not settled here.

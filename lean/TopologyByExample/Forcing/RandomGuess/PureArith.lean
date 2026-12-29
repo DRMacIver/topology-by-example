@@ -275,32 +275,7 @@ open Lean in
 macro_rules
 | `(tactic| parith) => `(tactic| parith [])
 | `(tactic| parith [$hs,*]) => do
-  let alts ← hs.getElems.mapM fun t ↦ `(tactic| first
-    | with_reducible exact $t
-    | with_reducible refine Primrec.comp $t ?_
-    | with_reducible refine Primrec₂.comp $t ?_ ?_
-    | with_reducible refine PAr.comp $t ?_)
-  let user ← alts.foldrM (init := ← `(tactic| fail)) fun a b ↦
-    `(tactic| first | ($a:tactic) | ($b:tactic))
-  `(tactic| repeat' ((try beta_reduce); first
-    | with_reducible exact primrec_self
-    | with_reducible exact Primrec.id
-    | with_reducible exact Primrec.fst
-    | with_reducible exact Primrec.snd
-    | with_reducible exact Primrec.const _
-    | ($user:tactic)
-    | with_reducible refine Primrec.fst.comp ?_
-    | with_reducible refine Primrec.snd.comp ?_
-    | with_reducible refine Primrec.pair ?_ ?_
-    | with_reducible refine Primrec.option_some.comp ?_
-    | with_reducible refine Primrec.encode.comp ?_
-    | with_reducible refine Primrec.list_getElem?.comp ?_ ?_
-    | with_reducible refine Primrec.list_append.comp ?_ ?_
-    | with_reducible refine Primrec.list_cons.comp ?_ ?_
-    | with_reducible refine Primrec.list_length.comp ?_
-    | with_reducible refine Primrec.succ.comp ?_
-    | with_reducible refine Primrec.nat_add.comp ?_ ?_
-    | with_reducible refine Primrec.nat_sub.comp ?_ ?_
+  arithTactic hs.getElems (← `(term| PAr.comp)) (← `(tactic| first
     | with_reducible refine PAr.and ?_ ?_
     | with_reducible refine PAr.or ?_ ?_
     | with_reducible refine PAr.not ?_

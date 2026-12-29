@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2537
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireImplications.op2537
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 0
+points_waived: true
+notes: >-
+  Every pseudocompact Tychonoff space is Baire. Under V = L every crowded Baire space is
+  resolvable, a consequence of work of Kunen, Szymański and Tall. This rules out the
+  requested example under V = L and leaves open whether one can consistently exist. Both
+  theorems used were formalised by Deklan Webster, and the result is a short corollary, so
+  the points are waived.

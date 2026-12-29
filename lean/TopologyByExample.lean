@@ -4474,8 +4474,11 @@ public import TopologyByExample.Theorems.LocalCountabilityProducts
 public import TopologyByExample.Theorems.LocalCountabilitySums
 public import TopologyByExample.Theorems.LocalCountableType
 public import TopologyByExample.Theorems.LocalCoverObstructions
+public import TopologyByExample.Theorems.LocalIsolatedPi
 public import TopologyByExample.Theorems.LocalLindelofComponents
 public import TopologyByExample.Theorems.LocalLindelofCovers
+public import TopologyByExample.Theorems.LocalLindelofNetworks
+public import TopologyByExample.Theorems.LocalNetworkLimits
 public import TopologyByExample.Theorems.LocalPiBaseCriteria
 public import TopologyByExample.Theorems.LocalPowerRetracts
 public import TopologyByExample.Theorems.LocalToGlobal
@@ -4952,6 +4955,7 @@ public import TopologyByExample.Theorems.SpecializationCover
 public import TopologyByExample.Theorems.StarClosedMarks
 public import TopologyByExample.Theorems.StarCoverMultiplicity
 public import TopologyByExample.Theorems.StarCoverUltra
+public import TopologyByExample.Theorems.StarLocalCCC
 public import TopologyByExample.Theorems.StrategicAlster
 public import TopologyByExample.Theorems.StrategicGDelta
 public import TopologyByExample.Theorems.SubOstaszewski.FillingSpaces

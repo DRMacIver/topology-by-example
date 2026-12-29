@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1718
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BaireImplications.op1718
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 0
+points_waived: true
+notes: >-
+  Under V = L every crowded Baire space is resolvable, a consequence of work of Kunen,
+  Szymański and Tall formalised by Deklan Webster. So there is no regular example satisfying
+  the premise, and the implication holds vacuously in that model. Whether some model has a
+  regular example and no normal one is left open. The points are waived because the
+  implication is vacuous here.

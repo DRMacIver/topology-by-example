@@ -1,16 +1,35 @@
 problem_id: TBE-OP-2627
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.omegaPowers
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Borel’s conjecture implies countability via Rothberger’s property after thinning
-  open ω-covers. Every finite power is countable and admits selections covering
-  successively larger initial segments. The remaining side asks for a failure of
-  preservation by finite powers.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.omegaPowers
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Borel’s conjecture implies countability via Rothberger’s property after thinning
+      open ω-covers. Every finite power is countable and admits selections covering
+      successively larger initial segments. The remaining side asks for a failure of
+      preservation by finite powers.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslatedGamma.not_single_powers
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH let L be a union of finite blocks of translates, with shifts taken from a
+      γ-set. A selection argument on residual sets gives single selection for countable
+      Borel ω-covers of L. Differences on L² recover the γ-set after a fixed translation.
+      The γ-set comes from a tower whose members have arbitrarily late enumerations, adapted
+      from the sparse tower formalised by Lucas Wiman. This gives Borel covers witnessing
+      failure even of finite selection on the square. Together with Deklan Webster’s proof
+      from Borel’s conjecture this gives independence.

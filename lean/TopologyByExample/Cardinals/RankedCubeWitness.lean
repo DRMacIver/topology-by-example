@@ -677,7 +677,7 @@ private theorem chain_strict {a b c : Cardinal.{0}} (ha : ℵ₀ < a) (hb : a < 
 
 /-- Rank of a sum with three intermediate cardinal levels below the character. -/
 def sumRank (p : ℕ) (ij : Fin 4 × Fin 4) :=
-  denseRankNat8 ![0, p, ij.1.val, 5, 5, ij.2.val, 4, 5]
+  denseRankValues 0 p ij.1.val 5 5 ij.2.val 4 5
 
 private theorem rank_realised {a b c : Cardinal.{0}} {p : ℕ}
     (hg : StrictMono (chain a b c)) (hp : chain a b c p = 𝔠) (ij : Fin 4 × Fin 4) :

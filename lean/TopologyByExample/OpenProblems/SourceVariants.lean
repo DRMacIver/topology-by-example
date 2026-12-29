@@ -379,4 +379,32 @@ def GalwayThreeSpaceBottleneckCountable : Prop :=
   ∃ t : Fin 3 → TopologicalSpace ℕ, ∀ s : TopologicalSpace ℕ, ∃ i : Fin 3,
     (∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ s (t i) e) ∨ ∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ (t i) s e
 
+/-- Uniform ultrafilters extending a countably complete filter on `κ⁺`, when `κ` carries no
+free countably complete ultrafilter [van-mill-reed-1990-open-problems, Ch. 7 (Hart-van Mill),
+Question 79, p. 119; Type A (ZFC)]. TBE-OP-4251 excludes only free `κ`-complete
+ultrafilters. -/
+def HartVanMillFilterUltrafilterCountNoCountablyCompleteUltrafilter : Prop :=
+  ∀ (κ μ : Type) (ℱ : Filter μ),
+    Infinite κ →
+    (∀ U : Ultrafilter κ, (∀ A : ℕ → Set κ, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
+      ∃ x : κ, U = pure x) →
+    #μ = Order.succ #κ →
+    ℱ ≠ ⊥ →
+    (∀ A ∈ ℱ, #A = #μ) →
+    (∀ A : ℕ → Set μ, (∀ n, A n ∈ ℱ) → (⋂ n, A n) ∈ ℱ) →
+    #{u : Ultrafilter μ | (∀ A ∈ u, #A = #μ) ∧ ∀ A ∈ ℱ, A ∈ u} =
+      (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ #μ)
+
+/-- Banakh–Choban Problem 1 with the covering dimension used by its source
+[banakh-choban-2012-topological-algebra-problems, Problem 1; Type A (ZFC)].
+Is every infinite Hausdorff topological group `G` a topological quotient of a Hausdorff
+topological group `H` with `dim H = 0` and `w(H) = w(G)`? TBE-OP-0687 asks only for a base of
+clopen sets. -/
+def BanakhChobanQuotientOfStronglyZeroDimSameWeight : Prop :=
+  ∀ (G : Type) [Group G] [TopologicalSpace G],
+    IsTopologicalGroup G → T2Space G → Infinite G →
+    ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H),
+      IsTopologicalGroup H ∧ T2Space H ∧ StronglyZeroDimensional H ∧ topWeight H = topWeight G ∧
+      ∃ φ : H →* G, Continuous φ ∧ IsOpenMap φ ∧ Function.Surjective φ
+
 end TopologyByExample.OpenProblems.SourceVariants
