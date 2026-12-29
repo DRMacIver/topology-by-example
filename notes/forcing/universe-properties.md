@@ -409,7 +409,7 @@ counts only profiles that force a sign. Run
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 10 | 64 | 7 | 20 |
+| L | 11 | 64 | 6 | 20 |
 | N | 52 | 26 | 17 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
@@ -423,13 +423,13 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 77 | 2 | 18 | 4 |
-| Total | 389 (1†) | 599 | 276 (1†) | 150 |
+| Total | 390 (1†) | 599 | 275 (1†) | 150 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 389 further pairs there are witnesses on both sides. In particular the
+For 390 further pairs there are witnesses on both sides. In particular the
 [Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
 gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
 The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
@@ -440,9 +440,11 @@ The [compact neighbourhood iterations](topological-models/handoff.md#keeping-a-t
 give ¬A and ¬J together in both large tower number profiles without Martin's axiom.
 A [Q-set iteration](topological-models/free-qset.md) gives L with an uncountable
 $Q$-set and $\mathfrak s=\aleph_1<\mathfrak b=\mathfrak c=\aleph_2$.
-This gives **987 settled pairs without a large cardinal hypothesis**.
+A [moving list](topological-models/orbit.md) gives L and ¬A together with an
+uncountable $Q$-set and $\mathfrak t=\aleph_1<\mathfrak s=\mathfrak b=\mathfrak c=\aleph_2$.
+This gives **988 settled pairs without a large cardinal hypothesis**.
 Assuming a supercompact cardinal gives A with a large tower number and a
-Souslin tree, settling one more pair. With that assumption 276 pairs have a
+Souslin tree, settling one more pair. With that assumption 275 pairs have a
 witness on one side and 150 have neither.
 The [common relation construction](topological-models/free-branches.md) gives
 $K,L$ together with $2^{\aleph_1}>\mathfrak c$. Its two variants with
@@ -455,9 +457,9 @@ does the same with $\mathfrak b=\aleph_1$ as well.
 The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
 gives A and the [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
 gives ¬A, both with Martin's axiom. The only remaining use of a
-supercompact cardinal outside the 988 settled pairs is for B in the large
+supercompact cardinal outside the 989 settled pairs is for B in the large
 tower number profile with a Souslin tree.
-Including drafts checked by a second reader brings the total to 996.
+Including drafts checked by a second reader brings the total to 997.
 
 A combination of all 27 properties needs all its values in one model.
 Twenty-three of the 47,360 allowed assignments are realised in this sense in Lean.

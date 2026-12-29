@@ -578,12 +578,16 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 388, "±†": 1, "+": 82, "+†": 1, "−": 193, "?": 150,
+        "Y": 108, "N": 491, "±": 389, "±†": 1, "+": 82, "+†": 1, "−": 192, "?": 150,
     }
     qset = matrix.profiles["realised_hechler_qset_noTree"].answers["L"]
     assert qset.symbol == "±"
     assert "FreeQSet.exists_hechler_qset" in qset.positive.label
     assert "exists_ctm_coveredNodes_splitting_qset" in qset.negative.label
+    tower = matrix.profiles["realised_tower_qset_noTree"].answers["L"]
+    assert tower.symbol == "±"
+    assert "Orbit.exists_tower_qset" in tower.positive.label
+    assert "exists_ctm_coveredNodes_tower_qset" in tower.negative.label
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
     matrix.write_table(report)

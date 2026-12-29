@@ -506,11 +506,13 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, a witness and evidence for each pair. At a given level
 the search prefers witnesses without a recorded large cardinal assumption.
 The `large_cardinal` field gives the hypothesis for the selected construction.
-Among the Lean results only $¬O,A$ and 52 triples still require
+Among the Lean results only $¬O,A$ and 50 triples still require
 a supercompact cardinal. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
 gives $¬O,B$ without that assumption. The
 [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
-supplies $Co,A$ without this assumption. Some of the drafts assume a Mahlo or an inaccessible cardinal. The triple CSV gives the
+supplies $Co,A$. With the [large tower implication](topological-models/conditional.md#large-tower-number)
+it also gives $Co,A,B$ and $A,B,Hp$ without a large cardinal assumption.
+Some of the drafts assume a Mahlo or an inaccessible cardinal. The triple CSV gives the
 same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
@@ -528,8 +530,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,084 [joint records](universe-theorems.yaml).
-These 1,185 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,085 [joint records](universe-theorems.yaml).
+These 1,186 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -537,8 +539,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,222 records. The two draft levels
-bring it to 1,911 and 1,995 respectively. All are kept separate from
+for named models, bringing the total to 1,223 records. The two draft levels
+bring it to 1,912 and 1,996 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The

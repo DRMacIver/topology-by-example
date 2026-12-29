@@ -1,0 +1,204 @@
+# A Q-set on a moving branch
+
+There is a [model](../../../lean/TopologyByExample/Forcing/Orbit/Result.lean)
+in which every perfectly normal compact Hausdorff space is separable,
+some countably tight compact Hausdorff space is nonsequential, and there
+is an uncountable $Q$-set. There are no Souslin trees and
+$$
+\mathfrak t=\aleph_1<\mathfrak s=\mathfrak b=
+\operatorname{cov}(\mathcal M)=\mathfrak c=2^{\aleph_1}=\aleph_2 .
+$$
+Thus $L$ and $¬A$ hold together. The [covered node model](../../../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)
+gives $¬L$ with the same [profile](matrix.md), `realised_tower_qset_noTree`.
+The [other free set construction with a Q-set](free-qset.md) has
+$\mathfrak s=\aleph_1$.
+
+## Two ways to choose a list
+
+Start in the constructible universe and write $W=\omega_1$. A
+[coherent Souslin tree](../../../lean/TopologyByExample/Forcing/OrbitTree/Result.lean)
+adds a branch $b⊆W$. For each finite $g⊆W$, changing the bits in $g$
+is an automorphism taking $b$ to $b\mathbin\triangle g$. Give each
+possible node
+$$
+  t(g,\xi)=(\xi,(b\mathbin\triangle g)\cap(\xi+1))
+$$
+its own ground model real $z_t$ in Cantor space. The real at a given
+node stays fixed. The list $(z_{t(\varnothing,\xi)})_{\xi<W}$ moves
+with the branch.
+
+We want this list to be a $Q$-set. We also want a particular list of
+$W$ distinct reals chosen **before adding the branch** to fail to be
+a $Q$-set. Indeed, if the second list were a $Q$-set, a real could
+code a sequence of closed sets whose union picks out precisely its
+terms indexed by members of $b$. We shall arrange that some singleton
+flip fixes any proposed name for such a code and a condition forcing
+it to work. The two interpretations of the code would have to give
+different answers on the same real. This
+[obstruction](../../../lean/TopologyByExample/Forcing/OrbitReals/Negative.lean)
+keeps $\mathfrak t=\aleph_1$, since sets of reals of size below
+$\mathfrak t$ are $Q$-sets.
+
+## Which changes are invisible
+
+Use a finite support iteration of length $\omega_2$ with ccc orders on
+$W$. The tree comes first. Let $\Gamma=[W]^{<\omega}$ with symmetric
+difference as addition. At each later stage $\alpha$ choose a ground
+set $C_\alpha⊆W$. A flip $g$ acts on the labels at that coordinate by
+translating an array indexed by $\Gamma$ by $g\setminus C_\alpha$.
+In particular, a flip contained in $C_\alpha$ leaves every label at
+$\alpha$ fixed. We specify this action before choosing the orders.
+
+The [sets of heights](../../../lean/TopologyByExample/Forcing/OrbitHulls/Result.lean)
+are obtained from countable elementary submodels $K$ containing the
+relevant ground data. Include $\delta=K\cap W$ in $C_\alpha$ when
+$\alpha\in K$. The flip at $\delta$ fixes every condition in $K$.
+Its finite support is contained in $K$, and a tree condition in $K$
+cannot reach high enough to see the flip.
+
+* Any countable ground family of conditions can be included in such
+  a $K$. Apply this to the antichains deciding a real and to a given
+  condition to get the obstruction above.
+* At each proper prefix, enumerate all conditions in $W$ in advance.
+  For a countable ground family, bound the indices by $\xi<W$.
+  Every singleton flip at a member of $C_\alpha$ above $\xi$ fixes
+  every member of the family.
+* The schedule gives names for relations and for tests on finite sets
+  of ordinals. For $\delta\in C_\alpha$ the relevant model contains
+  every ordinal below $\delta$. It contains all the conditions in the
+  countable entries of these names indexed below $\delta$.
+  Thus if $g,h⊆C_\alpha$ are finite and $t(g,\xi)=t(h,\xi)$, the
+  [answers agree](../../../lean/TopologyByExample/Forcing/Orbit/Agreement.lean)
+  on inputs through $\xi$. Every bit of $g\mathbin\triangle h$ is
+  above $\xi$.
+
+## Choosing orders invariantly
+
+Suppose the flips already act by automorphisms of the prefix $P$
+at a positive stage $\alpha$. Write $H=[C_\alpha]^{<\omega}$.
+[Coarsen the order](../../../lean/TopologyByExample/Forcing/Orbit/Preorder.lean)
+on the same conditions by setting $p\leq_*q$ if $p\leq gq$ for some
+$g\in H$. For $P$-generic $G$ the union $G_*=\bigcup_{g\in H}gG$
+is generic for this preorder. It generates a submodel of the
+$G$-extension. Both extensions satisfy CH, since the prefix has size
+at most $\aleph_1$ and the coarser order is still ccc.
+
+The two models agree on [countable subsets](../../../lean/TopologyByExample/Forcing/Orbit/Countable.lean)
+of sets of size at most $\aleph_1$ in the smaller model. To see the
+key case of subsets of $W$, take a countable ground family of
+conditions deciding the membership tests for a countable enumeration.
+Choose $\xi$ as above and $p\in G$ deciding the node through $\xi$.
+For a condition $q$ in the family,
+$$
+  q\in G\quad\Longleftrightarrow\quad
+  (\exists r\in G_*)\ r\leq p,\ q
+$$
+in the original order. Indeed, if $r\in gG$ then $p,q\in gG$. Since
+$p$ decides the same node in both filters, $g$ fixes $q$. This recovers
+all the required decisions from $G_*$.
+
+A [parameter](../../../lean/TopologyByExample/Forcing/Orbit/Parameter.lean)
+contained in a ground set and given by a name invariant under $H$
+also belongs to the smaller extension. Read the conditions forcing
+each membership assertion against $G_*$. A condition from any translate
+gives a correct answer by invariance, and $G$ already supplies every
+positive answer.
+
+Now choose the [identity factor](../../../lean/TopologyByExample/Forcing/Orbit/Selection.lean).
+Use the first suitable presentation on $W$ in a fixed ground list of
+names evaluated at $G_*$. The list suffices since each order is a
+subset of $W^2$. The [agreement on countable sets](../../../lean/TopologyByExample/Forcing/OrbitChoice/Lift.lean)
+ensures that a presentation in the smaller extension works in the
+larger one. For example an ultrafilter on $\omega$ still measures all
+sets of integers, and the countable promises of the free set order
+are unchanged. At an invalid request a harmless default suffices.
+The search itself is unchanged under every flip in $H$.
+
+At coordinate $d\in\Gamma$ of the product take the identity factor
+computed at $dG$. Changing $G$ by $g$ now merely
+[translates the factors](../../../lean/TopologyByExample/Forcing/Orbit/Transport.lean)
+by $g\setminus C_\alpha$. This is precisely the action specified on
+the labels, so each flip acts on the next prefix too. For the
+[chain condition](../../../lean/TopologyByExample/Forcing/OrbitProduct/Product.lean)
+thin the finite supports of the product to a $\Delta$-system. In its
+finite root use the centred decompositions or the free set compatibility
+argument, using a common uniform ultrafilter to find two indices
+compatible throughout the root.
+
+## The four kinds of product
+
+Projecting to the identity factor suffices for the applications.
+
+* Cofinally many Hechler stages raise $\mathfrak b$ and
+  $\operatorname{cov}(\mathcal M)$.
+* Cofinally many Laver–Prikry stages raise $\mathfrak s$.
+  Each family of size $\aleph_1$ appears in a proper prefix. The
+  [two kinds of stages](../../../lean/TopologyByExample/Forcing/OrbitCardinals/Result.lean)
+  handle the families of old reals there. The size of the iteration
+  and GCH give the matching upper bounds.
+* For a name for a subset of $W$, read its value $X_g$ on $gG$ for
+  each $g\in H$. Take the [single promise set](../../../lean/TopologyByExample/Forcing/Orbit/Separation.lean)
+  $Y=\{z_{t(g,\xi)}:g\in H,\ \xi\in X_g\}$. Changing the reference
+  filter by a member of $H$ permutes these requests. At shared nodes
+  the answers agree, so $Y$ picks out exactly $X_\varnothing$ on the
+  moving list. The [separation forcing](free-qset.md#two-lists-of-reals)
+  writes this trace as a relative $F_\sigma$. Scheduling all names
+  gives a $Q$-set.
+* For a [thin relation](free-branches.md) first take a
+  [name](../../../lean/TopologyByExample/Forcing/FreeBranches/TotalName.lean)
+  that gives the empty relation whenever the original name fails
+  to be thin. Take nice names recording its edges and which finite
+  sets of levels have a common strict upper bound. The
+  [schedule](../../../lean/TopologyByExample/Forcing/OrbitList/Stage.lean)
+  reaches a stage beyond both supports. Every generic for this
+  prefix extends to a generic for the whole iteration with the
+  same two readings. Thus the first name gives a thin relation
+  $S_g$ and the second is correct for every translate. Put
+  every $S_g$ for $g\in H$ on its own branch of nodes and take
+  the union, numbering nodes increasingly by level. This parameter
+  too is invariant.
+
+Here is why the [union is thin](../../../lean/TopologyByExample/Forcing/OrbitFree/Result.lean).
+At any target node all incoming edges can be read on any permitted
+branch containing that node. Indeed the branches agree on the
+predecessor nodes and on the corresponding tests. Given a finite
+set of vertices, we can therefore avoid its edges arbitrarily high
+on the identity branch by avoiding the edges of its preimage there.
+
+An uncountable bounded set of vertices would have to form a chain of
+nodes, since any two have a common target. Their levels are unbounded,
+and on each initial segment only finitely many bits have been changed.
+Thus all the changes together are finite, since a countable sequence
+of changes would be bounded below $W$. The chain is on one permitted
+branch. Each finite nonempty part has a common target, possibly on
+another branch. Read its edges on that branch and use agreement of
+the **second** tests at the largest level in the finite part. A
+common upper bound exists on the branch of the chain as well. This
+contradicts thinness there.
+
+The [free set forcing](../../../lean/TopologyByExample/Forcing/Orbit/Free.lean)
+for the union gives uncountably many free points on the identity branch.
+This gives the free or bounded principle, hence $L$ and the absence of
+Souslin trees.
+
+## Adding the nonsequential compactum
+
+Interleave the [Dow construction](handoff.md#a-nonsequential-compactum-with-martins-axiom)
+with the four kinds of product. Its neighbourhood orders have
+[labels invariant under translation](../../../lean/TopologyByExample/Forcing/OrbitDow/Labels.lean)
+of the arrays. Their tests of the earlier neighbourhoods therefore
+give the same answers on all translates. There is one further issue.
+A request to meet a countably infinite set might itself move.
+
+Instead, [schedule ground sets](../../../lean/TopologyByExample/Forcing/OrbitDow/Result.lean).
+Every countably infinite set of ordinals below $\omega_2$ in the
+extension has a countable ground cover by ccc and appears in a proper
+prefix. Request the cover at a later stage. For every infinite subset
+of it present at that stage and still uncovered by finite unions of
+earlier neighbourhoods, the new neighbourhood meets that subset
+[infinitely often](../../../lean/TopologyByExample/Forcing/DowCompacta/BlockGeneric.lean).
+This follows by choosing each fresh centre in the subset, which still
+gives a legal block for the larger request. Thus the compactum has
+the required capture property in the same model.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

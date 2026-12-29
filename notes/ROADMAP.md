@@ -114,10 +114,10 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
 [models in Lean](forcing/universe-combinations.md). For the other
-fourteen, the [matrix](forcing/topological-models/matrix.md) settles 988 of the 1,414 questions.
-Of these, 599 follow from the rules and 389 have models of both signs. The
+fourteen, the [matrix](forcing/topological-models/matrix.md) settles 989 of the 1,414 questions.
+Of these, 599 follow from the rules and 390 have models of both signs. The
 positive witness for A with large tower number and a Souslin tree uses a supercompact
-cardinal. The other 987 answers need none. Including drafts checked by a second reader gives 996.
+cardinal. The other 988 answers need none. Including drafts checked by a second reader gives 997.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
 topological properties the rules give F ⇒ J and F ⇒ Hp, and nineteen models refute 175 others.
@@ -168,7 +168,9 @@ gives the other sign of Tr for the Hechler profile with a Q-set and a Souslin tr
 give a complete assignment with Tr, F and ¬B.
 [Labelled crossing with an NSV tower](forcing/topological-models/handoff.md#b-without-j)
 gives B with ¬J under Martin's axiom.
-For 276 of the remaining questions one sign is witnessed. For 150 neither sign is known.
+A [moving list of reals](forcing/topological-models/orbit.md) gives $L$ with $¬A$ in
+`realised_tower_qset_noTree`, with an uncountable $Q$-set and $𝔱=ℵ₁<𝔰=𝔠=ℵ₂$.
+For 275 of the remaining questions one sign is witnessed. For 150 neither sign is known.
 Consult the matrix before using the [historical list of unfinished models](forcing/universe-unfinished.md).
 
 ### Artinian spaces
