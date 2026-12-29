@@ -8,9 +8,11 @@ module
 import Mathlib.Data.Finsupp.Basic
 import Mathlib.Data.Finsupp.Pointwise
 import Mathlib.Data.ZMod.Basic
-import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Integers
+import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Permutations
+import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.PermIntegers
 import TopologyByExample.Spaces.SparseTwin011
 import TopologyByExample.Spaces.VanMill.Main
 import TopologyByExample.Theorems.TinyBundle063
@@ -22,6 +24,8 @@ Consolidated from 1 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The graph data, the examples with an integer factor and the facts about permutations were
+factored out by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 -- Source: AgyHomeo2VanMillThin.lean
@@ -59,7 +63,7 @@ open Set Filter Topology TopologicalSpace Function
 open TopologyByExample TopologyByExample.Spaces TopologyByExample.HomeoGroups
 open TopologyByExample.OpenProblems.HomeomorphismProfiles
 
-namespace TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillThin
+namespace TopologyByExample.OpenProblems.Solutions.Cayley
 
 /-! ### Part 1: 4-color 2-way contact graph engine for countable groups -/
 
@@ -143,49 +147,6 @@ private theorem meet2_legal {A B : Finset (Fin 4)}
   refine ⟨⟨1, one_mem_meet2 A B⟩, fun hsub ↦ hno ?_, Or.inl (one_mem_meet2 A B)⟩
   exact ⟨(zero_mem_meet2_iff A B).mp (hsub (by decide)),
     (two_mem_meet2_iff A B).mp (hsub (by decide))⟩
-
-/-- Input data for the bi-invariant 2-way contact Cayley graph engine on a countable group `G`. -/
-private structure RegularGraphData where
-  G : Type
-  [instGroup : Group G]
-  [instDecEq : DecidableEq G]
-  [instCount : Countable G]
-  [instInf : Infinite G]
-  IsGen : G → Prop
-  one_not_gen : ¬IsGen 1
-  gen_inv : ∀ g, IsGen g → IsGen g⁻¹
-  gen_conj : ∀ g p, IsGen (p⁻¹ * g * p) ↔ IsGen g
-  connected : ∀ (P : G → Prop), (∀ x y, IsGen (x⁻¹ * y) → (P x ↔ P y)) → ∀ x y, P x ↔ P y
-  Reserved : Set G
-  one_not_reserved : (1 : G) ∉ Reserved
-  avoid_pair : ∀ (D : Finset G) (x y : G), ∃ t : G,
-    t * x ∉ D ∧ t * y ∉ D ∧ t * x ∉ Reserved ∧ t * y ∉ Reserved ∧
-    (∀ d ∈ D, ¬IsGen (d⁻¹ * (t * x))) ∧ (∀ d ∈ D, ¬IsGen (d⁻¹ * (t * y)))
-  avoid_pt : ∀ (D T : Finset G), ∃ w : G,
-    (∀ t ∈ T, t * w ∉ D) ∧ (∀ t ∈ T, t * w ∉ Reserved) ∧
-    (∀ t ∈ T, ∀ d ∈ D, ¬IsGen (d⁻¹ * (t * w)))
-  discont_step : ∀ (D : Finset G), ∃ a b : G,
-    (∀ t : G, t * a = a * t) ∧ (∀ t : G, t * b = b * t) ∧
-    a * b ∉ D ∧ a * b ∉ Reserved ∧
-    (∀ d ∈ D, a * d ∉ D ∧ b * d ∉ D ∧ a * d ∉ Reserved ∧ b * d ∉ Reserved ∧
-      a * d ≠ a * b ∧ b * d ≠ a * b ∧ ¬IsGen (d⁻¹ * (a * b))) ∧
-    (∀ d₁ ∈ D, ∀ d₂ ∈ D, a * d₁ ≠ b * d₂ ∧
-      ¬IsGen (d₁⁻¹ * (a * d₂)) ∧ ¬IsGen (d₁⁻¹ * (b * d₂)) ∧
-      ¬IsGen ((a * d₁)⁻¹ * (b * d₂)))
-  KillIdx : Type
-  [instCountKill : Countable KillIdx]
-  Kills : KillIdx → (G ≃ G) → Prop
-  catch_all : ∀ (f : G ≃ G),
-    (∀ x y : G, IsGen ((f x)⁻¹ * f y) ↔ IsGen (x⁻¹ * y)) → f 1 = 1 → f ≠ Equiv.refl G →
-    ∃ i : KillIdx, Kills i f
-  kill_step : ∀ (i : KillIdx) (D T : Finset G), ∃ (w : G) (C : Finset G),
-    (∀ t ∈ T, t * w ∉ D) ∧ (∀ t ∈ T, t * w ∉ Reserved) ∧
-    (∀ t ∈ T, ∀ d ∈ D, ¬IsGen (d⁻¹ * (t * w))) ∧
-    (∀ v ∈ C, v ∉ D) ∧ (∀ v ∈ C, ∀ t ∈ T, v = t * w → t ∈ Reserved) ∧
-    (∀ f : G ≃ G, Kills i f → f w ∈ C)
-
-attribute [instance] RegularGraphData.instGroup RegularGraphData.instDecEq
-  RegularGraphData.instCount RegularGraphData.instInf RegularGraphData.instCountKill
 
 namespace RegularGraphData
 
@@ -544,7 +505,8 @@ private theorem step_close (H : RegularGraphData) (st : H.State) (z x : H.G) (S 
     exact pick1_subset (st0.legal _)
 
 
-private theorem step_discont (H : RegularGraphData) (st : H.State) (D : Finset H.G) :
+private theorem step_discont (H : RegularGraphData)
+    (hEsc : HasEscapingProducts H.IsGen H.Reserved) (st : H.State) (D : Finset H.G) :
     ∃ (st' : H.State) (a b : H.G), st.Extends st' ∧
       (∀ t : H.G, t * a = a * t) ∧ (∀ t : H.G, t * b = b * t) ∧
       (∀ d ∈ D, d ∈ st'.dom ∧ a * d ∈ st'.dom ∧ b * d ∈ st'.dom ∧
@@ -552,7 +514,7 @@ private theorem step_discont (H : RegularGraphData) (st : H.State) (D : Finset H
       a * b ∈ st'.dom ∧ st'.val (a * b) = {1} := by
   classical
   obtain ⟨st0, hext0, hD0, _⟩ := H.step_ensure st D
-  obtain ⟨a, b, ha_c, hb_c, habD, habR, hd1, hd2⟩ := H.discont_step st0.dom
+  obtain ⟨a, b, ha_c, hb_c, habD, habR, hd1, hd2⟩ := hEsc st0.dom
   let A : Finset H.G := st0.dom.image (a * ·)
   let B : Finset H.G := st0.dom.image (b * ·)
   let p0 : H.G := a * b
@@ -743,7 +705,8 @@ private theorem countable_task (H : RegularGraphData) : Countable (H.Task) := by
   · obtain ⟨rfl, rfl⟩ := h; rfl
 
 open Classical in
-private def doTask (H : RegularGraphData) (st : H.State) (t : H.Task) :
+private def doTask (H : RegularGraphData)
+    (hEsc : HasEscapingProducts H.IsGen H.Reserved) (st : H.State) (t : H.Task) :
     {st' : H.State // st.Extends st'} :=
   match t with
   | .dom x =>
@@ -771,7 +734,7 @@ private def doTask (H : RegularGraphData) (st : H.State) (t : H.Task) :
       ⟨hc.choose, hc.choose_spec.choose_spec.1⟩
     else ⟨st, State.extends_refl st⟩
   | .discont D =>
-    have hd := H.step_discont st D
+    have hd := H.step_discont hEsc st D
     ⟨hd.choose, hd.choose_spec.choose_spec.choose_spec.1⟩
   | .kill i T =>
     have hk := H.step_kill st i T
@@ -799,8 +762,9 @@ private structure Paint (H : RegularGraphData) where
     c (f (killW i T)) = {1}
 
 private theorem exists_paint_close (H : RegularGraphData)
+    (hEsc : HasEscapingProducts H.IsGen H.Reserved)
     (enumT : ℕ → H.Task) (henumT : ∀ (t : H.Task) (N : ℕ), ∃ k ≥ N, enumT k = t)
-    (seq : ℕ → H.State) (hseq_succ : ∀ k, seq (k + 1) = (H.doTask (seq k) (enumT k)).val)
+    (seq : ℕ → H.State) (hseq_succ : ∀ k, seq (k + 1) = (H.doTask hEsc (seq k) (enumT k)).val)
     (hmono : ∀ {a b}, a ≤ b → (seq a).Extends (seq b))
     (c : H.G → Finset (Fin 4))
     (hc_eq : ∀ k x, x ∈ (seq k).dom → c x = (seq k).val x)
@@ -853,7 +817,8 @@ private theorem exists_paint_close (H : RegularGraphData)
       hc_eq (m + 1) (t * x) (hseq ▸ h1.1), hseq]
     exact h1.2
 
-private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
+private theorem exists_paint (H : RegularGraphData)
+    (hEsc : HasEscapingProducts H.IsGen H.Reserved) : Nonempty (H.Paint) := by
   classical
   have : Countable H.Task := H.countable_task
   have : Nonempty H.Task := ⟨Task.dom 1⟩
@@ -873,9 +838,9 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
         exact congrArg Prod.fst (heTN (t, n)).choose_spec
     obtain ⟨k, hk, hlt⟩ := hinf.exists_gt N
     exact ⟨k, le_of_lt hlt, hk⟩
-  let seq : ℕ → H.State := Nat.rec H.initState fun k st ↦ (H.doTask st (enumT k)).val
+  let seq : ℕ → H.State := Nat.rec H.initState fun k st ↦ (H.doTask hEsc st (enumT k)).val
   have hstep_ext : ∀ k, (seq k).Extends (seq (k + 1)) :=
-    fun k ↦ (H.doTask (seq k) (enumT k)).property
+    fun k ↦ (H.doTask hEsc (seq k) (enumT k)).property
   have hmono : ∀ {a b}, a ≤ b → (seq a).Extends (seq b) := by
     intro a b hab
     induction b with
@@ -890,7 +855,7 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
     refine ⟨k + 1, ?_⟩
     have hstep := H.step_ensure (seq k) {x}
     have hseq : seq (k + 1) = hstep.choose := by
-      change (H.doTask (seq k) (enumT k)).val = _
+      change (H.doTask hEsc (seq k) (enumT k)).val = _
       rw [hk]; simp only [doTask, Finset.singleton_subset_iff]
     rw [hseq]
     exact hstep.choose_spec.2.1 (Finset.mem_singleton_self x)
@@ -920,7 +885,7 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
     obtain ⟨k, _, hk⟩ := henumT (Task.t2 x y) 0
     have hstep := H.step_t2 (seq k) hxy
     have hseq : seq (k + 1) = hstep.choose := by
-      change (H.doTask (seq k) (enumT k)).val = _
+      change (H.doTask hEsc (seq k) (enumT k)).val = _
       rw [hk]; simp only [doTask, ne_eq, hxy, not_false_eq_true, ↓reduceDIte, Fin.isValue,
           exists_and_left]
     obtain ⟨t, _, htx, hty, hvx, hvy⟩ := hstep.choose_spec
@@ -932,7 +897,7 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
     obtain ⟨k, _, hk⟩ := henumT (Task.sep x y) 0
     have hstep := H.step_sep (seq k) hxy hno
     have hseq : seq (k + 1) = hstep.choose := by
-      change (H.doTask (seq k) (enumT k)).val = _
+      change (H.doTask hEsc (seq k) (enumT k)).val = _
       rw [hk]; simp only [doTask, ne_eq, hxy, not_false_eq_true, hno, and_self, ↓reduceDIte,
           Fin.isValue, exists_and_left]
     obtain ⟨t, _, htx, hty, hvx, hvy⟩ := hstep.choose_spec
@@ -944,7 +909,7 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
     obtain ⟨k, _, hk⟩ := henumT (Task.meet x y T) 0
     have hstep := H.step_meet (seq k) x y T ht
     have hseq : seq (k + 1) = hstep.choose := by
-      change (H.doTask (seq k) (enumT k)).val = _
+      change (H.doTask hEsc (seq k) (enumT k)).val = _
       rw [hk]; simp only [doTask, ht, ↓reduceDIte, exists_and_left]
     obtain ⟨z, _, hdom, hval⟩ := hstep.choose_spec
     refine ⟨z, fun t htT ↦ ?_⟩
@@ -952,16 +917,16 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
     rw [hc_eq (k + 1) _ (hseq ▸ hz), hc_eq (k + 1) _ (hseq ▸ hx),
       hc_eq (k + 1) _ (hseq ▸ hy), hseq]
     exact hval t htT
-  have hclose_wit := H.exists_paint_close enumT henumT seq (fun _ ↦ rfl) hmono c hc_eq hdom_all
+  have hclose_wit := H.exists_paint_close hEsc enumT henumT seq (fun _ ↦ rfl) hmono c hc_eq hdom_all
   have hdis_ex : ∀ D : Finset H.G, ∃ a b : H.G,
       (∀ t : H.G, t * a = a * t ∧ t * b = b * t) ∧
       (∀ d ∈ D, c (a * d) = c d ∧ c (b * d) = c d) ∧
       c (a * b) = {1} := by
     intro D
     obtain ⟨k, _, hk⟩ := henumT (Task.discont D) 0
-    have hstep := H.step_discont (seq k) D
+    have hstep := H.step_discont hEsc (seq k) D
     have hseq : seq (k + 1) = hstep.choose := by
-      change (H.doTask (seq k) (enumT k)).val = _
+      change (H.doTask hEsc (seq k) (enumT k)).val = _
       rw [hk]; simp only [doTask]
     obtain ⟨a, b, _, ha_c, hb_c, hDeq, hab_dom, hab_val⟩ := hstep.choose_spec
     refine ⟨a, b, fun t ↦ ⟨ha_c t, hb_c t⟩, fun d hdD ↦ ?_, ?_⟩
@@ -979,7 +944,7 @@ private theorem exists_paint (H : RegularGraphData) : Nonempty (H.Paint) := by
     obtain ⟨k, _, hk⟩ := henumT (Task.kill i T) 0
     have hstep := H.step_kill (seq k) i T
     have hseq : seq (k + 1) = hstep.choose := by
-      change (H.doTask (seq k) (enumT k)).val = _
+      change (H.doTask hEsc (seq k) (enumT k)).val = _
       rw [hk]; simp only [doTask]
     obtain ⟨w, _, hTsub, hCatch⟩ := hstep.choose_spec
     refine ⟨w, fun t htT ↦ ?_, fun f hf ↦ ?_⟩
@@ -1390,6 +1355,12 @@ private theorem exists_thin_realizes :
 end Paint
 end RegularGraphData
 
+end TopologyByExample.OpenProblems.Solutions.Cayley
+
+open TopologyByExample.OpenProblems.Solutions.Cayley
+
+namespace TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillThin
+
 /-! ### Part 3: Product splitting & `-COG` engine for `VanMill.Carrier × (H.G, τ)` -/
 
 section VanMillProdThin
@@ -1715,305 +1686,33 @@ private theorem vmProd_thin_bihom_iff {H : RegularGraphData} {P : H.Paint}
 
 end VanMillProdThin
 
-/-! ### Part 4: Instantiation 1 — `Multiplicative ℤ` (`TBE-OP-6203`) -/
-
-section InstInt
-
-private abbrev IntG : Type := Multiplicative ℤ
-
-private instance : Countable IntG := inferInstanceAs (Countable ℤ)
-private instance : Infinite IntG := inferInstanceAs (Infinite ℤ)
-
-private def intIsGen (g : IntG) : Prop :=
-  Multiplicative.toAdd g = 1 ∨ Multiplicative.toAdd g = -1
-
-private theorem int_aut_dichotomy (f : IntG ≃ IntG)
-    (hE : ∀ x y : IntG, intIsGen ((f x)⁻¹ * f y) ↔ intIsGen (x⁻¹ * y))
-    (h1 : f 1 = 1) :
-    f = Equiv.refl IntG ∨ ∀ x : IntG, Multiplicative.toAdd (f x) = -(Multiplicative.toAdd x) := by
-  have hstep : ∀ x y : IntG,
-      (Multiplicative.toAdd (f y) = Multiplicative.toAdd (f x) + 1 ∨
-        Multiplicative.toAdd (f y) = Multiplicative.toAdd (f x) - 1) ↔
-      (Multiplicative.toAdd y = Multiplicative.toAdd x + 1 ∨
-        Multiplicative.toAdd y = Multiplicative.toAdd x - 1) := by
-    intro x y
-    have h := hE x y
-    simp only [intIsGen, toAdd_mul, toAdd_inv] at h
-    constructor <;> intro hm
-    · rcases h.mp (by omega) with h' | h' <;> omega
-    · rcases h.mpr (by omega) with h' | h' <;> omega
-  have hf0 : Multiplicative.toAdd (f (Multiplicative.ofAdd 0)) = 0 := by
-    change Multiplicative.toAdd (f 1) = 0; rw [h1]; rfl
-  have hf1_or : Multiplicative.toAdd (f (Multiplicative.ofAdd 1)) = 1 ∨
-      Multiplicative.toAdd (f (Multiplicative.ofAdd 1)) = -1 := by
-    have h := (hstep (Multiplicative.ofAdd 0) (Multiplicative.ofAdd 1)).mpr (Or.inl (by simp))
-    rw [hf0] at h
-    rcases h with h | h <;> [left; right] <;> omega
-  have hbranch : ∀ s : ℤ, (s = 1 ∨ s = -1) →
-      Multiplicative.toAdd (f (Multiplicative.ofAdd 1)) = s →
-      ∀ x : IntG, Multiplicative.toAdd (f x) = s * Multiplicative.toAdd x := by
-    intro s hs h1s
-    have hnat : ∀ n : ℕ, Multiplicative.toAdd (f (Multiplicative.ofAdd (n : ℤ))) = s * n := by
-      intro n
-      induction n using Nat.strong_induction_on with
-      | ind n ih =>
-        match n with
-        | 0 => simpa only [CharP.cast_eq_zero, ofAdd_zero, mul_zero, toAdd_eq_zero] using hf0
-        | 1 => simpa only [Nat.cast_one, mul_one] using h1s
-        | k + 2 =>
-          have hk1 := ih (k + 1) (by omega)
-          have hk0 := ih k (by omega)
-          have hadj := (hstep (Multiplicative.ofAdd ((k + 1 : ℕ) : ℤ))
-            (Multiplicative.ofAdd ((k + 2 : ℕ) : ℤ))).mpr (Or.inl (by
-              simp only [toAdd_ofAdd]; push_cast; omega))
-          rw [hk1] at hadj
-          have hne : f (Multiplicative.ofAdd ((k + 2 : ℕ) : ℤ)) ≠
-              f (Multiplicative.ofAdd (k : ℤ)) := by
-            intro heq
-            have := f.injective heq
-            have h0 := congrArg Multiplicative.toAdd this
-            simp only [toAdd_ofAdd] at h0
-            omega
-          have hne' : Multiplicative.toAdd (f (Multiplicative.ofAdd ((k + 2 : ℕ) : ℤ))) ≠
-              s * k := by
-            intro heq
-            apply hne
-            apply Multiplicative.toAdd.injective
-            rw [heq, hk0]
-          rcases hs with rfl | rfl <;> rcases hadj with h | h <;> push_cast at * <;> omega
-    have hneg1 : Multiplicative.toAdd (f (Multiplicative.ofAdd (-1))) = -s := by
-      have hadj := (hstep (Multiplicative.ofAdd 0) (Multiplicative.ofAdd (-1))).mpr
-        (Or.inr (by simp))
-      rw [hf0] at hadj
-      have hne : Multiplicative.toAdd (f (Multiplicative.ofAdd (-1))) ≠ s := by
-        intro heq
-        have hfeq : f (Multiplicative.ofAdd (-1)) = f (Multiplicative.ofAdd 1) :=
-          Multiplicative.toAdd.injective (heq.trans h1s.symm)
-        have h0 := congrArg Multiplicative.toAdd (f.injective hfeq)
-        simp only [Int.reduceNeg, ofAdd_neg, toAdd_inv, toAdd_ofAdd, reduceCtorEq] at h0
-      rcases hs with rfl | rfl <;> rcases hadj with h | h <;> omega
-    have hneg : ∀ n : ℕ, Multiplicative.toAdd (f (Multiplicative.ofAdd (-(n : ℤ)))) = -(s * n) := by
-      intro n
-      induction n using Nat.strong_induction_on with
-      | ind n ih =>
-        match n with
-        | 0 => simpa only [CharP.cast_eq_zero, neg_zero, ofAdd_zero, mul_zero,
-            toAdd_eq_zero] using hf0
-        | 1 => simpa only [Nat.cast_one, Int.reduceNeg, ofAdd_neg, mul_one] using hneg1
-        | k + 2 =>
-          have hk1 := ih (k + 1) (by omega)
-          have hk0 := ih k (by omega)
-          have hadj := (hstep (Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ)))
-            (Multiplicative.ofAdd (-((k + 2 : ℕ) : ℤ)))).mpr (Or.inr (by
-              simp only [toAdd_ofAdd]; push_cast; omega))
-          rw [hk1] at hadj
-          have hne : Multiplicative.toAdd (f (Multiplicative.ofAdd (-((k + 2 : ℕ) : ℤ)))) ≠
-              -(s * k) := by
-            intro heq
-            have hfeq : f (Multiplicative.ofAdd (-((k + 2 : ℕ) : ℤ))) =
-                f (Multiplicative.ofAdd (-(k : ℤ))) :=
-              Multiplicative.toAdd.injective (heq.trans hk0.symm)
-            have h0 := congrArg Multiplicative.toAdd (f.injective hfeq)
-            simp only [toAdd_ofAdd] at h0
-            omega
-          rcases hs with rfl | rfl <;> rcases hadj with h | h <;> push_cast at * <;> omega
-    intro x
-    obtain ⟨m, hm | hm⟩ := Int.eq_nat_or_neg (Multiplicative.toAdd x)
-    · have hx : x = Multiplicative.ofAdd (m : ℤ) := Multiplicative.toAdd.injective (by
-        simp only [hm, toAdd_ofAdd])
-      rw [hx]; simpa only [toAdd_ofAdd] using hnat m
-    · have hx : x = Multiplicative.ofAdd (-(m : ℤ)) := Multiplicative.toAdd.injective (by
-        simp only [hm, ofAdd_neg, toAdd_inv, toAdd_ofAdd])
-      rw [hx]; simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd, mul_neg] using hneg m
-  rcases hf1_or with h | h
-  · left
-    ext x
-    have := hbranch 1 (Or.inl rfl) h x
-    simpa only [Equiv.refl_apply, EmbeddingLike.apply_eq_iff_eq, one_mul] using this
-  · right
-    intro x
-    have := hbranch (-1) (Or.inr rfl) h x
-    simpa only [Int.reduceNeg, neg_mul, one_mul] using this
-
-private def intGraphData : RegularGraphData where
-  G := IntG
-  instGroup := inferInstance
-  instDecEq := inferInstance
-  instCount := inferInstance
-  instInf := inferInstance
-  IsGen := intIsGen
-  one_not_gen := by simp only [intIsGen, toAdd_one, zero_ne_one, Int.reduceNeg, zero_eq_neg,
-      one_ne_zero, or_self, not_false_eq_true]
-  gen_inv := fun g hg ↦ by
-    rcases hg with h | h <;> [right; left] <;> simp [toAdd_inv, h]
-  gen_conj := fun g p ↦ by simp only [intIsGen, inv_mul_cancel_comm, Int.reduceNeg]
-  connected := fun P hP x y ↦ by
-    have hstep : ∀ n : ℤ, P (Multiplicative.ofAdd n) ↔ P (Multiplicative.ofAdd 0) := by
-      have hpos : ∀ k : ℕ, P (Multiplicative.ofAdd (k : ℤ)) ↔ P (Multiplicative.ofAdd 0) := by
-        intro k
-        induction k with
-        | zero => rfl
-        | succ k ih =>
-          have he : intIsGen ((Multiplicative.ofAdd (k : ℤ))⁻¹ *
-              Multiplicative.ofAdd ((k + 1 : ℕ) : ℤ)) := by
-            left; simp only [Nat.cast_add, Nat.cast_one, ofAdd_add, inv_mul_cancel_left,
-                toAdd_ofAdd]
-          exact (hP _ _ he).symm.trans ih
-      have hneg : ∀ k : ℕ, P (Multiplicative.ofAdd (-(k : ℤ))) ↔ P (Multiplicative.ofAdd 0) := by
-        intro k
-        induction k with
-        | zero => rfl
-        | succ k ih =>
-          have he : intIsGen ((Multiplicative.ofAdd (-(k : ℤ)))⁻¹ *
-              Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ))) := by
-            right; simp only [ofAdd_neg, inv_inv, Nat.cast_add, Nat.cast_one, neg_add_rev,
-                Int.reduceNeg, ofAdd_add, mul_inv_cancel_comm_assoc, toAdd_inv, toAdd_ofAdd]
-          exact (hP _ _ he).symm.trans ih
-      intro n
-      obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
-      · exact hpos k
-      · exact hneg k
-    have hx : x = Multiplicative.ofAdd (Multiplicative.toAdd x) := (ofAdd_toAdd x).symm
-    have hy : y = Multiplicative.ofAdd (Multiplicative.toAdd y) := (ofAdd_toAdd y).symm
-    rw [hx, hy]
-    exact (hstep _).trans (hstep _).symm
-  Reserved := ∅
-  one_not_reserved := Set.notMem_empty _
-  avoid_pair := fun D x y ↦ by
-    let B : ℤ := (D.sup (fun d ↦ (Multiplicative.toAdd d).natAbs) : ℕ) +
-      (Multiplicative.toAdd x).natAbs + (Multiplicative.toAdd y).natAbs + 5
-    refine ⟨Multiplicative.ofAdd B, ?_, ?_, Set.notMem_empty _, Set.notMem_empty _, ?_, ?_⟩
-    · intro hm
-      have hle := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have h1 : Multiplicative.toAdd (Multiplicative.ofAdd B * x) = B + Multiplicative.toAdd x := by
-        simp only [toAdd_mul, toAdd_ofAdd]
-      omega
-    · intro hm
-      have hle := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have h1 : Multiplicative.toAdd (Multiplicative.ofAdd B * y) = B + Multiplicative.toAdd y := by
-        simp only [toAdd_mul, toAdd_ofAdd]
-      omega
-    · intro d hd hg
-      have hle := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hd
-      rcases hg with h | h <;> simp only [toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · intro d hd hg
-      have hle := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hd
-      rcases hg with h | h <;> simp only [toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-  avoid_pt := fun D T ↦ by
-    let B : ℤ := (D.sup (fun d ↦ (Multiplicative.toAdd d).natAbs) : ℕ) +
-      (T.sup (fun t ↦ (Multiplicative.toAdd t).natAbs) : ℕ) + 5
-    refine ⟨Multiplicative.ofAdd B, ?_, fun _ _ ↦ Set.notMem_empty _, ?_⟩
-    · intro t ht hm
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * Multiplicative.ofAdd B) = Multiplicative.toAdd t + B := by
-        simp only [toAdd_mul, toAdd_ofAdd]
-      omega
-    · intro t ht d hd hg
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hd
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      rcases hg with h | h <;> simp only [toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-
-  discont_step := fun D ↦ by
-    let M : ℕ := D.sup (fun d ↦ (Multiplicative.toAdd d).natAbs)
-    let B : ℤ := 4 * (M : ℤ) + 20
-    let a : IntG := Multiplicative.ofAdd B
-    let b : IntG := Multiplicative.ofAdd (10 * B)
-    refine ⟨a, b, fun t ↦ mul_comm t a, fun t ↦ mul_comm t b, ?_, Set.notMem_empty _, ?_, ?_⟩
-    · intro hm
-      have hle := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have h1 : Multiplicative.toAdd (a * b) = 11 * B := by simp [a, b, toAdd_mul]; ring
-      omega
-    · intro d hd
-      have hle := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) hd
-      refine ⟨?_, ?_, Set.notMem_empty _, Set.notMem_empty _, ?_, ?_, ?_⟩
-      · intro hm
-        have hle2 := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) hm
-        have h1 : Multiplicative.toAdd (a * d) = B + Multiplicative.toAdd d := by
-          simp only [toAdd_mul, toAdd_ofAdd, a]
-        omega
-      · intro hm
-        have hle2 := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) hm
-        have h1 : Multiplicative.toAdd (b * d) = 10 * B + Multiplicative.toAdd d := by
-          simp only [toAdd_mul, toAdd_ofAdd, b]
-        omega
-      · intro heq
-        have h0 := congrArg Multiplicative.toAdd heq
-        simp only [a, b, toAdd_mul, toAdd_ofAdd] at h0; omega
-      · intro heq
-        have h0 := congrArg Multiplicative.toAdd heq
-        simp only [a, b, toAdd_mul, toAdd_ofAdd] at h0; omega
-      · rintro (h | h) <;> simp only [a, b, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · intro d₁ hd₁ d₂ hd₂
-      have hle1 := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) hd₁
-      have hle2 := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) hd₂
-      refine ⟨?_, ?_, ?_, ?_⟩
-      · intro heq
-        have h0 := congrArg Multiplicative.toAdd heq
-        simp only [a, b, toAdd_mul, toAdd_ofAdd] at h0; omega
-      · rintro (h | h) <;> simp only [a, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-      · rintro (h | h) <;> simp only [b, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-      · rintro (h | h) <;> simp only [a, b, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-
-  KillIdx := Unit
-  instCountKill := inferInstance
-  Kills := fun _ f ↦ ∀ x : IntG, Multiplicative.toAdd (f x) = -(Multiplicative.toAdd x)
-  catch_all := fun f hE h1 hne ↦ by
-    rcases int_aut_dichotomy f hE h1 with rfl | hneg
-    · exact (hne rfl).elim
-    · exact ⟨(), hneg⟩
-  kill_step := fun _ D T ↦ by
-    let B : ℤ := (D.sup (fun d ↦ (Multiplicative.toAdd d).natAbs) : ℕ) +
-      (T.sup (fun t ↦ (Multiplicative.toAdd t).natAbs) : ℕ) + 5
-    refine ⟨Multiplicative.ofAdd B, {Multiplicative.ofAdd (-B)}, ?_,
-      fun _ _ ↦ Set.notMem_empty _, ?_, ?_, ?_, ?_⟩
-    · intro t ht hm
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * Multiplicative.ofAdd B) = Multiplicative.toAdd t + B := by
-        simp only [toAdd_mul, toAdd_ofAdd]
-      omega
-    · intro t ht d hd hg
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hd
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      rcases hg with h | h <;> simp only [toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · intro v hv hm
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have h1 : (Multiplicative.toAdd (Multiplicative.ofAdd (-B))).natAbs = B.natAbs := by simp
-      omega
-    · intro v hv t ht hvt
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      have h1 := congrArg Multiplicative.toAdd hvt
-      simp only [toAdd_mul, toAdd_ofAdd] at h1
-      omega
-    · intro f hf
-      rw [Finset.mem_singleton]
-      apply Multiplicative.toAdd.injective
-      simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd] using hf (Multiplicative.ofAdd B)
-
+/-! ### Groups with an integer factor -/
 
 /-- `TBE-OP-6203`: Noncompact nonmetrizable Hausdorff uniquely homogeneous space with uncountable
 abelian nontorsion non-COG homeomorphism group and not CDH, via `VanMill.Carrier × (ℤ, τ_thin)`.
 -/
 public theorem tbe_op_6203 : HomeomorphismProfile00010010011100001101000 := by
-  obtain ⟨P⟩ := intGraphData.exists_paint
+  obtain ⟨H, hEsc, hab, htor⟩ := exists_integer_graph
+  obtain ⟨P⟩ := H.exists_paint hEsc
   obtain ⟨τ, hR, hUH, hNotCpt, hT2, hNotMetr, hNotCntH, hNotCOG, hNotCDH⟩ :=
     vmProd_thin_core_props P
   let _ := τ
-  have hAb : AbelianHomeomorphismGroup (VM × intGraphData.G) :=
-    (vmProd_thin_abelian_iff hR).mpr fun a b ↦ mul_comm (G := IntG) a b
-  have hNotTor : ¬TorsionHomeomorphismGroup (VM × intGraphData.G) := by
-    intro htor
-    obtain ⟨n, hn, heq⟩ := (vmProd_thin_torsion_iff hR).mp htor (Multiplicative.ofAdd (1 : ℤ))
-    have h0 := congrArg Multiplicative.toAdd (show (Multiplicative.ofAdd (1 : ℤ)) ^ n = 1 from heq)
-    simp only [toAdd_pow, toAdd_ofAdd, toAdd_one, nsmul_eq_mul, mul_one] at h0
-    omega
-  exact ⟨VM × intGraphData.G, inferInstance, hUH, hNotCpt, hT2, hNotMetr, hNotCntH,
-    hAb, hNotTor, hNotCOG, hNotCDH⟩
+  exact ⟨VM × H.G, inferInstance, hUH, hNotCpt, hT2, hNotMetr, hNotCntH,
+    (vmProd_thin_abelian_iff hR).mpr hab, (vmProd_thin_torsion_iff hR).not.mpr htor,
+    hNotCOG, hNotCDH⟩
 
-end InstInt
+/-- `TBE-OP-6171`: Noncompact nonmetrizable Hausdorff uniquely homogeneous space with uncountable
+nonabelian nontorsion non-COG homeomorphism group and not CDH, via
+`VanMill.Carrier × (Equiv.Perm (Fin 3) × ℤ, τ_thin)`. -/
+public theorem tbe_op_6171 : HomeomorphismProfile00000010011100001101000 := by
+  obtain ⟨H, hEsc, hab, htor⟩ := exists_perm_integer_graph
+  obtain ⟨P⟩ := H.exists_paint hEsc
+  obtain ⟨τ, hR, hUH, hNotCpt, hT2, hNotMetr, hNotCntH, hNotCOG, hNotCDH⟩ :=
+    vmProd_thin_core_props P
+  let _ := τ
+  exact ⟨VM × H.G, inferInstance, hUH, hNotCpt, hT2, hNotMetr, hNotCntH,
+    (vmProd_thin_abelian_iff hR).not.mpr hab, (vmProd_thin_torsion_iff hR).not.mpr htor,
+    hNotCOG, hNotCDH⟩
 
 /-! ### Part 5: Explicit triangle-free tree on `ℕ` with degree `5 * n + 10` -/
 
@@ -3570,7 +3269,6 @@ private def z3GraphData : RegularGraphData where
       rw [heq] at hg
       exact absurd ((z3_fresh_support_ge_three hlt).trans (z3IsGenA_support_le_two hg)) (by omega)
 
-  discont_step := z3_discont_step
   KillIdx := Unit
   instCountKill := inferInstance
   Kills := fun _ f ↦ ∀ x : Z3G, Multiplicative.toAdd (f x) = -(Multiplicative.toAdd x)
@@ -3646,7 +3344,7 @@ private theorem z3G_pow_three (g : Z3G) : g ^ 3 = 1 :=
 abelian torsion (not bihomogeneous) non-COG homeomorphism group and not CDH, via
 `VanMill.Carrier × (ℕ →₀ ZMod 3, τ_thin)`. -/
 public theorem tbe_op_6215 : HomeomorphismProfile00011010011100001101000 := by
-  obtain ⟨P⟩ := z3GraphData.exists_paint
+  obtain ⟨P⟩ := z3GraphData.exists_paint z3_discont_step
   obtain ⟨τ, hR, hUH, hNotCpt, hT2, hNotMetr, hNotCntH, hNotCOG, hNotCDH⟩ :=
     vmProd_thin_core_props P
   let _ := τ
@@ -3670,53 +3368,11 @@ end InstZ3
 
 section InstS3Z2
 
-private abbrev S3 : Type := Equiv.Perm (Fin 3)
+open TopologyByExample.OpenProblems.Solutions.AgyHomeoContactGroups
+
 private abbrev S3Z2G : Type := S3 × Z2G
 
-private def isTransp (σ : S3) : Prop :=
-  σ ≠ 1 ∧ σ * σ = 1
-
-private instance (σ : S3) : Decidable (isTransp σ) := by
-  unfold isTransp; infer_instance
-
-private theorem isTransp_conj (σ τ : S3) : isTransp (τ⁻¹ * σ * τ) ↔ isTransp σ := by
-  decide +revert
-
-private theorem isTransp_mul_not_transp {σ τ : S3} (hσ : isTransp σ) (hτ : isTransp τ) :
-    ¬isTransp (σ * τ) := by
-  revert σ τ; decide
-
-private theorem s3_order_div_6 (σ : S3) : σ ^ 6 = 1 := by
-  revert σ; decide
-
-private theorem s3_nonabelian : ∃ σ τ : S3, σ * τ ≠ τ * σ :=
-  ⟨Equiv.swap 0 1, Equiv.swap 0 2, by decide⟩
-
-private def s3TranspSet : Finset S3 :=
-  Finset.univ.filter isTransp
-
-private theorem card_s3TranspSet : s3TranspSet.card = 3 := by decide
-
-private theorem s3_gen_by_transp (σ : S3) :
-    ∃ l : List S3, (∀ τ ∈ l, isTransp τ) ∧ l.prod = σ := by
-  let s01 : S3 := Equiv.swap 0 1
-  let s02 : S3 := Equiv.swap 0 2
-  let s12 : S3 := Equiv.swap 1 2
-  have hmem : σ = 1 ∨ σ = s01 ∨ σ = s02 ∨ σ = s12 ∨ σ = s01 * s02 ∨ σ = s02 * s01 := by
-    revert σ; decide
-  rcases hmem with rfl | rfl | rfl | rfl | rfl | rfl
-  · exact ⟨[], by simp only [List.not_mem_nil, IsEmpty.forall_iff, implies_true], rfl⟩
-  · exact ⟨[s01], by intro τ hτ; rw [List.mem_singleton.mp hτ]; decide, by simp⟩
-  · exact ⟨[s02], by intro τ hτ; rw [List.mem_singleton.mp hτ]; decide, by simp⟩
-  · exact ⟨[s12], by intro τ hτ; rw [List.mem_singleton.mp hτ]; decide, by simp⟩
-  · exact ⟨[s01, s02], fun τ hτ ↦ by
-      rcases List.mem_cons.mp hτ with rfl | hτ
-      · decide
-      · rw [List.mem_singleton.mp hτ]; decide, by simp⟩
-  · exact ⟨[s02, s01], fun τ hτ ↦ by
-      rcases List.mem_cons.mp hτ with rfl | hτ
-      · decide
-      · rw [List.mem_singleton.mp hτ]; decide, by simp⟩
+private theorem card_s3TranspSet : s3TranspSet.card = 3 := isTransp_card
 
 private theorem z2_not_gen_add_12 {a b : ℕ} (ha : a = 1 ∨ a = 2) (hb : b = 1 ∨ b = 2) :
     ¬z2IsGenA (z2e a + z2e b) := by
@@ -3745,7 +3401,7 @@ private theorem z2_not_gen_add_12 {a b : ℕ} (ha : a = 1 ∨ a = 2) (hb : b = 1
 
 private def s3z2IsGen (p : S3Z2G) : Prop :=
   (p.1 = 1 ∧ z2IsGenA (Multiplicative.toAdd p.2)) ∨
-  (isTransp p.1 ∧ (Multiplicative.toAdd p.2 = 0 ∨
+  (IsTransp p.1 ∧ (Multiplicative.toAdd p.2 = 0 ∨
     Multiplicative.toAdd p.2 = z2e 1 ∨ Multiplicative.toAdd p.2 = z2e 2))
 
 private theorem s3z2IsGen_inv {p : S3Z2G} (hp : s3z2IsGen p) : s3z2IsGen p⁻¹ := by
@@ -3812,7 +3468,7 @@ private theorem s3z2_cn_single_card (n : ℕ) :
       have hq2' : z2IsGenA (Multiplicative.toAdd q.2 + z2e n) := by
         rcases hq2 with ⟨_, h⟩ | ⟨ht, _⟩
         · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, toAdd_ofAdd] using h
-        · simp only [isTransp, Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, mul_one, ne_eq,
+        · simp only [IsTransp, Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, mul_one, ne_eq,
             not_true_eq_false, and_true] at ht
       have hmem : Multiplicative.toAdd q.2 ∈
           ((treeNbrs n).image z2e ∪ (treeNbrs n).image (fun m ↦ z2e n + z2e m) : Finset Z2A) := by
@@ -3855,7 +3511,7 @@ private theorem s3z2_cn_single_card (n : ℕ) :
         s3z2IsGen (q⁻¹ * (1, Multiplicative.ofAdd (z2e n)))} ∩ (B : Set S3Z2G) ⊆ B' := by
       intro q ⟨⟨hq1, hq2⟩, hqB⟩
       obtain ⟨σ, hσ, hqσ⟩ := Finset.mem_biUnion.mp hqB
-      have ht : isTransp σ := (Finset.mem_filter.mp hσ).2
+      have ht : IsTransp σ := (Finset.mem_filter.mp hσ).2
       have hneg2 : -(Multiplicative.toAdd q.2) = Multiplicative.toAdd q.2 := by
         exact z2_neg_eq_self _
       have hq1_eq : q.1 = σ := by
@@ -3947,7 +3603,7 @@ private theorem s3z2_cn_single_card (n : ℕ) :
       _ ≤ (10 * n + 20) + 6 := by omega
       _ = 26 + 10 * n := by omega
 
-private theorem s3z2_cn_transp {σ : S3} (hσ : isTransp σ) :
+private theorem s3z2_cn_transp {σ : S3} (hσ : IsTransp σ) :
     {q : S3Z2G | s3z2IsGen q ∧ s3z2IsGen (q⁻¹ * (σ, 1))} =
       ({(1, Multiplicative.ofAdd (z2e 1)), (1, Multiplicative.ofAdd (z2e 2)),
         (σ, Multiplicative.ofAdd (z2e 1)), (σ, Multiplicative.ofAdd (z2e 2))} : Finset S3Z2G) := by
@@ -4005,7 +3661,7 @@ private theorem s3z2_cn_transp {σ : S3} (hσ : isTransp σ) :
 
 private theorem s3z2_cn_other_le_two {p : S3Z2G} (hp : s3z2IsGen p)
     (hnotSingle : ∀ n : ℕ, p ≠ (1, Multiplicative.ofAdd (z2e n)))
-    (hnotTransp : ∀ σ : S3, isTransp σ → p ≠ (σ, 1)) :
+    (hnotTransp : ∀ σ : S3, IsTransp σ → p ≠ (σ, 1)) :
     ({q : S3Z2G | s3z2IsGen q ∧ s3z2IsGen (q⁻¹ * p)}).ncard ≤ 2 := by
   have hneg2 : ∀ v : Z2A, -v = v := fun v ↦ by
     exact z2_neg_eq_self _
@@ -4021,7 +3677,7 @@ private theorem s3z2_cn_other_le_two {p : S3Z2G} (hp : s3z2IsGen p)
         · have hq2' : z2IsGenA (Multiplicative.toAdd q.2 + (z2e i + z2e j)) := by
             rcases hq2 with ⟨_, h⟩ | ⟨ht2, _⟩
             · simpa only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, hneg2, hij'] using h
-            · simp only [isTransp, Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, hp1, mul_one, ne_eq,
+            · simp only [IsTransp, Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, hp1, mul_one, ne_eq,
                 not_true_eq_false, and_true] at ht2
           have hmem : Multiplicative.toAdd q.2 ∈ ({z2e i, z2e j} : Finset Z2A) := by
             rw [← Finset.mem_coe, ← z2_cn_pair hij]
@@ -4178,7 +3834,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
       have : n = m := by omega
       rw [this]
     · push Not at hS
-      by_cases hT : ∃ σ : S3, isTransp σ ∧ g (1, Multiplicative.ofAdd (z2e n)) = (σ, 1)
+      by_cases hT : ∃ σ : S3, IsTransp σ ∧ g (1, Multiplicative.ofAdd (z2e n)) = (σ, 1)
       · obtain ⟨σ, hσ, hm⟩ := hT
         rw [hm, s3z2_cn_transp hσ, Set.ncard_coe_finset] at hcard_eq
         have hle4 : ({(1, Multiplicative.ofAdd (z2e 1)), (1, Multiplicative.ofAdd (z2e 2)),
@@ -4193,7 +3849,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
         omega
   have htransp_at : ∀ (g : S3Z2G ≃ S3Z2G),
       (∀ x y : S3Z2G, s3z2IsGen ((g x)⁻¹ * g y) ↔ s3z2IsGen (x⁻¹ * y)) →
-      g 1 = 1 → ∀ σ : S3, isTransp σ → ∃ τ : S3, isTransp τ ∧ g (σ, 1) = (τ, 1) := by
+      g 1 = 1 → ∀ σ : S3, IsTransp σ → ∃ τ : S3, IsTransp τ ∧ g (σ, 1) = (τ, 1) := by
     intro g hgE hg1 σ hσ
     have hgen : s3z2IsGen (g (σ, 1)) := by
       have := (hgE 1 (σ, 1)).mpr (by
@@ -4221,7 +3877,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
       · simp only [Finset.mem_insert, Prod.mk.injEq, h12, and_false, hσ.1.symm, and_true,
           Finset.mem_singleton, and_self, or_self, not_false_eq_true]
     rw [s3z2_cn_transp hσ, Set.ncard_coe_finset, h4] at hcard_eq
-    by_cases hT : ∃ τ : S3, isTransp τ ∧ g (σ, 1) = (τ, 1)
+    by_cases hT : ∃ τ : S3, IsTransp τ ∧ g (σ, 1) = (τ, 1)
     · exact hT
     · push Not at hT
       by_cases hS : ∃ m : ℕ, g (σ, 1) = (1, Multiplicative.ofAdd (z2e m))
@@ -4274,7 +3930,7 @@ private theorem s3z2_aut_classify (f : S3Z2G ≃ S3Z2G)
             Finsupp.coe_add, Pi.add_apply, ofAdd_add]
     simpa only [ofAdd_toAdd] using hA (Multiplicative.toAdd v)
   have hs3_pres : ∀ σ : S3, (f (σ, 1)).2 = 1 := by
-    have hstep_t : ∀ (σ τ : S3), isTransp τ → (f (σ, 1)).2 = 1 → (f (σ * τ, 1)).2 = 1 := by
+    have hstep_t : ∀ (σ τ : S3), IsTransp τ → (f (σ, 1)).2 = 1 → (f (σ * τ, 1)).2 = 1 := by
       intro σ τ hτ hσ2
       let gx : S3Z2G ≃ S3Z2G :=
         (Equiv.mulLeft (σ, 1)).trans (f.trans (Equiv.mulLeft (f (σ, 1))⁻¹))
@@ -4613,7 +4269,6 @@ private def s3z2GraphData : RegularGraphData where
       rw [heq] at hle2
       exact absurd ((z2_fresh_support_ge_three hlt).trans hle2) (by omega)
 
-  discont_step := s3z2_discont_step
 
   KillIdx := {α : S3 ≃ S3 // α 1 = 1 ∧ α ≠ Equiv.refl S3}
   instCountKill := inferInstance
@@ -4696,15 +4351,12 @@ private def s3z2GraphData : RegularGraphData where
 nonabelian torsion non-COG homeomorphism group and not CDH, via
 `VanMill.Carrier × (Equiv.Perm (Fin 3) × (ℕ →₀ ZMod 2), τ_thin)`. -/
 public theorem tbe_op_6186 : HomeomorphismProfile00001010011100001101000 := by
-  obtain ⟨P⟩ := s3z2GraphData.exists_paint
+  obtain ⟨P⟩ := s3z2GraphData.exists_paint s3z2_discont_step
   obtain ⟨τ, hR, hUH, hNotCpt, hT2, hNotMetr, hNotCntH, hNotCOG, hNotCDH⟩ :=
     vmProd_thin_core_props P
   let _ := τ
-  have hNotAb : ¬AbelianHomeomorphismGroup (VM × s3z2GraphData.G) := by
-    intro hab
-    obtain ⟨σ, τ₀, hne⟩ := s3_nonabelian
-    have h := (vmProd_thin_abelian_iff hR).mp hab (σ, (1 : Z2G)) (τ₀, (1 : Z2G))
-    exact hne (congrArg Prod.fst h)
+  have hNotAb : ¬AbelianHomeomorphismGroup (VM × s3z2GraphData.G) :=
+    (vmProd_thin_abelian_iff hR).not.mpr (not_comm_prod Z2G)
   have hTor : TorsionHomeomorphismGroup (VM × s3z2GraphData.G) :=
     (vmProd_thin_torsion_iff hR).mpr fun ⟨σ, v⟩ ↦ ⟨6, by decide, Prod.ext (s3_order_div_6 σ) (by
       apply Multiplicative.toAdd.injective
@@ -4714,754 +4366,6 @@ public theorem tbe_op_6186 : HomeomorphismProfile00001010011100001101000 := by
     hNotAb, hTor, hNotCOG, hNotCDH⟩
 
 end InstS3Z2
-
-/-! ### Part 8: Instantiation 4 — `Equiv.Perm (Fin 3) × ℤ` (`TBE-OP-6171`) -/
-
-section InstS3Int
-
-private abbrev S3IntG : Type := S3 × IntG
-
-private instance : Countable S3IntG := inferInstance
-private instance : Infinite S3IntG :=
-  Infinite.of_injective (fun z : IntG ↦ ((1 : S3), z)) fun _ _ h ↦ congrArg Prod.snd h
-
-private def s3IntIsGen (p : S3IntG) : Prop :=
-  (p.1 = 1 ∧ (Multiplicative.toAdd p.2 = 1 ∨ Multiplicative.toAdd p.2 = -1)) ∨
-  (isTransp p.1 ∧ (Multiplicative.toAdd p.2 = 0 ∨
-    Multiplicative.toAdd p.2 = 1 ∨ Multiplicative.toAdd p.2 = -1))
-
-private theorem s3IntIsGen_inv {p : S3IntG} (hp : s3IntIsGen p) : s3IntIsGen p⁻¹ := by
-  rcases hp with ⟨h1, h2 | h2⟩ | ⟨ht, h2 | h2 | h2⟩
-  · left; exact ⟨by simp [h1], Or.inr (by simp [toAdd_inv, h2])⟩
-  · left; exact ⟨by simp [h1], Or.inl (by simp [toAdd_inv, h2])⟩
-  · right
-    have hinv : p.1⁻¹ = p.1 := inv_eq_of_mul_eq_one_right ht.2
-    exact ⟨by simpa [hinv] using ht, Or.inl (by simp [toAdd_inv, h2])⟩
-  · right
-    have hinv : p.1⁻¹ = p.1 := inv_eq_of_mul_eq_one_right ht.2
-    exact ⟨by simpa [hinv] using ht, Or.inr (Or.inr (by simp [toAdd_inv, h2]))⟩
-  · right
-    have hinv : p.1⁻¹ = p.1 := inv_eq_of_mul_eq_one_right ht.2
-    exact ⟨by simpa [hinv] using ht, Or.inr (Or.inl (by simp [toAdd_inv, h2]))⟩
-
-private theorem s3IntIsGen_conj (p q : S3IntG) : s3IntIsGen (q⁻¹ * p * q) ↔ s3IntIsGen p := by
-  have h2 : Multiplicative.toAdd (q⁻¹ * p * q).2 = Multiplicative.toAdd p.2 := by simp only [
-      Prod.snd_mul, Prod.snd_inv, inv_mul_cancel_comm]
-  have h1 : (q⁻¹ * p * q).1 = q.1⁻¹ * p.1 * q.1 := rfl
-  simp only [s3IntIsGen, h1, h2, isTransp_conj]
-  constructor <;> rintro (⟨he, hv⟩ | ⟨ht, hv⟩)
-  · left; exact ⟨by
-      have := congrArg (fun x ↦ q.1 * x * q.1⁻¹) he
-      simpa only [mul_assoc, mul_inv_cancel_left, mul_inv_cancel, mul_one] using this, hv⟩
-  · right; exact ⟨ht, hv⟩
-  · left; exact ⟨by simp only [he, mul_one, inv_mul_cancel], hv⟩
-  · right; exact ⟨ht, hv⟩
-
-private theorem s3Int_cn_zstep (s : ℤ) (hs : s = 1 ∨ s = -1) :
-    {q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (1, Multiplicative.ofAdd s))} =
-      (s3TranspSet.biUnion fun σ ↦
-        {(σ, (1 : IntG)), (σ, Multiplicative.ofAdd s)} : Finset S3IntG) := by
-  ext q
-  simp only [s3TranspSet, Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_biUnion,
-    Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
-  constructor
-  · rintro ⟨hq1, hq2⟩
-    rcases hq1 with ⟨hq1_1, hq1_2⟩ | ⟨ht, hq1_2⟩
-    · exfalso
-      rcases hq2 with ⟨_, h2⟩ | ⟨ht2, _⟩
-      · simp only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-        rcases hs with rfl | rfl <;> rcases hq1_2 with h | h <;> rcases h2 with h' | h' <;> omega
-      · exact ht2.1 (by simp only [Prod.fst_mul, Prod.fst_inv, hq1_1, inv_one, mul_one])
-    · have hqinv : q.1⁻¹ = q.1 := inv_eq_of_mul_eq_one_right ht.2
-      rcases hq2 with ⟨h1, _⟩ | ⟨_, h2⟩
-      · exfalso; exact ht.1 (by simpa only [Prod.fst_mul, Prod.fst_inv, hqinv, mul_one] using h1)
-      · simp only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-        refine ⟨q.1, ht, ?_⟩
-        rcases hs with rfl | rfl <;> rcases hq1_2 with h | h | h <;> rcases h2 with h' | h' | h'
-        all_goals try omega
-        · left; exact Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h))
-        · right; exact Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h))
-        · left; exact Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h))
-        · right; exact Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h))
-  · rintro ⟨σ, hσ, rfl | rfl⟩
-    · have hσinv : σ⁻¹ = σ := inv_eq_of_mul_eq_one_right hσ.2
-      refine ⟨Or.inr ⟨hσ, Or.inl rfl⟩, Or.inr ⟨by simpa [hσinv] using hσ, ?_⟩⟩
-      rcases hs with rfl | rfl
-      · right; left; simp only [Prod.inv_mk, inv_one, Prod.mk_mul_mk, mul_one, one_mul, toAdd_ofAdd]
-      · right; right; simp only [Prod.inv_mk, inv_one, Int.reduceNeg, ofAdd_neg, Prod.mk_mul_mk,
-          mul_one, one_mul, toAdd_inv, toAdd_ofAdd]
-    · have hσinv : σ⁻¹ = σ := inv_eq_of_mul_eq_one_right hσ.2
-      refine ⟨Or.inr ⟨hσ, ?_⟩, Or.inr ⟨by simpa [hσinv] using hσ, Or.inl (by simp)⟩⟩
-      rcases hs with rfl | rfl
-      · right; left; simp only [toAdd_ofAdd]
-      · right; right; simp only [Int.reduceNeg, ofAdd_neg, toAdd_inv, toAdd_ofAdd]
-
-private theorem s3Int_cn_zstep_card (s : ℤ) (hs : s = 1 ∨ s = -1) :
-    ({q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (1, Multiplicative.ofAdd s))}).ncard = 6 := by
-  rw [s3Int_cn_zstep s hs, Set.ncard_coe_finset]
-  have hdisj : (s3TranspSet : Set S3).PairwiseDisjoint
-      (fun σ ↦ ({(σ, (1 : IntG)), (σ, Multiplicative.ofAdd s)} : Finset S3IntG)) := by
-    intro σ₁ _ σ₂ _ hne
-    rw [Function.onFun, Finset.disjoint_left]
-    intro x hx1 hx2
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hx1 hx2
-    rcases hx1 with rfl | rfl <;> rcases hx2 with h | h <;> exact hne (congrArg Prod.fst h)
-  rw [Finset.card_biUnion hdisj]
-  have hpair : ∀ σ ∈ s3TranspSet,
-      ({(σ, (1 : IntG)), (σ, Multiplicative.ofAdd s)} : Finset S3IntG).card = 2 := fun σ _ ↦ by
-    apply Finset.card_pair
-    intro h
-    have h0 := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) h
-    simp only [toAdd_one, toAdd_ofAdd] at h0
-    rcases hs with rfl | rfl <;> omega
-  rw [Finset.sum_congr rfl hpair, Finset.sum_const, smul_eq_mul, card_s3TranspSet]
-
-private theorem s3Int_cn_transp {σ : S3} (hσ : isTransp σ) :
-    {q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (σ, 1))} =
-      ({(1, Multiplicative.ofAdd 1), (1, Multiplicative.ofAdd (-1)),
-        (σ, Multiplicative.ofAdd 1), (σ, Multiplicative.ofAdd (-1))} : Finset S3IntG) := by
-  have hσinv : σ⁻¹ = σ := inv_eq_of_mul_eq_one_right hσ.2
-  ext q
-  simp only [Set.mem_ofPred_eq, Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton]
-  constructor
-  · rintro ⟨hq1, hq2⟩
-    rcases hq1 with ⟨hq1_1, hq1_2⟩ | ⟨ht, hq1_2⟩
-    · rcases hq2 with ⟨h1, _⟩ | ⟨_, _⟩
-      · exact (hσ.1 (by simpa [hq1_1] using h1)).elim
-      · rcases hq1_2 with h | h
-        · exact Or.inl (Prod.ext hq1_1 (Multiplicative.toAdd.injective (by simpa using h)))
-        · exact Or.inr (Or.inl (Prod.ext hq1_1 (Multiplicative.toAdd.injective (by simpa using h))))
-    · have hqinv : q.1⁻¹ = q.1 := inv_eq_of_mul_eq_one_right ht.2
-      rcases hq2 with ⟨h1, h2⟩ | ⟨ht2, _⟩
-      · have hqeq : q.1 = σ := by
-          simp only [Prod.fst_mul, Prod.fst_inv, hqinv] at h1
-          calc q.1 = q.1 * (σ * σ) := by rw [hσ.2, mul_one]
-            _ = (q.1 * σ) * σ := (mul_assoc _ _ _).symm
-            _ = σ := by rw [h1, one_mul]
-        simp only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_one, add_zero] at h2
-        rcases h2 with h | h
-        · exact Or.inr (Or.inr (Or.inr (Prod.ext hqeq
-            (Multiplicative.toAdd.injective (by simp only [toAdd_ofAdd]; omega)))))
-        · exact Or.inr (Or.inr (Or.inl (Prod.ext hqeq
-            (Multiplicative.toAdd.injective (by simp only [toAdd_ofAdd]; omega)))))
-      · exfalso
-        simp only [Prod.fst_mul, Prod.fst_inv, hqinv] at ht2
-        exact isTransp_mul_not_transp ht hσ ht2
-  · rintro (rfl | rfl | rfl | rfl)
-    · exact ⟨Or.inl ⟨rfl, Or.inl rfl⟩, Or.inr ⟨by simpa using hσ, Or.inr (Or.inr (by simp))⟩⟩
-    · exact ⟨Or.inl ⟨rfl, Or.inr rfl⟩, Or.inr ⟨by simpa using hσ, Or.inr (Or.inl (by simp))⟩⟩
-    · exact ⟨Or.inr ⟨hσ, Or.inr (Or.inl rfl)⟩,
-        Or.inl ⟨by simp [hσinv, hσ.2], Or.inr (by simp)⟩⟩
-    · exact ⟨Or.inr ⟨hσ, Or.inr (Or.inr rfl)⟩,
-        Or.inl ⟨by simp [hσinv, hσ.2], Or.inl (by simp)⟩⟩
-
-private theorem s3Int_cn_transp_card {σ : S3} (hσ : isTransp σ) :
-    ({q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (σ, 1))}).ncard = 4 := by
-  rw [s3Int_cn_transp hσ, Set.ncard_coe_finset]
-  have h1m : Multiplicative.ofAdd (1 : ℤ) ≠ (Multiplicative.ofAdd (1 : ℤ))⁻¹ := fun h ↦ by
-    have h0 := congrArg Multiplicative.toAdd h; simp only [toAdd_ofAdd, toAdd_inv, Int.reduceNeg,
-        reduceCtorEq] at h0
-  rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem, Finset.card_pair]
-  · simp only [Int.reduceNeg, ofAdd_neg, ne_eq, Prod.mk.injEq, h1m, and_false, not_false_eq_true]
-  · simp only [Int.reduceNeg, ofAdd_neg, Finset.mem_insert, Prod.mk.injEq, hσ.1.symm, false_and,
-      Finset.mem_singleton, and_true, or_self, not_false_eq_true]
-  · simp only [Int.reduceNeg, ofAdd_neg, Finset.mem_insert, Prod.mk.injEq, h1m, and_false,
-      hσ.1.symm, and_true, Finset.mem_singleton, and_self, or_self, not_false_eq_true]
-
-private theorem s3Int_cn_diag_le_two {σ : S3} (hσ : isTransp σ) {s : ℤ} (hs : s = 1 ∨ s = -1) :
-    ({q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (σ, Multiplicative.ofAdd s))}).ncard ≤ 2 := by
-  have hsub : {q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * (σ, Multiplicative.ofAdd s))} ⊆
-      ({(1, Multiplicative.ofAdd s), (σ, (1 : IntG))} : Finset S3IntG) := by
-    intro q ⟨hq1, hq2⟩
-    simp only [Finset.mem_coe, Finset.mem_insert, Finset.mem_singleton]
-    rcases hq1 with ⟨hq1_1, hq1_2⟩ | ⟨ht, hq1_2⟩
-    · rcases hq2 with ⟨h1, _⟩ | ⟨_, h2⟩
-      · exact (hσ.1 (by simpa [hq1_1] using h1)).elim
-      · simp only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-        left
-        refine Prod.ext hq1_1 (Multiplicative.toAdd.injective (by
-          simp only [toAdd_ofAdd]
-          rcases hs with rfl | rfl <;> rcases hq1_2 with h | h <;>
-            rcases h2 with h' | h' | h' <;> omega))
-    · have hqinv : q.1⁻¹ = q.1 := inv_eq_of_mul_eq_one_right ht.2
-      rcases hq2 with ⟨h1, h2⟩ | ⟨ht2, _⟩
-      · have hqeq : q.1 = σ := by
-          simp only [Prod.fst_mul, Prod.fst_inv, hqinv] at h1
-          calc q.1 = q.1 * (σ * σ) := by rw [hσ.2, mul_one]
-            _ = (q.1 * σ) * σ := (mul_assoc _ _ _).symm
-            _ = σ := by rw [h1, one_mul]
-        simp only [Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-        right
-        refine Prod.ext hqeq (Multiplicative.toAdd.injective (by
-          simp only [toAdd_one]
-          rcases hs with rfl | rfl <;> rcases hq1_2 with h | h | h <;>
-            rcases h2 with h' | h' <;> omega))
-      · exfalso
-        simp only [Prod.fst_mul, Prod.fst_inv, hqinv] at ht2
-        exact isTransp_mul_not_transp ht hσ ht2
-  calc
-    _ ≤ ({(1, Multiplicative.ofAdd s), (σ, (1 : IntG))} : Finset S3IntG).card := by
-      rw [← Set.ncard_coe_finset]
-      exact Set.ncard_le_ncard hsub (Finset.finite_toSet _)
-    _ ≤ 2 := (Finset.card_insert_le _ _).trans (by simp)
-
-private theorem s3Int_aut_preserves_types (g : S3IntG ≃ S3IntG)
-    (hgE : ∀ x y : S3IntG, s3IntIsGen ((g x)⁻¹ * g y) ↔ s3IntIsGen (x⁻¹ * y))
-    (hg1 : g 1 = 1) :
-    (∀ s : ℤ, (s = 1 ∨ s = -1) →
-      g (1, Multiplicative.ofAdd s) = (1, Multiplicative.ofAdd 1) ∨
-      g (1, Multiplicative.ofAdd s) = (1, Multiplicative.ofAdd (-1))) ∧
-    (∀ σ : S3, isTransp σ → ∃ τ : S3, isTransp τ ∧ g (σ, 1) = (τ, 1)) := by
-  have hbij_gen : ∀ p : S3IntG,
-      ({q : S3IntG | s3IntIsGen q ∧ s3IntIsGen (q⁻¹ * p)}).ncard =
-      ({r : S3IntG | s3IntIsGen r ∧ s3IntIsGen (r⁻¹ * g p)}).ncard := fun p ↦ by
-    apply Set.BijOn.ncard_eq
-    refine ⟨fun q ⟨hq1, hq2⟩ ↦ ⟨by
-      have := (hgE 1 q).mpr (by simpa using hq1); simpa [hg1] using this,
-      (hgE q p).mpr hq2⟩, g.injective.injOn, fun r ⟨hr1, hr2⟩ ↦ ?_⟩
-    refine ⟨g.symm r, ⟨?_, ?_⟩, g.apply_symm_apply r⟩
-    · have := (hgE 1 (g.symm r)).mp (by simpa [hg1] using hr1); simpa using this
-    · exact (hgE (g.symm r) p).mp (by simpa only [Equiv.apply_symm_apply] using hr2)
-  constructor
-  · intro s hs
-    have hgen : s3IntIsGen (g (1, Multiplicative.ofAdd s)) := by
-      have := (hgE 1 (1, Multiplicative.ofAdd s)).mpr (by
-        simp only [inv_one, one_mul]; exact Or.inl ⟨rfl, hs⟩)
-      simpa only [hg1, inv_one, one_mul] using this
-    have hcard := hbij_gen (1, Multiplicative.ofAdd s)
-    rw [s3Int_cn_zstep_card s hs] at hcard
-    rcases hgen with ⟨h1, h2 | h2⟩ | ⟨ht, h2 | h2 | h2⟩
-    · left; exact Prod.ext h1 (Multiplicative.toAdd.injective (by simpa using h2))
-    · right; exact Prod.ext h1 (Multiplicative.toAdd.injective (by simpa using h2))
-    · exfalso
-      have heq : g (1, Multiplicative.ofAdd s) = ((g (1, Multiplicative.ofAdd s)).1, 1) :=
-        Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h2))
-      rw [heq, s3Int_cn_transp_card ht] at hcard; omega
-    · exfalso
-      have heq : g (1, Multiplicative.ofAdd s) =
-          ((g (1, Multiplicative.ofAdd s)).1, Multiplicative.ofAdd 1) :=
-        Prod.ext rfl (Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using h2))
-      have hle := s3Int_cn_diag_le_two ht (Or.inl rfl)
-      rw [heq] at hcard; omega
-    · exfalso
-      have heq : g (1, Multiplicative.ofAdd s) =
-          ((g (1, Multiplicative.ofAdd s)).1, Multiplicative.ofAdd (-1)) :=
-        Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h2))
-      have hle := s3Int_cn_diag_le_two ht (Or.inr rfl)
-      rw [heq] at hcard; omega
-  · intro σ hσ
-    have hgen : s3IntIsGen (g (σ, 1)) := by
-      have := (hgE 1 (σ, 1)).mpr (by
-        simp only [inv_one, one_mul]; exact Or.inr ⟨hσ, Or.inl rfl⟩)
-      simpa only [hg1, inv_one, one_mul] using this
-    have hcard := hbij_gen (σ, 1)
-    rw [s3Int_cn_transp_card hσ] at hcard
-    rcases hgen with ⟨h1, h2 | h2⟩ | ⟨ht, h2 | h2 | h2⟩
-    · exfalso
-      have heq : g (σ, 1) = (1, Multiplicative.ofAdd 1) :=
-        Prod.ext h1 (Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using h2))
-      rw [heq, s3Int_cn_zstep_card 1 (Or.inl rfl)] at hcard; omega
-    · exfalso
-      have heq : g (σ, 1) = (1, Multiplicative.ofAdd (-1)) :=
-        Prod.ext h1 (Multiplicative.toAdd.injective (by simpa using h2))
-      rw [heq, s3Int_cn_zstep_card (-1) (Or.inr rfl)] at hcard; omega
-    · exact ⟨(g (σ, 1)).1, ht, Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h2))⟩
-    · exfalso
-      have heq : g (σ, 1) = ((g (σ, 1)).1, Multiplicative.ofAdd 1) :=
-        Prod.ext rfl (Multiplicative.toAdd.injective (by simpa only [toAdd_ofAdd] using h2))
-      have hle := s3Int_cn_diag_le_two ht (Or.inl rfl)
-      rw [heq] at hcard; omega
-    · exfalso
-      have heq : g (σ, 1) = ((g (σ, 1)).1, Multiplicative.ofAdd (-1)) :=
-        Prod.ext rfl (Multiplicative.toAdd.injective (by simpa using h2))
-      have hle := s3Int_cn_diag_le_two ht (Or.inr rfl)
-      rw [heq] at hcard; omega
-
-private theorem int_inj_step_linear (gZ : IntG → IntG) (hgZ_inj : Injective gZ)
-    (hgZ0 : Multiplicative.toAdd (gZ 1) = 0)
-    (hgZ_step : ∀ z : IntG, ∀ d : ℤ, (d = 1 ∨ d = -1) →
-      Multiplicative.toAdd (gZ (z * Multiplicative.ofAdd d)) =
-        Multiplicative.toAdd (gZ z) + 1 ∨
-      Multiplicative.toAdd (gZ (z * Multiplicative.ofAdd d)) =
-        Multiplicative.toAdd (gZ z) - 1) :
-    ∃ s : ℤ, (s = 1 ∨ s = -1) ∧
-      ∀ z : IntG, Multiplicative.toAdd (gZ z) = s * Multiplicative.toAdd z := by
-  have hgZ1 : Multiplicative.toAdd (gZ (Multiplicative.ofAdd 1)) = 1 ∨
-      Multiplicative.toAdd (gZ (Multiplicative.ofAdd 1)) = -1 := by
-    have h := hgZ_step 1 1 (Or.inl rfl)
-    rw [one_mul, hgZ0] at h
-    rcases h with h | h <;> [left; right] <;> omega
-  have hbranch : ∀ s : ℤ, (s = 1 ∨ s = -1) →
-      Multiplicative.toAdd (gZ (Multiplicative.ofAdd 1)) = s →
-      ∀ z : IntG, Multiplicative.toAdd (gZ z) = s * Multiplicative.toAdd z := by
-    intro s hs h1s
-    have hnat : ∀ n : ℕ, Multiplicative.toAdd (gZ (Multiplicative.ofAdd (n : ℤ))) = s * n := by
-      intro n
-      induction n using Nat.strong_induction_on with
-      | ind n ih =>
-        match n with
-        | 0 => simpa only [CharP.cast_eq_zero, ofAdd_zero, mul_zero, toAdd_eq_zero] using hgZ0
-        | 1 => simpa only [Nat.cast_one, mul_one] using h1s
-        | k + 2 =>
-          have hk1 := ih (k + 1) (by omega)
-          have hk0 := ih k (by omega)
-          have hstep := hgZ_step (Multiplicative.ofAdd ((k + 1 : ℕ) : ℤ)) 1 (Or.inl rfl)
-          have hmul : Multiplicative.ofAdd ((k + 1 : ℕ) : ℤ) * Multiplicative.ofAdd 1 =
-              Multiplicative.ofAdd ((k + 2 : ℕ) : ℤ) :=
-            Multiplicative.toAdd.injective (by simp; omega)
-          rw [hmul, hk1] at hstep
-          have hne : Multiplicative.toAdd (gZ (Multiplicative.ofAdd ((k + 2 : ℕ) : ℤ))) ≠
-              s * k := by
-            intro heq
-            have h0 := congrArg Multiplicative.toAdd
-              (hgZ_inj (Multiplicative.toAdd.injective (heq.trans hk0.symm)))
-            simp only [toAdd_ofAdd] at h0; omega
-          rcases hs with rfl | rfl <;> rcases hstep with h | h <;> push_cast at * <;> omega
-    have hneg1 : Multiplicative.toAdd (gZ (Multiplicative.ofAdd (-1))) = -s := by
-      have hstep := hgZ_step 1 (-1) (Or.inr rfl)
-      rw [one_mul, hgZ0] at hstep
-      have hne : Multiplicative.toAdd (gZ (Multiplicative.ofAdd (-1))) ≠ s := by
-        intro heq
-        have h0 := congrArg Multiplicative.toAdd
-          (hgZ_inj (Multiplicative.toAdd.injective (heq.trans h1s.symm)))
-        simp only [Int.reduceNeg, ofAdd_neg, toAdd_inv, toAdd_ofAdd, reduceCtorEq] at h0
-      rcases hs with rfl | rfl <;> rcases hstep with h | h <;> omega
-    have hneg : ∀ n : ℕ, Multiplicative.toAdd (gZ (Multiplicative.ofAdd (-(n : ℤ)))) =
-        -(s * n) := by
-      intro n
-      induction n using Nat.strong_induction_on with
-      | ind n ih =>
-        match n with
-        | 0 => simpa only [CharP.cast_eq_zero, neg_zero, ofAdd_zero, mul_zero,
-            toAdd_eq_zero] using hgZ0
-        | 1 => simpa only [Nat.cast_one, Int.reduceNeg, ofAdd_neg, mul_one] using hneg1
-        | k + 2 =>
-          have hk1 := ih (k + 1) (by omega)
-          have hk0 := ih k (by omega)
-          have hstep := hgZ_step (Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ))) (-1) (Or.inr rfl)
-          have hmul : Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ)) * Multiplicative.ofAdd (-1) =
-              Multiplicative.ofAdd (-((k + 2 : ℕ) : ℤ)) :=
-            Multiplicative.toAdd.injective (by simp; omega)
-          rw [hmul, hk1] at hstep
-          have hne : Multiplicative.toAdd (gZ (Multiplicative.ofAdd (-((k + 2 : ℕ) : ℤ)))) ≠
-              -(s * k) := by
-            intro heq
-            have h0 := congrArg Multiplicative.toAdd
-              (hgZ_inj (Multiplicative.toAdd.injective (heq.trans hk0.symm)))
-            simp only [toAdd_ofAdd] at h0; omega
-          rcases hs with rfl | rfl <;> rcases hstep with h | h <;> push_cast at * <;> omega
-    intro z
-    obtain ⟨m, hm | hm⟩ := Int.eq_nat_or_neg (Multiplicative.toAdd z)
-    · have hz : z = Multiplicative.ofAdd (m : ℤ) := Multiplicative.toAdd.injective (by simp [hm])
-      rw [hz]; simpa only [toAdd_ofAdd] using hnat m
-    · have hz : z = Multiplicative.ofAdd (-(m : ℤ)) :=
-        Multiplicative.toAdd.injective (by simp only [hm, ofAdd_neg, toAdd_inv, toAdd_ofAdd])
-      rw [hz]; simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd, mul_neg] using hneg m
-  rcases hgZ1 with h | h
-  · exact ⟨1, Or.inl rfl, hbranch 1 (Or.inl rfl) h⟩
-  · exact ⟨-1, Or.inr rfl, hbranch (-1) (Or.inr rfl) h⟩
-
-private theorem s3Int_aut_classify (f : S3IntG ≃ S3IntG)
-    (hE : ∀ x y : S3IntG, s3IntIsGen ((f x)⁻¹ * f y) ↔ s3IntIsGen (x⁻¹ * y))
-    (h1 : f 1 = 1) :
-    ∃ (α : S3 ≃ S3) (s : Bool), α 1 = 1 ∧
-      ∀ (σ : S3) (z : IntG), f (σ, z) = (α σ, if s then z else z⁻¹) := by
-  have hshift_at : ∀ x : S3IntG,
-      (∀ s : ℤ, (s = 1 ∨ s = -1) →
-        f (x * (1, Multiplicative.ofAdd s)) = f x * (1, Multiplicative.ofAdd 1) ∨
-        f (x * (1, Multiplicative.ofAdd s)) = f x * (1, Multiplicative.ofAdd (-1))) ∧
-      (∀ σ : S3, isTransp σ → ∃ τ : S3, isTransp τ ∧ f (x * (σ, 1)) = f x * (τ, 1)) := by
-    intro x
-    let gx : S3IntG ≃ S3IntG := (Equiv.mulLeft x).trans (f.trans (Equiv.mulLeft (f x)⁻¹))
-    have hgx1 : gx 1 = 1 := by simp only [Equiv.trans_apply, Equiv.coe_mulLeft, mul_one,
-        inv_mul_cancel, gx]
-    have hgxE : ∀ u v : S3IntG, s3IntIsGen ((gx u)⁻¹ * gx v) ↔ s3IntIsGen (u⁻¹ * v) := by
-      intro u v
-      have h1' : (gx u)⁻¹ * gx v = (f (x * u))⁻¹ * f (x * v) := by
-        simp only [Equiv.trans_apply, Equiv.coe_mulLeft, mul_inv_rev, inv_inv, mul_assoc,
-            mul_inv_cancel_left, gx]
-      have h2' : (x * u)⁻¹ * (x * v) = u⁻¹ * v := by
-        rw [mul_inv_rev, mul_assoc, ← mul_assoc _ x, inv_mul_cancel, one_mul]
-      rw [h1', hE, h2']
-    obtain ⟨hz, ht⟩ := s3Int_aut_preserves_types gx hgxE hgx1
-    refine ⟨fun s hs ↦ ?_, fun σ hσ ↦ ?_⟩
-    · rcases hz s hs with h | h
-      · left; exact eq_mul_of_inv_mul_eq h
-      · right; exact eq_mul_of_inv_mul_eq h
-    · obtain ⟨τ, hτ, h⟩ := ht σ hσ
-      exact ⟨τ, hτ, eq_mul_of_inv_mul_eq h⟩
-  have hz_fiber : ∀ σ : S3, ∃ s : ℤ, (s = 1 ∨ s = -1) ∧
-      ∀ z : IntG, f (σ, z) = f (σ, 1) * (1, Multiplicative.ofAdd (s * Multiplicative.toAdd z)) := by
-    intro σ
-    have h1_eq : ∀ z : IntG, (f (σ, z)).1 = (f (σ, 1)).1 := by
-      have hstep : ∀ n : ℤ, (f (σ, Multiplicative.ofAdd n)).1 = (f (σ, 1)).1 := by
-        have hpos : ∀ k : ℕ, (f (σ, Multiplicative.ofAdd (k : ℤ))).1 = (f (σ, 1)).1 := by
-          intro k
-          induction k with
-          | zero => rfl
-          | succ k ih =>
-            have hmul : (σ, Multiplicative.ofAdd ((k + 1 : ℕ) : ℤ)) =
-                (σ, Multiplicative.ofAdd (k : ℤ)) * (1, Multiplicative.ofAdd 1) :=
-              Prod.ext (mul_one σ).symm (Multiplicative.toAdd.injective (by simp))
-            rw [hmul]
-            rcases (hshift_at _).1 1 (Or.inl rfl) with h | h <;> rw [h] <;> simp [ih]
-        have hneg : ∀ k : ℕ, (f (σ, Multiplicative.ofAdd (-(k : ℤ)))).1 = (f (σ, 1)).1 := by
-          intro k
-          induction k with
-          | zero => rfl
-          | succ k ih =>
-            have hmul : (σ, Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ))) =
-                (σ, Multiplicative.ofAdd (-(k : ℤ))) * (1, Multiplicative.ofAdd (-1)) :=
-              Prod.ext (mul_one σ).symm (Multiplicative.toAdd.injective (by
-                change -((k + 1 : ℕ) : ℤ) = -(k : ℤ) + (-1 : ℤ)
-                push_cast; omega))
-            rw [hmul]
-            rcases (hshift_at _).1 (-1) (Or.inr rfl) with h | h <;>
-              rw [h, Prod.fst_mul, mul_one, ih]
-        intro n
-        obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
-        · exact hpos k
-        · exact hneg k
-      intro z
-      simpa only [ofAdd_toAdd] using hstep (Multiplicative.toAdd z)
-    let gZ : IntG → IntG := fun z ↦ (f (σ, 1)).2⁻¹ * (f (σ, z)).2
-    have hgZ_inj : Injective gZ := fun z₁ z₂ h ↦ by
-      have h2 : (f (σ, z₁)).2 = (f (σ, z₂)).2 := mul_left_cancel h
-      have h1' : (f (σ, z₁)).1 = (f (σ, z₂)).1 := (h1_eq z₁).trans (h1_eq z₂).symm
-      exact congrArg Prod.snd (f.injective (Prod.ext h1' h2))
-    have hgZ_step : ∀ z : IntG, ∀ d : ℤ, (d = 1 ∨ d = -1) →
-        Multiplicative.toAdd (gZ (z * Multiplicative.ofAdd d)) =
-          Multiplicative.toAdd (gZ z) + 1 ∨
-        Multiplicative.toAdd (gZ (z * Multiplicative.ofAdd d)) =
-          Multiplicative.toAdd (gZ z) - 1 := fun z d hd ↦ by
-      have hmul : (σ, z * Multiplicative.ofAdd d) = (σ, z) * (1, Multiplicative.ofAdd d) :=
-        Prod.ext (mul_one σ).symm rfl
-      have h := (hshift_at (σ, z)).1 d hd
-      rw [← hmul] at h
-      rcases h with h | h
-      · left; have h2 := congrArg Prod.snd h
-        simp only [gZ, h2, Prod.snd_mul, toAdd_mul, toAdd_inv, toAdd_ofAdd]; ring
-      · right; have h2 := congrArg Prod.snd h
-        simp only [gZ, h2, Prod.snd_mul, toAdd_mul, toAdd_inv, toAdd_ofAdd]; ring
-    have hgZ0 : Multiplicative.toAdd (gZ 1) = 0 := by simp only [inv_mul_cancel, toAdd_one, gZ]
-    obtain ⟨s, hs, hgs⟩ := int_inj_step_linear gZ hgZ_inj hgZ0 hgZ_step
-    refine ⟨s, hs, fun z ↦ Prod.ext (by simp only [h1_eq z, Prod.fst_mul, mul_one]) ?_⟩
-    have h2 : (f (σ, 1)).2⁻¹ * (f (σ, z)).2 = Multiplicative.ofAdd (s * Multiplicative.toAdd z) :=
-      Multiplicative.toAdd.injective (by simpa [gZ] using hgs z)
-    exact eq_mul_of_inv_mul_eq h2
-  choose sOf hsOf_pm hsOf_eq using hz_fiber
-  have hs3_pres : ∀ σ : S3, (f (σ, 1)).2 = 1 ∧ sOf σ = sOf 1 := by
-    have hstep_t : ∀ (σ τ : S3), isTransp τ → (f (σ, 1)).2 = 1 ∧ sOf σ = sOf 1 →
-        (f (σ * τ, 1)).2 = 1 ∧ sOf (σ * τ) = sOf 1 := by
-      intro σ τ hτ ⟨hσ2, hσs⟩
-      obtain ⟨ρ, hρ, hstep0⟩ := (hshift_at (σ, 1)).2 τ hτ
-      have hmul0 : (σ, (1 : IntG)) * (τ, 1) = (σ * τ, 1) := Prod.ext rfl (mul_one 1)
-      rw [hmul0] at hstep0
-      have h2_eq : (f (σ * τ, 1)).2 = 1 := by rw [hstep0]; simp only [Prod.snd_mul, hσ2, mul_one]
-      refine ⟨h2_eq, ?_⟩
-      obtain ⟨ρ', _, hstep1⟩ := (hshift_at (σ, Multiplicative.ofAdd (1 : ℤ))).2 τ hτ
-      have hmul1 : ((σ, Multiplicative.ofAdd (1 : ℤ)) : S3IntG) * (τ, 1) =
-          (σ * τ, Multiplicative.ofAdd (1 : ℤ)) := Prod.ext rfl (mul_one _)
-      rw [hmul1] at hstep1
-      have hsnd := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) hstep1
-      rw [hsOf_eq (σ * τ) (Multiplicative.ofAdd 1), hsOf_eq σ (Multiplicative.ofAdd 1)] at hsnd
-      simp only [Prod.snd_mul, hσ2, h2_eq, one_mul, mul_one, toAdd_ofAdd] at hsnd
-      rw [hsnd, hσs]
-    have hbase : (f (1, 1)).2 = 1 ∧ sOf 1 = sOf 1 :=
-      ⟨by change (f 1).2 = 1; rw [h1]; rfl, rfl⟩
-    intro σ
-    obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
-    induction l using List.reverseRecOn with
-    | nil => exact hbase
-    | append_singleton l τ ih =>
-      rw [List.prod_append, List.prod_singleton]
-      exact hstep_t l.prod τ (hl τ (by simp)) (ih fun a ha ↦ hl a (by simp [ha]))
-  let αFun : S3 → S3 := fun σ ↦ (f (σ, 1)).1
-  have hα_inj : Injective αFun := fun σ₁ σ₂ h ↦ by
-    have heq : f (σ₁, 1) = f (σ₂, 1) :=
-      Prod.ext h ((hs3_pres σ₁).1.trans (hs3_pres σ₂).1.symm)
-    exact congrArg Prod.fst (f.injective heq)
-  let α : S3 ≃ S3 := Equiv.ofBijective αFun (Finite.injective_iff_bijective.mp hα_inj)
-  refine ⟨α, decide (sOf 1 = 1), by change (f 1).1 = 1; rw [h1]; rfl, fun σ z ↦ ?_⟩
-  rw [hsOf_eq σ z, (hs3_pres σ).2]
-  refine Prod.ext (by simp only [Prod.fst_mul, mul_one, Equiv.ofBijective_apply, α, αFun]) ?_
-  simp only [Prod.snd_mul, (hs3_pres σ).1, one_mul]
-  rcases hsOf_pm 1 with hpos | hneg
-  · rw [hpos]; simp only [decide_true, ↓reduceIte, one_mul, ofAdd_toAdd]
-  · rw [hneg]
-    have hne : ((-1 : ℤ) = 1) = False := by decide
-    simp only [hne, decide_false, Bool.false_eq_true, ↓reduceIte]
-    exact Multiplicative.toAdd.injective (by simp)
-
-private theorem s3Int_avoid_pair (D : Finset S3IntG) (x y : S3IntG) :
-    ∃ t : S3IntG, t * x ∉ D ∧ t * y ∉ D ∧
-      t * x ∉ {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} ∧ t * y ∉ {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} ∧
-      (∀ d ∈ D, ¬s3IntIsGen (d⁻¹ * (t * x))) ∧ (∀ d ∈ D, ¬s3IntIsGen (d⁻¹ * (t * y))) := by
-  let B : ℤ := (((D.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) +
-    (Multiplicative.toAdd x.2).natAbs +
-    (Multiplicative.toAdd y.2).natAbs + 10
-  let t : S3IntG := (1, Multiplicative.ofAdd B)
-  refine ⟨t, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro hm
-    have hle := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-    have h1 : Multiplicative.toAdd (t * x).2 = B + Multiplicative.toAdd x.2 := by
-      simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, t]
-    omega
-  · intro hm
-    have hle := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-    have h1 : Multiplicative.toAdd (t * y).2 = B + Multiplicative.toAdd y.2 := by
-      simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, t]
-    omega
-  · intro hr
-    have h1 : Multiplicative.toAdd (t * x).2 = 0 := by rw [hr.2]; rfl
-    simp only [t, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-  · intro hr
-    have h1 : Multiplicative.toAdd (t * y).2 = 0 := by rw [hr.2]; rfl
-    simp only [t, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-  · intro d hd hg
-    have hle := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd
-    rcases hg with ⟨_, h | h⟩ | ⟨_, h | h | h⟩ <;>
-      simp only [t, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-  · intro d hd hg
-    have hle := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd
-    rcases hg with ⟨_, h | h⟩ | ⟨_, h | h | h⟩ <;>
-      simp only [t, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-
-private theorem s3Int_discont_step (D : Finset S3IntG) :
-    ∃ a b : S3IntG,
-      (∀ t : S3IntG, t * a = a * t) ∧ (∀ t : S3IntG, t * b = b * t) ∧
-      a * b ∉ D ∧ a * b ∉ {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} ∧
-      (∀ d ∈ D, a * d ∉ D ∧ b * d ∉ D ∧
-        a * d ∉ {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} ∧ b * d ∉ {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1} ∧
-        a * d ≠ a * b ∧ b * d ≠ a * b ∧ ¬s3IntIsGen (d⁻¹ * (a * b))) ∧
-      (∀ d₁ ∈ D, ∀ d₂ ∈ D, a * d₁ ≠ b * d₂ ∧
-        ¬s3IntIsGen (d₁⁻¹ * (a * d₂)) ∧ ¬s3IntIsGen (d₁⁻¹ * (b * d₂)) ∧
-        ¬s3IntIsGen ((a * d₁)⁻¹ * (b * d₂))) := by
-  let B : ℤ := 4 * (((D.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) + 20
-  let a : S3IntG := (1, Multiplicative.ofAdd B)
-  let b : S3IntG := (1, Multiplicative.ofAdd (10 * B))
-  refine ⟨a, b, fun t ↦ Prod.ext (by simp [a]) (mul_comm t.2 _),
-    fun t ↦ Prod.ext (by simp [b]) (mul_comm t.2 _), ?_, ?_, ?_, ?_⟩
-  · intro hm
-    have hle := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-    have h1 : Multiplicative.toAdd (a * b).2 = 11 * B := by simp [a, b, toAdd_mul]; ring
-    omega
-  · intro hr
-    have h1 : Multiplicative.toAdd (a * b).2 = 0 := by rw [hr.2]; rfl
-    simp only [a, b, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-  · intro d hd
-    have hle := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd
-    refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro hm
-      have hle2 := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have h1 : Multiplicative.toAdd (a * d).2 = B + Multiplicative.toAdd d.2 := by
-        simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, a]
-      omega
-    · intro hm
-      have hle2 := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have h1 : Multiplicative.toAdd (b * d).2 = 10 * B + Multiplicative.toAdd d.2 := by
-        simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, b]
-      omega
-    · intro hr
-      have h1 : Multiplicative.toAdd (a * d).2 = 0 := by rw [hr.2]; rfl
-      simp only [a, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-    · intro hr
-      have h1 : Multiplicative.toAdd (b * d).2 = 0 := by rw [hr.2]; rfl
-      simp only [b, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-    · intro heq
-      have h0 := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) heq
-      simp only [a, b, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h0; omega
-    · intro heq
-      have h0 := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) heq
-      simp only [a, b, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h0; omega
-    · rintro (⟨_, h | h⟩ | ⟨_, h | h | h⟩) <;>
-        simp only [a, b, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;>
-        omega
-  · intro d₁ hd₁ d₂ hd₂
-    have hle1 := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd₁
-    have hle2 := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd₂
-    refine ⟨?_, ?_, ?_, ?_⟩
-    · intro heq
-      have h0 := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) heq
-      simp only [a, b, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h0; omega
-    · rintro (⟨_, h | h⟩ | ⟨_, h | h | h⟩) <;>
-        simp only [a, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · rintro (⟨_, h | h⟩ | ⟨_, h | h | h⟩) <;>
-        simp only [b, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · rintro (⟨_, h | h⟩ | ⟨_, h | h | h⟩) <;>
-        simp only [a, b, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;>
-        omega
-
-private def s3IntGraphData : RegularGraphData where
-  G := S3IntG
-  instGroup := inferInstance
-  instDecEq := inferInstance
-  instCount := inferInstance
-  instInf := inferInstance
-  IsGen := s3IntIsGen
-  one_not_gen := by
-    rintro (⟨_, h | h⟩ | ⟨ht, _⟩)
-    · simp only [Prod.snd_one, toAdd_one, zero_ne_one] at h
-    · simp only [Prod.snd_one, toAdd_one, Int.reduceNeg, zero_eq_neg, one_ne_zero] at h
-    · exact ht.1 rfl
-  gen_inv := fun _ h ↦ s3IntIsGen_inv h
-  gen_conj := s3IntIsGen_conj
-  connected := fun P hP x y ↦ by
-    have hz : ∀ (σ : S3) (z : IntG), P (σ, z) ↔ P (σ, 1) := by
-      intro σ z
-      have hpos : ∀ k : ℕ, P (σ, Multiplicative.ofAdd (k : ℤ)) ↔ P (σ, 1) := by
-        intro k
-        induction k with
-        | zero => rfl
-        | succ k ih =>
-          have he : s3IntIsGen ((σ, Multiplicative.ofAdd (k : ℤ))⁻¹ *
-              (σ, Multiplicative.ofAdd ((k + 1 : ℕ) : ℤ))) :=
-            Or.inl ⟨by simp, Or.inl (by simp)⟩
-          exact (hP _ _ he).symm.trans ih
-      have hneg : ∀ k : ℕ, P (σ, Multiplicative.ofAdd (-(k : ℤ))) ↔ P (σ, 1) := by
-        intro k
-        induction k with
-        | zero => rfl
-        | succ k ih =>
-          have he : s3IntIsGen ((σ, Multiplicative.ofAdd (-(k : ℤ)))⁻¹ *
-              (σ, Multiplicative.ofAdd (-((k + 1 : ℕ) : ℤ)))) :=
-            Or.inl ⟨by simp, Or.inr (by simp)⟩
-          exact (hP _ _ he).symm.trans ih
-      obtain ⟨k, hk | hk⟩ := Int.eq_nat_or_neg (Multiplicative.toAdd z)
-      · have hz' : z = Multiplicative.ofAdd (k : ℤ) := Multiplicative.toAdd.injective (by simp [hk])
-        rw [hz']; exact hpos k
-      · have hz' : z = Multiplicative.ofAdd (-(k : ℤ)) :=
-          Multiplicative.toAdd.injective (by simp only [hk, ofAdd_neg, toAdd_inv, toAdd_ofAdd])
-        rw [hz']; exact hneg k
-    have hs3 : ∀ σ : S3, P (σ, 1) ↔ P (1, 1) := by
-      intro σ
-      obtain ⟨l, hl, rfl⟩ := s3_gen_by_transp σ
-      induction l using List.reverseRecOn with
-      | nil => rfl
-      | append_singleton l τ ih =>
-        rw [List.prod_append, List.prod_singleton]
-        have he : s3IntIsGen ((l.prod, (1 : IntG))⁻¹ * (l.prod * τ, 1)) :=
-          Or.inr ⟨by simpa using hl τ (by simp), Or.inl (by simp)⟩
-        exact (hP _ _ he).symm.trans (ih fun a ha ↦ hl a (by simp [ha]))
-    exact ((hz x.1 x.2).trans (hs3 x.1)).trans ((hz y.1 y.2).trans (hs3 y.1)).symm
-  Reserved := {p : S3IntG | p.1 ≠ 1 ∧ p.2 = 1}
-  one_not_reserved := fun h ↦ h.1 rfl
-  avoid_pair := s3Int_avoid_pair
-  avoid_pt := fun D T ↦ by
-    let B : ℤ := (((D.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) +
-      (((T.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) + 10
-    let w : S3IntG := (1, Multiplicative.ofAdd B)
-    refine ⟨w, ?_, ?_, ?_⟩
-    · intro t ht hm
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * w).2 = Multiplicative.toAdd t.2 + B := by
-        simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, w]
-      omega
-    · intro t ht hr
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * w).2 = 0 := by rw [hr.2]; rfl
-      simp only [w, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-    · intro t ht d hd hg
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      rcases hg with ⟨_, h | h⟩ | ⟨_, h | h | h⟩ <;>
-        simp only [w, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-  discont_step := s3Int_discont_step
-  KillIdx := {p : (S3 ≃ S3) × Bool // p.1 1 = 1 ∧ (p.1 ≠ Equiv.refl S3 ∨ p.2 = false)}
-  instCountKill := inferInstance
-  Kills := fun k f ↦ ∀ (σ : S3) (z : IntG), f (σ, z) = (k.val.1 σ, if k.val.2 then z else z⁻¹)
-  catch_all := fun f hE h1 hne ↦ by
-    obtain ⟨α, s, hα1, hα⟩ := s3Int_aut_classify f hE h1
-    have hor : α ≠ Equiv.refl S3 ∨ s = false := by
-      by_contra hnot
-      push Not at hnot
-      obtain ⟨rfl, hs⟩ := hnot
-      have hst : s = true := by cases s <;> simp_all
-      apply hne
-      exact Equiv.ext fun ⟨σ, z⟩ ↦ by simpa only [Equiv.refl_apply, hst, ↓reduceIte] using hα σ z
-    exact ⟨⟨(α, s), hα1, hor⟩, hα⟩
-  kill_step := fun k D T ↦ by
-    let B : ℤ := (((D.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) +
-      (((T.sup fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) : ℕ) : ℤ) + 10
-    have hσ_ex : ∃ σ₀ : S3, k.val.2 = false ∨ k.val.1 σ₀ ≠ σ₀ := by
-      rcases k.property.2 with hαne | hs
-      · by_contra! hall
-        exact hαne (Equiv.ext fun σ ↦ (hall σ).2)
-      · exact ⟨1, Or.inl hs⟩
-    obtain ⟨σ₀, hσ₀⟩ := hσ_ex
-    let w : S3IntG := (σ₀, Multiplicative.ofAdd B)
-    let v0 : S3IntG := (k.val.1 σ₀,
-      if k.val.2 then Multiplicative.ofAdd B else (Multiplicative.ofAdd B)⁻¹)
-    refine ⟨w, {v0}, ?_, ?_, ?_, ?_, ?_, ?_⟩
-    · intro t ht hm
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * w).2 = Multiplicative.toAdd t.2 + B := by
-        simp only [Prod.snd_mul, toAdd_mul, toAdd_ofAdd, w]
-      omega
-    · intro t ht hr
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * w).2 = 0 := by rw [hr.2]; rfl
-      simp only [w, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h1; omega
-    · intro t ht d hd hg
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hd
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      rcases hg with ⟨_, h | h⟩ | ⟨_, h | h | h⟩ <;>
-        simp only [w, Prod.snd_mul, Prod.snd_inv, toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · intro v hv hm
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleD := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) hm
-      have h1 : (Multiplicative.toAdd v0.2).natAbs = B.natAbs := by
-        dsimp only [v0]; split_ifs <;> simp
-      omega
-    · intro v hv t ht hvt
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleT := Finset.le_sup (f := fun p : S3IntG ↦ (Multiplicative.toAdd p.2).natAbs) ht
-      have h1 := congrArg Prod.fst hvt
-      have h2 := congrArg (fun p : S3IntG ↦ Multiplicative.toAdd p.2) hvt
-      rcases hσ₀ with hfalse | hαne
-      · exfalso
-        simp only [v0, w, hfalse, Bool.false_eq_true, ↓reduceIte, Prod.snd_mul,
-          toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-        omega
-      · cases hs : k.val.2
-        · exfalso
-          simp only [v0, w, hs, Bool.false_eq_true, ↓reduceIte, Prod.snd_mul,
-            toAdd_mul, toAdd_inv, toAdd_ofAdd] at h2
-          omega
-        · simp only [v0, w, hs, ↓reduceIte, Prod.snd_mul, toAdd_mul, toAdd_ofAdd] at h2
-          have ht2 : t.2 = 1 := Multiplicative.toAdd.injective (by
-            change Multiplicative.toAdd t.2 = 0; linarith)
-          refine ⟨fun ht1 ↦ hαne (by simpa [v0, w, ht1] using h1), ht2⟩
-    · intro f hf
-      rw [Finset.mem_singleton]
-      exact hf σ₀ (Multiplicative.ofAdd B)
-
-/-- `TBE-OP-6171`: Noncompact nonmetrizable Hausdorff uniquely homogeneous space with uncountable
-nonabelian nontorsion non-COG homeomorphism group and not CDH, via
-`VanMill.Carrier × (Equiv.Perm (Fin 3) × ℤ, τ_thin)`. -/
-public theorem tbe_op_6171 : HomeomorphismProfile00000010011100001101000 := by
-  obtain ⟨P⟩ := s3IntGraphData.exists_paint
-  obtain ⟨τ, hR, hUH, hNotCpt, hT2, hNotMetr, hNotCntH, hNotCOG, hNotCDH⟩ :=
-    vmProd_thin_core_props P
-  let _ := τ
-  have hNotAb : ¬AbelianHomeomorphismGroup (VM × s3IntGraphData.G) := by
-    intro hab
-    obtain ⟨σ, τ₀, hne⟩ := s3_nonabelian
-    have h := (vmProd_thin_abelian_iff hR).mp hab (σ, (1 : IntG)) (τ₀, (1 : IntG))
-    exact hne (congrArg Prod.fst h)
-  have hNotTor : ¬TorsionHomeomorphismGroup (VM × s3IntGraphData.G) := by
-    intro htor
-    obtain ⟨n, hn, heq⟩ := (vmProd_thin_torsion_iff hR).mp htor ((1 : S3), Multiplicative.ofAdd 1)
-    have h0 := congrArg Multiplicative.toAdd
-      (show (Multiplicative.ofAdd (1 : ℤ)) ^ n = 1 from congrArg Prod.snd heq)
-    simp only [toAdd_pow, toAdd_ofAdd, toAdd_one, nsmul_eq_mul, mul_one] at h0
-    omega
-  exact ⟨VM × s3IntGraphData.G, inferInstance, hUH, hNotCpt, hT2, hNotMetr, hNotCntH,
-    hNotAb, hNotTor, hNotCOG, hNotCDH⟩
-
-end InstS3Int
 
 end TopologyByExample.OpenProblems.Solutions.AgyHomeo2VanMillThin
 

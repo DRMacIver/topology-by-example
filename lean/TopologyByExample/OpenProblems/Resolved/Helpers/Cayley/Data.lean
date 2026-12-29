@@ -1,0 +1,187 @@
+/-
+Copyright (c) 2026 Evgenii Pavlov and David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Evgenii Pavlov, David R. MacIver
+-/
+module
+
+public import Mathlib.Algebra.Group.Prod
+public import Mathlib.Basic.Countable.Defs
+public import Mathlib.Data.Finset.Basic
+import Mathlib.Data.Finset.Image
+public import Mathlib.Basic.Finite.Defs
+
+/-!
+# Cayley graphs for the two contact topologies
+
+The common data specify generators, points reserved for the identity, and a way
+to exclude unwanted automorphisms. The additional separation property for thin
+topologies is stated separately, so both topologies can use the same graph.
+
+The structure `RegularGraphData` and the condition `HasEscapingProducts` are adapted from
+Evgenii Pavlov's `HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`, written by
+Antigravity (Google's Gemini 4 Neon) working under their direction. The central translation
+property and its consequences replace separate calculations in those files.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
+-/
+
+noncomputable section
+
+open Set Function
+
+namespace TopologyByExample.OpenProblems.Solutions.Cayley
+
+/-- A countably infinite group with a connected Cayley graph and witnesses to rigidity. -/
+public structure RegularGraphData where
+  /-- The vertex group, acting by left translations. -/
+  G : Type
+  instGroup : Group G
+  instDecEq : DecidableEq G
+  instCount : Countable G
+  instInf : Infinite G
+  /-- Neighbours of the identity, closed under inverses and conjugation. -/
+  IsGen : G → Prop
+  one_not_gen : ¬IsGen 1
+  gen_inv : ∀ g : G, IsGen g → IsGen g⁻¹
+  gen_conj : ∀ g p : G, IsGen (p⁻¹ * g * p) ↔ IsGen g
+  connected : ∀ P : G → Prop, (∀ x y : G, IsGen (x⁻¹ * y) → (P x ↔ P y)) → ∀ x y : G, P x ↔ P y
+  /-- Vertices whose colour must remain the singleton `{1}` throughout the construction. -/
+  Reserved : Set G
+  one_not_reserved : (1 : G) ∉ Reserved
+  avoid_pair : ∀ (D : Finset G) (x y : G),
+    ∃ t : G, t * x ∉ D ∧ t * y ∉ D ∧ t * x ∉ Reserved ∧ t * y ∉ Reserved ∧
+      (∀ d ∈ D, ¬IsGen (d⁻¹ * (t * x))) ∧ (∀ d ∈ D, ¬IsGen (d⁻¹ * (t * y)))
+  avoid_pt : ∀ (D T : Finset G),
+    ∃ w : G,
+      (∀ t ∈ T, t * w ∉ D) ∧
+      (∀ t ∈ T, t * w ∉ Reserved) ∧
+      (∀ t ∈ T, ∀ d ∈ D, ¬IsGen (d⁻¹ * (t * w)))
+  /-- Indices for the countable family of tests excluding unwanted automorphisms. -/
+  KillIdx : Type
+  instCountKill : Countable KillIdx
+  /-- `Kills i f` means that test `i` is designed to rule out the permutation `f`. -/
+  Kills : KillIdx → (G ≃ G) → Prop
+  catch_all : ∀ f : G ≃ G,
+    (∀ x y : G, IsGen ((f x)⁻¹ * f y) ↔ IsGen (x⁻¹ * y)) →
+    f 1 = 1 → f ≠ Equiv.refl G → ∃ i : KillIdx, Kills i f
+  kill_step : ∀ (i : KillIdx) (D T : Finset G),
+    ∃ (w : G) (C : Finset G),
+      (∀ t ∈ T, t * w ∉ D) ∧
+      (∀ t ∈ T, t * w ∉ Reserved) ∧
+      (∀ t ∈ T, ∀ d ∈ D, ¬IsGen (d⁻¹ * (t * w))) ∧
+      (∀ v ∈ C, v ∉ D) ∧
+      (∀ v ∈ C, ∀ t ∈ T, v = t * w → t ∈ Reserved) ∧
+      (∀ f : G ≃ G, Kills i f → f w ∈ C)
+
+attribute [instance] RegularGraphData.instGroup RegularGraphData.instDecEq
+  RegularGraphData.instCount RegularGraphData.instInf RegularGraphData.instCountKill
+
+/-- The two central translates needed to disrupt continuity of multiplication in the
+thin topology. The ordinary contact topology does not require this condition. -/
+@[expose] public def HasEscapingProducts {G : Type} [Group G] (IsGen : G → Prop)
+    (Reserved : Set G) : Prop :=
+  ∀ (D : Finset G), ∃ a b : G,
+    (∀ t : G, t * a = a * t) ∧ (∀ t : G, t * b = b * t) ∧
+    a * b ∉ D ∧ a * b ∉ Reserved ∧
+    (∀ d ∈ D, a * d ∉ D ∧ b * d ∉ D ∧ a * d ∉ Reserved ∧ b * d ∉ Reserved ∧
+      a * d ≠ a * b ∧ b * d ≠ a * b ∧ ¬IsGen (d⁻¹ * (a * b))) ∧
+    (∀ d₁ ∈ D, ∀ d₂ ∈ D, a * d₁ ≠ b * d₂ ∧
+      ¬IsGen (d₁⁻¹ * (a * d₂)) ∧ ¬IsGen (d₁⁻¹ * (b * d₂)) ∧
+      ¬IsGen ((a * d₁)⁻¹ * (b * d₂)))
+
+/-- Right translation by a central element can move any finite set off itself and
+the reserved set without creating an edge back to the original set. -/
+@[expose] public def HasCentralTranslates {G : Type} [Group G] (P : G → Prop)
+    (R : Set G) : Prop :=
+  ∀ D : Finset G, ∃ w : G, (∀ t, t * w = w * t) ∧
+    ∀ t ∈ D, t * w ∉ D ∧ t * w ∉ R ∧ ∀ d ∈ D, ¬P (d⁻¹ * (t * w))
+
+namespace HasCentralTranslates
+
+variable {G : Type} [Group G] {P : G → Prop} {R : Set G}
+
+/-- A left translate of a prescribed pair can be placed away from a finite set. -/
+public theorem avoid_pair (h : HasCentralTranslates P R) (D : Finset G) (x y : G) :
+    ∃ t : G, t * x ∉ D ∧ t * y ∉ D ∧ t * x ∉ R ∧ t * y ∉ R ∧
+      (∀ d ∈ D, ¬P (d⁻¹ * (t * x))) ∧ (∀ d ∈ D, ¬P (d⁻¹ * (t * y))) := by
+  classical
+  obtain ⟨t, ht, hs⟩ := h (insert x (insert y D))
+  have hx := hs x (by simp)
+  have hy := hs y (by simp)
+  have hd : D ⊆ insert x (insert y D) :=
+    fun _ h ↦ Finset.mem_insert_of_mem (Finset.mem_insert_of_mem h)
+  rw [ht] at hx hy
+  exact ⟨t, fun h ↦ hx.1 (hd h), fun h ↦ hy.1 (hd h), hx.2.1, hy.2.1,
+    fun d h ↦ hx.2.2 d (hd h), fun d h ↦ hy.2.2 d (hd h)⟩
+
+/-- A common right translate works simultaneously for all the prescribed points. -/
+public theorem avoid_pt (h : HasCentralTranslates P R) (D T : Finset G) :
+    ∃ w : G, (∀ t ∈ T, t * w ∉ D) ∧ (∀ t ∈ T, t * w ∉ R) ∧
+      ∀ t ∈ T, ∀ d ∈ D, ¬P (d⁻¹ * (t * w)) := by
+  classical
+  obtain ⟨w, -, hs⟩ := h (D ∪ T)
+  have ht (t) (ht : t ∈ T) := hs t (Finset.mem_union_right _ ht)
+  exact ⟨w, fun t h h' ↦ (ht t h).1 (Finset.mem_union_left _ h'),
+    fun t h ↦ (ht t h).2.1, fun t h d hd ↦ (ht t h).2.2 d (Finset.mem_union_left _ hd)⟩
+
+/-- First move the set by `a`. Moving both copies and `a` by `b` also separates
+the product `a * b` from the two translates. -/
+public theorem escapingProducts (h : HasCentralTranslates P R) : HasEscapingProducts P R := by
+  classical
+  intro D
+  obtain ⟨a, ha, ha₀⟩ := h (insert 1 D)
+  have haD : a ∉ D := fun hd ↦ (ha₀ 1 (by simp)).1 (by simp [hd])
+  have ha' (d) (hd : d ∈ D) := ha₀ d (Finset.mem_insert_of_mem hd)
+  let E := insert a (D ∪ D.image (a * ·))
+  have hD : D ⊆ E :=
+    fun _ h ↦ Finset.mem_insert_of_mem (Finset.mem_union_left _ h)
+  have himg (d) (hd : d ∈ D) : a * d ∈ E :=
+    Finset.mem_insert_of_mem (Finset.mem_union_right _ (Finset.mem_image_of_mem _ hd))
+  obtain ⟨b, hb, hb₀⟩ := h E
+  obtain ⟨hab, habR, habP⟩ := hb₀ a (by simp [E])
+  refine ⟨a, b, ha, hb, fun h ↦ hab (hD h), habR, ?_, ?_⟩
+  · intro d hd
+    obtain ⟨hda, hdaR, -⟩ := ha' d hd
+    obtain ⟨hdb, hdbR, -⟩ := hb₀ d (hD hd)
+    rw [ha] at hda hdaR
+    rw [hb] at hdb hdbR
+    exact ⟨fun h ↦ hda (Finset.mem_insert_of_mem h), fun h ↦ hdb (hD h), hdaR, hdbR,
+      fun e ↦ hab (e ▸ himg d hd), fun e ↦ haD (mul_right_cancel ((hb d).trans e) ▸ hd),
+      habP d (hD hd)⟩
+  · intro d hd e he
+    obtain ⟨heD, -, heP⟩ := hb₀ e (hD he)
+    have haP := (ha' e he).2.2
+    rw [ha e] at haP
+    rw [hb e] at heD heP
+    exact ⟨fun h ↦ heD (h ▸ himg d hd), haP d (Finset.mem_insert_of_mem hd),
+      heP d (hD hd), heP (a * d) (himg d hd)⟩
+
+/-- Translates lift to a direct product if generators project to generators or
+the identity and all reserved points project to the identity. -/
+public theorem prod {A : Type} [Group A] (h : HasCentralTranslates P R)
+    {Q : A × G → Prop} {S : Set (A × G)}
+    (hQ : ∀ p, Q p → p.2 = 1 ∨ P p.2) (hS : ∀ p ∈ S, p.2 = 1) :
+    HasCentralTranslates Q S := by
+  classical
+  intro D
+  let E := insert 1 (D.image Prod.snd)
+  have hD (d) (hd : d ∈ D) : d.2 ∈ E :=
+    Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ hd)
+  obtain ⟨w, hw, hs⟩ := h E
+  refine ⟨(1, w), fun t ↦ Prod.ext (by simp) (hw t.2), ?_⟩
+  intro t ht
+  obtain ⟨hne, -, hP⟩ := hs t.2 (hD t ht)
+  refine ⟨fun ht ↦ hne (hD _ ht), fun ht ↦ hne ?_, fun d hd hg ↦ ?_⟩
+  · change (t * (1, w)).2 ∈ E
+    rw [hS _ ht]
+    exact Finset.mem_insert_self _ _
+  · rcases hQ _ hg with he | hp
+    · have : d.2 = t.2 * w := inv_mul_eq_one.mp he
+      exact hne (this ▸ hD d hd)
+    · exact hP d.2 (hD d hd) hp
+
+end HasCentralTranslates
+
+end TopologyByExample.OpenProblems.Solutions.Cayley
