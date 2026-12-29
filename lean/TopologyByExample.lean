@@ -5590,6 +5590,7 @@ public import TopologyByExample.Theorems.FixedPointMoveOffFlats
 public import TopologyByExample.Theorems.FixedPointPatchMatch
 public import TopologyByExample.Theorems.FixedPointPivotChart
 public import TopologyByExample.Theorems.FixedPointPlacement
+public import TopologyByExample.Theorems.AnnularExtension.Holes
 public import TopologyByExample.Theorems.FixedPointCrossing.Pass
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation
 public import TopologyByExample.Theorems.FixedPointStripMatch
