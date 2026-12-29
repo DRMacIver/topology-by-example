@@ -99206,7 +99206,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 2.8, p. 8",
       "axioms_or_forcing_note": "Consistency problem relative to ZFC; requires forcing or a combinatorial axiom to establish consistency.",
-      "status_notes": "Under CH the minimum is the continuum. This establishes only the opposite consistency direction. The consistency of strict inequality remains to be decided. Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "status_notes": "Independent of ZFC. Under CH the minimum is the continuum. In the model with the slalom property and 𝔠 = ℵ₂ a family of ℵ₁ matchings generates a qualifying structure of weight at most ℵ₁.",
       "rank": 3397,
       "id": "TBE-OP-3397"
     },
