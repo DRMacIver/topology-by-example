@@ -811,6 +811,16 @@ For definitions, examples and queries see the [guide to the properties](../notes
   Ψ-space on a Luzin family. `LuzinColumns` and `LuzinUltrafilters`
   vary its compact sets while retaining the obstruction to separating
   an uncountable closed discrete set.
+* `Theorems/RimSeparation` and `Spaces/FenceSeparation` prove
+  pseudonormality for spaces built in `ThickFence`, `BranchingFence`,
+  `BranchingFenceNetworks`, `FenceApex` and `FenceTransfers`. Examples
+  appear in `LuzinFence`, `BranchingLuzinFences`, `OpenFence` and
+  `BranchingFenceT0`.
+* `Theorems/EscapingCompactOpens` and `Spaces/EscapeTreeExtension`,
+  `EscapeExtensionStars`, `EscapingBranches` and `SequenceBridges`
+  study compact open sets and star covers. `Operators/PrivatePointSeparation`
+  and `DensePrivateLeaves` supply the extensions used with
+  `Spaces/LuzinHeightSeparation`, `LuzinHeights` and `HeightLeaves`.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
