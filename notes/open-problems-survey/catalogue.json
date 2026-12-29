@@ -75098,8 +75098,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 4.4, p. 119",
-      "axioms_or_forcing_note": "Known in ZFC for α ≤ ω_2 (Juhász–Soukup–Weiss); whether ZFC provides examples for all α < ω_3 is open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Known in ZFC for α < ω₂ (Juhász–Weiss 1978) and for α = ω₂ (Juhász–Shelah–Soukup–Szentmiklóssy 2003). The failure of CH gives all positive α < ω₃ (Juhász–Shelah–Soukup–Szentmiklóssy 2003). The formalised proof uses Martin's axiom at ℵ₁.",
+      "status_notes": "Half solved: existence at all positive heights below ω₃ is consistent with ZFC, and follows from the failure of CH. The case of CH and the ZFC question remain open.",
       "rank": 2539,
       "id": "TBE-OP-2539"
     },
