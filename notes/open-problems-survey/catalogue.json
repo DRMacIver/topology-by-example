@@ -64825,8 +64825,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 12.3, Sec. 12, p. 19 (also pearl-2007-open-problems-ii, Ch. 9, Problem 12.3, p. 105)",
-      "axioms_or_forcing_note": "Consistency over ZFC (Bartoszyński–Judah); in Cohen models cov(M) = ℵ₁ gives ℵ₁-Luzin sets, while c-Luzin sets usually arise when cov(M) = c.",
-      "status_notes": "The conjunction holds after a finite-support iteration of Hechler forcing at a strong limit cardinal of cofinality ω₁. It fails under CH. The statement does not require a specific aleph index for the continuum.",
+      "axioms_or_forcing_note": "Consistency question over ZFC (Bartoszyński–Judah). CH refutes the conjunction; a finite-support Hechler iteration of singular length gives a model of it.",
+      "status_notes": "The conjunction holds after a finite-support iteration of Hechler forcing at a strong limit cardinal of cofinality ω₁. It fails under CH. The source (Problem 12.3) asks for 𝔠 = ℵ_{ω₁}, which this statement omits; the proof does not identify the value of 𝔠.",
       "rank": 2173,
       "id": "TBE-OP-2173"
     },
