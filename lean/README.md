@@ -767,8 +767,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Slices/SumGenerators` characterises the families of spaces needed
   for generation by nonempty finite sums. `Slices/ClauseBounds` gives
   lower bounds on the number of clauses and literal occurrences in
-  a theory on finitely many properties. Both apply to the study of
-  isolated points, clopen sets and real images.
+  a theory on finitely many properties. Both apply to the studies of
+  isolated points, clopen sets and real images, compact neighbourhoods
+  and separation, and isolated points and local compactness.
 * `Theorems/SequenceKNetworks` tests families meeting compact sets
   countably often on convergent sequences. `CountableProductNetworks`
   applies the test to products. `KNetworkPiBase`, `LocalWeakNetworks`,
@@ -802,6 +803,32 @@ For definitions, examples and queries see the [guide to the properties](../notes
   metacompactness, and `FeebleFiniteNeighbourhoods` treats regular open sets.
   `Spaces/UltrafilterPairs`, `UltrafilterPairExamples` and
   `RationalUltrafilterLevels` give examples with dense isolated points.
+* `Theorems/PseudonormalKNetworks` separates closed discrete sets
+  by means of k-networks. `SigmaDiscreteBumps`, `ClopenNeighbourhoods`,
+  `ClopenClosedPoints`, `CountableClopenBumps`, `CompactClopenBumps` and
+  `ClosedPointComponents` study closed points in pseudonormal σ-discrete
+  spaces and deduce separation and compactness properties.
+* `Spaces/LuzinTraces`, `LuzinPsi` and `LuzinRecursion` develop a
+  Ψ-space on a Luzin family. `LuzinColumns` and `LuzinUltrafilters`
+  vary its compact sets while retaining the obstruction to separating
+  an uncountable closed discrete set.
+* `Theorems/RimSeparation` and `Spaces/FenceSeparation` prove
+  pseudonormality for spaces built in `ThickFence`, `BranchingFence`,
+  `BranchingFenceNetworks`, `FenceApex` and `FenceTransfers`. Examples
+  appear in `LuzinFence`, `BranchingLuzinFences`, `OpenFence` and
+  `BranchingFenceT0`.
+* `Theorems/EscapingCompactOpens` and `Spaces/EscapeTreeExtension`,
+  `EscapeExtensionStars`, `EscapingBranches` and `SequenceBridges`
+  study compact open sets and star covers. `Operators/PrivatePointSeparation`
+  and `DensePrivateLeaves` supply the extensions used with
+  `Spaces/LuzinHeightSeparation`, `LuzinHeights` and `HeightLeaves`.
+* `Theorems/ClosedCompactLayers`, `CoreCompactCovers`,
+  `CoreCompactTypeCovers` and `SubmetaLayers` give countable
+  decompositions from open refinements. `Spaces/TwinApexLayers`,
+  `TwinApex`, `RationalColumnBridges`, `MadMarkers`, `MadMarkerTests`,
+  `MadMarkerSpaces`, `SharedSequence`, `SharedSequenceNetworks`,
+  `SharedSequenceStars`, `StaircaseRows`, `GenericIntervals` and
+  `AllSequenceTipsCardinality` treat the examples for these results.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
