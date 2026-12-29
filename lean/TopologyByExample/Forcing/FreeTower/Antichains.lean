@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Forcing.FreeTower.Prune
+public import TopologyByExample.Forcing.FreeTower.Parts
 import TopologyByExample.Forcing.Cardinals.CountableCovers
 import TopologyByExample.Forcing.CoveredNodes.Delta
 import TopologyByExample.Forcing.FreeHechler.Souslin
@@ -33,6 +33,13 @@ open TransitiveModel FreePoset FreeBranches PnRows
 /-- The relation embeds on an unbounded domain into a countably colourable relation. -/
 def Coloured (V : Set ZFSet.{u}) [TransitiveModel V] (S : ZFSet.{u}) : Prop :=
   ∃ U, ∃ e ∈ V, Embeds V S e U ∧ ∃ X ∈ V,
+    (∀ i ∈ aleph1In V, ∃ n ∈ ZFSet.omega, ZFSet.pair n i ∈ X) ∧
+    ∀ n ∈ ZFSet.omega, ∀ i ∈ aleph1In V, ∀ j ∈ aleph1In V,
+      ZFSet.pair n i ∈ X → ZFSet.pair n j ∈ X → ZFSet.pair i j ∉ U
+
+/-- Just the partial edge-preserving map is needed. -/
+def PartlyColoured (V : Set ZFSet.{u}) [TransitiveModel V] (S : ZFSet.{u}) : Prop :=
+  ∃ U, ∃ e ∈ V, Lift (aleph1In V) S e U ∧ ∃ X ∈ V,
     (∀ i ∈ aleph1In V, ∃ n ∈ ZFSet.omega, ZFSet.pair n i ∈ X) ∧
     ∀ n ∈ ZFSet.omega, ∀ i ∈ aleph1In V, ∀ j ∈ aleph1In V,
       ZFSet.pair n i ∈ X → ZFSet.pair n j ∈ X → ZFSet.pair i j ∉ U
@@ -69,20 +76,46 @@ private theorem thin_forest (hr : R ∈ V) (h : IsSouslinOrder V W R) :
   obtain ⟨-, -, hn, he'⟩ := pair_mem_pairSep.mp hxy
   exact pair_mem_pairSep.mpr ⟨hx, h₀, hn, h.pred _ hx _ h₀ _ hy he' he hxt⟩
 
-private theorem Coloured.exclude (h : Coloured V S) (ht : IsSouslinOrder V W R)
+theorem Coloured.partly (h : Coloured V S) (ht : Thin V S) : PartlyColoured V S := by
+  obtain ⟨U, e, he, h, hcol⟩ := h
+  refine ⟨U, e, he, ⟨h.sub, ?_, fun _ _ _ _ _ _ _ _ hx hy ha ↦
+    (h.step hx hy (ht.lt _ _ ha)).2 ha⟩, hcol⟩
+  intro γ hγ
+  obtain ⟨β, hβ, y, hy, hb, hγβ, -⟩ := h.above ∅ (empty_mem _)
+    ((finitePartIn_iff (empty_mem _)).mpr ⟨ZFSet.empty_subset _, by simp⟩) γ hγ
+  exact ⟨β, hβ, hγβ, y, hy, hb⟩
+
+private theorem bounded_anti (ht : IsSouslinOrder V W R)
+    (hz : z ∈ V) (hc : IsCountableIn V z)
+    (hr : ∀ x ∈ W, ∀ y ∈ W, x ∉ z → ZFSet.pair x y ∈ R → ZFSet.pair x y ∈ S) :
+    BoundedAnti V S := by
+  intro A hA hs hn
+  have hm := sdiff_mem hA hz
+  have hd := ht.countable_antichain hm (fun _ h ↦ hs (ZFSet.mem_sdiff.mp h).1) (by
+    intro x hx y hy he
+    obtain ⟨hx, hx'⟩ := ZFSet.mem_sdiff.mp hx
+    exact hn _ hx _ (ZFSet.mem_sdiff.mp hy).1
+      (hr _ (hs hx) _ (hs (ZFSet.mem_sdiff.mp hy).1) hx' he))
+  refine exists_bound_of_isCountableIn_aleph1 hA hs
+    (isCountableIn_of_subset hA (union_mem hm hz) ?_ (isCountableIn_union hm hz hd hc))
+  intro a ha
+  by_cases h : a ∈ z
+  · exact ZFSet.mem_union.mpr (.inr h)
+  exact ZFSet.mem_union.mpr (.inl (ZFSet.mem_sdiff.mpr ⟨ha, h⟩))
+
+private theorem PartlyColoured.exclude (h : PartlyColoured V S) (ht : IsSouslinOrder V W R)
     (hz : z ∈ V) (hs : z ⊆ W) (hc : IsCountableIn V z)
     (hr : ∀ x ∈ W, ∀ y ∈ W, x ∉ z → ZFSet.pair x y ∈ R → ZFSet.pair x y ∈ S) : False := by
   obtain ⟨U, e, he, h, X, hx, hcol, hd⟩ := h
   have ha := sdiff_mem (dom_mem he) hz
   have has : dom e \ z ⊆ W := fun _ ha ↦ by
     obtain ⟨_, h'⟩ := mem_dom.mp (ZFSet.mem_sdiff.mp ha).1
-    exact (ZFSet.pair_mem_prod.mp (h.sub h')).1
+    exact (ZFSet.pair_mem_prod.mp (h.1 h')).1
   have hu : IsCofinalAleph1In V (dom e \ z) := by
     obtain ⟨δ, hδ, hb⟩ := exists_bound_of_isCountableIn_aleph1 hz hs hc
     intro γ hγ
     obtain ⟨ξ, hξ, hγξ, hδξ⟩ := exists_mem_aleph1In_above hγ hδ
-    obtain ⟨β, hβ, y, -, hy, hξβ, -⟩ := h.above ∅ (empty_mem _)
-      ((finitePartIn_iff (empty_mem _)).mpr ⟨ZFSet.empty_subset _, by simp⟩) ξ hξ
+    obtain ⟨β, hβ, hξβ, y, -, hy⟩ := h.2.1 ξ hξ
     have hlt := (isOrdinal_aleph1In.mem hβ).isTransitive _ hξβ
     exact ⟨_, ZFSet.mem_sdiff.mpr ⟨mem_dom.mpr ⟨_, hy⟩,
       fun h ↦ ZFSet.mem_asymm (hlt hδξ) (hb _ h)⟩, hlt hγξ⟩
@@ -97,20 +130,25 @@ private theorem Coloured.exclude (h : Coloured V S) (ht : IsSouslinOrder V W R)
     intro x hx y hy hxy
     obtain ⟨hx, i, hi, hxi, hni⟩ := ZFSet.mem_sep.mp hx
     obtain ⟨hy, j, hj, hyj, hnj⟩ := ZFSet.mem_sep.mp hy
-    exact hd _ hn _ hi _ hj hni hnj ((h.step hxi hyj (ht.mem hxy).2.2).2
+    exact hd _ hn _ hi _ hj hni hnj (h.2.2 _ (has hx) _ (has hy) _ hi _ hj hxi hyj
       (hr _ (has hx) _ (has hy) (ZFSet.mem_sdiff.mp hx).2 hxy))
   obtain ⟨i, hi⟩ := mem_dom.mp (ZFSet.mem_sdiff.mp h').1
-  have hw := (ZFSet.pair_mem_prod.mp (h.sub hi)).2
+  have hw := (ZFSet.pair_mem_prod.mp (h.1 hi)).2
   obtain ⟨n, hn, hni⟩ := hcol _ hw
   exact ⟨_, hn, _, hw, hi, hni⟩
 
-/-- Countably colouring an unbounded part of each thin forest suffices. -/
-theorem noTree_of_coloured (h : ∀ S, Thin V S → (∀ y ∈ W, OrderedBelow W S y) → Coloured V S) :
+/-- It suffices to handle the forests whose antichains are all bounded. -/
+theorem noTree_of_partlyColoured (h : ∀ S, Thin V S → (∀ y ∈ W, OrderedBelow W S y) →
+    BoundedAnti V S → PartlyColoured V S) :
     ¬ ExistsBinarySouslinTreeIn V := by
   rintro ⟨T, ht, hT⟩
   obtain ⟨R, hr, hR⟩ := exists_souslinOrder ht hT
   obtain ⟨S, hs, ho, z, hz, hz', hc, hr'⟩ := thin_forest hr hR
-  exact (h S hs ho).exclude
-    hR hz hz' hc hr'
+  exact (h S hs ho (bounded_anti hR hz hc hr')).exclude hR hz hz' hc hr'
+
+/-- Countably colouring an unbounded part of each thin forest suffices. -/
+theorem noTree_of_coloured (h : ∀ S, Thin V S → (∀ y ∈ W, OrderedBelow W S y) → Coloured V S) :
+    ¬ ExistsBinarySouslinTreeIn V :=
+  noTree_of_partlyColoured fun S hs ho _ ↦ (h S hs ho).partly hs
 
 end TopologyByExample.Forcing.FreeTower

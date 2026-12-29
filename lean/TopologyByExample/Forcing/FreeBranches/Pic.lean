@@ -6,9 +6,9 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.FreeBranches.Copies
-public import TopologyByExample.Forcing.ProperIteration.Masters
+public import TopologyByExample.Forcing.ProperIteration.DirectedMasters
 import TopologyByExample.Forcing.ThinSets.Joint.Masters
-import TopologyByExample.Forcing.NoNewReals.Masters
+import TopologyByExample.Forcing.TreePoset.Iso
 
 /-!
 # The proper isomorphism condition for the labelling order
@@ -108,48 +108,12 @@ private theorem copy_unions (hs : ∀ i ∈ I, i ⊆ HC) (H : IsoPair V θ K L h
 satisfies the proper isomorphism condition. -/
 theorem pic (hI : I ∈ V) (hs : ∀ i ∈ I, i ⊆ HC) : IsPicIn V (prep hI) := by
   apply HasPairedMasters.isPicIn
-  intro θ K L h H hp hpf hl hlf p hpp hpk
-  obtain ⟨D, hD, hpd⟩ := NoNewReals.exists_directed_meeting (P := prep hI) H.model₁ hp hl hpk hpp
-  have hK : D ⊆ K := fun _ h ↦ (ZFSet.mem_inter.mp (hD.sub h)).2
-  have hx : Systems hI D :=
-    ⟨fun _ h ↦ (ZFSet.mem_inter.mp (hD.sub h)).1, hD.directed⟩
-  have hc := isCountableIn_of_subset hD.mem H.left.1 hK H.left.2.1
-  let E := ZFSet.sep (fun t ↦ ∃ r ∈ D, ZFSet.pair r t ∈ h) L
-  have hm : E ∈ V := by
-    have hdm := hD.mem
-    have := H.map_mem
-    exact sep_mem_of_definable (by zfdef) H.right.1
-  have hd := isCountableIn_of_subset hm H.right.1 ZFSet.sep_subset H.right.2.1
-  have he t : t ∈ E ↔ ∃ r ∈ D, apply h r = t := by
-    unfold E
-    rw [ZFSet.mem_sep]
-    constructor
-    · rintro ⟨-, r, hr, ha⟩
-      exact ⟨r, hr, (H.pair_mem_iff.mp ha).2⟩
-    rintro ⟨r, hr, rfl⟩
-    exact ⟨H.image (hK hr), r, hr, H.pair_mem (hK hr)⟩
-  have ht {a b} (ha : a ∈ D) (hb : b ∈ D) (hab : (prep hI).Le a b) :
-      (prep hI).Le (apply h a) (apply h b) := by
-    have h₁ := hK ha
-    have h₂ := hK hb
-    have ht := (H.transfer (PureDelta0.pair_mem 0 1 2)
-      (ρ := fun | 0 => a | 1 => b | _ => (prep hI).le)
-      (by rintro (_ | _ | _) <;> assumption)).mp hab
-    change ZFSet.pair (apply h a) (apply h b) ∈ (prep hI).le
-    rwa [← hlf]
-  have hy : Systems hI E := by
-    refine ⟨fun t ht ↦ ?_, fun a ha b hb ↦ ?_⟩
-    · obtain ⟨r, hr, rfl⟩ := (he _).mp ht
-      exact hpf ▸ (H.mem_iff (hK hr) hp).mp (hx.sub hr)
-    obtain ⟨x, h₁, rfl⟩ := (he _).mp ha
-    obtain ⟨y, h₂, rfl⟩ := (he _).mp hb
-    obtain ⟨z, hz, hzx, hzy⟩ := hD.directed x h₁ y h₂
-    exact ⟨_, (he _).mpr ⟨z, hz, rfl⟩, ht hz h₁ hzx, ht hz h₂ hzy⟩
+  apply HasPairedMasters.of_directed
+  intro θ K L h H D hD hK hdm hc E hE hm hd he
+  have hx : Systems hI D := ⟨hD.sub, hD.directed⟩
+  have hy : Systems hI E := ⟨hE.sub, hE.directed⟩
   obtain ⟨h₁, h₂⟩ := copy_unions hs H hx hK hy he
-  obtain ⟨hlx, hly⟩ := compatible_of_copies (hx.mem hD.mem hc) (hy.mem hm hd) h₂ h₁
-  refine ⟨_, hlx.trans (hx.le hD.mem hc hpd), fun A hA hs ha ↦ ?_⟩
-  obtain ⟨r, hr, hrA, -⟩ := hD.meets A hA hs ha p hpd
-  exact ⟨r, hrA, hK hr, hlx.trans (hx.le hD.mem hc hr),
-    hly.trans (hy.le hm hd ((he _).mpr ⟨r, hr, rfl⟩))⟩
+  obtain ⟨hlx, hly⟩ := compatible_of_copies (hx.mem hdm hc) (hy.mem hm hd) h₂ h₁
+  exact ⟨_, fun _ h ↦ hlx.trans (hx.le hdm hc h), fun _ h ↦ hly.trans (hy.le hm hd h)⟩
 
 end TopologyByExample.Forcing.FreeBranches

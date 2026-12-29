@@ -33,7 +33,7 @@ variable {N V : CTM.{u}} {Q : ForcingPoset N.carrier} {G K : Set ZFSet.{u}}
 
 /-- Apply the preparation theorem to a ccc order found in a later closed extension,
 assuming its comparison relation belongs to the model before the preparation. -/
-theorem Prepares.receives (hp : Prepares N Q) (hc : IsCountablyClosedIn N.carrier Q)
+theorem Prepares.receives_early (hp : Prepares N Q) (hc : IsCountablyClosedIn N.carrier Q)
     (hg : IsGeneric Q G)
     (ht : ∃ R : ForcingPoset (N.extend _ hg).carrier,
       IsCountablyClosedIn (N.extend _ hg).carrier R ∧
@@ -41,7 +41,7 @@ theorem Prepares.receives (hp : Prepares N Q) (hc : IsCountablyClosedIn N.carrie
     (hα : α ∈ aleph2In N.carrier) {P : ForcingPoset V.carrier}
     (hP : P.P = fsDomain V.carrier α) (hL : P.le ∈ N.carrier)
     (hcc : HasCCC V.carrier P) (hk : IsGeneric P K) :
-    Receives N.carrier (V.extend _ hk).carrier K := by
+    ReceivesEarly (N.extend _ hg) (V.extend _ hk).carrier K N.carrier := by
   obtain ⟨R, ht, H, hh, he⟩ := ht
   obtain rfl := CTM.eq_of_carrier_eq he
   have hs := hg.base_subset.trans hh.base_subset
@@ -53,6 +53,23 @@ theorem Prepares.receives (hp : Prepares N Q) (hc : IsCountablyClosedIn N.carrie
     ⟨P.P, P.le, P.one, hM, hL, trans hM P.one_mem_P, P.one_mem_P, P.le_subset, P.le_refl,
       P.le_trans, P.le_one⟩
   have hT : HasCCC N.carrier T := HasCCC.of_lift (P := T) (hs := hs) hcc hw
-  exact hp.with_tail hc hg ht hh hα hdom hT hk
+  exact hp.with_tail_early hc hg ht hh hα hdom hT hk
+
+/-- Apply the preparation theorem to a ccc order found in a later closed extension,
+assuming its comparison relation belongs to the model before the preparation. -/
+theorem Prepares.receives (hp : Prepares N Q) (hc : IsCountablyClosedIn N.carrier Q)
+    (hg : IsGeneric Q G)
+    (ht : ∃ R : ForcingPoset (N.extend _ hg).carrier,
+      IsCountablyClosedIn (N.extend _ hg).carrier R ∧
+      ∃ H, ∃ hh : IsGeneric R H, ((N.extend _ hg).extend _ hh).carrier = V.carrier)
+    (hα : α ∈ aleph2In N.carrier) {P : ForcingPoset V.carrier}
+    (hP : P.P = fsDomain V.carrier α) (hL : P.le ∈ N.carrier)
+    (hcc : HasCCC V.carrier P) (hk : IsGeneric P K) :
+    Receives N.carrier (V.extend _ hk).carrier K := by
+  have he := hp.receives_early hc hg ht hα hP hL hcc hk
+  obtain ⟨R, hr, H, hh, hv⟩ := ht
+  refine he.receives ((ccc_aleph1In_eq V P hcc hk).trans ?_)
+  obtain rfl := CTM.eq_of_carrier_eq hv
+  exact (countablyClosed_aleph1In_eq _ _ hr hh).trans (countablyClosed_aleph1In_eq _ _ hc hg)
 
 end TopologyByExample.Forcing.FreeBook

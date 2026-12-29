@@ -10,11 +10,9 @@ public import TopologyByExample.Forcing.FreeTower.Common
 import TopologyByExample.Forcing.FilledTowers.Orbit.Forest.Identity
 import TopologyByExample.Forcing.FilledTowers.Orbit.NoTree
 import TopologyByExample.Forcing.FilledTowers.Orbit.Transport
+import TopologyByExample.Forcing.FreeBook.Capture
 import TopologyByExample.Forcing.FreeBook.Products
-import TopologyByExample.Forcing.HereditaryRows.FreeReduction
 import TopologyByExample.Forcing.HechlerSplitting.Shift
-import TopologyByExample.Forcing.Iteration.FiniteSupport.FinalModel
-import TopologyByExample.Forcing.MixedIteration.Book
 import TopologyByExample.Forcing.SouslinFree.Ground
 
 /-!
@@ -57,35 +55,18 @@ private theorem capture (h : Scheduled c B A) (hl : FreeBook.Lists M A)
       ∃ e ∈ (M.extend _ hg).carrier, Embeds (M.extend _ hg).carrier S e
         (B.listed (B.index_lt hβ) (c.proposal β) (B.res G β)) := by
   have hw := B.aleph1_stage B.index_top hg
-  have hss : S ⊆ ZFSet.prod W W := fun p hp ↦ by
-    obtain ⟨x, hx, y, hy, rfl, -⟩ := hs.sub p hp
-    exact hw ▸ ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
-  obtain ⟨F, hf, -, hfs⟩ := (fsFrame M.carrier).exists_name_of_subset B.mem B.func B.index_top
-    (B.hasCCC B.index_top) hg hs.mem hss
-  obtain ⟨x, hx, δ, hδ, htab⟩ := hl.table hf
-  obtain ⟨γ, hγ, hsup⟩ := fsNicePreorder_support_bound hf
-  obtain ⟨α, hα, hδα, hγα⟩ := FilteredBook.exists_max hδ hγ
+  obtain ⟨α, hα, hf⟩ := hl.capture hg hs
   obtain ⟨β, hβ, hαβ, hn, hn', htag⟩ := h.late ∅ ZFSet.omega_zero _ hα
-  have hδβ := (isOrdinal_aleph2In.mem hδ).mem_of_subset_of_mem
-    (isOrdinal_aleph2In.mem hβ) hδα hαβ
-  have hγβ := (isOrdinal_aleph2In.mem hγ).mem_of_subset_of_mem
-    (isOrdinal_aleph2In.mem hβ) hγα hαβ
   have htask : c.Task β := fun e ↦ empty_ne_zfNat_one (htag.symm.trans e)
   refine ⟨β, hβ, ⟨hn, hn', htask⟩, ?_⟩
   have hi := B.index_lt hβ
   have hb := B.subset_of_mem B.index_top hβ
   have hk := res_generic B.index_top hi hb hg
   have hKN := Book.extend_mono B.index_top hi hb hg hk
-  have he : B.listed hi F (B.res G β) = S :=
-    (FilteredBook.evalRel_eq B.mem B.func hβ hγ (isOrdinal_aleph2In.mem hβ |>.isTransitive _ hγβ)
-      hsup hg hk rfl).trans hfs
-  have hm := he ▸ B.listed_mem hi hf hk
+  obtain ⟨hs', x, hx, he⟩ := hf β hβ hαβ hk
   have hw' := B.aleph1_stage hi hk
-  have hs' := hs.anti hKN (hw.trans hw'.symm) hm
   obtain ⟨U, -, hu, hc, hp⟩ := (h.proposed β hβ hn).2 _ hk
-  obtain ⟨e, hme, hem⟩ := hc x (htab _ hβ hδβ) S hm (by
-    rw [hw', ← he]
-    exact fun a ha b hb ↦ hx _ a b ha hb) hs'
+  obtain ⟨e, hme, hem⟩ := hc x hx S hs'.mem (by rwa [hw']) hs'
   rw [hp]
   rw [hw.trans hw'.symm] at ho
   exact ⟨_, hKN hme, (embeds_prune hem hs' ho).of_aleph1_eq (hw.trans hw'.symm)⟩
