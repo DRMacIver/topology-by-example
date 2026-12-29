@@ -308,18 +308,17 @@ responses to the data for the correction.
 
 We made this comparison after seeing the results. The correction
 made the predictions worse on C. To assess it prospectively we
-will record both forecasts for a further pilot F. The correction
+recorded both forecasts for a further pilot F. The correction
 estimated on B through E multiplies the log odds of UNSOLVED by
-0.90824 and subtracts 0.23366. This preserves the ranking. We will
-use the correction in the final fit if it reduces all three of
-the following on pilot F.
+0.90824 and subtracts 0.23366. This preserves the ranking. We
+decided to use the correction in the final fit if it reduced
+all three of the following on pilot F.
 
 * Mean squared error of the individual forecasts (Brier score).
 * Mean logarithmic loss.
 * Absolute error in the mean forecast.
 
-We will then refit on all the development data before the blind
-trial. In the calibration tool, `--forward-calibration 240 120`
+In the calibration tool, `--forward-calibration 240 120`
 uses 240 initial examples and successive blocks of 120 in the
 order of the items. Each block must be free of comparisons by
 same-space implication with its training data. Each fit standardises
@@ -357,9 +356,93 @@ the checks with [the later library](model.md#two-more-shortlists-and-a-second-li
 This gave two implications within F, three from earlier development
 questions to F and seven from F to the initial pilots or catalogue
 targets. Six questions in F participate in at least one such link.
-We will also report the comparison on the other 114. The decision
-rule above uses all 120. For the final selection we will check for
-overlap in both libraries.
+We [specified a second comparison](https://github.com/DRMacIver/topology-by-example/blob/49c228444b169189b6712d2d73031ede62c2bd0f/notes/frontier-questions/revision.md#pilot-f)
+on the other 114. The decision rule above uses all 120. For the
+final selection we check for overlap in both libraries.
+
+Readers left **75 of 120 unanswered (62.5%)**. The counts by
+reader were 23, 26 and 26 out of 40. From the lowest fifth to the
+highest they were 11, 9, 16, 19 and 20 out of 24.
+
+| Forecast on pilot F | Predicted unanswered | Brier score | Log loss | ROC AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 68.8% | 0.229 | 0.662 | 0.639 |
+| Fifth update | 67.9% | 0.210 | 0.605 | 0.707 |
+| Fifth update with calibration | 62.1% | 0.206 | 0.597 | 0.707 |
+
+Calibration reduced all three errors. The absolute error in the
+mean fell from 5.4 to 0.4 percentage points. The same decision
+would follow from the 114 questions with no link in either library.
+Of those, 71 went unanswered (62.3%). Calibration changed the
+forecast from 68.2% to 62.4%, the Brier score from 0.210 to 0.206
+and log loss from 0.606 to 0.597.
+
+The two halves of the sample behaved differently. The calibrated
+model predicted nearly the same rate for short and long questions.
+Readers left more of the short questions unanswered. Calibration
+made all three errors worse for that half of the sample.
+
+| Conditions | Unanswered | Fifth update | With calibration | Brier before | Brier after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Three or four | 41/60 (68.3%) | 67.8% | 61.8% | 0.182 | 0.186 |
+| Five or six | 34/60 (56.7%) | 68.1% | 62.3% | 0.238 | 0.227 |
+
+### Final fit
+
+We fitted the [selection model](revised-model.json) on all 840
+attempts from the first trial and pilots A through F. These came
+from 21 readers. There were 434 unanswered questions, with 840
+distinct sets of consequences in the original library. We used the
+same features and scales as in the fourth and fifth updates.
+
+How well did this choice generalise within the development data?
+We compared the original model with the updated fit **before**
+the final calibration step. We fitted the latter anew for each
+comparison, removing questions comparable to any left out under
+the original clauses. The comparisons are retrospective. We used
+these pilots when choosing features and regularisation.
+
+| Left out | Attempts | Original Brier | Updated Brier | Original AUC | Updated AUC |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| One reader at a time | 840 | 0.243 | 0.186 | 0.704 | 0.789 |
+| One group of three readers at a time | 840 | 0.243 | 0.188 | 0.704 | 0.786 |
+| Each of B through F, training only on earlier attempts | 600 | 0.240 | 0.202 | 0.678 | 0.747 |
+
+We also repeated the last comparison after removing 13 predictions
+with a link in the later library. For each pilot we checked links
+within that pilot and to earlier attempts and catalogue targets.
+On the other 587 questions the Brier score fell from 0.241 to 0.202
+and the AUC rose from 0.677 to 0.748.
+
+We used the 600 forecasts in the last row to fit a slope and
+intercept for calibration. This multiplies the log odds of an
+unanswered question by 0.90996 and subtracts 0.23035. The
+[training command](../../tools/frontier_calibration.py) uses the
+same projected original model as the earlier updates. For a private
+replay, supply the items and ratings in chronological order, beginning
+with the original trial.
+
+```sh
+uv run tools/frontier_calibration.py --items "$private/items.json" \
+  --ratings "$private/ratings.json" --out "$private/revised-model.json" fit \
+  --kb WORK/kb.json --pool WORK/pool.bin --prior WORK/scoring.json \
+  --support --correlate --both-signs --scales 0.5 0.2 0.48 0.02 \
+  --forward-calibration 240 120
+```
+
+An independent calculation from the profiles and the five successive
+fits agreed on the probabilities to within 0.000006 and on the slope
+and intercept to within 0.000002. Predicting
+each of C through F with the calibration estimated up to that point
+gave 62.0% on average, against 67.2% before calibration and 297 of
+480 (61.9%) observed. The Brier score fell from 0.209 to 0.207.
+Only the comparison on F was specified before seeing the responses
+for that pilot.
+
+For the [blind trial](validation.md) we will score the same fresh
+questions with the original and final models. This separates the
+comparison of forecasts from the effect of choosing a different set
+of questions. The threshold concerns the readers' first responses.
 
 ## Extending the search
 
