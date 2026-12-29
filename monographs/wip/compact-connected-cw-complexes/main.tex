@@ -1,4 +1,4 @@
-\documentclass[10pt,oneside,openany]{memoir}
+\documentclass[10pt,a4paper,oneside,openany]{memoir}
 
 \input{generated/meta}
 \input{../../preamble}
@@ -13,6 +13,7 @@
 % ============================================================================
 \frontmatter
 
+\hypersetup{pageanchor=false}
 \begin{titlingpage}
 \thispagestyle{empty}
 \vspace*{2.4cm}
@@ -28,6 +29,7 @@
 \end{center}
 \vfill
 \end{titlingpage}
+\hypersetup{pageanchor=true}
 
 % Colophon, WIP Notice, Versioning & AI Authorship Disclosure
 \clearpage
@@ -58,11 +60,13 @@
 \label{part:foundations}
 \input{chapters/02_homotopy_homology}
 \input{chapters/03_geometry_symmetry}
+\input{chapters/03a_isotopies}
 
 \part{Exclusion Theorems, Constructions, and Examples}
 \label{part:theory-atlas}
 \input{chapters/04_exclusion_theorems}
 \input{chapters/05_operators_and_atlas}
+\input{chapters/05a_aspherical_manifolds}
 
 \part{Research Frontiers and Unresolved Regions}
 \label{part:frontier}

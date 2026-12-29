@@ -68,7 +68,7 @@ integer, so vanishing after rationalisation forces a torsion-free group to vanis
 $\dim_{\Q} H_0(X; \Q) = 1$ and $\dim_{\Q} H_n(X; \Q) = 0$ for all $n \ge 1$, giving $\chi(X) = 1
 \ne 0$.
 
-\section{Classification of Compact Connected $1$-Dimensional CW-Complexes}
+\section{Classification of Compact Connected 1-Dimensional CW-Complexes}
 
 The sharpest exclusions concern the case $\dim X \le 1$. By Brouwer's lower bound on the covering dimension of Euclidean cubes, a compact
 CW-complex has $\dim X \le 1$ if and only if it has no cells of dimension $\ge 2$, and compactness
@@ -187,3 +187,80 @@ Consequently the complex cannot be integrally acyclic, since integral
 vanishing in degrees $d$ and $d-1$ for $d\ge 2$ would imply vanishing
 modulo two in degree $d$. Rational acyclicity forces nonzero first
 integral homology, as illustrated by the real projective plane.
+
+\section{When every homeomorphism has a fixed point}
+\label{sec:cw-three-forced}
+
+Suppose $X$ is homogeneous, $\chi(X)=0$ and every homeomorphism
+of $X$ has a fixed point. The identity gives a point of $X$.
+By homogeneity the dimension of a maximal cell gives a Euclidean
+model at every point. By \Cref{thm:cw-isotopy-bound} that dimension
+is three. Conversely a connected Hausdorff space with such charts
+is homogeneous. Local translations give open homeomorphism orbits,
+and a connected space has no partition into several open sets.
+
+\begin{proposition}
+\label{prop:cw-three-torsion}
+Under these hypotheses, if $H_1(X;\Z)=0$ then $X$ has torsion-free
+integral homology. If $X$ is simply connected it admits an H-space
+structure.
+\end{proposition}
+
+\begin{proof}
+Suppose first that $H_1(X;\Z)=0$. In degree three the fundamental
+class argument gives nonvanishing over every field. A class
+restricting to zero in the local group at one point does so
+at every point, since this condition is locally constant in
+balls and $X$ is connected. Point detection makes the class
+zero. Thus restriction embeds top homology in a one-dimensional
+local group, so its dimension is exactly one. Higher homology
+vanishes by the dimension of the CW structure.
+In particular $H_3(X;\Z)$ has rank one and no $p$-torsion
+for any prime $p$, since $H_4(X;\mathbb F_p)=0$. Finite generation
+gives $H_3(X;\Z)\cong\Z$. In the coefficient sequence
+\[
+  0\longrightarrow H_3(X;\Z)/pH_3(X;\Z)
+   \longrightarrow H_3(X;\mathbb F_p)
+   \longrightarrow H_2(X;\Z)[p]\longrightarrow 0
+\]
+the injection exhausts the middle term. Thus $H_2(X;\Z)$ has
+no torsion either. In fact $\chi(X)=0$ gives
+$0=1-0+\dim_{\Q}H_2(X;\Q)-1$, so the second homology vanishes.
+
+Now assume simple connectivity, which implies the first homology
+hypothesis. Let $V$ be the interior of a maximal cell, $b$ its
+centre, $A=X\setminus V$ and $U=X\setminus\{b\}$. The overlap
+$U\cap V$ retracts by radial deformation onto a two-sphere.
+Every path component of $U$ meets this overlap, since one missing
+it would be both open and closed in $X$. Thus $U$ is path connected,
+and van Kampen makes it simply connected. Pushing the punctured
+cell onto its boundary gives a deformation retraction of $U$ onto
+the subcomplex $A$.
+
+Over each field the punctured manifold has zero third homology
+and its inclusion into $X$ is injective on positive-dimensional
+homology. Indeed the top class restricts nontrivially at $b$,
+and the only nonzero relative homology of $(X,U)$ is the local
+line in degree three. The coefficient sequence and finite
+generation now show that $A$ has no integral homology in degrees
+at least two. It is simply connected and hence acyclic. Hurewicz
+and cellular extension of a contraction make $A$, and thus $U$,
+contractible.
+
+Collapsing $A$ gives the one-point compactification of the open
+cell. Write $q\colon X\to S^3$ for the quotient map, identifying
+$S^3$ with the group of unit quaternions. Choose a contraction
+$C_t$ of $U$ from the identity and a continuous function
+$\lambda\colon X\to[0,1]$ equal to one on $A$ and zero near $b$.
+Define
+\[
+  K_t(x)=C_{t\lambda(x)}(x)\quad(x\ne b),\qquad K_t(b)=b.
+\]
+It is continuous at $b$ by the choice of $\lambda$, and $K_1$
+is constant on $A$. Factor $K_1=gq$ and put
+\[
+                    \mu(x,y)=g\bigl(q(x)q(b)^{-1}q(y)\bigr).
+\]
+The two translations by $b$ are both $K_1$, homotopic to the
+identity relative to $b$. This is the desired multiplication.
+\end{proof}

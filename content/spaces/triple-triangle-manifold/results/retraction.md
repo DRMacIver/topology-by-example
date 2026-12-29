@@ -16,5 +16,5 @@ The projection and diagonal inclusion are continuous and respect
 the orbit relations for the homomorphisms
 $T\to\Pi$ and $(a,b)\mapsto(a,b,b)$ respectively. They descend
 to the stated maps with $ps=\mathrm{id}_B$. The
-[reflection construction](../../reflected-power-bundle/results/motion.md)
+[symmetry of the base](../../reflected-power-bundle/results/motion.md)
 gives the required homeomorphism of $B$. $\blacksquare$

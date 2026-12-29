@@ -2931,6 +2931,19 @@ arc connectedness of indiscrete locally arc-connected spaces.
     `FixedPointDense` moves any nowhere dense set by an arbitrarily small isotopy.
     `CWManifoldIsotopy` uses a C¹ atlas to turn small fixed-point-free maps into
     small isotopies moving every point at every positive time.
+  - `Theorems/ManifoldIsotopyBound` characterises Euler characteristic zero
+    by the existence of an isotopy from the identity to a fixed-point-free
+    homeomorphism on nonempty compact connected CW manifolds of dimension
+    other than three. `SurfaceCircleCover`, `SurfaceAnnulus` and
+    `SurfaceIsotopy` construct a differentiable atlas on a compact surface.
+    `ManifoldHighIsotopy` treats dimensions at least four. The proof uses
+    `FixedPointMeagre` and `FixedPointPlacement` to locate the fixed set,
+    `FixedPointCommonChart` for shared coordinates, `FixedPointSweep/Isolation`
+    for finitely many affine germs and `FixedPointCancellation/Strip/Remove`
+    to eliminate opposite charges. `ArcAvoidance/Disjoin` separates arcs
+    even in dimension three. `DirectionalCancellation/Remove` treats a
+    forward invariant arc in a chart. `ManifoldLowHomology` and
+    `CWThreeManifoldHSpace` constrain a possible three-dimensional example.
   - `Theorems/CWHSpaceCover` passes the fixed-point property and vanishing Euler
     characteristic of a compact connected CW H-space to a member of a finite
     closed cover by path-connected CW pieces with finite intersections.
@@ -2946,6 +2959,23 @@ arc connectedness of indiscrete locally arc-connected spaces.
     third homology of matrix groups (`Theorems/SpecialTwo` and
     `Theorems/MaltsevCompact/Lie/Detector`) and the dimension bound in
     `Theorems/RootCount/Dimension`.
+  - `Spaces/SeifertOrder/Manifold` and `SeifertOrder/Integral` treat the
+    order complex on eighty vertices. `SeifertTorus/Bundle` and
+    `FiveLetters/Witness` use permuted coordinates to detect torsion
+    via `Theorems/SwappedPair` and `SignedLattice`. `PolygonCover/Properties`
+    gives the pentagon–heptagon small cover. `Octagon/Witness` glues
+    products of pages around a common face, using `Theorems/AsphericalAmalgam`
+    and the integral cross product bases in `Theorems/Kunneth`.
+  - `Theorems/TriangleGroups` develops reflection tilings, rotation
+    rigidity and central extensions. `Spaces/TrianglePair/Properties`
+    gives a four-manifold with just two homotopy classes of self-maps.
+    `PermutedPower/Properties` and `ReflectedPower/Witness` treat two
+    72-manifolds with torsion in fifth homology. `MarkedTriangle/Witness`
+    uses the trace formula in `Theorems/OrbitLefschetz` on a finite cover.
+    `Trifold/Witness` gives a six-manifold separating the two fixed-point
+    properties with vanishing first homology and torsion-free integral
+    homology. The computation with surface coefficients is in
+    `Theorems/TriangleGroups/Dual/Twisted`.
   - `TopologyByExample/Theorems/CWSphereGadgets.lean`: finite isotopy representatives,
     stabilizer orbits of products `B × M`, homology of products with spheres, and the profile
     of a space homotopy equivalent to a product.

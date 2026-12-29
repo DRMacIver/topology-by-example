@@ -45,7 +45,7 @@ with the quotient topology for the diagonal action.
 
 ## Description
 
-A [reflection on the base](results/motion.md) leads to a
+A [fixed-point-free symmetry of the base](results/motion.md) leads to a
 [continuous self-map of $E$ without fixed points](fixed-point-property.md).
 Every homeomorphism of $E$ is
 [homotopic to the identity](results/homeomorphisms.md) and

@@ -56,8 +56,11 @@ $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
     non-subsingleton homogeneous finite graphs as $S^1$.
   \item \textbf{Euler characteristic and fixed points.} Rationally acyclic compact
     CW-complexes have the fixed-point property. A compact connected CW H-space
-    is contractible or has Euler characteristic zero. The two-sphere and real
-    projective plane therefore admit no H-space structure.
+    has the fixed-point property precisely when it is contractible.
+    For a nonempty homogeneous complex the identity can be deformed to
+    a fixed-point-free map exactly when the Euler characteristic vanishes.
+    \Cref{thm:cw-isotopy-bound} gives the corresponding result for
+    isotopies in dimensions other than three.
   \item \textbf{Examples.} The graph classification is complete. In higher
     dimensions, an oscillating mapping cylinder supplies a contractible finite
     CW-complex with infinitely many homeomorphism orbits. Attaching it at a
@@ -68,4 +71,4 @@ $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
 The proofs of the implications and the properties of the examples are formalised in Lean~4.
 The counts are computed separately. Each example counted here must satisfy the standing hypotheses
 and decide all nineteen properties. Examples agreeing on these properties count only once.
-\Cref{chap:frontier} outlines several of these proofs and ends with suggestions for further examples.
+\Cref{chap:frontier} ends with an index of every remaining combination.
