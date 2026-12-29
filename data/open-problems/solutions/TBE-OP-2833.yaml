@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2833
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixedGroups.op2833
+points: 60
+notes: >-
+  On the product of ℝ, a countable direct sum of copies of ℚ/ℤ and a direct sum of continuum
+  many copies of each finite cyclic group, construct a countably compact Hausdorff group
+  topology by extending the Fraga–Rodrigues method to cyclic generators of mixed orders. The
+  maximal divisible subgroup has countably infinite two-torsion, which would be closed. The
+  reduced quotient is torsion of unbounded exponent. Neither admits a countably compact
+  Hausdorff group topology.
