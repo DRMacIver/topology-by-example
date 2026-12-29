@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1939
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeMoscow.op1939
+points: 60
+notes: >-
+  No. The free topological group of the following first-countable Tychonoff space X is not
+  Moscow. Let X be the product of the double arrow, a discrete label space and a convergent
+  sequence, and mark ℵ₁ jumps of the double arrow. By compactness, every Gδ set containing the
+  identity contains the difference word of some marked jump. The labels give three families of
+  sequences indexed by the functions from ω₁ to the natural numbers. By an Ulam matrix
+  argument, however one term is chosen from each sequence, there are three sequences, one from
+  each family, whose chosen terms satisfy all three bounds at only finitely many ordinals.
+  Integer-valued homomorphisms testing the three terms and the jumps at those ordinals define
+  open sets, and the identity is in the closure of their union. No jump word is in that
+  closure, since the test at its jump and a homomorphism to a discrete group exclude all
+  triples at once. The proof uses only homomorphisms to abelian groups, so it also settles
+  TBE-OP-2365.

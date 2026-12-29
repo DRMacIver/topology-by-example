@@ -58226,7 +58226,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.6, Open Problem 7.6.10, p. 475; §7.9, Open Problem 7.9.2, p. 498",
       "axioms_or_forcing_note": "ZFC (free topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. A product of the double arrow, a discrete label space and a convergent sequence has a non-Moscow free topological group. The same space works in TBE-OP-2365.",
       "rank": 1939,
       "id": "TBE-OP-1939"
     },
@@ -70206,7 +70206,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.9, Open Problem 7.9.2 (abelian case), p. 498",
       "axioms_or_forcing_note": "ZFC (abelian counterpart to Open Problem 7.6.10).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. The first-countable Tychonoff generating space used for TBE-OP-1939 also has a non-Moscow free abelian topological group.",
       "rank": 2365,
       "id": "TBE-OP-2365"
     },
@@ -96026,7 +96026,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 7.22(a), p. 35",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; known for metrizable X via countable o-tightness, open for general first-countable Tychonoff X.",
+      "status_notes": "Negative in ZFC. This is the same question as TBE-OP-1939. For metrizable X the answer is positive, since F(X) is then submetrizable.",
       "rank": 3283,
       "id": "TBE-OP-3283"
     },
@@ -104362,7 +104362,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 7.22(b), p. 35",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; abelian counterpart of Arhangel'skii Problem 7.22(a).",
+      "status_notes": "Negative in ZFC. This is the same question as TBE-OP-2365; it is the abelian counterpart of Arhangel'skii's Problem 7.22(a).",
       "rank": 3581,
       "id": "TBE-OP-3581"
     },
