@@ -42677,7 +42677,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 8, p. 53",
       "axioms_or_forcing_note": "Consistency / ZFC existence problem; Hausdorff countably compact irresolvable spaces exist in ZFC.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 8, p. 53).",
+      "status_notes": "The answer is no if V = L (see the solution record); whether such a space can consistently exist is not settled here. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 8, p. 53).",
       "rank": 1389,
       "id": "TBE-OP-1389"
     },
@@ -51999,7 +51999,7 @@
       "source_id": "qagt-v31n2-p79-kalapodi",
       "locator": "Question (second part), p. 83",
       "axioms_or_forcing_note": "ZFC implication. Kalapodi and Tzannes showed regular is equivalent to Tychonoff extremally disconnected via absolutes, while upgrading to normality remains open.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Under V = L no crowded irresolvable Baire space exists, so the implication holds vacuously. The question that remains is whether some model of ZFC has a crowded regular irresolvable Baire space and no crowded normal T₁ one.",
       "rank": 1718,
       "id": "TBE-OP-1718"
     },
@@ -63845,8 +63845,8 @@
       ],
       "source_id": "qagt-v31n2-p79-kalapodi",
       "locator": "Question (first part), p. 83",
-      "axioms_or_forcing_note": "ZFC implication (in models with measurable cardinals, both exist via Kunen-Szymanski-Tall; whether every model with a Hausdorff example also has a regular example is open).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "ZFC implication. Kunen, Szymański and Tall show that a zero-dimensional completely regular example is consistent relative to a measurable cardinal; whether every model with a Hausdorff example also has a regular example is open.",
+      "status_notes": "Under V = L no crowded irresolvable Baire space exists, so the implication holds vacuously. The question that remains is whether some model of ZFC has a crowded Hausdorff irresolvable Baire space and no crowded regular one.",
       "rank": 2137,
       "id": "TBE-OP-2137"
     },
@@ -75042,7 +75042,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 9, p. 53",
       "axioms_or_forcing_note": "Compact Hausdorff dense-in-itself spaces are always resolvable (Hewitt); whether pseudocompactness already forces resolvability for dense-in-itself Tychonoff spaces is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The answer is no if V = L, since a pseudocompact Tychonoff space is Baire (see the solution record); whether such a space can consistently exist is not settled here. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 9, p. 53).",
       "rank": 2537,
       "id": "TBE-OP-2537"
     },
