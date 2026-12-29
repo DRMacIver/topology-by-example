@@ -84,11 +84,16 @@ jobs:
           git -C work/pi-base/data checkout -q FETCH_HEAD
 
       # Includes canonical content/prose/grid/studies, witness replay and SAT enumeration,
-      # query engine tests, and strict published site build in one complete serial run.
+      # query engine tests, and strict published site build, all serially.
       # Do not repeat those same checks as standalone CLI commands. Tests requiring Mathlib
       # or compiled modules run in the Lean job.
       - name: Tests (serial)
-        run: uv run pytest -n 0 --durations=30
+        run: uv run pytest -n 0 --durations=30 --ignore=tests/test_site_data.py
+
+      # The strict site build needs over 9 GB. In one process with what the other tests keep,
+      # it ran the 16 GB runner out of memory.
+      - name: Tests of the published site
+        run: uv run pytest -n 0 --durations=30 tests/test_site_data.py
 
       - name: Check no non-Wip imports of Wip
         run: uv run tools/check_no_wip_imports.py
