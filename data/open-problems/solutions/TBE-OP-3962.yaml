@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3962
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwinBranches.op3962
+points: 60
+notes: >-
+  Give an abelian group a clopen neighborhood base indexed by initial segments of integer
+  sequences. Each table of markers can contribute sums of entries whose first nonzero digits
+  match their indices. A first difference detects a selection, so sufficiently small
+  translations preserve membership. Over each sequence take two distinct points. If a
+  continuous metric injection existed, choose neighborhoods mapping into balls of radius one
+  fifth of the image distance within each pair. Two sequences agree on the same chosen
+  prefix. Both neighborhoods of each pair meet a neighborhood of the other, forcing each
+  image distance to be strictly smaller than the other.

@@ -114907,7 +114907,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 3.11(b), p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; semitopological variant of Arhangel'skii Problem 3.11(a).",
+      "status_notes": "Negative in ZFC. There is a regular first-countable abelian semitopological group with a clopen base admitting no continuous injection into a metric space.",
       "rank": 3956,
       "id": "TBE-OP-3962"
     },
