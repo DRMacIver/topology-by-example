@@ -77,10 +77,10 @@ end Splitting
 /-- In the last model, every splitting far relation has a free sequence. -/
 theorem Paired.splitting {M : CTM.{u}} {b : ZFSet.{u}} {hb : b ∈ M.carrier}
     {S : CSIterSpec M (aleph2In M.carrier)} (P : Paired hb S)
-    (hCH : CHIn M.carrier) (hbook : PairBook M.carrier b) {G : Set ZFSet.{u}}
+    (hCH : CHIn M.carrier) (hbook : PairBookOn M.carrier b P.site) {G : Set ZFSet.{u}}
     (hG : IsGeneric (full S) G) :
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier := by
-  refine splittingFarHasFreeSequenceIn_of_stages hG P.pic hCH
+  refine splittingFarHasFreeSequenceIn_of_chStages hG (P.stages hCH)
     fun α hα _ R hR hsub hF hs ↦ ?_
   refine P.free_of_initial hCH hbook hG hα hR hsub fun N hN hr hc hn ↦ ?_
   exact Splitting.exists_initial hc ⟨hN hR, hr ▸ hF⟩ (hr ▸ hs) hn

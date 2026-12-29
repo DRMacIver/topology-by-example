@@ -31,10 +31,10 @@ open TransitiveModel ProperIteration StageReflect
 /-- The last model of the iteration satisfies the principle on sequentially compact families. -/
 theorem Paired.compact {M : CTM.{u}} {b : ZFSet.{u}} {hb : b ∈ M.carrier}
     {S : CSIterSpec M (aleph2In M.carrier)} (P : Paired hb S)
-    (hCH : CHIn M.carrier) (hbook : PairBook M.carrier b) {G : Set ZFSet.{u}}
+    (hCH : CHIn M.carrier) (hbook : PairBookOn M.carrier b P.site) {G : Set ZFSet.{u}}
     (hG : IsGeneric (full S) G) :
     SeqCompactPointsFullIn (finalModel hG).carrier := by
-  refine seqCompactPointsFullIn_of_stages hG P.pic hCH fun α hα _ R F z hsub h ↦ ?_
+  refine seqCompactPointsFullIn_of_sites hG (P.stages hCH) fun α hα _ R F z hsub h ↦ ?_
   refine P.free_of_initial hCH hbook hG hα h.rel_mem hsub fun N hN hr hc hn ↦ ?_
   obtain ⟨k, Z, S, hZ, hu, ha⟩ := (h.lift hN hr).exists_pointList hc
   exact ⟨k, Z, S, hZ, hu, ha, hn⟩

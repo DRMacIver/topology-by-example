@@ -64,25 +64,37 @@ theorem System.smallSpec_picStep (hT : ∀ δ ∈ T, δ ∉ E) :
     (fun _ _ h ↦ h.off _ _)
   exact (S.smallSpec_total.and h).mono fun _ _ hp ↦ ⟨hp.1.isProperIn, hp.2⟩
 
-/-- Under the cardinal arithmetic of the initial segments the chosen order is a genuine copy,
-and therefore uniformises the same colourings. -/
+/-- Under the cardinal arithmetic of the initial segments the chosen order is a genuine copy
+of the ladder forcing. -/
+theorem System.isCopy_of_smallSpec {A : CSIterSpec M (aleph2In M.carrier)}
+    (hA : CHStages A) (hGCH : GCHIn M.carrier)
+    (hSm : (full A).P ⊆ PartitionForcing.Small M.carrier) {β : ZFSet.{u}}
+    (h : SameStage A S.smallSpec β) (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
+    (hK : IsGeneric (poset (S := A) hβ) K) :
+    ∃ π, NamedOrder.IsCopy ((csIterStageQ M A hβ).eval hK)
+      (ladderPoset (M.extend _ hK).carrier (param (aleph1In (M.extend _ hK).carrier) E L)) π := by
+  let R := S.spec aleph2In_mem isOrdinal_aleph2In
+  obtain ⟨hcc, hs, hpw, -, h1, h2⟩ := stage_facts_of_chStages hA hGCH hSm hβ hK
+  obtain ⟨Q, -, h₁, h₂, h₃⟩ := R.stage_forced β hβ (poset (S := A) hβ) rfl
+  have hr : Supplies R fun N P ↦ P = ladderPoset N.carrier (param (aleph1In M.carrier) E L) :=
+    S.supplies _ _ fun _ _ ↦ rfl
+  have he := hr β hβ _ rfl Q h₁ h₂ h₃ K hK
+  rw [(copyChoice R).orders.eval_of_sameStage h hβ hK, h1, ← he]
+  exact exists_isCopy (A := R) hβ _ rfl hK hcc hs hpw h2 Q h₁ h₂ (he ▸ conds_small)
+
+/-- A small copy uniformises the same colourings. -/
 theorem System.uniformisesStep_of_smallSpec {A : CSIterSpec M (aleph2In M.carrier)}
     (hA : CHStages A) (hGCH : GCHIn M.carrier)
     (hSm : (full A).P ⊆ PartitionForcing.Small M.carrier) {β : ZFSet.{u}}
     (h : SameStage A S.smallSpec β) (hβ : β ∈ aleph2In M.carrier) {K : Set ZFSet.{u}}
     (hK : IsGeneric (poset (S := A) hβ) K) :
     UniformisesStep E L (M.extend _ hK) ((csIterStageQ M A hβ).eval hK) := by
-  let R := S.spec aleph2In_mem isOrdinal_aleph2In
-  obtain ⟨hcc, hs, hpw, -, h1, h2⟩ := stage_facts_of_chStages hA hGCH hSm hβ hK
-  obtain ⟨Q, -, h₁, h₂, h₃⟩ := R.stage_forced β hβ (poset (S := A) hβ) rfl
-  have hr : Supplies R fun N P ↦ P.P ⊆ PartitionForcing.Small N.carrier :=
-    S.supplies _ _ fun _ _ ↦ conds_small
-  obtain ⟨π, C⟩ := exists_isCopy (A := R) hβ _ rfl hK hcc hs hpw h2 Q h₁ h₂
-    (hr β hβ _ rfl Q h₁ h₂ h₃ K hK)
-  rw [(copyChoice R).orders.eval_of_sameStage h hβ hK]
+  obtain ⟨π, C⟩ := S.isCopy_of_smallSpec hA hGCH hSm h hβ hK
+  have h1 := iter_aleph1 hA.proper _ hK
   intro f hf hc H hH
   obtain ⟨H', hH', he⟩ := C.exists_extend hH
   rw [← he]
-  exact S.supplies_uniformisesStep _ _ β hβ _ rfl Q h₁ h₂ h₃ K hK h1 f hf hc H' hH'
+  have hS : System (M.extend _ hK).carrier E L := S.up (subset_genericExtension _ hK.one_mem) h1
+  exact hS.exists_agrees hf hc hH'
 
 end TopologyByExample.Forcing.LadderPoset

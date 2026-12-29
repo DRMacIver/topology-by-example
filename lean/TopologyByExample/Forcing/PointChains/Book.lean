@@ -32,10 +32,15 @@ open TransitiveModel ProperIteration PartitionForcing
 variable {V : Set ZFSet.{u}} [TransitiveModel V]
 variable {b β P : ZFSet.{u}}
 
+/-- Every small set is listed arbitrarily late at a stage satisfying `site`. -/
+@[expose] def ListsNamesOn (V : Set ZFSet.{u}) [TransitiveModel V] (b : ZFSet.{u})
+    (site : ZFSet.{u} → Prop) : Prop :=
+  ∀ x ∈ PartitionForcing.Small V, ∀ α ∈ aleph2In V,
+    ∃ β ∈ aleph2In V, α ⊆ β ∧ site β ∧ apply b β = x
+
 /-- Every small set is listed arbitrarily late at a limit stage. -/
 @[expose] def ListsNames (V : Set ZFSet.{u}) [TransitiveModel V] (b : ZFSet.{u}) : Prop :=
-  ∀ x ∈ PartitionForcing.Small V, ∀ α ∈ aleph2In V,
-    ∃ β ∈ aleph2In V, α ⊆ β ∧ IsLimitOrdinal β ∧ apply b β = x
+  ListsNamesOn V b IsLimitOrdinal
 
 theorem exists_listsNames (hGCH : GCHIn V) : ∃ b ∈ V, ListsNames V b := by
   have h₂ := aleph2In_mem (M := V)

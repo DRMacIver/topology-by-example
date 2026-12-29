@@ -180,10 +180,11 @@ private theorem pureDelta0_values : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ �
     (.bex_pair_mem 5 (((PureDelta0.pair_mem 6 1 2).or ((PureDelta0.mem_dom 6 2).not.and
       (PureDelta0.eq 1 8))).and (PureDelta0.eq 0 3))))
 
-/-- Common names yield a uniform extension of a filter at a successor stage. -/
-theorem extendsFiltersOf {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)
+/-- Common names at models satisfying `B` give uniform extension at each such model. -/
+theorem extendsFiltersAt {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)
+    (B : ZFSet.{u} → Prop) (hB : B K)
     (hcom : CommonNamesWith (before S hc) (fun _ hG ↦ (csIterStageQ M S hc).eval hG) R
-      (fun K ↦ o ∈ K ∧ c ∈ K)) :
+      (fun K ↦ B K ∧ o ∈ K ∧ c ∈ K)) :
     ExtendsFiltersWith S o θ K hc R := by
   intro θ' N J g p hnn hK hN hJ hKN hKJ hR hcK hU hgM hg hp hpK hpc hpg hq₀
   have hcI := ZFSet.mem_insert_of_mem κ hc
@@ -215,8 +216,8 @@ theorem extendsFiltersOf {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIte
   have hnm {t} (ht : t ∈ (full S).P) (htK : t ∈ K) : entryAt o c t ∈ names P K :=
     mem_names.mpr ⟨entryAt_mem htop hc hKm hK.top hcK ht htK,
       Q.B_names _ (entryAt_B htop hc ht)⟩
-  obtain ⟨W, hW, hWK, hσW, hWc, hWd, hWl⟩ := hcom ⟨hK.top, hcK⟩ hnn hCn hCv hL hLv hKb hNb hJb hKN
-    hKJ hR hU hgm hs₀ ⟨q₀, hqG₀, (genAt_iff hcI).mp hq₀J⟩
+  obtain ⟨W, hW, hWK, hσW, hWc, hWd, hWl⟩ := hcom ⟨hB, hK.top, hcK⟩ hnn hCn hCv hL hLv
+    hKb hNb hJb hKN hKJ hR hU hgm hs₀ ⟨q₀, hqG₀, (genAt_iff hcI).mp hq₀J⟩
       (hnm hp hpK) (val_entryAt_mem htop hc hp hG₀ (hs₀.sub _ hpg))
   change W ⊆ names P K at hWK
   have : TransitiveModel (M.extend P hG₀).carrier := (M.extend P hG₀).model
@@ -364,6 +365,13 @@ theorem extendsFiltersOf {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIte
     rw [ForcingPoset.Le, ← hLv G₀ hG₀] at hle
     exact (hKb.transfer hG₀ hG (hs₀.agree hs hgm) (PureDelta0.pair_mem 0 1 2)
       [x, entryAt o c t, L] (by simp [hWK hx, hnm ht htK, hL])).mp hle
+
+/-- Common names yield a uniform extension of a filter at a successor stage. -/
+theorem extendsFiltersOf {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)
+    (hcom : CommonNamesWith (before S hc) (fun _ hG ↦ (csIterStageQ M S hc).eval hG) R
+      (fun K ↦ o ∈ K ∧ c ∈ K)) :
+    ExtendsFiltersWith S o θ K hc R :=
+  extendsFiltersAt htop hc hproper (fun _ ↦ True) trivial fun h ↦ hcom h.2
 
 /-- Common names which need no extra parameters give the same extension. -/
 theorem extendsFiltersWith {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)

@@ -45,7 +45,7 @@ variable {M : CTM.{u}} {S : CSIterSpec M (aleph2In M.carrier)} {G : Set ZFSet.{u
 
 /-- **Closed stages.** For each definable increasing test there is a stage of uncountable cofinality
 which is closed under it. -/
-theorem exists_closed_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem exists_closed_stage_of_chStages (hAll : CHStages S)
     {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 (finalModel hG).carrier Q)
     (hQe : ∀ x ∈ aleph2In M.carrier, ∃ y ∈ aleph2In M.carrier, Q x y)
     (hQm : ∀ x ∈ aleph2In M.carrier, ∀ y ∈ aleph2In M.carrier, ∀ z ∈ aleph2In M.carrier,
@@ -61,7 +61,7 @@ theorem exists_closed_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
     let ⟨γ, hγ, hx, h'⟩ := h'
     ⟨γ, h hγ, hx, hQm γ (hκo.isTransitive _ hy hγ) y hy z hz h h'⟩
   obtain ⟨α, hα, hαb, h⟩ := exists_closure (ground_subset hG aleph2In_mem)
-    (regular hG hAll hCH) (first_lt hG hAll hCH) hP (fun β hβ ↦ by
+    (regular_of_chStages hG hAll) (first_lt_of_chStages hG hAll) hP (fun β hβ ↦ by
       have hs := isLimitOrdinal_aleph2In.2.2 β hβ
       obtain ⟨y, hy, h1, h2⟩ := exists_and_of_mono hκo (T := (insert β β ∈ ·))
         (U := Q (insert β β)) (fun _ _ _ _ h h' ↦ h h') (hQm _ hs)
@@ -72,6 +72,16 @@ theorem exists_closed_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
   refine ⟨α, hα, hαb, fun β hβ ↦ ?_⟩
   obtain ⟨δ, hδ, hβδ, γ, hγ, hδγ, h⟩ := h β hβ
   exact ⟨γ, hγ, ((hκo.mem hα).mem hγ).isTransitive _ hδγ hβδ, h⟩
+
+@[inherit_doc exists_closed_stage_of_chStages]
+theorem exists_closed_stage (hAll : AllPic S) (hCH : CHIn M.carrier)
+    {Q : ZFSet.{u} → ZFSet.{u} → Prop} (hQ : Definable2 (finalModel hG).carrier Q)
+    (hQe : ∀ x ∈ aleph2In M.carrier, ∃ y ∈ aleph2In M.carrier, Q x y)
+    (hQm : ∀ x ∈ aleph2In M.carrier, ∀ y ∈ aleph2In M.carrier, ∀ z ∈ aleph2In M.carrier,
+      y ⊆ z → Q x y → Q x z) :
+    ∃ α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      ∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ Q γ α :=
+  exists_closed_stage_of_chStages hG (hAll.chStages hCH) hQ hQe hQm
 
 /-! ### Pairs of sets of natural numbers -/
 
@@ -133,7 +143,7 @@ end Code
 /-! ### Restrictions of relations -/
 
 /-- **The restriction of a relation belongs to the model of a stage.** -/
-theorem exists_stage_relation (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSet.{u}}
+theorem exists_stage_relation_of_chStages (hAll : CHStages S) {R : ZFSet.{u}}
     (hR : R ∈ (finalModel hG).carrier)
     (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
       (powersetIn (finalModel hG).carrier ZFSet.omega))
@@ -194,14 +204,15 @@ theorem exists_stage_relation (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSe
     fun c hc h1 h2 ↦ (h c hc h1 h2).mono hy
   have hUe (ρ) (hρ : ρ ∈ κ) : ∃ y ∈ κ, U ρ y := by
     have hA' : A ∈ N := ⟨σ, hσ, hσn, hσA⟩
-    refine exists_bound_reals hG (hAll.chStages hCH) (T := fun c y ↦ c ∈ A → Trace S G σ c y)
+    refine exists_bound_reals hG hAll (T := fun c y ↦ c ∈ A → Trace S G σ c y)
       (by zfdef [trace_def hG hσ]) (fun c y y' hy h hc ↦ (h hc).mono hy) (fun c hc ↦ ?_) hρ
     by_cases h : c ∈ A
-    · obtain ⟨y, hy, h'⟩ := trace_eventually hG hAll hCH hσ hσn (hσA ▸ h) hc
+    · obtain ⟨y, hy, h'⟩ := trace_eventually_of_chStages hG hAll hσ hσn (hσA ▸ h) hc
       exact ⟨y, hy, fun _ ↦ h'⟩
     · exact ⟨_, hκo.isTransitive _ PartitionForcing.omega_mem_aleph2 ZFSet.omega_zero,
         fun h' ↦ (h h').elim⟩
-  obtain ⟨α, hα, hαb, hαc⟩ := exists_closed_stage hG hAll hCH (Q := fun ρ y ↦ U ρ y ∧ Q ρ y)
+  obtain ⟨α, hα, hαb, hαc⟩ :=
+    exists_closed_stage_of_chStages hG hAll (Q := fun ρ y ↦ U ρ y ∧ Q ρ y)
     (by zfdef [hU, hQ]) (fun ρ hρ ↦ exists_and_of_mono hκo (fun y _ y' _ ↦ hUm ρ y y')
       (hQm ρ hρ) (hUe ρ hρ) (hQe ρ hρ))
     fun ρ hρ y hy y' hy' h h' ↦ ⟨hUm ρ y y' h h'.1, hQm ρ hρ y hy y' hy' h h'.2⟩
@@ -249,9 +260,23 @@ theorem exists_stage_relation (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSe
       (mem_powersetIn hωV).mpr ⟨hbV, (hreal hb).2⟩, rfl, _, ZFSet.mem_sep.mpr ⟨hc, ht⟩,
       (hcode (hup hc)).mpr rfl⟩
 
+@[inherit_doc exists_stage_relation_of_chStages]
+theorem exists_stage_relation (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSet.{u}}
+    (hR : R ∈ (finalModel hG).carrier)
+    (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
+      (powersetIn (finalModel hG).carrier ZFSet.omega))
+    (Q : ZFSet.{u} → ZFSet.{u} → Prop) (hQ : Definable2 (finalModel hG).carrier Q)
+    (hQe : ∀ x ∈ aleph2In M.carrier, ∃ y ∈ aleph2In M.carrier, Q x y)
+    (hQm : ∀ x ∈ aleph2In M.carrier, ∀ y ∈ aleph2In M.carrier, ∀ z ∈ aleph2In M.carrier,
+      y ⊆ z → Q x y → Q x z) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      (∀ β ∈ α, ∃ γ ∈ α, β ∈ γ ∧ Q γ α) ∧
+        ∃ R' ∈ (stage hG hα).carrier, ∀ z, z ∈ R' ↔ z ∈ R ∧ z ∈ (stage hG hα).carrier :=
+  exists_stage_relation_of_chStages hG (hAll.chStages hCH) hR hRs Q hQ hQe hQm
+
 /-- **A splitting relation of the last model is a splitting relation of some intermediate
 model.** -/
-theorem exists_stage_splittingFar (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSet.{u}}
+theorem exists_stage_splittingFar_of_chStages (hAll : CHStages S) {R : ZFSet.{u}}
     (hR : R ∈ (finalModel hG).carrier)
     (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
       (powersetIn (finalModel hG).carrier ZFSet.omega))
@@ -264,8 +289,8 @@ theorem exists_stage_splittingFar (hAll : AllPic S) (hCH : CHIn M.carrier) {R : 
         IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
         IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' := by
   obtain ⟨α, hα, hαb, ⟨R', hR'V, hαR⟩, h⟩ :=
-    exists_stage_far_of_closed hG (hAll.chStages hCH) hR hF hsp
-      (exists_stage_relation hG hAll hCH hR hRs)
+    exists_stage_far_of_closed hG hAll hR hF hsp
+      (exists_stage_relation_of_chStages hG hAll hR hRs)
   refine ⟨α, hα, hαb, R', hR'V, fun z hz ↦ ((hαR z).mp hz).1, fun z hz ↦ ?_, h R' hαR⟩
   obtain ⟨hzR, hzV⟩ := (hαR z).mp hz
   obtain ⟨a, ha, b, hb, rfl⟩ := ZFSet.mem_prod.mp (hRs hzR)
@@ -277,12 +302,27 @@ theorem exists_stage_splittingFar (hAll : AllPic S) (hCH : CHIn M.carrier) {R : 
     ⟨(mem_powersetIn omega_mem).mpr ⟨haV, ((mem_powersetIn omega_mem).mp ha).2⟩,
       (mem_powersetIn omega_mem).mpr ⟨hbV, ((mem_powersetIn omega_mem).mp hb).2⟩⟩
 
+@[inherit_doc exists_stage_splittingFar_of_chStages]
+theorem exists_stage_splittingFar (hAll : AllPic S) (hCH : CHIn M.carrier) {R : ZFSet.{u}}
+    (hR : R ∈ (finalModel hG).carrier)
+    (hRs : R ⊆ ZFSet.prod (powersetIn (finalModel hG).carrier ZFSet.omega)
+      (powersetIn (finalModel hG).carrier ZFSet.omega))
+    (hF : IsFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R)
+    (hsp : IsSplittingFarOn ZFSet.omega (powersetIn (finalModel hG).carrier ZFSet.omega) R) :
+    ∃ α, ∃ hα : α ∈ aleph2In M.carrier, CountablyBounded (finalModel hG).carrier α ∧
+      ∃ R' ∈ (stage hG hα).carrier, R' ⊆ R ∧ R' ⊆ ZFSet.prod
+          (powersetIn (stage hG hα).carrier ZFSet.omega)
+            (powersetIn (stage hG hα).carrier ZFSet.omega) ∧
+        IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' ∧
+        IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R' :=
+  exists_stage_splittingFar_of_chStages hG (hAll.chStages hCH) hR hRs hF hsp
+
 /-! ### Free sequences in the last model -/
 
 /-- **Free sequences by stages.** Suppose that at each stage of uncountable cofinality the splitting
 relations of being far in the model of the stage have free sequences in the last model. Then every
 splitting relation of being far in the last model has a free sequence of length `ω₁`. -/
-theorem splittingFarHasFreeSequenceIn_of_stages (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem splittingFarHasFreeSequenceIn_of_chStages (hAll : CHStages S)
     (h : ∀ α (hα : α ∈ aleph2In M.carrier), CountablyBounded (finalModel hG).carrier α →
       ∀ R ∈ (stage hG hα).carrier,
         R ⊆ ZFSet.prod (powersetIn (stage hG hα).carrier ZFSet.omega)
@@ -293,9 +333,21 @@ theorem splittingFarHasFreeSequenceIn_of_stages (hAll : AllPic S) (hCH : CHIn M.
     SplittingFarHasFreeSequenceIn (finalModel hG).carrier := by
   refine splittingFarHasFreeSequenceIn_of_subset fun R hR hRs hF hsp ↦ ?_
   obtain ⟨α, hα, hb, R', hR', hRR, hsub, hF', hsp'⟩ :=
-    exists_stage_splittingFar hG hAll hCH hR hRs hF hsp
+    exists_stage_splittingFar_of_chStages hG hAll hR hRs hF hsp
   have hVN := stage_subset hG hα
   exact (h α hα hb R' hR' hsub hF' hsp').lift hVN hVN (fun _ h ↦ h)
-    (stage_aleph1In_eq hG hAll hα) hRR
+    (stage_aleph1In_eq_of_proper hG hAll.proper hα) hRR
+
+@[inherit_doc splittingFarHasFreeSequenceIn_of_chStages]
+theorem splittingFarHasFreeSequenceIn_of_stages (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (h : ∀ α (hα : α ∈ aleph2In M.carrier), CountablyBounded (finalModel hG).carrier α →
+      ∀ R ∈ (stage hG hα).carrier,
+        R ⊆ ZFSet.prod (powersetIn (stage hG hα).carrier ZFSet.omega)
+          (powersetIn (stage hG hα).carrier ZFSet.omega) →
+        IsFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
+        IsSplittingFarOn ZFSet.omega (powersetIn (stage hG hα).carrier ZFSet.omega) R →
+          HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R) :
+    SplittingFarHasFreeSequenceIn (finalModel hG).carrier :=
+  splittingFarHasFreeSequenceIn_of_chStages hG (hAll.chStages hCH) h
 
 end TopologyByExample.Forcing.StageReflect

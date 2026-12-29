@@ -73,8 +73,8 @@ variable {M : CTM.{u}}
 relations of being far for which some sequentially compact family omits the point of an ultrafilter
 have free sequences in the last model. Then the last model satisfies the principle on sequentially
 compact families. -/
-theorem seqCompactPointsFullIn_of_stages {S : CSIterSpec M (aleph2In M.carrier)}
-    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : CHIn M.carrier)
+theorem seqCompactPointsFullIn_of_sites {S : CSIterSpec M (aleph2In M.carrier)}
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) (hAll : CHStages S)
     (h : ∀ α (hα : α ∈ aleph2In M.carrier), CountablyBounded (finalModel hG).carrier α →
       ∀ R F z, R ⊆ ZFSet.prod (powersetIn (stage hG hα).carrier ZFSet.omega)
           (powersetIn (stage hG hα).carrier ZFSet.omega) →
@@ -83,18 +83,29 @@ theorem seqCompactPointsFullIn_of_stages {S : CSIterSpec M (aleph2In M.carrier)}
     SeqCompactPointsFullIn (finalModel hG).carrier := by
   refine seqCompactPointsFullIn_of_counterexample fun R hR F hF z hz hc ↦ ?_
   obtain ⟨α, hα, hαb, C, ⟨_, hC⟩, hCR, hc'⟩ :=
-    exists_stage_points_of hG (hAll.chStages hCH) hc
+    exists_stage_points_of hG hAll hc
     (D := fun α C ↦ ∃ hα : α ∈ aleph2In M.carrier, C ∈ (stage hG hα).carrier)
     (fun Q hQ hQe hQm ↦ by
-      obtain ⟨α, hα, hαb, hαc, C, hC, h⟩ := exists_stage_relation hG hAll hCH
+      obtain ⟨α, hα, hαb, hαc, C, hC, h⟩ := exists_stage_relation_of_chStages hG hAll
         (codeRel_mem hR hF hz) codeRel_subset Q hQ hQe hQm
       exact ⟨α, hα, hαb, hαc, C, ⟨hα, hC⟩, h⟩) hR hF hz
   have hVN := stage_subset hG hα
   refine (h α hα hαb _ _ _ (fun w hw ↦ ?_) (omits_of_isCounterexample (relOf_mem hC)
     (famOf_mem hC) (ultOf_mem hC) hc')).lift hVN hVN (fun _ h ↦ h)
-      (stage_aleph1In_eq hG hAll hα) hCR
+      (stage_aleph1In_eq_of_proper hG hAll.proper hα) hCR
   obtain ⟨a, ha, b, hb, rfl, -⟩ := ZFSet.mem_pairSep.mp hw
   exact ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
+
+@[inherit_doc seqCompactPointsFullIn_of_sites]
+theorem seqCompactPointsFullIn_of_stages {S : CSIterSpec M (aleph2In M.carrier)}
+    {G : Set ZFSet.{u}} (hG : IsGeneric (full S) G) (hAll : AllPic S) (hCH : CHIn M.carrier)
+    (h : ∀ α (hα : α ∈ aleph2In M.carrier), CountablyBounded (finalModel hG).carrier α →
+      ∀ R F z, R ⊆ ZFSet.prod (powersetIn (stage hG hα).carrier ZFSet.omega)
+          (powersetIn (stage hG hα).carrier ZFSet.omega) →
+        Omits (stage hG hα).carrier R F z →
+          HasFreeSequenceOver (stage hG hα).carrier (finalModel hG).carrier R) :
+    SeqCompactPointsFullIn (finalModel hG).carrier :=
+  seqCompactPointsFullIn_of_sites hG (hAll.chStages hCH) h
 
 /-- **The iterand at the limit stages.** Let `J` be totally proper and satisfy the isomorphism
 condition, and suppose that it adds free sequences for all relations of being far of the model

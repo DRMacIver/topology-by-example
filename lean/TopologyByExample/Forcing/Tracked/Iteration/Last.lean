@@ -48,10 +48,11 @@ still has no free sequence after that stage. -/
 /-- The two-step argument with the joint condition on the list and levels. -/
 def paired (h : Prepares hT hb) : Paired hb (iteration hT hb) where
   test V _ := Joint V T
-  pic := pic hT hb
+  site := IsLimitOrdinal
+  stages := (pic hT hb).chStages
   small := small hT hb
   noNew := noNew hT hb
-  first := first hT hb
+  first hβ hl := first hT hb (ZFSet.mem_sep.mpr ⟨hβ, hl⟩)
   prepare := h
   select := by
     intro β hβ hl hs G hG hcc hm h₁ R k I he E J hR
@@ -64,8 +65,8 @@ theorem last (hCH : CHIn M.carrier) (hbook : PairBook M.carrier b)
     (hG : IsGeneric (StageReflect.full (iteration hT hb)) G) :
     CHIn (finalModel hG).carrier ∧ SplittingFarHasFreeSequenceIn (finalModel hG).carrier ∧
       SeqCompactPointsFullIn (finalModel hG).carrier := by
-  have P := paired hT hb h
-  exact ⟨(P.noNew _).chIn hG (aleph1_stage P.pic.proper _ hG) hCH,
+  let P := paired hT hb h
+  exact ⟨(P.noNew _).chIn hG (aleph1_stage (P.stages hCH).proper _ hG) hCH,
     P.splitting hCH hbook hG, P.compact hCH hbook hG⟩
 
 end TopologyByExample.Forcing.Tracked.Schedule

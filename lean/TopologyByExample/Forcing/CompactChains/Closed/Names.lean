@@ -65,9 +65,33 @@ theorem representatives (hK : Model V θ K) (hL : Q.le ∈ K) (hE : Represents V
   · rw [← he x (hwc hx), ← he y (hwc hy)]
     exact ht x hx y hy
 
-theorem bound (hc : IsCountablyClosedIn V Q) (hE : Represents V K C E)
+/-- Every chain of conditions in `K` meeting its dense sets has a lower bound. -/
+@[expose] def BoundsAt {V : Set ZFSet.{u}} [TransitiveModel V] (Q : ForcingPoset V)
+    (K : ZFSet.{u}) : Prop :=
+  ∀ U ∈ V, IsCountableIn V U → U ⊆ Q.P ∩ K →
+    (∀ x ∈ U, ∀ y ∈ U, Q.Le x y ∨ Q.Le y x) →
+    (∀ D ∈ K, D ⊆ Q.P → Q.IsDense D → ∃ x ∈ U, x ∈ D) →
+    ∃ q ∈ Q.P, ∀ x ∈ U, Q.Le q x
+
+private theorem closed_bound (hc : IsCountablyClosedIn V Q) {U : ZFSet.{u}}
+    (hU : U ∈ V) (hn : IsCountableIn V U) (hs : U ⊆ Q.P ∩ K)
+    (ht : ∀ x ∈ U, ∀ y ∈ U, Q.Le x y ∨ Q.Le y x) :
+    ∃ q ∈ Q.P, ∀ x ∈ U, Q.Le q x := by
+  obtain ⟨q, hq, -, hl⟩ := ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).chain_bound
+    Q.one_mem_P hU hn (fun _ hx ↦ Q.le_one _ (ZFSet.mem_inter.mp (hs hx)).1) ht
+  exact ⟨q, hq, hl⟩
+
+/-- Countable closure gives the bound independently of genericity. -/
+theorem boundsAt_of_closed (hc : IsCountablyClosedIn V Q) : BoundsAt Q K :=
+  fun _ hU hn hs ht _ ↦ closed_bound hc hU hn hs ht
+
+/-- It suffices to bound the chain of values in the model. -/
+theorem boundBy (hE : Represents V K C E)
     (he : ∀ x ∈ C, apply E x = v x) (hW : W ∈ V) (hw : W ⊆ C) (hwc : IsCountableIn V W)
-    (ht : ∀ x ∈ W, ∀ y ∈ W, Q.Le (v x) (v y) ∨ Q.Le (v y) (v x)) :
+    (ht : ∀ x ∈ W, ∀ y ∈ W, Q.Le (v x) (v y) ∨ Q.Le (v y) (v x))
+    (h : ∀ B ∈ V, IsCountableIn V B → B ⊆ Q.P ∩ K →
+      (∀ x ∈ B, ∀ y ∈ B, Q.Le x y ∨ Q.Le y x) → (∀ x ∈ W, v x ∈ B) →
+        ∃ q ∈ Q.P, ∀ x ∈ B, Q.Le q x) :
     ∃ q ∈ Q.P, ∀ x ∈ W, Q.Le q (v x) := by
   have hE' := hE.eval
   obtain ⟨B, hB, hbc, hb⟩ := exists_countable_image (P := fun x y ↦ y = apply E x)
@@ -78,15 +102,21 @@ theorem bound (hc : IsCountablyClosedIn V Q) (hE : Represents V K C E)
     rintro ⟨x, hx, rfl⟩
     rw [← he x (hw hx)]
     exact ⟨apply_mem hE' (trans hW hx), _, hx, rfl⟩
-  refine ((isCountablyClosedIn_iff_isSigmaClosed _).mp hc).chain_bound
-    Q.one_mem_P hB hbc ?_ ?_ |>.elim fun q h ↦
-      ⟨q, h.1, fun x hx ↦ h.2.2 _ (hm.mpr ⟨x, hx, rfl⟩)⟩
+  have hs (x) (hx : x ∈ W) := hm.mpr ⟨x, hx, rfl⟩
+  refine (h B hB hbc ?_ ?_ hs).elim fun q hq ↦ ⟨q, hq.1, fun x hx ↦ hq.2 _ (hs x hx)⟩
   · intro y hy
     obtain ⟨x, hx, rfl⟩ := hm.mp hy
-    exact Q.le_one _ ((ht x hx x hx).elim id id).mem_left
+    exact ZFSet.mem_inter.mpr ⟨((ht x hx x hx).elim id id).mem_left,
+      he x (hw hx) ▸ hE.sub x (hw hx)⟩
   · intro y hy z hz
     obtain ⟨x, hx, rfl⟩ := hm.mp hy
     obtain ⟨b, hb, rfl⟩ := hm.mp hz
     exact ht x hx b hb
+
+theorem bound (hc : IsCountablyClosedIn V Q) (hE : Represents V K C E)
+    (he : ∀ x ∈ C, apply E x = v x) (hW : W ∈ V) (hw : W ⊆ C) (hwc : IsCountableIn V W)
+    (ht : ∀ x ∈ W, ∀ y ∈ W, Q.Le (v x) (v y) ∨ Q.Le (v y) (v x)) :
+    ∃ q ∈ Q.P, ∀ x ∈ W, Q.Le q (v x) :=
+  boundBy hE he hW hw hwc ht fun _ hB hn hs hl _ ↦ closed_bound hc hB hn hs hl
 
 end TopologyByExample.Forcing.NoNewReals.Closed
