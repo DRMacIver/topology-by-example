@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0531
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalRanks.op531
+forcing_declaration: TopologyByExample.Forcing.Narrow.consistent
+points: 90
+notes: >-
+  Half solved: the normal T₁ space used for TBE-OP-0040 is discretely Lindelöf and not
+  Lindelöf. A discrete subset is bounded in rank, by the prefix argument of G. Fernandes, R.
+  M. Mezabarba and V. de Oliveira Rodrigues (arXiv:2612.22947), who give a regular example in
+  ZFC (TBE-OP-0261). Every bounded initial segment is closed and Lindelöf by induction, using
+  exact upper bounds at limits of uncountable cofinality. The coordinate initial intervals
+  give an open cover with no countable subcover. T. Eisworth and M. Kojman (arXiv:2612.23229)
+  construct a closely related normal linearly Lindelöf space which is not Lindelöf from a good
+  scale at ℵ_ω. The scale here is obtained from a principle with a forcing certificate. The
+  unpaid half is the consistency of a positive answer.
