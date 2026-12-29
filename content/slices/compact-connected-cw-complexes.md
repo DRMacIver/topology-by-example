@@ -106,6 +106,16 @@ exchanges opposite sectors. On their common face $F\times F$ it adds a
 half-turn to the angular coordinate on the annuli of the first factor
 and fixes the second factor.
 
+The involution [lifts](../spaces/five-letter-surface-bundle/homeomorphism-fixed-point-property.md)
+to the [five-letter surface bundle](../spaces/five-letter-surface-bundle/index.md).
+Its fibre is a product of ten surfaces, indexed by the triples from
+a five-element set. The total space still has
+[trivial first homology](../spaces/five-letter-surface-bundle/trivial-first-homology.md),
+but two commuting loops exchanged by the monodromy give a
+[class of order two in degree two](../spaces/five-letter-surface-bundle/results/second-torsion.md).
+Its [Euler characteristic](../spaces/five-letter-surface-bundle/euler-characteristic-zero.md)
+is $-4096$.
+
 The [pentagon-heptagon small cover](../spaces/pentagon-heptagon-small-cover/index.md)
 is an aspherical four-manifold with the
 [fixed-point property](../spaces/pentagon-heptagon-small-cover/fixed-point-property.md).
@@ -126,6 +136,23 @@ Consequently each self-map is
 The two Lefschetz numbers are $1$ and
 [$2+\dim_{\mathbb Q}H_2(M;\mathbb Q)$](../spaces/triangle-fibre-product-manifold/euler-characteristic-zero.md),
 where $M$ denotes this manifold.
+
+A finite covering can separate the two fixed-point properties.
+The [marked triangle cover](../spaces/marked-triangle-cover/index.md)
+has [degree $221$ over $M$](../spaces/marked-triangle-cover/results/marking.md).
+Its [first homology maps onto $\mathbb Z$](../spaces/marked-triangle-cover/results/first-homology.md),
+so it [admits a continuous map without fixed points](../spaces/marked-triangle-cover/fixed-point-property.md).
+Yet [every homeomorphism fixes a point](../spaces/marked-triangle-cover/homeomorphism-fixed-point-property.md).
+On a further finite cover, a suitable lift has nonzero Lefschetz number.
+The key term comes from a
+[vertex orbit with stabiliser of order $55$](../spaces/marked-triangle-cover/results/first-trace.md).
+
+There is also a [bundle over $M$](../spaces/permuted-power-bundle/index.md)
+with fibre $M^{17}$ in which the factors are permuted by the alternating
+group. Its [fifth homology contains an element of order two](../spaces/permuted-power-bundle/results/fifth-homology.md).
+The [three possible Lefschetz numbers](../spaces/permuted-power-bundle/results/lefschetz-numbers.md)
+are $1$, $\chi(M)$ and $\chi(M)^{18}$. In particular the total space
+[has the fixed-point property](../spaces/permuted-power-bundle/fixed-point-property.md).
 
 ## Fixed points on H-spaces
 
