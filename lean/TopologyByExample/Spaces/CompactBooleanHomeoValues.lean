@@ -6,11 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LeafBundle015
-public import TopologyByExample.Theorems.CountableDispersionSet
+public import TopologyByExample.Spaces.RigidSubtreeEmbedding
 public import TopologyByExample.Theorems.FreeCountability
 import TopologyByExample.Cardinals.StandardQualitative
 import all TopologyByExample.Spaces.LeafBundle015
-import all TopologyByExample.Spaces.RigidAttachments
 
 /-!
 # The compact Boolean homeomorphism space
@@ -21,7 +20,8 @@ connected. A countable set whose complement is totally disconnected exists in ea
 hence in the whole space.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+David R. MacIver. The subtree arguments were simplified by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -34,38 +34,8 @@ namespace TopologyByExample
 theorem HasCountableDispersionSet.of_continuous_injective {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : Continuous f) (hi : Injective f)
     (h : HasCountableDispersionSet Y) : HasCountableDispersionSet X := by
-  obtain ⟨D, hD, ht⟩ := h.exists_set
-  refine ⟨f ⁻¹' D, hD.preimage hi, fun s hs hc x hx y hy ↦ hi ?_⟩
-  exact ht _ (image_subset_iff.mpr hs) (hc.image f hf.continuousOn) (mem_image_of_mem f hx)
-    (mem_image_of_mem f hy)
-
-open RigidAttachmentsConstruction RigidDendriteConstruction in
-/-- The subtrees of the rigid dendrite have countable dispersion sets. -/
-theorem RigidSubtree.hasCountableDispersionSet (n : ℕ) :
-    HasCountableDispersionSet (RigidSubtree n) := by
-  have h0 : IsDendritePoint (unshift n 0) := by
-    have hz : ∀ e, e ≠ 0 → unshift n 0 e = 0 := fun e he ↦ by simp [unshift, he]
-    refine ⟨fun e ↦ ?_, fun e he hp ↦ ?_, fun a b ha _ _ _ ↦ Or.inl (by simp [hz a ha])⟩
-    · by_cases he : e = 0
-      · subst he
-        simp only [unshift, dyadicI, update_self, edgeLen_zero, (dyadic_lt_one n).le]
-      · simp [hz e he, (edgeLen_pos e).le]
-    · simp [hz e he] at hp
-  have hd : ∀ z : RigidSubtree n, IsDendritePoint (unshift n z.val) := by
-    rintro ⟨z, rfl | hz⟩
-    · exact h0
-    · exact hz.2.2
-  refine .of_continuous_injective (f := fun z : RigidSubtree n ↦
-    (⟨unshift n z.val, hd z⟩ : RigidDendrite))
-    (((continuous_unshift n).comp continuous_subtypeVal).subtype_mk _) ?_
-    RigidDendrite.hasCountableDispersionSet
-  intro x y hxy
-  have h : unshift n x.val = unshift n y.val := congrArg Subtype.val hxy
-  refine Subtype.ext (funext fun e ↦ ?_)
-  by_cases he : e = 0
-  · subst he
-    rw [isSubtreePoint_coord_zero x.property, isSubtreePoint_coord_zero y.property]
-  · simpa [unshift, he] using congrFun h e
+  have := h
+  exact hasCountableDispersionSet_of_injective hi hf
 
 namespace Spaces.CompactBooleanHomeoSpace
 
@@ -110,14 +80,8 @@ theorem not_preconnectedSpace : ¬ PreconnectedSpace Point := by
 theorem not_totallyPathDisconnectedSpace : ¬ TotallyPathDisconnectedSpace Point := by
   intro h
   obtain ⟨x, hx⟩ := exists_ne (RigidSubtree.root 0)
-  have hj : Joined x (RigidSubtree.root 0) := ⟨{
-    toFun := fun t ↦ RigidSubtree.subtreeGeodesic ((1 - (t : ℝ)) *
-      RigidAttachmentsConstruction.subTotalLen x.val) x
-    continuous_toFun := RigidSubtree.continuous_subtreeGeodesic.comp
-      (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-        continuous_const)
-    source' := by simp [RigidSubtree.subtreeGeodesic_totalLen]
-    target' := by simp [RigidSubtree.subtreeGeodesic_zero] }⟩
+  have := RigidSubtree.pathConnectedSpace 0
+  have hj := PathConnectedSpace.joined x (RigidSubtree.root 0)
   exact hx (piece.inj (h.eq_of_joined _ _ (hj.map (continuous_piece 0 false)))).2.2.eq
 
 private theorem subset_piece {s : Set Point} (hs : IsPreconnected s) {n : ℕ} {b : Bool}
