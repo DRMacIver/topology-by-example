@@ -30,7 +30,7 @@ open TransitiveModel LadderPoset
 open Filter
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D : Edges.{u}}
-variable {B b c U p q e d : ZFSet.{u}}
+variable {B b a c U p q e d : ZFSet.{u}}
 
 /-- The second coordinates in the condition are all below d. -/
 def Below (p d : ZFSet.{u}) : Prop := ∀ c y v, mark c y v ∈ p → y ∈ d
@@ -70,29 +70,70 @@ theorem Legal.filled_obeys (hp : D.Legal V B b p) (h : D.Valid V)
   rw [hf.2 _ _ _ hx (hs hw')]
   exact (ho _ hi hki _ hw hw').imp_right fun hg ↦ hg.mono hs
 
+theorem Obeys.copy (h : D.Obeys B p c e) (hs : p ⊆ q)
+    (hr : ∀ y v, mark c y v ∈ q → mark c y v ∈ p) : D.Obeys B q c e := by
+  obtain ⟨k, hk, ho⟩ := h
+  exact ⟨_, hk, fun i hi hki v hv hx ↦
+    (ho i hi hki v hv (hr _ _ hx)).imp_right fun h ↦ h.mono hs⟩
+
+theorem Family.splice (h : D.Family V B b U) (hv : D.Valid V) (ha : a ⊆ b)
+    (hp : D.Legal V B a p) (hs : ∀ r ∈ U, part V r a ⊆ p) (hd : d ∈ aleph1In V)
+    (hb : ∀ r ∈ U, Below r d)
+    (hf : ∀ c ∈ strips (ZFSet.sUnion U), c ∉ a → ∀ e ∈ d, ∃ r ∈ U, Filled r c e)
+    (ht : d ∈ D.E → ∀ c ∈ strips (ZFSet.sUnion U), c ∉ a →
+      D.Obeys B (ZFSet.sUnion U) c d) :
+    D.Legal V B b (ZFSet.sUnion U ∪ p) := by
+  have hsub : part V (ZFSet.sUnion U) a ⊆ p := by
+    intro z hz
+    obtain ⟨hx, x, hx', v, rfl⟩ := mem_restrict.mp hz
+    obtain ⟨r, hr, hz⟩ := ZFSet.mem_sUnion.mp hx
+    exact hs _ hr (pair_mem_restrict.mpr ⟨hz, hx'⟩)
+  have hu := hp.larger ha
+  have hts : ZFSet.sUnion U ⊆ entries V b := by
+    intro z hz
+    obtain ⟨r, hr, hz⟩ := ZFSet.mem_sUnion.mp hz
+    exact (h.each _ hr).sub hz
+  have hn := isCountableIn_sUnion_of_isCountableIn h.mem h.cnt (fun _ hr ↦ (h.each _ hr).count)
+  refine ⟨union_mem (sUnion_mem h.mem) hp.mem, union_inside hts hu.sub,
+    isCountableIn_union (sUnion_mem h.mem) hp.mem hn hp.count,
+    compat_part h.function hp.sub
+      (sub_function hp.fn (union_inside hsub (fun _ hx ↦ hx))), fun c _ e he ↦ ?_⟩
+  by_cases hc : c ∈ a
+  · apply (hp.obeys _ hc _ he).copy (right_union _ _)
+    intro y v hx
+    apply (ZFSet.mem_union.mp hx).elim _ id
+    exact fun h ↦ hsub (mark_part.mpr ⟨h, hc, (mem_entries.mp (hts h)).1.2⟩)
+  refine Obeys.copy (p := ZFSet.sUnion U) ?_ (left_union _ _)
+    (fun y v hx ↦ (ZFSet.mem_union.mp hx).resolve_right (fun h ↦ hc (hp.mark h).1))
+  by_cases hcs : c ∈ strips (ZFSet.sUnion U)
+  · rcases (isOrdinal_aleph1In.mem (hv.sub he)).mem_trichotomous (isOrdinal_aleph1In.mem hd)
+        with hlt | rfl | hgt
+    · obtain ⟨r, hr, hf'⟩ := hf c hcs hc e hlt
+      exact (h.each _ hr).filled_obeys hv he (sub_join hr) h.function hf'
+    · exact ht he c hcs hc
+    · apply eventually_nat.mpr
+      filter_upwards [hv.cofinal he hgt] with i hi v _ hx
+      obtain ⟨r, hr, hx'⟩ := ZFSet.mem_sUnion.mp hx
+      exact (ZFSet.mem_asymm hi (hb _ hr _ _ _ hx')).elim
+  exact ⟨_, zfNat_mem_omega 0, fun _ _ _ _ _ hm ↦
+    (hcs (mem_strips.mpr ⟨_, _, hm⟩)).elim⟩
+
 theorem Family.join (h : D.Family V B b U) (hv : D.Valid V) (hd : d ∈ aleph1In V)
     (hb : ∀ p ∈ U, Below p d)
     (hf : ∀ c ∈ strips (ZFSet.sUnion U), ∀ e ∈ d, ∃ p ∈ U, Filled p c e)
     (ht : d ∈ D.E → ∀ c ∈ strips (ZFSet.sUnion U), D.Obeys B (ZFSet.sUnion U) c d) :
     D.Legal V B b (ZFSet.sUnion U) := by
-  refine ⟨sUnion_mem h.mem, ?_,
-    isCountableIn_sUnion_of_isCountableIn h.mem h.cnt (fun _ hp ↦ (h.each _ hp).count),
-    h.function, fun c _ e he ↦ ?_⟩
-  · intro x hx
-    obtain ⟨p, hp, hx'⟩ := ZFSet.mem_sUnion.mp hx
-    exact (h.each _ hp).sub hx'
-  · by_cases hc : c ∈ strips (ZFSet.sUnion U)
-    · rcases (isOrdinal_aleph1In.mem (hv.sub he)).mem_trichotomous
-          (isOrdinal_aleph1In.mem hd) with hlt | rfl | hgt
-      · obtain ⟨p, hp, hf'⟩ := hf c hc e hlt
-        exact (h.each _ hp).filled_obeys hv he (sub_join hp) h.function hf'
-      · exact ht he c hc
-      · apply eventually_nat.mpr
-        filter_upwards [hv.cofinal he hgt] with i hi v _ hx
-        obtain ⟨p, hp, hx'⟩ := ZFSet.mem_sUnion.mp hx
-        exact (ZFSet.mem_asymm hi (hb _ hp _ _ _ hx')).elim
-    · exact ⟨_, zfNat_mem_omega 0, fun _ _ _ _ _ hm ↦
-        (hc (mem_strips.mpr ⟨_, _, hm⟩)).elim⟩
+  have he : ZFSet.sUnion U ∪ ∅ = ZFSet.sUnion U := ZFSet.ext fun x ↦
+    ⟨fun hx ↦ (ZFSet.mem_union.mp hx).resolve_right (ZFSet.notMem_empty x),
+      fun hx ↦ left_union _ _ hx⟩
+  have h0 : (∅ : ZFSet.{u}) ⊆ b := fun _ hx ↦ (ZFSet.notMem_empty _ hx).elim
+  have hs (r) (_ : r ∈ U) : part V r ∅ ⊆ ∅ := by
+    intro z hz
+    obtain ⟨_, x, hx, _, _⟩ := mem_restrict.mp hz
+    obtain ⟨y, hy, _⟩ := ZFSet.mem_prod.mp hx
+    exact (ZFSet.notMem_empty y hy).elim
+  rw [← he]
+  exact h.splice hv h0 Legal.empty hs hd hb (fun c hc _ ↦ hf c hc) (fun he c hc _ ↦ ht he c hc)
 
 end Edges
 
