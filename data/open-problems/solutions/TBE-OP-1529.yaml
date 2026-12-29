@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1529
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MoscowObstruction.op1529
+points: 60
+notes: >-
+  The Raĭkov complete group from TBE-OP-1527 is a strong PT-group since any Gδ-dense
+  embedding in a Hausdorff group is also closed and hence surjective. The displacement
+  function still has no factorization through a Hausdorff Moscow group.

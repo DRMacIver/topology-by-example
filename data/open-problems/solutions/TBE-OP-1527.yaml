@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1527
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MoscowObstruction.op1527
+points: 60
+notes: >-
+  The isometry group in TBE-OP-0865 is Raĭkov complete. Evaluate a filter converging in an
+  overgroup at each point, forwards and backwards. The evaluations have Cauchy images and
+  the limiting pair is an isometry with its inverse by Deklan Webster’s closed embedding
+  argument. Displacement of the zero function is continuous. Any factorization through a
+  Moscow group would detect displacement less than one at the identity, contradicting the
+  two families of tests. Surjectivity of the homomorphism is unnecessary.
