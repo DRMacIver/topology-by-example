@@ -1,5 +1,5 @@
 problem_id: TBE-OP-2014
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 date: "2026-12-29"
 contributor: "David R. MacIver"
@@ -14,5 +14,6 @@ notes: >-
   construction retain their cardinality under countable powers, by comparison with
   homomorphic images. Count the cyclic generators of the sequence quotient by order, then
   assign limits for all generators along one selective ultrafilter. The resulting Hausdorff
-  group topology is countably compact. This excludes the requested group under GCH. The ZFC
-  question remains open.
+  group topology is countably compact. This excludes the requested group under GCH. The
+  equivalence for torsion groups under a condition weaker than GCH is due to Castro-Pereira
+  and Tomita (Topology Appl. 157 (2010), 44–52). The ZFC question remains open.
