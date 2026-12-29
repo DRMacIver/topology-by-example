@@ -1,13 +1,30 @@
 problem_id: TBE-OP-0953
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.not_op0953"
-forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
-points: 30
-notes: >-
-  The normal nonmetrizable Moore plane in Model 7a embeds as a set into the real plane and thus has size at most the continuum. Consistency of metrizability for every such space remains open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.NormalMooreConsequences.not_op0953"
+    forcing_declaration: "TopologyByExample.Forcing.model7aConsistentWithZFC"
+    points: 30
+    notes: >-
+      The normal nonmetrizable Moore plane in Model 7a embeds as a set into the real plane and thus has size at most the continuum. Consistency of metrizability for every such space remains open.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op0953
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+    points: 30
+    notes: >-
+      Relative to a supercompact cardinal, finite control holds in a Cohen extension. Finite
+      control makes every normal Moore space collectionwise normal and thus metrizable by Bing's
+      theorem. This supplies the other side of the formal statement, paired with the Q-set
+      construction in Model 7a. The source asks for consistency without large cardinal
+      assumptions, which remains unanswered.

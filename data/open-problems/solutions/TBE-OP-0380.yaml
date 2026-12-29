@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0380
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op0380
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 90
+notes: >-
+  Relative to a supercompact cardinal, finite control holds in a Cohen extension. A
+  development gives first countability, so a normal Moore space is collectionwise normal by
+  finite control. Bing's theorem makes it metrizable and thus submetrizable. Whether there
+  can be a counterexample remains open.

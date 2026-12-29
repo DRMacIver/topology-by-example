@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2966
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op2966
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 30
+notes: >-
+  Relative to a supercompact cardinal, finite control holds in a Cohen extension. A point
+  belongs to at most one member of each of the countably many disjoint families forming the
+  base. This gives first countability, so a normal space with this base must be
+  collectionwise normal by finite control. Existence in another model remains open.

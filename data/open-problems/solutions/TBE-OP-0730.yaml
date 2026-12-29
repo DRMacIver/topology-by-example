@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0730
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op0730
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 90
+notes: >-
+  Relative to a supercompact cardinal, finite control holds in a Cohen extension. Euclidean
+  neighbourhoods give first countability, so every normal manifold is collectionwise normal
+  by finite control. This does not remove the large cardinal assumption from the consistency
+  argument. The opposite side remains open here.

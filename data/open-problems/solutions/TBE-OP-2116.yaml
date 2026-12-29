@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2116
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op2116
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 30
+notes: >-
+  Relative to a supercompact cardinal, finite control holds in a Cohen extension. Pad two
+  disjoint closed sets with empty sets to reach exactly aleph-one indices. The assumed
+  separation gives normality. The development gives first countability, so finite control
+  gives full collectionwise normality. Apply Bing's metrization theorem. The other side
+  remains open.

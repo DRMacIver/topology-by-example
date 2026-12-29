@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4254
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op4254
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 30
+notes: >-
+  Relative to a supercompact cardinal, finite control holds in a Cohen extension. Finite
+  control forces every normal first countable space to be collectionwise normal. This rules
+  out the second conjunct, independently of the weaker separation requirement in the first.
+  The consistency of both together is still open here.

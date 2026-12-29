@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2965
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op2965
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 30
+notes: >-
+  Relative to a supercompact cardinal, finite control holds in a Cohen extension. The normal
+  Moore square is first countable and thus collectionwise normal by finite control. It is
+  metrizable by Bing's theorem, so its diagonal copy of the original space is even
+  metrizable. The reverse consistency question is left open.

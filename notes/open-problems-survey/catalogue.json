@@ -30322,7 +30322,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 2(b)(ii), p. 722",
       "axioms_or_forcing_note": "Consistency question; Fleissner proved full NMSC requires an inner model with a measurable cardinal, while the consistency strength of NMSC for size <= c remains open.",
-      "status_notes": "The normal Moore plane over an uncountable Q-set refutes the stated universal assertion in one model. The question asks for the other direction, a model in which every normal Moore space of size at most 𝔠 is metrizable.",
+      "status_notes": "The normal Moore plane over an uncountable Q-set refutes the universal assertion. Relative to a supercompact cardinal, finite control makes all normal Moore spaces metrizable. These results settle both sides under the catalogue’s consistency rules. The source asks for a consistency proof without large cardinal assumptions, which remains open.",
       "rank": 953,
       "id": "TBE-OP-0953"
     },
