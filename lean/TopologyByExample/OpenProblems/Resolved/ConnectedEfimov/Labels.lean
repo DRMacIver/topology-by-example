@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.DiamondArrays
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Seed
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A slowly varying label space
@@ -35,7 +36,7 @@ open scoped Cardinal
 
 namespace TopologyByExample.ConnectedEfimov
 
-open ConnectedFedorchuk OrdinalCombinatorics OnePoint
+open ConnectedFedorchuk OrdinalCombinatorics OnePoint ProductStages
 
 noncomputable section
 

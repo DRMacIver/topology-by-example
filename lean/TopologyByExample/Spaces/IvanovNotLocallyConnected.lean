@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
 import all TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # The connected Ivanov compactum and its square are not locally connected
@@ -30,7 +31,7 @@ namespace TopologyByExample
 
 namespace IvanovCore
 
-open OrdinalCombinatorics
+open OrdinalCombinatorics ProductStages
 
 /-- The least element of the index set of the stages. -/
 noncomputable local instance : OrderBot OrdinalCombinatorics.OmegaOne :=

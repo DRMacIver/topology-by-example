@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Step
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A slowly varying sequence clustering in the connected Fedorchuk compactum
@@ -33,7 +34,7 @@ open scoped Cardinal
 
 namespace TopologyByExample.ConnectedEfimov
 
-open ConnectedFedorchuk
+open ConnectedFedorchuk ProductStages
 
 /-- The stages `ω₁`. -/
 public abbrev Stage : Type := OrdinalCombinatorics.OmegaOne

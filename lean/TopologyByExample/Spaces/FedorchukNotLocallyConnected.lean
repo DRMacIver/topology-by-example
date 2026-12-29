@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # The connected Fedorchuk compactum is not locally connected
@@ -123,6 +124,8 @@ theorem exists_ne_of_denseRange {X : Type*} [TopologicalSpace X] [T1Space X] [No
   exact hy (closure_minimal hr isClosed_singleton (he y))
 
 namespace ConnectedFedorchuk
+
+open ProductStages
 
 /-- The least element of the index set of the stages. -/
 noncomputable local instance : OrderBot OrdinalCombinatorics.OmegaOne :=

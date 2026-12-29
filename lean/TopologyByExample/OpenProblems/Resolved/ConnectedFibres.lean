@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.Theorems.DiamondArrays
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A compactum without crowded zero-dimensional closed subsets
@@ -35,7 +36,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample.OpenProblems.Resolved.ConnectedFibres
 
-open ConnectedFedorchuk OrdinalCombinatorics Solutions
+open ConnectedFedorchuk OrdinalCombinatorics ProductStages Solutions
 
 /-- The least countable ordinal. -/
 noncomputable local instance : OrderBot OrdinalCombinatorics.OmegaOne :=

@@ -4082,6 +4082,14 @@ provide the finite-boundary basis and its unbounded finite lower bounds.
 inverse limit, its retained stages, branch points, universality, boundary order
 and complete property profile.
 
+### Initial projections in products
+
+[`Theorems/ProductStages.lean`](TopologyByExample/Theorems/ProductStages.lean)
+expresses agreement below a stage by equality of restrictions. The fibres of
+these projections are closed for T₁ factors. The lemmas on saturated sets
+apply to any relation, including agreement on a fixed factor together with
+the initial coordinates of a second factor.
+
 ### Simultaneous diamond guesses
 
 [`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)

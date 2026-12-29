@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
 import all TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # The connected Ostaszewski compactum is not locally connected
@@ -25,7 +26,7 @@ open Set Filter Topology Function
 
 namespace TopologyByExample.ConnectedOstaszewski
 
-open OrdinalCombinatorics
+open OrdinalCombinatorics ProductStages
 
 /-- The least element of the index set of the stages. -/
 noncomputable local instance : OrderBot OrdinalCombinatorics.OmegaOne :=

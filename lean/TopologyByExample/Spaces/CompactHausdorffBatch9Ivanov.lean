@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.DiamondLadders
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # Ivanov-type diamond compacta with hereditarily separable squares
@@ -43,14 +44,15 @@ shrinking toward the `p α`-fibre. The pieces simultaneously seal:
 - 2D diagonal pairs `(a, b) ∈ decode2D β` with disjoint bump pieces assigning arbitrary pairs of
   dense values `(denseF k₁, denseF k₂)`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 public noncomputable section
 
 open Set Order Filter Topology TopologicalSpace Function
 open scoped Cardinal
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.IvanovCore
 
@@ -148,72 +150,6 @@ private structure MetricFiberData (F : Type) [TopologicalSpace F] where
 
 /-- Ambient cube `ω₁ → F` (`Type 0`). -/
 private abbrev Ambient (F : Type) : Type := StageOrd → F
-
-/-- Coordinate projection onto coordinates strictly below `α`. -/
-private def proj {F : Type} (α : StageOrd) (x : Ambient F) : Iio α → F :=
-  fun ξ ↦ x ξ.val
-
-/-- Two points of `Ambient F` agree strictly below `α`. -/
-private def Agree {F : Type} (α : StageOrd) (x y : Ambient F) : Prop :=
-  ∀ ξ < α, x ξ = y ξ
-
-/-- A subset of `Ambient F` depends only on coordinates strictly below `α`. -/
-private def SatBelow {F : Type} (α : StageOrd) (S : Set (Ambient F)) : Prop :=
-  ∀ ⦃x y : Ambient F⦄, Agree α x y → (x ∈ S ↔ y ∈ S)
-
-private theorem agree_refl {F : Type} (α : StageOrd) (x : Ambient F) : Agree α x x :=
-  fun _ _ ↦ rfl
-
-private theorem agree_symm {F : Type} {α : StageOrd} {x y : Ambient F} (h : Agree α x y) :
-    Agree α y x :=
-  fun ξ hξ ↦ (h ξ hξ).symm
-
-private theorem agree_trans {F : Type} {α : StageOrd} {x y z : Ambient F}
-    (h1 : Agree α x y) (h2 : Agree α y z) : Agree α x z :=
-  fun ξ hξ ↦ (h1 ξ hξ).trans (h2 ξ hξ)
-
-private theorem agree_mono {F : Type} {β α : StageOrd} (hβα : β ≤ α) {x y : Ambient F}
-    (h : Agree α x y) : Agree β x y :=
-  fun ξ hξ ↦ h ξ (lt_of_lt_of_le hξ hβα)
-
-private theorem agree_iff_proj_eq {F : Type} {α : StageOrd} {x y : Ambient F} :
-    Agree α x y ↔ proj α x = proj α y := by
-  constructor
-  · intro h; funext ξ; exact h ξ.val ξ.property
-  · intro h ξ hξ; exact congrFun h ⟨ξ, hξ⟩
-
-private theorem continuous_proj {F : Type} [TopologicalSpace F] (α : StageOrd) :
-    Continuous (proj (F := F) α) :=
-  continuous_pi fun ξ ↦ continuous_apply ξ.val
-
-private theorem satBelow_mono {F : Type} {β α : StageOrd} (hβα : β ≤ α) {S : Set (Ambient F)}
-    (hS : SatBelow β S) : SatBelow α S :=
-  fun _ _ hxy ↦ hS (agree_mono hβα hxy)
-
-private theorem satBelow_inter {F : Type} {α : StageOrd} {S T : Set (Ambient F)}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∩ T) :=
-  fun _ _ hxy ↦ and_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_union {F : Type} {α : StageOrd} {S T : Set (Ambient F)}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∪ T) :=
-  fun _ _ hxy ↦ or_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_compl {F : Type} {α : StageOrd} {S : Set (Ambient F)}
-    (hS : SatBelow α S) : SatBelow α Sᶜ :=
-  fun _ _ hxy ↦ not_congr (hS hxy)
-
-private theorem satBelow_not_agree {F : Type} (α : StageOrd) (p : Ambient F) :
-    SatBelow α {y : Ambient F | ¬ Agree α y p} :=
-  fun _ _ hxy ↦ not_congr ⟨fun h ↦ agree_trans (agree_symm hxy) h, fun h ↦ agree_trans hxy h⟩
-
-private theorem isClosed_agree {F : Type} [TopologicalSpace F] [T2Space F]
-    (α : StageOrd) (p : Ambient F) :
-    IsClosed {x : Ambient F | Agree α x p} := by
-  have hEq : {x : Ambient F | Agree α x p} = proj α ⁻¹' {proj α p} := by
-    ext x
-    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
-  rw [hEq]
-  exact isClosed_singleton.preimage (continuous_proj α)
 
 private theorem exists_box_subset {F : Type} [TopologicalSpace F] {x : Ambient F}
     {U : Set (Ambient F)} (hUo : IsOpen U) (hxU : x ∈ U) :
@@ -915,7 +851,7 @@ private theorem no_isolated_in_split_fiber {F : Type} [TopologicalSpace F] (FD :
           (hU_lt_o.inter (isClosed_agree γ _).isOpen_compl).inter hU_yo,
           ⟨⟨hyU, hynot⟩, hyU_y⟩⟩
       have hWsat : SatBelow γ W :=
-        satBelow_inter (satBelow_inter hU_lt_sat (satBelow_not_agree γ _))
+        Saturated.inter (Saturated.inter hU_lt_sat (satBelow_not_agree γ _))
           fun y₁ y₂ hy ↦ by simp only [mem_preimage, hV.g_sat γ hγα y₁ y₂ hy]
       have hzW : z ∈ W :=
         ⟨⟨hzU_lt, hzp⟩, by change (Fst γ hγα).2 z ∈ V_eq; rw [← hzγ_eq]; exact hzV_eq⟩
@@ -1251,7 +1187,7 @@ private theorem exists_diag_fiber_piece {F : Type} [TopologicalSpace F] (FD : Fi
     have hz1 : z ∉ K₁ := fun h ↦ hz (Or.inl h)
     have hz2 : z ∉ K₂ := fun h ↦ hz (Or.inr h)
     simp only [φ, hz1, ↓reduceIte, hφ₂out z hz2]
-  refine ⟨K, φ, hK₁cl.union hK₂cl, satBelow_union hK₁sat hK₂sat,
+  refine ⟨K, φ, hK₁cl.union hK₂cl, Saturated.union hK₁sat hK₂sat,
     union_subset (fun z hz ↦ (hK₁sub hz).2) (fun z hz ↦ (hK₂sub hz).2),
     fun h ↦ h.elim hpnotK₁ hpnotK₂, hφcont, hφsat, hφout,
     a, b, habR, hap, hbp, hab, ?_, ?_⟩
@@ -1465,7 +1401,7 @@ private def nextPieceState {F : Type} [TopologicalSpace F] {FD : FiberData F}
     ⟨K, φ, hP.1, hP.2.1, hKball, hP.2.2.2.1, hP.2.2.2.2.1, hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1⟩
   exact
     ⟨pc, prev.cumUnion ∪ K, prev.cumClosed.union hP.1,
-      satBelow_union prev.cumSat hP.2.1,
+      Saturated.union prev.cumSat hP.2.1,
       fun h ↦ h.elim prev.cumNotMem hP.2.2.2.1,
       subset_union_right⟩
 
@@ -2161,7 +2097,7 @@ private theorem satBelow_pullback_step {F : Type} [TopologicalSpace F] {FD : Fib
     (D : IvanovData FD) (γ : StageOrd) {U_lt : Set (Ambient F)} (hU_lt_sat : SatBelow γ U_lt)
     (V_eq : Set F) :
     SatBelow γ (U_lt ∩ {z : Ambient F | ¬ Agree γ z (splitPt D γ)} ∩ (splitMap D γ ⁻¹' V_eq)) :=
-  satBelow_inter (satBelow_inter hU_lt_sat (satBelow_not_agree γ _))
+  Saturated.inter (Saturated.inter hU_lt_sat (satBelow_not_agree γ _))
     fun _ _ hy ↦ by simp only [mem_preimage, splitMap_sat D γ hy]
 
 /-- Post-split 1D closure induction: once the `α₀`-fibre of `splitPt D α₀` at stage `Order.succ α₀`
@@ -3184,7 +3120,7 @@ private theorem sharp_induction_left {F : Type} [TopologicalSpace F] {FD : Fiber
     let U_lt' : Set (Ambient F) := U_lt \ E_bad
     have hU_lt'_o : IsOpen U_lt' := hU_lt_o.sdiff hEcl
     have hU_lt'_sat : SatBelow α₁ U_lt' :=
-      satBelow_inter hU_lt_sat (satBelow_compl (satBelow_mono hα₁_ge hEsat))
+      Saturated.inter hU_lt_sat (Saturated.compl (satBelow_mono hα₁_ge hEsat))
     have hpU_lt' : splitPt D α₁ ∈ U_lt' :=
       ⟨(hU_lt_sat (agree_symm hw₁α₁)).2 hw₁U_lt, fun hpE ↦ huE ((hEsat hα₁_ag).1 hpE)⟩
     obtain ⟨B, hvB, hBsub⟩ :=
@@ -3327,7 +3263,7 @@ private theorem sharp_induction_right {F : Type} [TopologicalSpace F] {FD : Fibe
     let V_lt' : Set (Ambient F) := V_lt \ E_bad
     have hV_lt'_o : IsOpen V_lt' := hV_lt_o.sdiff hEcl
     have hV_lt'_sat : SatBelow α₂ V_lt' :=
-      satBelow_inter hV_lt_sat (satBelow_compl (satBelow_mono hα₂_ge hEsat))
+      Saturated.inter hV_lt_sat (Saturated.compl (satBelow_mono hα₂_ge hEsat))
     have hpV_lt' : splitPt D α₂ ∈ V_lt' :=
       ⟨(hV_lt_sat (agree_symm hw₂α₂)).2 hw₂V_lt, fun hpE ↦ hvE ((hEsat hα₂_ag).1 hpE)⟩
     obtain ⟨B, huB, hBsub⟩ :=
@@ -3562,7 +3498,7 @@ private theorem mem_closure_2D_of_decode {F : Type} [TopologicalSpace F] {FD : F
     obtain ⟨_, hk₂B, ⟨k₂, rfl⟩⟩ := FD.dense_range.inter_open_nonempty B_eq hB_eq_o ⟨w₂ α₁, hw₂B⟩
     obtain ⟨a, b, ⟨habD, _, _⟩, _, _, _, hafib, hbfib⟩ :=
       splitMap_spec2DDiag D hα₁pos hα₁_mem.1 haccD hsing₁ k₁ k₂
-        (hU_lt_o.inter hV_lt_o) (satBelow_inter hU_lt_sat hV_lt_sat) ⟨hpU_lt, hpV_lt⟩
+        (hU_lt_o.inter hV_lt_o) (Saturated.inter hU_lt_sat hV_lt_sat) ⟨hpU_lt, hpV_lt⟩
     obtain ⟨c, hcC, hca, hcb⟩ := hdec a b habD
     have ⟨hc₁UV, hc₁ne, hc₁g⟩ :=
       hafib c.1.val (XSet_subset_XStage D α₁ c.1.property) (agree_symm hca)
@@ -3833,7 +3769,7 @@ private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : Fibe
         rw [hη₁y ξ.val hξδ, hy0 ξ.val ξ.property]; exact (hu₂ ξ hξ).2
     · let W₂' := W₂ ∩ {w : Ambient F | ¬ Agree lam w (z η₀).2.val}
       have hW₂'o : IsOpen W₂' := hW₂o.inter (isClosed_agree lam _).isOpen_compl
-      have hW₂'sat : SatBelow lam W₂' := satBelow_inter hW₂sat (satBelow_not_agree lam _)
+      have hW₂'sat : SatBelow lam W₂' := Saturated.inter hW₂sat (satBelow_not_agree lam _)
       have hyW₂' : (z lam).2.val ∈ W₂' := ⟨hyW₂, fun h ↦ hy0 (agree_symm h)⟩
       obtain ⟨η₁, hη₁lam, hη₁W₁, hη₁W₂'⟩ := hpickInBox W₁ W₂' hW₁o hW₁sat hxW₁ hW₂'o hW₂'sat hyW₂'
       have hη₁ne0 : η₁ ≠ η₀ := fun h ↦ hη₁W₂'.2 (h ▸ agree_refl _ _)
@@ -3842,7 +3778,7 @@ private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : Fibe
       by_cases hy1 : Agree lam (z η₁).2.val (z lam).2.val
       · let W₁' := W₁ ∩ {w : Ambient F | ¬ Agree lam w (z η₁).1.val}
         have hW₁'o : IsOpen W₁' := hW₁o.inter (isClosed_agree lam _).isOpen_compl
-        have hW₁'sat : SatBelow lam W₁' := satBelow_inter hW₁sat (satBelow_not_agree lam _)
+        have hW₁'sat : SatBelow lam W₁' := Saturated.inter hW₁sat (satBelow_not_agree lam _)
         have hxW₁' : (z lam).1.val ∈ W₁' := ⟨hxW₁, fun h ↦ hnx₁ (agree_symm h)⟩
         obtain ⟨η₂, hη₂lam, hη₂W₁', hη₂W₂'⟩ :=
           hpickInBox W₁' W₂' hW₁'o hW₁'sat hxW₁' hW₂'o hW₂'sat hyW₂'
@@ -3855,7 +3791,7 @@ private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : Fibe
   · by_cases hy0 : Agree lam (z η₀).2.val (z lam).2.val
     · let W₁' := W₁ ∩ {w : Ambient F | ¬ Agree lam w (z η₀).1.val}
       have hW₁'o : IsOpen W₁' := hW₁o.inter (isClosed_agree lam _).isOpen_compl
-      have hW₁'sat : SatBelow lam W₁' := satBelow_inter hW₁sat (satBelow_not_agree lam _)
+      have hW₁'sat : SatBelow lam W₁' := Saturated.inter hW₁sat (satBelow_not_agree lam _)
       have hxW₁' : (z lam).1.val ∈ W₁' := ⟨hxW₁, fun h ↦ hx0 (agree_symm h)⟩
       obtain ⟨η₁, hη₁lam, hη₁W₁', hη₁W₂⟩ := hpickInBox W₁' W₂ hW₁'o hW₁'sat hxW₁' hW₂o hW₂sat hyW₂
       have hη₁ne0 : η₁ ≠ η₀ := fun h ↦ hη₁W₁'.2 (h ▸ agree_refl _ _)
@@ -3864,7 +3800,7 @@ private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : Fibe
       by_cases hx1 : Agree lam (z η₁).1.val (z lam).1.val
       · let W₂' := W₂ ∩ {w : Ambient F | ¬ Agree lam w (z η₁).2.val}
         have hW₂'o : IsOpen W₂' := hW₂o.inter (isClosed_agree lam _).isOpen_compl
-        have hW₂'sat : SatBelow lam W₂' := satBelow_inter hW₂sat (satBelow_not_agree lam _)
+        have hW₂'sat : SatBelow lam W₂' := Saturated.inter hW₂sat (satBelow_not_agree lam _)
         have hyW₂' : (z lam).2.val ∈ W₂' := ⟨hyW₂, fun h ↦ hny₁ (agree_symm h)⟩
         obtain ⟨η₂, hη₂lam, hη₂W₁', hη₂W₂'⟩ :=
           hpickInBox W₁' W₂' hW₁'o hW₁'sat hxW₁' hW₂'o hW₂'sat hyW₂'
