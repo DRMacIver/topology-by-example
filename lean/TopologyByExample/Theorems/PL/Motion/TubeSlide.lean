@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.PL.Motion.Tube
 public import TopologyByExample.Theorems.PL.Motion.Compact
+public import TopologyByExample.Theorems.PL.Motion.Extension
 import Mathlib.Tactic.Linarith
 
 /-!
