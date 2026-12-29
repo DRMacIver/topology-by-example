@@ -3743,6 +3743,7 @@ public import TopologyByExample.Operators.LindelofLeaves
 public import TopologyByExample.Operators.LindelofPrivate
 public import TopologyByExample.Operators.LindelofShared
 public import TopologyByExample.Operators.LocalCountabilityQuotients
+public import TopologyByExample.Operators.ClopenCompactQuotients
 public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.LocallyFinitePiCylinders
 public import TopologyByExample.Operators.LocallyFinitePiExtensions
@@ -4332,6 +4333,18 @@ public import TopologyByExample.Theorems.ContractibleCurveFixedPoints
 public import TopologyByExample.Theorems.CountableChainRanks
 public import TopologyByExample.Theorems.CountableClopenProducts
 public import TopologyByExample.Theorems.CountableClopenTests
+public import TopologyByExample.Theorems.ClopenSeparators
+public import TopologyByExample.Theorems.ClopenTraces
+public import TopologyByExample.Theorems.ClopenStarCovers
+public import TopologyByExample.Theorems.CompactClopens
+public import TopologyByExample.Theorems.ClosureCoverCompact
+public import TopologyByExample.Theorems.AlmostLindelofImages
+public import TopologyByExample.Theorems.ClopenStarRefinement
+public import TopologyByExample.Theorems.ComponentStars
+public import TopologyByExample.Theorems.StarFiniteImages
+public import TopologyByExample.Theorems.FSpaceNetwork
+public import TopologyByExample.Theorems.StarNetworkImages
+public import TopologyByExample.Theorems.SigmaDiscreteStars
 public import TopologyByExample.Theorems.CountableCompactSubsets
 public import TopologyByExample.Theorems.CountableNetworkProducts
 public import TopologyByExample.Theorems.CountableParacompactnessFrontiers
@@ -4626,6 +4639,10 @@ public import TopologyByExample.Spaces.CWWildOrbits
 public import TopologyByExample.Spaces.CWWildTwins
 public import TopologyByExample.Spaces.CWWildWedge
 public import TopologyByExample.Spaces.CantorBranchRefinement
+public import TopologyByExample.Spaces.CantorBranchDouble
+public import TopologyByExample.Spaces.SplitTreeTraces
+public import TopologyByExample.Spaces.SplitTreeImages
+public import TopologyByExample.Spaces.DoubledKatetovRemainder
 public import TopologyByExample.Spaces.CantorCubeFaceLimits
 public import TopologyByExample.Spaces.CantorCubeFaceSequences
 public import TopologyByExample.Spaces.CantorDoubledFinitePoints
