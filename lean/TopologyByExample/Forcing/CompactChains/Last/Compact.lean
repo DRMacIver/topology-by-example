@@ -29,13 +29,21 @@ namespace TopologyByExample.Forcing.CompactPoints.Cells
 open TransitiveModel ProperIteration StageReflect
 
 /-- The last model of the iteration satisfies the principle on sequentially compact families. -/
+theorem Paired.compact {M : CTM.{u}} {b : ZFSet.{u}} {hb : b ∈ M.carrier}
+    {S : CSIterSpec M (aleph2In M.carrier)} (P : Paired hb S)
+    (hCH : CHIn M.carrier) (hbook : PairBook M.carrier b) {G : Set ZFSet.{u}}
+    (hG : IsGeneric (full S) G) :
+    SeqCompactPointsFullIn (finalModel hG).carrier := by
+  refine seqCompactPointsFullIn_of_stages hG P.pic hCH fun α hα _ R F z hsub h ↦ ?_
+  refine P.free_of_initial hCH hbook hG hα h.rel_mem hsub fun N hN hr hc hn ↦ ?_
+  obtain ⟨k, Z, S, hZ, hu, ha⟩ := (h.lift hN hr).exists_pointList hc
+  exact ⟨k, Z, S, hZ, hu, ha, hn⟩
+
+/-- The original paired iteration satisfies the principle on sequentially compact families. -/
 theorem compact {M : CTM.{u}} {b : ZFSet.{u}} (hb : b ∈ M.carrier)
     (hCH : CHIn M.carrier) (hbook : PairBook M.carrier b) {G : Set ZFSet.{u}}
     (hG : IsGeneric (full (iteration hb)) G) :
-    SeqCompactPointsFullIn (finalModel hG).carrier := by
-  refine seqCompactPointsFullIn_of_stages hG (pic hb) hCH fun α hα _ R F z hsub h ↦ ?_
-  refine free_of_initial hb hCH hbook hG hα h.rel_mem hsub fun N hN hr hc hn ↦ ?_
-  obtain ⟨k, Z, S, hZ, hu, ha⟩ := (h.lift hN hr).exists_pointList hc
-  exact ⟨k, Z, S, hZ, hu, ha, hn⟩
+    SeqCompactPointsFullIn (finalModel hG).carrier :=
+  (unguarded hb).compact hCH hbook hG
 
 end TopologyByExample.Forcing.CompactPoints.Cells

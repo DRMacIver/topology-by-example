@@ -28,7 +28,50 @@ namespace TopologyByExample.Forcing.CompactPoints.Cells
 open TransitiveModel ProperIteration StageReflect FarRelationRows
 
 variable {M : CTM.{u}} {b R β k z I : ZFSet.{u}} (hb : b ∈ M.carrier)
-  (hCH : CHIn M.carrier) {G : Set ZFSet.{u}} (hG : IsGeneric (full (iteration hb)) G)
+  {S : CSIterSpec M (aleph2In M.carrier)} (P : Paired hb S)
+  (hCH : CHIn M.carrier) {G : Set ZFSet.{u}}
+
+namespace Paired
+
+variable {hb} (hG : IsGeneric (full S) G)
+  (hβ : β ∈ aleph2In M.carrier) (hl : IsLimitOrdinal β)
+  (hs : insert β β ∈ aleph2In M.carrier)
+
+include hCH hl
+
+/-- The first stage gives the prepared family at the immediately following stage. -/
+theorem prepares (hv : relationAt hb hG β = R) (E : Initial (stage hG hβ).carrier R k z)
+    (hn : NoFree (stage hG hs).carrier R) :
+    ∃ k I, Prepared (stage hG hs).carrier R k I ∧ P.test (stage hG hs).carrier R k I := by
+  have hK := generic_upTo hG hβ
+  have hm := P.first (ZFSet.mem_sep.mpr ⟨hβ, hl⟩)
+  obtain ⟨A, hA⟩ : ∃ A : Preparation ((csIterStageQ M S hβ).eval hK), A.R = R := by
+    rw [(firstScheme.choice M hb).orders.eval_of_sameStage hm hβ hK]
+    exact chosen_first hb (trans aleph2In_mem hβ) _ rfl
+      (csIter_stage_hasAleph2CC _ (P.pic.aleph2CC hCH) _) (P.small hCH _ _) hK
+      (iter_aleph1 P.pic.proper _ hK) hv E
+  obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ hs
+  have he' := CTM.eq_of_carrier_eq he
+  rw [he', ← hA] at hn ⊢
+  exact P.prepare hβ hK A ((P.pic.chStages hCH).ch hβ hK) hH hn
+
+include hβ in
+/-- The second stage gives a free sequence which remains free in the last model. -/
+theorem frees (hv : relationAt hb hG (insert β β) = R)
+    (E : Prepared (stage hG hs).carrier R k I) (t : P.test (stage hG hs).carrier R k I)
+    (hR : R ⊆ ZFSet.prod (realsIn (stage hG hs).carrier) (realsIn (stage hG hs).carrier)) :
+    HasFreeSequenceOver (stage hG hs).carrier (finalModel hG).carrier R := by
+  have hK := generic_upTo hG hs
+  obtain ⟨A, hA⟩ := P.select hβ hl hs hK
+    (csIter_stage_hasAleph2CC _ (P.pic.aleph2CC hCH) _) (P.small hCH _ _)
+    (iter_aleph1 P.pic.proper _ hK) hv E t hR
+  obtain ⟨H, hH, hsub⟩ := exists_step hG hs
+  rw [← hA]
+  exact (A.free hH).mono (subset_genericExtension _ hH.one_mem) hsub (fun _ h ↦ h)
+
+end Paired
+
+variable (hG : IsGeneric (full (iteration hb)) G)
   (hβ : β ∈ aleph2In M.carrier) (hl : IsLimitOrdinal β)
   (hs : insert β β ∈ aleph2In M.carrier)
 
@@ -38,35 +81,15 @@ include hCH hl
 theorem prepares (hv : relationAt hb hG β = R) (E : Initial (stage hG hβ).carrier R k z)
     (hn : NoFree (stage hG hs).carrier R) :
     ∃ k I, Prepared (stage hG hs).carrier R k I := by
-  have hK := generic_upTo hG hβ
-  have hAll : AllPic (iteration hb) := pic hb
-  have hm := same_first hb (ZFSet.mem_sep.mpr ⟨hβ, hl⟩)
-  obtain ⟨A, hA⟩ : ∃ A : Preparation ((csIterStageQ M (iteration hb) hβ).eval hK), A.R = R := by
-    rw [(firstScheme.choice M hb).orders.eval_of_sameStage hm hβ hK]
-    exact chosen_first hb (trans aleph2In_mem hβ) _ rfl
-      (csIter_stage_hasAleph2CC _ (hAll.aleph2CC hCH) _) (small_conditions hb hCH _ _) hK
-      (iter_aleph1 hAll.proper _ hK) hv E
-  obtain ⟨H, hH, he⟩ := exists_split_upTo hG hβ hs
-  have he' := CTM.eq_of_carrier_eq he
-  rw [he', ← hA] at hn ⊢
-  exact A.prepared ((hAll.chStages hCH).ch hβ hK) hH hn
+  obtain ⟨k, I, h, -⟩ := (unguarded hb).prepares hCH hG hβ hl hs hv E hn
+  exact ⟨k, I, h⟩
 
 include hβ in
 /-- The second stage gives a free sequence which remains free in the last model. -/
 theorem frees (hv : relationAt hb hG (insert β β) = R)
     (E : Prepared (stage hG hs).carrier R k I)
     (hR : R ⊆ ZFSet.prod (realsIn (stage hG hs).carrier) (realsIn (stage hG hs).carrier)) :
-    HasFreeSequenceOver (stage hG hs).carrier (finalModel hG).carrier R := by
-  have hK := generic_upTo hG hs
-  have hAll : AllPic (iteration hb) := pic hb
-  have hm := same_second hb hβ hl
-  obtain ⟨A, hA⟩ : ∃ A : Presentation ((csIterStageQ M (iteration hb) hs).eval hK), A.R = R := by
-    rw [(secondScheme.choice M hb).orders.eval_of_sameStage hm hs hK]
-    exact chosen_second hb (trans aleph2In_mem hs) _ rfl
-      (csIter_stage_hasAleph2CC _ (hAll.aleph2CC hCH) _) (small_conditions hb hCH _ _) hK
-      (iter_aleph1 hAll.proper _ hK) hv E hR
-  obtain ⟨H, hH, hsub⟩ := exists_step hG hs
-  rw [← hA]
-  exact (A.free hH).mono (subset_genericExtension _ hH.one_mem) hsub (fun _ h ↦ h)
+    HasFreeSequenceOver (stage hG hs).carrier (finalModel hG).carrier R :=
+  (unguarded hb).frees hCH hG hβ hl hs hv E trivial hR
 
 end TopologyByExample.Forcing.CompactPoints.Cells
