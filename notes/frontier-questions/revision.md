@@ -106,6 +106,7 @@ of properties. We drew 24 from each fifth with seed `17732604`.
 | Original | 73.1% | 57.5% | 0.260 | 0.621 |
 | Weighted mean used for the draw | 58.2% | 57.5% | 0.220 | 0.689 |
 | Third update | 58.4% | 57.5% | 0.232 | 0.648 |
+| Third update refitted with both signs | 59.6% | 57.5% | 0.225 | 0.671 |
 
 Readers left 7, 12, 15, 16 and 19 questions unanswered in successive
 fifths, or 69 of 120 in all. At least one predicate from outside the
@@ -118,6 +119,32 @@ The subsequent construction sweep found examples for eight of the
 120 questions. Seven of those eight had received proposed answers.
 Of the 112 questions surviving that sweep, 68 went unanswered.
 The pilot results count all 120 first attempts.
+
+### Sparse records and rare signs
+
+Low counts can reflect gaps in our knowledge of individual examples.
+We added [counts for both signs](model.md#how-much-do-we-know-about-the-opposite-sign)
+of each property to distinguish this case from a property whose
+opposite is well documented. We kept the regularisation scales of
+the third update. Both fits used the preceding 360 attempts. We
+recorded the predictions before opening the responses to pilot C.
+Including both signs improved the Brier score for each of the three
+readers, though the weighted mean used for the draw did better
+overall.
+
+We then compared these two fits over the first 480 attempts. For
+each of the twelve readers we refitted on the other eleven and
+scored the reader we had left out. We repeated this with whole
+groups of 120 left out together.
+
+| Left out | Brier score | With both signs | ROC AUC | With both signs |
+| --- | ---: | ---: | ---: | ---: |
+| One reader | 0.191 | 0.181 | 0.775 | 0.798 |
+| One group | 0.194 | 0.182 | 0.767 | 0.797 |
+
+These comparisons informed feature selection. The choice among
+several variants used the responses themselves, so we test transfer
+on further questions.
 
 ## Extending the search
 

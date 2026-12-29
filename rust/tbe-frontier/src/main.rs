@@ -920,12 +920,20 @@ fn run() -> Result<(), String> {
                 })
                 .collect();
             if let Some(path) = value(rest, "--support-out")? {
-                use tbe_frontier::support::{Support, NAMES};
+                use tbe_frontier::support::{Support, BASE_FEATURES, NAMES};
                 let support = Support::new(&pool);
-                let rows: Vec<_> = queries.iter().map(|q| support.features(q)).collect();
+                let count = if has_flag(rest, "--both-signs") {
+                    NAMES.len()
+                } else {
+                    BASE_FEATURES
+                };
+                let rows: Vec<_> = queries
+                    .iter()
+                    .map(|q| support.features(q)[..count].to_vec())
+                    .collect();
                 let mut data = serde_json::json!({
                     "pool_digest": pool.digest(),
-                    "names": NAMES,
+                    "names": &NAMES[..count],
                     "rows": rows,
                 });
                 if has_flag(rest, "--pair-counts") {
@@ -936,6 +944,8 @@ fn run() -> Result<(), String> {
                 save_json(&path, &data)?;
             } else if has_flag(rest, "--pair-counts") {
                 return Err("--pair-counts requires --support-out".into());
+            } else if has_flag(rest, "--both-signs") {
+                return Err("--both-signs requires --support-out".into());
             }
             save_json(&out_path, &out)?;
             let ok = out.iter().filter(|x| x.is_some()).count();

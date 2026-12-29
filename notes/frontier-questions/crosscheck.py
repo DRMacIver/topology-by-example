@@ -147,7 +147,7 @@ def largest_bucket(masks, profile_count, seed):
     return max(counts.values(), default=0)
 
 
-def support_features(query, cols, named):
+def support_features(query, cols, named, *, both_signs=False):
     """Count all and named profiles supplying a sign or a one-sign deletion."""
     def logs(masks):
         return [math.log1p(mask.bit_count()) for mask in masks]
@@ -157,13 +157,26 @@ def support_features(query, cols, named):
     faces = list(deletion_witnesses(query, cols))
     positive = logs(mask for lit, mask in faces if lit % 2 == 0)
     near = logs(mask & named for _, mask in faces)
-    return {
+    features = {
         "w:min": min(total), "w:max": max(total),
         "w:named-min": min(examples), "w:named-mean": math.fsum(examples) / len(query),
         "w:drop-positive-min": min(positive, default=0),
         "w:face-min": min(near), "w:face-max": max(near),
         "w:face-mean": math.fsum(near) / len(query),
     }
+    if both_signs:
+        for label, mask in [("", -1), ("named-", named)]:
+            signs = [((cols[lit] & mask).bit_count(), (cols[lit ^ 1] & mask).bit_count())
+                     for lit in query]
+            for key, values in [
+                ("odds", [math.log((x + 0.5) / (y + 0.5)) for x, y in signs]),
+                ("known", [math.log1p(x + y) for x, y in signs]),
+                ("minority", [math.log1p(min(x, y)) for x, y in signs]),
+            ]:
+                features[f"w:{label}{key}-min"] = min(values)
+                features[f"w:{label}{key}-mean"] = math.fsum(values) / len(values)
+                features[f"w:{label}{key}-max"] = max(values)
+    return features
 
 
 def probability(query, consequences, ids, model, *, cols=None, named=None):
@@ -186,7 +199,7 @@ def probability(query, consequences, ids, model, *, cols=None, named=None):
     if any(key.startswith("w:") for key in weights):
         if cols is None or named is None or not model.get("pool_digest"):
             raise ValueError("profile features require the original pool")
-        support = support_features(query, cols, named)
+        support = support_features(query, cols, named, both_signs=True)
         terms.extend(weights[key] * support[key] for key in weights if key.startswith("w:"))
     return 1 / (1 + math.exp(math.fsum(terms)))
 

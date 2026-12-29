@@ -408,6 +408,28 @@ the table. The fit absorbs their centring and scaling into the
 coefficients and intercept. [The independent check](crosscheck.py)
 reconstructs the counts directly from the recorded profiles.
 
+### How much do we know about the opposite sign?
+
+A property might be recorded as true for just five profiles. It matters
+whether the other profiles are counterexamples or have no recorded value.
+To distinguish these cases, add `--both-signs` to `--support`. For each
+condition let $a$ count profiles recording it and $b$ count profiles
+recording its opposite. A profile with neither sign contributes to
+neither count. For a negated condition $a$ counts negative records.
+
+| Measure | Value for one condition |
+| --- | --- |
+| Smoothed log odds among known values | $\log((a+1/2)/(b+1/2))$ |
+| Number of known values on a logarithmic scale | $\log(1+a+b)$ |
+| Support for the rarer sign on a logarithmic scale | $\log(1+\min(a,b))$ |
+
+Take the minimum, mean and maximum of each measure over the conditions.
+Do this once on all profiles and once on those with a named representative.
+The resulting 18 features use the same standardisation and regularisation
+as the original eight counts. They measure the distribution of records
+in this collection. They say nothing about a frequency among all
+topological spaces.
+
 ## Sharing information between signed conditions
 
 Some predicates appear in very few attempts. We can learn something

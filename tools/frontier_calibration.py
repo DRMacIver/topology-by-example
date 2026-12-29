@@ -390,8 +390,12 @@ def fit_model(args, items, labels):
             cmd.extend(["--support-out", path])
         if args.correlate:
             cmd.append("--pair-counts")
+        if args.both_signs:
+            cmd.append("--both-signs")
         subprocess.run(cmd, check=True)
         support = read(path) if args.support else None
+        if args.both_signs and "w:known-min" not in support["names"]:
+            raise ValueError("rebuild tbe-frontier to count both signs")
         names, x = features(prop_ids, queries, read(c))
     if args.prior:
         prior = read(args.prior)
@@ -402,6 +406,7 @@ def fit_model(args, items, labels):
             "kb_fingerprint": kb["fingerprint"],
             **({"pool_digest": support["pool_digest"]} if support is not None else {}),
             **({"correlate": True} if args.correlate else {}),
+            **({"both_signs": True} if args.both_signs else {}),
             "sample_size": len(items),
             "scales": scales,
             "count_properties": prop_ids,
@@ -518,6 +523,8 @@ def main():
                      help="include example counts for individual signs and one-condition deletions")
     fit.add_argument("--correlate", action="store_true",
                      help="correlate fitted sign effects using co-occurrence in example profiles")
+    fit.add_argument("--both-signs", action="store_true",
+                     help="distinguish rare signs from sparsely studied properties")
     fit.add_argument("--scales", type=float, nargs=4, metavar=("SLOPE", "COUNT", "RAW", "CLOSURE"),
                      help="regularisation scales for the correction to --prior")
     sample = modes.add_parser("draw")
@@ -538,6 +545,8 @@ def main():
         parser.error("--support requires --prior")
     if args.mode == "fit" and args.correlate and not args.support:
         parser.error("--correlate requires --support")
+    if args.mode == "fit" and args.both_signs and not args.support:
+        parser.error("--both-signs requires --support")
     if args.mode == "draw":
         if args.items.is_dir():
             if not args.pool or not args.model_json or args.metadata:

@@ -1209,6 +1209,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     queries.write_text(json.dumps(signed))
     dump = ["dump-closures", "--pool", pool_p, "--queries", queries, "--out", closures]
     assert "--support-out" in run(*dump, "--pair-counts", fail=True)
+    assert "--support-out" in run(*dump, "--both-signs", fail=True)
     run(*dump, "--support-out", support, "--pair-counts")
     counts = json.loads(support.read_text())
     columns, _ = check["profile_columns"](pool_data, 4)
@@ -1221,6 +1222,12 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     for q, values in zip(signed, counts["rows"], strict=True):
         assert dict(zip(counts["names"], values, strict=True)) == pytest.approx(
             check["support_features"](q, columns, named_mask))
+    run(*dump, "--support-out", support, "--both-signs")
+    counts = json.loads(support.read_text())
+    assert len(counts["names"]) == 26
+    for q, values in zip(signed, counts["rows"], strict=True):
+        assert dict(zip(counts["names"], values, strict=True)) == pytest.approx(
+            check["support_features"](q, columns, named_mask, both_signs=True))
     # Check order and contradictions across multiple solver batches.
     single = json.loads(closures.read_bytes())
     repeat = 1024 // (1 + len(signed)) + 1
