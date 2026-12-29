@@ -29720,7 +29720,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 31 (Hagopian), Problem 4, p. 264",
       "axioms_or_forcing_note": "ZFC (an affirmative answer would produce a triod-like continuum without FPP)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. By TBE-OP-3370 it is enough to find two commuting continuous self-maps of the triod without a coincidence point, not necessarily surjective.",
       "rank": 931,
       "id": "TBE-OP-0931"
     },
@@ -98448,7 +98448,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Lewis, Problem 39, p. 169",
       "axioms_or_forcing_note": "ZFC (classic commuting-maps coincidence problem on the triod)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether any two commuting self-maps of a simple triod have a coincidence point.",
+      "status_notes": "Equivalent in ZFC to the negation of TBE-OP-0931, as stated by McDowell (Topology Proc. 34 (2009), 365–384). Whether commuting surjections without a coincidence point exist remains open.",
       "rank": 3370,
       "id": "TBE-OP-3370"
     },
