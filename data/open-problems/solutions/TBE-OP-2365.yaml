@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2365
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeMoscow.op2365
+points: 60
+notes: >-
+  Use a product of the double arrow, a discrete label space and a convergent sequence. Every
+  Gδ through the identity in either free group contains a difference word across one of the
+  marked jumps of the double arrow. Index three families of sequences by functions on ω₁. An
+  Ulam matrix argument selects three terms so that only finitely many ordinals satisfy all
+  three bounds. Integer coordinates at those terms and clopen cuts at those finitely many
+  jumps give open sets whose union accumulates at the identity. Each jump word avoids its
+  closure, since the corresponding cut and a single discrete group test exclude all triples.
+  Hence the closure is not a union of Gδ sets.

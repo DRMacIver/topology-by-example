@@ -58226,7 +58226,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.6, Open Problem 7.6.10, p. 475; §7.9, Open Problem 7.9.2, p. 498",
       "axioms_or_forcing_note": "ZFC (free topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. A product of the double arrow, a discrete label space and a convergent sequence has a non-Moscow free topological group. The same space works in TBE-OP-2365.",
       "rank": 1939,
       "id": "TBE-OP-1939"
     },
@@ -70206,7 +70206,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.9, Open Problem 7.9.2 (abelian case), p. 498",
       "axioms_or_forcing_note": "ZFC (abelian counterpart to Open Problem 7.6.10).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. The first-countable Tychonoff generating space used for TBE-OP-1939 also has a non-Moscow free abelian topological group.",
       "rank": 2365,
       "id": "TBE-OP-2365"
     },
