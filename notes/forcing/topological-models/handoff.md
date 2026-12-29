@@ -67,7 +67,7 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 100 interpretation claims, 338 signed
+Expect 101 exact profile claims, 100 interpretation claims, 339 signed
 rules and 1,071 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
@@ -769,6 +769,13 @@ $\omega_1$.
 gives a completely normal compact Hausdorff space that fails sequential
 compactness. Both `realised_noPartition` and `realised_noPartition_power`
 thus admit $¬B$ together with $¬A$ and $J$.
+
+Guided prediction also gives [escaping guesses](../../../lean/TopologyByExample/Forcing/OstaszewskiModels/Guided.lean)
+and hence $¬N$. Code a finite set by each even letter and form successive
+unions. To guess a given function on finite sets, require the next even
+letter to code its value on the union so far. This is a dense test,
+even if the position must have a specified colour and exceed a given bound.
+Thus the witnesses to $¬B$ obtained this way cannot witness $N$.
 
 There is no need to change the generic extension to get the
 [separation and unpredictability principles](../../../lean/TopologyByExample/Forcing/PromiseSeparation/Rows.lean).

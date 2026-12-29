@@ -956,7 +956,7 @@ def test_joint_families(tables):
         key = ("TopologyByExample.Forcing.FanIteration.exists_noPartition_guided"
                f" (realised_noPartition{power})")
         model = lean.realised[key]
-        assert dict(SP=True, CD=True, BL=True, SC=not power, DP=True, GF=True,
+        assert dict(SP=True, CD=True, BL=True, SC=not power, DP=True, GF=True, EG=True,
                     SE=True, UC=False, A=False, B=False, J=True, O=False, Pa=False,
                     F=True, Hp=True).items() <= model.items()
         assert set(lean.properties) <= model.keys()
@@ -970,8 +970,8 @@ def test_joint_families(tables):
             key = f"{prefix}FanIteration.exists_{order}_ladder_guided{suffix}"
             alternative = lean.realised[prefix + other + suffix]
             ladder = lean.realised[key]
-            assert dict(UL=True, CD=True, GF=True, SP=True, SC=not power, Pa=order == "sacks",
-                        A=False, B=False, F=False, Hp=False).items() <= ladder.items()
+            assert dict(UL=True, CD=True, GF=True, EG=True, SP=True, SC=not power,
+                        Pa=order == "sacks", A=False, B=False, F=False, Hp=False).items() <= ladder.items()
             assert {k for k in lean.properties if ladder[k] != alternative[k]} == {"Hp", "F"}
             assert checks[key]["target"].count("∃") == 1
     for sh, tree in ((False, "tree"), (True, "noTree")):

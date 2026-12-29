@@ -265,6 +265,7 @@ rules:
 - {rule: 'GF => ~A', theorem: TopologyByExample.UniverseRules.GF_imp_not_A}
 - {rule: 'GF => ~B', theorem: TopologyByExample.UniverseRules.GF_imp_not_B}
 - {rule: 'GF => D', theorem: TopologyByExample.UniverseRules.GF_imp_D}
+- {rule: 'GF => EG', theorem: TopologyByExample.Capturing.Guided.Principle.escapingGuess}
 - {rule: 'X, ~O => ~N', theorem: TopologyByExample.UniverseRules.X_not_O_imp_not_N}
 - {rule: 'PT => ~Tr', theorem: TopologyByExample.SetTheory.UltrafilterTower.not_tr}
 - {rule: 'PD => N', theorem: TopologyByExample.UniverseProperty.N_of_pointedFilled}
