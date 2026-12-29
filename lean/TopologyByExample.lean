@@ -5580,6 +5580,7 @@ public import TopologyByExample.Theorems.FixedPointExterior
 public import TopologyByExample.Theorems.FixedPointGermExtension
 public import TopologyByExample.Theorems.FixedPointGraphIsotopy
 public import TopologyByExample.Theorems.FixedPointMeagre
+public import TopologyByExample.Theorems.DirectionalCancellation.Remove
 public import TopologyByExample.Theorems.ArcAvoidance.Disjoin
 public import TopologyByExample.Theorems.FixedPointMoveOffFlats
 public import TopologyByExample.Theorems.FixedPointPatchMatch
