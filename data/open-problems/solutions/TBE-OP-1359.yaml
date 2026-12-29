@@ -7,6 +7,7 @@ model: GPT-6.2 / GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1359_proved
 points: 60
 notes: Every nonempty compactum is an image of a homogeneous zero-dimensional compactum. Clopen swaps make
-  evaluation from its compact-open homeomorphism group open, yielding a compact coset space. Mathematical construction
+  evaluation from its compact-open homeomorphism group open, yielding a compact coset space by
+  Deklan Webster's HomeoCosets theorem. Mathematical construction
   developed with ChatGPT (GPT-6.3 Astra and GPT-6.2); formalization of these consequences by GPT-6.2 under
   Vadim’s direction.
