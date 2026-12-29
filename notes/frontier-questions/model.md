@@ -143,10 +143,16 @@ closure contains the target, and any candidate contained in the target's
 closure. Here both conjunctions refer to the same space. This criterion
 does not test for every possible reduction using other spaces.
 
-The `--holdout` argument accepts a JSON array to exclude equivalent
-conjunctions, or an object with an `incomparable_to` array to exclude
-implications in either direction. The release uses the latter throughout,
-including verification and replay from the archive.
+For this release, each `--holdout` file is an object with an
+`incomparable_to` array. The same two tests apply during selection,
+verification and replay from the archive.
+
+Other searches can also specify a second array, `exclude_equivalent`,
+in the same object. For this group only, the search excludes equal
+closures and allows strict implications. For example, a later search
+could keep the pilots in `incomparable_to` and put previously published
+questions in `exclude_equivalent`. A plain JSON array as the whole file
+applies the equality test alone.
 
 When comparing configurations with `tbe-frontier sweep`, pass the same
 `--holdout` file used for `select`. The sweep derives the excluded graph

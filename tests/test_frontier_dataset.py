@@ -937,6 +937,13 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert "holdout overlap" in run(*replay, "--holdout", disjoint, fail=True)
     assert "supplied holdout" in run("verify-portfolio", *graph, "--portfolio", sel_p,
                                      "--holdout", disjoint, fail=True)
+    # Mixed policies apply a different test to each list, even without the graph.
+    mixed = tmp_path / "mixed.json"
+    mixed.write_text(json.dumps({"incomparable_to": [[0, 6]], "exclude_equivalent": weaker}))
+    assert json.loads(subprocess.check_output([bin_path, *replay, "--holdout", mixed])) == scores
+    for strict, repeats in ((weaker, [[0, 6]]), ([[0, 6]], [preferred])):
+        mixed.write_text(json.dumps({"incomparable_to": strict, "exclude_equivalent": repeats}))
+        assert "holdout overlap" in run(*replay, "--holdout", mixed, fail=True)
     original = json.loads(sel_p.read_text())["items"]
     assert [r["lits"] for r in scores] == [r["lits"] for r in original]
     assert [r["order_rank"] for r in scores] == [1, 2]
