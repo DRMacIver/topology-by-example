@@ -9740,12 +9740,12 @@
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.1.1, p. 447",
-      "axioms_or_forcing_note": "Consistency/ZFC: counterexamples exist under p = c; consistency of a universal positive answer (or existence of a ZFC counterexample) is open",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1992b). Consistent counterexamples exist under CH or p = c (Galvin-Miller; Malykhin-Shakhmatov), whereas a ZFC counterexample or consistency of a positive answer for all Tychonoff spaces remains open.",
+      "axioms_or_forcing_note": "ZFC counterexample for Tychonoff factors. The CH counterexample uses subspaces of Cantor space.",
+      "status_notes": "No in ZFC. Todorčević (1993) gave two Tychonoff spaces whose function spaces are Fréchet–Urysohn with a product of uncountable tightness, as reported by Shakhmatov (Recent Progress in General Topology II, 2002, Theorem 6.16, p. 476). The formal proof uses two shifted oscillation spaces. Under CH or p = c there are also counterexamples using sets of reals. The question was published in Arhangel’skii (1992b).",
       "rank": 228,
       "id": "TBE-OP-0228",
       "difficulty": "D4",
-      "difficulty_reason": "Consistent counterexamples exist under CH or p = c, while ZFC refutation or positive consistency stays open.",
+      "difficulty_reason": "Consistent counterexamples exist under CH or p = c, and a ZFC counterexample is due to Todorčević (1993).",
       "bounty": 180
     },
     {

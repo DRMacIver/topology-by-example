@@ -1,17 +1,38 @@
 problem_id: TBE-OP-0228
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-19"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: "TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_frechetCpProductFrechet_of_ch"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 90
-notes: >-
-  Adapt the construction of Miller, Tsaban and Zdomskyy (Selective covering
-  properties of product spaces, II, Theorems 3.2 and 4.2) to open covers.
-  Under CH two γ-subspaces of Cantor space have a sum without the γ-property.
-  Gerlits–Nagy and restriction to the two summands give two Fréchet–Urysohn
-  real function spaces whose product fails to be Fréchet–Urysohn.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: "TopologyByExample.OpenProblems.TkachukCpOpenProblems.not_frechetCpProductFrechet_of_ch"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 90
+    notes: >-
+      Adapt the construction of Miller, Tsaban and Zdomskyy (Selective covering
+      properties of product spaces, II, Theorems 3.2 and 4.2) to open covers.
+      Under CH two γ-subspaces of Cantor space have a sum without the γ-property.
+      Gerlits–Nagy and restriction to the two summands give two Fréchet–Urysohn
+      real function spaces whose product fails to be Fréchet–Urysohn.
+  - resolution: literature_resolution
+    side: disproved
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OscillationProduct.not_frechetCpProductFrechet
+    points: 90
+    notes: >-
+      The result is due to Todorčević (Some applications of S and L combinatorics, 1993), as
+      reported by Shakhmatov in Recent Progress in General Topology II (2002), Theorem 6.16,
+      p. 476. The original paper was not consulted, and the construction here may differ
+      from it. Use two Tychonoff subspaces of the circle power on ω₁ with different shifts
+      on the tails of oscillation columns. Countable initial projections and a reflected
+      simultaneous oscillation argument give the γ-property separately. On the sum the sides
+      can be separated on finite sets by tests at a single coordinate, but no countable
+      family of these tests covers all finite sets. Gerlits–Nagy and restriction to the
+      summands give the counterexample in ZFC. The earlier CH construction uses subspaces of
+      Cantor space. This proof does not show that the spaces are metrizable.
