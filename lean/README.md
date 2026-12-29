@@ -4110,6 +4110,11 @@ at a stage therefore has a basis of boxes on finitely many earlier coordinates.
 At a cover step in a linear order, a neighbourhood splits into a neighbourhood
 in the earlier coordinates and a condition on the one new coordinate.
 
+[`Theorems/ProductStageMetric.lean`](TopologyByExample/Theorems/ProductStageMetric.lean)
+pulls a compatible metric on a countable initial product back to the full
+product. Its zero sets are the fibres of the projection. For compact factors,
+each open set containing a fibre contains a whole pseudometric ball around it.
+
 ### Interpolation over concentric annuli
 
 [`Theorems/AnnulusMap.lean`](TopologyByExample/Theorems/AnnulusMap.lean)
