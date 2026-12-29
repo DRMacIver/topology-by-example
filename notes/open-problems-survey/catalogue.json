@@ -35745,8 +35745,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 5.5 (kappa = aleph_1), p. 384",
-      "axioms_or_forcing_note": "ZFC open; holds under CH (and whenever non(N) = aleph_1), while nonmetrizable determined compacta may exist in models with large non(N).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes in ZFC. A compact Hausdorff abelian group is determined if and only if it is metrizable.",
       "rank": 1145,
       "id": "TBE-OP-1145"
     },
@@ -58931,8 +58931,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 5.3 (binary product case), p. 383",
-      "axioms_or_forcing_note": "ZFC open; holds when one factor is discrete (Trigos-Arrieta) or when both factors are metrizable.",
-      "status_notes": "Open in ZFC; generalizes the precompact square case already in the catalogue.",
+      "axioms_or_forcing_note": "Refuted in ZFC by a countable precompact group multiplied by itself. The product is determined when one factor is discrete (Trigos-Arrieta) or when both factors are metrizable.",
+      "status_notes": "No in ZFC. A countable precompact copy of ℤ² is determined but its square is not (TBE-OP-2009), so the product statement fails even for equal factors.",
       "rank": 1963,
       "id": "TBE-OP-1963"
     },
@@ -60241,8 +60241,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40, Question 5.3, p. 383",
-      "axioms_or_forcing_note": "ZFC open; a Hausdorff abelian topological group G is determined iff restriction G^ → D^ of continuous characters with the compact-open topology is a homeomorphism for every dense subgroup D ≤ G (discreteness of G^ is strictly weaker: e.g. T^c is compact with discrete dual but is not determined, Comfort–Raczkowski–Trigos-Arrieta 2004).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Refuted in ZFC by a countable group. A Hausdorff abelian topological group G is determined iff restriction G^ → D^ of continuous characters with the compact-open topology is a homeomorphism for every dense subgroup D ≤ G (discreteness of G^ is strictly weaker: e.g. T^c is compact with discrete dual but is not determined, Comfort–Raczkowski–Trigos-Arrieta 2004).",
+      "status_notes": "No in ZFC. A countable precompact copy of ℤ² is determined, but its square has a dense subgroup for which restriction of characters is not a homeomorphism for the compact-open topologies.",
       "rank": 2009,
       "id": "TBE-OP-2009"
     },
@@ -70992,8 +70992,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 5.5 (general threshold), p. 384",
-      "axioms_or_forcing_note": "ZFC open; no compact abelian group of weight >= non(N) is determined, so under non(N) = aleph_1 the threshold is aleph_1.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Yes in ZFC. A compact Hausdorff abelian group is determined if and only if it is metrizable.",
       "rank": 2393,
       "id": "TBE-OP-2393"
     },
