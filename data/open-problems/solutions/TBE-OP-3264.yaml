@@ -1,0 +1,31 @@
+problem_id: TBE-OP-3264
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ComfortGroups.op3264
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      A common lower bound in the Comfort group preorder for two selective ultrafilters forces
+      them to be isomorphic. Apply compactness along the ultrafilters to Boolean groups of
+      functionals on change sequences, and thin the cuts twice to get a common finite-to-one
+      projection. CH supplies inequivalent selectives and implies the usual MA.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op3264
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    points: 30
+    notes: >-
+      In the Miller model near coherence gives a common free Rudin–Keisler image. Reindexing
+      sequences shows that this is a lower bound in the Comfort group preorder. This
+      countermodel is for the plain catalogue statement, without the source hypothesis MA.
