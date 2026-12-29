@@ -15,6 +15,7 @@ case --pool and --model-json reconstruct the scores in release order.
 
 For a subsequent fit, --prior takes a model projected to the current
 library. This mode uses only first attempts as labels for the update.
+With --forward-calibration, order items by pilot, earliest first.
 """
 from __future__ import annotations
 
@@ -374,6 +375,53 @@ def adapt_head(prop_ids, names, x, y, prior, scales, support=None):
     return {"intercept": float(intercept), "weights": weights}
 
 
+def forward_folds(queries, closures, initial, block):
+    """Train on the prefix before each complete pilot, guarding against implications."""
+    n = len(queries)
+    if not 0 < initial < n or block < 1 or (n - initial) % block or len(closures) != n:
+        raise ValueError("expected an initial sample followed by one or more complete pilots")
+    raw = list(map(set, queries))
+    closed = list(map(set, closures))
+    for start in range(initial, n, block):
+        end = start + block
+        if any(raw[i] <= closed[j] or raw[j] <= closed[i]
+               for i in range(start, end) for j in range(start)):
+            raise ValueError("a calibration pilot is comparable to an earlier training question")
+        yield start, end
+
+
+def forward_calibration(folds, prop_ids, names, x, y, prior, scales, support):
+    """Fit a single logistic correction to predictions made on successive unseen pilots."""
+    import numpy as np
+
+    scores = []
+    labels = []
+    for start, end in folds:
+        subset = dict(support, rows=support["rows"][:start]) if support is not None else None
+        head = adapt_head(prop_ids, names, x[:start], y[:start], prior, scales, subset)
+        # adapt_head folds the four numeric features into the signs.
+        w = head["weights"]
+        pred = head["intercept"] + x[start:end] @ [w.get(name, 0) for name in names]
+        if support is not None:
+            counts = np.asarray(support["rows"][start:end])
+            pred += counts @ [w.get(name, 0) for name in support["names"]]
+        scores.extend(pred)
+        labels.extend(y[start:end])
+    if len(set(labels)) != 2:
+        raise ValueError("calibration needs both proposed answers and unsolved questions")
+    return platt(np.asarray(scores), np.asarray(labels))
+
+
+def calibrated_head(head, slope, intercept):
+    """Map strict-solve logits to strict-solve logits, preserving the ranking."""
+    if not math.isfinite(slope) or slope <= 0 or not math.isfinite(intercept):
+        raise ValueError("expected a finite calibration with positive slope")
+    return {
+        "intercept": slope * head["intercept"] + intercept,
+        "weights": {k: slope * v for k, v in head["weights"].items()},
+    }
+
+
 def fit_model(args, items, labels):
     kb = read(args.kb)
     prop_ids = [p["id"] for p in kb["properties"]]
@@ -396,14 +444,26 @@ def fit_model(args, items, labels):
         support = read(path) if args.support else None
         if args.both_signs and "w:known-min" not in support["names"]:
             raise ValueError("rebuild tbe-frontier to count both signs")
-        names, x = features(prop_ids, queries, read(c))
+        closures = read(c)
+        names, x = features(prop_ids, queries, closures)
     if args.prior:
         prior = read(args.prior)
         if prior.get("kb_fingerprint") != kb["fingerprint"]:
             raise ValueError("project the prior to the current knowledge base first")
         scales = args.scales if args.scales is not None else [0.5, 0.2, 0.45, 0.17]
+        y = labels["strict_solve"]
+        calibration = {}
+        if args.forward_calibration:
+            initial, block = args.forward_calibration
+            folds = forward_folds(queries, closures, initial, block)
+            a, b = forward_calibration(folds, prop_ids, names, x, y, prior, scales, support)
+            calibration = {"forward_calibration": dict(initial=initial, block=block, slope=a, intercept=b)}
+        head = adapt_head(prop_ids, names, x, y, prior, scales, support)
+        if args.forward_calibration:
+            head = calibrated_head(head, a, b)
         return {
             "kb_fingerprint": kb["fingerprint"],
+            **calibration,
             **({"pool_digest": support["pool_digest"]} if support is not None else {}),
             **({"correlate": True} if args.correlate else {}),
             **({"both_signs": True} if args.both_signs else {}),
@@ -411,7 +471,7 @@ def fit_model(args, items, labels):
             "scales": scales,
             "count_properties": prop_ids,
             "numeric_features": [], "numeric_means": [], "numeric_stds": [],
-            "strict_solve": adapt_head(prop_ids, names, x, labels["strict_solve"], prior, scales, support),
+            "strict_solve": head,
         }
     means, stds = standardize(x)
     return {
@@ -527,6 +587,8 @@ def main():
                      help="distinguish rare signs from sparsely studied properties")
     fit.add_argument("--scales", type=float, nargs=4, metavar=("SLOPE", "COUNT", "RAW", "CLOSURE"),
                      help="regularisation scales for the correction to --prior")
+    fit.add_argument("--forward-calibration", type=int, nargs=2, metavar=("INITIAL", "BLOCK"),
+                     help="recalibrate on successive pilots of BLOCK items after INITIAL training items")
     sample = modes.add_parser("draw")
     sample.add_argument("--kb", type=Path, required=True)
     sample.add_argument("--metadata", type=Path, help="property metadata for a portfolio JSON file")
@@ -541,6 +603,8 @@ def main():
     args = parser.parse_args()
     if args.mode == "fit" and args.scales is not None and args.prior is None:
         parser.error("--scales requires --prior")
+    if args.mode == "fit" and args.forward_calibration and args.prior is None:
+        parser.error("--forward-calibration requires --prior")
     if args.mode == "fit" and args.support and args.prior is None:
         parser.error("--support requires --prior")
     if args.mode == "fit" and args.correlate and not args.support:

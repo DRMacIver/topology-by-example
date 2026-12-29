@@ -1380,6 +1380,34 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         read_bundle(archive)
 
 
+def test_forward_calibration_uses_complete_pilots_without_prior_implications():
+    folds = runpy.run_path(str(REPO_ROOT / "tools/frontier_calibration.py"))["forward_folds"]
+    queries = [[0, 2 * i] for i in range(1, 7)]
+    assert list(folds(queries, queries, 2, 2)) == [(2, 4), (4, 6)]
+    for initial, block in [(0, 2), (2, 0), (3, 2), (6, 1)]:
+        with pytest.raises(ValueError, match="complete pilots"):
+            list(folds(queries, queries, initial, block))
+    # This relation is inside the initial sample, never across a boundary.
+    closures = [[0, 2, 4], *queries[1:]]
+    assert list(folds(queries, closures, 2, 2)) == [(2, 4), (4, 6)]
+    for source, target in [(0, 4), (4, 0), (2, 4), (4, 2)]:
+        closed = queries.copy()
+        closed[source] = sorted(set(queries[source] + queries[target]))
+        with pytest.raises(ValueError, match="comparable"):
+            list(folds(queries, closed, 2, 2))
+
+
+def test_calibration_preserves_order_and_transforms_the_solve_logit():
+    adjust = runpy.run_path(str(REPO_ROOT / "tools/frontier_calibration.py"))["calibrated_head"]
+    head = dict(intercept=-0.25, weights={"r:+a": -0.5, "c:-b": 2, "w:min": 3})
+    assert adjust(head, 0.5, 0.25) == dict(
+        intercept=0.125, weights={"r:+a": -0.25, "c:-b": 1, "w:min": 1.5})
+    assert head["intercept"] == -0.25 and head["weights"]["w:min"] == 3
+    for slope, shift in [(0, 1), (-1, 0), (float("nan"), 0), (1, float("inf"))]:
+        with pytest.raises(ValueError, match="positive slope"):
+            adjust(head, slope, shift)
+
+
 def test_frontier_prior_expansion_preserves_scores_on_an_enlarged_vocabulary():
     expand = runpy.run_path(str(REPO_ROOT / "tools/frontier_calibration.py"))["expand_prior"]
     score = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["probability"]
