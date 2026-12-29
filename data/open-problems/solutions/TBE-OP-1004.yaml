@@ -1,16 +1,34 @@
 problem_id: TBE-OP-1004
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.gammaPowers
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Borel’s conjecture implies countability via Rothberger’s property after thinning
-  open ω-covers. Every finite power is countable and admits selections covering
-  successively larger initial segments. The remaining side asks for a failure of
-  preservation by finite powers.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CountableSelectionPowers.gammaPowers
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Borel’s conjecture implies countability via Rothberger’s property after thinning
+      open ω-covers. Every finite power is countable and admits selections covering
+      successively larger initial segments. The remaining side asks for a failure of
+      preservation by finite powers.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SilverSelection.not_powers
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH refine binary patterns with infinitely many free positions. A category argument
+      ensures single selection from countable Borel ω-covers to γ-covers on the endpoints and
+      their finite changes. Differences of the two endpoints record the free positions, which
+      can be chosen to outrun any prescribed function. Their Borel tests defeat even finite
+      ω-selection on the square. This gives independence with Deklan Webster’s positive result
+      under Borel’s conjecture.

@@ -1,16 +1,33 @@
 problem_id: TBE-OP-3031
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.hereditary
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
-  selection hypothesis imply countability via Rothberger’s property. Enumeration of
-  finite subsets gives the selection on each subspace. The remaining direction
-  requires a failure of heredity.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.BorelCountableSelections.hereditary
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Under Borel’s conjecture, thinning open ω-covers to countable ones makes the Borel
+      selection hypothesis imply countability via Rothberger’s property. Enumeration of
+      finite subsets gives the selection on each subspace. The remaining direction
+      requires a failure of heredity.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslatedGamma.not_single_hereditary
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH a set of finite translated blocks has single selection for countable Borel
+      ω-covers. In a subset choose a pair realizing each infinite tower code as a difference
+      while avoiding all finite support codes. Open ω-covers test the first entries in these
+      differences. The tower defeats even finite selections on the subset. Together with Deklan
+      Webster’s result under Borel’s conjecture this gives independence.
