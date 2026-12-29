@@ -1,0 +1,20 @@
+problem_id: TBE-OP-1386
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LocalHeights.not_op1386
+forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond for stationary systems take countably many discrete copies of a
+  left-separated Lindelöf label space on ω₁. A neighbourhood of an extra point must contain
+  sufficiently high tails locally over the labels. This space is stratifiable and
+  Fréchet–Urysohn with a point-countable k-network. Closing a countable initial segment
+  under choices rules out a countable family at the extra point capturing the vertical
+  sequences inside each neighbourhood. A point-countable cs* network would give such a
+  countable family. Lindelöfness of the label space also excludes a closed copy of the
+  sequential fan on ω₁. Positive consistency remains open.
