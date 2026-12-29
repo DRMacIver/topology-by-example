@@ -454,60 +454,18 @@ private theorem partialX_anti {F : Type} {α : StageOrd}
     partialX Fst β hβα ⊆ partialX Fst δ (hδβ.trans hβα) :=
   fun _ hx γ hγ ↦ hx γ (lt_of_lt_of_le hγ hδβ)
 
-private theorem partialX_surj {F : Type} [TopologicalSpace F] [CompactSpace F] [T2Space F]
+private theorem partialX_surj {F : Type} [TopologicalSpace F]
     {α : StageOrd}
     {Fst : ∀ β, β < α → Ambient F × (Ambient F → F)} (hV : ValidBefore Fst)
     {δ β : StageOrd} (hδβ : δ ≤ β) (hβα : β ≤ α) {y : Ambient F}
     (hy : y ∈ partialX Fst δ (hδβ.trans hβα)) :
     ∃ x ∈ partialX Fst β hβα, Agree δ x y := by
-  revert hδβ hβα hy
-  refine wellFounded_lt.induction
-    (C := fun β ↦ (hδβ : δ ≤ β) → (hβα : β ≤ α) →
-      y ∈ partialX Fst δ (hδβ.trans hβα) → ∃ x ∈ partialX Fst β hβα, Agree δ x y) β
-    fun β ih hδβ hβα hy ↦ ?_
-  rcases eq_or_lt_of_le hδβ with rfl | hδlt
-  · exact ⟨y, hy, agree_refl δ y⟩
-  · by_cases hlim : IsSuccLimit β
-    · let K : Ico δ β → Set (Ambient F) := fun γ ↦
-        partialX Fst γ.val (γ.property.2.le.trans hβα) ∩ {x : Ambient F | Agree δ x y}
-      have hKclosed : ∀ γ : Ico δ β, IsClosed (K γ) := fun γ ↦
-        (isClosed_partialX hV (γ.property.2.le.trans hβα)).inter (isClosed_agree δ y)
-      have hKcomp : ∀ γ : Ico δ β, IsCompact (K γ) := fun γ ↦ (hKclosed γ).isCompact
-      have hKne : ∀ γ : Ico δ β, (K γ).Nonempty := fun γ ↦ by
-        obtain ⟨x, hx, hxy⟩ := ih γ.val γ.property.2 γ.property.1 (γ.property.2.le.trans hβα) hy
-        exact ⟨x, hx, hxy⟩
-      have hdir : Directed (· ⊇ ·) K := fun γ₁ γ₂ ↦ by
-        refine ⟨⟨max γ₁.val γ₂.val, le_max_of_le_left γ₁.property.1,
-            max_lt γ₁.property.2 γ₂.property.2⟩, ?_, ?_⟩
-        · exact inter_subset_inter_left _ (partialX_anti (le_max_left _ _) _)
-        · exact inter_subset_inter_left _ (partialX_anti (le_max_right _ _) _)
-      have : Nonempty (Ico δ β) := ⟨⟨δ, le_rfl, hδlt⟩⟩
-      obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-        K hdir hKne hKcomp hKclosed
-      refine ⟨x, fun γ hγ ↦ ?_, (mem_iInter.1 hx ⟨δ, le_rfl, hδlt⟩).2⟩
-      let γ' : StageOrd := max δ (Order.succ γ)
-      have hγ'β : γ' < β := max_lt hδlt (hlim.succ_lt hγ)
-      have hxγ' := (mem_iInter.1 hx ⟨γ', le_max_left _ _, hγ'β⟩).1
-      exact hxγ' γ ((Order.lt_succ γ).trans_le (le_max_right _ _))
-    · have hnotmin : ¬ IsMin β := fun hmin ↦ (not_le_of_gt hδlt)
-        ((le_antisymm (hmin bot_le) bot_le) ▸ bot_le)
-      have hex : ∃ γ, CovBy γ β := by
-        by_contra hall; push Not at hall; exact hlim ⟨hnotmin, fun γ hγβ ↦ hall γ hγβ⟩
-      obtain ⟨γ, hγβ⟩ := hex
-      have hδγ : δ ≤ γ := by
-        by_contra h; exact hγβ.2 (not_le.1 h) hδlt
-      have hγα : γ < α := lt_of_lt_of_le hγβ.lt hβα
-      obtain ⟨z, hz, hzy⟩ := ih γ hγβ.lt hδγ hγα.le hy
-      let x : Ambient F := Function.update z γ ((Fst γ hγα).2 z)
-      have hxz : Agree γ x z := fun ξ hξ ↦ Function.update_of_ne (ne_of_lt hξ) _ _
-      have hxXγ : x ∈ partialX Fst γ hγα.le := (satBelow_partialX hV hγα.le hxz).2 hz
-      refine ⟨x, fun θ hθ ↦ ?_, agree_trans (agree_mono hδγ hxz) hzy⟩
-      rcases eq_or_lt_of_le (hγβ.le_of_lt hθ) with hEq | hθγ
-      · subst hEq
-        right
-        dsimp only [x]
-        rw [Function.update_self, hV.g_sat θ hγα x z hxz]
-      · exact hxXγ θ hθγ
+  obtain ⟨x, hxy, hx⟩ :=
+    exists_extension_on δ y (P := fun γ ↦ γ < α) (fun γ hγ ↦ (Fst γ hγ).2) hV.g_sat
+  refine ⟨x, fun γ hγ ↦ ?_, hxy⟩
+  rcases lt_or_ge γ δ with h | h
+  · exact (satBelow_partialX hV (hδβ.trans hβα) hxy).mpr hy γ h
+  · exact Or.inr (hx γ (hγ.trans_le hβα) h)
 
 private theorem nonempty_partialX (FD : FiberData F) {α : StageOrd}
     {Fst : ∀ β, β < α → Ambient F × (Ambient F → F)} (hV : ValidBefore Fst)
@@ -1625,24 +1583,11 @@ private theorem XStage_surj {FD : FiberData F}
 private theorem XSet_surj {FD : FiberData F}
     (D : IvanovData FD) (δ : StageOrd) {y : Ambient F} (hy : y ∈ XStage D δ) :
     ∃ x ∈ XSet D, Agree δ x y := by
-  let K : Ici δ → Set (Ambient F) := fun α ↦ XStage D α.val ∩ {x : Ambient F | Agree δ x y}
-  have hKclosed : ∀ α : Ici δ, IsClosed (K α) := fun α ↦
-    (isClosed_XStage D α.val).inter (isClosed_agree δ y)
-  have hKcomp : ∀ α : Ici δ, IsCompact (K α) := fun α ↦ (hKclosed α).isCompact
-  have hKne : ∀ α : Ici δ, (K α).Nonempty := fun α ↦ by
-    obtain ⟨x, hx, hxy⟩ := XStage_surj D α.property hy
-    exact ⟨x, hx, hxy⟩
-  have hdir : Directed (· ⊇ ·) K := fun α₁ α₂ ↦
-    ⟨⟨max α₁.val α₂.val, mem_Ici.2 (le_max_of_le_left (mem_Ici.1 α₁.property))⟩,
-      inter_subset_inter_left _ (XStage_anti D (le_max_left _ _)),
-      inter_subset_inter_left _ (XStage_anti D (le_max_right _ _))⟩
-  have : Nonempty (Ici δ) := ⟨⟨δ, mem_Ici.2 le_rfl⟩⟩
-  obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-    K hdir hKne hKcomp hKclosed
-  refine ⟨x, fun β ↦ ?_, (mem_iInter.1 hx ⟨δ, mem_Ici.2 le_rfl⟩).2⟩
-  let α' : StageOrd := max δ (Order.succ β)
-  exact (mem_iInter.1 hx ⟨α', mem_Ici.2 (le_max_left _ _)⟩).1 β
-    ((Order.lt_succ β).trans_le (le_max_right _ _))
+  obtain ⟨x, hxy, hx⟩ := ProductStages.exists_extension δ y (splitMap D) (splitMap_sat D)
+  refine ⟨x, fun γ ↦ ?_, hxy⟩
+  rcases lt_or_ge γ δ with h | h
+  · exact (satBelow_XStage D δ hxy).mpr hy γ h
+  · exact Or.inr (hx γ h)
 
 private theorem splitPt_eq {FD : FiberData F} (D : IvanovData FD) (α : StageOrd) :
     splitPt D α = chooseSplitPoint D _ (validBefore_stage D α) :=

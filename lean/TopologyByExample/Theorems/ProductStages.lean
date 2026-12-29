@@ -16,6 +16,9 @@ A set is saturated at that stage if membership is constant on each fibre.
 The set operations only use invariance under a relation, so they also apply
 when the projection retains a separate factor at every stage.
 
+For a well-founded index order, an initial segment can be extended by a
+recursion whose rule at each coordinate only depends on earlier coordinates.
+
 The original arguments were written by Gemini (Google's AI model) and Codex
 (OpenAI's AI model) under the direction of David R. MacIver.
 This file was written by Codex (OpenAI's AI model) working under the direction
@@ -97,6 +100,35 @@ theorem satBelow_mono (hβα : β ≤ α) {S : Set (ι → F)} (hS : SatBelow β
 
 theorem satBelow_not_agree (α : ι) (p : ι → F) : SatBelow α {y | ¬ Agree α y p} :=
   fun _ _ hxy ↦ not_congr ⟨agree_trans (agree_symm hxy), agree_trans hxy⟩
+
+/-- Preserve `y` below `α`, and solve the equations `x i = g i hi x` at indices
+`i ≥ α` satisfying `P`. Each equation can use all the earlier coordinates.
+During the recursion we fill the remaining coordinates with values of `y`. -/
+theorem exists_extension_on [WellFoundedLT ι] (α : ι) (y : ι → F) {P : ι → Prop}
+    (g : ∀ i, P i → (ι → F) → F)
+    (hg : ∀ i hi x z, Agree i x z → g i hi x = g i hi z) :
+    ∃ x, Agree α x y ∧ ∀ i (hi : P i), α ≤ i → x i = g i hi x := by
+  classical
+  let step (i : ι) (past : ∀ j, j < i → F) : F :=
+    if h : α ≤ i ∧ P i then g i h.2 (fun j ↦ if hj : j < i then past j hj else y j)
+    else y i
+  let x : ι → F := wellFounded_lt.fix step
+  have hx (i : ι) : x i = step i (fun j _ ↦ x j) := wellFounded_lt.fix_eq step i
+  refine ⟨x, fun i hi ↦ ?_, fun i hi h ↦ ?_⟩
+  · rw [hx]
+    exact dite_eq_right (fun h ↦ hi.not_ge h.1)
+  · rw [hx]
+    dsimp only [step]
+    rw [dite_eq_left (And.intro h hi)]
+    exact hg i hi _ x fun j hj ↦ dite_eq_left hj
+
+/-- Extend an initial segment by a rule depending only on earlier coordinates. -/
+theorem exists_extension [WellFoundedLT ι] (α : ι) (y : ι → F)
+    (g : ι → (ι → F) → F) (hg : ∀ i ⦃x z⦄, Agree i x z → g i x = g i z) :
+    ∃ x, Agree α x y ∧ ∀ i, α ≤ i → x i = g i x := by
+  obtain ⟨x, hxy, hx⟩ := exists_extension_on α y (P := fun _ ↦ True) (fun i _ ↦ g i)
+    (fun i _ _ _ h ↦ hg i h)
+  exact ⟨x, hxy, fun i ↦ hx i trivial⟩
 
 variable [TopologicalSpace F]
 

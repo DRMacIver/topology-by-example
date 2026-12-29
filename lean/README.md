@@ -4102,7 +4102,9 @@ and complete property profile.
 expresses agreement below a stage by equality of restrictions. The fibres of
 these projections are closed for T₁ factors. The lemmas on saturated sets
 apply to any relation, including agreement on a fixed factor together with
-the initial coordinates of a second factor.
+the initial coordinates of a second factor. For a well-founded order,
+`exists_extension_on` and `exists_extension` extend a given initial segment
+by solving equations whose right-hand sides depend only on earlier coordinates.
 
 [`Theorems/ProductBoxes.lean`](TopologyByExample/Theorems/ProductBoxes.lean)
 shows that the projection to an initial segment is open. An open set saturated
