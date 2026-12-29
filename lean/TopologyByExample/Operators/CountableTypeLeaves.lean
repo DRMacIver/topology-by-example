@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.CompactCharacterLift
 public import TopologyByExample.Operators.DuplicateTransfers
-import all TopologyByExample.Operators.DuplicateTransfers
 public import TopologyByExample.Theorems.PrivateExtension
 public import TopologyByExample.Theorems.FiniteLeafExtension
 import Mathlib.Tactic.TypeStar
@@ -42,14 +41,14 @@ private theorem finite_exceptions (x : X) (W : Set (AlexandroffDuplicate X))
 theorem countableType_iff :
     CountableTypeSpace (AlexandroffDuplicate X) ↔ CountableTypeSpace X :=
   ⟨fun h ↦ h.preimage closedInnerEmbedding.isProperMap,
-    fun h ↦ h.preimage_finite_exceptions continuous_fst (fun _ ↦ compact_preimage)
+    fun h ↦ h.preimage_finite_exceptions continuous_fst (fun _ ↦ isCompact_fst_preimage)
       finite_exceptions⟩
 
 /-- Pointwise countable type is unchanged by the Alexandroff duplicate. -/
 theorem pointwiseCountableType_iff :
     PointwiseCountableType (AlexandroffDuplicate X) ↔ PointwiseCountableType X :=
   ⟨fun h ↦ h.preimage closedInnerEmbedding.isProperMap,
-    fun h ↦ h.preimage_finite_exceptions continuous_fst (fun _ ↦ compact_preimage)
+    fun h ↦ h.preimage_finite_exceptions continuous_fst (fun _ ↦ isCompact_fst_preimage)
       finite_exceptions⟩
 
 /-- An outer point supplies a nonempty compact open set precisely for a nonempty base. -/

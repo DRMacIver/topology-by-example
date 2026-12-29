@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.FrechetAlpha
 public import TopologyByExample.Theorems.DuplicateCovering
-import all TopologyByExample.Operators.DuplicateTransfers
 import all TopologyByExample.Theorems.AlphaProperties
 
 /-!

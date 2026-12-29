@@ -71,9 +71,6 @@ private theorem compact_block {K : Set X} (hk : IsCompact K) (F : Set X) :
     obtain ⟨x, -, rfl⟩ := hp
     exact isOpen_singleton_outer x
 
-private theorem compact_preimage {K : Set X} (hk : IsCompact K) : IsCompact (fst ⁻¹' K) :=
-  isCompact_fst_preimage hk
-
 private theorem isSaturated_preimage {K : Set X} (hk : IsSaturated K) :
     IsSaturated (fst ⁻¹' K) := by
   apply isSaturated_iff_forall_specLE.mpr
@@ -90,13 +87,13 @@ private theorem compact_of_preimage {K : Set X} (hk : IsCompact (fst ⁻¹' K)) 
 /-- Coherence of the duplicate implies coherence of the base. -/
 theorem reflectCoherentSpace (h : CoherentSpace (AlexandroffDuplicate X)) : CoherentSpace X where
   isCompact_inter _ _ hk hs hl ht :=
-    compact_of_preimage (h.isCompact_inter _ _ (compact_preimage hk) (isSaturated_preimage hs)
-      (compact_preimage hl) (isSaturated_preimage ht))
+    compact_of_preimage (h.isCompact_inter _ _ (isCompact_fst_preimage hk) (isSaturated_preimage hs)
+      (isCompact_fst_preimage hl) (isSaturated_preimage ht))
 
 /-- A duplicate is compact exactly when its base is. -/
 theorem compactSpace_iff : CompactSpace (AlexandroffDuplicate X) ↔ CompactSpace X := by
   rw [← isCompact_univ_iff, ← isCompact_univ_iff]
-  exact ⟨compact_of_preimage (K := univ), compact_preimage (K := univ)⟩
+  exact ⟨compact_of_preimage (K := univ), isCompact_fst_preimage (K := univ)⟩
 
 /-- Local compactness passes in both directions. -/
 theorem locallyCompactSpace_iff :
@@ -281,5 +278,5 @@ theorem weaklyLocallyCompactSpace_iff :
   constructor
   intro p
   obtain ⟨K, hc, hk⟩ := h.exists_compact_mem_nhds (fst p)
-  exact ⟨_, compact_preimage hc, continuous_fst.continuousAt.preimage_mem_nhds hk⟩
+  exact ⟨_, isCompact_fst_preimage hc, continuous_fst.continuousAt.preimage_mem_nhds hk⟩
 end TopologyByExample.AlexandroffDuplicate
