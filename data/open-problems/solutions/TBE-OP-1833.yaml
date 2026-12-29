@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1833
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ConnectedFilter.op1833
+points: 60
+notes: >-
+  Give a countable collection of eventually constant sequences a Hausdorff topology
+  stratified by their initial coordinate. Extend the filter of sets containing dense open
+  subsets in all sufficiently high layers. For each ultrafilter member keep the points lying
+  in the interior of the closure taken in their own layer. This preserves membership, and
+  any two nonempty relatively open subsets of what remains have intersecting relative
+  closures. Thus the free ultrafilter has a connected base. This does not establish the
+  regular case.

@@ -33190,7 +33190,7 @@
       "source_id": "qagt-v30n2-p103-juhasz",
       "locator": "Question 3 (countable T_2), p. 2",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; highlighted by Juhasz and van Mill as the most interesting case of Question 3.",
+      "status_notes": "Affirmative in ZFC. A countable Hausdorff space of eventually constant sequences has a connectedly generated free ultrafilter.",
       "rank": 1054,
       "id": "TBE-OP-1054"
     },
@@ -55230,7 +55230,7 @@
       "source_id": "qagt-v30n2-p103-juhasz",
       "locator": "Question 3 (T_2), p. 2",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; Juhasz and van Mill proved no free ultrafilter on a Tychonoff space is connectedly generated, whereas every free ultrafilter is connectedly generated on a T_1 space.",
+      "status_notes": "Affirmative even for countable Hausdorff spaces by TBE-OP-1054. Juhász and van Mill ruled out Tychonoff spaces. The regular case is TBE-OP-1399.",
       "rank": 1833,
       "id": "TBE-OP-1833",
       "difficulty": "D3",
