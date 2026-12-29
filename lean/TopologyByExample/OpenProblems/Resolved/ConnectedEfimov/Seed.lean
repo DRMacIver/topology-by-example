@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Step
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A slowly varying sequence clustering in the connected Fedorchuk compactum
@@ -30,6 +31,8 @@ Deklan Webster.
 
 open Filter Topology Set Uniformity Function
 open scoped Cardinal
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.ConnectedEfimov
 

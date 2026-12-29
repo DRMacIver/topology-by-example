@@ -27,6 +27,7 @@ public import TopologyByExample.Spaces.RigidNowhereLocallyCompactPolish
 public import TopologyByExample.Spaces.ScatteredDoubleSolomon
 public import TopologyByExample.Spaces.UltrafilterCofinite
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # Main-property closures for medium-cluster-10 base spaces
@@ -1703,7 +1704,7 @@ nontrivial path lying in `{x | Agree α x infty ∧ x α ≥ 1/2}`. -/
 private theorem connectedOstaszewski_stage_path (h : Diamond)
     (α : OrdinalCombinatorics.OmegaOne) :
     ∃ (f : unitInterval → ConnectedOstaszewski.Space h), Continuous f ∧
-      (∀ t, ConnectedOstaszewski.Agree α (f t).val ConnectedOstaszewski.infty) ∧
+      (∀ t, ProductStages.Agree α (f t).val ConnectedOstaszewski.infty) ∧
       (∀ t, (f t).val α = ⟨1 / 2 + (t : ℝ) / 2,
         by constructor <;> linarith [t.property.1, t.property.2]⟩) := by
   open ConnectedOstaszewski in
@@ -1731,13 +1732,13 @@ private theorem connectedOstaszewski_stage_path (h : Diamond)
         by_cases hγ : γ < β
         · simp only [trunc, hγ, ↓reduceIte]; exact ih γ hγ
         · simp only [trunc, hγ, ↓reduceIte]; exact continuous_const
-      have hnotAg (t : unitInterval) : ¬Agree β (lift t).val infty := by
+      have hnotAg (t : unitInterval) : ¬ ProductStages.Agree β (lift t).val infty := by
         intro hag
         have h0 := hag α hgt
         rw [hVal t] at h0
         have h1 : (1 / 2 + (t : ℝ) / 2 : ℝ) = 0 := congrArg Subtype.val h0
         linarith [t.property.1]
-      have hnotAg_trunc (t : unitInterval) : ¬Agree β (trunc t) infty := by
+      have hnotAg_trunc (t : unitInterval) : ¬ ProductStages.Agree β (trunc t) infty := by
         intro hag
         apply hnotAg t
         intro γ hγ

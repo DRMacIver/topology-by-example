@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
 import all TopologyByExample.Spaces.CompactHausdorffBatch9Ivanov
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # The connected Ivanov compactum and its square are not locally connected
@@ -25,6 +26,8 @@ David R. MacIver.
 public section
 
 open Set Filter Topology Function
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample
 
