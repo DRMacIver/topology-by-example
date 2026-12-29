@@ -14,8 +14,8 @@ import TopologyByExample.Forcing.Preservation.Power
 /-!
 # Martin's axiom for σ-centred posets in the last model
 
-Consider a finite support iteration of length `ω₂` over a model of the generalised continuum
-hypothesis in which each name for a relation is listed at arbitrarily late stages, and in which each
+Consider a finite support iteration of length `ω₂` over a model of `2 ^ ω₁ = ω₂`
+in which each name for a relation is listed at arbitrarily late stages, and in which each
 listed relation is used if it is a σ-centred order. Then the last model satisfies Martin's axiom for
 σ-centred posets, and `2 ^ ω = 2 ^ ω₁ = ω₂` holds there.
 
@@ -82,7 +82,10 @@ theorem exists_colours {N : Set ZFSet.{u}} [TransitiveModel N] {Q : ForcingPoset
 /-- **Martin's axiom for σ-centred posets.** If an iteration uses each listed relation which is a
 σ-centred order, and if each name is listed at arbitrarily late stages, then the last model
 satisfies Martin's axiom for σ-centred posets, and `2 ^ ω = 2 ^ ω₁ = ω₂`. -/
-theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
+theorem martinAxiom_of_centred_book_of_pow
+    (hp : HasInjectionIn M.carrier (powersetIn M.carrier (aleph1In M.carrier))
+      (aleph2In M.carrier))
+    (B : Book M)
     (hgood : ∀ α ∈ aleph2In M.carrier, B.Good α)
     (hlate : ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
       ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
@@ -163,9 +166,24 @@ theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
     exact FilteredBook.filter_of_transfer B.mem B.func hα (hgood α hα) hG hrel hEK Q hπ hπf hπ0
       hlπ hEd (fun D hD ↦ hED D (ZFSet.mem_union.mpr (.inl hD)))
   have hCH := hsc.not_chIn
-  obtain ⟨hc, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hCH
+  obtain ⟨hc, hp₁⟩ := ccc_continuum_and_power_of_pow1To2 hccc hasInjectionIn_fsDomain_aleph2
+    hG hp hCH
   exact ⟨ma_aleph1_sc_and_c2_implies_martinAxiomSigmaCentredIn hsc hc, hc,
     hp₁⟩
+
+/-- In particular, the arithmetic bound holds under GCH. -/
+theorem martinAxiom_of_centred_book (hGCH : GCHIn M.carrier) (B : Book M)
+    (hgood : ∀ α ∈ aleph2In M.carrier, B.Good α)
+    (hlate : ∀ F ∈ fsNicePreorders M.carrier, ∀ γ ∈ aleph2In M.carrier, ∃ α,
+      ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧ ∀ K, ∀ hK : IsGeneric (B.poset (B.index_lt hα)) K,
+        IsCentredOrder (M.extend _ hK).carrier (aleph1In M.carrier)
+          (B.listed (B.index_lt hα) F K) → B.rel hα K = B.listed (B.index_lt hα) F K)
+    {G : Set ZFSet.{u}} (hG : IsGeneric (B.poset B.index_top) G) :
+    MartinAxiomSigmaCentredIn (M.extend _ hG).carrier ∧
+      ContinuumEqAleph2In (M.extend _ hG).carrier ∧
+        PowerAleph1EqContinuumIn (M.extend _ hG).carrier :=
+  martinAxiom_of_centred_book_of_pow
+    (hGCH _ aleph1In_mem isCardinalIn_aleph1In omega_subset_aleph1In) B hgood hlate hG
 
 assert_standard_axioms martinAxiom_of_centred_book
 
