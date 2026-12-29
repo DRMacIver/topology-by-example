@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0656
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 date: "2026-12-29"
 contributor: "David R. MacIver"
@@ -12,4 +12,6 @@ points: 90
 notes: >-
   In the ideal model all separable subspaces of Hausdorff Fréchet groups are metrizable. The
   double arrow is compact, first countable, separable and nonmetrizable, so the proposed
-  embedding need not exist. The opposite consistency direction remains open.
+  embedding need not exist. This follows from the theorem of Hrušák and Ramos-García
+  (Malykhin's problem, Adv. Math. 262, 2014) that consistently every separable Fréchet group
+  is metrizable. The opposite consistency direction remains open.
