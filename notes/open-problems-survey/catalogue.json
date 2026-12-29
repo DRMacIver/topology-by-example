@@ -28706,7 +28706,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1A.3, p. 317",
       "axioms_or_forcing_note": "Consistent solutions exist for many cardinals via MA_countable and selective ultrafilters (Tomita, Hart-van Mill); full ZFC spectrum up to 2^c remains open.",
-      "status_notes": "Open in ZFC for general infinite cardinals alpha <= 2^c; Tomita obtained consistency results for broad classes of cardinals.",
+      "status_notes": "The full spectrum from ℵ₀ through 2^𝔠 is realized by Boolean groups under GCH. The ZFC question remains open. Tomita obtained consistency results for broad classes of cardinals.",
       "rank": 896,
       "id": "TBE-OP-0896",
       "difficulty": "D5",
