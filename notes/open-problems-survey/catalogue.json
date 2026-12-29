@@ -46934,8 +46934,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 4.1 (condition (b)), p. 382",
-      "axioms_or_forcing_note": "ZFC open; resolved affirmatively in the abelian case by Comfort and van Mill.",
-      "status_notes": "Open in ZFC; companion to the proper dense pseudocompact subgroup question (already catalogued).",
+      "axioms_or_forcing_note": "The counterexample in ZFC uses a nontrivial perfect finite group. The abelian case is affirmative by Comfort and van Mill.",
+      "status_notes": "No in ZFC. The Σ-product of continuum many copies of A₅ has uncountable weight and admits no strictly finer pseudocompact group topology.",
       "rank": 1539,
       "id": "TBE-OP-1539"
     },
