@@ -7,6 +7,7 @@
 #   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen
 #   balance-mine balance-rank balance-combine balance-sweep balance-shortlist balance-screen
 #   prospect-mine prospect-rank prospect-combine prospect-sweep prospect-shortlist prospect-screen merge dag
+# Finish with select verify export crosscheck images.
 # Insert first-width after screen to check the first graph separately.
 # To compute all five shortlists with a single operator sweep, use
 #   inputs prepare mine rank combine wide-mine wide-rank wide-combine
@@ -29,6 +30,8 @@ inputs=("${pool[@]}" --kb "$work/kb.json")
 model=(--model-json "$work/scoring.json")
 holdout=(--holdout "$work/exclusions.json")
 selection_holdout=(--holdout "$work/extended-exclusions.json")
+graph=("${pool[@]}" --reserve "$work/combined-reserves.bin" --dag "$work/combined-reserves-dag.bin")
+root=tbe-eval-frontier-questions-v1.0.0
 labels=(triples four five six hard-four hard-five tail extra-six)
 more=(wide-four wide-five wide-six)
 export RAYON_NUM_THREADS=${RAYON_NUM_THREADS:-2}
@@ -299,6 +302,44 @@ PYTHON
             ;;
         dag)
             "$bin" dag "${inputs[@]}" --reserve "$work/combined-reserves.bin" --out "$work/combined-reserves-dag.bin"
+            ;;
+        select)
+            "$bin" select "${graph[@]}" "${model[@]}" "${selection_holdout[@]}" --target 10000 \
+                --mode sink --distinct-property-sets --max-near-jaccard-pct 90 \
+                --max-1miss 0 --max-compat-cov 339 --min-arity 3 --max-arity 6 \
+                --bucket-cap 125 --property-cap 900 --pair-cap 120 \
+                --triple-cap 44 --face-cap 10 --min-p-unsolved 0.34 \
+                --w-p-unsolved 200 --w-near 0.08 --w-cone 1 --w-2miss 1 \
+                --seed 1773 --tournament-k 64 --out "$work/portfolio.json"
+            ;;
+        verify)
+            "$bin" deep-verify "${graph[@]}" "${selection_holdout[@]}" --kb "$work/kb.json" \
+                --portfolio "$work/portfolio.json" --timeout-ms 0 --out "$work/final.json"
+            "$bin" verify-portfolio "${graph[@]}" "${selection_holdout[@]}" --portfolio "$work/final.json"
+            ;;
+        export)
+            archive="$work/$root.tar.gz"
+            if [[ -e "$archive" || -L "$archive" ]]; then
+                echo "Refusing to overwrite $archive" >&2
+                exit 1
+            fi
+            revision=$(git rev-parse HEAD)
+            mathlib=$("$python" -c 'import json
+print(next(p["rev"] for p in json.load(open("lean/lake-manifest.json"))["packages"]
+           if p["name"] == "mathlib"))')
+            "$bin" export "${graph[@]}" "${selection_holdout[@]}" --portfolio "$work/final.json" \
+                --prop-meta "$work/property_metadata.json" --out-dir "$work/bundle" \
+                --git-commit "$revision" --mathlib-rev "$mathlib"
+            "$bin" verify --dir "$work/bundle"
+            "$python" -m topology_by_example.frontier_dataset pack-tarball \
+                --dir "$work/bundle" --out "$archive" --archive-root "$root"
+            sha256sum "$archive"
+            ;;
+        images)
+            "$python" "$here/images.py" "$work" --bundle "$work/bundle"
+            ;;
+        crosscheck)
+            "$python" "$here/crosscheck.py" "$work" --long-targets --bundle "$work/bundle"
             ;;
         *)
             echo "Unknown stage $stage" >&2

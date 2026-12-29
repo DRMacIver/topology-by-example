@@ -421,6 +421,18 @@ def test_joint_image_check_keeps_the_unconditional_direction_of_a_guarded_law():
     assert rejected(True) == [3]
 
 
+def test_search_export_preserves_existing_archive(tmp_path):
+    archive = tmp_path / "tbe-eval-frontier-questions-v1.0.0.tar.gz"
+    archive.write_bytes(b"frozen")
+    result = subprocess.run(
+        ["bash", "notes/frontier-questions/search.sh", tmp_path, "export"],
+        cwd=REPO_ROOT, capture_output=True, text=True,
+    )
+    assert result.returncode == 1 and f"Refusing to overwrite {archive}" in result.stderr
+    assert archive.read_bytes() == b"frozen"
+    assert not (tmp_path / "bundle").exists()
+
+
 def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
     src = tmp_path / "bundle"
     src.mkdir()
