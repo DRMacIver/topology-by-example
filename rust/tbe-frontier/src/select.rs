@@ -1,7 +1,7 @@
 //! Diversity-aware portfolio selection, 4x MinHash bucket caps, cone/near cosine scoring,
 //! pairwise edge verification, and parameter sweeps.
 
-use crate::bitset::ProfileColumns;
+use crate::bitset::{LitBits, ProfileColumns};
 use crate::dag::{antichain_for_mask, ReachabilityDag};
 use crate::mine::PropertyCounts;
 use crate::pool::{checked_gap_closure, solver_from_clauses, BuiltPool, Holdout};
@@ -76,6 +76,10 @@ pub struct SelectConfig {
     /// Inclusive percentage cap on the Jaccard similarity of any two near-witness sets.
     #[serde(default)]
     pub max_near_jaccard_pct: Option<u8>,
+    /// Bound how many questions one space can witness by partitioning the
+    /// questions into groups of mutually contradictory closures.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_witness_groups: Option<usize>,
     pub tournament_k: usize,
     pub w_near: f64,
     pub w_cone: f64,
@@ -124,6 +128,7 @@ impl Default for SelectConfig {
             face_cap: 0,
             distinct_property_sets: false,
             max_near_jaccard_pct: None,
+            max_witness_groups: None,
             tournament_k: 3,
             w_near: 1.0,
             w_cone: 1.0,
@@ -155,6 +160,9 @@ pub struct PortfolioItem {
     pub compat_named_2miss: u32,
     #[serde(default)]
     pub p_strict_unsolved: Option<f64>,
+    /// Private selection certificate, preserved by the release shuffle.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub witness_group: Option<usize>,
     pub buckets: [u32; 4],
 }
 
@@ -241,6 +249,64 @@ fn signed_faces(lits: &[u16]) -> impl Iterator<Item = Vec<u16>> + '_ {
     (0..lits.len()).map(|i| [&lits[..i], &lits[i + 1..]].concat())
 }
 
+/// A space can witness at most one question in each group. A larger
+/// partition than necessary is harmless, but may reject more candidates.
+#[derive(Default)]
+struct WitnessGroups<'a> {
+    groups: Vec<Vec<&'a LitBits>>,
+    membership: FxHashMap<&'a [u16], usize>,
+}
+
+impl<'a> WitnessGroups<'a> {
+    fn first_fit(&self, t: &ScreenedTriple) -> usize {
+        self.groups
+            .iter()
+            .position(|group| group.iter().all(|c| c.conflicts_with(&t.closure)))
+            .unwrap_or(self.groups.len())
+    }
+
+    fn record(&mut self, t: &'a ScreenedTriple, group: usize) {
+        if group >= self.groups.len() {
+            self.groups.resize_with(group + 1, Vec::new);
+        }
+        self.groups[group].push(&t.closure);
+        self.membership.insert(&t.lits, group);
+    }
+
+    fn assign(&mut self, cfg: &SelectConfig, t: &'a ScreenedTriple) {
+        if let Some(limit) = cfg.max_witness_groups {
+            let group = self.first_fit(t);
+            debug_assert!(group < limit);
+            self.record(t, group);
+        }
+    }
+
+    /// The final order differs from selection order. Check the actual
+    /// partition rather than running a new first-fit pass in that order.
+    fn restore(
+        &mut self,
+        cfg: &SelectConfig,
+        t: &'a ScreenedTriple,
+        group: Option<usize>,
+    ) -> Result<(), String> {
+        match (cfg.max_witness_groups, group) {
+            (None, None) => Ok(()),
+            (Some(limit), Some(i)) if i < limit && i < cfg.target_n => {
+                if self
+                    .groups
+                    .get(i)
+                    .is_some_and(|g| g.iter().any(|c| !c.conflicts_with(&t.closure)))
+                {
+                    return Err("witness group contains two closures without opposite signs".into());
+                }
+                self.record(t, i);
+                Ok(())
+            }
+            _ => Err("invalid or missing witness group".into()),
+        }
+    }
+}
+
 /// Use the same limits during the tournament, backfill and final verification.
 /// Distinct near-witness sets can still share the same mining anchors.
 #[derive(Default)]
@@ -251,6 +317,7 @@ struct Occupancy<'a> {
     faces: FxHashMap<Vec<u16>, usize>,
     property_sets: FxHashSet<Vec<u16>>,
     near_by_size: BTreeMap<usize, Vec<&'a [u32]>>,
+    witnesses: WitnessGroups<'a>,
 }
 
 fn property_set(lits: &[u16]) -> Vec<u16> {
@@ -278,6 +345,9 @@ impl<'a> Occupancy<'a> {
             && cfg
                 .max_near_jaccard_pct
                 .is_none_or(|pct| self.near_fits(&t.narrow_near, pct as usize))
+            && cfg.max_witness_groups.is_none_or(|limit| {
+                self.witnesses.groups.len() < limit || self.witnesses.first_fit(t) < limit
+            })
     }
 
     fn near_fits(&self, near: &[u32], pct: usize) -> bool {
@@ -389,6 +459,7 @@ pub fn verify_portfolio(
         if !occupancy.fits(cfg, t, &buckets[i]) {
             return Err(format!("diversity cap exceeded at rank {}", rank + 1));
         }
+        occupancy.witnesses.restore(cfg, t, item.witness_group)?;
         occupancy.add(t, &buckets[i]);
         components.push(item.component);
     }
@@ -615,6 +686,9 @@ fn load_scores_for_cfg(
 ) -> Result<Scores, String> {
     if cfg.max_near_jaccard_pct.is_some_and(|p| p > 100) {
         return Err("near-witness Jaccard cap must be between 0 and 100".into());
+    }
+    if cfg.max_witness_groups == Some(0) {
+        return Err("--max-witness-groups must be positive".into());
     }
     if [
         cfg.w_near,
@@ -1194,6 +1268,7 @@ pub fn select_portfolio<'a>(
                     uw[v as usize] += z;
                 }
             }
+            used.witnesses.assign(cfg, t);
             used.add(t, &buckets[idx]);
         };
 
@@ -1291,6 +1366,7 @@ pub fn select_portfolio<'a>(
                 compat_any_1miss: t.compat_any_1miss,
                 compat_named_2miss: t.compat_named_2miss,
                 p_strict_unsolved: p_strict_unsol.as_ref().map(|ps| ps[idx]),
+                witness_group: counts.witnesses.membership.get(t.lits.as_slice()).copied(),
                 buckets: buckets[idx],
             }
         })
@@ -1348,8 +1424,14 @@ pub fn deep_verify_and_backfill(
     // questions as well as the retained ones, including on later attempts.
     let mut tried: FxHashSet<u32> = portfolio.items.iter().map(|it| it.component).collect();
     let mut kept: Vec<usize> = Vec::new();
+    let mut counts = Occupancy::default();
     for (it, clean) in portfolio.items.iter().zip(verdicts) {
         if clean {
+            let i = it.reserve_index;
+            counts
+                .witnesses
+                .restore(cfg, &reserve.triples[i], it.witness_group)?;
+            counts.add(&reserve.triples[i], &buckets[i]);
             kept.push(it.reserve_index);
         }
     }
@@ -1368,11 +1450,6 @@ pub fn deep_verify_and_backfill(
             (Some(sets), width)
         }
     };
-
-    let mut counts = Occupancy::default();
-    for &i in &kept {
-        counts.add(&reserve.triples[i], &buckets[i]);
-    }
 
     let backfill_orders: Vec<Vec<usize>> = match &tier_allows {
         None => {
@@ -1447,6 +1524,7 @@ pub fn deep_verify_and_backfill(
                 continue;
             }
             kept.push(idx);
+            counts.witnesses.assign(cfg, &reserve.triples[idx]);
             counts.add(&reserve.triples[idx], &buckets[idx]);
         }
     }
@@ -1487,6 +1565,7 @@ pub fn deep_verify_and_backfill(
                 compat_any_1miss: t.compat_any_1miss,
                 compat_named_2miss: t.compat_named_2miss,
                 p_strict_unsolved: p_strict_unsol.as_ref().map(|ps| ps[idx]),
+                witness_group: counts.witnesses.membership.get(t.lits.as_slice()).copied(),
                 buckets: buckets[idx],
             }
         })
@@ -1512,6 +1591,8 @@ pub struct SweepRow {
     pub distinct_property_sets: bool,
     #[serde(default)]
     pub max_near_jaccard_pct: Option<u8>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub max_witness_groups: Option<usize>,
     pub w_cone: f64,
     pub w_1miss: f64,
     #[serde(default)]
@@ -1547,6 +1628,7 @@ pub fn run_sweep(
                 face_cap: cfg.face_cap,
                 distinct_property_sets: cfg.distinct_property_sets,
                 max_near_jaccard_pct: cfg.max_near_jaccard_pct,
+                max_witness_groups: cfg.max_witness_groups,
                 w_cone: cfg.w_cone,
                 w_1miss: cfg.w_1miss,
                 w_2miss: cfg.w_2miss,
@@ -1795,6 +1877,54 @@ mod tests {
         assert!(serde_json::from_str::<Holdout>(r#"{"incomparable_to":[],"typo":1}"#).is_err());
         reserve.triples[0].lits = vec![u16::MAX];
         assert!(hold_out(&pool, &reserve, &dag, &strict).is_err());
+    }
+
+    #[test]
+    fn witness_groups_survive_permutations_and_member_removal() {
+        let (pool, mut reserve, mut dag) = dummy_pool_reserve_dag(4, &[0; 4], &[]);
+        // Each pair conflicts internally, with no conflicts across pairs.
+        for (t, q) in reserve
+            .triples
+            .iter_mut()
+            .zip([[0, 4, 6], [1, 4, 8], [2, 4, 10], [3, 6, 8]])
+        {
+            t.lits = q.to_vec();
+            for v in q {
+                t.closure.set(v as usize);
+            }
+        }
+        dag.reserve_digest = reserve.digest();
+        let mut cfg = SelectConfig {
+            target_n: 4,
+            tournament_k: 4,
+            max_witness_groups: Some(1),
+            ..Default::default()
+        };
+        let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(sel.items.len(), 2);
+        assert!(sel.items.iter().all(|t| t.witness_group == Some(0)));
+        assert_eq!(
+            sel.items[0].reserve_index / 2,
+            sel.items[1].reserve_index / 2
+        );
+        cfg.max_witness_groups = Some(2);
+        let mut sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(sel.items.len(), 4);
+        sel.items.sort_by_key(|i| i.reserve_index);
+        let mut kept = WitnessGroups::default();
+        for i in [3, 1, 0] {
+            kept.restore(&cfg, &reserve.triples[i], sel.items[i].witness_group)
+                .unwrap();
+        }
+        let t = &reserve.triples[2];
+        assert!(kept.restore(&cfg, t, None).is_err());
+        assert!(kept.restore(&cfg, t, Some(usize::MAX)).is_err());
+        assert!(kept.restore(&cfg, t, sel.items[0].witness_group).is_err());
+        kept.assign(&cfg, t);
+        assert_eq!(
+            kept.membership.get(t.lits.as_slice()).copied(),
+            sel.items[3].witness_group
+        );
     }
 
     #[test]

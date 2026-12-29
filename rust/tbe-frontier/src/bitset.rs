@@ -86,6 +86,16 @@ impl LitBits {
         lits.iter().any(|&l| self.has((l ^ 1) as usize))
     }
 
+    /// Do the two sets require opposite values for any one property?
+    pub fn conflicts_with(&self, other: &Self) -> bool {
+        // Each pair of signs occupies an aligned pair of bits within a word.
+        // Shift the odd signs onto the even ones, ignoring neighbouring pairs.
+        self.words
+            .iter()
+            .zip(&other.words)
+            .any(|(&a, &b)| ((a & (b >> 1)) | (b & (a >> 1))) & 0x5555_5555_5555_5555 != 0)
+    }
+
     #[inline]
     pub fn count_ones(&self) -> u32 {
         self.words.iter().map(|w| w.count_ones()).sum()
@@ -412,6 +422,19 @@ impl ProfileColumns {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn conflicts_require_opposite_signs_of_the_same_property() {
+        for i in 0..130 {
+            let mut a = LitBits::new(130);
+            a.set(i);
+            for j in 0..130 {
+                let mut b = LitBits::new(130);
+                b.set(j);
+                assert_eq!(a.conflicts_with(&b), j == i ^ 1);
+            }
+        }
+    }
 
     #[test]
     fn compatibility_matches_direct_profiles_with_unknown_signs() {

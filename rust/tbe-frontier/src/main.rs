@@ -667,6 +667,7 @@ fn run() -> Result<(), String> {
             cfg.face_cap = number(rest, "--face-cap")?.unwrap_or(cfg.face_cap);
             cfg.distinct_property_sets = has_flag(rest, "--distinct-property-sets");
             cfg.max_near_jaccard_pct = number(rest, "--max-near-jaccard-pct")?;
+            cfg.max_witness_groups = number(rest, "--max-witness-groups")?;
             cfg.tournament_k = number(rest, "--tournament-k")?.unwrap_or(cfg.tournament_k);
             cfg.w_near = number(rest, "--w-near")?.unwrap_or(cfg.w_near);
             cfg.w_cone = number(rest, "--w-cone")?.unwrap_or(cfg.w_cone);

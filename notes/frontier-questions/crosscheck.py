@@ -419,6 +419,8 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
           f"Maximum near-witness Jaccard similarity {similarity}, largest MinHash bucket {bucket}.")
     pairs_in_conflict, groups = sharing_groups(closures)
     maximum = maximum_shared(queries, pool, groups)
+    if revision is not None and maximum > 100:
+        raise ValueError("one assignment can satisfy more than 100 questions")
     print(f"{pairs_in_conflict} of {math.comb(len(queries), 2)} pairs force opposing signs. "
           f"The grouping bound is {len(groups)}. A single assignment satisfying the unconditional "
           f"clauses can satisfy at most {maximum} questions, and this Boolean maximum is attained.")

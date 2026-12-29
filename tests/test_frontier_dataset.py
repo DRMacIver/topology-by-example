@@ -1149,6 +1149,14 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         assert f"invalid {option}" in run(*choose, option, "typo", fail=True)
         assert f"missing {option}" in run(*choose, option, fail=True)
     assert "non-finite" in run(*choose, "--w-cone", "NaN", fail=True)
+    assert "positive" in run(*choose, "--max-witness-groups", "0", fail=True)
+    run(*choose, "--mode", "greedy", "--max-witness-groups", "1")
+    witness = json.loads(scored.read_text())
+    assert witness["items"][0]["witness_group"] == 0
+    run("verify-portfolio", *graph, "--portfolio", scored)
+    witness["items"][0]["witness_group"] = 1
+    tampered.write_text(json.dumps(witness))
+    assert "witness group" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
     run(*choose, "--min-p-unsolved", "0.8")
     ranked = json.loads(scored.read_text())
     assert ranked["metrics"]["eligible_triples"] == 1
