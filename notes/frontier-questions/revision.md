@@ -200,6 +200,134 @@ of at least 70%, the model expected 89.7 unanswered and readers left
 including work after pilot B. It is distinct from the forecasts
 recorded before opening each pilot.
 
+### Pilot E
+
+How would selecting just 1,000 questions change the difficulty? We
+tried a preliminary selection from the first five searches and the
+first expansion, after the construction sweep but before the full
+screening of the expansion. We removed previous attempts and related
+formulations as before. This left 102,907 candidates from the first
+five searches and 220,386 from the expansion.
+
+For the ranking we averaged four predictions fitted to the first
+480 attempts. We gave the model with both signs 60% of the weight,
+the version without the extra features 15%, the one with independent
+sign effects 15%, and a more strongly regularised fit with both signs
+10%. We took questions in decreasing order of score, skipping those
+comparable by implication on the same space with any already chosen.
+We required distinct property sets. The limits per property, pair,
+triple and signed deletion were 90, 12, four and two respectively.
+Of the 1,000 selected, 361 came from the first five searches.
+
+We drew 24 questions from each fifth with seed `17732606`. The
+draw included 44 from the first five searches and 76 from the
+expansion. For 51 questions at least one predicate came from outside
+the original vocabulary.
+
+| Forecast on pilot E | Predicted unanswered | Observed | Brier score | ROC AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 76.4% | 71.7% | 0.203 | 0.536 |
+| Weighted mean used for the draw | 78.6% | 71.7% | 0.194 | 0.681 |
+| Fourth update | 78.1% | 71.7% | 0.193 | 0.680 |
+
+The fourth update also uses pilot D. We recorded its forecast
+after the draw, while the readers were working, before opening
+their responses. The original score came closest to the mean.
+The two updated forecasts were better at distinguishing which
+questions would go unanswered.
+
+Readers left 12, 16, 16, 22 and 20 unanswered in successive fifths.
+The total was **86 of 120**. The counts by reader were 33, 26 and
+27 out of 40 each. The first five searches contributed 34 unanswered
+questions out of 44 and the expansion 52 out of 76. The [fifth
+update](fifth-update.json) refits the fourth model to the 720
+attempts through pilot E.
+
+### How often could one construction work?
+
+A single truth assignment satisfying the unconditional clauses could
+answer **356 of those 1,000 questions** positively. This does not
+show that a space with that assignment exists. It does show that
+limiting the frequency of individual properties and pairs gives
+little control over shared witnesses.
+
+Before opening the responses to pilot E, we tried an additional rule.
+Build groups of questions in which each pair forces opposite signs of
+some property. A space can witness at most one question from each
+group. Place a question in the first group it fits, opening another
+group if needed. Once the limit is reached, skip questions that fit
+none of the groups.
+
+We recomputed the selection with three limits. For each we found
+the largest number of questions that could simultaneously hold in
+one truth assignment satisfying the clauses, using the [independent
+check](crosscheck.py).
+
+| Group limit | Maximum in one assignment | Distinct properties | Forecast unanswered |
+| ---: | ---: | ---: | ---: |
+| None | 356 | 248 | 78.3% |
+| 150 | 147 | 249 | 75.6% |
+| 125 | 123 | 260 | 74.6% |
+| 100 | 100 | 268 | 73.4% |
+
+We chose 100 groups. This bounds the share that one space could
+witness by a tenth, close to the proportion in the first selection
+of 10,000. The two provisional selections with and without the
+limit shared 540 questions. Applying the limit to future selections
+leaves the pilot draw unchanged.
+
+Of the 120 questions in pilot E, 66 belonged to both selections.
+Readers left 52 of those 66 unanswered, and 34 of the other 54.
+All 24 questions in the highest fifth belonged to both selections.
+These counts tell us little about the 460 replacement questions,
+none of which the pilot sampled.
+
+### Calibrating on successive pilots
+
+Fitting the same model each time to the preceding attempts and
+predicting the next pilot gave a Brier score of 0.200 and an AUC
+of 0.754 over pilots B through E. The original model gave 0.243
+and 0.689. The revised forecasts still ran high. For 201 predictions
+of at least 70%, readers left 149 unanswered against a forecast
+of 164.4.
+
+We tested a logistic correction for this bias. To predict C, we
+first fitted the model to the initial trial and A. We used the
+predictions on B and the responses to B to estimate a slope and
+intercept. We applied these to the logits for C, which came from
+the model refitted through B. To predict D and E we repeated the
+procedure, adding each successive batch of 120 predictions and
+responses to the data for the correction.
+
+| Pilot | Unanswered | Before | After | Brier before | Brier after |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| C | 57.5% | 59.6% | 54.8% | 0.225 | 0.228 |
+| D | 55.8% | 63.1% | 58.2% | 0.209 | 0.205 |
+| E | 71.7% | 78.1% | 72.8% | 0.193 | 0.189 |
+| Combined | 61.7% | 66.9% | 62.0% | 0.209 | 0.207 |
+
+We made this comparison after seeing the results. The correction
+made the predictions worse on C. To assess it prospectively we
+will record both forecasts for a further pilot F. The correction
+estimated on B through E multiplies the log odds of UNSOLVED by
+0.90824 and subtracts 0.23366. This preserves the ranking. We will
+use the correction in the final fit if it reduces all three of
+the following on pilot F.
+
+* Mean squared error of the individual forecasts (Brier score).
+* Mean logarithmic loss.
+* Absolute error in the mean forecast.
+
+We will then refit on all the development data before the blind
+trial. In the calibration tool, `--forward-calibration 240 120`
+uses 240 initial examples and successive blocks of 120 in the
+order of the items. Each block must be free of comparisons by
+same-space implication with its training data. Each fit standardises
+counts using its own training data. The tool stores the slope and
+intercept for the log odds of **proposing an answer**, so the
+intercept has the opposite sign to the one above. The coefficients
+already include this adjustment.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
@@ -250,6 +378,14 @@ candidates before removing equivalent formulations. We chose
 2,000 appearances and each pair to 250. We kept at most one
 question with any given set of consequences. We recorded
 [checksums](expanded-shortlist.sha256) for the inputs to the bounded search.
+
+An independent check of the 18,000 questions found 1,960 with four
+conditions, 11,666 with five and 4,374 with six, using 301 properties
+in all. It recomputed each closure and the witnesses to every deletion.
+Applying the same tests to a later library disqualified 164 of them.
+Its clauses contradicted nine. For 73 questions, some witness to a
+deletion left the omitted sign unknown. For 82, a profile recording
+at least 340 signs had none opposed to the question.
 
 ### Searching for promising completions
 
