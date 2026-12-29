@@ -89668,8 +89668,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 1, p. 24",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. A specialized case of the Michael-Nagami problem restricted to Frechet-Urysohn targets.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Affirmative in ZFC for Fréchet–Urysohn targets. A point-countable cs* network yields a compact-covering map with separable fibres from a metrizable space.",
       "rank": 3055,
       "id": "TBE-OP-3055"
     },
