@@ -4,11 +4,39 @@ The selection model predicts whether a reader will leave a question
 unanswered. A reader can propose an incorrect answer. We therefore record
 the reader's response and the outcome of proof checking separately.
 
+## Decision rule for the revised selection
+
+The [first prerelease trial](https://github.com/DRMacIver/topology-by-example/blob/065cdcfc7b7d1d745c8bceaf2c7705445edca91f/notes/frontier-questions/audit.md)
+used seed `17732601`. Readers left 40 of 120 questions unanswered.
+This falls short of the goal of more than half. Treat these observations
+as development data for the next selection. All further pilots are also
+development data. Keep the reader instructions, allocation and sample
+size unchanged for evaluation.
+
+For each revised selection, record the predictor, selection procedure,
+ordered questions and archive checksum before drawing the sample.
+Exclude the training and pilot questions, including the first trial.
+Apply the same two directions of implication on one space as for the
+original pilot exclusions. Use three fresh readers.
+
+The first revised selection uses seed `17732701`. It passes if **at least
+61 of 120** first responses are UNSOLVED. Count a proposed answer as
+an attempt at a solution even if it later fails review or proof checking.
+Neither the predicted rate nor the fraction lacking a checked proof
+determines success.
+
+Run one trial per selection. If a selection falls short, report that
+result, move its sample into the development set and revise the method
+before another trial. Increase the seed by one for each such revision.
+Never redraw a sample on the same selection. Report all evaluation
+rounds, including unsuccessful ones. Crossing the observed threshold
+does not establish a population rate above half.
+
 ## Draw
 
 Freeze the 10,000 questions, including their order, before anyone sees a
-validation packet. Use `tools/frontier_calibration.py draw` with seed
-`17732601`. Sort by increasing predicted probability of an UNSOLVED
+validation packet. Use `tools/frontier_calibration.py draw` with the seed
+for the round. Sort by increasing predicted probability of an UNSOLVED
 response, breaking ties by release order. In each consecutive group of
 2,000, draw 24 questions uniformly without replacement. Give eight to
 each of three fresh Codex sessions (GPT-6, OpenAI). Each reader gets 40
@@ -64,7 +92,7 @@ score stratum and reader, and pooled Wilson intervals as descriptive
 summaries. These intervals ignore reader effects and correlations
 between related questions. Use the raw responses for calibration. For
 the optional recalibration check, fit on two readers and predict the
-third in turn. Do not use validation responses to change this release.
+third in turn. Keep the selection fixed for the entire trial.
 
 A failed attempt or a missing Lean proof cannot establish exceptional
 difficulty, novelty or the status of a problem in the literature. Keep
