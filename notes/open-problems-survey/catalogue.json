@@ -54997,8 +54997,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 7 (Pavlov), Question 19, p. 54",
-      "axioms_or_forcing_note": "Consistency problem; by El'kin's theorem any such space requires an Ulam-measurable cardinal.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 7 (Pavlov), Question 19, p. 54).",
+      "axioms_or_forcing_note": "By El'kin's theorem such a space requires an Ulam-measurable cardinal, and a measurable cardinal gives a T₁ example. The positive consistency is certified relative to a supercompact cardinal.",
+      "status_notes": "Independent, relative to a large cardinal: equivalent to the existence of a free countably complete ultrafilter, whose members serve as the nonempty open sets of a homogeneous T₁ example. The source imposes no separation axiom. The example is not Hausdorff, and the Hausdorff case is not settled here.",
       "rank": 1825,
       "id": "TBE-OP-1825"
     },
@@ -118801,9 +118801,9 @@
         "A. V. Arhangel'skii"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section b-7, p. 53",
-      "axioms_or_forcing_note": "Open in ZFC; connects cleavability to completeness of compatible uniformities.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "locator": "Section b-7, p. 54",
+      "axioms_or_forcing_note": "Yes for spaces of Ulam-nonmeasurable cardinality, which are realcompact (Arhangel'skii). A measurable cardinal gives a counterexample, with consistency certified relative to a supercompact cardinal.",
+      "status_notes": "Independent, relative to a large cardinal: equivalent to the nonexistence of a free countably complete ultrafilter. When one exists there is a counterexample cleavable over Cantor space.",
       "rank": 4094,
       "id": "TBE-OP-4100"
     },
