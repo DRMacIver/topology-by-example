@@ -12,7 +12,7 @@ public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.ParacompactScattered
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.IrreducibleBetween
-import TopologyByExample.Theorems.ProductStages
+import TopologyByExample.Theorems.ProductBoxes
 
 /-!
 # Connected Ostaszewski continuum under diamond
@@ -124,109 +124,6 @@ private theorem exists_ne_in_open_unitI {V : Set UnitI} (hVo : IsOpen V) {t : Un
     have hsub : (t : ℝ) - δ - (t : ℝ) = -δ := by ring
     rw [hsub, abs_neg, abs_of_pos hδpos]
     exact hδlt
-
-/-- Every open neighbourhood of `x` in `Ambient` contains a basic product open box. -/
-private theorem exists_box_subset {x : Ambient} {U : Set Ambient}
-    (hUo : IsOpen U) (hxU : x ∈ U) :
-    ∃ (I : Finset StageOrd) (u : StageOrd → Set UnitI),
-      (∀ ξ ∈ I, IsOpen (u ξ) ∧ x ξ ∈ u ξ) ∧
-      {y : Ambient | ∀ ξ ∈ I, y ξ ∈ u ξ} ⊆ U := by
-  rw [isOpen_pi_iff] at hUo
-  obtain ⟨I, u, hu, hIU⟩ := hUo x hxU
-  exact ⟨I, u, hu, fun y hy ↦ hIU hy⟩
-
-/-- Every open neighbourhood of `x` that is saturated below `α` contains a product box depending
-only on finitely many coordinates strictly below `α`. -/
-private theorem exists_box_below {α : StageOrd} {x : Ambient} {U : Set Ambient}
-    (hUo : IsOpen U) (hUsat : SatBelow α U) (hxU : x ∈ U) :
-    ∃ (I : Finset (Iio α)) (u : Iio α → Set UnitI),
-      (∀ ξ ∈ I, IsOpen (u ξ) ∧ x ξ.val ∈ u ξ) ∧
-      {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} ⊆ U := by
-  classical
-  obtain ⟨I₀, u₀, hu₀, hI₀⟩ := exists_box_subset hUo hxU
-  let I : Finset (Iio α) :=
-    I₀.attach.biUnion fun ξ ↦ if h : ξ.val < α then {⟨ξ.val, h⟩} else ∅
-  let u : Iio α → Set UnitI := fun ξ ↦ u₀ ξ.val
-  refine ⟨I, u, ?_, fun y hy ↦ ?_⟩
-  · intro ξ hξ
-    rcases Finset.mem_biUnion.1 hξ with ⟨ξ₀, _, hmem⟩
-    split_ifs at hmem with hlt
-    · have hEq : ξ = ⟨ξ₀.val, hlt⟩ := Finset.mem_singleton.1 hmem
-      subst hEq
-      exact hu₀ ξ₀.val ξ₀.property
-    · exact (Finset.notMem_empty _ hmem).elim
-  · let z : Ambient := fun ξ ↦ if ξ < α then y ξ else x ξ
-    have hzy : Agree α z y := fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]
-    rw [← hUsat hzy]
-    apply hI₀
-    intro ξ hξ
-    dsimp only [z]
-    split_ifs with hlt
-    · exact hy ⟨ξ, hlt⟩ (Finset.mem_biUnion.2 ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hlt]⟩)
-    · exact (hu₀ ξ hξ).2
-
-private theorem isOpen_box {α : StageOrd} (I : Finset (Iio α)) (u : Iio α → Set UnitI)
-    (hu : ∀ ξ ∈ I, IsOpen (u ξ)) :
-    IsOpen {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
-  have hEq : {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} =
-      ⋂ ξ ∈ I, (fun y : Ambient ↦ y ξ.val) ⁻¹' (u ξ) := by
-    ext y; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter,
-        mem_preimage]
-  rw [hEq]
-  exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).preimage (continuous_apply ξ.val)
-
-private theorem satBelow_box {α : StageOrd} (I : Finset (Iio α)) (u : Iio α → Set UnitI) :
-    SatBelow α {y : Ambient | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
-  intro y₁ y₂ hy
-  simp only [mem_ofPred_eq]
-  exact forall₂_congr fun ξ _ ↦ by rw [hy ξ.val ξ.property]
-
-/-- Splitting an open neighbourhood saturated below `β` across a cover step `γ ⋖ β` into a
-`SatBelow γ` open set and an open neighbourhood of the `γ`-coordinate. -/
-private theorem exists_split_box_below {γ β : StageOrd} (hγβ : CovBy γ β) {w : Ambient}
-    {U : Set Ambient} (hUo : IsOpen U) (hUsat : SatBelow β U) (hwU : w ∈ U) :
-    ∃ (U_lt : Set Ambient) (V_eq : Set UnitI),
-      IsOpen U_lt ∧ SatBelow γ U_lt ∧ w ∈ U_lt ∧
-      IsOpen V_eq ∧ w γ ∈ V_eq ∧
-      ∀ z : Ambient, z ∈ U_lt → z γ ∈ V_eq → z ∈ U := by
-  classical
-  obtain ⟨I, u, hu, hIu⟩ := exists_box_below hUo hUsat hwU
-  let I_lt : Finset (Iio γ) :=
-    I.attach.biUnion fun ξ ↦ if h : ξ.val.val < γ then {⟨ξ.val.val, h⟩} else ∅
-  let u_lt : Iio γ → Set UnitI := fun ξ ↦ u ⟨ξ.val, ξ.property.trans hγβ.lt⟩
-  let U_lt : Set Ambient := {z : Ambient | ∀ ξ ∈ I_lt, z ξ.val ∈ u_lt ξ}
-  let V_eq : Set UnitI := if h : ⟨γ, hγβ.lt⟩ ∈ I then u ⟨γ, hγβ.lt⟩ else Set.univ
-  have hU_lt_o : IsOpen U_lt := isOpen_box I_lt u_lt fun ξ hξ ↦ by
-    rcases Finset.mem_biUnion.1 hξ with ⟨ξ₀, _, hmem⟩
-    split_ifs at hmem with hlt
-    · have hEq : ξ = ⟨ξ₀.val.val, hlt⟩ := Finset.mem_singleton.1 hmem
-      subst hEq
-      exact (hu ξ₀.val ξ₀.property).1
-    · exact (Finset.notMem_empty _ hmem).elim
-  have hU_lt_sat : SatBelow γ U_lt := satBelow_box I_lt u_lt
-  have hwU_lt : w ∈ U_lt := fun ξ hξ ↦ by
-    rcases Finset.mem_biUnion.1 hξ with ⟨ξ₀, _, hmem⟩
-    split_ifs at hmem with hlt
-    · have hEq : ξ = ⟨ξ₀.val.val, hlt⟩ := Finset.mem_singleton.1 hmem
-      subst hEq
-      exact (hu ξ₀.val ξ₀.property).2
-    · exact (Finset.notMem_empty _ hmem).elim
-  have hV_eq_o : IsOpen V_eq := by
-    dsimp only [V_eq]; split_ifs with h
-    · exact (hu _ h).1
-    · exact isOpen_univ
-  have hwV_eq : w γ ∈ V_eq := by
-    dsimp only [V_eq]; split_ifs with h
-    · exact (hu _ h).2
-    · trivial
-  refine ⟨U_lt, V_eq, hU_lt_o, hU_lt_sat, hwU_lt, hV_eq_o, hwV_eq,
-    fun z hzU hzV ↦ hIu fun ξ hξ ↦ ?_⟩
-  rcases eq_or_lt_of_le (hγβ.le_of_lt ξ.property) with hξeq | hξlt
-  · have hsub : ξ = ⟨γ, hγβ.lt⟩ := Subtype.ext hξeq
-    subst hsub
-    simpa only [V_eq, hξ, ↓reduceDIte] using hzV
-  · exact hzU ⟨ξ.val, hξlt⟩ (Finset.mem_biUnion.2
-      ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hξlt]⟩)
 
 /-- A fixed surjection `ℕ → Iio α` whenever `⊥ < α`. -/
 private def enumOrd (α : StageOrd) (hα : ⊥ < α) : ℕ → Iio α :=
@@ -1437,7 +1334,7 @@ private theorem subset_UOpen_of_not_mem_closure (D : ConnOstData) {S : Set (XSet
   have hinfU : infty ∈ U := by
     have : infPtOf D ∈ Subtype.val ⁻¹' U := hUeq.symm ▸ hnot
     exact this
-  obtain ⟨I, u, hu, hIu⟩ := exists_box_subset hUo hinfU
+  obtain ⟨I, u, hu, hIu⟩ := isOpen_pi_iff.mp hUo _ hinfU
   let α : StageOrd := Order.succ (I.sup id)
   refine ⟨α, fun x hxCl hag ↦ ?_⟩
   have hxU : x.val ∈ U := hIu fun ξ hξ ↦ by
@@ -1548,7 +1445,7 @@ private theorem fiber_subset_closure_of_decode (D : ConnOstData)
   rw [isOpen_induced_iff] at hOo
   rcases hOo with ⟨U, hUo, rfl⟩
   change x.val ∈ U at hxO
-  obtain ⟨I, u, hu, hIu⟩ := exists_box_subset hUo hxO
+  obtain ⟨I, u, hu, hIu⟩ := isOpen_pi_iff.mp hUo _ hxO
   let β : StageOrd := max (Order.succ lam) (Order.succ (I.sup id))
   let Bbox : Set Ambient := {z : Ambient | ∀ ξ ∈ I, z ξ ∈ u ξ}
   have hBo : IsOpen Bbox := by
