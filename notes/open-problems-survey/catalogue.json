@@ -58901,8 +58901,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.4, p. 424",
-      "axioms_or_forcing_note": "ZFC open; lies strictly between locally compact (yes, de Vries) and locally precompact (Question 2.3).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Proved in ZFC for locally pseudocompact Hausdorff groups.",
+      "status_notes": "Yes in ZFC, by Haar averaging in the locally compact completion times the real line.",
       "rank": 1962,
       "id": "TBE-OP-1962"
     },
