@@ -22,6 +22,12 @@ a [fixed-point-free homeomorphism](../content/theorems/cw-homogeneous-homeomorph
 has reduced to dimension three (TBE-OP-11643). The [remaining local problem](../content/theorems/three-dimensional-prepared-removal.md)
 is to remove a source and a sink on opposite ends of a coordinate segment.
 The argument [works for a disk without upward returns on verticals](../content/theorems/three-dimensional-vertical-return.md).
+One can [clear the boundary of the disk](../content/theorems/three-dimensional-boundary-separation.md)
+and [prescribe time increments near it](../content/theorems/three-dimensional-disk-time.md).
+With compactly supported models for the chart changes at returns, two small
+coordinate changes give [finitely many regular vertical returns at distinct positions](../content/theorems/three-dimensional-regular-returns.md).
+The models [exist in the simply connected case](../content/theorems/simply-connected-chart-return.md).
+Removing upward returns without introducing fixed points remains unresolved.
 The last assignment asks for a
 homotopy torus admitting no topological group law.
 The [H-space theorem](../content/theorems/cw-compact-connected-h-space-euler-zero-no-fixed-point-property.md)
