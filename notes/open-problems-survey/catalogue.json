@@ -48595,8 +48595,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 112, p. 383",
-      "axioms_or_forcing_note": "ZFC open problem; while Kinoshita's contractible continuum fails general FPP, periodic homeomorphisms remain open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. The counterexample has a fixed-point-free homeomorphism whose sixth power is the identity.",
+      "status_notes": "Negative. An equivariant null-homotopic map on a three-sphere yields a contractible metric continuum with a periodic homeomorphism without fixed points.",
       "rank": 1598,
       "id": "TBE-OP-1598"
     },

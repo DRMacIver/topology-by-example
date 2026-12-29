@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1598
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Periodic.op1598
+points: 60
+notes: >-
+  A fixed-point-free action with sixth power the identity on the boundary of the complex
+  bidisc admits an equivariant null-homotopic self-map. The six translates of a contraction
+  along six arms give an equivariant transition on a compact space of sequences. Resetting
+  successive controls contracts this space, and the coordinatewise periodic homeomorphism
+  has no fixed point. This does not bound the dimension or require all nonidentity powers to
+  act without fixed points.
