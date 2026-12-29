@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1559
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1559
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  In the ideal model, countably many sets with scattered closure capture all convergent
+  tails at the identity in the nonmetrizable case. A van Douwen network contradicts
+  minimality of the scattered rank. This complements the CH example. See Hrušák and
+  Shibakov, Invariant Ideal Axiom, Lemma 22.

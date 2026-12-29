@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1558
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1558
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  In the ideal model a countable Hausdorff non-Fréchet sequential group admits no van Douwen
+  network at the identity, hence no strict one. This gives the opposite side to the example
+  under CH, as in Hrušák and Shibakov, Convergent sequences in groups and ideals, Question
+  6.

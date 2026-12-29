@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0239
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op239
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  In the ideal model every countable Hausdorff sequential group is metrizable or kω,
+  following Hrušák and Shibakov. Products of countable regular Hausdorff kω spaces are
+  sequential by expansion of compact rectangles. This excludes the group with nonsequential
+  square and complements the CH example.
