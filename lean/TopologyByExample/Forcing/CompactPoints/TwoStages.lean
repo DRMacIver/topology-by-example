@@ -125,6 +125,28 @@ variable {B : FarRelationRows.Book M} (hAll : CHStages S) (hGCH : GCHIn M.carrie
 
 include hAll hGCH hSm
 
+/-- The chosen iterand makes the formula true with a fixed ground parameter. -/
+theorem stage_makes_with {Ψ : Set ZFSet.{u} → ZFSet.{u} → Prop}
+    (hΨ : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ Ψ T (ρ 0)) {s : ZFSet.{u} → ZFSet.{u}}
+    (hs : ∀ β ∈ M.carrier, s β ∈ M.carrier)
+    (hsd : DefinablePred M.carrier fun ρ ↦ ρ 0 = s (ρ 1)) {β z : ZFSet.{u}}
+    (hz : z ∈ M.carrier) (hE : ChosenAt S β (choiceWith hΨ B hs hsd hz))
+    (hβ : β ∈ aleph2In M.carrier) (hβs : insert β β ∈ aleph2In M.carrier) {x : ZFSet.{u}}
+    (hx : ZFSet.pair (ZFSet.pair z
+      (powersetIn (stage hG hβ).carrier ZFSet.omega)) (decodeRel (stage hG hβ).carrier
+        (ZFSet.sUnion (s β)) (val (upTo (S := S) β G) (guessName B (ZFSet.sUnion (s β))
+          (poset (S := S) hβ).P))) = x)
+    (hQ : ∃ Q, GoodPoset (stage hG hβ) Q ∧ ∀ H (hH : IsGeneric Q H),
+      Ψ ((stage hG hβ).extend Q hH).carrier x) : Ψ (stage hG hβs).carrier x := by
+  subst hx
+  obtain ⟨hcc, hsm, hpw, -, -, h2⟩ :=
+    stage_facts_of_chStages hAll hGCH hSm hβ (generic_upTo hG hβ)
+  obtain ⟨H, hH, he⟩ := hE.exists_extend hG hβ hβs
+  obtain ⟨Q, hQ, hQh⟩ := hQ
+  rw [he]
+  exact choiceWith_of_poset hΨ B hs hsd (trans aleph2In_mem hβ) _ rfl (generic_upTo hG hβ)
+    hz hcc hsm hpw h2 Q hQ.small hQ.pic hQ.totallyProper hQh hH
+
 /-- **A formula becomes true.** If the iterand makes `Ψ` true for the relation guessed at an
 earlier stage, and some good poset does so, then `Ψ` is true in the next model. -/
 theorem stage_makes {Ψ : Set ZFSet.{u} → ZFSet.{u} → Prop}
@@ -139,14 +161,10 @@ theorem stage_makes {Ψ : Set ZFSet.{u} → ZFSet.{u} → Prop}
           (poset (S := S) hβ).P))) = x)
     (hQ : ∃ Q, GoodPoset (stage hG hβ) Q ∧ ∀ H (hH : IsGeneric Q H),
       Ψ ((stage hG hβ).extend Q hH).carrier x) : Ψ (stage hG hβs).carrier x := by
-  subst hx
-  obtain ⟨hcc, hsm, hpw, -, h1, h2⟩ :=
+  obtain ⟨-, -, -, -, h1, -⟩ :=
     stage_facts_of_chStages hAll hGCH hSm hβ (generic_upTo hG hβ)
-  obtain ⟨H, hH, he⟩ := hE.exists_extend hG hβ hβs
-  obtain ⟨Q, hQ, hQh⟩ := hQ
-  rw [he]
-  exact choiceAt_of_poset hΨ B hs hsd (trans aleph2In_mem hβ) _ rfl (generic_upTo hG hβ) hcc hsm
-    hpw h1 h2 Q hQ.small hQ.pic hQ.totallyProper hQh hH
+  rw [h1] at hx
+  exact stage_makes_with hG hAll hGCH hSm hΨ hs hsd aleph1In_mem hE hβ hβs hx hQ
 
 /-- **The guess at later stages.** The relation guessed at the stage `α` is the same in the models
 of all later stages. -/

@@ -63,14 +63,14 @@ theorem hasThinSet_of_orthogonal {b : ZFSet.{u}} (hVW : V ⊆ W)
   exact mem_finSubsetsIn_of_subset hX ht fun x hx ↦ h _ (ZFSet.mem_inter.mp hx).1
     (ZFSet.mem_sep.mp (ZFSet.mem_inter.mp hx).2).2
 
-/-- **One step.** Use the ideal of countable thin sets. Every row is
+/-- Use the ideal of countable thin sets. Every row is
 orthogonal to the ideal, so the generic union meets it finitely. -/
-theorem Admits.exists_step {N : CTM.{u}} (h : Admits N.carrier X R)
-    (hCH : CHIn N.carrier) (hX : X ∈ N.carrier) (hR : R ∈ N.carrier)
-    (hs : X ⊆ realsIn N.carrier) (hi : HasBijectionIn N.carrier (aleph1In N.carrier) X) :
-    ∃ Q, GoodPoset N Q ∧ ∀ H (hH : IsGeneric Q H), HasThinSet (N.extend Q hH).carrier X R := by
+theorem Admits.hasThinSet_of_generic {N : CTM.{u}} (h : Admits N.carrier X R)
+    (hX : X ∈ N.carrier) (hR : R ∈ N.carrier) (hs : X ⊆ realsIn N.carrier)
+    (hi : HasBijectionIn N.carrier (aleph1In N.carrier) X) {H : Set ZFSet.{u}}
+    (hH : IsGeneric (isPIdeal hX hR h.upper).poset H) :
+    HasThinSet (N.extend _ hH).carrier X R := by
   let S := isPIdeal hX hR h.upper
-  refine ⟨S.poset, S.goodPoset hCH hs, fun H hH ↦ ?_⟩
   obtain ⟨e, he, hei, -⟩ := hi
   have hu : ¬ IsCountableIn N.carrier X := fun hc ↦ not_isCountableIn_aleph1In
     (hasInjectionIn_trans aleph1In_mem hX omega_mem ⟨e, he, hei⟩ hc)
@@ -78,6 +78,14 @@ theorem Admits.exists_step {N : CTM.{u}} (h : Admits N.carrier X R)
     (fun _ hx ↦ PartitionForcing.real_mem_heredCardLtIn (hs hx)) hu (h.orthogonal hX) hH
   have hNW : N.carrier ⊆ (N.extend _ hH).carrier := subset_genericExtension _ hH.one_mem
   exact hasThinSet_of_orthogonal hNW hX hR hb hbs hc fun _ hA _ ↦ h _ hA
+
+/-- Under CH this order is small, totally proper and satisfies the isomorphism condition. -/
+theorem Admits.exists_step {N : CTM.{u}} (h : Admits N.carrier X R)
+    (hCH : CHIn N.carrier) (hX : X ∈ N.carrier) (hR : R ∈ N.carrier)
+    (hs : X ⊆ realsIn N.carrier) (hi : HasBijectionIn N.carrier (aleph1In N.carrier) X) :
+    ∃ Q, GoodPoset N Q ∧ ∀ H (hH : IsGeneric Q H), HasThinSet (N.extend Q hH).carrier X R :=
+  ⟨_, (isPIdeal hX hR h.upper).goodPoset hCH hs,
+    fun _ hH ↦ h.hasThinSet_of_generic hX hR hs hi hH⟩
 
 /-- Record a given relation and witnesses for its countable tests in a single
 binary relation. Any model with the trace can perform the forcing step. -/
