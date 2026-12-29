@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3275
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CubeLift.op3275
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH construct a strong Baire lifting on the cube of weight aleph-one. Countable
+  supports and cylinder symmetry reduce the local nullity constraints for each Baire set to
+  countably many tests. A recursion preserving the Boolean laws locally fixes every clopen
+  set. The proof adapts Deklan Webster’s Borel lifting argument. The ZFC question remains
+  open.

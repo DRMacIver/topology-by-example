@@ -95791,7 +95791,7 @@
       "source_id": "monk-1989-handbook-boolean-algebras-vol1",
       "locator": "Ch. 22 (Fremlin), Sec. 4.11, p. 937",
       "axioms_or_forcing_note": "Holds under CH; Losert constructed a counterexample of weight aleph_2, leaving weight aleph_1 under not-CH open.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "CH gives a strong Baire lifting on the cube of weight ℵ₁. Its existence in ZFC remains open.",
       "rank": 3275,
       "id": "TBE-OP-3275"
     },
