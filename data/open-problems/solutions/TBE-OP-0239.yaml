@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0239
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op0239
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH a countable Boolean group is sequential and non-Fréchet. Pairing the sequential
+  fan with a strict van Douwen network produces a sequentially closed subset of the square
+  whose closure contains the origin. The square is therefore not sequential. The ZFC
+  question remains open.
