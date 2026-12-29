@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11725,
+  "total_problems": 11726,
   "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 972,
-      "B": 5583,
+      "B": 5584,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10710,
+      "Type A (ZFC)": 10711,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4884,
+      "literature": 4885,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,14 +27,14 @@
     "by_wave": {
       "Core": 7479,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1182,
+      "Wave 1 (OPIT I & II)": 1183,
       "Wave 3 (Monographs)": 1030,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1396
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1141
+        "count": 1142
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 26
+        "count": 27
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -123071,8 +123071,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 79, p. 119",
-      "axioms_or_forcing_note": "Balcar and Stepanek (1986) proved this for kappa = aleph_0; open for uncountable non-measurable kappa.",
-      "status_notes": "Open in ZFC; has applications to products of almost Lindelof spaces. Formalization corrected on 2026-12-11 (issue #46). The usual definition of measurable cardinal applies only to uncountable κ. Issue #46 also notes that if 'nonmeasurable' means 'carries no countably complete free ultrafilter', the present encoding (no κ-complete free ultrafilter on κ, the usual non-measurability) is wider and is claimed to admit a counterexample from a strongly compact cardinal (paper argument only). Which reading the source intends has not been checked here.",
+      "axioms_or_forcing_note": "Balcar and Stepanek (1986) proved this for kappa = aleph_0. A supercompact cardinal gives a counterexample for an uncountable power-set cardinal with nonmeasurability as stated here.",
+      "status_notes": "Not settled in ZFC here; has applications to products of almost Lindelof spaces. Formalization corrected on 2026-12-11 (issue #46). The usual definition of measurable cardinal applies only to uncountable κ, and the present encoding excludes only free κ-complete ultrafilters on κ. Lucas Wiman suggested in issue #46 a counterexample from a strongly compact cardinal. The formal counterexample uses a supercompact cardinal and a power-set cardinal κ, and its filter is itself an ultrafilter. The source does not define “nonmeasurable” at the question. The reading in which κ carries no countably complete free ultrafilter is TBE-OP-11776.",
       "rank": 4245,
       "id": "TBE-OP-4251"
     },
@@ -336755,6 +336755,38 @@
       "id": "TBE-OP-11775",
       "literature_search": "A brief search in December 2026 found no published answer.",
       "follow_up_to": "TBE-OP-2686"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.HartVanMillFilterUltrafilterCountNoCountablyCompleteUltrafilter",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 386,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Ultrafilters extending a countably complete filter on a successor, without countably complete ultrafilters below",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 76,
+      "tier": "B",
+      "statement_prose": "Let κ be an infinite cardinal carrying no free countably complete ultrafilter, and let ℱ be a countably complete filter on κ⁺ all of whose members have cardinality κ⁺. Is the number of uniform ultrafilters extending ℱ equal to 2^(2^(κ⁺))?",
+      "standing_assumptions": [
+        "κ is infinite and every countably complete ultrafilter on κ is principal"
+      ],
+      "origin_authors": [
+        "Bohuslav Balcar",
+        "Petr Štěpánek",
+        "Klaas Pieter Hart",
+        "Jan van Mill"
+      ],
+      "source_id": "van-mill-reed-1990-open-problems",
+      "locator": "Ch. 7 (Hart-van Mill), Question 79, p. 119 (stronger reading of nonmeasurable; follow-up to TBE-OP-4251)",
+      "axioms_or_forcing_note": "ZFC question; a negative answer appears consistent relative to a huge cardinal.",
+      "status_notes": "Follow-up to TBE-OP-4251. The source does not define “nonmeasurable” at the question, and under this reading the ultrafilter counterexample to that entry does not apply. However, a uniform countably complete ℵ₁-dense ideal on ω₂ under GCH, consistent relative to a huge cardinal (Eskew and Hayut, arXiv:2410.14359), appears to give a negative answer with κ = ω₁. This is an informal deduction which has not been formalised.",
+      "rank": 11729,
+      "id": "TBE-OP-11776",
+      "literature_search": "Question 79 was read in the source. A brief search in December 2026 found no paper that treats it directly.",
+      "follow_up_to": "TBE-OP-4251"
     }
   ],
   "legacy_points": {
