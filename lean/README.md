@@ -731,6 +731,12 @@ For definitions, examples and queries see the [guide to the properties](../notes
   compact subsets. `Theorems/LocalCountability*` treats neighbourhoods
   with countable bases, networks, k-networks, countable dense sets,
   the countable chain condition, the Lindelöf property or σ-compactness.
+* `Theorems/LocalPiBaseCriteria` and `LocalIsolatedPi` give countable
+  π-bases on open neighbourhoods. `LocalLindelofNetworks` restricts
+  networks to Lindelöf neighbourhoods, and `LocalNetworkLimits` uses
+  strong Fréchet–Urysohn selection to obtain local second countability.
+  `StarLocalCCC` passes from the local to the global countable chain
+  condition in star-Lindelöf Gδ spaces.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
