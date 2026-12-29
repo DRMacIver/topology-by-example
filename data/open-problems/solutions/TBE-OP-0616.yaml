@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0616
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op0616
+points: 180
+notes: >-
+  A compact subset of a T₁ space meets only countably many members of a point-countable
+  base. This passes point-countability down an open compact chain. For the perfect map use
+  compactness of the fibres to obtain local neighbourhoods from finite unions of basic
+  images. For each finite family take the interior of the union of basic images for which
+  this family is a minimal neighbourhood cover. These interiors form a point-countable base.
+  Apply TBE-OP-0615 to the Hausdorff target.

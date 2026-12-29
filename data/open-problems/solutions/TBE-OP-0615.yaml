@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0615
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op0615
+points: 180
+notes: >-
+  Over a Hausdorff space with a point-countable base add markers in a compact product to
+  assign each unmarked basic label at a point to a level. At each level use the one-point
+  compactification of the allowed tagged words of distinct active labels ending in the
+  assigned label when there is one. Prefix tests make the word projection open, and every
+  active label is eventually displayed. Restricting tests to labels already displayed gives
+  a σ-point-finite subbasis. Two further maps from a metric space suffice by the flag
+  construction. All intermediate spaces are Hausdorff.

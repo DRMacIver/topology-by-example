@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2219
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FilteredBase.op2219
+points: 60
+notes: >-
+  A chain through T₁ spaces gives a point-countable base on its target. When that target is
+  Hausdorff the four maps of TBE-OP-0615 give a presentation with Hausdorff intermediate
+  spaces.
