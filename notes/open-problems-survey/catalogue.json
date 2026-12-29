@@ -24053,7 +24053,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 12, p. 573",
       "axioms_or_forcing_note": "Open in ZFC; single-space strengthening of the Scarborough-Stone problem for Tychonoff spaces.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent in ZFC to the negation of the Scarborough–Stone problem, TBE-OP-0011. Such a space exists under CH. Existence in ZFC remains open.",
       "rank": 731,
       "id": "TBE-OP-0731"
     },
@@ -24170,7 +24170,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8 (Nyikos), Problem 3, p. 130",
       "axioms_or_forcing_note": "Refuted under b = c (van Douwen 1984) and in many models of p = aleph_1 (Nyikos-Vaughan 1987); consistency is open (implied by a negative answer to Nyikos's title problem).",
-      "status_notes": "First-countable Scarborough-Stone problem; open.",
+      "status_notes": "First-countable Scarborough–Stone problem. Half solved: CH gives first countable countably compact Hausdorff spaces with a product that is not countably compact. The remaining half, a model in which all such products are countably compact, is what the source asks for. Equivalent in ZFC to the assertion that every power of a single first countable countably compact regular Hausdorff space is countably compact, the negation of TBE-OP-0954.",
       "rank": 735,
       "id": "TBE-OP-0735"
     },
@@ -30367,9 +30367,9 @@
         "J. E. Vaughan"
       ],
       "source_id": "handbook-set-theoretic-topology",
-      "locator": "Ch. 12, p. 583",
+      "locator": "Ch. 12, Notes, p. 599",
       "axioms_or_forcing_note": "Open in ZFC; consistent examples exist under CH, MA, and small-cardinal hypotheses, while ZFC existence remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Equivalent in ZFC to the negation of TBE-OP-0735: a family of first countable countably compact Hausdorff spaces with a bad product gives a single regular one with a bad power. Such a space exists under CH, and K. Kunen obtained one from the first two steps of GCH (Handbook, p. 599). Existence in ZFC remains open and is tracked at TBE-OP-0735.",
       "rank": 954,
       "id": "TBE-OP-0954"
     },
