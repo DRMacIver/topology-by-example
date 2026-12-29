@@ -18,8 +18,8 @@ A space is a retract of its Alexandroff duplicate, so it inherits winning strate
 the games played with compact sets, and the strong Choquet game, can be lifted to the duplicate.
 We also give a condition on the limits of ultrafilters which makes the duplicate coherent.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public section
@@ -35,24 +35,8 @@ outer points removed. -/
 theorem exists_cylinder_subset {y : X} {s : Set (AlexandroffDuplicate X)} (hs : IsOpen s)
     (hy : inner y ∈ s) : ∃ U : Set X, IsOpen U ∧ y ∈ U ∧ ∃ F : Set X, F.Finite ∧
       fst ⁻¹' U \ outer '' F ⊆ s := by
-  induction hs with
-  | basic s h =>
-    rcases h with (⟨U, hU, rfl⟩ | ⟨z, rfl⟩) | ⟨z, rfl⟩
-    · exact ⟨U, hU, hy, ∅, finite_empty, sdiff_subset⟩
-    · exact absurd (congrArg Prod.snd hy) Bool.false_ne_true
-    · exact ⟨univ, isOpen_univ, trivial, {z}, finite_singleton z,
-        fun _ hp h ↦ hp.2 ⟨z, rfl, h.symm⟩⟩
-  | univ => exact ⟨univ, isOpen_univ, trivial, ∅, finite_empty, subset_univ _⟩
-  | inter s t _ _ ihs iht =>
-    obtain ⟨U, hU, hyU, F, hF, hs⟩ := ihs hy.1
-    obtain ⟨V, hV, hyV, G, hG, ht⟩ := iht hy.2
-    refine ⟨U ∩ V, hU.inter hV, ⟨hyU, hyV⟩, F ∪ G, hF.union hG, fun p hp ↦ ?_⟩
-    rw [image_union] at hp
-    exact ⟨hs ⟨hp.1.1, fun h ↦ hp.2 (Or.inl h)⟩, ht ⟨hp.1.2, fun h ↦ hp.2 (Or.inr h)⟩⟩
-  | sUnion S _ ih =>
-    obtain ⟨s, hsS, hys⟩ := hy
-    obtain ⟨U, hU, hyU, F, hF, hs⟩ := ih s hsS hys
-    exact ⟨U, hU, hyU, F, hF, hs.trans (subset_sUnion_of_mem hsS)⟩
+  obtain ⟨U, F, hu, hx, hf, hb⟩ := exists_block hs hy
+  exact ⟨U, hu, hx, F, hf, hb⟩
 
 open CoverGames
 
@@ -97,28 +81,6 @@ theorem exists_open_cylinder {K : Set X} (hK : IsCompact K) {U : Set (Alexandrof
     have hyG : y ∈ G := ⟨mem_biUnion hx hy, hn⟩
     exact hyO y hyG (mem_iInter₂.mp hqO y hyG)
   · exact hsub x (ht hx) ⟨hqx, hqF⟩
-
-/-- Cylinders of compact sets are compact. -/
-theorem isCompact_fst_preimage {K : Set X} (hK : IsCompact K) :
-    IsCompact (fst ⁻¹' K : Set (AlexandroffDuplicate X)) := by
-  refine isCompact_iff_ultrafilter_le_nhds.mpr fun 𝒰 h𝒰 ↦ ?_
-  obtain ⟨x, hx, hle⟩ := isCompact_iff_ultrafilter_le_nhds.mp hK (𝒰.map fst)
-    (le_principal_iff.mpr (show fst ⁻¹' K ∈ 𝒰 from le_principal_iff.mp h𝒰))
-  by_cases ho : {outer x} ∈ 𝒰
-  · exact ⟨outer x, hx, le_trans (le_pure_iff.mpr ho) (pure_le_nhds _)⟩
-  by_cases hp : ∃ y, {outer y} ∈ 𝒰
-  · obtain ⟨y, hy⟩ := hp
-    refine ⟨outer y, ?_, le_trans (le_pure_iff.mpr hy) (pure_le_nhds _)⟩
-    obtain ⟨q, hq, rfl⟩ := 𝒰.nonempty_of_mem (inter_mem (le_principal_iff.mp h𝒰) hy)
-    exact hq
-  · refine ⟨inner x, hx, fun s hs ↦ ?_⟩
-    obtain ⟨o, hos, ho', hxo⟩ := mem_nhds_iff.mp hs
-    obtain ⟨W, hW, hxW, F, hF, hsub⟩ := exists_cylinder_subset ho' hxo
-    refine mem_of_superset (sdiff_mem (hle (hW.mem_nhds hxW)) ?_) (hsub.trans hos)
-    refine Ultrafilter.compl_mem_iff_notMem.mpr fun h ↦ hp ?_
-    obtain ⟨_, ⟨y, -, rfl⟩, hy⟩ := (Ultrafilter.finite_biUnion_mem_iff (hF.image outer)
-      (s := fun q ↦ {q})).mp (by rwa [biUnion_of_singleton])
-    exact ⟨y, hy⟩
 
 /-- A cover of the compact sets of the duplicate is simulated by the open sets with cylinders in
 its members. -/

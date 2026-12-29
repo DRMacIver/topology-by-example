@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.AlexandroffDuplicate
 public import TopologyByExample.Theorems.TinyBundle048
 import Mathlib.Tactic.TypeStar
 
@@ -27,39 +27,6 @@ open Set Topology TopologicalSpace
 namespace TopologyByExample.AlexandroffDuplicate
 
 variable {X : Type*} [TopologicalSpace X]
-
-private def block (U F : Set X) : Set (AlexandroffDuplicate X) :=
-  (fst ⁻¹' U) \ (outer '' F)
-
-private theorem isOpen_block {U F : Set X} (hu : IsOpen U) (hf : F.Finite) :
-    IsOpen (block U F) := by
-  apply (isOpen_fst_preimage hu).sdiff
-  rw [← biUnion_of_singleton (outer '' F)]
-  exact (hf.image outer).isClosed_biUnion
-    (by rintro _ ⟨x, _, rfl⟩; exact (isClopen_singleton_outer x).1)
-
-private theorem exists_block {W : Set (AlexandroffDuplicate X)} (hw : IsOpen W)
-    {x : X} (hx : inner x ∈ W) :
-    ∃ U F : Set X, IsOpen U ∧ x ∈ U ∧ F.Finite ∧ block U F ⊆ W := by
-  change GenerateOpen (generators X) W at hw
-  induction hw with
-  | basic W h =>
-    rcases h with (⟨U, hu, rfl⟩ | ⟨y, rfl⟩) | ⟨y, rfl⟩
-    · exact ⟨U, ∅, hu, hx, finite_empty, sdiff_subset⟩
-    · exact (inner_ne_outer x y hx).elim
-    · exact ⟨univ, {y}, isOpen_univ, trivial, finite_singleton y, fun _ h he ↦
-        h.2 ⟨y, rfl, (show _ = outer y from he).symm⟩⟩
-  | univ => exact ⟨univ, ∅, isOpen_univ, trivial, finite_empty, subset_univ _⟩
-  | inter A B _ _ ha hb =>
-    obtain ⟨U, F, hu, hxu, hf, huA⟩ := ha hx.1
-    obtain ⟨V, G, hv, hxv, hg, hvB⟩ := hb hx.2
-    refine ⟨U ∩ V, F ∪ G, hu.inter hv, ⟨hxu, hxv⟩, hf.union hg, fun p hp ↦ ?_⟩
-    exact ⟨huA ⟨hp.1.1, fun h ↦ hp.2 (image_mono subset_union_left h)⟩,
-      hvB ⟨hp.1.2, fun h ↦ hp.2 (image_mono subset_union_right h)⟩⟩
-  | sUnion S _ ih =>
-    obtain ⟨W, hw, hx⟩ := hx
-    obtain ⟨U, F, hu, hxu, hf, h⟩ := ih W hw hx
-    exact ⟨U, F, hu, hxu, hf, h.trans (subset_sUnion_of_mem hw)⟩
 
 private theorem wayBelow_block {V U F : Set X} (hv : WayBelowOpen V U) :
     WayBelowOpen (block V F) (block U F) := by
@@ -98,21 +65,14 @@ theorem innerEmbedding : IsEmbedding (inner : X → AlexandroffDuplicate X) :=
 
 private theorem compact_block {K : Set X} (hk : IsCompact K) (F : Set X) :
     IsCompact (block K F) := by
-  classical
-  have hh : WayBelowOpen K K := by
-    refine ⟨subset_rfl, fun 𝒰 ho hc ↦ ?_⟩
-    rw [sUnion_eq_biUnion] at hc
-    obtain ⟨I, hi, hf, hcov⟩ := hk.elim_finite_subcover_image ho hc
-    exact ⟨I, hi, hf, by rwa [sUnion_eq_biUnion]⟩
-  refine isCompact_iff_finite_subcover.mpr fun {ι} U hu hcov ↦ ?_
-  rw [← sUnion_range] at hcov
-  obtain ⟨J, hj, hfin, hsub⟩ := (wayBelow_block (F := F) hh).2 (U '' univ)
-    (by rintro _ ⟨i, _, rfl⟩; exact hu i) (by simpa using hcov)
-  obtain ⟨I, _, hi, rfl⟩ := hfin.exists_subset_finite_image_eq hj
-  exact ⟨hi.toFinset, by simpa [sUnion_image] using hsub⟩
+  apply (isCompact_fst_preimage hk).diff
+  rw [← biUnion_of_singleton (outer '' F)]
+  exact isOpen_biUnion fun _ hp ↦ by
+    obtain ⟨x, -, rfl⟩ := hp
+    exact isOpen_singleton_outer x
 
-private theorem compact_preimage {K : Set X} (hk : IsCompact K) : IsCompact (fst ⁻¹' K) := by
-  simpa [block] using compact_block hk ∅
+private theorem compact_preimage {K : Set X} (hk : IsCompact K) : IsCompact (fst ⁻¹' K) :=
+  isCompact_fst_preimage hk
 
 private theorem isSaturated_preimage {K : Set X} (hk : IsSaturated K) :
     IsSaturated (fst ⁻¹' K) := by

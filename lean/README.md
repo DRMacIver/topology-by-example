@@ -2616,8 +2616,9 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   - `AlexandroffPlank.lean`, `ThomasPlank.lean`, `DeletedDieudonnePlank.lean`, `DieudonnePlank.lean`:
     the Alexandroff, Thomas, deleted Dieudonné and Dieudonné planks (through
     `Theorems/DeletedProduct.lean`).
-  - `AlexandroffSquare.lean`: the Alexandroff square. `ConcentricCircles.lean`: concentric circles,
-    with the general Alexandroff duplicate `AlexandroffDuplicate Y`. `StrongParallelLine.lean`: the
+  - `AlexandroffSquare.lean`: the Alexandroff square. `AlexandroffDuplicate.lean`: the general Alexandroff duplicate
+    `AlexandroffDuplicate Y`, its basic open blocks and compactness.
+    `ConcentricCircles.lean`: concentric circles, the duplicate of the circle. `StrongParallelLine.lean`: the
     strong parallel line topology, with lemmas on the double arrow space.
   - `AlteredLongRay.lean`, `LongCircle.lean`: the altered long ray and the long circle (the
     one-point compactification of the long line). `OmegaOnePlusOnePlusReverseOmega.lean`: the
