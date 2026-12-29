@@ -77271,16 +77271,13 @@
         "X is compact Hausdorff"
       ],
       "origin_authors": [
-        "G. Artico",
-        "U. Marconi",
-        "J. Pelant",
-        "L. Rotter",
-        "M. Tkachenko"
+        "D. Buhagiar",
+        "V. Gutev"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.33 (compact case), p. 562",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Weakens joint continuity in the van Mill–Wattel theorem to separate continuity.",
+      "status_notes": "Separate continuity does not suffice. The split ternary space is compact Hausdorff and admits a separately continuous weak selection, but has no coarser order topology.",
       "rank": 2615,
       "id": "TBE-OP-2615"
     },
@@ -77302,16 +77299,13 @@
         "X is countably compact and Hausdorff"
       ],
       "origin_authors": [
-        "G. Artico",
-        "U. Marconi",
-        "J. Pelant",
-        "L. Rotter",
-        "M. Tkachenko"
+        "D. Buhagiar",
+        "V. Gutev"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.10 (Hausdorff case), p. 547",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Known to hold for compact Hausdorff spaces (van Mill–Wattel) and for sequentially compact spaces, but open for general countably compact Hausdorff spaces.",
+      "status_notes": "Settled positively. Every countably compact Hausdorff space with a continuous weak selection is weakly orderable (Motooka 2019). Separate continuity does not suffice, as TBE-OP-2615 shows.",
       "rank": 2616,
       "id": "TBE-OP-2616"
     },
@@ -77333,11 +77327,8 @@
         "X is regular, T1, and countably compact"
       ],
       "origin_authors": [
-        "G. Artico",
-        "U. Marconi",
-        "J. Pelant",
-        "L. Rotter",
-        "M. Tkachenko"
+        "D. Buhagiar",
+        "V. Gutev"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 3.10 (regular case), p. 547",
@@ -108953,16 +108944,13 @@
         "X is countably compact and Hausdorff"
       ],
       "origin_authors": [
-        "G. Artico",
-        "U. Marconi",
-        "J. Pelant",
-        "L. Rotter",
-        "M. Tkachenko"
+        "D. Buhagiar",
+        "V. Gutev"
       ],
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.33 (countably compact case), p. 562",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Countably compact counterpart to Problem 4.33.",
+      "status_notes": "The compact Hausdorff counterexample to TBE-OP-2615 also applies to the countably compact question.",
       "rank": 3744,
       "id": "TBE-OP-3744"
     },
