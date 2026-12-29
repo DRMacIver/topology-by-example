@@ -111452,8 +111452,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Matveev), Problem 1, p. 158",
-      "axioms_or_forcing_note": "ZFC (extension theory for pseudocompact spaces)",
-      "status_notes": "Open in ZFC as of 2026. Matveev's Problem 1 on the existence of minimal Tychonoff pseudocompact extensions.",
+      "axioms_or_forcing_note": "The construction and the deletion argument work in ZFC.",
+      "status_notes": "Yes in ZFC. The principal ultrafilters on ℕ × ℕ together with all those projecting freely to the first factor give a space from whose every Tychonoff pseudocompact extension a single added point can be deleted while preserving pseudocompactness.",
       "rank": 3832,
       "id": "TBE-OP-3838"
     },
@@ -118886,8 +118886,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), Question 2, p. 9",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Every Tychonoff pseudocompact space is 3-starcompact, and non-ccc pseudocompact spaces failing 2-starcompactness are known. No topological group is an example, since every pseudocompact group is 2-starcompact (TBE-OP-3052).",
+      "axioms_or_forcing_note": "The measure algebra supplies a ZFC example.",
+      "status_notes": "Yes in ZFC, using countably many compact ccc rows and a maximal almost disjoint family of systems of clopen pieces. Every Tychonoff pseudocompact space is 3-starcompact, and non-ccc pseudocompact spaces failing 2-starcompactness are known. No topological group is an example, since every pseudocompact group is 2-starcompact (TBE-OP-3052).",
       "rank": 4097,
       "id": "TBE-OP-4103"
     },
