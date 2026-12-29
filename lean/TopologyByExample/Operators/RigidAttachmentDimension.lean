@@ -6,6 +6,7 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.Operators.RigidAttachmentOp
+public import TopologyByExample.Spaces.RigidSubtreeEmbedding
 public import TopologyByExample.Theorems.CoveringDimCountableSum
 
 /-!
@@ -31,25 +32,7 @@ universe u
 
 namespace TopologyByExample
 
-
 namespace RigidSubtree
-
-open RigidAttachmentsConstruction
-
-/-- The inclusion of the `n`-th subtree in the rigid dendrite (restoring the root coordinate). -/
-def toDendrite (n : ℕ) (z : RigidSubtree n) : RigidDendrite :=
-  ⟨unshift n z.val, isSubtreePoint_isDendritePoint_unshift z.property⟩
-
-theorem isClosedEmbedding_toDendrite (n : ℕ) : IsClosedEmbedding (toDendrite n) := by
-  refine Continuous.isClosedEmbedding ?_ fun a b h ↦ ?_
-  · exact ((continuous_unshift n).comp continuous_subtypeVal).subtype_mk _
-  · have h' := congrArg Subtype.val h
-    apply Subtype.ext
-    funext e
-    rcases eq_or_ne e 0 with rfl | he
-    · rw [isSubtreePoint_coord_zero a.property, isSubtreePoint_coord_zero b.property]
-    · have := congrFun h' e
-      simpa [toDendrite, unshift, update_of_ne he] using this
 
 /-- The subtrees of the rigid dendrite have covering dimension at most one. -/
 theorem coveringDimLe_one (n : ℕ) : CoveringDimLe (RigidSubtree n) 1 :=

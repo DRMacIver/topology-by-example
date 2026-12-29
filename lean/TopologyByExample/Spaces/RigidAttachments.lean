@@ -3135,19 +3135,22 @@ private theorem subtreeGeodesic_totalLen {n : ℕ} (x : RigidSubtree n) :
     subtreeGeodesic (subTotalLen x.val) x = x :=
   Subtype.ext (subGeodesic_totalLen x.property)
 
+/-- The geodesic from a point of a rigid subtree to its root. -/
+private def pathToRoot {n : ℕ} (x : RigidSubtree n) : Path x (root n) where
+  toFun t := subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
+  continuous_toFun := continuous_subtreeGeodesic.comp
+    (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk continuous_const)
+  source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
+  target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero]
+
+/-- Any two points of a rigid subtree can be joined via its root. -/
+theorem pathConnectedSpace (n : ℕ) : PathConnectedSpace (RigidSubtree n) :=
+  ⟨⟨root n⟩, fun x y ↦ ⟨(pathToRoot x).trans (pathToRoot y).symm⟩⟩
+
 /-- `RigidSubtree n` is connected. -/
 instance connectedSpace (n : ℕ) : ConnectedSpace (RigidSubtree n) := by
-  refine { isPreconnected_univ := ?_, toNonempty := inferInstance }
-  refine isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 (mem_univ (root n))) fun x _ ↦ ?_
-  let γ : Path x (root n) :=
-    { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-      continuous_toFun := continuous_subtreeGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-  exact ⟨root n, rfl, γ, fun _ _ ↦ mem_univ _⟩
+  have := pathConnectedSpace n
+  infer_instance
 
 private def subBranchPt (n k : ℕ) (hk : IsTreeBranch n k) : RigidSubtree n :=
   ⟨subEdgePt n (branchParent k) (branchAttach k) (branchAttach_pos k).le (branchAttach_lt k).le,
@@ -3233,14 +3236,7 @@ private theorem isPreconnected_lower {n : ℕ} (e : ℕ) {c : ℝ} (hc : 0 < c) 
     simpa only [root, mem_ofPred_eq, Pi.zero_apply, Icc.coe_zero] using hc
   refine isPreconnected_of_paths_to_set isPreconnected_singleton (singleton_subset_iff.2 hroot) ?_
   intro x hx
-  let γ : Path x (root n) :=
-    { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-      continuous_toFun := continuous_subtreeGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-  refine ⟨root n, rfl, γ, ?_⟩
+  refine ⟨root n, rfl, pathToRoot x, ?_⟩
   rintro _ ⟨t, rfl⟩
   exact lt_of_le_of_lt (subGeodesic_le _ x.val e) hx
 
@@ -3434,14 +3430,7 @@ private theorem nonBranchPt_complement_inf {n : ℕ} {y : RigidSubtree n} (hy0 :
   have hroot_ne : root n ≠ y := fun h ↦ hy0 (congrArg Subtype.val h.symm)
   refine isPreconnected_of_paths_to_set isPreconnected_singleton
     (singleton_subset_iff.2 hroot_ne) fun x hx ↦ ?_
-  let γ : Path x (root n) :=
-    { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-      continuous_toFun := continuous_subtreeGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-  refine ⟨root n, rfl, γ, ?_⟩
+  refine ⟨root n, rfl, pathToRoot x, ?_⟩
   rintro _ ⟨t, rfl⟩ heq
   have hle_all : ∀ a, (y.val a : ℝ) ≤ (x.val a : ℝ) := fun a ↦ by
     have := congrArg (fun z : RigidSubtree n ↦ (z.val a : ℝ)) heq
@@ -3595,14 +3584,7 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
         have hconn : IsPreconnected ({y}ᶜ : Set (RigidSubtree n)) := by
           refine isPreconnected_of_paths_to_set isPreconnected_singleton
             (singleton_subset_iff.2 hroot_ne) fun x hx ↦ ?_
-          let γ : Path x (root n) :=
-            { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-              continuous_toFun := continuous_subtreeGeodesic.comp
-                (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-                  continuous_const)
-              source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-              target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-          refine ⟨root n, rfl, γ, ?_⟩
+          refine ⟨root n, rfl, pathToRoot x, ?_⟩
           rintro _ ⟨t, rfl⟩ heq
           have hxe_ge : (y.val e : ℝ) ≤ (x.val e : ℝ) := by
             have := congrArg (fun z : RigidSubtree n ↦ (z.val e : ℝ)) heq

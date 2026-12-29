@@ -32,13 +32,6 @@ universe u
 
 namespace TopologyByExample
 
-/-- The subtrees of the rigid dendrite have countable dispersion sets. -/
-theorem RigidSubtree.hasCountableDispersionSet (n : ℕ) :
-    HasCountableDispersionSet (RigidSubtree n) :=
-  have := RigidDendrite.hasCountableDispersionSet
-  hasCountableDispersionSet_of_injective (RigidSubtree.isClosedEmbedding_toDendrite n).injective
-    (RigidSubtree.isClosedEmbedding_toDendrite n).continuous
-
 namespace RigidAttachment
 
 open RigidAttachmentsConstruction
