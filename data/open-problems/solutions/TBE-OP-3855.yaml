@@ -14,7 +14,7 @@ awards:
       Discrete sets are nowhere dense in a crowded T₁ space. By Baire category a nonempty
       such Baire space cannot have a countable discrete cover. Under CH this rules out all
       covers of size below continuum. Consistency of the stated space remains open.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -29,3 +29,5 @@ awards:
       of size ℵ₁. The union of its open meagre subsets is meagre by second countability. The
       open complement of the closure of this union is a nonempty crowded Baire space with a Gδ
       diagonal. Its singleton cover has size below the continuum. CH excludes the example.
+      S. Spadaro, Covering by discrete and closed discrete sets, Example 3.5, already gives a
+      consistent example by another construction.

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-0317
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-29"
 contributor: "David R. MacIver"
 github: "DRMacIver"
@@ -14,3 +15,5 @@ notes: >-
   countable cover by smaller sets remain small, whereas every nonempty open set has finitely
   many translates covering the group. This contradicts the Baire property. The size
   restriction in TBE-OP-0668 excludes this example.
+  The cardinality obstruction is due to van Douwen (Proc. AMS 80, 1980), who proved it for
+  pseudocompact groups.

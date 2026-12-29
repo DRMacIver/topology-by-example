@@ -14,7 +14,7 @@ awards:
       Half-award consistency resolution under CH (c = aleph_1 = d): any almost disjoint family A
       with |A| < d = aleph_1 is countable, and an injective enumeration of A yields a closed
       discrete subset E of N subseteq D witnessing Matveev's property (a) in Psi(A).
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -29,3 +29,6 @@ awards:
       eventually constant branches. A closed discrete selector meeting the prescribed tails
       would have to hit some branch infinitely often, by category. The Cohen model gives the
       inequality. With the earlier CH result this proves independence.
+      Szeptycki and Vaughan, Almost disjoint families and property (a), Fund. Math. 158
+      (1998), Theorem 4, already show by forcing that no uncountable family gives property (a)
+      in the Cohen model.
