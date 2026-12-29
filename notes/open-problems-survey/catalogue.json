@@ -54535,12 +54535,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 1, p. 35",
-      "axioms_or_forcing_note": "Negative under b = s = c; whether a counterexample exists in ZFC remains open.",
-      "status_notes": "Open in ZFC. Known to fail under b = s = c; no ZFC counterexample is known. The Sorgenfrey plane (TBE-OP-1378) and the product of the Michael line and the irrationals (TBE-OP-3815) are not counterexamples.",
+      "axioms_or_forcing_note": "Independent of ZFC according to the literature, relative to a supercompact cardinal: negative under 𝔟 = 𝔰 = 𝔠, positive after adding supercompact many random reals.",
+      "status_notes": "The negative direction is verified under CH with a Ψ-space of rows and partial graphs; Kulesza, Levy and Nyikos (1991) had a counterexample under 𝔟 = 𝔰 = 𝔠. There is no ZFC counterexample if a supercompact cardinal is consistent: after adding supercompact many random reals every C*-embedded subset of a first-countable space is C-embedded (Barman, Dow and Pichardo-Mendoza, Topology Appl. 158 (2011), 1795–1801; D. Barman’s dissertation, Theorem 4.2). That positive direction is the unpaid half and is not yet formalised here. In ZFC the Sorgenfrey plane (TBE-OP-1378) and the product of the Michael line and the irrationals (TBE-OP-3815) are not counterexamples.",
       "rank": 1809,
       "id": "TBE-OP-1809",
       "difficulty": "D4",
-      "difficulty_reason": "Open ZFC/consistency boundary; fails under b = s = c with no ZFC counterexample known.",
+      "difficulty_reason": "The CH direction is formalised. The remaining direction needs a formalisation of the supercompact random real model of Barman, Dow and Pichardo-Mendoza.",
       "bounty": 60
     },
     {
