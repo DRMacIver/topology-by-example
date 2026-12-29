@@ -108,4 +108,38 @@ theorem step_definable (hg : g ∈ V) : Definable3 V (Step V g) := by
   unfold Step IsBase IsTest read Coordinate Paints Wing Segment mark
   zfdef
 
+variable {w : ZFSet.{u}}
+
+/-- The stage also distributes the scheduled sparse set, apart from the
+node being split. Record the range of the chosen coordinates explicitly. -/
+def SparseStep (V : Set ZFSet.{u}) [TransitiveModel V] (g w a H F : ZFSet.{u}) : Prop :=
+  Step V g a H F ∧ ∃ B ∈ powersetIn V (powersetIn V (paths V)), IsBase V H a B ∧
+    ∀ s ∈ branches V, dom s ⊆ a → DistributesAt B s (apply w a \ {s}) (apply F s) ∧
+      ∀ x ∈ paths V, apply (apply F s) x ∈ labels
+
+theorem sparseStep_iff (hH : H ∈ V) (ha : a ∈ V) :
+    SparseStep V g w a H F ↔ ∀ s ∈ nodes V a,
+      Coordinate V g a (base V H a) s (apply F s) ∧
+        DistributesAt (base V H a) s (apply w a \ {s}) (apply F s) ∧
+        ∀ x ∈ paths V, apply (apply F s) x ∈ labels := by
+  constructor
+  · rintro ⟨h, B, hm, he, ht⟩ s hs
+    refine ⟨(step_iff hH ha).mp h s hs, ?_⟩
+    rw [← he.eq hH ha hm]
+    exact ht s (mem_nodes.mp hs).1 (mem_nodes.mp hs).2
+  · exact fun h ↦ ⟨(step_iff hH ha).mpr fun s hs ↦ (h s hs).1,
+      _, base_power hH ha, basis_code hH ha, fun s hs hd ↦ (h s (mem_nodes.mpr ⟨hs, hd⟩)).2⟩
+
+theorem sparseStep_definable (hg : g ∈ V) (hw : w ∈ V) : Definable3 V (SparseStep V g w) := by
+  have hK := paths_mem (V := V)
+  have hR := branches_mem (V := V)
+  have hP := powersetIn_mem hK
+  have hPP := powersetIn_mem hP
+  have hF := finSubsetsIn_mem hP
+  have hω := omega_mem (M := V)
+  have hL := labels_mem (V := V)
+  unfold SparseStep IsBase IsTest read DistributesAt
+  simp only [ZFSet.mem_sdiff, ZFSet.mem_singleton, and_assoc]
+  zfdef [step_definable hg]
+
 end TopologyByExample.Forcing.Tracked

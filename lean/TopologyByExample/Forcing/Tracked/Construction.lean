@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.Tracked.Step
+public import TopologyByExample.Forcing.Tracked.Sparse.List
 import TopologyByExample.Forcing.Model.ChoiceRecursion
 
 /-!
@@ -56,24 +57,43 @@ theorem properties (ha : a ∈ V) (ho : ZFSet.IsOrdinal a) (hH : H ∈ V)
   exact ⟨⟨hH, fun b hb s hs ↦ (hw b hb s hs).1, fun b hb s hs ↦ (hw b hb s hs).2.1⟩,
     fun b hb s hs ↦ (hw b hb s hs).2.2.1, fun b hb s hs ↦ (hw b hb s hs).2.2.2⟩
 
+/-- Choose the coordinates with one additional sparse set of branches to
+distribute at each height. -/
+theorem exists_construction_with {w : ZFSet.{u}} (hg : Guesses V g) (hw : SparseList V w) :
+    ∃ H, Splits V H (aleph1In V) ∧ Follows V H (aleph1In V) ∧
+      Distributes V g H (aleph1In V) ∧
+      ∀ a ∈ aleph1In V, ∀ s ∈ nodes V a,
+        DistributesAt (base V H a) s (apply w a \ {s}) (apply (apply H a) s) ∧
+        ∀ x ∈ paths V, read H a s x ∈ labels := by
+  have ho := isOrdinal_aleph1In (M := V)
+  have hm := aleph1In_mem (M := V)
+  have ht : ∀ a ∈ aleph1In V, ∀ H ∈ V, ZFSet.IsFunc a (tables V) H →
+      (∀ b ∈ a, SparseStep V g w b (restrict H b) (apply H b)) →
+        ∃ F ∈ tables V, SparseStep V g w a H F := by
+    intro a ha H hH hf h
+    have ha' := trans hm ha
+    obtain ⟨hsp, hh, -⟩ := properties ha' (ho.mem ha) hH hf (fun b hb ↦ (h b hb).1)
+    have hl := hh.lines hsp ha' (ho.subset_of_mem ha) (ho.mem ha)
+    obtain ⟨F, hF, he⟩ := exists_table_with hg ha hsp hl
+      (apply_mem hw.mem ha') (hw.supported a ha) (hw.sparse a ha)
+    exact ⟨F, hF, (sparseStep_iff hH ha').mpr he⟩
+  obtain ⟨H, hH, h⟩ := exists_ord_seq_of_step hm ho tables_mem tables_empty
+    (sparseStep_definable hg.mem hw.mem) ht
+  obtain ⟨hH', hf⟩ := (mem_funsIn hm tables_mem).mp hH
+  obtain ⟨hsp, hh, hd⟩ := properties hm ho hH' hf (fun b hb ↦ (h b hb).1)
+  refine ⟨H, hsp, hh, hd, fun b hb s hs ↦ ?_⟩
+  have hm' := trans hm hb
+  have hb' : b ⊆ dom H := by rw [dom_eq_of_isFunc hf]; exact ho.subset_of_mem hb
+  have ht := ((sparseStep_iff (restrict_mem hH' hm') hm').mp (h b hb) s hs).2
+  rwa [base_restrict V (isFunction_of_isFunc hf) hb'] at ht
+
 /-- A table of coordinates which splits all active nodes, preserves the
 single-mark limits and distributes every guessed set after its guess. -/
 theorem exists_construction (hg : Guesses V g) :
     ∃ H, Splits V H (aleph1In V) ∧ Follows V H (aleph1In V) ∧
       Distributes V g H (aleph1In V) := by
-  have ho := isOrdinal_aleph1In (M := V)
-  have hm := aleph1In_mem (M := V)
-  have ht : ∀ a ∈ aleph1In V, ∀ H ∈ V, ZFSet.IsFunc a (tables V) H →
-      (∀ b ∈ a, Step V g b (restrict H b) (apply H b)) → ∃ F ∈ tables V, Step V g a H F := by
-    intro a ha H hH hf h
-    have ha' := trans hm ha
-    obtain ⟨hsp, hh, -⟩ := properties ha' (ho.mem ha) hH hf h
-    have hl := hh.lines hsp ha' (ho.subset_of_mem ha) (ho.mem ha)
-    obtain ⟨F, hF, he⟩ := exists_table hg ha hsp hl
-    exact ⟨F, hF, (step_iff hH ha').mpr he⟩
-  obtain ⟨H, hH, h⟩ := exists_ord_seq_of_step hm ho tables_mem tables_empty
-    (step_definable hg.mem) ht
-  obtain ⟨hH', hf⟩ := (mem_funsIn hm tables_mem).mp hH
-  exact ⟨H, properties hm ho hH' hf h⟩
+  obtain ⟨w, hw⟩ := hg.exists_sparseList
+  obtain ⟨H, hs, hf, hd, -⟩ := exists_construction_with hg hw
+  exact ⟨H, hs, hf, hd⟩
 
 end TopologyByExample.Forcing.Tracked
