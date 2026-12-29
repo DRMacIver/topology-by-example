@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1809
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedTraces.op1809
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  This proves the known negative consistency direction under CH by a direct Ψ-space
+  construction. Take the rows of the natural number grid and partial graphs of a strictly
+  increasing dominating scale. Thin each graph so that all bounded sequences listed by its
+  stage converge along its rows. Each bounded function on the row tips extends by cutting
+  off its values below the graph at its own stage. The row numbers have no extension because
+  some graph eventually exceeds any thresholds for continuity on the rows. This does not
+  settle the ZFC question or the positive consistency direction.

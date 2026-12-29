@@ -54536,7 +54536,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 1, p. 35",
       "axioms_or_forcing_note": "Negative under b = s = c; whether a counterexample exists in ZFC remains open.",
-      "status_notes": "Open in ZFC. Known to fail under b = s = c; no ZFC counterexample is known.",
+      "status_notes": "The negative direction is verified under CH with a Ψ-space of rows and partial graphs. The ZFC question remains open, as does the positive consistency direction.",
       "rank": 1809,
       "id": "TBE-OP-1809",
       "difficulty": "D4",
