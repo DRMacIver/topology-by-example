@@ -20,10 +20,10 @@ import TopologyByExample.OpenProblems.Resolved.Helpers.IntegerPath
 The neighbours of each integer are its predecessor and successor. Fixing the
 origin leaves just one possible nonidentity symmetry, reflection.
 
-The graph and the proof that reflection can be excluded are adapted from Evgenii Pavlov's
-`HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`, written by
-Antigravity (Google's Gemini 4 Neon) working under their direction. The arguments for translation,
-connectedness and rigidity were rewritten when the two copies were merged.
+The graph is adapted from Evgenii Pavlov's `HomeomorphismProfilesPart03` and
+`HomeomorphismProfilesPart04`, written by Antigravity (Google's Gemini 4 Neon) working under
+their direction. The arguments for translation, connectedness, rigidity and the exclusion of
+reflection were rewritten when the two copies were merged.
 
 This file was factored out and revised by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
@@ -86,7 +86,7 @@ private def intGraphData : RegularGraphData where
   avoid_pt := int_central.avoid_pt
   KillIdx := Unit
   instCountKill := inferInstance
-  Kills := fun _ f ↦ ∀ x : IntG, Multiplicative.toAdd (f x) = -(Multiplicative.toAdd x)
+  Kills := fun _ f ↦ ∀ x, f x = x⁻¹
   catch_all := fun f hE h1 hne ↦ by
     let g (n : ℤ) := Multiplicative.toAdd (f (Multiplicative.ofAdd n))
     have hg : Injective g :=
@@ -102,36 +102,12 @@ private def intGraphData : RegularGraphData where
     · exact (hne (Equiv.ext fun x ↦ Multiplicative.toAdd.injective
         (hid (Multiplicative.toAdd x)))).elim
     · exact ⟨(), fun x ↦ hneg (Multiplicative.toAdd x)⟩
-  kill_step := fun _ D T ↦ by
-    let B : ℤ := (D.sup (fun d ↦ (Multiplicative.toAdd d).natAbs) : ℕ) +
-      (T.sup (fun t ↦ (Multiplicative.toAdd t).natAbs) : ℕ) + 5
-    refine ⟨Multiplicative.ofAdd B, {Multiplicative.ofAdd (-B)}, ?_,
-      fun _ _ ↦ Set.notMem_empty _, ?_, ?_, ?_, ?_⟩
-    · intro t ht hm
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      have h1 : Multiplicative.toAdd (t * Multiplicative.ofAdd B) = Multiplicative.toAdd t + B := by
-        simp only [toAdd_mul, toAdd_ofAdd]
-      omega
-    · intro t ht d hd hg
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hd
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      rcases hg with h | h <;> simp only [toAdd_mul, toAdd_inv, toAdd_ofAdd] at h <;> omega
-    · intro v hv hm
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleD := Finset.le_sup (f := fun d : IntG ↦ (Multiplicative.toAdd d).natAbs) hm
-      have h1 : (Multiplicative.toAdd (Multiplicative.ofAdd (-B))).natAbs = B.natAbs := by simp
-      omega
-    · intro v hv t ht hvt
-      obtain rfl := Finset.mem_singleton.mp hv
-      have hleT := Finset.le_sup (f := fun u : IntG ↦ (Multiplicative.toAdd u).natAbs) ht
-      have h1 := congrArg Multiplicative.toAdd hvt
-      simp only [toAdd_mul, toAdd_ofAdd] at h1
-      omega
-    · intro f hf
-      rw [Finset.mem_singleton]
-      apply Multiplicative.toAdd.injective
-      simpa only [ofAdd_neg, toAdd_inv, toAdd_ofAdd] using hf (Multiplicative.ofAdd B)
+  kill_step := fun _ ↦ int_central.kill_inversion (by
+    intro x y h
+    apply Multiplicative.toAdd.injective
+    have h' := congrArg Multiplicative.toAdd h
+    simp only [toAdd_mul] at h'
+    omega)
 
 /-- The infinite path gives an abelian, non-torsion example for both topologies. -/
 public theorem exists_integer_graph :

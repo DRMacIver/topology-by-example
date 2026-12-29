@@ -9,6 +9,7 @@ public import Mathlib.Algebra.Group.Prod
 public import Mathlib.Basic.Countable.Defs
 public import Mathlib.Data.Finset.Basic
 import Mathlib.Data.Finset.Image
+import Mathlib.Data.Finset.Preimage
 public import Mathlib.Basic.Finite.Defs
 
 /-!
@@ -18,10 +19,11 @@ The common data specify generators, points reserved for the identity, and a way
 to exclude unwanted automorphisms. The additional separation property for thin
 topologies is stated separately, so both topologies can use the same graph.
 
-The structure `RegularGraphData` and the condition `HasEscapingProducts` are adapted from
-Evgenii Pavlov's `HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`, written by
-Antigravity (Google's Gemini 4 Neon) working under their direction. The central translation
-property and its consequences replace separate calculations in those files.
+The structure `RegularGraphData` and the conditions `CanExclude` and `HasEscapingProducts` are
+adapted from Evgenii Pavlov's `HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`,
+written by Antigravity (Google's Gemini 4 Neon) working under their direction. The central
+translation property and its consequences, including the exclusion of inversion, replace
+separate calculations in those files.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -32,6 +34,16 @@ noncomputable section
 open Set Function
 
 namespace TopologyByExample.OpenProblems.Solutions.Cayley
+
+/-- A finite stage can separate the image of one point under every permutation in
+a given class from the specified translates, apart from reserved translations. -/
+@[expose] public def CanExclude {G : Type} [Group G] (P : G → Prop) (R : Set G)
+    (K : (G ≃ G) → Prop) : Prop :=
+  ∀ D T : Finset G, ∃ (w : G) (C : Finset G),
+    (∀ t ∈ T, t * w ∉ D) ∧ (∀ t ∈ T, t * w ∉ R) ∧
+    (∀ t ∈ T, ∀ d ∈ D, ¬P (d⁻¹ * (t * w))) ∧
+    (∀ v ∈ C, v ∉ D) ∧ (∀ v ∈ C, ∀ t ∈ T, v = t * w → t ∈ R) ∧
+    (∀ f : G ≃ G, K f → f w ∈ C)
 
 /-- A countably infinite group with a connected Cayley graph and witnesses to rigidity. -/
 public structure RegularGraphData where
@@ -66,14 +78,7 @@ public structure RegularGraphData where
   catch_all : ∀ f : G ≃ G,
     (∀ x y : G, IsGen ((f x)⁻¹ * f y) ↔ IsGen (x⁻¹ * y)) →
     f 1 = 1 → f ≠ Equiv.refl G → ∃ i : KillIdx, Kills i f
-  kill_step : ∀ (i : KillIdx) (D T : Finset G),
-    ∃ (w : G) (C : Finset G),
-      (∀ t ∈ T, t * w ∉ D) ∧
-      (∀ t ∈ T, t * w ∉ Reserved) ∧
-      (∀ t ∈ T, ∀ d ∈ D, ¬IsGen (d⁻¹ * (t * w))) ∧
-      (∀ v ∈ C, v ∉ D) ∧
-      (∀ v ∈ C, ∀ t ∈ T, v = t * w → t ∈ Reserved) ∧
-      (∀ f : G ≃ G, Kills i f → f w ∈ C)
+  kill_step : ∀ i, CanExclude IsGen Reserved (Kills i)
 
 attribute [instance] RegularGraphData.instGroup RegularGraphData.instDecEq
   RegularGraphData.instCount RegularGraphData.instInf RegularGraphData.instCountKill
@@ -125,6 +130,34 @@ public theorem avoid_pt (h : HasCentralTranslates P R) (D T : Finset G) :
   have ht (t) (ht : t ∈ T) := hs t (Finset.mem_union_right _ ht)
   exact ⟨w, fun t h h' ↦ (ht t h).1 (Finset.mem_union_left _ h'),
     fun t h ↦ (ht t h).2.1, fun t h d hd ↦ (ht t h).2.2 d (Finset.mem_union_left _ hd)⟩
+
+/-- Exclude inversion when squaring is injective. The unwanted equality
+`w⁻¹ = t * w` determines the square of `w`, so finitely many extra points
+in the avoidance set suffice. -/
+public theorem kill_inversion (h : HasCentralTranslates P ∅)
+    (hsq : Function.Injective (fun x : G ↦ x * x)) :
+    CanExclude P ∅ (fun f ↦ ∀ x, f x = x⁻¹) := by
+  intro D T
+  classical
+  let bad := (T.image Inv.inv).preimage (fun x ↦ x * x) hsq.injOn
+  let A := D ∪ (D.image Inv.inv ∪ bad)
+  have hd : D ⊆ A := Finset.subset_union_left
+  obtain ⟨w, hw, -, he⟩ := h.avoid_pt A (insert 1 T)
+  have hw' : w ∉ A := by simpa using hw 1 (Finset.mem_insert_self ..)
+  refine ⟨w, {w⁻¹}, fun t ht hm ↦ hw t (Finset.mem_insert_of_mem ht) (hd hm),
+    fun _ _ ↦ Set.notMem_empty _,
+    fun t ht d hm ↦ he t (Finset.mem_insert_of_mem ht) d (hd hm), ?_, ?_,
+    fun f hf ↦ Finset.mem_singleton.mpr (hf w)⟩
+  · intro v hv hm
+    obtain rfl := Finset.mem_singleton.mp hv
+    exact hw' (Finset.mem_union_right _ (Finset.mem_union_left _
+      (Finset.mem_image.mpr ⟨_, hm, inv_inv _⟩)))
+  · intro v hv t ht hvt
+    obtain rfl := Finset.mem_singleton.mp hv
+    have heq : t⁻¹ = w * w := by
+      rw [← mul_inv_cancel_right t w, ← hvt, mul_inv_rev, inv_inv]
+    exact (hw' (Finset.mem_union_right _ (Finset.mem_union_right _
+      (Finset.mem_preimage.mpr (Finset.mem_image.mpr ⟨t, ht, heq⟩))))).elim
 
 /-- First move the set by `a`. Moving both copies and `a` by `b` also separates
 the product `a * b` from the two translates. -/
