@@ -10,8 +10,8 @@ satisfying the hypotheses.
 
 ## Answers and equivalences
 
-The sixteen entries discussed below in the
-[solution ledger](../../data/open-problems/solutions/) comprise five proofs, ten refutations
+The seventeen entries discussed below in the
+[solution ledger](../../data/open-problems/solutions/) comprise five proofs, eleven refutations
 and one equivalence. Some have a common example. The award records
 give the declarations and credit. The links below go to the arguments.
 
@@ -81,7 +81,7 @@ give the declarations and credit. The links below go to the arguments.
   avoids it away from the initial parameter in one space. Every
   sufficiently small perturbation in the other hits the point.
 
-### H-spaces
+### H-spaces and homogeneity
 
 * **11640, no.** A compact connected CW H-space with the
   [fixed-point property is contractible](../../content/theorems/cw-compact-connected-h-space-euler-zero-no-fixed-point-property.md).
@@ -90,6 +90,16 @@ give the declarations and credit. The links below go to the arguments.
   uses the Euler characteristic obstruction and a decomposition into
   closed pieces with finite overlaps. No homogeneity or manifold
   structure is required.
+
+* **11643, no.** Every compact homogeneous CW-complex with Euler
+  characteristic zero has a [fixed-point-free homeomorphism](../../content/theorems/cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md).
+  A counterexample is necessarily nonempty and connected.
+  Homogeneity gives charts of a common finite dimension, so the
+  [isotopy criterion](../../content/theorems/cw-topological-manifold-euler-isotopy.md)
+  rules it out. In dimension three the proof uses
+  [triangulation and matching](pl-topology.md).
+  The [catalogue proof](../../lean/TopologyByExample/OpenProblems/Resolved/CWHomeomorphism.lean)
+  applies the stronger result without assuming connectedness.
 
 ### Two pairs of equivalent questions
 
@@ -208,23 +218,13 @@ than the least size of a compact partition of Baire space. Every
 compact second countable source would have smaller image than the
 whole space. See [both bounds](../../content/problems/toronto-fundamental-groups.md).
 
-**Compact connected CW-complexes, 11643.** A homogeneous example
-with Euler characteristic zero and HFPP must be a
-[three-manifold](../../content/theorems/cw-homogeneous-homeomorphisms-three.md).
-In every dimension it has a
-[fixed-point-free continuous self-map](../../content/theorems/cw-homogeneous-euler-zero-no-fixed-point-property.md).
-For a [differentiable manifold](../../content/theorems/cw-manifold-euler-isotopy.md)
-there is a fixed-point-free homeomorphism isotopic to the identity.
-The same conclusion follows in dimension three from
-[any triangulation](../../content/theorems/triangulated-three-manifold-motion.md).
-What remains for this approach is to construct a triangulation of the
-given topological three-manifold. A homotopy equivalence to a simplicial
-complex does not transport a homeomorphism back to the given space.
-The [outstanding assignments](examples.md) record the scope of the
-remaining case in this library. In another direction,
-even a CW model up to homotopy would leave
-open the [existence of a cell structure on the given manifold](../../content/problems/manifold-cw-structures.md)
-in **11574** and **11575**.
+**Cell structures on manifolds, 11574 and 11575.** A
+[closed topological three-manifold admits a finite triangulation](../../content/theorems/closed-three-manifold-triangulation.md)
+and thus a [CW structure on the given space](../../content/theorems/closed-three-manifold-cw.md).
+Homotopy equivalence to a CW-complex would not suffice. The
+[general implications](../../content/problems/manifold-cw-structures.md)
+allow other dimensions and noncompact manifolds. The second also
+allows a boundary.
 
 **Other question pages.** The [Dowker question](../../content/problems/contractible-dowker.md)
 requires a contraction of the entire space. Weak contractibility
@@ -247,9 +247,9 @@ is recorded as solved elsewhere.
 The [inventory](verification.md) at revision `634f5ce85` assigned
 a core topic to 675 catalogue entries. It recorded 601 solutions, six
 mergers and 68 open entries. Checking those 68 identifiers against the
-ledger on 29 December finds eleven further solutions, to 0249, 2054,
-2074, 2088, 2530, 4242, 4467, 4608, 4736, 9275 and 11640.
-Here are the remaining 57 from that inventory, grouped once each
+ledger on 29 December finds twelve further solutions, to 0249, 2054,
+2074, 2088, 2530, 4242, 4467, 4608, 4736, 9275, 11640 and 11643.
+Here are the remaining 56 from that inventory, grouped once each
 for lookup. For the original hypotheses, look up the identifier
 in `questions.csv` and follow its file and line number. A question
 can be indexed through a hypothesis or a construction even when
@@ -262,7 +262,6 @@ the requested conclusion concerns something else.
 | Simple connectivity, disks, local connectivity and homogeneity of continua | 0251, 0908, 2084, 11257, 11262, 11269 |
 | Homogeneous contractible continua, cones and absolute retracts | 0173, 2079, 2500 |
 | Compacta, fixed points, periodic maps and deformations | 0330, 0505, 1227, 1228, 1598, 2076, 2901, 3648, 4040, 11598 |
-| Rational homology, Euler characteristic and fixed points on CW-complexes | 11643 |
 | Dendroids, fans, kernels, means and selections | 1614, 1618, 2043, 2487, 2896, 3618, 4007, 4008 |
 | Pseudo-contractions and pseudo-instability | 1601, 2049, 3609, 4202 |
 | Extension, selections and deformations of hyperspaces | 3478, 3659 |

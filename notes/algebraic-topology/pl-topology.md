@@ -9,7 +9,45 @@ any positive time. Neither orientability, compactness, connectedness nor a
 common countable base enters the construction. Boundary charts would change
 the link conditions and are outside the statement.
 
-## Applying the results
+For a compact Hausdorff space locally homeomorphic to three-space,
+[finite triangulation](../../content/theorems/closed-three-manifold-triangulation.md)
+is automatic. Thus every closed topological three-manifold admits a
+[CW structure](../../content/theorems/closed-three-manifold-cw.md), has
+[Euler characteristic zero](../../content/theorems/closed-three-manifold-euler.md)
+and admits an [arbitrarily small isotopy](../../content/theorems/closed-three-manifold-motion.md)
+moving every point at every positive time.
+
+## Starting with topological charts
+
+* [Moise](../../lean/TopologyByExample/Theorems/PL/Moise.lean) gives
+  `PL.finitelyTriangulable_of_three`. With a charted space modelled on
+  three-dimensional Euclidean space one can instead use
+  `PL.finitelyTriangulable_of_chartedSpace_three`.
+  [The general reduction](../../lean/TopologyByExample/Theorems/PL/Approximation.lean)
+  works in any dimension admitting PL approximation.
+  [PL approximation in dimension three](../../lean/Moise/README.md)
+  permits gluing PL atlases along open overlaps. The resulting PL
+  manifold has a finite geometric triangulation by compactness.
+* [Geometric comparison](../../lean/TopologyByExample/Theorems/PL/Geometric/Triangulation.lean)
+  turns the vertices and faces of a finite geometric simplicial complex into
+  a finite abstract triangulation. If two barycentric vectors map to the
+  same point, represent it on the intersection of their supporting
+  simplices and use affine independence twice. This comparison works
+  over a Hausdorff real topological vector space in any dimension.
+* [ClosedThree](../../lean/TopologyByExample/Theorems/PL/ClosedThree.lean)
+  applies the results below. Use `PL.motion_in_of_three` for an open
+  neighbourhood of the diagonal or `PL.small_motion_of_three` for
+  a metric bound. The [homology applications](../../lean/TopologyByExample/Theorems/PL/ThreeHomology.lean)
+  remove the CW and fixed-point hypotheses from the earlier torsion
+  and multiplication arguments.
+
+The import for a specific application is
+`TopologyByExample.Theorems.PL.ClosedThree` or
+`TopologyByExample.Theorems.PL.EulerCriterion`. The overview import
+below keeps the simplicial constructions independent of the
+[triangulation library](../../lean/Moise/README.md).
+
+## Starting with a triangulation
 
 The overview import is
 [`TopologyByExample.Theorems.PL`](../../lean/TopologyByExample/Theorems/PL.lean).
@@ -81,10 +119,21 @@ no certificate that a chosen self-map is piecewise linear. In particular,
 the [collar used in the splitting](../../lean/TopologyByExample/Theorems/PL/Realization/Collar.lean) uses normalised
 coordinates.
 
-For the [compact connected CW study](examples.md) the remaining step
-along this route to TBE-OP-11643 is the existence of a triangulation for the
-topological three-manifold obtained from homogeneity. The simplicial
-argument assumes that step. It does not change the recorded CW assignments
-or earn a solution award.
+## Fixed points on homogeneous complexes
+
+On any nonempty compact connected topological manifold without
+boundary with a CW structure, the [Euler criterion](../../lean/TopologyByExample/Theorems/PL/EulerCriterion.lean)
+characterises when the identity is isotopic to a fixed-point-free
+homeomorphism. The proof by cancelling opposite indices applies
+in dimensions at least four. The three-dimensional proof uses the
+two isotopies above and requires no control of returns of a
+prescribed arc.
+
+The [answer to TBE-OP-11643](../../lean/TopologyByExample/OpenProblems/Resolved/CWHomeomorphism.lean)
+uses the criterion on a compact homogeneous CW-complex. A point of
+a top-dimensional open cell supplies Euclidean coordinates, which
+homogeneity transports everywhere. A counterexample would have to
+be nonempty and connected since every homeomorphism would have a
+fixed point. The [study](examples.md) loses 21 candidates.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

@@ -479,11 +479,33 @@ def generate_bucket_tables(c, m) -> str:
     return "\n".join(lines)
 
 
-def generate_frontier_triage(m) -> str:
+def generate_frontier_triage(c, m) -> str:
     """Partition the residual set and print every missing pattern once."""
     realised = {w["pattern"] for w in m["witnesses"]}
     missing = set(m["candidate_patterns"]) - realised
     idx = {p: i for i, p in enumerate(m["properties"])}
+
+    if len(missing) == 1:
+        # With a single profile, give the nineteen answers without an encoding.
+        pattern, = missing
+        lines = [
+            "% Auto-generated index of the last unresolved candidate",
+            r"\begin{table}[htbp]",
+            r"\centering\small",
+            r"\caption{The one unresolved profile.}",
+            r"\label{tab:cw-frontier-triage}",
+            r"\begin{tabular}{@{}lcl@{}}",
+            r"\toprule",
+            r"Property & Symbol & Required \\",
+            r"\midrule",
+        ]
+        for i, p in enumerate(m["properties"]):
+            if i in (7, 13):
+                lines.append(r"\midrule")
+            answer = "Yes" if pattern[i] == "1" else "No"
+            lines.append(rf"{tex_escape(c.properties[p].name)} & {PROP_SHORT[p]} & {answer} \\")
+        lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{table}", ""])
+        return "\n".join(lines)
 
     def matches(pattern, properties):
         return all(pattern[idx[p]] == "1" for p in properties)
@@ -869,7 +891,7 @@ def build_all() -> dict[str, str]:
         "meta.tex": generate_meta(m),
         "summary_tables.tex": generate_summary_tables(c, m),
         "bucket_tables.tex": generate_bucket_tables(c, m),
-        "frontier_triage.tex": generate_frontier_triage(m),
+        "frontier_triage.tex": generate_frontier_triage(c, m),
         "hasse_diagram.tex": generate_hasse_diagram(),
         "appendix_zfc.tex": generate_zfc_appendix(c, m, space_names),
         "appendix_spaces.tex": generate_spaces_appendix(c, m, space_names),

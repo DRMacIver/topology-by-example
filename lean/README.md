@@ -2942,9 +2942,22 @@ arc connectedness of indiscrete locally arc-connected spaces.
     for finitely many affine germs and `FixedPointCancellation/Strip/Remove`
     to eliminate opposite charges. `ArcAvoidance/Disjoin` separates arcs
     even in dimension three. `DirectionalCancellation/Remove` treats a
-    forward invariant arc in a chart. `ManifoldLowHomology` and
-    `CWThreeManifoldHSpace` constrain a possible three-dimensional example.
-  - In dimension three, `FixedPointCubical/DustAvoid` and
+    forward invariant arc in a chart.
+  - [PL/Moise](TopologyByExample/Theorems/PL/Moise.lean) triangulates compact
+    Hausdorff three-manifolds without boundary using
+    [PL approximation](Moise/README.md). The [simplicial theory](TopologyByExample/Theorems/PL.lean)
+    provides the matching of faces and two isotopies. Following the first
+    by the inverse of the second gives the motion in
+    [ClosedThree](TopologyByExample/Theorems/PL/ClosedThree.lean). It moves
+    each point at every positive time and can be made arbitrarily small.
+    [EulerCriterion](TopologyByExample/Theorems/PL/EulerCriterion.lean)
+    gives the criterion in all dimensions and rules out the
+    [homogeneous CW example](TopologyByExample/OpenProblems/Resolved/CWHomeomorphism.lean)
+    of TBE-OP-11643. [ThreeHomology](TopologyByExample/Theorems/PL/ThreeHomology.lean)
+    applies `ManifoldLowHomology` and `CWThreeManifoldHSpace` to closed
+    three-manifolds using the CW structure supplied by triangulation.
+    See the [guide to the proofs](../notes/algebraic-topology/pl-topology.md).
+  - For a local approach in dimension three, `FixedPointCubical/DustAvoid` and
     `PlaneContacts/Dimension` supply the missing edge position for the
     cylinder argument. `TorusTrick/Extension` localises small changes in
     charts. `LocalIsolation` and `FiniteTracks/Stationary` yield the finite

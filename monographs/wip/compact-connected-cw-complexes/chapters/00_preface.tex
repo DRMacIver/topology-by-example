@@ -57,10 +57,11 @@ $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
   \item \textbf{Euler characteristic and fixed points.} Rationally acyclic compact
     CW-complexes have the fixed-point property. A compact connected CW H-space
     has the fixed-point property precisely when it is contractible.
-    For a nonempty homogeneous complex the identity can be deformed to
-    a fixed-point-free map exactly when the Euler characteristic vanishes.
-    \Cref{thm:cw-isotopy-bound} gives the corresponding result for
-    isotopies in dimensions other than three.
+    For a nonempty homogeneous complex the identity is isotopic to
+    a fixed-point-free homeomorphism exactly when the Euler characteristic
+    vanishes. In dimension three the construction pairs the faces of
+    a triangulation and moves every point at every positive time
+    (\Cref{thm:cw-three-motion,thm:cw-isotopy}).
   \item \textbf{Examples.} The graph classification is complete. In higher
     dimensions, an oscillating mapping cylinder supplies a contractible finite
     CW-complex with infinitely many homeomorphism orbits. Attaching it at a
@@ -71,4 +72,5 @@ $\mathrm{CW} \land \mathrm{C} \land \mathrm{Cmp}$:
 The proofs of the implications and the properties of the examples are formalised in Lean~4.
 The counts are computed separately. Each example counted here must satisfy the standing hypotheses
 and decide all nineteen properties. Examples agreeing on these properties count only once.
-\Cref{chap:frontier} ends with an index of every remaining combination.
+\Cref{chap:frontier} ends with the one combination still undecided.
+It asks for a homogeneous homotopy torus admitting no compatible group law.
