@@ -28194,8 +28194,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(2) (rational case), p. 424",
-      "axioms_or_forcing_note": "ZFC open; key test case for locally precompact non-locally-compact groups.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "No in ZFC. The rational group is not a V-group.",
+      "status_notes": "The usual rational group is countable, crowded, zero-dimensional and Hausdorff. Such groups admit an action on a Tychonoff space with no equivariant embedding into a compact Hausdorff action.",
       "rank": 877,
       "id": "TBE-OP-0877"
     },
@@ -35856,8 +35856,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(1), p. 424",
-      "axioms_or_forcing_note": "ZFC open; every locally compact group is a V-group (de Vries), and every omega-narrow non-locally-precompact group fails to be a V-group (Megrelishvili-Scarr).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Yes in ZFC, even with a precompact group. Every locally compact group is a V-group (de Vries), and no ω-narrow group that is not locally precompact is a V-group (Megrelishvili–Scarr).",
+      "status_notes": "The integers with their 2-adic topology are precompact, by reduction modulo powers of two, and are not a V-group. Every countable crowded zero-dimensional Hausdorff group acts continuously on some Tychonoff space with no equivariant embedding into a compact Hausdorff G-space.",
       "rank": 1149,
       "id": "TBE-OP-1149"
     },
@@ -47248,8 +47248,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(2) (p-adic case), p. 424",
-      "axioms_or_forcing_note": "ZFC open; simplest precompact metrizable test case for de Vries's compactification problem.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "No in ZFC. The statement quantifies over all primes and is refuted at p = 2.",
+      "status_notes": "The integers with the 2-adic topology are not a V-group, which refutes the statement for all primes. The general theorem used covers every countable crowded zero-dimensional Hausdorff group, so the same argument applies to each prime p; only p = 2 is written out.",
       "rank": 1550,
       "id": "TBE-OP-1550"
     },
@@ -58901,7 +58901,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.4, p. 424",
-      "axioms_or_forcing_note": "ZFC open; lies strictly between locally compact (yes, de Vries) and locally precompact (Question 2.3).",
+      "axioms_or_forcing_note": "ZFC open; lies strictly between locally compact (yes, de Vries) and locally precompact (no, Question 2.3, TBE-OP-1149).",
       "status_notes": "Open in ZFC.",
       "rank": 1962,
       "id": "TBE-OP-1962"
@@ -95744,7 +95744,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 3.3, p. 426",
-      "axioms_or_forcing_note": "ZFC. A negative answer would have shown that ℚ is not a V-group (Question 2.3(2), TBE-OP-0877). The affirmative answer leaves that question open.",
+      "axioms_or_forcing_note": "ZFC. A negative answer would have shown that ℚ is not a V-group (Question 2.3(2), TBE-OP-0877). The affirmative answer does not decide that question, which is settled negatively by a different construction.",
       "status_notes": "Affirmative in ZFC. Pass to the diagonal orbit space of ℝ × X and construct a separator with uniform control along orbits.",
       "rank": 3273,
       "id": "TBE-OP-3273"
