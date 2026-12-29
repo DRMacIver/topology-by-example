@@ -7,6 +7,7 @@ module
 
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+import TopologyByExample.OpenProblems.Resolved.Helpers.ContactColors
 public import TopologyByExample.Spaces.ConeDihedral.Properties
 public import TopologyByExample.Spaces.CosetTopologyGroup.Space
 public import TopologyByExample.Theorems.CompactOpenTranslates
@@ -76,86 +77,7 @@ open TopologyByExample.Spaces
 
 /-! ### Part 1: 4-color 2-way contact graph engine for countable group actions -/
 
-private def Legal (A : Finset (Fin 4)) : Prop :=
-  A.Nonempty ∧ ¬({0, 2} ⊆ A) ∧ ((1 : Fin 4) ∈ A ∨ A = {0} ∨ A = {2} ∨ A = {3})
-
-private def isContactSing (A : Finset (Fin 4)) : Prop :=
-  A = {0} ∨ A = {2}
-
-private def pick1 (A : Finset (Fin 4)) : Finset (Fin 4) :=
-  if A = {0} then {0}
-  else if A = {2} then {2}
-  else if A = {3} then {3}
-  else {1}
-
-private def meet2 (A B : Finset (Fin 4)) : Finset (Fin 4) :=
-  {1} ∪ (if A = {0} ∨ B = {0} then {0} else ∅) ∪
-        (if A = {2} ∨ B = {2} then {2} else ∅) ∪
-        (if A = {3} ∨ B = {3} then {3} else ∅)
-
-private theorem legal_sing0 : Legal {0} :=
-  ⟨⟨0, by decide⟩, by decide, Or.inr (Or.inl rfl)⟩
-
-private theorem legal_sing1 : Legal {1} :=
-  ⟨⟨1, by decide⟩, by decide, Or.inl (by decide)⟩
-
-private theorem legal_sing2 : Legal {2} :=
-  ⟨⟨2, by decide⟩, by decide, Or.inr (Or.inr (Or.inl rfl))⟩
-
-private theorem legal_sing3 : Legal {3} :=
-  ⟨⟨3, by decide⟩, by decide, Or.inr (Or.inr (Or.inr rfl))⟩
-
-private theorem pick1_legal (A : Finset (Fin 4)) : Legal (pick1 A) := by
-  unfold pick1
-  split_ifs
-  · exact legal_sing0
-  · exact legal_sing2
-  · exact legal_sing3
-  · exact legal_sing1
-
-private theorem pick1_subset {A : Finset (Fin 4)} (hA : Legal A) : pick1 A ⊆ A := by
-  unfold pick1
-  split_ifs with h0 h2 h3
-  · rw [h0]
-  · rw [h2]
-  · rw [h3]
-  · rcases hA.2.2 with h1 | rfl | rfl | rfl
-    · exact Finset.singleton_subset_iff.mpr h1
-    · exact (h0 rfl).elim
-    · exact (h2 rfl).elim
-    · exact (h3 rfl).elim
-
-private theorem zero_mem_pick1_iff (A : Finset (Fin 4)) : (0 : Fin 4) ∈ pick1 A ↔ A = {0} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A ↔ A = {2} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B := by
-  simp only [meet2, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
-      Finset.mem_insert, Finset.mem_union, true_or]
-
-private theorem not_isContactSing_meet2 (A B : Finset (Fin 4)) : ¬isContactSing (meet2 A B) := by
-  have h1 := one_mem_meet2 A B
-  rintro (h | h) <;> rw [h] at h1 <;> simp at h1
-
-private theorem zero_mem_meet2_iff (A B : Finset (Fin 4)) :
-    (0 : Fin 4) ∈ meet2 A B ↔ A = {0} ∨ B = {0} := by
-  unfold meet2; split_ifs <;> simp_all
-
-private theorem two_mem_meet2_iff (A B : Finset (Fin 4)) :
-    (2 : Fin 4) ∈ meet2 A B ↔ A = {2} ∨ B = {2} := by
-  unfold meet2; split_ifs <;> simp_all
-
-private theorem three_mem_meet2_iff (A B : Finset (Fin 4)) :
-    (3 : Fin 4) ∈ meet2 A B ↔ A = {3} ∨ B = {3} := by
-  unfold meet2; split_ifs <;> simp_all
-
-private theorem meet2_legal {A B : Finset (Fin 4)}
-    (hno : ¬((A = {0} ∨ B = {0}) ∧ (A = {2} ∨ B = {2}))) : Legal (meet2 A B) := by
-  refine ⟨⟨1, one_mem_meet2 A B⟩, fun hsub ↦ hno ?_, Or.inl (one_mem_meet2 A B)⟩
-  exact ⟨(zero_mem_meet2_iff A B).mp (hsub (by decide)),
-    (two_mem_meet2_iff A B).mp (hsub (by decide))⟩
+open TopologyByExample.OpenProblems.Solutions.ContactColors
 
 /-- Input data for the 2-way contact graph topology engine on a countable group action `G ↷ X`. -/
 private structure GraphActionData where
@@ -462,10 +384,7 @@ private theorem step_meet (H : GraphActionData) (st : H.State) {x y : H.X}
     rw [hval (t • z) (Finset.mem_image.mpr ⟨t, htT, rfl⟩), hnewVal_eq t htT]
 
 private def MatchDominates (c : H.X → Finset (Fin 4)) (z x : H.X) (T : Finset H.G) : Prop :=
-  ∀ u ∈ T, (1 : Fin 4) ∈ c (u • z) ∧
-    (c (u • x) = {0} → (0 : Fin 4) ∈ c (u • z)) ∧
-    (c (u • x) = {2} → (2 : Fin 4) ∈ c (u • z)) ∧
-    (c (u • x) = {3} → (3 : Fin 4) ∈ c (u • z))
+  ∀ u ∈ T, pick1 (c (u • x)) ⊆ c (u • z)
 
 private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T : Finset H.G)
     (hmatch : MatchDominates st.val z x T) :
@@ -476,8 +395,8 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
   classical
   let pre : Finset H.X := S.image (· • z) ∪ T.image (· • x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
-      Fin.isValue] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by
+    simpa only [MatchDominates, hval0] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, hdisj, hnoE, hinj, hedge⟩ := H.avoid_pt st0.dom U
   let P : Finset H.X := U.image (· • w)
@@ -514,12 +433,12 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
     · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
       simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
       exact st0.compat _ _ htx (by simp [h0]) (by simp [h2]) (Or.inl (Or.inl h0))
-    · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
+    · simp only [h1T, ↓reduceIte] at h0
       simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
-      exact st0.compat _ _ htz ((hmatch0 u₁ h1T).2.1 h0) (by simp [h2]) (Or.inr (Or.inr h2))
+      exact st0.compat _ _ htz (hmatch0 u₁ h1T h0) (by simp [h2]) (Or.inr (Or.inr h2))
     · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
-      simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
-      exact st0.compat _ _ htz (by simp [h0]) ((hmatch0 u₂ h2T).2.2.1 h2) (Or.inl (Or.inl h0))
+      simp only [h2T, ↓reduceIte] at h2
+      exact st0.compat _ _ htz (by simp [h0]) (hmatch0 u₂ h2T h2) (Or.inl (Or.inl h0))
     · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
       simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
       exact st0.compat _ _ htz (by simp [h0]) (by simp [h2]) (Or.inl (Or.inl h0))
@@ -543,12 +462,7 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
     rw [hsw]
     by_cases hsT : s ∈ T
     · simp only [hsT, ↓reduceIte]
-      unfold pick1
-      split_ifs with h0 h2 h3
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.1 h0)
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.2.1 h2)
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.2.2 h3)
-      · exact Finset.singleton_subset_iff.mpr (hmatch0 s hsT).1
+      exact hmatch0 s hsT
     · simp only [hsT, ↓reduceIte]
       exact pick1_subset (st0.legal _)
   · have htx0 : t • x ∈ st0.dom :=
@@ -1328,16 +1242,10 @@ private theorem coarse_touch2_iff {x y : H.X} (hxy : x ≠ y) :
     obtain ⟨z, hz⟩ := P.meet_wit x y T hedge
     have hmatchX : MatchDominates P.c z x T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet2 _ _,
-        fun h0 ↦ (zero_mem_meet2_iff _ _).mpr (Or.inl h0),
-        fun h2 ↦ (two_mem_meet2_iff _ _).mpr (Or.inl h2),
-        fun h3 ↦ (three_mem_meet2_iff _ _).mpr (Or.inl h3)⟩
+      exact pick1_subset_meet2_left _ _
     have hmatchY : MatchDominates P.c z y T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet2 _ _,
-        fun h0 ↦ (zero_mem_meet2_iff _ _).mpr (Or.inr h0),
-        fun h2 ↦ (two_mem_meet2_iff _ _).mpr (Or.inr h2),
-        fun h3 ↦ (three_mem_meet2_iff _ _).mpr (Or.inr h3)⟩
+      exact pick1_subset_meet2_right _ _
     refine ⟨z, ?_, ?_⟩
     · rw [mem_closure_iff]
       intro W hW hzW
