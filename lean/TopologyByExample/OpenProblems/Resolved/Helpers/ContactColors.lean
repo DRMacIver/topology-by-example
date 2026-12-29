@@ -19,7 +19,9 @@ The definitions and lemmas are adapted from the private copies in Evgenii Pavlov
 `HomeomorphismProfiles`, `HomeomorphismProfilesPart02`, `HomeomorphismProfilesPart03` and
 `HomeomorphismProfilesPart04`, written by Antigravity (Google's Gemini 4 Neon) working under
 their direction. The matching set is now stated as a union of selections, and its two
-containment lemmas replace separate membership tests in those files.
+containment lemmas replace separate membership tests in those files. The membership test for
+colour three is adapted from the private copies in their `HomeomorphismProfilesPart06Engine`,
+`HomeomorphismProfilesPart08` and `HomeomorphismProfilesPart09`, also written by Antigravity.
 
 This file was factored out and revised by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
@@ -67,16 +69,22 @@ theorem pick1_legal (A : Finset (Fin 4)) : Legal (pick1 A) := by
   · exact legal_sing3
   · exact legal_sing1
 
-theorem pick1_subset {A : Finset (Fin 4)} (hA : Legal A) : pick1 A ⊆ A := by
+/-- The selection rule works with either the graph or the hypergraph restriction
+on simultaneous colours. It needs only the alternatives for colour one. -/
+theorem pick1_subset_of_choice {A : Finset (Fin 4)}
+    (hA : 1 ∈ A ∨ A = {0} ∨ A = {2} ∨ A = {3}) : pick1 A ⊆ A := by
   unfold pick1; split_ifs with h0 h2 h3
   · rw [h0]
   · rw [h2]
   · rw [h3]
-  · rcases hA.2.2 with h1 | rfl | rfl | rfl
+  · rcases hA with h1 | rfl | rfl | rfl
     · exact Finset.singleton_subset_iff.mpr h1
     · exact (h0 rfl).elim
     · exact (h2 rfl).elim
     · exact (h3 rfl).elim
+
+theorem pick1_subset {A : Finset (Fin 4)} (hA : Legal A) : pick1 A ⊆ A :=
+  pick1_subset_of_choice hA.2.2
 
 theorem pick1_sing1 : pick1 {1} = {1} := by decide
 
@@ -84,6 +92,9 @@ theorem zero_mem_pick1_iff (A : Finset (Fin 4)) : (0 : Fin 4) ∈ pick1 A ↔ A 
   unfold pick1; split_ifs <;> simp_all
 
 theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A ↔ A = {2} := by
+  unfold pick1; split_ifs <;> simp_all
+
+theorem three_mem_pick1_iff (A : Finset (Fin 4)) : (3 : Fin 4) ∈ pick1 A ↔ A = {3} := by
   unfold pick1; split_ifs <;> simp_all
 
 theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B :=
