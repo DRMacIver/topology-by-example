@@ -67,6 +67,16 @@ theorem CoherentSpace.of_saturated_range [CoherentSpace Y] (hf : IsInducing f)
     exact CoherentSpace.isCompact_inter _ _ (hk.image hf.continuous) (sk.image hf hr)
       (hl.image hf.continuous) (sl.image hf hr)
 
+/-- Coherence descends along a continuous surjection whose compact sets have compact
+preimages. The map need not be closed. -/
+theorem CoherentSpace.of_surjective [CoherentSpace X] (hf : Continuous f)
+    (hs : Function.Surjective f) (hc : ∀ {K : Set Y}, IsCompact K → IsCompact (f ⁻¹' K)) :
+    CoherentSpace Y where
+  isCompact_inter K L hk sk hl sl := by
+    have h := CoherentSpace.isCompact_inter _ _ (hc hk) (sk.preimage hf) (hc hl) (sl.preimage hf)
+    rw [← preimage_inter] at h
+    simpa only [image_preimage_eq _ hs] using h.image hf
+
 /-- Well-filteredness passes to induced topologies with saturated range. -/
 theorem WellFilteredSpace.of_saturated_range [WellFilteredSpace Y] (hf : IsInducing f)
     (hr : IsSaturated (range f)) : WellFilteredSpace X where
