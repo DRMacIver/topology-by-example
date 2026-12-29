@@ -39,6 +39,29 @@ def _load_frontier_closure():
     return mod
 
 
+def test_four_condition_search_covers_each_possible_gap_in_one_group():
+    from itertools import combinations
+
+    groups = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/short.py"))["groups"]
+    properties = [f"p{i}" for i in range(36)]
+    names = [s + p for p in properties for s in ("", "~")]
+    # p0 through p4 each occur four times, their negations once.
+    # A property in the next word also has enough supporting profiles.
+    profiles = []
+    for i in range(5):
+        first = sum(1 << (2*j + (j == i)) for j in range(5))
+        first |= 1 << (10 + (i < 3))  # p5 occurs only twice
+        first |= 1 << 12  # no example of ~p6
+        profiles.append(dict(bits=dict(words=[first, 1 << (i == 0)])))
+    batches = list(groups(dict(prop_ids=properties, profiles=profiles), size=2))
+    allowed = set(properties[:5]) | {"~p5", "p32"}
+    assert {lit for anchors, _ in batches for lit in anchors} == allowed
+    for query in combinations(allowed, 4):
+        assert sum(bool(set(query) & set(a)) and set(query).isdisjoint(excluded)
+                   for a, excluded in batches) == 1
+    assert all({"p5", "p6", "~p32"} <= set(excluded) for _, excluded in batches)
+
+
 def test_release_reindexes_signed_pilots_and_preserves_model(tmp_path):
     script = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))
     kb = dict(fingerprint=script["RELEASE_KB"], properties=[

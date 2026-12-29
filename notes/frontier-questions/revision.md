@@ -1,0 +1,107 @@
+# Revising the Frontier Questions selection
+
+In the [first prerelease trial](https://github.com/DRMacIver/topology-by-example/blob/065cdcfc7b7d1d745c8bceaf2c7705445edca91f/notes/frontier-questions/audit.md)
+the model predicted that readers would leave 57.6% of the sample unanswered.
+They left 40 of 120 unanswered (33.3%). Predictions were too high in
+every fifth of the sample. The highest fifth still had 16 unanswered
+questions out of 24, compared with two in the lowest fifth.
+
+We used these observations to revise both the model and the search.
+The [validation protocol](validation.md) specifies the decision rule
+for a fresh sample. All pilots described here are for development. They
+use the same instructions and three new readers per 120 questions.
+The label is the response on the first attempt. Proof checking plays
+no part in forming it.
+
+## What generalised to different questions?
+
+We kept the [original model](model.md) as a starting point. The
+[first update](first-update.json) fitted a correction to the 120
+responses in the first trial. The [second](second-update.json) did
+the same on the pooled 240 responses from the first trial and pilot A.
+Both start from the same projected model. The four regularisation
+scales were 0.5, 0.2, 0.45 and 0.17.
+
+Pilot A sampled the five previous searches. We removed questions
+comparable by implication on the same space to a question in the first
+trial, chose the highest scoring representative of each remaining
+eligible component and ranked these by decreasing original score.
+The first five bands ended at ranks 3,000, 9,000, 18,000, 33,000 and
+62,000. We sampled 24 per band with seed `17732602`. The counts of
+UNSOLVED responses in that order were 16, 14, 11, 7 and 7.
+
+| Model on pilot A | Predicted unanswered | Observed | Brier score | ROC AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 64.2% | 45.8% | 0.259 | 0.683 |
+| First update | 42.4% | 45.8% | 0.254 | 0.646 |
+
+The correction improved the mean prediction but made the ordering
+worse. In particular, the lowest fifth under the correction had eight
+unanswered questions for a prediction of about two.
+
+We then examined [counts of examples](model.md#counting-examples).
+On the pooled 240 questions, leaving each of the six readers out of
+the fit in turn, adding the eight counts to a correction with scales
+0.5, 0.21, 0 and 0 gave a Brier score of 0.193 and an AUC of 0.759.
+These were exploratory comparisons. We had used these data to choose
+features, so testing generalisation required a further pilot.
+
+## Extending the search
+
+All 394 predicates are available for the new searches. The original
+pilots had used only 313. The search inputs are the
+[lists of signs](additional-anchors.sh) and the two corrections above.
+The following choices concern the order of search. The full tests for
+admission still apply.
+
+* For the first expansion we kept the 290 signs from the old vocabulary
+  that scored best on a combination of average original score and
+  frequency among high-scoring questions. We allowed both signs of
+  every additional predicate. We chose anchors that recurred in highly
+  ranked questions, avoiding the previous anchors and limiting the use
+  of any one property. We used 44 single signs, 248 pairs and 396 triples
+  to search at arities four, five and six respectively.
+* For the second expansion we scored partial assignments by the two
+  models available after pilot A. We favoured assignments with many
+  examples, including named examples, and combinations uncommon in the
+  first expansion. We used 300 pairs and 720 triples, with 439 signs
+  available in total. Of these anchors 273 pairs and 691 triples had
+  never occurred in the first 350,000 retained questions.
+
+| Expansion | Four signs | Five signs | Six signs | Distinct | After removing earlier lists | Retained |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| First | 140,294 | 781,998 | 596,912 | 1,519,204 | 1,486,831 | 350,000 |
+| Second | — | 323,888 | 241,951 | 565,839 | 565,673 | 111,200 |
+
+For each expansion we remove exact repeats from the five original
+searches and, for the second, from the first retained list. To rank
+these large sets cheaply, we approximate consequences by unit propagation.
+The first expansion uses the first update and the second expansion the
+second update. We round these preliminary probabilities to millionths to
+break near ties consistently. Ties favour fewer conditions, then fewer
+negations, then the lexicographically earlier signed codes. We keep at
+most one representative with a given set of propagated signs. We limit
+occurrences of a property and a pair of properties to 37,000 and 4,900 in
+the first expansion and to 34,000 and 4,000 in the second. A missed
+implication at this stage can let a question through to the exact tests.
+
+The two expansions share a construction sweep. The
+[commands](revised.sh) take the working directory of the five original
+searches as their first argument and a fresh directory as their second.
+
+### Three and four conditions
+
+We also [search without restricting the vocabulary](short.py). With four
+conditions, each sign needs at least three supporting profiles and at
+least one recording its opposite. Indeed, each of the three other
+deletions has a witness recording this sign. No two of these witnesses
+can coincide, since then a profile would supply all four signs.
+
+The search partitions the eligible signs by increasing frequency into
+groups of at most 32. For each group, take each sign as an anchor in
+turn and exclude all earlier groups. Every possible question belongs
+to the first group it meets. We take the union within a group since a
+question can meet it more than once.
+
+This note was written by Codex (OpenAI's AI model) working under the
+direction of David R. MacIver.
