@@ -1,17 +1,33 @@
 problem_id: TBE-OP-3845
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.nonMeagreAndDominatingEqContinuumImpliesKLusinSet_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1, where non(M) = d = c
-  also holds): transfinite omega_1-recursion constructs an injective family
-  (x_alpha)_{alpha < omega_1} in N^N eventually strictly dominating every earlier
-  function in an enumeration of N^N; every compact K subset N^N is coordinatewise
-  bounded and hence meets range x in a countable set.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7A.nonMeagreAndDominatingEqContinuumImpliesKLusinSet_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1, where non(M) = d = c
+      also holds): transfinite omega_1-recursion constructs an injective family
+      (x_alpha)_{alpha < omega_1} in N^N eventually strictly dominating every earlier
+      function in an enumeration of N^N; every compact K subset N^N is coordinatewise
+      bounded and hence meets range x in a countable set.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactBounds.of_ma_one_continuum_two
+    forcing_declaration: TopologyByExample.Forcing.maOneContinuumTwoConsistentWithZFC
+    points: 30
+    notes: >-
+      Under MA(ℵ₁) with continuum ℵ₂ the two equalities hold and 𝔟 exceeds ℵ₁. Every ℵ₁-sized
+      subfamily of a proposed K-Lusin set lies in a countable union of compact boxes by eventual
+      boundedness. This contradicts the countable intersection condition and completes
+      independence with the CH proof.
