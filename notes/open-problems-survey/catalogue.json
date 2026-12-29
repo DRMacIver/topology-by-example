@@ -22254,7 +22254,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 12, p. 391",
       "axioms_or_forcing_note": "ZFC open; consistent positive answer established by Dikranjan and Shakhmatov.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Consistently true, even with separability required. Necessity is proved in ZFC at all cardinalities and sufficiency in ZFC up to 𝔠. Sufficiency in ZFC through 2^𝔠 remains open here.",
       "rank": 668,
       "id": "TBE-OP-0668"
     },
@@ -47028,7 +47028,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 21(ii), p. 393",
       "axioms_or_forcing_note": "ZFC open; a consistent affirmative answer was proved by Dikranjan and Shakhmatov.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Consistently true in the same model as TBE-OP-0668. The cardinal bound and both algebraic conditions are necessary in ZFC. Sufficiency with separability in ZFC remains open here.",
       "rank": 1543,
       "id": "TBE-OP-1543"
     },
