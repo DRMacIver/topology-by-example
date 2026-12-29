@@ -54,14 +54,14 @@ Read from row to column. Y means implied, a number identifies a countermodel and
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 6 | 6 | 12 | 6 | 6 | 8 | 6 | 6 | 17 | 8 | 6 | 6 | 14 |
+| L | — | 6 | 6 | 6 | 6 | 6 | 8 | 8 | 6 | 17 | 8 | 6 | 6 | 13 |
 | N | 1 | — | 1 | 1 | 10 | 10 | 8 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| K | 19 | 15 | — | 12 | 13 | ? | 8 | 8 | 12 | 17 | 8 | 8 | 8 | 14 |
+| K | 19 | 14 | — | 14 | 12 | ? | 8 | 8 | 14 | 17 | 8 | 8 | 8 | 13 |
 | T | 3 | 4 | 3 | — | 4 | 4 | 8 | 3 | 4 | 3 | 3 | 3 | 3 | 3 |
-| A | 1 | 15 | 1 | 1 | — | ? | 16 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
+| A | 1 | 14 | 1 | 1 | — | ? | 15 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
 | B | 1 | 9 | 1 | 1 | 9 | — | 8 | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
 | J | 1 | 4 | 1 | 1 | 4 | 4 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| V | 1 | 5 | 1 | 1 | 5 | 5 | 12 | — | 1 | 1 | 1 | 1 | 1 | 2 |
+| V | 1 | 5 | 1 | 1 | 5 | 5 | 16 | — | 1 | 1 | 1 | 1 | 1 | 2 |
 | I | 3 | 9 | 3 | ? | 9 | 10 | ? | 3 | — | 3 | 3 | 3 | 3 | 3 |
 | Hp | 4 | 4 | 4 | 5 | 4 | 4 | 8 | 4 | 4 | — | 8 | 5 | 4 | 4 |
 | F | 4 | 4 | 4 | 5 | 4 | 4 | Y | 4 | 4 | Y | — | 5 | 4 | 4 |
@@ -78,17 +78,17 @@ Each string uses the column order above. A question mark leaves that property un
 | 3 | `-+-++++-+-----` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_ladder_points` |
 | 4 | `---+--+--+++--` | `TopologyByExample.Forcing.Capturing.exists_miller_tree_fanGuessing (realised_miller_power)` |
 | 5 | `------++-++--+` | `TopologyByExample.RandomAutomorphisms.exists_random_bounding_induced (realised_random_bounding)` |
-| 6 | `+--+--+--++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_free (realised_random_keeping_power)` |
+| 6 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
 | 7 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
 | 8 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
 | 9 | `---+-++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_normal_dense` |
 | 10 | `-+-+--+-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_gch_pointFamiliesFreeIn_capturingIn` |
 | 11 | `-----?+?-++-+-` | `TopologyByExample.Forcing.UniverseProfile.exists_laver_separation (realised_laver)` |
-| 12 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
-| 13 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
-| 14 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
-| 15 | `?-+-+++?-??-+?` | `TopologyByExample.Forcing.Tracked.exists_higher_noncompact` |
-| 16 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
+| 12 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
+| 13 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
+| 14 | `?-+-+++?-??-+?` | `TopologyByExample.Forcing.Tracked.exists_higher_noncompact` |
+| 15 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
+| 16 | `-+--??-+-----?` | `TopologyByExample.Forcing.Tall.exists_sigma_columns_nsv (realised_largeTowerNumber_tree)` |
 | 17 | `+++??????--?-?` | `TopologyByExample.Forcing.MarkedTree.exists_model` |
 | 18 | `-?--??-?----+?` | `TopologyByExample.LongHitting.exists_hitting_tower (realised_hechler_qset_tree)` |
 | 19 | `-?+???????????` | `TopologyByExample.Forcing.LabelCovers.exists_freeBlocksIn_labelsIn` |

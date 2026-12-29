@@ -21,6 +21,12 @@ to consider thin relations. These have only countable bounded sets,
 and arbitrarily large ordinals avoid the successors of any prescribed
 finite set.
 
+Two [variants](#keeping-a-small-bounding-number) give $L$ with
+$\mathfrak b=\aleph_1$ and either value of $\mathfrak s$ at
+$\mathfrak c=\aleph_2$. Both have $2^{\aleph_1}>\mathfrak c$,
+$\operatorname{cov}(\mathcal M)=\operatorname{non}(\mathcal M)=\mathfrak c$
+and no Souslin tree. The small bounding number now rules out $K$.
+
 ## One preparation for many relations
 
 Under CH there can still be more than $\aleph_2$ thin relations.
@@ -133,5 +139,83 @@ supplies the four principles $FP,SQ,TI,PP$. The
 [implications](../universe-theorems.yaml) give $A$ from $FP,SQ$,
 then $K$ from $A,TI$ and the large bounding number. The point family
 principle gives $N$. Thus $A,B,J,K,L,N$ hold in a single model.
+
+## Keeping a small bounding number
+
+The [two further iterations](../../../lean/TopologyByExample/Forcing/FreeBranches/SmallBounding.lean)
+use Filter Miller forcing and Cohen reals for $\mathfrak s=\aleph_2$,
+or the narrow set order at both kinds of real forcing stages for
+$\mathfrak s=\aleph_1$. The limit stages are unchanged. To preserve
+the small bounding number, and in the second case also the small
+splitting number, we verify the hypotheses of the
+[row preservation theorems](../../../lean/TopologyByExample/Forcing/ProperPreservation/Intervals.lean)
+for the combined forcing.
+
+Fix a relation on the natural numbers, thought of as a sequence
+of rows, and a second relation $r$. Given a name for a set meeting
+each row, use a table of pairs $(a,j)$ where condition $a$ forces
+membership of $j$. In each row the answers must be dense, so every
+condition extends to one giving an answer in that row. Seek a
+countable family of tests, each a set of natural numbers meeting
+every row. Suppose $H$ meets each test and contains $j$ whenever
+$i\in H$ and $i\,r\,j$. The answers with $j\in H$ should be predense.
+
+Work first in the second forcing. Write a condition as $(s,F)$,
+where $s$ is the finite free set and $F$ the finite family of bounded
+sets to be avoided. Take a [maximal antichain of answers](../../../lean/TopologyByExample/Forcing/FreeBranches/SmallAnswers.lean)
+for each row. There is a single countable ordinal $\delta$ above all
+the points in the stems and promised sets of those answers. Call any
+answer satisfying this restriction small. Every condition is compatible
+with a small answer in each row.
+
+[Cut down](../../../lean/TopologyByExample/Forcing/FreeBranches/Responses.lean)
+the stem to $s\cap\delta$ and add the set of predecessors of each
+discarded point to the promises. Each such set is bounded. A small
+answer compatible with the resulting condition is compatible with
+the original one. Indeed, its new points avoid the added predecessor
+sets, so they are unrelated to the discarded points. The discarded
+points themselves are above all the promises of the answer.
+
+There are only countably many possible restricted stems. Fix one
+and a length $w$ for the list of promises. Put $i$ in the test
+if, for every list of that length, there is a compatible small
+answer with value $j$ such that $i\,r\,j$. By the preceding reduction,
+these [tests suffice](../../../lean/TopologyByExample/Forcing/FreeBranches/Tests.lean)
+provided they meet every row.
+
+For this last step, suppose every list, of any finite length,
+allows a compatible small answer of some prescribed kind. Give
+each such answer a natural number as cost. For lists of length $w$
+the [cost needed is bounded](../../../lean/TopologyByExample/Forcing/FreeBranches/Bounds.lean).
+Otherwise, for each $n$ take a list allowing no such answer of
+cost below $n$. Take the [coordinatewise limits](../../../lean/TopologyByExample/Forcing/FreeBranches/Clusters.lean)
+along a nonprincipal ultrafilter on $\omega$. Each limit set is
+bounded since any finite subset occurs together in some term.
+An answer for the limits works for arbitrarily late lists, since
+its compatibility only requires finitely many new points to avoid
+the promises. This contradicts the choice of the lists.
+
+Apply this observation to [two kinds of rows](../../../lean/TopologyByExample/Forcing/FreeBranches/RowTests.lean).
+
+* For bounding alone, use the [directed rows](../../../lean/TopologyByExample/Forcing/ProperModels/Subgraphs.lean).
+  In a given row take the answer value as cost. A finite set of
+  values suffices. A common $r$-predecessor in the row passes the test.
+* For bounding and splitting together, row $m$ consists of
+  codes for $[l,k)$ with $l>m$ and colour zero or one. We allow
+  empty intervals. Refinement increases $l$ or decreases $k$ or
+  both, allowing equality, and preserves the colour.
+  For the fixed stem there is one colour available in every row
+  for every list. Otherwise combine two obstructing lists and take
+  the larger row index. Bound the right endpoint for that colour
+  as above. The interval starting at $m+1$ with the resulting
+  bound as right endpoint passes the test.
+
+Finally, in the [two-step forcing](../../../lean/TopologyByExample/Forcing/FreeBranches/TwoStep.lean),
+evaluate the table in the first extension. The tests there have a
+real code, hence a ground model code by countable closure. Below a
+suitable strengthening of the first coordinate this code works for
+the original table. By properness of the combined order these
+[local tests give row preservation](../../../lean/TopologyByExample/Forcing/FreeBranches/Preservation.lean).
+The final models again satisfy $L,A,B,J,N$.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

@@ -47,7 +47,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_canjar` | `-----++++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | − | N | ± | 288 | 0 |
 | `realised_qset_largeSplitting_tree` | `-----+++-----` | N | ± | N | N | − | ? | ± | ? | ? | N | N | − | N | ± | 224 | 0 |
 | `realised_qset_largeSplitting_noTree` | `-----+++---+-` | ± | ± | N | N | ± | + | ± | ? | ? | ? | N | − | N | ± | 896 | 0 |
-| `realised_bigFamilies_cohen_noTree_power` | `-+---++++--+-` | ? | ± | N | Y | ± | + | Y | N | ? | + | ± | − | N | + | 288 | 0 |
+| `realised_bigFamilies_cohen_noTree_power` | `-+---++++--+-` | + | ± | N | Y | ± | + | Y | N | ? | + | ± | − | N | + | 288 | 0 |
 | `realised_bigFamilies_cohen_noTree` | `-----++++--+-` | ± | ± | N | N | ± | + | Y | ? | ? | + | ± | − | N | ± | 576 | 0 |
 | `realised_filterMiller_power` | `-+---+-++----` | N | N | N | Y | N | ? | Y | N | ? | ± | ± | ± | N | ± | 48 | 0 |
 | `realised_filterMiller` | `-----+-++----` | N | − | N | N | − | ? | Y | ? | ? | ± | ± | ± | N | ± | 288 | 0 |
@@ -78,7 +78,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_noSouslin_narrow` | `--+--++++--+-` | ± | ± | N | N | ± | ± | Y | − | N | + | ± | − | N | ± | 288 | 0 |
 | `realised_qset_narrow_tree` | `--+--+++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | N | ± | 112 | 0 |
 | `realised_qset_narrow_noTree` | `--+--+++---+-` | ± | ± | N | N | ± | ± | ± | − | N | ? | N | − | N | ± | 448 | 0 |
-| `realised_narrow_noTree_power` | `-++--++++--+-` | ? | ± | N | Y | ± | + | Y | N | N | + | ± | − | N | + | 144 | 0 |
+| `realised_narrow_noTree_power` | `-++--++++--+-` | + | ± | N | Y | ± | + | Y | N | N | + | ± | − | N | + | 144 | 0 |
 | `realised_noSouslin_cohen_power` | `-++--++-+--+-` | N | ± | N | Y | ± | + | Y | N | N | ± | ± | − | N | + | 72 | 0 |
 | `realised_cohen_power` | `-++--++-+----` | N | N | N | Y | N | − | Y | N | N | ± | ± | − | N | ± | 24 | 1 |
 | `realised_cohen` | `--+--++-+----` | N | − | N | N | − | − | Y | ± | N | ± | ± | − | N | ± | 144 | 1 |

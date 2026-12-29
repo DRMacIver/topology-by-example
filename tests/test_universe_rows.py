@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 384, "+": 82, "+†": 2, "−": 194, "?": 153,
+        "Y": 108, "N": 491, "±": 384, "+": 84, "+†": 2, "−": 194, "?": 151,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
@@ -1191,8 +1191,16 @@ def test_signed_universe_table(tables):
     assert lean.close({"F": True})["Hp"]
     assert lean.close({"K": True, "L": True})["SZ"]
     assert lean.close({"K": True, "L": True, "X": True})["B"]
-    joint, = [m for name, m in lean.realised.items() if "FreeBranches.exists_joint (" in name]
-    assert all(joint[p] for p in ("X", "C2", "FB", "FP", "SQ", "TI", "PP", "K", "L", "A", "B", "J", "N"))
+    for model, small_s, small_b in (
+        ("exists_joint", False, False),
+        ("exists_filterMiller_joint", False, True),
+        ("exists_narrow_joint", True, True),
+    ):
+        joint, = [m for name, m in lean.realised.items() if f"FreeBranches.{model} (" in name]
+        assert all(joint[p] for p in ("X", "C2", "FB", "FP", "SQ", "TI", "PP", "L", "A", "B", "J", "N"))
+        assert joint["D"] is small_s
+        assert joint["Hu"] is not small_b
+        assert joint["K"] is not small_b
     assert lean.witness(lean.literals("X, L, ~K, ~B"))
     assert lean.count(lean.literals("D, K, L, T, ~B"), lean.properties) == 0
     assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
@@ -1201,12 +1209,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17333, "checked": 114, "paper": 87,
-        "excluded": 3675, "undetermined": 2191,
+        "lean": 17344, "checked": 111, "paper": 87,
+        "excluded": 3675, "undetermined": 2183,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 874
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 751
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 866
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 743
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1349,7 +1357,7 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 20, 3: 230}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 20, 3: 215}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
     assert Counter(len(eq.inputs) for eq in full) == {1: 2, 3: 2}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {

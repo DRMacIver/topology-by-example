@@ -16,8 +16,8 @@ The unit of the first question is one exact profile and one further property.
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
 | Independent | 384 | Two models of the same exact profile with opposite signs |
-| One sign known | 278 | One model, including two conditional positive witnesses |
-| Neither sign known | 153 | No witness recorded for either sign |
+| One sign known | 280 | One model, including two conditional positive witnesses |
+| Neither sign known | 151 | No witness recorded for either sign |
 
 All **983 of 1,414** settled questions have answers without a large
 cardinal assumption. Only two one-sided witnesses still need a
@@ -47,7 +47,10 @@ properties with variable values have answers. An additional
 [argument from countable spread](conditional.md#separability-and-countable-spread)
 gives $K ∧ L ⇒ B$ under $2^{\aleph_1}>\mathfrak c$, excluding 324
 assignments on the 27 properties. A [joint model](free-branches.md)
-satisfies all three hypotheses, with $A,J,N$ as well.
+satisfies all three hypotheses, with $A,J,N$ as well. Two
+[variants](free-branches.md#keeping-a-small-bounding-number) with
+$\mathfrak b=\aleph_1$ give $L,A,B,J,N$ and $¬K$ for
+`realised_bigFamilies_cohen_noTree_power` and `realised_narrow_noTree_power`.
 
 ## Reproduce the calculation
 
@@ -76,7 +79,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 105 interpretation claims, 341 signed
-rules and 1,076 joint model claims. Each record must use the same existential
+rules and 1,078 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
