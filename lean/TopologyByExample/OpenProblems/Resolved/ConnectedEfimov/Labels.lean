@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.CompactHausdorffCore
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Seed
 import TopologyByExample.Theorems.DiamondArrays
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A slowly varying label space
@@ -32,6 +33,8 @@ Deklan Webster.
 
 open Filter Topology Set Function TopologicalSpace
 open scoped Cardinal
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.ConnectedEfimov
 

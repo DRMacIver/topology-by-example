@@ -11,6 +11,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
 import TopologyByExample.Theorems.DiamondArrays
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A compactum without crowded zero-dimensional closed subsets
@@ -32,6 +33,8 @@ Deklan Webster.
 public section
 
 open Set Filter Topology TopologicalSpace
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.OpenProblems.Resolved.ConnectedFibres
 
