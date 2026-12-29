@@ -76,7 +76,7 @@ theorem projectCover_eq (hq : IsQuotientCoveringMap q N)
   exact ⟨a.right, Prod.ext rfl ((he a.right _).symm.trans (hq.map_smul a.left).symm)⟩
 
 /-- The regular covering of a flat bundle by the product of the covers. -/
-theorem extensionCover [ContinuousConstSMul Γ V] (hp : IsQuotientCoveringMap p Γ)
+theorem splitExtensionCover [ContinuousConstSMul Γ V] (hp : IsQuotientCoveringMap p Γ)
     (hq : IsQuotientCoveringMap q N) (he : ∀ (g : Γ) v, q (g • v) = g • q v) :
     letI := extensionAction (U := U) h
     IsQuotientCoveringMap (projectCover Γ (U := U) q) (N ⋊[φ] Γ) := by

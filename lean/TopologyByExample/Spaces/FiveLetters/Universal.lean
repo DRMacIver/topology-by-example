@@ -61,7 +61,7 @@ def universal : PathCover base × Tower → Space :=
   FlatBundle.projectCover BaseGroup fibreProj
 
 theorem universal_cover : IsQuotientCoveringMap universal Deck :=
-  FlatBundle.extensionCover compatible base_cover fibre_cover project_equivariant
+  FlatBundle.splitExtensionCover compatible base_cover fibre_cover project_equivariant
 
 theorem upstairs : ContractibleSpace (PathCover base × Tower) := by
   have := contractible_pathCover base
