@@ -75686,7 +75686,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8 (Nyikos), Problem 14, p. 155",
       "axioms_or_forcing_note": "Holds under CH; a yes answer gives a separable countably compact noncompact 2-manifold whenever b = aleph_1 (via Nyikos Example 6.7). Open.",
-      "status_notes": "The premise fails when 𝔟 differs from ℵ₁. A countermodel requires 𝔟 = ℵ₁ without the indicated tight gap. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
+      "status_notes": "Yes in ZFC. Already 𝔱 = ℵ₁ gives a capturing Hausdorff gap, which can be encoded by functions so that the resulting gap is tight and has no interpolating subset of ℕ × ℕ. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 2; not checked here.",
       "rank": 2560,
       "id": "TBE-OP-2560"
     },
@@ -111640,7 +111640,7 @@
       "source_id": "halbeisen-2025-combinatorial-set-theory",
       "locator": "Ch. 29, pp. 598-604",
       "axioms_or_forcing_note": "Halbeisen showed b = aleph_1 and d = c does not suffice, while b = c or cov(M) = c suffices; the intermediate threshold non(M) = d = c is open.",
-      "status_notes": "Surviving open problem. Formalization corrected on 2026-12-11 (issue #46). The intersections with σ-compact sets are countable.",
+      "status_notes": "Independent of ZFC. CH gives the required K-Lusin set. MA(ℵ₁) with continuum ℵ₂ gives both equalities while ruling out uncountable K-Lusin sets. The formulation corrected on 2026-12-11 (issue #46) requires countable intersections with σ-compact sets.",
       "rank": 3839,
       "id": "TBE-OP-3845"
     },
