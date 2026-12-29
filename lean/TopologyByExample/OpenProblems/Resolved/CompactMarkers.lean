@@ -8,7 +8,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.CompactSelection
 public import TopologyByExample.OpenProblems.Resolved.NestedPartition
-import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.BoundaryBumping
 import Mathlib.Topology.GDelta.MetrizableSpace
 import Mathlib.Tactic.Linarith
 
@@ -82,30 +82,6 @@ private theorem component_graph {A : Set K} (ha : IsClosed A) :
   rw [he]
   exact (hb.isCompact.image hp).isClosed
 
-omit [CompactSpace K] in
-private theorem bump {A C : Set K} (ha : IsClosed A) (hc : IsCompact C) (hp : IsPreconnected C)
-    {x : K} (hx : x ∈ C) {c : K} {r : ℝ} (h : dist x c < r)
-    (hout : ∃ y ∈ C, r < dist y c) (hs : C ∩ closedBall c r ⊆ A) :
-    ∃ y ∈ connectedComponentIn A x, r ≤ dist y c := by
-  have : CompactSpace C := isCompact_iff_compactSpace.mp hc
-  have : ConnectedSpace C := isConnected_iff_connectedSpace.mp ⟨⟨x, hx⟩, hp⟩
-  let U : Set C := Subtype.val ⁻¹' ball c r
-  have hu : IsOpen U := isOpen_ball.preimage continuous_subtypeVal
-  have hne : U ≠ univ := by
-    obtain ⟨y, hy, hy'⟩ := hout
-    intro he
-    have hmem : (⟨y, hy⟩ : C) ∈ U := he.symm ▸ mem_univ _
-    exact hy'.not_ge (mem_ball.mp hmem).le
-  have hx' : (⟨x, hx⟩ : C) ∈ closure U := subset_closure h
-  obtain ⟨z, hz, -, hn⟩ := DoubleMidset.boundary_bumping hu hne hx'
-  have hsub : Subtype.val '' closure U ⊆ A := by
-    rintro _ ⟨y, hy, rfl⟩
-    have hwa : U ⊆ (Subtype.val : C → K) ⁻¹' A :=
-      fun w hw ↦ hs ⟨w.property, ball_subset_closedBall hw⟩
-    exact (closure_minimal hwa (ha.preimage continuous_subtypeVal)) hy
-  exact ⟨z.val, connectedComponentIn_mono x hsub
-    (continuous_subtypeVal.continuousOn.mapsTo_connectedComponentIn hx' hz), le_of_not_gt hn⟩
-
 /-- One Gδ collection of markers for a given ball. -/
 theorem ball_markers (F : Reference K) {Z : Set K} (hz : IsClosed Z) (hn : NestedOn Z)
     (c : K) (r : ℝ) (hr0 : 0 < r) :
@@ -148,9 +124,11 @@ theorem ball_markers (F : Reference K) {Z : Set K} (hz : IsClosed Z) (hn : Neste
   · intro C hcz hc hp x hx he hxc hout
     have hxa : x ∈ A := ⟨hcz hx, mem_closedBall.mpr (by linarith)⟩
     have hx' : x ∈ connectedComponentIn A x := mem_connectedComponentIn hxa
-    obtain ⟨y, hy, hy'⟩ := bump ha hc hp hx (c := c) (r := r)
-      (by linarith) hout (fun _ h ↦ ⟨hcz h.1, h.2⟩)
-    have hdom : x ∈ domain R := ⟨y, hy, hy'⟩
+    obtain ⟨z, hz', hz''⟩ := hout
+    have hne : ¬ C ⊆ ball c r := fun hs ↦ hz''.not_ge (mem_ball.mp (hs hz')).le
+    obtain ⟨y, hy, hy'⟩ := hp.connectedComponentIn_sdiff_nonempty ha.isCompact isOpen_ball
+      (fun _ h ↦ ⟨hcz h.1, ball_subset_closedBall h.2⟩) hne ⟨hx, hxa⟩
+    have hdom : x ∈ domain R := ⟨y, hy, le_of_not_gt (mt mem_ball.mpr hy')⟩
     obtain ⟨hxt, hxt'⟩ := ht' x hdom
     have he' : F.f (t x) = x := (F.same isPreconnected_connectedComponentIn _ hxt _ hx').trans he
     have hsub : connectedComponentIn A x ⊆ C := by
@@ -158,7 +136,6 @@ theorem ball_markers (F : Reference K) {Z : Set K} (hz : IsClosed Z) (hn : Neste
         (component_graph ha).preimage (continuous_const.prodMk continuous_id)
       refine (hn _ C ((connectedComponentIn_subset _ _).trans inter_subset_left)
         hcz hcomp.isCompact hc isPreconnected_connectedComponentIn hp ⟨x, hx', hx⟩).resolve_right ?_
-      obtain ⟨z, hz', hz''⟩ := hout
       intro hs
       exact hz''.not_ge (mem_closedBall.mp (connectedComponentIn_subset _ _ (hs hz')).2)
     refine ⟨t x, hsub hxt, ⟨⟨t x, ?_, hxt'⟩, htc hxt⟩, ?_⟩
