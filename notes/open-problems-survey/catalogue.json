@@ -67139,9 +67139,9 @@
         "A. V. Arhangel'skii"
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
-      "locator": "Ch. 8 (Gruenhage), Problem 11.6(a), p. 217",
+      "locator": "Ch. 8 (Gruenhage), Problem 11.6, p. 217",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; the last remaining unresolved question on MOBI from Arhangel'skii's 1966 survey.",
+      "status_notes": "The source assumes that all spaces are regular and T₁, while the recorded class puts no separation requirement on intermediate spaces or fibres. For the recorded class a perfect image of the Alexandroff duplicate of Cantor space fails first countability. The question under the source’s convention is TBE-OP-0303; see TBE-OP-0616 and TBE-OP-0803 for the Hausdorff and T₁ classes. This example does not apply to them.",
       "rank": 2256,
       "id": "TBE-OP-2256"
     },
@@ -90590,13 +90590,13 @@
         "G. Gruenhage"
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
-      "locator": "Ch. 8 (Gruenhage), Problem 11.6(b), p. 217",
+      "locator": "Ch. 8 (Gruenhage), discussion of Problem 11.6, p. 217",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; every known MOBI space belongs to generation 2, yet no finite upper bound is proved.",
+      "status_notes": "The source assumes that all spaces are regular and T₁. With arbitrary intermediate spaces and compact fibres, the recorded class consists exactly of the first-countable spaces, and three maps suffice. The question under the source’s convention is TBE-OP-1035; see TBE-OP-1812 and TBE-OP-2217 for the Hausdorff and T₁ classes.",
       "rank": 3088,
       "id": "TBE-OP-3088",
       "difficulty": "D4",
-      "difficulty_reason": "Long-standing Arhangel'skii problem on MOBI: all known examples lie in generation 2, yet no finite upper bound is proved.",
+      "difficulty_reason": "Rated for the question under the source’s separation convention, where all known examples lie in generation 2 and no finite upper bound was known.",
       "bounty": 60
     },
     {

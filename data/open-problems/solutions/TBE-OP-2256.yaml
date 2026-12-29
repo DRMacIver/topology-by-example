@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2256
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnrestrictedMobi.op2256
+points: 60
+notes: >-
+  By the construction for TBE-OP-3088 the Alexandroff duplicate of Cantor space belongs to
+  this unrestricted class. Collapse its non-isolated copy to the point at infinity of the
+  one-point compactification of an uncountable discrete space. This perfect image fails
+  first countability. That perfect maps need not preserve first countability is classical
+  (compare Engelking, General Topology, Exercise 3.7.G(b)). The projection used to admit the
+  domain allows non-Hausdorff fibres. The source assumes that all spaces are regular and T₁.
+  The question under that convention is TBE-OP-0303, and TBE-OP-0616 and TBE-OP-0803 are its
+  Hausdorff and T₁ versions. This example answers none of them, since a compact Hausdorff
+  space with a point-countable base is metrizable.
