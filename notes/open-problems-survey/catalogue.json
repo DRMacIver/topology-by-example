@@ -22302,8 +22302,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.6, p. 424",
-      "axioms_or_forcing_note": "ZFC open; proved for coset spaces G/H (de Vries) and when X is Baire and G is omega-narrow (Uspenskij).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. Coset spaces G/H are G-Tychonoff (de Vries), as is X when X is Baire and G is omega-narrow (Uspenskij). Transitivity alone does not suffice: the orbit in the counterexample carries the subspace topology of a product, which is not the quotient topology.",
+      "status_notes": "Negative in ZFC. An orbit of a wreath product acting on a power contains the TBE-OP-0465 example, equivariantly along a continuous homomorphism, so it has no equivariant compactification.",
       "rank": 669,
       "id": "TBE-OP-0669"
     },
