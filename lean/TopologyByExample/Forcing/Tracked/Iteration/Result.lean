@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Tracked.Iteration.Preserve
 public import TopologyByExample.Forcing.Tracked.Iteration.Last
+import TopologyByExample.Forcing.NoNewReals.GCH
 import TopologyByExample.Forcing.Tracked.Points
 import TopologyByExample.Forcing.Tracked.Prepared
 
@@ -32,11 +33,11 @@ open CompactPoints.Cells (exists_pairBook)
 
 variable {M : CTM.{u}} {T : Space.{u}}
 
-/-- Keep the compactification and closure along the fibres while forcing
-both free sequence principles under CH. -/
-theorem exists_last (h : GCHIn M.carrier) (hT : T.Good M.carrier)
+/-- Keep GCH, the compactification and closure along the fibres while
+forcing both free sequence principles. -/
+theorem exists_last_gch (h : GCHIn M.carrier) (hT : T.Good M.carrier)
     (hc : T.Close M.carrier) (hl : T.Persists M.carrier) :
-    ∃ N : CTM.{u}, CHIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
+    ∃ N : CTM.{u}, GCHIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
       SeqCompactPointsFullIn N.carrier ∧ T.Good N.carrier ∧ T.Close N.carrier := by
   obtain ⟨b, hb, hbook⟩ := exists_pairBook h
   have ht := hT.toInternal
@@ -51,8 +52,19 @@ theorem exists_last (h : GCHIn M.carrier) (hT : T.Good M.carrier)
     exact prepared_joint A hch (hl.stage hp hno hG) (hclose _ _ _ hG) hl' hH hn
   obtain ⟨G, hG, -⟩ := exists_generic M
     (csIterPoset M (Schedule.iteration ht hb) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
-  obtain ⟨hch, hf, hs⟩ := Schedule.last ht hb (gchIn_implies_chIn h) hbook hready hG
-  exact ⟨M.extend _ hG, hch, hf, hs, hl.stage hp (Schedule.noNew ht hb _) hG,
+  have hch := gchIn_implies_chIn h
+  obtain ⟨-, hf, hs⟩ := Schedule.last ht hb hch hbook hready hG
+  have hg := (Schedule.noNew ht hb _).gchIn_of_small hG h
+    ((Schedule.pic ht hb).aleph2CC hch) (Schedule.small ht hb hch _ _)
+  exact ⟨M.extend _ hG, hg, hf, hs, hl.stage hp (Schedule.noNew ht hb _) hG,
     hclose _ _ _ hG⟩
+
+/-- Keep the compactification and closure along the fibres while forcing
+both free sequence principles under CH. -/
+theorem exists_last (h : GCHIn M.carrier) (hT : T.Good M.carrier)
+    (hc : T.Close M.carrier) (hl : T.Persists M.carrier) :
+    ∃ N : CTM.{u}, CHIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
+      SeqCompactPointsFullIn N.carrier ∧ T.Good N.carrier ∧ T.Close N.carrier :=
+  (exists_last_gch h hT hc hl).imp fun _ ⟨hg, hr⟩ ↦ ⟨gchIn_implies_chIn hg, hr⟩
 
 end TopologyByExample.Forcing.Tracked

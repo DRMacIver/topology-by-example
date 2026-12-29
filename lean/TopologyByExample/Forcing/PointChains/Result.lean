@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Forcing.PointChains.Iteration
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.NoNewReals.GCH
 import TopologyByExample.Forcing.PartitionForcing.Cardinals
 import TopologyByExample.Forcing.PointChains.Late
 
@@ -104,10 +105,10 @@ namespace TopologyByExample.Forcing.UniverseProfile
 
 open TransitiveModel PointProduct.Single
 
-/-- CH and Souslin's hypothesis are compatible with the principle that
+/-- GCH and Souslin's hypothesis are compatible with the principle that
 every point family has an uncountable free set. -/
-theorem exists_ch_pointFamiliesFreeIn :
-    ∃ N : CTM.{u}, (continuumHypothesis true).Holds N.carrier ∧
+theorem exists_gch_pointFamiliesFreeIn :
+    ∃ N : CTM.{u}, GCHIn N.carrier ∧ (continuumHypothesis true).Holds N.carrier ∧
       PointFamiliesFreeIn N.carrier := by
   obtain ⟨M, -, hg, -⟩ := exists_ctm_constructible.{u}
   obtain ⟨b, hb, hl⟩ := exists_listsNames hg
@@ -115,7 +116,18 @@ theorem exists_ch_pointFamiliesFreeIn :
     (csIterPoset M (iteration hb) (ZFSet.mem_insert _ _)) (ForcingPoset.one_mem_P _)
   have hch := gchIn_implies_chIn hg
   obtain ⟨hc, ht⟩ := last_model hb hch hG
-  exact ⟨_, holds_continuumHypothesis hc true (iff_of_true rfl ht), free hb hch hl hG⟩
+  have hg' := (noNew_iteration hb _).gchIn_of_small hG hg
+    ((pic hb).aleph2CC hch) (small_conditions hb hch _ _)
+  exact ⟨_, hg', holds_continuumHypothesis hc true (iff_of_true rfl ht), free hb hch hl hG⟩
+
+assert_standard_axioms exists_gch_pointFamiliesFreeIn
+
+/-- CH and Souslin's hypothesis are compatible with the principle that
+every point family has an uncountable free set. -/
+theorem exists_ch_pointFamiliesFreeIn :
+    ∃ N : CTM.{u}, (continuumHypothesis true).Holds N.carrier ∧
+      PointFamiliesFreeIn N.carrier :=
+  exists_gch_pointFamiliesFreeIn.imp fun _ h ↦ h.2
 
 assert_standard_axioms exists_ch_pointFamiliesFreeIn
 
