@@ -140,7 +140,13 @@ clauses. These tests can differ. A clause can rule out the conjunction
 even if the profile records none of the opposite signs. The independent
 release check repeats the stricter, explicit test.
 
-Two optional limits apply during selection, replacement and verification.
+The frequency limits apply during selection, replacement and verification.
+The property, pair and triple limits count occurrences regardless of sign.
+The `--face-cap` limit counts signed lists left after removing one condition.
+For example, a cap of one prevents two questions from differing in only
+one condition, even when the two conditions occupy different positions.
+
+Two further limits control repetition.
 `--distinct-property-sets` permits at most one question per set of
 properties, ignoring signs. With `--max-near-jaccard-pct 90`, the
 intersection of any two sets of near witnesses can have at most 90% as

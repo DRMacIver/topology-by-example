@@ -580,13 +580,16 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     subprocess.run([
         bin_path, "select", "--pool", pool_p, "--reserve", res_p, "--dag", dag_p,
         "--out", sel_p, "--target", "2", "--distinct-property-sets",
-        "--max-near-jaccard-pct", "95",
+        "--max-near-jaccard-pct", "95", "--triple-cap", "1", "--face-cap", "1",
     ], check=True)
     sel = json.loads(sel_p.read_text(encoding="utf-8"))
     assert sel["metrics"]["comparable_pairs"] == 0
     assert sel["config"]["distinct_property_sets"] is True
     assert sel["config"]["max_near_jaccard_pct"] == 95
     assert sel["metrics"]["property_set_count"] == 2
+    assert sel["config"]["triple_cap"] == 1
+    assert sel["metrics"]["max_triple_freq"] == 0  # Both selected questions are pairs.
+    assert sel["config"]["face_cap"] == sel["metrics"]["max_face_freq"] == 1
     assert sel["zero_shadow"] is True
     assert len(sel["items"]) == 2
     def run(*args, fail=False):
@@ -596,6 +599,14 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         return result.stderr
 
     graph = ["--pool", pool_p, "--reserve", res_p, "--dag", dag_p]
+    triples = tmp_path / "triples.json"
+    run("select", *graph, "--target", "2", "--min-arity", "3", "--triple-cap", "1",
+        "--face-cap", "1", "--distinct-property-sets", "--max-near-jaccard-pct", "95",
+        "--out", triples)
+    metrics = json.loads(triples.read_text())["metrics"]
+    assert metrics["selected"] == metrics["property_set_count"] == 2
+    assert metrics["max_triple_freq"] == metrics["max_face_freq"] == 1
+    run("verify-portfolio", *graph, "--portfolio", triples)
     assert "Jaccard cap" in run("select", *graph, "--max-near-jaccard-pct", "101",
                                 "--out", tmp_path / "invalid.json", fail=True)
     run("verify-portfolio", *graph, "--portfolio", sel_p)
@@ -640,6 +651,20 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
              f"{mined_p},{remine}", "--out-dir", unhit]
     assert "0 distinct operator outputs" in run(*sweep)
     assert "refusing to overwrite" in run(*sweep, fail=True)
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (shared / "kb.json").write_bytes(kb_p.read_bytes())
+    (shared / "pool.bin").write_bytes(pool_p.read_bytes())
+    batches = [("combined.bin", "unhit", mined_p), ("wide.bin", "unhit-wide", remine),
+               ("plus.bin", "unhit-plus", mined_p)]
+    for name, _, source in batches:
+        (shared / name).write_bytes(source.read_bytes())
+    cmd = ["bash", "notes/frontier-questions/search.sh", shared, "sweep-all"]
+    subprocess.run(cmd, cwd=REPO_ROOT, check=True)
+    again = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
+    assert again.returncode == 1 and "Refusing to overwrite" in again.stderr
+    for name, directory, source in batches:
+        assert (shared / directory / name).read_bytes() == (unhit / source.name).read_bytes()
     for original in (mined_p, remine):
         before, after = tmp_path / "before.bin", tmp_path / "after.bin"
         for source, dest in ((original, before), (unhit / original.name, after)):

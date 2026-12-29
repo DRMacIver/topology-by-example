@@ -6,6 +6,10 @@
 #   wide-mine wide-rank wide-combine wide-sweep wide-shortlist wide-screen
 #   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen merge dag
 # Insert first-width after screen to check the first graph separately.
+# To compute the same three shortlists with a single operator sweep, use
+#   inputs prepare mine rank combine wide-mine wide-rank wide-combine
+#   plus-mine plus-rank plus-combine sweep-all shortlist wide-shortlist plus-shortlist
+#   screen wide-screen plus-screen merge dag
 set -euo pipefail
 
 work=${1:?usage: bash notes/frontier-questions/search.sh WORK STAGE...}
@@ -83,6 +87,22 @@ for stage in "$@"; do
             # Share the entire sweep across all arities. There is no pair limit here.
             "$bin" sweep-mined "${inputs[@]}" --mined "$work/combined.bin" \
                 --out-dir "$work/unhit"
+            ;;
+        sweep-all)
+            # None of the three combinations depends on a previous sweep.
+            # Restore the separate paths used in the published hash lists.
+            for dest in unhit unhit-wide unhit-plus; do
+                if [[ -e "$work/$dest" || -L "$work/$dest" ]]; then
+                    echo "Refusing to overwrite $work/$dest" >&2
+                    exit 1
+                fi
+            done
+            "$bin" sweep-mined "${inputs[@]}" \
+                --mined "$work/combined.bin,$work/wide.bin,$work/plus.bin" \
+                --out-dir "$work/unhit"
+            mkdir "$work/unhit-wide" "$work/unhit-plus"
+            mv "$work/unhit/wide.bin" "$work/unhit-wide/"
+            mv "$work/unhit/plus.bin" "$work/unhit-plus/"
             ;;
         shortlist)
             "$bin" filter-mined "${pool[@]}" --mined "$work/unhit/combined.bin" \
