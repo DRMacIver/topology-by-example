@@ -1299,10 +1299,10 @@ def _check_marked_euler_split_main(real_content):
             replay_euler_split(engine, sample, sign)
         axis, (neutral, changed), inputs = replay_euler_split(
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
-        assert axis == "h-space" and inputs == 1183
-        # Finite dimension of the closed extension of the Sierpiński power
-        # makes one more term redundant on the changed side.
-        assert len(neutral) == 299 and len(changed) == 586
+        # The k-network product rules identify five previously distinct
+        # supplier profiles and remove one term from the neutral side.
+        assert axis == "h-space" and inputs == 1178
+        assert len(neutral) == 298 and len(changed) == 586
         assert "0" * 99 in neutral & changed
 
 

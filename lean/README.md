@@ -769,6 +769,16 @@ For definitions, examples and queries see the [guide to the properties](../notes
   lower bounds on the number of clauses and literal occurrences in
   a theory on finitely many properties. Both apply to the study of
   isolated points, clopen sets and real images.
+* `Theorems/SequenceKNetworks` tests families meeting compact sets
+  countably often on convergent sequences. `CountableProductNetworks`
+  applies the test to products. `KNetworkPiBase`, `LocalWeakNetworks`,
+  `PatchingKNetworks`, `MetaLindelofNetworks`, `CompactNetworkSelections`
+  and `FrechetNetworkCovers` treat local countability, π-bases and
+  covering properties. `KNetworkCharacter` proves countable character
+  for compact sets in first countable spaces with σ-locally finite
+  k-networks. `Spaces/RowwiseCofinite` gives a countable
+  Fréchet–Urysohn space with a countable k-network and uncountable
+  π-character.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
