@@ -14,6 +14,7 @@ public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+import TopologyByExample.Theorems.PuncturedProducts
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedHomeomorphismsPart02`
@@ -128,27 +129,6 @@ private theorem ptA_ne_ptB : ptA ≠ ptB := fun h ↦
   baseA_ne_baseB (congrArg (fun x : RS ↦ x.val.1) h)
 
 /-! ### 2. Connectedness of punctured `I × I` and `RigidSquare` -/
-
-private theorem preconnected_punctured_sq (p : I × I) : IsPreconnected ({p}ᶜ : Set (I × I)) := by
-  obtain ⟨a, ha⟩ : ∃ a : I, a ≠ p.1 := exists_ne p.1
-  obtain ⟨b, hb⟩ : ∃ b : I, b ≠ p.2 := exists_ne p.2
-  let col (x : I) : Set (I × I) := {x} ×ˢ univ
-  let row (y : I) : Set (I × I) := univ ×ˢ {y}
-  have hcol (x : I) : IsPreconnected (col x) := isPreconnected_singleton.prod isPreconnected_univ
-  have hrow (y : I) : IsPreconnected (row y) := isPreconnected_univ.prod isPreconnected_singleton
-  have hC {x : I} (hx : x ≠ p.1) : col x ⊆ ({p}ᶜ : Set (I × I)) := by
-    rintro z hz rfl
-    exact hx (mem_singleton_iff.1 hz.1).symm
-  have hR {y : I} (hy : y ≠ p.2) : row y ⊆ ({p}ᶜ : Set (I × I)) := by
-    rintro z hz rfl
-    exact hy (mem_singleton_iff.1 hz.2).symm
-  refine isPreconnected_of_forall (a, b) fun ⟨x, y⟩ hxy ↦ ?_
-  by_cases hx : x = p.1
-  · have hy : y ≠ p.2 := fun h ↦ hxy (Prod.ext hx h)
-    exact ⟨col a ∪ row y, union_subset (hC ha) (hR hy), Or.inl ⟨rfl, trivial⟩,
-      Or.inr ⟨trivial, rfl⟩, (hcol a).union (a, y) ⟨rfl, trivial⟩ ⟨trivial, rfl⟩ (hrow y)⟩
-  · exact ⟨row b ∪ col x, union_subset (hR hb) (hC hx), Or.inl ⟨trivial, rfl⟩,
-      Or.inr ⟨rfl, trivial⟩, (hrow b).union (x, b) ⟨trivial, rfl⟩ ⟨rfl, trivial⟩ (hcol x)⟩
 
 private theorem exists_ne_two_unitInterval (u v : I) : ∃ w : I, w ≠ u ∧ w ≠ v := by
   have hinf : (univ : Set I).Infinite := fun hfin ↦ by
@@ -441,7 +421,7 @@ private theorem exists_preconnected_pair_avoiding (z : RS) (hzA : z ≠ ptA) (hz
     ∃ S : Set RS, IsPreconnected S ∧ ptA ∈ S ∧ ptB ∈ S ∧ z ∉ S := by
   by_cases hz0 : z.val.2 = 0
   · refine ⟨RigidAttachment.baseIncl '' ({z.val.1}ᶜ : Set (I × I)),
-      (preconnected_punctured_sq z.val.1).image _
+      (isPreconnected_compl_singleton_prod z.val.1).image _
         RigidAttachment.isClosedEmbedding_baseIncl.continuous.continuousOn, ?_, ?_, ?_⟩
     · refine ⟨baseA, fun h ↦ hzA (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · refine ⟨baseB, fun h ↦ hzB (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩

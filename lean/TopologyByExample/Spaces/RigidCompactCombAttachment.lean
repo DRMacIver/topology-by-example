@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.RigidAttachments
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PuncturedProducts
 
 /-!
 # A rigid compact contractible space which is not locally connected
@@ -29,27 +30,8 @@ namespace TopologyByExample.Spaces.RigidCompactCombAttachment
 /-- No point cuts the product of two nontrivial preconnected spaces. -/
 theorem preconnected_punctured_product {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [PreconnectedSpace X] [PreconnectedSpace Y] [Nontrivial X] [Nontrivial Y] (p : X × Y) :
-    IsPreconnected ({p}ᶜ : Set (X × Y)) := by
-  obtain ⟨a, ha⟩ := exists_ne p.1
-  obtain ⟨b, hb⟩ := exists_ne p.2
-  let col (x : X) : Set (X × Y) := {x} ×ˢ univ
-  let row (y : Y) : Set (X × Y) := univ ×ˢ {y}
-  have hcol (x : X) : IsPreconnected (col x) := isPreconnected_singleton.prod isPreconnected_univ
-  have hrow (y : Y) : IsPreconnected (row y) := isPreconnected_univ.prod isPreconnected_singleton
-  have hC {x} (hx : x ≠ p.1) : col x ⊆ {p}ᶜ := by
-    rintro z hz rfl
-    exact hx (mem_singleton_iff.1 hz.1).symm
-  have hR {y} (hy : y ≠ p.2) : row y ⊆ {p}ᶜ := by
-    rintro z hz rfl
-    exact hy (mem_singleton_iff.1 hz.2).symm
-  apply isPreconnected_of_forall (a, b)
-  rintro ⟨x, y⟩ hxy
-  by_cases hx : x = p.1
-  · have hy : y ≠ p.2 := fun h ↦ hxy (Prod.ext hx h)
-    refine ⟨col a ∪ row y, union_subset (hC ha) (hR hy), Or.inl ⟨rfl, trivial⟩,
-      Or.inr ⟨trivial, rfl⟩, (hcol a).union (a, y) ⟨rfl, trivial⟩ ⟨trivial, rfl⟩ (hrow y)⟩
-  · refine ⟨row b ∪ col x, union_subset (hR hb) (hC hx), Or.inl ⟨trivial, rfl⟩,
-      Or.inr ⟨rfl, trivial⟩, (hrow b).union (x, b) ⟨trivial, rfl⟩ ⟨rfl, trivial⟩ (hcol x)⟩
+    IsPreconnected ({p}ᶜ : Set (X × Y)) :=
+  isPreconnected_compl_singleton_prod p
 
 /-- An infinite separable Hausdorff space has an injective dense sequence. -/
 private theorem dense_injection (X : Type*) [TopologicalSpace X] [SeparableSpace X]
