@@ -164,6 +164,18 @@ def overlaps(prior, candidates):
     return sorted(set(shared)), len(shared)
 
 
+def additional_rows(binary, files):
+    """Read every distinct question in additional shortlists, without sampling."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = Path(tmp) / "questions.json"
+        subprocess.run([
+            binary, "sample-mined", "--mined", ",".join(map(str, files)),
+            "--per-file", "10000000", "--seed", "1773",
+            "--out", Path(tmp) / "merged.bin", "--queries-out", path,
+        ], check=True)
+        return json.loads(path.read_bytes())
+
+
 def check_archive(pool, rows, earlier):
     """Recompute the overlap without the shortlist index or the Rust solver."""
     from crosscheck import closure, dimacs, implication_masks
@@ -200,8 +212,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path)
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
-    parser.add_argument("--archive", type=Path,
-                        help="report overlap for this tarball instead of rebuilding the shortlist index")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--archive", type=Path,
+                      help="report overlap for this tarball instead of rebuilding the shortlist index")
+    mode.add_argument("--additional", type=Path, nargs="+", metavar="SHORTLIST",
+                      help="extend the original repeat index with matches from these shortlists")
     args = parser.parse_args()
     work = args.work
     kb = json.loads((work / "kb.json").read_bytes())
@@ -218,6 +233,8 @@ def main():
         pool = json.loads((work / "pool.json").read_bytes())
         if pool["kb_fingerprint"] != RELEASE_KB or pool["prop_ids"] != [p["id"] for p in kb["properties"]]:
             raise ValueError("unexpected release pool")
+    elif args.additional:
+        rows = additional_rows(args.binary, args.additional)
     else:
         rows = shortlist(work, args.binary)
     earlier = historical(codes)
@@ -228,8 +245,14 @@ def main():
     else:
         matches, count = overlaps(closures(work, args.binary, earlier), closures(work, args.binary, rows))
         distinct = len(matches)
+        name = "previous.json"
+        if args.additional:
+            original = json.loads((HERE / name).read_bytes())
+            matches = sorted(set(matches) | set(map(tuple, original)))
+            name = "revision-previous.json"
+            print(f"Combined index has {len(matches)} earlier questions.")
         lines = ",\n".join("  " + json.dumps(row) for row in matches)
-        (work / "previous.json").write_text("[\n" + lines + "\n]\n")
+        (work / name).write_text("[\n" + lines + "\n]\n")
     print(f"Of {len(rows)} questions, {exact} repeat an earlier list of signed conditions. "
           f"Including equivalent formulations, {count} share a satisfiable closure with an earlier question. "
           f"These account for {distinct} distinct closures.")

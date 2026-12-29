@@ -315,16 +315,21 @@ def maximum_shared(queries, pool, groups):
     return count
 
 
-def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=False, previous=None):
+def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=False,
+                  previous=None, revision=None):
     """Use the unpacked archive and rebuilt pool, without any screening files."""
     ids = pool["prop_ids"]
-    model = read(work / "scoring.json")
+    model_path = work / "scoring.json"
     policy = work / ("extended-exclusions.json" if long_targets else "exclusions.json")
-    if previous is not None:
+    if revision is not None:
+        model_path = Path(__file__).with_name("revised-model.json")
+        policy = revision / "policy.json"
+    elif previous is not None:
         policy = work / "history-exclusions.json"
+    model = read(model_path)
     scores = json.loads(subprocess.check_output([
         binary, "score-release", "--dir", bundle, "--pool", work / "pool.bin",
-        "--model-json", work / "scoring.json", "--holdout", policy,
+        "--model-json", model_path, "--holdout", policy,
     ]))
     codes = {prefix + pid: 2 * i + sign for i, pid in enumerate(ids)
              for sign, prefix in enumerate(("", "~"))}
@@ -381,6 +386,10 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
         raise ValueError("repeated property set ignoring signs")
     similarity = maximum_jaccard(near)
     bucket = largest_bucket(near, len(pool["profiles"]), 1773)
+    if (max(frequencies.values()) > 900 or max(pairs.values()) > 120
+            or max(triples.values()) > 44 or max(faces.values()) > 10
+            or similarity > Fraction(9, 10) or bucket > 125):
+        raise ValueError("release exceeds a diversity cap")
     print(f"{len(property_sets)} distinct property sets ignoring signs. "
           f"Maximum near-witness Jaccard similarity {similarity}, largest MinHash bucket {bucket}.")
     pairs_in_conflict, groups = sharing_groups(closures)
@@ -436,6 +445,29 @@ def check_previous(work, solver):
     return set(results)
 
 
+def check_revision(work, revision, solver, inputs):
+    """Check both kinds of exclusion independently of the Rust solver and policy writer."""
+    expected = read(work / "extended-exclusions.json")
+    checked = []
+    for name, source in [("development", "development.json"), ("repeats", "revision-previous.json")]:
+        rows = read(inputs / source)
+        if not rows or read(revision / f"{name}.json") != rows:
+            raise ValueError(f"{name} targets mismatch")
+        results = [closure(solver, q) for q in rows]
+        if (None in results or len(set(results)) != len(rows)
+                or list(map(list, results)) != read(revision / f"{name}-closures.json")):
+            raise ValueError(f"{name} closure mismatch")
+        if name == "development":
+            expected["incomparable_to"].extend(rows)
+        else:
+            expected["exclude_equivalent"] = rows
+        checked.append(set(results))
+        print(f"Checked {len(rows)} distinct satisfiable closures for {name}.", flush=True)
+    if read(revision / "policy.json") != expected:
+        raise ValueError("revision exclusions mismatch")
+    return checked
+
+
 def compare_library(kb, pool, solver, glossary, questions):
     """Compare direct witnesses, Boolean contradictions and the remaining profile tests."""
     ids = pool["prop_ids"]
@@ -487,12 +519,15 @@ def main():
                       help="compare a release tarball with this library instead of replaying selection")
     parser.add_argument("--long-targets", action="store_true",
                         help="include catalogue targets with more than six conditions in the replay")
-    parser.add_argument("--history", action="store_true",
+    policy = parser.add_mutually_exclusive_group()
+    policy.add_argument("--history", action="store_true",
                         help="also check the longer targets and reject historical repeats")
+    policy.add_argument("--revision", type=Path, metavar="DIR",
+                        help="also check the development set and historical repeats for the revised dataset")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
-    if args.compare and (args.long_targets or args.history):
-        parser.error("--long-targets and --history require a replay on the pinned library")
+    if args.compare and (args.long_targets or args.history or args.revision):
+        parser.error("exclusion checks require a replay on the pinned library")
     work = args.work
     pool = read(work / "pool.json")
     if (not pool["zero_shadow"] or pool["shadow_rule_ids"] or pool["shadow_space_ids"]
@@ -522,11 +557,15 @@ def main():
         if pool["kb_fingerprint"] != read(work / "scoring.json")["kb_fingerprint"]:
             raise ValueError("wrong scoring library")
         check_pilot_inputs(work, pool["prop_ids"], Path(__file__).resolve().parent)
-        valid = check_exclusions(work, pool, solver, long_targets=args.long_targets or args.history)
+        extended = args.long_targets or args.history or args.revision is not None
+        valid = check_exclusions(work, pool, solver, long_targets=extended)
         previous = check_previous(work, solver) if args.history else None
+        if args.revision:
+            development, previous = check_revision(work, args.revision, solver, Path(__file__).resolve().parent)
+            valid.update(development)
         if args.bundle:
             check_release(work, args.bundle, args.binary, pool, solver, valid,
-                          long_targets=args.long_targets, previous=previous)
+                          long_targets=extended, previous=previous, revision=args.revision)
 
 
 if __name__ == "__main__":

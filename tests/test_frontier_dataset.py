@@ -290,6 +290,52 @@ def test_history_replay_checks_both_groups_and_keeps_their_rules_distinct(tmp_pa
             replay(tmp_path, solver)
 
 
+def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path, monkeypatch):
+    from pysat.solvers import Cadical195
+
+    src = REPO_ROOT / "notes/frontier-questions"
+    prepare = runpy.run_path(str(src / "prepare.py"))["revised_policy"]
+    replay = runpy.run_path(str(src / "crosscheck.py"))["check_revision"]
+    base, new = tmp_path / "base", tmp_path / "new"
+    base.mkdir()
+    pool = dict(kb_fingerprint="test", prop_ids=list("abcde"))
+    model = dict(kb_fingerprint="test", count_properties=pool["prop_ids"], sample_size=1)
+    earlier = [[3, 5], [6, 8]]
+    pilot = [[0, 4, 7]]
+    for name, data in {
+        "revised-model": model, "previous": earlier[:1], "revision-previous": earlier, "development": pilot,
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    (base / "extended-exclusions.json").write_text(json.dumps(dict(incomparable_to=[[1, 9]])))
+
+    def dump(cmd, *, check):
+        assert check and cmd[1] == "dump-closures"
+        rows = json.loads(cmd[cmd.index("--queries") + 1].read_bytes())
+        consequences = [[0, 2, 4, 7]] if rows == pilot else [[1, 3, 5], [6, 8]]
+        cmd[cmd.index("--out") + 1].write_text(json.dumps(consequences))
+
+    monkeypatch.setattr(subprocess, "run", dump)
+    prepare(base, new, "solver", pool, tmp_path)
+    policy = new / "policy.json"
+    expected = dict(incomparable_to=[[1, 9], *pilot], exclude_equivalent=earlier)
+    assert json.loads(policy.read_bytes()) == expected
+    with Cadical195(bootstrap_with=[[-1, 2], [5, -5]]) as solver:
+        assert replay(base, new, solver, tmp_path) == [{(0, 2, 4, 7)}, {(1, 3, 5), (6, 8)}]
+        for bad in (dict(expected, incomparable_to=pilot), dict(expected, exclude_equivalent=[]),
+                    dict(incomparable_to=[[1, 9]], exclude_equivalent=earlier + pilot)):
+            policy.write_text(json.dumps(bad))
+            with pytest.raises(ValueError, match="revision exclusions"):
+                replay(base, new, solver, tmp_path)
+        policy.write_text(json.dumps(expected))
+        (new / "development-closures.json").write_text(json.dumps(pilot))
+        with pytest.raises(ValueError, match="development closure"):
+            replay(base, new, solver, tmp_path)
+    for invalid in ([], [[0, 1, 2]], [[0, 2, 10]], [[0, 2, 3.0]], [[4, 3, 0]]):
+        (tmp_path / "development.json").write_text(json.dumps(invalid))
+        with pytest.raises(ValueError, match="development"):
+            prepare(base, new, "solver", pool, tmp_path)
+
+
 def test_near_witness_similarity_checks_every_relevant_pair():
     from fractions import Fraction
 
