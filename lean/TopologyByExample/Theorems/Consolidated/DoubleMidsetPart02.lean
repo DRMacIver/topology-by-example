@@ -16,6 +16,8 @@ Consolidated from 9 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The sign stability arguments were refactored by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 -- Source: DoubleMidset/Branch.lean
@@ -2898,11 +2900,9 @@ theorem continuousOn_of_unique_zero {X : Type*} [TopologicalSpace X] {F : X → 
 
 theorem neg_of_signs {a b c d : ℝ} (h1 : 0 < a * c) (h2 : 0 < b * d) (h3 : c * d < 0) :
     a * b < 0 := by
-  by_contra h
-  push Not at h
-  have : 0 < (a * c) * (b * d) := mul_pos h1 h2
-  rw [show (a * c) * (b * d) = (a * b) * (c * d) by ring] at this
-  exact absurd this (not_lt.2 (mul_nonpos_of_nonneg_of_nonpos h h3.le))
+  refine lt_of_not_ge fun h => (mul_pos h1 h2).not_ge ?_
+  rw [mul_mul_mul_comm]
+  exact mul_nonpos_of_nonneg_of_nonpos h h3.le
 
 end Generic
 
@@ -3496,6 +3496,15 @@ theorem prop_6_5 (hDMP : HasDMP T) {U V : Set T} (hUV : IsOddBox U V) :
   exact (lemma_6_2 hT h2 hI).2.1.1 c' r'
     ((hIsub.trans ((image_mono hsS).trans hγU)).trans (subset_union_left.trans hc'))
 
+omit [CompactSpace T] [ConnectedSpace T] [LocallyConnectedSpace T] [Nontrivial T] hT in
+/-- Signs at finitely many points persist for nearby sites. -/
+theorem sign_persist {F : Set T} (hF : F.Finite) {a b : T} (h : ∀ u ∈ F, sgnf a b u ≠ 0) :
+    ∀ᶠ p : T × T in 𝓝 (a, b), ∀ u ∈ F, 0 < sgnf p.1 p.2 u * sgnf a b u := by
+  refine (eventually_all_finite hF).2 fun u hu => ?_
+  have hc : Continuous fun p : T × T => sgnf p.1 p.2 u * sgnf a b u :=
+    (continuous_sgnf_param continuous_fst continuous_snd continuous_const).mul continuous_const
+  exact hc.continuousAt.eventually (lt_mem_nhds (mul_self_pos.2 (h u hu)))
+
 /-- Strictness and `N` are locally constant. -/
 theorem strict_nhds {a b : T} (h : IsStrictPair a b) :
     {p : T × T | IsStrictPair p.1 p.2 ∧ oddCount p.1 p.2 = oddCount a b} ∈ 𝓝 (a, b) := by
@@ -3504,24 +3513,15 @@ theorem strict_nhds {a b : T} (h : IsStrictPair a b) :
       ∀ u ∈ vertices T, 0 < sgnf p.1 p.2 u * sgnf a b u := by
     have hne : ∀ᶠ p : T × T in 𝓝 (a, b), p.1 ≠ p.2 :=
       (isOpen_ne_fun continuous_fst continuous_snd).mem_nhds h.1
-    refine hne.and ?_
-    refine (eventually_all_finite hfin).2 fun u hu => ?_
-    have hc : Continuous fun p : T × T => sgnf p.1 p.2 u * sgnf a b u :=
-      (continuous_sgnf_param continuous_fst continuous_snd continuous_const).mul continuous_const
-    exact (isOpen_lt continuous_const hc).mem_nhds (mul_self_pos.2 (h.2 u hu))
+    exact hne.and (sign_persist hfin h.2)
   filter_upwards [hev] with p hp
-  refine ⟨⟨hp.1, fun u hu e => by
-      have := hp.2 u hu; rw [e, zero_mul] at this; exact lt_irrefl _ this⟩,
-    ?_⟩
+  refine ⟨⟨hp.1, fun u hu => left_ne_zero_of_mul (hp.2 u hu).ne'⟩, ?_⟩
   unfold oddCount
   congr 1
   ext u
   simp only [mem_ofPred_eq]
   refine and_congr_right fun hu => ?_
-  have := hp.2 u hu.1
-  constructor
-  · intro hl; by_contra hn; push Not at hn; nlinarith
-  · intro hl; by_contra hn; push Not at hn; nlinarith
+  exact neg_iff_neg_of_mul_pos (hp.2 u hu.1)
 
 /-- **Corollary 6.7.** Let `(a, b)` be a strict pair of edge points with `N(a, b)` odd. Then there
 are a unique `c ∈ T`, a radius `r > 0`, and open arcs `U ∋ a` and `V ∋ b` in open edges with
