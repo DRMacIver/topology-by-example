@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3180
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileScatteredFrechet.op3180
+points: 60
+notes: >-
+  The scattered Tychonoff space constructed for TBE-OP-3179 has no dense Fréchet–Urysohn
+  subspace in its pointwise function space. It is even pseudocompact. The argument does not
+  settle the countably compact case TBE-OP-3142.

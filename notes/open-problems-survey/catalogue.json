@@ -93117,7 +93117,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 73, p. 45",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Answered negatively in ZFC by a three-level scattered pseudocompact Tychonoff space. The countably compact case (TBE-OP-3142) is not settled by it. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3179,
       "id": "TBE-OP-3179"
     },
@@ -93144,7 +93144,7 @@
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 72, p. 45",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "status_notes": "Answered negatively in ZFC by the pseudocompact example of TBE-OP-3179. The countably compact case (TBE-OP-3142) is not settled by it. Surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
       "rank": 3180,
       "id": "TBE-OP-3180"
     },
