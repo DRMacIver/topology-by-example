@@ -54942,7 +54942,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31",
       "axioms_or_forcing_note": "ZFC problem; holds under CH or if the space is meta-Lindelof or collectionwise Hausdorff.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31).",
+      "status_notes": "Affirmative under CH. The ZFC question remains open. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31).",
       "rank": 1823,
       "id": "TBE-OP-1823"
     },
@@ -101092,8 +101092,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31",
-      "axioms_or_forcing_note": "ZFC cardinal-invariant problem on symmetrizable squares.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31).",
+      "axioms_or_forcing_note": "The consistency proof uses the continuum hypothesis.",
+      "status_notes": "Affirmative under CH. The ZFC question remains open. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31).",
       "rank": 3464,
       "id": "TBE-OP-3464"
     },
@@ -133393,8 +133393,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 18(2), p. 31",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Symmetrizability is notoriously fragile under products.",
+      "axioms_or_forcing_note": "The consistency proof uses the continuum hypothesis.",
+      "status_notes": "Affirmative under CH via a closed copy of Arens’ space. The ZFC question remains open.",
       "rank": 4613,
       "id": "TBE-OP-4638"
     },

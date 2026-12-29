@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1823
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ArensCopies.op1823
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a regular T₁ symmetrizable space failing first countability contains a closed
+  copy of Arens’ space. The catalogue records the CH case. This proof constructs a closed
+  copy of Arens’ space by cutting initial segments off rows of a two-level sequential
+  configuration. The ZFC question remains open.
