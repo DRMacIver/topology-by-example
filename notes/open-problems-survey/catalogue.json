@@ -55606,7 +55606,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 14 (after Theorem 14.2), p. 487",
       "axioms_or_forcing_note": "ZFC question; provably almost min(c, aleph_2)-resolvable in ZFC.",
-      "status_notes": "Juhász, Soukup, and Szentmiklóssy proved almost min(2^{aleph_0}, aleph_2)-resolvability; full almost c-resolvability remains open.",
+      "status_notes": "Half solved. The answer is yes under CH, formalised here. Juhász, Soukup and Szentmiklóssy (Israel J. Math. 166 (2008), 1–16) proved in Theorem 2.5 that every crowded monotonically normal space is almost min(2^{aleph_0}, aleph_2)-resolvable, and asked for almost c-resolvability in Problem 3.19(3). Whether ZFC proves it is not settled here; a counterexample would need c ≥ aleph_3.",
       "rank": 1846,
       "id": "TBE-OP-1846",
       "difficulty": "D4",
