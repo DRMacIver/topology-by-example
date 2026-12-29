@@ -335918,7 +335918,7 @@
       "source_id": "porter-woods-1988-extensions-absolutes",
       "locator": "Sec. 8.4, p. 660; Ch. 9 Problem 9K(4) Notes, p. 761",
       "axioms_or_forcing_note": "The definition of z-irreducible is stated from the description of Problem 9K of the source.",
-      "status_notes": "No answer is recorded here. Follow-up to TBE-OP-3415, which was settled in a form that differs from this question.",
+      "status_notes": "Yes in ZFC. The lift is obtained by intersecting closed subsets of each compact fibre. Follow-up to TBE-OP-3415, which was settled in a form that differs from this question.",
       "rank": 11702,
       "id": "TBE-OP-11749",
       "follow_up_to": "TBE-OP-3415",

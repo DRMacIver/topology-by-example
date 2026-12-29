@@ -1,0 +1,19 @@
+problem_id: TBE-OP-11749
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.QuasiFLift.op11749
+points: 60
+notes: >-
+  Given z-irreducible f from Y and g from X to Z, with X quasi-F, intersect the compact
+  fibre of f over g(x) with the closures of the preimages of the sets of z whose g-fibres
+  lie in a chosen neighborhood of x. Irreducibility and closedness give existence. Separate
+  any two distinct choices by regular zero set neighborhoods in Y. Their counterparts in X
+  would have disjoint interiors and both contain x. This is impossible because in a
+  quasi-F-space a quotient of defining functions on a dense cozero set extends to separate
+  such regular zero sets. The same compactness argument restricted to closed sets gives
+  continuity. The lift is perfect and irreducible and induces the required bijection of
+  regular zero sets.
