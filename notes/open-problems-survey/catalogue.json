@@ -22880,7 +22880,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 51, p. 401",
       "axioms_or_forcing_note": "Refines van Douwen's Bohr homeomorphism problem (solved negatively by Kunen and Dikranjan-Watson).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes in ZFC. The infinite successive quotients of the p-torsion filtration have the same cardinalities under a Bohr homeomorphism. The corresponding finite-index subgroups can be chosen isomorphic.",
       "rank": 690,
       "id": "TBE-OP-0690"
     },
@@ -58940,7 +58940,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 50, p. 401",
       "axioms_or_forcing_note": "ZFC open; an affirmative answer implies weak Bohr-homeomorphism coincides with weak isomorphism on bounded abelian groups.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes in ZFC, even for continuous injections. The p-torsion filtration gives a homomorphism with finite kernel, which is injective on a finite-index subgroup.",
       "rank": 1964,
       "id": "TBE-OP-1964"
     },
