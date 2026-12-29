@@ -850,7 +850,15 @@ For definitions, examples and queries see the [guide to the properties](../notes
   and regular open sets in a product. For infinite powers see
   `Theorems/OpenFamilyPowers`.
 * `Theorems/StarCovering` and the other `Star*` modules study point and
-  family selections for open covers. `Cardinals/StarDegrees`, `StarInequalities`,
+  family selections for open covers. `StarDiscreteClosures` constructs
+  discrete families from a cover. `StarLocalFiniteness` bounds the size
+  of locally finite families of nonempty open sets.
+  `THalfClosedPoints` and `StarExtentClosures` use closed points and
+  countable extent to select stars. `StarDiscreteExpansion` and
+  `NormalStars` use separation by open sets and by continuous functions.
+  `Spaces/PuncturedColumns` separates countable pracompactness from
+  star-compactness even with countable extent and total separation.
+  `Cardinals/StarDegrees`, `StarInequalities`,
   `StarMaps`, `StarProducts` and `StarRefinements` treat weak extent and
   star-Lindelöf degree. The `BasisMultiplicity` modules in `Theorems` and
   `Cardinals` compare pointwise and local bounds on layers of a basis.
