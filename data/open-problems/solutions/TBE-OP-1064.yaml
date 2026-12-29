@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1064
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClosedSelection.not_equiv
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH, closed arrays admit finite-set diagonals on a constructed set of irrationals.
+  This gives the local selection property of Cₚ. Complements of closed sets recording
+  eventual row values are open γ-covers for which every selection misses some pair. This
+  leaves consistency of the universal equivalence open.
