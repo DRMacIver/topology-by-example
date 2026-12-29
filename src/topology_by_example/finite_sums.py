@@ -151,7 +151,7 @@ def _row_of_key(key: bytes, all_props: Sequence[str]) -> dict[str, bool]:
     return {p: sign == 1 for p, sign in zip(all_props, islice(key, 1, None)) if sign}
 
 
-#: Rows closed in one call of the extension, whose inputs and results are lists of numbers.
+#: Rows given to one call of the extension, whose inputs and results are lists of numbers.
 _FORCED_CHUNK = 4096
 
 
@@ -382,7 +382,14 @@ def _coded_products(products, eligible, partners, code):
     """
     factors = [[(row, _moves_clopens(row)) for row in rows if row.get(EMPTY) is False]
                for rows in (partners, eligible)]
-    coded = products.coded_results("product", *factors, code)
+    coded: set[tuple[str, bool]] | None = set()
+    # Each process makes a list of literals for every row, so take the rows in turn.
+    for start in range(0, len(factors[1]), _FORCED_CHUNK):
+        found = products.coded_results("product", factors[0], factors[1][start:start + _FORCED_CHUNK], code)
+        if found is None:
+            coded = None
+            break
+        coded |= found
     if coded is None:
         coded = set()
         for partner, partner_moves in factors[0]:
