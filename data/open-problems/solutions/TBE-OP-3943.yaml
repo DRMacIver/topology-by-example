@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3943
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactHulls.op3943
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the Bohr topology of every abelian group gives a closed embedding in a product of
+  countably compact groups. Close the evaluation image under limits along each free
+  ultrafilter separately. A common point restricts to a measurable character on each compact
+  separable subgroup of the dual by a thinning argument. Countable dependence and automatic
+  continuity make it an evaluation. The identity map from the same abstract group with its
+  Bohr topology is a continuous surjection. The unrestricted ZFC problem remains open.
