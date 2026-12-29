@@ -57803,7 +57803,7 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.4.5 (group topologies), Sec. 4.4, p. 254",
-      "axioms_or_forcing_note": "ZFC.",
+      "axioms_or_forcing_note": "No under PFA (consistent relative to a supercompact cardinal). Not settled in ZFC.",
       "status_notes": "No under the Proper Forcing Axiom. Every such group has a strictly finer nondiscrete group topology. The consistency proof is relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 1924,
       "id": "TBE-OP-1924"
@@ -64323,8 +64323,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 9 (Hindman-Strauss), Unknown in Section 3, p. 233",
-      "axioms_or_forcing_note": "ZFC (Protasov built an example for Ulam-measurable |G|, and Zelenyuk built one for countable Boolean groups under MA; ZFC existence is open)",
-      "status_notes": "Yes under CH for the countable Boolean group times the integers. The construction gives continuity on the full product at a pair of free ultrafilters. The ZFC question remains open.",
+      "axioms_or_forcing_note": "ZFC (Protasov built an example for Ulam-measurable |G|, and Zelenyuk built one for countable Boolean groups under MA; existence is not provable in ZFC by Zelenyuk 2015)",
+      "status_notes": "Yes under CH for the countable Boolean group times the integers. The construction gives continuity on the full product at a pair of free ultrafilters. Zelenyuk (Proc. Amer. Math. Soc. 143 (2015), 877–884) shows it consistent that every left translation of G* by a free ultrafilter is discontinuous at every point, for every abelian G, so ZFC does not prove existence. That half is not yet formalised here.",
       "rank": 2154,
       "id": "TBE-OP-2154"
     },
@@ -69642,7 +69642,7 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.4.8 (part 2, closed subgroup), Sec. 4.4, p. 255",
-      "axioms_or_forcing_note": "ZFC.",
+      "axioms_or_forcing_note": "Yes under PFA (consistent relative to a supercompact cardinal). Not settled in ZFC.",
       "status_notes": "Yes under the Proper Forcing Axiom, even with a closed normal subgroup. The consistency proof is relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 2345,
       "id": "TBE-OP-2345"
@@ -81966,7 +81966,7 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 4.4.8 (part 2, subgroup), Sec. 4.4, p. 255",
-      "axioms_or_forcing_note": "ZFC.",
+      "axioms_or_forcing_note": "Yes under PFA (consistent relative to a supercompact cardinal). Not settled in ZFC.",
       "status_notes": "Yes under the Proper Forcing Axiom, even with a closed normal subgroup. The consistency proof is relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 2782,
       "id": "TBE-OP-2782"

@@ -14,4 +14,6 @@ notes: >-
   the group has size ℵ₁, and a recursion gives a subgroup of uncountable index such that
   each finite intersection of conjugates is uncountable. Opening all conjugates yields a
   strictly finer nondiscrete group topology. Consistency is relative to a supercompact
-  cardinal. The ZFC question remains open.
+  cardinal. The index theorem uses J. E. Baumgartner's covering theorem, formalised by
+  Deklan Webster, and open subgroup lemmas from Lucas Wiman's solution of TBE-OP-2343.
+  The ZFC question remains open.

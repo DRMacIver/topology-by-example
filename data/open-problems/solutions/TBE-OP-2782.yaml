@@ -13,5 +13,7 @@ notes: >-
   The Proper Forcing Axiom gives a closed normal subgroup of index ℵ₁. Use a strictly
   decreasing chain of open normal subgroups. The tree of cosets has countable levels by
   Lindelöfness and at most ℵ₁ branches by the PFA tree covering theorem. The intersection
-  has the desired index. Consistency is relative to a supercompact cardinal. The ZFC
-  question remains open.
+  has the desired index. The covering theorem is due to J. E. Baumgartner and was
+  formalised by Deklan Webster; the open subgroup lemmas are from Lucas Wiman's solution
+  of TBE-OP-2343. Consistency is relative to a supercompact cardinal. The ZFC question
+  remains open.
