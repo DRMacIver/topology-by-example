@@ -28513,7 +28513,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 23, p. 14",
       "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Yes in ZFC, by Baire category on neighborhood codes and a diagonal argument. Question 23 in QAGT 41(1) (2023), p. 42, asks about sequential groups. Both that case and the remotely sequential formulation here hold with ordinary Baire space as parameter. Continuity for the parameter topology in the catalogue implies continuity for ordinary Baire space.",
       "rank": 889,
       "id": "TBE-OP-0889"
     },
