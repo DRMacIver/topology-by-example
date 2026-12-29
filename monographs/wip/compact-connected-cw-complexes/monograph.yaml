@@ -3,8 +3,8 @@ series: Topology by Example
 status: wip
 title: Compact Connected CW-Complexes
 subtitle: A Work-in-Progress Partial Classification of Nineteen Algebraic, Dimensional, and Symmetry Properties of Finite Connected CW-Complexes
-version: "0.10.0"
-date: "2026-12-27"
+version: "0.11.0"
+date: "2026-12-29"
 slice: compact-connected-cw-complexes
 summary: >-
   An unnumbered work-in-progress monograph classifying nineteen algebraic,
@@ -27,13 +27,16 @@ summary: >-
   Mayer-Vietoris homology obstructions, finite connected graph (1-dimensional
   CW) classification via bouquet homotopy equivalences, tree vs. cycle
   fixed-point dichotomies, the characterisation of homogeneous nontrivial
-  connected finite graphs as the circle, and top homology obstructions for
-  homogeneous complexes---restrict all compact connected CW-complexes from 524,288 truth
-  assignments to 443 candidate profiles. Examples in ZFC realise 374 of these,
-  leaving 69 unresolved. The classification is complete in covering dimension
-  at most one and for acyclic complexes. Higher-dimensional examples include a contractible finite
-  complex with infinitely many homeomorphism orbits. Products with a sphere
-  distinguish torsion in the fundamental group from torsion in homology.
-  A four-dimensional small cover gives a nontrivial homogeneous aspherical
-  complex with vanishing positive rational homology.
+  connected finite graphs as the circle, and fixed-point obstructions for
+  H-spaces and homogeneous complexes---reduce the 524,288 truth assignments
+  to 412 candidates. Examples in ZFC realise 390 of these, leaving 22
+  unresolved. The classification is complete for nonhomogeneous complexes,
+  for acyclic complexes and in covering dimension at most one. A compact
+  connected CW H-space has the fixed-point property exactly when it is
+  contractible. On a nonempty closed connected CW manifold of dimension
+  other than three, vanishing Euler characteristic is equivalent to an
+  isotopy of the identity to a fixed-point-free homeomorphism. Among closed
+  aspherical manifolds with nonzero Euler characteristic and vanishing
+  first homology, each of the three possible pairs of fixed-point properties
+  occurs both with and without torsion in integral homology.
   A separate index lists every unresolved profile.

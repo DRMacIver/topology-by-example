@@ -1,0 +1,1220 @@
+\chapter{The identity and its fixed points}
+\label{chap:cw-isotopies}
+
+Let $M$ be a nonempty compact connected topological manifold
+without boundary, of dimension $d$, admitting a CW structure.
+A small deformation of the identity can be made fixed-point-free
+when $\chi(M)=0$ by \Cref{thm:cw-small-maps}. An isotopy would give
+more. Its final map would settle both fixed-point questions at once.
+
+\begin{theorem}
+\label{thm:cw-isotopy-bound}
+If $d\ne3$, the identity of $M$ is isotopic to a fixed-point-free
+homeomorphism if and only if $\chi(M)=0$.
+\end{theorem}
+
+The forward implication holds in every dimension. The Lefschetz
+number is constant under any homotopy, and a map without fixed
+points has Lefschetz number zero. In dimension zero a connected
+manifold is a point, of Euler characteristic one. In dimension one
+we can rotate the circle. In dimension two we shall construct
+a differentiable atlas and apply \Cref{thm:cw-small-isotopies}.
+The proof for $d\ge4$ uses only topological coordinates. It has
+two stages. First obtain isolated fixed points at which the
+homeomorphism is affine in a single chart. Then cancel pairs
+with opposite local indices.
+
+There is a difference in the conclusions of the two constructions.
+On a surface we can require movement at \emph{every} positive time
+and a uniform bound on its size. The cancellation argument only
+guarantees movement of every point at time one.
+
+\section{Constructing an atlas on a surface}
+\label{sec:cw-surface}
+
+The following argument works for any compact Hausdorff surface
+without boundary. Neither connectedness nor a cell structure is
+needed. We say that a compact set is covered if it has an open
+neighbourhood with a real $C^2$ atlas. When enlarging a covered
+set we allow the atlas on the old set to change.
+
+\begin{lemma}
+\label{lem:cw-plane-germs}
+Suppose two distinct points of a surface lie in a common chart.
+Choose a chart at each point independently. There is a chart on
+the original common domain whose changes of coordinates with
+the chosen charts are $C^2$ diffeomorphisms near the respective
+points.
+\end{lemma}
+
+\begin{proof}
+It suffices to extend a germ of a plane homeomorphism at $p$ to
+the entire plane, keeping the extension regular near any prescribed
+$q\ne p$. Indeed, postcompose the common chart first to agree with
+the chart at the first point, then to agree with the chart at the
+second while retaining regularity at the first.
+
+Identify the plane with $\mathbb C$, and write $B$ for its open
+unit disc. By a similarity of the source take $p=0$, $|q|>2$
+and the germ represented by a homeomorphism $f$ on a neighbourhood
+of $\overline B$. The curve $C=f(S^1)$ is a Jordan curve.
+The disc $f(\overline B)$ is the curve together with its bounded
+complementary domain. By conformal mapping and boundary correspondence
+for Jordan domains there is an exterior conformal map $g$ from
+$|z|>1$ to the unbounded component of $\mathbb C\setminus C$
+which takes infinity to infinity and extends homeomorphically
+over the boundary. For this application one can first invert
+about a point in the bounded component of $\mathbb C\setminus C$ and prescribe the image of infinity
+as the centre of the parametrising disc.
+
+Put $\sigma=g^{-1}f|_{S^1}$. Join $\sigma$ through homeomorphisms
+of $S^1$ to a real linear isometry restricted to $S^1$. To see
+this, first rotate its values to fix $1$. In the coordinate
+$t\mapsto(t+i)/(t-i)$ on the punctured circle the induced
+homeomorphism of the real line is strictly monotone. Reflect
+the values if necessary and interpolate the increasing map with
+the identity. Every intermediate map is strictly increasing and
+onto, and inverse images of bounded intervals stay bounded uniformly
+in time by monotonicity. Thus the interpolation extends continuously
+over $1$. Undo the reflection and the rotation throughout the path.
+
+Use the circle homeomorphism at time $\min(1,r-1)$ on the circle
+of radius $r\ge1$, keeping $r$ fixed. This gives a homeomorphism
+$T$ of the closed exterior which is linear from radius two onwards.
+Paste $f$ on $\overline B$ to $gT$ on the exterior. The maps agree
+on the circle, and the two pieces map homeomorphically onto the
+two closed sides of $C$. Near $q$, the holomorphic injection $g$
+has nonzero derivative and $T$ is an invertible real linear map.
+\end{proof}
+
+\paragraph{Adjoining an arc.}
+Suppose $K$ is covered. If a compact set $L$ lies in a single
+chart compatible with the atlas near $K\cap L$, we can cover
+$K\cup L$. Take an open neighbourhood $W$ of the intersection
+where the charts are compatible. Separate $K\setminus W$ and
+$L\setminus W$ by disjoint open sets and add $W$ to each open set.
+Restrict the two systems of coordinates to the resulting domains.
+
+This observation lets us adjoin any embedded closed arc lying
+in one topological chart. First adjoin its endpoints if necessary,
+then call the enlarged compact set $K$ again. For a parametrisation
+$\gamma$ of the arc the parameters with image outside $K$ form a
+union of disjoint open intervals whose endpoints map to $K$.
+Finitely many cover all parameters whose images are outside the
+current atlas domain. The rest of the arc after deleting those
+intervals is compact and covered by the atlas. Adjoin it to $K$.
+Restore the omitted intervals one at a time. Each closed subarc
+now meets the compact set in precisely its two endpoints, so
+\Cref{lem:cw-plane-germs} supplies the required chart. In particular
+we can adjoin the circumference of a chart disc by using the two
+closed semicircles.
+
+\paragraph{A regular level around a hole.}
+Pull the resulting atlas back into the plane of the disc. Its domain
+$D$ contains $S^1$. We need a new chart over the missing part of
+$\overline B$ which agrees differentiably with the atlas around
+the outside. The original plane coordinates need only be continuous.
+
+Choose $r<1$ with $0\le r$ so that $\overline B\setminus D$
+lies in the closed $r$-disc. In the atlas choose nonnegative
+bumps smooth in their defining charts, hence $C^2$ in the atlas, supported away from that
+disc and equal to one on smaller coordinate discs covering $S^1$.
+A finite selection suffices. Twice their sum $f_0$, extended by
+zero, is at least two on $S^1$ and vanishes on the $r$-disc.
+
+We may make $1$ a regular value at every point of the level in
+$\overline B$. Cover $\overline B\cap\{f_0\ge1/2\}$ by finitely
+many closed coordinate discs in $D$. On each in turn adjust the
+current function $g$ by adding
+\[
+              \beta(u,v)(au+bv+c),
+\]
+where $(u,v)$ are chart coordinates and $\beta$ is a bump equal
+to one on a neighbourhood of the disc. Triples $(a,b,c)$ giving
+a critical point of value one there lie in the image of
+\[
+     (u,v)\longmapsto(-g_u,-g_v,1-g+ug_u+vg_v).
+\]
+The map is $C^1$ on a neighbourhood of the disc, so its image
+there has three-dimensional measure zero. Choose the coefficients
+arbitrarily small outside this image. By compactness we can
+preserve regularity of the level on earlier discs and keep the
+total change on $\overline B$ below $1/2$.
+
+Write $f$ for the result. The compact level
+$P=\overline B\cap\{f=1\}$ is locally a line in $D\cap B$,
+with $f-1$ as vertical coordinate by the inverse function theorem.
+It separates zero from the exterior of $B$. By the planar theorem
+on surrounding circles for locally connected compact sets and
+the Jordan--Schoenflies theorem there is a plane homeomorphism
+$\varphi$ fixing zero with $W=\varphi(S^1)\subseteq P$. The
+closed $r$-disc lies in $\varphi(B)$ by connectedness. At every
+point of $W$ a small arc of $W$ in a level chart maps injectively
+into the horizontal axis, hence contains a neighbourhood on that
+axis. Thus $W$ itself is locally the horizontal axis.
+
+\paragraph{Choosing the angle.}
+Let $Q$ be the direction of $\varphi^{-1}$ near $W$. It is a
+circle coordinate on $W$, but need have no differentiability.
+We modify it to keep the bijection on $W$ and make $F=fQ$
+a local $C^2$ diffeomorphism there.
+
+Use level coordinates $(t,u)$, with $u=f-1$, on a neighbourhood
+of a horizontal arc $[a,d]$. Choose $a<b<c<d$. In a stereographic
+coordinate with pole off the image of the arc, write $H(t,u)$ for
+the angular coordinate of $Q$. Give this coordinate the sign for
+which $h(t)=H(t,0)$ is strictly increasing. The condition on $F$
+at a point of the arc is precisely that $H$ be $C^2$ near that
+point and $h'$ be nonzero there. Indeed, reading longitude and
+radius minus one from $F$ gives $(H,u)$, whose derivative
+is triangular.
+
+Choose a smooth weight $\theta$ vanishing off $(a,d)$, rising
+from zero to one on $[a,b]$, constant at one on $[b,c]$,
+and falling to zero on $[c,d]$. Let $L$ be the increasing affine
+map from $[a,d]$ onto $[h(b),h(c)]$. Use the longitude
+\[
+              (1-\theta(t))H(t,u)+\theta(t)L(t)
+\]
+in a neighbourhood of the closed arc with closure inside the
+chart and with $Q$ avoiding the pole. Convert back to the circle
+and keep $Q$ elsewhere. We need continuity only at points of
+$W$. Off the arc in $W$ the map is locally unchanged, since its
+possible changes within the chart have $a\le t\le d$.
+
+The updated longitude still increases strictly along the arc.
+For $s<t$ and $\theta(s)<\theta(t)$, we have $s<b$ and
+$L(s)\ge h(s)$. Bring the weight at $s$ up to $\theta(t)$
+before increasing the argument. For $\theta(s)>\theta(t)$
+we have $t>c$ and $L(t)\le h(t)$. First increase the argument,
+then decrease the weight at $t$. At a fixed weight strict
+increase follows from that of $h$ and $L$. The endpoint values
+therefore give the same image arc as before. On $(b,c)$
+regularity now holds. It persists wherever previously achieved,
+since at such a point the horizontal derivative is
+\[
+             (1-\theta)h'+\theta L'+\theta'(L-h)>0.
+\]
+Indeed $h'>0$ where the old test holds, and the last term is
+nonnegative on both transitions. Finitely many middle arcs
+cover $W$, giving the required $F$.
+
+\paragraph{Filling the circle.}
+The map $F$ embeds a whole neighbourhood of $W$. The relation
+$F(x)=F(y)\Rightarrow x=y$ holds on a neighbourhood of each
+pair in $W\times W$, by local injectivity along the diagonal
+and by continuity and distinct values elsewhere. Compactness
+gives a single neighbourhood whose square lies in that relation.
+Shrink it within the regular set, avoiding the zeros of $F$.
+
+For some $s>1$ this gives a continuous injection $G=F\varphi$
+on $1\le |z|<s$. The image of $1<|z|<s$ is connected and misses
+$S^1$. Replace $F$ by $1/F$ if necessary so the image lies outside
+the circle. Put $G(tz)=tG(z)$ for $|z|=1$, $0\le t\le1$.
+The resulting continuous injection of the open $s$-disc is a chart
+onto an open set by invariance of domain. Composing with
+$\varphi^{-1}$ gives a chart over $\varphi(\overline B)$
+which is compatible with the old atlas outside this closed
+disc. Discard the old charts on the disc, retaining their
+restrictions to its complement. Since $\overline B\setminus D$
+lay inside the replacement, we have adjoined the original
+closed chart disc and kept the old compact set covered.
+
+Every point of a compact surface has an open neighbourhood
+parametrised by the whole plane, with that point at the origin.
+The images of the open unit discs have a finite subcover. Adjoin
+the corresponding closed discs in succession, starting with the
+empty atlas. The result is a real $C^2$ structure on the surface.
+This proves the assertion of \Cref{thm:cw-isotopy-bound} in
+dimension two by \Cref{thm:cw-small-isotopies}.
+
+\section{One chart for a homeomorphism and its fixed points}
+\label{sec:cw-common-chart}
+
+From now through the cancellation argument assume $d\ge4$.
+Write $d=m+1$, and use the maximum norm in coordinates. A
+\emph{chart} in the following discussion is an open embedding
+of the whole of $\R^d$ in $M$. A chart line is the image of
+a straight line under such an embedding. A homeomorphism can
+turn the line into a complicated arc in another chart. We first
+explain the ambient motions available to handle this difficulty.
+We give the details of the main constructions and state the
+relative forms of the approximation lemmas used along the way.
+
+\subsection*{Approximation on lines}
+
+Consider a compact subset $K$ of a finite union of affine lines
+in $\R^d$. Given a continuous displacement $b_0$ on $K$ of norm
+at most $a>0$, we can approximate $x\mapsto x+b_0(x)$ arbitrarily
+well on $K$ by the endpoint of an isotopy from the identity.
+The isotopy moves each point by at most $2a$ and has support
+within distance $8a$ of $K$.
+
+Here is the role of the dimension. Approximate $b_0$ by $b$ whose
+graph lies in finitely many affine lines and with
+$\|b(x)\|\le\|b_0(x)\|$. For instance, first extend continuously,
+interpolate on a fine triangulated grid and take a sufficiently small piecewise
+linear soft threshold in each coordinate. Replace $x$ by $Ex$
+for a linear map $E$ arbitrarily close to the identity. We want
+to add $b_i(x)$ to coordinate $i$ in order, so at step $i$ the
+other $d-1$ coordinates must determine $x$. For any pair of the
+graph lines the differences of pairs of points lie in an affine
+flat of dimension at most two. A generic choice of the rows of
+$E$ makes the $d-1$ projected equations impossible on that flat
+for differences with nonzero first component $x-x'$. Indeed each
+row cuts the remaining affine flat down by at least one dimension,
+or leaves only differences with $x=x'$. The excluded choices at
+each step form finitely many proper affine subspaces in the row
+parameters. Three available rows suffice. Impose the conditions
+for all steps and all pairs simultaneously.
+
+In the resulting coordinates write $(r,z)$ with $r$ the coordinate
+to be changed. The current compact set is a graph $r=s(z)$,
+and the required increment is some $v(z)$ with $|v(z)|\le a$.
+Extend both functions continuously to the base, preserving this
+bound, and cut off $v$ away from the projected set. The formula
+\[
+      (r,z)\longmapsto
+      \left(r+t\max\left(0,1-\frac{3|r-s(z)|}{4a}\right)v(z),z\right)
+\]
+acts by increasing homeomorphisms on the fibres. At time one it
+adds exactly $v(z)$ on the graph. Take the cutoff so that wherever
+$v$ is nonzero, $(s(z),z)$ lies within $a$ of the current graph.
+Every moving point then lies within $4a$ of $E(K)$. In the product
+of the motions each coordinate changes at most once. Conjugating
+back by $E^{-1}$ gives the stated estimates since we may take
+$\|E^{-1}\|\le2$. The discrepancy $E^{-1}b-b$ can be made
+arbitrarily small. If $b_0$ vanishes on a relative neighbourhood
+of finitely many marked points, the cutoffs at each step can
+also keep the ambient germs at those points fixed. Their
+projections are separated from the compact closure of the
+parameters requiring a change.
+
+We shall use three consequences of this construction and its
+higher-dimensional version. In each, supports of motions can be
+restricted to the indicated open patch.
+\begin{enumerate}
+\item A compact embedded set on finitely many lines in one chart can follow a
+continuous homotopy up to arbitrarily close approximation at
+the endpoint. It suffices that all nonstationary tracks lie
+in a compact subset of the patch. Split each short homotopy
+step by cutoffs into changes supported inside chart cubes.
+On the current nearby embedding we prescribe the target on
+the core of the cube, tapering the change on the collar.
+The embedding still lies on lines in a transported chart,
+which may differ from the chart of the cube. First approximate
+the relevant part of the embedding in the cube by a map into
+finitely many lines. Choose the motion realising the desired
+change on these lines up to small error. Only now use the
+transported chart to realise the preliminary approximation
+by a motion. Uniform continuity of the already chosen final
+motion tells us how accurate this preliminary step must be.
+\item For two embedded arcs on chart lines which agree outside
+the patch at the same parameters, approximation by supported
+isotopies gives exact matching in the following situation.
+The target arc is in one chart and the patch in those coordinates
+is locally convex at each exit from the patch. In particular
+this applies when the ends are protected by boxes and the
+target arc crosses a single face at each exit. Near each exit
+straight interpolation stays in the patch for the moving
+parameters. On the rest use compactness. Thus from sufficiently
+nearby arcs one can approximate in either direction by small
+motions. For control of the motion on the whole manifold,
+taper the time of the interpolation to zero near the protected
+parameters, where the tracks are already short enough to omit.
+Extend the inverse parameter of the current arc continuously.
+Two staggered families of short parameter intervals then give
+two open sets with components of small diameter after restriction
+to a sufficiently thin neighbourhood of the arc. Split the
+interpolation in two by a partition of unity subordinate to
+these sets. Apply approximation first in one set, and then in
+the other, where the remaining appreciable changes are supported.
+Each motion stays in a single small component at each moving point.
+Alternate corrections of the two arcs, each time making
+the residual error small enough for the next correction.
+Take the permitted changes of the accumulated isotopies to be
+summable in the uniform metrics on maps and inverses. Completeness
+gives two isotopies whose endpoints take the original arcs to
+the same arc. Inverting one gives exact matching.
+\item If compact sets lie on finitely many affine flats of
+dimensions at most $k$ and $\ell$ in two possibly different
+charts, and $k+\ell<d$, an arbitrarily small ambient isotopy
+separates them. It may be supported in any open neighbourhood
+of their intersection. We describe the extra issue below.
+\end{enumerate}
+
+For the last assertion take $k\le\ell$ by inverting the motion
+if necessary. In the chart of the second set an ordinary
+piecewise affine approximation to the first, followed by a
+small generic translation, misses the second. Pull back to
+the first chart and approximate on its flats by a displacement
+whose graph lies in finitely many affine $k$-flats. Work only
+on a compact neighbourhood in the first set of the original
+contacts, preserving the separation on the remainder by smallness.
+If $2k<d-1$, the row argument still gives injective projections.
+When $2k=d-1$, each pair of graph flats can give an exceptional
+projected coincidence. Generic rows leave only finitely many
+exceptional fibres, each finite. Indeed, for a collision with
+$x-x'\ne0$ to survive, all $d-1$ rows must have strictly
+reduced the dimension of the affine difference set. Its
+original dimension must therefore have been $2k$, and the
+surviving difference is unique. The two direction spaces
+then intersect only at zero, so the pair giving that
+difference is unique as well.
+
+A vertical rearrangement of several points in an exceptional fibre
+would have to respect their order. Instead allow the entire segment
+between the extreme target heights there. In reverse coordinate
+order, pull the obstacle back through the changes already chosen.
+Move the finitely many added segments off this obstacle by the
+strict case for lines, keeping the desired graph disjoint by
+smallness. At a given projected point an increasing fibre
+homeomorphism can now send all the old heights arbitrarily close
+to the allowed interval. On a sufficiently small neighbourhood
+of that point this choice continues to work up to a small error
+by compactness. Blend the choices by a partition of unity on the
+base. Convex combinations preserve strict increase. As the mesh
+and the errors tend to zero, any limiting value on the compact
+graph lies between the extreme prescribed heights in its limiting
+fibre. The resulting compact image therefore misses the obstacle
+for sufficiently fine choices. This proves the required separation
+without prescribing an order at a multiple fibre.
+
+\subsection*{Concentrating the fixed set}
+
+We first obtain a homeomorphism $h$ isotopic to the identity
+whose fixed set $F$ lies on an axial segment in a chart, and
+whose image of the entire segment stays in that chart. We need
+one further condition. At a designated fixed point $o$ the germ
+of $h$ must be realisable by a homeomorphism supported in any
+neighbourhood of $o$.
+
+Begin by halving radii near $o$ in a small chart cube, with a
+linear taper to the identity between radii $1/2$ and $1$.
+This is isotopic to the identity by shrinking the support to
+the centre. Use the disjoint box argument of \Cref{sec:cw-meagre}
+on the complement of the open half-sized cube, with the changes
+supported off the closed quarter-sized cube. Keep the displacement
+of the correction below the displacement gap of the radial map on
+the intervening closed annulus. This preserves the isolated point
+$o$ and its germ, and gives $F$ disjoint box covers of arbitrarily
+small mesh. We may take the entire isotopy as small as desired.
+
+We can arrange a homotopy from the identity to $h$ stationary on
+$F$. Use such a fine cover that the tracks of the points of each
+box lie in one chart cube, possible by the initial smallness
+and a Lebesgue number. In those coordinates interpolate the
+tracks with the straight segments between their endpoints, with
+weight one on the part of $F$ in the box and zero outside the box.
+The interpolations paste since the coordinates are bounded.
+No invertibility is required of this auxiliary homotopy.
+
+Next put $F$ on a nondegenerate closed chart segment $S$ by a
+change of chart. Here is the placement argument. Any finite set
+can be moved into the segment, using the transitivity of local
+motions and the fact that deleting finitely many points from
+a connected manifold of dimension at least two leaves it path
+connected. Measure distance between homeomorphisms by the larger
+of the uniform distances on maps and inverses. Say $g$ works
+at scale $\varepsilon$ if every finite subset of some fixed
+neighbourhood of $F$ can be taken into $S$ by a homeomorphism
+within $\varepsilon$ of $g$. Begin at a scale greater than the
+diameter of $M$.
+
+Choose disjoint boxes of diameter less than $\varepsilon/2$
+covering $F$ inside this neighbourhood, with $g$-images of diameter
+less than $\varepsilon$. Move their centres into $S$ by $q$
+within $\varepsilon$ of $g$. Inside each box compress its compact
+part of $F$ into a smaller concentric box whose $q$-image has
+diameter less than $\varepsilon/2$. Precomposing $q$ with the
+compressions gives a homeomorphism within $2\varepsilon$ of $g$.
+It works at scale $\varepsilon/2$. Indeed the smaller images meet
+the segment in infinitely many points and permit arbitrary finite
+placements inside them, with the inverse change confined to
+the corresponding original boxes. Iterating gives a convergent
+sequence, in both directions, with the required placement in the
+limit since $S$ is closed. Use the inverse placement to change
+the chart, leaving $h$ and its designated germ unchanged.
+
+\paragraph{Controlling the image of the segment.}
+Write $U$ for the chart image and $C$ for the compact subset
+of $S$ whose tracks in the auxiliary homotopy leave $U$.
+It misses $F$. Separate $h(C)$ from $S$ by a small postcomposition
+supported in an open neighbourhood of their contacts with closure
+in $U\setminus F$. The change can be less than the minimum of
+the displacement of $h$ on that closure. It creates no new fixed
+points and preserves the germ at $o$. Incorporate it in the
+homotopy as well.
+
+Read the homotopy backwards on the image arc, from $h|_S$ to
+the inclusion of $S$. If the starting point of a track lies
+on $S$, the whole track stays in $U$. The latter condition is
+open in the parameters. Away from a small open neighbourhood of
+the parameters starting on $S$ we can perturb the square of
+tracks off $S$, keeping the initial edge. Indeed the possible
+contacts on that part are compact, lie in one chart and miss
+the initial edge. Approximate there by a piecewise affine map
+on the square, followed by a small translation off the line.
+The forbidden translations lie in finitely many flats of
+dimension at most three. Interpolate by a cutoff equal to one
+near the possible contacts, keeping the rest disjoint by
+positive separation. The change can be supported within $U$.
+Stop the tracks starting on $S$ altogether, with a continuous
+time cutoff making the transition where the entire tracks
+stay in $U$. This leaves the nonstationary tracks in a compact
+set missing $S$. Approximation on the arc therefore supplies
+a homeomorphism fixing $S$ and carrying $h(S)$ into $U$.
+Conjugation by it achieves the desired image condition.
+It retains the property of realising the germ at $o$ in
+arbitrarily small neighbourhoods.
+
+\paragraph{A compactly supported model.}
+Thicken the segment slightly to a closed rectangular box in
+the chart, still mapped into $U$. After rescaling we may
+take this box to be the closed unit cube $C_0$, with the
+fixed set on its open vertical diameter. Write $e$ for the chart.
+Take a slightly larger open cube with image $W$ still satisfying
+$h(W)\subseteq U$. Let $A$ agree with $h$ near $o$ and have
+compact support in $W$. Choose $j$ compactly supported in $W$
+compressing $e(C_0)$ into that neighbourhood of agreement.
+This can be done by a change of radii in coordinates on $W$
+centred at $o$. Then
+\[
+                     h j^{-1}h^{-1} A j
+\]
+agrees with $h$ on $e(C_0)$ and has compact support in
+$W\cup h(W)\subseteq U$. In coordinates we now have an actual
+homeomorphism $H$ of $\R^d$ with compact support. We use it
+to study the original homeomorphism only in the cube.
+
+\section{Isolating the fixed points}
+\label{sec:cw-isolation}
+
+The next construction uses two complementary motions. First
+the graph of $H$ is put in position with respect to two grids
+at height zero. Then a motion in the horizontal variables is
+chosen using the \emph{dual} faces of the grids. An agreement
+in the limit must pass both dimension tests. This forces the
+two dimensions to sum to exactly $d$.
+
+\begin{proposition}
+\label{prop:cw-isolation}
+For $d=m+1\ge4$ there is a homeomorphism isotopic to the
+identity with finitely many fixed points, all in one open
+coordinate box whose image remains in the chart. At each
+fixed point the homeomorphism is affine on a neighbourhood
+in these same coordinates.
+\end{proposition}
+
+\begin{proof}
+We give the construction in the preceding chart. Throughout,
+a coordinate homeomorphism with compact support extends over
+the manifold by the identity and is isotopic to it. Indeed
+conjugate by dilations with factors increasing from zero to one.
+The supports of both the homeomorphisms and their inverses shrink
+to a point at the initial time, when we use the identity.
+
+\paragraph{Concentrating returns.}
+We can take the working box to be
+$D=[-1,1]^m\times[0,1]$ with every fixed point in its interior
+and with the following additional property. If both $z=(x,r)$
+and $H(z)=(y,s)$ belong to $D$, then
+\[
+               \max(\|x\|,\|y\|,r,s)<1/100.
+\]
+Here and below horizontal norms are maximum norms.
+
+To see this, in the original unit cube choose a point $p$ on
+the positive vertical axis strictly above all fixed point radii
+and below height one. In a ball about $p$ disjoint from its image,
+move a nearby point to $p$ by a small supported translation.
+Choose the point so both its image and preimage under $H$ have
+nonzero horizontal coordinates. Each condition is open dense,
+and neither of these two images is changed by the translation.
+Use this as a change of coordinates. Expand horizontal radii by an
+increasing piecewise linear change fixing zero and all radii at least
+one, so that the image and preimage of $p$ lie outside the closed
+cube of radius equal to the height of $p$. Restrict to that cube
+and rescale. The compact set of both ends of returns to the new
+unit cube now misses its top centre.
+
+With $0<b<1$ small, each point of this compact set has
+$\|x\|>b$ or height $r<1-b$. Change horizontal radius $b$ to
+$99/100$ and height $1-b$ to $-99/100$, preserving the cube.
+Apply the shear $(x,r)\mapsto(x,r-300\|x\|)$, rescaling the result
+along its ray to keep the original norm. Positive homogeneity
+gives an inverse by the same procedure with the inverse shear.
+On the indicated set the new height before rescaling is negative
+and its absolute value exceeds $100\|x\|$ and $99/100$.
+After rescaling the horizontal norm is less than $1/100$ and
+the height below $-99/100$. Finally change heights linearly from
+$[-1,1]$ to $[0,1]$.
+
+There is no fixed point on the compact base of $D$. Thus we
+can choose $0<\delta<1/1000$ so that any return between two
+points at height zero has horizontal displacement greater than
+$5\delta$. By compactness, the return bound above persists
+under sufficiently small uniform changes of $H$, as does the
+displacement bound for returns whose two heights are below some
+$a>0$. We take $a$ small enough to include equality at $a$.
+
+\paragraph{The two grids.}
+In $C=[-1/4,1/4]^m$ choose rectangular grids $P,Q$ of mesh
+less than $\delta$, including all lower-dimensional faces.
+We shall allow refinements of the lower-dimensional faces
+of $P$ without cutting the higher ones. Require that relative
+interiors partition $C$ and that a closed face meeting the
+relative interior of another contains the latter face.
+Making common fine cuts in all faces up to a given dimension,
+including all the old endpoints, preserves these requirements.
+
+For faces $A\in P$ and $B\in Q$ of dimensions $p$ and $q$,
+a \emph{contact} for the current map $G$ is an equation
+\[
+           G(x,0)=(y,0), \qquad x\in A,\quad y\in B.
+\]
+By an arbitrarily small postcomposition of $H$ with compact
+support inside the open cube of radius two we can achieve the following.
+\begin{enumerate}
+\item Every contact has $p+q\ge m+1$.
+\item At equality, if $2\le p<m$ then each $A$ has at most
+one partner $B$.
+\item At equality with $\min(p,q)=1$ the map $G$ is affine
+in an ambient neighbourhood of the contact in the source.
+\end{enumerate}
+
+For the first condition descend from $k=m$ to $k=0$,
+separating the image of the source $k$-skeleton from the
+target $(m-k)$-skeleton by disjunction of flats. Each earlier
+separation persists by compactness. When $2\le k<m$ the sets
+on the source $k$-skeleton mapping to distinct target
+$(m+1-k)$-faces are now disjoint compacta, since any overlap
+would be a contact with the lower skeleton. Refine up to
+dimension $k$ so no $k$-face meets two such sets. Preserve
+the resulting noncontacts in the remaining steps.
+
+For the third condition consider a compact portion of the
+interior of a source edge containing all contacts with the
+target grid in its relative interior. The contacts are away
+from the vertices, other edges and target edges by the first
+condition. Denote the image height on the line by $f(t)$, using
+one of its varying coordinates $t$ as parameter. On the compact
+portion where $|f|\ge2\eta$, the two signs can alternate only
+finitely many times, by positive separation. Between successive
+opposite signs choose a zero of $f$. Choose a polynomial $b$
+with these simple roots and with the required signs where
+$|f|\ge2\eta$. A constant suffices without alternation.
+
+At every chosen root $t_0$ on the compact portion install
+an affine germ with the old value and with height
+$2b'(t_0)(t-t_0)$ along the edge. The desired germ can be
+realised by a translation and a vertical shear, both cut off
+outside a compact set. Composing with the inverse of the old
+coordinate map gives a compactly supported homeomorphism fixing
+the image point. Conjugate by a compression about the point
+equal to the identity very near it, to put the correction in
+an arbitrarily small ball. Use disjoint balls of diameter
+less than $\eta$.
+
+Where $b>0$ raise the resulting height if necessary to
+$\min(b,\eta)$, and where $b<0$ lower it if necessary to
+$\max(b,-\eta)$. Leave it alone at the roots. These target
+heights are continuous and require no change near the chosen
+roots by the installed slopes. The change tends uniformly to
+zero with $\eta$. Keeping the other coordinates as they are,
+pull this prescription back by the inverse of the current map.
+It is close to the inclusion by uniform continuity of the
+original inverse and smallness of the corrections in both
+directions. Approximation on chart lines gives a small source
+change, fixed on the stationary parameters and preserving the
+installed germs. Off the protected intervals the target heights
+are bounded away from zero, so a sufficiently close approximation
+suffices. A source change is also a postcomposition by conjugation.
+Use this procedure for all source edges and for the inverse
+on all target edges. The two types of contact are disjoint, so
+the last changes can be supported away from the first ones.
+
+\paragraph{Dual faces.}
+For a face $A$ of either grid let $A^*$ be the union of the
+simplices formed by centres along strictly increasing chains
+of faces starting with $A$. Its dimension is at most $m-p$.
+Consider the compact relation $\bigcup_A A\times A^*$. For
+$0<t<1$ every point of $C$ has a unique representation
+\[
+               tx+(1-t)z,\qquad (x,z)\in\bigcup_A A\times A^*.
+\]
+Discard trailing centres of coefficient zero. The mixture lies
+in the relative interior of the final face. Let $c$ be its centre
+and $\rho$ the radial coordinate, normalised to one at the
+relative boundary. For $\rho\le t$ use $z=c$ and divide the
+radial vector by $t$ to obtain $x$. This includes a singleton
+face. For $\rho>t$ represent the radial projection to the
+boundary by $(x,z')$ at weight $t/\rho$ and put
+\[
+                       z=c+\frac{\rho-t}{1-t}(z'-c).
+\]
+Conversely if $z\ne c$, removing the last term of the chain
+and renormalising leaves both $x$ and $z'$ in a common proper
+face. Their mixture lies on the relative boundary, forcing
+these coefficients. Induction proves uniqueness.
+
+Define $C_{P,t}$ on the source grid by interchanging the weights,
+\[
+                  (1-t)x+tz\longmapsto tx+(1-t)z,
+\]
+and define $C_{Q,t}$ on the target grid similarly. These are
+homeomorphisms by compactness and uniqueness, with inverse
+obtained by replacing $t$ by $1-t$. They vary continuously
+in $t$ by compactness over closed subintervals of $(0,1)$.
+For fixed $t$ only finitely many affine formulas are needed,
+since on each product of a face and a chain simplex the input
+projection is affine and injective. A pair lies in a single
+closed face, so the displacement is less than $\delta$.
+The boundary is preserved, since a mixture there has both
+terms on the same supporting hyperplane. Extend over the collar
+up to $2C$ by rescaling the boundary action, taking the weight
+linearly to $1/2$ at the outer boundary, and by the identity
+beyond. The displacement is then less than $2\delta$.
+
+\paragraph{Sweeping the duals.}
+We seek a family $\psi_s$ of horizontal homeomorphisms, constant
+for $s$ near and beyond either end of $[0,1]$, with support in
+$2C$. Its initial displacement should be less than $\delta$ and
+its final displacement greater than $1/32$ on the cube of radius
+$1/50$. The joint homeomorphism $(x,s)\mapsto(\psi_s(x),s)$
+should use finitely many affine formulas. Begin with translation
+by a vector of norm $1/16$ multiplied by the minimum of two weights.
+The time weight rises piecewise linearly from zero to one. The
+spatial weight is one on $C$ and falls linearly with the radius
+to zero on the boundary of $2C$. The perturbation in space has
+Lipschitz constant at most $1/4$.
+
+The target grid $Q$ is still an ordinary rectangular grid.
+For each $q$-face $B$, its dual lies in the rectangle $T_B$
+in $C$ obtained by fixing the $q$ varying coordinates of $B$
+at their midpoints. An event for a pair of faces is a point
+$(y,s)$ with
+\[
+                     y\in\psi_s(A^*)\cap T_B .
+\]
+For $p+q\ge m+1$ we can ensure that there are only finitely many
+events, with none for $p+q>m+1$. Indeed the swept dual lies in
+finitely many affine flats of dimension at most $m-p+1\le q$
+in space and time. Project onto the $q$ specified spatial
+coordinates. A small generic translation avoids the required value
+for projections of rank less than $q$. In the other case the
+projection is injective on the flat. The unswept flats in the
+constant end regions have dimension at most $m-p<q$, so these
+regions need contain no events. Implement the translation by
+postcomposition, tapering it off outside a neighbourhood of $C$
+before reaching the boundary of $2C$. The end estimates persist
+under small changes.
+
+We can give distinct events distinct times. Replace $s$ on
+the output by $s+\ell(y)$ for a generic small linear functional
+$\ell$ clipped outside the range needed on $C$. On each input
+time line this is strictly increasing with increments bounded
+below by a positive multiple of the original increments. Indeed
+a continuous choice among finitely many affine formulas is
+Lipschitz, as one sees by subdividing line segments at the
+crossings of the restrictions. Reparametrise the input lines
+by these same new times. This gives the required form of
+the joint map again. To see that the inverses use finitely
+many affine formulas, discard the singular formulas. Their
+images have empty interior, so the inverse formulas of the
+others suffice by density and continuity.
+
+\paragraph{Removing the middle events.}
+Call a pair forbidden if it has a contact, $p+q=m+1$ and
+$2\le p<m$. Treat such pairs in decreasing order of $p$.
+Before each pair restore the preceding position and time
+conditions by a small change. Compactness and the constant
+ends preserve the absence of previously excluded events.
+
+At an event for $A,B$, the entire rectangle $T_B$ at this
+time misses the moving duals of higher-dimensional source faces
+by the strict dimension inequality. It also misses the moving
+duals of the other $p$-faces. Such a meeting would have to be
+at the same point, since distinct events have distinct times.
+But a point of two distinct $p$-duals belongs to a dual of a
+larger face. Indeed the centres of positive weight in the two
+chain expressions are uniquely determined by successive radial
+projections to the relative boundary. The first such centre
+belongs to a face containing both $p$-faces.
+
+Use a small neighbourhood of the rectangle in space and time
+avoiding all those other duals and the end regions. As $q<m$,
+the rectangle has a free coordinate. Choose its sign so the
+event lies in the nonnegative half. Squeeze the rectangle into
+itself in this coordinate, missing the event at its prescribed
+time. Subtract a small multiple of a piecewise linear bump
+equal to one on the nonnegative half at that time and vanishing
+outside the neighbourhood and near the negative end. A cutoff
+of the maximum-norm distance to the half-rectangle suffices.
+Take the multiple small enough for strict increase on each
+line. Finitely many iterations take the whole rectangle into
+the negative half at that time.
+
+Postcompose the sweep by the inverse squeeze. Every resulting
+event with this rectangle comes from an old one, and the chosen
+event has disappeared. The support protects the other source
+faces already treated. For $A$ itself this is the only forbidden
+target, by the refinement of $P$. Continue until all forbidden
+pairs are clear and restore generic position once more.
+
+\paragraph{Returning to positive thickness.}
+For a small $t>0$ put $s=\min(r/t-1,3-4r)$ at height $r$.
+For $s\ge0$ let the horizontal action be
+\[
+                        C_{Q,t}^{-1}\psi_s C_{P,t}.
+\]
+For $-1\le s\le0$ change the compression weights linearly
+from $1/2$ to $t$, using for the middle factor the isotopy
+to $\psi_0$ obtained by dilating its support by $1+s$.
+Use the identity for $s\le-1$. Keeping height unchanged
+gives a homeomorphism $K$ supported in $D$.
+
+Suppose $K$ and $G$ agree at some point of $D$. Both horizontal
+norms and the common height are less than $1/100$.
+If $s\le0$ then $r\le t\le a$ and the displacement is less
+than $2\delta+\delta+2\delta$, impossible by the choice of
+$\delta$. If $s\ge1$, the compressed input has norm below
+$1/50$ and the compressed points are less than
+$2/100+4\delta<1/32$ apart, also impossible. Thus $0<s<1$
+and $r=t(1+s)$. For incidence pairs $(x,z)$ and $(y,w)$
+in the two grids the equations now read
+\begin{align*}
+  G((1-t)x+tz,t(1+s))&=((1-t)y+tw,t(1+s)),\\
+  \psi_s(tx+(1-t)z)&=ty+(1-t)w.
+\end{align*}
+At $t=0$ the first equation is a contact, requiring
+$p+q\ge m+1$. The second gives an event, requiring
+$p+q\le m+1$. The middle pairs have been excluded. Only
+$(1,m)$ and $(m,1)$ remain, and in either case $G$ is affine
+near the input. It follows that for all sufficiently small
+$t>0$ the agreements lie in regions on which $G$ is locally
+affine. Otherwise compactness of the incidence relations
+and the time interval gives a limiting counterexample
+at $t=0$, contradicting openness of local affineness.
+
+\paragraph{A final displacement.}
+Near each such agreement the weights in the inverse of $K$
+are constant and the horizontal arguments stay inside $C$.
+Thus $GK^{-1}$ uses finitely many affine formulas near its
+fixed set in $D$, by a finite subcover. Since the fixed values
+lie in $D$, shrink these neighbourhoods so that $GK^{-1}$ has
+norm below $3/2$ throughout them. Write $b_i$ for
+the distinct affine formulas of the displacement
+$x\mapsto x-GK^{-1}(x)$. Choose a small vector $v$ outside
+the images of the singular formulas and the sets
+\[
+              b_i(\{x:b_i(x)=b_j(x)\}),\qquad i\ne j .
+\]
+All the excluded sets are contained in finitely many proper
+affine subspaces. Each equation $b_i(x)=v$ has at most one
+solution and only one formula can hold at such a solution.
+By continuity all other formulas are excluded near it.
+
+Translate the output by $v$, with the translation constant
+on the cube of radius $3/2$ and tapered to zero by radius two.
+For sufficiently small $v$ this is a homeomorphism. Outside the
+chosen neighbourhoods in $D$ the old displacement had a positive
+lower bound. Thus the only fixed points left in $D$ are finitely
+many points with affine neighbourhoods. On the manifold the
+precomposition $K^{-1}$ is the identity off the open box. Both
+postcompositions can be taken smaller together than the old
+displacement gap on its compact complement, using uniform
+continuity of the chart on the cube of radius two. This excludes
+all further fixed points and proves \Cref{prop:cw-isolation}.
+\end{proof}
+
+\section{Opposite fixed points}
+\label{sec:cw-pairs}
+
+\paragraph{An additive distribution of the Lefschetz number.}
+We need only a local calculation at isolated fixed points. It
+is convenient to distribute $L(f)$ over arbitrary subsets of $M$.
+For each $x$ take all rational-valued functions $u$ of continuous
+self-maps that vanish on maps moving $x$ and depend only on the
+germ at $x$. Write $v(f)$ for the vector of all the values $u(f)$,
+indexed by the pairs $(x,u)$.
+
+Every finite linear relation $\sum_i a_i v(f_i)=0$ over $\Q$
+implies $\sum_i a_i L(f_i)=0$. Indeed, at $x$ take a neighbourhood
+$U_x$ carried off itself by each $f_i$ moving $x$ and small enough
+that maps in the family with equal germs agree on $U_x$.
+For a simplex in $U_x$, the coefficient in its image chain of
+any simplex meeting $U_x$ is then one of the tests at $x$ on
+this finite family. Extend the test by zero on other germs.
+Thus the weighted sum of chain maps on small simplices in $U_x$
+takes values in chains supported off $U_x$. The finite approximation
+and alternating trace argument of \Cref{sec:cw-small-maps} applies
+to this sum, giving the asserted relation.
+
+Extend the resulting linear functional $v(f)\mapsto L(f)$ from
+the span to the whole product vector space by extending a basis.
+Evaluate it on the vector with coordinates
+$\mathbf 1_D(x)u(f)$ to define $I(D,f)$. This is finitely additive
+in $D$, gives $L(f)$ on $M$ and vanishes on sets without fixed
+points. Maps with the same fixed points in $D$ and the same
+germs there give the same value. We fix one such assignment.
+For a finite fixed set its singleton values sum to the Lefschetz
+number.
+
+\begin{lemma}
+\label{lem:cw-sign}
+For a homeomorphism with isolated affine fixed points the
+singleton contributions at these points are $+1$ or $-1$.
+After changes supported near the point the linear part can be
+taken diagonal, with all transverse entries equal to $\pm1/2$.
+The first entry can be taken to be $1/2$ for contribution $+1$
+and $2$ for contribution $-1$.
+\end{lemma}
+
+\begin{proof}
+In centred coordinates write the linear part as $A$.
+Both $A$ and $1-A$ are invertible, by injectivity and isolation
+respectively. Call such matrices regular. The contribution is
+unchanged on a segment of matrices $A_t$ with $1-A_t$ invertible.
+In a small ball of linearity use a radial cutoff to interpolate
+between the old and new formulas. A homotopy leaves the total
+Lefschetz number unchanged, no new fixed point occurs in the
+ball, and locality keeps the contribution of the complement
+of the point unchanged. For this computation the interpolating
+maps are allowed to be singular.
+
+For changes to the actual homeomorphism we use regular segments.
+Write $v$ for the last basis vector. By a small perturbation
+arrange that $Av$ is not parallel to $v$, so
+$u=(1-A)^{-1}v$ and $w=A^{-1}v$ have nonzero projections onto
+the other coordinates. Take a linear functional $\varphi$ with
+\[
+           \varphi(v)=1,\qquad \varphi(u)>0,\qquad \varphi(w)\ne0.
+\]
+One may add to the last coordinate a multiple of a functional
+nonzero on both projections. The inequality selects a half-line
+and the last condition excludes at most one value. Choose
+$\lambda=\pm1/2$ with $\lambda\varphi(w)>0$. Along
+\[
+                 A_t=A+t(\lambda v-Av)\varphi
+\]
+the determinants divided by their initial values, for $A_t$
+and $1-A_t$ respectively, are affine in $t$ by multilinearity.
+At $t=1$ they are $\lambda\varphi(w)$ and
+$(1-\lambda)\varphi(u)$, both positive, by the rank-one
+determinant formula. This regular segment ends with $v$ an
+eigenvector. By triangularity we can now discard the remaining
+entries of the last row by linear interpolation.
+
+Repeat on the complementary block until just the first entry
+remains. Move it within its component of
+$\R\setminus\{0,1\}$ to $-1/2$, $1/2$ or $2$. In the negative
+case reverse the signs of the first two coordinates together.
+Join their block $P$ to $RP$ and then to $-P$ by segments,
+where $R$ is a quarter-turn. Each intermediate matrix is
+invertible and its maximum operator norm on the block is
+at most $1/2$.
+
+We can realise these changes by homeomorphisms. Subdivide a
+regular segment so that consecutive matrices $A,B$ satisfy
+$\|A^{-1}B-1\|<1/4$. Precompose on a small ball of linearity by
+\[
+               z\longmapsto z+(A^{-1}B-1)\rho(\|z\|)z ,
+\]
+where $\rho$ is one on the inner half and decreases linearly to
+zero on the boundary, remaining zero outside. The cut-off vector
+$\rho(\|z\|)z$ is $3$-Lipschitz, by expanding the difference
+with the shorter vector multiplying the change of weight.
+The perturbation has Lipschitz constant less than one and gives
+a homeomorphism by contraction, isotopic to the identity by
+scaling the perturbation. It preserves the ball. The composite
+uses matrices on the regular segment, so its only fixed point
+in the ball is the centre. Use smaller balls at successive steps.
+
+A contracting diagonal block can be deformed to zero to compute
+its contribution, which is one by the constant map. With first
+entry two deform just the transverse block to zero. For the germ
+$(s,v)\mapsto(2s,0)$ extend the first coordinate from a closed
+chart ball to $M$, double it, clip it to a small closed interval
+$[-a,a]$, and map back along the axis. This map factors through
+an interval and has Lefschetz number one. It fixes exactly the
+centre and both endpoints. Each endpoint has a constant germ and
+contributes one. The centre contributes $1-1-1=-1$.
+\end{proof}
+
+\subsection*{Cancelling a pair}
+
+Suppose now that $\chi(M)=0$. For the homeomorphism of
+\Cref{prop:cw-isolation} the singleton contributions sum to zero.
+If there are any fixed points at all, take a closest pair of
+opposite signs in the box. The open segment joining them contains
+no other fixed point, since such a point would give a closer pair.
+We shall remove just these two points, retaining the chart
+conditions and the germs at all remaining fixed points.
+
+Use affine coordinates $(s,z,w)$, $w\in\R^{d-2}$, with the negative
+point at $(0,0,0)$ and the positive one at $(1,0,0)$. Put
+\[
+       c(s)=\tfrac14\min(s,1-s),\qquad
+       \alpha(s)=(s,0,0),\qquad \beta(s)=(s,c(s),0).
+\]
+The lower edge $\alpha([0,1])$ is in the box by convexity.
+Choose the transverse scale small enough that the closed strip
+\[
+           T=\{(s,z,0):0\le s\le1,\ 0\le z\le c(s)\}
+\]
+misses all other fixed points.
+
+\paragraph{The ends of the strip.}
+Following \Cref{lem:cw-sign}, take the first two diagonal entries
+to be $r,\lambda$, where $r=2$ on the left and $r=1/2$ on the
+right. With $\sigma=1$ on the left and $-1$ on the right,
+join this block to
+\[
+                  \begin{pmatrix}1&1/4\\ \sigma/4&\lambda\end{pmatrix}
+\]
+by a segment. The determinant has the sign of $\lambda$ throughout,
+since the product of the off-diagonal terms has magnitude at
+most $1/16$. The determinant of the difference from the identity
+is $(1-t)(1-r)(1-\lambda)-\sigma t^2/16$, which never vanishes.
+After realising the changes, the formula near each end is
+\[
+       f(s,z,w)=(s+z/4,c(s)+\lambda z,T_0w),\qquad
+       \|T_0\|\le1/2 .
+\]
+In particular $f\alpha=\beta$ near the ends. Here we suppress
+the chart from the notation whenever both points are in it.
+
+\paragraph{Making the edges correspond.}
+First separate $f\alpha$ from the lower edge except at the endpoints.
+The remaining contacts after excluding the two short end intervals
+are compact and miss the fixed set. Use disjunction on lines,
+with a postcomposition small compared to the displacement gap on
+the closure of the working patch. We can keep short end arcs
+unchanged since they miss the compact set of unwanted contacts.
+
+Take disjoint small closed boxes about the endpoints, with no
+other fixed points. The image arc and $\beta$ agree until well
+after they have left the boxes, and do not re-enter them, by the
+endpoint formulas and compactness of the middle arcs. Interpolate
+between the two arcs keeping the ends still. On the middle square
+of parameters perturb the interpolation off the lower edge and
+the remaining fixed points, keeping the prescribed boundary values.
+As in \Cref{sec:cw-common-chart}, piecewise affine approximation
+on a square followed by small translation suffices. Push radially
+out of slightly enlarged endpoint boxes by taking the maximum of
+the old and enlarged radii for the radial distance to each endpoint.
+A point off the lower edge cannot land on it under these pushes,
+by convexity. The enlarged boxes can still miss the prescribed
+middle boundary values and all other fixed points.
+
+Thus the moving tracks are in a compact subset of the open patch
+outside the boxes, lower edge and remaining fixed points. Ambient
+approximation followed by exact matching gives $g$ fixed on the
+protected sets and off the chart, with $gf\alpha=\beta$.
+Indeed $\beta$ exits each box across the interior of a face so
+the local convexity condition at the exits holds. Temporarily
+conjugate $f$ by $g$. The new map preserves the endpoint formulas
+and takes the lower edge onto the upper edge with the prescribed
+parametrisation.
+
+\paragraph{Transverse control.}
+Near the lower edge we want the implication
+\begin{equation}
+\label{eq:cw-return}
+  f(s,z,w)=(s,u,w)
+  \quad\Longrightarrow\quad
+  z=0,\quad w=0,\quad
+  \bigl(s\notin[0,1]\ \Longrightarrow\ u<0\bigr).
+\end{equation}
+The endpoint formulas already suffice on fixed end intervals.
+Take $0<r<1/4$ so they hold near the closed end intervals of
+length $r$, and choose $R>0$ so the cylinder
+\[
+              r\le s\le1-r,\qquad \max(|z|,\|w\|)\le R
+\]
+misses the upper edge and the remaining fixed points.
+For small $t\ge0$ let
+\[
+    \nu(t)=t+
+    \max_{\substack{0\le s\le1\\\max(|z|,\|w\|)\le t}}
+             \|f(s,z,w)-\beta(s)\|.
+\]
+The maximum is continuous by scaling the transverse unit ball.
+Extend the maximum constantly beyond a small positive threshold.
+Thus $\nu$ increases strictly from zero.
+
+Make a second temporary change of coordinates $K$ supported in
+the cylinder. First replace the radius $t=\|w\|$ on each ray by
+\[
+    \max\{t,\min(\nu(t),(t+a)/2)\},\qquad
+    a=\min\{s-r,1-r-s,R-|z|,R\}.
+\]
+This is strictly increasing and unchanged for $t\ge a$.
+Write $w'$ for the new vector. Then change $s$ to
+\[
+    s-\operatorname{sgn}(z)\min\{\nu(|z|),b\},\qquad
+    b=\tfrac12\max\{0,\min(s-r,1-r-s,R-\max(|z|,\|w'\|))\}.
+\]
+The adjustment is $1/2$-Lipschitz in $s$ with the other
+coordinates fixed, so both steps give homeomorphisms.
+They fix the lower edge and a neighbourhood of the upper one,
+except that only pointwise fixation is needed on the lower edge.
+
+After conjugation the image of $Kp$ for $p$ near the lower edge
+is the old $f(p)$, outside the cylinder. About each point of the
+open middle interval the new radius and horizontal adjustment
+near the axis have the full magnitudes $\nu(\|w\|)$ and
+$\nu(|z|)$ respectively. If $t=\max(|z|,\|w\|)>0$ one of these
+is $\nu(t)$, strictly greater than the error of $f(p)$ relative
+to $\beta(s)$. Thus agreement of both the first and last
+coordinates is impossible. On the end intervals, including
+the transition points, the new radius is at least $\|w\|$
+whereas the old image radius is at most $\|w\|/2$. The horizontal
+adjustment has weak sign opposite to $z$, whereas the old
+image changes $s$ by $z/4$. This forces $w=z=0$ in case of
+agreement, and the height just beyond either end is negative.
+We have proved \eqref{eq:cw-return} for the conjugate map.
+
+\paragraph{Controlling returns on the rest of the strip.}
+We need \eqref{eq:cw-return} whenever both input and output are
+in a sufficiently thin neighbourhood of the whole strip. Choose
+a compact neighbourhood $N$ of the lower edge inside the region
+where the implication already holds. For $p\in T\setminus
+\operatorname{int}N$ and $q\in T$ with the same first coordinate,
+consider the distance between $f(p)$ and $q$ in $M$. On the
+compact part with $p\in N$ this distance is bounded away from
+zero by \eqref{eq:cw-return}. For a sufficiently small
+$\varepsilon>0$ the set $K_0$ of such $p$ for which some such
+$q$ has distance at most $\varepsilon$ is therefore compact
+and disjoint from $N$.
+
+The contacts of $f(K_0)$ with $T$ miss $f(N)$ and all fixed
+points by injectivity. In a relatively compact open patch about
+these contacts, avoiding the protected sets even on its closure,
+make a postcomposition of size below $\varepsilon$ and below
+the displacement gap there. We claim we can arrange that no
+contact from $K_0$ to $T$ preserves the first coordinate.
+
+Here are the details of the claim. In the plane of $T$ take a
+compact neighbourhood of the original contacts inside the patch.
+Keep all contacts with $T$ in its interior by smallness.
+Apply Baire's theorem to the complete space of supported
+isotopies with the uniform metric on maps and inverses.
+We may first arrange that the image of $K_0$
+misses the edges of a sequence of plane grids of mesh tending
+to zero over this neighbourhood. Indeed for each grid the
+condition is open by compactness and dense by disjunction of
+lines and a plane in dimension $d\ge4$. The image of $K_0$
+always lies in the image of a plane under a chart. Thus its
+intersection with the compact planar neighbourhood has
+arbitrarily fine disjoint open square covers.
+
+On this intersection prescribe the first coordinate of the
+preimage under the current homeomorphism. This is a continuous
+function, which extends over the plane. We want to move each
+point meeting $T$ to a first coordinate different from the
+prescription. Use a sufficiently fine disjoint cover, keeping
+the squares that meet the contacts with $T$. In each such
+square of side $2r$, subdivide the relevant compact set further
+into disjoint small squares so that the prescribed function
+varies from its value at the small square's centre by less than
+$r/2$. Move the finitely many centres within the larger square
+so their new first coordinates differ from the prescribed values
+by more than $r/2$. There is room for this on one side or the
+other, and a square punctured in finitely many points admits
+polygonal paths for the successive moves. Before these moves
+compress the compact piece inside each small square sufficiently
+close to its centre. This gives strict inequality on each whole
+piece. Points of the intersection in unselected squares stay
+fixed and therefore do not make new contacts with $T$.
+
+Shrink supports to obtain planar isotopies and extend them to
+the chart using a cutoff in the transverse coordinates on the
+time parameter. The extensions preserve the plane and cannot
+bring a point into it from outside. This proves the claim.
+
+The resulting homeomorphism still agrees with the previous one
+on $N$. Within $T$ equality of the first coordinates of a point
+and its image now requires that the point lie in
+$\operatorname{int}N$, by the definition of $K_0$ and the
+displacement bound. By compactness the same is true when both
+points lie in some compact neighbourhood $D_0$ of $T$.
+Consequently \eqref{eq:cw-return} applies there.
+
+\paragraph{The final shift.}
+Within $D_0$ apply a vertical isotopy preserving $s$ and $w$,
+never moving a point up, and sending the whole upper edge below
+height zero. To construct it, take a thin neighbourhood of the
+strip inside $D_0$ and extend $c$ by clamping $s$ to $[0,1]$.
+For each extended height $a\ge0$ choose the increasing piecewise
+linear homeomorphism of the vertical line carrying $a$ to
+$-\eta/2$ and fixing the exterior of $[-\eta,a+\eta]$, with
+one linear segment on either side of $a$ inside the interval.
+Take $\eta>0$ small. Interpolate with the identity using a
+continuous weight in $(s,w)$ equal to one on the projection
+of the strip and zero outside a small neighbourhood. Multiplying
+the weight by time gives the isotopy.
+
+A fixed point after this shift within $D_0$ would have its
+unshifted image there too. By \eqref{eq:cw-return} it would
+lie on the axis. Over $[0,1]$ its unshifted image lies on the
+upper edge and is sent strictly below zero. Beyond the ends it
+already had negative height. Neither permits a fixed point.
+
+Undo the two temporary conjugations. This conjugates the last
+postcompositions back into the working chart, retaining their
+identity germs at all other fixed points. Permanent source
+changes were confined to the open box and permanent range
+changes to the chart. Thus the image of the open box remains
+in the chart. The number of fixed points has decreased by two
+and the conditions for repeating the construction still hold.
+Induction finishes the proof of \Cref{thm:cw-isotopy-bound}.
+
+\section{A cancellation with no dimension bound}
+\label{sec:cw-forward}
+
+A simpler local hypothesis removes the need to find and separate
+the two edges of a strip. This gives a criterion even in dimension
+three, though the hypothesis must itself be established.
+
+\begin{proposition}
+\label{prop:cw-forward}
+Let $f$ be a continuous self-map of a metric space with a chart
+$\R\times\R^n$, in which we write $f(s,v)=(u,w)$ for returns
+to the chart. Suppose the segment $[0,1]\times\{0\}$ maps into
+itself, with the endpoints fixed and $u>s$ in its interior.
+In neighbourhoods of the two ends assume
+\[
+ v\ne0\ \Longrightarrow\ \|w\|<\|v\|,\qquad
+ v=0,\ s\notin[0,1]\ \Longrightarrow\ u<s.
+\]
+Then postcomposition with an isotopy supported in any prescribed
+neighbourhood of the segment can remove the two endpoints without
+changing any other fixed point or its germ.
+\end{proposition}
+
+\begin{proof}
+Take a thin closed tube $[-R,1+R]\times\{\|v\|\le R\}$.
+By compactness it can be taken inside the prescribed neighbourhood
+with all images in the chart. Each point there either satisfies
+the endpoint conditions or has $0<s<1$ and $u>s$. For small
+$t\ge0$ let $\nu(t)$ be $t$ plus the maximum of $\|w\|$ over
+$0\le s\le1$, $\|v\|\le t$, extending the maximum constantly
+thereafter. It is continuous and strictly increasing from zero.
+
+Let $A$ expand transverse radii $t$ to
+$\max(t,\min(\nu(t),(t+a)/2))$, with
+$a=\min(R,s+R,1+R-s)$. Scale $a$ by time for an isotopy.
+Let $H$ be a shift to the left parallel to the axis, supported
+in the tube where $\|v\|<R/2$, sending the whole axial segment
+below coordinate zero as in the final shift above.
+
+If $Hf(s,v)=A(s,v)$ in the tube, then $v\ne0$ by the axial inequalities.
+Equality requires $\|w\|\ge\|v\|$, so $0<s<1$ and $u>s$.
+The shift must be active, giving $\|w\|<R/2$. But $a=R$ and
+$\nu(\|v\|)>\|w\|$, so the expanded radius exceeds $\|w\|$.
+This is impossible. Both motions preserve the tube and fix
+its complement. Thus postcomposition by $A^{-1}H$ preserves
+all other fixed points and their germs.
+\end{proof}

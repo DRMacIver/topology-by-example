@@ -23,6 +23,17 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: samelson-small-maps
+  kind: reference
+  authors: [Hans Samelson]
+  title: On small maps of manifolds
+  year: 1965
+  journal: Pacific Journal of Mathematics
+  volume: 15
+  pages: 1401–1403
+  doi: 10.2140/pjm.1965.15.1401
+  url: https://doi.org/10.2140/pjm.1965.15.1401
+
 - id: baron-2017-big-graphs
   kind: reference
   authors: [Karol Baron]

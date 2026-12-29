@@ -21,7 +21,7 @@ direction of David R. MacIver, who reviews it and is responsible for it.
 section _Consolidated_001
 
 /-!
-# Acyclic models for natural maps on augmented chains over a field
+# Acyclic models for natural maps on augmented chains over a commutative ring
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -31,10 +31,10 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.CWComplexes.Hopf
 
--- The coefficient field varies between applications, so there is no global instance.
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+variable [ChainCoefficients]
 
 universe u
 
@@ -356,10 +356,10 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.CWComplexes.Hopf
 
--- The coefficient field varies between applications, so there is no global instance.
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+variable [ChainCoefficients]
 
 universe u
 
@@ -452,10 +452,10 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.CWComplexes.Hopf
 
--- The coefficient field varies between applications, so there is no global instance.
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+variable [ChainCoefficients]
 
 universe u
 
@@ -531,7 +531,7 @@ def freeSing : Free singular.{u} where
   deg _ _ _ := rfl
   rep _ i f := singMap_e f.hom i.down _
 
-omit [Coefficients] in
+omit [ChainCoefficients] in
 /-- A universal simplex is contractible. -/
 theorem model_contractible (n : ℕ) : ContractibleSpace (Δ.{u} n) :=
   Homeomorph.ulift.contractibleSpace_iff.mpr inferInstance
@@ -577,10 +577,10 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.CWComplexes.Hopf
 
--- The coefficient field varies between applications, so there is no global instance.
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+variable [ChainCoefficients]
 
 universe u
 

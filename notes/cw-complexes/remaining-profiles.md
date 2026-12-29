@@ -1,7 +1,15 @@
 # What remains in the compact connected CW study
 
+**Update for 0.11.0.** The [index](../../monographs/wip/compact-connected-cw-complexes/generated/frontier_triage.tex)
+has 22 unresolved assignments out of 412 candidates. All require
+homogeneity. For 21 of them the
+[fixed-point question reduces to three-manifolds](../../content/theorems/cw-homogeneous-homeomorphisms-three.md).
+The other asks for a homotopy torus without a compatible group structure.
+The [examples guide](../algebraic-topology/examples.md) records the
+16 additional witnesses since version 0.10.0.
+
 **Update for 0.10.0.** The [classification](../algebraic-topology/examples.md)
-now has 374 witnesses among 443 candidates. The [small cover](../../content/spaces/rationally-acyclic-small-cover/index.md)
+then had 374 witnesses among 443 candidates. The [small cover](../../content/spaces/rationally-acyclic-small-cover/index.md)
 answers the manifold question below. Subdividing a cross edge in the
 join of the pentagons changes the character calculation. The counts
 and unsuccessful construction below describe the earlier investigation.

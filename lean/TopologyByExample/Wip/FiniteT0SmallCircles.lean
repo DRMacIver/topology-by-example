@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.FiniteT0SmallOrders
+public import TopologyByExample.Spaces.SeifertOrder.Codes
 public import TopologyByExample.Wip.FiniteT0FastCylinderGlue
 public import TopologyByExample.Slices.FiniteT0.PromotedCorePart01
 public import TopologyByExample.Slices.FiniteT0.Pi1CertificatesPart01

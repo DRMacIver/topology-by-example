@@ -491,10 +491,12 @@ def generate_frontier_triage(m) -> str:
     sectors = [
         (r"Homogeneous, $\chi=0$, HFPP",
          ("homogeneous", "euler-characteristic-zero", "homeomorphism-fixed-point-property")),
-        ("Other homogeneous complexes", ("homogeneous",)),
-        ("Aspherical", ("aspherical",)),
-        (r"FPP with $\chi=0$", ("fixed-point-property", "euler-characteristic-zero")),
-        ("Other complexes with FPP", ("fixed-point-property",)),
+        ("Homogeneous aspherical H-spaces", ("homogeneous", "aspherical", "h-space")),
+        ("Homogeneous aspherical complexes with FPP",
+         ("homogeneous", "aspherical", "fixed-point-property")),
+        ("Homogeneous aspherical complexes with HFPP",
+         ("homogeneous", "aspherical", "homeomorphism-fixed-point-property")),
+        ("Other homogeneous aspherical complexes", ("homogeneous", "aspherical")),
         ("Remaining complexes", ()),
     ]
     lines = [
@@ -511,6 +513,8 @@ def generate_frontier_triage(m) -> str:
     remaining = missing.copy()
     for name, conditions in sectors:
         subset = {p for p in remaining if matches(p, conditions)}
+        if not subset:
+            continue
         lines.append(rf"{name} & {len(subset):,} \\")
         remaining -= subset
     lines += [

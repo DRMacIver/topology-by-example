@@ -20,10 +20,10 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.CWComplexes.Hopf
 
--- The coefficient field varies between applications, so there is no global instance.
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+variable [ChainCoefficients]
 
 universe u
 
