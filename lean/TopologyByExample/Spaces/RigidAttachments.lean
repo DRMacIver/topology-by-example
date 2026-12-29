@@ -919,57 +919,21 @@ theorem not_nowhereLocallyCompactSpace :
 
 /-! ### Contractibility and connectedness -/
 
-/-- `RigidAttachment K d` is contractible whenever `K` is contractible (geodesically deform every
-subtree onto `K × {0}`, then contract `K`). -/
-theorem contractibleSpace [ContractibleSpace K] : ContractibleSpace (RigidAttachment K d) := by
-  obtain ⟨k₀, ⟨HK⟩⟩ := id_nullhomotopic K
-  let clamp : I × RigidAttachment K d → I := fun p ↦
-    ⟨max 0 (min 1 (2 * (p.1 : ℝ) - 1)), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
-  let Hfun : I × RigidAttachment K d → RigidAttachment K d := fun p ↦
-    if (p.1 : ℝ) ≤ 1 / 2 then
-      attachGeodesic ((1 - 2 * (p.1 : ℝ)) * subTotalLen p.2.val.2) p.2
-    else
-      baseIncl (HK (clamp p, p.2.val.1))
-  let H : ContinuousMap.Homotopy (ContinuousMap.id (RigidAttachment K d))
-      (ContinuousMap.const (RigidAttachment K d) (baseIncl k₀)) :=
-    { toFun := Hfun
-      continuous_toFun := by
-        refine Continuous.if_le ?_ ?_
-          (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
-        · exact continuous_attachGeodesic.comp
-            (((continuous_const.sub (continuous_const.mul
-              (continuous_subtypeVal.comp continuous_fst))).mul
-              (continuous_subTotalLen_attach.comp continuous_snd)).prodMk continuous_snd)
-        · have hclamp : Continuous clamp := Continuous.subtype_mk
-            (continuous_const.max (continuous_const.min
-              ((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).sub
-                continuous_const))) _
-          exact continuous_baseIncl.comp (HK.continuous.comp
-            (hclamp.prodMk (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd))))
-        · intro p hp
-          have h1 : (1 - 2 * (p.1 : ℝ)) * subTotalLen p.2.val.2 = 0 := by rw [hp]; ring
-          rw [h1, attachGeodesic_zero]
-          have h0 : clamp p = 0 := by
-            apply Subtype.ext; change max 0 (min 1 (2 * (p.1 : ℝ) - 1)) = 0; rw [hp]; norm_num
-          rw [h0, HK.apply_zero]
-          rfl
-      map_zero_left := fun x ↦ by
-        have h0 : ((0 : I) : ℝ) ≤ 1 / 2 := by norm_num
-        dsimp only [Hfun]
-        rw [ite_eq_left h0]
-        have hval : (1 - 2 * ((0 : I) : ℝ)) * subTotalLen x.val.2 = subTotalLen x.val.2 := by
-          norm_num
-        rw [hval, attachGeodesic_totalLen]
-        rfl
-      map_one_left := fun x ↦ by
-        have h1 : ¬((1 : I) : ℝ) ≤ 1 / 2 := by norm_num
-        dsimp only [Hfun]
-        rw [ite_eq_right h1]
-        have hone : clamp (1, x) = 1 := by
-          apply Subtype.ext; change max 0 (min 1 (2 * ((1 : I) : ℝ) - 1)) = 1; norm_num
-        rw [hone, HK.apply_one]
-        rfl }
-  exact (contractible_iff_id_nullhomotopic (RigidAttachment K d)).2 ⟨baseIncl k₀, ⟨H⟩⟩
+/-- The paths from the base depend continuously on both point and time. -/
+theorem continuous_pathToBase :
+    Continuous (fun p : I × RigidAttachment K d ↦ pathToBase p.2 p.1) :=
+  continuous_attachGeodesic.comp
+    (((continuous_subtypeVal.comp continuous_fst).mul
+      (continuous_subTotalLen_attach.comp continuous_snd)).prodMk continuous_snd)
+
+/-- The attachment retracts onto its base by the geodesic homotopy. -/
+def homotopyEquivBase : ContinuousMap.HomotopyEquiv (RigidAttachment K d) K :=
+  homotopyEquivOfSectionPaths baseRetract ⟨baseIncl, continuous_baseIncl⟩ baseRetract_baseIncl
+    pathToBase continuous_pathToBase
+
+/-- The attachment over a contractible base is contractible. -/
+theorem contractibleSpace [ContractibleSpace K] : ContractibleSpace (RigidAttachment K d) :=
+  homotopyEquivBase.contractibleSpace
 
 /-- `RigidAttachment K d` is path-preconnected whenever `K` is contractible. -/
 theorem pathPreconnectedSpace [ContractibleSpace K] :

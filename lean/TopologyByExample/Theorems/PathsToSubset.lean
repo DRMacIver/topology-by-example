@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.Connectedness
+public import Mathlib.Topology.Homotopy.Equiv
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -13,7 +14,8 @@ import Mathlib.Tactic.TypeStar
 
 A continuous section and paths in the fibres to its image lift preconnectedness of
 arbitrary subsets of the base. For path preconnectedness of the whole space, the paths
-need only reach the image of a continuous map.
+need only reach the image of a continuous map. If the paths to a section vary
+continuously, the section and retraction give a homotopy equivalence.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -60,5 +62,21 @@ theorem PathPreconnectedSpace.of_joined_image [PathPreconnectedSpace Y] {i : Y �
   obtain ⟨y, hy⟩ := h x
   obtain ⟨y', hy'⟩ := h x'
   exact hy.symm.trans (((PathPreconnectedSpace.joined y y').map hi).trans hy')
+
+open ContinuousMap in
+/-- A retraction is a homotopy equivalence when paths from the section to each point
+can be chosen continuously. The paths need not stay in the fibres. -/
+@[expose] def homotopyEquivOfSectionPaths (r : C(X, Y)) (i : C(Y, X)) (hri : LeftInverse r i)
+    (γ : ∀ x, Path (i (r x)) x) (hγ : Continuous fun p : unitInterval × X ↦ γ p.2 p.1) :
+    X ≃ₕ Y where
+  toFun := r
+  invFun := i
+  left_inv := ⟨{
+    toFun := fun p ↦ γ p.2 p.1
+    continuous_toFun := hγ
+    map_zero_left := fun x ↦ (γ x).source
+    map_one_left := fun x ↦ (γ x).target }⟩
+  right_inv := by
+    rw [show r.comp i = ContinuousMap.id Y from ContinuousMap.ext hri]
 
 end TopologyByExample
