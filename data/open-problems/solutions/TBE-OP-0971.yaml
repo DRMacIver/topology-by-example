@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0971
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixedDowker.op0971
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  This verifies the known diamond consistency result for Dowker products by a two-colour
+  construction. Use diamond to guess countable sequences of unbounded relations and
+  interleave ladders on ω₁. Each factor is normal and countably paracompact. The mixed
+  product is normal, but a decreasing sequence of closed diagonal levels with empty
+  intersection witnesses failure of countable paracompactness. ZFC existence remains open.
