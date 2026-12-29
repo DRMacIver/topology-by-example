@@ -46,17 +46,26 @@ theorem small_motion (hw : Available 2)
 
 /-- All endpoint fixed points lie in a common chart and their tracks
 lie individually in charts, possibly different for different points. -/
+theorem small_tracks (hw : Available 2)
+    (hc : ∀ x : X, ∃ e : V 3 → X, IsOpenEmbedding e ∧ e 0 = x) {ε : ℝ} (hε : 0 < ε) :
+    ∃ (J : Isotopy X) (e : E 2 → X) (S : Set (E 2)), FiniteAffine (J.map 1) e S ∧
+      (∀ x : X, ∃ b : V 3 → X, IsOpenEmbedding b ∧ ∀ t, J.map t x ∈ range b) ∧
+      ∀ t x, dist (J.map t x) x < ε := by
+  choose a ha ha' using hc
+  obtain ⟨δ, hδ, hd⟩ := lebesgue_number_lemma_of_metric (isCompact_univ (X := X))
+    (fun x ↦ (ha x).isOpen_range) (fun x _ ↦ mem_iUnion.mpr ⟨x, 0, ha' x⟩)
+  obtain ⟨J, e, S, hf, hj⟩ := small_motion hw (fun x ↦ ⟨a x, ha x, ha' x⟩) (lt_min hδ hε)
+  refine ⟨J, e, S, hf, fun x ↦ ?_, fun t x ↦ (lt_min_iff.mp (hj t x)).2⟩
+  obtain ⟨y, hy⟩ := hd x (mem_univ _)
+  exact ⟨a y, ha y, fun t ↦ hy (mem_ball.mpr (lt_min_iff.mp (hj t x)).1)⟩
+
+/-- Keep the track containment without specifying a displacement bound. -/
 theorem finite_tracks (hw : Available 2)
     (hc : ∀ x : X, ∃ e : V 3 → X, IsOpenEmbedding e ∧ e 0 = x) :
     ∃ (J : Isotopy X) (e : E 2 → X) (S : Set (E 2)), FiniteAffine (J.map 1) e S ∧
       ∀ x : X, ∃ b : V 3 → X, IsOpenEmbedding b ∧ ∀ t, J.map t x ∈ range b := by
-  choose a ha ha' using hc
-  obtain ⟨δ, hδ, hd⟩ := lebesgue_number_lemma_of_metric (isCompact_univ (X := X))
-    (fun x ↦ (ha x).isOpen_range) (fun x _ ↦ mem_iUnion.mpr ⟨x, 0, ha' x⟩)
-  obtain ⟨J, e, S, hf, hj⟩ := small_motion hw (fun x ↦ ⟨a x, ha x, ha' x⟩) hδ
-  refine ⟨J, e, S, hf, fun x ↦ ?_⟩
-  obtain ⟨y, hy⟩ := hd x (mem_univ _)
-  exact ⟨a y, ha y, fun t ↦ hy (mem_ball.mpr (hj t x))⟩
+  obtain ⟨J, e, S, hf, ht, _⟩ := small_tracks hw hc zero_lt_one
+  exact ⟨J, e, S, hf, ht⟩
 
 assert_standard_axioms finite_tracks
 

@@ -32,8 +32,16 @@ open Sweep
 
 variable {X : Type} [MetricSpace X] [CompactSpace X]
 
-/-- A relative realization of the axis movement suffices for radial cancellation. -/
-theorem Transport.radial (h : Transport X) : RadialRemoval X := by
+/-- It suffices to cancel a pair in the presence of a motion stationary
+near the ends carrying the image arc to the desired forward position. -/
+theorem radial_of_motion
+    (h : ∀ {e : Space → X} {O W : Set X} {J G : Isotopy X}, IsOpenEmbedding e →
+      IsOpen W → e 0 ∈ W → e (1, 0) ∈ W → (∀ t x, x ∈ W → G.map t x = x) →
+      IsOpen O → J ∈ Isotopy.supportedIn O → (∀ s ∈ Icc (0 : ℝ) 1, e (s, 0) ∈ O) →
+      (∀ x ∈ O, J.map 1 x = x → x = e 0 ∨ x = e (1, 0)) →
+      (∀ t s, s ∈ Ioo (0 : ℝ) 1 → G.map t (J.map 1 (e (s, 0))) ∈ O) →
+      Radial (J.map 1) e → Advances (G.map 1 ∘ J.map 1) e →
+      Removable (J.map 1) O (e 0) (e (1, 0))) : RadialRemoval X := by
   intro e O J he ho ha hs hx hy hf h₀ h₁
   obtain ⟨T, ht, ht₀, ht₁, ht₀', ht₁', hm⟩ := forward_target he ho ha
   let G := J.inverse.trans T
@@ -61,10 +69,15 @@ theorem Transport.radial (h : Transport X) : RadialRemoval X := by
     rw [comp_apply, hh]
     exact hm s hss
   have hr : Radial (J.map 1) e := ⟨h₀, h₁⟩
-  have hO : MapsTo f O O :=
-    (Isotopy.mapsTo_supportedIn hd.support 1).comp (Isotopy.mapsTo_supportedIn hs 1)
-  exact (h.remove he hw hw₀ hw₁ hs' ho hO ha hf' ht' (hr.post he hd) hmv).post
+  have hJ := Isotopy.trans_mem_supportedIn hs hd.support
+  exact (h he hw hw₀ hw₁ hs' ho hJ ha hf' ht' (hr.post he hd) hmv).post
     hd.support hd.fixed hd.last
+
+/-- A relative realization of the axis movement suffices for radial cancellation. -/
+theorem Transport.radial (h : Transport X) : RadialRemoval X := by
+  apply radial_of_motion
+  intro e O W J G he hw hx hy hg ho hj ha hf ht hr hm
+  exact h.remove he hw hx hy hg ho (Isotopy.mapsTo_supportedIn hj 1) ha hf ht hr hm
 
 /-- Relative arc transport suffices for a fixed-point-free motion in dimension three. -/
 theorem Transport.free [ConnectedSpace X] [CWComplexSpace X] (h : Transport X)

@@ -9,7 +9,7 @@ lean: TopologyByExample.FixedPointIndex.Sweep.LocalIsolation.perturb_high
 
 Let $X$ be a [compact](../properties/compact.md) metric space,
 $h$ a homeomorphism of $X$ and $e\colon E\to X$ an open embedding,
-where $E=\mathbb R^m\times\mathbb R$ and $m\ge3$. Suppose that
+where $E=\mathbb R^m\times\mathbb R$ and $m\ge2$. Suppose that
 
 * $\operatorname{Fix}(h)$ is [totally disconnected](../properties/totally-disconnected.md)
   and contained in $e(\{0\}\times\mathbb R)$,
@@ -48,8 +48,9 @@ cube and the [chart extension theorem](manifold-chart-germ-extension.md)
 to obtain a compactly supported homeomorphism $H$ of $E$ representing
 $h$ on $\overline B_R$.
 
-As in the [concentration of returns](manifold-fixed-cylinder.md),
-make a coordinate change $W$ so that, for $J=WHW^{-1}$, whenever
+Use the coordinate changes from the
+[concentration of returns](manifold-fixed-cylinder.md). Here is
+the local construction of $W$ so that, for $J=WHW^{-1}$, whenever
 $z,J(z)\in\overline B_1$ both have horizontal norm below $1/100$
 and height below $-99/100$. We detail how to keep the support of
 $W$ compactly inside $B_R$.

@@ -5614,6 +5614,9 @@ public import TopologyByExample.Theorems.PlaneReturns.Sparse
 public import TopologyByExample.Theorems.FixedPointCubical.AvoidResidual
 public import TopologyByExample.Theorems.PlaneContacts.Dimension
 public import TopologyByExample.Theorems.PairCancellation.Reduction
+public import TopologyByExample.Theorems.PairCancellation.Stationary
+public import TopologyByExample.Theorems.PairCancellation.PreparedOrder
+public import TopologyByExample.Theorems.PairCancellation.PreparedRemoval
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation
