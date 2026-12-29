@@ -90260,8 +90260,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 19, p. 42",
-      "axioms_or_forcing_note": "ZFC lifting problem; the point-finite analogue holds positively (Ohta-Yamazaki).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 19, p. 42).",
+      "axioms_or_forcing_note": "Negative consistency relative to a supercompact cardinal. The point-finite analogue holds by Ohta and Yamazaki.",
+      "status_notes": "A free countably complete ultrafilter gives a counterexample by deleting a corner. The positive consistency direction remains open. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 19, p. 42).",
       "rank": 3076,
       "id": "TBE-OP-3076"
     },
@@ -111173,8 +111173,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 17, p. 42",
-      "axioms_or_forcing_note": "ZFC implication problem in the diagram of extension properties between pi- and C-embedding.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 17, p. 42).",
+      "axioms_or_forcing_note": "Negative consistency relative to a supercompact cardinal.",
+      "status_notes": "A free countably complete ultrafilter gives a counterexample by deleting a corner. The positive consistency direction remains open. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 17, p. 42).",
       "rank": 3822,
       "id": "TBE-OP-3828"
     },
@@ -111200,8 +111200,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 18, p. 42",
-      "axioms_or_forcing_note": "ZFC implication problem in the extension-property diagram.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 18, p. 42). Formalization corrected on 2026-12-11 (issue #46). The subspace is nonempty.",
+      "axioms_or_forcing_note": "Negative consistency relative to a supercompact cardinal.",
+      "status_notes": "A free countably complete ultrafilter gives a counterexample by deleting a corner. The positive consistency direction remains open. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 18, p. 42). Formalization corrected on 2026-12-11 (issue #46). The subspace is nonempty.",
       "rank": 3823,
       "id": "TBE-OP-3829"
     },
