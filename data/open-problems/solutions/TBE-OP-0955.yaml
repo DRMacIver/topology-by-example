@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0955
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-29"
 contributor: "David R. MacIver"
@@ -14,5 +14,6 @@ notes: >-
   directed graphs on ω₂ and enough labels for every binary colouring. Use all same-colour
   pairs and asymmetric edges across each cut to generate a filter. For an arbitrary
   assignment the simultaneous pattern property gives a mutual pair after thinning its finite
-  supports. This proves the known consistency result for Dowker filters. ZFC existence
-  remains open here.
+  supports. This formalises the known consistency result of Balogh and Gruenhage (On a
+  problem of C. H. Dowker, J. Symbolic Logic 56, 1991), later simplified by Cummings and
+  Morgan. Existence in ZFC is not settled here.
