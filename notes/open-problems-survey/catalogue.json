@@ -19320,7 +19320,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Oxford 2000 (Moore), Problem 1, p. 159",
       "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1} (CH implies 2^c nontrivial autohomeomorphisms)",
-      "status_notes": "Equality of the two powers makes the premise false. A countermodel requires 2^ℵ₀ < 2^ℵ₁ together with the triviality of every autohomeomorphism of ℕ*. Asks whether weak CH alone produces a nontrivial autohomeomorphism of N*.",
+      "status_notes": "Independent of ZFC. Equality of the two powers makes the premise false. In a Cohen and Silver model the strict power inequality holds but every autohomeomorphism of ℕ* is trivial.",
       "rank": 565,
       "id": "TBE-OP-0565"
     },
@@ -32231,7 +32231,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §1.6, p. 125",
       "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1} (open even under CH alone)",
-      "status_notes": "Equality of the two powers makes the premise false. A countermodel requires 2^ℵ₀ < 2^ℵ₁ together with separability of every perfectly normal compact Hausdorff space. Diamond yields a nonseparable perfectly normal compactum, but whether 2^{aleph_0} < 2^{aleph_1} (or even CH) suffices remains open.",
+      "status_notes": "Independent of ZFC. In a random extension the strict power inequality holds but every perfectly normal compact Hausdorff space is separable. Diamond gives a nonseparable perfectly normal compactum. This leaves open whether CH suffices.",
       "rank": 1021,
       "id": "TBE-OP-1021",
       "difficulty": "D4",
