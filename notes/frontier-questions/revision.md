@@ -590,5 +590,25 @@ a witness leaving the omitted sign unknown, and 78 had a profile
 with at least 340 known signs and no opposing sign. Two questions
 failed both tests.
 
+### Combining the searches
+
+The bounded search on the second shortlist found nine witnesses,
+35 questions with opposite answers under different hypotheses and
+377 further conditional results or matches. It finished without
+errors or timeouts.
+Among the 17,579 remaining candidates, one had a contradiction
+under a construction. We keep such questions in the graph so that
+the contradiction can also exclude other questions leading to them.
+
+| Outcome | First five shortlists | First additional | Second additional | Total |
+| --- | ---: | ---: | ---: | ---: |
+| Input | 149,058 | 18,000 | 18,000 | 185,058 |
+| Witness | 389 | 0 | 9 | 398 |
+| Opposite answers under different hypotheses | 675 | 28 | 35 | 738 |
+| Other conditional results or matches | 9,823 | 320 | 377 | 10,520 |
+| Further links to catalogue problems | 5,821 | 0 | 0 | 5,821 |
+| Entered the graph | 132,350 | 17,652 | 17,579 | 167,581 |
+| Of these, contradictions under constructions | 139 | 0 | 1 | 140 |
+
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
