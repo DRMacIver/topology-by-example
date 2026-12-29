@@ -461,6 +461,7 @@ def build_fig_open_22851dff():
 
 
 WIP = "lean/TopologyByExample/Wip/"
+SMALL_ORDERS = "lean/TopologyByExample/Spaces/SeifertOrder/Codes.lean"
 
 
 def klein_fans():
@@ -510,7 +511,7 @@ def matrix(d, x, y, rows, cols, step, color, *, transpose=False, left=True, top=
 
 
 def bundle():
-    d = Drawing(_load_lean_code(WIP + "FiniteT0SmallOrders.lean", "bundle"))
+    d = Drawing(_load_lean_code(SMALL_ORDERS, "bundle"))
     src = (ROOT / WIP / "FiniteT0SmallBundle.lean").read_text()
     levels = list(
         map(int, re.search(r"def levels .*?:=\s*\[([^]]+)\]", src).group(1).split(","))
@@ -579,7 +580,7 @@ def acyclic():
 
 
 def seifert():
-    d = Drawing(_load_lean_code(WIP + "FiniteT0SmallOrders.lean", "sphere"))
+    d = Drawing(_load_lean_code(SMALL_ORDERS, "sphere"))
     # In each tuple, moving one step cyclically induces the same automorphism.
     groups = [
         [0, 3, 1, 4, 2],

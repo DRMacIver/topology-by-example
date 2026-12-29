@@ -21,8 +21,8 @@ hypothetical singular filling with order chains, it suffices to work in the
 finite subspace containing its compact support and the eight faces.
 
 This argument combines the filling and pairing proofs from `FiniteT0ReflectFilling`
-and `FiniteT0TrianglePairing` with the covering lemmas from `FiniteT0DualCover`,
-`FiniteT0DualCriterion` and `FiniteT0LiftOctahedron`.
+and `FiniteT0TrianglePairing` with the covering lemmas from
+`Theorems.OrderDuality.Cover`, `Theorems.OrderDuality.Criterion` and `FiniteT0LiftOctahedron`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

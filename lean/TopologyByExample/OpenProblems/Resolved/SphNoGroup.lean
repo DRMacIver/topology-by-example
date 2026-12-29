@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.SphCentre
 public import TopologyByExample.OpenProblems.Resolved.SphCube
-import TopologyByExample.OpenProblems.Resolved.SphRoots
+import TopologyByExample.Theorems.SevenSphere.Roots
 
 /-!
 # Compact simply connected groups do not have dimension seven
@@ -18,7 +18,7 @@ algebra of dimension `n + 1`. This quotient has no nontrivial characters, so the
 Lie algebra is nondegenerate, and the dimension is not seven.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. Codex (OpenAI's AI model) adapted it under the direction of David R. MacIver.
 -/
 
 public section
@@ -40,10 +40,11 @@ theorem coveringDimLe_six {G : Type} [Group G] [TopologicalSpace G] [IsTopologic
   obtain ⟨ι, _, _, σ, hσ, hi, hu⟩ := hN.exists_faithful
   have : ConnectedSpace (G ⧸ N) := QuotientGroup.mk_surjective.connectedSpace
     QuotientGroup.continuous_mk
-  refine finrank_ne_seven (killingForm_nondegenerate (D := D) hσ hi hu ?_) h7
+  refine TopologyByExample.SevenSphere.finrank_ne_seven
+    (killingForm_nondegenerate (D := D) hσ hi hu ?_) h7
   refine central_eq_zero hσ hi hu fun χ hχ x ↦ ?_
   obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective x
-  exact character_trivial (χ := χ.comp (QuotientGroup.mk' N))
+  exact TopologyByExample.SevenSphere.character_trivial (χ := χ.comp (QuotientGroup.mk' N))
     (hχ.comp QuotientGroup.continuous_mk) g
 
 end TopologyByExample.OpenProblems.Resolved.SevenSphere

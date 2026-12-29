@@ -10,6 +10,8 @@ complexes and come apart among the other examples.
 * [Library guide](library.md) follows the definitions through the
   comparison theorems, calculation tools and their dependencies.
   It also covers related mathematics outside the main library.
+* [Triangulations and motion](pl-topology.md) gives the recognition
+  and isotopy theorems and the reusable parts of their proofs.
 * [Worked examples and classification](examples.md) connects
   the constructions to particular implications and to the study
   of compact connected CW-complexes.
@@ -59,7 +61,7 @@ the attachment constructions and their limits.
 |---|---:|---:|---:|---:|
 | [Local homotopy and paths](../../content/slices/local-homotopy.md) | 20 | 6,384 | 6,384 | 0 |
 | [Homology and networks](../../content/slices/homology-and-networks.md) | 20 | 9,408 | 9,408 | 0 |
-| [Compact connected CW-complexes](../../content/slices/compact-connected-cw-complexes.md) | 19 | 443 | 374 | 69 |
+| [Compact connected CW-complexes](../../content/slices/compact-connected-cw-complexes.md) | 19 | 412 | 390 | 22 |
 | [Polish spaces](../../content/slices/polish-spaces.md) | 31 | 2,317 | 1,177 | 1,140 |
 
 A candidate is a simultaneous assignment of signs remaining after
@@ -69,10 +71,17 @@ its properties outside the study are unknown. The first two studies
 are complete for the stated lists. Enlarging a list can separate
 examples that were formerly interchangeable.
 
-The CW study has gained 54 distinct assignments over the 320 in
+The CW study has gained 70 distinct assignments over the 320 in
 version 0.9.0. They include the
 [small cover](../../content/spaces/rationally-acyclic-small-cover/index.md) answering the
 [aspherical manifold question](../../content/problems/aspherical-rationally-acyclic-manifold.md).
+All remaining assignments require homogeneity. The
+[dimension reduction](../../content/theorems/cw-homogeneous-homeomorphisms-three.md)
+restricts 21 of them to three-manifolds. A
+[triangulation](../../content/theorems/triangulated-three-manifold-motion.md)
+would exclude all 21. The last asks for a
+[homotopy torus](../../content/theorems/cw-abelian-aspherical-torus.md)
+with no compatible topological group law.
 In the Polish study the [orbit obstruction for compact curves](../../content/theorems/nondegenerate-contractible-compact-metrizable-dim-one-not-open-orbits.md)
 first reduced the number of candidates from 2,327 to 2,325. The
 [recognition theorem for the line](../../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md)

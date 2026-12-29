@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2397
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Fibres.op2397_of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Under GCH take a bounded quotient with a countably compact topology excluding nontrivial
+  convergent sequences. A matrix of characters gives a pseudocompact topology on the group.
+  It induces enough characters on countable subsets of the kernel to rule out nontrivial
+  convergent sequences in each fibre.
+  Galindo and Macario (arXiv:0812.5033) had already proved a stronger conclusion under SCH, and
+  in ZFC for groups of size at most 2^(2^𝔠). This award does not settle the question in ZFC.

@@ -12,7 +12,7 @@ import Mathlib.Tactic.Lemma
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Total singular chains over a field
+# Total singular chains over a commutative ring
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -22,10 +22,10 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.CWComplexes.Hopf
 
--- The coefficient field varies between applications, so there is no global instance.
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+variable [ChainCoefficients]
 
 open Lefschetz (Simplex)
 
@@ -102,7 +102,7 @@ private lemma aug_inc (n : ℕ) (c : ConcreteChain 𝕜 X n) :
   | smul _ _ ha => rw [map_smul, map_smul, ha, map_smul]; split <;> simp
   | basis i => rw [incl_e, aug_e]; simp only [e, Finsupp.lsum_single, LinearMap.id_apply]
 
-/-- Singular chains over a field graded by simplex dimension. -/
+/-- Singular chains over a commutative ring graded by simplex dimension. -/
 abbrev sing : Chains where
   B := SX X
   g := Sigma.fst

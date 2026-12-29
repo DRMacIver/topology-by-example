@@ -52,6 +52,84 @@ is contractible. In particular, it is \emph{noncontractibility} that
 forces vanishing Euler characteristic for these H-spaces. Even a closed
 interval admits an H-space multiplication.
 
+\subsection*{Fixed points on an H-space}
+
+\begin{theorem}
+A compact connected CW H-space has the fixed-point property if and
+only if it is contractible.
+\end{theorem}
+
+Contractibility gives the fixed-point property by rational acyclicity.
+In the other direction the trace argument reduces the problem to
+excluding the fixed-point property when $\chi(X)=0$. This is where
+the attaching maps matter. The example of Euler characteristic zero
+in the preceding chapter shows that the numerical condition alone
+does not suffice.
+
+\paragraph{Outline of the geometric argument.}
+Consider a finite closed cover by nonempty path connected CW-complexes
+with finite pairwise intersections. To see why this helps,
+merge intersecting pieces until all have been joined, then reverse
+the mergers. If a union $A\cup B$ has the fixed-point property,
+its finite intersection $A\cap B$ must be a singleton. Otherwise
+map $A$ into $B$ and $B$ into $A$, swapping two intersection points
+and sending all other intersection points to one of the two.
+On each side interpolate the prescribed values along a path using
+a continuous real function. The two maps agree on the intersection
+and together have no fixed point.
+
+At a one-point union both summands inherit the fixed-point property
+by retraction. They also inherit the H-space structure. For a summand
+containing the unit, restrict and project the multiplication. For a
+summand missing the unit, first modify its inclusion near the common
+point to take that point to the unit. This uses a pointed contraction
+of a neighbourhood followed by a path in the other summand. Pointed
+contracting neighbourhoods pass to the summands by retraction, so this
+step works also for intermediate unions. If every original
+piece had nonzero Euler characteristic, each would therefore be
+contractible. The formula $\chi(A\cup B)=\chi(A)+\chi(B)-1$ would
+give $\chi(X)=1$. So one piece must have both Euler characteristic
+zero and the fixed-point property.
+
+To choose the pieces, join cells of dimension at least two whenever
+a nonconstant path in the interior of one lifts through the attaching
+map of the other. Also join two cells if their attaching maps both
+admit such lifts in every subinterval of a common edge interval.
+Take the union of closed cells in each connected component of this
+relation. A nonconstant attaching map stays in the graph and the
+earlier closed cells of its component. Otherwise its image outside
+them would have a relatively open part in a cell of greatest dimension
+met there, giving a further join. Each union cuts every open edge in
+a set with finite frontier. Indeed, within an interval missed by the
+earlier cells, two points missed by the next attaching map cut out
+an interval whose preimage is both open and closed in its connected
+sphere. Two unions covering a common interval would give another
+join, since the intervals admitting the required lifts are dense
+there for both. Subdividing at the frontier points gives the required
+pieces, together with the unused edge segments and single points.
+The latter pieces are arcs, circles and points. None has both
+properties.
+
+Within the chosen block of higher cells the joins let one
+transfer fixed-point contributions of either sign. A useful local
+formula is $y\mapsto b([c(y)])$, where $b$ is a path lifting to a
+later attaching sphere and brackets clip a real coordinate to
+$[0,1]$. The map through the interval has Lefschetz number one.
+If $c(b(0))<0$ and $c(b(1))>1$, each endpoint contributes one,
+leaving contribution $-1$ on the other fixed points. This calculation
+allows paths with repeated values.
+
+Start on the graph with one positive contribution per vertex and
+one negative per edge. The total change required over the remaining
+cells is balanced because the final Euler characteristic is zero.
+Allocate opposite signs along the joins to balance each cell
+separately. When attaching a disk, the chosen lifts move the assigned
+fixed sets into the disk. A collar extends the deformation, and
+relative removal in a coordinate ball deletes the surplus fixed
+points after inserting the signs needed by later cells. At the last
+stage there is no assignment left. This gives the fixed-point-free
+map on the chosen piece.
+
 \section{Infinitely many orbits in a finite complex}
 
 Set $K=\{0\}\cup\{2^{-n}:n\geq 1\}$ and let $f(t)=2\,d(t,K)$ on
@@ -221,6 +299,235 @@ change of signs at $4,8,9$ lies in $G$, as their labels sum to zero.
 The map descends. A fixed orbit would give $(t,-s)=\pm(s,t)$,
 impossible on the boundary of the square.
 
+\section{An aspherical four-manifold with the fixed-point property}
+\label{sec:cw-polygon}
+
+The rational acyclicity of $U$ makes all its Lefschetz numbers equal
+to one. We now construct a four-manifold $X$ where degree two contributes
+to the Lefschetz number, yet the contribution can never be $-1$.
+The essential information comes from two maps of tori, described by pairs of
+commuting loops.
+
+\subsection*{A third small cover}
+
+Use the same construction with $\Gamma$ the join of the pentagon on
+$0,\ldots,4$ and the heptagon on $5,\ldots,11$, each in cyclic order.
+Write the label $(a,b,c,d)$ as $a+2b+4c+8d$, and take
+\[
+ (\lambda_0,\ldots,\lambda_{11})=(1,2,3,5,10,\quad4,8,4,9,7,9,13).
+\]
+The nonzero sums from one vertex or an adjacent pair within a polygon
+are respectively
+\[
+ \{1,2,3,5,6,10,11,15\},\qquad \{4,7,8,9,12,13,14\}.
+\]
+These disjoint lists and the distinct labels at adjacent vertices
+give independence on every clique. Start with the same four pairs
+as for $U$. Subdivide the edges $(3,0),(8,5),(9,5),(10,5)$ in turn,
+inserting $4,9,10,11$. The same chart and asphericity arguments
+therefore give a compact connected aspherical four-manifold
+$X=Z_\Gamma/G$ with a finite cell structure. Its first integral
+homology maps onto $G$ by lifting loops, and $G$ contains the
+simultaneous change of signs at $0,1,2$.
+
+\paragraph{An upper bound.}
+For each nonzero character indexed by $u\in\mathbb F_2^4$, retain the
+vertices with $u\cdot\lambda_i=1$. For $u=3,4,6,7,8,9,10,12,14,15$
+the retained vertices of the pentagon form a nonempty path, possibly
+a single vertex. For $u=1,2,11,13$ this holds in the heptagon. Delete
+successive end vertices of the path until a single vertex remains.
+It is joined to all the remaining vertices, so these can all be
+deleted. There is no contribution in positive degrees.
+
+For $u=5$ the support is $\{0,2,5,7,8,10\}$. Delete $8$, which has
+the same closed neighbourhood as $7$. The result is the join of
+two discrete sets of sizes two and three. Its cubical space is
+$S^1\times Y$ with $Y$ the edge graph of a cube. Since $Y$ has
+eight vertices and twelve edges, the product has Betti numbers
+$1,6,5$ and no higher homology. We seek the part negated by
+each of the five reflections. In degree one the projections to
+the two factors jointly detect every class, and each kills the
+part in question since it omits a coordinate. In degree two project
+to the three tori obtained by retaining only two of the three cube
+coordinates. Each projection splits by fixing the omitted coordinate
+at $1$. Each of the other two projections kills the resulting
+second homology class since the composite factors through a cylinder.
+Thus the joint image has dimension three. Again each projection
+annihilates the part in question, so $b_2(X)\leq 5-3=2$ and all
+other positive Betti numbers vanish. In particular $H_1(X;\mathbb Z)$
+is finite and nonzero.
+
+\subsection*{Detecting the trace}
+
+Use the image of the all-positive corner as basepoint and multiply
+loops in order of traversal. Suppose $p_0,p_1,p_2\in\pi_1(X)$,
+with $p_0$ commuting with each of the others. Let $s$ be a character
+to $\mathbb F_2$ and let $t_i$ be three integer-valued functions with
+\[
+ t_i(gh)=t_i(g)+(-1)^{s(g)}t_i(h).
+\]
+For an endomorphism $F$ write $m_{ij}=\frac12t_i(Fp_j)$. We will
+arrange that $s(Fp_j)=0$, that the matrix $m$ is integral and
+\[
+ m_{00}(m_{11}+m_{22})-m_{01}m_{10}-m_{02}m_{20}\equiv0\pmod2,
+ \qquad m(\mathrm{id})\equiv I\pmod2.
+\]
+
+To see why this suffices, for $i=1,2$ form the group cocycle
+$C_i(g,h)=t_0(g)(-1)^{s(g)}t_i(h)/4$. Indeed, expansion gives
+\[
+ C_i(g,h)+C_i(gh,k)=C_i(g,hk)+C_i(h,k).
+\]
+Choose paths from the basepoint to every point, constant at the
+basepoint itself. Close the edges of any singular triangle to loops
+$g_{ij}$ by these paths. Assign the triangle the value
+$C_i(g_{01},g_{12})$. The identity just proved kills boundaries of
+tetrahedra since $g_{01}g_{12}=g_{02}$ on each face, giving a
+functional $E_i$ on rational second homology.
+
+For $j=1,2$ use two triangles with successive edges representing
+$p_0,p_j$ and $p_j,p_0$, respectively, and the same long edge
+representing their product. Commutation gives the required fillings,
+and the difference is a cycle $z_j$. A continuous map $f$ induces an
+endomorphism $F$ using the chosen path to the image of the basepoint.
+Evaluation on its two triangles gives
+\[
+ B_{ij}=E_i(f_* z_j)=C_i(Fp_0,Fp_j)-C_i(Fp_j,Fp_0)
+        =m_{00}m_{ij}-m_{0j}m_{i0},\qquad 1\le i,j\le 2.
+\]
+For $f=\mathrm{id}$ this evaluation matrix $A$ is the identity modulo
+two. Thus $z_1,z_2$ give a basis by the upper bound. The matrix of
+$f_*$ is $A^{-1}B$. Its trace has odd denominator and even numerator
+since $\operatorname{tr}(\operatorname{adj}(A)B)$ is congruent to
+$\operatorname{tr} B$ modulo two. Consequently $L(f)=1+\operatorname{tr}
+(A^{-1}B)\ne0$ and every continuous self-map has a fixed point.
+Also $\chi(X)=3$.
+
+\subsection*{Producing the loops and characters}
+
+The images of the corners are indexed by colours $c\in\mathbb F_2^4$,
+the sums of the labels of their negative coordinates. Directions
+$0,1,5,6$ are the pivots. Their labels are a basis, so a single
+four-cube on these directions contains a representative of each
+colour. Choose paths in its image from zero to each colour.
+A projected edge of direction $i$ from $c$ to $c+\lambda_i$
+depends only on $c,i$. Adjoin the paths at its ends, obtaining a
+loop $g(c,i)$. Pivot loops are trivial, and reversals and adjacent
+squares give
+\[
+ g(c,i)g(c+\lambda_i,i)=1,\qquad
+ g(c,i)g(c+\lambda_i,j)=g(c,j)g(c+\lambda_j,i).
+\]
+Use the circuits from zero with directions
+\[
+ p_0=(2,0,2,0),\qquad p_1=(7,5,7,5),\qquad p_2=(10,5,10,5).
+\]
+Squares across the join give the required commutations.
+
+For every character to $\mathbb F_2$ the value on $g(c,i)$ is
+independent of $c$. Use the nonpivot directions in the order
+$2,3,4,7,8,9,10,11$. Reversal gives invariance under translation
+by $\lambda_i$. Squares give invariance under translation by the
+labels of the preceding vertex in the same polygon and the opposite
+two pivots, whose values are already constant. These four labels
+are a basis. In particular every character vanishes on the three
+circuits. Record its eight nonpivot values as the bits of a number,
+lowest bit first. Addition of these rows will always be bitwise
+addition modulo two.
+
+The sign change at the end of a lifted loop gives characters
+$X_0,\ldots,X_4$ and $Y_0,\ldots,Y_6$ in the pentagon and heptagon.
+Each nonpivot bit detects its own edge direction. The four equations
+on the labels give the pivot bits, so the two lists are
+\[
+ (243,37,1,2,4),\qquad (170,212,8,16,32,64,128).
+\]
+For disjoint nonempty sets of directions $I,J$ with no edge between
+them take the two products of coordinates over $I,J$. At least one
+has absolute value one, giving a map to the circle by radial
+projection. Write $U,V$ for the sums of the corresponding sign
+bits. Along a lifted loop follow the angle in units of $\pi$ from
+$1/4$. The action on angles modulo two is
+$a\mapsto(-1)^{U+V}a+U$, so the final angle is
+$(-1)^{U+V}/4+t$, with $t$ an integer congruent to $U$ modulo two.
+Homotopy lifting makes $t$ well defined, and concatenation gives
+the displayed law for $t$ with $s=U+V$.
+
+Use successively for $t_0,t_1,t_2$ the pairs
+\[
+ (\{0\},\{2\}),\qquad
+ (\{5,10\},\{7,8\}),\qquad
+ (\{10\},\{5,7,8\}).
+\]
+All give the same character $s=X_0+X_2=Y_0+Y_2+Y_3+Y_5$.
+We also use $(\{5\},\{7,8,10\})$ and both singletons of each
+nonedge.
+
+\subsection*{A finite parity check}
+
+For a pair $I,J$ and an endomorphism $F$, take the rows $u,v$
+of $UF,VF$. First index them by directions, inserting zeros at
+the pivots. Put $a_i(c)=t(Fg(c,i))$ and
+$D_i(c)=(a_i(c)-a_i(0))/2\bmod 2$. This is defined by constancy
+of the parity. Let $\Delta_jD_i(c)=D_i(c+\lambda_j)+D_i(c)$.
+Reversals and squares give, by reducing the crossed homomorphism
+law modulo four,
+\[
+ \Delta_i D_i=u_iv_i,\qquad
+ \Delta_jD_i+\Delta_iD_j=u_iv_j+u_jv_i\quad(i,j\text{ adjacent}).
+\]
+Each $D_i$ depends only on the two bits of its own polygon by the
+opposite pivot squares. Across the join the two differences thus
+depend on disjoint bits, so both are constant. Opposite directions
+project onto a spanning set in the bits in question, using $8,9$
+for the pentagon and $3,4$ for the heptagon. Since $D_i(0)=0$,
+each $D_i$ is linear.
+
+Write $u\perp v$ if these equations at zero have a solution in
+linear forms, zero for the pivots. This is a system in sixteen
+bits, two per nonpivot direction. By reversal, the three half-values
+$t(Fp_j)/2$ are integers with residues $D_2(\lambda_0)$,
+$D_7(\lambda_5)$ and $D_{10}(\lambda_5)$. Eliminating the sixteen
+coefficients gives these values, in the eight-bit indexing starting
+at zero, as
+\[
+ E(u,v)=(u_0v_0,\ u_1v_3+u_3v_1,\ u_1v_1+u_1v_6+u_6v_1).
+\]
+For the original three functions this gives the identity matrix.
+
+Write primes for pullbacks by $F$, and put $h=s'$, $x=X'_0$,
+$y=Y'_0$, $z=Y'_5$. For $e(a)=E(a,a+h)$ the three rows are
+$L=e(x)$, $M=e(y+z)$, $N=e(z)$. We give the finite check that
+\[
+ L_0(M_1+N_2)+L_1M_0+L_2N_0=0.
+\]
+For each of the $256$ values of $h$ retain all $a$ satisfying
+$a\perp a+h$. Each of $x,y,z,y+z$ must be retained. There are
+$761$ retained pairs $(a,h)$. Only $h=240,242,246$ allow
+$e(a)_0=1$. For $240,246$ the other two entries vanish for every
+retained $a$. For $h=242$ the retained values are contained in
+\[
+ 0,1,24,25,64,65,88,89,170,171,178,179,234,235,242,243.
+\]
+Take the triples of retained $x,y,z$ with $y+z$ retained,
+$y\perp z$, and the displayed identity false. There are $304$.
+Use all eight-bit values at each of the following choices,
+discarding a choice if any indicated compatibility fails.
+\begin{enumerate}
+\item Choose $r=Y'_2$ and set $v=Y'_3=h+y+z+r$.
+  Both $r,v$ must be compatible with $y,z$. This gives $928$
+  extensions of the triples.
+\item Choose $p=X'_3$ compatible with $x$, and $w=Y'_4$ compatible
+  with $y,r$. Require $d=Y'_6=p+y+r+w$ compatible with $r,v,w$.
+  There are $993$ extended choices.
+\item Choose $q=X'_4$ compatible with $x+h$. Require
+  $X'_1=w+x+h+q$ compatible with $p,q$ and $Y'_1=q+v+z+d$
+  compatible with $v,w,z,d$. No choice remains.
+\end{enumerate}
+The formulas follow from the four label equations and the tests
+use the singleton pairs on nonedges. Thus the check includes every
+endomorphism and proves the required parity identity.
+
 \section{A question about homogeneous complexes}
 
 A top-dimensional open cell in a nonempty finite complex gives a Euclidean
@@ -231,13 +538,164 @@ finite cell structure.
 \paragraph{Fixed points at Euler characteristic zero.}
 Does every nonempty homogeneous compact connected CW-complex with $\chi=0$
 admit a fixed-point-free homeomorphism? An affirmative answer would
-exclude the entire first line of \Cref{tab:cw-frontier-triage}. The
-distinction between the two fixed-point properties matters. A map with
-no fixed points would dispose only of the cases requiring FPP.
-The translations available on topological groups need a multiplication
-which homogeneity alone does not supply.
+exclude the entire first line of \Cref{tab:cw-frontier-triage}.
+By \Cref{thm:cw-small-maps}, all these complexes already admit
+fixed-point-free maps arbitrarily close to the identity.
+\Cref{thm:cw-isotopy-bound} reduces the homeomorphism question
+to dimension three. The remaining issue in this argument is to
+construct the motion for a topological three-manifold without
+assuming differentiable coordinates. If a real $C^1$ structure
+is supplied, \Cref{thm:cw-small-isotopies} gives the motion
+even at every positive time. \Cref{prop:cw-three-torsion}
+also restricts the possibilities when first homology vanishes.
 
-This formulation makes no assumption about the status of the
-question in the literature.
+The dimension bound in \Cref{sec:cw-common-chart} appears
+when projecting a line into two coordinates. Double points
+may prescribe incompatible orders on a fibre. Instead,
+\Cref{thm:cw-three-stationary} gives an arbitrarily small
+homeomorphism with finitely many fixed points in one chart,
+affine near each of them, together with an isotopy from the
+identity fixing those points throughout. When $\chi=0$,
+if any fixed points remain, we can select an opposite pair
+and give it the form of a source and a sink.
+
+\Cref{thm:cw-prepared-removal} reduces the remaining step to
+the disk in \Cref{fig:cw-disk}. We may require that the
+boundary be disjoint from its image and that an orbit visit
+the disk at most three times in any prescribed finite time
+window. The \emph{length} of this window can be fixed in
+advance. The \emph{map} can depend on that length. If there
+is no upward return on a vertical segment,
+\Cref{prop:cw-upright} removes the pair. The general case
+still requires a cancellation argument.
+
+In the example of \Cref{sec:cw-eighty} an explicit
+symmetry of the triangulation avoids both difficulties.
+In \Cref{sec:cw-seifert-torus} a fibre translation does the same
+even in the presence of torsion in degree two.
+
+\section{A test for the homotopy torus}
+\label{sec:cw-homotopy-torus}
+
+The second line of \Cref{tab:cw-frontier-triage} asks for a
+homogeneous complex of the homotopy type of a torus without a
+compatible group law. How much symmetry can such a space have?
+
+\begin{theorem}
+\label{thm:cw-compact-transitive}
+For a nonempty compact connected aspherical CW-complex $X$ the
+following are equivalent.
+\begin{enumerate}
+\item A compact Hausdorff group acts continuously and transitively on $X$.
+\item $X$ is homeomorphic to a finite torus, possibly a point.
+\item $X$ admits a compatible topological group law.
+\end{enumerate}
+When $X$ has at least two points these are also equivalent to the
+existence of a fixed-point-free homeomorphism with all orbits dense
+and equicontinuous integer powers.
+\end{theorem}
+
+The implications from the second condition to the third and from the
+third to the first follow by transport of structure and left translation.
+For the other direction let $G$ act as in the first condition.
+
+\paragraph{Central powers.}
+Fix $o\in X$. Write $p:E\to X$ for the universal cover,
+$e\in p^{-1}(o)$ for a lift and $\Gamma$ for its group of deck
+transformations. Fix $s\in\Gamma$ and project a path from $e$ to $se$
+to obtain a loop $\alpha$ at $o$. Lift the loop $g\alpha$ from $u$
+for each pair in
+\[
+   Z=\{(g,u)\in G\times E:go=p(u)\}.
+\]
+Its endpoint depends continuously on the pair. For each $d\in\Gamma$
+the condition that the endpoint be $du$ is clopen in $Z$, by taking
+local sheets of the covering. Projection from $Z$ to $E$ is closed
+by compactness of $G$, and open since the orbit map $g\mapsto go$ is
+open. Indeed the orbit map is a quotient map and the saturation of
+an open set is a union of right translates.
+
+If $d=ksk^{-1}$ the pair $(1,ke)$ satisfies the condition. Its clopen
+set therefore projects onto all of the connected space $E$. In particular
+$de$ occurs as an endpoint starting from $e$ for some $g$ fixing $o$.
+The stabiliser is compact and the fibre discrete, so there are only
+finitely many such endpoints. Hence $s$ has only finitely many conjugates.
+Since $\Gamma$ is finitely generated, there are only finitely many inner
+automorphisms. Thus its centre $C$ has finite index $m$.
+
+Choose representatives $t_i$ of the cosets $i\in C\backslash\Gamma$.
+Writing $t_i g=c(i,g)t_{ig}$ gives a homomorphism
+$g\mapsto\prod_i c(i,g)$ into $C$, since
+$c(i,gh)=c(i,g)c(ig,h)$. On a cycle of length $r$ the product telescopes
+to $t_i g^r t_i^{-1}=g^r$, as $g^r\in C$. The homomorphism is therefore
+$g\mapsto g^m$. It is injective by torsion-freeness. This gives the
+abelian fundamental group required for a homotopy equivalence
+$f:X\to (S^1)^n$.
+
+\paragraph{Averaging the circle coordinates.}
+Let $K$ consist of the elements $g$ such that for every circle
+coordinate $a$ of $f$, the function $x\mapsto a(gx)/a(x)$ admits a
+continuous real argument. This is a subgroup, open since ratios near
+the identity admit the principal argument uniformly on $X$.
+It is compact and still transitive, since all its orbits are open
+and $X$ is connected. Fix one coordinate and write $u_g$ for such
+an argument. The normalised difference
+$D(g,x)=u_g(x)-u_g(o)$ is independent of the argument and jointly
+continuous. For the latter assertion, near any given $g$ one can
+adjust its argument by the principal argument of the change in ratio.
+The cocycle identity reads
+\[
+ D(gh,x)=D(g,hx)-D(g,ho)+D(h,x).
+\]
+With Haar probability on $K$ put $F(x)=\int_K D(g^{-1},x)\,dg$.
+Left invariance gives $F(x)=F(hx)-F(ho)+D(h,x)$. Thus replacing
+$a(x)$ by $e^{iF(x)}a(x)$ gives a coordinate on which $K$ acts
+by rotations. Doing this in each coordinate yields $b\simeq f$
+and a continuous homomorphism $\rho:K\to (S^1)^n$ satisfying
+$b(gx)=\rho(g)b(x)$.
+
+\paragraph{An exact section.}
+On a closed connected manifold any map homotopic to the identity
+is onto. In dimension at least two use top homology modulo two and
+its vanishing on a punctured manifold. In dimension one apply this
+argument to the Cartesian square of the map. In dimension zero
+the manifold is a point. This applies both to $X$, by homogeneity,
+and to the torus.
+For a homotopy inverse $j$ of $b$, the composite $bj$ is therefore
+onto, so $b$ and hence $\rho$ are onto.
+
+There is a continuous $s:\mathbb R^n\to K$ with $s(0)=1$ and
+$\rho(s(v))=\exp(iv)$ coordinatewise. To see this, lift an irrational
+rotation in just one coordinate and take the compact abelian closure
+$A$ of the cyclic group generated by its lift. The corresponding
+character of $A$ has infinite order and all other coordinates are
+trivial. Send that character to $1$ and extend to a homomorphism
+$\ell:\widehat A\to\mathbb R$ by divisibility. By compact abelian
+duality the character $\beta\mapsto\exp(it\ell(\beta))$ of the
+discrete dual is evaluation at a point of $A$ depending continuously
+on $t$. Multiply the resulting lifts in any fixed order.
+
+The map $y\mapsto y/b(j(y))$ is nullhomotopic, so has a continuous
+real argument $v(y)$ coordinatewise. Then $k(y)=s(v(y))j(y)$ gives
+$bk=\mathrm{id}$ and $k\simeq j$ by scaling $v$ to zero. Thus $kb$
+is onto. It follows that $k$ is onto and $b$ is a homeomorphism.
+
+\paragraph{A single motion.}
+A nontrivial torus admits a dense cyclic subgroup. Indeed one may
+choose its generator outside the countably many kernels of nontrivial
+characters by the Baire theorem. A proper closed subgroup would be
+annihilated by a nontrivial character, by applying character separation
+to the quotient. Translation by the generator has the required
+properties.
+
+Conversely, let $h$ have equicontinuous integer powers and even one
+dense orbit, through $o$. By Arzel{\`a}--Ascoli the closure of the powers
+in the compact-open topology is compact. Evaluation at $o$ is onto
+and is one-to-one since every map in the closure commutes with $h$.
+It is therefore a homeomorphism. Transporting composition gives a
+continuous commutative monoid law. The compact set of pairs with
+product $o$ projects onto a compact subset containing the dense orbit,
+so every element has an inverse. The projection is now a continuous
+bijection from a compact space to $X$, giving continuity of inversion.
 
 \input{generated/frontier_triage}

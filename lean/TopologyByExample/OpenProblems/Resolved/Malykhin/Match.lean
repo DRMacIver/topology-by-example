@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.Malykhin.Order
+public import TopologyByExample.OpenProblems.Resolved.Malykhin.Robust
 public import TopologyByExample.Forcing.FilterLaver.Property
 public import TopologyByExample.Forcing.HechlerIteration.Preserve
 
@@ -93,22 +93,7 @@ theorem robust (h : Fits V R S (aleph1In V)) (hA : A ∈ V)
     (hN : Tower.Narrow V A (aleph1In V))
     (hR : R ⊆ ZFSet.prod (aleph1In V) (aleph1In V)) : Tower.Robust V A (aleph1In V) R := by
   rcases h with ⟨I, hi, ⟨hI, ht, -⟩, e, he, hc⟩ | ⟨-, e, he, hc⟩
-  · refine hN.robust_of_test hA ?_
-    intro Neg hn Pos hnm hpm hnp ξ hex
-    have sel (Y K : ZFSet.{u}) (hY : Y ∈ V) (hK : K ∈ V) (hs : K ⊆ ZFSet.prod FS ZFSet.omega)
-        (hg : ∀ t ∈ FS.{u}, ∀ j ∈ ZFSet.omega.{u}, ∃ ψ ∈ assignments V I,
-          ∀ k ∈ ZFSet.omega.{u}, Avoid.Gap Y t k j → ZFSet.pair t k ∈ ψ)
-        (hno : ∀ t ∈ FS.{u}, ∀ E ∈ powersetIn V (ZFSet.prod ZFSet.omega ZFSet.omega), True →
-          ¬ Selects (assignments V I) K Y t E) : K ∈ assignments V I := by
-      refine mem_assignments.mpr ⟨hK, hs, fun t ht' hp ↦ ?_⟩
-      obtain ⟨E, hE, hsel⟩ := select_successors hI ht ht' hK hY hp fun j hj hy ↦ by
-        obtain ⟨ψ, hψ, ha⟩ := hg t ht' j hj
-        exact (mem_assignments.mp hψ).2.2 t ht' (positive_mono hy ha)
-      exact hno t ht' E hE trivial hsel
-    obtain ⟨Y, hY, W, hW, -, -, hits⟩ := exists_test_sets_of_selects (C := fun _ ↦ True) hc
-      (assignments_mem hi) (fun _ h _ h' ↦ union_assignments hI h h') aleph1In_mem he
-      (by unfold Definable1; zfdef) sel hn hnm hpm hnp hR hex
-    exact ⟨Y, hY, W, hW, hits⟩
+  · exact Malykhin.robust hi hI ht he hc hA hN hR
   · exact hc.robust aleph1In_mem he hR hA hN
 
 end Fits

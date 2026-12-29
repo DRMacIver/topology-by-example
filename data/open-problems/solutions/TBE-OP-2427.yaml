@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2427
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op2427
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  In the ideal model no Hausdorff group has sequential order two. Comparing finite iteration
+  with transfinite sequential closure at the finite ordinals excludes the proposed family at
+  the ordinal two. The opposite consistency direction remains to be formalised. Consistency
+  was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)),
+  Theorem 2.

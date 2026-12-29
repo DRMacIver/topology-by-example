@@ -1,21 +1,38 @@
 problem_id: TBE-OP-0679
-resolution: literature_resolution
-side: consistent
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.Masks.frechet_not_three
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Under CH refine the topology on a countable Boolean group by adding characters. Preserve
-  sequences selected from sets accumulating at zero. Closed groups of characters which
-  annihilate the selected sequences can still detect vectors of bounded support outside a
-  set with only finitely many infinite rows. Thus the group is Fréchet, while the rows of
-  coordinate vectors witness failure of α₃. The consistency of such a group was known:
-  Shakhmatov (1990) obtained a countable example by adding ω₁ Cohen reals, and Shibakov
-  (arXiv:1903.09236, Corollary 3) a precompact countable Boolean one under ♦. The proof here
-  is a different one from CH. The negative side is not formalised here. It holds in the
-  model of Hrušák and Ramos-García, where every separable Fréchet group is metrizable.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.Masks.frechet_not_three
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Under CH refine the topology on a countable Boolean group by adding characters. Preserve
+      sequences selected from sets accumulating at zero. Closed groups of characters which
+      annihilate the selected sequences can still detect vectors of bounded support outside a
+      set with only finitely many infinite rows. Thus the group is Fréchet, while the rows of
+      coordinate vectors witness failure of α₃. The consistency of such a group was known:
+      Shakhmatov (1990) obtained a countable example by adding ω₁ Cohen reals, and Shibakov
+      (arXiv:1903.09236, Corollary 3) a precompact countable Boolean one under ♦. The proof here
+      is a different one from CH. The negative side is not formalised here. It holds in the
+      model of Hrušák and Ramos-García, where every separable Fréchet group is metrizable.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op679
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 90
+    notes: >-
+      In the ideal model the ranges of countably many convergent sequences and their limit lie in a
+      metrizable subgroup. A single convergent sequence can contain tails of all of them. Thus α₁
+      holds and there is no failure of α₃. This complements the CH example. The result is due to
+      Hrušák and Ramos-García (Malykhin's problem, Adv. Math. 262, 2014) or follows from their
+      theorem.

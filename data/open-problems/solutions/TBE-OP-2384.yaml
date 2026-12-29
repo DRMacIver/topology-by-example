@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2384
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RankedPSpaces.op2384
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Assuming only 2^ℵ₁ = ℵ₂, build a tree of ranked uncountable subsets of ω₁ with almost
+  disjoint successors. A descent argument puts nodes of both parities inside every
+  uncountable subset. The two regular P-spaces consist of singleton points together with
+  nodes of the respective parities. Each is pseudo-ℵ₁-compact while the isolated diagonal
+  pairs in the product form an uncountable discrete family of open sets. This gives the
+  affirmative consistency direction via GCH. The answer is already known. The catalogue
+  credits A. Dow with an example under 2^ℵ₀ = 2^ℵ₁ (Problem 8.6.F of Arhangel'skii and
+  Tkachenko's book), and Tkachenko's 2019 report (Questions Answers Gen. Topology 37,
+  item 52) says that Dow constructed such spaces in ZFC, citing a handwritten note of 2008.
+  Dow's constructions were not consulted. The ZFC proof remains to be formalised.

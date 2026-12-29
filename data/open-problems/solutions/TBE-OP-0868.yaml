@@ -1,20 +1,37 @@
 problem_id: TBE-OP-0868
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.RowForms.sequential_not_metrizable
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  The separable countably compact Fréchet–Urysohn group constructed under CH for TBE-OP-0663
-  is sequential and nonmetrizable. The projection onto the Cantor group has a Σ-product
-  kernel, whose Fréchet–Urysohn property reduces the sequence argument to countable subsets.
-  A closed separable subgroup of Shibakov's group under ♦ (arXiv:1903.09236, Theorem 2) also
-  gives a negative answer. The positive statement holds in the model of A. Shibakov, No
-  interesting sequential groups (Topology Appl. 228 (2017)), where countably compact
-  sequential groups are Fréchet and separable Fréchet groups are metrizable. This is not
-  formalised here.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RowForms.sequential_not_metrizable
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      The separable countably compact Fréchet–Urysohn group constructed under CH for TBE-OP-0663
+      is sequential and nonmetrizable. The projection onto the Cantor group has a Σ-product
+      kernel, whose Fréchet–Urysohn property reduces the sequence argument to countable subsets.
+      A closed separable subgroup of Shibakov's group under ♦ (arXiv:1903.09236, Theorem 2) also
+      gives a negative answer. The positive statement holds in the model of A. Shibakov, No
+      interesting sequential groups (Topology Appl. 228 (2017)), where countably compact
+      sequential groups are Fréchet and separable Fréchet groups are metrizable. This is not
+      formalised here.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op868
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 90
+    notes: >-
+      In the ideal model the countably compact sequential group in the question is Fréchet. The
+      same dichotomy gives metrizability by separability. This complements the CH counterexample.
+      Consistency was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228
+      (2017)). It also follows from Theorem 36 of M. Hrušák and A. Shibakov (QAGT 41(1), 2023)
+      under the Invariant Ideal Axiom.

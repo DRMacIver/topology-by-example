@@ -11,9 +11,8 @@ import Mathlib.Tactic.TypeStar
 /-!
 # Coefficients for the Hopf algebra argument
 
-All constructions in a single argument use one field, including the acyclic
-models and all tensor products. The field can be chosen independently for
-each invocation of the theorem.
+The acyclic models and tensor constructions work over a commutative ring.
+A choice of field for the Hopf algebra argument also supplies this ring.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -32,13 +31,26 @@ class Coefficients where
 
 attribute [instance_reducible, instance] Coefficients.field
 
-/-- The field selected by the coefficient instance. -/
-scoped notation "𝕜" => Coefficients.k
+/-- The ring used by the graded chain constructions. -/
+class ChainCoefficients where
+  /-- Underlying type. -/
+  k : Type
+  /-- Ring operations. -/
+  ring : CommRing k
 
--- The coefficient field varies between applications, so there is no global instance.
+attribute [instance_reducible, instance] ChainCoefficients.ring
+
+/-- The ring selected by the chain coefficient instance. -/
+scoped notation "𝕜" => ChainCoefficients.k
+
+-- The coefficient ring varies between applications, so there is no global instance.
 set_option linter.concreteInstances false
 
-variable [Coefficients]
+instance [Coefficients] : ChainCoefficients := ⟨Coefficients.k, inferInstance⟩
+
+instance [Coefficients] : Field 𝕜 := Coefficients.field
+
+variable [ChainCoefficients]
 
 /-- Extend a function on basis elements by linearity. -/
 def extend {I V : Type*} [AddCommGroup V] [Module 𝕜 V] (f : I → V) :

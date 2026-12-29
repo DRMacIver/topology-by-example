@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0890
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op890
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  Countably compact sequential Hausdorff groups in the ideal model are Fréchet. An embedded
+  compactum would inherit this property and could not have sequential order greater than one.
+  The opposite consistency direction remains open. This was known: M. Hrušák and A. Shibakov,
+  Convergent sequences in groups and ideals (QAGT 41(1), 2023), Theorem 36 and the remark
+  after Question 21.

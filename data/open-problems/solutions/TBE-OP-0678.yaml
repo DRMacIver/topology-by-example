@@ -1,22 +1,39 @@
 problem_id: TBE-OP-0678
-resolution: consistent
-side: consistent_not
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.PairMasks.op0678_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Pair adjacent positions on each row in a second Boolean graph construction under CH.
-  Protect selected limits while retaining detection of infinitely many pairs in any set
-  spanning unboundedly many rows. This gives a countably compact Fréchet group. In the
-  square, the paired array with row markers has zero in its closure but admits no sequence
-  converging to zero. The character selection and the graph extend those of TBE-OP-0679 and
-  TBE-OP-0663. The countable group under CH cited in Pearl's solution to Problem L9 is not
-  countably compact. The positive statement is consistent: the square of a countably compact
-  sequential group is countably compact and sequential, as noted there under L11, and in the
-  model of A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)), such
-  groups are Fréchet. That side is not formalised here.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PairMasks.op0678_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Pair adjacent positions on each row in a second Boolean graph construction under CH.
+      Protect selected limits while retaining detection of infinitely many pairs in any set
+      spanning unboundedly many rows. This gives a countably compact Fréchet group. In the
+      square, the paired array with row markers has zero in its closure but admits no sequence
+      converging to zero. The character selection and the graph extend those of TBE-OP-0679 and
+      TBE-OP-0663. The countable group under CH cited in Pearl's solution to Problem L9 is not
+      countably compact. The positive statement is consistent: the square of a countably compact
+      sequential group is countably compact and sequential, as noted there under L11, and in the
+      model of A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)), such
+      groups are Fréchet. That side is not formalised here.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op678
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 90
+    notes: >-
+      A countably compact Hausdorff Fréchet group has a square of countable tightness. In the ideal
+      model each countable subspace of the square is metrizable by looking at the two projections.
+      These facts imply the Fréchet property of the square, complementing the CH example.
+      Consistency was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228
+      (2017)).

@@ -7,7 +7,8 @@ reduces the model question exactly to ℵ₁ < 𝔠, 𝔡 = ℵ₁ and the exist
 countably infinite sequence of pairwise Rudin–Keisler incomparable ultrafilters
 on ℕ with bases of size at most ℵ₁. The [topological arguments](../../../lean/TopologyByExample/Spaces/TreePiWeights)
 are in ZFC. In particular, one assignment always has π-weight 𝔠.
-The consistency of the joint hypotheses remains to be formalised.
+The joint hypotheses are [certified consistent](../../../lean/TopologyByExample/OpenProblems/Resolved/SmallIncomparables/Bridge.lean)
+by a short mixed Hechler and Mathias iteration. The Sacks-model argument below is a separate informal route.
 
 Let D be the countable alphabet of KannanUltrafilters.
 A valid assignment gives a nonprincipal ultrafilter u_x to each node x

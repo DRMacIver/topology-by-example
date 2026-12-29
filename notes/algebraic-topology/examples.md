@@ -89,7 +89,7 @@ its own [gluing argument](../../lean/TopologyByExample/Theorems/WedgeAspherical.
 have infinite nonabelian torsion-free fundamental groups. They vary
 first homology, higher torsion and the number of orbits.
 
-### How 54 more assignments are realised
+### How 70 more assignments are realised
 
 The [ordered list of nineteen properties](../../content/slices/compact-connected-cw-complexes.md)
 fixes the meaning of the bit strings in the
@@ -110,7 +110,15 @@ with the projective-plane sums.
 | [Small-cover connected sums](../../content/families/small-cover-connected-sums/index.md) | 1 | Failure of asphericity with rational acyclicity |
 | Two small covers and three products with the rationally acyclic cover | 5 | Asphericity, fundamental groups and fixed points |
 | Two projective-plane connected sums and five products using them | 7 | Group and homology changes while separating HFPP from FPP |
-| **Total** | **54** | **374 of 443 candidates realised** |
+| [Seven-sphere](../../content/spaces/seven-sphere/index.md), [real projective seven-space](../../content/spaces/real-projective-seven-space/index.md) and products with a circle | 4 | Homogeneous H-spaces without a group law |
+| [Four seven-spheres times the octonion automorphism group](../../content/spaces/octonion-automorphism-group-cross-seven-sphere-fourth-power/index.md), with and without a circle | 2 | Integral torsion in homogeneous H-spaces without a group law |
+| [Eighty-vertex order complex](../../content/spaces/eighty-vertex-order-complex/index.md) and [torus bundle](../../content/spaces/seifert-torus-bundle/index.md) | 2 | Torsion with Euler characteristic and first homology both zero |
+| [Pentagon–heptagon small cover](../../content/spaces/pentagon-heptagon-small-cover/index.md) | 1 | Asphericity and FPP with nonzero first homology |
+| [Octagon of pages](../../content/spaces/octagon-of-pages/index.md) and [five-letter bundle](../../content/spaces/five-letter-surface-bundle/index.md) | 2 | A free involution with and without homology torsion |
+| [Triangle fibre product](../../content/spaces/triangle-fibre-product-manifold/index.md) and [permuted power](../../content/spaces/permuted-power-bundle/index.md) | 2 | FPP with and without homology torsion |
+| [Reflected power](../../content/spaces/reflected-power-bundle/index.md) and [triple triangle manifold](../../content/spaces/triple-triangle-manifold/index.md) | 2 | HFPP without FPP, with and without homology torsion |
+| [Marked triangle cover](../../content/spaces/marked-triangle-cover/index.md) | 1 | HFPP without FPP with infinite first homology |
+| **Total** | **70** | **390 of 412 candidates realised** |
 
 In the [blow-up construction](../../content/theorems/blow-up-around-order.md)
 start from a finite order $P$ with rationally acyclic order
@@ -126,13 +134,28 @@ dimension, beyond the representatives needed in the table.
 ### What the count leaves
 
 The [index of unresolved assignments](../../monographs/wip/compact-connected-cw-complexes/generated/frontier_triage.tex)
-counts each at its first applicable condition. Of 69, **46** require
-homogeneity, Euler characteristic zero and HFPP. **17** more require
-homogeneity. The remaining **six** are nonhomogeneous,
-nonaspherical and require FPP at Euler characteristic zero.
-In particular the aspherical wedges finish the nonhomogeneous
-aspherical cases. The odd-characteristic sign argument gives no
-answer to the first group, the subject of TBE-OP-11643.
+counts each at its first applicable condition. All 22 require
+homogeneity, so the maximal open cell gives manifold charts everywhere.
+Of these, **21** require Euler characteristic zero and HFPP.
+They could only occur in [dimension three](../../content/theorems/cw-homogeneous-homeomorphisms-three.md).
+A [triangulation](../../content/theorems/triangulated-three-manifold-motion.md)
+or a [compatible differentiable structure](../../content/theorems/cw-manifold-euler-isotopy.md)
+would rule them out. Every closed three-manifold is known to admit both,
+by theorems of Moise and Bing, but neither existence theorem is in the library.
+These are the remaining cases of TBE-OP-11643.
+The [simplicial argument](pl-topology.md) constructs a motion directly from
+a triangulation. Without one, an alternative is to start from
+[finitely many stationary points](../../content/theorems/three-dimensional-stationary-affine.md)
+and [reduce the question](../../content/theorems/three-dimensional-prepared-removal.md)
+to cancelling an opposite pair on a coordinate segment. Its image
+and the segment bound a disk between their common tails. We can
+[order short returns](../../content/theorems/three-dimensional-return-order.md)
+to this disk. The [vertical cancellation](../../content/theorems/three-dimensional-vertical-return.md)
+applies if no one-step return rises along its own vertical segment.
+
+The other assignment requires an aspherical H-space with abelian
+fundamental group and no compatible topological group law. It has
+the [homotopy type of a torus](../../content/theorems/cw-abelian-aspherical-torus.md).
 
 Dropping compactness changes the role of local finiteness.
 [Symmetrizability](../../content/theorems/cw-symmetrizable-closed-cells.md) for a CW-complex
