@@ -8,8 +8,13 @@ module
 public import TopologyByExample.Forcing.Boolean.Trace
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FilteredReals.Internal
+public import TopologyByExample.Forcing.Iteration.FiniteSupport.CountableTraces
 public import TopologyByExample.Forcing.SouslinFree.Preserve
 import TopologyByExample.Forcing.CohenSymmetry.FiniteMeet
+import TopologyByExample.Forcing.GenericLSpace.Traces
+import TopologyByExample.Forcing.Iteration.FiniteSupport.Kept
+import TopologyByExample.Forcing.Iteration.FiniteSupport.TraceTables
+import TopologyByExample.Forcing.LabelCovers.Definable
 import TopologyByExample.Forcing.Precaliber.Toolkit
 import TopologyByExample.Forcing.QSetIteration.Hit
 import TopologyByExample.Forcing.QSetIteration.Preserve
@@ -20,20 +25,19 @@ import TopologyByExample.Forcing.SouslinFree.Ground
 # The filtration of the reals of a finite support iteration
 
 Consider a finite support iteration of length `ω₂` over a model of the continuum hypothesis. At each
-stage the iterand either has a countable colouring such that a condition below one of colour `n` is
-compatible with every condition of colour `n`, or adds no subset of `ω`. We show that the subsets of
-`ω` in the extensions by the stages form a filtration with countable traces.
+stage the iterand either has only countably many compatibility traces on every countable set,
+or adds no subset of `ω`. We show that the subsets of `ω` in the extensions by the stages form a
+filtration with countable traces.
 
 Let `x` be a subset of `ω` in the extension by the stage `α`, and let `β < α`. By induction on `α`
 there are countably many subsets of `x` in the extension by `β` which contain all others. At a
-successor with a colouring, each colour gives the set of numbers which some condition of this colour
-forces into `x`. A subset of `x` from an earlier stage is contained in one of these sets. At a limit
-of countable cofinality the same is true for the sets of numbers forced into `x` by the members of
-the generic filter with support in `γ`, for countably many `γ`. At other limits `x` belongs to an
-earlier extension.
+successor read a table of decisions for the complement of `x` on countably many compatibility
+traces. At a limit of countable cofinality consider sets of numbers forced into `x` by the
+members of the generic filter with support in `γ`, for countably many `γ`. At other limits `x`
+belongs to an earlier extension.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and revised by Codex
+(OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 public section
@@ -119,147 +123,90 @@ end Bases
 
 variable {M : CTM.{u}} {B : Book M} {α β : ZFSet.{u}} {G : Set ZFSet.{u}}
 
-/-- A stage with a coloured relation. -/
+/-- In one extension by a ccc order with countable traces, every ideal of old
+subsets cut out by a new real has a countable cofinal family. -/
+private theorem traced_of_countableTraces
+    {U V : Set ZFSet.{u}} [TransitiveModel U] [TransitiveModel V]
+    (hu : U ⊆ V) {Q : ForcingPoset U} (hc : HasCCC U Q) (ht : HasCountableTraces U Q)
+    {H x D : ZFSet.{u}} (hh : H ⊆ Q.P)
+    (hdir : ∀ p ∈ H, ∀ q ∈ H, ∃ r ∈ H, Q.Le r p ∧ Q.Le r q)
+    (hgen : ∀ E ∈ U, (∀ p ∈ Q.P, ∃ q ∈ E, q ∈ Q.P ∧ Q.Le q p) → ∃ p ∈ H, p ∈ E)
+    (hx : x ∈ V) (hd : D ∈ U)
+    (hm : ∀ p q n, Q.Le q p → ZFSet.pair p n ∈ D → ZFSet.pair q n ∈ D)
+    (he : ∀ n ∈ ZFSet.omega, n ∈ ZFSet.omega \ x ↔ ∃ p ∈ H, ZFSet.pair p n ∈ D) :
+    Traced V (powersetIn U ZFSet.omega) x := by
+  obtain ⟨L, hl, hlc, hrep⟩ := ht.exists_tables hc omega_mem isCountableIn_omega hd
+  have hv := hu hl
+  let A := powersetIn U ZFSet.omega
+  let C := ZFSet.sep (fun y ↦ y ⊆ x ∧ ∃ X ∈ L, y = ZFSet.omega \ X) A
+  have hC : C ∈ V := sep_mem_of_definable (by
+    zfdef [LabelCovers.def_sdiff, LabelCovers.closed_sdiff]) (hu (powersetIn_mem omega_mem))
+  refine ⟨C, hC, ?_, fun _ hy ↦ ⟨(ZFSet.mem_sep.mp hy).1,
+    (ZFSet.mem_sep.mp hy).2.1⟩, fun a ha hax ↦ ?_⟩
+  · exact isCountableIn_of_injective hC hv (hlc.in_larger_model hu)
+      (R := fun i y ↦ y = ZFSet.omega \ i)
+      (by zfdef [LabelCovers.def_sdiff, LabelCovers.closed_sdiff])
+      (fun _ hy ↦ (ZFSet.mem_sep.mp hy).2.2) (fun _ _ _ _ _ _ e f ↦ e.trans f.symm)
+  obtain ⟨haU, haω⟩ := (mem_powersetIn omega_mem).mp ha
+  let Bad (p : ZFSet.{u}) := ∃ n ∈ a, ZFSet.pair p n ∈ D
+  let E := ZFSet.sep (fun p ↦ Bad p ∨ ∀ q ∈ Q.P, ZFSet.pair q p ∈ Q.le → ¬ Bad q) Q.P
+  have hE : E ∈ U := by
+    have := Q.P_mem
+    have := Q.le_mem
+    exact sep_mem_of_definable (by unfold Bad; zfdef) Q.P_mem
+  obtain ⟨p, hp, hpE⟩ := hgen E hE fun p hp ↦ by
+    by_cases h : ∃ q ∈ Q.P, Q.Le q p ∧ Bad q
+    · obtain ⟨q, hq, hqp, hq'⟩ := h
+      exact ⟨q, ZFSet.mem_sep.mpr ⟨hq, .inl hq'⟩, hq, hqp⟩
+    exact ⟨p, ZFSet.mem_sep.mpr ⟨hp, .inr fun q hq hqp hq' ↦ h ⟨q, hq, hqp, hq'⟩⟩,
+      hp, .refl hp⟩
+  have hno := (ZFSet.mem_sep.mp hpE).2.resolve_left fun ⟨n, hn, hpn⟩ ↦
+    (ZFSet.mem_sdiff.mp ((he n (haω hn)).mpr ⟨p, hp, hpn⟩)).2 (hax hn)
+  obtain ⟨X, hX, hr⟩ := hrep p (hh hp)
+  have hsub : ZFSet.omega \ X ⊆ x := by
+    intro n hn
+    obtain ⟨hnω, hnn⟩ := ZFSet.mem_sdiff.mp hn
+    by_contra hnx
+    obtain ⟨q, hq, hqn⟩ := (he n hnω).mp (ZFSet.mem_sdiff.mpr ⟨hnω, hnx⟩)
+    obtain ⟨r, hrr, hrp, hrq⟩ := hdir p hp q hq
+    exact hnn ((hr n hnω).1 r (hh hrr) hrp (hm _ _ _ hrq hqn))
+  have hmX : ZFSet.omega \ X ∈ A := (mem_powersetIn omega_mem).mpr
+    ⟨sdiff_mem omega_mem (trans hl hX), fun _ h ↦ (ZFSet.mem_sdiff.mp h).1⟩
+  refine ⟨_, ZFSet.mem_sep.mpr ⟨hmX, hsub, X, hX, rfl⟩, fun n hn ↦
+    ZFSet.mem_sdiff.mpr ⟨haω hn, fun hnX ↦ ?_⟩⟩
+  obtain ⟨q, -, ⟨r, hrr, hrq, hrp⟩, hqn⟩ := (hr n (haω hn)).2 hnX
+  exact hno r hrr hrp ⟨n, hn, hm _ _ _ hrq hqn⟩
+
+/-- The active iterands have countable traces or settle all subsets of `ω`. -/
+@[expose] def TraceSteps (B : Book M) : Prop :=
+  ∀ β, ∀ hβ : β ∈ aleph2In M.carrier, B.Good β → ∀ K,
+    ∀ hK : IsGeneric (B.poset (B.index_lt hβ)) K,
+      CountableTraces (aleph1In M.carrier) (B.rel hβ K) ∨
+      Settles (M.extend _ hK).carrier (aleph1In M.carrier) ZFSet.omega (B.rel hβ K)
+
+/-- Combine the cuts for this stage with the cuts at all earlier stages. -/
 private theorem traced_succ (hβ : β ∈ aleph2In M.carrier) (hgood : B.Good β)
     (hG : IsGeneric (B.poset (B.index_succ hβ)) G)
-    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {c R x : ZFSet.{u}}
-    (hc : c ∈ (M.extend _ hK).carrier)
-    (hcol : Coloured (aleph1In M.carrier) (B.rel hβ (B.res G β)) c)
+    (hK : IsGeneric (B.poset (B.index_lt hβ)) (B.res G β)) {R x : ZFSet.{u}}
+    (ht : CountableTraces (aleph1In M.carrier) (B.rel hβ (B.res G β)))
     (hR : R ∈ (M.extend _ hK).carrier) (hRω : ∀ a ∈ R, a ⊆ ZFSet.omega)
     (h : ∀ y ∈ (M.extend _ hK).carrier, y ⊆ ZFSet.omega → Traced (M.extend _ hK).carrier R y)
     (hx : x ∈ (M.extend _ hG).carrier) : Traced (M.extend _ hG).carrier R x := by
-  have hi := B.index_succ hβ
-  have hil := B.index_lt hβ
-  have hs : β ⊆ insert β β := fun _ h ↦ ZFSet.mem_insert_of_mem _ h
-  have hW := aleph1In_mem (M := M.carrier)
-  have hω : ZFSet.omega.{u} ∈ M.carrier := omega_mem
-  have hMK : M.carrier ⊆ (M.extend _ hK).carrier := subset_genericExtension _ hK.one_mem
-  have hMG : M.carrier ⊆ (M.extend _ hG).carrier := subset_genericExtension _ hG.one_mem
-  have hKG : (M.extend _ hK).carrier ⊆ (M.extend _ hG).carrier := extend_mono hi hil hs hG hK
-  let W := aleph1In M.carrier
-  let L := B.rel hβ (B.res G β)
-  have hWK : W ∈ (M.extend _ hK).carrier := hMK hW
-  have hωK := hMK hω
-  have hL : L ∈ (M.extend _ hK).carrier :=
-    fsEvalRel_mem_ext hMK (name_mem hβ) (genericSet_mem_genericExtension _ hK.toIsFilter)
-  obtain ⟨hrefl, -, htr⟩ := (fsIter_isPreorder_iff M B.mem B.func hil (name_mem hβ)).mp hgood.1 _ hK
-  obtain ⟨T, hT, hTd, hTx⟩ := exists_succ_table hβ hgood hG hK hω hx
-  -- The conditions of the last iterand which are in the generic filter.
-  let g := genericSet (B.poset hi) G
-  have hg : g ∈ (M.extend _ hG).carrier := genericSet_mem_genericExtension _ hG.toIsFilter
-  have hβG := hMG (B.index_mem hil)
-  have hWG := hMG hW
-  have hωG := hMG hω
-  let H := ZFSet.sep (fun ζ ↦ ∃ q ∈ g, ZFSet.pair β ζ ∈ q) W
-  have hH : H ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by zfdef) hWG
-  have hHm {ζ : ZFSet.{u}} : ζ ∈ H ↔ ∃ q ∈ G, β ∈ dom q ∧ apply q β = ζ := by
-    constructor
-    · intro h
-      obtain ⟨-, q, hq, hζ⟩ := ZFSet.mem_sep.mp h
-      have hq := (mem_genericSet hG.subset).mp hq
-      exact ⟨q, hq, mem_dom.mpr ⟨_, hζ⟩,
-        apply_eq_of_mem ((mem_fsDomain (B.index_mem hi)).mp (hG.subset hq)).2.2.1 hζ⟩
-    · rintro ⟨q, hq, hqd, rfl⟩
-      obtain ⟨hζ, hp⟩ := dom_apply hi (hG.subset hq) hqd
-      exact ZFSet.mem_sep.mpr ⟨hζ, q, (mem_genericSet hG.subset).mpr hq, hp⟩
-  have hHd {ζ η : ZFSet.{u}} (hζ : ζ ∈ H) (hη : η ∈ H) :
-      ∃ ρ ∈ H, ZFSet.pair ρ ζ ∈ L ∧ ZFSet.pair ρ η ∈ L := by
-    obtain ⟨q, hqG, hqd, rfl⟩ := hHm.mp hζ
-    obtain ⟨p, hpG, hpd, rfl⟩ := hHm.mp hη
-    obtain ⟨u, hu, huq, hup⟩ := hG.directed hqG hpG
-    obtain ⟨v, hv, hvd, hvu⟩ := exists_top hβ hG hu
-    have hvK := restrict_mem_res hi hil hs hG hv
-    exact ⟨_, hHm.mpr ⟨v, hv, hvd, rfl⟩,
-      rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu huq) hqd hvK,
-      rel_of_le hβ hgood hK ((B.poset hi).le_trans hvu hup) hpd hvK⟩
-  have hHD {D : ZFSet.{u}} (hD : D ∈ (M.extend _ hK).carrier)
-      (hd : ∀ ζ ∈ W, ∃ η ∈ D, η ∈ W ∧ ZFSet.pair η ζ ∈ L) : ∃ ζ ∈ H, ζ ∈ D := by
-    obtain ⟨q, hq, hqd, hqD⟩ := exists_top_mem hβ hG hK hD hd
-    exact ⟨_, hHm.mpr ⟨q, hq, hqd, rfl⟩, hqD⟩
-  have hHx {n : ZFSet.{u}} (hn : n ∈ ZFSet.omega) : n ∈ x ↔ ∃ ζ ∈ H, ZFSet.pair ζ n ∈ T := by
-    rw [hTx n hn]
-    constructor
-    · exact fun ⟨q, hq, hqd, h⟩ ↦ ⟨_, hHm.mpr ⟨q, hq, hqd, rfl⟩, h⟩
-    · rintro ⟨ζ, hζ, h⟩
-      obtain ⟨q, hq, hqd, rfl⟩ := hHm.mp hζ
-      exact ⟨q, hq, hqd, h⟩
-  have hHW {ζ : ZFSet.{u}} (h : ζ ∈ H) : ζ ∈ W := (ZFSet.mem_sep.mp h).1
-  -- The condition `ζ` forces that `n` belongs to `x`.
-  let F (ζ n : ZFSet.{u}) : Prop := ∀ ρ ∈ W, ZFSet.pair ρ ζ ∈ L →
-    ∃ ρ' ∈ W, ZFSet.pair ρ' ρ ∈ L ∧ ZFSet.pair ρ' n ∈ T
-  have hF : Definable2 (M.extend _ hK).carrier F := by
-    dsimp only [F]
-    zfdef
-  let Y (m y : ZFSet.{u}) : Prop := (∃ η ∈ H, ZFSet.pair η m ∈ c) ∧
-    ∀ n ∈ ZFSet.omega, n ∈ y ↔ ∃ ζ ∈ W, ZFSet.pair ζ m ∈ c ∧ F ζ n
-  have hYd : Definable2 (M.extend _ hG).carrier Y := by
-    have hF' : Definable2 (M.extend _ hG).carrier F := by
-      have := hKG hL
-      have := hKG hT
-      dsimp only [F]
-      zfdef
-    have := hKG hc
-    dsimp only [Y]
-    zfdef [hF']
-  let E := powersetIn (M.extend _ hK).carrier ZFSet.omega
-  have hE : E ∈ (M.extend _ hG).carrier := hKG (powersetIn_mem hωK)
-  let J := ZFSet.sep (fun y ↦ ∃ m ∈ ZFSet.omega, Y m y) E
-  have hJ : J ∈ (M.extend _ hG).carrier := sep_mem_of_definable (by zfdef [hYd]) hE
-  have hJE {y : ZFSet.{u}} (hy : y ∈ J) := (mem_powersetIn hωK).mp (ZFSet.mem_sep.mp hy).1
-  refine traced_of_pieces (hKG hR) hJ ?_ (fun y hy ↦ ⟨fun n hny ↦ ?_,
-    (h y (hJE hy).1 (hJE hy).2).mono hKG⟩) fun a ha hax ↦ ?_
-  · refine isCountableIn_of_injective hJ hωG isCountableIn_omega hYd
-      (fun y hy ↦ (ZFSet.mem_sep.mp hy).2) fun m _ y hy y' hy' h1 h2 ↦ ?_
-    ext n
-    exact ⟨fun hn ↦ (h2.2 n ((hJE hy).2 hn)).mpr ((h1.2 n ((hJE hy).2 hn)).mp hn),
-      fun hn ↦ (h1.2 n ((hJE hy').2 hn)).mpr ((h2.2 n ((hJE hy').2 hn)).mp hn)⟩
-  · -- The set given by a colour in the generic filter is contained in `x`.
-    have hn := (hJE hy).2 hny
-    obtain ⟨-, m, hm, ⟨η, hη, hηm⟩, h1⟩ := ZFSet.mem_sep.mp hy
-    obtain ⟨ζ, hζ, hζm, hζn⟩ := (h1 n hn).mp hny
-    have hηW := hHW hη
-    have hnK := trans hωK hn
-    have hηK := trans hWK hηW
-    let D := ZFSet.sep (fun θ ↦ ZFSet.pair θ n ∈ T ∨
-      ¬∃ ρ ∈ W, ZFSet.pair ρ θ ∈ L ∧ ZFSet.pair ρ η ∈ L) W
-    have hD : D ∈ (M.extend _ hK).carrier := sep_mem_of_definable (by zfdef) hWK
-    obtain ⟨θ, hθ, hθD⟩ := hHD hD fun θ hθ ↦ by
-      by_cases hcomp : ∃ ρ ∈ W, ZFSet.pair ρ θ ∈ L ∧ ZFSet.pair ρ η ∈ L
-      · obtain ⟨ρ, hρ, hρθ, hρη⟩ := hcomp
-        obtain ⟨σ, hσ, hσρ, hσζ⟩ := hcol.compat ρ hρ η hηW hρη m hm hηm ζ hζ hζm
-        obtain ⟨σ', hσ', h2, h3⟩ := hζn σ hσ hσζ
-        exact ⟨σ', ZFSet.mem_sep.mpr ⟨hσ', .inl h3⟩, hσ', htr _ _ _ h2 (htr _ _ _ hσρ hρθ)⟩
-      · exact ⟨θ, ZFSet.mem_sep.mpr ⟨hθ, .inr hcomp⟩, hθ, hrefl θ hθ⟩
-    rcases (ZFSet.mem_sep.mp hθD).2 with h2 | h2
-    · exact (hHx hn).mpr ⟨θ, hθ, h2⟩
-    · obtain ⟨ρ, hρ, h3, h4⟩ := hHd hθ hη
-      exact (h2 ⟨ρ, hHW hρ, h3, h4⟩).elim
-  · -- Some condition in the generic filter forces that `a` is contained in `x`.
-    have haK := trans hR ha
-    have haω := hRω a ha
-    let D := ZFSet.sep (fun ζ ↦ (∀ n ∈ a, F ζ n) ∨
-      ∃ n ∈ a, ∀ ρ ∈ W, ZFSet.pair ρ ζ ∈ L → ZFSet.pair ρ n ∉ T) W
-    have hD : D ∈ (M.extend _ hK).carrier := sep_mem_of_definable (by zfdef [hF]) hWK
-    obtain ⟨ζ, hζ, hζD⟩ := hHD hD fun ζ hζ ↦ by
-      by_cases h1 : ∀ n ∈ a, F ζ n
-      · exact ⟨ζ, ZFSet.mem_sep.mpr ⟨hζ, .inl h1⟩, hζ, hrefl ζ hζ⟩
-      · dsimp only [F] at h1
-        push Not at h1
-        obtain ⟨n, hn, ρ, hρ, hρζ, h1⟩ := h1
-        exact ⟨ρ, ZFSet.mem_sep.mpr ⟨hρ, .inr ⟨n, hn, h1⟩⟩, hρ, hρζ⟩
-    have hζF : ∀ n ∈ a, F ζ n := by
-      refine (ZFSet.mem_sep.mp hζD).2.resolve_right fun ⟨n, hn, h1⟩ ↦ ?_
-      obtain ⟨η, hη, h2⟩ := (hHx (haω hn)).mp (hax hn)
-      obtain ⟨ρ, hρ, h3, h4⟩ := hHd hζ hη
-      exact h1 ρ (hHW hρ) h3 (hTd _ _ _ h4 h2)
-    obtain ⟨m, hm, -⟩ := hcol.func.2 ζ (hHW hζ)
-    have hmω := (ZFSet.pair_mem_prod.mp (hcol.func.1 hm)).2
-    have hmK := trans hωK hmω
-    let y := ZFSet.sep (fun n ↦ ∃ ζ ∈ W, ZFSet.pair ζ m ∈ c ∧ F ζ n) ZFSet.omega
-    have hy : y ∈ (M.extend _ hK).carrier := sep_mem_of_definable (by zfdef [hF]) hωK
-    exact ⟨y, ZFSet.mem_sep.mpr ⟨(mem_powersetIn hωK).mpr ⟨hy, ZFSet.sep_subset⟩, m, hmω,
-      ⟨ζ, hζ, hm⟩, fun n hn ↦ ZFSet.mem_sep.trans (and_iff_right hn)⟩, fun n hn ↦
-        ZFSet.mem_sep.mpr ⟨haω hn, ζ, hHW hζ, hm, hζF n hn⟩⟩
+  have hu := (fsFrame M.carrier).extension_res_subset B.mem B.func (B.index_succ hβ)
+    (B.index_lt hβ) hG hK
+  obtain ⟨hc, hct⟩ := fsStagePoset_traces M B.mem B.func hβ hgood hK ht
+  obtain ⟨D, hd, hm, he⟩ := (fsFrame M.carrier).exists_succ_table (hb := B.mem)
+    (hbf := B.func) (hβ := hβ) (hα := B.index_succ hβ) hgood hG hK omega_mem
+    (sdiff_mem omega_mem hx)
+  have hlast := (fsFrame M.carrier).coord_succ (hb := B.mem) (hbf := B.func)
+    (hβ := hβ) (hα := B.index_succ hβ) hgood hG hK
+  obtain ⟨J, hJ, hj, hcut, hcof⟩ :=
+    traced_of_countableTraces hu hc hct ZFSet.sep_subset hlast.2.1 hlast.2.2 hx hd hm he
+  refine traced_of_pieces (hu hR) hJ hj (fun y hy ↦ ?_) fun a ha hax ↦
+    hcof a ((mem_powersetIn omega_mem).mpr ⟨trans hR ha, hRω a ha⟩) hax
+  obtain ⟨hy', hys⟩ := hcut y hy
+  obtain ⟨hym, hyω⟩ := (mem_powersetIn omega_mem).mp hy'
+  exact ⟨hys, (h y hym hyω).mono hu⟩
 
 /-- A limit with a countable cofinal set `K`. The set `R` belongs to the extension by `β₀`. -/
 private theorem traced_limit {β₀ K R x : ZFSet.{u}} (hα : B.Index α) (h0 : α ≠ ∅)
@@ -424,7 +371,7 @@ private theorem traced_limit {β₀ K R x : ZFSet.{u}} (hα : B.Index α) (h0 : 
 /-- **Traces between stages.** If `R` is a set of subsets of `ω` in the extension by the stage `β₀`,
 then for each subset `x` of `ω` in a later extension there are countably many subsets of `x` in `R`
 which contain all others. -/
-private theorem traced_extend (hB : B.Mild ZFSet.omega) {R β₀ : ZFSet.{u}} (hβ₀ : B.Index β₀)
+private theorem traced_extend (hB : B.TraceSteps) {R β₀ : ZFSet.{u}} (hβ₀ : B.Index β₀)
     {K₀ : Set ZFSet.{u}} (hK₀ : IsGeneric (B.poset hβ₀) K₀) (hR : R ∈ (M.extend _ hK₀).carrier)
     (hRω : ∀ a ∈ R, a ⊆ ZFSet.omega)
     (h : ∀ y ∈ (M.extend _ hK₀).carrier, y ⊆ ZFSet.omega → y ∈ R) (α : ZFSet.{u}) :
@@ -466,8 +413,8 @@ private theorem traced_extend (hB : B.Mild ZFSet.omega) {R β₀ : ZFSet.{u}} (h
     have hK := res_generic hα (B.index_lt hβ) (fun _ h ↦ ZFSet.mem_insert_of_mem _ h) hG
     have hm := ZFSet.mem_insert β β
     by_cases hgood : B.Good β
-    · rcases hB β hβ hgood _ hK with ⟨c, hc, hcol⟩ | hS
-      · exact traced_succ hβ hgood hG hK hc hcol (fsIter_extend_subset B.mem B.func
+    · rcases hB β hβ hgood _ hK with ht | hS
+      · exact traced_succ hβ hgood hG hK ht (fsIter_extend_subset B.mem B.func
           (B.index_lt hβ) hβ₀ h0β hK₀ hK ((res_res (B.index_lt hβ) hβ₀ h0β).trans hGK) hR) hRω
           (ih' β hm h0β hK) hx
       · exact hnn β hm h0β hK (no_new_settles hβ hgood hG hK hω hS hx hxω)
@@ -530,10 +477,10 @@ private theorem row_iff (hα : α ∈ aleph2In M.carrier) (hG : IsGeneric (B.pos
     exact ⟨fun h ↦ ⟨h.1, h.2, hG.subset h.1.1, hn⟩, fun h ↦ ⟨h.1, h.2.1⟩⟩
 
 /-- **The filtration of an iteration.** Consider a finite support iteration of length `ω₂` over a
-model of the continuum hypothesis whose iterands either have a countable colouring or add no subset
+model of the continuum hypothesis whose iterands either have countable traces or add no subset
 of `ω`. In the extension the subsets of `ω` have a filtration of length `ω₂` with countable
 traces. -/
-theorem tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.Mild ZFSet.omega)
+theorem TraceSteps.tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.TraceSteps)
     (hG : IsGeneric (B.poset B.index_top) G) : TracedFiltrationIn (M.extend _ hG).carrier := by
   let P := B.poset B.index_top
   let V := (M.extend P hG).carrier
@@ -671,6 +618,20 @@ theorem tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.Mild ZFSet.omega)
         refine ⟨β, hβ, ?_⟩
         rcases ZFSet.IsOrdinal.mem_trichotomous (hαo.mem hγ) (hαo.mem (hKα hβ)) with h | rfl | h
         exacts [(hαo.mem (hKα hβ)).isTransitive _ h, fun _ h ↦ h, (hβγ h).elim]
+
+/-- The original colouring hypothesis implies the trace hypothesis on each active stage. -/
+theorem tracedFiltrationIn (hCH : CHIn M.carrier) (hB : B.Mild ZFSet.omega)
+    (hG : IsGeneric (B.poset B.index_top) G) : TracedFiltrationIn (M.extend _ hG).carrier := by
+  refine TraceSteps.tracedFiltrationIn hCH ?_ hG
+  intro β hβ hg K hk
+  rcases hB _ hβ hg _ hk with ⟨c, hc, hcol⟩ | hset
+  · left
+    have htr := ((fsIter_isPreorder_iff M B.mem B.func (B.index_lt hβ)
+      (name_mem hβ)).mp hg.1 _ hk).2.2
+    have hw := ccc_aleph1In_eq M _ (fsIter_hasCCC M B.mem B.func _ (B.index_lt hβ)) hk
+    rw [← hw] at hcol ⊢
+    exact hcol.countableTraces hc htr
+  exact .inr hset
 
 end Book
 

@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FilledTowers.TraceEndpoint
-public import TopologyByExample.Forcing.TraceAut.NoTree
 import TopologyByExample.Forcing.CanjarIteration.Cardinals
 import TopologyByExample.Forcing.CanjarQSet.Iteration
 import TopologyByExample.Forcing.CanjarQSet.Model
@@ -25,8 +24,6 @@ Start with a coherent Souslin tree and add Cohen reals. To keep the splitting
 number small, interleave the tower orders with admissible orders. To make
 it large, also use the ultrafilter orders preserving labelled unboundedness.
 In both cases the tree remains Souslin until the final step.
-For a small nonmeagre set instead, `TraceAut.exists_noTree` constructs
-an automorphism in the extension by interpolation along a filtration.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/

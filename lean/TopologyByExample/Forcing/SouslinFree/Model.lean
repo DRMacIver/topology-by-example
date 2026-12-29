@@ -31,8 +31,8 @@ sequence of `ℵ₁` reals belongs to an earlier model. The continuum hypothesis
 sequence catches its own rows outside some unbounded set, and it still does so in the last model.
 Hence there is no uncountable `Q`-set.
 
-This file was written by Claude (Anthropic's AI model) and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
 
 public section
@@ -118,15 +118,12 @@ theorem exists_filter_dense {M : CTM.{u}} {B : Book M} {d : EscapeData.{u}} {I :
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   exact ⟨q, hq, h⟩
 
-/-- The iteration witnessing the category values uses only the two kinds
-of stage in `Book.Mild`. -/
-theorem exists_mild_noSouslin_noQSet_cohen :
-    ∃ M : CTM.{u}, CHIn M.carrier ∧ ∃ B : Book M, B.Mild rndBinSeqs ∧
-      ∃ G, ∃ hG : IsGeneric (B.poset B.index_top) G,
-        let N := M.extend _ hG
-        ¬ ExistsBinarySouslinTreeIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
-        MeagreUniformityEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
-        ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
+/-- There is a model of Souslin's hypothesis without uncountable `Q`-sets in which
+`non(ℳ) = ℵ₁`, `cov(ℳ) > ℵ₁` and `2^ℵ₀ = 2^ℵ₁ = ℵ₂`. -/
+theorem exists_ctm_noSouslin_noQSet_cohen :
+    ∃ N : CTM.{u}, ¬ ExistsBinarySouslinTreeIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
+      MeagreUniformityEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   have hCH := gchIn_implies_chIn hGCH
   let d := plainData M.carrier
@@ -193,16 +190,7 @@ theorem exists_mild_noSouslin_noQSet_cohen :
     fun γ hγ hK r hr E _ hE _ ↦ hcatch hγ hK hE hr
   have hnCH : ¬ CHIn N.carrier := mt chIn_implies_meagreCoveringEqAleph1In hcov
   obtain ⟨hc₂, hp₁⟩ := ccc_continuum_and_power hccc hasInjectionIn_fsDomain_aleph2 hG hGCH hnCH
-  exact ⟨M, hCH, B, hmild, G, hG, hST, hQ, hnon, hcov, hc₂, hp₁⟩
-
-/-- There is a model of Souslin's hypothesis without uncountable `Q`-sets in which
-`non(ℳ) = ℵ₁`, `cov(ℳ) > ℵ₁` and `2^ℵ₀ = 2^ℵ₁ = ℵ₂`. -/
-theorem exists_ctm_noSouslin_noQSet_cohen :
-    ∃ N : CTM.{u}, ¬ ExistsBinarySouslinTreeIn N.carrier ∧ ¬ ExistsQSetIn N.carrier ∧
-      MeagreUniformityEqAleph1In N.carrier ∧ ¬ MeagreCoveringEqAleph1In N.carrier ∧
-      ContinuumEqAleph2In N.carrier ∧ PowerAleph1EqContinuumIn N.carrier := by
-  obtain ⟨M, -, B, -, G, hG, hn⟩ := exists_mild_noSouslin_noQSet_cohen.{u}
-  exact ⟨M.extend _ hG, hn⟩
+  exact ⟨N, hST, hQ, hnon, hcov, hc₂, hp₁⟩
 
 /-- `𝔰 = 𝔟 = non(ℳ) = ℵ₁` and `𝔡, cov(ℳ) > ℵ₁`, with `2^ℵ₁ = 𝔠`, Souslin's hypothesis and no
 uncountable `Q`-set. -/
