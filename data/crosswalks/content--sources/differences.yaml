@@ -884,6 +884,24 @@
     G-delta. Its inherited normality therefore makes it perfectly normal. Its T1 property
     also satisfies the book's convention. Thus it also has P000067 and P000132,
     contrary to the π-Base deductions.
+- slice: null
+  source: grid
+  kind: cell
+  subject: michael-bing-subspace/sigma-locally-finite-network
+  ours: 'true'
+  theirs: pi-base#S000137 says false, we say true
+  note: The principal evaluations and the sets of supports of size at most n
+    give a countable closed discrete cover. The singletons in each piece
+    form a locally finite family, and together these families form a network.
+- slice: null
+  source: grid
+  kind: cell
+  subject: michael-bing-subspace/sigma-locally-finite-k-network
+  ours: 'true'
+  theirs: pi-base#S000137 says false, we say true
+  note: The space has a σ-locally finite network of singletons and every
+    compact subset is finite. The same network therefore covers any compact
+    set inside any given open neighbourhood by finitely many members.
 - slice: connectedness-separation-covering
   source: pi-base
   kind: consistent-rows
@@ -2496,3 +2514,11 @@
   ours: all properties
   theirs: some property has no pi-base cross-id
   note: The questions about convergence, covering games and the cardinal bound include properties without a corresponding column.
+- slice: local-networks
+  source: pi-base
+  kind: columns
+  subject: local-networks
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Dense isolated points and the local countable k-network condition have
+    no recorded pi-Base cross-id, so only part of the study can be compared.

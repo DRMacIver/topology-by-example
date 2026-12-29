@@ -3742,6 +3742,7 @@ public import TopologyByExample.Operators.LindelofExtensionMaps
 public import TopologyByExample.Operators.LindelofLeaves
 public import TopologyByExample.Operators.LindelofPrivate
 public import TopologyByExample.Operators.LindelofShared
+public import TopologyByExample.Operators.LocalCountabilityQuotients
 public import TopologyByExample.Operators.LocallyCountableTransfers
 public import TopologyByExample.Operators.LocallyFinitePiCylinders
 public import TopologyByExample.Operators.LocallyFinitePiExtensions

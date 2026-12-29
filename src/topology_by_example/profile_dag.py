@@ -2281,6 +2281,10 @@ def discover_symbolic_reductions(
         "cardinality-c": [(("countable", True),)],
         "cardinality-at-most-2-to-c": [(("countable", True),)],
     }
+    if "second-category" in t_set:
+        # Duplicating an isolated point can destroy density of isolated points.
+        # On the meagre stratum neither space can have even one isolated point.
+        refinements["dense-isolated-points"] = [(("second-category", False),)]
 
     proj = None if len(target_props) == th.nvars else target_props
     # Avoid slow per-guard modelcount calls on large projections when pyganak is unavailable
