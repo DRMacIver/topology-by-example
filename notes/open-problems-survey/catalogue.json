@@ -64263,7 +64263,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem D8, p. 109",
       "axioms_or_forcing_note": "ZFC (no weak selection exists on N*, while continuous means are strictly weaker)",
-      "status_notes": "Open in ZFC as of 2026. Van Douwen asked whether Stone-Cech remainders such as N* admit a continuous symmetric idempotent binary operation.",
+      "status_notes": "No in ZFC. On a small clopen square every continuous symmetric operation is constant by the local one-coordinate theorem, which precludes idempotence.",
       "rank": 2152,
       "id": "TBE-OP-2152"
     },
@@ -123795,7 +123795,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem D8, p. 109",
       "axioms_or_forcing_note": "ZFC (pure Stone-Cech remainder topology)",
-      "status_notes": "Open in ZFC as of 2026. Companion to the N* mean question for the remainder of the real line.",
+      "status_notes": "No in ZFC. Rounding on disjoint intervals would give a continuous symmetric operation on ℕ* that agrees with the diagonal on a neighbourhood, contradicting the local obstruction in TBE-OP-2152.",
       "rank": 4271,
       "id": "TBE-OP-4277"
     },
