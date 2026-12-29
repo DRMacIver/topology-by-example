@@ -47164,8 +47164,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 4.9, p. 428",
-      "axioms_or_forcing_note": "ZFC open; proved for all omega-narrow groups (Megrelishvili) and all locally compact groups.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "ZFC. The source records the cases of omega-narrow groups (Megrelishvili) and of locally compact groups. The proof covers all Hausdorff topological groups.",
+      "status_notes": "Yes in ZFC. Controlled exchanges of paths give an equivariant embedding in a coset space of a larger group. Hence every G-Tychonoff G-space is G-homogenizable, which also answers the first form of the question in the source. The coset space obtained need not be compact.",
       "rank": 1547,
       "id": "TBE-OP-1547"
     },
