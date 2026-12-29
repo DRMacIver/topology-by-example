@@ -13,7 +13,7 @@ awards:
       Decreasing clopens meet all tests. Consistency of failure remains open.
     side: consistent
     forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -22,8 +22,11 @@ awards:
     model: "GPT-6"
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op987
     forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
-    points: 30
+    points: 0
+    points_waived: true
     notes: >-
       In the Miller model the free Rudin–Keisler images of a fixed free ultrafilter form a
       family of at most continuum size. Near coherence makes one of these images lie below each
-      free ultrafilter, leaving no incomparable partner for this family.
+      free ultrafilter, leaving no incomparable partner for this family. Goto (The comparability
+      numbers and the incomparability numbers, Proposition 10.4) records this. The points are
+      waived since this is a short corollary of Webster's NearCoherence.coherent.

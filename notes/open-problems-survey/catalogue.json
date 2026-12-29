@@ -31292,7 +31292,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems S15, p. 55",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
+      "axioms_or_forcing_note": "Holds under GCH; fails under the near coherence of filters, as in the Miller model.",
       "status_notes": "Independent of ZFC. GCH yields an incomparable partner for every family of the stated size. In the Miller model the free Rudin–Keisler images of a single free ultrafilter yield a counterexample by near coherence.",
       "rank": 987,
       "id": "TBE-OP-0987"
@@ -95488,7 +95488,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1A.8 (?482), p. 319",
       "axioms_or_forcing_note": "Conditional on Martin's Axiom (which implies non-downward-directedness for <=_{RK} and <=_{C,S}).",
-      "status_notes": "Independent of ZFC in the plain catalogue formulation. Under CH two inequivalent selectives have no common lower bound, as witnessed by Boolean group tests. Under Miller's principles near coherence gives common lower bounds by reindexing. CH implies the usual MA, but the negative direction here does not assume MA.",
+      "status_notes": "Independent of ZFC in the plain catalogue formulation. Under CH two inequivalent selectives have no common lower bound, as witnessed by Boolean group tests. Under Miller's principles near coherence gives common lower bounds by reindexing. CH implies the usual MA, but the negative direction here does not assume MA. Tomita and Watson (2004) answered the source question from two incomparable selective ultrafilters. Originally posed conditionally on MA; restated 2026-12-14 as the plain statement.",
       "rank": 3264,
       "id": "TBE-OP-3264",
       "difficulty": "D4",
