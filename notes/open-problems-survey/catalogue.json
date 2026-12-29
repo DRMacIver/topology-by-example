@@ -114152,9 +114152,10 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.6, Open Problem 7.6.12, p. 475",
       "axioms_or_forcing_note": "ZFC (free topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. Adding tagged convergent sequences over missing limits, in countably many stages, gives a crowded nonseparable σ-closed-discrete Tychonoff space whose Markov free topological group has countable tightness. The question for normal spaces (TBE-OP-3933) remains open.",
       "rank": 3929,
-      "id": "TBE-OP-3935"
+      "id": "TBE-OP-3935",
+      "literature_search": "A short search of the literature found no answer to this problem. For metrizable spaces, Arhangel'skii and Tkachenko (Theorem 7.6.35) show that the free topological group has countable tightness exactly when the space is separable or discrete."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.SigmaClosedMetrizableFreeGroupSigmaClosedMetrizable",
