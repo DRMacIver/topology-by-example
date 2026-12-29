@@ -46934,8 +46934,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 40 (Comfort), Question 4.1 (condition (b)), p. 382",
-      "axioms_or_forcing_note": "ZFC open; resolved affirmatively in the abelian case by Comfort and van Mill.",
-      "status_notes": "Open in ZFC; companion to the proper dense pseudocompact subgroup question (already catalogued).",
+      "axioms_or_forcing_note": "Refuted in ZFC. For abelian groups the answer is affirmative (Comfort and van Mill).",
+      "status_notes": "No in ZFC. The countable-support subgroup of a power of A₅ indexed by the reals is pseudocompact, has uncountable weight and admits no strictly finer pseudocompact group topology. The same group answers the companion question on proper dense pseudocompact subgroups (TBE-OP-0327). Whether the two properties are equivalent for non-abelian pseudocompact groups is not decided by this example.",
       "rank": 1539,
       "id": "TBE-OP-1539"
     },
