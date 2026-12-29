@@ -63873,7 +63873,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 19, p. 90",
       "axioms_or_forcing_note": "ZFC. Not even a consistent example is known (Todorcevic's MA compact factors are not w-spaces, since countable products of countably compact regular w-spaces are w-spaces).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved in ZFC: a countable product whose finite subproducts are all w-spaces is a w-space.",
       "rank": 2138,
       "id": "TBE-OP-2138"
     },
@@ -119512,7 +119512,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 14, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Answered negatively in ZFC by Hernández-Gutiérrez and Szeptycki (arXiv 1409.4844, Corollary 6.7); not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4119,
       "id": "TBE-OP-4125"
     },
@@ -126076,7 +126076,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 17, p. 90",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Affirmative in ZFC. Semi-proximal spaces are Fréchet–Urysohn and α₂ (Nyikos, Theorem 3.1 of the source), and a countable product is Fréchet–Urysohn if all its finite subproducts are α₃ and Fréchet–Urysohn (Nogura 1985, as cited by Dolecki and Nogura 1999). The Lean proof selects convergent sequences directly from the proximal game and thins them one coordinate at a time. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4351,
       "id": "TBE-OP-4357"
     },
@@ -126104,7 +126104,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 16, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Affirmative in ZFC. Semi-proximal spaces are Fréchet–Urysohn and α₂ (Nyikos, Theorem 3.1 of the source), and a countable product is Fréchet–Urysohn if all its finite subproducts are α₃ and Fréchet–Urysohn (Nogura 1985, as cited by Dolecki and Nogura 1999). The Lean proof selects convergent sequences directly from the proximal game and thins them one coordinate at a time. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4352,
       "id": "TBE-OP-4358"
     },
