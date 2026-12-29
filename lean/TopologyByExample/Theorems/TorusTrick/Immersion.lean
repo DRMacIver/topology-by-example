@@ -39,7 +39,7 @@ structure Immersion (r R : ℝ) where
   /-- A fixed compact target contains the image. -/
   bound : ∀ x ∈ safe r, ‖f x‖ < R
   /-- A patch on which the coordinates are unchanged. -/
-  central : ∀ x, ‖x‖ ≤ π / 8 → f x = x
+  central : ∀ x, ‖x‖ ≤ π / 4 → f x = x
   /-- Parallel lines in the central plane keep their first coordinate. -/
   line : ∀ x, |x 0| ≤ π / 8 → x 2 = 0 → f x 0 = x 0
 
