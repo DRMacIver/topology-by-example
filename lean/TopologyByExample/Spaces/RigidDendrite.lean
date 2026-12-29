@@ -28,6 +28,8 @@ thirty-one-property Polish spaces study:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The proofs about dyadic grids were revised by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -59,7 +61,7 @@ theorem dyadic_lt_one (m : ℕ) : dyadic m < 1 := by
   have h1 : 2 ^ r ≤ m + 1 := Nat.pow_log_le_self 2 (Nat.succ_ne_zero m)
   have h2 : m + 1 < 2 ^ (r + 1) := Nat.lt_pow_succ_log_self (by norm_num) (m + 1)
   have ha : 2 * (m + 1 - 2 ^ r) + 1 < 2 ^ (r + 1) := by
-    have hp : 2 ^ (r + 1) = 2 * 2 ^ r := by ring
+    rw [pow_succ'] at h2 ⊢
     omega
   have hpos : (0 : ℝ) < (2 : ℝ) ^ (r + 1) := by positivity
   rw [div_lt_one hpos]
@@ -70,11 +72,9 @@ theorem dyadic_eq_of_parts (r a : ℕ) (ha : a < 2 ^ r) :
   have hpos : 1 ≤ 2 ^ r := Nat.one_le_pow r 2 (by norm_num)
   have hm : 2 ^ r + a - 1 + 1 = 2 ^ r + a := by omega
   have hlog : Nat.log 2 (2 ^ r + a) = r := by
-    apply le_antisymm
-    · exact Nat.lt_succ_iff.1 (Nat.log_lt_of_lt_pow (by omega) (by
-        have : 2 ^ (r + 1) = 2 ^ r + 2 ^ r := by ring
-        omega))
-    · exact Nat.le_log_of_pow_le (by norm_num) (by omega)
+    apply Nat.log_eq_of_pow_le_of_lt_pow (Nat.le_add_right _ _)
+    rw [pow_succ, mul_two]
+    exact Nat.add_lt_add_left ha _
   simp only [dyadic, hm, hlog, Nat.add_sub_cancel_left]
 
 theorem dyadic_injective : Injective dyadic := by
@@ -93,87 +93,53 @@ theorem dyadic_injective : Injective dyadic := by
     rwa [div_eq_div_iff hp1.ne' hp2.ne'] at h
   have hcross : (2 * a₁ + 1) * 2 ^ (r₂ + 1) = (2 * a₂ + 1) * 2 ^ (r₁ + 1) := by
     exact_mod_cast hcrossR
+  have cop (r a : ℕ) : Nat.Coprime (2 ^ (r + 1)) (2 * a + 1) :=
+    Nat.Coprime.pow_left _ ((Nat.coprime_mul_left_add_right ..).2 (Nat.coprime_one_right _))
   have hr : r₁ = r₂ := by
-    by_contra hne
-    rcases lt_or_gt_of_ne hne with hlt | hgt
-    · have hpow : 2 ^ (r₂ + 1) = 2 ^ (r₁ + 1) * 2 ^ (r₂ - r₁) := by
-        rw [← pow_add]; congr 1; omega
-      rw [hpow] at hcross
-      have hcancel : (2 * a₁ + 1) * 2 ^ (r₂ - r₁) = 2 * a₂ + 1 := by
-        have hmul : ((2 * a₁ + 1) * 2 ^ (r₂ - r₁)) * 2 ^ (r₁ + 1) =
-            (2 * a₂ + 1) * 2 ^ (r₁ + 1) := by
-          calc ((2 * a₁ + 1) * 2 ^ (r₂ - r₁)) * 2 ^ (r₁ + 1)
-              = (2 * a₁ + 1) * (2 ^ (r₁ + 1) * 2 ^ (r₂ - r₁)) := by ring
-            _ = (2 * a₂ + 1) * 2 ^ (r₁ + 1) := hcross
-        exact Nat.eq_of_mul_eq_mul_right (by positivity) hmul
-      have h2dvd : 2 ∣ 2 ^ (r₂ - r₁) := dvd_pow_self 2 (by omega)
-      have heven : 2 ∣ 2 * a₂ + 1 := hcancel ▸ dvd_mul_of_dvd_right h2dvd _
-      omega
-    · have hpow : 2 ^ (r₁ + 1) = 2 ^ (r₂ + 1) * 2 ^ (r₁ - r₂) := by
-        rw [← pow_add]; congr 1; omega
-      rw [hpow] at hcross
-      have hcancel : 2 * a₁ + 1 = (2 * a₂ + 1) * 2 ^ (r₁ - r₂) := by
-        have hmul : (2 * a₁ + 1) * 2 ^ (r₂ + 1) =
-            ((2 * a₂ + 1) * 2 ^ (r₁ - r₂)) * 2 ^ (r₂ + 1) := by
-          calc (2 * a₁ + 1) * 2 ^ (r₂ + 1)
-              = (2 * a₂ + 1) * (2 ^ (r₂ + 1) * 2 ^ (r₁ - r₂)) := hcross
-            _ = ((2 * a₂ + 1) * 2 ^ (r₁ - r₂)) * 2 ^ (r₂ + 1) := by ring
-        exact Nat.eq_of_mul_eq_mul_right (by positivity) hmul
-      have h2dvd : 2 ∣ 2 ^ (r₁ - r₂) := dvd_pow_self 2 (by omega)
-      have heven : 2 ∣ 2 * a₁ + 1 := hcancel.symm ▸ dvd_mul_of_dvd_right h2dvd _
-      omega
+    apply Nat.succ.inj
+    apply (pow_right_strictMono₀ (one_lt_two : (1 : ℕ) < 2)).injective
+    apply Nat.dvd_antisymm
+    · exact (cop r₁ a₁).dvd_of_dvd_mul_left (hcross.symm ▸ dvd_mul_left _ _)
+    · exact (cop r₂ a₂).dvd_of_dvd_mul_left (hcross ▸ dvd_mul_left _ _)
   rw [hr] at hcross
   have ha : 2 * a₁ + 1 = 2 * a₂ + 1 := Nat.eq_of_mul_eq_mul_right (by positivity) hcross
-  have haeq : a₁ = a₂ := by omega
   have h2eq : 2 ^ r₁ = 2 ^ r₂ := congrArg (2 ^ ·) hr
   omega
 
+/-- In a fine enough dyadic grid the entire cell after the one containing `u`
+lies between `u` and `v`. We use the point a fraction `1 / d` of the way across it. -/
+private theorem exists_grid_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv : v ≤ 1)
+    (d : ℕ) (hd : 1 ≤ d) :
+    ∃ j k : ℕ, j < 2 ^ k ∧ u < ((d * j + 1 : ℕ) : ℝ) / (d * (2 : ℝ) ^ k) ∧
+      ((d * j + 1 : ℕ) : ℝ) / (d * (2 : ℝ) ^ k) < v := by
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (2 / (v - u)) (one_lt_two : (1 : ℝ) < 2)
+  have hgap := (div_lt_iff₀ (sub_pos.mpr huv)).mp hk
+  let j := ⌊u * (2 : ℝ) ^ k⌋₊ + 1
+  have hj : u * (2 : ℝ) ^ k < j := by
+    rw [Nat.cast_succ]
+    exact Nat.lt_floor_add_one _
+  have hj' : (j : ℝ) + 1 < v * (2 : ℝ) ^ k := by
+    rw [Nat.cast_succ]
+    linarith only [hgap, Nat.floor_le (mul_nonneg hu (pow_nonneg (by norm_num : (0 : ℝ) ≤ 2) k))]
+  have hbound : (j : ℝ) < 2 ^ k :=
+    (lt_add_one _).trans_le (hj'.le.trans (mul_le_of_le_one_left (by positivity) hv))
+  have hd' : (1 : ℝ) ≤ d := by exact_mod_cast hd
+  have hpos : (0 : ℝ) < d := zero_lt_one.trans_le hd'
+  refine ⟨j, k, by exact_mod_cast hbound, ?_, ?_⟩
+  · rw [lt_div_iff₀ (by positivity), mul_left_comm]
+    push_cast
+    exact (mul_lt_mul_of_pos_left hj hpos).trans (lt_add_one _)
+  · rw [div_lt_iff₀ (by positivity), mul_left_comm v]
+    push_cast
+    refine lt_of_le_of_lt ?_ (mul_lt_mul_of_pos_left hj' hpos)
+    simpa only [mul_add, mul_one] using add_le_add_right hd' ((d : ℝ) * j)
+
 theorem exists_dyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv : v ≤ 1) :
     ∃ m : ℕ, u < dyadic m ∧ dyadic m < v := by
-  have hpos : 0 < v - u := by linarith
-  obtain ⟨r, hr⟩ := exists_pow_lt_of_lt_one hpos (show (1 / 2 : ℝ) < 1 by norm_num)
-  have hr' : (1 : ℝ) / (2 : ℝ) ^ r < v - u := by simpa only [one_div, inv_pow] using hr
-  have h2r : (0 : ℝ) < (2 : ℝ) ^ r := by positivity
-  let a : ℕ := Nat.floor (u * (2 : ℝ) ^ r)
-  have ha1 : (a : ℝ) ≤ u * (2 : ℝ) ^ r := Nat.floor_le (by positivity)
-  have ha2 : u * (2 : ℝ) ^ r < (a : ℝ) + 1 := Nat.lt_floor_add_one _
-  have hal : (a : ℝ) / (2 : ℝ) ^ r ≤ u := (div_le_iff₀ h2r).2 ha1
-  have har : u < ((a : ℝ) + 1) / (2 : ℝ) ^ r := (lt_div_iff₀ h2r).2 ha2
-  have ha_lt : a < 2 ^ r := by
-    have : (a : ℝ) < (2 : ℝ) ^ r := by nlinarith
-    exact_mod_cast this
-  have hhalf : (1 : ℝ) / (2 : ℝ) ^ (r + 1) < (1 : ℝ) / (2 : ℝ) ^ r := by
-    rw [pow_succ]
-    exact div_lt_div_of_pos_left zero_lt_one h2r (by linarith)
-  by_cases hmid : u < ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1)
-  · refine ⟨2 ^ r + a - 1, ?_, ?_⟩
-    · rw [dyadic_eq_of_parts r a ha_lt]; exact hmid
-    · rw [dyadic_eq_of_parts r a ha_lt]
-      have heq : ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1) =
-          (a : ℝ) / (2 : ℝ) ^ r + 1 / (2 : ℝ) ^ (r + 1) := by
-        push_cast; rw [pow_succ]; field_simp
-      linarith
-  · push Not at hmid
-    have ha1_lt : a + 1 < 2 ^ r := by
-      have h1 : ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1) + 1 / (2 : ℝ) ^ (r + 1) =
-          ((a : ℝ) + 1) / (2 : ℝ) ^ r := by
-        push_cast; rw [pow_succ]; field_simp; ring
-      have hlt1 : ((a : ℝ) + 1) / (2 : ℝ) ^ r < 1 := by linarith
-      have : ((a + 1 : ℕ) : ℝ) < (2 : ℝ) ^ r := by
-        push_cast; exact (div_lt_one h2r).1 hlt1
-      exact_mod_cast this
-    refine ⟨2 ^ r + (a + 1) - 1, ?_, ?_⟩
-    · rw [dyadic_eq_of_parts r (a + 1) ha1_lt]
-      have heq : ((2 * (a + 1) + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1) =
-          ((a : ℝ) + 1) / (2 : ℝ) ^ r + 1 / (2 : ℝ) ^ (r + 1) := by
-        push_cast; rw [pow_succ]; field_simp
-      have hp : (0 : ℝ) < 1 / (2 : ℝ) ^ (r + 1) := by positivity
-      linarith
-    · rw [dyadic_eq_of_parts r (a + 1) ha1_lt]
-      have heq : ((2 * (a + 1) + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1) =
-          ((2 * a + 1 : ℕ) : ℝ) / (2 : ℝ) ^ (r + 1) + 1 / (2 : ℝ) ^ r := by
-        push_cast; rw [pow_succ]; field_simp; ring
-      linarith
+  obtain ⟨a, r, ha, hlo, hhi⟩ := exists_grid_btwn hu huv hv 2 (by decide)
+  refine ⟨2 ^ r + a - 1, ?_⟩
+  rw [dyadic_eq_of_parts r a ha, pow_succ']
+  exact ⟨hlo, hhi⟩
 
 /-- Non-dyadic rationals `(3j + 1) / (3 * 2^k)`, dense in `(0, 1)` and disjoint from `dyadic`. -/
 private def nonDyadic (j k : ℕ) : ℝ :=
@@ -193,36 +159,15 @@ private theorem nonDyadic_ne_dyadic (j k m : ℕ) : nonDyadic j k ≠ dyadic m :
     exact_mod_cast hcrossR
   have h3dvd : 3 ∣ (3 * j + 1) * 2 ^ (r + 1) := by
     rw [hcross]
-    exact ⟨(2 * a + 1) * 2 ^ k, by ring⟩
+    exact dvd_mul_of_dvd_right (dvd_mul_right _ _) _
   have hcop : Nat.Coprime 3 (2 ^ (r + 1)) := Nat.Coprime.pow_right _ (by decide)
   have h3 : 3 ∣ 3 * j + 1 := hcop.dvd_of_dvd_mul_right h3dvd
   omega
 
-private theorem exists_nonDyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (_hv : v ≤ 1) :
+private theorem exists_nonDyadic_btwn {u v : ℝ} (hu : 0 ≤ u) (huv : u < v) (hv : v ≤ 1) :
     ∃ j k : ℕ, u < nonDyadic j k ∧ nonDyadic j k < v := by
-  have hpos : 0 < v - u := by linarith
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one hpos (show (1 / 2 : ℝ) < 1 by norm_num)
-  have hk' : (1 : ℝ) / (2 : ℝ) ^ k < v - u := by simpa only [one_div, inv_pow] using hk
-  have h2k : (0 : ℝ) < (2 : ℝ) ^ k := by positivity
-  let j : ℕ := Nat.floor (u * (2 : ℝ) ^ k)
-  have hj1 : (j : ℝ) / (2 : ℝ) ^ k ≤ u := (div_le_iff₀ h2k).2 (Nat.floor_le (by positivity))
-  have hj2 : u < ((j : ℝ) + 1) / (2 : ℝ) ^ k := (lt_div_iff₀ h2k).2 (Nat.lt_floor_add_one _)
-  by_cases hmid : u < nonDyadic j k
-  · refine ⟨j, k, hmid, ?_⟩
-    have heq : nonDyadic j k = (j : ℝ) / (2 : ℝ) ^ k + 1 / (3 * (2 : ℝ) ^ k) := by
-      unfold nonDyadic; push_cast; field_simp
-    have hlt : 1 / (3 * (2 : ℝ) ^ k) < 1 / (2 : ℝ) ^ k := by
-      rw [div_lt_div_iff₀ (by positivity) h2k]; linarith
-    linarith
-  · push Not at hmid
-    refine ⟨j + 1, k, ?_, ?_⟩
-    · have heq : nonDyadic (j + 1) k = ((j : ℝ) + 1) / (2 : ℝ) ^ k + 1 / (3 * (2 : ℝ) ^ k) := by
-        unfold nonDyadic; push_cast; field_simp
-      have hp : (0 : ℝ) < 1 / (3 * (2 : ℝ) ^ k) := by positivity
-      linarith
-    · have heq : nonDyadic (j + 1) k = nonDyadic j k + 1 / (2 : ℝ) ^ k := by
-        unfold nonDyadic; push_cast; field_simp; ring
-      linarith
+  obtain ⟨j, k, _, hlo, hhi⟩ := exists_grid_btwn hu huv hv 3 (by decide)
+  exact ⟨j, k, hlo, hhi⟩
 
 /-! ### Edge tree indexing -/
 
