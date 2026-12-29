@@ -788,6 +788,14 @@ For definitions, examples and queries see the [guide to the properties](../notes
   local countability and star covers. `SigmaNetworkSaturations`
   treats point saturations and `AlmostPPiWeight` treats π-bases of
   hereditarily separable almost P-spaces.
+* `Operators/ClosedExtensionNetworks`, `ClosedExtensionDiscrete` and
+  `CofiniteLayerNetworks` transfer networks, σ-discreteness and
+  sequence properties across extensions. `SupportCompactness`,
+  `SupportNetworks` and `SupportChainConditions` treat compact sets,
+  networks and chain conditions in finite support extensions.
+  `Spaces/FiniteSetWords`, `FiniteSetWordsCharacter`, `LinkedGridRows`,
+  `AllSequenceTips` and `CantorIntervals` give examples separating
+  local compactness, countable type and local network conditions.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
