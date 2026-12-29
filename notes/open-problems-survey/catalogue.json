@@ -30423,9 +30423,9 @@
         "Jerry E. Vaughan"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 11 (Vaughan), Problem 2.13 (normality), p. 200",
+      "locator": "Ch. 11 (Vaughan), Problem 2.13 (normality), p. 208",
       "axioms_or_forcing_note": "Lawrence proved paracompactness (hence normality) under b = d or d = c; open in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Yes under CH, formalised here by way of paracompactness (TBE-OP-0957). Open in ZFC: no model in which normality fails is recorded.",
       "rank": 956,
       "id": "TBE-OP-0956"
     },
@@ -30451,9 +30451,9 @@
         "Jerry E. Vaughan"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 11 (Vaughan), Problem 2.13 (paracompactness), p. 200",
+      "locator": "Ch. 11 (Vaughan), Problem 2.13 (paracompactness), p. 208",
       "axioms_or_forcing_note": "Lawrence proved yes under b = d and under d = c; open in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Yes under CH, formalised here by a disjoint clopen refinement of each open cover. Open in ZFC: no model in which paracompactness fails is recorded. Paracompactness implies normality (TBE-OP-0956), since the space is Hausdorff.",
       "rank": 957,
       "id": "TBE-OP-0957"
     },

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0956
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenBoxes.normal
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the countable box power of the rationals is paracompact, by the disjoint clopen
+  refinements constructed for TBE-OP-0957. It is Hausdorff, so it is normal. This is the CH
+  case of a theorem of L. B. Lawrence (Trans. Amer. Math. Soc. 309 (1988), 787-796), reported
+  by Vaughan as following from 𝔟 = 𝔡 or from 𝔡 = 𝔠. The unpaid half is a model in which
+  normality fails; a proof in ZFC would also settle the question.
