@@ -179,6 +179,30 @@ witnessing failure of $B$ has countable spread and cannot be
 hereditarily separable. A [compact image of a closed subspace](conditional.md#separability-and-countable-spread)
 of this closure then refutes $L$.
 
+### Restrictions on a counterexample to A ⇒ B
+
+Assume $A$ and suppose a sequence in a completely normal compact
+Hausdorff space has no convergent subsequence. Then its closure
+$K$ is a separable completely normal compactum. It cannot be countably
+tight, since $A$ would make it sequential and hence sequentially compact.
+
+In fact $K$ [cannot be Moscow](../../../lean/TopologyByExample/Theorems/CountableSpread/Moscow.lean).
+This means some point in the closure of an open set belongs to no
+$G_\delta$ contained in that closure. To see this, first note that
+no closed subspace maps continuously onto $2^{\omega_1}$. Such a
+surjection would be closed and preserve complete normality, which
+the cube lacks. The [convergent free sequence theorem](../../../lean/TopologyByExample/Theorems/ConvergentFreeSequence.lean)
+therefore gives a free sequence of length $\omega_1$ with limit $p$.
+Split the sequence into two cofinal parts. Freeness separates them,
+so they have disjoint open neighbourhoods $U$ and $V$. Then
+$p\in\overline U$, but each $G_\delta$ containing $p$ contains a
+tail of the sequence and thus meets $V$.
+
+This rules out a [proposed construction by projections](../universe-principles/open-implications.md#83-an-obstruction-to-preserving-countable-closures).
+If a projection captures the closure of a countable dense subset of $U$
+in the sense described there, its fibre over the image of $p$ would
+be precisely such a $G_\delta$ contained in $\overline U$.
+
 ### Restrictions on a counterexample to Mp ⇒ J
 
 At continuum $\aleph_2$ the [Miller approximation principle](../../../lean/TopologyByExample/Theorems/MillerProductPrinciples.lean)
