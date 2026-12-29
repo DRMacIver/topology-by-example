@@ -65,6 +65,6 @@ theorem exists_dichotomy (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : DiamondSta
   refine ⟨B, fun G hG I hi D hd C hc f hf ho ↦ ?_⟩
   obtain ⟨α, hα, ha⟩ := hr G hG I hi D hd C hc f hf ho
   obtain ⟨A, hA⟩ := at_top h hα hG ha
-  exact hA.impossible (fun ξ hξ ↦ ⟨_, succ_mem_aleph1 hξ, ZFSet.mem_insert _ _⟩) ho
+  exact hA.impossible (aleph1_st hG B.index_top).symm ho
 
 end TopologyByExample.Forcing.Malykhin

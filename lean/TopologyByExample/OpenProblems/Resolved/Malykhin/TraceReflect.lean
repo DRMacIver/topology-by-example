@@ -86,11 +86,11 @@ public theorem reflect {M : CTM.{u}} {B : Book M} {G : Set ZFSet.{u}} {I D C f :
     hr α hα hb hcl
   refine ⟨hfV, J, hj, D₀, hd₀, C₀, hc₀, fun X hx _ ↦ ⟨hij X hx, fun h ↦ hji h⟩,
     hds, hcs, ideal_of_trace hs hi hj hji hij, ?_, ?_, ?_⟩
-  · intro X hx hnot F hF hsmall
-    obtain ⟨hxV, hxs⟩ := (mem_powersetIn (omega_mem (M := V))).mp hx
-    obtain ⟨E, hE, he⟩ := htt X hxV hxs (fun h ↦ hnot (hij X hxV h)) F hF
-      fun i hi hpos ↦ hsmall i hi (hpos.transfer hji fun _ _ h ↦ h)
-    exact ⟨E, hE, he.transfer hji (fun _ _ _ _ h ↦ h) fun _ _ _ _ ↦ Iff.rfl⟩
+  · intro F hF hsF hsmall hp
+    obtain ⟨E, hE, hes, ho, he⟩ := htt F hF hsF
+      (fun i hi hpos ↦ hsmall i hi (hpos.transfer hji fun _ _ h ↦ h))
+      (positive_of_trace hs hi hij (by zfdef) hp)
+    exact ⟨E, hE, hes, ho, fun _ hy ↦ he _ (hji hy)⟩
   · intro X hx
     obtain ⟨d, hdV, hdd, hrow⟩ := hss X hx
     refine ⟨d, hdt d hdV hdd, fun i hi' hpos ↦ ?_⟩

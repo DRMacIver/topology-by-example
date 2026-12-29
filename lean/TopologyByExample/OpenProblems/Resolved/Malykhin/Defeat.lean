@@ -60,24 +60,26 @@ theorem defeat {U : Set ZFSet.{u}} [TransitiveModel U]
 
 /-- Neither of the two extraction alternatives can occur. -/
 theorem Defeats.impossible (h : Defeats V O D C f A)
-    (ho : ∀ ξ ∈ O, ∃ η ∈ O, ξ ∈ η) (hi : ObstructionIn V I D C f) : False := by
-  obtain ⟨ha, ha', -, ⟨L, -, hL, hN⟩, T, -, hT, hh⟩ := h
-  obtain ⟨-, -, hd, hc, -, -, -, hdj, hx⟩ := hi
-  rcases hx A ((mem_powersetIn omega_mem).mpr ⟨ha, ha'⟩) with ⟨d, h, hm⟩ | ⟨c, h, hca⟩
+    (h1 : O = aleph1In V) (hi : ObstructionIn V I D C f) : False := by
+  subst O
+  have ho : ∀ ξ ∈ aleph1In V, ∃ η ∈ aleph1In V, ξ ∈ η :=
+    fun _ hξ ↦ ⟨_, succ_mem_aleph1 hξ, ZFSet.mem_insert _ _⟩
+  obtain ⟨ha, ha', -, ⟨L, hl, hL, hN⟩, T, -, hT, hh⟩ := h
+  obtain ⟨-, -, hd, -, -, -, -, hdj, hx⟩ := hi
+  rcases hx A ((mem_powersetIn omega_mem).mpr ⟨ha, ha'⟩) with ⟨d, h, hm⟩ | ⟨E, hE, hr, hmiss⟩
   · obtain ⟨hv, hs⟩ := (mem_powersetIn omega_mem).mp (hd h)
     obtain ⟨ξ, hξ, ht⟩ := hh d hv hs hm
     obtain ⟨η, hη, hlt⟩ := ho ξ hξ
     obtain ⟨c, hc, he⟩ := hT η hη
     exact hdj _ hc _ h ((ht η hη hlt).mono fun _ hk hy ↦ ⟨(he _ hk).mpr hy.1, hy.2⟩)
-  · have hv := ((mem_powersetIn omega_mem).mp (hc h)).1
-    have hs : ZFSet.sep (· ∈ c) A ∈ V := sep_mem_of_definable (by zfdef) ha
-    obtain ⟨ξ, hξ, ht⟩ := hN _ hs
-      (hca.mono fun _ _ hy ↦ ZFSet.mem_sep.mpr ⟨hy.2, hy.1⟩)
+  · have hla := enlarged_mem (aleph1In_mem (M := V)) hl ha
+    obtain ⟨ξ, hξ, ht⟩ := hN.sections hla omega_mem isCountableIn_omega hE
     obtain ⟨η, hη, hlt⟩ := ho ξ hξ
     obtain ⟨d, hd, he⟩ := hL η hη
-    refine hdj _ h _ hd ((ht η hη hlt).mono fun k hk hy ↦ ?_)
-    obtain ⟨hka, hkc⟩ := ZFSet.mem_sep.mp hy.2
-    exact ⟨hkc, (he _ hk).mpr ((pair_mem_pairSep.mp hy.1).2.2.resolve_right
+    obtain ⟨i, hi, hn⟩ := hmiss _ hd
+    refine hn ((ht η hη hlt i hi (hr _ hi).1).mono fun k hk hy ↦ ?_)
+    have hka := (hr _ hi).2 _ hk hy.2
+    exact ⟨hy.2, (he _ hk).mpr ((pair_mem_pairSep.mp hy.1).2.2.resolve_right
       (not_not.mpr hka))⟩
 
 end TopologyByExample.Forcing.Malykhin
