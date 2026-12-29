@@ -7,14 +7,20 @@ module
 
 public import TopologyByExample.Forcing.CompactChains.Last.Compact
 public import TopologyByExample.Forcing.CompactChains.Last.Splitting
+public import TopologyByExample.Forcing.Tracked.Sentence
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.Tracked.Final
+import TopologyByExample.Forcing.Tracked.Ground
+import TopologyByExample.Forcing.Tracked.Iteration.Result
 
 /-!
-# Two free sequence principles under CH and Souslin's hypothesis
+# Two free sequence principles under CH
 
 Run the paired iteration over a constructible ground model. The last
 model has CH, no Souslin trees, and both principles on far relations.
+A second choice of the point stages preserves a perfectly normal,
+countably compact noncompact space at the same time.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -42,5 +48,17 @@ theorem exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn :
     splitting hb hch hl hG, compact hb hch hl hG⟩
 
 assert_standard_axioms exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn
+
+/-- The two free sequence principles and a clopen witness to failure of compactness
+hold in the same model of CH. -/
+theorem exists_ch_points_noncompact :
+    ∃ N : CTM.{u}, CHIn N.carrier ∧ SplittingFarHasFreeSequenceIn N.carrier ∧
+      SeqCompactPointsFullIn N.carrier ∧ Tracked.NoncompactIn N.carrier := by
+  obtain ⟨M, -, hg, -, hd⟩ := exists_ctm_constructible.{u}
+  obtain ⟨T, hT, hc, hl⟩ := Tracked.exists_space hd (gchIn_implies_chIn hg)
+  obtain ⟨N, hN, hF, hS, hT', hc'⟩ := Tracked.exists_last (M := M) hg hT hc hl
+  exact ⟨N, hN, hF, hS, Tracked.noncompactIn_of_close hT' hc'⟩
+
+assert_standard_axioms exists_ch_points_noncompact
 
 end TopologyByExample.Forcing.UniverseProfile
