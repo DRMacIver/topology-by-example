@@ -146,6 +146,43 @@ These comparisons informed feature selection. The choice among
 several variants used the responses themselves, so we test transfer
 on further questions.
 
+### Pilot D
+
+Of the 60,000 candidates used to plan pilot C, 42,508 survived
+the construction sweep. We removed all earlier attempts together
+with comparable formulations. From the 38,536 left we selected
+1,600 by decreasing forecast, taking at most 144 per property,
+19 per pair, seven per triple and three per signed deletion.
+The forecast averaged three fits on the first 360 responses.
+It gave 65% weight to the third update, 20% to the corresponding
+fit with independent sign effects and 15% to a fit using just
+the original score and the counts. We sampled 24 per fifth with
+seed `17732605`.
+
+While the readers worked, we refitted the third update with and
+without the extra features for both signs, including pilot C in
+the training data. All these predictions preceded the opening
+of the responses.
+
+| Forecast on pilot D | Predicted unanswered | Observed | Brier score | ROC AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 74.0% | 55.8% | 0.265 | 0.651 |
+| Weighted mean used for the draw | 63.2% | 55.8% | 0.215 | 0.724 |
+| Third update refitted on 480 attempts | 62.9% | 55.8% | 0.211 | 0.734 |
+| Same fit with both signs | 63.1% | 55.8% | 0.209 | 0.738 |
+
+The counts by fifth were 8, 7, 18, 16 and 18. In total readers left
+67 of 120 unanswered. The three readers left 27, 26 and 14 unanswered
+out of 40 each. Since the readers received different questions, we
+cannot tell how much of this variation came from the questions.
+Questions using additional predicates and those restricted to the
+old vocabulary had almost identical rates, 48 of 86 and 19 of 34.
+This time predictions were too high for both groups.
+
+For the [fourth update](fourth-update.json) we used the first
+600 attempts, including pilot D, with the original score as an
+offset and `--support --correlate --both-signs --scales 0.5 0.2 0.48 0.02`.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
@@ -188,6 +225,42 @@ implication at this stage can let a question through to the exact tests.
 The two expansions share a construction sweep. The
 [commands](revised.sh) take the working directory of the five original
 searches as their first argument and a fresh directory as their second.
+Of the 350,000 retained questions from the first expansion, 248,120
+survived. Of the 111,200 from the second, 30,684 survived.
+Applying the exact tests left 266,313 of the combined 278,804
+candidates before removing equivalent formulations. We chose
+18,000 in order of the third update, limiting each property to
+2,000 appearances and each pair to 250. We kept at most one
+question with any given set of consequences. We recorded
+[checksums](expanded-shortlist.sha256) for the inputs to the bounded search.
+
+### Searching for promising completions
+
+Which partial assignments are likely to admit a high-scoring extension
+by three signs? We studied 162,702 unlabelled candidates from the first
+five searches and an early sample of the first expansion. We scored them
+with fits using the first trial and pilot A. For each pair or triple of
+signs we counted its occurrences in high-scoring questions, giving
+partial credit on a smooth scale around a forecast of 61%.
+
+We estimated this count from the properties, their consequences
+and the examples witnessing them using gradient-boosted trees.
+We split the pairs into thirds, fitting on two to predict the third,
+and did the same for triples. We combined the estimate with the
+scores of the partial assignments themselves and a penalty for
+frequent appearances in the previous candidates. These estimates
+served only to choose where to search.
+
+The resulting [lists](completion-anchors.sh) use 384 signs of 280
+properties, including 76 properties outside the original vocabulary.
+Of 1,450 pairs and 3,100 triples, 1,028 and 2,659 respectively had
+no occurrence among the 162,702 candidates. Completing the pairs
+gave 658,372 questions with five conditions. Completing the triples
+gave 398,305 with six. We use the third update for the preliminary
+ranking, with limits of 340,000 overall, 36,000 per property and
+4,700 per pair.
+Removing the preceding lists left 1,051,112 candidates. The preliminary
+ranking and frequency limits retained 198,844.
 
 ### Three and four conditions
 
