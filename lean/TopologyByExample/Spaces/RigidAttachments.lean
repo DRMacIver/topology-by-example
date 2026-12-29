@@ -986,6 +986,14 @@ theorem preconnectedSpace [ContractibleSpace K] : PreconnectedSpace (RigidAttach
 
 /-! ### Local connectedness -/
 
+/-- A path-range formulation of the criterion for paths to a preconnected subset. -/
+private theorem isPreconnected_of_paths_to_set {X : Type*} [TopologicalSpace X] {S B : Set X}
+    (hB : IsPreconnected B) (hBS : B ⊆ S)
+    (hpath : ∀ x ∈ S, ∃ b ∈ B, ∃ γ : Path x b, range γ ⊆ S) : IsPreconnected S := by
+  refine isPreconnected_of_joinedIn hB hBS fun x hx ↦ ?_
+  obtain ⟨b, hb, γ, hγ⟩ := hpath x hx
+  exact ⟨b, hb, γ, range_subset_iff.mp hγ⟩
+
 /-- Helper: extract a finite coordinate box around `0 : ℕ → I` inside an open set `O ∋ 0`. -/
 private theorem exists_finset_eps_nhds_zero {O : Set (ℕ → I)} (hOo : IsOpen O)
     (h0 : (0 : ℕ → I) ∈ O) :
@@ -3990,7 +3998,7 @@ private theorem isPreconnected_compl_square (p : I × I) : IsPreconnected ({p}�
         by nlinarith [t.property.1, t.property.2, a.property.1, b.property.1],
         by nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩ : I)) :=
     fun _ _ ↦ Continuous.subtype_mk (by fun_prop) _
-  refine isPreconnected_of_paths_to_set isPreconnected_singleton
+  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
     (singleton_subset_iff.2 hbase) ?_
   intro q hq
   by_cases h1 : q.1 ≠ p.1
@@ -4117,7 +4125,7 @@ private theorem isPreconnected_compl_hilbertCube (p : ℕ → I) :
         by nlinarith [t.property.1, t.property.2, a.property.1, b.property.1],
         by nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩ : I)) :=
     fun _ _ ↦ Continuous.subtype_mk (by fun_prop) _
-  refine isPreconnected_of_paths_to_set isPreconnected_singleton
+  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
     (singleton_subset_iff.2 hc_mem) ?_
   intro q hq
   have hex : ∃ j : ℕ, q j ≠ p j := by
@@ -4357,7 +4365,7 @@ private theorem isPreconnected_compl_realPower (p : ℕ → ℝ) :
   let c : ℕ → ℝ := fun i ↦ p i + 1
   have hc : ∀ i, c i ≠ p i := fun i h ↦ by dsimp only [c] at h; linarith
   have hc_mem : c ∈ ({p}ᶜ : Set (ℕ → ℝ)) := fun h ↦ hc 0 (congrFun h 0)
-  refine isPreconnected_of_paths_to_set isPreconnected_singleton
+  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
     (singleton_subset_iff.2 hc_mem) ?_
   intro q hq
   have hex : ∃ j : ℕ, q j ≠ p j := by

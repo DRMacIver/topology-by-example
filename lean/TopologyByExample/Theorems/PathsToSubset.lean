@@ -29,14 +29,15 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- A set is preconnected if each of its points can be joined within it to a point of
 a fixed preconnected subset. -/
-theorem isPreconnected_of_paths_to_set {S B : Set X} (hB : IsPreconnected B) (hBS : B ⊆ S)
-    (hpath : ∀ x ∈ S, ∃ b ∈ B, ∃ γ : Path x b, range γ ⊆ S) : IsPreconnected S := by
+theorem isPreconnected_of_joinedIn {S B : Set X} (hB : IsPreconnected B) (hBS : B ⊆ S)
+    (hpath : ∀ x ∈ S, ∃ b ∈ B, JoinedIn S x b) : IsPreconnected S := by
   rcases S.eq_empty_or_nonempty with rfl | ⟨x, hx⟩
   · exact isPreconnected_empty
   obtain ⟨b, hb, -⟩ := hpath x hx
   refine isPreconnected_of_forall b fun y hy ↦ ?_
   obtain ⟨c, hc, γ, hγ⟩ := hpath y hy
-  exact ⟨B ∪ range γ, union_subset hBS hγ, .inl hb, .inr ⟨0, γ.source⟩,
+  exact ⟨B ∪ range γ, union_subset hBS (range_subset_iff.mpr hγ), .inl hb,
+    .inr ⟨0, γ.source⟩,
     hB.union c hc ⟨1, γ.target⟩ (isPreconnected_range γ.continuous)⟩
 
 /-- If each point is joined within its fibre to a continuous section, the preimage
@@ -45,12 +46,11 @@ theorem isPreconnected_preimage_of_paths_to_section {r : X → Y} {i : Y → X}
     (hi : Continuous i) (hri : LeftInverse r i) (γ : ∀ x, Path (i (r x)) x)
     (hγ : ∀ x t, r (γ x t) = r x) {S : Set Y} (hS : IsPreconnected S) :
     IsPreconnected (r ⁻¹' S) := by
-  refine isPreconnected_of_paths_to_set (hS.image i hi.continuousOn) ?_ fun x hx ↦ ?_
+  refine isPreconnected_of_joinedIn (hS.image i hi.continuousOn) ?_ fun x hx ↦ ?_
   · rintro _ ⟨y, hy, rfl⟩
     rwa [mem_preimage, hri y]
-  · refine ⟨i (r x), ⟨r x, hx, rfl⟩, (γ x).symm, ?_⟩
-    rintro _ ⟨t, rfl⟩
-    rwa [mem_preimage, Path.symm_apply, comp_apply, hγ]
+  · refine ⟨i (r x), ⟨r x, hx, rfl⟩, JoinedIn.symm ⟨γ x, fun t ↦ ?_⟩⟩
+    rwa [mem_preimage, hγ]
 
 /-- If every point is joined to the image of a path preconnected space under a continuous
 map, the target is path preconnected too. -/
