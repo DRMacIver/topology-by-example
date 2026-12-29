@@ -12,18 +12,22 @@ public import TopologyByExample.Forcing.NoNewReals.Mixed
 public import TopologyByExample.Forcing.LadderRows.Bounds
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.LadderDiamond.Preservation
+import TopologyByExample.Forcing.LadderRows.Collapse
 import TopologyByExample.Forcing.LadderRows.Ground
 import TopologyByExample.Forcing.LadderRows.Stationary
 import TopologyByExample.Forcing.PartitionForcing.Different.Iterate
+import TopologyByExample.Forcing.PowerCollapse.GCH
 
 /-!
-# CH and ladder uniformisation with either value of Souslin's hypothesis
+# GCH and ladder uniformisation with either value of Souslin's hypothesis
 
 The ladder stages reflect and uniformise every colouring of one fixed
 ladder system. Taking its indices where a diamond sequence guesses the
 whole ordinal lets the pure ladder iteration preserve diamond. Alternating
 ladder stages with Jensen's tree forcing destroys all Souslin trees.
 Both iterations preserve CH and the hits of a compact dense system.
+Collapsing a sufficiently large successor to `ℵ₂` then restores GCH
+without changing these conclusions.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -65,8 +69,8 @@ private theorem diamondIn_ladder {M : CTM.{u}} {E L T d b κ : ZFSet.{u}}
   exact lower_of_unions ha hK hku hA fun ξ hξk hξ ↦
     hA.decidesBelow ht hK (hdec θ K hK hck) hξk hξ (ha ξ hξ).dense
 
-private theorem exists_ch_ladder_aux (sh : Bool) :
-    ∃ N : CTM.{u}, (continuumHypothesis sh).Holds N.carrier ∧
+private theorem exists_gch_ladder_aux (sh : Bool) :
+    ∃ N : CTM.{u}, GCHIn N.carrier ∧ (continuumHypothesis sh).Holds N.carrier ∧
       LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier ∧
       (sh = false → DiamondIn N.carrier) := by
   obtain ⟨M, -, hg, -, hM⟩ := exists_ctm_constructible.{u}
@@ -122,19 +126,37 @@ private theorem exists_ch_ladder_aux (sh : Bool) :
       obtain ⟨β, hβ, hαβ, h⟩ :=
         (supplies_treePoset_destroys hκ ho).cofinally_right (A := B) α hα
       exact ⟨β, hβ, hαβ, fun hβ K hK ↦ h hβ K hK (aleph1_stage hAll.proper _ hK)⟩
-  exact ⟨_, holds_continuumHypothesis hch sh ht,
-    ladderUniformisationIn_last hAll hu S.index_mem hl hE hL hG,
-    (existsHitSystemIn_iteration le_top hM hAll.proper
-      (fun ξ hξ K hK ↦ hh.stage ξ hξ K hK (aleph1_stage hAll.proper _ hK)
-        (hT.extend hTM (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hξ)) hK))
-      hG).existsCompactDenseSystemIn le_top, hD⟩
+  obtain ⟨N, hN, hn⟩ := (hg.eventual.extend hG).exists_gch hch
+  have hits := existsHitSystemIn_iteration le_top hM hAll.proper
+    (fun ξ hξ K hK ↦ hh.stage ξ hξ K hK (aleph1_stage hAll.proper _ hK)
+      (hT.extend hTM (hAll.isProper_stage (ZFSet.mem_insert_of_mem _ hξ)) hK)) hG
+  exact ⟨N, hN, holds_continuumHypothesis (gchIn_implies_chIn hN) sh
+      (ht.trans hn.existsBinarySouslinTreeIn_iff.not.symm),
+    hn.ladderUniformisationIn (ladderUniformisationIn_last hAll hu S.index_mem hl hE hL hG),
+    (hn.existsHitSystemIn le_top hits).existsCompactDenseSystemIn le_top,
+    fun hs ↦ hn.diamondIn (hD hs)⟩
+
+/-- GCH, ladder uniformisation and a compact dense system with either
+value of Souslin's hypothesis. -/
+theorem exists_gch_ladder (sh : Bool) :
+    ∃ N : CTM.{u}, GCHIn N.carrier ∧ (continuumHypothesis sh).Holds N.carrier ∧
+      LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier :=
+  (exists_gch_ladder_aux sh).imp fun _ ⟨hg, h, hl, hc, _⟩ ↦ ⟨hg, h, hl, hc⟩
+
+/-- GCH, ladder uniformisation, a compact dense system and Jensen's diamond
+hold in a common model with a Souslin tree. -/
+theorem exists_gch_tree_ladder_diamond :
+    ∃ N : CTM.{u}, GCHIn N.carrier ∧ (continuumHypothesis false).Holds N.carrier ∧
+      LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier ∧
+      DiamondIn N.carrier :=
+  (exists_gch_ladder_aux false).imp fun _ ⟨hg, h, hl, hc, hd⟩ ↦ ⟨hg, h, hl, hc, hd rfl⟩
 
 /-- Under CH, uniformisation of a ladder system and existence of a compact dense
 system are simultaneously consistent with either value of Souslin's hypothesis. -/
 theorem exists_ch_ladder (sh : Bool) :
     ∃ N : CTM.{u}, (continuumHypothesis sh).Holds N.carrier ∧
       LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier :=
-  (exists_ch_ladder_aux sh).imp fun _ ⟨h, hl, hc, _⟩ ↦ ⟨h, hl, hc⟩
+  (exists_gch_ladder sh).imp fun _ h ↦ h.2
 
 /-- With a Souslin tree, ladder uniformisation and a compact dense system hold
 together with Jensen's diamond. -/
@@ -142,7 +164,7 @@ theorem exists_ch_tree_ladder_diamond :
     ∃ N : CTM.{u}, (continuumHypothesis false).Holds N.carrier ∧
       LadderUniformisationIn N.carrier ∧ ExistsCompactDenseSystemIn N.carrier ∧
       DiamondIn N.carrier :=
-  (exists_ch_ladder_aux false).imp fun _ ⟨h, hl, hc, hd⟩ ↦ ⟨h, hl, hc, hd rfl⟩
+  exists_gch_tree_ladder_diamond.imp fun _ h ↦ h.2
 
 /-- The special case with a Souslin tree. -/
 theorem exists_ch_tree_ladder :
@@ -152,5 +174,7 @@ theorem exists_ch_tree_ladder :
 
 end TopologyByExample.Forcing
 
+assert_standard_axioms TopologyByExample.Forcing.exists_gch_ladder
+assert_standard_axioms TopologyByExample.Forcing.exists_gch_tree_ladder_diamond
 assert_standard_axioms TopologyByExample.Forcing.exists_ch_ladder
 assert_standard_axioms TopologyByExample.Forcing.exists_ch_tree_ladder_diamond
