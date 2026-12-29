@@ -1,7 +1,7 @@
 ---
 name: Basically disconnected
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000085
 lean: TopologyByExample.BasicallyDisconnectedSpace X

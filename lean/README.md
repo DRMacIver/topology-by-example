@@ -764,6 +764,11 @@ For definitions, examples and queries see the [guide to the properties](../notes
   σ-locally finite k-networks. `Slices/SumSeparation` gives the
   single-failure and maximality criteria for realising combinations
   of properties by disjoint sums.
+  `Slices/SumGenerators` characterises the families of spaces needed
+  for generation by nonempty finite sums. `Slices/ClauseBounds` gives
+  lower bounds on the number of clauses and literal occurrences in
+  a theory on finitely many properties. Both apply to the study of
+  isolated points, clopen sets and real images.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart

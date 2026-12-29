@@ -2532,3 +2532,13 @@
   note: Star-compactness, star-Lindelöfness, T₁/₂, quasi-regularity and feeble
     compactness have no recorded pi-Base cross-id, so only part of the study
     can be compared.
+- slice: isolated-points-and-real-images
+  source: pi-base
+  kind: columns
+  subject: isolated-points-and-real-images
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Countably many clopen sets, the local countable chain condition, local
+    σ-compactness, the projective Rothberger property, the σ-locally finite
+    π-base condition, T₁/₂, dense isolated points and star-Lindelöfness have no
+    recorded pi-Base cross-id, so only part of the study can be compared.
