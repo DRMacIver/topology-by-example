@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1387
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.KunenFibres.op1387
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH project Kunen's compact L-space onto its original Cantor coordinates. Each fibre
+  has initial outer measure zero and is eventually excluded from every subsequent splitting.
+  Thus each compact fibre embeds in a countable Boolean cube. The inverse fibres give an
+  upper semicontinuous compact cover, yielding both KLΣ(≤ω) and LΣ(≤ω). A dense metrizable
+  subspace would be Lindelöf, hence separable, contradicting nonseparability. The ZFC
+  existence question remains open.
