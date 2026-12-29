@@ -64551,7 +64551,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 9.4, p. 101",
       "axioms_or_forcing_note": "ZFC critical-cardinality problem; known lower bound is b (Sakai).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 9.4, p. 101).",
+      "status_notes": "Independent of ZFC. CH gives equality. In the random model 𝔟 = ℵ₁ < cov(𝒩) = ℵ₂, and Cₚ(X) is κ-Fréchet whenever |X| < cov(𝒩).",
       "rank": 2163,
       "id": "TBE-OP-2163"
     },
