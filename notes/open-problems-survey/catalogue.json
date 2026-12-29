@@ -8704,7 +8704,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Section 6, Question 43, p. 13",
       "axioms_or_forcing_note": "Kunen and Parsons proved beta kappa \\ U(kappa) is such a space whenever kappa is weakly compact. Existence in ZFC without large cardinals is open.",
-      "status_notes": "Open in 2025 (Hart-van Mill Question 43); consistent from a weakly compact cardinal.",
+      "status_notes": "Half solved. The Kunen–Parsons space is formalised here from a measurable cardinal, with consistency certified relative to a supercompact cardinal; Kunen and Parsons need only a weakly compact cardinal. Existence in ZFC was listed as open in 2025 (Hart–van Mill Question 43), and the unpaid half is a certified model with no such space.",
       "rank": 192,
       "id": "TBE-OP-0192",
       "difficulty": "D4",
@@ -51735,9 +51735,9 @@
       "logical_type": "Type C (Consistency)",
       "importance_score": 83,
       "tier": "B",
-      "statement_prose": "Is there a T1 monotonically countably paracompact space that is not collectionwise Hausdorff? The source asks this under the existence of a single measurable cardinal; TBE-OP-11171 asks it as posed.",
+      "statement_prose": "Is there a Hausdorff monotonically countably paracompact space that is not collectionwise Hausdorff? The source asks this under the existence of a single measurable cardinal; TBE-OP-11171 asks it as posed.",
       "standing_assumptions": [
-        "T1 monotonically countably paracompact space",
+        "Hausdorff monotonically countably paracompact space",
         "Measurable cardinal"
       ],
       "origin_authors": [
@@ -51747,8 +51747,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685",
-      "axioms_or_forcing_note": "Large cardinals (Good, Knight, and Stares proved a non-CWH MCP space implies a measurable cardinal, and two measurable cardinals yield such a space).",
-      "status_notes": "Open as of 2026. Formalization corrected on 2026-12-11 (issue #46). The monotone countable paracompactness question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement, for which a proof from the existence of a measurable cardinal earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "Large cardinals (Good and Knight proved that a non-CWH MCP space implies a measurable cardinal, and that two measurable cardinals yield such a space).",
+      "status_notes": "Half solved. Good and Knight’s lower bound is formalised here and rules out the example in a model without Grothendieck universes. The unpaid half is a certified model with such a space; Good and Knight construct one from two measurable cardinals, which is not yet formalised here. Whether one measurable cardinal suffices is TBE-OP-11171. Formalization corrected on 2026-12-11 (issue #46): the question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement.",
       "rank": 1709,
       "id": "TBE-OP-1709"
     },
@@ -319406,9 +319406,9 @@
       "logical_type": "Type B (Conditional)",
       "importance_score": 83,
       "tier": "B",
-      "statement_prose": "Does the existence of a single measurable cardinal imply the existence of a T1 monotonically countably paracompact space that is not collectionwise Hausdorff?",
+      "statement_prose": "Does the existence of a single measurable cardinal imply the existence of a Hausdorff monotonically countably paracompact space that is not collectionwise Hausdorff?",
       "standing_assumptions": [
-        "T1 monotonically countably paracompact space",
+        "Hausdorff monotonically countably paracompact space",
         "Measurable cardinal"
       ],
       "origin_authors": [
@@ -319419,13 +319419,13 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685 (the question as posed; follow-up to TBE-OP-1709)",
       "axioms_or_forcing_note": "Stated as the implication from the existence of a measurable cardinal; a model question, answered by a model of the existence of a measurable cardinal in which the conclusion fails.",
-      "status_notes": "Good, Knight and Stares showed that such a space gives a measurable cardinal and that two measurable cardinals give such a space; whether one suffices is the question. Follow-up to TBE-OP-1709, which states the conclusion alone; this entry is the source's question, answered by a model of the existence of a measurable cardinal in which the conclusion fails or by a proof in ZFC.",
+      "status_notes": "Good and Knight showed that such a space gives a measurable cardinal and that two measurable cardinals give such a space; whether one suffices is the question. Follow-up to TBE-OP-1709, which states the conclusion alone; this entry is the source's question, answered by a model of the existence of a measurable cardinal in which the conclusion fails or by a proof in ZFC.",
       "rank": 11124,
       "id": "TBE-OP-11171",
       "follow_up_to": "TBE-OP-1709",
       "model_question": "consistent_not",
       "difficulty": "D3",
-      "difficulty_reason": "A precise consistency-strength question between one and two measurable cardinals, with no partial result recorded."
+      "difficulty_reason": "A precise consistency-strength question between one and two measurable cardinals; the lower bound of one measurable cardinal is formalised under TBE-OP-1709."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.QagtPartQ1.TallDominatingAlephOneImpliesProductivelyLindelofSigmaCompactConditional",
