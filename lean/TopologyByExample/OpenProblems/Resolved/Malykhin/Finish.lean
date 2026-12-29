@@ -57,12 +57,24 @@ theorem at_top (h : Follows B raw) (hα : α ∈ aleph2In M.carrier)
     rw [Book.res_self ht hG]
     exact fun _ ↦ hh
 
-/-- The finite support extension satisfies the ideal dichotomy. -/
+/-- The finite support extension satisfies the ideal dichotomy, with both the
+bounding and meagre covering numbers above ℵ₁. -/
 theorem exists_dichotomy (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : DiamondStatIn M.carrier) :
     ∃ B : Book M, ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,
-      DichotomyIn (St hG B.index_top) := by
-  obtain ⟨B, raw, h, hr⟩ := exists_prepared M hGCH hD
-  refine ⟨B, fun G hG I hi D hd C hc f hf ho ↦ ?_⟩
+      DichotomyIn (M.extend _ hG).carrier ∧
+        ¬ BoundingNumberEqAleph1In (M.extend _ hG).carrier ∧
+        ¬ MeagreCoveringEqAleph1In (M.extend _ hG).carrier := by
+  obtain ⟨B, raw, h, hp, hr⟩ := exists_prepared M hGCH hD
+  refine ⟨B, fun G hG ↦ ⟨?_, hp.large h (gchIn_implies_chIn hGCH) hG⟩⟩
+  have he : St hG B.index_top = (M.extend _ hG).carrier := by
+    change genericExtension _ _ _ = genericExtension _ _ _
+    rw [Book.res_self B.index_top hG]
+  have transfer {V W : Set ZFSet.{u}} [TransitiveModel V] [TransitiveModel W]
+      (h : V = W) (hd : DichotomyIn V) : DichotomyIn W := by
+    subst W
+    exact hd
+  apply transfer he
+  intro I hi D hd C hc f hf ho
   obtain ⟨α, hα, ha⟩ := hr G hG I hi D hd C hc f hf ho
   obtain ⟨A, hA⟩ := at_top h hα hG ha
   exact hA.impossible (aleph1_st hG B.index_top).symm ho

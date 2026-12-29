@@ -5,8 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.OpenProblems.Resolved.Malykhin.Schedule
-public import TopologyByExample.OpenProblems.Resolved.Malykhin.TraceGuess
+public import TopologyByExample.OpenProblems.Resolved.Malykhin.Dominating
 public import TopologyByExample.OpenProblems.Resolved.Malykhin.TraceReflect
 public import TopologyByExample.OpenProblems.Resolved.Malykhin.TraceLists
 
@@ -58,7 +57,7 @@ def Ready (V : Set ZFSet.{u}) [TransitiveModel V] (O R D C f : ZFSet.{u}) : Prop
 /-- One finite support iteration assigns an appropriate filter-Laver
 stage to every putative obstruction in the final extension. -/
 theorem exists_prepared (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : DiamondStatIn M.carrier) :
-    ∃ (B : Book M) (raw : ZFSet.{u}), Follows B raw ∧
+    ∃ (B : Book M) (raw : ZFSet.{u}), Follows B raw ∧ Predicts B raw ∧
       ∀ G, ∀ hG : IsGeneric (B.poset B.index_top) G,
         ∀ I ∈ St hG B.index_top, ∀ D ∈ St hG B.index_top, ∀ C ∈ St hG B.index_top,
           ∀ f ∈ St hG B.index_top, ObstructionIn (St hG B.index_top) I D C f →
@@ -67,7 +66,7 @@ theorem exists_prepared (M : CTM.{u}) (hGCH : GCHIn M.carrier) (hD : DiamondStat
   obtain ⟨raw, hr, hrf, guess⟩ := exists_guesses M hGCH hD
   have hCH := gchIn_implies_chIn hGCH
   obtain ⟨B, hb⟩ := exists_follows hCH hr hrf
-  refine ⟨B, raw, hb, fun G hG I hI D hd C hc f hf h ↦ ?_⟩
+  refine ⟨B, raw, hb, guess B, fun G hG I hI D hd C hc f hf h ↦ ?_⟩
   obtain ⟨P, hP, hcl⟩ := reflect hGCH hG hI hd hc hf h
   obtain ⟨α, hα, hcb, hp, hid⟩ := guess B G hG I hI h.1.1 (h.1.2.2.1 _ ZFSet.omega_zero) P hP
   obtain ⟨hfa, J, hj, D₀, hD₀, C₀, hC₀, ht, hds, hcs, hji, htest, hsplit, hcov⟩ :=
