@@ -1441,7 +1441,7 @@ def _real_kb_prefetched(request, real_kb_engine: QueryEngine) -> dict[tuple[str,
             ("forall(x, ~finite(x) & compact(x) & t2(x) -> has-nontrivial-convergent-sequence(x) | contains-beta-nat(x))", {"sweep_axioms": True, "timeout_ms": 3000}),
             ("forall(y, compact(y) & metrizable(y) & surjects(cell-like, cantor-set, y) -> dim(y) <= 1)", {"sweep_axioms": True}),
             ("exists(x, compact(x) & t2(x) & ~metrizable(x) & compact(vietoris(x)))", {"sweep_axioms": True}),
-            ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True}),
+            ("exists(x, aleph_1 < |x|)", {"max_witnesses": 20, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, size(x) >= aleph_0 & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, ~finite(x) & compact(x) & t2(x) & not has-nontrivial-convergent-sequence(x) & not contains-beta-nat(x))", {"sweep_axioms": True, "max_witnesses": 200, "include_partial": True, "timeout_ms": 30_000}),
             ("exists(x, compact(x) & t2(x) & ~finite(x) & ~has-nontrivial-convergent-sequence(x) & ~contains-beta-nat(x))", {"sweep_axioms": True}),
@@ -1664,13 +1664,16 @@ def test_real_content_kb_queries(real_kb_engine: QueryEngine, _real_kb_prefetche
     assert r_ef_card["impact"] == r_ef_prop["impact"]
     assert any(p["id"] == "TBE-OP-0001" for p in r_ef_card["impact"]["if_yes"])
 
-    # Multi-witness collection on ZFC existential queries
+    # A partial collection can have 20 entries while still missing witnesses
+    # whose cardinal bounds have to be proved from other invariants.
     r_many = engine.run(
         "exists(x, aleph_1 < |x|)",
         max_witnesses=20,
         include_partial=True,
+        timeout_ms=30_000,
     )
     assert r_many["status"] == "yes"
+    assert r_many["matches_incomplete"] is False
     assert len(r_many["matches"]) >= 3
     many_ids = [m["assignments"][0][1] for m in r_many["matches"]]
     assert "stone-cech-naturals" in many_ids
