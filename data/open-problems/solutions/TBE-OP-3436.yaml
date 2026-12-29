@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3436
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofBranches.op3436
+points: 60
+notes: >-
+  On finite binary words use the tournament of the Hrušák–Martínez-Ruiz construction in
+  TBE-OP-0906. For each linear order of the words, reserve a branch with two limits
+  approached by sequences whose paired order comparisons alternate. A Bernstein recursion
+  inserts further points with prescribed comparison profiles, meeting enough closed
+  relations to make the square Lindelöf. The tournament extends to a continuous weak
+  selection. Open order rays would force the paired comparisons to stabilize.

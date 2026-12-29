@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3748
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofBranches.op3748
+points: 60
+notes: >-
+  The space from TBE-OP-3436 has a countable dense set of finite words. Its Lindelöf
+  property makes every closed discrete subset countable. Separating its points by open
+  neighbourhoods with suitable closures and removing the earlier closures in an enumeration
+  gives collectionwise Hausdorffness. The same alternating comparisons preclude a coarser
+  order topology.
