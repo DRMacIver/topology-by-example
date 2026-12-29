@@ -248,6 +248,29 @@ The [twin-tailed circle](../spaces/twin-tailed-circle/index.md) and
 the [theta graph](../spaces/theta-graph/index.md) each admit a homeomorphism
 that moves every point.
 
+## When is an aspherical complex a torus?
+
+A nonempty compact connected aspherical CW-complex with abelian
+fundamental group has the
+[homotopy type of a finite torus](../theorems/cw-abelian-aspherical-torus.md).
+A stronger symmetry hypothesis determines its homeomorphism type.
+If a compact Hausdorff group acts continuously and transitively,
+the complex is [homeomorphic to a finite torus](../theorems/cw-compact-transitive-torus.md)
+even without assuming commutativity of the fundamental group.
+
+Indeed, the action forces the
+[centre of the fundamental group to have finite index](../theorems/cw-compact-transitive-centre.md).
+Torsion-freeness then gives commutativity. On the resulting homotopy
+torus one can [average the circle coordinates](../theorems/torus-rigidity-compact-action.md)
+to obtain a homeomorphism.
+
+Conversely, translations act transitively on a torus. Thus the existence
+of such an action is equivalent to the existence of a
+[compatible group law](../theorems/cw-group-iff-torus.md).
+For a complex with at least two points one can even recognise this
+condition from a single homeomorphism. It suffices to have
+[a fixed-point-free homeomorphism with dense orbits and equicontinuous integer powers](../theorems/cw-equicontinuous-motion.md).
+
 ## Higher dimensions
 
 A [rationally acyclic compact CW-complex has the fixed-point property](../theorems/cw-compact-rationally-acyclic-implies-fixed-point-property.md).
