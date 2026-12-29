@@ -1,21 +1,37 @@
 problem_id: TBE-OP-1571
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.RowForms.frechet_not_alpha
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  In the countably compact Fréchet–Urysohn group from TBE-OP-0663 under CH the graph points
-  above each row of coordinate vectors form a null sequence. For every list of cutoffs one
-  character is nonzero on a vector beyond the cutoff in each row. A sequence containing all
-  the tails cannot converge to zero in that coordinate. A. Shibakov, Precompact groups and
-  convergence (arXiv:1903.09236), Theorem 2, obtains under ♦ a countably compact Boolean
-  Fréchet group that is not even α₃. The construction here is different and uses only CH.
-  The positive statement is also consistent, since it follows when every separable Fréchet
-  group is metrizable, as in the model of Hrušák and Ramos-García. This is not formalised
-  here.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RowForms.frechet_not_alpha
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      In the countably compact Fréchet–Urysohn group from TBE-OP-0663 under CH the graph points
+      above each row of coordinate vectors form a null sequence. For every list of cutoffs one
+      character is nonzero on a vector beyond the cutoff in each row. A sequence containing all
+      the tails cannot converge to zero in that coordinate. A. Shibakov, Precompact groups and
+      convergence (arXiv:1903.09236), Theorem 2, obtains under ♦ a countably compact Boolean
+      Fréchet group that is not even α₃. The construction here is different and uses only CH.
+      The positive statement is also consistent, since it follows when every separable Fréchet
+      group is metrizable, as in the model of Hrušák and Ramos-García. This is not formalised
+      here.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1571
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      Metrizability of countable Hausdorff Fréchet groups in the ideal model gives a sequence
+      capturing tails of any countable family converging to the same point. This proves α₁ even
+      without countable compactness, complementing the CH example. The result is due to Hrušák and
+      Ramos-García (Malykhin's problem, Adv. Math. 262, 2014) or follows from their theorem.
