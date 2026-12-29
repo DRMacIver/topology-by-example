@@ -34281,7 +34281,7 @@
       "source_id": "tkachuk-2014-cp-theory-vol2",
       "locator": "Vol. 2, Open Problem 4.6.1, p. 551",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Tkachenko and Tkachuk (2005). Also listed in qagt-v35n1-p1-tkachuk (Problem 63, p. 34).",
+      "status_notes": "MA(ℵ₁) gives metrizability even for Lindelöf linearly ordered domains. The ZFC case remains open. Published in Tkachenko and Tkachuk (2005). Also listed in qagt-v35n1-p1-tkachuk (Problem 63, p. 34).",
       "rank": 1093,
       "id": "TBE-OP-1093"
     },
