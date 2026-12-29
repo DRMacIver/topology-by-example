@@ -170,6 +170,43 @@ give no answer. Each entry on the right is a separate proposed conclusion.
 | I | T, J |
 | Mp | J |
 
+### A selection test for failure of B
+
+Let $X$ be a completely normal compact Hausdorff space. Suppose $s_n$
+are infinite subsets of $X$, none containing a convergent sequence
+of distinct points. For example, take any infinite subsets of the
+range of a sequence witnessing the failure of $B$. There is a
+[selection](../../../lean/TopologyByExample/Theorems/ClusterSelection.lean)
+$t\subseteq\bigcup_n s_n$ meeting infinitely many $s_n$ in infinite
+sets, with the following property. Whenever $F$ is closed, $U$ is open
+and $F\subseteq U$, if $s_n\setminus F$ is finite for every $n$ then
+$t\setminus U$ is finite. In particular, every clopen set meeting each
+$s_n$ in a finite set meets $t$ in a finite set.
+
+Each $s_n$ has infinitely many accumulation points. Otherwise we could
+isolate one of them from the rest by a closed neighbourhood. Any
+sequence of distinct points of $s_n$ in that neighbourhood would
+converge to this point by compactness. Choose distinct accumulation
+points, one from each row, then pass to infinitely many rows so the
+chosen points have pairwise disjoint open neighbourhoods $V_i$.
+Write $P$ for these points and $Z$ for the complement of $\bigcup_i V_i$.
+The sets $P$ and $Z\setminus\overline P$ are separated. By complete
+normality there is an open set $O$ containing $P$ with
+$\overline O\cap Z\subseteq\overline P$. Select from each retained row
+all its points in $O\cap V_i$. The closed set $F$ contains
+$\overline P$, so the compact set $\overline O\setminus U$ is covered
+by finitely many $V_i$. Only the corresponding rows can contribute
+errors, finitely many each.
+
+If $X$ has no nontrivial convergent sequences anywhere, every Hausdorff
+continuous image has [the $\alpha_3$ property](../../../lean/TopologyByExample/Theorems/AlphaImages.lean).
+Indeed, given countably many countably infinite sets converging to one
+point in the image, lift them by a section. For each open neighbourhood
+of the point take a smaller closed neighbourhood and apply the test to
+their inverse images. The selected set maps injectively to a set
+converging to the same point and meeting infinitely many of the
+original sets in infinite sets.
+
 ### Restrictions on a counterexample to K ⇒ B
 
 If $K$ holds but $B$ fails then either $2^{\aleph_1}=\mathfrak c$
