@@ -1,15 +1,32 @@
 problem_id: TBE-OP-2183
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.sequentialOrder
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the required condition 𝔠 ≠ ℵ₁. This proves consistency of the negation.
-  It remains to establish consistency of the full conjunction, including this cardinal
-  requirement.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.sequentialOrder
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the required condition 𝔠 ≠ ℵ₁. This proves consistency of the negation.
+      It remains to establish consistency of the full conjunction, including this cardinal
+      requirement.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.EscapeCones.op2183
+    forcing_declaration: TopologyByExample.Forcing.CohenEscape.independent
+    points: 30
+    notes: >-
+      In the Cohen escape model the stationary escape principle allows one to construct
+      scattered compact sequential spaces of every sequential order through omega-one. Finite
+      searches at a stationary set of stages replace enumeration of the subsets by CH. The same
+      certificate gives a meagre covering number greater than aleph-one, hence failure of CH.
+      This proves the conjunction and completes independence.

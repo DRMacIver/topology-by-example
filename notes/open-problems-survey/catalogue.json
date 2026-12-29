@@ -65086,7 +65086,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 12 (Dow, Sequential order), Question 3, p. 126",
       "axioms_or_forcing_note": "Consistent with CH (Baskirov 1974); consistency with not-CH is asked.",
-      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with 𝔠 > ℵ₁ and a compact Hausdorff sequential space of sequential order ω₁. Open in Dow's OPIT II Ch. 12; explores whether CH is essential to reach sequential order omega_1. Lean statement corrected on 2026-12-09: changed implication ¬CH → E to conjunction ¬CH ∧ E per Type C convention.",
+      "status_notes": "Independent of ZFC. In the Cohen escape model the continuum exceeds ℵ₁ and scattered compact Hausdorff sequential spaces realise every order through ω₁. CH contradicts the cardinal requirement. Dow’s OPIT II Ch. 12 asks whether CH is essential to reach sequential order ω₁. Lean statement corrected on 2026-12-09: changed implication ¬CH → E to conjunction ¬CH ∧ E per Type C convention.",
       "rank": 2183,
       "id": "TBE-OP-2183"
     },
