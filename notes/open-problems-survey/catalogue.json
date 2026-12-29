@@ -48178,7 +48178,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 20, p. 393",
       "axioms_or_forcing_note": "Note Fraga-Rodrigues (2026) showed every torsion-free abelian group of size c lies in C in ZFC; larger cardinalities remain open.",
-      "status_notes": "Open in ZFC for general cardinalities; Fraga-Rodrigues (2026) settled the size-c torsion-free case affirmatively into class C.",
+      "status_notes": "Under GCH every torsion-free abelian group admitting a pseudocompact Hausdorff group topology also admits a countably compact one. Fraga-Rodrigues (2026) obtained countable compactability for torsion-free groups of size 𝔠 in ZFC. The general ZFC question remains open.",
       "rank": 1583,
       "id": "TBE-OP-1583",
       "difficulty": "D4",
@@ -60383,7 +60383,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 19, p. 393",
       "axioms_or_forcing_note": "Tests whether classes P and C coincide on torsion abelian groups.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under GCH every torsion abelian group admitting a pseudocompact Hausdorff group topology also admits a countably compact one, even with limits along a fixed selective ultrafilter for all sequences. The ZFC question remains open.",
       "rank": 2014,
       "id": "TBE-OP-2014"
     },
