@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1846
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseLevels.op1846
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The positive result under CH is a special case of the bound attributed in the catalogue to
+  Juhász, Soukup and Szentmiklóssy. Inside each open set build successive discrete levels of
+  centers of disjoint operator neighborhoods. In a patch every nonempty open set meets all
+  sufficiently late levels. Under CH a cofinal sequence supplies continuum many cofinal
+  subsets with finite pairwise intersections. Their unions of levels are dense with pairwise
+  nowhere dense intersections. Glue the families over disjoint patches. The ZFC question
+  remains.

@@ -55606,7 +55606,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 14 (after Theorem 14.2), p. 487",
       "axioms_or_forcing_note": "ZFC question; provably almost min(c, aleph_2)-resolvable in ZFC.",
-      "status_notes": "Juhász, Soukup, and Szentmiklóssy proved almost min(2^{aleph_0}, aleph_2)-resolvability; full almost c-resolvability remains open.",
+      "status_notes": "Juhász, Soukup, and Szentmiklóssy proved almost min(2^{aleph_0}, aleph_2)-resolvability; full almost c-resolvability remains open. The positive answer under CH is formalised here using discrete levels.",
       "rank": 1846,
       "id": "TBE-OP-1846",
       "difficulty": "D4",
