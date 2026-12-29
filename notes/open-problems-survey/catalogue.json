@@ -40090,8 +40090,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 94, p. 65",
-      "axioms_or_forcing_note": "ZFC (Steiner proved every topology has a lattice complement; T1-complements of Hausdorff topologies remain open)",
-      "status_notes": "Open in ZFC as of 2026. Steiner (1966) proved that the full lattice of topologies is complemented, and Steiner-Steiner / Anderson-Stewart / Watson analyzed T1-complements extensively, yet whether every Hausdorff (or even completely regular) topology has a T1-complement remains open. Literature check 2026-12-09: reported resolved (no, in ZFC) by M. G. Tkachenko, V. V. Tkachuk, R. G. Wilson, I. V. Yaschenko, 'No submaximal topology on a countable set is T1-complementary', Proc. Amer. Math. Soc. 128 (2000), no. 1, 287-297; caveat: unconfirmed: abstract only, primary text not read; not yet formalised here.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Resolved negatively, with a Lean proof here, following M. G. Tkachenko, V. V. Tkachuk, R. G. Wilson and I. V. Yaschenko, No submaximal topology on a countable set is T₁-complementary, Proc. Amer. Math. Soc. 128 (2000), 287–297. The completely regular case is TBE-OP-2975.",
       "rank": 1298,
       "id": "TBE-OP-1298"
     },
@@ -87431,9 +87431,9 @@
         "Stephen Watson"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 4 (Watson), Problem 94 (completely regular case), p. 63",
-      "axioms_or_forcing_note": "Weaker conclusion than the Hausdorff case of Problem 94; still open in ZFC.",
-      "status_notes": "Distinct Tychonoff variant of Watson Problem 94; open.",
+      "locator": "Ch. 4 (Watson), Problem 94 (completely regular case), p. 65",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Resolved negatively. Tkachenko, Tkachuk, Wilson and Yaschenko (Proc. Amer. Math. Soc. 128 (2000), 287–297) show that van Douwen’s countable regular maximal space has no T₁-complement. The Lean proof uses a countable crowded Tychonoff subspace of a Cantor cube in which all discrete subsets are closed.",
       "rank": 2975,
       "id": "TBE-OP-2975"
     },
@@ -141637,7 +141637,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.1, Open Problem 8.1.5 (normal separable follow-up), p. 526",
       "axioms_or_forcing_note": "ZFC vs. independence. Separability rules out the non-separable Σ-product of 2^ℝ witnessing TBE-OP-1522 as printed; under CH Hajnal–Juhász gave a hereditarily separable normal countably compact non-compact group.",
-      "status_notes": "Normal separable follow-up to TBE-OP-1522 after TBE-OP-1522 as printed was witnessed by the non-separable Σ-product of {0, 1}^ℝ.",
+      "status_notes": "Normal separable follow-up to TBE-OP-1522 after TBE-OP-1522 as printed was witnessed by the non-separable Σ-product of {0, 1}^ℝ. Under CH the Hajnal–Juhász group is an example, as the remark after Problem 8.1.5 records. The remaining half asks for an example in ZFC. The group B(X) of K. P. Hart and J. van Mill, A separable normal topological group which is not Lindelöf, Topology Appl. 20 (1985), 279–287, appears to be one: it is a union of countably many countably compact sets and a subgroup of a σ-compact group, so Corollary 8.1.16 of the source should give ℝ-factorizability. This has not been formalised here.",
       "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.NormalSeparableRFactorizableCountableExtentNonLindelofZFC",
       "lean_line": 2542,
       "rank": 4910,
