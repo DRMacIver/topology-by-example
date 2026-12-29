@@ -1080,8 +1080,11 @@ pub fn filter_mined(
 /// closure. Always start with a fresh solver for each worker, with no learned
 /// clauses from a SAT search. Identical unit consequences imply equivalence,
 /// but different ones can still have the same exact closure. The same
-/// limitation applies to implications out of the candidates. Run the exact
-/// filter (including the holdout) again before screening the survivors.
+/// limitation applies to implications out of the candidates. Round only the
+/// preliminary scores to millionths. This gives the canonical tie-breaker
+/// precedence over floating-point noise when different signs have equal
+/// fitted effects. Apply the exact filter, including the holdout, before
+/// screening the survivors.
 pub fn rank_units(
     pool: &BuiltPool,
     mined: &MinedGaps,
@@ -1104,7 +1107,8 @@ pub fn rank_units(
             || solver_from_clauses(n, &pool.zfc_clauses),
             |sat, q| {
                 let units = unit_closure(sat, n, q)?;
-                Some((scorer.p_unsolved(q, &units), q.clone(), units))
+                let priority = (1_000_000.0 * scorer.p_unsolved(q, &units)).round();
+                Some((priority, q.clone(), units))
             },
         )
         .flatten()
@@ -1686,6 +1690,21 @@ mod tests {
         assert!(rank_units(&pool, &mined, &filter, &scorer, 2).is_err());
         let preview = rank_units(&pool, &mined, &caps, &scorer, 4).unwrap();
         assert_eq!(preview.queries, filtered.queries);
+
+        // A tiny fitted preference for the longer representative breaks
+        // the tie in exact ranking only. The preview uses canonical order.
+        let near_tie =
+            serde_json::from_str(r#"{"strict_solve":{"intercept":0,"weights":{"r:+p1":-1e-10}}}"#)
+                .unwrap();
+        let weak = CompiledScorer::compile(&near_tie, &pool.prop_ids).unwrap();
+        let pair = MinedGaps {
+            queries: mined.queries[1..=2].to_vec(),
+            ..mined.clone()
+        };
+        let preview = rank_units(&pool, &pair, &ClosureFilter::default(), &weak, 1).unwrap();
+        assert_eq!(preview.queries, vec![pair.queries[0].clone()]);
+        let (_, exact) = filter_mined(&pool, &pair, &filter, Some((&weak, 1))).unwrap();
+        assert_eq!(exact.queries, vec![pair.queries[1].clone()]);
 
         // p0 implies p3 by cases on p2. The preliminary pass cannot see
         // this, so only exact filtering detects the link to the holdout.
