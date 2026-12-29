@@ -95,9 +95,6 @@ theorem countableDimensional : CountableDimensionalSpace (Space G) := by
 /-- The compact-open homeomorphism group has continuous operations. -/
 theorem compactOpen : CompactOpenHomeoGroup (Space G) := by
   have : AlexandrovDiscrete (Space G) := alexandrov
-  refine compactOpen_of_finite_downsets fun x _ _ hx ↦
-    ⟨x, hx, specializes_rfl, ?_, finite_closure x⟩
-  rw [saturation, ← nhdsKer_def]
-  exact isOpen_nhdsKer
+  exact compactOpen_of_finite_closures finite_closure
 
 end TopologyByExample.FiniteLabels
