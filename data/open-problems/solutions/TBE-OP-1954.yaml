@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1954
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PairedCubes.op1954
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond two Boolean groups given by coherent columns in cubes have surjective
+  countable projections, hence are pseudocompact. Guessed families of finite sums and
+  corrections using triangular marker columns make each factor Fréchet–Urysohn. Eventual
+  disagreement of pairs on the auxiliary columns defines a sequentially closed set omitting
+  zero with zero in its closure. The product is therefore not sequential. The affirmative
+  consistency direction remains open.

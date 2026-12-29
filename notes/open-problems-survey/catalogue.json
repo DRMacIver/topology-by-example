@@ -58623,7 +58623,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.11, Open Problem 9.11.3, p. 674",
       "axioms_or_forcing_note": "ZFC (pseudocompact sequential groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No under diamond. Two pseudocompact Hausdorff Boolean groups, both Fréchet–Urysohn, can have a nonsequential product. The consistency of the affirmative answer remains open.",
       "rank": 1954,
       "id": "TBE-OP-1954"
     },
