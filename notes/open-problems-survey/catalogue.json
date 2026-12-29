@@ -166964,7 +166964,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011001000000100010000000000",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. Adjoin both the split Souslin interval for nonseparability with ccc and the ordinary interval for positive dimension.",
+      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. Adjoin both the split Souslin interval for nonseparability with ccc and the ordinary interval for positive dimension. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5842,
       "id": "TBE-OP-5889",
       "difficulty": "D3"
@@ -167020,7 +167020,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011001000000100010010000000",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. Adjoin the split Souslin interval for nonseparability with ccc.",
+      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. Adjoin the split Souslin interval for nonseparability with ccc. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5844,
       "id": "TBE-OP-5891",
       "difficulty": "D3"
@@ -167720,7 +167720,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011011000000100010000000000",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. Adjoin the ordinary interval for positive dimension.",
+      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. Adjoin the ordinary interval for positive dimension. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5869,
       "id": "TBE-OP-5916",
       "difficulty": "D3"
@@ -167776,7 +167776,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011011000000100010010000000",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence.",
+      "status_notes": "Independent of ZFC. Under CH all compact Hausdorff spaces of size at most the continuum are sequentially compact. In a single mixed extension the sum of a tower compactum and a splitting compactum has uncountable tightness, fails sequential compactness and contains a nontrivial convergent sequence. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5871,
       "id": "TBE-OP-5918",
       "difficulty": "D3"
