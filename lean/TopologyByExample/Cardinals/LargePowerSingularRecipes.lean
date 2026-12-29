@@ -1802,7 +1802,7 @@ abbrev Params := ℕ × ℕ × ℕ × ℕ
 
 /-- Normalising a choice of levels to its weak order. -/
 def rank (p : Params) : Rank8 :=
-  denseRankNat8 ![0, 3, p.1, 6, p.2.1, p.2.2.1, 0, p.2.2.2]
+  denseRankValues 0 3 p.1 6 p.2.1 p.2.2.1 0 p.2.2.2
 
 /-- The order constraints of the sum construction at these levels. -/
 def valid (p : Params) : Bool :=

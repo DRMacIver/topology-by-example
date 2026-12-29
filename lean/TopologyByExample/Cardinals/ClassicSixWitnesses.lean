@@ -315,19 +315,25 @@ def denseRankNatCoord (f : Fin 8 → Nat) (i : Fin 8) : Nat :=
   let vals : List Nat := [f 0, f 1, f 2, f 3, f 4, f 5, f 6, f 7]
   countNatLt (f i) (natDedup vals)
 
-/-- Computable `Rank8` of a `Nat`-valued 8-tuple, evaluating `f` and deduplicating once. -/
-def denseRankNat8 (f : Fin 8 → Nat) : Rank8 :=
-  let v0 := f 0
-  let v1 := f 1
-  let v2 := f 2
-  let v3 := f 3
-  let v4 := f 4
-  let v5 := f 5
-  let v6 := f 6
-  let v7 := f 7
+/-- Compute all eight dense ranks from the raw values, sharing the deduplicated
+list. Passing these levels directly avoids building and then projecting an intermediate
+vector in the kernel checks of the witness tables. -/
+def denseRankValues (v0 v1 v2 v3 v4 v5 v6 v7 : Nat) : Rank8 :=
   let u := natDedup [v0, v1, v2, v3, v4, v5, v6, v7]
   ⟨countNatLt v0 u, countNatLt v1 u, countNatLt v2 u, countNatLt v3 u,
    countNatLt v4 u, countNatLt v5 u, countNatLt v6 u, countNatLt v7 u⟩
+
+/-- Computable dense ranks of a `Nat`-valued 8-tuple. -/
+def denseRankNat8 (f : Fin 8 → Nat) : Rank8 :=
+  denseRankValues (f 0) (f 1) (f 2) (f 3) (f 4) (f 5) (f 6) (f 7)
+
+/-- The direct calculation gives the same result as a vector of the eight levels. -/
+theorem denseRankNat8_vec (a b c d w l h k : Nat) :
+    denseRankNat8 ![a, b, c, d, w, l, h, k] = denseRankValues a b c d w l h k := rfl
+
+/-- Add the fixed level of ℵ₀ and the given level of the continuum to the six invariants. -/
+def denseRankRecipe (continuum : Nat) (v : Fin 6 → Nat) : Rank8 :=
+  denseRankValues 0 continuum (v 0) (v 1) (v 2) (v 3) (v 4) (v 5)
 
 /-- Composing a `Nat`-valued 8-tuple with any strictly monotone chain `g : Nat → Cardinal`
 computes `denseRank8` purely from `Nat` comparisons. -/
@@ -366,7 +372,7 @@ theorem denseRank8_comp_strictMono {g : Nat → Cardinal.{0}} (hg : StrictMono g
         exact ⟨⟨j, rfl⟩, hg hlt⟩
     rw [hset, Set.ncard_coe_finset,
       List.toFinset_card_of_nodup (hnodup.map hg.injective), List.length_map]
-  simp only [denseRank8, denseRankNat8, denseRankNatCoord] at hcoord ⊢
+  simp only [denseRank8, denseRankNat8, denseRankValues, denseRankNatCoord] at hcoord ⊢
   simp only [hcoord]
 
 /-! ### Linear-time `Nodup` certification via strictly sorted `Rank8.key` -/
@@ -806,8 +812,7 @@ theorem evalZfcSpace_sound (a : ZfcAtom) (l : List ZfcAtom) :
 
 /-- Predicted dense `Rank8` of a `ZfcAtom` recipe. -/
 def zfcRecipeRank (p : ZfcAtom × List ZfcAtom) : Rank8 :=
-  let v := zfcRecipeVec p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 (zfcRecipeVec p.1 p.2)
 
 theorem denseRank8_evalZfcSpace (p : ZfcAtom × List ZfcAtom) :
     denseRank8 (classicEightVec (evalZfcSpace p.1 p.2)) = zfcRecipeRank p := by
@@ -959,8 +964,7 @@ theorem evalSingSpace_sound (a : SingAtom) (l : List SingAtom) :
 
 /-- Predicted dense `Rank8` of a `SingAtom` recipe. -/
 def singRecipeRank (p : SingAtom × List SingAtom) : Rank8 :=
-  let v := singRecipeVec p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 (singRecipeVec p.1 p.2)
 
 theorem denseRank8_evalSingSpace (p : SingAtom × List SingAtom) :
     denseRank8 (classicEightVec (evalSingSpace p.1 p.2)) = singRecipeRank p := by
@@ -1147,8 +1151,7 @@ theorem evalSingApexSpace_sound (a : SingApexAtom) (l : List SingApexAtom) :
 
 /-- Predicted dense `Rank8` of a `SingApexAtom` recipe. -/
 def singApexRecipeRank (p : SingApexAtom × List SingApexAtom) : Rank8 :=
-  let v := singApexRecipeVec p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 (singApexRecipeVec p.1 p.2)
 
 theorem denseRank8_evalSingApexSpace (p : SingApexAtom × List SingApexAtom) :
     denseRank8 (classicEightVec (evalSingApexSpace p.1 p.2)) = singApexRecipeRank p := by
@@ -1274,8 +1277,7 @@ theorem evalSuccSpace_sound (a : SuccAtom) (l : List SuccAtom) :
 
 /-- Predicted dense `Rank8` of a `SuccAtom` recipe. -/
 def succRecipeRank (p : SuccAtom × List SuccAtom) : Rank8 :=
-  let v := succRecipeVec p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 (succRecipeVec p.1 p.2)
 
 theorem denseRank8_evalSuccSpace (p : SuccAtom × List SuccAtom) :
     denseRank8 (classicEightVec (evalSuccSpace p.1 p.2)) = succRecipeRank p := by
@@ -1398,8 +1400,7 @@ theorem evalSingSuccSpace_sound (a : SingSuccAtom) (l : List SingSuccAtom) :
 
 /-- Predicted dense `Rank8` of a `SingSuccAtom` recipe. -/
 def singSuccRecipeRank (p : SingSuccAtom × List SingSuccAtom) : Rank8 :=
-  let v := singSuccRecipeVec p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 (singSuccRecipeVec p.1 p.2)
 
 theorem denseRank8_evalSingSuccSpace (p : SingSuccAtom × List SingSuccAtom) :
     denseRank8 (classicEightVec (evalSingSuccSpace p.1 p.2)) = singSuccRecipeRank p := by
@@ -2061,8 +2062,7 @@ theorem evalGchSpace_sound (hGCH : GCH.{0}) (a : GchAtom) (l : List GchAtom) :
 
 /-- Predicted dense `Rank8` of a `GchAtom` recipe. -/
 def gchRecipeRank (p : GchAtom × List GchAtom) : Rank8 :=
-  let v := gchRecipeVec p.1 p.2
-  denseRankNat8 ![0, 1, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 1 (gchRecipeVec p.1 p.2)
 
 theorem denseRank8_evalGchSpace (hGCH : GCH.{0}) (p : GchAtom × List GchAtom) :
     denseRank8 (classicEightVec (evalGchSpace hGCH p.1 p.2)) = gchRecipeRank p := by
@@ -2519,8 +2519,7 @@ theorem evalCondSpace_sound (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
 
 /-- Predicted dense `Rank8` of a `CondAtom` recipe. -/
 def condRecipeRank (p : CondAtom × List CondAtom) : Rank8 :=
-  let v := condRecipeVec p.1 p.2
-  denseRankNat8 ![0, 7, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 7 (condRecipeVec p.1 p.2)
 
 theorem denseRank8_evalCondSpace (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     (p : CondAtom × List CondAtom) :
@@ -2681,8 +2680,7 @@ theorem evalCondSingSpace_sound (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}
 
 /-- Predicted dense `Rank8` of a `CondSingAtom` recipe. -/
 def condSingRecipeRank (p : CondSingAtom × List CondSingAtom) : Rank8 :=
-  let v := condSingRecipeVec p.1 p.2
-  denseRankNat8 ![0, 2, v 0, v 1, v 2, v 3, v 4, v 5]
+  denseRankRecipe 2 (condSingRecipeVec p.1 p.2)
 
 theorem denseRank8_evalCondSingSpace
     (h : Cardinal.aleph.{0} 6 < (𝔠 : Cardinal.{0}))

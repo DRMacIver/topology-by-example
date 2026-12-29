@@ -245,7 +245,7 @@ private def shift : ℕ → ℕ
 
 private def rank (a : CondAtom) (v : Fin 6 → ℕ) : Rank8 :=
   let m := fun i ↦ max (a.vec i) (shift (v i))
-  denseRankNat8 ![0, 2, m 0, m 1, m 2, m 3, m 4, m 5]
+  denseRankRecipe 2 m
 
 private theorem sum_rank (h : aleph.{0} 6 < (𝔠 : Cardinal.{0}))
     {f : ℕ → Cardinal.{0}} (hf : StrictMono f) (h₀ : f 0 = ℵ₀) (h₁ : f 1 = 𝔠)
