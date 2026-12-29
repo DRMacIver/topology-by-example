@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2345
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LindelofPGroups.op2345
+forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+points: 30
+notes: >-
+  The Proper Forcing Axiom gives a closed normal subgroup of index ℵ₁. Use a strictly
+  decreasing chain of open normal subgroups. The tree of cosets has countable levels by
+  Lindelöfness and at most ℵ₁ branches by the PFA tree covering theorem. The intersection
+  has the desired index. Consistency is relative to a supercompact cardinal. The ZFC
+  question remains open.
