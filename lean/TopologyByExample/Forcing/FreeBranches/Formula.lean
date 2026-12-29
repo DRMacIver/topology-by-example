@@ -13,8 +13,7 @@ public import TopologyByExample.Forcing.ProperIteration.Pic
 import TopologyByExample.Forcing.FarRelationRows.FreeForm
 import TopologyByExample.Forcing.FarRelationRows.SmallCopy
 import TopologyByExample.Forcing.FormulaMeta.Tactic
-import TopologyByExample.Forcing.FreeHechler.Presentation
-import TopologyByExample.Forcing.LadderRows.Poset
+public import TopologyByExample.Forcing.FreeBranches.TotalName
 
 /-!
 # Choosing orders which add free sets
@@ -94,17 +93,6 @@ theorem exists_family_formula :
       [exact P.P_mem; exact P.le_mem; exact hD; exact he; exact hr])).trans ?_
   exact and_congr (picF_iff P) (and_congr (globalTests_iff P e r)
     (forall₂_congr fun _ hS ↦ forces_one_iff ho (trans hD hS)))
-
-/-- The old thin relations form a set in the ground model. -/
-theorem exists_relations (V : Set ZFSet.{u}) [TransitiveModel V] :
-    ∃ D ∈ V, ∀ S, S ∈ D ↔ FreePoset.Thin V S := by
-  have hw := aleph1In_mem (M := V)
-  have ht : Definable1 V (FreePoset.Thin V) := FreePoset.uniform_thin.definablePred
-  refine ⟨_, sep_mem_of_definable ht (powersetIn_mem (prod_mem hw hw)), fun S ↦ ?_⟩
-  rw [ZFSet.mem_sep, mem_powersetIn (prod_mem hw hw)]
-  refine and_iff_right_of_imp fun h ↦ ⟨h.mem, fun p hp ↦ ?_⟩
-  obtain ⟨x, hx, y, hy, rfl, -⟩ := h.sub p hp
-  exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
 
 private def Stage (V : Set ZFSet.{u}) [TransitiveModel V] (P l e r : ZFSet.{u}) : Prop :=
   PicF V P l ∧ (TotF V P l ∨ LocalTests V P l e r) ∧ (CHIn V → ∀ S ∈ V, FreePoset.Thin V S →
