@@ -292,6 +292,17 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/HellyDiagonal` and `Operators/UncountableDuplicate` give obstructions.
 * `Theorems/AlmostPCozero` studies almost P-spaces, and `RealClopenCuts`
   studies real images with countably many clopen cuts.
+* `Theorems/ClopenSeparators`, `ClopenTraces` and `CompactClopens` use
+  clopen sets to bound continuous images. `ClopenStarCovers`,
+  `ClopenStarRefinement` and `ComponentStars` treat clopen refinements
+  and star covers. `ClosureCoverCompact` and `AlmostLindelofImages`
+  extract compact covers. `StarFiniteImages`, `FSpaceNetwork`,
+  `StarNetworkImages` and `SigmaDiscreteStars` bound the images of
+  strongly star-compact spaces. `Operators/ClopenCompactQuotients`
+  transfers the clopen algebra and local σ-compactness.
+* `Spaces/CantorBranchDouble`, `SplitTreeTraces`, `SplitTreeImages`
+  and `DoubledKatetovRemainder` give spaces with uncountably many
+  clopen sets and different restrictions on real images.
 * `Spaces/SequenceSelectionExamples`, `FenceFamilies`, `AlphaFence`,
   `Operators/AlphaBases` and `Theorems/CompactLayerCount` treat selection
   properties and bases. `Operators/TwoPoleDeleted` and `TwoPoleBounds`
