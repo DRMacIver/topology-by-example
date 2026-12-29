@@ -5595,6 +5595,7 @@ public import TopologyByExample.Theorems.AnnularExtension.Parametric.Holes
 public import TopologyByExample.Theorems.TorusTrick.Compactification
 public import TopologyByExample.Theorems.TorusTrick.Extension
 public import TopologyByExample.Theorems.TorusTrick.Parametric.Correction
+public import TopologyByExample.Theorems.ArcAvoidance.Verticals
 public import TopologyByExample.Theorems.FixedPointCrossing.Pass
 public import TopologyByExample.Theorems.FixedPointPanel.Factor
 public import TopologyByExample.Theorems.FiniteTracks.Stationary
