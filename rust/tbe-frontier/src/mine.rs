@@ -1066,6 +1066,63 @@ pub fn filter_mined(
         }
     }
 
+    let (after_exact, out) = shortlist(pool, mined, filter, ranking.map(|(_, n)| n), kept)?;
+    let stats = FilterMinedStats {
+        input,
+        after_fast,
+        after_exact,
+        output: out.queries.len(),
+    };
+    Ok((stats, out))
+}
+
+/// Spend a fixed mining budget using only unit propagation as a proxy for
+/// closure. Always start with a fresh solver for each worker, with no learned
+/// clauses from a SAT search. Identical unit consequences imply equivalence,
+/// but different ones can still have the same exact closure. The same
+/// limitation applies to implications out of the candidates. Run the exact
+/// filter (including the holdout) again before screening the survivors.
+pub fn rank_units(
+    pool: &BuiltPool,
+    mined: &MinedGaps,
+    filter: &ClosureFilter,
+    scorer: &CompiledScorer,
+    limit: usize,
+) -> Result<MinedGaps, String> {
+    if !filter.require_closure_all.is_empty()
+        || !filter.require_closure_any.is_empty()
+        || !filter.exclude_closure_any.is_empty()
+        || filter.dedup_closures
+    {
+        return Err("use filter-mined for exact closure filters or deduplication".into());
+    }
+    let n = pool.prop_ids.len();
+    let kept = mined
+        .queries
+        .par_iter()
+        .map_init(
+            || solver_from_clauses(n, &pool.zfc_clauses),
+            |sat, q| {
+                let units = unit_closure(sat, n, q)?;
+                Some((scorer.p_unsolved(q, &units), q.clone(), units))
+            },
+        )
+        .flatten()
+        .collect();
+    let filter = ClosureFilter {
+        dedup_closures: true,
+        ..filter.clone()
+    };
+    Ok(shortlist(pool, mined, &filter, Some(limit), kept)?.1)
+}
+
+fn shortlist(
+    pool: &BuiltPool,
+    mined: &MinedGaps,
+    filter: &ClosureFilter,
+    limit: Option<usize>,
+    mut kept: Vec<(f64, Vec<u16>, LitBits)>,
+) -> Result<(usize, MinedGaps), String> {
     if let Some(holdout) = &filter.holdout {
         let excluded = holdout.mask(pool, kept.iter().map(|(_, q, cl)| (q.as_slice(), cl)))?;
         kept = kept
@@ -1074,7 +1131,7 @@ pub fn filter_mined(
             .filter_map(|(entry, skip)| (!skip).then_some(entry))
             .collect();
     }
-    let after_exact = kept.len();
+    let eligible = kept.len();
     kept.sort_unstable_by(|(s, q, _), (t, r, _)| {
         t.total_cmp(s)
             .then_with(|| (q.len(), neg_count(q), q).cmp(&(r.len(), neg_count(r), r)))
@@ -1097,16 +1154,10 @@ pub fn filter_mined(
             }
             Some(q)
         })
-        .take(ranking.map_or(usize::MAX, |(_, limit)| limit))
+        .take(limit.unwrap_or(usize::MAX))
         .collect();
     queries.sort_unstable();
 
-    let stats = FilterMinedStats {
-        input,
-        after_fast,
-        after_exact,
-        output: queries.len(),
-    };
     let mut by_arity = BTreeMap::new();
     for q in &queries {
         let st = by_arity.entry(q.len()).or_insert_with(ArityStats::default);
@@ -1124,7 +1175,7 @@ pub fn filter_mined(
         by_arity,
         queries,
     };
-    Ok((stats, out))
+    Ok((eligible, out))
 }
 
 #[cfg(test)]
@@ -1631,5 +1682,29 @@ mod tests {
         };
         let (_, filtered) = filter_mined(&pool, &mined, &caps, Some((&scorer, 4))).unwrap();
         assert_eq!(filtered.queries, limited.queries);
+
+        assert!(rank_units(&pool, &mined, &filter, &scorer, 2).is_err());
+        let preview = rank_units(&pool, &mined, &caps, &scorer, 4).unwrap();
+        assert_eq!(preview.queries, filtered.queries);
+
+        // p0 implies p3 by cases on p2. The preliminary pass cannot see
+        // this, so only exact filtering detects the link to the holdout.
+        let mut pool = pool;
+        pool.zfc_clauses = vec![vec![1, 4, 6], vec![1, 5, 6]];
+        let batch = MinedGaps {
+            queries: vec![vec![0, 2], vec![2, 6], vec![2, 8]],
+            pool_digest: pool.digest(),
+            ..mined
+        };
+        let test = ClosureFilter {
+            holdout: Some(Holdout::Incomparable {
+                incomparable_to: vec![vec![2, 6]],
+            }),
+            ..Default::default()
+        };
+        let preview = rank_units(&pool, &batch, &test, &scorer, 3).unwrap();
+        assert_eq!(preview.queries, vec![vec![0, 2], vec![2, 8]]);
+        let (_, exact) = filter_mined(&pool, &preview, &test, None).unwrap();
+        assert_eq!(exact.queries, vec![vec![2, 8]]);
     }
 }

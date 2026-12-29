@@ -1020,6 +1020,13 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     for option in ("--property-cap", "--pair-cap"):
         assert f"invalid {option}" in run(*rank, option, "-1", "--out", limited, fail=True)
     run(*rank, "--property-cap", "1", "--pair-cap", "1", "--out", limited)
+    preview = tmp_path / "preview.bin"
+    approx = ["rank-units", *rank[1:-1], "--out", preview]
+    assert "approximate" in run(*approx)
+    assert preview.read_bytes() == limited.read_bytes()
+    assert "use filter-mined" in run(*approx, "--dedup-closures", fail=True)
+    assert "use filter-mined" in run(*approx, "--require-closure-any", "p1", fail=True)
+    assert "requires" in run("rank-units", *reuse[1:], fail=True)
     holdout = tmp_path / "holdout.json"
     run("sample-mined", "--mined", limited, "--per-file", "1", "--out", sample,
         "--queries-out", holdout)

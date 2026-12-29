@@ -8,7 +8,9 @@ use tbe_frontier::dag::{build_dag, ReachabilityDag};
 use tbe_frontier::export::{
     export_bundle, score_release, verify_bundle, ExportConfig, PropertyExportMeta,
 };
-use tbe_frontier::mine::{filter_mined, mine_combined, ClosureFilter, MineFilter, MinedGaps};
+use tbe_frontier::mine::{
+    filter_mined, mine_combined, rank_units, ClosureFilter, MineFilter, MinedGaps,
+};
 use tbe_frontier::pool::{
     build_pool, exact_closure, solver_from_clauses, BuiltPool, ExtraPoolInput, Holdout,
 };
@@ -214,7 +216,7 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return Err(
-            "Usage: tbe-frontier <build-pool|mine|filter-mined|sample-mined|sweep-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify|score-release> [flags]"
+            "Usage: tbe-frontier <build-pool|mine|rank-units|filter-mined|sample-mined|sweep-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify|score-release> [flags]"
                 .into(),
         );
     }
@@ -329,7 +331,7 @@ fn run() -> Result<(), String> {
             eprintln!("mined total={}: {:?}", mined.queries.len(), mined.by_arity);
             save_bin(&out_path, &mined)?;
         }
-        "filter-mined" => {
+        "filter-mined" | "rank-units" => {
             let pool_path = required(rest, "--pool")?;
             let mined_path = required(rest, "--mined")?;
             let out_path = required(rest, "--out")?;
@@ -356,8 +358,8 @@ fn run() -> Result<(), String> {
                 .transpose()?;
             let ranking = match (model.as_ref(), number(rest, "--limit")?) {
                 (Some(m), Some(n)) => Some((m, n)),
-                (None, None) => None,
-                _ => return Err("filter-mined requires --model-json and --limit together".into()),
+                (None, None) if cmd == "filter-mined" => None,
+                _ => return Err(format!("{cmd} requires --model-json and --limit together")),
             };
             let parse_list = |flag: &str| -> Result<Vec<u16>, String> {
                 match value(rest, flag)? {
@@ -383,10 +385,18 @@ fn run() -> Result<(), String> {
             if !profiles.is_empty() {
                 let before = mined.queries.len();
                 profiles.retain_candidates(&pool, &mut mined.queries);
+                eprintln!("{cmd}: profile filters {before} -> {}", mined.queries.len());
+            }
+            if cmd == "rank-units" {
+                let (model, limit) = ranking.expect("rank-units requires a scoring model");
+                let out = rank_units(&pool, &mined, &filter, model, limit)?;
                 eprintln!(
-                    "filter-mined: profile filters {before} -> {}",
-                    mined.queries.len()
+                    "rank-units: {} -> {} in {:.1}s (approximate, repeat exact filters with filter-mined)",
+                    mined.queries.len(),
+                    out.queries.len(),
+                    t0.elapsed().as_secs_f64()
                 );
+                return save_bin(&out_path, &out);
             }
             let (stats, out) = filter_mined(&pool, &mined, &filter, ranking)?;
             eprintln!(
