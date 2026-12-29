@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CpTightness
 public import TopologyByExample.Theorems.ScatteredImages
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 
 /-!
 # Pointwise convergence on a scattered compactum
@@ -56,9 +56,6 @@ theorem frechet_of_compact_scattered :
   have : Countable C := (hc.insert f).to_subtype
   let e : X → C → Y := fun x g ↦ g.val.toFun x
   have he : Continuous e := continuous_pi fun g ↦ g.val.toContinuousMap.continuous
-  let := Encodable.ofCountable C
-  let := metrizableSpaceMetric Y
-  let := PiCountable.metricSpace (F := fun _ : C ↦ Y)
   have : Countable (range e) := (ScatteredSpace.countable_range he).to_subtype
   obtain ⟨r, hr⟩ := (rangeFactorization_surjective (f := e)).hasRightInverse
   let p : PointwiseFunctionSpace X Y → range e → Y := fun g i ↦ g.toFun (r i)

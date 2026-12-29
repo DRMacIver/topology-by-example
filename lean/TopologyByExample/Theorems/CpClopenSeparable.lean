@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.CpClopenCountability
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.GDeltaProperties
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 import Mathlib.Tactic.TFAE
 
 /-!
@@ -57,9 +57,6 @@ theorem compression_of_totallySeparated (hx : TotallySeparatedSpace X)
   let e (x : X) (f : D) := f.val.toFun x
   have he : Continuous e := continuous_pi fun f ↦ f.val.toContinuousMap.continuous
   have hi : Function.Injective e := injective_restricted_evaluation hd
-  let := TopologicalSpace.metrizableSpaceMetric Y
-  let := Encodable.ofCountable D
-  let := PiCountable.metricSpace (F := fun _ : D ↦ Y)
   let t := TopologicalSpace.induced e inferInstance
   have hle : tx ≤ t := continuous_iff_le_induced.mp he
   let := tx
