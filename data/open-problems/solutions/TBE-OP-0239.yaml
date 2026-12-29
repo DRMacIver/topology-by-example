@@ -1,17 +1,33 @@
 problem_id: TBE-OP-0239
-resolution: consistent
-side: consistent
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op0239
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Under CH a countable Boolean group is sequential and non-Fréchet. Pairing the sequential
-  fan with a strict van Douwen network produces a sequentially closed subset of the square
-  whose closure contains the origin. The square is therefore not sequential. Hrušák and
-  Shibakov (2023) prove that a van Douwen network suffices for this and note that the
-  Invariant Ideal Axiom gives the negative answer. That half is not yet formalised here.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op0239
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Under CH a countable Boolean group is sequential and non-Fréchet. Pairing the sequential
+      fan with a strict van Douwen network produces a sequentially closed subset of the square
+      whose closure contains the origin. The square is therefore not sequential. Hrušák and
+      Shibakov (2023) prove that a van Douwen network suffices for this and note that the
+      Invariant Ideal Axiom gives the negative answer. That half is not yet formalised here.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op239
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 90
+    notes: >-
+      In the ideal model every countable Hausdorff sequential group is metrizable or kω,
+      following Hrušák and Shibakov. Products of countable regular Hausdorff kω spaces are
+      sequential by expansion of compact rectangles. This excludes the group with nonsequential
+      square and complements the CH example.

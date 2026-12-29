@@ -66,32 +66,32 @@ theorem extract_rows {X : Type} [TopologicalSpace X] [T2Space X] [SequentialSpac
     exact ⟨Nat.pair i j, by simpa only [Nat.unpair_pair] using hj⟩
   exact (closure_minimal (fun _ ha ↦ Or.inl ha) hc.isClosed hx).resolve_left hn
 
-variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
-  {H : Subgroup G}
-
-/-- Extraction inside a subgroup, using sequential order in the ambient group. -/
-theorem extract [SequentialSpace G] {g : H} (hg : g ≠ 1) (A : Set H) :
+/-- The two extraction alternatives for a topological group embedded
+in a Hausdorff sequential space. -/
+theorem extract_of_embedding {G : Type} [TopologicalSpace G] [T2Space G] [SequentialSpace G]
+    {H : Type} [Group H] [TopologicalSpace H] [T2Space H] [IsTopologicalGroup H]
+    {e : H → G} (he : IsEmbedding e) {g : H} (hg : g ≠ 1) (A : Set H) :
     (∃ d : Set H, dᶜ ∈ 𝓝 (1 : H) ∧ ∀ a ∈ A, ∀ b, b ∈ d ∨ twist g a b ∈ d) ∨
     ∃ E : ℕ → Set H, (∀ i, E i ⊆ A ∧ (E i).Infinite) ∧
       ∀ d : Set H, dᶜ ∈ 𝓝 (1 : H) → ∃ i, (E i ∩ d).Finite := by
   by_cases h : 1 ∈ closure (A \ {1})
-  · let e := (Subtype.val : H → G)
-    have hn : e 1 ∉ e '' (A \ {1}) := by
-      rintro ⟨a, ha, he⟩
-      exact ha.2 (Subtype.val_injective he)
-    obtain ⟨E, he, ht⟩ := extract_rows (closure_subtype.mp h) hn
+  · have hn : e 1 ∉ e '' (A \ {1}) := by
+      rintro ⟨a, ha, he'⟩
+      exact ha.2 (he.injective he')
+    have hcl := image_closure_subset_closure_image he.continuous (mem_image_of_mem e h)
+    obtain ⟨E, hE, ht⟩ := extract_rows hcl hn
     have he' (i) : e '' (e ⁻¹' E i) = E i :=
-      image_preimage_eq_of_subset ((he i).1.trans (image_subset_range _ _))
+      image_preimage_eq_of_subset ((hE i).1.trans (image_subset_range _ _))
     refine .inr ⟨fun i ↦ e ⁻¹' E i, fun i ↦ ⟨?_, ?_⟩, fun d hd ↦ ?_⟩
     · intro a ha
-      obtain ⟨b, hb, hba⟩ := (he i).1 (show e a ∈ E i from ha)
-      exact Subtype.val_injective hba ▸ hb.1
+      obtain ⟨b, hb, hba⟩ := (hE i).1 (show e a ∈ E i from ha)
+      exact he.injective hba ▸ hb.1
     · intro hfin
-      exact (he i).2 (he' i ▸ hfin.image e)
-    · rw [nhds_subtype_eq_comap] at hd
+      exact (hE i).2 (he' i ▸ hfin.image e)
+    · rw [he.isInducing.nhds_eq_comap] at hd
       obtain ⟨U, hU, hu⟩ := mem_comap.mp hd
       obtain ⟨i, hi⟩ := ht U hU
-      exact ⟨i, (hi.preimage Subtype.val_injective.injOn).subset fun _ hx ↦
+      exact ⟨i, (hi.preimage he.injective.injOn).subset fun _ hx ↦
         ⟨hx.1, fun h' ↦ hu h' hx.2⟩⟩
   have hu : (closure (A \ {1}))ᶜ ∈ 𝓝 (1 : H) := isClosed_closure.isOpen_compl.mem_nhds h
   obtain ⟨W, hw, -, -, hww⟩ := exists_closed_nhds_one_inv_eq_mul_subset hu
@@ -108,6 +108,16 @@ theorem extract [SequentialSpace G] {g : H} (hg : g ≠ 1) (A : Set H) :
   intro h'
   have hmem : a ∈ W * W := by simpa using mul_mem_mul h'.1 hb.1
   exact hww hmem (subset_closure ⟨ha, ha'⟩)
+
+variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
+  {H : Subgroup G}
+
+/-- Extraction inside a subgroup, using sequential order in the ambient group. -/
+theorem extract [SequentialSpace G] {g : H} (hg : g ≠ 1) (A : Set H) :
+    (∃ d : Set H, dᶜ ∈ 𝓝 (1 : H) ∧ ∀ a ∈ A, ∀ b, b ∈ d ∨ twist g a b ∈ d) ∨
+    ∃ E : ℕ → Set H, (∀ i, E i ⊆ A ∧ (E i).Infinite) ∧
+      ∀ d : Set H, dᶜ ∈ 𝓝 (1 : H) → ∃ i, (E i ∩ d).Finite :=
+  extract_of_embedding IsEmbedding.subtypeVal hg A
 
 end OrderTwo
 

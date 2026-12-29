@@ -10055,7 +10055,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 7, p. 9",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is not yet formalised here. Surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is now proved here in a model of a related ideal dichotomy, so the statement is independent of ZFC. Surveyed in QAGT 41(1) (2023). Question 1 of Invariant Ideal Axiom (Forum Math. Sigma 10 (2022)) also allows uncountable groups; the negative half here covers countable ones only.",
       "rank": 239,
       "id": "TBE-OP-0239"
     },
@@ -47475,7 +47475,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 6 (strict), p. 9",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is not yet formalised here. Surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is now proved here in a model of a related ideal dichotomy, so the statement is independent of ZFC. Surveyed in QAGT 41(1) (2023).",
       "rank": 1558,
       "id": "TBE-OP-1558"
     },
@@ -47503,7 +47503,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 6 (non-strict), p. 9",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is not yet formalised here. Surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is now proved here in a model of a related ideal dichotomy, so the statement is independent of ZFC. Surveyed in QAGT 41(1) (2023).",
       "rank": 1559,
       "id": "TBE-OP-1559"
     },
