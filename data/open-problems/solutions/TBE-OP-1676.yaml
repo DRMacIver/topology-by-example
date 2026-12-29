@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1676
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TallLevels.op1676
+forcing_declaration: TopologyByExample.Forcing.TallOrder.heightThree
+points: 30
+notes: >-
+  Force a partial order on the height ordinal with principal intersections of overlapping
+  principal ideals. Small supports give closure. Coding the order and reflecting labels at
+  an ordinal of high cofinality permits amalgamation of two conditions, giving the chain
+  condition. Make the principal ideals clopen. They are compact by induction, and fresh
+  predecessors ensure that every derivative below the height contains a final segment. A
+  disjoint sum of copies gives a locally compact scattered Hausdorff space of height ω₃ with
+  exactly ℵ₂ isolated points. Existence in ZFC remains open.
