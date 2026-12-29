@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2245
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BoundedPlank.op2245
+points: 60
+notes: >-
+  In the product K of continuum many one-point compactifications of the naturals let S be
+  the subspace with every coordinate finite. In K × (ω₁+1) use S on all lower levels and its
+  complement on top. Each bounded set uses only finitely many finite values per coordinate
+  below the top, by a continuous test cut off at a countable height. Thus the indicator of
+  the lower part is continuous on every bounded set but discontinuous on top. A function
+  with continuous extensions from every bounded set is continuous on the lower part by
+  compact approximation. Separability gives uniform stabilization in height. The top is
+  pseudocompact because countably many cylinders meet a single compact face. It remains
+  bounded with any vertical line added. Extensions from these sets agree on top and hence
+  have the same stable values by density, proving continuity throughout.

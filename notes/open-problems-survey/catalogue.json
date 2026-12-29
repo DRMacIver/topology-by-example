@@ -66842,7 +66842,7 @@
       "source_id": "qagt-v28n1-p65-sanchis",
       "locator": "Question 2.3, p. 4",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open; every b_r-space is a b_f-space, and k_f-spaces coincide with k_r-spaces, yet separation of b_f from b_r remains open.",
+      "status_notes": "Yes in ZFC. A subspace of the product of a compact cube with ω₁+1 is a b_f-space but fails to be a b_r-space.",
       "rank": 2245,
       "id": "TBE-OP-2245"
     },
