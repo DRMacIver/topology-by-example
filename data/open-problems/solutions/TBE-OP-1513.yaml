@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1513
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactGraph.op1513
+points: 60
+notes: >-
+  Extend the map to the compact completion by a cluster point argument. The compact image is
+  dyadic, so if it is nonmetrizable it contains a Cantor cube of weight ℵ₁. Countable
+  tightness gives a finite closed cover of the group separating lifts of cube points that
+  disagree outside a countable set. Countable compactness gives stability of the resulting
+  families of patterns under pointwise sequential limits modulo countable changes. Evaluate
+  polynomial signs at ℵ₁ distinct reals, varying coefficients on a sphere. Each nonzero
+  polynomial has only finitely many zeros, so the pullbacks form a finite closed
+  antipodal-free cover, contradicting Borsuk–Ulam in sufficiently high dimension.

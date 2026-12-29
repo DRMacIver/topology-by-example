@@ -46202,7 +46202,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.8, Open Problem 9.8.4 (countably compact case), p. 633",
       "axioms_or_forcing_note": "ZFC (continuous images of countably compact groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. The extension to the compact completion gives a dyadic image. Countable tightness and countable compactness rule out a copy of the Cantor cube of weight ℵ₁ by Borsuk–Ulam.",
       "rank": 1513,
       "id": "TBE-OP-1513"
     },
@@ -46230,7 +46230,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.8, Open Problem 9.8.3, p. 633",
       "axioms_or_forcing_note": "ZFC (continuous images of countably compact groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC by TBE-OP-1513, since a sequential space has countable tightness.",
       "rank": 1514,
       "id": "TBE-OP-1514"
     },
