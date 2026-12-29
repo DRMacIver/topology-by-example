@@ -15,4 +15,5 @@ notes: >-
   containing an (n+1)-term arithmetic progression. On the tensor square use the first
   coordinate n to select gₙ on the second coordinate. Every member then has image containing
   arbitrarily long arithmetic progressions, so the square fails the ideal condition. The
-  positive consistency direction remains open.
+  positive consistency direction is not formalised here. It holds vacuously in a published
+  model with no I-ultrafilters for any F_σ ideal I (Cancino-Manríquez, Trans. AMS 375, 2022).

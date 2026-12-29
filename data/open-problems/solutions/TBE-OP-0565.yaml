@@ -14,7 +14,7 @@ awards:
       Equality of 2^ℵ₀ and 2^ℵ₁ falsifies the strict inequality premise, so the
       implication holds. A model satisfying 2^ℵ₀ < 2^ℵ₁ in which the conclusion fails is
       still required for the other side.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -29,4 +29,6 @@ awards:
       the quotient Boolean algebra is induced by a relation with finite rows. The argument for
       triviality then supplies a bijection of cofinite subsets of the naturals inducing each
       autohomeomorphism. This countermodel completes independence. The affirmative half uses
-      equality of the two powers.
+      equality of the two powers. Farah and Shelah (Trivial automorphisms, Israel J. Math. 201
+      (2014), 701–728) already obtained such a model, from a measurable cardinal. The model here
+      is a different one and needs no large cardinal.

@@ -11,5 +11,6 @@ forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
 points: 30
 notes: >-
   Under CH a countable Boolean group is sequential and non-Fréchet. The strict van Douwen
-  network constructed for TBE-OP-1558 gives a van Douwen network at the identity. The ZFC
-  question remains open.
+  network constructed for TBE-OP-1558 gives a van Douwen network at the identity. Hrušák
+  and Shibakov (2023) note that the Invariant Ideal Axiom gives the negative answer. That
+  half is not yet formalised here.

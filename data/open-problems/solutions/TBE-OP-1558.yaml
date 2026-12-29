@@ -12,5 +12,6 @@ points: 30
 notes: >-
   Under CH a countable Boolean group is sequential and non-Fréchet. One array of generators
   consists of closed discrete rows. Every neighbourhood of the identity includes a tail of
-  every sufficiently high row, giving a strict van Douwen network. The ZFC question remains
-  open.
+  every sufficiently high row, giving a strict van Douwen network. Hrušák and Shibakov
+  (2023) note that the Invariant Ideal Axiom gives the negative answer. That half is not
+  yet formalised here.

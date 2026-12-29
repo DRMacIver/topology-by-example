@@ -10055,7 +10055,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 7, p. 9",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Existence in ZFC remains open. Surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is not yet formalised here. Surveyed in QAGT 41(1) (2023).",
       "rank": 239,
       "id": "TBE-OP-0239"
     },
@@ -32250,12 +32250,12 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §1.6, p. 125",
-      "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1} (open even under CH alone)",
-      "status_notes": "Independent of ZFC. In a random extension the strict power inequality holds but every perfectly normal compact Hausdorff space is separable. Diamond gives a nonseparable perfectly normal compactum. This leaves open whether CH suffices.",
+      "axioms_or_forcing_note": "Conditional on 2^{aleph_0} < 2^{aleph_1} (CH suffices, by Kunen's compact L-space)",
+      "status_notes": "Independent of ZFC. In a random extension the strict power inequality holds but every perfectly normal compact Hausdorff space is separable. CH gives a nonseparable perfectly normal compactum (Kunen), so CH fails in every such model.",
       "rank": 1021,
       "id": "TBE-OP-1021",
       "difficulty": "D4",
-      "difficulty_reason": "Open conditional boundary: diamond yields an example, while 2^{aleph_0} < 2^{aleph_1} remains open.",
+      "difficulty_reason": "CH yields an example, while a countermodel needs 2^{aleph_0} < 2^{aleph_1} without CH.",
       "bounty": 60
     },
     {
@@ -47475,7 +47475,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 6 (strict), p. 9",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Existence in ZFC remains open. Surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is not yet formalised here. Surveyed in QAGT 41(1) (2023).",
       "rank": 1558,
       "id": "TBE-OP-1558"
     },
@@ -47503,7 +47503,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 6 (non-strict), p. 9",
       "axioms_or_forcing_note": "Consistency problem; negative answers are consistent via the Invariant Ideal Axiom (IIA) or forcing.",
-      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Existence in ZFC remains open. Surveyed in QAGT 41(1) (2023).",
+      "status_notes": "Under CH a single countable sequential non-Fréchet Boolean group has a strict van Douwen network at the identity and a nonsequential square, giving examples for TBE-OP-0239, TBE-OP-1558 and TBE-OP-1559. Hrušák and Shibakov note that the Invariant Ideal Axiom, which is consistent with ZFC, gives the negative answer, so existence is not provable in ZFC. That half is not yet formalised here. Surveyed in QAGT 41(1) (2023).",
       "rank": 1559,
       "id": "TBE-OP-1559"
     },
@@ -88530,7 +88530,7 @@
       "source_id": "spm-bulletin-22",
       "locator": "Problem 4.5",
       "axioms_or_forcing_note": "ZFC question; tracked as Unsolved Issue 22 throughout SPM Bulletin.",
-      "status_notes": "Under CH a van der Waerden ideal ultrafilter can have a tensor square which fails the ideal condition. Whether closure under products is consistent remains open here.",
+      "status_notes": "Under CH a van der Waerden ideal ultrafilter can have a tensor square which fails the ideal condition. Closure holds vacuously in a model of Cancino-Manríquez (Trans. AMS 375, 2022) with no I-ultrafilters for any F_σ ideal I, since the van der Waerden ideal is F_σ. That direction is not yet formalised here.",
       "rank": 3014,
       "id": "TBE-OP-3014"
     },
