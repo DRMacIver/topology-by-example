@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0313
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SparseBranches.op313
+points: 180
+notes: >-
+  Represent irrational numbers by their cuts in the binary tree. Keep the finite parity
+  tests on the Boolean group and test whole branches only at continuum many selected cuts.
+  In each nonempty closed subset of any finite power of the irrationals, some point has all
+  coordinates with selected values locally constant. This gives a point of continuity of the
+  word map on each such closed set, so each word image and hence the whole group is
+  Lindelöf. The branch tests give countable tightness. Disjoint neighbourhoods of the
+  selected generators witness cellularity at least the continuum.
