@@ -319,7 +319,7 @@ in the study use at most seven with the additional examples.
 | `111111111111011` | [shared-sequence-fans](../../content/spaces/shared-sequence-fans/index.md) |
 | `101111011110111` | [real-point-pairs](../../content/spaces/real-point-pairs/index.md) |
 | `111111111110111` | [outer-sequence-fans](../../content/spaces/outer-sequence-fans/index.md) |
-| `100110011001111` | [ultrafilter-intervals](../../content/spaces/ultrafilter-intervals/index.md) |
+| `100110011001111` | [rational-ultrafilter-levels](../../content/spaces/rational-ultrafilter-levels/index.md) |
 | `110111111101111` | [lower-mad-private](../../content/spaces/lower-mad-private/index.md) |
 | `111111111101111` | [branch-tip-private](../../content/spaces/branch-tip-private/index.md) |
 | `111101101011111` | [either-or](../../content/spaces/either-or/index.md) |

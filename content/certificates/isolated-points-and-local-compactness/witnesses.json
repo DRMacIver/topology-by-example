@@ -15,7 +15,7 @@
     },
     {
       "pattern": "000000000000011",
-      "recipe": "sum(sum(ultrafilter-intervals, fort-two-to-c), uncountably-many-copies-of-cofinite-refinement-gap-grid)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, fort-two-to-c), uncountably-many-copies-of-cofinite-refinement-gap-grid)"
     },
     {
       "pattern": "000000000000100",
@@ -31,7 +31,7 @@
     },
     {
       "pattern": "000000000000111",
-      "recipe": "sum(sum(ultrafilter-intervals, fort-plank), uncountably-many-copies-of-cofinite-refinement-gap-grid)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, fort-plank), uncountably-many-copies-of-cofinite-refinement-gap-grid)"
     },
     {
       "pattern": "000000000001000",
@@ -47,7 +47,7 @@
     },
     {
       "pattern": "000000000001011",
-      "recipe": "sum(sum(ultrafilter-intervals, upper-faces), fort-two-to-c)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, upper-faces), fort-two-to-c)"
     },
     {
       "pattern": "000000000001100",
@@ -59,11 +59,11 @@
     },
     {
       "pattern": "000000000001110",
-      "recipe": "sum(ultrafilter-intervals, aronszajn-window-cone)"
+      "recipe": "sum(rational-ultrafilter-levels, aronszajn-window-cone)"
     },
     {
       "pattern": "000000000001111",
-      "recipe": "sum(sum(ultrafilter-intervals, upper-faces), fort-plank)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, upper-faces), fort-plank)"
     },
     {
       "pattern": "000000000010000",
@@ -207,7 +207,7 @@
     },
     {
       "pattern": "000000001000011",
-      "recipe": "sum(sum(discrete-reals, ultrafilter-intervals), fort-two-to-c)"
+      "recipe": "sum(sum(discrete-reals, rational-ultrafilter-levels), fort-two-to-c)"
     },
     {
       "pattern": "000000001000100",
@@ -223,7 +223,7 @@
     },
     {
       "pattern": "000000001000111",
-      "recipe": "sum(sum(discrete-reals, ultrafilter-intervals), fort-plank)"
+      "recipe": "sum(sum(discrete-reals, rational-ultrafilter-levels), fort-plank)"
     },
     {
       "pattern": "000000001001000",
@@ -235,11 +235,11 @@
     },
     {
       "pattern": "000000001001010",
-      "recipe": "sum(ultrafilter-intervals, closed-ordinal-two-to-c-plus-naturals)"
+      "recipe": "sum(rational-ultrafilter-levels, closed-ordinal-two-to-c-plus-naturals)"
     },
     {
       "pattern": "000000001001011",
-      "recipe": "sum(sum(ray-tip, ultrafilter-intervals), fort-two-to-c)"
+      "recipe": "sum(sum(ray-tip, rational-ultrafilter-levels), fort-two-to-c)"
     },
     {
       "pattern": "000000001001100",
@@ -251,11 +251,11 @@
     },
     {
       "pattern": "000000001001110",
-      "recipe": "sum(ultrafilter-intervals, omega-one-plus-one-plus-naturals)"
+      "recipe": "sum(rational-ultrafilter-levels, omega-one-plus-one-plus-naturals)"
     },
     {
       "pattern": "000000001001111",
-      "recipe": "sum(sum(ray-tip, ultrafilter-intervals), fort-plank)"
+      "recipe": "sum(sum(ray-tip, rational-ultrafilter-levels), fort-plank)"
     },
     {
       "pattern": "000000001010000",
@@ -343,7 +343,7 @@
     },
     {
       "pattern": "000000010001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), ultrafilter-intervals), rationals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), rational-ultrafilter-levels), rationals)"
     },
     {
       "pattern": "000000010001100",
@@ -351,7 +351,7 @@
     },
     {
       "pattern": "000000010001101",
-      "recipe": "sum(sum(twin-apex-full, ultrafilter-intervals), rationals)"
+      "recipe": "sum(sum(twin-apex-full, rational-ultrafilter-levels), rationals)"
     },
     {
       "pattern": "000000010010000",
@@ -799,7 +799,7 @@
     },
     {
       "pattern": "000000101000111",
-      "recipe": "sum(sum(sum(outer-sequence-fans, generic-intervals), incidence-star), franklin-compact)"
+      "recipe": "sum(sum(sum(outer-sequence-fans, generic-intervals), franklin-compact), incidence-star)"
     },
     {
       "pattern": "000000101001000",
@@ -831,7 +831,7 @@
     },
     {
       "pattern": "000000101001111",
-      "recipe": "sum(sum(generic-intervals, incidence-star), franklin-compact)"
+      "recipe": "sum(sum(generic-intervals, franklin-compact), incidence-star)"
     },
     {
       "pattern": "000000101010000",
@@ -1567,7 +1567,7 @@
     },
     {
       "pattern": "000001101000111",
-      "recipe": "sum(sum(outer-sequence-fans, incidence-star), franklin-compact)"
+      "recipe": "sum(sum(outer-sequence-fans, franklin-compact), incidence-star)"
     },
     {
       "pattern": "000001101001000",
@@ -1599,7 +1599,7 @@
     },
     {
       "pattern": "000001101001111",
-      "recipe": "sum(incidence-star, franklin-compact)"
+      "recipe": "sum(franklin-compact, incidence-star)"
     },
     {
       "pattern": "000001101010000",
@@ -1675,11 +1675,11 @@
     },
     {
       "pattern": "000010000000010",
-      "recipe": "sum(sum(discrete-supercontinuum, ultrafilter-intervals), long-ray)"
+      "recipe": "sum(sum(generic-intervals, discrete-supercontinuum), continuum-cube)"
     },
     {
       "pattern": "000010000000011",
-      "recipe": "sum(sum(large-upper-faces, ultrafilter-intervals), opc-naturals-plus-discrete-reals)"
+      "recipe": "sum(sum(generic-intervals, noetherian-mad), opc-naturals-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010000000100",
@@ -1691,7 +1691,7 @@
     },
     {
       "pattern": "000010000000110",
-      "recipe": "sum(sum(discrete-reals, ultrafilter-intervals), long-ray)"
+      "recipe": "sum(sum(generic-intervals, discrete-reals), continuum-cube)"
     },
     {
       "pattern": "000010000000111",
@@ -1707,11 +1707,11 @@
     },
     {
       "pattern": "000010000001010",
-      "recipe": "sum(sum(large-upper-faces, torus), ultrafilter-intervals)"
+      "recipe": "sum(sum(large-upper-faces, torus), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010000001011",
-      "recipe": "sum(sum(large-upper-faces, layer-psi), ultrafilter-intervals)"
+      "recipe": "sum(sum(large-upper-faces, layer-psi), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010000001100",
@@ -1719,11 +1719,11 @@
     },
     {
       "pattern": "000010000001101",
-      "recipe": "sum(ultrafilter-intervals, cp-bool-cantor)"
+      "recipe": "sum(franklin-compact, finitely-labelled-line)"
     },
     {
       "pattern": "000010000001110",
-      "recipe": "sum(ultrafilter-intervals, open-long-ray)"
+      "recipe": "sum(rational-ultrafilter-levels, open-long-ray)"
     },
     {
       "pattern": "000010000001111",
@@ -1891,35 +1891,35 @@
     },
     {
       "pattern": "000010001000000",
-      "recipe": "sum(sum(omega-one, ultrafilter-intervals), metric-fan-plus-discrete-supercontinuum)"
+      "recipe": "sum(sum(omega-one, rational-ultrafilter-levels), metric-fan-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010001000001",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals), metric-fan-plus-discrete-supercontinuum)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), rational-ultrafilter-levels), metric-fan-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010001000010",
-      "recipe": "sum(sum(omega-one, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(omega-one, discrete-supercontinuum), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010001000011",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals), opc-naturals-plus-discrete-supercontinuum)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), rational-ultrafilter-levels), opc-naturals-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010001000100",
-      "recipe": "sum(sum(omega-one, ultrafilter-intervals), metric-fan-plus-discrete-reals)"
+      "recipe": "sum(sum(omega-one, rational-ultrafilter-levels), metric-fan-plus-discrete-reals)"
     },
     {
       "pattern": "000010001000101",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals), metric-fan-plus-discrete-reals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), rational-ultrafilter-levels), metric-fan-plus-discrete-reals)"
     },
     {
       "pattern": "000010001000110",
-      "recipe": "sum(sum(omega-one, discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(omega-one, discrete-reals), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010001000111",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals), opc-naturals-plus-discrete-reals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), rational-ultrafilter-levels), opc-naturals-plus-discrete-reals)"
     },
     {
       "pattern": "000010001001000",
@@ -1927,15 +1927,15 @@
     },
     {
       "pattern": "000010001001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), ultrafilter-intervals), mad-limit)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), rational-ultrafilter-levels), mad-limit)"
     },
     {
       "pattern": "000010001001010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, ray-tip), omega-one), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, ray-tip), omega-one), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010001001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), layer-psi), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), layer-psi), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010001001100",
@@ -1943,15 +1943,15 @@
     },
     {
       "pattern": "000010001001101",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals), mad-limit)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), rational-ultrafilter-levels), mad-limit)"
     },
     {
       "pattern": "000010001001110",
-      "recipe": "sum(sum(ray-tip, omega-one), ultrafilter-intervals)"
+      "recipe": "sum(sum(ray-tip, omega-one), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010001001111",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), layer-psi), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), layer-psi), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010001010000",
@@ -2023,15 +2023,15 @@
     },
     {
       "pattern": "000010010000001",
-      "recipe": "sum(sum(discrete-supercontinuum, ultrafilter-intervals), rationals)"
+      "recipe": "sum(sum(generic-intervals, indiscrete-blocks-power-pairs), mad-limit)"
     },
     {
       "pattern": "000010010000010",
-      "recipe": "sum(ultrafilter-intervals, torus-plus-discrete-supercontinuum)"
+      "recipe": "sum(rational-ultrafilter-levels, torus-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010010000011",
-      "recipe": "sum(sum(layer-psi, indiscrete-blocks-power-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(layer-psi, indiscrete-blocks-power-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010010000100",
@@ -2039,15 +2039,15 @@
     },
     {
       "pattern": "000010010000101",
-      "recipe": "sum(ultrafilter-intervals, rationals-times-discrete-reals)"
+      "recipe": "sum(rational-ultrafilter-levels, rationals-times-discrete-reals)"
     },
     {
       "pattern": "000010010000110",
-      "recipe": "sum(ultrafilter-intervals, hg-sum-0cb24d95cf)"
+      "recipe": "sum(rational-ultrafilter-levels, hg-sum-0cb24d95cf)"
     },
     {
       "pattern": "000010010000111",
-      "recipe": "sum(sum(layer-psi, ultrafilter-intervals), doubled-discrete-reals)"
+      "recipe": "sum(sum(layer-psi, rational-ultrafilter-levels), doubled-discrete-reals)"
     },
     {
       "pattern": "000010010001000",
@@ -2055,15 +2055,15 @@
     },
     {
       "pattern": "000010010001001",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), rationals)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), rationals)"
     },
     {
       "pattern": "000010010001010",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), plane)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), plane)"
     },
     {
       "pattern": "000010010001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, gap-grid), layer-psi), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, gap-grid), layer-psi), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010010001100",
@@ -2071,15 +2071,15 @@
     },
     {
       "pattern": "000010010001101",
-      "recipe": "sum(ultrafilter-intervals, rationals)"
+      "recipe": "sum(rational-ultrafilter-levels, rationals)"
     },
     {
       "pattern": "000010010001110",
-      "recipe": "sum(ultrafilter-intervals, plane)"
+      "recipe": "sum(rational-ultrafilter-levels, plane)"
     },
     {
       "pattern": "000010010001111",
-      "recipe": "sum(sum(gap-grid, layer-psi), ultrafilter-intervals)"
+      "recipe": "sum(sum(gap-grid, layer-psi), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010010010000",
@@ -2247,15 +2247,15 @@
     },
     {
       "pattern": "000010011000001",
-      "recipe": "sum(ultrafilter-intervals, metric-fan-plus-discrete-supercontinuum)"
+      "recipe": "sum(rational-ultrafilter-levels, metric-fan-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010011000010",
-      "recipe": "sum(sum(chevron-cantor-tree, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, discrete-supercontinuum), compact-franklin-rajagopalan)"
     },
     {
       "pattern": "000010011000011",
-      "recipe": "sum(ultrafilter-intervals, opc-naturals-plus-discrete-supercontinuum)"
+      "recipe": "sum(rational-ultrafilter-levels, opc-naturals-plus-discrete-supercontinuum)"
     },
     {
       "pattern": "000010011000100",
@@ -2263,15 +2263,15 @@
     },
     {
       "pattern": "000010011000101",
-      "recipe": "sum(ultrafilter-intervals, metric-fan-plus-discrete-reals)"
+      "recipe": "sum(rational-ultrafilter-levels, metric-fan-plus-discrete-reals)"
     },
     {
       "pattern": "000010011000110",
-      "recipe": "sum(sum(chevron-cantor-tree, discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, discrete-reals), compact-franklin-rajagopalan)"
     },
     {
       "pattern": "000010011000111",
-      "recipe": "sum(ultrafilter-intervals, opc-naturals-plus-discrete-reals)"
+      "recipe": "sum(rational-ultrafilter-levels, opc-naturals-plus-discrete-reals)"
     },
     {
       "pattern": "000010011001000",
@@ -2279,7 +2279,7 @@
     },
     {
       "pattern": "000010011001001",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), mad-limit)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), mad-limit)"
     },
     {
       "pattern": "000010011001010",
@@ -2287,7 +2287,7 @@
     },
     {
       "pattern": "000010011001011",
-      "recipe": "sum(sum(shared-sequence-fans, layer-psi), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, layer-psi), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010011001100",
@@ -2295,7 +2295,7 @@
     },
     {
       "pattern": "000010011001101",
-      "recipe": "sum(ultrafilter-intervals, mad-limit)"
+      "recipe": "sum(rational-ultrafilter-levels, mad-limit)"
     },
     {
       "pattern": "000010011001110",
@@ -2303,7 +2303,7 @@
     },
     {
       "pattern": "000010011001111",
-      "recipe": "sum(layer-psi, ultrafilter-intervals)"
+      "recipe": "sum(layer-psi, rational-ultrafilter-levels)"
     },
     {
       "pattern": "000010011010000",
@@ -4975,7 +4975,7 @@
     },
     {
       "pattern": "000100000000011",
-      "recipe": "sum(sum(ultrafilter-intervals, fort-two-to-c), doubled-discrete-reals)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, fort-two-to-c), doubled-discrete-reals)"
     },
     {
       "pattern": "000100000000100",
@@ -4991,7 +4991,7 @@
     },
     {
       "pattern": "000100000000111",
-      "recipe": "sum(sum(ultrafilter-intervals, doubled-discrete-reals), fort-plank)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, doubled-discrete-reals), fort-plank)"
     },
     {
       "pattern": "000100000001000",
@@ -4999,7 +4999,7 @@
     },
     {
       "pattern": "000100000001001",
-      "recipe": "sum(sum(ultrafilter-intervals, fort-two-to-c), sober-rows)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, fort-two-to-c), sober-rows)"
     },
     {
       "pattern": "000100000001010",
@@ -5007,7 +5007,7 @@
     },
     {
       "pattern": "000100000001011",
-      "recipe": "sum(sum(gap-grid, ultrafilter-intervals), fort-two-to-c)"
+      "recipe": "sum(sum(gap-grid, rational-ultrafilter-levels), fort-two-to-c)"
     },
     {
       "pattern": "000100000001100",
@@ -5015,15 +5015,15 @@
     },
     {
       "pattern": "000100000001101",
-      "recipe": "sum(sum(ultrafilter-intervals, sober-rows), fort-plank)"
+      "recipe": "sum(sum(rational-ultrafilter-levels, sober-rows), fort-plank)"
     },
     {
       "pattern": "000100000001110",
-      "recipe": "sum(ultrafilter-intervals, long-circle)"
+      "recipe": "sum(hofmann-lawson-space, tychonoff-plank)"
     },
     {
       "pattern": "000100000001111",
-      "recipe": "sum(sum(gap-grid, ultrafilter-intervals), fort-plank)"
+      "recipe": "sum(sum(gap-grid, rational-ultrafilter-levels), fort-plank)"
     },
     {
       "pattern": "000100000010000",
@@ -5167,7 +5167,7 @@
     },
     {
       "pattern": "000100001000011",
-      "recipe": "sum(sum(real-point-pairs, ultrafilter-intervals), fort-two-to-c)"
+      "recipe": "sum(sum(real-point-pairs, rational-ultrafilter-levels), fort-two-to-c)"
     },
     {
       "pattern": "000100001000100",
@@ -5183,7 +5183,7 @@
     },
     {
       "pattern": "000100001000111",
-      "recipe": "sum(sum(real-point-pairs, ultrafilter-intervals), fort-plank)"
+      "recipe": "sum(sum(real-point-pairs, rational-ultrafilter-levels), fort-plank)"
     },
     {
       "pattern": "000100001001000",
@@ -5191,31 +5191,31 @@
     },
     {
       "pattern": "000100001001001",
-      "recipe": "sum(sum(multi-fan, ultrafilter-intervals), fort-two-to-c)"
+      "recipe": "sum(sum(twin-apex, fort-two-to-c), rational-ultrafilter-pairs)"
     },
     {
       "pattern": "000100001001010",
-      "recipe": "sum(ultrafilter-intervals, closed-ordinal-c-plus)"
+      "recipe": "sum(rational-ultrafilter-levels, closed-ordinal-c-plus)"
     },
     {
       "pattern": "000100001001011",
-      "recipe": "sum(ultrafilter-intervals, fort-two-to-c)"
+      "recipe": "sum(rational-ultrafilter-levels, fort-two-to-c)"
     },
     {
       "pattern": "000100001001100",
-      "recipe": "sum(ultrafilter-intervals, ranked-block-compactification)"
+      "recipe": "sum(rational-ultrafilter-levels, ranked-block-compactification)"
     },
     {
       "pattern": "000100001001101",
-      "recipe": "sum(sum(either-or, multi-fan), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, multi-fan), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000100001001110",
-      "recipe": "sum(ultrafilter-intervals, tychonoff-plank)"
+      "recipe": "sum(rational-ultrafilter-levels, tychonoff-plank)"
     },
     {
       "pattern": "000100001001111",
-      "recipe": "sum(ultrafilter-intervals, fort-plank)"
+      "recipe": "sum(rational-ultrafilter-levels, fort-plank)"
     },
     {
       "pattern": "000100001010000",
@@ -5303,7 +5303,7 @@
     },
     {
       "pattern": "000100010001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), ultrafilter-intervals), coherent-fan-times-opc-naturals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), rational-ultrafilter-levels), coherent-fan-times-opc-naturals)"
     },
     {
       "pattern": "000100010001100",
@@ -5311,7 +5311,7 @@
     },
     {
       "pattern": "000100010001101",
-      "recipe": "sum(sum(twin-apex-full, ultrafilter-intervals), coherent-fan-times-opc-naturals)"
+      "recipe": "sum(sum(twin-apex-full, rational-ultrafilter-levels), coherent-fan-times-opc-naturals)"
     },
     {
       "pattern": "000100010010000",
@@ -5431,7 +5431,7 @@
     },
     {
       "pattern": "000100011001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), multi-fan), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), multi-fan), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000100011001100",
@@ -5439,7 +5439,7 @@
     },
     {
       "pattern": "000100011001101",
-      "recipe": "sum(sum(twin-apex-full, multi-fan), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, multi-fan), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000100011010000",
@@ -6635,7 +6635,7 @@
     },
     {
       "pattern": "000110000000010",
-      "recipe": "sum(sum(indiscrete-blocks-power-pairs, ultrafilter-intervals), long-ray)"
+      "recipe": "sum(sum(generic-intervals, indiscrete-blocks-power-pairs), continuum-cube)"
     },
     {
       "pattern": "000110000000011",
@@ -6651,7 +6651,7 @@
     },
     {
       "pattern": "000110000000110",
-      "recipe": "sum(sum(real-point-pairs, ultrafilter-intervals), long-ray)"
+      "recipe": "sum(sum(generic-intervals, real-point-pairs), continuum-cube)"
     },
     {
       "pattern": "000110000000111",
@@ -6663,15 +6663,15 @@
     },
     {
       "pattern": "000110000001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, multi-fan), staircase-rows), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, multi-fan), staircase-rows), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110000001010",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), long-ray)"
+      "recipe": "sum(sum(shared-sequence-fans, generic-intervals), omitted-label-cube)"
     },
     {
       "pattern": "000110000001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, staircase-rows), franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, staircase-rows), franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110000001100",
@@ -6679,15 +6679,15 @@
     },
     {
       "pattern": "000110000001101",
-      "recipe": "sum(sum(multi-fan, staircase-rows), ultrafilter-intervals)"
+      "recipe": "sum(sum(multi-fan, staircase-rows), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110000001110",
-      "recipe": "sum(ultrafilter-intervals, long-ray)"
+      "recipe": "sum(generic-intervals, omitted-label-cube)"
     },
     {
       "pattern": "000110000001111",
-      "recipe": "sum(sum(staircase-rows, franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(staircase-rows, franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110000010000",
@@ -6859,7 +6859,7 @@
     },
     {
       "pattern": "000110001000010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, real-point-pairs), omega-one), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, real-point-pairs), omega-one), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001000011",
@@ -6875,7 +6875,7 @@
     },
     {
       "pattern": "000110001000110",
-      "recipe": "sum(sum(real-point-pairs, omega-one), ultrafilter-intervals)"
+      "recipe": "sum(sum(real-point-pairs, omega-one), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001000111",
@@ -6887,15 +6887,15 @@
     },
     {
       "pattern": "000110001001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), multi-fan), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), multi-fan), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001001010",
-      "recipe": "sum(sum(shared-sequence-fans, omega-one), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, omega-one), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001001100",
@@ -6903,15 +6903,15 @@
     },
     {
       "pattern": "000110001001101",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), multi-fan), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), multi-fan), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001001110",
-      "recipe": "sum(omega-one, ultrafilter-intervals)"
+      "recipe": "sum(omega-one, rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001001111",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110001010000",
@@ -6987,7 +6987,7 @@
     },
     {
       "pattern": "000110010000010",
-      "recipe": "sum(sum(indiscrete-blocks-power-pairs, torus), ultrafilter-intervals)"
+      "recipe": "sum(sum(indiscrete-blocks-power-pairs, torus), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110010000011",
@@ -7003,7 +7003,7 @@
     },
     {
       "pattern": "000110010000110",
-      "recipe": "sum(sum(real-point-pairs, torus), ultrafilter-intervals)"
+      "recipe": "sum(sum(real-point-pairs, torus), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110010000111",
@@ -7011,35 +7011,35 @@
     },
     {
       "pattern": "000110010001000",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), modified-telophase)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), modified-telophase)"
     },
     {
       "pattern": "000110010001001",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), coherent-fan-times-opc-naturals)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), coherent-fan-times-opc-naturals)"
     },
     {
       "pattern": "000110010001010",
-      "recipe": "sum(sum(shared-sequence-fans, torus), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, torus), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110010001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, gap-grid), franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, gap-grid), franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110010001100",
-      "recipe": "sum(ultrafilter-intervals, modified-telophase)"
+      "recipe": "sum(rational-ultrafilter-levels, modified-telophase)"
     },
     {
       "pattern": "000110010001101",
-      "recipe": "sum(ultrafilter-intervals, coherent-fan-times-opc-naturals)"
+      "recipe": "sum(rational-ultrafilter-levels, coherent-fan-times-opc-naturals)"
     },
     {
       "pattern": "000110010001110",
-      "recipe": "sum(torus, ultrafilter-intervals)"
+      "recipe": "sum(torus, rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110010001111",
-      "recipe": "sum(sum(gap-grid, franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(gap-grid, franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110010010000",
@@ -7211,7 +7211,7 @@
     },
     {
       "pattern": "000110011000010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, real-point-pairs), chevron-cantor-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, generic-intervals), real-point-pairs), compact-franklin-rajagopalan)"
     },
     {
       "pattern": "000110011000011",
@@ -7227,7 +7227,7 @@
     },
     {
       "pattern": "000110011000110",
-      "recipe": "sum(sum(real-point-pairs, chevron-cantor-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, real-point-pairs), compact-franklin-rajagopalan)"
     },
     {
       "pattern": "000110011000111",
@@ -7239,15 +7239,15 @@
     },
     {
       "pattern": "000110011001001",
-      "recipe": "sum(sum(shared-sequence-fans, multi-fan), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, multi-fan), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110011001010",
-      "recipe": "sum(sum(shared-sequence-fans, chevron-cantor-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, chevron-cantor-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110011001011",
-      "recipe": "sum(sum(shared-sequence-fans, franklin-compact), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, franklin-compact), rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110011001100",
@@ -7255,15 +7255,15 @@
     },
     {
       "pattern": "000110011001101",
-      "recipe": "sum(multi-fan, ultrafilter-intervals)"
+      "recipe": "sum(multi-fan, rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110011001110",
-      "recipe": "sum(chevron-cantor-tree, ultrafilter-intervals)"
+      "recipe": "sum(chevron-cantor-tree, rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110011001111",
-      "recipe": "sum(franklin-compact, ultrafilter-intervals)"
+      "recipe": "sum(franklin-compact, rational-ultrafilter-levels)"
     },
     {
       "pattern": "000110011010000",
@@ -7363,7 +7363,7 @@
     },
     {
       "pattern": "000110011101010",
-      "recipe": "sum(sum(sum(sum(shared-sequence-fans, private-extension(indiscrete-double(discrete-naturals))), lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(shared-sequence-fans, private-extension(indiscrete-double(discrete-naturals))), lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "000110011101100",
@@ -7375,7 +7375,7 @@
     },
     {
       "pattern": "000110011101110",
-      "recipe": "sum(sum(sum(private-extension(indiscrete-double(discrete-naturals)), lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(private-extension(indiscrete-double(discrete-naturals)), lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "000110011110000",
@@ -7411,7 +7411,7 @@
     },
     {
       "pattern": "000110011111010",
-      "recipe": "sum(sum(sum(sum(shared-sequence-fans, cofinite-mad-markers), private-extension(indiscrete-double(discrete-naturals))), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(shared-sequence-fans, cofinite-mad-markers), private-extension(indiscrete-double(discrete-naturals))), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "000110011111100",
@@ -7423,7 +7423,7 @@
     },
     {
       "pattern": "000110011111110",
-      "recipe": "sum(sum(sum(cofinite-mad-markers, private-extension(indiscrete-double(discrete-naturals))), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(cofinite-mad-markers, private-extension(indiscrete-double(discrete-naturals))), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "000110100000000",
@@ -17379,7 +17379,7 @@
     },
     {
       "pattern": "001110011101010",
-      "recipe": "sum(sum(sum(sum(shared-sequence-fans, branch-tip-private), private-extension(indiscrete-double(discrete-naturals))), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(shared-sequence-fans, branch-tip-private), private-extension(indiscrete-double(discrete-naturals))), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "001110011101100",
@@ -17391,7 +17391,7 @@
     },
     {
       "pattern": "001110011101110",
-      "recipe": "sum(sum(sum(branch-tip-private, private-extension(indiscrete-double(discrete-naturals))), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(branch-tip-private, private-extension(indiscrete-double(discrete-naturals))), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "001110011110000",
@@ -17427,7 +17427,7 @@
     },
     {
       "pattern": "001110011111010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, private-extension(indiscrete-double(discrete-naturals))), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(shared-sequence-fans, private-extension(indiscrete-double(discrete-naturals))), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "001110011111100",
@@ -17439,7 +17439,7 @@
     },
     {
       "pattern": "001110011111110",
-      "recipe": "sum(sum(private-extension(indiscrete-double(discrete-naturals)), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(private-extension(indiscrete-double(discrete-naturals)), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "001110100000000",
@@ -22411,7 +22411,7 @@
     },
     {
       "pattern": "010010011100010",
-      "recipe": "sum(sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), ray-tip), lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), ray-tip), lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011100100",
@@ -22423,7 +22423,7 @@
     },
     {
       "pattern": "010010011100110",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, ray-tip), lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, ray-tip), lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011101000",
@@ -22435,7 +22435,7 @@
     },
     {
       "pattern": "010010011101010",
-      "recipe": "sum(sum(sum(sum(shared-sequence-fans, ray-tip), lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(shared-sequence-fans, ray-tip), lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011101100",
@@ -22447,7 +22447,7 @@
     },
     {
       "pattern": "010010011101110",
-      "recipe": "sum(sum(sum(ray-tip, lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(ray-tip, lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011110000",
@@ -22459,7 +22459,7 @@
     },
     {
       "pattern": "010010011110010",
-      "recipe": "sum(sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), cofinite-mad-markers), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), cofinite-mad-markers), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011110100",
@@ -22471,7 +22471,7 @@
     },
     {
       "pattern": "010010011110110",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, cofinite-mad-markers), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, cofinite-mad-markers), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011111000",
@@ -22483,7 +22483,7 @@
     },
     {
       "pattern": "010010011111010",
-      "recipe": "sum(sum(sum(sum(shared-sequence-fans, cofinite-mad-markers), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(shared-sequence-fans, cofinite-mad-markers), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010011111100",
@@ -22495,7 +22495,7 @@
     },
     {
       "pattern": "010010011111110",
-      "recipe": "sum(sum(sum(cofinite-mad-markers, ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(cofinite-mad-markers, ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010010100000000",
@@ -27371,7 +27371,7 @@
     },
     {
       "pattern": "010110011100010",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011100100",
@@ -27383,7 +27383,7 @@
     },
     {
       "pattern": "010110011100110",
-      "recipe": "sum(sum(sum(outer-sequence-fans, lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(outer-sequence-fans, lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011101000",
@@ -27395,7 +27395,7 @@
     },
     {
       "pattern": "010110011101010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, lower-mad-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(shared-sequence-fans, lower-mad-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011101100",
@@ -27407,7 +27407,7 @@
     },
     {
       "pattern": "010110011101110",
-      "recipe": "sum(sum(lower-mad-private, chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(lower-mad-private, closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011110000",
@@ -27419,7 +27419,7 @@
     },
     {
       "pattern": "010110011110010",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), cofinite-mad-markers), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), cofinite-mad-markers), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011110100",
@@ -27431,7 +27431,7 @@
     },
     {
       "pattern": "010110011110110",
-      "recipe": "sum(sum(sum(outer-sequence-fans, cofinite-mad-markers), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(outer-sequence-fans, cofinite-mad-markers), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011111000",
@@ -27443,7 +27443,7 @@
     },
     {
       "pattern": "010110011111010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, cofinite-mad-markers), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(shared-sequence-fans, cofinite-mad-markers), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110011111100",
@@ -27455,7 +27455,7 @@
     },
     {
       "pattern": "010110011111110",
-      "recipe": "sum(sum(cofinite-mad-markers, chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(cofinite-mad-markers, closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "010110100000000",
@@ -32331,7 +32331,7 @@
     },
     {
       "pattern": "011010011100010",
-      "recipe": "sum(sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), branch-tip-private), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), branch-tip-private), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011100100",
@@ -32343,7 +32343,7 @@
     },
     {
       "pattern": "011010011100110",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, branch-tip-private), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, branch-tip-private), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011101000",
@@ -32355,7 +32355,7 @@
     },
     {
       "pattern": "011010011101010",
-      "recipe": "sum(sum(sum(sum(shared-sequence-fans, branch-tip-private), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(shared-sequence-fans, branch-tip-private), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011101100",
@@ -32367,7 +32367,7 @@
     },
     {
       "pattern": "011010011101110",
-      "recipe": "sum(sum(sum(branch-tip-private, ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(branch-tip-private, ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011110000",
@@ -32379,7 +32379,7 @@
     },
     {
       "pattern": "011010011110010",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011110100",
@@ -32391,7 +32391,7 @@
     },
     {
       "pattern": "011010011110110",
-      "recipe": "sum(sum(sum(outer-sequence-fans, ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(outer-sequence-fans, ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011111000",
@@ -32403,7 +32403,7 @@
     },
     {
       "pattern": "011010011111010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, ray-tip), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(shared-sequence-fans, ray-tip), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010011111100",
@@ -32415,7 +32415,7 @@
     },
     {
       "pattern": "011010011111110",
-      "recipe": "sum(sum(ray-tip, chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(ray-tip, closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011010100000000",
@@ -32547,7 +32547,7 @@
     },
     {
       "pattern": "011010100100000",
-      "recipe": "sum(sum(sum(outer-sequence-fans, multi-fan), hg-sum-f6e7f96d0c), size-threshold-faces)"
+      "recipe": "sum(sum(sum(outer-sequence-fans, multi-fan), size-threshold-faces), hg-sum-f6e7f96d0c)"
     },
     {
       "pattern": "011010100100001",
@@ -32571,7 +32571,7 @@
     },
     {
       "pattern": "011010100101000",
-      "recipe": "sum(sum(multi-fan, hg-sum-f6e7f96d0c), size-threshold-faces)"
+      "recipe": "sum(sum(multi-fan, size-threshold-faces), hg-sum-f6e7f96d0c)"
     },
     {
       "pattern": "011010100101001",
@@ -37387,7 +37387,7 @@
     },
     {
       "pattern": "011110011100010",
-      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), branch-tip-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(sum(outer-sequence-fans, shared-sequence-fans), branch-tip-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011100100",
@@ -37399,7 +37399,7 @@
     },
     {
       "pattern": "011110011100110",
-      "recipe": "sum(sum(sum(outer-sequence-fans, branch-tip-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(outer-sequence-fans, branch-tip-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011101000",
@@ -37411,7 +37411,7 @@
     },
     {
       "pattern": "011110011101010",
-      "recipe": "sum(sum(sum(shared-sequence-fans, branch-tip-private), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(shared-sequence-fans, branch-tip-private), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011101100",
@@ -37423,7 +37423,7 @@
     },
     {
       "pattern": "011110011101110",
-      "recipe": "sum(sum(branch-tip-private, chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(branch-tip-private, closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011110000",
@@ -37435,7 +37435,7 @@
     },
     {
       "pattern": "011110011110010",
-      "recipe": "sum(sum(sum(outer-sequence-fans, shared-sequence-fans), chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(sum(outer-sequence-fans, shared-sequence-fans), closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011110100",
@@ -37447,7 +37447,7 @@
     },
     {
       "pattern": "011110011110110",
-      "recipe": "sum(sum(outer-sequence-fans, chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(outer-sequence-fans, closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011111000",
@@ -37459,7 +37459,7 @@
     },
     {
       "pattern": "011110011111010",
-      "recipe": "sum(sum(shared-sequence-fans, chevron-cantor-tree), closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(sum(shared-sequence-fans, closed-extension(hofmann-lawson-space)), chevron-cantor-tree)"
     },
     {
       "pattern": "011110011111100",
@@ -37471,7 +37471,7 @@
     },
     {
       "pattern": "011110011111110",
-      "recipe": "sum(chevron-cantor-tree, closed-extension(hofmann-lawson-space))"
+      "recipe": "sum(closed-extension(hofmann-lawson-space), chevron-cantor-tree)"
     },
     {
       "pattern": "011110100000000",
@@ -40075,11 +40075,11 @@
     },
     {
       "pattern": "100000000000010",
-      "recipe": "sum(sum(incidence-star, ultrafilter-intervals), indiscrete-blocks-power-omega-one)"
+      "recipe": "sum(sum(incidence-star, rational-ultrafilter-levels), indiscrete-blocks-power-omega-one)"
     },
     {
       "pattern": "100000000000011",
-      "recipe": "sum(sum(incidence-star, indiscrete-blocks-power-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(incidence-star, indiscrete-blocks-power-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000000000100",
@@ -40091,11 +40091,11 @@
     },
     {
       "pattern": "100000000000110",
-      "recipe": "sum(sum(incidence-star, ultrafilter-intervals), indiscrete-blocks-continuum-reals)"
+      "recipe": "sum(sum(incidence-star, rational-ultrafilter-levels), indiscrete-blocks-continuum-reals)"
     },
     {
       "pattern": "100000000000111",
-      "recipe": "sum(sum(incidence-star, ultrafilter-intervals), doubled-discrete-reals)"
+      "recipe": "sum(sum(incidence-star, rational-ultrafilter-levels), doubled-discrete-reals)"
     },
     {
       "pattern": "100000000001000",
@@ -40103,7 +40103,7 @@
     },
     {
       "pattern": "100000000001001",
-      "recipe": "sum(ultrafilter-intervals, katetov-golomb-sheets)"
+      "recipe": "sum(rational-ultrafilter-levels, katetov-golomb-sheets)"
     },
     {
       "pattern": "100000000001010",
@@ -40111,7 +40111,7 @@
     },
     {
       "pattern": "100000000001011",
-      "recipe": "sum(sum(either-or, large-upper-faces), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, large-upper-faces), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000000001100",
@@ -40119,15 +40119,15 @@
     },
     {
       "pattern": "100000000001101",
-      "recipe": "sum(sum(either-or, cone-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, cone-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000000001110",
-      "recipe": "sum(sum(chen-dcpo, incidence-star), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, upper-faces), stone-cech-omega-one)"
     },
     {
       "pattern": "100000000001111",
-      "recipe": "sum(sum(either-or, ultrafilter-intervals), upper-faces)"
+      "recipe": "sum(sum(either-or, rational-ultrafilter-levels), upper-faces)"
     },
     {
       "pattern": "100000000010000",
@@ -40223,7 +40223,7 @@
     },
     {
       "pattern": "100000001000011",
-      "recipe": "sum(sum(either-or, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, discrete-supercontinuum), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000001000100",
@@ -40239,7 +40239,7 @@
     },
     {
       "pattern": "100000001000111",
-      "recipe": "sum(sum(either-or, discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, discrete-reals), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000001001000",
@@ -40247,7 +40247,7 @@
     },
     {
       "pattern": "100000001001001",
-      "recipe": "sum(ultrafilter-intervals, fortissimo-two-to-c)"
+      "recipe": "sum(rational-ultrafilter-pairs, fortissimo-two-to-c)"
     },
     {
       "pattern": "100000001001010",
@@ -40255,7 +40255,7 @@
     },
     {
       "pattern": "100000001001011",
-      "recipe": "sum(sum(shared-sequence-fans, incidence-star), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, incidence-star), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000001001100",
@@ -40263,7 +40263,7 @@
     },
     {
       "pattern": "100000001001101",
-      "recipe": "sum(ultrafilter-intervals, fortissimo-square)"
+      "recipe": "sum(rational-ultrafilter-pairs, fortissimo-square)"
     },
     {
       "pattern": "100000001001110",
@@ -40271,7 +40271,7 @@
     },
     {
       "pattern": "100000001001111",
-      "recipe": "sum(incidence-star, ultrafilter-intervals)"
+      "recipe": "sum(incidence-star, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000001010000",
@@ -40311,7 +40311,7 @@
     },
     {
       "pattern": "100000010000001",
-      "recipe": "sum(ultrafilter-intervals, finite-records)"
+      "recipe": "sum(rational-ultrafilter-levels, finite-records)"
     },
     {
       "pattern": "100000010000100",
@@ -40319,7 +40319,7 @@
     },
     {
       "pattern": "100000010000101",
-      "recipe": "sum(sum(twin-apex-full, ultrafilter-intervals), uncountably-many-copies-of-cofinite-refinement-gap-grid)"
+      "recipe": "sum(sum(twin-apex-full, rational-ultrafilter-levels), uncountably-many-copies-of-cofinite-refinement-gap-grid)"
     },
     {
       "pattern": "100000010001000",
@@ -40327,7 +40327,7 @@
     },
     {
       "pattern": "100000010001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), cone-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), cone-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000010001100",
@@ -40335,7 +40335,7 @@
     },
     {
       "pattern": "100000010001101",
-      "recipe": "sum(sum(twin-apex-full, cone-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, cone-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000010010000",
@@ -40371,7 +40371,7 @@
     },
     {
       "pattern": "100000010101000",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), cofinite-baire), rational-ultrafilter-pairs)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), rational-ultrafilter-pairs), cofinite-baire)"
     },
     {
       "pattern": "100000010101001",
@@ -40379,7 +40379,7 @@
     },
     {
       "pattern": "100000010101100",
-      "recipe": "sum(sum(twin-apex-full, cofinite-baire), rational-ultrafilter-pairs)"
+      "recipe": "sum(sum(twin-apex-full, rational-ultrafilter-pairs), cofinite-baire)"
     },
     {
       "pattern": "100000010101101",
@@ -40407,7 +40407,7 @@
     },
     {
       "pattern": "100000011000001",
-      "recipe": "sum(fence-fan, ultrafilter-intervals)"
+      "recipe": "sum(fence-fan, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000011000100",
@@ -40415,7 +40415,7 @@
     },
     {
       "pattern": "100000011000101",
-      "recipe": "sum(sum(twin-apex-full, discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, discrete-reals), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000011001000",
@@ -40423,7 +40423,7 @@
     },
     {
       "pattern": "100000011001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), ray-tip), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), ray-tip), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000011001100",
@@ -40431,7 +40431,7 @@
     },
     {
       "pattern": "100000011001101",
-      "recipe": "sum(sum(twin-apex-full, ray-tip), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, ray-tip), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100000011010000",
@@ -41515,11 +41515,11 @@
     },
     {
       "pattern": "100010000000010",
-      "recipe": "sum(sum(cofinite-reals, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, discrete-supercontinuum), omega-one-succ-scott)"
     },
     {
       "pattern": "100010000000011",
-      "recipe": "sum(sum(large-upper-faces, discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, noetherian-mad), discrete-supercontinuum)"
     },
     {
       "pattern": "100010000000100",
@@ -41531,7 +41531,7 @@
     },
     {
       "pattern": "100010000000110",
-      "recipe": "sum(sum(discrete-reals, cofinite-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, discrete-reals), omega-one-succ-scott)"
     },
     {
       "pattern": "100010000000111",
@@ -41543,15 +41543,15 @@
     },
     {
       "pattern": "100010000001001",
-      "recipe": "sum(ultrafilter-intervals, finite-orientations)"
+      "recipe": "sum(rational-ultrafilter-levels, finite-orientations)"
     },
     {
       "pattern": "100010000001010",
-      "recipe": "sum(sum(large-upper-faces, chen-dcpo), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, large-upper-faces), luzin-ultrafilters)"
     },
     {
       "pattern": "100010000001011",
-      "recipe": "sum(large-upper-faces, ultrafilter-intervals)"
+      "recipe": "sum(large-upper-faces, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010000001100",
@@ -41559,15 +41559,15 @@
     },
     {
       "pattern": "100010000001101",
-      "recipe": "sum(ultrafilter-intervals, rigid-tree-layer)"
+      "recipe": "sum(rational-ultrafilter-levels, rigid-tree-layer)"
     },
     {
       "pattern": "100010000001110",
-      "recipe": "sum(ultrafilter-intervals, countably-many-copies-of-cofinite-reals)"
+      "recipe": "sum(rational-ultrafilter-levels, countably-many-copies-of-cofinite-reals)"
     },
     {
       "pattern": "100010000001111",
-      "recipe": "sum(sum(ray-tip, staircase-rows), ultrafilter-intervals)"
+      "recipe": "sum(sum(ray-tip, staircase-rows), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010000010000",
@@ -41635,7 +41635,7 @@
     },
     {
       "pattern": "100010000101100",
-      "recipe": "sum(sum(staircase-rows, cofinite-baire), rational-ultrafilter-pairs)"
+      "recipe": "sum(sum(staircase-rows, rational-ultrafilter-pairs), cofinite-baire)"
     },
     {
       "pattern": "100010000101101",
@@ -41679,7 +41679,7 @@
     },
     {
       "pattern": "100010001000011",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), discrete-supercontinuum), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010001000100",
@@ -41695,7 +41695,7 @@
     },
     {
       "pattern": "100010001000111",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), discrete-reals), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010001001000",
@@ -41703,7 +41703,7 @@
     },
     {
       "pattern": "100010001001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), ultrafilter-intervals), kirch-private)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), kirch-private), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010001001010",
@@ -41711,7 +41711,7 @@
     },
     {
       "pattern": "100010001001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), ray-tip), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), ray-tip), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010001001100",
@@ -41719,7 +41719,7 @@
     },
     {
       "pattern": "100010001001101",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals), kirch-private)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), kirch-private), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010001001110",
@@ -41727,7 +41727,7 @@
     },
     {
       "pattern": "100010001001111",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ray-tip), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), ray-tip), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010001010000",
@@ -41767,15 +41767,15 @@
     },
     {
       "pattern": "100010010000001",
-      "recipe": "sum(sum(discrete-supercontinuum, cone-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(discrete-supercontinuum, cone-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010000010",
-      "recipe": "sum(sum(chen-dcpo, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(chen-dcpo, discrete-supercontinuum), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010000011",
-      "recipe": "sum(sum(gap-grid, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(gap-grid, discrete-supercontinuum), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010000100",
@@ -41783,15 +41783,15 @@
     },
     {
       "pattern": "100010010000101",
-      "recipe": "sum(sum(discrete-reals, cone-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(discrete-reals, cone-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010000110",
-      "recipe": "sum(sum(discrete-reals, chen-dcpo), ultrafilter-intervals)"
+      "recipe": "sum(sum(discrete-reals, chen-dcpo), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010000111",
-      "recipe": "sum(ultrafilter-intervals, uncountably-many-copies-of-cofinite-refinement-gap-grid)"
+      "recipe": "sum(rational-ultrafilter-levels, uncountably-many-copies-of-cofinite-refinement-gap-grid)"
     },
     {
       "pattern": "100010010001000",
@@ -41799,15 +41799,15 @@
     },
     {
       "pattern": "100010010001001",
-      "recipe": "sum(sum(shared-sequence-fans, cone-tree), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, cone-tree), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010001010",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), countably-many-copies-of-cofinite-point-cantor-set)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), countably-many-copies-of-cofinite-point-cantor-set)"
     },
     {
       "pattern": "100010010001011",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), upper-faces)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), upper-faces)"
     },
     {
       "pattern": "100010010001100",
@@ -41815,15 +41815,15 @@
     },
     {
       "pattern": "100010010001101",
-      "recipe": "sum(cone-tree, ultrafilter-intervals)"
+      "recipe": "sum(cone-tree, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010010001110",
-      "recipe": "sum(ultrafilter-intervals, countably-many-copies-of-cofinite-point-cantor-set)"
+      "recipe": "sum(rational-ultrafilter-levels, countably-many-copies-of-cofinite-point-cantor-set)"
     },
     {
       "pattern": "100010010001111",
-      "recipe": "sum(ultrafilter-intervals, upper-faces)"
+      "recipe": "sum(rational-ultrafilter-levels, upper-faces)"
     },
     {
       "pattern": "100010010010000",
@@ -41883,7 +41883,7 @@
     },
     {
       "pattern": "100010010101000",
-      "recipe": "sum(sum(shared-sequence-fans, cofinite-baire), rational-ultrafilter-pairs)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-pairs), cofinite-baire)"
     },
     {
       "pattern": "100010010101001",
@@ -41891,7 +41891,7 @@
     },
     {
       "pattern": "100010010101100",
-      "recipe": "sum(cofinite-baire, rational-ultrafilter-pairs)"
+      "recipe": "sum(rational-ultrafilter-pairs, cofinite-baire)"
     },
     {
       "pattern": "100010010101101",
@@ -41927,7 +41927,7 @@
     },
     {
       "pattern": "100010011000001",
-      "recipe": "sum(sum(twin-apex, discrete-supercontinuum), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, discrete-supercontinuum), ultrafilter-faces)"
     },
     {
       "pattern": "100010011000010",
@@ -41935,7 +41935,7 @@
     },
     {
       "pattern": "100010011000011",
-      "recipe": "sum(discrete-supercontinuum, ultrafilter-intervals)"
+      "recipe": "sum(discrete-supercontinuum, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010011000100",
@@ -41943,7 +41943,7 @@
     },
     {
       "pattern": "100010011000101",
-      "recipe": "sum(sum(twin-apex, discrete-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, discrete-reals), ultrafilter-faces)"
     },
     {
       "pattern": "100010011000110",
@@ -41951,7 +41951,7 @@
     },
     {
       "pattern": "100010011000111",
-      "recipe": "sum(discrete-reals, ultrafilter-intervals)"
+      "recipe": "sum(discrete-reals, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010011001000",
@@ -41959,7 +41959,7 @@
     },
     {
       "pattern": "100010011001001",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), kirch-private)"
+      "recipe": "sum(sum(shared-sequence-fans, kirch-private), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010011001010",
@@ -41967,7 +41967,7 @@
     },
     {
       "pattern": "100010011001011",
-      "recipe": "sum(sum(shared-sequence-fans, ray-tip), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, ray-tip), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010011001100",
@@ -41975,7 +41975,7 @@
     },
     {
       "pattern": "100010011001101",
-      "recipe": "sum(ultrafilter-intervals, kirch-private)"
+      "recipe": "sum(kirch-private, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010011001110",
@@ -41983,7 +41983,7 @@
     },
     {
       "pattern": "100010011001111",
-      "recipe": "sum(ray-tip, ultrafilter-intervals)"
+      "recipe": "sum(ray-tip, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100010011010000",
@@ -44311,7 +44311,7 @@
     },
     {
       "pattern": "100100000000011",
-      "recipe": "sum(sum(either-or, indiscrete-blocks-power-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, indiscrete-blocks-power-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100000000100",
@@ -44327,7 +44327,7 @@
     },
     {
       "pattern": "100100000000111",
-      "recipe": "sum(sum(either-or, ultrafilter-intervals), doubled-discrete-reals)"
+      "recipe": "sum(sum(either-or, rational-ultrafilter-levels), doubled-discrete-reals)"
     },
     {
       "pattern": "100100000001000",
@@ -44335,7 +44335,7 @@
     },
     {
       "pattern": "100100000001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), ultrafilter-intervals), sober-rows)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), rational-ultrafilter-levels), sober-rows)"
     },
     {
       "pattern": "100100000001010",
@@ -44343,7 +44343,7 @@
     },
     {
       "pattern": "100100000001011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), gap-grid), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), gap-grid), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100000001100",
@@ -44351,15 +44351,15 @@
     },
     {
       "pattern": "100100000001101",
-      "recipe": "sum(sum(either-or, ultrafilter-intervals), sober-rows)"
+      "recipe": "sum(sum(either-or, rational-ultrafilter-levels), sober-rows)"
     },
     {
       "pattern": "100100000001110",
-      "recipe": "sum(sum(either-or, chen-dcpo), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, gap-grid), stone-cech-omega-one)"
     },
     {
       "pattern": "100100000001111",
-      "recipe": "sum(sum(either-or, gap-grid), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, gap-grid), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100000010000",
@@ -44455,7 +44455,7 @@
     },
     {
       "pattern": "100100001000011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100001000100",
@@ -44471,7 +44471,7 @@
     },
     {
       "pattern": "100100001000111",
-      "recipe": "sum(sum(either-or, real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100001001000",
@@ -44479,7 +44479,7 @@
     },
     {
       "pattern": "100100001001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), twin-apex), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, either-or), twin-apex), rational-ultrafilter-pairs)"
     },
     {
       "pattern": "100100001001010",
@@ -44487,7 +44487,7 @@
     },
     {
       "pattern": "100100001001011",
-      "recipe": "sum(sum(shared-sequence-fans, either-or), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, either-or), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100001001100",
@@ -44495,7 +44495,7 @@
     },
     {
       "pattern": "100100001001101",
-      "recipe": "sum(sum(either-or, twin-apex), ultrafilter-intervals)"
+      "recipe": "sum(sum(either-or, twin-apex), rational-ultrafilter-pairs)"
     },
     {
       "pattern": "100100001001110",
@@ -44503,7 +44503,7 @@
     },
     {
       "pattern": "100100001001111",
-      "recipe": "sum(either-or, ultrafilter-intervals)"
+      "recipe": "sum(either-or, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100001010000",
@@ -44543,7 +44543,7 @@
     },
     {
       "pattern": "100100010000001",
-      "recipe": "sum(sum(twin-apex-full, indiscrete-blocks-power-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, indiscrete-blocks-power-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100010000100",
@@ -44551,7 +44551,7 @@
     },
     {
       "pattern": "100100010000101",
-      "recipe": "sum(sum(twin-apex-full, ultrafilter-intervals), doubled-discrete-reals)"
+      "recipe": "sum(sum(twin-apex-full, rational-ultrafilter-levels), doubled-discrete-reals)"
     },
     {
       "pattern": "100100010001000",
@@ -44559,7 +44559,7 @@
     },
     {
       "pattern": "100100010001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), gap-grid), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), gap-grid), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100010001100",
@@ -44567,7 +44567,7 @@
     },
     {
       "pattern": "100100010001101",
-      "recipe": "sum(sum(twin-apex-full, gap-grid), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, gap-grid), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100010010000",
@@ -44639,7 +44639,7 @@
     },
     {
       "pattern": "100100011000001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex-full), real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100011000100",
@@ -44647,7 +44647,7 @@
     },
     {
       "pattern": "100100011000101",
-      "recipe": "sum(sum(twin-apex-full, real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex-full, real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100011001000",
@@ -44655,7 +44655,7 @@
     },
     {
       "pattern": "100100011001001",
-      "recipe": "sum(sum(shared-sequence-fans, twin-apex-full), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, twin-apex-full), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100011001100",
@@ -44663,7 +44663,7 @@
     },
     {
       "pattern": "100100011001101",
-      "recipe": "sum(twin-apex-full, ultrafilter-intervals)"
+      "recipe": "sum(twin-apex-full, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100100011010000",
@@ -45747,7 +45747,7 @@
     },
     {
       "pattern": "100110000000010",
-      "recipe": "sum(sum(real-point-pairs, opposite-ordinal-product), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, noetherian-mad), indiscrete-blocks-power-omega-one)"
     },
     {
       "pattern": "100110000000011",
@@ -45763,7 +45763,7 @@
     },
     {
       "pattern": "100110000000110",
-      "recipe": "sum(sum(real-point-pairs, cofinite-reals), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, real-point-pairs), omega-one-succ-scott)"
     },
     {
       "pattern": "100110000000111",
@@ -45775,15 +45775,15 @@
     },
     {
       "pattern": "100110000001001",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), compact-ultrafilter-topology)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), compact-ultrafilter-topology)"
     },
     {
       "pattern": "100110000001010",
-      "recipe": "sum(opposite-ordinal-product, ultrafilter-intervals)"
+      "recipe": "sum(opposite-ordinal-product, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110000001011",
-      "recipe": "sum(sum(shared-sequence-fans, staircase-rows), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, staircase-rows), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110000001100",
@@ -45791,15 +45791,15 @@
     },
     {
       "pattern": "100110000001101",
-      "recipe": "sum(ultrafilter-intervals, compact-ultrafilter-topology)"
+      "recipe": "sum(rational-ultrafilter-levels, compact-ultrafilter-topology)"
     },
     {
       "pattern": "100110000001110",
-      "recipe": "sum(cofinite-reals, ultrafilter-intervals)"
+      "recipe": "sum(cofinite-reals, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110000001111",
-      "recipe": "sum(staircase-rows, ultrafilter-intervals)"
+      "recipe": "sum(staircase-rows, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110000010000",
@@ -45911,7 +45911,7 @@
     },
     {
       "pattern": "100110001000011",
-      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110001000100",
@@ -45927,7 +45927,7 @@
     },
     {
       "pattern": "100110001000111",
-      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(finite-support-extension(all-sequence-tips), real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110001001000",
@@ -45935,7 +45935,7 @@
     },
     {
       "pattern": "100110001001001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex), finite-support-extension(all-sequence-tips)), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex), finite-support-extension(all-sequence-tips)), rational-ultrafilter-pairs)"
     },
     {
       "pattern": "100110001001010",
@@ -45943,7 +45943,7 @@
     },
     {
       "pattern": "100110001001011",
-      "recipe": "sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, finite-support-extension(all-sequence-tips)), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110001001100",
@@ -45951,7 +45951,7 @@
     },
     {
       "pattern": "100110001001101",
-      "recipe": "sum(sum(twin-apex, finite-support-extension(all-sequence-tips)), ultrafilter-intervals)"
+      "recipe": "sum(sum(twin-apex, finite-support-extension(all-sequence-tips)), rational-ultrafilter-pairs)"
     },
     {
       "pattern": "100110001001110",
@@ -45959,7 +45959,7 @@
     },
     {
       "pattern": "100110001001111",
-      "recipe": "sum(finite-support-extension(all-sequence-tips), ultrafilter-intervals)"
+      "recipe": "sum(finite-support-extension(all-sequence-tips), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110001010000",
@@ -45999,15 +45999,15 @@
     },
     {
       "pattern": "100110010000001",
-      "recipe": "sum(sum(twin-apex, indiscrete-blocks-power-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, indiscrete-blocks-power-pairs), ultrafilter-faces)"
     },
     {
       "pattern": "100110010000010",
-      "recipe": "sum(ultrafilter-intervals, indiscrete-blocks-power-omega-one)"
+      "recipe": "sum(rational-ultrafilter-levels, indiscrete-blocks-power-omega-one)"
     },
     {
       "pattern": "100110010000011",
-      "recipe": "sum(indiscrete-blocks-power-pairs, ultrafilter-intervals)"
+      "recipe": "sum(indiscrete-blocks-power-pairs, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110010000100",
@@ -46015,47 +46015,47 @@
     },
     {
       "pattern": "100110010000101",
-      "recipe": "sum(sum(real-point-pairs, ultrafilter-intervals), sober-rows)"
+      "recipe": "sum(sum(real-point-pairs, rational-ultrafilter-levels), sober-rows)"
     },
     {
       "pattern": "100110010000110",
-      "recipe": "sum(ultrafilter-intervals, indiscrete-blocks-continuum-reals)"
+      "recipe": "sum(rational-ultrafilter-levels, indiscrete-blocks-continuum-reals)"
     },
     {
       "pattern": "100110010000111",
-      "recipe": "sum(ultrafilter-intervals, doubled-discrete-reals)"
+      "recipe": "sum(rational-ultrafilter-levels, doubled-discrete-reals)"
     },
     {
       "pattern": "100110010001000",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), hg-sum-f6e7f96d0c)"
+      "recipe": "sum(sum(shared-sequence-fans, cofinite-sum-left-rays), stone-cech-naturals)"
     },
     {
       "pattern": "100110010001001",
-      "recipe": "sum(sum(shared-sequence-fans, ultrafilter-intervals), sober-rows)"
+      "recipe": "sum(sum(shared-sequence-fans, rational-ultrafilter-levels), sober-rows)"
     },
     {
       "pattern": "100110010001010",
-      "recipe": "sum(sum(shared-sequence-fans, chen-dcpo), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, chen-dcpo), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110010001011",
-      "recipe": "sum(sum(shared-sequence-fans, gap-grid), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, gap-grid), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110010001100",
-      "recipe": "sum(ultrafilter-intervals, hg-sum-f6e7f96d0c)"
+      "recipe": "sum(cofinite-sum-left-rays, stone-cech-naturals)"
     },
     {
       "pattern": "100110010001101",
-      "recipe": "sum(ultrafilter-intervals, sober-rows)"
+      "recipe": "sum(rational-ultrafilter-levels, sober-rows)"
     },
     {
       "pattern": "100110010001110",
-      "recipe": "sum(chen-dcpo, ultrafilter-intervals)"
+      "recipe": "sum(chen-dcpo, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110010001111",
-      "recipe": "sum(gap-grid, ultrafilter-intervals)"
+      "recipe": "sum(gap-grid, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110010010000",
@@ -46159,7 +46159,7 @@
     },
     {
       "pattern": "100110011000001",
-      "recipe": "sum(sum(sum(shared-sequence-fans, twin-apex), real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(sum(shared-sequence-fans, generic-intervals), real-point-pairs), ultrafilter-faces)"
     },
     {
       "pattern": "100110011000010",
@@ -46167,7 +46167,7 @@
     },
     {
       "pattern": "100110011000011",
-      "recipe": "sum(sum(shared-sequence-fans, real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, real-point-pairs), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110011000100",
@@ -46175,7 +46175,7 @@
     },
     {
       "pattern": "100110011000101",
-      "recipe": "sum(sum(twin-apex, real-point-pairs), ultrafilter-intervals)"
+      "recipe": "sum(sum(generic-intervals, real-point-pairs), ultrafilter-faces)"
     },
     {
       "pattern": "100110011000110",
@@ -46183,7 +46183,7 @@
     },
     {
       "pattern": "100110011000111",
-      "recipe": "sum(real-point-pairs, ultrafilter-intervals)"
+      "recipe": "sum(real-point-pairs, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110011001000",
@@ -46191,7 +46191,7 @@
     },
     {
       "pattern": "100110011001001",
-      "recipe": "sum(sum(shared-sequence-fans, twin-apex), ultrafilter-intervals)"
+      "recipe": "sum(sum(shared-sequence-fans, twin-apex), rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110011001010",
@@ -46199,7 +46199,7 @@
     },
     {
       "pattern": "100110011001011",
-      "recipe": "sum(shared-sequence-fans, ultrafilter-intervals)"
+      "recipe": "sum(shared-sequence-fans, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110011001100",
@@ -46207,7 +46207,7 @@
     },
     {
       "pattern": "100110011001101",
-      "recipe": "sum(twin-apex, ultrafilter-intervals)"
+      "recipe": "sum(twin-apex, rational-ultrafilter-levels)"
     },
     {
       "pattern": "100110011001110",
@@ -46215,7 +46215,7 @@
     },
     {
       "pattern": "100110011001111",
-      "recipe": "ultrafilter-intervals"
+      "recipe": "rational-ultrafilter-levels"
     },
     {
       "pattern": "100110011010000",
@@ -49843,7 +49843,7 @@
     },
     {
       "pattern": "101010000100000",
-      "recipe": "sum(sum(discrete-reals, hg-sum-f6e7f96d0c), size-threshold-faces)"
+      "recipe": "sum(sum(discrete-reals, size-threshold-faces), hg-sum-f6e7f96d0c)"
     },
     {
       "pattern": "101010000100001",
@@ -62035,7 +62035,7 @@
     },
     {
       "pattern": "111010100100000",
-      "recipe": "sum(sum(outer-sequence-fans, hg-sum-f6e7f96d0c), size-threshold-faces)"
+      "recipe": "sum(sum(outer-sequence-fans, size-threshold-faces), hg-sum-f6e7f96d0c)"
     },
     {
       "pattern": "111010100100001",
@@ -62059,7 +62059,7 @@
     },
     {
       "pattern": "111010100101000",
-      "recipe": "sum(hg-sum-f6e7f96d0c, size-threshold-faces)"
+      "recipe": "sum(size-threshold-faces, hg-sum-f6e7f96d0c)"
     },
     {
       "pattern": "111010100101001",

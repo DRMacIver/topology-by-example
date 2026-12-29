@@ -5,8 +5,8 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
-  type: TopologyByExample.UltrafilterLevels.Space
-  module: TopologyByExample.Spaces.UltrafilterLevels
+  type: TopologyByExample.RationalUltrafilterLevels.Space
+  module: TopologyByExample.Spaces.RationalUltrafilterLevels
 forms:
   subject: the space of rational interval levels over βℕ
 ---

@@ -802,7 +802,7 @@ For definitions, examples and queries see the [guide to the properties](../notes
   in F-spaces. `NetworkPointClosures` gives a criterion for countable
   metacompactness, and `FeebleFiniteNeighbourhoods` treats regular open sets.
   `Spaces/UltrafilterPairs`, `UltrafilterPairExamples` and
-  `UltrafilterLevels` give examples with dense isolated points.
+  `RationalUltrafilterLevels` give examples with dense isolated points.
 * `Theorems/PseudonormalKNetworks` separates closed discrete sets
   by means of k-networks. `SigmaDiscreteBumps`, `ClopenNeighbourhoods`,
   `ClopenClosedPoints`, `CountableClopenBumps`, `CompactClopenBumps` and

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.PrivateExtension
+public import TopologyByExample.Operators.ExtensionGames
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.ArtinianProductClosed
 
@@ -27,12 +27,6 @@ open Set Topology
 namespace TopologyByExample.PrivateExtension
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- Each point specializes to the base point in its fibre. -/
-theorem specializes_base (p : PrivateExtension X) : p ⤳ base (proj p) := by
-  cases p with
-  | base x => exact specializes_refl _
-  | leaf x i => exact specializes_iff_forall_open.mpr fun _ ho hx ↦ ho.2 x hx i
 
 /-- Pseudonormality is preserved and reflected. -/
 theorem pseudonormal_iff : PseudonormalSpace (PrivateExtension X) ↔ PseudonormalSpace X := by

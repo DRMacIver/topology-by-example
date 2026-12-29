@@ -2,7 +2,7 @@
 name: Open sets and their traces on the isolated naturals
 order: 1
 status: lean
-lean: TopologyByExample.UltrafilterLevels.closure_eq
+lean: TopologyByExample.RationalUltrafilterLevels.closure_eq
 ---
 ## Statement
 

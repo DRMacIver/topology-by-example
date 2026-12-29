@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.UltrafilterLevels.not_functionallyCountable
+lean: TopologyByExample.RationalUltrafilterLevels.not_functionallyCountable
 ---
 The [continuous surjection](index.md) onto $\beta\mathbb N$ would
 transfer functional countability to $\beta\mathbb N$, by composition

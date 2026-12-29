@@ -99,7 +99,7 @@ and hence the [projective Rothberger property](../theorems/projectively-gamma-im
 
 [The generic interval space](../spaces/generic-intervals/index.md)
 is core-compact and σ-discrete, yet it has points with no σ-compact
-neighbourhood. The [interval levels over ultrafilters](../spaces/ultrafilter-intervals/index.md)
+neighbourhood. The [interval levels over ultrafilters](../spaces/rational-ultrafilter-levels/index.md)
 show why local σ-compactness matters in the last implication. They give
 a basically disconnected, core-compact, σ-discrete star-Lindelöf space
 which is not projectively Rothberger.

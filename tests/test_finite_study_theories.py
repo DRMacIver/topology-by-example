@@ -244,7 +244,7 @@ def test_isolated_points_and_local_compactness(real_content):
         bit = 1 << study.properties.index(prop)
         assert all((x ^ bit) in allowed for x in allowed)
     for name, pattern in [
-        ("ultrafilter-intervals", "100110011001111"),
+        ("rational-ultrafilter-levels", "100110011001111"),
         ("generic-intervals", "111110111011111"),
         ("finite-support-extension(all-sequence-tips)", "111111101011111"),
     ]:

@@ -1,7 +1,7 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.UltrafilterLevels.quasiHClosed
+lean: TopologyByExample.RationalUltrafilterLevels.quasiHClosed
 ---
 For an open cover $\mathcal U$, the clopen sets
 $\widehat{D(U)}$ for $U\in\mathcal U$ cover $\beta\mathbb N$.

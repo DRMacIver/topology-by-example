@@ -1,7 +1,7 @@
 ---
 value: false
 status: lean
-lean: TopologyByExample.UltrafilterLevels.not_hasClosedPoint
+lean: TopologyByExample.RationalUltrafilterLevels.not_hasClosedPoint
 ---
 Every neighbourhood of $(\hat n,(0,1))$ contains $d_n$, so
 $\{d_n\}$ is not closed. Given $x=(p,(a,b))$, choose rationals
