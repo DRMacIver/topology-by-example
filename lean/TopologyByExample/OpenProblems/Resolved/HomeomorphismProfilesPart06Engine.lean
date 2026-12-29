@@ -14,6 +14,7 @@ public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Permutation
 import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
+public import TopologyByExample.OpenProblems.Resolved.Helpers.ContactTriples
 
 /-!
 # `TopologyByExample.OpenProblems.Resolved.HomeomorphismProfilesPart06Engine`
@@ -23,7 +24,8 @@ Bi-invariant 3-hypergraph contact engine and shared combinatorial helpers for
 
 This file was written by Antigravity (Google's Gemini 4 Neon) working under the direction of
 Evgenii Pavlov, and refactored for parallel compilation by Antigravity (Google's AI model)
-working under the direction of David R. MacIver.
+working under the direction of David R. MacIver. The color rules were factored out by
+Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 noncomputable section
@@ -43,95 +45,16 @@ public theorem if_true_of {p : Prop} [Decidable p] {α : Type*} {a b : α} (h : 
 public theorem if_false_of {p : Prop} [Decidable p] {α : Type*} {a b : α} (h : ¬p) :
     (if p then a else b) = b := by split_ifs; rfl
 
-/-- Internal helper `Legal` for `AgyHomeoContactGroups`. -/
-@[expose] public def Legal (A : Finset (Fin 4)) : Prop :=
-  A.Nonempty ∧ ¬({0, 2, 3} ⊆ A) ∧ ((1 : Fin 4) ∈ A ∨ A = {0} ∨ A = {2} ∨ A = {3})
+open TopologyByExample.OpenProblems.Solutions.ContactColors
+  (pick1 pick1_sing1 zero_mem_pick1_iff two_mem_pick1_iff three_mem_pick1_iff)
+open TopologyByExample.OpenProblems.Solutions.ContactTriples
 
-private def isSepSing (A : Finset (Fin 4)) : Prop :=
-  A = {0} ∨ A = {2} ∨ A = {3}
+/-- The allowed color sets of the three-point contact construction. -/
+@[expose] public def Legal (A : Finset (Fin 4)) : Prop := ContactTriples.Legal A
 
-private def pick1 (A : Finset (Fin 4)) : Finset (Fin 4) :=
-  if A = {0} then {0}
-  else if A = {2} then {2}
-  else if A = {3} then {3}
-  else {1}
-
-/-- Internal helper `meet3` for `AgyHomeoContactGroups`. -/
+/-- The color set matching three points at once. -/
 @[expose] public def meet3 (A B C : Finset (Fin 4)) : Finset (Fin 4) :=
-  {1} ∪ (if A = {0} ∨ B = {0} ∨ C = {0} then {0} else ∅) ∪
-        (if A = {2} ∨ B = {2} ∨ C = {2} then {2} else ∅) ∪
-        (if A = {3} ∨ B = {3} ∨ C = {3} then {3} else ∅)
-
-private theorem legal_sing0 : Legal {0} :=
-  ⟨⟨0, by decide⟩, by decide, Or.inr (Or.inl rfl)⟩
-
-private theorem legal_sing1 : Legal {1} :=
-  ⟨⟨1, by decide⟩, by decide, Or.inl (by decide)⟩
-
-private theorem legal_sing2 : Legal {2} :=
-  ⟨⟨2, by decide⟩, by decide, Or.inr (Or.inr (Or.inl rfl))⟩
-
-private theorem legal_sing3 : Legal {3} :=
-  ⟨⟨3, by decide⟩, by decide, Or.inr (Or.inr (Or.inr rfl))⟩
-
-private theorem pick1_legal (A : Finset (Fin 4)) : Legal (pick1 A) := by
-  unfold pick1
-  split_ifs
-  · exact legal_sing0
-  · exact legal_sing2
-  · exact legal_sing3
-  · exact legal_sing1
-
-private theorem pick1_subset {A : Finset (Fin 4)} (hA : Legal A) : pick1 A ⊆ A := by
-  unfold pick1
-  split_ifs with h0 h2 h3
-  · rw [h0]
-  · rw [h2]
-  · rw [h3]
-  · rcases hA.2.2 with h1 | rfl | rfl | rfl
-    · exact Finset.singleton_subset_iff.mpr h1
-    · exact (h0 rfl).elim
-    · exact (h2 rfl).elim
-    · exact (h3 rfl).elim
-
-private theorem pick1_sing1 : pick1 {1} = {1} := by decide
-
-private theorem zero_mem_pick1_iff (A : Finset (Fin 4)) : (0 : Fin 4) ∈ pick1 A ↔ A = {0} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A ↔ A = {2} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem three_mem_pick1_iff (A : Finset (Fin 4)) : (3 : Fin 4) ∈ pick1 A ↔ A = {3} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem one_mem_meet3 (A B C : Finset (Fin 4)) : (1 : Fin 4) ∈ meet3 A B C := by
-  simp only [meet3, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
-      Finset.mem_insert, Finset.mem_union, true_or]
-
-private theorem not_isSepSing_meet3 (A B C : Finset (Fin 4)) : ¬isSepSing (meet3 A B C) := by
-  have h1 := one_mem_meet3 A B C
-  rintro (h | h | h) <;> rw [h] at h1 <;> simp at h1
-
-private theorem zero_mem_meet3_iff (A B C : Finset (Fin 4)) :
-    (0 : Fin 4) ∈ meet3 A B C ↔ A = {0} ∨ B = {0} ∨ C = {0} := by
-  unfold meet3; split_ifs <;> simp_all
-
-private theorem two_mem_meet3_iff (A B C : Finset (Fin 4)) :
-    (2 : Fin 4) ∈ meet3 A B C ↔ A = {2} ∨ B = {2} ∨ C = {2} := by
-  unfold meet3; split_ifs <;> simp_all
-
-private theorem three_mem_meet3_iff (A B C : Finset (Fin 4)) :
-    (3 : Fin 4) ∈ meet3 A B C ↔ A = {3} ∨ B = {3} ∨ C = {3} := by
-  unfold meet3; split_ifs <;> simp_all
-
-private theorem meet3_legal {A B C : Finset (Fin 4)}
-    (hno : ¬((A = {0} ∨ B = {0} ∨ C = {0}) ∧ (A = {2} ∨ B = {2} ∨ C = {2}) ∧
-      (A = {3} ∨ B = {3} ∨ C = {3}))) : Legal (meet3 A B C) := by
-  refine ⟨⟨1, one_mem_meet3 A B C⟩, fun hsub ↦ hno ?_, Or.inl (one_mem_meet3 A B C)⟩
-  exact ⟨(zero_mem_meet3_iff A B C).mp (hsub (by decide)),
-    (two_mem_meet3_iff A B C).mp (hsub (by decide)),
-    (three_mem_meet3_iff A B C).mp (hsub (by decide))⟩
+  ContactTriples.meet3 A B C
 
 /-- Input data for the homogeneous 3-hypergraph contact topology engine. -/
 public structure BiHyperData where
@@ -485,10 +408,7 @@ private theorem step_meet (H : BiHyperData) (st : H.State) {x y v : H.G}
 /-- Internal helper `MatchDominates` for `AgyHomeoContactGroups`. -/
 @[expose] public def MatchDominates (c : H.G → Finset (Fin 4)) (z x : H.G)
     (T : Finset H.G) : Prop :=
-  ∀ u ∈ T, (1 : Fin 4) ∈ c (u * z) ∧
-    (c (u * x) = {0} → (0 : Fin 4) ∈ c (u * z)) ∧
-    (c (u * x) = {2} → (2 : Fin 4) ∈ c (u * z)) ∧
-    (c (u * x) = {3} → (3 : Fin 4) ∈ c (u * z))
+  ∀ u ∈ T, Matches (c (u * x)) (c (u * z))
 
 private theorem step_close (H : BiHyperData) (st : H.State) (z x : H.G) (S T : Finset H.G)
     (hmatch : MatchDominates st.val z x T) :
@@ -582,12 +502,7 @@ private theorem step_close (H : BiHyperData) (st : H.State) (z x : H.G) (S T : F
     rw [hsw]
     by_cases hsT : s ∈ T
     · rw [if_true_of hsT]
-      unfold pick1
-      split_ifs with h0 h2 h3
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.1 h0)
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.2.1 h2)
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.2.2 h3)
-      · exact Finset.singleton_subset_iff.mpr (hmatch0 s hsT).1
+      exact (hmatch0 s hsT).subset
     · rw [if_false_of hsT]
       exact pick1_subset (st0.legal _)
   · have htx0 : t * x ∈ st0.dom :=
@@ -1195,22 +1110,13 @@ private theorem coarse_touch3_iff {x y v : H.G} (hxy : x ≠ y) (hxv : x ≠ v) 
       exact ⟨w, hS hwS, hA hwT⟩
     have hmd_x : MatchDominates P.c z x T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet3 _ _ _,
-        fun h ↦ (zero_mem_meet3_iff _ _ _).mpr (Or.inl h),
-        fun h ↦ (two_mem_meet3_iff _ _ _).mpr (Or.inl h),
-        fun h ↦ (three_mem_meet3_iff _ _ _).mpr (Or.inl h)⟩
+      exact matches_first _ _ _
     have hmd_y : MatchDominates P.c z y T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet3 _ _ _,
-        fun h ↦ (zero_mem_meet3_iff _ _ _).mpr (Or.inr (Or.inl h)),
-        fun h ↦ (two_mem_meet3_iff _ _ _).mpr (Or.inr (Or.inl h)),
-        fun h ↦ (three_mem_meet3_iff _ _ _).mpr (Or.inr (Or.inl h))⟩
+      exact matches_second _ _ _
     have hmd_v : MatchDominates P.c z v T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet3 _ _ _,
-        fun h ↦ (zero_mem_meet3_iff _ _ _).mpr (Or.inr (Or.inr h)),
-        fun h ↦ (two_mem_meet3_iff _ _ _).mpr (Or.inr (Or.inr h)),
-        fun h ↦ (three_mem_meet3_iff _ _ _).mpr (Or.inr (Or.inr h))⟩
+      exact matches_third _ _ _
     refine ⟨z, ⟨?_, ?_⟩, ?_⟩
     · exact hcl x U (fun w hw ↦ hT₁ fun t ht' ↦ hw t (Finset.mem_union_left _
         (Finset.mem_union_left _ ht'))) hmd_x
