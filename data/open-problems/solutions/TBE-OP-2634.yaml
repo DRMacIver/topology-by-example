@@ -1,23 +1,40 @@
 problem_id: TBE-OP-2634
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-26"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op2634_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Repovš, Tsaban and Zdomskyy, Hurewicz sets of reals without perfect subsets,
-  arXiv:math/0612148v5, Corollary 2.6, give the negative answer under 𝔟 = 𝔠. Here is a
-  direct proof. Pair naturals to form an array and enumerate all functions from ℕ to ℕ.
-  For each function choose an increasing sequence of entries on its graph. Space out the
-  entries to dominate earlier sequences eventually and a prescribed member of an
-  unbounded family pointwise. The resulting family is a bounding scale. In row n let the
-  kth open set exclude the paired value m = ⟨n,k⟩ from the first m + 1 coordinates. A
-  scale member misses at most one set in each row, and a point eventually equal to
-  infinity misses only finitely many. Sequences with one finite entry distinguish the
-  sets. Every choice follows a graph and misses its scale point infinitely often. Taking
-  CH gives the negative consistency direction.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.not_op2634_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Repovš, Tsaban and Zdomskyy, Hurewicz sets of reals without perfect subsets,
+      arXiv:math/0612148v5, Corollary 2.6, give the negative answer under 𝔟 = 𝔠. Here is a
+      direct proof. Pair naturals to form an array and enumerate all functions from ℕ to ℕ.
+      For each function choose an increasing sequence of entries on its graph. Space out the
+      entries to dominate earlier sequences eventually and a prescribed member of an
+      unbounded family pointwise. The resulting family is a bounding scale. In row n let the
+      kth open set exclude the paired value m = ⟨n,k⟩ from the first m + 1 coordinates. A
+      scale member misses at most one set in each row, and a point eventually equal to
+      infinity misses only finitely many. Sequences with one finite entry distinguish the
+      sets. Every choice follows a graph and misses its scale point infinitely often. Taking
+      CH gives the negative consistency direction.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RandomScale.op2634
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.RandomSelection.randomBoundsConsistent
+    points: 30
+    notes: >-
+      Under 𝔟 = ℵ₁ < cov(𝒩), these scale spaces satisfy even S₁(Ω,Γ). Choose finite arrays of
+      cover members that contain the early points of the scale and all truncations below a
+      cutoff. Missing a member requires hitting its assigned interval. On the tail of the scale
+      this gives a forbidden function for each point. A common eventually different choice
+      covers every point eventually. The random model gives both bounds simultaneously.

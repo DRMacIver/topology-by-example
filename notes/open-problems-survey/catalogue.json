@@ -77816,7 +77816,7 @@
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Problem 6.1",
       "axioms_or_forcing_note": "ZFC question on b-scales.",
-      "status_notes": "Open in Tsaban (2003). Formalization corrected on 2026-12-11 (issue #46). The scale and the eventually infinite sequences live in the product of the one-point compactification of ℕ.",
+      "status_notes": "Independent of ZFC. Under 𝔟 = ℵ₁ < cov(𝒩) every such scale space satisfies even S₁(Ω,Γ). Under CH there is a counterexample. Formalization corrected on 2026-12-11 (issue #46). The scale and the eventually infinite sequences live in the product of the one-point compactification of ℕ.",
       "rank": 2634,
       "id": "TBE-OP-2634"
     },
