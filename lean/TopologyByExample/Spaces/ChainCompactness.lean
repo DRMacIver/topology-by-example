@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.RigidPunctured
 public import TopologyByExample.Spaces.RigidCountableBouquet
 import all TopologyByExample.Spaces.RigidLocal
 import all TopologyByExample.Theorems.RigidRetraction
+import TopologyByExample.Theorems.SpecializingRetractions
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -35,23 +36,19 @@ open Space
 
 variable {X : Type*} [TopologicalSpace X] [Nonempty X] [SeparableSpace X]
 
-/-- An open cover of the preimage covers it as soon as it covers the base copy. -/
-theorem compact_preimage {K : Set X} (hk : IsCompact K) : IsCompact (retract ⁻¹' K) := by
-  refine isCompact_iff_finite_subcover.mpr fun U ho hcov ↦ ?_
-  have h : includeBase '' K ⊆ retract ⁻¹' K := by
-    rintro _ ⟨x, hx, rfl⟩
-    exact hx
-  obtain ⟨F, hf⟩ := (hk.image continuous_includeBase).elim_finite_subcover U ho (h.trans hcov)
-  refine ⟨F, fun z hz ↦ ?_⟩
-  exact (specializes_retract z).mem_open (isOpen_biUnion fun i _ ↦ ho i)
-    (hf (mem_image_of_mem _ hz))
+/-- Collapsing each finite chain to its base point is proper. -/
+theorem isProperMap_retract : IsProperMap (retract : Space X → X) :=
+  isProperMap_of_specializes continuous_includeBase continuous_retract leftInverse
+    specializes_retract
+
+/-- Compact sets have compact preimages under the collapse. -/
+theorem compact_preimage {K : Set X} (hk : IsCompact K) : IsCompact (retract ⁻¹' K) :=
+  isProperMap_retract.isCompact_preimage hk
 
 /-- A countable compact cover lifts under collapse and restricts to the closed base. -/
-theorem sigmaCompact_iff : SigmaCompactSpace (Space X) ↔ SigmaCompactSpace X := by
-  refine ⟨fun _ ↦ isClosedEmbedding_includeBase.sigmaCompactSpace, fun _ ↦ ?_⟩
-  refine ⟨⟨fun n ↦ retract ⁻¹' compactCovering X n,
-    fun n ↦ compact_preimage (isCompact_compactCovering X n), ?_⟩⟩
-  rw [← preimage_iUnion, iUnion_compactCovering, preimage_univ]
+theorem sigmaCompact_iff : SigmaCompactSpace (Space X) ↔ SigmaCompactSpace X :=
+  ⟨fun _ ↦ isClosedEmbedding_includeBase.sigmaCompactSpace,
+    fun _ ↦ (isProperMap_retract (X := X)).sigmaCompactSpace⟩
 
 /-- At a base point compact neighbourhoods lift, and at a node the least
 open neighbourhood is already compact. -/

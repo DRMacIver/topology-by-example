@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Inseparable
+public import Mathlib.Topology.Maps.Proper.Basic
 public import Mathlib.Topology.Separation.Regular
 import Mathlib.Tactic.TypeStar
 
@@ -16,8 +18,10 @@ import Mathlib.Tactic.TypeStar
 Suppose that every point specializes to its image on a continuous section. Each closed
 set meeting a fibre contains the point of the section in that fibre, so a closed
 separation of a preimage would restrict to a separation of the original set.
-Conversely, a separation of the traces of two closed sets pulls back to a separation
-of those sets if the projection is continuous.
+Normality lifts too: a separation of the traces of two disjoint closed sets pulls back
+to a separation of those sets. This needs both maps to be continuous, but not that they
+are inverse on the base. For a continuous retraction, limits of projected ultrafilters
+lift along the section, so the retraction is proper.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -61,4 +65,28 @@ theorem normalSpace_of_specializes [NormalSpace Y] (hi : Continuous i) (hr : Con
       fun x hx ↦ hau ((hs x).mem_closed ha hx), fun x hx ↦ hbv ((hs x).mem_closed hb hx),
       hd'.preimage r⟩
 
+/-- A continuous retraction with a continuous section to which every point specializes
+is proper. A limit of the projected ultrafilter lifts to the point of the section. -/
+theorem isProperMap_of_specializes (hi : Continuous i) (hr : Continuous r) (hri : LeftInverse r i)
+    (hs : ∀ x, x ⤳ i (r x)) : IsProperMap r := by
+  refine isProperMap_iff_ultrafilter.mpr ⟨hr, ?_⟩
+  intro u y hy
+  exact ⟨i y, hri y, Filter.tendsto_id'.mp (Tendsto.specializes ((hi.tendsto y).comp hy) hs)⟩
+
 end TopologyByExample
+
+namespace IsProperMap
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+
+/-- The inverse image of a σ-compact set under a proper map is σ-compact. -/
+theorem isSigmaCompact_preimage (hf : IsProperMap f) {S : Set Y} (hs : IsSigmaCompact S) :
+    IsSigmaCompact (f ⁻¹' S) := by
+  obtain ⟨K, hk, rfl⟩ := hs
+  exact ⟨fun n ↦ f ⁻¹' K n, fun n ↦ hf.isCompact_preimage (hk n), preimage_iUnion.symm⟩
+
+/-- Proper maps to σ-compact spaces have σ-compact domain. -/
+theorem sigmaCompactSpace [SigmaCompactSpace Y] (hf : IsProperMap f) : SigmaCompactSpace X :=
+  ⟨hf.isSigmaCompact_preimage isSigmaCompact_univ⟩
+
+end IsProperMap
