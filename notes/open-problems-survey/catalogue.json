@@ -28194,8 +28194,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(2) (rational case), p. 424",
-      "axioms_or_forcing_note": "ZFC open; key test case for locally precompact non-locally-compact groups.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "No in ZFC. The rational group is not a V-group.",
+      "status_notes": "The usual rational group is countable, crowded, zero-dimensional and Hausdorff. Such groups admit an action on a Tychonoff space with no equivariant embedding into a compact Hausdorff action.",
       "rank": 877,
       "id": "TBE-OP-0877"
     },
@@ -35856,8 +35856,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(1), p. 424",
-      "axioms_or_forcing_note": "ZFC open; every locally compact group is a V-group (de Vries), and every omega-narrow non-locally-precompact group fails to be a V-group (Megrelishvili-Scarr).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Yes in ZFC. Even precompact groups can fail to be V-groups.",
+      "status_notes": "The integers with their 2-adic topology give a precompact example by reduction modulo powers of two. Such groups admit an action on a Tychonoff space with no equivariant embedding into a compact Hausdorff action.",
       "rank": 1149,
       "id": "TBE-OP-1149"
     },
@@ -47248,8 +47248,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 2.3(2) (p-adic case), p. 424",
-      "axioms_or_forcing_note": "ZFC open; simplest precompact metrizable test case for de Vries's compactification problem.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "No in ZFC. The prime 2 suffices.",
+      "status_notes": "The 2-adic topology on the integers refutes the universal statement at p = 2. Such groups admit an action on a Tychonoff space with no equivariant embedding into a compact Hausdorff action.",
       "rank": 1550,
       "id": "TBE-OP-1550"
     },
