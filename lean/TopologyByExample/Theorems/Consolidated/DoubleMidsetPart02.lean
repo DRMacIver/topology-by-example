@@ -70,14 +70,26 @@ theorem exists_two_same : ∀ σ : Fin 3 → Bool, ∃ i j, i ≠ j ∧ σ i = �
 theorem exists_three_same :
     ∀ σ : Fin 5 → Bool, ∃ i j k, i ≠ j ∧ i ≠ k ∧ j ≠ k ∧ σ i = σ j ∧ σ i = σ k := by decide
 
+theorem sign_cases {u v : ℝ} (h : u * v < 0) : (u < 0 ∧ 0 < v) ∨ (0 < u ∧ v < 0) :=
+  (mul_neg_iff.mp h).symm
+
+/-- Moving each endpoint within a region of constant sign preserves a sign change. -/
+theorem neg_of_signs {a b c d : ℝ} (h1 : 0 < a * c) (h2 : 0 < b * d) (h3 : c * d < 0) :
+    a * b < 0 :=
+  (neg_iff_neg_of_mul_pos (by rw [mul_mul_mul_comm]; exact mul_pos h1 h2 :
+    0 < (a * b) * (c * d))).mpr h3
+
+private theorem same_sign_of_decide_eq {u v : ℝ} (hv : 0 < v ∨ v < 0)
+    (h : decide (0 < u) = decide (0 < v)) :
+    (0 < u → 0 < v) ∧ (u < 0 → v < 0) := by
+  have hiff : 0 < u ↔ 0 < v := by
+    calc
+      0 < u ↔ decide (0 < u) = true := decide_eq_true_iff.symm
+      _ ↔ 0 < v := by rw [h, decide_eq_true_iff]
+  exact ⟨hiff.mp, fun hu => hv.resolve_left fun hv' => hu.not_gt (hiff.mpr hv')⟩
+
 variable {X : Type u} [MetricSpace X] [CompactSpace X] [ConnectedSpace X]
   [LocallyConnectedSpace X] (hD : ∀ C : Set X, ¬ IsSimpleClosedCurve C)
-
-omit [MetricSpace X] [CompactSpace X] [ConnectedSpace X] [LocallyConnectedSpace X] in
-theorem sign_cases {u v : ℝ} (h : u * v < 0) : (u < 0 ∧ 0 < v) ∨ (0 < u ∧ v < 0) := by
-  rcases mul_neg_iff.1 h with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · right; exact ⟨h1, h2⟩
-  · left; exact ⟨h1, h2⟩
 
 section Arms
 
@@ -293,53 +305,30 @@ theorem core_move {c : X} (hc : 3 ≤ order c) {γ : ℝ → X} (hγ : Continuou
     have hdab : dist a a' < dist a b :=
       hd.trans_le ((min_le_right _ _).trans (min_le_right _ _))
     have ha'b : a' ≠ b := fun e => by rw [e] at hdab; exact lt_irrefl _ hdab
-    have hfc' : sgnf a' b c = dist c (γ t) - dist c b := rfl
-    -- the test signs survive
-    have hsurv : ∀ q, dist a a' < |sgnf a b q| → 0 < sgnf a' b q * sgnf a b q := by
-      intro q hq
-      have := lemma_2_2_a (a := a) (b := b) (a' := a') (b' := b) (t := q)
+    have hsurv : ∀ q, dist a a' < |sgnf a b q| → sgnf a' b c * sgnf a b q < 0 →
+        sgnf a' b c * sgnf a' b q < 0 := by
+      intro q hq h
+      have hs := lemma_2_2_a (a := a) (b := b) (a' := a') (b' := b) (t := q)
         (by rw [dist_self, add_zero]; exact hq)
-      rcases lt_trichotomy (sgnf a b q) 0 with h | h | h
-      · exact mul_pos_of_neg_of_neg (this.2 h) h
-      · rw [h, abs_zero] at hq; exact absurd hq (not_lt.2 dist_nonneg)
-      · exact mul_pos (this.1 h) h
-    have hci : sgnf a' b c * sgnf a' b (p i) < 0 := by
-      have h1 := hsurv _ hdi
-      rw [hfc']
-      nlinarith [mul_pos_iff.1 h1, sq_nonneg (sgnf a b (p i))]
-    have hcj : sgnf a' b c * sgnf a' b (p j) < 0 := by
-      have h1 := hsurv _ hdj
-      rw [hfc']
-      nlinarith [mul_pos_iff.1 h1, sq_nonneg (sgnf a b (p j))]
+      rcases sign_cases h with ⟨hn, hp⟩ | ⟨hp, hn⟩
+      · exact mul_neg_of_neg_of_pos hn (hs.1 hp)
+      · exact mul_neg_of_pos_of_neg hp (hs.2 hn)
+    have hci := hsurv _ hdi hsi
+    have hcj := hsurv _ hdj hsj
     have hcne : sgnf a' b c ≠ 0 := fun h0 => by rw [h0, zero_mul] at hci; exact lt_irrefl _ hci
-    have hKn : ∃ y ∈ K, sgnf a' b y < 0 := ⟨a, ha, by
-      unfold sgnf; linarith [dist_comm a a']⟩
+    have hKn : ∃ y ∈ K, sgnf a' b y < 0 := ⟨a, ha, sub_neg.mpr hdab⟩
     have hKp : ∃ y ∈ K, 0 < sgnf a' b y := ⟨b, hb, by
       unfold sgnf; rw [dist_self, sub_zero]; exact dist_pos.2 (Ne.symm ha'b)⟩
     exact false_of_three ha'b h2 (three_le_of_arms hD hKpc hKn hKp (h12 i j hij).le
       (hpK i) (hpK j) hcne hci hcj)
+  have hsame := same_sign_of_decide_eq (u := sgnf a b (p i)) (hfp j) hσ
   rcases hfp i with hpos | hneg
-  · -- both test signs positive: move `a` down
-    have hpos' : 0 < sgnf a b (p j) := by
-      by_contra h; push Not at h
-      have : decide (0 < sgnf a b (p i)) = decide (0 < sgnf a b (p j)) := hσ
-      rw [decide_eq_true hpos, eq_comm, decide_eq_true_iff] at this; linarith
-    refine hmove s' (by rw [← mem_ball]; exact hs') ?_ ?_
-    · exact mul_neg_of_neg_of_pos (by linarith) hpos
-    · exact mul_neg_of_neg_of_pos (by linarith) hpos'
-  · have hneg' : sgnf a b (p j) < 0 := by
-      by_contra h; push Not at h
-      have : decide (0 < sgnf a b (p i)) = decide (0 < sgnf a b (p j)) := hσ
-      rw [decide_eq_false (not_lt.2 hneg.le)] at this
-      rcases eq_or_lt_of_le h with h' | h'
-      · have hpj : p j ∈ seg c (p j) \ {c} := ⟨right_mem_seg hD _ _, (harc j).ne.symm⟩
-        rcases hsign j with hh | hh
-        · exact absurd (hh _ hpj) (by rw [← h']; exact lt_irrefl 0)
-        · exact absurd (hh _ hpj) (by rw [← h']; exact lt_irrefl 0)
-      · rw [decide_eq_true h'] at this; exact Bool.false_ne_true this
-    refine hmove s'' (by rw [← mem_ball]; exact hs'') ?_ ?_
-    · exact mul_neg_of_pos_of_neg (by linarith) hneg
-    · exact mul_neg_of_pos_of_neg (by linarith) hneg'
+  · have hn := sub_neg.mpr (hlt.trans_eq hfc)
+    exact hmove s' hs' (mul_neg_of_neg_of_pos hn hpos)
+      (mul_neg_of_neg_of_pos hn (hsame.1 hpos))
+  · have hp := sub_pos.mpr (hfc.symm.trans_lt hgt)
+    exact hmove s'' hs'' (mul_neg_of_pos_of_neg hp hneg)
+      (mul_neg_of_pos_of_neg hp (hsame.2 hneg))
 
 
 /-- **Lemma 4.3 (radial monotonicity).** Distances from a branch point `c` are nondecreasing
@@ -446,14 +435,7 @@ theorem lemma_4_4 (c : X) : order c ≤ 4 := by
     exists_three_same fun i => decide (0 < sgnf a b (q i))
   have hsame : ∀ l, decide (0 < sgnf a b (q i)) = decide (0 < sgnf a b (q l)) →
       (0 < sgnf a b (q i) → 0 < sgnf a b (q l)) ∧ (sgnf a b (q i) < 0 → sgnf a b (q l) < 0) := by
-    intro l hl
-    constructor
-    · intro h; rw [decide_eq_true h, eq_comm, decide_eq_true_iff] at hl; exact hl
-    · intro h
-      rw [decide_eq_false (not_lt.2 h.le), eq_comm, decide_eq_false_iff_not, not_lt] at hl
-      rcases hfq l with h' | h'
-      · exact absurd h' (not_lt.2 hl)
-      · exact h'
+    exact fun l => same_sign_of_decide_eq (hfq l)
   have habs : ∀ l, 0 < |sgnf a b (q l)| := fun l => by
     rcases hfq l with h | h
     · exact abs_pos.2 h.ne'
@@ -465,17 +447,15 @@ theorem lemma_4_4 (c : X) : order c ≤ 4 := by
   have hε₀k : ε₀ ≤ |sgnf a b (q k)| := (min_le_right _ _).trans (min_le_right _ _)
   -- surviving signs after a small move of one site
   have hsurv : ∀ a' b' : X, dist a a' + dist b b' < ε₀ → ∀ l ∈ ({i, j, k} : Set (Fin 5)),
-      0 < sgnf a' b' (q l) * sgnf a b (q l) := by
+      (0 < sgnf a b (q l) → 0 < sgnf a' b' (q l)) ∧
+        (sgnf a b (q l) < 0 → sgnf a' b' (q l) < 0) := by
     intro a' b' hd l hl
     have hlε : ε₀ ≤ |sgnf a b (q l)| := by
       rcases hl with rfl | rfl | rfl
       · exact hε₀i
       · exact hε₀j
       · exact hε₀k
-    have := lemma_2_2_a (a := a) (b := b) (a' := a') (b' := b') (t := q l) (hd.trans_le hlε)
-    rcases hfq l with h | h
-    · exact mul_pos (this.1 h) h
-    · exact mul_pos_of_neg_of_neg (this.2 h) h
+    exact lemma_2_2_a (hd.trans_le hlε)
   have hclose : ∀ {g : ℝ → X} (hg : Continuous g) {s : ℝ} (hs : s ∈ Ioc (0 : ℝ) 1),
       ∃ s' ∈ Ioo (0 : ℝ) s, dist (g s) (g s') < ε₀ := by
     intro g hg s hs
@@ -505,14 +485,7 @@ theorem lemma_4_4 (c : X) : order c ≤ 4 := by
       · exact (hsame _ hσk).1 hpos
     have hs : ∀ l ∈ ({i, j, k} : Set (Fin 5)), sgnf a' b c * sgnf a' b (q l) < 0 := by
       intro l hl
-      have h1 := hsv l hl
-      have h2 := hpos_l l hl
-      have : 0 < sgnf a' b (q l) := pos_of_mul_pos_left h1 h2.le |> fun h => by
-        rcases lt_trichotomy (sgnf a' b (q l)) 0 with h' | h' | h'
-        · nlinarith
-        · rw [h', zero_mul] at h1; exact absurd h1 (lt_irrefl 0)
-        · exact h'
-      exact mul_neg_of_neg_of_pos hc' this
+      exact mul_neg_of_neg_of_pos hc' ((hsv l hl).1 (hpos_l l hl))
     exact false_of_three ha'b h2 (three_le_of_three_arms hD (hmeet i j hij) (hmeet i k hik)
       (hmeet j k hjk) hc'.ne (hs i (Or.inl rfl)) (hs j (Or.inr (Or.inl rfl)))
       (hs k (Or.inr (Or.inr rfl))))
@@ -532,14 +505,7 @@ theorem lemma_4_4 (c : X) : order c ≤ 4 := by
       · exact (hsame _ hσk).2 hneg
     have hs : ∀ l ∈ ({i, j, k} : Set (Fin 5)), sgnf a b' c * sgnf a b' (q l) < 0 := by
       intro l hl
-      have h1 := hsv l hl
-      have h2 := hneg_l l hl
-      have : sgnf a b' (q l) < 0 := by
-        rcases lt_trichotomy (sgnf a b' (q l)) 0 with h' | h' | h'
-        · exact h'
-        · rw [h', zero_mul] at h1; exact absurd h1 (lt_irrefl 0)
-        · nlinarith
-      exact mul_neg_of_pos_of_neg hc' this
+      exact mul_neg_of_pos_of_neg hc' ((hsv l hl).2 (hneg_l l hl))
     exact false_of_three hab' h2 (three_le_of_three_arms hD (hmeet i j hij) (hmeet i k hik)
       (hmeet j k hjk) hc'.ne' (hs i (Or.inl rfl)) (hs j (Or.inr (Or.inl rfl)))
       (hs k (Or.inr (Or.inr rfl))))
@@ -1278,30 +1244,21 @@ def IsParamTouch (h : ℝ → ℝ) (s : ℝ) : Prop :=
 theorem const_sign {h : ℝ → ℝ} {S : Set ℝ} (hS : IsPreconnected S) (hc : ContinuousOn h S)
     (h0 : ∀ x ∈ S, h x ≠ 0) : ∀ x ∈ S, ∀ y ∈ S, 0 < h x * h y := by
   intro x hx y hy
-  by_contra hneg
-  push Not at hneg
-  rcases le_total (h x) 0 with hx0 | hx0
-  · have hy0 : 0 ≤ h y := by
-      by_contra hy0; push Not at hy0
-      have := mul_pos_of_neg_of_neg (lt_of_le_of_ne hx0 (h0 x hx)) hy0; linarith
-    obtain ⟨z, hz, hz0⟩ := hS.intermediate_value hx hy hc ⟨hx0, hy0⟩
+  rcases lt_or_gt_of_ne (mul_ne_zero (h0 x hx) (h0 y hy)) with hneg | hpos
+  · exfalso
+    rcases sign_cases hneg with ⟨hx0, hy0⟩ | ⟨hx0, hy0⟩
+    · obtain ⟨z, hz, hz0⟩ := hS.intermediate_value hx hy hc ⟨hx0.le, hy0.le⟩
+      exact h0 z hz hz0
+    obtain ⟨z, hz, hz0⟩ := hS.intermediate_value hy hx hc ⟨hy0.le, hx0.le⟩
     exact h0 z hz hz0
-  · have hy0 : h y ≤ 0 := by
-      by_contra hy0; push Not at hy0
-      have := mul_pos (lt_of_le_of_ne hx0 (Ne.symm (h0 x hx))) hy0; linarith
-    obtain ⟨z, hz, hz0⟩ := hS.intermediate_value hy hx hc ⟨hy0, hx0⟩
-    exact h0 z hz hz0
+  · exact hpos
 
 theorem mul_pos_iff_same {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) :
     0 < a * b ↔ (a < 0 ↔ b < 0) := by
-  rcases lt_or_gt_of_ne ha with ha | ha <;> rcases lt_or_gt_of_ne hb with hb | hb
-  · exact ⟨fun _ => ⟨fun _ => hb, fun _ => ha⟩, fun _ => mul_pos_of_neg_of_neg ha hb⟩
-  · exact ⟨fun h => absurd h (not_lt.2 (mul_neg_of_neg_of_pos ha hb).le),
-      fun h => absurd (h.1 ha) (not_lt.2 hb.le)⟩
-  · exact ⟨fun h => absurd h (not_lt.2 (mul_neg_of_pos_of_neg ha hb).le),
-      fun h => absurd (h.2 hb) (not_lt.2 ha.le)⟩
-  · exact ⟨fun _ => ⟨fun h => absurd h (not_lt.2 ha.le), fun h => absurd h (not_lt.2 hb.le)⟩,
-      fun _ => mul_pos ha hb⟩
+  refine ⟨neg_iff_neg_of_mul_pos, fun h => ?_⟩
+  rcases lt_or_gt_of_ne ha with hn | hp
+  · exact mul_pos_of_neg_of_neg hn (h.mp hn)
+  · exact mul_pos hp ((lt_or_gt_of_ne hb).resolve_left fun hn => hp.not_gt (h.mpr hn))
 
 /-- **Parity of sign changes on an interval.** -/
 theorem param_parity {h : ℝ → ℝ} :
@@ -1390,14 +1347,14 @@ theorem param_parity {h : ℝ → ℝ} :
         have h1 := hside t ht t' ht'
         have h2 := hs1 w ⟨hmw, hwz⟩ t ⟨hmw.trans_le (le_max_left _ _), ht.2⟩
         have h3 := hs2 t' ⟨ht'.1, min_le_left _ _⟩ β ⟨hzβ, le_rfl⟩
-        nlinarith [sq_nonneg (h t), sq_nonneg (h t'), mul_pos h2 h3]
+        exact neg_of_signs h2 (by rw [mul_comm]; exact h3) h1
       · intro hneg
         refine ⟨hzZ.2, min (z - m) (β - z), lt_min (by linarith) (by linarith), ?_⟩
         intro t ht t' ht'
         have h2 := hs1 w ⟨hmw, hwz⟩ t ⟨by linarith [ht.1, min_le_left (z - m) (β - z)], ht.2⟩
         have h3 := hs2 t' ⟨ht'.1, by linarith [ht'.2, min_le_right (z - m) (β - z)]⟩ β
           ⟨hzβ, le_rfl⟩
-        nlinarith [sq_nonneg (h w), sq_nonneg (h β), mul_pos h2 h3]
+        exact neg_of_signs (by rw [mul_comm]; exact h2) h3 hneg
     have hcrossings : {s | s ∈ Ioo α β ∧ IsParamCrossing h s} =
         {s | s ∈ Ioo α w ∧ IsParamCrossing h s} ∪
           (if h w * h β < 0 then {z} else ∅) := by
@@ -1780,12 +1737,14 @@ theorem isCrossing_or_isTouch {g : T → ℝ} (hg : Continuous g) (hfin : (g ⁻
     refine isCrossing_of_param hT hγ hfin hs ⟨hy0, ε, hε, fun t ht t' ht' => ?_⟩
     have h1 := hL t ht t₁ ht₁
     have h2 := hR t' ht' t₂ ht₂
-    nlinarith [mul_pos h1 h2, sq_nonneg ((g ∘ γ) t₁), sq_nonneg ((g ∘ γ) t₂)]
+    exact neg_of_signs h1 h2 hneg
   · right
     refine isTouch_of_param hT hγ hfin hs ⟨hy0, ε, hε, fun t ht t' ht' => ?_⟩
     have h1 := hL t ht t₁ ht₁
     have h2 := hR t' ht' t₂ ht₂
-    nlinarith [mul_pos h1 h2, sq_nonneg ((g ∘ γ) t₁), sq_nonneg ((g ∘ γ) t₂)]
+    have hp := mul_pos h1 h2
+    rw [mul_mul_mul_comm] at hp
+    exact (pos_iff_pos_of_mul_pos hp).mpr hpos
 
 /-- A zero is not both a crossing and a touch. -/
 theorem not_isCrossing_and_isTouch {g : T → ℝ} {y : T} (hcr : IsCrossing g y)
@@ -2898,12 +2857,6 @@ theorem continuousOn_of_unique_zero {X : Type*} [TopologicalSpace X] {F : X → 
     refine ⟨?_, hpR⟩
     rw [mem_preimage, ← huniq p' hpR x hxK hz]; exact hxt
 
-theorem neg_of_signs {a b c d : ℝ} (h1 : 0 < a * c) (h2 : 0 < b * d) (h3 : c * d < 0) :
-    a * b < 0 := by
-  refine lt_of_not_ge fun h => (mul_pos h1 h2).not_ge ?_
-  rw [mul_mul_mul_comm]
-  exact mul_nonpos_of_nonneg_of_nonpos h h3.le
-
 end Generic
 
 variable {T : Type u} [MetricSpace T] [CompactSpace T] [ConnectedSpace T]
@@ -3633,15 +3586,14 @@ theorem sub_neg_iff_of_strictMono {f : ℝ → ℝ} {S : Set ℝ}
     (hf : StrictMonoOn f S ∨ StrictAntiOn f S) {a b c d : ℝ} (ha : a ∈ S) (hb : b ∈ S)
     (hc : c ∈ S) (hd : d ∈ S) (hab : a ≠ b) (hcd : c ≠ d) (horder : a < b ↔ c < d) :
     f a - f b < 0 ↔ f c - f d < 0 := by
-  rcases lt_or_gt_of_ne hab with h1 | h1 <;> rcases lt_or_gt_of_ne hcd with h2 | h2
-  · rcases hf with hf | hf
-    · exact ⟨fun _ => by linarith [hf hc hd h2], fun _ => by linarith [hf ha hb h1]⟩
-    · exact ⟨fun h => by linarith [hf ha hb h1], fun h => by linarith [hf hc hd h2]⟩
-  · exact absurd (horder.1 h1) (not_lt.2 h2.le)
-  · exact absurd (horder.2 h2) (not_lt.2 h1.le)
-  · rcases hf with hf | hf
-    · exact ⟨fun h => by linarith [hf hb ha h1], fun h => by linarith [hf hd hc h2]⟩
-    · exact ⟨fun _ => by linarith [hf hd hc h2], fun _ => by linarith [hf hb ha h1]⟩
+  rw [sub_neg, sub_neg]
+  rcases hf with h | h
+  · rwa [h.lt_iff_lt ha hb, h.lt_iff_lt hc hd]
+  · rw [h.lt_iff_gt ha hb, h.lt_iff_gt hc hd]
+    have hle : a ≤ b ↔ c ≤ d :=
+      ⟨fun h ↦ (horder.mp (lt_of_le_of_ne h hab)).le,
+       fun h ↦ (horder.mpr (lt_of_le_of_ne h hcd)).le⟩
+    exact not_le.symm.trans ((not_congr hle).trans not_le)
 
 section General
 
@@ -3650,16 +3602,9 @@ variable {X : Type u} [MetricSpace X]
 theorem exists_zero_Ioo {g : X → ℝ} (hg : Continuous g) {k : ℝ → X} (hk : Continuous k)
     {σ τ : ℝ} (hστ : σ < τ) (hs : g (k σ) * g (k τ) < 0) : ∃ ρ ∈ Ioo σ τ, g (k ρ) = 0 := by
   have hc : ContinuousOn (g ∘ k) (Icc σ τ) := (hg.comp hk).continuousOn
-  have h0 : g (k σ) ≠ 0 := fun h => by rw [h, zero_mul] at hs; exact lt_irrefl _ hs
-  rcases lt_or_gt_of_ne h0 with h1 | h1
-  · have h2 : 0 < g (k τ) := by
-      by_contra h; push Not at h; nlinarith
-    obtain ⟨ρ, hρ, e⟩ := intermediate_value_Ioo hστ.le hc ⟨h1, h2⟩
-    exact ⟨ρ, hρ, e⟩
-  · have h2 : g (k τ) < 0 := by
-      by_contra h; push Not at h; nlinarith
-    obtain ⟨ρ, hρ, e⟩ := intermediate_value_Ioo' hστ.le hc ⟨h2, h1⟩
-    exact ⟨ρ, hρ, e⟩
+  rcases sign_cases hs with h | h
+  · exact intermediate_value_Ioo hστ.le hc h
+  · exact intermediate_value_Ioo' hστ.le hc ⟨h.2, h.1⟩
 
 theorem IsArcParam.isArcBetween_Icc {k : ℝ → X} (hk : IsArcParam k) {a b : ℝ} (ha : 0 ≤ a)
     (hab : a < b) (hb : b ≤ 1) : IsArcBetween (k '' Icc a b) (k a) (k b) := by
