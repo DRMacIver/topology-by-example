@@ -138,6 +138,8 @@ jobs:
     # `main` takes 10 to 20.
     timeout-minutes: ${{ matrix.part == 'main' && 45 || 15 }}
     strategy:
+      # A part lost with its runner can then be rerun alone.
+      fail-fast: false
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.parts) }}
     steps:

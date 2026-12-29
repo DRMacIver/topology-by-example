@@ -40,7 +40,6 @@ theorem semiContractible_iff {X : Type*} [TopologicalSpace X] :
   obtain ⟨a, ha⟩ := (hc.comp_left j).comp_right i
   refine ⟨expand U, continuous_proj.continuousAt.preimage_mem_nhds hu, a,
     ContinuousMap.Homotopic.trans ?_ ha⟩
-  apply SpecializationContractions.homotopic_of_specializes
-  exact fun w ↦ specializes_iff_forall_open.mpr fun _ ho hw ↦ expand_subset ho hw
+  exact SpecializationContractions.homotopic_of_specializes fun w ↦ specializes_base w.val
 
 end TopologyByExample.PrivateExtension

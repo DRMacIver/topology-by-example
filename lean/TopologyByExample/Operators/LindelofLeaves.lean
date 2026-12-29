@@ -8,7 +8,6 @@ module
 public import TopologyByExample.Theorems.LindelofLeafGraph
 public import TopologyByExample.Theorems.DuplicateCovering
 public import TopologyByExample.Theorems.FiniteLeafExtension
-import all TopologyByExample.Operators.DuplicateTransfers
 
 /-!
 # Covering conditions of duplicates and private sequences

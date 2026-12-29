@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2365
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FreeMoscow.op2365
+points: 60
+notes: >-
+  No. The free abelian topological group of the space X constructed for TBE-OP-1939 is not
+  Moscow. Here X is the product of the double arrow, a discrete label space and a convergent
+  sequence, and is first countable and Tychonoff. The proof is the same for both groups. It
+  uses only the continuity of the generating map and the extension of continuous maps from X
+  to abelian topological groups. An open set defined by integer-valued homomorphisms has the
+  identity in its closure, while every Gδ set containing the identity contains a difference
+  word, across a marked jump of the double arrow, that is not in this closure.

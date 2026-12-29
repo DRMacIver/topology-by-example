@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3464
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ArensCopies.op3464
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a regular T₁ symmetrizable space failing first countability contains a closed copy
+  of Arens’ space. Sequentiality of the product with that closed copy forces a hereditarily
+  Lindelöf weak ball at each point. Cardinal bounds and iteration give an open neighbourhood
+  of size at most the continuum, bounding character. C. Liu and Y. Tanaka record the CH case
+  in Open Problems in Topology II (2007), p. 31. The ZFC question remains open.

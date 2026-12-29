@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.StrongLocalSeparation
 public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.ExtremallyDisconnected
+import TopologyByExample.Theorems.HomeomorphComponents
 
 /-!
 # Homogeneous sums of hyperconnected components
@@ -32,12 +33,7 @@ theorem components (h : ¬R1Space X) (x : X) :
     IsOpen (connectedComponent x) ∧ IsPreirreducible (connectedComponent x) := by
   obtain ⟨a, hc, hi⟩ := StrongLocalSeparation.exists_component h
   obtain ⟨e, rfl⟩ := HomogeneousSpace.out a x
-  have he : e '' connectedComponent a = connectedComponent (e a) := by
-    refine Subset.antisymm (e.continuous.image_connectedComponent_subset a) fun y hy ↦ ?_
-    have hh := e.symm.continuous.image_connectedComponent_subset (e a) (mem_image_of_mem _ hy)
-    rw [e.symm_apply_apply] at hh
-    exact ⟨_, hh, e.apply_symm_apply y⟩
-  rw [← he]
+  rw [← e.image_connectedComponent_eq a]
   exact ⟨e.isOpenMap _ hc.isOpen, hi.image e e.continuous.continuousOn⟩
 
 /-- Intersect the component with a prescribed open neighbourhood. -/

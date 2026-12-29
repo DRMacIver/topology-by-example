@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0606
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenCoset.not_op0606
+points: 180
+notes: >-
+  No. The homogeneous row space of TBE-OP-0021, with cellularity the successor of the
+  continuum, is a zero-dimensional compactum. Every homogeneous zero-dimensional compact
+  Hausdorff space is a coset space. This is known: it is Theorem 3.5.15 of Arhangel'skii and
+  Tkachenko, Topological Groups and Related Structures, attributed there to Bourbaki; see also
+  L. R. Ford, Homeomorphism groups and coset spaces, Trans. Amer. Math. Soc. 77 (1954). The
+  Lean proof gives the homeomorphism group the compact-open topology and shows that evaluation
+  at a point is open. Each neighbourhood condition on a homeomorphism persists under changes
+  supported sufficiently close to the point, and homeomorphisms supported there move the point
+  to all nearby points. Thus the space is the quotient by the closed stabiliser of the point.

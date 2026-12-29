@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.MillerNyikosBlowUpSpaces
 public import TopologyByExample.Spaces.SwingleProfiles
+import TopologyByExample.Theorems.InducedTightness
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -221,32 +222,12 @@ theorem firstCountableTopology_rationalKSpace : FirstCountableTopology RationalK
           exact Filter.mem_of_superset ((hBo n).mem_nhds hxB) hn
       exact hbasis.isCountablyGenerated
 
-/-- `CountablyTightSpace` is hereditary under inducing maps. -/
+/-- If a space that is not countably tight has an inducing map to `Y`, then
+`Y` is not countably tight. -/
 theorem not_countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : IsInducing f) (h : ¬CountablyTightSpace X) :
-    ¬CountablyTightSpace Y := by
-  intro hct
-  apply h
-  refine ⟨fun A x hx ↦ ?_⟩
-  have hfx : f x ∈ closure (f '' A) := by
-    rw [hf.closure_eq_preimage_closure_image] at hx
-    exact hx
-  obtain ⟨C', hC'sub, hC'cnt, hfxC'⟩ := hct.out (f '' A) (f x) hfx
-  classical
-  have hmem : ∀ y : C', ∃ a ∈ A, f a = y.val := fun y ↦ hC'sub y.property
-  choose g hgA hgf using hmem
-  let C : Set X := range g
-  refine ⟨C, ?_, ?_, ?_⟩
-  · rintro _ ⟨y, rfl⟩; exact hgA y
-  · have : Countable C' := hC'cnt.to_subtype
-    exact countable_range g
-  · rw [hf.closure_eq_preimage_closure_image]
-    have himg : f '' C = C' := by
-      ext z
-      constructor
-      · rintro ⟨_, ⟨y, rfl⟩, rfl⟩; rw [hgf y]; exact y.property
-      · intro hz; exact ⟨g ⟨z, hz⟩, mem_range_self _, hgf ⟨z, hz⟩⟩
-    rwa [himg]
+    ¬CountablyTightSpace Y :=
+  fun _ ↦ h (.of_isInducing hf)
 
 /-- `CantorContinuumCube` (`ℝ → Bool`) is not countably tight. -/
 theorem not_countablyTightSpace_cantorContinuumCube :

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-4358
+resolution: literature_resolution
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SemiProximal.op4358
+points: 60
+notes: >-
+  In the proximal game B alternates a target point with choices from prescribed sets
+  accumulating there. A losing play gives a convergent selection, as in Nyikos's proof that
+  semi-proximal spaces are Fréchet–Urysohn and α₂. Applying the game to each finite subproduct
+  gives the Fréchet–Urysohn property there. Thin the resulting rows one coordinate at a time
+  using selections indexed by row numbers and tail bounds. A diagonal choice then converges in
+  the whole product. The answer also follows from known results: α₂ implies α₃, α₃ is
+  countably productive, and a countable product is Fréchet–Urysohn if all finite subproducts
+  are α₃ and Fréchet–Urysohn (T. Nogura, Topology Appl. 21 (1985), as cited by S. Dolecki and
+  T. Nogura, Czechoslovak Math. J. 49 (1999)). The solution of TBE-OP-2138 uses a similar
+  thinning argument for w-spaces.

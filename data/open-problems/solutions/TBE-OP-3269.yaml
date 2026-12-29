@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3269
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactHulls.op3269
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the Bohr topology of every abelian group gives a closed embedding in a product of
+  countably compact groups. Close the evaluation image under limits along each free
+  ultrafilter separately. A common point restricts to a measurable character on each compact
+  separable subgroup of the dual by a thinning argument. Countable dependence and automatic
+  continuity make it an evaluation. Use the direct sum of ω₁ copies with topology given by the
+  total map to the original group and all bounded truncations in their Bohr topologies. The
+  total map is open by changing a single distant coefficient. Every iterated limit comes from
+  the closure of a bounded stage, where projection to a Bohr cube recovers it. The ZFC problem
+  remains open.

@@ -85,7 +85,7 @@ theorem isClosed_compactum : IsClosed {p : AlexandroffDuplicate Y | ∀ y ∉ L,
   exact isClosed_iInter fun y ↦ isClosed_iInter fun _ ↦ (isOpen_singleton_outer y).isClosed_compl
 
 /-- The closed subspace is compact if the base is. -/
-instance compactSpace_compactum [CompactSpace Y] [T1Space Y] : CompactSpace (Compactum L) :=
+instance compactSpace_compactum [CompactSpace Y] : CompactSpace (Compactum L) :=
   isCompact_iff_compactSpace.mp isClosed_compactum.isCompact
 
 /-- The inner point over `y`. -/

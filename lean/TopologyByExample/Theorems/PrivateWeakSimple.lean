@@ -35,10 +35,8 @@ private def expandEquiv (U : Set X) : ContinuousMap.HomotopyEquiv (expand U) U w
     (embedding.continuous.comp continuous_subtypeVal).subtype_mk _⟩
   left_inv := by
     apply ContinuousMap.Homotopic.symm
-    apply SpecializationContractions.homotopic_of_specializes
-    intro z
-    exact (subtype_specializes_iff _ _).mpr
-      (specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h)
+    exact SpecializationContractions.homotopic_of_specializes fun z ↦
+      (subtype_specializes_iff _ _).mpr (specializes_base z.val)
   right_inv := ⟨ContinuousMap.Homotopy.refl _⟩
 
 /-- A simply connected neighbourhood of the projection lifts to one

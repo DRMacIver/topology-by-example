@@ -1,11 +1,12 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Deklan Webster. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Deklan Webster
 -/
 module
 
 public import TopologyByExample.Spaces.RigidDendrite
+public import TopologyByExample.Theorems.PathsToSubset
 public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
@@ -48,8 +49,10 @@ covering-dimension bound for the bucket-handle continuum:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
-The extension to bases with cut points was written by Codex (OpenAI's AI model) working
-under the direction of David R. MacIver.
+The path to the base was moved from the general attachment operator, written by Claude
+Opus 5.5 (Anthropic's AI model) working under the direction of Deklan Webster.
+The extension to bases with cut points and the refactoring of the path arguments were
+written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -752,10 +755,11 @@ theorem polishSpace [PolishSpace K] : PolishSpace (RigidAttachment K d) := by
 /-- Inclusion of the base `K` into `RigidAttachment K d` as `K × {0}`. -/
 def baseIncl (k : K) : RigidAttachment K d := ⟨(k, 0), Or.inl rfl⟩
 
-/-- `baseIncl` is a closed embedding whenever `K` is `T₂`. -/
+theorem continuous_baseIncl : Continuous (baseIncl (d := d)) :=
+  (continuous_id.prodMk continuous_const).subtype_mk _
+
+/-- The base is a closed subspace of the attachment. -/
 theorem isClosedEmbedding_baseIncl : Topology.IsClosedEmbedding (baseIncl (d := d)) := by
-  have hcont : Continuous (baseIncl (d := d)) :=
-    (continuous_id.prodMk continuous_const).subtype_mk _
   have hinj : Injective (baseIncl (d := d)) := fun _ _ h ↦
     congrArg (fun x : RigidAttachment K d ↦ x.val.1) h
   have hrange : range (baseIncl (d := d)) = {x : RigidAttachment K d | x.val.2 = 0} := by
@@ -777,7 +781,7 @@ theorem isClosedEmbedding_baseIncl : Topology.IsClosedEmbedding (baseIncl (d := 
         hUo.preimage (continuous_fst.comp continuous_subtypeVal), ?_⟩
       ext k; simp only [mem_preimage, baseIncl]
     · rintro ⟨W, hWo, rfl⟩
-      exact hWo.preimage hcont
+      exact hWo.preimage continuous_baseIncl
   exact ⟨⟨hind, hinj⟩, hcl⟩
 
 /-- Continuous retraction `RigidAttachment K d → K` onto the base. -/
@@ -833,6 +837,24 @@ theorem attachGeodesic_totalLen (x : RigidAttachment K d) :
   rcases x.property with h0 | ⟨n, _, hsub⟩
   · rw [h0]; exact subGeodesic_of_zero _
   · exact subGeodesic_totalLen hsub
+
+/-- The geodesic path from the base point below `x` to `x`. -/
+def pathToBase (x : RigidAttachment K d) : Path (baseIncl x.val.1) x where
+  toFun t := attachGeodesic ((t : ℝ) * subTotalLen x.val.2) x
+  continuous_toFun := continuous_attachGeodesic.comp
+    ((continuous_subtypeVal.mul continuous_const).prodMk continuous_const)
+  source' := by simp [attachGeodesic_zero]
+  target' := by simp [attachGeodesic_totalLen]
+
+theorem pathToBase_apply_snd_le (x : RigidAttachment K d) (t : I) (e : ℕ) :
+    ((pathToBase x t).val.2 e : ℝ) ≤ (x.val.2 e : ℝ) :=
+  subGeodesic_le _ _ e
+
+/-- The union of the fibres over a preconnected part of the base is preconnected. -/
+theorem isPreconnected_preimage_baseRetract {S : Set K} (hS : IsPreconnected S) :
+    IsPreconnected (baseRetract (d := d) ⁻¹' S) :=
+  isPreconnected_preimage_of_paths_to_section continuous_baseIncl baseRetract_baseIncl
+    pathToBase (fun _ _ ↦ rfl) hS
 
 omit [TopologicalSpace K] in
 /-- `RigidAttachment K d` is nontrivial (each attached subtree contains a nonzero point). -/
@@ -897,59 +919,21 @@ theorem not_nowhereLocallyCompactSpace :
 
 /-! ### Contractibility and connectedness -/
 
-/-- `RigidAttachment K d` is contractible whenever `K` is contractible (geodesically deform every
-subtree onto `K × {0}`, then contract `K`). -/
-theorem contractibleSpace [ContractibleSpace K] : ContractibleSpace (RigidAttachment K d) := by
-  obtain ⟨k₀, ⟨HK⟩⟩ := id_nullhomotopic K
-  let clamp : I × RigidAttachment K d → I := fun p ↦
-    ⟨max 0 (min 1 (2 * (p.1 : ℝ) - 1)), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
-  let Hfun : I × RigidAttachment K d → RigidAttachment K d := fun p ↦
-    if (p.1 : ℝ) ≤ 1 / 2 then
-      attachGeodesic ((1 - 2 * (p.1 : ℝ)) * subTotalLen p.2.val.2) p.2
-    else
-      baseIncl (HK (clamp p, p.2.val.1))
-  let H : ContinuousMap.Homotopy (ContinuousMap.id (RigidAttachment K d))
-      (ContinuousMap.const (RigidAttachment K d) (baseIncl k₀)) :=
-    { toFun := Hfun
-      continuous_toFun := by
-        refine Continuous.if_le ?_ ?_
-          (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
-        · exact continuous_attachGeodesic.comp
-            (((continuous_const.sub (continuous_const.mul
-              (continuous_subtypeVal.comp continuous_fst))).mul
-              (continuous_subTotalLen_attach.comp continuous_snd)).prodMk continuous_snd)
-        · have hbase : Continuous (baseIncl (d := d)) :=
-            (continuous_id.prodMk continuous_const).subtype_mk _
-          have hclamp : Continuous clamp := Continuous.subtype_mk
-            (continuous_const.max (continuous_const.min
-              ((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).sub
-                continuous_const))) _
-          exact hbase.comp (HK.continuous.comp
-            (hclamp.prodMk (continuous_fst.comp (continuous_subtypeVal.comp continuous_snd))))
-        · intro p hp
-          have h1 : (1 - 2 * (p.1 : ℝ)) * subTotalLen p.2.val.2 = 0 := by rw [hp]; ring
-          rw [h1, attachGeodesic_zero]
-          have h0 : clamp p = 0 := by
-            apply Subtype.ext; change max 0 (min 1 (2 * (p.1 : ℝ) - 1)) = 0; rw [hp]; norm_num
-          rw [h0, HK.apply_zero]
-          rfl
-      map_zero_left := fun x ↦ by
-        have h0 : ((0 : I) : ℝ) ≤ 1 / 2 := by norm_num
-        dsimp only [Hfun]
-        rw [ite_eq_left h0]
-        have hval : (1 - 2 * ((0 : I) : ℝ)) * subTotalLen x.val.2 = subTotalLen x.val.2 := by
-          norm_num
-        rw [hval, attachGeodesic_totalLen]
-        rfl
-      map_one_left := fun x ↦ by
-        have h1 : ¬((1 : I) : ℝ) ≤ 1 / 2 := by norm_num
-        dsimp only [Hfun]
-        rw [ite_eq_right h1]
-        have hone : clamp (1, x) = 1 := by
-          apply Subtype.ext; change max 0 (min 1 (2 * ((1 : I) : ℝ) - 1)) = 1; norm_num
-        rw [hone, HK.apply_one]
-        rfl }
-  exact (contractible_iff_id_nullhomotopic (RigidAttachment K d)).2 ⟨baseIncl k₀, ⟨H⟩⟩
+/-- The paths from the base depend continuously on both point and time. -/
+theorem continuous_pathToBase :
+    Continuous (fun p : I × RigidAttachment K d ↦ pathToBase p.2 p.1) :=
+  continuous_attachGeodesic.comp
+    (((continuous_subtypeVal.comp continuous_fst).mul
+      (continuous_subTotalLen_attach.comp continuous_snd)).prodMk continuous_snd)
+
+/-- The attachment retracts onto its base by the geodesic homotopy. -/
+def homotopyEquivBase : ContinuousMap.HomotopyEquiv (RigidAttachment K d) K :=
+  homotopyEquivOfSectionPaths baseRetract ⟨baseIncl, continuous_baseIncl⟩ baseRetract_baseIncl
+    pathToBase continuous_pathToBase
+
+/-- The attachment over a contractible base is contractible. -/
+theorem contractibleSpace [ContractibleSpace K] : ContractibleSpace (RigidAttachment K d) :=
+  homotopyEquivBase.contractibleSpace
 
 /-- `RigidAttachment K d` is path-preconnected whenever `K` is contractible. -/
 theorem pathPreconnectedSpace [ContractibleSpace K] :
@@ -968,29 +952,13 @@ theorem preconnectedSpace [ContractibleSpace K] : PreconnectedSpace (RigidAttach
 
 /-! ### Local connectedness -/
 
-/-- A subset `S` containing a preconnected base `B` where every `x ∈ S` is joined by a path in `S`
-to some point of `B` is preconnected. -/
+/-- A path-range formulation of the criterion for paths to a preconnected subset. -/
 private theorem isPreconnected_of_paths_to_set {X : Type*} [TopologicalSpace X] {S B : Set X}
     (hB : IsPreconnected B) (hBS : B ⊆ S)
     (hpath : ∀ x ∈ S, ∃ b ∈ B, ∃ γ : Path x b, range γ ⊆ S) : IsPreconnected S := by
-  intro U V hUo hVo hcov ⟨x, hxS, hxU⟩ ⟨y, hyS, hyV⟩
-  obtain ⟨bx, hbxB, γx, hγx⟩ := hpath x hxS
-  obtain ⟨by_, hbyB, γy, hγy⟩ := hpath y hyS
-  by_cases hbxU : bx ∈ U
-  · by_cases hbyV : by_ ∈ V
-    · obtain ⟨z, hzB, hzU, hzV⟩ :=
-        hB U V hUo hVo (hBS.trans hcov) ⟨bx, hbxB, hbxU⟩ ⟨by_, hbyB, hbyV⟩
-      exact ⟨z, hBS hzB, hzU, hzV⟩
-    · have hbyU : by_ ∈ U := (hcov (hBS hbyB)).resolve_right hbyV
-      have hconn : IsPreconnected (range γy) := isPreconnected_range γy.continuous
-      obtain ⟨z, hz, hzU, hzV⟩ := hconn U V hUo hVo (hγy.trans hcov)
-        ⟨by_, ⟨1, γy.target⟩, hbyU⟩ ⟨y, ⟨0, γy.source⟩, hyV⟩
-      exact ⟨z, hγy hz, hzU, hzV⟩
-  · have hbxV : bx ∈ V := (hcov (hBS hbxB)).resolve_left hbxU
-    have hconn : IsPreconnected (range γx) := isPreconnected_range γx.continuous
-    obtain ⟨z, hz, hzU, hzV⟩ := hconn U V hUo hVo (hγx.trans hcov)
-      ⟨x, ⟨0, γx.source⟩, hxU⟩ ⟨bx, ⟨1, γx.target⟩, hbxV⟩
-    exact ⟨z, hγx hz, hzU, hzV⟩
+  refine isPreconnected_of_joinedIn hB hBS fun x hx ↦ ?_
+  obtain ⟨b, hb, γ, hγ⟩ := hpath x hx
+  exact ⟨b, hb, γ, range_subset_iff.mp hγ⟩
 
 /-- Helper: extract a finite coordinate box around `0 : ℕ → I` inside an open set `O ∋ 0`. -/
 private theorem exists_finset_eps_nhds_zero {O : Set (ℕ → I)} (hOo : IsOpen O)
@@ -1133,19 +1101,12 @@ theorem locallyConnectedSpace [LocallyConnectedSpace K] :
     have hGconn : IsPreconnected G := by
       let B : Set (RigidAttachment K d) := baseIncl '' U₀
       have hBconn : IsPreconnected B :=
-        hU₀conn.image baseIncl ((continuous_id.prodMk continuous_const).subtype_mk _).continuousOn
+        hU₀conn.image baseIncl continuous_baseIncl.continuousOn
       have hBG : B ⊆ G := by
         rintro _ ⟨k, hk, rfl⟩
         exact ⟨hk, fun _ _ ↦ by simpa only [baseIncl, Pi.zero_apply, Icc.coe_zero] using hδpos⟩
       refine isPreconnected_of_paths_to_set hBconn hBG fun y ⟨hy1, hy2⟩ ↦ ?_
-      let γ : Path y (baseIncl y.val.1) :=
-        { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen y.val.2) y
-          continuous_toFun := continuous_attachGeodesic.comp
-            (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-              continuous_const)
-          source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-          target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
-      refine ⟨baseIncl y.val.1, ⟨y.val.1, hy1, rfl⟩, γ, ?_⟩
+      refine ⟨baseIncl y.val.1, ⟨y.val.1, hy1, rfl⟩, (pathToBase y).symm, ?_⟩
       rintro _ ⟨t, rfl⟩
       refine ⟨hy1, fun n hn ↦ ?_⟩
       exact lt_of_le_of_lt (subGeodesic_le _ y.val.2 (stemEdge n)) (hy2 n hn)
@@ -1753,7 +1714,7 @@ theorem coveringDimLe_add_two [T2Space K] [CompactSpace K] {dimK : ℕ} (hK : Co
     fun i ↦ isOpen_induced_iff.1 (hUo i)
   choose W hWo hWpre using hU_amb
   let UK : Fin m → Set K := fun i ↦ baseIncl (d := d) ⁻¹' U i
-  have hUKo : ∀ i, IsOpen (UK i) := fun i ↦ (hUo i).preimage isClosedEmbedding_baseIncl.continuous
+  have hUKo : ∀ i, IsOpen (UK i) := fun i ↦ (hUo i).preimage continuous_baseIncl
   have hUKcov : (⋃ i, UK i) = univ := by
     rw [← preimage_iUnion, hUcov, preimage_univ]
   obtain ⟨V₀, hV₀o, hV₀U, hV₀cov, hV₀ord⟩ := hK m UK hUKo hUKcov
@@ -2073,18 +2034,11 @@ private theorem isPreconnected_lower_attach [PreconnectedSpace K] (e : ℕ) {c :
     IsPreconnected {x : RigidAttachment K d | (x.val.2 e : ℝ) < c} := by
   let B : Set (RigidAttachment K d) := range (baseIncl (d := d))
   have hB : IsPreconnected B :=
-    isPreconnected_range ((continuous_id.prodMk continuous_const).subtype_mk _)
+    isPreconnected_range continuous_baseIncl
   have hBS : B ⊆ {x : RigidAttachment K d | (x.val.2 e : ℝ) < c} := by
     rintro _ ⟨k, rfl⟩; simpa only [baseIncl, mem_ofPred_eq, Pi.zero_apply, Icc.coe_zero] using hc
   refine isPreconnected_of_paths_to_set hB hBS fun x hx ↦ ?_
-  let γ : Path x (baseIncl x.val.1) :=
-    { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen x.val.2) x
-      continuous_toFun := continuous_attachGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
-  refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, γ, ?_⟩
+  refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, (pathToBase x).symm, ?_⟩
   rintro _ ⟨t, rfl⟩
   exact lt_of_le_of_lt (subGeodesic_le _ x.val.2 e) hx
 
@@ -2276,22 +2230,7 @@ private theorem nonTreeBranchPt_complement_base
   let k₀ : K := y.val.1
   let V0 : Set (RigidAttachment K d) := {x | x.val.1 ≠ k₀}
   let V1 : Set (RigidAttachment K d) := {x | x.val.1 = k₀ ∧ x.val.2 ≠ 0}
-  have hV0 : IsPreconnected V0 := by
-    let B : Set (RigidAttachment K d) := baseIncl '' ({k₀}ᶜ : Set K)
-    have hB : IsPreconnected B :=
-      (hKpunct k₀).image baseIncl
-        ((continuous_id.prodMk continuous_const).subtype_mk _).continuousOn
-    have hBV0 : B ⊆ V0 := by rintro _ ⟨k, hk, rfl⟩; exact hk
-    refine isPreconnected_of_paths_to_set hB hBV0 fun x hx ↦ ?_
-    let γ : Path x (baseIncl x.val.1) :=
-      { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen x.val.2) x
-        continuous_toFun := continuous_attachGeodesic.comp
-          (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-            continuous_const)
-        source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-        target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
-    refine ⟨baseIncl x.val.1, ⟨x.val.1, hx, rfl⟩, γ, ?_⟩
-    rintro _ ⟨t, rfl⟩; exact hx
+  have hV0 : IsPreconnected V0 := isPreconnected_preimage_baseRetract (hKpunct k₀)
   have hV1 : IsPreconnected V1 := by
     by_cases hk0 : ∃ n, d n = k₀
     · obtain ⟨n, hn⟩ := hk0
@@ -2355,19 +2294,12 @@ private theorem nonTreeBranchPt_complement_inf [PreconnectedSpace K]
       exact ⟨e', by omega, he'pos⟩
   let B : Set (RigidAttachment K d) := range (baseIncl (d := d))
   have hB : IsPreconnected B :=
-    isPreconnected_range ((continuous_id.prodMk continuous_const).subtype_mk _)
+    isPreconnected_range continuous_baseIncl
   have hBsub : B ⊆ ({y}ᶜ : Set (RigidAttachment K d)) := by
     rintro _ ⟨k, rfl⟩ heq
     exact hy0 (congrArg (fun z : RigidAttachment K d ↦ z.val.2) heq.symm)
   refine isPreconnected_of_paths_to_set hB hBsub fun x hx ↦ ?_
-  let γ : Path x (baseIncl x.val.1) :=
-    { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen x.val.2) x
-      continuous_toFun := continuous_attachGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
-  refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, γ, ?_⟩
+  refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, (pathToBase x).symm, ?_⟩
   rintro _ ⟨t, rfl⟩ heq
   have hx1 : x.val.1 = d n := (congrArg (fun z : RigidAttachment K d ↦ z.val.1) heq).trans hy1
   have hle_all : ∀ a, (y.val.2 a : ℝ) ≤ (x.val.2 a : ℝ) := fun a ↦ by
@@ -2518,19 +2450,12 @@ theorem nonTreeBranchPt_complement_le_two_off_base [PreconnectedSpace K]
         have hconn : IsPreconnected ({y}ᶜ : Set (RigidAttachment K d)) := by
           let B : Set (RigidAttachment K d) := range (baseIncl (d := d))
           have hB : IsPreconnected B :=
-            isPreconnected_range ((continuous_id.prodMk continuous_const).subtype_mk _)
+            isPreconnected_range continuous_baseIncl
           have hBsub : B ⊆ ({y}ᶜ : Set (RigidAttachment K d)) := by
             rintro _ ⟨k, rfl⟩ heq
             exact hy0 (congrArg (fun z : RigidAttachment K d ↦ z.val.2) heq.symm)
           refine isPreconnected_of_paths_to_set hB hBsub fun x hx ↦ ?_
-          let γ : Path x (baseIncl x.val.1) :=
-            { toFun := fun t ↦ attachGeodesic ((1 - (t : ℝ)) * subTotalLen x.val.2) x
-              continuous_toFun := continuous_attachGeodesic.comp
-                (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-                  continuous_const)
-              source' := by simp only [Icc.coe_zero, sub_zero, one_mul, attachGeodesic_totalLen]
-              target' := by simp only [Icc.coe_one, sub_self, zero_mul, attachGeodesic_zero] }
-          refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, γ, ?_⟩
+          refine ⟨baseIncl x.val.1, ⟨x.val.1, rfl⟩, (pathToBase x).symm, ?_⟩
           rintro _ ⟨t, rfl⟩ heq
           have hx1 : x.val.1 = d n :=
             (congrArg (fun z : RigidAttachment K d ↦ z.val.1) heq).trans hy1
@@ -3020,7 +2945,7 @@ theorem not_hasCountableDispersionSet (hK : ¬HasCountableDispersionSet K) :
   have hinj : Injective (baseIncl (d := d)) := isClosedEmbedding_baseIncl.injective
   refine ⟨baseIncl ⁻¹' D, hDc.preimage hinj, fun s hs hsc a ha b hb ↦ ?_⟩
   have himg : baseIncl (d := d) '' s ⊆ Dᶜ := by rintro _ ⟨x, hx, rfl⟩; exact hs hx
-  exact hinj (hDtd _ himg (hsc.image _ isClosedEmbedding_baseIncl.continuous.continuousOn)
+  exact hinj (hDtd _ himg (hsc.image _ continuous_baseIncl.continuousOn)
     ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩)
 
 /-- `RigidAttachment K d` has no dispersion point whenever `K` has no countable dispersion set. -/
@@ -4914,7 +4839,7 @@ theorem not_fixedPointProperty : ¬FixedPointProperty RigidRealPower := by
   intro _
   let i : C(ℝ, RigidRealPower) :=
     ⟨fun t ↦ RigidAttachment.baseIncl (fun _ ↦ t),
-      RigidAttachment.isClosedEmbedding_baseIncl.continuous.comp
+      RigidAttachment.continuous_baseIncl.comp
         (continuous_pi fun _ ↦ continuous_id)⟩
   let r : C(RigidRealPower, ℝ) :=
     ⟨fun x ↦ x.val.1 0, (continuous_apply 0).comp (continuous_fst.comp continuous_subtypeVal)⟩

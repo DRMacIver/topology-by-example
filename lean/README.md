@@ -767,8 +767,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Slices/SumGenerators` characterises the families of spaces needed
   for generation by nonempty finite sums. `Slices/ClauseBounds` gives
   lower bounds on the number of clauses and literal occurrences in
-  a theory on finitely many properties. Both apply to the study of
-  isolated points, clopen sets and real images.
+  a theory on finitely many properties. Both apply to the studies of
+  isolated points, clopen sets and real images, compact neighbourhoods
+  and separation, and isolated points and local compactness.
 * `Theorems/SequenceKNetworks` tests families meeting compact sets
   countably often on convergent sequences. `CountableProductNetworks`
   applies the test to products. `KNetworkPiBase`, `LocalWeakNetworks`,
@@ -779,6 +780,55 @@ For definitions, examples and queries see the [guide to the properties](../notes
   k-networks. `Spaces/RowwiseCofinite` gives a countable
   Fréchet–Urysohn space with a countable k-network and uncountable
   π-character.
+* `Theorems/DiscreteLayerIsolation` and `DiscreteLayerNetworks`
+  study isolation and networks in σ-discrete spaces. In first countable
+  σ-discrete spaces, `SigmaDiscreteCharacter` covers each compact set
+  by the saturations of countably many of its points. Together with
+  `CountableCompactType` this gives a countable outer base.
+  `LocalCCCNetworks` and `StarNetworkCCC` relate chain conditions,
+  local countability and star covers. `SigmaNetworkSaturations`
+  treats point saturations and `AlmostPPiWeight` treats π-bases of
+  hereditarily separable almost P-spaces.
+* `Operators/ClosedExtensionNetworks`, `ClosedExtensionDiscrete` and
+  `CofiniteLayerNetworks` transfer networks, σ-discreteness and
+  sequence properties across extensions. `SupportCompactness`,
+  `SupportNetworks` and `SupportChainConditions` treat compact sets,
+  networks and chain conditions in finite support extensions.
+  `Spaces/FiniteSetWords`, `FiniteSetWordsCharacter`, `LinkedGridRows`,
+  `AllSequenceTips` and `CantorIntervals` give examples separating
+  local compactness, countable type and local network conditions.
+* `Theorems/CoreCompactCozero` and `SigmaCompactCozero` relate closed
+  cozero sets to countable tightness, σ-discreteness and compactness
+  in F-spaces. `NetworkPointClosures` gives a criterion for countable
+  metacompactness, and `FeebleFiniteNeighbourhoods` treats regular open sets.
+  `Spaces/UltrafilterPairs`, `UltrafilterPairExamples` and
+  `RationalUltrafilterLevels` give examples with dense isolated points.
+* `Theorems/PseudonormalKNetworks` separates closed discrete sets
+  by means of k-networks. `SigmaDiscreteBumps`, `ClopenNeighbourhoods`,
+  `ClopenClosedPoints`, `CountableClopenBumps`, `CompactClopenBumps` and
+  `ClosedPointComponents` study closed points in pseudonormal σ-discrete
+  spaces and deduce separation and compactness properties.
+* `Spaces/LuzinTraces`, `LuzinPsi` and `LuzinRecursion` develop a
+  Ψ-space on a Luzin family. `LuzinColumns` and `LuzinUltrafilters`
+  vary its compact sets while retaining the obstruction to separating
+  an uncountable closed discrete set.
+* `Theorems/RimSeparation` and `Spaces/FenceSeparation` prove
+  pseudonormality for spaces built in `ThickFence`, `BranchingFence`,
+  `BranchingFenceNetworks`, `FenceApex` and `FenceTransfers`. Examples
+  appear in `LuzinFence`, `BranchingLuzinFences`, `OpenFence` and
+  `BranchingFenceT0`.
+* `Theorems/EscapingCompactOpens` and `Spaces/EscapeTreeExtension`,
+  `EscapeExtensionStars`, `EscapingBranches` and `SequenceBridges`
+  study compact open sets and star covers. `Operators/PrivatePointSeparation`
+  and `DensePrivateLeaves` supply the extensions used with
+  `Spaces/LuzinHeightSeparation`, `LuzinHeights` and `HeightLeaves`.
+* `Theorems/ClosedCompactLayers`, `CoreCompactCovers`,
+  `CoreCompactTypeCovers` and `SubmetaLayers` give countable
+  decompositions from open refinements. `Spaces/TwinApexLayers`,
+  `TwinApex`, `RationalColumnBridges`, `MadMarkers`, `MadMarkerTests`,
+  `MadMarkerSpaces`, `SharedSequence`, `SharedSequenceNetworks`,
+  `SharedSequenceStars`, `StaircaseRows`, `GenericIntervals` and
+  `AllSequenceTipsCardinality` treat the examples for these results.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart
@@ -1169,7 +1219,9 @@ gives the requested conclusion of TBE-OP-3388.
   individual bits. `BinaryChevronCompact` proves compactness and sequential
   compactness for both. `BinaryChevronBranches` identifies the Cantor cube
   on the top level in the second topology and embeds the ultrafilter space of
-  the natural numbers there. `BinaryChevronExamples` collects the six
+  the natural numbers there. `BinaryChevronCantor` characterises density
+  of the isolated points and constructs Cantor retractions.
+  `BinaryChevronExamples` collects the six
   [examples](../content/families/binary-chevron/index.md).
 
 ### Initial chains and countable tightness
@@ -2591,8 +2643,9 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   - `AlexandroffPlank.lean`, `ThomasPlank.lean`, `DeletedDieudonnePlank.lean`, `DieudonnePlank.lean`:
     the Alexandroff, Thomas, deleted Dieudonné and Dieudonné planks (through
     `Theorems/DeletedProduct.lean`).
-  - `AlexandroffSquare.lean`: the Alexandroff square. `ConcentricCircles.lean`: concentric circles,
-    with the general Alexandroff duplicate `AlexandroffDuplicate Y`. `StrongParallelLine.lean`: the
+  - `AlexandroffSquare.lean`: the Alexandroff square. `AlexandroffDuplicate.lean`: the general Alexandroff duplicate
+    `AlexandroffDuplicate Y`, its basic open blocks and compactness.
+    `ConcentricCircles.lean`: concentric circles, the duplicate of the circle. `StrongParallelLine.lean`: the
     strong parallel line topology, with lemmas on the double arrow space.
   - `AlteredLongRay.lean`, `LongCircle.lean`: the altered long ray and the long circle (the
     one-point compactification of the long line). `OmegaOnePlusOnePlusReverseOmega.lean`: the

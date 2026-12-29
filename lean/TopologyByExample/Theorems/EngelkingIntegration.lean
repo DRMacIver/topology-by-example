@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.TinyBundle022
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.UniqueSequentialLimits
+import TopologyByExample.Theorems.RefinementPullbacks
 
 /-!
 # Theorems integrated from Engelking's *General Topology* and related gaps
@@ -374,81 +375,6 @@ theorem countable_prod_iff [Nonempty X] [Nonempty Y] :
       Function.Injective.countable (Prod.mk_right_injective x₀)⟩
   · rintro ⟨_, _⟩
     exact inferInstance
-
-/-- A retract of a paracompact space is paracompact. -/
-private theorem paracompactSpace_of_retract [ParacompactSpace Y] {i : X → Y} {r : Y → X}
-    (hi : Continuous i) (hr : Continuous r) (hri : Function.LeftInverse r i) :
-    ParacompactSpace X := by
-  rw [paracompactSpace_iff_sets]
-  intro U hUo hU
-  let U' : Set (Set Y) := (fun u ↦ r ⁻¹' u) '' U
-  have hU'o : ∀ u' ∈ U', IsOpen u' := by
-    rintro _ ⟨u, hu, rfl⟩
-    exact (hUo u hu).preimage hr
-  have hU'c : ⋃₀ U' = univ := by
-    ext y
-    simp only [mem_sUnion, mem_univ, iff_true]
-    obtain ⟨u, hu, hyu⟩ := mem_sUnion.1 (hU.symm ▸ mem_univ (r y))
-    exact ⟨r ⁻¹' u, ⟨u, hu, rfl⟩, hyu⟩
-  obtain ⟨V', hV'o, hV'c, hV'lf, hV'U⟩ := paracompactSpace_iff_sets.1 ‹_› U' hU'o hU'c
-  let V : Set (Set X) := (fun v' ↦ i ⁻¹' v') '' V'
-  refine ⟨V, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨v', hv', rfl⟩
-    exact (hV'o v' hv').preimage hi
-  · ext x
-    simp only [mem_sUnion, mem_univ, iff_true]
-    obtain ⟨v', hv', hxv'⟩ := mem_sUnion.1 (hV'c.symm ▸ mem_univ (i x))
-    exact ⟨i ⁻¹' v', ⟨v', hv', rfl⟩, hxv'⟩
-  · rw [locallyFinite_subtype_iff]
-    intro x
-    obtain ⟨t, ht, htf⟩ := (locallyFinite_subtype_iff.1 hV'lf) (i x)
-    refine ⟨i ⁻¹' t, hi.continuousAt.preimage_mem_nhds ht, ?_⟩
-    have hsub : {v ∈ V | (v ∩ i ⁻¹' t).Nonempty} ⊆
-        (fun v' ↦ i ⁻¹' v') '' {v' ∈ V' | (v' ∩ t).Nonempty} := by
-      rintro _ ⟨⟨v', hv', rfl⟩, ⟨z, hzv', hzt⟩⟩
-      exact ⟨v', ⟨hv', ⟨i z, hzv', hzt⟩⟩, rfl⟩
-    exact (htf.image _).subset hsub
-  · rintro _ ⟨v', hv', rfl⟩
-    obtain ⟨_, ⟨u, hu, rfl⟩, hv'u⟩ := hV'U v' hv'
-    exact ⟨u, hu, fun x hx ↦ by simpa [hri x] using hv'u hx⟩
-
-/-- A retract of a countably paracompact space is countably paracompact. -/
-private theorem countablyParacompactSpace_of_retract [CountablyParacompactSpace Y]
-    {i : X → Y} {r : Y → X} (hi : Continuous i) (hr : Continuous r)
-    (hri : Function.LeftInverse r i) : CountablyParacompactSpace X := by
-  refine ⟨fun U hUc hUo hU ↦ ?_⟩
-  let U' : Set (Set Y) := (fun u ↦ r ⁻¹' u) '' U
-  have hU'c_cnt : U'.Countable := hUc.image _
-  have hU'o : ∀ u' ∈ U', IsOpen u' := by
-    rintro _ ⟨u, hu, rfl⟩
-    exact (hUo u hu).preimage hr
-  have hU'c : ⋃₀ U' = univ := by
-    ext y
-    simp only [mem_sUnion, mem_univ, iff_true]
-    obtain ⟨u, hu, hyu⟩ := mem_sUnion.1 (hU.symm ▸ mem_univ (r y))
-    exact ⟨r ⁻¹' u, ⟨u, hu, rfl⟩, hyu⟩
-  obtain ⟨V', hV'o, hV'c, hV'lf, hV'U⟩ :=
-    CountablyParacompactSpace.locallyFinite_refinement U' hU'c_cnt hU'o hU'c
-  let V : Set (Set X) := (fun v' ↦ i ⁻¹' v') '' V'
-  refine ⟨V, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨v', hv', rfl⟩
-    exact (hV'o v' hv').preimage hi
-  · ext x
-    simp only [mem_sUnion, mem_univ, iff_true]
-    obtain ⟨v', hv', hxv'⟩ := mem_sUnion.1 (hV'c.symm ▸ mem_univ (i x))
-    exact ⟨i ⁻¹' v', ⟨v', hv', rfl⟩, hxv'⟩
-  · rw [locallyFinite_subtype_iff]
-    intro x
-    obtain ⟨t, ht, htf⟩ := (locallyFinite_subtype_iff.1 hV'lf) (i x)
-    refine ⟨i ⁻¹' t, hi.continuousAt.preimage_mem_nhds ht, ?_⟩
-    have hsub : {v ∈ V | (v ∩ i ⁻¹' t).Nonempty} ⊆
-        (fun v' ↦ i ⁻¹' v') '' {v' ∈ V' | (v' ∩ t).Nonempty} := by
-      rintro _ ⟨⟨v', hv', rfl⟩, ⟨z, hzv', hzt⟩⟩
-      exact ⟨v', ⟨hv', ⟨i z, hzv', hzt⟩⟩, rfl⟩
-    exact (htf.image _).subset hsub
-  · rintro _ ⟨v', hv', rfl⟩
-    obtain ⟨_, ⟨u, hu, rfl⟩, hv'u⟩ := hV'U v' hv'
-    exact ⟨u, hu, fun x hx ↦ by simpa [hri x] using hv'u hx⟩
 
 /-- If `X × Y` is paracompact and `Y` is nonempty, then `X` is paracompact (Engelking 5.1.29). -/
 theorem paracompactSpace_of_paracompactSpace_prod_left [Nonempty Y]

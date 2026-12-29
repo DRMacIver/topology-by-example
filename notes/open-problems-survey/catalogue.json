@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11729,
+  "total_problems": 11730,
   "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5586,
+      "B": 5587,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10714,
+      "Type A (ZFC)": 10715,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4888,
+      "literature": 4889,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7480,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1183,
+      "Wave 1 (OPIT I & II)": 1184,
       "Wave 3 (Monographs)": 1030,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1398
     },
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1392
+        "count": 1393
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 28
+        "count": 29
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -3432,7 +3432,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28, Problem 6, p. 244",
       "axioms_or_forcing_note": "Refuted consistently (Shelah/Gorelic built Lindelof T3 spaces with G_delta points of size > c); consistency of the upper bound |X| <= c is open",
-      "status_notes": "Open as of 2026. Shelah (and Gorelic under CH) showed that arbitrarily large or aleph_2-sized Lindelof regular spaces with G_delta-points can exist consistently, while Tall and Scheepers-Tall studied whether collapsing a supercompact/huge cardinal makes |X| <= c hold consistently.",
+      "status_notes": "Half solved. The bound fails consistently with CH, formalised here by an ℵ₂-sized Rothberger space. Shelah forced a zero-dimensional Lindelöf space with G_delta points of size aleph_2, and Gorelic one of size 2^{aleph_1}, which can be arbitrarily large, consistently with CH. The consistency of the upper bound remains open. Tall obtained it for indestructibly Lindelöf spaces by collapsing a supercompact cardinal, and Scheepers from a measurable cardinal. Usuba (Fund. Math. 237 (2017), 249–260) shows that with CH the bound for regular spaces needs at least the consistency of a weakly compact cardinal.",
       "rank": 9,
       "id": "TBE-OP-0009",
       "difficulty": "D5",
@@ -3783,7 +3783,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 5, p. 111; Ch. 21, Problem 2, p. 191",
       "axioms_or_forcing_note": "ZFC (no ZFC upper bound at all on cellularity of compact homogeneous spaces is known)",
-      "status_notes": "Open in ZFC as of 2026. Maurice's / Alexandroff double powers achieve cellularity c, and de la Vega proved |X| <= 2^{t(X)} for homogeneous compacta, yet no upper bound on c(X) (even cardinal-bounded) is known for arbitrary compact homogeneous Hausdorff spaces.",
+      "status_notes": "Negative in ZFC. For every infinite cardinal there is a zero-dimensional homogeneous compact Hausdorff space of that cellularity.",
       "rank": 21,
       "id": "TBE-OP-0021"
     },
@@ -10113,7 +10113,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1B.5, p. 324",
       "axioms_or_forcing_note": "Every compact Hausdorff group has countable cellularity; van Douwen/Maurice/Bell constructed compact homogeneous spaces of cellularity c, while cellularity > c remains famously open.",
-      "status_notes": "Open in ZFC; one of the landmark open problems on cardinal invariants of homogeneous compacta.",
+      "status_notes": "Yes in ZFC; see TBE-OP-0021.",
       "rank": 241,
       "id": "TBE-OP-0241"
     },
@@ -14184,8 +14184,8 @@
       ],
       "source_id": "hart-van-mill-2025",
       "locator": "Section 3, Problem 20, p. 7",
-      "axioms_or_forcing_note": "N* itself is compact zero-dimensional hence strongly zero-dimensional, and every C*-embedded subspace is too, but strong zero-dimensionality is not hereditary in general.",
-      "status_notes": "Open in 2025 (Hart-van Mill Problem 20; if negative, it is also open whether covering dimension of subspaces of N* is bounded).",
+      "axioms_or_forcing_note": "ZFC (refuted). N* itself is compact zero-dimensional hence strongly zero-dimensional, and every C*-embedded subspace is too, but strong zero-dimensionality is not hereditary in general.",
+      "status_notes": "No. In ZFC there is a subspace X of N* with a continuous real function f for which no clopen subset of X contains the zero set of f and lies in {f < 1}, so X is not strongly zero-dimensional. The question is Problem 20 of Hart and van Mill, and Question 1 of Dow and Hart's paper on a zero-dimensional F-space that is not strongly zero-dimensional (Topology Appl. 310, 2022). Whether the covering dimension of subspaces of N* is bounded is TBE-OP-1749.",
       "rank": 383,
       "id": "TBE-OP-0383"
     },
@@ -16629,7 +16629,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "Question 3.19(i), p. 15",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 42(2) (2024).",
+      "status_notes": "Negative in ZFC. The countable power of a Raĭkov complete minimal group can fail to be minimal, as in TBE-OP-2001. The question is surveyed in QAGT 42(2) (2024).",
       "rank": 469,
       "id": "TBE-OP-0469"
     },
@@ -16658,7 +16658,7 @@
       "source_id": "qagt-v42n2-p75-dikranjan",
       "locator": "Question 3.19(ii), p. 15",
       "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 42(2) (2024).",
+      "status_notes": "Negative in ZFC. There is a sequence of locally compact minimal groups whose product is not minimal. Surveyed in QAGT 42(2) (2024).",
       "rank": 470,
       "id": "TBE-OP-0470"
     },
@@ -16800,7 +16800,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.36, p. 265",
       "axioms_or_forcing_note": "ZFC question; Uspenskij proved Iso(U_1) is totally minimal and Roelcke-precompact, while Iso(U) is not Roelcke-precompact.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. Ghadernezhad and de la Nuez González (arXiv:1909.03136v3, Theorem C) prove that the group is totally minimal; the journal version of their paper omits the proof.",
       "rank": 475,
       "id": "TBE-OP-0475"
     },
@@ -19285,8 +19285,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Dow), Question 4, pp. 99–100",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Dow), Question 4, pp. 99–100; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "The affirmative answer is proved under the generalized continuum hypothesis, which is consistent with ZFC.",
+      "status_notes": "Half solved. Under GCH, U(κ) has a weak P_{κ⁺}-point for every singular κ. Whether ZFC proves this is not settled here. Baker and Kunen (Trans. Amer. Math. Soc. 353 (2001), 4083–4093) proved the regular case in ZFC and left the singular case open. Pearl (2003), pp. 99–100, words the remaining question as one about weak P_κ-points, but Baker and Kunen note that weak P_κ-points of βκ are already known to exist for singular κ. The open case is the one stated here.",
       "rank": 563,
       "id": "TBE-OP-0563"
     },
@@ -20506,7 +20506,7 @@
       "source_id": "qagt-v35n2-p89-a-v",
       "locator": "Problem 6.8, p. 99",
       "axioms_or_forcing_note": "ZFC. Coset-space version of van Douwen's cellularity problem.",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Negative in ZFC. Homogeneous zero-dimensional compacta are coset spaces (Arhangel'skii–Tkachenko, Theorem 3.5.15), and the homogeneous row spaces of TBE-OP-0021 have arbitrarily large cellularity.",
       "rank": 606,
       "id": "TBE-OP-0606"
     },
@@ -22787,7 +22787,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.24, p. 252",
       "axioms_or_forcing_note": "ZFC question; finite products are minimal (complete minimal groups are perfectly minimal), and arbitrary products of center-free minimal groups or totally minimal h-complete groups are minimal.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. A product of locally compact, hence Raĭkov complete, minimal groups can fail to be minimal; by TBE-OP-2001 even a countable power can.",
       "rank": 686,
       "id": "TBE-OP-0686"
     },
@@ -24574,7 +24574,7 @@
       "source_id": "qagt-v29n2-p91-tall",
       "locator": "Problem 4.10, p. 7",
       "axioms_or_forcing_note": "Consistency question over ZFC (proved consistent for Rothberger spaces from a measurable cardinal by Scheepers)",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Half solved. The bound fails consistently with CH, formalised here by an ℵ₂-sized Hausdorff Rothberger space with G_delta points. Scheepers and Tall (Fund. Math. 210 (2010), 1–46) had shown that Gorelic's space of size 2^{aleph_1} is Rothberger. The consistency of the upper bound for Menger spaces is the question asked by Tall and is not settled here.",
       "rank": 749,
       "id": "TBE-OP-0749"
     },
@@ -24743,8 +24743,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28, Problem 9, p. 245",
-      "axioms_or_forcing_note": "ZFC (consistent counterexamples exist under CH or forcing; ZFC counterexample vs consistency of positive answer is open)",
-      "status_notes": "Open as of 2026. Tall conjectured a ZFC counterexample exists, while partial reflection results hold for spaces of small character or under PFA/large-cardinal reflection.",
+      "axioms_or_forcing_note": "Consistent counterexamples are obtained by forcing (Koszmider–Tall 2002). Whether ZFC gives a counterexample, or the positive answer is consistent, is open.",
+      "status_notes": "Half solved: the negative answer is consistent. Koszmider and Tall (Proc. Amer. Math. Soc. 130 (2002), 2777–2787) force a regular T₁ Lindelöf space of size ℵ₂ with no Lindelöf subspace of size ℵ₁, and a forcing proof of such an example is formalised here. The consistency of the positive answer remains open. Tall expects a counterexample in ZFC. From a huge cardinal, Baumgartner and Tall obtain a positive answer, consistently with GCH, for first countable Lindelöf spaces of size ℵ₂.",
       "rank": 755,
       "id": "TBE-OP-0755",
       "difficulty": "D4",
@@ -38631,7 +38631,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 5 (Weiss), Question B6, p. 81",
       "axioms_or_forcing_note": "Smallest cardinality instance of the Hajnal–Juhász Lindelöf subspace problem.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Half solved: the negative answer is consistent, by Koszmider and Tall (Proc. Amer. Math. Soc. 130 (2002), 2777–2787). The formalised example of size ℵ₂ is the one used for TBE-OP-0755. The consistency of the positive answer remains open; it would follow from that of TBE-OP-0755.",
       "rank": 1247,
       "id": "TBE-OP-1247"
     },
@@ -45101,8 +45101,8 @@
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.5, p. 462",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "axioms_or_forcing_note": "CH suffices for existence.",
+      "status_notes": "Half solved: such a space exists under CH, and it can be chosen Fréchet–Urysohn. Existence in ZFC remains open. The source attributes the question to Arhangel'skii (1998b).",
       "rank": 1474,
       "id": "TBE-OP-1474"
     },
@@ -52872,7 +52872,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 20 (secondary question)",
       "axioms_or_forcing_note": "ZFC question; secondary to whether every subspace of N* is strongly zero-dimensional (dim = 0).",
-      "status_notes": "Open in Hart–van Mill (2025).",
+      "status_notes": "Open in Hart–van Mill (2025). The primary question has a negative answer in ZFC (TBE-OP-0383): some subspace of N* is not strongly zero-dimensional, so 0 is not a bound. No finite bound, and no proof that none exists, is recorded here.",
       "rank": 1749,
       "id": "TBE-OP-1749"
     },
@@ -54942,7 +54942,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31",
       "axioms_or_forcing_note": "ZFC problem; holds under CH or if the space is meta-Lindelof or collectionwise Hausdorff.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31).",
+      "status_notes": "Affirmative under CH, as Liu and Tanaka record on p. 31. The ZFC question remains open. A positive answer would also settle TBE-OP-3464 and TBE-OP-4638. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31).",
       "rank": 1823,
       "id": "TBE-OP-1823"
     },
@@ -55606,7 +55606,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gruenhage, Generalized Metrizable Spaces, Sec. 14 (after Theorem 14.2), p. 487",
       "axioms_or_forcing_note": "ZFC question; provably almost min(c, aleph_2)-resolvable in ZFC.",
-      "status_notes": "Juhász, Soukup, and Szentmiklóssy proved almost min(2^{aleph_0}, aleph_2)-resolvability; full almost c-resolvability remains open.",
+      "status_notes": "Half solved. The answer is yes under CH, formalised here. Juhász, Soukup and Szentmiklóssy (Israel J. Math. 166 (2008), 1–16) proved in Theorem 2.5 that every crowded monotonically normal space is almost min(2^{aleph_0}, aleph_2)-resolvable, and asked for almost c-resolvability in Problem 3.19(3). Whether ZFC proves it is not settled here; a counterexample would need c ≥ aleph_3.",
       "rank": 1846,
       "id": "TBE-OP-1846",
       "difficulty": "D4",
@@ -57663,7 +57663,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.5.3, Sec. 3.5, p. 181",
       "axioms_or_forcing_note": "ZFC (a p-homogeneous specialization of van Douwen's cellularity problem for homogeneous compacta).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Negative in ZFC. The product of a homogeneous row space (TBE-OP-0021) with a suitable binary cube is a compact p-homogeneous space of cellularity greater than the continuum.",
       "rank": 1919,
       "id": "TBE-OP-1919"
     },
@@ -58226,7 +58226,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.6, Open Problem 7.6.10, p. 475; §7.9, Open Problem 7.9.2, p. 498",
       "axioms_or_forcing_note": "ZFC (free topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. A product of the double arrow, a discrete label space and a convergent sequence has a non-Moscow free topological group. The same space works in TBE-OP-2365.",
       "rank": 1939,
       "id": "TBE-OP-1939"
     },
@@ -60012,7 +60012,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.24 (countable power), p. 252",
       "axioms_or_forcing_note": "ZFC specialization of Uspenskij's Question 3.24.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC by encoding a sequence of actions in one Raĭkov complete minimal group. This also refutes the arbitrary power assertion in TBE-OP-0469.",
       "rank": 2001,
       "id": "TBE-OP-2001"
     },
@@ -63873,7 +63873,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 19, p. 90",
       "axioms_or_forcing_note": "ZFC. Not even a consistent example is known (Todorcevic's MA compact factors are not w-spaces, since countable products of countably compact regular w-spaces are w-spaces).",
-      "status_notes": "Open as of 2026.",
+      "status_notes": "Disproved in ZFC: a countable product whose finite subproducts are all w-spaces is a w-space.",
       "rank": 2138,
       "id": "TBE-OP-2138"
     },
@@ -70206,7 +70206,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.9, Open Problem 7.9.2 (abelian case), p. 498",
       "axioms_or_forcing_note": "ZFC (abelian counterpart to Open Problem 7.6.10).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. The first-countable Tychonoff generating space used for TBE-OP-1939 also has a non-Moscow free abelian topological group.",
       "rank": 2365,
       "id": "TBE-OP-2365"
     },
@@ -71076,12 +71076,12 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 30(iii), p. 395",
-      "axioms_or_forcing_note": "ZFC open; proved for all groups of non-measurable cardinality (Tkachenko), so this is sensitive to measurable cardinals.",
-      "status_notes": "Open in ZFC (resolved below the first measurable cardinal).",
+      "axioms_or_forcing_note": "The consistency proof assumes CH and needs no bound on the cardinality. The source reports a positive answer for all groups of non-measurable cardinality (Tkachenko). The published theorem for groups of size at most 𝔠 (Dikranjan and Tkachenko, 2002) assumes Martin's Axiom.",
+      "status_notes": "Affirmative under CH without a cardinality restriction. The ZFC question remains open.",
       "rank": 2396,
       "id": "TBE-OP-2396",
       "difficulty": "D4",
-      "difficulty_reason": "Resolved below the first measurable cardinal, leaving a large-cardinal boundary in ZFC.",
+      "difficulty_reason": "The source reports a positive answer below the first measurable cardinal; the unrestricted ZFC question is open.",
       "bounty": 60
     },
     {
@@ -71846,7 +71846,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 3.11(a), p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; every regular paratopological group is Tychonoff (Banakh-Ravsky), and the Sorgenfrey line is submetrizable, but submetrizability in general remains open. Reported in issue #47 as answered in the literature; a formalisation has been proposed in pull request #55 (noted 2026-12-09; not reviewed here). Since formalised; see the solutions list.",
+      "status_notes": "Positive answer in ZFC, from the literature (T. Banakh and A. Ravsky, arXiv:1410.1504); formalised here. The semitopological case has a negative answer (TBE-OP-3962).",
       "rank": 2423,
       "id": "TBE-OP-2423"
     },
@@ -75098,8 +75098,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 4.4, p. 119",
-      "axioms_or_forcing_note": "Known in ZFC for α ≤ ω_2 (Juhász–Soukup–Weiss); whether ZFC provides examples for all α < ω_3 is open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Known in ZFC for α < ω₂ (Juhász–Weiss 1978) and for α = ω₂ (Juhász–Shelah–Soukup–Szentmiklóssy 2003). The failure of CH gives all positive α < ω₃ (Juhász–Shelah–Soukup–Szentmiklóssy 2003). The formalised proof uses Martin's axiom at ℵ₁.",
+      "status_notes": "Half solved: existence at all positive heights below ω₃ is consistent with ZFC, and follows from the failure of CH. The case of CH and the ZFC question remain open.",
       "rank": 2539,
       "id": "TBE-OP-2539"
     },
@@ -92382,8 +92382,8 @@
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 92, p. 53",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "axioms_or_forcing_note": "The question is stated in ZFC. The affirmative answer proved here assumes the continuum hypothesis.",
+      "status_notes": "Yes under the continuum hypothesis, so a counterexample cannot be constructed in ZFC. Whether the answer is yes in ZFC remains open. Asked in Tkachuk, Cp-theory in 2022, QAGT 41(2) (2023), Problem 92.",
       "rank": 3152,
       "id": "TBE-OP-3152"
     },
@@ -95631,8 +95631,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 30(i), p. 395",
-      "axioms_or_forcing_note": "ZFC open; every precompact abelian group is a quotient of some sequentially complete precompact abelian group.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The consistency proof assumes CH. Every precompact abelian group is a quotient of some sequentially complete precompact abelian group.",
+      "status_notes": "Affirmative under CH without a cardinality restriction. The ZFC question remains open.",
       "rank": 3269,
       "id": "TBE-OP-3269"
     },
@@ -96026,7 +96026,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 7.22(a), p. 35",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; known for metrizable X via countable o-tightness, open for general first-countable Tychonoff X.",
+      "status_notes": "Negative in ZFC. This is the same question as TBE-OP-1939. For metrizable X the answer is positive, since F(X) is then submetrizable.",
       "rank": 3283,
       "id": "TBE-OP-3283"
     },
@@ -101092,8 +101092,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31",
-      "axioms_or_forcing_note": "ZFC cardinal-invariant problem on symmetrizable squares.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31).",
+      "axioms_or_forcing_note": "Holds under CH, or if the space is meta-Lindelöf or collectionwise Hausdorff. The ZFC question is open.",
+      "status_notes": "Affirmative under CH, as Liu and Tanaka record on p. 31. The ZFC question remains open. The printed problem asks first for the stronger bound χ(X) ≤ 𝔠, which is TBE-OP-11780. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31).",
       "rank": 3464,
       "id": "TBE-OP-3464"
     },
@@ -104164,8 +104164,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 44, p. 398",
-      "axioms_or_forcing_note": "Refuted in ZFC. The answer is positive for countable families E.",
-      "status_notes": "No in ZFC. In the additive group of the reals, the family of all subsets of the natural numbers is a counterexample.",
+      "axioms_or_forcing_note": "Refuted in ZFC for G = ℝ and a family of size c; positive for countable families E.",
+      "status_notes": "No in ZFC. In the additive group of the reals, the family of all subsets of the natural numbers is a counterexample. TBE-OP-4955 asks about families of size below c.",
       "rank": 3574,
       "id": "TBE-OP-3574"
     },
@@ -104362,7 +104362,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 7.22(b), p. 35",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; abelian counterpart of Arhangel'skii Problem 7.22(a).",
+      "status_notes": "Negative in ZFC. This is the same question as TBE-OP-2365; it is the abelian counterpart of Arhangel'skii's Problem 7.22(a).",
       "rank": 3581,
       "id": "TBE-OP-3581"
     },
@@ -114152,9 +114152,10 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 7, §7.6, Open Problem 7.6.12, p. 475",
       "axioms_or_forcing_note": "ZFC (free topological groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. Adding tagged convergent sequences over missing limits, in countably many stages, gives a crowded nonseparable σ-closed-discrete Tychonoff space whose Markov free topological group has countable tightness. The question for normal spaces (TBE-OP-3933) remains open.",
       "rank": 3929,
-      "id": "TBE-OP-3935"
+      "id": "TBE-OP-3935",
+      "literature_search": "A short search of the literature found no answer to this problem. For metrizable spaces, Arhangel'skii and Tkachenko (Theorem 7.6.35) show that the free topological group has countable tightness exactly when the space is separable or discrete."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.SigmaClosedMetrizableFreeGroupSigmaClosedMetrizable",
@@ -114376,8 +114377,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 30(ii), p. 395",
-      "axioms_or_forcing_note": "ZFC open; weaker than Questions 30(i) and 30(iii).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The consistency proof assumes CH. Weaker than Questions 30(i) and 30(iii).",
+      "status_notes": "Affirmative under CH without a cardinality restriction. The ZFC question remains open.",
       "rank": 3937,
       "id": "TBE-OP-3943"
     },
@@ -114907,7 +114908,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 3.11(b), p. 8",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; semitopological variant of Arhangel'skii Problem 3.11(a).",
+      "status_notes": "Negative in ZFC: there is a regular T₁ first-countable abelian semitopological group with a clopen base and no coarser metrizable topology. The paratopological case, Problem 3.11(a), has a positive answer (TBE-OP-2423).",
       "rank": 3956,
       "id": "TBE-OP-3962"
     },
@@ -119511,7 +119512,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 14, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Answered negatively in ZFC by Hernández-Gutiérrez and Szeptycki (arXiv 1409.4844, Corollary 6.7); not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4119,
       "id": "TBE-OP-4125"
     },
@@ -126075,7 +126076,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 17, p. 90",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Affirmative in ZFC. Semi-proximal spaces are Fréchet–Urysohn and α₂ (Nyikos, Theorem 3.1 of the source), and a countable product is Fréchet–Urysohn if all its finite subproducts are α₃ and Fréchet–Urysohn (Nogura 1985, as cited by Dolecki and Nogura 1999). The Lean proof selects convergent sequences directly from the proximal game and thins them one coordinate at a time. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4351,
       "id": "TBE-OP-4357"
     },
@@ -126103,7 +126104,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 16, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Affirmative in ZFC. Semi-proximal spaces are Fréchet–Urysohn and α₂ (Nyikos, Theorem 3.1 of the source), and a countable product is Fréchet–Urysohn if all its finite subproducts are α₃ and Fréchet–Urysohn (Nogura 1985, as cited by Dolecki and Nogura 1999). The Lean proof selects convergent sequences directly from the proximal game and thins them one coordinate at a time. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4352,
       "id": "TBE-OP-4358"
     },
@@ -133393,8 +133394,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 18(2), p. 31",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Symmetrizability is notoriously fragile under products.",
+      "axioms_or_forcing_note": "Holds under CH, or if the space is meta-Lindelöf or collectionwise Hausdorff. The ZFC question is open.",
+      "status_notes": "Affirmative under CH, as Liu and Tanaka record on p. 31. The proof here uses a closed copy of Arens’ space. The ZFC question remains open.",
       "rank": 4613,
       "id": "TBE-OP-4638"
     },
@@ -141579,8 +141580,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 44, p. 398 (|E| < c follow-up)",
-      "axioms_or_forcing_note": "Consistent yes under CH (where |E| < c means countable, proved by Dikranjan–Shakhmatov 2010); open in ZFC / under ¬CH.",
-      "status_notes": "Follow-up to TBE-OP-3574 replacing |E| < 2^{|G|} with |E| < c after TBE-OP-3574 as printed was refuted by G = ℝ and E = P(ℕ) (size c < 2^c).",
+      "axioms_or_forcing_note": "Consistently yes: under CH, |E| < c means countable, and Dikranjan–Shakhmatov (A Kronecker–Weyl theorem for subsets of abelian groups, arXiv:1012.4177, Theorem 4.1) prove the countable case. Consistently no: it fails under the Miller principles.",
+      "status_notes": "Follow-up to TBE-OP-3574 replacing |E| < 2^{|G|} with |E| < c after TBE-OP-3574 as printed was refuted by G = ℝ and E = P(ℕ) (size c < 2^c). Under the Miller principles a reaping family of size at most ℵ₁ < c gives a counterexample to the smaller bound, and this direction is formalised here. The positive direction under CH follows from the published theorem for countable families, which is not formalised here.",
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.DikranjanShakhmatovRealisingAbelianZariskiClosuresLtContinuum",
       "lean_line": 2710,
       "rank": 4908,
@@ -336882,6 +336883,36 @@
       "difficulty": "D3",
       "difficulty_reason": "Lifting compact sets is stronger than compactness of the individual fibres. The known regular case uses additional separation.",
       "literature_search": "Lin and Zhang list the question again in their 2024 survey (Axioms 13, 728, Question 35), with an affirmative answer only for regular quotients. A brief search in December 2026 found no answer for Hausdorff quotients."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LiuTanakaSymmetricSquareCharacterContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 414,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Character at most the continuum for spaces with symmetrizable square",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "If X is a regular T₁ space whose square X² is symmetrizable, must χ(X) ≤ 𝔠?",
+      "standing_assumptions": [
+        "Regular T_1 space whose square is symmetrizable"
+      ],
+      "origin_authors": [
+        "C. Liu",
+        "Y. Tanaka"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31",
+      "axioms_or_forcing_note": "Question in ZFC.",
+      "status_notes": "Open. The first of the two bounds asked for in Problem 18(1); TBE-OP-3464 asks for the weaker bound 2^𝔠, which holds under CH.",
+      "rank": 11733,
+      "id": "TBE-OP-11780",
+      "literature_search": "Only the source page was consulted for this version, which records the weaker bound under CH. No separate search of the literature was made.",
+      "follow_up_to": "TBE-OP-3464"
     }
   ],
   "legacy_points": {

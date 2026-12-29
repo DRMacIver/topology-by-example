@@ -37,3 +37,6 @@ to contain every pole, which compactness forbids. Thus the space also
 The space is [$T_1$](t1.md) and [scattered](scattered.md).
 Adjacent poles [cannot be separated](t2.md) by disjoint open sets.
 At the first pole the second row [witnesses uncountable tightness](countable-tightness.md).
+Replacing the rows by countable grids gives a
+[countable space](../linked-grid-rows/index.md) that also fails pointwise
+countable type.

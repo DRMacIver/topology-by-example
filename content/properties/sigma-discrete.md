@@ -1,6 +1,6 @@
 ---
 name: "σ-discrete"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.SigmaDiscreteSpace X
 lean_invariant: TopologyByExample.SigmaDiscreteSpace.invariant
@@ -26,3 +26,6 @@ The members $D_n$ can also be very large. Requiring the members to be
 closed gives [σ-closed-discreteness](sigma-closed-discrete.md).
 A σ-discrete space of [countable spread](../theorems/sigma-discrete-countable-spread-imply-countable.md)
 is countable.
+
+A [σ-compact](../theorems/sigma-compact-sigma-discrete-implies-functionally-countable.md)
+σ-discrete space has only countable continuous real images.

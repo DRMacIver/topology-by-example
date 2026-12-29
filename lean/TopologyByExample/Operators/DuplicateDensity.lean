@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.ConcentricCircles
+public import TopologyByExample.Spaces.AlexandroffDuplicate
 public import TopologyByExample.Theorems.DenseSets
 public import TopologyByExample.Theorems.VolterraSpaces
 import Mathlib.Tactic.TypeStar
@@ -31,32 +31,15 @@ variable {X : Type*} [TopologicalSpace X]
 private theorem approximate {W : Set (AlexandroffDuplicate X)} (hw : IsOpen W)
     {x : X} (hx : inner x ∈ W) : ∃ U : Set X, IsOpen U ∧ x ∈ U ∧
       (∀ y ∈ U, inner y ∈ W) ∧ {y ∈ U | outer y ∉ W}.Finite := by
-  change GenerateOpen (generators X) W at hw
-  induction hw with
-  | basic W h =>
-    rcases h with (⟨U, hu, rfl⟩ | ⟨z, rfl⟩) | ⟨z, rfl⟩
-    · exact ⟨U, hu, hx, fun _ hy ↦ hy, finite_empty.subset fun _ hy ↦ (hy.2 hy.1).elim⟩
-    · exact (inner_ne_outer _ _ hx).elim
-    refine ⟨univ, isOpen_univ, trivial, fun _ _ ↦ inner_ne_outer _ _,
-      (finite_singleton z).subset fun y hy ↦ ?_⟩
-    exact outer_inj.mp (of_not_not hy.2)
-  | univ =>
-    exact ⟨univ, isOpen_univ, trivial, fun _ _ ↦ trivial,
-      finite_empty.subset fun _ hy ↦ (hy.2 trivial).elim⟩
-  | inter A B _ _ ha hb =>
-    obtain ⟨U, hu, hxu, hi, hf⟩ := ha hx.1
-    obtain ⟨V, hv, hxv, hj, hg⟩ := hb hx.2
-    refine ⟨U ∩ V, hu.inter hv, ⟨hxu, hxv⟩, fun y hy ↦ ⟨hi y hy.1, hj y hy.2⟩,
-      (hf.union hg).subset ?_⟩
-    rintro y ⟨⟨hy, hz⟩, hn⟩
-    by_cases h : outer y ∈ A
-    · exact Or.inr ⟨hz, fun k ↦ hn ⟨h, k⟩⟩
-    exact Or.inl ⟨hy, h⟩
-  | sUnion S _ ih =>
-    obtain ⟨W, hw, hx⟩ := hx
-    obtain ⟨U, hu, hxu, hi, hf⟩ := ih W hw hx
-    exact ⟨U, hu, hxu, fun y hy ↦ mem_sUnion.mpr ⟨_, hw, hi y hy⟩,
-      hf.subset fun _ h ↦ ⟨h.1, fun h' ↦ h.2 (mem_sUnion.mpr ⟨_, hw, h'⟩)⟩⟩
+  obtain ⟨U, F, hu, hxu, hf, hb⟩ := exists_block hw hx
+  refine ⟨U, hu, hxu, fun y hy ↦ hb ⟨hy, ?_⟩, hf.subset ?_⟩
+  · rintro ⟨z, -, he⟩
+    exact outer_ne_inner z y he
+  · rintro y ⟨hy, hn⟩
+    by_contra h
+    refine hn (hb ⟨hy, ?_⟩)
+    rintro ⟨z, hz, he⟩
+    exact h (outer_inj.mp he ▸ hz)
 
 omit [TopologicalSpace X] in
 private theorem inner_eq (A : Set X) : inner '' A =

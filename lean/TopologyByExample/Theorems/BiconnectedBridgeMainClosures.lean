@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.TinyBundle025
+import TopologyByExample.Theorems.InducedTightness
 import TopologyByExample.Theorems.CompactHausdorffCore
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.OnePointTransfers
@@ -361,19 +362,8 @@ theorem countablyTightSpace [TopologicalSpace B] [CountablyTightSpace B] :
 /-- Countable tightness passes to subspaces. -/
 theorem countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] [CountablyTightSpace Y] {f : X → Y} (hf : IsInducing f) :
-    CountablyTightSpace X := by
-  constructor
-  intro A x hx
-  have hfx : f x ∈ closure (f '' A) :=
-    image_closure_subset_closure_image hf.continuous (mem_image_of_mem f hx)
-  obtain ⟨C, hC, hCc, hfxC⟩ := CountablyTightSpace.out (f '' A) (f x) hfx
-  have hchoose : ∀ y : C, ∃ a ∈ A, f a = y.val := fun y ↦ hC y.property
-  choose g hgA hgf using hchoose
-  let : Countable C := hCc.to_subtype
-  refine ⟨range g, range_subset_iff.mpr hgA, countable_range g, ?_⟩
-  rw [hf.closure_eq_preimage_closure_image, mem_preimage]
-  have hCsub : C ⊆ f '' range g := fun y hy ↦ ⟨g ⟨y, hy⟩, mem_range_self _, hgf ⟨y, hy⟩⟩
-  exact closure_mono hCsub hfxC
+    CountablyTightSpace X :=
+  .of_isInducing hf
 
 /-- Failure of countable tightness passes from the seed to the bridge tree. -/
 theorem not_countablyTightSpace_of_not [TopologicalSpace B] (h : ¬CountablyTightSpace B) :

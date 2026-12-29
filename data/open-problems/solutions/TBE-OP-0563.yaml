@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0563
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.WeakPPoints.Singular.op0563
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 90
+notes: >-
+  Half solved: under GCH, for every singular κ the space U(κ) of uniform ultrafilters has a
+  weak P_{κ⁺}-point, that is, a point outside the closure of every set of at most κ other
+  points of U(κ). Baker and Kunen, Limits in the uniform ultrafilters, Trans. Amer. Math. Soc.
+  353 (2001), 4083–4093, proved this in ZFC for regular κ and left singular κ open. They use
+  regularity only to obtain an independent matrix of sets. Here the matrix comes from tables
+  on bounded prefixes of binary strings of length κ, with a pair of strings coloured by its
+  first difference. Under GCH a singular κ is a strong limit, so the tables up to any fixed
+  level number fewer than κ. The Baker–Kunen construction then gives the ultrafilter, and
+  induction on the size of the family separates it from any set of at most κ others, since GCH
+  bounds the number of labels seen by each of them. The unpaid half is the consistency of a
+  singular κ for which U(κ) has no weak P_{κ⁺}-point.

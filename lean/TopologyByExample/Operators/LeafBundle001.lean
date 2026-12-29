@@ -508,41 +508,6 @@ namespace TopologyByExample.AlexandroffDuplicate
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-! ### Basic open blocks -/
-
-private def block (U F : Set X) : Set (AlexandroffDuplicate X) :=
-  (fst ⁻¹' U) \ (outer '' F)
-
-private theorem isOpen_block {U F : Set X} (hu : IsOpen U) (hf : F.Finite) :
-    IsOpen (block U F) := by
-  apply (isOpen_fst_preimage hu).sdiff
-  rw [← biUnion_of_singleton (outer '' F)]
-  exact (hf.image outer).isClosed_biUnion
-    (by rintro _ ⟨x, _, rfl⟩; exact (isClopen_singleton_outer x).1)
-
-private theorem exists_block {W : Set (AlexandroffDuplicate X)} (hw : IsOpen W)
-    {x : X} (hx : inner x ∈ W) :
-    ∃ U F : Set X, IsOpen U ∧ x ∈ U ∧ F.Finite ∧ block U F ⊆ W := by
-  change GenerateOpen (generators X) W at hw
-  induction hw with
-  | basic W h =>
-    rcases h with (⟨U, hu, rfl⟩ | ⟨y, rfl⟩) | ⟨y, rfl⟩
-    · exact ⟨U, ∅, hu, hx, finite_empty, sdiff_subset⟩
-    · exact (inner_ne_outer x y hx).elim
-    · exact ⟨univ, {y}, isOpen_univ, trivial, finite_singleton y, fun _ h he ↦
-        h.2 ⟨y, rfl, (show _ = outer y from he).symm⟩⟩
-  | univ => exact ⟨univ, ∅, isOpen_univ, trivial, finite_empty, subset_univ _⟩
-  | inter A B _ _ ha hb =>
-    obtain ⟨U, F, hu, hxu, hf, huA⟩ := ha hx.1
-    obtain ⟨V, G, hv, hxv, hg, hvB⟩ := hb hx.2
-    refine ⟨U ∩ V, F ∪ G, hu.inter hv, ⟨hxu, hxv⟩, hf.union hg, fun p hp ↦ ?_⟩
-    exact ⟨huA ⟨hp.1.1, fun h ↦ hp.2 (image_mono subset_union_left h)⟩,
-      hvB ⟨hp.1.2, fun h ↦ hp.2 (image_mono subset_union_right h)⟩⟩
-  | sUnion S _ ih =>
-    obtain ⟨W, hw, hx⟩ := hx
-    obtain ⟨U, F, hu, hxu, hf, h⟩ := ih W hw hx
-    exact ⟨U, F, hu, hxu, hf, h.trans (subset_sUnion_of_mem hw)⟩
-
 private theorem subset_range_inner_of_isPreconnected {C : Set (AlexandroffDuplicate X)}
     (hC : IsPreconnected C) {x : X} (hx : inner x ∈ C) :
     C ⊆ range inner := by

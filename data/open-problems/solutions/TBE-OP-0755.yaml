@@ -1,0 +1,23 @@
+problem_id: TBE-OP-0755
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.Triangle.not_hajnal_juhasz
+forcing_declaration: TopologyByExample.Forcing.Triangle.consistent
+points: 90
+notes: >-
+  Half solved: it is consistent that some uncountable regular T₁ Lindelöf space has no
+  Lindelöf subspace of size ℵ₁. This is a theorem of P. Koszmider and F. D. Tall (A Lindelöf
+  space with no Lindelöf subspace of size ℵ₁, Proc. Amer. Math. Soc. 130 (2002), 2777–2787),
+  whose example also has size ℵ₂. The proof here forces a binary matrix, with rows indexed by
+  the finite subsets of ω₂, using countable conditions. Every new row must agree on the old
+  square with an old row. The rows, with the topology of agreement on finitely many bits, form
+  a regular T₁ space of size ℵ₂. It is Lindelöf because any assignment of basic neighbourhoods
+  is captured on a countable square. For each family of ℵ₁ rows there is a column above all
+  their labels in which every row has a one, while for each countable initial segment some row
+  of the family vanishes on it. The sets testing a single bit of that column cover the family
+  without a countable subcover. The unpaid half is the consistency of the positive answer.

@@ -26,3 +26,7 @@ Although vertices occur for all finite supports, a compact subset
 This allows the inclusion of $X$ to
 [retain its homology classes](../theorems/finite-support-extension-homology.md)
 when $X$ is a nonempty path connected normal Hausdorff $LC$ space.
+The extension preserves and reflects
+[core-compactness](../theorems/finite-support-extension-core-compact.md),
+[countable type](../theorems/finite-support-extension-countable-type.md) and
+[σ-discreteness](../theorems/finite-support-extension-sigma-discrete.md).

@@ -33,6 +33,8 @@ This file proves the properties that follow from the coordinate description:
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The path and homotopy arguments were refactored by Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -146,26 +148,22 @@ def pathToBase (x : PuncturedRigidAttachment K d) : Path (incl x.val.val.1) x wh
 
 /-! ### Connectedness and contractibility -/
 
+/-- Deleting the tips preserves preconnectedness over each preconnected part of the base. -/
+theorem isPreconnected_preimage_retract {S : Set K} (hS : IsPreconnected S) :
+    IsPreconnected (retract (d := d) ⁻¹' S) :=
+  isPreconnected_preimage_of_paths_to_section continuous_incl retract_incl
+    pathToBase (fun _ _ ↦ rfl) hS
+
 /-- The punctured attachment over a preconnected base is preconnected. -/
 theorem preconnectedSpace [PreconnectedSpace K] :
-    PreconnectedSpace (PuncturedRigidAttachment K d) := by
-  rcases isEmpty_or_nonempty K with hK | ⟨⟨k₀⟩⟩
-  · have : IsEmpty (PuncturedRigidAttachment K d) := ⟨fun x ↦ hK.false x.val.val.1⟩
-    exact ⟨by simpa [univ_eq_empty_iff.2 this] using isPreconnected_empty⟩
-  refine ⟨isPreconnected_of_forall (incl k₀) fun x _ ↦ ?_⟩
-  have hB : IsPreconnected (range (incl (d := d))) := isPreconnected_range continuous_incl
-  refine ⟨range incl ∪ range (pathToBase x), subset_univ _, Or.inl ⟨k₀, rfl⟩,
-    Or.inr ⟨1, (pathToBase x).target⟩, ?_⟩
-  exact hB.union (incl x.val.val.1) ⟨_, rfl⟩ ⟨0, (pathToBase x).source⟩
-    (isPreconnected_range (pathToBase x).continuous)
+    PreconnectedSpace (PuncturedRigidAttachment K d) :=
+  ⟨by simpa only [preimage_univ] using
+    isPreconnected_preimage_retract (d := d) isPreconnected_univ⟩
 
 /-- The punctured attachment over a path-preconnected base is path-preconnected. -/
 theorem pathPreconnectedSpace [PathPreconnectedSpace K] :
-    PathPreconnectedSpace (PuncturedRigidAttachment K d) := by
-  refine ⟨fun x y ↦ ?_⟩
-  have hxy : Joined (incl (d := d) x.val.val.1) (incl y.val.val.1) :=
-    (PathPreconnectedSpace.joined x.val.val.1 y.val.val.1).map continuous_incl
-  exact ((Joined.symm ⟨pathToBase x⟩).trans hxy).trans ⟨pathToBase y⟩
+    PathPreconnectedSpace (PuncturedRigidAttachment K d) :=
+  .of_joined_image continuous_incl fun x ↦ ⟨x.val.val.1, ⟨pathToBase x⟩⟩
 
 theorem retract_surjective : Surjective (retract (K := K) (d := d)) := fun k ↦ ⟨incl k, rfl⟩
 
@@ -189,69 +187,21 @@ theorem locallyConnectedSpace_base [LocallyConnectedSpace (PuncturedRigidAttachm
   (IsQuotientMap.of_inverse (continuous_incl (d := d)) retract.continuous
     retract_incl).isCoinducing.locallyConnectedSpace
 
+/-- The geodesic homotopy to the base restricts to the complement of the tips. -/
+def homotopyEquivBase : ContinuousMap.HomotopyEquiv (PuncturedRigidAttachment K d) K :=
+  homotopyEquivOfSectionPaths retract ⟨incl, continuous_incl⟩ retract_incl pathToBase
+    ((RigidAttachment.continuous_pathToBase.comp
+      (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd))).subtype_mk _)
+
 /-- If the punctured attachment is contractible, so is the base. -/
 theorem contractibleSpace_base [ContractibleSpace (PuncturedRigidAttachment K d)] :
     ContractibleSpace K :=
-  contractibleSpace_of_retract ⟨incl (d := d), continuous_incl⟩ retract retract_incl
+  (homotopyEquivBase (d := d)).symm.contractibleSpace
 
-/-- The punctured attachment over a contractible base is contractible: the geodesic deformation
-of the attachment onto its base never passes through a tip. -/
+/-- The punctured attachment over a contractible base is contractible. -/
 theorem contractibleSpace [ContractibleSpace K] :
-    ContractibleSpace (PuncturedRigidAttachment K d) := by
-  obtain ⟨k₀, ⟨HK⟩⟩ := id_nullhomotopic K
-  let clamp : I × PuncturedRigidAttachment K d → I := fun p ↦
-    ⟨max 0 (min 1 (2 * (p.1 : ℝ) - 1)), le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
-  let F : I × PuncturedRigidAttachment K d → RigidAttachment K d := fun p ↦
-    if (p.1 : ℝ) ≤ 1 / 2 then
-      attachGeodesic ((1 - 2 * (p.1 : ℝ)) * subTotalLen p.2.val.val.2) p.2.val
-    else
-      baseIncl (HK (clamp p, p.2.val.val.1))
-  have hF : ∀ p, ¬IsTip (F p).val := fun p ↦ by
-    simp only [F]
-    split_ifs
-    · exact fun h ↦ p.2.property (isTip_of_isTip_attachGeodesic h)
-    · exact not_isTip_baseIncl _
-  have hFc : Continuous F := by
-    refine Continuous.if_le ?_ ?_ (continuous_subtypeVal.comp continuous_fst) continuous_const ?_
-    · exact continuous_attachGeodesic.comp
-        (((continuous_const.sub (continuous_const.mul
-          (continuous_subtypeVal.comp continuous_fst))).mul
-          (continuous_subTotalLen_attach.comp (continuous_subtypeVal.comp continuous_snd))).prodMk
-          (continuous_subtypeVal.comp continuous_snd))
-    · have hclamp : Continuous clamp := Continuous.subtype_mk
-        (continuous_const.max (continuous_const.min
-          ((continuous_const.mul (continuous_subtypeVal.comp continuous_fst)).sub
-            continuous_const))) _
-      exact continuous_baseIncl.comp (HK.continuous.comp (hclamp.prodMk
-        (continuous_fst.comp (continuous_subtypeVal.comp
-          (continuous_subtypeVal.comp continuous_snd)))))
-    · intro p hp
-      have h1 : (1 - 2 * (p.1 : ℝ)) * subTotalLen p.2.val.val.2 = 0 := by rw [hp]; ring
-      rw [h1, attachGeodesic_zero]
-      have h0 : clamp p = 0 := by
-        apply Subtype.ext; change max 0 (min 1 (2 * (p.1 : ℝ) - 1)) = 0; rw [hp]; norm_num
-      rw [h0, HK.apply_zero]
-      rfl
-  let H : ContinuousMap.Homotopy (ContinuousMap.id (PuncturedRigidAttachment K d))
-      (ContinuousMap.const _ (incl k₀)) :=
-    { toFun := fun p ↦ ⟨F p, hF p⟩
-      continuous_toFun := hFc.subtype_mk _
-      map_zero_left := fun x ↦ by
-        apply Subtype.ext
-        change F (0, x) = x.val
-        have h0 : ((0 : I) : ℝ) ≤ 1 / 2 := by norm_num
-        have hval : (1 - 2 * ((0 : I) : ℝ)) * subTotalLen x.val.val.2 =
-            subTotalLen x.val.val.2 := by norm_num
-        simp only [F, h0, ↓reduceIte, hval, attachGeodesic_totalLen]
-      map_one_left := fun x ↦ by
-        apply Subtype.ext
-        change F (1, x) = (incl k₀).val
-        have h1 : ¬((1 : I) : ℝ) ≤ 1 / 2 := by norm_num
-        have hone : clamp (1, x) = 1 := by
-          apply Subtype.ext; change max 0 (min 1 (2 * ((1 : I) : ℝ) - 1)) = 1; norm_num
-        simp only [F, h1, ↓reduceIte, hone, HK.apply_one]
-        rfl }
-  exact (contractible_iff_id_nullhomotopic _).2 ⟨incl k₀, ⟨H⟩⟩
+    ContractibleSpace (PuncturedRigidAttachment K d) :=
+  homotopyEquivBase.contractibleSpace
 
 /-! ### Points on the first stem edge -/
 

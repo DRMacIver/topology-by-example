@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Operators.CofinitePoint
 public import TopologyByExample.Operators.DuplicateTransfers
-import all TopologyByExample.Operators.DuplicateTransfers
 import all TopologyByExample.Theorems.DuplicateCovering
 
 /-!

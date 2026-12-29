@@ -1,0 +1,24 @@
+problem_id: TBE-OP-3962
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwinBranches.op3962
+points: 60
+notes: >-
+  No. The points are pairs of an entry (an integer sequence with an extra integer) and a
+  finitely supported table of entries. A basic neighbourhood of zero consists of the points
+  whose table vanishes below a threshold and whose entry is the sum of a selection from the
+  table, where each selected entry has its first nonzero digit at its own index. The least
+  index at which two selections differ shows in the sum, so the selection is determined by the
+  sequence, and the neighbourhoods are clopen. This gives a regular T₁ first-countable abelian
+  semitopological group. Over each sequence take the two points with extra integers 0 and 1
+  and empty table. Given a continuous injection into a metric space, choose neighbourhoods of
+  the two points that map within one fifth of the distance between their images. Two distinct
+  sequences have the same threshold and agree below it. Both neighbourhoods over each sequence
+  then meet a neighbourhood over the other, which makes each of the two distances strictly
+  smaller than the other. The source, Problem 3.11 of Arhangel'skii's chapter, asks this for
+  paratopological and for semitopological groups; the paratopological case has a positive
+  answer (TBE-OP-2423).

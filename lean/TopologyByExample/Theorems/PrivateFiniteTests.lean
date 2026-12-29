@@ -7,7 +7,6 @@ module
 
 public import TopologyByExample.Theorems.PrivateRestriction
 import all TopologyByExample.Theorems.PrivateRestriction
-import all TopologyByExample.Theorems.PrivateOrbits
 
 /-!
 # Testing homeomorphisms by finitely many fixed points
@@ -32,18 +31,6 @@ local notation "Y" => PrivateExtension X
 
 local instance {Z : Type} [TopologicalSpace Z] :
     TopologicalSpace (Z ≃ₜ Z) := compactOpenHomeoTopology Z
-
-private theorem project_restrict (e : Y ≃ₜ Y) (z : Y) :
-    proj (e z) = restrictHomeomorph e (proj z) := by
-  have step (g : Y ≃ₜ Y) (w : Y) : proj (g w) ⤳ restrictHomeomorph g (proj w) := by
-    have hw : w ⤳ base (proj w) :=
-      specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
-    exact (hw.map g.continuous).map continuous_proj
-  have back := (step e.symm (e z)).map (restrictHomeomorph e).continuous
-  rw [e.symm_apply_apply] at back
-  change _ ⤳ restrictHomeomorph e ((restrictHomeomorph e).symm (proj (e z))) at back
-  rw [Homeomorph.apply_symm_apply] at back
-  exact inseparable_iff_eq.mp ((step e z).antisymm back)
 
 variable (h : ∀ K : Set X, IsCompact K → ∀ U : Set X, IsOpen U → K ⊆ U →
   ∃ F : Set X, F.Finite ∧ ∀ e : X ≃ₜ X, (∀ z ∈ F, e z = z) → MapsTo e K U)

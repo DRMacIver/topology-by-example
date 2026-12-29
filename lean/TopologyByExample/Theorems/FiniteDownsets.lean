@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
+public import Mathlib.Topology.AlexandrovDiscrete
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -80,5 +81,12 @@ theorem compactOpen_of_finite_downsets
   have ht := ((mem.mp hy).trans hs).map g.symm.continuous
   rw [g.symm_apply_apply] at ht
   exact ht.mem_open hu ha
+
+/-- In an Alexandrov space it suffices that each point has finite closure. -/
+theorem compactOpen_of_finite_closures [AlexandrovDiscrete X]
+    (h : ∀ x : X, (closure {x}).Finite) : CompactOpenHomeoGroup X := by
+  refine compactOpen_of_finite_downsets fun x _ _ hx ↦ ⟨x, hx, specializes_rfl, ?_, h x⟩
+  rw [saturation, ← nhdsKer_def]
+  exact isOpen_nhdsKer
 
 end TopologyByExample
