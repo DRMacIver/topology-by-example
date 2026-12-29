@@ -166040,7 +166040,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000000010000000000",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "status_notes": "Independent of ZFC. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. After adding ℵ₂ Cohen reals over L, ground-model club guesses yield the blocks for a labelled resolution. A perfect subspace of the binary branch compactum supplies the labels. The resolution has size at most the continuum, fails ccc and countable tightness, and admits no nontrivial convergent sequence. The disjoint sum with the interval-branch compactum gives the disconnected example of positive dimension.",
       "rank": 5809,
       "id": "TBE-OP-5856",
       "difficulty": "D4"
@@ -166096,7 +166096,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000000010010000000",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. The listed conditions isolate one of the 598 candidate profiles. The task is to construct a model with such a space or rule it out in ZFC. A search through the study witnesses, recorded solutions and one-step constructions on named spaces found no witness. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
+      "status_notes": "Independent of ZFC. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. After adding ℵ₂ Cohen reals over L, ground-model club guesses yield the blocks for a labelled resolution. A perfect subspace of the binary branch compactum supplies the labels. The resolution has size at most the continuum, fails ccc and countable tightness, and admits no nontrivial convergent sequence.",
       "rank": 5811,
       "id": "TBE-OP-5858",
       "difficulty": "D4"
