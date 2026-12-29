@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1463
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ThinSetFrames.op1463
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.ThinSetFrames.consistent
+points: 30
+notes: >-
+  In the marked tree model the tower number exceeds aleph-one and the thin set principle
+  holds. If every finite power of X is hereditarily Lindelöf then Cₚ(X) is hereditarily
+  separable. It is therefore hereditarily Lindelöf in this model and supplies its own
+  Lindelöf frame. The ZFC question remains open.
