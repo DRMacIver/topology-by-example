@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.ParacompactScattered
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.IrreducibleBetween
 import TopologyByExample.Theorems.ProductStages
 
 /-!
@@ -1191,67 +1192,6 @@ private theorem splitMap_spec2 (D : ConnOstData) {α : StageOrd} (hα : ⊥ < α
 
 /-! ### Connectedness of every stage `XStage D α` and of the inverse limit `XSet D` -/
 
-/-- A directed decreasing intersection of closed preconnected sets in a compact Hausdorff space is
-preconnected. -/
-private theorem isPreconnected_iInter_of_directed {ι : Type*} [Nonempty ι]
-    {K : ι → Set Ambient} (hdir : Directed (· ⊇ ·) K)
-    (hclosed : ∀ i, IsClosed (K i)) (hconn : ∀ i, IsPreconnected (K i)) :
-    IsPreconnected (⋂ i, K i) := by
-  intro U V hUo hVo hsub hU hV
-  by_contra hdisj
-  have hKUclosed : IsClosed ((⋂ i, K i) ∩ U) := by
-    have hEq : (⋂ i, K i) ∩ U = (⋂ i, K i) \ V := by
-      ext x
-      constructor
-      · intro ⟨hxK, hxU⟩
-        exact ⟨hxK, fun hxV ↦ hdisj ⟨x, hxK, hxU, hxV⟩⟩
-      · intro ⟨hxK, hxV⟩
-        exact ⟨hxK, (hsub hxK).resolve_right hxV⟩
-    rw [hEq]
-    exact (isClosed_iInter hclosed).sdiff hVo
-  have hKVclosed : IsClosed ((⋂ i, K i) ∩ V) := by
-    have hEq : (⋂ i, K i) ∩ V = (⋂ i, K i) \ U := by
-      ext x
-      constructor
-      · intro ⟨hxK, hxV⟩
-        exact ⟨hxK, fun hxU ↦ hdisj ⟨x, hxK, hxU, hxV⟩⟩
-      · intro ⟨hxK, hxU⟩
-        exact ⟨hxK, (hsub hxK).resolve_left hxU⟩
-    rw [hEq]
-    exact (isClosed_iInter hclosed).sdiff hUo
-  have hdisjUV : Disjoint ((⋂ i, K i) ∩ U) ((⋂ i, K i) ∩ V) :=
-    disjoint_left.2 fun x ⟨hxK, hxU⟩ ⟨_, hxV⟩ ↦ hdisj ⟨x, hxK, hxU, hxV⟩
-  obtain ⟨U', V', hU'o, hV'o, hsubU', hsubV', hdisj'⟩ :=
-    normal_separation hKUclosed hKVclosed hdisjUV
-  have hcov : (⋂ i, K i) ⊆ U' ∪ V' := fun x hxK ↦
-    (hsub hxK).elim (fun hxU ↦ Or.inl (hsubU' ⟨hxK, hxU⟩))
-      (fun hxV ↦ Or.inr (hsubV' ⟨hxK, hxV⟩))
-  have hex : ∃ i, K i ⊆ U' ∪ V' := by
-    by_contra hall
-    push Not at hall
-    let L : ι → Set Ambient := fun i ↦ K i ∩ (U' ∪ V')ᶜ
-    have hLdir : Directed (· ⊇ ·) L := fun i j ↦ by
-      obtain ⟨k, hk1, hk2⟩ := hdir i j
-      exact ⟨k, inter_subset_inter_left _ hk1, inter_subset_inter_left _ hk2⟩
-    have hLne : ∀ i, (L i).Nonempty := fun i ↦ by
-      obtain ⟨x, hxK, hxNot⟩ := not_subset.1 (hall i)
-      exact ⟨x, hxK, hxNot⟩
-    have hLcl : ∀ i, IsClosed (L i) := fun i ↦ (hclosed i).inter (hU'o.union hV'o).isClosed_compl
-    obtain ⟨x, hx⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-      L hLdir hLne (fun i ↦ (hLcl i).isCompact) hLcl
-    have hxK : x ∈ ⋂ i, K i := mem_iInter.2 fun i ↦ (mem_iInter.1 hx i).1
-    obtain ⟨i₀⟩ := ‹Nonempty ι›
-    exact (mem_iInter.1 hx i₀).2 (hcov hxK)
-  obtain ⟨i, hi⟩ := hex
-  have hKiU' : (K i ∩ U').Nonempty := by
-    obtain ⟨x, hxK, hxU⟩ := hU
-    exact ⟨x, mem_iInter.1 hxK i, hsubU' ⟨hxK, hxU⟩⟩
-  have hKiV' : (K i ∩ V').Nonempty := by
-    obtain ⟨x, hxK, hxV⟩ := hV
-    exact ⟨x, mem_iInter.1 hxK i, hsubV' ⟨hxK, hxV⟩⟩
-  obtain ⟨x, _, hxU', hxV'⟩ := hconn i U' V' hU'o hV'o hi hKiU' hKiV'
-  exact disjoint_left.1 hdisj' hxU' hxV'
-
 /-- Every one-step fibre `{x ∈ XStage D (Order.succ α) | Agree α x y}` over `y ∈ XStage D α` is
 preconnected (it is a product of `[0, 1]` factors). -/
 private theorem isPreconnected_stepFiber (D : ConnOstData) {α : StageOrd} {y : Ambient}
@@ -1341,12 +1281,9 @@ private theorem isPreconnected_XStage (D : ConnOstData) (α : StageOrd) :
           exact h ⟨Order.succ γ, hlim.succ_lt hγ⟩ γ (Order.lt_succ γ)
       rw [hEq]
       have : Nonempty (Iio α) := ⟨⟨⊥, hlim.bot_lt⟩⟩
-      refine isPreconnected_iInter_of_directed
-        (fun β₁ β₂ ↦ ⟨⟨max β₁.val β₂.val,
-            mem_Iio.2 (max_lt (mem_Iio.1 β₁.property) (mem_Iio.1 β₂.property))⟩,
-          XStage_anti D (le_max_left _ _), XStage_anti D (le_max_right _ _)⟩)
-        (fun β ↦ isClosed_XStage D β.val)
-        (fun β ↦ ih β.val β.property)
+      exact isPreconnected_iInter_of_directed (s := fun β : Iio α ↦ XStage D β.val)
+        (fun β ↦ isClosed_XStage D β.val) (fun β ↦ ih β.val β.property)
+        (Antitone.directed_ge fun _ _ h ↦ XStage_anti D h)
     · have hnotmin : ¬ IsMin α := fun hmin ↦ hbot (le_antisymm (hmin bot_le) bot_le)
       have hex : ∃ γ, CovBy γ α := by
         by_contra hall; push Not at hall; exact hlim ⟨hnotmin, fun γ hγ ↦ hall γ hγ⟩
@@ -1421,9 +1358,8 @@ private theorem isPreconnected_XSet (D : ConnOstData) : IsPreconnected (XSet D) 
     simp only [XSet, XStage, mem_iInter, mem_ofPred_eq]
     exact ⟨fun h _ β _ ↦ h β, fun h β ↦ h (Order.succ β) β (Order.lt_succ β)⟩
   rw [hEq]
-  exact isPreconnected_iInter_of_directed
-    (fun α₁ α₂ ↦ ⟨max α₁ α₂, XStage_anti D (le_max_left _ _), XStage_anti D (le_max_right _ _)⟩)
-    (isClosed_XStage D) (isPreconnected_XStage D)
+  exact isPreconnected_iInter_of_directed (isClosed_XStage D) (isPreconnected_XStage D)
+    (Antitone.directed_ge fun _ _ h ↦ XStage_anti D h)
 
 /-! ### Open stratification `UOpen α`, uniqueness off `∞`, and Master Sealing Property -/
 
