@@ -30425,7 +30425,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.13 (normality), p. 200",
       "axioms_or_forcing_note": "Lawrence proved paracompactness (hence normality) under b = d or d = c; open in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Affirmative under CH by a disjoint clopen refinement. Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 956,
       "id": "TBE-OP-0956"
     },
@@ -30453,7 +30453,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 11 (Vaughan), Problem 2.13 (paracompactness), p. 200",
       "axioms_or_forcing_note": "Lawrence proved yes under b = d and under d = c; open in ZFC.",
-      "status_notes": "Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "status_notes": "Affirmative under CH by a disjoint clopen refinement. Open in ZFC. Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
       "rank": 957,
       "id": "TBE-OP-0957"
     },

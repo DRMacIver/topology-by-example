@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0956
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenBoxes.normal
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The CH case of the affirmative result attributed to Lawrence in the catalogue. Enumerate
+  rational sequences in type ω₁. Choose one clopen box per centre refining the given cover
+  and shrink its sides using substitutions of earlier coordinates with bounded labels. Over
+  any countable family of centres closed under finite changes, the union of the boxes is
+  closed. Infinitely many missed coordinates permit diagonal exclusion. At a last missed
+  coordinate the centre has bounded label, leaving only finitely many choices there.
+  Subtract earlier finite-change classes and disjointify each countable stage. This gives a
+  disjoint clopen refinement, proving paracompactness and normality. The ZFC question
+  remains open.
