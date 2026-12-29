@@ -10,7 +10,7 @@
     uv run python -m topology_by_example.universes table                  # the library's forcing models
     uv run python -m topology_by_example.universes models|remaining|undecided|targets|unproved|definitions
     uv run python -m topology_by_example.universes implications [--csv|--triples|--triple-table|--triple-gaps]
-    uv run python -m topology_by_example.universes pairs [--assume GCH] [--csv]  # among the fourteen
+    uv run python -m topology_by_example.universes pairs [--assume GCH] [--signed] [--csv]  # among the fourteen
     uv run python -m topology_by_example.universes functions [--joint lean]
     uv run python -m topology_by_example.universes check                  # the classification against the ledger
 

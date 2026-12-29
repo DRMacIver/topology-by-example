@@ -365,6 +365,12 @@ def test_directed_implications(capsys):
     assert rows["A", "D"]["large_cardinal"] == "supercompact cardinal"
     assert tool.main(["pairs"], tables) == 0
     assert "`conditional` (supercompact cardinal)" in capsys.readouterr().out
+    assert tool.main(["pairs", "--signed", "--csv"], tables) == 0
+    signed = {r["pattern"]: r for r in csv.DictReader(capsys.readouterr().out.splitlines())}
+    assert signed["A, ~D"]["large_cardinal"] == "supercompact cardinal"
+    assert signed["A, ~C"]["model"] == "ordinary"
+    assert not signed["A, ~C"]["large_cardinal"]
+    assert signed["~A, B"]["status"] == "undetermined"
     assert not PairTable(Universe("lean", replace(tables, joint=[]))).models
 
 
