@@ -1,15 +1,31 @@
 problem_id: TBE-OP-2223
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.gomesDaSilvaPsiSpaceCardBelowDominatingHasPropertyA_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1 = d): any almost disjoint family A
-  with |A| < d = aleph_1 is countable, and an injective enumeration of A yields a closed
-  discrete subset E of N subseteq D witnessing Matveev's property (a) in Psi(A).
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave10B.gomesDaSilvaPsiSpaceCardBelowDominatingHasPropertyA_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1 = d): any almost disjoint family A
+      with |A| < d = aleph_1 is countable, and an injective enumeration of A yields a closed
+      discrete subset E of N subseteq D witnessing Matveev's property (a) in Psi(A).
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiCategory.not_op2223
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.Predictors.categoryConsistent
+    points: 30
+    notes: >-
+      If non(ℳ) < 𝔡, take finite initial segments of a nonmeagre family of branches and all
+      eventually constant branches. A closed discrete selector meeting the prescribed tails
+      would have to hit some branch infinitely often, by category. The Cohen model gives the
+      inequality. With the earlier CH result this proves independence.

@@ -66216,7 +66216,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 2 (Bonanzinga-Matveev), §Property (a), pp. 12–13",
       "axioms_or_forcing_note": "ZFC problem; true for |A| < p and witnessed at p, open up to d.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 2 (Bonanzinga-Matveev), §Property (a), pp. 12–13).",
+      "status_notes": "Independent of ZFC. Under CH every such family is countable. If non(ℳ) < 𝔡 there is a counterexample given by the branches through a nonmeagre subset of Baire space together with the eventually constant branches.",
       "rank": 2223,
       "id": "TBE-OP-2223"
     },
