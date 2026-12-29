@@ -75,7 +75,9 @@ property order. Code `2*i` is positive and `2*i+1` is negative, starting at
 index zero. Selection removes the entire strongly connected component of
 any candidate with the same closure as a pilot question. Individual
 judgements and proof attempts are kept out of the release and the
-repository.
+repository. The pilot scores and fit statistics above are recorded
+results. The published coefficients suffice to replay selection.
+Refitting the original model would also require the individual responses.
 
 ## Applying the model after the library expanded
 
@@ -92,8 +94,9 @@ No coefficient was refitted.
 [vocabulary.json](vocabulary.json) records the property identifiers in
 the order exported at `be84f56b1fa626ab32eba6b52304b66269cc307f` and
 the SHA-256 of the JSON array of their Lean expressions. After building
-the pool, run `python notes/frontier-questions/prepare.py WORK` with
-`kb.json`, `pool.bin` and `pool.json` in `WORK`. It checks those expressions, maps
+the pool, run `python notes/frontier-questions/prepare.py WORK --long-targets`
+with `kb.json`, `extra_pool.json`, `pool.bin` and `pool.json` in `WORK`.
+It checks those expressions, maps
 each signed pilot condition by identifier, and writes the projected
 model, the names to omit from mining and the exclusions for selection.
 On the first expanded library (`fa4eac76a372187d`), 15 pilots became
@@ -119,13 +122,18 @@ additional conjunctions. Of these, 936 are satisfiable with 929 distinct
 closures, eight already present among the shorter catalogue targets.
 
 This writes `extended-exclusions.json` with 6,523 distinct satisfiable
-closures across both groups and the pilots. The pinned shortlists and
-first width calculation still use their original inputs. For a selection
-including the longer targets, use `--holdout WORK/extended-exclusions.json`
-from selection through export and the validation draw. Pass
-`--long-targets` to [the independent check](crosscheck.py) to replay
-the additional exclusions, including both directions of implication
-when checking the unpacked archive with `--bundle`.
+closures across both groups and the pilots. The first four shortlists
+and first width calculation use their original inputs. For final
+selection, verification and export pass `--holdout WORK/extended-exclusions.json`.
+The [independent check](crosscheck.py) with `--long-targets --bundle DIR`
+replays these exclusions in both directions.
+
+Both validation draws use `--kb WORK/kb.json`. With the frozen
+`final.json` the scores and exclusions have already been applied.
+Pass `--metadata WORK/property_metadata.json` and omit `--holdout`.
+With the unpacked release, pass `--pool WORK/pool.bin`,
+`--model-json WORK/scoring.json` and `--holdout WORK/extended-exclusions.json`.
+This draw reconstructs the scores and checks the exclusions again.
 
 We also exclude one-way implications. A construction for a stronger
 question would answer a weaker one. Conversely, a refutation of the
