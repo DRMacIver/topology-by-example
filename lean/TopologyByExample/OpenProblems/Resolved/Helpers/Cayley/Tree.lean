@@ -5,12 +5,8 @@ Authors: Evgenii Pavlov, David R. MacIver
 -/
 module
 
-public import Mathlib.Algebra.Group.TypeTags.Basic
-public import Mathlib.Algebra.Ring.Defs
-import Mathlib.Data.Finset.Lattice.Fold
-public import Mathlib.Data.Finsupp.Basic
-import Mathlib.Order.Interval.Finset.Nat
-public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Data
+public import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Data.Finset.Card
 
 /-!
 # A locally finite tree with prescribed degrees
@@ -24,8 +20,6 @@ direction of David R. MacIver.
 -/
 
 noncomputable section
-
-open Set Function
 
 namespace TopologyByExample.OpenProblems.Solutions.Cayley
 
@@ -150,8 +144,7 @@ public theorem card_treeNbrs (n : ℕ) : (treeNbrs n).card = 5 * n + 10 := by
   rw [treeNbrs, Finset.card_union_of_disjoint hdisj, Nat.card_Ico]
   cases n with
   | zero =>
-    simp only [childStart, ↓reduceIte, Nat.reduceAdd, Nat.add_one_sub_one, Finset.range_zero,
-        Finset.filter_empty, Finset.card_empty, add_zero, mul_zero, zero_add]
+    simp [childStart]
   | succ k =>
     obtain ⟨p, hp⟩ := exists_parent (Nat.succ_pos k)
     have hfilt : (Finset.range (k + 1)).filter (fun q ↦ isChild q (k + 1)) = {p} := by
@@ -164,65 +157,5 @@ public theorem card_treeNbrs (n : ℕ) : (treeNbrs n).card = 5 * n + 10 := by
 
 /-- The first two children of the root are distinct and nonadjacent. -/
 public theorem not_treeAdj_1_2 : ¬treeAdj 1 2 := by decide
-
-/-- A vector supported at a single index may vanish. -/
-public theorem card_support_single_le {α M : Type*} [Zero M] (a : α) (b : M) :
-    (Finsupp.single a b).support.card ≤ 1 :=
-  (Finset.card_le_card Finsupp.support_single_subset).trans (by simp)
-
-/-- A vector supported at one index vanishes elsewhere. -/
-public theorem single_ne {α M : Type*} [Zero M] {a a' : α} {b : M} (h : a ≠ a') :
-    Finsupp.single a b a' = 0 :=
-  Finsupp.single_eq_of_ne h.symm
-
-/-- Three fresh basis vectors give at least three support points over any nontrivial
-coefficient semiring. -/
-public theorem fresh_support_ge_three {R : Type*} [Semiring R] [Nontrivial R]
-    {u : ℕ →₀ R} {N : ℕ}
-    (hu : ∀ k ∈ u.support, k < N) :
-    3 ≤ (u + (Finsupp.single N 1 + Finsupp.single (N + 1) 1 +
-        Finsupp.single (N + 2) 1)).support.card := by
-  have hsub : ({N, N + 1, N + 2} : Finset ℕ) ⊆
-      (u + (Finsupp.single N 1 + Finsupp.single (N + 1) 1 +
-        Finsupp.single (N + 2) 1)).support := by
-    intro x hx
-    rw [Finsupp.mem_support_iff]
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hx
-    have hu0 : u x = 0 := by
-      by_contra h
-      have hlt := hu x (Finsupp.mem_support_iff.mpr h)
-      rcases hx with rfl | rfl | rfl <;> omega
-    rcases hx with rfl | rfl | rfl <;>
-      simp [hu0, Finsupp.single_eq_same, Finsupp.single_eq_of_ne]
-  have hcard : ({N, N + 1, N + 2} : Finset ℕ).card = 3 := by
-    rw [Finset.card_insert_of_notMem, Finset.card_pair] <;> simp
-  exact hcard.symm.le.trans (Finset.card_le_card hsub)
-
-/-- Finite sets in a direct sum can be moved away from edges by using three
-fresh coordinates whenever each generator has at most two support points. -/
-public theorem of_support_le_two {R : Type} [Ring R] [Nontrivial R]
-    {P : Multiplicative (ℕ →₀ R) → Prop}
-    (hP : ∀ g, P g → (Multiplicative.toAdd g).support.card ≤ 2) :
-    HasCentralTranslates P ∅ := by
-  intro D
-  let N := (D.sup fun g ↦ (Multiplicative.toAdd g).support.sup id) + 1
-  let w : ℕ →₀ R :=
-    Finsupp.single N 1 + Finsupp.single (N + 1) 1 + Finsupp.single (N + 2) 1
-  have bound (d) (hd : d ∈ D) {k} (hk : k ∈ (Multiplicative.toAdd d).support) : k < N :=
-    Nat.lt_succ_of_le ((Finset.le_sup (f := id) hk).trans
-      (Finset.le_sup (f := fun g ↦ (Multiplicative.toAdd g).support.sup id) hd))
-  refine ⟨Multiplicative.ofAdd w, fun t ↦ mul_comm _ _, fun t ht ↦ ?_⟩
-  have far (d) (hd : d ∈ D) :
-      3 ≤ (Multiplicative.toAdd (d⁻¹ * (t * Multiplicative.ofAdd w))).support.card := by
-    rw [toAdd_mul, toAdd_inv, toAdd_mul, toAdd_ofAdd, ← add_assoc]
-    apply fresh_support_ge_three
-    intro k hk
-    rcases Finset.mem_union.mp (Finsupp.support_add hk) with hk | hk
-    · rw [Finsupp.support_neg] at hk
-      exact bound d hd hk
-    · exact bound t ht hk
-  refine ⟨fun ht' ↦ ?_, Set.notMem_empty _, fun d hd hg ↦ ?_⟩
-  · simpa using far _ ht'
-  · exact absurd ((far d hd).trans (hP _ hg)) (by decide)
 
 end TopologyByExample.OpenProblems.Solutions.Cayley

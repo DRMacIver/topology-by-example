@@ -6,13 +6,12 @@ Authors: Evgenii Pavlov, David R. MacIver
 module
 
 public import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Data.Finsupp.Fintype
 public import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
-public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Data
+public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.DirectSum
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Tree
 
 /-!
@@ -405,7 +404,7 @@ private theorem z2_aut_eq_refl (f : Z2G ≃ Z2G)
 /-- Central translations separating finite sets in the Boolean group. -/
 public theorem z2_central :
     HasCentralTranslates (fun g : Z2G ↦ z2IsGenA (Multiplicative.toAdd g)) ∅ :=
-  of_support_le_two fun _ h ↦ z2IsGenA_support_le_two h
+  of_bounded_support 2 fun _ h ↦ z2IsGenA_support_le_two h
 
 /-- Neither a basis vector nor a sum along a tree edge is zero. -/
 public theorem z2_zero_not_gen : ¬z2IsGenA 0 := by
@@ -417,19 +416,10 @@ public theorem z2_zero_not_gen : ¬z2IsGenA 0 := by
 public theorem z2_connected (P : Z2G → Prop)
     (hP : ∀ x y : Z2G, z2IsGenA (Multiplicative.toAdd (x⁻¹ * y)) → (P x ↔ P y))
     (x y : Z2G) : P x ↔ P y := by
-  have h0 : ∀ v : Z2A, P (Multiplicative.ofAdd v) ↔ P 1 := by
-    intro v
-    induction v using Finsupp.induction with
-    | zero => rfl
-    | single_add n c u _ hc ih =>
-      have hc1 : c = 1 := by fin_cases c; exacts [(hc rfl).elim, rfl]
-      subst hc1
-      have he : z2IsGenA (Multiplicative.toAdd
-          ((Multiplicative.ofAdd u)⁻¹ * Multiplicative.ofAdd (Finsupp.single n 1 + u))) := by
-        left; refine ⟨n, ?_⟩
-        simp only [ofAdd_add, inv_mul_cancel_comm_assoc, toAdd_ofAdd, z2e]
-      exact (hP _ _ he).symm.trans ih
-  exact (h0 x.toAdd).trans (h0 y.toAdd).symm
+  refine connected_of_single (S := fun g : Z2G ↦ z2IsGenA g.toAdd) ?_ P hP x y
+  intro i c hc
+  have hc1 : c = 1 := by fin_cases c; exacts [(hc rfl).elim, rfl]
+  exact Or.inl ⟨i, by rw [hc1]; rfl⟩
 
 private def z2GraphData : RegularGraphData where
   G := Z2G
