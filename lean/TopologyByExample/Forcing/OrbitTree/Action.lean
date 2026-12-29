@@ -27,8 +27,8 @@ namespace TopologyByExample.Forcing.OrbitTree
 open TransitiveModel SouslinPair
 
 /-- An action table on the labels of the tree order. -/
-structure Action (V : Set ZFSet.{u}) [TransitiveModel V] (T c e π : ZFSet.{u}) : Prop
-    extends Codes V T c e where
+structure LabelAction (V : Set ZFSet.{u}) [TransitiveModel V] (T c e π : ZFSet.{u}) : Prop
+    extends Labels V T c e where
   action : π ∈ V
   func_action : ∀ g ∈ finSubsetsIn V (aleph1In V),
     ZFSet.IsFunc (aleph1In V) (aleph1In V) (apply π g)
@@ -62,22 +62,22 @@ private def Permutes (T c g i k : ZFSet.{u}) : Prop :=
   (∀ t ∈ T, i = code c t → ∀ s ∈ T, Changes g t s → k = code c s) ∧
     ((∀ t ∈ T, i ≠ code c t) → k = i)
 
-private theorem Codes.permutes (hc : Codes V T c e)
+private theorem Labels.permutes (hc : Labels V T c e)
     (hg : g ∈ finSubsetsIn V (aleph1In V)) (hi : i ∈ aleph1In V) :
     ∃ k ∈ aleph1In V, Permutes T c g i k := by
   by_cases hx : ∃ t ∈ T, i = code c t
   · obtain ⟨t, ht, rfl⟩ := hx
     have hf := IsFiniteIn.finite ((mem_finSubsetsIn aleph1In_mem).mp hg).2.2
-    refine ⟨_, hc.code_mem (hc.flip_finite ht hf), ?_, fun he ↦ (he _ ht rfl).elim⟩
+    refine ⟨_, hc.code_mem (hc.closed ht hf), ?_, fun he ↦ (he _ ht rfl).elim⟩
     intro u hu htu s hs h
     obtain rfl := hc.inj.apply_inj ht hu (eq_of_insert_self_eq htu)
-    rw [(changes_iff (hc.level hs).2).mp h]
+    rw [(changes_iff (hc.binary hs)).mp h]
   exact ⟨_, hi, fun t ht he ↦ (hx ⟨t, ht, he⟩).elim, fun _ ↦ rfl⟩
 
 /-- The table implementing all finite flips belongs to the ground model. -/
-theorem Codes.exists_action (hc : Codes V T c e) : ∃ π, Action V T c e π := by
+theorem Labels.exists_action (hc : Labels V T c e) : ∃ π, LabelAction V T c e π := by
   have hw := aleph1In_mem (M := V)
-  have ht := hc.mem
+  have ht := hc.nodes
   have hj := hc.coding
   have h1 := zfNat_mem (M := V) 1
   have h2 := zfNat_mem (M := V) 2
@@ -93,7 +93,15 @@ theorem Codes.exists_action (hc : Codes V T c e) : ∃ π, Action V T c e π := 
   refine ⟨π, hc, hp, fun _ hg ↦ ((mem_funsIn hw hw).mp (apply_mem_codomain hp' hg)).2,
     fun g hg t ht ↦ ?_, fun g hg i hi ↦ (hs g hg i hi).2⟩
   have hf := IsFiniteIn.finite ((mem_finSubsetsIn hw).mp hg).2.2
-  have hz := hc.flip_finite ht hf
-  exact (hs _ hg _ (hc.code_mem ht)).1 _ ht rfl _ hz ((changes_iff (hc.level hz).2).mpr rfl)
+  have hz := hc.closed ht hf
+  exact (hs _ hg _ (hc.code_mem ht)).1 _ ht rfl _ hz ((changes_iff (hc.binary hz)).mpr rfl)
+
+/-- A flip action on a merging Souslin tree. -/
+structure Action (V : Set ZFSet.{u}) [TransitiveModel V] (T c e π : ZFSet.{u}) : Prop
+    extends Codes V T c e, LabelAction V T c e π
+
+theorem Codes.exists_action (hc : Codes V T c e) : ∃ π, Action V T c e π := by
+  obtain ⟨π, hp⟩ := hc.toLabels.exists_action
+  exact ⟨π, hc, hp.action, hp.func_action, hp.at_code, hp.off⟩
 
 end TopologyByExample.Forcing.OrbitTree

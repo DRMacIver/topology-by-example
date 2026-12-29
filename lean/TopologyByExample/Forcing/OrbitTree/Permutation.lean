@@ -21,12 +21,12 @@ public section
 
 universe u
 
-namespace TopologyByExample.Forcing.OrbitTree.Action
+namespace TopologyByExample.Forcing.OrbitTree.LabelAction
 
 open TransitiveModel SouslinPair Orbit
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {T c e π g h i k : ZFSet.{u}}
-  (a : Action V T c e π)
+  (a : LabelAction V T c e π)
 
 include a
 
@@ -37,7 +37,7 @@ theorem identity (hi : i ∈ aleph1In V) : apply (apply π ∅) i = i := by
   have h0 := empty_mem_finSubsetsIn (aleph1In_mem (M := V))
   by_cases hx : ∃ t ∈ T, i = code c t
   · obtain ⟨t, ht, rfl⟩ := hx
-    rw [a.at_code _ h0 _ ht, flip_fixed (g := ∅) (a.level ht).2 fun _ _ ↦ ZFSet.notMem_empty _]
+    rw [a.at_code _ h0 _ ht, flip_fixed (g := ∅) (a.binary ht) fun _ _ ↦ ZFSet.notMem_empty _]
   exact a.off _ h0 _ hi fun t ht he ↦ hx ⟨t, ht, he⟩
 
 theorem mul (hg : g ∈ finSubsetsIn V (aleph1In V)) (hh : h ∈ finSubsetsIn V (aleph1In V))
@@ -47,7 +47,7 @@ theorem mul (hg : g ∈ finSubsetsIn V (aleph1In V)) (hh : h ∈ finSubsetsIn V 
   by_cases hx : ∃ t ∈ T, i = code c t
   · obtain ⟨t, ht, rfl⟩ := hx
     rw [a.at_code _ hh _ ht, a.at_code _ hg _
-      (a.flip_finite ht (finite_of_mem_finSubsetsIn aleph1In_mem hh)), a.at_code _ hf _ ht,
+      (a.closed ht (finite_of_mem_finSubsetsIn aleph1In_mem hh)), a.at_code _ hf _ ht,
       flip_flip, add]
   have hu (t) (ht : t ∈ T) (he : i = code c t) := hx ⟨t, ht, he⟩
   rw [a.off _ hh _ hi hu, a.off _ hg _ hi hu, a.off _ hf _ hi hu]
@@ -56,10 +56,10 @@ theorem decode (hg : g ∈ finSubsetsIn V (aleph1In V)) (hi : i ∈ aleph1In V) 
     apply e (apply (apply π g) i) = flip g (apply e i) := by
   by_cases hx : ∃ t ∈ T, i = code c t
   · obtain ⟨t, ht, rfl⟩ := hx
-    rw [a.at_code _ hg _ ht, a.dec _ (a.flip_finite ht
+    rw [a.at_code _ hg _ ht, a.dec _ (a.closed ht
       (finite_of_mem_finSubsetsIn aleph1In_mem hg)), a.dec _ ht]
   have hu (t) (ht : t ∈ T) (he : i = code c t) := hx ⟨t, ht, he⟩
-  have hb := (a.level (apply_mem_codomain a.func hi)).2
+  have hb := (a.binary (apply_mem_codomain a.func hi))
   rw [a.unused _ hi hu, dom_empty] at hb
   rw [a.off _ hg _ hi hu, a.unused _ hi hu,
     flip_fixed (g := g) hb fun x hx ↦ (ZFSet.notMem_empty x hx).elim]
@@ -71,8 +71,8 @@ theorem order_mono (hg : g ∈ finSubsetsIn V (aleph1In V))
   refine pair_order.mpr ⟨apply_mem_codomain (a.func_action _ hg) hi,
     apply_mem_codomain (a.func_action _ hg) hk, ?_⟩
   rw [a.decode hg hi, a.decode hg hk]
-  exact flip_mono (a.level (apply_mem_codomain a.func hk)).2
-    (a.level (apply_mem_codomain a.func hi)).2 hki _
+  exact flip_mono (a.binary (apply_mem_codomain a.func hk))
+    (a.binary (apply_mem_codomain a.func hi)) hki _
 
 theorem order_iff (hg : g ∈ finSubsetsIn V (aleph1In V))
     (hi : i ∈ aleph1In V) (hk : k ∈ aleph1In V) :
@@ -81,6 +81,17 @@ theorem order_iff (hg : g ∈ finSubsetsIn V (aleph1In V))
   refine ⟨fun h ↦ ?_, a.order_mono hg⟩
   have hh := a.order_mono hg h
   rwa [a.mul hg hg hi, a.mul hg hg hk, add_self, a.identity hi, a.identity hk] at hh
+
+end TopologyByExample.Forcing.OrbitTree.LabelAction
+
+namespace TopologyByExample.Forcing.OrbitTree.Action
+
+open TransitiveModel SouslinPair Orbit
+
+variable {V : Set ZFSet.{u}} [TransitiveModel V] {T c e π g h i k : ZFSet.{u}}
+  (a : Action V T c e π)
+
+include a
 
 theorem fixed (hi : i ∈ aleph1In V) : ∃ γ ∈ aleph1In V, ∀ δ ∈ aleph1In V,
     γ ∈ δ → apply (apply π {δ}) i = i := by
