@@ -36,9 +36,11 @@ namespace Edges
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {D : Edges.{u}}
 variable {β b I c B p : ZFSet.{u}}
 
-theorem Legal.cover (hp : D.Legal V B b p) (h : D.Valid V) (hI : I ∈ V)
+theorem Legal.cover_near (hp : D.Legal V B b p) (h : D.Valid V) (hI : I ∈ V)
     (hcnt : IsCountableIn V I) (hIb : I ⊆ b) (hβ : β ∈ aleph1In V) :
-    ∃ q, D.Legal V B b q ∧ p ⊆ q ∧ ∀ c ∈ I, Filled q c β := by
+    ∃ q, D.Legal V B b q ∧ p ⊆ q ∧
+      (∀ z ∈ q, z ∈ p ∨ z ∈ ZFSet.prod (ZFSet.prod I β) ZFSet.omega) ∧
+      ∀ c ∈ I, Filled q c β := by
   have hpm := hp.mem
   have hm := trans aleph1In_mem hβ
   let A := ZFSet.sep (fun z ↦ z ∉ dom p) (ZFSet.prod I β)
@@ -72,12 +74,22 @@ theorem Legal.cover (hp : D.Legal V B b p) (h : D.Valid V) (hI : I ∈ V)
     refine function_union hp.fn hrfn fun _ _ _ h₁ h₂ ↦ ?_
     exact ((ZFSet.mem_sep.mp (ZFSet.pair_mem_prod.mp (hrf.1 h₂)).1).2
       (mem_dom.mpr ⟨_, h₁⟩)).elim
-  refine ⟨_, hp.union hrleg hf, left_union _ _, fun c hci y hy ↦ ?_⟩
+  refine ⟨_, hp.union hrleg hf, left_union _ _, ?_, fun c hci y hy ↦ ?_⟩
+  · intro z hz
+    refine (ZFSet.mem_union.mp hz).imp_right fun hzr ↦ ?_
+    obtain ⟨w, hw, k, hk, rfl⟩ := ZFSet.mem_prod.mp (hrf.1 hzr)
+    exact ZFSet.pair_mem_prod.mpr ⟨(ZFSet.mem_sep.mp hw).1, hk⟩
   by_cases hz : ZFSet.pair c y ∈ dom p
   · obtain ⟨k, hk⟩ := mem_dom.mp hz
     exact ⟨k, (hp.mark hk).2.2, left_union _ _ hk⟩
   · have hu : ZFSet.pair c y ∈ A := ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hci, hy⟩, hz⟩
     exact ⟨_, apply_mem_codomain hrf hu, right_union _ _ (pair_apply_mem_of_isFunc hrf hu)⟩
+
+theorem Legal.cover (hp : D.Legal V B b p) (h : D.Valid V) (hI : I ∈ V)
+    (hcnt : IsCountableIn V I) (hIb : I ⊆ b) (hβ : β ∈ aleph1In V) :
+    ∃ q, D.Legal V B b q ∧ p ⊆ q ∧ ∀ c ∈ I, Filled q c β := by
+  obtain ⟨q, hq, hs, -, hu⟩ := hp.cover_near h hI hcnt hIb hβ
+  exact ⟨q, hq, hs, hu⟩
 
 theorem Legal.fill (hp : D.Legal V B b p) (h : D.Valid V) (hcM : c ∈ V)
     (hc : c ∈ b) (hβ : β ∈ aleph1In V) :

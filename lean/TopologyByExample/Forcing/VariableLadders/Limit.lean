@@ -81,7 +81,7 @@ theorem Family.splice (h : D.Family V B b U) (hv : D.Valid V) (ha : a ⊆ b)
     (hb : ∀ r ∈ U, Below r d)
     (hf : ∀ c ∈ strips (ZFSet.sUnion U), c ∉ a → ∀ e ∈ d, ∃ r ∈ U, Filled r c e)
     (ht : d ∈ D.E → ∀ c ∈ strips (ZFSet.sUnion U), c ∉ a →
-      D.Obeys B (ZFSet.sUnion U) c d) :
+      D.Obeys B (ZFSet.sUnion U ∪ p) c d) :
     D.Legal V B b (ZFSet.sUnion U ∪ p) := by
   have hsub : part V (ZFSet.sUnion U) a ⊆ p := by
     intro z hz
@@ -103,6 +103,9 @@ theorem Family.splice (h : D.Family V B b U) (hv : D.Valid V) (ha : a ⊆ b)
     intro y v hx
     apply (ZFSet.mem_union.mp hx).elim _ id
     exact fun h ↦ hsub (mark_part.mpr ⟨h, hc, (mem_entries.mp (hts h)).1.2⟩)
+  by_cases ht' : e = d ∧ c ∈ strips (ZFSet.sUnion U)
+  · obtain ⟨rfl, hc'⟩ := ht'
+    exact ht he _ hc' hc
   refine Obeys.copy (p := ZFSet.sUnion U) ?_ (left_union _ _)
     (fun y v hx ↦ (ZFSet.mem_union.mp hx).resolve_right (fun h ↦ hc (hp.mark h).1))
   by_cases hcs : c ∈ strips (ZFSet.sUnion U)
@@ -110,7 +113,7 @@ theorem Family.splice (h : D.Family V B b U) (hv : D.Valid V) (ha : a ⊆ b)
         with hlt | rfl | hgt
     · obtain ⟨r, hr, hf'⟩ := hf c hcs hc e hlt
       exact (h.each _ hr).filled_obeys hv he (sub_join hr) h.function hf'
-    · exact ht he c hcs hc
+    · exact (ht' ⟨rfl, hcs⟩).elim
     · apply eventually_nat.mpr
       filter_upwards [hv.cofinal he hgt] with i hi v _ hx
       obtain ⟨r, hr, hx'⟩ := ZFSet.mem_sUnion.mp hx
@@ -133,7 +136,9 @@ theorem Family.join (h : D.Family V B b U) (hv : D.Valid V) (hd : d ∈ aleph1In
     obtain ⟨y, hy, _⟩ := ZFSet.mem_prod.mp hx
     exact (ZFSet.notMem_empty y hy).elim
   rw [← he]
-  exact h.splice hv h0 Legal.empty hs hd hb (fun c hc _ ↦ hf c hc) (fun he c hc _ ↦ ht he c hc)
+  exact h.splice hv h0 Legal.empty hs hd hb (fun c hc _ ↦ hf c hc) (fun hd c hc _ ↦ by
+    rw [he]
+    exact ht hd c hc)
 
 end Edges
 

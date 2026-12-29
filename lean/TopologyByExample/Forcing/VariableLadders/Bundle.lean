@@ -115,7 +115,8 @@ theorem finish (hq : q ∈ G) :
         obtain ⟨hc', hck⟩ := b.strip hc
         apply eventually_nat.mpr
         filter_upwards [b.run.high he _ (ZFSet.mem_sdiff.mpr ⟨hc', hca⟩) hck] with i hi v hv hx
-        exact .inl (hi v hv hx))
+        exact .inl (hi v hv ((ZFSet.mem_union.mp hx).resolve_right
+          (fun hx' ↦ hca (hl.mark hx').1))))
   refine ⟨_, h.legal.mpr hu, fun _ hx ↦ right_union _ _ (part_mono hqg hx),
     fun _ hr _ hx ↦ left_union _ _ (sub_join hr hx), fun hn ↦ ?_⟩
   obtain ⟨v, hv⟩ := mem_dom.mp hn
