@@ -55,6 +55,8 @@ This module establishes:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
+The arguments about spectral subspaces were refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -720,96 +722,14 @@ theorem connectedBabelCube_nonempty_homeomorph_iff_brouwer_single (X : Type) [To
 
 /-! ### Component reduction for disconnected spaces -/
 
-/-- A closed subspace of a spectral space is spectral. -/
-private theorem spectralSpace_of_isClosed {X : Type*} [TopologicalSpace X] [SpectralSpace X]
-    {C : Set X} (hC : IsClosed C) : SpectralSpace C := by
-  have hcl : IsClosedEmbedding (Subtype.val : C → X) := hC.isClosedEmbedding_subtypeVal
-  have : CompactSpace C := isCompact_iff_compactSpace.mp hC.isCompact
-  have : QuasiSober C :=
-    { sober := fun {S} hSirr hScl ↦ by
-        obtain ⟨y, hy⟩ := QuasiSober.sober (hSirr.image _ continuous_subtypeVal.continuousOn)
-          (hcl.isClosedMap S hScl)
-        obtain ⟨x, hxS, rfl⟩ := hy.mem
-        refine ⟨x, ?_⟩
-        rw [isGenericPoint_iff_specializes]
-        intro z
-        rw [← hcl.isInducing.specializes_iff]
-        have hz : (x : X) ⤳ z ↔ (z : X) ∈ Subtype.val '' S :=
-          (isGenericPoint_iff_specializes.mp hy) z
-        rw [hz, hcl.injective.mem_set_image] }
-  have : PrespectralSpace C := PrespectralSpace.of_isClosedEmbedding _ hcl
-  have : QuasiSeparatedSpace C := by
-    refine ⟨fun U V hUo hUc hVo hVc ↦ ?_⟩
-    have hlift : ∀ W : Set C, IsOpen W → IsCompact W →
-        ∃ W' : Set X, IsOpen W' ∧ IsCompact W' ∧ Subtype.val ⁻¹' W' = W := by
-      intro W hWo hWc
-      obtain ⟨O, hOo, rfl⟩ := isOpen_induced_iff.mp hWo
-      have hcov : ∀ z ∈ (Subtype.val ⁻¹' O : Set C), ∃ B : Set X,
-          IsOpen B ∧ IsCompact B ∧ (z : X) ∈ B ∧ B ⊆ O := fun z hz ↦ by
-        obtain ⟨B, ⟨hBo, hBc⟩, hzB, hBO⟩ :=
-          PrespectralSpace.isTopologicalBasis.exists_subset_of_mem_open
-            (show (z : X) ∈ O from hz) hOo
-        exact ⟨B, hBo, hBc, hzB, hBO⟩
-      choose B hBo hBc hzB hBO using hcov
-      have hUcov : (Subtype.val ⁻¹' O : Set C) ⊆
-          ⋃ z : {z : C // z ∈ Subtype.val ⁻¹' O}, Subtype.val ⁻¹' B z.val z.property :=
-        fun z hz ↦ Set.mem_iUnion.mpr ⟨⟨z, hz⟩, hzB z hz⟩
-      obtain ⟨F, hF⟩ := hWc.elim_finite_subcover
-        (fun z : {z : C // z ∈ Subtype.val ⁻¹' O} ↦ Subtype.val ⁻¹' B z.val z.property)
-        (fun z ↦ (hBo z.val z.property).preimage continuous_subtypeVal) hUcov
-      refine ⟨⋃ z ∈ F, B z.val z.property, isOpen_biUnion fun z _ ↦ hBo z.val z.property,
-        Finset.isCompact_biUnion _ fun z _ ↦ hBc z.val z.property, ?_⟩
-      ext z
-      simp only [Set.mem_preimage, Set.mem_iUnion]
-      refine ⟨?_, fun hz ↦ ?_⟩
-      · rintro ⟨w, _, hzw⟩
-        exact hBO w.val w.property hzw
-      · obtain ⟨w, hwF, hzw⟩ := Set.mem_iUnion₂.mp (hF hz)
-        exact ⟨w, hwF, hzw⟩
-    obtain ⟨U', hU'o, hU'c, rfl⟩ := hlift U hUo hUc
-    obtain ⟨V', hV'o, hV'c, rfl⟩ := hlift V hVo hVc
-    have hinter : IsCompact (U' ∩ V') :=
-      QuasiSeparatedSpace.inter_isCompact U' V' hU'o hU'c hV'o hV'c
-    have hcl_inter : IsCompact (C ∩ (U' ∩ V')) := hinter.inter_left hC
-    have heq : (Subtype.val : C → X) '' ((Subtype.val ⁻¹' U') ∩ (Subtype.val ⁻¹' V')) =
-        C ∩ (U' ∩ V') := by
-      ext y
-      simp only [Set.mem_image, Set.mem_inter_iff, Set.mem_preimage]
-      exact ⟨fun ⟨⟨a, haC⟩, haU, hay⟩ ↦ hay ▸ ⟨haC, haU⟩, fun ⟨hyC, hyU⟩ ↦ ⟨⟨y, hyC⟩, hyU, rfl⟩⟩
-    exact hcl.isInducing.isCompact_iff.mpr (heq ▸ hcl_inter)
-  exact {}
-
 /-- In a spectral space satisfying `DependsOnSingleFiniteFactor`, every connected component
 inherits `DependsOnSingleFiniteFactor`. -/
 theorem dependsOnSingleFiniteFactor_connectedComponent {X : Type} [TopologicalSpace X]
     [SpectralSpace X] (hX : DependsOnSingleFiniteFactor X) (x : X) :
     DependsOnSingleFiniteFactor (connectedComponent x) := by
   intro U hUc hUo
-  obtain ⟨O, hOo, rfl⟩ := isOpen_induced_iff.mp hUo
-  have hcov : ∀ z ∈ (Subtype.val ⁻¹' O : Set (connectedComponent x)), ∃ B : Set X,
-      IsOpen B ∧ IsCompact B ∧ (z : X) ∈ B ∧ B ⊆ O := fun z hz ↦ by
-    obtain ⟨B, ⟨hBo, hBc⟩, hzB, hBO⟩ :=
-      PrespectralSpace.isTopologicalBasis.exists_subset_of_mem_open
-        (show (z : X) ∈ O from hz) hOo
-    exact ⟨B, hBo, hBc, hzB, hBO⟩
-  choose B hBo hBc hzB hBO using hcov
-  have hUcov : (Subtype.val ⁻¹' O : Set (connectedComponent x)) ⊆
-      ⋃ z : {z : connectedComponent x // z ∈ Subtype.val ⁻¹' O},
-        Subtype.val ⁻¹' B z.val z.property :=
-    fun z hz ↦ Set.mem_iUnion.mpr ⟨⟨z, hz⟩, hzB z hz⟩
-  obtain ⟨F, hF⟩ := hUc.elim_finite_subcover
-    (fun z : {z : connectedComponent x // z ∈ Subtype.val ⁻¹' O} ↦
-      Subtype.val ⁻¹' B z.val z.property)
-    (fun z ↦ (hBo z.val z.property).preimage continuous_subtypeVal) hUcov
-  let U' : Set X := ⋃ z ∈ F, B z.val z.property
-  have hU'o : IsOpen U' := isOpen_biUnion fun z _ ↦ hBo z.val z.property
-  have hU'c : IsCompact U' := Finset.isCompact_biUnion _ fun z _ ↦ hBc z.val z.property
-  have hU'pre : (Subtype.val : connectedComponent x → X) ⁻¹' U' = Subtype.val ⁻¹' O := by
-    ext z
-    simp only [U', Set.mem_preimage, Set.mem_iUnion]
-    refine ⟨fun ⟨w, _, hzw⟩ ↦ hBO w.val w.property hzw, fun hz ↦ ?_⟩
-    obtain ⟨w, hwF, hzw⟩ := Set.mem_iUnion₂.mp (hF hz)
-    exact ⟨w, hwF, hzw⟩
+  obtain ⟨U', hU'c, hU'o, hU'pre⟩ :=
+    exists_isCompact_isOpen_preimage IsInducing.subtypeVal hUc hUo
   obtain ⟨G, _, _, _, Y, _, e, V, hVo, hVeq⟩ := hX U' hU'c hU'o
   have himg : e '' connectedComponent x =
       connectedComponent (e x).1 ×ˢ connectedComponent (e x).2 := by
@@ -841,7 +761,7 @@ theorem connectedComponent_homeomorph_connectedBabelCube_of_single (X : Type) [T
     (hS : DependsOnSingleFiniteFactor X) (hA : AllFactors X) (x : X) :
     Nonempty (connectedComponent x ≃ₜ ConnectedBabelCube) ∧ ¬ IsOpen (connectedComponent x) := by
   have hspecC : SpectralSpace (connectedComponent x) :=
-    spectralSpace_of_isClosed isClosed_connectedComponent
+    spectralSpace_of_isClosedEmbedding isClosed_connectedComponent.isClosedEmbedding_subtypeVal
   have hconnC : ConnectedSpace (connectedComponent x) :=
     isConnected_iff_connectedSpace.mp isConnected_connectedComponent
   have hSC : DependsOnSingleFiniteFactor (connectedComponent x) :=
