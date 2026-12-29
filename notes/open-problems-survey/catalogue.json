@@ -112038,7 +112038,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Sakai–Scheepers, Combinatorics of Open Covers, Problem 4.59, p. 772",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Directly related to Scheepers's Conjecture 4.50 via upper semicontinuous domination.",
+      "status_notes": "Independent of ZFC. The Laver model gives the implication via small continuous real images and clopen shrinks of sublevel sets. CH gives a counterexample.",
       "rank": 3853,
       "id": "TBE-OP-3859"
     },
