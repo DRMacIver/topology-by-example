@@ -111059,8 +111059,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 8(1), p. 26",
-      "axioms_or_forcing_note": "ZFC problem; positive when the k-network is sigma-locally-finite.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 8(1), p. 26).",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Problem 8(1) of the chapter of Liu and Tanaka in Open Problems in Topology II, which assumes regular T₁ spaces and records a positive answer for σ-locally finite k-networks. The answer is yes in ZFC. Finite unions of network members give sequential neighbourhoods in the absence of a closed sequential fan. Restricting these unions yields a σ-locally countable weak base. This also answers Question 7 of Z. Li, Spaces with σ-locally countable weak-bases, Arch. Math. (Brno) 42 (2006), 135–140, since a weakly first-countable space contains no closed copy of the fan.",
       "rank": 3818,
       "id": "TBE-OP-3824"
     },
@@ -133876,7 +133876,7 @@
       "source_id": "lin-zhang-2015-point-countable-questions",
       "locator": "Question 5.4",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Open in Lin–Zhang (2015). Lean statement corrected 2026-12-09 (reported in issue #46): the shared notion of point-discrete family held vacuously for any family containing the empty set, so the whole power set was a sigma-point-discrete cs- and cs*-network of every space and the statement was refutable for that reason; empty members are now ignored. Issue #46 also suggested that Lin and Zhang's standing assumptions (T1 or regular spaces) be added; the source's conventions have not been checked here.",
+      "status_notes": "Question 5.4 of Lin and Zhang (2015), listed again in their 2024 survey (Axioms 13, 728, Question 39). The weak base exists in ZFC even without separation hypotheses. Lean statement corrected 2026-12-09 (reported in issue #46): the shared notion of point-discrete family held vacuously for any family containing the empty set, so the whole power set was a sigma-point-discrete cs- and cs*-network of every space and the statement was refutable for that reason; empty members are now ignored. Issue #46 also suggested that Lin and Zhang's standing assumptions (T1 or regular spaces) be added; page 2 of arXiv:1512.08686v2 assumes Hausdorff spaces. The proof also applies with that assumption.",
       "rank": 4630,
       "id": "TBE-OP-4655"
     },
