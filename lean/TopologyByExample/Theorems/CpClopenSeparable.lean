@@ -10,6 +10,7 @@ import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.GDeltaProperties
 import TopologyByExample.Operators.CountablePower
 import Mathlib.Tactic.TFAE
+import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Separable Boolean function spaces and the double iterate
@@ -57,14 +58,7 @@ theorem compression_of_totallySeparated (hx : TotallySeparatedSpace X)
   let e (x : X) (f : D) := f.val.toFun x
   have he : Continuous e := continuous_pi fun f ↦ f.val.toContinuousMap.continuous
   have hi : Function.Injective e := injective_restricted_evaluation hd
-  let t := TopologicalSpace.induced e inferInstance
-  have hle : tx ≤ t := continuous_iff_le_induced.mp he
-  let := tx
-  refine Or.inl ⟨t, hle, ?_⟩
-  let : TopologicalSpace X := t
-  have he' : IsEmbedding e := ⟨⟨rfl⟩, hi⟩
-  have := he'.isInducing.secondCountableTopology
-  exact ⟨he'.metrizableSpace, inferInstance⟩
+  exact Or.inl (SeparableCompression.of_injection he hi)
 
 /-- A continuous injection into a totally separated space with a countable
 network makes the pointwise space separable for second countable targets. -/
