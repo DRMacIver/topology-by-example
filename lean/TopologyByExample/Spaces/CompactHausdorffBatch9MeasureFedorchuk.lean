@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.DiamondArrays
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # Measure-carrying Fedorchuk compacta under diamond
@@ -44,6 +45,7 @@ public noncomputable section
 
 open Set Order Filter Topology TopologicalSpace Function
 open scoped Cardinal
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.MeasureFedorchukZd
 
@@ -108,18 +110,6 @@ private theorem constCantor_false_ne_true : constCantor false ≠ constCantor tr
 /-- The ambient Cantor cube `StageOrd → (ℕ → Bool)` (`Type 0`). -/
 private abbrev Ambient : Type := StageOrd → Cantor
 
-/-- Coordinate projection onto coordinates strictly below `α`. -/
-private def proj (α : StageOrd) (x : Ambient) : Iio α → Cantor :=
-  fun ξ ↦ x ξ.val
-
-/-- Two points of `Ambient` agree strictly below `α`. -/
-private def Agree (α : StageOrd) (x y : Ambient) : Prop :=
-  ∀ ξ < α, x ξ = y ξ
-
-/-- A subset of `Ambient` depends only on coordinates strictly below `α`. -/
-private def SatBelow (α : StageOrd) (S : Set Ambient) : Prop :=
-  ∀ ⦃x y : Ambient⦄, Agree α x y → (x ∈ S ↔ y ∈ S)
-
 /-- A clopen subset of `Ambient` saturated below `α`. -/
 private def IsClopenBelow (α : StageOrd) (S : Set Ambient) : Prop :=
   IsClopen S ∧ SatBelow α S
@@ -143,98 +133,27 @@ private theorem finset_sup_lt {ι : Type*} {F : Finset ι} {f : ι → StageOrd}
     (hb : ⊥ < b) (h : ∀ a ∈ F, f a < b) : F.sup f < b :=
   (Finset.sup_lt_iff hb).2 h
 
-private theorem agree_refl (α : StageOrd) (x : Ambient) : Agree α x x :=
-  fun _ _ ↦ rfl
-
-private theorem agree_symm {α : StageOrd} {x y : Ambient} (h : Agree α x y) : Agree α y x :=
-  fun ξ hξ ↦ (h ξ hξ).symm
-
-private theorem agree_trans {α : StageOrd} {x y z : Ambient}
-    (h1 : Agree α x y) (h2 : Agree α y z) : Agree α x z :=
-  fun ξ hξ ↦ (h1 ξ hξ).trans (h2 ξ hξ)
-
-private theorem agree_mono {β α : StageOrd} (hβα : β ≤ α) {x y : Ambient}
-    (h : Agree α x y) : Agree β x y :=
-  fun ξ hξ ↦ h ξ (lt_of_lt_of_le hξ hβα)
-
-private theorem agree_iff_proj_eq {α : StageOrd} {x y : Ambient} :
-    Agree α x y ↔ proj α x = proj α y := by
-  constructor
-  · intro h; funext ξ; exact h ξ.val ξ.property
-  · intro h ξ hξ; exact congrFun h ⟨ξ, hξ⟩
-
-private theorem continuous_proj (α : StageOrd) : Continuous (proj α) :=
-  continuous_pi fun ξ ↦ continuous_apply ξ.val
-
-private theorem satBelow_mono {β α : StageOrd} (hβα : β ≤ α) {S : Set Ambient}
-    (hS : SatBelow β S) : SatBelow α S :=
-  fun _ _ hxy ↦ hS (agree_mono hβα hxy)
-
 private theorem isClopenBelow_mono {β α : StageOrd} (hβα : β ≤ α) {S : Set Ambient}
     (hS : IsClopenBelow β S) : IsClopenBelow α S :=
   ⟨hS.1, satBelow_mono hβα hS.2⟩
 
-private theorem satBelow_empty (α : StageOrd) : SatBelow α ∅ := fun _ _ _ ↦ Iff.rfl
-
-private theorem satBelow_univ (α : StageOrd) : SatBelow α Set.univ := fun _ _ _ ↦ Iff.rfl
-
-private theorem satBelow_compl {α : StageOrd} {S : Set Ambient} (hS : SatBelow α S) :
-    SatBelow α Sᶜ :=
-  fun _ _ hxy ↦ not_congr (hS hxy)
-
-private theorem satBelow_union {α : StageOrd} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∪ T) :=
-  fun _ _ hxy ↦ or_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_inter {α : StageOrd} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∩ T) :=
-  fun _ _ hxy ↦ and_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_sdiff {α : StageOrd} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S \ T) :=
-  satBelow_inter hS (satBelow_compl hT)
-
-private theorem satBelow_iUnion {α : StageOrd} {ι : Sort*} {S : ι → Set Ambient}
-    (hS : ∀ i, SatBelow α (S i)) : SatBelow α (⋃ i, S i) :=
-  fun _ _ hxy ↦ by
-    simp only [mem_iUnion]
-    exact exists_congr fun i ↦ hS i hxy
-
-private theorem satBelow_iInter {α : StageOrd} {ι : Sort*} {S : ι → Set Ambient}
-    (hS : ∀ i, SatBelow α (S i)) : SatBelow α (⋂ i, S i) :=
-  fun _ _ hxy ↦ by
-    simp only [mem_iInter]
-    exact forall_congr' fun i ↦ hS i hxy
-
-private theorem satBelow_not_agree (α : StageOrd) (p : Ambient) :
-    SatBelow α {y : Ambient | ¬ Agree α y p} :=
-  fun _ _ hxy ↦ not_congr ⟨fun h ↦ agree_trans (agree_symm hxy) h, fun h ↦ agree_trans hxy h⟩
-
-private theorem isClosed_agree (α : StageOrd) (p : Ambient) :
-    IsClosed {x : Ambient | Agree α x p} := by
-  have hEq : {x : Ambient | Agree α x p} = proj α ⁻¹' {proj α p} := by
-    ext x
-    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
-  rw [hEq]
-  exact isClosed_singleton.preimage (continuous_proj α)
-
 private theorem isClopenBelow_empty (α : StageOrd) : IsClopenBelow α ∅ :=
-  ⟨isClopen_empty, satBelow_empty α⟩
+  ⟨isClopen_empty, Saturated.empty (Agree α)⟩
 
 private theorem isClopenBelow_univ (α : StageOrd) : IsClopenBelow α Set.univ :=
-  ⟨isClopen_univ, satBelow_univ α⟩
+  ⟨isClopen_univ, Saturated.univ (Agree α)⟩
 
 private theorem isClopenBelow_compl {α : StageOrd} {S : Set Ambient} (hS : IsClopenBelow α S) :
     IsClopenBelow α Sᶜ :=
-  ⟨hS.1.compl, satBelow_compl hS.2⟩
+  ⟨hS.1.compl, Saturated.compl hS.2⟩
 
 private theorem isClopenBelow_union {α : StageOrd} {S T : Set Ambient}
     (hS : IsClopenBelow α S) (hT : IsClopenBelow α T) : IsClopenBelow α (S ∪ T) :=
-  ⟨hS.1.union hT.1, satBelow_union hS.2 hT.2⟩
+  ⟨hS.1.union hT.1, Saturated.union hS.2 hT.2⟩
 
 private theorem isClopenBelow_inter {α : StageOrd} {S T : Set Ambient}
     (hS : IsClopenBelow α S) (hT : IsClopenBelow α T) : IsClopenBelow α (S ∩ T) :=
-  ⟨hS.1.inter hT.1, satBelow_inter hS.2 hT.2⟩
+  ⟨hS.1.inter hT.1, Saturated.inter hS.2 hT.2⟩
 
 private theorem isClopenBelow_sdiff {α : StageOrd} {S T : Set Ambient}
     (hS : IsClopenBelow α S) (hT : IsClopenBelow α T) : IsClopenBelow α (S \ T) :=
@@ -1006,7 +925,7 @@ private theorem outerMeasure_sdiff_add_inter_closed {α : StageOrd} {Y : Set Amb
     outerMeasure α ν (A \ K) + outerMeasure α ν (A ∩ K) = ν A := by
   apply le_antisymm
   · obtain ⟨D, hD, hDdisj, hDeq, _, hDval⟩ :=
-      exists_disjoint_clopen_decomp_open hν (hA.1.isOpen.sdiff hKc) (satBelow_sdiff hA.2 hKsat)
+      exists_disjoint_clopen_decomp_open hν (hA.1.isOpen.sdiff hKc) (Saturated.sdiff hA.2 hKsat)
     have hbound : ∀ N : ℕ, ∑ n ∈ Finset.range N, ν (D n) ≤ ν A - outerMeasure α ν (A ∩ K) := by
       intro N
       let E : Set Ambient := ⋃ n ∈ Finset.range N, D n
@@ -1052,7 +971,7 @@ private theorem outerMeasure_compl_support_eq_zero {α : StageOrd} {Y : Set Ambi
   let idx : Set ℕ := {n : ℕ | basisBelow α n ⊆ Yᶜ}
   have hcov : Yᶜ ⊆ ⋃ n : idx, basisBelow α n.val := by
     intro x hx
-    obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hYc.isOpen_compl (satBelow_compl hYsat) hx
+    obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hYc.isOpen_compl (Saturated.compl hYsat) hx
     exact mem_iUnion.2 ⟨⟨n, hnsub⟩, hxn⟩
   have hzero : ∀ n : idx, outerMeasure α ν (basisBelow α n.val) = 0 := by
     intro n
@@ -1085,11 +1004,11 @@ private theorem exists_support_subset {α : StageOrd} {Y : Set Ambient} {ν : Se
   rw [hNzero, zero_add] at hDlt
   let U : Set Ambient := ⋃ n, D n
   have hUo : IsOpen U := isOpen_iUnion fun n ↦ (hD n).1.isOpen
-  have hUsat : SatBelow α U := satBelow_iUnion fun n ↦ (hD n).2
+  have hUsat : SatBelow α U := Saturated.iUnion fun n ↦ (hD n).2
   have hUle : outerMeasure α ν U ≤ ∑' n, ν (D n) := outerMeasure_le_tsum hν hD Subset.rfl hDsum
   let K : Set Ambient := Y \ U
   have hKc : IsClosed K := hYc.sdiff hUo
-  have hKsat : SatBelow α K := satBelow_sdiff hYsat hUsat
+  have hKsat : SatBelow α K := Saturated.sdiff hYsat hUsat
   have hKsub : K ⊆ Y \ N := fun x ⟨hxY, hxU⟩ ↦ ⟨hxY, fun hxN ↦ hxU (hNcov hxN)⟩
   have hKpos : 0 < outerMeasure α ν K := by
     have hsub : Y ⊆ K ∪ U := fun x hx ↦ by
@@ -1102,10 +1021,10 @@ private theorem exists_support_subset {α : StageOrd} {Y : Set Ambient} {ν : Se
   let Z : Set Ambient := ⋃ n ∈ NullIdx, basisBelow α n
   have hZo : IsOpen Z := isOpen_biUnion fun n _ ↦ (isClopenBelow_basisBelow α n).1.isOpen
   have hZsat : SatBelow α Z :=
-    satBelow_iUnion fun n ↦ satBelow_iUnion fun _ ↦ (isClopenBelow_basisBelow α n).2
+    Saturated.iUnion fun n ↦ Saturated.iUnion fun _ ↦ (isClopenBelow_basisBelow α n).2
   let C : Set Ambient := K \ Z
   have hCc : IsClosed C := hKc.sdiff hZo
-  have hCsat : SatBelow α C := satBelow_sdiff hKsat hZsat
+  have hCsat : SatBelow α C := Saturated.sdiff hKsat hZsat
   have hCsub : C ⊆ Y \ N := sdiff_subset.trans hKsub
   have hKdiff_zero : outerMeasure α ν (K \ C) = 0 := by
     have hsub : K \ C ⊆ ⋃ n : NullIdx, (K ∩ basisBelow α n.val) := by
@@ -1993,7 +1912,7 @@ private theorem choosePieceSet_props (D : MFData) {α : StageOrd} (hα : ⊥ < �
   dsimp only [choosePieceSet]
   split_ifs with h
   · exact ⟨h.choose_spec.1, h.choose_spec.2.1, h.choose_spec.2.2.1, h.choose_spec.2.2.2.1⟩
-  · exact ⟨isClopen_empty, satBelow_empty α, empty_subset _, notMem_empty p⟩
+  · exact ⟨isClopen_empty, Saturated.empty (Agree α), empty_subset _, notMem_empty p⟩
 
 private theorem choosePieceSet_goal (D : MFData) {α : StageOrd} (hα : ⊥ < α)
     (Yprev : Iic α → Set Ambient) (pprev : Iio α → Ambient) (Yα : Set Ambient) (p : Ambient)
@@ -2021,7 +1940,7 @@ private def nextPieceState (D : MFData) {α : StageOrd} (hα : ⊥ < α)
   let pc : StepPiece α hα p (r + 1) :=
     ⟨O, tk.2, hO.1, hO.2.1, hO.2.2.1.trans (cylBase_anti α hα p (le_max_left _ _)), hO.2.2.2⟩
   ⟨pc, prev.cumUnion ∪ O, prev.cumClopen.union hO.1,
-    satBelow_union prev.cumSat hO.2.1,
+    Saturated.union prev.cumSat hO.2.1,
     fun h ↦ h.elim prev.cumNotMem hO.2.2.2,
     subset_union_right⟩
 
@@ -2149,8 +2068,8 @@ private theorem stageMapPos_locConst (D : MFData) {α : StageOrd} (hα : ⊥ < �
       (isClopen_cylBase α hα p R).isClosed.isOpen_compl.inter
         (pieceRec D hα Yprev pprev Yα p R).cumClopen.isClosed.isOpen_compl
     have hUsat : SatBelow α U :=
-      satBelow_inter (satBelow_compl (satBelow_cylBase α hα p R))
-        (satBelow_compl (pieceRec D hα Yprev pprev Yα p R).cumSat)
+      Saturated.inter (Saturated.compl (satBelow_cylBase α hα p R))
+        (Saturated.compl (pieceRec D hα Yprev pprev Yα p R).cumSat)
     have hxU : x ∈ U := ⟨hR, fun hxC ↦ by
       obtain ⟨r, _, hyr⟩ := pieceRec_mem_cumUnion D hα Yprev pprev Yα p hxC
       exact hx ⟨r, hyr⟩⟩
@@ -2477,14 +2396,14 @@ private theorem stageInv_base_step (D : MFData) (α : StageOrd)
   by_cases h0 : α = ⊥
   · subst h0
     rw [stageY_bot, stageNu_bot]
-    refine ⟨isClosed_univ, satBelow_univ ⊥, isContentBelow_trivialContent, ?_, ?_, ?_⟩
+    refine ⟨isClosed_univ, Saturated.univ (Agree ⊥), isContentBelow_trivialContent, ?_, ?_, ?_⟩
     · intro β hβ; rw [le_bot_iff.1 hβ, stageY_bot]
     · intro β hβ y _; exact ⟨y, trivial, agree_refl β y⟩
     · intro β hβ B _; rw [le_bot_iff.1 hβ, stageNu_bot]
   · by_cases h1 : α = Order.succ ⊥
     · subst h1
       rw [stageY_succ_bot, stageNu_succ_bot]
-      refine ⟨isClosed_univ, satBelow_univ _, isContentBelow_fairCoinContent, ?_, ?_, ?_⟩
+      refine ⟨isClosed_univ, Saturated.univ (Agree _), isContentBelow_fairCoinContent, ?_, ?_, ?_⟩
       · intro β hβ
         rcases hβ.eq_or_lt with rfl | hlt
         · rw [stageY_succ_bot]
@@ -2578,7 +2497,7 @@ private theorem stageInv_base_step (D : MFData) (α : StageOrd)
         have hYcl : IsClosed (stageY D α) :=
           hYeq ▸ isClosed_iInter fun β ↦ (ih β.val β.property).Y_closed
         have hYsat : SatBelow α (stageY D α) :=
-          hYeq ▸ satBelow_iInter fun β ↦ satBelow_mono β.property.le (ih β.val β.property).Y_sat
+          hYeq ▸ Saturated.iInter fun β ↦ satBelow_mono β.property.le (ih β.val β.property).Y_sat
         have hYanti : ∀ β ≤ α, stageY D α ⊆ stageY D β := by
           intro β hβ
           rcases hβ.eq_or_lt with rfl | hlt
@@ -2730,7 +2649,7 @@ private theorem stageInv_all (D : MFData) : ∀ α : StageOrd, StageInv D α := 
       · split_ifs with hex
         · exact ⟨hex.choose_spec.1, hex.choose_spec.2.1, hex.choose_spec.2.2.1,
             hex.choose_spec.2.2.2.2, fun h ↦ (hpos h).elim⟩
-        · exact ⟨isClosed_empty, satBelow_empty α, empty_subset _,
+        · exact ⟨isClosed_empty, Saturated.empty (Agree α), empty_subset _,
             fun _ _ ⟨_, _, hx⟩ ↦ hx.elim, fun h ↦ (hpos h).elim⟩
     have hg_sat : ∀ x y, Agree α x y → stageG D α x = stageG D α y := by
       by_cases hα : ⊥ < α
@@ -2791,7 +2710,7 @@ private theorem stageInv_all (D : MFData) : ∀ α : StageOrd, StageInv D α := 
           (isClopen_cylBase α hα (stageP D α) N).isOpen.inter (isClosed_agree α _).isOpen_compl
         have hWsat : SatBelow α
             (cylBase α hα (stageP D α) N ∩ {y : Ambient | ¬ Agree α y (stageP D α)}) :=
-          satBelow_inter (satBelow_cylBase α hα (stageP D α) N) (satBelow_not_agree α _)
+          Saturated.inter (satBelow_cylBase α hα (stageP D α) N) (satBelow_not_agree α _)
         obtain ⟨Fz, hFz⟩ := exists_clopen_cyl_below hWo hWsat ⟨hzN, hzne⟩
         let O : Set Ambient := {y : Ambient | ∀ q ∈ Fz, y q.1.val q.2 = z q.1.val q.2}
         exact ⟨O, isClopen_cyl Fz z, satBelow_cyl Fz z, fun y hy ↦ (hFz hy).1,
@@ -2995,7 +2914,7 @@ private theorem no_isolated_in_split_fiber (D : MFData) {δ β : StageOrd}
         have hWo : IsOpen W :=
           (hVo.inter (isClosed_agree γ _).isOpen_compl).inter (isClopen_cyl F₁ z).isOpen
         have hWsat : SatBelow γ W :=
-          satBelow_inter (satBelow_inter hVsat (satBelow_not_agree γ _)) (satBelow_cyl F₁ z)
+          Saturated.inter (Saturated.inter hVsat (satBelow_not_agree γ _)) (satBelow_cyl F₁ z)
         obtain ⟨w, ⟨hwW, hwX⟩, hwδ, hwne⟩ :=
           ih γ (Order.lt_succ γ) hδltγ
             ((stageInv_all D (Order.succ γ)).Y_anti γ (Order.le_succ γ) hz) hzδ
@@ -3068,7 +2987,7 @@ private theorem splitMap_spec1 (D : MFData) {α : StageOrd} (hα : ⊥ < α)
       (s.finite_toSet.isClosed_biUnion fun z _ ↦
         (isClopen_cyl _ z.val).isClosed).isOpen_compl
     have hWsat : SatBelow β W :=
-      satBelow_compl (satBelow_iUnion fun z ↦ satBelow_iUnion fun _ ↦ satBelow_cyl _ z.val)
+      Saturated.compl (Saturated.iUnion fun z ↦ Saturated.iUnion fun _ ↦ satBelow_cyl _ z.val)
     have hpW : stageP D α ∈ W := by
       intro hpU'
       simp only [mem_iUnion] at hpU'
@@ -3082,12 +3001,12 @@ private theorem splitMap_spec1 (D : MFData) {α : StageOrd} (hα : ⊥ < α)
     have hWx : IsOpen (W ∩ {y : Ambient | ¬ Agree β y (stageP D α)}) :=
       hWo.inter (isClosed_agree β (stageP D α)).isOpen_compl
     have hWxsat : SatBelow β (W ∩ {y : Ambient | ¬ Agree β y (stageP D α)}) :=
-      satBelow_inter hWsat (satBelow_not_agree β (stageP D α))
+      Saturated.inter hWsat (satBelow_not_agree β (stageP D α))
     obtain ⟨Fx, hFx⟩ := exists_clopen_cyl_below hWx hWxsat ⟨hxW, hxne⟩
     let Cx : Set Ambient := {y : Ambient | ∀ q ∈ Fx, y q.1.val q.2 = x q.1.val q.2}
     let O : Set Ambient := Cx ∩ cylBase α hα (stageP D α) N
     refine ⟨O, (isClopen_cyl Fx x).inter (isClopen_cylBase α hα (stageP D α) N),
-      satBelow_inter (satBelow_mono hβα (satBelow_cyl Fx x))
+      Saturated.inter (satBelow_mono hβα (satBelow_cyl Fx x))
         (satBelow_cylBase α hα (stageP D α) N),
       inter_subset_right,
       fun hpO ↦ (hFx hpO.1).2 (agree_refl β _),
@@ -3122,7 +3041,7 @@ private theorem splitMap_spec2 (D : MFData) {α : StageOrd} (hα : ⊥ < α)
       (isClopen_cylBase α hα (stageP D α) N).isOpen.inter (isClosed_agree α _).isOpen_compl
     have hWsat : SatBelow α
         (cylBase α hα (stageP D α) N ∩ {y : Ambient | ¬ Agree α y (stageP D α)}) :=
-      satBelow_inter (satBelow_cylBase α hα (stageP D α) N) (satBelow_not_agree α _)
+      Saturated.inter (satBelow_cylBase α hα (stageP D α) N) (satBelow_not_agree α _)
     obtain ⟨Fz, hFz⟩ := exists_clopen_cyl_below hWo hWsat ⟨hzN, hzne⟩
     let O : Set Ambient := {y : Ambient | ∀ q ∈ Fz, y q.1.val q.2 = z q.1.val q.2}
     exact ⟨O, isClopen_cyl Fz z, satBelow_cyl Fz z, fun y hy ↦ (hFz hy).1,
@@ -3299,7 +3218,7 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
         let W' : Set Ambient := U_lt ∩ (stageC D γ)ᶜ
         have hW'o : IsOpen W' := hU_lt_o.inter (stageInv_all D γ).C_closed.isOpen_compl
         have hW'sat : SatBelow γ W' :=
-          satBelow_inter hU_lt_sat (satBelow_compl (stageInv_all D γ).C_sat)
+          Saturated.inter hU_lt_sat (Saturated.compl (stageInv_all D γ).C_sat)
         obtain ⟨c, hcC, hcW'⟩ := ih γ (Order.lt_succ γ) hγge w
           ((stageInv_all D (Order.succ γ)).Y_anti γ (Order.le_succ γ) hwX) hwα₀
           W' hW'o hW'sat ⟨fun _ _ ↦ rfl, hw_notC⟩
@@ -3336,7 +3255,7 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
           have hW'o : IsOpen W' :=
             (hU_lt_o.inter hV_uo).inter (isClosed_agree γ _).isOpen_compl
           have hW'sat : SatBelow γ W' :=
-            satBelow_inter (satBelow_inter hU_lt_sat hV_usat) (satBelow_not_agree γ _)
+            Saturated.inter (Saturated.inter hU_lt_sat hV_usat) (satBelow_not_agree γ _)
           obtain ⟨c, hcC, hcW'⟩ := ih γ (Order.lt_succ γ) hγge u huX huα₀ W' hW'o hW'sat
             ⟨⟨huU_lt, huV_u⟩, hune⟩
           have hcγ : c.val γ = denseCantor k := by
@@ -3359,7 +3278,7 @@ private theorem fiber_stage_closure (D : MFData) {C : Set (XSet D)} {b : Bool}
           have hW'o : IsOpen W' :=
             (hU_lt_o.inter hV_wo).inter (isClosed_agree γ _).isOpen_compl
           have hW'sat : SatBelow γ W' :=
-            satBelow_inter (satBelow_inter hU_lt_sat hV_wsat) (satBelow_not_agree γ _)
+            Saturated.inter (Saturated.inter hU_lt_sat hV_wsat) (satBelow_not_agree γ _)
           obtain ⟨c, hcC, hcW'⟩ := ih γ (Order.lt_succ γ) hγge w
             ((stageInv_all D (Order.succ γ)).Y_anti γ (Order.le_succ γ) hwX) hwα₀
             W' hW'o hW'sat ⟨⟨fun _ _ ↦ rfl, hwV_w⟩, hwp⟩

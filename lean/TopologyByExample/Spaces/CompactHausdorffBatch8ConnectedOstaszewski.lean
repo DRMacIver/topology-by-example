@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.CompactHausdorffDyadicTheorems
 public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.ParacompactScattered
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # Connected Ostaszewski continuum under diamond
@@ -37,14 +38,15 @@ normality of `X`), sequential compactness of `L` and `X`, and non-sequentiality 
 All 28 properties of the Compact Hausdorff spaces study are established for
 `TopologyByExample.ConnectedOstaszewski.Space h`.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
 
 open Set Order Filter Topology TopologicalSpace Function
 open scoped Cardinal
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.ConnectedOstaszewski
 
@@ -72,18 +74,6 @@ private abbrev Ambient : Type := StageOrd → UnitI
 /-- The distinguished constant-`0` point `∞` in `Ambient`, split at every positive stage. -/
 private def infty : Ambient := fun _ ↦ (0 : UnitI)
 
-/-- Coordinate projection onto coordinates strictly below `α`. -/
-private def proj (α : StageOrd) (x : Ambient) : Iio α → UnitI :=
-  fun ξ ↦ x ξ.val
-
-/-- Two points of `Ambient` agree strictly below `α`. -/
-private def Agree (α : StageOrd) (x y : Ambient) : Prop :=
-  ∀ ξ < α, x ξ = y ξ
-
-/-- A subset of `Ambient` depends only on coordinates strictly below `α`. -/
-private def SatBelow (α : StageOrd) (S : Set Ambient) : Prop :=
-  ∀ ⦃x y : Ambient⦄, Agree α x y → (x ∈ S ↔ y ∈ S)
-
 private theorem cof_stageOrd_ne_aleph0 : Order.cof StageOrd ≠ ℵ₀ := by
   simpa only [StageOrd, OrdinalCombinatorics.OmegaOne, RudinDowker.cof_index,
     Nat.cast_zero, zero_add] using Cardinal.aleph0_lt_aleph_one.ne'
@@ -98,45 +88,6 @@ private theorem countable_Iio_stageOrd (α : StageOrd) : (Iio α).Countable :=
 private theorem finset_sup_lt {ι : Type*} {F : Finset ι} {f : ι → StageOrd} {b : StageOrd}
     (hb : ⊥ < b) (h : ∀ a ∈ F, f a < b) : F.sup f < b :=
   (Finset.sup_lt_iff hb).2 h
-
-private theorem agree_refl (α : StageOrd) (x : Ambient) : Agree α x x :=
-  fun _ _ ↦ rfl
-
-private theorem agree_symm {α : StageOrd} {x y : Ambient} (h : Agree α x y) : Agree α y x :=
-  fun ξ hξ ↦ (h ξ hξ).symm
-
-private theorem agree_trans {α : StageOrd} {x y z : Ambient}
-    (h1 : Agree α x y) (h2 : Agree α y z) : Agree α x z :=
-  fun ξ hξ ↦ (h1 ξ hξ).trans (h2 ξ hξ)
-
-private theorem agree_mono {β α : StageOrd} (hβα : β ≤ α) {x y : Ambient}
-    (h : Agree α x y) : Agree β x y :=
-  fun ξ hξ ↦ h ξ (lt_of_lt_of_le hξ hβα)
-
-private theorem agree_iff_proj_eq {α : StageOrd} {x y : Ambient} :
-    Agree α x y ↔ proj α x = proj α y := by
-  constructor
-  · intro h; funext ξ; exact h ξ.val ξ.property
-  · intro h ξ hξ; exact congrFun h ⟨ξ, hξ⟩
-
-private theorem continuous_proj (α : StageOrd) : Continuous (proj α) :=
-  continuous_pi fun ξ ↦ continuous_apply ξ.val
-
-private theorem satBelow_inter {α : StageOrd} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∩ T) :=
-  fun _ _ hxy ↦ and_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_not_agree (α : StageOrd) (p : Ambient) :
-    SatBelow α {y : Ambient | ¬ Agree α y p} :=
-  fun _ _ hxy ↦ not_congr ⟨fun h ↦ agree_trans (agree_symm hxy) h, fun h ↦ agree_trans hxy h⟩
-
-private theorem isClosed_agree (α : StageOrd) (p : Ambient) :
-    IsClosed {x : Ambient | Agree α x p} := by
-  have hEq : {x : Ambient | Agree α x p} = proj α ⁻¹' {proj α p} := by
-    ext x
-    simp only [agree_iff_proj_eq, mem_ofPred_eq, mem_preimage, mem_singleton_iff]
-  rw [hEq]
-  exact isClosed_singleton.preimage (continuous_proj α)
 
 /-- A fixed countable dense sequence in `[0, 1]`. -/
 private def denseUnitI (k : ℕ) : UnitI :=
@@ -1632,7 +1583,7 @@ private theorem fiber_subset_closure_of_decode (D : ConnOstData)
             (hU_lt_o.inter (isClosed_agree γ infty).isOpen_compl).inter hU_qo,
             ⟨⟨hqU, hqnot⟩, hqU_q⟩⟩
         have hW'sat : SatBelow γ W' :=
-          satBelow_inter (satBelow_inter hU_lt_sat (satBelow_not_agree γ infty))
+          Saturated.inter (Saturated.inter hU_lt_sat (satBelow_not_agree γ infty))
             fun y₁ y₂ hy ↦ by simp only [mem_preimage, splitMap_sat D γ hy]
         by_cases hwp : Agree γ w infty
         · have hinfU_lt : infty ∈ U_lt := (hU_lt_sat (agree_symm hwp)).2 hwU_lt

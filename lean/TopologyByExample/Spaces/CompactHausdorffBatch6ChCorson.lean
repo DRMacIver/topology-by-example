@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompactHausdorffRadialCorsonTheorems
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # Kunen's 1981 CH ccc, perfectly normal, non-metrizable Corson compactum
@@ -58,14 +59,15 @@ independence of `CorsonCompactSpace ∧ CCC ∧ ¬MetrizableSpace`, and also wit
 * R. J. Gardner and W. F. Pfeffer, *Borel measures*, in *Handbook of Set-Theoretic Topology*
   (K. Kunen, J. E. Vaughan, eds.), North-Holland, 1984, Chapter 22, §5.10.
 
-This file was written by Gemini (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Gemini (Google's AI model) and Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public noncomputable section
 
 open Set Order Filter Topology TopologicalSpace Function
 open scoped Cardinal Ordinal
+open TopologyByExample.ProductStages (Saturated)
 
 namespace TopologyByExample.KunenChCorson
 
@@ -83,11 +85,10 @@ private abbrev Ambient : Type := Cantor × (OmegaOne → Bool)
 
 /-- Two points of `Ambient` agree on `Cantor` and on all coordinates strictly below `α`. -/
 private def Agree (α : OmegaOne) (x y : Ambient) : Prop :=
-  x.1 = y.1 ∧ ∀ ξ < α, x.2 ξ = y.2 ξ
+  x.1 = y.1 ∧ ProductStages.Agree α x.2 y.2
 
 /-- A subset of `Ambient` depends only on `Cantor` and coordinates strictly below `α`. -/
-private def SatBelow (α : OmegaOne) (S : Set Ambient) : Prop :=
-  ∀ ⦃x y : Ambient⦄, Agree α x y → (x ∈ S ↔ y ∈ S)
+private abbrev SatBelow (α : OmegaOne) (S : Set Ambient) : Prop := Saturated (Agree α) S
 
 /-- A clopen subset of `Ambient` saturated below `α`. -/
 private def IsClopenBelow (α : OmegaOne) (S : Set Ambient) : Prop :=
@@ -98,18 +99,18 @@ private def truncate (α : OmegaOne) (x : Ambient) : Ambient :=
   (x.1, fun ξ ↦ if ξ < α then x.2 ξ else false)
 
 private theorem agree_refl (α : OmegaOne) (x : Ambient) : Agree α x x :=
-  ⟨rfl, fun _ _ ↦ rfl⟩
+  ⟨rfl, ProductStages.agree_refl α x.2⟩
 
 private theorem agree_symm {α : OmegaOne} {x y : Ambient} (h : Agree α x y) : Agree α y x :=
-  ⟨h.1.symm, fun ξ hξ ↦ (h.2 ξ hξ).symm⟩
+  ⟨h.1.symm, ProductStages.agree_symm h.2⟩
 
 private theorem agree_trans {α : OmegaOne} {x y z : Ambient}
     (h1 : Agree α x y) (h2 : Agree α y z) : Agree α x z :=
-  ⟨h1.1.trans h2.1, fun ξ hξ ↦ (h1.2 ξ hξ).trans (h2.2 ξ hξ)⟩
+  ⟨h1.1.trans h2.1, ProductStages.agree_trans h1.2 h2.2⟩
 
 private theorem agree_mono {β α : OmegaOne} (hβα : β ≤ α) {x y : Ambient}
     (h : Agree α x y) : Agree β x y :=
-  ⟨h.1, fun ξ hξ ↦ h.2 ξ (lt_of_lt_of_le hξ hβα)⟩
+  ⟨h.1, ProductStages.agree_mono hβα h.2⟩
 
 private theorem agree_truncate (α : OmegaOne) (x : Ambient) : Agree α (truncate α x) x :=
   ⟨rfl, fun ξ hξ ↦ by simp only [truncate, Bool.ite_false_right, hξ, decide_true, Bool.true_and]⟩
@@ -122,57 +123,23 @@ private theorem isClopenBelow_mono {β α : OmegaOne} (hβα : β ≤ α) {S : S
     (hS : IsClopenBelow β S) : IsClopenBelow α S :=
   ⟨hS.1, satBelow_mono hβα hS.2⟩
 
-private theorem satBelow_empty (α : OmegaOne) : SatBelow α ∅ :=
-  fun _ _ _ ↦ Iff.rfl
-
-private theorem satBelow_univ (α : OmegaOne) : SatBelow α Set.univ :=
-  fun _ _ _ ↦ Iff.rfl
-
-private theorem satBelow_compl {α : OmegaOne} {S : Set Ambient} (hS : SatBelow α S) :
-    SatBelow α Sᶜ :=
-  fun _ _ hxy ↦ not_congr (hS hxy)
-
-private theorem satBelow_union {α : OmegaOne} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∪ T) :=
-  fun _ _ hxy ↦ or_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_inter {α : OmegaOne} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S ∩ T) :=
-  fun _ _ hxy ↦ and_congr (hS hxy) (hT hxy)
-
-private theorem satBelow_sdiff {α : OmegaOne} {S T : Set Ambient}
-    (hS : SatBelow α S) (hT : SatBelow α T) : SatBelow α (S \ T) :=
-  satBelow_inter hS (satBelow_compl hT)
-
-private theorem satBelow_iUnion {α : OmegaOne} {ι : Sort*} {S : ι → Set Ambient}
-    (hS : ∀ i, SatBelow α (S i)) : SatBelow α (⋃ i, S i) :=
-  fun _ _ hxy ↦ by
-    simp only [mem_iUnion]
-    exact exists_congr fun i ↦ hS i hxy
-
-private theorem satBelow_iInter {α : OmegaOne} {ι : Sort*} {S : ι → Set Ambient}
-    (hS : ∀ i, SatBelow α (S i)) : SatBelow α (⋂ i, S i) :=
-  fun _ _ hxy ↦ by
-    simp only [mem_iInter]
-    exact forall_congr' fun i ↦ hS i hxy
-
 private theorem isClopenBelow_empty (α : OmegaOne) : IsClopenBelow α ∅ :=
-  ⟨isClopen_empty, satBelow_empty α⟩
+  ⟨isClopen_empty, Saturated.empty (Agree α)⟩
 
 private theorem isClopenBelow_univ (α : OmegaOne) : IsClopenBelow α Set.univ :=
-  ⟨isClopen_univ, satBelow_univ α⟩
+  ⟨isClopen_univ, Saturated.univ (Agree α)⟩
 
 private theorem isClopenBelow_compl {α : OmegaOne} {S : Set Ambient} (hS : IsClopenBelow α S) :
     IsClopenBelow α Sᶜ :=
-  ⟨hS.1.compl, satBelow_compl hS.2⟩
+  ⟨hS.1.compl, Saturated.compl hS.2⟩
 
 private theorem isClopenBelow_union {α : OmegaOne} {S T : Set Ambient}
     (hS : IsClopenBelow α S) (hT : IsClopenBelow α T) : IsClopenBelow α (S ∪ T) :=
-  ⟨hS.1.union hT.1, satBelow_union hS.2 hT.2⟩
+  ⟨hS.1.union hT.1, Saturated.union hS.2 hT.2⟩
 
 private theorem isClopenBelow_inter {α : OmegaOne} {S T : Set Ambient}
     (hS : IsClopenBelow α S) (hT : IsClopenBelow α T) : IsClopenBelow α (S ∩ T) :=
-  ⟨hS.1.inter hT.1, satBelow_inter hS.2 hT.2⟩
+  ⟨hS.1.inter hT.1, Saturated.inter hS.2 hT.2⟩
 
 private theorem isClopenBelow_sdiff {α : OmegaOne} {S T : Set Ambient}
     (hS : IsClopenBelow α S) (hT : IsClopenBelow α T) : IsClopenBelow α (S \ T) :=
@@ -399,7 +366,8 @@ private theorem isClosed_closedFromCode (γ : OmegaOne) (S : Set ℕ) :
 
 private theorem satBelow_closedFromCode (γ : OmegaOne) (S : Set ℕ) :
     SatBelow γ (closedFromCode γ S) :=
-  satBelow_compl (satBelow_iUnion fun n ↦ satBelow_iUnion fun _ ↦ (isClopenBelow_basisBelow γ n).2)
+  Saturated.compl (Saturated.iUnion fun n ↦
+    Saturated.iUnion fun _ ↦ (isClopenBelow_basisBelow γ n).2)
 
 private theorem exists_code_eq_closed {γ : OmegaOne} {F : Set Ambient}
     (hFc : IsClosed F) (hFsat : SatBelow γ F) :
@@ -410,7 +378,7 @@ private theorem exists_code_eq_closed {γ : OmegaOne} {F : Set Ambient}
   constructor
   · intro h
     by_contra hxF
-    obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hFc.isOpen_compl (satBelow_compl hFsat) hxF
+    obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hFc.isOpen_compl (Saturated.compl hFsat) hxF
     exact h ⟨n, hnsub, hxn⟩
   · rintro hxF ⟨n, hnsub, hxn⟩
     exact hnsub hxn hxF
@@ -768,7 +736,7 @@ private theorem outerMeasure_sdiff_add_inter_closed {α : OmegaOne} {Y : Set Amb
       constructor
       · intro hx
         obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset
-          (hA.1.isOpen.sdiff hKc) (satBelow_sdiff hA.2 hKsat) hx
+          (hA.1.isOpen.sdiff hKc) (Saturated.sdiff hA.2 hKsat) hx
         exact mem_iUnion.2 ⟨n, by simp only [hnsub, ↓reduceIte, hxn, B]⟩
       · intro hx
         rcases mem_iUnion.1 hx with ⟨n, hxn⟩
@@ -851,7 +819,7 @@ private theorem exists_support_subset {α : OmegaOne} {Y : Set Ambient} {ν : Se
     let idx : Set ℕ := {n : ℕ | basisBelow α n ⊆ Yᶜ}
     have hcov : Yᶜ ⊆ ⋃ n : idx, basisBelow α n.val := by
       intro x hx
-      obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hYc.isOpen_compl (satBelow_compl hYsat) hx
+      obtain ⟨n, hxn, hnsub⟩ := exists_basisBelow_subset hYc.isOpen_compl (Saturated.compl hYsat) hx
       exact mem_iUnion.2 ⟨⟨n, hnsub⟩, hxn⟩
     have hzero : ∀ n : idx, outerMeasure α ν (basisBelow α n.val) = 0 := by
       intro n
@@ -876,12 +844,12 @@ private theorem exists_support_subset {α : OmegaOne} {Y : Set Ambient} {ν : Se
   rw [hNzero, zero_add] at hDlt
   let U : Set Ambient := ⋃ n, D n
   have hUo : IsOpen U := isOpen_iUnion fun n ↦ (hD n).1.isOpen
-  have hUsat : SatBelow α U := satBelow_iUnion fun n ↦ (hD n).2
+  have hUsat : SatBelow α U := Saturated.iUnion fun n ↦ (hD n).2
   have hUle : outerMeasure α ν U ≤ ∑' n, ν (D n) := outerMeasure_le_tsum hν hD Subset.rfl hDsum
   -- Step 4: `K := (Y ∩ F) \ U` is closed, `SatBelow α`, disjoint from `N`, of positive measure.
   let K : Set Ambient := (Y ∩ F) \ U
   have hKc : IsClosed K := (hYc.inter hFc).sdiff hUo
-  have hKsat : SatBelow α K := satBelow_sdiff (satBelow_inter hYsat hFsat) hUsat
+  have hKsat : SatBelow α K := Saturated.sdiff (Saturated.inter hYsat hFsat) hUsat
   have hKsub : K ⊆ (Y ∩ F) \ N := fun x ⟨hxYF, hxU⟩ ↦ ⟨hxYF, fun hxN ↦ hxU (hNcov hxN)⟩
   have hKpos : 0 < outerMeasure α ν K := by
     have hsub : Y ∩ F ⊆ K ∪ U := fun x hx ↦ by
@@ -895,10 +863,10 @@ private theorem exists_support_subset {α : OmegaOne} {Y : Set Ambient} {ν : Se
   let Z : Set Ambient := ⋃ n ∈ NullIdx, basisBelow α n
   have hZo : IsOpen Z := isOpen_biUnion fun n _ ↦ (isClopenBelow_basisBelow α n).1.isOpen
   have hZsat : SatBelow α Z :=
-    satBelow_iUnion fun n ↦ satBelow_iUnion fun _ ↦ (isClopenBelow_basisBelow α n).2
+    Saturated.iUnion fun n ↦ Saturated.iUnion fun _ ↦ (isClopenBelow_basisBelow α n).2
   let C : Set Ambient := K \ Z
   have hCc : IsClosed C := hKc.sdiff hZo
-  have hCsat : SatBelow α C := satBelow_sdiff hKsat hZsat
+  have hCsat : SatBelow α C := Saturated.sdiff hKsat hZsat
   have hCsub : C ⊆ (Y ∩ F) \ N := sdiff_subset.trans hKsub
   have hKdiff_zero : outerMeasure α ν (K \ C) = 0 := by
     have hsub : K \ C ⊆ ⋃ n : NullIdx, (K ∩ basisBelow α n.val) := by
@@ -1213,7 +1181,7 @@ private theorem satBelow_schedClosed (D : KunenData) (α : OmegaOne) :
   dsimp only [schedClosed]
   split_ifs with hle
   · exact satBelow_mono hle (satBelow_closedFromCode _ _)
-  · exact satBelow_empty α
+  · exact Saturated.empty (Agree α)
 
 private theorem exists_stage_schedClosed_eq (D : KunenData) {γ : OmegaOne} {F : Set Ambient}
     (hFc : IsClosed F) (hFsat : SatBelow γ F) (μ : OmegaOne) :
@@ -1509,7 +1477,7 @@ private theorem stageInv_all (D : KunenData) : ∀ α : OmegaOne, StageInv D α 
       by_cases h0 : α = ⊥
       · subst h0
         rw [stageY_bot, stageNu_bot]
-        refine ⟨isClosed_univ, satBelow_univ ⊥, isContentBelow_fairCoinContent, ?_, ?_, ?_⟩
+        refine ⟨isClosed_univ, Saturated.univ (Agree ⊥), isContentBelow_fairCoinContent, ?_, ?_, ?_⟩
         · intro β hβ; rw [le_bot_iff.1 hβ, stageY_bot]
         · intro β hβ x _; trivial
         · intro β hβ B _; rw [le_bot_iff.1 hβ, stageNu_bot]
@@ -1549,7 +1517,7 @@ private theorem stageInv_all (D : KunenData) : ∀ α : OmegaOne, StageInv D α 
           have hYcl : IsClosed (stageY D α) :=
             hYeq ▸ isClosed_iInter fun β ↦ (ih β.val β.property).Y_closed
           have hYsat : SatBelow α (stageY D α) :=
-            hYeq ▸ satBelow_iInter fun β ↦ satBelow_mono β.property.le (ih β.val β.property).Y_sat
+            hYeq ▸ Saturated.iInter fun β ↦ satBelow_mono β.property.le (ih β.val β.property).Y_sat
           have hYanti : ∀ β ≤ α, stageY D α ⊆ stageY D β := by
             intro β hβ
             rcases hβ.eq_or_lt with rfl | hlt
@@ -1638,7 +1606,7 @@ private theorem stageInv_all (D : KunenData) : ∀ α : OmegaOne, StageInv D α 
         have hpos := hs.2.2.2.1
         rw [hempty, outerMeasure_empty hnu_content] at hpos
         exact lt_irrefl 0 hpos
-      · refine ⟨isClosed_empty, satBelow_empty α, empty_subset _,
+      · refine ⟨isClosed_empty, Saturated.empty (Agree α), empty_subset _,
           fun _ _ ⟨_, _, hx⟩ ↦ False.elim hx, fun hpos ↦ ?_⟩
         exfalso
         exact hex (exists_support_subset hYcl hYsat hnu_content
@@ -1724,7 +1692,7 @@ private theorem not_separableSpace_XSet (D : KunenData) : ¬ SeparableSpace (XSe
   choose βOf hβOf using hstage
   have : Countable S := hSc.to_subtype
   obtain ⟨μ, hμ⟩ := OmegaOne.bddAbove_of_countable (countable_range βOf)
-  obtain ⟨α, hαgt, hαeq⟩ := exists_stage_schedClosed_eq D isClosed_univ (satBelow_univ ⊥) μ
+  obtain ⟨α, hαgt, hαeq⟩ := exists_stage_schedClosed_eq D isClosed_univ (Saturated.univ (Agree ⊥)) μ
   have hμα : μ < α := lt_of_le_of_lt (le_max_left μ ⊥) hαgt
   have hαpos : 0 < outerMeasure α (stageNu D α) (schedClosed D α) := by
     rw [hαeq, outerMeasure_clopen (stageInv_all D α).nu_content (isClopenBelow_univ α),
@@ -2213,10 +2181,10 @@ private theorem secondCountable_of_nowhereDense (D : KunenData) {A : Set (XSet D
   let W : Set Ambient := ⋃ U : 𝒰, BU U
   have hWo : IsOpen W := isOpen_iUnion fun U ↦ (hBUcl U).1.isOpen
   have hWsat : SatBelow α W :=
-    satBelow_iUnion fun U ↦ satBelow_mono (hα ⟨U, rfl⟩) (hBUcl U).2
+    Saturated.iUnion fun U ↦ satBelow_mono (hα ⟨U, rfl⟩) (hBUcl U).2
   let F : Set Ambient := Wᶜ
   have hFc : IsClosed F := hWo.isClosed_compl
-  have hFsat : SatBelow α F := satBelow_compl hWsat
+  have hFsat : SatBelow α F := Saturated.compl hWsat
   -- Step 4: Find a stage `β > α` where `F` is scheduled, and show `outerMeasure β ν_β F = 0`.
   obtain ⟨β, hβgt, hβeq⟩ := exists_stage_schedClosed_eq D hFc hFsat α
   have hnull : outerMeasure β (stageNu D β) (schedClosed D β) = 0 := by
