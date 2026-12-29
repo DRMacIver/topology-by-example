@@ -1,0 +1,10 @@
+problem_id: TBE-OP-1360
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1360_proved
+points: 60
+notes: Follow from the theorem for arbitrary nonempty compact Hausdorff spaces. Mathematical construction developed
+  with ChatGPT (GPT-6.3 Astra and GPT-6.2); formalization of these consequences by GPT-6.2 under Vadim’s direction.

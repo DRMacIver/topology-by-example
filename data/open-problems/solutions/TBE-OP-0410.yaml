@@ -1,0 +1,11 @@
+problem_id: TBE-OP-0410
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0410_proved
+points: 180
+notes: Take a small homeomorphic copy of the compact ordinal interval and map a homogeneous compactum onto
+  it. Mathematical construction developed with ChatGPT (GPT-6.3 Astra and GPT-6.2); formalization of these
+  consequences by GPT-6.2 under Vadim’s direction.

@@ -1,0 +1,11 @@
+problem_id: TBE-OP-1797
+resolution: proved
+date: '2026-12-29'
+contributor: Vadim
+agent: Codex
+model: GPT-6.2 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1797_proved
+points: 60
+notes: Use the already formalized universal-factor equivalence and the general homogeneous zero-dimensional
+  product theorem at aleph one. Mathematical construction developed with ChatGPT (GPT-6.3 Astra and GPT-6.2);
+  formalization of these consequences by GPT-6.2 under Vadim’s direction.
