@@ -5604,6 +5604,7 @@ public import TopologyByExample.Theorems.FiniteTracks.Stationary
 public import TopologyByExample.Theorems.FixedPointCancellation.Three.RemoveAxis
 public import TopologyByExample.Theorems.FixedPointCancellation.Three.Forward.Target
 public import TopologyByExample.Theorems.PairCancellation.Induction
+public import TopologyByExample.Theorems.PairCancellation.Push.Point
 public import TopologyByExample.Theorems.PairCancellation.Reduction
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
