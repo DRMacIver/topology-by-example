@@ -30230,7 +30230,7 @@
       ],
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 2, p. 37",
-      "axioms_or_forcing_note": "Moore's 2006 ZFC L-space is not compact; compact L-space questions remain open and independent of ZFC.",
+      "axioms_or_forcing_note": "Moore's 2006 ZFC L-space is not compact. The compact L-space principle holds under MA(ℵ₁), and it is also consistent with 𝔟 = ℵ₁.",
       "status_notes": "Independent of ZFC. In a random extension every perfectly normal compact Hausdorff space is separable while 𝔟 = ℵ₁. Under MA(ℵ₁) both the separability statement and 𝔟 > ℵ₁ hold.",
       "rank": 949,
       "id": "TBE-OP-0949"
@@ -31911,7 +31911,7 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 6.6, p. 129",
-      "axioms_or_forcing_note": "Open in ZFC; every compact Hausdorff space of cardinality < 2^t is sequentially compact, and there is a ZFC non-sequentially-compact compactum of size 2^s (where 2^s > 2^t is consistent).",
+      "axioms_or_forcing_note": "Independent of ZFC; every compact Hausdorff space of cardinality < 2^t is sequentially compact, and there is a ZFC non-sequentially-compact compactum of size 2^s (where 2^s > 2^t is consistent).",
       "status_notes": "Independent of ZFC. Under CH the Stone–Čech compactification of the naturals gives an example. In a Souslin tree extension one has 𝔱 = ℵ₁ and 2^ℵ₁ = 𝔠, and every compact Hausdorff space of size at most 𝔠 is sequentially compact.",
       "rank": 1009,
       "id": "TBE-OP-1009"
@@ -64995,7 +64995,7 @@
       "source_id": "spm-bulletin-40",
       "locator": "Section 3.7",
       "axioms_or_forcing_note": "ZFC game-theoretic question.",
-      "status_notes": "False in ZFC. A space of clopen subsets of Cantor space with countably many points removed admits a winning strategy that revisits the exceptions from earlier plays. Every Markov strategy can be made to miss one fixed coordinate. The question appeared in SPM Bulletin Issue 40.",
+      "status_notes": "False in ZFC. A regular Hausdorff space whose points are clopen subsets of Cantor space with countably many points removed, leaving a dense subset, admits a winning strategy that revisits the exceptions from earlier plays. Every Markov strategy can be made to miss one fixed coordinate. The question appeared in SPM Bulletin Issue 40.",
       "rank": 2179,
       "id": "TBE-OP-2179"
     },
@@ -75209,7 +75209,7 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 6.10, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC; ZFC bounds t <= mu <= s are known, while exact identification of mu remains open.",
+      "axioms_or_forcing_note": "Independent of ZFC; mu = h, which lies between t and s.",
       "status_notes": "Independent of ZFC. Van Douwen’s μ is the distributivity number 𝔥. The dense chain model gives 𝔱 < μ, while CH gives equality. See the attribution recorded at TBE-OP-2952.",
       "rank": 2543,
       "id": "TBE-OP-2543"
@@ -86772,7 +86772,7 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 3, Question 6.10, p. 130",
-      "axioms_or_forcing_note": "Open in ZFC; complements the parallel question mu = t within the ZFC interval t <= mu <= s.",
+      "axioms_or_forcing_note": "Independent of ZFC; mu = h, and h < s is consistent. Complements the parallel question mu = t.",
       "status_notes": "Independent of ZFC. The filter Miller model gives μ = 𝔥 ≤ 𝔟 < 𝔰. Under CH one has μ = 𝔰. Literature check 2026-12-09: reported independent of ZFC by J. E. Vaughan, Small uncountable cardinals and topology, in Open Problems in Topology (van Mill, Reed eds., North-Holland 1990), pp. 195-218, Sect. 3, p. 210 (solution to van Douwen 6.10: mu = h, credited to Nyikos-Pelant-Simon and Fric-Vojtas 1985); full text audited.",
       "rank": 2952,
       "id": "TBE-OP-2952"

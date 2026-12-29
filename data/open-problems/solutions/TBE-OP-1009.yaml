@@ -15,7 +15,7 @@ awards:
       Hausdorff of cardinality 2^{2^{ℵ₀}} = 2^𝔠 = 2^𝔱 under CH, and fails sequential compactness
       because any subsequence of pure n splits into even and odd indices separated by basic
       clopen sets. Paired with Forcing.chIndependentOfZFC.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -29,4 +29,6 @@ awards:
       In the Souslin tree extension, chains meeting dense families give sequential compactness
       of every compact Hausdorff space of size at most the continuum. In the same extension the
       tower number equals aleph-one and 2^ℵ₁ equals the continuum. This rules out the proposed
-      space, completing independence with the existing CH example.
+      space, completing independence with the existing CH example. A negative answer was already
+      published: Vaughan's survey credits Dow, and Bella and Nyikos (Colloq. Math. 120, 2010,
+      Example 6) give a model based on work of Dordal.
