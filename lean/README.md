@@ -802,6 +802,15 @@ For definitions, examples and queries see the [guide to the properties](../notes
   metacompactness, and `FeebleFiniteNeighbourhoods` treats regular open sets.
   `Spaces/UltrafilterPairs`, `UltrafilterPairExamples` and
   `UltrafilterLevels` give examples with dense isolated points.
+* `Theorems/PseudonormalKNetworks` separates closed discrete sets
+  by means of k-networks. `SigmaDiscreteBumps`, `ClopenNeighbourhoods`,
+  `ClopenClosedPoints`, `CountableClopenBumps`, `CompactClopenBumps` and
+  `ClosedPointComponents` study closed points in pseudonormal σ-discrete
+  spaces and deduce separation and compactness properties.
+* `Spaces/LuzinTraces`, `LuzinPsi` and `LuzinRecursion` develop a
+  Ψ-space on a Luzin family. `LuzinColumns` and `LuzinUltrafilters`
+  vary its compact sets while retaining the obstruction to separating
+  an uncountable closed discrete set.
 * `Cardinals/LocalDegrees`, `LocalKNetworks` and `Theorems/LocalToGlobal`
   bound the corresponding global invariants by the Lindelöf degree
   or the weak Lindelöf degree. `Theorems/LocalBaseCriteria` treats chart

@@ -5091,6 +5091,11 @@ public import TopologyByExample.Spaces.CantorIntervals
 public import TopologyByExample.Spaces.UltrafilterPairs
 public import TopologyByExample.Spaces.UltrafilterPairExamples
 public import TopologyByExample.Spaces.UltrafilterLevels
+public import TopologyByExample.Spaces.LuzinTraces
+public import TopologyByExample.Spaces.LuzinPsi
+public import TopologyByExample.Spaces.LuzinRecursion
+public import TopologyByExample.Spaces.LuzinColumns
+public import TopologyByExample.Spaces.LuzinUltrafilters
 public import TopologyByExample.Spaces.GenericTails
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GoodManifoldPart01
@@ -6192,6 +6197,13 @@ public import TopologyByExample.Theorems.CoreCompactCozero
 public import TopologyByExample.Theorems.SigmaCompactCozero
 public import TopologyByExample.Theorems.NetworkPointClosures
 public import TopologyByExample.Theorems.FeebleFiniteNeighbourhoods
+public import TopologyByExample.Theorems.PseudonormalKNetworks
+public import TopologyByExample.Theorems.SigmaDiscreteBumps
+public import TopologyByExample.Theorems.ClopenNeighbourhoods
+public import TopologyByExample.Theorems.ClopenClosedPoints
+public import TopologyByExample.Theorems.CountableClopenBumps
+public import TopologyByExample.Theorems.CompactClopenBumps
+public import TopologyByExample.Theorems.ClosedPointComponents
 public import TopologyByExample.Theorems.StarHausdorff
 public import TopologyByExample.Theorems.StarSeparated
 public import TopologyByExample.Theorems.StrategicMengerHurewicz
