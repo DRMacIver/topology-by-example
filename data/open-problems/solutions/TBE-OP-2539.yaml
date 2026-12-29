@@ -1,0 +1,18 @@
+problem_id: TBE-OP-2539
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GluedHeights.op2539
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under Martin’s axiom at ℵ₁ construct ℵ₂ uncountable subsets of ω₁ with pairwise finite
+  intersections. At each step avoid the earlier graphs row by row up to countably many
+  exceptions per graph, then use a ccc partial order to thin the new graph. At limit heights
+  glue the earlier spaces along these sets of isolated points. Finite intersections keep
+  each piece clopen. At successors compactify a countable sum. This gives all positive
+  heights below ω₃ with exactly ℵ₁ isolated points. Existence in ZFC remains open.

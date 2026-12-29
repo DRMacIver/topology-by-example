@@ -75098,8 +75098,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 11 (Bagaria), Problem 4.4, p. 119",
-      "axioms_or_forcing_note": "Known in ZFC for α ≤ ω_2 (Juhász–Soukup–Weiss); whether ZFC provides examples for all α < ω_3 is open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Known in ZFC for α ≤ ω_2 (Juhász–Soukup–Weiss). Martin’s axiom at ℵ₁ suffices for all positive α < ω_3.",
+      "status_notes": "Affirmative under Martin’s axiom at ℵ₁. The ZFC question remains open.",
       "rank": 2539,
       "id": "TBE-OP-2539"
     },
