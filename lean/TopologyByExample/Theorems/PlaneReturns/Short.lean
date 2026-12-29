@@ -66,8 +66,8 @@ theorem Sparse.order (h : Sparse f D N) (hd : IsCompact D) (hm : 3 * m ≤ N)
     (hl : IsCompact L) (hh : IsCompact H) (hd' : Disjoint L H)
     (hL : ∀ n ∈ Ioc 0 m, ∀ x ∈ D, (f ^ n) x ∈ D → (f ^ n) x ∉ L)
     (hH : ∀ n ∈ Ioc 0 m, ∀ x ∈ D, (f ^ n) x ∈ D → x ∉ H) :
-    ∃ r : C(X, ℝ), (∀ x, r x ∈ Icc (0 : ℝ) 3) ∧ (∀ x ∈ L, r x = 0) ∧
-      (∀ x ∈ H, r x = 3) ∧
+    ∃ r : C(X, ℝ), (∀ x, r x ∈ Icc (0 : ℝ) 2) ∧ (∀ x ∈ L, r x = 0) ∧
+      (∀ x ∈ H, r x = 2) ∧
       ∀ n ∈ Ioc 0 m, ∀ x ∈ D, (f ^ n) x ∈ D → r x + 1 ≤ r ((f ^ n) x) := by
   have hl' (x y) (h : (x, y) ∈ arrows f D m) : y ∉ L := by
     obtain ⟨hx, hy, n, hn, rfl⟩ := mem_arrows.mp h

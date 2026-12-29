@@ -60,10 +60,11 @@ private def verticalCoordinates : V ≃ₜ V where
 
 /-- Move one graph onto the other by a vertical motion. The open set
 need contain the vertical segments only where the graphs differ. -/
-theorem vertical (hl : Continuous l) (hr : Continuous r) (hle : ∀ s, l s ≤ r s)
+theorem vertical_ordered (hl : Continuous l) (hr : Continuous r) (hle : ∀ s, l s ≤ r s)
     (hb : ∀ s, r s - l s ≤ M) (ho : IsOpen U)
     (hs : ∀ s, l s < r s → ∀ z ∈ Icc (l s) (r s), (s, 0, z) ∈ U) :
-    ∃ J ∈ Isotopy.supportedIn U, ∀ s, J.map 1 (s, 0, l s) = (s, 0, r s) := by
+    ∃ J ∈ Isotopy.supportedIn U, (∀ s, J.map 1 (s, 0, l s) = (s, 0, r s)) ∧
+      ∀ s w z, ∃ u ≥ z, J.map 1 (s, w, z) = (s, w, u) := by
   obtain ⟨d, hd, hn, hp, hsub⟩ := strip_width hl hr hle ho hs
   have hf := raise_continuous hl hr hd hle hn hp
   obtain ⟨H, hH, hfix⟩ := axis_isotopy (D := M) hf
@@ -71,7 +72,7 @@ theorem vertical (hl : Continuous l) (hr : Continuous r) (hle : ∀ s, l s ≤ r
       obtain ⟨ha, hb'⟩ := raise_bound (hle p.2.1) (hn _) p.2.2 p.1
       rw [abs_of_nonneg (sub_nonneg.mpr ha)]
       exact (sub_le_iff_le_add'.mpr hb').trans (hb _))
-  refine ⟨H.conjugate verticalCoordinates, ?_, fun s ↦ ?_⟩
+  refine ⟨H.conjugate verticalCoordinates, ?_, fun s ↦ ?_, fun s w z ↦ ?_⟩
   · rintro t ⟨s, w, z⟩ hx
     have h : H.map t (z, s, w) = (z, s, w) := by
       apply hfix
@@ -79,10 +80,22 @@ theorem vertical (hl : Continuous l) (hr : Continuous r) (hle : ∀ s, l s ≤ r
       obtain ⟨hw, hz, hz'⟩ := raise_support (hle s) (hp s) hm
       exact hx (hsub s w z hw hz hz')
     exact congrArg verticalCoordinates h
-  have h : H.map 1 (l s, s, 0) = (r s, s, 0) :=
-    (hH _).trans (Prod.ext (raise_center (hle s) (hp s)) rfl)
-  exact congrArg verticalCoordinates h
+  · have h : H.map 1 (l s, s, 0) = (r s, s, 0) :=
+      (hH _).trans (Prod.ext (raise_center (hle s) (hp s)) rfl)
+    exact congrArg verticalCoordinates h
+  exact ⟨_, (raise_bound (hle s) (hn s) w z).1,
+    congrArg verticalCoordinates (hH (z, s, w))⟩
 
+/-- Retain the prescribed motion on the lower graph. The open set
+need contain the vertical segments only where the graphs differ. -/
+theorem vertical (hl : Continuous l) (hr : Continuous r) (hle : ∀ s, l s ≤ r s)
+    (hb : ∀ s, r s - l s ≤ M) (ho : IsOpen U)
+    (hs : ∀ s, l s < r s → ∀ z ∈ Icc (l s) (r s), (s, 0, z) ∈ U) :
+    ∃ J ∈ Isotopy.supportedIn U, ∀ s, J.map 1 (s, 0, l s) = (s, 0, r s) := by
+  obtain ⟨J, hj, hg, _⟩ := vertical_ordered hl hr hle hb ho hs
+  exact ⟨J, hj, hg⟩
+
+assert_standard_axioms vertical_ordered
 assert_standard_axioms vertical
 
 end TopologyByExample.FixedPointIndex.Crossing

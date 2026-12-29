@@ -15,7 +15,7 @@ $x\to y\to z\to w$, even with repetitions.
 
 Let $L,H\subseteq X$ be disjoint compact sets such that no arrow
 ends in $L$ or starts in $H$. There is a continuous
-$r\colon X\to[0,3]$ equal to $0$ on $L$ and $3$ on $H$ such that
+$r\colon X\to[0,2]$ equal to $0$ on $L$ and $2$ on $H$ such that
 $$
  x\to y\quad\Longrightarrow\quad r(x)+1\le r(y).
 $$
@@ -40,8 +40,9 @@ arrows from $B$ end in $E$. Thus $K\cup L$ and $B\cup H$ are
 disjoint closed sets. Choose a continuous $v\colon X\to[0,1]$
 equal to zero on the first and one on the second.
 
-Set $r=v+2u$. It has the prescribed extreme values. On an arrow
-$x\to y$ we have $r(x)=v(x)$ and $r(y)=1+2u(y)$. If
+Set $r=v+\min(1,2u)$. This takes the prescribed extreme
+values. On an arrow
+$x\to y$ we have $r(x)=v(x)$ and $r(y)=1+\min(1,2u(y))$. If
 $u(y)\le 1/2$ then $x\in K$, so $v(x)=0$. Otherwise
-$2u(y)>1\ge v(x)$. Both cases give the required gap.
+$r(y)=2$ and $v(x)\le 1$. Both cases give the required gap.
 $\blacksquare$

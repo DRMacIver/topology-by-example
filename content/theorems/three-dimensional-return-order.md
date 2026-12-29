@@ -15,8 +15,8 @@ disk between them. Here $X$ need not be compact.
 
 Take disjoint compact sets $L\subseteq B([a,b])$ and
 $H\subseteq C([a,b])$, and a nonnegative integer $m$ with
-$3m\le N$. There is a continuous function $r\colon X\to[0,3]$
-equal to $0$ on $L$ and $3$ on $H$ such that
+$3m\le N$. There is a continuous function $r\colon X\to[0,2]$
+equal to $0$ on $L$ and $2$ on $H$ such that
 $$
  x,f^n(x)\in D,\quad 1\le n\le m
  \quad\Longrightarrow\quad r(x)+1\le r(f^n(x)).

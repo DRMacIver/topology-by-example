@@ -34,8 +34,8 @@ theorem order_of_no_three {R : Set (X × X)} {L H : Set X} (hc : IsCompact R)
     (ht : ∀ x y z w, (x, y) ∈ R → (y, z) ∈ R → (z, w) ∉ R)
     (hl : IsCompact L) (hh : IsCompact H) (hd : Disjoint L H)
     (hL : ∀ x y, (x, y) ∈ R → y ∉ L) (hH : ∀ x y, (x, y) ∈ R → x ∉ H) :
-    ∃ r : C(X, ℝ), (∀ x, r x ∈ Icc (0 : ℝ) 3) ∧ (∀ x ∈ L, r x = 0) ∧
-      (∀ x ∈ H, r x = 3) ∧ ∀ x y, (x, y) ∈ R → r x + 1 ≤ r y := by
+    ∃ r : C(X, ℝ), (∀ x, r x ∈ Icc (0 : ℝ) 2) ∧ (∀ x ∈ L, r x = 0) ∧
+      (∀ x ∈ H, r x = 2) ∧ ∀ x y, (x, y) ∈ R → r x + 1 ≤ r y := by
   let A := Prod.fst '' R
   let B := Prod.snd '' R
   let E := Prod.snd '' (R ∩ Prod.fst ⁻¹' B)
@@ -76,23 +76,29 @@ theorem order_of_no_three {R : Set (X × X)} {L H : Set X} (hc : IsCompact R)
     exact disjoint_left.mp hd hx hz
   obtain ⟨v, hv₀, hv₁, hv⟩ :=
     exists_continuous_zero_one_of_isClosed (hk.union hl).isClosed (hb.union hh).isClosed hd₂
-  refine ⟨⟨fun x ↦ v x + 2 * u x, v.continuous.add (continuous_const.mul u.continuous)⟩,
+  refine ⟨⟨fun x ↦ v x + min 1 (2 * u x),
+    v.continuous.add (continuous_const.min (continuous_const.mul u.continuous))⟩,
     fun x ↦ ?_, fun x hx ↦ ?_, fun x hx ↦ ?_, fun x y hxy ↦ ?_⟩
-  · change v x + 2 * u x ∈ Icc (0 : ℝ) 3
-    constructor <;> linarith [(hv x).1, (hu x).1, (hv x).2, (hu x).2]
-  · change v x + 2 * u x = 0
+  · change v x + min 1 (2 * u x) ∈ Icc (0 : ℝ) 2
+    constructor
+    · exact add_nonneg (hv x).1 (le_min zero_le_one (mul_nonneg (by norm_num) (hu x).1))
+    · linarith [(hv x).2, min_le_left (1 : ℝ) (2 * u x)]
+  · change v x + min 1 (2 * u x) = 0
     rw [hv₀ (Or.inr hx), hu₀ (Or.inr hx)]
     norm_num
-  · change v x + 2 * u x = 3
+  · change v x + min 1 (2 * u x) = 2
     rw [hv₁ (Or.inr hx), hu₁ (Or.inr hx)]
     norm_num
-  change v x + 2 * u x + 1 ≤ v y + 2 * u y
+  change v x + min 1 (2 * u x) + 1 ≤ v y + min 1 (2 * u y)
   have hx : u x = 0 := hu₀ (Or.inl ⟨(x, y), hxy, rfl⟩)
   have hy : v y = 1 := hv₁ (Or.inl ⟨(x, y), hxy, rfl⟩)
+  rw [hx, hy, mul_zero, min_eq_right zero_le_one, add_zero]
   by_cases h : u y ≤ 1 / 2
   · have hvx : v x = 0 := hv₀ (Or.inl ⟨(x, y), ⟨hxy, h⟩, rfl⟩)
-    linarith [(hu y).1]
-  linarith [(hv x).2]
+    rw [hvx, zero_add]
+    exact le_add_of_nonneg_right (le_min zero_le_one (mul_nonneg (by norm_num) (hu y).1))
+  rw [min_eq_left (show 1 ≤ 2 * u y by linarith)]
+  exact add_le_add_left (hv x).2 1
 
 assert_standard_axioms order_of_no_three
 

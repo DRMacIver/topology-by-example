@@ -36,8 +36,8 @@ of the raised graph and the original axis. -/
 theorem Prepared.order (h : Prepared f e O a b l N) (hm : 3 * m ≤ N)
     (hl : IsCompact L) (hh : IsCompact H) (hd : Disjoint L H)
     (hL : L ⊆ edge e a b l) (hH : H ⊆ edge e a b 0) :
-    ∃ r : C(X, ℝ), (∀ x, r x ∈ Icc (0 : ℝ) 3) ∧ (∀ x ∈ L, r x = 0) ∧
-      (∀ x ∈ H, r x = 3) ∧ ∀ n ∈ Ioc 0 m, ∀ x ∈ disk e a b l,
+    ∃ r : C(X, ℝ), (∀ x, r x ∈ Icc (0 : ℝ) 2) ∧ (∀ x ∈ L, r x = 0) ∧
+      (∀ x ∈ H, r x = 2) ∧ ∀ n ∈ Ioc 0 m, ∀ x ∈ disk e a b l,
         (f ^ n) x ∈ disk e a b l → r x + 1 ≤ r ((f ^ n) x) := by
   refine h.sparse.order (h.toTent.compact_disk h.chart) hm hl hh hd ?_ ?_
   · intro n hn x hx hy hy'
