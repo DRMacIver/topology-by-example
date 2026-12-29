@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0749
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.CoverRows.not_menger_bound
+forcing_declaration: TopologyByExample.Forcing.CoverRows.consistent
+points: 90
+notes: >-
+  Starting in a constructible GCH model, force countable squares of bits on ℵ₂, preserving
+  CH and ℵ₂. Each point is the only row vanishing on its own countable column. Conditions
+  carry promises of basic covers dense beyond each initial segment before the diagonal. A
+  fusion argument chooses one test from each member of a sequence of covers and adds the
+  chosen family as a promise. The Hausdorff space of rows is Rothberger, hence Menger and
+  Lindelöf, with Gδ points and cardinality exceeding the continuum. This proves negative
+  consistency only.
