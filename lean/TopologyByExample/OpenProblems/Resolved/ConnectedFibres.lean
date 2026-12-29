@@ -225,7 +225,7 @@ theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
     exact ⟨_, ⟨c, hcC, rfl⟩, agree_refl _ _⟩
   have hxs : (x : XSet D).val ∈ XStage D lam := XSet_subset_XStage D lam (Subtype.property _)
   refine ⟨{z : XSet D | Agree lam z.val (x : XSet D).val}, ?_, ?_, isPreconnected_fibre D hxs⟩
-  · exact (fiber_subset_closure_of_decode D hdec' hxs hacc).trans
+  · exact (fiber_subset_closure_of_decode D hdec' hacc).trans
       (closure_minimal (hCF.trans sdiff_subset) hF)
   · have h1 := two_pow_aleph_one_le_mk_fiber D hxs (by simp [Live, D, chosenData])
     have h2 : (1 : Cardinal.{0}) < 2 ^ Cardinal.aleph 1 :=

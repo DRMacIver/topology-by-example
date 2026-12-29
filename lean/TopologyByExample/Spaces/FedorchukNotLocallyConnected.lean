@@ -12,7 +12,7 @@ public import TopologyByExample.Spaces.CompactHausdorffBatch9MeasureFedorchuk
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch7Track1
 import all TopologyByExample.Spaces.CompactHausdorffBatch8EfimovDiversity2
-import TopologyByExample.Theorems.ProductStages
+import TopologyByExample.Theorems.ProductStageMetric
 
 /-!
 # The connected Fedorchuk compactum is not locally connected
@@ -135,21 +135,12 @@ noncomputable local instance : OrderBot OrdinalCombinatorics.OmegaOne :=
 noncomputable local instance : SuccOrder OrdinalCombinatorics.OmegaOne :=
   SuccOrder.ofLinearWellFoundedLT OrdinalCombinatorics.OmegaOne
 
-private theorem splitMap_factor (D : FedorchukData) {α : StageOrd} (hα : ⊥ < α) {x y : Ambient}
-    (h : distBelow α hα x (splitPt D α) = distBelow α hα y (splitPt D α)) :
+private theorem splitMap_factor (D : FedorchukData) {α : StageOrd} {x y : Ambient}
+    (h : distBelow α x (splitPt D α) = distBelow α y (splitPt D α)) :
     splitMap D α x = splitMap D α y := by
-  have hV := validBefore_stage D α
-  have hst := stage_eq_buildStep D α
-  have hpt : splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV := by
-    dsimp only [splitPt]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  have hmp : splitMap D α = stageMapPos D hα (fun ξ _ ↦ stage D ξ) hV
-      (chooseSplitPoint_mem D _ hV) := by
-    dsimp only [splitMap]; rw [hst]; dsimp only [buildStep]
-    rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
-  rw [hpt] at h
-  rw [hmp]
-  unfold stageMapPos
+  rw [splitPt_eq D α] at h
+  rw [splitMap_eq D α]
+  unfold stageMap
   rw [h]
 
 private theorem not_locallyConnectedSpace_XSet (D : FedorchukData) :
@@ -157,32 +148,32 @@ private theorem not_locallyConnectedSpace_XSet (D : FedorchukData) :
   have : CompactSpace (XSet D) := isCompact_iff_compactSpace.1 (isClosed_XSet D).isCompact
   obtain ⟨α, hα⟩ : ∃ α : StageOrd, ⊥ < α := ⟨Order.succ ⊥, Order.lt_succ _⟩
   set p := splitPt D α with hp
-  have hval (k : ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ x : XSet D, 0 < distBelow α hα x.val p ∧
-      distBelow α hα x.val p < ε ∧ ((x.val α : UnitI) : ℝ) = denseUnitI k := by
-    obtain ⟨z, ⟨hzU, hzX⟩, -, hne, hg⟩ := splitMap_spec2 D hα (δ := ⊥) hα
-      (fun ξ hξ ↦ (not_lt_bot hξ).elim) k (U := {y | distBelow α hα y p < ε})
-      (isOpen_lt (continuous_distBelow_left α hα p) continuous_const)
-      (fun x y hxy ↦ by simp only [mem_ofPred_eq, distBelow_sat_left hα hxy])
+  have hval (k : ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ x : XSet D, 0 < distBelow α x.val p ∧
+      distBelow α x.val p < ε ∧ ((x.val α : UnitI) : ℝ) = denseUnitI k := by
+    obtain ⟨z, ⟨hzU, hzX⟩, -, hne, hg⟩ := splitMap_spec2 D (δ := ⊥) hα
+      (fun ξ hξ ↦ (not_lt_bot hξ).elim) k (U := {y | distBelow α y p < ε})
+      (isOpen_lt (continuous_distBelow_left α p) continuous_const)
+      (fun x y hxy ↦ by simp only [mem_ofPred_eq, distBelow_sat_left hxy])
       (by
-        change distBelow α hα p p < ε
-        rwa [(distBelow_eq_zero_iff α hα p p).2 (agree_refl α p)])
+        change distBelow α p p < ε
+        rwa [(distBelow_eq_zero_iff α p p).2 (agree_refl α p)])
     obtain ⟨x, hx, hxz⟩ := XSet_surj D α hzX
     have hne' : ¬ Agree α x p := fun h ↦ hne (agree_trans (agree_symm hxz) h)
-    refine ⟨⟨x, hx⟩, (distBelow_pos_iff α hα x p).2 hne', ?_, ?_⟩
-    · rw [distBelow_sat_left hα hxz]
+    refine ⟨⟨x, hx⟩, (distBelow_pos_iff α x p).2 hne', ?_, ?_⟩
+    · rw [distBelow_sat_left hxz]
       exact hzU
     · change ((x α : UnitI) : ℝ) = _
       rw [(hx α).resolve_left hne', splitMap_sat D α hxz, hg]
   obtain ⟨k, l, hkl⟩ := exists_ne_of_denseRange dense_range_denseUnitI
   refine not_locallyConnectedSpace_of_oscillation (X := XSet D)
-    (δ := fun x ↦ distBelow α hα x.val p) (g := fun x ↦ ((x.val α : UnitI) : ℝ))
-    ((continuous_distBelow_left α hα p).comp continuous_subtypeVal)
+    (δ := fun x ↦ distBelow α x.val p) (g := fun x ↦ ((x.val α : UnitI) : ℝ))
+    ((continuous_distBelow_left α p).comp continuous_subtypeVal)
     (continuous_subtypeVal.comp ((continuous_apply α).comp continuous_subtypeVal))
     (fun x y h0 hxy ↦ ?_) (fun h ↦ hkl (Subtype.ext h)) (hval k) (hval l)
-  have hx := (x.property α).resolve_left ((distBelow_pos_iff α hα x.val p).1 h0)
-  have hy := (y.property α).resolve_left ((distBelow_pos_iff α hα y.val p).1 (hxy ▸ h0))
+  have hx := (x.property α).resolve_left ((distBelow_pos_iff α x.val p).1 h0)
+  have hy := (y.property α).resolve_left ((distBelow_pos_iff α y.val p).1 (hxy ▸ h0))
   change ((x.val α : UnitI) : ℝ) = (y.val α : UnitI)
-  rw [hx, hy, splitMap_factor D hα hxy]
+  rw [hx, hy, splitMap_factor D hxy]
 
 /-- The connected Fedorchuk compactum is not locally connected. -/
 theorem not_locallyConnectedSpace {h : Diamond} : ¬ LocallyConnectedSpace (Space h) :=
