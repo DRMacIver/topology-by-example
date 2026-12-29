@@ -13,6 +13,8 @@ public import TopologyByExample.Forcing.Tracked.Selections.Bridge
 public import TopologyByExample.Forcing.Tracked.Selections.Sentence
 public import TopologyByExample.Forcing.Tracked.Sentence
 public import TopologyByExample.Forcing.Universe.Realised
+public import TopologyByExample.Forcing.VariableLadders.Result
+public import TopologyByExample.Forcing.VariableLadders.Sentence
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.NoNewReals.GCH
 import TopologyByExample.Forcing.Tracked.Final

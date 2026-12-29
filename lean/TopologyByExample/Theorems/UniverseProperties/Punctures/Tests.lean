@@ -72,34 +72,21 @@ private theorem normal (F : I → Filter X)
     · cases he
       exact disjoint_left.1 hUV hb hc
 
-variable [TopologicalSpace X] {d : I → X}
-
-/-- A decreasing family of sets, excluding the tip, that eventually lies in every
-neighborhood of the tip. -/
-structure Test (x : X) where
-  /-- The successive tails omitting the distinguished point. -/
-  sets : ℕ → Set X
-  mono : Antitone sets
-  away : ∀ m, x ∉ sets m
-  small : ∀ U ∈ 𝓝 x, ∃ m, sets m ⊆ U
-
-/-- A simultaneous cutoff making the chosen tails disjoint. -/
-theorem FirstCountableCwh.select (hF : FirstCountableCwh)
-    [NormalSpace X] [T1Space X] (hc : #I ≤ ℵ₁) (hd : ∀ A, IsClosed (d '' A))
-    (hi : Function.Injective d) (T : ∀ i, Test (d i)) :
-    ∃ p : I → ℕ, Pairwise fun i j ↦ Disjoint ((T i).sets (p i)) ((T j).sets (p j)) := by
-  let F : I → Filter X := fun i ↦ tails (T i).sets (T i).mono
+/-- Decreasing tails which eventually omit each point can be made
+pairwise disjoint once they separate every binary partition. -/
+theorem FirstCountableCwh.select_tails (hF : FirstCountableCwh) (hc : #I ≤ ℵ₁)
+    (T : I → ℕ → Set X) (hm : ∀ i, Antitone (T i)) (he : ∀ i x, ∃ n, x ∉ T i n)
+    (hs : ∀ A : Set I, ∃ U V : Set X, (∀ i ∈ A, ∃ m, T i m ⊆ U) ∧
+      (∀ i ∉ A, ∃ m, T i m ⊆ V) ∧ Disjoint U V) :
+    ∃ p : I → ℕ, Pairwise fun i j ↦ Disjoint (T i (p i)) (T j (p j)) := by
+  let F : I → Filter X := fun i ↦ tails (T i) (hm i)
   have h₁ : T1Space (Space F) := by
     constructor
     rintro (b | i)
     · rw [← isOpen_compl_iff]
       intro i _
-      by_cases h : d i = b
-      · subst b
-        exact ⟨0, fun x hx he ↦ (T i).away 0 ((Space.lower.inj he) ▸ hx)⟩
-      obtain ⟨n, hn⟩ := (T i).small _ (isClosed_singleton.isOpen_compl.mem_nhds
-        (show d i ∈ ({b} : Set X)ᶜ from h))
-      exact ⟨n, fun x hx he ↦ hn hx (Space.lower.inj he)⟩
+      obtain ⟨n, hn⟩ := he i b
+      exact ⟨n, fun x hx he ↦ hn ((Space.lower.inj he) ▸ hx)⟩
     · rw [← image_singleton]
       exact isClosed_upper F {i}
   have hfirst : FirstCountableTopology (Space F) := by
@@ -108,7 +95,7 @@ theorem FirstCountableCwh.select (hF : FirstCountableCwh)
     · rw [isOpen_singleton_iff_nhds_eq_pure _ |>.1 (isOpen_singleton_lower _ b)]
       infer_instance
     · have hb : (𝓝 (Space.upper i : Space F)).HasBasis (fun _ : ℕ ↦ True)
-          fun n ↦ basic F i ((T i).sets n) := by
+          fun n ↦ basic F i (T i n) := by
         refine ⟨fun s ↦ ⟨fun hs ↦ ?_, ?_⟩⟩
         · obtain ⟨U, hUs, hU, hiU⟩ := mem_nhds_iff.1 hs
           obtain ⟨n, hn⟩ := hU i hiU
@@ -119,12 +106,7 @@ theorem FirstCountableCwh.select (hF : FirstCountableCwh)
         · rintro ⟨n, -, hn⟩
           exact mem_of_superset ((isOpen_basic F i ⟨n, Subset.rfl⟩).mem_nhds (Or.inr rfl)) hn
       exact hb.isCountablyGenerated
-  have hn : NormalSpace (Space F) := by
-    refine normal F fun A ↦ ?_
-    obtain ⟨U, V, hU, hV, hAU, hAV, h⟩ := normal_separation (hd A) (hd Aᶜ)
-      (disjoint_image_of_injective hi disjoint_compl_right)
-    exact ⟨U, V, fun i hi ↦ (T i).small U (hU.mem_nhds (hAU (mem_image_of_mem _ hi))),
-      fun i hi ↦ (T i).small V (hV.mem_nhds (hAV (mem_image_of_mem _ hi))), h⟩
+  have hn : NormalSpace (Space F) := normal F hs
   let up : I → Space F := Space.upper
   have hup : Function.Injective up := fun _ _ he ↦ Space.upper.inj he
   have hcl (s : Set I) : IsClosed (up '' s) := isClosed_upper F s
@@ -141,11 +123,41 @@ theorem FirstCountableCwh.select (hF : FirstCountableCwh)
   obtain ⟨U, hU, hdis⟩ := hF (Space F) hn h₁ hfirst (range up)
     (image_univ ▸ hcl univ) hD (mk_range_le.trans hc)
   let e (i : I) : range up := ⟨up i, mem_range_self _⟩
-  have hsub (i : I) : ∃ m, (T i).sets m ⊆ Space.lower ⁻¹' U (e i) :=
+  have hsub (i : I) : ∃ m, T i m ⊆ Space.lower ⁻¹' U (e i) :=
     (hU (e i)).1 i (hU (e i)).2
   choose p hp using hsub
   exact ⟨p, fun i j hij ↦
     ((hdis (show e i ≠ e j from fun he ↦ hij (hup (congrArg Subtype.val he)))).preimage
       Space.lower).mono (hp i) (hp j)⟩
+
+variable [TopologicalSpace X] {d : I → X}
+
+/-- A decreasing family of sets, excluding the tip, that eventually lies in every
+neighborhood of the tip. -/
+structure Test (x : X) where
+  /-- The successive tails omitting the distinguished point. -/
+  sets : ℕ → Set X
+  mono : Antitone sets
+  away : ∀ m, x ∉ sets m
+  small : ∀ U ∈ 𝓝 x, ∃ m, sets m ⊆ U
+
+/-- A simultaneous cutoff making the chosen tails disjoint. -/
+theorem FirstCountableCwh.select (hF : FirstCountableCwh)
+    [NormalSpace X] [T1Space X] (hc : #I ≤ ℵ₁) (hd : ∀ A, IsClosed (d '' A))
+    (hi : Function.Injective d) (T : ∀ i, Test (d i)) :
+    ∃ p : I → ℕ, Pairwise fun i j ↦ Disjoint ((T i).sets (p i)) ((T j).sets (p j)) := by
+  apply hF.select_tails hc (fun i ↦ (T i).sets) (fun i ↦ (T i).mono)
+  · intro i b
+    by_cases h : d i = b
+    · subst b
+      exact ⟨0, (T i).away 0⟩
+    obtain ⟨n, hn⟩ := (T i).small _ (isClosed_singleton.isOpen_compl.mem_nhds
+      (show d i ∈ ({b} : Set X)ᶜ from h))
+    exact ⟨n, fun hb ↦ hn hb rfl⟩
+  · intro A
+    obtain ⟨U, V, hU, hV, hAU, hAV, h⟩ := normal_separation (hd A) (hd Aᶜ)
+      (disjoint_image_of_injective hi disjoint_compl_right)
+    exact ⟨U, V, fun i hi ↦ (T i).small U (hU.mem_nhds (hAU (mem_image_of_mem _ hi))),
+      fun i hi ↦ (T i).small V (hV.mem_nhds (hAV (mem_image_of_mem _ hi))), h⟩
 
 end TopologyByExample.CoherentNormality.Punctures

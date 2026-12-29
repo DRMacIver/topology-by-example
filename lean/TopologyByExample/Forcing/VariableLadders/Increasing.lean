@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.VariableLadders.Decode
+import TopologyByExample.Forcing.VariableLadders.Checks
 
 /-!
 # The decoded ladder is increasing and cofinal
@@ -24,8 +25,6 @@ universe u
 namespace TopologyByExample.Forcing.VariableLadders
 
 open TransitiveModel LadderPoset
-
-open Filter
 
 namespace Decoded
 
@@ -73,27 +72,13 @@ theorem passes (he : e ∈ D.E) (hx : x ∈ e) : ∃ n, x ∈ D.tip e (zfNat n) 
   exact ⟨n, (request_inj.mp (hz.symm.trans hs)).2.1 ▸ hu⟩
 
 theorem valid : D.Valid V := by
-  have heq {e y} {n : ℕ} (hy : LadderPoset.tri e (zfNat n) y ∈ D.L) :
-      D.tip e (zfNat n) = y := apply_eq_of_mem (isFunction_of_isFunc h.tip_fn) hy
-  refine ⟨⟨h.mem, h.tips, h.sub, fun e he n ↦ ?_, fun _ _ _ _ _ hy hz ↦ ?_,
-    fun e he n k y hy hz ↦ ?_, fun e he β hb ↦ ?_⟩, h.cuts, h.tip_fn, h.cut_fn,
-    fun e he i hi j hj hij ↦ ?_⟩
-  · exact ⟨_, h.tip_lt he (zfNat_mem_omega n),
-      pair_apply_mem_of_isFunc h.tip_fn (ZFSet.pair_mem_prod.mpr ⟨he, zfNat_mem_omega n⟩)⟩
-  · exact (heq hy).symm.trans (heq hz)
-  · have eq := (heq hy).trans (heq hz).symm
-    rcases lt_trichotomy n k with hlt | h | hgt
-    · exact (ZFSet.mem_irrefl _ (eq ▸ h.strict he hlt)).elim
-    · exact h
-    · exact (ZFSet.mem_irrefl _ (eq ▸ h.strict he hgt)).elim
-  · obtain ⟨i, hi⟩ := h.passes he hb
-    filter_upwards [eventually_gt_atTop i] with n hn y hy
-    rw [← heq hy]
-    exact ((isOrdinal_aleph1In.mem (h.sub he)).mem (h.tip_lt he (zfNat_mem_omega n))).subset_of_mem
-      (h.strict he hn) hi
+  refine Edges.Checks.valid ⟨h.sub, h.tip_fn, h.cut_fn, fun _ he _ hi ↦ h.tip_lt he hi,
+    fun e he i hi j hj hij ↦ ?_, fun e he x hx ↦ ?_⟩ h.mem h.tips h.cuts
   · obtain ⟨n, rfl⟩ := mem_omega_iff.mp hi
     obtain ⟨k, rfl⟩ := mem_omega_iff.mp hj
     exact h.strict he (zfNat_mem_iff.mp hij)
+  · obtain ⟨n, hn⟩ := h.passes he hx
+    exact ⟨_, zfNat_mem_omega n, hn⟩
 
 end Decoded
 

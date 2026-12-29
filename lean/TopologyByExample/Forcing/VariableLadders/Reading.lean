@@ -69,21 +69,24 @@ theorem Reading.negative (hr : Reading h G a X Y F) (hG : IsGeneric h.order G)
   obtain ⟨t, ht, hg⟩ := (hr.reads _ hx).mp hn
   exact hy t ht (h.generic_fn hG hp hg)
 
+theorem Reading.decide (hr : Reading h G a X Y F) (hx : x ∈ X) (hp : p ∈ h.order.P) :
+    ∃ q ∈ h.order.P, p ⊆ q ∧ (Accept F x q ∨ Reject F x q) := by
+  by_cases ho : Reject F x p
+  · exact ⟨p, hp, fun _ hm ↦ hm, .inr ho⟩
+  unfold Reject at ho
+  push Not at ho
+  obtain ⟨t, ht, ht'⟩ := ho
+  have hl := (hr.legal _ hx _ ht).larger (isOrdinal_aleph2In.subset_of_mem hr.index)
+  exact ⟨_, h.legal.mpr ((h.legal.mp hp).union hl ht'), left_union _ _,
+    .inl ⟨_, ht, right_union _ _⟩⟩
+
 theorem Reading.decisions (hr : Reading h G a X Y F) (hG : IsGeneric h.order G)
     (hu : U ∈ M.carrier) (hc : IsCountableIn M.carrier U) (hs : U ⊆ X) :
     ∃ p ∈ G, ∀ x ∈ U, Accept F x p ∨ Reject F x p := by
   have hf := hr.mem
   apply h.many hG hu hc (by unfold Accept Reject; zfdef [Edges.def_fn])
     (fun _ _ _ _ h ↦ Or.imp (fun a ↦ a.mono h) (fun a ↦ a.mono h))
-  intro x hx p hp
-  by_cases ho : Reject F x p
-  · exact ⟨p, hp, fun _ hm ↦ hm, .inr ho⟩
-  unfold Reject at ho
-  push Not at ho
-  obtain ⟨t, ht, ht'⟩ := ho
-  have hl := (hr.legal _ (hs hx) _ ht).larger (isOrdinal_aleph2In.subset_of_mem hr.index)
-  exact ⟨_, h.legal.mpr ((h.legal.mp hp).union hl ht'), left_union _ _,
-    .inl ⟨_, ht, right_union _ _⟩⟩
+  exact fun _ hx _ hp ↦ hr.decide (hs hx) hp
 
 theorem Reading.prefix (hr : Reading h G a X Y F) (hx : x ∈ X) (hp : IsFunction p)
     (hy : Accept F x p ∨ Reject F x p) :
