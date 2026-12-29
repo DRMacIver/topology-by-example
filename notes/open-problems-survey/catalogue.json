@@ -33475,8 +33475,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Section 9, Problem 9.3, p. 15",
-      "axioms_or_forcing_note": "Open in ZFC; posed by Scheepers.",
-      "status_notes": "Tsaban (2011) Problem 9.3, attributed to Scheepers. Formalization corrected on 2026-12-11 (issue #46). Tsaban’s standing space is a set of irrationals. Issue #46 (2026-12-18 review): the statement prose now matches the Lean restriction to sets of irrationals. Under CH an infinite set of irrationals has the local selection property on Cₚ but fails S₁(Γ, Ω). Consistency of the universal equivalence remains open.",
+      "axioms_or_forcing_note": "Posed by Scheepers. The negation holds under CH; consistency of the equivalence is not settled here.",
+      "status_notes": "Tsaban (2011) Problem 9.3, attributed to Scheepers. Formalization corrected on 2026-12-11 (issue #46). Tsaban’s standing space is a set of irrationals. Issue #46 (2026-12-18 review): the statement prose now matches the Lean restriction to sets of irrationals. Under CH an infinite set of irrationals has the local selection property on Cₚ but fails S₁(Γ, Ω). Consistency of the universal equivalence is not settled here.",
       "rank": 1064,
       "id": "TBE-OP-1064"
     },
