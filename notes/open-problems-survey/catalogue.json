@@ -95969,8 +95969,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 6.10, p. 21",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "Refuted in ZFC using a Luzin almost disjoint family.",
+      "status_notes": "No in ZFC. A two-thin set in a group of cardinality ℵ₁ can fail to be a union of two thin sets. The answer is positive for abelian groups of cardinality ℵ₁, as the source notes with a reference to I. Protasov and S. Slobodianiuk, The dynamical look at the subsets of a group, Appl. Gen. Topol. 16 (2015).",
       "rank": 3281,
       "id": "TBE-OP-3281"
     },
@@ -95997,8 +95997,8 @@
       ],
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 6.7, p. 20",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022).",
+      "axioms_or_forcing_note": "True under CH and false under MA(ℵ₁).",
+      "status_notes": "Independent of ZFC, so there is no ZFC example. Theorem 6.3 of the source gives an example of cardinality 𝔯, hence one of cardinality ℵ₁ whenever 𝔯 = ℵ₁, in particular under CH. The CH direction is also proved here by a direct construction. MA(ℵ₁) gives a partition into two thin sets for every such two-thin action.",
       "rank": 3282,
       "id": "TBE-OP-3282"
     },
