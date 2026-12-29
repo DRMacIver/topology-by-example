@@ -46964,7 +46964,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 49(i), p. 401",
       "axioms_or_forcing_note": "ZFC open; the two groups are weakly isomorphic (hence weakly Bohr-homeomorphic) yet not almost isomorphic.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. A Bohr homeomorphism would exhibit the infinite Boolean factor as a continuous retract of the countable sum of cyclic groups of order four. Local restrictions on the images of torsion and multiples rule this out.",
       "rank": 1540,
       "id": "TBE-OP-1540"
     },
@@ -71250,7 +71250,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 49(ii), p. 401",
       "axioms_or_forcing_note": "ZFC open; holds for bounded abelian groups of square-free essential order.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. The bounded abelian groups of TBE-OP-1540 embed algebraically into each other, giving mutual Bohr embeddings, but their Bohr spaces are not homeomorphic.",
       "rank": 2402,
       "id": "TBE-OP-2402"
     },
