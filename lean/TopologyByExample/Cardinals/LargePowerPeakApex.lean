@@ -114,7 +114,7 @@ private theorem rank_realised (h : Hyp) (i j k : Nat) (hij : i ≤ j) (hj : j �
 abbrev Params := Nat × Nat × Nat
 
 /-- The rank for this choice of three levels. -/
-def rank (p : Params) : Rank8 := denseRankNat8 ![0, 3, p.1, p.2.1, 5, p.2.2, 5, 4]
+def rank (p : Params) : Rank8 := denseRankValues 0 3 p.1 p.2.1 5 p.2.2 5 4
 
 end PeakApex
 
