@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Bases
+public import TopologyByExample.Theorems.PreconnectedSingletons
 import Mathlib.Basic.Denumerable
 import Mathlib.Tactic.TypeStar
 
@@ -28,14 +29,6 @@ Deklan Webster.
 open Set Function TopologicalSpace
 
 namespace TopologyByExample
-
-/-- In a preconnected `T₁` space with at least two points no singleton is open. -/
-theorem not_isOpen_singleton_of_preconnected {X : Type*} [TopologicalSpace X] [T1Space X]
-    [PreconnectedSpace X] [Nontrivial X] (x : X) : ¬IsOpen ({x} : Set X) := fun ho ↦ by
-  rcases isClopen_iff.1 ⟨isClosed_singleton, ho⟩ with h | h
-  · exact (singleton_nonempty x).ne_empty h
-  · obtain ⟨y, hy⟩ := exists_ne x
-    exact hy (by simpa [← h] using mem_univ y)
 
 /-- A preconnected `T₁` separable space with at least two points has an injective sequence
 with dense range: a countable dense set is infinite, since a finite dense set is everything and
