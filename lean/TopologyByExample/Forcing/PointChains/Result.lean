@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.LadderChains.Result
 public import TopologyByExample.Forcing.PointChains.Last
+public import TopologyByExample.Forcing.SplittingLimit.Result
+public import TopologyByExample.Forcing.SplittingLimit.Sentence
 public import TopologyByExample.Forcing.Universe.Realised
 import TopologyByExample.Crosswalk.AssertDecl
 import TopologyByExample.Forcing.NoNewReals.GCH

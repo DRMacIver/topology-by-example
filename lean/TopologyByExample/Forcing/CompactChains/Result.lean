@@ -7,6 +7,8 @@ module
 
 public import TopologyByExample.Forcing.CompactChains.Last.Compact
 public import TopologyByExample.Forcing.CompactChains.Last.Splitting
+public import TopologyByExample.Forcing.LabelCovers.Result
+public import TopologyByExample.Forcing.LabelCovers.Sentence
 public import TopologyByExample.Forcing.Tracked.Higher.Model
 public import TopologyByExample.Forcing.Tracked.OnePoint.Result
 public import TopologyByExample.Forcing.Tracked.Selections.Bridge
