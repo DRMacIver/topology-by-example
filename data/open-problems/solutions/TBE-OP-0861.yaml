@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0861
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchParity.op861
+points: 180
+notes: >-
+  Use finite Boolean vectors indexed by the Cantor set. Test the parity of support in binary
+  cylinders through finite depth and along finitely many branches, and the entries at those
+  branches. The tests have countable index. For two vectors the branches on which their
+  tests agree form an open set. Lindelöfness of finite powers of the Cantor set then gives
+  countable tightness. Separate each finite support at some depth. At any fixed depth the
+  resulting layer has a discrete family of clopen neighbourhoods, giving paracompactness by
+  successive refinement. The generators already give uncountably many disjoint open sets.

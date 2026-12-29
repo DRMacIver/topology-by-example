@@ -27735,7 +27735,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.4.3, Sec. 5.4, p. 322",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "A paracompact ω-narrow Boolean group with countable tightness has uncountable cellularity. Its topology tests parities of finite supports along branches of the binary tree.",
       "rank": 861,
       "id": "TBE-OP-0861"
     },
@@ -81999,7 +81999,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.1.11, Sec. 5.1, p. 296",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "The paracompact ω-narrow Boolean group of TBE-OP-0861 is a countable union of closed discrete layers. One layer is uncountable.",
       "rank": 2783,
       "id": "TBE-OP-2783"
     },
@@ -82316,7 +82316,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.7.1, Sec. 5.7, p. 343",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC. Formalisation defect reported in issue #46, noted 2026-12-09: narrowness of paratopological groups is reported to be two-sided in the literature, while the Lean uses left translates only; the book's own definition was not checked; not yet corrected, and not independently verified here. Formalization corrected on 2026-12-11 (issue #46). The book’s convention for ω-narrowness of paratopological groups uses both left and right translates. Issue #46 later confirmed from the printed book that ω-narrowness of semitopological groups is two-sided (p. 117), as the corrected statement has it (book not re-read here).",
+      "status_notes": "The Boolean group of TBE-OP-0861 is paracompact, ω-narrow on both sides and countably tight, yet fails to be Lindelöf. Formalisation defect reported in issue #46, noted 2026-12-09: narrowness of paratopological groups is reported to be two-sided in the literature, while the Lean uses left translates only; the book's own definition was not checked; not yet corrected, and not independently verified here. Formalization corrected on 2026-12-11 (issue #46). The book’s convention for ω-narrowness of paratopological groups uses both left and right translates. Issue #46 later confirmed from the printed book that ω-narrowness of semitopological groups is two-sided (p. 117), as the corrected statement has it (book not re-read here).",
       "rank": 2794,
       "id": "TBE-OP-2794"
     },
