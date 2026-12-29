@@ -3,10 +3,10 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 387 pairs of opposite witnesses settle 986 questions
+The 599 forced answers and 388 pairs of opposite witnesses settle 987 questions
 without large cardinals. Assuming a supercompact cardinal gives the remaining
 sign of A with a large tower number and a Souslin tree, bringing the total
-to 987. Signs in different columns can come from different extensions.
+to 988. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -61,7 +61,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_hechler` | `--+-+++++----` | N | N | N | N | N | − | Y | − | N | ± | ± | − | ± | ± | 72 | 0 |
 | `realised_hechler_noTree` | `--+-+++++--+-` | ± | ± | ± | N | ± | ± | Y | − | N | + | ± | − | ± | + | 864 | 0 |
 | `realised_hechler_qset_tree` | `--+-++++-----` | N | ± | N | N | − | − | ± | − | N | N | N | − | ± | ± | 168 | 0 |
-| `realised_hechler_qset_noTree` | `--+-++++---+-` | − | ± | ± | N | ± | ± | ± | − | N | − | N | − | ± | ± | 1344 | 0 |
+| `realised_hechler_qset_noTree` | `--+-++++---+-` | ± | ± | ± | N | ± | ± | ± | − | N | − | N | − | ± | ± | 1344 | 0 |
 | `realised_hechler_noTree_power` | `-++-+++++--+-` | + | ± | ± | Y | ± | ± | Y | N | N | + | ± | − | ± | + | 396 | 0 |
 | `realised_random_bounding_power` | `-++-++-++----` | N | N | N | Y | N | − | Y | N | N | + | + | − | − | ? | 36 | 0 |
 | `realised_random_bounding` | `--+-++-++----` | N | N | N | N | N | − | Y | ± | N | + | + | − | − | + | 72 | 1 |

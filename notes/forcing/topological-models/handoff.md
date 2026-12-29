@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 388 | Two models of the same exact profile with opposite signs |
-| One sign known | 277 | A model for just one sign |
+| Independent | 389 | Two models of the same exact profile with opposite signs |
+| One sign known | 276 | A model for just one sign |
 | Neither sign known | 150 | No witness recorded for either sign |
 
-Of the **987 of 1,414** questions settled here, 986 have answers without a
+Of the **988 of 1,414** questions settled here, 987 have answers without a
 large cardinal assumption. With a Souslin tree and large tower number, the
 positive witnesses to A and B use a supercompact cardinal. There is an
 [unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
 The [column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 427 gaps are. A fresh model in a column with one sign known
+show where the 426 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 223 prime implicates on the
@@ -54,6 +54,8 @@ $\mathfrak b=\aleph_1$ give $L,A,B,J,N$ and $¬K$ for
 The [finite support variant](free-branches.md#small-splitting-and-large-bounding)
 gives $L,¬A,¬B,¬N$ in `realised_hechler_noTree_power` and
 `realised_narrow_noTree_power`. Thus both signs of $B$ occur in each.
+A [different iteration](free-qset.md) gives $L$ in `realised_hechler_qset_noTree`,
+where the covered node construction gives $¬L$.
 
 ## Reproduce the calculation
 
@@ -82,7 +84,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 105 interpretation claims, 341 signed
-rules and 1,083 joint model claims. Each record must use the same existential
+rules and 1,084 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
