@@ -92,8 +92,7 @@ theorem locallyConnectedSpace_of_attachment [LocallyConnectedSpace (RigidAttachm
 /-- If the attachment space is contractible, so is the base. -/
 theorem contractibleSpace_of_attachment [ContractibleSpace (RigidAttachment K d)] :
     ContractibleSpace K :=
-  contractibleSpace_of_retract ⟨baseIncl (d := d), continuous_baseIncl⟩ baseRetract
-    baseRetract_baseIncl
+  (homotopyEquivBase (d := d)).symm.contractibleSpace
 
 /-- If the attachment space has the fixed-point property, so does the base. -/
 theorem fixedPointProperty_of_attachment [FixedPointProperty (RigidAttachment K d)] :
