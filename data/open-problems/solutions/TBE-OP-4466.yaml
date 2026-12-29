@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4466
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IncreasingCombs.op4466
+points: 60
+notes: >-
+  Build a continuum from an increasing family of products of planar combs, with uncountably
+  many coordinates at each critical time. A finite set of restrictions admits a slightly
+  later noncritical slice, which gives connected neighborhoods. In a low open slab every
+  nonempty open set has a closure projecting onto a non-locally-connected comb at its
+  supremal time. That closure cannot be locally connected.

@@ -129123,8 +129123,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems F29, p. 29",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems F29, p. 29; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "ZFC. The construction uses an uncountable product of planar sets.",
+      "status_notes": "Affirmative. In the continuum of increasing combs no nonempty open subset of a certain open slab has locally connected closure.",
       "rank": 4460,
       "id": "TBE-OP-4466"
     },
