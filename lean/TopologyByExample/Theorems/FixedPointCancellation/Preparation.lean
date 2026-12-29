@@ -32,7 +32,7 @@ open Cancellation
 
 /-- Prepare source and target by arbitrarily small changes, assuming
 disjunction for the flat skeletons in the ambient cylinder coordinates. -/
-theorem prepare_of_motion (hm : 3 ≤ m)
+theorem prepare_of_motion (hm : 2 ≤ m) (he : EdgePosition m)
     (hw : ∀ {k l : ℕ}, k + l < m + 1 → ∀ (A B : Set (E m)), IsCompact A → IsCompact B →
       OnFlats k A → OnFlats l B → ∀ (H : E m ≃ₜ E m) (W : Set (E m)), IsOpen W →
         H '' A ∩ B ⊆ W → ∀ a : ℝ, 0 < a →
@@ -63,7 +63,7 @@ theorem prepare_of_motion (hm : 3 ≤ m)
   obtain ⟨P, hp, L, hl, hd, hdepth⟩ := descend g r Q H move (half_pos hε) (Nat.zero_le _)
   obtain ⟨K, hk, hk'⟩ := hH
   have hh : Inside H univ := ⟨K, subset_univ _, hk, hk'⟩
-  obtain ⟨M, hM, hM', he⟩ := extremes hm (hh.trans hl.global) hdepth ho hO (half_pos hε)
+  obtain ⟨M, hM, hM', he⟩ := extremes hm he (hh.trans hl.global) hdepth ho hO (half_pos hε)
   refine ⟨P, hp, L.trans M, fun _ hx ↦ (hl.trans hM).fix hx, fun y ↦ ?_, he⟩
   rw [Homeomorph.trans_apply]
   exact (dist_triangle _ (L y) _).trans_lt

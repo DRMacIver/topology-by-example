@@ -41,7 +41,7 @@ theorem Dim.inverse (h : P.Dim Q H) : Q.Dim P H.symm := by
   rw [add_comm p q]
   exact h hb ha ⟨y, hy, x, hx, (H.symm_apply_eq.mp he).symm⟩
 
-theorem Dim.off_edges (hm : 3 ≤ m) (h : P.Dim Q H) {x : V m}
+theorem Dim.off_edges (hm : 2 ≤ m) (h : P.Dim Q H) {x : V m}
     (hx : x ∈ carrier (P.cell 1)) : H (x, 0) ∉ base m '' carrier (Q.cell 1) := by
   obtain ⟨A, ha, hx⟩ := mem_iUnion₂.mp hx
   rintro ⟨y, hy, he⟩

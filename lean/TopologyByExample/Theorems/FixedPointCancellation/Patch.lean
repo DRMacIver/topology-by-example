@@ -33,7 +33,7 @@ variable {H : E m ≃ₜ E m} {A T : Set (V m)} {O : Set (E m)} {ε : ℝ}
 
 /-- Change the ambient homeomorphism near the contacts with a compact
 part of the base hyperplane, making every surviving contact affine. -/
-theorem edge_patch (hm : 3 ≤ m) (hH : Inside H univ)
+theorem edge_patch (hw : EdgePosition m) (hH : Inside H univ)
     (ha : A ∈ P.cell 1) (ht : IsCompact T) (ho : IsOpen O)
     (hsub : ∀ x ∈ A, H (x, 0) ∈ base m '' T → H (x, 0) ∈ O)
     (hε : 0 < ε) :
@@ -56,7 +56,7 @@ theorem edge_patch (hm : 3 ≤ m) (hH : Inside H univ)
     (hδ' hx.2).resolve_right (fun h ↦ h (mem_image_of_mem _ hx.1))
   obtain ⟨a, b, hne, he, -, -⟩ := P.edge ha
   have hs : K ⊆ base m '' segment ℝ a b := he ▸ (inter_subset_left : K ⊆ C)
-  obtain ⟨L, hl, hd, ha'⟩ := affine_edge hm hH hk hne hs ho hko (lt_min hδ hε)
+  obtain ⟨L, hl, hd, ha'⟩ := hw hH hk hne hs ho hko (lt_min hδ hε)
   refine ⟨L, hl, fun y ↦ (lt_min_iff.mp (hd y)).2, fun x hx h ↦ ?_⟩
   obtain ⟨y, hy, hy'⟩ := h
   apply ha'

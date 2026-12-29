@@ -31,7 +31,8 @@ open Cancellation
 
 variable {H : E m ≃ₜ E m} {O : Set (E m)} {ε : ℝ}
 
-private theorem reverse_edges (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Dim Q H)
+private theorem reverse_edges (hm : 2 ≤ m) (hw : EdgePosition m) (hH : Inside H univ)
+    (hd : P.Dim Q H)
     (ho : IsOpen O) (hO : ∀ y : V m, ‖y‖ ≤ 1 / 4 → (y, (0 : ℝ)) ∈ O)
     (h : Q.AffineEdges H (P.cell 1)) (hε : 0 < ε) :
     ∃ N : E m ≃ₜ E m, Inside N O ∧ (∀ y, dist (N y) y < ε) ∧
@@ -48,7 +49,7 @@ private theorem reverse_edges (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Dim Q 
     rw [mem_preimage, H.apply_symm_apply]
     exact hO x (Q.bound ha x hx)
   obtain ⟨r, hr, hr'⟩ := Metric.uniformContinuous_iff.mp hH.uniform _ hε
-  obtain ⟨M, hM, hM', he⟩ := edge_family hm hH.symm hd.inverse hu hsub (Q.finite 1)
+  obtain ⟨M, hM, hM', he⟩ := edge_family hw hH.symm hd.inverse hu hsub (Q.finite 1)
     (Subset.refl _) hr
   let N := (H.symm.trans M.symm).trans H
   have hN : Inside N O := (hM.symm.mono sdiff_subset).conjugate H
@@ -71,7 +72,8 @@ private theorem reverse_edges (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Dim Q 
 
 /-- Complete the preparation with affine motion near both kinds of
 extreme contacts. -/
-theorem extremes (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Depth Q H 0 0)
+theorem extremes (hm : 2 ≤ m) (hw : EdgePosition m) (hH : Inside H univ)
+    (hd : P.Depth Q H 0 0)
     (ho : IsOpen O) (hO : ∀ y : V m, ‖y‖ ≤ 1 / 4 → (y, (0 : ℝ)) ∈ O) (hε : 0 < ε) :
     ∃ L : E m ≃ₜ E m, Inside L O ∧ (∀ y, dist (L y) y < ε) ∧
       P.Prepared Q (H.trans L) := by
@@ -84,11 +86,11 @@ theorem extremes (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Depth Q H 0 0)
   obtain ⟨δ, hδ, hstable⟩ := P.stable Q H
   let r := min δ ε / 2
   have hr : 0 < r := half_pos (lt_min hδ hε)
-  obtain ⟨L, hL, hL', he⟩ := edge_family hm hH hd.dimension ho hsub (P.finite 1)
+  obtain ⟨L, hL, hL', he⟩ := edge_family hw hH hd.dimension ho hsub (P.finite 1)
     (Subset.refl _) hr
   have hd' := hd.inherit (hstable L (fun y ↦ (hL' y).trans_le
     ((half_le_self (lt_min hδ hε).le).trans (min_le_left _ _))))
-  obtain ⟨N, hN, hN', ha, hb⟩ := reverse_edges hm (hH.trans hL.global) hd'.dimension ho hO he hr
+  obtain ⟨N, hN, hN', ha, hb⟩ := reverse_edges hm hw (hH.trans hL.global) hd'.dimension ho hO he hr
   have hs (y) : dist ((L.trans N) y) y < min δ ε := by
     rw [Homeomorph.trans_apply]
     exact (dist_triangle _ (L y) _).trans_lt

@@ -30,8 +30,9 @@ open Set Function Filter Topology
 
 namespace TopologyByExample.FixedPointIndex.Sweep
 
-/-- Replace all comparisons in a cylinder by a finite set of affine ones. -/
-theorem sweep {m : ℕ} (hm : 3 ≤ m)
+/-- Compare in ambient dimension at least three, assuming that an edge
+can be made affine at its crossings of the base plane. -/
+theorem sweep_of_edges {m : ℕ} (hm : 2 ≤ m) (hw : EdgePosition m)
     (H : E m ≃ₜ E m) (hH : ∃ C, IsCompact C ∧ ∀ x ∉ C, H x = x)
     (hs : ∀ x ∈ cylinder m, H x ∈ cylinder m → ‖x.1‖ < 1 / 100 ∧ x.2 < 1 / 100 ∧
       ‖(H x).1‖ < 1 / 100 ∧ (H x).2 < 1 / 100)
@@ -49,8 +50,9 @@ theorem sweep {m : ℕ} (hm : 3 ≤ m)
     change ‖(x, (0 : ℝ))‖ < 2
     rw [Prod.norm_def, norm_zero]
     exact max_lt (by linarith) (by norm_num)
-  obtain ⟨_, ⟨P, hp, rfl⟩, L, hl, hL, h⟩ := Grid.prepare hm (Tiling.grids_nonempty m h₁)
-    (Tiling.refinable m d) (F.tiling m).grid H hH ho hbase (lt_min ha (half_pos hε))
+  obtain ⟨_, ⟨P, hp, rfl⟩, L, hl, hL, h⟩ := Grid.prepare_of_edges hm hw
+    (Tiling.grids_nonempty m h₁) (Tiling.refinable m d) (F.tiling m).grid H hH ho hbase
+    (lt_min ha (half_pos hε))
   have hn : Narrow (H.trans L) d a := hmod L (fun x ↦ (lt_min_iff.mp (hL x)).1)
   obtain ⟨K, hk, hk'⟩ := motion_prepared (by omega) h₁ h₂ hp hf h ha hn
   obtain ⟨T, ht, ht', hfin, haff⟩ := final_shift _ hk' (half_pos hε)
@@ -60,6 +62,21 @@ theorem sweep {m : ℕ} (hm : 3 ≤ m)
       ((add_lt_add (ht _) (lt_min_iff.mp (hL y)).2).trans_eq (add_halves ε))
   · rw [Homeomorph.trans_apply, hl y (not_lt.mpr hy), ht' _ hy]
 
+/-- Replace all comparisons in a cylinder by a finite set of affine ones. -/
+theorem sweep {m : ℕ} (hm : 3 ≤ m)
+    (H : E m ≃ₜ E m) (hH : ∃ C, IsCompact C ∧ ∀ x ∉ C, H x = x)
+    (hs : ∀ x ∈ cylinder m, H x ∈ cylinder m → ‖x.1‖ < 1 / 100 ∧ x.2 < 1 / 100 ∧
+      ‖(H x).1‖ < 1 / 100 ∧ (H x).2 < 1 / 100)
+    {δ : ℝ} (hd : 0 < δ) (hg : ∀ x y : V m, ‖x‖ ≤ 1 → H (x, 0) = (y, 0) → δ < dist x y)
+    {ε : ℝ} (hε : 0 < ε) :
+    ∃ K L : E m ≃ₜ E m, (∀ x ∉ cylinder m, K x = x) ∧
+      (∀ y, dist (L y) y < ε) ∧ (∀ y, 2 ≤ ‖y‖ → L y = y) ∧
+      {x ∈ cylinder m | ((K.symm.trans H).trans L) x = x}.Finite ∧
+      ∀ x ∈ cylinder m, ((K.symm.trans H).trans L) x = x →
+        AffineAt ((K.symm.trans H).trans L) x :=
+  sweep_of_edges (by omega) (edge_position hm) H hH hs hd hg hε
+
+assert_standard_axioms sweep_of_edges
 assert_standard_axioms sweep
 
 end TopologyByExample.FixedPointIndex.Sweep

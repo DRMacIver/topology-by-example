@@ -38,7 +38,7 @@ def AffineEdges (Q : Grid m) (H : E m → E m) (I : Set (Set (V m))) : Prop :=
   ∀ A ∈ I, ∀ x ∈ A, H (x, 0) ∈ base m '' carrier (Q.cell m) → AffineAt H (x, 0)
 
 /-- Regularize a finite subfamily of edges of a grid. -/
-theorem edge_family (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Dim Q H)
+theorem edge_family (hw : EdgePosition m) (hH : Inside H univ) (hd : P.Dim Q H)
     (ho : IsOpen O) (hO : ∀ x ∈ carrier (P.cell 1),
       H (x, 0) ∈ base m '' carrier (Q.cell m) → H (x, 0) ∈ O)
     {I : Set (Set (V m))} (hI : I.Finite) (hi : I ⊆ P.cell 1) (hε : 0 < ε) :
@@ -64,7 +64,7 @@ theorem edge_family (hm : 3 ≤ m) (hH : Inside H univ) (hd : P.Dim Q H)
       have he : H (x, 0) = H' (x, 0) := by
         simpa [H'] using hl.symm.fix hn
       exact hn (he ▸ hO x (mem_biUnion ha hx) (he.symm ▸ hy))
-    obtain ⟨M, hm, hm', he⟩ := edge_patch hm (hH.trans hl.global) ha
+    obtain ⟨M, hm, hm', he⟩ := edge_patch hw (hH.trans hl.global) ha
       (compact_carrier (P := Q) (Subset.refl (Q.cell m))) (ho.sdiff hc.isClosed) hs
       (half_pos hε)
     refine ⟨_, hl.trans (hm.mono sdiff_subset), fun y ↦ ?_, fun A' ha' x hx h ↦ ?_⟩

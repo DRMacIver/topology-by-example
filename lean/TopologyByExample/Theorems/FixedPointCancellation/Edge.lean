@@ -40,6 +40,15 @@ theorem AffineAt.congr {F G : E m → E m} {x : E m} (h : AffineAt F x)
   obtain ⟨A, b, ha⟩ := h
   exact ⟨A, b, he.trans (show F =ᶠ[𝓝 x] fun z ↦ A z + b from ha)⟩
 
+/-- The local input for the grid argument. A compact part of a straight
+edge may be put in affine position at all crossings of the base plane. -/
+def EdgePosition (m : ℕ) : Prop :=
+  ∀ {H : E m ≃ₜ E m} {K O : Set (E m)} {a b : V m} {ε : ℝ},
+    Inside H univ → IsCompact K → a ≠ b → K ⊆ base m '' segment ℝ a b →
+    IsOpen O → MapsTo H K O → 0 < ε →
+    ∃ L : E m ≃ₜ E m, Inside L O ∧ (∀ y, dist (L y) y < ε) ∧
+      ∀ x ∈ K, (L (H x)).2 = 0 → AffineAt (H.trans L) x
+
 /-- Regularize all crossings with the base hyperplane on a compact
 subset of one edge whose image lies in the allowed support. -/
 theorem affine_edge (hm : 3 ≤ m) (hH : Inside H univ) (hk : IsCompact K)
@@ -71,6 +80,10 @@ theorem affine_edge (hm : 3 ≤ m) (hH : Inside H univ) (hk : IsCompact K)
   filter_upwards [hfix x hx'] with z hz
   rw [Homeomorph.trans_apply, heq, hz, Homeomorph.trans_apply]
 
+theorem edge_position (hm : 3 ≤ m) : EdgePosition m :=
+  fun hH hk hne hs ho hko hε ↦ affine_edge hm hH hk hne hs ho hko hε
+
 assert_standard_axioms affine_edge
+assert_standard_axioms edge_position
 
 end TopologyByExample.FixedPointIndex.Sweep
