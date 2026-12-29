@@ -246,10 +246,11 @@ subspace, which lifts to one in the original space. Consequently the
 image is hereditarily Lindelöf and thus perfectly normal by compactness
 and the Hausdorff property. This contradicts $L$.
 
-There are models realising each pair among $K,L,X$. The recorded
-models do not yet give a simultaneous witness to all three. Thus this
-argument does not by itself show a strict strengthening of either
-$K ⇒ B$ or $L ⇒ B$.
+A [joint model](free-branches.md) satisfies $K,L,X$ simultaneously.
+The [random extension](handoff.md#free-sets-with-a-small-bounding-number)
+with $2^{\aleph_1}>\mathfrak c$ gives $L,X,¬B$, so the hypothesis
+$K$ cannot be dropped. Whether $K$ alone implies $B$ remains open
+in this calculation.
 
 ## Other examples
 

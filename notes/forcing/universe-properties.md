@@ -409,7 +409,7 @@ counts only profiles that force a sign. Run
 
 | Property | Both occur | Decided | One occurs | Neither |
 |---|---:|---:|---:|---:|
-| L | 9 | 64 | 4 | 24 |
+| L | 9 | 64 | 5 | 23 |
 | N | 52 | 26 | 17 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
@@ -423,7 +423,7 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 77 | 2 | 18 | 4 |
-| Total | 384 | 599 | 277 (2†) | 154 |
+| Total | 384 | 599 | 278 (2†) | 153 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
@@ -437,7 +437,9 @@ gives L in both random models with a small bounding number and no Souslin tree.
 [Ranked splitting](topological-models/handoff.md#splitting-with-countably-supported-codes)
 gives counterexamples to B in six more random extensions.
 This gives **983 settled pairs without a large cardinal hypothesis**.
-Of the remaining 431 pairs, 277 have a witness on one side and 154 have neither.
+Of the remaining 431 pairs, 278 have a witness on one side and 153 have neither.
+A [common relation](topological-models/free-branches.md) gives $K,L$ together
+with $2^{\aleph_1}>\mathfrak c$.
 The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
 gives A and the [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
 gives ¬A, both with Martin's axiom. Only two one-sided results still use a supercompact cardinal.
@@ -454,7 +456,7 @@ Four questions, listed under `open` in [universe-principles.yaml](universe-princ
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
 leaves 43 implications undecided by the Lean results, counting a contrapositive only once.
 Of these, 37 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 883 signed triples
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 874 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

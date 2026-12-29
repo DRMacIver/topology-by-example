@@ -578,7 +578,7 @@ def test_matrix_proofs(tables):
     matrix = Matrix(u)
     assert len(matrix.profiles) == 101
     assert Counter(a.symbol for p in matrix.profiles.values() for a in p.answers.values()) == {
-        "Y": 108, "N": 491, "±": 384, "+": 81, "+†": 2, "−": 194, "?": 154,
+        "Y": 108, "N": 491, "±": 384, "+": 82, "+†": 2, "−": 194, "?": 153,
     }
     assert sum(len(p.complete) for p in matrix.profiles.values()) == 23
     report = StringIO()
@@ -1191,6 +1191,9 @@ def test_signed_universe_table(tables):
     assert lean.close({"F": True})["Hp"]
     assert lean.close({"K": True, "L": True})["SZ"]
     assert lean.close({"K": True, "L": True, "X": True})["B"]
+    joint, = [m for name, m in lean.realised.items() if "FreeBranches.exists_joint (" in name]
+    assert all(joint[p] for p in ("X", "C2", "FB", "FP", "SQ", "TI", "PP", "K", "L", "A", "B", "J", "N"))
+    assert lean.witness(lean.literals("X, L, ~K, ~B"))
     assert lean.count(lean.literals("D, K, L, T, ~B"), lean.properties) == 0
     assert lean.count(lean.literals("F, ~Hp"), lean.properties) == 0
     model10, = [m for name, m in lean.realised.items() if "exists_ctm_martin_splitting_power" in name]
@@ -1198,12 +1201,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17321, "checked": 117, "paper": 87,
-        "excluded": 3675, "undetermined": 2200,
+        "lean": 17333, "checked": 114, "paper": 87,
+        "excluded": 3675, "undetermined": 2191,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 883
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 760
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 874
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 751
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"

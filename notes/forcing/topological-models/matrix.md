@@ -30,7 +30,7 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | ± | ± | ± | Y | ± | − | + | ± | − | − | ± | 2880 | 0 |
 | `realised_tower_qset_tree` | `----++++-----` | N | ± | N | − | − | − | + | ? | − | N | N | − | − | + | 560 | 0 |
 | `realised_tower_qset_noTree` | `----++++---+-` | − | ± | ± | − | ± | ± | + | ? | ? | − | N | − | − | + | 4480 | 0 |
-| `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | ? | ± | ± | Y | ± | + | Y | N | ? | + | ± | − | − | + | 792 | 0 |
+| `realised_mathias_cohen_noTree_power` | `-+--+++++--+-` | + | ± | ± | Y | ± | + | Y | N | ? | + | ± | − | − | + | 792 | 0 |
 | `realised_capture_power` | `-+--++-++----` | N | N | N | Y | N | ? | Y | N | ? | + | + | − | − | − | 72 | 0 |
 | `realised_capture_power_noTree` | `-+--++-++--+-` | ? | ? | ? | Y | ? | ? | Y | N | ? | ? | ? | − | − | − | 792 | 0 |
 | `realised_capture_plain` | `----++-++----` | N | N | N | ? | N | ? | Y | ? | ? | + | + | − | − | − | 240 | 0 |

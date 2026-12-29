@@ -79,20 +79,21 @@ the pairs need not give a model of the triple.
 |---|---:|
 | Excluded by a pair | 3,592 |
 | Excluded with every pair allowed | 83 |
-| Witnessed in Lean | 17,321 |
+| Witnessed in Lean | 17,333 |
 | Ordinary model arguments | 0 |
-| Drafts checked by a second reader | 117 |
+| Drafts checked by a second reader | 114 |
 | Drafts awaiting a second reading | 87 |
 | Unwitnessed, with at least one unwitnessed pair | 1,317 |
-| Unwitnessed, with every pair witnessed | 883 |
+| Unwitnessed, with every pair witnessed | 874 |
 
-The last line is where to look for questions specific to triples. In 760
-of these cases all three pairs have Lean witnesses. Restricting the 883
+The last line is where to look for questions specific to triples. In 751
+of these cases all three pairs have Lean witnesses. Restricting the 874
 to the fourteen further properties leaves 310. Many triples are witnessed by the
 [node constructions](universe-principles/clopen-cones.md) and the models for
 [signed triples](universe-principles/signed-triples.md).
 
-**Joint proofs in Lean.** The [two chain constructions](topological-models/handoff.md#point-families-under-ch)
+**Joint proofs in Lean.** A [common relation](topological-models/free-branches.md)
+gives $K,L,X$ in one model. The [two chain constructions](topological-models/handoff.md#point-families-under-ch)
 give $N,I$ and $A,B,I$ respectively. The [terminal path model](topological-models/terminal-paths.md)
 gives $A,¬N$ together with $B,I,O$ under CH. This also refutes $O ∧ B ⇒ N$.
 [Completing the path space](topological-models/higher-paths.md) in a model
@@ -496,7 +497,7 @@ the first level of evidence available. The triple CSV gives the number of
 full assignments, a witness and evidence for each pair. At a given level
 the search prefers witnesses without a recorded large cardinal assumption.
 The `large_cardinal` field gives the hypothesis for the selected construction.
-Among the Lean results only $¬O,A$ and 59 triples still require
+Among the Lean results only $¬O,A$ and 52 triples still require
 a supercompact cardinal. The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
 gives $¬O,B$ without that assumption. The
 [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
@@ -505,7 +506,7 @@ same information for the pairs in `ab_large_cardinal`, `ac_large_cardinal`
 and `bc_large_cardinal`. Use
 `--triple-gaps` for just the allowed, unwitnessed triples. Add `--further`
 to restrict the letters while still counting completions on all 27.
-To reproduce the 883 cases, keep the gap entries in which none of
+To reproduce the 874 cases, keep the gap entries in which none of
 `ab`, `ac` and `bc` says `undetermined`.
 
 ```sh
@@ -518,8 +519,8 @@ uv run python -m topology_by_example.universes implications --triple-gaps > work
 uv run python -m topology_by_example.universes count --level lean --assume 'S2, ~P2'
 ```
 
-The Lean level uses 101 exact profiles and 1,075 [joint records](universe-theorems.yaml).
-These 1,176 records overlap. The [catalogue checker](../../docs/verification.md)
+The Lean level uses 101 exact profiles and 1,076 [joint records](universe-theorems.yaml).
+These 1,177 records overlap. The [catalogue checker](../../docs/verification.md)
 checks the statements of the profile theorems, interpretations, rules and joint
 model witnesses against the compiled declarations. Propositional deduction on
 these inputs is external. A counterexample needs all the requested signs from
@@ -527,8 +528,8 @@ a single model. Consistency conclusions retain the hypotheses of the constructio
 including large cardinals where used.
 
 The ordinary level adds the ordinary arguments and supplementary values recorded
-for named models, bringing the total to 1,213 records. The two draft levels
-bring it to 1,902 and 1,986 respectively. All are kept separate from
+for named models, bringing the total to 1,214 records. The two draft levels
+bring it to 1,903 and 1,987 respectively. All are kept separate from
 the single-theorem results.
 
 Some of the witnesses are joint theorems about several principles. The
