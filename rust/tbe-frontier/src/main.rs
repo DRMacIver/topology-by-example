@@ -465,16 +465,17 @@ fn run() -> Result<(), String> {
             }
             let index = tbe_query_core::kb::KbIndex::build(kb);
             let bank = tbe_frontier::ops::OperatorBank::build(&index, &pool, &[]);
-            let outputs = tbe_frontier::screen::sweep_operators(
-                &pool,
-                &bank,
-                None,
-                &mut batches
-                    .values_mut()
-                    .map(|(_, batch)| &mut batch.queries)
-                    .collect::<Vec<_>>(),
-            );
-            eprintln!("sweep-mined: {outputs} distinct operator outputs");
+            let mut queries = batches
+                .values_mut()
+                .map(|(_, batch)| &mut batch.queries)
+                .collect::<Vec<_>>();
+            if has_flag(rest, "--stream") {
+                let n = tbe_frontier::screen::stream_operators(&pool, &bank, &mut queries);
+                eprintln!("sweep-mined: {n} operator outputs including repeats across blocks");
+            } else {
+                let n = tbe_frontier::screen::sweep_operators(&pool, &bank, None, &mut queries);
+                eprintln!("sweep-mined: {n} distinct operator outputs");
+            }
             for (dest, (before, mut batch)) in batches {
                 batch.by_arity.clear();
                 for q in &batch.queries {

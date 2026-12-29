@@ -747,20 +747,22 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
              f"{mined_p},{remine}", "--out-dir", unhit]
     assert "0 distinct operator outputs" in run(*sweep)
     assert "refusing to overwrite" in run(*sweep, fail=True)
-    shared = tmp_path / "shared"
-    shared.mkdir()
-    (shared / "kb.json").write_bytes(kb_p.read_bytes())
-    (shared / "pool.bin").write_bytes(pool_p.read_bytes())
     batches = [("combined.bin", "unhit", mined_p), ("wide.bin", "unhit-wide", remine),
                ("plus.bin", "unhit-plus", mined_p), ("balance.bin", "unhit-balance", remine)]
-    for name, _, source in batches:
-        (shared / name).write_bytes(source.read_bytes())
-    cmd = ["bash", "notes/frontier-questions/search.sh", shared, "sweep-all"]
-    subprocess.run(cmd, cwd=REPO_ROOT, check=True)
-    again = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
-    assert again.returncode == 1 and "Refusing to overwrite" in again.stderr
-    for name, directory, source in batches:
-        assert (shared / directory / name).read_bytes() == (unhit / source.name).read_bytes()
+    for stage in ("sweep-all", "sweep-stream"):
+        shared = tmp_path / stage
+        shared.mkdir()
+        (shared / "kb.json").write_bytes(kb_p.read_bytes())
+        (shared / "pool.bin").write_bytes(pool_p.read_bytes())
+        for name, _, source in batches:
+            (shared / name).write_bytes(source.read_bytes())
+        cmd = ["bash", "notes/frontier-questions/search.sh", shared, stage]
+        result = subprocess.run(cmd, cwd=REPO_ROOT, check=True, capture_output=True, text=True)
+        assert ("including repeats across blocks" in result.stderr) == (stage == "sweep-stream")
+        again = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
+        assert again.returncode == 1 and "Refusing to overwrite" in again.stderr
+        for name, directory, source in batches:
+            assert (shared / directory / name).read_bytes() == (unhit / source.name).read_bytes()
     for original in (mined_p, remine):
         before, after = tmp_path / "before.bin", tmp_path / "after.bin"
         for source, dest in ((original, before), (unhit / original.name, after)):

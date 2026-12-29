@@ -238,12 +238,14 @@ enum OpProgram {
 }
 
 /// Apply each unary operator to the pool and each binary operator to pairs of
-/// named profiles. The results are independent of the candidate queries.
-fn operator_outputs(
+/// named profiles. Deliver one set per unary operator or binary left input.
+/// Collect only a limited number of parallel results before passing them on.
+fn visit_operator_outputs(
     pool: &BuiltPool,
     op_bank: &OperatorBank,
     max_binary_named_pairs: Option<usize>,
-) -> FxHashSet<LitBits> {
+    mut consume: impl FnMut(FxHashSet<LitBits>) -> usize,
+) {
     let t0 = std::time::Instant::now();
     let named_indices: Vec<usize> = pool
         .profiles
@@ -252,44 +254,42 @@ fn operator_outputs(
         .filter_map(|(i, p)| p.is_named.then_some(i))
         .collect();
 
-    // Unary sweep over all profiles (deduped by input signature, zero-alloc scratch).
-    let unary_outputs: Vec<FxHashSet<LitBits>> = op_bank
-        .ops
-        .iter()
-        .filter(|op| op.arity == 1)
-        .collect::<Vec<_>>()
-        .into_par_iter()
-        .map_init(
-            || op_bank.new_scratch(),
-            |scratch, op| {
-                let mut seen_in: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
-                let mut outs: FxHashSet<LitBits> = FxHashSet::default();
-                for prof in &pool.profiles {
-                    let proj = op.project(&prof.bits, 1);
-                    let cm = prof.cond_bits & op.cond_masks[1];
-                    if !seen_in.insert((proj, cm)) {
-                        continue;
+    let mut count = 0;
+    let unary: Vec<_> = op_bank.ops.iter().filter(|op| op.arity == 1).collect();
+    for group in unary.chunks(8) {
+        let unary_outputs: Vec<FxHashSet<LitBits>> = group
+            .par_iter()
+            .map_init(
+                || op_bank.new_scratch(),
+                |scratch, op| {
+                    let mut seen_in: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
+                    let mut outs: FxHashSet<LitBits> = FxHashSet::default();
+                    for prof in &pool.profiles {
+                        let proj = op.project(&prof.bits, 1);
+                        let cm = prof.cond_bits & op.cond_masks[1];
+                        if !seen_in.insert((proj, cm)) {
+                            continue;
+                        }
+                        if op_bank
+                            .forward_unit_into(op, &prof.bits, prof.cond_bits, None, 0, scratch)
+                            .is_some()
+                        {
+                            outs.insert(scratch.out.clone());
+                        }
                     }
-                    if op_bank
-                        .forward_unit_into(op, &prof.bits, prof.cond_bits, None, 0, scratch)
-                        .is_some()
-                    {
-                        outs.insert(scratch.out.clone());
-                    }
-                }
-                outs
-            },
-        )
-        .collect();
+                    outs
+                },
+            )
+            .collect();
+        for part in unary_outputs {
+            count = consume(part);
+        }
+    }
 
     // Profiles are ordered by coverage. Without a cap we visit every distinct pair of inputs.
     let per_side_cap = max_binary_named_pairs
         .map(|cap| ((cap as f64).sqrt() as usize).max(64))
         .unwrap_or(named_indices.len());
-    let mut all_outputs: FxHashSet<LitBits> = FxHashSet::default();
-    for s in unary_outputs {
-        all_outputs.extend(s);
-    }
     for op in op_bank.ops.iter().filter(|op| op.arity == 2) {
         let mut sigs1: FxHashSet<(Vec<u64>, u64)> = FxHashSet::default();
         let mut reps1: Vec<usize> = Vec::new();
@@ -340,19 +340,30 @@ fn operator_outputs(
                     },
                 )
                 .collect();
-            for s in partial_outs {
-                all_outputs.extend(s);
+            for part in partial_outs {
+                count = consume(part);
             }
         }
         eprintln!(
-            "  [operators] {}: {} x {} inputs, {} distinct outputs so far ({:.1}s)",
+            "  [operators] {}: {} x {} inputs, {count} outputs so far ({:.1}s)",
             op.id,
             reps1.len(),
             reps2.len(),
-            all_outputs.len(),
             t0.elapsed().as_secs_f64()
         );
     }
+}
+
+fn operator_outputs(
+    pool: &BuiltPool,
+    op_bank: &OperatorBank,
+    max_binary_named_pairs: Option<usize>,
+) -> FxHashSet<LitBits> {
+    let mut all_outputs = FxHashSet::default();
+    visit_operator_outputs(pool, op_bank, max_binary_named_pairs, |part| {
+        all_outputs.extend(part);
+        all_outputs.len()
+    });
     all_outputs
 }
 
@@ -382,6 +393,41 @@ pub fn sweep_operators(
 // At 394 predicates this bounds the extra column matrix to about 6 MiB,
 // even when there are millions of distinct images in the set.
 const OUTPUT_BLOCK: usize = 65_536;
+
+/// Sweep all named pairs without keeping a global set of images. Repeated
+/// witnesses across blocks can affect the count, but never the survivors.
+pub fn stream_operators(
+    pool: &BuiltPool,
+    op_bank: &OperatorBank,
+    batches: &mut [&mut Vec<Vec<u16>>],
+) -> usize {
+    stream_with_limit(pool, op_bank, batches, OUTPUT_BLOCK)
+}
+
+fn stream_with_limit(
+    pool: &BuiltPool,
+    op_bank: &OperatorBank,
+    batches: &mut [&mut Vec<Vec<u16>>],
+    limit: usize,
+) -> usize {
+    let n_lits = 2 * pool.prop_ids.len();
+    let mut pending = FxHashSet::default();
+    let mut count = 0;
+    visit_operator_outputs(pool, op_bank, None, |part| {
+        for image in part {
+            if pending.insert(image) {
+                count += 1;
+                if pending.len() == limit {
+                    filter_output_blocks(n_lits, pending.iter(), batches);
+                    pending.clear();
+                }
+            }
+        }
+        count
+    });
+    filter_output_blocks(n_lits, pending.iter(), batches);
+    count
+}
 
 fn filter_output_blocks<'a>(
     n_lits: usize,
@@ -1359,6 +1405,31 @@ mod tests {
         assert_eq!(n, images.n_profiles);
         assert_eq!(batch, vec![vec![0, 2], vec![4, 7]]);
         assert!(second.is_empty());
+        for limit in [1, 2, 3, OUTPUT_BLOCK] {
+            let mut a = vec![vec![0, 2], vec![4, 6], vec![4, 7]];
+            let mut b = vec![vec![4, 6]];
+            let count = stream_with_limit(&pool, &bank, &mut [&mut a, &mut b], limit);
+            assert!(count >= n);
+            assert_eq!(a, batch);
+            assert_eq!(b, second);
+        }
+    }
+
+    #[test]
+    fn streaming_repeated_unary_images_changes_only_the_count() {
+        let mut kb = quotient_test_kb();
+        kb.implications.clear();
+        let pool = build_pool(&kb, None, None, false).unwrap();
+        let mut bank = OperatorBank::build(&KbIndex::build(kb), &pool, &[]);
+        // Generate the same images again, even across parallel groups.
+        bank.ops = vec![bank.ops[0].clone(); 11];
+        let mut full = vec![vec![0, 2], vec![4, 6], vec![4, 7]];
+        let mut streamed = full.clone();
+        let unique = sweep_operators(&pool, &bank, None, &mut [&mut full]);
+        let total = stream_with_limit(&pool, &bank, &mut [&mut streamed], 1);
+        assert_eq!(total, 11 * unique);
+        assert_eq!(full, vec![vec![0, 2], vec![4, 7]]);
+        assert_eq!(streamed, full);
     }
 
     #[test]

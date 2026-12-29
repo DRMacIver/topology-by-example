@@ -164,6 +164,15 @@ need not come from an actual topological space.
 
 ## Checking diversity and later library changes
 
+The `sweep-all` stage of [the search](search.sh) collects distinct
+operator outputs from the whole sweep. For a lower memory peak, use
+`sweep-stream` in its place. This runs `sweep-mined --stream` on the
+same inputs. It discards each block of 65,536 images after checking
+every remaining question against it. A question survives exactly when
+it survives every block, so the same file hashes apply. The streaming
+count includes images that recur in later blocks. Use `sweep-all` for
+a count of distinct images.
+
 The search uses `--no-any-1miss` so every profile witnessing a
 one-condition deletion explicitly contradicts the omitted condition.
 Keep both coverage checks in a replay. The initial filter

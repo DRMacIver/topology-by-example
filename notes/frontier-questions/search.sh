@@ -12,6 +12,7 @@
 #   plus-mine plus-rank plus-combine balance-mine balance-rank balance-combine
 #   sweep-all shortlist wide-shortlist plus-shortlist balance-shortlist
 #   screen wide-screen plus-screen balance-screen merge dag
+# Substitute sweep-stream for sweep-all to discard images after each block.
 set -euo pipefail
 
 work=${1:?usage: bash notes/frontier-questions/search.sh WORK STAGE...}
@@ -92,7 +93,7 @@ for stage in "$@"; do
             "$bin" sweep-mined "${inputs[@]}" --mined "$work/combined.bin" \
                 --out-dir "$work/unhit"
             ;;
-        sweep-all)
+        sweep-all|sweep-stream)
             # The anchor lists are fixed. We can combine the inputs before
             # any sweep, including when replaying just the first three.
             extras=(wide plus)
@@ -109,7 +110,11 @@ for stage in "$@"; do
                     exit 1
                 fi
             done
-            "$bin" sweep-mined "${inputs[@]}" \
+            mode=()
+            if [[ $stage == sweep-stream ]]; then
+                mode+=(--stream)
+            fi
+            "$bin" sweep-mined "${inputs[@]}" "${mode[@]}" \
                 --mined "$batches" \
                 --out-dir "$work/unhit"
             for label in "${extras[@]}"; do
