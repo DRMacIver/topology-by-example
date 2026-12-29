@@ -32,7 +32,7 @@ open TransitiveModel Elementary
 variable {M : CTM.{u}} {B : Book M} {α R T : ZFSet.{u}} {G : Set ZFSet.{u}}
 
 /-- The family is available in every extension containing the first step. -/
-theorem Start.exists_family (ht : Start M R T) (hS : Stages B R T)
+theorem Start.exists_family {T' : ZFSet.{u}} (ht : Start M R T) (hS : Stages B R T')
     (hα : B.Index α) (hpos : ∅ ∈ α) (hG : IsGeneric (B.poset hα) G) :
     ∃ U, FamilyIn T (genericSet (B.poset hα) G) (aleph1In M.carrier) U (M.extend _ hG).carrier := by
   have h₀ : (∅ : ZFSet.{u}) ∈ aleph2In M.carrier := B.index_subset hα hpos
