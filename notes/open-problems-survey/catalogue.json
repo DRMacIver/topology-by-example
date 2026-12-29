@@ -66531,8 +66531,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 14(a), p. 28",
-      "axioms_or_forcing_note": "ZFC problem; negative for non-regular Hausdorff spaces (Bonnett) and for non-locally-compact metric domains (Davis-Gruenhage-Nyikos).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(a), p. 28).",
+      "axioms_or_forcing_note": "ZFC. The source records negative answers for Hausdorff spaces that need not be regular (Bonnett) and for metric domains that need not be locally compact (Davis-Gruenhage-Nyikos).",
+      "status_notes": "Settled negatively in ZFC; see the solution record. A zero-dimensional Hausdorff quotient of a locally compact metrizable space, with fibres of at most two points, has a closed set which is not a G_δ. The same space answers TBE-OP-3075. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(a), p. 28).",
       "rank": 2234,
       "id": "TBE-OP-2234"
     },
@@ -66559,7 +66559,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 14(b), p. 28",
       "axioms_or_forcing_note": "ZFC problem related to Michael's G_delta-point problem for symmetric spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(b), p. 28).",
+      "status_notes": "Settled positively in ZFC; see the solution record. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(b), p. 28).",
       "rank": 2235,
       "id": "TBE-OP-2235"
     },
@@ -90228,8 +90228,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 14(c), p. 28",
-      "axioms_or_forcing_note": "ZFC covering problem; negative for Hausdorff non-regular spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(c), p. 28).",
+      "axioms_or_forcing_note": "ZFC. The source records a negative answer for Hausdorff spaces that need not be regular (Bonnett).",
+      "status_notes": "Settled negatively in ZFC; see the solution record. The quotient in TBE-OP-2234 is not subparacompact, so it is not a σ-space either. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(c), p. 28).",
       "rank": 3075,
       "id": "TBE-OP-3075"
     },
