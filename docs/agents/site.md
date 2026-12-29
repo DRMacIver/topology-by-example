@@ -432,9 +432,25 @@ profiler active in the parent makes the children fail).
 minute (measured 2026-12-19: load 5 s, model 21 s, render 31 s, check 2 s); making the views of
 the space, theorem and property pages (the model's last work) is most of what remains of rendering.
 
-**Memory.** Building the `Site` for the real content takes about 2.3 GB (measured 2026-12-19), and
-each spawned render worker holds a copy. What keeps it there:
+**Memory.** Building the `Site` for the real content takes about 3.1 GB, a whole build peaks at about
+6 GB over all its processes, and so do the tests of the published site (`tests/test_site_data.py`; all
+measured 2026-12-29, as proportional set size: each shared page counted once). A forked process shares the
+model until it, or the parent, reads it: reading a Python object counts a reference, which copies its
+memory page. So a process that reads much of the model costs 1 to 2 GB while it lives, and a spawned
+one holds a whole copy. What keeps it there:
 
+- *A forked process ends as soon as its work is done.* It leaves its result in a temporary file, not in
+  a pipe where it would wait, with all its memory, for the parent to read (`build._aside`,
+  `parallel.render_pages`). The grid's data is written by a process of its own (`Site.write_data`
+  with `apart`), and each check of the published site's tests runs in a fresh one (`tests/forked.py`,
+  `run_pool` with `fresh`).
+- *Freed memory goes back to the system.* `parallel.return_freed_memory` after the model, after each
+  native page group and after rendering: what the native threads free otherwise stays with the process.
+- *Native page groups are prepared one ahead*, not all at once, while other processes render the rest
+  (`native.start_native_pages`).
+- *Examples keep what pages show.* The native table holds the first `THEOREM_LIMIT` examples of a study
+  that use a theorem, and their number; an example's own theorems are numbers of a shared list of
+  names (`build.TheoremIds`).
 - *Derived-value caches are shared between the content views.* `full`, `pub` and `c` are filters
   of one content; where the same rows follow from two of them, the later one takes the earlier
   one's caches with `Content.share_derived_caches` (rows, grounded clauses and their pool), so

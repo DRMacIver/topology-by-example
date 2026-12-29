@@ -90,8 +90,8 @@ jobs:
       - name: Tests (serial)
         run: uv run pytest -n 0 --durations=30 --ignore=tests/test_site_data.py
 
-      # The strict site build needs over 9 GB. In one process with what the other tests keep,
-      # it ran the 16 GB runner out of memory.
+      # The strict site build needs about 6 GB, over all its processes. In one process with what
+      # the other tests keep, it could run the 16 GB runner out of memory.
       - name: Tests of the published site
         run: uv run pytest -n 0 --durations=30 tests/test_site_data.py
 

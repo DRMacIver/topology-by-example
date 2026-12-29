@@ -21,6 +21,7 @@ from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
 from topology_by_example.site.hierarchy import implication_of
 from topology_by_example.site.jscheck import decide_in_node, node
+from topology_by_example.site.parallel import return_freed_memory
 from topology_by_example.slices import (Witness, decide, pretty, row_str)
 
 SPARSE_STUDY = "connectedness-separation-covering"
@@ -106,6 +107,19 @@ def _release_built(result, real_content=None) -> None:
             for row in real_content._rows.values():
                 if "_native" in row.__dict__:
                     row.__dict__.pop("derivations", None)
+
+
+#: the pages whose links (``PageScan.links``) a test of this module reads
+_LINKS_READ = ("implications/", "properties/")
+
+
+def _release_links(site) -> None:
+    """Drop the links of the other pages' scans, some 300 MB that only the build's own check of
+    its output read (None, so that a test that comes to need them fails)."""
+    for path, scan in site.scans.items():
+        if not path.startswith(_LINKS_READ):
+            scan.links = None
+    return_freed_memory()
 
 
 @pytest.fixture(scope="module")
@@ -365,8 +379,9 @@ def _assert_parallel_check(results: dict[str, str] | None, name: str, fn) -> Non
 @pytest.fixture(scope="module")
 def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     """Run all independent read-only post-build checks (site checks, native-pages parity,
-    cell-markup parity, and HTML-parser scan parity) through ONE persistent 4-worker fork pool
-    during serial full-module runs."""
+    cell-markup parity, and HTML-parser scan parity) in forked processes, four at a time, during
+    serial full-module runs. Each task has a process of its own, which gives back what it copied
+    of the site's model when it ends (four that stayed held over 1 GB each)."""
     n_workers = min(4, os.process_cpu_count() or 1)
     if (
         n_workers <= 1
@@ -468,7 +483,8 @@ def _parallel_site_checks(request, built, content) -> dict[str, str] | None:
     tasks.append(("bibliography", lambda: _check_bibliography(built)))
     tasks.append(("cardinal_questions", lambda: _check_cardinal_questions(built)))
 
-    raw = dict(zip((name for name, _ in tasks), run_pool([fn for _, fn in tasks], n_workers), strict=True))
+    _release_links(built.site)
+    raw = dict(zip((name for name, _ in tasks), run_pool([fn for _, fn in tasks], n_workers, fresh=True), strict=True))
     out: dict[str, str] = {k: err for k, (err, _) in raw.items() if not k.startswith("__")}
     if nli_keys:
         nli_errs = [raw[k][0] for k in nli_keys if k in raw and raw[k][0]]

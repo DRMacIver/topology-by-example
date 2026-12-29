@@ -11,7 +11,9 @@ template variable, and (after writing) any internal link or anchor that does not
 from __future__ import annotations
 
 import collections
+import collections.abc
 import contextlib
+from array import array
 from concurrent.futures import Future, ThreadPoolExecutor
 import dataclasses
 import functools
@@ -31,7 +33,7 @@ import unicodedata
 import warnings
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Any, Callable, Iterable, Iterator
+from typing import Any, Callable, Iterable, Iterator, Sequence
 from urllib.parse import urlsplit
 
 from jinja2 import BytecodeCache, Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
@@ -681,6 +683,41 @@ class ImpossibleView:
         return self.entry.theorems
 
 
+class TheoremIds(collections.abc.Sequence):
+    """Theorem ids, held as numbers of a list of ids that many of these share: the examples of
+    the real site use thousands of different sets of hundreds of theorems each, tens of millions
+    of ids, which take a quarter of the memory of tuples and are handed from one process to
+    another as bytes."""
+
+    __slots__ = ("_names", "_at")
+
+    def __init__(self, ids: Iterable[str], names: list[str], number: dict[str, int]) -> None:
+        """``names`` and ``number``, each the inverse of the other, gain the ids they lack."""
+        at = []
+        for t in ids:
+            n = number.get(t)
+            if n is None:
+                n = number[t] = len(names)
+                names.append(t)
+            at.append(n)
+        self._names = names
+        self._at = array("H" if len(names) <= 1 << 16 else "I", at)
+
+    def __iter__(self) -> Iterator[str]:
+        return map(self._names.__getitem__, self._at)
+
+    def __len__(self) -> int:
+        return len(self._at)
+
+    def __getitem__(self, k):
+        if isinstance(k, slice):
+            return tuple(self)[k]
+        return self._names[self._at[k]]
+
+    def __repr__(self) -> str:
+        return f"TheoremIds({list(self)!r})"
+
+
 @dataclass
 class OccurringView:
     """A combination that occurs, with the example shown for it: a basic example's own space for
@@ -692,9 +729,9 @@ class OccurringView:
     basic: bool
     kind: str  # witness / expected
     awaiting: list[tuple[str, str]] = field(default_factory=list)
-    #: the theorems used at the example's operator nodes (one tuple shared by the examples that use
-    #: the same theorems)
-    used_theorems: tuple[str, ...] = ()
+    #: the theorems used at the example's operator nodes (one object shared by the examples that
+    #: use the same theorems)
+    used_theorems: Sequence[str] = ()
 
     @property
     def summands(self) -> int:
@@ -1170,7 +1207,7 @@ class Site:
     # ----- computed views
 
     #: what :meth:`_compute_studies` sets
-    _STUDY_STATE = ("rows", "studies", "_theorem_sets", "_results", "_sparse_status")
+    _STUDY_STATE = ("rows", "studies", "_results", "_sparse_status")
 
     def _compute_studies(self, slice_ids: list[str] | None = None) -> None:
         """Decide every study's combinations and make their views. Needs the listed content
@@ -1179,7 +1216,6 @@ class Site:
         full, c, ex = self.full, self.c, self.exclusions
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
-        self._theorem_sets: dict[tuple[str, ...], tuple[str, ...]] = {}
         self._results: dict[str, dict[int, Any]] = {}
         self._sparse_status: dict[str, dict] = {}
         all_digest = all_laws = None  # input_digest(self.all) and its laws, for every sparse study
@@ -1371,13 +1407,11 @@ class Site:
                 results.append((chunk, done[0]))
             self.rows = {}
             self.studies = {}
-            self._theorem_sets = {}
             self._results = {}
             self._sparse_status = {}
             # Merge per-study dicts in deterministic sorted(full.slices) order.
             by_sid_state: dict[str, tuple[dict[str, Any], dict[str, list]]] = {}
             for _, (state, excluded) in results:
-                self._theorem_sets.update(state["_theorem_sets"])
                 for sid in state["rows"]:
                     by_sid_state[sid] = (state, excluded)
             for sid in all_sids:
@@ -2725,7 +2759,7 @@ class Site:
         return [(key, pid, lits) for key, pid, lits, wanted in prepared
                 if all((row[i] == "1") == v for i, v in wanted)]
 
-    def _used_theorems(self, e: Expr) -> tuple[str, ...]:
+    def _used_theorems(self, e: Expr) -> Sequence[str]:
         """The theorems used at a witness's operator nodes, sorted."""
         if isinstance(e, SolutionExpression):
             return ()
@@ -2761,9 +2795,7 @@ class Site:
         if native is not None:
             ids = sets.get(native)
             if ids is None:
-                raw_ids = native[1].theorem_ids(native[0])
-                ids = raw_ids if type(raw_ids) is tuple else tuple(raw_ids)
-                ids = sets[native] = self._theorem_sets.setdefault(ids, ids)
+                ids = sets[native] = self._theorem_ids(native[1].theorem_ids(native[0]))
             return ids
         used: set[str] = set()
         for row in rows:
@@ -2773,9 +2805,17 @@ class Site:
         key = frozenset(used)
         ids = sets.get(key)
         if ids is None:
-            ids = tuple(sorted(used))
-            ids = sets[key] = self._theorem_sets.setdefault(ids, ids)
+            ids = sets[key] = self._theorem_ids(sorted(used))
         return ids
+
+    def _theorem_ids(self, ids: Iterable[str]) -> TheoremIds:
+        """``ids``, the same object for the same ids (as the sets of bits of different tables may
+        give)."""
+        table = self._memo_table("theorem_ids")
+        if not table:
+            table.update(names=[], number={}, held={})
+        made = TheoremIds(ids, table["names"], table["number"])
+        return table["held"].setdefault((made._at.typecode, made._at.tobytes()), made)
 
     def listed(self, kind: str, rid: str) -> bool:
         try:
@@ -8471,7 +8511,7 @@ class Site:
             out.append(scan)
         return out
 
-    def start_native_pages(self) -> Callable[[], None]:
+    def start_native_pages(self, one_ahead: bool = False) -> Callable[[], None]:
         """Start rendering, writing and scanning the pages the Rust renderer renders
         (:mod:`.native`), in another thread; what is returned waits for them and records their
         scans."""
@@ -8494,6 +8534,7 @@ class Site:
             include_spaces=include_spaces,
             include_properties=include_properties,
             include_families=include_families,
+            one_ahead=one_ahead,
         )
 
         def finish() -> None:
@@ -8512,7 +8553,7 @@ class Site:
 
     def build_native_pages(self) -> None:
         """Render, write and scan the pages the Rust renderer renders (:mod:`.native`)."""
-        self.start_native_pages()()
+        self.start_native_pages(one_ahead=True)()
 
     def build_pages(self) -> None:
         specs = self.python_page_specs()
@@ -8656,9 +8697,17 @@ class Site:
             shutil.rmtree(self._staging, ignore_errors=True)
             self._staging = None
 
-    def write_data(self) -> None:
+    def write_grid_data(self, script: Callable[[Any], str]) -> None:
+        """Write the grid's data below the staged output, made a script by ``script``."""
+        (self._staging / GRID_DATA).write_text("window.TBX_GRID = " + script(self.grid_client_data()) + ";\n",
+                                               encoding="utf-8")
+
+    def write_data(self, apart: bool = False) -> None:
         """Add everything but the pages to the staged output (once: :meth:`write` does it if the
-        build has not, as the parallel build does while its workers render)."""
+        build has not, as the parallel build does while its workers render). With ``apart``, the
+        grid's data is written by a forked process of its own, waited for: reading a million cells
+        copies hundreds of megabytes that a process shares with its parent, which would otherwise
+        be held to the end."""
         assert self._staging is not None, "prepare_output() comes before write_data()"
         if self._data_written:
             return
@@ -8703,8 +8752,8 @@ class Site:
 
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + script(self.search_index()) + ";\n",
                                         encoding="utf-8")
-        (out / GRID_DATA).write_text("window.TBX_GRID = " + script(self.grid_client_data()) + ";\n",
-                                     encoding="utf-8")
+        if not apart or not _recorded_aside(self.exclusions, lambda: self.write_grid_data(script))():
+            self.write_grid_data(script)
         from ..query_kb import compile_kb_json
 
         (out / QUERY_KB).write_text(
@@ -8981,9 +9030,14 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     function returned waits for it and gives ``(its result,)``; it raises the :class:`SiteError`
     the task raised, and gives None if the process failed in any other way (the caller then runs
     the task itself, which raises what it raised). Whatever the task changes is lost with its
-    process: only the result comes back."""
-    import pickle
+    process: only the result comes back.
 
+    The process leaves its result in a file and ends, with all the memory it has come to hold,
+    whether or not this one waits for it yet (the pipe only says that it has ended)."""
+    import pickle
+    import tempfile
+
+    result = tempfile.TemporaryFile()
     r, w = os.pipe()
     with warnings.catch_warnings():
         # (CPython warns of a fork while other threads run: see parallel.start_method)
@@ -9002,8 +9056,8 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
                 out: tuple = (True, task())
             except SiteError as exc:
                 out = (False, str(exc))
-            with os.fdopen(w, "wb") as f:
-                pickle.dump(out, f, protocol=pickle.HIGHEST_PROTOCOL)
+            pickle.dump(out, result, protocol=pickle.HIGHEST_PROTOCOL)
+            result.flush()
             code = 0
         finally:
             os._exit(code)
@@ -9012,22 +9066,19 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
 
     def finish():
         if not done:
-            chunks: list[bytes] = []
             deadline = time.monotonic() + ASIDE_TIMEOUT
             with os.fdopen(r, "rb", buffering=0) as f:
                 while True:
                     left = deadline - time.monotonic()
                     if left <= 0 or not select.select([f], [], [], left)[0]:
                         os.kill(pid, signal.SIGKILL)  # stuck: the caller does the task itself
-                        chunks = []
                         break
-                    chunk = f.read(1 << 20)
-                    if not chunk:
+                    if not f.read(1):
                         break
-                    chunks.append(chunk)
             _, status = os.waitpid(pid, 0)
-            data = b"".join(chunks)
-            done.append(pickle.loads(data) if status == 0 and data else None)
+            with result:
+                result.seek(0)
+                done.append(pickle.load(result) if status == 0 else None)
         if done[0] is None:
             return None
         ok, value = done[0]
@@ -9038,38 +9089,52 @@ def _aside(task: Callable[[], Any]) -> Callable[[], tuple[Any] | None]:
     return finish
 
 
+def _recorded_aside(ex: Exclusions, task: Callable[[], object]) -> Callable[..., bool]:
+    """Start ``task()``, which writes files, in a forked process (:func:`_aside`). The function
+    returned waits for it, appends to ``ex`` what the task appended (unless called with False),
+    and says whether the process did it."""
+    names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
+
+    def recorded() -> dict[str, list]:
+        before = {name: len(getattr(ex, name)) for name in names}
+        task()
+        return {name: getattr(ex, name)[n:] for name, n in before.items() if len(getattr(ex, name)) > n}
+
+    wait = _aside(recorded)
+
+    def finish(adopt: bool = True) -> bool:
+        done = wait()
+        if done is None:
+            return False
+        if adopt:
+            for name, items in done[0].items():
+                current = getattr(ex, name)
+                current.extend(x for x in items if name != "links" or x not in current)
+        return True
+
+    return finish
+
+
 def _data_aside(site: Site) -> Callable[..., None]:
     """Start :meth:`Site.write_data` in a forked process; the function returned waits for it
     (and that is all it does, called with False: for a build that has failed). What it appended
     to the exclusions is appended then, after what was recorded meanwhile, as if it had run then
     (so :func:`.parallel.render_pages` does with its ``meanwhile``)."""
-    ex = site.exclusions
-    names = [f.name for f in dataclasses.fields(ex) if isinstance(getattr(ex, f.name), list)]
-
-    def task() -> dict[str, list]:
-        before = {name: len(getattr(ex, name)) for name in names}
-        site.write_data()
-        return {name: getattr(ex, name)[n:] for name, n in before.items() if len(getattr(ex, name)) > n}
-
-    wait = _aside(task)
+    wait = _recorded_aside(site.exclusions, lambda: site.write_data(apart=True))
 
     def finish(adopt: bool = True) -> None:
         if not adopt:
             try:
-                wait()
+                wait(False)
             except SiteError:
                 pass
             return
-        done = wait()
-        if done is None:  # the process failed: here it fails with its error
+        if not wait():  # the process failed: here it fails with its error
             if site._staging is not None:
                 shutil.rmtree(site._staging / "static", ignore_errors=True)
             site.write_data()
             return
         site._data_written = True
-        for name, items in done[0].items():
-            current = getattr(ex, name)
-            current.extend(x for x in items if name != "links" or x not in current)
 
     return finish
 
@@ -9208,6 +9273,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         import gc
 
         gc.freeze()
+    parallel.return_freed_memory()  # (before the rendering processes start)
     lap("model")
     try:
         if validated is not None:
@@ -9335,6 +9401,7 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
                     raise
                 if data_done is not None:
                     data_done()
+            parallel.return_freed_memory()
             lap("render")
             with _no_collection():  # (the data files and the link check make objects, no garbage)
                 pages = site.write()

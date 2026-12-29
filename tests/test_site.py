@@ -4,8 +4,10 @@ import base64
 import dataclasses
 import hashlib
 import json
+import os
 import re
 import shutil
+import time
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -2812,3 +2814,49 @@ def _install_parallel_site_tests():
 
 
 _install_parallel_site_tests()
+
+
+def test_theorem_ids_read_as_the_tuple_they_stand_for():
+    """``TheoremIds`` hold numbers of a shared list of names, two bytes each while they fit."""
+    import pickle
+
+    names, number = [], {}
+    first = site_build.TheoremIds(("b", "a"), names, number)
+    second = site_build.TheoremIds(("a", "c", "b"), names, number)
+    assert (tuple(first), tuple(second), names) == (("b", "a"), ("a", "c", "b"), ["b", "a", "c"])
+    assert (len(second), second[1], second[:2], "c" in second, "c" in first) == (3, "c", ("a", "c"), True, False)
+    assert not site_build.TheoremIds((), names, number)
+    assert {"c", "d"}.intersection(second) == {"c"}
+    assert tuple(pickle.loads(pickle.dumps(second))) == tuple(second)
+    many = [f"t{i}" for i in range((1 << 16) + 1)]
+    assert tuple(site_build.TheoremIds(many, [], {})) == tuple(many)
+
+
+@pytest.mark.skipif(not hasattr(os, "fork"), reason="needs fork")
+def test_forked_part_ends_before_its_result_is_read(tmp_path):
+    """A forked part of the build leaves a result of any size and ends, without waiting (with its
+    memory) for the parent to read it."""
+    pid_file = tmp_path / "pid"
+    big = 1 << 20  # (more than a pipe holds)
+
+    def task():
+        pid_file.write_text(str(os.getpid()))
+        return "x" * big
+
+    wait = site_build._aside(task)
+    deadline = time.monotonic() + 30
+    ended = None
+    while ended is None and time.monotonic() < deadline:
+        if pid_file.exists() and pid_file.read_text():
+            # (without reaping it, which is for ``wait``)
+            ended = os.waitid(os.P_PID, int(pid_file.read_text()), os.WEXITED | os.WNOHANG | os.WNOWAIT)
+        time.sleep(0.01)
+    assert ended is not None
+    assert wait() == ("x" * big,)
+
+    def fail():
+        raise SiteError("no such page")
+
+    with pytest.raises(SiteError, match="no such page"):
+        site_build._aside(fail)()
+    assert site_build._aside(lambda: os._exit(3))() is None

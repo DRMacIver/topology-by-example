@@ -357,7 +357,7 @@ def example_table(site: Site) -> Any:
     if table is None:
         host = _ExampleHost(site)
         table = site.__dict__["_example_table"] = (_query.ExampleTable(
-            [(sid, [o.used_theorems for o in st.occurring]) for sid, st in site.studies.items()], host), host)
+            [(sid, map(tuple, [o.used_theorems for o in st.occurring])) for sid, st in site.studies.items()], host), host)
     return table[0]
 
 

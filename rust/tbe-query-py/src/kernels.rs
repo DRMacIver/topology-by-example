@@ -2115,7 +2115,7 @@ fn parsed_module_to_py(
                 let opens_t = if opens.is_empty() {
                     empty_opens.clone()
                 } else {
-                    PyTuple::new(py, &opens)?
+                    PyTuple::new(py, opens.iter())?
                 };
                 items.append((1u8, text, line, ns, opens_t))?;
             }
@@ -2125,7 +2125,7 @@ fn parsed_module_to_py(
                 let opens_t = if d.opens.is_empty() {
                     empty_opens.clone()
                 } else {
-                    PyTuple::new(py, &d.opens)?
+                    PyTuple::new(py, d.opens.iter())?
                 };
                 items.append((
                     2u8,
@@ -2183,7 +2183,7 @@ fn parsed_decl_to_py(
     let opens_t = if d.opens.is_empty() {
         empty_opens.clone()
     } else {
-        PyTuple::new(py, &d.opens)?
+        PyTuple::new(py, d.opens.iter())?
     };
     let is_def = matches!(d.kind.as_str(), "def" | "abbrev" | "opaque");
     let proof_obj: Py<PyAny> = if release && !is_def {
@@ -2242,7 +2242,7 @@ fn parsed_items_to_py(
                 let opens_t = if opens.is_empty() {
                     empty_opens.clone()
                 } else {
-                    PyTuple::new(py, opens)?
+                    PyTuple::new(py, opens.iter())?
                 };
                 items.append((1u8, text.as_str(), *line, ns, opens_t))?;
             }
