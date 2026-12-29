@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.FixedPointSupportedSpace
+public import TopologyByExample.Theorems.IsotopyPasting
 
 /-!
 # Combining isotopies in disjoint regions
@@ -30,22 +31,7 @@ the disjoint supporting regions. -/
 theorem combine {W : ι → Set X} (hd : ∀ i j, i ≠ j → Disjoint (W i) (W j))
     {F : ι → Isotopy X} (hf : ∀ i, F i ∈ supportedIn (W i)) (s : Finset ι) :
     ∃ H : Isotopy X, (∀ t x, (∀ i ∈ s, x ∉ W i) → H.map t x = x) ∧
-      ∀ i ∈ s, ∀ t x, x ∈ W i → H.map t x = (F i).map t x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    exact ⟨.refl X, fun _ _ _ ↦ rfl, fun _ h ↦ (Finset.notMem_empty _ h).elim⟩
-  | @insert i s hi ih =>
-    obtain ⟨H, h₀, h₁⟩ := ih
-    have hd' (j) (hj : j ∈ s) := disjoint_left.mp (hd i j (fun he ↦ hi (he.symm ▸ hj)))
-    refine ⟨(F i).trans H, fun t x hx ↦ ?_, fun j hj t x hx ↦ ?_⟩
-    · change H.map t ((F i).map t x) = x
-      rw [hf i t x (hx _ (Finset.mem_insert_self ..))]
-      exact h₀ t x (fun _ h ↦ hx _ (Finset.mem_insert_of_mem h))
-    · change H.map t ((F i).map t x) = _
-      rcases Finset.mem_insert.mp hj with rfl | hj
-      · exact h₀ t _ (fun j hj ↦ hd' j hj (mapsTo_supportedIn (hf _) t hx))
-      rw [hf i t x fun h ↦ hd' j hj h hx]
-      exact h₁ j hj t x hx
+      ∀ i ∈ s, ∀ t x, x ∈ W i → H.map t x = (F i).map t x :=
+  combine_on hd (F := F) hf s
 
 end TopologyByExample.FixedPointIndex.Isotopy
