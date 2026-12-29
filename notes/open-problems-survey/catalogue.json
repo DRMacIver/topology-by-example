@@ -16222,8 +16222,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 5.2.10, Sec. 5.2, p. 303",
-      "axioms_or_forcing_note": "ZFC (true for tau = aleph_0 by Shkarin; weight aleph_1 is catalogued separately).",
-      "status_notes": "Open in ZFC for arbitrary infinite cardinals tau > aleph_0.",
+      "axioms_or_forcing_note": "Shkarin’s positive cases cover countable weight and uncountable κ with 2^λ ≤ κ for all λ < κ. The case of weight ℵ₁ is TBE-OP-0325.",
+      "status_notes": "GCH gives an affirmative answer at all infinite weights. The ZFC question remains open.",
       "rank": 455,
       "id": "TBE-OP-0455"
     },

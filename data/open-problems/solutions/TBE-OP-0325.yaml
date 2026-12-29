@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0325
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalAbelian.op325
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Prove the positive CH case attributed in the catalogue to Shkarin. Tag each generator of a
+  free abelian group by the restriction of its seminorm to words on that initial segment.
+  The infimum over costs of finite sums preserves the seminorm on each branch, by
+  eliminating other branches at their last shared generator. CH bounds the group size by ℵ₁.
+  Completion realizes each continuous seminorm on a group of weight at most ℵ₁, and the ℵ₁
+  power gives the universal group. Existence in ZFC remains open.
