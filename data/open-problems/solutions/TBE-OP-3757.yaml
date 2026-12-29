@@ -1,18 +1,34 @@
 problem_id: TBE-OP-3757
-resolution: consistent
-side: consistent_not
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterLimits.not_all_gamma
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  The downward closure of any family stable under limits along a free ultrafilter p is
-  stable under ordinary lower limits. Thus a δ-set has the δ_p property for every free p.
-  Under CH there is a δ-set without the γ-property, by the library’s adaptation of a
-  construction of Bardyla, Šupina and Zdomskyy. By Deklan Webster’s theorem for TBE-OP-2635
-  it cannot have the γ_p property for all free p. The positive consistency direction is not
-  settled here.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.UltrafilterLimits.not_all_gamma
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The downward closure of any family stable under limits along a free ultrafilter p is
+      stable under ordinary lower limits. Thus a δ-set has the δ_p property for every free p.
+      Under CH there is a δ-set without the γ-property, by the library’s adaptation of a
+      construction of Bardyla, Šupina and Zdomskyy. By Deklan Webster’s theorem for TBE-OP-2635
+      it cannot have the γ_p property for all free p. The positive consistency direction is not
+      settled here.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.Forcing.BorelPPoint.op3757
+    forcing_declaration: TopologyByExample.Forcing.BorelPPoint.consistent
+    points: 30
+    notes: >-
+      Alternate tower Mathias and Laver forcing to obtain Borel’s conjecture and a P-point for
+      families of size at most ℵ₁. The δₚ property for this ultrafilter forces each subset of
+      size ℵ₁ to have strong measure zero. Therefore the space is countable, so it has γ_q for
+      all free ultrafilters q. This complements the negative result under CH.

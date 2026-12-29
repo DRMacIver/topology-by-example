@@ -84059,8 +84059,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 3.15(i), p. 470",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Under CH a countable precompact Hausdorff Boolean group has α₂ and fails the Ramsey property. The affirmative statement holds in the Laver model, by Dow’s theorem that α₂ implies α₁ there and the Nogura–Shakhmatov theorem that α₁.₅ groups have the Ramsey property (noted by Sakai, 2010). That side is not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
+      "axioms_or_forcing_note": "Fails under CH; holds under the Laver principles.",
+      "status_notes": "Under CH a countable precompact Hausdorff Boolean group has α₂ and fails the Ramsey property. The affirmative statement holds in the Laver model, by Dow’s theorem that α₂ implies α₁ there and the Nogura–Shakhmatov theorem that α₁.₅ groups have the Ramsey property (noted by Sakai, 2010). Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
       "rank": 2856,
       "id": "TBE-OP-2856"
     },
@@ -109318,8 +109318,8 @@
       ],
       "source_id": "tsaban-2003-selection-milestone",
       "locator": "Problem 12.2",
-      "axioms_or_forcing_note": "False under CH. The positive consistency direction remains open here.",
-      "status_notes": "Open in Tsaban (2003). Lean statement corrected on 2026-12-08: the hypothesis encoded delta_p as a strong selection property (for every sequence of omega-covers, a selection that contains each finite set for p-many n), which applied to a constant sequence gives gamma_p, so the statement was trivially true; delta_p now says, as in Tsaban's Section 12.1, that X lies in the closure of every open omega-cover under p-limits. Under CH a δ-set without the γ-property refutes the corrected statement, using Deklan Webster’s theorem for TBE-OP-2635.",
+      "axioms_or_forcing_note": "Fails under CH; holds in an alternating Mathias and Laver iteration.",
+      "status_notes": "Open in Tsaban (2003). Lean statement corrected on 2026-12-08: the hypothesis encoded delta_p as a strong selection property (for every sequence of omega-covers, a selection that contains each finite set for p-many n), which applied to a constant sequence gives gamma_p, so the statement was trivially true; delta_p now says, as in Tsaban's Section 12.1, that X lies in the closure of every open omega-cover under p-limits. Under CH a δ-set without the γ-property refutes the corrected statement, using Deklan Webster’s theorem for TBE-OP-2635. In an alternating Mathias and Laver iteration, Borel’s conjecture holds together with a P-point p for families of size at most ℵ₁. The δₚ hypothesis for this p forces countability, yielding γ_q for every free ultrafilter q.",
       "rank": 3757,
       "id": "TBE-OP-3757"
     },
@@ -114988,8 +114988,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 17 (Shakhmatov), Question 4.4, p. 471",
-      "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Under CH a countable precompact Hausdorff Boolean group has α₂ and fails the Ramsey property. The affirmative statement holds in the Laver model, by Dow’s theorem that α₂ implies α₁ there and the Nogura–Shakhmatov theorem that α₁.₅ groups have the Ramsey property (noted by Sakai, 2010). That side is not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
+      "axioms_or_forcing_note": "Fails under CH; holds under the Laver principles.",
+      "status_notes": "Under CH a countable precompact Hausdorff Boolean group has α₂ and fails the Ramsey property. The affirmative statement holds in the Laver model, by Dow’s theorem that α₂ implies α₁ there and the Nogura–Shakhmatov theorem that α₁.₅ groups have the Ramsey property (noted by Sakai, 2010). Lean statement corrected 2026-12-09 (reported in issue #46): the shared Ramsey property asked only for a monochromatic sequence converging to the point and meeting infinitely many of the given sequences, a property that follows from alpha_2 in every T1 space, so it was not the Nogura-Shakhmatov Ramsey property; it now says that whenever lim_n lim_m x_nm = x there is an infinite I with x_nm -> x as n < m run through I (Tsaban-Zdomskyy, arXiv:1103.4957, Definition 1.3).",
       "rank": 3959,
       "id": "TBE-OP-3965"
     },
