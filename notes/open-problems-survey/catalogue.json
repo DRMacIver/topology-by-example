@@ -10192,8 +10192,8 @@
       ],
       "source_id": "leiderman-morris-2017-separable-quotient-groups",
       "locator": "The Separable Quotient Problem for Topological Groups (2017/2019), Section 1 & Open Problems",
-      "axioms_or_forcing_note": "Positive for compact, locally compact abelian, and sigma-compact locally compact groups (Leiderman-Morris-Tkachenko 2017/2019); general non-sigma-compact non-abelian locally compact case remains open.",
-      "status_notes": "Open in general; distinct from the precompact abelian problems resolved by Xie-Yang (2026). Literature check 2026-12-08: reported resolved (no: for every infinite cardinal mu there is a locally compact group, not totally disconnected, all of whose nontrivial quotients have density at least mu) by D. Peng, arXiv:2211.06831, Appendix, Theorem A.2; not yet formalised here. Since formalised; see the solutions list.",
+      "axioms_or_forcing_note": "Positive for compact, locally compact abelian, and sigma-compact locally compact groups (Leiderman-Morris-Tkachenko 2017/2019); the general locally compact case is false (D. Peng, arXiv:2211.06831, Theorem A.2).",
+      "status_notes": "Refuted in ZFC by D. Peng, arXiv:2211.06831, Appendix, Theorem A.2, and formalised here; see the solutions list. Distinct from the precompact abelian problems resolved by Xie-Yang (2026).",
       "rank": 244,
       "id": "TBE-OP-0244"
     },
@@ -48203,9 +48203,9 @@
         "M. G. Tkachenko"
       ],
       "source_id": "leiderman-morris-2017-separable-quotient-groups",
-      "locator": "The Separable Quotient Problem for Topological Groups (2017/2019)",
-      "axioms_or_forcing_note": "Positive for Lindelof Sigma-groups; open for general Lindelof Hausdorff groups because R-factorizability yields continuous surjections that need not be open quotient maps.",
-      "status_notes": "Open in ZFC.",
+      "locator": "Problem 1.23 (arXiv version), with an added Lindelöf hypothesis",
+      "axioms_or_forcing_note": "ZFC. In arXiv:1707.09546, Proposition 3.2 gives every infinite Lindelöf Σ-group an infinite separable quotient with a countable network. This quotient need not be metrizable: Proposition 3.4 gives a countably infinite precompact abelian group with no nontrivial metrizable quotient.",
+      "status_notes": "Refuted in ZFC. A σ-compact Hausdorff group of elementary shears has a nonconstant path and no nontrivial metrizable quotient. The source answers Problem 1.23 negatively for arbitrary topological groups (Theorem 4.5). The Lindelöf hypothesis is an addition in this catalogue.",
       "rank": 1584,
       "id": "TBE-OP-1584"
     },
