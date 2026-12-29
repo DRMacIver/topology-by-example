@@ -6,7 +6,6 @@ Authors: Evgenii Pavlov, David R. MacIver
 module
 
 import Mathlib.Algebra.Group.TypeTags.Finite
-import Mathlib.Data.Finset.Lattice.Fold
 import Mathlib.Data.Finsupp.Encodable
 import Mathlib.Data.Finsupp.Fintype
 import Mathlib.Data.ZMod.Basic
@@ -14,6 +13,7 @@ import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
 public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Data
+import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.DirectSum
 import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Tree
 
 /-!
@@ -25,9 +25,9 @@ The colouring can exclude the second possibility.
 
 The graph and the classification of its automorphisms are adapted from Evgenii Pavlov's
 `HomeomorphismProfilesPart03` and `HomeomorphismProfilesPart04`, written by
-Antigravity (Google's Gemini 4 Neon) working under their direction. The arguments for
-translation and for excluding inversion were replaced by shared lemmas when the two copies
-were merged.
+Antigravity (Google's Gemini 4 Neon) working under their direction. The
+arguments for translation, for connectedness and for excluding inversion were replaced
+by shared lemmas when the two copies were merged.
 
 This file was factored out and revised by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
@@ -839,7 +839,7 @@ private theorem z3G_pow_three (g : Z3G) : g ^ 3 = 1 :=
 
 private theorem z3_central :
     HasCentralTranslates (fun g : Z3G ↦ z3IsGenA (Multiplicative.toAdd g)) ∅ :=
-  of_support_le_two fun _ h ↦ z3IsGenA_support_le_two h
+  of_bounded_support 2 fun _ h ↦ z3IsGenA_support_le_two h
 
 private def z3GraphData : RegularGraphData where
   G := Z3G
@@ -854,21 +854,8 @@ private def z3GraphData : RegularGraphData where
     · exact z3_pair_ne_zero (treeAdj_ne hij) hc h.symm
   gen_inv := fun g hg ↦ by simpa only [toAdd_inv] using z3IsGenA_neg hg
   gen_conj := fun g p ↦ by simp only [inv_mul_cancel_comm]
-  connected := fun P hP x y ↦ by
-    have h0 : ∀ v : Z3A, P (Multiplicative.ofAdd v) ↔ P 1 := by
-      intro v
-      induction v using Finsupp.induction with
-      | zero => rfl
-      | single_add n c u _ hc ih =>
-        have he : z3IsGenA (Multiplicative.toAdd
-            ((Multiplicative.ofAdd u)⁻¹ * Multiplicative.ofAdd (Finsupp.single n c + u))) := by
-          left; refine ⟨n, c, hc, ?_⟩
-          simp only [ofAdd_add, inv_mul_cancel_comm_assoc, toAdd_ofAdd, z3e]
-        exact (hP _ _ he).symm.trans ih
-    have hx : x = Multiplicative.ofAdd (Multiplicative.toAdd x) := (ofAdd_toAdd x).symm
-    have hy : y = Multiplicative.ofAdd (Multiplicative.toAdd y) := (ofAdd_toAdd y).symm
-    rw [hx, hy]
-    exact (h0 _).trans (h0 _).symm
+  connected := connected_of_single (S := fun g : Z3G ↦ z3IsGenA g.toAdd)
+    fun i c hc ↦ Or.inl ⟨i, c, hc, rfl⟩
   Reserved := ∅
   one_not_reserved := Set.notMem_empty _
   avoid_pair := z3_central.avoid_pair
