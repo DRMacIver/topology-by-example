@@ -61,7 +61,7 @@ private theorem stable (hg : IsGeneric (B.poset B.index_top) G)
   simpa only [mix_empty] using he.point_eq h.table.blocks hi ∅
 
 /-- The final extension has an uncountable `Q`-set. -/
-theorem qSet (hsw : c.switch ≠ ∅ → c.switch = insert ∅ ∅)
+theorem qSet (hlists : c.Lists M) (hsw : c.switch ≠ ∅ → c.switch = insert ∅ ∅)
     (hg : IsGeneric (B.poset B.index_top) G) :
     ExistsQSetIn (M.extend _ hg).carrier := by
   have := ext_model B.index_top hg
@@ -73,7 +73,7 @@ theorem qSet (hsw : c.switch ≠ ∅ → c.switch = insert ∅ ∅)
   refine ha.existsQSetIn_of_separating (fun _ h ↦ h) rfl fun S hS _ hs ↦ ?_
   rw [e1] at hs
   obtain ⟨F, hf, γ, hγ, hn⟩ := Avoid.exists_row_name M B.mem B.func hg hS hs
-  obtain ⟨β, hβ, hγβ, ht, ho, hf', hq⟩ := h.late _ hf _ ZFSet.omega_zero _ hγ
+  obtain ⟨β, hβ, hγβ, ht, ho, hf', hq⟩ := hlists _ hf _ ZFSet.omega_zero _ hγ
   have hj := B.index_lt hβ
   have hu := B.subset_of_mem B.index_top hβ
   have hk := res_generic B.index_top hj hu hg

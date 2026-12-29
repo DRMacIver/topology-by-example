@@ -71,8 +71,7 @@ def Special (c : Config.{u}) (α : ZFSet.{u}) :=
 /-- Whether a stage codes a subset or specialises a forest. -/
 def Coding (c : Config.{u}) (O α : ZFSet.{u}) := α ∉ c.D.T ∧ α ∉ O ∧ c.Task α
 
-/-- Requirements on the ground data, including cofinal scheduling for every
-natural number tag. -/
+/-- Requirements on the ground data, independent of the choice of tasks. -/
 structure Valid (c : Config.{u}) (M : CTM.{u}) : Prop where
   ok : c.D.Ok M.carrier
   full : c.D.Full M.carrier
@@ -88,7 +87,10 @@ structure Valid (c : Config.{u}) (M : CTM.{u}) : Prop where
   tags : c.tag ∈ M.carrier
   enabled : c.switch ∈ M.carrier
   domain : c.P = fsDomain M.carrier (aleph2In M.carrier)
-  late : ∀ F ∈ fsNicePreorders M.carrier, ∀ t ∈ ZFSet.omega, ∀ α ∈ aleph2In M.carrier,
+
+/-- Each nice name is presented cofinally often at every tag. -/
+def Lists (c : Config.{u}) (M : CTM.{u}) : Prop :=
+  ∀ F ∈ fsNicePreorders M.carrier, ∀ t ∈ ZFSet.omega, ∀ α ∈ aleph2In M.carrier,
     ∃ β ∈ aleph2In M.carrier, α ∈ β ∧ β ∉ c.D.T ∧ β ∉ aleph1In M.carrier ∧
       c.proposal β = F ∧ apply c.tag (ZFSet.sUnion β) = t
 

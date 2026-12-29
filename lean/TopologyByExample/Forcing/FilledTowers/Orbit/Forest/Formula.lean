@@ -39,7 +39,11 @@ theorem uniform_assign : Uniform.{u} fun _ _ ρ ↦
   uform_auto [uniform_mark, uniform_below]
 
 private theorem uniform_active : Uniform.{u} fun V _ ρ ↦ Active V (ρ 0) (ρ 1) (ρ 2) := by
-  have hu := Uniform.of_pure (PnRows.pureFormula_isSouslinOrder.{u} 0 1)
+  have hu : Uniform.{u} fun V _ ρ ↦ CoherentTree.IndexTree V (ρ 0) (ρ 1) := by
+    have h := Uniform.of_pure (CoherentTree.IndexTree.pureFormula.{u} 1 2 0)
+    exact (Uniform.subst (F := fun _ _ ↦ ZFSet.omega) (fun _ _ ↦ omega_mem)
+      (Uniform.of_pure (PureDelta0.isOmega 0).toPureFormula) h).of_iff
+      fun _ _ _ _ ↦ ⟨(· rfl), fun h _ ↦ h⟩
   unfold Active Admissible
   uform_auto [hu]
 
