@@ -166068,7 +166068,7 @@
       "source_id": "Topology by Example 2",
       "locator": "Compact Hausdorff Spaces, Open Problems and Their Mathematical Lineage, profile 0011000000000000010000000001",
       "axioms_or_forcing_note": "CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum.",
-      "status_notes": "Independent of ZFC. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. After adding ℵ₂ Cohen reals over L, the interval branch tree admits slowly varying labels with no convergent subsequence. Their graph closure has connected remainder. Gluing the labelled resolution using the preserved club guesses yields a completely normal connected compactum of size at most the continuum with uncountable tightness, uncountable cellularity and no nontrivial convergent sequence.",
+      "status_notes": "Independent of ZFC. CH forces sequential compactness for compact Hausdorff spaces of size at most the continuum. After adding ℵ₂ Cohen reals over L, the interval branch tree admits slowly varying labels with no convergent subsequence. Their graph closure has connected remainder. Gluing the labelled resolution using the preserved club guesses yields a completely normal connected compactum of size at most the continuum with uncountable tightness, uncountable cellularity and no nontrivial convergent sequence. The listed conditions isolate one of the 598 candidate profiles. Literature search: checked the exclusion and problem chapters of Compact Hausdorff Spaces only. No claim of novelty.",
       "rank": 5810,
       "id": "TBE-OP-5857",
       "difficulty": "D4"
