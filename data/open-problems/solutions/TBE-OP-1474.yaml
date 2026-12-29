@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1474
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactTests.op1474
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH, prescribe the initial segments in a generic binary family on ω₁. Its transpose
+  is a nonseparable Fréchet–Urysohn space in a Σ-product. Every uncountable subspace has a
+  point of condensation. A nonmetrizable compact subset of a subspace function space would
+  supply pairs agreeing on longer and longer initial segments but separated at later points.
+  Two Δ-system thinnings, the generic finite patterns and compactness would separate a point
+  of condensation from all the remaining points in an uncountable subspace. The ZFC question
+  stays open.

@@ -45101,8 +45101,8 @@
       ],
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.10.5, p. 462",
-      "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1998b).",
+      "axioms_or_forcing_note": "The consistency proof assumes the continuum hypothesis.",
+      "status_notes": "Affirmative under CH. Existence in ZFC remains open. Published in Arhangel'skii (1998b).",
       "rank": 1474,
       "id": "TBE-OP-1474"
     },
