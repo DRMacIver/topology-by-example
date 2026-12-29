@@ -2530,3 +2530,11 @@
   theirs: some property has no pi-base cross-id
   note: Star-compactness, star-Lindelöfness, T₁/₂, quasi-regularity and
     feeble compactness have no recorded π-Base cross-id here.
+- slice: isolated-points-and-real-images
+  source: pi-base
+  kind: columns
+  subject: isolated-points-and-real-images
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: Among others, the number of clopen sets and the projective Rothberger
+    property have no recorded π-Base cross-id here.

@@ -3955,6 +3955,8 @@ public import TopologyByExample.Slices.Sparse
 public import TopologyByExample.Slices.SparseBounds
 public import TopologyByExample.Slices.SparseDecision
 public import TopologyByExample.Slices.SumSeparation
+public import TopologyByExample.Slices.ClauseBounds
+public import TopologyByExample.Slices.SumGenerators
 public import TopologyByExample.Spaces.AlephOneDeletionToronto
 public import TopologyByExample.Spaces.AmalgamBouquetValues
 public import TopologyByExample.Spaces.AntichainStrataBases

@@ -1,6 +1,6 @@
 ---
 name: "Locally σ-compact"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.LocallySigmaCompactSpace X
 lean_invariant: TopologyByExample.LocallySigmaCompactSpace.invariant
