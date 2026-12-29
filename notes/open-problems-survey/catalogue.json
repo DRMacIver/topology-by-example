@@ -92382,8 +92382,8 @@
       ],
       "source_id": "qagt-v41n2-p75-tkachuk",
       "locator": "Problem 92, p. 53",
-      "axioms_or_forcing_note": "Stated in ZFC with no extra set-theoretic assumptions.",
-      "status_notes": "Open as of 2026; surveyed in Tkachuk's Cp-theory in 2022, QAGT 41(2) (2023).",
+      "axioms_or_forcing_note": "The question is stated in ZFC. The affirmative answer proved here assumes the continuum hypothesis.",
+      "status_notes": "Yes under the continuum hypothesis, so a counterexample cannot be constructed in ZFC. Whether the answer is yes in ZFC remains open. Asked in Tkachuk, Cp-theory in 2022, QAGT 41(2) (2023), Problem 92.",
       "rank": 3152,
       "id": "TBE-OP-3152"
     },
