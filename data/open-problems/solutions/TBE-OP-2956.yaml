@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2956
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CoherentDecisions.no_decision
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond build a coherent binary colouring of countable initial segments. Each
+  uncountable subset is guessed at a countable limit, with either colour specified by a flag
+  at the least ordinal. Requiring an increasing cofinal subsequence of the guess to avoid
+  the specified colour is compatible with all earlier rows. Thus on each uncountable set
+  neither colour is eventually decided modulo finite sets on all initial segments. This
+  transfers to any order of the specified type, excluding every candidate uniform
+  ultrafilter. The opposite side is known: Todorčević, Partition Problems in Topology,
+  Theorem 8.13 (p. 81), constructs such an ultrafilter from PFA. That half is not
+  formalised here and is unpaid.
