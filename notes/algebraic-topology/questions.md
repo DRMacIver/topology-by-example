@@ -215,6 +215,11 @@ In every dimension it has a
 [fixed-point-free continuous self-map](../../content/theorems/cw-homogeneous-euler-zero-no-fixed-point-property.md).
 For a [differentiable manifold](../../content/theorems/cw-manifold-euler-isotopy.md)
 there is a fixed-point-free homeomorphism isotopic to the identity.
+The same conclusion follows in dimension three from
+[any triangulation](../../content/theorems/triangulated-three-manifold-motion.md).
+What remains for this approach is to construct a triangulation of the
+given topological three-manifold. A homotopy equivalence to a simplicial
+complex does not transport a homeomorphism back to the given space.
 The [outstanding assignments](examples.md) record the scope of the
 remaining case in this library. In another direction,
 even a CW model up to homotopy would leave

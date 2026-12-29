@@ -137,10 +137,13 @@ The [index of unresolved assignments](../../monographs/wip/compact-connected-cw-
 counts each at its first applicable condition. All 22 require
 homogeneity, so the maximal open cell gives manifold charts everywhere.
 Of these, **21** require Euler characteristic zero and HFPP.
-They could only occur in [dimension three](../../content/theorems/cw-homogeneous-homeomorphisms-three.md),
-and even there a [compatible differentiable structure](../../content/theorems/cw-manifold-euler-isotopy.md)
+They could only occur in [dimension three](../../content/theorems/cw-homogeneous-homeomorphisms-three.md).
+A [triangulation](../../content/theorems/triangulated-three-manifold-motion.md)
+or a [compatible differentiable structure](../../content/theorems/cw-manifold-euler-isotopy.md)
 would rule them out. These are the remaining cases of TBE-OP-11643.
-One can start from [finitely many stationary points](../../content/theorems/three-dimensional-stationary-affine.md)
+The [simplicial argument](pl-topology.md) constructs a motion directly from
+a triangulation. Without one, an alternative is to start from
+[finitely many stationary points](../../content/theorems/three-dimensional-stationary-affine.md)
 and [reduce the question](../../content/theorems/three-dimensional-prepared-removal.md)
 to cancelling an opposite pair on a coordinate segment. Its image
 and the segment bound a disk between their common tails. We can
