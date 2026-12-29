@@ -130525,7 +130525,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Gutev, Selections and Hyperspaces, Problem 4.48 (Gutev–Nogura Q8), p. 567",
       "axioms_or_forcing_note": "ZFC question.",
-      "status_notes": "Strengthens weak orderability by demanding preservation of all selection-induced jumps.",
+      "status_notes": "Weak orderability alone was already known (Corollary 4.46 of the source); the question asks in addition that every jump of the selection stay convex. The answer is positive: countably many clopen tests that split no jump give a weaker linear order in which every jump remains adjacent. The proof uses only that the strict rays of the selection are open.",
       "rank": 4510,
       "id": "TBE-OP-4516"
     },
