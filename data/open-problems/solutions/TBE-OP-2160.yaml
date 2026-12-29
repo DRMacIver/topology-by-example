@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2160
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Threshold.of_diamond
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Use n+1 copies of the discrete set of countable ordinals, each with one extra point. The
+  ith point avoids the ith colour classes in coherent colourings of the countable initial
+  segments. ONE wins in power n+1 by forcing distinct diagonal ordinals, because a single
+  row covers them in finitely many colours. In power n, diamond guesses a play answering
+  increasing finite requests for exclusions. Only n colours are used at target coordinates.
+  At the guessed stage recolour all conflicts to an unused colour. Only finitely many
+  changes occur below each earlier stage, and coherence preserves convergence along the
+  play. The ZFC question remains open.
