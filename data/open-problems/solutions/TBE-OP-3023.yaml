@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3023
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EventuallyDifferent.nontrivial_iteration
+points: 60
+notes: >-
+  Equip Baire space with the product of uniform distributions on the first 2ⁿ natural
+  numbers. By Borel–Cantelli a random function agrees infinitely often with any fixed
+  function with probability zero. Thus every member of the specified ideal is null.
+  Resampling one coordinate and applying Fubini shows that each proposed Borel covering set
+  is null. The proof uses the infinitely many agreements in the corrected Lean definition,
+  even though its older docstring mentions a single agreement. No tail-dependence condition
+  is needed.
