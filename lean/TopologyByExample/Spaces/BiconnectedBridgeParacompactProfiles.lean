@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Theorems.BiconnectedBridgeParacompact
 public import TopologyByExample.Theorems.CompactTests
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Paracompactness profiles of ultrafilter bridge trees
@@ -44,11 +45,7 @@ private theorem not_paracompactSpace_omegaOne : ¬ParacompactSpace OmegaOne := f
 private theorem not_paracompactSpace_bingH : ¬ParacompactSpace BingExampleH.Space := fun _ ↦
   BingExampleH.not_metacompactSpace inferInstance
 
-private instance : TotallyDisconnectedSpace (OnePoint OmegaOne) := by
-  let : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop OmegaOne)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  infer_instance
+attribute [local instance 100] OnePointTransfers.totallySeparatedSpace
 
 private instance : TotallyDisconnectedSpace BingExampleH.Space := inferInstance
 
@@ -157,15 +154,6 @@ theorem not_paracompactSpace : ¬ParacompactSpace BingH :=
 end BingH
 
 /-! ### Bridge tree over the Tychonoff plank plus `ω₁` -/
-
-private instance : TotallyDisconnectedSpace (OnePoint OmegaOne × OnePoint ℕ) := by
-  let : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop OmegaOne)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  let : TotallySeparatedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop ℕ)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  infer_instance
 
 /-- The bridge tree over the disjoint sum of the compact Tychonoff plank and `ω₁`. -/
 abbrev PlankOrdinal := BiconnectedBridgeTree ((OnePoint OmegaOne × OnePoint ℕ) ⊕ OmegaOne)

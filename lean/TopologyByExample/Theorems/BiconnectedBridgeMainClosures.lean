@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.SparseTwin016
 public import TopologyByExample.Theorems.TinyBundle025
 import TopologyByExample.Theorems.CompactHausdorffCore
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Main-property closures for ultrafilter bridge trees
@@ -828,14 +829,7 @@ namespace TopologyByExample.BridgeProfiles
 attribute [local instance] TychonoffCorkscrew.scatteredSpace
   DeletedTychonoffCorkscrew.totallySeparatedSpace
 
-private instance : TotallyDisconnectedSpace (OnePoint OmegaOne × OnePoint ℕ) := by
-  let : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop OmegaOne)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  let : TotallySeparatedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop ℕ)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  infer_instance
+attribute [local instance 100] OnePointTransfers.totallySeparatedSpace
 
 private theorem countablyTightSpace_of_firstCountable {X : Type*} [TopologicalSpace X]
     [FirstCountableTopology X] : CountablyTightSpace X :=

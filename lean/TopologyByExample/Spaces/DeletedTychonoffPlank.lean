@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.Paracompactness
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # The deleted Tychonoff plank
@@ -113,14 +114,7 @@ instance : Nontrivial DeletedTychonoffPlank :=
 
 /-- The deleted plank is totally separated, as a subspace of the totally separated plank. -/
 instance totallySeparatedSpace : TotallySeparatedSpace DeletedTychonoffPlank :=
-  have : TotallySeparatedSpace (WithTop OmegaOne) := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallySeparatedSpace (WithTop ℕ) := totallySeparatedSpace_of_wellFoundedLT
-  have : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    totallySeparatedSpace_of_injective (onePointHomeomorphWithTop OmegaOne).continuous
-      (onePointHomeomorphWithTop OmegaOne).injective
-  have : TotallySeparatedSpace (OnePoint ℕ) :=
-    totallySeparatedSpace_of_injective (onePointHomeomorphWithTop ℕ).continuous
-      (onePointHomeomorphWithTop ℕ).injective
+  have := OnePointTransfers.totallySeparatedSpace (Y := OmegaOne)
   totallySeparatedSpace_of_injective continuous_subtypeVal Subtype.val_injective
 
 /-- The deleted plank is weakly locally compact: it is an open subspace of the compact Hausdorff
