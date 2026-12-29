@@ -32,3 +32,7 @@ is refined by a point-finite open cover of $X$.
 ## Motivation
 
 Countable metacompactness asks for point-finite open refinements of countable open covers. It is implied by [metacompactness](../theorems/metacompact-implies-countably-metacompact.md) and by [countable paracompactness](../theorems/countably-paracompact-implies-countably-metacompact.md). For [normal](normal.md) spaces it is [equivalent to countable paracompactness](../theorems/normal-countably-metacompact-implies-countably-paracompact.md). In general it is weaker: the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is countably metacompact but not countably paracompact.
+
+For a [σ-discrete](sigma-discrete.md) space with a
+[σ-locally finite network](sigma-locally-finite-network.md) it holds exactly when
+[every point has compact closure](../theorems/sigma-discrete-network-countable-metacompactness-criterion.md).

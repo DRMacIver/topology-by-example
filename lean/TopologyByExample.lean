@@ -5088,6 +5088,9 @@ public import TopologyByExample.Spaces.FiniteSetWordsCharacter
 public import TopologyByExample.Spaces.LinkedGridRows
 public import TopologyByExample.Spaces.AllSequenceTips
 public import TopologyByExample.Spaces.CantorIntervals
+public import TopologyByExample.Spaces.UltrafilterPairs
+public import TopologyByExample.Spaces.UltrafilterPairExamples
+public import TopologyByExample.Spaces.RationalUltrafilterLevels
 public import TopologyByExample.Spaces.GenericTails
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GoodManifoldPart01
@@ -6185,6 +6188,10 @@ public import TopologyByExample.Theorems.THalfClosedPoints
 public import TopologyByExample.Theorems.StarExtentClosures
 public import TopologyByExample.Theorems.StarDiscreteExpansion
 public import TopologyByExample.Theorems.NormalStars
+public import TopologyByExample.Theorems.CoreCompactCozero
+public import TopologyByExample.Theorems.SigmaCompactCozero
+public import TopologyByExample.Theorems.NetworkPointClosures
+public import TopologyByExample.Theorems.FeebleFiniteNeighbourhoods
 public import TopologyByExample.Theorems.StarHausdorff
 public import TopologyByExample.Theorems.StarSeparated
 public import TopologyByExample.Theorems.StrategicMengerHurewicz
