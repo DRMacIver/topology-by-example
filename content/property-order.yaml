@@ -140,3 +140,13 @@
 - cozero-complemented
 # Sign separation and cardinality
 - cardinality-at-most-c
+# Local networks and π-bases
+- dense-isolated-points
+- locally-ccc
+- locally-lindelof
+- locally-separable
+- sigma-locally-finite-network
+- sigma-locally-finite-pi-base
+- locally-countable-network
+- locally-countable-k-network
+- sigma-locally-finite-k-network

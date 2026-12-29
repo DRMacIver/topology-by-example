@@ -38,9 +38,8 @@ The following command gives 138 candidates at the starting revision,
 of which 47 are witnessed in ZFC in the row index. After the
 neighbourhood implications the same projection has 72 candidates.
 Thus 66 exclusions require no new examples. Of the remaining 25
-assignments without indexed ZFC examples, one has a conditional
-example. The next step is to realise these assignments, including
-that one, by ZFC constructions.
+assignments without indexed ZFC examples, one had a conditional
+example. All 25 now have unconditional constructions.
 
 ```sh
 uv run python -m topology_by_example.rows project --properties dense-isolated-points,locally-ccc,locally-lindelof,locally-separable,countable-pi-character,sigma-locally-finite-network,sigma-locally-finite-pi-base,locally-countable-network,locally-countable-k-network,sigma-locally-finite-k-network
@@ -51,13 +50,42 @@ uv run python -m topology_by_example.rows project --properties dense-isolated-po
 * [Countability on neighbourhoods](parcels/neighbourhoods.md)
 * [Star selections and locally finite families](parcels/stars.md)
 
-The objective is to settle a joint projection. For the upper bound,
+For a joint projection, first establish an upper bound. To do this,
 enter the proved implications and project the full implication theory
 again. For the lower bound, on properties preserved and reflected by
 finite disjoint sums it suffices to maximise the positive requirements
 for each individual failure and to supply a space with every property. A space supplying that failure need only
 satisfy the required positive properties. Unspecified properties cannot
 block a failure supplied by another summand. Check the full resulting
-assignments by replaying the constructions.
+assignments by replaying the constructions. The general criterion is
+[proved for finite families](../../content/theorems/maximal-sets-of-properties-omitting-one.md).
+
+## The ten-property classification
+
+The [study](../../content/slices/local-networks.md) lists thirteen
+implications. Enumerating their models gives exactly the 72
+assignments admitted by the whole theory. Omitting any one admits
+more assignments. The maximal positive sets omitting each property,
+together with the full set, give sixteen distinct requirements.
+Three spaces supply the missing cases.
+
+* [Particular point layers](../../content/spaces/particular-point-layers/index.md)
+  give a separable space without a Lindelöf neighbourhood at the limit.
+* [Finite labels](../../content/spaces/labelled-cones/index.md)
+  give the countable chain condition without local separability.
+* [Columns of refined rationals](../../content/spaces/refined-rational-columns/index.md)
+  have countable neighbourhoods and countable π-character but lack a
+  σ-locally finite π-base. Using a free ultrafilter prevents a compact
+  set from meeting infinitely many columns.
+
+The stored constructions use sixteen individual spaces, 39 sums of two
+and seventeen sums of three. The following checks the thirteen laws on
+their own and the family of sixteen spaces, then compares the full
+projection with all the constructions.
+
+```sh
+uv run pytest tests/test_local_network_study.py
+uv run python -m topology_by_example.study_replay local-networks
+```
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

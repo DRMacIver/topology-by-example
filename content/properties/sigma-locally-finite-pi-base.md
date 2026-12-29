@@ -1,6 +1,6 @@
 ---
 name: 'Has a σ-locally finite $\pi$-base'
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.SigmaLocallyFinitePiBase X)
 lean_invariant: TopologyByExample.SigmaLocallyFinitePiBase.invariant

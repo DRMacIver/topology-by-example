@@ -1,7 +1,7 @@
 ---
 name: Has a σ-locally finite $k$-network
 aliases: []
-role: secondary
+role: main
 cross_ids:
   pi-base: P000118
 lean: TopologyByExample.SigmaLocallyFiniteKNetwork X
