@@ -7350,7 +7350,7 @@
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 6.7, Sec. 6.3, p. 9 (also pearl-2007-open-problems-ii, Ch. 9, Problem 6.7, p. 97)",
       "axioms_or_forcing_note": "Fails under CH or b = d; consistency (e.g. in Miller's model) is a central forcing question.",
-      "status_notes": "Fails under CH and other cardinal assumptions; whether any S_fin- or U_fin-type property in the Scheepers diagram is consistently productive (with Miller's model as a key testbed) is a major theme in selection principles.",
+      "status_notes": "Independent of ZFC: it fails under CH and holds in the Miller model (Zdomskyy, arXiv:1806.10385, Theorem 1.1).",
       "rank": 145,
       "id": "TBE-OP-0145"
     },
@@ -88943,8 +88943,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 2.2, Sec. 3.1, p. 4 (also pearl-2007-open-problems-ii, Ch. 9, Problem 2.2, p. 93)",
-      "axioms_or_forcing_note": "ZFC existence question in Polish topological groups; linked to Borel separation of Hurewicz sets.",
-      "status_notes": "Open in ZFC; a negative answer to the Borel separation problem (Problem 2.3) is closely tied to constructing such a Polish subgroup.",
+      "axioms_or_forcing_note": "Negative in the Miller model (Zdomskyy 2018). The consistency of a positive answer is open.",
+      "status_notes": "Half solved: the negative answer is consistent. Zdomskyy (arXiv:1806.10385, p. 2) derives it from the productivity of the Menger property in the Miller model, and this is formalised here. In ZFC the answer is negative for F_σ and G_δ subgroups (Zdomskyy, arXiv:math/0510162, Proposition 5). It is also negative for his F_σδ subgroup of {0,1}^{ω×ω}, by his Theorem 4 and Peng's theorem that U_fin(O, Γ) implies S_fin(Γ, Ω). The failure of Borel separation (TBE-OP-0395) does not by itself give such a subgroup. Whether a positive answer is consistent remains open.",
       "rank": 3029,
       "id": "TBE-OP-3029"
     },
@@ -137497,8 +137497,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 12.1, Sec. 12, p. 19 (also pearl-2007-open-problems-ii, Ch. 9, Problem 12.1, p. 105)",
-      "axioms_or_forcing_note": "ZFC combinatorial closure question for continuous Baire images of U_fin(O, Ω) sets.",
-      "status_notes": "Open in ZFC; motivated by the combinatorial characterization of U_fin(O, Ω) via dominating families.",
+      "axioms_or_forcing_note": "Positive in the Miller model, by productivity of the Menger property. The consistency of a counterexample is the remaining half.",
+      "status_notes": "Half solved: the positive answer holds in the Miller model, by Zdomskyy's theorem on products of Menger spaces (arXiv:1806.10385, Theorem 1.1) and a coding of the closure by finite powers and a Cantor cube. The remaining half is the consistency of a counterexample. Also posed as Problem 4.3 of Tsaban and Zdomskyy, J. Symbolic Logic 73 (2008), 1278–1288.",
       "rank": 4759,
       "id": "TBE-OP-4790"
     },
