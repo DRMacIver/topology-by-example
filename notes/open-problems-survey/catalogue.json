@@ -121174,7 +121174,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 4.5(b), p. 11",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; countable counterpart of Arhangel'skii Problem 4.5(a).",
+      "status_notes": "Equivalent in ZFC to TBE-OP-2841. Whether every such countable space is retral remains open.",
       "rank": 4178,
       "id": "TBE-OP-4184"
     },

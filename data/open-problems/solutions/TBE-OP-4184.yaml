@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4184
+resolution: equivalent
+equivalent_to: TBE-OP-2841
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RetralSection.op4184
+points: 60
+notes: >-
+  Both questions ask whether a nonempty countable Tychonoff Mal'tsev space is a retract of a
+  Hausdorff topological group. A continuous section is an embedding whose image is the
+  fixed-point set of the resulting continuous idempotent, hence closed. The existence
+  question remains open as TBE-OP-2841.
