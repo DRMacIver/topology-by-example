@@ -64,6 +64,15 @@ theorem Meets.lower (h : Meets P K q) (hK : Model M.carrier θ K)
   exact hqu.trans ((ZFSet.mem_sep.mp hu).2.resolve_right
     (not_not_intro ⟨r, hr, hrq.trans hqu, hrp⟩))
 
+/-- Every dense set in the model is met on a common condition by
+any two filters through the master condition. -/
+theorem Meets.common (h : Meets P K q) (hG : IsGeneric P G) (hH : IsGeneric P H)
+    (hg : q ∈ G) (hh : q ∈ H) :
+    ∀ D ∈ K, D ⊆ P.P → P.IsDense D → ∃ u ∈ D, u ∈ G ∧ u ∈ H := by
+  intro D hD hs hd
+  obtain ⟨u, hu, hqu⟩ := h D hD hs hd
+  exact ⟨u, hu, hG.upward hg (hs hu) hqu, hH.upward hh (hs hu) hqu⟩
+
 /-- One condition captures a countable trace of the generic filter
 and the corresponding membership decisions. -/
 theorem capture (hp : HasMasters P) (hG : IsGeneric P G) (hK : Model M.carrier θ K)
@@ -75,10 +84,7 @@ theorem capture (hp : HasMasters P) (hG : IsGeneric P G) (hK : Model M.carrier �
   obtain ⟨q, hq, hm⟩ := exists_meets hp hG hK.elem.1 hK.elem.2.1
   refine ⟨q, hq, fun p hk h ↦ hm.lower hK hP hl hk (hG.compat hq h), ?_⟩
   intro H hH hq' τ ht hn x hx
-  have hd (D) (hD : D ∈ K) (hs : D ⊆ P.P) (hv : P.IsDense D) :
-      ∃ u ∈ D, u ∈ H ∧ u ∈ G := by
-    obtain ⟨u, hu, hqu⟩ := hm D hD hs hv
-    exact ⟨u, hu, hH.upward hq' (hs hu) hqu, hG.upward hq (hs hu) hqu⟩
+  have hd := hm.common hH hG hq' hq
   have h := transfer hK hP hl (hK.hered hw) hH hG hd (PureDelta0.mem 0 1)
     [check P.one x, τ] (by simp [hK.check_mem ho hx, ht])
     (by simp [isName_check P.one_mem_P, hn])
