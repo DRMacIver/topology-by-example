@@ -12,6 +12,7 @@ import TopologyByExample.Forcing.FarRelationRows.FreeForm
 import TopologyByExample.Forcing.FarRelationRows.SmallCopy
 import TopologyByExample.Forcing.FormulaMeta.Tactic
 import TopologyByExample.Forcing.FreeHechler.Presentation
+import TopologyByExample.Forcing.LadderRows.Poset
 
 /-!
 # Choosing orders which add free sets
@@ -47,10 +48,12 @@ private theorem uniform_forces : Uniform.{u} fun V _ ρ ↦ Forces V (ρ 0) (ρ 
   obtain ⟨_, hφ, h⟩ := modelFormula_forcedF.{u} uniform_free.{u}.choose 0 1 2
   exact (Uniform.of_pure hφ).of_iff h
 
-private theorem forces_iff {N : CTM.{u}} {P : ForcingPoset N.carrier} (ho : P.one = ∅) :
-    (∀ S ∈ N.carrier, FreePoset.Thin N.carrier S →
-      Forces N.carrier P.P P.le (ZFSet.pair (aleph1In N.carrier) S)) ↔ AddsFree N P := by
-  refine forall₂_congr fun S hS ↦ imp_congr_right fun _ ↦ ?_
+private theorem forces_one_iff {N : CTM.{u}} {P : ForcingPoset N.carrier} (ho : P.one = ∅)
+    {S : ZFSet.{u}} (hS : S ∈ N.carrier) :
+    Forces N.carrier P.P P.le (ZFSet.pair (aleph1In N.carrier) S) ↔
+      ∀ G (hg : IsGeneric P G), ∃ A ∈ (N.extend _ hg).carrier, A ⊆ aleph1In N.carrier ∧
+        IsCofinalAleph1In N.carrier A ∧
+          ∀ α ∈ A, ∀ β ∈ A, α ∈ β → ZFSet.pair α β ∉ S := by
   refine (forcedF_iff (Θ := Free) (θ := uniform_free.{u}.choose)
     (fun V _ ↦ uniform_free.choose_spec V) N P ho (pair_mem aleph1In_mem hS)).trans ?_
   refine forall₂_congr fun G hG ↦ ?_
@@ -60,6 +63,42 @@ private theorem forces_iff {N : CTM.{u}} {P : ForcingPoset N.carrier} (ho : P.on
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
     exact h
   · exact fun h ↦ ⟨_, hsub aleph1In_mem, S, hsub hS, rfl, h⟩
+
+private theorem forces_iff {N : CTM.{u}} {P : ForcingPoset N.carrier} (ho : P.one = ∅) :
+    (∀ S ∈ N.carrier, FreePoset.Thin N.carrier S →
+      Forces N.carrier P.P P.le (ZFSet.pair (aleph1In N.carrier) S)) ↔ AddsFree N P := by
+  exact forall₂_congr fun _ hS ↦ imp_congr_right fun _ ↦ forces_one_iff ho hS
+
+private def Family (V : Set ZFSet.{u}) [TransitiveModel V] (P l D : ZFSet.{u}) : Prop :=
+  PicF V P l ∧ ∀ S ∈ D, Forces V P l (ZFSet.pair (aleph1In V) S)
+
+private theorem uniform_family : Uniform.{u} fun V _ ρ ↦ Family V (ρ 0) (ρ 1) (ρ 2) := by
+  refine .and (.of_pure (pure_picF 0 1)) ?_
+  uform_auto [uniform_forces]
+
+/-- A formula for the second order, with the old family of relations as parameter. -/
+theorem exists_family_formula :
+    ∃ φ : ZFFormula, ∀ (N : CTM.{u}) (P : ForcingPoset N.carrier), P.one = ∅ →
+      ∀ D ∈ N.carrier, Realize N.carrier φ (envCons P.P (envCons P.le fun _ ↦ D)) ↔
+        IsPicIn N.carrier P ∧ ∀ S ∈ D, ∀ G (hg : IsGeneric P G),
+          ∃ A ∈ (N.extend _ hg).carrier, A ⊆ aleph1In N.carrier ∧
+            IsCofinalAleph1In N.carrier A ∧
+              ∀ α ∈ A, ∀ β ∈ A, α ∈ β → ZFSet.pair α β ∉ S := by
+  refine ⟨uniform_family.choose, fun N P ho D hD ↦ ?_⟩
+  refine (uniform_family.choose_spec N.carrier _ (by
+    rintro (_ | _ | i) <;> [exact P.P_mem; exact P.le_mem; exact hD])).trans ?_
+  exact and_congr (picF_iff P) (forall₂_congr fun _ hS ↦ forces_one_iff ho (trans hD hS))
+
+/-- The old thin relations form a set in the ground model. -/
+theorem exists_relations (V : Set ZFSet.{u}) [TransitiveModel V] :
+    ∃ D ∈ V, ∀ S, S ∈ D ↔ FreePoset.Thin V S := by
+  have hw := aleph1In_mem (M := V)
+  have ht : Definable1 V (FreePoset.Thin V) := FreePoset.uniform_thin.definablePred
+  refine ⟨_, sep_mem_of_definable ht (powersetIn_mem (prod_mem hw hw)), fun S ↦ ?_⟩
+  rw [ZFSet.mem_sep, mem_powersetIn (prod_mem hw hw)]
+  refine and_iff_right_of_imp fun h ↦ ⟨h.mem, fun p hp ↦ ?_⟩
+  obtain ⟨x, hx, y, hy, rfl, -⟩ := h.sub p hp
+  exact ZFSet.pair_mem_prod.mpr ⟨hx, hy⟩
 
 private def Stage (V : Set ZFSet.{u}) [TransitiveModel V] (P l : ZFSet.{u}) : Prop :=
   PicF V P l ∧ (CHIn V → ∀ S ∈ V, FreePoset.Thin V S →
