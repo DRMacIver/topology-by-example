@@ -1,0 +1,22 @@
+problem_id: TBE-OP-4383
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op4383
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond resolve a Luzin set of labels in the Cantor set by planes and by single
+  points approached through two distinct directions. Diamond predicts finite evaluation
+  tests on Cₚ(X). Any scalar function escaping a prediction has only countably many
+  exceptional labels, and can be preserved by identifying two directions of equal value on
+  each new exceptional plane. Tests at fresh labels reflect to earlier tests. This gives
+  Lindelöf Cₚ(X). In the square the plane projections form an uncountable closed discrete
+  set. A putative limit would be constant on one fibre and would have all directions as
+  limits near it. Normality fails as well, by counting closures of open sets. There is no
+  continuous surjection from this Lindelöf space onto its non-Lindelöf square. The positive
+  consistency direction remains open.
