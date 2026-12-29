@@ -436,6 +436,25 @@ impl CompiledMineFilter {
     }
 }
 
+/// For a shared prefix, one propagation can rule out many possible last
+/// signs. Every survivor still needs a model or an exact SAT check.
+fn prune_last_signs(
+    sat: &mut SatSolver,
+    n_props: usize,
+    prefix: &[u16],
+    candidates: &mut Vec<u16>,
+) {
+    // With few alternatives the shared pass rarely pays for itself.
+    if candidates.len() < 4 {
+        return;
+    }
+    if let Some(forced) = unit_closure(sat, n_props, prefix) {
+        candidates.retain(|&d| !forced.has(lit_neg(d) as usize));
+    } else {
+        candidates.clear();
+    }
+}
+
 /// Exact helper: enumerate all minimal 3-gaps `(b, c, d)` inside `cols_sub` disjoint from
 /// `fixed_lits` such that `verify_rest(b, c, d)` holds, applying `filter`.
 fn mine_sub_triples<F>(
@@ -509,7 +528,12 @@ where
                     }
                 }
                 let mut q = Vec::with_capacity(fixed_lits.len() + 3);
+                let mut candidates = Vec::new();
                 for (ci, &c) in pair_ok.iter().enumerate() {
+                    q.clear();
+                    q.extend_from_slice(fixed_lits);
+                    q.extend([b as u16, c]);
+                    candidates.clear();
                     let c = c as usize;
                     let cc = cols_sub.col(c);
                     let pc = lit_prop(c as u16);
@@ -537,23 +561,26 @@ where
                         if !verify_rest(b, c, d) {
                             continue;
                         }
-                        q.clear();
-                        q.extend_from_slice(fixed_lits);
-                        q.push(b as u16);
-                        q.push(c as u16);
-                        q.push(d as u16);
-                        q.sort_unstable();
                         sh.raw += 1;
-                        if !filter.passes(cols_full, &q) {
-                            continue;
+                        q.push(d as u16);
+                        if filter.passes(cols_full, &q) {
+                            candidates.push(d as u16);
                         }
-                        sh.zc += 1;
+                        q.pop();
+                    }
+                    sh.zc += candidates.len();
+                    prune_last_signs(sat, n_props, &q, &mut candidates);
+                    for &d in &candidates {
+                        q.push(d);
                         if check_sat_cached(sat, models, n_props, &q) {
                             sh.sat += 1;
-                            if !excl.contains(&q) {
-                                sh.out.push(q.clone());
+                            let mut sorted = q.clone();
+                            sorted.sort_unstable();
+                            if !excl.contains(&sorted) {
+                                sh.out.push(sorted);
                             }
                         }
+                        q.pop();
                     }
                 }
                 sh
@@ -1190,6 +1217,31 @@ mod tests {
     use tbe_query_core::kb::{
         ImplicationDef, KnowledgeBase, PropForms, PropertyDef, SpaceDef, KB_VERSION,
     };
+
+    #[test]
+    fn last_sign_pruning_preserves_all_satisfiable_extensions() {
+        // A and B imply C, which implies not-D. E is undetermined.
+        let clauses = vec![vec![1, 3, 4], vec![5, 7]];
+        let mut sat = solver_from_clauses(5, &clauses);
+        for prefix in [vec![0, 2], vec![0, 2, 5], vec![1, 3], vec![2, 0]] {
+            let mut candidates = vec![4, 5, 6, 7, 8, 9];
+            let mut reference = solver_from_clauses(5, &clauses);
+            let mut query = prefix.clone();
+            let mut models = Vec::new();
+            let expected: Vec<_> = candidates
+                .iter()
+                .copied()
+                .filter(|&d| {
+                    query.push(d);
+                    let ok = check_sat_cached(&mut reference, &mut models, 5, &query);
+                    query.pop();
+                    ok
+                })
+                .collect();
+            prune_last_signs(&mut sat, 5, &prefix, &mut candidates);
+            assert_eq!(candidates, expected);
+        }
+    }
 
     #[test]
     fn saved_queries_require_distinct_in_range_properties_in_order() {
