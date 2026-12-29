@@ -41,7 +41,7 @@ private theorem project_loop {x : X} (p : Path (base x) (base x)) :
     toFun := S.piecewise (q ∘ Prod.snd) (p ∘ Prod.snd)
     continuous_toFun := hs.continuous_piecewise_of_specializes
       (q.continuous.comp continuous_snd) (p.continuous.comp continuous_snd)
-      (fun z ↦ specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h)
+      (fun z ↦ specializes_base (p z.2))
     map_zero_left := fun t ↦ by simp [S, Set.piecewise]
     map_one_left := fun t ↦ by simp [S, Set.piecewise, q]
     prop' := fun s t ht ↦ ?_ }⟩

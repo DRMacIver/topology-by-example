@@ -30,9 +30,8 @@ variable {X Y ι : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 namespace PrivateExtension
 
 /-- Projection sends each point to an owner to which it specializes. -/
-theorem specializationCover : SpecializationCover (base : X → PrivateExtension X) := by
-  refine ⟨embedding.continuous, ∅, subsingleton_empty, fun z ↦ .inr ⟨proj z, ?_⟩⟩
-  exact specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
+theorem specializationCover : SpecializationCover (base : X → PrivateExtension X) :=
+  ⟨embedding.continuous, ∅, subsingleton_empty, fun z ↦ .inr ⟨proj z, specializes_base z⟩⟩
 
 /-- The private leaves of one colour supply isolated marks. -/
 def marks (X : Type*) [TopologicalSpace X] : OpenMarks X (PrivateExtension X) where
@@ -60,8 +59,7 @@ theorem specializationCover : SpecializationCover (point ∘ base : X → Privat
   refine ⟨base_embedding.continuous, {root}, subsingleton_singleton, fun z ↦ ?_⟩
   cases z with
   | root => exact .inl rfl
-  | point p =>
-    exact .inr ⟨proj p, specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho.1 h⟩
+  | point p => exact .inr ⟨proj p, (specializes_base p).map embedding.continuous⟩
 
 /-- The private leaves outside the least root neighbourhood supply isolated marks. -/
 def marks (a : X) : OpenMarks X (PrivateStar X) where
