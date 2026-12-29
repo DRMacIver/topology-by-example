@@ -10,6 +10,7 @@ public import Mathlib.Data.Finsupp.Defs
 import Mathlib.Order.Filter.AtTopBot.Finset
 import Mathlib.Topology.UrysohnsLemma
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+public import TopologyByExample.OpenProblems.Resolved.Helpers.Cayley.Permutations
 import TopologyByExample.Spaces.SparseTwin011
 public import TopologyByExample.Theorems.HomeomorphismGroupCore
 public import TopologyByExample.Theorems.HomeomorphismGroupOperators
@@ -1843,29 +1844,5 @@ public theorem kIdx_inj {n₁ j₁ n₂ j₂ : ℕ} (h₁ : j₁ < n₁ + 3) (h�
 
 public theorem lt_two_mul_kIdx (n j : ℕ) : n < 2 * kIdx n j := by
   unfold kIdx; nlinarith
-
-
-/-! #### Shared `S₃` helpers -/
-
-/-- Internal helper `S3` for `AgyHomeoContactGroups`. -/
-public abbrev S3 := Equiv.Perm (Fin 3)
-
-/-- Internal helper `IsTransp` for `AgyHomeoContactGroups`. -/
-public abbrev IsTransp (σ : S3) : Prop := σ ≠ 1 ∧ σ * σ = 1
-
-public theorem isTransp_conj (π σ : S3) : IsTransp (π⁻¹ * σ * π) ↔ IsTransp σ := by
-  revert π σ; decide
-
-private theorem isTransp_inv (σ : S3) : IsTransp σ⁻¹ ↔ IsTransp σ := by
-  revert σ; decide
-
-public theorem isTransp_card : (Finset.univ.filter IsTransp).card = 3 := by decide
-
-public theorem isTransp_swap01 : IsTransp (Equiv.swap (0 : Fin 3) 1) := by decide
-
-public theorem s3_gen_transp (σ : S3) :
-    σ = 1 ∨ IsTransp σ ∨ ∃ τ₁ τ₂, IsTransp τ₁ ∧ IsTransp τ₂ ∧ σ = τ₁ * τ₂ := by
-  revert σ; decide
-
 
 end TopologyByExample.OpenProblems.Solutions.AgyHomeoContactGroups
