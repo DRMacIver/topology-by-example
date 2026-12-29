@@ -59,6 +59,11 @@ through [PL](../TopologyByExample/Theorems/PL.lean).
   preimage and extension arguments. The basic orientation, relative
   subdivision, gluing and subdivision arguments also have separate
   modules. The original module names re-export the retained results.
+* The [component closure argument](DifferentialGeometry/Topology/Connected/ComponentIn.lean)
+  proves its inclusion directly. This avoids declaring a second
+  `IsClosed.connectedComponentIn` when the simplicial theory and the
+  planar topology library in [ComplexDynamics](../ComplexDynamics/README.md)
+  are imported together.
 * Adaptations to the local pin include renamed lemmas, explicit conversions
   of homeomorphisms and paths to continuous maps, the direction of the
   commutative square in `cokernel.map`, and changes to extensionality and

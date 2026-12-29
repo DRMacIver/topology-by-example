@@ -134,20 +134,15 @@ theorem IsPreconnected.subset_connectedComponentIn_pair_of_mem_closure
     ⟨u, hcover.subset ⟨huN, connectedComponentIn_subset U p hup⟩, hup⟩
     ⟨v, hcover.subset ⟨hvN, connectedComponentIn_subset U q hvq⟩, hvq⟩ hne
 
-theorem IsClosed.connectedComponentIn {X : Type*} [TopologicalSpace X]
-    {U : Set X} (hU : IsClosed U) (x : X) : IsClosed (_root_.connectedComponentIn U x) := by
-  by_cases hx : x ∈ U
-  · apply isClosed_of_closure_subset
-    exact isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn
-      (subset_closure (mem_connectedComponentIn hx))
-      (closure_minimal (connectedComponentIn_subset U x) hU)
-  · rw [connectedComponentIn_eq_empty hx]
-    exact isClosed_empty
-
 theorem closure_connectedComponentIn_subset {X : Type*} [TopologicalSpace X]
     {U V : Set X} (hV : IsClosed V) (hUV : U ⊆ V) (x : X) :
-    closure (connectedComponentIn U x) ⊆ connectedComponentIn V x :=
-  closure_minimal (connectedComponentIn_mono x hUV) (hV.connectedComponentIn x)
+    closure (connectedComponentIn U x) ⊆ connectedComponentIn V x := by
+  by_cases hx : x ∈ U
+  · exact isPreconnected_connectedComponentIn.closure.subset_connectedComponentIn
+      (subset_closure (mem_connectedComponentIn hx))
+      (closure_minimal ((connectedComponentIn_subset U x).trans hUV) hV)
+  · rw [connectedComponentIn_eq_empty hx, closure_empty]
+    exact empty_subset _
 
 theorem ContinuousOn.mem_closure_connectedComponentIn_inter
     {X : Type*} [TopologicalSpace X] {γ : ℝ → X} {a b : ℝ}
