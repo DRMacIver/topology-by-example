@@ -45267,8 +45267,8 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.7.12, p. 664",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Published in Tkachuk (2015a).",
+      "axioms_or_forcing_note": "Negative under CH. Consistency of the positive answer remains open.",
+      "status_notes": "Published in Tkachuk (2015a). Half solved: under CH there is a Tychonoff space X for which every discrete subset of Cₚ(X) has first-countable closure, while Cₚ(X) is not Fréchet–Urysohn. The consistency of a positive answer is not settled here. For compact X the answer is positive (Tkachuk, Cp-theory in 2022, Theorem 6.9).",
       "rank": 1480,
       "id": "TBE-OP-1480"
     },
@@ -80658,7 +80658,7 @@
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 97, p. 43",
       "axioms_or_forcing_note": "ZFC. Note that a consistent counterexample exists for discrete countable tightness.",
-      "status_notes": "Open as of 2026. Also listed in qagt-v41n2-p75-tkachuk (Problem 62, p. 42).",
+      "status_notes": "Equivalent to TBE-OP-1480, which has a negative answer under CH. Also listed in qagt-v41n2-p75-tkachuk (Problem 62, p. 42).",
       "rank": 2735,
       "id": "TBE-OP-2735"
     },
@@ -91627,8 +91627,8 @@
       ],
       "source_id": "qagt-v35n1-p1-tkachuk",
       "locator": "Problem 98, p. 43",
-      "axioms_or_forcing_note": "ZFC. Discrete variant of the Gerlits-Nagy / Pytkeev theorem.",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "Negative under CH. Consistency of the positive answer remains open.",
+      "status_notes": "Discrete variant of the Gerlits–Nagy and Pytkeev theorem. Half solved: the CH counterexample to TBE-OP-1480 also answers this negatively, since Fréchet–Urysohn spaces are k-spaces. The consistency of a positive answer is not settled here.",
       "rank": 3124,
       "id": "TBE-OP-3124"
     },
