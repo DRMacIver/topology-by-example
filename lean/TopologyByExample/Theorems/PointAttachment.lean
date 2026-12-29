@@ -9,6 +9,7 @@ import Mathlib.Topology.Order.LowerUpperTopology
 public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.DispersionPoint
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Attaching an open point above a specified point
@@ -204,18 +205,9 @@ instance [ParacompactSpace X] : ParacompactSpace (PointAttachment p) where
       exact (specializes_base_retract p z).mem_open (huo i) (hvu i hz)
 
 /-- Normal separation lifts from the original space. -/
-instance [NormalSpace X] : NormalSpace (PointAttachment p) where
-  normal s t hs ht hd := by
-    obtain ⟨u, v, hu, hv, hsu, htv, huv⟩ := normal_separation
-      (hs.preimage (continuous_base p)) (ht.preimage (continuous_base p))
-      (hd.preimage (base p))
-    refine ⟨retract p ⁻¹' u, retract p ⁻¹' v,
-      hu.preimage (continuous_retract p), hv.preimage (continuous_retract p),
-      ?_, ?_, huv.preimage (retract p)⟩
-    · intro z hz
-      exact hsu ((specializes_base_retract p z).mem_closed hs hz)
-    · intro z hz
-      exact htv ((specializes_base_retract p z).mem_closed ht hz)
+instance [NormalSpace X] : NormalSpace (PointAttachment p) :=
+  normalSpace_of_specializes (continuous_base p) (continuous_retract p)
+    (specializes_base_retract p)
 
 private theorem separatedNhds_of_point_left [T1Space X]
     {s t : Set (PointAttachment p)} (ht : point p ∉ t) (hpt : base p p ∉ t)

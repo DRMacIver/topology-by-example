@@ -7,14 +7,17 @@ module
 
 public import Mathlib.Topology.Connected.Basic
 public import Mathlib.Topology.Inseparable
+public import Mathlib.Topology.Separation.Regular
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Preimages under specializing retractions
+# Topological properties under specializing retractions
 
 Suppose that every point specializes to its image on a continuous section. Each closed
 set meeting a fibre contains the point of the section in that fibre, so a closed
 separation of a preimage would restrict to a separation of the original set.
+Conversely, a separation of the traces of two closed sets pulls back to a separation
+of those sets if the projection is continuous.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -46,5 +49,16 @@ theorem isConnected_preimage_of_specializes (hi : Continuous i) (hri : LeftInver
     (hs : ∀ x, x ⤳ i (r x)) {S : Set Y} (hS : IsConnected S) :
     IsConnected (r ⁻¹' S) :=
   ⟨hS.nonempty.preimage hri.surjective, isPreconnected_preimage_of_specializes hi hri hs hS.2⟩
+
+/-- Normality lifts along continuous maps whose composite sends each point to a
+specialization of itself. The maps need not be inverse on the base. -/
+theorem normalSpace_of_specializes [NormalSpace Y] (hi : Continuous i) (hr : Continuous r)
+    (hs : ∀ x, x ⤳ i (r x)) : NormalSpace X where
+  normal A B ha hb hd := by
+    obtain ⟨U, V, hu, hv, hau, hbv, hd'⟩ := normal_separation
+      (ha.preimage hi) (hb.preimage hi) (hd.preimage i)
+    exact ⟨_, _, hu.preimage hr, hv.preimage hr,
+      fun x hx ↦ hau ((hs x).mem_closed ha hx), fun x hx ↦ hbv ((hs x).mem_closed hb hx),
+      hd'.preimage r⟩
 
 end TopologyByExample

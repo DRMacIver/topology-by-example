@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.FibreChain.Base
 public import TopologyByExample.Theorems.CozeroComplements
 public import TopologyByExample.Theorems.Paracompactness
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Separation and covering properties of finite chains
@@ -29,13 +30,8 @@ namespace TopologyByExample.FibreChain
 variable {X : Type} [TopologicalSpace X] (n : X → ℕ)
 
 /-- Chains preserve normality. -/
-theorem normalSpace [NormalSpace X] : NormalSpace (Space n) where
-  normal A B ha hb hd := by
-    obtain ⟨U, V, hu, hv, hau, hbv, hd'⟩ := normal_separation
-      (ha.preimage continuous_bottom) (hb.preimage continuous_bottom) (hd.preimage (bottom n))
-    exact ⟨_, _, hu.preimage continuous_base, hv.preimage continuous_base,
-      fun z hz ↦ hau ((specializes_bottom z).mem_closed ha hz),
-      fun z hz ↦ hbv ((specializes_bottom z).mem_closed hb hz), hd'.preimage Space.base⟩
+theorem normalSpace [NormalSpace X] : NormalSpace (Space n) :=
+  normalSpace_of_specializes continuous_bottom continuous_base specializes_bottom
 
 /-- Chains preserve paracompactness. -/
 theorem paracompactSpace [ParacompactSpace X] : ParacompactSpace (Space n) := by
