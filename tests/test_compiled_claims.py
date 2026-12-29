@@ -40,15 +40,52 @@ def test_public_question_check_rejects_a_reversed_sign():
         run_checks([claim("changed", [], ["=", changed, expected], "rfl")], public, public_imports=True)
 
 
+def _private_row_claim():
+    return claim(
+        "private",
+        [],
+        "List.range (2 * 0) = (List.range 0).flatMap fun s => [Nat.bit false s, Nat.bit true s]",
+        "TopologyByExample.Slices.Row.range_two_mul 0",
+    )
+
+
 def test_trusted_probe_can_request_one_direct_import_all():
-    module = "TopologyByExample.Slices.Open"
-    proof = "TopologyByExample.Slices.Row.range_two_mul 0"
-    goal = "List.range (2 * 0) = (List.range 0).flatMap fun s => [Nat.bit false s, Nat.bit true s]"
-    checks = [claim("direct", [], goal, proof), claim("wrong", [], "False", proof)]
-    assert run_checks(checks, [module], "probe", public_imports=True) == {}
-    assert run_checks(checks, [module], "probe", public_imports=True, import_all=[module]) == {"direct": None}
+    rows = "TopologyByExample.Slices.Open"
+    checks = [_private_row_claim(), claim("wrong", [], "False", "TopologyByExample.Slices.Row.range_two_mul 0")]
+    assert run_checks(checks, [rows], "probe", public_imports=True) == {}
+    assert run_checks(checks, [rows], "probe", public_imports=True, import_all=[rows]) == {"private": None}
     with pytest.raises(ValueError, match="only available for proof probes"):
-        run_checks(checks, [module], public_imports=True, import_all=[module])
+        run_checks(checks, [rows], public_imports=True, import_all=[rows])
+
+    lindelof = "Mathlib.Topology.Compactness.Lindelof"
+    checks.append(claim("public", [], "IsLindelof (∅ : Set ℕ)", "isLindelof_empty"))
+    assert run_checks(checks, [rows], "probe", public_imports=True, import_all=[lindelof]) == {"public": None}
+
+
+@pytest.mark.skipif(
+    not (LEAN_DIR / ".lake/build/lib/lean/TopologyByExample.olean").is_file()
+    or not (LEAN_DIR / ".lake/build/ir/TopologyByExample.setup.json").is_file(),
+    reason="the early CI check can run before Lake builds the library root",
+)
+def test_import_all_alongside_the_library_root_and_its_public_import_plan():
+    # Both private lemmas are in dependencies of the ordinary root import.
+    # Loading private artifacts for the entire root can exhaust file mappings.
+    ordinary = ["TopologyByExample", "Mathlib.Topology.Compactness.Lindelof"]
+    full = ["TopologyByExample.Slices.Open", "TopologyByExample.Slices.Sparse"]
+    checks = [
+        claim("root", [], None, "TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent"),
+        claim("public", [], "IsLindelof (∅ : Set ℕ)", "isLindelof_empty"),
+        _private_row_claim(),
+        claim(
+            "sparse",
+            [],
+            "((0 : ℕ) ||| 1 <<< 0).testBit 0 = true ↔ (0 : ℕ).testBit 0 = true ∨ (0 : ℕ) = 0",
+            "TopologyByExample.Slices.Sparse.Certificate.testBit_or_one_shiftLeft 0 0 0",
+        ),
+    ]
+    assert run_checks(checks, ordinary, "probe", public_imports=True, import_all=full) == {
+        "root": None, "public": None, "private": None, "sparse": None,
+    }
 
 
 def test_frontier_proofs_require_the_submitted_direction(tmp_path):

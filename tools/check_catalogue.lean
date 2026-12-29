@@ -272,13 +272,35 @@ end Catalogue
 -- A cached setup may come from another checkout. Resolve each module locally.
 private def publicArtifacts (modules : Array String) : IO (NameMap ImportArtifacts) := do
   let path : System.FilePath := ".lake/build/ir/TopologyByExample.setup.json"
-  if modules != #["TopologyByExample"] || !(← path.pathExists) then return {}
+  if !modules.contains "TopologyByExample" || !(← path.pathExists) then return {}
   let setup ← ModuleSetup.load path
   unless setup.isModule && setup.name == `TopologyByExample do return {}
   let mut arts : NameMap ImportArtifacts := {}
   for (name, files) in setup.importArts do
     if files.olean? == some (← findOLean name) then arts := arts.insert name files
   return arts
+
+-- Lake's plan for the library root omits private olean parts. An `import all`
+-- can need those parts even on a transitive dependency. Let Lean load the
+-- requested full imports first, then extend the same import state with the
+-- ordinary imports using Lake's plan. This avoids mapping every private part
+-- of the library for a proof that unfolds a few definitions.
+private def importForChecks (modules full : Array String) (useModules : Bool) : IO Environment := do
+  let ordinary := modules.filter fun m => !full.contains m
+  let deps : Array Import := ordinary.map fun m => { module := m.toName }
+  let extra : Array Import := full.map fun m =>
+    { module := m.toName, importAll := true, isExported := false }
+  let level := if useModules then OLeanLevel.exported else OLeanLevel.private
+  let arts ← if useModules then publicArtifacts ordinary else pure {}
+  if extra.isEmpty || Std.TreeMap.isEmpty arts then
+    return ← importModules (deps ++ extra) {} (loadExts := true) (level := level) (arts := arts)
+  let imports := extra ++ deps
+  for i in imports do
+    if i.module.isAnonymous then throw <| IO.userError "expected a module name"
+  withImporting do
+    let (_, s) ← (importModulesCore extra level).run
+    let (_, s) ← (importModulesCore deps level arts).run s
+    finalizeImport s imports {} (leakEnv := false) (loadExts := true) (level := level)
 
 unsafe def main (args : List String) : IO UInt32 := do
   let path :: imports :: modes := args | throw <| IO.userError "expected claim and module lists"
@@ -306,13 +328,7 @@ unsafe def main (args : List String) : IO UInt32 := do
   let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let level := if useModules then OLeanLevel.exported else OLeanLevel.private
-  let arts ← if useModules && full.isEmpty then publicArtifacts modules else pure {}
-  let ordinary := modules.filter (fun m => !full.contains m)
-  let deps : Array Import := ordinary.map (fun m => { module := m.toName }) ++
-    full.map (fun m => { module := m.toName, importAll := true, isExported := false })
-  let env ← importModules deps {} (loadExts := true)
-    (level := level) (arts := arts)
+  let env ← importForChecks modules full useModules
   let scopes := [`Cardinal, `Topology, `Filter, `Set]
   let ctx : Core.Context := {
     fileName := path, fileMap := default, maxHeartbeats := 0,
