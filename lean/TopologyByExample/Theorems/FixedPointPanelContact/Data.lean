@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.FixedPointPanelContact.Axes
 public import TopologyByExample.Theorems.FixedPointPanelContact.Flats
 import Mathlib.Topology.Algebra.Order.Archimedean
 
@@ -36,8 +37,8 @@ variable {X : Type} [MetricSpace X] {e : V → X} {a b : ℝ}
 stationary set. -/
 structure Clear (f : X ≃ₜ X) (O C B : Set X) (e : V → X) (a b : ℝ)
     (l r : ℝ → ℝ) : Prop extends Setup f O C B e a b l r where
-  /-- The source is on a straight line in some chart. -/
-  axis : OnAxis C
+  /-- The source is a finite union of compact subsets of chart axes. -/
+  axis : Axes C
   /-- The initial edge misses the source. -/
   lower : ∀ s ∈ Icc a b, e (s, 0, l s) ∉ C
   /-- The final edge misses the source. -/

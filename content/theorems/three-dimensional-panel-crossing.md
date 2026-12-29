@@ -10,7 +10,8 @@ lean: TopologyByExample.FixedPointIndex.PanelContact.Clear.realize
 Let $f$ be a homeomorphism of a [compact](../properties/compact.md)
 metric space $X$, and $O$ an open subset containing no fixed point
 of $f$. Call an open embedding $\mathbb R^3\to X$ a *chart*.
-Suppose $C$ is a compact subset of a coordinate line in one chart.
+Suppose $C$ is a finite union of compact subsets of coordinate
+lines, possibly in different charts.
 
 In a possibly different chart $e$, write $(s,w,z)$ for $e(s,w,z)$.
 For $a\le b$ let $l\le r$ be continuous functions on $[a,b]$ with
@@ -66,6 +67,8 @@ strip meets $C$ only there, $f^{-1}(\beta(s))\in C$, and $J_1$
 fixes the complement of $U$. An arbitrarily small further isotopy
 in $U$ suffices for the first condition by
 [separation of chart lines](three-dimensional-chart-lines.md).
+Separate from the pieces of $C$ in turn, taking each new motion
+small enough to preserve the previous separations by compactness.
 For the second, a point on the strip can be moved off it by an
 arbitrarily small local translation transverse to the plane in
 the chart $J_1 e$. Use the inverse motion on the strip. Such

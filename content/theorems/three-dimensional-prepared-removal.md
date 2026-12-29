@@ -74,3 +74,6 @@ The remaining fixed points are stationary throughout the composite
 isotopy, and the final map retains its affine germs there.
 Repeating the argument removes two points each time, so it ends
 with none. $\blacksquare$
+
+For $N\ge3$ one may assume in addition that
+[no return to the disk starts or ends on its boundary](three-dimensional-boundary-removal.md).

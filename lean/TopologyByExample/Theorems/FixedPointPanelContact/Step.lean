@@ -38,7 +38,8 @@ theorem Ready.panel (H : Ready f O C B β) (D : Diagram O β γ e a b l r)
     Clear f O C (B ∪ β '' (Icc 0 1 \ Ioo a b)) e a b l r := by
   have hc : IsCompact (Icc (0 : ℝ) 1 \ Ioo a b) := isCompact_Icc.diff isOpen_Ioo
   have hb := H.obstacle.union (hc.image_of_continuousOn (H.cont.mono sdiff_subset))
-  refine ⟨⟨D.heights, D.chart, H.patch, H.free, H.source, hb, ?_, D.inside, ?_⟩, H.axis, ?_, ?_⟩
+  refine ⟨⟨D.heights, D.chart, H.patch, H.free, H.source, hb, ?_, D.inside, ?_⟩,
+    .of_axis H.source H.axis, ?_, ?_⟩
   · rw [H.image]
     apply Subset.antisymm
     · rintro _ (⟨s, hs, rfl⟩ | h)

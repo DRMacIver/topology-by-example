@@ -7961,10 +7961,12 @@ public import TopologyByExample.Theorems.TorusTrick.Parametric.Correction
 public import TopologyByExample.Theorems.ArcAvoidance.Verticals
 public import TopologyByExample.Theorems.FixedPointCrossing.Pass
 public import TopologyByExample.Theorems.FixedPointPanel.Factor
+public import TopologyByExample.Theorems.FixedPointCancellation.Cone.Height
 public import TopologyByExample.Theorems.FixedPointCancellation.Orientation.Dilation
 public import TopologyByExample.Theorems.FixedPointCubical.DustAvoid
 public import TopologyByExample.Theorems.FixedPointCubical.ClearBypasses
 public import TopologyByExample.Theorems.FixedPointPanelContact.Arc
+public import TopologyByExample.Theorems.StableGerm.Chart
 public import TopologyByExample.Theorems.FiniteTracks.Stationary
 public import TopologyByExample.Theorems.FixedPointCancellation.Three.RemoveAxis
 public import TopologyByExample.Theorems.FixedPointCancellation.Three.Forward.Target
@@ -7979,8 +7981,12 @@ public import TopologyByExample.Theorems.PlaneContacts.Dimension
 public import TopologyByExample.Theorems.PairCancellation.Reduction
 public import TopologyByExample.Theorems.PairCancellation.Stationary
 public import TopologyByExample.Theorems.PairCancellation.Upright
+public import TopologyByExample.Theorems.PairCancellation.Boundary.Sparse
+public import TopologyByExample.Theorems.PairCancellation.Ordered
 public import TopologyByExample.Theorems.PairCancellation.PreparedOrder
 public import TopologyByExample.Theorems.PairCancellation.PreparedRemoval
+public import TopologyByExample.Theorems.StationContacts.Position
+public import TopologyByExample.Theorems.PairCancellation.Timed
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation

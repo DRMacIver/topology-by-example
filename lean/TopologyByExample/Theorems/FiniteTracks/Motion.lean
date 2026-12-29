@@ -31,7 +31,9 @@ namespace TopologyByExample.FixedPointIndex.Tracks
 variable {V : Type} [NormedAddCommGroup V] [NormedSpace ℝ V] [ProperSpace V]
     {u v : C(I, V)} {r : ℝ}
 
-private theorem matching (hr : 0 < r) (h₀ : u 0 = v 0)
+/-- Match nearby paths that start together by translations supported in
+moving balls, using the identity whenever the paths agree. -/
+theorem matching (hr : 0 < r) (h₀ : u 0 = v 0)
     (h : ∀ t, dist (v t) (u t) ≤ r / 2) :
     ∃ F : Isotopy V, (∀ t, F.map t (u t) = v t) ∧
       (∀ t, u t = v t → ∀ y, F.map t y = y) ∧ ∀ t y, y ∉ ball (u t) r → F.map t y = y := by

@@ -59,8 +59,8 @@ private theorem simultaneous (H : Clear f O C B e a b l r) :
       (H.preimage_mem q.property))).trans H.sub_patch
   have hsep (i) : SeparablePair (A i) (D i) := by
     rcases i with q | q
-    · exact OnAxis.separablePair (ha _) H.source (guide_axis H.chart) H.axis
-    exact strip_point H.chart H.heights H.axis (H.preimage_mem q.property)
+    · exact (H.axis.separate (ha (.inl q)) (guide_axis H.chart)).symm
+    exact strip_point H.chart H.heights (H.axis.point (H.preimage_mem q.property)) rfl
   obtain ⟨J, hJ, hj⟩ := avoid_countable A D H.open_patch ha hd hs hsep
   exact ⟨J, hJ, fun q hq ↦ ⟨hj (.inl ⟨q, hq⟩),
     fun hx ↦ disjoint_left.mp (hj (.inr ⟨q, hq⟩)) hx rfl⟩⟩
