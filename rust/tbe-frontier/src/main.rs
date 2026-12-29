@@ -633,6 +633,7 @@ fn run() -> Result<(), String> {
                     "sink" => AntichainMode::Sink,
                     "source" => AntichainMode::Source,
                     "none" => AntichainMode::None,
+                    "ranked" => AntichainMode::Ranked,
                     _ => return Err(format!("unknown mode {m}")),
                 };
             }

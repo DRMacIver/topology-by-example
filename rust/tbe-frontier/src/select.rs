@@ -21,6 +21,8 @@ pub enum AntichainMode {
     Sink,
     Source,
     None,
+    /// Exchange components of a maximum antichain for higher scoring alternatives.
+    Ranked,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -639,7 +641,10 @@ fn load_scores_for_cfg(reserve: &ScreenedReserve, cfg: &SelectConfig) -> Result<
             let (ps, pv) = scorer.score_all(&reserve.triples);
             Ok((Some(ps), pv))
         }
-        None if cfg.min_p_unsolved.is_some() || cfg.w_p_unsolved > 0.0 => {
+        None if cfg.min_p_unsolved.is_some()
+            || cfg.w_p_unsolved > 0.0
+            || cfg.antichain_mode == AntichainMode::Ranked =>
+        {
             Err("probability filtering and scoring require --model-json".into())
         }
         None => Ok((None, None)),
@@ -762,16 +767,88 @@ pub fn compute_metrics(
     }
 }
 
-/// Compute tiered antichain SCC sets prioritizing `compat_named_1miss == 0`,
-/// then incomparable `compat_named_1miss == 1`, then incomparable residual SCCs (`>= 2`).
-fn compute_tiered_antichains(
+/// Improve a maximum antichain by exchanging one component at a time.
+/// A candidate can replace its sole comparable member, in either direction.
+/// This preserves cardinality and incomparability. Its score must be strictly
+/// higher, so the sum increases at each step and the finite search terminates.
+/// The result is locally optimal for these exchanges before diversity limits.
+fn improve_antichain(
+    dag: &ReachabilityDag,
+    eligible: &[bool],
+    scores: &[f64],
+    members: &[u32],
+) -> Vec<u32> {
+    let mut best = vec![f64::NEG_INFINITY; dag.n_sccs];
+    for (i, &use_it) in eligible.iter().enumerate() {
+        if use_it && !dag.excluded[i] {
+            let c = dag.comp_of[i] as usize;
+            best[c] = best[c].max(scores[i]);
+        }
+    }
+    let mut chosen = vec![false; dag.n_sccs];
+    for &c in members {
+        chosen[c as usize] = true;
+    }
+    let mut order: Vec<_> = (0..dag.n_sccs).filter(|&c| best[c].is_finite()).collect();
+    order.sort_by(|&a, &b| best[b].total_cmp(&best[a]));
+    loop {
+        let mut changed = false;
+        for &c in &order {
+            if chosen[c] {
+                continue;
+            }
+            let down = &dag.down_indices[dag.down_indptr[c]..dag.down_indptr[c + 1]];
+            let up = &dag.up_indices[dag.up_indptr[c]..dag.up_indptr[c + 1]];
+            let mut conflicts = down
+                .iter()
+                .chain(up)
+                .map(|&v| v as usize)
+                .filter(|&v| chosen[v]);
+            if let Some(other) = conflicts.next() {
+                if best[c] > best[other] && conflicts.next().is_none() {
+                    chosen[other] = false;
+                    chosen[c] = true;
+                    changed = true;
+                }
+            }
+        }
+        if !changed {
+            break;
+        }
+    }
+    chosen
+        .iter()
+        .enumerate()
+        .filter_map(|(i, &yes)| yes.then_some(i as u32))
+        .collect()
+}
+
+/// Use the same component choices for the initial selection and backfill.
+/// Optional tiers prioritise zero, then one, then more named near misses.
+fn component_tiers(
     reserve: &ScreenedReserve,
     dag: &ReachabilityDag,
     mask: &[bool],
-    sink_oriented: bool,
-    target_n: usize,
-    max_compat_named_1miss: Option<u32>,
+    cfg: &SelectConfig,
+    scores: Option<&[f64]>,
 ) -> Vec<Vec<u32>> {
+    let antichain = |allowed: &[bool]| {
+        let sink = cfg.antichain_mode != AntichainMode::Source;
+        let cert = antichain_for_mask(dag, allowed, sink);
+        if cfg.antichain_mode == AntichainMode::Ranked {
+            improve_antichain(
+                dag,
+                allowed,
+                scores.expect("ranked mode requires scores"),
+                &cert.antichain,
+            )
+        } else {
+            cert.antichain
+        }
+    };
+    if !cfg.tiered_1miss {
+        return vec![antichain(mask)];
+    }
     let n = reserve.triples.len();
     let mut tiers: Vec<Vec<u32>> = Vec::new();
     let mut forbidden: Vec<bool> = vec![false; dag.n_sccs];
@@ -793,13 +870,13 @@ fn compute_tiered_antichains(
     let m0: Vec<bool> = (0..n)
         .map(|i| mask[i] && reserve.triples[i].compat_named_1miss == 0)
         .collect();
-    let cert0 = antichain_for_mask(dag, &m0, sink_oriented);
-    mark_cone(&cert0.antichain, &mut forbidden);
-    let mut total = cert0.antichain.len();
-    tiers.push(cert0.antichain);
+    let first = antichain(&m0);
+    mark_cone(&first, &mut forbidden);
+    let mut total = first.len();
+    tiers.push(first);
 
     // Tier 1: incomparable compat_named_1miss == 1.
-    if max_compat_named_1miss.is_none_or(|m| m >= 1) {
+    if cfg.max_compat_named_1miss.is_none_or(|m| m >= 1) {
         let m1: Vec<bool> = (0..n)
             .map(|i| {
                 mask[i]
@@ -807,19 +884,18 @@ fn compute_tiered_antichains(
                     && !forbidden[dag.comp_of[i] as usize]
             })
             .collect();
-        let cert1 = antichain_for_mask(dag, &m1, sink_oriented);
-        mark_cone(&cert1.antichain, &mut forbidden);
-        total += cert1.antichain.len();
-        tiers.push(cert1.antichain);
+        let second = antichain(&m1);
+        mark_cone(&second, &mut forbidden);
+        total += second.len();
+        tiers.push(second);
     }
 
     // Tier 2: incomparable residual (>= 2) only if needed to reach target_n.
-    if total < target_n && max_compat_named_1miss.is_none_or(|m| m >= 2) {
+    if total < cfg.target_n && cfg.max_compat_named_1miss.is_none_or(|m| m >= 2) {
         let m2: Vec<bool> = (0..n)
             .map(|i| mask[i] && !forbidden[dag.comp_of[i] as usize])
             .collect();
-        let cert2 = antichain_for_mask(dag, &m2, sink_oriented);
-        tiers.push(cert2.antichain);
+        tiers.push(antichain(&m2));
     }
 
     tiers
@@ -969,24 +1045,18 @@ pub fn select_portfolio<'a>(
     let (mask, eligible_triples, eligible_sccs) =
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
 
-    let preference = p_strict_unsol.as_deref().filter(|_| cfg.w_p_unsolved > 0.0);
+    let preference = p_strict_unsol
+        .as_deref()
+        .filter(|_| cfg.w_p_unsolved > 0.0 || cfg.antichain_mode == AntichainMode::Ranked);
     let (tier_candidates, antichain_width): (Vec<Vec<usize>>, usize) = match cfg.antichain_mode {
         AntichainMode::None => {
             let mut order: Vec<usize> = (0..n).filter(|&i| mask[i]).collect();
             shuffle_indices(&mut order, cfg.seed);
             (vec![order], eligible_sccs)
         }
-        AntichainMode::Sink | AntichainMode::Source => {
-            let sink_oriented = cfg.antichain_mode == AntichainMode::Sink;
+        _ => {
+            let tier_sccs = component_tiers(reserve, dag, &mask, cfg, preference);
             if cfg.tiered_1miss {
-                let tier_sccs = compute_tiered_antichains(
-                    reserve,
-                    dag,
-                    &mask,
-                    sink_oriented,
-                    cfg.target_n,
-                    cfg.max_compat_named_1miss,
-                );
                 let width: usize = tier_sccs.iter().map(|v| v.len()).sum();
                 let mut tcands: Vec<Vec<usize>> = Vec::with_capacity(tier_sccs.len());
                 for (ti, sccs) in tier_sccs.iter().enumerate() {
@@ -1008,9 +1078,8 @@ pub fn select_portfolio<'a>(
                 }
                 (tcands, width)
             } else {
-                let cert = antichain_for_mask(dag, &mask, sink_oriented);
-                let w = cert.antichain.len();
-                let allow: FxHashSet<u32> = cert.antichain.into_iter().collect();
+                let allow: FxHashSet<u32> = tier_sccs.into_iter().flatten().collect();
+                let w = allow.len();
                 let mut order: Vec<usize> = (0..n).filter(|&i| mask[i]).collect();
                 shuffle_indices(&mut order, cfg.seed);
                 let allowed = order
@@ -1257,28 +1326,11 @@ pub fn deep_verify_and_backfill(
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
     let (tier_allows, width): (Option<Vec<FxHashSet<u32>>>, usize) = match cfg.antichain_mode {
         AntichainMode::None => (None, eligible_sccs),
-        AntichainMode::Sink | AntichainMode::Source => {
-            let sink_oriented = cfg.antichain_mode == AntichainMode::Sink;
-            if cfg.tiered_1miss {
-                let tier_sccs = compute_tiered_antichains(
-                    reserve,
-                    dag,
-                    &mask,
-                    sink_oriented,
-                    cfg.target_n,
-                    cfg.max_compat_named_1miss,
-                );
-                let w: usize = tier_sccs.iter().map(|v| v.len()).sum();
-                let sets: Vec<FxHashSet<u32>> = tier_sccs
-                    .into_iter()
-                    .map(|v| v.into_iter().collect())
-                    .collect();
-                (Some(sets), w)
-            } else {
-                let c = antichain_for_mask(dag, &mask, sink_oriented);
-                let w = c.antichain.len();
-                (Some(vec![c.antichain.into_iter().collect()]), w)
-            }
+        _ => {
+            let tiers = component_tiers(reserve, dag, &mask, cfg, p_strict_unsol.as_deref());
+            let width = tiers.iter().map(Vec::len).sum();
+            let sets = tiers.into_iter().map(|v| v.into_iter().collect()).collect();
+            (Some(sets), width)
         }
     };
 
@@ -1328,7 +1380,10 @@ pub fn deep_verify_and_backfill(
 
     eprintln!("  deep-verify replacing {replaced_count} items");
     for mut order in backfill_orders {
-        if let Some(ps) = p_strict_unsol.as_deref().filter(|_| cfg.w_p_unsolved > 0.0) {
+        if let Some(ps) = p_strict_unsol
+            .as_deref()
+            .filter(|_| cfg.w_p_unsolved > 0.0 || cfg.antichain_mode == AntichainMode::Ranked)
+        {
             order.sort_by(|&a, &b| ps[b].total_cmp(&ps[a]));
         }
         for idx in order {
@@ -1902,6 +1957,35 @@ mod tests {
     }
 
     #[test]
+    fn higher_scores_can_replace_one_comparable_member_but_never_two() {
+        let (pool, reserve, dag) = dummy_pool_reserve_dag(4, &[0; 4], &[(0, 2), (0, 3), (1, 3)]);
+        let scores = [0.9, 0.8, 0.1, 0.2];
+        // The best component conflicts with both sinks. After 1 replaces
+        // 3, a second pass can exchange 2 for 0 without reducing width.
+        let improved = improve_antichain(&dag, &[true; 4], &scores, &[2, 3]);
+        assert_eq!(improved, vec![0, 1]);
+        assert_eq!(count_comparable_pairs(&dag, &improved), 0);
+        let restricted = [true, false, true, true];
+        assert_eq!(
+            improve_antichain(&dag, &restricted, &scores, &[2, 3]),
+            vec![2, 3]
+        );
+        assert_eq!(
+            improve_antichain(&dag, &[true; 4], &[0.5; 4], &[2, 3]),
+            vec![2, 3]
+        );
+        let cfg = SelectConfig {
+            antichain_mode: AntichainMode::Ranked,
+            ..Default::default()
+        };
+        assert!(select_portfolio(&pool, &reserve, &dag, &cfg)
+            .unwrap_err()
+            .contains("--model-json"));
+        let tiers = component_tiers(&reserve, &dag, &[true; 4], &cfg, Some(&scores));
+        assert_eq!(tiers, vec![improved]);
+    }
+
+    #[test]
     fn min_p_unsolved_filters_pre_antichain_and_prefers_harder_scc_rep() {
         let one_miss = vec![0u32; 4];
         // Put triples 0 and 1 in SCC 0; triples 2 and 3 in SCC 1 and SCC 2.
@@ -1952,6 +2036,18 @@ mod tests {
             ..Default::default()
         };
         let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        let ranked = SelectConfig {
+            antichain_mode: AntichainMode::Ranked,
+            w_p_unsolved: 0.0,
+            min_p_unsolved: None,
+            ..cfg.clone()
+        };
+        let result = select_portfolio(&pool, &reserve, &dag, &ranked).unwrap();
+        let mut chosen: Vec<_> = result.items.iter().map(|it| it.reserve_index).collect();
+        chosen.sort_unstable();
+        assert_eq!(chosen, vec![1, 3]);
+        assert_eq!(result.metrics.antichain_width, 2);
+        assert_eq!(result.metrics.comparable_pairs, 0);
         let _ = std::fs::remove_file(&tmp_model);
 
         let mut chosen: Vec<usize> = sel.items.iter().map(|it| it.reserve_index).collect();
