@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3071
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductExtension.op3071
+points: 60
+notes: >-
+  For a stratifiable space take partitions of unity with centres which eventually lie in any
+  prescribed neighbourhood, uniformly near its centre point. Extend at these centres and
+  interpolate, then use the majorant from U^ω-embedding to choose suitable approximation
+  lengths. Clipped corrections yield an exact extension. This gives C-embedding of the
+  product and hence C*-embedding, without needing the Tychonoff hypothesis on the other
+  factor.

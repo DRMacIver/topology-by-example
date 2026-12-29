@@ -90096,7 +90096,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37",
       "axioms_or_forcing_note": "ZFC problem; known when Y is metrizable (Gutev-Ohta).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37).",
+      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 7(ii), p. 37). The converse, Question 7(i), holds in ZFC (TBE-OP-3071). Since C-embedding is the conjunction of C*- and U^ω-embedding, this question asks equivalently whether A × Y must be C-embedded in X × Y.",
       "rank": 3070,
       "id": "TBE-OP-3070"
     },
@@ -90124,8 +90124,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 7(i), p. 37",
-      "axioms_or_forcing_note": "ZFC problem; known when Y is metrizable (Gutev-Ohta).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 7(i), p. 37).",
+      "axioms_or_forcing_note": "Proved in ZFC.",
+      "status_notes": "Yes in ZFC, even with C-embedding in the conclusion. A stratification supplies locally uniform approximations by interpolation. Gutev and Ohta had proved the case of metrizable Y.",
       "rank": 3071,
       "id": "TBE-OP-3071"
     },
