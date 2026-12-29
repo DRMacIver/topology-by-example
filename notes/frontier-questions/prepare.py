@@ -116,11 +116,14 @@ def revised_policy(work, output, binary, pool, inputs):
     original = json.loads((inputs / "previous.json").read_bytes())
     if not set(map(tuple, original)) <= set(map(tuple, earlier)):
         raise ValueError("missing earlier questions from the original searches")
+    # The second snapshot can rule out a question that passed the original
+    # tests. Exclude its whole equivalence class in the release library.
+    blocked = earlier + json.loads((inputs / "later.json").read_bytes())
     output.mkdir(parents=True, exist_ok=True)
-    for name, queries in [("development", development), ("repeats", earlier)]:
+    for name, queries in [("development", development), ("blocked", blocked)]:
         exclusions(work, binary, name, queries, (len(queries),) * 3, output=output)
     policy = dict(incomparable_to=inherited["incomparable_to"] + groups["incomparable_to"],
-                  only_as_written=groups["only_as_written"], exclude_equivalent=earlier)
+                  only_as_written=groups["only_as_written"], exclude_equivalent=blocked)
     (output / "policy.json").write_text(json.dumps(policy) + "\n")
 
 

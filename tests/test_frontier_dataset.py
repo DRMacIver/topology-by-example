@@ -304,7 +304,8 @@ def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path,
     pilot = [[0, 4, 7]]
     groups = dict(incomparable_to=pilot, only_as_written=[])
     for name, data in {
-        "revised-model": model, "previous": earlier[:1], "revision-previous": earlier, "development": groups,
+        "revised-model": model, "previous": earlier[:1], "revision-previous": earlier[:1],
+        "later": earlier[1:], "development": groups,
     }.items():
         (tmp_path / f"{name}.json").write_text(json.dumps(data))
     (base / "extended-exclusions.json").write_text(json.dumps(dict(incomparable_to=[[1, 9]])))
@@ -323,6 +324,7 @@ def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path,
     with Cadical195(bootstrap_with=[[-1, 2], [5, -5]]) as solver:
         assert replay(base, new, solver, tmp_path) == [{(0, 2, 4, 7)}, {(1, 3, 5), (6, 8)}]
         for bad in (dict(expected, incomparable_to=pilot), dict(expected, exclude_equivalent=[]),
+                    dict(expected, exclude_equivalent=earlier[:1]),
                     dict(incomparable_to=[[1, 9]], exclude_equivalent=earlier + pilot)):
             policy.write_text(json.dumps(bad))
             with pytest.raises(ValueError, match="revision exclusions"):
@@ -345,6 +347,32 @@ def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path,
                                                                     incomparable_to=[])))
         with pytest.raises(ValueError, match="development"):
             prepare(base, new, "solver", pool, tmp_path)
+
+
+def test_later_library_exclusions_preserve_the_release_equivalence_classes(monkeypatch):
+    from pysat.solvers import Cadical195
+
+    directory = REPO_ROOT / "notes/frontier-questions"
+    monkeypatch.syspath_prepend(str(directory))
+    later = runpy.run_path(str(directory / "later.py"))
+    distinct = later["distinct"]
+    assert distinct([((0, 4), 21)], [((2, 4), 21), ((0, 6), 69), ((2, 6), 69)]) == [(0, 6)]
+    # Each of the first three profiles witnesses one deletion of a, b, c.
+    # The fourth can have an undecided c, witness all three or know neither
+    # b nor c. Its actual signs determine which tests fail.
+    def reasons(extra, high=0, clauses=()):
+        rows = [{1, 2, 4}, {0, 3, 4}, {0, 2, 5}, extra]
+        cols = [sum(1 << i for i, row in enumerate(rows) if lit in row) for lit in range(6)]
+        with Cadical195(bootstrap_with=clauses) as solver:
+            return set(later["reasons"]([0, 2, 4], solver, cols, high))
+
+    assert reasons({1}) == set()
+    assert reasons({0, 2}) == {"undecided sign"}
+    assert reasons({0, 2, 4}) == {"witness"}
+    assert reasons({0}, 8) == {"high coverage"}
+    assert reasons({0, 2}, 8, [[-1, -2, -3]]) == {"high coverage", "undecided sign", "contradiction"}
+    with Cadical195() as solver:
+        assert list(later["reasons"]([0, 2, 4], solver, [0] * 6, 0)) == ["missing deletion"]
 
 
 def test_near_witness_similarity_checks_every_relevant_pair():

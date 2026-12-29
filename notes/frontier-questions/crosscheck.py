@@ -375,7 +375,7 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
         if cl is None or cl in held_out or list(cl) != result:
             raise ValueError(f"closure mismatch, contradiction or held-out overlap at rank {i}")
         if previous is not None and cl in previous:
-            raise ValueError("release repeats an earlier question")
+            raise ValueError("release contains a blocked equivalence class")
         if not math.isclose(probability(q, cl, ids, model, cols=cols, named=named), row["p_strict_unsolved"],
                             rel_tol=0, abs_tol=1e-12):
             raise ValueError(f"score mismatch at rank {i}")
@@ -478,7 +478,8 @@ def check_revision(work, revision, solver, inputs):
     groups = read(inputs / "development.json")
     development = sorted(groups["incomparable_to"] + groups["only_as_written"])
     checked = []
-    for name, rows in [("development", development), ("repeats", read(inputs / "revision-previous.json"))]:
+    blocked = read(inputs / "revision-previous.json") + read(inputs / "later.json")
+    for name, rows in [("development", development), ("blocked", blocked)]:
         if not rows or read(revision / f"{name}.json") != rows:
             raise ValueError(f"{name} targets mismatch")
         results = [closure(solver, q) for q in rows]
