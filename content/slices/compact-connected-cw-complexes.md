@@ -70,12 +70,28 @@ In the nonempty homogeneous case, the identity can be
 [deformed to a map without fixed points](../theorems/cw-manifold-euler-motion.md)
 exactly when the Euler characteristic vanishes. The map can even be
 [arbitrarily close to the identity](../theorems/cw-manifold-small-maps.md).
-Does vanishing Euler characteristic also guarantee the existence of
-some fixed-point-free homeomorphism, with no condition on its distance
-from the identity or its homotopy class?
-For a manifold admitting a real $C^1$ atlas the answer is yes.
-There is even an [arbitrarily small isotopy](../theorems/cw-manifold-small-isotopies.md)
+Can the deformation be chosen to be an isotopy?
+
+In dimensions at least four,
+[the same criterion holds for isotopies](../theorems/cw-manifold-euler-isotopy-from-dimension-four.md).
+One first arranges that the final homeomorphism has just
+[finitely many fixed points with affine neighbourhoods](../theorems/manifold-finite-affine-fixed-points.md)
+in a common chart. Each contributes
+[$+1$ or $-1$](../theorems/manifold-affine-fixed-point-index.md)
+to the Lefschetz number. If their sum is zero, one can
+[cancel pairs of opposite signs](../theorems/manifold-affine-pair-removal.md)
+until no fixed point remains.
+In any dimension, if the manifold admits a real $C^1$ atlas and
+$\chi=0$, there is even an
+[arbitrarily small isotopy](../theorems/cw-manifold-small-isotopies.md)
 starting at the identity and moving every point at every positive time.
+
+Suppose $\chi=0$ and every homeomorphism has a fixed point.
+If the first integral homology vanishes, then the manifold must be
+[three-dimensional](../theorems/cw-manifold-fixed-point-dimension.md)
+with [torsion-free homology](../theorems/cw-homogeneous-euler-zero-homeomorphisms-torsion-free.md).
+If it is simply connected, it must also
+[admit an H-space structure](../theorems/cw-homogeneous-euler-zero-homeomorphisms-h-space.md).
 
 In positive dimension one can still prescribe a
 [meagre set of points to be moved](../theorems/manifold-small-isotopy-meagre.md)
