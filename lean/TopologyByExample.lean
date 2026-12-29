@@ -5621,6 +5621,7 @@ public import TopologyByExample.Theorems.PairCancellation.Boundary.Sparse
 public import TopologyByExample.Theorems.PairCancellation.Ordered
 public import TopologyByExample.Theorems.PairCancellation.PreparedOrder
 public import TopologyByExample.Theorems.PairCancellation.PreparedRemoval
+public import TopologyByExample.Theorems.PairCancellation.Timed
 public import TopologyByExample.Theorems.LocalIsolation.Higher
 public import TopologyByExample.Theorems.LocalIsolation.Motion
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation
