@@ -22,8 +22,10 @@ awards:
     model: "GPT-6"
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op3734
     forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
-    points: 30
+    points: 0
+    points_waived: true
     notes: >-
       Near coherence in the Miller model gives a common free finite-to-one image with a fixed
-      ultrafilter. There are only continuum many pairs of maps, so sequences of principal
-      ultrafilters produce a cover by fewer than 2^𝔠 cluster sets.
+      ultrafilter. There are only continuum many such maps, so sequences of principal
+      ultrafilters produce a cover by fewer than 2^𝔠 cluster sets. The points are waived since this
+      is a short corollary of Webster's NearCoherence.coherent.

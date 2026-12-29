@@ -64176,7 +64176,7 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 11, Question 24, p. 550",
-      "axioms_or_forcing_note": "Open in ZFC; holds under MA (in particular CH), while ZFC existence remains open.",
+      "axioms_or_forcing_note": "Holds under MA (in particular CH); fails under the near coherence of filters, as in the Miller model.",
       "status_notes": "Independent of ZFC. CH gives a positive answer. In the Miller model every free ultrafilter has a free finite-to-one image of character at most ℵ₁. This is less than the continuum, so no point has the requested character property.",
       "rank": 2149,
       "id": "TBE-OP-2149"
@@ -108680,7 +108680,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems A8, p. 8",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Independent of ZFC. GCH gives a positive answer. Near coherence in the Miller model gives a common free finite-to-one image with a fixed ultrafilter. There are only continuum many pairs of maps, so sequences of principal ultrafilters produce a cover by fewer than 2^𝔠 cluster sets.",
+      "status_notes": "Independent of ZFC. GCH gives a positive answer. Near coherence in the Miller model gives a common free finite-to-one image with a fixed ultrafilter. There are only continuum many such maps, so sequences of principal ultrafilters produce a cover by fewer than 2^𝔠 cluster sets.",
       "rank": 3734,
       "id": "TBE-OP-3734"
     },

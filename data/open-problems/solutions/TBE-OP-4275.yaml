@@ -26,8 +26,10 @@ awards:
     model: "GPT-6"
     lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op4275
     forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
-    points: 30
+    points: 0
+    points_waived: true
     notes: >-
       In the Miller model uncountably many members share a common free image. Taking its
       singleton before and after deleting countably many members contradicts the closure
-      condition, even without the weak P-point assumption.
+      condition, even without the weak P-point assumption. The points are waived since this
+      is a short corollary of Webster's NearCoherence.coherent.
