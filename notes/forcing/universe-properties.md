@@ -413,7 +413,7 @@ counts only profiles that force a sign. Run
 | N | 52 | 26 | 17 | 6 |
 | K | 13 | 82 | 2 | 4 |
 | T | 5 | 86 | 4 | 6 |
-| A | 44 | 23 | 28 (1†) | 6 |
+| A | 46 (1†) | 23 | 26 | 6 |
 | B | 24 | 0 | 53 (1†) | 24 |
 | J | 27 | 66 | 4 | 4 |
 | V | 16 | 34 | 17 | 34 |
@@ -423,28 +423,34 @@ counts only profiles that force a sign. Run
 | Mp | 10 | 26 | 65 | 0 |
 | Al | 10 | 65 | 24 | 2 |
 | Tr | 77 | 2 | 18 | 4 |
-| Total | 384 | 599 | 280 (2†) | 151 |
+| Total | 386 (1†) | 599 | 278 (1†) | 151 |
 
 The counts in parentheses (†) are included in their entries. In these cases every recorded witness to one sign assumes a supercompact cardinal.
 
 The [full matrix](topological-models/matrix.md) gives all 1,414 answers, including the
 gaps. For 108 pairs the profile implies the property and for 491 it implies its negation.
-For 384 further pairs there are witnesses on both sides. In particular the
+For 386 further pairs there are witnesses on both sides. In particular the
 [Silver and Cohen iteration](../../lean/TopologyByExample/Forcing/TowerPoints/Result.lean)
 gives J and Tr together with $\mathfrak t>\aleph_1$ and a Souslin tree.
 The [free or bounded principle](topological-models/handoff.md#free-sets-with-a-small-bounding-number)
 gives L in both random models with a small bounding number and no Souslin tree.
 [Ranked splitting](topological-models/handoff.md#splitting-with-countably-supported-codes)
 gives counterexamples to B in six more random extensions.
-This gives **983 settled pairs without a large cardinal hypothesis**.
-Of the remaining 431 pairs, 280 have a witness on one side and 151 have neither.
+The [compact neighbourhood iterations](topological-models/handoff.md#keeping-a-tower-and-changing-the-tree)
+give ¬A and ¬J together in both large tower number profiles without Martin's axiom.
+This gives **984 settled pairs without a large cardinal hypothesis**.
+Assuming a supercompact cardinal gives A with a large tower number and a
+Souslin tree, settling one more pair. With that assumption 278 pairs have a
+witness on one side and 151 have neither.
 The [common relation construction](topological-models/free-branches.md) gives
 $K,L$ together with $2^{\aleph_1}>\mathfrak c$. Its two variants with
 $\mathfrak b=\aleph_1$ give $L,¬K$ with the same strict power inequality
 and either value of the splitting number at continuum $\aleph_2$.
 The [model of Martin's axiom with compact points](topological-models/handoff.md#martins-axiom-and-compact-points)
 gives A and the [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
-gives ¬A, both with Martin's axiom. Only two one-sided results still use a supercompact cardinal.
+gives ¬A, both with Martin's axiom. The only remaining use of a
+supercompact cardinal outside the 985 settled pairs is for B in the large
+tower number profile with a Souslin tree.
 Including drafts checked by a second reader brings the total to 995.
 
 A combination of all 27 properties needs all its values in one model.

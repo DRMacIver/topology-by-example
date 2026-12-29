@@ -757,6 +757,9 @@ joint:
 - {theorem: TopologyByExample.Forcing.MartinPoints.exists_martin_points, profile: realised_martinAxiom, also: 'C2, TI, FP, SQ'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower, profile: realised_martinAxiom, also: 'C2, LCross, NM', project: skipThird}
 - {theorem: TopologyByExample.Forcing.DowCompacta.exists_martin, profile: realised_martinAxiom, also: 'C2, DW'}
+- {theorem: TopologyByExample.Forcing.DowCompacta.exists_martin_tower, profile: realised_martinAxiom, also: 'C2, NS, DW'}
+- {theorem: TopologyByExample.Forcing.DowCompacta.exists_tree, profile: realised_largeTowerNumber_tree, also: 'C2, NS, DW'}
+- {theorem: TopologyByExample.Forcing.DowCompacta.exists_filling, profile: realised_largeTowerNumber_noTree, also: 'C2, FM, NS, DW'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_martinAxiom_nontrivialAutomorphism, profile: realised_martinAxiom, also: 'C2, NA'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_localization, profile: realised_laver, also: 'C2, BL'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.realised_laver_power_localization, profile: realised_laver_power, also: 'C2, BL'}

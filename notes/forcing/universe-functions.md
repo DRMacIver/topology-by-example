@@ -202,7 +202,7 @@ The `large_cardinal` column in the CSV names it.
 | Through reviewed drafts, all inputs witnessed | 2 | 0 | 2 |
 | All records, all inputs witnessed | 2 | 0 | 2 |
 | All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 19 | 92 |
-| All records, allowing guesses (`--include-partial`) | 2 | 20 | 215 |
+| All records, allowing guesses (`--include-partial`) | 2 | 20 | 212 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

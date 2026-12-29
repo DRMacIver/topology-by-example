@@ -3,8 +3,10 @@
 The [key to the properties](../universe-properties.md) gives the statements and
 the [summary by column](../universe-properties.md#the-state-of-the-calculation),
 reproduced by adding `--summary` to the command below.
-The 599 forced answers and 384 pairs of opposite witnesses settle 983 questions
-without large cardinals. The other 431 questions remain unsettled. Signs in different columns can come from different extensions.
+The 599 forced answers and 385 pairs of opposite witnesses settle 984 questions
+without large cardinals. Assuming a supercompact cardinal gives the remaining
+sign of A with a large tower number and a Souslin tree, bringing the total
+to 985. Signs in different columns can come from different extensions.
 
 Run `uv run python -m topology_by_example.universes matrix` for the table below.
 Add `--csv` for the model declarations and the rules supporting each answer, or
@@ -23,8 +25,8 @@ Allowed counts the assignments to all further properties consistent with the rul
 | `realised_continuumHypothesis_tree` | `+++-----+---+` | N | N | N | Y | N | − | Y | N | Y | ± | ± | N | N | N | 6 | 3 |
 | `realised_continuumHypothesis_souslinHypothesis` | `+++-----+--++` | N | ± | N | Y | ± | ± | Y | N | Y | ± | ± | N | N | N | 18 | 2 |
 | `realised_martinAxiom` | `---+++++--++-` | Y | Y | Y | ± | ± | + | ± | ± | − | Y | N | − | N | ± | 196 | 0 |
-| `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | +† | +† | ± | ± | − | N | N | − | N | ± | 196 | 0 |
-| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | + | + | ± | ± | − | ± | N | − | N | ± | 1568 | 0 |
+| `realised_largeTowerNumber_tree` | `---+++++-----` | N | Y | N | ± | ±† | +† | ± | ± | − | N | N | − | N | ± | 196 | 0 |
+| `realised_largeTowerNumber_noTree` | `---+++++---+-` | ± | Y | ± | ± | ± | + | ± | ± | − | ± | N | − | N | ± | 1568 | 0 |
 | `realised_all_large_power` | `-+--+++++----` | N | N | N | Y | N | − | Y | N | − | ± | ± | − | − | ± | 72 | 0 |
 | `realised_all_large` | `----+++++----` | N | N | N | ± | N | ± | Y | ± | − | ± | ± | − | − | ± | 240 | 0 |
 | `realised_all_large_noTree` | `----+++++--+-` | ± | ± | ± | ± | ± | ± | Y | ± | − | + | ± | − | − | ± | 2880 | 0 |

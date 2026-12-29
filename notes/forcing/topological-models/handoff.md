@@ -1,8 +1,8 @@
 # Continuing the forcing experiments
 
-This branch, `codex/topological-universe-models`, builds on
-[PR 1776](https://github.com/DRMacIver/topology-by-example/pull/1776)
-at `a0bf2c0975`. The main library includes the branch transfer for 1S,
+[PR 2483](https://github.com/DRMacIver/topology-by-example/pull/2483)
+continues [PR 2209](https://github.com/DRMacIver/topology-by-example/pull/2209)
+at `7a7871fdfc`. The main library includes the branch transfer for 1S,
 the narrow validity proofs and both 6BQ models. The theorem table
 records their simultaneous conclusions.
 
@@ -15,16 +15,16 @@ The unit of the first question is one exact profile and one further property.
 |---|---:|---|
 | Implied | 108 | The profile and the opposite sign violate checked rules |
 | Refuted | 491 | The profile and the positive sign violate checked rules |
-| Independent | 384 | Two models of the same exact profile with opposite signs |
-| One sign known | 280 | One model, including two conditional positive witnesses |
+| Independent | 386 | Two models of the same exact profile with opposite signs |
+| One sign known | 278 | A model for just one sign |
 | Neither sign known | 151 | No witness recorded for either sign |
 
-All **983 of 1,414** settled questions have answers without a large
-cardinal assumption. Only two one-sided witnesses still need a
-supercompact cardinal. These give A and B with a Souslin tree and
-large tower number. The
-[column counts](../universe-properties.md#the-state-of-the-calculation)
-show where the 431 gaps are. A fresh model in a column with one sign known
+Of the **985 of 1,414** questions settled here, 984 have answers without a
+large cardinal assumption. With a Souslin tree and large tower number, the
+positive witnesses to A and B use a supercompact cardinal. There is an
+[unconditional negative witness to A](#keeping-a-tower-and-changing-the-tree).
+The [column counts](../universe-properties.md#the-state-of-the-calculation)
+show where the 429 gaps are. A fresh model in a column with one sign known
 is useful precisely when it supplies the missing sign or additional joint information.
 
 The broader [SAT calculation](basis.md) gives 223 prime implicates on the
@@ -79,7 +79,7 @@ uv run pytest tests/test_universe_rows.py -n 0
 ```
 
 Expect 101 exact profile claims, 105 interpretation claims, 341 signed
-rules and 1,078 joint model claims. Each record must use the same existential
+rules and 1,081 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -885,6 +885,72 @@ support. A later block stage reads it with the same enumeration of labels.
 If no earlier row has infinite intersection with the set, every finite
 union misses a point. Dense requirements then give infinitely many
 points of the set in the new row.
+
+### Keeping a tower and changing the tree
+
+One can arrange $¬A,¬J$ together in each of three extensions with
+$\mathfrak t=\mathfrak c=\aleph_2$. Start with a
+[$\sigma$-centred NSV tower](../../../lean/TopologyByExample/Forcing/NSVTower/CentredModel.lean)
+and a Souslin tree. Here the tower is a strictly increasing chain modulo
+finite sets of length $\omega_1$ whose separation orders for clubs are
+$\sigma$-centred. It survives ccc forcing and gives $¬J$ once
+$\mathfrak t>\aleph_1$. Keep the block and colouring stages of the preceding
+construction. These give $¬A$ in each case. The choice of orders on the
+reserved stages gives the three alternatives.
+
+* All ccc orders give [Martin's axiom](../../../lean/TopologyByExample/Forcing/DowCompacta/Models.lean).
+* The [$\sigma$-centred orders](../../../lean/TopologyByExample/Forcing/DowCompacta/TreeModel.lean)
+  suffice for the large tower number and allow us to keep the Souslin tree.
+* After adding one Cohen real, use the [filling axiom](../../../lean/TopologyByExample/Forcing/DowCompacta/FillingModel.lean).
+  The result satisfies Souslin's hypothesis and fails Martin's axiom.
+  It also gives $K,L,Hp$.
+
+**Keeping the tree.** In the second case, the whole iteration has ccc
+product with every ccc order. To see this,
+[run the same list of names](../../../lean/TopologyByExample/Forcing/DowCompacta/CentredRun.lean)
+over a ccc extension. Induct on stages. Agreement on the earlier orders
+gives the same forcing up to the current stage. Commuting the two generic
+filters now gives the same interpretation of the current name. A countable
+cover by centred sets persists. The finite conditions for the blocks and
+colourings also stay the same. For the colouring order, apply the earlier
+countable reduction argument *in the extension*. It applies to new families
+there because it only needs the preceding construction, even if the list
+of names misses new requests. Thus the lifted iteration is ccc and agrees
+with the old one. Taking the other order to be the Souslin tree proves
+the required preservation.
+
+**Keeping the filling family.** The Cohen real gives a family of partial
+functions indexed by $\omega_1$. On every unbounded set of indices and
+for arbitrarily large $n$, all values $v<n$ occur at coordinate $n$.
+[Complete the functions](../../../lean/TopologyByExample/Forcing/MixedIteration/Recurring.lean)
+and arrange that every initial pattern recurs cofinally. There are only
+countably many finite patterns, so one can discard a bounded initial
+segment to remove all patterns with bounded occurrence, then copy a
+remaining function into each vacated place. At reserved stages accept
+names preserving filling. The block orders are $\sigma$-centred.
+
+For the [colouring order](../../../lean/TopologyByExample/Forcing/DowCompacta/FillingColours.lean),
+take conditions indexed by an unbounded subset of $\omega_1$. A triple
+$(x,y,k)$ gives the pair $(x,y)$ one of its colours $k$. Call $(x,k)$ its tag.
+Thin to a common finite size bound, then maximise the finite set of tags
+common to an unbounded subfamily. Call the first coordinates of the
+remaining tags of each condition its petal. Any countable set meets the
+petals at only boundedly many indices. For arbitrarily large $n$ each
+$v<n$ occurs at unboundedly many remaining indices, since otherwise
+taking one bound for each sufficiently large $n$ would contradict filling
+on a tail.
+
+Choose a condition for each of these $n$ requests so that their union
+is a condition. Allow an extra countable set that all petals must miss.
+For one request, the available petals escape every finite union of rows,
+since each row is countable. The countable reduction gives a countable
+sample with the same property. Recursively solve the other requests
+with all the rows indexed by second coordinates in the sample added to
+the forbidden set. Now choose a member of the sample whose petal misses
+all rows indexed by the recursive solution. The two avoidances prevent
+conflicts between tags outside the root and the other side's rows.
+The common tags already satisfy every restriction on both sides.
+The union therefore works, as required for filling.
 
 ### Large tower number without Martin's axiom
 
