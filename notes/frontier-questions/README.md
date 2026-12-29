@@ -472,15 +472,30 @@ representative. For 7,655 of the original questions this holds for
 every deletion. These counts concern witnesses to the shorter lists.
 None of those witnesses satisfies the original question.
 
-How many questions could a single space answer positively? For
-41,083,866 of the 49,995,000 pairs of questions, the closures
+## How many questions can share a witness?
+
+For 41,083,866 of the 49,995,000 pairs of questions, the closures
 force opposite signs of some property. To bound the number of
 questions sharing a witness, group the questions so that every two
 in the same group force opposite signs. Start with the questions in
 the fewest such pairs, breaking ties by release order. Put each question
 in the first group where it fits, starting a new group if necessary.
 This gives 1,066 groups. A single space can satisfy at most
-one member of each group. The bound need not be attained.
+one member of each group.
+
+The 8,033 unconditional clauses give a sharper bound. Among all truth
+assignments to the 394 properties satisfying these clauses, the largest
+number of questions satisfied by one assignment is **1,018**. A space
+can therefore answer at most 1,018 questions positively. The computation
+does not establish that any space attains the bound.
+
+Give each question an indicator whose truth requires all its signed
+conditions. Award one point per group in which at least one indicator
+is true. We can turn on the indicators of all satisfied questions
+simultaneously, and at most one can be true in each group. Thus the
+maximum score equals the maximum number of satisfied questions.
+The check uses RC2 to solve this MaxSAT problem, then discards the
+indicators and checks the clauses and the score on the original signs.
 
 ## Joint consistency check
 
@@ -574,6 +589,15 @@ and computes the maximum Jaccard similarity and largest MinHash bucket
 from the profiles witnessing the deletions. It reports the number of
 pairs with opposite forced signs and repeats the grouping argument
 for the bound on shared witnesses.
+
+The MaxSAT check was added after the release revision. To include it,
+run the [current checker](crosscheck.py) from the root of the release
+checkout with the same inputs, binary and unpacked bundle. Set
+`checker` to the absolute path of the current `crosscheck.py`.
+
+```sh
+.venv/bin/python "$checker" "$work" --long-targets --bundle "$work/bundle"
+```
 
 Checking operator paths through discarded candidates requires the
 graph from the search. The full graph check runs before export.

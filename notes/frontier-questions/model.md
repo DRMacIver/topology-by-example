@@ -183,6 +183,12 @@ both tests again with those closures as targets would also exclude 3,758
 other shortlisted questions that pass the first two tests. These counts
 precede the bounded search and the graph exclusions.
 
+Of the 10,000 questions in the release, 24 repeat an earlier list of
+signed conditions up to order. A further nine have the same consequences
+as an earlier question under the 8,033 unconditional clauses. The
+comparison uses only the questions, so these 33 matches say nothing
+about whether an answer was available.
+
 For a separate selection from the five shortlists that excludes
 historical repeats, run
 `uv run python notes/frontier-questions/prepare.py WORK --history`.
@@ -272,8 +278,10 @@ original bucket assignments. It checks that the property sets are
 distinct and bounds the number of questions that one example can answer positively.
 It groups the questions so that every pair in a group forces opposite
 signs of at least one property. A single space can therefore witness at most one
-question in each group. The number of groups is an upper bound and
-need not be optimal.
+question in each group. The checker then uses these groups to
+[compute the exact maximum](README.md#how-many-questions-can-share-a-witness)
+for one assignment satisfying the unconditional clauses. This gives
+an upper bound of 1,018 questions for one space.
 
 To compare a release with another version of the library, build
 `tbe-frontier` in release mode and set `archive` to the tarball path.
@@ -286,8 +294,16 @@ uv run python notes/frontier-questions/crosscheck.py work/frontier-comparison --
 
 This maps properties by identifier and checks that their Lean expressions
 agree. It counts questions witnessed by a profile and questions ruled out
-by the unconditional clauses. It reports only totals. Other arguments
-may settle questions in the remaining group.
+by the unconditional clauses. Among the remaining questions, it counts
+how many have each of the following features. The counts can overlap.
+
+* A single deletion has no witness.
+* A witness to a deletion leaves the omitted sign undecided.
+* A profile with at least 340 known signs contradicts none of the conditions.
+
+For example, adding a partial profile can disqualify a question from
+a fresh search while leaving its answer unknown. The comparison reports
+only totals. It omits the operator sweep and bounded queries.
 
 ## Fitting on a separate set of attempts
 

@@ -315,6 +315,31 @@ def test_sharing_bound_counts_pairs_once_and_groups_only_opposing_closures():
         bound([[0, 1]])
 
 
+def test_simultaneous_maximum_can_be_below_the_pairwise_bound():
+    from itertools import product
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    # No single assignment can make a, b and c true even though every
+    # pair can hold. The implication from d to a creates a further conflict.
+    pool = {"prop_ids": list("abcd"), "zfc_clauses": [[1, 3, 5], [7, 0]]}
+    clauses = [[check["dimacs"](x) for x in row] for row in pool["zfc_clauses"]]
+    models = [{2 * i + sign for i, sign in enumerate(v)} for v in product((0, 1), repeat=4)]
+    valid = [m for m in models if all(m.intersection(row) for row in pool["zfc_clauses"])]
+    with Cadical195(bootstrap_with=clauses) as solver:
+        for questions in (
+            [[0], [2], [4]],
+            [[1], [6], [2], [4]],
+            [[0], [0], [2, 4], [1, 7], [6, 3], [5]],
+        ):
+            closures = [check["closure"](solver, q) for q in questions]
+            _, groups = check["sharing_groups"](closures)
+            expected = max(sum(set(q) <= m for q in questions) for m in valid)
+            assert check["maximum_shared"](questions, pool, groups) == expected
+            if len(questions) == 3:
+                assert (len(groups), expected) == (3, 2)
+
+
 def test_comparison_uses_signed_names_and_preserves_unknowns():
     compare = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["compare_library"]
     glossary = [dict(id="a", lean_expr="A X"), dict(id="b", lean_expr="B X")]
@@ -329,7 +354,11 @@ def test_comparison_uses_signed_names_and_preserves_unknowns():
     rows = [dict(literals=q) for q in [["~a", "b"], ["~a", "~b"], ["a", "~b"]]]
     # The extra predicate c makes the all-negative conjunction inconsistent.
     with Glucose4(bootstrap_with=[[1, 2], [-2, 3]]) as solver:
-        assert compare(kb, pool, solver, glossary, rows) == dict(witnesses=1, contradictions=1, neither=1)
+        # In the remaining question the deletion of a has no witness.
+        # The profile witnessing the deletion of ~b is silent about b.
+        assert compare(kb, pool, solver, glossary, rows) == dict(
+            witnesses=1, contradictions=1, neither=1, missing_face=1, undecided=1,
+        )
         with pytest.raises(ValueError, match="predicate"):
             compare(kb, pool, solver, [dict(id="a", lean_expr="different")], rows)
         with pytest.raises(ValueError, match="disagree"):
@@ -337,6 +366,31 @@ def test_comparison_uses_signed_names_and_preserves_unknowns():
         solver.add_clause([3])
         with pytest.raises(ValueError, match="witnessed"):
             compare(kb, pool, solver, glossary, rows)
+
+
+def test_comparison_counts_questions_once_per_profile_filter():
+    compare = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["compare_library"]
+    ids = [f"p{i}" for i in range(341)]
+    kb = dict(fingerprint="later", properties=[dict(id=p, lean=p) for p in ids])
+    glossary = [dict(id=p, lean_expr=p) for p in ids[:2]]
+    rows = [dict(literals=ids[:2])]
+
+    def profile(omitted, width, reverse=False):
+        mask = sum(1 << (2 * i) for i in range(width) if i != omitted)
+        if reverse:
+            mask |= 1 << (2 * omitted + 1)
+        words = [(mask >> k) & (2**64 - 1) for k in range(0, mask.bit_length(), 64)]
+        return dict(bits=dict(words=words), coverage=mask.bit_count(), is_shadow=False)
+
+    with Glucose4() as solver:
+        for width in (340, 341):
+            pool = dict(kb_fingerprint="later", prop_ids=ids, profiles=[profile(i, width) for i in (0, 1)])
+            expected = dict(neither=1, undecided=1)
+            if width == 341:
+                expected["high_coverage"] = 1
+            assert compare(kb, pool, solver, glossary, rows) == expected
+        pool["profiles"] = [profile(i, 341, reverse=True) for i in (0, 1)]
+        assert compare(kb, pool, solver, glossary, rows) == dict(neither=1)
 
 
 def test_independent_frontier_check_finds_nonunit_consequences():
