@@ -609,8 +609,8 @@ def test_matrix_proofs(tables):
     answers = list(csv.DictReader(out))
     assert len(answers) == 182
     assert [(r["premise"], r["conclusion"]) for r in answers] == list(itertools.permutations(matrix.further, 2))
-    assert Counter(r["status"] for r in answers) == {"implied": 2, "refuted": 171, "undetermined": 9}
-    assert len(pair_table.models) == 16
+    assert Counter(r["status"] for r in answers) == {"implied": 2, "refuted": 172, "undetermined": 8}
+    assert len(pair_table.models) == 17
     assert not any(r["large_cardinal"] for r in answers)
     for r in answers:
         p, q = r["premise"], r["conclusion"]
@@ -694,13 +694,22 @@ def test_profile_theorems(tables):
 
 @pytest.mark.integration
 def test_named_theorems_exist(tables):
-    """Each theorem named for a rule or a model is declared in the library."""
+    """Only count solutions reachable from the catalogue's actual imports."""
+    from topology_by_example import catalogue, lean_dependencies
+
     names = {item["theorem"] for item in tables.theorems + tables.joint}
-    source = "\n".join(
-        path.read_text()
-        for folder in ("Axioms", "Theorems", "OpenProblems/Resolved", "Forcing")
-        for path in (LEAN / folder).rglob("*.lean")
-    )
+    sources = [path.read_text() for folder in ("Axioms", "Theorems", "Forcing")
+               for path in (LEAN / folder).rglob("*.lean")]
+    pending = set(catalogue.universe_rule_modules()) | set(catalogue.universe_joint_modules())
+    seen = set()
+    while pending:
+        mod = pending.pop()
+        seen.add(mod)
+        text = LEAN.parent.joinpath(*mod.split(".")).with_suffix(".lean").read_text()
+        sources.append(text)
+        pending.update(dep for dep in lean_dependencies.imports(text)
+                       if dep.startswith("TopologyByExample.OpenProblems.") and dep not in seen)
+    source = "\n".join(sources)
     declared = set(re.findall(r"theorem (?:[\w.]+\.)?(\w+)", source))
     assert {name for name in names if name.split(".")[-1] not in declared} == set()
 
@@ -720,8 +729,14 @@ def test_interpretation_claim_coverage(tables):
         "(Set.univ : Set ZFSet.{0})", ["not", "TopologyByExample.UniversePrinciple.UC"],
     ]
     assert {k for k, check in checks.items() if check["target"][0] == "implies"} == {
-        "CL", "CV", "DW", "FB", "FG", "GF", "SL", "SO",
+        "CL", "CV", "DW", "FB", "FG", "GF", "~N", "SL", "SO",
     }
+    assert checks["~N"]["target"] == [
+        "implies", "TopologyByExample.Forcing.Tracked.NoncompactIn (Set.univ : Set ZFSet.{0})",
+        ["not", "TopologyByExample.UniverseProperty.N"],
+    ]
+    with pytest.raises(ValueError, match="one-way interpretation of ~N cannot witness N"):
+        tables.predicate(("N", True))
 
 
 def test_model_cannot_use_converse_of_sufficient_condition():
@@ -817,6 +832,10 @@ def test_joint_families(tables):
     assert dict(I=True, PP=True, N=True).items() <= lean.realised[pp].items()
     assert dict(I=True, FP=True, SQ=True, B=True, A=True).items() <= lean.realised[sq].items()
     assert "A" not in lean.realised[pp] and "N" not in lean.realised[sq]
+    tracked = prefix + "exists_ch_points_noncompact"
+    assert dict(BN=True, FP=True, SQ=True, O=True, A=True, N=False, B=True, J=True).items() <= (
+        lean.realised[tracked].items())
+    assert checks[tracked]["target"].count("∃") == 1
     for theorem, suffix in (("realised_all_large_borelGuessesMissed", ""),
                             ("exists_all_large_noTree_free", "_noTree")):
         key = f"TopologyByExample.Forcing.UniverseProfile.{theorem} (realised_all_large{suffix})"
@@ -988,9 +1007,9 @@ def test_signed_universe_table(tables):
     pairs, triples = tool.audit(u, triples=True)
     assert len(pairs) == 1404
     assert Counter((f.status, f.level) for f in pairs.values()) == {
-        ("implied", "lean"): 85, ("refuted", "lean"): 1272,
+        ("implied", "lean"): 85, ("refuted", "lean"): 1273,
         ("refuted", "checked"): 2,
-        ("refuted", "paper"): 4, ("undetermined", ""): 41,
+        ("refuted", "paper"): 4, ("undetermined", ""): 40,
     }
     assert len(triples) == 83
     assert all(f.level == "lean" for f in triples.values())
@@ -999,7 +1018,7 @@ def test_signed_universe_table(tables):
                 "A, F => B", "A, J => B", "Al, T => ~V", "Mp, T => ~V",
             }
     for pattern in ("~Co, K", "X, K", "X, A", "E, K", "C, A", "C, B", "Co, A", "~O, B",
-                    "~N, B", "~A, B", "K, ~A", "N, ~A", "A, ~J", "~J, Tr", "N, I", "A, I", "B, I"):
+                    "~N, B", "~N, A", "~A, B", "K, ~A", "N, ~A", "A, ~J", "~J, Tr", "N, I", "A, I", "B, I"):
         witness = pairs[tuple(u.literals(pattern))]
         assert witness.level == "lean" and not witness.large_cardinal
     assert {tool.show(p) for p, f in pairs.items() if f.level == "lean" and f.large_cardinal} == {
@@ -1052,12 +1071,12 @@ def test_signed_universe_table(tables):
     assert model10["T"] is False
     table = tool.triple_table(u)
     assert Counter(t.witness.level or t.witness.status for t in table) == {
-        "lean": 17161, "checked": 123, "paper": 102,
-        "excluded": 3675, "undetermined": 2339,
+        "lean": 17195, "checked": 122, "paper": 102,
+        "excluded": 3675, "undetermined": 2306,
     }
     gaps = [t for t in table if t.witness.status == "undetermined"]
-    assert sum(all(p.level for p in t.pairs) for t in gaps) == 852
-    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 733
+    assert sum(all(p.level for p in t.pairs) for t in gaps) == 865
+    assert sum(all(p.level == "lean" for p in t.pairs) for t in gaps) == 745
     by_pattern = {tool.show(t.pattern): t for t in table}
     assert by_pattern["X, K, ~Al"].witness.level == "lean"
     assert by_pattern["~B, ~J, ~F"].witness.level == "lean"
@@ -1199,9 +1218,9 @@ def test_universe_functions(tables):
     u = Universe("paper", tables)
     search = Search(u)
     partial = [eq for k in range(1, 4) for eq in search.equations(k, partial=True)]
-    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 22, 3: 488}
+    assert Counter(len(eq.inputs) for eq in partial) == {1: 2, 2: 21, 3: 361}
     full = [eq for k in range(1, 5) for eq in search.equations(k)]
-    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 2, 3: 9}
+    assert Counter(len(eq.inputs) for eq in full) == {1: 2, 2: 1, 3: 4}
     assert {eq for eq in full if len(eq.inputs) <= 3} == {
         eq for eq in partial if all(level != "?" for level, _, _ in search.evidence(eq))}
     former = Equation("T", ("X", "Hu", "B", "Al"), "0-0-00101-1-1111")
@@ -1242,10 +1261,19 @@ def test_universe_functions(tables):
     assert together(other) == 30884
     third = Equation("N", ("C", "A"), "0111")
     assert together(other, third) == 16783
-    assert search.compatible([other, third])
+    assert not search.compatible([other, third])
     candidates = [eq for eq in full if eq.output != "BN"]
     checked = Search(verified)
-    assert [len(g) for g in checked.largest(candidates)] == [11]
+    # The same CH extension rules out six equations, including N = C ∨ A.
+    tracked = "TopologyByExample.Forcing.UniverseProfile.exists_ch_points_noncompact"
+    for eq in (third, Equation("B", ("X", "N", "T"), "0111-0-1"),
+               Equation("N", ("E", "O", "B"), "01010001"),
+               Equation("N", ("E", "T", "A"), "01110101"),
+               Equation("N", ("O", "B", "Hp"), "00100011"),
+               Equation("N", ("O", "B", "F"), "00100011")):
+        assert eq not in partial
+        assert not checked.fits([eq], tracked)
+    assert [len(g) for g in checked.largest(candidates)] == [5, 5]
     # The self-projecting tree rules out K = B ∧ Hp while realising B with ¬O.
     key = "TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)"
     assert not checked.fits([Equation("K", ("B", "Hp"), "0001")], key)
@@ -1257,12 +1285,15 @@ def test_universe_functions(tables):
                             "TopologyByExample.Forcing.Tall.exists_filling_columns "
                             "(realised_largeTowerNumber_noTree)")
     groups = search.largest(candidates)
-    assert [len(g) for g in groups] == [7, 7]
+    assert [len(g) for g in groups] == [5, 5]
+    assert {next(iter(set(candidates) - set(g))) for g in groups} == {
+        Equation("K", ("L", "B"), "0001"), Equation("T", ("X", "B", "V"), "00101-1-"),
+    }
     crossing = "TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower"
     assert not checked.fits([Equation("J", ("E", "B"), "0111")], f"{crossing} (realised_martinAxiom)")
     assert Equation("K", ("Co", "L", "A"), "0001--11") in full
     candidate = Equation("N", ("O", "B", "F"), "00100011")
-    assert all(candidate in g and law not in g for g in groups)
+    assert all(candidate not in g and law not in g for g in groups)
     assert together(candidate) == 47964 - 23591
     assert Counter(level for level, _, _ in search.evidence(candidate)) == {
         "lean": 7, "paper": 1,

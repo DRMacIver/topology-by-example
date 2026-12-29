@@ -450,6 +450,7 @@ interpretations:
   MG: {predicate: MillerGroupingIn, proof: TopologyByExample.Forcing.MillerGroupingIn.univ_iff}
   MR: {predicate: MillerReapingIn, proof: TopologyByExample.Forcing.MillerReapingIn.univ_iff}
   ~Me: {predicate: DominatingNumberEqAleph1In, proof: TopologyByExample.UniverseProperty.dominating_iff_not_Me}
+  ~N: {predicate: Tracked.NoncompactIn, proof: TopologyByExample.UniverseProperty.not_N_of_noncompactIn, forward: true}
   NA: {predicate: NontrivialAutomorphismIn, proof: TopologyByExample.Forcing.NontrivialAutomorphismIn.univ_iff}
   NB: {predicate: NoTowerOfLengthOmegaTwoIn, proof: TopologyByExample.Forcing.noTowerOfLengthOmegaTwoIn_univ_iff}
   NE: {predicate: NullCoveringEqContinuumIn, proof: TopologyByExample.Forcing.nullCoveringEqContinuumIn_univ_iff}
@@ -712,6 +713,7 @@ joint:
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_hechler_noTree_freeOrBounded_separation, profile: realised_hechler_noTree, also: 'C2, FB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_ch_pointFamiliesFreeIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'PP'}
 - {theorem: TopologyByExample.Forcing.UniverseProfile.exists_ch_splittingFarHasFreeSequenceIn_seqCompactPointsFullIn, profile: realised_continuumHypothesis_souslinHypothesis, also: 'FP, SQ'}
+- {theorem: TopologyByExample.Forcing.UniverseProfile.exists_ch_points_noncompact, also: 'BN, FP, SQ, ~N'}
 - {theorem: TopologyByExample.Forcing.RandomTrees.IdealChains.exists_ch_ranked, profile: realised_continuumHypothesis_souslinHypothesis, also: 'RK, DP, WB, SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.ProtectedTree.exists_ch_separation, profile: realised_continuumHypothesis_souslinHypothesis, also: 'SE, ~UC'}
 - {theorem: TopologyByExample.Forcing.CompactPoints.exists_cohen_ladder_points, profile: realised_noSouslin_cohen, also: 'C2, PP, FP, SQ, SC, UL, AI'}

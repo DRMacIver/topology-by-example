@@ -647,6 +647,16 @@ def universe_rule_modules():
     yield f"{base}.InternalForms.WeakDiamond"
     yield f"{base}.LindelofCones.ConesUniv"
     yield f"{base}.LindelofCones.LaddersUniv"
+    yield f"{base}.MarkedTree.Rule"
+
+
+def universe_joint_modules():
+    """Joint model statements proved outside the main library."""
+    base = "TopologyByExample.OpenProblems.Resolved"
+    yield f"{base}.SubOstaszewski.Model"
+    yield f"{base}.UniverseProperties.RefinedSplittingHechlerRow"
+    yield f"{base}.UniverseProperties.RefinedSplittingNonMeagreRow"
+    yield f"{base}.UniverseProperties.RefinedSplittingRows"
 
 
 def _olean_exists(mod: str, lean_dir: Path = LEAN_DIR) -> bool:
@@ -840,13 +850,7 @@ def main():
         if not args.sections or {"universe-rules", "universe-interpretations"}.intersection(args.sections):
             mods = sorted(set(mods).union(universe_rule_modules()))
         if not args.sections or "universe-joint" in args.sections:
-            # Some model statements live in solutions outside the main library.
-            mods = sorted(set(mods) | {
-                "TopologyByExample.OpenProblems.Resolved.SubOstaszewski.Model",
-                "TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingHechlerRow",
-                "TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingNonMeagreRow",
-                "TopologyByExample.OpenProblems.Resolved.UniverseProperties.RefinedSplittingRows",
-            })
+            mods = sorted(set(mods).union(universe_joint_modules()))
         expected_dense = (
             {slice_lean_name(s): dense_inputs(c, s) for s in c.slices.values() if s.lean}
             if not args.sections and not args.only
