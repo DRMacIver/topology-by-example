@@ -14,8 +14,11 @@ notes: >-
   Homogeneity transports a chart in a top-dimensional cell to every
   point. On a connected closed manifold with a CW structure, vanishing
   Euler characteristic gives an isotopy from the identity to a
-  fixed-point-free homeomorphism. In dimension three, PL approximation
-  and triangulation from DifferentialGeometry v1.0.0 give a finite
-  triangulation. A matching of incident faces and two isotopies on
+  fixed-point-free homeomorphism. In dimension three a finite
+  triangulation exists by a classical theorem of Moise. Its proof here
+  is ported from version 1.0.0 of DifferentialGeometry, by the
+  DifferentialGeometry contributors, whose incorporated sources are
+  credited in lean/Moise/README.md. The remaining steps are proved in
+  this library. A matching of incident faces and two isotopies on
   the barycentric subdivision then give a motion without fixed points
   at every positive time.
