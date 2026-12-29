@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.ContinuumCube
 public import TopologyByExample.Spaces.RigidCompactCombAttachment
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.DenseInjectiveSequence
 
 /-!
 # Rigid continuum cube
@@ -26,16 +27,6 @@ open Set Function Topology TopologicalSpace
 
 namespace TopologyByExample.Spaces.RigidContinuumCube
 
-/-- An infinite separable $T_1$ space has an injective dense sequence. -/
-private theorem dense_injection (X : Type*) [TopologicalSpace X] [SeparableSpace X]
-    [T1Space X] [Infinite X] : ∃ d : ℕ → X, Injective d ∧ Dense (range d) := by
-  obtain ⟨S, hSc, hSd⟩ := exists_countable_dense X
-  have : Countable S := hSc.to_subtype
-  have : Infinite S := hSd.infinite.to_subtype
-  obtain ⟨e⟩ : Nonempty (ℕ ≃ S) := nonempty_equiv_of_countable
-  exact ⟨Subtype.val ∘ e, Subtype.val_injective.comp e.injective,
-    by simpa [range_comp, e.surjective.range_eq] using hSd⟩
-
 private theorem continuumCubeProd_infinite : Infinite (ContinuumCube × unitInterval) :=
   have : Infinite unitInterval := Set.infinite_coe_iff.mpr (Set.Icc_infinite zero_lt_one)
   Infinite.of_injective (fun t : unitInterval ↦ (fun _ ↦ (0 : unitInterval), t))
@@ -45,7 +36,7 @@ private theorem exists_continuumCubeProdDenseSeq :
     ∃ d : ℕ → ContinuumCube × unitInterval, Injective d ∧ Dense (range d) := by
   have : SeparableSpace ContinuumCube := ContinuumCube.separableSpace
   have : Infinite (ContinuumCube × unitInterval) := continuumCubeProd_infinite
-  exact dense_injection (ContinuumCube × unitInterval)
+  exact exists_injective_denseRange_of_infinite (ContinuumCube × unitInterval)
 
 /-- A chosen injective dense sequence in `ContinuumCube × unitInterval`. -/
 noncomputable def continuumCubeProdDenseSeq : ℕ → ContinuumCube × unitInterval :=

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3370
+resolution: equivalent
+equivalent_to: TBE-OP-0931
+negated: true
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TriodCoincidence.op3370
+points: 60
+notes: >-
+  McDowell states this equivalence in "Coincidence values of commuting functions" (Topology
+  Proc. 34 (2009), 365–384, pp. 380–381). As in Lemma 4 there, the nested images under
+  iterates of the composite of two commuting maps intersect in a nonempty continuum which both
+  maps send onto itself. The proof here also shows that, when there is no coincidence, this
+  continuum is a triod. If it missed one of the open arms, a difference of two coordinates
+  would embed it in the line, forcing a coincidence by the intermediate value theorem. So it
+  meets all three arms and consists of an initial interval of each. Rescaling those intervals
+  transfers the two surjections to the whole triod. Existence of such maps remains open as
+  TBE-OP-0931.

@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.SparseTwin029
+import TopologyByExample.Theorems.PreconnectedPairs
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -29,17 +30,14 @@ namespace TopologyByExample
 theorem not_biconnected_of_specialization_pairs {X : Type*} [TopologicalSpace X] {a b c d : X}
     (hab : a ⤳ b) (hcd : c ⤳ d) (hd : [a, b, c, d].Nodup) : ¬ BiconnectedSpace X := by
   intro _
-  have conn {x y : X} (h : x ⤳ y) : IsPreconnected ({x, y} : Set X) := by
-    apply (isPreconnected_singleton (x := x)).subset_closure (by simp)
-    apply insert_subset (subset_closure (mem_singleton x))
-    exact singleton_subset_iff.mpr (specializes_iff_mem_closure.mp h)
   simp only [List.nodup_cons, List.mem_cons, List.not_mem_nil, or_false, List.nodup_nil,
     and_true, not_or] at hd
   have hsep : Disjoint ({a, b} : Set X) {c, d} := by
     rw [Set.disjoint_left]
     simp only [mem_insert_iff, mem_singleton_iff]
     grind
-  rcases BiconnectedSpace.subsingleton_or_subsingleton (conn hab) (conn hcd) hsep with h | h
+  rcases BiconnectedSpace.subsingleton_or_subsingleton (isPreconnected_pair_iff.mpr (Or.inl hab))
+      (isPreconnected_pair_iff.mpr (Or.inl hcd)) hsep with h | h
   · exact hd.1.1 (h (by simp) (by simp))
   · exact hd.2.2.1 (h (by simp) (by simp))
 

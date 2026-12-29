@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1108
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreCp.not_op1108
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Formalise, with strings of natural numbers in place of binary strings, the example of A. Dow
+  and P. Simon, Spaces of continuous functions over a Ψ-space, Topology Appl. 153 (2006),
+  2260–2271, Theorem 5. Under diamond take countably many isolated finite strings and ℵ₁
+  branches, each approached by its prefixes. This is a separable Tychonoff Moore space. At
+  each stage choose, if possible, a function missing the predicted basic open sets of Cₚ whose
+  limits are continuous in the branch variable near most branches. Later branches are chosen
+  where the earlier functions have this property. When the prediction is correct, a finite
+  list of evaluation conditions met by the chosen function can be replaced by one in the
+  prediction, a contradiction. Thus Cₚ is Lindelöf. The branches form an uncountable closed
+  discrete set, so the separable space is not metrizable. The consistency of a positive answer
+  is not settled here.

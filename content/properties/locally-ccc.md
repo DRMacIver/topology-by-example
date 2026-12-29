@@ -1,7 +1,7 @@
 ---
 name: "Locally ccc"
 aliases: ["local countable chain condition"]
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.LocallyCCCSpace X
 lean_invariant: TopologyByExample.LocallyCCCSpace.invariant

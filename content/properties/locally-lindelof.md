@@ -1,6 +1,6 @@
 ---
 name: "Locally Lindelöf"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.LocallyLindelofSpace X
 lean_invariant: TopologyByExample.LocallyLindelofSpace.invariant

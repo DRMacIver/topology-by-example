@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1140
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltraWords.op1140
+points: 60
+notes: >-
+  In the Boolean cube indexed by subsets of the naturals take finitely additive tests
+  trivial on sufficiently late tails, subject to a thinning condition on disjoint blocks. A
+  diagonal argument forces convergent sequences to be eventually constant, hence sequential
+  completeness. The group contains the principal evaluations and the quotients of any two
+  free evaluations, but no free evaluations themselves. The principal sequence therefore
+  acquires a limit along every free ultrafilter under every continuous homomorphism into a
+  countably compact group. Closed embedding into a product of such groups would force a
+  missing limit back into the group.

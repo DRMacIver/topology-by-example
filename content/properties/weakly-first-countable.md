@@ -1,6 +1,6 @@
 ---
 name: Weakly first countable
-role: secondary
+role: main
 cross_ids:
   pi-base: P000228
 lean: TopologyByExample.RadialMore.Weak X

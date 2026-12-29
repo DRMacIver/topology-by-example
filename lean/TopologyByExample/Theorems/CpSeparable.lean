@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Theorems.CpCountability
 public import TopologyByExample.Theorems.CpTransfers
 public import TopologyByExample.Theorems.TinyBundle013
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 import TopologyByExample.Theorems.CompactHausdorffCore
+import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Separable pointwise function spaces
@@ -128,16 +129,6 @@ theorem compression_or_totallyPathDisconnected (hx : CompletelyRegularSpace X) (
       exact hdense.denseRange_subtypeVal.equalizer (continuous_eval x) (continuous_eval y)
         (funext fun g ↦ congrFun heq g)
     exact (isInducing_evaluation hp).injective hh
-  let := TopologicalSpace.metrizableSpaceMetric Y
-  let := Encodable.ofCountable D
-  let := PiCountable.metricSpace (F := fun _ : D ↦ Y)
-  let t := TopologicalSpace.induced e inferInstance
-  have hle : tx ≤ t := continuous_iff_le_induced.mp he
-  let := tx
-  refine ⟨⟨t, hle, ?_⟩⟩
-  let : TopologicalSpace X := t
-  have hE : IsEmbedding e := ⟨⟨rfl⟩, hi⟩
-  have := hE.isInducing.secondCountableTopology
-  exact ⟨hE.metrizableSpace, inferInstance⟩
+  exact SeparableCompression.of_injection he hi
 
 end TopologyByExample.PointwiseFunctionSpace

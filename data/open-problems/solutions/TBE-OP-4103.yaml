@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4103
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TwoStars.op4103
+points: 60
+notes: >-
+  Use countably many compact ccc rows from the Stone space of the measure algebra. Designate
+  small clopen sets at each level covering every tuple of bounded length, always including a
+  fixed point. Add limit points for a maximal almost disjoint family of systems of clopen
+  pieces, with earlier pieces missing later designated sets. Summable measure bounds ensure
+  pseudocompactness by allowing thinning of any witness to an unbounded continuous function.
+  Given finitely many points, a suitably chosen later row misses their first star for the
+  row and system cover. Its fixed point misses their second star.

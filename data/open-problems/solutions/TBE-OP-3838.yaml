@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3838
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EssentialPoints.op3838
+points: 60
+notes: >-
+  Inside β(ℕ × ℕ) keep the principal ultrafilters and those projecting freely to the first
+  coordinate. In a pseudocompact extension each row has an accumulation point outside the
+  subspace. If all chosen points were essential for pseudocompactness, unbounded functions
+  after their deletion would give two disjoint sets of isolated points whose closures both
+  contain all the chosen points. Their closed intersection misses the original space.
+  Separating it from the compact set over the free ultrafilters leaves a whole row on the
+  latter side, contradicting the choice of its accumulation point. Thus a single added point
+  can always be deleted.

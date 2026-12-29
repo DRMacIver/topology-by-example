@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.ProjectionAssembly
+public import TopologyByExample.Theorems.ProjectionContraction
 public import TopologyByExample.Spaces.CWManifoldLandmarks
 public import TopologyByExample.Operators.WedgeAt
 import TopologyByExample.Spaces.TinyBundle020
@@ -56,10 +57,6 @@ namespace Tag
 abbrev S := EuclSphere 2
 
 variable {X : Type} [TopologicalSpace X] {s : S} {x : X}
-
-/-- A contraction relative to the attachment point, starting at the constant map. -/
-abbrev Contraction (x : X) :=
-  (ContinuousMap.const X x).HomotopyRel (ContinuousMap.id X) {x}
 
 local notation "W" => WedgeAt S X s x
 

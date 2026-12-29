@@ -1,0 +1,25 @@
+problem_id: TBE-OP-3829
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeletedCorner.not_op3829
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+points: 30
+notes: >-
+  Use a free countably complete ultrafilter on the rows and the filter of sets with small
+  complement on a larger set of columns. Include a sequence of extra columns and remove
+  their points on the limiting row. Delete the remaining corner to form the subspace. For
+  products with a perfect preimage of a metrizable space, use the countable neighbourhood
+  base of a compact fibre to obtain uniform estimates on many rows. Every continuous real
+  function on the subspace product extends. A partition with a different coordinate for
+  each row, of value 1/(n+1) in extra column n, is locally finite on the subspace but
+  cannot extend locally finitely at the corner. The subspace is not closed; the question
+  allows arbitrary subsets. By results quoted in the source, a counterexample here also
+  answers Questions 17 and 19 (TBE-OP-3828 and TBE-OP-3076), which are proved directly.
+  Negative consistency is relative to a supercompact cardinal; the passage from it to the
+  ultrafilter is due to Deklan Webster. The unpaid half, the consistency of a positive
+  answer, remains open.

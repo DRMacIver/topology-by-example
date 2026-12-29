@@ -8,8 +8,9 @@ module
 public import TopologyByExample.Theorems.CpClopenCountability
 import TopologyByExample.Theorems.CompactHausdorffCore
 import TopologyByExample.Theorems.GDeltaProperties
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 import Mathlib.Tactic.TFAE
+import TopologyByExample.Theorems.SeparableCompressionMaps
 
 /-!
 # Separable Boolean function spaces and the double iterate
@@ -57,17 +58,7 @@ theorem compression_of_totallySeparated (hx : TotallySeparatedSpace X)
   let e (x : X) (f : D) := f.val.toFun x
   have he : Continuous e := continuous_pi fun f ↦ f.val.toContinuousMap.continuous
   have hi : Function.Injective e := injective_restricted_evaluation hd
-  let := TopologicalSpace.metrizableSpaceMetric Y
-  let := Encodable.ofCountable D
-  let := PiCountable.metricSpace (F := fun _ : D ↦ Y)
-  let t := TopologicalSpace.induced e inferInstance
-  have hle : tx ≤ t := continuous_iff_le_induced.mp he
-  let := tx
-  refine Or.inl ⟨t, hle, ?_⟩
-  let : TopologicalSpace X := t
-  have he' : IsEmbedding e := ⟨⟨rfl⟩, hi⟩
-  have := he'.isInducing.secondCountableTopology
-  exact ⟨he'.metrizableSpace, inferInstance⟩
+  exact Or.inl (SeparableCompression.of_injection he hi)
 
 /-- A continuous injection into a totally separated space with a countable
 network makes the pointwise space separable for second countable targets. -/
@@ -128,8 +119,7 @@ theorem separable_double_bool [SeparableSpace X] :
   have : Countable D := hc.to_subtype
   let e (f : PointwiseFunctionSpace X Bool) (x : D) := f.toFun x.val
   have he : Continuous e := continuous_pi fun x ↦ continuous_eval x.val
-  exact separable_of_bool_cube he fun f g h ↦ eq_of_eqOn_dense hd fun x hx ↦
-    congrFun h ⟨x, hx⟩
+  exact separable_of_bool_cube he (injective_restriction hd)
 
 /-- For a zero-dimensional domain separability can be tested using
 a single Gδ point of the Boolean pointwise space, or its double iterate. -/

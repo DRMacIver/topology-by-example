@@ -8,6 +8,7 @@ module
 public import TopologyByExample.OpenProblems.Resolved.ConnectedEfimov.Step
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
+import TopologyByExample.Theorems.ProductStageMetric
 
 /-!
 # A slowly varying sequence clustering in the connected Fedorchuk compactum
@@ -33,7 +34,7 @@ open scoped Cardinal
 
 namespace TopologyByExample.ConnectedEfimov
 
-open ConnectedFedorchuk
+open ConnectedFedorchuk ProductStages
 
 /-- The stages `ω₁`. -/
 public abbrev Stage : Type := OrdinalCombinatorics.OmegaOne
@@ -42,9 +43,6 @@ public abbrev Stage : Type := OrdinalCombinatorics.OmegaOne
 public abbrev Amb : Type := Stage → unitInterval
 
 noncomputable section
-
-local instance : OrderBot OrdinalCombinatorics.OmegaOne :=
-  WellFoundedLT.toOrderBot OrdinalCombinatorics.OmegaOne
 
 /-- The connected Fedorchuk compactum as a subset of the cube. -/
 public def KSet (h : OrdinalCombinatorics.Diamond) : Set Amb :=
@@ -69,41 +67,28 @@ def enum (h : OrdinalCombinatorics.Diamond) : Stage → Set ℕ :=
 theorem enum_surjective (h : OrdinalCombinatorics.Diamond) : Surjective (enum h) :=
   Classical.choose_spec (exists_enum h)
 
-/-- Distance below `γ` to the stage-`γ` split point (zero at the bottom stage). -/
+/-- The distance to the split fibre, capped at one for the slow-step construction. -/
 def dd (D : FedorchukData) (γ : Stage) (x : Amb) : ℝ :=
-  if hγ : ⊥ < γ then distBelow γ hγ x (splitPt D γ) else 0
+  min 1 (distBelow γ x (splitPt D γ))
 
-theorem dd_of_pos (D : FedorchukData) {γ : Stage} (hγ : ⊥ < γ) (x : Amb) :
-    dd D γ x = distBelow γ hγ x (splitPt D γ) :=
-  dite_eq_left hγ
+theorem continuous_dd (D : FedorchukData) (γ : Stage) : Continuous (dd D γ) :=
+  continuous_const.min (continuous_distBelow_left γ (splitPt D γ))
 
-theorem continuous_dd (D : FedorchukData) (γ : Stage) : Continuous (dd D γ) := by
-  by_cases hγ : ⊥ < γ
-  · have heq : dd D γ = fun x ↦ distBelow γ hγ x (splitPt D γ) := funext (dd_of_pos D hγ)
-    rw [heq]
-    exact continuous_distBelow_left γ hγ (splitPt D γ)
-  · have heq : dd D γ = fun _ ↦ 0 := funext fun _ ↦ dite_eq_right hγ
-    rw [heq]
-    exact continuous_const
+theorem dd_mem (D : FedorchukData) (γ : Stage) (x : Amb) : 0 ≤ dd D γ x ∧ dd D γ x ≤ 1 :=
+  ⟨le_min zero_le_one (distBelow_nonneg _ _ _), min_le_left _ _⟩
 
-theorem dd_mem (D : FedorchukData) (γ : Stage) (x : Amb) : 0 ≤ dd D γ x ∧ dd D γ x ≤ 1 := by
-  by_cases hγ : ⊥ < γ
-  · rw [dd_of_pos D hγ]
-    exact ⟨distBelow_nonneg _ _ _ _, distBelow_le_one _ _ _ _⟩
-  · simp only [dd, dite_eq_right hγ, le_refl, zero_le_one, and_self]
+theorem dd_pos_iff (D : FedorchukData) (γ : Stage) (x : Amb) :
+    0 < dd D γ x ↔ ¬ Agree γ x (splitPt D γ) :=
+  ⟨fun h ↦ (distBelow_pos_iff γ x _).mp (h.trans_le (min_le_right _ _)),
+    fun h ↦ lt_min zero_lt_one ((distBelow_pos_iff γ x _).mpr h)⟩
 
 theorem dd_sat (D : FedorchukData) {γ : Stage} {x y : Amb} (hxy : Agree γ x y) :
-    dd D γ x = dd D γ y := by
-  by_cases hγ : ⊥ < γ
-  · rw [dd_of_pos D hγ, dd_of_pos D hγ, distBelow_sat_left hγ hxy]
-  · simp only [dd, dite_eq_right hγ]
+    dd D γ x = dd D γ y :=
+  congrArg (min 1) (distBelow_sat_left hxy)
 
 theorem continuousAt_splitMap_of_dd_pos (D : FedorchukData) {γ : Stage} {x : Amb}
-    (hx : 0 < dd D γ x) : ContinuousAt (fun y ↦ (splitMap D γ y : ℝ)) x := by
-  by_cases hγ : ⊥ < γ
-  · rw [dd_of_pos D hγ, distBelow_pos_iff] at hx
-    exact continuous_subtypeVal.continuousAt.comp (splitMap_cont D γ hx)
-  · simp only [dd, dite_eq_right hγ, lt_self_iff_false] at hx
+    (hx : 0 < dd D γ x) : ContinuousAt (fun y ↦ (splitMap D γ y : ℝ)) x :=
+  continuous_subtypeVal.continuousAt.comp (splitMap_cont D γ ((dd_pos_iff D γ x).mp hx))
 
 /-- The first `γ` coordinates of a family of coordinate sequences, padded by zero. -/
 def trunc (γ : Stage) (prev : ∀ ξ < γ, ℕ → unitInterval) (n : ℕ) : Amb :=
@@ -218,11 +203,7 @@ public theorem seed_clusterPt_mem (h : OrdinalCombinatorics.Diamond) {c : Amb}
   by_cases hβ : Agree β c (splitPt D β)
   · exact Or.inl hβ
   right
-  have hpos : 0 < dd D β c := by
-    by_cases hb : ⊥ < β
-    · rw [dd_of_pos D hb, distBelow_pos_iff]
-      exact hβ
-    · exact absurd (fun ξ hξ ↦ absurd (lt_of_lt_of_le hξ (not_lt.1 hb)) (not_lt_bot)) hβ
+  have hpos : 0 < dd D β c := (dd_pos_iff D β c).mpr hβ
   have hdd : Tendsto (fun n ↦ dd D β (trunc β (fun ξ _ ↦ coord h ξ) n)) U (𝓝 (dd D β c)) := by
     simp only [dd_sat D (trunc_agree h β _)]
     exact ((continuous_dd D β).tendsto c).comp hU
@@ -282,11 +263,12 @@ public theorem seed_not_tendsto (h : OrdinalCombinatorics.Diamond) {A : Set ℕ}
     seed_clusterPt_mem h (ClusterPt.mono hc.mapClusterPt (map_mono inf_le_left))
   obtain ⟨ξ, hξ⟩ := enum_surjective h A
   obtain ⟨γ, hγ, hag⟩ := exists_split_over h hmem ξ
-  have hγpos : ⊥ < γ := lt_of_le_of_lt bot_le hγ
   have hkill : A ∈ killSets h γ (trunc γ (fun ξ _ ↦ coord h ξ)) := by
     refine ⟨ξ, hγ, hξ, hA, ?_⟩
     have := ((continuous_dd D γ).tendsto c).comp hc
-    rw [dd_of_pos D hγpos c, (distBelow_eq_zero_iff γ hγpos c _).2 hag] at this
+    have hzero : dd D γ c = 0 := by
+      rw [dd, (distBelow_eq_zero_iff γ c _).mpr hag, min_eq_right zero_le_one]
+    rw [hzero] at this
     exact this.congr fun n ↦ (dd_sat D (trunc_agree h γ n)).symm
   obtain ⟨h0, h1⟩ := (coord_spec h γ).2.2.2 A hkill
   have hlim : Tendsto (fun n ↦ (coord h γ n : ℝ)) (atTop ⊓ 𝓟 A) (𝓝 (c γ : ℝ)) :=

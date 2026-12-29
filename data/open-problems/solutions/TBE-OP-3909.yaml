@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3909
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op3909
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond the space X constructed for TBE-OP-0076 has Lindelöf Cₚ(X), and its square is
+  not σ-metacompact. The plane projections form an uncountable closed discrete family in the
+  square. In a σ-point-finite open expansion of this family, uncountably many projections
+  share one layer and one basic patch of labels. The Luzin property and the Lindelöf property
+  of Cₚ(X) give a condensation point of their first coordinates. This is a continuous scalar
+  function whose large levels are locally constant and unbounded on those labels. Pasting a
+  different projection on each large level gives a continuous pair of functions lying in
+  infinitely many members of the layer, which is a contradiction. The positive consistency
+  direction and the compact case TBE-OP-4149 remain open.

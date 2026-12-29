@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3070
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProductExtension.op3070
+points: 60
+notes: >-
+  Stratifiability gives increasing closed discrete sets of centres and locally finite
+  weights. Each later system fixes earlier centres, while earlier weights vary little
+  between a point and a current centre. A running sum of truncated changes between
+  successive systems stabilises locally. Bounded extensions of the sines and cosines of the
+  scaled sum and scaled original function detect large changes. Downward induction controls
+  all sufficiently late approximations using a continuous threshold. Extending the functions
+  at the centres and combining near this threshold gives the continuous majorant. The proof
+  does not require X to be Tychonoff.

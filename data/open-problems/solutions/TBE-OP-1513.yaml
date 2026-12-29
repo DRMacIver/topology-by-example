@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1513
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactGraph.op1513
+points: 60
+notes: >-
+  The map extends to the compact completion, which is the Stone–Čech compactification of the
+  group (Comfort and Ross), so the image is dyadic. This step is standard: Arhangel'skii and
+  Tkachenko use it in Exercise 9.8.L to prove the case of ω-bounded groups. If the image is
+  nonmetrizable, it contains a Cantor cube of weight ℵ₁. Countable tightness gives a finite
+  closed cover of the group in which no piece contains lifts of two cube points that agree on
+  only countably many coordinates. By countable compactness, the resulting families of
+  patterns are stable under pointwise sequential limits modulo countable changes. Evaluate the
+  signs of polynomials at ℵ₁ distinct reals, with coefficients varying over a sphere. Each
+  nonzero polynomial has only finitely many zeros, so the pullbacks form a finite closed cover
+  of the sphere with no antipodal pair in any member, contradicting Borsuk–Ulam in
+  sufficiently high dimension. The Lean proof uses the compact completion and the dyadicity
+  theorem from Lucas Wiman's solutions of TBE-OP-0898 and TBE-OP-3236, and the common zero
+  theorem of Lucas Wiman and Deklan Webster. The pseudocompact case is TBE-OP-1936.

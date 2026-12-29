@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
 public import TopologyByExample.Spaces.OpenNatSierpinskiCircle
+import TopologyByExample.Theorems.PreconnectedPairs
 
 /-!
 # Shared helpers for medium cluster 5 main-property closures
@@ -405,15 +406,8 @@ theorem isSaturated_mem_of_specializes {X : Type*} [TopologicalSpace X]
 
 /-- A two-point set `{x, y}` with `x ⤳ y` is preconnected. -/
 theorem isPreconnected_pair_of_specializes {X : Type*} [TopologicalSpace X]
-    {x y : X} (hxy : x ⤳ y) : IsPreconnected ({x, y} : Set X) := by
-  intro U V hUo hVo hcov ⟨u, hu, huU⟩ ⟨v, hv, hvV⟩
-  rcases hu with rfl | rfl
-  · rcases hv with rfl | rfl
-    · exact ⟨_, Or.inl rfl, huU, hvV⟩
-    · exact ⟨_, Or.inl rfl, huU, (specializes_iff_forall_open.1 hxy) V hVo hvV⟩
-  · rcases hv with rfl | rfl
-    · exact ⟨_, Or.inl rfl, (specializes_iff_forall_open.1 hxy) U hUo huU, hvV⟩
-    · exact ⟨_, Or.inr rfl, huU, hvV⟩
+    {x y : X} (hxy : x ⤳ y) : IsPreconnected ({x, y} : Set X) :=
+  isPreconnected_pair_iff.mpr (Or.inl hxy)
 
 end OpenNatAndRayHelpers
 

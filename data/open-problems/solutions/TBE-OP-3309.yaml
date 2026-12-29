@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3309
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SummableTests.op3309
+points: 60
+notes: >-
+  Use the summability subgroup constructed for TBE-OP-3983, now on the circle. Local
+  connectedness allows precise oscillations, so all weights can be one. Take the bipolar of a
+  small neighbourhood in the Polish topology. Powers of signed finite products of the
+  characters force every such product to stay close to one on the bipolar. Choose signs giving
+  each factor nonnegative imaginary part. Each multiplication increases the imaginary part by
+  at least a quarter of the new chord length, so the entire sum of chord lengths is small.
+  This gives a quasi-convex neighbourhood base. That the subgroup is not characterized is
+  proved directly, as in TBE-OP-3983. For uncountable proper Fσ subgroups of the circle it
+  also follows from TBE-OP-2446 (Lucas Wiman) and from Theorem 2.19 of P. Leonetti,
+  arXiv:2608.23801, a preprint. The proof uses Wiman's lemmas on characters of compact groups.

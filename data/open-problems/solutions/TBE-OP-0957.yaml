@@ -1,0 +1,27 @@
+problem_id: TBE-OP-0957
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ClopenBoxes.paracompact
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The CH case of a theorem of L. B. Lawrence (The box product of countably many copies of
+  the rationals is consistently paracompact, Trans. Amer. Math. Soc. 309 (1988), 787-796),
+  reported by Vaughan as following from 𝔟 = 𝔡 or from 𝔡 = 𝔠. The proof here is direct.
+  Label the rationals by natural numbers and enumerate the rational sequences in type ω₁.
+  Choose one clopen box per centre refining the given cover, and shrink its sides so that
+  replacing earlier coordinates by ones with no larger labels only enlarges the later sides.
+  Over any countable family of centres closed under finite changes, the union of the boxes
+  is closed. Suppose a point lies outside this union. A box missed at infinitely many
+  coordinates is excluded by diagonalisation. If there is a last missed coordinate, the
+  centre has bounded label at some missed coordinate, since otherwise a finite change of the
+  centre gives a box containing the point; only finitely many centres are then possible in
+  that factor. Subtract the boxes of earlier finite-change classes and disjointify each
+  countable stage. This gives a disjoint clopen refinement, hence paracompactness. The
+  unpaid half is a model in which paracompactness fails; a proof in ZFC would also settle
+  the question.

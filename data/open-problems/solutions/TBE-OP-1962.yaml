@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1962
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.HaarAction.op1962
+points: 60
+notes: >-
+  The two-sided completion is locally compact and the group is Gδ-dense in it; its group
+  structure is the one constructed by Evgenii Pavlov for TBE-OP-0117. In the product with
+  the real line, every compact set of positive Haar measure meets the original group times
+  the line. Close the subgraph and supergraph of a continuous function translated by the
+  inverse action. Their sections overlap on compact sets only in measure zero, by small
+  vertical translations. Measuring the subgraph in a suitable compact window gives a bounded
+  right uniformly continuous function separating a point from a closed set. Evaluation in
+  all such coordinates gives an equivariant compactification.

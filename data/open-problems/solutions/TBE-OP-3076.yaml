@@ -1,0 +1,23 @@
+problem_id: TBE-OP-3076
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DeletedCorner.not_op3076
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+points: 30
+notes: >-
+  Use a free countably complete ultrafilter on the rows and the filter of sets with small
+  complement on a larger set of columns. Include a sequence of extra columns and remove
+  their points on the limiting row. Delete the remaining corner to form the subspace.
+  Normal covers and countable locally finite partitions extend. Countable completeness
+  lets us fix a common finite set of active coordinates on many rows. A partition with a
+  different coordinate for each row, of value 1/(n+1) in extra column n, is locally finite
+  on the subspace but cannot extend locally finitely at the corner. The subspace is not
+  closed; the question allows arbitrary subsets. The same space is used for TBE-OP-3829.
+  Negative consistency is relative to a supercompact cardinal; the passage from it to the
+  ultrafilter is due to Deklan Webster. The unpaid half, the consistency of a positive
+  answer, remains open.

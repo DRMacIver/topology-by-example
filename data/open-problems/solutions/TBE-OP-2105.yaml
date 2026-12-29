@@ -1,0 +1,19 @@
+problem_id: TBE-OP-2105
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LimitSlices.op2105
+forcing_declaration: TopologyByExample.Forcing.continuumGeAlephOmegaIndependentOfZFC
+points: 30
+notes: >-
+  Under ℵ_ω ≤ 𝔠 take Deklan Webster's linearly Lindelöf Tychonoff example of countable
+  pseudocharacter from TBE-OP-3410, with an open cover that has no countable subcover. Take a
+  sequence of copies converging pointwise to a limit copy. Add one point with neighbourhoods
+  containing tails outside countably many members of the cover. This Hausdorff space has
+  countable pseudocharacter and countable linear Lindelöf degree. Every countable family of
+  neighbourhoods of the added point has a common point of their closures in the limit copy, so
+  closed pseudocharacter is uncountable. The positive consistency direction remains open.

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Data.Set.Function
+public import TopologyByExample.Theorems.ForwardOrbits
 public import Mathlib.Topology.Bornology.Basic
 public import Mathlib.Topology.Separation.Hausdorff
 
@@ -34,19 +34,6 @@ def boundedOrbitSet (f : X → X) : Set X :=
 
 variable {f : X → X} {x : X} {s : Set X}
 
-omit [Bornology X] in
-/-- The full orbit consists of the starting point and the orbit from the first iterate. -/
-theorem range_iterate_eq_insert (f : X → X) (x : X) :
-    (range fun n : ℕ ↦ f^[n] x) = insert x (range fun n : ℕ ↦ f^[n] (f x)) := by
-  ext y
-  constructor
-  · rintro ⟨_ | n, rfl⟩
-    · exact mem_insert _ _
-    · exact Or.inr ⟨n, rfl⟩
-  · rintro (rfl | ⟨n, rfl⟩)
-    · exact ⟨0, rfl⟩
-    · exact ⟨n + 1, rfl⟩
-
 /-- Complete invariance of the bounded orbit locus. -/
 theorem map_mem_boundedOrbitSet_iff : f x ∈ boundedOrbitSet f ↔ x ∈ boundedOrbitSet f := by
   simp only [boundedOrbitSet, mem_ofPred_eq]
@@ -61,11 +48,8 @@ theorem iterate_mem_boundedOrbitSet_iff (n : ℕ) :
 
 /-- A bounded forward invariant set consists of points with bounded orbits. -/
 theorem subset_boundedOrbitSet (hs : IsBounded s) (hf : MapsTo f s s) :
-    s ⊆ boundedOrbitSet f := by
-  intro x hx
-  apply hs.subset
-  rintro _ ⟨n, rfl⟩
-  exact hf.iterate n hx
+    s ⊆ boundedOrbitSet f :=
+  fun _ hx ↦ hs.subset (range_iterate_subset_of_mapsTo hf hx)
 
 /-- A semiconjugacy carrying bounded sets to bounded sets preserves bounded orbits. -/
 theorem mapsTo_boundedOrbitSet {g : Y → Y} {u : X → Y} (h : Semiconj u f g)

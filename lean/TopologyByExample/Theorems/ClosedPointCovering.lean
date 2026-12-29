@@ -6,6 +6,7 @@ Authors: Evgenii Pavlov
 module
 
 public import TopologyByExample.Theorems.HasClosedPoint
+public import TopologyByExample.Theorems.LimitPointCompactClosedPoints
 public import TopologyByExample.Theorems.Refinements
 public import TopologyByExample.Theorems.CompactnessVariants
 
@@ -15,9 +16,12 @@ public import TopologyByExample.Theorems.CompactnessVariants
 A refinement finite at a point covers that point's entire closure by the same finite
 family. Thus a submetacompact space has compact point closures. In a T₀ space this
 provides a closed point below every point, so one can test open covers on closed
-points alone. The arguments also work with a small exceptional set.
+points alone. For countable covers the exceptional set may be
+countably compact.
 
 Written with OpenAI Codex (GPT-6) under the direction of Evgenii Pavlov.
+The exceptional set argument was generalized by Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 open Set Topology Filter
@@ -84,42 +88,8 @@ limit point compactness implies countable compactness. -/
 public theorem countablyCompact_of_limitPointCompact_closedPoints
     {E : Set X} (he : E.Finite)
     (hc : ∀ x : X, ∃ y ∈ closure ({x} : Set X), IsClosed ({y} : Set X) ∨ y ∈ E)
-    (hl : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) : CountablyCompactSpace X := by
-  classical
-  refine ⟨isCountablyCompact_iff_countable_open_cover.mpr fun U ho hu => ?_⟩
-  obtain ⟨t, ht⟩ := he.isCompact.elim_finite_subcover U ho ((subset_univ E).trans hu)
-  by_contra h
-  have hex (n : ℕ) : ∃ y : X, IsClosed ({y} : Set X) ∧ ∀ i < n, y ∉ U i := by
-    have hn : ¬univ ⊆ ⋃ i ∈ t ∪ Finset.range n, U i := fun hsub => h ⟨_, hsub⟩
-    obtain ⟨x, _, hx⟩ := not_subset.mp hn
-    obtain ⟨y, hy, hye⟩ := hc x
-    have hmiss (i) (hi : i ∈ t ∪ Finset.range n) (hyi : y ∈ U i) : False :=
-      hx (mem_iUnion₂.mpr ⟨i, hi, (specializes_iff_mem_closure.mpr hy).mem_open (ho i) hyi⟩)
-    refine ⟨y, hye.resolve_right ?_, fun i hi => hmiss i (Finset.mem_union_right _ ?_)⟩
-    · intro hyE
-      obtain ⟨i, hi, hyi⟩ := mem_iUnion₂.mp (ht hyE)
-      exact hmiss i (Finset.mem_union_left _ hi) hyi
-    · exact Finset.mem_range.mpr hi
-  choose y hy hmiss using hex
-  have hinf : (range y).Infinite := by
-    intro hfin
-    obtain ⟨s, hs⟩ := hfin.isCompact.elim_finite_subcover U ho ((subset_univ _).trans hu)
-    obtain ⟨i, hi, hyi⟩ := mem_iUnion₂.mp (hs (mem_range_self (s.sup id + 1)))
-    exact hmiss _ i (Nat.lt_succ_of_le (Finset.le_sup (f := id) hi)) hyi
-  obtain ⟨x, hx⟩ := hl _ hinf
-  obtain ⟨k, hk⟩ := mem_iUnion.mp (hu (mem_univ x))
-  let B := ⋃ n ∈ Finset.range (k + 1), ({y n} : Set X) \ {x}
-  have hb : IsClosed B := by
-    refine isClosed_biUnion_finset fun n _ => ?_
-    by_cases heq : y n = x
-    · simp [heq]
-    · rw [sdiff_eq_left.mpr (disjoint_singleton.mpr heq)]
-      exact hy n
-  have hxb : x ∉ B := by simp [B]
-  obtain ⟨_, ⟨⟨hyU, hyB⟩, n, rfl⟩, hne⟩ := accPt_iff_nhds.mp hx _
-    (((ho k).sdiff hb).mem_nhds ⟨hk, hxb⟩)
-  have hnk : n ≤ k := le_of_not_gt fun hkn => hmiss n k hkn hyU
-  exact hyB (mem_iUnion₂.mpr ⟨n, Finset.mem_range.mpr (Nat.lt_succ_of_le hnk), rfl, hne⟩)
+    (hl : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) : CountablyCompactSpace X :=
+  countablyCompact_of_limitPointCompact_exceptions he.isCompact.isCountablyCompact hc hl
 
 /-- A limit point compact T₀ submetacompact space is compact. -/
 public theorem compact_of_limitPointCompact_t0_submetacompact [T0Space X] [SubmetacompactSpace X]

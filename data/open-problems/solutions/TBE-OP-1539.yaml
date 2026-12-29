@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1539
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaRefinement.op1539
+points: 60
+notes: >-
+  Take the countable-support subgroup of A₅ raised to a power indexed by the reals, the group
+  used by Deklan Webster for TBE-OP-0327. For any homomorphism to a pseudocompact group, two
+  rounds of finite approximation make the images of commutators small off a countable set of
+  coordinates. Perfectness of the factor and a decomposition into finitely many value classes
+  extend the estimate to all elements of that tail. In a putative refinement, separate the
+  identity from a neighbourhood complement by a continuous real function. Its graph projected
+  to suitable countably many coordinates is compact, giving separation in the original
+  topology. Hence the subgroup admits no strictly finer pseudocompact group topology.

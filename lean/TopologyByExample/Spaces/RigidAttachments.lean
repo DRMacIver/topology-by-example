@@ -10,6 +10,8 @@ public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PuncturedProducts
+import TopologyByExample.Theorems.PuncturedPi
 
 /-!
 # Rigid dendrite attachments and landmark rigid Polish spaces
@@ -59,10 +61,6 @@ namespace TopologyByExample
 
 namespace RigidAttachmentsConstruction
 
-/-! ### Helper lemmas on `RigidDendriteConstruction` primitives -/
-
-/-! ### Ancestors in the rooted edge tree -/
-
 /-! ### Pairwise-disjoint stem edges on edge `0` -/
 
 /-- The `n`-th stem edge attached to edge `0` at `dyadic n`. -/
@@ -86,19 +84,11 @@ theorem stemEdge_injective : Injective stemEdge := fun n₁ n₂ h ↦ by
   have hu := congrArg (fun k ↦ (Nat.unpair k).2) hb
   simpa only [Nat.unpair_pair] using hu
 
-theorem lt_stemEdge (n : ℕ) : n < stemEdge n := by
-  unfold stemEdge childEdge
-  have hle : n ≤ Nat.pair 0 n := by
-    have := Nat.unpair_right_le (Nat.pair 0 n)
-    simpa only [ge_iff_le, Nat.unpair_pair] using this
-  by_cases hp : Nat.pair 0 n = 0
-  · have : n = 0 := by omega
-    subst this; simp only [tri, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, add_zero,
-        add_pos_iff, Order.lt_one_iff, Nat.div_pos_iff, Order.lt_two_iff, zero_le, true_and,
-        true_or]
-  · have htri := le_tri_of_pos (show 1 ≤ Nat.pair 0 n by omega)
-    simp only [Fin.val_zero, add_zero]
-    omega
+theorem lt_childEdge (k : ℕ) (j : Fin (k + 1)) : k < childEdge k j := by
+  simpa only [branchOf_childEdge] using branchOf_lt (childEdge_ne_zero k j)
+
+theorem lt_stemEdge (n : ℕ) : n < stemEdge n :=
+  (Nat.right_le_pair 0 n).trans_lt (lt_childEdge _ 0)
 
 theorem ancestors_stemEdge (n : ℕ) : ancestors (stemEdge n) = {stemEdge n, 0} := by
   rw [ancestors, dite_eq_right (stemEdge_ne_zero n), parent_stemEdge]
@@ -3135,19 +3125,22 @@ private theorem subtreeGeodesic_totalLen {n : ℕ} (x : RigidSubtree n) :
     subtreeGeodesic (subTotalLen x.val) x = x :=
   Subtype.ext (subGeodesic_totalLen x.property)
 
+/-- The geodesic from a point of a rigid subtree to its root. -/
+private def pathToRoot {n : ℕ} (x : RigidSubtree n) : Path x (root n) where
+  toFun t := subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
+  continuous_toFun := continuous_subtreeGeodesic.comp
+    (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk continuous_const)
+  source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
+  target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero]
+
+/-- Any two points of a rigid subtree can be joined via its root. -/
+theorem pathConnectedSpace (n : ℕ) : PathConnectedSpace (RigidSubtree n) :=
+  ⟨⟨root n⟩, fun x y ↦ ⟨(pathToRoot x).trans (pathToRoot y).symm⟩⟩
+
 /-- `RigidSubtree n` is connected. -/
 instance connectedSpace (n : ℕ) : ConnectedSpace (RigidSubtree n) := by
-  refine { isPreconnected_univ := ?_, toNonempty := inferInstance }
-  refine isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 (mem_univ (root n))) fun x _ ↦ ?_
-  let γ : Path x (root n) :=
-    { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-      continuous_toFun := continuous_subtreeGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-  exact ⟨root n, rfl, γ, fun _ _ ↦ mem_univ _⟩
+  have := pathConnectedSpace n
+  infer_instance
 
 private def subBranchPt (n k : ℕ) (hk : IsTreeBranch n k) : RigidSubtree n :=
   ⟨subEdgePt n (branchParent k) (branchAttach k) (branchAttach_pos k).le (branchAttach_lt k).le,
@@ -3233,14 +3226,7 @@ private theorem isPreconnected_lower {n : ℕ} (e : ℕ) {c : ℝ} (hc : 0 < c) 
     simpa only [root, mem_ofPred_eq, Pi.zero_apply, Icc.coe_zero] using hc
   refine isPreconnected_of_paths_to_set isPreconnected_singleton (singleton_subset_iff.2 hroot) ?_
   intro x hx
-  let γ : Path x (root n) :=
-    { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-      continuous_toFun := continuous_subtreeGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-  refine ⟨root n, rfl, γ, ?_⟩
+  refine ⟨root n, rfl, pathToRoot x, ?_⟩
   rintro _ ⟨t, rfl⟩
   exact lt_of_le_of_lt (subGeodesic_le _ x.val e) hx
 
@@ -3434,14 +3420,7 @@ private theorem nonBranchPt_complement_inf {n : ℕ} {y : RigidSubtree n} (hy0 :
   have hroot_ne : root n ≠ y := fun h ↦ hy0 (congrArg Subtype.val h.symm)
   refine isPreconnected_of_paths_to_set isPreconnected_singleton
     (singleton_subset_iff.2 hroot_ne) fun x hx ↦ ?_
-  let γ : Path x (root n) :=
-    { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-      continuous_toFun := continuous_subtreeGeodesic.comp
-        (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-          continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-  refine ⟨root n, rfl, γ, ?_⟩
+  refine ⟨root n, rfl, pathToRoot x, ?_⟩
   rintro _ ⟨t, rfl⟩ heq
   have hle_all : ∀ a, (y.val a : ℝ) ≤ (x.val a : ℝ) := fun a ↦ by
     have := congrArg (fun z : RigidSubtree n ↦ (z.val a : ℝ)) heq
@@ -3595,14 +3574,7 @@ private theorem nonBranchPt_complement_le_two {n : ℕ} {y : RigidSubtree n}
         have hconn : IsPreconnected ({y}ᶜ : Set (RigidSubtree n)) := by
           refine isPreconnected_of_paths_to_set isPreconnected_singleton
             (singleton_subset_iff.2 hroot_ne) fun x hx ↦ ?_
-          let γ : Path x (root n) :=
-            { toFun := fun t ↦ subtreeGeodesic ((1 - (t : ℝ)) * subTotalLen x.val) x
-              continuous_toFun := continuous_subtreeGeodesic.comp
-                (((continuous_const.sub continuous_subtypeVal).mul continuous_const).prodMk
-                  continuous_const)
-              source' := by simp only [Icc.coe_zero, sub_zero, one_mul, subtreeGeodesic_totalLen]
-              target' := by simp only [Icc.coe_one, sub_self, zero_mul, subtreeGeodesic_zero] }
-          refine ⟨root n, rfl, γ, ?_⟩
+          refine ⟨root n, rfl, pathToRoot x, ?_⟩
           rintro _ ⟨t, rfl⟩ heq
           have hxe_ge : (y.val e : ℝ) ≤ (x.val e : ℝ) := by
             have := congrArg (fun z : RigidSubtree n ↦ (z.val e : ℝ)) heq
@@ -4034,80 +4006,6 @@ private theorem squareDenseSeq_dense : Dense (range squareDenseSeq) := by
   exact ⟨squareDenseSeq (Nat.pair m₁ m₂), hUV ⟨by simpa [squareDenseSeq] using hm₁,
     by simpa only [squareDenseSeq, Nat.unpair_pair] using hm₂⟩, Nat.pair m₁ m₂, rfl⟩
 
-/-- Every point-complement of the unit square `I × I` is connected. -/
-private theorem isPreconnected_compl_square (p : I × I) : IsPreconnected ({p}ᶜ : Set (I × I)) := by
-  let c1 : I := if p.1 = 0 then 1 else 0
-  let c2 : I := if p.2 = 0 then 1 else 0
-  have hc1 : c1 ≠ p.1 := by
-    dsimp [c1]; split_ifs with h <;> [exact h ▸ one_ne_zero; exact Ne.symm h]
-  have hc2 : c2 ≠ p.2 := by
-    dsimp [c2]; split_ifs with h <;> [exact h ▸ one_ne_zero; exact Ne.symm h]
-  let base : I × I := (c1, c2)
-  have hbase : base ∈ ({p}ᶜ : Set (I × I)) := fun h ↦ hc1 (congrArg Prod.fst h)
-  have hseg : ∀ (a b : I), Continuous (fun t : I ↦
-      (⟨(1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ),
-        by nlinarith [t.property.1, t.property.2, a.property.1, b.property.1],
-        by nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩ : I)) :=
-    fun _ _ ↦ Continuous.subtype_mk (by fun_prop) _
-  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 hbase) ?_
-  intro q hq
-  by_cases h1 : q.1 ≠ p.1
-  · let mid : I × I := (q.1, c2)
-    let γ1 : Path q mid :=
-      { toFun := fun t ↦ (q.1, ⟨(1 - (t : ℝ)) * (q.2 : ℝ) + (t : ℝ) * (c2 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.2.property.1, c2.property.1],
-          by nlinarith [t.property.1, t.property.2, q.2.property.2, c2.property.2]⟩)
-        continuous_toFun := continuous_const.prodMk (hseg q.2 c2)
-        source' := by refine Prod.ext rfl (Subtype.ext ?_); simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero]
-        target' := by refine Prod.ext rfl (Subtype.ext ?_); simp [mid] }
-    let γ2 : Path mid base :=
-      { toFun := fun t ↦ (⟨(1 - (t : ℝ)) * (q.1 : ℝ) + (t : ℝ) * (c1 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.1.property.1, c1.property.1],
-          by nlinarith [t.property.1, t.property.2, q.1.property.2, c1.property.2]⟩, c2)
-        continuous_toFun := (hseg q.1 c1).prodMk continuous_const
-        source' := by refine Prod.ext (Subtype.ext ?_) rfl; simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero, mid]
-        target' := by refine Prod.ext (Subtype.ext ?_) rfl; simp [base] }
-    have hγ1_fst : ∀ s : I, (γ1 s).1 = q.1 := fun _ ↦ rfl
-    have hγ2_snd : ∀ s : I, (γ2 s).2 = c2 := fun _ ↦ rfl
-    refine ⟨base, rfl, γ1.trans γ2, ?_⟩
-    rintro _ ⟨t, rfl⟩ heq
-    rw [mem_singleton_iff] at heq
-    simp only [Path.trans_apply] at heq
-    split_ifs at heq
-    · exact h1 ((hγ1_fst _).symm.trans (congrArg Prod.fst heq))
-    · exact hc2 ((hγ2_snd _).symm.trans (congrArg Prod.snd heq))
-  · push Not at h1
-    have h2 : q.2 ≠ p.2 := fun h2 ↦ hq (Prod.ext h1 h2)
-    let mid : I × I := (c1, q.2)
-    let γ1 : Path q mid :=
-      { toFun := fun t ↦ (⟨(1 - (t : ℝ)) * (q.1 : ℝ) + (t : ℝ) * (c1 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.1.property.1, c1.property.1],
-          by nlinarith [t.property.1, t.property.2, q.1.property.2, c1.property.2]⟩, q.2)
-        continuous_toFun := (hseg q.1 c1).prodMk continuous_const
-        source' := by refine Prod.ext (Subtype.ext ?_) rfl; simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero]
-        target' := by refine Prod.ext (Subtype.ext ?_) rfl; simp [mid] }
-    let γ2 : Path mid base :=
-      { toFun := fun t ↦ (c1, ⟨(1 - (t : ℝ)) * (q.2 : ℝ) + (t : ℝ) * (c2 : ℝ),
-          by nlinarith [t.property.1, t.property.2, q.2.property.1, c2.property.1],
-          by nlinarith [t.property.1, t.property.2, q.2.property.2, c2.property.2]⟩)
-        continuous_toFun := continuous_const.prodMk (hseg q.2 c2)
-        source' := by refine Prod.ext rfl (Subtype.ext ?_); simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero, mid]
-        target' := by refine Prod.ext rfl (Subtype.ext ?_); simp [base] }
-    have hγ1_snd : ∀ s : I, (γ1 s).2 = q.2 := fun _ ↦ rfl
-    have hγ2_fst : ∀ s : I, (γ2 s).1 = c1 := fun _ ↦ rfl
-    refine ⟨base, rfl, γ1.trans γ2, ?_⟩
-    rintro _ ⟨t, rfl⟩ heq
-    rw [mem_singleton_iff] at heq
-    simp only [Path.trans_apply] at heq
-    split_ifs at heq
-    · exact h2 ((hγ1_snd _).symm.trans (congrArg Prod.snd heq))
-    · exact hc1 ((hγ2_fst _).symm.trans (congrArg Prod.fst heq))
-
 /-- Encode a finite list `L : List ℕ` as a sequence in `ℕ → I` with positive dyadic prefix and
 trailing zeros. -/
 def listToHilbert (L : List ℕ) : ℕ → I :=
@@ -4163,75 +4061,6 @@ private theorem hilbertCubeDenseSeq_dense : Dense (range hilbertCubeDenseSeq) :=
     exact congrArg dyadicI (List.getElem_ofFn (f := f) (i := i) hltL)
   rw [hval]
   simpa only [hiF', ↓reduceDIte] using hf ⟨i, hiN⟩
-
-/-- Every point-complement of the Hilbert cube `ℕ → I` is connected. -/
-private theorem isPreconnected_compl_hilbertCube (p : ℕ → I) :
-    IsPreconnected ({p}ᶜ : Set (ℕ → I)) := by
-  let c : ℕ → I := fun i ↦ if p i = 0 then 1 else 0
-  have hc : ∀ i, c i ≠ p i := fun i ↦ by
-    dsimp [c]; split_ifs with h <;> [exact h ▸ one_ne_zero; exact Ne.symm h]
-  have hc_mem : c ∈ ({p}ᶜ : Set (ℕ → I)) := fun h ↦ hc 0 (congrFun h 0)
-  have hseg : ∀ (a b : I), Continuous (fun t : I ↦
-      (⟨(1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ),
-        by nlinarith [t.property.1, t.property.2, a.property.1, b.property.1],
-        by nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩ : I)) :=
-    fun _ _ ↦ Continuous.subtype_mk (by fun_prop) _
-  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 hc_mem) ?_
-  intro q hq
-  have hex : ∃ j : ℕ, q j ≠ p j := by
-    by_contra hall; push Not at hall; exact hq (funext hall)
-  obtain ⟨j, hj⟩ := hex
-  let mid : ℕ → I := Function.update c j (q j)
-  let γ1 : Path q mid :=
-    { toFun := fun t i ↦ if i = j then q j else
-        ⟨(1 - (t : ℝ)) * (q i : ℝ) + (t : ℝ) * (c i : ℝ),
-          by nlinarith [t.property.1, t.property.2, (q i).property.1, (c i).property.1],
-          by nlinarith [t.property.1, t.property.2, (q i).property.2, (c i).property.2]⟩
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-        · simp only [hi, ↓reduceIte]; exact hseg (q i) (c i)
-      source' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte]
-        · simp only [hi, ↓reduceIte]; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero]
-      target' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, update_self, mid]
-        · simp only [hi, ↓reduceIte, mid, Function.update_of_ne hi]; apply Subtype.ext; simp }
-  let γ2 : Path mid c :=
-    { toFun := fun t i ↦ if i = j then
-        ⟨(1 - (t : ℝ)) * (q j : ℝ) + (t : ℝ) * (c j : ℝ),
-          by nlinarith [t.property.1, t.property.2, (q j).property.1, (c j).property.1],
-          by nlinarith [t.property.1, t.property.2, (q j).property.2, (c j).property.2]⟩
-        else c i
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; exact hseg (q j) (c j)
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-      source' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, mid, Function.update_self]; apply Subtype.ext; simp
-        · simp only [hi, ↓reduceIte, ne_eq, not_false_eq_true, update_of_ne, mid]
-      target' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte]; apply Subtype.ext; simp only [Icc.coe_one, sub_self,
-            zero_mul, one_mul, zero_add]
-        · simp only [hi, ↓reduceIte] }
-  have hγ1_j : ∀ s : I, γ1 s j = q j := fun s ↦ by
-    change (if j = j then q j else _) = q j; simp only [↓reduceIte]
-  have hγ2_j1 : ∀ s : I, γ2 s (j + 1) = c (j + 1) := fun s ↦ by
-    change (if j + 1 = j then _ else c (j + 1)) = c (j + 1); simp only [Nat.add_eq_left,
-        one_ne_zero, ↓reduceIte]
-  refine ⟨c, rfl, γ1.trans γ2, ?_⟩
-  rintro _ ⟨t, rfl⟩ heq
-  rw [mem_singleton_iff] at heq
-  simp only [Path.trans_apply] at heq
-  split_ifs at heq
-  · exact hj ((hγ1_j _).symm.trans (congrFun heq j))
-  · exact hc (j + 1) ((hγ2_j1 _).symm.trans (congrFun heq (j + 1)))
 
 /-- An injective enumeration of a dense set of nonzero real numbers `± (q + dyadic s)`. -/
 def realNonzero (m : ℕ) : ℝ :=
@@ -4409,55 +4238,6 @@ private theorem realPowerDenseSeq_dense : Dense (range realPowerDenseSeq) := by
     exact congrArg realNonzero (List.getElem_ofFn (f := f) (i := i) hltL)
   rw [hval]
   simpa only [hiF', ↓reduceDIte] using hf ⟨i, hiN⟩
-
-/-- Every point-complement of `ℕ → ℝ` is connected. -/
-private theorem isPreconnected_compl_realPower (p : ℕ → ℝ) :
-    IsPreconnected ({p}ᶜ : Set (ℕ → ℝ)) := by
-  let c : ℕ → ℝ := fun i ↦ p i + 1
-  have hc : ∀ i, c i ≠ p i := fun i h ↦ by dsimp only [c] at h; linarith
-  have hc_mem : c ∈ ({p}ᶜ : Set (ℕ → ℝ)) := fun h ↦ hc 0 (congrFun h 0)
-  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 hc_mem) ?_
-  intro q hq
-  have hex : ∃ j : ℕ, q j ≠ p j := by
-    by_contra hall; push Not at hall; exact hq (funext hall)
-  obtain ⟨j, hj⟩ := hex
-  let mid : ℕ → ℝ := Function.update c j (q j)
-  let γ1 : Path q mid :=
-    { toFun := fun t i ↦ if i = j then q j else (1 - (t : ℝ)) * q i + (t : ℝ) * c i
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-        · simp only [hi, ↓reduceIte]; fun_prop
-      source' := funext fun i ↦ by by_cases hi : i = j <;> simp [hi]
-      target' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, update_self, mid]
-        · simp [hi, mid] }
-  let γ2 : Path mid c :=
-    { toFun := fun t i ↦ if i = j then (1 - (t : ℝ)) * q j + (t : ℝ) * c j else c i
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; fun_prop
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-      source' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
-            update_self, mid]
-        · simp only [hi, ↓reduceIte, ne_eq, not_false_eq_true, update_of_ne, mid]
-      target' := funext fun i ↦ by by_cases hi : i = j <;> simp [hi] }
-  have hγ1_j : ∀ s : I, γ1 s j = q j := fun s ↦ by
-    change (if j = j then q j else _) = q j; simp only [↓reduceIte]
-  have hγ2_j1 : ∀ s : I, γ2 s (j + 1) = c (j + 1) := fun s ↦ by
-    change (if j + 1 = j then _ else c (j + 1)) = c (j + 1); simp only [Nat.add_eq_left,
-        one_ne_zero, ↓reduceIte]
-  refine ⟨c, rfl, γ1.trans γ2, ?_⟩
-  rintro _ ⟨t, rfl⟩ heq
-  rw [mem_singleton_iff] at heq
-  simp only [Path.trans_apply] at heq
-  split_ifs at heq
-  · exact hj ((hγ1_j _).symm.trans (congrFun heq j))
-  · exact hc (j + 1) ((hγ2_j1 _).symm.trans (congrFun heq (j + 1)))
 
 /-- Compact product bound for covering dimension: `CoveringDimLe (I × I) 3`. -/
 private theorem coveringDimLe_unitInterval_sq : CoveringDimLe (I × I) 3 := by
@@ -4743,7 +4523,7 @@ theorem fixedPointProperty : FixedPointProperty RigidSquare := by
 
 /-- `RigidSquare` is rigid. -/
 theorem rigidSpace : RigidSpace RigidSquare :=
-  RigidAttachment.rigidSpace isPreconnected_compl_square squareDenseSeq_injective
+  RigidAttachment.rigidSpace isPreconnected_compl_singleton_prod squareDenseSeq_injective
     squareDenseSeq_dense
 
 /-- `RigidSquare` is not biconnected. -/
@@ -4928,7 +4708,7 @@ theorem fixedPointProperty : FixedPointProperty RigidHilbertCube := by
 
 /-- `RigidHilbertCube` is rigid. -/
 theorem rigidSpace : RigidSpace RigidHilbertCube :=
-  RigidAttachment.rigidSpace isPreconnected_compl_hilbertCube hilbertCubeDenseSeq_injective
+  RigidAttachment.rigidSpace isPreconnected_compl_singleton_pi hilbertCubeDenseSeq_injective
     hilbertCubeDenseSeq_dense
 
 /-- `RigidHilbertCube` is not biconnected. -/
@@ -5143,7 +4923,7 @@ theorem not_fixedPointProperty : ¬FixedPointProperty RigidRealPower := by
 
 /-- `RigidRealPower` is rigid. -/
 theorem rigidSpace : RigidSpace RigidRealPower :=
-  RigidAttachment.rigidSpace isPreconnected_compl_realPower realPowerDenseSeq_injective
+  RigidAttachment.rigidSpace isPreconnected_compl_singleton_pi realPowerDenseSeq_injective
     realPowerDenseSeq_dense
 
 /-- `RigidRealPower` is not biconnected. -/

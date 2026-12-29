@@ -1,0 +1,293 @@
+{
+  "format": "topology-by-example.sparse-witnesses.v1",
+  "witnesses": [
+    {
+      "pattern": "0000000000",
+      "recipe": "sum(dieudonne-plank, labelled-cones)"
+    },
+    {
+      "pattern": "0000001000",
+      "recipe": "sum(sum(cofinal-flips, fortissimo-rows), rationals)"
+    },
+    {
+      "pattern": "0000010000",
+      "recipe": "sum(sum(branch-fan, fence-fan), real-direct-sum)"
+    },
+    {
+      "pattern": "0000010001",
+      "recipe": "sum(fence-fan, real-direct-sum)"
+    },
+    {
+      "pattern": "0000011000",
+      "recipe": "sum(sum(branch-fan, fortissimo-rows), rationals)"
+    },
+    {
+      "pattern": "0000011001",
+      "recipe": "sum(fortissimo-rows, rationals)"
+    },
+    {
+      "pattern": "0000100000",
+      "recipe": "sum(cross-fan, labelled-cones)"
+    },
+    {
+      "pattern": "0000101000",
+      "recipe": "sum(sum(cofinal-flips, fence-fan), rationals)"
+    },
+    {
+      "pattern": "0000110000",
+      "recipe": "sum(sum(branch-fan, fence-fan), labelled-cones)"
+    },
+    {
+      "pattern": "0000110001",
+      "recipe": "sum(fence-fan, labelled-cones)"
+    },
+    {
+      "pattern": "0000111000",
+      "recipe": "sum(sum(branch-fan, fence-fan), rationals)"
+    },
+    {
+      "pattern": "0000111001",
+      "recipe": "sum(fence-fan, rationals)"
+    },
+    {
+      "pattern": "0010000000",
+      "recipe": "sum(cross-fan, real-direct-sum)"
+    },
+    {
+      "pattern": "0010100000",
+      "recipe": "sum(cross-fan, rationals)"
+    },
+    {
+      "pattern": "0100000000",
+      "recipe": "sum(sum(labelled-cones, omega-one), real-direct-sum)"
+    },
+    {
+      "pattern": "0100010000",
+      "recipe": "sum(sum(branch-fan, labelled-cones), real-direct-sum)"
+    },
+    {
+      "pattern": "0100010001",
+      "recipe": "sum(labelled-cones, real-direct-sum)"
+    },
+    {
+      "pattern": "0100100000",
+      "recipe": "sum(labelled-cones, omega-one)"
+    },
+    {
+      "pattern": "0100110000",
+      "recipe": "sum(branch-fan, labelled-cones)"
+    },
+    {
+      "pattern": "0100110001",
+      "recipe": "labelled-cones"
+    },
+    {
+      "pattern": "0101000000",
+      "recipe": "sum(sum(omega-one, particular-point-layers), real-direct-sum)"
+    },
+    {
+      "pattern": "0101010000",
+      "recipe": "sum(sum(branch-fan, particular-point-layers), real-direct-sum)"
+    },
+    {
+      "pattern": "0101010001",
+      "recipe": "sum(particular-point-layers, real-direct-sum)"
+    },
+    {
+      "pattern": "0101100000",
+      "recipe": "sum(sum(omega-one, particular-point-layers), rationals)"
+    },
+    {
+      "pattern": "0101101000",
+      "recipe": "sum(sum(cofinal-flips, particular-point-layers), rationals)"
+    },
+    {
+      "pattern": "0101110000",
+      "recipe": "sum(sum(branch-fan, particular-point-layers), refined-rational-columns)"
+    },
+    {
+      "pattern": "0101110001",
+      "recipe": "sum(particular-point-layers, refined-rational-columns)"
+    },
+    {
+      "pattern": "0101111000",
+      "recipe": "sum(sum(branch-fan, particular-point-layers), rationals)"
+    },
+    {
+      "pattern": "0101111001",
+      "recipe": "sum(particular-point-layers, rationals)"
+    },
+    {
+      "pattern": "0110000000",
+      "recipe": "sum(initial-chains, real-direct-sum)"
+    },
+    {
+      "pattern": "0110100000",
+      "recipe": "initial-chains"
+    },
+    {
+      "pattern": "0111000000",
+      "recipe": "sum(cofinal-flips, real-direct-sum)"
+    },
+    {
+      "pattern": "0111000100",
+      "recipe": "sum(sum(branch-fan, omega-one), real-direct-sum)"
+    },
+    {
+      "pattern": "0111000110",
+      "recipe": "sum(omega-one, real-direct-sum)"
+    },
+    {
+      "pattern": "0111010100",
+      "recipe": "sum(branch-fan, real-direct-sum)"
+    },
+    {
+      "pattern": "0111010110",
+      "recipe": "sum(mad-psi-space, real-direct-sum)"
+    },
+    {
+      "pattern": "0111010111",
+      "recipe": "real-direct-sum"
+    },
+    {
+      "pattern": "0111100000",
+      "recipe": "sum(cofinal-flips, refined-rational-columns)"
+    },
+    {
+      "pattern": "0111100100",
+      "recipe": "sum(sum(branch-fan, omega-one), rationals)"
+    },
+    {
+      "pattern": "0111100110",
+      "recipe": "sum(omega-one, rationals)"
+    },
+    {
+      "pattern": "0111101000",
+      "recipe": "sum(cofinal-flips, rationals)"
+    },
+    {
+      "pattern": "0111101100",
+      "recipe": "sum(sum(branch-fan, column-gap-scale), rationals)"
+    },
+    {
+      "pattern": "0111101110",
+      "recipe": "sum(column-gap-scale, rationals)"
+    },
+    {
+      "pattern": "0111110100",
+      "recipe": "sum(branch-fan, refined-rational-columns)"
+    },
+    {
+      "pattern": "0111110110",
+      "recipe": "sum(mad-psi-space, refined-rational-columns)"
+    },
+    {
+      "pattern": "0111110111",
+      "recipe": "refined-rational-columns"
+    },
+    {
+      "pattern": "0111111100",
+      "recipe": "sum(branch-fan, rationals)"
+    },
+    {
+      "pattern": "0111111110",
+      "recipe": "sum(mad-psi-space, rationals)"
+    },
+    {
+      "pattern": "0111111111",
+      "recipe": "rationals"
+    },
+    {
+      "pattern": "1000000000",
+      "recipe": "sum(cross-fan, fortissimo-rows)"
+    },
+    {
+      "pattern": "1000001000",
+      "recipe": "sum(cofinal-flips, fortissimo-rows)"
+    },
+    {
+      "pattern": "1000011000",
+      "recipe": "sum(branch-fan, fortissimo-rows)"
+    },
+    {
+      "pattern": "1000011001",
+      "recipe": "fortissimo-rows"
+    },
+    {
+      "pattern": "1000100000",
+      "recipe": "sum(cross-fan, fence-fan)"
+    },
+    {
+      "pattern": "1000101000",
+      "recipe": "sum(cofinal-flips, fence-fan)"
+    },
+    {
+      "pattern": "1000111000",
+      "recipe": "sum(branch-fan, fence-fan)"
+    },
+    {
+      "pattern": "1000111001",
+      "recipe": "fence-fan"
+    },
+    {
+      "pattern": "1010000000",
+      "recipe": "dieudonne-plank"
+    },
+    {
+      "pattern": "1010100000",
+      "recipe": "cross-fan"
+    },
+    {
+      "pattern": "1101100000",
+      "recipe": "sum(omega-one, particular-point-layers)"
+    },
+    {
+      "pattern": "1101101000",
+      "recipe": "sum(cofinal-flips, particular-point-layers)"
+    },
+    {
+      "pattern": "1101111000",
+      "recipe": "sum(branch-fan, particular-point-layers)"
+    },
+    {
+      "pattern": "1101111001",
+      "recipe": "particular-point-layers"
+    },
+    {
+      "pattern": "1111100000",
+      "recipe": "sum(cofinal-flips, omega-one)"
+    },
+    {
+      "pattern": "1111100100",
+      "recipe": "sum(branch-fan, omega-one)"
+    },
+    {
+      "pattern": "1111100110",
+      "recipe": "omega-one"
+    },
+    {
+      "pattern": "1111101000",
+      "recipe": "cofinal-flips"
+    },
+    {
+      "pattern": "1111101100",
+      "recipe": "sum(branch-fan, column-gap-scale)"
+    },
+    {
+      "pattern": "1111101110",
+      "recipe": "column-gap-scale"
+    },
+    {
+      "pattern": "1111111100",
+      "recipe": "branch-fan"
+    },
+    {
+      "pattern": "1111111110",
+      "recipe": "mad-psi-space"
+    },
+    {
+      "pattern": "1111111111",
+      "recipe": "discrete-naturals"
+    }
+  ]
+}
