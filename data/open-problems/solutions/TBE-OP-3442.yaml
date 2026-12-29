@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3442
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslatedGamma.not_gamma_powers
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The CH example for TBE-OP-2627 has single and hence finite selection for countable Borel
+  ω-covers while its square fails finite selection. The implication from the proposed
+  γ-cover statement to finite-power preservation, formalized for TBE-OP-3753, therefore
+  gives a contradiction. The positive direction remains open here.
