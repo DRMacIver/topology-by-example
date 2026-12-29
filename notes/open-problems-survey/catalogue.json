@@ -136077,7 +136077,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.10, Open Problem 6.10.5 (part a), p. 406",
       "axioms_or_forcing_note": "ZFC (holds for topological groups by Problem 6.10.G(a)).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "In a Tychonoff abelian paratopological group a C-compact set can be infinite and discrete in its generated subgroup, with that entire subspace discrete.",
       "rank": 4709,
       "id": "TBE-OP-4734"
     },
@@ -136739,7 +136739,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.10, Open Problem 6.10.5 (part b), p. 406",
       "axioms_or_forcing_note": "ZFC (holds for topological groups by Problem 6.10.G(b)).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "In a Tychonoff abelian paratopological group a C-compact set can be infinite and discrete in its triple product, with that entire subspace discrete.",
       "rank": 4733,
       "id": "TBE-OP-4764"
     },

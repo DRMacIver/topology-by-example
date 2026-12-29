@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4764
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PairedCone.op4764
+points: 20
+notes: >-
+  Use a free abelian group on two sorts of coordinates indexed by reals and ordered pairs of
+  reals. Positive increments with equal total in each sort and avoiding any prescribed
+  finite set of coordinates give a Tychonoff paratopological group. The first-sort units
+  form a C-compact subset. For a continuous real function, triples obtained by adding a
+  fresh unit and one pair coordinate to a sequence of distinct units converge to that fresh
+  unit and approximate the original values. The triple product is discrete and the set of
+  units is infinite, so an unbounded continuous test exists there.
