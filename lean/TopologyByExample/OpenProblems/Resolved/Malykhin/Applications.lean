@@ -61,7 +61,7 @@ theorem narrow_tail (hα : α ∈ insert I.L I.L)
     Q.le_refl (fun _ _ _ hr hr' ↦ Q.le_trans hr hr') Q.le_one
     (hstep β hβ _ hJ ha (h.narrow_iff.mpr hh))
 
-/-- For pairs, σ-centredness at the later coordinates is enough. -/
+/-- For pairs, σ-centredness of the iterands is enough. It is assumed here at every coordinate. -/
 theorem pairs_tail (hα : α ∈ insert I.L I.L)
     (hccc : ∀ γ (hγ : γ ∈ insert I.L I.L), HasCCC M.carrier (I.poset book hb hbf γ hγ))
     {G : Set ZFSet.{u}} (hG : IsGeneric (I.poset book hb hbf α hα) G)
