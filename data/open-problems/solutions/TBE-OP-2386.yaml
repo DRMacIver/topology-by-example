@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2386
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UniversalFactor.op2386
+points: 60
+notes: >-
+  Take the ℵ₁ power of the homeomorphism group of the Hilbert cube. Separability implies
+  that each continuous real function depends on countably many coordinates, giving
+  ℝ-factorizability. Factor one real function per basic identity neighbourhood of a given
+  group and use Uspenskij’s universal second countable group on each coordinate. The product
+  homomorphism is an embedding.

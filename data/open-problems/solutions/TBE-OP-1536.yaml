@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1536
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactActions.op1536
+points: 60
+notes: >-
+  Take a product of τ copies of the discrete integer group, for a suitable cardinal τ of
+  countable cofinality. A separating family of at most τ continuous functions on a proposed
+  universal compact action uses countable coordinate supports. Choose a sequence of indices
+  contained in none of them. Join the endpoints of the fixed unit interval by successively
+  finer chains of two-ended orbits controlled by those indices. On this compact metrizable
+  action the pullback of each function must identify the endpoints. This contradicts
+  equivariant embeddability. The countable weight case remains separate.

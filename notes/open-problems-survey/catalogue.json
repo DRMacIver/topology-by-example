@@ -46842,8 +46842,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 43 (Megrelishvili), Question 4.5, p. 427",
-      "axioms_or_forcing_note": "ZFC open; open even for tau = aleph_0, whereas locally compact sigma-compact groups admit universal G-spaces of every weight (Antonyan-de Vries).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The counterexample uses a cardinal of countable cofinality and leaves the countable case open. Locally compact σ-compact groups admit universal compact actions of every infinite weight by Antonyan and de Vries.",
+      "status_notes": "False in ZFC for a product of discrete integer groups of singular weight. Even the compact metrizable actions cannot all embed at this weight.",
       "rank": 1536,
       "id": "TBE-OP-1536"
     },
@@ -70787,7 +70787,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.8, Open Problem 8.8.5, p. 569",
       "axioms_or_forcing_note": "ZFC (universality for R-factorizable groups).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The ℵ₁ power of the homeomorphism group of the Hilbert cube gives an affirmative answer in ZFC.",
       "rank": 2386,
       "id": "TBE-OP-2386"
     },
