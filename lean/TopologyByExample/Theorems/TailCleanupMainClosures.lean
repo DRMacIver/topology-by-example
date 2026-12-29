@@ -30,6 +30,7 @@ public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.WeakHilbert
+import TopologyByExample.Theorems.InducedTightness
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -54,29 +55,8 @@ namespace TopologyByExample.TailCleanupMainClosures
 /-- `CountablyTightSpace` is hereditary under inducing maps. -/
 theorem not_countablyTightSpace_of_isInducing {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] {f : X → Y} (hf : IsInducing f) (h : ¬CountablyTightSpace X) :
-    ¬CountablyTightSpace Y := by
-  intro hct
-  apply h
-  refine ⟨fun A x hx ↦ ?_⟩
-  have hfx : f x ∈ closure (f '' A) := by
-    rw [hf.closure_eq_preimage_closure_image] at hx
-    exact hx
-  obtain ⟨C', hC'sub, hC'cnt, hfxC'⟩ := hct.out (f '' A) (f x) hfx
-  classical
-  have hmem : ∀ y : C', ∃ a ∈ A, f a = y.val := fun y ↦ hC'sub y.property
-  choose g hgA hgf using hmem
-  let C : Set X := range g
-  refine ⟨C, ?_, ?_, ?_⟩
-  · rintro _ ⟨y, rfl⟩; exact hgA y
-  · have : Countable C' := hC'cnt.to_subtype
-    exact countable_range g
-  · rw [hf.closure_eq_preimage_closure_image]
-    have himg : f '' C = C' := by
-      ext z
-      constructor
-      · rintro ⟨_, ⟨y, rfl⟩, rfl⟩; rw [hgf y]; exact y.property
-      · intro hz; exact ⟨g ⟨z, hz⟩, mem_range_self _, hgf ⟨z, hz⟩⟩
-    rwa [himg]
+    ¬CountablyTightSpace Y :=
+  fun _ ↦ h (.of_isInducing hf)
 
 /-- An uncountable family of pairwise disjoint non-subsingleton preconnected subsets
 obstructs `HasCountableDispersionSet`. -/

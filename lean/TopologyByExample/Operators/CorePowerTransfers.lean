@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.NovakCofiniteExtension
 public import TopologyByExample.Spaces.OpenProblemFrontierSpaces
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.KCSquare
+import TopologyByExample.Theorems.InducedTightness
 import TopologyByExample.Spaces.TinyBundle017
 import Mathlib.Tactic.TypeStar
 
@@ -73,41 +74,13 @@ private theorem isEmbedding_prod_to_pi_nat :
 
 /-- Countable tightness passes to subspaces (more generally, along inducing maps). -/
 theorem countablyTightSpace_of_isInducing {e : X → Y} (he : IsInducing e)
-    [CountablyTightSpace Y] : CountablyTightSpace X := by
-  refine ⟨fun A x hx ↦ ?_⟩
-  have hex : e x ∈ closure (e '' A) := by
-    rw [he.closure_eq_preimage_closure_image] at hx
-    exact hx
-  obtain ⟨C, hCA, hCc, hxC⟩ := CountablyTightSpace.out (e '' A) (e x) hex
-  have hmem : ∀ y ∈ C, ∃ a ∈ A, e a = y := fun y hy ↦ hCA hy
-  choose g hgA hge using hmem
-  let B : Set X := {a | ∃ y, ∃ hy : y ∈ C, g y hy = a}
-  refine ⟨B, ?_, ?_, ?_⟩
-  · rintro a ⟨y, hy, rfl⟩
-    exact hgA y hy
-  · have hBeq : B = range (fun y : C ↦ g y.val y.property) := by
-      ext a
-      simp only [mem_ofPred_eq, mem_range, Subtype.exists, B]
-    rw [hBeq]
-    have : Countable C := hCc.to_subtype
-    exact countable_range _
-  · rw [he.closure_eq_preimage_closure_image]
-    refine closure_mono (fun y hy ↦ ?_) hxC
-    exact ⟨g y hy, ⟨y, hy, rfl⟩, hge y hy⟩
+    [CountablyTightSpace Y] : CountablyTightSpace X :=
+  .of_isInducing he
 
 /-- The Fréchet–Urysohn property passes along inducing maps. -/
 theorem frechetUrysohnSpace_of_isInducing {e : X → Y} (he : IsInducing e)
-    [FrechetUrysohnSpace Y] : FrechetUrysohnSpace X := by
-  refine ⟨fun A x hx ↦ ?_⟩
-  have hex : e x ∈ closure (e '' A) := by
-    rw [he.closure_eq_preimage_closure_image] at hx
-    exact hx
-  obtain ⟨u, huA, hux⟩ := FrechetUrysohnSpace.closure_subset_seqClosure (e '' A) hex
-  have hmem : ∀ n, ∃ a ∈ A, e a = u n := fun n ↦ huA n
-  choose a haA hae using hmem
-  refine ⟨a, haA, ?_⟩
-  rw [he.tendsto_nhds_iff]
-  simpa only [comp_def, hae] using hux
+    [FrechetUrysohnSpace Y] : FrechetUrysohnSpace X :=
+  he.frechetUrysohnSpace
 
 /-- Sequentiality passes to continuous retracts. -/
 theorem sequentialSpace_of_retract {e : X → Y} {r : Y → X}

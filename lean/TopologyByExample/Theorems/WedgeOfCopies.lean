@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.CountableDispersionSet
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import Mathlib.SetTheory.Cardinal.Continuum
+import TopologyByExample.Theorems.InducedTightness
 import TopologyByExample.Operators.CoreProductTransfers
 import TopologyByExample.Operators.Product
 import TopologyByExample.Operators.SeparableProduct
@@ -48,16 +49,8 @@ universe u v
 
 /-- Countable tightness passes to subspaces. -/
 theorem countablyTightSpace_of_isInducing {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-    [hZ : CountablyTightSpace Z] {f : Y → Z} (hf : IsInducing f) : CountablyTightSpace Y := by
-  refine ⟨fun A y hy ↦ ?_⟩
-  rw [hf.closure_eq_preimage_closure_image] at hy
-  obtain ⟨C, hCA, hC, hyC⟩ := hZ.out _ _ hy
-  choose g hg hgf using fun z : C ↦ hCA z.property
-  have := hC.to_subtype
-  refine ⟨range g, range_subset_iff.2 hg, countable_range g, ?_⟩
-  rw [hf.closure_eq_preimage_closure_image]
-  refine closure_mono (fun z hz ↦ ?_) hyC
-  exact ⟨g ⟨z, hz⟩, mem_range_self _, hgf ⟨z, hz⟩⟩
+    [hZ : CountablyTightSpace Z] {f : Y → Z} (hf : IsInducing f) : CountablyTightSpace Y :=
+  .of_isInducing hf
 
 /-- Every compact subset stays finite on passing to a subspace. -/
 theorem anticompactSpace_of_injective {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
