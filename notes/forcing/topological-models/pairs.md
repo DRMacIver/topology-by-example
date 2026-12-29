@@ -46,26 +46,26 @@ separate the points.
 
 ## The implication table
 
-The rules imply 2 of the 182 implications. Countermodels refute 171, leaving 9 undecided.
+The rules imply 2 of the 182 implications. Countermodels refute 172, leaving 8 undecided.
 
 Read from row to column. Y means implied, a number identifies a countermodel and ? means undecided. The diagonal is omitted.
 
 | ⇒ | L | N | K | T | A | B | J | V | I | Hp | F | Mp | Al | Tr |
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| L | — | 5 | 5 | 5 | 5 | 5 | 8 | 8 | 5 | 15 | 8 | 5 | 5 | 13 |
-| N | 1 | — | 1 | 1 | 12 | ? | 8 | 8 | 1 | 1 | 1 | 1 | 1 | 2 |
-| K | ? | ? | — | 10 | 12 | ? | 8 | 8 | 10 | 15 | 8 | 8 | 8 | 11 |
-| T | 3 | 3 | 3 | — | 3 | 3 | 8 | 3 | 3 | 9 | 8 | 6 | 3 | 3 |
-| A | 1 | ? | 1 | 1 | — | ? | 14 | 11 | 1 | 1 | 1 | 1 | 1 | 2 |
-| B | 1 | 7 | 1 | 1 | 7 | — | 8 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
+| L | — | 5 | 5 | 5 | 5 | 5 | 9 | 9 | 5 | 16 | 9 | 5 | 5 | 13 |
+| N | 1 | — | 1 | 1 | 12 | ? | 9 | 9 | 1 | 1 | 1 | 1 | 1 | 2 |
+| K | ? | ? | — | 11 | 12 | ? | 9 | 9 | 11 | 16 | 9 | 9 | 9 | 13 |
+| T | 3 | 3 | 3 | — | 3 | 3 | 9 | 3 | 3 | 10 | 9 | 6 | 3 | 3 |
+| A | 1 | 8 | 1 | 1 | — | ? | 15 | 8 | 1 | 1 | 1 | 1 | 1 | 2 |
+| B | 1 | 7 | 1 | 1 | 7 | — | 9 | 7 | 1 | 1 | 1 | 1 | 1 | 2 |
 | J | 1 | 3 | 1 | 1 | 3 | 3 | — | 3 | 1 | 1 | 1 | 1 | 1 | 2 |
-| V | 1 | 4 | 1 | 1 | 4 | 4 | 10 | — | 1 | 1 | 1 | 1 | 1 | 2 |
-| I | 9 | 9 | 9 | ? | 9 | 9 | ? | 9 | — | 9 | 9 | 9 | 9 | 9 |
-| Hp | 3 | 3 | 3 | 4 | 3 | 3 | 8 | 3 | 3 | — | 8 | 4 | 3 | 3 |
+| V | 1 | 4 | 1 | 1 | 4 | 4 | 11 | — | 1 | 1 | 1 | 1 | 1 | 2 |
+| I | 8 | 8 | 8 | ? | 10 | 10 | ? | 8 | — | 10 | 10 | 8 | 8 | 8 |
+| Hp | 3 | 3 | 3 | 4 | 3 | 3 | 9 | 3 | 3 | — | 9 | 4 | 3 | 3 |
 | F | 3 | 3 | 3 | 4 | 3 | 3 | Y | 3 | 3 | Y | — | 4 | 3 | 3 |
 | Mp | 2 | 3 | 2 | 2 | 3 | 3 | ? | 3 | 2 | 2 | 2 | — | 2 | 2 |
-| Al | 6 | 6 | 6 | 16 | 6 | 6 | 16 | 6 | 6 | 16 | 16 | 6 | — | 11 |
-| Tr | 1 | 4 | 1 | 1 | 4 | 4 | 8 | 8 | 1 | 1 | 1 | 1 | 1 | — |
+| Al | 6 | 6 | 6 | 14 | 6 | 6 | 17 | 6 | 6 | 17 | 17 | 6 | — | 14 |
+| Tr | 1 | 4 | 1 | 1 | 4 | 4 | 9 | 9 | 1 | 1 | 1 | 1 | 1 | — |
 
 Each string uses the column order above. A question mark leaves that property unspecified.
 
@@ -78,17 +78,18 @@ Each string uses the column order above. A question mark leaves that property un
 | 5 | `+-----++-++--?` | `TopologyByExample.Forcing.RandomFree.exists_keeping_readings_free (realised_random_keeping)` |
 | 6 | `---+--+--++-+?` | `TopologyByExample.Forcing.UniverseProfile.realised_hechler_splitting_hitting (realised_hechler_power)` |
 | 7 | `---+-++-?++--?` | `TopologyByExample.Forcing.UniverseProfile.exists_all_large_free (realised_all_large)` |
-| 8 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
-| 9 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
-| 10 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
-| 11 | `?++++++--??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)` |
+| 8 | `---++++-+??---` | `TopologyByExample.Forcing.UniverseProfile.exists_ch_points_noncompact` |
+| 9 | `++++?+--?+---+` | `TopologyByExample.Forcing.UniverseProfile.realised_martinAxiom_labelledCrossing_tower (realised_martinAxiom)` |
+| 10 | `---+--+-+-----` | `TopologyByExample.Forcing.exists_ch_tree_ladder_diamond (realised_continuumHypothesis_tree)` |
+| 11 | `+++-??-+-+---?` | `TopologyByExample.Forcing.Tall.exists_martin_columns_nsv (realised_martinAxiom)` |
 | 12 | `++++-??-?+---?` | `TopologyByExample.Forcing.DowCompacta.exists_martin (realised_martinAxiom)` |
 | 13 | `++++???-?+----` | `TopologyByExample.Forcing.UniverseProfile.exists_largeTowerNumber_noTree_filling (realised_largeTowerNumber_noTree)` |
-| 14 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
-| 15 | `+++??????--?-?` | `TopologyByExample.Forcing.MarkedTree.exists_model` |
-| 16 | `-?--??-?----+?` | `TopologyByExample.LongHitting.exists_hitting_tower (realised_hechler_qset_tree)` |
+| 14 | `?++-+++?-??-+-` | `TopologyByExample.Forcing.FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree)` |
+| 15 | `-+--+?-?------` | `TopologyByExample.Forcing.UniverseProfile.exists_qSet_uniformisingTower_points (realised_qSet_noPartition_noSouslin)` |
+| 16 | `+++??????--?-?` | `TopologyByExample.Forcing.MarkedTree.exists_model` |
+| 17 | `-?--??-?----+?` | `TopologyByExample.LongHitting.exists_hitting_tower (realised_hechler_qset_tree)` |
 
-The sixteen records suffice for every refutation in the table, without
+The seventeen records suffice for every refutation in the table, without
 large cardinal assumptions. To check an entry, look up its number. The
 string has a plus at the premise and a minus at the conclusion. For
 example, $L ⇒ N$ fails in a model with $L$ and $¬N$. That same model
@@ -99,6 +100,9 @@ refutes both $N ⇒ A$ and $K ⇒ A$. Martin's axiom at $\aleph_1$ gives $K$
 and $N$ there. The compactum is countably tight and fails to be sequential.
 In [four models with a uniformising tower](handoff.md#a-without-j), $A$
 and $N$ hold but $J$ fails.
+The [terminal path model](terminal-paths.md) gives $A$ with $¬N$ under CH.
+It preserves a perfectly normal countably compact noncompact space
+while forcing both free sequence principles that suffice for $A$.
 The [random extension](handoff.md#tr-without-b) gives $Tr$ with $¬B$.
 [Labelled crossing and a tower](handoff.md#b-without-j) give $B$ and
 [$Tr$](handoff.md#tr-without-j) together with $¬J$.
@@ -111,14 +115,14 @@ both hold while $Hp$ fails.
 
 ## Where evidence is missing
 
-For the remaining nine questions even the informal arguments recorded here
+For the remaining eight questions even the informal arguments recorded here
 give no answer. Each entry on the right is a separate proposed conclusion.
 
 | Premise | Conclusions |
 |---|---|
 | N | B |
 | K | L, N, B |
-| A | N, B |
+| A | B |
 | I | T, J |
 | Mp | J |
 

@@ -120,11 +120,12 @@ are settled without large cardinals.
 Including drafts checked by a second reader gives 995.
 Run `uv run python -m topology_by_example.universes matrix --summary` for the counts by property.
 For the [182 directed implications](forcing/topological-models/pairs.md) among the fourteen
-topological properties the rules give F ⇒ J and F ⇒ Hp, and sixteen models refute 171 others.
-The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,272
-refutations from the Lean results, leaving 47 gaps up to contraposition.
-Of these, 41 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
-leaves 852 unwitnessed, allowed triples with every pair witnessed, including drafts.
+topological properties the rules give F ⇒ J and F ⇒ Hp, and seventeen models refute 172 others.
+The [terminal path model](forcing/topological-models/terminal-paths.md) gives A with ¬N under CH.
+The [signed implication audit](forcing/universe-implications.md) gives 85 implications and 1,273
+refutations from the Lean results, leaving 46 gaps up to contraposition.
+Of these, 40 remain even with the drafts. The [triple audit](forcing/universe-implications.md#which-triples-are-missing)
+leaves 865 unwitnessed, allowed triples with every pair witnessed, including drafts.
 The [joint constructions](forcing/universe-principles/signed-triples.md) now have Lean
 witnesses, including the coherent tree model with $L,V,F$ and the NSV tower model with $C,V,¬J$.
 The [three covered-node iterations](../lean/TopologyByExample/Forcing/UniverseSpectrum/Joint/Nodes.lean)

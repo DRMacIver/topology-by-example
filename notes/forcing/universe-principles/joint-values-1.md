@@ -225,6 +225,12 @@ For the reader the direct argument, with T in V[G]: let g also denote the functi
 
 ## 13. A => N: both sides, undecided
 
+> **Subsequent resolution.** The [terminal path model](../topological-models/terminal-paths.md)
+> gives $A$ and $¬N$ under CH. It uses the idea of splitting projections
+> from §16.3 with additional requirements on the single-mark paths.
+> These paths allow joint closure to be preserved through the point
+> iteration. Sections 13, 15 and 16 below record the earlier attempts.
+
 **13.1 A stronger necessary condition (PROVED HERE).** *Let A hold and let X be a counterexample to N. Then no closed subspace F of X has a continuous image which is not compact and has a countably tight compactification. In particular every locally compact Hausdorff continuous image of a closed subspace of X is compact.*
 *Proof.* F is countably compact. Let f map F onto Y, dense in the countably tight compactum K, Y not equal to K. If y_n in Y converge to k in K, then (y_n) has a cluster point in Y, which is k. So Y is sequentially closed and not closed, against A. If Y is locally compact and not compact, take the one-point compactification aY. The spread of F is countable (4.3: a discrete set is a countable union of closed discrete, so finite, sets). It does not increase under continuous maps. So aY has countable spread and is countably tight. QED
 *Consequence for constructions.* Along an inverse system of metrizable compact images f_c : X -> Y_c, c < omega1, with one point y_c = f_c(p), p in the Stone-Cech remainder: if at each step only the point y_c is split, the limit is a locally compact image of X with one point added. So in a model of A no counterexample admits such a system in which the fibres over y_c have empty intersection.
@@ -342,4 +348,5 @@ So cl T and cl T' are disjoint in a punctured neighbourhood of z if the labels d
 
 **Counts (level paper):** A => N excludes 11896 combinations before and 11520 after the rule WB, ~O => ~A; 10800 if "Hu, E => WB" is entered as well; the total goes from 64608 to 64232 and 61352. EG => ~A changes no count. No contradiction.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.

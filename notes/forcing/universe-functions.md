@@ -23,8 +23,8 @@ and the [second gives $Hp$](../../lean/TopologyByExample/OpenProblems/Resolved/U
 The [test](../../tests/test_universe_rows.py) checks all four signs in
 each record separately.
 
-We still have $L⇒M∧O$. The other direction worth testing is $L⇒Hp$.
-A counterexample would have to give $M,O,¬Hp$ together with $L$.
+We still have $L⇒M∧O$. The [marked tree model](topological-models/handoff.md#k-and-l-without-hp)
+gives $L$ together with $M,O,¬Hp$, so $L⇒Hp$ fails.
 
 ## Two predictions refuted by the same CH model
 
@@ -58,36 +58,36 @@ The extra factor $Hu$ in $K=Hu\land N\land Hp$ does not help.
 In particular the model answers the question whether $L$ and $Hp$ have
 to agree when $Hu,N,O$ hold.
 
-In the [notation of the 27 properties](universe-properties.md), consider
+For the remaining prediction $K=Hu ∧ L ∧ N$ we know $K ⇒ Hu$.
+Two of the remaining questions are exactly $K ⇒ L$ and $K ⇒ N$. For the
+converse, seek a model with $Hu,L,N$ in which some hereditarily separable
+compact Hausdorff space fails to be perfectly normal. The proposed
+equation would leave **30,884** of the
+[47,964 allowed assignments](universe-implications.md).
 
-$$
- K \stackrel{?}{=} Hu \land L \land N,\qquad
- N \stackrel{?}{=} C \lor A.
-$$
+## Six predictions refuted by the terminal path model
 
-Each record, including the drafts, has a completion satisfying both.
-The first equation would leave **30,884** of the
-[47,964 allowed assignments](universe-implications.md). Adding the
-second would leave **16,783**. The counts are conditional.
-Neither equation has been added to the rules.
-
-**$K$.** The implication $K ⇒ Hu$ is known. Two of the remaining
-questions are exactly $K ⇒ L$ and $K ⇒ N$. For the converse, seek a
-model with $Hu,L,N$ in which some hereditarily separable compact
-Hausdorff space fails to be perfectly normal.
-
-**$N$.** The known direction $C ⇒ N$ reduces the question, when
-$\mathfrak t=\aleph_1$, to whether every perfectly normal countably compact
-space is compact exactly when every countably tight compact Hausdorff space
-is sequential. The [pointed family model](../../lean/TopologyByExample/Forcing/MergingFamilies/Models.lean)
-with an uncountable $Q$-set and no Souslin trees gives $¬C,A,N$ together.
+Consider $N=C ∨ A$. Its predictions for all four inputs have Lean
+witnesses. For example, the [pointed family model](../../lean/TopologyByExample/Forcing/MergingFamilies/Models.lean)
+with an uncountable $Q$-set and no Souslin trees gives $¬C,A,N$.
 The [Dow compactum model](topological-models/handoff.md#a-nonsequential-compactum-with-martins-axiom)
-gives $C,¬A,N$. Thus all four inputs for this equation have Lean witnesses.
-For $C,A$ the [large tower model](topological-models/handoff.md#large-tower-number-without-martins-axiom)
+gives $C,¬A,N$. For $C,A$ the
+[large tower model](topological-models/handoff.md#large-tower-number-without-martins-axiom)
 and the [model of Martin's axiom](topological-models/handoff.md#martins-axiom-and-compact-points)
 give witnesses for both values of $Co$ without large cardinal assumptions.
-There are two distinct targets. Proving $A ⇒ N$ would remove 8,571 assignments.
-Proving $N ∧ ¬C ⇒ A$ would remove a disjoint 13,678.
+
+The [terminal path model](topological-models/terminal-paths.md) gives
+$¬C,A,¬N$. It also has $X,O,B$. Thus it refutes all six predictions
+$$
+\begin{aligned}
+ N &= C\lor A, & B &= N\lor(\neg X\land T),\\
+ N &= B\land(\neg E\lor O), & N &= A\lor(\neg E\land T),\\
+ N &= B\land(\neg Hp\lor O), & N &= B\land(\neg F\lor O).
+\end{aligned}
+$$
+The [test](../../tests/test_universe_rows.py) checks all six failures
+using this single model. The other direction $¬C ∧ N ⇒ A$ is still
+undecided and would remove 13,678 assignments.
 
 ## The complete shortlist
 
@@ -100,16 +100,10 @@ equation alone would remove from 47,964. These counts overlap.
 |---|---:|---|---:|
 | $I=BN$ | 2/2 | Lean | 16,944 |
 | $K=L ∧ B$ | 4/4 | Lean | 19,068 |
-| $N=C ∨ A$ | 4/4 | Lean | 22,249 |
 | $K=Co ∨ (A ∧ L)$ | 6/6 | Lean | 18,256 |
 | $K=Hu ∧ L ∧ N$ | 8/8 | Reviewed draft | 17,080 |
 | $B=A ∨ (¬X ∧ T)$ | 6/6 | Lean | 18,735 |
-| $B=N ∨ (¬X ∧ T)$ | 6/6 | Lean | 22,834 |
 | $T=X ∨ (B ∧ ¬V)$ | 6/6 | Lean | 15,454 |
-| $N=B ∧ (¬E ∨ O)$ | 8/8 | Lean | 23,089 |
-| $N=B ∧ (¬Hp ∨ O)$ | 8/8 | Lean | 23,340 |
-| $N=B ∧ (¬F ∨ O)$ | 8/8 | Unreviewed draft | 23,591 |
-| $N=A ∨ (¬E ∧ T)$ | 8/8 | Lean | 22,889 |
 
 Among the fourteen further properties only $K=L ∧ B$ remains on this list.
 The [tree quotient](topological-models/handoff.md#a-souslin-tree-after-adding-a-branch)
@@ -155,13 +149,11 @@ The [labelled crossing model](topological-models/handoff.md#b-without-j)
 gives $K,L,N,T,B,¬J,¬X,¬V$. In particular $B$ holds while $J$ fails,
 refuting the earlier guess $J=E ∨ B$.
 
-Of the twelve guesses in the table, at most **eleven** fit together with
-the Lean records. The unique group of eleven omits $T=X ∨ (B ∧ ¬V)$.
-Including the drafts gives **two** largest groups, each with seven equations.
-Both also omit $K=L ∧ B$, $N=C ∨ A$ and $N=A ∨ (¬E ∧ T)$.
-One drops $K=Co ∨ (A ∧ L)$, the other $B=A ∨ (¬X ∧ T)$.
-Counting equations rewards redundant guesses, so I would not select conjectures
-simply by group size.
+Of the six guesses in the table, at most **five** fit together with
+the Lean records. The two largest groups omit $T=X ∨ (B ∧ ¬V)$ and
+$K=L ∧ B$ respectively. Both groups still fit when the drafts are
+included. Counting equations rewards redundant guesses, so I would
+not select conjectures simply by group size.
 
 One unreviewed model deserves particular attention.
 [`varying-CH-T`](universe-principles/normality-3.md) gives $Hp,¬F,¬L,¬C,E,¬N$.
@@ -207,11 +199,11 @@ The `large_cardinal` column in the CSV names it.
 
 | Search | One input | Two | Three |
 |---|---:|---:|---:|
-| Lean only, all inputs witnessed | 2 | 11 | 10 |
-| Through reviewed drafts, all inputs witnessed | 2 | 7 | 9 |
-| All records, all inputs witnessed | 2 | 2 | 9 |
-| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 21 | 102 |
-| All records, allowing guesses (`--include-partial`) | 2 | 22 | 488 |
+| Lean only, all inputs witnessed | 2 | 8 | 6 |
+| Through reviewed drafts, all inputs witnessed | 2 | 6 | 5 |
+| All records, all inputs witnessed | 2 | 1 | 4 |
+| All records, witnesses wherever both outputs are allowed (`--informative`) | 2 | 20 | 97 |
+| All records, allowing guesses (`--include-partial`) | 2 | 21 | 361 |
 
 These counts distinguish the two orientations of a unary equality. Coverage
 can increase when a draft supplies a previously missing input. An equation

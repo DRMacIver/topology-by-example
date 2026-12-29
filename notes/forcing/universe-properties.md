@@ -449,9 +449,9 @@ propositional constraints on these assignments.
 
 Four questions, listed under `open` in [universe-principles.yaml](universe-principles.yaml),
 have a record of longer attempts on both sides. The [audit of signed implications](universe-implications.md)
-leaves 47 implications undecided by the Lean results, counting a contrapositive only once.
-Of these, 41 remain undecided even with the drafts. The
-[triple audit](universe-implications.md#which-triples-are-missing) leaves 852 signed triples
+leaves 46 implications undecided by the Lean results, counting a contrapositive only once.
+Of these, 40 remain undecided even with the drafts. The
+[triple audit](universe-implications.md#which-triples-are-missing) leaves 865 signed triples
 for which every pair has a witness but the triple is neither excluded nor witnessed, even on paper.
 
 The [handoff](topological-models/handoff.md) describes the next constructions and

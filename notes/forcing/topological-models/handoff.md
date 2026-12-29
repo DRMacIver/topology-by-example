@@ -36,7 +36,7 @@ Lean checks cover the original statements used as input. The
 [equation search](../universe-functions.md) keep informal evidence separate.
 
 Of the 182 [directed implications](pairs.md) between distinct further
-properties, two hold, sixteen models refute 171 and nine remain undecided.
+properties, two hold, seventeen models refute 172 and eight remain undecided.
 The implications are $F ⇒ J$ via $E$, and [$F ⇒ Hp$](first-countable.md).
 The latter rules out 1,792 assignments that remained possible after the
 case $\mathfrak b>\aleph_1$.
@@ -65,8 +65,8 @@ uv run python -m topology_by_example.universes implications --level lean
 uv run pytest tests/test_universe_rows.py -n 0
 ```
 
-Expect 101 exact profile claims, 98 interpretation claims, 337 signed
-rules and 1,068 joint model claims. Each record must use the same existential
+Expect 101 exact profile claims, 99 interpretation claims, 337 signed
+rules and 1,069 joint model claims. Each record must use the same existential
 witness for all of its signs. In [the theorem table](../universe-theorems.yaml)
 use `profiles` with Boolean arguments for a family and `project` for a
 projection within the existential. Preserve the ground hypotheses. See
@@ -484,6 +484,20 @@ belonging to all sufficiently late terms form a proper filter. Extend
 it to an ultrafilter. Each set in that ultrafilter belongs to arbitrarily
 late terms, so the extension gives the required cluster point. CH allows
 these requirements to be met in a list of length $\omega_1$.
+
+### A without N
+
+A [third model under CH](terminal-paths.md) gives $A,¬N$, hence also
+$O,B,J$. Construct a perfectly normal countably compact space of terminal
+paths in a model of diamond. The compactification has continuous copies
+of ordinal intervals in its remainder. They allow us to require a joint
+closure property in the choice of the point forcing at each pair of
+stages. The iteration then preserves the space while giving both FP
+and SQ. The [model theorem](../../../lean/TopologyByExample/Forcing/CompactChains/Result.lean)
+uses the same existential witness for CH, the two free sequence
+principles and the noncompact space. Only the forward direction of the
+[interpretation](../../../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/TrackedRule.lean)
+is needed.
 
 ### A Souslin tree after adding a branch
 
