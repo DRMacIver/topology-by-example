@@ -66,7 +66,21 @@ Such H exist after posets which make the ground reals meagre, as far as I rememb
 
 **2.6 Plan (LEAD).** Ground CH, U a Ramsey ultrafilter. Countable supports: big-family forcing, R (the poset against Souslin trees), and Q_K in case (Q). Two things are missing.
 1. *Case (M) without random reals:* a proper poset which adds H and a colouring of uncountably many points of L_H in one step. This is the point on which L => ~Mp depends; the same step is missing for L in cells 2B and 4 (pn-14, 4.4).
-2. *Q_K keeps U.* Q_K has no free fusion: a new value of f needs at least two choices at each place, so a front node may not be replaced by one arbitrary condition. A name can be decided at one place n with loss of half the norm, so for finitely many places at a time only if their number is bounded by the norm. For Ramsey U this suffices in the first step (pn-20, 3.4); later U is not Ramsey, as d > aleph1. *Candidate for the property to be carried:* for each map t : omega -> 2^omega of the current model and each k tending to infinity there is Y in U with |{t(n)|l : n in Y}| <= k(l) for all l. A Ramsey ultrafilter has it. It does not imply rapid, so d > aleph1 is no obstacle in principle. Not proved for one Miller step, for big families, for Q_K, or for limits.
+2. *Q_K keeps U.* Q_K has no free fusion: a new value of f needs at least two choices at each place, so a front node may not be replaced by one arbitrary condition. A name can be decided at one place n with loss of half the norm, so for finitely many places at a time only if their number is bounded by the norm. For Ramsey U this suffices in the first step (pn-20, 3.4); later U is not Ramsey, as d > aleph1.
+
+   **Correction to the proposed preservation property.** Suppose that for every
+   $t:\omega\to 2^\omega$ and every positive integer function $k$ tending to
+   infinity, some $Y\in U$ satisfies
+   $|\{t(n)\restriction l:n\in Y\}|\le k(l)$ for every $l$.
+   This forces $U$ to be rapid. Take $t(n)$ to be the characteristic function
+   of the singleton $\{n\}$. Given a strictly increasing $f:\omega\to\omega$,
+   put $k(l)=\min\{j\ge1:f(j)\ge l\}$. Exactly $|Y\cap l|+1$ prefixes occur,
+   including the zero prefix since $Y$ is infinite. Hence
+   $|Y\cap f(j)|+1\le j$ for $j\ge1$, so the $j$th member of $Y$, counting
+   from one, is at least $f(j)$. Enumerating the members of a base for $U$
+   therefore gives a dominating family. This rules out the proposed property
+   for an ultrafilter with a base of size $\aleph_1<\mathfrak d$.
+
 Mp also needs MB at the end: Q_K would have to keep the good systems of ma-3; not looked at.
 
 **2.7 Refuting side, that is, L-spaces from Mp.** Mp gives a tower generating U, so 2^omega is an increasing union of aleph1 null sets N_x (2.1). This is enough for a Corson compact nonseparable space (split at step x along a closed set disjoint from N_x). *Exact stop: HL.* For it every closed null set, not only every point, must be in some N_x; that is cof(closed null sets, null sets) = aleph1, which is non(M) = aleph1 (MEMORY: Bartoszynski-Shelah), and L excludes it. So the measure constructions give nothing beyond the rule ~M => LC.
@@ -118,4 +132,4 @@ So free sequences of type omega1 are never large, and P u {p} of 1.4 gives no co
 `topology_by_example.universes` read through its class at the levels checked and paper: the rule A => SA was not implied by the tables (A with ~SA was allowed). It changes no count of the topological properties (64608), since "A, J => B" is there already, and contradicts no model. Counts now: A, ~B 4264; K, ~B 8544; L, Mp 9200. In the file of models no model of K has a recorded ~SA.
 A second reader should look at: 1.3, the renumbering by h and the point y; 2.2 (a), the two cases; 2.5, the case "all H_{l+n} miss N_{l+n}", and HL.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
