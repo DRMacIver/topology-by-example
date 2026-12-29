@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Forcing.FreeTower.Canjar
 public import TopologyByExample.Forcing.FreeTower.Large
+public import TopologyByExample.Forcing.FreeTower.Orbit
 public import TopologyByExample.Forcing.FreeTower.Small
 public import TopologyByExample.Forcing.JointProfiles.Profiles
 public import TopologyByExample.Forcing.TowerAutomorphisms.Principle
@@ -51,6 +52,7 @@ open UniverseProfile Hechler MixedTower
 
 private theorem orbit_values {M : CTM.{u}} {c : Orbit.Config.{u}} {B : Book M}
     {G : Set ZFSet.{u}} (hgch : GCHIn M.carrier) (h : Orbit.Follows c B)
+    (hlists : c.Lists M)
     (hg : IsGeneric (B.poset B.index_top) G) :
     InvariantValues (M.extend _ hg).carrier true true true true true false false ∧
       ContinuumEqAleph2In (M.extend _ hg).carrier ∧
@@ -60,7 +62,7 @@ private theorem orbit_values {M : CTM.{u}} {c : Orbit.Config.{u}} {B : Book M}
   obtain ⟨hb, hcov⟩ := HechlerSouslin.not_bounding_and_not_meagreCovering
     M B.mem B.func hx hs (by
       intro α hα
-      obtain ⟨β, hβ, hαβ, ht, ho, -, hq⟩ := h.late _ FSBook.empty_nice _ (zfNat_mem_omega 1) _ hα
+      obtain ⟨β, hβ, hαβ, ht, ho, -, hq⟩ := hlists _ FSBook.empty_nice _ (zfNat_mem_omega 1) _ hα
       exact ⟨_, hβ, hαβ, h.always hβ ht ho (fun e ↦ e hq)⟩) hg
   have hd := mt dominatingNumberEqAleph1In_implies_boundingNumberEqAleph1In hb
   refine ⟨.of_hechler (h.splitting hg) hb hcov, ?_⟩
@@ -76,17 +78,17 @@ theorem exists_nontrivialAutomorphism_hechler_qset (sh : Bool) : ∃ N : CTM.{u}
       ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier := by
   obtain ⟨M, hgch, T, ht, hst, -⟩ := exists_ctm_gch_souslinPair.{u}
   have hch := gchIn_implies_chIn hgch
-  obtain ⟨c, hc, he, hs, hq⟩ := Orbit.exists_config_with M hch hgch sh
+  obtain ⟨c, hc, hlists, he, hs, hq⟩ := Orbit.exists_config_with M hch hgch sh
   obtain ⟨B, h⟩ := Orbit.exists_book hc
   obtain ⟨G, hg, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
   have htree : sh = true ↔ ¬ ExistsBinarySouslinTreeIn (M.extend _ hg).carrier := by
-    refine ⟨fun h' ↦ h.noTree (hs.mpr h') hg, fun hn ↦ ?_⟩
+    refine ⟨fun h' ↦ h.noTree hlists (hs.mpr h') hg, fun hn ↦ ?_⟩
     by_contra he'
     exact hn ⟨T, subset_genericExtension _ hg.one_mem ht, MixedTower.keeps_souslin h.ok h.tower
       (fun _ hβ hn hp ↦ h.centred (fun h ↦ he' (hs.mp h.1)) hβ hn hp.1)
       B.index_top ht hst hg⟩
-  obtain ⟨hv, hcont, -⟩ := orbit_values hgch h hg
-  exact ⟨M.extend _ hg, hv.holds_withQSet hcont (h.qSet hq hg)
+  obtain ⟨hv, hcont, -⟩ := orbit_values hgch h hlists hg
+  exact ⟨M.extend _ hg, hv.holds_withQSet hcont (h.qSet hlists hq hg)
     (splittingNumberEqAleph1In_implies_towerNumberEqAleph1In (hv.splitting.mp rfl)) htree,
     hcont, MixedTower.nontrivialAutomorphismIn hg he h.ok h.full h.tower⟩
 
@@ -111,7 +113,7 @@ theorem exists_nontrivialAutomorphism_hechler_noTree : ∃ N : CTM.{u},
       ContinuumEqAleph2In N.carrier ∧ NontrivialAutomorphismIn N.carrier := by
   obtain ⟨M, hgch, -⟩ := exists_ctm_gch_souslinPair.{u}
   have hch := gchIn_implies_chIn hgch
-  obtain ⟨c, hc, he, hs⟩ := Orbit.exists_config_of_switch M hch hgch
+  obtain ⟨c, hc, hlists, he, hs⟩ := Orbit.exists_config_of_switch M hch hgch
     (trans omega_mem (zfNat_mem_omega 2))
   have h0 : c.switch ≠ ∅ := fun h ↦ (by decide : 2 ≠ 0)
     (zfNat_injective (show zfNat 2 = zfNat 0 from hs.symm.trans h))
@@ -119,9 +121,9 @@ theorem exists_nontrivialAutomorphism_hechler_noTree : ∃ N : CTM.{u},
     (zfNat_injective (show zfNat 2 = zfNat 1 from hs.symm.trans h))
   obtain ⟨B, h⟩ := Orbit.exists_book hc
   obtain ⟨G, hg, -⟩ := exists_generic M _ (B.poset B.index_top).one_mem_P
-  obtain ⟨hv, hcont, hp⟩ := orbit_values hgch h hg
+  obtain ⟨hv, hcont, hp⟩ := orbit_values hgch h hlists hg
   exact ⟨M.extend _ hg, hv.holds_withoutTree (continuumEqAleph2In_implies_not_chIn hcont)
-    (iff_of_false Bool.false_ne_true (not_not_intro hp)) (h.noTree h0 hg)
+    (iff_of_false Bool.false_ne_true (not_not_intro hp)) (h.noTree hlists h0 hg)
     (h.noQ (fun _ ↦ ⟨h0, .inr h1⟩) hg),
     hcont, MixedTower.nontrivialAutomorphismIn hg he h.ok h.full h.tower⟩
 
