@@ -36535,7 +36535,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.10(b), p. 246",
       "axioms_or_forcing_note": "ZFC question; Prodanov-Stoyanov proved precompactness for minimal abelian groups and Dikranjan proved it for totally minimal nilpotent groups (Theorem 3.11).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No in ZFC (Xi and Shlossberg 2021). The group of orientation-preserving Euclidean plane motions is metabelian and totally minimal but not precompact.",
       "rank": 1173,
       "id": "TBE-OP-1173"
     },
@@ -48066,7 +48066,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 3.10(b) (metabelian), p. 246",
       "axioms_or_forcing_note": "ZFC base case of Question 3.10(b).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "No in ZFC (Xi and Shlossberg 2021). The group of orientation-preserving Euclidean plane motions is metabelian and totally minimal but not precompact.",
       "rank": 1579,
       "id": "TBE-OP-1579"
     },
@@ -71163,8 +71163,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 36, p. 396",
-      "axioms_or_forcing_note": "ZFC open; nilpotent h-complete groups and solvable c-compact groups are known to be compact.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Disproved in ZFC. Nilpotent h-complete groups and solvable c-compact groups are known to be compact.",
+      "status_notes": "No in ZFC: T. Banakh, Categorically closed topological groups, Axioms 6 (2017), article 23, arXiv:1705.10127, Example 10.3. The group of orientation-preserving Euclidean plane motions is solvable and h-complete but not compact, hence not categorically compact. The formal proof uses the same group.",
       "rank": 2399,
       "id": "TBE-OP-2399"
     },
