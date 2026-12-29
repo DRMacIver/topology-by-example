@@ -5594,6 +5594,7 @@ public import TopologyByExample.Theorems.AnnularExtension.Holes
 public import TopologyByExample.Theorems.TorusTrick.Compactification
 public import TopologyByExample.Theorems.TorusTrick.Extension
 public import TopologyByExample.Theorems.FixedPointCrossing.Pass
+public import TopologyByExample.Theorems.FixedPointPanel.Factor
 public import TopologyByExample.Theorems.FixedPointSweep.Isolation
 public import TopologyByExample.Theorems.FixedPointStripMatch
 public import TopologyByExample.Theorems.FixedSpecializations
