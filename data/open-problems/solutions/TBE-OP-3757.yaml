@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3757
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.Forcing.BorelPPoint.op3757
+forcing_declaration: TopologyByExample.Forcing.BorelPPoint.consistent
+points: 30
+notes: >-
+  Alternate tower Mathias and Laver forcing to obtain Borel’s conjecture and a P-point for
+  families of size at most ℵ₁. The δₚ property for this ultrafilter forces each subset of
+  size ℵ₁ to have strong measure zero. Therefore the space is countable, so it has γ_q for
+  all free ultrafilters q. This complements the negative result under CH.

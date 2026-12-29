@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2856
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.GroupModels.ramsey
+forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+points: 30
+notes: >-
+  In the Laver model Dow’s theorem upgrades α₂ to α₁. Translating the rows to the identity
+  gives a convergent set containing almost all of every row. Sparse thinning of the indices
+  then yields the Nogura–Shakhmatov Ramsey diagonal, even without precompactness. This
+  complements the CH example.
