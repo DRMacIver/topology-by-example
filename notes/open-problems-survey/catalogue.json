@@ -28725,12 +28725,12 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 1A.3, p. 317",
-      "axioms_or_forcing_note": "Consistent solutions exist for many cardinals via MA_countable and selective ultrafilters (Tomita, Hart-van Mill); full ZFC spectrum up to 2^c remains open.",
-      "status_notes": "The full spectrum from ℵ₀ through 2^𝔠 is realized by Boolean groups under GCH. The ZFC question remains open. Tomita obtained consistency results for broad classes of cardinals.",
+      "axioms_or_forcing_note": "A positive answer for all infinite cardinals up to 2^c follows from 2^c selective ultrafilters and 2^{<2^c} = 2^c (Tomita 2005); a negative answer at 2^c is also reported consistent (Yang, Hrušák).",
+      "status_notes": "The full spectrum from ℵ₀ through 2^𝔠 is realized by Boolean groups under GCH. Tomita (Fund. Math. 186, 2005) proved this consistency for every infinite cardinal up to 2^𝔠. He also reports, from work of Yang and a remark of Hrušák, that a negative answer at 2^𝔠 is consistent; that half is not yet formalised here.",
       "rank": 896,
       "id": "TBE-OP-0896",
       "difficulty": "D5",
-      "difficulty_reason": "Comfort spectrum problem open in ZFC despite landmark consistency results by Tomita.",
+      "difficulty_reason": "Comfort spectrum problem; the positive consistency is a substantial construction of Tomita.",
       "bounty": 180
     },
     {
