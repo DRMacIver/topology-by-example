@@ -71107,8 +71107,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 25(i), p. 393",
-      "axioms_or_forcing_note": "ZFC open; Shakhmatov constructed a ZFC pseudocompact abelian group without convergent sequences, but universality across all groups in P is open.",
-      "status_notes": "Yes under GCH. A bounded quotient and a matrix of characters on the kernel give a pseudocompact group topology without nontrivial convergent sequences. The ZFC question remains open.",
+      "axioms_or_forcing_note": "Yes under SCH (Galindo-Macario); no full ZFC answer recorded. Shakhmatov constructed a ZFC pseudocompact abelian group without convergent sequences, but universality across all groups in P is open.",
+      "status_notes": "Yes under GCH. A bounded quotient and a matrix of characters on the kernel give a pseudocompact group topology without nontrivial convergent sequences. Galindo and Macario (arXiv:0812.5033) proved this under SCH, even without infinite compact subsets, and in ZFC for groups of size at most 2^(2^𝔠). No full ZFC proof is recorded here.",
       "rank": 2397,
       "id": "TBE-OP-2397"
     },
@@ -95575,8 +95575,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 18(ii), p. 392",
-      "axioms_or_forcing_note": "ZFC open; strengthens the corresponding problem for pseudocompactable abelian groups.",
-      "status_notes": "Yes under GCH, even for a pseudocompactable abelian group and any divisible subgroup. At least one of the subgroup and the quotient then admits a pseudocompact Hausdorff group topology without nontrivial convergent sequences. The ZFC question remains open.",
+      "axioms_or_forcing_note": "Yes under GCH; a ZFC proof follows from arXiv:2611.03270 and is not yet formalised. Strengthens the corresponding problem for pseudocompactable abelian groups.",
+      "status_notes": "Yes under GCH, even for a pseudocompactable abelian group and any divisible subgroup. At least one of the subgroup and the quotient then admits a pseudocompact Hausdorff group topology without nontrivial convergent sequences. The characterisation of pseudocompact abelian groups in arXiv:2611.03270 (Theorem 7.3 and Corollaries 1.10, 3.2, 5.5 and 6.3) gives a positive answer to the pseudocompact question in ZFC; that argument is not formalised here.",
       "rank": 3267,
       "id": "TBE-OP-3267"
     },

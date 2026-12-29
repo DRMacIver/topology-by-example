@@ -14,4 +14,7 @@ notes: >-
   for the character construction, with the bounded case handled separately. One obtains a
   pseudocompact group topology without nontrivial convergent sequences on at least one of
   the two groups. This works even assuming just pseudocompactability of the given group and
-  divisibility of the subgroup. The ZFC question remains open.
+  divisibility of the
+  subgroup. This award does not settle the question in ZFC. The characterisation of
+  pseudocompact abelian groups in arXiv:2611.03270 gives a positive answer there, by an
+  argument that is not formalised here.
