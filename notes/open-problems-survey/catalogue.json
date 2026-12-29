@@ -52824,7 +52824,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 23",
       "axioms_or_forcing_note": "ZFC question; the converse is immediate.",
-      "status_notes": "Open in Hart–van Mill (2025).",
+      "status_notes": "No under CH. There is a copy of Simon’s separable compactum which is a retract of ℕ* and fails to be a retract of βℕ. The ZFC question from Hart–van Mill (2025) remains open.",
       "rank": 1748,
       "id": "TBE-OP-1748"
     },
@@ -63077,7 +63077,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 1 (Dow), Question 13, p. 9",
       "axioms_or_forcing_note": "Holds under CH (Baumgartner and Weese 1982); Nyikos realized 2^{omega_1} in ZFC. Open in ZFC.",
-      "status_notes": "Open in ZFC; cited in Hrusak (2014) on almost disjoint families.",
+      "status_notes": "Yes under CH, by constructing the maximal almost disjoint family together with the coordinates of a map onto the prescribed compactum. The ZFC question cited in Hrušák (2014) remains open.",
       "rank": 2111,
       "id": "TBE-OP-2111"
     },
@@ -85145,7 +85145,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 30 (Bellamy), Problem 9, p. 260",
       "axioms_or_forcing_note": "ZFC (orbit connectedness under Aut(H*))",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "A P-ultrafilter suffices for a disconnected orbit, so there is a counterexample under CH. The ZFC question remains open.",
       "rank": 2894,
       "id": "TBE-OP-2894"
     },

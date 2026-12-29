@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2111
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PsiRemainder.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a recursion builds an almost disjoint family and coordinates on the integers.
+  Every infinite set meets a member infinitely often, and all continuous functions on the
+  compactification agree on the remainder fibres of the coordinate map. The resulting
+  remainder is the prescribed compactum.
