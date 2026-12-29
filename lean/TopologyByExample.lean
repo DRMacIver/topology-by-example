@@ -5603,6 +5603,7 @@ public import TopologyByExample.Theorems.FixedPointCancellation.Orientation.Dila
 public import TopologyByExample.Theorems.FixedPointCubical.DustAvoid
 public import TopologyByExample.Theorems.FixedPointCubical.ClearBypasses
 public import TopologyByExample.Theorems.FixedPointPanelContact.Arc
+public import TopologyByExample.Theorems.StableGerm.Chart
 public import TopologyByExample.Theorems.FiniteTracks.Stationary
 public import TopologyByExample.Theorems.FixedPointCancellation.Three.RemoveAxis
 public import TopologyByExample.Theorems.FixedPointCancellation.Three.Forward.Target
