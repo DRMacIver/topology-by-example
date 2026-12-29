@@ -32,16 +32,21 @@ pub struct MinedGaps {
 impl MinedGaps {
     /// Check saved query shapes before indexing the pool's literal columns.
     pub fn validate_queries(&self) -> Result<(), String> {
-        for (i, q) in self.queries.iter().enumerate() {
-            if !(2..=6).contains(&q.len())
-                || q.iter().any(|&l| lit_prop(l) >= self.n_props)
-                || q.windows(2).any(|p| lit_prop(p[0]) >= lit_prop(p[1]))
-            {
-                return Err(format!("invalid mined query at position {}", i + 1));
-            }
-        }
-        Ok(())
+        validate_queries(&self.queries, self.n_props)
     }
+}
+
+/// Shape and bounds checks shared by mined gaps and external construction probes.
+pub fn validate_queries(queries: &[Vec<u16>], n_props: usize) -> Result<(), String> {
+    for (i, q) in queries.iter().enumerate() {
+        if !(2..=6).contains(&q.len())
+            || q.iter().any(|&l| lit_prop(l) >= n_props)
+            || q.windows(2).any(|p| lit_prop(p[0]) >= lit_prop(p[1]))
+        {
+            return Err(format!("invalid mined query at position {}", i + 1));
+        }
+    }
+    Ok(())
 }
 
 fn check_sat_cached(

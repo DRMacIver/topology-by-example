@@ -8,6 +8,8 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+import subprocess
+import tempfile
 
 from pysat.solvers import Cadical195
 
@@ -65,11 +67,28 @@ def distinct(earlier, changed_rows):
     return result
 
 
+def operator_hits(later, binary, pool, queries):
+    """Transport only the signed conditions. The later library has its own pool."""
+    probes = dict(kb_fingerprint=pool["kb_fingerprint"], prop_ids=pool["prop_ids"], queries=queries)
+    with tempfile.TemporaryDirectory() as tmp:
+        source, dest = Path(tmp) / "probes.json", Path(tmp) / "survivors.json"
+        source.write_text(json.dumps(probes))
+        subprocess.run([
+            binary, "sweep-queries", "--kb", later / "kb.json", "--pool", later / "pool.bin",
+            "--queries", source, "--out", dest, "--stream",
+        ], check=True)
+        survivors = list(map(tuple, read(dest)))
+    remaining = set(survivors)
+    if len(remaining) != len(survivors) or not remaining.issubset(queries):
+        raise ValueError("unexpected output of construction sweep")
+    return set(queries) - remaining
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("work", type=Path, help="directory of the original five searches")
     parser.add_argument("revision", type=Path, help="directory of the two additional shortlists")
-    parser.add_argument("later", type=Path, help="directory of the later kb.json and pool.json")
+    parser.add_argument("later", type=Path, help="directory of the later kb.json, pool.bin and pool.json")
     parser.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     args = parser.parse_args()
     base = read(args.work / "kb.json")
@@ -88,7 +107,10 @@ def main():
     more = additional_rows(args.binary, [args.revision / f"{batch}-short.bin"
                                          for batch in ("expanded", "further")])
     queries = sorted(set(map(tuple, original + more)))
-    remove = changed(pool, queries)
+    direct = set(changed(pool, queries))
+    hits = operator_hits(args.later, args.binary, pool, queries)
+    print(f"Constructions witness {len(hits)} questions, {len(hits - direct)} additional.", flush=True)
+    remove = sorted(direct | hits)
     history = read(args.work / "revision-previous.json")
     rows = distinct(closures(args.work, args.binary, history), closures(args.work, args.binary, remove))
     print(f"{len(rows)} additional closures to exclude.")

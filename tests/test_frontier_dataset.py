@@ -375,6 +375,29 @@ def test_later_library_exclusions_preserve_the_release_equivalence_classes(monke
         assert list(later["reasons"]([0, 2, 4], solver, [0] * 6, 0)) == ["missing deletion"]
 
 
+def test_later_construction_comparison(monkeypatch, tmp_path):
+    directory = REPO_ROOT / "notes/frontier-questions"
+    monkeypatch.syspath_prepend(str(directory))
+    hits = runpy.run_path(str(directory / "later.py"))["operator_hits"]
+    pool = dict(kb_fingerprint="new", prop_ids=["a", "b", "c"])
+    queries = [(0, 2, 4), (1, 2, 4)]
+    survivors = [[1, 2, 4]]
+
+    def sweep(cmd, check):
+        assert check and cmd[:2] == ["binary", "sweep-queries"]
+        assert cmd[cmd.index("--pool") + 1] == tmp_path / "pool.bin"
+        probes = json.loads(cmd[cmd.index("--queries") + 1].read_bytes())
+        assert probes == dict(pool, queries=list(map(list, queries)))
+        cmd[cmd.index("--out") + 1].write_text(json.dumps(survivors))
+
+    monkeypatch.setattr(subprocess, "run", sweep)
+    assert hits(tmp_path, "binary", pool, queries) == {queries[0]}
+    for wrong in ([1, 2, 4], [0, 3, 4]):
+        survivors = [[1, 2, 4], wrong]
+        with pytest.raises(ValueError, match="unexpected output"):
+            hits(tmp_path, "binary", pool, queries)
+
+
 def test_near_witness_similarity_checks_every_relevant_pair():
     from fractions import Fraction
 
@@ -1058,6 +1081,23 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
              f"{mined_p},{remine}", "--out-dir", unhit]
     assert "0 distinct operator outputs" in run(*sweep)
     assert "refusing to overwrite" in run(*sweep, fail=True)
+    # Probe the same pool with external questions. These have no mining
+    # provenance and the output must remain plain signed lists.
+    probes, survivors = tmp_path / "probes.json", tmp_path / "survivors.json"
+    check_queries = ["sweep-queries", "--kb", kb_p, "--pool", pool_p,
+                     "--queries", probes, "--out", survivors]
+    data = dict(kb_fingerprint=pool_data["kb_fingerprint"], prop_ids=pool_data["prop_ids"],
+                queries=[[0, 3, 4], [1, 2, 6, 9]])
+    probes.write_text(json.dumps(data))
+    for flags in ([], ["--stream"]):
+        run(*check_queries, *flags)
+        assert json.loads(survivors.read_text()) == data["queries"]
+    for change in (dict(kb_fingerprint="other"), dict(prop_ids=data["prop_ids"][::-1])):
+        probes.write_text(json.dumps(data | change))
+        assert "does not match" in run(*check_queries, fail=True)
+    for invalid in ([12, 14], [2, 3], [2, 0], [1]):
+        probes.write_text(json.dumps(data | dict(queries=[invalid])))
+        assert "invalid mined query" in run(*check_queries, fail=True)
     batches = [("combined.bin", "unhit", mined_p), ("wide.bin", "unhit-wide", remine),
                ("plus.bin", "unhit-plus", mined_p), ("balance.bin", "unhit-balance", remine),
                ("prospect.bin", "unhit-prospect", mined_p)]

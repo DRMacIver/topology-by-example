@@ -1,5 +1,12 @@
 # How the selection model was fitted
 
+The [revision notes](revision.md) compare predictions with the readers'
+first attempts and explain how we updated this initial fit. The
+[reproduction guide](README.md#reproducing-the-search) specifies which
+fit to use at each stage.
+
+## Initial fit
+
 For each of three pilots we used three fresh Codex sessions (GPT-6, OpenAI).
 Each session saw a disjoint batch of signed property names and definitions
 with shuffled identifiers. Each question had one reader. A reader
@@ -123,19 +130,10 @@ closures, eight already present among the shorter catalogue targets.
 
 This writes `extended-exclusions.json` with 6,523 distinct satisfiable
 closures across both groups and the pilots. The first four shortlists
-and first width calculation use their original inputs. For final
-selection, verification and export pass `--holdout WORK/extended-exclusions.json`.
-The [independent check](crosscheck.py) with `--long-targets --bundle DIR`
-replays these exclusions in both directions.
+and first width calculation use their original inputs. The fifth and
+subsequent shortlists use these extended exclusions.
 
-Both validation draws use `--kb WORK/kb.json`. With the frozen
-`final.json` the scores and exclusions have already been applied.
-Pass `--metadata WORK/property_metadata.json` and omit `--holdout`.
-With the unpacked release, pass `--pool WORK/pool.bin`,
-`--model-json WORK/scoring.json` and `--holdout WORK/extended-exclusions.json`.
-This draw reconstructs the scores and checks the exclusions again.
-
-We also exclude one-way implications. A construction for a stronger
+We exclude one-way implications. A construction for a stronger
 question would answer a weaker one. Conversely, a refutation of the
 weaker question would refute the stronger one. For each satisfiable
 pilot or catalogue target, we therefore exclude any candidate whose
@@ -143,26 +141,37 @@ closure contains the target, and any candidate contained in the target's
 closure. Here both conjunctions refer to the same space. This criterion
 does not test for every possible reduction using other spaces.
 
-For this release, each `--holdout` file is an object with an
-`incomparable_to` array. The same two tests apply during selection,
-verification and replay from the archive.
+For the final selection, `prepare.py WORK --revision OUT` extends the
+exclusions into `OUT/policy.json`. Three groups of signed conditions
+govern the choice.
 
-Other searches can also specify a second array, `exclude_equivalent`,
-in the same object. For this group only, the search excludes equal
-closures and allows strict implications. For example, a later search
-could keep the pilots in `incomparable_to` and put previously published
-questions in `exclude_equivalent`. A plain JSON array as the whole file
-applies the equality test alone.
+* `incomparable_to` rules out both directions of implication. It
+  includes the original pilots, catalogue targets and development
+  questions reserved for training only.
+* `only_as_written` applies the same rule with one exception. The
+  exact signed conditions of an unanswered development question
+  may reappear. The other exclusions still apply. Both methods of
+  [drawing the sample](README.md#replaying-the-validation-draw)
+  remove all such questions before stratifying.
+* `exclude_equivalent` rules out equal closures with earlier public
+  questions and questions that failed the checks on the later library.
+  It allows strict implications. A plain JSON array as the entire
+  file applies this last test alone.
+
+If a candidate is excluded, we withhold its whole component in the
+implication graph. We use the same policy during verification and
+replay. The [independent check](crosscheck.py) with
+`--revision OUT --bundle DIR` checks the closures and all three
+conditions again on the unpacked questions.
 
 When comparing configurations with `tbe-frontier sweep`, pass the same
 `--holdout` file used for `select`. The sweep derives the excluded graph
 components once and applies them to every configuration. If a configuration
 already lists excluded components, they must agree with the supplied file.
 
-## Optional comparison with earlier public questions
+## Comparison with earlier public questions
 
-The release uses the pilot and catalogue exclusions described above.
-We also checked how often the shortlists repeat earlier public questions.
+We checked how often the shortlists repeat earlier public questions.
 [previous.py](previous.py) compares signed conditions from the retired
 triples release, the [earlier experiments](https://github.com/DRMacIver/topology-by-example/pull/1754)
 and the studies it lists under `notes/`. It uses no responses. There
@@ -183,13 +192,13 @@ both tests again with those closures as targets would also exclude 3,758
 other shortlisted questions that pass the first two tests. These counts
 precede the bounded search and the graph exclusions.
 
-Of the 10,000 questions in the release, 24 repeat an earlier list of
+Of the 10,000 questions in the initial trial population, 24 repeat an earlier list of
 signed conditions up to order. A further nine have the same consequences
 as an earlier question under the 8,033 unconditional clauses. The
 comparison uses only the questions, so these 33 matches say nothing
 about whether an answer was available.
 
-For a separate selection from the five shortlists that excludes
+For a separate selection from just these five shortlists that excludes
 historical repeats, run
 `uv run python notes/frontier-questions/prepare.py WORK --history`.
 Use `--holdout WORK/history-exclusions.json` throughout that selection
@@ -213,6 +222,77 @@ git fetch origin refs/pull/1754/head
 uv run python notes/frontier-questions/previous.py WORK
 cmp WORK/previous.json notes/frontier-questions/previous.json
 uv run python notes/frontier-questions/previous.py WORK --archive "$archive"
+```
+
+### Two more shortlists and a second library snapshot
+
+Of the 36,000 questions on the two further shortlists, seven repeat
+an earlier list of signed conditions. A further 28 have the same
+consequences as an earlier list. These 35 questions give 29 distinct
+closures, of which 25 also occur on the first five shortlists. This
+brings the number of historical closures to exclude from 501 to 505.
+Use the same checkout as above, with `OUT` the directory of the
+additional searches.
+
+```sh
+uv run python notes/frontier-questions/previous.py WORK --additional \
+  OUT/expanded-short.bin OUT/further-short.bin
+cmp WORK/revision-previous.json notes/frontier-questions/revision-previous.json
+```
+
+The library grew during development. We also checked all seven
+shortlists against a snapshot with 94,775 profiles and 8,090
+unconditional clauses. It combines the library on this branch at
+`b5d42322d06a810500154ad739637d9be99be6e7` with the additions on
+`main` through `fc5cb05587b64e777f2eac67f93e047c7d94f10e`. The
+394 properties have the same order and Lean expressions in both
+snapshots. The fingerprint of the later one is `d6c1d115a62379d1`.
+
+The [comparison](later.py) repeats the tests for satisfiability,
+witnesses, deletions and explicit opposite signs described
+[below](#checking-diversity-and-later-library-changes). Of the
+185,058 questions, 3,818 fail at least one of these tests.
+The counts overlap.
+
+| Test on the later library | Questions |
+| --- | ---: |
+| Some profile with at least 340 known signs has no opposing sign | 3,452 |
+| A deletion has a witness leaving the omitted sign unknown | 566 |
+| The unconditional clauses rule out the question | 151 |
+| A profile witnesses the question | 6 |
+| A deletion lacks a witness | 0 |
+
+We also run the construction sweep on the larger pool. The
+`sweep-queries` command accepts a JSON object giving the fingerprint
+of that library, the ordered property identifiers and the signed lists
+to check. It returns the surviving lists. Only the conditions transfer
+from the earlier search. A question can cease to be a minimal gap when
+the pool changes.
+
+For each failure, we compute the closure of the question under the
+**original** 8,033 clauses and exclude all candidates with that closure.
+[The additional exclusions](later.json) give one representative
+per closure, omitting those already in the [historical
+index](revision-previous.json). Thus both exclusion lists work
+with the original scoring model and graph even if the later clauses
+make some of the questions inconsistent.
+
+To rebuild the additional exclusions, use the integration of those
+two commits in a separate checkout. The only conflict is in
+`tests/test_full_cubes.py`, outside the inputs. Build the release
+binary there and run the following with `LATER` an absolute path
+to a fresh directory.
+
+```sh
+bash notes/frontier-questions/search.sh LATER inputs
+```
+
+Back in the release checkout, after the historical comparison, run
+
+```sh
+uv run python notes/frontier-questions/later.py WORK OUT LATER
+cmp WORK/later.json notes/frontier-questions/later.json
+uv run python notes/frontier-questions/crosscheck.py LATER --compare "$archive"
 ```
 
 ## Side conditions on constructions
@@ -270,6 +350,12 @@ profiles leave the omitted condition undecided, use just those profiles.
 Otherwise use all the deletion witnesses. In particular, the latter
 case applies to questions mined with `--no-any-1miss`.
 
+For the 1,000 questions, `--max-witness-groups 100` also limits
+the number of questions a single space can witness. The selector
+[builds groups](revision.md#how-often-could-one-construction-work)
+as it goes. It preserves the group assignments through shuffling
+and checks every pair in each group.
+
 The [independent check](crosscheck.py) with `--bundle` recovers the sets
 of deletion witnesses from the pool and reports their maximum Jaccard
 similarity as an exact fraction. It recomputes the largest MinHash
@@ -281,7 +367,7 @@ signs of at least one property. A single space can therefore witness at most one
 question in each group. The checker then uses these groups to
 [compute the exact maximum](README.md#how-many-questions-can-share-a-witness)
 for one assignment satisfying the unconditional clauses. This gives
-an upper bound of 1,018 questions for one space.
+an upper bound on the number of questions one space can answer positively.
 
 To compare a release with another version of the library, build
 `tbe-frontier` in release mode and set `archive` to the tarball path.

@@ -163,6 +163,24 @@ fn check_mined(mined: &MinedGaps, pool: &BuiltPool) -> Result<(), String> {
     mined.validate_queries()
 }
 
+fn sweep_queries(
+    cmd: &str,
+    pool: &BuiltPool,
+    kb: KnowledgeBase,
+    batches: &mut [&mut Vec<Vec<u16>>],
+    stream: bool,
+) {
+    let index = KbIndex::build(kb);
+    let bank = tbe_frontier::ops::OperatorBank::build(&index, pool, &[]);
+    if stream {
+        let n = tbe_frontier::screen::stream_operators(pool, &bank, batches);
+        eprintln!("{cmd}: {n} operator outputs including repeats across blocks");
+    } else {
+        let n = tbe_frontier::screen::sweep_operators(pool, &bank, None, batches);
+        eprintln!("{cmd}: {n} distinct operator outputs");
+    }
+}
+
 fn parse_lit(pool: &BuiltPool, raw: &str) -> Result<u16, String> {
     let s = raw.trim();
     let (pos, pid) = if let Some(r) = s.strip_prefix('~') {
@@ -216,7 +234,7 @@ fn run() -> Result<(), String> {
     let args: Vec<String> = std::env::args().collect();
     if args.len() < 2 {
         return Err(
-            "Usage: tbe-frontier <build-pool|mine|rank-units|filter-mined|sample-mined|sweep-mined|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify|score-release> [flags]"
+            "Usage: tbe-frontier <build-pool|mine|rank-units|filter-mined|sample-mined|sweep-mined|sweep-queries|screen|reserves-to-mined|merge-reserves|dag|select|deep-verify|verify-portfolio|sweep|shadow-check|shadow-impact|dump-closures|audit-draw|audit-report|export|verify|score-release> [flags]"
                 .into(),
         );
     }
@@ -451,6 +469,33 @@ fn run() -> Result<(), String> {
             }
             save_bin(&out, &sample)?;
         }
+        "sweep-queries" => {
+            // A question from a different search need not be a minimal gap
+            // here. Return only signed lists, never a mined batch for this pool.
+            #[derive(serde::Deserialize)]
+            #[serde(deny_unknown_fields)]
+            struct Probes {
+                kb_fingerprint: String,
+                prop_ids: Vec<String>,
+                queries: Vec<Vec<u16>>,
+            }
+            let pool: BuiltPool = load_bin(&required(rest, "--pool")?)?;
+            let kb = load_checked_kb(rest, &pool)?;
+            let mut probes: Probes = load_json(&required(rest, "--queries")?)?;
+            let out = required(rest, "--out")?;
+            if probes.kb_fingerprint != pool.kb_fingerprint || probes.prop_ids != pool.prop_ids {
+                return Err("query vocabulary or fingerprint does not match the pool".into());
+            }
+            tbe_frontier::mine::validate_queries(&probes.queries, pool.prop_ids.len())?;
+            sweep_queries(
+                cmd,
+                &pool,
+                kb,
+                &mut [&mut probes.queries],
+                has_flag(rest, "--stream"),
+            );
+            save_json(&out, &probes.queries)?;
+        }
         "sweep-mined" => {
             let pool: BuiltPool = load_bin(&required(rest, "--pool")?)?;
             let kb = load_checked_kb(rest, &pool)?;
@@ -467,19 +512,11 @@ fn run() -> Result<(), String> {
                 check_mined(&batch, &pool)?;
                 batches.insert(dest, (batch.queries.len(), batch));
             }
-            let index = tbe_query_core::kb::KbIndex::build(kb);
-            let bank = tbe_frontier::ops::OperatorBank::build(&index, &pool, &[]);
             let mut queries = batches
                 .values_mut()
                 .map(|(_, batch)| &mut batch.queries)
                 .collect::<Vec<_>>();
-            if has_flag(rest, "--stream") {
-                let n = tbe_frontier::screen::stream_operators(&pool, &bank, &mut queries);
-                eprintln!("sweep-mined: {n} operator outputs including repeats across blocks");
-            } else {
-                let n = tbe_frontier::screen::sweep_operators(&pool, &bank, None, &mut queries);
-                eprintln!("sweep-mined: {n} distinct operator outputs");
-            }
+            sweep_queries(cmd, &pool, kb, &mut queries, has_flag(rest, "--stream"));
             for (dest, (before, mut batch)) in batches {
                 batch.by_arity.clear();
                 for q in &batch.queries {
