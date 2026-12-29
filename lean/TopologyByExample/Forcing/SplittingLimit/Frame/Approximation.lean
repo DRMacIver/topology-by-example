@@ -60,9 +60,14 @@ theorem Fixes.restrict (hf : Fixes P R p i B) (hb : B ∈ basic V (aleph1In V))
 variable (h : Frame H J P R θ K)
 include h
 
-theorem approx (hE : E ∈ V) (hd : Decides P R E) (hp : p ∈ E)
-    (hi : i ∈ aleph1In V) (hv : Valid P H J R p i) :
-    ∃ x ∈ branches V H, Approx P R E p i x := by
+/-- Only the decisions on the indicated coordinates are required to approximate
+the projection of a branch. -/
+theorem approx_at {a : ZFSet.{u}} (ha : a ∈ V) (hs : a ⊆ aleph1In V) (hE : E ∈ V)
+    (hp : p ∈ E) (hi : i ∈ aleph1In V) (hv : Valid P H J R p i)
+    (hd : ∀ s ∈ finSubsetsIn V a, ∃ r ∈ E, P.Le r p ∧
+      ∃ t ∈ finSubsetsIn V (aleph1In V), t ⊆ s ∧ Fixes P R r i (ZFSet.pair s t)) :
+    ∃ x ∈ branches V H, ∀ B ∈ basic V a, Hits x B →
+      ∃ q ∈ E, P.Le q p ∧ Fixes P R q i B := by
   let A (B x : ZFSet.{u}) := Hits x B → ∃ q ∈ E, P.Le q p ∧ Fixes P R q i B
   have hA : Definable2 V A := by
     have := trans hE hp
@@ -71,22 +76,30 @@ theorem approx (hE : E ∈ V) (hd : Decides P R E) (hp : p ∈ E)
     unfold A ForcingPoset.Le
     zfdef [h.definable_fixes]
   obtain ⟨x, hx, hh⟩ := h.system.closed_branches.clusterFor aleph1In_mem
-    (branches_mem h.system.mem) (basic_mem aleph1In_mem) hA fun S hS hs ↦ by
+    (branches_mem h.system.mem) (basic_mem ha) hA fun S hS hU ↦ by
       have hf := hS.biUnion fun U hu ↦
-        finite_of_mem_finSubsetsIn aleph1In_mem (mem_basic (hs U hu)).2.1
-      obtain ⟨s, hs', he⟩ := exists_mem_finSubsetsIn aleph1In_mem hf (by
+        finite_of_mem_finSubsetsIn ha (mem_basic (hU U hu)).2.1
+      obtain ⟨s, hs', he⟩ := exists_mem_finSubsetsIn ha hf (by
         intro k hk
         obtain ⟨U, hu, hk⟩ := Set.mem_iUnion₂.mp hk
-        exact basic_support aleph1In_mem (hs _ hu) hk)
-      obtain ⟨q, hq, hqp, t, ht, ht', hf⟩ := hd p hp i hi s hs'
-      have hb := pair_mem_basic.mpr ⟨hs', ht, ht'⟩
+        exact basic_support ha (hU _ hu) hk)
+      obtain ⟨q, hq, hqp, t, ht, ht', hf⟩ := hd s hs'
+      have hso := mem_finSubsetsIn_of_finite aleph1In_mem (finite_of_mem_finSubsetsIn ha hs')
+        (fun _ hk ↦ hs (((mem_finSubsetsIn_iff ha).mp hs').1 hk))
+      have hb := pair_mem_basic.mpr ⟨hso, ht, ht'⟩
       obtain ⟨y, hy, hy'⟩ := (hv.mono hqp).possible hqp.mem_left h.system hb hf
-      refine ⟨y, hy, fun U hu hyu ↦ ⟨q, hq, hqp, hf.restrict hb (hs _ hu) ?_ hy' hyu⟩⟩
+      refine ⟨y, hy, fun U hu hyu ↦ ⟨q, hq, hqp,
+        hf.restrict hb (basic_mono ha aleph1In_mem hs (hU _ hu)) ?_ hy' hyu⟩⟩
       rw [fst_pair]
       exact fun k hk ↦ (he k).mpr (Set.mem_iUnion₂.mpr ⟨U, hu, hk⟩)
   refine ⟨x, hx, fun B hb hb' ↦ ?_⟩
-  obtain ⟨y, _, hy, hy'⟩ := hh B hb hb' B hb
+  obtain ⟨y, _, hy, hy'⟩ := hh B (basic_mono ha aleph1In_mem hs hb) hb' B hb
   exact hy' hy
+
+theorem approx (hE : E ∈ V) (hd : Decides P R E) (hp : p ∈ E)
+    (hi : i ∈ aleph1In V) (hv : Valid P H J R p i) :
+    ∃ x ∈ branches V H, Approx P R E p i x :=
+  h.approx_at aleph1In_mem (fun _ h ↦ h) hE hp hi hv (hd p hp i hi)
 
 theorem exists_matching (hp : p ∈ P.P) (hi : i ∈ aleph1In V) (hv : Valid P H J R p i) :
     ∃ x ∈ branches V H, Matches P R p i x := by
