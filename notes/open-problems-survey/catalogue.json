@@ -64975,7 +64975,7 @@
       "source_id": "spm-bulletin-40",
       "locator": "Section 3.7",
       "axioms_or_forcing_note": "ZFC game-theoretic question.",
-      "status_notes": "Open in SPM Bulletin Issue 40.",
+      "status_notes": "False in ZFC. A space of clopen subsets of Cantor space with countably many points removed admits a winning strategy that revisits the exceptions from earlier plays. Every Markov strategy can be made to miss one fixed coordinate. The question appeared in SPM Bulletin Issue 40.",
       "rank": 2179,
       "id": "TBE-OP-2179"
     },
