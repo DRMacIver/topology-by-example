@@ -64304,7 +64304,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 9 (Hindman-Strauss), Unknown in Section 3, p. 233",
       "axioms_or_forcing_note": "ZFC (Protasov built an example for Ulam-measurable |G|, and Zelenyuk built one for countable Boolean groups under MA; ZFC existence is open)",
-      "status_notes": "Open in ZFC; probes whether joint continuity in G* x G* requires large cardinals or extra set-theoretic axioms.",
+      "status_notes": "Yes under CH for the countable Boolean group times the integers. The construction gives continuity on the full product at a pair of free ultrafilters. The ZFC question remains open.",
       "rank": 2154,
       "id": "TBE-OP-2154"
     },
