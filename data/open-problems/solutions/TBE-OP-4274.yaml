@@ -1,18 +1,33 @@
 problem_id: TBE-OP-4274
-resolution: consistent
-side: consistent
-date: "2026-12-25"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectiveLimits.op4274_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-notes: >-
-  Yes, under CH. Under the Continuum Hypothesis there are 2^𝔠 pairwise non-isomorphic
-  selective ultrafilters. If a point of ℕ* is a limit along each of two selective
-  ultrafilters of sequences of points different from it, then the two ultrafilters are
-  isomorphic, so the limit sets are pairwise disjoint. The question is due to V. Saks
-  (Problems from Topology Proceedings); whether the statement can fail is not treated
-  here.
-points: 30
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-25"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SelectiveLimits.op4274_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    notes: >-
+      Yes, under CH. Under the Continuum Hypothesis there are 2^𝔠 pairwise non-isomorphic
+      selective ultrafilters. If a point of ℕ* is a limit along each of two selective
+      ultrafilters of sequences of points different from it, then the two ultrafilters are
+      isomorphic, so the limit sets are pairwise disjoint. The question is due to V. Saks
+      (Problems from Topology Proceedings); whether the statement can fail is not treated
+      here.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MillerImages.not_op4274
+    forcing_declaration: TopologyByExample.Forcing.millerPrinciplesIndependentOfZFC
+    points: 30
+    notes: >-
+      In the Miller model uncountably many members of any family of size 2^𝔠 share a free
+      finite-to-one image. Sequences of principal ultrafilters witness a common limit distinct
+      from every term, contradicting the prescribed separation.
