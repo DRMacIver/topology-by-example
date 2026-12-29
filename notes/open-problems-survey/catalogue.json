@@ -86885,8 +86885,8 @@
       ],
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 8, Sec. 8.13, p. 95",
-      "axioms_or_forcing_note": "Related to coherent sequences, OCA, and uniform ultrafilters on omega_1.",
-      "status_notes": "Surviving open problem.",
+      "axioms_or_forcing_note": "Diamond gives a negative answer.",
+      "status_notes": "Under diamond a single coherent sequence defeats all uniform ultrafilters. Consistency of existence remains open.",
       "rank": 2956,
       "id": "TBE-OP-2956"
     },
