@@ -1,0 +1,18 @@
+problem_id: TBE-OP-0475
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UrysohnIsometries.op0475
+points: 180
+notes: >-
+  If a coarser Hausdorff group topology were strictly weaker, some point could be moved by
+  arbitrarily small elements a fixed positive distance away from each finite set. Otherwise
+  completeness and ultrafilter limits for the isometries and their inverses recover the
+  pointwise topology. Finite universality and ultrahomogeneity give motions of a finite
+  configuration fixing a prescribed finite set. Conjugation and repeated doubling of the
+  separation allow arbitrarily small elements to move any finite configuration arbitrarily
+  far. Factorization through stabilizers of two distant copies would make the coarser
+  topology indiscrete.

@@ -16800,7 +16800,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 4.36, p. 265",
       "axioms_or_forcing_note": "ZFC question; Uspenskij proved Iso(U_1) is totally minimal and Roelcke-precompact, while Iso(U) is not Roelcke-precompact.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Affirmative in ZFC. Finite universality and ultrahomogeneity allow amplification of displacements and factorization through pointwise stabilizers.",
       "rank": 475,
       "id": "TBE-OP-0475"
     },
