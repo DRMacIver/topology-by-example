@@ -1091,7 +1091,8 @@ jobs:
               if not (f.startswith("lean/") and f.endswith(".lean") and os.path.exists(f)):
                   continue
               text = open(f, encoding="utf-8").read()
-              if f.startswith(("lean/Textbooks/", "lean/Vaught/", "lean/HilbertSmith/", "lean/ComplexDynamics/")) or "linter.style.longLine false" in text:
+              if f.startswith(("lean/Textbooks/", "lean/Vaught/", "lean/HilbertSmith/", "lean/ComplexDynamics/",
+                               "lean/Moise/")) or "linter.style.longLine false" in text:
                   continue
               for n, line in enumerate(text.split("\n"), 1):
                   line = line.rstrip("\n")

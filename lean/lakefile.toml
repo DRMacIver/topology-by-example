@@ -102,3 +102,10 @@ leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = fal
 name = "MLC"
 srcDir = "ComplexDynamics"
 leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
+
+# PL approximation in dimension three and triangulation of compact PL manifolds.
+# Only the dependencies of the triangulation proof are included.
+[[lean_lib]]
+name = "DifferentialGeometry"
+srcDir = "Moise"
+leanOptions = { relaxedAutoImplicit = true, weak.linter.mathlibStandardSet = false }
