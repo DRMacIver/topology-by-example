@@ -30231,7 +30231,7 @@
       "source_id": "todorcevic-1989-partition",
       "locator": "Ch. 2, p. 37",
       "axioms_or_forcing_note": "Moore's 2006 ZFC L-space is not compact; compact L-space questions remain open and independent of ZFC.",
-      "status_notes": "Surviving open problem.",
+      "status_notes": "Independent of ZFC. In a random extension every perfectly normal compact Hausdorff space is separable while 𝔟 = ℵ₁. Under MA(ℵ₁) both the separability statement and 𝔟 > ℵ₁ hold.",
       "rank": 949,
       "id": "TBE-OP-0949"
     },

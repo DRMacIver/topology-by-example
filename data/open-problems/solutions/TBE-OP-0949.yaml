@@ -1,15 +1,31 @@
 problem_id: TBE-OP-0949
-resolution: consistent
-side: consistent
-date: "2026-12-19"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactBoundingMA.op0949
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-points: 90
-notes: >-
-  Under MA(ℵ₁) every perfectly normal compact Hausdorff space is hereditarily
-  separable and hence separable. The same axiom gives ℵ₁ < 𝔭 ≤ 𝔟. Thus both
-  the premise and conclusion hold, leaving the ZFC implication open here.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-19"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.CompactBoundingMA.op0949
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    points: 90
+    notes: >-
+      Under MA(ℵ₁) every perfectly normal compact Hausdorff space is hereditarily
+      separable and hence separable. The same axiom gives ℵ₁ < 𝔭 ≤ 𝔟. Thus both
+      the premise and conclusion hold, leaving the ZFC implication open here.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.SmallBoundingFree.not_implication
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SmallBoundingFree.consistent
+    points: 90
+    notes: >-
+      In a random extension preserving an unbounded family of size aleph-one, the free or
+      bounded set principle makes every countably tight compact Hausdorff space of countable
+      spread separable. Perfectly normal compact Hausdorff spaces have both properties. Thus the
+      premise holds while the bounding number is aleph-one, completing independence.
