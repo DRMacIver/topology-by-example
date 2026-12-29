@@ -13,6 +13,13 @@ use the same instructions and three new readers per 120 questions.
 The label is the response on the first attempt. Proof checking plays
 no part in forming it.
 
+The revised target is **1,000 questions**. This reduces the need to
+extrapolate from the highest scores to a much larger collection. The
+blind trial still has 120 questions. An unanswered development question
+may be selected for the archive. The trial excludes all previous
+attempts, including equivalent formulations and both directions of
+implication on one space. We record the archive before the draw.
+
 ## What generalised to different questions?
 
 We kept the [original model](model.md) as a starting point. The
@@ -82,11 +89,41 @@ as the offset and fitted a correction to all 360 first responses with
 and the full collection of profiles gave similar predictive performance
 when used separately. We kept the previously tested combination of both.
 
+### Pilot C
+
+The next pilot tested transfer beyond the original vocabulary. We
+sampled from 60,000 candidates in an early version of the first
+expansion below, before the construction sweep. We excluded earlier
+attempts. A weighted average of models fitted to the first trial and
+pilot A ranked the candidates. These models used different subsets
+of the signed conditions, their consequences, profile counts and
+counts of examples for single deletions. We chose 2,400 questions in
+decreasing order of score, limiting repeated properties and groups
+of properties. We drew 24 from each fifth with seed `17732604`.
+
+| Forecast on pilot C | Predicted unanswered | Observed | Brier score | ROC AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 73.1% | 57.5% | 0.260 | 0.621 |
+| Weighted mean used for the draw | 58.2% | 57.5% | 0.220 | 0.689 |
+| Third update | 58.4% | 57.5% | 0.232 | 0.648 |
+
+Readers left 7, 12, 15, 16 and 19 questions unanswered in successive
+fifths, or 69 of 120 in all. At least one predicate from outside the
+original vocabulary appeared in 81 questions, of which 43 went
+unanswered. The other 39 questions had 26 unanswered. The agreement
+between the overall forecast and the outcome conceals errors of
+opposite signs in these two groups.
+
+The subsequent construction sweep found examples for eight of the
+120 questions. Seven of those eight had received proposed answers.
+Of the 112 questions surviving that sweep, 68 went unanswered.
+The pilot results count all 120 first attempts.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
 pilots had used only 313. The search inputs are the
-[lists of signs](additional-anchors.sh) and the two corrections above.
+[lists of signs](additional-anchors.sh) and the first two corrections.
 The following choices concern the order of search. The full tests for
 admission still apply.
 

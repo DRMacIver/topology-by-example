@@ -302,8 +302,9 @@ def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path,
     model = dict(kb_fingerprint="test", count_properties=pool["prop_ids"], sample_size=1)
     earlier = [[3, 5], [6, 8]]
     pilot = [[0, 4, 7]]
+    groups = dict(incomparable_to=pilot, only_as_written=[])
     for name, data in {
-        "revised-model": model, "previous": earlier[:1], "revision-previous": earlier, "development": pilot,
+        "revised-model": model, "previous": earlier[:1], "revision-previous": earlier, "development": groups,
     }.items():
         (tmp_path / f"{name}.json").write_text(json.dumps(data))
     (base / "extended-exclusions.json").write_text(json.dumps(dict(incomparable_to=[[1, 9]])))
@@ -317,7 +318,7 @@ def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path,
     monkeypatch.setattr(subprocess, "run", dump)
     prepare(base, new, "solver", pool, tmp_path)
     policy = new / "policy.json"
-    expected = dict(incomparable_to=[[1, 9], *pilot], exclude_equivalent=earlier)
+    expected = dict(incomparable_to=[[1, 9], *pilot], exclude_equivalent=earlier, only_as_written=[])
     assert json.loads(policy.read_bytes()) == expected
     with Cadical195(bootstrap_with=[[-1, 2], [5, -5]]) as solver:
         assert replay(base, new, solver, tmp_path) == [{(0, 2, 4, 7)}, {(1, 3, 5), (6, 8)}]
@@ -330,8 +331,18 @@ def test_revision_separates_pilot_implications_from_historical_repeats(tmp_path,
         (new / "development-closures.json").write_text(json.dumps(pilot))
         with pytest.raises(ValueError, match="development closure"):
             replay(base, new, solver, tmp_path)
+        permitted = dict(incomparable_to=[], only_as_written=pilot)
+        (tmp_path / "development.json").write_text(json.dumps(permitted))
+        prepare(base, new, "solver", pool, tmp_path)
+        assert json.loads(policy.read_bytes()) == dict(
+            incomparable_to=[[1, 9]], exclude_equivalent=earlier, only_as_written=pilot)
+        assert replay(base, new, solver, tmp_path) == [set(), {(1, 3, 5), (6, 8)}]
+        policy.write_text(json.dumps(dict(expected, incomparable_to=[[1, 9]])))
+        with pytest.raises(ValueError, match="revision exclusions"):
+            replay(base, new, solver, tmp_path)
     for invalid in ([], [[0, 1, 2]], [[0, 2, 10]], [[0, 2, 3.0]], [[4, 3, 0]]):
-        (tmp_path / "development.json").write_text(json.dumps(invalid))
+        (tmp_path / "development.json").write_text(json.dumps(dict(groups, only_as_written=invalid,
+                                                                    incomparable_to=[])))
         with pytest.raises(ValueError, match="development"):
             prepare(base, new, "solver", pool, tmp_path)
 
@@ -1355,20 +1366,22 @@ def test_frontier_prior_expansion_preserves_scores_on_an_enlarged_vocabulary():
         expand(dict(prior, numeric_stds=[1, 2, 0, 3]), ids)
 
 
-def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, monkeypatch):
+@pytest.mark.parametrize("count", [1_000, 10_000])
+def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, monkeypatch, count):
     calibration = runpy.run_path(str(REPO_ROOT / "tools" / "frontier_calibration.py"))
     args = SimpleNamespace(kb=tmp_path / "kb.json", metadata=tmp_path / "properties.json",
-                           seed=17732601, out=tmp_path / "audit")
+                           seed=17732601, out=tmp_path / "audit", holdout=None)
     props = {f"p{i}": dict(name=f"Property {i}", definition_prose="Definition", lean_expr="P X")
              for i in range(200)}
     args.kb.write_text(json.dumps(dict(fingerprint="test", properties=[dict(id=p) for p in props])))
     args.metadata.write_text(json.dumps(props))
     rows = [dict(lits=[2 * (i // 100), 201 + 2 * (i % 100)], order_rank=i + 1, component=i,
-                 p_strict_unsolved=(i + 1) / 10_001) for i in range(10_000)]
+                 p_strict_unsolved=(i + 1) / (count + 1)) for i in range(count)]
     portfolio = dict(items=rows, kb_fingerprint="test", zero_shadow=True, metrics=dict(comparable_pairs=0))
     calibration["draw"](args, portfolio)
     key = {r["blind_id"]: r for r in json.loads((args.out / "key.json").read_text())}
     assert len(key) == len({r["order_rank"] for r in key.values()}) == 120
+    assert all(r["stratum"] == (r["order_rank"] - 1) // (count // 5) for r in key.values())
     seen = set()
     for i in range(1, 4):
         folder = args.out / f"reader-{i}"
@@ -1386,6 +1399,8 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
     # Make sure the private key also replays without any selection diagnostics.
     with pytest.raises(ValueError, match="release order"):
         calibration["draw"](args, dict(portfolio, items=rows[::-1]))
+    with pytest.raises(ValueError, match="release order"):
+        calibration["draw"](args, dict(portfolio, items=rows[:-1]))
     with pytest.raises(ValueError, match="property codes"):
         calibration["draw"](args, dict(portfolio, items=[dict(rows[0], lits=[False, 201]), *rows[1:]]))
     args.items = tmp_path / "release"
@@ -1393,11 +1408,12 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
     (args.items / "manifest.json").write_text(json.dumps({"kb_fingerprint": "test"}))
     (args.items / "properties.json").write_text(json.dumps([dict(id=k, **v) for k, v in props.items()]))
     args.pool, args.model_json, args.binary = "pool.bin", "model.json", "tbe-frontier"
-    args.holdout = "holdout.json"
+    args.holdout = tmp_path / "holdout.json"
+    args.holdout.write_text(json.dumps({"incomparable_to": []}))
 
     def scores(cmd):
         assert cmd == ["tbe-frontier", "score-release", "--dir", args.items, "--pool", "pool.bin",
-                       "--model-json", "model.json", "--holdout", "holdout.json"]
+                       "--model-json", "model.json", "--holdout", args.holdout]
         return json.dumps([{k: v for k, v in r.items() if k != "component"} for r in rows])
 
     monkeypatch.setattr(subprocess, "check_output", scores)
@@ -1406,6 +1422,26 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
     for path in first.rglob("*"):
         if path.is_file():
             assert path.read_bytes() == (args.out / path.relative_to(first)).read_bytes()
+    # Withhold all but 124, including a non-multiple of the number of
+    # strata. The archive and portfolio must skip exactly the same rows.
+    policy = dict(incomparable_to=[], exclude_equivalent=[],
+                  only_as_written=[r["lits"] for r in rows[124:]])
+    args.holdout.write_text(json.dumps(policy))
+    args.out = tmp_path / "fresh"
+    calibration["draw"](args, portfolio)
+    fresh = (args.out / "key.json").read_bytes()
+    ranks = {r["order_rank"] for r in json.loads(fresh)}
+    assert len(ranks) == 120 and ranks <= set(range(1, 125))
+    args.out = tmp_path / "fresh-archive"
+    calibration["draw_release"](args)
+    assert fresh == (args.out / "key.json").read_bytes()
+    policy["only_as_written"].extend(r["lits"] for r in rows[119:124])
+    args.holdout.write_text(json.dumps(policy))
+    with pytest.raises(ValueError, match="too few fresh"):
+        calibration["draw"](args, portfolio)
+    args.holdout.write_text(json.dumps(dict(policy, only_as_written=[[0, 1]])))
+    with pytest.raises(ValueError, match="invalid development"):
+        calibration["draw"](args, portfolio)
     outcomes = calibration["outcomes"]
     ratings = [dict(blind_id=i, answer="UNSOLVED", verified=False) for i in reversed(key)]
     ratings[0].update(answer="YES")

@@ -40,7 +40,7 @@ def read(path):
 def draw(args, portfolio):
     """Stratify the frozen release, then mask scores, ranks and diagnostics."""
     if not portfolio["zero_shadow"] or portfolio["metrics"]["comparable_pairs"]:
-        raise ValueError("expected the frozen zero-shadow 10,000-question antichain")
+        raise ValueError("expected a frozen zero-shadow antichain")
     kb = read(args.kb)
     if kb["fingerprint"] != portfolio["kb_fingerprint"]:
         raise ValueError("input fingerprint mismatch")
@@ -64,10 +64,11 @@ def draw_release(args):
 
 
 def draw_rows(args, rows, kb, meta):
-    if (len(rows) != 10_000 or len({frozenset(r["lits"]) for r in rows}) != len(rows)
+    # Retain replay of the 10,000-question prerelease trial.
+    if (len(rows) not in (1_000, 10_000) or len({frozenset(r["lits"]) for r in rows}) != len(rows)
             or any(type(r["order_rank"]) is not int or r["order_rank"] != i
                    for i, r in enumerate(rows, 1))):
-        raise ValueError("expected 10,000 distinct questions in release order")
+        raise ValueError("expected 1,000 or 10,000 distinct questions in release order")
     if not all(0 < row["p_strict_unsolved"] < 1 for row in rows):
         raise ValueError("expected a score on every item")
     prop_ids = [p["id"] for p in kb["properties"]]
@@ -77,10 +78,27 @@ def draw_rows(args, rows, kb, meta):
                 or any(type(lit) is not int or not 0 <= lit < 2 * len(prop_ids) for lit in lits)
                 or len({lit // 2 for lit in lits}) != len(lits)):
             raise ValueError("invalid property codes in portfolio")
-    ordered = sorted(rows, key=lambda r: r["p_strict_unsolved"])
+    # The public dataset can include individual development questions. Keep
+    # all of them out of the estimate, including when replaying the draw
+    # from an archive without the private attempts or their answers.
+    policy = read(args.holdout) if args.holdout else {}
+    exposed = policy.get("only_as_written", []) if isinstance(policy, dict) else []
+    if any(not q or any(type(lit) is not int or not 0 <= lit < 2 * len(prop_ids) for lit in q)
+           or len({lit // 2 for lit in q}) != len(q) for q in exposed):
+        raise ValueError("invalid development question")
+    seen = set(map(frozenset, exposed))
+    ordered = sorted((r for r in rows if frozenset(r["lits"]) not in seen),
+                     key=lambda r: r["p_strict_unsolved"])
     rng = random.Random(args.seed)
+    size, remainder = divmod(len(ordered), QUINTILES)
+    if size < READERS * PER_READER_PER_QUINTILE:
+        raise ValueError("too few fresh questions for the validation draw")
+    if remainder:
+        # Uniform thinning gives every fresh question the same inclusion
+        # probability even when their number is not a multiple of five.
+        skip = set(rng.sample(range(len(ordered)), remainder))
+        ordered = [row for i, row in enumerate(ordered) if i not in skip]
     sample = []
-    size = len(rows) // QUINTILES
     for s in range(QUINTILES):
         stratum = ordered[s * size:(s + 1) * size]
         for j, row in enumerate(rng.sample(stratum, READERS * PER_READER_PER_QUINTILE)):
@@ -507,7 +525,8 @@ def main():
     sample.add_argument("--metadata", type=Path, help="property metadata for a portfolio JSON file")
     sample.add_argument("--pool", type=Path, help="compiled pool for an unpacked release")
     sample.add_argument("--model-json", type=Path, help="fitted model for an unpacked release")
-    sample.add_argument("--holdout", type=Path, help="reject excluded closures on unpacked release replay")
+    sample.add_argument("--holdout", type=Path,
+                        help="omit reusable development questions and check exclusions on archive replay")
     sample.add_argument("--binary", type=Path, default=Path("rust/target/release/tbe-frontier"))
     sample.add_argument("--seed", type=int, default=17732601)
     audit = modes.add_parser("audit")
@@ -525,7 +544,7 @@ def main():
                 parser.error("use --pool and --model-json with the unpacked release")
             draw_release(args)
         else:
-            if not args.metadata or args.pool or args.model_json or args.holdout:
+            if not args.metadata or args.pool or args.model_json:
                 parser.error("use --metadata with the frozen portfolio")
             draw(args, read(args.items))
         return

@@ -186,8 +186,8 @@ def main():
              for sign, prefix in enumerate(("", "~"))}
     queries = [[codes[lit] for lit in json.loads(line)["literals"]]
                for line in (args.bundle / "questions.jsonl").read_bytes().splitlines()]
-    if len(queries) != 10_000:
-        raise ValueError("expected 10,000 questions")
+    if len(queries) != manifest["question_count"] or len(queries) not in (1_000, 10_000):
+        raise ValueError("unexpected number of questions in the archive")
     with Minisat22() as solver:
         fixed, images = setup(solver, kb, pool)
         if (fixed, images) != (24, 626):

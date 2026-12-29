@@ -118,6 +118,9 @@ pub fn exact_closure(sat: &mut SatSolver, n_props: usize, seed: &[u16]) -> Optio
 /// list also excludes either direction of implication on the very same space.
 /// A mixed policy can guard pilots in both directions and separately prevent
 /// repeats from earlier public lists without discarding all their relatives.
+/// For a development question allowed back into the dataset, `only_as_written`
+/// protects both directions except for the original signed conditions. The
+/// other exclusions still apply to that question. Omit it from validation.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged, deny_unknown_fields)]
 pub enum Holdout {
@@ -128,6 +131,8 @@ pub enum Holdout {
     Mixed {
         incomparable_to: Vec<Vec<u16>>,
         exclude_equivalent: Vec<Vec<u16>>,
+        #[serde(default, skip_serializing_if = "Vec::is_empty")]
+        only_as_written: Vec<Vec<u16>>,
     },
 }
 
@@ -140,13 +145,23 @@ impl Holdout {
             Self::Mixed {
                 incomparable_to,
                 exclude_equivalent,
+                ..
             } => (incomparable_to, exclude_equivalent),
+        }
+    }
+
+    fn only_as_written(&self) -> &[Vec<u16>] {
+        match self {
+            Self::Mixed {
+                only_as_written, ..
+            } => only_as_written,
+            _ => &[],
         }
     }
 
     pub fn question_count(&self) -> usize {
         let (both, exact) = self.groups();
-        both.len() + exact.len()
+        both.len() + exact.len() + self.only_as_written().len()
     }
 
     /// A implies B precisely when A's closure contains all of B's literals.
@@ -171,10 +186,28 @@ impl Holdout {
             }
             mask.push(duplicates.contains(c) || held.any_match_slice(q));
         }
-        let cols = ProfileColumns::from_bitsets(width, candidates.map(|(_, c)| c));
+        let cols = ProfileColumns::from_bitsets(width, candidates.clone().map(|(_, c)| c));
         for q in both {
             for i in cols.matching_indices(q) {
                 mask[i as usize] = true;
+            }
+        }
+        let written = self.only_as_written();
+        if !written.is_empty() {
+            let forms = excluded_closures(pool, written)?;
+            let guard = ProfileColumns::from_bitsets(width, &forms);
+            let originals: FxHashSet<_> = written.iter().map(Vec::as_slice).collect();
+            let mut related: Vec<_> = candidates
+                .clone()
+                .map(|(q, _)| guard.any_match_slice(q))
+                .collect();
+            for q in written {
+                for i in cols.matching_indices(q) {
+                    related[i as usize] = true;
+                }
+            }
+            for ((skip, hit), (q, _)) in mask.iter_mut().zip(related).zip(candidates) {
+                *skip |= hit && !originals.contains(q);
             }
         }
         Ok(mask)

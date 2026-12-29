@@ -100,9 +100,12 @@ def revised_policy(work, output, binary, pool, inputs):
     if (model["kb_fingerprint"] != pool["kb_fingerprint"]
             or model["count_properties"] != pool["prop_ids"]):
         raise ValueError("revision model uses a different vocabulary")
-    development = json.loads((inputs / "development.json").read_bytes())
-    if (not development or len(development) < model["sample_size"]
-            or development != sorted(development)):
+    groups = json.loads((inputs / "development.json").read_bytes())
+    if (not isinstance(groups, dict) or set(groups) != {"incomparable_to", "only_as_written"}
+            or any(not isinstance(part, list) or part != sorted(part) for part in groups.values())):
+        raise ValueError("invalid development groups")
+    development = sorted(groups["incomparable_to"] + groups["only_as_written"])
+    if not development or len(development) < model["sample_size"]:
         raise ValueError("incomplete or unordered development set")
     for row in development:
         if (not 3 <= len(row) <= 6 or row != sorted(row)
@@ -116,7 +119,8 @@ def revised_policy(work, output, binary, pool, inputs):
     output.mkdir(parents=True, exist_ok=True)
     for name, queries in [("development", development), ("repeats", earlier)]:
         exclusions(work, binary, name, queries, (len(queries),) * 3, output=output)
-    policy = dict(incomparable_to=inherited["incomparable_to"] + development, exclude_equivalent=earlier)
+    policy = dict(incomparable_to=inherited["incomparable_to"] + groups["incomparable_to"],
+                  only_as_written=groups["only_as_written"], exclude_equivalent=earlier)
     (output / "policy.json").write_text(json.dumps(policy) + "\n")
 
 

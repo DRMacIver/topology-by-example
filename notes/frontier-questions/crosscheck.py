@@ -335,8 +335,9 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
              for sign, prefix in enumerate(("", "~"))}
     queries = [[codes[lit] for lit in json.loads(line)["literals"]]
                for line in (bundle / "questions.jsonl").read_bytes().splitlines()]
-    if len(queries) != 10_000:
-        raise ValueError("expected 10,000 questions")
+    expected_count = 1_000 if revision is not None else 10_000
+    if len(queries) != expected_count:
+        raise ValueError(f"expected {expected_count:,} questions")
     with tempfile.TemporaryDirectory() as directory:
         source, dest = Path(directory) / "questions.json", Path(directory) / "closures.json"
         source.write_text(json.dumps(queries))
@@ -370,8 +371,18 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
         triples.update(combinations(props, 3))
         faces.update(combinations(q, len(q) - 1))
         closures.append(cl)
-    other = read(policy)["incomparable_to"]
-    check_antichain(queries, closures, len(ids), other, held_out)
+    rules = read(policy)
+    check_antichain(queries, closures, len(ids), rules["incomparable_to"], held_out)
+    if allowed := rules.get("only_as_written"):
+        # Allow the exact signed conditions in the archive. No other entry
+        # can be equivalent to, stronger than or weaker than an allowed one.
+        originals = set(map(tuple, allowed))
+        fresh = [(q, c) for q, c in zip(queries, closures, strict=True) if tuple(q) not in originals]
+        if not fresh:
+            raise ValueError("no fresh questions")
+        q, c = zip(*fresh, strict=True)
+        check_antichain(q, c, len(ids), allowed, [closure(solver, a) for a in allowed])
+        print(f"Of {len(queries)} questions, {len(fresh)} are eligible for validation.")
     print(f"Checked {len(queries)} questions, {sum(map(len, queries))} faces, "
           f"{len(frequencies)} properties, maximum frequency {max(frequencies.values())}, "
           f"maximum pair frequency {max(pairs.values())}, "
@@ -386,9 +397,10 @@ def check_release(work, bundle, binary, pool, solver, held_out, *, long_targets=
         raise ValueError("repeated property set ignoring signs")
     similarity = maximum_jaccard(near)
     bucket = largest_bucket(near, len(pool["profiles"]), 1773)
-    if (max(frequencies.values()) > 900 or max(pairs.values()) > 120
-            or max(triples.values()) > 44 or max(faces.values()) > 10
-            or similarity > Fraction(9, 10) or bucket > 125):
+    limits = (90, 12, 4, 2, 13) if revision is not None else (900, 120, 44, 10, 125)
+    observed = (max(frequencies.values()), max(pairs.values()), max(triples.values()),
+                max(faces.values()), bucket)
+    if similarity > Fraction(9, 10) or any(a > b for a, b in zip(observed, limits, strict=True)):
         raise ValueError("release exceeds a diversity cap")
     print(f"{len(property_sets)} distinct property sets ignoring signs. "
           f"Maximum near-witness Jaccard similarity {similarity}, largest MinHash bucket {bucket}.")
@@ -448,9 +460,10 @@ def check_previous(work, solver):
 def check_revision(work, revision, solver, inputs):
     """Check both kinds of exclusion independently of the Rust solver and policy writer."""
     expected = read(work / "extended-exclusions.json")
+    groups = read(inputs / "development.json")
+    development = sorted(groups["incomparable_to"] + groups["only_as_written"])
     checked = []
-    for name, source in [("development", "development.json"), ("repeats", "revision-previous.json")]:
-        rows = read(inputs / source)
+    for name, rows in [("development", development), ("repeats", read(inputs / "revision-previous.json"))]:
         if not rows or read(revision / f"{name}.json") != rows:
             raise ValueError(f"{name} targets mismatch")
         results = [closure(solver, q) for q in rows]
@@ -458,10 +471,13 @@ def check_revision(work, revision, solver, inputs):
                 or list(map(list, results)) != read(revision / f"{name}-closures.json")):
             raise ValueError(f"{name} closure mismatch")
         if name == "development":
-            expected["incomparable_to"].extend(rows)
+            expected["incomparable_to"].extend(groups["incomparable_to"])
+            expected["only_as_written"] = groups["only_as_written"]
+            protected = set(map(tuple, groups["incomparable_to"]))
+            checked.append({cl for q, cl in zip(rows, results, strict=True) if tuple(q) in protected})
         else:
             expected["exclude_equivalent"] = rows
-        checked.append(set(results))
+            checked.append(set(results))
         print(f"Checked {len(rows)} distinct satisfiable closures for {name}.", flush=True)
     if read(revision / "policy.json") != expected:
         raise ValueError("revision exclusions mismatch")

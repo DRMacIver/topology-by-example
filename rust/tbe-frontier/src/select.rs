@@ -1723,9 +1723,30 @@ mod tests {
             hold_out(&pool, &reserve, &dag, &mixed).unwrap(),
             vec![0, 2, 3]
         );
+        // Allowing a development question keeps the exact signed set, while
+        // both implication directions and alternative formulations stay out.
+        let policy = |protected, historical, forms| Holdout::Mixed {
+            incomparable_to: protected,
+            exclude_equivalent: historical,
+            only_as_written: vec![forms],
+        };
+        let original = vec![0, 4];
+        let equivalent = vec![0, 2, 4];
+        for (policy, withheld) in [
+            (policy(vec![], vec![], original.clone()), vec![0, 1]),
+            (policy(vec![], vec![], equivalent.clone()), vec![0, 1, 3]),
+            (
+                policy(vec![vec![4]], vec![], original.clone()),
+                vec![0, 1, 3],
+            ),
+            (policy(vec![], vec![equivalent], original), vec![0, 1, 3]),
+        ] {
+            assert_eq!(hold_out(&pool, &reserve, &dag, &policy).unwrap(), withheld);
+        }
         for bad in [
             r#"{"incomparable_to":[[6]],"exclude_equivalent":[[0,1]]}"#,
             r#"{"incomparable_to":[[0,1]],"exclude_equivalent":[[6]]}"#,
+            r#"{"incomparable_to":[],"exclude_equivalent":[],"only_as_written":[[0,1]]}"#,
         ] {
             let invalid: Holdout = serde_json::from_str(bad).unwrap();
             assert!(hold_out(&pool, &reserve, &dag, &invalid).is_err());
