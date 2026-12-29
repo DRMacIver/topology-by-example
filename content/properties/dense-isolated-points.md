@@ -1,7 +1,7 @@
 ---
 name: Dense set of isolated points
 aliases: [dense isolated points]
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.DenseIsolatedPoints X)
 lean_invariant: TopologyByExample.DenseIsolatedPoints.invariant

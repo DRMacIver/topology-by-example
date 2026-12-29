@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.GenericPoints
 public import Mathlib.Topology.Baire.Lemmas
 import TopologyByExample.Theorems.DenseInjectiveSequence
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Neighbourhoods and separation in the space of sheets
@@ -36,15 +37,8 @@ instance : Nontrivial (Space A) := (oldEmbedding A).injective.nontrivial
 
 /-- Every closed set contains the projections of its points. Separate
 two disjoint closed sets on the original metrizable space and lift. -/
-theorem normal : NormalSpace (Space A) where
-  normal K L hk hl hd := by
-    let : MetricSpace A.carrier := metrizableSpaceMetric A.carrier
-    obtain ⟨U, V, hu, hv, hku, hlv, h⟩ := normal_separation
-      (hk.preimage (oldEmbedding A).continuous) (hl.preimage (oldEmbedding A).continuous)
-      (hd.preimage old)
-    exact ⟨_, _, hu.preimage (continuous_p A), hv.preimage (continuous_p A),
-      fun z hz ↦ hku ((specializes_old z).mem_closed hk hz),
-      fun z hz ↦ hlv ((specializes_old z).mem_closed hl hz), h.preimage p⟩
+theorem normal : NormalSpace (Space A) :=
+  normalSpace_of_specializes (oldEmbedding A).continuous (continuous_p A) specializes_old
 
 /-- A focal point would project to a common specialisation in the base. -/
 theorem noFocal : ¬HasFocalPoint (Space A) := by
@@ -78,16 +72,9 @@ theorem noIsolated : ¬HasIsolatedPoint (Space A) := by
   exact not_isOpen_singleton_of_preconnected (p z) (by simpa using open_p A _ hz)
 
 private theorem connected_preimage {U : Set A.carrier} (hc : IsConnected U) :
-    IsConnected (p ⁻¹' U : Set (Space A)) := by
-  obtain ⟨⟨x, hx⟩, hp⟩ := hc
-  refine ⟨⟨old x, hx⟩, isPreconnected_closed_iff.mpr ?_⟩
-  rintro F G hf hg hcov ⟨z, hz, hzf⟩ ⟨w, hw, hwg⟩
-  obtain ⟨y, hy, hyf, hyg⟩ := isPreconnected_closed_iff.mp hp
-    (old ⁻¹' F) (old ⁻¹' G) (hf.preimage (oldEmbedding A).continuous)
-    (hg.preimage (oldEmbedding A).continuous) (fun a ha ↦ hcov (a := old a) ha)
-    ⟨p z, hz, (specializes_old z).mem_closed hf hzf⟩
-    ⟨p w, hw, (specializes_old w).mem_closed hg hwg⟩
-  exact ⟨old y, hy, hyf, hyg⟩
+    IsConnected (p ⁻¹' U : Set (Space A)) :=
+  isConnected_preimage_of_specializes (oldEmbedding A).continuous (fun _ ↦ rfl)
+    specializes_old hc
 
 /-- Every added point is connected to the original space by specialisation. -/
 theorem connectedSpace : ConnectedSpace (Space A) := by

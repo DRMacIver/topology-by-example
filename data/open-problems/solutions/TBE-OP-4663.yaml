@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4663
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PlaneSquares.op4663
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 10
+notes: >-
+  In the CH example for TBE-OP-3905 every point-finite open family in the square with no
+  empty members is countable. Hence every σ-metacompact open subspace there would be
+  Lindelöf. The open subspace obtained by isolating the points of an uncountable discrete
+  subspace contradicts this. The factor is hereditarily metacompact. Positive consistency
+  remains open.

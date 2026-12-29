@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2388
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudocompactHull.containing
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Let δ be the logarithm of the weight of the infinite compact group. Deklan Webster's lower
+  bound on pseudocompact density, proved for TBE-OP-1532, gives δ^ω ≤ |G| under GCH. The
+  ambient group has size at most 2^(2^δ), so |G|^ω = |G|. Close G under division and limits
+  along a fixed free ultrafilter. Evgenii Pavlov's countably labelled expression trees keep the
+  size unchanged. This gives a countably compact extension. Existence without GCH remains open.

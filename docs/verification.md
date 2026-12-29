@@ -68,7 +68,9 @@ construction starting from a model with a supercompact cardinal retains
 this hypothesis in the checked claim. The interpretation theorem concerns
 the universe of sets. We do not assert that the external universe and a
 countable transitive model satisfy the same principles. Computation of
-consequences from these inputs is external to Lean. The `universes matrix --csv` test
+consequences from these inputs is external to Lean. Applying a rule
+inside a countable transitive model also assumes that its proof can be
+carried out in ZFC. The checker does not verify this. The `universes matrix --csv` test
 replays each deduction with only its cited rules. For each witnessed
 sign it starts with a single checked model claim and verifies that the
 cited rules give both the sign and all thirteen exact values.

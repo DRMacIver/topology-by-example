@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2274
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SplitSquare.not_op2274
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond a Lindelöf Cₚ(X) can have a square which is not metacompact. A metacompact
+  space is σ-metacompact, and the square in the example for TBE-OP-3909 is not even
+  σ-metacompact. The positive consistency direction and the compact case TBE-OP-3108 remain
+  open.

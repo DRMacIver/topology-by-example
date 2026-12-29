@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3965
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Masks.bounded_not_ramsey
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH embed a countable Boolean group as a graph of characters in a compact group.
+  Select from countably many sets accumulating at zero, obtaining α₂ by repeating rows. A
+  new character can detect infinitely many positions of any set without a uniform bound on
+  the number of entries above the diagonal per column. The Ramsey property on the coordinate
+  rows would put a full upper triangle on an infinite index set into the ideal of bounded
+  sets. The positive side is not formalised here. It holds in the Laver model, where α₂
+  implies α₁ (Dow, 1990), since α₁.₅ groups have the Ramsey property (Nogura and Shakhmatov,
+  1995).

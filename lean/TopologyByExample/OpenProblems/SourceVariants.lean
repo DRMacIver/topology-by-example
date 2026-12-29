@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.OpenProblems.CardinalInvariantsAndPartitions
 public import TopologyByExample.OpenProblems.EncyclopediaAndHandbook
 public import TopologyByExample.OpenProblems.GeneralAndOrdered
 public import TopologyByExample.OpenProblems.Opit2Ch01To17
@@ -13,6 +14,8 @@ public import TopologyByExample.OpenProblems.Opit2Ch57To70
 public import TopologyByExample.OpenProblems.PearlTopologyProceedings1
 public import TopologyByExample.OpenProblems.PorterWoodsMonkSetTheory
 public import TopologyByExample.OpenProblems.QagtPartQ2
+public import TopologyByExample.OpenProblems.QagtPartQ3
+public import TopologyByExample.OpenProblems.SpmAndArxivSurveys
 
 /-!
 # Questions closer to their sources than the settled statements
@@ -232,5 +235,206 @@ def NormalManifoldEqualDimLargeIndGtNFromTwo : Prop :=
       Opit2Ch57To70.IsTopManifold n M ∧ NormalSpace M ∧ n < k ∧
       CoveringDimLe k M ∧ ¬ CoveringDimLe (k - 1) M ∧
       LargeInductiveDimLe k M ∧ ¬ LargeInductiveDimLe (k - 1) M
+
+open PorterWoodsMonkSetTheory in
+/-- Collapse of the continuum by nonstabilising intersections of ideals
+[zapletal-2008-forcing-idealized, Question 7.1.2, p. 303; Type A (ZFC)]. Let `I` be the
+intersection of a decreasing sequence of universally Baire, Borel generated `σ`-ideals `Is n` on
+a Polish space such that every `I`-positive Borel set has, for each `n`, an `I`-positive Borel
+subset in `Is n`. Must the forcing with `I`-positive Borel sets collapse the continuum to `ℵ₀`?
+The sets `E n x` code a name for a partial map from `ℕ` onto the ground model reals: conditions
+in `E n x` force the value `x` at `n`. -/
+def NonstabilizingIntersectionCollapsesContinuum : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] (Is : ℕ → Set (Set X)),
+    IsPolishSpace X → (∀ n, IsBorelSigmaIdeal (Is n)) →
+    (∀ n, ∀ A : Set ((ℕ → Bool) × X), IsUniversallyBaire A →
+      IsUniversallyBaire {y : ℕ → Bool | {x | (y, x) ∈ A} ∈ Is n}) →
+    (∀ n, Is (n + 1) ⊆ Is n) →
+    let I : Set (Set X) := ⋂ n, Is n
+    (∀ B : Set X, IsBorelSet B → B ∉ I →
+      ∀ n, ∃ D : Set X, IsBorelSet D ∧ D ⊆ B ∧ D ∈ Is n ∧ D ∉ I) →
+    ∃ E : ℕ → (ℕ → Bool) → Set (IdealPoset X I),
+      (∀ n x y, x ≠ y → ∀ p ∈ E n x, ∀ q ∈ E n y, p.val ∩ q.val ∈ I) ∧
+      ∀ x (p : IdealPoset X I), ∃ n, ∃ q ∈ E n x, p.val ∩ q.val ∉ I
+
+/-- Finite productivity of regular sequential `c_ω`-spaces [qagt-v41n1-p29-hrusak, Question 1,
+p. 4 (regular variant); Type A (ZFC)]. Is the product `X × Y` of any two regular Hausdorff
+sequential `c_ω`-spaces a sequential `c_ω`-space? -/
+def HrusakShibakovRegularSequentialCOmegaFiniteProducts : Prop :=
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y],
+    T3Space X → T3Space Y → SequentialSpace X → SequentialSpace Y →
+    QagtPartQ3.IsCOmegaSpace X → QagtPartQ3.IsCOmegaSpace Y →
+    SequentialSpace (X × Y) ∧ QagtPartQ3.IsCOmegaSpace (X × Y)
+
+/-- Whether `F_Σ`, the set of free ultrafilters on `ℕ` none of whose members has a convergent
+sum of reciprocals, admits an open continuous surjection onto `ℕ*`
+[hart-van-mill-2025, Problem 18]. -/
+def HartVanMillSummableRemainderOpenMapOntoBetaNatRemainder : Prop :=
+  let F : Set BetaNatRemainder :=
+    {p | ∀ A ∈ p.val, ¬ Summable (fun k : A ↦ ((k : ℕ) : ℝ)⁻¹)}
+  ∃ f : ↥F → BetaNatRemainder, Continuous f ∧ IsOpenMap f ∧ Surjective f
+
+open CardinalInvariantsAndPartitions in
+/-- Pseudoradial `C_p(X)` that is not R-monolithic [encyclopedia-general-topology, d-4, p. 167;
+Type A (ZFC)]. Is there a Tychonoff space `X` with `C_p(X)` pseudoradial for which some
+`B ⊆ closure A` is closed under limits of well-ordered sequences of length at most
+`max ℵ₀ #A` but is not closed? -/
+def CpPseudoradialNotRMonolithic : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    T35Space X ∧ IsPseudoradialSpace (CpSpace X) ∧
+    ∃ A B : Set (CpSpace X), B ⊆ closure A ∧ ¬ IsClosed B ∧
+      ∀ (S : Set (CpSpace X)) (_ : Nonempty S) (_ : LinearOrder S) (_ : WellFoundedLT S)
+        (f : CpSpace X), S ⊆ B → #S ≤ max ℵ₀ #A →
+        Tendsto (Subtype.val : S → CpSpace X) atTop (𝓝 f) → f ∈ B
+
+/-- Baire tree of size at most `𝔠`, with levels of any size and special off-diagonal square
+[handbook-set-theoretic-topology, Ch. 6, Remark 9.15(vi), p. 289; Type A (ZFC)]. Does there
+exist in ZFC a branching Baire tree `U` of height at most `ω₁` and cardinality at most `𝔠` such
+that `{(t, u) ∈ U × U : ht t = ht u ∧ t ≠ u}` is a countable union of antichains? -/
+def ZfcBaireTreeWideLevelsSpecialOffDiagonal : Prop :=
+  ∃ (U : Type) (_ : PartialOrder U) (ht : U → (Cardinal.aleph 1 : Cardinal.{0}).ord.ToType),
+    Nonempty U ∧ (∀ x y : U, y < x → ht y < ht x) ∧
+    (∀ x : U, ∀ β, β < ht x → ∃! y : U, y < x ∧ ht y = β) ∧
+    #U ≤ (Cardinal.continuum : Cardinal.{0}) ∧
+    (∀ x : U, ∃ y z : U, x ≤ y ∧ x ≤ z ∧ ¬ y ≤ z ∧ ¬ z ≤ y) ∧
+    (∀ D : ℕ → Set U,
+      (∀ n, (∀ x : U, ∃ y ∈ D n, x ≤ y) ∧ ∀ x ∈ D n, ∀ y : U, x ≤ y → y ∈ D n) →
+      ∀ x : U, ∃ y : U, x ≤ y ∧ ∀ n, y ∈ D n) ∧
+    ∃ f : {p : U × U // ht p.fst = ht p.snd ∧ p.fst ≠ p.snd} → ℕ,
+      ∀ p q, f p = f q → p ≠ q →
+        ¬ (p.val.fst ≤ q.val.fst ∧ p.val.snd ≤ q.val.snd)
+
+open PearlTopologyProceedings1 SetTheory in
+/-- Good's `MA + ¬CH` question on countable paracompactness of normal squares
+[pearl-2003-topology-proceedings-problems, Contributed Problems P38, p. 50; Type B (Conditional)].
+Does `MA + ¬CH` imply that a normal square of a normal countably paracompact `T₁` space is
+countably paracompact? TBE-OP-4347 states the conclusion alone. It is a model question: a model
+of `MA + ¬CH` in which the conclusion fails answers it. -/
+def NormalSquareCountablyParacompactOfMaNotCh : Prop :=
+  MartinsAxiom ∧ (𝔠 : Cardinal.{0}) ≠ (Cardinal.aleph 1 : Cardinal.{0}) →
+    PearlP38MaNotChNormalSquareCountablyParacompact
+
+/-- Separable locally connected Suslinian continua [pearl-2007-open-problems-ii, Ch. 65,
+Problem 5.5, p. 706, with the local connectedness assumed in the original question;
+Type A (ZFC)]. Is every separable locally connected Suslinian continuum hereditarily
+separable? -/
+def SeparableLocallyConnectedSuslinianContinuumHereditarilySeparable : Prop :=
+  ∀ (X : Type) [TopologicalSpace X], Opit2Ch57To70.IsSuslinianContinuum X →
+    SeparableSpace X → LocallyConnectedSpace X → HereditarilySeparableSpace X
+
+/-- `LΣ`-degree of scattered compacta of size `ℵ₁` and finite height under `MA(ℵ₁)`
+[pearl-2007-open-problems-ii, Ch. 6, Problem 7, p. 48; Type B (Conditional)]. Does `MA(ℵ₁)`
+imply that every scattered compact Hausdorff space of cardinality `ℵ₁` and finite
+Cantor–Bendixson height `n` belongs to `LΣ(≤ n + 1)`? TBE-OP-3073 states the conclusion alone.
+It is a model question: a model of `MA(ℵ₁)` in which the conclusion fails answers it. -/
+def MaAlephOneScatteredCompactFiniteHeightLSigma : Prop :=
+  SetTheory.MartinsAxiomKappa (Cardinal.aleph 1) →
+    Opit2Ch01To17.OkunevMaOmegaOneScatteredCompactHeightNLSigma
+
+open PorterWoodsMonkSetTheory in
+/-- An interior gap in the spectrum of Borel orders (Miller)
+[miller-1995-descriptive-set-theory-forcing, Question 10.5, p. 39; Type C (Consistency)].
+Is it consistent with ZFC that there are countable ordinals `3 ≤ γ < α < β` such that `γ` and
+`β` are exact Borel orders of separable metrizable spaces, while `α` is not? TBE-OP-0767 does
+not ask for an attained order below the gap. The index `i` stands for the class `Σ⁰_(1+i)`, so
+two predecessors of `γ` mean order at least three. -/
+def BorelOrderSpectrumHasInteriorGap : Prop :=
+  ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (γ α β : ι),
+    #ι ≤ ℵ₀ ∧ (∃ a₀ a₁ : ι, a₀ < a₁ ∧ a₁ < γ) ∧ γ < α ∧ α < β ∧
+    let Attained (δ : ι) : Prop :=
+      ∃ (X : Type) (_ : TopologicalSpace X) (L : ι → Set (Set X)),
+        SecondCountableTopology X ∧ MetrizableSpace X ∧
+        (∀ i, ∀ A : Set X, A ∈ L i ↔
+          IsOpen A ∨ ∃ f : ℕ → Set X, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
+        (∀ B : Set X, IsBorelSet B → B ∈ L δ) ∧
+        (∀ j < δ, ∃ B : Set X, IsBorelSet B ∧ B ∉ L j)
+    Attained γ ∧ ¬ Attained α ∧ Attained β
+
+/-- The case `m = ω` of Przymusiński's question on powers
+[cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 138, p. 386; Type A (ZFC)].
+For every positive `k`, is there a Tychonoff space all of whose finite powers are paracompact,
+whose countable power is not paracompact, and whose Lindelöf positive finite powers are exactly
+the first `k`? TBE-OP-1194 is the case of finite `m`. -/
+def PrzymusinskiAllFinitePowersParacompactExactLindelofPowers : Prop :=
+  ∀ k : ℕ, 1 ≤ k →
+    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧
+      (∀ n : ℕ, ParacompactSpace (Fin n → X)) ∧ ¬ ParacompactSpace (ℕ → X) ∧
+      (∀ n : ℕ, 1 ≤ n → (LindelofSpace (Fin n → X) ↔ n ≤ k))
+
+/-- The perfectly normal form of Nyikos's question on locally connected continua
+[pearl-2003-topology-proceedings-problems, Contributed Problems F29, p. 29; Type A (ZFC)].
+Is there in ZFC a perfectly normal, locally connected continuum without a base of open sets
+whose closures are locally connected? TBE-OP-4466 omits perfect normality, which the source
+gives as a preference. -/
+def PearlF29PerfectlyNormalContinuumNoLcClosureBase : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    IsContinuum X ∧ PerfectlyNormalSpace X ∧ LocallyConnectedSpace X ∧
+    ¬ ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, LocallyConnectedSpace ↥(closure U)
+
+/-- The three-space form of the bottleneck problem for countable spaces
+[pearl-2007-open-problems-ii, Ch. 63, Question 2.7, p. 685; Type A (ZFC)]. Do there exist
+three topologies on `ℕ` such that every topology on `ℕ` is comparable under topological
+embeddability with at least one of them? TBE-OP-2686 gives four. -/
+def GalwayThreeSpaceBottleneckCountable : Prop :=
+  ∃ t : Fin 3 → TopologicalSpace ℕ, ∀ s : TopologicalSpace ℕ, ∃ i : Fin 3,
+    (∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ s (t i) e) ∨ ∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ (t i) s e
+
+/-- Uniform ultrafilters extending a countably complete filter on `κ⁺`, when `κ` carries no
+free countably complete ultrafilter [van-mill-reed-1990-open-problems, Ch. 7 (Hart-van Mill),
+Question 79, p. 119; Type A (ZFC)]. TBE-OP-4251 excludes only free `κ`-complete
+ultrafilters. -/
+def HartVanMillFilterUltrafilterCountNoCountablyCompleteUltrafilter : Prop :=
+  ∀ (κ μ : Type) (ℱ : Filter μ),
+    Infinite κ →
+    (∀ U : Ultrafilter κ, (∀ A : ℕ → Set κ, (∀ n, A n ∈ U) → (⋂ n, A n) ∈ U) →
+      ∃ x : κ, U = pure x) →
+    #μ = Order.succ #κ →
+    ℱ ≠ ⊥ →
+    (∀ A ∈ ℱ, #A = #μ) →
+    (∀ A : ℕ → Set μ, (∀ n, A n ∈ ℱ) → (⋂ n, A n) ∈ ℱ) →
+    #{u : Ultrafilter μ | (∀ A ∈ u, #A = #μ) ∧ ∀ A ∈ ℱ, A ∈ u} =
+      (2 : Cardinal.{0}) ^ ((2 : Cardinal.{0}) ^ #μ)
+
+/-- Banakh–Choban Problem 1 with the covering dimension used by its source
+[banakh-choban-2012-topological-algebra-problems, Problem 1; Type A (ZFC)].
+Is every infinite Hausdorff topological group `G` a topological quotient of a Hausdorff
+topological group `H` with `dim H = 0` and `w(H) = w(G)`? TBE-OP-0687 asks only for a base of
+clopen sets. -/
+def BanakhChobanQuotientOfStronglyZeroDimSameWeight : Prop :=
+  ∀ (G : Type) [Group G] [TopologicalSpace G],
+    IsTopologicalGroup G → T2Space G → Infinite G →
+    ∃ (H : Type) (_ : Group H) (_ : TopologicalSpace H),
+      IsTopologicalGroup H ∧ T2Space H ∧ StronglyZeroDimensional H ∧ topWeight H = topWeight G ∧
+      ∃ φ : H →* G, Continuous φ ∧ IsOpenMap φ ∧ Function.Surjective φ
+
+/-- The stronger character bound for spaces with symmetrizable square
+[pearl-2007-open-problems-ii, Ch. 4, Problem 18(1), p. 31; Type A (ZFC)]. If `X` is a regular
+`T₁` space whose square is symmetrizable, must `χ(X) ≤ 𝔠`? TBE-OP-3464 asks for the bound
+`2 ^ 𝔠`. -/
+def LiuTanakaSymmetricSquareCharacterContinuum : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    RegularSpace X → T1Space X → Opit2Ch01To17.IsSymmetricSpace (X × X) →
+    topCharacter X ≤ Cardinal.continuum.{0}
+
+/-- The topology on `ℕ → ℕ` whose basic open sets are given by the conditions of eventually
+different real forcing: a finite initial segment, and finitely many functions to be avoided
+from then on. -/
+abbrev eventuallyDifferentTopology : TopologicalSpace (ℕ → ℕ) :=
+  TopologicalSpace.generateFrom {U | ∃ (s : ℕ → ℕ) (m : ℕ) (F : Finset (ℕ → ℕ)),
+    U = {x | (∀ n < m, x n = s n) ∧ ∀ n ≥ m, ∀ f ∈ F, x n ≠ f n}}
+
+/-- Nontriviality of the ill-founded `ω*`-iteration of eventually different real forcing
+[zapletal-2008-forcing-idealized, Question 7.4.2, p. 306; Type A (ZFC)]. Let `I` be the ideal of
+eventually different real forcing, that is, the sets meagre in `eventuallyDifferentTopology`.
+Can `(ℕ → ℕ)^ω` fail to be a countable union of Borel sets `H l`, where `H l` depends only on the
+coordinates from `l` on and its sections at coordinate `l` belong to `I`? -/
+def EventuallyDifferentForcingIdealOmegaStarNontrivial : Prop :=
+  ¬ ∃ H : ℕ → Set (ℕ → ℕ → ℕ),
+    (∀ l, PorterWoodsMonkSetTheory.IsBorelSet (H l)) ∧
+    (∀ l (x x' : ℕ → ℕ → ℕ), (∀ u, l < u → x' u = x u) → x' l = x l →
+      (x' ∈ H l ↔ x ∈ H l)) ∧
+    (∀ l (x : ℕ → ℕ → ℕ),
+      @IsMeagre (ℕ → ℕ) eventuallyDifferentTopology {y | Function.update x l y ∈ H l}) ∧
+    (⋃ l, H l) = univ
 
 end TopologyByExample.OpenProblems.SourceVariants

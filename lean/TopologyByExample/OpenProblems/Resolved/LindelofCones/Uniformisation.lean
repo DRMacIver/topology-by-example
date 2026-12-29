@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.OpenProblems.Resolved.LindelofCones.Basic
 public import TopologyByExample.OpenProblems.Resolved.LadderCones.Compact
+public import TopologyByExample.OpenProblems.Resolved.MarkedTree.Compact
 public import TopologyByExample.OpenProblems.Opit1SetTheoretic
 import TopologyByExample.Theorems.CompactHausdorffBatch14PFA
 public import TopologyByExample.Theorems.FilterAttachment
@@ -40,33 +41,6 @@ working under the direction of David R. MacIver.
 open Set Topology Filter Cardinal OnePoint
 
 namespace TopologyByExample
-
-namespace LadderCones
-
-variable {A I : Type} {G : LSys A I}
-
-open Sp
-
-/-- If each point of a level is in countably many cones, then the compactification is a Corson
-compactum. -/
-theorem corson (G : LSys A I) (hc : ∀ n x, {w | x ∈ (G.L n).cone w}.Countable) :
-    CorsonCompactSpace (OnePoint (Sp G)) := by
-  obtain ⟨e, he, hs⟩ := embed G
-  refine ⟨inferInstance, inferInstance, Index G, e, he, fun x ↦ Set.Countable.mono (hs x) ?_⟩
-  induction x using OnePoint.rec with
-  | infty => exact countable_empty.mono fun i h ↦ (infty_notMem i h).elim
-  | coe x =>
-    refine Set.Countable.mono (fun i h ↦ (clopens_mem _ _).1 h) (?_ : {i | x ∈ patch G i}.Countable)
-    rcases x with a | ⟨n, x⟩
-    · exact (patch_tip a).countable
-    · refine Set.Countable.mono (patch_node n x) (((?_ : Set.Countable _).image _).union
-        ((hc n x).image _))
-      refine countable_of_injective_of_countable_image (f := fun a ↦ G.word a n)
-        ((G.inj n).mono fun _ h ↦ h.2.1) ((hc n x).mono ?_)
-      rintro _ ⟨a, ha, rfl⟩
-      exact ha.2.2
-
-end LadderCones
 
 namespace ConeSpaces
 

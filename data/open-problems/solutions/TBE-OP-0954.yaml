@@ -1,0 +1,22 @@
+problem_id: TBE-OP-0954
+resolution: equivalent
+equivalent_to: TBE-OP-0735
+negated: true
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FirstCountablePower.equivalence
+points: 60
+notes: >-
+  In ZFC, some power of a single first countable countably compact regular Hausdorff space
+  fails to be countably compact exactly when some product of first countable countably compact
+  Hausdorff spaces does. Given the factors, label them by distinct Gδ points of a well-ordered
+  space with a last point. Take the pairs of a label point and a point of the product in which
+  only the labelled coordinate may differ from a fixed base point. This space is regular and
+  sequentially compact with Gδ points, hence first countable, and diagonal evaluation maps a
+  power of it continuously onto the product. With the CH example recorded for TBE-OP-0735 this
+  gives a single such space under CH. Vaughan's chapter in the Handbook of Set-Theoretic
+  Topology, p. 599, credits K. Kunen with one from the first two steps of GCH. Existence in
+  ZFC remains open and is now tracked at TBE-OP-0735.

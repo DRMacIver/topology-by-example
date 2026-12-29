@@ -1581,15 +1581,16 @@ Changes: ported from Lean 4.30 and Mathlib `v4.30.0` to this repository's pinned
 and to the module system; namespace `Wallace` moved to `TopologyByExample.Wallace`; one proof
 repaired (`zsmul_right_injective` now needs `HasUniqueDiv`; replaced by
 `AddCommute.zsmul_right_inj`) and deprecated `if_pos`/`if_neg`/`dif_pos` renamed; upstream's `import
-Mathlib` replaced by specific Mathlib imports; no statement changed. For this repository's linters,
+Mathlib` replaced by specific Mathlib imports. For this repository's linters,
 docstrings were added to `equationSolution`, `BoundedVectorFamily.size`, `BoundedVectorFamily.vec`,
-`chosenIntegerDependence`, `familyDependenceBound` and `MixedRelationFree`, and
-`boundedIndependent_insert_of_not_forbidden` and `bounded_deletion` marked `@[nolint
-unusedArguments]` (their `[IsAddTorsionFree G]` argument is unused but kept).
+`chosenIntegerDependence`, `familyDependenceBound` and `MixedRelationFree`.
 
 The upstream file was generated with assistance from OpenAI Codex (powered by the GPT-5.6 Sol
 model) under the direction of J. T. Fraga and V. de O. Rodrigues. This port was made by Claude
 (Anthropic's AI model) working under the direction of Lucas Wiman (lucaswiman).
+Codex (OpenAI's AI model), working under the direction of David R. MacIver, subsequently
+removed the unused torsion-freeness hypothesis from `boundedIndependent_insert_of_not_forbidden`
+and `bounded_deletion` so the same bounds apply to mixed groups.
 -/
 
 @[expose] public section
@@ -1734,8 +1735,7 @@ theorem forbidden_mem_forbiddenFinset [IsAddTorsionFree G]
   rw [hxeq]
   exact Finset.mem_image.mpr ⟨(q, c), Finset.mem_product.mpr ⟨hqmem, hcmem⟩, rfl⟩
 
-@[nolint unusedArguments]
-theorem boundedIndependent_insert_of_not_forbidden [IsAddTorsionFree G] [DecidableEq G]
+theorem boundedIndependent_insert_of_not_forbidden [DecidableEq G]
     {M : ℕ} {Y : Finset G} {x : G}
     (hY : BoundedIndependent M Y) (hxY : x ∉ Y)
     (hx : ¬ Forbidden M Y x) : BoundedIndependent M (insert x Y) := by
@@ -1978,8 +1978,7 @@ noncomputable def deletionIndependenceBound (r Q : ℕ) : ℕ :=
 From an adequately bounded-independent finite set `X`, delete at most `|A|` points so that no
 bounded relation uses both `A` and the retained set.  The threshold and the conclusion—including
 the sharp deletion count `|X \ Y| ≤ |A|`—are the ones in the paper. -/
-@[nolint unusedArguments]
-theorem bounded_deletion [IsAddTorsionFree G] [DecidableEq G]
+theorem bounded_deletion [DecidableEq G]
     (r Q : ℕ) (A X : Finset G) (hAr : A.card ≤ r)
     (hX : BoundedIndependent (deletionIndependenceBound r Q) X) :
     ∃ Y : Finset G, Y ⊆ X ∧ (X \ Y).card ≤ A.card ∧ MixedRelationFree Q A Y := by

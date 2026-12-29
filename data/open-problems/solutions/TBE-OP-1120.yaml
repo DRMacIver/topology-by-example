@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1120
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTests.op1120
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The Raĭkov-complete Fréchet–Urysohn group of TBE-OP-0451 is countable. Under CH this gives
+  a negative answer even for a Boolean group. A positive answer is also consistent, since
+  Hrušák and Ramos-García (Malykhin’s problem, Adv. Math. 262, 2014) give a model in which
+  every countable Fréchet–Urysohn group is metrizable. That direction is not formalised
+  here.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11578
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.DominatingUnion.excluded_middle_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  A dominating union of nondominating families must have at least 𝔟 pieces, since the
+  witnesses to nondomination are unbounded. Under CH this suffices for the lower bound by
+  cov(ℳ). The extra comparability requirement is unnecessary for this implication. The ZFC
+  question remains open. The lower bound by 𝔟 is due to Shelah and Tsaban.

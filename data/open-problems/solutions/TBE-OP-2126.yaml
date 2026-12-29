@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2126
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRanked.op2126_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH use the lexicographic order on ω₂ × ω₁. Schedule countable sets in the first
+  column they reach, with only finitely many members below each earlier bound. Provide a
+  limit for a scheduled bounded-rank set still without an accumulation point by taking
+  compact clopen neighbourhoods from lower layers. This extends Deklan Webster’s ranked
+  construction for TBE-OP-1725. That such spaces exist is known already under 𝔟 = 𝔠
+  (Abraham, Gorelic and Juhász, On Jakovlev spaces, Israel J. Math. 152 (2006), 205–219), as
+  recorded in the survey of Juhász and Weiss in Open Problems in Topology II (Proposition
+  2.1). The ZFC question is not settled here.

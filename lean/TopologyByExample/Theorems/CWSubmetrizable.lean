@@ -11,6 +11,7 @@ import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import Mathlib.Topology.Algebra.Module.ModuleTopology
 public import TopologyByExample.Theorems.CWComplexExclusionsBase
 public import TopologyByExample.Theorems.Submetrizable
+import TopologyByExample.Theorems.SubmetrizableMaps
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -477,14 +478,6 @@ private theorem exists_continuous_injective :
 
 end CWComplexes.Submetrizable
 
-/-- A space with a continuous injection into a metrizable space is submetrizable. -/
-private theorem submetrizableSpace_of_injective_continuous {X Y : Type*} [TopologicalSpace X]
-    [TopologicalSpace Y] [MetrizableSpace Y] {f : X → Y} (hi : Function.Injective f)
-    (hc : Continuous f) : SubmetrizableSpace X := by
-  refine ⟨_, continuous_iff_le_induced.mp hc, ?_⟩
-  let : TopologicalSpace X := induced f inferInstance
-  exact (IsEmbedding.induced hi).metrizableSpace
-
 open CWComplexes.Submetrizable in
 /-- Every CW-complex is submetrizable. -/
 theorem cw_submetrizable {X : Type*} [TopologicalSpace X] [CWComplexSpace X] :
@@ -493,6 +486,6 @@ theorem cw_submetrizable {X : Type*} [TopologicalSpace X] [CWComplexSpace X] :
   obtain ⟨cw⟩ := ‹CWComplexSpace X›.cw
   let : Topology.CWComplex (univ : Set X) := cw
   obtain ⟨φ, hc, hi⟩ := exists_continuous_injective (X := X)
-  exact submetrizableSpace_of_injective_continuous hi hc
+  exact SubmetrizableSpace.of_injection hc hi
 
 end TopologyByExample

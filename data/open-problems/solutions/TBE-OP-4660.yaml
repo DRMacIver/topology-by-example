@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4660
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IteratedSubmeta.op4660
+points: 20
+notes: >-
+  It suffices that Cₚ(Cₚ(X)) be hereditarily submetacompact, as follows here by turning a
+  σ-discrete closed refinement into a sequence of open refinements. Strengthen Deklan
+  Webster’s punctured Fort power argument to exclude uncountable point-finite families of
+  nonempty open sets in Cₚ(X). A closed discrete set in the deleted square of X gives such a
+  family by testing differences of evaluations, so it must be countable. The deleted square
+  is then Lindelöf, forcing metrizability of X by the Gδ diagonal theorem. Hence Cₚ(X) is
+  hereditarily Lindelöf.

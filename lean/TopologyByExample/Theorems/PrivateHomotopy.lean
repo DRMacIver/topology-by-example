@@ -37,8 +37,7 @@ def homotopyEquiv (X : Type*) [TopologicalSpace X] :
   invFun := ⟨base, embedding.continuous⟩
   left_inv := by
     apply ContinuousMap.Homotopic.symm
-    exact SpecializationContractions.homotopic_of_specializes fun z ↦
-      specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
+    exact SpecializationContractions.homotopic_of_specializes specializes_base
   right_inv := ⟨ContinuousMap.Homotopy.refl _⟩
 
 variable {X : Type*} [TopologicalSpace X]

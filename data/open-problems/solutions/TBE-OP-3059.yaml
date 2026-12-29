@@ -1,0 +1,37 @@
+problem_id: TBE-OP-3059
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ScatteredMobi.op3059
+    forcing_declaration: TopologyByExample.Forcing.diamondStatGchConsistentWithZFC
+    points: 30
+    notes: >-
+      Under diamond for stationary systems and GCH every normal T₁ scattered developable space
+      is metrizable. Partition it using a development into countably many closed discrete
+      layers. The first-countable collectionwise Hausdorff theorem and normality yield a
+      σ-discrete base. An open continuous image of a scattered metrizable space under a map with
+      compact fibres is scattered and developable. Induction makes every space in this MOBI
+      class metrizable and scattered. It is therefore metacompact. Bennett and Chaber already
+      note that MOBI₄ is the class of metrizable spaces if every normal Moore space is
+      metrizable. The hypotheses here suffice for the scattered class. The ZFC question remains
+      open.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MobiQ.op3059
+    forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+    points: 30
+    notes: >-
+      The second-generation counterexample in TBE-OP-2663 starts with a scattered metric space.
+      This gives a nonmetacompact member of the scattered class in Model 7a. With the previous
+      positive direction under diamond for stationary systems and GCH this establishes
+      independence.

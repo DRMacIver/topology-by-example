@@ -1,0 +1,15 @@
+problem_id: TBE-OP-6078
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileAbelian.op6078
+points: 60
+notes: >-
+  A compact Hausdorff space with finitely many orbits and abelian periodic homeomorphism
+  group is finite. In an infinite example, localising the action forces the clopen region of
+  dense orbits to be connected. Weak mixing gives arbitrarily many orbits. Failure of weak
+  mixing gives a nontrivial connected compact abelian group covered by finitely many
+  translates of a periodic subgroup, contradicting character separation.

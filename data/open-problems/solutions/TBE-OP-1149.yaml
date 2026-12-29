@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1149
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MaskAction.op1149
+points: 60
+notes: >-
+  The integers with their 2-adic topology give a precompact example by reduction modulo
+  powers of two. For any countable crowded zero-dimensional Hausdorff topological group,
+  construct states indexed by a tree, where child masks certify local constancy of parent
+  masks. Translation is jointly continuous on the certified states. Continuous real
+  functions extend in value to arbitrary admissible states by countable tests. Successive
+  erasures and small translations show that functions uniformly continuous along the action
+  are constant. A compactification would provide separating functions of that kind.

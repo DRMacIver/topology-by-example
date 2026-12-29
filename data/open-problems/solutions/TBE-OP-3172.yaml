@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3172
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OrderedDeleted.op3172
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  Assume there is no binary Souslin tree. Functional countability of the deleted square
+  bounds the number of disjoint nontrivial convex open sets. In the order on the isolated
+  points it also bounds the number of jumps. This order is ccc and hence separable.
+  Countably many clopen initial segments then separate the isolated points. Functional
+  countability forces them to be countable. The original order is therefore ccc and
+  separable. This is a published result. See L. E. Gutiérrez-Domínguez and R.
+  Hernández-Gutiérrez, When is the complement of the diagonal of a LOTS functionally
+  countable?, arXiv:2211.14408, Corollary 12, which shows that such a space is even
+  countable. The case of Souslin trees remains open.

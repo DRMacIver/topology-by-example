@@ -1,0 +1,22 @@
+problem_id: TBE-OP-2145
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RemoteDiamond.not_op2145
+forcing_declaration: TopologyByExample.Forcing.diamondStatGchConsistentWithZFC
+points: 30
+notes: >-
+  Under diamond for stationary systems and GCH take the countable power of the one-point
+  compactification of a discrete space of size ℵ₁. Splitting a cylinder at a fresh
+  coordinate gives uncountable cellularity in every nonempty open set. Guess refinements of
+  earlier sequences of cylinders to avoid each nowhere dense set in the countable sum. The
+  closures of all tails have a common point in the Stone–Čech compactification, and clopen
+  separation makes it remote. Kunen, van Mill and Mills (Proc. Amer. Math. Soc. 78, 1980)
+  are reported to have shown that under CH every non-pseudocompact space of weight ℵ₁ has
+  remote points, which covers this space. Dow (Two results on special points, Fund. Math.
+  176, 2003, Theorem 2.5) refutes the statement in ZFC. That stronger result is not
+  formalised here.

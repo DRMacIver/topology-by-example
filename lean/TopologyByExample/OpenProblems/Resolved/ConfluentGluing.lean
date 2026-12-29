@@ -6,7 +6,8 @@ Authors: Deklan Webster
 module
 
 public import TopologyByExample.OpenProblems.HoustonAndNadlerContinua
-import TopologyByExample.Theorems.Consolidated.DoubleMidset
+import TopologyByExample.Theorems.BoundaryBumping
+import TopologyByExample.Theorems.CompactConnections
 
 /-!
 # Gluing confluent maps along an end continuum
@@ -18,7 +19,8 @@ neither `H` nor `K` is the union of one component of its trace on `H` and one of
 `K`. This is Problem 35 of the Houston Problem Book.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
-Deklan Webster.
+Deklan Webster. The component arguments were refactored by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 open Set Topology
@@ -26,41 +28,6 @@ open Set Topology
 namespace TopologyByExample.OpenProblems.Resolved.ConfluentGluing
 
 variable {Y : Type} [TopologicalSpace Y] [T2Space Y]
-
-/-- Boundary bumping for a relatively open part of a subcontinuum. -/
-private theorem bump {Q O : Set Y} (hQ : IsCompact Q) (hQc : IsConnected Q) (hO : IsOpen O)
-    (hne : ¬ Q ⊆ O) {z : Y} (hzQ : z ∈ Q) (hzO : z ∈ O) :
-    ∃ C ⊆ closure (Q ∩ O) ∩ Q, IsConnected C ∧ z ∈ C ∧ (C ∩ (Q \ O)).Nonempty := by
-  have : CompactSpace Q := isCompact_iff_compactSpace.1 hQ
-  have : ConnectedSpace Q := isConnected_iff_connectedSpace.1 hQc
-  let U : Set Q := Subtype.val ⁻¹' O
-  have hU : IsOpen U := hO.preimage continuous_subtypeVal
-  have hUne : U ≠ univ := fun h ↦ hne fun y hy ↦ by
-    have : (⟨y, hy⟩ : Q) ∈ U := h ▸ mem_univ _
-    exact this
-  have hz : (⟨z, hzQ⟩ : Q) ∈ closure U := subset_closure hzO
-  obtain ⟨w, hw, hw'⟩ := DoubleMidset.boundary_bumping hU hUne hz
-  refine ⟨Subtype.val '' connectedComponentIn (closure U) ⟨z, hzQ⟩, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨y, hy, rfl⟩
-    refine ⟨?_, y.property⟩
-    have h1 := connectedComponentIn_subset _ _ hy
-    have h2 := image_closure_subset_closure_image (continuous_subtypeVal (p := (· ∈ Q)))
-      (mem_image_of_mem _ h1)
-    refine closure_mono ?_ h2
-    rintro _ ⟨u, hu, rfl⟩
-    exact ⟨u.property, hu⟩
-  · exact (isConnected_connectedComponentIn_iff.2 hz).image _ continuous_subtypeVal.continuousOn
-  · exact ⟨_, mem_connectedComponentIn hz, rfl⟩
-  · exact ⟨w, ⟨w, hw, rfl⟩, w.property, hw'.2⟩
-
-omit [T2Space Y] in
-private theorem isClosed_component {F : Set Y} (hF : IsClosed F) (z : Y) :
-    IsClosed (connectedComponentIn F z) := by
-  by_cases hz : z ∈ F
-  · exact isClosed_of_closure_subset (isPreconnected_connectedComponentIn.closure
-      |>.subset_connectedComponentIn (subset_closure (mem_connectedComponentIn hz))
-        (closure_minimal (connectedComponentIn_subset _ _) hF))
-  · rw [connectedComponentIn_eq_empty hz]; exact isClosed_empty
 
 /-- The trace on `H` of a subcontinuum contained in neither `H` nor `K` has exactly one component
 not contained in `H ∩ K`. -/
@@ -74,21 +41,13 @@ private theorem component {H K Q : Set Y} (hH : IsCompact H) (hK : IsCompact K)
       ∀ z ∈ Q ∩ H, z ∉ P → z ∈ K := by
   have meets : ∀ z ∈ Q ∩ H, (connectedComponentIn (Q ∩ H) z ∩ (H ∩ K)).Nonempty := by
     intro z hz
-    by_cases hzK : z ∈ K
-    · exact ⟨z, mem_connectedComponentIn hz, hz.2, hzK⟩
-    obtain ⟨C, hC, hCc, hzC, w, hwC, hwQ, hwK⟩ := bump hQ hQc hK.isClosed.isOpen_compl
-      (fun h ↦ hQH fun y hy ↦ (mem_union y H K).1 (hHK ▸ mem_univ y) |>.resolve_right (h hy))
-      hz.1 hzK
-    have hCH : C ⊆ Q ∩ H := by
-      intro y hy
-      refine ⟨(hC hy).2, ?_⟩
-      refine closure_minimal (fun x hx ↦ ?_) hH.isClosed (hC hy).1
-      exact ((mem_union x H K).1 (hHK ▸ mem_univ x)).resolve_right hx.2
-    have h1 := hCc.isPreconnected.subset_connectedComponentIn hzC hCH
-    exact ⟨w, h1 hwC, (hCH hwC).2, not_not.1 hwK⟩
-  have comp : ∀ z, IsCompact (connectedComponentIn (Q ∩ H) z) := fun z ↦
-    (hQ.inter hH).of_isClosed_subset (isClosed_component (hQ.inter hH).isClosed z)
-      (connectedComponentIn_subset _ _)
+    have hs : Q ∩ Kᶜ ⊆ Q ∩ H := fun y hy ↦
+      ⟨hy.1, ((mem_union y H K).1 (hHK ▸ mem_univ y)).resolve_right hy.2⟩
+    have hne : ¬ Q ⊆ Kᶜ := fun h ↦ hQH fun y hy ↦ (hs ⟨hy, h hy⟩).2
+    obtain ⟨w, hw, hwK⟩ := hQc.isPreconnected.connectedComponentIn_sdiff_nonempty
+      (hQ.inter hH) hK.isClosed.isOpen_compl hs hne ⟨hz.1, hz⟩
+    exact ⟨w, hw, (connectedComponentIn_subset _ _ hw).2, not_not.mp hwK⟩
+  have comp := isCompact_connectedComponentIn (hQ.inter hH)
   obtain ⟨p, hpQ, hpK⟩ := not_subset.1 hQK
   have hpH : p ∈ H := ((mem_union p H K).1 (hHK ▸ mem_univ p)).resolve_right hpK
   have hp : p ∈ Q ∩ H := ⟨hpQ, hpH⟩
@@ -166,15 +125,18 @@ public theorem op4201 : HoustonAndNadlerContinua.IngramConfluentMapGluingEndCont
       · exact ⟨h, hPrest y ⟨hyQ, h⟩ hy.1⟩
       · exact ⟨hRrest y ⟨hyQ, h⟩ hy.2, h⟩
     obtain ⟨p, hpP, -⟩ := hPne
-    obtain ⟨C, hC, hCc, hzC, w, hwC, -, hw⟩ := bump hQ hQc (hP.union hR).isClosed.isOpen_compl
-      (fun h ↦ h (hPQ hpP).1 (Or.inl hpP)) hzQ hz
-    have hCE : C ⊆ H ∩ K := fun y hy ↦
-      closure_minimal rest (hH.inter hK).isClosed (hC hy).1
-    rcases not_not.1 hw with hw | hw
-    · exact hz (Or.inl (hPmax C (fun y hy ↦ ⟨(hC hy).2, (hCE hy).1⟩) hCc.isPreconnected
-        ⟨w, hwC, hw⟩ hzC))
-    · exact hz (Or.inr (hRmax C (fun y hy ↦ ⟨(hC hy).2, (hCE hy).2⟩) hCc.isPreconnected
-        ⟨w, hwC, hw⟩ hzC))
+    let A := Q ∩ (H ∩ K)
+    have hs : Q ∩ (P ∪ R)ᶜ ⊆ A := fun y hy ↦ ⟨hy.1, rest y hy⟩
+    have hzA := hs ⟨hzQ, hz⟩
+    obtain ⟨w, hwC, hw⟩ := hQc.isPreconnected.connectedComponentIn_sdiff_nonempty
+      (hQ.inter (hH.inter hK)) (hP.union hR).isClosed.isOpen_compl hs
+      (fun h ↦ h (hPQ hpP).1 (Or.inl hpP)) ⟨hzQ, hzA⟩
+    have hC := connectedComponentIn_subset A z
+    rcases not_not.mp hw with hw | hw
+    · exact hz (Or.inl (hPmax _ (fun _ hy ↦ ⟨(hC hy).1, (hC hy).2.1⟩)
+        isPreconnected_connectedComponentIn ⟨w, hwC, hw⟩ (mem_connectedComponentIn hzA)))
+    · exact hz (Or.inr (hRmax _ (fun _ hy ↦ ⟨(hC hy).1, (hC hy).2.2⟩)
+        isPreconnected_connectedComponentIn ⟨w, hwC, hw⟩ (mem_connectedComponentIn hzA)))
   have hQPR : Q = P ∪ R := cover.antisymm (union_subset (hPQ.trans inter_subset_left)
     (hRQ.trans inter_subset_left))
   obtain ⟨y, -, hyP, hyR⟩ := isPreconnected_closed_iff.1 hQc.isPreconnected P R hP.isClosed

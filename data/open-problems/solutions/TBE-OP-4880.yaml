@@ -1,0 +1,19 @@
+problem_id: TBE-OP-4880
+resolution: equivalent
+equivalent_to: TBE-OP-0095
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RealBoxNormal.fullyNormal_iff
+points_waived: true
+points: 0
+notes: >-
+  For Hausdorff spaces full normality and paracompactness coincide, by A. H. Stone's
+  theorem. Apply the library’s point-star refinement theorem in one direction. In the
+  other, the continuous injection into the ordinary product gives Hausdorffness. Thus
+  paracompactness gives normality and the open point-star refinement property. Evgenii
+  Pavlov's earlier proof of full normality under CH already contains this direction. The
+  points are waived because the equivalence is immediate from theorems in the library. The
+  ZFC paracompactness question remains open.

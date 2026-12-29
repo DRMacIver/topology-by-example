@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4502
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AlephOmega.of_gch
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  For each finite n, closed subsets of a linearly Lindelöf space admit countable subcovers
+  for open covers of size at most ℵₙ. Induct using the chain of partial unions. Under GCH
+  the closure of a piece of size ℵₙ in a Hausdorff space has size at most ℵₙ₊₂. At ℵ_ω this
+  yields a countable cover by closed Lindelöf spaces. Existence without GCH remains open.

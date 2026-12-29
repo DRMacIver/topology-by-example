@@ -1,0 +1,15 @@
+problem_id: TBE-OP-3752
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TranslatedGamma.not_finite_hereditary
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  The example for TBE-OP-3031 has single and therefore finite selection for countable Borel
+  ω-covers under CH. Its chosen subset fails finite selection even for countable open
+  ω-covers. The positive direction remains open here.

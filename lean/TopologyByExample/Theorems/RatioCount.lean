@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.RatioCover
 public import TopologyByExample.Theorems.BlockCount
+import TopologyByExample.Theorems.LocalHomeomorphTransfers
 
 /-!
 # Orbits of block words with bounded ratios
@@ -43,11 +44,7 @@ theorem t0 : T0Space (Space G) := by
     refine ⟨fun x y h ↦ Subtype.ext (Subtype.ext (funext fun n ↦ funext fun i ↦
       Option.ext fun g ↦ ?_))⟩
     exact h.mem_open_iff (open_slice n i g)
-  apply T0Space.of_open_cover
-  intro x
-  obtain ⟨y, rfl⟩ := quotient_covering.surjective x
-  obtain ⟨e, hy, he⟩ := quotient_covering.isCoveringMap.isLocalHomeomorph y
-  exact ⟨e.target, he.symm ▸ e.map_source hy, e.open_target, e.toHomeomorphSourceTarget.t0Space⟩
+  exact quotient_covering.isLocalHomeomorph.t0Space quotient_covering.surjective
 
 private theorem specializes_tail (x : Total G) :
     ∃ N, ∀ m ≥ N, project x ⤳ project (point m (1 : G)) := by

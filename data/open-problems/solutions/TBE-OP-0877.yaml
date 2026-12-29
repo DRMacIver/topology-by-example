@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0877
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MaskAction.op0877
+points: 180
+notes: >-
+  The usual rational group is countable, crowded, zero-dimensional and Hausdorff. For any
+  countable crowded zero-dimensional Hausdorff topological group, construct states indexed
+  by a tree, where child masks certify local constancy of parent masks. Translation is
+  jointly continuous on the certified states. Continuous real functions extend in value to
+  arbitrary admissible states by countable tests. Successive erasures and small translations
+  show that functions uniformly continuous along the action are constant. A compactification
+  would provide separating functions of that kind.

@@ -14,6 +14,7 @@ public import TopologyByExample.Theorems.Consolidated.Deep
 public import TopologyByExample.Theorems.Consolidated.GeneralLayer002
 public import TopologyByExample.Theorems.Consolidated.Sweep30
 public import TopologyByExample.Theorems.HomeomorphismGroupBoost
+import TopologyByExample.Theorems.ProductDeletion
 
 /-!
 # Consolidated module `TopologyByExample.OpenProblems.Resolved.FrontierMinedHomeomorphismsPart02`
@@ -22,6 +23,8 @@ Consolidated from 24 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The deletion arguments for the rigid square were revised by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 -- Source: TbeOp5109.lean
@@ -129,27 +132,6 @@ private theorem ptA_ne_ptB : ptA ≠ ptB := fun h ↦
 
 /-! ### 2. Connectedness of punctured `I × I` and `RigidSquare` -/
 
-private theorem preconnected_punctured_sq (p : I × I) : IsPreconnected ({p}ᶜ : Set (I × I)) := by
-  obtain ⟨a, ha⟩ : ∃ a : I, a ≠ p.1 := exists_ne p.1
-  obtain ⟨b, hb⟩ : ∃ b : I, b ≠ p.2 := exists_ne p.2
-  let col (x : I) : Set (I × I) := {x} ×ˢ univ
-  let row (y : I) : Set (I × I) := univ ×ˢ {y}
-  have hcol (x : I) : IsPreconnected (col x) := isPreconnected_singleton.prod isPreconnected_univ
-  have hrow (y : I) : IsPreconnected (row y) := isPreconnected_univ.prod isPreconnected_singleton
-  have hC {x : I} (hx : x ≠ p.1) : col x ⊆ ({p}ᶜ : Set (I × I)) := by
-    rintro z hz rfl
-    exact hx (mem_singleton_iff.1 hz.1).symm
-  have hR {y : I} (hy : y ≠ p.2) : row y ⊆ ({p}ᶜ : Set (I × I)) := by
-    rintro z hz rfl
-    exact hy (mem_singleton_iff.1 hz.2).symm
-  refine isPreconnected_of_forall (a, b) fun ⟨x, y⟩ hxy ↦ ?_
-  by_cases hx : x = p.1
-  · have hy : y ≠ p.2 := fun h ↦ hxy (Prod.ext hx h)
-    exact ⟨col a ∪ row y, union_subset (hC ha) (hR hy), Or.inl ⟨rfl, trivial⟩,
-      Or.inr ⟨trivial, rfl⟩, (hcol a).union (a, y) ⟨rfl, trivial⟩ ⟨trivial, rfl⟩ (hrow y)⟩
-  · exact ⟨row b ∪ col x, union_subset (hR hb) (hC hx), Or.inl ⟨trivial, rfl⟩,
-      Or.inr ⟨rfl, trivial⟩, (hrow b).union (x, b) ⟨trivial, rfl⟩ ⟨rfl, trivial⟩ (hcol x)⟩
-
 private theorem exists_ne_two_unitInterval (u v : I) : ∃ w : I, w ≠ u ∧ w ≠ v := by
   have hinf : (univ : Set I).Infinite := fun hfin ↦ by
     have : Finite I := Set.finite_univ_iff.1 hfin
@@ -158,321 +140,50 @@ private theorem exists_ne_two_unitInterval (u v : I) : ∃ w : I, w ≠ u ∧ w 
   exact ⟨w, fun h ↦ hw (Or.inl h), fun h ↦ hw (Or.inr h)⟩
 
 private theorem isPreconnected_square_compl_pair :
-    IsPreconnected ({baseA, baseB}ᶜ : Set (I × I)) := by
-  obtain ⟨x₀, hx₀A, hx₀B⟩ := exists_ne_two_unitInterval baseA.1 baseB.1
-  obtain ⟨y₀, hy₀A, hy₀B⟩ := exists_ne_two_unitInterval baseA.2 baseB.2
-  let col (x : I) : Set (I × I) := {x} ×ˢ univ
-  let row (y : I) : Set (I × I) := univ ×ˢ {y}
-  have hcol (x : I) : IsPreconnected (col x) := isPreconnected_singleton.prod isPreconnected_univ
-  have hrow (y : I) : IsPreconnected (row y) := isPreconnected_univ.prod isPreconnected_singleton
-  have hC {x : I} (hA : x ≠ baseA.1) (hB : x ≠ baseB.1) :
-      col x ⊆ ({baseA, baseB}ᶜ : Set (I × I)) := by
-    rintro z hz (rfl | rfl)
-    · exact hA (mem_singleton_iff.1 hz.1).symm
-    · exact hB (mem_singleton_iff.1 hz.1).symm
-  have hR {y : I} (hA : y ≠ baseA.2) (hB : y ≠ baseB.2) :
-      row y ⊆ ({baseA, baseB}ᶜ : Set (I × I)) := by
-    rintro z hz (rfl | rfl)
-    · exact hA (mem_singleton_iff.1 hz.2).symm
-    · exact hB (mem_singleton_iff.1 hz.2).symm
-  let spine : Set (I × I) := col x₀ ∪ row y₀
-  have hspine_sub : spine ⊆ ({baseA, baseB}ᶜ : Set (I × I)) :=
-    union_subset (hC hx₀A hx₀B) (hR hy₀A hy₀B)
-  have hspine_conn : IsPreconnected spine :=
-    (hcol x₀).union (x₀, y₀) ⟨rfl, trivial⟩ ⟨trivial, rfl⟩ (hrow y₀)
-  refine isPreconnected_of_forall (x₀, y₀) fun ⟨x, y⟩ hxy ↦ ?_
-  by_cases hx : x ≠ baseA.1 ∧ x ≠ baseB.1
-  · refine ⟨spine ∪ col x, union_subset hspine_sub (hC hx.1 hx.2), Or.inl (Or.inl ⟨rfl, trivial⟩),
-      Or.inr ⟨rfl, trivial⟩,
-      hspine_conn.union (x, y₀) (Or.inr ⟨trivial, rfl⟩) ⟨rfl, trivial⟩ (hcol x)⟩
-  · by_cases hy : y ≠ baseA.2 ∧ y ≠ baseB.2
-    · refine ⟨spine ∪ row y, union_subset hspine_sub (hR hy.1 hy.2),
-        Or.inl (Or.inl ⟨rfl, trivial⟩), Or.inr ⟨trivial, rfl⟩,
-        hspine_conn.union (x₀, y) (Or.inl ⟨rfl, trivial⟩) ⟨trivial, rfl⟩ (hrow y)⟩
-    · have hxyA : (x, y) ≠ baseA := fun h ↦ hxy (Or.inl h)
-      have hxyB : (x, y) ≠ baseB := fun h ↦ hxy (Or.inr h)
-      have hx12 : baseA.1 ≠ baseB.1 := by
-        intro heq
-        push Not at hx hy
-        rcases eq_or_ne x baseA.1 with h1 | h1
-        · rcases eq_or_ne y baseA.2 with h2 | h2
-          · exact hxyA (Prod.ext h1 h2)
-          · exact hxyB (Prod.ext (h1.trans heq) (hy h2))
-        · exact h1 ((hx h1).trans heq.symm)
-      have hy12 : baseA.2 ≠ baseB.2 := by
-        intro heq
-        push Not at hx hy
-        rcases eq_or_ne x baseA.1 with h1 | h1
-        · rcases eq_or_ne y baseA.2 with h2 | h2
-          · exact hxyA (Prod.ext h1 h2)
-          · exact h2 ((hy h2).trans heq.symm)
-        · rcases eq_or_ne y baseA.2 with h2 | h2
-          · exact hxyB (Prod.ext (hx h1) (h2.trans heq))
-          · exact hxyB (Prod.ext (hx h1) (hy h2))
-      let mid : I := ⟨((baseA.1 : ℝ) + (baseB.1 : ℝ)) / 2,
-        by linarith [baseA.1.property.1, baseB.1.property.1],
-        by linarith [baseA.1.property.2, baseB.1.property.2]⟩
-      have hmidA : mid ≠ baseA.1 := fun h ↦ hx12 (Subtype.ext (by
-        have := congrArg Subtype.val h; dsimp only [mid] at this; linarith))
-      have hmidB : mid ≠ baseB.1 := fun h ↦ hx12 (Subtype.ext (by
-        have := congrArg Subtype.val h; dsimp only [mid] at this; linarith))
-      let seg : Set I := uIcc x mid
-      have hseg_conn : IsPreconnected (seg ×ˢ ({y} : Set I)) :=
-        isPreconnected_uIcc.prod isPreconnected_singleton
-      have hseg_sub : seg ×ˢ ({y} : Set I) ⊆ ({baseA, baseB}ᶜ : Set (I × I)) := by
-        rintro ⟨t, u⟩ ⟨ht, hu⟩ (hEq | hEq)
-        · have hu' : u = y := mem_singleton_iff.1 hu
-          have hty : y = baseA.2 := hu'.symm.trans (congrArg Prod.snd hEq)
-          have htx : t = baseA.1 := congrArg Prod.fst hEq
-          have hxB : x = baseB.1 := by
-            push Not at hx
-            rcases eq_or_ne x baseA.1 with h1 | h1
-            · exact absurd (Prod.ext h1 hty) hxyA
-            · exact hx h1
-          change t ∈ uIcc x mid at ht
-          rw [htx, hxB] at ht
-          have ht1 : min (baseB.1 : ℝ) (mid : ℝ) ≤ (baseA.1 : ℝ) := ht.1
-          have ht2 : (baseA.1 : ℝ) ≤ max (baseB.1 : ℝ) (mid : ℝ) := ht.2
-          have hneR : (baseA.1 : ℝ) ≠ (baseB.1 : ℝ) := fun h ↦ hx12 (Subtype.ext h)
-          dsimp only [mid] at ht1 ht2
-          rcases lt_or_gt_of_ne hneR with hlt | hgt
-          · rw [min_eq_right (by linarith)] at ht1; linarith
-          · rw [max_eq_right (by linarith)] at ht2; linarith
-        · have hu' : u = y := mem_singleton_iff.1 hu
-          have hty : y = baseB.2 := hu'.symm.trans (congrArg Prod.snd hEq)
-          have htx : t = baseB.1 := congrArg Prod.fst hEq
-          have hxA : x = baseA.1 := by
-            push Not at hx
-            rcases eq_or_ne x baseA.1 with h1 | h1
-            · exact h1
-            · exact absurd (Prod.ext (hx h1) hty) hxyB
-          change t ∈ uIcc x mid at ht
-          rw [htx, hxA] at ht
-          have ht1 : min (baseA.1 : ℝ) (mid : ℝ) ≤ (baseB.1 : ℝ) := ht.1
-          have ht2 : (baseB.1 : ℝ) ≤ max (baseA.1 : ℝ) (mid : ℝ) := ht.2
-          have hneR : (baseA.1 : ℝ) ≠ (baseB.1 : ℝ) := fun h ↦ hx12 (Subtype.ext h)
-          dsimp only [mid] at ht1 ht2
-          rcases lt_or_gt_of_ne hneR with hlt | hgt
-          · rw [max_eq_right (by linarith)] at ht2; linarith
-          · rw [min_eq_right (by linarith)] at ht1; linarith
-      refine ⟨(spine ∪ col mid) ∪ (seg ×ˢ {y}),
-        union_subset (union_subset hspine_sub (hC hmidA hmidB)) hseg_sub,
-        Or.inl (Or.inl (Or.inl ⟨rfl, trivial⟩)),
-        Or.inr ⟨left_mem_uIcc, rfl⟩,
-        (hspine_conn.union (mid, y₀) (Or.inr ⟨trivial, rfl⟩)
-          (show (mid, y₀) ∈ col mid from ⟨rfl, trivial⟩) (hcol mid)).union
-          (mid, y) (Or.inr (show (mid, y) ∈ col mid from ⟨rfl, trivial⟩))
-          ⟨right_mem_uIcc, rfl⟩ hseg_conn⟩
-
-private theorem tri_succ' (k : ℕ) : tri (k + 1) = tri k + (k + 1) := by
-  unfold tri
-  have h1 : 2 ∣ k * (k + 1) := (Nat.even_mul_succ_self k).two_dvd
-  have h2 : 2 ∣ (k + 1) * (k + 1 + 1) := (Nat.even_mul_succ_self (k + 1)).two_dvd
-  have hmul : (k + 1) * (k + 1 + 1) = k * (k + 1) + 2 * (k + 1) := by ring
-  omega
-
-private theorem decodeTriAux_spec' (k n : ℕ) :
-    (decodeTriAux k n).2 < (decodeTriAux k n).1 + 1 ∧
-      tri (decodeTriAux k n).1 + (decodeTriAux k n).2 = tri k + n := by
-  induction n using Nat.strong_induction_on generalizing k with
-  | ind n ih =>
-    rw [decodeTriAux]
-    by_cases h : n < k + 1
-    · rw [ite_eq_left h]; exact ⟨h, rfl⟩
-    · rw [ite_eq_right h]
-      obtain ⟨h1, h2⟩ := ih (n - (k + 1)) (by omega) (k + 1)
-      refine ⟨h1, ?_⟩
-      rw [h2, tri_succ']; omega
-
-private theorem branchOf_stemEdge' (n : ℕ) : branchOf (stemEdge n) = Nat.pair 0 n := by
-  have hsub : stemEdge n - 1 = tri (Nat.pair 0 n) := by
-    unfold stemEdge childEdge; simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, add_zero,
-        add_tsub_cancel_left]
-  unfold branchOf
-  rw [hsub]
-  obtain ⟨h1, h2⟩ := decodeTriAux_spec' 0 (tri (Nat.pair 0 n))
-  have htri0 : tri 0 = 0 := rfl
-  rw [htri0, Nat.zero_add] at h2
-  have hmono : Monotone tri := monotone_nat_of_le_succ fun k ↦ by rw [tri_succ']; omega
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hle : tri ((decodeTriAux 0 (tri (Nat.pair 0 n))).1 + 1) ≤ tri (Nat.pair 0 n) := hmono hlt
-    rw [tri_succ'] at hle; omega
-  · have hle : tri (Nat.pair 0 n + 1) ≤ tri (decodeTriAux 0 (tri (Nat.pair 0 n))).1 := hmono hgt
-    rw [tri_succ'] at hle; omega
-
-private theorem stemEdge_ne_zero' (n : ℕ) : stemEdge n ≠ 0 := by
-  unfold stemEdge childEdge
-  omega
-
-private theorem parent_stemEdge' (n : ℕ) : parent (stemEdge n) = 0 := by
-  have hne := stemEdge_ne_zero' n
-  unfold parent
-  simp only [hne, ↓reduceIte, branchOf_stemEdge', branchParent, Nat.unpair_pair]
-
-private theorem stemEdge_injective' : Injective stemEdge := by
-  intro m n h
-  have h1 : branchOf (stemEdge m) = branchOf (stemEdge n) := congrArg branchOf h
-  rw [branchOf_stemEdge', branchOf_stemEdge'] at h1
-  have h2 := congrArg (fun k ↦ (Nat.unpair k).2) h1
-  simpa only [Nat.unpair_pair] using h2
+    IsPreconnected ({baseA, baseB}ᶜ : Set (I × I)) :=
+  isPreconnected_of_finite_compl_prod (by
+    rw [compl_compl]
+    exact (finite_singleton baseB).insert baseA)
 
 private theorem isPreconnected_compl_pair_RS : IsPreconnected ({ptA, ptB}ᶜ : Set RS) := by
-  have _ : PreconnectedSpace RS := RigidSquare.preconnectedSpace
-  have hBconn : IsPreconnected (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) :
-      Set RS) :=
-    isPreconnected_square_compl_pair.image _
-      RigidAttachment.isClosedEmbedding_baseIncl.continuous.continuousOn
-  have hBsub : (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆
-      ({ptA, ptB}ᶜ : Set RS) := by
-    rintro _ ⟨q, hq, rfl⟩ (hEq | hEq)
-    · exact hq (Or.inl (congrArg (fun x : RS ↦ x.val.1) hEq))
-    · exact hq (Or.inr (congrArg (fun x : RS ↦ x.val.1) hEq))
-  have hfiber_contra : ∀ (U V : Set RS), IsOpen U → IsOpen V →
-      ({ptA, ptB}ᶜ : Set RS) ⊆ U ∪ V → Disjoint ({ptA, ptB}ᶜ ∩ U) ({ptA, ptB}ᶜ ∩ V) →
-      (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆ U →
-      ∀ x ∈ ({ptA, ptB}ᶜ : Set RS) ∩ V, False := by
-    intro U V hUo hVo hcov hdisj hBU x ⟨hxab, hxV⟩
-    have hx_not_base : x.val.2 ≠ 0 := by
-      intro h0
-      have hxB : x ∈ (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) := by
-        refine ⟨x.val.1, ?_, Subtype.ext (Prod.ext rfl h0.symm)⟩
-        rintro (h1 | h1)
-        · exact hxab (Or.inl (Subtype.ext (Prod.ext h1 h0)))
-        · exact hxab (Or.inr (Subtype.ext (Prod.ext h1 h0)))
-      exact Set.disjoint_left.1 hdisj ⟨hxab, hBU hxB⟩ ⟨hxab, hxV⟩
-    obtain ⟨n, hxn1, _⟩ : ∃ n : ℕ, x.val.1 = squareDenseSeq n ∧ IsSubtreePoint n x.val.2 :=
-      x.property.resolve_left hx_not_base
-    let Fn : Set RS := {y : RS | y.val.1 = squareDenseSeq n}
-    have hFn_cl : IsClosed Fn :=
-      isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
-    have hFn_ab : Fn ⊆ ({ptA, ptB}ᶜ : Set RS) := by
-      rintro y hy (rfl | rfl)
-      · exact baseA_notMem ⟨n, hy.symm⟩
-      · exact baseB_notMem ⟨n, hy.symm⟩
-    have hbase_mem_Fn : RigidAttachment.baseIncl (squareDenseSeq n) ∈ Fn := rfl
-    have hbase_mem_U : RigidAttachment.baseIncl (squareDenseSeq n) ∈ U := by
-      apply hBU
-      refine ⟨squareDenseSeq n, ?_, rfl⟩
-      rintro (h1 | h1)
-      · exact baseA_notMem ⟨n, h1⟩
-      · exact baseB_notMem ⟨n, h1⟩
-    let Wn : Set RS := Fn ∩ V
-    have hWn_cl : IsClosed Wn := by
-      have heq : Wn = Fn ∩ Uᶜ := by
-        ext y
-        simp only [Wn, mem_inter_iff, mem_compl_iff]
-        constructor
-        · rintro ⟨hyF, hyV⟩
-          exact ⟨hyF, fun hyU ↦ Set.disjoint_left.1 hdisj ⟨hFn_ab hyF, hyU⟩ ⟨hFn_ab hyF, hyV⟩⟩
-        · rintro ⟨hyF, hyU⟩
-          exact ⟨hyF, (hcov (hFn_ab hyF)).resolve_left hyU⟩
-      rw [heq]
-      exact hFn_cl.inter hUo.isClosed_compl
-    have hWn_op : IsOpen Wn := by
-      refine isOpen_iff_mem_nhds.2 fun y ⟨hy1, hyV⟩ ↦ ?_
-      have hy2_ne : y.val.2 ≠ 0 := by
-        intro h0
-        have hyeq : y = RigidAttachment.baseIncl (squareDenseSeq n) :=
-          Subtype.ext (Prod.ext hy1 h0)
-        rw [hyeq] at hyV
-        exact Set.disjoint_left.1 hdisj ⟨hFn_ab hbase_mem_Fn, hbase_mem_U⟩
-          ⟨hFn_ab hbase_mem_Fn, hyV⟩
-      obtain ⟨m, hym1, hym2⟩ := y.property.resolve_left hy2_ne
-      have hpos_m : (0 : ℝ) < (y.val.2 (stemEdge m) : ℝ) := by
-        rcases hym2 with h0 | ⟨_, hpos, _⟩
-        · exact (hy2_ne h0).elim
-        · exact hpos
-      let Om : Set RS := {z : RS | (0 : ℝ) < (z.val.2 (stemEdge m) : ℝ)} ∩ V
-      have hOmo : IsOpen Om :=
-        (isOpen_lt continuous_const (continuous_subtypeVal.comp
-          ((continuous_apply (stemEdge m)).comp
-            (continuous_snd.comp continuous_subtypeVal)))).inter hVo
-      refine mem_nhds_iff.2 ⟨Om, ?_, hOmo, hpos_m, hyV⟩
-      rintro z ⟨hzpos, hzV⟩
-      change (0 : ℝ) < (z.val.2 (stemEdge m) : ℝ) at hzpos
-      refine ⟨?_, hzV⟩
-      have hz2_ne : z.val.2 ≠ 0 := fun h0 ↦ by rw [h0] at hzpos; simp only [Pi.zero_apply,
-          Icc.coe_zero, lt_self_iff_false] at hzpos
-      obtain ⟨k, hzk1, hzk2⟩ := z.property.resolve_left hz2_ne
-      rcases hzk2 with h0 | ⟨_, hpos_k, hd⟩
-      · exact (hz2_ne h0).elim
-      · have hkm : k = m := by
-          by_contra hne
-          have hse : stemEdge k ≠ stemEdge m := fun heq ↦ hne (stemEdge_injective' heq)
-          have hdisj_sib := hd.2.2 (stemEdge k) (stemEdge m) (stemEdge_ne_zero' k)
-            (stemEdge_ne_zero' m) hse ((parent_stemEdge' k).trans (parent_stemEdge' m).symm)
-          rw [unshift, Function.update_of_ne (stemEdge_ne_zero' k),
-            Function.update_of_ne (stemEdge_ne_zero' m)] at hdisj_sib
-          rcases hdisj_sib with h0 | h0 <;> linarith
-        change z.val.1 = squareDenseSeq n
-        rw [hzk1, hkm, ← hym1, hy1]
-    have hWn_clopen : IsClopen Wn := ⟨hWn_cl, hWn_op⟩
-    have hWn_ne : Wn ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨x, hxn1, hxV⟩
-    have hWn_univ : Wn = univ := (isClopen_iff.1 hWn_clopen).resolve_left hWn_ne
-    have hmem : RigidAttachment.baseIncl (squareDenseSeq n) ∈ Wn := hWn_univ ▸ mem_univ _
-    exact Set.disjoint_left.1 hdisj ⟨hFn_ab hbase_mem_Fn, hbase_mem_U⟩ ⟨hFn_ab hbase_mem_Fn, hmem.2⟩
-  intro U V hUo hVo hcov hUne hVne
-  by_contra hdisj_emp
-  have hdisj : Disjoint ({ptA, ptB}ᶜ ∩ U) ({ptA, ptB}ᶜ ∩ V) := by
-    rw [Set.disjoint_iff_inter_eq_empty]
-    ext z
-    simp only [mem_inter_iff, mem_empty_iff_false, iff_false]
-    rintro ⟨⟨hz, hzU⟩, ⟨_, hzV⟩⟩
-    exact hdisj_emp ⟨z, hz, hzU, hzV⟩
-  have hBU_or_BV :
-      (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆ U ∨
-      (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆ V := by
-    by_contra hnot
-    push Not at hnot
-    obtain ⟨a, haB, haU⟩ := not_subset.1 hnot.1
-    obtain ⟨b, hbB, hbV⟩ := not_subset.1 hnot.2
-    have haV : a ∈ V := (hcov (hBsub haB)).resolve_left haU
-    have hbU : b ∈ U := (hcov (hBsub hbB)).resolve_right hbV
-    obtain ⟨c, hcB, hcU, hcV⟩ := hBconn U V hUo hVo (hBsub.trans hcov) ⟨b, hbB, hbU⟩ ⟨a, haB, haV⟩
-    exact hdisj_emp ⟨c, hBsub hcB, hcU, hcV⟩
-  rcases hBU_or_BV with hBU | hBV
-  · obtain ⟨x, hx⟩ := hVne
-    exact hfiber_contra U V hUo hVo hcov hdisj hBU x hx
-  · obtain ⟨x, hx⟩ := hUne
-    exact hfiber_contra V U hVo hUo (union_comm U V ▸ hcov) hdisj.symm hBV x hx
+  -- Only attachment points can have more than one point over them.
+  have hfibre (x : RS) {p : I × I} (hp : p ∉ range squareDenseSeq) :
+      RigidAttachment.baseRetract x = p ↔ x = RigidAttachment.baseIncl p := by
+    constructor
+    · intro he
+      have h0 := x.property.resolve_right fun ⟨n, hn, _⟩ ↦ hp ⟨n, hn.symm.trans he⟩
+      exact Subtype.ext (Prod.ext he h0)
+    · rintro rfl
+      rfl
+  have heq : ({ptA, ptB}ᶜ : Set RS) =
+      RigidAttachment.baseRetract ⁻¹' ({baseA, baseB}ᶜ : Set (I × I)) := by
+    ext x
+    simp only [mem_compl_iff, mem_preimage, mem_insert_iff, mem_singleton_iff,
+      hfibre x baseA_notMem, hfibre x baseB_notMem, ptA, ptB]
+  rw [heq]
+  exact RigidAttachment.isPreconnected_preimage_baseRetract isPreconnected_square_compl_pair
 
 private theorem exists_preconnected_pair_avoiding (z : RS) (hzA : z ≠ ptA) (hzB : z ≠ ptB) :
     ∃ S : Set RS, IsPreconnected S ∧ ptA ∈ S ∧ ptB ∈ S ∧ z ∉ S := by
   by_cases hz0 : z.val.2 = 0
   · refine ⟨RigidAttachment.baseIncl '' ({z.val.1}ᶜ : Set (I × I)),
-      (preconnected_punctured_sq z.val.1).image _
+      (isPreconnected_compl_singleton_prod z.val.1).image _
         RigidAttachment.isClosedEmbedding_baseIncl.continuous.continuousOn, ?_, ?_, ?_⟩
     · refine ⟨baseA, fun h ↦ hzA (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · refine ⟨baseB, fun h ↦ hzB (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · rintro ⟨q, hq, hqz⟩
       exact hq (congrArg (fun w : RS ↦ w.val.1) hqz)
   · refine ⟨range (RigidAttachment.baseIncl (d := squareDenseSeq)),
-      isPreconnected_range RigidAttachment.isClosedEmbedding_baseIncl.continuous,
+      isPreconnected_range RigidAttachment.continuous_baseIncl,
       ⟨baseA, rfl⟩, ⟨baseB, rfl⟩, ?_⟩
     rintro ⟨q, hq⟩
     exact hz0 (congrArg (fun w : RS ↦ w.val.2) hq.symm)
 
 private theorem dense_compl_pair_RS : Dense ({ptA, ptB}ᶜ : Set RS) := by
-  have _ : PreconnectedSpace RS := RigidSquare.preconnectedSpace
   have _ : T2Space RS := RigidSquare.t2Space
-  rw [dense_iff_inter_open]
-  intro U hUo ⟨u, hu⟩
-  by_contra hemp
-  have hUsub : U ⊆ ({ptA, ptB} : Set RS) := by
-    intro x hx
-    by_contra hxnot
-    exact hemp ⟨x, hx, hxnot⟩
-  have hUfin : U.Finite := ((finite_singleton ptB).insert ptA).subset hUsub
-  have hUcl : IsClosed U := hUfin.isClosed
-  have hUuniv : U = univ :=
-    (isClopen_iff.1 ⟨hUcl, hUo⟩).resolve_left (Set.ne_empty_iff_nonempty.2 ⟨u, hu⟩)
-  obtain ⟨x₀, hx₀A, hx₀B⟩ := exists_ne_two_unitInterval baseA.1 baseB.1
-  have hmem : RigidAttachment.baseIncl (x₀, 0) ∈ ({ptA, ptB} : Set RS) :=
-    hUsub (hUuniv ▸ mem_univ _)
-  rcases hmem with h | h
-  · exact hx₀A (congrArg (fun w : RS ↦ w.val.1.1) h)
-  · exact hx₀B (congrArg (fun w : RS ↦ w.val.1.1) h)
+  have _ : PerfectSpace RS :=
+    hasIsolatedPoint_iff_not_perfectSpace.not_left.mp RigidSquare.not_hasIsolatedPoint
+  simpa only [compl_eq_univ_sdiff] using dense_univ.sdiff_finite ((finite_singleton ptB).insert ptA)
 
 /-! ### 3. The bi-infinite quotient chain `Chain` -/
 

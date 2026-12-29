@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Theorems.ExtensionTransfers
+import TopologyByExample.Theorems.SubmetrizableMaps
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -56,16 +57,8 @@ theorem uniqueLimits {f : X → Y} (hf : IsEmbedding f)
     ((hf.continuous.tendsto _).comp hb))⟩
 
 theorem submetrizable {f : X → Y} (hf : IsEmbedding f)
-    [h : SubmetrizableSpace Y] : SubmetrizableSpace X := by
-  have ht := h.exists_metrizable_le.choose_spec.1
-  have hm := h.exists_metrizable_le.choose_spec.2
-  refine ⟨h.exists_metrizable_le.choose.induced f,
-    hf.isInducing.eq_induced.le.trans (induced_mono ht),?_⟩
-  exact @IsEmbedding.metrizableSpace X Y (h.exists_metrizable_le.choose.induced f)
-    h.exists_metrizable_le.choose hm f
-    (@IsEmbedding.mk X Y (h.exists_metrizable_le.choose.induced f)
-      h.exists_metrizable_le.choose f
-      (@IsInducing.induced X Y h.exists_metrizable_le.choose f) hf.injective)
+    [h : SubmetrizableSpace Y] : SubmetrizableSpace X :=
+  SubmetrizableSpace.of_injection hf.continuous hf.injective
 
 theorem omega {e : X → Y} {r : Y → X} (he : Continuous e) (hr : Continuous r)
     (h : LeftInverse r e) (hb : ∀ S : Set Y, S.Countable → IsCompact (closure S)) :
@@ -161,14 +154,8 @@ theorem closedPoint [h : HasClosedPoint (ℕ → X)] : HasClosedPoint X := by
     exact ⟨fun h ↦ by simpa [f] using congrFun h 0,fun h ↦ by simp [f,h]⟩
   exact ⟨u 0,he ▸ hu.preimage hc⟩
 
-theorem submetrizable_iff : SubmetrizableSpace (ℕ → X) ↔ SubmetrizableSpace X := by
-  refine ⟨fun _ ↦ submetrizable isEmbedding_const_pi_nat,fun h ↦ ?_⟩
-  have ht := h.exists_metrizable_le.choose_spec.1
-  have hm := h.exists_metrizable_le.choose_spec.2
-  refine ⟨@Pi.topologicalSpace ℕ (fun _ ↦ X) (fun _ ↦ h.exists_metrizable_le.choose),?_,?_⟩
-  · exact iInf_mono fun _ ↦ induced_mono ht
-  let := h.exists_metrizable_le.choose
-  infer_instance
+theorem submetrizable_iff : SubmetrizableSpace (ℕ → X) ↔ SubmetrizableSpace X :=
+  ⟨fun _ ↦ submetrizable isEmbedding_const_pi_nat, fun h ↦ SubmetrizableSpace.pi fun _ ↦ h⟩
 
 end Power
 

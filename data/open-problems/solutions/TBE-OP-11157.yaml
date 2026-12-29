@@ -1,0 +1,13 @@
+problem_id: TBE-OP-11157
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGap.op11157
+points: 60
+notes: >-
+  An immediate consequence of TBE-OP-11156: its countable regular space is Fréchet–Urysohn,
+  hence sequential, and embeds in no Hausdorff sequential group. The wedge and part of the
+  obstruction are adapted from Evgenii Pavlov's proof for TBE-OP-11158.

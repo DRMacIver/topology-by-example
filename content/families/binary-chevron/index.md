@@ -79,6 +79,8 @@ Both topologies are [compact](values/compact.md),
 [totally disconnected](values/totally-disconnected.md).
 Prefix tests give a [Hausdorff](values/t2.md),
 [monotonically normal](values/monotonically-normal.md) space.
+Its [isolated nodes are dense](results/dense-isolated-criterion.md). When $I$ is infinite,
+either topology has the [Cantor set as a retract](results/cantor-retract.md).
 
 Single-bit tests leave the product topology on the
 [top level](results/top-level.md). With continuum many coordinates this

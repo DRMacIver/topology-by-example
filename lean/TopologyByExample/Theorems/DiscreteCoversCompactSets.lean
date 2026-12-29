@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.DeltaSetSpaceRank
 public import TopologyByExample.Theorems.DiscreteCovers
 public import TopologyByExample.Theorems.LocalProperties
 import TopologyByExample.Theorems.TightnessNetworkBounds
-import Mathlib.Data.Nat.Pairing
+import TopologyByExample.Theorems.DiscreteCoversDimension
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -75,35 +75,12 @@ theorem CompactSetsCountable.of_sigmaClosedDiscrete [SigmaClosedDiscreteSpace X]
   have hc := countable_iUnion fun n ↦ (hf n).countable
   rwa [← inter_iUnion, he, inter_univ] at hc
 
-/-- Colour a point by the size of its least neighbourhood and a number
-distinguishing it from the other points with the same least neighbourhood. -/
+/-- A locally finite space is σ-discrete, since its least neighbourhoods are finite. -/
 theorem SigmaDiscreteSpace.of_locallyFinite [h : LocallyFiniteSpace X] :
     SigmaDiscreteSpace X := by
-  classical
   have : AlexandrovDiscrete X := LocallyFiniteSpace.alexandrov
-  let U (x : X) := nhdsKer ({x} : Set X)
-  have hx (x : X) : x ∈ U x := subset_nhdsKer rfl
-  have hf (x : X) : (U x).Finite := by
-    obtain ⟨V, hv, hfin⟩ := h.out x
-    obtain ⟨W, hw, ho, hm⟩ := mem_nhds_iff.mp hv
-    exact hfin.subset fun y hy ↦ hw ((mem_nhdsKer_singleton.mp hy).mem_open ho hm)
-  have enum (S : Set X) : ∃ f : X → ℕ, S.Finite → InjOn f S := by
-    by_cases hs : S.Finite
-    · obtain ⟨f, hi⟩ := countable_iff_exists_injOn.mp hs.countable
-      exact ⟨f, fun _ ↦ hi⟩
-    exact ⟨fun _ ↦ 0, fun h ↦ (hs h).elim⟩
-  choose f hi using enum
-  let c (x : X) := Nat.pair (U x).ncard (f (U x) x)
-  refine ⟨fun n ↦ {x | c x = n}, eq_univ_of_forall fun x ↦ mem_iUnion.mpr ⟨c x, rfl⟩,
-    fun n ↦ isDiscrete_iff_forall_mem_exists_isOpen.mpr fun x hx' ↦
-      ⟨U x, isOpen_nhdsKer, Subset.antisymm ?_ (singleton_subset_iff.mpr ⟨hx x, hx'⟩)⟩⟩
-  rintro y ⟨hy, hy'⟩
-  have he : c y = c x := Eq.trans hy' (Eq.symm hx')
-  obtain ⟨hn, hnum⟩ := Nat.pair_eq_pair.mp he
-  have hs : U y ⊆ U x := fun _ hz ↦
-    (mem_nhdsKer_singleton.mp hz).mem_open isOpen_nhdsKer hy
-  have hu := eq_of_subset_of_ncard_le hs hn.ge (hf x)
-  rw [hu] at hnum
-  exact hi (U x) (hf x) hy (hx x) hnum
+  refine of_finite_nhdsKer fun x ↦ ?_
+  obtain ⟨V, hv, hfin⟩ := h.out x
+  exact hfin.subset fun _ hy ↦ (mem_nhdsKer_singleton.mp hy).pure_le_nhds hv
 
 end TopologyByExample

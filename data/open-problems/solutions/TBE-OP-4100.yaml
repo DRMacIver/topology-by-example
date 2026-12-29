@@ -1,0 +1,37 @@
+problem_id: TBE-OP-4100
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricCleavers.op4100
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+    points: 30
+    notes: >-
+      A cleavable space whose cardinality is not Ulam measurable is realcompact, a theorem of
+      Arhangel'skii recorded beside the question in the Encyclopedia of General Topology, b-7,
+      p. 54. Countable restrictions of a point in the closure of the evaluation image are
+      realised because the corresponding metric images are realcompact. The matching fibres
+      generate a countably complete filter. Cleaving each subset makes it an ultrafilter, so a
+      single point realises all coordinates. This applies in a universe without Grothendieck
+      universes; that reduction and its certificate are due to Deklan Webster.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MetricCleavers.not_op4100
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+    points: 30
+    notes: >-
+      On a set carrying a free countably complete ultrafilter, form a dense subspace of a Cantor
+      cube. An independent family supplies finite patterns. Each subset has a block eventually
+      recording its membership, which gives cleavability over Cantor space. The countable chain
+      condition makes the ultrafilter Cauchy for every compatible uniformity, yet the singleton
+      blocks preclude convergence. Consistency is relative to a supercompact cardinal, and the
+      passage from it to the ultrafilter is due to Deklan Webster.

@@ -7,6 +7,7 @@ module
 
 import Mathlib.Order.Filter.AtTopBot.Finset
 public import TopologyByExample.OpenProblems.HomeomorphismProfiles
+import TopologyByExample.OpenProblems.Resolved.Helpers.ContactColors
 public import TopologyByExample.Spaces.ConeDihedral.Properties
 public import TopologyByExample.Spaces.CosetTopologyGroup.Space
 public import TopologyByExample.Theorems.CompactOpenTranslates
@@ -16,6 +17,7 @@ public import TopologyByExample.Theorems.SquareCompactOpen
 public import TopologyByExample.Theorems.TorsionLocalOrbits
 public import TopologyByExample.Theorems.UltrafilterIncidenceActions
 public import TopologyByExample.Theorems.UltrafilterIncidenceConvergence
+import TopologyByExample.OpenProblems.Resolved.Helpers.IntegerPath
 import TopologyByExample.Spaces.ContactExtras
 import TopologyByExample.Spaces.ContactLimits
 import TopologyByExample.Spaces.SparseTwin011
@@ -31,6 +33,8 @@ Consolidated from 17 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The rules for the four contact colours were factored out by Codex (OpenAI's AI model) working
+under the direction of David R. MacIver.
 -/
 
 -- Source: AgyHomeo2Dinf.lean
@@ -75,86 +79,7 @@ open TopologyByExample.Spaces
 
 /-! ### Part 1: 4-color 2-way contact graph engine for countable group actions -/
 
-private def Legal (A : Finset (Fin 4)) : Prop :=
-  A.Nonempty ∧ ¬({0, 2} ⊆ A) ∧ ((1 : Fin 4) ∈ A ∨ A = {0} ∨ A = {2} ∨ A = {3})
-
-private def isContactSing (A : Finset (Fin 4)) : Prop :=
-  A = {0} ∨ A = {2}
-
-private def pick1 (A : Finset (Fin 4)) : Finset (Fin 4) :=
-  if A = {0} then {0}
-  else if A = {2} then {2}
-  else if A = {3} then {3}
-  else {1}
-
-private def meet2 (A B : Finset (Fin 4)) : Finset (Fin 4) :=
-  {1} ∪ (if A = {0} ∨ B = {0} then {0} else ∅) ∪
-        (if A = {2} ∨ B = {2} then {2} else ∅) ∪
-        (if A = {3} ∨ B = {3} then {3} else ∅)
-
-private theorem legal_sing0 : Legal {0} :=
-  ⟨⟨0, by decide⟩, by decide, Or.inr (Or.inl rfl)⟩
-
-private theorem legal_sing1 : Legal {1} :=
-  ⟨⟨1, by decide⟩, by decide, Or.inl (by decide)⟩
-
-private theorem legal_sing2 : Legal {2} :=
-  ⟨⟨2, by decide⟩, by decide, Or.inr (Or.inr (Or.inl rfl))⟩
-
-private theorem legal_sing3 : Legal {3} :=
-  ⟨⟨3, by decide⟩, by decide, Or.inr (Or.inr (Or.inr rfl))⟩
-
-private theorem pick1_legal (A : Finset (Fin 4)) : Legal (pick1 A) := by
-  unfold pick1
-  split_ifs
-  · exact legal_sing0
-  · exact legal_sing2
-  · exact legal_sing3
-  · exact legal_sing1
-
-private theorem pick1_subset {A : Finset (Fin 4)} (hA : Legal A) : pick1 A ⊆ A := by
-  unfold pick1
-  split_ifs with h0 h2 h3
-  · rw [h0]
-  · rw [h2]
-  · rw [h3]
-  · rcases hA.2.2 with h1 | rfl | rfl | rfl
-    · exact Finset.singleton_subset_iff.mpr h1
-    · exact (h0 rfl).elim
-    · exact (h2 rfl).elim
-    · exact (h3 rfl).elim
-
-private theorem zero_mem_pick1_iff (A : Finset (Fin 4)) : (0 : Fin 4) ∈ pick1 A ↔ A = {0} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem two_mem_pick1_iff (A : Finset (Fin 4)) : (2 : Fin 4) ∈ pick1 A ↔ A = {2} := by
-  unfold pick1; split_ifs <;> simp_all
-
-private theorem one_mem_meet2 (A B : Finset (Fin 4)) : (1 : Fin 4) ∈ meet2 A B := by
-  simp only [meet2, Fin.isValue, Finset.singleton_union, Finset.insert_union, Finset.union_assoc,
-      Finset.mem_insert, Finset.mem_union, true_or]
-
-private theorem not_isContactSing_meet2 (A B : Finset (Fin 4)) : ¬isContactSing (meet2 A B) := by
-  have h1 := one_mem_meet2 A B
-  rintro (h | h) <;> rw [h] at h1 <;> simp at h1
-
-private theorem zero_mem_meet2_iff (A B : Finset (Fin 4)) :
-    (0 : Fin 4) ∈ meet2 A B ↔ A = {0} ∨ B = {0} := by
-  unfold meet2; split_ifs <;> simp_all
-
-private theorem two_mem_meet2_iff (A B : Finset (Fin 4)) :
-    (2 : Fin 4) ∈ meet2 A B ↔ A = {2} ∨ B = {2} := by
-  unfold meet2; split_ifs <;> simp_all
-
-private theorem three_mem_meet2_iff (A B : Finset (Fin 4)) :
-    (3 : Fin 4) ∈ meet2 A B ↔ A = {3} ∨ B = {3} := by
-  unfold meet2; split_ifs <;> simp_all
-
-private theorem meet2_legal {A B : Finset (Fin 4)}
-    (hno : ¬((A = {0} ∨ B = {0}) ∧ (A = {2} ∨ B = {2}))) : Legal (meet2 A B) := by
-  refine ⟨⟨1, one_mem_meet2 A B⟩, fun hsub ↦ hno ?_, Or.inl (one_mem_meet2 A B)⟩
-  exact ⟨(zero_mem_meet2_iff A B).mp (hsub (by decide)),
-    (two_mem_meet2_iff A B).mp (hsub (by decide))⟩
+open TopologyByExample.OpenProblems.Solutions.ContactColors
 
 /-- Input data for the 2-way contact graph topology engine on a countable group action `G ↷ X`. -/
 private structure GraphActionData where
@@ -461,10 +386,7 @@ private theorem step_meet (H : GraphActionData) (st : H.State) {x y : H.X}
     rw [hval (t • z) (Finset.mem_image.mpr ⟨t, htT, rfl⟩), hnewVal_eq t htT]
 
 private def MatchDominates (c : H.X → Finset (Fin 4)) (z x : H.X) (T : Finset H.G) : Prop :=
-  ∀ u ∈ T, (1 : Fin 4) ∈ c (u • z) ∧
-    (c (u • x) = {0} → (0 : Fin 4) ∈ c (u • z)) ∧
-    (c (u • x) = {2} → (2 : Fin 4) ∈ c (u • z)) ∧
-    (c (u • x) = {3} → (3 : Fin 4) ∈ c (u • z))
+  ∀ u ∈ T, pick1 (c (u • x)) ⊆ c (u • z)
 
 private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T : Finset H.G)
     (hmatch : MatchDominates st.val z x T) :
@@ -475,8 +397,8 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
   classical
   let pre : Finset H.X := S.image (· • z) ∪ T.image (· • x)
   obtain ⟨st0, hext0, hpre, hval0⟩ := H.step_ensure st pre
-  have hmatch0 : MatchDominates st0.val z x T := by simpa only [MatchDominates, hval0,
-      Fin.isValue] using hmatch
+  have hmatch0 : MatchDominates st0.val z x T := by
+    simpa only [MatchDominates, hval0] using hmatch
   let U : Finset H.G := S ∪ T
   obtain ⟨w, hdisj, hnoE, hinj, hedge⟩ := H.avoid_pt st0.dom U
   let P : Finset H.X := U.image (· • w)
@@ -513,12 +435,12 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
     · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
       simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
       exact st0.compat _ _ htx (by simp [h0]) (by simp [h2]) (Or.inl (Or.inl h0))
-    · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
+    · simp only [h1T, ↓reduceIte] at h0
       simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
-      exact st0.compat _ _ htz ((hmatch0 u₁ h1T).2.1 h0) (by simp [h2]) (Or.inr (Or.inr h2))
+      exact st0.compat _ _ htz (hmatch0 u₁ h1T h0) (by simp [h2]) (Or.inr (Or.inr h2))
     · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
-      simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
-      exact st0.compat _ _ htz (by simp [h0]) ((hmatch0 u₂ h2T).2.2.1 h2) (Or.inl (Or.inl h0))
+      simp only [h2T, ↓reduceIte] at h2
+      exact st0.compat _ _ htz (by simp [h0]) (hmatch0 u₂ h2T h2) (Or.inl (Or.inl h0))
     · simp only [h1T, ↓reduceIte, zero_mem_pick1_iff] at h0
       simp only [h2T, ↓reduceIte, two_mem_pick1_iff] at h2
       exact st0.compat _ _ htz (by simp [h0]) (by simp [h2]) (Or.inl (Or.inl h0))
@@ -542,12 +464,7 @@ private theorem step_close (H : GraphActionData) (st : H.State) (z x : H.X) (S T
     rw [hsw]
     by_cases hsT : s ∈ T
     · simp only [hsT, ↓reduceIte]
-      unfold pick1
-      split_ifs with h0 h2 h3
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.1 h0)
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.2.1 h2)
-      · exact Finset.singleton_subset_iff.mpr ((hmatch0 s hsT).2.2.2 h3)
-      · exact Finset.singleton_subset_iff.mpr (hmatch0 s hsT).1
+      exact hmatch0 s hsT
     · simp only [hsT, ↓reduceIte]
       exact pick1_subset (st0.legal _)
   · have htx0 : t • x ∈ st0.dom :=
@@ -1327,16 +1244,10 @@ private theorem coarse_touch2_iff {x y : H.X} (hxy : x ≠ y) :
     obtain ⟨z, hz⟩ := P.meet_wit x y T hedge
     have hmatchX : MatchDominates P.c z x T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet2 _ _,
-        fun h0 ↦ (zero_mem_meet2_iff _ _).mpr (Or.inl h0),
-        fun h2 ↦ (two_mem_meet2_iff _ _).mpr (Or.inl h2),
-        fun h3 ↦ (three_mem_meet2_iff _ _).mpr (Or.inl h3)⟩
+      exact pick1_subset_meet2_left _ _
     have hmatchY : MatchDominates P.c z y T := fun u hu ↦ by
       rw [hz u hu]
-      exact ⟨one_mem_meet2 _ _,
-        fun h0 ↦ (zero_mem_meet2_iff _ _).mpr (Or.inr h0),
-        fun h2 ↦ (two_mem_meet2_iff _ _).mpr (Or.inr h2),
-        fun h3 ↦ (three_mem_meet2_iff _ _).mpr (Or.inr h3)⟩
+      exact pick1_subset_meet2_right _ _
     refine ⟨z, ?_, ?_⟩
     · rw [mem_closure_iff]
       intro W hW hzW
@@ -1821,87 +1732,20 @@ private theorem intEdge_smul (g : DInf) (x y : ℤ) :
 
 private theorem intEdge_connected (P : ℤ → Prop) (h : ∀ x y, intEdge x y → (P x ↔ P y)) :
     ∀ x y, P x ↔ P y := by
-  have hstep : ∀ x : ℤ, P x ↔ P (x + 1) := fun x ↦ h x (x + 1) (Or.inr (by omega))
-  have h0 : ∀ x : ℤ, P 0 ↔ P x := by
-    intro x
-    induction x using Int.induction_on with
-    | zero => rfl
-    | succ n ih => exact ih.trans (hstep n)
-    | pred n ih =>
-      have h2 : P (-(n : ℤ) - 1) ↔ P (-(n : ℤ)) := h _ _ (Or.inr (by omega))
-      exact ih.trans h2.symm
+  have h0 (n : ℤ) : P n = P 0 :=
+    IntegerPath.eq_apply_zero (g := P) (fun i ↦ propext (h _ _ (Or.inl (by omega)))) n
   intro x y
-  exact (h0 x).symm.trans (h0 y)
+  rw [h0 x, h0 y]
 
-private theorem intEdge_aut_pos (f : ℤ ≃ ℤ) (hf : ∀ x y, intEdge (f x) (f y) ↔ intEdge x y)
-    (h1 : f 1 = f 0 + 1) : ∀ x : ℤ, f x = x + f 0 := by
-  have hnat : ∀ n : ℕ, f n = (n : ℤ) + f 0 ∧ f ((n + 1 : ℕ) : ℤ) = ((n + 1 : ℕ) : ℤ) + f 0 := by
-    intro n
-    induction n with
-    | zero => exact ⟨by simp, by simp only [Nat.zero_add, Nat.cast_one]; omega⟩
-    | succ n ih =>
-      refine ⟨ih.2, ?_⟩
-      have hadj : intEdge (f ((n + 1 : ℕ) : ℤ)) (f ((n + 1 + 1 : ℕ) : ℤ)) :=
-        (hf ((n + 1 : ℕ) : ℤ) ((n + 1 + 1 : ℕ) : ℤ)).mpr (Or.inr (by omega))
-      rcases hadj with h | h
-      · exfalso
-        have heq : f ((n + 1 + 1 : ℕ) : ℤ) = f (n : ℤ) := by
-          have h1' := ih.1; have h2' := ih.2; omega
-        have := f.injective heq
-        omega
-      · have h2' := ih.2; omega
-  have hneg : ∀ n : ℕ, f (-(n : ℤ)) = -(n : ℤ) + f 0 ∧
-      f (-(n : ℤ) - 1) = -(n : ℤ) - 1 + f 0 := by
-    intro n
-    induction n with
-    | zero =>
-      refine ⟨by simp only [CharP.cast_eq_zero, neg_zero, zero_add], ?_⟩
-      have hadj : intEdge (f 0) (f (-1)) := (hf 0 (-1)).mpr (Or.inl (by omega))
-      rcases hadj with h | h
-      · simp only [Nat.cast_zero, neg_zero, zero_sub]; omega
-      · exfalso
-        have heq : f (-1) = f 1 := by omega
-        have := f.injective heq
-        omega
-    | succ n ih =>
-      have hsub : -((n + 1 : ℕ) : ℤ) = -(n : ℤ) - 1 := by omega
-      have hcurr : f (-((n + 1 : ℕ) : ℤ)) = -((n + 1 : ℕ) : ℤ) + f 0 := by
-        rw [hsub]; exact ih.2
-      refine ⟨hcurr, ?_⟩
-      have hadj : intEdge (f (-((n + 1 : ℕ) : ℤ))) (f (-((n + 1 : ℕ) : ℤ) - 1)) :=
-        (hf _ _).mpr (Or.inl (by omega))
-      rcases hadj with h | h
-      · omega
-      · exfalso
-        have heq : f (-((n + 1 : ℕ) : ℤ) - 1) = f (-(n : ℤ)) := by
-          have := ih.1; omega
-        have := f.injective heq
-        omega
-  intro x
-  cases x with
-  | ofNat n => exact (hnat n).1
-  | negSucc n =>
-    have h := (hneg n).2
-    have heq : Int.negSucc n = -(n : ℤ) - 1 := by omega
-    rw [heq]; exact h
-
-private theorem intEdge_aut (f : ℤ ≃ ℤ) (hf : ∀ x y, intEdge (f x) (f y) ↔ intEdge x y) :
-    ∃ g : DInf, ∀ x : ℤ, f x = g • x := by
-  have h01 : intEdge (f 0) (f 1) := (hf 0 1).mpr (Or.inr rfl)
-  rcases h01 with h1 | h1
-  · let g : ℤ ≃ ℤ := f.trans (Equiv.neg ℤ)
-    have hg : ∀ x y, intEdge (g x) (g y) ↔ intEdge x y := fun x y ↦ by
-      have : intEdge (-f x) (-f y) ↔ intEdge (f x) (f y) := by simp [intEdge]; omega
-      exact this.trans (hf x y)
-    have hg1 : g 1 = g 0 + 1 := by change -f 1 = -f 0 + 1; omega
-    have hall := intEdge_aut_pos g hg hg1
-    refine ⟨DInf.refl (f 0), fun x ↦ ?_⟩
-    have hx := hall x
-    change -f x = x + -f 0 at hx
-    rw [DInf.refl_smul]; omega
-  · refine ⟨DInf.trans (f 0), fun x ↦ ?_⟩
-    rw [DInf.trans_smul]
-    exact intEdge_aut_pos f hf (by omega) x
+private theorem intEdge_sign {f : ℤ → ℤ} (hf : Injective f) (h0 : f 0 = 0)
+    (h : ∀ n, intEdge (f n) (f (n + 1))) :
+    ∃ s : Bool, ∀ n, f n = if s then -n else n := by
+  have hstep (n) : |f (n + 1) - f n| = 1 := by
+    rw [abs_eq (by decide : (0 : ℤ) ≤ 1)]
+    rcases h n with h | h <;> omega
+  rcases IntegerPath.eq_self_or_neg hf h0 hstep with h | h
+  · exact ⟨false, h⟩
+  · exact ⟨true, h⟩
 
 private def DInfData : GraphActionData where
   G := DInf
@@ -2020,10 +1864,10 @@ private def DInfData : GraphActionData where
   KillIdx := Empty
   instCountKill := inferInstance
   Kills i _ := Empty.elim i
-  catch_all f hf _ hnot := by
-    obtain ⟨g, hg⟩ := intEdge_aut f hf
-    obtain ⟨x, hx⟩ := hnot g
-    exact (hx (hg x)).elim
+  catch_all f hf h0 hnot := by
+    obtain ⟨s, hs⟩ := intEdge_sign f.injective h0 fun n ↦ (hf n (n + 1)).mpr (Or.inr (by omega))
+    obtain ⟨x, hx⟩ := hnot ⟨s, 0⟩
+    exact (hx (by simpa only [DInf.smul_def, add_zero] using hs x)).elim
   kill_step i _ _ := Empty.elim i
 
 private theorem dinf_profile {τ : TopologicalSpace ℤ} {P : DInfData.Paint}
@@ -2295,69 +2139,22 @@ private theorem gridEdge_aut (f : (ℤ × ℤ) ≃ (ℤ × ℤ))
     · rintro ⟨he, r₁, r₂, hne, h1, h2, h3, h4⟩
       exact ⟨he, f r₁, f r₂, fun heq ↦ hne (f.injective heq),
         (hf _ _).mpr h1, (hf _ _).mpr h2, (hf _ _).mpr h3, (hf _ _).mpr h4⟩
-  have hsameY : ∀ y x₁ x₂, (f (x₁, y)).2 = (f (x₂, y)).2 := fun y ↦
-    intEdge_connected (fun x ↦ (f (x, y)).2 = (f (0, y)).2)
-      (fun a b hab ↦ by
-        have h := ((hhoriz (a, y) (b, y)).mpr ⟨rfl, hab⟩).1
-        rw [h]) |> fun h x₁ x₂ ↦ ((h x₁ 0).mpr rfl).trans ((h x₂ 0).mpr rfl).symm
-  have hsameX : ∀ x y₁ y₂, (f (x, y₁)).1 = (f (x, y₂)).1 := fun x ↦
-    intEdge_connected (fun y ↦ (f (x, y)).1 = (f (x, 0)).1)
-      (fun a b hab ↦ by
-        have h := ((hvert (x, a) (x, b)).mpr ⟨rfl, hab⟩).1
-        rw [h]) |> fun h y₁ y₂ ↦ ((h y₁ 0).mpr rfl).trans ((h y₂ 0).mpr rfl).symm
-  let fx : ℤ → ℤ := fun x ↦ (f (x, 0)).1
-  let fy : ℤ → ℤ := fun y ↦ (f (0, y)).2
-  have hsplit : ∀ p : ℤ × ℤ, f p = (fx p.1, fy p.2) := fun p ↦ by
-    ext
-    · exact hsameX p.1 p.2 0
-    · exact hsameY p.2 p.1 0
-  have hfx_inj : Function.Injective fx := fun x₁ x₂ h ↦ by
-    have : f (x₁, 0) = f (x₂, 0) := by rw [hsplit, hsplit, h]
-    exact congrArg Prod.fst (f.injective this)
-  have hfy_inj : Function.Injective fy := fun y₁ y₂ h ↦ by
-    have : f (0, y₁) = f (0, y₂) := by rw [hsplit, hsplit, h]
-    exact congrArg Prod.snd (f.injective this)
-  have hfx_surj : Function.Surjective fx := fun a ↦ by
-    obtain ⟨p, hp⟩ := f.surjective (a, 0)
-    refine ⟨p.1, ?_⟩
-    have := congrArg Prod.fst (hsplit p ▸ hp)
-    exact this
-  have hfy_surj : Function.Surjective fy := fun b ↦ by
-    obtain ⟨p, hp⟩ := f.surjective (0, b)
-    refine ⟨p.2, ?_⟩
-    have := congrArg Prod.snd (hsplit p ▸ hp)
-    exact this
-  let ex : ℤ ≃ ℤ := Equiv.ofBijective fx ⟨hfx_inj, hfx_surj⟩
-  let ey : ℤ ≃ ℤ := Equiv.ofBijective fy ⟨hfy_inj, hfy_surj⟩
-  have hex : ∀ a b, intEdge (ex a) (ex b) ↔ intEdge a b := fun a b ↦ by
-    have h := hhoriz (a, 0) (b, 0)
-    have hy : (f (a, 0)).2 = (f (b, 0)).2 := hsameY 0 a b
-    change intEdge (f (a, 0)).1 (f (b, 0)).1 ↔ intEdge a b
-    simpa only [hy, true_and] using h
-  have hey : ∀ a b, intEdge (ey a) (ey b) ↔ intEdge a b := fun a b ↦ by
-    have h := hvert (0, a) (0, b)
-    have hx : (f (0, a)).1 = (f (0, b)).1 := hsameX 0 a b
-    change intEdge (f (0, a)).2 (f (0, b)).2 ↔ intEdge a b
-    simpa only [hx, true_and] using h
-  obtain ⟨gx, hgx⟩ := intEdge_aut ex hex
-  obtain ⟨gy, hgy⟩ := intEdge_aut ey hey
-  have hx0 : gx.shift = 0 := by
-    have h := hgx 0
-    change (f (0, 0)).1 = (if gx.sgn then -0 else 0) + gx.shift at h
-    simp only [hf0, neg_zero, ite_self, zero_add] at h
-    exact h.symm
-  have hy0 : gy.shift = 0 := by
-    have h := hgy 0
-    change (f (0, 0)).2 = (if gy.sgn then -0 else 0) + gy.shift at h
-    simp only [hf0, neg_zero, ite_self, zero_add] at h
-    exact h.symm
-  refine ⟨gx.sgn, gy.sgn, fun p ↦ ?_⟩
-  rw [hsplit p]
-  have h1 := hgx p.1
-  have h2 := hgy p.2
-  change fx p.1 = (if gx.sgn then -p.1 else p.1) + gx.shift at h1
-  change fy p.2 = (if gy.sgn then -p.2 else p.2) + gy.shift at h2
-  rw [h1, h2, hx0, hy0, add_zero, add_zero]
+  have hsameY (x y : ℤ) : (f (x, y)).2 = (f (0, y)).2 :=
+    IntegerPath.eq_apply_zero (g := fun n ↦ (f (n, y)).2)
+      (fun n ↦ ((hhoriz (n + 1, y) (n, y)).mpr ⟨rfl, Or.inl (by omega)⟩).1) x
+  have hsameX (x y : ℤ) : (f (x, y)).1 = (f (x, 0)).1 :=
+    IntegerPath.eq_apply_zero (g := fun n ↦ (f (x, n)).1)
+      (fun n ↦ ((hvert (x, n + 1) (x, n)).mpr ⟨rfl, Or.inl (by omega)⟩).1) y
+  have hx : Injective (fun n ↦ (f (n, 0)).1) := fun a b h ↦
+    congrArg Prod.fst (f.injective (Prod.ext h ((hsameY a 0).trans (hsameY b 0).symm)))
+  have hy : Injective (fun n ↦ (f (0, n)).2) := fun a b h ↦
+    congrArg Prod.snd (f.injective (Prod.ext ((hsameX 0 a).trans (hsameX 0 b).symm) h))
+  obtain ⟨sx, hsx⟩ := intEdge_sign hx (congrArg Prod.fst hf0) fun n ↦
+    ((hhoriz (n, 0) (n + 1, 0)).mpr ⟨rfl, Or.inr (by omega)⟩).2
+  obtain ⟨sy, hsy⟩ := intEdge_sign hy (congrArg Prod.snd hf0) fun n ↦
+    ((hvert (0, n) (0, n + 1)).mpr ⟨rfl, Or.inr (by omega)⟩).2
+  exact ⟨sx, sy, fun p ↦ Prod.ext ((hsameX p.1 p.2).trans (hsx p.1))
+    ((hsameY p.1 p.2).trans (hsy p.2))⟩
 
 private theorem zdinf_far_point (D : Finset (ℤ × ℤ)) (T : Finset ZDInf) :
     let R : ℤ := (D.sup (fun d : ℤ × ℤ ↦ max d.1.natAbs d.2.natAbs) : ℕ) +

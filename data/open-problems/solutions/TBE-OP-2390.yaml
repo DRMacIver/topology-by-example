@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2390
+resolution: literature_resolution
+side: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfilePSequential.op2390
+points: 0
+points_waived: true
+notes: >-
+  Every Fréchet–Urysohn space is p-sequential for every free ultrafilter p, and every
+  p-sequential space has countable tightness. Both facts are recorded beside the question
+  (Open Problems in Topology, 1990, pp. 320–322) and were formalised by Evgenii Pavlov for
+  TBE-OP-2389. Deklan Webster’s Fréchet–Urysohn group for TBE-OP-0473 has a square of
+  uncountable tightness, so it is a counterexample for all p. The answer also follows from
+  Todorčević’s two Fréchet–Urysohn groups in ZFC whose product has uncountable tightness
+  (Some applications of S and L combinatorics, 1993), as stated by Shakhmatov in Recent
+  Progress in General Topology II, Theorem 6.6. The points are waived since this is a short
+  corollary of TBE-OP-0473.

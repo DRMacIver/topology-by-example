@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.PrivateExtension
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import Mathlib.Topology.Connected.LocallyPathConnected
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Connected sets in the private extension
@@ -28,25 +29,12 @@ namespace TopologyByExample.PrivateExtension
 
 variable {X : Type*} [TopologicalSpace X]
 
-private theorem pre_expand {S : Set X} (hs : IsPreconnected S) : IsPreconnected (expand S) := by
-  intro U V hu hv hcov hU hV
-  by_contra h
-  have lift {P Q : Set (PrivateExtension X)} (hq : IsOpen Q) (hpq : expand S ⊆ P ∪ Q)
-      (hd : ¬ (expand S ∩ (P ∩ Q)).Nonempty) (hp : (expand S ∩ P).Nonempty) :
-      (S ∩ base ⁻¹' P).Nonempty := by
-    obtain ⟨z, hz, hzp⟩ := hp
-    exact ⟨proj z, hz, (hpq (show base (proj z) ∈ expand S from hz)).resolve_right
-      fun he ↦ hd ⟨z, hz, hzp, expand_subset hq he⟩⟩
-  have ha := lift hv hcov h hU
-  have hb := lift (P := V) hu (by rwa [union_comm])
-    (by rwa [inter_comm V U]) hV
-  obtain ⟨x, hx, hxU, hxV⟩ := hs _ _ hu.1 hv.1
-    (fun x hx ↦ hcov (show base x ∈ expand S from hx)) ha hb
-  exact h ⟨base x, hx, hxU, hxV⟩
+private theorem pre_expand {S : Set X} (hs : IsPreconnected S) : IsPreconnected (expand S) :=
+  isPreconnected_preimage_of_specializes embedding.continuous proj_base specializes_base hs
 
 private theorem attach {S : Set X} {z : PrivateExtension X} (hz : z ∈ expand S) :
     JoinedIn (expand S) z (base (proj z)) :=
-  (specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h).joinedIn hz hz
+  (specializes_base z).joinedIn hz hz
 
 private theorem path_expand {S : Set X} (hs : IsPathConnected S) : IsPathConnected (expand S) := by
   obtain ⟨x, hx, hj⟩ := hs
@@ -55,14 +43,9 @@ private theorem path_expand {S : Set X} (hs : IsPathConnected S) : IsPathConnect
   exact (h.mono (by rintro _ ⟨_, hy, rfl⟩; exact hy)).trans (attach hz).symm
 
 /-- Connectedness is preserved and reflected by the private extension. -/
-theorem connected_iff : PreconnectedSpace (PrivateExtension X) ↔ PreconnectedSpace X := by
-  constructor
-  · intro _
-    have he : proj '' (univ : Set (PrivateExtension X)) = univ :=
-      eq_univ_of_forall fun x ↦ ⟨base x, trivial, rfl⟩
-    exact ⟨he ▸ (isPreconnected_univ.image proj continuous_proj.continuousOn)⟩
-  intro _
-  exact ⟨pre_expand (isPreconnected_univ (α := X))⟩
+theorem connected_iff : PreconnectedSpace (PrivateExtension X) ↔ PreconnectedSpace X :=
+  ⟨fun _ ↦ proj_base.surjective.denseRange.preconnectedSpace continuous_proj,
+    fun _ ↦ ⟨pre_expand (isPreconnected_univ (α := X))⟩⟩
 
 /-- Path connectedness is preserved and reflected by the private extension. -/
 theorem pathConnected_iff : PathPreconnectedSpace (PrivateExtension X) ↔

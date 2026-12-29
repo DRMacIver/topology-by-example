@@ -137,13 +137,15 @@ their text is not reproduced.
   repaired for Mathlib API changes; upstream's `import Mathlib` replaced by specific imports; a few
   `private` declarations made public because public statements or exposed definitions use them;
   docstrings added where this repository's linters require them, the `@[simp]` attribute removed
-  from three lemmas that `simp` now proves, and three lemmas marked `@[nolint unusedArguments]`;
+  from three lemmas that `simp` now proves, and four lemmas marked `@[nolint unusedArguments]`;
   and, at the level of statements, only these changes of form: a set used as a predicate written
   `(· ∈ D)`, the subtype projection `.1` written `.val`, an unused `DecidableEq` instance argument
   dropped from two lemmas, two instance arguments made implicit in `Result`, and Mathlib's rename
   of `transfiniteIterate` to `supTransfiniteIterate` followed in one statement. The upstream files
   carry no per-file headers. The port was made by Claude (Anthropic's AI model) working under the
-  direction of Lucas Wiman; the upstream authors have not reviewed it.
+  direction of Lucas Wiman; the upstream authors have not reviewed it. A later generalisation
+  in `Spaces/SparseTwin015.lean` removes the unused torsion-freeness argument from
+  `boundedIndependent_insert_of_not_forbidden` and `bounded_deletion` in `FiniteCombinatorics`.
 - **The Lean 4 companion of V. de O. Rodrigues, *Determining the Rearrangement Number***
   (arXiv:2607.18726, a preprint; Copyright 2026 Vinicius de Oliveira Rodrigues, Apache-2.0;
   <https://github.com/vo-rodrigues/rr-equals-nonmeager-paper>, directory `lean/NonMRR/`, commit
@@ -151,7 +153,8 @@ their text is not reproduced.
   copied). Adapted: all 27 files of `lean/NonMRR/` as
   `lean/TopologyByExample/Theorems/RearrangementNumber/*.lean`. Their headers keep the original
   copyright holder and author and add the repository owner; each module docstring carries a
-  Provenance section. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
+  Provenance section. `OpenProblems/Resolved/CategoryEscape.lean` adapts two of these proofs
+  to the dual statement. Changes: ported from Lean 4.30.0 to this repository's pinned Lean and Mathlib
   and to the module system; namespace `NonMRR` renamed `TopologyByExample.RearrangementNumber`;
   deprecated Mathlib names updated (`continuous_subtypeVal`, `Set.mem_ofPred_eq`, `Set.ofPred_exists`,
   `ite_eq_left`, `ite_eq_right`, `dite_eq_left`, `dite_eq_right`, `ite_true`, `ite_false`); minor

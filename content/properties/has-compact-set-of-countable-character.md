@@ -25,3 +25,5 @@ suffices. In a [homogeneous space](../theorems/homogeneous-compact-countable-cha
 one such compact set gives [pointwise countable type](pointwise-countable-type.md)
 by moving it through any prescribed point. For a Hausdorff topological
 group the existence of such a compact set is called *featheredness*.
+The [words of finite sets](../spaces/finite-set-words/index.md) form a
+locally compact space with no such compact set.

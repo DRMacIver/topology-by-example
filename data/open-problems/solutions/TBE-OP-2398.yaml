@@ -1,0 +1,20 @@
+problem_id: TBE-OP-2398
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalCube.op2398_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  D. Dikranjan and D. Shakhmatov record in the source that such groups consistently exist.
+  In the construction of TBE-OP-0866 under CH, which uses Deklan Webster's GenericCube and
+  FinallyDense modules, require integrality only at one coordinate. The projection onto that
+  coordinate realises the reduced quotient as the additive integers. This is a countably
+  infinite group, so it cannot carry a countably compact Hausdorff group topology. In ZFC a
+  positive answer follows from J. T. Fraga and V. de O. Rodrigues, arXiv:2608.17317
+  (preprint), Theorem 1.1, applied to ℤ ⊕ ℚ^(𝔠). That case of their theorem is not
+  formalised here.

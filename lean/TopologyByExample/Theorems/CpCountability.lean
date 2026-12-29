@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CpTightness
 public import TopologyByExample.Theorems.Networks
-import Mathlib.Topology.MetricSpace.PiNat
+import TopologyByExample.Operators.CountablePower
 
 /-!
 # Countability properties for the pointwise topology
@@ -98,9 +98,6 @@ theorem firstCountable (hx : Countable X) (hy : FirstCountableTopology Y) :
 /-- With a countable domain metrizability passes from the target. -/
 theorem metrizable (hx : Countable X) (hy : MetrizableSpace Y) :
     MetrizableSpace (PointwiseFunctionSpace X Y) := by
-  let := Encodable.ofCountable X
-  let := TopologicalSpace.metrizableSpaceMetric Y
-  let := PiCountable.metricSpace (F := fun _ : X ↦ Y)
   exact isEmbedding_toFun.metrizableSpace
 
 /-- First countability detects countability of a Tychonoff domain when the target

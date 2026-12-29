@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.MillerAttachmentSpaces
 public import TopologyByExample.Theorems.DiamondScatteredProperties
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Diamond compactification attachment to Miller's biconnected set
@@ -192,52 +193,14 @@ theorem exists_subset_belowOf_of_isCompact (D : DiamondData) {K : Set (SpaceOf D
     exact lt_of_lt_of_le hpα (Finset.le_sup' id hαs)
 
 /-- The one-point compactification of `SpaceOf D` is separable. -/
-instance instSeparableSpaceOnePoint (D : DiamondData) : SeparableSpace (OnePoint (SpaceOf D)) := by
-  obtain ⟨E, hEc, hEd⟩ := TopologicalSpace.exists_countable_dense (SpaceOf D)
-  refine ⟨⟨insert OnePoint.infty ((OnePoint.some : SpaceOf D → OnePoint (SpaceOf D)) '' E),
-    (hEc.image _).insert _, ?_⟩⟩
-  refine dense_iff_inter_open.mpr fun U hUo ⟨x, hxU⟩ ↦ ?_
-  by_cases hinf : OnePoint.infty ∈ U
-  · exact ⟨OnePoint.infty, hinf, Or.inl rfl⟩
-  · obtain ⟨p, rfl⟩ := OnePoint.ne_infty_iff_exists.mp (fun h ↦ hinf (h ▸ hxU))
-    have hpre : IsOpen ((OnePoint.some : SpaceOf D → OnePoint (SpaceOf D)) ⁻¹' U) :=
-      hUo.preimage OnePoint.continuous_coe
-    obtain ⟨q, hqU, hqE⟩ := hEd.inter_open_nonempty _ hpre ⟨p, hxU⟩
-    exact ⟨OnePoint.some q, hqU, Or.inr ⟨q, hqE, rfl⟩⟩
+instance instSeparableSpaceOnePoint (D : DiamondData) : SeparableSpace (OnePoint (SpaceOf D)) :=
+  OnePointTransfers.separableSpace
 
 /-- The one-point compactification of `SpaceOf D` is totally disconnected. -/
 instance instTotallyDisconnectedSpaceOnePoint (D : DiamondData) :
     TotallyDisconnectedSpace (OnePoint (SpaceOf D)) := by
-  refine ⟨fun s _ hs x hx y hy ↦ ?_⟩
-  by_contra hxy
-  have hsep : ∀ (p : SpaceOf D) (z : OnePoint (SpaceOf D)),
-      OnePoint.some p ∈ s → z ∈ s → OnePoint.some p ≠ z → False := by
-    intro p z hpz hzs hne
-    obtain ⟨k, hk⟩ : ∃ k : ℕ, z ∉ (OnePoint.some : SpaceOf D → OnePoint (SpaceOf D)) ''
-        nhdSet D p k := by
-      cases z using OnePoint.rec with
-      | infty => exact ⟨0, OnePoint.infty_notMem_image_coe⟩
-      | coe q =>
-        have hpq : p ≠ q := fun h ↦ hne (congrArg OnePoint.some h)
-        obtain ⟨U, hUo, hpU, hqU⟩ := t1Space_iff_exists_open.mp inferInstance hpq
-        obtain ⟨k, -, hk⟩ := (nhds_hasBasis_nhdSet D p).mem_iff.mp (hUo.mem_nhds hpU)
-        refine ⟨k, fun h ↦ ?_⟩
-        obtain ⟨r, hrk, hrq⟩ := h
-        exact hqU (hk (OnePoint.coe_injective hrq ▸ hrk))
-    let U : Set (OnePoint (SpaceOf D)) :=
-      (OnePoint.some : SpaceOf D → OnePoint (SpaceOf D)) '' nhdSet D p k
-    have hUo : IsOpen U := OnePoint.isOpen_image_coe.mpr (isOpen_nhdSet D p k)
-    have hUc : IsClosed U :=
-      ((isCompact_nhdSet D p k).image OnePoint.continuous_coe).isClosed
-    obtain ⟨w, -, hwU, hwUc⟩ := hs U Uᶜ hUo hUc.isOpen_compl (fun w _ ↦ em (w ∈ U))
-      ⟨OnePoint.some p, hpz, ⟨p, mem_N D p k, rfl⟩⟩ ⟨z, hzs, hk⟩
-    exact hwUc hwU
-  cases x using OnePoint.rec with
-  | coe p => exact hsep p y hx hy hxy
-  | infty =>
-    cases y using OnePoint.rec with
-    | infty => exact hxy rfl
-    | coe q => exact hsep q OnePoint.infty hy hx (Ne.symm hxy)
+  have := OnePointTransfers.totallySeparatedSpace (Y := SpaceOf D)
+  infer_instance
 
 /-- The one-point compactification of `SpaceOf D` is completely normal. -/
 instance instCompletelyNormalSpaceOnePoint (D : DiamondData) :

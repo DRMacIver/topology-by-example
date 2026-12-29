@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4638
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ArensCopies.op4638
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 10
+notes: >-
+  Under CH a regular T₁ symmetrizable space failing first countability contains a closed copy
+  of Arens’ space. The countable power of the resulting closed copy of Arens’ space fails to
+  be sequential. This rules out symmetrizability of the power unless the original space is
+  first countable. C. Liu and Y. Tanaka record the CH case in Open Problems in Topology II
+  (2007), p. 31. The ZFC question remains open.

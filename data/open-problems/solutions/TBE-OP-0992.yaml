@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0992
+resolution: literature_resolution
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealCoding.coding
+forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+points: 30
+notes: >-
+  Take an upper cone of minimum cardinality κ in the ideal. Under GCH at most κ codes
+  suffice for unions of bounded subfamilies in an enumeration of type κ. For countable
+  cofinality use progressively longer initial segments and monotonicity of the moves. Store
+  the finite history of codes in the responses and cover increasingly many pieces of each
+  countable decomposition. This proves the known GCH case. The ZFC conjecture remains open.

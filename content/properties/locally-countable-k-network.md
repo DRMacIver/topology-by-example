@@ -1,6 +1,6 @@
 ---
 name: "Locally has a countable $k$-network"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.LocallyCountableKNetwork X
 lean_invariant: TopologyByExample.LocallyCountableKNetwork.invariant

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1558
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.VanDouwen.op1558
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a countable Boolean group is sequential and non-Fréchet. One array of generators
+  consists of closed discrete rows. Every neighbourhood of the identity includes a tail of
+  every sufficiently high row, giving a strict van Douwen network. Hrušák and Shibakov
+  (2023) note that the Invariant Ideal Axiom gives the negative answer. That half is not
+  yet formalised here.

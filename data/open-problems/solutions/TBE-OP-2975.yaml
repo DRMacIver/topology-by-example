@@ -1,0 +1,23 @@
+problem_id: TBE-OP-2975
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WatsonTychonoff.op2975
+points: 60
+notes: >-
+  A negative answer is known. M. G. Tkachenko, V. V. Tkachuk, R. G. Wilson and I. V.
+  Yaschenko, No submaximal topology on a countable set is T₁-complementary, Proc. Amer.
+  Math. Soc. 128 (2000), 287–297, show that van Douwen’s maximal topology on the rationals
+  has no T₁-complement. That topology is countable and regular (E. K. van Douwen,
+  Applications of maximal topologies, Topology Appl. 51 (1993), 125–139), hence Tychonoff.
+  Neither paper was read in full in the review. The Lean proof uses a different space.
+  Construct independent binary columns on the natural numbers. At cofinally many stages for
+  each set D and point x try to remove D from a new column and add x, preserving
+  independence. If D is discrete in the final topology, countably many columns already
+  isolate its members relatively, so the modification eventually succeeds. The resulting
+  countable crowded Tychonoff space has every discrete subset closed, and the obstruction
+  from TBE-OP-1298, which follows the paper of 2000, rules out a T₁-complement.

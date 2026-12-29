@@ -1,0 +1,19 @@
+problem_id: TBE-OP-0971
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MixedDowker.op0971
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  A. Bešlagić obtained a Dowker product of this kind from diamond in “A Dowker product”,
+  Trans. Amer. Math. Soc. 292 (1985), 519–530 (seen in abstract only). The proof here is a
+  two-colour construction. Diamond guesses countable sequences of unbounded relations, and
+  ladders on ω₁ are interleaved to meet them. Each factor is normal and countably
+  paracompact. The mixed product is normal, but a decreasing sequence of closed diagonal
+  levels with empty intersection shows that it is not countably paracompact. Existence in
+  ZFC is not settled here.

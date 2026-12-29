@@ -1,6 +1,6 @@
 ---
 name: "Locally has a countable network"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.LocallyCountableNetwork X
 lean_invariant: TopologyByExample.LocallyCountableNetwork.invariant

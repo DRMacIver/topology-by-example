@@ -1,0 +1,24 @@
+problem_id: TBE-OP-4282
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OscillatingGrid.op4282
+points: 60
+notes: >-
+  Require convergent grid sequences to visit both sides of their limit arbitrarily late.
+  This Gδ condition gives complete metrizability and makes strict interval constraints on
+  tails clopen. A countable clopen base gives strong zero-dimensionality, and a coordinate
+  gap separates distinct points by positive distance. Alternating roundings which splice in
+  a new limit make its level set depend continuously on that limit for the proximal
+  topology. A selector would give a section over the connected real line, but each
+  coordinate of a section would have to be constant. The grid of convergent sequences, its
+  coordinate gap, the continuity of the limit fibres and the section argument come from
+  Lucas Wiman’s solution of TBE-OP-4281; the oscillation condition, the clopen base and the
+  splicing are added here. The source, Question 1 of Costantini and Gutev, Recognizing
+  special metrics by topological properties of the “metric”-proximal hyperspace, Tsukuba J.
+  Math. 26 (2002) 145–169 (Problem 5.15 of Gutev’s survey), allows any compatible metric on
+  a completely metrizable space. The metric used here is not complete, and the case of a
+  complete metric is not addressed. No published answer was found in a brief search.

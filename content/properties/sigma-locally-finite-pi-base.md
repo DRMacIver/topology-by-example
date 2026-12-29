@@ -1,6 +1,6 @@
 ---
 name: 'Has a σ-locally finite $\pi$-base'
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.SigmaLocallyFinitePiBase X)
 lean_invariant: TopologyByExample.SigmaLocallyFinitePiBase.invariant
@@ -31,3 +31,5 @@ local finiteness forces each family $\mathcal B_n$ to be countable.
 The same decomposition permits a choice of points from the members
 of each family that relates the
 [Volterra and Baire properties](../theorems/volterra-sigma-locally-finite-pi-base-gdelta-points-imply-baire.md).
+A [first countable space with dense isolated points](../spaces/all-sequence-tips/index.md)
+can fail to have a σ-locally finite $\pi$-base.

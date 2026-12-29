@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.NyikosPart03
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Theorems.MillerConeBlowUp
+import TopologyByExample.Theorems.RefinementPullbacks
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -619,44 +620,6 @@ theorem not_hasDispersionPoint : ¬HasDispersionPoint (UltrafilterDoubleSpace U)
   have heq : (nat m₂ : UltrafilterDoubleSpace U) = nat m₁ := hSsub_sing hm₂ hm₁
   exact hm2ne (by cases heq; rfl)
 
-/-- Countable metacompactness passes to continuous retracts. -/
-private theorem countablyMetacompactSpace_of_retract {X Y : Type*}
-    [TopologicalSpace X] [TopologicalSpace Y] [CountablyMetacompactSpace X]
-    {r : X → Y} {i : Y → X} (hr : Continuous r) (hi : Continuous i) (hri : ∀ y, r (i y) = y) :
-    CountablyMetacompactSpace Y := by
-  classical
-  refine ⟨fun U hUc hUo hU ↦ ?_⟩
-  let U' : Set (Set X) := (fun s ↦ r ⁻¹' s) '' U
-  have hU'c : U'.Countable := hUc.image _
-  have hU'o : ∀ t ∈ U', IsOpen t := by
-    rintro _ ⟨s, hs, rfl⟩
-    exact (hUo s hs).preimage hr
-  have hU'cov : ⋃₀ U' = Set.univ := eq_univ_of_forall fun x ↦ by
-    obtain ⟨s, hs, hx⟩ := mem_sUnion.mp (hU ▸ mem_univ (r x))
-    exact mem_sUnion.mpr ⟨r ⁻¹' s, mem_image_of_mem _ hs, hx⟩
-  obtain ⟨V, hVo, hVcov, hVfin, hVref⟩ :=
-    CountablyMetacompactSpace.pointFinite_refinement U' hU'c hU'o hU'cov
-  let W : Set (Set Y) := (fun v ↦ i ⁻¹' v) '' V
-  refine ⟨W, ?_, ?_, ?_, ?_⟩
-  · rintro _ ⟨v, hv, rfl⟩
-    exact (hVo v hv).preimage hi
-  · apply eq_univ_of_forall
-    intro y
-    obtain ⟨v, hvV, hyv⟩ := mem_sUnion.mp (hVcov ▸ mem_univ (i y))
-    exact mem_sUnion.mpr ⟨i ⁻¹' v, mem_image_of_mem _ hvV, hyv⟩
-  · intro y
-    apply Finite.of_finite_image (f := Subtype.val) _ Subtype.val_injective.injOn
-    have hsub : Subtype.val '' {w : W | y ∈ (w : Set Y)} ⊆
-        (fun v : V ↦ i ⁻¹' (v : Set X)) '' {v : V | i y ∈ (v : Set X)} := by
-      rintro _ ⟨⟨w, ⟨v, hvV, rfl⟩⟩, hyw, rfl⟩
-      exact ⟨⟨v, hvV⟩, hyw, rfl⟩
-    exact ((hVfin (i y)).image _).subset hsub
-  · rintro _ ⟨v, hvV, rfl⟩
-    obtain ⟨_, ⟨u, huU, rfl⟩, hvu⟩ := hVref v hvV
-    refine ⟨u, huU, fun y hy ↦ ?_⟩
-    have := hvu hy
-    rwa [mem_preimage, hri y] at this
-
 /-- `UltrafilterDoubleSpace U` is not countably metacompact whenever `U` is not countably
 metacompact (since `U` is a continuous retract of the closed subspace `(range nat)ᶜ`). -/
 theorem not_countablyMetacompactSpace_of_not (h : ¬CountablyMetacompactSpace U) :
@@ -668,7 +631,7 @@ theorem not_countablyMetacompactSpace_of_not (h : ¬CountablyMetacompactSpace U)
     hcl.isClosedEmbedding_subtypeVal.countablyMetacompactSpace
   let sec : U → ComplNat U := fun u ↦ ⟨base u, by simp⟩
   have hsec : Continuous sec := isOpenEmbedding_base.continuous.subtype_mk _
-  exact h (countablyMetacompactSpace_of_retract continuous_projCompl hsec (fun _ ↦ rfl))
+  exact h (countablyMetacompactSpace_of_retract hsec continuous_projCompl (fun _ ↦ rfl))
 
 end Core
 

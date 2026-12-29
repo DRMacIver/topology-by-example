@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1562
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSlalom.op1562
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Under V = L, coanalytic induction (Vidnyánszky's principle, already in the library) gives
+  a projective Hausdorff topology and an ideal of sets of bounded width on disjoint finite
+  levels. Each countable collection in the ideal misses a converging selector modulo finite
+  sets. Each countable family of positive sets has positive intersections with the
+  complement of one neighbourhood. This refutes the Definable Ideal Axiom, also with the
+  usual Baire coding, so the implication holds vacuously. It says nothing about groups when
+  the axiom holds. Hrušák and Shibakov (Invariant Ideal Axiom and Definable Topology, 2026,
+  Example 21) give an analytic remotely sequential group that is not sequential, which
+  answers the source's question negatively.

@@ -1,0 +1,42 @@
+problem_id: TBE-OP-1709
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MCPSeparation.op1709
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.LeastUniverse.noUniverseConsistentWithZFC
+    points: 30
+    notes: >-
+      Prove the lower bound of Good and Knight (Proc. Amer. Math. Soc. 134 (2006), 591–597). In
+      a Hausdorff monotonically countably paracompact space a closed discrete set without a
+      pairwise disjoint open expansion gives a free countably complete ultrafilter, hence a
+      Grothendieck universe. The model with no such universe, certified by Deklan Webster, rules
+      out the requested example. Good and Knight also construct an example from two measurable
+      cardinals, which is not formalised here. Whether one measurable cardinal suffices is
+      TBE-OP-11171 and is not settled.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MCPGrid.op1709
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.SupercompactMeasurable.supercompactConsistent
+    points: 30
+    notes: >-
+      Good and Knight (Proc. Amer. Math. Soc. 134 (2006), 591–597) construct such a space from
+      two measurable cardinals, so the consistency was already known. The proof here starts from
+      a supercompact cardinal, a stronger hypothesis. Reflect a free countably complete
+      ultrafilter through a normal fine measure. Attach row and column points to a grid of
+      isolated crossings. Reflection prevents disjoint open expansions of all the end points,
+      while countable completeness makes the monotone expansion by incident crossings witness
+      monotone countable paracompactness. The sentence for a supercompact cardinal and its
+      certificate are by Deklan Webster. With the earlier lower bound this settles the plain
+      existence question, relative to a supercompact cardinal. The theorem from two measurable
+      cardinals is not formalised here, and TBE-OP-11171, which asks about a single measurable
+      cardinal, is not settled.

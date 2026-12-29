@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1378
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SorgenfreyExtension.op1378
+points: 60
+notes: >-
+  Extend the bounded transform of a continuous real function and consider the points where
+  the extension attains an endpoint. If countably many clopen sets missing the subspace fail
+  to cover those points, a closed set in the ordinary plane supports two alternating
+  families of unbounded values. A bounded function separating these families has an
+  extension that contradicts Baire category on the closed set. The clopen cover supplies the
+  correction needed to invert the bounded transform. Karlova (On C-embedded subspaces of the
+  Sorgenfrey plane, 2015) had shown that a C*-embedded subset is hereditarily Baire in the
+  ordinary plane and had settled subsets of the antidiagonal. Her Lemma 4.4 is close to the
+  closed-corner lemma used here.

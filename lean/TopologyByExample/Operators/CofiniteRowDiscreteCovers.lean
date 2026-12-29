@@ -32,12 +32,6 @@ namespace TopologyByExample.CofiniteRow
 
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Every nonempty open set meets the row. -/
-theorem dense_dot : Dense (range (dot : ℕ → CofiniteRow X)) := by
-  rintro (x | n)
-  · exact mem_closure_of_tendsto (tendsto_dot x) (.of_forall mem_range_self)
-  exact subset_closure (mem_range_self n)
-
 /-- Every member of the dense row is isolated. -/
 theorem denseIsolatedPoints : DenseIsolatedPoints (CofiniteRow X) :=
   dense_dot.mono (range_subset_iff.mpr fun n ↦ (clopen_dot n).isOpen)

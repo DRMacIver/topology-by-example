@@ -94,9 +94,7 @@ Each was checked against the repository on 2026-11-30.
   M* is path connected" (`results/closed-long-ray-quotient.md`). Fix in a prose pass, front matter untouched.
 - **Lemmas that could be rehomed** (left where they are at integration): `totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl`
   in `Spaces/KnasterKuratowskiFan.lean` (to `Theorems/Disconnectedness.lean`; it uses a fan lemma), `t25Space_of_exists_closure`
-  in `Spaces/ArensPlane.lean`, the general `AlexandroffDuplicate` in `Spaces/ConcentricCircles.lean` (or a
-  `Theorems/AlexandroffDuplicate.lean`, then update the `lean:` fields of the two concentric-circles results), and
-  the `DoubleArrow` lemmas in `Spaces/StrongParallelLine.lean` (to `Spaces/DoubleArrow.lean`).
+  in `Spaces/ArensPlane.lean`, and the `DoubleArrow` lemmas in `Spaces/StrongParallelLine.lean` (to `Spaces/DoubleArrow.lean`).
 - **The Alexandroff square's definition** explains in prose why its generating sets give the book's neighbourhoods;
   no Lean result backs that equivalence (the batch-3 summary flagged the paragraph for the content check). Confirm it
   is accurate, or prove the equivalence as a result.

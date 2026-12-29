@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1561
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileGroomed.op1561
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  In the countable Fréchet group of TBE-OP-1560 the invariant ideal of nowhere dense sets
+  defeats both alternatives under CH. Strong Fréchet selection eventually avoids every
+  member of any countable subfamily. In the other alternative the interiors of the closures
+  of the positive sets would form a countable local π-base. Taking differences gives a
+  countable local base in a topological group. This is the argument of M. Hrušák and A.
+  Shibakov, Invariant Ideal Axiom, Forum Math. Sigma 10 (2022), e29, Lemma 6 and Theorem 7.
+  The ideal is also tame and weakly closed, so CH already refutes the original axiom, and
+  this example does not test whether those two hypotheses can be dropped. Positive
+  consistency remains open.

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4076
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StarRefinement.op4076
+forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+points: 30
+notes: >-
+  In Model 7a the normal nonmetrizable Moore space over a Q-set, taken from Evgenii Pavlov's
+  solution of TBE-OP-0069, is separable. Stars in a development give perfect normality and
+  hence countable paracompactness. For any open cover take the stars of a countable dense
+  set and refine that countable cover locally finitely. This proves sr-paracompactness and
+  yields the negative direction, which the source records under MA and the failure of CH,
+  citing Tall (1969). The source asks for the positive direction, preferably without large
+  cardinals, and that is not formalised here. Burke (Proc. Amer. Math. Soc. 92 (1984))
+  proved that countably paracompact Moore spaces are metrizable under the product measure
+  extension axiom, and sr-paracompact Moore spaces are countably paracompact.

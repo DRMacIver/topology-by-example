@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.PrivateConvergence
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.SmallClasses
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Separation and compactness in private extensions
@@ -55,11 +56,9 @@ private theorem lift_separation {A B : Set (PrivateExtension X)}
   exact disjoint_left.mp hab (subset_closure hz) ht
 
 /-- Normality is preserved and reflected. -/
-theorem normal_iff : NormalSpace (PrivateExtension X) ↔ NormalSpace X := by
-  refine ⟨fun _ ↦ embedding.normalSpace, fun _ ↦ ⟨fun A B ha hb hd ↦ ?_⟩⟩
-  exact lift_separation (by rwa [ha.closure_eq]) (by rwa [hb.closure_eq])
-    (normal_separation (ha.preimage embedding.continuous) (hb.preimage embedding.continuous)
-      (hd.preimage base))
+theorem normal_iff : NormalSpace (PrivateExtension X) ↔ NormalSpace X :=
+  ⟨fun _ ↦ embedding.normalSpace,
+    fun _ ↦ normalSpace_of_specializes embedding.continuous continuous_proj specializes_base⟩
 
 /-- Complete normality is preserved and reflected. -/
 theorem completelyNormal_iff : CompletelyNormalSpace (PrivateExtension X) ↔

@@ -1,0 +1,20 @@
+problem_id: TBE-OP-0580
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.EntangledProduct.of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Use the split-interval counterexample under CH. Split the two intervals at disjoint
+  parts of an entangled sequence of reals. Neither compactum is metrizable. In a proposed
+  right-separated sequence thin to the same basic intervals and choices of sides.
+  Entanglement gives a later point on both required sides of an earlier one. Hence the
+  product is hereditarily Lindelöf and perfectly normal. The result is due to Todorčević
+  (1986), as recorded in Open Problems in Topology, p. 91. The proof uses Deklan Webster’s
+  entangled sequence and split intervals. Consistency of the universal assertion remains
+  open.

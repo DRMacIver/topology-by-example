@@ -85,17 +85,8 @@ theorem scattered_iff : ScatteredSpace (PrivateExtension X) ↔ ScatteredSpace X
   | leaf x i => exact open_leaf x i
 
 /-- An open cover of an expanded set covers it as soon as it covers the base. -/
-theorem compact_expand {S : Set X} (hc : IsCompact S) : IsCompact (expand S) := by
-  refine isCompact_iff_finite_subcover.mpr fun U ho hcov ↦ ?_
-  obtain ⟨F, hf⟩ := hc.elim_finite_subcover (fun i ↦ base ⁻¹' U i) (fun i ↦ (ho i).1)
-    (fun x hx ↦ by
-      obtain ⟨i, hi⟩ := mem_iUnion.mp (hcov (show base x ∈ expand S from hx))
-      exact mem_iUnion.mpr ⟨i, hi⟩)
-  refine ⟨F, Subset.trans ?_ (expand_subset (isOpen_biUnion fun i _ ↦ ho i))⟩
-  apply preimage_mono
-  intro x hx
-  obtain ⟨i, hi, h⟩ := mem_iUnion₂.mp (hf hx)
-  exact mem_iUnion₂.mpr ⟨i, hi, h⟩
+theorem compact_expand {S : Set X} (hc : IsCompact S) : IsCompact (expand S) :=
+  isProperMap_proj.isCompact_preimage hc
 
 /-- Compactness is preserved and reflected. -/
 theorem compact_iff : CompactSpace (PrivateExtension X) ↔ CompactSpace X := by

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1919
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.PointAction.not_op1919
+points: 60
+notes: >-
+  No. For a homogeneous compact space X, let H be its homeomorphism group without a topology,
+  and multiply X by the binary cube indexed by H. The group consists of pairs of an element of
+  H, acting on X and shifting the coordinates of the cube, and a translation of the cube. It
+  acts faithfully and transitively. The images of two fixed test points differ in exactly one
+  coordinate, which is the shift, so the shift is locally constant for pointwise convergence.
+  The translation is recovered continuously by evaluation at zero. Hence multiplication and
+  inversion are continuous for the pointwise topology. Take X to be the homogeneous row space
+  of TBE-OP-0021 with cellularity the successor of the continuum. A disjoint family of open
+  sets in X pulls back to the product.

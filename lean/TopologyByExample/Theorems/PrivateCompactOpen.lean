@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.PrivateAlex
 public import TopologyByExample.Theorems.HomeomorphismGroupProperties
 import TopologyByExample.Theorems.PrivateConvergence
-import all TopologyByExample.Theorems.PrivateGroup
+import TopologyByExample.Theorems.PrivateHomeomorph
 
 /-!
 # Compact-open group operations on private extensions
@@ -78,12 +78,10 @@ private theorem leaf_stabilizers :
       ∀ k : PrivateExtension X ≃ₜ PrivateExtension X, k a = a → z ⤳ k z := by
   rintro (x | ⟨x, i⟩)
   · refine ⟨leaf x false, open_leaf x false, fun k hk ↦ ?_⟩
-    have hl : leaf x false ⤳ base x :=
-      specializes_iff_forall_open.mpr fun _ ho hx ↦ ho.2 x hx false
-    have h := hl.map k.continuous
+    have h := (specializes_base (leaf x false)).map k.continuous
     rw [hk] at h
-    have hb := (h.map continuous_proj).map embedding.continuous
-    rwa [maps_base] at hb
+    rw [← base_restrict]
+    exact (h.map continuous_proj).map embedding.continuous
   · exact ⟨leaf x i, open_leaf x i, fun k hk ↦ by rw [hk]⟩
 
 /-- A private extension of any Alexandrov space has continuous compact-open

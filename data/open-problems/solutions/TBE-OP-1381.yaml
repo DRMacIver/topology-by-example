@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1381
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MobiRanks.op1381
+points: 60
+notes: >-
+  For the rank refinement in TBE-OP-1034, suppose there were a T₁ intermediate space. Its
+  σ-point-finite base gives, for each rank tail, an increasing sequence of open sets which
+  eventually contain each fibre over the tail. At each stage these sets are point-finite as
+  the tail varies. By compactness and Baire category, at one stage the open sets for
+  infinitely many distinct tails each contain whole fibres densely in a common open patch.
+  Reflect countably many bounds on ordinary open hulls at a limit rank. A point of this rank
+  can be chosen where all these open sets are dense on the same compact Hausdorff fibre.
+  Baire category there contradicts point-finiteness. TBE-OP-0802 supplies the four maps.

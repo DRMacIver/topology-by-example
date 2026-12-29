@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.IncidentTwinSeparators
-public import TopologyByExample.Theorems.MoreCompressions
+public import TopologyByExample.Theorems.SeparableCompressionMaps
 public import Mathlib.Algebra.Order.Group.MinMax
 
 /-!

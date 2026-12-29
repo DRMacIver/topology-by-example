@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3273
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalAction.op3273
+points: 60
+notes: >-
+  Megrelishvili’s Question 3.3 (Open Problems in Topology II, Ch. 43, p. 426), answered
+  affirmatively. Form the quotient of ℝ × X by diagonal rational translation. It is regular
+  and second countable, hence normal. Separate the images of ℝ × A and ℝ × B there by a
+  continuous function with values in [0, 1]. Maximising its pullback minus the absolute
+  value of the real coordinate gives a separator on X that is Lipschitz along the rational
+  orbits. Whether ℚ is a V-group (TBE-OP-0877) is not settled by this.

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.GridProperties
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # An extension by two isolated points over each original point
@@ -35,6 +36,10 @@ variable {X : Type*}
 /-- Forget the distinction between a point and its leaves. -/
 def proj : PrivateExtension X → X
   | base x | leaf x _ => x
+
+/-- The original copy is a section of the projection. -/
+theorem proj_base : Function.LeftInverse (proj : PrivateExtension X → X) base :=
+  fun _ ↦ rfl
 
 /-- Adjoin both leaves over each point of a set. -/
 def expand (S : Set X) : Set (PrivateExtension X) := proj ⁻¹' S
@@ -98,6 +103,19 @@ theorem expand_subset {U : Set (PrivateExtension X)} (ho : IsOpen U) :
   · exact h
   exact ho.2 y h i
 
+/-- Each point specializes to the original point in its fibre. -/
+theorem specializes_base (y : PrivateExtension X) : y ⤳ base (proj y) :=
+  specializes_iff_forall_open.mpr fun _ ho h ↦ expand_subset ho h
+
+/-- Continuous maps to a T₁ space factor through the projection. -/
+theorem factor_map {Y : Type*} [TopologicalSpace Y] [T1Space Y] {f : PrivateExtension X → Y}
+    (hf : Continuous f) : f ∘ base ∘ proj = f :=
+  funext fun z ↦ ((specializes_base z).map hf).eq.symm
+
+/-- The map forgetting the leaves is proper. -/
+theorem isProperMap_proj : IsProperMap (proj : PrivateExtension X → X) :=
+  isProperMap_of_specializes embedding.continuous continuous_proj proj_base specializes_base
+
 instance [T0Space X] : T0Space (PrivateExtension X) where
   t0 a b h := by
     cases a with
@@ -124,8 +142,7 @@ theorem not_hyperconnected [Nonempty X] : ¬ PreirreducibleSpace (PrivateExtensi
 theorem not_t1 [Nonempty X] : ¬ T1Space (PrivateExtension X) := by
   intro _
   obtain ⟨x⟩ := ‹Nonempty X›
-  have h : IsOpen ({leaf x true}ᶜ : Set (PrivateExtension X)) := isOpen_compl_singleton
-  exact h.2 x (by simp) true rfl
+  exact nomatch (specializes_base (leaf x true)).eq
 
 /-- Ultraconnectedness passes to the projection. -/
 theorem not_ultraconnected (h : ¬ UltraconnectedSpace X) :

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3915
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactCpImages.op3915
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Gerlits and Juhász (Comment. Math. Univ. Carolin. 19 (1978), 53–62) proved that compact
+  left-separated Hausdorff spaces are scattered and sequential, hence countably tight. Here
+  countable tightness is proved directly. In a compact left-separated space an uncountable
+  free sequence gives tail accumulation points at its countable initial segments. Pressing
+  down gives another free sequence bounded by an earlier point in the left-separating order.
+  Infinite descent rules this out. Thus the compactum is countably tight, and TBE-OP-0847
+  applies under CH. The ZFC question remains open.

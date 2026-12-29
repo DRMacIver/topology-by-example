@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4262
+resolution: proved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.RationalSection.proved
+points: 60
+notes: >-
+  Represent each rational as an eventually zero sequence of natural numbers and label these
+  rows injectively by natural numbers. Row zero is supported at zero. The last nonzero digit
+  in each subsequent row encodes its predecessor, and the position of that digit is bounded
+  by the predecessor’s label. Backward decoding gives uniqueness modulo finite changes.
+  Forward induction using finite prefixes gives closedness. In any specified open box the
+  last digits can be chosen to give arbitrarily large labels, so that every required prefix
+  after row zero fits. This gives density in the quotient.

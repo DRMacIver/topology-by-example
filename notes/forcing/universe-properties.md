@@ -221,8 +221,7 @@ Further implications link these to the first group.
 * If D holds, then [I is equivalent to CH](../../lean/TopologyByExample/OpenProblems/Resolved/MultiCatLayer045.lean),
   and so to BN.
 * Co implies L, N and K. L implies O, and K implies Hu.
-* [F and Hu together imply Hp](topological-models/pairs.md#the-bounding-number-in-f--hp).
-  Hence F and K together imply Hp.
+* [F implies Hp](topological-models/pairs.md#why-f-implies-hp).
 * The failure of Me implies the failure of Mp. Indeed Mp fails whenever
   $\mathfrak d\le\mathfrak r$, and in particular if $\mathfrak d=\aleph_1$,
   $\mathfrak b=\mathfrak d$ or $\operatorname{cov}(\mathcal M)=\mathfrak c$, by results of
@@ -346,7 +345,6 @@ entry says nothing about its conclusion, so it is only ever listed as related.
    $\mathfrak c<2^{\mathfrak s}$ is necessary.
 2. Fill the blanks of the table, after a literature check. Hp and F at the Cohen and random models are good
    places to begin.
-3. Prove in Lean that a partition of Cantor space into $\aleph_1$ closed sets gives one of $[0,1]$.
 
 `uv run python -m topology_by_example.universes check` compares the classification with the ledger.
 `table` prints the table above, `count` gives the number 101, and `coverage` checks the

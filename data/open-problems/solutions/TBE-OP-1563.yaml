@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1563
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileSlalom.op1563
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  The projective topology from TBE-OP-1562 refutes the Definable Ideal Axiom under V = L, so
+  the implication holds vacuously. This is an immediate consequence of the same theorem. It
+  says nothing about strongly groomed groups when the axiom holds. Hrušák and Shibakov
+  (Invariant Ideal Axiom and Definable Topology, 2026, Theorem 14) prove the conclusion
+  under large cardinals.

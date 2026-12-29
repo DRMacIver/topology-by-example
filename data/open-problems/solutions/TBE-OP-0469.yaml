@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0469
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.Rigidity.op0469
+points: 180
+notes: >-
+  The countable power of the Raĭkov complete minimal group constructed for TBE-OP-2001 is not
+  minimal, so arbitrary powers of complete minimal groups need not be minimal. The
+  construction encodes the sequence of actions from Deklan Webster's nonminimal product
+  (TBE-OP-0470) in a single group.

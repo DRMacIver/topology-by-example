@@ -1,6 +1,6 @@
 ---
 name: Strongly star-compact
-role: secondary
+role: main
 counted: false
 lean: (TopologyByExample.StarCover.StronglyStarCompact X)
 lean_invariant: TopologyByExample.StarCover.StronglyStarCompact.invariant

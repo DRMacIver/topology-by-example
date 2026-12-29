@@ -23,6 +23,10 @@ if any two disjoint cozero sets of $X$ have disjoint closures.
 
 F-spaces are defined through continuous real-valued functions: disjoint cozero sets must have disjoint closures. Every [basically disconnected](basically-disconnected.md) space is an F-space, and hence so is every [extremally disconnected](../theorems/extremally-disconnected-implies-f-space.md) one. The property limits convergence: a [functionally Hausdorff F-space is sequentially discrete](../theorems/functionally-hausdorff-f-space-implies-sequentially-discrete.md), so a metrizable F-space is [discrete](discrete.md).
 
+In a [core-compact F-space of countable tightness](../theorems/core-compact-f-space-countable-tightness-closed-cozeros.md)
+every cozero set is closed. The [rational interval levels over $\beta\mathbb N$](../spaces/rational-ultrafilter-levels/index.md)
+form a core-compact F-space with a proper dense cozero set.
+
 ## Conventions
 
 - Some authors also require an F-space to be

@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2958
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CharacterOne.disproved
+points: 60
+notes: >-
+  The countable discrete space is H-Lindelöf with raw character one. A Hausdorff extension
+  of character one must be discrete, so the complement of the nonempty image cannot be
+  dense. This does not address the convention of infinite character used in the follow-up
+  TBE-OP-11763.

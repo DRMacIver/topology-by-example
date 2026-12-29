@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4374
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SierpinskiPairs.op4374
+points: 60
+notes: >-
+  Collapse the closed point in each of uncountably many disjoint Sierpiński pairs to a
+  common point. The projection to the discrete index of the sum shows that its compact
+  subsets are finite, so singletons form a compact-countable k-network. This continuous
+  closed image is compact, and each of its uncountably many isolated points requires its own
+  singleton in any k-network. Neither space is T₁, while Lin and Zhang assume that all
+  spaces are Hausdorff. Their version is TBE-OP-11778.

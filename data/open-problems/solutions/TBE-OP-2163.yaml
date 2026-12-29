@@ -1,16 +1,33 @@
 problem_id: TBE-OP-2163
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.tsabanCpKappaFrechetCriticalCardinality_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  Half-award consistency resolution under CH (c = aleph_1): countable X <= R
-  makes Cp(X) first-countable (hence kappa-Frechet-Urysohn), while Cp([0, 1])
-  fails kappa-Frechet-Urysohn via an explicit open set U with 0 in cl(U) \ U
-  and the Baire Category Theorem on [0, 1], giving critical cardinality aleph_1 = b.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave6A.tsabanCpKappaFrechetCriticalCardinality_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Half-award consistency resolution under CH (c = aleph_1): countable X <= R
+      makes Cp(X) first-countable (hence kappa-Frechet-Urysohn), while Cp([0, 1])
+      fails kappa-Frechet-Urysohn via an explicit open set U with 0 in cl(U) \ U
+      and the Baire Category Theorem on [0, 1], giving critical cardinality aleph_1 = b.
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RandomSelection.not_op2163
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.RandomSelection.randomBoundsConsistent
+    points: 30
+    notes: >-
+      If |X| < cov(𝒩), the pointwise function space is κ-Fréchet. In each block of candidates
+      the large-error sets are pairwise disjoint. Thus each point forbids at most one index, and
+      the null covering bound allows a choice eventually avoiding every forbidden sequence. The
+      random model has 𝔟 = ℵ₁ < cov(𝒩) = 𝔠 = ℵ₂, separating the critical cardinal from 𝔟. The source asks for
+      the value of the critical cardinal, which this does not determine.

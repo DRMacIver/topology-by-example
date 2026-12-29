@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1985
+resolution: equivalent
+equivalent_to: TBE-OP-0994
+negated: true
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IntervalBorelLifting.op1985_iff_not_op0994
+points: 60
+notes: >-
+  A Borel lifting on the line restricts to the interval by redirecting points outside the
+  lifted interval to a fixed point of that representative. Conversely, translate the
+  interval lifting to each integer cell and paste the results using half-open cells. Thus
+  the two plain lifting questions ask for opposite conclusions. The proof uses Deklan
+  Webster's description of the Borel and null sets from the solution of TBE-OP-0994, and
+  Lucas Wiman's characterisation of Lebesgue null sets. The separate conditional versions,
+  TBE-OP-11166 under MA with ¬CH and TBE-OP-11165 under OCA, are not settled by this.

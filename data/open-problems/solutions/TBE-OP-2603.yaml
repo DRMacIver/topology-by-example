@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2603
+resolution: literature_resolution
+side: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SigmaSetDiagonal.op2603
+points: 60
+notes: >-
+  Code sequences of open sets in a second-countable space X by points of the Cantor set,
+  using a bit for each basis element and each term. Each bit can be read by an open subset
+  of the line. Given a continuous surjection f onto the line, let D consist of x belonging
+  to all open sets coded by f(x). This is Gδ. If D were a countable union of closed sets, a
+  code for their complements would have a preimage x, giving x ∈ D exactly when x ∉ D. This
+  rules out the requested σ-set in ZFC. This is a theorem of I. Recław, published by A. W.
+  Miller (Projective subsets of separable metric spaces, Ann. Pure Appl. Logic 50 (1990),
+  53–69; also Descriptive Set Theory and Forcing, Theorem 3.5): a second-countable space
+  mapping continuously onto the unit interval has Borel order ω₁. The proof here is a direct
+  diagonal argument for the σ-set case.

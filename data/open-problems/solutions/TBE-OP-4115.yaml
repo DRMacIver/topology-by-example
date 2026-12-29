@@ -1,0 +1,17 @@
+problem_id: TBE-OP-4115
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.WACPlank.op4115
+points: 60
+notes: >-
+  Delete the right edge except for its top point from (ω₁+1) × (ω₂+1). Countable sets have
+  compact closure in this Hausdorff space. Bounded strips witness the weak approximation
+  property away from the corner. If the corner is the only missing closure point, the
+  different cofinalities force approximation along the compact top edge. But no subset of ω₁
+  × ω₂ with compact closure in the space can approach the corner. For Hausdorff spaces
+  WAC-spaces are the k-spaces and AC-spaces are the k′-spaces, so this is a countably
+  compact k-space that is not a k′-space.

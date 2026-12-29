@@ -1,0 +1,18 @@
+problem_id: TBE-OP-1093
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LotsImages.op1093_of_ma
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under MA(ℵ₁) the conclusion holds even for Lindelöf linearly ordered spaces. A
+  nonmetrizable compact image would realize every binary pattern on ℵ₁ closed pairs. Finite
+  tests yield a family of order hulls, and MA supplies an uncountable true set containing
+  none of the infinite hulls. Convex patches of a realizing function force one such hull.
+  The binary patterns come from
+  the theorem of Deklan Webster and Evgenii Pavlov in CompactCpImages. The ZFC question remains open.

@@ -1,0 +1,26 @@
+problem_id: TBE-OP-1155
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteMasks.op1155_not_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH a countable Boolean graph group has all finite powers Fréchet–Urysohn, while its
+  countable power is not. The construction extends the character selection of TBE-OP-0679
+  and TBE-OP-0858. Protect sequences chosen in countable projections by thinning one
+  coordinate at a time while preserving the whole tuple. Requiring characters to vanish on N
+  further vectors hides at most 2^N unit vectors that could previously be told apart. Hence
+  every array using unboundedly many rows is detected infinitely often by one character
+  after a fixed finite shift. In the countable power the array of all shifts with row
+  markers has zero in its closure but admits no sequence converging to zero. The positive
+  statement is consistent by the literature. In the model of Hrušák and Ramos-García every
+  countable Fréchet group is metrizable. If all finite powers of G are Fréchet–Urysohn then
+  the countable power is countably tight, so the question reduces to countable subgroups of
+  G. See also M. Hrušák and A. Shibakov, Invariant Ideal Axiom (arXiv:2204.03079), Corollary
+  28. That side is not formalised here. The source also asks about countably compact G,
+  which this countable group does not address.

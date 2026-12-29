@@ -1,0 +1,18 @@
+problem_id: TBE-OP-3694
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LongRanked.op3694_of_ch
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 0
+points_waived: true
+notes: >-
+  Under CH the Jakovlev space of cardinality 𝔠⁺ from TBE-OP-2126 supplies the consequent
+  directly. Since the premise is not used, the points are waived. Abraham, Gorelic and
+  Juhász (On Jakovlev spaces, Israel J. Math. 152 (2006), 205–219) obtained such a space
+  from 𝔟 = 𝔠, as recorded in the survey of Juhász and Weiss in Open Problems in Topology II
+  (Proposition 2.1). The implication in ZFC is not settled here.

@@ -1,0 +1,21 @@
+problem_id: TBE-OP-2951
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TreeCharacter.op2951_of_axL
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  Under V = L take a tree of branches indexed by the subsets of ω₁ with countably many nodes
+  at each level. Use Boolean cubes on those nodes, identifying coordinates for branches
+  still equal at that level. The zero section is a copy of ω₁ in a regular Hausdorff
+  first-countable space. Each neighbourhood can exclude all markers on only finitely many
+  branches, so the character of this copy exceeds ℵ₁. This supplies the negative consistency
+  direction for the unconditional statement only. The original no-Kurepa-tree implication is
+  TBE-OP-11179. The consistency of large character is due to W. G. Fleissner (1977), who
+  used ◇⁺. The branch family is a theorem of Deklan Webster
+  (FanCofinalities.exists_tree_functions).

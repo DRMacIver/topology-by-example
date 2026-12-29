@@ -1,0 +1,21 @@
+problem_id: TBE-OP-3152
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.StrongInterval.op3152
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Yes under the continuum hypothesis. V. V. Tkachuk, Cp-theory in 2022, Questions and Answers
+  in General Topology 41 (2023), Problem 92, p. 127, https://doi.org/10.82665/qagt.41.2_75.
+  Testing complementary selections from a series of continuous functions shows that every zero
+  set of X is open, so X is a P-space. Compact families of countable subsets of ω₁ then show
+  that every union of ℵ₁ clopen sets is closed. Suppose x is not isolated. Under CH the
+  compact cover has ℵ₁ members, and for each one there is a clopen set avoiding x such that no
+  larger set avoiding x has its indicator in that member. The union of these clopen sets is
+  clopen and avoids x, so its indicator is a continuous function outside the whole cover, a
+  contradiction. The ZFC question remains open.
