@@ -55,7 +55,7 @@ private theorem map_cond (H : IsoPair V θ K₁ K₂ h)
   simpa only [cond, snd_pair, fst_pair] using he
 
 /-- Keep every promise in the countable set `W` which is compatible with `a`. -/
-private theorem exists_limit (ha : a ∈ I) (hW : W ∈ V) (hw : IsCountableIn V W) :
+theorem exists_limit (ha : a ∈ I) (hW : W ∈ V) (hw : IsCountableIn V W) :
     ∃ q ∈ conds V X I, ∀ p ∈ conds V X I, fst p ⊆ a → promises p ⊆ W →
       (∀ z ∈ promises p, Keeps I 𝒯 z a ∅) → S.poset.Le q p := by
   let Y := ZFSet.sep (fun z ↦ Keeps I 𝒯 z a ∅) (W ∩ base V I)
