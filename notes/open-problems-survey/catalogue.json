@@ -126075,7 +126075,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 17, p. 90",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Affirmative in ZFC by a convergent selection argument in the proximal game and successive thinning of sequences. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4351,
       "id": "TBE-OP-4357"
     },
@@ -126103,7 +126103,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 16, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Affirmative in ZFC by a convergent selection argument in the proximal game and successive thinning of sequences. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4352,
       "id": "TBE-OP-4358"
     },

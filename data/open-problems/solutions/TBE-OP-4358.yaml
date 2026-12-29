@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4358
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SemiProximal.op4358
+points: 60
+notes: >-
+  In the proximal game B alternates a target point with choices from prescribed sets
+  accumulating there. A losing play gives a convergent selection. Applying the game to each
+  finite subproduct gives the Fréchet–Urysohn property there. Thin the resulting rows one
+  coordinate at a time using selections indexed by row numbers and tail bounds. A diagonal
+  choice then converges in the whole product.
