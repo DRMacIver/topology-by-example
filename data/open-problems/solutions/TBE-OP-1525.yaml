@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1525
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UltraWords.op1525
+points: 60
+notes: >-
+  The precompact Boolean group of TBE-OP-1140 has no nontrivial convergent sequence. Its
+  principal evaluations lack any free ultrafilter limit in the group, although they have all
+  these limits in every countably compact group image. This rules out a closed embedding
+  into the stated product.

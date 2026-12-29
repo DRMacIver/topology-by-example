@@ -35605,8 +35605,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.2, p. 691",
-      "axioms_or_forcing_note": "Consistency with ZFC (Type C; the forward implication holds in ZFC).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "Refuted in ZFC. Closed embedding into such a product implies sequential completeness.",
+      "status_notes": "No. A precompact sequentially complete Boolean group need not embed as a closed subgroup of a product of countably compact groups.",
       "rank": 1140,
       "id": "TBE-OP-1140"
     },
@@ -46538,8 +46538,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.1 (abelian case), p. 690",
-      "axioms_or_forcing_note": "Consistency with ZFC (Type C).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "No. The precompact Boolean group from TBE-OP-1140 has no nontrivial convergent sequence and admits no such closed embedding.",
       "rank": 1525,
       "id": "TBE-OP-1525"
     },
@@ -46566,8 +46566,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 9, §9.12, Open Problem 9.12.1 (general case), p. 690",
-      "axioms_or_forcing_note": "Consistency with ZFC (Type C).",
-      "status_notes": "Open as of 2026.",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "No. The precompact Boolean group from TBE-OP-1140 has no nontrivial convergent sequence and admits no such closed embedding.",
       "rank": 1526,
       "id": "TBE-OP-1526"
     },
@@ -47019,8 +47019,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 29(i), p. 395",
-      "axioms_or_forcing_note": "ZFC open; every member of class S is precompact and sequentially complete.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Every member of class S is precompact and sequentially complete. The converse fails in ZFC.",
+      "status_notes": "No in ZFC, by the equivalence with TBE-OP-1140 and its Boolean counterexample.",
       "rank": 1542,
       "id": "TBE-OP-1542"
     },
