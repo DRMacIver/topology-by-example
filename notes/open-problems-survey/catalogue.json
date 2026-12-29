@@ -31404,8 +31404,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 5, p. 68",
-      "axioms_or_forcing_note": "ZFC problem; holds negatively for countably tight X (Gruenhage), open without countable tightness.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 5, p. 68).",
+      "axioms_or_forcing_note": "The ZFC example answers the question without countable tightness.",
+      "status_notes": "Yes in ZFC. The levels are compact spaces of families of real sequences with a common first disagreement coordinate.",
       "rank": 991,
       "id": "TBE-OP-0991"
     },
