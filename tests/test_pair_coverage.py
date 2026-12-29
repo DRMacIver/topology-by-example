@@ -171,7 +171,7 @@ def test_extra_recipes_require_joint_consistency_and_stay_out_of_zfc():
             constructions(c, theory, {'second': set()}, [expr], ('~a',))
 
 
-def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
+def test_nested_recipe_uses_theory_and_checks_arity_and_existence(monkeypatch):
     c = load_content(Path(__file__).parent / 'fixtures/content')
     c.theorems = {k: t for k, t in c.theorems.items() if t.kind == 'transfer'}
     for t in c.theorems.values():
@@ -182,7 +182,17 @@ def test_nested_recipe_uses_theory_and_checks_arity_and_existence():
     with closing(Theory(v, rules)) as theory:
         key = 'sum(one, sum(one, two))'
         expected = {('beta', True), ('alpha', False)}
-        assert expected <= constructions(c, theory, profiles, [key])[key]
+        ordinary = constructions(c, theory, profiles, [key])[key]
+        assert expected <= ordinary
+        # Force eviction while evaluating a nested expression. The same
+        # subexpression still occurs as an operand and as an output.
+        monkeypatch.setattr('topology_by_example.pair_coverage._COMPACT_CACHE_LIMIT', 0)
+        other = 'sum(one, two)'
+        compact = constructions(c, theory, profiles, [key, other], compact=True)
+        assert not theory.cache
+        assert isinstance(compact[key], tuple)
+        assert frozenset(compact[key]) == ordinary
+        assert frozenset(compact[other]) == constructions(c, theory, profiles, [other])[other]
         for bad in ['sum(one)', 'sum(one, unknown)', 'invalid(one)']:
             with pytest.raises(ValueError):
                 constructions(c, theory, profiles, [bad])

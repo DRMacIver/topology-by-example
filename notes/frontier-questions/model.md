@@ -104,10 +104,28 @@ The 18 inconsistent questions cannot pass the satisfiability test.
 The other 966 have 963 distinct closures, all excluded. The independent
 [CaDiCaL check](crosscheck.py) covers both the conflicts and the closures.
 
-The selection file `exclusions.json` adds the satisfiable catalogue
-targets to the pilot holdout. Of 5,507 distinct signed targets, 4,863
-are satisfiable with 4,639 distinct closures. No catalogue target
-contributes a training label.
+The file `exclusions.json` adds the satisfiable catalogue targets with
+two to six conditions to the pilot holdout. Of 5,507 distinct signed
+targets, 4,863 are satisfiable with 4,639 distinct closures. No catalogue
+target contributes a training label.
+
+The mining limit of six conditions suffices for exact matches. It
+does not suffice for implications. A longer question can imply a
+shorter one, and a few conditions can force many others. The `prepare`
+stage of [the search](search.sh) passes `--long-targets` to include
+the generated targets in `extra_pool.json` and the existence questions
+in `kb.json` with seven to fifteen conditions. The two sources give 998
+additional conjunctions. Of these, 936 are satisfiable with 929 distinct
+closures, eight already present among the shorter catalogue targets.
+
+This writes `extended-exclusions.json` with 6,523 distinct satisfiable
+closures across both groups and the pilots. The pinned shortlists and
+first width calculation still use their original inputs. For a selection
+including the longer targets, use `--holdout WORK/extended-exclusions.json`
+from selection through export and the validation draw. Pass
+`--long-targets` to [the independent check](crosscheck.py) to replay
+the additional exclusions, including both directions of implication
+when checking the unpacked archive with `--bundle`.
 
 We also exclude one-way implications. A construction for a stronger
 question would answer a weaker one. Conversely, a refutation of the
@@ -121,6 +139,80 @@ The `--holdout` argument accepts a JSON array to exclude equivalent
 conjunctions, or an object with an `incomparable_to` array to exclude
 implications in either direction. The release uses the latter throughout,
 including verification and replay from the archive.
+
+When comparing configurations with `tbe-frontier sweep`, pass the same
+`--holdout` file used for `select`. The sweep derives the excluded graph
+components once and applies them to every configuration. If a configuration
+already lists excluded components, they must agree with the supplied file.
+
+## Side conditions on constructions
+
+Some equivalences require nonempty arguments, but a separate Lean proof
+establishes the forward implication for every argument. The
+[exporter](../../src/topology_by_example/query_kb.py) records the conditions
+of each direction separately using
+[`clause_conditions`](../../src/topology_by_example/content.py).
+The [Rust index](../../rust/tbe-query-core/src/kb.rs) also requires the
+conditions on the whole theorem. This can miss consequences for inputs
+whose nonemptiness is unknown.
+
+The independent [joint image check](images.py) applies the conditions
+of each direction. It tests whether a single assignment of signs to
+the input properties admits all the requested images simultaneously.
+The images may have different signs. An assignment passing this test
+need not come from an actual topological space.
+
+## Checking diversity and later library changes
+
+The search uses `--no-any-1miss` so every profile witnessing a
+one-condition deletion explicitly contradicts the omitted condition.
+Keep both coverage checks in a replay. The initial filter
+`filter-mined --zero-compat-cov 340` requires every profile with at least
+340 known signs to contradict at least one condition explicitly. The
+selector's `--max-compat-cov 339` counts a profile as compatible only
+when its signs and the question extend to a model of the unconditional
+clauses. These tests can differ. A clause can rule out the conjunction
+even if the profile records none of the opposite signs. The independent
+release check repeats the stricter, explicit test.
+
+The frequency limits apply during selection, replacement and verification.
+The property, pair and triple limits count occurrences regardless of sign.
+The `--face-cap` limit counts signed lists left after removing one condition.
+For example, a cap of one prevents two questions from differing in only
+one condition, even when the two conditions occupy different positions.
+
+Two further limits control repetition.
+`--distinct-property-sets` permits at most one question per set of
+properties, ignoring signs. With `--max-near-jaccard-pct 90`, the
+intersection of any two sets of near witnesses can have at most 90% as
+many members as their union. This is an exact test. For each question
+take the profiles witnessing a one-condition deletion. If any of these
+profiles leave the omitted condition undecided, use just those profiles.
+Otherwise use all the deletion witnesses. In particular, the latter
+case applies to questions mined with `--no-any-1miss`.
+
+The [independent check](crosscheck.py) with `--bundle` recovers the sets
+of deletion witnesses from the pool and reports their maximum Jaccard
+similarity as an exact fraction. It also counts distinct property sets
+and bounds the number of questions that one example can answer positively.
+It groups the questions so that every pair in a group forces opposite
+signs of at least one property. A single space can therefore witness at most one
+question in each group. The number of groups is an upper bound and
+need not be optimal.
+
+To compare a release with another version of the library, build
+`tbe-frontier` in release mode and set `archive` to the tarball path.
+Use a fresh directory for the inputs.
+
+```sh
+bash notes/frontier-questions/search.sh work/frontier-comparison inputs
+uv run python notes/frontier-questions/crosscheck.py work/frontier-comparison --compare "$archive"
+```
+
+This maps properties by identifier and checks that their Lean expressions
+agree. It counts questions witnessed by a profile and questions ruled out
+by the unconditional clauses. It reports only totals. Other arguments
+may settle questions in the remaining group.
 
 ## Fitting on a separate set of attempts
 

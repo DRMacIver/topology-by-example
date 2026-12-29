@@ -65,6 +65,12 @@ pub struct SelectConfig {
     /// condition from each, whichever position it occupies (`0` = unlimited).
     #[serde(default)]
     pub face_cap: usize,
+    /// Allow only one question on each set of properties, irrespective of signs.
+    #[serde(default)]
+    pub distinct_property_sets: bool,
+    /// Inclusive percentage cap on the Jaccard similarity of any two near-witness sets.
+    #[serde(default)]
+    pub max_near_jaccard_pct: Option<u8>,
     pub tournament_k: usize,
     pub w_near: f64,
     pub w_cone: f64,
@@ -111,6 +117,8 @@ impl Default for SelectConfig {
             pair_cap: 0,
             triple_cap: 0,
             face_cap: 0,
+            distinct_property_sets: false,
+            max_near_jaccard_pct: None,
             tournament_k: 3,
             w_near: 1.0,
             w_cone: 1.0,
@@ -155,6 +163,8 @@ pub struct SelectionMetrics {
     pub comparable_pairs: usize,
     pub max_bucket: usize,
     pub prop_coverage: usize,
+    #[serde(default)]
+    pub property_set_count: usize,
     pub max_prop_freq: usize,
     pub max_pair_freq: usize,
     #[serde(default)]
@@ -229,14 +239,22 @@ fn signed_faces(lits: &[u16]) -> impl Iterator<Item = Vec<u16>> + '_ {
 /// Use the same limits during the tournament, backfill and final verification.
 /// Distinct near-witness sets can still share the same mining anchors.
 #[derive(Default)]
-struct Occupancy {
+struct Occupancy<'a> {
     bands: [FxHashMap<u32, usize>; 4],
     anchors: PropertyCounts,
     triples: FxHashMap<[u16; 3], usize>,
     faces: FxHashMap<Vec<u16>, usize>,
+    property_sets: FxHashSet<Vec<u16>>,
+    near_by_size: BTreeMap<usize, Vec<&'a [u32]>>,
 }
 
-impl Occupancy {
+fn property_set(lits: &[u16]) -> Vec<u16> {
+    let mut ids: Vec<_> = lits.iter().map(|l| l / 2).collect();
+    ids.sort_unstable();
+    ids
+}
+
+impl<'a> Occupancy<'a> {
     fn fits(&self, cfg: &SelectConfig, t: &ScreenedTriple, buckets: &[u32; 4]) -> bool {
         (cfg.bucket_cap == 0
             || self
@@ -251,9 +269,36 @@ impl Occupancy {
             && (cfg.face_cap == 0
                 || signed_faces(&t.lits)
                     .all(|key| self.faces.get(&key).copied().unwrap_or(0) < cfg.face_cap))
+            && (!cfg.distinct_property_sets || !self.property_sets.contains(&property_set(&t.lits)))
+            && cfg
+                .max_near_jaccard_pct
+                .is_none_or(|pct| self.near_fits(&t.narrow_near, pct as usize))
     }
 
-    fn add(&mut self, t: &ScreenedTriple, buckets: &[u32; 4]) {
+    fn near_fits(&self, near: &[u32], pct: usize) -> bool {
+        let m = near.len();
+        if m == 0 || pct == 100 {
+            return true;
+        }
+        // Jaccard is at most min(m,n)/max(m,n). Only visit lengths that
+        // can exceed the cap, then test the exact intersection of sorted sets.
+        for (&n, peers) in self.near_by_size.range((pct * m / 100 + 1)..) {
+            if 100 * m <= pct * n {
+                break;
+            }
+            // 100*i > pct*(m+n-i) iff the intersection i reaches this size.
+            let needed = pct * (m + n) / (100 + pct) + 1;
+            if peers
+                .iter()
+                .any(|other| intersection_at_least(near, other, needed))
+            {
+                return false;
+            }
+        }
+        true
+    }
+
+    fn add(&mut self, t: &'a ScreenedTriple, buckets: &[u32; 4]) {
         for (counts, &b) in self.bands.iter_mut().zip(buckets) {
             *counts.entry(b).or_default() += 1;
         }
@@ -264,6 +309,11 @@ impl Occupancy {
         for key in signed_faces(&t.lits) {
             *self.faces.entry(key).or_default() += 1;
         }
+        self.property_sets.insert(property_set(&t.lits));
+        self.near_by_size
+            .entry(t.narrow_near.len())
+            .or_default()
+            .push(&t.narrow_near);
     }
 }
 
@@ -453,6 +503,24 @@ fn comparable_to_any(dag: &ReachabilityDag, c: u32, used: &FxHashSet<u32>) -> bo
     used.contains(&c) || down.iter().chain(up).any(|v| used.contains(v))
 }
 
+fn intersection_at_least(mut a: &[u32], mut b: &[u32], mut needed: usize) -> bool {
+    while needed > 0 {
+        if a.len() < needed || b.len() < needed {
+            return false;
+        }
+        match a[0].cmp(&b[0]) {
+            std::cmp::Ordering::Less => a = &a[1..],
+            std::cmp::Ordering::Greater => b = &b[1..],
+            std::cmp::Ordering::Equal => {
+                needed -= 1;
+                a = &a[1..];
+                b = &b[1..];
+            }
+        }
+    }
+    true
+}
+
 fn near_jaccard(a: &[u32], b: &[u32]) -> f64 {
     if a.is_empty() && b.is_empty() {
         return 0.0;
@@ -528,6 +596,9 @@ fn check_inputs(
 type Scores = (Option<Vec<f64>>, Option<Vec<f64>>);
 
 fn load_scores_for_cfg(reserve: &ScreenedReserve, cfg: &SelectConfig) -> Result<Scores, String> {
+    if cfg.max_near_jaccard_pct.is_some_and(|p| p > 100) {
+        return Err("near-witness Jaccard cap must be between 0 and 100".into());
+    }
     if [
         cfg.w_near,
         cfg.w_cone,
@@ -673,6 +744,7 @@ pub fn compute_metrics(
         comparable_pairs,
         max_bucket,
         prop_coverage,
+        property_set_count: counts.property_sets.len(),
         max_prop_freq,
         max_pair_freq,
         max_triple_freq,
@@ -884,9 +956,9 @@ fn representatives(
 
 /// Select a diverse portfolio using an optional Dilworth maximum antichain,
 /// narrow near-witness cosine, upstream/downstream cone cosine, 1-miss/2-miss penalties, and 4x MinHash caps.
-pub fn select_portfolio(
+pub fn select_portfolio<'a>(
     pool: &BuiltPool,
-    reserve: &ScreenedReserve,
+    reserve: &'a ScreenedReserve,
     dag: &ReachabilityDag,
     cfg: &SelectConfig,
 ) -> Result<SelectedPortfolio, String> {
@@ -1005,7 +1077,7 @@ pub fn select_portfolio(
     };
 
     let commit =
-        |idx: usize, nw: &mut [f64], dw: &mut [f64], uw: &mut [f64], used: &mut Occupancy| {
+        |idx: usize, nw: &mut [f64], dw: &mut [f64], uw: &mut [f64], used: &mut Occupancy<'a>| {
             let t = &reserve.triples[idx];
             if cfg.w_near != 0.0 && !t.narrow_near.is_empty() {
                 let h = 1.0 / (t.narrow_near.len() as f64).sqrt();
@@ -1031,12 +1103,13 @@ pub fn select_portfolio(
         };
 
     let k = cfg.tournament_k.max(1);
-    let mut selected = Vec::with_capacity(cfg.target_n);
+    // Width measurements may request more questions than the reserve holds.
+    let mut selected = Vec::with_capacity(cfg.target_n.min(reserve.triples.len()));
     let mut deferred_tiers: Vec<Vec<usize>> = Vec::with_capacity(tier_candidates.len());
 
     for candidates in &tier_candidates {
         let mut deferred = Vec::new();
-        let mut batch = Vec::with_capacity(k);
+        let mut batch = Vec::with_capacity(k.min(candidates.len()));
         let mut off = 0usize;
 
         while selected.len() < cfg.target_n {
@@ -1342,6 +1415,10 @@ pub struct SweepRow {
     pub triple_cap: usize,
     #[serde(default)]
     pub face_cap: usize,
+    #[serde(default)]
+    pub distinct_property_sets: bool,
+    #[serde(default)]
+    pub max_near_jaccard_pct: Option<u8>,
     pub w_cone: f64,
     pub w_1miss: f64,
     #[serde(default)]
@@ -1375,6 +1452,8 @@ pub fn run_sweep(
                 pair_cap: cfg.pair_cap,
                 triple_cap: cfg.triple_cap,
                 face_cap: cfg.face_cap,
+                distinct_property_sets: cfg.distinct_property_sets,
+                max_near_jaccard_pct: cfg.max_near_jaccard_pct,
                 w_cone: cfg.w_cone,
                 w_1miss: cfg.w_1miss,
                 w_2miss: cfg.w_2miss,
@@ -1649,6 +1728,96 @@ mod tests {
             assert!(verify_portfolio(&pool, &reserve, &dag, &all)
                 .unwrap_err()
                 .contains("diversity cap exceeded"));
+        }
+    }
+
+    #[test]
+    fn large_width_requests_allocate_only_for_available_candidates() {
+        let (pool, reserve, dag) = dummy_pool_reserve_dag(3, &[0; 3], &[]);
+        let cfg = SelectConfig {
+            target_n: usize::MAX,
+            tournament_k: usize::MAX,
+            ..Default::default()
+        };
+        let result = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(result.items.len(), 3);
+    }
+
+    #[test]
+    fn sign_variants_share_a_property_set_even_across_tournaments() {
+        let (pool, mut reserve, mut dag) = dummy_pool_reserve_dag(3, &[0; 3], &[]);
+        reserve.triples[0].lits = vec![0, 2, 4];
+        reserve.triples[1].lits = vec![1, 3, 4];
+        reserve.triples[2].lits = vec![1, 3, 6];
+        dag.reserve_digest = reserve.digest();
+        let mut cfg = SelectConfig {
+            target_n: 3,
+            ..Default::default()
+        };
+        let mut all = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(all.items.len(), 3);
+        assert_eq!(all.metrics.property_set_count, 2);
+        all.config.distinct_property_sets = true;
+        assert!(verify_portfolio(&pool, &reserve, &dag, &all)
+            .unwrap_err()
+            .contains("diversity cap"));
+
+        cfg.distinct_property_sets = true;
+        for k in [1, 3] {
+            cfg.tournament_k = k;
+            let chosen = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+            assert_eq!(chosen.items.len(), 2);
+            assert_eq!(chosen.metrics.property_set_count, 2);
+        }
+    }
+
+    #[test]
+    fn exact_near_cap_matches_set_arithmetic_including_boundaries() {
+        let subsets: Vec<Vec<u32>> = (0..64)
+            .map(|mask| (0..6).filter(|i| mask & (1 << i) != 0).collect())
+            .collect();
+        for a in &subsets {
+            let mut counts = Occupancy::default();
+            counts.near_by_size.insert(a.len(), vec![a]);
+            for b in &subsets {
+                let common = a.iter().filter(|i| b.contains(i)).count();
+                let union = a.len() + b.len() - common;
+                for pct in [0, 1, 20, 33, 50, 66, 75, 80, 90, 95, 99, 100] {
+                    assert_eq!(
+                        counts.near_fits(b, pct),
+                        100 * common <= pct * union,
+                        "{a:?} {b:?} at {pct}%"
+                    );
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn near_cap_applies_to_selection_deferred_candidates_and_verification() {
+        let (pool, mut reserve, mut dag) = dummy_pool_reserve_dag(3, &[0; 3], &[]);
+        reserve.triples[0].narrow_near = vec![0, 1, 2, 3];
+        reserve.triples[1].narrow_near = vec![0, 1, 2];
+        reserve.triples[2].narrow_near = vec![2, 3, 4, 5];
+        dag.reserve_digest = reserve.digest();
+        let mut cfg = SelectConfig {
+            target_n: 3,
+            bucket_cap: 0,
+            max_near_jaccard_pct: Some(75),
+            ..Default::default()
+        };
+        let mut all = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+        assert_eq!(all.items.len(), 3);
+        all.config.max_near_jaccard_pct = Some(74);
+        assert!(verify_portfolio(&pool, &reserve, &dag, &all)
+            .unwrap_err()
+            .contains("diversity cap"));
+        cfg.max_near_jaccard_pct = Some(74);
+        for k in [1, 3] {
+            cfg.tournament_k = k;
+            let sel = select_portfolio(&pool, &reserve, &dag, &cfg).unwrap();
+            assert_eq!(sel.items.len(), 2);
+            assert!(sel.items.iter().any(|it| it.reserve_index == 2));
         }
     }
 

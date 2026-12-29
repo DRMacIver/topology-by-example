@@ -7,6 +7,11 @@
 #   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen
 #   balance-mine balance-rank balance-combine balance-sweep balance-shortlist balance-screen merge dag
 # Insert first-width after screen to check the first graph separately.
+# To compute all four shortlists with a single operator sweep, use
+#   inputs prepare mine rank combine wide-mine wide-rank wide-combine
+#   plus-mine plus-rank plus-combine balance-mine balance-rank balance-combine
+#   sweep-all shortlist wide-shortlist plus-shortlist balance-shortlist
+#   screen wide-screen plus-screen balance-screen merge dag
 set -euo pipefail
 
 work=${1:?usage: bash notes/frontier-questions/search.sh WORK STAGE...}
@@ -55,7 +60,9 @@ for stage in "$@"; do
             ;;
         prepare)
             (cd "$work" && sha256sum --check -) < "$here/inputs.sha256"
-            "$python" "$here/prepare.py" "$work"
+            # Keep the original exclusion file for the pinned shortlists.
+            # A separate file also covers targets beyond the mining limit.
+            "$python" "$here/prepare.py" "$work" --long-targets
             ;;
         mine)
             mkdir -p "$work/mined"
@@ -84,6 +91,31 @@ for stage in "$@"; do
             # Share the entire sweep across all arities. There is no pair limit here.
             "$bin" sweep-mined "${inputs[@]}" --mined "$work/combined.bin" \
                 --out-dir "$work/unhit"
+            ;;
+        sweep-all)
+            # The anchor lists are fixed. We can combine the inputs before
+            # any sweep, including when replaying just the first three.
+            extras=(wide plus)
+            if [[ -f "$work/balance.bin" ]]; then
+                extras+=(balance)
+            fi
+            batches="$work/combined.bin"
+            for label in "${extras[@]}"; do
+                batches+=",$work/$label.bin"
+            done
+            for dest in unhit "${extras[@]/#/unhit-}"; do
+                if [[ -e "$work/$dest" || -L "$work/$dest" ]]; then
+                    echo "Refusing to overwrite $work/$dest" >&2
+                    exit 1
+                fi
+            done
+            "$bin" sweep-mined "${inputs[@]}" \
+                --mined "$batches" \
+                --out-dir "$work/unhit"
+            for label in "${extras[@]}"; do
+                mkdir "$work/unhit-$label"
+                mv "$work/unhit/$label.bin" "$work/unhit-$label/"
+            done
             ;;
         shortlist)
             "$bin" filter-mined "${pool[@]}" --mined "$work/unhit/combined.bin" \

@@ -107,6 +107,114 @@ def test_replay_includes_catalogue_equivalents_in_addition_to_pilots(tmp_path):
                 check["check_exclusions"](tmp_path, pool, solver)
 
 
+def test_long_catalogue_uses_both_sources_and_checks_the_mining_cutoff(tmp_path):
+    longer = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/prepare.py"))["longer_targets"]
+    ids = list("abcdefgh")
+    seven = [[p, True] for p in ids[:7]]
+    six = seven[:6]
+    eight = seven + [["h", False]]
+    pool = {"prop_ids": ids, "excluded_queries": [list(range(0, 12, 2))]}
+    kb = {"properties": [{"id": p} for p in ids], "open_problems": [
+        {"kind": "existence", "facts": eight},
+        {"kind": "existence", "facts": list(reversed(seven))},
+        {"kind": "cell", "facts": [["a", False]]},
+    ]}
+    path = tmp_path / "extra_pool.json"
+    path.write_text(json.dumps({"extra_profiles": [], "excluded_queries": [six + six[:1], seven],
+                                "condition_transfers": []}))
+    assert longer(kb, pool, path) == [list(range(0, 14, 2)), [*range(0, 14, 2), 15]]
+    with pytest.raises(ValueError, match="mining exclusions"):
+        longer(kb, dict(pool, excluded_queries=[]), path)
+    with pytest.raises(ValueError, match="orders"):
+        longer(kb, dict(pool, prop_ids=ids[::-1]), path)
+    for fact in (["a", 1], ["unknown", True]):
+        path.write_text(json.dumps({"excluded_queries": [seven + [fact]]}))
+        with pytest.raises(ValueError, match="invalid catalogue"):
+            longer(kb, pool, path)
+    path.write_text("{}")
+    with pytest.raises(ValueError, match="missing catalogue"):
+        longer(kb, pool, path)
+
+
+def test_extended_replay_preserves_shortlists_and_checks_both_directions(tmp_path, monkeypatch):
+    from pysat.solvers import Cadical195
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))
+    replay = check["check_exclusions"]
+    long = list(range(0, 14, 2))
+    pool = {"excluded_queries": [[14, 16]]}
+    short = [[18, 20], [14, 16]]
+    for name, data in {
+        "pilots": short[:1], "pilots-closures": short[:1], "holdout": short[:1],
+        "catalogue-closures": short[1:], "exclusions": {"incomparable_to": short},
+        "long-targets": [long], "long-targets-closures": [long],
+        "extended-exclusions": {"incomparable_to": [*short, long]},
+    }.items():
+        (tmp_path / f"{name}.json").write_text(json.dumps(data))
+    digest = hashlib.sha256((tmp_path / "long-targets.json").read_bytes()).hexdigest()
+    monkeypatch.setitem(replay.__globals__, "LONG_TARGETS_SHA256", digest)
+    # A single positive sign on the last variable forces the whole long target.
+    with Cadical195(bootstrap_with=[[-12, i] for i in range(1, 8)]) as solver:
+        assert len(replay(tmp_path, pool, solver)) == 2
+        extended = replay(tmp_path, pool, solver, long_targets=True)
+        assert extended == set(map(tuple, [*short, long]))
+        for question, match in [([0, 2, 4], "target implies"), ([22], "implies a held-out")]:
+            cl = check["closure"](solver, question)
+            with pytest.raises(ValueError, match=match):
+                check["check_antichain"]([question], [cl], 12, [*short, long], extended)
+        (tmp_path / "extended-exclusions.json").write_text(json.dumps({"incomparable_to": short}))
+        with pytest.raises(ValueError, match="extended exclusions"):
+            replay(tmp_path, pool, solver, long_targets=True)
+        (tmp_path / "long-targets.json").write_text("[]")
+        with pytest.raises(ValueError, match="long catalogue"):
+            replay(tmp_path, pool, solver, long_targets=True)
+
+
+def test_near_witness_similarity_checks_every_relevant_pair():
+    from fractions import Fraction
+
+    maximum = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["maximum_jaccard"]
+    # The closest pair need not be consecutive in order of size.
+    assert maximum([7, 24, 15 << 5, 7 | 3 << 9]) == Fraction(3, 5)
+    assert maximum([0, 0, 12, 1, 2]) == 0
+    assert maximum([7, 1, 2, 4, 7]) == 1
+
+
+def test_sharing_bound_counts_pairs_once_and_groups_only_opposing_closures():
+    bound = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["sharing_bound"]
+    # Four complete sign patterns conflict pairwise, twice for opposite
+    # corners. A fifth question can share a witness with any of the four.
+    assert bound([[0, 2], [0, 3], [1, 2], [1, 3], [4]]) == (6, 2)
+    assert bound([[0], [1], [2], [3]]) == (2, 2)
+    assert bound([[0], [0], [2]]) == (0, 3)
+    with pytest.raises(ValueError, match="contradictory"):
+        bound([[0, 1]])
+
+
+def test_comparison_uses_signed_names_and_preserves_unknowns():
+    compare = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/crosscheck.py"))["compare_library"]
+    glossary = [dict(id="a", lean_expr="A X"), dict(id="b", lean_expr="B X")]
+    kb = dict(fingerprint="later", properties=[
+        dict(id="b", lean="B X"), dict(id="c", lean="C X"), dict(id="a", lean="A X"),
+    ])
+    # A profile records b and the negation of a. Another only records a.
+    pool = dict(kb_fingerprint="later", prop_ids=["b", "c", "a"], profiles=[
+        dict(bits=dict(words=[1 | 1 << 5]), coverage=2, is_shadow=False),
+        dict(bits=dict(words=[1 << 4]), coverage=1, is_shadow=False),
+    ])
+    rows = [dict(literals=q) for q in [["~a", "b"], ["~a", "~b"], ["a", "~b"]]]
+    # The extra predicate c makes the all-negative conjunction inconsistent.
+    with Glucose4(bootstrap_with=[[1, 2], [-2, 3]]) as solver:
+        assert compare(kb, pool, solver, glossary, rows) == dict(witnesses=1, contradictions=1, neither=1)
+        with pytest.raises(ValueError, match="predicate"):
+            compare(kb, pool, solver, [dict(id="a", lean_expr="different")], rows)
+        with pytest.raises(ValueError, match="disagree"):
+            compare(kb, dict(pool, prop_ids=["a", "b", "c"]), solver, glossary, rows)
+        solver.add_clause([3])
+        with pytest.raises(ValueError, match="witnessed"):
+            compare(kb, pool, solver, glossary, rows)
+
+
 def test_independent_frontier_check_finds_nonunit_consequences():
     from pysat.solvers import Cadical195
 
@@ -251,6 +359,39 @@ def test_joint_image_check_applies_a_guarded_implication_only_under_its_guard():
         assert check["setup"](solver, kb, pool, bases=[]) == (0, 0)
         # a by itself still admits the empty space.
         assert list(check["conflicts"](solver, [[2], [0, 2], [1, 2], [1, 3]])) == [2]
+
+
+def test_joint_image_check_keeps_the_unconditional_direction_of_a_guarded_law():
+    from pysat.solvers import Minisat22
+
+    check = runpy.run_path(str(REPO_ROOT / "notes/frontier-questions/images.py"))
+    pool = dict(kb_fingerprint="f", zero_shadow=True, prop_ids=["a", "empty-space-property"],
+                cond_ids=["nonempty", "nontrivial"], zfc_clauses=[],
+                cond_triggers=[], op_cond_transfers=[])
+    op = dict(id="extension", arity=1, stub=False)
+    guard = [["arg1", "nonempty"]]
+
+    def a(role, positive):
+        return dict(role=role, property="a", positive=positive)
+
+    # A separate forward proof lets A pass to the image even for an empty
+    # input. The converse still requires a nonempty input.
+    law = dict(operator="extension", axioms=[], conditions=guard, rule="iff-all",
+               forward_lean_expr="forward", clauses=[
+                   dict(conditions=[], literals=[a("arg1", False), a("result", True)]),
+                   dict(conditions=guard, literals=[a("result", False), a("arg1", True)]),
+               ])
+
+    def rejected(image_has_a):
+        fixed = dict(operator="extension", axioms=[], conditions=[],
+                     clauses=[dict(conditions=[], literals=[a("result", image_has_a)])])
+        kb = dict(fingerprint="f", implications=[], operators=[op], transfers=[law, fixed])
+        with Minisat22() as solver:
+            check["setup"](solver, kb, pool, bases=[])
+            return list(check["conflicts"](solver, [[0, 2], [0, 3], [1, 2], [1, 3]]))
+
+    assert rejected(False) == [0, 1]
+    assert rejected(True) == [3]
 
 
 def test_deterministic_tarball_identical_hashes(tmp_path: Path) -> None:
@@ -399,9 +540,12 @@ def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
         dict(blind_id=3, answer="INDEPENDENT", lean_proof="incomplete"),
     ]
 
-    def check(checks, modules, mode, *, public_imports):
+    def check(checks, modules, mode, *, public_imports, import_all):
         assert public_imports
-        assert mode == "probe" and modules == ["TopologyByExample"]
+        assert mode == "probe"
+        assert (modules, import_all) in [
+            (["TopologyByExample"], ()), (["First"], ["Second"]), ([], ["Second"]),
+        ]
         assert checks == [
             catalogue.claim("1", [], "Goal4", "good"),
             catalogue.claim("2", [], ["not", "Goal3"], "bad"),
@@ -413,6 +557,8 @@ def test_audit_uses_release_and_lean_verdicts(tmp_path, monkeypatch):
 
     monkeypatch.setattr(catalogue, "run_checks", check)
     verdicts = frontier_dataset.verify_answers(path, key, ratings, [])
+    for ordinary in (["First"], []):
+        assert frontier_dataset.verify_answers(path, key, ratings, ordinary, import_all=["Second"]) == verdicts
     assert [r["verified"] for r in verdicts] == [True, False, False, False]
     assert [r["proof_supplied"] for r in verdicts] == [True, True, True, False]
     with pytest.raises(ValueError, match="one rating"):
@@ -527,9 +673,19 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     subprocess.run([str(bin_path), "mine", "--pool", str(pool_p), "--out", str(mined_p)], check=True)
     subprocess.run([str(bin_path), "screen", "--kb", str(kb_p), "--pool", str(pool_p), "--mined", str(mined_p), "--out", str(res_p), "--skip-query"], check=True)
     subprocess.run([str(bin_path), "dag", "--kb", str(kb_p), "--pool", str(pool_p), "--reserve", str(res_p), "--out", str(dag_p)], check=True)
-    subprocess.run([str(bin_path), "select", "--pool", str(pool_p), "--reserve", str(res_p), "--dag", str(dag_p), "--out", str(sel_p), "--target", "2"], check=True)
+    subprocess.run([
+        bin_path, "select", "--pool", pool_p, "--reserve", res_p, "--dag", dag_p,
+        "--out", sel_p, "--target", "2", "--distinct-property-sets",
+        "--max-near-jaccard-pct", "95", "--triple-cap", "1", "--face-cap", "1",
+    ], check=True)
     sel = json.loads(sel_p.read_text(encoding="utf-8"))
     assert sel["metrics"]["comparable_pairs"] == 0
+    assert sel["config"]["distinct_property_sets"] is True
+    assert sel["config"]["max_near_jaccard_pct"] == 95
+    assert sel["metrics"]["property_set_count"] == 2
+    assert sel["config"]["triple_cap"] == 1
+    assert sel["metrics"]["max_triple_freq"] == 0  # Both selected questions are pairs.
+    assert sel["config"]["face_cap"] == sel["metrics"]["max_face_freq"] == 1
     assert sel["zero_shadow"] is True
     assert len(sel["items"]) == 2
     def run(*args, fail=False):
@@ -539,10 +695,22 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         return result.stderr
 
     graph = ["--pool", pool_p, "--reserve", res_p, "--dag", dag_p]
+    triples = tmp_path / "triples.json"
+    run("select", *graph, "--target", "2", "--min-arity", "3", "--triple-cap", "1",
+        "--face-cap", "1", "--distinct-property-sets", "--max-near-jaccard-pct", "95",
+        "--out", triples)
+    metrics = json.loads(triples.read_text())["metrics"]
+    assert metrics["selected"] == metrics["property_set_count"] == 2
+    assert metrics["max_triple_freq"] == metrics["max_face_freq"] == 1
+    run("verify-portfolio", *graph, "--portfolio", triples)
+    assert "Jaccard cap" in run("select", *graph, "--max-near-jaccard-pct", "101",
+                                "--out", tmp_path / "invalid.json", fail=True)
     run("verify-portfolio", *graph, "--portfolio", sel_p)
     deeper = ["screen", "--kb", kb_p, "--pool", pool_p, "--mined", mined_p,
               "--deep-query", "--query-timeout-ms", "0", "--out", tmp_path / "deeper.bin"]
     assert "conflicts" in run(*deeper, "--skip-query", fail=True)
+    assert "invalid --query-depth" in run(*deeper, "--query-depth", "bad", fail=True)
+    assert "duplicate --query-timeout-ms" in run(*deeper, "--query-timeout-ms", "2", fail=True)
     assert "err=0" in run(*deeper)
     # Both survive the deeper check. The default seed still swaps these two
     # rows, keeping selection order out of the released prefixes.
@@ -560,6 +728,12 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert "invalid --min-p-unsolved" in run(
         "select", *graph, "--out", sel_p, "--min-p-unsolved", "invalid", fail=True,
     )
+    assert "missing --property-cap" in run("select", *graph, "--out", sel_p, "--property-cap", fail=True)
+    assert "finite" in run("select", *graph, "--out", sel_p, "--w-near", "NaN", fail=True)
+    assert "invalid --timeout-ms" in run(
+        "deep-verify", *graph, "--kb", kb_p, "--portfolio", sel_p, "--out", deep,
+        "--timeout-ms", "-1", fail=True,
+    )
     # Changing a stored question without changing its metrics must not pass verification.
     tampered = tmp_path / "tampered.json"
     sel["items"][0]["lits"] = sel["items"][1]["lits"]
@@ -573,6 +747,20 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
              f"{mined_p},{remine}", "--out-dir", unhit]
     assert "0 distinct operator outputs" in run(*sweep)
     assert "refusing to overwrite" in run(*sweep, fail=True)
+    shared = tmp_path / "shared"
+    shared.mkdir()
+    (shared / "kb.json").write_bytes(kb_p.read_bytes())
+    (shared / "pool.bin").write_bytes(pool_p.read_bytes())
+    batches = [("combined.bin", "unhit", mined_p), ("wide.bin", "unhit-wide", remine),
+               ("plus.bin", "unhit-plus", mined_p), ("balance.bin", "unhit-balance", remine)]
+    for name, _, source in batches:
+        (shared / name).write_bytes(source.read_bytes())
+    cmd = ["bash", "notes/frontier-questions/search.sh", shared, "sweep-all"]
+    subprocess.run(cmd, cwd=REPO_ROOT, check=True)
+    again = subprocess.run(cmd, cwd=REPO_ROOT, capture_output=True, text=True)
+    assert again.returncode == 1 and "Refusing to overwrite" in again.stderr
+    for name, directory, source in batches:
+        assert (shared / directory / name).read_bytes() == (unhit / source.name).read_bytes()
     for original in (mined_p, remine):
         before, after = tmp_path / "before.bin", tmp_path / "after.bin"
         for source, dest in ((original, before), (unhit / original.name, after)):
@@ -601,6 +789,13 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
         assert json.loads(queries.read_text()) == [[0, 2, 4]]
     assert "after_exact=0" in run(*reuse, "--zero-compat-cov", "3")
     assert "invalid --zero-compat-cov" in run(*reuse, "--zero-compat-cov", "-1", fail=True)
+    for option in ("--exclude-mined", "--exclude-lits", "--exclude-closure-any"):
+        assert f"missing {option}" in run(*reuse, option, fail=True)
+        assert f"missing {option}" in run(*reuse, option, "--dedup-closures", fail=True)
+        assert f"duplicate {option}" in run(*reuse, option, "p1", option, "p2", fail=True)
+    assert "expected 2 <=" in run(
+        "mine", "--pool", pool_p, "--out", early, "--min-arity", "5", "--max-arity", "4", fail=True,
+    )
 
     # Exactly one minimal gap contains all of these signs. It should win both
     # the pre-screening limit and the probability threshold on the full DAG.
@@ -639,6 +834,19 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert ranked["metrics"]["eligible_triples"] == 1
     assert ranked["items"][0]["lits"] == preferred
     run("verify-portfolio", *graph, "--portfolio", scored)
+    assert "duplicate --pool" in run(*choose, "--pool", pool_p, fail=True)
+    assert "missing --out" in run("select", *graph, "--out", "--seed", "1", fail=True)
+    assert "duplicate --model-json" in run(*choose, "--model-json", model, fail=True)
+
+    # A configuration sweep must see exactly the same pilot exclusions as select.
+    configs, summary = tmp_path / "configs.json", tmp_path / "summary.json"
+    configs.write_text(json.dumps([["test", ranked["config"]]]))
+    sweep = ["sweep", *graph, "--configs", configs, "--out", summary]
+    run(*sweep)
+    assert json.loads(summary.read_text())[0]["eligible_triples"] == 1
+    run(*sweep, "--holdout", holdout)
+    assert json.loads(summary.read_text())[0]["eligible_triples"] == 0
+
     check_pilots = [*graph, "--portfolio", scored, "--holdout", holdout]
     assert "supplied holdout" in run("verify-portfolio", *check_pilots, fail=True)
     assert "supplied holdout" in run("deep-verify", *check_pilots, "--kb", kb_p,
@@ -647,8 +855,16 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     tampered.write_text(json.dumps(ranked))
     assert "model score mismatch" in run("verify-portfolio", *graph, "--portfolio", tampered, fail=True)
     run(*choose, "--holdout", holdout)
-    assert json.loads(scored.read_text())["items"][0]["lits"] != preferred
+    unthresholded = json.loads(scored.read_text())
+    assert unthresholded["items"][0]["lits"] != preferred
     run("verify-portfolio", *check_pilots)
+    configs.write_text(json.dumps([["test", unthresholded["config"]]]))
+    run(*sweep, "--holdout", holdout)
+    eligible = json.loads(summary.read_text())[0]["eligible_triples"]
+    assert eligible == unthresholded["metrics"]["eligible_triples"] == sel["metrics"]["eligible_triples"] - 1
+    empty = tmp_path / "empty.json"
+    empty.write_text("[]")
+    assert "supplied holdout" in run(*sweep, "--holdout", empty, fail=True)
 
     export = ["export", *graph, "--portfolio", sel_p, "--prop-meta", pmeta_p,
               "--out-dir", exp_dir, "--git-commit", "a" * 40, "--mathlib-rev", "b" * 40]
@@ -660,7 +876,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     # Reconstruct the same scores from the archive, with no reserve or graph.
     replay = ["score-release", "--dir", exp_dir, "--pool", pool_p, "--model-json", model]
     scores = json.loads(subprocess.check_output([bin_path, *replay]))
-    for command in (choose, replay):
+    for command in (choose, sweep, replay):
         assert "missing --holdout path" in run(*command, "--holdout", fail=True)
         assert "missing --holdout path" in run(*command, "--holdout", "--seed", "5", fail=True)
         assert "duplicate --holdout" in run(*command, "--holdout", holdout, "--holdout", holdout, fail=True)
@@ -768,6 +984,8 @@ def test_frontier_calibration_blinds_and_balances_the_validation_draw(tmp_path, 
     # Make sure the private key also replays without any selection diagnostics.
     with pytest.raises(ValueError, match="release order"):
         calibration["draw"](args, dict(portfolio, items=rows[::-1]))
+    with pytest.raises(ValueError, match="property codes"):
+        calibration["draw"](args, dict(portfolio, items=[dict(rows[0], lits=[False, 201]), *rows[1:]]))
     args.items = tmp_path / "release"
     args.items.mkdir()
     (args.items / "manifest.json").write_text(json.dumps({"kb_fingerprint": "test"}))

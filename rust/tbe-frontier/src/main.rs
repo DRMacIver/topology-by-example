@@ -25,20 +25,30 @@ use tbe_frontier::shadow_impact::compute_shadow_impact;
 use tbe_query_core::kb::{KbIndex, KnowledgeBase};
 use tbe_query_core::SearchBudget;
 
-fn get_arg(args: &[String], flag: &str) -> Option<String> {
-    args.windows(2).find(|w| w[0] == flag).map(|w| w[1].clone())
+fn required(args: &[String], flag: &str) -> Result<String, String> {
+    value(args, flag)?.ok_or_else(|| format!("missing {flag}"))
 }
 
-/// A missing or malformed argument must not silently disable a search constraint.
-fn number<T: std::str::FromStr>(args: &[String], flag: &str) -> Result<Option<T>, String> {
-    if !has_flag(args, flag) {
+// Distinguish an omitted setting from a malformed one. In particular a typo
+// in a search budget must not turn a deterministic run into a timed search.
+fn value(args: &[String], flag: &str) -> Result<Option<String>, String> {
+    let Some(i) = args.iter().position(|a| a == flag) else {
         return Ok(None);
+    };
+    if has_flag(&args[i + 1..], flag) {
+        return Err(format!("duplicate {flag}"));
     }
-    get_arg(args, flag)
-        .ok_or_else(|| format!("missing {flag} value"))?
-        .parse()
+    args.get(i + 1)
+        .filter(|s| !s.starts_with("--"))
+        .cloned()
         .map(Some)
-        .map_err(|_| format!("invalid {flag}"))
+        .ok_or_else(|| format!("missing {flag} value"))
+}
+
+fn number<T: std::str::FromStr>(args: &[String], flag: &str) -> Result<Option<T>, String> {
+    value(args, flag)?
+        .map(|s| s.parse().map_err(|_| format!("invalid {flag}")))
+        .transpose()
 }
 
 /// Both selection and release replay take a single combined list of exclusions.
@@ -125,9 +135,9 @@ fn save_bin<T: serde::Serialize>(path: &str, value: &T) -> Result<(), String> {
 }
 
 fn load_checked_kb(rest: &[String], pool: &BuiltPool) -> Result<KnowledgeBase, String> {
-    let path = get_arg(rest, "--kb").ok_or("missing --kb")?;
+    let path = required(rest, "--kb")?;
     let mut kb: KnowledgeBase = load_json(&path)?;
-    if let Some(path) = get_arg(rest, "--shadow") {
+    if let Some(path) = value(rest, "--shadow")? {
         let overlay: ShadowOverlay = load_json(&path)?;
         kb = tbe_frontier::shadow::augment_kb(&kb, &overlay, !has_flag(rest, "--no-shadow-extra"));
     }
@@ -167,7 +177,7 @@ fn parse_lit(pool: &BuiltPool, raw: &str) -> Result<u16, String> {
 }
 
 fn mine_filter(rest: &[String], pool: &BuiltPool) -> Result<MineFilter, String> {
-    let exclude_props: Vec<usize> = match get_arg(rest, "--exclude-props") {
+    let exclude_props: Vec<usize> = match value(rest, "--exclude-props")? {
         Some(s) => s
             .split(',')
             .filter(|x| !x.trim().is_empty())
@@ -181,7 +191,7 @@ fn mine_filter(rest: &[String], pool: &BuiltPool) -> Result<MineFilter, String> 
             .collect::<Result<Vec<_>, String>>()?,
         None => Vec::new(),
     };
-    let exclude_lits: Vec<u16> = match get_arg(rest, "--exclude-lits") {
+    let exclude_lits: Vec<u16> = match value(rest, "--exclude-lits")? {
         Some(s) => s
             .split(',')
             .filter(|x| !x.trim().is_empty())
@@ -213,14 +223,14 @@ fn run() -> Result<(), String> {
 
     match cmd {
         "build-pool" => {
-            let kb_path = get_arg(rest, "--kb").ok_or("missing --kb")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let kb_path = required(rest, "--kb")?;
+            let out_path = required(rest, "--out")?;
             let kb: KnowledgeBase = load_json(&kb_path)?;
-            let extra: Option<ExtraPoolInput> = match get_arg(rest, "--extra") {
+            let extra: Option<ExtraPoolInput> = match value(rest, "--extra")? {
                 Some(p) => Some(load_json(&p)?),
                 None => None,
             };
-            let shadow: Option<ShadowOverlay> = match get_arg(rest, "--shadow") {
+            let shadow: Option<ShadowOverlay> = match value(rest, "--shadow")? {
                 Some(p) => Some(load_json(&p)?),
                 None => None,
             };
@@ -244,7 +254,7 @@ fn run() -> Result<(), String> {
             }
             // Let a second solver replay the clauses and witnesses without
             // depending on bincode's representation of Rust structs.
-            if let Some(path) = get_arg(rest, "--json-out") {
+            if let Some(path) = value(rest, "--json-out")? {
                 if path == out_path {
                     return Err("--json-out and --out need different files".into());
                 }
@@ -253,14 +263,17 @@ fn run() -> Result<(), String> {
             save_bin(&out_path, &pool)?;
         }
         "mine" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let out_path = required(rest, "--out")?;
             let min_arity: usize = number(rest, "--min-arity")?.unwrap_or(2);
             let max_arity: usize = number(rest, "--max-arity")?.unwrap_or(3);
+            if min_arity < 2 || max_arity > 6 || min_arity > max_arity {
+                return Err("expected 2 <= --min-arity <= --max-arity <= 6".into());
+            }
             let pool: BuiltPool = load_bin(&pool_path)?;
             let parse_lit = |raw: &str| parse_lit(&pool, raw);
             let filter = mine_filter(rest, &pool)?;
-            let anchors: Vec<u16> = match get_arg(rest, "--anchors") {
+            let anchors: Vec<u16> = match value(rest, "--anchors")? {
                 Some(s) => s
                     .split(',')
                     .filter(|x| !x.trim().is_empty())
@@ -268,7 +281,7 @@ fn run() -> Result<(), String> {
                     .collect::<Result<Vec<_>, _>>()?,
                 None => Vec::new(),
             };
-            let anchor_pairs: Vec<(u16, u16)> = match get_arg(rest, "--anchor-pairs") {
+            let anchor_pairs: Vec<(u16, u16)> = match value(rest, "--anchor-pairs")? {
                 Some(s) => s
                     .split(',')
                     .filter(|x| !x.trim().is_empty())
@@ -281,7 +294,7 @@ fn run() -> Result<(), String> {
                     .collect::<Result<Vec<_>, String>>()?,
                 None => Vec::new(),
             };
-            let anchor_triples: Vec<(u16, u16, u16)> = match get_arg(rest, "--anchor-triples") {
+            let anchor_triples: Vec<(u16, u16, u16)> = match value(rest, "--anchor-triples")? {
                 Some(s) => s
                     .split(',')
                     .filter(|x| !x.trim().is_empty())
@@ -317,13 +330,13 @@ fn run() -> Result<(), String> {
             save_bin(&out_path, &mined)?;
         }
         "filter-mined" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let mined_path = get_arg(rest, "--mined").ok_or("missing --mined")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let mined_path = required(rest, "--mined")?;
+            let out_path = required(rest, "--out")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let mut mined: MinedGaps = load_bin(&mined_path)?;
             check_mined(&mined, &pool)?;
-            if let Some(paths) = get_arg(rest, "--exclude-mined") {
+            if let Some(paths) = value(rest, "--exclude-mined")? {
                 let mut excluded = rustc_hash::FxHashSet::default();
                 for path in paths.split(',') {
                     let previous: MinedGaps = load_bin(path.trim())?;
@@ -332,7 +345,7 @@ fn run() -> Result<(), String> {
                 }
                 mined.queries.retain(|q| !excluded.contains(q));
             }
-            let model = get_arg(rest, "--model-json")
+            let model = value(rest, "--model-json")?
                 .map(|path| {
                     CompiledScorer::from_json_file(
                         Path::new(&path),
@@ -347,7 +360,7 @@ fn run() -> Result<(), String> {
                 _ => return Err("filter-mined requires --model-json and --limit together".into()),
             };
             let parse_list = |flag: &str| -> Result<Vec<u16>, String> {
-                match get_arg(rest, flag) {
+                match value(rest, flag)? {
                     Some(s) => s
                         .split(',')
                         .filter(|x| !x.trim().is_empty())
@@ -387,8 +400,8 @@ fn run() -> Result<(), String> {
             save_bin(&out_path, &out)?;
         }
         "sample-mined" => {
-            let paths = get_arg(rest, "--mined").ok_or("missing --mined a.bin,b.bin,...")?;
-            let out = get_arg(rest, "--out").ok_or("missing --out")?;
+            let paths = required(rest, "--mined")?;
+            let out = required(rest, "--out")?;
             let limit: usize = number(rest, "--per-file")?.ok_or("missing --per-file")?;
             let seed: u64 = number(rest, "--seed")?.unwrap_or(42);
             let mut combined: Option<MinedGaps> = None;
@@ -429,16 +442,16 @@ fn run() -> Result<(), String> {
                 sample.queries.len(),
                 sample.by_arity
             );
-            if let Some(path) = get_arg(rest, "--queries-out") {
+            if let Some(path) = value(rest, "--queries-out")? {
                 save_json(&path, &sample.queries)?;
             }
             save_bin(&out, &sample)?;
         }
         "sweep-mined" => {
-            let pool: BuiltPool = load_bin(&get_arg(rest, "--pool").ok_or("missing --pool")?)?;
+            let pool: BuiltPool = load_bin(&required(rest, "--pool")?)?;
             let kb = load_checked_kb(rest, &pool)?;
-            let out = get_arg(rest, "--out-dir").ok_or("missing --out-dir")?;
-            let inputs = get_arg(rest, "--mined").ok_or("missing --mined a.bin,b.bin,...")?;
+            let out = required(rest, "--out-dir")?;
+            let inputs = required(rest, "--mined")?;
             let mut batches = BTreeMap::new();
             for path in inputs.split(',').map(str::trim) {
                 let name = Path::new(path).file_name().ok_or("invalid input path")?;
@@ -448,18 +461,21 @@ fn run() -> Result<(), String> {
                 }
                 let batch: MinedGaps = load_bin(path)?;
                 check_mined(&batch, &pool)?;
-                batches.insert(dest, batch);
+                batches.insert(dest, (batch.queries.len(), batch));
             }
             let index = tbe_query_core::kb::KbIndex::build(kb);
             let bank = tbe_frontier::ops::OperatorBank::build(&index, &pool, &[]);
-            let outputs = tbe_frontier::screen::operator_columns(&pool, &bank, None);
-            eprintln!(
-                "sweep-mined: {} distinct operator outputs",
-                outputs.n_profiles
+            let outputs = tbe_frontier::screen::sweep_operators(
+                &pool,
+                &bank,
+                None,
+                &mut batches
+                    .values_mut()
+                    .map(|(_, batch)| &mut batch.queries)
+                    .collect::<Vec<_>>(),
             );
-            for (dest, mut batch) in batches {
-                let before = batch.queries.len();
-                tbe_frontier::screen::filter_witnessed(&mut batch.queries, &outputs);
+            eprintln!("sweep-mined: {outputs} distinct operator outputs");
+            for (dest, (before, mut batch)) in batches {
                 batch.by_arity.clear();
                 for q in &batch.queries {
                     batch.by_arity.entry(q.len()).or_default().after_excl += 1;
@@ -473,9 +489,9 @@ fn run() -> Result<(), String> {
             }
         }
         "screen" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let mined_path = get_arg(rest, "--mined").ok_or("missing --mined")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let mined_path = required(rest, "--mined")?;
+            let out_path = required(rest, "--out")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let mined: MinedGaps = load_bin(&mined_path)?;
             check_mined(&mined, &pool)?;
@@ -505,19 +521,18 @@ fn run() -> Result<(), String> {
             let kb = load_checked_kb(rest, &pool)?;
             let res = screen_triples(&kb, &pool, &mined, &cfg);
             print_screen_summary(&res);
-            if let Some(p) = get_arg(rest, "--summary-out") {
+            if let Some(p) = value(rest, "--summary-out")? {
                 save_json(&p, &res.summary)?;
             }
-            if let Some(p) = get_arg(rest, "--opps-out") {
+            if let Some(p) = value(rest, "--opps-out")? {
                 save_json(&p, &res.theorem_opportunities)?;
             }
             save_bin(&out_path, &res)?;
         }
         "reserves-to-mined" => {
-            let reserves_arg =
-                get_arg(rest, "--reserves").ok_or("missing --reserves r1.bin,r2.bin,...")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
+            let reserves_arg = required(rest, "--reserves")?;
+            let out_path = required(rest, "--out")?;
+            let pool_path = required(rest, "--pool")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let mut reserve_inputs = Vec::new();
             for path in reserves_arg.split(',') {
@@ -531,9 +546,8 @@ fn run() -> Result<(), String> {
             save_bin(&out_path, &out)?;
         }
         "merge-reserves" => {
-            let reserves_arg =
-                get_arg(rest, "--reserves").ok_or("missing --reserves r1.bin,r2.bin,...")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let reserves_arg = required(rest, "--reserves")?;
+            let out_path = required(rest, "--out")?;
             let mut loaded: Vec<ScreenedReserve> = Vec::new();
             for p in reserves_arg
                 .split(',')
@@ -544,21 +558,21 @@ fn run() -> Result<(), String> {
             }
             let merged = merge_reserves(&loaded)?;
             print_screen_summary(&merged);
-            if let Some(p) = get_arg(rest, "--summary-out") {
+            if let Some(p) = value(rest, "--summary-out")? {
                 save_json(&p, &merged.summary)?;
             }
-            if let Some(p) = get_arg(rest, "--opps-out") {
+            if let Some(p) = value(rest, "--opps-out")? {
                 save_json(&p, &merged.theorem_opportunities)?;
             }
             save_bin(&out_path, &merged)?;
         }
         "dag" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let reserve_path = get_arg(rest, "--reserve").ok_or("missing --reserve")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let reserve_path = required(rest, "--reserve")?;
+            let out_path = required(rest, "--out")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
-            let fixed: Vec<String> = match get_arg(rest, "--fixed-base") {
+            let fixed: Vec<String> = match value(rest, "--fixed-base")? {
                 Some(s) => s
                     .split(',')
                     .map(|x| x.trim().to_string())
@@ -592,10 +606,10 @@ fn run() -> Result<(), String> {
             save_bin(&out_path, &dag)?;
         }
         "select" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let reserve_path = get_arg(rest, "--reserve").ok_or("missing --reserve")?;
-            let dag_path = get_arg(rest, "--dag").ok_or("missing --dag")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let reserve_path = required(rest, "--reserve")?;
+            let dag_path = required(rest, "--dag")?;
+            let out_path = required(rest, "--out")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
             let dag: ReachabilityDag = load_bin(&dag_path)?;
@@ -603,7 +617,7 @@ fn run() -> Result<(), String> {
             if let Some(n) = number(rest, "--target")? {
                 cfg.target_n = n;
             }
-            if let Some(m) = get_arg(rest, "--mode") {
+            if let Some(m) = value(rest, "--mode")? {
                 cfg.antichain_mode = match m.as_str() {
                     "sink" => AntichainMode::Sink,
                     "source" => AntichainMode::Source,
@@ -615,21 +629,21 @@ fn run() -> Result<(), String> {
                 number(rest, "--cov-threshold")?.unwrap_or(cfg.cov_threshold_pct);
             cfg.max_compat_cov = number(rest, "--max-compat-cov")?;
             cfg.max_compat_named_cov = number(rest, "--max-compat-named-cov")?;
-            if let Some(s) = get_arg(rest, "--require-closure-all") {
+            if let Some(s) = value(rest, "--require-closure-all")? {
                 cfg.require_closure_all = s
                     .split(',')
                     .map(|x| x.trim().to_string())
                     .filter(|x| !x.is_empty())
                     .collect();
             }
-            if let Some(s) = get_arg(rest, "--require-closure-any") {
+            if let Some(s) = value(rest, "--require-closure-any")? {
                 cfg.require_closure_any = s
                     .split(',')
                     .map(|x| x.trim().to_string())
                     .filter(|x| !x.is_empty())
                     .collect();
             }
-            if let Some(s) = get_arg(rest, "--exclude-closure-any") {
+            if let Some(s) = value(rest, "--exclude-closure-any")? {
                 cfg.exclude_closure_any = s
                     .split(',')
                     .map(|x| x.trim().to_string())
@@ -644,6 +658,8 @@ fn run() -> Result<(), String> {
             cfg.pair_cap = number(rest, "--pair-cap")?.unwrap_or(cfg.pair_cap);
             cfg.triple_cap = number(rest, "--triple-cap")?.unwrap_or(cfg.triple_cap);
             cfg.face_cap = number(rest, "--face-cap")?.unwrap_or(cfg.face_cap);
+            cfg.distinct_property_sets = has_flag(rest, "--distinct-property-sets");
+            cfg.max_near_jaccard_pct = number(rest, "--max-near-jaccard-pct")?;
             cfg.tournament_k = number(rest, "--tournament-k")?.unwrap_or(cfg.tournament_k);
             cfg.w_near = number(rest, "--w-near")?.unwrap_or(cfg.w_near);
             cfg.w_cone = number(rest, "--w-cone")?.unwrap_or(cfg.w_cone);
@@ -652,7 +668,7 @@ fn run() -> Result<(), String> {
             cfg.w_any_1miss = number(rest, "--w-any-1miss")?.unwrap_or(cfg.w_any_1miss);
             cfg.w_near_count = number(rest, "--w-near-count")?.unwrap_or(cfg.w_near_count);
             cfg.tiered_1miss = has_flag(rest, "--tiered-1miss");
-            cfg.model_json = get_arg(rest, "--model-json");
+            cfg.model_json = value(rest, "--model-json")?;
             cfg.min_p_unsolved = number(rest, "--min-p-unsolved")?;
             cfg.w_p_unsolved = number(rest, "--w-p-unsolved")?.unwrap_or(cfg.w_p_unsolved);
             cfg.held_out_components =
@@ -663,10 +679,10 @@ fn run() -> Result<(), String> {
             save_json(&out_path, &sel)?;
         }
         "deep-verify" | "verify-portfolio" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let reserve_path = get_arg(rest, "--reserve").ok_or("missing --reserve")?;
-            let dag_path = get_arg(rest, "--dag").ok_or("missing --dag")?;
-            let in_path = get_arg(rest, "--portfolio").ok_or("missing --portfolio")?;
+            let pool_path = required(rest, "--pool")?;
+            let reserve_path = required(rest, "--reserve")?;
+            let dag_path = required(rest, "--dag")?;
+            let in_path = required(rest, "--portfolio")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
             let dag: ReachabilityDag = load_bin(&dag_path)?;
@@ -680,7 +696,7 @@ fn run() -> Result<(), String> {
                 );
                 return Ok(());
             }
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let out_path = required(rest, "--out")?;
             let kb = load_checked_kb(rest, &pool)?;
             let defaults = ScreenConfig::default();
             let budget = SearchBudget {
@@ -700,24 +716,33 @@ fn run() -> Result<(), String> {
             save_json(&out_path, &pf)?;
         }
         "sweep" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let reserve_path = get_arg(rest, "--reserve").ok_or("missing --reserve")?;
-            let dag_path = get_arg(rest, "--dag").ok_or("missing --dag")?;
-            let cfg_path = get_arg(rest, "--configs").ok_or("missing --configs")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let reserve_path = required(rest, "--reserve")?;
+            let dag_path = required(rest, "--dag")?;
+            let cfg_path = required(rest, "--configs")?;
+            let out_path = required(rest, "--out")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
             let dag: ReachabilityDag = load_bin(&dag_path)?;
-            let configs: Vec<(String, SelectConfig)> = load_json(&cfg_path)?;
+            let mut configs: Vec<(String, SelectConfig)> = load_json(&cfg_path)?;
+            if let Some(components) = holdout_components(rest, &pool, &reserve, &dag)? {
+                for (label, cfg) in &mut configs {
+                    if !cfg.held_out_components.is_empty() && cfg.held_out_components != components
+                    {
+                        return Err(format!("{label} does not match the supplied holdout"));
+                    }
+                    cfg.held_out_components.clone_from(&components);
+                }
+            }
             let rows = run_sweep(&pool, &reserve, &dag, &configs)?;
             save_json(&out_path, &rows)?;
             eprintln!("sweep completed: {} runs -> {out_path}", rows.len());
         }
         "shadow-check" => {
-            let kb_path = get_arg(rest, "--kb").ok_or("missing --kb")?;
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let shadow_path = get_arg(rest, "--shadow").ok_or("missing --shadow")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let kb_path = required(rest, "--kb")?;
+            let pool_path = required(rest, "--pool")?;
+            let shadow_path = required(rest, "--shadow")?;
+            let out_path = required(rest, "--out")?;
             let kb: KnowledgeBase = load_json(&kb_path)?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let ov: ShadowOverlay = load_json(&shadow_path)?;
@@ -743,15 +768,15 @@ fn run() -> Result<(), String> {
             save_json(&out_path, &rep)?;
         }
         "shadow-impact" => {
-            let kb_path = get_arg(rest, "--kb").ok_or("missing --kb")?;
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let reserve_path = get_arg(rest, "--reserve").ok_or("missing --reserve")?;
-            let shadow_path = get_arg(rest, "--shadow").ok_or("missing --shadow")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let kb_path = required(rest, "--kb")?;
+            let pool_path = required(rest, "--pool")?;
+            let reserve_path = required(rest, "--reserve")?;
+            let shadow_path = required(rest, "--shadow")?;
+            let out_path = required(rest, "--out")?;
             let kb: KnowledgeBase = load_json(&kb_path)?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let reserve: ScreenedReserve = load_bin(&reserve_path)?;
-            let dag: Option<ReachabilityDag> = match get_arg(rest, "--dag") {
+            let dag: Option<ReachabilityDag> = match value(rest, "--dag")? {
                 Some(p) => Some(load_bin(&p)?),
                 None => None,
             };
@@ -776,12 +801,12 @@ fn run() -> Result<(), String> {
             );
         }
         "audit-draw" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let arms_arg = get_arg(rest, "--arms").ok_or("missing --arms label=path,...")?;
+            let pool_path = required(rest, "--pool")?;
+            let arms_arg = required(rest, "--arms")?;
             let per_arm: usize = number(rest, "--per-arm")?.unwrap_or(50);
             let seed: u64 = number(rest, "--seed")?.unwrap_or(20261225);
-            let out_items = get_arg(rest, "--out-blind").ok_or("missing --out-blind")?;
-            let out_key = get_arg(rest, "--out-key").ok_or("missing --out-key")?;
+            let out_items = required(rest, "--out-blind")?;
+            let out_key = required(rest, "--out-key")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
             let mut loaded: Vec<(String, SelectedPortfolio)> = Vec::new();
             for pair in arms_arg.split(',') {
@@ -801,9 +826,9 @@ fn run() -> Result<(), String> {
             );
         }
         "audit-report" => {
-            let key_path = get_arg(rest, "--key").ok_or("missing --key")?;
-            let ratings_path = get_arg(rest, "--ratings").ok_or("missing --ratings")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let key_path = required(rest, "--key")?;
+            let ratings_path = required(rest, "--ratings")?;
+            let out_path = required(rest, "--out")?;
             let key = load_json::<Vec<_>>(&key_path)?;
             let ratings: Vec<AuditRating> = load_json(&ratings_path)?;
             let report = summarize_audit(&key, &ratings);
@@ -811,25 +836,25 @@ fn run() -> Result<(), String> {
             eprintln!("{}", serde_json::to_string_pretty(&report).unwrap());
         }
         "export" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let pf_path = get_arg(rest, "--portfolio").ok_or("missing --portfolio")?;
-            let meta_path = get_arg(rest, "--prop-meta").ok_or("missing --prop-meta")?;
-            let out_dir = get_arg(rest, "--out-dir").ok_or("missing --out-dir")?;
+            let pool_path = required(rest, "--pool")?;
+            let pf_path = required(rest, "--portfolio")?;
+            let meta_path = required(rest, "--prop-meta")?;
+            let out_dir = required(rest, "--out-dir")?;
             let cfg = ExportConfig {
-                dataset_id: get_arg(rest, "--dataset-id").unwrap_or_else(|| "TBE-EVAL-FQ".into()),
-                slug: get_arg(rest, "--slug").unwrap_or_else(|| "frontier-questions".into()),
-                version: get_arg(rest, "--version").unwrap_or_else(|| "1.0.0".into()),
-                title: get_arg(rest, "--title").unwrap_or_else(|| {
+                dataset_id: value(rest, "--dataset-id")?.unwrap_or_else(|| "TBE-EVAL-FQ".into()),
+                slug: value(rest, "--slug")?.unwrap_or_else(|| "frontier-questions".into()),
+                version: value(rest, "--version")?.unwrap_or_else(|| "1.0.0".into()),
+                title: value(rest, "--title")?.unwrap_or_else(|| {
                     "Topology by Example: Frontier Questions Evaluation Set".into()
                 }),
-                git_commit: get_arg(rest, "--git-commit").ok_or("missing --git-commit")?,
-                mathlib_rev: get_arg(rest, "--mathlib-rev").ok_or("missing --mathlib-rev")?,
+                git_commit: required(rest, "--git-commit")?,
+                mathlib_rev: required(rest, "--mathlib-rev")?,
                 require_zero_shadow: !has_flag(rest, "--allow-shadow"),
             };
             let pool: BuiltPool = load_bin(&pool_path)?;
             let pf: SelectedPortfolio = load_json(&pf_path)?;
-            let reserve = load_bin(&get_arg(rest, "--reserve").ok_or("missing --reserve")?)?;
-            let dag = load_bin(&get_arg(rest, "--dag").ok_or("missing --dag")?)?;
+            let reserve = load_bin(&required(rest, "--reserve")?)?;
+            let dag = load_bin(&required(rest, "--dag")?)?;
             check_holdout(rest, &pool, &reserve, &dag, &pf)?;
             verify_portfolio(&pool, &reserve, &dag, &pf)?;
             let pmeta: BTreeMap<String, PropertyExportMeta> = load_json(&meta_path)?;
@@ -844,7 +869,7 @@ fn run() -> Result<(), String> {
             );
         }
         "verify" => {
-            let dir = get_arg(rest, "--dir").ok_or("missing --dir")?;
+            let dir = required(rest, "--dir")?;
             let strict = !has_flag(rest, "--allow-shadow");
             let man = verify_bundle(Path::new(&dir), strict)?;
             eprintln!(
@@ -853,9 +878,9 @@ fn run() -> Result<(), String> {
             );
         }
         "score-release" => {
-            let dir = get_arg(rest, "--dir").ok_or("missing --dir")?;
-            let pool: BuiltPool = load_bin(&get_arg(rest, "--pool").ok_or("missing --pool")?)?;
-            let model = get_arg(rest, "--model-json").ok_or("missing --model-json")?;
+            let dir = required(rest, "--dir")?;
+            let pool: BuiltPool = load_bin(&required(rest, "--pool")?)?;
+            let model = required(rest, "--model-json")?;
             let scorer = CompiledScorer::from_json_file(
                 Path::new(&model),
                 &pool.prop_ids,
@@ -866,11 +891,11 @@ fn run() -> Result<(), String> {
             serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
         }
         "dump-closures" => {
-            let pool_path = get_arg(rest, "--pool").ok_or("missing --pool")?;
-            let queries_path = get_arg(rest, "--queries").ok_or("missing --queries")?;
-            let out_path = get_arg(rest, "--out").ok_or("missing --out")?;
+            let pool_path = required(rest, "--pool")?;
+            let queries_path = required(rest, "--queries")?;
+            let out_path = required(rest, "--out")?;
             let pool: BuiltPool = load_bin(&pool_path)?;
-            if get_arg(rest, "--fingerprint").is_some_and(|fp| fp != pool.kb_fingerprint) {
+            if value(rest, "--fingerprint")?.is_some_and(|fp| fp != pool.kb_fingerprint) {
                 return Err("closure pool and knowledge base do not match".into());
             }
             let queries: Vec<Vec<u16>> = load_json(&queries_path)?;

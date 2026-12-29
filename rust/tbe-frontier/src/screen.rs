@@ -238,13 +238,12 @@ enum OpProgram {
 }
 
 /// Apply each unary operator to the pool and each binary operator to pairs of
-/// named profiles. Index the resulting profiles once, independently of the
-/// candidate queries, so that the same sweep can filter several searches.
-pub fn operator_columns(
+/// named profiles. The results are independent of the candidate queries.
+fn operator_outputs(
     pool: &BuiltPool,
     op_bank: &OperatorBank,
     max_binary_named_pairs: Option<usize>,
-) -> ProfileColumns {
+) -> FxHashSet<LitBits> {
     let t0 = std::time::Instant::now();
     let named_indices: Vec<usize> = pool
         .profiles
@@ -354,7 +353,47 @@ pub fn operator_columns(
             t0.elapsed().as_secs_f64()
         );
     }
-    ProfileColumns::from_bitsets(2 * pool.prop_ids.len(), &all_outputs)
+    all_outputs
+}
+
+/// Build a reusable index for callers that need random access to all images.
+pub fn operator_columns(
+    pool: &BuiltPool,
+    op_bank: &OperatorBank,
+    max_binary_named_pairs: Option<usize>,
+) -> ProfileColumns {
+    let images = operator_outputs(pool, op_bank, max_binary_named_pairs);
+    ProfileColumns::from_bitsets(2 * pool.prop_ids.len(), &images)
+}
+
+/// Filter several searches in a single sweep, returning the number of distinct
+/// images. A question survives the union iff it survives every block.
+pub fn sweep_operators(
+    pool: &BuiltPool,
+    op_bank: &OperatorBank,
+    max_binary_named_pairs: Option<usize>,
+    batches: &mut [&mut Vec<Vec<u16>>],
+) -> usize {
+    let images = operator_outputs(pool, op_bank, max_binary_named_pairs);
+    filter_output_blocks(2 * pool.prop_ids.len(), images.iter(), batches);
+    images.len()
+}
+
+// At 394 predicates this bounds the extra column matrix to about 6 MiB,
+// even when there are millions of distinct images in the set.
+const OUTPUT_BLOCK: usize = 65_536;
+
+fn filter_output_blocks<'a>(
+    n_lits: usize,
+    mut images: impl ExactSizeIterator<Item = &'a LitBits>,
+    batches: &mut [&mut Vec<Vec<u16>>],
+) {
+    while images.len() != 0 && batches.iter().any(|batch| !batch.is_empty()) {
+        let columns = ProfileColumns::from_bitsets(n_lits, images.by_ref().take(OUTPUT_BLOCK));
+        for batch in batches.iter_mut() {
+            filter_witnessed(batch, &columns);
+        }
+    }
 }
 
 /// Remove questions with a direct witness among the computed operator images.
@@ -387,13 +426,16 @@ pub fn screen_triples(
     let mut alive: Vec<Vec<u16>> = mined.queries.clone();
     if cfg.run_operator_sweep && !alive.is_empty() && !op_bank.ops.is_empty() {
         let t0 = std::time::Instant::now();
-        let outputs = operator_columns(pool, &op_bank, Some(cfg.max_binary_named_pairs));
         let before = alive.len();
-        filter_witnessed(&mut alive, &outputs);
+        let outputs = sweep_operators(
+            pool,
+            &op_bank,
+            Some(cfg.max_binary_named_pairs),
+            &mut [&mut alive],
+        );
         summary.op_sweep_removed = before - alive.len();
         eprintln!(
-            "  [screen 1/4] op sweep ({} unique outputs) removed {} ({} left) in {:.1}s",
-            outputs.n_profiles,
+            "  [screen 1/4] op sweep ({outputs} unique outputs) removed {} ({} left) in {:.1}s",
             summary.op_sweep_removed,
             alive.len(),
             t0.elapsed().as_secs_f64()
@@ -1312,11 +1354,31 @@ mod tests {
         let images = operator_columns(&pool, &bank, None);
         assert_eq!(images.n_profiles, 4);
         let mut batch = vec![vec![0, 2], vec![4, 6], vec![4, 7]];
-        filter_witnessed(&mut batch, &images);
-        assert_eq!(batch, vec![vec![0, 2], vec![4, 7]]);
         let mut second = vec![vec![4, 6]];
-        filter_witnessed(&mut second, &images);
+        let n = sweep_operators(&pool, &bank, None, &mut [&mut batch, &mut second]);
+        assert_eq!(n, images.n_profiles);
+        assert_eq!(batch, vec![vec![0, 2], vec![4, 7]]);
         assert!(second.is_empty());
+    }
+
+    #[test]
+    fn sweep_reuses_full_and_partial_blocks_without_reordering_survivors() {
+        let mut first = LitBits::new(8);
+        first.set(0);
+        first.set(2);
+        let mut last = LitBits::new(8);
+        last.set(4);
+        last.set(6);
+        let mut rows = vec![&first; OUTPUT_BLOCK];
+        rows.push(&last);
+        let mut a = vec![vec![2, 4], vec![0, 2], vec![0, 6], vec![4, 6]];
+        let mut b = vec![vec![4, 6], vec![0, 2], vec![0, 4]];
+        let mut full = a.clone();
+        filter_witnessed(&mut full, &ProfileColumns::from_filtered_bitsets(8, &rows));
+        filter_output_blocks(8, rows.into_iter(), &mut [&mut a, &mut b]);
+        assert_eq!(a, full);
+        assert_eq!(a, vec![vec![2, 4], vec![0, 6]]);
+        assert_eq!(b, vec![vec![0, 4]]);
     }
 
     #[test]

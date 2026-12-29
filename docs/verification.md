@@ -73,11 +73,23 @@ modules across attempts. From `lean/`, run
 `lake env lean --run ../tools/check_catalogue.lean - modules.json stream --public`
 with a JSON array of module names in `modules.json`. Send one JSON array of
 claims per line on standard input, using the format of `catalogue.claim`.
-The `--public` flag matches the import visibility used by `verify-answers`.
+The `--public` flag matches the default import visibility used by
+`verify-answers`.
 Only check trusted proof terms. Elaborating Lean code can execute tactics.
+
+Some definitions have a public name and an opaque body. If a proof uses
+Lean's `import all Foo` to unfold one of them, pass `--import-all Foo` to
+`verify-answers`, or append `--import-all=Foo` after `stream --public`
+for an interactive session. Use `--module` for each ordinary proof import.
+Both options are repeatable. Specifying either gives the import list in
+place of the default `TopologyByExample`. Record the chosen modules with
+the attempt. These options affect proof elaboration only. The statement
+check always uses the modules' public interfaces.
 
 For each batch, the checker prints `[label, null]` for each success, reports
 errors on standard error and ends with a line such as `{"failures":1}`.
+For errors with a source location, the line and column refer to the
+submitted proof string and both start at one.
 Each batch starts with fresh elaboration and axiom-checking state. At end
 of input the exit status is nonzero if any batch failed. Restart after
 rebuilding any imported module. Use the regular one-shot checker for the

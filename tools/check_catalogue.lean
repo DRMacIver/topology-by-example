@@ -137,14 +137,30 @@ private def proofTerm (c : Claim) : TermElabM Term := do
       | _ => `($pr $v)
   return pr
 
+private def checkErrors : MetaM Unit := do
+  if (← Core.getMessageLog).hasErrors then
+    for msg in (← Core.getMessageLog).toList do
+      if msg.severity == .error then
+        throwError "{msg.pos.line}:{msg.pos.column + 1}: {← msg.data.toString}"
+
 private def verify (verified : IO.Ref (Std.HashSet Name)) (c : Claim) (xs : Array Expr) :
     TermElabM Unit := do
   let expected ← elabType (← formula c.target)
   let pr ← proofTerm c
-  -- Suggested corrections use UTF-8 offsets into the parsed proof, even in probe mode.
-  let e ← withTheReader Core.Context ({ · with fileMap := c.proof.toFileMap }) do
-    let e ← elabTermEnsuringType pr expected
-    synthesizeSyntheticMVarsNoPostponing
+  -- Tactics use the positions in the parsed proof to format diagnostics, including
+  -- suggestions. Those byte offsets refer to this field, not the surrounding JSON.
+  let source := FileMap.ofString c.proof
+  let e ← withTheReader Core.Context ({ · with fileMap := source }) do
+    let e ← try
+      let e ← elabTermEnsuringType pr expected
+      synthesizeSyntheticMVarsNoPostponing
+      pure e
+    catch ex =>
+      let some offset := ex.getRef.getPos? | throw ex
+      let pos := source.toPosition offset
+      throwError "{pos.line}:{pos.column + 1}: {ex.toMessageData}"
+    -- A failed tactic may log its error and leave a placeholder in the term.
+    checkErrors
     pure e
   -- Check the expected type and its inhabitant together, in a closed context.
   let t ← instantiateMVars (← mkLambdaFVars xs (.letE `w expected e (.bvar 0) false))
@@ -226,9 +242,7 @@ def test (checks : Array Claim) (scopes : List Name) (mode : String) : MetaM Nat
           else do
             (withoutErrToSorry <| checkClaim verified c).run'
             pure Json.null
-        if (← Core.getMessageLog).hasErrors then
-          for msg in (← Core.getMessageLog).toList do
-            if msg.severity == .error then throwError "{← msg.data.toString}"
+        checkErrors
         if mode != "check" then IO.println (toJson (c.label, data)).compress
     catch e =>
       if mode != "probe" && failures < 30 then
@@ -271,8 +285,17 @@ unsafe def main (args : List String) : IO UInt32 := do
   -- A published statement must work for a reader using the Lean module system.
   -- Import only what the named modules expose, retaining the kernel and axiom checks.
   let mode := modes.headD "check"
-  let publicOnly := modes.drop 1 == ["--public"]
-  unless modes.length ≤ 1 || publicOnly do throw <| IO.userError "unexpected checker option"
+  let useModules := modes[1]? == some "--public"
+  unless modes.length ≤ 1 || useModules do throw <| IO.userError "unexpected checker option"
+  -- A proof may need a definition that Lean keeps opaque across an ordinary
+  -- module boundary. Honour explicit `import all` directives for proofs only.
+  let mut full : Array String := #[]
+  for arg in modes.drop 2 do
+    let flag := "--import-all="
+    let name := (arg.drop flag.length).toString
+    unless (mode == "probe" || mode == "stream") && arg.startsWith flag && !name.isEmpty do
+      throw <| IO.userError s!"unexpected checker option: {arg}"
+    full := full.push name
   unless ["check", "terms", "probe", "probe-indices", "stream"].contains mode do
     throw <| IO.userError "invalid mode"
   let checks : Array Catalogue.Claim ← if mode == "stream" then do
@@ -283,9 +306,12 @@ unsafe def main (args : List String) : IO UInt32 := do
   let modules : Array String ← IO.ofExcept (Json.parse (← IO.FS.readFile imports) >>= fromJson?)
   initSearchPath (← findSysroot)
   enableInitializersExecution
-  let level := if publicOnly then OLeanLevel.exported else OLeanLevel.private
-  let arts ← if publicOnly then publicArtifacts modules else pure {}
-  let env ← importModules (modules.map fun m => { module := m.toName }) {} (loadExts := true)
+  let level := if useModules then OLeanLevel.exported else OLeanLevel.private
+  let arts ← if useModules && full.isEmpty then publicArtifacts modules else pure {}
+  let ordinary := modules.filter (fun m => !full.contains m)
+  let deps : Array Import := ordinary.map (fun m => { module := m.toName }) ++
+    full.map (fun m => { module := m.toName, importAll := true, isExported := false })
+  let env ← importModules deps {} (loadExts := true)
     (level := level) (arts := arts)
   let scopes := [`Cardinal, `Topology, `Filter, `Set]
   let ctx : Core.Context := {

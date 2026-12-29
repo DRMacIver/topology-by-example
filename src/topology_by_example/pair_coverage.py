@@ -440,11 +440,17 @@ def _quotient_transfers(content, axioms):
     return operators, properties
 
 
-def constructions(content, theory, profiles, expressions, axioms=()):
+_COMPACT_CACHE_LIMIT = 4096
+
+
+def constructions(content, theory, profiles, expressions, axioms=(), *, compact=False):
     """Apply checked transfer clauses, taking consequences at every intermediate node.
 
     An unconditional proved existence question can supply an operand. All the
     operators are total, so choosing an arbitrary such witness suffices.
+
+    For large exports, compact mode stores closed profiles as tuples and
+    limits the solver's memo table. The default returns frozensets.
     """
     from functools import cache
     from .construction_queries import parse_recipe
@@ -480,6 +486,13 @@ def constructions(content, theory, profiles, expressions, axioms=()):
                 facts.add(literals[bit.bit_length() - 1])
                 state ^= bit
         closed = theory.consequences(facts, str(expr))
+        if compact:
+            # visit() already retains each intermediate profile by expression.
+            # Avoid keeping two large hash tables per step (seed and result)
+            # in addition to all the profiles needed by the export.
+            closed = tuple(closed)
+            if len(theory.cache) > _COMPACT_CACHE_LIMIT:
+                theory.cache.clear()
         value = sum(1 << positions[lit] for lit in closed if lit in positions)
         return Node(expr, None, 0, 1, value, _bits_prop=bits.prop), closed
 

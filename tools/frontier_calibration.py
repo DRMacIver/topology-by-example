@@ -62,15 +62,17 @@ def draw_release(args):
 
 def draw_rows(args, rows, kb, meta):
     if (len(rows) != 10_000 or len({frozenset(r["lits"]) for r in rows}) != len(rows)
-            or any(r["order_rank"] != i for i, r in enumerate(rows, 1))):
+            or any(type(r["order_rank"]) is not int or r["order_rank"] != i
+                   for i, r in enumerate(rows, 1))):
         raise ValueError("expected 10,000 distinct questions in release order")
     if not all(0 < row["p_strict_unsolved"] < 1 for row in rows):
         raise ValueError("expected a score on every item")
     prop_ids = [p["id"] for p in kb["properties"]]
     for row in rows:
         lits = row["lits"]
-        if (not 2 <= len(lits) <= 6 or len({lit // 2 for lit in lits}) != len(lits)
-                or any(lit < 0 or lit >= 2 * len(prop_ids) for lit in lits)):
+        if (not 2 <= len(lits) <= 6
+                or any(type(lit) is not int or not 0 <= lit < 2 * len(prop_ids) for lit in lits)
+                or len({lit // 2 for lit in lits}) != len(lits)):
             raise ValueError("invalid property codes in portfolio")
     ordered = sorted(rows, key=lambda r: r["p_strict_unsolved"])
     rng = random.Random(args.seed)
