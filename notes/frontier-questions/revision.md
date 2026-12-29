@@ -37,6 +37,13 @@ The first five bands ended at ranks 3,000, 9,000, 18,000, 33,000 and
 62,000. We sampled 24 per band with seed `17732602`. The counts of
 UNSOLVED responses in that order were 16, 14, 11, 7 and 7.
 
+In pilot A there were five same-space implications involving eight
+questions, each implication joining questions assigned to different
+readers. No implication joined this pilot to an earlier or later
+pilot. In the reader comparisons below, whenever we leave out a
+reader we also remove from the fit every question comparable to
+one of that reader's questions. We exclude all eight from reuse.
+
 | Model on pilot A | Predicted unanswered | Observed | Brier score | ROC AUC |
 | --- | ---: | ---: | ---: | ---: |
 | Original | 64.2% | 45.8% | 0.259 | 0.683 |
@@ -49,7 +56,7 @@ unanswered questions for a prediction of about two.
 We then examined [counts of examples](model.md#counting-examples).
 On the pooled 240 questions, leaving each of the six readers out of
 the fit in turn, adding the eight counts to a correction with scales
-0.5, 0.21, 0 and 0 gave a Brier score of 0.193 and an AUC of 0.759.
+0.5, 0.21, 0 and 0 gave a Brier score of 0.194 and an AUC of 0.758.
 These were exploratory comparisons. We had used these data to choose
 features, so testing generalisation required a further pilot.
 
@@ -183,6 +190,16 @@ For the [fourth update](fourth-update.json) we used the first
 600 attempts, including pilot D, with the original score as an
 offset and `--support --correlate --both-signs --scales 0.5 0.2 0.48 0.02`.
 
+As a retrospective check, we fitted this model to all the earlier
+attempts before each of pilots B, C and D. We used this sequence of
+fits to predict each pilot in turn. No training question was comparable
+to a question in the next pilot. The Brier score over these 360
+predictions was 0.202 and the AUC was 0.756. For the 112 predictions
+of at least 70%, the model expected 89.7 unanswered and readers left
+80 unanswered. This comparison uses features chosen during development,
+including work after pilot B. It is distinct from the forecasts
+recorded before opening each pilot.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
@@ -275,6 +292,15 @@ groups of at most 32. For each group, take each sign as an anchor in
 turn and exclude all earlier groups. Every possible question belongs
 to the first group it meets. We take the union within a group since a
 question can meet it more than once.
+
+The search gave 12,361 questions with three conditions and 3,818,578
+with four. A separate check of the 3,830,939 signed lists found no
+duplicates. It recomputed the three or four deletions of every question
+from the profile bits, including the test for an unknown omitted sign
+and the exclusion of high-coverage profiles with no opposing sign.
+It also checked that each four-condition question belonged to the
+right group. All 274,784 inputs of these arities to the earlier
+construction sweeps appeared in this search.
 
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.
