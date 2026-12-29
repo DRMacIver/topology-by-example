@@ -4,10 +4,16 @@ Updated 29 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monog
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
-## Algebraic topology, 29 December
+## Algebraic topology, 27 December
 
 The [survey](algebraic-topology/README.md) connects the library and
 example spaces with the [catalogue questions](algebraic-topology/questions.md).
+The [homogeneous curve theorem](../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md)
+excludes eight assignments from the Polish study. See the
+[inventory guide](algebraic-topology/verification.md) for coverage and reproduction.
+
+### Compact connected CW-complexes, 29 December
+
 The [compact connected CW study](../content/slices/compact-connected-cw-complexes.md)
 now has 390 witnesses among 412 candidates. The change from 374 of 443
 consists of 16 more assignments realised and 31 excluded. Every remaining
@@ -22,10 +28,6 @@ The [H-space theorem](../content/theorems/cw-compact-connected-h-space-euler-zer
 settles TBE-OP-11640. The [guide to the examples](algebraic-topology/examples.md)
 and [work-in-progress monograph](../monographs/wip/compact-connected-cw-complexes/)
 give the constructions, counts and remaining questions.
-
-The [homogeneous curve theorem](../content/theorems/homogeneous-contractible-dimension-one-line-characterisation.md)
-excludes eight assignments from the Polish study. See the
-[inventory guide](algebraic-topology/verification.md) for coverage and reproduction.
 
 ## Verified state on 21 December
 
