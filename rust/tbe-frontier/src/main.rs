@@ -893,6 +893,8 @@ fn run() -> Result<(), String> {
             serde_json::to_writer(std::io::stdout().lock(), &items).map_err(|e| e.to_string())?;
         }
         "dump-closures" => {
+            use rayon::prelude::*;
+
             let pool_path = required(rest, "--pool")?;
             let queries_path = required(rest, "--queries")?;
             let out_path = required(rest, "--out")?;
@@ -902,28 +904,38 @@ fn run() -> Result<(), String> {
             }
             let queries: Vec<Vec<u16>> = load_json(&queries_path)?;
             let n_props = pool.prop_ids.len();
-            let mut sat = solver_from_clauses(n_props, &pool.zfc_clauses);
-            let mut out: Vec<Option<Vec<u16>>> = Vec::with_capacity(queries.len());
-            for q in &queries {
-                if q.iter().any(|&l| l as usize >= 2 * n_props) {
-                    return Err("literal outside the pool".into());
-                }
-                let cl = exact_closure(&mut sat, n_props, q)
-                    .map(|bits| bits.iter_ones().map(|i| i as u16).collect());
-                out.push(cl);
+            if queries.iter().flatten().any(|&l| l as usize >= 2 * n_props) {
+                return Err("literal outside the pool".into());
             }
+            // Reuse a solver within each batch while bounding the growth of
+            // its learnt clauses. The indexed collection preserves input order.
+            let out: Vec<Option<Vec<u16>>> = queries
+                .par_chunks(512)
+                .flat_map_iter(|batch| {
+                    let mut sat = solver_from_clauses(n_props, &pool.zfc_clauses);
+                    batch.iter().map(move |q| {
+                        exact_closure(&mut sat, n_props, q)
+                            .map(|bits| bits.iter_ones().map(|i| i as u16).collect())
+                    })
+                })
+                .collect();
             if let Some(path) = value(rest, "--support-out")? {
                 use tbe_frontier::support::{Support, NAMES};
                 let support = Support::new(&pool);
                 let rows: Vec<_> = queries.iter().map(|q| support.features(q)).collect();
-                save_json(
-                    &path,
-                    &serde_json::json!({
-                        "pool_digest": pool.digest(),
-                        "names": NAMES,
-                        "rows": rows,
-                    }),
-                )?;
+                let mut data = serde_json::json!({
+                    "pool_digest": pool.digest(),
+                    "names": NAMES,
+                    "rows": rows,
+                });
+                if has_flag(rest, "--pair-counts") {
+                    let named = pool.profiles.iter().filter(|p| p.is_named).count();
+                    data["totals"] = serde_json::json!([pool.profiles.len(), named]);
+                    data["pairs"] = serde_json::json!(support.pair_counts());
+                }
+                save_json(&path, &data)?;
+            } else if has_flag(rest, "--pair-counts") {
+                return Err("--pair-counts requires --support-out".into());
             }
             save_json(&out_path, &out)?;
             let ok = out.iter().filter(|x| x.is_some()).count();

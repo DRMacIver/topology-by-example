@@ -268,6 +268,31 @@ def expand_prior(model, prop_ids):
     return intercept, weights
 
 
+def sign_factor(support, width):
+    """Factor a correlation matrix for the regularisation of signed effects."""
+    import numpy as np
+
+    # Each pair count gives a dot product of two indicator columns. Their
+    # diagonal entries give the sums, so no list of space names is needed.
+    joint = np.empty((width, width, 2))
+    for i, row in zip(range(width), support["pairs"], strict=True):
+        if len(row) != i + 1:
+            raise ValueError("expected lower triangular profile counts")
+        joint[i, :i+1] = joint[:i+1, i] = row
+    # Keep some independent variation even for signs always seen together.
+    covariance = 0.3 * np.eye(width)
+    for j, (total, weight) in enumerate(zip(support["totals"], (0.6, 0.4), strict=True)):
+        if not total:
+            continue
+        counts = joint[:, :, j]
+        gram = counts - np.outer(counts.diagonal(), counts.diagonal()) / total
+        norm = np.sqrt(np.maximum(gram.diagonal(), 0))
+        divisor = np.outer(norm, norm)
+        correlation = np.divide(gram, divisor, where=divisor > 0, out=np.zeros_like(gram))
+        covariance += 0.7 * weight * correlation
+    return np.linalg.cholesky(covariance)
+
+
 def adapt_head(prop_ids, names, x, y, prior, scales, support=None):
     """Fit a regularised logistic correction with the prior logit as offset."""
     import numpy as np
@@ -293,7 +318,9 @@ def adapt_head(prop_ids, names, x, y, prior, scales, support=None):
     stds[stds < 1e-12] = 1
     scale = shape / stds
     scale[0] = slope
-    design = np.column_stack(((counts - means) * scale, raw * x[:, :n], closed * x[:, n:2*n]))
+    factor = sign_factor(support, n) if support is not None and "pairs" in support else None
+    signs = x[:, :n] if factor is None else x[:, :n] @ factor
+    design = np.column_stack(((counts - means) * scale, raw * signs, closed * x[:, n:2*n]))
 
     def objective(params):
         z = offset + params[0] + design @ params[1:]
@@ -311,7 +338,10 @@ def adapt_head(prop_ids, names, x, y, prior, scales, support=None):
     # Fold the sign counts into the literal weights. The profile counts
     # remain separate since they depend on the conjunction as a whole.
     out = (1 + extra) * initial
-    out[:n] += fit.x[start:start+n] * raw + arity
+    coefficients = fit.x[start:start+n]
+    if factor is not None:
+        coefficients = factor @ coefficients
+    out[:n] += coefficients * raw + arity
     out[1:n:2] += neg_raw
     out[n:] += fit.x[start+n:] * closed
     out[n::2] += positive
@@ -340,6 +370,8 @@ def fit_model(args, items, labels):
         path = Path(tmp) / "support.json"
         if args.support:
             cmd.extend(["--support-out", path])
+        if args.correlate:
+            cmd.append("--pair-counts")
         subprocess.run(cmd, check=True)
         support = read(path) if args.support else None
         names, x = features(prop_ids, queries, read(c))
@@ -351,6 +383,7 @@ def fit_model(args, items, labels):
         return {
             "kb_fingerprint": kb["fingerprint"],
             **({"pool_digest": support["pool_digest"]} if support is not None else {}),
+            **({"correlate": True} if args.correlate else {}),
             "sample_size": len(items),
             "scales": scales,
             "count_properties": prop_ids,
@@ -465,6 +498,8 @@ def main():
     fit.add_argument("--prior", type=Path, help="update a projected model using new first attempts")
     fit.add_argument("--support", action="store_true",
                      help="include example counts for individual signs and one-condition deletions")
+    fit.add_argument("--correlate", action="store_true",
+                     help="correlate fitted sign effects using co-occurrence in example profiles")
     fit.add_argument("--scales", type=float, nargs=4, metavar=("SLOPE", "COUNT", "RAW", "CLOSURE"),
                      help="regularisation scales for the correction to --prior")
     sample = modes.add_parser("draw")
@@ -482,6 +517,8 @@ def main():
         parser.error("--scales requires --prior")
     if args.mode == "fit" and args.support and args.prior is None:
         parser.error("--support requires --prior")
+    if args.mode == "fit" and args.correlate and not args.support:
+        parser.error("--correlate requires --support")
     if args.mode == "draw":
         if args.items.is_dir():
             if not args.pool or not args.model_json or args.metadata:

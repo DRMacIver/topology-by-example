@@ -55,6 +55,28 @@ impl Support {
         }
     }
 
+    /// Joint counts for fitting correlated effects of signed conditions.
+    /// Each lower triangular entry counts all profiles, then named profiles.
+    /// A missing sign contributes to neither its own count nor its opposite's.
+    pub fn pair_counts(&self) -> Vec<Vec<[u32; 2]>> {
+        (0..self.total_count.len())
+            .map(|i| {
+                let left = self.columns.col(i);
+                (0..=i)
+                    .map(|j| {
+                        let right = self.columns.col(j);
+                        let mut count = [0, 0];
+                        for ((&a, &b), &named) in left.iter().zip(right).zip(&self.named) {
+                            count[0] += (a & b).count_ones();
+                            count[1] += (a & b & named).count_ones();
+                        }
+                        count
+                    })
+                    .collect()
+            })
+            .collect()
+    }
+
     /// For each signed literal, count profiles containing it. For each deletion,
     /// count profiles containing the remaining literals. Transform each count
     /// with log(1 + count) before aggregating. Use zero for an empty group.
@@ -141,6 +163,13 @@ mod tests {
             profile(false, &[0, 4]),
         ]);
         let support = Support::from_profiles(6, &data);
+        let pairs = support.pair_counts();
+        assert_eq!(pairs[0], [[65, 64]]);
+        assert_eq!(pairs[3][0], [64, 64]);
+        assert_eq!(pairs[3][3], [66, 65]);
+        assert_eq!(pairs[4][0], [1, 0]);
+        assert_eq!(pairs[4][3], [2, 1]);
+        assert_eq!(pairs[5], [[0, 0]; 6]);
         let log = |x: f64| x.ln_1p();
         let expected = [
             log(3.),

@@ -408,5 +408,36 @@ the table. The fit absorbs their centring and scaling into the
 coefficients and intercept. [The independent check](crosscheck.py)
 reconstructs the counts directly from the recorded profiles.
 
+## Sharing information between signed conditions
+
+Some predicates appear in very few attempts. We can learn something
+about them from predicates which occur on similar examples. Add
+`--correlate` to `--support` to use this information in fitting the
+coefficients of the conditions as stated.
+
+Make one indicator column for each sign. An entry is one exactly when
+the profile records the sign. Unknown values give zeros in both columns
+of a predicate. Centre the columns, divide each nonconstant column by
+its Euclidean norm and leave constant columns at zero. Take the Gram
+matrix $R$ of these columns for all profiles and repeat the calculation
+on just the named profiles to obtain $R_N$. Each matrix can be computed
+from the numbers of profiles recording each pair of signs, including a
+sign paired with itself.
+
+Let $L$ be the lower triangular Cholesky factor of
+
+$$
+LL^\mathsf{T} = 0.3 I + 0.7 (0.6 R + 0.4 R_N).
+$$
+
+The identity term keeps this positive definite even when two signs
+always occur together. If $X$ records the signed conditions of the
+questions in the training set, replace $X$ by $XL$ in the correction,
+using the same scale for this block. The original model and the
+coefficients of logical consequences keep their previous treatment.
+For fitted coefficients $b$ of the transformed block, the correction
+can be evaluated as $X(Lb)$. The exported model therefore uses ordinary
+signed coefficients. No matrix computation is needed during selection.
+
 This note was written by Codex (OpenAI's AI model) working under the
 direction of David R. MacIver.

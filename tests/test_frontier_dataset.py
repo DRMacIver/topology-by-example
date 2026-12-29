@@ -1196,14 +1196,26 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
                                   for stem in ["support", "queries", "closures"])
     signed = [s["lits"] for s in scores] + [[1, 3, 5], [0, 2, 6, 11]]
     queries.write_text(json.dumps(signed))
-    run("dump-closures", "--pool", pool_p, "--queries", queries, "--out", closures,
-        "--support-out", support)
+    dump = ["dump-closures", "--pool", pool_p, "--queries", queries, "--out", closures]
+    assert "--support-out" in run(*dump, "--pair-counts", fail=True)
+    run(*dump, "--support-out", support, "--pair-counts")
     counts = json.loads(support.read_text())
     columns, _ = check["profile_columns"](pool_data, 4)
     named_mask = sum(1 << i for i, p in enumerate(pool_data["profiles"]) if p["is_named"])
+    assert counts["totals"] == [len(pool_data["profiles"]), named_mask.bit_count()]
+    assert counts["pairs"] == [
+        [[(left & right).bit_count(), (left & right & named_mask).bit_count()]
+         for right in columns[:i+1]] for i, left in enumerate(columns)
+    ]
     for q, values in zip(signed, counts["rows"], strict=True):
         assert dict(zip(counts["names"], values, strict=True)) == pytest.approx(
             check["support_features"](q, columns, named_mask))
+    # Check order and contradictions across multiple solver batches.
+    single = json.loads(closures.read_bytes())
+    repeat = 1024 // (1 + len(signed)) + 1
+    queries.write_text(json.dumps((signed + [[0, 1]]) * repeat))
+    run(*dump)
+    assert json.loads(closures.read_bytes()) == (single + [None]) * repeat
     profile_model = tmp_path / "with-support.json"
     augmented = json.loads(model.read_text())
     augmented.update(count_properties=pool_data["prop_ids"], numeric_features=[],
@@ -1218,7 +1230,7 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     profile_model.write_text(json.dumps(augmented))
     rescored = json.loads(subprocess.check_output([bin_path, *with_profiles]))
     assert len(rescored) == len(scores)
-    for row, cl in zip(rescored, json.loads(closures.read_text())[:-2], strict=True):
+    for row, cl in zip(rescored, single[:-2], strict=True):
         assert row["p_strict_unsolved"] == pytest.approx(check["probability"](
             row["lits"], cl, pool_data["prop_ids"], augmented, cols=columns, named=named_mask
         ), abs=1e-12)

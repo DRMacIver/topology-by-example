@@ -46,6 +46,42 @@ the fit in turn, adding the eight counts to a correction with scales
 These were exploratory comparisons. We had used these data to choose
 features, so testing generalisation required a further pilot.
 
+### Pilot B
+
+We tried to build a better set of 10,000 from the existing reserves.
+We excluded the first trial and pilot A, ranked by a weighted mean of
+three predictions, and penalised questions comparable with many others.
+We used the original frequency caps and rejected repeated property
+sets and comparable questions as we went. We divided the resulting list
+into fifths by predicted probability and drew 24 from each with seed
+`17732603`.
+
+| Forecast on pilot B | Predicted unanswered | Observed | Brier score | ROC AUC |
+| --- | ---: | ---: | ---: | ---: |
+| Original | 56.5% | 35.0% | 0.243 | 0.732 |
+| Weighted mean used for the draw | 39.5% | 35.0% | 0.181 | 0.764 |
+| Example counts with independent sign effects | 39.7% | 35.0% | 0.183 | 0.768 |
+| Example counts with correlated sign effects | 39.6% | 35.0% | 0.181 | 0.776 |
+
+The last two forecasts use [counts and correlations](model.md#counting-examples)
+with scales 0.5, 0.2, 0.57 and 0.035, and 0.5, 0.2, 0.48 and 0.02
+respectively. All predictions were made before opening the responses.
+The differences among the updated fits are small. The Brier score for
+the weighted mean improved over the original for each of the three
+readers.
+
+Readers left 3, 6, 3, 11 and 19 questions unanswered in successive
+fifths. In all, 42 of 120 were unanswered. Even with a useful ranking,
+the original searches supplied too few high-scoring questions to make
+up a set of 10,000. We had already started a wider search to test the
+model on properties absent from the original training set.
+
+For the [third update](third-update.json) we used the original model
+as the offset and fitted a correction to all 360 first responses with
+`--support --correlate --scales 0.5 0.2 0.48 0.02`. The named examples
+and the full collection of profiles gave similar predictive performance
+when used separately. We kept the previously tested combination of both.
+
 ## Extending the search
 
 All 394 predicates are available for the new searches. The original
