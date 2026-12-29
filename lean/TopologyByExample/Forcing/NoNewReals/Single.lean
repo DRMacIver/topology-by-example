@@ -64,10 +64,57 @@ model can serve twice when the one-model criterion applies. -/
       LB S q g → GenAt S c N q → GenAt S c J q →
         ∃ r ∈ (full S).P, dom r ⊆ insert c c ∧ restrict r c = q ∧ LB S r g'
 
+/-- Uniform extension with both filters required to belong to a specified set. -/
+@[expose] def ExtendsFiltersKeeping (S : CSIterSpec M κ) (o θ K : ZFSet.{u}) {c : ZFSet.{u}}
+    (hc : c ∈ κ) (R : ZFSet.{u} → ZFSet.{u} → Prop) (T : ZFSet.{u}) : Prop :=
+  ∀ {θ' N J g p}, NoNew (before S hc) → Params S o θ K → Params S o θ' N → Params S o θ' J →
+    K ∈ N → K ∈ J → R N J → c ∈ K →
+    powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
+      (binPairs M.carrier)))) ∈ N → g ∈ M.carrier → Filt S K c g → g ∈ T →
+    p ∈ (full S).P → p ∈ K → dom p ⊆ insert c c → restrict p c ∈ g →
+    (∃ q ∈ (full S).P, dom q ⊆ c ∧ LB S q g ∧ GenAt S c N q ∧ GenAt S c J q) →
+    ∃ g' ∈ M.carrier, g' ∈ T ∧ Filt S K (insert c c) g' ∧ p ∈ g' ∧ ∀ q ∈ (full S).P, dom q ⊆ c →
+      LB S q g → GenAt S c N q → GenAt S c J q →
+        ∃ r ∈ (full S).P, dom r ⊆ insert c c ∧ restrict r c = q ∧ LB S r g'
+
+/-- At a fixed model, ask for a family of common names satisfying an additional condition
+in the first generic extension. -/
+@[expose] def CommonNamesKeeping (P : ForcingPoset M.carrier)
+    (Q : ∀ G (hG : IsGeneric P G), ForcingPoset (M.extend P hG).carrier)
+    (R : ZFSet.{u} → ZFSet.{u} → Prop) (K T : ZFSet.{u})
+    (Y : ∀ G, IsGeneric P G → ZFSet.{u} → Prop) : Prop :=
+  ∀ {C L θ θ' N J g G₀ σ}, g ∈ T → NoNew P → IsName P.P C → (∀ G hG, val G C = (Q G hG).P) →
+    L ∈ names P K → (∀ G hG, val G L = (Q G hG).le) →
+    Base P C θ K → Base P C θ' N → Base P C θ' J → K ∈ N → K ∈ J → R N J →
+    powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier
+      (ZFSet.prod K (binPairs M.carrier)))) ∈ N → MeetsDense P K g →
+    ∀ h₀ : Suits P K N g G₀, GenFor P J G₀ → σ ∈ names P K → val G₀ σ ∈ (Q G₀ h₀.generic).P →
+      ∃ W ∈ M.carrier, W ⊆ names P K ∧ σ ∈ W ∧ Y G₀ h₀.generic W ∧
+        (∀ x ∈ W, val G₀ x ∈ (Q G₀ h₀.generic).P) ∧
+        (∀ D ∈ genericSubmodel P K G₀, D ⊆ (Q G₀ h₀.generic).P →
+          (Q G₀ h₀.generic).IsDense D → ∃ x ∈ W, val G₀ x ∈ D) ∧
+        ∀ G (hG : Suits P K N g G), GenFor P J G → ∃ ρ ∈ (Q G hG.generic).P,
+          ∀ x ∈ W, (Q G hG.generic).Le ρ (val G x)
+
 /-- The elements of the canonical name for the set of conditions at the coordinate `c`. -/
 def IsConds (S : CSIterSpec M κ) (hc : c ∈ κ) (C : ZFSet.{u}) : Prop :=
   ∀ z, z ∈ C ↔ ∃ a b, ZFSet.pair a b ∈ twoStepP M (before S hc) (csIterStageQ M S hc) ∧
     z = ZFSet.pair b a
+
+/-- The way the values of the new names determine the extended filter. -/
+@[expose] def Transfers (S : CSIterSpec M κ) (o θ K : ZFSet.{u}) {c : ZFSet.{u}}
+    (hc : c ∈ κ) (T : ZFSet.{u})
+    (Y : ∀ G, IsGeneric (before S hc) G → ZFSet.{u} → Prop) : Prop :=
+  ∀ {θ' C N g G₀ W g'}, Params S o θ K → c ∈ K → IsConds S hc C →
+    IsName (before S hc).P C →
+    (∀ G (hG : IsGeneric (before S hc) G), val G C = ((csIterStageQ M S hc).eval hG).P) →
+    Base (before S hc) C θ K →
+    Base (before S hc) C θ' N → K ∈ N → g ∈ M.carrier → Filt S K c g → g ∈ T →
+    MeetsDense (before S hc) K g → ∀ h₀ : Suits (before S hc) K N g G₀,
+    W ∈ M.carrier → W ⊆ names (before S hc) K → Y G₀ h₀.generic W → g' ∈ M.carrier →
+    (∀ t, t ∈ g' ↔ (t ∈ K ∧ t ∈ (full S).P) ∧ dom t ⊆ insert c c ∧ restrict t c ∈ g ∧
+      ∃ π ∈ W, ((csIterStageQ M S hc).eval h₀.generic).Le (val G₀ π) (val G₀ (entryAt o c t))) →
+    g' ∈ T
 
 /-- The parameters of the stage before `c` belong to the submodel. -/
 theorem Params.base (hK : Params S o θ K) (hc : c ∈ κ) (hcK : c ∈ K) :
@@ -180,13 +227,14 @@ private theorem pureDelta0_values : PureDelta0 fun ρ : ℕ → ZFSet.{u} ↦ �
     (.bex_pair_mem 5 (((PureDelta0.pair_mem 6 1 2).or ((PureDelta0.mem_dom 6 2).not.and
       (PureDelta0.eq 1 8))).and (PureDelta0.eq 0 3))))
 
-/-- Common names at models satisfying `B` give uniform extension at each such model. -/
-theorem extendsFiltersAt {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)
-    (B : ZFSet.{u} → Prop) (hB : B K)
-    (hcom : CommonNamesWith (before S hc) (fun _ hG ↦ (csIterStageQ M S hc).eval hG) R
-      (fun K ↦ B K ∧ o ∈ K ∧ c ∈ K)) :
-    ExtendsFiltersWith S o θ K hc R := by
-  intro θ' N J g p hnn hK hN hJ hKN hKJ hR hcK hU hgM hg hp hpK hpc hpg hq₀
+/-- The common names construction with an invariant on the successive filters. -/
+theorem extendsFiltersKeeping {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)
+    {T : ZFSet.{u}} {Y : ∀ G, IsGeneric (before S hc) G → ZFSet.{u} → Prop}
+    (hcom : o ∈ K → c ∈ K → CommonNamesKeeping (before S hc)
+      (fun _ hG ↦ (csIterStageQ M S hc).eval hG) R K T Y)
+    (htr : Transfers S o θ K hc T Y) :
+    ExtendsFiltersKeeping S o θ K hc R T := by
+  intro θ' N J g p hnn hK hN hJ hKN hKJ hR hcK hU hgM hg hgT hp hpK hpc hpg hq₀
   have hcI := ZFSet.mem_insert_of_mem κ hc
   have hsI := succ_stage hc S
   have hcM := TransitiveModel.trans S.κ_mem hc
@@ -216,7 +264,8 @@ theorem extendsFiltersAt {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIte
   have hnm {t} (ht : t ∈ (full S).P) (htK : t ∈ K) : entryAt o c t ∈ names P K :=
     mem_names.mpr ⟨entryAt_mem htop hc hKm hK.top hcK ht htK,
       Q.B_names _ (entryAt_B htop hc ht)⟩
-  obtain ⟨W, hW, hWK, hσW, hWc, hWd, hWl⟩ := hcom ⟨hB, hK.top, hcK⟩ hnn hCn hCv hL hLv
+  obtain ⟨W, hW, hWK, hσW, hYW, hWc, hWd, hWl⟩ := hcom hK.top hcK hgT hnn hCn hCv
+    hL hLv
     hKb hNb hJb hKN hKJ hR hU hgm hs₀ ⟨q₀, hqG₀, (genAt_iff hcI).mp hq₀J⟩
       (hnm hp hpK) (val_entryAt_mem htop hc hp hG₀ (hs₀.sub _ hpg))
   change W ⊆ names P K at hWK
@@ -262,7 +311,9 @@ theorem extendsFiltersAt {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIte
     refine isCountableIn_of_subset hg'V (hMV hKm.elem.1) (fun t ht ↦ (hgm'.mp ht).1.1) ?_
     obtain ⟨f, hf, h⟩ := hKc
     exact ⟨f, hMV hf, h⟩
-  refine ⟨g', hg'M, ⟨fun t ht ↦ ?_, fun t ht t' ht' htc' hle ↦ ?_, fun D hD hDs hDd ↦ ?_⟩,
+  have hg'T := htr hK hcK hC hCn hCv hKb hNb hKN hgM hg hgT hgm hs₀ hW hWK hYW hg'M
+    (fun _ ↦ hgm')
+  refine ⟨g', hg'M, hg'T, ⟨fun t ht ↦ ?_, fun t ht t' ht' htc' hle ↦ ?_, fun D hD hDs hDd ↦ ?_⟩,
     hgm'.mpr ⟨⟨hpK, hp⟩, hpc, hpg, _, hσW, ?_⟩, fun q hq hqc hql hqN hqJ ↦ ?_⟩
   · obtain ⟨⟨h₁, h₂⟩, h₃, -⟩ := hgm'.mp ht
     exact ⟨h₁, h₂, h₃⟩
@@ -365,6 +416,32 @@ theorem extendsFiltersAt {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIte
     rw [ForcingPoset.Le, ← hLv G₀ hG₀] at hle
     exact (hKb.transfer hG₀ hG (hs₀.agree hs hgm) (PureDelta0.pair_mem 0 1 2)
       [x, entryAt o c t, L] (by simp [hWK hx, hnm ht htK, hL])).mp hle
+
+/-- Common names at models satisfying `B` give uniform extension at each such model. -/
+theorem extendsFiltersAt {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)
+    (B : ZFSet.{u} → Prop) (hB : B K)
+    (hcom : CommonNamesWith (before S hc) (fun _ hG ↦ (csIterStageQ M S hc).eval hG) R
+      (fun K ↦ B K ∧ o ∈ K ∧ c ∈ K)) :
+    ExtendsFiltersWith S o θ K hc R := by
+  intro θ' N J g p hnn hK hN hJ hKN hKJ hR hcK hU hgM hg hp hpK hpc hpg hq₀
+  let T := powersetIn M.carrier K
+  have hgT : g ∈ T := (mem_powersetIn hK.model.elem.1).mpr
+    ⟨hgM, fun t ht ↦ (hg.sub t ht).1⟩
+  have hcom' : CommonNamesKeeping (before S hc) (fun _ hG ↦ (csIterStageQ M S hc).eval hG)
+      R K T (fun _ _ _ ↦ True) := by
+    intro C L θ₁ θ₂ N J g G₀ σ _ hnn hCn hCv hL hLv hKb hNb hJb hKN hKJ hR hU hgm hs hJ hσ hv
+    obtain ⟨W, hm, hs, hx, hw⟩ := hcom ⟨hB, hK.top, hcK⟩ hnn hCn hCv hL hLv hKb hNb hJb
+      hKN hKJ hR hU hgm hs hJ hσ hv
+    exact ⟨W, hm, hs, hx, trivial, hw⟩
+  have htr : Transfers S o θ K hc T (fun _ _ _ ↦ True) := by
+    unfold Transfers
+    intros
+    rename_i hm hh
+    exact (mem_powersetIn hK.model.elem.1).mpr ⟨hm, fun t ht ↦ ((hh t).mp ht).1.1⟩
+  obtain ⟨g', hm, -, hf⟩ := extendsFiltersKeeping (Y := fun _ _ _ ↦ True) (T := T)
+    (R := R) (K := K) (θ := θ) htop hc hproper (fun _ _ ↦ hcom') htr
+    hnn hK hN hJ hKN hKJ hR hcK hU hgM hg hgT hp hpK hpc hpg hq₀
+  exact ⟨g', hm, hf⟩
 
 /-- Common names yield a uniform extension of a filter at a successor stage. -/
 theorem extendsFiltersOf {R : ZFSet.{u} → ZFSet.{u} → Prop} (hproper : CSIterAllProper M S)

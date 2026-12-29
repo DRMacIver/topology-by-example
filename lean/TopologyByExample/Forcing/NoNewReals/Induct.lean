@@ -29,6 +29,32 @@ open TransitiveModel CSIter PPointLimit TreePoset
 variable {M : CTM.{u}} {κ : ZFSet.{u}} {S : CSIterSpec M κ}
   {θ θ₀ K X Z n a b c f o p q r : ZFSet.{u}}
 
+/-- Construct a tower above a specified first model. Include an additional set of
+allowed filters in the common parameters of the tower. -/
+theorem tower_with {T : ZFSet.{u}} (hS : ChainIter S o) (hbase : Params S o θ₀ K)
+    (hf : ∀ c (hc : c ∈ κ), ExtendsAt S o θ₀ K hc) (ht : T ∈ M.carrier) :
+    ∃ θ X n, CtxWith S o θ₀ θ K X n T := by
+  have hK := hbase.model
+  have hPw := powersetIn_mem (M := M.carrier) (full S).P_mem
+  have hKM := hK.elem.1
+  have hc : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
+      (binPairs M.carrier)))) ∈ M.carrier :=
+    powersetIn_mem (prod_mem hKM (finSubsetsIn_mem (prod_mem hKM binPairs_mem)))
+  obtain ⟨θ, X, hX, hXl⟩ := exists_model_list (V := M.carrier) [(full S).P, (full S).le,
+    powersetIn M.carrier (full S).P, o, K, binPairs M.carrier, powersetIn M.carrier K,
+      powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
+        (binPairs M.carrier)))), T] (by
+          simp [(full S).P_mem, (full S).le_mem, hPw, hS.top.mem, hKM, binPairs_mem,
+            powersetIn_mem hKM, hc, ht])
+  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hXl
+  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, h₉⟩ := hXl
+  obtain ⟨m, hm⟩ := exists_tower hX.mem hX.regular hX.large
+    (succ_ordinal_mem (succ_ordinal_mem S.κ_mem))
+    (ZFSet.isOrdinal_succ (ZFSet.isOrdinal_succ S.κ_ord)) hKM hK.elem.2.1
+    (hX.hered h₅) hX.elem.1 hX.elem.2.1 hX.elem.2.2.1
+  obtain ⟨n, hn⟩ := PairTower.of_tower S.κ_mem S.κ_ord hK h₅ hm
+  exact ⟨θ, X, n, ⟨hS, hf, hbase, hn, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩, h₉⟩
+
 /-- Towers exist, with given parameters in the first submodel. -/
 theorem exists_ctx (hS : FusionIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l, x ∈ M.carrier) :
     ∃ θ₀ θ K X n, Ctx S o θ₀ θ K X n ∧ ∀ x ∈ l, x ∈ K := by
@@ -41,45 +67,16 @@ theorem exists_ctx (hS : FusionIter S o) (l : List ZFSet.{u}) (hl : ∀ x ∈ l,
         rcases hx with rfl | rfl | rfl | rfl | rfl
         exacts [(full S).P_mem, (full S).le_mem, hPw, hS.top.mem, binPairs_mem]
       · exact hl x hx)
-  have hKM := hK.elem.1
-  have hc : powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
-      (binPairs M.carrier)))) ∈ M.carrier :=
-    powersetIn_mem (prod_mem hKM (finSubsetsIn_mem (prod_mem hKM binPairs_mem)))
-  obtain ⟨θ, X, hX, hXl⟩ := exists_model_list (V := M.carrier) [(full S).P, (full S).le,
-    powersetIn M.carrier (full S).P, o, K, binPairs M.carrier, powersetIn M.carrier K,
-      powersetIn M.carrier (ZFSet.prod K (finSubsetsIn M.carrier (ZFSet.prod K
-        (binPairs M.carrier))))] (by
-          simp [(full S).P_mem, (full S).le_mem, hPw, hS.top.mem, hKM, binPairs_mem,
-            powersetIn_mem hKM, hc])
-  simp only [List.mem_cons, List.not_mem_nil, or_false, forall_eq_or_imp, forall_eq] at hXl
-  obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ := hXl
-  obtain ⟨m, hm⟩ := exists_tower hX.mem hX.regular hX.large
-    (succ_ordinal_mem (succ_ordinal_mem S.κ_mem))
-    (ZFSet.isOrdinal_succ (ZFSet.isOrdinal_succ S.κ_ord)) hKM hK.elem.2.1
-    (hX.hered h₅) hX.elem.1 hX.elem.2.1 hX.elem.2.2.1
-  obtain ⟨n, hn⟩ := PairTower.of_tower S.κ_mem S.κ_ord hK h₅ hm
-  exact ⟨θ₀, θ, K, X, n, ⟨hS.toChainIter, hf,
+  have hbase : Params S o θ₀ K :=
     ⟨hK, hKl _ (by simp), hKl _ (by simp), hK.hered (hKl _ (by simp)),
-    hKl _ (by simp), hKl _ (by simp)⟩, hn, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩,
-      fun x hx ↦ hKl x (List.mem_append.mpr (.inr hx))⟩
+      hKl _ (by simp), hKl _ (by simp)⟩
+  obtain ⟨θ, X, n, hctx⟩ := tower_with hS.toChainIter hbase hf (powersetIn_mem hK.elem.1)
+  exact ⟨θ₀, θ, K, X, n, hctx.toCtx, fun x hx ↦ hKl x (List.mem_append.mpr (.inr hx))⟩
 
-/-- The stage `a` has master conditions if filters have uniform extensions from the first stage to
-the stage `a`. -/
-theorem hasMasters_of_step (hS : FusionIter S o) (ha : a ∈ insert κ κ)
-    (h : ∀ θ₀ θ K X n, Ctx S o θ₀ θ K X n → a ∈ K → ∅ ∈ K → Step S K n ∅ a) :
-    HasMasters (csIterPoset M S ha) := by
-  intro q hq l hl
-  have haM := csIter_mem_M S ha
-  have hqM := TransitiveModel.trans (csIterPoset M S ha).P_mem hq
-  obtain ⟨hqP, hqa⟩ := (mem_stage ha).mp hq
-  obtain ⟨θ₀, θ, K, X, n, hC, hKl⟩ := exists_ctx hS (a :: q :: ∅ :: l) (by
-    intro x hx
-    simp only [List.mem_cons] at hx
-    rcases hx with rfl | rfl | rfl | hx
-    exacts [haM, hqM, empty_mem _, hl x hx])
-  have haK := hKl a (by simp)
-  have hqK := hKl q (by simp)
-  have h0K : ∅ ∈ K := hKl ∅ (by simp)
+/-- The unique filter on the empty stage and its suitable lower bound. -/
+theorem Ctx.initial (hC : Ctx S o θ₀ θ K X n) (h0K : ∅ ∈ K) (a : ZFSet.{u}) :
+    Filt S K ∅ {∅} ∧ InTower n ∅ {∅} ∧ (∀ p, restrict p ∅ ∈ ({∅} : ZFSet.{u})) ∧
+      Suit S n ∅ a {∅} ∅ := by
   have hone : (∅ : ZFSet.{u}) ∈ (full S).P := (full S).one_mem_P
   have hd0 (y : ZFSet.{u}) : dom ∅ ⊆ y := fun x hx ↦ by
     obtain ⟨_, h⟩ := mem_dom.mp hx
@@ -111,9 +108,29 @@ theorem hasMasters_of_step (hS : FusionIter S o) (ha : a ∈ insert κ κ)
     subst hd'
     rw [he hv hvd]
     exact ⟨∅, hd, hC.K_sub hξ h0K, ∅, hone, hd0 _, .refl hone, .refl hone⟩
+  exact ⟨hg, hgt, fun _ ↦ hs0.mpr (hr0 _), hsuit⟩
+
+/-- The stage `a` has master conditions if filters have uniform extensions from the first stage to
+the stage `a`. -/
+theorem hasMasters_of_step (hS : FusionIter S o) (ha : a ∈ insert κ κ)
+    (h : ∀ θ₀ θ K X n, Ctx S o θ₀ θ K X n → a ∈ K → ∅ ∈ K → Step S K n ∅ a) :
+    HasMasters (csIterPoset M S ha) := by
+  intro q hq l hl
+  have haM := csIter_mem_M S ha
+  have hqM := TransitiveModel.trans (csIterPoset M S ha).P_mem hq
+  obtain ⟨hqP, hqa⟩ := (mem_stage ha).mp hq
+  obtain ⟨θ₀, θ, K, X, n, hC, hKl⟩ := exists_ctx hS (a :: q :: ∅ :: l) (by
+    intro x hx
+    simp only [List.mem_cons] at hx
+    rcases hx with rfl | rfl | rfl | hx
+    exacts [haM, hqM, empty_mem _, hl x hx])
+  have haK := hKl a (by simp)
+  have hqK := hKl q (by simp)
+  have h0K : ∅ ∈ K := hKl ∅ (by simp)
+  obtain ⟨hg, hgt, hr0, hsuit⟩ := hC.initial h0K a
   obtain ⟨g, -, hgF, hqg, hu⟩ := h θ₀ θ K X n hC haK h0K {∅} hg hgt q hqK hqP hqa
-    (by rw [hr0]; exact hs0.mpr rfl) ⟨∅, hsuit⟩
-  obtain ⟨r, -, hra, -, hrl⟩ := hu ∅ hone hsuit
+    (hr0 q) ⟨∅, hsuit⟩
+  obtain ⟨r, -, hra, -, hrl⟩ := hu ∅ hsuit.1 hsuit
   refine ⟨θ₀, K, hC.base.model, fun x hx ↦ hKl x (by simp [hx]), r,
     (le_stage ha hra hqa).mpr (hrl q hqg), fun D hD hDs hDd ↦ ?_⟩
   have hm {x} (hx : x ∈ D) := (mem_stage ha).mp (hDs hx)
