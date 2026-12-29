@@ -12,6 +12,7 @@ public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
 public import TopologyByExample.Spaces.TinyBundle004
 public import TopologyByExample.Theorems.RightOrderOmegaOneTail
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep30Part02`
@@ -162,27 +163,9 @@ private theorem prop_specializes_false (p : Prop) : p ⤳ False := by
 
 /-- The product of a normal space with the Sierpiński space `Prop` is normal: every closed set in
 `X × Prop` is determined on `X × {False}` because `(x, p) ⤳ (x, False)`. -/
-theorem normalSpace_prod_prop [NormalSpace X] : NormalSpace (X × Prop) := by
-  refine ⟨fun s t hs ht hst ↦ ?_⟩
-  let s₀ : Set X := {x | (x, False) ∈ s}
-  let t₀ : Set X := {x | (x, False) ∈ t}
-  have hs₀ : IsClosed s₀ := hs.preimage (continuous_id.prodMk continuous_const)
-  have ht₀ : IsClosed t₀ := ht.preimage (continuous_id.prodMk continuous_const)
-  have hdisj : Disjoint s₀ t₀ := Set.disjoint_left.2 fun x hx₁ hx₂ ↦
-    Set.disjoint_left.1 hst hx₁ hx₂
-  obtain ⟨u, v, hu, hv, hsu, htv, huv⟩ := normal_separation hs₀ ht₀ hdisj
-  refine ⟨u ×ˢ univ, v ×ˢ univ, hu.prod isOpen_univ, hv.prod isOpen_univ, ?_, ?_, ?_⟩
-  · rintro ⟨x, p⟩ hxp
-    refine ⟨hsu ?_, trivial⟩
-    have hsp : (x, p) ⤳ (x, False) :=
-      specializes_prod.2 ⟨specializes_rfl, prop_specializes_false p⟩
-    exact hsp.mem_closed hs hxp
-  · rintro ⟨x, p⟩ hxp
-    refine ⟨htv ?_, trivial⟩
-    have hsp : (x, p) ⤳ (x, False) :=
-      specializes_prod.2 ⟨specializes_rfl, prop_specializes_false p⟩
-    exact hsp.mem_closed ht hxp
-  · exact Set.disjoint_left.2 fun ⟨x, _⟩ ⟨hx₁, _⟩ ⟨hx₂, _⟩ ↦ Set.disjoint_left.1 huv hx₁ hx₂
+theorem normalSpace_prod_prop [NormalSpace X] : NormalSpace (X × Prop) :=
+  normalSpace_of_specializes (continuous_id.prodMk (continuous_const (y := False)))
+    continuous_fst fun x ↦ specializes_prod.2 ⟨specializes_rfl, prop_specializes_false x.2⟩
 
 /-- If `X` has a point `x` and a set `s` with `x ∈ closure s` and `Disjoint (closure {x}) s`,
 then `X × Prop` is not completely normal. -/

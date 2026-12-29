@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.GenericPoints
 public import Mathlib.Topology.Baire.Lemmas
 import TopologyByExample.Theorems.DenseInjectiveSequence
+import TopologyByExample.Theorems.SpecializingRetractions
 
 /-!
 # Neighbourhoods and separation in the space of sheets
@@ -36,15 +37,8 @@ instance : Nontrivial (Space A) := (oldEmbedding A).injective.nontrivial
 
 /-- Every closed set contains the projections of its points. Separate
 two disjoint closed sets on the original metrizable space and lift. -/
-theorem normal : NormalSpace (Space A) where
-  normal K L hk hl hd := by
-    let : MetricSpace A.carrier := metrizableSpaceMetric A.carrier
-    obtain ⟨U, V, hu, hv, hku, hlv, h⟩ := normal_separation
-      (hk.preimage (oldEmbedding A).continuous) (hl.preimage (oldEmbedding A).continuous)
-      (hd.preimage old)
-    exact ⟨_, _, hu.preimage (continuous_p A), hv.preimage (continuous_p A),
-      fun z hz ↦ hku ((specializes_old z).mem_closed hk hz),
-      fun z hz ↦ hlv ((specializes_old z).mem_closed hl hz), h.preimage p⟩
+theorem normal : NormalSpace (Space A) :=
+  normalSpace_of_specializes (oldEmbedding A).continuous (continuous_p A) specializes_old
 
 /-- A focal point would project to a common specialisation in the base. -/
 theorem noFocal : ¬HasFocalPoint (Space A) := by

@@ -203,13 +203,8 @@ theorem no_isolated : ¬HasIsolatedPoint Space := by
   · exact no_singleton open_tip.isEmbedding t ho
 
 /-- Disjoint closed sets can be separated by pulling back a separation on the strip. -/
-theorem normalSpace : NormalSpace Space where
-  normal A B ha hb hd := by
-    obtain ⟨U, V, hu, hv, hau, hbv, hd'⟩ := normal_separation
-      (ha.preimage continuous_base) (hb.preimage continuous_base) (hd.preimage base)
-    exact ⟨_, _, hu.preimage continuous_proj, hv.preimage continuous_proj,
-      fun x hx ↦ hau ((specializes_proj x).mem_closed ha hx),
-      fun x hx ↦ hbv ((specializes_proj x).mem_closed hb hx), hd'.preimage proj⟩
+theorem normalSpace : NormalSpace Space :=
+  normalSpace_of_specializes continuous_base continuous_proj specializes_proj
 
 /-- The compact pieces test each trace, and a path tests the endpoint condition. -/
 theorem compactlyGeneratedSpace : CompactlyGeneratedSpace Space := by
