@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2567
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactSupportFilters.op2567
+points: 60
+notes: >-
+  Take all ultrafilters on the underlying set that contain a compact subset, with their
+  topology as an open subspace of the ultrafilter space. Map each ultrafilter to its limit.
+  Along a sequence with convergent images, shrinking compact supports inside a decreasing
+  closed neighborhood base yields a common compact support for a subsequence. This gives
+  closedness and countable compactness of the fibres. The ZFC proof of the recorded question
+  requires no cardinal bound. It imposes no first-countability or size condition on the
+  source of the map.
