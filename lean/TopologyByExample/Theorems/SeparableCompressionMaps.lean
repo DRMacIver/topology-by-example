@@ -37,6 +37,16 @@ theorem of_injection [MetrizableSpace Y] [SecondCountableTopology Y] {f : X → 
   have := he.isInducing.secondCountableTopology
   exact ⟨he.metrizableSpace, inferInstance⟩
 
+/-- A continuous injection into a space with a compression gives one on the source. -/
+theorem comap (hy : SeparableCompression Y) {f : X → Y} (hf : Continuous f)
+    (hi : Injective f) : SeparableCompression X := by
+  have hle := continuous_iff_le_induced.mp hf
+  obtain ⟨t, ht, hm, hs⟩ := hy.exists_topology
+  let : TopologicalSpace Y := t
+  let := metrizableSpaceMetric Y
+  have := UniformSpace.secondCountable_of_separable Y
+  exact of_injection (f := f) (continuous_iff_le_induced.mpr (hle.trans (induced_mono ht))) hi
+
 /-- A small discrete space injects continuously into the real line. -/
 theorem discrete [DiscreteTopology X] (h : #X ≤ 𝔠) : SeparableCompression X := by
   have he : Nonempty (X ↪ ℝ) := by

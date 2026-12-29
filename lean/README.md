@@ -2814,9 +2814,12 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.
-- `TopologyByExample/Theorems/SeparableCompressionMaps.lean` proves that continuous injections
-  into second-countable metrizable spaces give separable metrizable compressions. These
-  compressions pass to binary products and countable products of arbitrary families.
+- `TopologyByExample/Theorems/SubmetrizableMaps.lean` and
+  `TopologyByExample/Theorems/SeparableCompressionMaps.lean` show that submetrizability and
+  the existence of a separable metrizable compression pull back along continuous injections
+  and pass to countable products of arbitrary families. The second file also treats binary
+  products. Restricting functions to a countable dense subset gives the corresponding results
+  for spaces of pointwise convergence in `CpExtraCompression.lean`.
 - `TopologyByExample/Theorems/SeparableCompressionSum.lean`: a submetrizable space has a separable
   metrizable compression if it has density at most continuum, or if it has no closed discrete subset
   of size continuum. A disjoint sum has one exactly when both summands do.
