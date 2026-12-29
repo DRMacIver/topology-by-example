@@ -14,4 +14,5 @@ notes: >-
   Independent cyclic subgroups furnish candidates for limits of all sequences. Simultaneous
   approximation allows each selective ultrafilter to serve many equations, giving a
   separating family of characters and a Hausdorff countably compact group topology on the
-  algebraic product. The ZFC question remains open.
+  algebraic product. For groups of size at most 2^𝔠 the result was known, with a complement
+  of the same form (arXiv:1909.03340v2, Example 8.2). The ZFC question remains open.
