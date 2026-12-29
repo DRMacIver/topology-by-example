@@ -71,6 +71,10 @@ In the nonempty homogeneous case, the identity can be
 exactly when the Euler characteristic vanishes. The map can even be
 [arbitrarily close to the identity](../theorems/cw-manifold-small-maps.md).
 Can the deformation be chosen to be an isotopy?
+[Yes in every dimension other than three](../theorems/cw-manifold-euler-isotopy-except-three.md).
+In dimension one rotate the circle. In dimension two a
+[compatible differentiable atlas exists](../theorems/compact-surface-smoothing.md),
+and one can [move every point at every positive time](../theorems/cw-surface-small-isotopies.md).
 
 In dimensions at least four,
 [the same criterion holds for isotopies](../theorems/cw-manifold-euler-isotopy-from-dimension-four.md).
@@ -87,9 +91,10 @@ $\chi=0$, there is even an
 starting at the identity and moving every point at every positive time.
 
 Suppose $\chi=0$ and every homeomorphism has a fixed point.
-If the first integral homology vanishes, then the manifold must be
-[three-dimensional](../theorems/cw-manifold-fixed-point-dimension.md)
-with [torsion-free homology](../theorems/cw-homogeneous-euler-zero-homeomorphisms-torsion-free.md).
+Then homogeneity forces the manifold to be
+[three-dimensional](../theorems/cw-homogeneous-homeomorphisms-three.md).
+If its first integral homology vanishes, then
+[all its integral homology groups are torsion-free](../theorems/cw-homogeneous-euler-zero-homeomorphisms-torsion-free.md).
 If it is simply connected, it must also
 [admit an H-space structure](../theorems/cw-homogeneous-euler-zero-homeomorphisms-h-space.md).
 
