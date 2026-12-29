@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3507
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CompactificationTests.not_countable_perfect
+points: 60
+notes: >-
+  Add a weak P-point of the remainder of βℕ to ℕ. For every Hausdorff compactification K of
+  this countable space, the functions vanishing off ℕ form a closed non-Gδ in Cₚ(K). If this
+  set were Gδ, compact finite cubes would supply finite tests. A member of the ultrafilter
+  can skip alternate intervals chosen for those tests. The weak P-point property also
+  excludes all the other tested remainder points from a neighbourhood. A continuous function
+  can then pass every test and still be nonzero elsewhere on the remainder.
