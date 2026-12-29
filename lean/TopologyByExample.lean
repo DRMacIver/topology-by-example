@@ -4533,6 +4533,7 @@ public import TopologyByExample.Spaces.TowerSeqGraph
 public import TopologyByExample.Spaces.TraceCodeSpace
 public import TopologyByExample.Spaces.TreeIncidence
 public import TopologyByExample.Spaces.TreeOverBeta
+public import TopologyByExample.Spaces.Trifold.Witness
 public import TopologyByExample.Spaces.TripleArrow.Dispersion
 public import TopologyByExample.Spaces.TripledUltrafilter
 public import TopologyByExample.Spaces.TsabanDSpace

@@ -187,6 +187,24 @@ Yet every homeomorphism of the total space is
 and hence [fixes a point](../spaces/reflected-power-bundle/homeomorphism-fixed-point-property.md)
 by the [nonvanishing of the Euler characteristic](../spaces/reflected-power-bundle/euler-characteristic-zero.md).
 
+The [triple triangle six-manifold](../spaces/triple-triangle-manifold/index.md)
+gives the same separation with
+[torsion-free integral homology](../spaces/triple-triangle-manifold/torsion-free-homology.md)
+and [vanishing first homology](../spaces/triple-triangle-manifold/trivial-first-homology.md).
+It uses the same four-dimensional base. Repeating the second coordinate
+gives a [section of the projection](../spaces/triple-triangle-manifold/results/retraction.md),
+so the motion of the base again gives a
+[fixed-point-free self-map](../spaces/triple-triangle-manifold/fixed-point-property.md).
+Two [independent permutation labels](../spaces/triple-triangle-manifold/results/labels.md)
+on the second triangle group distinguish the three factors. Every
+[automorphism of the fundamental group is inner](../spaces/triple-triangle-manifold/results/automorphisms.md),
+so every homeomorphism is
+[homotopic to the identity](../spaces/triple-triangle-manifold/results/homeomorphisms.md).
+Its Lefschetz number equals the
+[Euler characteristic](../spaces/triple-triangle-manifold/results/euler.md),
+which is negative, so it
+[fixes a point](../spaces/triple-triangle-manifold/homeomorphism-fixed-point-property.md).
+
 ## Fixed points on H-spaces
 
 A compact connected CW-complex admitting an H-space structure has the

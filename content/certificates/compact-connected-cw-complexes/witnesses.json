@@ -1556,6 +1556,10 @@
     {
       "recipe": "reflected-power-bundle",
       "pattern": "0000110001000001011"
+    },
+    {
+      "recipe": "triple-triangle-manifold",
+      "pattern": "0000110001100001011"
     }
   ]
 }

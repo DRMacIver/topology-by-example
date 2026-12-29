@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.MarkedTriangle.Types
+public import TopologyByExample.Theorems.TriangleGroups.Dual.Types
 public import TopologyByExample.Spaces.MarkedTriangle.Labels
 public import TopologyByExample.Spaces.MarkedTriangle.Sites
 public import TopologyByExample.Spaces.MarkedTriangle.ChainMap
