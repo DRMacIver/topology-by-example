@@ -30,12 +30,13 @@ namespace TopologyByExample.Forcing.FreeBook
 
 open TransitiveModel FreePoset FreeBranches
 
-variable {M : CTM.{u}} {B : Book M} {D J F : ZFSet.{u}}
+variable {M : CTM.{u}} {B : Book M} {D J F a : ZFSet.{u}}
+  {Φ : Set ZFSet.{u} → (ℕ → ZFSet.{u}) → Prop}
 
 /-- If the relation read from a name is thin, it embeds in the common thin relation for
 this stage. -/
 @[expose] def Carries (V : Set ZFSet.{u}) [TransitiveModel V] (R S : ZFSet.{u}) : Prop :=
-  Thin V S → ∃ U, Thin V U ∧ Uses V U R ∧ ∃ e ∈ V, Embeds V S e U
+  Thin V S → ∃ U, Thin V U ∧ (U = ∅ ∨ Uses V U R) ∧ ∃ e ∈ V, Embeds V S e U
 
 private theorem Lists.table (h : Lists M D) (hf : F ∈ fsNicePreorders M.carrier) :
     ∃ x, (∀ G a b, a ∈ aleph1In M.carrier → b ∈ aleph1In M.carrier →
@@ -57,7 +58,7 @@ private theorem Lists.table (h : Lists M D) (hf : F ∈ fsNicePreorders M.carrie
     obtain ⟨p, hp, y, hy, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
     exact ZFSet.pair_mem_prod.mpr ⟨hp, hy⟩
 
-theorem Follows.companions (h : Follows B D J) (hl : Lists M D)
+theorem Follows.companions (h : Follows B Φ D J a) (hl : Lists M D)
     (hj : ∀ γ ∈ aleph2In M.carrier, ∃ α ∈ aleph2In M.carrier, γ ∈ α ∧ apply J α ≠ ∅) :
     B.SchedulesCompanions Carries := by
   intro F hf γ hγ
@@ -69,33 +70,37 @@ theorem Follows.companions (h : Follows B D J) (hl : Lists M D)
   refine ⟨α, hα, ht hγ hγβ, fun G hg hS ↦ ?_⟩
   obtain ⟨he, -⟩ | ⟨-, U, -, hu, hc, hr⟩ := h α hα G hg
   · exact (hαj he).elim
-  refine ⟨U, hu, hr, hc x (hs α hα (ht hδ hδβ)) _ hS.mem ?_ hS⟩
+  refine ⟨U, hu, hr.imp_left (·.1), hc x (hs α hα (ht hδ hδβ)) _ hS.mem ?_ hS⟩
   rw [B.aleph1_stage (B.index_lt hα) hg]
   exact fun a ha b hb ↦ hx _ a b ha hb
 
-theorem Follows.alwaysCopy (h : Follows B D J)
+theorem Follows.default (h : Follows B Φ D J a)
     {α : ZFSet.{u}} (hα : α ∈ aleph2In M.carrier) (he : apply J α = ∅) :
-    Hechler.AlwaysCopy M B.mem B.func (apply B.f α) hα := by
+    ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hα)) G,
+      Φ (M.extend _ hg).carrier (FSBook.env (B.rel hα G) (aleph1In M.carrier) a) := by
   intro G hg
   obtain ⟨-, hc⟩ | ⟨hne, -⟩ := h α hα G hg
-  · rw [B.aleph1_stage (B.index_lt hα) hg] at hc
+  · rw [Default, B.aleph1_stage (B.index_lt hα) hg] at hc
     exact hc
   · exact (hne he).elim
 
-/-- An iteration with presentations, cofinal Hechler stages, and copies for the
-common thin relations. -/
-theorem exists_schedule (M : CTM.{u}) (hc : CHIn M.carrier) (h : Prepared M) :
-    ∃ (B : Book M) (A : ZFSet.{u}), B.HasPresentations A ∧ (∀ α ∈ aleph2In M.carrier, B.Good α) ∧
+/-- An iteration with cofinal default stages and copies for the common thin relations. -/
+theorem exists_schedule (hc : CHIn M.carrier) (h : Prepared M) (hm : a ∈ M.carrier)
+    (hΦ : PureFormula Φ) (create : ∀ {V : Set ZFSet.{u}} [TransitiveModel V],
+      M.carrier ⊆ V → CHIn V →
+      ∃ R ∈ V, R ⊆ ZFSet.prod (aleph1In V) (aleph1In V) ∧ Default Φ V R a) :
+    ∃ (B : Book M) (D J : ZFSet.{u}), Follows B Φ D J a ∧
       (∀ γ ∈ aleph2In M.carrier, ∃ α, ∃ hα : α ∈ aleph2In M.carrier, γ ∈ α ∧
-        Hechler.AlwaysCopy M B.mem B.func (apply B.f α) hα) ∧ B.SchedulesCompanions Carries := by
+        ∀ G, ∀ hg : IsGeneric (B.poset (B.index_lt hα)) G,
+          Φ (M.extend _ hg).carrier (FSBook.env (B.rel hα G) (aleph1In M.carrier) a)) ∧
+      B.SchedulesCompanions Carries := by
   obtain ⟨D, hd, hl, ha⟩ := h.exists_tables
   obtain ⟨J, hj, -, late⟩ := exists_cofinal_listing (omega_mem (M := M.carrier)) ZFSet.omega_zero
     (hasInjectionIn_of_subset omega_mem (omega_subset_alephNatIn 2))
-  obtain ⟨B, hb⟩ := ha.exists_book hc hd hj
-  obtain ⟨A, hA⟩ := hb.presentations
-  refine ⟨B, A, hA, hb.good, fun γ hγ ↦ ?_, hb.companions hl fun γ hγ ↦ ?_⟩
+  obtain ⟨B, hb⟩ := ha.exists_book hc hd hj hm hΦ create
+  refine ⟨B, D, J, hb, fun γ hγ ↦ ?_, hb.companions hl fun γ hγ ↦ ?_⟩
   · obtain ⟨α, hα, hγα, hαj⟩ := late ∅ ZFSet.omega_zero γ hγ
-    exact ⟨α, hα, hγα, hb.alwaysCopy hα hαj⟩
+    exact ⟨α, hα, hγα, hb.default hα hαj⟩
   · obtain ⟨α, hα, hγα, hαj⟩ := late _ (ZFSet.omega_succ ZFSet.omega_zero) γ hγ
     refine ⟨α, hα, hγα, ?_⟩
     rw [hαj]

@@ -10,11 +10,10 @@ import TopologyByExample.Forcing.FreeBranches.Preparation
 import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
-# Free or bounded sets at a small splitting number and a large bounding number
+# Free or bounded sets at a small splitting number
 
-Start with the table preparation, then use cofinally many Hechler
-stages and cofinally many stages freeing entire families of relations.
-The two iterations preserve the strict power gap.
+Start with the table preparation, then use cofinally many stages freeing entire families
+of relations. Both choices of the remaining stages preserve the strict power gap.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -40,5 +39,16 @@ theorem exists_hechler_power :
   exact exists_profile hc hp h
 
 assert_standard_axioms exists_hechler_power
+
+/-- A small bounding number can coexist with these conclusions. -/
+theorem exists_narrow_power :
+    ∃ N : CTM.{u}, (withoutTree true true false true true true false false).Holds N.carrier ∧
+      ContinuumEqAleph2In N.carrier ∧ FreeOrBoundedIn N.carrier ∧
+      SeparationPrincipleIn N.carrier ∧ UnpredictabilityPrincipleIn N.carrier ∧
+      SplittingCompacta.SupportedSplittingIn N.carrier := by
+  obtain ⟨M, hc, hp, h⟩ := FreeBranches.exists_prepared.{u}
+  exact exists_narrow_profile hc hp h
+
+assert_standard_axioms exists_narrow_power
 
 end TopologyByExample.Forcing.FreeBook
