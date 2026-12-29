@@ -18,15 +18,15 @@ then $X$ has [torsion-free integral homology](../properties/torsion-free-homolog
 
 ## Proof
 
-By [homogeneity](cw-compact-homogeneous-implies-manifold.md),
-$X$ is a manifold without boundary. The
+The identity has a fixed point, so $X$ is nonempty.
+By [homogeneity](cw-compact-homogeneous-implies-manifold.md)
+it is a manifold without boundary. The
 [dimension restriction](cw-manifold-fixed-point-dimension.md)
-shows that it is three-dimensional. In particular it is nonempty
-and path connected.
+forces the dimension to be three. Now
+[vanishing first homology excludes torsion in every degree](closed-three-manifold-torsion-free.md).
+$\blacksquare$
 
-In degree zero the homology group is $\mathbb Z$ and in degree
-one it vanishes by hypothesis. In degrees two and three use the
-[coefficient argument in the top two degrees](manifold-one-below-top.md).
-All higher integral groups vanish by
-[vanishing above the dimension](manifold-homology-dimension.md)
-and the [field test](homology-vanishing-field-test.md). $\blacksquare$
+In fact the fixed-point hypothesis is impossible. A compact
+homogeneous CW-complex with Euler characteristic zero
+[admits a fixed-point-free homeomorphism](cw-compact-homogeneous-euler-zero-no-homeomorphism-fixed-point-property.md)
+regardless of its first homology.

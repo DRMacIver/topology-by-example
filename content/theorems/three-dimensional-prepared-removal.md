@@ -74,3 +74,8 @@ The remaining fixed points are stationary throughout the composite
 isotopy, and the final map retains its affine germs there.
 Repeating the argument removes two points each time, so it ends
 with none. $\blacksquare$
+
+The [construction by matching faces](closed-three-manifold-motion.md)
+gives a fixed-point-free endpoint on $X$ without the cancellation
+hypothesis. Cancelling two specified fixed points of a given map
+with prescribed support is a separate local requirement.

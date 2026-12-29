@@ -36,3 +36,8 @@ Thus $\chi(X)=1-0+1=2$.
 Finally, if $d\ge4$, the
 [isotopy criterion](cw-manifold-euler-isotopy-from-dimension-four.md) gives a
 fixed-point-free homeomorphism. Only $d=3$ remains. $\blacksquare$
+
+In dimension three the
+[isotopy from a triangulation](closed-three-manifold-motion.md)
+also ends at a homeomorphism without fixed points. Thus the
+hypotheses cannot hold in any dimension.

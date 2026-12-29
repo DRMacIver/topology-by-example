@@ -23,6 +23,17 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
+- id: differential-geometry-2026
+  kind: reference
+  authors: [DifferentialGeometry contributors]
+  title: DifferentialGeometry
+  edition: Version 1.0.0
+  year: 2026
+  url: https://github.com/qinz1yang/differential-geometry/tree/260d78bde1734eea2c25ed8b015c254d680f481f
+  notes: >-
+    The piecewise linear approximation, chart gluing and triangulation
+    results are in DifferentialGeometry/Topology/PiecewiseLinear.
+
 - id: samelson-small-maps
   kind: reference
   authors: [Hans Samelson]

@@ -30,3 +30,7 @@ Conversely, a CW-complex is Hausdorff, so three-dimensional charts
 give homogeneity by the
 [homogeneity theorem for connected locally Euclidean spaces](locally-n-euclidean-connected-t2-implies-homogeneous.md).
 $\blacksquare$
+
+In fact neither condition can hold. Three-dimensional charts would
+give a [fixed-point-free homeomorphism](closed-three-manifold-motion.md)
+by taking the endpoint of the isotopy.
