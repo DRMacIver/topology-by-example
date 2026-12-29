@@ -361,4 +361,22 @@ def PrzymusinskiAllFinitePowersParacompactExactLindelofPowers : Prop :=
       (∀ n : ℕ, ParacompactSpace (Fin n → X)) ∧ ¬ ParacompactSpace (ℕ → X) ∧
       (∀ n : ℕ, 1 ≤ n → (LindelofSpace (Fin n → X) ↔ n ≤ k))
 
+/-- The perfectly normal form of Nyikos's question on locally connected continua
+[pearl-2003-topology-proceedings-problems, Contributed Problems F29, p. 29; Type A (ZFC)].
+Is there in ZFC a perfectly normal, locally connected continuum without a base of open sets
+whose closures are locally connected? TBE-OP-4466 omits perfect normality, which the source
+gives as a preference. -/
+def PearlF29PerfectlyNormalContinuumNoLcClosureBase : Prop :=
+  ∃ (X : Type) (_ : TopologicalSpace X),
+    IsContinuum X ∧ PerfectlyNormalSpace X ∧ LocallyConnectedSpace X ∧
+    ¬ ∃ B : Set (Set X), IsTopologicalBasis B ∧ ∀ U ∈ B, LocallyConnectedSpace ↥(closure U)
+
+/-- The three-space form of the bottleneck problem for countable spaces
+[pearl-2007-open-problems-ii, Ch. 63, Question 2.7, p. 685; Type A (ZFC)]. Do there exist
+three topologies on `ℕ` such that every topology on `ℕ` is comparable under topological
+embeddability with at least one of them? TBE-OP-2686 gives four. -/
+def GalwayThreeSpaceBottleneckCountable : Prop :=
+  ∃ t : Fin 3 → TopologicalSpace ℕ, ∀ s : TopologicalSpace ℕ, ∃ i : Fin 3,
+    (∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ s (t i) e) ∨ ∃ e : ℕ → ℕ, @IsEmbedding ℕ ℕ (t i) s e
+
 end TopologyByExample.OpenProblems.SourceVariants

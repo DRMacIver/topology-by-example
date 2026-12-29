@@ -1,0 +1,22 @@
+problem_id: TBE-OP-1584
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ShearGroup.op1584
+points: 60
+notes: >-
+  Use elementary shears of real sequences and the final topology from compact families of
+  finite words in these shears. This gives a Hausdorff σ-compact group with a nonconstant
+  path. If a metrizable quotient detects a shear in row i and column j, select shears in row
+  i and increasing columns k whose images approach the identity. Each compact family of
+  words meets only finitely many of those cosets. Otherwise commutation with shears from k
+  to a fresh column would force the quotient to kill the original shear by the elementary
+  commutator identity. The chosen images therefore form a closed set omitting their limit.
+  Leiderman, Morris and Tkachenko, arXiv:1707.09546, answer their Problem 1.23 negatively
+  without the Lindelöf hypothesis (Theorem 4.5). The catalogue adds that hypothesis. The
+  group here is a countable union of compact metrizable images, so it has a countable
+  network and is itself an infinite separable quotient, in agreement with their Proposition
+  3.2.

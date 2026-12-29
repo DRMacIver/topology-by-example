@@ -1,0 +1,23 @@
+problem_id: TBE-OP-1270
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparableCompactDowker.op1270
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Szeptycki’s chapter, which poses the question, reports that Nyikos (Hereditarily normal,
+  locally compact Dowker spaces, Topology Proc. 24 (1999), 261–276) constructs under diamond
+  a locally compact, locally countable, hereditarily separable Dowker space of cardinality
+  ℵ₁. That paper was not consulted in the review. The proof here starts from the locally
+  countable Dowker space of Evgenii Pavlov in this library. Represent its clopen algebra by
+  subsets of the natural numbers modulo finite sets, using his proof of Parovičenko’s
+  embedding theorem. Adjoin a dense countable set of isolated points using these traces.
+  Compact clopens lift to compact clopens, and disjoint closed sets are separated by lifting
+  clopen separators and adjusting the isolated points. The original space is a closed
+  subspace, so the extension is not countably paracompact. The extension is adapted from
+  Deklan Webster’s proof for TBE-OP-0067. Existence in ZFC is not settled here.

@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3088
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.UnrestrictedMobi.op3088
+points: 60
+notes: >-
+  For the recorded class, open continuous images are first countable. Conversely represent a
+  first countable space by finite sets of labels at each level, eventually equal to a single
+  constant label. Positive membership tests give an open projection with compact fibres,
+  each having a point whose only relative neighbourhood is the whole fibre. Two further maps
+  from a metric space realize the positive membership topology, using Deklan Webster’s
+  lemmas on countable powers and full preimages from MobiSeparable. This gives a uniform
+  bound of three. The argument allows arbitrary intermediate spaces and uses no Hausdorff
+  requirement on the fibres. The source assumes that all spaces are regular and T₁. The
+  question under that convention is TBE-OP-1035, which this does not answer.

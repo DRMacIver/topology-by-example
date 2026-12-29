@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2794
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BranchParity.op2794
+points: 60
+notes: >-
+  The paracompact Hausdorff topological group from TBE-OP-0861 is ω-narrow on both sides
+  since it is abelian. Countable tightness implies countable o-tightness by choosing an open
+  set for each point of a countable witness. The generators lie in an uncountable closed
+  discrete layer. This is Open Problem 5.7.1 of Arhangel’skii and Tkachenko, Topological
+  Groups and Related Structures (2008), p. 343, which asks about paratopological groups.
