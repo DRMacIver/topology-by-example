@@ -1154,11 +1154,13 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     assert ranked["metrics"]["eligible_triples"] == 1
     assert ranked["items"][0]["lits"] == preferred
     run("verify-portfolio", *graph, "--portfolio", scored)
-    for tiers in ([], ["--tiered-1miss"]):
-        run(*choose, "--mode", "ranked", "--min-p-unsolved", "0.8", *tiers)
+    for mode, tiers in [("greedy", []), ("ranked", []), ("ranked", ["--tiered-1miss"])]:
+        run(*choose, "--mode", mode, "--min-p-unsolved", "0.8", *tiers)
         assert json.loads(scored.read_text())["items"] == ranked["items"]
         run("verify-portfolio", *graph, "--portfolio", scored)
-    assert "--model-json" in run("select", *graph, "--mode", "ranked", "--out", scored, fail=True)
+    for mode in ("greedy", "ranked"):
+        assert "--model-json" in run("select", *graph, "--mode", mode, "--out", scored, fail=True)
+    assert "tiering" in run(*choose, "--mode", "greedy", "--tiered-1miss", fail=True)
     assert "duplicate --pool" in run(*choose, "--pool", pool_p, fail=True)
     assert "missing --out" in run("select", *graph, "--out", "--seed", "1", fail=True)
     assert "duplicate --model-json" in run(*choose, "--model-json", model, fail=True)
