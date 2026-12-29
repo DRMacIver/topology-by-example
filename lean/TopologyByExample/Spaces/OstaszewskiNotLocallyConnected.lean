@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
 import all TopologyByExample.Spaces.CompactHausdorffBatch8ConnectedOstaszewski
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # The connected Ostaszewski compactum is not locally connected
@@ -22,6 +23,8 @@ David R. MacIver.
 public section
 
 open Set Filter Topology Function
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.ConnectedOstaszewski
 
