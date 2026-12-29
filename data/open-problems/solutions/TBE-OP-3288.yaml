@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3288
+resolution: consistent
+side: consistent_not
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTests.op3288
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  All subspaces of the countable group constructed under CH for TBE-OP-0451 have a countable
+  network of singletons. Thus even ω-monolithicity does not suffice. Consistency of a
+  positive answer is not settled here. Metrizability of all countable Fréchet–Urysohn
+  groups, which is consistent, does not settle it for nonseparable groups.

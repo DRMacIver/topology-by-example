@@ -331,4 +331,34 @@ def MaAlephOneScatteredCompactFiniteHeightLSigma : Prop :=
   SetTheory.MartinsAxiomKappa (Cardinal.aleph 1) →
     Opit2Ch01To17.OkunevMaOmegaOneScatteredCompactHeightNLSigma
 
+open PorterWoodsMonkSetTheory in
+/-- An interior gap in the spectrum of Borel orders (Miller)
+[miller-1995-descriptive-set-theory-forcing, Question 10.5, p. 39; Type C (Consistency)].
+Is it consistent with ZFC that there are countable ordinals `3 ≤ γ < α < β` such that `γ` and
+`β` are exact Borel orders of separable metrizable spaces, while `α` is not? TBE-OP-0767 does
+not ask for an attained order below the gap. The index `i` stands for the class `Σ⁰_(1+i)`, so
+two predecessors of `γ` mean order at least three. -/
+def BorelOrderSpectrumHasInteriorGap : Prop :=
+  ∃ (ι : Type) (_ : LinearOrder ι) (_ : WellFoundedLT ι) (γ α β : ι),
+    #ι ≤ ℵ₀ ∧ (∃ a₀ a₁ : ι, a₀ < a₁ ∧ a₁ < γ) ∧ γ < α ∧ α < β ∧
+    let Attained (δ : ι) : Prop :=
+      ∃ (X : Type) (_ : TopologicalSpace X) (L : ι → Set (Set X)),
+        SecondCountableTopology X ∧ MetrizableSpace X ∧
+        (∀ i, ∀ A : Set X, A ∈ L i ↔
+          IsOpen A ∨ ∃ f : ℕ → Set X, (∀ k, ∃ j < i, (f k)ᶜ ∈ L j) ∧ A = ⋃ k, f k) ∧
+        (∀ B : Set X, IsBorelSet B → B ∈ L δ) ∧
+        (∀ j < δ, ∃ B : Set X, IsBorelSet B ∧ B ∉ L j)
+    Attained γ ∧ ¬ Attained α ∧ Attained β
+
+/-- The case `m = ω` of Przymusiński's question on powers
+[cook-ingram-kuperberg-lelek-minc-1995-continua, Houston Problem 138, p. 386; Type A (ZFC)].
+For every positive `k`, is there a Tychonoff space all of whose finite powers are paracompact,
+whose countable power is not paracompact, and whose Lindelöf positive finite powers are exactly
+the first `k`? TBE-OP-1194 is the case of finite `m`. -/
+def PrzymusinskiAllFinitePowersParacompactExactLindelofPowers : Prop :=
+  ∀ k : ℕ, 1 ≤ k →
+    ∃ (X : Type) (_ : TopologicalSpace X), T35Space X ∧
+      (∀ n : ℕ, ParacompactSpace (Fin n → X)) ∧ ¬ ParacompactSpace (ℕ → X) ∧
+      (∀ n : ℕ, 1 ≤ n → (LindelofSpace (Fin n → X) ↔ n ≤ k))
+
 end TopologyByExample.OpenProblems.SourceVariants

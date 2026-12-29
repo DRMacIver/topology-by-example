@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4767
+resolution: disproved
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BingCovers.op4767
+points: 20
+notes: >-
+  In Bing’s Example G only countably many members of a point-finite open cover can meet the
+  principal points. Coding their assigned parts by binary coordinates gives a disjoint open
+  refinement, using singletons off the principal part. The closed Michael subspace is
+  metacompact and fails property C by Lucas Wiman’s solution of TBE-OP-2915, hence also
+  fails pf-C.

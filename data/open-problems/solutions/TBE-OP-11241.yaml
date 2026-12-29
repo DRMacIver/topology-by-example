@@ -1,0 +1,24 @@
+problem_id: TBE-OP-11241
+resolution: consistent
+side: consistent
+date: "2026-12-28"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.ProfileTwist.op11241
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 60
+notes: >-
+  Half award for the normal version of Hrušák and Shibakov, Convergent sequences in groups
+  and ideals, QAGT 41 (2023), Question 20(c), p. 41. Under diamond put two points over each
+  countable ordinal and assign locally compatible labels on initial segments, alternating
+  along correctly guessed cofinal sequences. Spaces of this kind are the monolithic
+  symmetrical sprats of P. Nyikos, Closed 2-1 preimages of ω₁ and coherent 2-coloring
+  systems (draft, 2007), who obtains them from the club principle ♣. Unbounded closed sets
+  contain full fibres over stationarily many countable ordinals, so one of any two disjoint
+  closed sets is bounded and the space is normal. Compactness of bounded segments and
+  countable tightness force the quotients of opposite labels away from the identity in any
+  proposed group embedding. Small closed translates then have bounded preimages,
+  contradicting continuity at a limit ordinal closed under these bounds. Existence in ZFC is
+  not settled here.
