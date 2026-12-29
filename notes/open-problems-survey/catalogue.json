@@ -4306,8 +4306,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 7, p. 112; Ch. 26, Question 1, p. 225",
-      "axioms_or_forcing_note": "ZFC (Tychonoff non-Lindelof linearly Lindelof spaces exist in ZFC; whether any normal T1 example exists is open)",
-      "status_notes": "Open as of 2026. Also listed as Conjecture 13 in van-mill-reed-1990-open-problems (Ch. 10, p. 190). Tychonoff non-Lindelof linearly Lindelof spaces exist in ZFC (Miscenko), but no normal example is known even consistently (apart from special forcing variants under investigation).",
+      "axioms_or_forcing_note": "The negative consistency result uses small-set guessing at (ℵ_ω)⁺ and 2^(ℵ_ω) = (ℵ_ω)⁺, with a joint forcing certificate.",
+      "status_notes": "A normal T₁ counterexample is consistent with ZFC. The example is even discretely Lindelöf (TBE-OP-0531). The ZFC question remains open. Also listed as Conjecture 13 in van-mill-reed-1990-open-problems (Ch. 10, p. 190).",
       "rank": 40,
       "id": "TBE-OP-0040"
     },
@@ -18383,8 +18383,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 26 (Pearl), Question 3, p. 228",
-      "axioms_or_forcing_note": "ZFC (special case of the Howes-Miscenko normal linearly Lindelof problem)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "The negative consistency result uses small-set guessing at (ℵ_ω)⁺ and 2^(ℵ_ω) = (ℵ_ω)⁺, with a joint forcing certificate.",
+      "status_notes": "A normal T₁ discretely Lindelöf space that is not Lindelöf is consistent with ZFC. It is also a counterexample to TBE-OP-0040 in the same model. The ZFC question remains open.",
       "rank": 531,
       "id": "TBE-OP-0531"
     },

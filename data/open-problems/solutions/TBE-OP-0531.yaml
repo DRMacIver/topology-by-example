@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0531
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalRanks.op531
+forcing_declaration: TopologyByExample.Forcing.Narrow.consistent
+points: 90
+notes: >-
+  The same normal T₁ space as in TBE-OP-0040 is discretely Lindelöf. A discrete subset is
+  bounded in rank. Every bounded initial segment is closed and Lindelöf by induction, using
+  exact upper bounds at limits of uncountable cofinality. The coordinate initial intervals
+  give an open cover with no countable subcover. The construction uses a continuous scale
+  obtained from a principle with a forcing certificate. Positive consistency remains open.

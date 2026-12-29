@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0040
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NormalRanks.op40
+forcing_declaration: TopologyByExample.Forcing.Narrow.consistent
+points: 270
+notes: >-
+  Consistently there is a normal T₁ linearly Lindelöf space which is not Lindelöf. Use a
+  scale at the successor of ℵ_ω, continuous at all limits of uncountable cofinality. The
+  finite modifications of its functions carry a topology of clopen boxes. Every discrete set
+  has Lindelöf closure, which suffices for a countable subcover of every chain cover. A
+  diagonal argument rules out Lindelöfness. To prove normality, separate persistent prefixes
+  of disjoint closed sets in finite products. A common persistent prefix would yield a
+  common closure point at the supremum of an increasing sequence of ranks. The forcing
+  certificate supplies the small-set guessing principle and cardinal arithmetic used for the
+  scale. Positive consistency remains open.
