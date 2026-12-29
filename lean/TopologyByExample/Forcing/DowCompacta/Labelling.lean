@@ -28,7 +28,7 @@ open TransitiveModel
 
 variable {V : Set ZFSet.{u}} [TransitiveModel V] {d p : ZFSet.{u}}
 
-private def Possible (V : Set ZFSet.{u}) [TransitiveModel V] (d p : ZFSet.{u}) : Prop :=
+private def Possible (V : Set ZFSet.{u}) (d p : ZFSet.{u}) : Prop :=
   (∃ s ∈ V, ∃ P ∈ V, p = ZFSet.pair s P ∧ IsFiniteIn V s ∧ IsFiniteIn V P ∧
     (∀ b ∈ s, ∃ x ∈ d, ∃ F ∈ V, b = ZFSet.pair x F ∧ F ⊆ d ∧ IsFiniteIn V F) ∧
     ∀ a ∈ P, ∃ n ∈ ZFSet.omega, ∃ x ∈ d, a = ZFSet.pair n x) ∨
