@@ -32,8 +32,8 @@ open BrownMonotone
 
 /-- Reparametrize the cube to push the complement of a pole neighbourhood
 against the other faces. -/
-theorem stretch (m : ℕ) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
-    ∃ B : E m ≃ₜ E m, (∀ x, ‖B x‖ ≤ 1 ↔ ‖x‖ ≤ 1) ∧
+theorem stretch_bounded (m : ℕ) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
+    ∃ B : E m ≃ₜ E m, (∀ x, dist (B x) x ≤ 2) ∧ (∀ x, ‖B x‖ ≤ 1 ↔ ‖x‖ ≤ 1) ∧
       ∀ x, ‖x‖ ≤ 1 → b < dist x (0, 1) →
         99 / 100 < ‖(B x).1‖ ∨ (B x).2 < -(99 / 100) := by
   let R := bendOrderIso 0 b (99 / 100) 1 hb hb' (by norm_num) (by norm_num)
@@ -48,7 +48,26 @@ theorem stretch (m : ℕ) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
   let B : E m ≃ₜ E m := (radialHomeomorph R hR).prodCongr T.toHomeomorph
   have hBu (x : E m) : ‖(B x).1‖ = R ‖x.1‖ := norm_radialMap R hR x.1
   have hBt (x : E m) : (B x).2 = T x.2 := rfl
-  refine ⟨B, fun x ↦ ?_, fun x hx h ↦ ?_⟩
+  refine ⟨B, fun x ↦ ?_, fun x ↦ ?_, fun x hx h ↦ ?_⟩
+  · rw [Prod.dist_eq]
+    apply max_le
+    · rcases le_total 1 ‖x.1‖ with h | h
+      · have he : (B x).1 = x.1 := radialHomeomorph_eq_self R hR
+          (bendOrderIso_apply_ge _ _ _ _ _ _ _ _ h)
+        rw [he, dist_self]
+        norm_num
+      have ht := R.monotone h
+      rw [hR'] at ht
+      exact (dist_le_norm_add_norm _ _).trans (by rw [hBu]; linarith)
+    · rw [hBt, Real.dist_eq]
+      by_cases h : x.2 ≤ -1
+      · rw [show T x.2 = x.2 from bendOrderIso_apply_le _ _ _ _ _ _ _ _ h, sub_self, abs_zero]
+        norm_num
+      by_cases k : 1 ≤ x.2
+      · rw [show T x.2 = x.2 from bendOrderIso_apply_ge _ _ _ _ _ _ _ _ k, sub_self, abs_zero]
+        norm_num
+      exact abs_le.mpr (by constructor <;>
+        linarith [T.monotone (not_le.mp h).le, T.monotone (not_le.mp k).le])
   · have h₁ : R ‖x.1‖ ≤ 1 ↔ ‖x.1‖ ≤ 1 := by simpa only [hR'] using
       (R.le_iff_le (x := ‖x.1‖) (y := 1))
     have h₂ : T x.2 ≤ 1 ↔ x.2 ≤ 1 := by simpa only [hT'] using
@@ -69,5 +88,13 @@ theorem stretch (m : ℕ) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
     rw [Prod.norm_def, max_le_iff, Real.norm_eq_abs, abs_le] at hx
     rw [abs_of_nonpos (sub_nonpos.mpr hx.2.2)] at h
     linarith
+
+/-- Push the complement of a pole neighbourhood against the other faces. -/
+theorem stretch (m : ℕ) {b : ℝ} (hb : 0 < b) (hb' : b < 1) :
+    ∃ B : E m ≃ₜ E m, (∀ x, ‖B x‖ ≤ 1 ↔ ‖x‖ ≤ 1) ∧
+      ∀ x, ‖x‖ ≤ 1 → b < dist x (0, 1) →
+        99 / 100 < ‖(B x).1‖ ∨ (B x).2 < -(99 / 100) := by
+  obtain ⟨B, _, h⟩ := stretch_bounded m hb hb'
+  exact ⟨B, h⟩
 
 end TopologyByExample.FixedPointIndex.Sweep
