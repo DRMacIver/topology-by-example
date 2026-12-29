@@ -264,59 +264,6 @@ private theorem isPreconnected_square_compl_pair :
           (mid, y) (Or.inr (show (mid, y) ∈ col mid from ⟨rfl, trivial⟩))
           ⟨right_mem_uIcc, rfl⟩ hseg_conn⟩
 
-private theorem tri_succ' (k : ℕ) : tri (k + 1) = tri k + (k + 1) := by
-  unfold tri
-  have h1 : 2 ∣ k * (k + 1) := (Nat.even_mul_succ_self k).two_dvd
-  have h2 : 2 ∣ (k + 1) * (k + 1 + 1) := (Nat.even_mul_succ_self (k + 1)).two_dvd
-  have hmul : (k + 1) * (k + 1 + 1) = k * (k + 1) + 2 * (k + 1) := by ring
-  omega
-
-private theorem decodeTriAux_spec' (k n : ℕ) :
-    (decodeTriAux k n).2 < (decodeTriAux k n).1 + 1 ∧
-      tri (decodeTriAux k n).1 + (decodeTriAux k n).2 = tri k + n := by
-  induction n using Nat.strong_induction_on generalizing k with
-  | ind n ih =>
-    rw [decodeTriAux]
-    by_cases h : n < k + 1
-    · rw [ite_eq_left h]; exact ⟨h, rfl⟩
-    · rw [ite_eq_right h]
-      obtain ⟨h1, h2⟩ := ih (n - (k + 1)) (by omega) (k + 1)
-      refine ⟨h1, ?_⟩
-      rw [h2, tri_succ']; omega
-
-private theorem branchOf_stemEdge' (n : ℕ) : branchOf (stemEdge n) = Nat.pair 0 n := by
-  have hsub : stemEdge n - 1 = tri (Nat.pair 0 n) := by
-    unfold stemEdge childEdge; simp only [Fin.coe_ofNat_eq_mod, Nat.zero_mod, add_zero,
-        add_tsub_cancel_left]
-  unfold branchOf
-  rw [hsub]
-  obtain ⟨h1, h2⟩ := decodeTriAux_spec' 0 (tri (Nat.pair 0 n))
-  have htri0 : tri 0 = 0 := rfl
-  rw [htri0, Nat.zero_add] at h2
-  have hmono : Monotone tri := monotone_nat_of_le_succ fun k ↦ by rw [tri_succ']; omega
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with hlt | hgt
-  · have hle : tri ((decodeTriAux 0 (tri (Nat.pair 0 n))).1 + 1) ≤ tri (Nat.pair 0 n) := hmono hlt
-    rw [tri_succ'] at hle; omega
-  · have hle : tri (Nat.pair 0 n + 1) ≤ tri (decodeTriAux 0 (tri (Nat.pair 0 n))).1 := hmono hgt
-    rw [tri_succ'] at hle; omega
-
-private theorem stemEdge_ne_zero' (n : ℕ) : stemEdge n ≠ 0 := by
-  unfold stemEdge childEdge
-  omega
-
-private theorem parent_stemEdge' (n : ℕ) : parent (stemEdge n) = 0 := by
-  have hne := stemEdge_ne_zero' n
-  unfold parent
-  simp only [hne, ↓reduceIte, branchOf_stemEdge', branchParent, Nat.unpair_pair]
-
-private theorem stemEdge_injective' : Injective stemEdge := by
-  intro m n h
-  have h1 : branchOf (stemEdge m) = branchOf (stemEdge n) := congrArg branchOf h
-  rw [branchOf_stemEdge', branchOf_stemEdge'] at h1
-  have h2 := congrArg (fun k ↦ (Nat.unpair k).2) h1
-  simpa only [Nat.unpair_pair] using h2
-
 private theorem isPreconnected_compl_pair_RS : IsPreconnected ({ptA, ptB}ᶜ : Set RS) := by
   have _ : PreconnectedSpace RS := RigidSquare.preconnectedSpace
   have hBconn : IsPreconnected (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) :
@@ -399,11 +346,11 @@ private theorem isPreconnected_compl_pair_RS : IsPreconnected ({ptA, ptB}ᶜ : S
       · exact (hz2_ne h0).elim
       · have hkm : k = m := by
           by_contra hne
-          have hse : stemEdge k ≠ stemEdge m := fun heq ↦ hne (stemEdge_injective' heq)
-          have hdisj_sib := hd.2.2 (stemEdge k) (stemEdge m) (stemEdge_ne_zero' k)
-            (stemEdge_ne_zero' m) hse ((parent_stemEdge' k).trans (parent_stemEdge' m).symm)
-          rw [unshift, Function.update_of_ne (stemEdge_ne_zero' k),
-            Function.update_of_ne (stemEdge_ne_zero' m)] at hdisj_sib
+          have hse : stemEdge k ≠ stemEdge m := fun heq ↦ hne (stemEdge_injective heq)
+          have hdisj_sib := hd.2.2 (stemEdge k) (stemEdge m) (stemEdge_ne_zero k)
+            (stemEdge_ne_zero m) hse ((parent_stemEdge k).trans (parent_stemEdge m).symm)
+          rw [unshift, Function.update_of_ne (stemEdge_ne_zero k),
+            Function.update_of_ne (stemEdge_ne_zero m)] at hdisj_sib
           rcases hdisj_sib with h0 | h0 <;> linarith
         change z.val.1 = squareDenseSeq n
         rw [hzk1, hkm, ← hym1, hy1]

@@ -59,10 +59,6 @@ namespace TopologyByExample
 
 namespace RigidAttachmentsConstruction
 
-/-! ### Helper lemmas on `RigidDendriteConstruction` primitives -/
-
-/-! ### Ancestors in the rooted edge tree -/
-
 /-! ### Pairwise-disjoint stem edges on edge `0` -/
 
 /-- The `n`-th stem edge attached to edge `0` at `dyadic n`. -/
@@ -86,19 +82,11 @@ theorem stemEdge_injective : Injective stemEdge := fun n₁ n₂ h ↦ by
   have hu := congrArg (fun k ↦ (Nat.unpair k).2) hb
   simpa only [Nat.unpair_pair] using hu
 
-theorem lt_stemEdge (n : ℕ) : n < stemEdge n := by
-  unfold stemEdge childEdge
-  have hle : n ≤ Nat.pair 0 n := by
-    have := Nat.unpair_right_le (Nat.pair 0 n)
-    simpa only [ge_iff_le, Nat.unpair_pair] using this
-  by_cases hp : Nat.pair 0 n = 0
-  · have : n = 0 := by omega
-    subst this; simp only [tri, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.zero_mod, add_zero,
-        add_pos_iff, Order.lt_one_iff, Nat.div_pos_iff, Order.lt_two_iff, zero_le, true_and,
-        true_or]
-  · have htri := le_tri_of_pos (show 1 ≤ Nat.pair 0 n by omega)
-    simp only [Fin.val_zero, add_zero]
-    omega
+theorem lt_childEdge (k : ℕ) (j : Fin (k + 1)) : k < childEdge k j := by
+  simpa only [branchOf_childEdge] using branchOf_lt (childEdge_ne_zero k j)
+
+theorem lt_stemEdge (n : ℕ) : n < stemEdge n :=
+  (Nat.right_le_pair 0 n).trans_lt (lt_childEdge _ 0)
 
 theorem ancestors_stemEdge (n : ℕ) : ancestors (stemEdge n) = {stemEdge n, 0} := by
   rw [ancestors, dite_eq_right (stemEdge_ne_zero n), parent_stemEdge]

@@ -176,15 +176,15 @@ def tri (k : ℕ) : ℕ := k * (k + 1) / 2
 
 theorem tri_succ (k : ℕ) : tri (k + 1) = tri k + (k + 1) := by
   unfold tri
-  have h1 : 2 ∣ k * (k + 1) := (Nat.even_mul_succ_self k).two_dvd
-  have h2 : 2 ∣ (k + 1) * (k + 1 + 1) := (Nat.even_mul_succ_self (k + 1)).two_dvd
-  have hmul : (k + 1) * (k + 1 + 1) = k * (k + 1) + 2 * (k + 1) := by ring
-  omega
+  rw [show (k + 1) * (k + 1 + 1) = k * (k + 1) + 2 * (k + 1) by ring,
+    Nat.add_mul_div_left _ _ (by decide)]
 
-theorem le_tri_of_pos {k : ℕ} (hk : 1 ≤ k) : k ≤ tri k := by
-  unfold tri
-  have h : 2 * k ≤ k * (k + 1) := by nlinarith
-  omega
+theorem le_tri (k : ℕ) : k ≤ tri k := by
+  cases k with
+  | zero => exact le_rfl
+  | succ n => rw [tri_succ]; exact Nat.le_add_left _ _
+
+theorem le_tri_of_pos {k : ℕ} (_hk : 1 ≤ k) : k ≤ tri k := le_tri k
 
 /-- The `j`-th child edge attached at the `k`-th branch point (`0 ≤ j ≤ k`). -/
 def childEdge (k : ℕ) (j : Fin (k + 1)) : ℕ := 1 + tri k + j.val
@@ -245,27 +245,24 @@ theorem childEdge_decode {e : ℕ} (he : e ≠ 0) :
   change 1 + tri (decodeTriAux 0 (e - 1)).1 + (decodeTriAux 0 (e - 1)).2 = e
   omega
 
+theorem branchOf_lt {e : ℕ} (he : e ≠ 0) : branchOf e < e := by
+  have hdec : 1 + tri (branchOf e) + childIdx e = e := childEdge_decode he
+  have := le_tri (branchOf e)
+  omega
+
+private theorem decode_childEdge (k : ℕ) (j : Fin (k + 1)) :
+    branchOf (childEdge k j) = k ∧ childIdx (childEdge k j) = j.val := by
+  have hdec : 1 + tri (branchOf (childEdge k j)) + childIdx (childEdge k j) =
+      1 + tri k + j.val := childEdge_decode (childEdge_ne_zero k j)
+  exact tri_add_inj (childIdx_lt _) j.isLt (by omega)
+
 theorem branchOf_childEdge (k : ℕ) (j : Fin (k + 1)) :
-    branchOf (childEdge k j) = k := by
-  have hsub : childEdge k j - 1 = tri k + j.val := by unfold childEdge; omega
-  have h1 := (decodeTriAux_spec 0 (childEdge k j - 1)).1
-  have h2 := (decodeTriAux_spec 0 (childEdge k j - 1)).2
-  have htri0 : tri 0 = 0 := rfl
-  rw [htri0, Nat.zero_add, hsub] at h2
-  unfold branchOf
-  rw [hsub]
-  exact (tri_add_inj (hsub ▸ h1) j.isLt h2).1
+    branchOf (childEdge k j) = k :=
+  (decode_childEdge k j).1
 
 theorem childIdx_childEdge (k : ℕ) (j : Fin (k + 1)) :
-    childIdx (childEdge k j) = j.val := by
-  have hsub : childEdge k j - 1 = tri k + j.val := by unfold childEdge; omega
-  have h1 := (decodeTriAux_spec 0 (childEdge k j - 1)).1
-  have h2 := (decodeTriAux_spec 0 (childEdge k j - 1)).2
-  have htri0 : tri 0 = 0 := rfl
-  rw [htri0, Nat.zero_add, hsub] at h2
-  unfold childIdx
-  rw [hsub]
-  exact (tri_add_inj (hsub ▸ h1) j.isLt h2).2
+    childIdx (childEdge k j) = j.val :=
+  (decode_childEdge k j).2
 
 theorem childEdge_injective (k : ℕ) : Injective (childEdge k) := fun j₁ j₂ h ↦ by
   have := congrArg childIdx h
@@ -287,16 +284,7 @@ theorem parent_childEdge (k : ℕ) (j : Fin (k + 1)) :
 
 theorem parent_lt {e : ℕ} (he : e ≠ 0) : parent e < e := by
   simp only [parent, he, ↓reduceIte, branchParent]
-  have h1 : (Nat.unpair (branchOf e)).1 ≤ branchOf e := Nat.unpair_left_le _
-  have hdec : 1 + tri (branchOf e) + childIdx e = e := childEdge_decode he
-  by_cases hk : branchOf e = 0
-  · have htri0 : tri 0 = 0 := rfl
-    have hunp0 : (Nat.unpair 0).1 = 0 := rfl
-    rw [hk, hunp0]
-    rw [hk, htri0] at hdec
-    omega
-  · have htri : branchOf e ≤ tri (branchOf e) := le_tri_of_pos (by omega)
-    omega
+  exact (Nat.unpair_left_le _).trans_lt (branchOf_lt he)
 
 /-- Length `(1 / 2) ^ e` of edge `e`. -/
 def edgeLen (e : ℕ) : ℝ := (1 / 2 : ℝ) ^ e
