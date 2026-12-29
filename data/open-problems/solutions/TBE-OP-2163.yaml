@@ -29,4 +29,5 @@ awards:
       If |X| < cov(𝒩), the pointwise function space is κ-Fréchet. In each block of candidates
       the large-error sets are pairwise disjoint. Thus each point forbids at most one index, and
       the null covering bound allows a choice eventually avoiding every forbidden sequence. The
-      random model has 𝔟 = ℵ₁ < cov(𝒩) = 𝔠 = ℵ₂, separating the critical cardinal from 𝔟.
+      random model has 𝔟 = ℵ₁ < cov(𝒩) = 𝔠 = ℵ₂, separating the critical cardinal from 𝔟. The source asks for
+      the value of the critical cardinal, which this does not determine.
