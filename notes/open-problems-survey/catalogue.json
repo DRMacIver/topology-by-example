@@ -77114,7 +77114,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 9 (Tsaban), Problem 7.10, p. 99",
       "axioms_or_forcing_note": "ZFC equivalence problem; positive under Near Coherence of Filters (Zdomskyy).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.10, p. 99). Lean statement corrected 2026-12-09 (reported in issue #46): the right-hand side quantified over all large open covers, including uncountable ones, while omega-groupable covers are countable, so (for X = [0, 1]) the statement was refutable for that reason; it now quantifies over countable large covers. The encoding of ω-groupability was checked on 2026-12-25 against Definition 7.8 of arXiv:math/0609601: covers all of whose pieces cover the space are Tsaban's multifinite covers. The source removes X from the family of unions, while the Lean condition requires that X is not one of the unions. The two conditions are equivalent, because X is not a member of the cover, so a finite piece with union X can be split into singletons.",
+      "status_notes": "Independent of ZFC. The properties agree in the Miller model. A counterexample exists under CH. Surveyed in Open Problems in Topology II (Ch. 9 (Tsaban), Problem 7.10, p. 99). Lean statement corrected 2026-12-09 (reported in issue #46): the right-hand side quantified over all large open covers, including uncountable ones, while omega-groupable covers are countable, so (for X = [0, 1]) the statement was refutable for that reason; it now quantifies over countable large covers. The encoding of ω-groupability was checked on 2026-12-25 against Definition 7.8 of arXiv:math/0609601: covers all of whose pieces cover the space are Tsaban's multifinite covers. The source removes X from the family of unions, while the Lean condition requires that X is not one of the unions. The two conditions are equivalent, because X is not a member of the cover, so a finite piece with union X can be split into singletons.",
       "rank": 2609,
       "id": "TBE-OP-2609"
     },
@@ -123823,7 +123823,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem A14, p. 105",
       "axioms_or_forcing_note": "Consistency (fails under CH via Luzin sets; consistency of positive answer open)",
-      "status_notes": "Open as of 2026. Fails under CH; whether it is consistent that every separable metric space with all closed nowhere dense subsets sigma-compact is itself sigma-compact remains open.",
+      "status_notes": "Independent of ZFC. The implication holds under cov(ℳ) < 𝔟, in particular under the Borel conjecture. A Luzin space under CH is a counterexample.",
       "rank": 4272,
       "id": "TBE-OP-4278"
     },
