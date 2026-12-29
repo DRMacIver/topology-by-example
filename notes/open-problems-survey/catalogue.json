@@ -95800,8 +95800,8 @@
       ],
       "source_id": "monk-1989-handbook-boolean-algebras-vol1",
       "locator": "Ch. 22 (Fremlin), Sec. 4.11, p. 937",
-      "axioms_or_forcing_note": "Holds under CH; Losert constructed a counterexample of weight aleph_2, leaving weight aleph_1 under not-CH open.",
-      "status_notes": "Surviving open problem.",
+      "axioms_or_forcing_note": "Holds under CH, and more generally if 𝔠 ≤ ℵ₂ and FN(𝒫(ℕ)) = ℵ₁ (Fremlin, Measure Theory, 535X(g)). Consistently fails (Burke and Shelah 1992). Losert (1979) gave a compact Radon measure space with no strong lifting.",
+      "status_notes": "CH gives a strong Baire lifting on the cube of weight ℵ₁, which is formalised here. By Burke and Shelah (Israel J. Math. 79, 1992) it is consistent that there is none, since averaging a Baire lifting over the other coordinates gives a Borel linear lifting on the Cantor set; that direction is not formalised here.",
       "rank": 3275,
       "id": "TBE-OP-3275"
     },
