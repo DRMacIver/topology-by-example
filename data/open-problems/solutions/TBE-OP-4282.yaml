@@ -1,0 +1,18 @@
+problem_id: TBE-OP-4282
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.OscillatingGrid.op4282
+points: 60
+notes: >-
+  Require convergent grid sequences to visit both sides of their limit arbitrarily late.
+  This Gδ condition gives complete metrizability and makes strict interval constraints on
+  tails clopen. A countable clopen base gives strong zero-dimensionality, and a coordinate
+  gap separates distinct points by positive distance. Alternating roundings which splice in
+  a new limit make its level set depend continuously on that limit for the proximal
+  topology. A selector would give a section over the connected real line, but each
+  coordinate of a section would have to be constant. Complete metrizability here concerns
+  the topology.
