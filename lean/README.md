@@ -4138,6 +4138,11 @@ the initial coordinates of a second factor. For a well-founded order,
 `exists_extension_on` and `exists_extension` extend a given initial segment
 by solving equations whose right-hand sides depend only on earlier coordinates.
 
+[`Theorems/ProductSplits.lean`](TopologyByExample/Theorems/ProductSplits.lean)
+treats the case where the new coordinate is free over one fibre. It proves that
+the partial stages are closed if each rule is continuous off that fibre, and
+that every earlier stage is the projection of each later stage.
+
 [`Theorems/ProductBoxes.lean`](TopologyByExample/Theorems/ProductBoxes.lean)
 shows that the projection to an initial segment is open. An open set saturated
 at a stage therefore has a basis of boxes on finitely many earlier coordinates.
