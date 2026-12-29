@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0889
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.AnalyticGroups.op889
+points: 180
+notes: >-
+  For any class of sets the Baire category theorem on a closed space of neighborhood codes
+  gives either countably many members capturing convergent tails or countably many
+  nonmembers refining neighborhoods. Apply this to thin closed sets and to relative
+  compactness near the identity. Remote sequentiality excludes the two remaining
+  alternatives together. The proof also works with ordinary Baire space as parameter, and
+  recovers the sequential case, known from A. Shibakov, On sequential analytic groups (Proc.
+  Amer. Math. Soc. 145 (2017)).

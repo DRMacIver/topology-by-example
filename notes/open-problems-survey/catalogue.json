@@ -28532,8 +28532,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 23, p. 14",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "Settled positively in ZFC. A related classification of definable groups was known from large cardinals.",
+      "status_notes": "Yes in ZFC, by Baire category on neighborhood codes and a diagonal argument. The sequential case was known: A. Shibakov, On sequential analytic groups (Proc. Amer. Math. Soc. 145 (2017)). The remotely sequential case was recorded as unknown in ZFC by M. Hrušák and A. Shibakov, Invariant Ideal Axiom and Definable Topology (J. Symb. Logic, 2026). The proof also works with ordinary Baire space as parameter. Surveyed in QAGT 41(1) (2023), Question 23.",
       "rank": 889,
       "id": "TBE-OP-0889"
     },
