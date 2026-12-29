@@ -75914,9 +75914,9 @@
         "Jerry E. Vaughan"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 11 (Vaughan), §3, van Douwen Problem 13.4, pp. 203-204",
-      "axioms_or_forcing_note": "True under b = c (van Douwen 1984, 13.4); open in ZFC.",
-      "status_notes": "Open in ZFC. Also listed in handbook-set-theoretic-topology (Ch. 3, Question 13.6, p. 160). Issue #46 reports that the page number here is a page of a PDF copy, differing from the printed page by 8; not checked here.",
+      "locator": "Ch. 11 (Vaughan), §3, van Douwen Problem 13.4, pp. 211-212",
+      "axioms_or_forcing_note": "True in ZFC. Van Douwen (1984, Theorem 13.4) proved it under 𝔟 = 𝔠.",
+      "status_notes": "Affirmative in ZFC: the ultrafilters that contain a compact set form a locally compact Hausdorff space, and the limit map is quasi-perfect. The bound on the cardinality is not needed, which also answers the second question printed with the problem. The preimage is not claimed to be first countable or locally countable. Also listed in handbook-set-theoretic-topology (Ch. 3, Questions 13.6, printed p. 162), which asks in addition how far first countability can be weakened; that is not treated here.",
       "rank": 2567,
       "id": "TBE-OP-2567"
     },
