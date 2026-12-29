@@ -390,6 +390,8 @@ def verify_answers(
     The key links blind IDs to the signed conditions and ranks. Only the released
     statement determines the proof obligation. Never use a supplied verification flag.
     As with the catalogue, review proof terms before running Lean on them.
+    For independence, also review whether the certificate's sentence expresses
+    the question in both models. See docs/verification.md for the precise check.
     """
     from .catalogue import claim, run_checks
     from .evaluations import read_bundle

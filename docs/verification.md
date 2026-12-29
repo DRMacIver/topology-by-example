@@ -95,6 +95,23 @@ of input the exit status is nonzero if any batch failed. Restart after
 rebuilding any imported module. Use the regular one-shot checker for the
 final submissions.
 
+### Interpreting a checked answer
+
+`verify-answers` checks an existence proof against the released proposition
+`P` and a refutation against `¬ P`. For an independence submission it checks
+`Nonempty (TopologyByExample.Forcing.IndependentOfZFC P)`. The
+[certificate](../lean/TopologyByExample/Forcing/Certificates/Basic.lean)
+supplies a closed sentence of set theory and two countable transitive
+models of ZFC that disagree about the sentence.
+
+Review the translation of the question into that sentence before accepting
+an independence submission. The certificate relates the sentence to `P`
+by an equivalence in the ambient universe. Agreement there alone cannot
+establish that the sentence expresses the question in the two models.
+For instance, a different independent sentence or its negation could have
+the same truth value as `P` in the ambient universe. Also, two Lean
+implications from different hypotheses do not supply the required models.
+
 ## What the external checks establish
 
 For [profile families](../content/README.md#families-of-profiles-profile-familiesidmd),
