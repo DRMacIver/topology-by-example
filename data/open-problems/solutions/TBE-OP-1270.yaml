@@ -1,0 +1,19 @@
+problem_id: TBE-OP-1270
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.SeparableCompactDowker.op1270
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 30
+notes: >-
+  Under diamond take the locally countable Dowker example of Evgenii Pavlov in this library.
+  Represent its clopen algebra by subsets of the natural numbers modulo finite sets. Adjoin
+  a dense countable set of isolated points using these traces. Compact clopens lift to
+  compact clopens, and disjoint closed sets are separated by lifting clopen separators and
+  adjusting the isolated points. The original closed Dowker subspace rules out countable
+  paracompactness. The construction adapts Deklan Webster’s dense extension method.
+  Existence in ZFC remains open.

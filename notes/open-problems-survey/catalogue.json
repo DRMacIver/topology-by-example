@@ -33019,8 +33019,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Watson), Problem 1(2), p. 103",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Watson), Problem 1(2), p. 103; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Lean statement corrected on 2026-12-08: it did not require the set X to be infinite, so a one-point set satisfied it; X is now infinite.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Countably many pairwise T₁-complementary Hausdorff topologies exist in ZFC on an infinite set. The construction uses binary markers and two successive ultrafilter limits. Lean statement corrected on 2026-12-08: it did not require the set X to be infinite, so a one-point set satisfied it; X is now infinite.",
       "rank": 1048,
       "id": "TBE-OP-1048"
     },
@@ -39280,7 +39280,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 27 (Szeptycki), Problem 7, p. 235",
       "axioms_or_forcing_note": "ZFC (no known independence result rules out a single ZFC space simultaneously answering Problems 1-5)",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Under diamond a dense countable extension of a locally countable Dowker space gives the required example. The ZFC question remains open.",
       "rank": 1270,
       "id": "TBE-OP-1270"
     },
