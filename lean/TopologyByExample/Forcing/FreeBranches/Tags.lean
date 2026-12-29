@@ -36,30 +36,31 @@ variable {V : Set ZFSet.{u}} [TransitiveModel V]
 @[expose] def Bound (W S a : ZFSet.{u}) : Prop :=
   ∃ y ∈ W, ∀ x ∈ a, x ∈ y ∧ ZFSet.pair x y ∈ S
 
-/-- Data stored at one rank. -/
-@[expose] def Tag (W F S z : ZFSet.{u}) : Prop :=
-  fst z ∈ W ∧ (∀ x ∈ W, x ∈ fst (snd z) ↔ ZFSet.pair x (fst z) ∈ S) ∧
-    ∀ a ∈ F, (∀ x ∈ a, x ∈ fst z ∨ x = fst z) → (a ∈ snd (snd z) ↔ Bound W S a)
+/-- Data stored at one rank. The test can be ordinary membership
+or membership after interpreting a table of forcing decisions. -/
+@[expose] def Tag (test : ZFSet.{u} → ZFSet.{u} → Prop) (W F S z : ZFSet.{u}) : Prop :=
+  fst z ∈ W ∧ (∀ x ∈ W, test x (fst (snd z)) ↔ ZFSet.pair x (fst z) ∈ S) ∧
+    ∀ a ∈ F, (∀ x ∈ a, x ∈ fst z ∨ x = fst z) → (test a (snd (snd z)) ↔ Bound W S a)
 
 /-- An index contains tags at all ranks, for the same relation. -/
-@[expose] def Codes (W F S i : ZFSet.{u}) : Prop :=
-  (∀ z ∈ i, Tag W F S z) ∧ ∀ x ∈ W, ∃ z ∈ i, fst z = x
+@[expose] def Codes (test : ZFSet.{u} → ZFSet.{u} → Prop) (W F S i : ZFSet.{u}) : Prop :=
+  (∀ z ∈ i, Tag test W F S z) ∧ ∀ x ∈ W, ∃ z ∈ i, fst z = x
 
 /-- Each relation is coded and every index comes from such a relation. -/
-@[expose] def Indexed (W F D I : ZFSet.{u}) : Prop :=
-  (∀ S ∈ D, ∃ i ∈ I, Codes W F S i) ∧ ∀ i ∈ I, ∃ S ∈ D, Codes W F S i
+@[expose] def Indexed (test : ZFSet.{u} → ZFSet.{u} → Prop) (W F D I : ZFSet.{u}) : Prop :=
+  (∀ S ∈ D, ∃ i ∈ I, Codes test W F S i) ∧ ∀ i ∈ I, ∃ S ∈ D, Codes test W F S i
 
-theorem Indexed.ranked (h : Indexed W F D I) : Ranked I W := by
+theorem Indexed.ranked {test} (h : Indexed test W F D I) : Ranked I W := by
   intro i hi z hz
   obtain ⟨_, -, h⟩ := h.2 i hi
   exact (h.1 z hz).1
 
-private theorem definable_tag (hW : W ∈ V) (hF : F ∈ V) : Definable2 V (Tag W F) := by
+private theorem definable_tag (hW : W ∈ V) (hF : F ∈ V) : Definable2 V (Tag (· ∈ ·) W F) := by
   unfold Tag Bound
   zfdef [definable_fst (V := V), definable_snd (V := V)] <;>
     first | exact fun _ h ↦ fst_mem h | exact fun _ h ↦ snd_mem h
 
-private theorem definable_codes (hW : W ∈ V) (hF : F ∈ V) : Definable2 V (Codes W F) := by
+private theorem definable_codes (hW : W ∈ V) (hF : F ∈ V) : Definable2 V (Codes (· ∈ ·) W F) := by
   unfold Codes
   zfdef [definable_tag hW hF, definable_fst (V := V)]
   exact fun _ h ↦ fst_mem h
@@ -68,7 +69,7 @@ local notation "HC" => heredCardLtIn V (aleph1In V)
 
 private theorem tag_exists (hS : S ∈ V) (hs : ∀ y, ZFSet.pair y x ∈ S → y ∈ x)
     (hx : x ∈ aleph1In V) :
-    ∃ z ∈ HC, Tag (aleph1In V) (finSubsetsIn V (aleph1In V)) S z ∧ fst z = x := by
+    ∃ z ∈ HC, Tag (· ∈ ·) (aleph1In V) (finSubsetsIn V (aleph1In V)) S z ∧ fst z = x := by
   have hw := aleph1In_mem (M := V)
   have hxv := trans hw hx
   have hxc := isCountableIn_of_mem_aleph1In hx
@@ -99,20 +100,21 @@ private theorem tag_exists (hS : S ∈ V) (hs : ∀ y, ZFSet.pair y x ∈ S → 
 
 /-- All the required indices can be chosen among sets of hereditarily countable objects. -/
 theorem indices (hD : D ∈ V) (hlt : ∀ S ∈ D, ∀ x y, ZFSet.pair x y ∈ S → x ∈ y) :
-    ∃ I ∈ V, (∀ i ∈ I, i ⊆ HC) ∧ Indexed (aleph1In V) (finSubsetsIn V (aleph1In V)) D I := by
+    ∃ I ∈ V, (∀ i ∈ I, i ⊆ HC) ∧
+      Indexed (· ∈ ·) (aleph1In V) (finSubsetsIn V (aleph1In V)) D I := by
   have hw := aleph1In_mem (M := V)
   have hh := heredCardLtIn_mem hw
   have ht := definable_tag hw (finSubsetsIn_mem hw)
   have hc := definable_codes hw (finSubsetsIn_mem hw)
-  let I := ZFSet.sep (fun i ↦ ∃ S ∈ D, Codes (aleph1In V) (finSubsetsIn V (aleph1In V)) S i)
+  let I := ZFSet.sep (fun i ↦ ∃ S ∈ D, Codes (· ∈ ·) (aleph1In V) (finSubsetsIn V (aleph1In V)) S i)
     (powersetIn V HC)
   have hi : I ∈ V := sep_mem_of_definable (by zfdef [hc]) (powersetIn_mem hh)
   refine ⟨_, hi, fun _ h ↦ ((mem_powersetIn hh).mp (ZFSet.mem_sep.mp h).1).2,
     fun S hS ↦ ?_, fun _ h ↦ (ZFSet.mem_sep.mp h).2⟩
-  let i := ZFSet.sep (Tag (aleph1In V) (finSubsetsIn V (aleph1In V)) S) HC
+  let i := ZFSet.sep (Tag (· ∈ ·) (aleph1In V) (finSubsetsIn V (aleph1In V)) S) HC
   have hm := trans hD hS
   have him : i ∈ V := sep_mem_of_definable (by zfdef [ht]) hh
-  have h : Codes (aleph1In V) (finSubsetsIn V (aleph1In V)) S i := by
+  have h : Codes (· ∈ ·) (aleph1In V) (finSubsetsIn V (aleph1In V)) S i := by
     refine ⟨fun _ h ↦ (ZFSet.mem_sep.mp h).2, fun x hx ↦ ?_⟩
     obtain ⟨z, hz, ht, he⟩ := tag_exists hm (fun y ↦ hlt S hS y x) hx
     exact ⟨z, ZFSet.mem_sep.mpr ⟨hz, ht⟩, he⟩

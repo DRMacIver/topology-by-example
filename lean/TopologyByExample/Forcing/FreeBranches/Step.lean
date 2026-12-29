@@ -41,7 +41,8 @@ variable {M : CTM.{u}} {I D e r : ZFSet.{u}}
 /-- Choose a name for one order freeing the whole old family. -/
 private theorem second (hC : CHIn M.carrier) (hI : I ∈ M.carrier) (hD : D ∈ M.carrier)
     (he : e ∈ M.carrier) (hr : r ∈ M.carrier) (ha : Admissible M.carrier e r)
-    (hd : Indexed (aleph1In M.carrier) (finSubsetsIn M.carrier (aleph1In M.carrier)) D I)
+    (hd : Indexed (· ∈ ·) (aleph1In M.carrier)
+      (finSubsetsIn M.carrier (aleph1In M.carrier)) D I)
     (ht : ∀ S ∈ D, FreePoset.Thin M.carrier S) :
     ∃ Q : ForcedPosetData M (prep hI), ∀ G (hg : IsGeneric (prep hI) G),
       IsPicIn (M.extend _ hg).carrier (Q.eval hg) ∧
