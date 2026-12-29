@@ -9077,8 +9077,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 6.7, Sec. 6.3, p. 9 (also pearl-2007-open-problems-ii, Ch. 9, Problem 6.7, p. 97)",
-      "axioms_or_forcing_note": "Fails under CH; consistency of universal Hurewicz productivity for sets of reals over ZFC.",
-      "status_notes": "Known to fail under CH (Just–Miller–Scheepers–Szeptycki); part of Tsaban Problem 6.7 on consistent productivity of U_fin/S_fin classes. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by D. D. Repovš, L. Zdomskyy, 'On the interplay between productively Menger and productively Hurewicz spaces in models of b = d', Topology Appl. (2025), article 109372; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Fails under CH; holds in the Laver model.",
+      "status_notes": "Independent of ZFC. It fails under CH (Just–Miller–Scheepers–Szeptycki) and holds in the Laver model, by D. D. Repovš and L. Zdomskyy, 'On the interplay between productively Menger and productively Hurewicz spaces in models of b = d', Topology Appl. 371 (2025), 109372, Theorem 1.1. Both sides are formalised, the positive one from the Laver principles. Part of Tsaban Problem 6.7 on consistent productivity of U_fin/S_fin classes.",
       "rank": 205,
       "id": "TBE-OP-0205"
     },
@@ -88611,8 +88611,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 23, p. 85",
-      "axioms_or_forcing_note": "Consistency problem separating the partition relation K_Omega -> (K)^2_2 from K_Omega-Lindelofness.",
-      "status_notes": "Borel’s conjecture excludes Luzin sets. The positive direction requires a Luzin set satisfying the stated partition relation and failing the covering property. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 23, p. 85). Formalisation defect reported in issue #46, noted 2026-12-09: the classes K and K_Omega are encoded with open covers rather than through closures, which makes every second-countable space (every set of reals) K_Omega-Lindelof. Lean definitions kOpenFamilies and kOmegaOpenFamilies corrected on 2026-12-09 (issue #46): now cover X (and finite subsets) via closures closure U rather than U itself (and TBE-OP-2604 uses ℝ-Luzin existence).",
+      "axioms_or_forcing_note": "Equivalent to the existence of a Luzin set: true under CH, false under Borel's conjecture.",
+      "status_notes": "Independent of ZFC. The Borel conjecture excludes Luzin sets. Every Luzin set satisfies the partition relation (TBE-OP-3018), and if there is a Luzin set then some Luzin set fails the covering property (W. Just), so the statement holds exactly when a Luzin set exists, in particular under CH. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 23, p. 85). Formalisation defect reported in issue #46, noted 2026-12-09: the classes K and K_Omega are encoded with open covers rather than through closures, which makes every second-countable space (every set of reals) K_Omega-Lindelof. Lean definitions kOpenFamilies and kOmegaOpenFamilies corrected on 2026-12-09 (issue #46): now cover X (and finite subsets) via closures closure U rather than U itself (and TBE-OP-2604 uses ℝ-Luzin existence).",
       "rank": 3017,
       "id": "TBE-OP-3017"
     },
@@ -88638,8 +88638,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 22, p. 85",
-      "axioms_or_forcing_note": "Consistency problem for partition relations on Luzin sets.",
-      "status_notes": "Borel’s conjecture excludes Luzin sets. The positive direction requires a Luzin set failing the stated partition relation. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 22, p. 85). Formalisation defect reported in issue #46, noted 2026-12-09: the classes K and K_Omega are encoded with open covers rather than through closures, which makes every second-countable space (every set of reals) K_Omega-Lindelof. Lean definitions kOpenFamilies and kOmegaOpenFamilies corrected on 2026-12-09 (issue #46): now cover X (and finite subsets) via closures closure U rather than U itself (and TBE-OP-2604 uses ℝ-Luzin existence).",
+      "axioms_or_forcing_note": "Refuted in ZFC.",
+      "status_notes": "Refuted in ZFC: every Luzin set satisfies the partition relation. With the converse of Scheepers (1999), the relation characterises Luzin sets among uncountable sets of reals, which also answers Problem 14.1 of Tsaban's list (arXiv:math/0312182). Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 22, p. 85). Formalisation defect reported in issue #46, noted 2026-12-09: the classes K and K_Omega are encoded with open covers rather than through closures, which makes every second-countable space (every set of reals) K_Omega-Lindelof. Lean definitions kOpenFamilies and kOmegaOpenFamilies corrected on 2026-12-09 (issue #46): now cover X (and finite subsets) via closures closure U rather than U itself (and TBE-OP-2604 uses ℝ-Luzin existence).",
       "rank": 3018,
       "id": "TBE-OP-3018"
     },
