@@ -88520,7 +88520,7 @@
       "source_id": "spm-bulletin-22",
       "locator": "Problem 4.5",
       "axioms_or_forcing_note": "ZFC question; tracked as Unsolved Issue 22 throughout SPM Bulletin.",
-      "status_notes": "Open through SPM Bulletin Issue 34+.",
+      "status_notes": "Under CH a van der Waerden ideal ultrafilter can have a tensor square which fails the ideal condition. Whether closure under products is consistent remains open here.",
       "rank": 3014,
       "id": "TBE-OP-3014"
     },
