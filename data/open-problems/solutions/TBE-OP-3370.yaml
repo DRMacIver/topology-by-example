@@ -1,0 +1,19 @@
+problem_id: TBE-OP-3370
+resolution: equivalent
+equivalent_to: TBE-OP-0931
+negated: true
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TriodCoincidence.op3370
+points: 60
+notes: >-
+  Identify the planar and coordinate triods by a homeomorphism. Given commuting maps with no
+  coincidence, the nested compact connected images under iterates of their composite
+  intersect in a nonempty continuum where both maps are onto. If it missed a positive arm, a
+  signed coordinate difference would embed it in the line, forcing a coincidence by the
+  intermediate value theorem. Thus all three arms occur, and the continuum consists of their
+  initial intervals up to their respective maxima. Rescale those intervals and transfer the
+  two surjections to the whole triod. Existence of such maps remains open as TBE-OP-0931.
