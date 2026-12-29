@@ -90125,8 +90125,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 5 (Ohta-Yamazaki), Question 7(i), p. 37",
-      "axioms_or_forcing_note": "ZFC problem; known when Y is metrizable (Gutev-Ohta).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 5 (Ohta-Yamazaki), Question 7(i), p. 37).",
+      "axioms_or_forcing_note": "Proved in ZFC for stratifiable Y.",
+      "status_notes": "Yes in ZFC, even with C-embedding in the conclusion. A stratification supplies locally uniform approximations by interpolation.",
       "rank": 3071,
       "id": "TBE-OP-3071"
     },
