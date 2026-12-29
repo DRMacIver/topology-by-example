@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.FreeBook.Result
 public import TopologyByExample.Forcing.FreeBranches.Iteration
 public import TopologyByExample.Forcing.ThinSets.Joint.Iteration
 public import TopologyByExample.Forcing.ThinSets.Joint.Omitted
