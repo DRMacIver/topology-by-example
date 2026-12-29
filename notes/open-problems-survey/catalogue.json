@@ -114404,8 +114404,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 43, p. 398",
-      "axioms_or_forcing_note": "ZFC open; solved affirmatively for abelian groups (Dikranjan-Shakhmatov).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The counterexample in ZFC uses a product of finite groups. The abelian case is affirmative by Dikranjan and Shakhmatov.",
+      "status_notes": "No in ZFC for nonabelian groups. A single countable subset suffices, and the two individual limits are witnessed by compact group topologies.",
       "rank": 3938,
       "id": "TBE-OP-3944"
     },
@@ -115609,8 +115609,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41, Question 42, p. 397",
-      "axioms_or_forcing_note": "Known affirmatively for abelian groups in the precompact setting; open for arbitrary groups of size <= 2^c.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "The counterexample in ZFC is nonabelian. The abelian precompact case is affirmative.",
+      "status_notes": "No in ZFC. For one countable set in a product of finite groups, no Hausdorff group topology realizes its Markov closure. The same example works for the precompact variant TBE-OP-3944.",
       "rank": 3981,
       "id": "TBE-OP-3987"
     },

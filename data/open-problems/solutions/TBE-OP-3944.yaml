@@ -1,0 +1,20 @@
+problem_id: TBE-OP-3944
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MarkovLimits.not_precompact
+points: 60
+notes: >-
+  A family consisting of one countable set suffices. Fix a free ultrafilter p on the
+  naturals. Take copies of S₃ indexed by the p-small sets and a central sign factor. Term n
+  is the transposition (01) in each coordinate containing n and trivial elsewhere. It tends
+  along p to the identity. Twisting the sign factor by the limiting sign on finite initial
+  segments gives another compact group topology in which the limit is the opposite central
+  sign. Every unconditionally closed superset therefore contains both points. In any
+  Hausdorff group topology, conjugation of the transposition (12) supported at a single
+  coordinate separates the corresponding small set of terms from each central point. Hence
+  closure at either target forces convergence along p to that target, ruling out
+  simultaneous realization.
