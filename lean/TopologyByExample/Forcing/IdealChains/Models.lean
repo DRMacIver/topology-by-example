@@ -8,19 +8,25 @@ module
 public import TopologyByExample.Forcing.IdealChains.Iteration
 public import TopologyByExample.Forcing.OmegaOneRandom.Common
 import TopologyByExample.Crosswalk.AssertDecl
+import TopologyByExample.Forcing.BorelGuesses.Steps
 import TopologyByExample.Forcing.Cardinals.CountablePowers
+import TopologyByExample.Forcing.DiamondModels.SouslinStep
 import TopologyByExample.Forcing.OstaszewskiFull.RandomDiamond
+import TopologyByExample.Forcing.PowerCollapse.GCH
 import TopologyByExample.Forcing.Preservation.NiceNames
+import TopologyByExample.Forcing.RankedSplitting.LastStep
 import TopologyByExample.Forcing.RankedSplitting.Random
+import TopologyByExample.Forcing.Unpredictable.LastStep
 
 /-!
-# CH, no Souslin tree, and ranked splitting
+# GCH, no Souslin tree, and ranked splitting
 
 Over the model of CH with the principle for directed ideals add ℵ₁ random reals.
 The order has size at most ℵ₁ and satisfies the countable chain condition, so CH
 persists. The principle for ideals rules out Souslin trees in the extension.
 The random reals also supply ranked splitting, the splitting diamond,
-separation and unpredictability.
+separation and unpredictability. Restoring GCH adds no sequences of
+length `ω₁`, so all these principles persist.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -64,27 +70,42 @@ theorem randomAleph1_chIn (M : CTM.{u}) (hCH : CHIn M.carrier)
   rw [ccc_aleph1In_eq M _ hc hG]
   exact ch_ccc_powerset_omega_bound M _ hc h1 omega_subset_aleph1In hf hsize hG
 
+/-- GCH without Souslin trees, with ranked splitting and the simultaneous
+principles obtained from the random reals. -/
+theorem exists_gch_ranked :
+    ∃ N : CTM.{u}, GCHIn N.carrier ∧ (continuumHypothesis true).Holds N.carrier ∧
+      RankedSplittingIn N.carrier ∧ SplittingDiamondIn N.carrier ∧
+      BorelGuessesMissedIn N.carrier ∧ SeparationPrincipleIn N.carrier ∧
+      UnpredictabilityPrincipleIn N.carrier := by
+  obtain ⟨W, hg, hW, hi⟩ := exists_model_eventual.{u}
+  obtain ⟨G, hG, -⟩ := exists_generic W (randomAleph1 W) (randomAleph1 W).one_mem_P
+  have hCH := randomAleph1_chIn W hW hG
+  have h1 : aleph1In W.carrier ∈ W.carrier := aleph1In_mem
+  have hs := randomPoset_not_existsBinarySouslinTreeIn_of_idealPrincipleIn W h1
+    omega_subset_aleph1In hi hG
+  obtain ⟨N, hN, ht⟩ := (hg.extend hG).exists_gch hCH
+  have hch := gchIn_implies_chIn hN
+  exact ⟨N, hN, holds_continuumHypothesis hch true
+      (iff_of_true rfl (mt ht.existsBinarySouslinTreeIn_iff.mp hs)),
+    ht.rankedSplittingIn (randomAleph1_rankedSplittingIn W hG),
+    ht.splittingDiamondIn (randomAleph1_splittingDiamondIn W hG),
+    borelGuessesMissedIn_of_not_powerAleph1EqContinuumIn (chIn_implies_not_powerAleph1EqContinuumIn
+      hch), ht.separationPrincipleIn (randomPoset_separationPrincipleIn h1 omega_subset_aleph1In
+        not_isCountableIn_aleph1In hG),
+    ht.unpredictabilityPrincipleIn (randomPoset_unpredictabilityPrincipleIn h1
+      omega_subset_aleph1In not_isCountableIn_aleph1In hG)⟩
+
 /-- The CH profile without Souslin trees, with ranked splitting and the simultaneous
 principles obtained from the random reals. -/
 theorem exists_ch_ranked :
     ∃ N : CTM.{u}, (continuumHypothesis true).Holds N.carrier ∧
       RankedSplittingIn N.carrier ∧ SplittingDiamondIn N.carrier ∧
       BorelGuessesMissedIn N.carrier ∧ SeparationPrincipleIn N.carrier ∧
-      UnpredictabilityPrincipleIn N.carrier := by
-  obtain ⟨W, hW, hi⟩ := exists_model.{u}
-  obtain ⟨G, hG, -⟩ := exists_generic W (randomAleph1 W) (randomAleph1 W).one_mem_P
-  have hCH := randomAleph1_chIn W hW hG
-  have h1 : aleph1In W.carrier ∈ W.carrier := aleph1In_mem
-  have hs := randomPoset_not_existsBinarySouslinTreeIn_of_idealPrincipleIn W h1
-    omega_subset_aleph1In hi hG
-  exact ⟨_, holds_continuumHypothesis hCH true (iff_of_true rfl hs),
-    randomAleph1_rankedSplittingIn W hG, randomAleph1_splittingDiamondIn W hG,
-    borelGuessesMissedIn_of_not_powerAleph1EqContinuumIn (chIn_implies_not_powerAleph1EqContinuumIn
-      hCH), randomPoset_separationPrincipleIn h1 omega_subset_aleph1In
-        not_isCountableIn_aleph1In hG,
-    randomPoset_unpredictabilityPrincipleIn h1 omega_subset_aleph1In not_isCountableIn_aleph1In hG⟩
+      UnpredictabilityPrincipleIn N.carrier :=
+  exists_gch_ranked.imp fun _ h ↦ h.2
 
 end TopologyByExample.Forcing.RandomTrees.IdealChains
 
 assert_standard_axioms TopologyByExample.Forcing.RandomTrees.IdealChains.exists_model
+assert_standard_axioms TopologyByExample.Forcing.RandomTrees.IdealChains.exists_gch_ranked
 assert_standard_axioms TopologyByExample.Forcing.RandomTrees.IdealChains.exists_ch_ranked

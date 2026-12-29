@@ -9,6 +9,7 @@ module
 public import TopologyByExample.Forcing.IdealChains.Chain
 public import TopologyByExample.Forcing.IdealChains.Common
 public import TopologyByExample.Forcing.NoNewReals.Main
+public import TopologyByExample.Forcing.PowerCollapse.Eventual
 public import TopologyByExample.Forcing.RandomTrees.IdealIteration
 public import TopologyByExample.Forcing.RandomTrees.Supplies
 import TopologyByExample.Forcing.RandomTrees.LaverNoTree
@@ -74,8 +75,10 @@ theorem noNew_idealSpec (hκ : κ ∈ M.carrier) (ho : ZFSet.IsOrdinal κ) :
   exact (h.fusion_of_uniform fun c hc _ _ ↦
     (uniform ht hp (he c)).extendsFilters hc).noNew (ZFSet.mem_insert _ _)
 
-/-- A countable transitive model of CH and the principle for directed ideals. -/
-theorem exists_model : ∃ W : CTM.{u}, CHIn W.carrier ∧ IdealPrincipleIn W.carrier := by
+/-- The model of CH and the principle for directed ideals still has
+GCH above a threshold. -/
+theorem exists_model_eventual :
+    ∃ W : CTM.{u}, EventualGCHIn W.carrier ∧ CHIn W.carrier ∧ IdealPrincipleIn W.carrier := by
   obtain ⟨M, -, hGCH, -⟩ := exists_ctm_constructible.{u}
   have hκ : aleph2In M.carrier ∈ M.carrier := aleph2In_mem
   have ho : (aleph2In M.carrier).IsOrdinal := isOrdinal_aleph2In
@@ -83,11 +86,16 @@ theorem exists_model : ∃ W : CTM.{u}, CHIn W.carrier ∧ IdealPrincipleIn W.ca
   have hAll : AllPic S := Supplies.stage (supplies_ideal_isPicIn hκ ho)
   obtain ⟨G, hG, -⟩ := exists_generic M (full S) (full S).one_mem_P
   have hCH := gchIn_implies_chIn hGCH
-  refine ⟨_, (noNew_idealSpec hκ ho).chIn hG (aleph1_stage hAll.proper _ hG) hCH,
+  refine ⟨_, hGCH.eventual.extend hG,
+    (noNew_idealSpec hκ ho).chIn hG (aleph1_stage hAll.proper _ hG) hCH,
     idealPrincipleIn_of_limits hAll hCH hG fun α hα _ K hK h1 ↦ ?_⟩
   have he := supplies_ideal hκ ho α hα _ rfl _ (csIterStageQ_QP _ hα) (csIterStageQ_Qle _ hα)
     (csIterStageQ_Qone _ hα) K hK h1
   rw [show (csIterStageQ M S hα).eval hK = _ from he]
   exact addsIdealSets_idealPoset _
+
+/-- A countable transitive model of CH and the principle for directed ideals. -/
+theorem exists_model : ∃ W : CTM.{u}, CHIn W.carrier ∧ IdealPrincipleIn W.carrier :=
+  exists_model_eventual.imp fun _ h ↦ h.2
 
 end TopologyByExample.Forcing.RandomTrees.IdealChains
