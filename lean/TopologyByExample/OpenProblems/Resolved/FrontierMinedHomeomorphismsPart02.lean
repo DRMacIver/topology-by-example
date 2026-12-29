@@ -22,6 +22,8 @@ Consolidated from 24 open-problem solution module(s).
 
 This file was consolidated by Antigravity (Google's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
+The deletion arguments for the rigid square were revised by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 -- Source: TbeOp5109.lean
@@ -265,161 +267,44 @@ private theorem isPreconnected_square_compl_pair :
           ⟨right_mem_uIcc, rfl⟩ hseg_conn⟩
 
 private theorem isPreconnected_compl_pair_RS : IsPreconnected ({ptA, ptB}ᶜ : Set RS) := by
-  have _ : PreconnectedSpace RS := RigidSquare.preconnectedSpace
-  have hBconn : IsPreconnected (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) :
-      Set RS) :=
-    isPreconnected_square_compl_pair.image _
-      RigidAttachment.isClosedEmbedding_baseIncl.continuous.continuousOn
-  have hBsub : (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆
-      ({ptA, ptB}ᶜ : Set RS) := by
-    rintro _ ⟨q, hq, rfl⟩ (hEq | hEq)
-    · exact hq (Or.inl (congrArg (fun x : RS ↦ x.val.1) hEq))
-    · exact hq (Or.inr (congrArg (fun x : RS ↦ x.val.1) hEq))
-  have hfiber_contra : ∀ (U V : Set RS), IsOpen U → IsOpen V →
-      ({ptA, ptB}ᶜ : Set RS) ⊆ U ∪ V → Disjoint ({ptA, ptB}ᶜ ∩ U) ({ptA, ptB}ᶜ ∩ V) →
-      (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆ U →
-      ∀ x ∈ ({ptA, ptB}ᶜ : Set RS) ∩ V, False := by
-    intro U V hUo hVo hcov hdisj hBU x ⟨hxab, hxV⟩
-    have hx_not_base : x.val.2 ≠ 0 := by
-      intro h0
-      have hxB : x ∈ (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) := by
-        refine ⟨x.val.1, ?_, Subtype.ext (Prod.ext rfl h0.symm)⟩
-        rintro (h1 | h1)
-        · exact hxab (Or.inl (Subtype.ext (Prod.ext h1 h0)))
-        · exact hxab (Or.inr (Subtype.ext (Prod.ext h1 h0)))
-      exact Set.disjoint_left.1 hdisj ⟨hxab, hBU hxB⟩ ⟨hxab, hxV⟩
-    obtain ⟨n, hxn1, _⟩ : ∃ n : ℕ, x.val.1 = squareDenseSeq n ∧ IsSubtreePoint n x.val.2 :=
-      x.property.resolve_left hx_not_base
-    let Fn : Set RS := {y : RS | y.val.1 = squareDenseSeq n}
-    have hFn_cl : IsClosed Fn :=
-      isClosed_eq (continuous_fst.comp continuous_subtypeVal) continuous_const
-    have hFn_ab : Fn ⊆ ({ptA, ptB}ᶜ : Set RS) := by
-      rintro y hy (rfl | rfl)
-      · exact baseA_notMem ⟨n, hy.symm⟩
-      · exact baseB_notMem ⟨n, hy.symm⟩
-    have hbase_mem_Fn : RigidAttachment.baseIncl (squareDenseSeq n) ∈ Fn := rfl
-    have hbase_mem_U : RigidAttachment.baseIncl (squareDenseSeq n) ∈ U := by
-      apply hBU
-      refine ⟨squareDenseSeq n, ?_, rfl⟩
-      rintro (h1 | h1)
-      · exact baseA_notMem ⟨n, h1⟩
-      · exact baseB_notMem ⟨n, h1⟩
-    let Wn : Set RS := Fn ∩ V
-    have hWn_cl : IsClosed Wn := by
-      have heq : Wn = Fn ∩ Uᶜ := by
-        ext y
-        simp only [Wn, mem_inter_iff, mem_compl_iff]
-        constructor
-        · rintro ⟨hyF, hyV⟩
-          exact ⟨hyF, fun hyU ↦ Set.disjoint_left.1 hdisj ⟨hFn_ab hyF, hyU⟩ ⟨hFn_ab hyF, hyV⟩⟩
-        · rintro ⟨hyF, hyU⟩
-          exact ⟨hyF, (hcov (hFn_ab hyF)).resolve_left hyU⟩
-      rw [heq]
-      exact hFn_cl.inter hUo.isClosed_compl
-    have hWn_op : IsOpen Wn := by
-      refine isOpen_iff_mem_nhds.2 fun y ⟨hy1, hyV⟩ ↦ ?_
-      have hy2_ne : y.val.2 ≠ 0 := by
-        intro h0
-        have hyeq : y = RigidAttachment.baseIncl (squareDenseSeq n) :=
-          Subtype.ext (Prod.ext hy1 h0)
-        rw [hyeq] at hyV
-        exact Set.disjoint_left.1 hdisj ⟨hFn_ab hbase_mem_Fn, hbase_mem_U⟩
-          ⟨hFn_ab hbase_mem_Fn, hyV⟩
-      obtain ⟨m, hym1, hym2⟩ := y.property.resolve_left hy2_ne
-      have hpos_m : (0 : ℝ) < (y.val.2 (stemEdge m) : ℝ) := by
-        rcases hym2 with h0 | ⟨_, hpos, _⟩
-        · exact (hy2_ne h0).elim
-        · exact hpos
-      let Om : Set RS := {z : RS | (0 : ℝ) < (z.val.2 (stemEdge m) : ℝ)} ∩ V
-      have hOmo : IsOpen Om :=
-        (isOpen_lt continuous_const (continuous_subtypeVal.comp
-          ((continuous_apply (stemEdge m)).comp
-            (continuous_snd.comp continuous_subtypeVal)))).inter hVo
-      refine mem_nhds_iff.2 ⟨Om, ?_, hOmo, hpos_m, hyV⟩
-      rintro z ⟨hzpos, hzV⟩
-      change (0 : ℝ) < (z.val.2 (stemEdge m) : ℝ) at hzpos
-      refine ⟨?_, hzV⟩
-      have hz2_ne : z.val.2 ≠ 0 := fun h0 ↦ by rw [h0] at hzpos; simp only [Pi.zero_apply,
-          Icc.coe_zero, lt_self_iff_false] at hzpos
-      obtain ⟨k, hzk1, hzk2⟩ := z.property.resolve_left hz2_ne
-      rcases hzk2 with h0 | ⟨_, hpos_k, hd⟩
-      · exact (hz2_ne h0).elim
-      · have hkm : k = m := by
-          by_contra hne
-          have hse : stemEdge k ≠ stemEdge m := fun heq ↦ hne (stemEdge_injective heq)
-          have hdisj_sib := hd.2.2 (stemEdge k) (stemEdge m) (stemEdge_ne_zero k)
-            (stemEdge_ne_zero m) hse ((parent_stemEdge k).trans (parent_stemEdge m).symm)
-          rw [unshift, Function.update_of_ne (stemEdge_ne_zero k),
-            Function.update_of_ne (stemEdge_ne_zero m)] at hdisj_sib
-          rcases hdisj_sib with h0 | h0 <;> linarith
-        change z.val.1 = squareDenseSeq n
-        rw [hzk1, hkm, ← hym1, hy1]
-    have hWn_clopen : IsClopen Wn := ⟨hWn_cl, hWn_op⟩
-    have hWn_ne : Wn ≠ ∅ := Set.ne_empty_iff_nonempty.2 ⟨x, hxn1, hxV⟩
-    have hWn_univ : Wn = univ := (isClopen_iff.1 hWn_clopen).resolve_left hWn_ne
-    have hmem : RigidAttachment.baseIncl (squareDenseSeq n) ∈ Wn := hWn_univ ▸ mem_univ _
-    exact Set.disjoint_left.1 hdisj ⟨hFn_ab hbase_mem_Fn, hbase_mem_U⟩ ⟨hFn_ab hbase_mem_Fn, hmem.2⟩
-  intro U V hUo hVo hcov hUne hVne
-  by_contra hdisj_emp
-  have hdisj : Disjoint ({ptA, ptB}ᶜ ∩ U) ({ptA, ptB}ᶜ ∩ V) := by
-    rw [Set.disjoint_iff_inter_eq_empty]
-    ext z
-    simp only [mem_inter_iff, mem_empty_iff_false, iff_false]
-    rintro ⟨⟨hz, hzU⟩, ⟨_, hzV⟩⟩
-    exact hdisj_emp ⟨z, hz, hzU, hzV⟩
-  have hBU_or_BV :
-      (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆ U ∨
-      (RigidAttachment.baseIncl '' ({baseA, baseB}ᶜ : Set (I × I)) : Set RS) ⊆ V := by
-    by_contra hnot
-    push Not at hnot
-    obtain ⟨a, haB, haU⟩ := not_subset.1 hnot.1
-    obtain ⟨b, hbB, hbV⟩ := not_subset.1 hnot.2
-    have haV : a ∈ V := (hcov (hBsub haB)).resolve_left haU
-    have hbU : b ∈ U := (hcov (hBsub hbB)).resolve_right hbV
-    obtain ⟨c, hcB, hcU, hcV⟩ := hBconn U V hUo hVo (hBsub.trans hcov) ⟨b, hbB, hbU⟩ ⟨a, haB, haV⟩
-    exact hdisj_emp ⟨c, hBsub hcB, hcU, hcV⟩
-  rcases hBU_or_BV with hBU | hBV
-  · obtain ⟨x, hx⟩ := hVne
-    exact hfiber_contra U V hUo hVo hcov hdisj hBU x hx
-  · obtain ⟨x, hx⟩ := hUne
-    exact hfiber_contra V U hVo hUo (union_comm U V ▸ hcov) hdisj.symm hBV x hx
+  -- Only attachment points can have more than one point over them.
+  have hfibre (x : RS) {p : I × I} (hp : p ∉ range squareDenseSeq) :
+      RigidAttachment.baseRetract x = p ↔ x = RigidAttachment.baseIncl p := by
+    constructor
+    · intro he
+      have h0 := x.property.resolve_right fun ⟨n, hn, _⟩ ↦ hp ⟨n, hn.symm.trans he⟩
+      exact Subtype.ext (Prod.ext he h0)
+    · rintro rfl
+      rfl
+  have heq : ({ptA, ptB}ᶜ : Set RS) =
+      RigidAttachment.baseRetract ⁻¹' ({baseA, baseB}ᶜ : Set (I × I)) := by
+    ext x
+    simp only [mem_compl_iff, mem_preimage, mem_insert_iff, mem_singleton_iff,
+      hfibre x baseA_notMem, hfibre x baseB_notMem, ptA, ptB]
+  rw [heq]
+  exact RigidAttachment.isPreconnected_preimage_baseRetract isPreconnected_square_compl_pair
 
 private theorem exists_preconnected_pair_avoiding (z : RS) (hzA : z ≠ ptA) (hzB : z ≠ ptB) :
     ∃ S : Set RS, IsPreconnected S ∧ ptA ∈ S ∧ ptB ∈ S ∧ z ∉ S := by
   by_cases hz0 : z.val.2 = 0
   · refine ⟨RigidAttachment.baseIncl '' ({z.val.1}ᶜ : Set (I × I)),
       (preconnected_punctured_sq z.val.1).image _
-        RigidAttachment.isClosedEmbedding_baseIncl.continuous.continuousOn, ?_, ?_, ?_⟩
+        RigidAttachment.continuous_baseIncl.continuousOn, ?_, ?_, ?_⟩
     · refine ⟨baseA, fun h ↦ hzA (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · refine ⟨baseB, fun h ↦ hzB (Subtype.ext (Prod.ext h.symm hz0)), rfl⟩
     · rintro ⟨q, hq, hqz⟩
       exact hq (congrArg (fun w : RS ↦ w.val.1) hqz)
   · refine ⟨range (RigidAttachment.baseIncl (d := squareDenseSeq)),
-      isPreconnected_range RigidAttachment.isClosedEmbedding_baseIncl.continuous,
+      isPreconnected_range RigidAttachment.continuous_baseIncl,
       ⟨baseA, rfl⟩, ⟨baseB, rfl⟩, ?_⟩
     rintro ⟨q, hq⟩
     exact hz0 (congrArg (fun w : RS ↦ w.val.2) hq.symm)
 
 private theorem dense_compl_pair_RS : Dense ({ptA, ptB}ᶜ : Set RS) := by
-  have _ : PreconnectedSpace RS := RigidSquare.preconnectedSpace
   have _ : T2Space RS := RigidSquare.t2Space
-  rw [dense_iff_inter_open]
-  intro U hUo ⟨u, hu⟩
-  by_contra hemp
-  have hUsub : U ⊆ ({ptA, ptB} : Set RS) := by
-    intro x hx
-    by_contra hxnot
-    exact hemp ⟨x, hx, hxnot⟩
-  have hUfin : U.Finite := ((finite_singleton ptB).insert ptA).subset hUsub
-  have hUcl : IsClosed U := hUfin.isClosed
-  have hUuniv : U = univ :=
-    (isClopen_iff.1 ⟨hUcl, hUo⟩).resolve_left (Set.ne_empty_iff_nonempty.2 ⟨u, hu⟩)
-  obtain ⟨x₀, hx₀A, hx₀B⟩ := exists_ne_two_unitInterval baseA.1 baseB.1
-  have hmem : RigidAttachment.baseIncl (x₀, 0) ∈ ({ptA, ptB} : Set RS) :=
-    hUsub (hUuniv ▸ mem_univ _)
-  rcases hmem with h | h
-  · exact hx₀A (congrArg (fun w : RS ↦ w.val.1.1) h)
-  · exact hx₀B (congrArg (fun w : RS ↦ w.val.1.1) h)
+  have _ : PerfectSpace RS :=
+    hasIsolatedPoint_iff_not_perfectSpace.not_left.mp RigidSquare.not_hasIsolatedPoint
+  simpa only [compl_eq_univ_sdiff] using dense_univ.sdiff_finite ((finite_singleton ptB).insert ptA)
 
 /-! ### 3. The bi-infinite quotient chain `Chain` -/
 
