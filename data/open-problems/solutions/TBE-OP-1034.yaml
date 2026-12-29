@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1034
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.MobiRanks.op1034
+points: 60
+notes: >-
+  Refine the real line by open tails of a rank function into the countable ordinals, with
+  each positive rank meeting every uncountable closed set. The space is Hausdorff with a
+  point-countable base, hence has a four-map presentation by TBE-OP-0615. An open compact
+  image of a metric space has a σ-point-finite base. Applying such a base in a proposed
+  intermediate space leads to a contradiction on a single compact Hausdorff fibre, as in
+  TBE-OP-1381.
