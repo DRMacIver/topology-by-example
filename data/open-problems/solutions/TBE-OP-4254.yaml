@@ -1,0 +1,21 @@
+problem_id: TBE-OP-4254
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op4254
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 0
+points_waived: true
+notes: >-
+  Half solved: consistently no, relative to a supercompact cardinal. After adding supercompact
+  many Cohen reals, every normal first countable space is collectionwise normal
+  (FiniteControl.isCollectionwiseNormal, formalised by Deklan Webster), so the required
+  exceptional space does not exist. This side was known: Nyikos (Proc. Amer. Math. Soc. 78
+  (1980)) obtained the same conclusion from the product measure extension axiom. The unpaid
+  half is what the source asks for: a model in which every normal first countable Hausdorff
+  space is weakly collectionwise normal and some such space is not collectionwise normal. The
+  points are waived since this is a short corollary of Webster's theorem.

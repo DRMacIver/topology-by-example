@@ -1,0 +1,21 @@
+problem_id: TBE-OP-0730
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op0730
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 0
+points_waived: true
+notes: >-
+  Half solved: consistently yes, relative to a supercompact cardinal. After adding
+  supercompact many Cohen reals, every normal first countable space is collectionwise normal
+  (FiniteControl.isCollectionwiseNormal, formalised by Deklan Webster), and Euclidean
+  neighbourhoods give first countability. The result was known: Tall's 1990 problem list
+  credits Nyikos with a proof from a weakly compact cardinal. The source asks for consistency
+  without large cardinals, which this does not address. The unpaid half is a normal manifold
+  that is not collectionwise normal. Rudin constructed one from the principle ♦⁺, which is not
+  formalised here. The points are waived since this is a short corollary of Webster's theorem.

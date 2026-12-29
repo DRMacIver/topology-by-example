@@ -14103,7 +14103,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9, Problem 2.1, p. 166; Ch. 4, Problem 16, p. 44",
       "axioms_or_forcing_note": "ZFC (true for normal Moore spaces of cardinality <= c by Reed-Zenor/Tall under various hypotheses; general ZFC status open)",
-      "status_notes": "Open in ZFC as of 2026. Since normal Moore spaces are metrizable in models of NMSC, any counterexample must be consistent only with failure of NMSC; whether ZFC proves submetrizability or a consistent non-submetrizable normal Moore space exists remains open.",
+      "status_notes": "Half solved. Relative to a supercompact cardinal, every normal Moore space is metrizable, hence submetrizable. The remaining half is a model with a normal Moore space that is not submetrizable. Such a space must have size greater than 𝔠, by Reed and Zenor (1976).",
       "rank": 380,
       "id": "TBE-OP-0380"
     },
@@ -24022,7 +24022,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 14, Problem 2.19, p. 624",
       "axioms_or_forcing_note": "Consistency question; normal non-CWN manifolds exist consistently, while Balogh's supercompact model makes locally compact normal spaces CWN — still open without large cardinals.",
-      "status_notes": "Open without large cardinals as of 2026 (consistent from a supercompact cardinal via Balogh 1991; ZFC/no-large-cardinal consistency remains open).",
+      "status_notes": "Half solved. Relative to a supercompact cardinal, every normal manifold is collectionwise normal. Tall's 1990 problem list credits Nyikos with a proof from a weakly compact cardinal. The source asks for consistency without large cardinals, which the formal statement does not express. It is listed as unanswered in Pearl (2003), Problem M6. The remaining half of the formal statement is a normal manifold that is not collectionwise normal, constructed by Rudin from ♦⁺ and not formalised here.",
       "rank": 730,
       "id": "TBE-OP-0730",
       "difficulty": "D4",
@@ -30342,7 +30342,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 15, Problem 2(b)(ii), p. 722",
       "axioms_or_forcing_note": "Consistency question; Fleissner proved full NMSC requires an inner model with a measurable cardinal, while the consistency strength of NMSC for size <= c remains open.",
-      "status_notes": "The normal Moore plane over an uncountable Q-set refutes the stated universal assertion in one model. The question asks for the other direction, a model in which every normal Moore space of size at most 𝔠 is metrizable.",
+      "status_notes": "Both sides of the formal statement are settled. The normal Moore plane over an uncountable Q-set refutes it in one model. Relative to a supercompact cardinal, every normal Moore space is metrizable. The source asks whether consistency for size at most 𝔠 can be had without large cardinals. The formal statement does not express this and the awards do not answer it. Tall's 1990 problem list says that a weakly compact cardinal suffices.",
       "rank": 953,
       "id": "TBE-OP-0953"
     },
@@ -63241,8 +63241,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question A6, p. 24 & p. 29",
-      "axioms_or_forcing_note": "Tall proved consistency for spaces of cardinality <= aleph_2 from a huge cardinal; removing the cardinality bound remains open.",
-      "status_notes": "Reflection problem for normal Moore spaces; open. Formalization corrected on 2026-12-11 (issue #46). The collectionwise-normality condition concerns discrete families of size exactly ℵ₁.",
+      "axioms_or_forcing_note": "Consistent relative to a supercompact cardinal, through the normal Moore space conjecture. Tall obtained the case of size at most ℵ₂ from a huge cardinal by a reflection argument.",
+      "status_notes": "Half solved. Separation of discrete families indexed by ℵ₁ implies normality, so the statement holds wherever every normal Moore space is metrizable, which is consistent relative to a supercompact cardinal. The remaining half is a model with a nonmetrizable Moore space in which all such families are separated. Tall presents the question as a reflection problem and may intend a further restriction on the model, which the printed question does not state. Formalization corrected on 2026-12-11 (issue #46). The collectionwise-normality condition concerns discrete families of size exactly ℵ₁.",
       "rank": 2116,
       "id": "TBE-OP-2116"
     },
@@ -87142,7 +87142,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 2.4, p. 167",
       "axioms_or_forcing_note": "Cook (1976) proved X has a regular G_delta-diagonal (hence |X| <= c(X)^omega); submetrizability remains open in ZFC.",
-      "status_notes": "Weaker than Reed Problem 2.1; open in ZFC.",
+      "status_notes": "Half solved. Weaker than Reed Problem 2.1 (TBE-OP-0380). Relative to a supercompact cardinal, a normal Moore square is metrizable, and so is the original space. The remaining half is a model with a space that is not submetrizable and whose square is a normal Moore space.",
       "rank": 2965,
       "id": "TBE-OP-2965"
     },
@@ -87171,7 +87171,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question E2, p. 28; Ch. 4 (Watson), Problem 52, p. 55",
       "axioms_or_forcing_note": "Refuted consistently by large cardinals (e.g. PMEA); open whether a consistent counterexample exists.",
-      "status_notes": "Distinct from Rudin Conjecture 5 (paracompactness); open.",
+      "status_notes": "Half solved. Relative to a supercompact cardinal, every normal space with a σ-disjoint base is collectionwise normal. The remaining half, a consistent example, is what the source asks for. Distinct from Rudin Conjecture 5 (paracompactness).",
       "rank": 2966,
       "id": "TBE-OP-2966"
     },
@@ -123159,7 +123159,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question D2, p. 26",
       "axioms_or_forcing_note": "Refuted in models where all normal first-countable spaces are CWN; open whether the two notions can separate consistently.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Half solved. Relative to a supercompact cardinal, every normal first countable space is collectionwise normal, so the second conjunct fails. The remaining half is what the source asks for: a model satisfying both conjuncts.",
       "rank": 4248,
       "id": "TBE-OP-4254"
     },
