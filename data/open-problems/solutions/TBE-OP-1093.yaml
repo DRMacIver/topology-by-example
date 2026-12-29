@@ -14,4 +14,5 @@ notes: >-
   nonmetrizable compact image would realize every binary pattern on ℵ₁ closed pairs. Finite
   tests yield a family of order hulls, and MA supplies an uncountable true set containing
   none of the infinite hulls. Convex patches of a realizing function force one such hull.
-  The ZFC question remains open.
+  The binary patterns come from
+  the theorem of Deklan Webster and Evgenii Pavlov in CompactCpImages. The ZFC question remains open.
