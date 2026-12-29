@@ -10,6 +10,8 @@ public import TopologyByExample.Theorems.DiamondLadders
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.IrreducibleBetween
 import TopologyByExample.Theorems.ProductBoxes
+import TopologyByExample.Theorems.ProductStageMetric
+import TopologyByExample.Theorems.SparseTwin022
 
 /-!
 # Ivanov-type diamond compacta with hereditarily separable squares
@@ -107,35 +109,15 @@ private theorem omegaSup_le {ι : Type} [Countable ι] {f : ι → StageOrd} {b 
     (h : ∀ i, f i ≤ b) : omegaSup f ≤ b :=
   le_of_not_gt fun hlt ↦ wellFounded_lt.not_lt_min {γ : StageOrd | ∀ i : ι, f i ≤ γ} h hlt
 
-/-! ### Abstract fibre interface, ambient cube, projections, and stage pseudometric -/
+/-! ### Abstract fibre interface -/
 
-/-- Metric and topological data for a compact metrizable fibre `F` of size at most `𝔠` with no
-isolated points. -/
-private structure MetricFiberData (F : Type) [TopologicalSpace F] where
-  /-- `F` is compact. -/
-  compact : CompactSpace F
-  /-- `F` is Hausdorff. -/
-  t2 : T2Space F
-  /-- `F` is second-countable. -/
-  secondCountable : SecondCountableTopology F
-  /-- Compatible continuous metric on `F` bounded by `1`. -/
-  dF : F → F → ℝ
-  /-- Nonnegativity of `dF`. -/
-  dF_nonneg : ∀ a b, 0 ≤ dF a b
-  /-- Upper bound `1` on `dF`. -/
-  dF_le_one : ∀ a b, dF a b ≤ 1
-  /-- Zero self-distance. -/
-  dF_self : ∀ a, dF a a = 0
-  /-- Symmetry of `dF`. -/
-  dF_symm : ∀ a b, dF a b = dF b a
-  /-- Triangle inequality for `dF`. -/
-  dF_triangle : ∀ a b c, dF a c ≤ dF a b + dF b c
-  /-- Separation of points by `dF`. -/
-  dF_eq_zero : ∀ a b, dF a b = 0 → a = b
-  /-- Continuity of `dF` in its first argument. -/
-  continuous_dF_left : ∀ b, Continuous (fun a ↦ dF a b)
-  /-- Cardinality at most `𝔠`. -/
-  mk_le_continuum : #F ≤ 𝔠
+/-- Ambient cube `ω₁ → F`. -/
+private abbrev Ambient (F : Type) : Type := StageOrd → F
+
+/-- Data for splitting a point into a compact metrizable fibre without isolated points.
+The pseudometric used for the bump supports comes from the countable product below a stage. -/
+private structure FiberData (F : Type) [TopologicalSpace F] [CompactSpace F]
+    [MetrizableSpace F] where
   /-- Default base point `pt0 ∈ F`. -/
   pt0 : F
   /-- Second distinct point `pt1 ∈ F`. -/
@@ -148,162 +130,27 @@ private structure MetricFiberData (F : Type) [TopologicalSpace F] where
   dense_range : Dense (range denseSeq)
   /-- `F` has no isolated points. -/
   no_isolated : ∀ {V : Set F}, IsOpen V → ∀ t ∈ V, ∃ t' ∈ V, t' ≠ t
-
-/-- Ambient cube `ω₁ → F` (`Type 0`). -/
-private abbrev Ambient (F : Type) : Type := StageOrd → F
-
-/-- A fixed surjection `ℕ → Iio α` whenever `⊥ < α`. -/
-private def enumOrd (α : StageOrd) (hα : ⊥ < α) : ℕ → Iio α :=
-  let : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
-  let : Nonempty (Iio α) := ⟨⟨⊥, hα⟩⟩
-  Classical.choose (exists_surjective_nat (Iio α))
-
-private theorem enumOrd_surjective (α : StageOrd) (hα : ⊥ < α) :
-    Surjective (enumOrd α hα) := by
-  let : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
-  let : Nonempty (Iio α) := ⟨⟨⊥, hα⟩⟩
-  exact Classical.choose_spec (exists_surjective_nat (Iio α))
-
-private theorem summable_half_pow_succ : Summable (fun n : ℕ ↦ (1 / 2 : ℝ) ^ (n + 1)) :=
-  summable_geometric_two.comp_injective Nat.succ_injective
-
-/-- Continuous pseudometric on `Ambient F` depending only on coordinates strictly below `α`. -/
-private def distBelow {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y : Ambient F) : ℝ :=
-  ∑' n : ℕ, (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val)
-
-private theorem summable_distBelow_term {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y : Ambient F) :
-    Summable (fun n : ℕ ↦
-      (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val)) := by
-  refine Summable.of_nonneg_of_le (fun n ↦ ?_) (fun n ↦ ?_) summable_half_pow_succ
-  · exact mul_nonneg (by positivity) (M.dF_nonneg _ _)
-  · calc (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val)
-        ≤ (1 / 2 : ℝ) ^ (n + 1) * 1 :=
-          mul_le_mul_of_nonneg_left (M.dF_le_one _ _) (by positivity)
-      _ = (1 / 2 : ℝ) ^ (n + 1) := mul_one _
-
-private theorem distBelow_nonneg {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y : Ambient F) : 0 ≤ distBelow M α hα x y :=
-  tsum_nonneg fun _ ↦ mul_nonneg (by positivity) (M.dF_nonneg _ _)
-
-private theorem distBelow_symm {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y : Ambient F) :
-    distBelow M α hα x y = distBelow M α hα y x := by
-  unfold distBelow
-  congr 1; funext n; rw [M.dF_symm]
-
-private theorem distBelow_triangle {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y z : Ambient F) :
-    distBelow M α hα x z ≤ distBelow M α hα x y + distBelow M α hα y z := by
-  unfold distBelow
-  rw [← (summable_distBelow_term M α hα x y).tsum_add (summable_distBelow_term M α hα y z)]
-  refine (summable_distBelow_term M α hα x z).tsum_le_tsum (fun n ↦ ?_)
-    ((summable_distBelow_term M α hα x y).add (summable_distBelow_term M α hα y z))
-  have htri := M.dF_triangle (x (enumOrd α hα n).val) (y (enumOrd α hα n).val)
-    (z (enumOrd α hα n).val)
-  have hpos : 0 ≤ (1 / 2 : ℝ) ^ (n + 1) := by positivity
-  calc (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (z (enumOrd α hα n).val)
-      ≤ (1 / 2 : ℝ) ^ (n + 1) *
-          (M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val) +
-           M.dF (y (enumOrd α hα n).val) (z (enumOrd α hα n).val)) :=
-        mul_le_mul_of_nonneg_left htri hpos
-    _ = _ := mul_add _ _ _
-
-private theorem distBelow_sat_left {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    {α : StageOrd} (hα : ⊥ < α) {x₁ x₂ y : Ambient F} (hx : Agree α x₁ x₂) :
-    distBelow M α hα x₁ y = distBelow M α hα x₂ y := by
-  unfold distBelow
-  congr 1; funext n
-  rw [hx (enumOrd α hα n).val (enumOrd α hα n).property]
-
-private theorem distBelow_eq_zero_iff {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y : Ambient F) :
-    distBelow M α hα x y = 0 ↔ Agree α x y := by
-  constructor
-  · intro h ξ hξ
-    obtain ⟨n, hn⟩ := enumOrd_surjective α hα ⟨ξ, hξ⟩
-    have hle :
-        (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val) ≤
-          distBelow M α hα x y :=
-      (summable_distBelow_term M α hα x y).le_tsum n fun _ _ ↦
-        mul_nonneg (by positivity) (M.dF_nonneg _ _)
-    have hnonneg :
-        0 ≤ (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val) :=
-      mul_nonneg (by positivity) (M.dF_nonneg _ _)
-    have hterm :
-        (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val) = 0 := by
-      linarith
-    have hpow : (1 / 2 : ℝ) ^ (n + 1) ≠ 0 := by positivity
-    have hd0 : M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val) = 0 :=
-      (mul_eq_zero.1 hterm).resolve_left hpow
-    have heq := M.dF_eq_zero _ _ hd0
-    simpa only [hn] using heq
-  · intro h
-    have hzero : ∀ n : ℕ,
-        (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (y (enumOrd α hα n).val) = 0 :=
-      fun n ↦ by
-        rw [h (enumOrd α hα n).val (enumOrd α hα n).property, M.dF_self, mul_zero]
-    simp only [distBelow, hzero, tsum_zero]
-
-private theorem distBelow_pos_iff {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (x y : Ambient F) :
-    0 < distBelow M α hα x y ↔ ¬ Agree α x y := by
-  rw [← distBelow_eq_zero_iff M α hα x y]
-  exact ⟨fun h ↦ h.ne', fun h ↦ lt_of_le_of_ne (distBelow_nonneg M α hα x y) (Ne.symm h)⟩
-
-private theorem continuous_distBelow_left {F : Type} [TopologicalSpace F] (M : MetricFiberData F)
-    (α : StageOrd) (hα : ⊥ < α) (p : Ambient F) :
-    Continuous (fun x : Ambient F ↦ distBelow M α hα x p) := by
-  refine continuous_tsum (fun n ↦ ?_) summable_half_pow_succ (fun n x ↦ ?_)
-  · exact continuous_const.mul
-      ((M.continuous_dF_left (p (enumOrd α hα n).val)).comp
-        (continuous_apply (enumOrd α hα n).val))
-  · rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (1 / 2 : ℝ) ^ (n + 1)),
-      abs_of_nonneg (M.dF_nonneg _ _)]
-    calc (1 / 2 : ℝ) ^ (n + 1) * M.dF (x (enumOrd α hα n).val) (p (enumOrd α hα n).val)
-        ≤ (1 / 2 : ℝ) ^ (n + 1) * 1 :=
-          mul_le_mul_of_nonneg_left (M.dF_le_one _ _) (by positivity)
-      _ = (1 / 2 : ℝ) ^ (n + 1) := mul_one _
-
-private theorem exists_pos_distBelow_subset_of_isOpen {F : Type} [TopologicalSpace F]
-    (M : MetricFiberData F) {α : StageOrd} (hα : ⊥ < α) {p : Ambient F}
-    {W : Set (Ambient F)} (hWo : IsOpen W) (hsub : {y : Ambient F | Agree α y p} ⊆ W) :
-    ∃ ε : ℝ, 0 < ε ∧ {y : Ambient F | distBelow M α hα y p < ε} ⊆ W := by
-  let : CompactSpace F := M.compact
-  by_cases hne : Wᶜ.Nonempty
-  · have hKc : IsCompact Wᶜ := hWo.isClosed_compl.isCompact
-    obtain ⟨z, hzWc, hzMin⟩ :=
-      hKc.exists_isMinOn hne (continuous_distBelow_left M α hα p).continuousOn
-    have hpos : 0 < distBelow M α hα z p :=
-      (distBelow_pos_iff M α hα z p).2 fun hag ↦ hzWc (hsub hag)
-    refine ⟨distBelow M α hα z p, hpos, fun y hy ↦ ?_⟩
-    by_contra hyW
-    exact not_lt.2 (hzMin hyW) hy
-  · rw [not_nonempty_iff_eq_empty, compl_empty_iff] at hne
-    refine ⟨1, zero_lt_one, fun _ _ ↦ by rw [hne]; trivial⟩
-
-/-- Complete fibre specification adding the bump-function axiom for `F`. -/
-private structure FiberData (F : Type) [TopologicalSpace F] extends MetricFiberData F where
   /-- Existence of a closed `SatBelow α` support `K` and continuous `SatBelow α` bump function `φ`
   taking value `c` on the `β`-fibre of `a` inside `{distBelow α · p ≤ ε / 2}` and `pt0` outside
   `K`. -/
   bump_exists :
-    ∀ {α β : StageOrd} (hα : ⊥ < α) (hβ : ⊥ < β) (_ : β ≤ α)
+    ∀ {α β : StageOrd} (_ : β ≤ α)
       (p a : Ambient F) {δ ε : ℝ} (_ : 0 < δ) (_ : 0 < ε) (c : F),
       ∃ (K : Set (Ambient F)) (φ : Ambient F → F),
         IsClosed K ∧ SatBelow α K ∧
-        K ⊆ {z : Ambient F | distBelow toMetricFiberData β hβ z a ≤ δ ∧
-          distBelow toMetricFiberData α hα z p ≤ ε} ∧
+        K ⊆ {z : Ambient F | distBelow β z a ≤ δ ∧
+          distBelow α z p ≤ ε} ∧
         Continuous φ ∧ (∀ x y : Ambient F, Agree α x y → φ x = φ y) ∧
         (∀ z : Ambient F, z ∉ K → φ z = pt0) ∧
-        (∀ z : Ambient F, Agree β z a → distBelow toMetricFiberData α hα z p ≤ ε / 2 →
+        (∀ z : Ambient F, Agree β z a → distBelow α z p ≤ ε / 2 →
           z ∈ K ∧ φ z = c)
+
+variable {F : Type} [TopologicalSpace F] [CompactSpace F] [MetrizableSpace F]
 
 /-! ### Combinatorial data from diamond and 1D / 2D decoding -/
 
 /-- Fixed combinatorial data extracted from `Diamond` for a fibre `F`. -/
-private structure IvanovData {F : Type} [TopologicalSpace F] (FD : FiberData F) where
+private structure IvanovData (FD : FiberData F) where
   /-- The underlying diamond guessing sequence on `StageOrd`. -/
   d : DiamondSequence
   /-- Bijection coding 3-tagged `ω₁ × ω₁`-arrays of fibre elements into `StageOrd`. -/
@@ -318,12 +165,12 @@ private structure IvanovData {F : Type} [TopologicalSpace F] (FD : FiberData F) 
   enumProj_surj : ∀ β, Surjective (enumProj β)
 
 /-- `Diamond` supplies `IvanovData FD` for any fibre `FD`. -/
-private theorem exists_ivanovData {F : Type} [TopologicalSpace F] (FD : FiberData F)
+private theorem exists_ivanovData (FD : FiberData F)
     (h : Diamond) : Nonempty (IvanovData FD) := by
   obtain ⟨d⟩ := h
   have hCH : 𝔠 = ℵ₁ := Diamond.continuum_hypothesis ⟨d⟩
   have hmkO : #StageOrd = ℵ₁ := cardinal_stageOrd
-  have hmkF_le : #F ≤ ℵ₁ := hCH ▸ FD.mk_le_continuum
+  have hmkF_le : #F ≤ ℵ₁ := hCH ▸ cardinal_mk_le_continuum_of_secondCountable_t0 (X := F)
   have h1ne : (ℵ₁ : Cardinal.{0}) ≠ 0 :=
     (Cardinal.aleph0_pos.trans Cardinal.aleph0_lt_aleph_one).ne'
   have hmkCode : #(Fin 3 × StageOrd × StageOrd × F) = ℵ₁ := by
@@ -387,34 +234,34 @@ private theorem exists_ivanovData {F : Type} [TopologicalSpace F] (FD : FiberDat
 
 /-- Predicate expressing that `y` is uniquely decoded at index `η` with tag `t` from `D.d.guess β`.
 -/
-private def DecodeAt {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def DecodeAt {FD : FiberData F} (D : IvanovData FD)
     (t : Fin 3) (β η : StageOrd) (y : Ambient F) : Prop :=
   ∀ ξ : Iio β,
     D.code (t, η, ξ.val, y ξ.val) ∈ D.d.guess β ∧
     ∀ v : F, D.code (t, η, ξ.val, v) ∈ D.d.guess β → v = y ξ.val
 
 /-- The 1D countable set decoded from `D.d.guess β` (tag `0`), saturated below `β`. -/
-private def decode1D {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def decode1D {FD : FiberData F} (D : IvanovData FD)
     (β : StageOrd) : Set (Ambient F) :=
   {y : Ambient F | ∃ η < β, DecodeAt D 0 β η y}
 
 /-- The 2D countable relation decoded from `D.d.guess β` (tags `1, 2`), saturated below `β`. -/
-private def decode2D {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def decode2D {FD : FiberData F} (D : IvanovData FD)
     (β : StageOrd) : Set (Ambient F × Ambient F) :=
   {p : Ambient F × Ambient F | ∃ η < β, DecodeAt D 1 β η p.1 ∧ DecodeAt D 2 β η p.2}
 
-private theorem decodeAt_congr {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem decodeAt_congr {FD : FiberData F}
     (D : IvanovData FD) {t : Fin 3} {β η : StageOrd} {y₁ y₂ : Ambient F} (hy : Agree β y₁ y₂) :
     DecodeAt D t β η y₁ ↔ DecodeAt D t β η y₂ :=
   forall_congr' fun ξ ↦ by rw [hy ξ.val ξ.property]
 
-private theorem satBelow_decode1D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem satBelow_decode1D {FD : FiberData F}
     (D : IvanovData FD) (β : StageOrd) : SatBelow β (decode1D D β) :=
   fun _ _ hy ↦ exists_congr fun _ ↦ and_congr_right fun _ ↦ decodeAt_congr D hy
 
 /-- Simultaneous diamond guessing for a triple of `ω₁`-sequences (`x₀` in 1D, `(x₁, x₂)` in 2D)
 inside any club `K`. -/
-private theorem exists_stage_decode_triple {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem exists_stage_decode_triple {FD : FiberData F}
     (D : IvanovData FD) (x₀ x₁ x₂ : StageOrd → Ambient F) {K : Set StageOrd} (hK : IsClub K) :
     ∃ lam ∈ K, IsSuccLimit lam ∧
       decode1D D lam = {y : Ambient F | ∃ η < lam, Agree lam y (x₀ η)} ∧
@@ -492,7 +339,7 @@ private theorem exists_stage_decode_triple {F : Type} [TopologicalSpace F] {FD :
       and_congr (hdecAt 1 hη p.1) (hdecAt 2 hη p.2)
 
 /-- Diamond guessing for a single nonempty countable subset of `Ambient F` above a bound `μ`. -/
-private theorem exists_stage_decode_countable_1D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem exists_stage_decode_countable_1D {FD : FiberData F}
     (D : IvanovData FD) {C₀ : Set (Ambient F)} (hC₀c : C₀.Countable) (hC₀ne : C₀.Nonempty)
     (μ : StageOrd) :
     ∃ lam > μ, decode1D D lam = {y : Ambient F | ∃ c ∈ C₀, Agree lam y c} := by
@@ -569,10 +416,9 @@ private theorem satBelow_partialX {F : Type} [TopologicalSpace F] {α : StageOrd
     rw [hxy γ hγ, hV.g_sat γ (lt_of_lt_of_le hγ hβα) x y hxyγ]
   exact or_congr h1 h2
 
-private theorem isClosed_partialX {F : Type} [TopologicalSpace F] (FD : FiberData F)
+private theorem isClosed_partialX {F : Type} [TopologicalSpace F] [T2Space F]
     {α : StageOrd} {Fst : ∀ β, β < α → Ambient F × (Ambient F → F)} (hV : ValidBefore Fst)
     {β : StageOrd} (hβα : β ≤ α) : IsClosed (partialX Fst β hβα) := by
-  let : T2Space F := FD.t2
   have hEq : partialX Fst β hβα =
       ⋂ γ : Iio β, {x : Ambient F |
         Agree γ.val x (Fst γ.val (lt_of_lt_of_le γ.property hβα)).1 ∨
@@ -608,13 +454,12 @@ private theorem partialX_anti {F : Type} {α : StageOrd}
     partialX Fst β hβα ⊆ partialX Fst δ (hδβ.trans hβα) :=
   fun _ hx γ hγ ↦ hx γ (lt_of_lt_of_le hγ hδβ)
 
-private theorem partialX_surj {F : Type} [TopologicalSpace F] (FD : FiberData F) {α : StageOrd}
+private theorem partialX_surj {F : Type} [TopologicalSpace F] [CompactSpace F] [T2Space F]
+    {α : StageOrd}
     {Fst : ∀ β, β < α → Ambient F × (Ambient F → F)} (hV : ValidBefore Fst)
     {δ β : StageOrd} (hδβ : δ ≤ β) (hβα : β ≤ α) {y : Ambient F}
     (hy : y ∈ partialX Fst δ (hδβ.trans hβα)) :
     ∃ x ∈ partialX Fst β hβα, Agree δ x y := by
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   revert hδβ hβα hy
   refine wellFounded_lt.induction
     (C := fun β ↦ (hδβ : δ ≤ β) → (hβα : β ≤ α) →
@@ -626,7 +471,7 @@ private theorem partialX_surj {F : Type} [TopologicalSpace F] (FD : FiberData F)
     · let K : Ico δ β → Set (Ambient F) := fun γ ↦
         partialX Fst γ.val (γ.property.2.le.trans hβα) ∩ {x : Ambient F | Agree δ x y}
       have hKclosed : ∀ γ : Ico δ β, IsClosed (K γ) := fun γ ↦
-        (isClosed_partialX FD hV (γ.property.2.le.trans hβα)).inter (isClosed_agree δ y)
+        (isClosed_partialX hV (γ.property.2.le.trans hβα)).inter (isClosed_agree δ y)
       have hKcomp : ∀ γ : Ico δ β, IsCompact (K γ) := fun γ ↦ (hKclosed γ).isCompact
       have hKne : ∀ γ : Ico δ β, (K γ).Nonempty := fun γ ↦ by
         obtain ⟨x, hx, hxy⟩ := ih γ.val γ.property.2 γ.property.1 (γ.property.2.le.trans hβα) hy
@@ -664,15 +509,15 @@ private theorem partialX_surj {F : Type} [TopologicalSpace F] (FD : FiberData F)
         rw [Function.update_self, hV.g_sat θ hγα x z hxz]
       · exact hxXγ θ hθγ
 
-private theorem nonempty_partialX {F : Type} [TopologicalSpace F] (FD : FiberData F) {α : StageOrd}
+private theorem nonempty_partialX (FD : FiberData F) {α : StageOrd}
     {Fst : ∀ β, β < α → Ambient F × (Ambient F → F)} (hV : ValidBefore Fst)
     {β : StageOrd} (hβα : β ≤ α) : (partialX Fst β hβα).Nonempty := by
   have h0 : (fun _ ↦ FD.pt0 : Ambient F) ∈ partialX Fst ⊥ (bot_le.trans hβα) :=
     fun γ hγ ↦ (not_lt_bot hγ).elim
-  obtain ⟨x, hx, _⟩ := partialX_surj FD hV bot_le hβα h0
+  obtain ⟨x, hx, _⟩ := partialX_surj hV bot_le hβα h0
   exact ⟨x, hx⟩
 
-private theorem no_isolated_in_split_fiber {F : Type} [TopologicalSpace F] (FD : FiberData F)
+private theorem no_isolated_in_split_fiber (FD : FiberData F)
     {α : StageOrd} {Fst : ∀ β, β < α → Ambient F × (Ambient F → F)} (hV : ValidBefore Fst)
     {δ β : StageOrd} (hδβ : δ < β) (hβα : β ≤ α) {z : Ambient F}
     (hz : z ∈ partialX Fst β hβα) (hzδ : Agree δ z (Fst δ (lt_of_lt_of_le hδβ hβα)).1)
@@ -680,7 +525,6 @@ private theorem no_isolated_in_split_fiber {F : Type} [TopologicalSpace F] (FD :
     ∃ z' ∈ U ∩ partialX Fst β hβα,
       Agree δ z' (Fst δ (lt_of_lt_of_le hδβ hβα)).1 ∧ ¬ Agree β z' z := by
   classical
-  let : T2Space F := FD.t2
   revert hδβ hβα z hz hzδ U hUo hUsat hzU
   refine wellFounded_lt.induction
     (C := fun β ↦ (hδβ : δ < β) → (hβα : β ≤ α) → ∀ {z : Ambient F},
@@ -708,7 +552,7 @@ private theorem no_isolated_in_split_fiber {F : Type} [TopologicalSpace F] (FD :
     obtain ⟨w, ⟨hwB, hwX⟩, hwδ, hwne⟩ :=
       ih μ hμβ hδμ (hμβ.le.trans hβα) (partialX_anti hμβ.le hβα hz) hzδ hBo hBsat
         (fun ξ hξ ↦ (hu ξ hξ).2)
-    obtain ⟨z', hz'X, hz'w⟩ := partialX_surj FD hV hμβ.le hβα hwX
+    obtain ⟨z', hz'X, hz'w⟩ := partialX_surj hV hμβ.le hβα hwX
     refine ⟨z', ⟨hIu ((hBsat hz'w).2 hwB), hz'X⟩,
       agree_trans (agree_mono hδμ.le hz'w) hwδ,
       fun h ↦ hwne (agree_trans (agree_symm hz'w) (agree_mono hμβ.le h))⟩
@@ -798,35 +642,35 @@ private def IsSingletonFiber {F : Type} {α : StageOrd}
   ∀ z ∈ partialX Fst α le_rfl, Agree β z p → Agree α z p
 
 /-- Helper for `chooseSplitPoint` parameterized explicitly by `(β, γ)`. -/
-private def chooseSplitPointAux {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private def chooseSplitPointAux {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     (β γ : StageOrd) : Ambient F := by
   classical
   let q := D.enumProj β γ
   exact if h : ∃ (hβα : β ≤ α) (y : Ambient F), y ∈ partialX Fst β hβα ∧ proj β y = q then
-    Classical.choose (partialX_surj FD hV (Classical.choose h) le_rfl
+    Classical.choose (partialX_surj hV (Classical.choose h) le_rfl
       (Classical.choose_spec (Classical.choose_spec h)).1)
   else (nonempty_partialX FD hV le_rfl).some
 
 /-- Choice of the split point `p_α ∈ partialX Fst α` following `D.sched α`. -/
-private def chooseSplitPoint {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private def chooseSplitPoint {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst) : Ambient F :=
   chooseSplitPointAux D Fst hV (D.sched α).1 (D.sched α).2
 
-private theorem chooseSplitPoint_mem {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem chooseSplitPoint_mem {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst) :
     chooseSplitPoint D Fst hV ∈ partialX Fst α le_rfl := by
   classical
   dsimp only [chooseSplitPoint, chooseSplitPointAux]
   split_ifs with h
-  · exact (Classical.choose_spec (partialX_surj FD hV (Classical.choose h) le_rfl
+  · exact (Classical.choose_spec (partialX_surj hV (Classical.choose h) le_rfl
       (Classical.choose_spec (Classical.choose_spec h)).1)).1
   · exact (nonempty_partialX FD hV le_rfl).some_mem
 
-private theorem chooseSplitPoint_spec {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem chooseSplitPoint_spec {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {β γ : StageOrd} (hβα : β ≤ α) (hsched : D.sched α = (β, γ))
@@ -839,7 +683,7 @@ private theorem chooseSplitPoint_spec {F : Type} [TopologicalSpace F] {FD : Fibe
   have hex : ∃ (h1 : β ≤ α) (y' : Ambient F),
       y' ∈ partialX Fst β h1 ∧ proj β y' = D.enumProj β γ := ⟨hβα, y, hy, hyq⟩
   rw [dite_eq_left_of_eq_true (eq_true hex)]
-  have h1 := (Classical.choose_spec (partialX_surj FD hV (Classical.choose hex) le_rfl
+  have h1 := (Classical.choose_spec (partialX_surj hV (Classical.choose hex) le_rfl
     (Classical.choose_spec (Classical.choose_spec hex)).1)).2
   have h2 := (Classical.choose_spec (Classical.choose_spec hex)).2
   rw [agree_iff_proj_eq] at h1 ⊢
@@ -852,28 +696,26 @@ private def sharpSet {F : Type} {α : StageOrd}
   {y : Ambient F | ∀ z ∈ partialX Fst α le_rfl, Agree β z y → z ∈ U}
 
 /-- The countable basis type of `Iio α → F`. -/
-private abbrev BasisIdx (F : Type) [TopologicalSpace F] (FD : FiberData F) (α : StageOrd) : Type :=
-  letI : SecondCountableTopology F := FD.secondCountable
-  letI : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
+private abbrev BasisIdx (F : Type) [TopologicalSpace F] [SecondCountableTopology F]
+    (α : StageOrd) : Type :=
   countableBasis (Iio α → F)
 
 /-- The five sealing task families at stage `α`. -/
-private inductive StageTask {F : Type} [TopologicalSpace F] (FD : FiberData F) (α : StageOrd) : Type
+private inductive StageTask (F : Type) [TopologicalSpace F] [SecondCountableTopology F]
+    (α : StageOrd) : Type
   | t1D (β : Iic α) (k : ℕ)
   | tSplit (δ : Iio α) (k : ℕ)
-  | t2DLeft (β : Iic α) (U : BasisIdx F FD α) (k : ℕ)
-  | t2DRight (β : Iic α) (U : BasisIdx F FD α) (k : ℕ)
+  | t2DLeft (β : Iic α) (U : BasisIdx F α) (k : ℕ)
+  | t2DRight (β : Iic α) (U : BasisIdx F α) (k : ℕ)
   | t2DDiag (β : Iic α) (k₁ k₂ : ℕ)
 
-private theorem countable_stageTask {F : Type} [TopologicalSpace F] (FD : FiberData F)
-    (α : StageOrd) : Countable (StageTask FD α) := by
-  let : SecondCountableTopology F := FD.secondCountable
+private theorem countable_stageTask (F : Type) [TopologicalSpace F] [SecondCountableTopology F]
+    (α : StageOrd) : Countable (StageTask F α) := by
   let : Countable (Iic α) := (countable_Iic_stageOrd α).to_subtype
-  let : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
-  let : Countable (BasisIdx F FD α) := (countable_countableBasis (Iio α → F)).to_subtype
-  let f : StageTask FD α →
+  let : Countable (BasisIdx F α) := (countable_countableBasis (Iio α → F)).to_subtype
+  let f : StageTask F α →
       ((Iic α × ℕ) ⊕ (Iio α × ℕ)) ⊕
-      ((Iic α × BasisIdx F FD α × ℕ) ⊕ ((Iic α × BasisIdx F FD α × ℕ) ⊕ (Iic α × ℕ × ℕ))) :=
+      ((Iic α × BasisIdx F α × ℕ) ⊕ ((Iic α × BasisIdx F α × ℕ) ⊕ (Iic α × ℕ × ℕ))) :=
     fun t ↦ match t with
       | .t1D β k => Sum.inl (Sum.inl (β, k))
       | .tSplit δ k => Sum.inl (Sum.inr (δ, k))
@@ -891,21 +733,21 @@ private theorem countable_stageTask {F : Type} [TopologicalSpace F] (FD : FiberD
     · rcases h with ⟨rfl, rfl, rfl⟩; rfl
   exact hinj.countable
 
-/-- Surjection enumerating `StageTask FD α` infinitely often (via `Nat.unpair`). -/
-private def enumTasks {F : Type} [TopologicalSpace F] (FD : FiberData F) (α : StageOrd) :
-    ℕ → StageTask FD α :=
-  let : Countable (StageTask FD α) := countable_stageTask FD α
-  let : Nonempty (StageTask FD α) := ⟨StageTask.t1D ⟨⊥, mem_Iic.2 bot_le⟩ 0⟩
-  let e : ℕ → StageTask FD α := Classical.choose (exists_surjective_nat (StageTask FD α))
+/-- Surjection enumerating `StageTask F α` infinitely often (via `Nat.unpair`). -/
+private def enumTasks (F : Type) [TopologicalSpace F] [SecondCountableTopology F] (α : StageOrd) :
+    ℕ → StageTask F α :=
+  let : Countable (StageTask F α) := countable_stageTask F α
+  let : Nonempty (StageTask F α) := ⟨StageTask.t1D ⟨⊥, mem_Iic.2 bot_le⟩ 0⟩
+  let e : ℕ → StageTask F α := Classical.choose (exists_surjective_nat (StageTask F α))
   fun r ↦ e (Nat.unpair r).1
 
-private theorem enumTasks_infinite {F : Type} [TopologicalSpace F] (FD : FiberData F)
-    (α : StageOrd) (t : StageTask FD α) (M : ℕ) :
-    ∃ r ≥ M, enumTasks FD α r = t := by
-  let : Countable (StageTask FD α) := countable_stageTask FD α
-  let : Nonempty (StageTask FD α) := ⟨StageTask.t1D ⟨⊥, mem_Iic.2 bot_le⟩ 0⟩
-  have hsurj : Surjective (Classical.choose (exists_surjective_nat (StageTask FD α))) :=
-    Classical.choose_spec (exists_surjective_nat (StageTask FD α))
+private theorem enumTasks_infinite (F : Type) [TopologicalSpace F] [SecondCountableTopology F]
+    (α : StageOrd) (t : StageTask F α) (M : ℕ) :
+    ∃ r ≥ M, enumTasks F α r = t := by
+  let : Countable (StageTask F α) := countable_stageTask F α
+  let : Nonempty (StageTask F α) := ⟨StageTask.t1D ⟨⊥, mem_Iic.2 bot_le⟩ 0⟩
+  have hsurj : Surjective (Classical.choose (exists_surjective_nat (StageTask F α))) :=
+    Classical.choose_spec (exists_surjective_nat (StageTask F α))
   obtain ⟨a, ha⟩ := hsurj t
   refine ⟨Nat.pair a M, Nat.right_le_pair a M, ?_⟩
   dsimp only [enumTasks]
@@ -914,54 +756,46 @@ private theorem enumTasks_infinite {F : Type} [TopologicalSpace F] (FD : FiberDa
 /-- Helper: given a `β`-accumulation point `p` of `S` with singleton `β`-fibre in `partialX Fst α`,
 produce a single bump piece `(K, φ)` inside `{distBelow α · p ≤ ε}` hitting `c` on the entire
 `β`-fibre of some witness `a ∈ S` with `¬ Agree β a p`. -/
-private theorem exists_unary_fiber_piece {F : Type} [TopologicalSpace F] (FD : FiberData F)
-    {α β : StageOrd} (hα : ⊥ < α) (hβα : β ≤ α)
+private theorem exists_unary_fiber_piece (FD : FiberData F)
+    {α β : StageOrd} (hβα : β ≤ α)
     (Fst : ∀ γ, γ < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} {S : Set (Ambient F)}
     (hacc : IsAccBelow β S p) (hsing : IsSingletonFiber Fst β p)
     {ε : ℝ} (hε : 0 < ε) (c : F) :
     ∃ (K : Set (Ambient F)) (φ : Ambient F → F),
       IsClosed K ∧ SatBelow α K ∧
-      K ⊆ {z : Ambient F | distBelow FD.toMetricFiberData α hα z p ≤ ε} ∧ p ∉ K ∧
+      K ⊆ {z : Ambient F | distBelow α z p ≤ ε} ∧ p ∉ K ∧
       Continuous φ ∧ (∀ x y : Ambient F, Agree α x y → φ x = φ y) ∧
       (∀ z : Ambient F, z ∉ K → φ z = FD.pt0) ∧
       ∃ a ∈ S, ¬ Agree β a p ∧
         ∀ z ∈ partialX Fst α le_rfl, Agree β z a → z ∈ K ∧ φ z = c := by
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
-  have hβpos : ⊥ < β := by
-    by_contra h
-    have hbot : β = ⊥ := le_antisymm (not_lt.1 h) bot_le
-    subst hbot
-    obtain ⟨a, _, hne⟩ := hacc Set.univ isOpen_univ (fun _ _ _ ↦ Iff.rfl) trivial
-    exact hne fun ξ hξ ↦ (not_lt_bot hξ).elim
   let B_bad : Set (Ambient F) :=
-    partialX Fst α le_rfl ∩ {z : Ambient F | ε / 3 ≤ distBelow FD.toMetricFiberData α hα z p}
+    partialX Fst α le_rfl ∩ {z : Ambient F | ε / 3 ≤ distBelow α z p}
   have hBc : IsCompact B_bad :=
-    ((isClosed_partialX FD hV le_rfl).inter
+    ((isClosed_partialX hV le_rfl).inter
       (isClosed_le continuous_const
-        (continuous_distBelow_left FD.toMetricFiberData α hα p))).isCompact
+        (continuous_distBelow_left α p))).isCompact
   have hBimgClosed : IsClosed (proj β '' B_bad) := (hBc.image (continuous_proj β)).isClosed
   let W : Set (Ambient F) := proj β ⁻¹' (proj β '' B_bad)ᶜ
   have hWo : IsOpen W := hBimgClosed.isOpen_compl.preimage (continuous_proj β)
   have hWsat : SatBelow β W := fun _ _ hy ↦ by simp only [W, mem_preimage, agree_iff_proj_eq.1 hy]
   have hpW : p ∈ W := by
     rintro ⟨z, ⟨hzX, hzge⟩, hzp⟩
-    change ε / 3 ≤ distBelow FD.toMetricFiberData α hα z p at hzge
+    change ε / 3 ≤ distBelow α z p at hzge
     have hzag : Agree α z p := hsing z hzX (agree_iff_proj_eq.2 hzp)
-    have hd0 : distBelow FD.toMetricFiberData α hα z p = 0 :=
-      (distBelow_eq_zero_iff FD.toMetricFiberData α hα z p).2 hzag
+    have hd0 : distBelow α z p = 0 :=
+      (distBelow_eq_zero_iff α z p).2 hzag
     linarith
   obtain ⟨a, ⟨haW, haS⟩, hane⟩ := hacc W hWo hWsat hpW
-  have hdap : 0 < distBelow FD.toMetricFiberData β hβpos a p :=
-    (distBelow_pos_iff FD.toMetricFiberData β hβpos a p).2 hane
-  let δ : ℝ := distBelow FD.toMetricFiberData β hβpos a p / 2
+  have hdap : 0 < distBelow β a p :=
+    (distBelow_pos_iff β a p).2 hane
+  let δ : ℝ := distBelow β a p / 2
   have hδpos : 0 < δ := half_pos hdap
   obtain ⟨K, φ, hKcl, hKsat, hKsub, hφcont, hφsat, hφout, hφin⟩ :=
-    FD.bump_exists hα hβpos hβα p a hδpos hε c
+    FD.bump_exists hβα p a hδpos hε c
   have hpnotK : p ∉ K := by
     intro hpK
-    have hle : distBelow FD.toMetricFiberData β hβpos p a ≤ δ := (hKsub hpK).1
+    have hle : distBelow β p a ≤ δ := (hKsub hpK).1
     rw [distBelow_symm] at hle
     dsimp only [δ] at hle
     linarith
@@ -969,22 +803,22 @@ private theorem exists_unary_fiber_piece {F : Type} [TopologicalSpace F] (FD : F
     a, haS, hane, fun z hzX hza ↦ hφin z hza ?_⟩
   have hzNotBad : z ∉ B_bad := fun hzBad ↦
     haW ⟨z, hzBad, (agree_iff_proj_eq.1 hza)⟩
-  have hlt : distBelow FD.toMetricFiberData α hα z p < ε / 3 :=
+  have hlt : distBelow α z p < ε / 3 :=
     not_le.1 fun hge ↦ hzNotBad ⟨hzX, hge⟩
   linarith
 
 /-- Helper: given a diagonal `β`-accumulation point `p` of `R` with singleton `β`-fibre in
 `partialX Fst α`, produce a union of two disjoint bump pieces `(K, φ)` inside
 `{distBelow α · p ≤ ε}` hitting `c₁` on the `β`-fibre of `a` and `c₂` on the `β`-fibre of `b`. -/
-private theorem exists_diag_fiber_piece {F : Type} [TopologicalSpace F] (FD : FiberData F)
-    {α β : StageOrd} (hα : ⊥ < α) (hβα : β ≤ α)
+private theorem exists_diag_fiber_piece (FD : FiberData F)
+    {α β : StageOrd} (hβα : β ≤ α)
     (Fst : ∀ γ, γ < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} {R : Set (Ambient F × Ambient F)}
     (hacc : IsAccDiagBelow β R p) (hsing : IsSingletonFiber Fst β p)
     {ε : ℝ} (hε : 0 < ε) (c₁ c₂ : F) :
     ∃ (K : Set (Ambient F)) (φ : Ambient F → F),
       IsClosed K ∧ SatBelow α K ∧
-      K ⊆ {z : Ambient F | distBelow FD.toMetricFiberData α hα z p ≤ ε} ∧ p ∉ K ∧
+      K ⊆ {z : Ambient F | distBelow α z p ≤ ε} ∧ p ∉ K ∧
       Continuous φ ∧ (∀ x y : Ambient F, Agree α x y → φ x = φ y) ∧
       (∀ z : Ambient F, z ∉ K → φ z = FD.pt0) ∧
       ∃ a b : Ambient F, (a, b) ∈ R ∧
@@ -992,20 +826,12 @@ private theorem exists_diag_fiber_piece {F : Type} [TopologicalSpace F] (FD : Fi
         (∀ z ∈ partialX Fst α le_rfl, Agree β z a → z ∈ K ∧ φ z = c₁) ∧
         (∀ z ∈ partialX Fst α le_rfl, Agree β z b → z ∈ K ∧ φ z = c₂) := by
   classical
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
-  have hβpos : ⊥ < β := by
-    by_contra h
-    have hbot : β = ⊥ := le_antisymm (not_lt.1 h) bot_le
-    subst hbot
-    obtain ⟨a, _, _, _, _, hne, _, _⟩ := hacc Set.univ isOpen_univ (fun _ _ _ ↦ Iff.rfl) trivial
-    exact hne fun ξ hξ ↦ (not_lt_bot hξ).elim
   let B_bad : Set (Ambient F) :=
-    partialX Fst α le_rfl ∩ {z : Ambient F | ε / 3 ≤ distBelow FD.toMetricFiberData α hα z p}
+    partialX Fst α le_rfl ∩ {z : Ambient F | ε / 3 ≤ distBelow α z p}
   have hBc : IsCompact B_bad :=
-    ((isClosed_partialX FD hV le_rfl).inter
+    ((isClosed_partialX hV le_rfl).inter
       (isClosed_le continuous_const
-        (continuous_distBelow_left FD.toMetricFiberData α hα p))).isCompact
+        (continuous_distBelow_left α p))).isCompact
   have hBimgClosed : IsClosed (proj β '' B_bad) := (hBc.image (continuous_proj β)).isClosed
   let W : Set (Ambient F) := proj β ⁻¹' (proj β '' B_bad)ᶜ
   have hWo : IsOpen W := hBimgClosed.isOpen_compl.preimage (continuous_proj β)
@@ -1013,53 +839,53 @@ private theorem exists_diag_fiber_piece {F : Type} [TopologicalSpace F] (FD : Fi
     simp only [W, mem_preimage, agree_iff_proj_eq.1 hy]
   have hpW : p ∈ W := by
     rintro ⟨z, ⟨hzX, hzge⟩, hzp⟩
-    change ε / 3 ≤ distBelow FD.toMetricFiberData α hα z p at hzge
+    change ε / 3 ≤ distBelow α z p at hzge
     have hzag : Agree α z p := hsing z hzX (agree_iff_proj_eq.2 hzp)
-    have hd0 : distBelow FD.toMetricFiberData α hα z p = 0 :=
-      (distBelow_eq_zero_iff FD.toMetricFiberData α hα z p).2 hzag
+    have hd0 : distBelow α z p = 0 :=
+      (distBelow_eq_zero_iff α z p).2 hzag
     linarith
   obtain ⟨a, b, habR, haW, hbW, hap, hbp, hab⟩ := hacc W hWo hWsat hpW
-  have hdap : 0 < distBelow FD.toMetricFiberData β hβpos a p :=
-    (distBelow_pos_iff FD.toMetricFiberData β hβpos a p).2 hap
-  have hdbp : 0 < distBelow FD.toMetricFiberData β hβpos b p :=
-    (distBelow_pos_iff FD.toMetricFiberData β hβpos b p).2 hbp
-  have hdab : 0 < distBelow FD.toMetricFiberData β hβpos a b :=
-    (distBelow_pos_iff FD.toMetricFiberData β hβpos a b).2 hab
-  let δ : ℝ := min (distBelow FD.toMetricFiberData β hβpos a p)
-    (min (distBelow FD.toMetricFiberData β hβpos b p)
-         (distBelow FD.toMetricFiberData β hβpos a b)) / 3
+  have hdap : 0 < distBelow β a p :=
+    (distBelow_pos_iff β a p).2 hap
+  have hdbp : 0 < distBelow β b p :=
+    (distBelow_pos_iff β b p).2 hbp
+  have hdab : 0 < distBelow β a b :=
+    (distBelow_pos_iff β a b).2 hab
+  let δ : ℝ := min (distBelow β a p)
+    (min (distBelow β b p)
+         (distBelow β a b)) / 3
   have hδpos : 0 < δ :=
     div_pos (lt_min hdap (lt_min hdbp hdab)) (by norm_num)
-  have hδ_ap : δ < distBelow FD.toMetricFiberData β hβpos a p := by
-    have h1 : δ ≤ distBelow FD.toMetricFiberData β hβpos a p / 3 :=
+  have hδ_ap : δ < distBelow β a p := by
+    have h1 : δ ≤ distBelow β a p / 3 :=
       div_le_div_of_nonneg_right (min_le_left _ _) (by norm_num)
     linarith
-  have hδ_bp : δ < distBelow FD.toMetricFiberData β hβpos b p := by
-    have h1 : δ ≤ distBelow FD.toMetricFiberData β hβpos b p / 3 :=
+  have hδ_bp : δ < distBelow β b p := by
+    have h1 : δ ≤ distBelow β b p / 3 :=
       div_le_div_of_nonneg_right ((min_le_right _ _).trans (min_le_left _ _)) (by norm_num)
     linarith
-  have hδ_ab : 2 * δ < distBelow FD.toMetricFiberData β hβpos a b := by
-    have h1 : δ ≤ distBelow FD.toMetricFiberData β hβpos a b / 3 :=
+  have hδ_ab : 2 * δ < distBelow β a b := by
+    have h1 : δ ≤ distBelow β a b / 3 :=
       div_le_div_of_nonneg_right ((min_le_right _ _).trans (min_le_right _ _)) (by norm_num)
     linarith
   obtain ⟨K₁, φ₁, hK₁cl, hK₁sat, hK₁sub, hφ₁cont, hφ₁sat, hφ₁out, hφ₁in⟩ :=
-    FD.bump_exists hα hβpos hβα p a hδpos hε c₁
+    FD.bump_exists hβα p a hδpos hε c₁
   obtain ⟨K₂, φ₂, hK₂cl, hK₂sat, hK₂sub, hφ₂cont, hφ₂sat, hφ₂out, hφ₂in⟩ :=
-    FD.bump_exists hα hβpos hβα p b hδpos hε c₂
+    FD.bump_exists hβα p b hδpos hε c₂
   have hdisj : Disjoint K₁ K₂ := by
     rw [disjoint_left]
     intro z hz1 hz2
-    have h1 : distBelow FD.toMetricFiberData β hβpos z a ≤ δ := (hK₁sub hz1).1
-    have h2 : distBelow FD.toMetricFiberData β hβpos z b ≤ δ := (hK₂sub hz2).1
-    rw [distBelow_symm FD.toMetricFiberData β hβpos z a] at h1
-    have htri := distBelow_triangle FD.toMetricFiberData β hβpos a z b
+    have h1 : distBelow β z a ≤ δ := (hK₁sub hz1).1
+    have h2 : distBelow β z b ≤ δ := (hK₂sub hz2).1
+    rw [distBelow_symm β z a] at h1
+    have htri := distBelow_triangle β a z b
     linarith
   have hpnotK₁ : p ∉ K₁ := fun hpK ↦ by
-    have h1 : distBelow FD.toMetricFiberData β hβpos p a ≤ δ := (hK₁sub hpK).1
+    have h1 : distBelow β p a ≤ δ := (hK₁sub hpK).1
     rw [distBelow_symm] at h1
     linarith
   have hpnotK₂ : p ∉ K₂ := fun hpK ↦ by
-    have h2 : distBelow FD.toMetricFiberData β hβpos p b ≤ δ := (hK₂sub hpK).1
+    have h2 : distBelow β p b ≤ δ := (hK₂sub hpK).1
     rw [distBelow_symm] at h2
     linarith
   let K : Set (Ambient F) := K₁ ∪ K₂
@@ -1095,28 +921,28 @@ private theorem exists_diag_fiber_piece {F : Type} [TopologicalSpace F] (FD : Fi
     a, b, habR, hap, hbp, hab, ?_, ?_⟩
   · intro z hzX hza
     have hzNotBad : z ∉ B_bad := fun hzBad ↦ haW ⟨z, hzBad, agree_iff_proj_eq.1 hza⟩
-    have hlt : distBelow FD.toMetricFiberData α hα z p < ε / 3 :=
+    have hlt : distBelow α z p < ε / 3 :=
       not_le.1 fun hge ↦ hzNotBad ⟨hzX, hge⟩
     have hin := hφ₁in z hza (by linarith)
     exact ⟨Or.inl hin.1, by simp only [φ, hin.1, ↓reduceIte, hin.2]⟩
   · intro z hzX hzb
     have hzNotBad : z ∉ B_bad := fun hzBad ↦ hbW ⟨z, hzBad, agree_iff_proj_eq.1 hzb⟩
-    have hlt : distBelow FD.toMetricFiberData α hα z p < ε / 3 :=
+    have hlt : distBelow α z p < ε / 3 :=
       not_le.1 fun hge ↦ hzNotBad ⟨hzX, hge⟩
     have hin := hφ₂in z hzb (by linarith)
     have hznot1 : z ∉ K₁ := disjoint_right.1 hdisj hin.1
     exact ⟨Or.inr hin.1, by simp only [φ, hznot1, ↓reduceIte, hin.2]⟩
 
 /-- Helper: build a single bump piece `(K, φ)` inside `{distBelow α · p ≤ ε}` for any of the 5
-stage tasks at stage `α > ⊥`. -/
-private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData F}
-    (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
+stage tasks at stage `α`. -/
+private theorem exists_stepPiece {FD : FiberData F}
+    (D : IvanovData FD) {α : StageOrd}
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
-    (task : StageTask FD α) {ε : ℝ} (hε : 0 < ε) :
+    (task : StageTask F α) {ε : ℝ} (hε : 0 < ε) :
     ∃ (K : Set (Ambient F)) (φ : Ambient F → F),
       IsClosed K ∧ SatBelow α K ∧
-      K ⊆ {z : Ambient F | distBelow FD.toMetricFiberData α hα z p ≤ ε} ∧ p ∉ K ∧
+      K ⊆ {z : Ambient F | distBelow α z p ≤ ε} ∧ p ∉ K ∧
       Continuous φ ∧ (∀ x y : Ambient F, Agree α x y → φ x = φ y) ∧
       (∀ z : Ambient F, z ∉ K → φ z = FD.pt0) ∧
       (match task with
@@ -1156,15 +982,13 @@ private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData
               (∀ z ∈ partialX Fst α le_rfl, Agree β.val z a → z ∈ K ∧ φ z = FD.denseSeq k₁) ∧
               (∀ z ∈ partialX Fst α le_rfl, Agree β.val z b → z ∈ K ∧ φ z = FD.denseSeq k₂)) := by
   classical
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   cases task with
   | t1D β k =>
     by_cases hact :
         IsAccBelow β.val (decode1D D β.val ∩ partialX Fst β.val β.property) p ∧
         IsSingletonFiber Fst β.val p
     · obtain ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, h8⟩ :=
-        exists_unary_fiber_piece FD hα β.property Fst hV hact.1 hact.2 hε (FD.denseSeq k)
+        exists_unary_fiber_piece FD β.property Fst hV hact.1 hact.2 hε (FD.denseSeq k)
       exact ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, fun _ ↦ h8⟩
     · exact ⟨∅, fun _ ↦ FD.pt0, isClosed_empty, fun _ _ _ ↦ Iff.rfl, empty_subset _,
         notMem_empty p, continuous_const, fun _ _ _ ↦ rfl, fun _ _ ↦ rfl,
@@ -1172,26 +996,26 @@ private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData
   | tSplit δ k =>
     by_cases hact : Agree δ.val p (Fst δ.val δ.property).1
     · let W : Set (Ambient F) :=
-        {z : Ambient F | distBelow FD.toMetricFiberData α hα z p < ε / 2}
+        {z : Ambient F | distBelow α z p < ε / 2}
       have hWo : IsOpen W :=
-        isOpen_lt (continuous_distBelow_left FD.toMetricFiberData α hα p) continuous_const
+        isOpen_lt (continuous_distBelow_left α p) continuous_const
       have hWsat : SatBelow α W := fun _ _ hy ↦ by
-        simp only [W, mem_ofPred_eq, distBelow_sat_left FD.toMetricFiberData hα hy]
+        simp only [W, mem_ofPred_eq, distBelow_sat_left hy]
       have hpW : p ∈ W := by
-        change distBelow FD.toMetricFiberData α hα p p < ε / 2
-        rw [(distBelow_eq_zero_iff FD.toMetricFiberData α hα p p).2 (agree_refl α p)]
+        change distBelow α p p < ε / 2
+        rw [(distBelow_eq_zero_iff α p p).2 (agree_refl α p)]
         exact half_pos hε
       obtain ⟨z₀, ⟨hz₀W, hz₀X⟩, hz₀δ, hz₀ne⟩ :=
         no_isolated_in_split_fiber FD hV δ.property le_rfl hp hact hWo hWsat hpW
-      have hdp : 0 < distBelow FD.toMetricFiberData α hα z₀ p :=
-        (distBelow_pos_iff FD.toMetricFiberData α hα z₀ p).2 hz₀ne
+      have hdp : 0 < distBelow α z₀ p :=
+        (distBelow_pos_iff α z₀ p).2 hz₀ne
       obtain ⟨K, φ, hKcl, hKsat, hKsub, hφcont, hφsat, hφout, hφin⟩ :=
-        FD.bump_exists hα hα le_rfl p z₀ (half_pos hdp) hε (FD.denseSeq k)
+        FD.bump_exists (α := α) le_rfl p z₀ (half_pos hdp) hε (FD.denseSeq k)
       have hpnotK : p ∉ K := by
         intro hpK
         have hle := (hKsub hpK).1
         rw [distBelow_symm] at hle
-        linarith
+        exact (half_lt_self hdp).not_ge hle
       have hz₀in := hφin z₀ (agree_refl α z₀) (le_of_lt hz₀W)
       exact ⟨K, φ, hKcl, hKsat, fun z hz ↦ (hKsub hz).2, hpnotK, hφcont, hφsat, hφout,
         fun _ ↦ ⟨z₀, hz₀X, hz₀δ, hz₀ne, hz₀in.1, hz₀in.2⟩⟩
@@ -1205,7 +1029,7 @@ private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData
           b ∈ sharpSet Fst β.val (proj α ⁻¹' U.val)}
     by_cases hact : IsAccBelow β.val S_left p ∧ IsSingletonFiber Fst β.val p
     · obtain ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, h8⟩ :=
-        exists_unary_fiber_piece FD hα β.property Fst hV hact.1 hact.2 hε (FD.denseSeq k)
+        exists_unary_fiber_piece FD β.property Fst hV hact.1 hact.2 hε (FD.denseSeq k)
       exact ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, fun _ ↦ h8⟩
     · exact ⟨∅, fun _ ↦ FD.pt0, isClosed_empty, fun _ _ _ ↦ Iff.rfl, empty_subset _,
         notMem_empty p, continuous_const, fun _ _ _ ↦ rfl, fun _ _ ↦ rfl,
@@ -1217,7 +1041,7 @@ private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData
           a ∈ sharpSet Fst β.val (proj α ⁻¹' U.val)}
     by_cases hact : IsAccBelow β.val S_right p ∧ IsSingletonFiber Fst β.val p
     · obtain ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, h8⟩ :=
-        exists_unary_fiber_piece FD hα β.property Fst hV hact.1 hact.2 hε (FD.denseSeq k)
+        exists_unary_fiber_piece FD β.property Fst hV hact.1 hact.2 hε (FD.denseSeq k)
       exact ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, fun _ ↦ h8⟩
     · exact ⟨∅, fun _ ↦ FD.pt0, isClosed_empty, fun _ _ _ ↦ Iff.rfl, empty_subset _,
         notMem_empty p, continuous_const, fun _ _ _ ↦ rfl, fun _ _ ↦ rfl,
@@ -1227,7 +1051,7 @@ private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData
       decode2D D β.val ∩ (partialX Fst β.val β.property ×ˢ partialX Fst β.val β.property)
     by_cases hact : IsAccDiagBelow β.val R p ∧ IsSingletonFiber Fst β.val p
     · obtain ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, h8⟩ :=
-        exists_diag_fiber_piece FD hα β.property Fst hV hact.1 hact.2 hε
+        exists_diag_fiber_piece FD β.property Fst hV hact.1 hact.2 hε
           (FD.denseSeq k₁) (FD.denseSeq k₂)
       exact ⟨K, φ, h1, h2, h3, h4, h5, h6, h7, fun _ ↦ h8⟩
     · exact ⟨∅, fun _ ↦ FD.pt0, isClosed_empty, fun _ _ _ ↦ Iff.rfl, empty_subset _,
@@ -1235,7 +1059,7 @@ private theorem exists_stepPiece {F : Type} [TopologicalSpace F] {FD : FiberData
         fun h ↦ (hact h).elim⟩
 
 /-- Data returned by one `ℕ`-step of the disjoint bump-piece construction at stage `α > ⊥`. -/
-private structure StepPiece {F : Type} [TopologicalSpace F] (FD : FiberData F)
+private structure StepPiece (FD : FiberData F)
     (α : StageOrd) (hα : ⊥ < α) (p : Ambient F) (r : ℕ) where
   /-- Closed `SatBelow α` support `K_r` avoiding `p`. -/
   set : Set (Ambient F)
@@ -1246,7 +1070,7 @@ private structure StepPiece {F : Type} [TopologicalSpace F] (FD : FiberData F)
   /-- `K_r` depends only on coordinates strictly below `α`. -/
   sat : SatBelow α set
   /-- `K_r` lies inside `{distBelow α · p < (1 / 2) ^ r}`. -/
-  subBall : set ⊆ {z : Ambient F | distBelow FD.toMetricFiberData α hα z p < (1 / 2 : ℝ) ^ r}
+  subBall : set ⊆ {z : Ambient F | distBelow α z p < (1 / 2 : ℝ) ^ r}
   /-- `p ∉ K_r`. -/
   notMem : p ∉ set
   /-- `φ_r` is continuous. -/
@@ -1257,7 +1081,7 @@ private structure StepPiece {F : Type} [TopologicalSpace F] (FD : FiberData F)
   fnOut : ∀ z : Ambient F, z ∉ set → fn z = FD.pt0
 
 /-- State for the `ℕ`-recursion building pairwise disjoint bump pieces `K_r`. -/
-private structure PieceRecState {F : Type} [TopologicalSpace F] (FD : FiberData F)
+private structure PieceRecState (FD : FiberData F)
     (α : StageOrd) (hα : ⊥ < α) (p : Ambient F) (r : ℕ) where
   /-- The bump piece chosen at step `r`. -/
   piece : StepPiece FD α hα p r
@@ -1273,7 +1097,7 @@ private structure PieceRecState {F : Type} [TopologicalSpace F] (FD : FiberData 
   pieceSub : piece.set ⊆ cumUnion
 
 /-- One step of the `ℕ`-recursion for `PieceRecState`. -/
-private def nextPieceState {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private def nextPieceState {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (r : ℕ)
@@ -1281,20 +1105,20 @@ private def nextPieceState {F : Type} [TopologicalSpace F] {FD : FiberData F}
     PieceRecState FD α hα p (r + 1) := by
   have hsub : {y : Ambient F | Agree α y p} ⊆ prev.cumUnionᶜ := fun y hy hyU ↦
     prev.cumNotMem ((prev.cumSat hy).1 hyU)
-  have hexε := exists_pos_distBelow_subset_of_isOpen FD.toMetricFiberData hα
+  have hexε := exists_pos_distBelow_subset_of_isOpen
     prev.cumClosed.isOpen_compl hsub
   let ε₀ : ℝ := Classical.choose hexε
   have hε₀pos : 0 < ε₀ := (Classical.choose_spec hexε).1
   let ε : ℝ := min (ε₀ / 2) ((1 / 2 : ℝ) ^ (r + 2))
   have hεpos : 0 < ε := lt_min (half_pos hε₀pos) (by positivity)
-  have hexP := exists_stepPiece D hα Fst hV hp (enumTasks FD α (r + 1)) hεpos
+  have hexP := exists_stepPiece D Fst hV hp (enumTasks F α (r + 1)) hεpos
   let K := Classical.choose hexP
   let φ := Classical.choose (Classical.choose_spec hexP)
   have hP := Classical.choose_spec (Classical.choose_spec hexP)
   have hKball : K ⊆
-      {z : Ambient F | distBelow FD.toMetricFiberData α hα z p < (1 / 2 : ℝ) ^ (r + 1)} :=
+      {z : Ambient F | distBelow α z p < (1 / 2 : ℝ) ^ (r + 1)} :=
     fun z hz ↦ by
-      have h1 : distBelow FD.toMetricFiberData α hα z p ≤ ε := hP.2.2.1 hz
+      have h1 : distBelow α z p ≤ ε := hP.2.2.1 hz
       have h2 : ε ≤ (1 / 2 : ℝ) ^ (r + 2) := min_le_right _ _
       have h3 : (1 / 2 : ℝ) ^ (r + 2) < (1 / 2 : ℝ) ^ (r + 1) := by
         rw [pow_succ]; linarith [show (0 : ℝ) < (1 / 2 : ℝ) ^ (r + 1) by positivity]
@@ -1308,7 +1132,7 @@ private def nextPieceState {F : Type} [TopologicalSpace F] {FD : FiberData F}
       subset_union_right⟩
 
 /-- Full `ℕ`-recursion of `PieceRecState`. -/
-private def pieceRec {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private def pieceRec {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) :
@@ -1316,21 +1140,21 @@ private def pieceRec {F : Type} [TopologicalSpace F] {FD : FiberData F}
   Nat.rec
     (let ε : ℝ := (1 / 2 : ℝ)
      have hε : 0 < ε := by norm_num
-     let hexP := exists_stepPiece D hα Fst hV hp (enumTasks FD α 0) hε
+     let hexP := exists_stepPiece D Fst hV hp (enumTasks F α 0) hε
      let K := Classical.choose hexP
      let φ := Classical.choose (Classical.choose_spec hexP)
      let hP := Classical.choose_spec (Classical.choose_spec hexP)
      have hKball : K ⊆
-         {z : Ambient F | distBelow FD.toMetricFiberData α hα z p < (1 / 2 : ℝ) ^ 0} :=
+         {z : Ambient F | distBelow α z p < (1 / 2 : ℝ) ^ 0} :=
        fun z hz ↦ by
-         have h1 : distBelow FD.toMetricFiberData α hα z p ≤ (1 / 2 : ℝ) := hP.2.2.1 hz
-         change distBelow FD.toMetricFiberData α hα z p < (1 / 2 : ℝ) ^ 0
+         have h1 : distBelow α z p ≤ (1 / 2 : ℝ) := hP.2.2.1 hz
+         change distBelow α z p < (1 / 2 : ℝ) ^ 0
          rw [pow_zero]; linarith
      ⟨⟨K, φ, hP.1, hP.2.1, hKball, hP.2.2.2.1, hP.2.2.2.2.1, hP.2.2.2.2.2.1, hP.2.2.2.2.2.2.1⟩,
        K, hP.1, hP.2.1, hP.2.2.2.1, Subset.rfl⟩)
     (nextPieceState D hα Fst hV hp)
 
-private theorem pieceRec_cumUnion_mono {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem pieceRec_cumUnion_mono {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {i j : ℕ} (hij : i ≤ j) :
@@ -1339,7 +1163,7 @@ private theorem pieceRec_cumUnion_mono {F : Type} [TopologicalSpace F] {FD : Fib
   | refl => exact Subset.rfl
   | step _ ih => exact ih.trans subset_union_left
 
-private theorem pieceRec_disjoint {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem pieceRec_disjoint {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {i j : ℕ} (hij : i < j) :
@@ -1353,24 +1177,24 @@ private theorem pieceRec_disjoint {F : Type} [TopologicalSpace F] {FD : FiberDat
       (pieceRec D hα Fst hV hp (i + r + 1)).piece.set := by
     dsimp only [pieceRec, nextPieceState]
     set prev := pieceRec D hα Fst hV hp (i + r)
-    have hexε := exists_pos_distBelow_subset_of_isOpen FD.toMetricFiberData hα
+    have hexε := exists_pos_distBelow_subset_of_isOpen
       prev.cumClosed.isOpen_compl (fun y hy hyU ↦ prev.cumNotMem ((prev.cumSat hy).1 hyU))
     have hε₀pos : 0 < Classical.choose hexε := (Classical.choose_spec hexε).1
     have hεpos : 0 < min (Classical.choose hexε / 2) ((1 / 2 : ℝ) ^ (i + r + 2)) :=
       lt_min (half_pos hε₀pos) (by positivity)
-    have hKsub := (Classical.choose_spec (Classical.choose_spec (exists_stepPiece D hα Fst hV hp
-      (enumTasks FD α (i + r + 1)) hεpos))).2.2.1
+    have hKsub := (Classical.choose_spec (Classical.choose_spec (exists_stepPiece D Fst hV hp
+      (enumTasks F α (i + r + 1)) hεpos))).2.2.1
     refine disjoint_left.2 fun y hyU hyK ↦ ?_
-    have hle : distBelow FD.toMetricFiberData α hα y p ≤
+    have hle : distBelow α y p ≤
         min (Classical.choose hexε / 2) ((1 / 2 : ℝ) ^ (i + r + 2)) := hKsub hyK
-    have hlt : distBelow FD.toMetricFiberData α hα y p < Classical.choose hexε :=
+    have hlt : distBelow α y p < Classical.choose hexε :=
       lt_of_le_of_lt (hle.trans (min_le_left _ _)) (half_lt_self hε₀pos)
     exact (Classical.choose_spec hexε).2 hlt hyU
   exact hdisj.mono_left hsub_i
 
 /-- The stage-`α` splitting map `g_α : Ambient F → F` (for `⊥ < α`), continuous away from the
 `p`-fibre. -/
-private def stageMapPos {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private def stageMapPos {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (x : Ambient F) : F := by
@@ -1379,7 +1203,7 @@ private def stageMapPos {F : Type} [TopologicalSpace F] {FD : FiberData F}
     (pieceRec D hα Fst hV hp (Classical.choose h)).piece.fn x
   else FD.pt0
 
-private theorem stageMapPos_eq_of_mem {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_eq_of_mem {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {r : ℕ} {x : Ambient F}
@@ -1396,7 +1220,7 @@ private theorem stageMapPos_eq_of_mem {F : Type} [TopologicalSpace F] {FD : Fibe
     · exact disjoint_left.1 (pieceRec_disjoint D hα Fst hV hp hgt) hx (Classical.choose_spec hex)
   rw [huniq]
 
-private theorem stageMapPos_sat {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_sat {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {x y : Ambient F} (hxy : Agree α x y) :
@@ -1414,29 +1238,29 @@ private theorem stageMapPos_sat {F : Type} [TopologicalSpace F] {FD : FiberData 
     dsimp only [stageMapPos]
     rw [dite_eq_right_of_eq_false (eq_false hx), dite_eq_right_of_eq_false (eq_false hy)]
 
-private theorem stageMapPos_cont {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_cont {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) {x : Ambient F} (hx : ¬ Agree α x p) :
     ContinuousAt (stageMapPos D hα Fst hV hp) x := by
   classical
-  have hdpos : 0 < distBelow FD.toMetricFiberData α hα x p :=
-    (distBelow_pos_iff FD.toMetricFiberData α hα x p).2 hx
+  have hdpos : 0 < distBelow α x p :=
+    (distBelow_pos_iff α x p).2 hx
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one (half_pos hdpos) (by norm_num : (1 / 2 : ℝ) < 1)
   let V₀ : Set (Ambient F) :=
-    {y : Ambient F | distBelow FD.toMetricFiberData α hα x p / 2 <
-      distBelow FD.toMetricFiberData α hα y p}
+    {y : Ambient F | distBelow α x p / 2 <
+      distBelow α y p}
   have hV₀o : IsOpen V₀ :=
-    isOpen_lt continuous_const (continuous_distBelow_left FD.toMetricFiberData α hα p)
+    isOpen_lt continuous_const (continuous_distBelow_left α p)
   have hxV₀ : x ∈ V₀ := half_lt_self hdpos
   have hV₀disj : ∀ r ≥ M, ∀ y ∈ V₀, y ∉ (pieceRec D hα Fst hV hp r).piece.set := by
     intro r hr y hyV₀ hyK
-    have h1 : distBelow FD.toMetricFiberData α hα y p < (1 / 2 : ℝ) ^ r :=
+    have h1 : distBelow α y p < (1 / 2 : ℝ) ^ r :=
       (pieceRec D hα Fst hV hp r).piece.subBall hyK
     have h2 : (1 / 2 : ℝ) ^ r ≤ (1 / 2 : ℝ) ^ M :=
       pow_le_pow_of_le_one (by norm_num) (by norm_num) hr
-    have h3 : distBelow FD.toMetricFiberData α hα x p / 2 <
-        distBelow FD.toMetricFiberData α hα y p := hyV₀
+    have h3 : distBelow α x p / 2 <
+        distBelow α y p := hyV₀
     linarith
   by_cases hex : ∃ r < M, x ∈ (pieceRec D hα Fst hV hp r).piece.set
   · obtain ⟨r₀, hr₀M, hxr₀⟩ := hex
@@ -1492,32 +1316,32 @@ private theorem stageMapPos_cont {F : Type} [TopologicalSpace F] {FD : FiberData
 
 /-- Helper: given any task `t` and open `SatBelow α` neighbourhood `U` of `p`, find a step `r + 1`
 serving `t` whose piece `K_{r+1}` lies entirely inside `U`. -/
-private theorem exists_piece_in_nhds {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem exists_piece_in_nhds {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
-    {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (t : StageTask FD α)
+    {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (t : StageTask F α)
     {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : p ∈ U) :
-    ∃ r : ℕ, enumTasks FD α (r + 1) = t ∧
+    ∃ r : ℕ, enumTasks F α (r + 1) = t ∧
       (pieceRec D hα Fst hV hp (r + 1)).piece.set ⊆ U := by
   have hsub : {y : Ambient F | Agree α y p} ⊆ U := fun y hy ↦ (hUsat hy).2 hpU
-  obtain ⟨η, hηpos, hηsub⟩ := exists_pos_distBelow_subset_of_isOpen FD.toMetricFiberData hα hUo hsub
+  obtain ⟨η, hηpos, hηsub⟩ := exists_pos_distBelow_subset_of_isOpen hUo hsub
   obtain ⟨M, hM⟩ := exists_pow_lt_of_lt_one hηpos (by norm_num : (1 / 2 : ℝ) < 1)
-  obtain ⟨s, hsge, hst⟩ := enumTasks_infinite FD α t (M + 1)
+  obtain ⟨s, hsge, hst⟩ := enumTasks_infinite F α t (M + 1)
   obtain ⟨r, rfl⟩ : ∃ r, s = r + 1 := ⟨s - 1, by omega⟩
   refine ⟨r, hst, fun z hz ↦ hηsub ?_⟩
-  have h1 : distBelow FD.toMetricFiberData α hα z p < (1 / 2 : ℝ) ^ (r + 1) :=
+  have h1 : distBelow α z p < (1 / 2 : ℝ) ^ (r + 1) :=
     (pieceRec D hα Fst hV hp (r + 1)).piece.subBall hz
   have h2 : (1 / 2 : ℝ) ^ (r + 1) ≤ (1 / 2 : ℝ) ^ M :=
     pow_le_pow_of_le_one (by norm_num) (by norm_num) (by omega)
   exact (h1.trans_le h2).trans hM
 
 /-- Specification of `stageMapPos` at step `r + 1`: unpack the `exists_stepPiece` property. -/
-private theorem pieceRec_succ_spec {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem pieceRec_succ_spec {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl) (r : ℕ) :
     let pc := (pieceRec D hα Fst hV hp (r + 1)).piece
-    match enumTasks FD α (r + 1) with
+    match enumTasks F α (r + 1) with
     | .t1D β k =>
         (IsAccBelow β.val (decode1D D β.val ∩ partialX Fst β.val β.property) p ∧
          IsSingletonFiber Fst β.val p) →
@@ -1557,15 +1381,15 @@ private theorem pieceRec_succ_spec {F : Type} [TopologicalSpace F] {FD : FiberDa
             Agree β.val z b → z ∈ pc.set ∧ pc.fn z = FD.denseSeq k₂) := by
   dsimp only [pieceRec, nextPieceState]
   set prev := pieceRec D hα Fst hV hp r
-  have hexε := exists_pos_distBelow_subset_of_isOpen FD.toMetricFiberData hα
+  have hexε := exists_pos_distBelow_subset_of_isOpen
     prev.cumClosed.isOpen_compl (fun y hy hyU ↦ prev.cumNotMem ((prev.cumSat hy).1 hyU))
   have hε₀pos : 0 < Classical.choose hexε := (Classical.choose_spec hexε).1
   have hεpos : 0 < min (Classical.choose hexε / 2) ((1 / 2 : ℝ) ^ (r + 2)) :=
     lt_min (half_pos hε₀pos) (by positivity)
   exact (Classical.choose_spec (Classical.choose_spec
-    (exists_stepPiece D hα Fst hV hp (enumTasks FD α (r + 1)) hεpos))).2.2.2.2.2.2.2
+    (exists_stepPiece D Fst hV hp (enumTasks F α (r + 1)) hεpos))).2.2.2.2.2.2.2
 
-private theorem stageMapPos_spec1D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_spec1D {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
@@ -1587,7 +1411,7 @@ private theorem stageMapPos_spec1D {F : Type} [TopologicalSpace F] {FD : FiberDa
     (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
   rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_specSplit {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_specSplit {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
@@ -1604,11 +1428,11 @@ private theorem stageMapPos_specSplit {F : Type} [TopologicalSpace F] {FD : Fibe
   refine ⟨z, ⟨hKsub hzK, hzX⟩, hzδ, hzne, ?_⟩
   rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_spec2DLeft {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_spec2DLeft {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
-    {β : StageOrd} (hβα : β ≤ α) (B : BasisIdx F FD α)
+    {β : StageOrd} (hβα : β ≤ α) (B : BasisIdx F α)
     (hacc : IsAccBelow β {a : Ambient F | a ∈ partialX Fst β hβα ∧
       ∃ b ∈ partialX Fst β hβα, (a, b) ∈ decode2D D β ∧
         b ∈ sharpSet Fst β (proj α ⁻¹' B.val)} p)
@@ -1629,11 +1453,11 @@ private theorem stageMapPos_spec2DLeft {F : Type} [TopologicalSpace F] {FD : Fib
     (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
   rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_spec2DRight {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_spec2DRight {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
-    {β : StageOrd} (hβα : β ≤ α) (B : BasisIdx F FD α)
+    {β : StageOrd} (hβα : β ≤ α) (B : BasisIdx F α)
     (hacc : IsAccBelow β {b : Ambient F | b ∈ partialX Fst β hβα ∧
       ∃ a ∈ partialX Fst β hβα, (a, b) ∈ decode2D D β ∧
         a ∈ sharpSet Fst β (proj α ⁻¹' B.val)} p)
@@ -1654,7 +1478,7 @@ private theorem stageMapPos_spec2DRight {F : Type} [TopologicalSpace F] {FD : Fi
     (((pieceRec D hα Fst hV hp (r + 1)).piece.sat hag).1 hzK), ?_⟩
   rw [stageMapPos_eq_of_mem D hα Fst hV hp hzK, hzfn]
 
-private theorem stageMapPos_spec2DDiag {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stageMapPos_spec2DDiag {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α)
     (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) (hV : ValidBefore Fst)
     {p : Ambient F} (hp : p ∈ partialX Fst α le_rfl)
@@ -1690,7 +1514,7 @@ private theorem stageMapPos_spec2DDiag {F : Type} [TopologicalSpace F] {FD : Fib
 /-! ### Transfinite recursion defining the inverse system and limit space -/
 
 /-- Step function for the transfinite recursion along `StageOrd`. -/
-private def buildStep {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def buildStep {FD : FiberData F} (D : IvanovData FD)
     (α : StageOrd) (Fst : ∀ β, β < α → Ambient F × (Ambient F → F)) :
     Ambient F × (Ambient F → F) := by
   classical
@@ -1702,26 +1526,26 @@ private def buildStep {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : Iv
   else (fun _ ↦ FD.pt0, fun _ ↦ FD.pt0)
 
 /-- The transfinite sequence of `(p_α, g_α)` pairs. -/
-private def stage {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD) :
+private def stage {FD : FiberData F} (D : IvanovData FD) :
     StageOrd → Ambient F × (Ambient F → F) :=
   wellFounded_lt.fix (buildStep D)
 
-private theorem stage_eq_buildStep {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem stage_eq_buildStep {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) :
     stage D α = buildStep D α (fun β _ ↦ stage D β) :=
   wellFounded_lt.fix_eq (buildStep D) α
 
 /-- The split point at stage `α`. -/
-private def splitPt {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def splitPt {FD : FiberData F} (D : IvanovData FD)
     (α : StageOrd) : Ambient F :=
   (stage D α).1
 
 /-- The splitting map at stage `α`. -/
-private def splitMap {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def splitMap {FD : FiberData F} (D : IvanovData FD)
     (α : StageOrd) : Ambient F → F :=
   (stage D α).2
 
-private theorem validBefore_stage {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem validBefore_stage {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) :
     ValidBefore (fun β (_ : β < α) ↦ stage D β) := by
   refine wellFounded_lt.induction
@@ -1745,43 +1569,43 @@ private theorem validBefore_stage {F : Type} [TopologicalSpace F] {FD : FiberDat
   exact ⟨fun β hβ ↦ (hstep β hβ).1, fun β hβ ↦ (hstep β hβ).2.1, fun β hβ ↦ (hstep β hβ).2.2⟩
 
 /-- Stage-`α` closed subset of `Ambient F`. -/
-private def XStage {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def XStage {FD : FiberData F} (D : IvanovData FD)
     (α : StageOrd) : Set (Ambient F) :=
   {x : Ambient F | ∀ β < α, Agree β x (splitPt D β) ∨ x β = splitMap D β x}
 
 /-- The inverse-limit compactum `XSet D ⊆ Ambient F`. -/
-private def XSet {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD) :
+private def XSet {FD : FiberData F} (D : IvanovData FD) :
     Set (Ambient F) :=
   {x : Ambient F | ∀ β : StageOrd, Agree β x (splitPt D β) ∨ x β = splitMap D β x}
 
-private theorem partialX_stage_eq {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem partialX_stage_eq {FD : FiberData F}
     (D : IvanovData FD) {β α : StageOrd} (hβα : β ≤ α) :
     partialX (fun γ (_ : γ < α) ↦ stage D γ) β hβα = XStage D β :=
   rfl
 
-private theorem splitPt_mem {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitPt_mem {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) : splitPt D α ∈ XStage D α :=
   (validBefore_stage D (Order.succ α)).p_mem α (Order.lt_succ α)
 
-private theorem splitMap_sat {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_sat {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) {x y : Ambient F} (hxy : Agree α x y) :
     splitMap D α x = splitMap D α y :=
   (validBefore_stage D (Order.succ α)).g_sat α (Order.lt_succ α) x y hxy
 
-private theorem splitMap_cont {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_cont {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) {x : Ambient F} (hx : ¬ Agree α x (splitPt D α)) :
     ContinuousAt (splitMap D α) x :=
   (validBefore_stage D (Order.succ α)).g_cont α (Order.lt_succ α) x hx
 
-private theorem satBelow_XStage {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem satBelow_XStage {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) : SatBelow α (XStage D α) :=
   satBelow_partialX (validBefore_stage D α) le_rfl
 
-private theorem isClosed_XStage {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem isClosed_XStage {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) : IsClosed (XStage D α) :=
-  isClosed_partialX FD (validBefore_stage D α) le_rfl
+  isClosed_partialX (validBefore_stage D α) le_rfl
 
-private theorem isClosed_XSet {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem isClosed_XSet {FD : FiberData F}
     (D : IvanovData FD) : IsClosed (XSet D) := by
   have hEq : XSet D = ⋂ α : StageOrd, XStage D α := by
     ext x
@@ -1790,24 +1614,22 @@ private theorem isClosed_XSet {F : Type} [TopologicalSpace F] {FD : FiberData F}
   rw [hEq]
   exact isClosed_iInter (isClosed_XStage D)
 
-private theorem XStage_anti {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem XStage_anti {FD : FiberData F}
     (D : IvanovData FD) {β α : StageOrd} (hβα : β ≤ α) : XStage D α ⊆ XStage D β :=
   fun _ hx γ hγ ↦ hx γ (lt_of_lt_of_le hγ hβα)
 
-private theorem XSet_subset_XStage {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem XSet_subset_XStage {FD : FiberData F}
     (D : IvanovData FD) (α : StageOrd) : XSet D ⊆ XStage D α :=
   fun _ hx β _ ↦ hx β
 
-private theorem XStage_surj {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem XStage_surj {FD : FiberData F}
     (D : IvanovData FD) {δ β : StageOrd} (hδβ : δ ≤ β) {y : Ambient F} (hy : y ∈ XStage D δ) :
     ∃ x ∈ XStage D β, Agree δ x y :=
-  partialX_surj FD (validBefore_stage D β) hδβ le_rfl hy
+  partialX_surj (validBefore_stage D β) hδβ le_rfl hy
 
-private theorem XSet_surj {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem XSet_surj {FD : FiberData F}
     (D : IvanovData FD) (δ : StageOrd) {y : Ambient F} (hy : y ∈ XStage D δ) :
     ∃ x ∈ XSet D, Agree δ x y := by
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   let K : Ici δ → Set (Ambient F) := fun α ↦ XStage D α.val ∩ {x : Ambient F | Agree δ x y}
   have hKclosed : ∀ α : Ici δ, IsClosed (K α) := fun α ↦
     (isClosed_XStage D α.val).inter (isClosed_agree δ y)
@@ -1827,7 +1649,7 @@ private theorem XSet_surj {F : Type} [TopologicalSpace F] {FD : FiberData F}
   exact (mem_iInter.1 hx ⟨α', mem_Ici.2 (le_max_left _ _)⟩).1 β
     ((Order.lt_succ β).trans_le (le_max_right _ _))
 
-private theorem exists_split_above {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem exists_split_above {FD : FiberData F}
     (D : IvanovData FD) {β : StageOrd} {y : Ambient F} (hy : y ∈ XStage D β) :
     ∃ α ≥ β, Agree β (splitPt D α) y := by
   obtain ⟨γ, hγ⟩ := D.enumProj_surj β (proj β y)
@@ -1847,11 +1669,11 @@ private theorem exists_split_above {F : Type} [TopologicalSpace F] {FD : FiberDa
   exact chooseSplitPoint_spec D (fun ξ _ ↦ stage D ξ) hV hβα.le hsched hy hγ.symm
 
 /-- Global stage-`α` sharp core down to `β`. -/
-private def XSharp {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def XSharp {FD : FiberData F} (D : IvanovData FD)
     (α β : StageOrd) (U : Set (Ambient F)) : Set (Ambient F) :=
   {y : Ambient F | ∀ z ∈ XStage D α, Agree β z y → z ∈ U}
 
-private theorem splitPt_and_splitMap_pos {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitPt_and_splitMap_pos {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) :
     let hV := validBefore_stage D α
     splitPt D α = chooseSplitPoint D (fun ξ _ ↦ stage D ξ) hV ∧
@@ -1864,7 +1686,7 @@ private theorem splitPt_and_splitMap_pos {F : Type} [TopologicalSpace F] {FD : F
   · dsimp only [splitMap]; rw [hst]; dsimp only [buildStep]
     rw [dite_eq_left_of_eq_true (eq_true hV), dite_eq_left_of_eq_true (eq_true hα)]
 
-private theorem splitMap_spec1D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_spec1D {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
     (hacc : IsAccBelow β (decode1D D β ∩ XStage D β) (splitPt D α))
     (hsing : ∀ z ∈ XStage D α, Agree β z (splitPt D α) → Agree α z (splitPt D α))
@@ -1878,7 +1700,7 @@ private theorem splitMap_spec1D {F : Type} [TopologicalSpace F] {FD : FiberData 
   exact stageMapPos_spec1D D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα hacc hsing k hUo hUsat hpU
 
-private theorem splitMap_specSplit {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_specSplit {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {δ : StageOrd} (hδα : δ < α)
     (hpδ : Agree δ (splitPt D α) (splitPt D δ)) (k : ℕ)
     {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hpU : splitPt D α ∈ U) :
@@ -1891,9 +1713,9 @@ private theorem splitMap_specSplit {F : Type} [TopologicalSpace F] {FD : FiberDa
   exact stageMapPos_specSplit D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hδα hpδ k hUo hUsat hpU
 
-private theorem splitMap_spec2DLeft {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_spec2DLeft {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
-    (B : BasisIdx F FD α)
+    (B : BasisIdx F α)
     (hacc : IsAccBelow β {a : Ambient F | a ∈ XStage D β ∧
       ∃ b ∈ XStage D β, (a, b) ∈ decode2D D β ∧ b ∈ XSharp D α β (proj α ⁻¹' B.val)}
       (splitPt D α))
@@ -1910,9 +1732,9 @@ private theorem splitMap_spec2DLeft {F : Type} [TopologicalSpace F] {FD : FiberD
   exact stageMapPos_spec2DLeft D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα B hacc hsing k hUo hUsat hpU
 
-private theorem splitMap_spec2DRight {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_spec2DRight {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
-    (B : BasisIdx F FD α)
+    (B : BasisIdx F α)
     (hacc : IsAccBelow β {b : Ambient F | b ∈ XStage D β ∧
       ∃ a ∈ XStage D β, (a, b) ∈ decode2D D β ∧ a ∈ XSharp D α β (proj α ⁻¹' B.val)}
       (splitPt D α))
@@ -1929,7 +1751,7 @@ private theorem splitMap_spec2DRight {F : Type} [TopologicalSpace F] {FD : Fiber
   exact stageMapPos_spec2DRight D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
     (chooseSplitPoint_mem D _ _) hβα B hacc hsing k hUo hUsat hpU
 
-private theorem splitMap_spec2DDiag {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem splitMap_spec2DDiag {FD : FiberData F}
     (D : IvanovData FD) {α : StageOrd} (hα : ⊥ < α) {β : StageOrd} (hβα : β ≤ α)
     (hacc : IsAccDiagBelow β (decode2D D β ∩ (XStage D β ×ˢ XStage D β)) (splitPt D α))
     (hsing : ∀ z ∈ XStage D α, Agree β z (splitPt D α) → Agree α z (splitPt D α))
@@ -1952,7 +1774,7 @@ private theorem splitMap_spec2DDiag {F : Type} [TopologicalSpace F] {FD : FiberD
 
 /-- If `α₀ ≥ lam` is the least stage whose split point lies over `y`, then the `lam`-fibre of `y`
 in `XStage D α₀` is a singleton up to `Agree α₀`. -/
-private theorem fiber_singleton_of_min_split {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem fiber_singleton_of_min_split {FD : FiberData F}
     (D : IvanovData FD) {lam α₀ : StageOrd} {y : Ambient F} (hα₀_ge : lam ≤ α₀)
     (hα₀_ag : Agree lam (splitPt D α₀) y)
     (hα₀_min : ∀ β < α₀, ¬ (lam ≤ β ∧ Agree lam (splitPt D β) y)) :
@@ -1981,11 +1803,10 @@ private theorem fiber_singleton_of_min_split {F : Type} [TopologicalSpace F] {FD
     (agree_trans hzp hα₀_ag) hα₀_ag
 
 /-- Helper: open `SatBelow γ` set `U_lt ∩ {¬ Agree γ · p_γ} ∩ (splitMap D γ ⁻¹' V_eq)`. -/
-private theorem isOpen_pullback_step {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem isOpen_pullback_step {FD : FiberData F}
     (D : IvanovData FD) (γ : StageOrd) {U_lt : Set (Ambient F)} (hU_lt_o : IsOpen U_lt)
     {V_eq : Set F} (hV_eq_o : IsOpen V_eq) :
     IsOpen (U_lt ∩ {z : Ambient F | ¬ Agree γ z (splitPt D γ)} ∩ (splitMap D γ ⁻¹' V_eq)) := by
-  let : T2Space F := FD.t2
   rw [isOpen_iff_forall_mem_open]
   intro q ⟨⟨hqU, hqnot⟩, hqV⟩
   obtain ⟨U_q, hU_qsub, hU_qo, hqU_q⟩ :=
@@ -1995,7 +1816,7 @@ private theorem isOpen_pullback_step {F : Type} [TopologicalSpace F] {FD : Fiber
     (hU_lt_o.inter (isClosed_agree γ _).isOpen_compl).inter hU_qo,
     ⟨⟨hqU, hqnot⟩, hqU_q⟩⟩
 
-private theorem satBelow_pullback_step {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem satBelow_pullback_step {FD : FiberData F}
     (D : IvanovData FD) (γ : StageOrd) {U_lt : Set (Ambient F)} (hU_lt_sat : SatBelow γ U_lt)
     (V_eq : Set F) :
     SatBelow γ (U_lt ∩ {z : Ambient F | ¬ Agree γ z (splitPt D γ)} ∩ (splitMap D γ ⁻¹' V_eq)) :=
@@ -2005,7 +1826,7 @@ private theorem satBelow_pullback_step {F : Type} [TopologicalSpace F] {FD : Fib
 /-- Post-split 1D closure induction: once the `α₀`-fibre of `splitPt D α₀` at stage `Order.succ α₀`
 lies in the stage closure of `C`, it remains in the stage-`β` closure of `C` for every
 `β ≥ Order.succ α₀`. -/
-private theorem postSplit_closure_1D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem postSplit_closure_1D {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D)} {α₀ : StageOrd} (hα₀pos : ⊥ < α₀)
     (hbase : ∀ w ∈ XStage D (Order.succ α₀), Agree α₀ w (splitPt D α₀) →
       ∀ U : Set (Ambient F), IsOpen U → SatBelow (Order.succ α₀) U → w ∈ U →
@@ -2073,7 +1894,7 @@ private theorem postSplit_closure_1D {F : Type} [TopologicalSpace F] {FD : Fiber
 /-- If `C ⊆ XSet D` has its `lam`-projection captured by `decode1D D lam`, then for every
 accumulation point `y ∈ XStage D lam` of `C` below `lam`, the entire `lam`-fibre over `y` lies
 in `closure C`. -/
-private theorem fiber_subset_closure_of_decode1D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem fiber_subset_closure_of_decode1D {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D)} {lam : StageOrd}
     (hdec : ∀ x ∈ decode1D D lam ∩ XStage D lam, ∃ c ∈ C, Agree lam x c.val)
     {y : Ambient F} (hyX : y ∈ XStage D lam)
@@ -2146,7 +1967,7 @@ private theorem fiber_subset_closure_of_decode1D {F : Type} [TopologicalSpace F]
 /-! ### Every fibre has cardinality at least `2 ^ ℵ₁` -/
 
 /-- Tree recursion state along `s : StageOrd → Bool` inside a fibre over `y ∈ XStage D lam`. -/
-private structure BranchState {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private structure BranchState {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) where
   /-- Current stage ordinal `≥ lam`. -/
   ord : StageOrd
@@ -2154,10 +1975,10 @@ private structure BranchState {F : Type} [TopologicalSpace F] {FD : FiberData F}
   pt : Ambient F
 
 /-- Map `Bool` injectively into `F` via `FD.pt0 ≠ FD.pt1`. -/
-private def boolToF {F : Type} [TopologicalSpace F] (FD : FiberData F) (b : Bool) : F :=
+private def boolToF (FD : FiberData F) (b : Bool) : F :=
   if b then FD.pt1 else FD.pt0
 
-private theorem boolToF_injective {F : Type} [TopologicalSpace F] (FD : FiberData F) :
+private theorem boolToF_injective (FD : FiberData F) :
     Injective (boolToF FD) := by
   intro b₁ b₂ h
   cases b₁ <;> cases b₂
@@ -2167,7 +1988,7 @@ private theorem boolToF_injective {F : Type} [TopologicalSpace F] (FD : FiberDat
   · rfl
 
 /-- One successor step in the binary-tree branch recursion inside a fibre. -/
-private def branchStep {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def branchStep {FD : FiberData F} (D : IvanovData FD)
     {lam : StageOrd} {y : Ambient F} (st : BranchState D lam y) (b : Bool) :
     BranchState D lam y := by
   classical
@@ -2179,7 +2000,7 @@ private def branchStep {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : I
   else st
 
 /-- Transfinite branch recursion along `s : StageOrd → Bool` inside the `lam`-fibre over `y`. -/
-private def branchRec {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : IvanovData FD)
+private def branchRec {FD : FiberData F} (D : IvanovData FD)
     (lam : StageOrd) (y : Ambient F) (s : StageOrd → Bool) :
     StageOrd → BranchState D lam y := by
   classical
@@ -2199,12 +2020,12 @@ private def branchRec {F : Type} [TopologicalSpace F] {FD : FiberData F} (D : Iv
       let τ := Classical.choose hex
       branchStep D (prev τ (Classical.choose_spec hex).lt) (s τ)
 
-private theorem branchRec_bot {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem branchRec_bot {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) (s : StageOrd → Bool) :
     branchRec D lam y s ⊥ = ⟨lam, y⟩ := by
   unfold branchRec; rw [wellFounded_lt.fix_eq]; simp only [↓reduceDIte]
 
-private theorem branchRec_limit {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem branchRec_limit {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) (s : StageOrd → Bool)
     {ξ : StageOrd} (hlim : IsSuccLimit ξ) :
     let : Countable (Iio ξ) := (countable_Iio_stageOrd ξ).to_subtype
@@ -2221,7 +2042,7 @@ private theorem branchRec_limit {F : Type} [TopologicalSpace F] {FD : FiberData 
   rw [dite_eq_right_of_eq_false (eq_false hnbot), dite_eq_left_of_eq_true (eq_true hlim)]
   rfl
 
-private theorem branchRec_covBy {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem branchRec_covBy {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) (s : StageOrd → Bool)
     {τ ξ : StageOrd} (hτξ : CovBy τ ξ) :
     branchRec D lam y s ξ = branchStep D (branchRec D lam y s τ) (s τ) := by
@@ -2238,7 +2059,7 @@ private theorem branchRec_covBy {F : Type} [TopologicalSpace F] {FD : FiberData 
   · exact congrArg (branchRec D lam y s) (huniq _)
   · exact congrArg s (huniq _)
 
-private theorem branchRec_inv {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem branchRec_inv {FD : FiberData F}
     (D : IvanovData FD) {lam : StageOrd} {y : Ambient F} (hy : y ∈ XStage D lam)
     (s : StageOrd → Bool) (ξ : StageOrd) :
     lam ≤ (branchRec D lam y s ξ).ord ∧
@@ -2246,8 +2067,6 @@ private theorem branchRec_inv {F : Type} [TopologicalSpace F] {FD : FiberData F}
     (∀ τ < ξ, (branchRec D lam y s τ).ord < (branchRec D lam y s ξ).ord ∧
       Agree (branchRec D lam y s τ).ord (branchRec D lam y s ξ).pt
         (branchRec D lam y s τ).pt) := by
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   refine wellFounded_lt.induction
     (C := fun ξ ↦ lam ≤ (branchRec D lam y s ξ).ord ∧
       (branchRec D lam y s ξ).pt ∈ XStage D (branchRec D lam y s ξ).ord ∧
@@ -2334,7 +2153,7 @@ private theorem branchRec_inv {F : Type} [TopologicalSpace F] {FD : FiberData F}
           agree_trans (agree_mono hord.le (agree_trans (agree_mono hα_mem.1 hupdAg) hα_mem.2))
             hcoh⟩
 
-private theorem branchRec_loc {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem branchRec_loc {FD : FiberData F}
     (D : IvanovData FD) (lam : StageOrd) (y : Ambient F) (s₁ s₂ : StageOrd → Bool)
     (ξ : StageOrd) (hs : ∀ τ < ξ, s₁ τ = s₂ τ) :
     branchRec D lam y s₁ ξ = branchRec D lam y s₂ ξ := by
@@ -2373,12 +2192,10 @@ private theorem branchRec_loc {F : Type} [TopologicalSpace F] {FD : FiberData F}
 
 /-- Every fibre `{x : XSet D | Agree lam x.val y}` (`y ∈ XStage D lam`) has cardinality at least
 `2 ^ ℵ₁`. -/
-private theorem two_pow_aleph_one_le_mk_fiber {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem two_pow_aleph_one_le_mk_fiber {FD : FiberData F}
     (D : IvanovData FD) {lam : StageOrd} {y : Ambient F} (hy : y ∈ XStage D lam) :
     (2 : Cardinal.{0}) ^ ℵ₁ ≤ #{x : XSet D | Agree lam x.val y} := by
   classical
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   have hexLim : ∀ s : StageOrd → Bool, ∃ x : XSet D,
       ∀ ξ : StageOrd, Agree (branchRec D lam y s ξ).ord x.val (branchRec D lam y s ξ).pt := by
     intro s
@@ -2453,7 +2270,7 @@ private theorem two_pow_aleph_one_le_mk_fiber {F : Type} [TopologicalSpace F] {F
 
 /-- No point of `XSet D` is a `G_δ`-point: every countable intersection of open neighbourhoods of
 `x₀` contains a full fibre of size at least `2 ^ ℵ₁`, hence a point distinct from `x₀`. -/
-private theorem noGDeltaPoints_XSet {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem noGDeltaPoints_XSet {FD : FiberData F}
     (D : IvanovData FD) (x₀ : XSet D) (O : ℕ → Set (XSet D))
     (hO : ∀ n, IsOpen (O n) ∧ x₀ ∈ O n) :
     ∃ x : XSet D, x ≠ x₀ ∧ x ∈ ⋂ n, O n := by
@@ -2548,10 +2365,9 @@ private theorem not_completelyNormalSpace_square_of_noGDelta {X : Type*} [Topolo
   exact disjoint_left.1 hUV h1 h2
 
 /-- `XSet D` is hereditarily separable. -/
-private theorem hereditarilySeparableSpace_XSet {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem hereditarilySeparableSpace_XSet {FD : FiberData F}
     (D : IvanovData FD) : HereditarilySeparableSpace (XSet D) := ⟨fun A ↦ by
   classical
-  let : SecondCountableTopology F := FD.secondCountable
   by_contra hnotSep
   have hnextA : ∀ (ξ : StageOrd) (prev : ∀ η < ξ, A),
       ∃ a : A, a.val ∉ closure {y : XSet D | ∃ η, ∃ (_ : η < ξ), y = (prev η ‹_›).val} := by
@@ -2688,10 +2504,9 @@ private theorem hereditarilySeparableSpace_XSet {F : Type} [TopologicalSpace F] 
   exact hxA_left lam (hcl (agree_refl lam (xA lam).val.val))⟩
 
 /-- `XSet D` has no nontrivial convergent sequence. -/
-private theorem not_hasNontrivialConvergentSequence_XSet {F : Type} [TopologicalSpace F]
+private theorem not_hasNontrivialConvergentSequence_XSet
     {FD : FiberData F} (D : IvanovData FD) :
     ¬ HasNontrivialConvergentSequence (XSet D) := by
-  let : T2Space F := FD.t2
   rintro ⟨f, x, hfinj, htend⟩
   let C : Set (XSet D) := range f \ {x}
   have hCc : C.Countable := (countable_range f).mono sdiff_subset
@@ -2754,7 +2569,7 @@ private theorem not_hasNontrivialConvergentSequence_XSet {F : Type} [Topological
 
 /-- If no split point in `[lam, β)` lies in the `lam`-fibre of `y`, then any two points of
 `XStage D β` agreeing with `y` below `lam` agree below `β`. -/
-private theorem fiber_singleton_below_no_split {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem fiber_singleton_below_no_split {FD : FiberData F}
     (D : IvanovData FD) {lam β : StageOrd} {y : Ambient F} (hlamβ : lam ≤ β)
     (hno : ∀ γ < β, ¬ (lam ≤ γ ∧ Agree lam (splitPt D γ) y)) :
     ∀ z₁ ∈ XStage D β, ∀ z₂ ∈ XStage D β, Agree lam z₁ y → Agree lam z₂ y → Agree β z₁ z₂ := by
@@ -2777,7 +2592,7 @@ private theorem fiber_singleton_below_no_split {F : Type} [TopologicalSpace F] {
     have heq2 : z₂ ξ = splitMap D ξ z₂ := (hz₂ ξ hξβ).resolve_left h2ne
     rw [heq1, heq2, splitMap_sat D ξ hIH]
 
-private theorem satBelow_XSharp {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem satBelow_XSharp {FD : FiberData F}
     (D : IvanovData FD) (α β : StageOrd) (U : Set (Ambient F)) :
     SatBelow β (XSharp D α β U) := by
   intro y₁ y₂ hy
@@ -2785,11 +2600,9 @@ private theorem satBelow_XSharp {F : Type} [TopologicalSpace F] {FD : FiberData 
   exact forall₂_congr fun z _ ↦
     imp_congr ⟨fun h ↦ agree_trans h hy, fun h ↦ agree_trans h (agree_symm hy)⟩ Iff.rfl
 
-private theorem isOpen_XSharp {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem isOpen_XSharp {FD : FiberData F}
     (D : IvanovData FD) (α β : StageOrd) {U : Set (Ambient F)} (hUo : IsOpen U) :
     IsOpen (XSharp D α β U) := by
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   have hEq : XSharp D α β U = proj β ⁻¹' (proj β '' (XStage D α \ U))ᶜ := by
     ext y
     simp only [XSharp, mem_ofPred_eq, mem_preimage, mem_compl_iff, mem_image, Set.mem_sdiff,
@@ -2802,13 +2615,11 @@ private theorem isOpen_XSharp {F : Type} [TopologicalSpace F] {FD : FiberData F}
   exact (hKc.image (continuous_proj β)).isClosed.isOpen_compl.preimage (continuous_proj β)
 
 /-- Every open `SatBelow α` neighbourhood `U` of `w` contains `proj α ⁻¹' B.val` for some basis
-element `B : BasisIdx F FD α` with `proj α w ∈ B.val`. -/
-private theorem exists_basisIdx_below {F : Type} [TopologicalSpace F] (FD : FiberData F)
+element `B : BasisIdx F α` with `proj α w ∈ B.val`. -/
+private theorem exists_basisIdx_below {F : Type} [TopologicalSpace F] [SecondCountableTopology F]
     {α : StageOrd} {w : Ambient F} {U : Set (Ambient F)}
     (hUo : IsOpen U) (hUsat : SatBelow α U) (hwU : w ∈ U) :
-    ∃ B : BasisIdx F FD α, proj α w ∈ B.val ∧ proj α ⁻¹' B.val ⊆ U := by
-  let : SecondCountableTopology F := FD.secondCountable
-  let : Countable (Iio α) := (countable_Iio_stageOrd α).to_subtype
+    ∃ B : BasisIdx F α, proj α w ∈ B.val ∧ proj α ⁻¹' B.val ⊆ U := by
   obtain ⟨I, u, hu, hIu⟩ := exists_box_below hUo hUsat hwU
   let V : Set (Iio α → F) := {q | ∀ ξ ∈ I, q ξ ∈ u ξ}
   have hVo : IsOpen V := by
@@ -2824,7 +2635,7 @@ private theorem exists_basisIdx_below {F : Type} [TopologicalSpace F] (FD : Fibe
 /-- Post-split 2D closure induction: once the product of the `α₁`- and `α₂`-fibres lies in the
 stage closure of `C` at stage `Order.succ (max α₁ α₂)`, it remains in the stage-`β` closure of `C`
 for every `β ≥ Order.succ (max α₁ α₂)`. -/
-private theorem postSplit_closure_2D {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem postSplit_closure_2D {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D × XSet D)} {α₁ α₂ : StageOrd}
     (hα₁pos : ⊥ < α₁)
     (hbase : ∀ w₁ ∈ XStage D (Order.succ (max α₁ α₂)), ∀ w₂ ∈ XStage D (Order.succ (max α₁ α₂)),
@@ -2930,7 +2741,7 @@ private theorem postSplit_closure_2D {F : Type} [TopologicalSpace F] {FD : Fiber
 
 /-- Corollary of `postSplit_closure_2D`: the entire product of the `α₁`- and `α₂`-fibres in
 `XSet D × XSet D` lies in `closure C`. -/
-private theorem fiberProd_subset_closure_of_base {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem fiberProd_subset_closure_of_base {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D × XSet D)} {α₁ α₂ : StageOrd}
     (hα₁pos : ⊥ < α₁)
     (hbase : ∀ w₁ ∈ XStage D (Order.succ (max α₁ α₂)), ∀ w₂ ∈ XStage D (Order.succ (max α₁ α₂)),
@@ -2980,7 +2791,7 @@ private theorem fiberProd_subset_closure_of_base {F : Type} [TopologicalSpace F]
   exact ⟨c, hO₁₂ ⟨hI₁u hc₁, hI₂u hc₂⟩, hcC⟩
 
 /-- Sharp-core induction along `Order.succ α₁ ≤ γ ≤ α₂` when `u` splits first (`α₁ < α₂`). -/
-private theorem sharp_induction_left {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem sharp_induction_left {FD : FiberData F}
     (D : IvanovData FD) {lam α₁ α₂ : StageOrd} {u v : Ambient F}
     (hlampos : ⊥ < lam) (hα₁_ge : lam ≤ α₁) (hα₁ltα₂ : α₁ < α₂)
     (hα₁_ag : Agree lam (splitPt D α₁) u)
@@ -3026,8 +2837,7 @@ private theorem sharp_induction_left {F : Type} [TopologicalSpace F] {FD : Fiber
     have hpU_lt' : splitPt D α₁ ∈ U_lt' :=
       ⟨(hU_lt_sat (agree_symm hw₁α₁)).2 hw₁U_lt, fun hpE ↦ huE ((hEsat hα₁_ag).1 hpE)⟩
     obtain ⟨B, hvB, hBsub⟩ :=
-      exists_basisIdx_below FD hWvo (satBelow_mono hα₁_ge hWvsat) hvWv
-    let : SecondCountableTopology F := FD.secondCountable
+      exists_basisIdx_below hWvo (satBelow_mono hα₁_ge hWvsat) hvWv
     let : Countable (Iio α₁) := (countable_Iio_stageOrd α₁).to_subtype
     have hBo : IsOpen (proj α₁ ⁻¹' B.val) :=
       (isOpen_of_mem_countableBasis B.property).preimage (continuous_proj α₁)
@@ -3123,7 +2933,7 @@ private theorem sharp_induction_left {F : Type} [TopologicalSpace F] {FD : Fiber
         exact ⟨a, haX, b, hbX, habD, hsharp_mono haSh, hbWv, hbv⟩
 
 /-- Sharp-core induction along `Order.succ α₂ ≤ γ ≤ α₁` when `v` splits first (`α₂ < α₁`). -/
-private theorem sharp_induction_right {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem sharp_induction_right {FD : FiberData F}
     (D : IvanovData FD) {lam α₁ α₂ : StageOrd} {u v : Ambient F}
     (hlampos : ⊥ < lam) (hα₂_ge : lam ≤ α₂) (hα₂ltα₁ : α₂ < α₁)
     (hα₂_ag : Agree lam (splitPt D α₂) v)
@@ -3169,8 +2979,7 @@ private theorem sharp_induction_right {F : Type} [TopologicalSpace F] {FD : Fibe
     have hpV_lt' : splitPt D α₂ ∈ V_lt' :=
       ⟨(hV_lt_sat (agree_symm hw₂α₂)).2 hw₂V_lt, fun hpE ↦ hvE ((hEsat hα₂_ag).1 hpE)⟩
     obtain ⟨B, huB, hBsub⟩ :=
-      exists_basisIdx_below FD hWuo (satBelow_mono hα₂_ge hWusat) huWu
-    let : SecondCountableTopology F := FD.secondCountable
+      exists_basisIdx_below hWuo (satBelow_mono hα₂_ge hWusat) huWu
     let : Countable (Iio α₂) := (countable_Iio_stageOrd α₂).to_subtype
     have hBo : IsOpen (proj α₂ ⁻¹' B.val) :=
       (isOpen_of_mem_countableBasis B.property).preimage (continuous_proj α₂)
@@ -3269,7 +3078,7 @@ private theorem sharp_induction_right {F : Type} [TopologicalSpace F] {FD : Fibe
 `decode2D D lam`, `(u, v) ∈ XSet D × XSet D` is a 2D off-point accumulation point of `decode2D`
 with off-diagonal pairs and single-value avoiding closed sets `E_left, E_right`, then `(u, v)`
 lies in `closure C`. -/
-private theorem mem_closure_2D_of_decode {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem mem_closure_2D_of_decode {FD : FiberData F}
     (D : IvanovData FD) {C : Set (XSet D × XSet D)} {lam : StageOrd}
     (hlampos : ⊥ < lam)
     (hdec : ∀ a b : Ambient F, (a, b) ∈ decode2D D lam →
@@ -3339,8 +3148,7 @@ private theorem mem_closure_2D_of_decode {F : Type} [TopologicalSpace F] {FD : F
     have hw₁α₂ : w₁ α₂ = splitMap D α₂ w₁ := (hw₁X α₂ (Order.lt_succ α₂)).resolve_left hw₁ne
     have hw₁U₁ : w₁ ∈ U₁ :=
       ⟨⟨hw₁U_lt, hw₁ne⟩, by change splitMap D α₂ w₁ ∈ A_eq; rw [← hw₁α₂]; exact hw₁A⟩
-    obtain ⟨B₀, hw₁B₀, hB₀sub⟩ := exists_basisIdx_below FD hU₁o hU₁sat hw₁U₁
-    let : SecondCountableTopology F := FD.secondCountable
+    obtain ⟨B₀, hw₁B₀, hB₀sub⟩ := exists_basisIdx_below hU₁o hU₁sat hw₁U₁
     let : Countable (Iio α₂) := (countable_Iio_stageOrd α₂).to_subtype
     have hB₀o : IsOpen (proj α₂ ⁻¹' B₀.val) :=
       (isOpen_of_mem_countableBasis B₀.property).preimage (continuous_proj α₂)
@@ -3431,8 +3239,7 @@ private theorem mem_closure_2D_of_decode {F : Type} [TopologicalSpace F] {FD : F
     have hw₂α₁ : w₂ α₁ = splitMap D α₁ w₂ := (hw₂X α₁ (Order.lt_succ α₁)).resolve_left hw₂ne
     have hw₂V₁ : w₂ ∈ V₁ :=
       ⟨⟨hw₂V_lt, hw₂ne⟩, by change splitMap D α₁ w₂ ∈ B_eq; rw [← hw₂α₁]; exact hw₂B⟩
-    obtain ⟨B₀, hw₂B₀, hB₀sub⟩ := exists_basisIdx_below FD hV₁o hV₁sat hw₂V₁
-    let : SecondCountableTopology F := FD.secondCountable
+    obtain ⟨B₀, hw₂B₀, hB₀sub⟩ := exists_basisIdx_below hV₁o hV₁sat hw₂V₁
     let : Countable (Iio α₁) := (countable_Iio_stageOrd α₁).to_subtype
     have hB₀o : IsOpen (proj α₁ ⁻¹' B₀.val) :=
       (isOpen_of_mem_countableBasis B₀.property).preimage (continuous_proj α₁)
@@ -3615,7 +3422,7 @@ private theorem thin_leftSeparated_prod {X : Type*} [TopologicalSpace X]
 /-- Helper for `hereditarilySeparableSpace_prod_XSet`: given a club-good stage `lam` where
 `decode2D D lam` captures `{(x η, y η) | η < lam}`, prove that `(x lam, y lam)` is a 2D
 off-point, off-diagonal accumulation point of `decode2D D lam`. -/
-private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem isAcc2D_at_club_stage {FD : FiberData F}
     (D : IvanovData FD) {z : StageOrd → XSet D × XSet D} {lam : StageOrd}
     (hlamlim : IsSuccLimit lam)
     (hdec2 : decode2D D lam = {p : Ambient F × Ambient F |
@@ -3636,7 +3443,6 @@ private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : Fibe
       ∃ a ∈ XStage D lam, ∃ b ∈ XStage D lam,
         (a, b) ∈ decode2D D lam ∧ a ∈ W₁ ∧ b ∈ W₂ ∧
         ¬ Agree lam a (z lam).1.val ∧ ¬ Agree lam b (z lam).2.val ∧ ¬ Agree lam a b := by
-  let : T2Space F := FD.t2
   intro W₁ W₂ hW₁o hW₁sat hxW₁ hW₂o hW₂sat hyW₂
   have hmk : ∀ η < lam, (z η).1.val ∈ W₁ → (z η).2.val ∈ W₂ →
       ¬ Agree lam (z η).1.val (z lam).1.val → ¬ Agree lam (z η).2.val (z lam).2.val →
@@ -3716,7 +3522,7 @@ private theorem isAcc2D_at_club_stage {F : Type} [TopologicalSpace F] {FD : Fibe
 
 /-- Helper: build the closed `SatBelow lam` set avoiding the at-most-one index `η < lam` whose
 second coordinate agrees with `v` below `lam`. -/
-private theorem exists_avoid_left {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem exists_avoid_left {FD : FiberData F}
     (D : IvanovData FD) {x y : StageOrd → Ambient F} {lam : StageOrd}
     (hdec2 : decode2D D lam = {p : Ambient F × Ambient F |
       ∃ η < lam, Agree lam p.1 (x η) ∧ Agree lam p.2 (y η)})
@@ -3725,7 +3531,6 @@ private theorem exists_avoid_left {F : Type} [TopologicalSpace F] {FD : FiberDat
       ∀ a b : Ambient F, (a, b) ∈ decode2D D lam → a ∉ E → ¬ Agree lam a (x lam) →
         ¬ Agree lam b (y lam) := by
   classical
-  let : T2Space F := FD.t2
   let E : Set (Ambient F) :=
     if h : ∃ η < lam, Agree lam (y η) (y lam) ∧ ¬ Agree lam (x η) (x lam) then
       {w : Ambient F | Agree lam w (x h.choose)}
@@ -3757,7 +3562,7 @@ private theorem exists_avoid_left {F : Type} [TopologicalSpace F] {FD : FiberDat
     rw [heq]; exact hax
 
 /-- Helper: symmetric version of `exists_avoid_left` for the second coordinate. -/
-private theorem exists_avoid_right {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem exists_avoid_right {FD : FiberData F}
     (D : IvanovData FD) {x y : StageOrd → Ambient F} {lam : StageOrd}
     (hdec2 : decode2D D lam = {p : Ambient F × Ambient F |
       ∃ η < lam, Agree lam p.1 (x η) ∧ Agree lam p.2 (y η)})
@@ -3766,7 +3571,6 @@ private theorem exists_avoid_right {F : Type} [TopologicalSpace F] {FD : FiberDa
       ∀ a b : Ambient F, (a, b) ∈ decode2D D lam → b ∉ E → ¬ Agree lam b (y lam) →
         ¬ Agree lam a (x lam) := by
   classical
-  let : T2Space F := FD.t2
   let E : Set (Ambient F) :=
     if h : ∃ η < lam, Agree lam (x η) (x lam) ∧ ¬ Agree lam (y η) (y lam) then
       {w : Ambient F | Agree lam w (y h.choose)}
@@ -3798,12 +3602,10 @@ private theorem exists_avoid_right {F : Type} [TopologicalSpace F] {FD : FiberDa
     rw [heq]; exact hby
 
 /-- The square `XSet D × XSet D` is hereditarily separable. -/
-private theorem hereditarilySeparableSpace_prod_XSet {F : Type} [TopologicalSpace F]
+private theorem hereditarilySeparableSpace_prod_XSet
     {FD : FiberData F} (D : IvanovData FD) :
     HereditarilySeparableSpace (XSet D × XSet D) := ⟨fun A ↦ by
   classical
-  let : SecondCountableTopology F := FD.secondCountable
-  let : T2Space F := FD.t2
   let : HereditarilySeparableSpace (XSet D) := hereditarilySeparableSpace_XSet D
   by_contra hnotSep
   have hnextA : ∀ (ξ : StageOrd) (prev : ∀ η < ξ, A),
@@ -3980,7 +3782,7 @@ private theorem hereditarilySeparableSpace_prod_XSet {F : Type} [TopologicalSpac
 /-! ### Connectedness for preconnected fibres -/
 
 /-- Every one-step fibre over `y ∈ XStage D α` is preconnected whenever `F` is preconnected. -/
-private theorem isPreconnected_stepFiber {F : Type} [TopologicalSpace F] [PreconnectedSpace F]
+private theorem isPreconnected_stepFiber [PreconnectedSpace F]
     {FD : FiberData F} (D : IvanovData FD) {α : StageOrd} {y : Ambient F} (hy : y ∈ XStage D α) :
     IsPreconnected {x : Ambient F | x ∈ XStage D (Order.succ α) ∧ Agree α x y} := by
   classical
@@ -4036,10 +3838,8 @@ private theorem isPreconnected_stepFiber {F : Type} [TopologicalSpace F] [Precon
     exact isPreconnected_univ.image f hfcont.continuousOn
 
 /-- Every stage space `XStage D α` is preconnected whenever `F` is preconnected. -/
-private theorem isPreconnected_XStage {F : Type} [TopologicalSpace F] [PreconnectedSpace F]
+private theorem isPreconnected_XStage [PreconnectedSpace F]
     {FD : FiberData F} (D : IvanovData FD) (α : StageOrd) : IsPreconnected (XStage D α) := by
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   refine wellFounded_lt.induction (C := fun α ↦ IsPreconnected (XStage D α)) α fun α ih ↦ ?_
   by_cases hbot : α = ⊥
   · subst hbot
@@ -4118,14 +3918,12 @@ private theorem isPreconnected_XStage {F : Type} [TopologicalSpace F] [Preconnec
       exact (hcov hyγ).elim hyA hyB
 
 /-- The inverse limit `XSet D` is preconnected whenever `F` is preconnected. -/
-private theorem isPreconnected_XSet {F : Type} [TopologicalSpace F] [PreconnectedSpace F]
+private theorem isPreconnected_XSet [PreconnectedSpace F]
     {FD : FiberData F} (D : IvanovData FD) : IsPreconnected (XSet D) := by
   have hEq : XSet D = ⋂ α : StageOrd, XStage D α := by
     ext x; simp only [XSet, XStage, mem_iInter, mem_ofPred_eq]
     exact ⟨fun h _ β _ ↦ h β, fun h β ↦ h (Order.succ β) β (Order.lt_succ β)⟩
   rw [hEq]
-  let : CompactSpace F := FD.compact
-  let : T2Space F := FD.t2
   exact isPreconnected_iInter_of_directed (isClosed_XStage D) (isPreconnected_XStage D)
     (Antitone.directed_ge fun _ _ h ↦ XStage_anti D h)
 
@@ -4134,101 +3932,9 @@ private theorem isPreconnected_XSet {F : Type} [TopologicalSpace F] [Preconnecte
 /-- The Cantor space `ℕ → Bool`. -/
 private abbrev Cantor : Type := ℕ → Bool
 
-/-- Weighted Hamming metric on `Cantor = ℕ → Bool`. -/
-private def dCantor (a b : Cantor) : ℝ :=
-  ∑' k : ℕ, (1 / 2 : ℝ) ^ (k + 1) * (if a k = b k then (0 : ℝ) else 1)
-
-private theorem summable_dCantor_term (a b : Cantor) :
-    Summable (fun k : ℕ ↦ (1 / 2 : ℝ) ^ (k + 1) * (if a k = b k then (0 : ℝ) else 1)) := by
-  refine Summable.of_nonneg_of_le (fun k ↦ ?_) (fun k ↦ ?_) summable_half_pow_succ
-  · split_ifs <;> positivity
-  · split_ifs
-    · rw [mul_zero]; positivity
-    · rw [mul_one]
-
-private theorem dCantor_nonneg (a b : Cantor) : 0 ≤ dCantor a b :=
-  tsum_nonneg fun k ↦ by split_ifs <;> positivity
-
-private theorem dCantor_le_one (a b : Cantor) : dCantor a b ≤ 1 := by
-  have htsum : (∑' k : ℕ, (1 / 2 : ℝ) ^ (k + 1)) = 1 := by
-    have h1 : (fun k : ℕ ↦ (1 / 2 : ℝ) ^ (k + 1)) = fun k : ℕ ↦ (1 / 2 : ℝ) * (1 / 2 : ℝ) ^ k :=
-      funext fun k ↦ by ring
-    rw [h1, tsum_mul_left, tsum_geometric_two]; norm_num
-  calc dCantor a b
-      ≤ ∑' k : ℕ, (1 / 2 : ℝ) ^ (k + 1) :=
-        (summable_dCantor_term a b).tsum_le_tsum (fun k ↦ by
-          split_ifs
-          · rw [mul_zero]; positivity
-          · rw [mul_one]) summable_half_pow_succ
-    _ = 1 := htsum
-
-private theorem dCantor_self (a : Cantor) : dCantor a a = 0 := by
-  simp only [dCantor, one_div, inv_pow, ↓reduceIte, mul_zero, tsum_zero]
-
-private theorem dCantor_symm (a b : Cantor) : dCantor a b = dCantor b a := by
-  unfold dCantor; congr 1; funext k
-  by_cases h : a k = b k
-  · simp only [one_div, inv_pow, h, ↓reduceIte, mul_zero]
-  · simp only [one_div, inv_pow, h, ↓reduceIte, mul_one, Ne.symm h]
-
-private theorem dCantor_triangle (a b c : Cantor) : dCantor a c ≤ dCantor a b + dCantor b c := by
-  unfold dCantor
-  rw [← (summable_dCantor_term a b).tsum_add (summable_dCantor_term b c)]
-  refine (summable_dCantor_term a c).tsum_le_tsum (fun k ↦ ?_)
-    ((summable_dCantor_term a b).add (summable_dCantor_term b c))
-  have hpos : 0 ≤ (1 / 2 : ℝ) ^ (k + 1) := by positivity
-  by_cases hac : a k = c k
-  · simp only [hac, ↓reduceIte, mul_zero]
-    have h1 : 0 ≤ (1 / 2 : ℝ) ^ (k + 1) * (if c k = b k then (0 : ℝ) else 1) := by
-      split_ifs <;> positivity
-    have h2 : 0 ≤ (1 / 2 : ℝ) ^ (k + 1) * (if b k = c k then (0 : ℝ) else 1) := by
-      split_ifs <;> positivity
-    linarith
-  · simp only [hac, ↓reduceIte, mul_one]
-    by_cases hab : a k = b k
-    · have hbc : b k ≠ c k := fun h ↦ hac (hab.trans h)
-      simp only [hab, hbc, ↓reduceIte, mul_zero, mul_one, zero_add, le_rfl]
-    · simp only [hab, ↓reduceIte, mul_one]
-      have h2 : 0 ≤ (1 / 2 : ℝ) ^ (k + 1) * (if b k = c k then (0 : ℝ) else 1) := by
-        split_ifs <;> positivity
-      linarith
-
-private theorem dCantor_eq_zero (a b : Cantor) (h : dCantor a b = 0) : a = b := by
-  funext k
-  by_contra hne
-  have hle : (1 / 2 : ℝ) ^ (k + 1) * (if a k = b k then (0 : ℝ) else 1) ≤ dCantor a b :=
-    (summable_dCantor_term a b).le_tsum k fun _ _ ↦ by split_ifs <;> positivity
-  simp only [hne, ↓reduceIte, mul_one] at hle
-  have hpos : (0 : ℝ) < (1 / 2 : ℝ) ^ (k + 1) := by positivity
-  linarith
-
-private theorem continuous_dCantor_left (b : Cantor) : Continuous (fun a ↦ dCantor a b) := by
-  refine continuous_tsum (fun k ↦ ?_) summable_half_pow_succ (fun k a ↦ ?_)
-  · refine continuous_const.mul ?_
-    exact (continuous_of_discreteTopology (f := fun v : Bool ↦ if v = b k then (0 : ℝ) else 1)).comp
-      (continuous_apply k)
-  · rw [Real.norm_eq_abs, abs_mul, abs_of_pos (by positivity : (0 : ℝ) < (1 / 2 : ℝ) ^ (k + 1))]
-    split_ifs <;> simp
-
-/-- Metric fibre data for `Cantor = ℕ → Bool`. -/
-private def cantorMetricData : MetricFiberData Cantor where
-  compact := inferInstance
-  t2 := inferInstance
-  secondCountable := inferInstance
-  dF := dCantor
-  dF_nonneg := dCantor_nonneg
-  dF_le_one := dCantor_le_one
-  dF_self := dCantor_self
-  dF_symm := dCantor_symm
-  dF_triangle := dCantor_triangle
-  dF_eq_zero := dCantor_eq_zero
-  continuous_dF_left := continuous_dCantor_left
-  mk_le_continuum := by
-    calc #Cantor = 2 ^ ℵ₀ := by simp only [Cantor, Cardinal.mk_pi, Cardinal.mk_fintype,
-        Fintype.card_bool, Nat.cast_ofNat, Cardinal.prod_const, Cardinal.lift_eq_id, id_eq,
-        Cardinal.mk_eq_aleph0, Cardinal.two_power_aleph0]
-      _ = 𝔠 := Cardinal.two_power_aleph0
-      _ ≤ 𝔠 := le_rfl
+/-- Complete fibre data for `Cantor = ℕ → Bool`, building bumps via finite unions of clopen
+cylinders. -/
+private def cantorFiberData : FiberData Cantor where
   pt0 := fun _ ↦ false
   pt1 := fun _ ↦ true
   pt0_ne_pt1 := fun h ↦ Bool.false_ne_true (congrFun h 0)
@@ -4247,32 +3953,27 @@ private def cantorMetricData : MetricFiberData Cantor where
     · have h1 := congrFun h n₀
       dsimp only [t'] at h1; rw [Function.update_self] at h1
       exact Bool.not_ne_self (t n₀) h1
-
-/-- Complete fibre data for `Cantor = ℕ → Bool`, building bumps via finite unions of clopen
-cylinders. -/
-private def cantorFiberData : FiberData Cantor where
-  toMetricFiberData := cantorMetricData
   bump_exists := by
     classical
-    intro α β hα hβ hβα p a δ ε hδ hε c
+    intro α β hβα p a δ ε hδ hε c
     let A : Set (Ambient Cantor) :=
-      {z : Ambient Cantor | Agree β z a ∧ distBelow cantorMetricData α hα z p ≤ ε / 2}
+      {z : Ambient Cantor | Agree β z a ∧ distBelow α z p ≤ ε / 2}
     let O : Set (Ambient Cantor) :=
-      {z : Ambient Cantor | distBelow cantorMetricData β hβ z a < δ ∧
-        distBelow cantorMetricData α hα z p < ε}
+      {z : Ambient Cantor | distBelow β z a < δ ∧
+        distBelow α z p < ε}
     have hAc : IsCompact A :=
       ((isClosed_agree β a).inter
-        (isClosed_le (continuous_distBelow_left cantorMetricData α hα p)
+        (isClosed_le (continuous_distBelow_left α p)
           continuous_const)).isCompact
     have hOo : IsOpen O :=
-      (isOpen_lt (continuous_distBelow_left cantorMetricData β hβ a) continuous_const).inter
-        (isOpen_lt (continuous_distBelow_left cantorMetricData α hα p) continuous_const)
+      (isOpen_lt (continuous_distBelow_left β a) continuous_const).inter
+        (isOpen_lt (continuous_distBelow_left α p) continuous_const)
     have hOsat : SatBelow α O := fun y₁ y₂ hy ↦ by
       simp only [O, mem_ofPred_eq,
-        distBelow_sat_left cantorMetricData hβ (agree_mono hβα hy),
-        distBelow_sat_left cantorMetricData hα hy]
+        distBelow_sat_left (agree_mono hβα hy),
+        distBelow_sat_left hy]
     have hAO : A ⊆ O := fun z ⟨hza, hle⟩ ↦
-      ⟨by rw [(distBelow_eq_zero_iff cantorMetricData β hβ z a).2 hza]; exact hδ, by linarith⟩
+      ⟨by rw [(distBelow_eq_zero_iff β z a).2 hza]; exact hδ, by linarith⟩
     have hcyl : ∀ z : A, ∃ F₀ : Finset (Iio α × ℕ),
         {y : Ambient Cantor | ∀ q ∈ F₀, y q.1.val q.2 = z.val q.1.val q.2} ⊆ O := by
       intro z
@@ -4311,14 +4012,14 @@ private def cantorFiberData : FiberData Cantor where
     have hKsat : SatBelow α K := fun y₁ y₂ hy ↦ by
       simp only [K, mem_iUnion]
       exact exists_congr fun z ↦ exists_congr fun _ ↦ hCsat z hy
-    have hKsub : K ⊆ {z : Ambient Cantor | distBelow cantorMetricData β hβ z a ≤ δ ∧
-        distBelow cantorMetricData α hα z p ≤ ε} := by
+    have hKsub : K ⊆ {z : Ambient Cantor | distBelow β z a ≤ δ ∧
+        distBelow α z p ≤ ε} := by
       intro y hy
       simp only [K, mem_iUnion] at hy
       rcases hy with ⟨z, _, hyz⟩
       have hyO := hFz z hyz
       exact ⟨hyO.1.le, hyO.2.le⟩
-    let φ : Ambient Cantor → Cantor := fun z ↦ if z ∈ K then c else cantorMetricData.pt0
+    let φ : Ambient Cantor → Cantor := fun z ↦ if z ∈ K then c else (fun _ ↦ false : Cantor)
     have hφcont : Continuous φ := by
       rw [continuous_iff_continuousAt]
       intro z
@@ -4326,7 +4027,7 @@ private def cantorFiberData : FiberData Cantor where
       · refine (continuousAt_const (y := c)).congr ?_
         filter_upwards [hKclop.isOpen.mem_nhds hzK] with y hy
         simp only [φ, hy, ↓reduceIte]
-      · refine (continuousAt_const (y := cantorMetricData.pt0)).congr ?_
+      · refine (continuousAt_const (y := (fun _ ↦ false : Cantor))).congr ?_
         filter_upwards [hKclop.isClosed.isOpen_compl.mem_nhds hzK] with y hy
         have hyn : y ∉ K := hy
         simp only [φ, hyn, ↓reduceIte]
@@ -4345,21 +4046,9 @@ private def cantorFiberData : FiberData Cantor where
 /-- The closed unit interval `[0, 1]`. -/
 private abbrev UnitI : Type := unitInterval
 
-/-- Metric fibre data for `UnitI = unitInterval`. -/
-private def unitIMetricData : MetricFiberData UnitI where
-  compact := inferInstance
-  t2 := inferInstance
-  secondCountable := inferInstance
-  dF := fun a b ↦ |(a : ℝ) - (b : ℝ)|
-  dF_nonneg := fun _ _ ↦ abs_nonneg _
-  dF_le_one := fun a b ↦ by
-    rw [abs_le]; constructor <;> linarith [a.property.1, a.property.2, b.property.1, b.property.2]
-  dF_self := fun _ ↦ by rw [sub_self, abs_zero]
-  dF_symm := fun a b ↦ abs_sub_comm (a : ℝ) (b : ℝ)
-  dF_triangle := fun a b c ↦ abs_sub_le (a : ℝ) (b : ℝ) (c : ℝ)
-  dF_eq_zero := fun _ _ h ↦ Subtype.ext (sub_eq_zero.1 (abs_eq_zero.1 h))
-  continuous_dF_left := fun _ ↦ (continuous_subtypeVal.sub continuous_const).abs
-  mk_le_continuum := (Cardinal.mk_Icc_real zero_lt_one).le
+/-- Complete fibre data for `UnitI = unitInterval`, building continuous bumps via explicit
+piecewise-linear products of `distBelow` ramps. -/
+private def unitIFiberData : FiberData UnitI where
   pt0 := 0
   pt1 := 1
   pt0_ne_pt1 := fun h ↦ by
@@ -4388,23 +4077,18 @@ private def unitIMetricData : MetricFiberData UnitI where
       rw [Metric.mem_ball, Real.dist_eq]
       have hsub : (t : ℝ) - δ - (t : ℝ) = -δ := by ring
       rw [hsub, abs_neg, abs_of_pos hδpos]; exact hδlt
-
-/-- Complete fibre data for `UnitI = unitInterval`, building continuous bumps via explicit
-piecewise-linear products of `distBelow` ramps. -/
-private def unitIFiberData : FiberData UnitI where
-  toMetricFiberData := unitIMetricData
   bump_exists := by
-    intro α β hα hβ hβα p a δ ε hδ hε c
+    intro α β hβα p a δ ε hδ hε c
     let K : Set (Ambient UnitI) :=
-      {z : Ambient UnitI | distBelow unitIMetricData β hβ z a ≤ δ ∧
-        distBelow unitIMetricData α hα z p ≤ ε}
-    let ψ₁ : Ambient UnitI → ℝ := fun z ↦ max 0 (1 - distBelow unitIMetricData β hβ z a / δ)
+      {z : Ambient UnitI | distBelow β z a ≤ δ ∧
+        distBelow α z p ≤ ε}
+    let ψ₁ : Ambient UnitI → ℝ := fun z ↦ max 0 (1 - distBelow β z a / δ)
     let ψ₂ : Ambient UnitI → ℝ := fun z ↦
-      max 0 (min 1 (2 - 2 * distBelow unitIMetricData α hα z p / ε))
+      max 0 (min 1 (2 - 2 * distBelow α z p / ε))
     have hψ₁_mem : ∀ z, 0 ≤ ψ₁ z ∧ ψ₁ z ≤ 1 := fun z ↦ by
       refine ⟨le_max_left _ _, max_le zero_le_one ?_⟩
-      have hnn : 0 ≤ distBelow unitIMetricData β hβ z a / δ :=
-        div_nonneg (distBelow_nonneg unitIMetricData β hβ z a) hδ.le
+      have hnn : 0 ≤ distBelow β z a / δ :=
+        div_nonneg (distBelow_nonneg β z a) hδ.le
       linarith
     have hψ₂_mem : ∀ z, 0 ≤ ψ₂ z ∧ ψ₂ z ≤ 1 := fun z ↦
       ⟨le_max_left _ _, max_le zero_le_one (min_le_left _ _)⟩
@@ -4415,58 +4099,58 @@ private def unitIFiberData : FiberData UnitI where
             (hψ₂_mem z).1, (hψ₂_mem z).2]
           nlinarith [c.property.1, c.property.2, mul_nonneg (hψ₁_mem z).1 (hψ₂_mem z).1]⟩⟩
     have hKcl : IsClosed K :=
-      (isClosed_le (continuous_distBelow_left unitIMetricData β hβ a) continuous_const).inter
-        (isClosed_le (continuous_distBelow_left unitIMetricData α hα p) continuous_const)
+      (isClosed_le (continuous_distBelow_left β a) continuous_const).inter
+        (isClosed_le (continuous_distBelow_left α p) continuous_const)
     have hKsat : SatBelow α K := fun y₁ y₂ hy ↦ by
       simp only [K, mem_ofPred_eq,
-        distBelow_sat_left unitIMetricData hβ (agree_mono hβα hy),
-        distBelow_sat_left unitIMetricData hα hy]
+        distBelow_sat_left (agree_mono hβα hy),
+        distBelow_sat_left hy]
     have hψ₁_cont : Continuous ψ₁ :=
       continuous_const.max (continuous_const.sub
-        ((continuous_distBelow_left unitIMetricData β hβ a).div_const δ))
+        ((continuous_distBelow_left β a).div_const δ))
     have hψ₂_cont : Continuous ψ₂ :=
       continuous_const.max (continuous_const.min (continuous_const.sub
-        ((continuous_const.mul (continuous_distBelow_left unitIMetricData α hα p)).div_const ε)))
+        ((continuous_const.mul (continuous_distBelow_left α p)).div_const ε)))
     have hφcont : Continuous φ :=
       Continuous.subtype_mk (continuous_const.mul (hψ₁_cont.mul hψ₂_cont)) _
     have hφsat : ∀ x y : Ambient UnitI, Agree α x y → φ x = φ y := fun x y hxy ↦ by
       apply Subtype.ext
       dsimp only [φ, ψ₁, ψ₂]
-      rw [distBelow_sat_left unitIMetricData hβ (agree_mono hβα hxy),
-        distBelow_sat_left unitIMetricData hα hxy]
+      rw [distBelow_sat_left (agree_mono hβα hxy),
+        distBelow_sat_left hxy]
     refine ⟨K, φ, hKcl, hKsat, Subset.rfl, hφcont, hφsat, ?_, ?_⟩
     · intro z hz
       apply Subtype.ext
       change (c : ℝ) * (ψ₁ z * ψ₂ z) = 0
-      by_cases h1 : distBelow unitIMetricData β hβ z a ≤ δ
-      · have h2 : ε < distBelow unitIMetricData α hα z p := not_le.1 fun hle ↦ hz ⟨h1, hle⟩
-        have hdiv : 2 < 2 * distBelow unitIMetricData α hα z p / ε := by
+      by_cases h1 : distBelow β z a ≤ δ
+      · have h2 : ε < distBelow α z p := not_le.1 fun hle ↦ hz ⟨h1, hle⟩
+        have hdiv : 2 < 2 * distBelow α z p / ε := by
           rw [lt_div_iff₀ hε]; linarith
         have hψ₂0 : ψ₂ z = 0 := by
           dsimp only [ψ₂]
           exact max_eq_left ((min_le_right _ _).trans (by linarith))
         rw [hψ₂0, mul_zero, mul_zero]
-      · have hgt : δ < distBelow unitIMetricData β hβ z a := not_le.1 h1
-        have hdiv : 1 < distBelow unitIMetricData β hβ z a / δ := (one_lt_div hδ).2 hgt
+      · have hgt : δ < distBelow β z a := not_le.1 h1
+        have hdiv : 1 < distBelow β z a / δ := (one_lt_div hδ).2 hgt
         have hψ₁0 : ψ₁ z = 0 := by
           dsimp only [ψ₁]; exact max_eq_left (by linarith)
         rw [hψ₁0, zero_mul, mul_zero]
     · intro z hza hle
-      have hd0 : distBelow unitIMetricData β hβ z a = 0 :=
-        (distBelow_eq_zero_iff unitIMetricData β hβ z a).2 hza
+      have hd0 : distBelow β z a = 0 :=
+        (distBelow_eq_zero_iff β z a).2 hza
       refine ⟨⟨by rw [hd0]; exact hδ.le, by linarith⟩, ?_⟩
       apply Subtype.ext
       change (c : ℝ) * (ψ₁ z * ψ₂ z) = (c : ℝ)
       have hψ₁1 : ψ₁ z = 1 := by
         dsimp only [ψ₁]; rw [hd0, zero_div, sub_zero, max_eq_right zero_le_one]
-      have hdiv : 2 * distBelow unitIMetricData α hα z p / ε ≤ 1 := by
+      have hdiv : 2 * distBelow α z p / ε ≤ 1 := by
         rw [div_le_iff₀ hε]; linarith
       have hψ₂1 : ψ₂ z = 1 := by
         dsimp only [ψ₂]; rw [min_eq_left (by linarith), max_eq_right zero_le_one]
       rw [hψ₁1, hψ₂1, mul_one, mul_one]
 
 /-- Every `XSet D` has cardinality at least `2 ^ 𝔠` under `Diamond`. -/
-private theorem two_pow_continuum_le_mk_XSet {F : Type} [TopologicalSpace F] {FD : FiberData F}
+private theorem two_pow_continuum_le_mk_XSet {FD : FiberData F}
     (h : Diamond) (D : IvanovData FD) : (2 : Cardinal.{0}) ^ 𝔠 ≤ #(XSet D) := by
   have hCH : 𝔠 = ℵ₁ := Diamond.continuum_hypothesis h
   have h0 : (fun _ ↦ FD.pt0 : Ambient F) ∈ XStage D ⊥ :=
