@@ -137,7 +137,7 @@ their text is not reproduced.
   repaired for Mathlib API changes; upstream's `import Mathlib` replaced by specific imports; a few
   `private` declarations made public because public statements or exposed definitions use them;
   docstrings added where this repository's linters require them, the `@[simp]` attribute removed
-  from three lemmas that `simp` now proves, and one lemma marked `@[nolint unusedArguments]`;
+  from three lemmas that `simp` now proves, and four lemmas marked `@[nolint unusedArguments]`;
   and, at the level of statements, only these changes of form: a set used as a predicate written
   `(· ∈ D)`, the subtype projection `.1` written `.val`, an unused `DecidableEq` instance argument
   dropped from two lemmas, two instance arguments made implicit in `Result`, and Mathlib's rename
