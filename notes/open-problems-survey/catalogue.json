@@ -27851,8 +27851,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.8, Open Problem 6.8.1, p. 388",
-      "axioms_or_forcing_note": "ZFC (proved for abelian groups in Corollary 6.8.5; open for non-abelian groups).",
-      "status_notes": "Open in ZFC as of 2026. Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 6.8, p. 25).",
+      "axioms_or_forcing_note": "ZFC. The Abelian case is positive by Corollary 6.8.5.",
+      "status_notes": "Negative in ZFC. The full isometry group of C(K, ℝ) for a suitable compact product K, with the pointwise topology, has no embedding into a Hausdorff Moscow group. Also listed in husek-van-mill-2002-recent-progress-ii (Ch. 1 (Arhangel'skii), Problem 6.8, p. 25).",
       "rank": 865,
       "id": "TBE-OP-0865"
     },
@@ -35549,8 +35549,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 6, §6.8, Open Problem 6.8.2, p. 388",
-      "axioms_or_forcing_note": "ZFC (proved for abelian groups in Corollary 6.8.5; open in general).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC. The Abelian case is positive by Corollary 6.8.5.",
+      "status_notes": "Negative in ZFC. The group of TBE-OP-0865 has no embedding into a Hausdorff Moscow group, closed or not.",
       "rank": 1138,
       "id": "TBE-OP-1138"
     },
@@ -46594,7 +46594,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.7, Open Problem 8.7.2, p. 565",
       "axioms_or_forcing_note": "ZFC (special case of Open Problem 8.7.1).",
-      "status_notes": "This asks whether each continuous real-valued function factors through a continuous homomorphism to a Hausdorff Moscow group. The homomorphism need not be surjective, as clarified in issue #46 and corrected on 2026-12-11. The counterexample to the small-kernel formulation in TBE-OP-4189 leaves this question open.",
+      "status_notes": "Negative in ZFC. This asks whether each continuous real-valued function factors through a continuous homomorphism to a Hausdorff Moscow group. The homomorphism need not be surjective, as clarified in issue #46 and corrected on 2026-12-11. The displacement function on the Raĭkov complete isometry group of TBE-OP-0865 admits no such factorization. TBE-OP-4189 treats a small-kernel formulation.",
       "rank": 1527,
       "id": "TBE-OP-1527"
     },
@@ -46649,7 +46649,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.7, Open Problem 8.7.1, p. 565",
       "axioms_or_forcing_note": "ZFC (converse holds by Corollary 8.7.5).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Negative in ZFC. The example in TBE-OP-1527 is also a strong PT-group. Its displacement function cannot factor through a Hausdorff Moscow group.",
       "rank": 1529,
       "id": "TBE-OP-1529"
     },
@@ -58671,7 +58671,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.7, Open Problem 8.7.3, p. 565",
       "axioms_or_forcing_note": "ZFC (abelian case of Open Problem 8.7.2).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Open in ZFC as of 2026. The counterexample in TBE-OP-1527 is not Abelian.",
       "rank": 1955,
       "id": "TBE-OP-1955"
     },
@@ -121312,7 +121312,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 1 (Arhangel'skii), Problem 6.12, p. 26",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "For the small-kernel formulation the answer is negative. Let an uncountable discrete group act by shifts on its circle power. In the locally compact semidirect product, every normal Gδ subgroup contains a function with a prescribed nonidentity value at the identity coordinate. Normality moves the exceptional coordinate to the identity. This argument adapts the example in TBE-OP-0244. The factorization formulation in TBE-OP-1527 is a separate question. The definition used in the original chapter has not been independently checked.",
+      "status_notes": "For the small-kernel formulation the answer is negative. Let an uncountable discrete group act by shifts on its circle power. In the locally compact semidirect product, every normal Gδ subgroup contains a function with a prescribed nonidentity value at the identity coordinate. Normality moves the exceptional coordinate to the identity. This argument adapts the example in TBE-OP-0244. Arhangel’skii’s chapter (pp. 25–26) defines projectively Moscow by factorization of continuous real-valued functions through continuous homomorphisms to Moscow groups. That question is TBE-OP-1527, which also has a negative answer.",
       "rank": 4183,
       "id": "TBE-OP-4189"
     },
