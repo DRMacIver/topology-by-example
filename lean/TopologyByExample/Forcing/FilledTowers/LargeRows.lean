@@ -45,6 +45,7 @@ namespace MixedTower
 
 variable {M : CTM.{u}} {B : Book M}
 
+/-- The relation on `ω₁ × ω` with every vertical section equal to `ω`. -/
 noncomputable abbrev fullSections (M : CTM.{u}) :=
   ZFSet.prod (aleph1In M.carrier) ZFSet.omega
 
