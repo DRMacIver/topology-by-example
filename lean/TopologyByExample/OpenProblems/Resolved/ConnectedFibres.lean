@@ -10,6 +10,8 @@ public import TopologyByExample.OpenProblems.PearlTopologyProceedings2
 public import TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import all TopologyByExample.Spaces.CompactHausdorffBatch6Efimov
 import TopologyByExample.OpenProblems.Resolved.Helpers.TbeOp1242
+import TopologyByExample.Theorems.DiamondArrays
+import TopologyByExample.Theorems.ProductStages
 
 /-!
 # A compactum without crowded zero-dimensional closed subsets
@@ -31,6 +33,8 @@ Deklan Webster.
 public section
 
 open Set Filter Topology TopologicalSpace
+
+open TopologyByExample.ProductStages
 
 namespace TopologyByExample.OpenProblems.Resolved.ConnectedFibres
 
@@ -205,13 +209,13 @@ theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
   have hCne : C.Nonempty := closure_nonempty_iff.1 ⟨x, hxC⟩
   obtain ⟨μ, hμ⟩ := exists_bound_of_countable (countable_range sepX)
   let C' : Set (XSet D) := C
-  obtain ⟨lam, hlam, hdec, -⟩ := exists_stage_decode_countable_pair D
-    (hCc.image (Subtype.val : XSet D → _)) (hCne.image _)
-    (hCc.image (Subtype.val : XSet D → _)) (hCne.image _) μ
+  obtain ⟨lam, hlam, _, hdec⟩ :=
+    D.d.guess_countable_set D.code.toEmbedding false
+      (hCc.image (Subtype.val : XSet D → _)) (hCne.image _) μ
   have hdec' : ∀ z ∈ decodeSet D false lam ∩ XStage D lam, ∃ c ∈ C', Agree lam z c.val := by
     intro z hz
     have hz1 := hz.1
-    rw [hdec] at hz1
+    rw [decodeSet, hdec] at hz1
     obtain ⟨_, ⟨c, hc, rfl⟩, hag⟩ := hz1
     exact ⟨c, hc, hag⟩
   have hacc : IsAccBelow lam (decodeSet D false lam ∩ XStage D lam) (x : XSet D).val := by
@@ -220,7 +224,7 @@ theorem exists_preconnected (h : Diamond) {F : Set (Space h)} (hF : IsClosed F)
       (hU.preimage (continuous_subtypeVal (p := fun z ↦ z ∈ XSet D))) hxU
     refine ⟨(c : XSet D).val, ⟨hcU, ?_, XSet_subset_XStage D lam (Subtype.property _)⟩,
       fun hag ↦ hsepX ⟨c, hcC⟩ (hag _ ((hμ (mem_range_self _)).trans hlam))⟩
-    rw [hdec]
+    rw [decodeSet, hdec]
     exact ⟨_, ⟨c, hcC, rfl⟩, agree_refl _ _⟩
   have hxs : (x : XSet D).val ∈ XStage D lam := XSet_subset_XStage D lam (Subtype.property _)
   refine ⟨{z : XSet D | Agree lam z.val (x : XSet D).val}, ?_, ?_, isPreconnected_fibre D hxs⟩
