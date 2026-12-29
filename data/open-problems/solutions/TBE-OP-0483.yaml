@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0483
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op483
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  In the ideal model, the dichotomy and ℵ₁ < 𝔟 imply that every separable Hausdorff
+  sequential group of order at most two is metrizable, using small separating families on
+  quotients. Countable tightness then gives the Fréchet property without separability. This
+  complements the CH example.

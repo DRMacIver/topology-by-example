@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1501
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1501
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 30
+notes: >-
+  In the ideal model the Fréchet conclusion holds for every countably compact sequential
+  Hausdorff group without the normality assumption. This complements the normal CH
+  counterexample.

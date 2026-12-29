@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0858
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op858
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  Countably compact groups are pseudocompact and hence precompact. In the ideal model every
+  countable subgroup of such a Hausdorff sequential group is metrizable, giving the Fréchet
+  property by countable tightness. This complements the CH counterexample.

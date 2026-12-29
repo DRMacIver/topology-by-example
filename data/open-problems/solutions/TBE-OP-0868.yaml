@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0868
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op868
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  In the ideal model the countably compact sequential group in the question is Fréchet. The
+  same dichotomy gives metrizability by separability. This complements the CH
+  counterexample.

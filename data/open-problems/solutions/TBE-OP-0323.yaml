@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0323
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op323
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  In the ideal model, a nonmetrizable countable precompact subgroup of a Hausdorff
+  sequential group would supply the forbidden obstruction. Countable tightness lifts the
+  Fréchet property to the whole precompact sequential group. This proves the affirmative
+  consistency direction. The ZFC question remains open.

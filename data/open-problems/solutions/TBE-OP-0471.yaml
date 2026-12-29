@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0471
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op471
+forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+points: 90
+notes: >-
+  Apply metrizability of countable precompact subgroups of Hausdorff sequential groups in
+  the ideal model to the infinite cyclic group itself. The ZFC question remains open.
