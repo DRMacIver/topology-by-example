@@ -52,46 +52,18 @@ namespace RigidAttachment
 
 variable {K : Type*} [TopologicalSpace K] {d : ℕ → K}
 
-theorem continuous_baseIncl : Continuous (baseIncl (d := d)) :=
-  (continuous_id.prodMk continuous_const).subtype_mk _
-
-/-! ### Geodesic paths to the base -/
-
-/-- The geodesic path from the base point below `x` to `x`. -/
-def pathToBase (x : RigidAttachment K d) : Path (baseIncl x.val.1) x where
-  toFun t := attachGeodesic ((t : ℝ) * subTotalLen x.val.2) x
-  continuous_toFun := continuous_attachGeodesic.comp
-    ((continuous_subtypeVal.mul continuous_const).prodMk continuous_const)
-  source' := by simp [attachGeodesic_zero]
-  target' := by simp [attachGeodesic_totalLen]
-
-theorem pathToBase_apply_snd_le (x : RigidAttachment K d) (t : I) (e : ℕ) :
-    ((pathToBase x t).val.2 e : ℝ) ≤ (x.val.2 e : ℝ) :=
-  subGeodesic_le _ _ e
-
 /-! ### Connectedness -/
 
 /-- The attachment space over a preconnected base is preconnected. -/
 theorem preconnectedSpace_of_preconnectedSpace [PreconnectedSpace K] :
-    PreconnectedSpace (RigidAttachment K d) := by
-  rcases isEmpty_or_nonempty K with hK | ⟨⟨k₀⟩⟩
-  · have : IsEmpty (RigidAttachment K d) := ⟨fun x ↦ hK.false x.val.1⟩
-    exact ⟨by simpa [univ_eq_empty_iff.2 this] using isPreconnected_empty⟩
-  refine ⟨isPreconnected_of_forall (baseIncl k₀) fun x _ ↦ ?_⟩
-  have hB : IsPreconnected (range (baseIncl (d := d))) :=
-    isPreconnected_range continuous_baseIncl
-  refine ⟨range baseIncl ∪ range (pathToBase x), subset_univ _, Or.inl ⟨k₀, rfl⟩,
-    Or.inr ⟨1, (pathToBase x).target⟩, ?_⟩
-  exact hB.union (baseIncl x.val.1) ⟨_, rfl⟩ ⟨0, (pathToBase x).source⟩
-    (isPreconnected_range (pathToBase x).continuous)
+    PreconnectedSpace (RigidAttachment K d) :=
+  ⟨by simpa only [preimage_univ] using
+    isPreconnected_preimage_baseRetract (d := d) isPreconnected_univ⟩
 
 /-- The attachment space over a path-preconnected base is path-preconnected. -/
 theorem pathPreconnectedSpace_of_pathPreconnectedSpace [PathPreconnectedSpace K] :
-    PathPreconnectedSpace (RigidAttachment K d) := by
-  refine ⟨fun x y ↦ ?_⟩
-  have hxy : Joined (baseIncl (d := d) x.val.1) (baseIncl y.val.1) :=
-    (PathPreconnectedSpace.joined x.val.1 y.val.1).map continuous_baseIncl
-  exact ((Joined.symm ⟨pathToBase x⟩).trans hxy).trans ⟨pathToBase y⟩
+    PathPreconnectedSpace (RigidAttachment K d) :=
+  .of_joined_image continuous_baseIncl fun x ↦ ⟨x.val.1, ⟨pathToBase x⟩⟩
 
 theorem baseRetract_surjective : Surjective (baseRetract (K := K) (d := d)) :=
   fun k ↦ ⟨baseIncl k, rfl⟩

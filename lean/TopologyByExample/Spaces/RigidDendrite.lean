@@ -28,7 +28,7 @@ thirty-one-property Polish spaces study:
 
 This file was written by Gemini (Google's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
-The proofs about dyadic grids were revised by Codex (OpenAI's AI model) working
+The proofs about dyadic grids and paths were revised by Codex (OpenAI's AI model) working
 under the direction of David R. MacIver.
 -/
 
@@ -1046,22 +1046,16 @@ private theorem convex_comb_lt {a b c s : ℝ} (hs0 : 0 ≤ s) (hs1 : s ≤ 1)
 /-- Any subset `S` closed under paths to a common basepoint is preconnected. -/
 private theorem isPreconnected_of_paths_to {X : Type*} [TopologicalSpace X] {S : Set X} {b : X}
     (hpath : ∀ x ∈ S, ∃ γ : Path x b, range γ ⊆ S) : IsPreconnected S := by
-  intro U V hUo hVo hcov ⟨x, hxS, hxU⟩ ⟨y, hyS, hyV⟩
-  obtain ⟨γx, hγx⟩ := hpath x hxS
-  obtain ⟨γy, hγy⟩ := hpath y hyS
-  let γ : Path x y := γx.trans γy.symm
-  have hγsub : range γ ⊆ S := by
-    rintro z ⟨t, rfl⟩
-    simp only [γ, Path.trans_apply]
-    split_ifs
-    · exact hγx ⟨_, rfl⟩
-    · exact hγy ⟨_, rfl⟩
-  have hconn : IsPreconnected (range γ) := by
-    rw [← image_univ]
-    exact isPreconnected_univ.image γ γ.continuous.continuousOn
-  obtain ⟨z, hz, hzU, hzV⟩ := hconn U V hUo hVo (hγsub.trans hcov)
-    ⟨x, ⟨0, γ.source⟩, hxU⟩ ⟨y, ⟨1, γ.target⟩, hyV⟩
-  exact ⟨z, hγsub hz, hzU, hzV⟩
+  refine isPreconnected_of_forall b fun x hx ↦ ?_
+  obtain ⟨γ, hγ⟩ := hpath x hx
+  exact ⟨range γ, hγ, ⟨1, γ.target⟩, ⟨0, γ.source⟩, isPreconnected_range γ.continuous⟩
+
+/-- The geodesic from a point back to the root. -/
+private def pathToRoot (x : RigidDendrite) : Path x rootPt where
+  toFun t := geodesic ((1 - (t : ℝ)) * totalLen x) x
+  continuous_toFun := continuous_geodesic.comp (Continuous.prodMk (by fun_prop) continuous_const)
+  source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
+  target' := by simp only [Icc.coe_one, sub_self, zero_mul, geodesic_zero]
 
 /-- The upper open half-space `{x | c < coord x e}` is preconnected (for `0 ≤ c < edgeLen e`). -/
 private theorem isPreconnected_upper (e : ℕ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : c < edgeLen e) :
@@ -1107,13 +1101,7 @@ private theorem isPreconnected_upper (e : ℕ) {c : ℝ} (hc0 : 0 ≤ c) (hc1 : 
 private theorem isPreconnected_lower (e : ℕ) {c : ℝ} :
     IsPreconnected {x : RigidDendrite | coord x e < c} := by
   refine isPreconnected_of_paths_to (b := rootPt) fun x hx ↦ ?_
-  let γ : Path x rootPt :=
-    { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x) x
-      continuous_toFun := continuous_geodesic.comp
-        (Continuous.prodMk (by fun_prop) continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, geodesic_zero] }
-  refine ⟨γ, ?_⟩
+  refine ⟨pathToRoot x, ?_⟩
   rintro z ⟨t, rfl⟩
   exact lt_of_le_of_lt (coord_geodesic_le _ x e) hx
 
@@ -1435,13 +1423,7 @@ private theorem isPreconnected_compl_of_no_geodesic {y : RigidDendrite}
     (hno : ∀ x : RigidDendrite, x ≠ y → ∀ s : ℝ, geodesic s x ≠ y) :
     IsPreconnected ({y}ᶜ : Set RigidDendrite) := by
   refine isPreconnected_of_paths_to (b := rootPt) fun x hx ↦ ?_
-  let γ : Path x rootPt :=
-    { toFun := fun t ↦ geodesic ((1 - (t : ℝ)) * totalLen x) x
-      continuous_toFun := continuous_geodesic.comp
-        (Continuous.prodMk (by fun_prop) continuous_const)
-      source' := by simp only [Icc.coe_zero, sub_zero, one_mul, geodesic_totalLen]
-      target' := by simp only [Icc.coe_one, sub_self, zero_mul, geodesic_zero] }
-  exact ⟨γ, fun z ⟨t, ht⟩ ↦ ht ▸ hno x hx _⟩
+  exact ⟨pathToRoot x, fun z ⟨t, ht⟩ ↦ ht ▸ hno x hx _⟩
 
 /-- For an interior non-branch point `y = edgePoint e (coord y e)` with `0 < coord y e < edgeLen e`,
 `RigidDendrite \ {y}` (and `OpenRigidDendrite \ {y}`) splits into two preconnected sets. -/

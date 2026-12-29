@@ -33,6 +33,8 @@ This file proves the properties that follow from the coordinate description:
 
 This file was written by Claude Opus 5.5 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+The path arguments were refactored by Codex (OpenAI's AI model) working under
+the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -146,26 +148,22 @@ def pathToBase (x : PuncturedRigidAttachment K d) : Path (incl x.val.val.1) x wh
 
 /-! ### Connectedness and contractibility -/
 
+/-- Deleting the tips preserves preconnectedness over each preconnected part of the base. -/
+theorem isPreconnected_preimage_retract {S : Set K} (hS : IsPreconnected S) :
+    IsPreconnected (retract (d := d) ⁻¹' S) :=
+  isPreconnected_preimage_of_paths_to_section continuous_incl retract_incl
+    pathToBase (fun _ _ ↦ rfl) hS
+
 /-- The punctured attachment over a preconnected base is preconnected. -/
 theorem preconnectedSpace [PreconnectedSpace K] :
-    PreconnectedSpace (PuncturedRigidAttachment K d) := by
-  rcases isEmpty_or_nonempty K with hK | ⟨⟨k₀⟩⟩
-  · have : IsEmpty (PuncturedRigidAttachment K d) := ⟨fun x ↦ hK.false x.val.val.1⟩
-    exact ⟨by simpa [univ_eq_empty_iff.2 this] using isPreconnected_empty⟩
-  refine ⟨isPreconnected_of_forall (incl k₀) fun x _ ↦ ?_⟩
-  have hB : IsPreconnected (range (incl (d := d))) := isPreconnected_range continuous_incl
-  refine ⟨range incl ∪ range (pathToBase x), subset_univ _, Or.inl ⟨k₀, rfl⟩,
-    Or.inr ⟨1, (pathToBase x).target⟩, ?_⟩
-  exact hB.union (incl x.val.val.1) ⟨_, rfl⟩ ⟨0, (pathToBase x).source⟩
-    (isPreconnected_range (pathToBase x).continuous)
+    PreconnectedSpace (PuncturedRigidAttachment K d) :=
+  ⟨by simpa only [preimage_univ] using
+    isPreconnected_preimage_retract (d := d) isPreconnected_univ⟩
 
 /-- The punctured attachment over a path-preconnected base is path-preconnected. -/
 theorem pathPreconnectedSpace [PathPreconnectedSpace K] :
-    PathPreconnectedSpace (PuncturedRigidAttachment K d) := by
-  refine ⟨fun x y ↦ ?_⟩
-  have hxy : Joined (incl (d := d) x.val.val.1) (incl y.val.val.1) :=
-    (PathPreconnectedSpace.joined x.val.val.1 y.val.val.1).map continuous_incl
-  exact ((Joined.symm ⟨pathToBase x⟩).trans hxy).trans ⟨pathToBase y⟩
+    PathPreconnectedSpace (PuncturedRigidAttachment K d) :=
+  .of_joined_image continuous_incl fun x ↦ ⟨x.val.val.1, ⟨pathToBase x⟩⟩
 
 theorem retract_surjective : Surjective (retract (K := K) (d := d)) := fun k ↦ ⟨incl k, rfl⟩
 
