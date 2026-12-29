@@ -33160,8 +33160,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems Q1, p. 51",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems Q1, p. 51; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Affirmative in ZFC.",
+      "status_notes": "Pearl’s Contributed Problem Q1 has a positive answer by reserving columns in an independent binary family. The map preserves binary unions and extends the identity in the inclusion order.",
       "rank": 1053,
       "id": "TBE-OP-1053"
     },
@@ -86746,8 +86746,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2, p. 102",
-      "axioms_or_forcing_note": "Conditional ZFC implication; both statements have parallel consistency proofs via Levy collapse of an inaccessible cardinal, while a direct ZFC implication remains open.",
-      "status_notes": "Open in ZFC as of 2026. Originally posed conditionally on ¬KH (no ℵ₁-Kurepa tree); restated 2026-12-14 as the plain statement, for which a proof from ¬KH (no ℵ₁-Kurepa tree) earns half credit as a consistency result.",
+      "axioms_or_forcing_note": "Negative under V = L. The positive consistency direction, reported via the Lévy collapse of an inaccessible, remains to be verified here.",
+      "status_notes": "Under V = L there is a regular first-countable Hausdorff space containing a copy of ω₁ of character greater than ℵ₁. This settles one consistency direction of the unconditional statement. The source question under the failure of the Kurepa hypothesis is TBE-OP-11179.",
       "rank": 2951,
       "id": "TBE-OP-2951"
     },
