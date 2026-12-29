@@ -16,7 +16,7 @@ awards:
       The question is due to B. Tsaban. According to the source, a positive answer follows
       from near coherence of filters (L. Zdomskyy); the proof here does not treat that side.
     points: 30
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -30,4 +30,7 @@ awards:
       In the Miller model the two covering properties agree for every set of reals. From a
       continuous dominating family one builds a countable large cover for which a grouping would
       give a sparse ultrafilter. Miller’s principles rule this out and make finite powers of
-      Menger sets Menger. Together with the existing CH example this completes independence.
+      Menger sets Menger. The proof uses Deklan Webster's theorem that these principles exclude
+      sparse ultrafilters. According to Tsaban's survey (arXiv:math/0609601), L. Zdomskyy
+      proved that a positive answer follows from near coherence of filters. Together with the
+      existing CH example this completes independence.

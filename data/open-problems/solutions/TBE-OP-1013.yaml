@@ -27,4 +27,5 @@ awards:
       In the GCH ladder model every countably tight compact Hausdorff space is sequential. The
       one-point compactification of the proposed space is hereditarily separable and hence
       countably tight. The original countably compact space is sequentially closed there and
-      thus closed, so compact. This gives the countermodel with CH and completes independence.
+      thus closed, so compact. This gives the countermodel with CH and completes independence. The
+      sequentiality statement under CH is due to A. Dow and T. Eisworth (arXiv:1409.0579).

@@ -6975,7 +6975,7 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8, Problem 4, p. 130",
-      "axioms_or_forcing_note": "Conditional on CH (exists under diamond or clubsuit + CH; whether CH alone implies an Ostaszewski space is open)",
+      "axioms_or_forcing_note": "Conditional on CH (exists under diamond or clubsuit + CH; CH alone does not imply an Ostaszewski space)",
       "status_notes": "Independent of ZFC. Diamond gives an Ostaszewski space. In the GCH ladder model the stated hypotheses force perfect normality and hence compactness. The literature check of 2026-12-09 reported the negative consistency result from secondary sources citing T. Eisworth and J. Roitman, CH with no Ostaszewski spaces, Trans. Amer. Math. Soc. 351(7) (1999), 2675–2693, doi:10.1090/S0002-9947-99-02407-1. The primary text was not checked.",
       "rank": 132,
       "id": "TBE-OP-0132"
@@ -7005,7 +7005,7 @@
       "source_id": "dow-eisworth-2014-ch-moore-mrowka",
       "locator": "Introduction / Question 2",
       "axioms_or_forcing_note": "Major open consistency problem; Dow–Eisworth proved consistency for spaces of weight <= aleph_1 using CH plus a guessing principle, leaving full generality open.",
-      "status_notes": "Flagship problem of Dow–Eisworth (2014). Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Todd Eisworth, 'CH and the Moore-Mrowka problem', arXiv:1409.0579 (v1, 1 Sep 2014): Theorem 3 (Section 5) together with Proposition 1.3(1) and the remark following it; see also Section 6 (Questions); full text audited; not yet formalised here.",
+      "status_notes": "Flagship problem of Dow–Eisworth (2014). Literature check 2026-12-09: reported independent of ZFC (consistent yes) by Alan Dow and Todd Eisworth, 'CH and the Moore-Mrowka problem', arXiv:1409.0579 (v1, 1 Sep 2014): Theorem 3 (Section 5) together with Proposition 1.3(1) and the remark following it; see also Section 6 (Questions); full text audited. Formalised here through TBE-OP-0048.",
       "rank": 133,
       "id": "TBE-OP-0133"
     },
@@ -7433,8 +7433,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, Open Problem 26, p. 132",
-      "axioms_or_forcing_note": "Conditional on CH (diamond implies yes; PFA implies no; CH alone remains open)",
-      "status_notes": "Open as of 2026. One of the major remaining problems surrounding the Moore-Mrowka problem: whether CH alone decides it. Literature check 2026-12-09: reported independent of ZFC (consistent no) by Alan Dow and Todd Eisworth, 'CH and the Moore-Mrowka Problem', arXiv:1409.0579 (v1, 1 Sep 2014): abstract, Introduction (Proposition 1.3 and the paragraph after it); full text audited; not yet formalised here. Equivalent to TBE-OP-0048: the two Lean statements are identical (reported in issue #46).",
+      "axioms_or_forcing_note": "Conditional on CH (diamond implies yes; PFA implies no; CH alone does not decide it)",
+      "status_notes": "Independent of ZFC, by the two awards on TBE-OP-0048. Literature check 2026-12-09: reported independent of ZFC (consistent no) by Alan Dow and Todd Eisworth, 'CH and the Moore-Mrowka Problem', arXiv:1409.0579 (v1, 1 Sep 2014): abstract, Introduction (Proposition 1.3 and the paragraph after it); full text audited. Formalised here through TBE-OP-0048. Equivalent to TBE-OP-0048: the two Lean statements are identical (reported in issue #46).",
       "rank": 148,
       "id": "TBE-OP-0148"
     },
@@ -14044,8 +14044,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 8, Problem 5, p. 130",
-      "axioms_or_forcing_note": "Consistency of CH together with 'every perfectly normal countably compact Hausdorff space is compact' is open (refuted by diamond)",
-      "status_notes": "Independent of ZFC. The GCH ladder model satisfies CH and every perfectly normal countably compact Hausdorff space there is compact. Ostaszewski’s space under diamond gives the opposite answer, also under CH. Weiss (1978) obtained compactness under MA and the failure of CH.",
+      "axioms_or_forcing_note": "Consistency of CH together with 'every perfectly normal countably compact Hausdorff space is compact' holds in a forcing model (refuted by diamond)",
+      "status_notes": "Independent of ZFC. The GCH ladder model satisfies CH and every perfectly normal countably compact Hausdorff space there is compact. Ostaszewski’s space under diamond gives the opposite answer, also under CH. Weiss (1978) obtained compactness under MA and the failure of CH. The consistency with CH is due to T. Eisworth, CH and first countable, countably compact spaces, Topology Appl. 109 (2001) 55–73, doi:10.1016/S0166-8641(99)00126-1 (abstract checked).",
       "rank": 378,
       "id": "TBE-OP-0378",
       "difficulty": "D4",
@@ -123822,7 +123822,7 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Rudin's Lecture Notes, Problem A14, p. 105",
-      "axioms_or_forcing_note": "Consistency (fails under CH via Luzin sets; consistency of positive answer open)",
+      "axioms_or_forcing_note": "Independent (fails under CH via Luzin sets; holds under cov(ℳ) < 𝔟, in particular under the Borel conjecture)",
       "status_notes": "Independent of ZFC. The implication holds under cov(ℳ) < 𝔟, in particular under the Borel conjecture. A Luzin space under CH is a counterexample.",
       "rank": 4272,
       "id": "TBE-OP-4278"

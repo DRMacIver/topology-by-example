@@ -14,7 +14,7 @@ awards:
       Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
       Its perfect normality and countable compactness refute the compactness assertion under
       diamond, which also implies CH.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-29"
     contributor: "David R. MacIver"
@@ -27,4 +27,5 @@ awards:
     notes: >-
       In the GCH ladder model CH holds and the point family principle makes every perfectly
       normal countably compact Hausdorff space compact. The diamond example gives the opposite
-      side, completing independence.
+      side, completing independence. The consistency result is known: T. Eisworth, CH and first
+      countable, countably compact spaces, Topology Appl. 109 (2001) 55-73 (abstract checked).
