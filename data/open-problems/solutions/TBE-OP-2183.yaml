@@ -1,15 +1,36 @@
 problem_id: TBE-OP-2183
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.sequentialOrder
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the required condition 𝔠 ≠ ℵ₁. This proves consistency of the negation.
-  It remains to establish consistency of the full conjunction, including this cardinal
-  requirement.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.sequentialOrder
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the required condition 𝔠 ≠ ℵ₁. This proves consistency of the negation.
+      It remains to establish consistency of the full conjunction, including this cardinal
+      requirement.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.EscapeCones.op2183
+    forcing_declaration: TopologyByExample.Forcing.CohenEscape.independent
+    points: 30
+    notes: >-
+      The result is due to Gaspar-Arreola, Hernández-Hernández and Hrušák (Scattered spaces
+      from weak diamonds, Israel J. Math. 225, 2018, Theorem 12 and Corollary 13). They derive
+      compact scattered sequential spaces of every order up to ω₁ from a parametrised diamond
+      principle, which they note holds in the Cohen model. The proof here is different. It
+      extends Deklan Webster's cone construction under CH, replacing the enumeration of
+      countable sets by finite searches at stationary sets of stages. The certificate gives
+      one Cohen extension satisfying both the stationary escape principle used in the
+      construction and ℵ₁ < cov(ℳ), so that CH fails. This proves the conjunction and, with
+      the first award, its independence.
