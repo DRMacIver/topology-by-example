@@ -766,7 +766,8 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     (shared / "kb.json").write_bytes(kb_p.read_bytes())
     (shared / "pool.bin").write_bytes(pool_p.read_bytes())
     batches = [("combined.bin", "unhit", mined_p), ("wide.bin", "unhit-wide", remine),
-               ("plus.bin", "unhit-plus", mined_p), ("balance.bin", "unhit-balance", remine)]
+               ("plus.bin", "unhit-plus", mined_p), ("balance.bin", "unhit-balance", remine),
+               ("prospect.bin", "unhit-prospect", mined_p)]
     for name, _, source in batches:
         (shared / name).write_bytes(source.read_bytes())
     cmd = ["bash", "notes/frontier-questions/search.sh", shared, "sweep-all"]
@@ -832,6 +833,32 @@ def test_tbe_frontier_end_to_end_synthetic(tmp_path: Path) -> None:
     run("sample-mined", "--mined", limited, "--per-file", "1", "--out", sample,
         "--queries-out", holdout)
     assert json.loads(holdout.read_text()) == [preferred]
+
+    # The final shortlist reuses all survivors, excluding earlier questions
+    # and the extended catalogue in both directions. Here closure is identity.
+    for name in ("shortlist.bin", "wide-short.bin", "plus-short.bin", "balance-short.bin"):
+        (shared / name).write_bytes(early.read_bytes())
+    (shared / "more.bin").write_bytes(mined_p.read_bytes())
+    (shared / "scoring.json").write_bytes(model.read_bytes())
+    exclusions = [[6, 8], [1, 7, 10]]
+    (shared / "extended-exclusions.json").write_text(json.dumps({"incomparable_to": exclusions}))
+    subprocess.run(["bash", "notes/frontier-questions/search.sh", shared, "prospect-shortlist"],
+                   cwd=REPO_ROOT, check=True)
+    prior = [*exclusions, [0, 2, 4]]
+    assert json.loads((shared / "prior-exclusions.json").read_text()) == {"incomparable_to": prior}
+
+    def questions_in(batch: Path) -> set[tuple[int, ...]]:
+        queries = tmp_path / "batch.json"
+        run("sample-mined", "--mined", batch, "--per-file", "100", "--out", sample,
+            "--queries-out", queries)
+        return {tuple(q) for q in json.loads(queries.read_text())}
+
+    candidates = questions_in(mined_p)
+    assert {(0, 2, 4), (6, 8, 10), (1, 7)} <= candidates
+    expected = {q for q in candidates
+                if all(not (set(q) <= set(p) or set(p) <= set(q)) for p in prior)}
+    assert expected and questions_in(shared / "prospect-short.bin") == expected
+
     run(*rank, "--exclude-mined", limited, "--out", sample)
     assert sample.read_bytes() != limited.read_bytes()
     ranked_holdout = tmp_path / "ranked-holdout.bin"

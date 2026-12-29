@@ -5,13 +5,15 @@
 #   inputs prepare mine rank combine sweep shortlist screen
 #   wide-mine wide-rank wide-combine wide-sweep wide-shortlist wide-screen
 #   plus-mine plus-rank plus-combine plus-sweep plus-shortlist plus-screen
-#   balance-mine balance-rank balance-combine balance-sweep balance-shortlist balance-screen merge dag
+#   balance-mine balance-rank balance-combine balance-sweep balance-shortlist balance-screen
+#   prospect-mine prospect-rank prospect-combine prospect-sweep prospect-shortlist prospect-screen merge dag
 # Insert first-width after screen to check the first graph separately.
-# To compute all four shortlists with a single operator sweep, use
+# To compute all five shortlists with a single operator sweep, use
 #   inputs prepare mine rank combine wide-mine wide-rank wide-combine
 #   plus-mine plus-rank plus-combine balance-mine balance-rank balance-combine
-#   sweep-all shortlist wide-shortlist plus-shortlist balance-shortlist
-#   screen wide-screen plus-screen balance-screen merge dag
+#   prospect-mine prospect-rank prospect-combine
+#   sweep-all shortlist wide-shortlist plus-shortlist balance-shortlist prospect-shortlist
+#   screen wide-screen plus-screen balance-screen prospect-screen merge dag
 set -euo pipefail
 
 work=${1:?usage: bash notes/frontier-questions/search.sh WORK STAGE...}
@@ -25,6 +27,7 @@ pool=(--pool "$work/pool.bin")
 inputs=("${pool[@]}" --kb "$work/kb.json")
 model=(--model-json "$work/scoring.json")
 holdout=(--holdout "$work/exclusions.json")
+selection_holdout=(--holdout "$work/extended-exclusions.json")
 labels=(triples four five six hard-four hard-five tail extra-six)
 more=(wide-four wide-five wide-six)
 export RAYON_NUM_THREADS=${RAYON_NUM_THREADS:-2}
@@ -96,9 +99,11 @@ for stage in "$@"; do
             # The anchor lists are fixed. We can combine the inputs before
             # any sweep, including when replaying just the first three.
             extras=(wide plus)
-            if [[ -f "$work/balance.bin" ]]; then
-                extras+=(balance)
-            fi
+            for label in balance prospect; do
+                if [[ -f "$work/$label.bin" ]]; then
+                    extras+=("$label")
+                fi
+            done
             batches="$work/combined.bin"
             for label in "${extras[@]}"; do
                 batches+=",$work/$label.bin"
@@ -236,12 +241,59 @@ for stage in "$@"; do
                 --deep-query --query-timeout-ms 0 --out "$work/balance-reserve.bin" \
                 --summary-out "$work/balance-screen.json"
             ;;
+        prospect-mine)
+            mine_batch prospect-five 5 --anchor-pairs "$A5_MORE"
+            mine_batch prospect-six 6 --anchor-triples "$A6_EXTRA"
+            ;;
+        prospect-rank)
+            for label in prospect-five prospect-six; do
+                echo "Ranking $label"
+                "$bin" filter-mined "${pool[@]}" --mined "$work/mined/$label.bin" \
+                    --exclude-mined "$work/combined.bin,$work/wide.bin,$work/plus.bin,$work/balance.bin" \
+                    --zero-compat-cov 340 --dedup-closures "${model[@]}" "${selection_holdout[@]}" \
+                    --limit 50000 --property-cap 4000 --pair-cap 730 --out "$work/ranked/$label.bin"
+            done
+            ;;
+        prospect-combine)
+            combine "$work/prospect.bin" prospect-five prospect-six
+            ;;
+        prospect-sweep)
+            "$bin" sweep-mined "${inputs[@]}" --mined "$work/prospect.bin" \
+                --out-dir "$work/unhit-prospect"
+            ;;
+        prospect-shortlist)
+            # Compare each addition with the earlier shortlists in both directions.
+            "$bin" sample-mined --mined "$work/shortlist.bin,$work/wide-short.bin,$work/plus-short.bin,$work/balance-short.bin" \
+                --per-file 60000 --seed 1773 --out "$work/earlier.bin" --queries-out "$work/earlier.json"
+            "$python" - "$work" <<'PYTHON'
+import json
+from pathlib import Path
+import sys
+
+work = Path(sys.argv[1])
+prior = json.loads((work / "earlier.json").read_bytes())
+extended = json.loads((work / "extended-exclusions.json").read_bytes())
+extended["incomparable_to"].extend(prior)
+(work / "prior-exclusions.json").write_text(json.dumps(extended, separators=(",", ":")) + "\n")
+PYTHON
+            "$bin" sample-mined --mined "$work/more.bin,$work/unhit-plus/plus.bin,$work/unhit-balance/balance.bin,$work/unhit-prospect/prospect.bin" \
+                --per-file 300000 --seed 1773 --out "$work/last.bin"
+            "$bin" filter-mined "${pool[@]}" --mined "$work/last.bin" --exclude-mined "$work/earlier.bin" \
+                --holdout "$work/prior-exclusions.json" --dedup-closures "${model[@]}" --limit 12000 \
+                --property-cap 1200 --pair-cap 180 --out "$work/prospect-short.bin"
+            ;;
+        prospect-screen)
+            (cd "$work" && sha256sum --check -) < "$here/prospect-shortlist.sha256"
+            "$bin" screen "${inputs[@]}" --mined "$work/prospect-short.bin" --skip-op-sweep \
+                --deep-query --query-timeout-ms 0 --out "$work/prospect-reserve.bin" \
+                --summary-out "$work/prospect-screen.json"
+            ;;
         merge)
-            "$bin" merge-reserves --reserves "$work/reserve.bin,$work/wide-reserve.bin,$work/plus-reserve.bin,$work/balance-reserve.bin" \
-                --out "$work/all-reserves.bin" --summary-out "$work/all-reserves.json"
+            "$bin" merge-reserves --reserves "$work/reserve.bin,$work/wide-reserve.bin,$work/plus-reserve.bin,$work/balance-reserve.bin,$work/prospect-reserve.bin" \
+                --out "$work/combined-reserves.bin" --summary-out "$work/combined-reserves.json"
             ;;
         dag)
-            "$bin" dag "${inputs[@]}" --reserve "$work/all-reserves.bin" --out "$work/all-reserves-dag.bin"
+            "$bin" dag "${inputs[@]}" --reserve "$work/combined-reserves.bin" --out "$work/combined-reserves-dag.bin"
             ;;
         *)
             echo "Unknown stage $stage" >&2
