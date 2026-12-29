@@ -119,8 +119,7 @@ theorem separable_double_bool [SeparableSpace X] :
   have : Countable D := hc.to_subtype
   let e (f : PointwiseFunctionSpace X Bool) (x : D) := f.toFun x.val
   have he : Continuous e := continuous_pi fun x ↦ continuous_eval x.val
-  exact separable_of_bool_cube he fun f g h ↦ eq_of_eqOn_dense hd fun x hx ↦
-    congrFun h ⟨x, hx⟩
+  exact separable_of_bool_cube he (injective_restriction hd)
 
 /-- For a zero-dimensional domain separability can be tested using
 a single Gδ point of the Boolean pointwise space, or its double iterate. -/

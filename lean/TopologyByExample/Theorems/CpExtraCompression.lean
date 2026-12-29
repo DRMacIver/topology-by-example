@@ -9,7 +9,8 @@ public import TopologyByExample.Theorems.CpSeparable
 public import Mathlib.Data.List.TFAE
 import Mathlib.Tactic.TFAE
 import TopologyByExample.Theorems.GDeltaProperties
-import TopologyByExample.Operators.CountablePower
+import TopologyByExample.Theorems.SeparableCompressionMaps
+import TopologyByExample.Theorems.SubmetrizableMaps
 
 /-!
 # Separability of the domain and countable pseudocharacter of the pointwise space
@@ -30,60 +31,37 @@ namespace TopologyByExample.PointwiseFunctionSpace
 
 variable {X Y : Type*} [TopologicalSpace X] [τ : TopologicalSpace Y]
 
-private theorem restrict_compression (hx : SeparableSpace X)
-    {Z : Type*} [TopologicalSpace Z] [MetrizableSpace Z] {j : Y → Z}
-    (hj : Continuous j) (hi : Function.Injective j) :
-    ∃ t : TopologicalSpace (PointwiseFunctionSpace X Y),
-      @instTopologicalSpace X Y _ τ ≤ t ∧
-      @MetrizableSpace _ t ∧ (SeparableSpace Z → @SeparableSpace _ t) := by
-  classical
-  obtain ⟨D, hd, hD⟩ := exists_countable_dense X
-  have : Countable D := hd.to_subtype
-  let e (f : PointwiseFunctionSpace X Y) (x : D) := j (f.toFun x.val)
-  have he : Continuous e := continuous_pi fun x ↦ hj.comp (continuous_eval x.val)
-  have hinj : Function.Injective e := by
-    intro f g heq
-    have hfg : j ∘ f.toFun = j ∘ g.toFun := hD.denseRange_subtypeVal.equalizer
-      (hj.comp f.toContinuousMap.continuous) (hj.comp g.toContinuousMap.continuous) heq
-    exact isEmbedding_toFun.injective (funext fun x ↦ hi (congrFun hfg x))
-  let t := TopologicalSpace.induced e Pi.topologicalSpace
-  refine ⟨t, continuous_iff_le_induced.mp he, ?_⟩
-  let : TopologicalSpace (PointwiseFunctionSpace X Y) := t
-  have h : IsEmbedding e := ⟨⟨rfl⟩, hinj⟩
-  refine ⟨h.metrizableSpace, fun hs ↦ ?_⟩
-  let := TopologicalSpace.metrizableSpaceMetric Z
-  have := UniformSpace.secondCountable_of_separable Z
-  have := h.isInducing.secondCountableTopology
-  infer_instance
-
-/-- A separable domain and a submetrizable target give a submetrizable
-pointwise function space. -/
-theorem submetrizable (hx : SeparableSpace X) (hy : SubmetrizableSpace Y) :
-    SubmetrizableSpace (PointwiseFunctionSpace X Y) := by
-  obtain ⟨t, ht, hm⟩ := hy.exists_metrizable_le
-  obtain ⟨s, hs, hsm, _⟩ := @restrict_compression X Y _ τ hx Y t hm id
-    (@continuous_id_of_le Y τ t ht) Function.injective_id
-  let := τ
-  let := @instTopologicalSpace X Y _ τ
-  exact ⟨s, hs, hsm⟩
-
-/-- A separable metrizable compression of the target passes to pointwise
-function spaces on separable domains. -/
-theorem separableCompression (hx : SeparableSpace X) (hy : SeparableCompression Y) :
-    SeparableCompression (PointwiseFunctionSpace X Y) := by
-  obtain ⟨t, ht, hm, hsep⟩ := hy.exists_topology
-  obtain ⟨s, hs, hsm, hss⟩ := @restrict_compression X Y _ τ hx Y t hm id
-    (@continuous_id_of_le Y τ t ht) Function.injective_id
-  let := τ
-  let := @instTopologicalSpace X Y _ τ
-  exact ⟨s, hs, hsm, hss hsep⟩
-
 /-- Pointwise equality of continuous maps into a Hausdorff space can be
 tested on a dense subset. -/
 theorem eq_of_eqOn_dense [T2Space Y] {D : Set X} (hd : Dense D)
     {f g : PointwiseFunctionSpace X Y} (he : EqOn f.toFun g.toFun D) : f = g :=
   isEmbedding_toFun.injective (hd.denseRange_subtypeVal.equalizer
     f.toContinuousMap.continuous g.toContinuousMap.continuous (funext fun x ↦ he x.property))
+
+/-- Restriction to a dense set is injective for a Hausdorff target. -/
+theorem injective_restriction [T2Space Y] {D : Set X} (hd : Dense D) :
+    Function.Injective (fun f : PointwiseFunctionSpace X Y ↦ fun x : D ↦ f.toFun x.val) :=
+  fun _ _ h ↦ eq_of_eqOn_dense hd fun x hx ↦ congrFun h ⟨x, hx⟩
+
+/-- A separable domain and a submetrizable target give a submetrizable
+pointwise function space. -/
+theorem submetrizable (hx : SeparableSpace X) (hy : SubmetrizableSpace Y) :
+    SubmetrizableSpace (PointwiseFunctionSpace X Y) := by
+  obtain ⟨D, hc, hd⟩ := exists_countable_dense X
+  have : Countable D := hc.to_subtype
+  have : SubmetrizableSpace (D → Y) := SubmetrizableSpace.pi fun _ ↦ hy
+  exact SubmetrizableSpace.of_injection (continuous_pi fun x : D ↦ continuous_eval x.val)
+    (injective_restriction hd)
+
+/-- A separable metrizable compression of the target passes to pointwise
+function spaces on separable domains. -/
+theorem separableCompression (hx : SeparableSpace X) (hy : SeparableCompression Y) :
+    SeparableCompression (PointwiseFunctionSpace X Y) := by
+  obtain ⟨D, hc, hd⟩ := exists_countable_dense X
+  have : Countable D := hc.to_subtype
+  have : SubmetrizableSpace Y := SeparableCompression.submetrizable
+  exact (SeparableCompression.pi fun _ : D ↦ hy).comap
+    (continuous_pi fun x : D ↦ continuous_eval x.val) (injective_restriction hd)
 
 /-- A Gδ diagonal passes to pointwise function spaces on separable domains
 when the target is Hausdorff. -/
