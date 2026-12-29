@@ -2,7 +2,7 @@
 name: A proper dense cozero set
 order: 2
 status: lean
-lean: TopologyByExample.UltrafilterLevels.nonclosed_cozero
+lean: TopologyByExample.RationalUltrafilterLevels.nonclosed_cozero
 ---
 ## Statement
 

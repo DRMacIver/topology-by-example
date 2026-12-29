@@ -36,7 +36,7 @@ David R. MacIver.
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.UltrafilterLevels
+namespace TopologyByExample.RationalUltrafilterLevels
 
 /-- The levels are the nonempty rational intervals. -/
 abbrev Level := {i : ℚ × ℚ // i.1 < i.2}
@@ -271,4 +271,4 @@ theorem nonclosed_cozero : ∃ U : Set Space, IsCozero U ∧ Dense U ∧ U ≠ u
 theorem not_functionallyCountable : ¬ FunctionallyCountable Space :=
   fun h ↦ StoneCechNaturals.not_scatteredSpace (h.image continuous_proj surjective_proj).scattered
 
-end TopologyByExample.UltrafilterLevels
+end TopologyByExample.RationalUltrafilterLevels
