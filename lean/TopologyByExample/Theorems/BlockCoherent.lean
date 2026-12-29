@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.CoherentLimits
 public import Mathlib.Topology.Maps.Proper.Basic
 import all TopologyByExample.Theorems.CompactLevels
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Theorems.FiniteProperCoverings
 
 /-!
 # Greatest ultrafilter limits for words of partial labels
@@ -85,29 +86,8 @@ theorem total_coherent : CoherentSpace (Total G) := by
 variable [Group G]
 
 /-- The finite group quotient is a closed map with compact fibres. -/
-theorem proper : IsProperMap (project (G := G)) := by
-  refine isProperMap_iff_isClosedMap_and_compact_fibers.mpr
-    ⟨quotient_covering.continuous, ?_, ?_⟩
-  · intro K hK
-    apply quotient_covering.toIsQuotientMap.isClosed_preimage.mp
-    have he : project ⁻¹' (project '' K) =
-        ⋃ g : G, (fun y : Total G ↦ g • y) ⁻¹' K := by
-      ext y
-      constructor
-      · rintro ⟨z, hz, h⟩
-        obtain ⟨g, rfl⟩ := quotient_covering.apply_eq_iff_mem_orbit.mp h
-        exact mem_iUnion.mpr ⟨g, hz⟩
-      · intro h
-        obtain ⟨g, hg⟩ := mem_iUnion.mp h
-        exact ⟨g • y, hg, project_smul g y⟩
-    rw [he]
-    exact isClosed_iUnion_of_finite fun g ↦
-      hK.preimage (quotient_covering.continuous_const_smul g)
-  · intro y
-    obtain ⟨z, hz⟩ := quotient_covering.surjective y
-    have : Finite ↥(project ⁻¹' {y}) :=
-      Finite.of_injective _ (quotient_covering.fiberEquivGroup ⟨z, hz⟩).injective
-    exact (Set.toFinite _).isCompact
+theorem proper : IsProperMap (project (G := G)) :=
+  quotient_covering.isProperMap_of_finite
 
 /-- Pull the compact saturated sets back to the total space and project their intersection. -/
 theorem coherent : CoherentSpace (Space G) where

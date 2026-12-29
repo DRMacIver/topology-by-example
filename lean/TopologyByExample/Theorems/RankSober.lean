@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.CoherentLimits
 public import TopologyByExample.Theorems.LimitSober
 public import Mathlib.Topology.Maps.Proper.Basic
 import Mathlib.Order.Interval.Finset.Nat
+import TopologyByExample.Theorems.FiniteProperCoverings
 
 /-!
 # Greatest ultrafilter limits of bounded rank labellings
@@ -91,27 +92,8 @@ theorem total_quasiSober : QuasiSober (Total G) :=
 variable [Group G]
 
 /-- A finite orbit projection is closed, with finite fibres. -/
-theorem proper : IsProperMap (project (G := G)) := by
-  have hq := quotient_covering (G := G)
-  refine isProperMap_iff_isClosedMap_and_compact_fibers.mpr ⟨hq.continuous, ?_, ?_⟩
-  · intro A hA
-    apply hq.toIsQuotientMap.isClosed_preimage.mp
-    have he : project ⁻¹' (project '' A) = ⋃ g : G, (fun y : Total G ↦ g • y) ⁻¹' A := by
-      ext y
-      constructor
-      · rintro ⟨z, hz, h⟩
-        obtain ⟨g, rfl⟩ := hq.apply_eq_iff_mem_orbit.mp h
-        exact mem_iUnion.mpr ⟨g, hz⟩
-      · intro h
-        obtain ⟨g, hg⟩ := mem_iUnion.mp h
-        exact ⟨g • y, hg, project_smul g y⟩
-    rw [he]
-    exact isClosed_iUnion_of_finite fun g ↦ hA.preimage (hq.continuous_const_smul g)
-  intro y
-  obtain ⟨x, hx⟩ := hq.surjective y
-  have : Finite ↥(project ⁻¹' {y}) := Finite.of_injective _
-    (hq.fiberEquivGroup ⟨x, hx⟩).injective
-  exact (Set.toFinite _).isCompact
+theorem proper : IsProperMap (project (G := G)) :=
+  quotient_covering.isProperMap_of_finite
 
 /-- Properness lifts every limit to the same ultrafilter on words. -/
 theorem orbit_greatest_limit {u : Ultrafilter (Space G)} {x : Space G}
