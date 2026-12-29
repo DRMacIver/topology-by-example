@@ -1,0 +1,14 @@
+problem_id: TBE-OP-7322
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedMarkers.op7322
+points: 30
+notes: >-
+  Modify Deklan Webster’s construction by adding points in prescribed vertical rays. The
+  resulting decreasing sequence of closed marker tails has empty intersection but every
+  sequence of open expansions has a common point. A Δ-system on the supports of open
+  cylinders reduces the expansions to countably many tests.

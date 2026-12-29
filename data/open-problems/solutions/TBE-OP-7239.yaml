@@ -1,0 +1,13 @@
+problem_id: TBE-OP-7239
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.BiconnectedGraphs.op7239
+points: 30
+notes: >-
+  A dense connected graph over Deklan Webster’s biconnected rational vector group is
+  biconnected by projection. The graph in the product with a real direct sum is nonseparable
+  because a countable set uses only countably many coordinates.
