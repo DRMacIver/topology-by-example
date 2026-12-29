@@ -1,0 +1,16 @@
+problem_id: TBE-OP-2812
+resolution: proved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.NarrowRefinement.op2812
+points: 60
+notes: >-
+  For each basic real open set choose at most continuum many identity neighbourhoods whose
+  translates inside the inverse image reach a dense subset. Use two-sided countable
+  translating covers and the corner argument of Deklan Webster. Close the selected family
+  under group operations and representatives of incidence patterns. The resulting coarser
+  group topology retains continuity of the real map and has weight at most the continuum.
+  Pass to the Hausdorff quotient.

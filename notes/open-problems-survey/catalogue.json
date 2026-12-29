@@ -79285,8 +79285,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 2.7, p. 685",
-      "axioms_or_forcing_note": "ZFC (Ginsburg and Sands 1979 proved five minimal infinite spaces always suffice).",
-      "status_notes": "Open in ZFC as of 2026. The fixed-cardinality countable bottleneck problem asks whether fewer than five topologies on N can form a cross-section.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Four countable topologies suffice. The discrete, cofinite and initial segment spaces cover one embedding direction. Every space avoiding these three embeds into a single countable space of finite tables.",
       "rank": 2686,
       "id": "TBE-OP-2686"
     },
@@ -82815,8 +82815,8 @@
       ],
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.7, Open Problem 8.7.5, p. 565",
-      "axioms_or_forcing_note": "ZFC (factorizability over bounded-weight classes).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "ZFC.",
+      "status_notes": "Every continuous real map on a Hausdorff ω-narrow group factors through a Hausdorff topological group of weight at most the continuum.",
       "rank": 2812,
       "id": "TBE-OP-2812"
     },
