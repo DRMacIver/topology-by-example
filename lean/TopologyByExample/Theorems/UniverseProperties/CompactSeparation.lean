@@ -8,22 +8,24 @@ module
 public import TopologyByExample.Theorems.MengerProduct
 public import TopologyByExample.Theorems.UniverseProperties.CompactConcentration
 import TopologyByExample.Theorems.UniverseProperties.ConcentratedDiagonal
+import TopologyByExample.Theorems.FreeSelectionWords
+import TopologyByExample.Theorems.LeafBundle006
 
 /-!
-# Separating two unions of compact sets by a compact cover
+# Separating two Menger sets by a compact cover
 
-Assume `𝔡 = 𝔠`. If Menger spaces have Menger products, any two disjoint unions of fewer than
-`𝔡` compact sets in a compact metrizable space admit a cover of the space by fewer than `𝔡`
-compact sets, each missing at least one union.
+Assume `𝔡 = 𝔠`. If Menger spaces have Menger products, any two disjoint Menger subspaces of
+a compact metrizable space admit a cover of the space by fewer than `𝔡` compact sets, each
+missing at least one of the subspaces.
 
-Suppose there is no such cover. Enlarge each union by taking its product with the binary
-matrices having an empty row. Enumerate the compact sets missing one enlarged union, and at
+Suppose there is no such cover. Enlarge each set by taking its product with the binary
+matrices having an empty row. Enumerate the compact sets missing one enlarged set, and at
 each stage choose a point outside the compact sets so far, whose matrix is the graph of a
 function above a prescribed target. First choose the other coordinate by avoiding projections
 of the compact sets restricted to matrices with an empty row. The fibres there have uniform
 bounds on the first hit in each row. A graph escaping these bounds gives the required point.
 
-The chosen points concentrate on each enlarged union. Adjoining them gives two Menger spaces,
+The chosen points concentrate on each enlarged set. Adjoining them gives two Menger spaces,
 but their intersection codes a dominating family and prevents their product from being Menger.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
@@ -39,6 +41,27 @@ namespace TopologyByExample.CoverGames
 open CardinalCharacteristics
 
 variable {X : Type} [TopologicalSpace X]
+
+/-- Every two disjoint Menger subspaces of a compact metrizable space admit a cover of the
+ambient space by fewer than `𝔡` compact sets, each missing at least one of the subspaces. -/
+@[expose] def MengerCompactSeparation : Prop :=
+  ∀ (P : Type) [TopologicalSpace P] [CompactSpace P] [MetrizableSpace P] (A B : Set P),
+    Wins .point .fin .sequence A → Wins .point .fin .sequence B → Disjoint A B →
+      ∃ (κ : Type) (L : κ → Set P), #κ < dominatingNumber ∧
+        (∀ i, IsCompact (L i) ∧ (Disjoint (L i) A ∨ Disjoint (L i) B)) ∧ ∀ x, ∃ i, x ∈ L i
+
+/-- In a separating compact cover, the members missing the second set cover the first. -/
+theorem MengerCompactSeparation.exists_hull [CompactSpace X] [MetrizableSpace X]
+    (hs : MengerCompactSeparation) {A B : Set X} (hA : Wins .point .fin .sequence A)
+    (hB : Wins .point .fin .sequence B) (hd : Disjoint A B) :
+    ∃ (κ : Type) (L : κ → Set X), #κ < dominatingNumber ∧
+      (∀ i, IsCompact (L i) ∧ Disjoint (L i) B) ∧ ∀ x ∈ A, ∃ i, x ∈ L i := by
+  obtain ⟨ι, K, hi, hK, hc⟩ := hs X A B hA hB hd
+  let I := {i | Disjoint (K i) B}
+  refine ⟨I, fun i ↦ K i.val, (mk_set_le I).trans_lt hi, fun i ↦
+    ⟨(hK _).1, i.property⟩, fun x hx ↦ ?_⟩
+  obtain ⟨i, h⟩ := hc x
+  exact ⟨⟨i, (hK i).2.resolve_left fun hd ↦ disjoint_left.mp hd h hx⟩, h⟩
 
 private theorem compact_list [T2Space X] [SecondCountableTopology X]
     (hd : dominatingNumber = 𝔠) (A B : Set X) :
@@ -126,42 +149,45 @@ private theorem avoid_previous {A B : Set X}
   exact ⟨x, avoid_fibres hκ (fun i ↦ (hK i).1.isClosed) x
     (fun i n z hz h ↦ hx (i, n) ⟨(x, z), ⟨h, hz⟩, rfl⟩) g⟩
 
-private theorem menger_expand [CompactSpace X] [SecondCountableTopology X]
-    {ι : Type} (hi : #ι < dominatingNumber) {P : ι → Set X} (hP : ∀ i, IsCompact (P i))
+private theorem menger_expand {A : Set X} (hA : Wins .point .fin .sequence A) :
+    Wins .point .fin .sequence (expand A) := by
+  let f (i : ℕ) (p : A × blank i) : expand A :=
+    ⟨(p.1.val, p.2.val), p.1.property, mem_iUnion.mpr ⟨i, p.2.property⟩⟩
+  refine point_selection_of_iUnion_range f ?_ ?_ ?_
+  · intro i
+    exact Continuous.subtype_mk
+      ((continuous_subtypeVal.comp continuous_fst).prodMk
+        (continuous_subtypeVal.comp continuous_snd)) _
+  · refine eq_univ_of_forall fun p ↦ ?_
+    obtain ⟨i, hi⟩ := mem_iUnion.mp p.property.2
+    exact mem_iUnion.mpr ⟨i, (⟨_, p.property.1⟩, ⟨_, hi⟩), rfl⟩
+  intro i
+  have : CompactSpace (blank i) := isCompact_iff_compactSpace.mp (closed_blank i).isCompact
+  exact SatX3.wins_prod_compact hA
+
+private theorem menger_enlargement [CompactSpace X] [SecondCountableTopology X]
+    {A : Set X} (hA : Wins .point .fin .sequence A)
     {z : DominatingIndex → X × MatrixSpace}
-    (h : ∀ L, IsCompact L → Disjoint L (expand (⋃ i, P i)) →
-      ∃ a, ∀ b ≥ a, z b ∉ L) :
-    Wins .point .fin .sequence ↥(expand (⋃ i, P i) ∪ range z) := by
-  let K (p : ι × ℕ) := P p.1 ×ˢ blank p.2
-  have he : expand (⋃ i, P i) = ⋃ p, K p := by
-    ext x
-    simp [K, expand, Prod.exists, exists_and_left, exists_and_right]
-  rw [he]
-  refine menger_of_compact_concentration (small_prod_nat hi)
-    (fun p ↦ (hP p.1).prod (closed_blank p.2).isCompact) ?_
+    (h : ∀ L, IsCompact L → Disjoint L (expand A) → ∃ a, ∀ b ≥ a, z b ∉ L) :
+    Wins .point .fin .sequence ↥(expand A ∪ range z) := by
+  refine menger_of_concentration (menger_expand hA) ?_
   intro U ho hu
   obtain ⟨a, ha⟩ := h Uᶜ ho.isClosed_compl.isCompact
-    (disjoint_left.mpr fun x hx he' ↦ hx (hu (he.subset he')))
+    (disjoint_left.mpr fun x hx he ↦ hx (hu he))
   have hsub : range z \ U ⊆ z '' Iio a := by
     rintro _ ⟨⟨b, rfl⟩, hb⟩
     exact ⟨b, lt_of_not_ge fun hge ↦ ha b hge hb, rfl⟩
   exact (mk_le_mk_of_subset hsub).trans_lt
     (mk_image_le.trans_lt (cardinal_initial_dominatingIndex a))
 
-/-- With `𝔡 = 𝔠`, Menger productivity gives a cover by fewer than `𝔡` compact sets separating
-any two disjoint unions of fewer than `𝔡` compact sets in a compact metrizable space. -/
-theorem MengerProductive.exists_separating_compacts [CompactSpace X] [MetrizableSpace X]
-    (hm : MengerProductive) (hd : dominatingNumber = 𝔠) {ι : Type}
-    (hi : #ι < dominatingNumber) {P Q : ι → Set X}
-    (hP : ∀ i, IsCompact (P i)) (hQ : ∀ i, IsCompact (Q i))
-    (hpq : Disjoint (⋃ i, P i) (⋃ i, Q i)) :
-    ∃ (κ : Type) (L : κ → Set X), #κ < dominatingNumber ∧
-      (∀ i, IsCompact (L i) ∧ (Disjoint (L i) (⋃ j, P j) ∨ Disjoint (L i) (⋃ j, Q j))) ∧
-      ∀ x, ∃ i, x ∈ L i := by
+/-- With `𝔡 = 𝔠`, Menger productivity gives compact separation of disjoint Menger subspaces. -/
+theorem MengerProductive.compactSeparation (hm : MengerProductive) (hd : dominatingNumber = 𝔠) :
+    MengerCompactSeparation := by
   classical
+  intro X _ _ _ P Q hP hQ hpq
   by_contra h
-  let A := expand (⋃ i, P i)
-  let B := expand (⋃ i, Q i)
+  let A := expand P
+  let B := expand Q
   obtain ⟨K, hK, hL⟩ := compact_list hd A B
   obtain ⟨g, hg⟩ := exists_indexed_dominating
   choose x f hf havoid using fun i ↦ avoid_previous h (cardinal_closed_initial_dominatingIndex i)
@@ -171,8 +197,8 @@ theorem MengerProductive.exists_separating_compacts [CompactSpace X] [Metrizable
       (he : Disjoint L A ∨ Disjoint L B) : ∃ a, ∀ b ≥ a, z b ∉ L := by
     obtain ⟨a, rfl⟩ := hL L hc he
     exact ⟨a, fun b hb ↦ havoid b ⟨a, hb⟩⟩
-  have hA := menger_expand hi hP (fun L hc he ↦ htail L hc (Or.inl he))
-  have hB := menger_expand hi hQ (fun L hc he ↦ htail L hc (Or.inr he))
+  have hA := menger_enlargement hP (fun L hc he ↦ htail L hc (Or.inl he))
+  have hB := menger_enlargement hQ (fun L hc he ↦ htail L hc (Or.inr he))
   refine not_menger_product_of_graphs ?_ ?_ (hm.product hA hB)
   · intro y hy hz
     have hr : y ∈ range z := by
@@ -184,5 +210,18 @@ theorem MengerProductive.exists_separating_compacts [CompactSpace X] [Metrizable
     obtain ⟨_, ⟨i, rfl⟩, hbi⟩ := hg b
     exact ⟨z i, Or.inr (mem_range_self i), Or.inr (mem_range_self i), f i, rfl,
       hbi.trans (Eventually.of_forall (hf i))⟩
+
+/-- With `𝔡 = 𝔠`, Menger productivity gives a cover by fewer than `𝔡` compact sets separating
+any two disjoint unions of fewer than `𝔡` compact sets in a compact metrizable space. -/
+theorem MengerProductive.exists_separating_compacts [CompactSpace X] [MetrizableSpace X]
+    (hm : MengerProductive) (hd : dominatingNumber = 𝔠) {ι : Type}
+    (hi : #ι < dominatingNumber) {P Q : ι → Set X}
+    (hP : ∀ i, IsCompact (P i)) (hQ : ∀ i, IsCompact (Q i))
+    (hpq : Disjoint (⋃ i, P i) (⋃ i, Q i)) :
+    ∃ (κ : Type) (L : κ → Set X), #κ < dominatingNumber ∧
+      (∀ i, IsCompact (L i) ∧ (Disjoint (L i) (⋃ j, P j) ∨ Disjoint (L i) (⋃ j, Q j))) ∧
+      ∀ x, ∃ i, x ∈ L i :=
+  hm.compactSeparation hd X _ _ (menger_of_small_compact_union hi hP)
+    (menger_of_small_compact_union hi hQ) hpq
 
 end TopologyByExample.CoverGames

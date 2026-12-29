@@ -230,6 +230,70 @@ compact set even allowing finitely many errors. Interchange zero and one
 for a compact set missing the other side. Complete normality realises
 all the prescriptions, contradicting the cover.
 
+### Compact separation and Menger products
+
+In fact at $\mathfrak d=\mathfrak c$ we have an
+[equivalence](../../../lean/TopologyByExample/Theorems/UniverseProperties/MengerRectangles.lean).
+We use the [form of $Mp$ for separable metrizable factors](../../../lean/TopologyByExample/Theorems/MengerProductReal.lean).
+It holds precisely when, for every two disjoint Menger subsets $A,B$
+of a compact metrizable space $X$, the space $X$ can be covered by fewer
+than $\mathfrak d$ compact sets each missing $A$ or $B$.
+
+Suppose first that such a cover fails. Let $E$ be the set of binary
+matrices with an all-zero row. The sets $A×E$ and $B×E$ are Menger,
+since $E$ is a countable union of compact sets. List the compact sets in
+$X×2^{\mathbb N×\mathbb N}$ missing at least one of these products, and
+list the functions $\mathbb N→\mathbb N$, both in $\mathfrak c$ steps.
+At each step choose a point outside the compact sets listed so far,
+with second coordinate the graph of a function above the function at
+this step.
+
+Indeed, for each listed compact set and each row, project the part with
+that row empty onto $X$. These are fewer than $\mathfrak d$ compact sets
+each missing $A$ or $B$, so some $x$ lies outside them all. Over $x$ the
+matrices of each listed compact set have a one in every row. By compactness
+one function per set bounds the first ones. Choose a function exceeding
+each bound somewhere and above the prescribed function.
+
+Adjoin all the chosen points to each product. Each enlarged space is
+[Menger](../../../lean/TopologyByExample/Theorems/UniverseProperties/CompactConcentration.lean).
+Every open set containing the original product misses fewer than
+$\mathfrak d$ chosen points, so one can use even covers on the product
+and odd covers on the remaining points. But the diagonal in the product
+of the enlarged spaces is closed and maps continuously onto a dominating
+family by reading the graphs. This contradicts $Mp$.
+
+The converse needs no cardinal hypothesis. Given separable metrizable
+Menger factors, refine each cover of their product to a countable cover by open rectangles
+$U_{jk}×V_{jk}$, where $j$ indexes the covers and $k$ the rectangles.
+Take $A$ to be the binary matrices $z$ for which there is an $x$ in the
+first factor such that, for all sufficiently large $j$ and every $k$,
+
+$$x∈U_{jk} \implies z(j,k)=0.$$
+
+Define $B$ using $y∈V_{jk}$ and the value one. These sets are disjoint
+since each row covers the product. They are Menger since fixing the
+starting row gives the projection of a closed subset of a Menger factor
+times the compact matrix space.
+
+Cover $A$ by fewer than $\mathfrak d$ compact sets missing $B$. Enlarge
+their union by allowing arbitrary changes in finitely many initial rows
+and changes from one to zero thereafter. This still misses $B$. It is
+Menger since each compact set and each choice of starting row gives a
+compact set by projection, and there are fewer than $\mathfrak d$ of them.
+Apply separation again to cover $B$ by fewer than $\mathfrak d$ compact
+sets missing the enlargement.
+
+For each pair $K,L$ of compact sets from the two covers, every $z∈K$
+and $w∈L$ have a conflict $z(j,k)=0$, $w(j,k)=1$ in some row $j≥n$,
+for each $n$. Compactness bounds $k$ by a function of $n$ for the whole
+pair. Choose a nondecreasing $g$ exceeding each of these fewer than
+$\mathfrak d$ bounds somewhere. Given $x,y$, use the matrices with zeros
+exactly at $x∈U_{jk}$ and ones exactly at $y∈V_{jk}$ respectively.
+Take their compact sets and a successful $n$. The conflict gives a
+rectangle containing $(x,y)$ with $k≤g(n)≤g(j)$. Thus the initial
+segments through $g(j)$ suffice.
+
 ## Reproduce the table
 
 ```sh
