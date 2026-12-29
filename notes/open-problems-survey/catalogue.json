@@ -5924,7 +5924,7 @@
         "Stephen Watson"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 4 (Watson), Problem 72, p. 58",
+      "locator": "Ch. 4 (Watson), Problem 72, p. 60",
       "axioms_or_forcing_note": "Baumgartner (1973) proved consistency of BA(R, aleph_1); Abraham and Shelah (1981) showed BA(R, aleph_1) fails in some models of MA + not-CH. Consistency of BA(R, aleph_2) with aleph_2 <= c (or aleph_2 < c) is a landmark open problem.",
       "status_notes": "Famous open problem of Baumgartner.",
       "rank": 96,
@@ -63360,7 +63360,7 @@
         "Stephen Watson"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 4 (Watson), Problem 70, p. 58",
+      "locator": "Ch. 4 (Watson), Problem 70, p. 60",
       "axioms_or_forcing_note": "Steprans and Watson conjectured yes; open in ZFC.",
       "status_notes": "Under CH the real line and a punctured line are both ℵ₁-dense, so the ambient equivalence premise fails. A countermodel must satisfy the real-line principle and refute the higher-dimensional principle for some n ≥ 2.",
       "rank": 2120,
@@ -87264,9 +87264,9 @@
         "Stephen Watson"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 4 (Watson), Problem 69, p. 58",
+      "locator": "Ch. 4 (Watson), Problem 69, p. 60",
       "axioms_or_forcing_note": "Steprans and Watson (1987) proved MA + not-CH implies BA(R^n, kappa) for all n >= 2 and kappa < c, whereas BA(R, aleph_1) is independent of MA + not-CH. Equivalence across dimensions >= 2 is open.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Under CH the full space and a punctured space are both ℵ₁-dense, so the premise fails in every dimension and the implication holds vacuously. A countermodel must satisfy BA(ℝ^m, ℵ₁) and refute BA(ℝ^n, ℵ₁) for some m, n ≥ 2. Whether one exists remains open.",
       "rank": 2969,
       "id": "TBE-OP-2969"
     },
@@ -118156,7 +118156,7 @@
         "Stephen Watson"
       ],
       "source_id": "van-mill-reed-1990-open-problems",
-      "locator": "Ch. 4 (Watson), Problem 71, p. 58",
+      "locator": "Ch. 4 (Watson), Problem 71, p. 60",
       "axioms_or_forcing_note": "Unlike BA^+, no monotonicity in the cardinal parameter is known for BA(R^n, kappa).",
       "status_notes": "CH leaves no pair of cardinals in the required range. A countermodel must have ℵ₁ ≤ κ < μ ≤ 𝔠 with the property at μ and its failure at κ. Open in ZFC.",
       "rank": 4071,
@@ -135662,9 +135662,9 @@
         "L. Larson"
       ],
       "source_id": "encyclopedia-general-topology",
-      "locator": "Section c-12, p. 125",
-      "axioms_or_forcing_note": "Open in ZFC; Ciesielski and Shelah built bounded countable-range examples, while finite range (necessarily of size >= 4) remains open.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "locator": "Section c-13, p. 129",
+      "axioms_or_forcing_note": "Not provable in ZFC, since it fails when 𝔠 ≥ ℵ_ω; its consistency is open. Ciesielski and Shelah built bounded countable-range examples, while finite range (necessarily of size >= 4) remains open.",
+      "status_notes": "If the continuum is at least ℵ_ω, every finite colouring of the real line admits arbitrarily close symmetric pairs of equal colour about some point. So ZFC does not prove that such a function exists. Whether one exists in some model remains open.",
       "rank": 4694,
       "id": "TBE-OP-4719"
     },
