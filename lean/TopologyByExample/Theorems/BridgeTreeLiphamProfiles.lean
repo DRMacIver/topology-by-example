@@ -6,31 +6,21 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
-import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Lipham-space profile theorems for ultrafilter bridge trees
 
-Establishes the remaining Lipham-space coordinates generically for `BiconnectedBridgeTree B`:
+An isolated point of the seed obstructs homogeneity of the tree. The separation,
+category and dispersion results follow from the general bridge-tree bounds.
 
-* `hasCountableDispersionSet`: the countable set `range apex` is a dispersion set whenever `B` is
-  totally disconnected.
-* `not_lindelofSpace`: an uncountable closed discrete subset of depth-2 children obstructs
-  Lindelöfness.
-* `not_separableSpace`: uncountably many pairwise disjoint nonempty open subtrees obstruct
-  separability.
-* `not_baireSpace`: the countable union of closed nowhere-dense depth levels `{x | depth x ≤ d}`
-  covers the space.
-* `not_homogeneousSpace_of_isolated`: whenever `B` has an isolated point `b`, `base b` is not the
-  limit of any injective sequence, whereas depth-1 children admit injective convergent sequences.
-
-Instantiates these across six ZFC separation/paracompactness strata: `Corkscrew` ($T_3$),
+The six ZFC examples are `Corkscrew` ($T_3$),
 `DeletedPlank` ($T_{3\frac12}$), `OrdinalSeed` ($T_4 \land \neg\mathrm{Para}$),
 `Plank` ($T_4 \land \mathrm{Para}$), `BingH` ($T_6 \land \neg\mathrm{Para}$), and
 `Point` ($T_6 \land \mathrm{Para}$).
 
 This file was written by Antigravity (Google's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+David R. MacIver, who reviews it and is responsible for it. The shared bounds were
+factored out by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -41,321 +31,9 @@ open TopologyByExample.UltrafilterCorkscrew
 
 namespace TopologyByExample.BiconnectedBridgeTree
 
-/-! ### Auxiliary facts on `BiconnectedBridge.Ord` -/
-
-/-- A fixed ordinary bridge point: the foot `p` on row `0`. -/
-def ordZero : BiconnectedBridge.Ord :=
-  ⟨slice 0 p,
-    fun h ↦ UltrafilterNat.ofNat_ne_infty 0
-      (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.2) h),
-    fun _ h ↦ p_ne_q (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)⟩
-
-/-- `BiconnectedBridge.Ord` is uncountable (it contains all irrational heights over a non-endpoint
-of the Cantor set on row `0`). -/
-theorem not_countable_ord : ¬ Countable BiconnectedBridge.Ord := by
-  intro hcnt
-  obtain ⟨c, hcC, hcE, _⟩ := KnasterKuratowski.exists_not_mem_endpoints zero_mem_cantorSet one_pos
-  -- Every irrational t ∈ (0, 1/2) yields a distinct point of `BiconnectedBridge.Ord` on row 0.
-  let S : Set ℝ := {t : ℝ | t ∈ Set.Ioo (0 : ℝ) (1 / 2) ∧ t ∉ Set.range ((↑) : ℚ → ℝ)}
-  let g : S → BiconnectedBridge.Ord := fun ⟨t, ht01, htir⟩ ↦
-    let z : Z := ⟨(c, t), hcC, ⟨ht01.1.le, ht01.2⟩, iff_of_false hcE htir⟩
-    ⟨slice 0 z,
-      fun h ↦ UltrafilterNat.ofNat_ne_infty 0
-        (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.2) h),
-      fun _ h ↦ by
-        have hzq : z = q := congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h
-        have htq : t = 1 / 4 := congrArg (fun w : Z ↦ w.val.2) hzq
-        exact htir ⟨(1 / 4 : ℚ), by push_cast; exact htq.symm⟩⟩
-  have hg_inj : Function.Injective g := by
-    rintro ⟨t₁, _⟩ ⟨t₂, _⟩ h
-    apply Subtype.ext
-    have h1 := congrArg (fun r : BiconnectedBridge.Ord ↦ r.val.val.1.val.2) h
-    exact h1
-  have hS_cnt : S.Countable := hg_inj.countable.to_set
-  have hIoo_sub : Set.Ioo (0 : ℝ) (1 / 2) ⊆ S ∪ Set.range ((↑) : ℚ → ℝ) := fun t ht ↦ by
-    by_cases hq : t ∈ Set.range ((↑) : ℚ → ℝ)
-    · exact Or.inr hq
-    · exact Or.inl ⟨ht, hq⟩
-  have hIoo_cnt : (Set.Ioo (0 : ℝ) (1 / 2)).Countable :=
-    (hS_cnt.union (Set.countable_range _)).mono hIoo_sub
-  have hcard : Cardinal.mk (Set.Ioo (0 : ℝ) (1 / 2)) ≤ Cardinal.aleph0 :=
-    Cardinal.mk_le_aleph0_iff.mpr hIoo_cnt.to_subtype
-  rw [Cardinal.mk_Ioo_real (by norm_num : (0 : ℝ) < 1 / 2)] at hcard
-  exact not_le_of_gt Cardinal.aleph0_lt_continuum hcard
-
-/-! ### Generic properties of `BiconnectedBridgeTree B` -/
-
 section Generic
 
 variable {B : Type*} [TopologicalSpace B]
-
-/-- Over a totally disconnected seed, `BiconnectedBridgeTree B` has a countable dispersion set
-(namely the countable set of global apexes `range apex`). -/
-theorem hasCountableDispersionSet [TotallyDisconnectedSpace B] :
-    HasCountableDispersionSet (BiconnectedBridgeTree B) := by
-  refine ⟨Set.range apex, Set.countable_range apex, ?_⟩
-  have h := isTotallyDisconnected_compl_apex (B := B) (D := Set.univ) Filter.univ_mem
-  simpa only [Set.image_univ] using h
-
-/-- `BiconnectedBridgeTree B` is not Lindelöf: `{child (child (apex 0) r) ordZero | r : Ord}` is
-an uncountable closed discrete subset. -/
-theorem not_lindelofSpace : ¬ LindelofSpace (BiconnectedBridgeTree B) := by
-  intro hlind
-  let f : BiconnectedBridge.Ord → BiconnectedBridgeTree B :=
-    fun r ↦ child (child (apex 0) r) ordZero
-  have hf_inj : Function.Injective f := by
-    intro r₁ r₂ h
-    cases h
-    rfl
-  have hclosed_sub : ∀ s : Set BiconnectedBridge.Ord, IsClosed (f '' s) := by
-    intro s
-    rw [isClosed_iff]
-    refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' (f '' s) = ∅ := by
-        ext b
-        simp only [mem_preimage, mem_image, reduceCtorEq, and_false, exists_false,
-            mem_empty_iff_false, f]
-      rw [this]
-      exact isClosed_empty
-    · have hfin : (copy w ⁻¹' (f '' s)).Finite := by
-        refine ((Set.finite_singleton BiconnectedBridge.neg).union
-          (Set.finite_singleton ordZero.val)).subset ?_
-        intro x hx
-        rw [mem_copy_preimage] at hx
-        rcases hx with ⟨rfl, _⟩ | ⟨n, _, ⟨r, _, hr⟩⟩ | ⟨p, rfl, ⟨r, _, hr⟩⟩
-        · exact Or.inl rfl
-        · cases hr
-        · cases hr
-          exact Or.inr rfl
-      exact hfin.isClosed
-  -- Cover the space by the open complements of `f '' {r}ᶜ` (each containing at most one `f r`),
-  -- plus `(range f)ᶜ`.
-  have hrange_closed : IsClosed (Set.range f) := by
-    simpa only [Set.image_univ] using hclosed_sub Set.univ
-  have hcov : Set.univ ⊆ (Set.range f)ᶜ ∪ ⋃ r : BiconnectedBridge.Ord, (f '' {r}ᶜ)ᶜ := by
-    intro x _
-    by_cases hx : x ∈ Set.range f
-    · obtain ⟨r, rfl⟩ := hx
-      right
-      refine Set.mem_iUnion.mpr ⟨r, ?_⟩
-      rintro ⟨r', hr', heq⟩
-      exact hr' (hf_inj heq)
-    · exact Or.inl hx
-  let U : Option BiconnectedBridge.Ord → Set (BiconnectedBridgeTree B)
-    | none => (Set.range f)ᶜ
-    | some r => (f '' {r}ᶜ)ᶜ
-  have hU_open : ∀ i, IsOpen (U i)
-    | none => hrange_closed.isOpen_compl
-    | some r => (hclosed_sub {r}ᶜ).isOpen_compl
-  have hU_cov : Set.univ ⊆ ⋃ i, U i := by
-    intro x hx
-    rcases hcov hx with h0 | h1
-    · exact Set.mem_iUnion.mpr ⟨none, h0⟩
-    · obtain ⟨r, hr⟩ := Set.mem_iUnion.mp h1
-      exact Set.mem_iUnion.mpr ⟨some r, hr⟩
-  obtain ⟨t, ht_cnt, ht_cov⟩ :=
-    (isLindelof_univ (X := BiconnectedBridgeTree B)).elim_countable_subcover U hU_open hU_cov
-  -- Every `r : Ord` must have `some r ∈ t` since `f r` belongs to no other `U i`.
-  have hsub_t :
-      Set.range (Option.some : BiconnectedBridge.Ord → Option BiconnectedBridge.Ord) ⊆ t := by
-    rintro _ ⟨r, rfl⟩
-    obtain ⟨i, hit, hfr⟩ := Set.mem_iUnion₂.mp (ht_cov (Set.mem_univ (f r)))
-    cases i with
-    | none => exact (hfr ⟨r, rfl⟩).elim
-    | some r' =>
-      have hrr' : r = r' := by
-        by_contra hne
-        exact hfr ⟨r, hne, rfl⟩
-      rwa [← hrr'] at hit
-  have hcnt_univ : (Set.univ : Set BiconnectedBridge.Ord).Countable := by
-    have hpre := (ht_cnt.mono hsub_t).preimage (Option.some_injective BiconnectedBridge.Ord)
-    simpa only [Set.preimage_range] using hpre
-  exact not_countable_ord (Set.countable_univ_iff.mp hcnt_univ)
-
-/-- Predicate saying `x` is a descendant of `child (apex 0) r` whose first step below
-`child (apex 0) r` lies in `row 0 \ {topPt 0}`. -/
-private def inOpenBranch (r : BiconnectedBridge.Ord) : BiconnectedBridgeTree B → Prop
-  | .apex _ => False
-  | .base _ => False
-  | .child w p =>
-      (w = child (apex 0) r ∧ p.val ∈ row 0) ∨ inOpenBranch r w
-
-private theorem isOpen_inOpenBranch (r : BiconnectedBridge.Ord) :
-    IsOpen {x : BiconnectedBridgeTree B | inOpenBranch r x} := by
-  rw [isOpen_iff]
-  refine ⟨?_, fun w ↦ ?_⟩
-  · have : base ⁻¹' {x : BiconnectedBridgeTree B | inOpenBranch r x} = ∅ := by
-      ext b; simp only [preimage_ofPred_eq, inOpenBranch, ofPred_false, mem_empty_iff_false]
-    rw [this]
-    exact isOpen_empty
-  · by_cases hw_in : inOpenBranch r w
-    · have heq : copy w ⁻¹' {x : BiconnectedBridgeTree B | inOpenBranch r x} =
-          (Set.range topPt)ᶜ := by
-        ext y
-        rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_in, mem_compl_iff, mem_range,
-            topPt_ne_neg, exists_const, not_false_eq_true]
-        · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inOpenBranch, mem_compl_iff,
-            mem_range, exists_apply_eq_apply, not_true_eq_false]
-        · simp only [mem_preimage, mem_ofPred_eq, copy_ord, mem_compl_iff, mem_range]
-          exact iff_of_true (Or.inr hw_in) fun ⟨n, hn⟩ ↦ p.property.2 n hn.symm
-      rw [heq]
-      have hcl : IsClosed (Set.range topPt) := by
-        simpa only [Set.image_univ] using isClosed_topPts Set.univ
-      exact hcl.isOpen_compl
-    · by_cases hw_eq : w = child (apex 0) r
-      · subst hw_eq
-        have heq : copy (child (apex 0) r) ⁻¹'
-            {x : BiconnectedBridgeTree B | inOpenBranch r x} = row 0 \ {topPt 0} := by
-          ext y
-          rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_in, Set.mem_sdiff,
-              neg_notMem_row, mem_singleton_iff, false_and]
-          · simp only [mem_preimage, mem_ofPred_eq, copy_topPt, inOpenBranch, Set.mem_sdiff,
-              topPt_mem_row, mem_singleton_iff, false_iff, not_and, not_not]
-            rintro rfl
-            rfl
-          · simp only [mem_preimage, mem_ofPred_eq, copy_ord, Set.mem_sdiff, mem_singleton_iff]
-            change (child (apex 0) r = child (apex 0) r ∧ p.val ∈ row 0) ∨
-                inOpenBranch r (child (apex 0) r) ↔ p.val ∈ row 0 ∧ p.val ≠ topPt 0
-            simp only [true_and, hw_in, or_false]
-            exact ⟨fun h ↦ ⟨h, p.property.2 0⟩, fun h ↦ h.1⟩
-        rw [heq]
-        exact (isClopen_row 0).isOpen.sdiff isClosed_singleton
-      · have heq : copy w ⁻¹' {x : BiconnectedBridgeTree B | inOpenBranch r x} = ∅ := by
-          ext y
-          rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw_in, mem_empty_iff_false]
-          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, inOpenBranch,
-              mem_empty_iff_false]
-          · simp only [preimage_ofPred_eq, ne_eq, mem_ofPred_eq, copy_ord, inOpenBranch, hw_eq,
-              false_and, hw_in, or_self, mem_empty_iff_false]
-        rw [heq]
-        exact isOpen_empty
-
-omit [TopologicalSpace B] in
-private theorem inOpenBranch_disjoint {r₁ r₂ : BiconnectedBridge.Ord} (hne : r₁ ≠ r₂) :
-    Disjoint {x : BiconnectedBridgeTree B | inOpenBranch r₁ x}
-      {x : BiconnectedBridgeTree B | inOpenBranch r₂ x} := by
-  rw [Set.disjoint_left]
-  intro x h1 h2
-  induction x with
-  | apex _ => exact h1
-  | base _ => exact h1
-  | child w p ih =>
-    rcases h1 with ⟨rfl, _⟩ | h1'
-    · rcases h2 with ⟨heq, _⟩ | h2'
-      · cases heq; exact hne rfl
-      · exact h2'.elim (by rintro ⟨h, _⟩; cases h) (by simp [inOpenBranch])
-    · rcases h2 with ⟨rfl, _⟩ | h2'
-      · exact h1'.elim (by rintro ⟨h, _⟩; cases h) (by simp [inOpenBranch])
-      · exact ih h1' h2'
-
-/-- `BiconnectedBridgeTree B` is not separable: it contains uncountably many pairwise disjoint
-nonempty open subtrees. -/
-theorem not_separableSpace : ¬ SeparableSpace (BiconnectedBridgeTree B) := by
-  intro hsep
-  obtain ⟨D, hD_cnt, hD_dense⟩ := exists_countable_dense (BiconnectedBridgeTree B)
-  have hpick : ∀ r : BiconnectedBridge.Ord,
-      ∃ d ∈ D, inOpenBranch r d := fun r ↦
-    dense_iff_inter_open.mp hD_dense {x | inOpenBranch r x} (isOpen_inOpenBranch r)
-      ⟨child (child (apex 0) r) ordZero, Or.inl ⟨rfl, rfl⟩⟩ |>.elim fun d ⟨hd1, hd2⟩ ↦
-        ⟨d, hd2, hd1⟩
-  let g : BiconnectedBridge.Ord → D := fun r ↦ ⟨(hpick r).choose, (hpick r).choose_spec.1⟩
-  have hg_inj : Function.Injective g := by
-    intro r₁ r₂ h
-    by_contra hne
-    have h1 : inOpenBranch r₁ (g r₁).val := (hpick r₁).choose_spec.2
-    have h2 : inOpenBranch r₂ (g r₁).val := by
-      have hval : (g r₁).val = (g r₂).val := congrArg Subtype.val h
-      rw [hval]
-      exact (hpick r₂).choose_spec.2
-    exact Set.disjoint_left.mp (inOpenBranch_disjoint (B := B) hne) h1 h2
-  have : Countable D := hD_cnt.to_subtype
-  exact not_countable_ord hg_inj.countable
-
-/-- `BiconnectedBridgeTree B` is not Baire: it is covered by the countable family of closed
-nowhere-dense depth levels `{x | depth x ≤ d}`. -/
-theorem not_baireSpace : ¬ BaireSpace (BiconnectedBridgeTree B) := by
-  intro hbaire
-  let F (d : ℕ) : Set (BiconnectedBridgeTree B) := {x | depth x ≤ d}
-  have hF_closed : ∀ d, IsClosed (F d) := by
-    intro d
-    rw [isClosed_iff]
-    refine ⟨?_, fun w ↦ ?_⟩
-    · have : base ⁻¹' F d = Set.univ := by ext b; simp only [preimage_ofPred_eq, depth, zero_le,
-        ofPred_true, mem_univ, F]
-      rw [this]
-      exact isClosed_univ
-    · by_cases hw : depth w < d
-      · have : copy w ⁻¹' F d = Set.univ := by
-          ext y
-          rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_neg, hw.le, mem_univ, F]
-          · simp only [preimage_ofPred_eq, mem_ofPred_eq, copy_topPt, depth, zero_le, mem_univ, F]
-          · simp [F, copy_ord, depth]; omega
-        rw [this]
-        exact isClosed_univ
-      · apply isClosed_of_subset_ports
-        intro y hy
-        rcases bridge_cases y with rfl | ⟨n, rfl⟩ | ⟨p, rfl⟩
-        · exact mem_insert _ _
-        · exact mem_insert_of_mem _ (mem_range_self n)
-        · simp only [mem_preimage, mem_ofPred_eq, F, copy_ord, depth] at hy
-          omega
-  have hF_empty_int : ∀ d, interior (F d) = ∅ := by
-    intro d
-    by_contra hne
-    obtain ⟨w₀, hw₀⟩ := Set.ne_empty_iff_nonempty.mp hne
-    -- Starting from any point in an open set U = interior (F d), we can step to a child in U!
-    have hstep : ∀ w ∈ interior (F d), ∃ p : BiconnectedBridge.Ord, child w p ∈ interior (F d) := by
-      intro w hw
-      have hopen_pre : IsOpen (copy w ⁻¹' interior (F d)) :=
-        isOpen_interior.preimage (continuous_copy w)
-      have hneg_pre : neg ∈ copy w ⁻¹' interior (F d) := by
-        simpa only [mem_preimage, copy_neg] using hw
-      have htrace := UltrafilterNat.isOpen_iff.mp (hopen_pre.preimage continuous_spine) hneg_pre
-      obtain ⟨n, hn⟩ := freeU.nonempty_of_mem htrace
-      let p₀ : BiconnectedBridge.Ord :=
-        ⟨slice n p,
-          fun h ↦ UltrafilterNat.ofNat_ne_infty n
-            (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.2) h),
-          fun _ h ↦ p_ne_q (congrArg (fun x : BiconnectedBridge.Space ↦ x.val.1) h)⟩
-      refine ⟨p₀, ?_⟩
-      rw [← copy_ord w p₀]
-      exact hn
-    have hclimb : ∀ k : ℕ, ∃ w ∈ interior (F d), depth w₀ + k ≤ depth w := by
-      intro k
-      induction k with
-      | zero => exact ⟨w₀, hw₀, by omega⟩
-      | succ k ih =>
-        obtain ⟨w, hw, hdw⟩ := ih
-        obtain ⟨p, hp⟩ := hstep w hw
-        exact ⟨child w p, hp, by simp [depth]; omega⟩
-    obtain ⟨w, hw, hdw⟩ := hclimb (d + 1)
-    have hle : depth w ≤ d := interior_subset hw
-    omega
-  have hdense : ∀ d, Dense (F d)ᶜ := fun d ↦ by
-    rw [dense_iff_inter_open]
-    intro U hU hUne
-    by_contra hdisj
-    have hsub : U ⊆ F d := fun x hx ↦ by
-      by_contra hnot
-      exact hdisj ⟨x, hx, hnot⟩
-    have hsub_int : U ⊆ interior (F d) := interior_maximal hsub hU
-    rw [hF_empty_int d] at hsub_int
-    obtain ⟨x, hx⟩ := hUne
-    exact hsub_int hx
-  have hcov : (⋂ d, (F d)ᶜ) = ∅ := by
-    ext x
-    simp only [mem_iInter, mem_compl_iff, mem_ofPred_eq, mem_empty_iff_false, iff_false, not_forall,
-      not_not, F]
-    exact ⟨depth x, le_rfl⟩
-  have hdense_inter : Dense (⋂ d, (F d)ᶜ) :=
-    BaireSpace.baire_property (fun d ↦ (F d)ᶜ) (fun d ↦ (hF_closed d).isOpen_compl) hdense
-  rw [hcov] at hdense_inter
-  exact dense_iff_inter_open.mp hdense_inter Set.univ isOpen_univ ⟨apex 0, trivial⟩ |>.elim
-    fun _ h ↦ h.2
 
 /-- Descendant tube below `base b` whose depth-1 step lies in `lower D`. -/
 private def openTube (b : B) (D : Set ℕ) : BiconnectedBridgeTree B → Prop
@@ -645,8 +323,6 @@ private theorem isOpen_singleton_plankZero :
   rw [← Set.singleton_prod_singleton]
   exact h1.prod h2
 
-attribute [local instance 100] OnePointTransfers.totallySeparatedSpace
-
 namespace Corkscrew
 
 /-- The bridge tree over the Tychonoff corkscrew is not first-countable. -/
@@ -660,11 +336,6 @@ theorem not_separableSpace : ¬ SeparableSpace Corkscrew :=
 /-- The bridge tree over the Tychonoff corkscrew is not Baire. -/
 theorem not_baireSpace : ¬ BaireSpace Corkscrew :=
   BiconnectedBridgeTree.not_baireSpace
-
-/-- The bridge tree over the Tychonoff corkscrew has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet Corkscrew := by
-  let : ScatteredSpace TychonoffCorkscrew.Space := TychonoffCorkscrew.scatteredSpace
-  exact BiconnectedBridgeTree.hasCountableDispersionSet
 
 /-- The bridge tree over the Tychonoff corkscrew is not homogeneous. -/
 theorem not_homogeneousSpace : ¬ HomogeneousSpace Corkscrew := by
@@ -686,10 +357,6 @@ theorem not_separableSpace : ¬ SeparableSpace DeletedPlank :=
 /-- The bridge tree over the deleted Tychonoff plank is not Baire. -/
 theorem not_baireSpace : ¬ BaireSpace DeletedPlank :=
   BiconnectedBridgeTree.not_baireSpace
-
-/-- The bridge tree over the deleted Tychonoff plank has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet DeletedPlank :=
-  BiconnectedBridgeTree.hasCountableDispersionSet
 
 /-- The bridge tree over the deleted Tychonoff plank is not homogeneous. -/
 theorem not_homogeneousSpace : ¬ HomogeneousSpace DeletedPlank := by
@@ -722,10 +389,6 @@ theorem not_separableSpace : ¬ SeparableSpace OrdinalSeed :=
 theorem not_baireSpace : ¬ BaireSpace OrdinalSeed :=
   BiconnectedBridgeTree.not_baireSpace
 
-/-- The bridge tree over `ω₁` has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet OrdinalSeed :=
-  BiconnectedBridgeTree.hasCountableDispersionSet
-
 /-- The bridge tree over `ω₁` is not homogeneous. -/
 theorem not_homogeneousSpace : ¬ HomogeneousSpace OrdinalSeed :=
   BiconnectedBridgeTree.not_homogeneousSpace_of_isolated ⊥ isOpen_singleton_zero_omegaOne
@@ -742,17 +405,9 @@ theorem not_firstCountableTopology : ¬ FirstCountableTopology Plank :=
 theorem not_separableSpace : ¬ SeparableSpace Plank :=
   BiconnectedBridgeTree.not_separableSpace
 
-/-- The bridge tree over the compact Tychonoff plank is not Lindelöf. -/
-theorem not_lindelofSpace : ¬ LindelofSpace Plank :=
-  BiconnectedBridgeTree.not_lindelofSpace
-
 /-- The bridge tree over the compact Tychonoff plank is not Baire. -/
 theorem not_baireSpace : ¬ BaireSpace Plank :=
   BiconnectedBridgeTree.not_baireSpace
-
-/-- The bridge tree over the compact Tychonoff plank has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet Plank :=
-  BiconnectedBridgeTree.hasCountableDispersionSet
 
 /-- The bridge tree over the compact Tychonoff plank is not homogeneous. -/
 theorem not_homogeneousSpace : ¬ HomogeneousSpace Plank :=
@@ -775,10 +430,6 @@ theorem not_separableSpace : ¬ SeparableSpace BingH :=
 theorem not_baireSpace : ¬ BaireSpace BingH :=
   BiconnectedBridgeTree.not_baireSpace
 
-/-- The bridge tree over Bing's Example H has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet BingH :=
-  BiconnectedBridgeTree.hasCountableDispersionSet
-
 /-- The bridge tree over Bing's Example H is not homogeneous. -/
 theorem not_homogeneousSpace : ¬ HomogeneousSpace BingH :=
   BiconnectedBridgeTree.not_homogeneousSpace_of_isolated
@@ -797,17 +448,9 @@ theorem not_firstCountableTopology : ¬ FirstCountableTopology Point :=
 theorem not_separableSpace : ¬ SeparableSpace Point :=
   BiconnectedBridgeTree.not_separableSpace
 
-/-- The bridge tree over a point is not Lindelöf. -/
-theorem not_lindelofSpace : ¬ LindelofSpace Point :=
-  BiconnectedBridgeTree.not_lindelofSpace
-
 /-- The bridge tree over a point is not Baire. -/
 theorem not_baireSpace : ¬ BaireSpace Point :=
   BiconnectedBridgeTree.not_baireSpace
-
-/-- The bridge tree over a point has a countable dispersion set. -/
-theorem hasCountableDispersionSet : HasCountableDispersionSet Point :=
-  BiconnectedBridgeTree.hasCountableDispersionSet
 
 /-- The bridge tree over a point is not homogeneous. -/
 theorem not_homogeneousSpace : ¬ HomogeneousSpace Point :=
