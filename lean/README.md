@@ -4096,6 +4096,13 @@ at a stage therefore has a basis of boxes on finitely many earlier coordinates.
 At a cover step in a linear order, a neighbourhood splits into a neighbourhood
 in the earlier coordinates and a condition on the one new coordinate.
 
+### Interpolation over concentric annuli
+
+[`Theorems/AnnulusMap.lean`](TopologyByExample/Theorems/AnnulusMap.lean)
+defines a function of a radius with a prescribed value on each of a sequence of
+shrinking closed annuli, using a given path across each gap between them. It is
+continuous at every radius larger than some inner radius.
+
 ### Simultaneous diamond guesses
 
 [`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)
