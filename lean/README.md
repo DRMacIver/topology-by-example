@@ -4084,6 +4084,11 @@ the initial coordinates of a second factor. For a well-founded order,
 `exists_extension_on` and `exists_extension` extend a given initial segment
 by solving equations whose right-hand sides depend only on earlier coordinates.
 
+[`ProductSplits.lean`](TopologyByExample/Theorems/ProductSplits.lean) treats
+the case where the new coordinate is free over one fiber. It proves that
+the partial stages are closed if each rule is continuous off that fiber,
+and that every earlier stage is the projection of each later stage.
+
 [`ProductBoxes.lean`](TopologyByExample/Theorems/ProductBoxes.lean) gives
 basic open neighborhoods below a stage and separates the last coordinate
 at a successor. [`ProductStageMetric.lean`](TopologyByExample/Theorems/ProductStageMetric.lean)

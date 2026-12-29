@@ -14,6 +14,7 @@ import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.AnnulusMap
 import TopologyByExample.Theorems.IrreducibleBetween
 import TopologyByExample.Theorems.ProductBoxes
+import TopologyByExample.Theorems.ProductSplits
 import TopologyByExample.Theorems.ProductStageMetric
 
 /-!
@@ -231,8 +232,7 @@ private theorem exists_stage_decode (D : ConnOstData)
 /-- The stage-`β` closed subset defined by partial splitting maps `F` below `α` (for `β ≤ α`). -/
 private def partialX {α : StageOrd} (F : ∀ β, β < α → Ambient → UnitI)
     (β : StageOrd) (hβα : β ≤ α) : Set Ambient :=
-  {x : Ambient | ∀ (γ : StageOrd) (hγ : γ < β),
-    Agree γ x infty ∨ x γ = F γ (lt_of_lt_of_le hγ hβα) x}
+  splitStage (fun i hi ↦ (infty, F i hi)) hβα
 
 /-- Invariant satisfied by the partial transfinite construction strictly below stage `α`. -/
 private structure ValidBefore {α : StageOrd}
@@ -251,65 +251,27 @@ private theorem infty_mem_partialX {α : StageOrd}
 
 private theorem satBelow_partialX {α : StageOrd}
     {F : ∀ β, β < α → Ambient → UnitI} (hV : ValidBefore F)
-    {β : StageOrd} (hβα : β ≤ α) : SatBelow β (partialX F β hβα) := by
-  intro x y hxy
-  simp only [partialX, mem_ofPred_eq]
-  refine forall₂_congr fun γ hγ ↦ ?_
-  have hxyγ : Agree γ x y := agree_mono hγ.le hxy
-  have h1 : Agree γ x infty ↔ Agree γ y infty :=
-    ⟨fun h ↦ agree_trans (agree_symm hxyγ) h, fun h ↦ agree_trans hxyγ h⟩
-  have h2 : x γ = F γ (lt_of_lt_of_le hγ hβα) x ↔ y γ = F γ (lt_of_lt_of_le hγ hβα) y := by
-    rw [hxy γ hγ, hV.g_sat γ (lt_of_lt_of_le hγ hβα) x y hxyγ]
-  exact or_congr h1 h2
+    {β : StageOrd} (hβα : β ≤ α) : SatBelow β (partialX F β hβα) :=
+  satBelow_splitStage (fun i hi ↦ (infty, F i hi)) hV.g_sat hβα
 
 private theorem isClosed_partialX {α : StageOrd}
     {F : ∀ β, β < α → Ambient → UnitI} (hV : ValidBefore F)
-    {β : StageOrd} (hβα : β ≤ α) : IsClosed (partialX F β hβα) := by
-  have hEq : partialX F β hβα =
-      ⋂ γ : Iio β, {x : Ambient |
-        Agree γ.val x infty ∨ x γ.val = F γ.val (lt_of_lt_of_le γ.property hβα) x} := by
-    ext x
-    simp only [partialX, mem_ofPred_eq, iInter_coe_set, mem_Iio, mem_iInter]
-  rw [hEq]
-  refine isClosed_iInter fun γ ↦ ?_
-  rw [← isOpen_compl_iff, isOpen_iff_forall_mem_open]
-  intro x hx
-  simp only [mem_compl_iff, mem_ofPred_eq, not_or] at hx
-  obtain ⟨hnotAg, hne⟩ := hx
-  have hcont := hV.g_cont γ.val (lt_of_lt_of_le γ.property hβα) x hnotAg
-  obtain ⟨V₁, V₂, hV₁o, hV₂o, hxV₁, hgV₂, hdisj⟩ := t2_separation hne
-  obtain ⟨U, hUsub, hUo, hxU⟩ := mem_nhds_iff.1 (hcont.preimage_mem_nhds (hV₂o.mem_nhds hgV₂))
-  let W' : Set Ambient :=
-    U ∩ {y : Ambient | ¬ Agree γ.val y infty} ∩ (fun y : Ambient ↦ y γ.val) ⁻¹' V₁
-  refine ⟨W', ?_, ?_, ?_⟩
-  · intro y ⟨⟨hyU, hyNot⟩, hyV₁⟩
-    simp only [mem_compl_iff, mem_ofPred_eq, not_or]
-    refine ⟨hyNot, fun hEqy ↦ disjoint_left.1 hdisj hyV₁ ?_⟩
-    change y γ.val ∈ V₂
-    rw [hEqy]
-    exact hUsub hyU
-  · exact (hUo.inter (isClosed_agree γ.val infty).isOpen_compl).inter
-      (hV₁o.preimage (continuous_apply γ.val))
-  · exact ⟨⟨hxU, hnotAg⟩, hxV₁⟩
+    {β : StageOrd} (hβα : β ≤ α) : IsClosed (partialX F β hβα) :=
+  isClosed_splitStage (fun i hi ↦ (infty, F i hi)) hV.g_cont hβα
 
 private theorem partialX_anti {α : StageOrd}
     {F : ∀ β, β < α → Ambient → UnitI}
     {δ β : StageOrd} (hδβ : δ ≤ β) (hβα : β ≤ α) :
     partialX F β hβα ⊆ partialX F δ (hδβ.trans hβα) :=
-  fun _ hx γ hγ ↦ hx γ (lt_of_lt_of_le hγ hδβ)
+  splitStage_anti (fun i hi ↦ (infty, F i hi)) hδβ hβα
 
 /-- Every point of `partialX F δ` lifts to a point of `partialX F β` agreeing below `δ`. -/
 private theorem partialX_surj {α : StageOrd}
     {F : ∀ β, β < α → Ambient → UnitI} (hV : ValidBefore F)
     {δ β : StageOrd} (hδβ : δ ≤ β) (hβα : β ≤ α) {y : Ambient}
     (hy : y ∈ partialX F δ (hδβ.trans hβα)) :
-    ∃ x ∈ partialX F β hβα, Agree δ x y := by
-  obtain ⟨x, hxy, hx⟩ :=
-    exists_extension_on δ y (P := fun γ ↦ γ < α) F hV.g_sat
-  refine ⟨x, fun γ hγ ↦ ?_, hxy⟩
-  rcases lt_or_ge γ δ with h | h
-  · exact (satBelow_partialX hV (hδβ.trans hβα) hxy).mpr hy γ h
-  · exact Or.inr (hx γ (hγ.trans_le hβα) h)
+    ∃ x ∈ partialX F β hβα, Agree δ x y :=
+  exists_mem_splitStage (fun i hi ↦ (infty, F i hi)) hV.g_sat hδβ hβα hy
 
 /-- For every `δ < β ≤ α`, every `SatBelow β` open neighbourhood of `∞` contains a point of
 `partialX F β` lying in the `δ`-fibre of `∞` but outside the `β`-fibre of `∞`. -/
