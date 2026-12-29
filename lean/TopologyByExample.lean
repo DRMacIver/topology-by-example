@@ -3967,6 +3967,12 @@ public import TopologyByExample.Spaces.BairePairTips
 public import TopologyByExample.Spaces.RationalTips
 public import TopologyByExample.Spaces.DoubledFenceEdges
 public import TopologyByExample.Spaces.KhalimskyEnds
+public import TopologyByExample.Spaces.LabelledLevels
+public import TopologyByExample.Spaces.SharedTailBridges
+public import TopologyByExample.Spaces.RowTailBridges
+public import TopologyByExample.Spaces.WideTailBridges
+public import TopologyByExample.Spaces.CappedTrees
+public import TopologyByExample.Spaces.CappedTreeSequences
 public import TopologyByExample.Spaces.BaloghValues
 public import TopologyByExample.Spaces.BernsteinSet
 public import TopologyByExample.Spaces.BipartiteChain
