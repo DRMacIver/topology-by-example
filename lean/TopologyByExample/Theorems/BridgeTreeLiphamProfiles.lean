@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.BiconnectedBridgeParacompactProfiles
+import TopologyByExample.Theorems.OnePointTransfers
 
 /-!
 # Lipham-space profile theorems for ultrafilter bridge trees
@@ -644,14 +645,7 @@ private theorem isOpen_singleton_plankZero :
   rw [← Set.singleton_prod_singleton]
   exact h1.prod h2
 
-private instance : TotallyDisconnectedSpace (OnePoint OmegaOne × OnePoint ℕ) := by
-  let : TotallySeparatedSpace (OnePoint OmegaOne) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop OmegaOne)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  let : TotallySeparatedSpace (OnePoint ℕ) :=
-    (Homeomorph.totallySeparatedSpace_iff (onePointHomeomorphWithTop ℕ)).2
-      totallySeparatedSpace_of_wellFoundedLT
-  infer_instance
+attribute [local instance 100] OnePointTransfers.totallySeparatedSpace
 
 namespace Corkscrew
 
