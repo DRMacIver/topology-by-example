@@ -83432,8 +83432,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 29(ii), p. 395",
-      "axioms_or_forcing_note": "ZFC open; cardinality-restricted version of Question 29(i).",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Refuted in ZFC with a countable group.",
+      "status_notes": "No in ZFC. Even a countable precompact sequentially complete abelian group can fail to embed as a closed subgroup of a product of countably compact abelian groups.",
       "rank": 2834,
       "id": "TBE-OP-2834"
     },
