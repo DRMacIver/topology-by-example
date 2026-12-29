@@ -11,6 +11,7 @@ public import TopologyByExample.Theorems.PolishSpacesClassic1
 public import TopologyByExample.Theorems.PolishSpacesDimDecomp
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.PuncturedProducts
+import TopologyByExample.Theorems.PuncturedPi
 
 /-!
 # Rigid dendrite attachments and landmark rigid Polish spaces
@@ -4079,75 +4080,6 @@ private theorem hilbertCubeDenseSeq_dense : Dense (range hilbertCubeDenseSeq) :=
   rw [hval]
   simpa only [hiF', ↓reduceDIte] using hf ⟨i, hiN⟩
 
-/-- Every point-complement of the Hilbert cube `ℕ → I` is connected. -/
-private theorem isPreconnected_compl_hilbertCube (p : ℕ → I) :
-    IsPreconnected ({p}ᶜ : Set (ℕ → I)) := by
-  let c : ℕ → I := fun i ↦ if p i = 0 then 1 else 0
-  have hc : ∀ i, c i ≠ p i := fun i ↦ by
-    dsimp [c]; split_ifs with h <;> [exact h ▸ one_ne_zero; exact Ne.symm h]
-  have hc_mem : c ∈ ({p}ᶜ : Set (ℕ → I)) := fun h ↦ hc 0 (congrFun h 0)
-  have hseg : ∀ (a b : I), Continuous (fun t : I ↦
-      (⟨(1 - (t : ℝ)) * (a : ℝ) + (t : ℝ) * (b : ℝ),
-        by nlinarith [t.property.1, t.property.2, a.property.1, b.property.1],
-        by nlinarith [t.property.1, t.property.2, a.property.2, b.property.2]⟩ : I)) :=
-    fun _ _ ↦ Continuous.subtype_mk (by fun_prop) _
-  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 hc_mem) ?_
-  intro q hq
-  have hex : ∃ j : ℕ, q j ≠ p j := by
-    by_contra hall; push Not at hall; exact hq (funext hall)
-  obtain ⟨j, hj⟩ := hex
-  let mid : ℕ → I := Function.update c j (q j)
-  let γ1 : Path q mid :=
-    { toFun := fun t i ↦ if i = j then q j else
-        ⟨(1 - (t : ℝ)) * (q i : ℝ) + (t : ℝ) * (c i : ℝ),
-          by nlinarith [t.property.1, t.property.2, (q i).property.1, (c i).property.1],
-          by nlinarith [t.property.1, t.property.2, (q i).property.2, (c i).property.2]⟩
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-        · simp only [hi, ↓reduceIte]; exact hseg (q i) (c i)
-      source' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte]
-        · simp only [hi, ↓reduceIte]; apply Subtype.ext; simp only [Icc.coe_zero, sub_zero,
-            one_mul, zero_mul, add_zero]
-      target' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, update_self, mid]
-        · simp only [hi, ↓reduceIte, mid, Function.update_of_ne hi]; apply Subtype.ext; simp }
-  let γ2 : Path mid c :=
-    { toFun := fun t i ↦ if i = j then
-        ⟨(1 - (t : ℝ)) * (q j : ℝ) + (t : ℝ) * (c j : ℝ),
-          by nlinarith [t.property.1, t.property.2, (q j).property.1, (c j).property.1],
-          by nlinarith [t.property.1, t.property.2, (q j).property.2, (c j).property.2]⟩
-        else c i
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; exact hseg (q j) (c j)
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-      source' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, mid, Function.update_self]; apply Subtype.ext; simp
-        · simp only [hi, ↓reduceIte, ne_eq, not_false_eq_true, update_of_ne, mid]
-      target' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte]; apply Subtype.ext; simp only [Icc.coe_one, sub_self,
-            zero_mul, one_mul, zero_add]
-        · simp only [hi, ↓reduceIte] }
-  have hγ1_j : ∀ s : I, γ1 s j = q j := fun s ↦ by
-    change (if j = j then q j else _) = q j; simp only [↓reduceIte]
-  have hγ2_j1 : ∀ s : I, γ2 s (j + 1) = c (j + 1) := fun s ↦ by
-    change (if j + 1 = j then _ else c (j + 1)) = c (j + 1); simp only [Nat.add_eq_left,
-        one_ne_zero, ↓reduceIte]
-  refine ⟨c, rfl, γ1.trans γ2, ?_⟩
-  rintro _ ⟨t, rfl⟩ heq
-  rw [mem_singleton_iff] at heq
-  simp only [Path.trans_apply] at heq
-  split_ifs at heq
-  · exact hj ((hγ1_j _).symm.trans (congrFun heq j))
-  · exact hc (j + 1) ((hγ2_j1 _).symm.trans (congrFun heq (j + 1)))
-
 /-- An injective enumeration of a dense set of nonzero real numbers `± (q + dyadic s)`. -/
 def realNonzero (m : ℕ) : ℝ :=
   let p := Nat.unpair m
@@ -4324,55 +4256,6 @@ private theorem realPowerDenseSeq_dense : Dense (range realPowerDenseSeq) := by
     exact congrArg realNonzero (List.getElem_ofFn (f := f) (i := i) hltL)
   rw [hval]
   simpa only [hiF', ↓reduceDIte] using hf ⟨i, hiN⟩
-
-/-- Every point-complement of `ℕ → ℝ` is connected. -/
-private theorem isPreconnected_compl_realPower (p : ℕ → ℝ) :
-    IsPreconnected ({p}ᶜ : Set (ℕ → ℝ)) := by
-  let c : ℕ → ℝ := fun i ↦ p i + 1
-  have hc : ∀ i, c i ≠ p i := fun i h ↦ by dsimp only [c] at h; linarith
-  have hc_mem : c ∈ ({p}ᶜ : Set (ℕ → ℝ)) := fun h ↦ hc 0 (congrFun h 0)
-  refine RigidAttachment.isPreconnected_of_paths_to_set isPreconnected_singleton
-    (singleton_subset_iff.2 hc_mem) ?_
-  intro q hq
-  have hex : ∃ j : ℕ, q j ≠ p j := by
-    by_contra hall; push Not at hall; exact hq (funext hall)
-  obtain ⟨j, hj⟩ := hex
-  let mid : ℕ → ℝ := Function.update c j (q j)
-  let γ1 : Path q mid :=
-    { toFun := fun t i ↦ if i = j then q j else (1 - (t : ℝ)) * q i + (t : ℝ) * c i
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-        · simp only [hi, ↓reduceIte]; fun_prop
-      source' := funext fun i ↦ by by_cases hi : i = j <;> simp [hi]
-      target' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, update_self, mid]
-        · simp [hi, mid] }
-  let γ2 : Path mid c :=
-    { toFun := fun t i ↦ if i = j then (1 - (t : ℝ)) * q j + (t : ℝ) * c j else c i
-      continuous_toFun := continuous_pi fun i ↦ by
-        by_cases hi : i = j
-        · simp only [hi, ↓reduceIte]; fun_prop
-        · simp only [hi, ↓reduceIte]; exact continuous_const
-      source' := funext fun i ↦ by
-        by_cases hi : i = j
-        · subst hi; simp only [↓reduceIte, Icc.coe_zero, sub_zero, one_mul, zero_mul, add_zero,
-            update_self, mid]
-        · simp only [hi, ↓reduceIte, ne_eq, not_false_eq_true, update_of_ne, mid]
-      target' := funext fun i ↦ by by_cases hi : i = j <;> simp [hi] }
-  have hγ1_j : ∀ s : I, γ1 s j = q j := fun s ↦ by
-    change (if j = j then q j else _) = q j; simp only [↓reduceIte]
-  have hγ2_j1 : ∀ s : I, γ2 s (j + 1) = c (j + 1) := fun s ↦ by
-    change (if j + 1 = j then _ else c (j + 1)) = c (j + 1); simp only [Nat.add_eq_left,
-        one_ne_zero, ↓reduceIte]
-  refine ⟨c, rfl, γ1.trans γ2, ?_⟩
-  rintro _ ⟨t, rfl⟩ heq
-  rw [mem_singleton_iff] at heq
-  simp only [Path.trans_apply] at heq
-  split_ifs at heq
-  · exact hj ((hγ1_j _).symm.trans (congrFun heq j))
-  · exact hc (j + 1) ((hγ2_j1 _).symm.trans (congrFun heq (j + 1)))
 
 /-- Compact product bound for covering dimension: `CoveringDimLe (I × I) 3`. -/
 private theorem coveringDimLe_unitInterval_sq : CoveringDimLe (I × I) 3 := by
@@ -4843,7 +4726,7 @@ theorem fixedPointProperty : FixedPointProperty RigidHilbertCube := by
 
 /-- `RigidHilbertCube` is rigid. -/
 theorem rigidSpace : RigidSpace RigidHilbertCube :=
-  RigidAttachment.rigidSpace isPreconnected_compl_hilbertCube hilbertCubeDenseSeq_injective
+  RigidAttachment.rigidSpace isPreconnected_compl_singleton_pi hilbertCubeDenseSeq_injective
     hilbertCubeDenseSeq_dense
 
 /-- `RigidHilbertCube` is not biconnected. -/
@@ -5058,7 +4941,7 @@ theorem not_fixedPointProperty : ¬FixedPointProperty RigidRealPower := by
 
 /-- `RigidRealPower` is rigid. -/
 theorem rigidSpace : RigidSpace RigidRealPower :=
-  RigidAttachment.rigidSpace isPreconnected_compl_realPower realPowerDenseSeq_injective
+  RigidAttachment.rigidSpace isPreconnected_compl_singleton_pi realPowerDenseSeq_injective
     realPowerDenseSeq_dense
 
 /-- `RigidRealPower` is not biconnected. -/

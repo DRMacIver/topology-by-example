@@ -24,6 +24,7 @@ public import TopologyByExample.Theorems.PolishSpacesOperators2
 public import TopologyByExample.Theorems.SparseTwin091
 public import TopologyByExample.Theorems.TinyBundle017
 import Mathlib.Tactic.TypeStar
+import TopologyByExample.Theorems.PuncturedPi
 
 /-!
 # Consolidated module `TopologyByExample.Theorems.Consolidated.Sweep29`
@@ -1678,49 +1679,8 @@ theorem hilbertCube_localBump : LocalBump (ℕ → I) := by
 
 /-- Removing a point from the Hilbert cube leaves a preconnected set. -/
 theorem hilbertCube_isPreconnected_compl_singleton (p : ℕ → I) :
-    IsPreconnected ({p}ᶜ : Set (ℕ → I)) := by
-  let ι := {kv : ℕ × I // kv.2 ≠ p kv.1}
-  let s : ι → Set (ℕ → I) := fun kv ↦ {z | z kv.val.1 = kv.val.2}
-  have hs : ∀ kv, IsPreconnected (s kv) := fun kv ↦ by
-    classical
-    have : s kv = Set.pi univ
-        (Function.update (fun _ : ℕ ↦ (univ : Set I)) kv.val.1 ({kv.val.2} : Set I)) := by
-      ext z
-      simp only [s, mem_ofPred_eq, mem_univ_pi]
-      constructor
-      · intro h i
-        by_cases hi : i = kv.val.1
-        · subst hi; simp only [ne_eq, Function.update_self, h, mem_singleton_iff]
-        · simp only [ne_eq, Function.update_of_ne hi, mem_univ]
-      · intro h; simpa only [ne_eq, Function.update_self, mem_singleton_iff] using h kv.val.1
-    rw [this]
-    exact isPreconnected_univ_pi fun i ↦ by
-      by_cases hi : i = kv.val.1
-      · subst hi; simpa only [ne_eq, Function.update_self] using isPreconnected_singleton
-      · simpa only [ne_eq, Function.update_of_ne hi] using isPreconnected_univ
-  have hU : (⋃ kv, s kv) = {p}ᶜ := by
-    ext z
-    simp only [mem_iUnion, mem_compl_singleton_iff, s, mem_ofPred_eq]
-    constructor
-    · rintro ⟨⟨⟨k, v⟩, hv⟩, h⟩ hzp
-      subst hzp
-      exact hv h.symm
-    · intro hz
-      obtain ⟨k, hk⟩ := Function.ne_iff.1 hz
-      exact ⟨⟨⟨k, z k⟩, hk⟩, rfl⟩
-  have hmeet : ∀ a b : ι, a.val.1 ≠ b.val.1 → (s a ∩ s b).Nonempty := fun a b hab ↦ by
-    classical
-    refine ⟨Function.update (fun _ ↦ b.val.2) a.val.1 a.val.2, ?_, ?_⟩
-    · simp only [ne_eq, mem_ofPred_eq, Function.update_self, s]
-    · simp only [ne_eq, mem_ofPred_eq, Function.update_of_ne hab.symm, s]
-  rw [← hU]
-  refine IsPreconnected.iUnion_of_reflTransGen hs fun a b ↦ ?_
-  let l : ℕ := a.val.1 + b.val.1 + 1
-  obtain ⟨c, hc⟩ := exists_ne (p l)
-  let m : ι := ⟨⟨l, c⟩, hc⟩
-  have hal : a.val.1 ≠ l := by simp only [l]; omega
-  have hbl : l ≠ b.val.1 := by simp only [l]; omega
-  exact Relation.ReflTransGen.tail (Relation.ReflTransGen.single (hmeet a m hal)) (hmeet m b hbl)
+    IsPreconnected ({p}ᶜ : Set (ℕ → I)) :=
+  isPreconnected_compl_singleton_pi p
 
 end TopologyByExample.OpenProblems.Solutions.Sweep29HHilbertCube
 
