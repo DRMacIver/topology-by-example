@@ -4090,6 +4090,12 @@ these projections are closed for T₁ factors. The lemmas on saturated sets
 apply to any relation, including agreement on a fixed factor together with
 the initial coordinates of a second factor.
 
+[`Theorems/ProductBoxes.lean`](TopologyByExample/Theorems/ProductBoxes.lean)
+shows that the projection to an initial segment is open. An open set saturated
+at a stage therefore has a basis of boxes on finitely many earlier coordinates.
+At a cover step in a linear order, a neighbourhood splits into a neighbourhood
+in the earlier coordinates and a condition on the one new coordinate.
+
 ### Simultaneous diamond guesses
 
 [`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)

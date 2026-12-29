@@ -9,7 +9,7 @@ public import TopologyByExample.Theorems.CompactHausdorffTransfers
 public import TopologyByExample.Theorems.DiamondLadders
 import Mathlib.Tactic.TypeStar
 import TopologyByExample.Theorems.IrreducibleBetween
-import TopologyByExample.Theorems.ProductStages
+import TopologyByExample.Theorems.ProductBoxes
 
 /-!
 # Ivanov-type diamond compacta with hereditarily separable squares
@@ -151,105 +151,6 @@ private structure MetricFiberData (F : Type) [TopologicalSpace F] where
 
 /-- Ambient cube `ω₁ → F` (`Type 0`). -/
 private abbrev Ambient (F : Type) : Type := StageOrd → F
-
-private theorem exists_box_subset {F : Type} [TopologicalSpace F] {x : Ambient F}
-    {U : Set (Ambient F)} (hUo : IsOpen U) (hxU : x ∈ U) :
-    ∃ (I : Finset StageOrd) (u : StageOrd → Set F),
-      (∀ ξ ∈ I, IsOpen (u ξ) ∧ x ξ ∈ u ξ) ∧
-      {y : Ambient F | ∀ ξ ∈ I, y ξ ∈ u ξ} ⊆ U := by
-  rw [isOpen_pi_iff] at hUo
-  obtain ⟨I, u, hu, hIU⟩ := hUo x hxU
-  exact ⟨I, u, hu, fun y hy ↦ hIU hy⟩
-
-private theorem exists_box_below {F : Type} [TopologicalSpace F] {α : StageOrd} {x : Ambient F}
-    {U : Set (Ambient F)} (hUo : IsOpen U) (hUsat : SatBelow α U) (hxU : x ∈ U) :
-    ∃ (I : Finset (Iio α)) (u : Iio α → Set F),
-      (∀ ξ ∈ I, IsOpen (u ξ) ∧ x ξ.val ∈ u ξ) ∧
-      {y : Ambient F | ∀ ξ ∈ I, y ξ.val ∈ u ξ} ⊆ U := by
-  classical
-  obtain ⟨I₀, u₀, hu₀, hI₀⟩ := exists_box_subset hUo hxU
-  let I : Finset (Iio α) :=
-    I₀.attach.biUnion fun ξ ↦ if h : ξ.val < α then {⟨ξ.val, h⟩} else ∅
-  let u : Iio α → Set F := fun ξ ↦ u₀ ξ.val
-  refine ⟨I, u, ?_, fun y hy ↦ ?_⟩
-  · intro ξ hξ
-    rcases Finset.mem_biUnion.1 hξ with ⟨ξ₀, _, hmem⟩
-    split_ifs at hmem with hlt
-    · have hEq : ξ = ⟨ξ₀.val, hlt⟩ := Finset.mem_singleton.1 hmem
-      subst hEq
-      exact hu₀ ξ₀.val ξ₀.property
-    · exact (Finset.notMem_empty _ hmem).elim
-  · let z : Ambient F := fun ξ ↦ if ξ < α then y ξ else x ξ
-    have hzy : Agree α z y := fun ξ hξ ↦ by simp only [hξ, ↓reduceIte, z]
-    rw [← hUsat hzy]
-    apply hI₀
-    intro ξ hξ
-    dsimp only [z]
-    split_ifs with hlt
-    · exact hy ⟨ξ, hlt⟩ (Finset.mem_biUnion.2 ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hlt]⟩)
-    · exact (hu₀ ξ hξ).2
-
-private theorem isOpen_box {F : Type} [TopologicalSpace F] {α : StageOrd} (I : Finset (Iio α))
-    (u : Iio α → Set F) (hu : ∀ ξ ∈ I, IsOpen (u ξ)) :
-    IsOpen {y : Ambient F | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
-  have hEq : {y : Ambient F | ∀ ξ ∈ I, y ξ.val ∈ u ξ} =
-      ⋂ ξ ∈ I, (fun y : Ambient F ↦ y ξ.val) ⁻¹' (u ξ) := by
-    ext y; simp only [Subtype.forall, mem_Iio, mem_ofPred_eq, iInter_coe_set, mem_iInter,
-        mem_preimage]
-  rw [hEq]
-  exact isOpen_biInter_finset fun ξ hξ ↦ (hu ξ hξ).preimage (continuous_apply ξ.val)
-
-private theorem satBelow_box {F : Type} {α : StageOrd} (I : Finset (Iio α)) (u : Iio α → Set F) :
-    SatBelow α {y : Ambient F | ∀ ξ ∈ I, y ξ.val ∈ u ξ} := by
-  intro y₁ y₂ hy
-  simp only [mem_ofPred_eq]
-  exact forall₂_congr fun ξ _ ↦ by rw [hy ξ.val ξ.property]
-
-private theorem exists_split_box_below {F : Type} [TopologicalSpace F] {γ β : StageOrd}
-    (hγβ : CovBy γ β) {w : Ambient F} {U : Set (Ambient F)}
-    (hUo : IsOpen U) (hUsat : SatBelow β U) (hwU : w ∈ U) :
-    ∃ (U_lt : Set (Ambient F)) (V_eq : Set F),
-      IsOpen U_lt ∧ SatBelow γ U_lt ∧ w ∈ U_lt ∧
-      IsOpen V_eq ∧ w γ ∈ V_eq ∧
-      ∀ z : Ambient F, z ∈ U_lt → z γ ∈ V_eq → z ∈ U := by
-  classical
-  obtain ⟨I, u, hu, hIu⟩ := exists_box_below hUo hUsat hwU
-  let I_lt : Finset (Iio γ) :=
-    I.attach.biUnion fun ξ ↦ if h : ξ.val.val < γ then {⟨ξ.val.val, h⟩} else ∅
-  let u_lt : Iio γ → Set F := fun ξ ↦ u ⟨ξ.val, ξ.property.trans hγβ.lt⟩
-  let U_lt : Set (Ambient F) := {z : Ambient F | ∀ ξ ∈ I_lt, z ξ.val ∈ u_lt ξ}
-  let V_eq : Set F := if h : ⟨γ, hγβ.lt⟩ ∈ I then u ⟨γ, hγβ.lt⟩ else Set.univ
-  have hU_lt_o : IsOpen U_lt := isOpen_box I_lt u_lt fun ξ hξ ↦ by
-    rcases Finset.mem_biUnion.1 hξ with ⟨ξ₀, _, hmem⟩
-    split_ifs at hmem with hlt
-    · have hEq : ξ = ⟨ξ₀.val.val, hlt⟩ := Finset.mem_singleton.1 hmem
-      subst hEq
-      exact (hu ξ₀.val ξ₀.property).1
-    · exact (Finset.notMem_empty _ hmem).elim
-  have hU_lt_sat : SatBelow γ U_lt := satBelow_box I_lt u_lt
-  have hwU_lt : w ∈ U_lt := fun ξ hξ ↦ by
-    rcases Finset.mem_biUnion.1 hξ with ⟨ξ₀, _, hmem⟩
-    split_ifs at hmem with hlt
-    · have hEq : ξ = ⟨ξ₀.val.val, hlt⟩ := Finset.mem_singleton.1 hmem
-      subst hEq
-      exact (hu ξ₀.val ξ₀.property).2
-    · exact (Finset.notMem_empty _ hmem).elim
-  have hV_eq_o : IsOpen V_eq := by
-    dsimp only [V_eq]; split_ifs with h
-    · exact (hu _ h).1
-    · exact isOpen_univ
-  have hwV_eq : w γ ∈ V_eq := by
-    dsimp only [V_eq]; split_ifs with h
-    · exact (hu _ h).2
-    · trivial
-  refine ⟨U_lt, V_eq, hU_lt_o, hU_lt_sat, hwU_lt, hV_eq_o, hwV_eq,
-    fun z hzU hzV ↦ hIu fun ξ hξ ↦ ?_⟩
-  rcases eq_or_lt_of_le (hγβ.le_of_lt ξ.property) with hξeq | hξlt
-  · have hsub : ξ = ⟨γ, hγβ.lt⟩ := Subtype.ext hξeq
-    subst hsub
-    simpa only [V_eq, hξ, ↓reduceDIte] using hzV
-  · exact hzU ⟨ξ.val, hξlt⟩ (Finset.mem_biUnion.2
-      ⟨⟨ξ, hξ⟩, Finset.mem_attach _ _, by simp [hξlt]⟩)
 
 /-- A fixed surjection `ℕ → Iio α` whenever `⊥ < α`. -/
 private def enumOrd (α : StageOrd) (hα : ⊥ < α) : ℕ → Iio α :=
@@ -2221,7 +2122,7 @@ private theorem fiber_subset_closure_of_decode1D {F : Type} [TopologicalSpace F]
   rw [isOpen_induced_iff] at hOo
   rcases hOo with ⟨U, hUo, rfl⟩
   change x.val ∈ U at hxO
-  obtain ⟨I, u, hu, hIu⟩ := exists_box_subset hUo hxO
+  obtain ⟨I, u, hu, hIu⟩ := isOpen_pi_iff.mp hUo _ hxO
   let β : StageOrd := max (Order.succ α₀) (Order.succ (I.sup id))
   let B : Set (Ambient F) := {z : Ambient F | ∀ ξ ∈ I, z ξ ∈ u ξ}
   have hBo : IsOpen B := by
@@ -2566,7 +2467,7 @@ private theorem noGDeltaPoints_XSet {F : Type} [TopologicalSpace F] {FD : FiberD
       have hmem : x₀ ∈ O n := (hO n).2
       rw [← hUeq] at hmem
       exact hmem
-    obtain ⟨I, u, hu, hIu⟩ := exists_box_subset hUo hx₀U
+    obtain ⟨I, u, hu, hIu⟩ := isOpen_pi_iff.mp hUo _ hx₀U
     exact ⟨I, u, hu, fun z hz ↦ by rw [← hUeq]; exact hIu hz⟩
   choose I u hu hIu using hbox
   have hcnt : (⋃ n : ℕ, (I n : Set StageOrd)).Countable :=
@@ -3046,8 +2947,8 @@ private theorem fiberProd_subset_closure_of_base {F : Type} [TopologicalSpace F]
   obtain ⟨O₁, O₂, hO₁o, hO₂o, hz₁O₁, hz₂O₂, hO₁₂⟩ := isOpen_prod_iff.1 hOo z.1 z.2 hzO
   obtain ⟨U₁, hU₁o, rfl⟩ := isOpen_induced_iff.1 hO₁o
   obtain ⟨U₂, hU₂o, rfl⟩ := isOpen_induced_iff.1 hO₂o
-  obtain ⟨I₁, u₁, hu₁, hI₁u⟩ := exists_box_subset hU₁o hz₁O₁
-  obtain ⟨I₂, u₂, hu₂, hI₂u⟩ := exists_box_subset hU₂o hz₂O₂
+  obtain ⟨I₁, u₁, hu₁, hI₁u⟩ := isOpen_pi_iff.mp hU₁o _ hz₁O₁
+  obtain ⟨I₂, u₂, hu₂, hI₂u⟩ := isOpen_pi_iff.mp hU₂o _ hz₂O₂
   let β : StageOrd :=
     max (Order.succ (max α₁ α₂)) (max (Order.succ (I₁.sup id)) (Order.succ (I₂.sup id)))
   let B₁ : Set (Ambient F) := {w : Ambient F | ∀ ξ ∈ I₁, w ξ ∈ u₁ ξ}
