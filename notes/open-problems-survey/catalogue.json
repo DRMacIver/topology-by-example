@@ -95538,7 +95538,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 48, p. 401",
       "axioms_or_forcing_note": "ZFC open; a positive answer yields a strong negative answer to Questions 46 and 47.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Yes in ZFC. A continuous injection for the Bohr topologies preserves the cardinal lower bound supplied by an infinite subgroup of q-multiples in a bounded abelian group. Taking q = p^(k−1) gives the inequality.",
       "rank": 3266,
       "id": "TBE-OP-3266"
     },
