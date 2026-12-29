@@ -58988,7 +58988,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Question 46, p. 400",
       "axioms_or_forcing_note": "ZFC open; simplest test case separating weak isomorphism from weak Bohr-homeomorphism for bounded abelian groups.",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "No. For every uncountable index set even a continuous injection is impossible. A compact lifting argument, the Δ-system lemma and Ramsey thinning reduce this to the obstruction in TBE-OP-0899.",
       "rank": 1965,
       "id": "TBE-OP-1965"
     },
