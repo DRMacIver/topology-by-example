@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11729,
+  "total_problems": 11730,
   "total_modules": 84,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5586,
+      "B": 5587,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10714,
+      "Type A (ZFC)": 10715,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4888,
+      "literature": 4889,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7480,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1183,
+      "Wave 1 (OPIT I & II)": 1184,
       "Wave 3 (Monographs)": 1030,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1398
     },
@@ -62,7 +62,7 @@
       },
       "general-ordered-topology": {
         "label": "General, Ordered & Generalized Metric Spaces",
-        "count": 1392
+        "count": 1393
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
@@ -472,7 +472,7 @@
       "SourceVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
-        "count": 28
+        "count": 29
       },
       "SelectionAndRemainderVariants": {
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
@@ -54942,7 +54942,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31",
       "axioms_or_forcing_note": "ZFC problem; holds under CH or if the space is meta-Lindelof or collectionwise Hausdorff.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31).",
+      "status_notes": "Affirmative under CH, as Liu and Tanaka record on p. 31. The ZFC question remains open. A positive answer would also settle TBE-OP-3464 and TBE-OP-4638. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), §Problem 18 remark, p. 31).",
       "rank": 1823,
       "id": "TBE-OP-1823"
     },
@@ -101092,8 +101092,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31",
-      "axioms_or_forcing_note": "ZFC cardinal-invariant problem on symmetrizable squares.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31).",
+      "axioms_or_forcing_note": "Holds under CH, or if the space is meta-Lindelöf or collectionwise Hausdorff. The ZFC question is open.",
+      "status_notes": "Affirmative under CH, as Liu and Tanaka record on p. 31. The ZFC question remains open. The printed problem asks first for the stronger bound χ(X) ≤ 𝔠, which is TBE-OP-11780. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31).",
       "rank": 3464,
       "id": "TBE-OP-3464"
     },
@@ -133394,8 +133394,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 18(2), p. 31",
-      "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open. Symmetrizability is notoriously fragile under products.",
+      "axioms_or_forcing_note": "Holds under CH, or if the space is meta-Lindelöf or collectionwise Hausdorff. The ZFC question is open.",
+      "status_notes": "Affirmative under CH, as Liu and Tanaka record on p. 31. The proof here uses a closed copy of Arens’ space. The ZFC question remains open.",
       "rank": 4613,
       "id": "TBE-OP-4638"
     },
@@ -336883,6 +336883,36 @@
       "difficulty": "D3",
       "difficulty_reason": "Lifting compact sets is stronger than compactness of the individual fibres. The known regular case uses additional separation.",
       "literature_search": "Lin and Zhang list the question again in their 2024 survey (Axioms 13, 728, Question 35), with an affirmative answer only for regular quotients. A brief search in December 2026 found no answer for Hausdorff quotients."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.SourceVariants.LiuTanakaSymmetricSquareCharacterContinuum",
+      "lean_module": "TopologyByExample.OpenProblems.SourceVariants",
+      "lean_file": "lean/TopologyByExample/OpenProblems/SourceVariants.lean",
+      "lean_line": 414,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Character at most the continuum for spaces with symmetrizable square",
+      "domain": "general-ordered-topology",
+      "domain_label": "General, Ordered & Generalized Metric Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 79,
+      "tier": "B",
+      "statement_prose": "If X is a regular T₁ space whose square X² is symmetrizable, must χ(X) ≤ 𝔠?",
+      "standing_assumptions": [
+        "Regular T_1 space whose square is symmetrizable"
+      ],
+      "origin_authors": [
+        "C. Liu",
+        "Y. Tanaka"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 4 (Liu-Tanaka), Problem 18(1), p. 31",
+      "axioms_or_forcing_note": "Question in ZFC.",
+      "status_notes": "Open. The first of the two bounds asked for in Problem 18(1); TBE-OP-3464 asks for the weaker bound 2^𝔠, which holds under CH.",
+      "rank": 11733,
+      "id": "TBE-OP-11780",
+      "literature_search": "Only the source page was consulted for this version, which records the weaker bound under CH. No separate search of the literature was made.",
+      "follow_up_to": "TBE-OP-3464"
     }
   ],
   "legacy_points": {

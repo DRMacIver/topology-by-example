@@ -407,4 +407,13 @@ def BanakhChobanQuotientOfStronglyZeroDimSameWeight : Prop :=
       IsTopologicalGroup H ∧ T2Space H ∧ StronglyZeroDimensional H ∧ topWeight H = topWeight G ∧
       ∃ φ : H →* G, Continuous φ ∧ IsOpenMap φ ∧ Function.Surjective φ
 
+/-- The stronger character bound for spaces with symmetrizable square
+[pearl-2007-open-problems-ii, Ch. 4, Problem 18(1), p. 31; Type A (ZFC)]. If `X` is a regular
+`T₁` space whose square is symmetrizable, must `χ(X) ≤ 𝔠`? TBE-OP-3464 asks for the bound
+`2 ^ 𝔠`. -/
+def LiuTanakaSymmetricSquareCharacterContinuum : Prop :=
+  ∀ (X : Type) [TopologicalSpace X],
+    RegularSpace X → T1Space X → Opit2Ch01To17.IsSymmetricSpace (X × X) →
+    topCharacter X ≤ Cardinal.continuum.{0}
+
 end TopologyByExample.OpenProblems.SourceVariants
