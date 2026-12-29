@@ -1,6 +1,6 @@
 ---
 name: "σ-discrete"
-role: secondary
+role: main
 counted: false
 lean: TopologyByExample.SigmaDiscreteSpace X
 lean_invariant: TopologyByExample.SigmaDiscreteSpace.invariant

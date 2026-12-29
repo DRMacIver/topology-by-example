@@ -209,8 +209,149 @@ To check the implications and the two minimum bounds, then replay
 the constructions, use
 
 ```sh
-uv run pytest tests/test_isolated_points_study.py
+uv run pytest tests/test_finite_study_theories.py
 uv run python -m topology_by_example.study_replay isolated-points-and-real-images
+```
+
+## Compact neighbourhoods and separation
+
+The [second sixteen-property study](../../content/slices/compact-neighbourhoods-and-separation.md)
+uses eight of the 273 counted properties and eight of the 81 additions.
+The choice starts with twelve properties that were completely free in
+the initial projection. Reproduce the projection at `4412d00cca` and
+in the present checkout with the following command, shortening the list
+to compare the initial segments.
+
+```sh
+uv run python -m topology_by_example.rows project --properties basically-disconnected,collectionwise-hausdorff,core-compact,countable-type,locally-ccc,projectively-rothberger,pseudonormal,sigma-discrete,sigma-locally-finite-k-network,sigma-locally-finite-pi-base,strongly-star-compact,weakly-locally-compact,first-countable,dense-isolated-points,countably-many-clopen-sets,t0
+```
+
+| Number of properties | Initially possible | Realisable |
+| ---: | ---: | ---: |
+| 12 | 4,096 | 1,842 |
+| 14 | 14,336 | 5,504 |
+| 15 | 26,368 | 8,924 |
+| 16 | 50,624 | 17,596 |
+
+The full choice eliminates 33,028 assignments. The number of possible
+partial specifications falls from 40,523,652 to 28,028,736. Closing the
+same positive set forces more conclusions in 46,052 of 65,536 cases.
+The minimal premises for a single conclusion give 36 implications,
+of which 34 were absent from the initial theory. There are 15 pairs,
+9 triples, 4 quadruples and 8 quintuples of hypotheses. For all conclusions
+together 26 clauses with 108 literal occurrences suffice. Both bounds
+are attained simultaneously.
+
+The difficult cases concern pseudonormality without collectionwise
+Hausdorffness. A Luzin family gives a closed discrete set that cannot
+be separated. Changing the neighbourhoods of its points or adjoining a
+connected part preserves this obstruction while changing compactness
+and the real images. The 32 necessary sets of properties are listed
+below in the order of the command, with 1 for true. Seventeen assignments
+require nine summands with just these generators. Additional examples
+give constructions with at most seven.
+
+| Word | One representative |
+| --- | --- |
+| `1011111001011110` | [luzin-fence](../../content/spaces/luzin-fence/index.md) |
+| `1111111111111110` | [indiscrete-pair-closed-extension](../../content/spaces/indiscrete-pair-closed-extension/index.md) |
+| `1011101001010101` | [luzin-ultrafilters](../../content/spaces/luzin-ultrafilters/index.md) |
+| `1111101001110101` | [stone-cech-naturals](../../content/spaces/stone-cech-naturals/index.md) |
+| `0011111101011101` | [luzin-traces](../../content/spaces/luzin-traces/index.md) |
+| `1111101111011101` | [discrete-reals](../../content/spaces/discrete-reals/index.md) |
+| `1111111111011101` | [discrete-naturals](../../content/spaces/discrete-naturals/index.md) |
+| `0111111101111101` | [escaping-branches](../../content/spaces/escaping-branches/index.md) |
+| `1101111110110011` | [open-extension-rigid-tree-layer](../../content/spaces/open-extension-rigid-tree-layer/index.md) |
+| `1111111111111011` | [gap-grid](../../content/spaces/gap-grid/index.md) |
+| `1000111111000111` | [column-branches](../../content/spaces/column-branches/index.md) |
+| `1110111101110111` | `closed-extension(finite-set-words)` |
+| `1111111101110111` | [branch-tip-private](../../content/spaces/branch-tip-private/index.md) |
+| `1100111111110111` | `finite-support-extension(linked-grid-rows)` |
+| `1101111111110111` | [countable-scott-lattice](../../content/spaces/countable-scott-lattice/index.md) |
+| `1001111101001111` | [luzin-branches](../../content/spaces/luzin-branches/index.md) |
+| `1101011111101111` | `finite-support-extension(fence-fan)` |
+| `1111111111101111` | `finite-support-extension(duplicate-coded-cylinder-space)` |
+| `0011101001011111` | [height-leaves](../../content/spaces/height-leaves/index.md) |
+| `0111101111011111` | [sequence-bridges](../../content/spaces/sequence-bridges/index.md) |
+| `1111111111011111` | [open-branching-fence](../../content/spaces/open-branching-fence/index.md) |
+| `1111011100111111` | [either-or](../../content/spaces/either-or/index.md) |
+| `1111111100111111` | `finite-support-extension(wide-psi)` |
+| `1110111001111111` | `finite-support-extension(closed-extension(cantor-intervals))` |
+| `1111111101111111` | `open-extension(layer-psi)` |
+| `0111101011111111` | [chevron-cantor-tree](../../content/spaces/chevron-cantor-tree/index.md) |
+| `1111111011111111` | `closed-extension(chen-dcpo)` |
+| `1011110111111111` | [pseudocircle](../../content/spaces/pseudocircle/index.md) |
+| `1111110111111111` | `closed-extension(small-induced-labels)` |
+| `1101111111111111` | `open-extension(multi-fan)` |
+| `0111111111111111` | [second-limit-ordinal](../../content/spaces/second-limit-ordinal/index.md) |
+| `1111111111111111` | [one-point-space](../../content/spaces/one-point-space/index.md) |
+
+## Isolated points and local compactness
+
+The [fifteen-property study](../../content/slices/isolated-points-and-local-compactness.md)
+uses seven counted properties and eight additions. The projection at
+`4412d00cca` contains every assignment. There are exactly 16,532 realisable
+assignments out of 32,768, and 11,674,080 realisable partial specifications
+out of 14,348,907. All twelve minimal implications are required. They
+use 46 literal occurrences. Two properties remain freely variable even
+when the other thirteen are fixed, giving 4,133 possibilities on those
+thirteen.
+
+```sh
+uv run python -m topology_by_example.rows project --properties basically-disconnected,countably-many-clopen-sets,frechet-urysohn,limit-point-compact,locally-ccc,locally-sigma-compact,projectively-rothberger,sigma-locally-finite-pi-base,dense-isolated-points,sigma-locally-finite-network,weakly-first-countable,star-lindelof,density-at-most-c,core-compact,sigma-discrete
+```
+
+The 27 necessary combinations below generate all possibilities. Fourteen
+assignments need ten summands using only these generators. The constructions
+in the study use at most seven with the additional examples.
+
+| Word | One representative |
+| --- | --- |
+| `100111011001110` | [stone-cech-naturals](../../content/spaces/stone-cech-naturals/index.md) |
+| `111110111111110` | `closed-extension(hofmann-lawson-space)` |
+| `110111111111110` | [cofinite-mad-markers](../../content/spaces/cofinite-mad-markers/index.md) |
+| `111111111111110` | `closed-extension(torus)` |
+| `100111011101101` | [rational-ultrafilter-pairs](../../content/spaces/rational-ultrafilter-pairs/index.md) |
+| `111100111111101` | [twin-apex-full](../../content/spaces/twin-apex-full/index.md) |
+| `111110111111101` | [twin-apex](../../content/spaces/twin-apex/index.md) |
+| `110111111111101` | [arens-with-bridges](../../content/spaces/arens-with-bridges/index.md) |
+| `111111111111101` | [dispersion-tail-one-point-nat](../../content/spaces/dispersion-tail-one-point-nat/index.md) |
+| `111111111111011` | [shared-sequence-fans](../../content/spaces/shared-sequence-fans/index.md) |
+| `101111011110111` | [real-point-pairs](../../content/spaces/real-point-pairs/index.md) |
+| `111111111110111` | [outer-sequence-fans](../../content/spaces/outer-sequence-fans/index.md) |
+| `100110011001111` | [ultrafilter-intervals](../../content/spaces/ultrafilter-intervals/index.md) |
+| `110111111101111` | [lower-mad-private](../../content/spaces/lower-mad-private/index.md) |
+| `111111111101111` | [branch-tip-private](../../content/spaces/branch-tip-private/index.md) |
+| `111101101011111` | [either-or](../../content/spaces/either-or/index.md) |
+| `111111101011111` | `finite-support-extension(all-sequence-tips)` |
+| `111110111011111` | [generic-intervals](../../content/spaces/generic-intervals/index.md) |
+| `110111111011111` | [layered-mad-markers](../../content/spaces/layered-mad-markers/index.md) |
+| `111111111011111` | `open-extension(layer-psi)` |
+| `111111100111111` | [staircase-rows](../../content/spaces/staircase-rows/index.md) |
+| `111111110111111` | [gap-grid](../../content/spaces/gap-grid/index.md) |
+| `011111011111111` | [rational-column-bridges](../../content/spaces/rational-column-bridges/index.md) |
+| `111011111111111` | [ray-tip](../../content/spaces/ray-tip/index.md) |
+| `101111111111111` | `private-extension(indiscrete-double(discrete-naturals))` |
+| `011111111111111` | [two-limit-sequence](../../content/spaces/two-limit-sequence/index.md) |
+| `111111111111111` | [one-point-space](../../content/spaces/one-point-space/index.md) |
+
+An exploratory sixteenth property was countable metacompactness. This
+left a gap between the projection and the examples. Submetacompactness
+instead gives the finite-order argument for the π-base and two local
+σ-compactness criteria. Inserting `submetacompact` as the third column
+in the command above gives 65,536 initially possible assignments and
+30,748 remaining candidates. The search did not supply representatives
+for the maximal omissions `1101110111111110`, `1010110011001111` and
+`1111110111011111`. The complete classification above omits this
+sixteenth property. The search alone does not decide these three cases.
+
+To check the implication lists, clause bounds and necessary generators,
+then replay the examples, use
+
+```sh
+uv run pytest tests/test_finite_study_theories.py
+uv run python -m topology_by_example.study_replay compact-neighbourhoods-and-separation
+uv run python -m topology_by_example.study_replay isolated-points-and-local-compactness
 ```
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

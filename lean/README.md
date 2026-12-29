@@ -767,8 +767,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Slices/SumGenerators` characterises the families of spaces needed
   for generation by nonempty finite sums. `Slices/ClauseBounds` gives
   lower bounds on the number of clauses and literal occurrences in
-  a theory on finitely many properties. Both apply to the study of
-  isolated points, clopen sets and real images.
+  a theory on finitely many properties. Both apply to the studies of
+  isolated points, clopen sets and real images, compact neighbourhoods
+  and separation, and isolated points and local compactness.
 * `Theorems/SequenceKNetworks` tests families meeting compact sets
   countably often on convergent sequences. `CountableProductNetworks`
   applies the test to products. `KNetworkPiBase`, `LocalWeakNetworks`,

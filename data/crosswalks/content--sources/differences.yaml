@@ -2538,3 +2538,19 @@
   theirs: some property has no pi-base cross-id
   note: Among others, the number of clopen sets and the projective Rothberger
     property have no recorded π-Base cross-id here.
+- slice: compact-neighbourhoods-and-separation
+  source: pi-base
+  kind: columns
+  subject: compact-neighbourhoods-and-separation
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The number of clopen sets and countable type have no
+    recorded π-Base cross-id here.
+- slice: isolated-points-and-local-compactness
+  source: pi-base
+  kind: columns
+  subject: isolated-points-and-local-compactness
+  ours: all properties
+  theirs: some property has no pi-base cross-id
+  note: The number of clopen sets and local σ-compactness have no
+    recorded π-Base cross-id here.

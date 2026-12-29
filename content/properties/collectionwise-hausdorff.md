@@ -1,6 +1,6 @@
 ---
 name: Collectionwise Hausdorff
-role: secondary
+role: main
 cross_ids:
   pi-base: P000246
 lean: TopologyByExample.CollectionwiseHausdorffSpace X
