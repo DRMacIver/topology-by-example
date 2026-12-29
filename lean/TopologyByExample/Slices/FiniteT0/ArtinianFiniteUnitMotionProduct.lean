@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitMotionTests
 import all TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColumns
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 import TopologyByExample.Operators.CoreProductTransfers
 
 /-!
@@ -92,11 +92,6 @@ theorem Body.product (f : Body X r p s) (a : Action P L)
   have : PreconnectedSpace X := projection.connected.mp hc
   have : PreconnectedSpace Z := FiniteT0.preconnectedSpace_iff_comparability.mpr
     fun y z ↦ .trans y ⊥ z (.symm _ _ (.rel _ _ bot_le)) (.rel _ _ bot_le)
-  obtain ⟨x, x', hhx⟩ := exists_pair_ne X
-  obtain ⟨y, y', hhy⟩ := exists_pair_ne Z
-  apply hq
-  simpa [Set.sdiff_eq] using
-    PolishSpaces.isPreconnected_prod_diff_singleton isPreconnected_univ isPreconnected_univ
-      (mem_univ x) (mem_univ x') hhx (mem_univ y) (mem_univ y') hhy q
+  exact hq (isPreconnected_compl_singleton_prod q)
 
 end TopologyByExample.FinitePoset.Extended.Moving

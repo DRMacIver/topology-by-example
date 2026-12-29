@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColumns
 import all TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 import TopologyByExample.Operators.CoreProductTransfers
 import Mathlib.Tactic.TypeStar
 
@@ -213,12 +213,7 @@ theorem Supported.prod {Y : Type} [PartialOrder Y] [OrderBot Y] [TopologicalSpac
   have hcut : ¬ HasCutPoint (A × Y) := by
     intro k
     obtain ⟨p, hp⟩ := k.exists_point
-    obtain ⟨u, v, huv⟩ := exists_pair_ne A
-    obtain ⟨w, z, hwz⟩ := exists_pair_ne Y
-    apply hp
-    simpa [Set.sdiff_eq] using
-      PolishSpaces.isPreconnected_prod_diff_singleton isPreconnected_univ isPreconnected_univ
-        (mem_univ u) (mem_univ v) huv (mem_univ w) (mem_univ z) hwz p
+    exact hp (isPreconnected_compl_singleton_prod p)
   refine ⟨A × Y, inferInstance, inferInstance, t0Space_of_isUpperSet, ?_,
     iff_of_false hcut Bool.false_ne_true, ?_⟩
   · apply projection.row h

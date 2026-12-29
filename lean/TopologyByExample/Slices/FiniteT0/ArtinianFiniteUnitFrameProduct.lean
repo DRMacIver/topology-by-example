@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitModels
 import all TopologyByExample.Slices.FiniteT0.ArtinianFiniteUnitColumns
 import all TopologyByExample.Slices.FiniteT0.PromotedCorePart02
-import all TopologyByExample.Theorems.PolishSpacesOperators
+import TopologyByExample.Theorems.PuncturedProducts
 import TopologyByExample.Operators.CoreProductTransfers
 
 /-!
@@ -182,12 +182,7 @@ theorem no_cut (h : Form X r p s) : ¬ HasCutPoint (X × Y) := by
   have : PreconnectedSpace Y := FiniteT0.preconnectedSpace_iff_comparability.mpr
     fun y z ↦ .trans y ⊥ z (.symm _ _ (.rel _ _ bot_le)) (.rel _ _ bot_le)
   obtain ⟨q, hq⟩ := hc.exists_point
-  obtain ⟨x, x', hhx⟩ := exists_pair_ne X
-  obtain ⟨y, y', hhy⟩ := exists_pair_ne Y
-  apply hq
-  simpa [Set.sdiff_eq] using
-    PolishSpaces.isPreconnected_prod_diff_singleton isPreconnected_univ isPreconnected_univ
-      (mem_univ x) (mem_univ x') hhx (mem_univ y) (mem_univ y') hhy q
+  exact hq (isPreconnected_compl_singleton_prod q)
 
 end Form
 
