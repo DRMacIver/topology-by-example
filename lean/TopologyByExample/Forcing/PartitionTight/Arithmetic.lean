@@ -166,6 +166,13 @@ meta section
 
 open Lean Elab Tactic
 
+/-- A chain of projections from the argument itself. If the chain starts with a
+computed tuple, a supplied rule may recognize the projection as a whole. -/
+def isTupleProjection : Expr → Bool
+  | .mdata _ e => isTupleProjection e
+  | .app f e => (f.isAppOfArity ``Prod.fst 2 || f.isAppOfArity ``Prod.snd 2) && isTupleProjection e
+  | e => e.isBVar
+
 /-- Try the logical rules immediately on predicates. For primitive recursive functions,
 recognize variables, constants and tuple projections before trying the supplied facts. -/
 elab "arith_shape " logic:tactic : tactic => withMainContext do
@@ -179,10 +186,12 @@ elab "arith_shape " logic:tactic : tactic => withMainContext do
     evalTactic (← `(tactic| with_reducible exact Primrec.const _))
   else match body.getAppFn.constName? with
     | some ``Prod.fst =>
+      unless isTupleProjection body do failure
       if body.isApp && body.appArg!.isBVar then
         evalTactic (← `(tactic| with_reducible exact Primrec.fst))
       else evalTactic (← `(tactic| with_reducible refine Primrec.fst.comp ?_))
     | some ``Prod.snd =>
+      unless isTupleProjection body do failure
       if body.isApp && body.appArg!.isBVar then
         evalTactic (← `(tactic| with_reducible exact Primrec.snd))
       else evalTactic (← `(tactic| with_reducible refine Primrec.snd.comp ?_))
