@@ -1,17 +1,34 @@
 problem_id: TBE-OP-3017
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.partition
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Use balls at even indices to cover a dense set. A Luzin set has only countably many
-  points outside their union, covered using odd indices. Thus Borel’s conjecture
-  excludes a Luzin set, proving the negative direction. The positive direction still
-  requires a Luzin set satisfying the partition condition and failing the stated
-  covering condition.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.partition
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Use balls at even indices to cover a dense set. A Luzin set has only countably many
+      points outside their union, covered using odd indices. Thus Borel’s conjecture
+      excludes a Luzin set, proving the negative direction. The positive direction still
+      requires a Luzin set satisfying the partition condition and failing the stated
+      covering condition.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinPartition.op3017
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Under CH, symmetrize a Luzin set and adjoin a countable dense set. The closure of each
+      member of the chosen family of open sets contains only finitely many symmetric pairs.
+      Short right-hand intervals show that each finite subset is covered by one closure, yet no
+      countable subfamily can handle all pairs. The partition property holds for every Luzin
+      set. Together with the Borel conjecture model this gives both directions.

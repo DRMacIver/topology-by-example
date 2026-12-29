@@ -1,18 +1,36 @@
 problem_id: TBE-OP-0205
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7CSierpinski.hurewiczConsistentlyProductive_not_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Half-award independence resolution (consistent_not) under CH (c = aleph_1), following
-  Just-Miller-Scheepers-Szeptycki (1996) / Tsaban: an omega_1-recursion under CH constructs
-  two Sierpinski sets X, Y subset (0, 1/2) with X + Y = (0, 1) \ Q. By Borel-Cantelli every
-  Sierpinski set in (0, 1/2) is Hurewicz, whereas addition followed by the continuous Gauss
-  continued-fraction map cf : (0, 1) \ Q -> N^N maps X x Y onto a family dominating every
-  g : N -> N, refuting IsHurewiczSpace (X x Y).
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave7CSierpinski.hurewiczConsistentlyProductive_not_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Half-award independence resolution (consistent_not) under CH (c = aleph_1), following
+      Just-Miller-Scheepers-Szeptycki (1996) / Tsaban: an omega_1-recursion under CH constructs
+      two Sierpinski sets X, Y subset (0, 1/2) with X + Y = (0, 1) \ Q. By Borel-Cantelli every
+      Sierpinski set in (0, 1/2) is Hurewicz, whereas addition followed by the continuous Gauss
+      continued-fraction map cf : (0, 1) \ Q -> N^N maps X x Y onto a family dominating every
+      g : N -> N, refuting IsHurewiczSpace (X x Y).
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LaverProducts.op205
+    forcing_declaration: TopologyByExample.Forcing.laverPrinciplesIndependentOfZFC
+    points: 90
+    notes: >-
+      The Laver principles imply that a Lindelöf product of two Hurewicz spaces is Hurewicz. A
+      failed selection in a product yields an omega-hitting family of finite tests on open
+      rectangles. Hurewiczness of the factors lets one handle countably many challenges, whereas
+      eventual domination rules out any hitting subfamily smaller than the bounding number. This
+      gives the positive result of Repovš and Zdomskyy. The CH example supplies the opposite
+      side.

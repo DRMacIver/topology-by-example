@@ -1,16 +1,31 @@
 problem_id: TBE-OP-3018
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.noPartition
-forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
-points: 30
-notes: >-
-  Use balls at even indices to cover a dense set. A Luzin set has only countably many
-  points outside their union, covered using odd indices. Thus Borel’s conjecture
-  excludes a Luzin set, proving the negative direction. The positive direction still
-  requires a Luzin set failing the partition condition.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinCardinalPremises.noPartition
+    forcing_declaration: TopologyByExample.Forcing.borelConjectureConsistent
+    points: 30
+    notes: >-
+      Use balls at even indices to cover a dense set. A Luzin set has only countably many
+      points outside their union, covered using odd indices. Thus Borel’s conjecture
+      excludes a Luzin set, proving the negative direction. The positive direction still
+      requires a Luzin set failing the partition condition.
+  - resolution: disproved
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LuzinPartition.op3018
+    points: 30
+    notes: >-
+      Every Luzin set satisfies the stated partition relation. An ultrafilter fixes a colour and
+      yields a tree with countably many choices at each node. Each of the countably many open
+      sets used has countable boundary in the Luzin set. Isolate these boundary points and apply
+      Pawlikowski's theorem to obtain a homogeneous family whose closures cover the set. This
+      rules out the proposed example in ZFC.
