@@ -628,6 +628,7 @@ fn run() -> Result<(), String> {
                     "source" => AntichainMode::Source,
                     "none" => AntichainMode::None,
                     "ranked" => AntichainMode::Ranked,
+                    "greedy" => AntichainMode::Greedy,
                     _ => return Err(format!("unknown mode {m}")),
                 };
             }

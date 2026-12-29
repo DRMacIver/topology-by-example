@@ -23,6 +23,9 @@ pub enum AntichainMode {
     None,
     /// Exchange components of a maximum antichain for higher scoring alternatives.
     Ranked,
+    /// Take the highest scores that fit the caps and remain incomparable
+    /// with all earlier choices, without committing to a maximum antichain.
+    Greedy,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -597,6 +600,14 @@ fn check_inputs(
 
 type Scores = (Option<Vec<f64>>, Option<Vec<f64>>);
 
+fn prefer_scores(cfg: &SelectConfig) -> bool {
+    cfg.w_p_unsolved > 0.0
+        || matches!(
+            cfg.antichain_mode,
+            AntichainMode::Ranked | AntichainMode::Greedy
+        )
+}
+
 fn load_scores_for_cfg(
     pool: &BuiltPool,
     reserve: &ScreenedReserve,
@@ -635,16 +646,16 @@ fn load_scores_for_cfg(
             return Err(format!("unknown property in closure filter {list:?}"));
         }
     }
+    if cfg.antichain_mode == AntichainMode::Greedy && cfg.tiered_1miss {
+        return Err("greedy score order conflicts with tiering by one-miss counts".into());
+    }
     match cfg.model_json.as_deref() {
         Some(p) => {
             let scorer = CompiledScorer::from_json_file(Path::new(p), pool)?;
             let (ps, pv) = scorer.score_all(&reserve.triples);
             Ok((Some(ps), pv))
         }
-        None if cfg.min_p_unsolved.is_some()
-            || cfg.w_p_unsolved > 0.0
-            || cfg.antichain_mode == AntichainMode::Ranked =>
-        {
+        None if cfg.min_p_unsolved.is_some() || prefer_scores(cfg) => {
             Err("probability filtering and scoring require --model-json".into())
         }
         None => Ok((None, None)),
@@ -1031,6 +1042,13 @@ fn representatives(
     picked
 }
 
+/// Order by decreasing probability, breaking ties at nine decimal places
+/// by reserve index. This avoids making a selection depend on rounding
+/// error in theoretically equal scores.
+fn greedy_order(indices: &mut [usize], scores: &[f64]) {
+    indices.sort_unstable_by_key(|&i| (std::cmp::Reverse((1e9 * scores[i]).round() as u32), i));
+}
+
 /// Select a diverse portfolio using an optional Dilworth maximum antichain,
 /// narrow near-witness cosine, upstream/downstream cone cosine, 1-miss/2-miss penalties, and 4x MinHash caps.
 pub fn select_portfolio<'a>(
@@ -1046,14 +1064,21 @@ pub fn select_portfolio<'a>(
     let (mask, eligible_triples, eligible_sccs) =
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
 
-    let preference = p_strict_unsol
-        .as_deref()
-        .filter(|_| cfg.w_p_unsolved > 0.0 || cfg.antichain_mode == AntichainMode::Ranked);
+    let preference = p_strict_unsol.as_deref().filter(|_| prefer_scores(cfg));
+    let greedy = cfg.antichain_mode == AntichainMode::Greedy;
     let (tier_candidates, antichain_width): (Vec<Vec<usize>>, usize) = match cfg.antichain_mode {
         AntichainMode::None => {
             let mut order: Vec<usize> = (0..n).filter(|&i| mask[i]).collect();
             shuffle_indices(&mut order, cfg.seed);
             (vec![order], eligible_sccs)
+        }
+        AntichainMode::Greedy => {
+            let scores = preference.expect("greedy order requires scores");
+            let mut order: Vec<usize> = (0..n).filter(|&i| mask[i]).collect();
+            // Keep alternatives available if the best representative hits a cap.
+            greedy_order(&mut order, scores);
+            let width = antichain_for_mask(dag, &mask, true).antichain.len();
+            (vec![order], width)
         }
         _ => {
             let tier_sccs = component_tiers(reserve, dag, &mask, cfg, preference);
@@ -1172,7 +1197,10 @@ pub fn select_portfolio<'a>(
             used.add(t, &buckets[idx]);
         };
 
-    let k = cfg.tournament_k.max(1);
+    // In greedy mode the sorted sequence is final. Each singleton batch
+    // is accepted immediately or discarded, so there are no deferred items.
+    let k = if greedy { 1 } else { cfg.tournament_k.max(1) };
+    let mut occupied = FxHashSet::default();
     // Width measurements may request more questions than the reserve holds.
     let mut selected = Vec::with_capacity(cfg.target_n.min(reserve.triples.len()));
     let mut deferred_tiers: Vec<Vec<usize>> = Vec::with_capacity(tier_candidates.len());
@@ -1186,7 +1214,9 @@ pub fn select_portfolio<'a>(
             while off < candidates.len() && batch.len() < k {
                 let idx = candidates[off];
                 off += 1;
-                if fits(idx, &counts) {
+                if fits(idx, &counts)
+                    && (!greedy || !comparable_to_any(dag, dag.comp_of[idx], &occupied))
+                {
                     batch.push(idx);
                 }
             }
@@ -1205,6 +1235,9 @@ pub fn select_portfolio<'a>(
             let chosen = batch.swap_remove(best_pos);
             deferred.append(&mut batch);
             commit(chosen, &mut near_w, &mut down_w, &mut up_w, &mut counts);
+            if greedy {
+                occupied.insert(dag.comp_of[chosen]);
+            }
             selected.push(chosen);
         }
         deferred_tiers.push(deferred);
@@ -1327,6 +1360,7 @@ pub fn deep_verify_and_backfill(
         build_eligible_mask_with_scores(reserve, dag, cfg, p_strict_unsol.as_deref());
     let (tier_allows, width): (Option<Vec<FxHashSet<u32>>>, usize) = match cfg.antichain_mode {
         AntichainMode::None => (None, eligible_sccs),
+        AntichainMode::Greedy => (None, antichain_for_mask(dag, &mask, true).antichain.len()),
         _ => {
             let tiers = component_tiers(reserve, dag, &mask, cfg, p_strict_unsol.as_deref());
             let width = tiers.iter().map(Vec::len).sum();
@@ -1345,7 +1379,9 @@ pub fn deep_verify_and_backfill(
             let mut order: Vec<usize> = (0..reserve.triples.len())
                 .filter(|&i| mask[i] && !tried.contains(&dag.comp_of[i]))
                 .collect();
-            shuffle_indices(&mut order, cfg.seed.wrapping_add(99991));
+            if cfg.antichain_mode != AntichainMode::Greedy {
+                shuffle_indices(&mut order, cfg.seed.wrapping_add(99991));
+            }
             vec![order]
         }
         Some(sets) => sets
@@ -1381,11 +1417,12 @@ pub fn deep_verify_and_backfill(
 
     eprintln!("  deep-verify replacing {replaced_count} items");
     for mut order in backfill_orders {
-        if let Some(ps) = p_strict_unsol
-            .as_deref()
-            .filter(|_| cfg.w_p_unsolved > 0.0 || cfg.antichain_mode == AntichainMode::Ranked)
-        {
-            order.sort_by(|&a, &b| ps[b].total_cmp(&ps[a]));
+        if let Some(ps) = p_strict_unsol.as_deref().filter(|_| prefer_scores(cfg)) {
+            if cfg.antichain_mode == AntichainMode::Greedy {
+                greedy_order(&mut order, ps);
+            } else {
+                order.sort_by(|&a, &b| ps[b].total_cmp(&ps[a]));
+            }
         }
         for idx in order {
             if kept.len() >= cfg.target_n {
@@ -2003,6 +2040,20 @@ mod tests {
         assert!(select_portfolio(&pool, &reserve, &dag, &cfg)
             .unwrap_err()
             .contains("--model-json"));
+        let mut greedy = SelectConfig {
+            antichain_mode: AntichainMode::Greedy,
+            ..cfg.clone()
+        };
+        assert!(select_portfolio(&pool, &reserve, &dag, &greedy)
+            .unwrap_err()
+            .contains("--model-json"));
+        greedy.tiered_1miss = true;
+        assert!(select_portfolio(&pool, &reserve, &dag, &greedy)
+            .unwrap_err()
+            .contains("tiering"));
+        let mut order = [2, 1, 0];
+        greedy_order(&mut order, &[0.25, 0.75, 0.75 + 1e-14]);
+        assert_eq!(order, [1, 2, 0]);
         let tiers = component_tiers(&reserve, &dag, &[true; 4], &cfg, Some(&scores));
         assert_eq!(tiers, vec![improved]);
     }
@@ -2070,6 +2121,32 @@ mod tests {
         assert_eq!(chosen, vec![1, 3]);
         assert_eq!(result.metrics.antichain_width, 2);
         assert_eq!(result.metrics.comparable_pairs, 0);
+        let greedy = SelectConfig {
+            antichain_mode: AntichainMode::Greedy,
+            tournament_k: usize::MAX,
+            ..ranked
+        };
+        let chosen = select_portfolio(&pool, &reserve, &dag, &greedy).unwrap();
+        assert_eq!(
+            chosen
+                .items
+                .iter()
+                .map(|it| it.reserve_index)
+                .collect::<Vec<_>>(),
+            vec![1, 3]
+        );
+        assert_eq!(chosen.metrics.antichain_width, 2);
+        // Component 0 has the highest score and now rules out *both*
+        // alternatives. A maximum antichain would have to omit it.
+        dag.down_indptr = vec![0, 0, 1, 2];
+        dag.down_indices = vec![0, 0];
+        dag.up_indptr = vec![0, 2, 2, 2];
+        dag.up_indices = vec![1, 2];
+        let chosen = select_portfolio(&pool, &reserve, &dag, &greedy).unwrap();
+        assert_eq!(chosen.metrics.antichain_width, 2);
+        assert_eq!(chosen.items.len(), 1);
+        assert_eq!(chosen.items[0].reserve_index, 1);
+        assert_eq!(chosen.metrics.comparable_pairs, 0);
         let _ = std::fs::remove_file(&tmp_model);
 
         let mut chosen: Vec<usize> = sel.items.iter().map(|it| it.reserve_index).collect();
