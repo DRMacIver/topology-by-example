@@ -64,7 +64,7 @@ private theorem not_locallyConnectedSpace_XSet {FD : FiberData unitInterval} (D 
     (u := FD.denseSeq k) (fun ε hε ↦ ?_) (U := {x | x.val α ≠ FD.pt0})
     (isOpen_ne_fun ((continuous_apply α).comp continuous_subtypeVal) continuous_const)
     (fun x hx ↦ (Subtype.ext hx).trans_ne hk) fun x hx0 hxu ↦ ?_
-  · obtain ⟨z, ⟨hzU, hzX⟩, -, hne, hg⟩ := splitMap_specSplit D hα (δ := ⊥) hα
+  · obtain ⟨z, ⟨hzU, hzX⟩, -, hne, hg⟩ := splitMap_specSplit D (δ := ⊥) hα
       (fun ξ hξ ↦ (not_lt_bot hξ).elim) k (U := {y | distBelow α y p < ε})
       (isOpen_lt hdc continuous_const)
       (fun x y hxy ↦ by simp only [mem_ofPred_eq, distBelow_sat_left hxy])
@@ -78,8 +78,9 @@ private theorem not_locallyConnectedSpace_XSet {FD : FiberData unitInterval} (D 
       exact hzU
     · change ((x α : unitInterval) : ℝ) = _
       rw [(hx α).resolve_left hne', splitMap_sat D α hxz, hg]
-  · obtain ⟨hpt, hmp⟩ := splitPt_and_splitMap_pos D hα
-    set pc := pieceRec D hα (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
+  · have hpt := splitPt_eq D α
+    have hmp := splitMap_eq D α
+    set pc := pieceRec D (fun ξ _ ↦ stage D ξ) (validBefore_stage D α)
       (chooseSplitPoint_mem D _ (validBefore_stage D α)) with hpc
     have hxv : splitMap D α x.val = FD.denseSeq k := (hbad x hx0).symm.trans (Subtype.ext hxu)
     have hmem : ∃ r, x.val ∈ (pc r).piece.set := by
@@ -91,7 +92,7 @@ private theorem not_locallyConnectedSpace_XSet {FD : FiberData unitInterval} (D 
     have hval (y : Ambient unitInterval) (hy : y ∈ (pc r).piece.set) :
         splitMap D α y = (pc r).piece.fn y := by
       rw [hmp]
-      exact stageMapPos_eq_of_mem D hα _ _ _ hy
+      exact stageMap_eq_of_mem D _ _ _ hy
     have hin (y : Ambient unitInterval) (hy : (pc r).piece.fn y ≠ FD.pt0) :
         y ∈ (pc r).piece.set := by_contra fun h ↦ hy ((pc r).piece.fnOut y h)
     have hpos (y : Ambient unitInterval) (hy : distBelow α y p ≤ 0) :
