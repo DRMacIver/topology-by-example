@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3075
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorRows.op3075
+points: 60
+notes: >-
+  The same zero-dimensional quotient as in TBE-OP-2234 has a cover by open sets each meeting
+  only countably many rows. Enumerating those rows in each member of a σ-discrete closed
+  refinement would express the union of the rows as an Fσ set, a contradiction.

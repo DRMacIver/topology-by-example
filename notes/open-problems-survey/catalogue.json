@@ -66531,8 +66531,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 14(a), p. 28",
-      "axioms_or_forcing_note": "ZFC problem; negative for non-regular Hausdorff spaces (Bonnett) and for non-locally-compact metric domains (Davis-Gruenhage-Nyikos).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(a), p. 28).",
+      "axioms_or_forcing_note": "ZFC. A quotient of a locally compact metrizable space suffices even with fibres of size at most two.",
+      "status_notes": "Negative. The Cantor row construction gives a zero-dimensional Hausdorff quotient which is neither perfect nor subparacompact. It answers both TBE-OP-2234 and TBE-OP-3075.",
       "rank": 2234,
       "id": "TBE-OP-2234"
     },
@@ -90237,8 +90237,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 14(c), p. 28",
-      "axioms_or_forcing_note": "ZFC covering problem; negative for Hausdorff non-regular spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 14(c), p. 28).",
+      "axioms_or_forcing_note": "ZFC. A quotient of a locally compact metrizable space suffices even with fibres of size at most two.",
+      "status_notes": "Negative. The Cantor row construction gives a zero-dimensional Hausdorff quotient which is neither perfect nor subparacompact. It answers both TBE-OP-2234 and TBE-OP-3075.",
       "rank": 3075,
       "id": "TBE-OP-3075"
     },

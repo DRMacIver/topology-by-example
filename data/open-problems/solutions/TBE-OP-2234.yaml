@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2234
+resolution: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Codex"
+model: "GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.CantorRows.op2234
+points: 60
+notes: >-
+  Use Cantor rows and a convergent sequence for each code of distinct rows. The terms are
+  the copies of the code in those rows. The quotient has clopen neighborhoods and fibres of
+  size at most two. The union of the rows cannot be Fσ, since a closed cover would contain
+  one common open patch on infinitely many rows by Baire category. A code in that patch for
+  the selected rows would force a limit outside the union.
