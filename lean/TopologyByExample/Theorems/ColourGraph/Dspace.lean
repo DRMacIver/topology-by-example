@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Theorems.ColourGraph.Rectangles
 public import TopologyByExample.Theorems.ColourGraph.Stable
 public import TopologyByExample.Theorems.DenseSets
+public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.SparseTwin062
 
 /-!
@@ -86,10 +87,12 @@ private theorem projected_thin (hi : ¬ HasIsolatedPoint D) (N : X → Set X) {S
   exact hi ⟨_,he ▸ ho.inter isOpen_interior⟩
 
 include g in
-/-- Every graph over a crowded nodec T₁ Baire P-space with
-second-countable vertical space is a D-space in van Douwen's sense. -/
-theorem dspace [BaireSpace D] [PSpace D] [SecondCountableTopology Y]
+/-- Every graph over a crowded nodec T₁ P-space with second-countable
+vertical space is a D-space in van Douwen's sense. The base is
+automatically Baire. -/
+theorem dspace [PSpace D] [SecondCountableTopology Y]
     (hd : NodecSpace D) (hi : ¬ HasIsolatedPoint D) : VanDouwenDSpace X := by
+  have : BaireSpace D := NodecSpace.baire_of_almostP hd AlmostPSpace.of_pSpace
   intro N hn
   obtain ⟨S,hcov,hs⟩ := greedy_cover N fun x ↦ (hn x).1
   obtain ⟨K,hk⟩ := exists_seq_basis Y

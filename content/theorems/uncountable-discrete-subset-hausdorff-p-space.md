@@ -7,18 +7,16 @@ lean: TopologyByExample.ColourGraph.uncountable_discrete
 ---
 ## Statement
 
-Every uncountable subset of a Hausdorff P-space contains an
-uncountable discrete subset.
+Every uncountable subset of a [Hausdorff](../properties/t2.md)
+[P-space](../properties/p-space.md) contains an uncountable
+[discrete](../properties/discrete.md) subset.
 
 ## Proof
 
-Otherwise the subspace on that subset would have countable spread,
-hence satisfy the countable chain condition. A Hausdorff P-space
-with the countable chain condition is discrete. Indeed for each
-point $x$, take a maximal disjoint family of open sets whose
-closures miss $x$. Their union is dense outside $x$, since
-Hausdorffness separates every other point from $x$ by disjoint
-open sets. The family is countable. Its closed sets of the form
-$\overline U$ have closed union by the P-space property, so their
-union contains every point except $x$. Thus $x$ is isolated.
-This contradicts countable spread of an uncountable subspace. $\blacksquare$
+Otherwise the subspace on that subset would have
+[countable spread](../properties/countable-spread.md), hence satisfy
+the [countable chain condition](countable-spread-implies-countable-chain-condition.md).
+It is again a Hausdorff P-space, so it is
+[Alexandrov](r1-ccc-p-space-implies-alexandrov.md). A $T_1$ Alexandrov
+space is discrete, so this uncountable subspace would be discrete,
+contradicting countable spread. $\blacksquare$

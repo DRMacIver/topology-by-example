@@ -7,10 +7,13 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.open_invariant
 ---
 ## Statement
 
-Suppose $X\subseteq D\times Y$ is a graph over a subset of a
-nonempty Baire P-space $D$ and $Y$ is regular, second countable
-and $T_0$. Assume every colour in $Y$ occurs above every nonempty
-open subset of $D$.
+Let $D$ be a nonempty [Baire](../properties/baire.md)
+[P-space](../properties/p-space.md) and $Y$ a
+[regular](../properties/regular.md)
+[second-countable](../properties/second-countable.md)
+[$T_0$](../properties/t0.md) space. Let $X\subseteq D\times Y$ be a subspace on which the first projection is
+injective. We call the second coordinate of a point its *colour*.
+Assume that every colour in $Y$ occurs above every nonempty open subset of $D$.
 
 If $X$ has [open homeomorphism orbits](../properties/open-orbits.md),
 then any closed subset $S$ of $Y$ carried into itself by all

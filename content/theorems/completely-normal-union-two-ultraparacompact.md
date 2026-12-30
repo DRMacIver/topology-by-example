@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [completely-normal, ultraparacompact, dim-at-most-one]}
 status: lean
 lean: TopologyByExample.ColourGraph.dimension_of_two_pieces
+references:
+  - {source: engelking-dimension-1978, locator: "Corollary 3.1.18, p. 215", note: "for hereditarily normal spaces covered by n+1 subspaces of covering dimension at most zero"}
 ---
 ## Statement
 

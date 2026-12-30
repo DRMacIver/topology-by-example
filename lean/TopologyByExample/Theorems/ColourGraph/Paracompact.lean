@@ -35,7 +35,7 @@ namespace GraphMap
 
 variable (g : GraphMap X D Y) {A B : Set X}
 
-variable [BaireSpace D] [PSpace D] [T1Space D] [RegularSpace Y] [SecondCountableTopology Y]
+variable [PSpace D] [T1Space D] [RegularSpace Y] [SecondCountableTopology Y]
 
 include g in
 /-- A graph over a base of cardinality at most continuum with the
@@ -43,6 +43,8 @@ nowhere dense clopen neighbourhood property is paracompact. -/
 theorem paracompact (h : ClopenOnNowhereDense D) (c : D ↪ (ℕ → Bool)) :
     ParacompactSpace X := by
   have := g.completely_normal h
+  have : BaireSpace D :=
+    NodecSpace.baire_of_almostP (fun _ he ↦ h.closed he) AlmostPSpace.of_pSpace
   refine ⟨fun ι U ho hc ↦ ?_⟩
   obtain ⟨E,V,he,hn,hv,hs,hcov,hf⟩ := g.dense_refinement ho hc
   obtain ⟨W,hw,hl,ht,hr⟩ := g.exceptional_refinement h c hn ho hc

@@ -7,15 +7,25 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.dense_cozero
 ---
 ## Statement
 
-Let $D$ be a $T_1$ Baire P-space in which every nowhere dense
-set has a clopen neighbourhood inside every prescribed open
-neighbourhood. Let $Y$ be a nonempty second-countable metrizable
-space without isolated points. Let $X\subseteq D\times Y$ be a
-graph with every colour occurring over every nonempty base open
-set. Then each open $U\subseteq X$ contains a cozero subset dense
-in $U$.
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) in which every
+nowhere dense set has a clopen neighbourhood inside every prescribed
+open neighbourhood. Let $Y$ be a nonempty
+[second-countable](../properties/second-countable.md)
+[metrizable](../properties/metrizable.md) space without
+[isolated points](../properties/has-isolated-point.md). Let
+$X\subseteq D\times Y$ be a subspace on which the first projection is
+injective, and suppose that every $y\in Y$ is the second coordinate of
+a point of $X$ over each nonempty open subset of $D$. We call the
+second coordinate of a point its *colour*. Then each open
+$U\subseteq X$ contains a
+[cozero set](../glossary/zero-and-cozero-sets.md) dense in $U$.
 
 ## Proof
+
+Nowhere dense subsets of $D$ are closed, since each point outside one
+is missed by a clopen neighbourhood of it. As $D$ is also an
+[almost P-space](p-space-implies-almost-p-space.md), it is
+[Baire](nodec-almost-p-space-imply-baire.md).
 
 Write $U$ as the union of traces of countably many open rectangles
 $H_n\times K_n$, grouping basic rectangles by a countable vertical

@@ -9,7 +9,8 @@ lean: TopologyByExample.ColourGraph.GraphMap.countable_dimensional
 
 Suppose $D$ is [zero-dimensional](../properties/zero-dimensional.md)
 and $Y$ is [countable-dimensional](../properties/countable-dimensional.md).
-Every graph $X\subseteq D\times Y$ is countable-dimensional.
+Every subspace $X\subseteq D\times Y$ on which the first projection
+is injective is countable-dimensional.
 
 ## Proof
 

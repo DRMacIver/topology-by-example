@@ -1,0 +1,1062 @@
+\chapter{Topological Groups and Malykhin's Problem}
+\label{ch:topological-groups}
+
+Imposing a continuous group structure transforms classical convergence and
+compactness questions. A Hausdorff topological group is homogeneous and
+completely regular; its convergence properties at the identity determine
+them everywhere. In this chapter we present forcing resolutions across six
+core themes: Malykhin's problem on Fr\'echet--Urysohn groups, hereditarily
+normal countably compact groups, countably compactable abelian groups under
+$\GCH$, Ramsey and $\alpha_2$ groups, Lindel\"of $P$-groups under $\PFA$,
+and Sipacheva's extremally disconnected group from a normal ultrafilter.
+
+\section{Malykhin's Problem and the Ideal Dichotomy}
+\label{sec:app-malykhin}
+
+Malykhin asked whether every separable (equivalently, countable) Hausdorff
+Fr\'echet--Urysohn topological group must be metrizable. Under $\CH$,
+there are nonmetrizable separable Fr\'echet--Urysohn groups; in the
+opposite direction, Hru\v{s}\'ak and Ramos-Garc\'ia
+\cite{hrusak-ramos-garcia-2014} resolved Malykhin's problem positively in a
+forcing model satisfying an ideal dichotomy (extended to sequential
+precompact groups by Shibakov \cite{shibakov-2020-precompact} and
+Hru\v{s}\'ak--Shibakov \cite{qagt-v41n1-p29-hrusak}).
+
+\begin{theorem}[Malykhin's problem and precompact sequential groups]
+\label{thm:app-malykhin}
+\begin{enumerate}
+  \item Under $\CH$, there exists a countably compact, separable,
+    nonmetrizable Boolean Hausdorff Fr\'echet--Urysohn topological group
+    (hence refuting Malykhin's conjecture; compare Shibakov
+    \cite{shibakov-2020-precompact}, who constructed a non-$\alpha_3$ example
+    under $\Diam$).
+  \item Relative to $\ZFC$ (without large cardinals), in the ideal-dichotomy
+    model of Hru\v{s}\'ak and Ramos-Garc\'ia \cite{hrusak-ramos-garcia-2014}:
+    \begin{enumerate}
+      \item every countable (and hence every separable) Hausdorff
+        Fr\'echet--Urysohn topological group is metrizable (in particular,
+        the double arrow space does not embed into any Hausdorff Fr\'echet
+        group);
+      \item every countable precompact subgroup of a Hausdorff sequential
+        group (in particular, every precompact Hausdorff sequential group
+        topology on $\mathbb{Z}$) is metrizable \cite{shibakov-2020-precompact,qagt-v41n1-p29-hrusak}.
+    \end{enumerate}
+\end{enumerate}
+Consequently, Malykhin's problem is independent of $\ZFC$ (no large
+cardinals required).
+\end{theorem}
+
+\begin{proof}
+\emph{Counterexample under $\CH$ (construction of a separable, countably
+compact, nonmetrizable, Boolean Fr\'echet--Urysohn group failing
+$\alpha_1$).}
+Set $F = \mathbb{Z}/2$, $K = F^{\N \times \N}$ (grouping coordinates into
+rows $r \in \N$), and $W = \N \to_0 F$ (finitely supported sequences).
+Write $e_{r, k} \in K$ for the unit vector supported at $(r, k)$. For each
+row $r$ and $a \in W$, define the continuous character
+\[
+  \operatorname{ev}_r(a)(x) = \sum_{k \in \mathrm{supp}(a)} a(k)\, x(r, k).
+\]
+For a family of sequences $U \subseteq K^{\N}$, put
+\[
+  \mathrm{pool}_r(U) = \{a \in W : \forall z \in U,\; \forall k \in \N,\;
+  \operatorname{ev}_r(a)(z_k) = 0\},
+\]
+and call $U$ \emph{good} if $\mathrm{pool}_r(V)$ is infinite for every
+$r \in \N$ and every finite $V \subseteq U$. Three elementary facts drive
+the recursion:
+\begin{enumerate}
+  \item \emph{Fresh annihilator:} if $\mathrm{pool}_r(U)$ is infinite and
+    $A \subseteq K$, $B \subseteq W$ are finite, then some
+    $a \in \mathrm{pool}_r(U) \setminus B$ vanishes under
+    $\operatorname{ev}_r(a)$ on all of $A$ (since $F^A$ is finite, some
+    fibre of $a \mapsto (\operatorname{ev}_r(a)(x))_{x \in A}$ is
+    infinite; take differences $c - b$ from a fixed $b$ in that fibre).
+  \item \emph{Thinning a null sequence:} if $U$ is countable and good and
+    $z_k \to 0$ in $K$, then there exists $t : \N \to \N$ with $t(n) \to
+    \infty$ such that $U \cup \{z \circ t\}$ is good (enumerate
+    $\N \times [U]^{<\omega} \times \N$ as $((r_n, V_n), \ell_n)$, and
+    recursively pick distinct $w_n \in \mathrm{pool}_{r_n}(V_n)$ vanishing
+    on $\{z_{t_i} : i < n\}$ and $t_n \ge n$ so large that
+    $\operatorname{ev}_{r_i}(w_i)(z_{t_n}) = 0$ for all $i \le n$, using
+    continuity of each $\operatorname{ev}_{r_i}(w_i)$).
+  \item \emph{Character construction:} if $U$ is countable and good, every
+    $z \in U$ tends to $0$ in $K$, and $f : \N \to \N$, then there is a
+    homomorphism $\chi : K \to F$ such that $\chi(z_k) = 0$ eventually for
+    every $z \in U$, and for every $r \in \N$: $\chi(e_{r, k}) = 0$
+    eventually in $k$, $\chi(e_{r, j}) = 0$ for all $j < f(r)$, and
+    $\chi(e_{r, k}) \neq 0$ for some $k \ge f(r)$. (Enumerate $U$ via
+    $j : U \hookrightarrow \N$, put $V_r = \{z \in U : j(z) \le r\}$,
+    choose nonzero $w_r \in \mathrm{pool}_r(V_r)$ vanishing on $\{e_{r, i}
+    : i < f(r)\}$, and let $\chi \in F^K$ be a cluster point of
+    $p_n = \sum_{r < n} \operatorname{ev}_r(w_r)$ along a nonprincipal
+    ultrafilter on $\N$. Pointwise limits preserve addition;
+    $p_n(e_{r, k}) = w_r(k)$ for $n > r$; and for $z \in U$ with $m = j(z)$,
+    $\operatorname{ev}_r(w_r)(z_k) = 0$ for all $r \ge m$ and eventually for
+    all $r < m$.)
+\end{enumerate}
+
+Given a family of characters $\chi = (\chi_\alpha)_{\alpha < \omega_1}$ on
+$K$, define the Boolean subgroup
+\[
+  G(\chi) = \{(x, y) \in K \times F^{\omega_1} : \{\alpha < \omega_1 :
+  y(\alpha) \neq \chi_\alpha(x)\} \text{ is countable}\}
+  \le K \times F^{\omega_1}.
+\]
+Under $\CH$, enumerate as $(s_\alpha, b_\alpha)_{\alpha < \omega_1}$ all
+pairs consisting of a matrix $s : \N \times \N \to K \times F^{\omega_1}$
+whose second coordinates have countable support (so each $s_\alpha$ appears
+at some stage $\alpha$ above all its supports) and a function
+$b_\alpha : \N \to \N$. Recursively construct $(\chi_\alpha, z_\alpha)$
+for $\alpha < \omega_1$ keeping $U_{<\alpha} = \{z_\beta : \beta < \alpha\}$
+good, each $z_\beta \to 0$, and each $\chi_\beta(e_{r, k}) = 0$ eventually
+in $k$:
+\begin{enumerate}
+  \item Form the compact metrizable projection
+    $\operatorname{view}_{<\alpha}(p) = (p_1, (\chi_\beta(p_1) +
+    p_2(\beta))_{\beta < \alpha}) \in K \times F^\alpha$. Extract
+    $t : \N \to \N \times \N$ with $\pi_1(t(n)) \to \infty$ such that
+    $\operatorname{view}_{<\alpha}(s_\alpha(t(n)))$ converges to some
+    $p \in K \times F^\alpha$, taking $p = 0$ whenever every row of
+    $\operatorname{view}_{<\alpha} \circ s_\alpha$ accumulates at $0$.
+  \item Thin $z'_n = (s_\alpha(t(n)))_1 - p_1 \to 0$ to $z_\alpha =
+    z' \circ u$ keeping $U_{\le \alpha} = U_{<\alpha} \cup \{z_\alpha\}$
+    good.
+  \item Enumerate $\alpha$ injectively into $\N$ via $j : \alpha
+    \hookrightarrow \N$, choose $g(r) \ge b_\alpha(r)$ so large that
+    $\chi_\beta(e_{r, k}) = 0$ for all $k \ge g(r)$ and all $\beta <
+    \alpha$ with $j(\beta) \le r$, and apply the character construction to
+    $(U_{\le \alpha}, g)$ to obtain $\chi_\alpha$.
+\end{enumerate}
+For the resulting group $G(\chi)$:
+\begin{itemize}
+  \item \emph{Matrix capture:} Given any matrix $a : \N \times \N \to
+    G(\chi)$, set $u(i) = (a(i)_1, (a(i)_2(\beta) -
+    \chi_\beta(a(i)_1))_\beta)$ and pick stage $\alpha$ where $s_\alpha =
+    u$ and all supports lie below $\alpha$. Then
+    $\operatorname{view}_{<\alpha}(u(i)) = (a(i)_1, a(i)_2 \upharpoonright
+    \alpha)$. At stage $\alpha$, $a(t(n))$ converges on $K \times F^\alpha$
+    to $p$ (with $p = 0$ if every row accumulates at $0$), and for every
+    $\beta \ge \alpha$, $\chi_\beta$ kills a tail of $z_\alpha$, so
+    $\chi_\beta(a(t(n))_1) = \chi_\beta(p_1)$ eventually. Setting
+    $y(\beta) = p_2(\beta)$ ($\beta < \alpha$) and $y(\beta) =
+    \chi_\beta(p_1)$ ($\beta \ge \alpha$) gives $a(t(n)) \to (p_1, y) \in
+    G(\chi)$.
+  \item \emph{Countable compactness and $\alpha_4$:} Apply matrix capture
+    to constant-row matrices $(n, m) \mapsto a_n$ for countable
+    compactness, and to translated sequences converging to $0$ for
+    $\alpha_4$.
+  \item \emph{Fr\'echet--Urysohn:} Let $x \in \cl{A}$ in $G(\chi)$, and
+    set $B = \{y \in G(\chi) : y_1 = x_1 \land y \in
+    \operatorname{cl}_{\mathrm{seq}}(A)\}$. Because $K$ is metrizable, every closed
+    neighbourhood $V$ of $x$ contains a sequence in $A$ whose first
+    coordinates converge to $x_1$; matrix capture extracts a convergent
+    subsequence in $V$ with limit in $B$, so $x \in \cl{B}$. Points of $B$
+    differ from $x$ on only countably many coordinates in $F^{\omega_1}$,
+    so a standard $\Sigma$-product recursion yields a sequence $u_n \in B$
+    converging to $x$. Picking sequences $a_{n, m} \in A$ converging to
+    $u_n$ and applying matrix capture to $(n, m) \mapsto v(m)$ for an
+    enumeration $v$ of $\{a_{n, m}\}$ yields a sequence in $A$ converging
+    to $x$.
+  \item \emph{Separability:} The countable subgroup $D =
+    \{\mathrm{graph}_\chi(a) : a \in K,\; \mathrm{supp}(a) \text{ finite}\}$
+    is dense: given $(x, y) \in K \times F^{\omega_1}$, finite
+    $S \subseteq \N \times \N$, and finite $T \subseteq \omega_1$, induct
+    on $\max(T)$: if $\chi_\alpha(a) \neq y(\alpha)$ ($\alpha = \max T$),
+    pick a row $r$ above all rows in $S$ and beyond the disjointness
+    threshold between $\alpha$ and every $\beta \in T \setminus \{\alpha\}$,
+    pick $k$ with $\chi_\alpha(e_{r, k}) = 1$ (forcing
+    $\chi_\beta(e_{r, k}) = 0$ for $\beta \in T \setminus \{\alpha\}$),
+    and replace $a$ by $a + e_{r, k}$.
+  \item \emph{Failure of first countability and $\alpha_1$:} Each row
+    $\mathrm{graph}_\chi(e_{r, k}) \to 0$ as $k \to \infty$. If $(U_r)$
+    were a decreasing countable local base at $0$ (or if a single sequence
+    $t_n \to 0$ swallowed a tail of every row), choose $f(r)$ so that
+    $\mathrm{graph}_\chi(e_{r, k}) \in U_r$ (resp.\ in $\mathrm{range}(t)$)
+    for all $k \ge f(r)$. Picking $\alpha$ with $b_\alpha = f$ gives
+    $k(r) \ge f(r)$ with $\chi_\alpha(e_{r, k(r)}) = 1$ for all $r$,
+    contradicting convergence to $0$ on coordinate $\alpha$.
+\end{itemize}
+
+\emph{Positive consistency in the ideal-dichotomy model (no large
+cardinals).}
+Call a quadruple $(I, D, C, f)$ (with $I, D, C \subseteq \pow{\N}$ and
+$f : \N \times \N \to \N$) a \emph{strong obstruction} if:
+\begin{enumerate}
+  \item $I$ is a proper ideal on $\N$ containing all finite sets;
+  \item (\emph{index tests}) whenever $X \notin I$ is covered by sets
+    $F_j \in I$ ($j \in \N$), there exist infinite $Z_i \subseteq \N$
+    ($i \in \N$) such that for every $Y \in I$, some $i$ has
+    $Z_i \setminus \{j : (X \setminus Y) \cap F_j \neq \emptyset\}$ finite;
+  \item (\emph{splitting}) for every sequence $(X_i)$ in $\pow{\N}$, some
+    $d \in D$ satisfies $X_i \notin I \implies X_i \cap d \notin I$ for
+    all $i$;
+  \item (\emph{covering}) for every sequence of relations $R_i \subseteq
+    \N^2$ satisfying $R_i(a, b) \lor R_i(a, f(a, b))$ for all $a, b$, some
+    $c \in C$ satisfies $\{a : \exists b \in c,\; m < b \land R_i(a, b)\}
+    \notin I$ for all $i, m \in \N$;
+  \item (\emph{orthogonality}) $c \cap d$ is finite for all $c \in C$ and
+    $d \in D$;
+  \item (\emph{extraction}) for every $A \subseteq \N$, either some
+    $d \in D$ satisfies $b \in d \lor f(a, b) \in d$ for all $a \in A$ and
+    $b \in \N$, or there exist infinite $E_i \subseteq A$ ($i \in \N$)
+    such that for every $d \in D$, some $i$ has $E_i \cap d$ finite.
+\end{enumerate}
+The \emph{strong ideal dichotomy} asserts that no strong obstruction
+exists.
+
+To force this principle (together with $\frakb > \aleph_1$ and
+$\covM > \aleph_1$) without large cardinals, start over a countable
+transitive model $M \models V = L$ (providing $\GCH$ and $\DiamStat$ on
+$\omega_2$). For any ideal $I$ on $\omega$, define the $\sigma$-centred
+\emph{filter-Laver poset} $\mathbb{L}_I$: conditions are pairs
+$(s, \varphi)$ with $s \in \omega^{<\omega}$ and $\varphi \subseteq
+\omega^{<\omega} \times \omega$ assigning an $I$-small forbidden set
+$\varphi(u) \in I$ to each stem $u$, ordered by $(s, \varphi) \le (t, \psi)$
+when $t \subseteq s$, $\psi \subseteq \varphi$, and every new step
+$u^\frown k \subseteq s$ beyond $t$ avoids $\psi(u)$. Perform a
+finite-support ccc iteration $\mathbb{P}_{\omega_2}$ of length $\omega_2$
+guided by a $\DiamStat$-sequence predicting subsets $S_\alpha \subseteq
+\omega_1 \times \omega$: if the row-complements of $S_\alpha$ list a
+proper ideal $I$ satisfying index tests in $V_\alpha$, force with
+$\mathbb{L}_I$; otherwise force with Hechler forcing $\mathbb{D}$ (which
+occurs cofinally often, e.g.\ when $\pow{\omega}$ is predicted, driving
+$\frakb > \aleph_1$ and $\covM > \aleph_1$).
+
+Every iterand is $\sigma$-centred and preserves two combinatorial
+properties of $\omega_1$-sequences of subsets of $\omega$:
+\begin{itemize}
+  \item \emph{Narrowness} of $L \subseteq \omega_1 \times \omega$ (every
+    infinite $X \subseteq \omega$ meets a tail of rows $L_\eta$
+    infinitely). Hechler forcing preserves narrowness directly. For
+    $\mathbb{L}_I$ with index tests, given a name $\dot{X}$ for an
+    infinite set, let $Y = \{(t, j) : \text{no } (t, \varphi) \text{
+    excludes } j\}$ and $\mathrm{Fresh}(Y, t) = \{k : \exists j,\;
+    (t^\frown k, j) \in Y \land (t, j) \notin Y\}$. For fixed $(t, j)$,
+    $\{k : (t^\frown k, j) \in Y \land (t, j) \notin Y\} \in I$; blocking
+    all $I$-small $\mathrm{Fresh}(Y, t)$ forces any extension admitting a
+    new $i \in \dot{X}$ above $\{j : (s, j) \in Y\}$ to pass through a
+    stem $u$ with $\mathrm{Fresh}(Y, u) \notin I$, where index tests plus
+    narrowness of $L$ yield arbitrarily large $j \in L_\eta$ and an
+    allowed $k \notin \varphi(u)$ with $(u^\frown k, j) \in Y$.
+  \item \emph{Tail-hitting of pair-transversals} for $T \subseteq
+    \omega_1 \times \omega$ relative to a family $E$ of pairs in $\omega$
+    (every $X$ meeting every $e \in E$ hits a tail of rows $T_\eta$).
+    For any $\sigma$-centred poset with centred pieces $C_n$, put
+    $A_n = \{i : \forall p \in C_n\, \exists q \le p\, (q \Vdash i \in
+    \dot{X})\}$; every $e \in E$ meets $A_n$ (else two conditions in $C_n$
+    exclude both elements of $e$), so $A_n$ hits $T$ past $\xi_n$, and
+    $\sup_n \xi_n < \omega_1$ gives the tail bound.
+\end{itemize}
+Now suppose $(I, D, C, f)$ is a strong obstruction in $V_{\omega_2}$.
+By ccc reflection and $\DiamStat$, pick a stage $\alpha < \omega_2$ where
+$J = I \cap V_\alpha$, $D_0 = D \cap V_\alpha$, $C_0 = C \cap V_\alpha$
+reflect the ideal, index-test, splitting, and covering clauses, so stage
+$\alpha$ forces with $\mathbb{L}_J$ adding generic values
+$A = \bigcup\{\mathrm{range}(s) : (s, \varphi) \in H\}$. Since $V_\alpha
+\models \CH$, build tables $L, T \subseteq \omega_1 \times \omega$ with
+rows in $D_0, C_0$ splitting every $J$-positive $X \in V_\alpha$ and
+covering every $f$-large $R \in V_\alpha$ on tail rows. In $V_{\alpha+1}$,
+setting $L'_\eta = L_\eta \cup (\omega \setminus A)$, blocking $J$-small
+diagonals $\{k : (u^\frown k, k) \in W\}$ makes $L'$ narrow; and for any
+$X \in V_{\alpha+1}$ hitting all $\{b, f(a, b)\}$ ($a \in A$), the sprout
+relations $\{(a, b) : (s^\frown a, b) \text{ not excluded below } p\}$ are
+$f$-large, so $T$ hits all $A$-pair transversals on a tail. Both
+properties survive to $V_{\omega_2}$. Applying extraction to $A$ in
+$V_{\omega_2}$: if some $d \in D$ hits every $\{b, f(a, b)\}$, then $d$
+meets a tail row $T_\eta \in C$ infinitely, contradicting orthogonality;
+if infinite $E_i \subseteq A$ defeat every $d \in D$, narrowness of $L'$
+gives a tail row $L'_\eta$ meeting every $E_i$ infinitely, so for
+$d = L_\eta \in D$ we have $E_i \cap d = E_i \cap L'_\eta$ infinite for
+all $i$, again a contradiction.
+
+\emph{Proof of (2)(a): countable and separable Fr\'echet groups.}
+Suppose $G$ is a countable, Hausdorff, Fr\'echet--Urysohn, nonmetrizable
+topological group (so $G$ is infinite and finite sets are nowhere dense).
+Fix a bijection $e : \N \simeq G$ and $g \in G \setminus \{1\}$, and
+transport to $\N$: $I$ = nowhere dense subsets of $G$; $D$ = complements
+of neighbourhoods of $1$; $C$ = sets converging to $1$; and
+$f(a, b) = e^{-1}(\mathrm{twist}_g(e(a), e(b)))$ where $\mathrm{twist}_g(1,
+y) = g$ and $\mathrm{twist}_g(x, y) = xy^{-1}$ ($x \neq 1$). We verify
+the strong obstruction clauses:
+\begin{itemize}
+  \item \emph{Index tests:} For $X$ somewhere dense and nowhere dense
+    $F_j$, enumerate the nonempty countable open set
+    $U = \mathrm{int}(\cl{X}) = \{u_i\}$. At each $u_i$, pick $w_n \in
+    U \setminus \{u_i\}$ converging to $u_i$; since $B_n = \{u_i\} \cup
+    \bigcup_{j \le n} F_j$ is nowhere dense, pick $v_{n, m} \in X
+    \setminus B_n$ converging to $w_n$. By Fr\'echet--Urysohn, extract an
+    infinite $E_i \subseteq \bigcup_n \mathrm{range}(v_n) \subseteq X$
+    converging to $u_i$; then $E_i \cap F_j$ is finite for every $j$. Any
+    nowhere dense $Y$ misses some $u_i \in U$, so $E_i \cap Y$ is finite.
+  \item \emph{Splitting:} If no $W \in \mathcal{N}(1)$ left every
+    somewhere dense $X_i \setminus W$ somewhere dense, then setting
+    $U_i = \mathrm{int}(\cl{X_i})$, for any $V \in \mathcal{N}(1)$ pick
+    closed symmetric $W \in \mathcal{N}(1)$ with $W^2 \subseteq V$; some
+    $X_i$ has $U_i \subseteq W$, giving $U_i U_i^{-1} \subseteq V$. Thus
+    $\{U_i U_i^{-1}\}$ is a countable local base at $1$, so $G$ is
+    metrizable by Birkhoff--Kakutani, contradiction.
+  \item \emph{Covering:} For $f$-large $R_i$, put $A_{i, b} = \{a :
+    R_i(a, b)\}$ and $B_i = \{b : A_{i, b} \in I\}$. Pick infinite $c \to
+    1$ almost disjoint from every $B_i \in I$ and every $A_{i, b} b^{-1}$
+    (when $A_{i, b} \in I$). If $S = \{a : \exists b \in c \setminus F,\;
+    R_i(a, b)\} \in I$: if $B_i \in I$, pick $b \in c \setminus (F \cup
+    B_i)$ to get $A_{i, b} \subseteq S \in I$, contradiction; if
+    $B_i \notin I$, then $B_i \subseteq \cl{S}$ (for $b \in B_i$ and
+    $U \in \mathcal{N}(b)$, pick $t \in c$ avoiding $F$, $\{b^{-1}\}$,
+    $\{t : tb \notin U\}$, and $c \cap A_{i, b} b^{-1}$, giving
+    $\neg R_i(tb, b)$ and hence $R_i(tb, t)$, so $tb \in S \cap U$),
+    contradicting $\cl{S} \in I$.
+  \item \emph{Orthogonality and extraction:} Orthogonality is immediate.
+    For $A \subseteq G$, if $1 \in \cl{A \setminus \{1\}}$, Fr\'echet--Urysohn
+    gives an infinite $c \subseteq A \setminus \{1\}$ converging to $1$;
+    otherwise pick closed symmetric $W \in \mathcal{N}(1)$ with
+    $W^2 \cap \cl{A \setminus \{1\}} = \emptyset$ and set
+    $d = (W \setminus \{g\})^c \in D$ (if $a \in A$ and $b \notin d$, then
+    $b \in W \setminus \{g\}$, so $\mathrm{twist}_g(a, b) \in d$).
+\end{itemize}
+This contradicts the strong ideal dichotomy. Hence every countable
+Hausdorff Fr\'echet group is metrizable. If $H$ is separable Hausdorff
+Fr\'echet, its countable dense subgroup $S$ is metrizable, and the
+closures of a countable local base at $1$ in $S$ form a countable local
+base at $1$ in $H$, so $H$ is metrizable by Birkhoff--Kakutani. In
+particular, the double arrow space (separable, nonmetrizable) cannot
+embed in any Hausdorff Fr\'echet group (as any separable subspace lies in
+the closure of the countable subgroup it generates).
+
+\emph{Proof of (2)(b): countable precompact subgroups of sequential groups.}
+Suppose $H \le G$ is a countable, nonmetrizable, precompact subgroup of a
+Hausdorff sequential group $G$. First we establish \emph{avoidance} in
+$H$: for any $x \in H$ and nowhere dense $N_j \subseteq H$, there is a
+sequence $v_n \to x$ in $H \setminus \{x\}$ eventually avoiding every
+$N_j$. Enumerate finite subsets of $H$ as $(F_i)$, put $T_i = \{1\} \cup
+\bigcup_{j \le i} (a_j N_j)$ (listing all left translates of all $N_j$),
+pick $t_i \in H \setminus \bigcup_{g \in F_i} g T_i$, and set $E =
+\bigcup_i F_i^{-1} t_i \subseteq H \setminus \{1\}$. By precompactness,
+every open $U \ni 1$ has some $F_i U = H$, giving $F_i^{-1} t_i \cap U
+\neq \emptyset$, so $1 \in \cl{E}$, while $E$ meets every $a N_j$ in a
+finite set. Since $G$ is sequential and $1 \in \cl{E} \setminus E$, pick
+$s_n \in E$ converging in $G$ to some $y \in G \setminus E$. Because
+$B_n = \{s_n\} \cup \bigcup_{j \le n} (E \cap s_n x^{-1} N_j)$ is finite
+and misses $y$, pick $m_n \ge n$ with $s_{m_n} \notin B_n$; then
+$v_n = x s_n^{-1} s_{m_n} \in H$ satisfies $v_n \to x$, $v_n \neq x$, and
+$v_n \notin N_j$ for $n \ge j$.
+
+Now transport the nowhere dense ideal on $H$, neighbourhood complements,
+convergent sets, and $\mathrm{twist}_g$ to $\N$ via $e : \N \simeq H$.
+Splitting, covering, and orthogonality hold by the same arguments as in
+(2)(a). For index tests, if $X \subseteq H$ is somewhere dense and covered
+by nowhere dense $N_j$, put $S_j = X \cap N_j$. Call $x \in G$
+\emph{tested} if there exist infinite $Z_i \subseteq \N$ such that every
+$Y \subseteq G$ meeting each $Z_i$ on infinitely many indices $j$ with
+$S_j \subseteq Y$ has $x \in \cl{Y}$. The set $\{y \in G : y \text{ tested
+or } \exists j,\; y \in \cl{S_j}\}$ is sequentially closed (hence contains
+$\cl{\bigcup_j S_j}$). Enumerating $U = \mathrm{int}_H(\cl{X}^H) =
+\{x_k\}$, applying avoidance at each $x_k$ to $(\cl{S_j}^H)$ rules out the
+single-piece option and shows every $x_k$ is tested; pooling the
+countable families $(Z_{k, \ell})$ gives index tests. For extraction, if
+$1 \in \cl{A \setminus \{1\}}^H$, the set $A \cup \{y : \exists$ infinite
+$E_i \subseteq A$ with every $U \in \mathcal{N}(y)$ containing a cofinite
+part of some $E_i\}$ is sequentially closed, yielding the required rows
+$(E_i)$; otherwise $d = (W \setminus \{g\})^c \in D$ works as in (2)(a).
+This yields a strong obstruction, contradicting the strong ideal
+dichotomy. Hence $H$ is metrizable (applying this to $G = \mathbb{Z}$
+gives metrizability of every precompact Hausdorff sequential group
+topology on $\mathbb{Z}$).
+(Under $\CH$ the conclusion of (2)(b) fails: a countable dense subgroup of
+the group in (1) is precompact and nonmetrizable.)
+\end{proof}
+
+\section{Hereditarily Normal Countably Compact Groups}
+\label{sec:app-hfd-groups}
+
+Does every hereditarily normal ($T_5$) countably compact Hausdorff
+topological group have to be compact? Hajnal and Juh\'asz
+\cite{hajnal-juhasz-1976-hfd} answered this negatively under $\CH$, whereas
+$\PFA$ forces an affirmative answer (compare Buzyakova
+\cite{buzyakova-2012-hereditarily-normal-groups}).
+
+\begin{theorem}[Independence for $T_5$ countably compact groups]
+\label{thm:app-hfd-group}
+The statement ``every hereditarily normal countably compact Hausdorff
+topological group is compact'' fails under $\CH$ and holds under $\PFA$, and
+so is independent of $\ZFC$ relative to a supercompact cardinal:
+\begin{enumerate}
+  \item Under $\CH$, there exists a hereditarily normal, countably compact,
+    noncompact Hausdorff Boolean group \cite{hajnal-juhasz-1976-hfd}.
+  \item Under $\PFA$ (consistent relative to a supercompact cardinal), every
+    hereditarily normal countably compact Hausdorff topological group is
+    compact (in fact metrizable)
+    \cite{nyikos-soukup-velickovic-1995,buzyakova-2012-hereditarily-normal-groups}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) \emph{Failure under $\CH$ \cite{hajnal-juhasz-1976-hfd}.}
+Write $\mathrm{Cube} = (\mathbb{Z}/2)^{\omega_1}$, and for finite
+$a \subseteq \omega_1$ and $e \in \mathrm{Cube}$ put $\mathrm{cyl}(a, e) =
+\{y \in \mathrm{Cube} : y \upharpoonright a = e \upharpoonright a\}$. Call
+$S \subseteq \mathrm{Cube}$ \emph{finally dense from $\beta$} if
+$S \cap \mathrm{cyl}(b, e)$ is infinite for every finite $b \subseteq
+[\beta, \omega_1)$ and every $e \in \mathrm{Cube}$, and call
+$X \subseteq \mathrm{Cube}$ \emph{hereditarily finally dense} (HFD) if
+every infinite subset of $X$ is finally dense from some $\beta < \omega_1$.
+
+Fix the \emph{ample} subset $\Lambda = \{v \in (\mathbb{Z}/2)^3 :
+v(1) = 1 \lor v(2) = 1\}$ (every nonzero linear functional
+$(\mathbb{Z}/2)^3 \to \mathbb{Z}/2$ takes both values $0, 1$ on $\Lambda$),
+and let $\mathrm{Word} = \omega_1 \to_0 (\mathbb{Z}/2)^3$. For any
+countable family of injective sequences $w_i : \N \to \mathrm{Word}$ and
+infinite $T_i \subseteq \N$, the Baire category theorem in the compact
+space $\Lambda^{\omega_1}$ supplies $h \in \Lambda^{\omega_1}$ splitting
+each $T_i$ infinitely into both values $0$ and $1$ under the linear
+evaluation $\mathrm{value}(h, c) = \sum_{\xi, j} c(\xi)(j)\, h(\xi)(j)$.
+
+Under $\CH$, pick $(y_\xi)_{\xi < \omega_1}$ in $\mathrm{Cube}$ such that
+for every $\beta < \omega_1$ and $u \in \mathrm{Cube}$, some $\xi \ge \beta$
+satisfies $y_\xi \upharpoonright \beta = u \upharpoonright \beta$; also
+fix a surjection $E : \omega_1 \twoheadrightarrow \mathrm{Word}^{\N}$.
+Set $p(\xi, \nu) = (y_\xi(\nu), 0, 0) \in (\mathbb{Z}/2)^3$. Recursively
+define columns $H_\nu : \omega_1 \to (\mathbb{Z}/2)^3$ ($\nu < \omega_1$):
+at stage $\nu$, there are only countably many challenges $q = (\eta, b, t)$
+with $\eta < \nu$, $E(\eta)$ injective with all supports below $\nu$, and
+$t \subseteq b \subseteq \nu$ finite. For each such $q$, put
+$T_q = \{k \in \N : \forall \mu \in b,\; \mathrm{value}(H_\mu, E(\eta)(k))
+= \mathbf{1}_t(\mu)\}$. Apply the Baire-category splitting lemma to all
+challenges with $T_q$ infinite to obtain $h \in \Lambda^{\omega_1}$, and
+set $H_\nu(\xi) = h(\xi)$ for $\xi < \nu$ and $H_\nu(\xi) = p(\xi, \nu)$
+for $\xi \ge \nu$.
+
+Let $G \le (\mathbb{Z}/2)^{\omega_1}$ be the Boolean subgroup generated by
+the elements $x_{\xi, j}(\nu) = H_\nu(\xi)(j)$ ($\xi < \omega_1$,
+$j \in \{0, 1, 2\}$). Then:
+\begin{itemize}
+  \item \emph{HFD:} Given an infinite $S \subseteq G$, pick distinct words
+    $w_k$ representing distinct points of $S$, find $\eta < \omega_1$ with
+    $E(\eta) = w$, and choose $\beta > \sup(\{\eta\} \cup \bigcup_k
+    \mathrm{supp}(w_k))$. Induction on $\max(b)$ for finite $b \subseteq
+    [\beta, \omega_1)$ shows that $S \cap \mathrm{cyl}(b, e)$ is infinite
+    for every $e \in \mathrm{Cube}$.
+  \item \emph{Full countable projections:} Given $\beta < \omega_1$ and
+    $u \in \mathrm{Cube}$, pick $\xi \ge \beta$ with $y_\xi \upharpoonright
+    \beta = u \upharpoonright \beta$; then $x_{\xi, 0} \in G$ agrees with
+    $u$ on $\beta$.
+  \item \emph{Countably compact and noncompact:} Given an infinite
+    $B \subseteq G$, let $y \in \mathrm{Cube}$ be a cluster point of $B$.
+    Using HFD, close off under countably many finite cylinder patterns to
+    find a \emph{good} ordinal $\beta < \omega_1$ (every infinite
+    $B \cap \mathrm{cyl}(a, e)$ with $a \subseteq \beta$ is finally dense
+    from $\beta$). Pick $x \in G$ agreeing with $y$ on $\beta$; then $x$
+    is a cluster point of $B$ in $G$. Yet $G$ is not compact: if it were,
+    full countable projections would force $G = \mathrm{Cube}$, whose
+    weight-1 vectors on a countable coordinate set form an infinite subset
+    failing final density.
+  \item \emph{Completely normal ($T_5$):} First, every $A \subseteq G$ has
+    a countable dense subset (for each finite $a, t \subseteq \omega_1$,
+    take $A \cap \mathrm{cyl}(a, \mathbf{1}_t)$ if finite or a countable
+    finally dense subset from $g(a, t)$ if infinite; close under $g$ to
+    get $\beta < \omega_1$ and take the union over $a, t \subseteq \beta$).
+    Now let $A, B \subseteq G$ be separated, pick countable dense
+    $S \subseteq A$ and $R \subseteq B$, and pick finite cylinders
+    $\mathrm{cyl}(a_r, r)$ disjoint from $A$ ($r \in R$) and
+    $\mathrm{cyl}(b_s, s)$ disjoint from $B$ ($s \in S$). Choose
+    $\beta < \omega_1$ above all $\bigcup_r a_r \cup \bigcup_s b_s$ that is
+    simultaneously good for $S$ and $R$. Let $\mathrm{restr}_\beta :
+    \mathrm{Cube} \to (\mathbb{Z}/2)^\beta$ be the projection. Then
+    $\mathrm{restr}_\beta[A]$ and $\mathrm{restr}_\beta[B]$ are separated
+    in the metrizable space $(\mathbb{Z}/2)^\beta$: if $x \in A$ had
+    $\mathrm{restr}_\beta(x) \in \cl{\mathrm{restr}_\beta[R]}$, then
+    either every finite $a \subseteq \beta$ makes $R \cap \mathrm{cyl}(a, x)$
+    infinite (so goodness of $\beta$ puts $x \in \cl{R} \subseteq \cl{B}$,
+    contradicting separation), or some finite $a \subseteq \beta$ makes
+    $R \cap \mathrm{cyl}(a, x)$ finite, forcing $\mathrm{restr}_\beta(x) =
+    \mathrm{restr}_\beta(r)$ for some $r \in R$ and contradicting
+    $\mathrm{cyl}(a_r, r) \cap A = \emptyset$. Separating them in
+    $(\mathbb{Z}/2)^\beta$ and pulling back separates $A$ and $B$ in $G$.
+\end{itemize}
+
+(2) \emph{Metrizability and compactness under $\PFA$.}
+Assume $\PFA$, and let $G$ be an infinite $T_5$ countably compact Hausdorff
+topological group. By the theorem of Nyikos, Soukup, and Veli\v{c}kovi\'c
+\cite{nyikos-soukup-velickovic-1995}, under $\PFA$ every countable subset
+of a countably compact $T_5$ Hausdorff space has compact Fr\'echet--Urysohn
+closure; hence $G$ is sequentially compact. Choose an injective sequence
+$(s_n)_{n < \omega}$ in $G$ converging to $a \in G$, shifting indices if
+necessary so that $s_n \neq a$ for all $n$.
+
+We follow Kat\v{e}tov and Buzyakova
+\cite{buzyakova-2012-hereditarily-normal-groups} to show that $\{1\}$ is a
+$G_\delta$ in $G$. For each $n < \omega$, since $a^{-1} s_n \neq 1$, pick
+a closed neighbourhood $C_n \in \mathcal{N}(1)$ missing $a^{-1} s_n$. Put
+$N = \bigcap_{n < \omega} C_n$ (closed), $A = a(N \setminus \{1\})$, and
+$S = \{s_n : n < \omega\}$. Then $A$ and $S$ are separated:
+$\cl{A} \subseteq aN$ misses every $s_n$ (since $a^{-1} s_n \notin C_n$),
+and $\cl{S} \subseteq S \cup \{a\}$ misses $A$ (since $a y \neq a$ for
+$y \in N \setminus \{1\}$ and $a^{-1} s_n \notin C_n$). By $T_5$, pick
+disjoint open sets $U \supseteq A$ and $V \supseteq S$, and define
+$W_n = C_n \cap s_n^{-1} V \in \mathcal{N}(1)$. If $x \in \bigcap_n W_n$
+with $x \neq 1$, then $x \in N$, so $a x \in A \subseteq U$; since
+$s_n x \to a x$, some $n$ satisfies $s_n x \in U$, while $x \in W_n$ gives
+$s_n x \in V$, contradicting $U \cap V = \emptyset$. Thus
+$\bigcap_n W_n = \{1\}$.
+
+Recursively choose $O_0 = W_0$ and $O_{n+1} \in \mathcal{N}(1)$ with
+$\cl{O_{n+1}} \subseteq O_n \cap W_{n+1}$. By countable compactness,
+$(O_n)$ is a countable neighbourhood base at $1$ (if some $U \in
+\mathcal{N}(1)$ contained no $O_n$, picking $x_n \in O_n \setminus U$
+would yield a cluster point in $\bigcap_n \cl{O_{n+1}} \subseteq
+\bigcap_n W_n = \{1\}$, contradicting $x_n \notin U$). By the
+Birkhoff--Kakutani theorem, $G$ is metrizable; being sequentially compact
+and metrizable, $G$ is compact.
+\end{proof}
+
+\section{\texorpdfstring{Countably Compactable Abelian Groups Under $\GCH$}{Countably Compactable Abelian Groups Under GCH}}
+\label{sec:app-cc-abelian}
+
+When does an infinite abelian group $G$ admit a countably compact Hausdorff
+group topology? Dikranjan and Shakhmatov
+\cite{dikranjan-shakhmatov-2005-forcing} stated two necessary algebraic
+conditions (on the free rank and on the sizes of certain torsion subgroups) and
+proved by forcing that they are consistently sufficient for groups of
+cardinality at most $2^{\cont}$.
+
+\begin{theorem}[Consistent countably compactable abelian groups under $\GCH$]
+\label{thm:app-cc-abelian}
+It is consistent with $\ZFC + \GCH$ (no large cardinals required) that an
+abelian group $G$ admits a separable countably compact Hausdorff group topology
+if and only if all of the following hold: $|G| \le 2^{\cont}$; either $G$ has
+free rank at least $\cont$ or $G$ has bounded exponent; and for all integers
+$m, n > 0$ the group $\{h \in mG : nh = 0\}$ is finite or has cardinality at
+least $\cont$.
+\end{theorem}
+
+\begin{proof}
+Recall the two algebraic conditions of Dikranjan and Shakhmatov
+\cite{dikranjan-shakhmatov-2005-forcing} on an abelian
+group $G$ (written additively):
+\begin{itemize}
+  \item (\textsf{PS}) Either $G$ has free rank at least $\cont$, or $G$ has
+    bounded exponent ($nG = 0$ for some $n > 0$).
+  \item (\textsf{CC}) For all integers $m, n > 0$, the subgroup
+    $mG[n] = \{h \in mG : nh = 0\}$ is either finite or has cardinality at
+    least $\cont$.
+\end{itemize}
+We show (a) in $\ZFC$, that any abelian group admitting a countably compact
+Hausdorff group topology satisfies \textsf{PS} and \textsf{CC} (and has
+size $\le 2^{\cont}$ if separable); and (b) in a $\GCH$ forcing model (no
+large cardinals), that every abelian group of size at most $2^{\cont}$
+satisfying \textsf{PS} and \textsf{CC} admits a separable countably
+compact Hausdorff group topology.
+
+\emph{Necessity (in $\ZFC$).}
+Suppose $G$ is a countably compact Hausdorff topological group. Note that
+if $f : G \to T$ is a homomorphism with infinite image, then $f[U]$ is
+infinite for every nonempty open $U \subseteq G$ (pick $(s_n)$ with
+distinct $f(s_n)$, take a cluster point $x$ of $(s_n)$, and translate $x$
+into $U$). Given continuous maps $f_n : G \to G$ sending every nonempty
+open set to an infinite set, recursively construct a binary tree of
+nonempty open sets $U_\sigma$ ($\sigma \in 2^{<\omega}$) with
+$\cl{U_{\sigma^\frown i}} \subseteq U_\sigma$ and disjoint closures of
+$f_{|\sigma|}[U_{\sigma^\frown 0}]$ and
+$f_{|\sigma|}[U_{\sigma^\frown 1}]$; countable compactness produces
+$g(\alpha) \in \bigcap_n \cl{U_{\alpha \upharpoonright n}}$ ($\alpha \in
+2^\omega$) with $f_n(g(\alpha)) \neq f_n(g(\beta))$ at the splitting
+level $n$ of $\alpha \neq \beta$.
+\begin{itemize}
+  \item For \textsf{CC}: $H = mG[n] = m(\{x \in G : mnx = 0\})$ is a
+    continuous image of a closed subgroup, hence countably compact
+    Hausdorff. If $H$ is infinite, applying the tree lemma to
+    $f_n = \mathrm{id}_H$ yields $|H| \ge 2^{\aleph_0} = \cont$.
+  \item For \textsf{PS}: if $G$ has unbounded exponent, then $mG$ is
+    infinite for every $m > 0$. Applying the tree lemma to $f_n(x) = n!\,
+    x$ yields $(g(\alpha))_{\alpha \in 2^\omega}$ such that, for each nonzero
+    $q \in \mathbb{Z}$, the map $\alpha \mapsto q g(\alpha)$ is at most
+    $2^{|q|}$-to-one: if $\alpha \neq \beta$ split at a level $n \ge |q|$,
+    then $q$ divides $n!$, so $n!\, g(\alpha) \neq n!\, g(\beta)$ gives
+    $q g(\alpha) \neq q g(\beta)$. If $H \le G$ has $|H| < \cont$, then at
+    most $|H| \cdot \aleph_0 < \cont$ many $\alpha$ satisfy
+    $q g(\alpha) \in H$ for some $q \neq 0$. Hence some $\alpha$ has
+    $q g(\alpha) \notin H$ for every $q \neq 0$, and
+    transfinite recursion of length $\cont$ produces a $\mathbb{Z}$-linearly
+    independent subset of size $\cont$.
+\end{itemize}
+
+\emph{The $\GCH$ matrix principle and its forcing construction.}
+Over a countable transitive model $M \models V = L$ ($\GCH$), set
+$I = \omega_2^M$, $Y = I \times \omega$, and $C = \mathrm{Fn}(Y, 2)$.
+Call a countable $L \subseteq \omega \times C$ \emph{accessible} if for
+every $q \in C$, there is $k \in \omega$ such that for all $n > k$, some
+$(n, s) \in L$ is compatible with $q$. A \emph{promise} is a pair
+$(E, \mathcal{A})$ with $E \in [\omega_1]^{\le \aleph_0}$ and $\mathcal{A}$
+a countable set of accessible lists. Define the poset $\mathbb{P}$ of pairs
+$(F, B)$, where $F : \omega_1 \times Y \rightharpoonup 2$ is a countable
+partial function and $B$ is a countable set of promises, satisfying
+validity: for every $(E, \mathcal{A}) \in B$ and every finite partial map
+$a : \omega_1 \rightharpoonup \mathcal{A}$ defined on active rows of $F$
+outside $E$, there are arbitrarily large $n \in \omega$ such that every
+$(r, L) \in a$ has some $(n, s) \in L$ with $s \subseteq F(r, \cdot)$.
+Order by $(F', B') \le (F, B) \iff F \subseteq F' \land B \subseteq B'$.
+
+Countable closure holds immediately (unions of descending $\omega$-chains
+remain valid). If $(F_1, B_1)$ and $(F_2, B_2)$ have the same active rows
+and $F_1 \cup F_2$ is a function, then $(F_1 \cup F_2, B_1 \cup B_2)$ is
+valid. Under $\CH$, there are only $\aleph_1$ countable sets of active
+rows, and on each such set any family of pairwise-disagreeing countable
+partial functions into $2$ has size $\le \aleph_1$; hence $\mathbb{P}$ is
+$\aleph_2$-cc and $|\mathbb{P}| \le \aleph_2$, preserving $\omega_1$,
+$\omega_2$, and $\GCH$ (so $2^{\cont} = 2^{\aleph_1} = \aleph_2 = |I|$).
+By density:
+\begin{itemize}
+  \item A fresh row $r < \omega_1$ can be added with any finite pattern
+    $s \in C$ by recursively extending $s$ through all countably many
+    requests $(a_0, L, k)$ using accessibility of $L$.
+  \item Any vertical pattern $w : J \times \omega \to 2$ ($J \subseteq
+    \omega_1$ countable) can be placed on a fresh column $i \in I \setminus
+    D$ after activating all rows of $J$ (no new rows are activated, so
+    validity is preserved).
+  \item Any countable family $\mathcal{A}$ of accessible lists can be added
+    as a promise $(E, \mathcal{A})$ by taking $E$ to be the currently
+    active rows.
+\end{itemize}
+Call a sequence $(U_n)_{n < \omega}$ of subsets of $(2^\omega)^I$
+\emph{robust} if every nonempty open $V \subseteq (2^\omega)^I$ meets
+$U_n$ for all sufficiently large $n$. In the generic extension, the matrix
+$\mathrm{row} : \omega_1 \to (2^\omega)^I$ satisfies: (i)
+$\mathrm{range}(\mathrm{row})$ is dense in $(2^\omega)^I$; (ii) for every
+countable $J \subseteq \omega_1$, $w : \omega_1 \to 2^\omega$, and
+countable $B \subseteq I$, some $i \in I \setminus B$ satisfies
+$\mathrm{row}(\alpha)(i) = w(\alpha)$ for all $\alpha \in J$; and
+(iii) for every countable family of robust clopen sequences
+$(U_{z, n})_{z, n < \omega}$, there is a countable $J \subseteq \omega_1$
+such that for every finite $F \subseteq \omega_1 \setminus J$ and every
+$g : \omega_1 \to \N$, $\{n : \forall \alpha \in F,\; \mathrm{row}(\alpha)
+\in U_{g(\alpha), n}\}$ is infinite.
+
+\emph{Sufficiency under $\CH$ and the matrix principle.}
+Let $G$ be an abelian group of size at most $2^{\cont}$ satisfying
+\textsf{PS} and \textsf{CC}. Call an injective sequence $(s_n)$ in $G$
+\emph{$m$-regular} ($m \in \N$, with $m = 0$ meaning infinite order) if
+$m s_n = 0$ for all $n$ and $\{n : q s_n = y\}$ is finite whenever
+$m \nmid q$; every injective sequence has an $m$-regular translated
+subsequence for some $m \in \N$.
+\begin{enumerate}
+  \item \emph{Divisible alphabet and Kronecker approximation:} Let
+    $A = \mathbb{Q} \times (\mathbb{Q}/\mathbb{Z})$, with $a_0 = (1, 0)$
+    and $a_m = (0, 1/m + \mathbb{Z})$ ($m \ge 2$). Fix a continuous
+    surjection $q : 2^\omega \twoheadrightarrow \widehat{A}$. By uniform
+    Kronecker approximation, for any $m$-regular sequence $(s_n)$ in
+    $\bigoplus_I A$, any $t \in \mathbb{T}[m]$, and any $U \in
+    \mathcal{N}(t)$, the sets $\{x \in (2^\omega)^I : (\bigoplus_i q(x_i))
+    (s_n) \in U\}$ form a robust sequence.
+  \item \emph{Labelled columns:} Using $\CH$ and matrix property~(ii),
+    pick an injection $\mathrm{label} : \N \times \omega_1 \hookrightarrow
+    I$ such that for every $m \in \N$, countable $J \subseteq \omega_1$,
+    and $u : \omega_1 \to 2^\omega$, some $\xi < \omega_1$ satisfies
+    $\mathrm{row}(\alpha)(\mathrm{label}(m, \xi)) = u(\alpha)$ for all
+    $\alpha \in J$.
+  \item \emph{Embedding $G \hookrightarrow \bigoplus_I A$:} Whenever $G$
+    admits an $m$-regular sequence $(s_n)$ and $H \le G$ has $|H| < \cont$,
+    some $x \in G$ has order $m$ and satisfies $q x \in H \implies m \mid
+    q$ (for $m = 0$, use \textsf{PS}; for $m > 0$, if $G[m] / (G[m] \cap
+    H)$ had proper exponent $d \mid m$ with $m = dk$, then $dG[k]
+    \subseteq H$ would contain the infinite set $\{d s_n\}$, contradicting
+    \textsf{CC}). Building an independent family along $(\N \times
+    \omega_1) \oplus_{\mathrm{lex}} G$ using this supply on the first
+    summand and extending to an essential independent family on the second,
+    embed it into $\bigoplus_I A$ (sending $\mathrm{label}(m, \xi)$ to
+    $a_m$) and extend by divisibility to an injection $e : G
+    \hookrightarrow \bigoplus_I A$ hitting every
+    $\mathrm{single}(\mathrm{label}(m, \xi), a_m)$ whenever an
+    $m$-regular sequence exists.
+  \item \emph{Evaluation homomorphism:} Define $\chi : G \to
+    \mathbb{T}^{\omega_1}$ by $\chi(x)(\alpha) = \sum_i
+    q(\mathrm{row}(\alpha)(i))(e(x)_i)$. By matrix property~(i), $\chi$ is
+    injective; equip $G$ with the induced Hausdorff group topology. By
+    property~(ii), for every $m$-regular $(s_n)$, countable $J \subseteq
+    \omega_1$, and $t : \omega_1 \to \mathbb{T}[m]$, some $g \in G$ has
+    $m g = 0$ and $\chi(g) \upharpoonright J = t \upharpoonright J$. By
+    property~(iii) applied to clopen sets sandwiched inside basic
+    neighbourhoods of points of $\mathbb{T}[m]$, for every $m$-regular
+    $(s_n)$ there is a countable exception set $J \subseteq \omega_1$ off
+    which $(\chi(s_n))$ visits every finite box of $m$-torsion values
+    infinitely often.
+  \item \emph{Countable compactness:} Given an infinite $B \subseteq G$,
+    extract an $m$-regular translated subsequence $s_n = b_{\varphi(n)} -
+    a$, and let $y \in \mathbb{T}^{\omega_1}$ be a cluster point of
+    $(\chi(s_n))$ (so $my = 0$). Build an increasing $\omega$-chain of
+    countable $A_k \subseteq \omega_1$ by passing to a subsequence
+    converging to $y$ on $A_k$ and adjoining its exception set to get
+    $A_{k+1}$. Put $J = \bigcup_k A_k$ (countable), and pick $g \in G$ with
+    $mg = 0$ and $\chi(g) \upharpoonright J = y \upharpoonright J$. Then
+    every $z \in \mathbb{T}^{\omega_1}$ with $mz = 0$ and $z \upharpoonright
+    J = \chi(g) \upharpoonright J$ is a cluster point of $(\chi(s_n))$. In
+    particular, $g + a \in G$ is a cluster point of $B$.
+  \item \emph{Separability:} If $G$ is infinite, diagonally choose $(f_n)$
+    so that $q f_j \neq q f_i$ whenever $i < j$, $q \le j$, and $qG$ is
+    infinite; extracting an $m$-regular translated subsequence $(s_n)$
+    forces $mG$ to be finite. Applying step~5 to $(s_n)$ yields countable
+    $J \subseteq \omega_1$ and $g \in G$ with $mg = 0$. Because $mG$ is
+    finite and $\mathbb{T}^J$ is second countable, choose a countable
+    $D \subseteq G$ approximating $\chi(x) \upharpoonright J$ inside every
+    fibre of $x \mapsto mx$. Then $\{s_n + d : n \in \N,\; d \in D\}$ is
+    countable and dense in $G$: for any $x \in G$ and open $W \ni \chi(x)$,
+    pick $d \in D$ with $md = mx$ and $\chi(d) \upharpoonright J$ close
+    enough to $\chi(x - g) \upharpoonright J$ that $w = (\chi(d) +
+    \chi(g)) \upharpoonright J \cup \chi(x) \upharpoonright (\omega_1
+    \setminus J) \in W$; then $w - \chi(d)$ is a cluster point of
+    $(\chi(s_n))$, giving $n$ with $\chi(s_n + d) \in W$.
+\end{enumerate}
+(Necessity holds in $\ZFC$; we do not treat sufficiency in $\ZFC$ alone.)
+\end{proof}
+
+\section{\texorpdfstring{Ramsey and $\alpha_2$ Topological Groups}{Ramsey and alpha\_2 Topological Groups}}
+\label{sec:app-ramsey-groups}
+
+A space $X$ has the \emph{Ramsey property} (in the sense of
+Nogura and Shakhmatov \cite{nogura-shakhmatov-1995}) if whenever
+$s(n, m) \to y(n)$ as $m \to \infty$ for each $n$ and $y(n) \to x$ as
+$n \to \infty$, there exists an infinite $I \subseteq \N$ such that every
+neighbourhood $U \ni x$ contains $s(n, m)$ for all sufficiently large
+$n, m \in I$ with $n < m$. Recall also the law \law{Al}: every $\alpha_2$
+space is $\alpha_1$ (\cref{ch:further-laws}).
+
+\begin{theorem}[Independence of the Ramsey property for $\alpha_2$ groups]
+\label{thm:app-ramsey-groups}
+The statement ``every (precompact) Hausdorff $\alpha_2$ topological group has
+the Ramsey property'' is independent of $\ZFC$ (without large cardinals):
+it fails under $\CH$ and holds in the Laver model.
+\end{theorem}
+
+\begin{proof}
+\emph{Failure under $\CH$ (construction of a countable, precompact,
+Hausdorff, Boolean $\alpha_2$ group failing the Ramsey property).}
+Let $I = \N \times \N$, $K = (\mathbb{Z}/2)^I$, and $P = K \times
+(\mathbb{Z}/2)^{\omega_1}$. Given characters $\chi = (\chi_\alpha)_{\alpha <
+\omega_1}$ on $K$, consider the countable precompact Boolean subgroup
+\[
+  \mathrm{direct}(\chi) = \{(x, (\chi_\alpha(x))_{\alpha < \omega_1}) :
+  x \in K,\; \mathrm{supp}(x) \text{ finite}\} \le P,
+\]
+and write $\mathrm{spike}(r, k) = (e_{r, k}, (\chi_\alpha(e_{r, k}))_\alpha)$.
+Define the \emph{bounded-column ideal} $J$ on $I$: $S \subseteq I$ is
+$J$-small if there exists $d \in \N$ such that $\#\{r < k : (r, k) \in S\}
+\le d$ for every $k \in \N$.
+
+Call $x \in K$ \emph{$d$-light} if $|\mathrm{supp}(x)| \le d$ (a closed,
+hence compact, set). For a subgroup $L$ of continuous characters on $K$,
+let $\mathrm{Silent}(L, x) \iff \forall f \in L,\; f(x) = 0$, and put
+\[
+  \mathrm{bad}(L, d) = \{i \in I : \exists x \in K,\; x \text{ is }
+  d\text{-light} \land \mathrm{Silent}(L, x) \land x(i) \neq 0\}.
+\]
+Call $L$ \emph{safe} if $\mathrm{bad}(L, d)$ is $J$-small for every $d$,
+and call $A \subseteq K^{\N}$ \emph{suitable} if for every finite
+$B \subseteq A$ and every $p \in \N$, the subgroup $\mathrm{allowed}(B, p)$
+of continuous characters vanishing on $\{e_{r, k} : r < p\}$ and on all
+terms of all sequences in $B$ is safe. For any $x \in K$, the extra bad
+set $\mathrm{extra}(L, d, x) = \{i \notin \mathrm{bad}(L, 4d) : \exists
+\text{$2d$-light } y,\; \mathrm{Silent}(L, y - x) \land y(i) \neq 0\}$
+has cardinality at most $2d$ (any two witnesses $y_1, y_2$ have $4d$-light
+silent difference, so they agree outside $\mathrm{bad}(L, 4d)$), and by
+compactness each fixed $i \in I$ avoids $\mathrm{extra}(L, d, x)$ on a
+neighbourhood of $0$ in $K$. Moreover, for any finite $A_0 \subseteq K$, on
+a neighbourhood of $0$ in $K$, cutting $L$ by $A_0 \cup \{x\}$ adds at
+most $\mathrm{bad}(L, 4d) \cup \mathrm{extra}(L, d, x)$ to
+$\mathrm{bad}(\mathrm{cut}(L, A_0), d)$, and every $i \notin
+\mathrm{bad}(L, d)$ is protected by a neighbourhood of $0$.
+
+Given null sequences $(a_n)$ in $K$ and a countable suitable family $A$ of
+null sequences, pick $x_n = a_n(g(n))$ ($g(n) \ge n$) avoiding every
+position $(r, k)$ with $r < k$ whose column $k$ already appeared in
+$\mathrm{extra}(L, d, x_m)$ for some $m < n$ (so each column above the
+diagonal is hit by at most one $x_n$, contributing at most $2d$ rows),
+while respecting the growth and protection neighbourhoods across all
+countably many triples $(B_j, p_j, d_j)$; thus $A \cup \{x\}$ remains
+suitable. Furthermore, if $S \subseteq I$ is not $J$-small, recursively
+pick continuous $f_n \in \mathrm{allowed}(B_n, p_n)$ and distinct $i_n \in
+S$ with $f_n(e_{i_n}) = 1$, $f_n(e_{i_m}) = 0$ ($m < n$), and $p_n$ above
+all rows supporting $f_m$ ($m < n$). A cluster point $\chi$ of
+$\sum_{m < n} f_m$ along a nonprincipal ultrafilter kills tails of all
+$z \in A$ and all rows $e_{r, \cdot}$, while satisfying $\chi(e_{i_n}) = 1$
+for all $n$.
+
+Under $\CH$, enumerate all pairs $(a_\alpha, S_\alpha) \in
+K^{\N \times \N} \times \pow{I}$ ($\alpha < \omega_1$). At stage $\alpha$:
+if every row of $a_\alpha$ accumulates at $0$ in $K \times
+(\mathbb{Z}/2)^\alpha$, extract null sequences $b_n$ from the rows and
+apply the diagonal selection to form $z_\alpha(n) = b_n(g(n))$ preserving
+suitability; then construct $\chi_\alpha$ killing tails of all $z_\beta$
+($\beta \le \alpha$) and all spike rows, and taking value $1$ infinitely
+often on $S_\alpha$ whenever $S_\alpha$ is not $J$-small. Then:
+\begin{itemize}
+  \item $\mathrm{direct}(\chi)$ is $\alpha_2$: given sequences $s_r \to x$
+    with infinite ranges, translate by $-x$, delete $x$, repeat each row
+    infinitely often, and apply the selection stage to extract a single
+    convergent sequence meeting every row infinitely.
+  \item $\mathrm{direct}(\chi)$ fails the Ramsey property: if it held,
+    applying it to $\mathrm{spike}(r, k) \to 0$ (with $y_r = 0$) would
+    yield an infinite $B \subseteq \N$ such that $\mathrm{spike}(r, k) \to
+    0$ over $r < k$ in $B$. Put $S = \{(r, k) \in B^2 : r < k\}$. For
+    every $\alpha < \omega_1$, coordinate $\alpha$ forces
+    $\chi_\alpha(e_{r, k}) = 0$ for all sufficiently large $r < k$ in $B$,
+    and each of the finitely many remaining rows has only finitely many
+    nonzero entries; hence $\{i \in S : \chi_\alpha(e_i) \neq 0\}$ is
+    finite. By construction, $S$ must be $J$-small with some bound $d$;
+    yet picking $d + 1$ elements of $B$ and one $k \in B$ above all of
+    them puts $d + 1$ points of $S$ in column $k$, contradiction.
+\end{itemize}
+
+\emph{Truth in the Laver model.}
+In the countable-support Laver model (\cref{sec:concrete-proper}), we have
+$\frakb > \aleph_1$ and every $\omega$-hitting family of infinite subsets
+of $\N$ contains an $\omega$-hitting subfamily of size $\le \aleph_1 <
+\frakb$ (a family $\mathcal{H}$ is $\omega$-hitting if for every sequence
+$(A_i)$ of infinite subsets of $\N$, some $B \in \mathcal{H}$ meets every
+$A_i$ infinitely).
+
+\emph{Step~1 ($\alpha_2 \implies \alpha_1$, Dow \cite{dow-1990-laver-alpha}):}
+Let $X$ be an $\alpha_2$ space, $x \in X$, and $(s_n)$ countably infinite
+sets converging to $x$. Put $D = \bigcup_n s_n$ and fix a bijection
+$f : \N \simeq D$. The family $\mathcal{H} = \{B \subseteq D : B \text{
+infinite and } \exists V \to x \text{ with } (s_n \cap B) \setminus V
+\text{ finite } \forall n\}$ is $\omega$-hitting: given infinite $A_i
+\subseteq D$, let $t_i = A_i \cap s_{n_i}$ if some $A_i \cap s_{n_i}$ is
+infinite (and $t_i = s_0$ otherwise), use $\alpha_2$ to pick $V \to x$
+meeting every $t_i$ infinitely, let $D_i = A_i \setminus \bigcup_{n \le i}
+s_n$ in the remaining case (and $\emptyset$ otherwise), and set
+$B = (V \cap D) \cup \bigcup_i D_i$. Pull $\mathcal{H}$ back along $f$ to obtain a
+hitting subfamily $\{B_\alpha : \alpha \in I\}$ of size $|I| < \frakb$,
+witnessed by $V_\alpha \to x$. Let $b_\alpha(n)$ bound
+$f^{-1}[(s_n \cap B_\alpha) \setminus V_\alpha]$, and pick $g : \N \to \N$
+eventually dominating every $b_\alpha$. Put $W = \bigcup_n (s_n \setminus
+f[\{0, \dots, g(n)\}])$. Then $s_n \setminus W$ is finite for all $n$, and
+$W \to x$: if $W \setminus U$ were infinite for some $U \in \mathcal{N}(x)$,
+it would meet some $B_\alpha$ infinitely; picking $N$ with $b_\alpha(n) \le
+g(n)$ for $n \ge N$, every point of $(W \setminus U) \cap B_\alpha$ lies in
+the finite set $\bigcup_{m < N} (s_m \setminus U) \cup (V_\alpha \setminus
+U)$, contradiction. Hence $X$ is $\alpha_1$.
+
+\emph{Step~2 ($\alpha_1 \implies \text{Ramsey}$ in Hausdorff groups,
+Nogura--Shakhmatov \cite{nogura-shakhmatov-1995}):}
+Let $G$ be a Hausdorff $\alpha_1$ topological group, and let $s(n, m) \to
+y(n)$ with $y(n) \to x$. Translate to $z(n, m) = y(n)^{-1} s(n, m) \to 1$.
+By $\alpha_1$, pick a countable $A \subseteq G$ converging to $1$ such that
+$\mathrm{range}(z(n, \cdot)) \setminus A$ is finite for every $n$. Fix an
+injection $e : A \hookrightarrow \N$ and put $B_n = \{a \in A : e(a) < n\}$.
+Because $F_n = ((\mathrm{range}(z(n, \cdot)) \setminus A) \cup B_n)
+\setminus \{1\}$ is finite and misses $1$, choose $k(n)$ so that for all
+$m \ge k(n)$, either $z(n, m) = 1$ or $z(n, m) \in A \setminus B_n$.
+Recursively pick $r_0 < r_1 < \dots$ with $r_{j+1} > \max(r_j, k(r_j))$,
+and put $I = \{r_j : j < \omega\}$. Given $U \in \mathcal{N}(x)$, pick
+$V \in \mathcal{N}(x)$ and $W \in \mathcal{N}(1)$ with $VW \subseteq U$,
+choose $\ell$ with $y(n) \in V$ for $n \ge \ell$, and choose $b$ bounding
+$e[A \setminus W]$ (finite as $A \to 1$). For all $n, m \in I$ with
+$\max(\ell, b) < n < m$, we have $m \ge k(n)$, so $z(n, m) \in W$ and
+hence $s(n, m) = y(n) z(n, m) \in VW \subseteq U$.
+\end{proof}
+
+\section{\texorpdfstring{Lindel\"of $P$-Groups Under $\PFA$}{Lindelof P-Groups Under PFA}}
+\label{sec:app-lindelof-p}
+
+A \emph{$P$-space} is a space in which every $G_\delta$ set is open. Does
+every Lindel\"of Hausdorff $P$-group contain a proper closed normal subgroup
+of index $\aleph_1$ (when its character is uncountable)?
+
+\begin{theorem}[Closed normal subgroups of index $\aleph_1$ in Lindel\"of $P$-groups]
+\label{thm:app-lindelof-p}
+Under $\PFA$ (consistent relative to a supercompact cardinal), every
+Lindel\"of Hausdorff $P$-group of uncountable character (or admitting a
+strictly decreasing chain of open normal subgroups of length $\omega_1$)
+contains a closed normal subgroup of index $\aleph_1$.
+\end{theorem}
+
+\begin{proof}
+Let $G$ be a Lindel\"of Hausdorff $P$-group of uncountable character (i.e.\
+nondiscrete, since in a $T_1$ $P$-group a countable neighbourhood base at
+$1$ intersects to the open singleton $\{1\}$).
+
+\emph{Step~1: A strictly decreasing $\omega_1$-chain of open normal
+subgroups.}
+First, open subgroups form a neighbourhood base at $1$: given $V \in
+\mathcal{N}(1)$, recursively pick symmetric open $W_n \in \mathcal{N}(1)$
+with $W_0 = V$ and $W_{n+1}^2 \subseteq W_n$; by the $P$-space property,
+$\bigcap_{n \ge 1} W_n$ is an open subgroup inside $V$. Because $G$ is
+nondiscrete and $T_1$, every open subgroup $M \le G$ contains some $x \neq
+1$; picking an open subgroup $L \subseteq G \setminus \{x\}$ yields a
+strictly smaller open subgroup $L \cap M < M$. Moreover, the normal core
+$\mathrm{Core}(H) = \bigcap_{g \in G} g H g^{-1}$ of any open subgroup $H$
+is open normal: by Lindel\"ofness, $G$ has a countable left transversal
+$S$ for $H$, and for any $z \in G$ choosing $y \in S$ with $zy \in H$
+gives $y^{-1} x y \in H \implies z x z^{-1} \in H$, so $\mathrm{Core}(H) =
+\bigcap_{y \in S} y H y^{-1}$, a countable intersection of open subgroups.
+
+Now define $(N_\alpha)_{\alpha < \omega_1}$ recursively: put $D_\alpha =
+\bigcap_{\beta < \alpha} N_\beta$ (open because $\alpha$ is countable and
+$G$ is a $P$-space), pick an open subgroup $L_\alpha < D_\alpha$, and set
+$N_\alpha = \mathrm{Core}(L_\alpha)$. Then each $N_\alpha$ is open normal
+and $N_\alpha < \bigcap_{\beta < \alpha} N_\beta$.
+
+\emph{Step~2: The coset tree and Baumgartner's tree-covering theorem.}
+Put $H = \bigcap_{\alpha < \omega_1} N_\alpha$; as an intersection of
+clopen normal subgroups, $H$ is a closed normal subgroup of $G$. Form the
+coset tree $T = \{(\alpha, x N_\alpha) : \alpha < \omega_1,\; x \in G\}$
+ordered by $(\alpha, x N_\alpha) \le (\beta, y N_\beta) \iff \alpha \le
+\beta \land y N_\beta \subseteq x N_\alpha$, with height
+$\mathrm{ht}(\alpha, x N_\alpha) = \alpha$. By Lindel\"ofness, each level
+$\alpha$ of $T$ is countable, so $|T| \le \aleph_1$. Each $x \in G$
+determines a cofinal branch $b_x(\alpha) = (\alpha, x N_\alpha)$, and
+$b_x = b_y \iff x^{-1} y \in H$, so $[G : H]$ equals the number of
+branches of the form $b_x$.
+
+By Baumgartner's tree-covering theorem under $\PFA$
+\cite{baumgartner-1984-pfa} (proved by forcing with pairs $(\sigma, c)$
+recording countably many chosen levels, countably many pairwise-splitting
+cofinal branch tails starting on those levels, and a finite colouring of
+nodes on chosen levels into $\omega$ antichains avoiding strict interiors
+of the tails, which satisfies Axiom~A and is therefore proper), there
+exist: (i) a cofinal set of levels $L \subseteq \omega_1$; (ii) countably
+many antichains $(C_n)_{n < \omega}$ of $T$; and (iii) a family $R$ of
+pairs $(r, \gamma_r)$ with $r$ a cofinal branch, $\gamma_r \in L$, and
+$r(\max(\gamma_r, \gamma_s)) \neq s(\max(\gamma_r, \gamma_s))$ for
+distinct $(r, \gamma_r), (s, \gamma_s) \in R$, such that every node $t \in
+T$ at level $\alpha \in L$ either belongs to some $C_n$ or equals
+$r(\alpha)$ for some $(r, \gamma_r) \in R$ with $\gamma_r < \alpha$.
+
+\emph{Step~3: Counting the index $[G : H]$.}
+Let $b$ be any cofinal branch of $T$. Since $b$ meets each antichain $C_n$
+in at most one node, pick $i < \omega_1$ strictly above all levels where
+$b$ meets $\bigcup_n C_n$. For every $\alpha \in L$ with $\alpha \ge i$,
+we have $b(\alpha) = r(\alpha)$ for some $(r, \gamma_r) \in R$ with
+$\gamma_r < \alpha$. Necessarily $\gamma_r < i$ (otherwise $r(\gamma_r) =
+b(\gamma_r)$ lies at level $\gamma_r \in L$, misses every $C_n$, and
+cannot equal $s(\gamma_r)$ for any $(s, \gamma_s) \in R$ with $\gamma_s <
+\gamma_r$ by splitting). Any two such pairs $(r, \gamma_r)$ and
+$(s, \gamma_s)$ for $\alpha, \beta \in L$ above $i$ agree with $b$ at
+$\max(\gamma_r, \gamma_s) < i \le \min(\alpha, \beta)$, forcing $r = s$.
+By cofinality of $L$, $b = r$. Because $(r, \gamma_r) \mapsto r(\gamma_r)
+\in T$ is injective on $R$ (same node implies same height $\gamma_r =
+\gamma_s$, so splitting forces $r = s$), $T$ has at most $|T| \le \aleph_1$
+cofinal branches, hence $[G : H] \le \aleph_1$.
+
+For the lower bound, pick $x_\alpha \in (\bigcap_{\beta < \alpha} N_\beta)
+\setminus N_\alpha$ for each $\alpha < \omega_1$. Whenever $\alpha <
+\beta$, we have $x_\beta \in N_\alpha$ and $x_\alpha \notin N_\alpha$, so
+$x_\alpha^{-1} x_\beta \notin N_\alpha \supseteq H$. Thus the cosets
+$x_\alpha H$ are pairwise distinct, giving $[G : H] = \aleph_1$. (We do
+not treat the question in $\ZFC$ alone.)
+\end{proof}
+
+\section{Sipacheva's Extremally Disconnected Boolean Group}
+\label{sec:app-sipacheva}
+
+A space $X$ is a \emph{Moscow space} if for every open set $U \subseteq X$,
+its closure $\cl{U}$ is a union of $G_\delta$ sets. Every extremally
+disconnected space is trivially a Moscow space. From a measurable cardinal
+Sipacheva \cite{sipacheva-2021-ed-group} constructed a nondiscrete extremally
+disconnected Hausdorff topological group; we show that its square is not Moscow.
+
+\begin{theorem}[A non-Moscow square of Sipacheva's group]
+\label{thm:app-sipacheva}
+If there is a measurable cardinal (in particular, if there is a supercompact
+cardinal), then there exists an extremally disconnected Boolean Hausdorff topological group $G$ (which is a
+$P$-space) whose square $G \times G$ is not a Moscow space.
+\end{theorem}
+
+\begin{proof}
+Let $\kappa$ be a supercompact (or merely measurable) cardinal. A normal
+fine $\kappa$-complete ultrafilter on $[\kappa]^{<\kappa}$ is
+$\sigma$-complete and nonprincipal (if $\{x\}$ were in it, fineness would
+force $\kappa \subseteq x$). By Scott's theorem, given any nonprincipal
+$\sigma$-complete ultrafilter $u$ on a well-ordered set $A$, the relation
+$f <_u g \iff \{a : f(a) < g(a)\} \in u$ is well-founded; pushing $u$
+forward along a $<_u$-minimal non-almost-constant function $f : A \to A$
+onto $I = \{m \in A : \forall c,\; (f < c \text{ a.e.}) \implies m < c\}$
+yields a \emph{normal} ultrafilter $\mathcal{U}$ on $I$: it is
+$\sigma$-complete, unbounded ($\{m : c < m\} \in \mathcal{U}$ for all
+$c \in I$), and regressive (every $g : I \to I$ with $g(m) < m$
+$\mathcal{U}$-a.e.\ is constant $\mathcal{U}$-a.e.).
+
+By induction on $n$, any map $T : I \to [I]^{<\omega}$ with $|T(m)| = n$
+and $\max T(m) < m$ $\mathcal{U}$-a.e.\ is constant $\mathcal{U}$-a.e.\
+(peel off $\max T(m)$ using regressiveness). Hence $\mathcal{U}$ is closed
+under \emph{finite-set diagonal intersections}: for any family
+$(A_F)_{F \in [I]^{<\omega}}$ in $\mathcal{U}$,
+\[
+  \Delta_F A_F = \{m \in I : \forall F \in [I]^{<\omega},\;
+  (\forall x \in F,\; x < m) \implies m \in A_F\} \in \mathcal{U}
+\]
+(otherwise, for $\mathcal{U}$-a.e.\ $m$, pick $T(m) \subseteq \{x : x < m\}$
+with $m \notin A_{T(m)}$; $\sigma$-completeness fixes $|T(m)| = n$, so
+$T(m) = F$ is constant $\mathcal{U}$-a.e., contradicting $A_F \in
+\mathcal{U}$).
+
+Let $G = \bigoplus_{i \in I} \mathbb{Z}/2$ with basis vectors $e_i$ and
+finite supports $\mathrm{supp}(g)$. For $A \subseteq I$, put
+$\mathrm{Sub}(A) = \{g \in G : \mathrm{supp}(g) \subseteq A\} \le G$.
+Equip $G$ with the group topology having neighbourhood base
+$\{\mathrm{Sub}(A) : A \in \mathcal{U}\}$ at $0$. Then $G$ is Hausdorff
+(if $i \in \mathrm{supp}(g)$, then $g \notin \mathrm{Sub}(\{m : i < m\})$)
+and a $P$-space (since $\bigcap_n \mathrm{Sub}(A_n) =
+\mathrm{Sub}(\bigcap_n A_n)$ and $\mathcal{U}$ is $\sigma$-complete).
+
+\emph{Extremal disconnectedness.}
+We first note a key lemma: if $W \subseteq G$ and $g \in \cl{W} \setminus
+W$, then $\{i \in I : g + e_i \in \cl{W}\} \in \mathcal{U}$. Otherwise,
+$A = \{i \in I : g + e_i \notin \cl{W}\} \in \mathcal{U}$. For each
+$i \in A$, choose $C_i \in \mathcal{U}$ with $(g + e_i + \mathrm{Sub}(C_i))
+\cap W = \emptyset$ (put $C_i = I$ for $i \notin A$). By finite-set
+diagonal intersection, $D = \{m \in I : \forall i < m,\; m \in C_i\} \in
+\mathcal{U}$. Then $D \cap A \in \mathcal{U}$ and $(g + \mathrm{Sub}(D
+\cap A)) \cap W = \emptyset$: for any $k \in \mathrm{Sub}(D \cap A)$, if
+$k = 0$ then $g \notin W$; if $k \neq 0$, let $i = \min(\mathrm{supp}(k))
+\in A$ and write $k = e_i + h$, where every $j \in \mathrm{supp}(h)$
+satisfies $j \in D$ and $i < j$, hence $j \in C_i$, giving $h \in
+\mathrm{Sub}(C_i)$ and $g + k \notin W$. This contradicts $g \in \cl{W}$.
+
+To prove that $G$ is extremally disconnected, it suffices to show that
+$\cl{V} \in \mathcal{N}(0)$ for every open $V \subseteq G$ with
+$0 \in \cl{V}$. Suppose for a contradiction that $\cl{V} \notin
+\mathcal{N}(0)$, and set $V' = (\cl{V})^c$ (open, disjoint from $V$, with
+$0 \in \cl{V'}$). Call $g \in G$ \emph{undecided} if $g \in \cl{V} \cap
+\cl{V'}$; note that no undecided element lies in $V$ or $V'$. By the lemma
+applied to both $V$ and $V'$, whenever $g$ is undecided, $\{m \in I :
+g + e_m \text{ is undecided}\} \in \mathcal{U}$. By finite-set diagonal
+intersection,
+\[
+  D = \Bigl\{m \in I : \forall F \in [I]^{<\omega},\;
+  (\forall x \in F,\; x < m) \implies
+  \Bigl(\sum_{k \in F} e_k \text{ undecided} \implies
+  \sum_{k \in F} e_k + e_m \text{ undecided}\Bigr)\Bigr\} \in \mathcal{U}.
+\]
+By induction on $\max(F)$ (base $F = \emptyset$: $0 \in \cl{V} \cap
+\cl{V'}$), every element of $\mathrm{Sub}(D)$ is undecided. Yet
+$\mathrm{Sub}(D) \in \mathcal{N}(0)$ and $0 \in \cl{V}$, so
+$\mathrm{Sub}(D) \cap V \neq \emptyset$, contradicting that no undecided
+element lies in $V$.
+
+\emph{Failure of the Moscow property on $G \times G$.}
+Define $\mathrm{mn}(g) = \min(\mathrm{supp}(g)) \in I \cup \{\top\}$ (with
+$\mathrm{mn}(0) = \top$). For $g \neq 0$, setting $m = \max(\mathrm{supp}(g))$
+and $A = \{i \in I : m < i\} \in \mathcal{U}$, every $h \in \mathrm{Sub}(A)$
+has $\mathrm{mn}(g + h) = \mathrm{mn}(g)$, so $\mathrm{mn}$ is locally
+constant on $G \setminus \{0\}$. Moreover, every neighbourhood $O$ of
+$(0, 0)$ in $G \times G$ contains $\mathrm{Sub}(A)^2$ for some $A \in
+\mathcal{U}$; picking $i < j$ in $A$ puts both $(e_i, e_j) \in O$ and
+$(e_j, e_i) \in O$.
+
+Consider
+\[
+  V = \{(a, b) \in G \times G : \mathrm{mn}(a) < \mathrm{mn}(b) \land
+  b \neq 0\}.
+\]
+Then $V$ is open (on $V$, both $a, b \neq 0$, where $\mathrm{mn}$ is
+locally constant), and $(0, 0) \in \cl{V}$ (every neighbourhood of $(0, 0)$
+contains $(e_i, e_j) \in V$ for some $i < j$). If $G \times G$ were
+Moscow, some $G_\delta$-set $S$ would satisfy $(0, 0) \in S \subseteq
+\cl{V}$. Because $G \times G$ is a $P$-space, $S$ is a neighbourhood of
+$(0, 0)$, so it contains $(e_j, e_i)$ for some $i < j$. Then $(e_j, e_i)$
+lies in the open set $\{(a, b) : \mathrm{mn}(b) < \mathrm{mn}(a) \land
+a \neq 0\}$, which is disjoint from $V$, contradicting $(e_j, e_i) \in
+\cl{V}$. (We do not treat the consistency of the statement that every square
+of an extremally disconnected group is Moscow.)
+\end{proof}

@@ -7,7 +7,9 @@ lean: TopologyByExample.ColourGraph.cozero_of_open
 ---
 ## Statement
 
-An open $F_\sigma$ subset of a normal space is a cozero set.
+An open [$F_\sigma$ subset](../glossary/g-delta-and-f-sigma-sets.md) of a
+[normal](../properties/normal.md) space is a
+[cozero set](../glossary/zero-and-cozero-sets.md).
 
 ## Proof
 
