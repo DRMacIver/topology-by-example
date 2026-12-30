@@ -120,4 +120,14 @@ theorem extremallyDisconnected (q : Direction A) (hd : Dense S) :
   (model q S).extremallyDisconnected fun B ho ↦
     ⟨⋃₀ B, isOpen_sUnion ho, closure_union q hd B ho⟩
 
+/-- Clopen traces over a dense set: the clopen base, extremal disconnectedness,
+the closure formula, and refinement of the old topology over a regular space. -/
+theorem clopen_traces (q : Direction A) (hd : Dense S) :
+    ZeroDimensionalSpace (Space q S) ∧ ExtremallyDisconnected (Space q S) ∧
+      (∀ B : Set (Set A), (∀ U ∈ B, IsOpen U) →
+        closure (⋃ U ∈ B, (model q S).trace U) = (model q S).trace (⋃₀ B)) ∧
+      (RegularSpace A → Continuous (project (q := q) (S := S))) :=
+  ⟨inferInstance, extremallyDisconnected q hd, closure_union q hd,
+    fun _ ↦ continuous_project⟩
+
 end TopologyByExample.BooleanLuzin

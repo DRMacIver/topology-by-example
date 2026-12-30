@@ -5376,7 +5376,7 @@ class Site:
     def monograph_lean_roles(self, mono: MonographEntry) -> list[tuple[str, str, int]]:
         """Lean library sections backing a standalone monograph: ``(role, label, module_count)``."""
         role_map = {
-            "set-theory-by-example": ("forcing", "axioms"),
+            "05-set-theoretic-universes-for-topology": ("forcing", "axioms"),
             "04-cardinal-functions": ("cardinals", "forcing"),
         }
         roles = role_map.get(mono.id, ())
@@ -8359,6 +8359,9 @@ class Site:
                 if mono.id == "04-cardinal-functions":
                     specs.append(("monographs/cardinal-invariants.html", "moved_monograph.html",
                                   functools.partial(dict, mono=mono)))
+                elif mono.id == "05-set-theoretic-universes-for-topology":
+                    specs.append(("monographs/set-theory-by-example.html", "moved_monograph.html",
+                                  functools.partial(dict, mono=mono)))
         if self.catalogue is not None:
             specs.append(("problems/leaderboard.html", "problems_leaderboard.html", dict))
             specs.append(("problems/bounds.html", "problems_bounds.html", dict))
@@ -8785,6 +8788,8 @@ class Site:
                     copy_pairs.append((str(m.pdf_src), str(out / m.pdf_href)))
                     if m.id == "04-cardinal-functions":
                         copy_pairs.append((str(m.pdf_src), str(mono_out / "cardinal-invariants.pdf")))
+                    elif m.id == "05-set-theoretic-universes-for-topology":
+                        copy_pairs.append((str(m.pdf_src), str(mono_out / "set-theory-by-example.pdf")))
         if self.journal_papers:
             all_bib_parts: list[str] = []
             for paper in self.journal_papers:
