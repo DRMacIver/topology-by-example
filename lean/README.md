@@ -239,6 +239,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   cardinality at most the continuum, and under GCH at any cardinality.
   The `Spaces/LayeredLines` example is uniquely homogeneous with a
   Cantor subspace.
+* `Theorems/TorontoLimits` tests sequential discreteness of countably compact
+  KC spaces by deleting points and applies the test to Toronto spaces.
+  `Theorems/TorontoLocal` shows that regular countably compact Toronto spaces
+  are Noetherian.
 * `Theorems/GammaSize`, `Spaces/GammaSet`, `Operators/RefinedGamma`
   and `RefinedHurewicz` study small spaces and countable deletions.
   `Spaces/AlphaRoot` and `MatrixRoot` separate convergence properties.
@@ -292,6 +296,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/HellyDiagonal` and `Operators/UncountableDuplicate` give obstructions.
 * `Theorems/AlmostPCozero` studies almost P-spaces, and `RealClopenCuts`
   studies real images with countably many clopen cuts.
+* `Theorems/CozeroFibres` treats quotient maps on whose fibres continuous real
+  functions are constant. `Basic` transfers zero-set separation, `Open` treats
+  closures of cozero sets under open maps, and `Projection` and `Products` apply
+  both to products with a strongly connected factor.
 * `Theorems/ClopenSeparators`, `ClopenTraces` and `CompactClopens` use
   clopen sets to bound continuous images. `ClopenStarCovers`,
   `ClopenStarRefinement` and `ComponentStars` treat clopen refinements
@@ -1090,6 +1098,8 @@ either countable and compact or cocountable. The contrast between countable
 π-weight and uncountable network weight is part of the calculation in
 `Spaces.OstaszewskiCardinals`.
 `Spaces.OstaszewskiUltranormal` separates disjoint closed sets by clopen sets.
+`Spaces.OstaszewskiImages` shows that continuous real functions have countable
+range and that a small diagonal excludes strong collectionwise normality.
 
 The compact fan over this space appears in `Spaces.OstaszewskiFanExample`,
 `Spaces.OstaszewskiFanProfile` and `Spaces.OstaszewskiFanConsequences`.
@@ -1246,6 +1256,12 @@ the basic properties. `Obstruction` and `Saturated` characterise the paracompact
 subspaces with densely many full sections, and `Deletions` treats finite and
 compact deletions. `Strip` studies the open set of unmarked heights, showing
 failures of local connectedness and semiregularity.
+
+`Spaces/CofiniteTorus` treats the torus of halving on the rationals with
+countable height. `Half` shows that Hausdorff-valued maps are constant and treats
+finite deletions, `Rational` finds the compact deletions preserving
+paracompactness, `Puncture` deletes the vertex at zero, and `Example` collects
+the failures of local connectedness and semiregularity.
 
 ### Local developments and Gδ sets in submetacompact spaces
 
@@ -5849,10 +5865,13 @@ General results extracted from solutions of open problems:
   `Alternate` supplies paths with changed limits at their ends. `InjectivePaths`
   concludes that infinitely many Hausdorff centres give an injectively path
   connected space.
+  `Partition` and `OpenFamily` test small diagonals on countable Fσ partitions
+  and open Fσ families, and `Diagonal` reduces the small diagonal of the space
+  to that of the centres.
   `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
   `ExampleHigh`, `ExampleRegular`, `ExampleDimension`,
   `ExampleMaps`, `ExampleOrbits`, `ExampleEuler`,
-  `ExamplePaths`).
+  `ExamplePaths`, `ExampleDiagonal`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with

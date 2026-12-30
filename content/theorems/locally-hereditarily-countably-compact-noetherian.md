@@ -1,5 +1,5 @@
 ---
-name: 'A local test for a countably compact space to be Noetherian'
+name: 'Countably compact spaces with locally hereditary countable compactness are Noetherian'
 kind: general
 concerns:
   properties: [countably-compact, noetherian]

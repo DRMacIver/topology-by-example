@@ -6176,6 +6176,7 @@ public import TopologyByExample.Theorems.SemiHausdorffOrbits
 public import TopologyByExample.Theorems.SemilocalProducts
 public import TopologyByExample.Theorems.CountableBoxes
 public import TopologyByExample.Theorems.OrbitCcc
+public import TopologyByExample.Theorems.CozeroFibres.Products
 public import TopologyByExample.Theorems.CozeroProducts
 public import TopologyByExample.Theorems.PytkeevSubsequences
 public import TopologyByExample.Theorems.SharpBouquetBases
@@ -8160,6 +8161,8 @@ public import TopologyByExample.Theorems.TorontoStudySingularT1
 public import TopologyByExample.Theorems.TorontoStudyT1
 public import TopologyByExample.Theorems.TorontoStudyWeak
 public import TopologyByExample.Theorems.TorontoCovers
+public import TopologyByExample.Theorems.TorontoLimits
+public import TopologyByExample.Theorems.TorontoLocal
 public import TopologyByExample.Theorems.TorontoOrder
 public import TopologyByExample.Theorems.TorontoOrderProps
 public import TopologyByExample.Theorems.TorontoTypes

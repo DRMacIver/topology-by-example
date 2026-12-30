@@ -1,5 +1,5 @@
 ---
-name: 'Small closed sets in countably compact Toronto spaces'
+name: 'All subsets of small closed sets in countably compact Toronto spaces are countably compact'
 kind: general
 concerns:
   properties: [toronto, countably-compact]

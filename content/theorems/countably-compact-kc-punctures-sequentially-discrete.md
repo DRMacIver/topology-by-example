@@ -1,5 +1,5 @@
 ---
-name: 'Testing sequential discreteness by deleting a point'
+name: 'A countably compact KC space is sequentially discrete exactly when every puncture is countably compact'
 kind: general
 concerns:
   properties: [countably-compact, kc-space, sequentially-discrete]

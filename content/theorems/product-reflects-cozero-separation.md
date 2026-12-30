@@ -1,5 +1,5 @@
 ---
-name: Zero-set separation and basic disconnectedness in product factors
+name: Factors of a product inherit zero-set separation and basic disconnectedness
 kind: transfer
 operator: product
 clauses:

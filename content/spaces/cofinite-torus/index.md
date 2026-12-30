@@ -27,7 +27,8 @@ of halving.
 
 ## Description
 
-Every vertical section is hyperconnected. Adjacent sections
+Every vertical section is a continuous image of $C$ and hence
+[hyperconnected](../../properties/hyperconnected.md). Adjacent sections
 share a vertex, and the orbit of any label under halving
 converges to zero. Thus every continuous map to a Hausdorff
 space is [constant](results/hausdorff-images.md).

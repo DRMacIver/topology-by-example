@@ -1,5 +1,5 @@
 ---
-name: 'Testing a small diagonal on a countable Fσ partition'
+name: 'A space with a countable Fσ partition into pieces with small diagonals has a small diagonal'
 kind: general
 concerns:
   properties: [small-diagonal]
@@ -8,7 +8,8 @@ lean: TopologyByExample.HalfLineBridges.Partition.small
 ---
 ## Statement
 
-If a space has a countable partition into $F_\sigma$ subspaces
+If a space has a countable partition into
+[$F_\sigma$](../glossary/g-delta-and-f-sigma-sets.md) subspaces
 each with a [small diagonal](../properties/small-diagonal.md),
 then the whole space has a small diagonal.
 

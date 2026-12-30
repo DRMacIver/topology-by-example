@@ -8,10 +8,11 @@ lean: TopologyByExample.HalfLineBridges.Bands.diagonal
 ---
 ## Statement
 
-Use the [two-circle construction](two-circle-real-charts.md)
-with a [$T_1$](../properties/t1.md) space of centres $X$ and the
-[numbered intervals](two-circle-regular-points.md). The resulting
-space $Y$ has a [small diagonal](../properties/small-diagonal.md)
+Let the space $X$ of centres in the
+[two-circle construction](two-circle-real-charts.md) be
+[$T_1$](../properties/t1.md), and place the intervals on the circles as for the
+[theorem on closed neighbourhoods](two-circle-regular-points.md). The
+resulting space $Y$ has a [small diagonal](../properties/small-diagonal.md)
 if and only if $X$ does.
 
 ## Proof

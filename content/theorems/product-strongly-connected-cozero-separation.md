@@ -1,5 +1,5 @@
 ---
-name: Products with a strongly connected factor and separation of cozero sets
+name: Products with a strongly connected factor preserve separation of zero and cozero sets
 kind: transfer
 operator: product
 clauses:

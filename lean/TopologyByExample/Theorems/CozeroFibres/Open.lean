@@ -88,4 +88,23 @@ theorem complemented_iff (h : RealQuotient q) (ho : IsOpenMap q) :
 
 end RealQuotient
 
+/-- Open continuous surjections preserve basic disconnectedness and the F-space
+property. If all continuous real functions are constant on the fibres, these
+properties and cozero complementation are preserved and reflected. Strongly
+connected fibres satisfy the condition. -/
+theorem open_quotient (hc : Continuous q) (hs : Surjective q) (ho : IsOpenMap q) :
+    ((∀ f : C(X, ℝ), ∀ x z, q x = q z → f x = f z) →
+      (FSpace X ↔ FSpace Y) ∧
+      (BasicallyDisconnectedSpace X ↔ BasicallyDisconnectedSpace Y) ∧
+      (CozeroComplementedSpace X ↔ CozeroComplementedSpace Y)) ∧
+    ((∀ y, StronglyConnectedSpace (q ⁻¹' {y})) →
+      ∀ f : C(X, ℝ), ∀ x z, q x = q z → f x = f z) ∧
+    (FSpace X → FSpace Y) ∧
+    (BasicallyDisconnectedSpace X → BasicallyDisconnectedSpace Y) := by
+  have hq : IsQuotientMap q := ho.isQuotientMap hc hs
+  refine ⟨fun h ↦ ?_, fun h ↦ (of_stronglyConnected hq h).eq,
+    fSpace_image hq ho, basic_image hq ho⟩
+  have hr : RealQuotient q := ⟨hq, h⟩
+  exact ⟨hr.fSpace_iff ho, hr.basic_iff ho, hr.complemented_iff ho⟩
+
 end TopologyByExample.CozeroFibres

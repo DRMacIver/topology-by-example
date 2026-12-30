@@ -1,10 +1,10 @@
 ---
-name: 'Zero-set separation under quotients with strongly connected fibres'
+name: 'Quotients with strongly connected fibres preserve and reflect zero-set separation'
 kind: general
 concerns:
   properties: [strongly-connected, zero-set-f-space, strongly-zero-dimensional]
 status: lean
-lean: TopologyByExample.CozeroFibres.RealQuotient.zeroSetF_iff
+lean: TopologyByExample.CozeroFibres.zero_separation
 ---
 ## Statement
 
@@ -20,8 +20,9 @@ and [strong zero-dimensionality](../properties/strongly-zero-dimensional.md).
 
 Every continuous real function on $X$ descends to $Y$ by the
 quotient property. Thus taking preimages gives bijections
-between the zero sets and between the cozero sets of the two
-spaces. The same holds for clopen sets, using their indicator
+between the
+[zero sets and between the cozero sets](../glossary/zero-and-cozero-sets.md)
+of the two spaces. The same holds for clopen sets, using their indicator
 functions. These bijections preserve and reflect inclusion,
 complementation and disjointness by surjectivity.
 

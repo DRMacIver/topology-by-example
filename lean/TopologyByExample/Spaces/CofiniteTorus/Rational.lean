@@ -97,4 +97,11 @@ theorem compact_deletion {K : Set Rational} (hk : IsCompact K) :
   obtain ⟨h₁, h₂⟩ := paracompact_criterion closed_character_rat (full_dense hk)
   exact ⟨h₁.trans (compact_saturated_iff hk), h₂.trans (compact_saturated_iff hk)⟩
 
+/-- The fixed fibre is compact, and it is the only nonempty compact set whose
+deletion preserves either paracompactness or countable paracompactness. -/
+theorem compact_deletions : IsCompact zeroFibre ∧ ∀ K : Set Rational, IsCompact K →
+    (CountablyParacompactSpace (Kᶜ : Set Rational) ↔ K = ∅ ∨ K = zeroFibre) ∧
+    (ParacompactSpace (Kᶜ : Set Rational) ↔ K = ∅ ∨ K = zeroFibre) :=
+  ⟨compact_zeroFibre, fun _ hk ↦ compact_deletion hk⟩
+
 end TopologyByExample.CofiniteTorus

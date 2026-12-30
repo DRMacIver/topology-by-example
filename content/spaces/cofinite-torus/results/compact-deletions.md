@@ -2,13 +2,18 @@
 name: 'The only nonempty compact deletion preserving paracompactness'
 order: 3
 status: lean
-lean: TopologyByExample.CofiniteTorus.compact_deletion
+lean: TopologyByExample.CofiniteTorus.compact_deletions
+
 ---
 ## Statement
 
-For a compact subset $K$, its complement is paracompact exactly
-when it is countably paracompact. The only possibilities for $K$
-in that case are the empty set and $L_0$. Both are compact.
+The vertical section $L_0$ is compact. For a compact subset $K$ the
+following are equivalent.
+
+1. The complement of $K$ is [paracompact](../../../properties/paracompact.md).
+2. The complement of $K$ is
+   [countably paracompact](../../../properties/countably-paracompact.md).
+3. $K=\varnothing$ or $K=L_0$.
 
 ## Proof
 

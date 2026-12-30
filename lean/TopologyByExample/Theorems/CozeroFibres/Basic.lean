@@ -125,4 +125,17 @@ theorem stronglyZero_iff (h : RealQuotient q) :
 
 end RealQuotient
 
+/-- A quotient map on whose fibres all continuous real functions are constant
+preserves and reflects both zero-set separation properties. Strongly connected
+fibres satisfy the condition. -/
+theorem zero_separation (hq : IsQuotientMap q) :
+    ((∀ f : C(X, ℝ), ∀ x z, q x = q z → f x = f z) →
+      (ZeroSetFSpace X ↔ ZeroSetFSpace Y) ∧
+      (StronglyZeroDimensionalSpace X ↔ StronglyZeroDimensionalSpace Y)) ∧
+    ((∀ y, StronglyConnectedSpace (q ⁻¹' {y})) →
+      ∀ f : C(X, ℝ), ∀ x z, q x = q z → f x = f z) := by
+  refine ⟨fun h ↦ ?_, fun h ↦ (of_stronglyConnected hq h).eq⟩
+  have hr : RealQuotient q := ⟨hq, h⟩
+  exact ⟨hr.zeroSetF_iff, hr.stronglyZero_iff⟩
+
 end TopologyByExample.CozeroFibres
