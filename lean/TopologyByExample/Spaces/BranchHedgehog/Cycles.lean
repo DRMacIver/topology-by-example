@@ -26,10 +26,12 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- The compact-open topology on the homeomorphism group of the hedgehog. -/
 local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
 
 namespace Exchanges
 
+/-- Cycle the source, intermediate and target arms in this order. -/
 def cycle (j : Indices) := (second j).trans (first j)
 
 theorem distinct : ∀ᶠ j in F,

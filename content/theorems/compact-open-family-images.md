@@ -1,5 +1,5 @@
 ---
-name: 'Compact unions of images under compact families'
+name: 'The union of the images of a compact set under a compact family of maps is compact'
 kind: general
 concerns:
   properties: [compact, compact-open-homeo-group]
@@ -15,7 +15,11 @@ and $K\subseteq X$, the set
 $$
 \bigcup_{p\in A} f_p[K]
 $$
-is compact. No separation assumption is needed.
+is compact.
+
+The compact-open topology on a space $C(X,Y)$ of continuous maps has as a
+subbase the sets of all $f$ with $f[K]\subseteq U$, for $K\subseteq X$
+compact and $U\subseteq Y$ open.
 
 ## Proof
 

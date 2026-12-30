@@ -29,18 +29,25 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- The compact-open topology on the homeomorphism group of the hedgehog. -/
 local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
 
 namespace Exchanges
 
+/-- Triples of indices for the three moving arms. -/
 abbrev Indices := ℕ × ℕ × ℕ
 
 /-- First take i large, then k large depending on i, finally n large
 depending on i and k. -/
 def F : Filter Indices := atTop.curry (atTop.curry atTop)
 
+/-- The word with the single digit `i + 1`. -/
 def source (j : Indices) : Word := [j.1 + 1]
+
+/-- The first `k` digits of the branch with constant digit `i`. -/
 def via (j : Indices) : Word := cut (fun _ ↦ j.1) j.2.1
+
+/-- The first `n` digits of the branch `0, 1, 2, …`. -/
 def target (j : Indices) : Word := cut id j.2.2
 
 theorem source_leaves : Tendsto source F cofinite := by
@@ -98,7 +105,10 @@ theorem to_target : Transfers F via target := by
   filter_upwards [long_segments ht hu] with n hn s hs
   exact hn s (hm s hs)
 
+/-- Exchange the source and intermediate arms. -/
 def first (j : Indices) := exchange (source j) (via j)
+
+/-- Exchange the intermediate and target arms. -/
 def second (j : Indices) := exchange (via j) (target j)
 
 theorem first_limit : Tendsto first F (𝓝 (Homeomorph.refl Space)) :=

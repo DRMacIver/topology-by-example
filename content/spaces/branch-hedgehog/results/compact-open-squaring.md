@@ -1,12 +1,14 @@
 ---
-name: Squaring homeomorphisms is discontinuous
+name: Squaring homeomorphisms is discontinuous in the compact-open topology
 status: lean
 lean: TopologyByExample.BranchHedgehog.square_failure
 ---
 ## Statement
 
-The map $h\mapsto h\circ h$ on the compact-open space of
-homeomorphisms is discontinuous at the identity.
+Give the homeomorphism group of the
+[hedgehog with branch-dependent neighbourhoods](../index.md) the
+compact-open topology. The map $h\mapsto h\circ h$ is discontinuous
+at the identity.
 
 ## Proof
 

@@ -26,6 +26,7 @@ open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.BranchHedgehog
 
+/-- The compact-open topology on the homeomorphism group of the hedgehog. -/
 local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
 
 open Exchanges

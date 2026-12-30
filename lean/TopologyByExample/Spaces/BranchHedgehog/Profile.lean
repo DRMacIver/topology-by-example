@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.BranchHedgehog.Character
 public import TopologyByExample.Spaces.BranchHedgehog.Choquet
+public import TopologyByExample.Spaces.BranchHedgehog.Composition
 public import TopologyByExample.Spaces.BranchHedgehog.Connector
 public import TopologyByExample.Spaces.BranchHedgehog.Cover
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension

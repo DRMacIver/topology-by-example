@@ -75,7 +75,9 @@ $\mathfrak c$.
 
 The homeomorphism group has [exactly three orbits](results/three-orbits.md),
 and every homeomorphism fixes the root. Hence the hedgehog is not
-[countable dense homogeneous](countable-dense-homogeneous.md). Inversion is
-discontinuous in the
-[compact-open topology](compact-open-homeo-group.md) on this group. Although
+[countable dense homogeneous](countable-dense-homogeneous.md). In the
+compact-open topology on this group [inversion](compact-open-homeo-group.md),
+[composition](results/compact-open-composition.md) and
+[squaring](results/compact-open-squaring.md) are all discontinuous, and the
+group is [not compactly generated](results/compact-open-generation.md). Although
 the hedgehog is σ-compact, it is not [$k$-Menger](k-menger.md).

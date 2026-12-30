@@ -68,8 +68,8 @@ private theorem on_test [LocallyCompactSpace P]
     (ContinuousMap.eventually_mapsTo (compact_evaluations hf hc hk) hu ht)] with q hq hg'
   exact fun x hx ↦ hg' (mem_iUnion₂.mpr ⟨q, hq, mem_image_of_mem _ hx⟩)
 
-/-- No separation or local compactness of the three map spaces' underlying
-spaces is needed. -/
+/-- Composing two continuous families of maps over a compactly generated parameter
+space gives a continuous family, for the compact-open topologies. -/
 theorem composition_families [CompactlyGeneratedSpace P]
     {f : P → C(X, Y)} {g : P → C(Y, Z)} (hf : Continuous f) (hg : Continuous g) :
     Continuous (fun p ↦ (g p).comp (f p)) := by

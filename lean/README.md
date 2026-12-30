@@ -1797,6 +1797,12 @@ natural numbers and embed the hedgehog in a product of real lines.
 * `Compression` squares the heights on one arm at a time and proves convergence to the
   identity in the compact-open topology. `Inversion` shows that the inverses do not
   converge, and `SelectionFailure` that the hedgehog is not k-Menger.
+* `ExchangeLimits` gives a criterion for exchanges of two arms to converge to the
+  identity in the compact-open topology, and `LongSegments` finds long initial segments
+  of arms near the root. `ExchangePairs` and `Cycles` apply them to two families of
+  exchanges and to cycles of three arms. `Composition` deduces that composition and
+  squaring of homeomorphisms are discontinuous, and that neither the homeomorphism group
+  nor the space of self-maps is compactly generated.
 * `Branches` and `Filters` show that it is bisequential, and `Powers` deduces
   that its countable powers are strongly Fréchet–Urysohn and have α₃.
 
@@ -1811,6 +1817,8 @@ The modules of `Theorems/BranchHedgehog/` hold the general results.
   `Actions` finds contractible neighbourhoods from an action of the unit interval.
 * `Outer` bounds outer bases of compact sets from below by families of sequences
   with no cluster points.
+* `CompositionFamilies` shows that composition preserves continuity of families of maps
+  over a compactly generated parameter space, for the compact-open topology.
 * `ChoquetTrace` lifts strong Choquet strategies from subspaces, `ChoquetStarts`
   runs a new game from each turn, and `ChoquetGlue` combines them when every nonempty
   closed set has a nonempty relatively open part in a strongly Choquet subspace.

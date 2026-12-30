@@ -1,18 +1,20 @@
 ---
-name: Discontinuous composition for the compact-open topology
+name: Composition of homeomorphisms is discontinuous in the compact-open topology
 status: lean
 lean: TopologyByExample.BranchHedgehog.composition_fails
 ---
 ## Statement
 
-Composition of homeomorphisms of this hedgehog is discontinuous
-at the pair of identity maps in the compact-open topology.
-The two families witnessing this failure consist of arm exchanges.
+Give the homeomorphism group of the
+[hedgehog with branch-dependent neighbourhoods](../index.md) the
+compact-open topology. Composition of homeomorphisms is discontinuous
+at the pair of identity maps.
 
 ## Proof
 
 Write $d$ for the branch $0,1,2,\ldots$ and $c_i$ for the
-branch with constant digit $i$. Use three moving arms
+branch with constant digit $i$. For a branch $h$ let $h\!\upharpoonright n$
+be the word formed by its first $n$ digits. Use three moving arms
 $$
 A=[i+1],\qquad B=c_i\!\upharpoonright k,\qquad
 C=d\!\upharpoonright n.
@@ -64,3 +66,6 @@ form a compact set contained in $\{q_d<1\}$. For each triple
 of indices $g\circ f$ sends the tip of $A$ to that of $C$,
 where $q_d=1$. Thus the composites fail the same compact-open
 test for every triple. $\blacksquare$
+
+Both families in this proof consist of exchanges of two arms, so
+composition is already discontinuous along involutions.

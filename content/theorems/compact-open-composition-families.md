@@ -1,5 +1,5 @@
 ---
-name: 'Compact-open composition over a compactly generated parameter space'
+name: 'Composition of compactly generated families is continuous in the compact-open topology'
 kind: general
 concerns:
   properties: [k2-space, compact-open-homeo-group]
@@ -14,6 +14,10 @@ be continuous maps from $P$ to $C(X,Y)$ and $C(Y,Z)$,
 respectively. Then $p\mapsto g_p\circ f_p$ is continuous
 as a map to $C(X,Z)$. All three function spaces carry the
 compact-open topology.
+
+The compact-open topology on a space $C(X,Y)$ of continuous maps has as a
+subbase the sets of all $f$ with $f[K]\subseteq U$, for $K\subseteq X$
+compact and $U\subseteq Y$ open.
 
 ## Proof
 
