@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinManifold.Space
-  module: TopologyByExample.Spaces.RudinDiagonal.Piecewise
+  module: TopologyByExample.Spaces.RudinDiagonal.Images
 references:
   - {source: pi-base, locator: S000197}
   - {source: rudin-1990-two-manifolds, locator: "§1, pp. 138–140"}

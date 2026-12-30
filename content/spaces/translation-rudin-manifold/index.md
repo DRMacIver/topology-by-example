@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinDiagonal.Surface
-  module: TopologyByExample.Spaces.RudinDiagonal.Profile
+  module: TopologyByExample.Spaces.RudinDiagonal.Images
 references:
   - {source: rudin-1990-two-manifolds, locator: "§1, pp. 138–140", note: "Underlying construction. The vertical changes of parameter are modified here."}
 forms:

@@ -4376,6 +4376,8 @@ public import TopologyByExample.Spaces.RudinDiagonal.Geometry
 public import TopologyByExample.Spaces.RudinDiagonal.Normal
 public import TopologyByExample.Spaces.RudinDiagonal.Paracompact
 public import TopologyByExample.Spaces.RudinDiagonal.Profile
+public import TopologyByExample.Spaces.RudinDiagonal.Images
+public import TopologyByExample.Spaces.RudinDiagonal.Realcompact
 public import TopologyByExample.Spaces.RudinDiagonal.Spread
 public import TopologyByExample.Spaces.RudinDiagonal.Translations
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
