@@ -531,7 +531,7 @@ def conditional_profiles(content):
     return profiles
 
 
-def _joint_theory(content, variables, rules, guards):
+def joint_theory(content, variables, rules, guards):
     """Eliminate the CH switch. (CH → A) and (¬CH → B) imply A ∨ B."""
     _, implied = canonical_rules(content, ('ch',))
     _, base = canonical_rules(content)
@@ -632,6 +632,23 @@ def _counting_rules(variables, cnf):
         yield label, tuple(variables[p] if yes else -variables[p] for p, yes in literals)
 
 
+def add_evidence(content, profiles, counting=None):
+    """Extend named profiles with audited facts and load the corresponding rules.
+
+    Keep conditional directions separate. Shared by the pair audit and the
+    frontier sampler, which streams its constructions in smaller batches.
+    """
+    from . import REPO_ROOT
+
+    variables, rules = canonical_rules(content)
+    guards = supplemental_rules(variables, profiles, REPO_ROOT / 'notes/forbidden-triples')
+    rules.extend(guards[''])
+    possible, excluded = catalogue_evidence(content, variables, profiles, rules)
+    if counting is not None:
+        rules.extend(_counting_rules(variables, counting))
+    return variables, rules, guards, possible, excluded
+
+
 def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspect_profiles=None,
              counting=None, conditional=True, conditional_extra=()):
     """Audit specific nonempty signed conjunctions, defaulting to all singles and pairs.
@@ -640,22 +657,16 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
     obstructions). The inspection callback can register further unanswered
     assignments for the conditional pass after computing unconditional support.
     """
-    from . import REPO_ROOT
     from .content import axiom_closure, consistency_covered
 
-    variables, rules = canonical_rules(content)
     profiles = dict(named_profiles(content))
     progress(f'{len(profiles)} unconditional spaces')
-    guards = supplemental_rules(variables, profiles, REPO_ROOT / 'notes/forbidden-triples')
-    rules.extend(guards[''])
-    possible, excluded = catalogue_evidence(content, variables, profiles, rules)
-    if counting is not None:
-        rules.extend(_counting_rules(variables, counting))
+    variables, rules, guards, possible, excluded = add_evidence(content, profiles, counting)
     expressions = recipes(content, conditional_extra)
     large = expressions.pop(_MEASURABLE, ())
     expressions[()].update(extra)
     answers = {q: Answer() for q in (assignments(content.properties) if queries is None else queries)}
-    with closing(_joint_theory(content, variables, rules, guards)) as theory:
+    with closing(joint_theory(content, variables, rules, guards)) as theory:
         progress(f'{len(profiles)} spaces and existence results, {len(theory.rules)} clauses')
         profiles.update(constructions(content, theory, profiles, expressions.pop(())))
         progress(f'{len(profiles)} profiles including constructions')
