@@ -61,11 +61,10 @@ theorem distinct {i j : Index} {Y : Type*} [TopologicalSpace Y] [Nonempty Y]
   exact (show label (project (f y)) = i from (f y).val.property).symm.trans
     ((congrArg label he).trans (g y).val.property)
 
-open Cardinal hiding univ in
 /-- Eventual equality splits the refinement of Baire space into continuum many
 countable dense classes, no two of which share a nonempty open piece. -/
 theorem class_partition :
-    #Index = 𝔠 ∧
+    Cardinal.mk Index = Cardinal.continuum ∧
     (∀ x y : Branch, label x = label y ↔ ∃ n, ∀ k ≥ n, x k = y k) ∧
     (∀ i : Index, (fibre i).Countable ∧
       IsEmbedding (includeTrace (q := direction) (S := fibre i)) ∧
