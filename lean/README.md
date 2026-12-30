@@ -6571,6 +6571,13 @@ sequences in its complement and study self-maps of connected spaces.
 - `Theorems/NodecMartin/Concentration` and `Modification` pass from open sets to
   unions of Gδ sets for spaces concentrated on a countable set, and deduce bounds for
   the Lindelöf degree of the Gδ modification from the bounding number.
+- `Theorems/Independence/Punctured` deletes the origin from the Corson compactum of a
+  ccc complex (`Spaces/CccComplexSpace`). `Deletion` and `Images` find countably many
+  coordinates controlling a continuous map and deduce projective σ-compactness, and
+  `PuncturedTopology` proves strong zero-dimensionality. `Avoidance` and `FreeSequence`
+  choose homogeneous sequences avoiding finite lists, `Copies` repeats each vertex, and
+  `Levels` and `Neighbours` show that the space with repeated vertices is not
+  countably metacompact, finite-dimensional or pseudonormal.
 - `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
   both forms of countable fan tightness, and that a nonempty binary product is
   hemicompact exactly when both factors are.

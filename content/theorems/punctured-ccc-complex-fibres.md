@@ -1,5 +1,5 @@
 ---
-name: A σ-compact set carrying almost all fibres
+name: A continuous map on a punctured ccc complex takes only countably many values off some σ-compact set
 kind: general
 concerns: {properties: [countable-chain-condition, corson-compact, sigma-compact, projectively-sigma-compact]}
 status: lean
@@ -8,7 +8,8 @@ lean: TopologyByExample.Independence.Punctured.sigma_core
 ## Statement
 
 Let $X=X(\mathcal C)$ be the [punctured space of a ccc complex](punctured-ccc-complex-extent.md).
-For every continuous $f:X\to Y$ into a second countable Hausdorff space
+For every continuous $f:X\to Y$ into a [second countable](../properties/second-countable.md)
+[Hausdorff](../properties/t2.md) space
 there is a [σ-compact](../properties/sigma-compact.md) subset $H$ such
 that $f(X\setminus H)$ is countable.
 

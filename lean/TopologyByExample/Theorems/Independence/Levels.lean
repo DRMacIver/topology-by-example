@@ -71,6 +71,13 @@ theorem independent_levels [Uncountable E] : InseparableSequence (level h) where
         exact mem_range_self _
     exact Bool.eq_iff_iff.mpr hiff
 
+/-- The tagged singletons rule out countable metacompactness and finite covering dimension. -/
+theorem tagged_obstruction [Uncountable E] :
+    InseparableSequence (level h) ∧ ¬ CountablyMetacompactSpace (Space (copies C)) ∧
+      ¬ FiniteDimensionalSpace (Space (copies C)) :=
+  ⟨independent_levels h, (independent_levels h).not_countablyMetacompact,
+    (independent_levels h).not_finiteDimensional⟩
+
 end Punctured
 
 end TopologyByExample.Independence

@@ -1,5 +1,5 @@
 ---
-name: A homogeneous sequence with stage-dependent forbidden lists
+name: An uncountable ccc complex has a homogeneous sequence avoiding finite lists given at each stage
 kind: general
 concerns: {properties: [countable-chain-condition, corson-compact, countably-metacompact]}
 status: lean

@@ -1,5 +1,5 @@
 ---
-name: Countable control of coordinate deletions
+name: A continuous map on a punctured ccc complex ignores deletions outside a countable set of coordinates
 kind: general
 concerns: {properties: [countable-chain-condition, corson-compact, projectively-sigma-compact]}
 status: lean
@@ -8,8 +8,9 @@ lean: TopologyByExample.Independence.Punctured.control
 ## Statement
 
 Let $X=X(\mathcal C)$ be the [punctured space of a ccc complex](punctured-ccc-complex-extent.md).
-Given a continuous map $f$ from $X$ into a second countable Hausdorff
-space, some countable set of coordinates $S$ has the following property.
+Given a continuous map $f$ from $X$ into a [second countable](../properties/second-countable.md)
+[Hausdorff](../properties/t2.md) space,
+some countable set of coordinates $S$ has the following property.
 Deleting any coordinates outside $S$ from a support without making it
 empty leaves $f$ unchanged.
 
@@ -17,7 +18,8 @@ empty leaves $f$ unchanged.
 
 For each member of a countable base in the target, take a maximal disjoint
 family of nonempty finite cylinders contained in its inverse image $U$.
-These families are countable by ccc. Let $S$ be the union of the finite
+These families are countable, since $X$ is open in $K(\mathcal C)$ and so
+satisfies the countable chain condition. Let $S$ be the union of the finite
 sets of coordinates used to define their cylinders.
 
 Take $x\in U$ and $y$ obtained by the allowed deletions. To see that

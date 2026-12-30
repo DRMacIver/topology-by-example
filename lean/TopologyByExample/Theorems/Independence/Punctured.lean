@@ -127,6 +127,14 @@ theorem not_countableExtent [Uncountable E] :
   obtain ⟨x, hx⟩ := he _ hn
   exact not_accPt_vertices h subset_rfl x hx
 
+include h in
+/-- The space of a ccc complex is a ccc Corson compactum. On an uncountable vertex set,
+deleting its origin destroys countable extent. -/
+theorem corson_ccc_extent :
+    CorsonCompactSpace (CccComplexSpace C) ∧ TopologicalCcc (CccComplexSpace C) ∧
+      (Uncountable E → ¬ ∀ s : Set (Space C), ¬s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+  ⟨h.corsonCompactSpace, h.ccc_space, fun _ ↦ not_countableExtent h⟩
+
 end Punctured
 
 end TopologyByExample.Independence
