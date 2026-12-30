@@ -1,5 +1,5 @@
 ---
-name: Testing convergence by selections in Dieudonné complete spaces
+name: In a Dieudonné complete space a map converges along a filter exactly when all neighbourhood assignments have convergent selections
 kind: general
 concerns: {properties: [dieudonne-complete]}
 status: lean

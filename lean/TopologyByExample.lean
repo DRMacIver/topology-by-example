@@ -4625,6 +4625,7 @@ public import TopologyByExample.Theorems.Independence.Compactification
 public import TopologyByExample.Theorems.Independence.Copies
 public import TopologyByExample.Theorems.Independence.Deletion
 public import TopologyByExample.Theorems.Independence.DiscreteTrace
+public import TopologyByExample.Theorems.Independence.EscapingTags
 public import TopologyByExample.Theorems.Independence.FreeSequence
 public import TopologyByExample.Theorems.Independence.FreeSets
 public import TopologyByExample.Theorems.Independence.Hull
@@ -4641,7 +4642,9 @@ public import TopologyByExample.Theorems.Independence.Punctured
 public import TopologyByExample.Theorems.Independence.PuncturedTopology
 public import TopologyByExample.Theorems.Independence.RadialMartin
 public import TopologyByExample.Theorems.Independence.RegularRows
+public import TopologyByExample.Theorems.Independence.TagSelections
 public import TopologyByExample.Theorems.Independence.ThinTrace
+public import TopologyByExample.Theorems.Independence.TransversalLimit
 public import TopologyByExample.Theorems.Independence.TwoSizes
 public import TopologyByExample.Theorems.IndependentRetracts
 public import TopologyByExample.Theorems.IndependentSplitting.Basic

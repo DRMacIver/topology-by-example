@@ -73,6 +73,17 @@ theorem not_dieudonne : ¬ DieudonneCompleteSpace (Space (copies C)) := by
   obtain ⟨x, hn, hs⟩ := escaping_sequence h
   exact hn (converges_iff_selections.mpr hs)
 
+include h in
+/-- The divergent sequence with convergent selections, together with the resulting
+failure of Dieudonné completeness. -/
+theorem tagged_not_dieudonne :
+    (∃ x : ℕ → Space (copies C), (¬ ∃ p, Tendsto x atTop (𝓝 p)) ∧
+      ∀ U : ℕ → Set (Space (copies C)), (∀ n, U n ∈ 𝓝 (x n)) →
+        ∃ (y : ℕ → Space (copies C)) (p : Space (copies C)),
+          (∀ n, y n ∈ U n) ∧ Tendsto y atTop (𝓝 p)) ∧
+      ¬ DieudonneCompleteSpace (Space (copies C)) :=
+  ⟨escaping_sequence h, not_dieudonne h⟩
+
 end Punctured
 
 end TopologyByExample.Independence

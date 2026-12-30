@@ -6603,7 +6603,11 @@ sequences in its complement and study self-maps of connected spaces.
   `PuncturedTopology` proves strong zero-dimensionality. `Avoidance` and `FreeSequence`
   choose homogeneous sequences avoiding finite lists, `Copies` repeats each vertex, and
   `Levels` and `Neighbours` show that the space with repeated vertices is not
-  countably metacompact, finite-dimensional or pseudonormal.
+  countably metacompact, finite-dimensional or pseudonormal. `EscapingTags` finds a
+  locally finite sequence of open sets in it, so it is not feebly compact.
+  `TransversalLimit` tests convergence in Dieudonné complete spaces by selections from
+  neighbourhoods, and `TagSelections` deduces that the space with repeated vertices is
+  not Dieudonné complete.
 - `Theorems/Independence/CompactCube` extends maps from compact subspaces of Tychonoff
   spaces and characterises nonscattered Čech-complete spaces by a compact subset of
   countable outer character mapping onto the Hilbert cube.
