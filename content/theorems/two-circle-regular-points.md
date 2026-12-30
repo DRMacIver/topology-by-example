@@ -8,22 +8,24 @@ lean: TopologyByExample.HalfLineBridges.Bands.few_irregular
 ---
 ## Statement
 
-Use the [two-circle construction](two-circle-real-charts.md) with a
-$T_1$ space of centres. In the two punctured circles translate the
-numbered intervals by distinct nonnegative multiples of $8$. Among
-the noncentres there are at most countably many points without a
-basis of closed neighbourhoods in the full space.
+In the [two-circle construction](two-circle-real-charts.md) with a
+[$T_1$](../properties/t1.md) space of centres, place the intervals
+$L_i,R_i$ of $A$ and $J_{ij}$ of $B$ inside a punctured circle
+parametrised by $\mathbb R$, translating their coordinates by distinct
+nonnegative multiples of $8$. In the resulting space all but countably
+many of the points that are not centres have a basis of closed
+neighbourhoods.
 
 ## Proof
 
 Exclude the omitted point of each punctured circle, the ends of
-all the numbered intervals and the midpoint of every $J_{ij}$.
+all the intervals $L_i,R_i,J_{ij}$ and the midpoint of every $J_{ij}$.
 In each $L_i,R_i$ exclude coordinate $2$ and all the cut coordinates
 $a_j,c_j$. These exclusions form a countable set.
 
 At every remaining point there is a neighbourhood $W$ of one of
 three kinds. It lies entirely in $A\cap B$, entirely in $A\setminus B$
-or entirely in $B\setminus A$. Indeed, only finitely many numbered
+or entirely in $B\setminus A$. Indeed, only finitely many of these
 intervals meet a bounded piece of a punctured circle. Within a half
 block $L_i$ or $R_i$, the only possible accumulation coordinate of
 the open intervals used for identifications is $2$.
