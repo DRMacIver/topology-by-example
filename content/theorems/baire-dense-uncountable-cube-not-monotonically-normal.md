@@ -23,7 +23,7 @@ such that
 $$
 [x,F(x,i)]\subseteq m(x,U(x,i)).
 $$
-Fix $x$. By the Δ-system lemma there are distinct $i_0,i_1,\ldots$
+Fix $x$. By the [Δ-system lemma](finite-delta-system.md) there are distinct $i_0,i_1,\ldots$
 such that the $F(x,i_n)$ meet pairwise in a fixed root $R$.
 
 For every $N$ the open set
