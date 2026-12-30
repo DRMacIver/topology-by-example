@@ -1,17 +1,32 @@
 problem_id: TBE-OP-2427
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op2427
-forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
-points: 30
-notes: >-
-  In the ideal model no Hausdorff group has sequential order two. Comparing finite iteration
-  with transfinite sequential closure at the finite ordinals excludes the proposed family at
-  the ordinal two. The opposite consistency direction remains to be formalised. Consistency
-  was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)),
-  Theorem 2.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op2427
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      In the ideal model no Hausdorff group has sequential order two. Comparing finite iteration
+      with transfinite sequential closure at the finite ordinals excludes the proposed family at
+      the ordinal two. The opposite consistency direction remains to be formalised. Consistency
+      was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)),
+      Theorem 2.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1998.pseudocompact
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1998.consistent
+    points: 30
+    notes: >-
+      Under CH the groups constructed for TBE-OP-1998 are sequentially compact and hence
+      pseudocompact. They realise every positive countable sequential order. The earlier
+      ideal model gives the opposite consistency direction.
