@@ -1,0 +1,163 @@
+id: TBE-J-00117
+slug: unitary-representations-polish-free-groups
+title: "Unitary Quotients of Polish Groups and Hilbert Representability of Free Topological Groups"
+short_title: "Unitary quotients and free topological groups"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on unitary quotients of Polish groups and unitary representations of free topological groups"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the formalisation of the Hilbert-space invariance equivalence for Kechris's problem"
+open_problems:
+  - TBE-OP-0165
+  - TBE-OP-0227
+  - TBE-OP-0675
+  - TBE-OP-1445
+  - TBE-OP-2298
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.KechrisUnitary.op0227
+  - TopologyByExample.OpenProblems.Solutions.KechrisUnitary.op0165
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv8.op0227_iff_op0165
+  - TopologyByExample.OpenProblems.Resolved.UnitaryFreeGroups.unitary
+  - TopologyByExample.OpenProblems.Resolved.UnitaryFreeGroups.op1445
+  - TopologyByExample.OpenProblems.Resolved.UnitaryFreeGroups.op0675
+  - TopologyByExample.OpenProblems.Resolved.UnitaryFreeGroups.op2298
+  - TopologyByExample.OpenProblems.Resolved.FreeGroupRepresentations.free_iff
+  - TopologyByExample.OpenProblems.Resolved.FreeGroupRepresentations.op1445_implies_op0675
+  - TopologyByExample.OpenProblems.Resolved.FreeGroupRepresentations.op1445_implies_op2298
+  - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.hilbertRep_of_unitary
+  - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.unitary_of_hilbertRep
+  - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.hilbertRepresentable_iff
+  - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.reflexivelyRepresentable_of_hilbert
+  - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.reflexivelyRep_of_unitary
+  - TopologyByExample.Banach.exists_closed_unitary_quotient
+  - TopologyByExample.Banach.exists_closed_unitary_quotient_section
+  - TopologyByExample.Banach.exists_free_unitary_dilation
+  - TopologyByExample.Banach.exists_leftInvariantMetric
+  - TopologyByExample.Banach.isOpenMap_of_nearlyOpen
+  - TopologyByExample.Banach.closedEmbedding_of_embedding
+  - TopologyByExample.Banach.JointClosure.ControlsAtOne
+  - TopologyByExample.Banach.JointClosure.LocallyDense
+  - TopologyByExample.Banach.JointClosure.embedding
+  - TopologyByExample.Banach.JointClosure.quotient
+  - TopologyByExample.Banach.JointClosure.quotient_with_section
+  - TopologyByExample.Banach.Oscillation.Strong.exists_unitary_of_tests
+  - TopologyByExample.Banach.Oscillation.Strong.subgroup_test
+  - TopologyByExample.Banach.Unitary.Vanishes
+  - TopologyByExample.Banach.Unitary.exists_sum_test
+  - TopologyByExample.Banach.Unitary.exists_ray_test
+  - TopologyByExample.Banach.FreeStage.Approximates
+  - TopologyByExample.Banach.FreeStage.exists_test
+  - TopologyByExample.Banach.FreeStage.Test.vanishes
+  - TopologyByExample.Banach.FreeStage.Test.comparison
+  - TopologyByExample.Banach.FreeStage.Test.transfer
+  - TopologyByExample.Banach.FreeStage.target
+  - TopologyByExample.Banach.FreeStage.coeff
+  - TopologyByExample.Banach.FreeStage.controls
+  - TopologyByExample.Banach.FreeStage.kernel
+  - TopologyByExample.Banach.FreeStage.action
+  - TopologyByExample.Banach.FreeStage.generators_tendsto
+  - TopologyByExample.Banach.FreeStage.local_density
+  - TopologyByExample.Banach.FreeStage.quotient
+  - TopologyByExample.Banach.RandomSelection.selection
+  - TopologyByExample.Banach.RandomSelection.exists_section
+  - TopologyByExample.Banach.RandomAction.multiplier
+  - TopologyByExample.Banach.RandomAction.continuous_family
+  - TopologyByExample.Banach.RandomAction.control
+  - TopologyByExample.Banach.RandomAction.exists_section_quotient
+  - TopologyByExample.Banach.exists_uniform_separator
+  - TopologyByExample.Banach.Markov.exists_separating_orbit
+  - TopologyByExample.Banach.Markov.continuous_cyclicRep
+  - TopologyByExample.Banach.Markov.separable_orbit
+  - TopologyByExample.Banach.Markov.SeparableImages
+  - TopologyByExample.Banach.Markov.CountableOpenFamilies
+  - TopologyByExample.Banach.Markov.CountableOpenFamilies.separableImages
+  - TopologyByExample.Banach.Markov.SeparableImages.of_weaklyLindelof
+  - TopologyByExample.Banach.Markov.SeparableImages.of_lindelof
+  - TopologyByExample.Banach.Markov.SeparableImages.of_pseudocompact
+  - TopologyByExample.Banach.Markov.SeparableImages.of_countableExtent
+  - TopologyByExample.Banach.Markov.polish_test
+  - TopologyByExample.Banach.Markov.lift_hom
+  - TopologyByExample.Banach.Markov.unitary_test
+  - TopologyByExample.Banach.Markov.exists_embedding
+  - TopologyByExample.Banach.Markov.exists_embedding_of_compact
+  - TopologyByExample.FreeTopGroup.exists_unitary_embedding
+  - TopologyByExample.FreeTopGroup.exists_unitary_embedding_of_weaklyLindelof
+summary: >-
+  Proves that every Polish group is a topological quotient of a closed subgroup
+  of the unitary group $U(\ell^2)$ with the strong operator topology, and
+  upgrades the quotient to admit a continuous section. Lifting local Polish
+  tests along such sections proves that the Markov free topological group
+  $F(X)$ embeds into $U(H)$ whenever every continuous metric image of $X$ is
+  separable, in particular for every compact Hausdorff space $X$.
+abstract: >-
+  We resolve two longstanding questions on unitary representations of
+  topological groups. First, answering a question of Kechris (TBE-OP-0165,
+  TBE-OP-0227), we prove that every Polish topological group $G$ is
+  topologically isomorphic to a quotient group of a closed subgroup of the
+  unitary group $U(H_0)$ of some separable complex Hilbert space $H_0$, and
+  consequently to a quotient group of a subgroup (in fact, a closed subgroup)
+  of $U(H)$ for any prescribed separable infinite-dimensional complex Hilbert
+  space $H$, equipped with the strong operator topology. The
+  proof equips $G$ with a bounded compatible left-invariant metric and builds
+  an inductive sequence of cyclic unitary representations of finitely
+  generated subgroups of the countably generated free group $\Gamma$ together
+  with target homomorphisms into $G$, adjoining one generator at a time via
+  a simultaneous free unitary dilation of finite-rank strict contractions. A
+  transitive approximation estimate couples the compressed vectors to
+  displacements in $G$, while vanishing diagonal coefficients ensure
+  persistence of the inductive hypothesis and uniform local density of the
+  scheduled generator families. Realizing the stabilized positive definite
+  kernel on a separable Hilbert space and taking the closure of the joint
+  range produces the desired closed subgroup quotient, which transfers to
+  any prescribed separable infinite-dimensional complex Hilbert space by
+  isometric embedding and extension by the identity on the orthogonal
+  complement. Second, using an elementary parameterized selection theorem on
+  the unit interval and unitary multiplication operators on $L^2([0,1], H)$,
+  we replace the unitary quotient of any Polish group by one admitting a
+  continuous right inverse as a map of spaces. Given a Hausdorff topological
+  group $G$ with the universal property of a Markov free topological group
+  over a generating space $X$ whose continuous metric images are separable,
+  every identity neighborhood of $G$ is detected by a continuous homomorphism
+  into the Polish isometry group of a separable real Banach space; lifting
+  each such homomorphism through a continuous section and taking the Hilbert
+  direct sum embeds $G$ topologically into the unitary group of a Hilbert
+  space. In particular, for every compact Hausdorff space $X$ (and more
+  generally every weakly Lindelöf, pseudocompact Tychonoff, or countable-extent
+  $T_1$ space), the Markov free topological group $F(X)$ is unitarily, real
+  Hilbert, and reflexively representable, resolving questions of Pestov,
+  Megrelishvili, and Glasner (TBE-OP-1445, TBE-OP-0675, TBE-OP-2298).
+novelty_note: >-
+  Kechris asked whether every Polish topological group is a topological
+  quotient of a (closed) subgroup of the unitary group of a separable
+  infinite-dimensional complex Hilbert space with the strong operator topology
+  (reported in Gao and Pestov, 2003, who solved the abelian case, and listed
+  in Megrelishvili, 2007, Ch. 43, Question 6.13; Pestov, 2007, Ch. 44,
+  Question 34; and Glasner and Megrelishvili, 2014, Question 10.10). Pestov,
+  Megrelishvili, and Glasner asked whether the Markov free topological group
+  $F(X)$ over a Tychonoff, compact Hausdorff, or compact metrizable space $X$
+  embeds into the unitary or orthogonal group of a Hilbert space or into the
+  isometry group of a reflexive Banach space (Megrelishvili, 2007, Ch. 43,
+  Question 6.10; Pestov, 2007, Ch. 44, Question 35; Glasner and
+  Megrelishvili, 2014, Question 10.9); Uspenskij (2008), extending Galindo's
+  compact case, proved unitary representability for free abelian topological
+  groups over all Tychonoff spaces. No prior published proof resolving either
+  Kechris's nonabelian quotient problem or the compact nonabelian free-group
+  Hilbert-representability problem was found in the literature. All proofs
+  presented here are self-contained and build on standard foundations
+  (Birkhoff, 1936; Kakutani, 1936; Markov, 1945; Graev, 1948); no claim of
+  priority is made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00117-v1.0.0.pdf"

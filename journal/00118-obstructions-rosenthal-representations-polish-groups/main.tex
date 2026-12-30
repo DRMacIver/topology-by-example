@@ -1,0 +1,772 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ev}{\operatorname{ev}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\Hcube}{\mathcal{H}}
+\newcommand{\HilbQ}{Q}
+\newcommand{\Cantor}{K}
+\newcommand{\Motion}{\mathcal{M}}
+\newcommand{\C}{\mathbb{C}}
+
+\title[Obstructions to Rosenthal Representations of Polish Groups]{Obstructions to Rosenthal Representations of Polish Topological Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+We resolve four open questions of Glasner and Megrelishvili concerning strongly continuous linear isometric representations of Polish topological groups on real Rosenthal, Asplund, and reflexive Banach spaces. First, we show that the Polish semidirect product $\Motion = C(2^{\N}, \R) \rtimes \Homeo(2^{\N})$ admits no faithful strongly continuous linear isometric representation on any real Rosenthal Banach space (a Banach space containing no isomorphic copy of $\ell^1$): by rearranging finite clopen partitions of Cantor space and encoding binary sign patterns into shifted ternary colourings, every matrix coefficient is forced to agree on zero and on every constant function, so every constant translation acts trivially. This gives a negative answer to \TbeOp{0637}. Second, we give a self-contained proof of Uspenskij's universality theorem via a compact space of square-root H\"older functions, deduce the equivalence with \TbeOp{0836}, and conclude that the homeomorphism group $\Homeo(\I^{\N})$ of the Hilbert cube is not Rosenthal representable. Combining this with topological simplicity of $\Homeo(\I^{\N})$, we prove that every strongly continuous linear isometric representation of $\Homeo(\I^{\N})$ on a real Rosenthal Banach space is trivial. Third, for any second-countable Hausdorff group $G$ containing an infinite discrete subgroup, we construct a strongly continuous isometric representation of $G$ on a separable real Banach space $E$ whose algebraic difference span $\Span_{\R}\{\pi(g)x - x : g \in G,\, x \in E\}$ is norm-dense yet proper in $E$, using evaluation differences on the H\"older cube and approximately translation-invariant word-cost tests. Applying this to $G = \Homeo(\I^{\N})$ yields a Polish semidirect product $\mathcal{G} = E \rtimes G$ that is Rosenthal-trivial (and hence both Asplund-trivial and reflexively trivial), while its proper algebraic difference span produces a nonzero discontinuous additive character $\chi : \mathcal{G} \to \R$ and hence a nontrivial isometric rotation representation of the discrete group $\mathcal{G}_d$ on the real Euclidean plane. This resolves \TbeOp{3270} and \TbeOp{4391} affirmatively.
+\end{abstract}
+\JournalMasthead{TBE-J-00118}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6; directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00118/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+A central theme in topological group theory and abstract harmonic analysis is understanding which topological groups can be faithfully represented by linear isometries on well-behaved classes of Banach spaces. Given a real Banach space $V$, let $\Iso(V)$ denote its group of surjective linear isometries equipped with the strong operator topology. A topological group $G$ is \emph{representable} in a class $\mathcal{C}$ of real Banach spaces if there exists $V \in \mathcal{C}$ and a topological group embedding $\pi : G \to \Iso(V)$. At the opposite extreme, $G$ is \emph{$\mathcal{C}$-trivial} if every strongly continuous homomorphism $\pi : G \to \Iso(V)$ with $V \in \mathcal{C}$ is trivial (that is, $\pi(g)v = v$ for all $g \in G$ and $v \in V$).
+
+The standard Banach-space hierarchy passes from \emph{reflexive} spaces to \emph{Asplund} spaces (those for which every separable closed subspace has a separable continuous dual) and onward to \emph{Rosenthal} spaces (those containing no isomorphic copy of $\ell^1$). By Rosenthal's landmark theorem~\cite{Rosenthal1974}, a Banach space is Rosenthal if and only if every bounded sequence has a weakly Cauchy subsequence. Following Megrelishvili's proof~\cite{Megrelishvili2001} that the group $\Homeo_+(\I)$ of orientation-preserving homeomorphisms of the unit interval is reflexively trivial, Glasner and Megrelishvili~\cite{GlasnerMegrelishvili2012,GlasnerMegrelishvili2014} developed a comprehensive theory linking Rosenthal representations to tame dynamical systems and showed in particular that $\Homeo_+(\I)$ is Rosenthal representable.
+
+This naturally led Glasner and Megrelishvili to ask how broadly Rosenthal representability extends among Polish groups, and how sharply triviality for continuous representations diverges from abstract representability. Specifically, we resolve the following four catalogued open questions (together with an equivalent reformulation of the third):
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Glasner and Megrelishvili~\cite[Question~10.5, p.~457]{GlasnerMegrelishvili2014} (\TbeOp{0637}):} Is every Polish topological group Rosenthal representable? \textbf{Answer: No.}
+  \item \emph{Glasner and Megrelishvili~\cite[Question~10.5, universal case, p.~457]{GlasnerMegrelishvili2014} (\TbeOp{0836}):} Is the homeomorphism group $\Homeo(\I^{\N})$ of the Hilbert cube (with the compact-open topology) Rosenthal representable? \textbf{Answer: No}; in fact, $\Homeo(\I^{\N})$ is Rosenthal-trivial.
+  \item \emph{Glasner and Megrelishvili~\cite[Question~6.15, p.~432]{Megrelishvili2007} (\TbeOp{3270}; equivalent formulation in~\cite[Question~10.13, reflexive case, p.~459]{GlasnerMegrelishvili2014}, \TbeOp{3893}):} Does there exist a reflexively trivial Polish topological group whose underlying discrete group admits a nontrivial linear isometric representation on a separable reflexive Banach space? \textbf{Answer: Yes.}
+  \item \emph{Glasner and Megrelishvili~\cite[Question~10.13, Asplund case, p.~459]{GlasnerMegrelishvili2014} (\TbeOp{4391}):} Does there exist an Asplund-trivial Polish topological group whose underlying discrete group admits a nontrivial linear isometric representation on a separable Asplund Banach space? \textbf{Answer: Yes.}
+\end{enumerate}
+
+Our proofs are elementary and completely self-contained, relying only on classical foundations (Hahn--Banach, Banach--Alaoglu, Tychonoff, Urysohn's lemma, metrizability of a countably generated separated uniformity, and Keller's theorem~\cite{Keller1931} on homogeneity of the Hilbert cube). In particular, we do not invoke Rosenthal's $\ell^1$ dichotomy itself: instead, we detect an isomorphic copy of $\ell^1$ directly inside an orbit by exhibiting finite binary sign patterns on matrix coefficients.
+
+The paper is organized as follows. \Cref{sec:prelim} sets out definitions, topological semidirect products, compact-open homeomorphism groups, the implication chain reflexive $\Rightarrow$ Asplund $\Rightarrow$ Rosenthal, and the sign-pattern obstruction for Rosenthal spaces. \Cref{sec:cantor} shows that the Polish semidirect product $\Motion = C(2^{\N}, \R) \rtimes \Homeo(2^{\N})$ forces every constant translation to act trivially in any Rosenthal representation, refuting \TbeOp{0637}. \Cref{sec:uspenskij} proves Uspenskij's universality theorem~\cite{Uspenskij1986} via a compact space of square-root H\"older functions, establishing the equivalence of \TbeOp{0637} and \TbeOp{0836}. \Cref{sec:simplicity} proves the topological simplicity of $\Homeo(\HilbQ)$ (where $\HilbQ = \I^{\N}$) and deduces that $\Homeo(\HilbQ)$ is Rosenthal-trivial. Finally, \Cref{sec:discrete} constructs a separable Banach space representation of any second-countable Hausdorff group containing an infinite discrete subgroup whose algebraic difference span is norm-dense yet proper; applying this to $\Homeo(\HilbQ)$ produces a single Polish semidirect product resolving both \TbeOp{3270} and \TbeOp{4391}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout the paper, $\N = \{0, 1, 2, \dots\}$, and all Banach spaces and dual spaces are over $\R$ unless explicitly noted (we identify the two-dimensional real Euclidean plane $\R^2$ with $\C$ equipped with its usual modulus norm when convenient). For a real normed space $E$, we denote its continuous dual by $E^*$.
+
+\subsection*{Strongly continuous isometric actions and representability}
+
+Let $G$ be a topological group and $E$ a real normed space. A \emph{strongly continuous linear isometric action} (or \emph{representation}) of $G$ on $E$ is a map $\pi : G \to \Iso(E)$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item each $\pi(g) : E \to E$ is a surjective linear isometry ($\|\pi(g)x\| = \|x\|$ for all $x \in E$);
+  \item $\pi(1)x = x$ and $\pi(gh)x = \pi(g)(\pi(h)x)$ for all $g, h \in G$ and $x \in E$;
+  \item for every $x \in E$, the orbit map $g \mapsto \pi(g)x$ is continuous from $G$ to $E$.
+\end{enumerate}
+Condition~(iii) together with the uniform isometry bound implies joint continuity of $(g, x) \mapsto \pi(g)x$: for $(g, x)$ near $(g_0, x_0)$,
+\[
+  \|\pi(g)x - \pi(g_0)x_0\|
+  \;\le\; \|\pi(g)(x - x_0)\| + \|\pi(g)x_0 - \pi(g_0)x_0\|
+  \;=\; \|x - x_0\| + \|\pi(g)x_0 - \pi(g_0)x_0\|.
+\]
+If $f : H \to G$ is a continuous group homomorphism, then $\pi \circ f$ is a strongly continuous linear isometric action of $H$ on $E$. For $v \in E$ and $\psi \in E^*$, the associated \emph{matrix coefficient} $c_{v,\psi} : G \to \R$ is defined by $c_{v,\psi}(g) = \psi(\pi(g)v)$; it is continuous on $G$.
+
+A strongly continuous linear isometric action $\pi : G \to \Iso(E)$ is a \emph{topological group embedding} into $\Iso(E)$ (with the strong operator topology) if $\pi$ is injective and for every open neighbourhood $U$ of $1$ in $G$, there exist a finite set $F \subseteq E$ and $\varepsilon > 0$ such that
+\[
+  \forall g \in G, \quad \bigl(\forall v \in F,\; \|\pi(g)v - v\| < \varepsilon\bigr) \implies g \in U.
+\]
+Because the sets $\{g \in G : \|\pi(g)v - \pi(g_0)v\| < \varepsilon \text{ for all } v \in F\}$ are translates of those at $g_0 = 1$ (since $\pi(g)$ is an isometry), this condition is equivalent to $\pi$ being a topological embedding onto its image with the strong operator topology. A topological group $G$ is \emph{reflexively}, \emph{Asplund}, or \emph{Rosenthal representable} if it admits such an embedding into $\Iso(V)$ for a real Banach space $V$ that is reflexive, Asplund, or Rosenthal, respectively.
+
+\begin{lemma}\label{lem:subgroup-rep}
+If $f : G \to H$ is a topological group embedding and $H$ is Rosenthal representable, then $G$ is Rosenthal representable.
+\end{lemma}
+
+\begin{proof}
+Let $\pi : H \to \Iso(V)$ be a topological group embedding into a real Rosenthal Banach space $V$. Then $\pi \circ f : G \to \Iso(V)$ is a strongly continuous linear isometric action and is injective as a composition of injections. If $U \subseteq G$ is open with $1 \in U$, choose an open set $W \subseteq H$ with $f^{-1}(W) = U$; then $1 = f(1) \in W$, so there exist a finite set $F \subseteq V$ and $\varepsilon > 0$ such that $\|\pi(h)v - v\| < \varepsilon$ for all $v \in F$ implies $h \in W$. Applying this to $h = f(g)$ yields $g \in f^{-1}(W) = U$.
+\end{proof}
+
+\subsection*{The Banach-space hierarchy and the sign-pattern obstruction}
+
+A real Banach space $E$ is \emph{reflexive} if the canonical evaluation map $E \to E^{**}$ is surjective, \emph{Asplund} if every closed separable subspace $W \subseteq E$ has a separable dual $W^*$, and \emph{Rosenthal} if it contains no sequence $(e_i)_{i \in \N}$ equivalent to the standard basis of $\ell^1$, meaning constants $c, C > 0$ such that
+\begin{equation}\label{eq:l1-basis}
+  c \sum_{i=0}^{n-1} |a_i|
+  \;\le\; \biggl\|\sum_{i=0}^{n-1} a_i e_i\biggr\|
+  \;\le\; C \sum_{i=0}^{n-1} |a_i|
+\end{equation}
+for all $n \in \N$ and all $a_0, \dots, a_{n-1} \in \R$. Note that \eqref{eq:l1-basis} implies $\|e_i\| \le C$ for every $i \in \N$.
+
+\begin{proposition}\label{prop:banach-hierarchy}
+Every reflexive real Banach space is Asplund, and every Asplund real Banach space is Rosenthal.
+\end{proposition}
+
+\begin{proof}
+Let $E$ be a reflexive real Banach space and $W \subseteq E$ a closed separable subspace. Then $W$ is reflexive: given $\Phi \in W^{**}$, defining $\widetilde{\Phi} \in E^{**}$ by $\widetilde{\Phi}(f) = \Phi(f|_W)$ produces $x \in E$ with $\Phi(f|_W) = f(x)$ for all $f \in E^*$; if $x \notin W$, Hahn--Banach gives $f \in E^*$ vanishing on $W$ with $f(x) \neq 0$, a contradiction, so $x \in W$, and by Hahn--Banach every $g \in W^*$ extends to $E^*$, giving $\Phi(g) = g(x)$. Now pick a countable dense subset $\{w_n : n \in \N\}$ of $W$, and by Hahn--Banach choose $f_n \in W^*$ with $\|f_n\| \le 1$ and $f_n(w_n) = \|w_n\|$. If $\Psi \in W^{**}$ vanishes on all $f_n$, reflexivity gives $x \in W$ with $f_n(x) = 0$ for all $n$. Then $\|w_n\| = f_n(w_n - x) \le \|w_n - x\|$ for every $n$; by density of $\{w_n\}$, taking $w_n \to x$ gives $\|x\| \le 0$, so $x = 0$ and $\Psi = 0$. By geometric Hahn--Banach, $\Span_{\R}\{f_n : n \in \N\}$ is norm-dense in $W^*$, so $W^*$ is separable. Thus $E$ is Asplund.
+
+Now suppose $E$ is a real Banach space containing a sequence $(e_i)_{i \in \N}$ satisfying \eqref{eq:l1-basis}. We show that $E$ is not Asplund. Given any binary sequence $t : \N \to \{0, 1\}$ and any finite set $F \subseteq \N$, choose $n > \max(F \cup \{0\})$. By the lower bound in \eqref{eq:l1-basis}, the linear map $L : \R^n \to E$ sending $a \mapsto \sum_{i=0}^{n-1} a_i e_i$ is injective, and the functional $T(L(a)) = \sum_{i=0}^{n-1} a_i t(i)$ on the range of $L$ satisfies $|T(L(a))| \le \sum_{i=0}^{n-1} |a_i| \le c^{-1} \|L(a)\|$. By Hahn--Banach, $T$ extends to $f \in E^*$ with $\|f\| \le c^{-1}$ and $f(e_i) = t(i)$ for all $i \in F$. Restricting $f$ to $W = \cl{\Span_{\R}\{e_i : i \in \N\}}$ gives a functional in $W^*$ of norm at most $c^{-1}$ with the same values on $\{e_i : i \in F\}$.
+
+Because $W$ is a closed separable subspace of $E$, for every $t : \N \to \{0, 1\}$ and finite $F \subseteq \N$, the set
+\[
+  K_F \;=\; \{f \in W^* : \|f\| \le c^{-1} \text{ and } f(e_i) = t(i) \text{ for all } i \in F\}
+\]
+is nonempty and weak$^*$-closed in the weak$^*$-compact closed ball of radius $c^{-1}$ in $W^*$ (Banach--Alaoglu theorem). These sets have the finite intersection property, so their intersection contains some $f_t \in W^*$ with $f_t(e_i) = t(i)$ for all $i \in \N$. If $W^*$ were separable with countable dense subset $\{g_i : i \in \N\}$, define $t(i) = 1$ if $g_i(e_i) < \frac{1}{2}$ and $t(i) = 0$ otherwise. Choose $i \in \N$ with $\|f_t - g_i\| < \frac{1}{2(C+1)}$. Since $\|e_i\| \le C < C + 1$, we get $|t(i) - g_i(e_i)| = |(f_t - g_i)(e_i)| < \frac{1}{2}$, contradicting the definition of $t(i)$ in both cases. Hence $W^*$ is nonseparable and $E$ is not Asplund.
+\end{proof}
+
+\begin{lemma}\label{lem:sign-pattern}
+Let $E$ be a real Rosenthal Banach space, $\pi : G \to \Iso(E)$ a strongly continuous linear isometric action of a topological group $G$, $v \in E$, $\psi \in E^*$, $(a_i)_{i \in \N}$ a sequence in $G$, and $\delta > 0$. It is impossible that for every $n \in \N$ and every $t : \{0, \dots, n-1\} \to \{0, 1\}$, there exist $b, c \in G$ such that for all $0 \le i < n$,
+\begin{align*}
+  c_{v,\psi}(c a_i) + \delta \;\le\; c_{v,\psi}(b a_i) &\quad \text{if } t(i) = 1, \\
+  c_{v,\psi}(b a_i) + \delta \;\le\; c_{v,\psi}(c a_i) &\quad \text{if } t(i) = 0.
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that such elements $b, c$ exist for every $n$ and $t$. Put $x_i = \pi(a_i)v$; then $\|x_i\| = \|v\|$ for all $i \in \N$. Given $n \in \N$ and $r_0, \dots, r_{n-1} \in \R$, define $t(i) = 1$ if $r_i \ge 0$ and $t(i) = 0$ otherwise, and choose $b, c \in G$ as above. Consider the functional $f = \psi \circ \pi(b) - \psi \circ \pi(c) \in E^*$. Since $\pi(b)$ and $\pi(c)$ are isometries, $\|f\| \le 2\|\psi\|$. Moreover, $f(x_i) = c_{v,\psi}(b a_i) - c_{v,\psi}(c a_i)$, so $f(x_i) \ge \delta$ when $r_i \ge 0$ and $f(x_i) \le -\delta$ when $r_i < 0$. In either case, $r_i f(x_i) \ge \delta |r_i|$. Summing over $i$ gives
+\[
+  \delta \sum_{i=0}^{n-1} |r_i|
+  \;\le\; f\biggl(\sum_{i=0}^{n-1} r_i x_i\biggr)
+  \;\le\; (2\|\psi\| + 1)\biggl\|\sum_{i=0}^{n-1} r_i x_i\biggr\|,
+\]
+while the triangle inequality gives $\bigl\|\sum_{i=0}^{n-1} r_i x_i\bigr\| \le (\|v\| + 1)\sum_{i=0}^{n-1} |r_i|$. Thus $(x_i)_{i \in \N}$ satisfies \eqref{eq:l1-basis} with $c = \delta/(2\|\psi\| + 1)$ and $C = \|v\| + 1$, contradicting that $E$ is Rosenthal.
+\end{proof}
+
+\subsection*{Homeomorphism groups and semidirect products}
+
+For a compact Hausdorff space $X$, we endow the homeomorphism group $\Homeo(X)$ (with multiplication given by composition, $(h_1 h_2)(x) = h_1(h_2(x))$) with the \emph{compact-open topology} inherited from the space $C(X, X)$ of continuous self-maps, whose subbasic open sets are $M(L, U) = \{f \in C(X, X) : f(L) \subseteq U\}$ for compact $L \subseteq X$ and open $U \subseteq X$.
+
+\begin{lemma}\label{lem:homeo-polish}
+For every compact Hausdorff space $X$, $\Homeo(X)$ is a topological group. If $X$ is compact metrizable, then $\Homeo(X)$ is Polish.
+\end{lemma}
+
+\begin{proof}
+Since $X$ is compact Hausdorff (hence locally compact Hausdorff), composition $C(X, X) \times C(X, X) \to C(X, X)$ is continuous in the compact-open topology, so multiplication in $\Homeo(X)$ is continuous. For inversion, if $L \subseteq X$ is compact and $U \subseteq X$ is open, then $X \setminus U$ is compact, $X \setminus L$ is open, and for any $h \in \Homeo(X)$,
+\[
+  h^{-1}(L) \subseteq U \iff h(X \setminus U) \subseteq X \setminus L.
+\]
+Hence the preimage of $M(L, U) \cap \Homeo(X)$ under $h \mapsto h^{-1}$ is $M(X \setminus U, X \setminus L) \cap \Homeo(X)$, which is open. Thus $\Homeo(X)$ is a topological group.
+
+If $X$ is compact metrizable, then $C(X, X)$ is Polish (separable and completely metrizable under the uniform metric). The map $h \mapsto (h, h^{-1})$ embeds $\Homeo(X)$ homeomorphically into $C(X, X) \times C(X, X)$, since the first projection recovers $h$ continuously and inversion is continuous. Its image is
+\[
+  \{(f, g) \in C(X, X) \times C(X, X) : g \circ f = \id_X \text{ and } f \circ g = \id_X\},
+\]
+which is closed because composition is continuous and $C(X, X)$ is Hausdorff. As a closed subspace of a Polish space, $\Homeo(X)$ is Polish.
+\end{proof}
+
+If $G$ and $H$ are topological groups and $\alpha : G \to \operatorname{Aut}(H)$ is a group homomorphism such that $(g, h) \mapsto \alpha(g)(h)$ is jointly continuous from $G \times H$ to $H$, then the semidirect product $H \rtimes_\alpha G$—with underlying space $H \times G$, multiplication $(h_1, g_1)(h_2, g_2) = (h_1 \alpha(g_1)(h_2), g_1 g_2)$, and inversion $(h, g)^{-1} = (\alpha(g^{-1})(h^{-1}), g^{-1})$—is a topological group in the product topology, and is Polish whenever $G$ and $H$ are Polish. In particular, any strongly continuous linear isometric action $\pi : G \to \Iso(E)$ of a topological group $G$ on a real Banach space $E$ is jointly continuous and therefore defines a topological semidirect product $E \rtimes_\pi G$ (taking $H$ to be the additive group of $E$), which is Polish whenever $G$ is Polish and $E$ is separable. We write $T(x) = (x, 1)$ for translations and $R(g) = (0, g)$ for elements of $G$; they satisfy
+\[
+  T(x + y) = T(x)T(y), \qquad R(g)T(x) = T(\pi(g)x)R(g),
+\]
+and every element factors as $(x, g) = T(x)R(g)$.
+
+\section{A Polish Group Without Faithful Rosenthal Representations}\label{sec:cantor}
+
+Let $\Cantor = \{0, 1\}^{\N}$ be Cantor space with the product topology (where $\{0, 1\}$ is discrete). For a compact Hausdorff space $X$, the homeomorphism group $\Homeo(X)$ acts strongly continuously by linear isometries on the Banach space $C(X, \R)$ (with the supremum norm) via precomposition by the inverse:
+\[
+  (h \cdot f)(x) \;=\; f(h^{-1}(x)).
+\]
+Indeed, each $h \cdot (-)$ is a surjective linear isometry of $C(X, \R)$, and for fixed $f \in C(X, \R)$, the map $h \mapsto f \circ h^{-1}$ is continuous because $h \mapsto h^{-1}$ is continuous into $\Homeo(X) \hookrightarrow C(X, X)$ and composition $C(X, \R) \times C(X, X) \to C(X, \R)$ is continuous (as $X$ is compact Hausdorff).
+
+Define the semidirect product
+\[
+  \Motion \;=\; C(\Cantor, \R) \rtimes \Homeo(\Cantor).
+\]
+Since $\Cantor$ is compact metrizable, $\Homeo(\Cantor)$ is Polish by \Cref{lem:homeo-polish}, and $C(\Cantor, \R)$ is a separable real Banach space (hence Polish). Therefore $\Motion$ is a Polish topological group. Note that in $\Motion$,
+\begin{equation}\label{eq:reindex-translate}
+  R(h) T(f) \;=\; T(g) R(h) \quad \text{whenever } g(h(x)) = f(x) \text{ for all } x \in \Cantor.
+\end{equation}
+
+For $n \in \N$ and $x \in \Cantor$, write $s_n(x) = (x_0, \dots, x_{n-1}) \in \{0, 1\}^n$ for the initial segment of length $n$. The cylinder $\{y \in \Cantor : s_n(y) = s_n(x)\}$ is clopen in $\Cantor$.
+
+\begin{lemma}\label{lem:cantor-depth}
+For every neighbourhood $U$ of $\id_{\Cantor}$ in $\Homeo(\Cantor)$, there exists $n \in \N$ such that every $h \in \Homeo(\Cantor)$ satisfying $s_n(h(x)) = s_n(x)$ for all $x \in \Cantor$ belongs to $U$.
+\end{lemma}
+
+\begin{proof}
+Suppose to the contrary that for each $n \in \N$ there exists $h_n \in \Homeo(\Cantor) \setminus U$ such that $s_n(h_n(x)) = s_n(x)$ for all $x \in \Cantor$. We show that $h_n \to \id_{\Cantor}$ in the compact-open topology, yielding a contradiction. Let $L \subseteq \Cantor$ be compact and $W \subseteq \Cantor$ be open with $L \subseteq W$. Then $P = L \times (\Cantor \setminus W)$ is compact, and the sets
+\[
+  P_m \;=\; \{(x, y) \in P : s_m(x) = s_m(y)\} \qquad (m \in \N)
+\]
+form a decreasing sequence of closed subsets of $P$ with empty intersection (since $x = y$ would imply $x \in L \subseteq W$). By compactness, $P_m = \emptyset$ for some $m \in \N$. For every $n \ge m$ and every $x \in L$, since $s_m(h_n(x)) = s_m(x)$ and $P_m = \emptyset$, we have $(x, h_n(x)) \notin P$; as $x \in L$, this gives $h_n(x) \in W$. Thus $h_n \in M(L, W)$ for all $n \ge m$, so $h_n \to \id_{\Cantor}$.
+\end{proof}
+
+Let $A$ be a discrete space. A continuous map $p : \Cantor \to A$ is called \emph{full at level $n$} if for every $x \in \Cantor$ and every $a \in A$, there exists $y \in \Cantor$ with $s_n(y) = s_n(x)$ and $p(y) = a$. Clearly, fullness at level $m$ implies fullness at every level $n \le m$.
+
+\begin{lemma}\label{lem:cantor-matching}
+Let $A$ be a discrete space.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Every continuous map $p : \Cantor \to A$ depends only on a finite initial segment: there exists $k \in \N$ such that $s_k(x) = s_k(y)$ implies $p(x) = p(y)$.
+  \item If $p, q : \Cantor \to A$ are continuous and both full at level $n$, then there exists $h \in \Homeo(\Cantor)$ such that $s_n(h(x)) = s_n(x)$ and $q(h(x)) = p(x)$ for all $x \in \Cantor$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $A$ is discrete, the set $D = \{(x, y) \in \Cantor \times \Cantor : p(x) \neq p(y)\}$ is closed, hence compact. The closed sets $D_k = \{(x, y) \in D : s_k(x) = s_k(y)\}$ decrease to $\emptyset$, so $D_k = \emptyset$ for some $k \in \N$.
+
+(b) First, every nonempty clopen subset $F \subseteq \Cantor$ is homeomorphic to $\Cantor$. Indeed, since cylinder sets form a basis for $\Cantor$ and $F$ is compact, $F$ is a finite union of cylinder sets; passing to cylinders of a common maximal length (removing duplicates) expresses $F$ as a finite disjoint union of nonempty cylinder sets $C(\sigma_1), \dots, C(\sigma_r)$ ($r \ge 1$), where $C(\sigma) = \{x \in \Cantor : s_{|\sigma|}(x) = \sigma\}$. On the other hand, $\Cantor$ itself can be partitioned into $r$ disjoint cylinder sets $C(\tau_1), \dots, C(\tau_r)$: start with the single cylinder $\Cantor = C(\emptyset)$ and repeatedly replace one cylinder $C(\tau)$ by the two disjoint cylinders $C(\tau \frown 0)$ and $C(\tau \frown 1)$ until $r$ cylinders remain. Since every cylinder $C(\sigma)$ is canonically homeomorphic to $\Cantor$ via $x \mapsto \sigma \frown x$, matching each $C(\sigma_j)$ to $C(\tau_j)$ defines a homeomorphism $F \cong \Cantor$.
+
+Now consider the continuous maps $\tilde{p}, \tilde{q} : \Cantor \to \{0, 1\}^n \times A$ given by $\tilde{p}(x) = (s_n(x), p(x))$ and $\tilde{q}(x) = (s_n(x), q(x))$. Fullness at level $n$ means that both $\tilde{p}$ and $\tilde{q}$ are surjective. Since $\{0, 1\}^n \times A$ is discrete, each fibre $F_\alpha = \tilde{p}^{-1}(\alpha)$ and $G_\alpha = \tilde{q}^{-1}(\alpha)$ ($\alpha \in \{0, 1\}^n \times A$) is nonempty and clopen, so there exists a homeomorphism $h_\alpha : F_\alpha \to G_\alpha$. Because the fibres form finite open partitions of $\Cantor$ (by compactness), gluing the maps $h_\alpha$ yields a homeomorphism $h \in \Homeo(\Cantor)$ with $\tilde{q}(h(x)) = \tilde{p}(x)$ for all $x \in \Cantor$.
+\end{proof}
+
+\begin{lemma}\label{lem:cantor-indep}
+Let $A$ be a discrete space, $n, m \in \N$, and let $R_0, \dots, R_{m-1}$ be binary relations on $C(\Cantor, A)$. Suppose that for every $0 \le i < m$ and every $k \in \N$, there exist continuous maps $p, q : \Cantor \to A$, both full at level $k$, such that $R_i(p, q)$ holds. Then there exist tuples $p = (p_0, \dots, p_{m-1})$ and $q = (q_0, \dots, q_{m-1})$ in $C(\Cantor, A)^m$ such that the joint maps $x \mapsto (p_0(x), \dots, p_{m-1}(x))$ and $x \mapsto (q_0(x), \dots, q_{m-1}(x))$ into $A^m$ are both full at level $n$, and $R_i(p_i, q_i)$ holds for every $0 \le i < m$.
+\end{lemma}
+
+\begin{proof}
+We first note the extension step: if a joint map $P : \Cantor \to A^r$ is continuous and full at level $n$, then by \Cref{lem:cantor-matching}(a) there exists $k_0 \in \N$ such that $s_{k_0}(z) = s_{k_0}(y)$ implies $P(z) = P(y)$. Setting $k = \max(k_0, n)$, for any continuous $a : \Cantor \to A$ full at level $k$, the extended map $x \mapsto (a(x), P(x))$ is full at level $n$: given $x \in \Cantor$ and $(c, \alpha) \in A \times A^r$, fullness of $P$ gives $y \in \Cantor$ with $s_n(y) = s_n(x)$ and $P(y) = \alpha$, and fullness of $a$ gives $z \in \Cantor$ with $s_k(z) = s_k(y)$ and $a(z) = c$; then $s_n(z) = s_n(y) = s_n(x)$ and $P(z) = P(y) = \alpha$.
+
+Now induct on $m$. For $m = 0$, the empty tuple is trivially full at level $n$ since $A^0$ is a singleton. For the inductive step from $m$ to $m+1$, apply the induction hypothesis to $R_1, \dots, R_m$ to obtain tuples $p' = (p_1, \dots, p_m)$ and $q' = (q_1, \dots, q_m)$ whose joint maps are full at level $n$. Let $j$ and $k$ be the extension depths for $p'$ and $q'$, respectively, and choose $p_0, q_0 \in C(\Cantor, A)$ both full at level $\max(j, k)$ such that $R_0(p_0, q_0)$ holds. Prepending $p_0$ to $p'$ and $q_0$ to $q'$ completes the induction.
+\end{proof}
+
+Define the decoding map $\mathrm{dec} : \{0, 1\}^2 \to \{0, 1, 2\}$ by $\mathrm{dec}(1, b) = 2$, $\mathrm{dec}(0, 1) = 1$, and $\mathrm{dec}(0, 0) = 0$. For $n, i \in \N$, define the continuous ternary colouring $\tau_{n,i} : \Cantor \to \{0, 1, 2\}$ reading a disjoint pair of tail bits:
+\[
+  \tau_{n,i}(x) \;=\; \mathrm{dec}(x_{n+2i},\, x_{n+2i+1}).
+\]
+For every $n, m \in \N$, the joint map $x \mapsto (\tau_{n,0}(x), \dots, \tau_{n,m-1}(x))$ into $\{0, 1, 2\}^m$ is clearly full at level $n$, because the coordinates $n + 2i$ and $n + 2i + 1$ ($0 \le i < m$) are pairwise distinct and all at least $n$, so we may prescribe any values in $\{0, 1, 2\}^m$ without modifying $s_n(x)$.
+
+For a strongly continuous linear isometric action $\pi : \Motion \to \Iso(E)$, a vector $v \in E$, and $\psi \in E^*$, write
+\[
+  F(f) \;=\; c_{v,\psi}(T(f)) \;=\; \psi(\pi(T(f))v) \qquad (f \in C(\Cantor, \R)).
+\]
+Then $F : C(\Cantor, \R) \to \R$ is continuous.
+
+\begin{proposition}\label{prop:cantor-stability}
+Let $\pi : \Motion \to \Iso(E)$ be a strongly continuous linear isometric action on a real Rosenthal Banach space $E$, and fix $v \in E$, $\psi \in E^*$, $u : \{0, 1, 2\} \to \R$, and $\varepsilon > 0$. There exists $n \in \N$ such that for all continuous colourings $p, q : \Cantor \to \{0, 1, 2\}$ that are full at level $n$,
+\[
+  |F(u \circ p) - F(u \circ q)| \;<\; \varepsilon.
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose to the contrary that for every $k \in \N$ there exist continuous $p, q : \Cantor \to \{0, 1, 2\}$, both full at level $k$, with $|F(u \circ p) - F(u \circ q)| \ge \varepsilon$.
+
+First, the set $U = \{h \in \Homeo(\Cantor) : \|\psi\| \|\pi(R(h))v - v\| < \varepsilon/4\}$ is a neighbourhood of $\id_{\Cantor}$. By \Cref{lem:cantor-depth}, choose $n \in \N$ such that every $h \in \Homeo(\Cantor)$ fixing $s_n$ lies in $U$. For any such $h$ and any $f, g \in C(\Cantor, \R)$ with $g \circ h = f$, equation \eqref{eq:reindex-translate} and the isometry property of $\pi(T(g))$ yield
+\begin{align}
+  |c_{v,\psi}(R(h)T(f)) - F(g)|
+  &= |\psi(\pi(T(g))(\pi(R(h))v - v))| \nonumber \\
+  &\le \|\psi\| \|\pi(R(h))v - v\|
+  \;<\; \frac{\varepsilon}{4}. \label{eq:reindex-approx}
+\end{align}
+
+We now violate \Cref{lem:sign-pattern} with the sequence $a_i = T(u \circ \tau_{n,i})$ ($i \in \N$) and gap $\delta = \varepsilon/2$. Let $m \in \N$ and $t : \{0, \dots, m-1\} \to \{0, 1\}$ be arbitrary. For $0 \le i < m$, define the binary relation $R_i(p, q)$ on $C(\Cantor, \{0, 1, 2\})$ by
+\[
+  R_i(p, q) \iff
+  \begin{cases}
+    F(u \circ q) + \varepsilon \le F(u \circ p) & \text{if } t(i) = 1, \\
+    F(u \circ p) + \varepsilon \le F(u \circ q) & \text{if } t(i) = 0.
+  \end{cases}
+\]
+By our assumption (swapping $p$ and $q$ if necessary), for every $i$ and every $k$ there exist $p, q$ full at level $k$ satisfying $R_i(p, q)$. By \Cref{lem:cantor-indep}, there exist tuples $(p_0, \dots, p_{m-1})$ and $(q_0, \dots, q_{m-1})$ whose joint maps $P, Q : \Cantor \to \{0, 1, 2\}^m$ are full at level $n$ and satisfy $R_i(p_i, q_i)$ for all $0 \le i < m$.
+
+Since the joint map $T_n = (\tau_{n,0}, \dots, \tau_{n,m-1}) : \Cantor \to \{0, 1, 2\}^m$ is also full at level $n$, \Cref{lem:cantor-matching}(b) provides homeomorphisms $g, h \in \Homeo(\Cantor)$ fixing $s_n$ such that $P \circ g = T_n$ and $Q \circ h = T_n$. In particular, $(u \circ p_i) \circ g = u \circ \tau_{n,i}$ and $(u \circ q_i) \circ h = u \circ \tau_{n,i}$ for every $0 \le i < m$. Applying \eqref{eq:reindex-approx} gives
+\[
+  |c_{v,\psi}(R(g) a_i) - F(u \circ p_i)| < \frac{\varepsilon}{4}
+  \quad\text{and}\quad
+  |c_{v,\psi}(R(h) a_i) - F(u \circ q_i)| < \frac{\varepsilon}{4}
+\]
+for all $0 \le i < m$. Setting $b = R(g)$ and $c = R(h)$, the condition $R_i(p_i, q_i)$ yields $c_{v,\psi}(c a_i) + \varepsilon/2 \le c_{v,\psi}(b a_i)$ if $t(i) = 1$, and $c_{v,\psi}(b a_i) + \varepsilon/2 \le c_{v,\psi}(c a_i)$ if $t(i) = 0$. This contradicts \Cref{lem:sign-pattern}.
+\end{proof}
+
+We now encode arbitrary finite binary words into shifts of a three-point arithmetic progression. For $z \in \{0, 1, 2\}$, put $\mathrm{bit}(z) = 0$ if $z = 0$ and $\mathrm{bit}(z) = 1$ otherwise. Given $m \in \N$, a binary word $t : \{0, \dots, m-1\} \to \{0, 1\}$, and a tuple $x = (x_0, x_1, \dots, x_m) \in \{0, 1, 2\}^{m+1}$, define
+\[
+  \mathrm{ctrl}(t, x) \;=\;
+  \begin{cases}
+    1 & \text{if } x_0 = 0 \text{ and } \mathrm{bit}(x_{j+1}) = 0 \text{ for all } j \text{ with } t(j) = 1, \\
+    3 & \text{if } x_0 = 2 \text{ and } \mathrm{bit}(x_{j+1}) = 1 \text{ for all } j \text{ with } t(j) = 0, \\
+    2 & \text{otherwise.}
+  \end{cases}
+\]
+(Note that the first two cases are mutually exclusive because $x_0$ cannot equal both $0$ and $2$.)
+
+\begin{lemma}\label{lem:ternary-encoding}
+For every $m \in \N$, $t : \{0, \dots, m-1\} \to \{0, 1\}$, and $0 \le i < m$, the integer
+\[
+  \mathrm{dig}_i(t, x) \;=\; \mathrm{ctrl}(t, x) - \mathrm{bit}(x_{i+1}) - t(i)
+\]
+belongs to $\{0, 1, 2\}$ for all $x \in \{0, 1, 2\}^{m+1}$, and the map $x \mapsto \mathrm{dig}_i(t, x)$ from $\{0, 1, 2\}^{m+1}$ to $\{0, 1, 2\}$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Since $\mathrm{bit}(x_{i+1}) \in \{0, 1\}$ and $t(i) \in \{0, 1\}$, we verify $0 \le \mathrm{dig}_i(t, x) \le 2$ by cases on $\mathrm{ctrl}(t, x)$:
+\begin{itemize}
+  \item If $\mathrm{ctrl}(t, x) = 2$, then $\mathrm{bit}(x_{i+1}) + t(i) \in \{0, 1, 2\}$, so $\mathrm{dig}_i(t, x) \in \{0, 1, 2\}$.
+  \item If $\mathrm{ctrl}(t, x) = 1$, then either $t(i) = 0$ (so $\mathrm{bit}(x_{i+1}) + t(i) \in \{0, 1\}$ and $\mathrm{dig}_i(t, x) \in \{0, 1\}$) or $t(i) = 1$ (in which case $\mathrm{bit}(x_{i+1}) = 0$, so $\mathrm{dig}_i(t, x) = 0$).
+  \item If $\mathrm{ctrl}(t, x) = 3$, then either $t(i) = 1$ (so $\mathrm{bit}(x_{i+1}) + t(i) \in \{1, 2\}$ and $\mathrm{dig}_i(t, x) \in \{1, 2\}$) or $t(i) = 0$ (in which case $\mathrm{bit}(x_{i+1}) = 1$, so $\mathrm{dig}_i(t, x) = 2$).
+\end{itemize}
+
+For surjectivity, define $f \in \{0, 1, 2\}^m$ by $f_j = 0$ if $t(j) = 1$ and $f_j = 1$ if $t(j) = 0$. Put
+\[
+  x^{(a)} = (0, f), \quad x^{(b)} = (2, f), \quad x^{(c)} = (1, 1, \dots, 1), \quad x^{(d)} = (1, 0, \dots, 0).
+\]
+Then $\mathrm{ctrl}(t, x^{(a)}) = 1$, $\mathrm{ctrl}(t, x^{(b)}) = 3$, and $\mathrm{ctrl}(t, x^{(c)}) = \mathrm{ctrl}(t, x^{(d)}) = 2$. If $t(i) = 0$, then $\mathrm{bit}(f_i) = 1$, so $\mathrm{dig}_i(t, \cdot)$ sends $x^{(a)}, x^{(c)}, x^{(d)}$ to $0, 1, 2$, respectively. If $t(i) = 1$, then $\mathrm{bit}(f_i) = 0$, so $\mathrm{dig}_i(t, \cdot)$ sends $x^{(c)}, x^{(d)}, x^{(b)}$ to $0, 1, 2$, respectively.
+\end{proof}
+
+For $a, d \in \R$, let $L_{a,d} : \{0, 1, 2\} \to \R$ denote the arithmetic progression $L_{a,d}(j) = a + dj$.
+
+\begin{proposition}\label{prop:cantor-shift}
+Under the hypotheses of \Cref{prop:cantor-stability}, for all $a, d \in \R$,
+\[
+  \lim_{n \to \infty} \bigl(F(L_{a,d} \circ \tau_{n,0}) - F(L_{a+d,d} \circ \tau_{n,0})\bigr) \;=\; 0.
+\]
+\end{proposition}
+
+\begin{proof}
+Fix $\varepsilon > 0$. Applying \Cref{prop:cantor-stability} to $L_{a,d}$ and to $L_{a+d,d}$ with tolerance $\varepsilon/4$, choose $n_0, k_0 \in \N$ such that for all continuous $p, q : \Cantor \to \{0, 1, 2\}$,
+\begin{align*}
+  p, q \text{ full at level } n_0 &\implies |F(L_{a,d} \circ p) - F(L_{a,d} \circ q)| < \varepsilon/4, \\
+  p, q \text{ full at level } k_0 &\implies |F(L_{a+d,d} \circ p) - F(L_{a+d,d} \circ q)| < \varepsilon/4.
+\end{align*}
+Let $l \ge \max(n_0, k_0)$, and write $\alpha = F(L_{a,d} \circ \tau_{l,0})$ and $\beta = F(L_{a+d,d} \circ \tau_{l,0})$. We claim that $|\alpha - \beta| < \varepsilon$.
+
+Suppose to the contrary that $|\alpha - \beta| \ge \varepsilon$. For $i \in \N$, define the continuous function $w_i \in C(\Cantor, \R)$ by $w_i(x) = -d\,\mathrm{bit}(\tau_{l, i+1}(x))$, and set $a_i = T(w_i) \in \Motion$. We show that for every $m \in \N$ and every binary word $s : \{0, \dots, m-1\} \to \{0, 1\}$, there exists $b \in C(\Cantor, \R)$ such that
+\begin{equation}\label{eq:wave-shift}
+  \bigl|F(b + w_i) - \bigl(s(i)\beta + (1 - s(i))\alpha\bigr)\bigr| \;<\; \frac{\varepsilon}{4}
+  \qquad (0 \le i < m).
+\end{equation}
+Let $Z : \Cantor \to \{0, 1, 2\}^{m+1}$ be the joint map $Z(x) = (\tau_{l,0}(x), \dots, \tau_{l,m}(x))$, which is full at level $l$. Define $b \in C(\Cantor, \R)$ by $b(x) = a + d\,\mathrm{ctrl}(s, Z(x))$, and for each $0 \le i < m$, define the continuous colouring $p_i : \Cantor \to \{0, 1, 2\}$ by $p_i(x) = \mathrm{dig}_i(s, Z(x))$. Since $Z$ is full at level $l$ and $\mathrm{dig}_i(s, \cdot)$ is surjective by \Cref{lem:ternary-encoding}, each $p_i$ is full at level $l$, hence full at both levels $n_0$ and $k_0$. Moreover, for every $x \in \Cantor$,
+\[
+  b(x) + w_i(x)
+  \;=\; a + d\bigl(\mathrm{ctrl}(s, Z(x)) - \mathrm{bit}(\tau_{l, i+1}(x))\bigr)
+  \;=\; a + d s(i) + d p_i(x)
+  \;=\; L_{a + d s(i), d}(p_i(x)).
+\]
+Since $\tau_{l,0}$ is also full at level $l$, stability gives \eqref{eq:wave-shift} in both cases $s(i) = 0$ and $s(i) = 1$.
+
+Now, given any $m \in \N$ and $t : \{0, \dots, m-1\} \to \{0, 1\}$, apply \eqref{eq:wave-shift} to $t$ and to the complementary word $\bar{t}(i) = 1 - t(i)$ to obtain $b_1, b_2 \in C(\Cantor, \R)$. Because $c_{v,\psi}(T(b) a_i) = F(b + w_i)$ and $|\alpha - \beta| \ge \varepsilon$, choosing $(b, c) = (T(b_2), T(b_1))$ if $\alpha \ge \beta + \varepsilon$ and $(b, c) = (T(b_1), T(b_2))$ if $\beta \ge \alpha + \varepsilon$ violates \Cref{lem:sign-pattern} with gap $\delta = \varepsilon/2$.
+\end{proof}
+
+\begin{theorem}\label{thm:motion-kills-constants}
+Let $\pi : \Motion \to \Iso(E)$ be a strongly continuous linear isometric action of $\Motion = C(\Cantor, \R) \rtimes \Homeo(\Cantor)$ on a real Rosenthal Banach space $E$. Then $\pi(T(\mathbf{c}))v = v$ for every constant function $\mathbf{c} \in C(\Cantor, \R)$ and every $v \in E$. Consequently, $\Motion$ is not Rosenthal representable, and \TbeOp{0637} has a negative answer.
+\end{theorem}
+
+\begin{proof}
+Fix $v \in E$, $\psi \in E^*$, and $c \in \R$, and let $\mathbf{c} \in C(\Cantor, \R)$ denote the constant function with value $c$. Set $F(f) = \psi(\pi(T(f))v)$. For any $d \in \R$ and $m \in \N$, telescoping \Cref{prop:cantor-shift} over $j = 0, 1, \dots, m-1$ gives
+\begin{equation}\label{eq:telescope}
+  \lim_{n \to \infty} \bigl(F(L_{0,d} \circ \tau_{n,0}) - F(L_{md,d} \circ \tau_{n,0})\bigr) \;=\; 0.
+\end{equation}
+We claim that $F(\mathbf{c}) = F(0)$. Suppose not, and put $\varepsilon = |F(\mathbf{c}) - F(0)|/4 > 0$. By continuity of $F$ at $0$ and at $\mathbf{c}$, there exists $r > 0$ such that $\|f\| < r$ implies $|F(f) - F(0)| < \varepsilon$, and $\|f - \mathbf{c}\| < r$ implies $|F(f) - F(\mathbf{c})| < \varepsilon$. Choose a positive integer $m > 2|c|/r$ and set $d = c/m$, so that $md = c$ and $2|d| < r$. For every $n \in \N$ and every $x \in \Cantor$, since $\tau_{n,0}(x) \in \{0, 1, 2\}$, we have
+\[
+  \|L_{0,d} \circ \tau_{n,0}\| \;\le\; 2|d| \;<\; r
+  \quad\text{and}\quad
+  \|L_{c,d} \circ \tau_{n,0} - \mathbf{c}\| \;\le\; 2|d| \;<\; r.
+\]
+Choosing $n$ sufficiently large in \eqref{eq:telescope} so that $|F(L_{0,d} \circ \tau_{n,0}) - F(L_{c,d} \circ \tau_{n,0})| < \varepsilon$, the triangle inequality gives
+\[
+  |F(\mathbf{c}) - F(0)|
+  \;\le\; |F(\mathbf{c}) - F(L_{c,d} \circ \tau_{n,0})|
+    + |F(L_{c,d} \circ \tau_{n,0}) - F(L_{0,d} \circ \tau_{n,0})|
+    + |F(L_{0,d} \circ \tau_{n,0}) - F(0)|
+  \;<\; 3\varepsilon,
+\]
+contradicting $|F(\mathbf{c}) - F(0)| = 4\varepsilon$.
+
+Thus $\psi(\pi(T(\mathbf{c}))v) = F(\mathbf{c}) = F(0) = \psi(v)$ for every $\psi \in E^*$. By Hahn--Banach, $\pi(T(\mathbf{c}))v = v$. In particular, taking $c = 1$, we have $T(\mathbf{1}) \neq 1$ in $\Motion$ yet $\pi(T(\mathbf{1})) = \pi(1)$, so no strongly continuous linear isometric action of $\Motion$ on a real Rosenthal Banach space is injective.
+\end{proof}
+
+\section{Uspenskij's Universality Theorem and the Hilbert Cube Group}\label{sec:uspenskij}
+
+Let $\HilbQ = \I^{\N}$ denote the Hilbert cube with the product topology. By \Cref{lem:homeo-polish}, $\Homeo(\HilbQ)$ with the compact-open topology is a Polish topological group. To prove Uspenskij's universality theorem~\cite{Uspenskij1986}—and also to prepare the construction of \Cref{sec:discrete}—we introduce a compact space of square-root H\"older functions on a metric space.
+
+\begin{lemma}[Birkhoff--Kakutani~\cite{Birkhoff1936,Kakutani1936}]\label{lem:right-metric}
+Every first-countable Hausdorff topological group $G$ admits a compatible right-invariant metric $d_G$ satisfying $d_G(x, y) \le 1$ for all $x, y \in G$.
+\end{lemma}
+
+\begin{proof}
+Since $G$ is first countable and Hausdorff, its right uniformity (with basic entourages $\{(x, y) : y x^{-1} \in U\}$ for neighbourhoods $U$ of $1$) is countably generated and separated, hence induced by some metric $\rho$ on $G$. Define
+\[
+  d_G(x, y) \;=\; \sup_{z \in G} \min\bigl(\rho(xz, yz),\, 1\bigr).
+\]
+Clearly $0 \le d_G(x, y) \le 1$, $d_G(x, x) = 0$, $d_G(x, y) = d_G(y, x)$, and $d_G$ is right-invariant (substituting $az$ for $z$ permutes the supremum). If $d_G(x, y) = 0$, taking $z = 1$ gives $\min(\rho(x, y), 1) = 0$, so $x = y$. For the triangle inequality, if $d_G(x, y) \ge 1$ or $d_G(y, z) \ge 1$, then $d_G(x, z) \le 1 \le d_G(x, y) + d_G(y, z)$; otherwise, for every $a \in G$, $\min(\rho(xa, ya), 1) = \rho(xa, ya)$ and $\min(\rho(ya, za), 1) = \rho(ya, za)$, so $\min(\rho(xa, za), 1) \le \rho(xa, ya) + \rho(ya, za) \le d_G(x, y) + d_G(y, z)$.
+
+To verify compatibility, for any $x \in G$ and $\varepsilon > 0$, if $d_G(x, y) < \min(\varepsilon, 1)$, taking $z = 1$ gives $\rho(x, y) < \varepsilon$. Conversely, given $\varepsilon > 0$, the right-uniformity entourage $\{(u, v) : \rho(u, v) < \varepsilon/2\}$ contains $\{(u, v) : v u^{-1} \in U\}$ for some neighbourhood $U$ of $1$. Whenever $y x^{-1} \in U$, we have $(ya)(xa)^{-1} = y x^{-1} \in U$ and hence $\rho(xa, ya) < \varepsilon/2$ for all $a \in G$, so $d_G(x, y) \le \varepsilon/2 < \varepsilon$.
+\end{proof}
+
+Now let $(X, d)$ be any metric space. The square root of the metric satisfies the \emph{strict triangle inequality}: for any $x, y, z \in X$,
+\begin{equation}\label{eq:sqrt-triangle}
+  \sqrt{d(x, z)} \;\le\; \sqrt{d(x, y)} + \sqrt{d(y, z)},
+\end{equation}
+with strict inequality whenever $x \neq y$ and $y \neq z$ (square both sides and note $d(x, z) \le d(x, y) + d(y, z)$ and $2\sqrt{d(x,y)d(y,z)} > 0$). Define the space of unit-interval-valued functions with square-root modulus:
+\[
+  \Hcube(X) \;=\; \bigl\{f : X \to \I : f(x) - f(y) \le \sqrt{d(x, y)} \text{ for all } x, y \in X\bigr\},
+\]
+equipped with the topology of pointwise convergence. By symmetry of $d$, any $f \in \Hcube(X)$ satisfies $|f(x) - f(y)| \le \sqrt{d(x, y)}$ for all $x, y \in X$.
+
+\begin{lemma}\label{lem:holder-basic}
+For any metric space $(X, d)$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Hcube(X)$ is compact Hausdorff, and the zero function lies in $\Hcube(X)$.
+  \item The evaluation map $(f, x) \mapsto f(x)$ from $\Hcube(X) \times X$ to $\R$ is jointly continuous.
+  \item For every $z \in X$, the probe function $p_z(x) = \min\bigl(\sqrt{d(x, z)},\, 1\bigr)$ lies in $\Hcube(X)$.
+  \item For every $f \in \Hcube(X)$, $z \in X$, and $r \in \I$, there exists $g \in \Hcube(X)$ with $g(z) = r$ such that $g(x) = f(x)$ for every $x \in X$ satisfying $|f(x) - r| \le \sqrt{d(x, z)}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) $\Hcube(X)$ is a pointwise-closed subset of the compact Hausdorff product $\I^X$ (Tychonoff's theorem), and clearly $0 \in \Hcube(X)$.
+
+(b) Fix $(f_0, x_0) \in \Hcube(X) \times X$ and $\varepsilon > 0$. For $(f, x)$ in the neighbourhood where $\sqrt{d(x, x_0)} < \varepsilon/2$ and $|f(x_0) - f_0(x_0)| < \varepsilon/2$, we have
+\[
+  |f(x) - f_0(x_0)| \;\le\; |f(x) - f(x_0)| + |f(x_0) - f_0(x_0)| \;\le\; \sqrt{d(x, x_0)} + |f(x_0) - f_0(x_0)| \;<\; \varepsilon.
+\]
+
+(c) The inequality $p_z(x) - p_z(y) \le \sqrt{d(x, y)}$ follows from $\min(a, c) - \min(b, c) \le \max(a - b, 0)$ together with \eqref{eq:sqrt-triangle} and $\sqrt{d(x, y)} \ge 0$.
+
+(d) The functions $l(x) = r - \sqrt{d(x, z)}$ and $u(x) = r + \sqrt{d(x, z)}$ both satisfy the square-root modulus by \eqref{eq:sqrt-triangle}, and pointwise $\min$ and $\max$ preserve this modulus. Set $g(x) = \max\bigl(l(x), \min(u(x), f(x))\bigr)$. Since $r, f(x) \in \I$ and $l(x) \le r \le u(x)$, we have $g(x) \in \I$, so $g \in \Hcube(X)$. At $x = z$, $l(z) = u(z) = r$, giving $g(z) = r$. Whenever $|f(x) - r| \le \sqrt{d(x, z)}$, we have $l(x) \le f(x) \le u(x)$, so $g(x) = f(x)$.
+\end{proof}
+
+\begin{proposition}\label{prop:holder-cube}
+For every infinite separable metric space $(X, d)$, the space $\Hcube(X)$ is homeomorphic to the Hilbert cube $\HilbQ = \I^{\N}$.
+\end{proposition}
+
+\begin{proof}
+Choose an injective sequence $(x_n)_{n \in \N}$ whose range is dense in $X$. For $f \in \Hcube(X)$, $z \in X$, and $n \in \N$, define the admissible lower and upper bounds
+\begin{align*}
+  \ell_n(f, z) &= \max\bigl(\{0\} \cup \{f(x_i) - \sqrt{d(x_i, z)} : i < n\}\bigr), \\
+  u_n(f, z) &= \min\bigl(\{1\} \cup \{f(x_i) + \sqrt{d(x_i, z)} : i < n\}\bigr).
+\end{align*}
+Clearly $\ell_n(f, z) \le f(z) \le u_n(f, z)$, both $\ell_n(\cdot, z)$ and $u_n(\cdot, z)$ are continuous on $\Hcube(X)$, and they depend only on the values $f(x_0), \dots, f(x_{n-1})$. Moreover, whenever $z \notin \{x_0, \dots, x_{n-1}\}$, we have $\ell_n(f, z) < u_n(f, z)$: indeed, $0 < 1$, for each $i < n$ we have $f(x_i) - \sqrt{d(x_i, z)} < 1$ and $0 < f(x_i) + \sqrt{d(x_i, z)}$, and for any $i, j < n$, the strict triangle inequality \eqref{eq:sqrt-triangle} gives $\sqrt{d(x_i, x_j)} < \sqrt{d(x_i, z)} + \sqrt{d(x_j, z)}$, whence
+\[
+  f(x_i) - \sqrt{d(x_i, z)} \;\le\; f(x_j) + \sqrt{d(x_i, x_j)} - \sqrt{d(x_i, z)} \;<\; f(x_j) + \sqrt{d(x_j, z)}.
+\]
+
+In particular, $u_n(f, x_n) - \ell_n(f, x_n) > 0$ for every $f \in \Hcube(X)$ and $n \in \N$. Define $\Phi : \Hcube(X) \to \HilbQ$ by
+\[
+  \Phi(f)_n \;=\; \frac{f(x_n) - \ell_n(f, x_n)}{u_n(f, x_n) - \ell_n(f, x_n)} \;\in\; \I.
+\]
+Each coordinate of $\Phi$ is continuous, so $\Phi$ is continuous. If $\Phi(f) = \Phi(g)$, then strong induction on $n$ shows $f(x_n) = g(x_n)$ for all $n \in \N$ (since agreement on $x_0, \dots, x_{n-1}$ forces $\ell_n(f, x_n) = \ell_n(g, x_n)$ and $u_n(f, x_n) = u_n(g, x_n)$, and then $\Phi(f)_n = \Phi(g)_n$ forces $f(x_n) = g(x_n)$). By continuity of $f$ and $g$ and density of $\{x_n : n \in \N\}$, we get $f = g$; hence $\Phi$ is injective.
+
+For surjectivity, fix $a \in \HilbQ$. We show by induction on $n$ that $F_n = \{f \in \Hcube(X) : \Phi(f)_i = a_i \text{ for all } i < n\}$ is nonempty. For $n = 0$, $0 \in F_0$. Given $f \in F_n$, put $r = \ell_n(f, x_n) + a_n (u_n(f, x_n) - \ell_n(f, x_n)) \in [\ell_n(f, x_n), u_n(f, x_n)] \subseteq \I$. Then $|f(x_i) - r| \le \sqrt{d(x_i, x_n)}$ for every $i < n$, so \Cref{lem:holder-basic}(d) produces $g \in \Hcube(X)$ with $g(x_n) = r$ and $g(x_i) = f(x_i)$ for all $i < n$. The latter preserves $\Phi(g)_i = \Phi(f)_i = a_i$ for $i < n$ as well as $\ell_n(g, x_n) = \ell_n(f, x_n)$ and $u_n(g, x_n) = u_n(f, x_n)$, giving $\Phi(g)_n = a_n$. Thus $g \in F_{n+1}$. Because $(F_n)_{n \in \N}$ is a decreasing sequence of nonempty closed subsets of the compact space $\Hcube(X)$, its intersection contains some $f \in \Hcube(X)$ with $\Phi(f) = a$. As a continuous bijection from a compact space to a Hausdorff space, $\Phi$ is a homeomorphism.
+\end{proof}
+
+\begin{theorem}[Uspenskij~\cite{Uspenskij1986}]\label{thm:uspenskij}
+Every second-countable Hausdorff topological group $G$ embeds as a topological subgroup of $\Homeo(\HilbQ)$ equipped with the compact-open topology.
+\end{theorem}
+
+\begin{proof}
+Since $G$ is first countable and Hausdorff, \Cref{lem:right-metric} supplies a compatible right-invariant metric $d_G$ on $G$ with $d_G(x, y) \le 1$. Equip $X = G \times \N$ with the maximum metric $d((x, i), (y, j)) = \max(d_G(x, y), |i - j|)$. Then $X$ is infinite and separable, so \Cref{prop:holder-cube} gives a homeomorphism $\Phi : \Hcube(X) \to \HilbQ$.
+
+For each $g \in G$, define the right-translation shift $\sigma_g : \Hcube(X) \to \Hcube(X)$ by $(\sigma_g f)(x, k) = f(xg, k)$. By right-invariance of $d_G$, $\sigma_g$ preserves $\Hcube(X)$, and clearly $\sigma_1 = \id$ and $\sigma_{gh} = \sigma_g \circ \sigma_h$, so $\sigma_g \in \Homeo(\Hcube(X))$. Moreover, $(g, f) \mapsto \sigma_g(f)$ is jointly continuous by \Cref{lem:holder-basic}(b), because in the pointwise topology it suffices to check continuity of $(g, f) \mapsto f(xg, k)$ for each fixed $(x, k) \in X$. Conjugating by $\Phi$ defines a group homomorphism $e : G \to \Homeo(\HilbQ)$, $e(g) = \Phi \circ \sigma_g \circ \Phi^{-1}$. Since $\HilbQ$ is compact Hausdorff, joint continuity of $(g, y) \mapsto e(g)(y)$ implies continuity of $e : G \to C(\HilbQ, \HilbQ)$, hence continuity of $e : G \to \Homeo(\HilbQ)$.
+
+Finally, for any $x \in G$, let $p_{(x,0)} \in \Hcube(X)$ be the probe function of \Cref{lem:holder-basic}(c), put $v_x = \Phi(p_{(x,0)}) \in \HilbQ$, and define $\eta_x : \Homeo(\HilbQ) \to \R$ by $\eta_x(h) = \bigl(\Phi^{-1}(h(v_x))(1, 0)\bigr)^2$. Then $\eta_x$ is continuous (since evaluation at $v_x$ is continuous in the compact-open topology), and for every $y \in G$, since $\sqrt{d_G(y, x)} \le 1$,
+\[
+  \eta_x(e(y)) \;=\; \bigl((\sigma_y p_{(x,0)})(1, 0)\bigr)^2 \;=\; \bigl(p_{(x,0)}(y, 0)\bigr)^2 \;=\; d_G(y, x).
+\]
+This implies that $e$ is injective (if $e(x) = e(y)$, then $d_G(x, y) = \eta_y(e(x)) = \eta_y(e(y)) = 0$) and that $e$ is a topological embedding (for any $x \in G$ and $r > 0$, the open ball $\{y \in G : d_G(y, x) < r\}$ equals $e^{-1}(\eta_x^{-1}((-\infty, r)))$).
+\end{proof}
+
+\begin{corollary}\label{cor:equiv-0637-0836}
+Problems \TbeOp{0637} and \TbeOp{0836} are equivalent, and consequently \TbeOp{0836} has a negative answer.
+\end{corollary}
+
+\begin{proof}
+Since $\Homeo(\HilbQ)$ is Polish (\Cref{lem:homeo-polish}), an affirmative answer to \TbeOp{0637} immediately gives an affirmative answer to \TbeOp{0836} (under left-to-right composition $h_1; h_2 = h_2 \circ h_1$, the condition $\pi(h_1; h_2) = \pi(h_2)\pi(h_1)$ is identical to the standard homomorphism law $\pi(h_2 \circ h_1) = \pi(h_2)\pi(h_1)$, whereas an anti-homomorphism for right-to-left composition is converted to a homomorphism via $\pi'(h) = \pi(h^{-1})$). Conversely, if $\Homeo(\HilbQ)$ is Rosenthal representable, then every Polish group $G$ embeds into $\Homeo(\HilbQ)$ by \Cref{thm:uspenskij} and is therefore Rosenthal representable by \Cref{lem:subgroup-rep}. \Cref{thm:motion-kills-constants} rules out \TbeOp{0637}, hence also \TbeOp{0836}.
+\end{proof}
+
+\section{Rosenthal Triviality of \texorpdfstring{$\Homeo(\HilbQ)$}{Homeo(Q)}}\label{sec:simplicity}
+
+We now strengthen the negative answer to \TbeOp{0836} by proving that every strongly continuous linear isometric representation of $\Homeo(\HilbQ)$ on a real Rosenthal Banach space is trivial. The key input is the topological simplicity of $\Homeo(\HilbQ)$ (every nontrivial closed normal subgroup equals $\Homeo(\HilbQ)$). Writing $[a, b] = aba^{-1}b^{-1}$ for commutators, we give a complete proof relying only on Keller's theorem~\cite{Keller1931} that the Hilbert cube $\HilbQ$ is homogeneous (for all $x, y \in \HilbQ$, there exists $g \in \Homeo(\HilbQ)$ with $g(x) = y$).
+
+A homeomorphism $a \in \Homeo(X)$ is \emph{supported in} a subset $U \subseteq X$ if $a(x) = x$ for all $x \notin U$. Note that if $a$ is supported in $U$, then $a(U) = U$, $a^{-1}$ is supported in $U$, and $h a h^{-1}$ is supported in $h(U)$ for any $h \in \Homeo(X)$. Moreover, homeomorphisms supported in disjoint sets commute.
+
+\begin{lemma}\label{lem:displaced-comm}
+Let $M \trianglelefteq \Homeo(X)$ be a normal subgroup, $h \in M$, and $U \subseteq X$ a subset such that $U \cap h(U) = \emptyset$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $a, b \in \Homeo(X)$ are both supported in $U$, then $[a, b] \in M$.
+  \item For every $g \in \Homeo(X)$, the conjugate $k = ghg^{-1} \in M$ satisfies $g(U) \cap k(g(U)) = \emptyset$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Since $a^{-1}$ is supported in $U$, the conjugate $h a^{-1} h^{-1}$ is supported in $h(U)$, which is disjoint from the support $U$ of $b$; hence $[h a^{-1} h^{-1}, b] = 1$. Writing $[a, h] = a(h a^{-1} h^{-1})$, the commutator identity $[xy, z] = x[y, z]x^{-1}[x, z]$ gives
+\[
+  [[a, h], b] \;=\; a [h a^{-1} h^{-1}, b] a^{-1} [a, b] \;=\; [a, b].
+\]
+Since $M$ is normal and $h \in M$, we have $[a, h] = (a h a^{-1}) h^{-1} \in M$, and similarly $[[a, h], b] \in M$.
+
+(b) This is immediate from $k(g(U)) = g(h(U))$ and injectivity of $g$.
+\end{proof}
+
+\begin{lemma}\label{lem:local-comm}
+Let $X$ be a compact Hausdorff space, $G$ a topological group, and $N \trianglelefteq C(X, G)$ a normal subgroup (with pointwise multiplication and the compact-open topology). Suppose that every $x \in X$ has an open neighbourhood $U_x$ such that $[a, b] \in N$ for all $a, b \in C(X, G)$ that equal $1$ outside $U_x$. Then for any continuous paths $P, Q : \I \to G$ with $P(0) = Q(0) = 1$, the commutator of the constant maps $P(1)$ and $Q(1)$ lies in $N$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in X$, choose nested open neighbourhoods $V_x, W_x$ of $x$ with $\cl{V_x} \subseteq W_x$ and $\cl{W_x} \subseteq U_x$. By Urysohn's lemma, there exist continuous functions $u_x, v_x : X \to \I$ such that $u_x = 1$ on $\cl{V_x}$, $u_x = 0$ outside $W_x$, $v_x = 1$ on $\cl{W_x}$, and $v_x = 0$ outside $U_x$. In particular, $u_x(y) \neq 0$ implies $v_x(y) = 1$, and $y \notin U_x$ implies $u_x(y) = v_x(y) = 0$.
+
+Write $B \in C(X, G)$ for the constant map with value $Q(1)$. We prove by induction on finite subsets $S \subseteq X$ that there exists a continuous function $t : X \to \I$ such that $t = 1$ on $\bigcup_{x \in S} V_x$ and $[P \circ t, B] \in N$. For $S = \emptyset$, take $t \equiv 0$; then $P \circ t \equiv 1$ and $[1, B] = 1 \in N$. For the step $S \cup \{x\}$, let $t$ correspond to $S$, set $r(y) = \max(t(y), u_x(y))$, and put $D = (P \circ r)(P \circ t)^{-1} \in C(X, G)$. Whenever $u_x(y) = 0$, we have $r(y) = t(y)$ and hence $D(y) = 1$. Therefore $D$ equals $1$ outside $U_x$, and $[D, B] = [D, Q \circ v_x]$ pointwise (since $D(y) = 1$ when $u_x(y) = 0$, and $v_x(y) = 1$ when $u_x(y) \neq 0$). Because $Q \circ v_x$ also equals $1$ outside $U_x$, the hypothesis gives $[D, B] \in N$. Since $P \circ r = D (P \circ t)$ and $N$ is normal,
+\[
+  [P \circ r, B] \;=\; D [P \circ t, B] D^{-1} [D, B] \;\in\; N.
+\]
+Clearly $r = 1$ on $V_x \cup \bigcup_{z \in S} V_z$.
+
+Finally, by compactness of $X$, choose a finite subset $S \subseteq X$ with $X = \bigcup_{x \in S} V_x$. The corresponding function $t$ is identically $1$, so $[P \circ \mathbf{1}, B] \in N$.
+\end{proof}
+
+\begin{lemma}\label{lem:vertical-comm}
+Let $X$ and $Y$ be compact Hausdorff spaces with $X$ homogeneous, and let $N \trianglelefteq \Homeo(X \times Y)$ be a normal subgroup containing an element $h$ that displaces a nonempty open cylinder $\pi_X^{-1}(U)$ (with $U \subseteq X$ open and nonempty), i.e.\ $\pi_X^{-1}(U) \cap h(\pi_X^{-1}(U)) = \emptyset$. Then for any continuous paths $P, Q : \I \to \Homeo(Y)$ with $P(0) = Q(0) = \id_Y$, we have $\id_X \times [P(1), Q(1)] \in N$.
+\end{lemma}
+
+\begin{proof}
+Define the group homomorphism $\iota : C(X, \Homeo(Y)) \to \Homeo(X \times Y)$ by $\iota(a)(x, y) = (x, a(x)(y))$ (continuity of $\iota(a)$ and its inverse follows from joint continuity of evaluation on $Y$). Set $M = \iota^{-1}(N) \trianglelefteq C(X, \Homeo(Y))$. Fix $x \in X$ and pick $z \in U$. By homogeneity of $X$, choose $g \in \Homeo(X)$ with $g(z) = x$, and put $e = g \times \id_Y \in \Homeo(X \times Y)$. By \Cref{lem:displaced-comm}(b), there exists $k \in N$ displacing $e(\pi_X^{-1}(U)) = \pi_X^{-1}(g(U))$. For any $a, b \in C(X, \Homeo(Y))$ equal to $\id_Y$ outside the open neighbourhood $g(U)$ of $x$, both $\iota(a)$ and $\iota(b)$ are supported in $\pi_X^{-1}(g(U))$, so \Cref{lem:displaced-comm}(a) gives $\iota([a, b]) = [\iota(a), \iota(b)] \in N$, i.e.\ $[a, b] \in M$. Applying \Cref{lem:local-comm} to $M$ yields $\iota([\mathbf{P(1)}, \mathbf{Q(1)}]) = \id_X \times [P(1), Q(1)] \in N$.
+\end{proof}
+
+Next we construct a commutator in the identity path component of $\Homeo(\HilbQ^3)$ that permutes a cube factor. Endow $\C$ with the maximum norm $\|w\|_\infty = \max(|\operatorname{Re} w|, |\operatorname{Im} w|)$, and identify $\I^2$ with the closed unit ball $\{w \in \C : \|w\|_\infty \le 1\}$ via $\gamma(u, v) = (2u - 1) + i(2v - 1)$. For any $a \in \C \setminus \{0\}$, the radial rotation
+\[
+  \rho_a(w) \;=\; \frac{\|w\|_\infty}{\|aw\|_\infty} a w \qquad (w \neq 0), \qquad \rho_a(0) \;=\; 0,
+\]
+preserves $\|\cdot\|_\infty$, satisfies $\rho_{a^{-1}} \circ \rho_a = \id$, and depends continuously on $(a, w) \in (\C \setminus \{0\}) \times \C$ (including at $w = 0$, since $|w| \le \sqrt{2}\|w\|_\infty$). Along the segment $a(t) = (1 - t) + it$ ($t \in \I$), which avoids $0$, transporting $\rho_{a(t)}$ back via $\gamma$ defines a continuous path $q : \I \to \Homeo(\I^2)$ with $q_0 = \id_{\I^2}$ and $q_1(u, v) = (1 - v, u)$ (since $a(1) = i$ preserves $\|\cdot\|_\infty$, giving $\rho_i(w) = iw$).
+
+Applying $q_t$ simultaneously to each paired coordinate of $\HilbQ \times \HilbQ \cong (\I^2)^{\N}$ defines a continuous path $R : \I \to \Homeo(\HilbQ \times \HilbQ)$ with $R_0 = \id$ and $R_1(x, y) = (\sigma(y), x)$, where $\sigma(y)_j = 1 - y_j$ is the coordinatewise reflection of $\HilbQ$. On $\HilbQ^3$, define the continuous paths
+\[
+  A_t(x, y, z) = (R_t(x, y), z), \qquad B_t(x, y, z) = (x, R_t(y, z)) \qquad (t \in \I),
+\]
+so $A_0 = B_0 = \id_{\HilbQ^3}$, $A_1(x, y, z) = (\sigma(y), x, z)$, and $B_1(x, y, z) = (x, \sigma(z), y)$. For every $p = B_1 A_1(u, v, w) \in \HilbQ^3$, we have $p = (\sigma(v), \sigma(w), u)$, so its second coordinate is $\sigma(w)$, while
+\[
+  [A_1, B_1](p) \;=\; A_1 B_1(u, v, w) \;=\; A_1(u, \sigma(w), v) \;=\; (\sigma^2(w), u, v) \;=\; (w, u, v).
+\]
+Thus the first coordinate of $[A_1, B_1](p)$ depends solely on the second coordinate of $p$: writing $\pi_1, \pi_2$ for the first and second projections of $\HilbQ^3$, we have $\pi_1([A_1, B_1](p)) = \sigma(\pi_2(p))$ for all $p \in \HilbQ^3$.
+
+Write $\mathrm{pr}_1 : \HilbQ \times \HilbQ^3 \to \HilbQ$ for the projection onto the first cube factor, and $\mathrm{pr}_2 : \HilbQ \times \HilbQ^3 \to \HilbQ$ for the projection onto the first factor of $\HilbQ^3$. For any homeomorphism $e : \HilbQ \to Y$, let $\tau_e : \Homeo(\HilbQ) \to \Homeo(Y)$ denote conjugation $\tau_e(h) = e \circ h \circ e^{-1}$. For each $n \in \N$, by partitioning $\N$ into four infinite subsets such that the first retains $0, 1, \dots, n-1$ in order, we obtain a homeomorphism $s_n : \HilbQ \to \HilbQ \times \HilbQ^3$ satisfying
+\begin{equation}\label{eq:split-prefix}
+  \mathrm{pr}_1(s_n(x))_i \;=\; x_i \qquad \text{for all } x \in \HilbQ \text{ and } 0 \le i < n.
+\end{equation}
+
+\begin{theorem}\label{thm:homeo-q-simple}
+The group $\Homeo(\HilbQ)$ (with the compact-open topology) is topologically simple: every nontrivial closed normal subgroup equals $\Homeo(\HilbQ)$.
+\end{theorem}
+
+\begin{proof}
+Let $N \trianglelefteq \Homeo(\HilbQ)$ be a closed normal subgroup containing some $h \neq \id_{\HilbQ}$. We show that $N$ is dense in $\Homeo(\HilbQ)$, hence $N = \Homeo(\HilbQ)$.
+
+Pick $x \in \HilbQ$ with $h(x) \neq x$, and choose disjoint open neighbourhoods $A, B$ of $x$ and $h(x)$ in $\HilbQ$. Then $W = A \cap h^{-1}(B)$ is an open neighbourhood of $x$ with $W \cap h(W) = \emptyset$. By compactness of $\HilbQ \setminus W$, the decreasing closed sets $\{y \in \HilbQ \setminus W : y_i = x_i \text{ for all } i < m\}$ have empty intersection, so for some $m \in \N$ every $y \in \HilbQ$ agreeing with $x$ on its first $m$ coordinates lies in $W$. Using the splitting $e = s_m : \HilbQ \to \HilbQ \times \HilbQ^3$, set $U = \HilbQ \setminus \mathrm{pr}_1(e(\HilbQ \setminus W))$. Because $\HilbQ \setminus W$ is compact, $U$ is open in $\HilbQ$; by choice of $m$ and \eqref{eq:split-prefix}, $\mathrm{pr}_1(e(x)) \in U$, so $U$ is nonempty; and clearly $\mathrm{pr}_1^{-1}(U) \subseteq e(W)$, so $\mathrm{pr}_1^{-1}(U)$ is displaced by $\tau_e(h)$.
+
+Consider the normal subgroup $M = \tau_e(N) \trianglelefteq \Homeo(\HilbQ \times \HilbQ^3)$, which contains $\tau_e(h)$. Since $\HilbQ$ is homogeneous~\cite{Keller1931}, \Cref{lem:vertical-comm} applies to the paths $A_t, B_t$ above and shows that $c = \id_{\HilbQ} \times [A_1, B_1]$ belongs to $M$. Now let $g \in \Homeo(\HilbQ)$ be arbitrary, and set $a = \id_{\HilbQ} \times (g \times \id_{\HilbQ^2}) \in \Homeo(\HilbQ \times \HilbQ^3)$. By normality of $M$, the commutator $k = [a, c] = a c a^{-1} c^{-1}$ lies in $M$. For every $p = c(z) \in \HilbQ \times \HilbQ^3$,
+\[
+  \mathrm{pr}_2(k(p)) \;=\; g\bigl(\pi_1([A_1, B_1](a^{-1}(z)))\bigr) \;=\; g\bigl(\sigma(\pi_2(a^{-1}(z)))\bigr) \;=\; g\bigl(\sigma(\pi_2(z))\bigr) \;=\; g(\mathrm{pr}_2(p)),
+\]
+because $a^{-1}$ acts trivially on the $\pi_2$ coordinate.
+
+Finally, let $\mathrm{ex} : \HilbQ \times \HilbQ^3 \to \HilbQ \times \HilbQ^3$ swap the first cube factor with the first factor of $\HilbQ^3$, and for each $n \in \N$ put $d_n = \mathrm{ex} \circ s_n : \HilbQ \to \HilbQ \times \HilbQ^3$ and $u_n = \tau_{d_n}^{-1}(k)$. Because $d_n^{-1} \circ e$ conjugates $\tau_e^{-1}(k) \in N$ to $u_n$ and $N$ is normal, we have $u_n \in N$ for every $n \in \N$. Moreover, for any $x \in \HilbQ$, setting $y = \mathrm{pr}_2(d_n(x)) = \mathrm{pr}_1(s_n(x))$, property \eqref{eq:split-prefix} gives $y_i = x_i$ and
+\[
+  u_n(x)_i \;=\; \mathrm{pr}_1(s_n(u_n(x)))_i \;=\; \mathrm{pr}_2(d_n(u_n(x)))_i \;=\; \mathrm{pr}_2(k(d_n(x)))_i \;=\; g(y)_i
+\]
+for all $0 \le i < n$. We claim that $u_n \to g$ in the compact-open topology. Given compact $L \subseteq \HilbQ$ and open $O \subseteq \HilbQ$ with $g(L) \subseteq O$, consider the compact set $S = L \times \HilbQ \times (\HilbQ \setminus O)$ and the continuous maps $\alpha(x, y, z) = (x, g(y))$ and $\beta(x, y, z) = (y, z)$ into $\HilbQ^2$. For every $(x, y, z) \in S$, we have $\alpha(x, y, z) \neq \beta(x, y, z)$ (otherwise $x = y$ and $z = g(x) \in O$). By compactness, there exists $m \in \N$ such that no $(x, y, z) \in S$ satisfies $\alpha(x, y, z)_i = \beta(x, y, z)_i$ for all $0 \le i < m$. For every $n \ge m$ and every $x \in L$, taking $y = \mathrm{pr}_2(d_n(x))$ and $z = u_n(x)$, we have $x_i = y_i$ and $g(y)_i = z_i$ for all $0 \le i < n$, so $(x, y, z) \notin S$ and therefore $u_n(x) \in O$. Thus $u_n \to g$, proving that $N$ is dense in $\Homeo(\HilbQ)$.
+\end{proof}
+
+\begin{theorem}\label{thm:rosenthal-trivial-q}
+Every strongly continuous linear isometric action of $\Homeo(\HilbQ)$ on a real Rosenthal Banach space is trivial.
+\end{theorem}
+
+\begin{proof}
+Let $\pi : \Homeo(\HilbQ) \to \Iso(E)$ be a strongly continuous linear isometric action on a real Rosenthal Banach space $E$. Its kernel $N = \{h \in \Homeo(\HilbQ) : \pi(h)v = v \text{ for all } v \in E\}$ is a normal subgroup and is closed in $\Homeo(\HilbQ)$ as the intersection of the closed sets $\{h : \pi(h)v = v\}$ over $v \in E$. If $\pi$ were nontrivial, then $N$ would be a proper closed normal subgroup, so $N = \{\id_{\HilbQ}\}$ by \Cref{thm:homeo-q-simple}, making $\pi$ injective. By \Cref{thm:uspenskij}, the Polish group $\Motion = C(\Cantor, \R) \rtimes \Homeo(\Cantor)$ admits a topological group embedding $e : \Motion \to \Homeo(\HilbQ)$. Then $\pi \circ e$ is an injective strongly continuous linear isometric action of $\Motion$ on the Rosenthal space $E$, contradicting \Cref{thm:motion-kills-constants} (which forces $T(\mathbf{1}) \neq 1$ to act trivially).
+\end{proof}
+
+\section{Trivial Continuous Representations Versus Discrete Representations}\label{sec:discrete}
+
+In this final section we resolve \TbeOp{3270} and \TbeOp{4391} by constructing a single Polish semidirect product $\mathcal{G} = E \rtimes_\pi \Homeo(\HilbQ)$ whose strongly continuous isometric representations on Rosenthal spaces are all trivial, yet whose underlying discrete group admits a nontrivial orthogonal representation on the real Euclidean plane $\R^2 \cong \C$.
+
+For a strongly continuous linear isometric action $\pi : G \to \Iso(E)$ of a topological group $G$ on a real Banach space $E$, define its \emph{algebraic difference span} to be the linear subspace
+\[
+  D(\pi) \;=\; \Span_{\R}\{\pi(g)x - x : g \in G,\; x \in E\} \;\subseteq\; E.
+\]
+
+\begin{proposition}\label{prop:difference-span}
+Let $\pi : G \to \Iso(E)$ be a strongly continuous linear isometric action of a topological group $G$ on a real Banach space $E$, and form the topological semidirect product $\mathcal{G} = E \rtimes_\pi G$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Suppose $D(\pi)$ is norm-dense in $E$. If $\rho : \mathcal{G} \to \Iso(V)$ is a strongly continuous linear isometric action on a real normed space $V$ such that $\rho(R(g))v = v$ for all $g \in G$ and $v \in V$, then $\rho(a)v = v$ for all $a \in \mathcal{G}$ and $v \in V$.
+  \item Suppose $D(\pi) \neq E$. Then there exists an additive group homomorphism $\chi : \mathcal{G} \to \R$ attaining the value $1$, and hence a nontrivial group homomorphism $\rho : \mathcal{G} \to \Iso(\R^2)$ (where $\R^2 \cong \C$ carries the Euclidean norm) given by $\rho(a)(z) = e^{i\pi\chi(a)} z$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) For any $g \in G$, $y \in E$, and $w \in V$, the relation $R(g)T(y) = T(\pi(g)y)R(g)$ together with $\rho(R(g)) = \id_V$ yields $\rho(T(\pi(g)y))w = \rho(T(y))w$. Hence for any $c \in \R$,
+\[
+  \rho\bigl(T(c(\pi(g)y - y))\bigr)w
+  \;=\; \rho\bigl(T(\pi(g)(cy))\bigr)\rho\bigl(T(-cy)\bigr)w
+  \;=\; \rho(T(cy))\rho(T(-cy))w \;=\; w.
+\]
+Since the set $\{x \in E : \rho(T(cx))v = v \text{ for all } c \in \R \text{ and } v \in V\}$ is a linear subspace of $E$ containing every $\pi(g)y - y$, it contains $D(\pi)$. Taking $c = 1$, for each fixed $v \in V$ the set $\{x \in E : \rho(T(x))v = v\}$ is closed in $E$ (by continuity of $\rho$ and $T$) and contains the dense subspace $D(\pi)$, hence equals $E$. For any $a = T(x)R(g) \in \mathcal{G}$, we conclude $\rho(a)v = \rho(T(x))\rho(R(g))v = \rho(T(x))v = v$.
+
+(b) Choose $x \in E \setminus D(\pi)$. The coset $x + D(\pi)$ is nonzero in the quotient real vector space $E / D(\pi)$, so (extending $\{x + D(\pi)\}$ to a Hamel basis) there exists a linear functional $f : E / D(\pi) \to \R$ with $f(x + D(\pi)) = 1$. Let $L : E \to \R$ be the composition of the quotient map with $f$. Then $L$ is linear, $L(x) = 1$, and $L(\pi(g)y) = L(y)$ for all $g \in G$ and $y \in E$. Define $\chi : \mathcal{G} \to \R$ by $\chi(y, g) = L(y)$. For any $(y_1, g_1), (y_2, g_2) \in \mathcal{G}$,
+\[
+  \chi\bigl((y_1, g_1)(y_2, g_2)\bigr) \;=\; L(y_1 + \pi(g_1)y_2) \;=\; L(y_1) + L(y_2) \;=\; \chi(y_1, g_1) + \chi(y_2, g_2),
+\]
+and $\chi(T(x)) = L(x) = 1$. Setting $\rho(a)(z) = e^{i\pi\chi(a)} z$ defines a homomorphism from $\mathcal{G}$ into the group of real-linear isometries of $\C \cong \R^2$ satisfying $\rho(T(x))(1) = e^{i\pi} = -1 \neq 1$.
+\end{proof}
+
+We now construct the required action with dense proper algebraic difference span. Let $G$ be a second-countable Hausdorff topological group containing an infinite discrete subgroup, and let $d_G$ be a compatible right-invariant metric on $G$ bounded above by $1$ (\Cref{lem:right-metric}). Put $X = G \times \N$ with the maximum metric $d((x, i), (y, j)) = \max(d_G(x, y), |i - j|)$, and let $\Hcube(X)$ be the compact metrizable space of square-root H\"older functions from \Cref{sec:uspenskij} (it is homeomorphic to $\HilbQ$ by \Cref{prop:holder-cube}). Let $\N^+ = \N \cup \{\infty\}$ be the one-point compactification of $\N$, and consider the real Banach space
+\[
+  A(G) \;=\; C\bigl(\N^+,\, C(\Hcube(X), \R)\bigr)
+\]
+equipped with the supremum norm $\|y\| = \sup_{i \in \N^+} \sup_{f \in \Hcube(X)} |y(i)(f)|$. Because $\N^+$ and $\Hcube(X)$ are compact metrizable, $A(G)$ is separable (hence Polish).
+
+For each $x \in G$, define $\delta_x \in C(\Hcube(X), \R)$ by $\delta_x(f) = f(x, 0) - f(1, 0)$; since every $f \in \Hcube(X)$ takes values in $\I$, we have $\|\delta_x\| \le 1$. For each $i \in \N$ and $x \in G$, define the atom $p_{i,x} \in A(G)$ by
+\[
+  p_{i,x}(j) \;=\;
+  \begin{cases}
+    \delta_x & \text{if } j = i, \\
+    0 & \text{if } j \in \N^+ \setminus \{i\}.
+  \end{cases}
+\]
+Then $\|p_{i,x}\| \le 1$ and $p_{i,1} = 0$. Let
+\[
+  E \;=\; \cl{\Span_{\R}\{p_{i,x} : i \in \N,\; x \in G\}} \;\subseteq\; A(G).
+\]
+As a closed linear subspace of the separable Banach space $A(G)$, $E$ is a separable real Banach space (hence Polish).
+
+Using the right-translation shifts $(\sigma_g f)(x, k) = f(xg, k)$ from \Cref{thm:uspenskij}, define a strongly continuous linear isometric action $\tilde{\pi} : G \to \Iso(A(G))$ by
+\[
+  \bigl(\tilde{\pi}(g)y\bigr)(i)(f) \;=\; y(i)(\sigma_{g^{-1}} f)
+  \qquad (g \in G,\; y \in A(G),\; i \in \N^+,\; f \in \Hcube(X)).
+\]
+Indeed, because $g \mapsto \sigma_{g^{-1}}$ is a continuous action of $G$ on $\Hcube(X)$, precomposition $h \mapsto h \circ \sigma_{g^{-1}}$ is a strongly continuous linear isometric action on $C(\Hcube(X), \R)$, and applying it coordinatewise gives a strongly continuous linear isometric action on $A(G)$ (for fixed $y \in A(G)$, the map $(g, i) \mapsto (\tilde{\pi}(g)y)(i)$ is jointly continuous from $G \times \N^+$ to $C(\Hcube(X), \R)$, which implies continuity of $g \mapsto \tilde{\pi}(g)y$ since $\N^+$ is compact).
+
+For every $g \in G$, $i \in \N$, and $x \in G$, we compute on each $f \in \Hcube(X)$:
+\begin{align*}
+  \bigl(\tilde{\pi}(g)p_{i,x}\bigr)(i)(f)
+  &= \delta_x(\sigma_{g^{-1}} f)
+   = f(x g^{-1}, 0) - f(g^{-1}, 0) \\
+  &= \bigl(f(x g^{-1}, 0) - f(1, 0)\bigr) - \bigl(f(g^{-1}, 0) - f(1, 0)\bigr)
+   = (\delta_{x g^{-1}} - \delta_{g^{-1}})(f),
+\end{align*}
+while all other coordinates vanish. Thus the atoms satisfy the cocycle identity
+\begin{equation}\label{eq:cocycle}
+  \tilde{\pi}(g)p_{i,x} \;=\; p_{i, x g^{-1}} - p_{i, g^{-1}}.
+\end{equation}
+In particular, $\tilde{\pi}(g)$ maps the generating set into $E$, so by linearity and continuity $\tilde{\pi}(g)(E) \subseteq E$ (and similarly for $g^{-1}$). Restricting $\tilde{\pi}$ to $E$ yields a strongly continuous linear isometric action $\pi : G \to \Iso(E)$.
+
+For $i \in \N$ and $f \in \Hcube(X)$, let $\ev_{i,f} \in E^*$ denote the evaluation functional $\ev_{i,f}(y) = y(i)(f)$. Clearly $\|\ev_{i,f}\| \le 1$, and $\ev_{i,f}(p_{j,x}) = f(x, 0) - f(1, 0)$ if $i = j$ and $0$ otherwise.
+
+\begin{lemma}\label{lem:dense-span}
+The algebraic difference span $D(\pi)$ is norm-dense in $E$.
+\end{lemma}
+
+\begin{proof}
+By geometric Hahn--Banach, it suffices to show that every $\varphi \in E^*$ vanishing on $D(\pi)$ is zero. Fix such $\varphi \in E^*$ and fix $i \in \N$. Define $\alpha_i : G \to \R$ by $\alpha_i(x) = \varphi(p_{i,x})$. For any $a, b \in G$, since $\pi(b^{-1})p_{i,a} - p_{i,a} \in D(\pi)$, the cocycle identity \eqref{eq:cocycle} gives
+\[
+  0 \;=\; \varphi\bigl(\pi(b^{-1})p_{i,a} - p_{i,a}\bigr) \;=\; \varphi(p_{i, ab} - p_{i, b} - p_{i, a}) \;=\; \alpha_i(ab) - \alpha_i(b) - \alpha_i(a),
+\]
+so $\alpha_i$ is an additive homomorphism $G \to \R$. Moreover, $|\alpha_i(x)| \le \|\varphi\| \|p_{i,x}\| \le \|\varphi\|$ for all $x \in G$. Any bounded additive homomorphism into $\R$ vanishes identically (for every $n \in \N$, $n|\alpha_i(x)| = |\alpha_i(x^n)| \le \|\varphi\|$). Hence $\varphi(p_{i,x}) = 0$ for all $i \in \N$ and $x \in G$. Since the atoms span a dense subspace of $E$, we conclude $\varphi = 0$.
+\end{proof}
+
+To prove that $D(\pi)$ is a \emph{proper} subspace of $E$, we introduce a scaled difference property on tests in $\Hcube(X)$. Given $f \in \Hcube(X)$, $g \in G$, and $t \in \R$, say that $f$ has a \emph{scaled $t$-difference for $g$} if there exists $u \in \Hcube(X)$ such that
+\begin{equation}\label{eq:scaled-diff}
+  t\bigl(f(y g^{-1}, 0) - f(y, 0)\bigr) \;=\; 2u(y, 0) - 1 \qquad \text{for all } y \in G.
+\end{equation}
+
+\begin{lemma}\label{lem:read-bound}
+For every $v \in D(\pi)$, there exist a finite subset $T \subseteq G$ and a constant $C \ge 0$ such that for all $f \in \Hcube(X)$ and $t \in \R$, if $f$ has a scaled $t$-difference for every $g \in T$, then
+\[
+  |t\,\ev_{i,f}(v)| \;\le\; C \qquad \text{for all } i \in \N.
+\]
+\end{lemma}
+
+\begin{proof}
+We first verify the bound on a single displacement $\pi(g)w - w$. Suppose $f$ satisfies \eqref{eq:scaled-diff} for some $u \in \Hcube(X)$. For any $i \in \N$, consider the continuous linear functional $L \in E^*$ given by $L(y) = t\,\ev_{i,f}(\pi(g)y - y) - 2\,\ev_{i,u}(y)$. On any generator $p_{j,x}$, if $j \neq i$ then $L(p_{j,x}) = 0$; if $j = i$, then \eqref{eq:cocycle} and \eqref{eq:scaled-diff} give
+\begin{align*}
+  t\,\ev_{i,f}(\pi(g)p_{i,x} - p_{i,x})
+  &= t\,\ev_{i,f}(p_{i, x g^{-1}} - p_{i, g^{-1}} - p_{i, x}) \\
+  &= t\bigl(f(x g^{-1}, 0) - f(x, 0)\bigr) - t\bigl(f(g^{-1}, 0) - f(1, 0)\bigr) \\
+  &= \bigl(2u(x, 0) - 1\bigr) - \bigl(2u(1, 0) - 1\bigr)
+   = 2\,\ev_{i,u}(p_{i,x}),
+\end{align*}
+so $L(p_{i,x}) = 0$. Since the atoms span a dense subspace of $E$, we obtain $L = 0$, and hence
+\[
+  |t\,\ev_{i,f}(\pi(g)w - w)| \;=\; 2|\ev_{i,u}(w)| \;\le\; 2\|w\|.
+\]
+For a general $v = \sum_{\ell=1}^{M} c_\ell (\pi(g_\ell)w_\ell - w_\ell) \in D(\pi)$, set $T = \{g_1, \dots, g_M\}$ and $C = 2\sum_{\ell=1}^{M} |c_\ell| \|w_\ell\|$; the triangle inequality yields $|t\,\ev_{i,f}(v)| \le C$ for all $i \in \N$.
+\end{proof}
+
+\begin{lemma}\label{lem:word-test}
+Let $S \subseteq G$ be a finite symmetric subset ($S^{-1} = S$) containing $1$, and let $n \ge 1$ be an integer. Write $S^N$ for the set of all products of $N$ elements of $S$. There exists $f \in \Hcube(X)$ with $f(1, 0) = 0$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $f$ has a scaled $n^3$-difference for every $g \in S$;
+  \item whenever $x \in G$ and $r \in \R$ satisfy $d_G(x, w) \ge r$ for all $w \in S^{n^6}$, we have $f(x, 0) \ge r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Put $N = n^6 \ge 1$ and $t = n^3 \ge 1$, so $t^2 = N$. Consider the finite nonempty set $W = \{(m, w) : 0 \le m \le N,\, w \in S^m\}$ (note $(0, 1) \in W$, and $S^m \subseteq S^N$ for all $m \le N$ since $1 \in S$). Define $F : G \to \R$ by
+\[
+  F(x) \;=\; \min_{(m, w) \in W} \biggl(d_G(x, w) + \frac{m}{N}\biggr).
+\]
+Then:
+\begin{itemize}
+  \item $0 \le F(x) \le d_G(x, 1) \le 1$ for all $x \in G$, and $F(1) = 0$.
+  \item $F(x) - F(y) \le d_G(x, y)$ for all $x, y \in G$: if $(m, w) \in W$ attains $F(y)$, then $F(x) \le d_G(x, w) + m/N \le d_G(x, y) + d_G(y, w) + m/N = d_G(x, y) + F(y)$.
+  \item For every $g \in S$ and $x \in G$, $F(xg) - F(x) \le 1/N$: let $(m, w) \in W$ attain $F(x)$. If $m < N$, then $(m + 1, wg) \in W$ and right-invariance gives $F(xg) \le d_G(xg, wg) + (m+1)/N = d_G(x, w) + m/N + 1/N = F(x) + 1/N$; if $m = N$, then $F(x) \ge 1 \ge F(xg)$, so $F(xg) - F(x) \le 0 \le 1/N$.
+  \item If $d_G(x, w) \ge r$ for all $w \in S^N$, then every $(m, w) \in W$ satisfies $w \in S^N$ and hence $d_G(x, w) + m/N \ge r$, so $F(x) \ge r$.
+\end{itemize}
+
+Define $f : X \to \I$ by $f(x, k) = F(x)$. Since $0 \le d_G(x, y) \le 1$, we have $d_G(x, y) \le \sqrt{d_G(x, y)} \le \sqrt{d((x, k), (y, l))}$, so $f \in \Hcube(X)$, $f(1, 0) = 0$, and (b) holds.
+
+To verify (a), fix $g \in S$. Since $S$ is symmetric, both $g$ and $g^{-1}$ lie in $S$, so for every $y \in G$,
+\[
+  F(y g^{-1}) - F(y) \;\le\; \frac{1}{t^2}
+  \quad\text{and}\quad
+  F(y) - F(y g^{-1}) \;=\; F((y g^{-1})g) - F(y g^{-1}) \;\le\; \frac{1}{t^2}.
+\]
+Set $D(y) = t(F(y g^{-1}) - F(y))$ and define $u : X \to \R$ by $u(y, k) = (D(y) + 1)/2$. Then $|D(y)| \le 1/t \le 1$, so $u(y, k) \in \I$, and clearly $t(f(y g^{-1}, 0) - f(y, 0)) = D(y) = 2u(y, 0) - 1$. It remains to check that $u \in \Hcube(X)$. For any $(y, k), (z, l) \in X$, write $a = u(y, k) - u(z, l)$ and $\Delta = d((y, k), (z, l)) \ge d_G(y, z)$. By right-invariance and the $1$-Lipschitz property of $F$,
+\[
+  a \;=\; \frac{t}{2}\bigl[\bigl(F(y g^{-1}) - F(z g^{-1})\bigr) + \bigl(F(z) - F(y)\bigr)\bigr]
+    \;\le\; \frac{t}{2}\bigl(d_G(y, z) + d_G(z, y)\bigr)
+    \;=\; t\,d_G(y, z)
+    \;\le\; t\Delta.
+\]
+Moreover, $ta = \frac{t}{2}(D(y) - D(z)) \le \frac{t}{2}(t^{-1} + t^{-1}) = 1$. Whenever $a \le t\Delta$ and $ta \le 1$ with $\Delta \ge 0$, we have $a \le \sqrt{\Delta}$ (obvious if $a \le 0$; if $a > 0$, then $a^2 \le t\Delta a = \Delta(ta) \le \Delta$). Hence $u \in \Hcube(X)$.
+\end{proof}
+
+\begin{theorem}\label{thm:dense-proper-span}
+Every second-countable Hausdorff topological group $G$ containing an infinite discrete subgroup admits a strongly continuous linear isometric action $\pi : G \to \Iso(E)$ on a separable real Banach space $E$ whose algebraic difference span $D(\pi)$ is norm-dense yet proper in $E$.
+\end{theorem}
+
+\begin{proof}
+Let $(E, \pi)$ be the separable Banach space and action constructed above from a compatible right-invariant metric $d_G$ on $G$ bounded by $1$. By \Cref{lem:dense-span}, $D(\pi)$ is norm-dense in $E$.
+
+Let $H \le G$ be an infinite discrete subgroup. Since $\{1\}$ is open in $H$, there exists $\delta > 0$ such that $\{h \in H : d_G(h, 1) < \delta\} = \{1\}$. Set $r = \delta/2 > 0$ and pick an injective sequence $(a_j)_{j \in \N}$ in $H$. For any $i \neq j$, right-invariance gives $d_G(a_i, a_j) = d_G(a_i a_j^{-1}, 1) \ge \delta = 2r$.
+
+Fix a bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$. For each integer $n \ge 1$, put $k_n = n^{n^6}$ and form the finite sum (block)
+\[
+  b_n \;=\; \sum_{j=0}^{k_n} p_{\langle n, j \rangle, a_j} \;\in\; E.
+\]
+Since the indices $\langle n, j \rangle$ are pairwise distinct and each $\|p_{m, x}\| \le 1$, we have $\|b_n\| \le 1$ in the supremum norm on $A(G)$. Because $E$ is complete and $\sum_{n=1}^{\infty} n^{-2} < \infty$, the series
+\[
+  x \;=\; \sum_{n=1}^{\infty} \frac{1}{n^2} b_n
+\]
+converges in $E$, and for every $n \ge 1$ and $0 \le j \le k_n$, its coordinate at $\langle n, j \rangle$ is $x(\langle n, j \rangle) = n^{-2} \delta_{a_j}$.
+
+Suppose towards a contradiction that $x \in D(\pi)$. By \Cref{lem:read-bound}, there exist a finite set $T \subseteq G$ and $C \ge 0$ such that $|t\,\ev_{i,f}(x)| \le C$ for all $i \in \N$ whenever $f \in \Hcube(X)$ has a scaled $t$-difference for every $g \in T$. Let $S = \{1\} \cup T \cup T^{-1}$, a finite symmetric subset of $G$ containing $1$. Choose an integer $n > \max(|S|, C/r)$; then $n \ge 1$, $|S| < n$, and $nr > C$. We have
+\[
+  |S^{n^6}| \;\le\; |S|^{n^6} \;\le\; n^{n^6} \;=\; k_n.
+\]
+By the pigeonhole principle, among the $k_n + 1$ points $a_0, a_1, \dots, a_{k_n}$ there exists $j \le k_n$ such that $d_G(a_j, w) \ge r$ for all $w \in S^{n^6}$ (otherwise each $a_i$ would lie within distance strictly less than $r$ of some $w_i \in S^{n^6}$, so two distinct $a_i, a_{i'}$ would share the same $w \in S^{n^6}$, giving $d_G(a_i, a_{i'}) < 2r$, a contradiction).
+
+Applying \Cref{lem:word-test} to $S$ and $n$ produces $f \in \Hcube(X)$ with $f(1, 0) = 0$ that has a scaled $n^3$-difference for every $g \in T \subseteq S$ and satisfies $f(a_j, 0) \ge r$. Evaluating the bound from \Cref{lem:read-bound} at $t = n^3$ and $i = \langle n, j \rangle$ gives
+\[
+  C \;\ge\; |n^3\,\ev_{\langle n, j \rangle, f}(x)|
+    \;=\; \bigl|n^3 \cdot n^{-2}\bigl(f(a_j, 0) - f(1, 0)\bigr)\bigr|
+    \;=\; n\,f(a_j, 0)
+    \;\ge\; nr
+    \;>\; C,
+\]
+a contradiction. Thus $x \notin D(\pi)$, so $D(\pi) \neq E$.
+\end{proof}
+
+\begin{theorem}\label{thm:discrete-rotation}
+There exists a Polish topological group $\mathcal{G}$ such that every strongly continuous linear isometric action of $\mathcal{G}$ on a real Rosenthal Banach space is trivial, yet the underlying discrete group of $\mathcal{G}$ admits a nontrivial linear isometric representation on the real Euclidean plane $\R^2$.
+\end{theorem}
+
+\begin{proof}
+Set $G = \Homeo(\HilbQ)$, which is a Polish (hence second-countable Hausdorff) topological group by \Cref{lem:homeo-polish}. By Uspenskij's theorem (\Cref{thm:uspenskij}), the discrete infinite cyclic group $\Z$ embeds as a topological (hence discrete) subgroup of $G$. Applying \Cref{thm:dense-proper-span} yields a separable real Banach space $E$ and a strongly continuous linear isometric action $\pi : G \to \Iso(E)$ whose algebraic difference span $D(\pi)$ is norm-dense yet proper in $E$.
+
+Put $\mathcal{G} = E \rtimes_\pi G$. Because $E$ and $G$ are Polish and $\pi$ is jointly continuous, $\mathcal{G}$ is a Polish topological group. Let $\rho : \mathcal{G} \to \Iso(V)$ be any strongly continuous linear isometric action on a real Rosenthal Banach space $V$. Restricting $\rho$ along the continuous inclusion $R : G \to \mathcal{G}$ yields a strongly continuous linear isometric action of $\Homeo(\HilbQ)$ on $V$, which is trivial by \Cref{thm:rosenthal-trivial-q}. Since $D(\pi)$ is norm-dense in $E$, \Cref{prop:difference-span}(a) implies that $\rho$ is trivial on all of $\mathcal{G}$. On the other hand, since $D(\pi) \neq E$, \Cref{prop:difference-span}(b) yields a nontrivial group homomorphism from $\mathcal{G}$ into $\Iso(\R^2)$.
+\end{proof}
+
+\begin{corollary}\label{cor:op3270-op4391}
+Problems \TbeOp{3270} (together with its equivalent formulation \TbeOp{3893}) and \TbeOp{4391} have affirmative answers.
+\end{corollary}
+
+\begin{proof}
+Let $\mathcal{G}$ be the Polish topological group from \Cref{thm:discrete-rotation}. By \Cref{prop:banach-hierarchy}, every real reflexive or Asplund Banach space is Rosenthal, so every strongly continuous linear isometric action of $\mathcal{G}$ on a real reflexive or Asplund Banach space is trivial. Meanwhile, the real Euclidean plane $\R^2$ is separable and reflexive (as a finite-dimensional Hilbert space), hence also Asplund by \Cref{prop:banach-hierarchy}, and carries the nontrivial discrete isometric representation of $\mathcal{G}$.
+\end{proof}
+
+\begin{remark}
+The additive character $\chi : \mathcal{G} \to \R$ constructed in \Cref{thm:discrete-rotation} is necessarily discontinuous: if $\chi$ were continuous, the rotation representation $a \mapsto (z \mapsto e^{i\pi\chi(a)} z)$ on $\R^2$ would be strongly continuous, contradicting the reflexive triviality of $\mathcal{G}$.
+\end{remark}
+
+\section{Concluding Remarks}\label{sec:conclusion}
+
+Both main constructions in this paper use topological semidirect products $E \rtimes \Homeo(X)$ built from compact-open homeomorphism groups of compact metrizable spaces: for Cantor space $X = 2^{\N}$ with $E = C(2^{\N}, \R)$, clopen partition rearrangements obstruct faithful Rosenthal representations (\TbeOp{0637}) and, via universality and topological simplicity, force $\Homeo(\I^{\N})$ to be Rosenthal-trivial (\TbeOp{0836}); for the Hilbert cube $X = \I^{\N}$ with $E$ generated by evaluation differences on a space of square-root H\"older functions, density of the algebraic difference span inherits Rosenthal triviality while its properness yields a discontinuous real character separating continuous from discrete representations (\TbeOp{3270} and \TbeOp{4391}).
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

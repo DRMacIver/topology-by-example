@@ -1,0 +1,634 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Diff}{\operatorname{Diff}}
+\newcommand{\br}{\operatorname{br}}
+\newcommand{\ban}{\operatorname{ban}}
+\newcommand{\exc}{\operatorname{exc}}
+\newcommand{\rootterm}{\operatorname{root}}
+\newcommand{\mask}{\operatorname{mask}}
+\newcommand{\rem}{\operatorname{rem}}
+\newcommand{\restore}{\operatorname{restore}}
+\newcommand{\addBan}{\operatorname{addBan}}
+\newcommand{\enc}{\operatorname{enc}}
+\newcommand{\dec}{\operatorname{dec}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\true}{\mathsf{true}}
+\newcommand{\false}{\mathsf{false}}
+\newcommand{\Code}{\operatorname{Code}}
+\newcommand{\fin}[1]{[#1]^{<\omega}}
+\newcommand{\betaN}{\beta\mathbb{N}}
+\newcommand{\Nstar}{\mathbb{N}^*}
+\newcommand{\piw}{\pi w}
+
+\theoremstyle{plain}
+\newtheorem*{maintheorem}{Main Theorem}
+
+\title[Homogeneous Compact Extensions of Zero-Dimensional Compacta]{Homogeneous Compact Extensions of Zero-Dimensional Compacta}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6.3 Astra, GPT-6.2, and Claude Opus 5.6}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+We prove in $\ZFC$ that every nonempty zero-dimensional compact Hausdorff space $X$ admits a nonempty zero-dimensional compact Hausdorff cofactor $Y$ such that the product $X \times Y$ is homogeneous. Given a distinguished point $p \in X$ and a well-ordering of the clopen subsets of $X$ avoiding $p$, we construct a closed subspace $D(X,p)$ of a power of $X$ indexed by finite well-founded exception terms, governed by unary clopen exclusions and binary first-difference exclusions. A recursive reindexing of terms outside any root coordinate yields a splitting homeomorphism $D(X,p) \cong X \times D(X,p)$ whose continuity follows from local constancy of the at most one extra forbidden label, while well-founded branch avoidance ensures that every point of $D(X,p)$ admits a root coordinate equal to $p$. Iterating this construction across a countable tower of products produces a homogeneous zero-dimensional compactum $H(X)$ satisfying $X \times H(X) \cong H(X)$. Passing to the ultrafilter compactification of the underlying discrete set shows that every nonempty compact Hausdorff space is a continuous image of a zero-dimensional homogeneous compactum. Using a compact-open coset-space criterion together with clopen swaps, every nonempty zero-dimensional homogeneous compact Hausdorff space is a coset space of its homeomorphism group, so every nonempty compact Hausdorff space is in fact a continuous image of a compact Hausdorff coset space. These results settle nineteen open problems posed by Kunen, van Douwen, Arhangel'skii, van Mill, and Hart, including Kunen's factor and retract questions for zero-dimensional compacta and infinite compact $F$-spaces, the existence of homogeneous compact cofactors for $\betaN$, $\Nstar$, $\omega_1 + 1$, and uncountable Alexandroff one-point compactifications, and the refutation of the nonhomogeneity conjectures of van Douwen (for $\betaN$ and compacta $Y$ with $\card{Y} > 2^{\piw(Y)}$) and of Hart and van Mill (for $\Nstar$) for compact preimages.
+\end{abstract}
+\JournalMasthead{TBE-J-00114}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6.3 Astra, GPT-6.2, and Claude Opus 5.6; directed by Vadim (homogeneous compact extension construction and applications) and Deklan Webster (compact-open coset-space criterion), who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00114/}. CC BY 4.0.}
+
+\section{Introduction}
+
+A topological space $X$ is \emph{homogeneous} if for any two points $x, y \in X$ there exists a homeomorphism $h : X \to X$ with $h(x) = y$. Understanding which compact Hausdorff spaces (compacta) can be made homogeneous by taking products, retractions, or continuous preimages is a central theme of set-theoretic topology. Motorov~\cite{Motorov1989} proved that the countable power $X^\omega$ of every first-countable zero-dimensional compactum is homogeneous, and Dow and Pearl~\cite{DowPearl1997} extended this theorem to all first-countable zero-dimensional spaces.
+
+Beyond first countability, the problem resists product-power constructions. Kunen~\cite{Kunen1990} organized compact Hausdorff spaces into classes according to whether they appear as direct factors (Class~2), retracts (Class~3), or continuous images (Class~4) of homogeneous compacta, and proved sharp obstructions: for instance, an infinite compact $F$-space cannot form a homogeneous product with any compactum belonging to several smallness classes (such as metrizable spaces, linearly ordered compacta, or other $F$-spaces). Likewise, classic nonhomogeneous zero-dimensional compacta such as the Stone--\v{C}ech compactification $\betaN$, its remainder $\Nstar = \betaN \setminus \mathbb{N}$, the ordinal interval $\omega_1 + 1$, and uncountable Alexandroff one-point compactifications $A(D)$ cannot become homogeneous after multiplying by any first-countable compactum.
+
+The main theorem of this paper shows that no obstruction survives once arbitrary zero-dimensional compact cofactors are permitted.
+
+\begin{maintheorem}[\cref{thm:homogeneous-factor}]
+For every nonempty zero-dimensional compact Hausdorff space $X$, there exists a nonempty zero-dimensional compact Hausdorff space $Y$ such that $X \times Y$ is homogeneous.
+\end{maintheorem}
+
+The engine behind this result is a \emph{pointed splitting space} $D(X, p)$ attached to each point $p \in X$. Rather than taking a raw product $X^\omega$, where different points can sit at incompatible clopen positions that cannot be moved simultaneously to a common pattern, we index a power of $X$ by a well-founded set of finite \emph{exception terms} over a well-ordering of the clopen sets avoiding $p$, and cut out a closed subspace $D(X, p)$ by unary and binary clopen exclusion rules. Every point $d \in D(X, p)$ has at least one ``root'' coordinate equal to $p$, and fixing any root coordinate decomposes $D(X, p)$ homeomorphically as $X \times D(X, p)$. Iterating this construction over a countable tower of products yields a homogeneous zero-dimensional compactum $H(X)$ satisfying $X \times H(X) \cong H(X)$.
+
+Passing from zero-dimensional compacta to arbitrary compacta requires only one classical step: the ultrafilter compactification $\beta(X_d)$ of the discrete space underlying a nonempty compact Hausdorff space $X$ is zero-dimensional, compact Hausdorff, and maps continuously onto $X$ via the extension of the identity map. Moreover, combining a compact-open coset-space criterion in the style of Ford~\cite{Ford1954} (compare Arhangel'skii and Tkachenko~\cite{ArhangelskiiTkachenko2008}) with clopen swaps shows that every nonempty zero-dimensional homogeneous compact Hausdorff space is a coset space of its homeomorphism group. Consequently, every nonempty compact Hausdorff space is a continuous image of a compact Hausdorff coset space. By contrast, van Mill and Ridderbos~\cite{vanMillRidderbos2005} proved that not every homogeneous compact Hausdorff space is a \emph{retract} of a coset space.
+
+Together, these results settle nineteen open problems from the literature:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item Kunen's Class~2 question (\cite[Ch.~16, \S1, p.~265]{Kunen1990}; \TbeOp{0400}) and the Class~3 retract question of van Mill and Kunen (\cite[Ch.~21, p.~192]{vanMill2007}, \cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{0778}): every nonempty zero-dimensional compact Hausdorff space is both a direct factor and a retract of a homogeneous compact Hausdorff space.
+  \item The continuous-image problem of Arhangel'skii and Kunen (Class~4; \cite[Ch.~21, Problem~4, p.~192]{vanMill2007}, \cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{0072}), Arhangel'skii's cellularity-bounded variant (\cite[Problem~6.6, p.~99]{Arhangelskii2017}; \TbeOp{0605}), and Arhangel'skii's question on homogeneous compacta as continuous images of zero-dimensional homogeneous compacta (\cite[Problem~6.14, p.~100]{Arhangelskii2017}; \TbeOp{1023}): every nonempty compact Hausdorff space is a continuous image of a zero-dimensional homogeneous compact Hausdorff space.
+  \item Arhangel'skii's factor problems for $\betaN$ (\cite[Problem~5, p.~3]{Arhangelskii2010}; \TbeOp{0282}), $\Nstar$ (\cite[Problem~6, p.~3]{Arhangelskii2010}, \cite[Ch.~1, Problem~4.5, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0283}), and infinite extremally disconnected compacta (\cite[Problem~4, p.~2]{Arhangelskii2010}, \cite[Ch.~1, Problem~4.3, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0604}), together with Kunen's $F$-space factor and retract problems (\cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{1335}, \TbeOp{0582}).
+  \item Refutations of van Douwen's conjectures for compact preimages of $\betaN$ (\cite[C3, p.~14]{Pearl2003}; \TbeOp{0195}) and of compacta $Y$ with $\card{Y} > 2^{\piw(Y)}$ (\cite[Arhangel'skii Survey, \S1.7, p.~125]{Pearl2003}; \TbeOp{1355}), and of Hart and van Mill's question for compact preimages of $\Nstar$ (\cite[Question~40, p.~13]{HartvanMill2025}; \TbeOp{0274}).
+  \item Arhangel'skii's product and image problems for the ordinal interval $\omega_1 + 1$ (\cite[Problem~14, p.~5]{Arhangelskii2010}; \TbeOp{0408}, and \cite[Remark after Problem~6.6, p.~99]{Arhangelskii2017}; \TbeOp{0410}) and for uncountable Alexandroff one-point compactifications $A(D)$ (\cite[Problem~3, p.~2]{Arhangelskii2010}, \cite[Problem~6.13, p.~100]{Arhangelskii2017}; \TbeOp{0603}, and \cite[Ch.~1, Problem~4.2, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0609}).
+  \item Arhangel'skii's questions on representing every nonempty compact Hausdorff space (\cite[Problem~6.9, p.~99]{Arhangelskii2017}; \TbeOp{1359}) and every nonempty homogeneous compactum (\cite[Problem~6.10, p.~99]{Arhangelskii2017}; \TbeOp{1360}) as a continuous image of a compact Hausdorff coset space.
+\end{enumerate}
+
+The paper is organized as follows. \Cref{sec:prelim} fixes terminology and recalls standard facts about zero-dimensional spaces, ultrafilter compactifications, $F$-spaces, and coset spaces. \Cref{sec:terms} develops well-founded branch avoidance and the exception-term reindexing bijection together with its local constancy. \Cref{sec:extension} constructs the pointed splitting spaces $D(X, p)$ and proves the homogeneous compact extension theorem. \Cref{sec:cosets} proves the compact-open coset-space criterion and applies it via clopen swaps to zero-dimensional homogeneous compacta. \Cref{sec:applications} deduces all nineteen open-problem resolutions, and \cref{sec:open} closes with a few natural open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+We work in $\ZFC$. We write $\N = \{0, 1, 2, \dots\}$ and $\cont = 2^{\aleph_0}$ for the cardinality of the continuum. A subset of a topological space is \emph{clopen} if it is both closed and open. A topological space $X$ is \emph{zero-dimensional} if the family of all clopen subsets of $X$ forms a basis for its topology.
+
+\begin{lemma}\label{lem:zero-dim-basic}
+Subspaces and arbitrary products of zero-dimensional spaces are zero-dimensional.
+\end{lemma}
+
+\begin{proof}
+If $S \subseteq X$ with $X$ zero-dimensional, then the sets $U \cap S$ with $U \subseteq X$ clopen form a basis of clopen subsets for the subspace topology on $S$. If $(Y_j)_{j \in J}$ is a family of zero-dimensional spaces, then finite intersections $\bigcap_{j \in F} \pi_j^{-1}(U_j)$ (with $F \subseteq J$ finite, each $\pi_j$ the coordinate projection, and each $U_j \subseteq Y_j$ clopen) form a basis of clopen subsets for the product topology on $\prod_{j \in J} Y_j$.
+\end{proof}
+
+We recall the remaining topological notions used in \cref{sec:cosets,sec:applications}.
+\begin{itemize}
+  \item A subset $X$ of a space $Y$ is a \emph{retract} of $Y$ (more generally, $X$ embeds as a retract of $Y$) if there exist a topological embedding $i : X \to Y$ and a continuous map $r : Y \to X$ with $r \circ i = \id_X$.
+  \item A space $X$ is \emph{extremally disconnected} if the closure $\cl{U}$ of every open subset $U \subseteq X$ is open in $X$.
+  \item A space $X$ is an \emph{$F$-space} if whenever $f, g : X \to \R$ are continuous functions whose cozero sets $\{x \in X : f(x) \neq 0\}$ and $\{x \in X : g(x) \neq 0\}$ are disjoint, the closures of those cozero sets are disjoint.
+  \item The \emph{cellularity} $c(X)$ of a space $X$ is the supremum of the cardinalities of families of pairwise disjoint nonempty open subsets of $X$.
+  \item The \emph{weight} $w(X)$ of a space $X$ is the least cardinality of a basis for the topology of $X$.
+  \item The \emph{$\pi$-weight} $\piw(X)$ of a space $X$ is the least cardinality of a family $\mathcal{P}$ of nonempty open subsets of $X$ such that every nonempty open subset $V \subseteq X$ contains some $U \in \mathcal{P}$.
+  \item A compact Hausdorff space $Q$ is a \emph{compact coset space} if there exist a Hausdorff topological group $G$, a closed subgroup $H \le G$, and a quotient map $q : G \to Q$ such that for all $g_1, g_2 \in G$, $q(g_1) = q(g_2)$ if and only if $g_1^{-1} g_2 \in H$.
+  \item For a discrete space $D$, let $\beta D$ denote the space of all ultrafilters on $D$, equipped with the topology generated by the basic sets $\widehat{A} = \{u \in \beta D : A \in u\}$ for $A \subseteq D$. Since $\widehat{A} \cap \widehat{B} = \widehat{A \cap B}$ and $\beta D \setminus \widehat{A} = \widehat{D \setminus A}$, these sets form a basis of clopen sets, so $\beta D$ is zero-dimensional. It is Hausdorff (if $u \neq v$, choose $A \in u \setminus v$, so $u \in \widehat{A}$ and $v \in \widehat{D \setminus A}$), compact (since the sets $\widehat{A}$ form a basis, it suffices to consider basic open covers: if no finite subfamily of $\{\widehat{A}_j : j \in J\}$ covers $\beta D$, then $\{D \setminus A_j : j \in J\}$ has the finite intersection property---if $\bigcap_{k=1}^n (D \setminus A_{j_k}) = \emptyset$, then $\bigcup_{k=1}^n A_{j_k} = D$, so every ultrafilter contains some $A_{j_k}$---and extends to an ultrafilter avoiding every $\widehat{A}_j$), and nonempty whenever $D$ is nonempty via the principal ultrafilters $\dot{d} = \{A \subseteq D : d \in A\}$.
+  \item For every compact Hausdorff space $X$ and every map $f : D \to X$, there is a unique continuous map $\widetilde{f} : \beta D \to X$ with $\widetilde{f}(\dot{d}) = f(d)$ for all $d \in D$, sending each $u \in \beta D$ to the unique limit of the pushforward ultrafilter $f_*(u)$ in $X$. The image $\{\dot{d} : d \in D\}$ is dense in $\beta D$ because every nonempty basic set $\widehat{A}$ has $A \neq \emptyset$ and contains $\dot{d}$ for any $d \in A$.
+  \item For $D = \N$, the universal property identifies the ultrafilter space $\beta\N$ homeomorphically with the Stone--\v{C}ech compactification of $\N$. The \emph{Stone--\v{C}ech remainder} is the subspace
+  \[
+    \Nstar \;=\; \{u \in \betaN : u \text{ is a free ultrafilter}\} \;=\; \bigcap_{n \in \N} \widehat{\N \setminus \{n\}}.
+  \]
+  It is closed in $\betaN$ (hence compact Hausdorff and zero-dimensional) and nonempty since the cofinite filter on $\N$ extends to an ultrafilter.
+  \item For a discrete space $D$, the \emph{Alexandroff one-point compactification} $A(D) = D \cup \{\infty\}$ (with $\infty \notin D$) is topologized so that every subset of $D$ is open and the open neighbourhoods of $\infty$ are the sets $A(D) \setminus F$ with $F \subseteq D$ finite. Every singleton $\{d\}$ ($d \in D$) and every $A(D) \setminus F$ ($F \subseteq D$ finite) is clopen, so $A(D)$ is zero-dimensional, compact, and Hausdorff.
+  \item The ordinal interval $\omega_1 + 1 = [0, \omega_1]$ carries the order topology. It is compact Hausdorff and nonempty.
+\end{itemize}
+
+Finally, given a set $I$, we write $\fin{I}$ for the set of all finite subsets of $I$, and for a set $T$, we write $T^{<\omega}$ for the set of all finite lists (sequences) of elements of $T$. For a list $L \in T^{<\omega}$, we write $\card{L}$ for its length, and for a boolean list $m \in \{\false, \true\}^{<\omega}$, we write $\card{m}_{\false}$ for the number of occurrences of $\false$ in $m$.
+
+\section{Well-Founded Branch Avoidance and Exception Terms}\label{sec:terms}
+
+Throughout this section, let $(I, <)$ be a linearly ordered set and let $K$ be a set. Elements of $\{0, 1\}^I$ will be called \emph{branches}.
+
+\begin{definition}
+For branches $s, t \in \{0, 1\}^I$ and an index $i \in I$, we write $\Diff(s, t, i)$ if $s(j) = t(j)$ for all $j < i$ and $s(i) \neq t(i)$ (that is, $s$ and $t$ \emph{first differ} at $i$).
+\end{definition}
+
+Clearly $\Diff(s, t, i)$ is symmetric in $s$ and $t$, and for given $s, t$ there is at most one $i \in I$ with $\Diff(s, t, i)$: if $i < j$ both satisfied the relation, then $\Diff(s, t, j)$ would force $s(i) = t(i)$, contradicting $\Diff(s, t, i)$.
+
+\begin{lemma}[Branch Avoidance]\label{lem:branch-hit}
+Assume that $(I, <)$ is well-ordered. Let $(C_i)_{i \in I}$ be a family of subsets of $K$, and let $x : \{0, 1\}^I \to K$ be a map such that whenever $\Diff(s, t, i)$, either $x(s) \notin C_i$ or $x(t) \notin C_i$. Then there exists a branch $s \in \{0, 1\}^I$ such that $x(s) \notin C_i$ for all $i \in I$.
+\end{lemma}
+
+\begin{proof}
+Define a branch $s \in \{0, 1\}^I$ by transfinite recursion along the well-order $(I, <)$: having defined $s(j)$ for all $j < i$, set $s(i) = 1$ if there exists a branch $t \in \{0, 1\}^I$ such that
+\[
+  t(j) = s(j) \text{ for all } j < i, \qquad t(i) = 0, \qquad \text{and} \qquad x(t) \in C_i;
+\]
+otherwise set $s(i) = 0$.
+
+We claim that $x(s) \notin C_i$ for every $i \in I$. Suppose to the contrary that $x(s) \in C_i$ for some $i \in I$. If there exists $t \in \{0, 1\}^I$ agreeing with $s$ on $\{j \in I : j < i\}$ with $t(i) = 0$ and $x(t) \in C_i$, then by definition $s(i) = 1$, so $\Diff(t, s, i)$ holds; the hypothesis then yields $x(t) \notin C_i$ or $x(s) \notin C_i$, contradicting that both lie in $C_i$. If no such $t$ exists, then by definition $s(i) = 0$, so $t = s$ itself witnesses the existential condition, a contradiction.
+\end{proof}
+
+We next define the coordinate set of finite well-founded \emph{exception terms} over $I$.
+
+\begin{definition}
+Let $R = R(I)$ be the least set closed under the rule: for every branch $s \in \{0, 1\}^I$, every finite set $S \in \fin{I}$, every $n \in \N$, and every finite list $F \in R^{<\omega}$, the tuple $(s, S, n, F)$ belongs to $R$. Equivalently, $R$ is the initial algebra (inductive type) generated by this constructor, so every element $u = (s, S, n, F) \in R$ has a finite well-founded rank/size supporting structural recursion and induction. We write
+\[
+  \br(u) = s, \qquad \ban(u) = S, \qquad \operatorname{copy}(u) = n, \qquad \exc(u) = F.
+\]
+For each branch $a \in \{0, 1\}^I$, the \emph{root} at $a$ is the term $\rootterm(a) = (a, \emptyset, 0, [])$, where $[]$ denotes the empty list.
+\end{definition}
+
+When a single root $r = \rootterm(a)$ is singled out and removed from the coordinate set $R$, we need a bijection from $R \setminus \{r\}$ back onto $R$ that preserves branches, keeps track of whether $r$ appeared in each exception list, and folds in an extra finite set of banned labels whenever $r$ did \emph{not} appear in that exception list. We build this bijection from three elementary list operations.
+
+Fix $r \in R$. For $F \in R^{<\omega}$:
+\begin{itemize}
+  \item $\mask_r(F) \in \{\false, \true\}^{<\omega}$ is obtained by replacing each entry $u$ of $F$ by $\true$ if $u = r$ and by $\false$ if $u \neq r$.
+  \item $\rem_r(F) \in R^{<\omega}$ is the sublist obtained from $F$ by deleting every occurrence of $r$.
+\end{itemize}
+For $m \in \{\false, \true\}^{<\omega}$ and $F \in R^{<\omega}$, define $\restore_r(m, F) \in R^{<\omega}$ recursively on $m$ by
+\begin{align*}
+  \restore_r([], F) &= [], \\
+  \restore_r(\true :: m', F) &= r :: \restore_r(m', F), \\
+  \restore_r(\false :: m', []) &= [], \\
+  \restore_r(\false :: m', u :: F') &= u :: \restore_r(m', F'),
+\end{align*}
+where $x :: L$ denotes prepending $x$ to the list $L$.
+
+\begin{lemma}\label{lem:list-ops}
+Let $r \in R$, $F \in R^{<\omega}$, and $m \in \{\false, \true\}^{<\omega}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\true$ occurs in $\mask_r(F)$ if and only if $r$ occurs in $F$, and $u$ occurs in $\rem_r(F)$ if and only if $u$ occurs in $F$ and $u \neq r$.
+  \item $\card{\mask_r(F)}_{\false} = \card{\rem_r(F)}$.
+  \item $\restore_r(\mask_r(F), \rem_r(F)) = F$.
+  \item If $\card{m}_{\false} = \card{F}$ and $r$ does not occur in $F$, then
+  \[
+    \mask_r(\restore_r(m, F)) = m \qquad \text{and} \qquad \rem_r(\restore_r(m, F)) = F.
+  \]
+  \item If $\card{m}_{\false} = \card{F}$ and $\restore_r(m, F) = []$, then $m = []$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Statements~(i)--(iii) follow immediately by induction on the length of $F$, distinguishing whether the head element equals $r$ or not. For~(iv), induct on $m$: if $m = []$ then $\card{F} = 0$ so $F = []$ and both equalities are trivial. If $m = \true :: m'$, then $\card{m'}_{\false} = \card{F}$, and the inductive hypothesis applies directly since prepending $r$ prepends $\true$ to $\mask_r$ and leaves $\rem_r$ unchanged. If $m = \false :: m'$, then $\card{F} = \card{m'}_{\false} + 1$, so $F = u :: F'$ with $u \neq r$ (since $r$ does not occur in $F$) and $\card{m'}_{\false} = \card{F'}$; applying the inductive hypothesis to $(m', F')$ and prepending $u$ yields both equalities. For~(v), if $m = \true :: m'$ then $\restore_r(m, F)$ begins with $r$ and is nonempty; if $m = \false :: m'$ then $\card{F} \ge 1$ so $F = u :: F'$ and $\restore_r(m, F)$ begins with $u$ and is nonempty. Hence $m = []$.
+\end{proof}
+
+For finite sets $A, S \in \fin{I}$ and a boolean list $m \in \{\false, \true\}^{<\omega}$, define
+\[
+  \addBan(A, S, m) \;=\;
+  \begin{cases}
+    S & \text{if $\true$ occurs in $m$,} \\
+    S \cup A & \text{otherwise.}
+  \end{cases}
+\]
+For $a, s \in \{0, 1\}^I$, $A, B \in \fin{I}$, and $k \in \N$, define $\Code(a, s, A, B, k)$ to be the set of triples $(S, n, m) \in \fin{I} \times \N \times \{\false, \true\}^{<\omega}$ such that
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\addBan(A, S, m) = B$,
+  \item $\card{m}_{\false} = k$, and
+  \item $s \neq a$, or $S \neq \emptyset$, or $n \neq 0$, or $m \neq []$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:code-bijection}
+For all $a, s \in \{0, 1\}^I$, $A, B \in \fin{I}$, and $k \in \N$, the set $\Code(a, s, A, B, k)$ is countably infinite.
+\end{lemma}
+
+\begin{proof}
+Whenever $(S, n, m) \in \Code(a, s, A, B, k)$, condition~(a) implies $S \subseteq B$ (either $S = B$ or $S \subseteq S \cup A = B$). Since $B$ is finite, its power set $\mathcal{P}(B)$ is finite; since $\N$ and $\{\false, \true\}^{<\omega}$ are countable, $\Code(a, s, A, B, k)$ injects into the countable set $\mathcal{P}(B) \times \N \times \{\false, \true\}^{<\omega}$ and is therefore countable. On the other hand, for every $n \in \N$, the triple $(B, n, \true :: \false^k)$ (where $\false^k$ denotes the list of $k$ copies of $\false$) satisfies $\addBan(A, B, \true :: \false^k) = B$, $\card{\true :: \false^k}_{\false} = k$, and $\true :: \false^k \neq []$, so it belongs to $\Code(a, s, A, B, k)$. Thus $\Code(a, s, A, B, k)$ is infinite.
+\end{proof}
+
+By \cref{lem:code-bijection}, fix for each tuple $(a, s, A, B, k)$ a bijection
+\[
+  c_{a, s, A, B, k} : \Code(a, s, A, B, k) \xrightarrow{\;\sim\;} \N.
+\]
+
+Now fix a branch $a \in \{0, 1\}^I$, write $r = \rootterm(a)$, and fix a map $A : \{0, 1\}^I \to \fin{I}$. We define two maps $\enc_{a, A}, \dec_{a, A} : R \to R$ by structural recursion on $R$.
+\begin{itemize}
+  \item For $u = (s, S, n, F) \in R$, set $\enc_{a, A}(u) = r$ if $u = r$. If $u \neq r$, put $m = \mask_r(F)$, $B = \addBan(A(s), S, m)$, $F' = \rem_r(F)$, and $k = \card{F'}$. Then $(S, n, m) \in \Code(a, s, A(s), B, k)$ by \cref{lem:list-ops}(ii) and because $u \neq r$ implies condition~(c) (if $m = []$ then $F = []$). We set
+  \[
+    \enc_{a, A}(s, S, n, F) \;=\; \Bigl(s,\; B,\; c_{a, s, A(s), B, k}(S, n, m),\; F'_{\mathrm{enc}}\Bigr),
+  \]
+  where $F'_{\mathrm{enc}}$ is obtained by applying $\enc_{a, A}$ entrywise to $F'$. (Every entry of $F'$ is an entry of $F$, hence has strictly smaller structural size than $u$, so the recursion is well-founded.)
+  \item For $v = (s, B, n, G) \in R$, put $k = \card{G}$ and let $(S, n_0, m) = c_{a, s, A(s), B, k}^{-1}(n) \in \Code(a, s, A(s), B, k)$. We set
+  \[
+    \dec_{a, A}(s, B, n, G) \;=\; \bigl(s,\; S,\; n_0,\; \restore_r(m, G_{\mathrm{dec}})\bigr),
+  \]
+  where $G_{\mathrm{dec}}$ is obtained by applying $\dec_{a, A}$ entrywise to $G$. (Again, every entry of $G$ has strictly smaller structural size than $v$.)
+\end{itemize}
+
+\begin{proposition}[Reindexing]\label{prop:reindex}
+For every $a \in \{0, 1\}^I$ and every $A : \{0, 1\}^I \to \fin{I}$, write $r = \rootterm(a)$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $\dec_{a, A}(v) \neq r$ for all $v \in R$;
+  \item $\dec_{a, A}(\enc_{a, A}(u)) = u$ for all $u \in R \setminus \{r\}$;
+  \item $\enc_{a, A}(\dec_{a, A}(v)) = v$ for all $v \in R$;
+  \item for every $u \in R \setminus \{r\}$,
+  \[
+    \br(\enc_{a, A}(u)) = \br(u), \qquad
+    \ban(\enc_{a, A}(u)) = \addBan\bigl(A(\br(u)), \ban(u), \mask_r(\exc(u))\bigr),
+  \]
+  and for every $v \in R \setminus \{r\}$, $\enc_{a, A}(v)$ occurs in $\exc(\enc_{a, A}(u))$ if and only if $v$ occurs in $\exc(u)$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(i), write $v = (s, B, n, G)$ and $(S, n_0, m) = c_{a, s, A(s), B, \card{G}}^{-1}(n)$. If $\dec_{a, A}(v) = r = (a, \emptyset, 0, [])$, then $s = a$, $S = \emptyset$, $n_0 = 0$, and $\restore_r(m, G_{\mathrm{dec}}) = []$. Since $\card{m}_{\false} = \card{G} = \card{G_{\mathrm{dec}}}$, \cref{lem:list-ops}(v) forces $m = []$, contradicting condition~(c) for $(S, n_0, m) \in \Code(a, s, A(s), B, \card{G})$.
+
+For~(ii), we induct on the structural size of $u = (s, S, n, F) \neq r$. Putting $m = \mask_r(F)$, $F' = \rem_r(F)$, $B = \addBan(A(s), S, m)$, and $k = \card{F'}$, note that $\card{F'_{\mathrm{enc}}} = \card{F'} = k$. Unfolding the definitions gives
+\[
+  \dec_{a, A}(\enc_{a, A}(u)) \;=\; \bigl(s,\; S,\; n,\; \restore_r(m, (F'_{\mathrm{enc}})_{\mathrm{dec}})\bigr),
+\]
+because $c_{a, s, A(s), B, k}^{-1}$ cancels $c_{a, s, A(s), B, k}$. Every entry $w$ of $F'$ satisfies $w \neq r$ (by \cref{lem:list-ops}(i)) and has strictly smaller size than $u$, so the inductive hypothesis yields $\dec_{a, A}(\enc_{a, A}(w)) = w$. Hence $(F'_{\mathrm{enc}})_{\mathrm{dec}} = F'$, and \cref{lem:list-ops}(iii) gives $\restore_r(m, F') = F$.
+
+For~(iii), we induct on the structural size of $v = (s, B, n, G)$. Let $(S, n_0, m) = c_{a, s, A(s), B, \card{G}}^{-1}(n)$ and $F = \restore_r(m, G_{\mathrm{dec}})$, so that $\dec_{a, A}(v) = (s, S, n_0, F) \neq r$ by~(i). Every entry of $G_{\mathrm{dec}}$ has the form $\dec_{a, A}(w)$, hence is distinct from $r$ by~(i), so $r$ does not occur in $G_{\mathrm{dec}}$. Since $\card{m}_{\false} = \card{G} = \card{G_{\mathrm{dec}}}$, \cref{lem:list-ops}(iv) yields $\mask_r(F) = m$ and $\rem_r(F) = G_{\mathrm{dec}}$. Thus $\addBan(A(s), S, \mask_r(F)) = \addBan(A(s), S, m) = B$ and $\card{\rem_r(F)} = \card{G}$, so applying $c_{a, s, A(s), B, \card{G}}$ to $(S, n_0, m)$ recovers $n$. Finally, by the inductive hypothesis applied to each entry $w$ of $G$, we have $(G_{\mathrm{dec}})_{\mathrm{enc}} = G$. Hence $\enc_{a, A}(\dec_{a, A}(v)) = (s, B, n, G) = v$.
+
+For~(iv), the formulas for $\br(\enc_{a, A}(u))$ and $\ban(\enc_{a, A}(u))$ are immediate from the definition of $\enc_{a, A}$. For the exception list, $\enc_{a, A}(v)$ occurs in $\exc(\enc_{a, A}(u)) = (\rem_r(\exc(u)))_{\mathrm{enc}}$ if and only if there is an entry $w$ of $\rem_r(\exc(u))$ with $\enc_{a, A}(w) = \enc_{a, A}(v)$. Since both $w$ and $v$ lie in $R \setminus \{r\}$, applying $\dec_{a, A}$ and using~(ii) shows that $\enc_{a, A}(w) = \enc_{a, A}(v)$ is equivalent to $w = v$. By \cref{lem:list-ops}(i), $v$ occurs in $\rem_r(\exc(u))$ if and only if $v$ occurs in $\exc(u)$.
+\end{proof}
+
+Now suppose $K$ is a topological space and $C = (C_i)_{i \in I}$ is a family of clopen subsets of $K$. For $a, s \in \{0, 1\}^I$ and $z \in K$, define
+\[
+  E_{a, s}(z) \;=\; \{i \in I : \Diff(s, a, i) \text{ and } z \in C_i\}.
+\]
+Because there is at most one $i \in I$ with $\Diff(s, a, i)$, the set $E_{a, s}(z)$ has cardinality at most $1$ and is therefore in $\fin{I}$. Write $E_a(z) : \{0, 1\}^I \to \fin{I}$ for the map $s \mapsto E_{a, s}(z)$.
+
+\begin{lemma}[Local Constancy]\label{lem:local-constancy}
+Assume that every $C_i$ ($i \in I$) is clopen in $K$. Fix $a \in \{0, 1\}^I$ and $z \in K$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $s \in \{0, 1\}^I$, there is an open neighbourhood $W$ of $z$ such that $E_{a, s}(w) = E_{a, s}(z)$ for all $w \in W$.
+  \item For every $u \in R$, there is an open neighbourhood $W$ of $z$ such that $\enc_{a, E_a(w)}(u) = \enc_{a, E_a(z)}(u)$ for all $w \in W$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), if no $i \in I$ satisfies $\Diff(s, a, i)$, then $E_{a, s}(w) = \emptyset = E_{a, s}(z)$ for all $w \in K$, and $W = K$ works. Otherwise, let $i$ be the unique index with $\Diff(s, a, i)$. If $z \in C_i$, take the open neighbourhood $W = C_i$: for all $w \in W$ we have $E_{a, s}(w) = \{i\} = E_{a, s}(z)$. If $z \notin C_i$, take the open neighbourhood $W = K \setminus C_i$: for all $w \in W$ we have $E_{a, s}(w) = \emptyset = E_{a, s}(z)$.
+
+For~(ii), we induct on the structural size of $u = (s, S, n, F) \in R$. If $u = \rootterm(a)$, then $\enc_{a, E_a(w)}(u) = \rootterm(a)$ is constant for all $w \in K$. Assume $u \neq \rootterm(a)$. By~(i), pick an open neighbourhood $W_0$ of $z$ on which $E_{a, s}(w) = E_{a, s}(z)$. For each entry $v$ in the finite list $\rem_{\rootterm(a)}(F)$, the inductive hypothesis gives an open neighbourhood $W_v$ of $z$ on which $\enc_{a, E_a(w)}(v) = \enc_{a, E_a(z)}(v)$. Setting
+\[
+  W \;=\; W_0 \cap \bigcap_{v \in \rem_{\rootterm(a)}(F)} W_v
+\]
+gives an open neighbourhood of $z$ (being a finite intersection of open neighbourhoods of $z$). For every $w \in W$, the definition of $\enc_{a, E_a(w)}(u)$ depends on $w$ only through $E_{a, s}(w)$ and the values $\enc_{a, E_a(w)}(v)$ for $v$ occurring in $\rem_{\rootterm(a)}(F)$, all of which agree with their values at $z$. Therefore $\enc_{a, E_a(w)}(u) = \enc_{a, E_a(z)}(u)$ for all $w \in W$.
+\end{proof}
+
+\section{Pointed Splitting Spaces and the Homogeneous Extension Theorem}\label{sec:extension}
+
+Let $(I, <)$ be a linearly ordered set, let $K$ be a topological space, and let $C = (C_i)_{i \in I}$ be a family of clopen subsets of $K$. We equip the power $K^R$ (where $R = R(I)$) with the product topology and consider the subspace $D(K, C) \subseteq K^R$ consisting of all points $d : R \to K$ satisfying:
+\begin{enumerate}[label=\textup{(V\arabic*)}]
+  \item For every $u \in R$ and every $i \in \ban(u)$, we have $d(u) \notin C_i$.
+  \item For all $u, v \in R$ and $i \in I$, if $\Diff(\br(u), \br(v), i)$, $v$ does not occur in $\exc(u)$, and $u$ does not occur in $\exc(v)$, then $d(u) \notin C_i$ or $d(v) \notin C_i$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:D-properties}
+Let $K$ be a topological space and $C = (C_i)_{i \in I}$ a family of clopen subsets of $K$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $D(K, C)$ is closed in $K^R$. In particular, if $K$ is compact Hausdorff and zero-dimensional, then so is $D(K, C)$.
+  \item If there is a point $p \in K$ with $p \notin C_i$ for all $i \in I$, then the constant map $u \mapsto p$ lies in $D(K, C)$, so $D(K, C)$ is nonempty.
+  \item If $(I, <)$ is well-ordered and $\{p\} = K \setminus \bigcup_{i \in I} C_i$, then for every $d \in D(K, C)$ there exists a branch $a \in \{0, 1\}^I$ such that $d(\rootterm(a)) = p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(i), each coordinate complement $F_{u, i} = \{d \in K^R : d(u) \notin C_i\}$ is closed in $K^R$ because $C_i$ is open in $K$ and evaluation at $u$ is continuous. The set $D(K, C)$ is the intersection of all $F_{u, i}$ with $i \in \ban(u)$ and all finite unions $F_{u, i} \cup F_{v, i}$ ranging over triples $(u, v, i)$ satisfying $\Diff(\br(u), \br(v), i)$, $v \notin \exc(u)$, and $u \notin \exc(v)$. Hence $D(K, C)$ is closed in $K^R$. If $K$ is compact Hausdorff and zero-dimensional, then so is $K^R$ (by Tychonoff's theorem and \cref{lem:zero-dim-basic}), and therefore so is its closed subspace $D(K, C)$.
+
+Part~(ii) holds immediately because the constant map $u \mapsto p$ avoids every $C_i$.
+
+For~(iii), given $d \in D(K, C)$, define $x : \{0, 1\}^I \to K$ by $x(s) = d(\rootterm(s))$. Since $\exc(\rootterm(s)) = []$ for every branch $s$, condition~(V2) ensures that whenever $\Diff(s, t, i)$, either $x(s) \notin C_i$ or $x(t) \notin C_i$. By \cref{lem:branch-hit}, there exists $a \in \{0, 1\}^I$ with $x(a) \notin C_i$ for all $i \in I$. Since $\{p\} = K \setminus \bigcup_{i \in I} C_i$, this forces $d(\rootterm(a)) = p$.
+\end{proof}
+
+\begin{proposition}[Splitting Homeomorphism]\label{prop:split-homeo}
+Let $K$ be a compact Hausdorff space, let $C = (C_i)_{i \in I}$ be a family of clopen subsets of $K$, and let $a \in \{0, 1\}^I$. Writing $r = \rootterm(a)$, the map $\Phi_a : K \times D(K, C) \to D(K, C)$ defined by
+\[
+  \Phi_a(z, d)(u) \;=\;
+  \begin{cases}
+    z & \text{if } u = r, \\
+    d\bigl(\enc_{a, E_a(z)}(u)\bigr) & \text{if } u \neq r
+  \end{cases}
+\]
+is well-defined and is a homeomorphism.
+\end{proposition}
+
+\begin{proof}
+Fix $(z, d) \in K \times D(K, C)$ and put $A = E_a(z)$ and $f = \Phi_a(z, d)$. We first check that $f \in D(K, C)$.
+
+To verify~(V1), let $u \in R$ and $i \in \ban(u)$. Since $\ban(r) = \emptyset$, we have $u \neq r$. By \cref{prop:reindex}(iv), $\ban(\enc_{a, A}(u)) = \addBan(A(\br(u)), \ban(u), \mask_r(\exc(u)))$, which always contains $\ban(u)$. Hence $i \in \ban(\enc_{a, A}(u))$, so $f(u) = d(\enc_{a, A}(u)) \notin C_i$ by~(V1) for $d$.
+
+To verify~(V2), let $u, v \in R$ and $i \in I$ satisfy $\Diff(\br(u), \br(v), i)$, $v \notin \exc(u)$, and $u \notin \exc(v)$.
+\begin{itemize}
+  \item Suppose $u = r$. Then $v \neq r$ (since $\br(u) \neq \br(v)$). If $z \notin C_i$, then $f(u) = z \notin C_i$. If $z \in C_i$, then $\Diff(\br(v), a, i)$ and $z \in C_i$ give $i \in E_{a, \br(v)}(z) = A(\br(v))$. Moreover, $r = u$ does not occur in $\exc(v)$, so $\true$ does not occur in $\mask_r(\exc(v))$ by \cref{lem:list-ops}(i). Hence by \cref{prop:reindex}(iv),
+  \[
+    i \;\in\; \ban(v) \cup A(\br(v)) \;=\; \ban(\enc_{a, A}(v)),
+  \]
+  and~(V1) for $d$ yields $f(v) = d(\enc_{a, A}(v)) \notin C_i$.
+  \item Suppose $v = r$. The symmetric argument shows $f(u) \notin C_i$ or $f(v) \notin C_i$.
+  \item Suppose $u \neq r$ and $v \neq r$. By \cref{prop:reindex}(iv), the pair $\enc_{a, A}(u), \enc_{a, A}(v)$ has the same branches as $u, v$ and neither occurs in the exception list of the other. Condition~(V2) for $d$ therefore gives $f(u) \notin C_i$ or $f(v) \notin C_i$.
+\end{itemize}
+Thus $\Phi_a$ maps $K \times D(K, C)$ into $D(K, C)$.
+
+Next define $\Psi_a : D(K, C) \to K \times D(K, C)$ by $\Psi_a(d) = (d(r), g_d)$, where for $z = d(r)$ and $A = E_a(z)$ we set
+\[
+  g_d(v) \;=\; d\bigl(\dec_{a, A}(v)\bigr) \qquad (v \in R).
+\]
+We verify that $g_d \in D(K, C)$. Write $v' = \dec_{a, A}(v) \neq r$ (\cref{prop:reindex}(i)). By \cref{prop:reindex}(iii) and~(iv),
+\[
+  \ban(v) \;=\; \ban(\enc_{a, A}(v')) \;=\; \addBan\bigl(A(\br(v')), \ban(v'), \mask_r(\exc(v'))\bigr).
+\]
+Let $i \in \ban(v)$. If $r$ occurs in $\exc(v')$, then $\true$ occurs in $\mask_r(\exc(v'))$, so $i \in \ban(v')$ and~(V1) for $d$ yields $g_d(v) = d(v') \notin C_i$. If $r$ does not occur in $\exc(v')$, then $i \in \ban(v') \cup A(\br(v'))$; if $i \in \ban(v')$ then $d(v') \notin C_i$ by~(V1) for $d$, whereas if $i \in A(\br(v'))$ then $\Diff(\br(v'), a, i)$ and $d(r) = z \in C_i$, while $r \notin \exc(v')$ and $v' \notin \exc(r) = []$, so~(V2) for $d$ applied to $(v', r)$ forces $g_d(v) = d(v') \notin C_i$. For~(V2) of $g_d$, if $u, v \in R$ satisfy $\Diff(\br(u), \br(v), i)$, $v \notin \exc(u)$, and $u \notin \exc(v)$, let $u' = \dec_{a, A}(u)$ and $v' = \dec_{a, A}(v)$. By \cref{prop:reindex}(i), (iii), and~(iv), we have $\br(u') = \br(u)$, $\br(v') = \br(v)$, $v' \notin \exc(u')$, and $u' \notin \exc(v')$. Condition~(V2) for $d$ yields $g_d(u) = d(u') \notin C_i$ or $g_d(v) = d(v') \notin C_i$. Hence $\Psi_a$ is well-defined.
+
+The maps $\Phi_a$ and $\Psi_a$ are mutual inverses:
+\begin{itemize}
+  \item For $(z, d) \in K \times D(K, C)$, we have $\Phi_a(z, d)(r) = z$, and for every $v \in R$, since $\dec_{a, E_a(z)}(v) \neq r$,
+  \[
+    g_{\Phi_a(z, d)}(v) \;=\; \Phi_a(z, d)\bigl(\dec_{a, E_a(z)}(v)\bigr) \;=\; d\bigl(\enc_{a, E_a(z)}(\dec_{a, E_a(z)}(v))\bigr) \;=\; d(v)
+  \]
+  by \cref{prop:reindex}(iii).
+  \item For $d \in D(K, C)$, we have $\Phi_a(\Psi_a(d))(r) = d(r)$, and for every $u \in R \setminus \{r\}$, putting $z = d(r)$,
+  \[
+    \Phi_a(\Psi_a(d))(u) \;=\; g_d\bigl(\enc_{a, E_a(z)}(u)\bigr) \;=\; d\bigl(\dec_{a, E_a(z)}(\enc_{a, E_a(z)}(u))\bigr) \;=\; d(u)
+  \]
+  by \cref{prop:reindex}(ii).
+\end{itemize}
+
+To show that $\Phi_a$ is continuous, it suffices to verify continuity of each coordinate map $(z, d) \mapsto \Phi_a(z, d)(u)$ for $u \in R$. For $u = r$, this is the first projection $(z, d) \mapsto z$, which is continuous. For $u \neq r$, fix $(z_0, d_0) \in K \times D(K, C)$. By \cref{lem:local-constancy}(ii), there is an open neighbourhood $W$ of $z_0$ in $K$ such that $\enc_{a, E_a(z)}(u) = \enc_{a, E_a(z_0)}(u)$ for all $z \in W$. On the open neighbourhood $W \times D(K, C)$ of $(z_0, d_0)$, the coordinate map coincides with $(z, d) \mapsto d(\enc_{a, E_a(z_0)}(u))$, which is continuous. Thus $\Phi_a$ is continuous.
+
+Finally, $K \times D(K, C)$ is compact and $D(K, C)$ is Hausdorff (by \cref{lem:D-properties}(i)). A continuous bijection from a compact space to a Hausdorff space is a homeomorphism, so $\Phi_a$ is a homeomorphism.
+\end{proof}
+
+\begin{corollary}[Pointed Splitting]\label{cor:pointed-split}
+Let $X$ be a nonempty zero-dimensional compact Hausdorff space and let $p \in X$. Then there exists a nonempty zero-dimensional compact Hausdorff space $D(X, p)$ such that for every $d \in D(X, p)$, there is a homeomorphism $e : D(X, p) \to X \times D(X, p)$ satisfying $\pi_1(e(d)) = p$.
+\end{corollary}
+
+\begin{proof}
+Let $I$ be the set of all clopen subsets of $X$ that do not contain $p$, equipped with a well-ordering by the well-ordering theorem, and set $C_U = U$ for each $U \in I$. Then $p \notin C_U$ for every $U \in I$. Conversely, if $x \in X$ satisfies $x \neq p$, then $X \setminus \{p\}$ is an open neighbourhood of $x$ (as $X$ is Hausdorff); by zero-dimensionality, there is a clopen subset $U$ with $x \in U \subseteq X \setminus \{p\}$, so $U \in I$ and $x \in C_U$. Hence $\{p\} = X \setminus \bigcup_{U \in I} C_U$.
+
+Set $D(X, p) = D(X, C)$. By \cref{lem:D-properties}(i) and~(ii), $D(X, p)$ is nonempty, compact Hausdorff, and zero-dimensional. Given any $d \in D(X, p)$, \cref{lem:D-properties}(iii) provides a branch $a \in \{0, 1\}^I$ with $d(\rootterm(a)) = p$. By \cref{prop:split-homeo}, $\Phi_a : X \times D(X, p) \to D(X, p)$ is a homeomorphism with $\Phi_a(x, d')(\rootterm(a)) = x$. Setting $e = \Phi_a^{-1}$ gives $\pi_1(e(d)) = (\Phi_a(e(d)))(\rootterm(a)) = d(\rootterm(a)) = p$.
+\end{proof}
+
+We are now ready to prove the main theorem. Throughout, for any topological space $K$ and any set $S$, the function space $K^S$ carries the product topology (the topology of pointwise convergence).
+
+\begin{lemma}[Sequence Absorption]\label{lem:absorb-seq}
+Let $K$ be a topological space and let $y : \N \to K$ be any sequence. Define $\mu_K \in (K^K)^\N$ by $\mu_K(m)(p) = p$ for all $m \in \N$ and $p \in K$. Then there exists a homeomorphism
+\[
+  \alpha_y : (K^K)^\N \times K^\N \;\xrightarrow{\;\sim\;}\; (K^K)^\N
+\]
+such that $\alpha_y(\mu_K, y) = \mu_K$.
+\end{lemma}
+
+\begin{proof}
+For each $p \in K$, the set $S_p = \{m \in \N : y(m) = p\}$ is countable, so the disjoint union $\N \sqcup S_p$ is countably infinite. Fix a bijection $\sigma_p : \N \xrightarrow{\sim} \N \sqcup S_p$ (writing elements of $\N \sqcup S_p$ as $(0, k)$ with $k \in \N$ and $(1, m)$ with $m \in S_p$). Define $\alpha_y : (K^K)^\N \times K^\N \to (K^K)^\N$ by
+\[
+  \alpha_y(t, z)(m)(p) \;=\;
+  \begin{cases}
+    t(k)(p) & \text{if } \sigma_p(m) = (0, k), \\
+    z(k)    & \text{if } \sigma_p(m) = (1, k).
+  \end{cases}
+\]
+Define $\beta_y : (K^K)^\N \to (K^K)^\N \times K^\N$ by $\beta_y(u) = (t_u, z_u)$, where
+\[
+  t_u(k)(p) \;=\; u\bigl(\sigma_p^{-1}(0, k)\bigr)(p)
+  \qquad \text{and} \qquad
+  z_u(k) \;=\; u\bigl(\sigma_{y(k)}^{-1}(1, k)\bigr)(y(k)).
+\]
+Let us verify that $\alpha_y$ and $\beta_y$ are mutual inverses. Given $(t, z)$, for all $k \in \N$ and $p \in K$, setting $m = \sigma_p^{-1}(0, k)$ gives $\alpha_y(t, z)(m)(p) = t(k)(p)$, and setting $m = \sigma_{y(k)}^{-1}(1, k)$ gives $\alpha_y(t, z)(m)(y(k)) = z(k)$; hence $\beta_y(\alpha_y(t, z)) = (t, z)$. Conversely, given $u \in (K^K)^\N$, $m \in \N$, and $p \in K$: if $\sigma_p(m) = (0, k)$, then $\alpha_y(\beta_y(u))(m)(p) = t_u(k)(p) = u(\sigma_p^{-1}(0, k))(p) = u(m)(p)$; if $\sigma_p(m) = (1, k)$, then $k \in S_p$ so $y(k) = p$, and therefore
+\[
+  \alpha_y(\beta_y(u))(m)(p) \;=\; z_u(k) \;=\; u\bigl(\sigma_{y(k)}^{-1}(1, k)\bigr)(y(k)) \;=\; u\bigl(\sigma_p^{-1}(1, k)\bigr)(p) \;=\; u(m)(p).
+\]
+Thus $\alpha_y(\beta_y(u)) = u$.
+
+Both $\alpha_y$ and $\beta_y$ are continuous in the product topology: for every fixed $(m, p)$, the value $\sigma_p(m)$ is fixed, so $(t, z) \mapsto \alpha_y(t, z)(m)(p)$ is a single coordinate projection (either $(t, z) \mapsto t(k)(p)$ or $(t, z) \mapsto z(k)$); similarly, for every fixed $(k, p)$, the maps $u \mapsto t_u(k)(p)$ and $u \mapsto z_u(k)$ are single coordinate projections. Finally, for every $m \in \N$ and $p \in K$, if $\sigma_p(m) = (0, k)$ then $\alpha_y(\mu_K, y)(m)(p) = \mu_K(k)(p) = p$, and if $\sigma_p(m) = (1, k)$ then $k \in S_p$ so $\alpha_y(\mu_K, y)(m)(p) = y(k) = p$. Hence $\alpha_y(\mu_K, y) = \mu_K$.
+\end{proof}
+
+\begin{theorem}[Homogeneous Compact Extension]\label{thm:homogeneous-factor}
+For every nonempty zero-dimensional compact Hausdorff space $X$, there exists a nonempty zero-dimensional compact Hausdorff space $Y$ such that $X \times Y$ is homogeneous.
+\end{theorem}
+
+\begin{proof}
+Define a sequence $(L_n)_{n \in \N}$ of nonempty zero-dimensional compact Hausdorff spaces recursively by
+\[
+  L_0 = X, \qquad L_{n+1} = \prod_{p \in L_n} D(L_n, p),
+\]
+where each $D(L_n, p)$ is given by \cref{cor:pointed-split}. By Tychonoff's theorem and \cref{lem:zero-dim-basic}, each $L_n$ is indeed nonempty, compact Hausdorff, and zero-dimensional. Define
+\[
+  H \;=\; \prod_{n \in \N} L_n^\N
+  \qquad \text{and} \qquad
+  M \;=\; \prod_{n \in \N} \bigl(L_n^{L_n}\bigr)^\N,
+\]
+both equipped with the product topology (so $H$ is nonempty, compact Hausdorff, and zero-dimensional). Let $\mu \in M$ be the distinguished point defined by $\mu(n)(m)(p) = p$ for all $n, m \in \N$ and $p \in L_n$.
+
+We first prove that for every $x \in H$, there exists a homeomorphism $\theta_x : H \to M$ with $\theta_x(x) = \mu$. Write $T = \prod_{n \in \N} L_{n+1}^\N$, so separating the $n = 0$ factor gives a canonical homeomorphism $H \cong L_0^\N \times T$. For each $n, m \in \N$ and $p \in L_n$, apply \cref{cor:pointed-split} to the coordinate $x(n+1)(m)(p) \in D(L_n, p)$ to obtain a homeomorphism
+\[
+  f_{n, m, p} : D(L_n, p) \;\xrightarrow{\;\sim\;}\; L_n \times D(L_n, p)
+\]
+such that $\pi_1(f_{n, m, p}(x(n+1)(m)(p))) = p$. Taking the product of these homeomorphisms over all $n, m \in \N$ and $p \in L_n$ and distributing products over binary products gives a homeomorphism
+\[
+  g_x : T = \prod_{n \in \N} \Bigl(\prod_{p \in L_n} D(L_n, p)\Bigr)^\N
+  \;\xrightarrow{\;\sim\;}\;
+  \Bigl(\prod_{n \in \N} \bigl(L_n^{L_n}\bigr)^\N\Bigr) \times \Bigl(\prod_{n \in \N} L_{n+1}^\N\Bigr)
+  \;=\; M \times T
+\]
+whose first component sends the tail $(x(n+1))_{n \in \N}$ to $\mu$. Combining this with $H \cong L_0^\N \times T$ via
+\[
+  H \;\xrightarrow{\;\sim\;}\; L_0^\N \times T
+  \;\xrightarrow{\;\id \times g_x\;}\; L_0^\N \times (M \times T)
+  \;\xrightarrow{\;\sim\;}\; M \times (L_0^\N \times T)
+  \;\xrightarrow{\;\sim\;}\; M \times H
+\]
+yields a homeomorphism $s_x : H \to M \times H$ satisfying $\pi_1(s_x(x)) = \mu$. Put $y = \pi_2(s_x(x)) \in H$, so $s_x(x) = (\mu, y)$. Distributing the product over $n \in \N$ and applying \cref{lem:absorb-seq} to $y(n) \in L_n^\N$ on each level $n$ produces a homeomorphism
+\[
+  A_y : M \times H \;\cong\; \prod_{n \in \N} \Bigl(\bigl(L_n^{L_n}\bigr)^\N \times L_n^\N\Bigr)
+  \;\xrightarrow{\;\prod_n \alpha_{y(n)}\;}\; \prod_{n \in \N} \bigl(L_n^{L_n}\bigr)^\N \;=\; M
+\]
+satisfying $A_y(\mu, y) = \mu$. Then $\theta_x = A_y \circ s_x : H \to M$ is a homeomorphism with $\theta_x(x) = \mu$.
+
+It follows immediately that $H$ is homogeneous: given any $x, x' \in H$, the homeomorphism $\theta_{x'}^{-1} \circ \theta_x : H \to H$ sends $x$ to $x'$. Finally, shifting the initial level gives a homeomorphism
+\[
+  X \times H \;\cong\; X \times \bigl(L_0^\N \times T\bigr) \;\cong\; \bigl(X \times X^\N\bigr) \times T \;\cong\; X^\N \times T \;\cong\; H,
+\]
+using the standard homeomorphism $X \times X^\N \cong X^\N$ given by $(x_0, (x_1, x_2, \dots)) \mapsto (x_0, x_1, x_2, \dots)$. Therefore $X \times H$ is homogeneous, and taking $Y = H$ proves the theorem.
+\end{proof}
+
+\section{The Compact-Open Coset-Space Criterion}\label{sec:cosets}
+
+We now recall and prove the self-contained criterion identifying certain homogeneous compacta as coset spaces of their homeomorphism groups (compare Ford~\cite{Ford1954} and Arhangel'skii and Tkachenko~\cite{ArhangelskiiTkachenko2008}), and apply it to all zero-dimensional homogeneous compacta.
+
+\begin{theorem}\label{thm:homeo-coset}
+Let $X$ be a compact Hausdorff homogeneous space. Suppose there exists a point $x_0 \in X$ such that for every open neighbourhood $E \subseteq X \times X$ of the diagonal $\Delta_X = \{(x, x) : x \in X\}$, there is a neighbourhood $V$ of $x_0$ in $X$ such that for every $y \in V$, there exists a homeomorphism $h : X \to X$ with $h(x_0) = y$ and $(x, h(x)) \in E$ for all $x \in X$. Then $X$ is a compact coset space.
+\end{theorem}
+
+\begin{proof}
+Let $C(X, X)$ be the space of continuous self-maps of $X$ with the compact-open topology, generated by the subbasic open sets $W(K, U) = \{f \in C(X, X) : f(K) \subseteq U\}$ for compact $K \subseteq X$ and open $U \subseteq X$. Equip the group $G = \Homeo(X)$ (under composition, with identity $\id_X$) with the subspace topology induced by the inclusion $\iota : G \hookrightarrow C(X, X)$.
+
+\emph{Step 1: $G$ is a Hausdorff topological group.} To see that composition $C(X, X) \times C(X, X) \to C(X, X)$ is continuous, suppose $g(f(K)) \subseteq U$ with $K \subseteq X$ compact and $U \subseteq X$ open. Then $f(K)$ is a compact subset of the open set $g^{-1}(U)$. Since $X$ is compact Hausdorff, it is regular, so each point of $f(K)$ has an open neighbourhood whose closure lies in $g^{-1}(U)$. By compactness, finitely many such neighbourhoods $V_1, \dots, V_r$ cover $f(K)$. Set $V = \bigcup_{j=1}^r V_j$ and $L = \cl{V} = \bigcup_{j=1}^r \cl{V_j}$. Then $V$ is open, $L$ is closed in $X$ (hence compact), and $f(K) \subseteq V \subseteq L \subseteq g^{-1}(U)$. For all $(g', f') \in W(L, U) \times W(K, V)$, we have $g'(f'(K)) \subseteq g'(V) \subseteq g'(L) \subseteq U$. Thus multiplication on $G$ is continuous.
+
+For inversion $h \mapsto h^{-1}$ on $G$, let $W(K, U)$ be a subbasic open neighbourhood of $h^{-1}$, so $K \subseteq X$ is compact, $U \subseteq X$ is open, and $h^{-1}(K) \subseteq U$. Because $X$ is compact Hausdorff, $X \setminus U$ is compact and $X \setminus K$ is open. For every $x \in X \setminus U$, we cannot have $h(x) \in K$ (otherwise $x = h^{-1}(h(x)) \in U$), so $h \in W(X \setminus U, X \setminus K)$. Moreover, if $g \in G \cap W(X \setminus U, X \setminus K)$, then for every $x \in K$ we cannot have $g^{-1}(x) \in X \setminus U$ (otherwise $x = g(g^{-1}(x)) \in X \setminus K$), so $g^{-1}(x) \in U$; hence $g^{-1} \in W(K, U)$. Thus inversion is continuous, and $G$ is a topological group.
+
+For each $x \in X$, evaluation $\operatorname{ev}_x : G \to X$, $h \mapsto h(x)$, is continuous because $\operatorname{ev}_x^{-1}(U) = G \cap W(\{x\}, U)$ for every open $U \subseteq X$. To see that $G$ is Hausdorff, take distinct $g, h \in G$ and choose $x \in X$ with $g(x) \neq h(x)$; separating $g(x)$ and $h(x)$ by disjoint open sets $U, V \subseteq X$ yields disjoint open neighbourhoods $\operatorname{ev}_x^{-1}(U)$ and $\operatorname{ev}_x^{-1}(V)$ of $g$ and $h$.
+
+\emph{Step 2: Diagonal neighbourhoods.} We claim that for every neighbourhood $N$ of $\id_X$ in $G$, there exists an open neighbourhood $E \subseteq X \times X$ of $\Delta_X$ such that every $h \in G$ satisfying $(x, h(x)) \in E$ for all $x \in X$ belongs to $N$.
+
+Indeed, by definition of the subspace and compact-open topologies, $N$ contains a finite intersection $G \cap \bigcap_{j=1}^r W(K_j, U_j)$ with each $K_j$ compact, each $U_j$ open, and $K_j \subseteq U_j$. (If $r = 0$, take $E = X \times X$.) For each $j$, since $K_j$ is closed in Hausdorff $X$, the set
+\[
+  E_j \;=\; \bigl((X \setminus K_j) \times X\bigr) \cup (X \times U_j)
+\]
+is open in $X \times X$ and contains $\Delta_X$ (for $x \in K_j$ we have $x \in U_j$, and for $x \notin K_j$ we have $(x, x) \in (X \setminus K_j) \times X$). Set $E = \bigcap_{j=1}^r E_j$. Then $E$ is open in $X \times X$ and contains $\Delta_X$. If $h \in G$ satisfies $(x, h(x)) \in E$ for all $x \in X$, then for each $j$ and each $x \in K_j$ we have $(x, h(x)) \in E_j$ with $x \notin X \setminus K_j$, forcing $h(x) \in U_j$. Hence $h \in G \cap \bigcap_{j=1}^r W(K_j, U_j) \subseteq N$.
+
+\emph{Step 3: Quotient map.} Fix $x_0 \in X$ as in the hypothesis, and define $H = \{h \in G : h(x_0) = x_0\}$ and $q = \operatorname{ev}_{x_0} : G \to X$. Then $H$ is a subgroup of $G$ and is closed in $G$ as $H = \operatorname{ev}_{x_0}^{-1}(\{x_0\})$ with $\{x_0\}$ closed in Hausdorff $X$. The map $q$ is continuous, surjective by homogeneity of $X$, and satisfies
+\[
+  q(g_1) = q(g_2) \iff g_1(x_0) = g_2(x_0) \iff g_1^{-1}(g_2(x_0)) = x_0 \iff g_1^{-1} g_2 \in H.
+\]
+It remains to show that $q$ is an open map (and hence a quotient map). Let $g \in G$ and let $N$ be a neighbourhood of $g$ in $G$. Since left translation by $g$ is continuous, $M = \{h \in G : gh \in N\}$ is a neighbourhood of $\id_X$ in $G$. By Step~2, choose an open neighbourhood $E \subseteq X \times X$ of $\Delta_X$ such that every $h \in G$ with $(x, h(x)) \in E$ for all $x \in X$ belongs to $M$. By hypothesis, there is a neighbourhood $V$ of $x_0$ in $X$ such that every $y \in V$ equals $h(x_0)$ for some $h \in G$ satisfying $(x, h(x)) \in E$ for all $x \in X$. Then $g(V)$ is a neighbourhood of $g(x_0) = q(g)$ in $X$ (as $g$ is a homeomorphism). For any $z \in g(V)$, writing $y = g^{-1}(z) \in V$ produces $h \in M$ with $h(x_0) = y$, so $gh \in N$ and $q(gh) = g(h(x_0)) = g(y) = z$. Thus $g(V) \subseteq q(N)$, showing that $q$ is open. Hence $X$ is a compact coset space.
+\end{proof}
+
+\begin{lemma}[Clopen Swap]\label{lem:local-swap}
+Let $X$ be a zero-dimensional homogeneous Hausdorff space, let $U \subseteq X$ be open, and let $x, y \in U$. Then there exists a homeomorphism $e : X \to X$ such that $e(x) = y$ and $e(z) = z$ for all $z \in X \setminus U$.
+\end{lemma}
+
+\begin{proof}
+If $x = y$, take $e = \id_X$. Otherwise, since $X$ is Hausdorff, choose disjoint open sets $V, W \subseteq X$ with $x \in V$ and $y \in W$. By homogeneity, pick a homeomorphism $f : X \to X$ with $f(x) = y$. Then $(U \cap V) \cap f^{-1}(U \cap W)$ is an open neighbourhood of $x$. By zero-dimensionality, choose a clopen subset $A \subseteq X$ with
+\[
+  x \;\in\; A \;\subseteq\; (U \cap V) \cap f^{-1}(U \cap W).
+\]
+Set $B = f(A)$. Since $f$ is a homeomorphism, $B$ is clopen, and $B \subseteq U \cap W \subseteq U$. Moreover, $A$ and $B$ are disjoint because $A \subseteq V$, $B \subseteq W$, and $V \cap W = \emptyset$. Define $e : X \to X$ by
+\[
+  e(z) \;=\;
+  \begin{cases}
+    f(z)      & \text{if } z \in A, \\
+    f^{-1}(z) & \text{if } z \in B, \\
+    z         & \text{if } z \notin A \cup B.
+  \end{cases}
+\]
+Because $A$, $B$, and $X \setminus (A \cup B)$ form a partition of $X$ into three clopen sets, $e$ is continuous. Furthermore, $e$ maps $A$ to $B$ via $f$, maps $B$ to $A$ via $f^{-1}$, and fixes $X \setminus (A \cup B)$ pointwise, so $e \circ e = \id_X$. Thus $e$ is a homeomorphism. Since $x \in A$, we have $e(x) = f(x) = y$, and since $A \cup B \subseteq U$, we have $e(z) = z$ for all $z \notin U$.
+\end{proof}
+
+\begin{corollary}\label{cor:zd-coset}
+Every nonempty zero-dimensional homogeneous compact Hausdorff space is a compact coset space.
+\end{corollary}
+
+\begin{proof}
+Let $X$ be such a space and fix $x_0 \in X$. Let $E \subseteq X \times X$ be an open neighbourhood of $\Delta_X$. In particular, $(x_0, x_0) \in E$, so there exist open sets $V, W \subseteq X$ with $(x_0, x_0) \in V \times W \subseteq E$. Put $U = V \cap W$, an open neighbourhood of $x_0$. Given any $y \in U$, \cref{lem:local-swap} provides a homeomorphism $e : X \to X$ with $e(x_0) = y$ and $e(z) = z$ for all $z \notin U$. For any $z \in X$: if $z \notin U$, then $(z, e(z)) = (z, z) \in E$; if $z \in U$, then we must also have $e(z) \in U$ (otherwise $e(e(z)) = e(z)$, forcing $e(z) = z \in U$ by injectivity), and hence $(z, e(z)) \in U \times U \subseteq V \times W \subseteq E$. Applying \cref{thm:homeo-coset} concludes the proof.
+\end{proof}
+
+\section{Resolutions of Nineteen Open Problems}\label{sec:applications}
+
+We group the nineteen resolved open problems into four thematic subsections.
+
+\subsection{Zero-dimensional factors, retracts, and continuous images}
+
+\begin{corollary}[\TbeOp{0400}, \TbeOp{0778}]\label{cor:op0400-0778}
+Let $X$ be a nonempty zero-dimensional compact Hausdorff space.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item \textup{(Kunen~\cite[Ch.~16, \S1, p.~265]{Kunen1990}; \TbeOp{0400}.)} There exists a nonempty zero-dimensional compact Hausdorff space $Y$ such that $X \times Y$ is homogeneous. In particular, $X$ belongs to Kunen's Class~2.
+  \item \textup{(van Mill~\cite[Ch.~21, p.~192]{vanMill2007}; Kunen~\cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{0778}.)} $X$ embeds as a retract of a homogeneous compact Hausdorff space.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(i) is \cref{thm:homogeneous-factor}. For~(ii), let $Y$ be given by~(i) and fix any $y_0 \in Y$. The map $i : X \to X \times Y$ defined by $i(x) = (x, y_0)$ is a topological embedding, the projection $\pi_1 : X \times Y \to X$ is continuous, and $\pi_1 \circ i = \id_X$. Hence $X$ embeds as a retract of the homogeneous compact Hausdorff space $X \times Y$.
+\end{proof}
+
+\begin{theorem}[\TbeOp{0072}, \TbeOp{0605}, \TbeOp{1023}]\label{thm:zd-image}
+Every nonempty compact Hausdorff space $X$ is a continuous image of a nonempty zero-dimensional homogeneous compact Hausdorff space. In particular:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item Every nonempty compact Hausdorff space is a continuous image of a homogeneous compact Hausdorff space \textup{(Arhangel'skii and Kunen~\cite[Ch.~21, Problem~4, p.~192]{vanMill2007}, \cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{0072})}.
+  \item Every nonempty compact Hausdorff space with cellularity $c(X) \le \cont$ is a continuous image of a homogeneous compact Hausdorff space \textup{(Arhangel'skii~\cite[Problem~6.6, p.~99]{Arhangelskii2017}; \TbeOp{0605})}.
+  \item Every nonempty homogeneous compact Hausdorff space is a continuous image of a zero-dimensional homogeneous compact Hausdorff space \textup{(Arhangel'skii~\cite[Problem~6.14, p.~100]{Arhangelskii2017}; \TbeOp{1023})}.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $D$ be the underlying set of $X$ endowed with the discrete topology. As recalled in \cref{sec:prelim}, the ultrafilter space $\beta D$ is nonempty, zero-dimensional, compact, and Hausdorff, and the identity map $\id_X : D \to X$ extends to a continuous map $r : \beta D \to X$ satisfying $r(\dot{x}) = x$ for every $x \in X$ (so $r$ is surjective). By \cref{thm:homogeneous-factor}, there exists a nonempty zero-dimensional compact Hausdorff space $Y$ such that $Z = \beta D \times Y$ is homogeneous. By \cref{lem:zero-dim-basic} and Tychonoff's theorem, $Z$ is nonempty, zero-dimensional, compact, and Hausdorff. Fix any $y_0 \in Y$; the composition $r \circ \pi_1 : Z \to X$ is continuous and surjective (since $(r \circ \pi_1)(\dot{x}, y_0) = r(\dot{x}) = x$ for all $x \in X$). Statements~(i)--(iii) are immediate special cases.
+\end{proof}
+
+\subsection{Ultrafilter spaces, \texorpdfstring{$\beta\mathbb{N}$}{beta N}, and \texorpdfstring{$\mathbb{N}^*$}{N*}}
+
+\begin{lemma}\label{lem:beta-ext-disc}
+For every discrete space $D$, the ultrafilter space $\beta D$ is extremally disconnected, and hence an $F$-space.
+\end{lemma}
+
+\begin{proof}
+Let $U \subseteq \beta D$ be open and set $A = \{d \in D : \dot{d} \in U\}$. We claim that $\cl{U} = \widehat{A}$. First, if $u \in U$, then $u$ belongs to some basic open set $\widehat{B} \subseteq U$. For every $d \in B$ we have $\dot{d} \in \widehat{B} \subseteq U$, so $B \subseteq A$; since $B \in u$ and $u$ is a filter, $A \in u$, i.e.\ $u \in \widehat{A}$. Because $\widehat{A}$ is closed, this yields $\cl{U} \subseteq \widehat{A}$. Conversely, let $u \in \widehat{A}$ and let $\widehat{B}$ be any basic open neighbourhood of $u$. Then $A \in u$ and $B \in u$, so $A \cap B \neq \emptyset$. Picking $d \in A \cap B$ gives $\dot{d} \in U \cap \widehat{B}$, showing $u \in \cl{U}$. Thus $\cl{U} = \widehat{A}$, which is open in $\beta D$. Hence $\beta D$ is extremally disconnected.
+
+To verify that any extremally disconnected space $Z$ is an $F$-space, let $f, g : Z \to \R$ be continuous with disjoint cozero sets $U = \{z \in Z : f(z) \neq 0\}$ and $V = \{z \in Z : g(z) \neq 0\}$. Both $U$ and $V$ are open in $Z$. If $z \in \cl{U} \cap V$, then $V$ is an open neighbourhood of $z \in \cl{U}$, so $V \cap U \neq \emptyset$, a contradiction. Thus $\cl{U} \cap V = \emptyset$. By extremal disconnectedness, $\cl{U}$ is an open set disjoint from $V$, so no point of $\cl{U}$ lies in $\cl{V}$; hence $\cl{U} \cap \cl{V} = \emptyset$.
+\end{proof}
+
+\begin{corollary}[\TbeOp{0195}, \TbeOp{0274}, \TbeOp{0282}, \TbeOp{0283}, \TbeOp{0582}, \TbeOp{0604}, \TbeOp{1335}]\label{cor:beta-consequences}
+The spaces $\betaN$ and $\Nstar$ satisfy the following:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item There exists a nonempty zero-dimensional compact Hausdorff space $Y$ such that $\betaN \times Y$ is homogeneous \textup{(Arhangel'skii~\cite[Problem~5, p.~3]{Arhangelskii2010}; \TbeOp{0282})}.
+  \item There exists a nonempty zero-dimensional compact Hausdorff space $Y$ such that $\Nstar \times Y$ is homogeneous \textup{(Arhangel'skii~\cite[Problem~6, p.~3]{Arhangelskii2010}, Arhangel'skii and van Mill~\cite[Ch.~1, Problem~4.5, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0283})}.
+  \item There exists a homogeneous compact Hausdorff space mapping continuously onto $\betaN$, refuting van Douwen's conjecture \textup{(\cite[Contributed Problems C3, p.~14]{Pearl2003}; \TbeOp{0195})}.
+  \item There exists a homogeneous compact Hausdorff space mapping continuously onto $\Nstar$, refuting the conjecture of Hart and van Mill \textup{(\cite[Section~6, Question~40, p.~13]{HartvanMill2025}; \TbeOp{0274})}.
+  \item There exist an infinite extremally disconnected compact Hausdorff space $X$ and a nonempty compact Hausdorff space $Y$ such that $X \times Y$ is homogeneous \textup{(Arhangel'skii~\cite[Problem~4, p.~2]{Arhangelskii2010}, Arhangel'skii and van Mill~\cite[Ch.~1, Problem~4.3, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0604})}.
+  \item There exist an infinite compact Hausdorff $F$-space $X$ and a nonempty compact Hausdorff space $Y$ such that $X \times Y$ is homogeneous \textup{(Kunen~\cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{1335})}.
+  \item There exists an infinite compact Hausdorff $F$-space embedding as a retract of a homogeneous compact Hausdorff space \textup{(Kunen~\cite[Ch.~16, p.~265]{Kunen1990}; \TbeOp{0582})}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Both $\betaN$ and $\Nstar$ are nonempty, zero-dimensional, compact, and Hausdorff (and $\betaN$ is homeomorphic to the Stone--\v{C}ech compactification of $\N$ by the universal property). Applying \cref{thm:homogeneous-factor} gives~(i) and~(ii). Taking the first projections $\pi_1 : \betaN \times Y \to \betaN$ and $\pi_1 : \Nstar \times Y \to \Nstar$ (which are continuous and surjective since $Y$ is nonempty) gives~(iii) and~(iv). Since $n \mapsto \dot{n}$ is injective, $\betaN$ is infinite; by \cref{lem:beta-ext-disc}, $\betaN$ is extremally disconnected and an $F$-space. Thus $X = \betaN$ together with~(i) yields~(v) and~(vi), and together with \cref{cor:op0400-0778}(ii) yields~(vii).
+\end{proof}
+
+\begin{corollary}[\TbeOp{1355}]\label{cor:op1355}
+There exist compact Hausdorff spaces $H$ and $Y$ with $H$ homogeneous, $\card{Y} > 2^{\piw(Y)}$, and a continuous surjection $f : H \to Y$. This refutes van Douwen's general nonhomogeneity conjecture for compact preimages \textup{(\cite[Arhangel'skii Survey, \S1.7, p.~125]{Pearl2003}; \TbeOp{1355})}.
+\end{corollary}
+
+\begin{proof}
+Take $Y = \betaN$. For each $n \in \N$, the singleton $\{\dot{n}\} = \widehat{\{n\}}$ is a nonempty open subset of $\betaN$ (since $\{n\} \in u$ forces $u = \dot{n}$). Because $\{\dot{n} : n \in \N\}$ is dense in $\betaN$, every nonempty open subset of $\betaN$ contains $\{\dot{n}\}$ for some $n \in \N$. Thus $\mathcal{P} = \{\{\dot{n}\} : n \in \N\}$ is a countable $\pi$-base for $\betaN$, so $\piw(\betaN) \le \aleph_0$.
+
+On the other hand, $\card{\betaN} \ge 2^{\cont}$: let $S = \{(F, \mathcal{A}) : F \in \fin{\N},\; \mathcal{A} \subseteq \mathcal{P}(F)\}$, which is countably infinite (it contains the distinct elements $(\{n\}, \emptyset)$ for $n \in \N$, and is a countable union of finite sets over $F \in \fin{\N}$), and for each $A \subseteq \N$ define $I_A = \{(F, \mathcal{A}) \in S : A \cap F \in \mathcal{A}\}$. This family is independent: given distinct subsets $A_1, \dots, A_r \subseteq \N$ and signs $\varepsilon_1, \dots, \varepsilon_r \in \{0, 1\}$, choose a finite set $F \subseteq \N$ such that the intersections $A_j \cap F$ are pairwise distinct, and set $\mathcal{A} = \{A_j \cap F : \varepsilon_j = 1\}$. Then $(F, \mathcal{A}) \in S$ belongs to $I_{A_j}$ if and only if $\varepsilon_j = 1$. Consequently, for each function $\varepsilon : \mathcal{P}(\N) \to \{0, 1\}$, the family $\{I_A^{\varepsilon(A)} : A \subseteq \N\}$ (where $I_A^1 = I_A$ and $I_A^0 = S \setminus I_A$) has the finite intersection property and extends to an ultrafilter $u_\varepsilon$ on $S$. Distinct functions $\varepsilon, \varepsilon'$ yield distinct ultrafilters (disagreeing on $I_A$ whenever $\varepsilon(A) \neq \varepsilon'(A)$). Since $S$ is countable, identifying $S$ with $\N$ gives $\card{\betaN} = \card{\beta S} \ge 2^{\card{\mathcal{P}(\N)}} = 2^{\cont}$.
+
+By Cantor's theorem,
+\[
+  2^{\piw(\betaN)} \;\le\; 2^{\aleph_0} \;=\; \cont \;<\; 2^{\cont} \;\le\; \card{\betaN}.
+\]
+By \cref{cor:beta-consequences}(iii), there exists a homogeneous compact Hausdorff space $H$ admitting a continuous surjection $f : H \to \betaN$.
+\end{proof}
+
+\subsection{Ordinal and one-point compactifications}
+
+\begin{corollary}[\TbeOp{0408}, \TbeOp{0410}]\label{cor:omega1}
+For the compact ordinal interval $\omega_1 + 1 = [0, \omega_1]$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item There exists a nonempty compact Hausdorff space $Y$ such that $(\omega_1 + 1) \times Y$ is homogeneous \textup{(Arhangel'skii~\cite[Problem~14, p.~5]{Arhangelskii2010}; \TbeOp{0408})}.
+  \item $\omega_1 + 1$ is a continuous image of a homogeneous compact Hausdorff space \textup{(Arhangel'skii~\cite[Remark after Problem~6.6, p.~99]{Arhangelskii2017}; \TbeOp{0410})}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+We verify that $\omega_1 + 1$ is zero-dimensional. Let $x \in \omega_1 + 1$ and let $U$ be an open neighbourhood of $x$. If $x = 0$, then $\{0\} = [0, 1)$ is a clopen neighbourhood of $x$ contained in $U$. If $x > 0$, then by definition of the order topology there exists $y < x$ such that the half-open interval $(y, x] = \{z \in \omega_1 + 1 : y < z \le x\}$ lies in $U$. In the ordinal order, $\{z : z \le y\} = \{z : z < y + 1\}$ is open, so $\{z : z > y\}$ is clopen; likewise $\{z : z \le x\} = \{z : z < x + 1\}$ (or all of $\omega_1 + 1$ if $x = \omega_1$) is clopen. Thus $(y, x]$ is a clopen neighbourhood of $x$ inside $U$.
+
+Since $\omega_1 + 1$ is nonempty, compact Hausdorff, and zero-dimensional, (i) follows from \cref{thm:homogeneous-factor} and (ii) follows from \cref{thm:zd-image}(i).
+\end{proof}
+
+\begin{corollary}[\TbeOp{0603}, \TbeOp{0609}]\label{cor:alexandroff}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every uncountable discrete space $D$, there exists a nonempty compact Hausdorff space $Y$ such that $A(D) \times Y$ is homogeneous \textup{(Arhangel'skii~\cite[Problem~3, p.~2]{Arhangelskii2010}, \cite[Problem~6.13, p.~100]{Arhangelskii2017}; Arhangel'skii and van Mill~\cite[Ch.~1, Problem~4.2, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0603})}.
+  \item There exist a discrete space $D$ of cardinality strictly greater than $\cont$ and a nonempty compact Hausdorff space $Y$ such that $A(D) \times Y$ is homogeneous \textup{(Arhangel'skii and van Mill~\cite[Ch.~1, Problem~4.2, p.~17]{ArhangelskiivanMill2014}; \TbeOp{0609})}.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For any discrete space $D$, the Alexandroff one-point compactification $A(D)$ is nonempty, zero-dimensional, compact, and Hausdorff (\cref{sec:prelim}). Thus~(i) follows directly from \cref{thm:homogeneous-factor}. For~(ii), choose a discrete space $D$ of cardinality $\cont^+$ (the successor cardinal of $\cont$). Then $\card{D} > \cont \ge \aleph_0$, so $D$ is uncountable, and~(i) supplies the required cofactor $Y$.
+\end{proof}
+
+\begin{remark}
+In \cref{cor:alexandroff}(ii), the sets $\{d\} \times Y$ ($d \in D$) form a family of $\card{D} > \cont$ pairwise disjoint nonempty open subsets of the homogeneous compact Hausdorff space $A(D) \times Y$, yielding an independent refutation of van Douwen's cellularity conjecture (already refuted in~\cite{TBE-J-00001}).
+\end{remark}
+
+\subsection{Continuous images of compact coset spaces}
+
+\begin{corollary}[\TbeOp{1359}, \TbeOp{1360}]\label{cor:coset-images}
+Every nonempty compact Hausdorff space $X$ is a continuous image of a compact Hausdorff coset space \textup{(Arhangel'skii~\cite[Problem~6.9, p.~99]{Arhangelskii2017}; \TbeOp{1359})}. In particular, every nonempty homogeneous compact Hausdorff space is a continuous image of a compact Hausdorff coset space \textup{(Arhangel'skii~\cite[Problem~6.10, p.~99]{Arhangelskii2017}; \TbeOp{1360})}.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:zd-image}, there exist a nonempty zero-dimensional homogeneous compact Hausdorff space $Z$ and a continuous surjection $f : Z \to X$. By \cref{cor:zd-coset}, $Z$ is a compact coset space. The second assertion is the special case where $X$ is homogeneous.
+\end{proof}
+
+\begin{remark}
+\Cref{cor:coset-images} highlights a sharp distinction between continuous images and retracts in the theory of coset spaces: whereas every nonempty homogeneous compactum is a continuous image of a compact Hausdorff coset space, van Mill and Ridderbos~\cite{vanMillRidderbos2005} constructed a homogeneous compact Hausdorff space that is not a retract of any coset space. Because every nonempty direct factor is a retract, their example also answers negatively Arhangel'skii's question whether every homogeneous compactum is a direct factor of a compact coset space~\cite[Problem~6.11, p.~99]{Arhangelskii2017} (\TbeOp{1361}).
+\end{remark}
+
+\section{Open Questions}\label{sec:open}
+
+The construction of \cref{sec:extension} naturally raises further questions that remain open:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Weight bounds.} In \cref{thm:homogeneous-factor}, each level $L_{n+1}$ takes a product indexed by all points of $L_n$, and each factor $D(L_n, p)$ branches over all clopen sets of $L_n$ avoiding $p$, so the weight of $H(X)$ grows rapidly with that of $X$. Equality of weights cannot hold in general: Arhangel'skii and van Mill~\cite[Theorem~5.1 and Corollary~5.2]{ArhangelskiivanMill2014} proved that whenever a homogeneous compactum $H$ maps continuously onto a compactum $Y$, one has $\card{Y} \le w(H)^{\piw(Y)}$; applying this to $Y = \betaN$ (where $\piw(\betaN) \le \aleph_0$, $w(\betaN) \le \cont$ via the basis $\{\widehat{A} : A \subseteq \N\}$, and $\card{\betaN} \ge 2^{\cont}$) forces $w(H)^{\aleph_0} \ge 2^{\cont} > \cont = \cont^{\aleph_0}$ and hence $w(H) > \cont \ge w(\betaN)$, refuting the equality question of Arhangel'skii~\cite[Problem~6.5, p.~98]{Arhangelskii2017} (\TbeOp{0791}). What are the optimal upper bounds on $w(X \times Y)$ for a homogeneous zero-dimensional compact product containing $X$, or on $w(H)$ for a homogeneous compactum $H$ mapping onto a compactum $X$ (for example, can one always achieve $w(H) \le 2^{w(X)}$ or $w(H) \le 2^{\card{X}}$)?
+  \item \emph{Beyond zero-dimensionality.} Which positive-dimensional compact Hausdorff spaces belong to Kunen's Class~2 (direct factors of homogeneous compacta) or Class~3 (retracts of homogeneous compacta)? In particular, Kunen's Class~2 versus Class~3 question asks whether every compact Hausdorff space in Class~3 belongs to Class~2~\cite[Ch.~16, p.~265]{Kunen1990} (\TbeOp{2189}).
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

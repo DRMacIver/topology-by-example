@@ -1,0 +1,123 @@
+id: TBE-J-00121
+slug: bohr-non-retractions-bounded-abelian-groups
+title: "A Countable Subgroup Without a Continuous Retraction in the Bohr Topology"
+short_title: "A countable non-retract in the Bohr topology"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on non-retraction of countable subgroups in the Bohr topology"
+open_problems:
+  - "TBE-OP-0899"
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.bohr
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Dual
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.closedEmbedding
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.eval_continuous
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.isolated
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.eval_fixed
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.dual_infinite
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.extend
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.extend_mod
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.split_character
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.bundle
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.K
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.index_bound
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Code
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.annihilator
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.finite_test
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.test_of_retraction
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Tests
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Good
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.stage
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Tests.zero
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.stage_mono
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.stage_add
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.closed_good
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.closed_stage
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.uniform
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Persistent
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.persistent_shifts
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.overgroups
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.decrease
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.lifts_aux
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.Lists
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.exists_lists
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.list_bound
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.still_lifts
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.still_covers
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.cube
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.square
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.window
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.grid
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.patches
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.equal_lifts
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.conflict
+  - TopologyByExample.OpenProblems.Resolved.BohrRetract.op899
+summary: >-
+  Disproves Question 54 of Dikranjan and Shakhmatov in Open Problems in Topology II
+  (TBE-OP-0899) by showing that no infinite subgroup contained in $2D$ of a countable
+  abelian group $D$ of exponent dividing $4$ admits a continuous retraction in the
+  Bohr topology. In particular, the subgroup $2D$ of the countable direct sum
+  $D = \bigoplus_{n \in \mathbb{N}} \mathbb{Z}/4\mathbb{Z}$ is not a Bohr retract.
+abstract: >-
+  We resolve negatively a question of Dikranjan, Shakhmatov, and van Douwen
+  (Open Problems in Topology II, Chapter 41, Question 54; TBE-OP-0899), which
+  asks whether every countable subgroup $H$ of an abelian group $G$ is a
+  continuous retract of $G$ when both groups carry their Bohr topologies. More
+  generally, we prove that if $D$ is any countable abelian group satisfying
+  $4x = 0$ for all $x \in D$ and $H$ is an infinite subgroup of $D$ such that
+  every element of $H$ has the form $2x$ for some $x \in D$, then there is no
+  continuous retraction $r : D^\# \to H^\#$, with no homomorphism requirement
+  imposed on $r$. Specializing to the countable direct sum
+  $D = \bigoplus_{n \in \mathbb{N}} \mathbb{Z}/4\mathbb{Z}$ and its countably
+  infinite subgroup $H = 2D \cong \bigoplus_{n \in \mathbb{N}} \mathbb{Z}/2\mathbb{Z}$
+  yields the counterexample. The proof analyzes a hypothetical retraction through
+  its compositions with characters of $H$ in the compact dual $\widehat{H}$.
+  Because $D$ has exponent dividing $4$, these compositions are locally constant
+  and determined locally by common kernels of finite tuples of characters of $D$,
+  which have bounded index. Three applications of the Baire category theorem in
+  $\widehat{H}$, combined with a finite-index induction on character extensions
+  and a persistence argument passing finite lists of lifts to closures, produce a
+  nonempty open set $U \subseteq \widehat{H}$ and bounded finite parametrizations
+  of character lifts covering sums $c + d \in U$ with $d$ persistent. Fitting a
+  finite Boolean cube of persistent shifts into $U$ and applying the
+  Hales--Jewett theorem to the four-element alphabet
+  $\mathbb{F}_2 \times \mathbb{F}_2$ forces a monochromatic square of lifts
+  whose doubles agree, hence whose restrictions to $H \subseteq 2D$ agree,
+  contradicting injectivity along the cube. All arguments are self-contained,
+  including proofs of character extension via divisibility of the circle and of
+  the Hales--Jewett theorem.
+novelty_note: >-
+  The problem of which subsets and subgroups are retracts in the Bohr topology
+  $G^\#$ of an abelian group goes back to van Douwen (1990), who established
+  the question for subgroups and for countable closed subsets; Gladdines (1995)
+  constructed countable closed non-retracts in groups containing an infinite
+  Boolean subgroup, Givens (2003) proved that every infinite $G^\#$ contains a
+  countable closed non-retract, and Comfort, Hernández, and Trigos-Arrieta
+  (2001) studied continuous cross-sections and splitting subgroups in the Bohr
+  topology, while Kunen (1998) used partition theorems to analyze the Bohr
+  topology of bounded abelian groups and vector spaces, and Comfort, Raczkowski,
+  and Trigos-Arrieta (2006) investigated totally bounded group topologies and
+  convergent sequences. Dikranjan and Shakhmatov (2007, Open Problems in
+  Topology II, Chapter 41, Question 54, p. 402; TBE-OP-0899) asked whether
+  every countable subgroup $H$ of an abelian group $G$ satisfies that $H^\#$ is
+  a continuous retract of $G^\#$. This paper gives a self-contained negative
+  resolution in $\mathsf{ZFC}$ for $H = 2D$ inside
+  $D = \bigoplus_{n \in \mathbb{N}} \mathbb{Z}/4\mathbb{Z}$ (and more
+  generally for any infinite subgroup $H \subseteq 2D$ of a countable group $D$
+  of exponent dividing $4$), ruling out even arbitrary continuous retractions
+  with no homomorphism assumption. No prior published resolution of Question 54
+  was found; no claim of priority is made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00121-v1.0.0.pdf"

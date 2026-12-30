@@ -1,0 +1,796 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\Ck}[2]{C_k(#1,#2)}
+\newcommand{\CkR}[1]{C_k(#1)}
+\newcommand{\NN}{\mathbb{N}^{\mathbb{N}}}
+\newcommand{\enat}{\mathbb{N}_{\infty}}
+\newcommand{\CP}{\mathrm{CP}}
+\newcommand{\WAP}{\mathrm{WAP}}
+\newcommand{\side}{\operatorname{side}}
+\newcommand{\EM}{\mathrm{EM}_3}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cW}{\mathcal{W}}
+
+\title[Stratifiable Spaces, $\mu$-Spaces, and $C_k(\mathbb{N}^{\mathbb{N}})$]{Stratifiable Spaces, $\mu$-Spaces, and the Compact-Open Function Space $C_k(\mathbb{N}^{\mathbb{N}})$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+We study the generalized metric and function-space properties of the compact-open space $\Ck{Y}{E}$ of continuous maps from a Polish space $Y$ to a separable metric space $E$. First, using a continuous hyperspace parametrization of nonempty compact subsets of $Y$ by Baire space $\NN$, we construct a $\sigma$-cushioned pair-base and hence a closed-set stratification on $\Ck{Y}{E}$ (and on every subspace), and we combine a sequential box model over $(\N \cup \{\infty\})^{\N}$ with a Hilbert-cube evaluation map to produce scattered countable closure witnesses showing that every subspace of $\Ck{Y}{E}$ has Simon's weak approximation by points ($\WAP$) property. This settles Gruenhage's $\WAP$ problem (\TbeOp{3456}). Second, adapting Tamano's pointwise approach criterion and profile-sampling techniques, we give a self-contained proof that every stratifiable space with a countable network and $\WAP$ is an $M_1$-space. Since $\Ck{Y}{E}$ carries a countable network, it is hereditarily $M_1$, settling the Gruenhage--Tamano problem (\TbeOp{1844}) and recovering Tamano's theorem that $\CkR{\NN}$ is $M_1$ (\TbeOp{0217}). Third, we establish a general guarded-base obstruction: whenever a function space with a countable network admits a countable family of open sets generating countable intersection descriptions of basic neighbourhoods, the underlying compact or finite test sets must cover the domain. Consequently, if $Y$ is a second-countable Tychonoff space and $\CkR{Y}$ embeds in---or is even a perfect continuous image of a space that embeds in---a countable product of spaces each covered by countably many closed metrizable subspaces, then $Y$ is $\sigma$-compact; likewise, if $Y$ is a Tychonoff space with a countable network and $\Cp{Y}$ embeds in such a product, then $Y$ is countable. Specializing to $\NN$ and to $\I$ shows that $\CkR{\NN}$ is not a $\mu$-space (\TbeOp{0618}, \TbeOp{1410}, and hence \TbeOp{0151} on stratifiable $\mu$-spaces) and not even a perfect image of a $\mu$-space, while $\Cp{\I}$ is not a $\mu$-space (\TbeOp{2266}). Finally, because a perfect map from a stratifiable space with a clopen base onto a space with a countable network induces a guarded base, no such space maps perfectly onto $\CkR{\NN}$. This refutes the Ceder--Nyikos Classic Problem~IV conjectures that every $M_1$-space is a perfect image of an $M_0$-space (\TbeOp{0264}) and that every stratifiable space lies in Oka's class $\EM$ (\TbeOp{0368}), as well as Gruenhage's question whether every $M_1$-space is a perfect image of a strongly zero-dimensional $M_1$-space (\TbeOp{1384}).
+\end{abstract}
+\JournalMasthead{TBE-J-00115}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6; directed by Yoshito Ishiki, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00115/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+In his foundational study of generalized metric spaces, Ceder~\cite{Ceder1961} introduced the classes of $M_1$-, $M_2$-, and $M_3$-spaces, together with the zero-dimensional counterpart $M_0$ of spaces admitting a $\sigma$-closure-preserving clopen base. Borges~\cite{Borges1966} reformulated $M_3$-spaces as stratifiable spaces and established their basic permanence properties, while Gruenhage's surveys~\cite{Gruenhage1984,Gruenhage2007,Gruenhage2014} chronicled the decades of work relating $M_0$-, $M_1$-, and stratifiable spaces. Two auxiliary notions proved especially fruitful in attacking the $M_3$ versus $M_1$ problem. First, Nagami~\cite{Nagami1970,Nagami1971} introduced $\mu$-spaces---spaces embeddable in countable products of paracompact Hausdorff countable unions of closed metrizable subspaces---and Tamano~\cite{Tamano1983} proved that every stratifiable $\mu$-space is $M_1$. Second, Oka~\cite{Oka1980} studied the class $\EM$ of stratifiable spaces that are perfect continuous images of zero-dimensional stratifiable spaces, linking Ceder's hierarchy to dimension theory; Ceder and Nyikos later highlighted in Classic Problem~IV~\cite{Pearl2003} whether every $M_1$-space is a perfect image of an $M_0$-space and whether every stratifiable space lies in $\EM$.
+
+Parallel to these developments, function spaces with the compact-open topology emerged as the sharpest test cases for generalized metric properties. Gartside and Reznichenko~\cite{GartsideReznichenko2000} proved that $\CkR{Y}$ is stratifiable whenever $Y$ is a Polish space, putting $\CkR{\NN}$---where $\NN$ is Baire space, homeomorphic to the irrationals---at the centre of the subject. Gruenhage and Tamano~\cite{GruenhageTamano2005} proved that $\CkR{Y}$ has a $\sigma$-closure-preserving base whenever $Y$ is $\sigma$-compact Polish (and indeed is a $\mu$-space in that case), and Tamano~\cite{Tamano2008} constructed a $\sigma$-closure-preserving base for $\CkR{\NN}$ itself. Meanwhile, Simon~\cite{Simon1994} introduced weak approximation by points ($\WAP$), and Mizokami, Shimane, and Kitamura~\cite{MizokamiShimaneKitamura2001} proved that every stratifiable space with $\WAP$ is an $M_1$-space. For pointwise convergence, Tamano and Todor\v{c}evi\'c~\cite{TamanoTodorcevic2005} analysed cosmic non-$\mu$ spaces of the form $\Cp{Y}$, and Gruenhage~\cite{Gruenhage2014} surveyed whether $\Cp{\I}$ is a $\mu$-space and whether $\CkR{Y}$ is hereditarily $M_1$ or a $\mu$-space for every Polish space $Y$.
+
+The present article gives a unified, self-contained treatment of the generalized metric structure of $\Ck{Y}{E}$ for Polish domains $Y$ and separable metric ranges $E$, together with a general obstruction ruling out both $\mu$-space embeddings and zero-dimensional perfect preimages for $\CkR{\NN}$ (and $\mu$-space embeddings for $\Cp{\I}$). Our main theorems are summarized as follows:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Stratifiability and hereditary $\WAP$ (\cref{sec:strat-ck,sec:wap}).} For every Polish space $Y$ and every separable metric space $E$, the space $\Ck{Y}{E}$ is stratifiable (hence every subspace is stratifiable) and has a countable network (\cref{thm:ck-strat}). Moreover, every subspace $H \subseteq \Ck{Y}{E}$ has $\WAP$, witnessed by countable scattered closures (\cref{thm:hereditary-wap}).
+  \item \emph{Countable-network $\WAP$ implies $M_1$, and hereditary $M_1$ (\cref{sec:tamano-fusion}).} Adapting Tamano's pointwise approach criterion, we prove in a self-contained way that every stratifiable space with a countable network and $\WAP$ is an $M_1$-space (\cref{thm:wap-implies-m1}), recovering the countable-network case of Mizokami, Shimane, and Kitamura~\cite{MizokamiShimaneKitamura2001}. Combining this with~(1) yields that $\Ck{Y}{E}$ is hereditarily $M_1$ (\cref{cor:hereditary-m1}), and in particular $\CkR{\NN}$ is $M_1$ (recovering Tamano~\cite[Theorem~1]{Tamano2008}).
+  \item \emph{Guarded-base obstructions for $\mu$-spaces (\cref{sec:guarded}).} We introduce the notion of a guarded base and prove that on a function space with a countable network, any guarded base forces a single increasing sequence of test sets (compact for $\CkR{Y}$, finite for $\Cp{Y}$) to cover the domain (\cref{thm:necessary-coverage}). Since embeddings into countable products of spaces covered by countably many closed metrizable subspaces induce guarded bases---and this property passes downward along perfect maps onto spaces with a countable network---we deduce that if $Y$ is a second-countable Tychonoff space and $\CkR{Y}$ embeds in or is a perfect image of such a product, then $Y$ is $\sigma$-compact (\cref{thm:ck-layered,thm:ck-perfect-layered}); if $Y$ is a Tychonoff space with a countable network and $\Cp{Y}$ embeds in such a product, then $Y$ is countable (\cref{thm:cp-layered}).
+  \item \emph{Refutations via $\CkR{\NN}$ and $\Cp{\I}$ (\cref{sec:guarded}).} Because $\NN$ is not $\sigma$-compact and $\I$ is uncountable, $\CkR{\NN}$ is neither a $\mu$-space nor a perfect image of a $\mu$-space, and $\Cp{\I}$ is not a $\mu$-space (\cref{cor:mu-failures}). Finally, any perfect map from a stratifiable space with a clopen base onto a space with a countable network produces a guarded base via its countable network of closed images, so no stratifiable space with a clopen base maps perfectly onto $\CkR{\NN}$ (\cref{thm:no-zero-dim-perfect}). This rules out $M_0$, zero-dimensional stratifiable, and strongly zero-dimensional $M_1$ perfect preimages of $\CkR{\NN}$ simultaneously (\cref{cor:summary-four}).
+\end{enumerate}
+
+\cref{tab:problems} collects the ten catalogued open problems addressed by these results, together with their originators and published sources.
+
+\begin{table}[ht]
+\centering
+\small
+\caption{Catalogued open problems addressed in this paper.}\label{tab:problems}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Problem & Originators and source & Answer & Where proved \\
+\midrule
+\TbeOp{3456} & Gruenhage~\cite[Ch.~15, Prob.~6, p.~148]{Gruenhage2007} & Yes & \cref{thm:hereditary-wap} \\
+\TbeOp{1844} & Gruenhage--Tamano~\cite[Sec.~7, p.~481]{Gruenhage2014} & Yes & \cref{cor:hereditary-m1} \\
+\TbeOp{0217} & Gartside--Reznichenko~\cite[Ch.~15, Prob.~5, p.~148]{Gruenhage2007} & Yes$^{\ast}$ & \cref{cor:hereditary-m1} \\
+\TbeOp{0618} & Gartside--Reznichenko--Gruenhage~\cite[p.~148]{Gruenhage2007} & No & \cref{cor:mu-failures} \\
+\TbeOp{1410} & Gruenhage--Tamano~\cite[Sec.~7, p.~481]{Gruenhage2014} & No & \cref{cor:mu-failures} \\
+\TbeOp{0151} & Nagami--Gruenhage~\cite[Ch.~15, Prob.~2, p.~146]{Gruenhage2007} & No & \cref{cor:mu-failures} \\
+\TbeOp{2266} & Tamano--Todor\v{c}evi\'c~\cite[Sec.~11, p.~484]{Gruenhage2014} & No & \cref{cor:mu-failures} \\
+\TbeOp{0264} & Ceder--Nyikos~\cite[Classic Prob.~IV, p.~83]{Pearl2003} & No & \cref{cor:summary-four} \\
+\TbeOp{0368} & Ceder--Nyikos~\cite[Classic Prob.~IV, p.~83]{Pearl2003} & No & \cref{cor:summary-four} \\
+\TbeOp{1384} & Gruenhage~\cite[Ch.~15, Prob.~4(2), p.~147]{Gruenhage2007} & No & \cref{cor:summary-four} \\
+\bottomrule
+\end{tabular}
+\par\vspace{2pt}
+{\footnotesize $^{\ast}$Already proved by Tamano~\cite[Theorem~1]{Tamano2008}; recovered here by specializing \cref{cor:hereditary-m1} to $Y = \NN$ and $E = \R$.}
+\end{table}
+
+All arguments in this paper are self-contained and carried out in $\ZFC$.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $\N = \{0, 1, 2, \dots\}$. For a topological space $X$, we write $\tau_X$ for its topology (the collection of all open subsets of $X$). A space is \emph{Tychonoff} if it is completely regular and Hausdorff. For a subset $A \subseteq X$, we write $\cl{A}$, $\Int(A)$, and $\bd(A) = \cl{A} \setminus \Int(A)$ for the closure, interior, and frontier of $A$ in $X$, respectively, and $A^c = X \setminus A$ for its complement. We write $\cO_x$ for the set of all open neighbourhoods of a point $x \in X$. We fix a bijection $\langle \cdot, \cdot \rangle : \N \times \N \to \N$ with inverse $k \mapsto (k_1, k_2)$ (such as the Cantor pairing function).
+
+\subsection*{Closure-preserving families and generalized metric classes}
+
+An indexed family $\cF = (F_i)_{i \in I}$ of subsets of a topological space $X$ is \emph{closure-preserving} ($\CP$) if for every subset $J \subseteq I$,
+\[
+  \cl{\bigcup_{i \in J} F_i} = \bigcup_{i \in J} \cl{F_i}.
+\]
+Equivalently, $\cF$ satisfies the \emph{certificate condition}: for every $x \in X$, there exists an open neighbourhood $U$ of $x$ such that for all $i \in I$, if $x \notin \cl{F_i}$ then $U \cap F_i = \emptyset$. Indeed, given closure-preservation, one takes $U = \bigl(\cl{\bigcup\{F_i : x \notin \cl{F_i}\}}\bigr)^c$; conversely, given the certificate condition and $J \subseteq I$, any $x \notin \bigcup_{i \in J} \cl{F_i}$ has an open neighbourhood disjoint from $\bigcup_{i \in J} F_i$, so $x \notin \cl{\bigcup_{i \in J} F_i}$, while the reverse inclusion $\bigcup_{i \in J} \cl{F_i} \subseteq \cl{\bigcup_{i \in J} F_i}$ is trivial.
+
+We note three elementary permanence properties of indexed closure-preserving families:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $(F_i)_{i \in I}$ is $\CP$, then $(\cl{F_i})_{i \in I}$ is $\CP$ and every union $\bigcup_{i \in J} \cl{F_i}$ is closed (since $\cl{\bigcup_{i \in J} \cl{F_i}} = \cl{\bigcup_{i \in J} F_i} = \bigcup_{i \in J} \cl{F_i}$).
+  \item If $(F_i)_{i \in I}$ is $\CP$ and $r : J \to I$ is any map (repetitions allowed), then $(F_{r(j)})_{j \in J}$ is $\CP$, and in particular the underlying set family $\{F_i : i \in I\}$ indexed by itself is $\CP$.
+  \item If $(C_n)_{n \in \N}$ is a decreasing sequence of closed subsets of $X$, then $(C_n)_{n \in \N}$ is $\CP$: for any nonempty $J \subseteq \N$, the union $\bigcup_{n \in J} C_n$ equals $C_{\min J}$, which is closed.
+\end{enumerate}
+
+Also, if $W : X \to \tau_X$ assigns to each point $x \in X$ an open neighbourhood $W(x)$ of $x$, we say that a subset $E \subseteq X$ is \emph{$W$-admissible} if $W(x) \cap E = \emptyset$ for every $x \notin \cl{E}$, and \emph{closed-$W$-admissible} if $W(x) \cap E = \emptyset$ for every $x \notin E$. Any family of $W$-admissible sets is $\CP$ (witnessed by $W$ itself), and any closed-$W$-admissible set $E$ is automatically closed because $E^c = \bigcup_{y \in E^c} W(y)$ is open.
+
+We now recall the classes studied in this paper:
+\begin{itemize}
+  \item A space $X$ is an \emph{$M_1$-space}~\cite{Ceder1961} if it is regular, $T_1$, and admits a \emph{$\sigma$-$\CP$ open base}, i.e., a sequence $(\cB_n)_{n \in \N}$ of $\CP$ families of open sets whose union $\bigcup_{n \in \N} \cB_n$ is a base for $X$.
+  \item A space $X$ is an \emph{$M_0$-space}~\cite{Ceder1961} if it is regular, $T_1$, and admits a $\sigma$-$\CP$ base of clopen sets.
+  \item A space $X$ is \emph{stratifiable} (or an \emph{$M_3$-space})~\cite{Ceder1961,Borges1966} if it is $T_1$ and admits a map $G : \N \times \tau_X \to \tau_X$ such that for every $n \in \N$ and open sets $U, V \subseteq X$:
+  \[
+    \cl{G(n, U)} \subseteq U, \qquad \bigcup_{n \in \N} G(n, U) = U, \qquad U \subseteq V \implies G(n, U) \subseteq G(n, V).
+  \]
+  \item A \emph{closed-set stratification} on $X$ is a map $S$ assigning to each $n \in \N$ and closed set $F \subseteq X$ an open set $S(n, F)$ such that for all closed sets $F, H \subseteq X$ and all $n \in \N$:
+  \begin{enumerate}[label=\textup{(S\arabic*)}]
+    \item $F \subseteq S(n, F)$;
+    \item $F \subseteq H \implies S(n, F) \subseteq S(n, H)$;
+    \item $S(n + 1, F) \subseteq S(n, F)$;
+    \item $\bigcap_{n \in \N} \cl{S(n, F)} = F$.
+  \end{enumerate}
+  \item A space $X$ has a \emph{$\sigma$-$\CP$ closed quasi-base} if there is a sequence $(\cQ_n)_{n \in \N}$ of $\CP$ families of closed sets such that whenever $x \in O$ with $O$ open, there exist $n \in \N$, $F \in \cQ_n$, and an open set $N$ with $x \in N \subseteq F \subseteq O$. It has a \emph{compressed closed quasi-base} if there are open neighbourhood assignments $W_n : X \to \tau_X$ ($n \in \N$) such that whenever $x \in O$ with $O$ open, there exist $n \in \N$, a closed set $F$, and an open set $N$ with $x \in N \subseteq F \subseteq O$ and $F$ closed-$W_n$-admissible.
+  \item A space $X$ has a \emph{$\sigma$-cushioned pair-base}~\cite{Ceder1961} if there is a sequence $(\cP_n)_{n \in \N}$ of sets of pairs $(U, V)$ of subsets of $X$ such that: each $U$ is open with $U \subseteq V$; for every $n$ and every subfamily $\mathcal{J} \subseteq \cP_n$, $\cl{\bigcup_{(U, V) \in \mathcal{J}} U} \subseteq \bigcup_{(U, V) \in \mathcal{J}} V$; and whenever $x \in O$ with $O$ open, there exist $n \in \N$ and $(U, V) \in \cP_n$ with $x \in U$ and $V \subseteq O$.
+  \item A space $X$ has a \emph{network} $\cN$ if $\cN$ is a countable family of subsets of $X$ such that whenever $x \in U$ with $U$ open, there exists $A \in \cN$ with $x \in A \subseteq U$. It has a \emph{$\sigma$-locally finite network} if there is a sequence $(\cR_n)_{n \in \N}$ of locally finite families of subsets of $X$ such that whenever $x \in U$ with $U$ open, there exist $n \in \N$ and $B \in \cR_n$ with $x \in B \subseteq U$.
+  \item A space $X$ has the \emph{weak approximation by points} ($\WAP$) property~\cite{Simon1994} if for every non-closed subset $A \subseteq X$, there exist $B \subseteq A$ and $x \in X$ such that $\cl{B} \setminus A = \{x\}$.
+\end{itemize}
+
+\subsection*{Dimension, perfect maps, \texorpdfstring{$\mu$}{mu}-spaces, and function spaces}
+
+We call a topological space \emph{layered} if it can be written as a countable union $\bigcup_{k \in \N} M_k$ of closed metrizable subspaces (sometimes called $\sigma$-closed-metrizable or $F_\sigma$-metrizable). A space $X$ is a \emph{$\mu$-space} (in the sense of Nagami~\cite{Nagami1970,Nagami1971}) if it embeds homeomorphically into a countable product $\prod_{n \in \N} Y_n$ of paracompact Hausdorff layered spaces. Notice that all of our negative results for $\mu$-spaces hold for the strictly larger class of spaces embedding in countable products of arbitrary layered spaces (without paracompactness or Hausdorffness on the factors).
+
+A continuous surjection $p : Z \to X$ is \emph{perfect} if it is a closed map and every fibre $p^{-1}(\{x\})$ ($x \in X$) is compact. A space $Z$ has \emph{covering dimension at most $0$}, written $\dim Z \le 0$, if every finite open cover $(U_i)_{i=0}^{k-1}$ of $Z$ admits a finite open refinement $(V_j)_{j=0}^{m-1}$ covering $Z$ of order at most $1$ (meaning every $z \in Z$ belongs to at most one $V_j$). A space $Z$ is \emph{strongly zero-dimensional} if every finite cover of $Z$ by cozero sets $\{z \in Z : f_i(z) \neq 0\}$ (for continuous $f_i : Z \to \R$) admits a finite clopen refinement covering $Z$. Following Oka~\cite{Oka1980}, a space $X$ is an \emph{$\EM$-space} if it is a perfect continuous image of a stratifiable space $Z$ with $\dim Z \le 0$.
+
+For spaces $Y$ and $E$, we denote by $\Ck{Y}{E}$ the set of continuous maps $f : Y \to E$ endowed with the compact-open topology, and write $\CkR{Y} = \Ck{Y}{\R}$. When $(E, d)$ is a metric space, the compact-open topology coincides with the topology of uniform convergence on compact subsets, with basic open neighbourhoods of $f \in \Ck{Y}{E}$ given by
+\[
+  N(f, K, r) = \{g \in \Ck{Y}{E} : d(g(y), f(y)) < r \text{ for all } y \in K\},
+\]
+where $K \subseteq Y$ is compact and $r > 0$. We denote by $\Cp{Y}$ the space of continuous functions $f : Y \to \R$ endowed with the topology of pointwise convergence (induced from $\R^Y$). Finally, Baire space $\NN$ carries the product topology of the discrete space $\N$ and the coordinatewise partial order $a \le b \iff \forall i \in \N,\, a(i) \le b(i)$; it is homeomorphic to the space of irrational numbers.
+
+We record the elementary implication that both zero-dimensionality hypotheses yield a clopen base.
+
+\begin{lemma}\label{lem:clopen-base}
+Let $Z$ be a $T_1$ space.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $\dim Z \le 0$, then $Z$ has a clopen base.
+  \item If $Z$ is normal and strongly zero-dimensional, then $Z$ has a clopen base.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $U \subseteq Z$ be open and $x \in U$.
+
+For~(a), put $W_0 = U$ and $W_1 = Z \setminus \{x\}$ (open since $Z$ is $T_1$). Since $\{W_0, W_1\}$ covers $Z$ and $\dim Z \le 0$, there is a finite open refinement $(V_j)_{j=0}^{m-1}$ covering $Z$ whose members are pairwise disjoint. Choose $j$ with $x \in V_j$. Because $x \notin W_1$, we must have $V_j \subseteq W_0 = U$. Moreover, $V_j$ is closed because every $y \notin V_j$ belongs to some $V_k$ with $k \neq j$, and hence $y \in V_k \subseteq Z \setminus V_j$. Thus $V_j$ is a clopen neighbourhood of $x$ inside $U$.
+
+For~(b), since $Z$ is normal and the closed sets $Z \setminus U$ and $\{x\}$ are disjoint, Urysohn's lemma provides a continuous map $f : Z \to \I \subseteq \R$ with $f|_{Z \setminus U} = 0$ and $f(x) = 1$. The two cozero sets $\{y : f(y) \neq 0\}$ and $\{y : 1 - f(y) \neq 0\}$ cover $Z$. By strong zero-dimensionality, there is a finite clopen refinement $(V_j)_{j=0}^{m-1}$ covering $Z$. Pick $j$ with $x \in V_j$. Since $1 - f(x) = 0$, we must have $V_j \subseteq \{y : f(y) \neq 0\} \subseteq U$.
+\end{proof}
+
+\section{Stratifications, Closed Quasi-Bases, and Profile Partitions}\label{sec:strat-tools}
+
+In this section we collect the structural facts about closed-set stratifications needed both for constructing bases in \cref{sec:tamano-fusion} and for ruling out zero-dimensional perfect preimages in \cref{sec:guarded}.
+
+\begin{lemma}\label{lem:strat-basic}
+Let $X$ be a topological space.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $X$ has a $\sigma$-$\CP$ closed quasi-base if and only if it has a compressed closed quasi-base.
+  \item Every space admitting a $\sigma$-$\CP$ closed quasi-base admits a closed-set stratification.
+  \item Every space admitting a $\sigma$-cushioned pair-base admits a closed-set stratification.
+  \item Every stratifiable space and every $M_1$-space admits a closed-set stratification.
+  \item Every space admitting a closed-set stratification is normal (hence $T_4$ if it is $T_1$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), if $(\cQ_n)$ is a $\sigma$-$\CP$ closed quasi-base, the certificate condition for $\cQ_n$ gives open neighbourhood assignments $W_n : X \to \tau_X$ such that whenever $F \in \cQ_n$ and $x \notin F = \cl{F}$, we have $W_n(x) \cap F = \emptyset$; hence every $F \in \cQ_n$ is closed-$W_n$-admissible. Conversely, given $(W_n)$, let $\cQ_n$ be the family of all closed, closed-$W_n$-admissible subsets of $X$; each $\cQ_n$ is $\CP$ and $(\cQ_n)$ forms a closed quasi-base.
+
+For~(b), let $(\cQ_n)$ be a $\sigma$-$\CP$ closed quasi-base. For each $n \in \N$ and closed $F \subseteq X$, let $B(n, F) = \bigcup\{K \in \cQ_n : K \cap F = \emptyset\}$, which is closed by closure-preservation of $\cQ_n$. Define
+\[
+  S(n, F) = \Bigl(\bigcup_{j=0}^{n} B(j, F)\Bigr)^c.
+\]
+Then $S(n, F)$ is open, contains $F$, is monotone in $F$, and decreases in $n$. Clearly $F \subseteq \bigcap_n \cl{S(n, F)}$. If $x \notin F$, choose $n \in \N$, $K \in \cQ_n$, and open $N$ with $x \in N \subseteq K \subseteq F^c$. Then $K \subseteq B(n, F)$, so $N$ is disjoint from $S(n, F)$, whence $x \notin \cl{S(n, F)}$.
+
+For~(c), let $(\cP_n)$ be a $\sigma$-cushioned pair-base. For each $n \in \N$ and open $O \subseteq X$, let $C(n, O) = \bigcup\{U : (U, V) \in \cP_n,\ V \subseteq O\}$. Then $C(n, O)$ is open, monotone in $O$, and satisfies $\cl{C(n, O)} \subseteq O$ by the cushioned property. Setting
+\[
+  S(n, F) = \Bigl(\bigcup_{k=0}^{n} \cl{C(k, F^c)}\Bigr)^c
+\]
+for closed $F \subseteq X$ gives a closed-set stratification: (S1)--(S3) are immediate, and if $x \notin F$, choosing $n \in \N$ and $(U, V) \in \cP_n$ with $x \in U$ and $V \subseteq F^c$ yields an open neighbourhood $U \subseteq C(n, F^c)$ of $x$ disjoint from $S(n, F)$, so $x \notin \cl{S(n, F)}$.
+
+For~(d), if $X$ is stratifiable with operator $G$, consider the pairs $P_n = \{(G(n, U), U) : U \in \tau_X\}$. For any $x \in X$, put $W = \bigl(\cl{G(n, \{x\}^c)}\bigr)^c$. Since $X$ is $T_1$, $\{x\}^c$ is open, and $\cl{G(n, \{x\}^c)} \subseteq \{x\}^c$ gives $x \in W$. If $U \in \tau_X$ misses $x$, then $U \subseteq \{x\}^c$, so $G(n, U) \subseteq G(n, \{x\}^c)$ is disjoint from $W$. Hence for any $\mathcal{J} \subseteq P_n$ and $x \notin \bigcup_{(G(n,U),U) \in \mathcal{J}} U$, the open neighbourhood $W$ misses $\bigcup_{(G(n,U),U) \in \mathcal{J}} G(n, U)$, proving $\sigma$-cushionedness; (c) applies. If $X$ is $M_1$ with $\sigma$-$\CP$ open base $(\cB_n)$, then $\cQ_n = \{\cl{B} : B \in \cB_n\}$ is a $\sigma$-$\CP$ closed quasi-base (by regularity, every open $O$ containing $x$ contains an open $W \ni x$ with $\cl{W} \subseteq O$, and picking $B \in \cB_n$ with $x \in B \subseteq W$ gives $x \in B \subseteq \cl{B} \subseteq O$); (b) applies.
+
+For~(e), let $S$ be a closed-set stratification on $X$. For any closed sets $A, B \subseteq X$, define the open set
+\begin{equation}\label{eq:side-def}
+  \side(A, B) = \bigcup_{n \in \N} \bigl(S(n, A) \setminus \cl{S(n, B)}\bigr).
+\end{equation}
+If $A \cap B = \emptyset$, then for each $x \in A$, property~(S4) gives $n$ with $x \notin \cl{S(n, B)}$, while $x \in S(n, A)$ by~(S1), so $A \subseteq \side(A, B)$. Moreover, if $A, B, D, E$ are closed with $A \subseteq E$ and $D \subseteq B$, then $\side(A, B)$ and $\side(D, E)$ are disjoint: if $x \in \bigl(S(n, A) \setminus \cl{S(n, B)}\bigr) \cap \bigl(S(m, D) \setminus \cl{S(m, E)}\bigr)$, then for $n \le m$ we have $S(m, D) \subseteq S(n, D) \subseteq S(n, B)$ by~(S2) and~(S3), contradicting $x \notin \cl{S(n, B)}$, and symmetrically for $m \le n$. In particular, for disjoint closed sets $A, B$, the open sets $\side(A, B)$ and $\side(B, A)$ separate $A$ and $B$.
+\end{proof}
+
+Note also that every closed-set stratification $S$ yields a stratification in the original sense by putting $G(n, U) = \bigl(\cl{S(n, U^c)}\bigr)^c$ for open $U \subseteq X$: indeed, $G(n, U)$ is open, $\cl{G(n, U)} \subseteq S(n, U^c)^c \subseteq U$, $\bigcup_n G(n, U) = \bigl(\bigcap_n \cl{S(n, U^c)}\bigr)^c = U$, and $G(n, \cdot)$ is monotone because $S(n, \cdot)$ is.
+
+\begin{lemma}\label{lem:strat-layers-and-targets}
+Let $S$ be a closed-set stratification on $X$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $C \subseteq X$ is closed and $(P_n)_{n \in \N}$ is a sequence of closed sets with $P_n \subseteq \cl{S(n, C)}$ for every $n$, then $C \cup \bigcup_{n \in \N} P_n$ is closed.
+  \item Suppose $X$ admits a $\sigma$-$\CP$ closed quasi-base $(\cQ_n)_{n \in \N}$. For any closed set $C \subseteq X$ and any indexed family $(O_i)_{i \in I}$ of open sets containing $C$, there exists a $\CP$ family $(E_i)_{i \in I}$ of closed sets such that $C \subseteq \Int(E_i)$ and $E_i \subseteq O_i$ for every $i \in I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), let $x \notin C \cup \bigcup_n P_n$. Since $x \notin C$, property~(S4) gives $N \in \N$ with $x \notin \cl{S(N, C)}$. By~(S3), for every $k \ge N$ we have $P_k \subseteq \cl{S(k, C)} \subseteq \cl{S(N, C)}$, and by~(S1), $C \subseteq \cl{S(N, C)}$. Hence
+\[
+  C \cup \bigcup_{n \in \N} P_n \subseteq \cl{S(N, C)} \cup \bigcup_{k=0}^{N-1} P_k.
+\]
+The right-hand side is closed and misses $x$, so $x \notin \cl{C \cup \bigcup_n P_n}$.
+
+For~(b), put $P_{n,i} = \cl{S(n, C)} \cap \bigcup\{B \in \cQ_n : B \subseteq O_i\}$ and $E_i = C \cup \bigcup_{n \in \N} P_{n,i}$. For any $J \subseteq I$ and any $n \in \N$, the union $\bigcup_{i \in J} P_{n,i} = \cl{S(n, C)} \cap \bigcup\{B \in \cQ_n : \exists i \in J,\, B \subseteq O_i\}$ is closed because $\cQ_n$ is $\CP$ and closed; moreover, it is contained in $\cl{S(n, C)}$. By~(a), $\bigcup_{i \in J} E_i = C \cup \bigcup_n \bigl(\bigcup_{i \in J} P_{n,i}\bigr)$ is closed for every nonempty $J \subseteq I$ (and the empty union is trivially closed). In particular each $E_i$ is closed and $(E_i)_{i \in I}$ is $\CP$. Clearly $E_i \subseteq O_i$. Finally, for any $x \in C \subseteq O_i$, pick $n \in \N$, $B \in \cQ_n$, and open $N$ with $x \in N \subseteq B \subseteq O_i$; then $S(n, C) \cap N$ is an open neighbourhood of $x$ contained in $P_{n,i} \subseteq E_i$, so $C \subseteq \Int(E_i)$.
+\end{proof}
+
+\begin{definition}\label{def:profile}
+Let $S$ be a closed-set stratification on $X$ and let $\cF = (F_i)_{i \in I}$ be a $\CP$ family of closed subsets of $X$. For $x \in X$ and $p \subseteq I$, define the \emph{membership profile} $\pi_{\cF}(x) = \{i \in I : x \in F_i\}$, the \emph{excluded union} $H_{\cF}(p) = \bigcup_{i \notin p} F_i$ (which is closed since $\cF$ is $\CP$), and for each $n \in \N$ the \emph{profile layer}
+\[
+  L_n(p) = \Bigl(\bigcap_{i \in p} F_i\Bigr) \setminus S(n, H_{\cF}(p)).
+\]
+\end{definition}
+
+\begin{lemma}\label{lem:profile-spec}
+In the setting of \cref{def:profile}:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Every $L_n(p)$ is closed.
+  \item For every $x \in X$, there exists $n \in \N$ with $x \in L_n(\pi_{\cF}(x))$.
+  \item If $x \in L_n(p)$, then $\pi_{\cF}(x) = p$.
+  \item For every $n \in \N$ and $x \in X$, there exists an open neighbourhood $V$ of $x$ such that for all $p \subseteq I$, if $L_n(p) \cap V \neq \emptyset$ then $p = \pi_{\cF}(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) is immediate because each $F_i$ is closed and $S(n, H_{\cF}(p))$ is open. For~(b), $x \notin H_{\cF}(\pi_{\cF}(x))$, so~(S4) gives $n \in \N$ with $x \notin \cl{S(n, H_{\cF}(\pi_{\cF}(x)))}$, whence $x \in L_n(\pi_{\cF}(x))$. For~(c), if $x \in L_n(p)$, then $p \subseteq \pi_{\cF}(x)$ by definition, and any $i \in \pi_{\cF}(x) \setminus p$ would put $x \in H_{\cF}(p) \subseteq S(n, H_{\cF}(p))$, a contradiction.
+
+For~(d), set $q = \pi_{\cF}(x)$, $C = \cl{\{x\}}$, and $V = H_{\cF}(q)^c \cap S(n, C)$. Then $V$ is an open neighbourhood of $x$. Suppose $z \in L_n(p) \cap V$. If $i \in p \setminus q$, then $z \in F_i \subseteq H_{\cF}(q)$, contradicting $z \in V$. If $i \in q \setminus p$, then $x \in F_i \subseteq H_{\cF}(p)$ and hence $C \subseteq H_{\cF}(p)$ (since $H_{\cF}(p)$ is closed), so~(S2) gives $z \in S(n, C) \subseteq S(n, H_{\cF}(p))$, contradicting $z \in L_n(p)$. Hence $p = q$.
+\end{proof}
+
+We next prove that every space with a closed-set stratification admits both a $\sigma$-$\CP$ closed quasi-base and a $\sigma$-locally finite network.
+
+\begin{lemma}\label{lem:expand-and-refine}
+Let $S$ be a closed-set stratification on $X$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Every pairwise disjoint, locally finite family $(D_j)_{j \in \kappa}$ of closed sets admits a locally finite family $(V_j)_{j \in \kappa}$ of open sets with $D_j \subseteq V_j$ for all $j \in \kappa$.
+  \item For every closed set $K \subseteq X$ and every open cover $(O_\alpha)_{\alpha \in I}$ of $X$, there exist closed sets $D_{m,\alpha} \subseteq K \cap O_\alpha$ ($m \in \N$, $\alpha \in I$) such that $K \subseteq \bigcup_{m,\alpha} D_{m,\alpha}$, each family $(D_{m,\alpha})_{\alpha \in I}$ is locally finite, and $D_{m,\alpha} \cap D_{m,\beta} = \emptyset$ whenever $\alpha \neq \beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), put $H_j = \bigcup_{l \neq j} D_l$ (closed by local finiteness), $P_j = \side(D_j, H_j)$, $A = \bigcup_{j \in \kappa} D_j$ (closed by local finiteness), and $G = \bigcup_{j \in \kappa} P_j$ (open). Using the properties of $\side$ from the proof of \cref{lem:strat-basic}(e): $D_j \subseteq P_j$ (since $D_j \cap H_j = \emptyset$); $P_j \cap P_l = \emptyset$ for $j \neq l$ (since $D_j \subseteq H_l$ and $D_l \subseteq H_j$); and $W = \side(A, G^c)$ is an open set containing $A$ whose closure lies in $G$ (since $\side(G^c, A)$ is open, contains $G^c$, and is disjoint from $W$). Put $V_j = W \cap P_j$. Each $V_j$ is open and contains $D_j$. For any $x \in X$, if $x \notin \cl{W}$ then $\cl{W}^c$ misses every $V_j$; if $x \in \cl{W} \subseteq G$, pick $j$ with $x \in P_j$, and then $P_j$ meets $V_l$ only for $l = j$.
+
+For~(b), fix a well-ordering $\prec$ on $I$, write $U_\alpha = \bigcup_{\beta \prec \alpha} O_\beta$, and define
+\[
+  D_{m,\alpha} = K \cap S(m, O_\alpha^c)^c \cap U_\alpha^c.
+\]
+Each $D_{m,\alpha}$ is closed, and $D_{m,\alpha} \subseteq K \cap O_\alpha$ because $O_\alpha^c \subseteq S(m, O_\alpha^c)$. Disjointness is immediate: if $\alpha \prec \beta$ and $x \in D_{m,\alpha}$, then $x \in O_\alpha \subseteq U_\beta$, so $x \notin D_{m,\beta}$. For coverage, let $x \in K$ and let $\alpha$ be the $\prec$-least index with $x \in O_\alpha$; then $x \notin U_\alpha$, and by~(S4) there exists $m$ with $x \notin \cl{S(m, O_\alpha^c)}$, so $x \in D_{m,\alpha}$. Finally, for local finiteness of $(D_{m,\alpha})_{\alpha \in I}$, given $x \in X$, let $\alpha$ be the $\prec$-least index with $x \in O_\alpha$ and consider the open neighbourhood $V = S(m, \cl{\{x\}}) \cap O_\alpha$ of $x$. If $y \in D_{m,\beta} \cap V$: we cannot have $\alpha \prec \beta$ (as $y \in O_\alpha \subseteq U_\beta$), and we cannot have $\beta \prec \alpha$ (as then $x \notin O_\beta$, so $\cl{\{x\}} \subseteq O_\beta^c$, giving $y \in S(m, \cl{\{x\}}) \subseteq S(m, O_\beta^c)$). Hence $\beta = \alpha$.
+\end{proof}
+
+\begin{proposition}\label{prop:strat-quasi-and-sigma}
+Let $S$ be a closed-set stratification on $X$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $X$ admits a $\sigma$-$\CP$ closed quasi-base.
+  \item $X$ admits a $\sigma$-locally finite network.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~(a), write $p_n(x) = S(n, \cl{\{x\}})$ for the open point-stratum. Observe first the inverse-neighbourhood property: whenever $x \in O$ with $O$ open,~(S4) yields $n \in \N$ with $x \notin \cl{S(n, O^c)}$, so $W = \cl{S(n, O^c)}^c$ is an open neighbourhood of $x$ such that for any $z \in X$, if $p_n(z) \cap W \neq \emptyset$ then $z \in O$ (otherwise $\cl{\{z\}} \subseteq O^c$, forcing $p_n(z) \subseteq S(n, O^c)$). Applying this three times and using~(S3) gives the triple-step version: for every open $O$ containing $x$, there exist $n \in \N$ and an open neighbourhood $W$ of $x$ such that whenever $p_n^3(z) \cap W \neq \emptyset$ we have $z \in O$, where for any neighbourhood assignment $U$ we write $U^3(z) = \{w : \exists y \in U(z),\, \exists a \in U(y),\, w \in U(a)\}$.
+
+We claim that for any open neighbourhood assignment $U : X \to \tau_X$ (with $x \in U(x)$), there exists an open neighbourhood assignment $V : X \to \tau_X$ (with $x \in V(x)$) that is transitive ($y \in V(x) \implies V(y) \subseteq V(x)$) and satisfies $V(x) \subseteq U^3(x)$ for all $x \in X$. Set $W_n(a) = U(a) \cap p_n(a)$ and $A_n = \{y \in X : \forall a \in X,\, y \in W_n(a) \implies a \in U(y)\}$. By the inverse-neighbourhood property, every $x \in X$ belongs to $A_n \subseteq \cl{A_n}$ for some $n$. Moreover, whenever $x \in \cl{A_n}$ and $x \in W_n(a)$, the open neighbourhood $U(x) \cap W_n(a)$ of $x$ meets $A_n$ at some point $y$; then $y \in U(x)$ and $a \in U(y)$, so every $z \in W_n(a) \subseteq U(a)$ lies in $U^3(x)$, proving $W_n(a) \subseteq U^3(x)$.
+
+For each $n \in \N$, apply \cref{lem:expand-and-refine}(b) to the closed set $\cl{A_n}$ and open cover $(W_n(a))_{a \in X}$ to get closed sets $D_{n,m,a} \subseteq \cl{A_n} \cap W_n(a)$ covering $\cl{A_n}$, with $(D_{n,m,a})_{a \in X}$ pairwise disjoint and locally finite. Apply \cref{lem:expand-and-refine}(a) to expand $(D_{n,m,a})_a$ to a locally finite open family $(P_{n,m,a})_a$, and set $E_{n,m,a} = P_{n,m,a} \cap W_n(a)$. Reindexing pairs $(n, m)$ by $k \in \N$ via our fixed bijection, we have closed locally finite families $(D_{k,a})$ and open locally finite families $(E_{k,a})$ with $D_{k,a} \subseteq E_{k,a}$, covering $X$ as $k, a$ vary, and satisfying $E_{k,a} \subseteq U^3(x)$ whenever $x \in D_{k,a}$. Put $H_k = \bigcup_a D_{k,a}$ (closed by local finiteness), let $r(x) = \min\{k \in \N : x \in H_k\}$, and define
+\[
+  V(x) = \Bigl(\bigcup_{j=0}^{r(x)-1} H_j\Bigr)^c \cap \bigcap_{j=0}^{r(x)} \bigcap_{\substack{a \in X \\ x \in E_{j,a}}} E_{j,a}.
+\]
+By local finiteness of $(E_{j,a})_a$, the inner intersection is finite, so $V(x)$ is an open neighbourhood of $x$. If $y \in V(x)$, then $y \notin H_j$ for all $j < r(x)$ so $r(x) \le r(y)$, and every $E_{j,a}$ with $j \le r(x)$ containing $x$ also contains $y$; thus $V(y) \subseteq V(x)$. Picking $a$ with $x \in D_{r(x), a} \subseteq E_{r(x), a}$ yields $V(x) \subseteq E_{r(x), a} \subseteq U^3(x)$, establishing the claim.
+
+Applying the claim to each $p_n$ gives transitive open assignments $V_n$ with $V_n(x) \subseteq p_n^3(x)$. Given $x \in O$ open, choose $n$ and open $W \ni x$ such that $p_n^3(z) \cap W \neq \emptyset \implies z \in O$, and put $F = \{z \in X : V_n(z) \cap W \neq \emptyset\}$. Transitivity makes $F$ closed-$V_n$-admissible (hence closed), and clearly $x \in W \subseteq F \subseteq O$. Thus $(V_n)$ defines a compressed closed quasi-base, and \cref{lem:strat-basic}(a) gives a $\sigma$-$\CP$ closed quasi-base.
+
+For~(b), take a $\sigma$-$\CP$ closed quasi-base $(\cQ_n)_{n \in \N}$ from~(a), and for each $n, m \in \N$ let $\cR_{\langle n, m \rangle} = \{L_m(p) : p \subseteq \cQ_n\}$ be the family of profile layers of $\cQ_n$ from \cref{def:profile}. By \cref{lem:profile-spec}(d), each point has an open neighbourhood meeting at most one member of $\cR_{\langle n, m \rangle}$, so $\cR_{\langle n, m \rangle}$ is locally finite. Given $x \in O$ open, choose $n \in \N$, $B \in \cQ_n$, and open $N$ with $x \in N \subseteq B \subseteq O$, and by \cref{lem:profile-spec}(b) choose $m \in \N$ with $x \in L_m(\pi_{\cQ_n}(x))$. Since $B \in \pi_{\cQ_n}(x)$, we have $L_m(\pi_{\cQ_n}(x)) \subseteq B \subseteq O$.
+\end{proof}
+
+\section{Stratifiability of \texorpdfstring{$\Ck{Y}{E}$}{C\_k(Y,E)} for Polish Domains}\label{sec:strat-ck}
+
+In this section we prove that for every Polish space $Y$ and every separable metric space $E$, the compact-open space $\Ck{Y}{E}$ admits a countable network and a closed-set stratification (and hence every subspace is stratifiable). While stratifiability of $\CkR{Y}$ for Polish $Y$ is due to Gartside and Reznichenko~\cite{GartsideReznichenko2000} and the finite-test idea follows Tamano~\cite[Section~2]{Tamano2008}, the construction below handles arbitrary separable metric ranges $E$ and directly produces a closed-set stratification suitable for restriction to subspaces.
+
+\subsection*{Parametrizing compact subsets by Baire space}
+
+For $h \in \NN$, define the \emph{principal box} $P_h = \{t \in \NN : t \le h\} = \prod_{i \in \N} \{0, 1, \dots, h(i)\}$. By Tychonoff's theorem, $P_h$ is compact. Conversely, if $K \subseteq \NN$ is compact, its image under each coordinate projection is a compact subset of discrete $\N$, hence finite and bounded above by some $h(i) \in \N$; thus $K \subseteq P_h$.
+
+\begin{lemma}\label{lem:open-sections}
+If $V \subseteq \NN$ is open and $P_h \subseteq V$, there exists $n \in \N$ such that every $t \in \NN$ satisfying $t(i) \le h(i)$ for all $i < n$ belongs to $V$. Consequently, $\{h \in \NN : P_h \subseteq V\}$ is open in $\NN$.
+\end{lemma}
+
+\begin{proof}
+For each $x \in P_h$, choose $n_x \in \N$ such that the basic cylinder $C(x, n_x) = \{u \in \NN : \forall i < n_x,\, u(i) = x(i)\}$ lies in $V$. By compactness of $P_h$, finitely many cylinders $C(x_1, n_{x_1}), \dots, C(x_r, n_{x_r})$ cover $P_h$. Set $N = \max_{1 \le j \le r} n_{x_j}$. Given $t \in \NN$ with $t(i) \le h(i)$ for all $i < N$, define $u \in P_h$ by $u(i) = t(i)$ for $i < N$ and $u(i) = 0$ for $i \ge N$. Then $u \in C(x_j, n_{x_j})$ for some $j$, and since $n_{x_j} \le N$, $t$ agrees with $u$ (hence with $x_j$) on all $i < n_{x_j}$, so $t \in C(x_j, n_{x_j}) \subseteq V$.
+
+For the second claim, if $P_h \subseteq V$ and $N$ is as above, then every $b \in C(h, N)$ satisfies $P_b \subseteq V$ because any $t \in P_b$ obeys $t(i) \le b(i) = h(i)$ for all $i < N$.
+\end{proof}
+
+\begin{lemma}\label{lem:polish-resolution}
+Every nonempty Polish space $Y$ admits a family $(K(h))_{h \in \NN}$ of compact subsets such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $K(a) \subseteq K(b)$ whenever $a \le b$ in $\NN$;
+  \item every compact subset $C \subseteq Y$ is contained in $K(h)$ for some $h \in \NN$;
+  \item for every open set $V \subseteq Y$, the set $\{h \in \NN : K(h) \subseteq V\}$ is open in $\NN$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix a compatible complete metric $d$ on $Y$ and a countable dense subset $D \subseteq Y$. Consider the hyperspace $\cK(Y)$ of nonempty compact subsets of $Y$ equipped with the Hausdorff metric
+\[
+  d_H(K, L) = \max\Bigl\{\sup_{x \in K} d(x, L),\ \sup_{y \in L} d(y, K)\Bigr\}.
+\]
+We recall briefly that $(\cK(Y), d_H)$ is a nonempty Polish space. It is nonempty since $Y \neq \emptyset$. Finite nonempty subsets of $D$ form a countable dense subset: given $K \in \cK(Y)$ and $\varepsilon > 0$, cover $K$ by finitely many balls $B_d(x_1, \varepsilon/2), \dots, B_d(x_r, \varepsilon/2)$ with $x_j \in K$, and pick $d_j \in D$ with $d(x_j, d_j) < \varepsilon/2$; then $d_H(K, \{d_1, \dots, d_r\}) < \varepsilon$. For completeness, let $(K_n)$ be Cauchy in $(\cK(Y), d_H)$ and pass to a subsequence $(K_{n_k})$ with $d_H(K_{n_k}, K_{n_{k+1}}) < 2^{-k}$. Put $F_m = \cl{\bigcup_{k \ge m} K_{n_k}}$ and $K = \bigcap_{m \in \N} F_m$. Every $x \in K_{n_k}$ initiates a sequence $x_k = x, x_{k+1} \in K_{n_{k+1}}, \dots$ with $d(x_j, x_{j+1}) < 2^{-j}$, which is Cauchy in complete $Y$ and converges to a point $z \in K$ with $d(x, z) \le \sum_{j=k}^{\infty} 2^{-j} = 2^{1-k}$; thus $K \neq \emptyset$ and $\sup_{x \in K_{n_k}} d(x, K) \le 2^{1-k}$. Conversely, given $y \in K \subseteq F_m$ and $\eta > 0$, pick $j \ge m$ and $w \in K_{n_j}$ with $d(y, w) < \eta$; stepping backwards from $K_{n_j}$ to $K_{n_m}$ gives $u \in K_{n_m}$ with $d(w, u) < \sum_{l=m}^{j-1} 2^{-l} < 2^{1-m}$, so $d(y, K_{n_m}) \le 2^{1-m}$ as $\eta \to 0$. In particular, for any $\varepsilon > 0$, choosing $m$ with $2^{1-m} < \varepsilon/4$ and covering the compact set $K_{n_m}$ by finitely many $\varepsilon/2$-balls yields a finite cover of $K$ by $\varepsilon$-balls (taking $\eta = \varepsilon/4$ gives $d(y, u) < \varepsilon/2$); being closed and totally bounded in complete $Y$, $K$ is compact. Hence $K \in \cK(Y)$ and $d_H(K_{n_k}, K) \le 2^{1-k} \to 0$, so $K_n \to K$.
+
+Every nonempty Polish space $(P, \rho)$ is a continuous image of $\NN$: recursively assign to each finite sequence $s \in \N^{<\N}$ a nonempty closed set $C_s \subseteq P$ of diameter at most $2^{-|s|}$ with $C_\emptyset = P$ and $C_s = \bigcup_{k \in \N} C_{s \frown k}$ (by separability, cover $C_s$ by countably many nonempty closed balls of radius $2^{-|s|-2}$ intersected with $C_s$, repeating a member if finitely many suffice). By completeness, each branch $a \in \NN$ determines a unique point $q(a) \in \bigcap_{n \in \N} C_{a|_n}$; the map $q : \NN \to P$ is continuous (since $a|_n = b|_n \implies \rho(q(a), q(b)) \le 2^{-n}$) and surjective (for any $x \in P$, inductively pick $a(n)$ with $x \in C_{a|_{n+1}}$). Applying this to $(\cK(Y), d_H)$ yields a continuous surjection $q : \NN \to \cK(Y)$. Define
+\[
+  K(h) = \bigcup_{t \in P_h} q(t) \qquad (h \in \NN).
+\]
+We verify all properties. For compactness of $K(h)$, let $\cU$ be an open cover of $K(h)$ in $Y$. For each $t \in P_h$, compactness of $q(t)$ gives a finite subfamily $\cF_t \subseteq \cU$ with $q(t) \subseteq W_t = \bigcup \cF_t$. Let $\varepsilon_t = \inf_{y \in q(t)} d(y, Y \setminus W_t) > 0$ (or $1$ if $W_t = Y$); then $d_H(L, q(t)) < \varepsilon_t$ implies $L \subseteq W_t$. By continuity of $q$, the sets $q^{-1}(\{L \in \cK(Y) : L \subseteq W_t\})$ form an open cover of the compact set $P_h$, so finitely many of them cover $P_h$, and the union of the corresponding $\cF_t$ covers $K(h)$.
+
+Property~(i) holds because $a \le b \implies P_a \subseteq P_b$. For~(ii), if $C = \emptyset$ take $h = 0$; otherwise $C \in \cK(Y)$, so $C = q(h)$ for some $h \in \NN$, and $C \subseteq K(h)$ since $h \in P_h$. For~(iii), given open $V \subseteq Y$, the set $\cV = \{L \in \cK(Y) : L \subseteq V\}$ is open in $(\cK(Y), d_H)$ by the same $\varepsilon$-argument as above, so $O = q^{-1}(\cV)$ is open in $\NN$. Since $\{h \in \NN : K(h) \subseteq V\} = \{h \in \NN : P_h \subseteq O\}$, \cref{lem:open-sections} implies it is open.
+\end{proof}
+
+\subsection*{A countable network and finite monotone tests}
+
+\begin{lemma}\label{lem:ck-network}
+If $Y$ is second countable and $(E, d)$ is a separable metric space, then $\Ck{Y}{E}$ has a countable network (and is therefore separable).
+\end{lemma}
+
+\begin{proof}
+Fix countable bases $\cB_Y$ of $Y$ and $\cB_E$ of $E$, and let $J = \cB_Y \times \cB_E$. For each finite subset $T \subseteq J$, put
+\[
+  M_T = \{g \in \Ck{Y}{E} : g(A) \subseteq V \text{ for all } (A, V) \in T\}.
+\]
+The family $\{M_T : T \subseteq J \text{ finite}\}$ is countable. Given an open set $U \subseteq \Ck{Y}{E}$ and $f \in U$, choose a compact $K \subseteq Y$ and $r > 0$ with $N(f, K, r) \subseteq U$. For each $y \in K$, choose $V_y \in \cB_E$ with $f(y) \in V_y \subseteq B_d(f(y), r/2)$, and then $A_y \in \cB_Y$ with $y \in A_y \subseteq f^{-1}(V_y)$. By compactness of $K$, finitely many sets $A_{y_1}, \dots, A_{y_m}$ cover $K$. Set $T = \{(A_{y_j}, V_{y_j}) : 1 \le j \le m\}$. Clearly $f \in M_T$. For any $g \in M_T$ and $z \in K$, pick $j$ with $z \in A_{y_j}$; then both $g(z)$ and $f(z)$ belong to $V_{y_j} \subseteq B_d(f(y_j), r/2)$, so $d(g(z), f(z)) < r$. Thus $M_T \subseteq N(f, K, r) \subseteq U$. Finally, picking one point from each nonempty member of a countable network gives a countable dense subset.
+\end{proof}
+
+\begin{lemma}\label{lem:finite-monotone-tests}
+Let $A, B \subseteq \NN$ with $A$ closed. Suppose that for every $a \in A$, there exists $b \in B$ such that $b \le a$ and $b(i) = 0$ for all sufficiently large $i$. Then there exists a finite subset $S \subseteq B$ such that for every monotone $a \in A$, there is $b \in S$ with $b \le a$.
+\end{lemma}
+
+\begin{proof}
+For $n \in \N$ and $p \in \NN$, say that $p$ \emph{escapes at length $n$} if for every finite subset $S \subseteq B$, there exists a monotone $a \in A$ such that $a(i) = p(i)$ for all $i < n$ and $b \not\le a$ for all $b \in S$. Suppose for contradiction that the conclusion fails. Then the constant sequence $0$ escapes at length $0$.
+
+We show that if $p$ escapes at length $n$, then there exists $r \in \NN$ agreeing with $p$ on $\{0, \dots, n - 1\}$ that escapes at length $n + 1$. First apply the escape hypothesis at $p$ with $S = \emptyset$ to obtain some $a \in A$, and by hypothesis choose $b \in B$ and $k \in \N$ with $b \le a$ and $b(i) = 0$ for all $i \ge k$. Let $m = \max_{i < k} b(i)$ (or $0$ if $k = 0$). For each $j \in \{0, \dots, m - 1\}$, define $r_j \in \NN$ by $r_j(n) = j$ and $r_j(i) = p(i)$ for $i \neq n$. If none of the $r_j$ escaped at length $n + 1$, we could choose for each $j < m$ a finite subset $S_j \subseteq B$ witnessing the failure. Applying the escape hypothesis for $p$ at length $n$ to the finite set $S' = \{b\} \cup \bigcup_{j < m} S_j$ yields a monotone $c \in A$ agreeing with $p$ on $\{0, \dots, n - 1\}$ with $v \not\le c$ for all $v \in S'$. If $c(n) \ge m$, then for every $i < n$ we have $b(i) \le a(i) = p(i) = c(i)$, while for every $i \ge n$ monotonicity of $c$ gives $b(i) \le m \le c(n) \le c(i)$ (since $b(i) \le m$ for $i < k$ and $b(i) = 0 \le m$ for $i \ge k$), so $b \le c$, contradicting $b \in S'$. Thus $j = c(n) < m$, so $c$ agrees with $r_j$ on $\{0, \dots, n\}$ and avoids every member of $S_j \subseteq S'$, contradicting the choice of $S_j$.
+
+Recursively choosing $p_0 = 0$ and $p_{n+1}$ extending $p_n$ at length $n$ and escaping at length $n + 1$, define $p(i) = p_{i+1}(i)$. Then $p_n(i) = p(i)$ for all $i < n$. If $p \notin A$, since $A$ is closed some basic cylinder $C(p, n)$ misses $A$; yet $p_n$ escapes at length $n$, giving $a \in A \cap C(p, n)$, a contradiction. Hence $p \in A$. By hypothesis choose $b \in B$ and $k \in \N$ with $b \le p$ and $b(i) = 0$ for all $i \ge k$. Because $p_k$ escapes at length $k$, there exists $a \in A$ agreeing with $p_k$ (and thus with $p$) on $\{0, \dots, k - 1\}$ such that $b \not\le a$. Yet $b(i) \le p(i) = a(i)$ for $i < k$ and $b(i) = 0 \le a(i)$ for $i \ge k$, so $b \le a$, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{thm:ck-strat}
+Let $Y$ be a Polish space and let $(E, d)$ be a separable metric space. Then $\Ck{Y}{E}$ admits a closed-set stratification (and is therefore stratifiable and normal), and every subspace $H \subseteq \Ck{Y}{E}$ also admits a closed-set stratification.
+\end{theorem}
+
+\begin{proof}
+First note that if $S$ is any closed-set stratification on a topological space $X$ and $H \subseteq X$ is any subspace, then setting $S_H(n, F) = H \cap S(n, \cl{F}^X)$ for closed $F \subseteq H$ defines a closed-set stratification on $H$: openness, containment, monotonicity, and decrease are immediate, and if $x \in H$ lies in $\cl{S_H(n, F)}^H$ for every $n$, then $x \in \cl{S(n, \cl{F}^X)}^X$ for every $n$, so $x \in \cl{F}^X \cap H = \cl{F}^H = F$ by~(S4).
+
+Now consider $X = \Ck{Y}{E}$. If $X$ has at most one element, the trivial assignment $S(n, F) = F$ is a closed-set stratification. Otherwise $Y$ and $E$ are both nonempty. Let $q : \NN \to \cK(Y)$ be the continuous surjection and $K(h) = \bigcup_{t \in P_h} q(t)$ the family from the proof of \cref{lem:polish-resolution}. By \cref{lem:ck-network}, $\Ck{Y}{E}$ is separable; fix a dense sequence $(f_m)_{m \in \N}$ in $\Ck{Y}{E}$. For each $i = (m, n) \in \N \times \N$, put $r_i = 2^{-n}/4 > 0$, let $T = \{a \in \NN : a \text{ is monotone}\}$, and define
+\[
+  L(i, a) = N(f_m, K(a), r_i), \qquad U(i, a) = N(f_m, K(a), 3 r_i) \qquad (a \in T).
+\]
+We verify that the families $\cP_i = \{(L(i, a), U(i, a)) : a \in T\}$ form a $\sigma$-cushioned pair-base on $\Ck{Y}{E}$. Clearly each $L(i, a)$ is open and contained in $U(i, a)$.
+
+To check the cushioned condition, fix $i = (m, n)$ and $g \in \Ck{Y}{E}$. We construct an open neighbourhood $W$ of $g$ such that for every $a \in T$, if $g \notin U(i, a)$ then $W \cap L(i, a) = \emptyset$. Write $f = f_m$ and $r = r_i$, and consider the open subsets of $Y$
+\[
+  V_0 = \{y \in Y : 2r < d(g(y), f(y))\}, \qquad V_1 = \{y \in Y : d(g(y), f(y)) < 3r\}.
+\]
+Let $A = \{a \in \NN : K(a) \not\subseteq V_1\}$ and $B = \{b \in \NN : q(b) \cap V_0 \neq \emptyset\}$. By \cref{lem:polish-resolution}(iii), $A$ is closed. Note that $\{L \in \cK(Y) : L \cap V_0 \neq \emptyset\}$ is open in $(\cK(Y), d_H)$ (if $y \in L \cap V_0$ and $B_d(y, \varepsilon) \subseteq V_0$, then $d_H(L', L) < \varepsilon \implies L' \cap V_0 \neq \emptyset$), so $B$ is open by continuity of $q$. For any $a \in A$, choose $y \in K(a) \setminus V_1$; then $y \in q(t)$ for some $t \le a$, and $d(g(y), f(y)) \ge 3r > 2r$ gives $t \in B$. Since $B$ is open, some cylinder $C(t, k)$ lies in $B$. Define $b \in \NN$ by $b(j) = t(j)$ for $j < k$ and $b(j) = 0$ for $j \ge k$. Then $b \in B$, $b \le t \le a$, and $b(j) = 0$ for all $j \ge k$. By \cref{lem:finite-monotone-tests}, there is a finite set $S \subseteq B$ such that every monotone $a \in A$ satisfies $b \le a$ for some $b \in S$.
+
+Put $K_0 = \bigcup_{b \in S} q(b)$ (compact) and $W = N(g, K_0, r)$, an open neighbourhood of $g$. Suppose $a \in T$ and $g \notin U(i, a)$. Then $K(a) \not\subseteq V_1$, so $a \in A$, and hence there exists $b \in S$ with $b \le a$. Since $b \in B$, pick $y \in q(b) \cap V_0$. Note that $y \in K_0$ and $y \in q(b) \subseteq K(a)$ (as $b \in P_a$). If $z \in W \cap L(i, a)$, then $d(g(y), z(y)) < r$ and $d(z(y), f(y)) < r$, so $d(g(y), f(y)) < 2r$ by the triangle inequality, contradicting $y \in V_0$. Thus $W \cap L(i, a) = \emptyset$. Consequently, for any $\mathcal{J} \subseteq T$ and any $g \notin \bigcup_{a \in \mathcal{J}} U(i, a)$, the neighbourhood $W$ misses $\bigcup_{a \in \mathcal{J}} L(i, a)$, proving that $\cP_i$ is cushioned.
+
+To check that $\bigcup_i \cP_i$ is a pair-base, let $O \subseteq \Ck{Y}{E}$ be open and $f \in O$. Choose compact $K \subseteq Y$ and $n \in \N$ with $N(f, K, 2^{-n}) \subseteq O$. By \cref{lem:polish-resolution}(ii), pick $b \in \NN$ with $K \subseteq K(b)$, and define $a \in T$ by $a(j) = \max_{l \le j} b(l)$; then $b \le a$, so $K \subseteq K(a)$. Put $r = 2^{-n}/4$. Since $(f_m)$ is dense and $N(f, K(a), r)$ is an open neighbourhood of $f$, choose $m \in \N$ with $f_m \in N(f, K(a), r)$. Setting $i = (m, n)$, we have $f \in L(i, a)$, and for any $g \in U(i, a)$ and $y \in K \subseteq K(a)$,
+\[
+  d(g(y), f(y)) \le d(g(y), f_m(y)) + d(f_m(y), f(y)) < 3r + r = 2^{-n},
+\]
+so $U(i, a) \subseteq N(f, K, 2^{-n}) \subseteq O$. Applying \cref{lem:strat-basic}(c) yields a closed-set stratification on $\Ck{Y}{E}$ (and hence stratifiability, since singletons are closed in $\Ck{Y}{E}$ as $E$ is metric).
+\end{proof}
+
+\section{Hereditary Weak Approximation by Points}\label{sec:wap}
+
+In this section we prove that for every Polish space $Y$ and separable metric space $E$, every subspace of $\Ck{Y}{E}$ enjoys a strong hereditary form of $\WAP$: every point in the closure of a subset $A$ is already in the closure of a subset $S \subseteq A$ whose closure is countable and scattered. This immediately answers Gruenhage's question (\TbeOp{3456}).
+
+\subsection*{A sequential prefix model and colour capture}
+
+Let $\enat = \N \cup \{\infty\}$ denote the one-point compactification of discrete $\N$ (so a neighbourhood of $\infty$ contains $\{k \in \N : k \ge N\} \cup \{\infty\}$ for some $N \in \N$). Let $\Lambda$ be the set of all sequences $z : \N \to \enat$ that are eventually $\infty$ (i.e., there exists $n \in \N$ with $z(i) = \infty$ for all $i \ge n$). For each $n \in \N$, define the truncation map $\sigma_n : \enat^{\N} \to \Lambda$ by
+\[
+  \sigma_n(q)(i) = \begin{cases} q(i) & \text{if } i < n,\\ \infty & \text{if } i \ge n. \end{cases}
+\]
+Equip $\Lambda$ with the final (direct-limit) topology induced by the maps $(\sigma_n)_{n \in \N}$: a subset $O \subseteq \Lambda$ is open if and only if $\sigma_n^{-1}(O)$ is open in the compact product space $\enat^{\N}$ for every $n \in \N$. In this topology, $\Lambda$ is a \emph{sequential} space: if $A \subseteq \Lambda$ is sequentially closed, then for every $n$ the preimage $\sigma_n^{-1}(A)$ is sequentially closed in the metrizable space $\enat^{\N}$, hence closed, so $A$ is closed in $\Lambda$.
+
+Write $\mathbf{o} \in \Lambda$ for the constant sequence with value $\infty$. For $b \in \NN$, define the \emph{box}
+\[
+  \operatorname{box}(b) = \{z \in \Lambda : \forall i \in \N,\, b(i) \le z(i)\}.
+\]
+Note that $\mathbf{o} \in \operatorname{box}(b)$, and each $\operatorname{box}(b)$ is open in $\Lambda$ because $\sigma_n^{-1}(\operatorname{box}(b)) = \{q \in \enat^{\N} : \forall i < n,\, b(i) \le q(i)\}$ is open (each $\{a \in \enat : k \le a\}$ is open in $\enat$).
+
+\begin{lemma}\label{lem:box-basis}
+Every open neighbourhood $O$ of $\mathbf{o}$ in $\Lambda$ contains $\operatorname{box}(b)$ for some $b \in \NN$. Consequently, for any $A \subseteq \Lambda$, we have $\mathbf{o} \in \cl{A}$ if and only if $A \cap \operatorname{box}(b) \neq \emptyset$ for every $b \in \NN$.
+\end{lemma}
+
+\begin{proof}
+Call a pair $(n, b) \in \N \times \NN$ \emph{good} if $\sigma_n(q) \in O$ for every $q \in \enat^{\N}$ satisfying $b(i) \le q(i)$ for all $i < n$. Clearly $(0, 0)$ is good since $\sigma_0(q) = \mathbf{o} \in O$.
+
+Suppose $(n, b)$ is good. The set $K = \{q \in \enat^{\N} : \forall i < n,\, b(i) \le q(i)\}$ is closed in $\enat^{\N}$ and hence compact. Consider the continuous map $\iota : \enat^{\N} \times \enat \to \enat^{\N}$ that replaces the $n$-th coordinate of $q$ with $t \in \enat$. Whenever $(q, t) \in K \times \{\infty\}$, we have $\sigma_{n+1}(\iota(q, \infty)) = \sigma_n(q) \in O$, so $K \times \{\infty\} \subseteq (\sigma_{n+1} \circ \iota)^{-1}(O)$, which is open in $\enat^{\N} \times \enat$. By the generalized tube lemma, there exist open sets $U \supseteq K$ and $V \ni \infty$ with $U \times V \subseteq (\sigma_{n+1} \circ \iota)^{-1}(O)$. Pick $k \in \N$ such that $\{a \in \enat : k \le a\} \subseteq V$. Defining $b' \in \NN$ by $b'(n) = k$ and $b'(i) = b(i)$ for $i \neq n$, any $q \in \enat^{\N}$ with $b'(i) \le q(i)$ for all $i < n + 1$ satisfies $(q, q(n)) \in K \times V \subseteq U \times V$, so $\sigma_{n+1}(q) = \sigma_{n+1}(\iota(q, q(n))) \in O$. Thus $(n + 1, b')$ is good.
+
+Iterating produces a sequence $b_0, b_1, \dots \in \NN$ such that $(n, b_n)$ is good and $b_{n+1}$ agrees with $b_n$ on $\{0, \dots, n - 1\}$. Define $b(i) = b_{i+1}(i)$; then $b_n(i) = b(i)$ for all $i < n$. Given $z \in \operatorname{box}(b)$, choose $n$ such that $z(i) = \infty$ for all $i \ge n$. Then $b_n(i) = b(i) \le z(i)$ for all $i < n$, so $z = \sigma_n(z) \in O$. The second sentence follows immediately.
+\end{proof}
+
+Now let $Z$ be a sequential space and $(M, d_M)$ a compact metric space. For $R \subseteq Z \times M$, define
+\[
+  \operatorname{cap}(R) = \{p \in Z \times M : \exists S \subseteq R,\ p \in \cl{S} \text{ and } \cl{\operatorname{pr}_2(S)} \text{ is countable}\},
+\]
+where $\operatorname{pr}_1 : Z \times M \to Z$ and $\operatorname{pr}_2 : Z \times M \to M$ are the coordinate projections.
+
+\begin{lemma}\label{lem:color-capture}
+For every $R \subseteq Z \times M$, the projection $\operatorname{pr}_1(\operatorname{cap}(R))$ is closed in $Z$. Hence, if $x \in \cl{\operatorname{pr}_1(R)}$, there exist $m \in M$ and $S \subseteq R$ such that $(x, m) \in \cl{S}$ and $\cl{\operatorname{pr}_2(S)}$ is countable.
+\end{lemma}
+
+\begin{proof}
+We first note a metric estimate: if $c_n \to m$ in $M$ and $F_n \subseteq B_{d_M}(c_n, 1/(n+1))$ for all $n \in \N$, then $\cl{\bigcup_{n \in \N} F_n} \subseteq \{m\} \cup \bigcup_{n \in \N} \cl{F_n}$. Indeed, for any $y \neq m$, put $r = d_M(y, m)/3 > 0$ and choose $N$ such that $d_M(c_n, m) < r$ and $1/(n+1) < r$ for all $n \ge N$. Then $\bigcup_{n \in \N} F_n \subseteq \cl{B}_{d_M}(m, 2r) \cup \bigcup_{n=0}^{N-1} \cl{F_n}$; the right-hand side is closed, and $y \notin \cl{B}_{d_M}(m, 2r)$, so $y \in \cl{\bigcup_n F_n}$ forces $y \in \cl{F_n}$ for some $n < N$.
+
+Using this, we show that $\operatorname{cap}(R)$ is sequentially closed. Let $p_n \in \operatorname{cap}(R)$ converge to $a \in Z \times M$. For each $n$, pick $S_n \subseteq R$ with $p_n \in \cl{S_n}$ and $\cl{\operatorname{pr}_2(S_n)}$ countable, and set $T_n = S_n \cap \operatorname{pr}_2^{-1}(B_{d_M}(\operatorname{pr}_2(p_n), 1/(n+1)))$. Since $\operatorname{pr}_2^{-1}(B_{d_M}(\operatorname{pr}_2(p_n), 1/(n+1)))$ is an open neighbourhood of $p_n$, we still have $p_n \in \cl{T_n}$. Put $T = \bigcup_{n \in \N} T_n \subseteq R$. Since $p_n \in \cl{T}$ for all $n$ and $p_n \to a$, we get $a \in \cl{T}$. Moreover, $\operatorname{pr}_2(p_n) \to \operatorname{pr}_2(a)$ and $\operatorname{pr}_2(T_n) \subseteq B_{d_M}(\operatorname{pr}_2(p_n), 1/(n+1))$, so the metric estimate gives
+\[
+  \cl{\operatorname{pr}_2(T)} \subseteq \{\operatorname{pr}_2(a)\} \cup \bigcup_{n \in \N} \cl{\operatorname{pr}_2(T_n)} \subseteq \{\operatorname{pr}_2(a)\} \cup \bigcup_{n \in \N} \cl{\operatorname{pr}_2(S_n)},
+\]
+which is countable. Hence $a \in \operatorname{cap}(R)$.
+
+To show $\operatorname{pr}_1(\operatorname{cap}(R))$ is closed in the sequential space $Z$, let $z_n \to x$ in $Z$ with $z_n = \operatorname{pr}_1(q_n)$ and $q_n \in \operatorname{cap}(R)$. By compactness (hence sequential compactness) of the metric space $M$, pass to a subsequence $(q_{n_k})$ whose second coordinates converge to some $m \in M$. Then $q_{n_k} \to (x, m)$, so $(x, m) \in \operatorname{cap}(R)$ and $x \in \operatorname{pr}_1(\operatorname{cap}(R))$. The second assertion follows because $R \subseteq \operatorname{cap}(R)$ (witnessed by singletons).
+\end{proof}
+
+\subsection*{Scattered closure witnesses}
+
+A subset $K$ of a topological space $X$ is \emph{scattered} if every nonempty subset $D \subseteq K$ contains a point $x \in D$ that is isolated in $D$ (i.e., there exists an open neighbourhood $U$ of $x$ in $X$ with $D \cap U = \{x\}$).
+
+\begin{lemma}\label{lem:scattered-witness}
+Let $X$ be a topological space, $(M, d_M)$ a compact metric space, and $e : X \to M$ a continuous injection. Let $A \subseteq X$, $x \in X$, and let $(U_a)_{a \in \NN}$ be a family of subsets of $X$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $a \le b \implies U_b \subseteq U_a$;
+  \item for every $y \in X$, the set $\{a \in \NN : y \in U_a\}$ is open in $\NN$;
+  \item $A \cap U_a \neq \emptyset$ for every $a \in \NN$;
+  \item every neighbourhood $O$ of $x$ contains $U_a$ for some $a \in \NN$.
+\end{enumerate}
+Then there exists $S \subseteq A$ such that $x \in \cl{S}$, $\cl{S}$ is countable, and $\cl{S}$ is scattered.
+\end{lemma}
+
+\begin{proof}
+For $a \in \NN$ and $n \in \N$, write $\operatorname{pref}(a, n) = \sigma_n(i \mapsto a(i)) \in \Lambda$. Note that for any $b \in \NN$, $\operatorname{pref}(a, n) \in \operatorname{box}(b)$ if and only if $b(i) \le a(i)$ for all $i < n$. Define the label set $R \subseteq \Lambda \times M$ by
+\begin{multline*}
+  R = \bigl\{(z, e(y)) : y \in A \text{ and } \exists a \in \NN,\, \exists n \in \N,\, z = \operatorname{pref}(a, n)\\
+  \text{and } \forall b \in \NN,\ (\forall i < n,\, b(i) \le a(i)) \implies y \in U_b\bigr\}.
+\end{multline*}
+We claim that $\mathbf{o} \in \cl{\operatorname{pr}_1(R)}$. By \cref{lem:box-basis}, let $b \in \NN$. By~(iii), pick $y \in A \cap U_b$. By~(ii), choose $n \in \N$ such that $y \in U_c$ for all $c \in C(b, n)$. For any $b' \in \NN$ with $b'(i) \le b(i)$ for all $i < n$, define $c \in C(b, n)$ by $c(i) = b(i)$ for $i < n$ and $c(i) = b'(i)$ for $i \ge n$; then $b' \le c$, so~(i) gives $y \in U_c \subseteq U_{b'}$. Hence $(\operatorname{pref}(b, n), e(y)) \in R$ and $\operatorname{pref}(b, n) \in \operatorname{box}(b)$, proving $\mathbf{o} \in \cl{\operatorname{pr}_1(R)}$.
+
+By \cref{lem:color-capture} (as $\Lambda$ is sequential and $M$ is compact metric), there exist $m \in M$ and $Q \subseteq R$ such that $(\mathbf{o}, m) \in \cl{Q}$ and $K = \cl{\operatorname{pr}_2(Q)}$ is countable. Define
+\[
+  S = \{y \in A : \exists z \in \Lambda,\ (z, e(y)) \in Q\} \subseteq A.
+\]
+
+To see $x \in \cl{S}$, let $O$ be any open neighbourhood of $x$. By~(iv), choose $b \in \NN$ with $U_b \subseteq O$. Since $\operatorname{box}(b) \times M$ is an open neighbourhood of $(\mathbf{o}, m)$ in $\Lambda \times M$, it contains some $(z, w) \in Q \subseteq R$. By definition of $R$ and injectivity of $e$, there is a unique $y \in A$ with $e(y) = w$, and $z \in \operatorname{box}(b)$ forces $y \in U_b \subseteq O$. Thus $y \in S \cap O$.
+
+Since $e(S) \subseteq \operatorname{pr}_2(Q) \subseteq K$ and $K$ is closed in $M$, continuity of $e$ gives $\cl{S} \subseteq e^{-1}(K)$. Because $e$ is injective and $K$ is countable, $\cl{S}$ is countable. Finally, $K$ is a countable closed subset of the complete metric space $M$, so $K$ is scattered: if some nonempty $D \subseteq K$ had no isolated points, then $\cl{D} \subseteq K$ would be a nonempty perfect set in a complete metric space, which contains a copy of $2^{\N}$ by standard binary splitting (choose inductively disjoint closed balls of diameter at most $2^{-n}$ centred at points of $\cl{D}$) and would therefore be uncountable. Pulling back along the continuous injection $e$ shows that $\cl{S}$ is scattered: for any nonempty $D \subseteq \cl{S}$, picking an isolated point $e(y)$ of $e(D)$ with open neighbourhood $U \subseteq M$ gives $D \cap e^{-1}(U) = \{y\}$.
+\end{proof}
+
+\begin{theorem}\label{thm:hereditary-wap}
+Let $Y$ be a Polish space, $(E, d)$ a separable metric space, and $H \subseteq \Ck{Y}{E}$ any subspace. For every $A \subseteq H$ and every $f \in \cl{A}^H$, there exists $S \subseteq A$ such that $f \in \cl{S}^H$ and $\cl{S}^H$ is countable and scattered. In particular, every subspace of $\Ck{Y}{E}$ has $\WAP$, resolving Gruenhage's problem~\textup{\TbeOp{3456}}.
+\end{theorem}
+
+\begin{proof}
+If $Y = \emptyset$ or $E = \emptyset$, then $\Ck{Y}{E}$ has at most one element and the statement holds trivially with $S = A$. Assume $Y$ and $E$ are nonempty. Let $(K(h))_{h \in \NN}$ be the family of compact subsets of $Y$ from \cref{lem:polish-resolution}. Fix a countable dense subset $(d_n)_{n \in \N}$ of $Y$. Since $(E, d)$ is separable metric, it embeds into the Hilbert cube $\I^{\N}$ (using a countable dense set $(e_k)_{k \in \N}$ in $E$, map $w \mapsto (\min(1, d(w, e_k)))_{k \in \N}$); let $j : E \to \I^{\N}$ be a continuous injection. Set $M = (\I^{\N})^{\N}$, a compact metrizable space, and define $e : H \to M$ by $e(u)(n) = j(u(d_n))$. Then $e$ is continuous (since evaluation at each point of $Y$ is continuous in the compact-open topology) and injective (if $e(u) = e(v)$, then $u$ and $v$ agree on the dense set $\{d_n : n \in \N\}$ and hence everywhere by continuity).
+
+For $a \in \NN$, define $\tau(a) \in \NN$ by $\tau(a)(i) = a(i + 1)$, and set
+\[
+  U_a = \{u \in H : d(u(t), f(t)) < 2^{-a(0)} \text{ for all } t \in K(\tau(a))\}.
+\]
+We verify (i)--(iv) of \cref{lem:scattered-witness} for $X = H$, $e$, $f$, $A$, and $(U_a)$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $a \le b$, then $\tau(a) \le \tau(b)$ and $a(0) \le b(0)$, so $K(\tau(a)) \subseteq K(\tau(b))$ and $2^{-b(0)} \le 2^{-a(0)}$, giving $U_b \subseteq U_a$.
+  \item For $u \in H$ and $a \in \NN$ with $u \in U_a$, the set $V = \{t \in Y : d(u(t), f(t)) < 2^{-a(0)}\}$ is open and contains $K(\tau(a))$. By \cref{lem:polish-resolution}(iii) and continuity of $\tau$, the set $\{b \in \NN : b(0) = a(0) \text{ and } K(\tau(b)) \subseteq V\}$ is an open neighbourhood of $a$ contained in $\{b \in \NN : u \in U_b\}$.
+  \item Since $f \in \cl{A}^H$ and each $U_a$ is an open neighbourhood of $f$ in $H$, we have $A \cap U_a \neq \emptyset$.
+  \item Any neighbourhood $O$ of $f$ in $H$ contains $H \cap N(f, C, 2^{-n})$ for some compact $C \subseteq Y$ and $n \in \N$. By \cref{lem:polish-resolution}(ii), choose $h \in \NN$ with $C \subseteq K(h)$, and define $a \in \NN$ by $a(0) = n$ and $a(i + 1) = h(i)$. Then $U_a \subseteq H \cap N(f, C, 2^{-n}) \subseteq O$.
+\end{enumerate}
+\cref{lem:scattered-witness} therefore yields $S \subseteq A$ with $f \in \cl{S}^H$ and $\cl{S}^H$ countable and scattered.
+
+To deduce $\WAP$, let $A \subseteq H$ be non-closed, and pick $f \in \cl{A}^H \setminus A$. Choose $S \subseteq A$ as above. Since $\cl{S}^H \setminus A$ is nonempty (it contains $f$) and contained in the scattered set $\cl{S}^H$, it has an isolated point $q$: there is an open neighbourhood $U$ of $q$ in $H$ such that $(\cl{S}^H \setminus A) \cap U = \{q\}$. Because $H$ is regular (being a subspace of the normal space $\Ck{Y}{E}$ by \cref{thm:ck-strat} and \cref{lem:strat-basic}(e)), choose a closed neighbourhood $V$ of $q$ in $H$ with $V \subseteq U$, and set $B = S \cap V \subseteq A$. Then $q \in \cl{B}^H$ (every open neighbourhood $O$ of $q$ meets $S$ inside $O \cap \Int(V) \subseteq B$), and $\cl{B}^H \subseteq V \subseteq U$ while $\cl{B}^H \subseteq \cl{S}^H$, so $\cl{B}^H \setminus A \subseteq (\cl{S}^H \setminus A) \cap U = \{q\}$. Hence $\cl{B}^H \setminus A = \{q\}$.
+\end{proof}
+
+\section{From Weak Approximation to an \texorpdfstring{$M_1$}{M\_1} Base}\label{sec:tamano-fusion}
+
+Mizokami, Shimane, and Kitamura~\cite{MizokamiShimaneKitamura2001} proved that every stratifiable space with $\WAP$ is an $M_1$-space. Here we give a complete, self-contained proof for stratifiable spaces admitting a countable network, which suffices for all Polish compact-open spaces $\Ck{Y}{E}$. Throughout this section, $X$ is a $T_1$ space equipped with a fixed closed-set stratification $S$.
+
+\subsection*{Profile sampling and the relative Tamano criterion}
+
+A subset $T \subseteq X$ is \emph{ambient closed discrete} if every subset of $T$ is closed in $X$. By \cref{lem:expand-and-refine}(a), every ambient closed discrete set $T$ admits a locally finite family $(W_s)_{s \in T}$ of open sets with $s \in W_s$ for all $s \in T$ (apply the lemma to the pairwise disjoint locally finite closed family $(\{s\})_{s \in T}$: for any $x \in X$, the set $T \setminus \{x\}$ is closed, so its complement is an open neighbourhood of $x$ meeting $\{s\}$ only if $s = x$).
+
+\begin{lemma}\label{lem:sample-profiles}
+Let $A \subseteq X$ and let $\cF = (F_i)_{i \in I}$ be a $\CP$ family of closed subsets of $X$. Then there exists a sequence $(T_n)_{n \in \N}$ of ambient closed discrete subsets of $A$ such that for every $i \in I$,
+\[
+  A \cap F_i \subseteq \cl{\Bigl(\bigcup_{n \in \N} T_n\Bigr) \cap F_i}.
+\]
+\end{lemma}
+
+\begin{proof}
+First, for any single $\CP$ family $\cH = (H_\alpha)_{\alpha \in \Lambda}$ of closed sets, \cref{lem:profile-spec} yields ambient closed discrete subsets $D_l \subseteq A$ ($l \in \N$) such that for every $x \in A$, there exist $l \in \N$ and $y \in D_l$ with $\pi_{\cH}(y) = \pi_{\cH}(x)$. Indeed, for each $l \in \N$ and each profile $p \subseteq \Lambda$ with $A \cap L_l(p) \neq \emptyset$, pick a single point $y_{l,p} \in A \cap L_l(p)$ and let $D_l$ be the set of chosen points. Any subset $B \subseteq D_l$ is the union of the family $(B \cap \{y_{l,p}\})_p$, which is locally finite by \cref{lem:profile-spec}(d) and consists of closed sets (singletons or $\emptyset$), hence $B$ is closed. Coverage follows from \cref{lem:profile-spec}(b)--(c).
+
+Now apply \cref{prop:strat-quasi-and-sigma}(a) to obtain a $\sigma$-$\CP$ closed quasi-base $(\cQ_j)_{j \in \N}$ on $X$. For each $k \in \N$, the finite union $\cH_k = \bigcup_{j=0}^{k} (\cQ_j \cup \{F_i : i \in I\})$ is a $\CP$ family of closed sets (intersecting the certificate neighbourhoods for the finitely many rows). Applying the first paragraph to $\cH_k$ produces ambient closed discrete sets $D_{k,l} \subseteq A$ ($l \in \N$) and, for each $x \in A$ and $k \in \N$, a point $s_k(x) \in D_{k,l_k}$ having the exact same membership profile as $x$ in $\cH_k$.
+
+Then $s_k(x) \to x$ as $k \to \infty$: for any open $O \ni x$, pick $j \in \N$, $B \in \cQ_j$, and open $N$ with $x \in N \subseteq B \subseteq O$; for all $k \ge j$, we have $B \in \cH_k$ and $x \in B$, so $s_k(x) \in B \subseteq O$. Moreover, for every $i \in I$ and every $k \in \N$, we have $F_i \in \cH_k$, so $x \in F_i \implies s_k(x) \in F_i$. Reindexing $(D_{k,l})_{k,l \in \N}$ as $(T_n)_{n \in \N}$ via our pairing bijection, every $x \in A \cap F_i$ is the limit of $(s_k(x))_{k \in \N}$ in $(\bigcup_n T_n) \cap F_i$.
+\end{proof}
+
+\begin{definition}\label{def:positive-at}
+For a subset $D \subseteq X$ and a point $p \in X$, we say that $p$ is \emph{positive relative to $D$}, written $p \in \operatorname{Pos}(D)$, if there exists a $\CP$ family $(H_O)_{O \in \cO_p}$ of closed sets such that for every $O \in \cO_p$:
+\[
+  p \in H_O, \qquad H_O \subseteq O, \qquad D \cap H_O \subseteq \cl{\Int(H_O)}.
+\]
+Define the \emph{good locus} of $D$ by
+\[
+  \operatorname{good}(D) = \{x \in X : x \in \operatorname{Pos}(D \cup \{x\})\}.
+\]
+\end{definition}
+
+Clearly $D \subseteq E \implies \operatorname{good}(E) \subseteq \operatorname{good}(D)$. Note also the Tamano condition at $p$: $p \in \operatorname{Pos}(X)$ if and only if there is a $\CP$ family $(U_O)_{O \in \cO_p}$ of open sets with $p \in \cl{U_O}$ and $U_O \subseteq O$ for every $O \in \cO_p$. Indeed, given $(H_O)$ witnessing $p \in \operatorname{Pos}(X)$, we have $\cl{\Int(H_O)} = H_O$, so $U_O = \Int(H_O)$ works (inheriting the certificate condition from $(H_O)$); conversely, given $(U_O)$, by regularity pick for each $O \in \cO_p$ an open $V_O \ni p$ with $\cl{V_O} \subseteq O$, and put $H_O = \cl{U_{V_O}}$.
+
+\begin{lemma}[Boundary repair]\label{lem:repair}
+Let $D, A \subseteq X$ satisfy $A \subseteq \operatorname{good}(D)$. Let $(F_i)_{i \in I}$ be a $\CP$ family of closed sets and $(O_i)_{i \in I}$ a family of open sets with $A \cap F_i \subseteq O_i$ for every $i \in I$. Then there exists a $\CP$ family $(L_i)_{i \in I}$ of closed sets such that for every $i \in I$:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $F_i \subseteq L_i \subseteq F_i \cup O_i$;
+  \item $D \cap \bigl(L_i \setminus \cl{\Int(L_i)}\bigr) \subseteq \bigl(F_i \setminus \cl{\Int(F_i)}\bigr) \setminus \cl{A \cap F_i}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:sample-profiles}, choose ambient closed discrete sets $T_n \subseteq A$ ($n \in \N$) with $A \cap F_i \subseteq \cl{(\bigcup_n T_n) \cap F_i}$ for every $i \in I$. For each $n \in \N$, choose a locally finite family $(W_{n,s})_{s \in T_n}$ of open sets with $s \in W_{n,s}$. For each $n \in \N$ and $s \in T_n$, since $s \in A \subseteq \operatorname{good}(D)$, choose a $\CP$ family $(H_{n,s}(U))_{U \in \cO_s}$ of closed sets witnessing $s \in \operatorname{Pos}(D \cup \{s\})$.
+
+For $n \in \N$, $s \in T_n$, and $i \in I$, define
+\[
+  E_{n,s,i} = \begin{cases} H_{n,s}\bigl(W_{n,s} \cap O_i \cap S(n, F_i)\bigr) & \text{if } s \in F_i,\\ \emptyset & \text{if } s \notin F_i. \end{cases}
+\]
+Whenever $s \in F_i$, the set $W_{n,s} \cap O_i \cap S(n, F_i)$ is an open neighbourhood of $s$ (since $s \in A \cap F_i \subseteq O_i$ and $F_i \subseteq S(n, F_i)$). For fixed $n$ and $s$, the family $(E_{n,s,i})_{i \in I}$ consists of closed sets and is $\CP$ (it is obtained by reindexing $(H_{n,s}(U))$ and inserting $\emptyset$ at missing indices, which preserves the certificate condition).
+
+Now set $P_{n,i} = \bigcup_{s \in T_n} E_{n,s,i}$ and $L_i = F_i \cup \bigcup_{n \in \N} P_{n,i}$. For any $J \subseteq I$ and any $n \in \N$, we have
+\[
+  \bigcup_{i \in J} P_{n,i} = \bigcup_{s \in T_n} \Bigl(\bigcup_{i \in J} E_{n,s,i}\Bigr).
+\]
+Since $E_{n,s,i} \subseteq W_{n,s}$ and $(W_{n,s})_{s \in T_n}$ is locally finite, this is a locally finite union of closed sets and is therefore closed. Moreover, each $P_{n,i}$ lies in $O_i \cap S(n, F_i)$. Thus for every $J \subseteq I$, setting $C = \bigcup_{i \in J} F_i$ (closed) and $R_n = \bigcup_{i \in J} P_{n,i}$ (closed), property~(S2) gives $R_n \subseteq S(n, C) \subseteq \cl{S(n, C)}$, so $\bigcup_{i \in J} L_i = C \cup \bigcup_n R_n$ is closed by \cref{lem:strat-layers-and-targets}(a). Hence each $L_i$ is closed and $(L_i)_{i \in I}$ is $\CP$.
+
+Property~(i) is immediate since $P_{n,i} \subseteq O_i$. For~(ii), note that for every $n, s, i$, we have $(D \cup \{s\}) \cap E_{n,s,i} \subseteq \cl{\Int(E_{n,s,i})} \subseteq \cl{\Int(L_i)}$. Now let $x \in D \cap (L_i \setminus \cl{\Int(L_i)})$. Then $x$ cannot belong to any $E_{n,s,i}$, so $x \in F_i$. Also $x \notin \cl{\Int(F_i)}$ because $F_i \subseteq L_i$. Finally, for every $n \in \N$ and $y \in T_n \cap F_i$, we have $y \in E_{n,y,i}$ and therefore $y \in \cl{\Int(L_i)}$; thus $(\bigcup_n T_n) \cap F_i \subseteq \cl{\Int(L_i)}$, whence $\cl{A \cap F_i} \subseteq \cl{(\bigcup_n T_n) \cap F_i} \subseteq \cl{\Int(L_i)}$, so $x \notin \cl{A \cap F_i}$.
+\end{proof}
+
+\begin{proposition}[Tamano criterion]\label{prop:tamano-criterion}
+If $X = \operatorname{Pos}(X)$, then $X$ admits a $\sigma$-$\CP$ open base (and is therefore an $M_1$-space).
+\end{proposition}
+
+\begin{proof}
+By \cref{prop:strat-quasi-and-sigma}(a), fix a $\sigma$-$\CP$ closed quasi-base $(\cQ_n)_{n \in \N}$ on $X$. For each $n \in \N$, let $J_n = \{(F, O) \in \cQ_n \times \tau_X : F \subseteq O\}$. The reindexed family $(F)_{(F, O) \in J_n}$ is $\CP$ and closed, and every $x \in X$ belongs to $\operatorname{good}(X) = \operatorname{Pos}(X)$. Apply \cref{lem:repair} with $D = A = X$ to obtain a $\CP$ family $(L_{n,j})_{j \in J_n}$ of closed sets such that for every $j = (F, O) \in J_n$, we have $F \subseteq L_{n,j} \subseteq O$ and
+\[
+  L_{n,j} \setminus \cl{\Int(L_{n,j})} \subseteq (F \setminus \cl{\Int(F)}) \setminus \cl{F} = \emptyset,
+\]
+so $\cl{\Int(L_{n,j})} = L_{n,j}$. Put $\cB_n = \{\Int(L_{n,j}) : j \in J_n\}$. Each $\cB_n$ is a family of open sets and is $\CP$ because it inherits the certificate condition from $(L_{n,j})_{j \in J_n}$ (as $\cl{\Int(L_{n,j})} = L_{n,j}$). Finally, if $x \in O$ with $O$ open, choose $n \in \N$, $F \in \cQ_n$, and open $N$ with $x \in N \subseteq F \subseteq O$; setting $j = (F, O) \in J_n$, we get $x \in N \subseteq \Int(L_{n,j}) \subseteq L_{n,j} \subseteq O$. Since $X$ is $T_1$ and normal (\cref{lem:strat-basic}(e)), hence regular, $X$ is $M_1$.
+\end{proof}
+
+\subsection*{Good loci, exhaustion, and fusion}
+
+\begin{lemma}\label{lem:good-closed}
+Suppose $X$ has $\WAP$. Then for every closed subset $D \subseteq X$, we have $D^c \subseteq \operatorname{good}(D)$, and $\operatorname{good}(D)$ is closed in $X$.
+\end{lemma}
+
+\begin{proof}
+For $p \in D^c$, apply \cref{lem:strat-layers-and-targets}(b) (using \cref{prop:strat-quasi-and-sigma}(a)) to the closed singleton $\{p\}$ and the open family $(O \cap D^c)_{O \in \cO_p}$ to obtain a $\CP$ family $(H_O)_{O \in \cO_p}$ of closed sets with $p \in \Int(H_O)$ and $H_O \subseteq O \cap D^c$. Then $(D \cup \{p\}) \cap H_O = \{p\} \subseteq \cl{\Int(H_O)}$, so $p \in \operatorname{good}(D)$.
+
+Suppose for contradiction that $\operatorname{good}(D)$ is not closed. By $\WAP$, pick $B \subseteq \operatorname{good}(D)$ and $p \in X$ with $\cl{B} \setminus \operatorname{good}(D) = \{p\}$. Since $D^c \subseteq \operatorname{good}(D)$, we must have $p \in D$. Apply \cref{lem:strat-layers-and-targets}(b) to $\{p\}$ and $\cO_p$ to obtain a $\CP$ family $(N_O)_{O \in \cO_p}$ of closed sets with $p \in \Int(N_O)$ and $N_O \subseteq O$. Set $F_O = N_O \cap \cl{B}$; then $(F_O)_{O \in \cO_p}$ is a $\CP$ family of closed sets (for any $J \subseteq \cO_p$, $\bigcup_{O \in J} F_O = (\bigcup_{O \in J} N_O) \cap \cl{B}$ is closed) satisfying $p \in F_O \subseteq O$.
+
+Apply \cref{lem:repair} to $D$, $A = \operatorname{good}(D)$, $(F_O)$, and $(O)$ to obtain a $\CP$ family $(L_O)_{O \in \cO_p}$ of closed sets with $p \in F_O \subseteq L_O \subseteq O$. We show that $D \cap L_O \subseteq \cl{\Int(L_O)}$, which puts $p \in \operatorname{Pos}(D) = \operatorname{Pos}(D \cup \{p\})$ and thus $p \in \operatorname{good}(D)$, a contradiction. Let $x \in D \cap L_O$ and suppose $x \notin \cl{\Int(L_O)}$. By \cref{lem:repair}(ii), $x \in F_O \subseteq \cl{B}$ and $x \notin \cl{\operatorname{good}(D) \cap F_O}$. Since $x \notin \operatorname{good}(D)$ (otherwise $x \in \operatorname{good}(D) \cap F_O$), we have $x \in \cl{B} \setminus \operatorname{good}(D) = \{p\}$, so $x = p$. Yet $p \in \cl{B}$ and $p \in \Int(N_O)$ imply that every open neighbourhood $V$ of $p$ meets $B$ inside $V \cap \Int(N_O) \subseteq \operatorname{good}(D) \cap F_O$, so $p \in \cl{\operatorname{good}(D) \cap F_O}$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:positive-exhaustion}
+Suppose $X$ has $\WAP$ and admits a countable network $\cN$. Then there exists an increasing sequence $(D_n)_{n \in \N}$ of closed subsets of $X$ such that $D_0 = \emptyset$, $\bigcup_{n \in \N} D_n = X$, and $\operatorname{good}(D_n) = X$ for every $n \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Enumerate $\cN \cup \{\emptyset\}$ as $(B_i)_{i \in \N}$. First, we claim that any point $p \in X$ satisfying $p \notin \bd(\cl{B_i})$ for all $i \in \N$ lies in $\operatorname{good}(X)$. For each $i \in \N$, put $V_i = \cl{B_i}$ if $p \in \cl{B_i}$ and $V_i = X$ otherwise; then $V_i$ is closed and $p \in \Int(V_i)$. The sets $C_n = \bigcap_{i=0}^{n} V_i$ are closed, decreasing, and satisfy $p \in \Int(C_n)$. For every $O \in \cO_p$, by regularity choose an open $U \ni p$ with $\cl{U} \subseteq O$, and using the network choose $i$ with $p \in B_i \subseteq U$; then $C_i \subseteq V_i = \cl{B_i} \subseteq \cl{U} \subseteq O$. Letting $k(O)$ be such an index, the family $\bigl(\cl{\Int(C_{k(O)})}\bigr)_{O \in \cO_p}$ is closed and $\CP$ (being a reindexing of a decreasing sequence of closed sets), and witnesses $p \in \operatorname{Pos}(X) = \operatorname{good}(X)$.
+
+Now put $F_m = \bigcup_{i=0}^{m-1} \bd(\cl{B_i})$ and $E_m = \operatorname{good}(X) \cup F_m$ for $m \in \N$. Each $\bd(\cl{B_i})$ is closed with empty interior, so each finite union $F_m$ is closed and nowhere dense. By \cref{lem:good-closed}, $\operatorname{good}(X)$ is closed, so each $E_m$ is closed. The sets $E_m$ are increasing and cover $X$ (any $x \in X$ either avoids all $\bd(\cl{B_i})$, placing it in $\operatorname{good}(X) \subseteq E_0$, or lies in $\bd(\cl{B_i}) \subseteq E_{i+1}$). Moreover, for every $m \in \N$, we have $F_m^c \subseteq \operatorname{good}(E_m)$: if $y \in \operatorname{good}(X)$ then $y \in \operatorname{good}(E_m)$ by monotonicity of $\operatorname{good}$, and if $y \notin \operatorname{good}(X)$ and $y \notin F_m$ then $y \in E_m^c \subseteq \operatorname{good}(E_m)$ by \cref{lem:good-closed}. Thus the dense set $F_m^c$ is contained in $\operatorname{good}(E_m)$, which is closed by \cref{lem:good-closed}; therefore $\operatorname{good}(E_m) = X$. Setting $D_0 = \emptyset$ and $D_{m+1} = E_m$ completes the proof.
+\end{proof}
+
+\begin{theorem}\label{thm:wap-implies-m1}
+Every stratifiable space with a countable network and $\WAP$ is an $M_1$-space.
+\end{theorem}
+
+\begin{proof}
+Let $X$ be stratifiable (with closed-set stratification $S$ from \cref{lem:strat-basic}(d)), have a countable network, and have $\WAP$. Let $(D_n)_{n \in \N}$ be the exhaustion from \cref{lem:positive-exhaustion}. By \cref{prop:tamano-criterion}, it suffices to prove that every $p \in X$ lies in $\operatorname{Pos}(X)$.
+
+Fix $p \in X$. Recall the open separation operator $\side(A, B)$ from~\eqref{eq:side-def}. For a closed set $D \subseteq X$, define a \emph{row over $D$} to be a pair of families $(F_O, V_O)_{O \in \cO_p}$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item $(F_O)_{O \in \cO_p}$ is a $\CP$ family of closed sets with $p \in F_O \subseteq O$ and $D \cap F_O \subseteq \cl{\Int(F_O)}$;
+  \item each $V_O$ is open with $F_O \setminus D \subseteq V_O \subseteq O \cap \side(F_O, D)$.
+\end{enumerate}
+
+At $n = 0$ ($D_0 = \emptyset$), put $F_O^0 = \{p\}$ and $V_O^0 = O \cap \side(\{p\}, \emptyset)$; since $X$ is $T_1$, this is a row over $D_0$ (the family of constant singletons $\{p\}$ is $\CP$ because $\{p\}^c$ is open).
+
+Given a row $(F_O^n, V_O^n)$ over $D_n$, we construct a row $(F_O^{n+1}, V_O^{n+1})$ over $D_{n+1}$ with $F_O^n \subseteq F_O^{n+1} \subseteq F_O^n \cup V_O^n$ and $V_O^{n+1} \subseteq V_O^n$. Since $\operatorname{good}(D_{n+1}) = X$, apply \cref{lem:repair} with $D = D_{n+1}$, $A = D_n^c$, $(F_O^n)$, and $(V_O^n)$ (note that $A \cap F_O^n = F_O^n \setminus D_n \subseteq V_O^n$) to obtain a $\CP$ family $(F_O^{n+1})_{O \in \cO_p}$ of closed sets with $F_O^n \subseteq F_O^{n+1} \subseteq F_O^n \cup V_O^n \subseteq O$. To check $D_{n+1} \cap F_O^{n+1} \subseteq \cl{\Int(F_O^{n+1})}$, suppose $x \in D_{n+1} \cap F_O^{n+1}$ and $x \notin \cl{\Int(F_O^{n+1})}$. By \cref{lem:repair}(ii), $x \in F_O^n$, $x \notin \cl{\Int(F_O^n)}$, and $x \notin \cl{D_n^c \cap F_O^n}$. In particular $x \in D_n$, so property~(i) at stage $n$ yields $x \in \cl{\Int(F_O^n)}$, a contradiction. Finally, set $V_O^{n+1} = V_O^n \cap \side(F_O^{n+1}, D_{n+1})$. Clearly $V_O^{n+1}$ is open and lies in $V_O^n \cap O \cap \side(F_O^{n+1}, D_{n+1})$, and if $x \in F_O^{n+1} \setminus D_{n+1}$ then $x \in \side(F_O^{n+1}, D_{n+1})$ and $x \in (F_O^n \cup V_O^n) \setminus D_n \subseteq V_O^n$ (since $D_n \subseteq D_{n+1}$).
+
+Now set $L_O = \bigcup_{n \in \N} F_O^n$ for each $O \in \cO_p$. Clearly $p \in L_O \subseteq O$. For every $n$ and $O$, the sequence $(F_O^k \cup V_O^k)_{k \in \N}$ is decreasing, and $(F_O^k)_{k \in \N}$ is increasing, so $L_O \subseteq F_O^n \cup V_O^n$.
+
+We show that for every subset $J \subseteq \cO_p$, the union $U_J = \bigcup_{O \in J} L_O$ is closed. Let $x \notin U_J$. Choose $n \in \N$ with $x \in D_n$, and set $C = \bigcup_{O \in J} F_O^n$. Then $C$ is closed (as $(F_O^n)$ is $\CP$ and closed) and $x \notin C$. Consider the open neighbourhood $W = C^c \cap \side(D_n, C)$ of $x$. For any $z \in W$ and $O \in J$: we cannot have $z \in F_O^n$ (as $F_O^n \subseteq C$), and we cannot have $z \in V_O^n$ (as $V_O^n \subseteq \side(F_O^n, D_n)$, which is disjoint from $\side(D_n, C)$ by the disjointness property in the proof of \cref{lem:strat-basic}(e), since $F_O^n \subseteq C$ and $D_n \subseteq D_n$). Hence $z \notin F_O^n \cup V_O^n \supseteq L_O$, so $W \cap U_J = \emptyset$. Thus $U_J$ is closed. In particular each $L_O$ is closed and $(L_O)_{O \in \cO_p}$ is $\CP$.
+
+Finally, for any $x \in L_O$, pick $n$ with $x \in F_O^n$ and $m$ with $x \in D_m$; setting $k = \max(m, n)$ gives $x \in D_k \cap F_O^k \subseteq \cl{\Int(F_O^k)} \subseteq \cl{\Int(L_O)}$. Therefore $(L_O)_{O \in \cO_p}$ witnesses $p \in \operatorname{Pos}(X)$.
+\end{proof}
+
+\begin{corollary}\label{cor:hereditary-m1}
+For every Polish space $Y$ and every separable metric space $E$, the compact-open space $\Ck{Y}{E}$ is hereditarily an $M_1$-space. In particular, $\CkR{Y}$ is hereditarily $M_1$ for every Polish space $Y$ (answering Gruenhage and Tamano~\textup{\TbeOp{1844}}), and $\CkR{\NN}$ is an $M_1$-space (answering Gartside and Reznichenko~\cite[Ch.~15, Problem~5, p.~148]{Gruenhage2007} and recovering Tamano~\cite[Theorem~1]{Tamano2008}, \textup{\TbeOp{0217}}).
+\end{corollary}
+
+\begin{proof}
+Let $H \subseteq \Ck{Y}{E}$ be any subspace. By \cref{thm:ck-strat}, $H$ is stratifiable (since $\Ck{Y}{E}$ is $T_1$ and admits a closed-set stratification, which restricts to $H$). By \cref{lem:ck-network}, $\Ck{Y}{E}$ has a countable network, which restricts by intersection to a countable network on $H$. By \cref{thm:hereditary-wap}, $H$ has $\WAP$. Thus \cref{thm:wap-implies-m1} shows that $H$ is an $M_1$-space.
+\end{proof}
+
+\section{Guarded Bases, \texorpdfstring{$\mu$}{mu}-Spaces, and Zero-Dimensional Perfect Preimages}\label{sec:guarded}
+
+In this final section we prove a unified obstruction showing that whenever a function space with a countable network admits a \emph{guarded base}, a single countable sequence of test sets must cover the domain. We apply this obstruction in three ways: to embeddings of $\CkR{Y}$ and $\Cp{Y}$ into countable products of layered spaces, to perfect preimages of $\CkR{Y}$ inside such products, and to perfect preimages of $\CkR{\NN}$ that are stratifiable with a clopen base.
+
+\subsection*{The guarded-base coverage theorem}
+
+\begin{definition}\label{def:guarded-base}
+A topological space $X$ has a \emph{guarded base} if there exists a countable family $\cD$ of open subsets of $X$ such that for every open set $U \subseteq X$ and every $x \in U$, there exist an open set $V \subseteq X$ and a sequence $(O_j)_{j \in \N}$ of subsets of $X$ satisfying:
+\[
+  x \in V \subseteq U, \qquad V = \bigcap_{j \in \N} O_j, \qquad \forall j \in \N,\, \forall y \in V,\, \exists W \in \cD,\ y \in W \subseteq O_j.
+\]
+\end{definition}
+
+Note that any space $X$ with a countable network $\cN$ satisfies the \emph{Lindel\"of-subcover property} for every subspace $A \subseteq X$: given open sets $(V_a)_{a \in A}$ with $a \in V_a$, there is a countable subset $S \subseteq A$ with $A \subseteq \bigcup_{a \in S} V_a$ (for each $B \in \cN$ contained in some $V_a$, pick one such $a$).
+
+\begin{lemma}[Raising a test function]\label{lem:reach-one}
+Let $Y$ be a completely regular space, $p \in Y$, and $K_0 \subseteq K_1 \subseteq \cdots$ an increasing sequence of closed subsets of $Y$ with $p \notin K_n$ for all $n \in \N$. Denote by $C_b(Y, \I)$ the complete metric space of continuous maps $f : Y \to \I$ with the uniform metric $d_\infty(f, g) = \sup_{y \in Y} |f(y) - g(y)|$. Let $U \subseteq C_b(Y, \I)$ be a nonempty open set with $U = \bigcap_{n \in \N} O_n$ such that for every $n \in \N$ and every $f \in U$, there exists $j \in \N$ satisfying
+\[
+  \forall g \in C_b(Y, \I),\quad g|_{K_j} = f|_{K_j} \implies g \in O_n.
+\]
+Then there exists $g \in U$ with $g(p) = 1$.
+\end{lemma}
+
+\begin{proof}
+First note the elementary step: for any $f \in C_b(Y, \I)$, $j \in \N$, and $h \in [0, 1 - f(p)]$, complete regularity yields a continuous function $b : Y \to \I$ with $b(p) = 0$ and $b|_{K_j} = 1$. Setting $g(y) = \min\bigl(1, f(y) + h(1 - b(y))\bigr)$ defines $g \in C_b(Y, \I)$ satisfying $g|_{K_j} = f|_{K_j}$, $d_\infty(f, g) \le h$, and $g(p) = f(p) + h$.
+
+Define the continuous radius function $a : C_b(Y, \I) \to \R$ by $a(f) = \inf_{g \notin U} d_\infty(f, g)$ (or $a(f) = 1$ if $U = C_b(Y, \I)$). Then $a(f) > 0$ for all $f \in U$, and $d_\infty(f, g) < a(f) \implies g \in U$ whenever $f \in U$. Set $\delta(f) = \min(1 - f(p), a(f)/2)$.
+
+Start with any $f_0 \in U$ and $k_0 = 0$. Given $f_n \in U$ and $k_n \in \N$, choose $j_n \in \N$ such that every $g \in C_b(Y, \I)$ agreeing with $f_n$ on $K_{j_n}$ lies in $O_n$, put $k_{n+1} = \max(k_n, j_n)$, and apply the elementary step to $f_n$, $K_{k_{n+1}}$, and $h = \delta(f_n) \in [0, 1 - f_n(p)]$ to obtain $f_{n+1} \in C_b(Y, \I)$ with $f_{n+1}|_{K_{k_{n+1}}} = f_n|_{K_{k_{n+1}}}$, $d_\infty(f_n, f_{n+1}) \le \delta(f_n)$, and $f_{n+1}(p) = f_n(p) + \delta(f_n)$. Since $\delta(f_n) \le a(f_n)/2 < a(f_n)$, we have $f_{n+1} \in U$.
+
+The real sequence $(f_n(p))_{n \in \N}$ is nondecreasing and bounded above by $1$, hence Cauchy. By the triangle inequality, for all $n \le m$,
+\[
+  d_\infty(f_n, f_m) \le \sum_{l=n}^{m-1} d_\infty(f_l, f_{l+1}) \le \sum_{l=n}^{m-1} (f_{l+1}(p) - f_l(p)) = f_m(p) - f_n(p),
+\]
+so $(f_n)$ is Cauchy in the complete metric space $C_b(Y, \I)$ and therefore converges uniformly to some $g \in C_b(Y, \I)$. For each $n \in \N$, since $(K_k)$ is increasing and $(k_l)$ is nondecreasing, $f_m$ agrees with $f_n$ on $K_{k_{n+1}}$ for all $m \ge n + 1$; passing to the pointwise limit gives $g|_{K_{k_{n+1}}} = f_n|_{K_{k_{n+1}}}$, and hence $g|_{K_{j_n}} = f_n|_{K_{j_n}}$, so $g \in O_n$. Thus $g \in \bigcap_n O_n = U$. Finally, by continuity of $f \mapsto f(p)$ and $\delta$, passing to the limit in $f_{n+1}(p) = f_n(p) + \delta(f_n)$ yields $\delta(g) = 0$. Since $a(g) > 0$, this forces $g(p) = 1$.
+\end{proof}
+
+\begin{theorem}[Necessary coverage]\label{thm:necessary-coverage}
+Let $Y$ be a completely regular space, and let $X$ be a space with a countable network $\cN$ and a guarded base $\cD$. Let $\operatorname{ev} : X \times Y \to \R$ be a map such that $x \mapsto \operatorname{ev}(x, y)$ is continuous for every $y \in Y$, and let $\iota : C_b(Y, \I) \to X$ be a continuous map with $\operatorname{ev}(\iota(f), y) = f(y)$ for all $f \in C_b(Y, \I)$ and $y \in Y$. Let $\cB$ be a collection of closed subsets of $Y$ containing $\emptyset$ and closed under finite unions, and suppose that for every open $U \subseteq X$ and $x \in U$, there exist $K \in \cB$ and an open $V \subseteq X$ with $x \in V \subseteq U$ such that whenever $x' \in V$ and $\operatorname{ev}(x', \cdot)|_K = \operatorname{ev}(x'', \cdot)|_K$, we have $x'' \in V$. Then there exists a sequence $(K_n)_{n \in \N}$ in $\cB$ with $\bigcup_{n \in \N} K_n = Y$.
+\end{theorem}
+
+\begin{proof}
+For each $W \in \cD$ and $x \in W$, choose $K_{W,x} \in \cB$ and an open neighbourhood $V_{W,x} \subseteq W$ of $x$ saturated with respect to restriction to $K_{W,x}$. Using the countable network $\cN$, extract a countable subset $S_W \subseteq W$ with $W = \bigcup_{x \in S_W} V_{W,x}$. Since $\cD$ is countable, the family $\{\emptyset\} \cup \{K_{W,x} : W \in \cD,\, x \in S_W\} \subseteq \cB$ is countable; enumerate it as $(E_i)_{i \in \N}$ and put $K_n = \bigcup_{i=0}^{n} E_i \in \cB$. Then $(K_n)_{n \in \N}$ is increasing, and for every $W \in \cD$ and $x \in W$, there exists $n \in \N$ such that $\operatorname{ev}(x', \cdot)|_{K_n} = \operatorname{ev}(x, \cdot)|_{K_n} \implies x' \in W$.
+
+Suppose for contradiction that some $p \in Y$ lies outside $\bigcup_{n \in \N} K_n$. Let $A = \{x \in X : \operatorname{ev}(x, p) < 1/2\}$ (open in $X$), and let $z_0 \in C_b(Y, \I)$ be the constant zero function, so $\iota(z_0) \in A$. Since $\cD$ is a guarded base, choose an open $V \subseteq X$ with $\iota(z_0) \in V \subseteq A$ and sets $(O_j)_{j \in \N}$ with $V = \bigcap_{j \in \N} O_j$ such that for every $j$ and every $y \in V$, some $W \in \cD$ satisfies $y \in W \subseteq O_j$. Then $\iota^{-1}(V)$ is a nonempty open subset of $C_b(Y, \I)$ equal to $\bigcap_j \iota^{-1}(O_j)$. For any $j \in \N$ and $f \in \iota^{-1}(V)$, pick $W \in \cD$ with $\iota(f) \in W \subseteq O_j$, and then $n \in \N$ such that agreement with $\iota(f)$ on $K_n$ forces membership in $W$; hence any $g \in C_b(Y, \I)$ with $g|_{K_n} = f|_{K_n}$ satisfies $\iota(g) \in W \subseteq O_j$. \cref{lem:reach-one} yields $g \in \iota^{-1}(V)$ with $g(p) = 1$, contradicting $\iota(g) \in V \subseteq A$.
+\end{proof}
+
+\subsection*{Obstructions from layered products}
+
+\begin{lemma}\label{lem:layer-tests}
+Let $X$ have a countable network $\cN$, let $h : X \to Z$ be continuous, and let $M \subseteq Z$ be metrizable. Then there exists a countable family $\cD$ of open subsets of $X$ such that whenever $V \subseteq Z$ is open and $x \in X$ satisfies $h(x) \in M \cap V$, there exists $W \in \cD$ with $x \in W$ and $W \cap h^{-1}(M) \subseteq h^{-1}(V)$.
+\end{lemma}
+
+\begin{proof}
+Put $F = h^{-1}(M)$. Restricting $\cN$ to $F$ and pushing it forward along the surjection $h|_F : F \to h(F)$ yields a countable network on $h(F)$, which is therefore separable. Being a subspace of the metrizable space $M$, the space $h(F)$ is second countable; fix a countable base $\cB$ for $h(F)$. For each $B \in \cB$, choose an open set $W_B \subseteq X$ with $W_B \cap F = (h|_F)^{-1}(B)$, and set $\cD = \{W_B : B \in \cB\}$. Given open $V \subseteq Z$ and $x \in F$ with $h(x) \in V$, pick $B \in \cB$ with $h(x) \in B \subseteq h(F) \cap V$; then $x \in W_B$ and $W_B \cap F \subseteq h^{-1}(V)$.
+\end{proof}
+
+\begin{proposition}\label{prop:layered-guarded}
+Suppose $X$ has a countable network $\cN$ and embeds homeomorphically (via $q : X \to \prod_{i \in \N} Z_i$) into a countable product of layered spaces $Z_i = \bigcup_{j \in \N} M_{i,j}$ (each $M_{i,j}$ closed and metrizable). Then $X$ has a guarded base.
+\end{proposition}
+
+\begin{proof}
+Write $h_i(x) = q(x)_i$ and $F_{i,j} = h_i^{-1}(M_{i,j})$. For each pair $(i, j)$, apply \cref{lem:layer-tests} to obtain a countable family $\cD_{i,j}$ of open subsets of $X$. Define the countable open family
+\[
+  \cD = \{X\} \cup \bigcup_{i, j \in \N} \cD_{i,j} \cup \{F_{i,j}^c : i, j \in \N\}.
+\]
+Given an open set $U \subseteq X$ and $x \in U$, since $q$ is an embedding there exist a finite set $t \subseteq \N$ and open sets $v_i \subseteq Z_i$ ($i \in t$) such that $V = \bigcap_{i \in t} h_i^{-1}(v_i)$ satisfies $x \in V \subseteq U$. For each $n \in \N$ with unpairing $(i, j)$, put $O_n = F_{i,j}^c \cup h_i^{-1}(v_i)$ if $i \in t$, and $O_n = X$ otherwise. Clearly $V \subseteq \bigcap_n O_n$; conversely, if $y \in \bigcap_n O_n$ and $i \in t$, pick $j$ with $h_i(y) \in M_{i,j}$, so $y \in O_{\langle i, j \rangle}$ forces $y \in h_i^{-1}(v_i)$. Finally, for any $n = \langle i, j \rangle$ and $y \in V$: if $i \notin t$ take $W = X \in \cD$; if $i \in t$ and $h_i(y) \notin M_{i,j}$ take $W = F_{i,j}^c \in \cD$; and if $i \in t$ and $h_i(y) \in M_{i,j}$, \cref{lem:layer-tests} gives $W \in \cD_{i,j} \subseteq \cD$ with $y \in W$ and $W \cap F_{i,j} \subseteq h_i^{-1}(v_i)$, whence $W \subseteq O_n$.
+\end{proof}
+
+\begin{theorem}\label{thm:ck-layered}
+Let $Y$ be a second-countable Tychonoff space. If $\CkR{Y}$ embeds in a countable product of layered spaces, then $Y$ is $\sigma$-compact.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:ck-network}, $\CkR{Y}$ has a countable network. By \cref{prop:layered-guarded}, it has a guarded base. Apply \cref{thm:necessary-coverage} with $\operatorname{ev}(f, y) = f(y)$, $\iota : C_b(Y, \I) \hookrightarrow \CkR{Y}$ the natural continuous inclusion, and $\cB$ the collection of all compact subsets of $Y$ (which are closed since $Y$ is Hausdorff, contains $\emptyset$, is closed under finite unions, and supplies a test basis for $\CkR{Y}$). This yields countably many compact subsets covering $Y$.
+\end{proof}
+
+\begin{theorem}\label{thm:cp-layered}
+Let $Y$ be a Tychonoff space with a countable network $\cN_Y$. If $\Cp{Y}$ embeds in a countable product of layered spaces, then $Y$ is countable.
+\end{theorem}
+
+\begin{proof}
+We first note that $\Cp{Y}$ has a countable network: fixing a countable base $\cB_\R$ of $\R$, the sets $\{g \in \Cp{Y} : \forall (A, V) \in T,\, g(A) \subseteq V\}$ indexed by finite $T \subseteq \cN_Y \times \cB_\R$ form a countable network on $\Cp{Y}$ (given a basic open set $\{g : \forall y \in t,\, g(y) \in v_y\}$ containing $f$, pick for each $y \in t$ some $V_y \in \cB_\R$ with $f(y) \in V_y \subseteq v_y$ and $A_y \in \cN_Y$ with $y \in A_y \subseteq f^{-1}(V_y)$). By \cref{prop:layered-guarded}, $\Cp{Y}$ has a guarded base. Apply \cref{thm:necessary-coverage} with $\operatorname{ev}(f, y) = f(y)$, $\iota : C_b(Y, \I) \hookrightarrow \Cp{Y}$ the continuous inclusion, and $\cB$ the collection of all finite subsets of $Y$ (which are closed since $Y$ is $T_1$, contains $\emptyset$, is closed under finite unions, and supplies a test basis for $\Cp{Y}$). Hence $Y$ is a countable union of finite sets, i.e., countable.
+\end{proof}
+
+\subsection*{Downward preservation of guarded bases along perfect maps}
+
+\begin{lemma}\label{lem:perfect-lindelof-and-gdelta}
+Let $p : Z \to X$ be a perfect surjection.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $X$ has a countable network $\cN$, then $Z$ is Lindel\"of.
+  \item If $Z$ is Lindel\"of and embeds into a countable product of layered spaces, then $Z$ has a countable network (and hence a guarded base by \cref{prop:layered-guarded}).
+  \item If $Z$ has a guarded base, then $X$ has a guarded base.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For~(a), let $(U_i)_{i \in I}$ be an open cover of $Z$. For each $x \in X$, compactness of $p^{-1}(\{x\})$ gives a finite set $t_x \subseteq I$ with $p^{-1}(\{x\}) \subseteq V_x = \bigcup_{i \in t_x} U_i$. Since $p$ is closed, $W_x = X \setminus p(Z \setminus V_x)$ is an open neighbourhood of $x$ in $X$. Using the countable network $\cN$, pick a countable subset $S \subseteq X$ with $X = \bigcup_{x \in S} W_x$. Then $T = \bigcup_{x \in S} t_x$ is countable and $(U_i)_{i \in T}$ covers $Z$.
+
+For~(b), let $q : Z \to \prod_{i \in \N} Z_i$ be an embedding with $Z_i = \bigcup_{j \in \N} M_{i,j}$ ($M_{i,j}$ closed and metrizable), and write $h_i(z) = q(z)_i$. For each $(i, j)$, the closed subset $F_{i,j} = h_i^{-1}(M_{i,j})$ of the Lindel\"of space $Z$ is Lindel\"of, so its continuous image $h_i(F_{i,j})$ is a Lindel\"of metrizable space, hence separable (cover it for each $n \in \N$ by countably many $2^{-n}$-balls), hence second countable with countable base $\cB_{i,j}$. The countable family $\cD = \{F_{i,j} \cap h_i^{-1}(B) : i, j \in \N,\ B \in \cB_{i,j}\}$ has the property that finite intersections of its members form a countable network on $Z$: given an open $U \subseteq Z$ and $z \in U$, pick a finite set $t \subseteq \N$ and open $v_i \subseteq Z_i$ ($i \in t$) with $z \in \bigcap_{i \in t} h_i^{-1}(v_i) \subseteq U$; for each $i \in t$, choose $j_i \in \N$ with $h_i(z) \in M_{i,j_i}$ and $B_i \in \cB_{i,j_i}$ with $h_i(z) \in B_i \subseteq h_i(F_{i,j_i}) \cap v_i$, yielding $z \in \bigcap_{i \in t} (F_{i,j_i} \cap h_i^{-1}(B_i)) \subseteq U$ (where the empty intersection for $t = \emptyset$ is $Z$).
+
+For~(c), let $\cD_Z$ be a guarded base on $Z$, and let $\tau_s$ be the topology on $Z$ generated by $\cD_Z$. Then $\tau_s \subseteq \tau_Z$, $(Z, \tau_s)$ is second countable (let $\cB_s$ be a countable base for $\tau_s$), and every open set $U \in \tau_Z$ containing $z$ contains an open set $V \in \tau_Z$ with $z \in V$ that is a $G_\delta$ set in $\tau_s$: writing $V = \bigcap_j O_j$ as in \cref{def:guarded-base}, set $P_j = \bigcup\{W \in \cD_Z : W \subseteq O_j\} \in \tau_s$, so $V = \bigcap_j P_j$.
+
+For any $A \subseteq Z$, write $A^\sharp = X \setminus p(Z \setminus A) = \{x \in X : p^{-1}(\{x\}) \subseteq A\}$. This operation is monotone, commutes with arbitrary intersections, and sends $\tau_Z$-open sets to $\tau_X$-open sets (as $p$ is closed). Define the countable family of $\tau_X$-open sets
+\[
+  \cD_X = \Bigl\{\Bigl(\bigcup \cT\Bigr)^\sharp : \cT \subseteq \cB_s \text{ finite}\Bigr\}.
+\]
+Given $U \in \tau_X$ and $x \in U$, cover the compact fibre $p^{-1}(\{x\}) \subseteq p^{-1}(U)$ by finitely many $\tau_Z$-open sets $V_1, \dots, V_r \subseteq p^{-1}(U)$ that are $G_\delta$ in $\tau_s$. Their union $W = \bigcup_{k=1}^{r} V_k$ is $\tau_Z$-open and a finite union of $\tau_s$-$G_\delta$ sets, hence itself a $\tau_s$-$G_\delta$ set $W = \bigcap_{n \in \N} O_n$ with $O_n \in \tau_s$ (if $V_k = \bigcap_m P_{k,m}$, then $W = \bigcap_{(m_1,\dots,m_r) \in \N^r} \bigcup_k P_{k,m_k}$ is a countable intersection of $\tau_s$-open sets; if $r = 0$, $W = \emptyset$ is open). Then $W^\sharp$ is $\tau_X$-open, satisfies $x \in W^\sharp \subseteq U$ (by surjectivity of $p$), and equals $\bigcap_n O_n^\sharp$. For any $n \in \N$ and $y \in W^\sharp$, we have $p^{-1}(\{y\}) \subseteq W \subseteq O_n \in \tau_s$, so compactness of $p^{-1}(\{y\})$ yields a finite $\cT \subseteq \cB_s$ with $p^{-1}(\{y\}) \subseteq \bigcup \cT \subseteq O_n$, giving $y \in (\bigcup \cT)^\sharp \subseteq O_n^\sharp$ with $(\bigcup \cT)^\sharp \in \cD_X$.
+\end{proof}
+
+\begin{theorem}\label{thm:ck-perfect-layered}
+Let $Y$ be a second-countable Tychonoff space. If $\CkR{Y}$ is a perfect continuous image of a space that embeds in a countable product of layered spaces, then $Y$ is $\sigma$-compact.
+\end{theorem}
+
+\begin{proof}
+By \cref{lem:ck-network}, $\CkR{Y}$ has a countable network. By \cref{lem:perfect-lindelof-and-gdelta}, $\CkR{Y}$ has a guarded base. \cref{thm:necessary-coverage} applied to compact subsets of $Y$ concludes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:mu-failures}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Baire space $\NN$ is not $\sigma$-compact. Consequently, $\CkR{\NN}$ is neither a $\mu$-space nor a perfect continuous image of a $\mu$-space.
+  \item This disproves the questions of Gartside, Reznichenko, and Gruenhage~\cite[Ch.~15, Problem~5 remark, p.~148]{Gruenhage2007} (\TbeOp{0618}), of Gruenhage and Tamano~\cite[Sec.~7, p.~481]{Gruenhage2014} (\TbeOp{1410}), and of Nagami and Gruenhage~\cite[Ch.~15, Problem~2, p.~146]{Gruenhage2007} on whether every stratifiable space is a $\mu$-space (\TbeOp{0151}).
+  \item The space $\Cp{\I}$ is not a $\mu$-space, disproving the question of Tamano and Todor\v{c}evi\'c surveyed by Gruenhage~\cite[Sec.~11, p.~484]{Gruenhage2014} (\TbeOp{2266}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+If $\NN = \bigcup_{n \in \N} K_n$ with each $K_n$ compact, then each $K_n$ lies in some principal box $P_{b_n}$; defining $g \in \NN$ by $g(n) = b_n(n) + 1$ gives $g \notin K_n$ for all $n$, a contradiction. Thus \cref{thm:ck-layered,thm:ck-perfect-layered} give~(a). Since $\CkR{\NN}$ is stratifiable (\cref{thm:ck-strat}) and $\NN$ is Polish,~(b) follows immediately. Finally, $\I$ is an uncountable second-countable Tychonoff space, so \cref{thm:cp-layered} yields~(c).
+\end{proof}
+
+\subsection*{Obstructions from zero-dimensional perfect preimages}
+
+\begin{proposition}\label{prop:zero-dim-guarded}
+Let $Z$ be a regular space with a $\sigma$-locally finite network $(\cR_n)_{n \in \N}$ and a clopen base. Let $X$ be a space with a countable network $\cN$, and let $p : Z \to X$ be a perfect surjection. Then $X$ has a guarded base.
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:perfect-lindelof-and-gdelta}(a), $Z$ is Lindel\"of. Any locally finite family $\cR$ in a Lindel\"of space is countable: cover $Z$ by countably many open sets each meeting only finitely many members of $\cR$; every nonempty member of $\cR$ meets at least one of these sets. Hence $\cN_Z = \bigcup_{n \in \N} \cR_n$ is a countable network on $Z$.
+
+Define the countable family $\cC = \{p(\cl{B}) : B \in \cN_Z\}$ of closed subsets of $X$ (closed since $p$ is a closed map). We claim that for every open $U \subseteq X$ and $x \in U$, there exists $\mathcal{A} \subseteq \cC$ such that $\bigcup \mathcal{A}$ is closed and $x \in (\bigcup \mathcal{A})^c \subseteq U$. Indeed, cover the compact fibre $p^{-1}(\{x\}) \subseteq p^{-1}(U)$ by finitely many clopen sets $B_1, \dots, B_r \subseteq p^{-1}(U)$, and put $V = \bigcup_{k=1}^{r} B_k$ (clopen, with $p^{-1}(\{x\}) \subseteq V \subseteq p^{-1}(U)$). Set $\mathcal{A} = \{p(\cl{W}) : W \in \cN_Z,\ \cl{W} \subseteq V^c\} \subseteq \cC$. Clearly $\bigcup \mathcal{A} \subseteq p(V^c)$. Conversely, for any $z \in V^c$, regularity of $Z$ gives a closed neighbourhood $T \subseteq V^c$ of $z$, and using $\cN_Z$ we find $W \in \cN_Z$ with $z \in W \subseteq \Int(T)$, whence $\cl{W} \subseteq T \subseteq V^c$ and $p(z) \in p(\cl{W}) \subseteq \bigcup \mathcal{A}$. Thus $\bigcup \mathcal{A} = p(V^c)$, which is closed (as $V^c$ is closed and $p$ is closed), misses $x$ (since $p^{-1}(\{x\}) \subseteq V$), and satisfies $(\bigcup \mathcal{A})^c \subseteq U$ (by surjectivity of $p$).
+
+Finally, enumerate $\cC \cup \{\emptyset\}$ as $(F_n)_{n \in \N}$. For each $n \in \N$ and each $B \in \cN$, define the open set $W_{n,B} = F_n^c$ if $F_n \cap B = \emptyset$, and $W_{n,B} = X$ otherwise, and set $\cD = \{W_{n,B} : n \in \N,\, B \in \cN\}$. Then $\cD$ is a countable family of open sets in $X$. Given open $U \subseteq X$ and $x \in U$, pick $\mathcal{A} \subseteq \cC$ as above and let $O_n = F_n^c$ if $F_n \in \mathcal{A}$ and $O_n = X$ otherwise. Then $V = (\bigcup \mathcal{A})^c = \bigcap_{n \in \N} O_n$ is open with $x \in V \subseteq U$. For any $n \in \N$ and $y \in V$: if $F_n \notin \mathcal{A}$ take $W = X \in \cD$ (note that $X \in \cD$ since $\emptyset$ appears as some $F_{n_0}$ in the enumeration and $x \in U$ implies $\cN \neq \emptyset$, so $W_{n_0, B} = \emptyset^c = X$ for any $B \in \cN$); if $F_n \in \mathcal{A}$, then $y \in F_n^c$ (open), so choose $B \in \cN$ with $y \in B \subseteq F_n^c$, giving $F_n \cap B = \emptyset$ and hence $y \in W_{n,B} = F_n^c = O_n$ with $W_{n,B} \in \cD$. Thus $\cD$ is a guarded base on $X$.
+\end{proof}
+
+\begin{theorem}\label{thm:no-zero-dim-perfect}
+No stratifiable space with a clopen base admits a perfect continuous surjection onto $\CkR{\NN}$.
+\end{theorem}
+
+\begin{proof}
+Suppose $Z$ is stratifiable with a clopen base and $p : Z \to \CkR{\NN}$ is a perfect surjection. By \cref{lem:strat-basic}(d)--(e), $Z$ admits a closed-set stratification and is regular (being $T_1$ and normal). By \cref{prop:strat-quasi-and-sigma}(b), $Z$ has a $\sigma$-locally finite network. By \cref{lem:ck-network}, $\CkR{\NN}$ has a countable network. Hence \cref{prop:zero-dim-guarded} shows that $\CkR{\NN}$ has a guarded base, and \cref{thm:necessary-coverage} applied to compact subsets of $\NN$ forces $\NN$ to be $\sigma$-compact, contradicting \cref{cor:mu-failures}(a).
+\end{proof}
+
+\begin{corollary}\label{cor:summary-four}
+For the single compact-open space $\CkR{\NN}$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\CkR{\NN}$ is hereditarily an $M_1$-space (in particular, $M_1$ and stratifiable);
+  \item $\CkR{\NN}$ is not an $\EM$-space, refuting the Ceder--Nyikos conjecture~\cite[Classic Problem~IV, p.~83]{Pearl2003} that every stratifiable space is $\EM$ (\TbeOp{0368});
+  \item $\CkR{\NN}$ is not a perfect continuous image of an $M_0$-space, refuting the Ceder--Nyikos conjecture~\cite[Classic Problem~IV, p.~83]{Pearl2003} that every $M_1$-space is a perfect image of an $M_0$-space (\TbeOp{0264});
+  \item $\CkR{\NN}$ is not a perfect continuous image of a strongly zero-dimensional $M_1$-space, refuting Gruenhage's question~\cite[Ch.~15, Problem~4(2), p.~147]{Gruenhage2007} (\TbeOp{1384}).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Part~(a) is \cref{cor:hereditary-m1}. For~(b), a stratifiable space $Z$ with $\dim Z \le 0$ is $T_1$ and has a clopen base by \cref{lem:clopen-base}(a), so \cref{thm:no-zero-dim-perfect} applies. For~(c), every $M_0$-space is $M_1$, hence admits a closed-set stratification by \cref{lem:strat-basic}(d) (and is therefore stratifiable by the remark following \cref{lem:strat-basic}), and has a clopen base by definition, so \cref{thm:no-zero-dim-perfect} applies. For~(d), every strongly zero-dimensional $M_1$-space is $T_1$, stratifiable, and normal (\cref{lem:strat-basic}(d)--(e)), hence has a clopen base by \cref{lem:clopen-base}(b), so \cref{thm:no-zero-dim-perfect} applies.
+\end{proof}
+
+\subsection*{Open questions}
+
+Our results sharply separate the $\mu$-space and zero-dimensional perfect-image properties from hereditary $M_1$ inside the class of cosmic spaces, and suggest several natural follow-up questions:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Closed (non-perfect) images of $M_0$- and $\mu$-spaces.} While $\CkR{\NN}$ admits no perfect continuous surjection from a $\mu$-space, an $M_0$-space, a zero-dimensional stratifiable space, or a strongly zero-dimensional $M_1$-space, it remains natural to ask whether $\CkR{\NN}$ can be represented as a \emph{closed} continuous image of any of those classes (compare~\cite[Ch.~15, Problem~3]{Gruenhage2007}).
+  \item \emph{Domains whose $\CkR{Y}$ is stratifiable.} For a separable metrizable space $Y$, if $\CkR{Y}$ is stratifiable, must $Y$ be completely metrizable (Polish)? This is Gruenhage's question~\cite[Ch.~15, Problem~7, p.~148]{Gruenhage2007}.
+  \item \emph{Characterization of $\CkR{Y}$ as a perfect image of a $\mu$-space.} \cref{thm:ck-perfect-layered} shows that for second-countable Tychonoff $Y$, $\sigma$-compactness of $Y$ is necessary for $\CkR{Y}$ to be a perfect image of a $\mu$-space; conversely, for Polish $Y$, Gruenhage and Tamano~\cite{GruenhageTamano2005} proved $\CkR{Y}$ is a $\mu$-space when $Y$ is $\sigma$-compact. It would be interesting to determine whether $\sigma$-compactness characterizes this property among all separable metrizable spaces $Y$ for which $\CkR{Y}$ is stratifiable.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

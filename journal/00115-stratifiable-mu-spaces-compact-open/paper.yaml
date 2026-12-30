@@ -1,0 +1,215 @@
+id: TBE-J-00115
+slug: stratifiable-mu-spaces-compact-open
+title: "Stratifiable Spaces, $\\mu$-Spaces, and the Compact-Open Function Space $C_k(\\mathbb{N}^{\\mathbb{N}})$"
+short_title: "Stratifiable spaces, $\\mu$-spaces, and $C_k(\\mathbb{N}^{\\mathbb{N}})$"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "General Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+contributors:
+  - name: "Yoshito Ishiki"
+    github: "yoshito-ishiki-math"
+    role: "Directed the research and formalisation on compact-open function spaces, stratifiable spaces, and μ-spaces"
+open_problems:
+  - TBE-OP-0151
+  - TBE-OP-0217
+  - TBE-OP-0264
+  - TBE-OP-0368
+  - TBE-OP-0618
+  - TBE-OP-1384
+  - TBE-OP-1410
+  - TBE-OP-1844
+  - TBE-OP-2266
+  - TBE-OP-3456
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0151
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0217
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0264
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0368
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op0618
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1384
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1410
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op1844
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op2266
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.op3456
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.IrrC
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.irr_stratifiable
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.irr_not_nu
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.whole_wap
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.hereditary_m1
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.toM1
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.toStratifiable
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.ofStratifiable
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.ofM1
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.sigma_of_stratification
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.no_perfect
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.clopen_of_dimension
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.clopen_of_strong
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.no_m0
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.no_em3
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.no_strong_m1
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.corollary22_1
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.WeakApprox
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.good
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.outside_good
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.good_closed
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.positive_layers
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.sigmaCP_of_wap
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.finite_monotone_tests
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.stratification
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.restrictStrat
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.IndexedCP
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.indexedCP_iff_certificate
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.HasSigmaCPBase
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.HasSigmaCPClosedQuasiBase
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.HasCompressedClosedQuasiBase
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.sigmaCPClosedQuasiBase_iff_compressed
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.ClosedStratification
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closedStratification_of_closedQuasiBase
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closed_of_stratified_closed_layers
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closedCP_shrink_closedTargets
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closedProfileLayer
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closedProfileLayer_spec
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.stratification_expand_disjoint_closed
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.stratification_closed_refinement
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.transitive_neighborhood_subcube
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closedQuasiBase_of_closedStratification
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.HasSigmaCushionedPairBase
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.closedStratification_of_cushionedPairBase
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.StratifiablePunctureBands.normalSpace
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.IrregularitySamples.sample_one_row
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.IrregularitySamples.simultaneous_profile_sequences
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialTamano.TamanoAt
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoWindows.PositiveAt
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoWindows.positiveAt_univ_iff
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoRows.repair_in_open
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoRows.repair_closed_row
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoBase.layerQuasiBase_of_positive
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoBase.sigmaCPBase_of_full_layer
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.RelativeTamanoBase.sigmaCPBase_of_tamanoAt
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialBoxModel.open_contains_box
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialBoxModel.origin_closure_iff
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OpenParameterTrace.origin_in_label_closure
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OpenParameterTrace.box_forces_label
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OpenParameterTrace.compact_principalBox
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OpenParameterTrace.all_compacts_bounded
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OpenParameterTrace.open_sections_of_compact_test
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PolishCompactResolution.exists_resolution
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialColorCapture.narrow_union_closure
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialColorCapture.captured_seqClosed
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialColorCapture.projection_closed
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SequentialColorCapture.capture_at_projection
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.ScatteredTraceWitness.countable_closed_scattered
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.ScatteredTraceWitness.closed_scattered_witness
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.ScatteredTraceWitness.weak_approximation
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.CompactOpenScattered.subspace_closure_witness
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.CompactOpenScattered.hereditary_weak_approximation
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.CountableTopologyNetworks.layer_tests
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.CompactTestNetworks.compact_open_network
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.CompactTestNetworks.countable_support
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.MetricGuardFusion.reach_top
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OmittedFunctionValue.raise_at
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.OmittedFunctionValue.reach_one
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.LayeredCoordinateBases.countable_layer_base
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.NagamiCompactTestObstruction.necessary_coverage
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.NagamiCompactTestObstruction.compact_open_domain
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.NagamiCompactTestObstruction.baire_not_sigma_compact
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.NagamiCompactTestObstruction.baire_function_not_layered
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.NagamiPointwiseDomain.pointwise_network
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.NagamiPointwiseDomain.pointwise_domain
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.EncirclingNetworkBases.guarded_of_encircling
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.EncirclingNetworkBases.countable_encircles
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectSigmaNetworks.lindelof_of_compact_fibers
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectSigmaNetworks.locally_finite_countable
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectSigmaNetworks.network_of_sigma
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.ZeroDimensionalPerfectNetworks.guarded_image
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.EncirclingFunctionObstruction.cover_of_guarded
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.EncirclingFunctionObstruction.compact_open_guarded
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.EncirclingFunctionObstruction.baire_no_zero_dimensional_perfect_preimage
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.SecondCountableGDeltaBases.of_guards
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectGDeltaImages.guarded_image
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.LindelofLayeredNetworks.network_of_layers
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectNagamiFunctionObstruction.perfect_layer_guard
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectNagamiFunctionObstruction.compact_open_perfect
+  - TopologyByExample.OpenProblems.Resolved.CompactOpenFunctions.M1M3.PerfectNagamiFunctionObstruction.baire_no_perfect_layered_preimage
+summary: >-
+  Proves that for every Polish space $Y$ and separable metric space $E$, the
+  compact-open function space $C_k(Y, E)$ is hereditarily $M_1$ and has
+  hereditary weak approximation by points, and shows that $C_k(\mathbb{N}^{\mathbb{N}})$
+  is neither a $\mu$-space nor a perfect image of a $\mu$-space, an
+  $M_0$-space, a zero-dimensional stratifiable space, or a strongly
+  zero-dimensional $M_1$-space. This resolves ten catalogued problems,
+  including questions of Nagami–Gruenhage, Ceder–Nyikos, Gruenhage–Tamano,
+  and Tamano–Todorčević.
+abstract: >-
+  We study the generalized metric and function-space properties of the
+  compact-open space $C_k(Y, E)$ of continuous maps from a Polish space $Y$ to
+  a separable metric space $E$. First, using a continuous hyperspace
+  parametrization of nonempty compact subsets of $Y$ by Baire space
+  $\mathbb{N}^{\mathbb{N}}$, we construct a $\sigma$-cushioned pair-base and
+  hence a closed-set stratification on $C_k(Y, E)$ (and on every subspace), and
+  we combine a sequential box model over $(\mathbb{N} \cup \{\infty\})^{\mathbb{N}}$
+  with a Hilbert-cube evaluation map to produce scattered countable closure
+  witnesses showing that every subspace of $C_k(Y, E)$ has Simon's weak
+  approximation by points (WAP) property. This settles Gruenhage's WAP problem
+  (TBE-OP-3456). Second, adapting Tamano's pointwise approach criterion and
+  profile-sampling techniques, we give a self-contained proof that every
+  stratifiable space with a countable network and WAP is an $M_1$-space. Since
+  $C_k(Y, E)$ carries a countable network, it is hereditarily $M_1$, settling
+  the Gruenhage–Tamano problem (TBE-OP-1844) and recovering Tamano's theorem
+  that $C_k(\mathbb{N}^{\mathbb{N}})$ is $M_1$ (TBE-OP-0217). Third, we prove
+  a general guarded-base obstruction: whenever a function space with a
+  countable network admits a countable family of open sets generating countable
+  intersection descriptions of basic neighbourhoods, the underlying compact or
+  finite test sets must cover the domain. Consequently, if $Y$ is a
+  second-countable Tychonoff space and $C_k(Y)$ embeds in—or is even a perfect
+  continuous image of a space that embeds in—a countable product of spaces each
+  covered by countably many closed metrizable subspaces, then $Y$ is $\sigma$-compact; likewise, if
+  $Y$ is a Tychonoff space with a countable network and $C_p(Y)$ embeds in
+  such a product, then $Y$ is countable. Specializing to Baire space
+  $\mathbb{N}^{\mathbb{N}}$ and to $[0, 1]$ shows that $C_k(\mathbb{N}^{\mathbb{N}})$
+  is not a $\mu$-space (TBE-OP-0618, TBE-OP-1410, and hence TBE-OP-0151 on
+  stratifiable $\mu$-spaces) and not even a perfect image of a $\mu$-space,
+  while $C_p([0, 1])$ is not a $\mu$-space (TBE-OP-2266). Finally, because a
+  perfect map from a stratifiable space with a clopen base onto a space with a
+  countable network induces a guarded base, no such space maps perfectly onto
+  $C_k(\mathbb{N}^{\mathbb{N}})$. This refutes the Ceder–Nyikos Classic
+  Problem IV conjectures that every $M_1$-space is a perfect image of an
+  $M_0$-space (TBE-OP-0264) and that every stratifiable space lies in Oka's
+  class $EM_3$ (TBE-OP-0368), as well as Gruenhage's question whether every
+  $M_1$-space is a perfect image of a strongly zero-dimensional $M_1$-space
+  (TBE-OP-1384).
+novelty_note: >-
+  This article builds on Ceder's (1961) classes $M_0, M_1, M_3$, Borges's
+  (1966) stratifiable spaces, Nagami's (1970, 1971) $\mu$-spaces, Oka's (1980)
+  class $EM_3$, Tamano's (1983) pair-collection characterization of stratifiable
+  $\mu$-spaces, Simon's (1994) weak approximation by points (WAP), and
+  Mizokami, Shimane, and Kitamura's (2001) theorem that every stratifiable
+  space with WAP is $M_1$ (whose countable-network case is proved here in a
+  self-contained way). For function spaces, Gartside and Reznichenko (2000)
+  proved that $C_k(X)$ is stratifiable for every Polish space $X$, Gruenhage
+  and Tamano (2005) proved that $C_k(X)$ is $M_1$ for every $\sigma$-compact
+  Polish space $X$, and Tamano (2008, Theorem 1) proved that $C_k(P)$ is $M_1$
+  for the irrationals $P \cong \mathbb{N}^{\mathbb{N}}$; accordingly,
+  TBE-OP-0217 is presented here as a known theorem recovered by specializing
+  our hereditary $M_1$ result for Polish domains to Baire space. Tamano and
+  Todorčević (2005) studied when $C_p(X, \{0,1\})$ and $C_p(X, \mathbb{R})$
+  are $\mu$-spaces, and Gruenhage (2014, p. 484) surveyed TBE-OP-2266 as open.
+  To our knowledge, the remaining nine resolutions—hereditary WAP for Polish
+  $C_k(Y, E)$ (TBE-OP-3456), hereditary $M_1$ for Polish $C_k(Y, E)$
+  (TBE-OP-1844), failure of the $\mu$-space property for
+  $C_k(\mathbb{N}^{\mathbb{N}})$ and $C_p([0, 1])$ (TBE-OP-0618, TBE-OP-1410,
+  TBE-OP-0151, TBE-OP-2266), and the non-existence of perfect preimages of
+  $C_k(\mathbb{N}^{\mathbb{N}})$ that are $M_0$, zero-dimensional stratifiable,
+  or strongly zero-dimensional $M_1$ (TBE-OP-0264, TBE-OP-0368,
+  TBE-OP-1384)—are proved here in full without appealing to prior solutions of
+  those questions. No claim of priority is made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00115-v1.0.0.pdf"

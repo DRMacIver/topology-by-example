@@ -1,0 +1,736 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\MOBI}{\mathrm{MOBI}}
+\newcommand{\MOCI}{\mathrm{MOCI}}
+\newcommand{\Pos}{\mathrm{Pos}}
+\newcommand{\Mark}{\mathrm{Mark}}
+\newcommand{\Stream}{\mathrm{Stream}}
+\newcommand{\Flags}{\mathrm{Flags}}
+\newcommand{\Source}{\mathrm{Source}}
+\newcommand{\Atom}{\mathrm{Atom}}
+\newcommand{\vis}{\operatorname{vis}}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\last}{\operatorname{last}}
+\newcommand{\tagof}{\operatorname{tag}}
+\newcommand{\len}{\operatorname{len}}
+\newcommand{\known}{\operatorname{known}}
+\newcommand{\htof}{\operatorname{ht}}
+\newcommand{\names}{\operatorname{names}}
+\newcommand{\Ess}{\operatorname{Ess}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\V}{\mathcal{V}}
+\newcommand{\W}{\mathcal{W}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\PP}{\mathcal{P}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\DD}{\mathcal{D}}
+\newcommand{\MM}{\mathcal{M}}
+\newcommand{\SSet}{\mathcal{S}}
+
+\title[Point-Countable Bases and the Classes $\MOBI_1$ and $\MOBI_2$]{Point-Countable Bases, Perfect-Map Invariance, and the Classes $\MOBI_1$ and $\MOBI_2$}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+A topological space belongs to Arhangel'skii's class $\MOBI_1$ (respectively, $\MOBI_2$) if it is obtained from a metrizable space by a finite chain of continuous open surjections with compact Hausdorff fibres in which every intermediate space and the target are $T_1$ (respectively, Hausdorff). We prove that every $T_1$ space with a point-countable base admits such a chain of length four, with all intermediate spaces Hausdorff whenever the target is Hausdorff. The construction proceeds in two stages. First, an open map with compact Hausdorff fibres attaches a countable sequence of optional slot marks recording members of the point-countable base at each point, classifying every unmarked active label by a level index. Second, over each point and each level, we attach the one-point compactification of the discrete set of tagged finite words of pairwise distinct active labels ending in the assigned label when one is present; prefix and exclusion tests keep the projection open with compact Hausdorff fibres and yield a $\sigma$-point-finite open subbasis by restricting tests to labels displayed by a given stage. A flag-space construction then realizes any $T_1$ space with a $\sigma$-point-finite open subbasis as a two-step open image with compact Hausdorff fibres of a metrizable space, preserving Hausdorffness at the intermediate step. Combined with the preservation of point-countable bases under open maps with compact fibres from $T_1$ spaces, these results characterize $\MOBI_1$ and $\MOBI_2$ as the $T_1$ and Hausdorff spaces with point-countable bases (resolving Bennett and Chaber's \TbeOp{0802} and \TbeOp{0615}), bound the generation height of both classes by four (resolving Bennett and Chaber's \TbeOp{2217} and \TbeOp{1812}), show that $\MOBI_1 \cap T_2 = \MOBI_2$ (resolving Bennett and Chaber's \TbeOp{2219}), and yield closure under countable products (Nagami's question). Together with a self-contained proof of the Filippov--Burke--Michael theorem that perfect maps preserve point-countable bases from $T_1$ spaces, this establishes perfect-map invariance of $\MOBI_1$ and $\MOBI_2$ (resolving Arhangel'skii's \TbeOp{0803} and \TbeOp{0616}).
+\end{abstract}
+\JournalMasthead{TBE-J-00119}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6; directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00119/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+In his landmark survey of continuous mappings and generalized metric spaces, Arhangel'skii~\cite{Arhangelskii1966} introduced the class $\MOBI$ of spaces generated from metrizable spaces by finite compositions of \emph{open-bicompact} maps---that is, continuous open surjections whose fibres are compact and Hausdorff. Depending on the separation axiom required of all intermediate spaces and of the target, one obtains the classes $\MOBI_1$ ($T_1$), $\MOBI_2$ (Hausdorff), $\MOBI_3$ (regular $T_1$), and $\MOBI_4$ (normal $T_1$). Subsequent investigations by Bennett~\cite{Bennett1970}, Chaber~\cite{Chaber1976,Chaber1988,Chaber1988b}, and Bennett and Chaber~\cite{BennettChaber1990} uncovered deep connections between the classes $\MOBI_i$, covering properties, and point-countable bases (compare Worrell and Wicke~\cite{WorrellWicke1965}).
+
+In their 1990 survey chapter in \emph{Open Problems in Topology}, Bennett and Chaber~\cite{BennettChaber1990} highlighted a tightly coupled cluster of open questions concerning $\MOBI_1$ and $\MOBI_2$:
+\begin{itemize}
+  \item \emph{Point-countable base characterizations} (Bennett--Chaber~\cite[Ch.~12, Problem~5(1)--(2), p.~225]{BennettChaber1990}; \TbeOp{0802} and \TbeOp{0615}): Does every $T_1$ space with a point-countable base belong to $\MOBI_1$, and does every Hausdorff space with a point-countable base belong to $\MOBI_2$?
+  \item \emph{Bounded generation height} (Bennett--Chaber~\cite[Ch.~12, Problem~1(b), p.~224]{BennettChaber1990}; \TbeOp{2217} and \TbeOp{1812}): Is there a fixed finite integer $k$ such that every space in $\MOBI_1$ (respectively, $\MOBI_2$) belongs to the $k$-th generation?
+  \item \emph{Comparison on Hausdorff spaces} (Bennett--Chaber~\cite[Ch.~12, Problem~6, p.~225]{BennettChaber1990}; \TbeOp{2219}): Does every Hausdorff space in $\MOBI_1$ also belong to $\MOBI_2$?
+  \item \emph{Perfect-map invariance} (Arhangel'skii, cited in~\cite[Ch.~12, Problem~3, p.~225]{BennettChaber1990}; \TbeOp{0803} and \TbeOp{0616}): Are $\MOBI_1$ and $\MOBI_2$ invariant under perfect maps onto $T_1$ and Hausdorff spaces, respectively?
+  \item \emph{Countable productivity} (Nagami, cited in~\cite[Ch.~12, Problem~2, p.~224]{BennettChaber1990}): Are $\MOBI_1$ and $\MOBI_2$ closed under countable Cartesian products?
+\end{itemize}
+An important subtlety separates $\MOBI_1$ from the class $\MOCI$ studied by Chaber~\cite{Chaber1988}. In $\MOCI$, the fibres of the open maps are assumed only to be compact, without requiring Hausdorffness; Chaber showed that $\MOCI$ coincides with the class of all $T_1$ spaces having a point-countable base. For $\MOBI_1$ and $\MOBI_2$, however, every fibre must be both compact and Hausdorff, and for $\MOBI_2$ every intermediate space must be Hausdorff as well.
+
+In this paper, we resolve all of the questions above affirmatively in $\ZFC$. Our main theorem constructs, for every $T_1$ space $X$ with a point-countable base, an explicit chain of four open-bicompact maps
+\[
+  M \xrightarrow{\;p\;} N \xrightarrow{\;q\;} Z \xrightarrow{\;r\;} Y \xrightarrow{\;s\;} X
+\]
+in which $M$ is metrizable, $N$, $Z$, and $Y$ are $T_1$, and moreover $N$, $Z$, and $Y$ are Hausdorff whenever $X$ is Hausdorff.
+
+The proof is organized as follows. \Cref{sec:prelim} fixes the exact definitions of open-bicompact maps, perfect maps, and the generations of $\MOBI_1$ and $\MOBI_2$. \Cref{sec:necessity} proves the necessity direction---every space in $\MOBI_1$ (respectively, $\MOBI_2$) is $T_1$ (respectively, Hausdorff) and has a point-countable base---together with a self-contained proof of the Burke--Michael criterion~\cite{BurkeMichael1972,BurkeMichael1976} and the Filippov--Burke--Michael theorem~\cite{Filippov1968,Filippov1969,BurkeMichael1972,BurkeMichael1976} that perfect maps preserve point-countable bases from $T_1$ spaces. \Cref{sec:markers} constructs the marker expansion $s : Y \to X$, producing a marking on $Y$ that separates basic labels at each point into point-finite slot tests and level-indexed unmarked labels. \Cref{sec:words} constructs the tagged-word space $r : Z \to Y$ over any marked space, proving that $r$ is open-bicompact, preserves $T_1$ and Hausdorff separation, and equips $Z$ with a $\sigma$-point-finite open subbasis. \Cref{sec:flags} develops the flag-space construction yielding two open-bicompact maps $p : M \to N$ and $q : N \to Z$ from a metrizable space $M$ for any $T_1$ space $Z$ with a $\sigma$-point-finite open subbasis, preserving Hausdorffness of $N$ when $Z$ is Hausdorff. Finally, \Cref{sec:main} assembles the main characterizations and deduces bounded generation height four, $\MOBI_1 \cap T_2 = \MOBI_2$, perfect-map invariance, and countable productivity, closing with a brief list of remaining open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this paper, all topological spaces carry no implicit separation axioms beyond those explicitly stated. We write $\N = \{0, 1, 2, \dots\}$ and write $\pow{A}$ for the power set of a set $A$.
+
+\begin{definition}\label{def:maps}
+Let $X$ and $Y$ be topological spaces and let $f : X \to Y$ be a function.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item The map $f$ is \emph{open-bicompact} if it is continuous, open (maps open sets to open sets), and surjective, and for every $y \in Y$ the fibre $f^{-1}(\{y\})$, with its subspace topology from $X$, is both compact and Hausdorff.
+  \item The map $f$ is \emph{perfect} if it is continuous, closed (maps closed sets to closed sets), and surjective, and for every $y \in Y$ the fibre $f^{-1}(\{y\})$ is compact.
+\end{enumerate}
+\end{definition}
+
+Note that in \cref{def:maps}\textup{(b)} no separation axiom is built into the definition of a perfect map, and fibres of a perfect map are not required to be Hausdorff.
+
+\begin{definition}\label{def:mobi}
+Let $k \in \N$. A topological space $Y$ belongs to the \emph{$k$-th generation} $\MOBI_1^{(k)}$ (respectively, $\MOBI_2^{(k)}$) if there exist topological spaces $X_0, X_1, \dots, X_k$, open-bicompact maps $f_j : X_j \to X_{j+1}$ for each $0 \le j < k$, and a homeomorphism $X_k \cong Y$ such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $X_0$ is metrizable; and
+  \item for every $1 \le j \le k$, the space $X_j$ is $T_1$ (respectively, Hausdorff).
+\end{enumerate}
+We set
+\[
+  \MOBI_1 \;=\; \bigcup_{k=1}^{\infty} \MOBI_1^{(k)}
+  \qquad\text{and}\qquad
+  \MOBI_2 \;=\; \bigcup_{k=1}^{\infty} \MOBI_2^{(k)}.
+\]
+\end{definition}
+
+Notice that every space in $\MOBI_1^{(k)}$ (for $k \ge 1$) is automatically $T_1$, and every space in $\MOBI_2^{(k)}$ is automatically Hausdorff, because $Y$ is homeomorphic to $X_k$.
+
+\begin{definition}\label{def:point-countable}
+A family $\PP$ of subsets of a space $X$ is \emph{point-countable} (respectively, \emph{point-finite}) if for every $x \in X$ the set $\{U \in \PP : x \in U\}$ is countable (respectively, finite). A space $X$ has a \emph{point-countable base} if it admits a topological basis $\B$ that is point-countable. A \emph{$\sigma$-point-finite open subbasis} for $X$ is a sequence $(\U_n)_{n \in \N}$ of point-finite families of open subsets of $X$ such that $\bigcup_{n \in \N} \U_n$ generates the topology of $X$.
+\end{definition}
+
+A useful tool throughout our constructions is the following ambient fibre-separation property. Given a map $f : X \to Y$, we say that $f$ \emph{separates points within fibres} if for all distinct $a, b \in X$ with $f(a) = f(b)$, there exist disjoint open subsets $U, V \subseteq X$ with $a \in U$ and $b \in V$.
+
+\begin{lemma}\label{lem:fibre-sep}
+Let $f : X \to Y$ be a continuous map that separates points within fibres.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item Every fibre $f^{-1}(\{y\})$ is Hausdorff in its subspace topology.
+  \item If $Y$ is $T_1$, then $X$ is $T_1$.
+  \item If $Y$ is Hausdorff, then $X$ is Hausdorff.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \textup{(a)}, if $a, b \in f^{-1}(\{y\})$ are distinct, choose disjoint open sets $U, V \subseteq X$ with $a \in U$ and $b \in V$; then $U \cap f^{-1}(\{y\})$ and $V \cap f^{-1}(\{y\})$ are disjoint relatively open neighbourhoods of $a$ and $b$ in the fibre. For \textup{(b)} and \textup{(c)}, let $a, b \in X$ be distinct. If $f(a) = f(b)$, then fibre separation provides disjoint open neighbourhoods $U$ of $a$ and $V$ of $b$ in $X$, which in particular satisfy $a \in U$ and $b \notin U$. If $f(a) \neq f(b)$, then when $Y$ is $T_1$ the set $f^{-1}(Y \setminus \{f(b)\})$ is an open neighbourhood of $a$ missing $b$, and when $Y$ is Hausdorff, pulling back disjoint open neighbourhoods of $f(a)$ and $f(b)$ under the continuous map $f$ yields disjoint open neighbourhoods of $a$ and $b$ in $X$.
+\end{proof}
+
+We also record the elementary fact that the topology generated by any family $\mathcal{A}$ of subsets of a set $X$ admits a simple structural induction: a property holds for every open set in the generated topology whenever it holds for every member of $\mathcal{A}$, holds for $X$, and is preserved under binary intersections and arbitrary unions.
+
+\section{Necessity and Perfect-Map Invariance}\label{sec:necessity}
+
+We begin by showing that every space in $\MOBI_1$ (respectively, $\MOBI_2$) is $T_1$ (respectively, Hausdorff) and has a point-countable base. The key combinatorial lemma goes back to Mi\v{s}\v{c}enko~\cite{Miscenko1962}.
+
+\begin{lemma}\label{lem:essential}
+Let $\B$ be a point-countable family of subsets of a set $X$. For $S \subseteq X$ and $n \in \N$, let $\Ess_n(\B, S)$ be the set of all $U \in \B$ for which there exist a finite subfamily $\F \subseteq \B$ with $\card{\F} \le n$ and a point $x \in S$ such that $S \subseteq \bigcup \F$, $U \in \F$, and $U$ is the unique member of $\F$ containing $x$. Then $\Ess_n(\B, S)$ is countable for every $S \subseteq X$ and every $n \in \N$.
+\end{lemma}
+
+\begin{proof}
+We proceed by induction on $n$, simultaneously for all $S \subseteq X$. When $n = 0$, no finite family $\F$ of size at most $0$ can contain an element $U$, so $\Ess_0(\B, S) = \emptyset$.
+
+Assume the claim holds for $n$ and all subsets of $X$, and consider $n + 1$. If $S = \emptyset$, no point $x \in S$ exists, so $\Ess_{n+1}(\B, \emptyset) = \emptyset$. Otherwise fix $p \in S$, and let $\B_p = \{V \in \B : p \in V\}$, which is countable by hypothesis. We claim that
+\[
+  \Ess_{n+1}(\B, S) \;\subseteq\; \B_p \cup \bigcup_{V \in \B_p} \Ess_n(\B, S \setminus V).
+\]
+Indeed, let $U \in \Ess_{n+1}(\B, S)$ be witnessed by $\F \subseteq \B$ with $\card{\F} \le n + 1$ and $x \in S$. Because $S \subseteq \bigcup \F$, there exists $V \in \F$ with $p \in V$, so $V \in \B_p$. If $V = U$, then $U \in \B_p$. Otherwise $V \neq U$, so $x \notin V$ because $U$ is the unique member of $\F$ containing $x$; hence $x \in S \setminus V$. Putting $\F' = \F \setminus \{V\}$, we have $\F' \subseteq \B$, $\card{\F'} = \card{\F} - 1 \le n$, $S \setminus V \subseteq \bigcup \F'$, $U \in \F'$, and $U$ remains the unique member of $\F'$ containing $x$. Thus $U \in \Ess_n(\B, S \setminus V)$. By the induction hypothesis, each $\Ess_n(\B, S \setminus V)$ is countable; since $\B_p$ is countable, so is $\Ess_{n+1}(\B, S)$.
+\end{proof}
+
+\begin{lemma}\label{lem:compact-meeting}
+Let $X$ be a $T_1$ space and let $\B$ be a point-countable base for $X$. Then every compact subset $K \subseteq X$ meets only countably many members of $\B$.
+\end{lemma}
+
+\begin{proof}
+By \cref{lem:essential}, it suffices to show that every $U \in \B$ with $K \cap U \neq \emptyset$ lies in $\bigcup_{n \in \N} \Ess_n(\B, K)$. Fix such a $U$ and pick $p \in K \cap U$. Because $X$ is $T_1$, the complement $X \setminus \{p\}$ is open. For each $x \in K \setminus U$, we have $x \in X \setminus \{p\}$, so because $\B$ is a basis there exists $V_x \in \B$ with $x \in V_x$ and $p \notin V_x$. Since $U$ is open, $K \setminus U$ is compact (it is closed in $K$), so there exists a finite subset $E \subseteq K \setminus U$ with $K \setminus U \subseteq \bigcup_{x \in E} V_x$. Put $\F = \{U\} \cup \{V_x : x \in E\}$. Then $\F \subseteq \B$ is finite, $K \subseteq \bigcup \F$, $U \in \F$, and $U$ is the unique member of $\F$ containing $p$ (as $p \notin V_x$ for all $x \in E$). Therefore $U \in \Ess_{\card{\F}}(\B, K)$.
+\end{proof}
+
+\begin{proposition}\label{prop:open-image}
+Let $X$ be a $T_1$ space with a point-countable base, and let $f : X \to Y$ be a continuous open surjection such that $f^{-1}(\{y\})$ is compact for every $y \in Y$. Then $Y$ has a point-countable base.
+\end{proposition}
+
+\begin{proof}
+Let $\B$ be a point-countable base for $X$, and set $\B' = \{f(U) : U \in \B\}$. Because $f$ is open, every member of $\B'$ is open in $Y$. For any open set $V \subseteq Y$ and any $y \in V$, surjectivity gives $x \in X$ with $f(x) = y$; then $f^{-1}(V)$ is an open neighbourhood of $x$, so there exists $U \in \B$ with $x \in U \subseteq f^{-1}(V)$, whence $y \in f(U) \subseteq V$. Thus $\B'$ is a basis for $Y$. Finally, for each $y \in Y$, if $y \in f(U)$ then $f^{-1}(\{y\}) \cap U \neq \emptyset$, so
+\[
+  \{W \in \B' : y \in W\} \;\subseteq\; \bigl\{f(U) : U \in \B,\; f^{-1}(\{y\}) \cap U \neq \emptyset\bigr\},
+\]
+which is countable by \cref{lem:compact-meeting}.
+\end{proof}
+
+\begin{theorem}\label{thm:necessity}
+Every space in $\MOBI_1$ is $T_1$ and has a point-countable base. Every space in $\MOBI_2$ is Hausdorff and has a point-countable base.
+\end{theorem}
+
+\begin{proof}
+Suppose $Y \in \MOBI_1^{(k)}$ for some $k \ge 1$, witnessed by a chain $X_0 \xrightarrow{f_0} X_1 \xrightarrow{f_1} \dots \xrightarrow{f_{k-1}} X_k \cong Y$ with $X_0$ metrizable, each $X_j$ ($1 \le j \le k$) a $T_1$ space, and each $f_j$ open-bicompact. In particular, $X_0$ is also $T_1$, and $Y$ is $T_1$ since $Y \cong X_k$.
+
+We first observe that $X_0$ has a point-countable base: choosing a metric $d$ inducing the topology of $X_0$, for each $n \ge 1$ the open cover $\{B_d(x, 1/n) : x \in X_0\}$ admits a locally finite open refinement $\U_n$ because every metric space is paracompact (by Stone's theorem). Then $\bigcup_{n=1}^{\infty} \U_n$ is a $\sigma$-locally finite---hence point-countable---basis for $X_0$.
+
+By induction on $j \in \{0, \dots, k\}$, \cref{prop:open-image} implies that each $X_j$ has a point-countable base. Since $X_k \cong Y$ is a homeomorphism (in particular, a continuous open surjection with singleton, hence compact, fibres), $Y$ also has a point-countable base. When $Y \in \MOBI_2$, every $X_j$ ($1 \le j \le k$) is Hausdorff, hence $T_1$, so $Y \in \MOBI_1$ and $Y \cong X_k$ is Hausdorff; the preceding argument therefore yields a point-countable base on $Y$ as well.
+\end{proof}
+
+We now give a self-contained proof of the Filippov--Burke--Michael theorem~\cite{Filippov1968,Filippov1969,BurkeMichael1972,BurkeMichael1976} on preservation of point-countable bases under perfect maps, which will combine with our main characterization in \Cref{sec:main} to establish perfect-map invariance of $\MOBI_1$ and $\MOBI_2$.
+
+For a family $\PP$ of subsets of $Y$, a subset $A \subseteq Y$, and a finite subfamily $\F \subseteq \PP$, we write $\Cov(A, \F)$ to mean $A \subseteq \Int(\bigcup \F)$. We call $\F$ \emph{minimal} for $\Cov(A, \cdot)$ if $\Cov(A, \F)$ holds and no proper subset $\G \subsetneq \F$ satisfies $\Cov(A, \G)$.
+
+\begin{theorem}[Burke--Michael~{\cite[Theorem~6.1]{BurkeMichael1976}}]\label{thm:bm-criterion}
+Let $Y$ be a topological space admitting a point-countable family $\PP$ of subsets with the following property:
+\begin{equation}\label{eq:bm-small}
+  \begin{minipage}{0.86\textwidth}
+  For every $y \in Y$ and every open neighbourhood $V$ of $y$, there exists a finite subfamily $\F \subseteq \PP$ such that $y \in U$ for all $U \in \F$, $y \in \Int(\bigcup \F)$, and $\bigcup \F \subseteq V$.
+  \end{minipage}
+\end{equation}
+Then $Y$ has a point-countable base.
+\end{theorem}
+
+\begin{proof}
+We first prove that for every $A \subseteq Y$, the collection $\MM(A)$ of all finite subfamilies $\F \subseteq \PP$ that are minimal for $\Cov(A, \cdot)$ is countable.
+
+Fix any $A \subseteq Y$ and any finite $\G \subseteq \PP$ for which $\Cov(A, \G)$ fails. Pick $y \in A \setminus \Int(\bigcup \G)$, and let $\SSet$ be the set of all finite subfamilies $\HH \subseteq \PP$ such that $y \in H$ for all $H \in \HH$ and $y \in \Int(\bigcup \HH)$. Because $\PP_y = \{U \in \PP : y \in U\}$ is countable, the set of finite subsets of $\PP_y$ is countable, so $\SSet$ is countable. For each $\HH \in \SSet$, we cannot have $\bigcup \HH \subseteq \bigcup \G$ (otherwise $y \in \Int(\bigcup \HH) \subseteq \Int(\bigcup \G)$, contradicting the choice of $y$); hence we may choose a point $x(\HH) \in \bigcup \HH \setminus \bigcup \G$. Set
+\[
+  \CC \;=\; \bigcup_{\HH \in \SSet} \{U \in \PP : x(\HH) \in U\}.
+\]
+Since $\SSet$ is countable and $\PP$ is point-countable, $\CC$ is countable. Moreover, if $\F \subseteq \PP$ is any finite subfamily satisfying $\Cov(A, \F)$, then $\Int(\bigcup \F)$ is an open neighbourhood of $y$; by~\eqref{eq:bm-small} there exists $\HH \in \SSet$ with $\bigcup \HH \subseteq \Int(\bigcup \F) \subseteq \bigcup \F$. Since $x(\HH) \in \bigcup \HH$, there is some $U \in \F$ with $x(\HH) \in U$. Then $U \in \CC$ (as $U \in \PP$) and $U \notin \G$ (as $x(\HH) \notin \bigcup \G$).
+
+Now, for each finite $\G \subseteq \PP$ and $n \in \N$, define
+\[
+  \DD(\G, n) \;=\; \{\F \in \MM(A) : \G \subseteq \F \text{ and } \card{\F} \le \card{\G} + n\}.
+\]
+We prove by induction on $n$ that $\DD(\G, n)$ is countable for every finite $\G \subseteq \PP$. For $n = 0$, the conditions $\G \subseteq \F$ and $\card{\F} \le \card{\G}$ force $\F = \G$, so $\DD(\G, 0) \subseteq \{\G\}$. For the step from $n$ to $n + 1$, if $\Cov(A, \G)$ holds, then minimality of any $\F \in \DD(\G, n + 1)$ together with $\G \subseteq \F$ forces $\F = \G$, so $\DD(\G, n + 1) \subseteq \{\G\}$. If $\Cov(A, \G)$ fails, let $\CC$ be the countable family constructed in the previous paragraph. Every $\F \in \DD(\G, n + 1)$ contains some $U \in \CC \setminus \G$, so $\G \cup \{U\} \subseteq \F$ and $\card{\F} \le \card{\G} + n + 1 = \card{\G \cup \{U\}} + n$, giving $\F \in \DD(\G \cup \{U\}, n)$. Hence
+\[
+  \DD(\G, n + 1) \;\subseteq\; \bigcup_{U \in \CC} \DD(\G \cup \{U\}, n),
+\]
+which is countable by the induction hypothesis. Since $\MM(A) = \bigcup_{n \in \N} \DD(\emptyset, n)$, the family $\MM(A)$ is countable.
+
+Finally, for each finite $\F \subseteq \PP$, define the open set
+\[
+  W(\F) \;=\; \Int\!\Bigl(\bigcup \{U \in \PP : \F \in \MM(U)\}\Bigr),
+\]
+and let $\B = \{W(\F) : \F \subseteq \PP \text{ finite}\}$. To verify that $\B$ is a basis for $Y$, let $y \in Y$ and let $V$ be an open neighbourhood of $y$. By~\eqref{eq:bm-small}, there is a finite $\LL \subseteq \PP$ with $y \in U$ for all $U \in \LL$, $y \in \Int(\bigcup \LL)$, and $\bigcup \LL \subseteq V$. Among all subsets of $\LL$ satisfying $\Cov(\{y\}, \cdot)$ (a nonempty finite collection since $\LL$ belongs to it), choose an inclusion-minimal member $\F \subseteq \LL$. Applying~\eqref{eq:bm-small} to the open neighbourhood $\Int(\bigcup \F)$ of $y$ produces a finite $\HH \subseteq \PP$ with $y \in H$ for all $H \in \HH$, $y \in \Int(\bigcup \HH)$, and $\bigcup \HH \subseteq \Int(\bigcup \F)$. For every $H \in \HH$, we have $H \subseteq \Int(\bigcup \F)$, so $\Cov(H, \F)$ holds; moreover, if $\G \subseteq \F$ satisfies $\Cov(H, \G)$, then $y \in H \subseteq \Int(\bigcup \G)$ implies $\Cov(\{y\}, \G)$, so minimality of $\F$ forces $\G = \F$. Thus $\F \in \MM(H)$ for every $H \in \HH$, giving $\bigcup \HH \subseteq \bigcup \{U \in \PP : \F \in \MM(U)\}$ and therefore $y \in \Int(\bigcup \HH) \subseteq W(\F)$. Also, for any $U \in \PP$ with $\F \in \MM(U)$, we have $U \subseteq \Int(\bigcup \F) \subseteq \bigcup \F \subseteq \bigcup \LL \subseteq V$, so $W(\F) \subseteq V$. Hence $\B$ is a basis for $Y$.
+
+For point-countability, if $y \in W(\F)$, then there exists $U \in \PP$ with $y \in U$ and $\F \in \MM(U)$. Consequently,
+\[
+  \{B \in \B : y \in B\} \;\subseteq\; \Bigl\{W(\F) : \F \in \bigcup_{U \in \PP_y} \MM(U)\Bigr\},
+\]
+which is countable because $\PP_y$ is countable and each $\MM(U)$ is countable.
+\end{proof}
+
+\begin{theorem}[Filippov~\cite{Filippov1968,Filippov1969}; Burke--Michael~\cite{BurkeMichael1972,BurkeMichael1976}]\label{thm:perfect-base}
+Let $X$ be a $T_1$ space with a point-countable base, and let $f : X \to Y$ be a perfect map. Then $Y$ has a point-countable base.
+\end{theorem}
+
+\begin{proof}
+Let $\B$ be a point-countable base for $X$, and set $\PP = \{f(U) : U \in \B\}$. We verify the hypotheses of \cref{thm:bm-criterion}.
+
+First, $\PP$ is point-countable: for any $y \in Y$, every $f(U) \in \PP$ containing $y$ satisfies $f^{-1}(\{y\}) \cap U \neq \emptyset$, so by \cref{lem:compact-meeting} applied to the compact fibre $f^{-1}(\{y\})$, only countably many members of $\PP$ contain $y$.
+
+Second, to verify~\eqref{eq:bm-small}, let $y \in Y$ and let $V$ be an open neighbourhood of $y$. Put $K = f^{-1}(\{y\})$. For each $x \in K$, the open set $f^{-1}(V)$ contains $x$, so there exists $U_x \in \B$ with $x \in U_x \subseteq f^{-1}(V)$ (in particular, $K \cap U_x \neq \emptyset$). Since $K$ is compact, a finite subset $E \subseteq K$ satisfies $K \subseteq W := \bigcup_{x \in E} U_x$. Put $\F = \{f(U_x) : x \in E\} \subseteq \PP$. For each $x \in E$, since $K \cap U_x \neq \emptyset$, we have $y \in f(U_x)$, and since $U_x \subseteq f^{-1}(V)$, we have $f(U_x) \subseteq V$; thus $\bigcup \F \subseteq V$. Finally, $W$ is open in $X$, so $X \setminus W$ is closed; because $f$ is closed, $f(X \setminus W)$ is closed in $Y$, and $O := Y \setminus f(X \setminus W)$ is open in $Y$. We have $y \in O$ because $K \subseteq W$. For any $z \in O$, surjectivity gives $x \in X$ with $f(x) = z$; since $z \notin f(X \setminus W)$, we must have $x \in W$, so $x \in U_{x_0}$ for some $x_0 \in E$ and thus $z = f(x) \in f(U_{x_0}) \subseteq \bigcup \F$. Therefore $O \subseteq \bigcup \F$, whence $y \in O \subseteq \Int(\bigcup \F)$. By \cref{thm:bm-criterion}, $Y$ has a point-countable base.
+\end{proof}
+
+\section{The Marker Expansion}\label{sec:markers}
+
+To prepare a point-countable base for our tagged-word construction, we isolate the abstract structure of a \emph{marking} on a topological space $Y$.
+
+\begin{definition}\label{def:marking}
+Let $Y$ be a topological space and let $J$ be a set (of \emph{labels}). A \emph{marking} on $Y$ over $J$ consists of:
+\begin{itemize}
+  \item a function $A : Y \to \pow{J}$ (the \emph{active labels} at $y$);
+  \item a partial assignment $D : Y \times \N \to J \cup \{\bot\}$ (the \emph{required label} at level $n$, where $\bot \notin J$ indicates that no label is required);
+  \item a family of subsets $V_{n, a} \subseteq Y$ ($n \in \N$, $a \in J$); and
+  \item a family of subsets $S_{n, a} \subseteq Y$ ($n \in \N$, $a \in J \cup \{\bot\}$);
+\end{itemize}
+satisfying the following conditions:
+\begin{enumerate}[label=\textup{(M\arabic*)}]
+  \item\label{M1} For every $a \in J$, the set $\{y \in Y : a \in A(y)\}$ is open in $Y$.
+  \item\label{M2} For all $y \in Y$, $n \in \N$, and $a \in J$, if $D(y, n) = a$ then $a \in A(y)$.
+  \item\label{M3} For all $n \in \N$ and $a \in J$, the set $\{y \in Y : a \in A(y) \text{ and } D(y, n) \neq a\}$ is open in $Y$.
+  \item\label{M4} For every $n \in \N$, the set $\{y \in Y : D(y, n) = \bot\}$ is open in $Y$.
+  \item\label{M5} Each $V_{n, a}$ is open in $Y$, and for all $y \in Y$ and $n \in \N$, the set $\{a \in J : y \in V_{n, a}\}$ is finite.
+  \item\label{M6} For all $y \in Y$ and $a \in A(y)$, either $D(y, n) = a$ for some $n \in \N$, or $y \in V_{n, a}$ for some $n \in \N$.
+  \item\label{M7} For all $n \in \N$, $a \in J$, and $y \in Y$, if $y \in S_{n, a}$ then $a \in A(y)$.
+  \item\label{M8} The family $\{S_{n, a} : n \in \N,\, a \in J \cup \{\bot\}\}$ generates the topology of $Y$.
+\end{enumerate}
+\end{definition}
+
+The idea of the marker expansion is to attach to each point $x$ of a space $X$ with a point-countable base $\B$ a countable sequence of slots, each holding at most one basic open set containing $x$. A basic set containing $x$ is then classified either as \emph{marked} (it appears in some slot, giving a point-finite family $V_{n,a}$) or as \emph{unmarked} (it remains as the required label $D(y, n)$ at its index $n$ in a fixed enumeration of the basic sets containing $x$).
+
+\begin{theorem}\label{thm:markers}
+Let $X$ be a $T_1$ space with a point-countable base. Then there exist a $T_1$ space $Y$, an open-bicompact map $s : Y \to X$, a set $J$, and a marking on $Y$ over $J$ such that $Y$ is Hausdorff whenever $X$ is Hausdorff.
+\end{theorem}
+
+\begin{proof}
+Let $\B$ be a point-countable base for $X$, and set $J = \B$. (If $X = \emptyset$, take $Y = \emptyset$ and the empty marking; assume henceforth that $X$ is nonempty.) For every $x \in X$, the family $\B_x = \{a \in \B : x \in a\}$ is nonempty (since $\B$ covers $X$) and countable. Choose for each $x \in X$ a surjection $n \mapsto t(x, n)$ from $\N$ onto $\B_x$.
+
+Call a function $u : \N \times \B \to \{0, 1\}$ \emph{valid at $x \in X$} if:
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item for all $n \in \N$ and $a \in \B$, if $u(n, a) = 1$ then $a \in \B_x$; and
+  \item for every $n \in \N$, there is at most one $a \in \B$ with $u(n, a) = 1$.
+\end{enumerate}
+Let $Y$ be the set of all pairs $y = (x, u)$ with $x \in X$ and $u$ valid at $x$, and define the projection $s : Y \to X$ by $s(x, u) = x$. For $y = (x, u) \in Y$, define $A(y) = \B_x$, $V_{n, a} = \{y' = (x', u') \in Y : u'(n, a) = 1\}$, and
+\[
+  D(y, n) \;=\;
+  \begin{cases}
+    \bot & \text{if there exists } k \in \N \text{ with } u(k, t(x, n)) = 1,\\
+    t(x, n) & \text{otherwise.}
+  \end{cases}
+\]
+Equip $Y$ with the topology generated by the family of sets of the following five types, indexed by $\{*\} \sqcup \N \sqcup \N \sqcup \N$ and $\B \cup \{\bot\}$:
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+  \item $\{y \in Y : a \in A(y)\}$ for $a \in \B$;
+  \item $V_{n, a} = \{y = (x, u) \in Y : u(n, a) = 1\}$ for $n \in \N$, $a \in \B$;
+  \item $\{y = (x, u) \in Y : a \in A(y) \text{ and } u(n, a) = 0\}$ for $n \in \N$, $a \in \B$;
+  \item $\{y \in Y : a \in A(y) \text{ and } D(y, n) \neq a\}$ for $n \in \N$, $a \in \B$;
+  \item $\{y \in Y : D(y, n) = \bot\}$ for $n \in \N$.
+\end{enumerate}
+Reindexing the countable disjoint union of parameter types $\{*\} \sqcup \N \sqcup \N \sqcup \N$ by $\N$ (and setting unused $(\text{type}, \bot)$ entries to $\emptyset$) yields a family $\{S_{n, a} : n \in \N,\, a \in J \cup \{\bot\}\}$ generating the topology of $Y$. Every nonempty set of types \textup{(T1)}--\textup{(T4)} implies $a \in A(y)$ (for \textup{(T2)}, by validity condition~\textup{(i)}), while \textup{(T5)} uses parameter $\bot$. Thus conditions \ref{M1}, \ref{M3}, \ref{M4}, \ref{M5} (since each row $n$ has at most one $a$ with $u(n, a) = 1$), \ref{M7}, and \ref{M8} hold immediately. Condition \ref{M2} holds because $D(y, n) = a$ implies $a = t(x, n) \in \B_x = A(y)$. For \ref{M6}, if $a \in A(y)$, either some $k \in \N$ satisfies $u(k, a) = 1$ (so $y \in V_{k, a}$), or no such $k$ exists; choosing $n \in \N$ with $t(x, n) = a$ then gives $D(y, n) = a$. Hence we have a valid marking on $Y$.
+
+\emph{Continuity and surjectivity of $s$.} For every $a \in \B$, the preimage $s^{-1}(a)$ equals $\{y \in Y : a \in A(y)\}$, which is open by \textup{(T1)}. Since $\B$ is a basis for $X$, the map $s$ is continuous. For any $x \in X$, the identically zero function $u_0 \equiv 0$ is valid at $x$, so $s(x, u_0) = x$; hence $s$ is surjective.
+
+\emph{Separation.} We show that $s$ separates points within fibres. Let $y = (x, u)$ and $z = (x, u')$ be distinct points of $Y$ with the same image $x \in X$. Then there exist $n \in \N$ and $a \in \B$ with $u(n, a) \neq u'(n, a)$. One of $u(n, a), u'(n, a)$ equals $1$, so by validity~\textup{(i)} we have $a \in \B_x = A(y) = A(z)$. The sets
+\begin{align*}
+  U &= \{w = (x', v) \in Y : a \in A(w) \text{ and } v(n, a) = u(n, a)\},\\
+  V &= \{w = (x', v) \in Y : a \in A(w) \text{ and } v(n, a) = u'(n, a)\}
+\end{align*}
+are disjoint, contain $y$ and $z$ respectively, and are open because each is either of type \textup{(T2)} (when the value is $1$, since $v(n, a) = 1$ implies $a \in A(w)$ by validity~\textup{(i)}) or of type \textup{(T3)} (when the value is $0$). By \cref{lem:fibre-sep}, every fibre of $s$ is Hausdorff, $Y$ is $T_1$, and if $X$ is Hausdorff then $Y$ is Hausdorff.
+
+\emph{Compactness of fibres.} Fix $x \in X$, and endow $\{0, 1\}^{\N \times \B}$ with the compact product topology (by Tychonoff's theorem, with $\{0, 1\}$ discrete). Let $\U_x \subseteq \{0, 1\}^{\N \times \B}$ be the set of functions valid at $x$. We claim that $\U_x$ is closed, hence compact. Indeed, if $u \notin \U_x$, then either there exist $n, a$ with $u(n, a) = 1$ and $a \notin \B_x$, in which case the open cylinder $\{v : v(n, a) = 1\}$ contains $u$ and is disjoint from $\U_x$, or there exist $n$ and distinct $a, b \in \B$ with $u(n, a) = u(n, b) = 1$, in which case $\{v : v(n, a) = 1 \text{ and } v(n, b) = 1\}$ is an open neighbourhood of $u$ disjoint from $\U_x$.
+
+Consider the map $\alpha_x : \U_x \to Y$ given by $\alpha_x(u) = (x, u)$. Its image is precisely $s^{-1}(\{x\})$. To show $\alpha_x$ is continuous, it suffices to check that the preimage of every subbasic set \textup{(T1)}--\textup{(T5)} is open in $\U_x$:
+\begin{itemize}
+  \item For \textup{(T1)}, the condition $a \in \B_x$ does not depend on $u$, so the preimage is either $\U_x$ or $\emptyset$.
+  \item For \textup{(T2)}, the preimage is $\{u \in \U_x : u(n, a) = 1\}$, which is open.
+  \item For \textup{(T3)}, the preimage is either $\emptyset$ (if $a \notin \B_x$) or $\{u \in \U_x : u(n, a) = 0\}$ (if $a \in \B_x$), both open.
+  \item For \textup{(T5)}, the preimage is $\bigcup_{k \in \N} \{u \in \U_x : u(k, t(x, n)) = 1\}$, an open union of cylinders.
+  \item For \textup{(T4)}, if $a \notin \B_x$ the preimage is $\emptyset$. If $a \in \B_x$ and $t(x, n) \neq a$, then $D((x, u), n) \neq a$ holds for all $u \in \U_x$, so the preimage is $\U_x$. If $a = t(x, n)$, then $D((x, u), n) \neq a$ holds if and only if $D((x, u), n) = \bot$, which is open by the preceding item.
+\end{itemize}
+Therefore $\alpha_x$ is continuous, and $s^{-1}(\{x\}) = \alpha_x(\U_x)$ is compact.
+
+\emph{Openness of $s$.} Call an open set $U \subseteq Y$ \emph{approximable} if for every $y = (x, u) \in U$, there exist an open neighbourhood $V \subseteq X$ of $x$ and an integer $N \in \N$ such that every $z = (x', u') \in Y$ satisfying $x' \in V$, $u'(k, \cdot) = u(k, \cdot)$ for all $k < N$, and $D(z, n) = \bot$ for all $n \in \N$ belongs to $U$.
+
+Every subbasic set \textup{(T1)}--\textup{(T5)} is approximable:
+\begin{itemize}
+  \item For \textup{(T1)}, take $V = a$ and $N = 0$.
+  \item For \textup{(T2)}, if $y \in V_{n, a}$ then $a \in A(y) = \B_x$; take $V = a$ and $N = n + 1$.
+  \item For \textup{(T3)}, take $V = a$ and $N = n + 1$.
+  \item For \textup{(T4)}, take $V = a$ and $N = 0$ (since $D(z, n) = \bot \neq a$).
+  \item For \textup{(T5)}, take $V = X$ and $N = 0$ (since $D(z, n) = \bot$).
+\end{itemize}
+The entire space $Y$ is approximable (take $V = X$, $N = 0$). Approximability is preserved under binary intersections (take $V_1 \cap V_2$ and $\max(N_1, N_2)$) and under arbitrary unions (inherit $V$ and $N$ from a member containing $y$). By induction on generated open sets, every open subset $U \subseteq Y$ is approximable.
+
+Now let $U \subseteq Y$ be open and let $x \in s(U)$, so there exists $y = (x, u) \in U$. Choose an open neighbourhood $V \subseteq X$ of $x$ and $N \in \N$ witnessing approximability of $U$ at $y$. Set
+\[
+  T \;=\; \{a \in \B : \exists k < N,\; u(k, a) = 1\}.
+\]
+By validity~\textup{(ii)}, $T$ contains at most $N$ elements, and by validity~\textup{(i)}, $x \in a$ for every $a \in T$. Thus $W = V \cap \bigcap T$ is an open neighbourhood of $x$ in $X$ (with the convention $\bigcap \emptyset = X$). For any $x' \in W$, define $u' : \N \times \B \to \{0, 1\}$ by
+\[
+  u'(k, a) \;=\;
+  \begin{cases}
+    u(k, a) & \text{if } k < N,\\
+    1 & \text{if } k \ge N \text{ and } a = t(x', k - N),\\
+    0 & \text{if } k \ge N \text{ and } a \neq t(x', k - N).
+  \end{cases}
+\]
+Then $u'$ is valid at $x'$: for $k < N$, any $a$ with $u(k, a) = 1$ lies in $T$, so $x' \in W \subseteq a$ and uniqueness holds from $u$; for $k \ge N$, the unique $a$ with $u'(k, a) = 1$ is $t(x', k - N) \in \B_{x'}$. For every $n \in \N$, we have $u'(N + n, t(x', n)) = 1$, so $D((x', u'), n) = \bot$. Since $x' \in V$ and $u'(k, \cdot) = u(k, \cdot)$ for all $k < N$, approximability gives $(x', u') \in U$, hence $x' \in s(U)$. Thus $W \subseteq s(U)$, proving that $s$ is open.
+\end{proof}
+
+\section{Tagged Words and a \texorpdfstring{$\sigma$}{sigma}-Point-Finite Open Subbasis}\label{sec:words}
+
+Let $Y$ be a topological space equipped with a marking $(A, D, (V_{n,a}), (S_{n,a}))$ over a label set $J$. We now attach to each point $y \in Y$ and each level $i \in \N$ a coordinate taking values in the one-point compactification of a discrete set of \emph{tagged finite words} of distinct active labels ending in the required label $D(y, i)$, if one is specified.
+
+\subsection*{Words, probes, and lifting}
+
+A \emph{tagged word} over $J$ is a pair $w = (k; a_1, \dots, a_m)$ consisting of a tag $k \in \N$ and a nonempty finite sequence $(a_1, \dots, a_m)$ ($m \ge 1$) of pairwise distinct elements of $J$. We write:
+\begin{itemize}
+  \item $\tagof(w) = k$ for the tag of $w$;
+  \item $\last(w) = a_m$ for the final letter of $w$;
+  \item $\len(w) = m$ for the length of $w$;
+  \item $\lab(w) = \{a_1, \dots, a_m\} \subseteq J$ for the finite set of letters occurring in $w$.
+\end{itemize}
+Given tagged words $v = (k; a_1, \dots, a_r)$ and $w = (k'; b_1, \dots, b_m)$, we say that $v$ is an \emph{initial word} of $w$, written $v \preceq w$, if $k = k'$, $r \le m$, and $a_j = b_j$ for all $1 \le j \le r$.
+
+\begin{lemma}\label{lem:initial-eq}
+If $v$ and $w$ are tagged words such that $v \preceq w$ and $\last(v) = \last(w)$, then $v = w$.
+\end{lemma}
+
+\begin{proof}
+Write $v = (k; a_1, \dots, a_r)$ and $w = (k; b_1, \dots, b_m)$ with $r \le m$ and $a_j = b_j$ for $1 \le j \le r$. Then $b_r = a_r = \last(v) = \last(w) = b_m$. Because the letters $b_1, \dots, b_m$ are pairwise distinct, $r = m$, so $v = w$.
+\end{proof}
+
+Fix a subset $L \subseteq J$ (the active labels) and a requirement $d \in J \cup \{\bot\}$. A tagged word $w$ is \emph{legal} for $(L, d)$ if $\lab(w) \subseteq L$ and either $d = \bot$ or $d = \last(w)$. We write $\Atom(L, d)$ for the set of all tagged words legal for $(L, d)$. An element $u \in \Atom(L, d) \cup \{\infty\}$ (where $\infty$ is a fresh symbol representing the point at infinity) is called \emph{valid} for $(L, d)$; more generally, for any tagged word or $\infty$ (denoted $u$), we say $u$ is valid for $(L, d)$ if whenever $u$ is a word $w$, then $w$ is legal for $(L, d)$.
+
+For any $d \in J \cup \{\bot\}$ and any $u$ (either a tagged word or $\infty$), define the finite set of \emph{visible letters} by
+\[
+  \vis(d, u) \;=\;
+  \begin{cases}
+    \lab(w) & \text{if } u = w \text{ is a tagged word,}\\
+    \{a\} & \text{if } u = \infty \text{ and } d = a \in J,\\
+    \emptyset & \text{if } u = \infty \text{ and } d = \bot.
+  \end{cases}
+\]
+Observe that if $u$ is valid for $(L, d)$ and $d = a \in J$, then $a \in \vis(d, u)$ (when $u = \infty$ this is immediate; when $u = w$ is a word, legality forces $\last(w) = a \in \lab(w)$).
+
+We consider five kinds of \emph{probes} on a single coordinate: for each $a \in J$ the probe $\mathsf{see}(a)$, and for each tagged word $v$ the probes $\mathsf{init}(v)$, $\mathsf{skip}(v)$, $\mathsf{exact}(v)$, and $\mathsf{except}(v)$. For each probe $p$, define its finite set of mentioned labels $\names(p)$, its tag $\tagof(p) \in \N$, and its size $\operatorname{size}(p) \in \N$ by
+\[
+  \begin{array}{c|ccc}
+    p & \names(p) & \tagof(p) & \operatorname{size}(p) \\\hline
+    \mathsf{see}(a) & \{a\} & 0 & 0 \\
+    \mathsf{init}(v),\; \mathsf{skip}(v),\; \mathsf{exact}(v),\; \mathsf{except}(v) & \lab(v) & \tagof(v) & \len(v) - 1
+  \end{array}
+\]
+We say that a probe $p$ \emph{holds} for $(d, u)$ according to the following rules:
+\begin{itemize}
+  \item $\mathsf{see}(a)$ holds iff $a \in \vis(d, u)$;
+  \item $\mathsf{init}(v)$ holds iff $u$ is a tagged word $w$ with $v \preceq w$;
+  \item $\mathsf{skip}(v)$ holds iff $\last(v) \in \vis(d, u)$ and $\mathsf{init}(v)$ does not hold;
+  \item $\mathsf{exact}(v)$ holds iff $d = \bot$ and $u = v$;
+  \item $\mathsf{except}(v)$ holds iff $d = \bot$ and $u \neq v$.
+\end{itemize}
+
+\begin{lemma}\label{lem:extend-word}
+Let $w$ be a tagged word, let $L \subseteq J$, and let $d \in J \cup \{\bot\}$. Suppose that $\lab(w) \subseteq L$, that $d \in L$ whenever $d \neq \bot$, and that $d \neq a$ for every $a \in \lab(w) \setminus \{\last(w)\}$. Then there exists a tagged word $t$ legal for $(L, d)$ with $\tagof(t) = \tagof(w)$ such that every probe holding for $(\last(w), w)$ also holds for $(d, t)$.
+\end{lemma}
+
+\begin{proof}
+If $d = \bot$ or $d = \last(w)$, take $t = w$. Then $t$ is legal for $(L, d)$, and neither $\mathsf{exact}(v)$ nor $\mathsf{except}(v)$ can hold for $(\last(w), w)$ because $\last(w) \neq \bot$; the remaining three probe types depend only on $u$ (not on $d$), so all probes holding for $(\last(w), w)$ hold for $(d, w)$.
+
+Now suppose $d = b \in J$ with $b \neq \last(w)$. By hypothesis, $b \notin \lab(w)$ and $b \in L$. Write $w = (k; a_1, \dots, a_m)$ with $a_m = \last(w)$, and define $t = (k; a_1, \dots, a_m, b)$. Because $b \notin \lab(w)$, the letters of $t$ are pairwise distinct, so $t$ is a valid tagged word with $\tagof(t) = k = \tagof(w)$, $\last(t) = b = d$, and $\lab(t) = \lab(w) \cup \{b\} \subseteq L$. Thus $t$ is legal for $(L, d)$. Let $p$ be a probe holding for $(\last(w), w)$. Since $\last(w) \neq \bot$, the probe $p$ cannot be $\mathsf{exact}$ or $\mathsf{except}$.
+\begin{itemize}
+  \item If $p = \mathsf{see}(a)$, then $a \in \lab(w) \subseteq \lab(t)$, so $\mathsf{see}(a)$ holds for $(d, t)$.
+  \item If $p = \mathsf{init}(v)$, then $v \preceq w \preceq t$, so $\mathsf{init}(v)$ holds for $(d, t)$.
+  \item If $p = \mathsf{skip}(v)$, then $\last(v) \in \lab(w) \subseteq \lab(t)$ and $v \npreceq w$. Could $v \preceq t$? If so, since $t$ extends $w$ by the single letter $b$, either $v \preceq w$ (contradiction) or $v = t$, which would give $b = \last(t) = \last(v) \in \lab(w)$, contradicting $b \notin \lab(w)$. Thus $v \npreceq t$, so $\mathsf{skip}(v)$ holds for $(d, t)$. \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{lemma}\label{lem:lift-tests}
+Let $L, L' \subseteq J$, let $d, e \in J \cup \{\bot\}$, let $u$ be valid for $(L, d)$, and let $N \in \N$. Suppose that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $e \in L'$ whenever $e \neq \bot$;
+  \item $d = \bot$ implies $e = \bot$; and
+  \item for every $a \in \vis(d, u)$, we have $a \in L'$, and if $d \neq a$ then $e \neq a$.
+\end{enumerate}
+Then there exists $u'$ valid for $(L', e)$ such that every probe $p$ with $\tagof(p) < N$ holding for $(d, u)$ also holds for $(e, u')$.
+\end{lemma}
+
+\begin{proof}
+If $d = \bot$, then $e = \bot$ by~\textup{(b)}. Take $u' = u$. If $u = w$ is a word, then $\lab(w) = \vis(\bot, w) \subseteq L'$ by~\textup{(c)}, so $u'$ is legal for $(L', \bot)$; since $(e, u') = (d, u)$, every probe is preserved.
+
+Assume now that $d = a \in J$. If $u = \infty$, form the one-letter word $w = (N; a)$ with tag $N$. Since $a \in \vis(a, \infty)$, hypothesis~\textup{(c)} gives $\lab(w) = \{a\} \subseteq L'$, and the condition $e \neq c$ for $c \in \lab(w) \setminus \{\last(w)\} = \emptyset$ holds vacuously. Applying \cref{lem:extend-word} to $w$, $L'$, and $e$ yields a tagged word $t$ legal for $(L', e)$ with $\tagof(t) = N$ preserving all probes holding for $(a, w)$. Put $u' = t$. If a probe $p$ with $\tagof(p) < N$ holds for $(a, \infty)$, then:
+\begin{itemize}
+  \item $p$ cannot be $\mathsf{init}$, $\mathsf{exact}$, or $\mathsf{except}$ (since $u = \infty$ and $d = a \neq \bot$);
+  \item if $p = \mathsf{see}(c)$, then $c = a \in \lab(w)$, so $p$ holds for $(a, w)$ and hence for $(e, t)$;
+  \item if $p = \mathsf{skip}(v)$, then $\last(v) = a \in \lab(w)$ and $\tagof(v) = \tagof(p) < N = \tagof(w)$, so $v \npreceq w$; thus $\mathsf{skip}(v)$ holds for $(a, w)$ and hence for $(e, t)$.
+\end{itemize}
+
+Finally, if $u = w$ is a tagged word, legality for $(L, a)$ gives $\last(w) = a$. By~\textup{(c)}, $\lab(w) \subseteq L'$ and $e \neq c$ for every $c \in \lab(w) \setminus \{a\}$. Applying \cref{lem:extend-word} to $w$, $L'$, and $e$ yields a tagged word $t$ legal for $(L', e)$ preserving all probes holding for $(a, w)$, and we set $u' = t$.
+\end{proof}
+
+\subsection*{The space \texorpdfstring{$Z$}{Z} and its open-bicompact projection}
+
+Now fix a marking $(A, D, (V_{n,a}), (S_{n,a}))$ on $Y$ over $J$. Let $Z$ be the set of all pairs $z = (y, (z_i)_{i \in \N})$ where $y \in Y$ and each $z_i$ is either a tagged word or $\infty$ such that $z_i$ is valid for $(A(y), D(y, i))$ for every $i \in \N$. Define the projection $r : Z \to Y$ by $r(y, (z_i)) = y$. For each $i \in \N$ and each probe $p$, define the \emph{window}
+\[
+  W(i, p) \;=\; \{z \in Z : \names(p) \subseteq A(r(z)) \text{ and } p \text{ holds for } (D(r(z), i), z_i)\}.
+\]
+Equip $Z$ with the topology generated by the subbasis
+\[
+  \mathcal{E} \;=\; \{r^{-1}(S_{n, a}) : n \in \N,\; a \in J \cup \{\bot\}\} \;\cup\; \{W(i, p) : i \in \N,\; p \text{ a probe}\}.
+\]
+
+\begin{proposition}\label{prop:word-open}
+The projection $r : Z \to Y$ is continuous, open, and surjective.
+\end{proposition}
+
+\begin{proof}
+By \ref{M8}, the sets $S_{n, a}$ generate the topology of $Y$. Since each $r^{-1}(S_{n, a})$ belongs to $\mathcal{E}$, the map $r$ is continuous. It is surjective because for every $y \in Y$ the point $(y, (\infty)_{i \in \N})$ belongs to $Z$ and maps to $y$.
+
+To prove openness, for $N \in \N$ and $z, z' \in Z$, write $\mathrm{Keeps}_N(z, z')$ if for every $i < N$ and every probe $p$ with $\tagof(p) < N$, whenever $p$ holds for $(D(r(z), i), z_i)$, it also holds for $(D(r(z'), i), z'_i)$. We first claim that for every open set $U \subseteq Z$ and every $z \in U$, there exist an integer $N \in \N$ and an open neighbourhood $G \subseteq Y$ of $r(z)$ such that every $z' \in Z$ with $r(z') \in G$ and $\mathrm{Keeps}_N(z, z')$ lies in $U$.
+
+Check this by induction on the open sets generated by $\mathcal{E}$:
+\begin{itemize}
+  \item For $U = r^{-1}(S_{n, a})$, take $N = 0$ and $G = S_{n, a}$, which is open in $Y$ by \ref{M8}.
+  \item For $U = W(i, p)$, take $N = \max(i, \tagof(p)) + 1$ and $G = \bigcap_{a \in \names(p)} \{y \in Y : a \in A(y)\}$, which is a finite intersection of open sets by \ref{M1} (hence open in $Y$) and contains $r(z)$. If $r(z') \in G$ and $\mathrm{Keeps}_N(z, z')$, then $\names(p) \subseteq A(r(z'))$ and $p$ holds for $(D(r(z'), i), z'_i)$ since $i < N$ and $\tagof(p) < N$, so $z' \in W(i, p)$.
+  \item For $U = Z$, take $N = 0$ and $G = Y$. Binary intersections take $\max(N_1, N_2)$ and $G_1 \cap G_2$, and arbitrary unions inherit $(N, G)$ from a member containing $z$.
+\end{itemize}
+
+Now let $U \subseteq Z$ be open and let $z \in U$. Choose $N \in \N$ and an open neighbourhood $G \subseteq Y$ of $r(z)$ as above. For each $i < N$, we construct an open neighbourhood $G_i \subseteq Y$ of $r(z)$ such that every $y \in G_i$ satisfies hypotheses~\textup{(b)} and~\textup{(c)} of \cref{lem:lift-tests} for $L' = A(y)$, $d = D(r(z), i)$, $e = D(y, i)$, and $u = z_i$:
+\begin{itemize}
+  \item Put $H_i = \{y \in Y : D(y, i) = \bot\}$ if $D(r(z), i) = \bot$ (open by \ref{M4}), and $H_i = Y$ otherwise.
+  \item For each $a \in \vis(D(r(z), i), z_i)$, note that $a \in A(r(z))$ (by \ref{M2} when $z_i = \infty$, and by legality of $z_i$ when $z_i$ is a word). Set $K_{i, a} = \{y \in Y : a \in A(y)\}$ if $D(r(z), i) = a$ (open by \ref{M1}), and $K_{i, a} = \{y \in Y : a \in A(y) \text{ and } D(y, i) \neq a\}$ otherwise (open by \ref{M3}).
+  \item Since $\vis(D(r(z), i), z_i)$ is finite, $G_i = H_i \cap \bigcap_{a \in \vis(D(r(z), i), z_i)} K_{i, a}$ is an open neighbourhood of $r(z)$ in $Y$.
+\end{itemize}
+Put $G^* = G \cap \bigcap_{i < N} G_i$, an open neighbourhood of $r(z)$ in $Y$. For every $y \in G^*$, hypothesis~\textup{(a)} of \cref{lem:lift-tests} holds by \ref{M2}, so for each $i < N$, \cref{lem:lift-tests} produces $z'_i$ valid for $(A(y), D(y, i))$ preserving every probe $p$ with $\tagof(p) < N$ that held for $(D(r(z), i), z_i)$. For $i \ge N$, set $z'_i = \infty$. Then $z' = (y, (z'_i)) \in Z$ satisfies $r(z') = y \in G$ and $\mathrm{Keeps}_N(z, z')$, so $z' \in U$ and $y \in r(U)$. Hence $G^* \subseteq r(U)$, showing that $r$ is open.
+\end{proof}
+
+\begin{proposition}\label{prop:word-bicompact}
+The projection $r : Z \to Y$ separates points within fibres and has compact fibres. Consequently, $r$ is open-bicompact, $Z$ is $T_1$ whenever $Y$ is $T_1$, and $Z$ is Hausdorff whenever $Y$ is Hausdorff.
+\end{proposition}
+
+\begin{proof}
+\emph{Fibre separation.} Let $z, t \in Z$ be distinct points with $r(z) = r(t) = y$. Choose $i \in \N$ with $z_i \neq t_i$. Without loss of generality, $z_i = w$ is a tagged word and $t_i \neq w$. Legality of $w$ at $(A(y), D(y, i))$ gives $\lab(w) \subseteq A(y)$ and either $D(y, i) = \bot$ or $D(y, i) = \last(w)$.
+\begin{itemize}
+  \item If $D(y, i) = \bot$, then $W(i, \mathsf{exact}(w))$ and $W(i, \mathsf{except}(w))$ are disjoint open subsets of $Z$ containing $z$ and $t$, respectively.
+  \item If $D(y, i) = \last(w)$, then $W(i, \mathsf{init}(w))$ and $W(i, \mathsf{skip}(w))$ are disjoint open subsets of $Z$. Clearly $z \in W(i, \mathsf{init}(w))$ since $w \preceq w$. For $t$, we have $\last(w) \in \vis(D(y, i), t_i)$ by validity of $t_i$ and $D(y, i) = \last(w)$. Moreover, $\mathsf{init}(w)$ cannot hold for $(D(y, i), t_i)$: if $t_i = v$ were a word with $w \preceq v$, then legality of $v$ would give $\last(v) = D(y, i) = \last(w)$, and \cref{lem:initial-eq} would force $v = w$, contradicting $t_i \neq w$. Thus $t \in W(i, \mathsf{skip}(w))$.
+\end{itemize}
+
+\emph{Compactness of fibres.} Fix $y \in Y$. For each $i \in \N$, endow $\Atom(A(y), D(y, i))$ with the discrete topology and let $\Omega_i = \Atom(A(y), D(y, i)) \cup \{\infty\}$ be its one-point compactification: a subset $O \subseteq \Omega_i$ is open if and only if either $\infty \notin O$, or $\Omega_i \setminus O$ is finite. Note that each $\Omega_i$ is compact, so $\Omega = \prod_{i \in \N} \Omega_i$ is compact by Tychonoff's theorem.
+
+We verify that for every probe $p$, the set $O(i, p) = \{x \in \Omega_i : p \text{ holds for } (D(y, i), x)\}$ is open in $\Omega_i$. It suffices to check that if $\infty \in O(i, p)$, then $\Omega_i \setminus O(i, p)$ is finite:
+\begin{itemize}
+  \item If $p = \mathsf{see}(a)$ and $\infty \in O(i, p)$, then $D(y, i) = a$. For every legal word $w \in \Atom(A(y), a)$, we have $\last(w) = a \in \lab(w)$, so $w \in O(i, p)$. Thus $\Omega_i \setminus O(i, p) = \emptyset$.
+  \item Neither $\mathsf{init}(v)$ nor $\mathsf{exact}(v)$ holds at $\infty$.
+  \item If $p = \mathsf{skip}(v)$ and $\infty \in O(i, p)$, then $D(y, i) = \last(v)$. If a legal word $w \in \Atom(A(y), \last(v))$ fails $p$, then (since $\last(v) = \last(w) \in \lab(w)$) we must have $v \preceq w$; by \cref{lem:initial-eq}, $w = v$. Thus $\Omega_i \setminus O(i, p) \subseteq \{v\}$.
+  \item If $p = \mathsf{except}(v)$ and $\infty \in O(i, p)$, then $D(y, i) = \bot$, and $\Omega_i \setminus O(i, p) \subseteq \{v\}$.
+\end{itemize}
+
+Define $\Phi : \Omega \to Z$ by $\Phi((x_i)) = (y, (x_i))$. Its image is precisely $r^{-1}(\{y\})$. The preimage under $\Phi$ of every subbasic set $r^{-1}(S_{n, a})$ is either $\Omega$ or $\emptyset$, and the preimage of every window $W(i, p)$ is either $\emptyset$ (if $\names(p) \nsubseteq A(y)$) or $\mathrm{pr}_i^{-1}(O(i, p))$ (if $\names(p) \subseteq A(y)$), which is open. Hence $\Phi$ is continuous, and $r^{-1}(\{y\}) = \Phi(\Omega)$ is compact.
+
+The remaining assertions follow from \cref{prop:word-open} and \cref{lem:fibre-sep}.
+\end{proof}
+
+\subsection*{A \texorpdfstring{$\sigma$}{sigma}-point-finite open subbasis for \texorpdfstring{$Z$}{Z}}
+
+We now refine the defining subbasis $\mathcal{E}$ of $Z$ into a countable union of point-finite open families. For $z \in Z$ and $N \in \N$, define the set of labels \emph{known at stage $N$} by
+\[
+  \known(z, N) \;=\; \bigcup_{i=0}^{N} \bigl(\{a \in J : r(z) \in V_{i, a}\} \cup \vis(D(r(z), i), z_i)\bigr).
+\]
+By \ref{M5} and finiteness of $\vis(D(r(z), i), z_i)$, the set $\known(z, N)$ is finite for every $z \in Z$ and $N \in \N$. Moreover, for each $N \in \N$ and $a \in J$, the set $\{z \in Z : a \in \known(z, N)\}$ is open in $Z$: indeed, if $a \in \known(z, N)$, choose $i \le N$ such that either $r(z) \in V_{i, a}$ (then $r^{-1}(V_{i, a})$ is an open neighbourhood of $z$ by \ref{M5}, contained in $\{z' : a \in \known(z', N)\}$) or $a \in \vis(D(r(z), i), z_i)$ (then $a \in A(r(z))$ by \ref{M2} and legality, so $W(i, \mathsf{see}(a))$ is an open neighbourhood of $z$ contained in $\{z' : a \in \known(z', N)\}$). Finally, for every $z \in Z$ and every $a \in A(r(z))$, property \ref{M6} furnishes $i \in \N$ such that either $r(z) \in V_{i, a}$ or $D(r(z), i) = a$ (in which case $a \in \vis(D(r(z), i), z_i)$); hence $a \in \known(z, N)$ for all $N \ge i$.
+
+Introduce a formal set of \emph{queries} $Q$:
+\begin{itemize}
+  \item $\mathsf{base}(i, a)$ for $i \in \N$ and $a \in J \cup \{\bot\}$, with label set $\lab(\mathsf{base}(i, a)) = \{a\} \cap J$, height $\htof(\mathsf{base}(i, a)) = i$, and region $R(\mathsf{base}(i, a)) = r^{-1}(S_{i, a})$;
+  \item $\mathsf{probe}(i, p)$ for $i \in \N$ and a probe $p$, with label set $\lab(\mathsf{probe}(i, p)) = \names(p)$, height $\htof(\mathsf{probe}(i, p)) = \max(i, \tagof(p), \operatorname{size}(p))$, and region $R(\mathsf{probe}(i, p)) = W(i, p)$.
+\end{itemize}
+Note that for every query $q \in Q$, the set $\lab(q)$ is finite, the region $R(q)$ belongs to $\mathcal{E}$, and every $z \in R(q)$ satisfies $\lab(q) \subseteq A(r(z))$ (for $\mathsf{base}(i, a)$ with $a \in J$ by \ref{M7}; for $\mathsf{base}(i, \bot)$ vacuously; for $\mathsf{probe}(i, p)$ by definition of $W(i, p)$).
+
+\begin{lemma}\label{lem:finite-queries}
+For every finite subset $L \subseteq J$ and every $N \in \N$, the set $\{q \in Q : \lab(q) \subseteq L \text{ and } \htof(q) \le N\}$ is finite.
+\end{lemma}
+
+\begin{proof}
+There are at most $(N + 1)(\card{L} + 1)$ queries $\mathsf{base}(i, a)$ with $i \le N$ and $a \in L \cup \{\bot\}$. A tagged word $w$ with $\lab(w) \subseteq L$, $\tagof(w) \le N$, and $\len(w) - 1 \le N$ is uniquely determined by its tag in $\{0, \dots, N\}$ and its sequence of letters, which is a nonempty sequence of length at most $N + 1$ over the finite set $L$; hence there are only finitely many such words. Consequently, there are only finitely many probes $p$ with $\names(p) \subseteq L$, $\tagof(p) \le N$, and $\operatorname{size}(p) \le N$, and therefore only finitely many queries $\mathsf{probe}(i, p)$ with $i \le N$ and $\htof(\mathsf{probe}(i, p)) \le N$.
+\end{proof}
+
+\begin{theorem}\label{thm:sigma-pf-subbasis}
+For each $N \in \N$ and $q \in Q$, define
+\[
+  R_N(q) \;=\; R(q) \cap \{z \in Z : \lab(q) \subseteq \known(z, N)\},
+\]
+and set $\U_N = \{R_N(q) : q \in Q,\; \htof(q) \le N\}$. Then $(\U_N)_{N \in \N}$ is a $\sigma$-point-finite open subbasis for $Z$.
+\end{theorem}
+
+\begin{proof}
+For every $N \in \N$ and $q \in Q$, the set $R(q) \in \mathcal{E}$ is open in $Z$, and $\{z \in Z : \lab(q) \subseteq \known(z, N)\} = \bigcap_{a \in \lab(q)} \{z \in Z : a \in \known(z, N)\}$ is a finite intersection of open sets; hence every member of $\U_N$ is open in $Z$.
+
+To check that $\U_N$ is point-finite, let $z \in Z$. If $z \in R_N(q)$ with $\htof(q) \le N$, then $\lab(q) \subseteq \known(z, N)$. Because $\known(z, N)$ is finite, \cref{lem:finite-queries} implies that only finitely many such queries $q$ exist, so $\{U \in \U_N : z \in U\}$ is finite.
+
+Finally, to show that $\bigcup_{N \in \N} \U_N$ generates the topology of $Z$, it suffices (since every member of $\bigcup_{N \in \N} \U_N$ is already open in $Z$) to show that every subbasic set $R(q) \in \mathcal{E}$ is a union of sets from $\bigcup_{N \in \N} \U_N$. Let $z \in R(q)$. Then $\lab(q) \subseteq A(r(z))$. Because $\lab(q)$ is finite and every $a \in A(r(z))$ belongs to $\known(z, N)$ for all sufficiently large $N$, there exists $N \ge \htof(q)$ such that $\lab(q) \subseteq \known(z, N)$. Then $z \in R_N(q) \subseteq R(q)$ and $R_N(q) \in \U_N$.
+\end{proof}
+
+\section{Two-Step Presentation via Flag Spaces}\label{sec:flags}
+
+In this section we prove that every $T_1$ space with a $\sigma$-point-finite open subbasis is a second-generation open-bicompact image of a metrizable space, with a Hausdorff intermediate space whenever the target is Hausdorff.
+
+Fix an arbitrary set $J$. We define four spaces:
+\begin{itemize}
+  \item $\Pos(J)$ is the set of all finite subsets of $J$, endowed with the topology of positive membership tests, generated by the sets $\{A \in \Pos(J) : j \in A\}$ for $j \in J$.
+  \item $\Mark(J)$ is the same set of finite subsets of $J$, endowed with the discrete topology.
+  \item $\Stream(J) = \{s \in \Mark(J)^{\N} : \bigcup_{n \in \N} s_n \text{ is finite}\}$, endowed with the subspace topology from the countable product $\Mark(J)^{\N}$. For $s \in \Stream(J)$, write $\lab(s) = \bigcup_{n \in \N} s_n \in \Pos(J)$.
+  \item $\Source(J) = \Mark(J) \times \Stream(J)$, with the product topology.
+\end{itemize}
+Since $\Mark(J)$ is discrete (hence metrizable), the countable product $\Mark(J)^{\N}$ is metrizable; therefore its subspace $\Stream(J)$ and the finite product $\Source(J)$ are metrizable.
+
+Next define the \emph{flag space}
+\[
+  \Flags(J) \;=\; \{(A, s) \in \Pos(J) \times \Stream(J) : \lab(s) \subseteq A\},
+\]
+together with the two maps
+\[
+  f_1 : \Source(J) \to \Flags(J), \quad f_1(a, s) = (a \cup \lab(s), s),
+\]
+and
+\[
+  f_2 : \Flags(J) \to \Pos(J), \quad f_2(A, s) = A.
+\]
+Endow $\Flags(J)$ with the \emph{quotient topology} induced by $f_1$: a subset $O \subseteq \Flags(J)$ is open if and only if $f_1^{-1}(O)$ is open in $\Source(J)$.
+
+\begin{lemma}\label{lem:flag-maps}
+Both $f_1 : \Source(J) \to \Flags(J)$ and $f_2 : \Flags(J) \to \Pos(J)$ are continuous, open, and surjective, have compact fibres, and separate points within fibres.
+\end{lemma}
+
+\begin{proof}
+Observe first that for every $j \in J$, the set
+\[
+  \{s \in \Stream(J) : j \in \lab(s)\} \;=\; \bigcup_{n \in \N} \{s \in \Stream(J) : j \in s_n\}
+\]
+is open in $\Stream(J)$, as each coordinate projection is continuous and $\{a \in \Mark(J) : j \in a\}$ is open in the discrete space $\Mark(J)$.
+
+\emph{Properties of $f_1$.} Continuity of $f_1$ holds by definition of the quotient topology. Surjectivity holds because $f_1(A, s) = (A, s)$ for every $(A, s) \in \Flags(J)$ (as $\lab(s) \subseteq A$). For any $(A, s_0) \in \Flags(J)$, the fibre $f_1^{-1}(\{(A, s_0)\})$ is contained in $\pow{A} \times \{s_0\}$, which is finite (as $A$ is finite) and hence compact. Because $\Source(J)$ is metrizable (hence Hausdorff), $f_1$ automatically separates all distinct points (in particular, points within fibres).
+
+To prove that $f_1$ is open, let $O \subseteq \Source(J)$ be open; we must show that $f_1^{-1}(f_1(O))$ is open in $\Source(J)$. Let $(a, s) \in f_1^{-1}(f_1(O))$, so there exists $(b, t) \in O$ with $f_1(a, s) = f_1(b, t)$. Then $t = s$ and $a \cup \lab(s) = b \cup \lab(s)$. Put
+\[
+  G \;=\; \bigcap_{j \in \lab(s)} \{u \in \Stream(J) : j \in \lab(u)\}
+  \quad\text{and}\quad
+  V \;=\; G \cap \{u \in \Stream(J) : (b, u) \in O\}.
+\]
+Since $\lab(s)$ is finite, $G$ is open in $\Stream(J)$ and contains $s$; since $u \mapsto (b, u)$ is continuous, $V$ is an open neighbourhood of $s$ in $\Stream(J)$. As $\Mark(J)$ is discrete, $\{a\} \times V$ is an open neighbourhood of $(a, s)$ in $\Source(J)$. For every $(a, u) \in \{a\} \times V$, we have $(b, u) \in O$ and $\lab(s) \subseteq \lab(u)$, hence
+\[
+  a \cup \lab(u) \;=\; (a \cup \lab(s)) \cup \lab(u) \;=\; (b \cup \lab(s)) \cup \lab(u) \;=\; b \cup \lab(u),
+\]
+so $f_1(a, u) = f_1(b, u) \in f_1(O)$. Thus $\{a\} \times V \subseteq f_1^{-1}(f_1(O))$, proving that $f_1$ is open.
+
+\emph{Properties of $f_2$.} The second projection $\pi_2 : \Flags(J) \to \Stream(J)$, $(A, s) \mapsto s$, is continuous because $\pi_2 \circ f_1$ is the continuous second projection on $\Source(J)$ and $\Flags(J)$ has the quotient topology. Since $\Stream(J)$ is metrizable (hence Hausdorff), if $(A, s)$ and $(A, t)$ are distinct points in the same fibre of $f_2$, then $s \neq t$, so pulling back disjoint open neighbourhoods of $s$ and $t$ under $\pi_2$ separates $(A, s)$ and $(A, t)$ in $\Flags(J)$. Thus $f_2$ separates points within fibres.
+
+For continuity of $f_2$, it suffices to check that $(f_2 \circ f_1)^{-1}(\{T \in \Pos(J) : j \in T\})$ is open in $\Source(J)$ for every $j \in J$. This preimage equals
+\[
+  \bigl(\{a \in \Mark(J) : j \in a\} \times \Stream(J)\bigr)
+  \cup
+  \bigl(\Mark(J) \times \{s \in \Stream(J) : j \in \lab(s)\}\bigr),
+\]
+which is open in $\Source(J)$. For surjectivity, given $A \in \Pos(J)$, let $s_A \in \Stream(J)$ be the constant sequence $(A, A, \dots)$; then $(A, s_A) \in \Flags(J)$ and $f_2(A, s_A) = A$.
+
+For compactness of fibres, fix $A \in \Pos(J)$ and let $K_A = \{s \in \Stream(J) : \lab(s) \subseteq A\}$. Under the subspace topology from $\Mark(J)^{\N}$, $K_A$ is precisely $\pow{A}^{\N}$ (every sequence of subsets of the finite set $A$ has union contained in $A$, hence lies in $\Stream(J)$). Since $\pow{A}$ is finite discrete, $K_A$ is compact by Tychonoff's theorem. The continuous map $s \mapsto f_1(A, s)$ maps $K_A$ onto $f_2^{-1}(\{A\})$ (if $s \in K_A$ then $f_2(f_1(A, s)) = A \cup \lab(s) = A$; conversely if $(A, s) \in f_2^{-1}(\{A\})$ then $s \in K_A$ and $f_1(A, s) = (A, s)$). Hence $f_2^{-1}(\{A\})$ is compact.
+
+Finally, to show that $f_2$ is open, let $O \subseteq \Flags(J)$ be open and let $(A, s) \in O$. By surjectivity of $f_1$, we have $f_1(A, s) = (A, s)$. Define
+\[
+  U_A \;=\; \{T \in \Pos(J) : A \subseteq T\} \;=\; \bigcap_{j \in A} \{T \in \Pos(J) : j \in T\},
+\]
+which is an open neighbourhood of $A$ in $\Pos(J)$ since $A$ is finite. For any $T \in U_A$ and any $m \in \N$, define a sequence $v^{(m)}$ by setting $v^{(m)}_n = T$ if $n = m$ and $v^{(m)}_n = s_n$ if $n \neq m$. Because $\lab(s) \subseteq A \subseteq T$, we have $\lab(v^{(m)}) = T$ (which is finite), so $v^{(m)} \in \Stream(J)$. In the product topology on $\Stream(J)$, every basic open neighbourhood of $s$ constrains only finitely many coordinates, all of which agree with $s$ for $v^{(m)}$ once $m$ is sufficiently large; thus $v^{(m)} \to s$ as $m \to \infty$. By continuity of $f_1$, we have $f_1(A, v^{(m)}) \to f_1(A, s) = (A, s) \in O$, so there exists $m \in \N$ with $f_1(A, v^{(m)}) \in O$. Its image under $f_2$ is $A \cup \lab(v^{(m)}) = A \cup T = T$. Hence $U_A \subseteq f_2(O)$, proving that $f_2$ is open.
+\end{proof}
+
+\begin{lemma}\label{lem:prod-restrict}
+The class of maps that are continuous, open, surjective, have compact fibres, and separate points within fibres is closed under:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item arbitrary countable products $\prod_{n \in \N} g_n : \prod_{n \in \N} X_n \to \prod_{n \in \N} Y_n$; and
+  \item restriction to preimages $g|_{g^{-1}(S)} : g^{-1}(S) \to S$ for any subspace $S \subseteq Y$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \textup{(a)}, put $g = \prod_{n \in \N} g_n$. Continuity and surjectivity of $g$ are immediate. For openness, let $O \subseteq \prod_{n \in \N} X_n$ be open and let $x \in O$; pick a basic open set $B = \prod_{n \in \N} U_n$ with $x \in B \subseteq O$, where each $U_n$ is open in $X_n$ and $U_n = X_n$ outside a finite set $F \subseteq \N$. Since each $g_n$ is open and surjective, each $g_n(U_n)$ is open in $Y_n$ and equals $Y_n$ for $n \notin F$; thus $g(x) \in \prod_{n \in \N} g_n(U_n) = g(B) \subseteq g(O)$. For any $y = (y_n) \in \prod_{n \in \N} Y_n$, the fibre $g^{-1}(\{y\}) = \prod_{n \in \N} g_n^{-1}(\{y_n\})$ is compact by Tychonoff's theorem. For fibre separation, if $a, b \in \prod_{n \in \N} X_n$ are distinct with $g(a) = g(b)$, choose $n$ with $a_n \neq b_n$; then $g_n(a_n) = g_n(b_n)$, so separating $a_n$ and $b_n$ in $X_n$ and pulling back via the $n$-th projection separates $a$ and $b$.
+
+For \textup{(b)}, let $h = g|_{g^{-1}(S)} : g^{-1}(S) \to S$. Continuity and surjectivity are immediate. For openness, if $U \subseteq g^{-1}(S)$ is relatively open, write $U = V \cap g^{-1}(S)$ with $V \subseteq X$ open; then $h(U) = g(V) \cap S$ (since for $y \in S$, there exists $x \in V \cap g^{-1}(S)$ with $g(x) = y$ iff there exists $x \in V$ with $g(x) = y$), which is relatively open in $S$. For every $y \in S$, the fibre $h^{-1}(\{y\})$ carries the same subspace topology as $g^{-1}(\{y\})$, hence is compact. Finally, if $a, b \in g^{-1}(S)$ are distinct with $h(a) = h(b)$, intersecting two disjoint open neighbourhoods of $a$ and $b$ in $X$ with $g^{-1}(S)$ separates them in $g^{-1}(S)$.
+\end{proof}
+
+\begin{theorem}\label{thm:sigma-pf-two-steps}
+Let $Z$ be a $T_1$ space admitting a $\sigma$-point-finite open subbasis. Then there exist a metrizable space $M$, a $T_1$ space $N$, and open-bicompact maps $p : M \to N$ and $q : N \to Z$ such that $N$ is Hausdorff whenever $Z$ is Hausdorff.
+\end{theorem}
+
+\begin{proof}
+Let $(\U_n)_{n \in \N}$ be a $\sigma$-point-finite open subbasis for $Z$. Set $J = \pow{Z}$, and define $e : Z \to \Pos(J)^{\N}$ by
+\[
+  e(z)_n \;=\; \{W \in \U_n : z \in W\} \qquad (n \in \N).
+\]
+By point-finiteness of $\U_n$, each $e(z)_n$ is a finite subset of $J$. We verify that $e$ is a topological embedding:
+\begin{itemize}
+  \item \emph{Continuity.} For every $n \in \N$ and every $W \in J$, the preimage of the subbasic open set $\{g \in \Pos(J)^{\N} : W \in g_n\}$ is $W$ if $W \in \U_n$ (which is open in $Z$) and $\emptyset$ if $W \notin \U_n$ (also open).
+  \item \emph{Inducing.} Every subbasic open set $W \in \U_n$ of $Z$ equals $e^{-1}(\{g \in \Pos(J)^{\N} : W \in g_n\})$. Hence the topology of $Z$ coincides with the initial topology induced by $e$.
+  \item \emph{Injectivity.} Since $Z$ is $T_1$, for distinct points $z, z' \in Z$ the set $Z \setminus \{z'\}$ is an open neighbourhood of $z$ and hence contains a finite intersection of subbasic sets containing $z$; at least one factor $W \in \U_n$ must contain $z$ and omit $z'$, so $e(z)_n \neq e(z')_n$.
+\end{itemize}
+Thus $e$ is a homeomorphism from $Z$ onto the subspace $S = e(Z) \subseteq \Pos(J)^{\N}$.
+
+Consider the countable product maps
+\[
+  P = \prod_{n \in \N} f_1 : \Source(J)^{\N} \to \Flags(J)^{\N}
+  \qquad\text{and}\qquad
+  Q = \prod_{n \in \N} f_2 : \Flags(J)^{\N} \to \Pos(J)^{\N}.
+\]
+Set $N = Q^{-1}(S) \subseteq \Flags(J)^{\N}$ and $M = P^{-1}(N) \subseteq \Source(J)^{\N}$, with their subspace topologies. Because $\Source(J)$ is metrizable, the countable product $\Source(J)^{\N}$ and its subspace $M$ are metrizable. Let $p = P|_M : M \to N$ and let $q = e^{-1} \circ Q|_N : N \to Z$. By \cref{lem:flag-maps,lem:prod-restrict} (together with the homeomorphism $e^{-1} : S \to Z$, which preserves openness, surjectivity, continuity, compact fibres, and fibre separation), both $p$ and $q$ are continuous, open, surjective, have compact fibres, and separate points within fibres. By \cref{lem:fibre-sep}, both $p$ and $q$ are open-bicompact, $N$ is $T_1$ (since $Z$ is $T_1$), and $N$ is Hausdorff whenever $Z$ is Hausdorff.
+\end{proof}
+
+\section{Main Characterizations and Consequences}\label{sec:main}
+
+We can now assemble all pieces to obtain the complete characterizations of $\MOBI_1$ and $\MOBI_2$ and resolve all seven target open problems together with countable productivity.
+
+\begin{theorem}\label{thm:four-maps}
+Let $X$ be a $T_1$ space with a point-countable base. Then $X \in \MOBI_1^{(4)}$. Moreover, if $X$ is Hausdorff, then $X \in \MOBI_2^{(4)}$.
+\end{theorem}
+
+\begin{proof}
+By \cref{thm:markers}, there exist a $T_1$ space $Y$, an open-bicompact map $s : Y \to X$, a set $J$, and a marking on $Y$ over $J$ such that $Y$ is Hausdorff whenever $X$ is Hausdorff. Let $Z$ be the tagged-word space over this marking constructed in \Cref{sec:words}, with projection $r : Z \to Y$. By \cref{prop:word-bicompact}, $r$ is open-bicompact, $Z$ is $T_1$, and $Z$ is Hausdorff whenever $Y$ (hence $X$) is Hausdorff. By \cref{thm:sigma-pf-subbasis}, $Z$ admits a $\sigma$-point-finite open subbasis. Applying \cref{thm:sigma-pf-two-steps} to $Z$ yields a metrizable space $M$, a $T_1$ space $N$ (Hausdorff if $Z$, hence $X$, is Hausdorff), and open-bicompact maps $p : M \to N$ and $q : N \to Z$. The chain
+\[
+  M \xrightarrow{\;p\;} N \xrightarrow{\;q\;} Z \xrightarrow{\;r\;} Y \xrightarrow{\;s\;} X
+\]
+witnesses $X \in \MOBI_1^{(4)}$, and witnesses $X \in \MOBI_2^{(4)}$ whenever $X$ is Hausdorff.
+\end{proof}
+
+\begin{corollary}[Characterization of $\MOBI_1$ and $\MOBI_2$; Bennett--Chaber~\cite{BennettChaber1990}, \TbeOp{0802}, \TbeOp{0615}]\label{cor:char}
+For any topological space $X$:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $X \in \MOBI_1$ if and only if $X$ is $T_1$ and has a point-countable base;
+  \item $X \in \MOBI_2$ if and only if $X$ is Hausdorff and has a point-countable base.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Combine \cref{thm:necessity} and \cref{thm:four-maps}.
+\end{proof}
+
+\begin{corollary}[Uniform generation bound; Bennett--Chaber~\cite{BennettChaber1990}, \TbeOp{2217}, \TbeOp{1812}]\label{cor:bound}
+We have $\MOBI_1 = \MOBI_1^{(4)}$ and $\MOBI_2 = \MOBI_2^{(4)}$.
+\end{corollary}
+
+\begin{proof}
+The inclusions $\MOBI_i^{(4)} \subseteq \MOBI_i$ hold by definition. Conversely, if $X \in \MOBI_1$ (respectively, $X \in \MOBI_2$), then \cref{thm:necessity} implies that $X$ is $T_1$ (respectively, Hausdorff) and has a point-countable base, so \cref{thm:four-maps} gives $X \in \MOBI_1^{(4)}$ (respectively, $X \in \MOBI_2^{(4)}$).
+\end{proof}
+
+\begin{corollary}[Bennett--Chaber~\cite{BennettChaber1990}, \TbeOp{2219}]\label{cor:t1-t2}
+Every Hausdorff space in $\MOBI_1$ belongs to $\MOBI_2$ (and the reverse inclusion is immediate).
+\end{corollary}
+
+\begin{proof}
+If $X$ is Hausdorff and $X \in \MOBI_1$, then $X$ has a point-countable base by \cref{thm:necessity}, and hence $X \in \MOBI_2^{(4)} \subseteq \MOBI_2$ by \cref{thm:four-maps}.
+\end{proof}
+
+\begin{corollary}[Perfect-map invariance; Arhangel'skii, cited in~\cite{BennettChaber1990}, \TbeOp{0803}, \TbeOp{0616}]\label{cor:perfect}
+\leavevmode
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $X \in \MOBI_1$, $Y$ is $T_1$, and $f : X \to Y$ is a perfect map, then $Y \in \MOBI_1$. (In particular, this holds when the fibres of $f$ are Hausdorff.)
+  \item If $X \in \MOBI_2$, $Y$ is Hausdorff, and $f : X \to Y$ is a perfect map, then $Y \in \MOBI_2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:necessity}, $X$ is $T_1$ and has a point-countable base (in both cases, since every Hausdorff space is $T_1$). By \cref{thm:perfect-base}, $Y$ has a point-countable base. Applying \cref{cor:char} gives $Y \in \MOBI_1$ in~\textup{(a)} and $Y \in \MOBI_2$ in~\textup{(b)}.
+\end{proof}
+
+\begin{corollary}[Countable productivity; Nagami, cited in~\cite{BennettChaber1990}]\label{cor:products}
+Both $\MOBI_1$ and $\MOBI_2$ are closed under countable Cartesian products.
+\end{corollary}
+
+\begin{proof}
+Let $(X_n)_{n \in \N}$ be a sequence of spaces in $\MOBI_i$ (for $i \in \{1, 2\}$). By \cref{cor:bound}, for each $n \in \N$ there is a four-step chain
+\[
+  X_{n, 0} \xrightarrow{\;f_{n, 0}\;} X_{n, 1} \xrightarrow{\;f_{n, 1}\;} X_{n, 2} \xrightarrow{\;f_{n, 2}\;} X_{n, 3} \xrightarrow{\;f_{n, 3}\;} X_{n, 4} \cong X_n
+\]
+with $X_{n, 0}$ metrizable, each $X_{n, j}$ ($1 \le j \le 4$) satisfying $T_i$, and each $f_{n, j}$ open-bicompact. Taking coordinatewise products produces a four-step chain
+\[
+  \prod_{n \in \N} X_{n, 0}
+  \;\longrightarrow\;
+  \prod_{n \in \N} X_{n, 1}
+  \;\longrightarrow\;
+  \prod_{n \in \N} X_{n, 2}
+  \;\longrightarrow\;
+  \prod_{n \in \N} X_{n, 3}
+  \;\longrightarrow\;
+  \prod_{n \in \N} X_{n, 4}
+  \;\cong\;
+  \prod_{n \in \N} X_n.
+\]
+The countable product $\prod_{n \in \N} X_{n, 0}$ of metrizable spaces is metrizable; each product $\prod_{n \in \N} X_{n, j}$ ($1 \le j \le 4$) is $T_i$ (both $T_1$ and Hausdorffness are preserved by products); and each coordinatewise product map $F_j = \prod_{n \in \N} f_{n, j}$ is open-bicompact: continuity, openness, and surjectivity hold by the exact argument in the proof of \cref{lem:prod-restrict}\textup{(a)}, and for every $y = (y_n)$ the fibre $F_j^{-1}(\{y\})$ is homeomorphic to $\prod_{n \in \N} f_{n, j}^{-1}(\{y_n\})$, which is compact by Tychonoff's theorem and Hausdorff because a product of Hausdorff spaces is Hausdorff. Thus $\prod_{n \in \N} X_n \in \MOBI_i^{(4)} \subseteq \MOBI_i$.
+\end{proof}
+
+\subsection*{Open questions}\label{sec:open}
+
+The results above settle the main structural questions for $\MOBI_1$ and $\MOBI_2$, while leaving several natural questions open:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Minimum generation height.} Our construction places every space in $\MOBI_1$ and $\MOBI_2$ in the fourth generation (\cref{cor:bound}). It remains open whether the generation bound can be lowered to three \textup{(new)}: does $\MOBI_1 = \MOBI_1^{(3)}$, and does $\MOBI_2 = \MOBI_2^{(3)}$? (By contrast, second-generation collapse fails for both classes; see van Douwen, Bennett, and Chaber's \TbeOp{1381} and \TbeOp{1034}, cited in~\cite[Ch.~12, Problem~1(a), p.~224]{BennettChaber1990}.)
+  \item \emph{Regular and normal classes.} The higher-separation counterparts from Bennett and Chaber~\cite{BennettChaber1990} remain open:
+  \begin{itemize}
+    \item Does every regular $T_1$ space with a point-countable base of countable order belong to $\MOBI_3$ (Ch.~12, Problem~5(3), p.~225; \TbeOp{0302}), and does every perfectly normal $T_1$ space with a point-countable base of countable order belong to $\MOBI_4$ (Ch.~12, Problem~5(4), p.~225; \TbeOp{2220})?
+    \item Are $\MOBI_3$ and $\MOBI_4$ invariant under perfect maps onto regular $T_1$ and normal $T_1$ spaces, respectively (Arhangel'skii, Ch.~12, Problem~3, p.~225; \TbeOp{0303}, \TbeOp{3058})?
+    \item Do $\MOBI_3$ and $\MOBI_4$ collapse to their second generations or to some finite generation, and are they closed under countable products (Ch.~12, Problems~1--2, p.~224; \TbeOp{0617}, \TbeOp{1035}, \TbeOp{2667}, \TbeOp{3819}, \TbeOp{3820}, with \TbeOp{1036} already reduced to \TbeOp{1035})?
+  \end{itemize}
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

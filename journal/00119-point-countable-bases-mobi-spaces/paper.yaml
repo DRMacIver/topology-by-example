@@ -1,0 +1,125 @@
+id: TBE-J-00119
+slug: point-countable-bases-mobi-spaces
+title: "Point-Countable Bases, Perfect-Map Invariance, and the Classes $\\mathrm{MOBI}_1$ and $\\mathrm{MOBI}_2$"
+short_title: "Point-countable bases and the classes $\\mathrm{MOBI}_1$ and $\\mathrm{MOBI}_2$"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "General Topology"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on point-countable bases and the MOBI classes"
+open_problems:
+  - TBE-OP-0615
+  - TBE-OP-0616
+  - TBE-OP-0802
+  - TBE-OP-0803
+  - TBE-OP-1812
+  - TBE-OP-2217
+  - TBE-OP-2219
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op0802
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op0615
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op2217
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op1812
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op2219
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op0803
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.op0616
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.countable_products_t1
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.countable_products_t2
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.four_t1
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.four_t2
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.open_image
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.along_chain
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.of_t1
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.of_t2
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.markers
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.Marking
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.Stage
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.extend
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.lift_tests
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.continuous_pt
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.open_pt
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.surjective_pt
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.compact_pt
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.separate
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.bicompact_pt
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.finite_queries
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.finite_level
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.generate_levels
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.from_positive
+  - TopologyByExample.OpenProblems.Resolved.FilteredBase.from_point_finite
+  - TopologyByExample.OpenProblems.Resolved.ProfilePerfectBase.countable_meeting
+  - TopologyByExample.OpenProblems.Resolved.ProfilePerfectBase.perfect
+  - TopologyByExample.BasisMultiplicity.countable_essential
+  - TopologyByExample.LadderSystems.pointCountable_of_metric
+summary: >-
+  Proves that every $T_1$ (respectively, Hausdorff) space with a point-countable
+  base is the image of a metrizable space under four open continuous surjections
+  with compact Hausdorff fibres through $T_1$ (respectively, Hausdorff) spaces.
+  This characterizes $\mathrm{MOBI}_1$ and $\mathrm{MOBI}_2$, establishes
+  uniform generation height four, shows $\mathrm{MOBI}_1 \cap T_2 =
+  \mathrm{MOBI}_2$, and yields both perfect-map invariance and countable
+  productivity for both classes.
+abstract: >-
+  A topological space belongs to Arhangel'skii's class $\mathrm{MOBI}_1$
+  (respectively, $\mathrm{MOBI}_2$) if it is obtained from a metrizable space
+  by a finite chain of continuous open surjections with compact Hausdorff fibres
+  in which every intermediate space and the target are $T_1$ (respectively,
+  Hausdorff). We prove that every $T_1$ space with a point-countable base admits
+  such a chain of length four, with all intermediate spaces Hausdorff whenever
+  the target is Hausdorff. The construction proceeds in two stages. First, an
+  open map with compact Hausdorff fibres adds a sequence of optional slot marks
+  recording members of the point-countable base at each point, classifying each
+  unmarked active label by a level index. Second, over each point and each
+  level, we attach the one-point compactification of the discrete set of tagged
+  finite words of pairwise distinct active labels ending in the assigned label
+  when one is present; word-prefix and exclusion tests keep the projection open
+  with compact Hausdorff fibres and yield a $\sigma$-point-finite open subbasis
+  by restricting tests to labels displayed by a given stage. A flag-space
+  construction then realizes any $T_1$ space with a $\sigma$-point-finite open
+  subbasis as a two-step open image with compact Hausdorff fibres of a
+  metrizable space, preserving Hausdorffness at the intermediate step. Together
+  with the converse preservation of point-countable bases under open maps with
+  compact fibres from $T_1$ spaces, these results give complete
+  characterizations of $\mathrm{MOBI}_1$ and $\mathrm{MOBI}_2$ as the $T_1$ and
+  Hausdorff spaces with point-countable bases (resolving Bennett and Chaber's
+  TBE-OP-0802 and TBE-OP-0615), bound the generation height of both classes by
+  four (resolving Bennett and Chaber's TBE-OP-2217 and TBE-OP-1812), show that
+  every Hausdorff space in $\mathrm{MOBI}_1$ lies in $\mathrm{MOBI}_2$
+  (resolving Bennett and Chaber's TBE-OP-2219), and imply closure under
+  countable products (Nagami's question). Combining the characterizations with a
+  self-contained proof of the Filippov--Burke--Michael theorem that perfect
+  maps preserve point-countable bases from $T_1$ spaces yields perfect-map
+  invariance of $\mathrm{MOBI}_1$ and $\mathrm{MOBI}_2$ (resolving
+  Arhangel'skii's TBE-OP-0803 and TBE-OP-0616).
+novelty_note: >-
+  The classes $\mathrm{MOBI}_i$ were introduced by Arhangel'skii (1966) and
+  surveyed by Bennett (1970), Chaber (1976, 1988), and Bennett and Chaber
+  (1990), who listed the point-countable base characterizations of
+  $\mathrm{MOBI}_1$ and $\mathrm{MOBI}_2$ (Problem 5(1)--(2)), bounded
+  generation height (Problem 1(b)), countable productivity (Problem 2, due to
+  Nagami), perfect-map invariance (Problem 3, due to Arhangel'skii), and
+  $\mathrm{MOBI}_1 \cap T_2 \subseteq \mathrm{MOBI}_2$ (Problem 6) as open
+  questions. Chaber (1988) characterized the larger class $\mathrm{MOCI}$, in
+  which compact fibres are not required to be Hausdorff, as the $T_1$ spaces
+  with point-countable bases; the present paper resolves the original
+  compact-Hausdorff-fibre questions for both $\mathrm{MOBI}_1$ and
+  $\mathrm{MOBI}_2$ using a four-step chain of markers, tagged words, and flag
+  spaces. Perfect-map invariance of point-countable bases is a classical theorem
+  of Filippov (1968, 1969) with a criterion of Burke and Michael (1972, 1976),
+  and countable multiplicity of a point-countable base on compact sets follows
+  the argument of Miščenko (1962); self-contained proofs of these ingredients
+  are included. No claim of priority is made beyond the cited literature, and
+  no prior published resolution of the seven open problems for compact Hausdorff
+  fibres was found.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00119-v1.0.0.pdf"

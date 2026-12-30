@@ -1,0 +1,150 @@
+id: TBE-J-00120
+slug: bohr-maps-bounded-abelian-groups
+title: "Bohr Homeomorphisms and Embeddings of Bounded-Exponent Abelian Groups"
+short_title: "Bohr maps of bounded-exponent abelian groups"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "Topological Groups"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+contributors:
+  - name: "David R. MacIver"
+    github: "DRMacIver"
+    role: "Directed the research and formalisation on Bohr homeomorphisms and embeddings of bounded-exponent abelian groups"
+open_problems:
+  - TBE-OP-0690
+  - TBE-OP-1964
+spaces: []
+lean_declarations:
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.op690
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.op1964
+  - TopologyByExample.OpenProblems.Resolved.BohrRank.scalar_tests
+  - TopologyByExample.OpenProblems.Resolved.BohrRank.reflection
+  - TopologyByExample.OpenProblems.Resolved.BohrRank.local_torsion
+  - TopologyByExample.OpenProblems.Resolved.BohrRank.local_zero
+  - TopologyByExample.OpenProblems.Resolved.BohrRank.local_multiples
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.shrink
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.cover_aux
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.Active.probes
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.Active.directions
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.encode
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.line
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.uniform
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.persistent_shifts
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.list_bound
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.still_covers
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.patches
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.Patch.pattern
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.Pattern.torsion
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.Pattern.multiple
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.control
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.torsion
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.multiples
+  - TopologyByExample.OpenProblems.Resolved.BohrLocal.pullback
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.killed
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.layer
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Part
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.part_exists
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Part.bottom
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Preserves
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Respects
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.preserve_killed
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.preserve_multiples
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.preserve_layer
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Split
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.split_exists
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.coset_bound
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.count_cosets
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.index_le_card
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.finite_complement
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.count_fibre
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.complement_le
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Valid
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Valid.maximal
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Valid.lift
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Valid.adjoin
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Valid.full
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Valid.evaluate
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Preserves.extend_one
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.extend_all
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.finite_step
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.finite_iterate
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Almost
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.defect
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.kernel_finite
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.range_finite
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.avoid
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.restrict_iso
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Compatible
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.Paired
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.compatible
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.almost_iso
+  - TopologyByExample.OpenProblems.Resolved.BohrLayers.algebra
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.ker_prime
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.insert
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.double
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.into_layer
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.Fold
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.fold_layer
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.Maps
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.maps_prime
+  - TopologyByExample.OpenProblems.Resolved.BohrMonos.subgroup_embedding
+summary: >-
+  Resolves Questions 50 and 51 of Dikranjan and Shakhmatov (2007) in ZFC:
+  for bounded-exponent abelian groups of arbitrary cardinality, a Bohr
+  homeomorphism forces almost isomorphism (isomorphic finite-index subgroups),
+  and any Bohr-continuous injection forces an algebraic embedding of a
+  finite-index subgroup.
+abstract: >-
+  We resolve in $\mathsf{ZFC}$ two questions of Dikranjan and Shakhmatov
+  (with Question 51 also attributed to Kunen) from Open Problems in Topology II
+  concerning the Bohr topology $G^{\#}$ on abelian groups of bounded exponent,
+  with no cardinality restriction. First, if $G$ and $H$ are abelian groups of
+  bounded exponent whose Bohr topologies $G^{\#}$ and $H^{\#}$ are
+  homeomorphic, then $G$ and $H$ are almost isomorphic, meaning that they
+  contain isomorphic subgroups of finite index (TBE-OP-0690). Second, if $G$
+  and $H$ are abelian groups of bounded exponent and there exists a continuous
+  injection $G^{\#} \to H^{\#}$ (in particular, if $G^{\#}$ embeds
+  homeomorphically into $H^{\#}$), then $G$ contains a finite-index subgroup
+  that embeds algebraically into $H$ (TBE-OP-1964). The proof proceeds in three
+  self-contained stages. First, combining the Baire category theorem on the
+  compact character group with a product version of the Hales–Jewett theorem
+  and compactness reflection from countable subgroups, we show that every
+  Bohr-continuous map between bounded-exponent abelian groups locally preserves
+  both $q$-torsion and $q$-multiples—and hence every layer
+  $L_{p,i}(D) = D[p] \cap p^i D$ of the $p$-torsion height filtration—on
+  finite-index subgroups. Second, counting disjoint cosets of finite-index
+  subgroups shows that a Bohr homeomorphism preserves finiteness and all
+  infinite cardinalities of the successive quotients $L_{p,i}(D)/L_{p,i+1}(D)$,
+  while a Bohr-continuous injection yields cardinal inequalities from infinite
+  complements of $L_{p,i+1}(D)$ in $L_{p,i}(D)$ into $L_{p,i}(E)$. Third,
+  Zorn's lemma extends height-preserving homomorphisms on the prime torsion
+  subgroups to global homomorphisms. In the homeomorphism case, matching
+  successive layers up to finite errors yields homomorphisms in both
+  directions that are inverse modulo finite images on each prime torsion
+  subgroup, forcing a finite kernel and finite-index image via an iterate
+  argument; in the continuous-injection case, a layerwise folding map on the
+  target yields a homomorphism with finite kernel. In both cases, separating
+  finitely many nonzero kernel elements by characters restricts the
+  homomorphism to a finite-index subgroup on which it is injective.
+novelty_note: >-
+  Eric van Douwen (1990) initiated the systematic study of the Bohr topology
+  on discrete abelian groups and asked whether groups of equal cardinality
+  must be Bohr-homeomorphic; this was answered negatively by Kunen (1998) and
+  Dikranjan and Watson (2001). Hart and Kunen (1999) proved that almost
+  isomorphic infinite abelian groups are Bohr-homeomorphic, while the converse
+  fails for general abelian groups. In Open Problems in Topology II (2007),
+  Ch. 41, p. 401, Dikranjan and Shakhmatov asked whether Bohr embeddability
+  (Question 50, TBE-OP-1964) and Bohr homeomorphism (Question 51, TBE-OP-0690,
+  also attributed to Kunen) force the corresponding algebraic relations on
+  finite-index subgroups for bounded-exponent abelian groups. Both proofs are
+  self-contained, using the Hales–Jewett theorem (1963), the Baire category
+  theorem, divisibility of the circle group, and Zorn's lemma; no prior
+  published resolution of either question was found in our literature search.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00120-v1.0.0.pdf"
