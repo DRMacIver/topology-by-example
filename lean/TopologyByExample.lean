@@ -5559,6 +5559,11 @@ public import TopologyByExample.Spaces.InjectiveMADTests
 public import TopologyByExample.Spaces.RankedCompactification
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
+public import TopologyByExample.Spaces.ShiftOrbit
+public import TopologyByExample.Spaces.ShiftOrbit.Arithmetic
+public import TopologyByExample.Spaces.ShiftOrbit.Graphs
+public import TopologyByExample.Spaces.ShiftOrbit.Polynomials
+public import TopologyByExample.Spaces.ShiftOrbit.Progressions
 public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.IntervalFan
 public import TopologyByExample.Spaces.IntervalSuspension
