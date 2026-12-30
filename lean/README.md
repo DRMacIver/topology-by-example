@@ -1816,6 +1816,9 @@ natural numbers and embed the hedgehog in a product of real lines.
 * `Compression` squares the heights on one arm at a time and proves convergence to the
   identity in the compact-open topology. `Inversion` shows that the inverses do not
   converge, and `SelectionFailure` that the hedgehog is not k-Menger.
+* `BinaryExits` treats the words which first leave a binary branch at their last digit.
+  `CoverSize` uses them to find a k-cover all of whose k-subcovers have size continuum,
+  so that the hedgehog is not k-Lindelöf.
 * `ExchangeLimits` gives a criterion for exchanges of two arms to converge to the
   identity in the compact-open topology, and `LongSegments` finds long initial segments
   of arms near the root. `ExchangePairs` and `Cycles` apply them to two families of
@@ -1836,6 +1839,8 @@ The modules of `Theorems/BranchHedgehog/` hold the general results.
   `Actions` finds contractible neighbourhoods from an action of the unit interval.
 * `Outer` bounds outer bases of compact sets from below by families of sequences
   with no cluster points.
+* `LargeCovers` bounds the size of k-subcovers from below by a compact space of
+  sequences with no cluster points.
 * `CompositionFamilies` shows that composition preserves continuity of families of maps
   over a compactly generated parameter space, for the compact-open topology.
 * `ChoquetTrace` lifts strong Choquet strategies from subspaces, `ChoquetStarts`

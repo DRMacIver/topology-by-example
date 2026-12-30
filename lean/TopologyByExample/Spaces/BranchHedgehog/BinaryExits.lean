@@ -28,10 +28,13 @@ namespace TopologyByExample.BranchHedgehog
 
 namespace Binary
 
+/-- Infinite binary sequences. -/
 abbrev Code := ℕ → Bool
 
+/-- A binary sequence as a branch with digits zero and one. -/
 def digits (r : Code) : Branch := fun n ↦ (r n).toNat
 
+/-- The word of length `n + 1` which first disagrees with `r` in its last digit. -/
 def departure (r : Code) (n : ℕ) : Word :=
   cut (digits r) n ++ [(!r n).toNat]
 

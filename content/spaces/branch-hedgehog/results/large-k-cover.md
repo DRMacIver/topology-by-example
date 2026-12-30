@@ -5,9 +5,10 @@ lean: TopologyByExample.BranchHedgehog.Binary.cover_size
 ---
 ## Statement
 
-There is a [$k$-cover](../../../properties/k-lindelof.md)
-such that every $k$-subcover has cardinality exactly
-$\mathfrak c$.
+The [hedgehog with branch-dependent neighbourhoods](../index.md) has a
+[$k$-cover](../../../properties/k-lindelof.md) such that every
+$k$-subcover, a subfamily which is itself a $k$-cover, has cardinality
+exactly $\mathfrak c$.
 
 ## Proof
 

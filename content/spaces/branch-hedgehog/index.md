@@ -79,5 +79,9 @@ and every homeomorphism fixes the root. Hence the hedgehog is not
 compact-open topology on this group [inversion](compact-open-homeo-group.md),
 [composition](results/compact-open-composition.md) and
 [squaring](results/compact-open-squaring.md) are all discontinuous, and the
-group is [not compactly generated](results/compact-open-generation.md). Although
-the hedgehog is σ-compact, it is not [$k$-Menger](k-menger.md).
+group is [not compactly generated](results/compact-open-generation.md).
+
+Although the hedgehog is σ-compact, it is neither
+[$k$-Menger](k-menger.md) nor even [$k$-Lindelöf](k-lindelof.md). Some
+[$k$-cover](results/large-k-cover.md) has no $k$-subcover with fewer than
+$\mathfrak c$ members.

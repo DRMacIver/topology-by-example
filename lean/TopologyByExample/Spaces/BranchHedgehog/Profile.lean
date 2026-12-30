@@ -10,6 +10,7 @@ public import TopologyByExample.Spaces.BranchHedgehog.Choquet
 public import TopologyByExample.Spaces.BranchHedgehog.Composition
 public import TopologyByExample.Spaces.BranchHedgehog.Connector
 public import TopologyByExample.Spaces.BranchHedgehog.Cover
+public import TopologyByExample.Spaces.BranchHedgehog.CoverSize
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
 public import TopologyByExample.Spaces.BranchHedgehog.Dispersion
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed

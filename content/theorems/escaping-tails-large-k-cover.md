@@ -1,5 +1,5 @@
 ---
-name: 'Large $k$-covers from escaping tails'
+name: 'Escaping tails give a $k$-cover with no small $k$-subcover'
 kind: general
 concerns:
   properties: [compact, k-lindelof]
@@ -13,7 +13,8 @@ of $X$ and sequences in $X$ satisfying the
 [nearby sets criterion](escaping-tails-nearby-compact-sets.md).
 If every $C_p$ is compact, there is a
 [$k$-cover](../properties/k-lindelof.md) of $X$ such that
-every $k$-subcover has cardinality at least $|P|$.
+every $k$-subcover, a subfamily which is itself a $k$-cover, has
+cardinality at least $|P|$.
 
 ## Proof
 

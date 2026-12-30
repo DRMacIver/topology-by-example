@@ -30,6 +30,7 @@ open Cardinal CoverGames
 
 namespace Binary
 
+/-- The tips of the arms indexed by the first departures from `r`. -/
 def exits (r : Code) (n : ℕ) := tip (departure r n)
 
 theorem exits_converge (r : Code) : Tendsto (exits r) atTop (𝓝 root) := by
@@ -45,6 +46,7 @@ theorem exits_converge (r : Code) : Tendsto (exits r) atTop (𝓝 root) := by
   filter_upwards [misses r h] with k hk
   exact (along_off h hk _).symm
 
+/-- The root together with the tips at the first departures from `r`. -/
 def witnesses (r : Code) : Set Space := insert root (range (exits r))
 
 theorem contact (h : Code) (n : ℕ) :

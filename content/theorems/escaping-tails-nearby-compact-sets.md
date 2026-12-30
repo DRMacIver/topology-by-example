@@ -1,5 +1,5 @@
 ---
-name: 'Neighbourhoods containing only finitely many indexed sets'
+name: 'Escaping tails give every compact set a neighbourhood containing only finitely many indexed sets'
 kind: general
 concerns:
   properties: [compact, k-lindelof]
