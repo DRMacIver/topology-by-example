@@ -4336,6 +4336,16 @@ public import TopologyByExample.Spaces.OrientationTightness
 public import TopologyByExample.Spaces.OrientationWeight
 public import TopologyByExample.Spaces.Orientations
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
+public import TopologyByExample.Spaces.OstaszewskiBridges.Example
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleCover
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleGroups
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleHigh
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleRegular
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleDimension
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleMaps
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleOrbits
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleEuler
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExamplePaths
 public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.ParticularPointLayers
 public import TopologyByExample.Spaces.PixleyRoyDevelopment
