@@ -4167,6 +4167,15 @@ Dowker P-space of cardinality ℵ_(ω+1) in ZFC with character and tightness ℵ
 space of size ℵ₁ from a binary Souslin tree. It has a nonnormal square and
 is collectionwise normal and hereditarily realcompact.
 
+`Theorems/ProjectiveTree/` studies spaces indexed by a Souslin tree with a
+continuous colour map. `Presentation` states the hypotheses, `Covers` proves
+hereditary Lindelöfness, `Factor` and `Images` treat maps into second-countable
+spaces, and `Clopen` treats connected colour spaces. `Schedule`, `Bits`, `Space`
+and `Markers` construct such a space from a binary Souslin tree, and
+`Realization` obtains every nonempty second-countable space of size at most ℵ₁
+as an open image. `Spaces/ProjectiveTree/` takes the unit interval as the
+colour space under CH.
+
 `Spaces/TodorcevicPairs/` proves three ZFC existence theorems. A pair of
 first-countable spaces has hereditarily separable and hereditarily Lindelöf
 finite powers on each side but an uncountable closed discrete mixed diagonal.

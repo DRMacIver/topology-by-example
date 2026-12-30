@@ -40,7 +40,8 @@ x(\xi)&\xi<h(x),\\
 0&\text{otherwise}.
 \end{cases}
 $$
-The colour of $x$ is $q(x)=c(h(x))$. Give the nodes the subspace
+An ordinal $\xi\ge h(x)$ with $m(\xi)=x$ is a *marker* of $x$. The
+*colour* of $x$ is $q(x)=c(h(x))$. Give the nodes the subspace
 topology from $x\mapsto(b_x,q(x))$ into $2^{\omega_1}\times[0,1]$,
 where $2$ is discrete.
 
@@ -48,11 +49,16 @@ where $2$ is discrete.
 
 Each point has its own markers arbitrarily far out in its code.
 They make [every countable set closed](countable-sets-closed.md).
-Finite tests on the codes can be [preserved on whole cones of
-extensions](results/finite-tests.md). Countable antichains then
-give [hereditary Lindelöfness](hereditarily-lindelof.md) and
+The *cone* at a node consists of the node and all its extensions.
+Any finite part of a code can be [fixed throughout some higher
+cone](results/finite-tests.md). Since antichains of $T$ are countable,
+this gives [hereditary Lindelöfness](hereditarily-lindelof.md) and
 [projective σ-compactness](projectively-sigma-compact.md).
 
-This is a shrinking space, since it is regular and Lindelöf.
-Yet the two endpoint fibres are [disjoint zero sets with no
-clopen separator](results/endpoint-fibres.md).
+The space is regular and Lindelöf, hence
+[paracompact](../../theorems/regular-lindelof-implies-paracompact.md)
+and therefore [shrinking](../../theorems/normal-paracompact-implies-shrinking.md).
+Clopen sets [separate its points](totally-separated.md), yet they
+[do not form a base](zero-dimensional.md). Moreover the fibres of $q$
+over $0$ and $1$ are [disjoint zero sets with no clopen
+separator](results/endpoint-fibres.md).
