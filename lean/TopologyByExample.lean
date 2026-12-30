@@ -5642,6 +5642,7 @@ public import TopologyByExample.Spaces.LeafBundle016
 public import TopologyByExample.Spaces.LeafBundle017
 public import TopologyByExample.Spaces.LeafBundle018
 public import TopologyByExample.Spaces.LeafBundle019
+public import TopologyByExample.Spaces.LowerOrdinals
 public import TopologyByExample.Spaces.LeafBundle020
 public import TopologyByExample.Spaces.LeafBundle021
 public import TopologyByExample.Spaces.LeafBundle022
