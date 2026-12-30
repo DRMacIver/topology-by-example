@@ -31,7 +31,9 @@ namespace Coordinates
 
 open UltrafilterRows Cardinal
 
-variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+universe u v
+
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y]
 
 theorem no_delta [Uncountable X] (hx : #X ≤ 𝔠)
     (h : ∀ F : Set X, IsClosed F → ¬ F.Countable →
@@ -40,10 +42,10 @@ theorem no_delta [Uncountable X] (hx : #X ≤ 𝔠)
   let S := {s : ℕ → X // 𝔠 ≤ #(closure (range s))}
   have hs : #S ≤ 𝔠 := by
     refine (mk_le_of_injective (f := fun s : S ↦ s.val) Subtype.val_injective).trans ?_
-    rw [mk_arrow, lift_id, lift_id, mk_nat]
+    rw [mk_arrow, lift_uzero, mk_nat, lift_aleph0]
     exact (power_le_power_right hx).trans_eq continuum_power_aleph0
   have ht : #(S × ℕ) ≤ 𝔠 := by
-    rw [mk_prod, mk_nat, lift_id, lift_id]
+    rw [mk_prod, lift_uzero, mk_nat, lift_aleph0]
     exact mul_le_of_le aleph0_le_continuum hs aleph0_le_continuum
   obtain ⟨f, hi, hf⟩ := exists_injective_choice
     (fun t : S × ℕ ↦ closure (range t.1.val)) (fun t ↦ ht.trans t.1.property)
@@ -75,9 +77,13 @@ theorem large_separable (h : CommonClosure e) (hi : Injective e) (he : Continuou
   rwa [iInter_const] at hh
 
 theorem not_delta [Uncountable X] (h : CommonClosure e) (hi : Injective e)
-    (he : Continuous e) : ¬ DeltaSetSpace X :=
-  no_delta ((mk_le_of_injective hi).trans cardinal_mk_le_continuum_of_secondCountable_t0)
-    (large_separable h hi he)
+    (he : Continuous e) : ¬ DeltaSetSpace X := by
+  have hY : #Y ≤ 𝔠 := cardinal_mk_le_continuum_of_secondCountable_t0
+  have hl := (lift_mk_le_lift_mk_of_injective hi).trans (Cardinal.lift_le.mpr hY)
+  have hX : Cardinal.lift.{v} #X ≤ Cardinal.lift.{v} (𝔠 : Cardinal.{u}) := by
+    rw [lift_continuum] at hl ⊢
+    exact hl
+  exact no_delta (Cardinal.lift_le.mp hX) (large_separable h hi he)
 
 end Coordinates
 

@@ -1,5 +1,5 @@
 ---
-name: 'A hereditary obstruction from a large discrete set in a separable closure'
+name: 'If the closure of a countable set in a $T_1$ space has a discrete subset of size $\mathfrak c$, it has a separable subspace that is neither normal nor countably paracompact'
 kind: general
 concerns:
   properties: [t1, separable, normal, completely-normal, countably-paracompact, closed-discrete-continuum]

@@ -1,5 +1,5 @@
 ---
-name: 'Prescribing the image of a common closure point'
+name: 'Under the common closure condition each uncountable closed set of common coordinate limits contains the image of a common closure point'
 kind: general
 concerns:
   properties: [perfectly-normal, second-countable]

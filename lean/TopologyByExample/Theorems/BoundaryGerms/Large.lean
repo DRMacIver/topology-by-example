@@ -41,7 +41,10 @@ private def doubled : C × C ≃ₜ C :=
   Homeomorph.sumArrowHomeomorphProdArrow.symm.trans
     (Homeomorph.piCongrLeft (Y := fun _ ↦ Bool) Equiv.natSumNatEquivNat)
 
-variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] [PolishSpace Y] {e : X → Y}
+universe u v
+
+variable {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] [PolishSpace Y]
+  {e : X → Y}
 
 theorem large (h : CommonClosure e) (hi : Injective e) (he : Continuous e)
     (A : ℕ → Set X) (hu : ¬ (⋂ n, closure (e '' A n)).Countable) :
@@ -57,21 +60,24 @@ theorem large (h : CommonClosure e) (hi : Injective e) (he : Continuous e)
       (continuous_const.prodMk continuous_id))
     apply near h hi he A (isCompact_range hc).isClosed
     · intro hn
-      have hm := le_aleph0_iff_set_countable.mpr hn
-      rw [mk_range_eq _ (hg a), show #C = 𝔠 from cantor_size] at hm
+      have hm := le_aleph0_iff_set_countable.mpr
+        ((hn.preimage (hg a)).mono (s₁ := (univ : Set C)) fun b _ ↦ mem_range_self b)
+      rw [mk_univ, show #C = 𝔠 from cantor_size] at hm
       exact aleph0_lt_continuum.not_ge hm
     rintro n _ ⟨b, rfl⟩
     exact mem_iInter.mp (hs (mem_range_self _)) n
   choose x hx hm using pick
   have hall (a) : x a ∈ ⋂ n, closure (A n) := mem_iInter.mpr (hm a)
-  rw [← cantor_size]
-  refine mk_le_of_injective (f := fun a ↦ (⟨x a, hall a⟩ : (⋂ n, closure (A n)))) ?_
-  intro a b hab
-  have he : x a = x b := congrArg Subtype.val hab
-  obtain ⟨u, hu⟩ := hx a
-  obtain ⟨v, hv⟩ := hx b
-  exact congrArg Prod.fst (doubled.injective (hfi
-    (hu.trans ((congrArg e he).trans hv.symm))))
+  let q (a : C) : (⋂ n, closure (A n) : Set X) := ⟨x a, hall a⟩
+  have hq : Injective q := by
+    intro a b hab
+    have he : x a = x b := congrArg Subtype.val hab
+    obtain ⟨u, hu⟩ := hx a
+    obtain ⟨v, hv⟩ := hx b
+    exact congrArg Prod.fst (doubled.injective (hfi
+      (hu.trans ((congrArg e he).trans hv.symm))))
+  have hl := lift_mk_le_lift_mk_of_injective hq
+  rwa [show #C = 𝔠 from cantor_size, lift_continuum, lift_uzero] at hl
 
 end Coordinates
 

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.BoundaryGerms.Rows
 public import TopologyByExample.Spaces.UltrafilterRows.Profile
 public import TopologyByExample.Spaces.UltrafilterRows.EarlierCodes
 public import TopologyByExample.Theorems.UltrafilterRows.Hereditary

@@ -1,5 +1,5 @@
 ---
-name: 'Continuum many common closure points for Polish coordinates'
+name: 'An uncountable intersection of coordinate closures in a Polish space gives at least $\mathfrak c$ common closure points under the common closure condition'
 kind: general
 concerns:
   properties: [polish, cardinality-c]

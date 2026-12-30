@@ -1,5 +1,5 @@
 ---
-name: 'A colouring obstruction to the $\Delta$ property'
+name: 'An uncountable space of size at most $\mathfrak c$ is not a $\Delta$-space if each uncountable closed subset contains a closed separable subspace of size $\mathfrak c$'
 kind: general
 concerns:
   properties: [delta-set-space, cardinality-c, separable]
@@ -9,7 +9,7 @@ lean: TopologyByExample.BoundaryGerms.Coordinates.no_delta
 ## Statement
 
 Suppose $\aleph_0<|X|\le\mathfrak c$ and each uncountable closed
-subset of $X$ contains a closed separable subspace of size
+subset of $X$ contains a closed [separable](../properties/separable.md) subspace of size
 $\mathfrak c$. Then $X$ fails the
 [$\Delta$ property](../properties/delta-set-space.md).
 

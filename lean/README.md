@@ -1713,6 +1713,11 @@ countable compact set at each point open.
   common accumulation points of such sets in the refined topology.
   `Partitions` deduces ultranormality and countable paracompactness, and
   `Shrinking` shows that the shrinking property is equivalent to CH.
+* `Levels` shows that the points of one rank form a discrete subspace, and
+  `Hereditary` finds a separable nonnormal subspace in each uncountable closed
+  subset. `Obstructions` proves that the space is neither σ-discrete nor a
+  Δ-space, and `Rows` proves the same for the ultrafilter refinement of
+  `Spaces/UltrafilterRows`.
 * `Menger` shows that the refined Cantor set is not projectively Menger, and
   `RemainderProfile` imports the modules on its properties.
 
@@ -1740,6 +1745,13 @@ open sets.
   decreasing closed sets, and `Remainder` applies this to a space covered by a
   countably compact subset and a continuous image. `DuplicateCovers` treats the
   enlarged space.
+* `Near`, `Large` and `Kernel` localise the common closure condition of
+  `Theorems/UltrafilterRows`, count common closure points over Polish
+  coordinates and restrict to perfect closed sets. `Frontiers`, `Discrete` and
+  `Sigma` derive that uncountable spaces with this condition are not
+  σ-discrete, and `Delta` that they are not Δ-spaces.
+* `Separable` applies Jones's lemma to large discrete sets in closures of
+  countable sets.
 
 ### A hedgehog with branch-dependent neighbourhoods
 

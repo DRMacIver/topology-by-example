@@ -1,5 +1,5 @@
 ---
-name: 'The common closure condition obstructs $\sigma$-discreteness'
+name: 'An uncountable space with the common closure condition over a Polish space is not $\sigma$-discrete'
 kind: general
 concerns:
   properties: [sigma-discrete, polish]

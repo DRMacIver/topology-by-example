@@ -1,5 +1,5 @@
 ---
-name: 'The common closure condition obstructs the $\Delta$ property'
+name: 'An uncountable space with the common closure condition over a Polish space is not a $\Delta$-space'
 kind: general
 concerns:
   properties: [delta-set-space, polish]

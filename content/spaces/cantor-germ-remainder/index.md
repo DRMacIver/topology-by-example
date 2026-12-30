@@ -68,3 +68,9 @@ have uncountable intersection. It follows that the space is
 [countably paracompact](countably-paracompact.md). It is
 [shrinking](shrinking.md) if and only if the
 [continuum hypothesis](../../axioms/ch.md) holds.
+
+The space is [not completely normal](completely-normal.md). In fact every
+uncountable closed subset has a
+[separable nonnormal subspace](results/uncountable-closed-subsets.md).
+It is neither [$\sigma$-discrete](sigma-discrete.md) nor a
+[$\Delta$-space](delta-set-space.md).

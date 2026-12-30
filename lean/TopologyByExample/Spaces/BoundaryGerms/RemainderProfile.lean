@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.BoundaryGerms.Hereditary
 public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
 public import TopologyByExample.Spaces.BoundaryGerms.Menger
 public import TopologyByExample.Spaces.BoundaryGerms.Shrinking
