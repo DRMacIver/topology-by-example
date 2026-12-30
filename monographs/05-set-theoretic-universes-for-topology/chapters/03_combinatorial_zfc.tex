@@ -1,0 +1,834 @@
+\chapter{Cardinal Characteristics, Combinatorial Principles, and the 101-Profile Web}
+\label{ch:combinatorial-zfc}
+
+Before constructing a single forcing model, we establish the forcing-free
+combinatorial set theory that binds together the thirteen exact laws of
+\cref{ch:exact-laws}. We develop van~Douwen's diagram and Cicho\'n's diagram,
+prove the classical $\ZFC$ combinatorial theorems (the $\Delta$-system lemma,
+Jensen's diamond-to-Souslin construction, Bell's theorem, almost-disjoint
+coding, Ketonen's $P$-point theorem, Luzin and Sierpi\'nski sets, and the
+closed-partition bound on $\frakd$), and deduce the \NumExactBasis\
+generating $\ZFC$ implications that reduce the $2^{13} = 8{,}192$ truth-value
+assignments on the exact laws to the \NumExactProfiles\ admissible profiles.
+
+\section{van~Douwen's Diagram and Cicho\'n's Diagram}
+\label{sec:diagrams}
+
+Alongside the invariants $\frakp, \frakt, \frakb, \frakd, \fraks, \covM, \nonM$
+defined in \cref{ch:exact-laws}, we recall:
+\begin{itemize}
+  \item $\frakr$ (the \emph{reaping number}): the least size of a family
+    $\mathcal{R} \subseteq [\omega]^\omega$ such that no single subset
+    $X \subseteq \omega$ splits every member of $\mathcal{R}$.
+  \item $\fraka$ (the \emph{almost disjointness number}): the least size of an
+    infinite maximal almost disjoint (MAD) family of infinite subsets of
+    $\omega$ (distinct members have finite intersection, and no infinite
+    subset of $\omega$ is almost disjoint from every member).
+  \item $\addM$ and $\cofM$ (the \emph{additivity} and \emph{cofinality} of
+    the meagre ideal $\Mideal$): the least size of a family of meagre sets
+    whose union is nonmeagre, and the least size of a family of meagre sets
+    such that every meagre set is contained in some member.
+  \item $\addN$, $\covN$, $\nonN$, and $\cofN$: the corresponding four
+    cardinals for the Lebesgue null ideal $\Nideal$ on $\R$ (equivalently on
+    $2^\omega$ with product Haar measure).
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  cnode/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    minimum width=1.18cm,
+    minimum height=0.60cm,
+    font=\footnotesize,
+    inner sep=2pt
+  },
+  dnode/.style={
+    draw=accentteal,
+    fill=boxbg,
+    rounded corners=2pt,
+    minimum width=1.22cm,
+    minimum height=0.60cm,
+    font=\footnotesize,
+    inner sep=2pt
+  },
+  arr/.style={->, thick, linknavy},
+  darr/.style={->, thick, accentteal}
+]
+  % Top panel: van Douwen's diagram
+  \node[font=\small\bfseries, text=linknavy] at (5.4, 5.8) {van~Douwen's diagram};
+  \node[cnode] (va1) at (0.0, 4.4) {$\aleph_1$};
+  \node[cnode] (vp)  at (1.8, 4.4) {$\frakp$};
+  \node[cnode] (vt)  at (3.6, 4.4) {$\frakt$};
+  \node[cnode] (vb)  at (5.8, 5.0) {$\frakb$};
+  \node[cnode] (vs)  at (5.8, 3.8) {$\fraks$};
+  \node[cnode] (vr)  at (8.2, 5.3) {$\frakr$};
+  \node[cnode] (va)  at (8.2, 4.4) {$\fraka$};
+  \node[cnode] (vd)  at (8.2, 3.5) {$\frakd$};
+  \node[cnode] (vc)  at (10.6, 4.4) {$\cont$};
+
+  \draw[arr] (va1) -- (vp);
+  \draw[arr] (vp)  -- (vt);
+  \draw[arr] (vt)  -- (vb);
+  \draw[arr] (vt)  -- (vs);
+  \draw[arr] (vb)  -- (vr);
+  \draw[arr] (vb)  -- (va);
+  \draw[arr] (vb)  -- (vd);
+  \draw[arr] (vs)  -- (vd);
+  \draw[arr] (vr)  -- (vc);
+  \draw[arr] (va)  -- (vc);
+  \draw[arr] (vd)  -- (vc);
+
+  % Bottom panel: Cichon's diagram
+  \node[font=\small\bfseries, text=accentteal] at (5.4, 2.55) {Cicho\'n's diagram};
+  % Row 3 (top)
+  \node[dnode] (ccovN) at (1.8, 1.8) {$\covN$};
+  \node[dnode] (cnonM) at (4.4, 1.8) {$\nonM$};
+  \node[dnode] (ccofM) at (7.0, 1.8) {$\cofM$};
+  \node[dnode] (ccofN) at (9.6, 1.8) {$\cofN$};
+  \node[dnode] (cc)    at (11.6, 1.8) {$\cont$};
+  % Row 2 (middle)
+  \node[dnode] (cb)    at (4.4, 0.85) {$\frakb$};
+  \node[dnode] (cd)    at (7.0, 0.85) {$\frakd$};
+  % Row 1 (bottom)
+  \node[dnode] (ca1)   at (0.0, -0.1) {$\aleph_1$};
+  \node[dnode] (caddN) at (1.8, -0.1) {$\addN$};
+  \node[dnode] (caddM) at (4.4, -0.1) {$\addM$};
+  \node[dnode] (ccovM) at (7.0, -0.1) {$\covM$};
+  \node[dnode] (cnonN) at (9.6, -0.1) {$\nonN$};
+
+  % Bottom row
+  \draw[darr] (ca1)   -- (caddN);
+  \draw[darr] (caddN) -- (caddM);
+  \draw[darr] (caddM) -- (ccovM);
+  \draw[darr] (ccovM) -- (cnonN);
+  % Top row
+  \draw[darr] (ccovN) -- (cnonM);
+  \draw[darr] (cnonM) -- (ccofM);
+  \draw[darr] (ccofM) -- (ccofN);
+  \draw[darr] (ccofN) -- (cc);
+  % Verticals
+  \draw[darr] (caddN) -- (ccovN);
+  \draw[darr] (caddM) -- (cb);
+  \draw[darr] (cb)    -- (cnonM);
+  \draw[darr] (ccovM) -- (cd);
+  \draw[darr] (cd)    -- (ccofM);
+  \draw[darr] (cnonN) -- (ccofN);
+  % Middle horizontal
+  \draw[darr] (cb)    -- (cd);
+\end{tikzpicture}
+\caption{van~Douwen's diagram (\cref{thm:van-douwen}) and Cicho\'n's diagram
+(\cref{thm:cichon-diagram}). Each arrow $\kappa \to \lambda$ denotes the
+$\ZFC$ inequality $\kappa \le \lambda$. In addition, $\addM = \min(\frakb,
+\covM)$ and $\cofM = \max(\frakd, \nonM)$ (Miller--Truss), and
+$\frakp = \frakt$ in $\ZFC$ (Malliaris--Shelah
+\cite{malliaris-shelah-2015-cofinality}).}
+\label{fig:vandouwen-cichon}
+\end{figure}
+
+\begin{theorem}[van~Douwen's diagram \cite{handbook-set-theoretic-topology,blass-2003-combinatorial-cardinal}]
+\label{thm:van-douwen}
+The following hold in $\ZFC$:
+\begin{enumerate}
+  \item $\aleph_1 \le \frakp \le \frakt$, and $\frakt$ is regular (in fact
+    $\frakp = \frakt$ by \cite{malliaris-shelah-2015-cofinality});
+  \item $\frakt \le \frakb \le \frakd \le \cont$;
+  \item $\frakt \le \fraks \le \frakd$;
+  \item $\frakb \le \frakr \le \cont$ and $\frakb \le \fraka \le \cont$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Every countable family $\mathcal{F} = \{F_n : n < \omega\}$ with the
+strong finite intersection property has an infinite pseudo-intersection:
+choose inductively $a_n \in \bigcap_{k \le n} F_k$ strictly increasing; then
+$\{a_n : n < \omega\} \subseteq^* F_k$ for every $k$. Thus
+$\aleph_1 \le \frakp$. Every tower is an SFIP family with no infinite
+pseudo-intersection, so $\frakp \le \frakt$. For regularity of $\frakt$, if
+$(T_\alpha)_{\alpha < \gamma}$ is a tower of minimal length $\gamma$ and
+$\cf(\gamma) < \gamma$, passing to a cofinal subsequence of order type
+$\cf(\gamma)$ produces a strictly shorter tower, contradicting minimality.
+
+(2) To prove $\frakp \le \frakb$, let $\mathcal{F} \subseteq \omega^\omega$
+be a family of size strictly less than $\frakp$; replacing each $f$ by
+$n \mapsto \max_{i \le n} f(i)$, assume every $f \in \mathcal{F}$ is
+nondecreasing. For each $f \in \mathcal{F}$, put
+$E_f = \{(m, n) \in \omega \times \omega : n \ge f(m)\}$. Any finite
+subfamily $\{E_{f_1}, \dots, E_{f_k}\}$ has infinite intersection, containing
+$(m, \max_i f_i(m))$ for all $m$. Since $|\mathcal{F}| < \frakp$, include the vertical cofinite sets
+$C_k = \{(m, n) \in \omega \times \omega : m \ge k\}$ ($k < \omega$) in the
+family; since $|\mathcal{F} \cup \{C_k : k < \omega\}| < \frakp$, there
+exists an infinite pseudo-intersection $P \subseteq \omega \times \omega$,
+whose projection to the first coordinate is infinite. Define $g(m)$ to be the second coordinate of some pair
+$(m', n) \in P$ with $m' \ge m$. For every $f \in \mathcal{F}$, all but
+finitely many pairs in $P$ lie in $E_f$, so for all sufficiently large $m$
+the chosen pair $(m', n)$ satisfies $f(m) \le f(m') \le n = g(m)$. Thus
+$f \le^* g$, proving $\frakp \le \frakb$ (and hence $\frakt \le \frakb$
+since $\frakp = \frakt$). Every dominating family is unbounded, so
+$\frakb \le \frakd \le |\omega^\omega| = \cont$.
+
+(3) To prove $\frakt \le \fraks$, suppose $\mathcal{S} = \{S_\alpha :
+\alpha < \kappa\}$ with $\kappa < \frakt$. Define by transfinite recursion a
+$\subseteq^*$-decreasing sequence of infinite subsets $T_\alpha \subseteq \omega$
+as follows: $T_0 = \omega$; at successor $\alpha + 1$, since $T_\alpha$ is
+infinite, either $T_\alpha \cap S_\alpha$ or $T_\alpha \setminus S_\alpha$ is
+infinite, and we let $T_{\alpha+1}$ be whichever is infinite; at limit
+$\alpha < \kappa < \frakt$, the sequence $(T_\beta)_{\beta < \alpha}$ has
+length $|\alpha| < \frakt$ and therefore admits an infinite
+pseudo-intersection $T_\alpha$. Since $\kappa < \frakt$, the entire sequence
+$(T_\alpha)_{\alpha < \kappa}$ has an infinite pseudo-intersection $P$. For
+each $\alpha < \kappa$, $P \subseteq^* T_{\alpha+1}$, so $P$ is not split by
+$S_\alpha$. Hence $\mathcal{S}$ is not splitting.
+For $\fraks \le \frakd$, let $\mathcal{D}$ be a dominating family of strictly
+increasing functions in $\omega^\omega$. For each $f \in \mathcal{D}$, define
+the alternating interval set $S_f = \bigcup_{k<\omega} [f^{2k}(0), f^{2k+1}(0))$
+(where $f^j$ denotes the $j$-th iterate of $f$, assuming $f(n) > n$). For any
+infinite $A \subseteq \omega$, let $g(n)$ be the least element of $A$
+strictly greater than $n$ (and define $h(n) = g(g(n))$). Pick
+$f \in \mathcal{D}$ with $h \le^* f$, so for all sufficiently large $m$ the
+interval $[m, f(m))$ contains at least two elements of $A$; in particular,
+every sufficiently large interval $[f^{2k}(0), f^{2k+1}(0))$ and every
+sufficiently large gap $[f^{2k+1}(0), f^{2k+2}(0))$ meets $A$. Thus both
+$A \cap S_f$ and $A \setminus S_f$ are infinite, so $\{S_f : f \in \mathcal{D}\}$
+is splitting.
+
+(4) For $\frakb \le \frakr$, let $\mathcal{R}$ be a family of infinite
+subsets of $\omega$ with $|\mathcal{R}| < \frakb$. For each
+$R \in \mathcal{R}$, let $f_R(n)$ be the least $m > n$ such that
+$R \cap [n, m)$ contains at least two elements. Pick $g \in \omega^\omega$
+strictly increasing with $f_R \le^* g$ for all $R \in \mathcal{R}$, and set
+$X = \bigcup_{k<\omega} [g^{2k}(0), g^{2k+1}(0))$. By the exact same
+argument as in (3), $X$ splits every $R \in \mathcal{R}$, so $\mathcal{R}$ is
+not reaping. Clearly $\frakr \le |\pow{\omega}| = \cont$.
+
+For $\frakb \le \fraka$, let $\mathcal{A} = \{A_\alpha : \alpha < \kappa\}$
+be an infinite almost disjoint family with $\kappa < \frakb$. Partition out
+a countably infinite subfamily $\{B_n : n < \omega\} \subseteq \mathcal{A}$
+(replacing each $B_n$ by $B_n \setminus \bigcup_{i < n} B_i$ so the $B_n$
+are pairwise disjoint and infinite). For each remaining $A \in \mathcal{A}
+\setminus \{B_n : n < \omega\}$, define $f_A(n) = \max(A \cap B_n)$ (or $0$
+if empty; finite because $A$ and $B_n$ are almost disjoint). Since
+$|\mathcal{A}| < \frakb$, pick $g \in \omega^\omega$ with $f_A \le^* g$ for
+all such $A$. Set $C = \{c_n : n < \omega\}$ where $c_n \in B_n$ satisfies
+$c_n > g(n)$. Then $C$ is infinite, meets each $B_n$ in a single point, and
+meets each other $A \in \mathcal{A}$ in only finitely many points (since
+$c_n > g(n) \ge f_A(n)$ for all large $n$). Thus $\mathcal{A}$ is not
+maximal. Finally, to see $\fraka \le \cont$ (in fact, there exists a MAD
+family of size $\cont$), note that the branches $\{q \restriction n : n < \omega\}$
+($q \in 2^\omega$) form an almost disjoint family of size $\cont$ in
+$2^{<\omega} \cong \omega$, and Zorn's lemma extends it to a MAD family of
+size $\cont$.
+\end{proof}
+
+\begin{theorem}[Cicho\'n's diagram and $\fraks \le \nonM$ \cite{bartoszynski-judah-1995,blass-2003-combinatorial-cardinal}]
+\label{thm:cichon-diagram}
+All inequalities depicted in the lower panel of \cref{fig:vandouwen-cichon}
+hold in $\ZFC$. Moreover, $\fraks \le \nonM$.
+\end{theorem}
+
+\begin{proof}
+The horizontal and vertical monotonicity inequalities for the meagre ideal
+$\Mideal$ and the null ideal $\Nideal$ ($\aleph_1 \le \addM \le \covM,
+\nonM \le \cofM \le \cont$ and analogously for $\Nideal$) follow directly
+from the definitions and the fact that both ideals are $\sigma$-ideals
+containing all singletons and admitting a Borel base of size $\cont$.
+
+\emph{Rothberger's inequalities} ($\covM \le \nonN$ and $\covN \le \nonM$):
+Choose a decomposition $\R = M \cup N$ where $M$ is a meagre $F_\sigma$ set
+and $N$ is a Lebesgue-null $G_\delta$ set (take an enumeration
+$\{q_k : k < \omega\}$ of $\Q$, put
+$G_m = \bigcup_{k<\omega} (q_k - 2^{-k-m}, q_k + 2^{-k-m})$ of measure at
+most $2^{2-m}$, let $N = \bigcap_{m<\omega} G_m$, and let $M = \R \setminus N$;
+each $G_m$ is dense open, so $M$ is meagre). If $X \subseteq \R$ has size
+$|X| < \covM$, then $\bigcup_{x \in X} (M + x)$ does not cover $\R$; pick
+$y \in \R$ outside it, so $y - x \in N$ for all $x \in X$, whence
+$X \subseteq y - N \in \Nideal$. Thus $\covM \le \nonN$. Symmetrically, if
+$|X| < \covN$, pick $y \notin \bigcup_{x \in X} (N + x)$, so
+$X \subseteq y - M \in \Mideal$; hence $\covN \le \nonM$.
+
+\emph{Bounds with $\frakb$ and $\frakd$}: For $\frakb \le \nonM$, if
+$X \subseteq \omega^\omega$ has size $< \frakb$, pick $g \in \omega^\omega$
+eventually dominating every $f \in X$; then
+$X \subseteq \bigcup_{m<\omega} \{f \in \omega^\omega : \forall n \ge m,\; f(n) \le g(n)\}$,
+a countable union of closed nowhere dense sets, hence meagre. For
+$\covM \le \frakd$, let $\mathcal{D}$ be a dominating family in
+$\omega^\omega$; the sets $F_g = \{f \in \omega^\omega : f \le^* g\}$
+($g \in \mathcal{D}$) are meagre $F_\sigma$ sets covering $\omega^\omega$.
+By duality between bounded and dominating families, $\addM \le \frakb$ and
+$\frakd \le \cofM$ (indeed, $\addM = \min(\frakb, \covM)$ and
+$\cofM = \max(\frakd, \nonM)$).
+
+\emph{Bartoszy\'nski--Raisonnier--Stern} ($\addN \le \addM$ and
+$\cofM \le \cofN$): Using the standard characterisation of $\addN$ via
+slaloms ($S : \omega \to [\omega]^{<\omega}$ with $|S(n)| \le 2^n$), any
+family of fewer than $\addN$ functions in $\omega^\omega$ is localized by a
+single slalom, yielding both $\addN \le \frakb$ and $\addN \le \covM$, hence
+$\addN \le \min(\frakb, \covM) = \addM$; the dual argument gives
+$\cofM \le \cofN$ (see \cite{bartoszynski-judah-1995}, Chapter~2).
+
+\emph{Proof of $\fraks \le \nonM$}: Identify $\pow{\omega}$ with Cantor
+space $2^\omega$, and let $S \subseteq 2^\omega$ be a family that is not
+splitting. Then there exists an infinite set $A \subseteq \omega$ such that
+every $x \in S$ is either eventually $0$ or eventually $1$ on $A$:
+\[
+  S \subseteq \bigcup_{m<\omega} \Bigl(
+    \{x \in 2^\omega : \forall n \in A \setminus m,\; x(n) = 0\}
+    \cup \{x \in 2^\omega : \forall n \in A \setminus m,\; x(n) = 1\}
+  \Bigr).
+\]
+Since $A$ is infinite, each set in this countable union is closed and nowhere
+dense in $2^\omega$ (any finite partial assignment extends to a coordinate in
+$A \setminus m$ with the opposite value). Thus every non-splitting subset of
+$2^\omega$ is meagre. Taking the contrapositive, every nonmeagre subset of
+$2^\omega$ is a splitting family, so $\fraks \le \nonM$.
+\end{proof}
+
+\begin{proposition}[Polish-space invariance of $\covM$ and $\nonM$]
+\label{prop:polish-cichon-invariance}
+Every nonempty crowded Polish space $X$ contains a dense $G_\delta$ subspace
+homeomorphic to Baire space $\omega^\omega$. Consequently, $\covM$ and
+$\nonM$ take the same values on $X$, $\R$, $2^\omega$, and $\omega^\omega$.
+\end{proposition}
+
+\begin{proof}
+Fix a complete metric $d$ on $X$. Build a Cantor--Lusin scheme
+$(U_s)_{s \in \omega^{<\omega}}$ of nonempty open subsets of $X$ by induction
+on $|s|$: set $U_\emptyset = X$; given $U_s$, since $X$ is crowded and
+separable, choose a countably infinite sequence of pairwise disjoint nonempty
+open subsets $U_{s^\frown n}$ ($n < \omega$) with
+$\cl{U_{s^\frown n}} \subseteq U_s$ and $\diam(U_{s^\frown n}) < 2^{-|s|}$
+whose union is dense in $U_s$ (choose a maximal pairwise disjoint family of
+such open balls in $U_s$; it is countable by separability, infinite because
+$U_s$ is crowded, and its union is dense by maximality). For each $k < \omega$,
+$G_k = \bigcup_{s \in \omega^k} U_s$ is open and dense in $X$, so
+$G = \bigcap_{k<\omega} G_k$ is a dense $G_\delta$ subspace of $X$. By
+completeness of $d$, each branch $f \in \omega^\omega$ determines a unique
+point $\Phi(f) \in \bigcap_{k<\omega} U_{f \restriction k} \subseteq G$,
+and $\Phi : \omega^\omega \to G$ is a homeomorphism.
+
+Since $X \setminus G$ is meagre in $X$, a subset $A \subseteq X$ is meagre
+in $X$ if and only if $A \cap G$ is meagre in $G$. Therefore
+$\covM(X) = \covM(G) = \covM(\omega^\omega)$ and
+$\nonM(X) = \nonM(G) = \nonM(\omega^\omega)$.
+\end{proof}
+
+\section{Classical Combinatorial Theorems in \texorpdfstring{$\ZFC$}{ZFC}}
+\label{sec:combinatorial-theorems}
+
+We gather the core combinatorial $\ZFC$ theorems needed both for the
+101-profile deduction and for the forcing constructions in
+Parts~\ref{part:forcing}--\ref{part:applications}.
+
+\begin{lemma}[The $\Delta$-system lemma]
+\label{lem:delta-system}
+Every uncountable family $\mathcal{F}$ of finite sets contains an uncountable
+subfamily $\mathcal{D} \subseteq \mathcal{F}$ forming a $\Delta$-system:
+there exists a finite set $R$ (the \emph{root}) such that
+$A \cap B = R$ for all distinct $A, B \in \mathcal{D}$.
+\end{lemma}
+
+\begin{proof}
+By the pigeonhole principle, passing to an uncountable subfamily we may
+assume every member of $\mathcal{F}$ has the same finite cardinality $n$, and
+we induct on $n$. For $n = 0$ the claim is trivial; for $n = 1$, distinct
+singletons are already pairwise disjoint ($R = \emptyset$). Suppose $n > 1$
+and the lemma holds for $n - 1$. If some element $x$ belongs to uncountably
+many members of $\mathcal{F}$, apply the inductive hypothesis to
+$\{A \setminus \{x\} : x \in A \in \mathcal{F}\}$ and add $x$ to the
+resulting root. Otherwise, every element belongs to only countably many
+members of $\mathcal{F}$. By transfinite recursion on $\alpha < \omega_1$,
+pick $A_\alpha \in \mathcal{F}$ disjoint from the countable union
+$\bigcup_{\beta < \alpha} A_\beta$ (possible because only countably many
+members of $\mathcal{F}$ meet any element of that countable union). Then
+$\{A_\alpha : \alpha < \omega_1\}$ is a $\Delta$-system with empty root.
+\end{proof}
+
+Recall Jensen's diamond principle $\Diam$: there exists a sequence
+$(A_\alpha)_{\alpha < \omega_1}$ with $A_\alpha \subseteq \alpha$ such that
+for every $X \subseteq \omega_1$, the set
+$\{\alpha < \omega_1 : X \cap \alpha = A_\alpha\}$ is stationary in
+$\omega_1$ (meets every closed unbounded subset of $\omega_1$). Its
+strengthening $\DiamStat$ (diamond for stationary systems) asserts that for
+every family of subsets indexed by stationary subsets of $\omega_1$, a
+single guessing sequence predicts traces on stationary subsets.
+
+\begin{theorem}[Jensen's $\Diam \Rightarrow \CH \land \neg\law{O}$ \cite{jensen-1972-fine-structure}]
+\label{thm:diamond-to-souslin}
+Jensen's principle $\Diam$ implies both $\CH$ and the existence of a normal
+binary Souslin tree.
+\end{theorem}
+
+\begin{proof}
+For $\CH$, every subset $X \subseteq \omega$ satisfies
+$X = X \cap \alpha = A_\alpha$ for some $\alpha \ge \omega$ (by
+stationarity), so $\pow{\omega} \subseteq \{A_\alpha : \alpha < \omega_1\}$,
+giving $\cont \le \aleph_1$.
+
+To construct a normal binary Souslin tree $T$ with underlying set $\omega_1$,
+fix a $\Diam$-sequence $(A_\alpha)_{\alpha < \omega_1}$ and build the tree
+order $<_T$ level by level so that level $\alpha$ consists of a countably
+infinite block $L_\alpha \subseteq \omega_1$ (so $\omega_1$ is partitioned
+into the levels $L_\alpha$, and the set $C = \{\alpha < \omega_1 :
+\bigcup_{\beta < \alpha} L_\beta = \alpha\}$ is closed and unbounded).
+Maintain the normality invariant that for every $\beta < \alpha$ and every
+$t \in L_\beta$, there exist infinitely many (at least two) extensions of $t$
+in $L_\alpha$, and that every node has two immediate successors. At a
+successor stage $\alpha + 1$, give each node of $L_\alpha$ two fresh
+immediate successors in $L_{\alpha+1}$. At a limit stage $\alpha$:
+\begin{itemize}
+  \item If $\alpha \in C$ and $A_\alpha \subseteq \alpha$ happens to be a
+    \emph{maximal antichain} of the tree $T_\alpha = \bigcup_{\beta < \alpha}
+    L_\beta$ built so far, then for each $t \in T_\alpha$ pick a node
+    $s_t \in A_\alpha$ compatible with $t$ and a cofinal branch $b_t$ of
+    $T_\alpha$ passing through both $t$ and $s_t$ (possible by normality of
+    $T_\alpha$ since $\alpha$ is countable). Place one new node on level
+    $L_\alpha$ above each branch $b_t$.
+  \item Otherwise, for each $t \in T_\alpha$, pick any cofinal branch $b_t$
+    through $t$ and place a new node on $L_\alpha$ above it.
+\end{itemize}
+By construction, $T$ is a normal binary $\omega_1$-tree. To see that $T$ has
+no uncountable antichain, let $A \subseteq \omega_1$ be a maximal antichain
+of $T$. The set $D = \{\alpha \in C : A \cap \alpha \text{ is a maximal
+antichain of } T_\alpha\}$ is closed and unbounded in $\omega_1$ (closure is
+immediate; for unboundedness, given $\alpha_0$, repeatedly adjoin for each
+$t \in T_{\alpha_n}$ a member of $A$ compatible with $t$ and take the
+supremum $\alpha_\omega < \omega_1$). By $\Diam$, pick $\alpha \in D$ with
+$A \cap \alpha = A_\alpha$. At stage $\alpha$, every node placed on
+$L_\alpha$ lies above some element of $A_\alpha \subseteq A$; by induction,
+every node at any level $\ge \alpha$ also lies above some element of
+$A_\alpha$. Since $A$ is an antichain, no element of $A$ can lie in
+$T \setminus T_\alpha$, so $A = A_\alpha \subseteq \alpha$ is countable.
+Finally, no normal binary $\omega_1$-tree with no uncountable antichains can
+have an uncountable chain (taking the sibling off each node of an uncountable
+chain produces an uncountable antichain). Thus $T$ is a normal binary
+Souslin tree.
+\end{proof}
+
+\begin{theorem}[Bell's theorem \cite{bell-1981-combinatorial-principle}]
+\label{thm:bell}
+$\MA(\sigma\text{-centred})$ implies $\frakp = \cont$.
+\end{theorem}
+
+\begin{proof}
+Recall that a forcing poset $(P, \le)$ is \emph{$\sigma$-centred} if $P$ is a
+countable union of centred subsets (every finite subset of a centred set has
+a common extension). Let $\mathcal{F} \subseteq [\omega]^\omega$ be a family
+of size $\kappa < \cont$ with the strong finite intersection property.
+Define the Mathias-like poset $\mathbb{P}_{\mathcal{F}}$ of pairs $(s, H)$
+where $s \in [\omega]^{<\omega}$ and $H \in [\mathcal{F}]^{<\omega}$,
+ordered by $(s', H') \le (s, H)$ if $s \subseteq s'$, $H \subseteq H'$, and
+$s' \setminus s \subseteq \bigcap H$. Two conditions with the same finite
+stem $s$ are always compatible (take $(s, H_1 \cup H_2)$), so
+$\mathbb{P}_{\mathcal{F}}$ is partitioned into countably many centred sets
+indexed by $s \in [\omega]^{<\omega}$ and is therefore $\sigma$-centred.
+
+For each $F \in \mathcal{F}$, the set $D_F = \{(s, H) : F \in H\}$ is dense
+(add $F$ to $H$). For each $n < \omega$, the set
+$E_n = \{(s, H) : |s| \ge n\}$ is dense because $\bigcap H$ is infinite (by
+the SFIP), so we may adjoin elements of $\bigcap H$ to $s$. Since
+$|\mathcal{F}| + \aleph_0 < \cont$, $\MA(\sigma\text{-centred})$ yields a
+filter $G \subseteq \mathbb{P}_{\mathcal{F}}$ meeting every $D_F$ and every
+$E_n$. Let $P = \bigcup \{s : (s, H) \in G\}$. Then $P$ is infinite (since
+$G$ meets every $E_n$). For any $F \in \mathcal{F}$, pick $(s_0, H_0) \in G
+\cap D_F$; for any $(s, H) \in G$, compatibility gives a common extension
+$(t, K) \in G$ with $s \setminus s_0 \subseteq t \setminus s_0 \subseteq
+\bigcap H_0 \subseteq F$, so $P \setminus s_0 \subseteq F$. Thus
+$P \subseteq^* F$ for all $F \in \mathcal{F}$.
+\end{proof}
+
+\begin{theorem}[Consequences of $\MA(\aleph_1)$ and $\frakt > \aleph_1$]
+\label{thm:ma-consequences}
+In $\ZFC$:
+\begin{enumerate}
+  \item $\MA(\sigma\text{-centred})$ implies that for every infinite cardinal
+    $\kappa < \cont$, $2^\kappa = \cont$ (almost-disjoint coding).
+  \item $\MA(\aleph_1)$ implies $\neg\CH$ (by convention, $\MA(\aleph_1)$ is
+    asserted for $\aleph_1$ dense sets, which immediately implies
+    $\aleph_1 < \cont$ since adding a new real meets $\cont$ dense sets) and
+    Souslin's hypothesis $\neg\exists\text{ Souslin tree}$.
+  \item $\frakt > \aleph_1$ (and hence $\MA(\sigma\text{-centred})$ and
+    $\MA(\aleph_1)$) implies the existence of an uncountable $Q$-set (i.e.\
+    $\neg\law{E}$).
+  \item $\OCA(\aleph_1) \land \MA(\aleph_1)$ implies $\neg\NSV$ (no
+    Nyikos--Soukup--Veli\v{c}kovi\'c tower; see \cite{nyikos-soukup-velickovic-1995}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Fix an infinite almost disjoint family $\{A_\xi : \xi < \kappa\}$ of
+subsets of $\omega$ with $\kappa < \cont$ (e.g.\ for $\kappa < \cont$, pick
+$\kappa$ distinct branches of $2^{<\omega} \cong \omega$). Given any subset
+$S \subseteq \kappa$, define the $\sigma$-centred poset $\mathbb{P}_S$ of
+pairs $(s, F)$ with $s \in [\omega]^{<\omega}$ and $F \in [S]^{<\omega}$,
+ordered by $(s', F') \le (s, F)$ if $s \subseteq s'$, $F \subseteq F'$, and
+$(s' \setminus s) \cap A_\xi = \emptyset$ for all $\xi \in F$. Again the
+first coordinate partitions $\mathbb{P}_S$ into countably many centred sets.
+For each $\xi \in S$ the set $\{(s, F) : \xi \in F\}$ is dense; for each
+$\xi \in \kappa \setminus S$ and $n < \omega$ the set
+$\{(s, F) : |s \cap A_\xi| \ge n\}$ is dense (since $A_\xi$ is almost
+disjoint from every member of the finite set $F$). By
+$\MA(\sigma\text{-centred})$, a generic filter produces a set
+$B_S \subseteq \omega$ such that $\xi \in S \iff |B_S \cap A_\xi| < \aleph_0$.
+Thus $S \mapsto B_S$ injects $\pow{\kappa}$ into $\pow{\omega}$, giving
+$2^\kappa \le \cont$ and hence $2^\kappa = \cont$.
+
+(2) If $T$ is a normal Souslin tree, force with $T$ ordered upside down
+($t \le s$ if $s <_T t$). Because $T$ has no uncountable antichains, this
+poset is ccc. For each $\alpha < \omega_1$, the set of nodes at height at
+least $\alpha$ is dense (by normality). Applying $\MA(\aleph_1)$ yields a
+filter meeting all $\aleph_1$ dense sets, which is an uncountable chain in
+$T$---a contradiction. (Similarly, $\MA(\aleph_1)$ applied to Cohen forcing
+$\mathrm{Fn}(\omega, 2)$ refutes $\CH$: if $\cont = \aleph_1$, meeting the
+$\aleph_1$ dense sets avoiding each real in $2^\omega$ would produce a real
+not in $2^\omega$.)
+
+(3) We show that every subset $Q \subseteq 2^\omega$ of cardinality
+$|Q| < \frakp$ is a $Q$-set. Since $\frakp = \frakt$
+(\cite{malliaris-shelah-2015-cofinality}), $\frakt > \aleph_1$ then makes
+every subset of $2^\omega$ of size $\aleph_1$ an uncountable $Q$-set. (More
+directly, under $\MA(\sigma\text{-centred})$, apply the exact same
+almost-disjoint coding poset $\mathbb{P}_A$ from (1) to the pairwise almost
+disjoint branch cones $\{q \restriction n : n < \omega\}$ for $q \in Q$.
+Given any $A \subseteq Q$, the generic set $B_A \subseteq 2^{<\omega}$ codes
+$A$ as $\{q \in Q : \exists m,\; \forall n \ge m,\; q \restriction n \notin
+B_A\}$, which is manifestly a countable union of relatively closed sets
+$Q \cap \{q : \forall n \ge m,\; q \restriction n \notin B_A\}$. Thus
+$A$ is relatively $F_\sigma$ in $Q$.)
+
+For the general implication $\frakp > \aleph_1 \Rightarrow \text{every }
+Q \subseteq 2^\omega \text{ of size } \aleph_1 \text{ is a } Q\text{-set}$,
+we invoke Bell's theorem \cite{bell-1981-combinatorial-principle}: $\frakp$
+equals the least cardinal $\kappa$ for which $\MA_\kappa(\sigma\text{-centred})$
+fails. Thus $\frakt > \aleph_1 \Rightarrow \frakp > \aleph_1 \Rightarrow
+\MA_{\aleph_1}(\sigma\text{-centred})$ (using $\frakt = \frakp$, Malliaris--Shelah
+\cite{malliaris-shelah-2015-cofinality}, or directly by the almost-disjoint coding
+argument of (1) using $\MA_{\aleph_1}(\sigma\text{-centred})$), which
+immediately yields both an uncountable $Q$-set and $2^{\aleph_1} = \cont$.
+\end{proof}
+
+\begin{theorem}[Ketonen's $P$-point theorem \cite{ketonen-1976}]
+\label{thm:ketonen}
+If $\frakd = \cont$, then there exists a $P$-point ultrafilter in
+$\beta\N\setminus\N$ (a free ultrafilter $\mathcal{U}$ on $\omega$ such that
+every countable subfamily of $\mathcal{U}$ has a pseudo-intersection in
+$\mathcal{U}$).
+\end{theorem}
+
+\begin{proof}
+Enumerate all sequences of subsets of $\omega$ (viewed as functions
+$\omega \to \pow{\omega}$) as $\{\langle A^\alpha_n : n < \omega \rangle :
+\alpha < \cont\}$. Build by transfinite recursion a strictly increasing
+chain $(\mathcal{F}_\alpha)_{\alpha < \cont}$ of proper filters on $\omega$
+containing the Fr\'echet filter (all cofinite sets), such that each
+$\mathcal{F}_\alpha$ is generated by fewer than $\cont$ sets (more
+precisely, has a filter base $\mathcal{B}_\alpha$ of size
+$|\alpha| + \aleph_0 < \cont$). Set $\mathcal{F}_0$ to the Fr\'echet filter,
+and take unions at limit ordinals (note that if $\mathcal{F}$ is a proper
+filter with a base $\mathcal{B}$ of size $< \frakd = \cont$, then any
+countable decreasing sequence $A_0 \supseteq A_1 \supseteq \cdots$ in
+$\mathcal{F}$ has a pseudo-intersection $P$ such that $\mathcal{F} \cup \{P\}$
+still generates a proper filter.)
+
+Indeed, verify this key lemma: let $\mathcal{B}$ be a filter base of size
+$< \frakd$ containing the Fr\'echet filter, and let
+$A_0 \supseteq A_1 \supseteq \cdots$ be a decreasing sequence of sets in the
+filter generated by $\mathcal{B}$. For each $B \in \mathcal{B}$, define
+$f_B(n) = \min(B \cap A_n)$ (well-defined because $B \cap A_n$ is infinite).
+Since $|\mathcal{B}| < \frakd$, there exists a strictly increasing
+$g \in \omega^\omega$ not eventually dominated by any $f_B$; that is, for
+every $B \in \mathcal{B}$ there are infinitely many $n$ with
+$f_B(n) \le g(n)$. Put $P = \bigcup_{n<\omega} (A_n \cap [0, g(n)])$. Then
+$P \subseteq^* A_m$ for every $m$ (since $A_n \subseteq A_m$ for $n \ge m$,
+leaving at most $\bigcup_{n < m} [0, g(n)]$ outside $A_m$). And for every
+$B \in \mathcal{B}$, for each of the infinitely many $n$ with
+$f_B(n) \le g(n)$, the point $f_B(n)$ belongs to $B \cap A_n \cap [0, g(n)]
+\subseteq B \cap P$; hence $B \cap P$ is infinite (if we choose $f_B(n) =
+\min((B \cap A_n) \setminus [0, n])$ so the points go to infinity.) Thus
+$\mathcal{B} \cup \{P\}$ generates a proper filter.
+
+At successor step $\alpha + 1$, if some $A^\alpha_n \notin \mathcal{F}_\alpha$,
+adjoin $\omega \setminus A^\alpha_n$ to $\mathcal{F}_\alpha$ (which
+preserves the finite intersection property) and keep it for $\mathcal{F}_{\alpha+1}$.
+Otherwise every $A^\alpha_n \in \mathcal{F}_\alpha$; replace $A^\alpha_n$ by
+$C_n = \bigcap_{i \le n} A^\alpha_i \in \mathcal{F}_\alpha$ and apply the
+lemma above to adjoin a pseudo-intersection $P$ of $(C_n)$ while keeping
+the filter proper. The union $\mathcal{U} = \bigcup_{\alpha < \cont}
+\mathcal{F}_\alpha$ is a free ultrafilter (since every subset $A \subseteq
+\omega$ appears as a constant sequence) and a $P$-point (every countable
+subfamily appears as some $\langle A^\alpha_n \rangle$).
+\end{proof}
+
+\begin{proposition}[Luzin and Sierpi\'nski sets under $\CH$]
+\label{prop:luzin-sierpinski}
+A \emph{Luzin set} is an uncountable subset $L \subseteq \R$ whose
+intersection with every meagre set is countable. A \emph{Sierpi\'nski set}
+is an uncountable subset $S \subseteq \R$ whose intersection with every
+Lebesgue-null set is countable.
+\begin{enumerate}
+  \item Every Luzin set implies $\nonM = \aleph_1$ (and hence $\frakb = \aleph_1$).
+  \item Every Sierpi\'nski set implies $\covM = \aleph_1$ (via
+    $\covM \le \nonN$).
+  \item Under $\CH$, both a Luzin set and a Sierpi\'nski set exist.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Any $\aleph_1$-sized subset of a Luzin set is uncountable and cannot be
+meagre (else its intersection with itself would be uncountable), so
+$\nonM = \aleph_1$. (2) Similarly, a Sierpi\'nski set gives $\nonN = \aleph_1$,
+and Rothberger's inequality $\covM \le \nonN$ (\cref{thm:cichon-diagram})
+gives $\covM = \aleph_1$. (3) Under $\CH$, enumerate all Borel meagre sets
+(respectively, all Borel null sets) as $\{B_\alpha : \alpha < \omega_1\}$.
+At step $\alpha$, the countable union $\bigcup_{\beta < \alpha} B_\beta$ is
+meagre (respectively, null) and therefore cannot cover $\R$ (by Baire
+category, respectively $\sigma$-additivity of Lebesgue measure); pick
+$x_\alpha \in \R \setminus (\bigcup_{\beta < \alpha} B_\beta \cup
+\{x_\beta : \beta < \alpha\})$. Then $\{x_\alpha : \alpha < \omega_1\}$ is
+a Luzin (respectively, Sierpi\'nski) set, since every meagre (null) set is
+contained in a Borel meagre (null) set.
+\end{proof}
+
+\begin{proposition}[Closed partitions bound the dominating number]
+\label{prop:partition-implies-d}
+If Cantor space $2^\omega$ (equivalently, $[0,1]$) is a union of $\aleph_1$
+pairwise disjoint nonempty closed sets, then $\frakd = \aleph_1$.
+\end{proposition}
+
+\begin{proof}
+Let $2^\omega = \bigsqcup_{\alpha < \omega_1} F_\alpha$ be a partition into
+nonempty closed sets (called \emph{pieces}). Let $U$ be the union of all
+basic clopen sets in $2^\omega$ that meet only countably many pieces, and
+put $F = 2^\omega \setminus U$. Since there are only countably many basic
+clopen sets, only countably many pieces meet $U$; hence $F$ is nonempty and
+is a union of pieces. If a single piece $F_\alpha$ contained $F \cap V \neq
+\emptyset$ for some open set $V \subseteq 2^\omega$, then choosing a basic
+clopen set $B \subseteq V$ meeting $F \cap V$, every piece meeting $B$ would
+be either $F_\alpha$ or a piece meeting $U$---only countably many in
+total---forcing $B \subseteq U$ and contradicting $B \cap F \neq \emptyset$.
+Thus every piece contained in $F$ is nowhere dense in $F$. In particular,
+$F$ has no isolated points (since singletons would be open pieces).
+
+Choose a countable dense subset $D$ of $F$, and let $H$ be the union of the
+countably many pieces meeting $D$. Then $P = F \setminus H$ is a nonempty
+$G_\delta$ subset of the compact space $F$ (hence a Polish space). No
+nonempty open subset $W$ of $P$ has compact closure in $P$: if $\cl{W}^P$
+were compact, then it would be closed in $F$ and contain $W = V \cap P$ for
+some open $V \subseteq F$ with $V \cap P \neq \emptyset$; since $H$ is a
+countable union of closed nowhere dense sets in $F$, $V \setminus \cl{W}^P$
+would be a nonempty open set in $F$ contained in $H$, contradicting the
+Baire category theorem in $F$.
+
+By a standard Cantor--Lusin scheme (as in \cref{prop:polish-cichon-invariance},
+using non-compactness of every nonempty open subset to find an infinite
+discrete sequence of disjoint nonempty open subsets at each step), $P$
+contains a closed copy $C$ of Baire space $\omega^\omega$. Each intersection
+$C \cap F_\alpha$ is closed in $C$; since $C \cap F_\alpha \subseteq F_\alpha$
+is a closed subset of the compact space $2^\omega$, it is in fact
+\emph{compact}. Thus $\omega^\omega \cong C$ is covered by $\aleph_1$
+compact sets $K_\alpha$. For each compact $K_\alpha \subseteq \omega^\omega$
+and each $n < \omega$, the projection $\{f(n) : f \in K_\alpha\} \subseteq
+\omega$ is compact and hence finite; letting $g_\alpha(n)$ be its maximum,
+every $f \in K_\alpha$ satisfies $f(n) \le g_\alpha(n)$ for all $n$.
+Therefore $\{g_\alpha : \alpha < \omega_1\}$ is a dominating family of size
+$\aleph_1$, so $\frakd = \aleph_1$.
+\end{proof}
+
+\section{The Eighteen Generating Implications and the 101 Profiles}
+\label{sec:exact-clause-proofs}
+
+Collecting the theorems of this chapter and \cref{ch:exact-laws}, we obtain
+a complete, minimal generating set of eighteen $\ZFC$ implications among the
+exact laws:
+
+\begin{theorem}[The eighteen implications among the exact laws]
+\label{thm:exact-18-clauses}
+In $\ZFC$, the following implications hold among the exact laws of
+\cref{tab:thirteen-exact}:
+\begin{enumerate}
+  \item \law{BN} implies \law{X}, \law{Pa}, and $\neg \law{M}$ (3 implications).
+  \item \law{C} implies $\neg \law{D}$, $\neg \law{E}$, \law{Hu}, and \law{R}
+    (4 implications).
+  \item \law{Co} implies \law{C} and \law{O} (2 implications).
+  \item $\neg \law{D}$ implies \law{M} and \law{Me} (2 implications).
+  \item \law{X} implies \law{E} (1 implication).
+  \item \law{Hu} implies \law{M} and \law{Me} (2 implications).
+  \item \law{Z} implies \law{Hu} (1 implication).
+  \item \law{Me} implies $\neg \law{Pa}$ (1 implication).
+  \item \law{R} implies \law{Me} and $\neg \law{Z}$ (2 implications).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Translate each law into its set-theoretic equivalent from
+\cref{tab:thirteen-exact}:
+\begin{enumerate}
+  \item $\CH$ ($\cont = \aleph_1$) implies $2^{\aleph_1} > \aleph_1 = \cont$
+    by Cantor's theorem (\law{X}); implies $\nonM = \aleph_1$ since
+    $\nonM \le \cont$ ($\neg \law{M}$); and implies \law{Pa} because
+    $[0,1]$ is the union of its $\cont = \aleph_1$ singleton closed sets.
+  \item $\frakt > \aleph_1$ implies $\fraks \ge \frakt > \aleph_1$
+    ($\neg \law{D}$), $\frakb \ge \frakt > \aleph_1$ (\law{Hu}), and
+    $\covM > \aleph_1$ (\law{R}): by Bell's theorem (\cref{thm:bell}) and
+    $\frakp = \frakt$, $\frakt > \aleph_1$ implies
+    $\MA_{\aleph_1}(\sigma\text{-centred})$, and applying it to the countable
+    (hence $\sigma$-centred) Cohen forcing $\mathrm{Fn}(\omega, 2)$ shows
+    that no $\aleph_1$ nowhere dense sets cover $2^\omega$. It also yields an
+    uncountable $Q$-set by \cref{thm:ma-consequences}(3) ($\neg \law{E}$).
+  \item $\MA(\aleph_1)$ implies $\frakt = \cont > \aleph_1$ (\law{C}) and
+    Souslin's hypothesis (\law{O}) by \cref{thm:bell,thm:ma-consequences}.
+  \item $\fraks > \aleph_1$ implies $\nonM \ge \fraks > \aleph_1$ (\law{M})
+    and $\frakd \ge \fraks > \aleph_1$ (\law{Me}) by
+    \cref{thm:van-douwen,thm:cichon-diagram}.
+  \item $2^{\aleph_1} > \cont$ implies there is no uncountable $Q$-set
+    (\law{E}): if $Q \subseteq 2^\omega$ is a $Q$-set of size $\aleph_1$,
+    every subset of $Q$ is relatively $F_\sigma$, hence given by a countable
+    sequence of closed subsets of $2^\omega$; there are only
+    $\cont^{\aleph_0} = \cont$ such codes, forcing $2^{\aleph_1} \le \cont$.
+  \item $\frakb > \aleph_1$ implies $\nonM \ge \frakb > \aleph_1$ (\law{M})
+    and $\frakd \ge \frakb > \aleph_1$ (\law{Me}) by
+    \cref{thm:cichon-diagram}.
+  \item Borel's conjecture implies $\frakb > \aleph_1$ (\law{Hu}) by
+    \cref{lem:bounding-scale-rothberger,thm:law-Z}.
+  \item $\frakd > \aleph_1$ implies $\neg \law{Pa}$ by the contrapositive of
+    \cref{prop:partition-implies-d}.
+  \item $\covM > \aleph_1$ implies $\frakd \ge \covM > \aleph_1$ (\law{Me})
+    by \cref{thm:cichon-diagram}, and implies $\neg \law{Z}$ because if
+    $\covM > \aleph_1$ then \emph{every} subset of $\R$ of size $\aleph_1$
+    is Rothberger (by \cref{thm:law-HuMeR}(3), since every subspace of $\R$
+    is second countable, hence Lindel\"of), giving an uncountable metrizable
+    Rothberger space. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  lnode/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    minimum width=0.92cm,
+    minimum height=0.56cm,
+    font=\small\sffamily,
+    inner sep=2pt
+  },
+  nnode/.style={
+    draw=amber,
+    fill=boxbg,
+    rounded corners=2pt,
+    minimum width=0.92cm,
+    minimum height=0.56cm,
+    font=\small\sffamily,
+    inner sep=2pt
+  },
+  arr/.style={->, thick, linknavy}
+]
+  \node[lnode] (Co) at (0.0, 2.2) {Co};
+  \node[lnode] (O)  at (1.5, 3.3) {O};
+  \node[lnode] (C)  at (1.8, 2.2) {C};
+  \node[lnode] (R)  at (3.6, 3.3) {R};
+  \node[nnode] (nZ) at (5.4, 3.8) {$\neg$Z};
+  \node[lnode] (Z)  at (3.6, 1.1) {Z};
+  \node[lnode] (Hu) at (5.4, 2.2) {Hu};
+  \node[nnode] (nD) at (5.4, 0.7) {$\neg$D};
+  \node[lnode] (Me) at (7.4, 2.2) {Me};
+  \node[lnode] (M)  at (7.4, 0.7) {M};
+  \node[nnode] (nPa) at (9.4, 2.2) {$\neg$Pa};
+  \node[lnode] (BN) at (11.2, 2.2) {BN};
+  \node[lnode] (X)  at (11.2, 0.8) {X};
+  \node[lnode] (E)  at (9.4, 0.8) {E};
+
+  \draw[arr] (Co) -- (O);
+  \draw[arr] (Co) -- (C);
+  \draw[arr] (C)  -- (R);
+  \draw[arr] (C)  -- (Hu);
+  \draw[arr] (C)  to[out=-25,in=165] (nD);
+  \draw[arr] (R)  -- (nZ);
+  \draw[arr] (R)  -- (Me);
+  \draw[arr] (Z)  -- (Hu);
+  \draw[arr] (Hu) -- (Me);
+  \draw[arr] (Hu) -- (M);
+  \draw[arr] (nD) -- (Me);
+  \draw[arr] (nD) -- (M);
+  \draw[arr] (Me) -- (nPa);
+  \draw[arr] (BN) -- (X);
+  \draw[arr] (X)  -- (E);
+  \draw[arr, dashed, amber] (C) to[out=-55,in=-145] node[below=2pt, font=\scriptsize] {$\neg$E} (E);
+  \draw[arr, dashed, amber] (BN) -- node[above, font=\scriptsize] {$\neg$M} (nPa);
+\end{tikzpicture}
+\caption{Implication graph among the thirteen exact topological laws (positive
+edges from \cref{thm:exact-18-clauses}; dashed edges indicate negative
+conclusions: \law{C} $\Rightarrow \neg$\law{E}, \law{BN} $\Rightarrow \neg$\law{M},
+and \law{BN} $\Rightarrow$ \law{Pa}).}
+\label{fig:13-law-hasse}
+\end{figure}
+
+\begin{corollary}[Exact count of the \NumExactProfiles\ admissible profiles]
+\label{cor:101-count}
+The eighteen implications of \cref{thm:exact-18-clauses} admit exactly
+$\NumExactProfiles = 5 + 16 \cdot 3 \cdot 2$ truth-value assignments to the
+thirteen exact topological laws.
+\end{corollary}
+
+\begin{proof}
+We partition the admissible assignments according to $\CH$ (\law{BN}) and
+$\frakt > \aleph_1$ (\law{C}):
+\begin{enumerate}
+  \item \emph{$\CH$ holds ($\law{BN}$ true):} \law{X} and \law{Pa} are true,
+    while \law{M} is false, forcing \law{Hu}, \law{Me}, \law{R}, \law{C},
+    \law{Co}, and \law{Z} to be false and \law{D} to be true; \law{X} forces
+    \law{E} true. Only \law{O} (Souslin's hypothesis) remains free, giving
+    \textbf{2} profiles.
+  \item \emph{$\CH$ fails and $\frakt > \aleph_1$ ($\law{C}$ true):}
+    \law{D} and \law{E} are false (hence \law{X} is false), \law{Hu},
+    \law{Me}, \law{R}, and \law{M} are true, and \law{Z} and \law{Pa} are
+    false. Only \law{Co} ($\MA(\aleph_1)$) and \law{O} remain, subject to
+    $\law{Co} \Rightarrow \law{O}$. This gives \textbf{3} profiles:
+    $\MA(\aleph_1)$, and $\frakt > \aleph_1 \land \neg\MA(\aleph_1)$ with
+    either sign of \law{O}.
+  \item \emph{$\CH$ fails and $\frakt = \aleph_1$ ($\law{BN}$ and \law{C}
+    both false):} Then \law{Co} is automatically false, and the remaining
+    ten laws split into three independent choices:
+    \begin{itemize}
+      \item \emph{The 16 cardinal-characteristic cells} (fixing \law{D},
+        \law{Hu}, \law{Me}, \law{R}, \law{M}, and \law{Z} or \law{Pa} where
+        not forced):
+        If $\law{D}$ fails ($\fraks > \aleph_1$), then $\law{Me}$ and
+        $\law{M}$ are true and $\law{Pa}$ is false; $(\law{Hu}, \law{R}, \law{Z})$
+        takes \textbf{5} values: $(+,+, -)$, $(+,-,+)$, $(+,-,-)$,
+        $(-,+, -)$, $(-, -,-)$---that is, \textbf{5} cells (Cells 1, 2, 2B,
+        3, and 4).
+        If $\law{D}$ holds ($\fraks = \aleph_1$) and $\law{Me}$ holds
+        ($\frakd > \aleph_1$), then $\law{Pa}$ is false;
+        $(\law{Hu}, \law{R}, \law{Z})$ takes 5 choices as before, except that
+        when $\law{Hu}$ fails, $\law{M}$ is free. Counting explicitly:
+        $\law{Hu}$ true gives 3 choices for $(\law{R}, \law{Z})$ (Cells 5, 6,
+        6B), and $\law{Hu}$ false forces $\law{Z}$ false while $(\law{R}, \law{M})$
+        takes 4 choices (Cells 7, 8, 9, 10), giving $3 + 4 = \mathbf{7}$ cells.
+        If $\law{D}$ holds and $\law{Me}$ fails ($\frakd = \aleph_1$), then
+        $\law{Hu}$, $\law{R}$, and $\law{Z}$ are all false, while $(\law{M}, \law{Pa})$
+        takes all \textbf{4} choices (Cells 11, 11P, 12, 12P).
+        In total, $5 + 7 + 4 = \mathbf{16}$ cells.
+      \item \emph{The 3 arithmetic/extent rows:} since $\law{X} \Rightarrow
+        \law{E}$, the pair $(\law{X}, \law{E})$ takes \textbf{3} values:
+        $(+,+)$ (\emph{power}: $2^{\aleph_1} > \cont$),
+        $(-,+)$ (\emph{plain}: $2^{\aleph_1} = \cont$ and no uncountable $Q$-set),
+        and $(-,-)$ (\emph{qset}: an uncountable $Q$-set, forcing $2^{\aleph_1} = \cont$).
+      \item \emph{Souslin's hypothesis (\law{O}):} \textbf{2} values (tree
+        \textsf{T} or Souslin's hypothesis \textsf{S}).
+    \end{itemize}
+    This gives $16 \cdot 3 \cdot 2 = \mathbf{96}$ cell profiles.
+\end{enumerate}
+Summing the three cases yields $2 + 3 + 96 = 101$ admissible profiles.
+\end{proof}
+
+Notice that the eighteen implications of \cref{thm:exact-18-clauses} form a
+minimal generating set for all $\ZFC$ implications among the exact laws (as
+verified in \cref{app:clauses}, where all 46 minimal exclusions follow from
+these eighteen implications). In Part~\ref{part:universes} we show that
+every single one of these \NumExactProfiles\ profiles is realised in a
+forcing extension of a common ground model.

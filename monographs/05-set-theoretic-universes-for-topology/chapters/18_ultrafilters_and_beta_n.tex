@@ -1,0 +1,740 @@
+\chapter{\texorpdfstring{Ultrafilters, $\beta\N\setminus\N$, and MAD Families}{Ultrafilters, beta N \textbackslash{} N, and MAD Families}}
+\label{ch:ultrafilters-and-beta-n}
+
+The Stone--\v{C}ech remainder $\omega^* = \beta\N\setminus\N$ translates
+combinatorics on $\pow{\omega}/\mathrm{Fin}$ directly into compact
+zero-dimensional topology. In this final chapter we treat five flagship
+independence theorems on $\omega^*$, ultrafilters on $\omega_1$, and
+almost disjoint families: triviality of autohomeomorphisms and Moore's
+Problem~1 without large cardinals, near coherence and Rudin--Keisler images
+in the Miller model, coherent binary sequences on $\omega_1$, the Nikodym
+cardinal $\mathfrak{ni}$, and Kat\v{e}tov-maximal, uniform, and weakly tight
+MAD families. We close with a brief epilogue returning to the question with
+which the book began.
+
+\section{\texorpdfstring{Autohomeomorphisms of $\beta\N\setminus\N$ and Moore's Problem~1}{Autohomeomorphisms of beta N \textbackslash{} N and Moore's Problem 1}}
+\label{sec:app-aut-omega-star}
+
+An autohomeomorphism of $\omega^*$ is \emph{trivial} if it is induced by a
+bijection between two cofinite subsets of $\N$ (law~\law{Tr}). Under $\CH$,
+Parovi\v{c}enko's theorem yields $2^{\cont}$ autohomeomorphisms, only
+$\cont$ of which are trivial. Under $\OCA$ (and hence under $\PFA$, or in
+the pure-$\ZFC$ $\OCA + \MA(\aleph_1)$ model of \cref{thm:oca-zfc}), every
+autohomeomorphism of $\omega^*$ is trivial.
+
+Moore's Problem~1 asks whether $2^{\aleph_0} < 2^{\aleph_1}$ forces the
+existence of a nontrivial autohomeomorphism of $\omega^*$ (i.e.\
+$\neg\law{Tr}$). While this holds under $\CH$ (by Parovi\v{c}enko's
+theorem), Farah and Shelah \cite{farah-shelah-2014-trivial-aut} proved the
+consistency of a counterexample ($2^{\aleph_0} < 2^{\aleph_1}$ with
+\law{Tr}) starting from a measurable cardinal. Using a combined Cohen and
+Silver forcing model, one obtains the same countermodel \emph{without any
+large cardinal}.
+
+\begin{theorem}[Independence of Moore's Problem~1 without large cardinals]
+\label{thm:app-moore-p1}
+The implication ``$2^{\aleph_0} < 2^{\aleph_1} \Rightarrow$ there exists a
+nontrivial autohomeomorphism of $\omega^*$ ($\neg\law{Tr}$)'' is
+independent of $\ZFC$, with no large cardinal hypothesis required.
+\end{theorem}
+
+\begin{proof}
+\emph{Affirmative side.}
+Under $\CH$, we have $2^{\aleph_0} = \aleph_1 < \aleph_2 = 2^{\aleph_1}$
+and Parovi\v{c}enko's theorem supplies $2^{\cont}$ autohomeomorphisms of
+$\omega^*$ (only $\cont$ of which are trivial), so both the hypothesis and
+conclusion hold. (The implication also holds vacuously in any model with
+$2^{\aleph_0} = 2^{\aleph_1}$.)
+
+\emph{Countermodel without large cardinals.}
+We construct a $\ZFC$ forcing extension $W$ (contrast Farah--Shelah
+\cite{farah-shelah-2014-trivial-aut}, who used a measurable cardinal) in
+which $2^{\aleph_0} = \aleph_2 < \aleph_3 \le 2^{\aleph_1}$ and every
+autohomeomorphism of $\omega^*$ is trivial (\law{Tr}).
+
+\emph{Step~1: Ground model with complementary reaching sets.}
+Start from a countable transitive model $L \models \ZFC + (V = L)$, which
+satisfies $\GCH$ and $\DiamStat$. Call $U \subseteq \omega_2$
+\emph{reaching} if every definable cofinal monotone closure test on
+$\omega_2$ admits a closed ordinal $\alpha \in U$ of uncountable
+cofinality. Using $\DiamStat$, partition $\omega_2 = T \sqcup (\omega_2
+\setminus T)$ into two complementary reaching sets. Force over $L$ with
+the countably closed, $\aleph_2$-cc poset $\Add(\omega_1, \aleph_3)$ to
+obtain $M = L[G_0]$. In $M$, all cardinals are preserved, $\CH$ and
+$\Diam$ hold, $2^{\aleph_1} \ge \aleph_3$, and both $T$ and $\omega_2
+\setminus T$ remain reaching sets (via ground-model bounding functions,
+preserved by proper $\aleph_2$-cc forcing).
+
+\emph{Step~2: The Cohen + Silver countable-support iteration.}
+Over $M$, run a countable-support iteration $\mathbb{P}_{\omega_2}$ of
+length $\omega_2$:
+\begin{itemize}
+  \item at limit stages $\xi \in \omega_2 \setminus T$, force with Silver
+    forcing $\mathbb{V}$ (partial functions $f : \omega \rightharpoonup 2$
+    with $\omega \setminus \mathrm{dom}(f)$ infinite, ordered by
+    extension);
+  \item at limit stages $\xi \in T$ and at all successor stages, force
+    with Cohen forcing $\Add(\omega, 1)$.
+\end{itemize}
+Both iterands satisfy the $\aleph_2$-p.i.c.\ (so $\mathbb{P}_{\omega_2}$
+is proper, $\aleph_2$-cc, and preserves $\omega_1, \omega_2, \aleph_3$).
+Since Cohen forcing adds reals cofinally often and $|\mathbb{P}_{\omega_2}|
+\le \aleph_2$, the extension $W = M[G]$ satisfies $2^{\aleph_0} = \cont =
+\aleph_2$; since proper $\aleph_2$-cc forcing preserves $2^{\aleph_1} \ge
+\aleph_3$, we obtain $2^{\aleph_0} < 2^{\aleph_1}$.
+
+\emph{Step~3: Every automorphism of $\pow{\omega}/\mathrm{Fin}$ is induced
+by a finite-row relation.}
+Let $\Phi : \pow{\omega}^W \to \pow{\omega}^W$ lift an automorphism of
+$\pow{\omega}/\mathrm{Fin}$, named by $\dot{f}$. Both Cohen and Silver
+forcing satisfy the proper preservation property ensuring that an escaping
+pair of sets in a countable elementary submodel $N$ cannot be collapsed by
+the tail iteration.
+\begin{itemize}
+  \item \emph{Local induction at Silver stages:} At any Silver stage
+    $\xi \in \omega_2 \setminus T$ of uncountable cofinality where $\Phi$
+    reflects to $\Phi_\xi$ on $M[G_\xi]$, given any infinite $c \subseteq
+    \omega$ in $M[G_\xi]$, take the Silver condition $f_1$ with free
+    domain $c$, pick a countable $N \prec H_\theta$ containing $\dot{f},
+    f_1, \xi$, and take an $N$-generic master condition $e$ for stage
+    $\xi + 1$ with coordinate $f_0 \le f_1$ at $\xi$. Let $x_H$ be the
+    Silver generic real for $H \ni f_0$. For any $a \in \pow{\omega} \cap
+    M[G_\xi]$ and $b = x_H \cap a \in M[G_\xi]$, we have $\Phi(x_H) \cap
+    \Phi(a) =^* \Phi(b)$; tail preservation prevents $\dot{\Phi}(x_H)$
+    from escaping $N[G_\xi * H]$ on $\Phi_\xi(a)$, yielding a name in $N$
+    matching $\Phi_\xi(b)$ on $\Phi_\xi(a)$ modulo finite sets. Applying
+    local induction to the countable family of names in $N$ yields an
+    infinite $B \subseteq c$ and a finite-row relation inducing $\Phi_\xi$
+    on all subsets of $B$. Because $\omega_2 \setminus T$ is reaching,
+    this reflects to $W$: $\Phi$ is induced by a finite-row relation on
+    a dense family of infinite subsets of $\omega$.
+  \item \emph{Catching and gluing at Cohen stages:} Because Cohen forcing
+    on the complementary reaching set $T$ catches all local injective
+    partial functions, there is a countable sequence $(h_n)_{n < \omega}$
+    of partial injective maps in $W$ covering (modulo finite sets) every
+    partial injective map inducing $\Phi$ on its domain. Gluing $(h_n)$
+    with dense local induction produces a single map $g : \N \to
+    [\N]^{<\omega}$ in $W$ such that $g[X] := \bigcup_{m
+    \in X} g(m) =^* \Phi(X)$ for every $X \subseteq \N$ in $W$.
+\end{itemize}
+
+\emph{Step~4: Lifting a finite-row relation to a cofinite bijection.}
+Let $h : \omega^* \xrightarrow{\sim} \omega^*$ be any autohomeomorphism,
+and by Stone duality choose a lift $\Phi$ with $\Phi(S)^* = h^{-1}(S^*)$
+for all $S \subseteq \N$ (so $\Phi$ is a Boolean automorphism of
+$\pow{\N}/\mathrm{Fin}$). Let $g : \N \to [\N]^{<\omega}$ satisfy
+$g[X] =^* \Phi(X)$ for all $X \subseteq \N$.
+\begin{enumerate}
+  \item Only finitely many $p \in \N$ lie in no $g(m)$: the set of such
+    $p$ equals $(g[\N])^c \subseteq (g[\N]
+    \triangle \Phi(\N)) \cup \Phi(\N)^c$, which is finite.
+  \item Only finitely many $p \in \N$ lie in two distinct $g(m), g(m')$:
+    otherwise, because each $g(k)$ is finite, recursively pick triples
+    $(p_i, m_i, m'_i)$ with $m'_i < m_{i+1} < m'_{i+1}$ and $p_i \in
+    g(m_i) \cap g(m'_i)$; putting $X = \{m_i : i < \omega\}$, every $p_i$
+    lies in $g[X] \cap g[X^c] =^*
+    \Phi(X) \cap \Phi(X^c) =^* \emptyset$, a contradiction.
+  \item Set $\mathrm{Good} = \{p \in \N : \exists!\, m,\; p \in g(m)\}$
+    (cofinite by (1)--(2)), and let $\mathrm{ix}(p)$ be the unique $m$
+    with $p \in g(m)$.
+  \item Only finitely many $m$ satisfy $|\mathrm{Good} \cap g(m)| \ge 2$:
+    call this set $M_g$, and for each $m \in M_g$ pick distinct
+    $t(m) \neq s(m) \in \mathrm{Good} \cap g(m)$ (both $t, s$ are
+    injective on $M_g$). Choose $X \subseteq \N$ with
+    $g[X] =^* t[M_g]$. Only finitely many $m \in M_g$ have
+    $t(m) \notin g[X]$; for all remaining $m \in M_g$,
+    uniqueness of $\mathrm{ix}(t(m)) = m$ forces $m \in X$, hence
+    $s(m) \in g(m) \subseteq g[X]$ while $s(m) \notin
+    t[M_g]$ (by $\mathrm{ix}$), so $s(m) \in g[X]
+    \setminus t[M_g]$ (finite). Thus $M_g$ is finite.
+  \item Let $A = \{p \in \mathrm{Good} : \mathrm{ix}(p) \notin M_g\}$ and
+    $B = \mathrm{ix}[A]$. Then $A^c \subseteq \mathrm{Good}^c \cup
+    \bigcup_{m \in M_g} g(m)$ is finite, and $B^c \subseteq Z \cup M_g$
+    where $Z = \{m : g(m) \cap \mathrm{Good} = \emptyset\}$ is finite
+    (since $\Phi(Z) =^* g[Z] \subseteq \mathrm{Good}^c$ is
+    finite). The map $e = \mathrm{ix} \upharpoonright A : A \to B$ is a
+    bijection between cofinite subsets of $\N$ satisfying $\Phi(S) =^*
+    g[S] =^* e^{-1}(S \cap B)$ for all $S \subseteq \N$.
+    By Stone duality, $h$ is trivial.
+\end{enumerate}
+\end{proof}
+
+\section{Near Coherence and Rudin--Keisler Images in the Miller Model}
+\label{sec:app-miller-images}
+
+Two free ultrafilters $\mathcal{U}, \mathcal{V}$ on $\omega$ are
+\emph{nearly coherent} if there exists a finite-to-one map $f : \omega \to
+\omega$ such that $f(\mathcal{U}) = f(\mathcal{V})$. By Blass and Shelah
+\cite{blass-shelah-1989-near-coherence}, the principle of near coherence of
+filters (NCF) holds in the countable-support Miller model
+(\cref{sec:concrete-proper}), where $\frakr = \aleph_1 < \frakg = \frakd =
+\cont = \aleph_2$.
+
+\begin{theorem}[Three consequences of near coherence in the Miller model]
+\label{thm:app-miller-images}
+In the countable-support Miller model (no large cardinals required), all
+three of the following hold, refuting the corresponding $\GCH$ or $\CH$
+behaviours:
+\begin{enumerate}
+  \item For every fixed free ultrafilter $\mathcal{U}$, there is a family
+    of at most $\cont$ free ultrafilters containing a Rudin--Keisler image
+    of $\mathcal{U}$ below every free ultrafilter (leaving no incomparable
+    partner outside the family; compare Goto \cite{goto-2000-comparability},
+    Proposition~10.4).
+  \item Every free ultrafilter on $\omega$ admits a free finite-to-one image
+    of character at most $\aleph_1 < \cont$, answering Hart and van Mill
+    \cite{hart-van-mill-1990-open-problems}, Question~24.
+  \item The space $\omega^*$ is covered by fewer than $2^{\cont}$ cluster
+    sets of sequences of principal ultrafilters.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish the two core engines---clopen avoidance under $\GCH$ and
+Blass's derivation of NCF in the Miller model---and deduce both sides of
+all three assertions.
+
+\emph{Engine~1: Clopen avoidance on $\omega^*$ under $\GCH$.}
+Call $S \subseteq \omega^*$ \emph{small} (nowhere dense) if every nonempty
+open $U \subseteq \omega^*$ contains a nonempty open $V \subseteq U
+\setminus S$. Since $\omega^*$ is compact, zero-dimensional, and every
+nonempty $G_\delta$ set in $\omega^*$ has nonempty interior, transfinite
+recursion of length $\le \omega_1$ yields a decreasing chain of nonempty
+clopen sets avoiding any family $(S_i)_{i \in I}$ of at most $\aleph_1$
+small sets; by compactness, $\omega^* \setminus \bigcup_{i \in I} S_i
+\neq \emptyset$. Under $\GCH$, $\cont = \aleph_1$ and $2^{\cont} =
+\aleph_2$, so every cardinal $< 2^{\cont}$ is at most $\aleph_1$.
+
+Moreover, every cluster set $\mathrm{cluster}(s, x) = \{p \in \omega^* :
+\lim_p s = x \land \{n : s(n) \neq x\} \in p\}$ ($s : \omega \to \beta\N$,
+$x \in \beta\N$) is small: given any nonempty basic clopen $A^* \subseteq
+\omega^*$ ($A$ infinite, enumerated increasingly by $t : \omega \to A$),
+if no infinite $B \subseteq A$ gave $B^* \cap \mathrm{cluster}(s, x) =
+\emptyset$, then every $P \subseteq \omega$ belonging to all $q \in
+\mathrm{cluster}(s, x)$ would contain $t(n)$ for all large $n$; applying
+this to $s^{-1}[W]$ ($W \in \mathcal{N}(x)$) would give $s(t(n)) \to x$
+in $\beta\N$, forcing $s(t(n)) = x$ eventually (since $\beta\N$ is
+extremally disconnected), contradicting the same fact applied to
+$P = \{n : s(n) \neq x\}$.
+
+\emph{Engine~2: Reaping and grouping imply NCF in the Miller model.}
+Recall from \cref{thm:app-menger-hurewicz}(1) that the countable-support
+Miller model satisfies \emph{reaping} (a family $\mathcal{B} \subseteq
+[\omega]^\omega$ of size $\le \aleph_1$ such that every $x \subseteq
+\omega$ contains or misses some $b \in \mathcal{B}$) and \emph{grouping}.
+Write $\mathrm{Near}(c, m, n) \iff \forall x \in c,\; (x \le m \iff x \le
+n)$. For any free ultrafilter $U$, infinite $b \subseteq \omega$, and
+$f : \omega \to \omega$, set $F(n) = \max_{i \le n} \max(f(i), i)$, pick
+$s(n) \in b$ with $s(n) > F(n)$, and iterate $N_0 = 0$, $N_{j+1} =
+s(N_j) + 1$. Of the two complementary gap unions $A_r = \bigcup_{j \equiv r
+\pmod 2} (F(N_j), N_{j+2})$ ($r \in \{0, 1\}$), one lies in $U$; its
+companion block set $a_r = \bigcup_{j \equiv r \pmod 2} [N_j, F(N_j)]$
+contains $[N_{2k+r}, f(N_{2k+r})]$ for all $k$ and satisfies
+$\forall m \in A_r\, \exists t \in b,\; \mathrm{Near}(a_r, m, t)$.
+
+Therefore, for any free ultrafilter $U$, applying grouping to $\{d_U(b) :
+b \in \mathcal{B}\}$ where $d_U(b) = \{a : \exists A \in U\, \forall m \in
+A\, \exists t \in b,\; \mathrm{Near}(a, m, t)\}$ yields a single infinite
+$c \subseteq \omega$ with $c \in d_U(b)$ for all $b \in \mathcal{B}$. Given
+any two free ultrafilters $p, q$, applying grouping to $d_p[\mathcal{B}]
+\cup d_q[\mathcal{B}]$ yields a single infinite $c \subseteq \omega$
+working for both $p$ and $q$. Define the finite-to-one map $\pi(m) =
+|c \cap [0, m]|$ (constant on $\mathrm{Near}(c)$-classes). For any
+$Y \in \pi(p)$, reap $\pi^{-1}[Y]$ by $b \in \mathcal{B}$; $b$ cannot miss
+$\pi^{-1}[Y]$ (picking $A \in p$ near $b$ and intersecting with
+$\pi^{-1}[Y]$ gives $m \in \pi^{-1}[Y]$ near $t \in b$, so $\pi(t) =
+\pi(m) \in Y$), hence $b \subseteq \pi^{-1}[Y]$; picking $A' \in q$ near
+$b$ then gives $A' \subseteq \pi^{-1}[Y]$, so $Y \in \pi(q)$. Thus
+$\pi(p) = \pi(q)$, proving NCF.
+
+\emph{Proof of (1).}
+Fix one free ultrafilter $\mathcal{U}_0 \in \omega^*$ and let
+$F = \{f(\mathcal{U}_0) : f : \omega \to \omega \text{ finite-to-one}\}$
+(of size $\le \cont < 2^{\cont}$). By NCF, every $p \in \omega^*$ shares
+a common finite-to-one image with $\mathcal{U}_0$, so $F$ contains a
+Rudin--Keisler image of $\mathcal{U}_0$ below every $p \in \omega^*$.
+(Under $\GCH$, by contrast, for any family $F$ of size $< 2^{\cont}$ and
+any $x \in F$, $f : \omega \to \omega$, the set $\{q \in \omega^* : f(x) =
+q \lor f(q) = x\}$ is small---a singleton plus a subset of
+$\mathrm{cluster}(n \mapsto f(n), x)$---so Engine~1 gives $p \in \omega^*$
+Rudin--Keisler incomparable with every $q \in F$.)
+
+\emph{Proof of (2).}
+For any $p \in \omega^*$, apply Engine~2 to $p$ and the reaping family
+$\mathcal{B}$ ($|\mathcal{B}| \le \aleph_1$) to obtain an infinite
+$c \subseteq \omega$. Put $\pi(m) = \min(c \cap (m, \infty))$
+(finite-to-one, constant on $\mathrm{Near}(c)$-classes) and $q = \pi(p)$
+(free). For every $b \in \mathcal{B}$, picking $A \in p$ near $b$ yields
+$A \subseteq \pi^{-1}[\pi[b]]$, so $\pi[b] \in q$. Conversely, for any
+$S \in q$, reap $\pi^{-1}[S]$ by $b \in \mathcal{B}$; since $\pi[b], S
+\in q$, we must have $b \subseteq \pi^{-1}[S]$, i.e.\ $\pi[b] \subseteq
+S$. Thus $\{\pi[b] : b \in \mathcal{B}\}$ generates $q$, giving
+$\chi(\beta\N, q) \le |\mathcal{B}| \le \aleph_1 < \cont$ (as grouping
+implies $\aleph_1 < \frakd \le \cont$). (Under $\CH$, every free
+ultrafilter on $\omega$ has character exactly $\aleph_1 = \cont$.)
+
+\emph{Proof of (3).}
+Fix one free ultrafilter $\mathcal{U}_0$. For each finite-to-one
+$f : \omega \to \omega$, let $x_f = f(\mathcal{U}_0) \in \omega^*$ and
+$C_f = \mathrm{cluster}(n \mapsto f(n), x_f)$. There are at most $\cont <
+2^{\cont}$ sets $C_f$, and by NCF every $p \in \omega^*$ satisfies
+$f(p) = f(\mathcal{U}_0) = x_f$ for some finite-to-one $f$, placing
+$p \in C_f$. (Under $\GCH$, Engine~1 immediately finds a point outside any
+family of $< 2^{\cont}$ cluster sets.)
+\end{proof}
+
+\section{\texorpdfstring{Coherent Binary Sequences on $\omega_1$}{Coherent Binary Sequences on omega\_1}}
+\label{sec:app-coherent-omega1}
+
+Does every coherent binary colouring on countable initial segments of
+$\omega_1$ admit a uniform ultrafilter on $\omega_1$ that eventually decides
+every initial segment modulo finite sets? Todor\v{c}evi\'c
+\cite{todorcevic-1989-partition} proved that $\PFA$ answers this positively,
+while $\Diam$ provides a counterexample.
+
+\begin{theorem}[Independence for deciding uniform ultrafilters on $\omega_1$]
+\label{thm:app-coherent-omega1}
+The existence of a uniform ultrafilter on $\omega_1$ deciding every
+coherent binary colouring of countable initial segments is independent of
+$\ZFC$:
+\begin{enumerate}
+  \item Under $\Diam$ (no large cardinals), there exists a coherent binary
+    colouring decided by no uniform ultrafilter.
+  \item Under $\PFA$ (consistent relative to a supercompact cardinal), such a
+    deciding uniform ultrafilter exists (\cite{todorcevic-1989-partition},
+    Theorem~8.13).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Call a colouring $c : \omega_1 \times \omega_1 \to \{0, 1\}$
+\emph{coherent} if $\{x < \beta : c_\beta(x) \neq c_\alpha(x)\}$ is
+finite for all $\beta \le \alpha < \omega_1$ (equivalently, $A_\alpha =
+\{x < \alpha : c_\alpha(x) = 0\}$ satisfies $(A_\beta \cap \alpha)
+\triangle A_\alpha$ finite for $\alpha < \beta$). A uniform ultrafilter
+$U$ on $\omega_1$ \emph{decides} $A$ if some $X \in U$ satisfies either
+$(X \cap \alpha) \setminus A_\alpha$ finite for all $\alpha < \omega_1$,
+or $X \cap A_\alpha$ finite for all $\alpha < \omega_1$.
+
+\emph{Proof of (1) under $\Diam$.}
+First note a coherent extension lemma: given any avoidance sets
+$R(\alpha, i) \subseteq \omega_1$ ($\alpha < \omega_1$, $i \in \{0, 1\}$),
+we build a coherent colouring $c$ by recursion on $\alpha < \omega_1$. At
+stage $\alpha$, fix an injection $e : \alpha \hookrightarrow \omega$; for
+each $x < \alpha$, let $\beta(x) \in (x, \alpha)$ minimize $e(\beta)$,
+and set $g(x) = c_{\beta(x)}(x)$ (and $0$ for $x \ge \alpha$). For any
+fixed $\beta < \alpha$, every $x < \beta$ with $c_\beta(x) \neq g(x)$ has
+$\beta(x)$ in the finite set $\{v < \alpha : e(v) \le e(\beta)\}$, so
+coherence ensures $g =^* c_\beta$ on $\beta$. If there is an unused
+colour $j \in \{0, 1\}$ with $R(\alpha, j) = \emptyset$ and $\{x < \beta :
+x \in R(\alpha, i) \land c_\beta(x) = i\}$ is finite for all $\beta <
+\alpha$ and $i \in \{0, 1\}$, set $c_\alpha(x) = j$ for $x \in R(\alpha,
+g(x))$ and $c_\alpha(x) = g(x)$ otherwise; then $c_\alpha$ remains
+coherent and satisfies $c_\alpha(x) \neq i$ for all $x \in R(\alpha, i)$.
+
+Now fix a $\Diam$-sequence $(d_\alpha)_{\alpha < \omega_1}$, using $0$ as
+a $1$-bit flag: $\mathrm{flag}(\alpha) = 0$ if $0 \in d_\alpha$ and $1$
+otherwise. For each limit $\alpha < \omega_1$ such that $d_\alpha
+\setminus \{0\}$ is cofinal in $\alpha$, pick a strictly increasing
+$\omega$-sequence $S_\alpha \subseteq d_\alpha \setminus \{0\}$ cofinal
+in $\alpha$ (so $S_\alpha \cap \beta$ is finite for every $\beta <
+\alpha$); otherwise put $S_\alpha = \emptyset$. Set $R(\alpha, i) =
+S_\alpha$ for $i = \mathrm{flag}(\alpha)$ and $\emptyset$ otherwise, and
+apply the extension lemma to obtain a coherent colouring $c$. Given any
+uncountable $X \subseteq \omega_1$ and any colour $i \in \{0, 1\}$, put
+$A = (X \setminus \{0\}) \cup \{0 \text{ if } i = 0\}$; by $\Diam$, pick a
+limit $\alpha$ where $d_\alpha = A \cap \alpha$ and $X \cap \alpha$ is
+cofinal in $\alpha$. Then $\mathrm{flag}(\alpha) = i$ and $c_\alpha(x)
+\neq i$ for all $x \in S_\alpha$ (infinitely many points of $X \cap
+\alpha$). Setting $A_\alpha = \{x < \alpha : c_\alpha(x) = 0\}$, no
+uncountable subset $X \subseteq \omega_1$ (and hence no uniform
+ultrafilter) decides $A$. (The same transfers to any linear order of
+order type $\omega_1$ via an order-isomorphism with $\omega_1$.)
+
+\emph{Proof of (2) under $\PFA$ \cite{todorcevic-1989-partition}.}
+Fix a coherent sequence $E : \omega_1 \to \pow{\omega_1}$. Call a family
+$A \subseteq [\omega_1]^{<\omega}$ \emph{tame} (for $E$) if for every
+$\beta < \omega_1$, there exists a finite $d \subseteq \omega_1$ such that
+every $a \in A$ with $a \subseteq \beta$ meets $E_\beta \cup d$. By
+coherence, covering passes downward to all $\alpha < \beta$, and the
+forbidding family $\mathrm{forbid}(E, \beta) = \{\{x\} : x \in \beta
+\cap E_\beta\}$ is tame. For finite $s \subseteq \omega_1$, write
+$\mathrm{res}(A, s) = \{a \setminus s : a \in A\}$ and
+$\mathrm{bad}(E, A) = \{s \in [\omega_1]^{<\omega} : \mathrm{res}(A, s)
+\text{ is not tame}\}$. Crucially, if $A$ is tame then $\mathrm{bad}(E,
+A)$ is also tame: for $\beta < \omega_1$, pick $f(s) < \omega_1$
+witnessing non-covering of $\mathrm{res}(A, s)$ for each of the countably
+many $s \in \mathrm{bad}(E, A)$ below $\beta$, choose $\gamma > \beta$
+above all $f(s)$, take finite $d$ covering $A$ at $\gamma$ and finite $e$
+where $E_\beta$ and $E_\gamma$ disagree below $\beta$; then $d \cup e$
+hits every $s \in \mathrm{bad}(E, A)$ below $\beta$ at $\beta$.
+
+Code points $x \in \omega_1$ as $\{\{x\}\}$, and let $\mathrm{Label}$ be
+the collection of countable sequences of families (acting as countable
+side-condition models), with $N \prec M$ meaning $\mathrm{code}(N) \in
+\mathrm{range}(M)$ and $\mathrm{range}(N) \subseteq \mathrm{range}(M)$.
+Define the poset $\mathrm{Cond}(E)$ of triples $p = (\mathrm{stem},
+\mathrm{prom}, \mathrm{labels})$ where $\mathrm{stem} \in
+[\omega_1]^{<\omega}$, $\mathrm{prom}$ is a tame family,
+$\mathrm{labels}$ is a finite $\prec$-chain of labels, and for every
+$N \in \mathrm{labels}$ and every tame $B \in \mathrm{range}(N)$,
+$\mathrm{res}(B, \mathrm{outside}(N, \mathrm{stem}))$ is tame. Order by
+$p \le q$ if $p.\mathrm{stem} \subseteq q.\mathrm{stem}$,
+$p.\mathrm{labels} \subseteq q.\mathrm{labels}$, and
+$\mathrm{res}(p.\mathrm{prom}, q.\mathrm{stem} \setminus p.\mathrm{stem})
+\subseteq q.\mathrm{prom}$.
+
+To see that $\mathrm{Cond}(E)$ is proper, note that for any dense set
+$D \subseteq \mathrm{Cond}(E)$, finite $F \subseteq \omega_1$, and finite
+chain $C$, the family $\mathrm{diff}(D, F, C) = \{s.\mathrm{stem}
+\setminus F : s \in D,\; F \subseteq s.\mathrm{stem},\; C \subseteq
+s.\mathrm{labels}\}$ cannot be tame whenever $(F, \mathrm{diff}, C)$
+forms a valid condition (else extending it into $D$ puts $\emptyset$ into
+promises); hence at a witnessing $\beta < \omega_1$, for each of the
+countably many finite $d \subseteq \beta$ we can pick $s_d \in D$ whose
+stem difference lies in $\beta$ and misses $E_\beta \cup d$. This
+countable menu defeats every tame family. In the properness game,
+Player~II plays the cumulative countable closure of all menus over dense
+sets played so far and pairs $(F, C)$ recorded so far; after $\omega$
+rounds, attaching the union label $M$ to $p$ gives $q \ge p$ such that
+for any $r \ge q$ and any $D_n$, since $\mathrm{bad}(E, r.\mathrm{prom})$
+is tame, some $s \in D_n$ in the menu is stored in $M$ with
+$s.\mathrm{stem} \setminus \mathrm{inside}(M, r.\mathrm{stem}) \notin
+\mathrm{bad}(E, r.\mathrm{prom})$ and therefore amalgamates compatibly
+with $r$.
+
+Now call $B \subseteq \omega_1$ \emph{$E$-substantial} if it cannot be
+covered by countably many $E$-thin sets (where $S$ is $E$-thin if
+$(S \cap \beta) \setminus E_\beta$ is finite for all $\beta$) plus a
+countable set. Given any family $U \subseteq \pow{\omega_1}$ of size
+$\le \aleph_1$ whose pairwise intersections are uncountable, since an
+$E$-thin set and an $E^c$-thin set have finite intersection, either every
+$B \in U$ is $E$-substantial or every $B \in U$ is $E^c$-substantial.
+Assuming without loss of generality the $E$-substantial case, apply $\PFA$
+to $\mathrm{Cond}(E)$ and the $\le \aleph_1$ dense sets: (i)
+$\{p : \mathrm{forbid}(E, \beta) \subseteq p.\mathrm{prom}\}$ ($\beta <
+\omega_1$); and (ii) $\{p : \exists x \in p.\mathrm{stem},\; x \in B \land
+x > \beta\}$ ($B \in U$, $\beta < \omega_1$, dense because the countably
+many tame families recorded in $p$ yield countably many $E$-thin bad sets,
+which cannot cover $B$). The generic stem union $X \subseteq \omega_1$
+has uncountable intersection with every $B \in U$ and satisfies $X \cap
+E_\alpha$ finite for all $\alpha < \omega_1$ (deciding $E$).
+
+Finally, under $\PFA$ we have $2^{\aleph_1} = \aleph_2$, so enumerate all
+sequences $E_a : \omega_1 \to \pow{\omega_1}$ ($a < \omega_2$). By
+transfinite recursion on $a < \omega_2$, apply single-sequence selection
+to the $\le \aleph_1$-sized family of finite intersections of
+$\{X_b : b < a\}$ to choose $X_a$ deciding $E_a$ while keeping all finite
+intersections uncountable. Extending the proper filter generated by
+cocountable sets and $\{X_a : a < \omega_2\}$ to an ultrafilter gives a
+uniform ultrafilter on $\omega_1$ deciding every coherent sequence.
+\end{proof}
+
+\section{\texorpdfstring{The Nikodym Cardinal $\mathfrak{ni}$}{The Nikodym Cardinal ni}}
+\label{sec:app-nikodym}
+
+A compact Hausdorff space $K$ has the \emph{Nikodym property} if every
+pointwise bounded sequence of signed regular Borel measures on the clopen
+algebra of $K$ is uniformly bounded. Let $\mathfrak{ni}$ denote the least
+weight of an infinite compact Hausdorff space with the Nikodym property.
+Sobota \cite{sobota-2019-nikodym} established the fundamental bounds
+$\frakp \le \fraks \le \mathfrak{ni} \le \cont$.
+
+\begin{theorem}[Independence of $\mathfrak{ni} = \frakp$ \cite{sobota-2019-nikodym}]
+\label{thm:app-nikodym}
+The equality $\mathfrak{ni} = \frakp$ is independent of $\ZFC$ (without
+large cardinals).
+\end{theorem}
+
+\begin{proof}
+We first verify the $\ZFC$ bounds $\frakp \le \fraks \le \mathfrak{ni}
+\le \cont$ \cite{sobota-2019-nikodym}.
+
+\emph{Lower bound $\frakp \le \fraks \le \mathfrak{ni}$.}
+No infinite compact Hausdorff space $K$ containing a nontrivial convergent
+sequence $f_n \to x$ ($f_n \neq x$ distinct) has the Nikodym property:
+the functionals $\mu_n(u) = n(u(f_n) - u(x))$ on $C(K)$ vanish eventually
+on every clopen indicator $\mathbf{1}_U$ (hence are pointwise bounded on
+clopens), yet by Urysohn's lemma $\|\mu_n\| \ge n$. On the other hand, by
+\cref{cor:law-W}, every infinite compact Hausdorff space of weight
+strictly less than $\fraks$ is sequentially compact and therefore contains
+a nontrivial convergent sequence. Hence $\frakp \le \fraks \le
+\mathfrak{ni}$.
+
+\emph{Upper bound $\mathfrak{ni} \le \cont$ (Nikod\'ym's theorem for
+$\beta\N$).}
+Identify $C(\beta\N) \cong \ell_\infty(\N)$ isometrically, so clopen
+indicators correspond to indicator functions $\mathbf{1}_A$ ($A \subseteq
+\N$). Let $(\mu_n)_{n < \omega}$ be bounded linear functionals on
+$\ell_\infty(\N)$ pointwise bounded by $C(A)$ on each $\mathbf{1}_A$.
+\begin{enumerate}
+  \item \emph{Small tails:} For any functionals $\psi_k \in \ell_\infty^*$
+    and pairwise disjoint sets $E_j \subseteq \N$, fix an uncountable
+    almost disjoint family $\mathcal{A} \subseteq [\omega]^\omega$. For
+    each $k, d$, only finitely many $A \in \mathcal{A}$ fail to have
+    arbitrarily late tails with $|\psi_k(\mathbf{1}_{\bigcup_{j \in F}
+    E_j})| \le 1/(d + 1)$ for all finite $F \subseteq A \cap [m, \infty)$
+    (if more than $\|\psi_k\|(d + 1)$ failed, picking $m$ above all their
+    pairwise intersections gives disjoint unions whose absolute values sum
+    to at most $\|\psi_k\|$). Thus some $L \in \mathcal{A}$ has
+    arbitrarily small tails for every $\psi_k$.
+  \item \emph{Sliding hump:} Suppose for a contradiction that
+    $\sup_{F \subseteq \N, n} |\mu_n(\mathbf{1}_F)| = \infty$. Call
+    $R \subseteq \N$ \emph{unbounded} if $\sup_{F \subseteq R, n}
+    |\mu_n(\mathbf{1}_F)| = \infty$. By additivity, for any $F$, either
+    $R \cap F$ or $R \setminus F$ is unbounded, so we recursively extract
+    pairwise disjoint $E_k \subseteq \N$ and indices $n_k$ with
+    $|\mu_{n_k}(\mathbf{1}_{E_k})| > k + \sum_{j < k} C(E_j)$. Pick an
+    infinite $L \subseteq \omega$ with small tails ($\le 1$) for all
+    $\mu_{n_k}$, and recursively select $\kappa_0 < \kappa_1 < \cdots$ in
+    $L$ so that for each $m$, the tail $\bigcup_{i > m} E_{\kappa_i}$
+    contributes at most $1$ under $\mu_{n_{\kappa_m}}$. Setting
+    $A = \bigcup_{i < \omega} E_{\kappa_i}$, splitting into past
+    ($i < m$), current ($m$), and tail ($i > m$) yields
+    $|\mu_{n_{\kappa_m}}(\mathbf{1}_A)| \ge \kappa_m - 1$ for all $m$,
+    contradicting boundedness at $A$.
+  \item \emph{Norm bound $3B$:} Let $B$ uniformly bound
+    $|\mu_n(\mathbf{1}_A)|$ over all $A \subseteq \N$ and $n$. For any
+    $g \in \ell_\infty(\N)$ with $0 \le g \le 1$, dyadic splitting
+    $g' = 2g - \mathbf{1}_{\{g \ge 1/2\}} \in [0, 1]$ gives by induction
+    $|\mu_n(g)| \le B + \|\mu_n\| / 2^j$ for all $j$, hence $|\mu_n(g)|
+    \le B$. For $\|f\|_\infty \le 1$, writing $f = 2g - \mathbf{1}_\N$
+    with $g = (f + \mathbf{1}_\N)/2 \in [0, 1]$ gives $|\mu_n(f)| \le 3B$.
+\end{enumerate}
+Thus $\beta\N$ has the Nikodym property, and since $w(\beta\N) = \cont$,
+we get $\mathfrak{ni} \le \cont$.
+
+\emph{Independence.}
+Whenever $\frakp = \cont$ (for example, under $\CH$ or
+$\MA(\sigma\text{-centred})$), $\frakp \le \mathfrak{ni} \le \cont$
+forces $\mathfrak{ni} = \frakp$. Conversely, in any model with $\frakp =
+\aleph_1 < \fraks$ (such as Cell~1, Cell~2, Cell~2B, Cell~3, or Cell~4 of
+\cref{ch:realising-101}), the lower bound gives $\mathfrak{ni} \ge \fraks
+> \aleph_1 = \frakp$.
+\end{proof}
+
+\section{Kat\v{e}tov-Maximal, Uniform, and Weakly Tight MAD Families}
+\label{sec:app-katetov-mad}
+
+Recall that a maximal almost disjoint (MAD) family $\mathcal{A}$ on $\omega$
+generates an ideal $\mathcal{I}(\mathcal{A})$ of sets covered by finitely
+many members of $\mathcal{A}$ modulo finite sets. Given two ideals
+$\mathcal{I}, \mathcal{J}$ on $\omega$, $\mathcal{I} \le_K \mathcal{J}$ in
+the \emph{Kat\v{e}tov order} if there exists a function $f : \omega \to
+\omega$ with $f^{-1}(I) \in \mathcal{J}$ for all $I \in \mathcal{I}$.
+A MAD family $\mathcal{A}$ is \emph{Kat\v{e}tov-maximal} if its ideal is
+maximal among MAD ideals (compare Arciga-Alejandre--Hru\v{s}\'ak--Mart\'inez-Ranero
+\cite{arciga-hrusak-martinez-ranero-2013} and Guzm\'an
+\cite{guzman-katetov-mad}), \emph{Kat\v{e}tov-uniform} if every positive
+set supports a restriction reducing back to $\mathcal{I}(\mathcal{A})$
+\cite{hrusak-garcia-ferreira-2001}, and \emph{tight} (respectively,
+\emph{weakly tight}) if every countable family of positive sets admits a
+single ideal member meeting all (respectively, infinitely many) of them
+in an infinite set.
+
+\begin{theorem}[MAD families in the Kat\v{e}tov order under $\CH$ and $\Diam$]
+\label{thm:app-katetov-mad}
+\begin{enumerate}
+  \item Under $\CH$ (no large cardinals), there exists a tight,
+    Kat\v{e}tov-uniform, Kat\v{e}tov-maximal MAD family on $\omega$
+    \cite{hrusak-garcia-ferreira-2001,arciga-hrusak-martinez-ranero-2013}.
+  \item Under $\Diam$ (no large cardinals), there exists a Kat\v{e}tov-maximal
+    MAD family on $\omega$ that is not weakly tight (and hence not tight).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first record three structural lemmas for an AD family $\mathcal{A}$
+on $\omega$. Call $f : \omega \to \omega$ \emph{good} for $\mathcal{A}$ if
+$f$ is finite-to-one and both $f[a], f^{-1}[a] \in \mathcal{I}(\mathcal{A})$
+for all $a \in \mathcal{A}$ (hence both preserve $\mathcal{I}(\mathcal{A})$
+in general).
+\begin{enumerate}
+  \item \emph{Countable injection lemma:} If $\mathcal{A}$ is countable
+    and $x \subseteq \omega$ meets infinitely many $a \in \mathcal{A}$
+    infinitely, exhaust $\mathcal{A}$ by finite $E_n$, put $H_n = [0, n]
+    \cup \bigcup E_n$, pick $b_n \in \mathcal{A} \setminus E_n$ with
+    $(b_n \cap x) \setminus H_n$ infinite, rank $r(i) = \min\{n : i \in
+    H_n\}$, and recursively choose strictly increasing $f(i) \in
+    (b_{r(i)} \cap x) \setminus H_{r(i)}$. Then $f$ is an injective good
+    map for $\mathcal{A}$ with $\mathrm{range}(f) \subseteq x$.
+  \item \emph{Orbit disjointification:} Given countable $\mathcal{A}$, a
+    countable set $M$ of good maps for $\mathcal{A}$, and $Y \subseteq
+    \omega$ orthogonal to $\mathcal{A}$ ($Y \cap a$ finite for all $a \in
+    \mathcal{A}$), close $\{Y\}$ under all $f[\cdot]$ and $f^{-1}[\cdot]$
+    ($f \in M$) to get a countable orbit $\{Z_n\}$ (all orthogonal to
+    $\mathcal{A}$), disjointify $c_n = Z_n \setminus \bigcup_{k < n} Z_k$,
+    and set $\mathcal{B} = \mathcal{A} \cup \{c_n : c_n \text{ infinite}\}$.
+    Then $\mathcal{B}$ is a countable AD extension with $Y \in
+    \mathcal{I}(\mathcal{B})$, every $f \in M$ remains good for
+    $\mathcal{B}$, and every new row $c_n$ inherits any hereditary
+    property of $Y$ preserved by $f[\cdot]$ and $f^{-1}[\cdot]$ ($f \in M$).
+  \item \emph{Reversing a Kat\v{e}tov reduction:} Suppose $\mathcal{A}$
+    is Kat\v{e}tov-uniform, $\mathcal{B}$ is MAD, $f$ witnesses
+    $\mathcal{A} \le_K \mathcal{B}$, and $D \subseteq \omega$ satisfies
+    $X = f[D] \in \mathcal{I}^+(\mathcal{A})$ and $f[b \cap D] \in
+    \mathcal{I}(\mathcal{A})$ for all $b \in \mathcal{B}$. Pick a right
+    inverse $g$ of $f \upharpoonright D$ on $X$, and by uniformity pick
+    $w : \omega \to \omega$ with $Z \cap X \in \mathcal{I}(\mathcal{A})
+    \implies w^{-1}[Z] \in \mathcal{I}(\mathcal{A})$. Then $g \circ w$
+    witnesses $\mathcal{B} \le_K \mathcal{A}$.
+\end{enumerate}
+
+Let $P_k = \{\langle k, m \rangle : m \in \omega\}$
+($k \in \omega$) be the seed partition $\mathcal{P}_0 = \{P_k : k \in \omega\}$.
+
+\emph{Proof of (1) under $\CH$.}
+Enumerate all sequences $T : \omega_1 \twoheadrightarrow \pow{\omega}^\omega$
+(so every $X \subseteq \omega$ appears as $T(\alpha)(0)$ for arbitrarily
+large $\alpha < \omega_1$). Recursively construct countable $(\mathcal{A}_\alpha,
+M_\alpha)$ starting from $\mathcal{P}_0$ with every
+$f \in M_\alpha$ good for $\mathcal{A}_\alpha$: at stage $\alpha$, if
+every $T(\alpha)(n)$ lies in $\mathcal{I}^+(\mathcal{A}_{<\alpha})$,
+diagonally build $Y$ orthogonal to $\mathcal{A}_{<\alpha}$ meeting every
+$T(\alpha)(n)$ infinitely and apply orbit disjointification to obtain
+$\mathcal{B}$; if $T(\alpha)(0)$ meets infinitely many $a \in \mathcal{B}$
+infinitely, apply the countable injection lemma to add a good map $f$ with
+$\mathrm{range}(f) \subseteq T(\alpha)(0)$ to $M_\alpha$.
+
+The final union $(\mathcal{A}, M)$ is tight (hence MAD) and
+Kat\v{e}tov-uniform (given $X \in \mathcal{I}^+(\mathcal{A})$, pick
+countably many $a_n \in \mathcal{A}$ meeting $X$ infinitely, bound their
+birth stages below $\alpha$, and choose $\alpha$ with $T(\alpha)(0) = X$;
+its map $f \in M$ remains good for $\mathcal{A}$). To prove
+Kat\v{e}tov-maximality \cite{hrusak-garcia-ferreira-2001}, let $f$ witness
+$\mathcal{A} \le_K \mathcal{B}$ for MAD $\mathcal{B}$, and put
+$E = \{b \in \mathcal{B} : f[b] \notin \mathcal{I}(\mathcal{A})\}$. Then
+$E$ is finite (else tightness yields $Y \in \mathcal{I}(\mathcal{A})$
+meeting infinitely many $f[b_n]$ infinitely, so $f^{-1}[Y] \in
+\mathcal{I}(\mathcal{B})$ meets infinitely many $b_n$ infinitely,
+impossible). Setting $D = \omega \setminus \bigcup E$, we have $f[D] \in
+\mathcal{I}^+(\mathcal{A})$ and $f[b \cap D] \in \mathcal{I}(\mathcal{A})$
+for all $b \in \mathcal{B}$, so Lemma~3 gives $\mathcal{B} \le_K
+\mathcal{A}$.
+
+\emph{Proof of (2) under $\Diam$.}
+First observe that Kat\v{e}tov-uniformity together with the
+\emph{uncountable-hitting property} (every uncountable
+$\mathcal{C} \subseteq \mathcal{I}^+(\mathcal{A})$ admits $Y \in
+\mathcal{I}(\mathcal{A})$ meeting infinitely many $X \in \mathcal{C}$
+infinitely) implies Kat\v{e}tov-maximality: given $f$ witnessing
+$\mathcal{A} \le_K \mathcal{B}$, let $E = \{b \in \mathcal{B} : f[b]
+\notin \mathcal{I}(\mathcal{A})\}$. Then $f[E]$ is countable (by
+uncountable hitting), and each fibre of $b \mapsto f[b]$ on $E$ is
+finite (pick $a \in \mathcal{A}$ meeting $Z$ infinitely, so every $b$ in
+the fibre meets $f^{-1}[a] \in \mathcal{I}(\mathcal{B})$ infinitely);
+hence $E$ is countable. Since $|\mathcal{B} \setminus E| \ge \aleph_1$,
+recursively pick distinct $a_n \in \mathcal{A}$ and $b_n \in \mathcal{B}
+\setminus E$ with $a_n \cap f[b_n]$ infinite, exhaust $E$ by finite $F_n$,
+and put $D = \bigcup_n (b_n \setminus \bigcup F_n)$. Then $f[D]$ meets
+every $a_n$ infinitely (so $f[D] \in \mathcal{I}^+(\mathcal{A})$) while
+$f[c \cap D] \in \mathcal{I}(\mathcal{A})$ for every $c \in \mathcal{B}$,
+and Lemma~3 gives $\mathcal{B} \le_K \mathcal{A}$.
+
+Define the column projection $\mathrm{col}(x) =
+\mathrm{unpair}_1(\mathrm{unpair}_1(x))$, so each seed row
+$P_{\langle i, j \rangle}$ sits inside column $X_i =
+\{x : \mathrm{col}(x) = i\}$. Call $Y \subseteq \omega$ \emph{$h$-thin}
+if $\{i : Y \cap h^{-1}(i) \text{ is infinite}\}$ is finite (closed under
+finite unions, so if every $a \in \mathcal{A}$ is $\mathrm{col}$-thin then
+every $Y \in \mathcal{I}(\mathcal{A})$ is $\mathrm{col}$-thin). For a set
+$M$ of injective good maps, let $\mathrm{coords}(M)$ be the closure of
+$\{\mathrm{col}\}$ under $h \mapsto h \circ f$ and $h \mapsto h \circ
+f^{-1}$ ($f \in M$), and call $Y$ \emph{$M$-saturated} if $Y$ is $h$-thin
+for every $h \in \mathrm{coords}(M)$ (hereditary and preserved by
+$f[\cdot], f^{-1}[\cdot]$ for $f \in M$).
+
+For an ultrafilter $p$ and $h : \omega \to \omega$, define
+$\mathrm{kind}(p, h) = \mathrm{some}(j)$ if $h^{-1}(j) \in p$, and
+$\mathrm{none}$ if $h_*(p)$ is free. Notice the \emph{thin diagonal
+lemma}: given countable $\mathcal{A}, M$ (with $f \in M$ injective) and
+free ultrafilters $q_i$ on $u_i$ avoiding every $a \in \mathcal{A}$, if
+$\{\mathrm{kind}(q_i, h) : i \in \omega\}$ is \emph{finite} for every
+$h \in \mathrm{coords}(M)$, then diagonalizing into $q_{\mathrm{unpair}_1(n)}$
+while forcing $h(x_n) \ge n$ whenever $\mathrm{kind}(q_i, h) =
+\mathrm{none}$ yields an $M$-saturated $Y$ orthogonal to $\mathcal{A}$
+meeting every $u_i$ infinitely.
+
+Using a $\Diam$-predictor $(d_\alpha)_{\alpha < \omega_1}$ and an
+injection $e : \pow{\omega} \hookrightarrow \omega_1$, decode guesses as
+$T_\alpha = \{X : e(X) \in d_\alpha\}$. Run an $\omega_1$-recursion
+keeping every $a \in \mathcal{A}_\alpha$ $\mathrm{col}$-thin and every
+$f \in M_\alpha$ injective and good: at stage $\alpha$, (i) if some
+$M_{<\alpha}$-saturated $Y$ orthogonal to $\mathcal{A}_{<\alpha}$ either
+meets $\bigcup T_\alpha$ infinitely (when $T_\alpha$ is a singleton) or
+meets infinitely many members of $T_\alpha$ infinitely, apply orbit
+disjointification preserving $M_{<\alpha}$-saturation (hence
+$\mathrm{col}$-thinness); (ii) if $\bigcup T_\alpha$ meets infinitely many
+$a \in \mathcal{B}$ infinitely, apply the countable injection lemma to add
+an injective good map into $\bigcup T_\alpha$ to $M_\alpha$.
+
+For the final family $\mathcal{A}$:
+\begin{itemize}
+  \item \emph{MAD and Kat\v{e}tov-uniform:} Apply the $\Diam$-guess
+    $T_\alpha = \{X\}$ (arbitrarily late) together with the thin diagonal
+    lemma on the constant sequence $(X, X, \dots)$.
+  \item \emph{Uncountable hitting (hence Kat\v{e}tov-maximality):}
+    Given an uncountable $\mathcal{C} \subseteq \mathcal{I}^+(\mathcal{A})$,
+    pick an $\mathcal{A}$-avoiding free ultrafilter $q(X)$ on each
+    $X \in \mathcal{C}$. By $\Diam$, pick a limit stage $\delta$ closed
+    under bounding witnesses for all infinite finite-pattern cells of
+    $X \mapsto (\mathrm{kind}(q(X), h))_{h \in H_\delta}$ (where
+    $H_\delta = \mathrm{coords}(M_{<\delta})$ is countable) such that
+    $T_\delta = \{X \in \mathcal{C} : e(X) < \delta\}$. Discarding the
+    countably many $X \in \mathcal{C}$ in finite pattern cells leaves a
+    surviving $x \in \mathcal{C}$, whose pattern on $H_\delta$ yields
+    distinct $u_n \in T_\delta$ with $\{\mathrm{kind}(q(u_n), h) : n \in
+    \omega\}$ finite for every $h \in H_\delta$. The thin diagonal lemma
+    then fires step~(i) at stage $\delta$, placing $Y \in
+    \mathcal{I}(\mathcal{A})$ meeting infinitely many $X \in T_\delta
+    \subseteq \mathcal{C}$ infinitely.
+  \item \emph{Not weakly tight (hence not tight):} Each column $X_i =
+    \{x : \mathrm{col}(x) = i\}$ contains infinitely many disjoint seed
+    rows $P_{\langle i, j \rangle}$, so $X_i \in
+    \mathcal{I}^+(\mathcal{A})$ for all $i$; yet every $Y \in
+    \mathcal{I}(\mathcal{A})$ is $\mathrm{col}$-thin, so $Y \cap X_i$ is
+    infinite for only finitely many $i$.
+\end{itemize}
+(Compare Guzm\'an \cite{guzman-katetov-mad}, who built a weakly tight
+Kat\v{e}tov-maximal non-tight family under $\frakh = \cont$; whether every
+Kat\v{e}tov-maximal MAD family can consistently be tight remains open.)
+\end{proof}
+
+\section*{Epilogue: Back to Where a Topologist Wants to Live}
+\addcontentsline{toc}{section}{Epilogue: Back to Where a Topologist Wants to Live}
+
+We opened this volume with two concrete questions: whether every sequence in
+$2^{\omega_1}$ admits a convergent subsequence, and whether cofinite
+$\omega_1$ admits a nonconstant continuous path. Looking back across all
+four parts, a clear picture emerges:
+\begin{itemize}
+  \item \textbf{Pure $\ZFC$ fixes the exact trade-offs.} Eighteen minimal
+    generating implications reduce the $8{,}192$ truth-value assignments on
+    the exact laws to \NumExactProfiles\ admissible profiles; one equivalence
+    and ten implications pin down both Pareto frontiers of the frontier laws
+    (seven maximal sets and two minimal sets); and \NumFullBasis\ generating
+    implications govern the full 27-law suite.
+  \item \textbf{There is no single nicest or nastiest universe.} Even on the
+    frontier laws, Martin's axiom trades away \law{E} and \law{X}, the four
+    $\law{gap}$ sets trade away \law{C} and \law{Co} while splitting over
+    $\{\law{W}, \law{D}\}$ and $\{\law{R}, \law{Z}\}$, and demanding a
+    nonconstant path in cofinite $\omega_1$ cuts every maximal set from ten
+    laws down to seven. At the bottom, $\{\law{D}\}$ and
+    $\{\law{W}, \law{M}, \law{Me}\}$ are incomparable minima.
+  \item \textbf{Most of the landscape needs no large cardinals.} All
+    \NumExactProfiles\ exact profiles (realised as the exact spectrum of a
+    single Boolean forcing), all nine extremal universes for the frontier
+    laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, Cicho\'n's maximum with its
+    512-model cube, all \NumCompleteModels\ complete models for the full
+    suite, and $400$ of the \NumMatrixIndep\ fixed-profile independences
+    require no large cardinals at all.
+  \item \textbf{Rich structure remains open.} Fixing $\CH$, fixing
+    $\MA(\aleph_1)$, or fixing all of Cicho\'n's diagram still leaves
+    central topological questions genuinely undecided, and the three
+    surviving candidate equivalences of \cref{ch:twenty-seven-frontier}---above
+    all, whether \law{I} forces $\CH$---mark the clearest targets ahead.
+\end{itemize}
+
+The answer to ``where would a topologist want to live?'' is therefore not a
+single axiom, but a map of the admissible universes and the forcing bridges
+connecting them.

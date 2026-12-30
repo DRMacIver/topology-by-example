@@ -1,0 +1,189 @@
+\documentclass[10pt,oneside,openany]{memoir}
+
+\input{generated/meta}
+\input{../preamble}
+
+% Local notation shorthands for Set-Theoretic Universes for Topology
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\MA}{\mathsf{MA}}
+\newcommand{\SH}{\mathsf{SH}}
+\newcommand{\PFA}{\mathsf{PFA}}
+\newcommand{\OCA}{\mathsf{OCA}}
+\newcommand{\OCAa}{\mathsf{OCA}(\aleph_1)}
+\newcommand{\NSV}{\mathsf{NSV}}
+\newcommand{\NSVs}{\mathsf{NSV}_{\sigma}}
+\newcommand{\DiamStat}{\diamondsuit_{\mathrm{stat}}}
+\newcommand{\clubstar}{\clubsuit^*}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\Lim}{\mathrm{Lim}}
+\newcommand{\Add}{\mathrm{Add}}
+\newcommand{\Col}{\mathrm{Col}}
+\newcommand{\Random}{\mathrm{Random}}
+\newcommand{\Laver}{\mathbb{L}}
+\newcommand{\Mathias}{\mathbb{M}}
+\newcommand{\Miller}{\mathbb{MI}}
+\newcommand{\Sacks}{\mathbb{S}}
+\newcommand{\Hechler}{\mathbb{D}}
+\newcommand{\Silver}{\mathbb{V}}
+\newcommand{\ran}{\operatorname{ran}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\crit}{\operatorname{crit}}
+\newcommand{\tc}{\operatorname{tc}}
+\newcommand{\forces}{\Vdash}
+\newcommand{\Pkl}[2]{\mathcal{P}_{#1}(#2)}
+\newcommand{\Mideal}{\mathcal{M}}
+\newcommand{\Nideal}{\mathcal{N}}
+\newcommand{\covM}{\operatorname{cov}(\mathcal{M})}
+\newcommand{\nonM}{\operatorname{non}(\mathcal{M})}
+\newcommand{\addM}{\operatorname{add}(\mathcal{M})}
+\newcommand{\cofM}{\operatorname{cof}(\mathcal{M})}
+\newcommand{\covN}{\operatorname{cov}(\mathcal{N})}
+\newcommand{\nonN}{\operatorname{non}(\mathcal{N})}
+\newcommand{\addN}{\operatorname{add}(\mathcal{N})}
+\newcommand{\cofN}{\operatorname{cof}(\mathcal{N})}
+\newcommand{\frakp}{\mathfrak{p}}
+\newcommand{\frakt}{\mathfrak{t}}
+\newcommand{\frakb}{\mathfrak{b}}
+\newcommand{\frakd}{\mathfrak{d}}
+\newcommand{\fraks}{\mathfrak{s}}
+\newcommand{\frakr}{\mathfrak{r}}
+\newcommand{\fraka}{\mathfrak{a}}
+\newcommand{\fraku}{\mathfrak{u}}
+\newcommand{\frakh}{\mathfrak{h}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\law}[1]{\textsf{#1}}
+
+% Allow clean line breaks after underscores in Lean declaration names (Appendix E)
+\let\origtextunderscore\_
+\renewcommand{\_}{\origtextunderscore\allowbreak}
+
+\begin{document}
+
+% ============================================================================
+% FRONT MATTER
+% ============================================================================
+\frontmatter
+
+\hypersetup{pageanchor=false}
+\begin{titlingpage}
+\thispagestyle{empty}
+\vspace*{2.4cm}
+\begin{center}
+  {\sffamily\large\color{accentteal} \MonographSeriesHeader}\\[0.6cm]
+  {\Huge\bfseries \MonographTitle}\\[0.8cm]
+  {\Large\itshape \MonographSubtitle}\\[2.2cm]
+  \rule{0.45\textwidth}{0.6pt}\\[1.0cm]
+  {\large A Mathematical Monograph\\
+   Produced under the Direction and Planning of David R.\ MacIver}\\[0.5cm]
+  {\normalsize Backed by Machine-Checked Proofs in Lean~4}\\[3.4cm]
+  {\small\sffamily Version \MonographVersion\ \textbullet\ \MonographDate}
+\end{center}
+\vfill
+\end{titlingpage}
+
+% Colophon, Versioning & Authorship Disclosure
+\clearpage
+\thispagestyle{empty}
+\vspace*{\fill}
+\noindent\textbf{About this volume}\par\medskip
+\noindent This is volume~5 of \emph{Topology by Example}, Version~\MonographVersion\
+(\MonographDate). It subsumes and replaces the earlier companion work
+\emph{Set Theory by Example}. The mathematical sources and formal proofs are
+available from \url{https://github.com/DRMacIver/topology-by-example}.\par\medskip
+\noindent\textbf{Versioning Policy.} Versions follow Semantic Versioning
+(\texttt{MAJOR.MINOR.PATCH}): major versions mark structural or definitional
+revisions; minor versions record new or sharpened mathematical results within
+the same scope; patch versions record editorial, typographical, or layout
+revisions leaving mathematical claims unchanged.\par\medskip
+\noindent\textbf{Authorship and Formal Verification.} This monograph has no
+human author. Its exposition, organisation, and prose were written by Gemini
+(Google's AI model) working under the direction and planning of David R.\
+MacIver, synthesising work produced across the repository by Claude
+(Anthropic), Codex (OpenAI), and Gemini (Google) together with external
+contributors under the direction of David R.\ MacIver. Formal claims marked as
+verified are backed by Lean~4 proofs in the repository (indexed in
+\cref{app:provenance}). The surrounding expository prose and contextual
+remarks are not mechanically checked and are not reviewed line by line by a
+human. Where a consistency proof relies on a countable transitive model or a
+supercompact cardinal, the exact metamathematical scope is recorded in
+\cref{app:provenance}.\par\medskip
+\noindent\textbf{Copyright and Licence.} Copyright \copyright\ \MonographYear\
+David R.\ MacIver. The prose of this monograph is licensed under Creative
+Commons Attribution~4.0 International (CC~BY~4.0). All accompanying Lean~4
+sources and build scripts are licensed under Apache~2.0.
+\clearpage
+
+\hypersetup{pageanchor=true}
+\input{chapters/00_preface}
+
+\tableofcontents*
+
+% ============================================================================
+% MAIN MATTER
+% ============================================================================
+\mainmatter
+
+\input{chapters/01_introduction}
+
+\part{Topological Laws and Their \texorpdfstring{$\ZFC$}{ZFC} Implications}
+\label{part:laws}
+\input{chapters/02_exact_laws}
+\input{chapters/03_combinatorial_zfc}
+\input{chapters/04_topological_extremes}
+\input{chapters/05_further_laws}
+
+\part{Forcing Foundations, Proper Iterations, and Cicho\'n's Maximum}
+\label{part:forcing}
+\input{chapters/06_forcing_and_boolean}
+\input{chapters/07_finite_support}
+\input{chapters/08_proper_and_large_cardinals}
+\input{chapters/09_cichons_maximum}
+
+\part{Constructing the Topological Universes}
+\label{part:universes}
+\input{chapters/10_realising_101}
+\input{chapters/11_last_eight_capture}
+\input{chapters/12_extremes_and_matrix}
+\input{chapters/13_twenty_seven_frontier}
+
+\part{Forcing Across General Topology}
+\label{part:applications}
+\input{chapters/14_compact_hausdorff}
+\input{chapters/15_topological_groups}
+\input{chapters/16_normality_moore_dowker}
+\input{chapters/17_selection_and_cp}
+\input{chapters/18_ultrafilters_and_beta_n}
+
+% ============================================================================
+% APPENDICES
+% ============================================================================
+\appendix
+
+\chapter{Topological Laws, Axioms, and Consistency Regimes}
+\label{app:laws-and-axioms}
+\input{chapters/app_a_laws_axioms}
+
+\chapter{Generating \texorpdfstring{$\ZFC$}{ZFC} Implications and Frontier Obstructions}
+\label{app:clauses}
+\input{chapters/app_b_clauses}
+
+\chapter{Index of the Exact Profiles}
+\label{app:101-universes}
+\input{chapters/app_c_universes}
+
+\chapter{The Profile--Law Matrix, Complete Models, and Frontier Extremes}
+\label{app:matrix-and-extrema}
+\input{chapters/app_d_matrix_extrema}
+
+\chapter{Open Problems, Verification Scope, and Lean~4 Map}
+\label{app:provenance}
+\input{chapters/app_e_provenance}
+
+% ============================================================================
+% BACK MATTER
+% ============================================================================
+\backmatter
+\bibliographystyle{plain}
+\bibliography{generated/references,extra_refs}
+
+\end{document}

@@ -1,0 +1,627 @@
+\chapter{Cicho\'n's Maximum and the 512-Model Cube}
+\label{ch:cichons-maximum}
+
+In Part~\ref{part:laws} we saw that five of the thirteen exact topological
+laws---\law{Hu} ($\frakb > \aleph_1$), \law{M} ($\nonM > \aleph_1$), \law{R}
+($\covM > \aleph_1$), \law{Me} ($\frakd > \aleph_1$), and \law{BN}
+($\cont = \aleph_1$)---are read directly off Cicho\'n's diagram. How freely
+can the ten entries of Cicho\'n's diagram be separated from one another?
+And how much of topology does Cicho\'n's diagram actually determine?
+
+In this chapter we present the theorem of Goldstern, Kellner,
+Mej\'ia, and Shelah \cite{goldstern-kellner-mejia-shelah-2019} separating
+all ten entries of Cicho\'n's diagram simultaneously \emph{without large
+cardinals}, sharpen it to a single generic extension containing all
+$2^9 = 512$ intermediate models corresponding to strictness patterns along
+the diagram's linear order, and compare this cube directly with the
+\NumExactProfiles\ topological profiles.
+
+\section{Separating All Ten Entries Without Large Cardinals}
+\label{sec:cichon-max}
+
+Recall the ten entries of Cicho\'n's diagram (\cref{fig:vandouwen-cichon}):
+$\aleph_1$, $\addN$, $\covN$, $\addM$, $\frakb$, $\nonM$, $\covM$, $\frakd$,
+$\cofM$, $\nonN$, $\cofN$, and $\cont$. Because of the two ZFC identities
+$\addM = \min(\frakb, \covM)$ and $\cofM = \max(\frakd, \nonM)$ (Miller--Truss),
+at most ten distinct values can appear simultaneously: $\aleph_1$ together
+with the nine cardinals
+\begin{equation}
+\label{eq:cichon-linear-order}
+  \aleph_1 \le \addN \le \covN \le \frakb \le \nonM \le \covM \le \frakd
+  \le \nonN \le \cofN \le \cont.
+\end{equation}
+(This is the ``left-to-right'' linear order; note that in general $\ZFC$ does
+not decide $\covM \le \nonM$ or $\nonM \le \covM$, nor $\frakb \le \covN$
+versus $\covN \le \frakb$.)
+
+\begin{theorem}[Cicho\'n's maximum without large cardinals \cite{goldstern-kellner-mejia-shelah-2019}]
+\label{thm:cichon-maximum}
+Let $\kappa_1 \le \kappa_2 \le \kappa_3 \le \kappa_4 \le \kappa_5 \le \kappa_6
+\le \kappa_7 \le \kappa_8 \le \lambda$ be cardinals such that
+$\kappa_1, \dots, \kappa_8$ are regular uncountable and
+$\lambda^{\aleph_0} = \lambda$. Then there exists a ccc forcing poset
+$\mathbb{P}$ that forces
+\begin{align*}
+  \addN &= \kappa_1, & \covN &= \kappa_2, & \frakb &= \kappa_3, \\
+  \nonM &= \kappa_4, & \covM &= \kappa_5, & \frakd &= \kappa_6, \\
+  \nonN &= \kappa_7, & \cofN &= \kappa_8, & \cont  &= \lambda.
+\end{align*}
+In particular, taking $\kappa_i = \aleph_{i+1}$ and $\lambda = \aleph_{10}$
+separates all ten values in Cicho\'n's diagram simultaneously without any
+large cardinal hypothesis (when $\lambda$ is singular, $\lambda^{\aleph_0}
+= \lambda$ excludes $\aleph_\omega$, so one takes a cardinal of uncountable
+cofinality such as $\aleph_{10}$ or $\aleph_{\omega+1}$).
+\end{theorem}
+
+\begin{proof}
+We construct the extension without large cardinals following
+Goldstern--Kellner--Mej\'ia--Shelah
+\cite{goldstern-kellner-mejia-shelah-2019}, using a two-dimensional
+finite-support matrix iteration of four concrete Boolean-valued ccc iterands
+followed by a direct combinatorial thinning of real names into a complete
+ccc subalgebra.
+
+\medskip
+\noindent\textbf{Step 1: Four Boolean relational systems and ccc iterands.}
+For a complete Boolean algebra $\mathbb{B}$, let $\mathcal{R}(\mathbb{B})$
+denote the set of all $\mathbb{B}$-names for Baire reals $x = (x_n)_{n<\omega}$,
+where each $x_n = (x_n(k))_{k<\omega}$ is a partition of unity in
+$\mathbb{B}$. For a complete homomorphism $e : \mathbb{B} \to \mathbb{C}$,
+pushforward acts coordinatewise by $(e_* x)_n(k) = e(x_n(k))$. Write
+$\operatorname{tail}(v) = \bigvee_{N<\omega} \bigwedge_{n \ge N} v_n$.
+
+Fix ground-model surjections $S_n : \omega \twoheadrightarrow \{F \subseteq
+\omega : |F| \le n+1\}$ (slalom pieces of width $\le n+1$) and
+$C_n : \omega \twoheadrightarrow \{U \subseteq 2^\omega : U \text{ clopen},\;
+\mu(U) \le 2^{-n}\}$ (dyadic clopen sets of Lebesgue measure $\le 2^{-n}$).
+For $y \in \mathcal{R}(\mathbb{B})$, read a Cantor real $y_{\mathrm{bit}}$
+by $\llbracket y_{\mathrm{bit}}(n) = 0 \rrbracket = y_n(0)$ and
+$\llbracket y_{\mathrm{bit}}(n) = 1 \rrbracket = \neg y_n(0)$, and set
+$\operatorname{hit}_n(x, y) = \bigvee_{k<\omega} (x_n(k) \wedge \llbracket
+y_{\mathrm{bit}} \in C_n(k) \rrbracket)$. Define four Boolean-valued
+relations ($i \in \{0, 1, 2, 3\}$) on $\mathcal{R}(\mathbb{B})$:
+\begin{enumerate}
+  \item \emph{Localization ($i = 0$; $\addN$ and $\cofN$):}
+    $\llbracket x \mathrel{R_0} y \rrbracket = \operatorname{tail}_n
+    \bigl(\bigvee_{k \in S_n(j)} x_n(k) \wedge y_n(j)\bigr)$, expressing
+    $\forall^\infty n,\; x(n) \in S_n(y(n))$.
+  \item \emph{Null-code avoidance ($i = 1$; $\covN$ and $\nonN$):}
+    $\llbracket x \mathrel{R_1} y \rrbracket = \operatorname{tail}_n
+    (\neg \operatorname{hit}_n(x, y))$, expressing that $y_{\mathrm{bit}}$
+    escapes the Borel null set $\limsup_n C_n(x(n))$.
+  \item \emph{Eventual domination ($i = 2$; $\frakb$ and $\frakd$):}
+    $\llbracket x \mathrel{R_2} y \rrbracket = \operatorname{tail}_n
+    \bigl(\bigvee_{k \le j} x_n(k) \wedge y_n(j)\bigr)$, expressing
+    $x \le^* y$.
+  \item \emph{Eventual difference ($i = 3$; $\nonM$ and $\covM$):}
+    $\llbracket x \mathrel{R_3} y \rrbracket = \operatorname{tail}_n
+    \bigl(\bigvee_{k \ne j} x_n(k) \wedge y_n(j)\bigr)$, expressing
+    $\forall^\infty n,\; x(n) \ne y(n)$.
+\end{enumerate}
+Because all four formulas use only countable Boolean operations, every
+complete homomorphism preserves them. Write $x \le_i^{\mathrm{bd}} y$ when
+$\llbracket x \mathrel{R_i} y \rrbracket = \mathbf{1}$ and
+$x \perp_i^{\mathrm{esc}} y$ when $\llbracket x \mathrel{R_i} y \rrbracket
+= \mathbf{0}$. Write the target cardinals as
+\[
+  (b_0, b_1, b_2, b_3;\; d_3, d_2, d_1, d_0;\; c)
+  = (\kappa_1, \kappa_2, \kappa_3, \kappa_4;\;
+     \kappa_5, \kappa_6, \kappa_7, \kappa_8;\; \lambda),
+\]
+so forcing $\mathfrak{b}(R_i) = b_i$, $\mathfrak{d}(R_i) = d_i$ for
+$i \in \{0, 1, 2, 3\}$, and $\cont = c$ yields all nine equalities.
+
+For any complete Boolean algebra $\mathbb{B}$ and prescribed family
+$s \subseteq \mathcal{R}(\mathbb{B})$ to bound, define the Boolean-valued
+ccc iterand for each $i$:
+\begin{itemize}
+  \item \emph{Stem iterands ($i \in \{0, 2, 3\}$):} conditions are pairs
+    $a = (\sigma, g)$ with finite stem $\sigma \in \omega^{<\omega}$ and
+    finite guard set $g \subseteq s$ (satisfying $|g| \le |\sigma|$ when
+    $i = 0$). Order $a \sqsupseteq b$ if $\sigma_b \subseteq \sigma_a$ and
+    $g_b \subseteq g_a$, with Boolean extension value enforcing the
+    acceptance test $\operatorname{acc}_i(n, k, \sigma_a(n))$ (namely
+    $k \in S_n(j)$, $k \le j$, or $k \ne j$) for every $x \in g_b$ and
+    $|\sigma_b| \le n < |\sigma_a|$. For $i = 0$, the ample conditions
+    ($2|g_a| \le |\sigma_a|$) are dense and $\sigma$-linked by stem; for
+    $i \in \{2, 3\}$, conditions are $\sigma$-centred by stem. Moreover,
+    when $i = 3$ and $s = \mathcal{R}(\mathbb{B})$, grouping by
+    $(\sigma, |g|)$ gives the \emph{Boolean ultralimit property}: for any
+    sequence $(a_m)$ in one class and any Boolean ultralimit
+    $T : \mathbb{B}^\omega \to \mathbb{B}$ (a Boolean homomorphism fixing
+    constants and mapping cofinite indicators to $\mathbf{1}$), taking the
+    coordinatewise $T$-limit of the $|g|$ guard names yields a condition
+    $l = (\sigma, \{\bar{x}_0, \dots, \bar{x}_{k-1}\})$ with
+    $\operatorname{rel}(b, l) \le T(\llbracket b \text{ compatible with }
+    a_m \rrbracket)_m$ for every $b \sqsupseteq l$.
+  \item \emph{Small random iterand ($i = 1$):} conditions are triples
+    $p = (B_p, F_p, m_p)$ with clopen $B_p \subseteq 2^\omega$ of positive
+    measure $\mu(B_p)$, finite $F_p \subseteq s$, and $m_p \in \omega$
+    satisfying the budget $8|F_p|\cdot 2^{-m_p} \le \mu(B_p)$. Extending
+    requires $B_p \subseteq B_q$, $F_q \subseteq F_p$, $m_q \le m_p$, and
+    avoiding $C_n(k)$ on $B_p$ whenever $B_p \cap C_n(k) \neq \emptyset$
+    for $x \in F_q$ and $m_q \le n < m_p$. Grouping by $B_p$ shows this
+    poset is $\sigma$-linked (two conditions with base $B$ each lose at
+    most $\mu(B)/4$ when trimmed up to a large $M$, leaving intersection
+    measure $\ge \mu(B)/2 > 0$). Furthermore, grouping into
+    $\mathcal{C}_k = \{p : \mu(B_p) \ge 4/k\}$ ($k \ge 1$) yields
+    \emph{uniform positive intersection numbers}: among any $r$ conditions
+    in $\mathcal{C}_k$, averaging over the $2^r$ clopen atoms formed by
+    their trimmed bases gives a subfamily $t$ of size $|t| \ge r/k$ with a
+    common extension (with Boolean truth value $\mathbf{1}$).
+\end{itemize}
+Each generic real is forced to satisfy $x \le_i^{\mathrm{bd}} y$ for every
+$x \in s$, and each iterand has size $\le \max(\aleph_0, |s|)$.
+
+\medskip
+\noindent\textbf{Step 2: Two-dimensional matrix iteration $\mathbb{B}^0$.}
+Define $\operatorname{jump}(\rho) = (2^\rho)^+$. For every infinite $\rho$,
+$\operatorname{jump}(\rho)$ is regular and satisfies
+$\operatorname{jump}(\rho)^\kappa \le \operatorname{jump}(\rho)$ for all
+$\kappa \le \rho$. Starting from $\rho_0 = c$ (and above any auxiliary
+bound $\kappa_0$), iterate $\operatorname{jump}$ to obtain ten regular
+uncountable cardinals
+\[
+  \rho_0 < \mu_0 < \delta_0 < \mu_1 < \delta_1 < \mu_2 < \delta_2
+  < \mu_3 < \delta_3 < \theta,
+\]
+with no $\GCH$ assumption. Set $\operatorname{Tag} = 2^\theta$ and form
+the coordinate grid
+\[
+  \mathcal{I} = \delta_3 \times \theta \times
+    (\{\mathrm{Cohen}\} \cup \{0, 1, 2, 3\}) \times \operatorname{Tag}.
+\]
+Each coordinate $i = (\alpha, \rho, \mathrm{job}, k)$ has well-founded
+past $\operatorname{past}(i) = \{j \in \mathcal{I} : \operatorname{age}(j)
+< \alpha \text{ and } \operatorname{row}(j) \le \rho\}$. By well-founded
+recursion on downward-closed windows $s \subseteq \mathcal{I}$, define a
+finite-support Boolean-valued iteration on assignments $q : \mathcal{I} \to
+L$ and its completion $\mathbb{B}_s$: Cohen coordinates use
+$\omega^{<\omega}$; job $j \in \{0, 1, 2\}$ runs iterand $j$ on the $k$-th
+subset of $\mathcal{R}(\mathbb{B}_{\operatorname{past}(i)})$ of size
+$< \delta_j$; and job $3$ runs iterand $3$ on all of
+$\mathcal{R}(\mathbb{B}_{\operatorname{past}(i)})$. Put
+$\mathbb{B}^0 = \mathbb{B}_{\mathcal{I}}$.
+
+We verify four preparation properties on $\mathbb{B}^0$:
+\begin{enumerate}
+  \item \emph{CCC:} by well-founded induction on windows using the
+    $\Delta$-system lemma to peel off the finite band of maximum-age
+    coordinates in the root, where every iterand is a countable union of
+    linked classes.
+  \item \emph{Small-family bounds at $\delta_i$:} by ccc, every subset
+    $S \subseteq \mathcal{R}(\mathbb{B}^0)$ of size $< \delta_i$ has
+    countable supports bounded inside a single rectangle
+    $\operatorname{past}(\alpha, \rho, \cdot, \cdot)$ (since
+    $\delta_i \le \delta_3 < \theta$ are regular), so some tag $k$ bounds
+    all of $S$.
+  \item \emph{Escape sequences for $i = 0, 1$ at every regular $\kappa \in
+    [\delta_i, \theta]$:} place $\kappa$ Cohen reals $(x_\xi)_{\xi <
+    \kappa}$ at round $0$, row $0$. In that initial window, any single
+    slalom or null-avoiding name uses countably many coordinates, so all
+    but countably many $x_\xi$ escape it. Define a \emph{$k$-fraction}
+    $(e : \mathbb{B} \to \mathbb{C}, (b_\xi), (c_\xi))$ by requiring that
+    for any finite $F$ and nonzero $w \le \bigwedge_{\xi \in F} b_\xi$,
+    some $t \subseteq F$ with $|F| \le k|t|$ has
+    $e(w) \wedge \bigwedge_{\xi \in t} c_\xi > \mathbf{0}$. A $k$-fraction
+    projects a width-$m(n+1)$ slalom in $\mathbb{C}$ back to a
+    width-$km(n+1)$ slalom in $\mathbb{B}$ (by setting
+    $\psi_n(j) = \bigvee_\xi (b_\xi \wedge (x_\xi)_n(j))$), and a
+    $1$-fraction retracts a null-avoiding real in $\mathbb{C}$ back to
+    $\mathbb{B}$ via Boolean retraction. Window induction peeling off a
+    finite band via a $\Delta$-system produces a $k$-fraction (with $k = 1$
+    for $i = 1$, where tasks $0, 1$ have size $< \kappa$ and tasks $2, 3$
+    are $\sigma$-centred, and finite $k$ for $i = 0$ via the uniform
+    positive intersection numbers of task $1$). Hence no single name
+    catches $\kappa$ many $x_\xi$, producing an $\perp_i^{\mathrm{esc}}$-escape
+    sequence of length $\kappa$.
+  \item \emph{Escape sequences for $i = 2$ at $\kappa \in [\delta_2, \theta]$,
+    for $i = 3$ at $\delta_3$, and for all $i$ at $\theta$:} for $i = 2$,
+    if $\kappa$ initial Cohen reals were bounded by $y$ above a common
+    tail $N$, $\Delta$-system peeling isolates a countable subsequence
+    $q'_n$ modified at their own Cohen coordinates to force
+    $x_{\xi_n}(l) = n + 1$; extending Boolean ultralimits layer by layer
+    across the finite grid cut by the root $r$ produces a nonzero
+    condition below $T(\llbracket q'_n \rrbracket)$, contradicting
+    $T(\llbracket q'_n \rrbracket) \wedge y_l(m) = \mathbf{0}$ for all
+    $m$. For $i = 3$ at $\delta_3$ (resp.\ all $i$ at $\theta$), place
+    Cohen reals along successive rounds $\alpha < \delta_3$ (resp.\ rows
+    $\rho < \theta$); every name has countable support below some stage
+    and is escaped by all later coordinates.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Step 3: Simultaneous thinning and complete subalgebra
+recovery.}
+On $X = \mathcal{R}(\mathbb{B}^0)$, encode each $b \in \mathbb{B}^0$ as the
+constant binary real name $\operatorname{code}(b)$ (with $0$-value $b$ and
+$1$-value $\neg b$) and read back $\operatorname{read}(x) = x_0(0)$. Let
+$\mathcal{O}$ be the countable set of countable operations on $X$ given by
+complement ($\operatorname{neg}$), countable join ($\operatorname{join}$),
+coordinate projections $\operatorname{proj}_{n,k}(a) =
+\operatorname{code}((a_0)_n(k))$, and sequence packing
+$\operatorname{pack}(a) = \operatorname{flatten}^{-1}(n \mapsto
+\operatorname{read}(a_n))$. Any subset $Y \subseteq X$ containing
+$\operatorname{code}(\mathbf{0})$ and closed under $\mathcal{O}$ defines
+$\mathbb{A} = \{b \in \mathbb{B}^0 : \operatorname{code}(b) \in Y\}$, which
+is closed under complements and countable joins; because $\mathbb{B}^0$ is
+ccc, every arbitrary join in $\mathbb{B}^0$ equals a countable subjoin, so
+$\mathbb{A}$ is a \emph{complete subalgebra} of $\mathbb{B}^0$ (hence
+automatically ccc), and $\operatorname{proj}_{n,k}$ and
+$\operatorname{pack}$ ensure that $\mathcal{R}(\mathbb{A}) = Y$ literally.
+
+To thin $X$ to size $\le c$ while keeping $\mathcal{O}$-closure and
+exact witnesses for all four systems, call $\mathcal{B} \subseteq \pow{Y}$
+a \emph{$(b, d)$-cover} if $|\mathcal{B}| \le d$ and every subset of $Y$
+of size $< b$ lies inside some $A \in \mathcal{B}$, with \emph{$m$-block
+bounds} if for every $j < m$ and $A \in \mathcal{B}$, every subset of $A$
+of size $< \delta_j$ has a $\le_j^{\mathrm{bd}}$-bound in $A$.
+By a standard closing-off recursion of length $\delta$ (valid whenever
+$\delta^{\aleph_0} \le \delta$ and for each $j < m$, either $\delta_j =
+\delta$ or $\delta^{<\delta_j} \le \delta$), any seed of size $\le \delta$
+closes to an $\mathcal{O}$-closed $Z \subseteq Y$ of size $\le \delta$
+retaining $m$-block bounds on $\{A \cap Z : A \in \mathcal{B}\}$.
+Iterating this along a regular chain of length $\kappa$ ($b \le \kappa \le
+d \le \delta$) with a longer escape sequence of length $\theta' > \delta$
+adds one escaping element $x_\alpha$ and one auxiliary witness set
+$t_\alpha$ per step, yielding a $(b, d)$-cover $\mathcal{B}' = \{A \cap
+c_\alpha : A \in \mathcal{B}, \alpha < \kappa\}$.
+
+Start with $m = 4$, $Y_4 = X$, $\mathcal{B}_4 = \{X\}$, and induct downward
+from $i = 3$ to $i = 0$:
+\begin{enumerate}
+  \item \emph{Right cut ($d_i$):} keep the seed (initial seed, already
+    built witnesses for $j > i$, escape sequences for $j < i$, and the
+    length-$\delta_i$ escape sequence for $i$) and cut along a chain of
+    length $\kappa = d_i$ with stage bound $\delta_i$ and long escape
+    sequence of length $\theta_i > \delta_i$ ($\theta$ for $i = 3$,
+    $\mu_{i+1}$ for $i < 3$). This installs a length-$d_i$ escape sequence
+    for $i$ while keeping $(i+1)$-block bounds.
+  \item \emph{Left cut ($b_i$):} retain that length-$d_i$ escape sequence
+    and cut along a chain of length $\kappa = b_i$ with stage bound
+    $\mu_i$ and escape length $\delta_i > \mu_i$, keeping $i$-block bounds.
+    At each stage $\alpha < b_i$, since $|A \cap v_\alpha| \le \mu_i <
+    \delta_i$, $(i+1)$-block bounds add one $\le_i^{\mathrm{bd}}$-bound in
+    $A$ per block $A \in \mathcal{B}^{(1)}$ to a set $t_\alpha$ of size
+    $\le d_i$. The union $D_i = \bigcup_{\alpha < b_i} t_\alpha$ has size
+    $\le b_i \cdot d_i = d_i$ and bounds every subset of size $< b_i$;
+    meanwhile the chain's escaping elements form a length-$b_i$ escape
+    sequence for $i$. Widen the cover from $(b_i, d_i)$ to
+    $(b_{i-1}, d_{i-1})$ (using $b_{i-1} \le b_i$ and $d_i \le d_{i-1}$)
+    for the next step.
+\end{enumerate}
+After $i = 0$, close all retained witnesses together with $c$ pairwise
+distinct initial Cohen real names $(f_\xi)_{\xi < c}$ under $\mathcal{O}$
+in $\omega_1$ steps (which requires only $c^{\aleph_0} = c$, handling
+singular $\lambda$ as well). The resulting complete ccc subalgebra
+$\mathbb{A} \le \mathbb{B}^0$ satisfies $|\mathcal{R}(\mathbb{A})| \le c$
+with $c$ distinct reals (so $\cont = c$), and for each $i < 4$ the
+dominating family $D_i$ ($|D_i| \le d_i$) and escape sequences of lengths
+$b_i$ and $d_i$ force $\mathfrak{b}(R_i) = b_i$ and $\mathfrak{d}(R_i) =
+d_i$. Reflecting the forcing relation from countable transitive collapses
+to the positive cone of $\mathbb{A}$ completes the proof (and proves the
+stronger \emph{Universal Restriction Theorem}: one universal ccc complete
+Boolean algebra $\mathbb{B}$ contains, over any prescribed seed of size
+$\le c$, a complete subalgebra $\mathbb{A} \le \mathbb{B}$ realising any
+admissible target tuple with continuum $c \le \kappa$).
+\end{proof}
+
+\section{The 512-Model Cube in One Generic Extension}
+\label{sec:cichon-cube}
+
+The thinning mechanism of \cref{thm:cichon-maximum} does more than produce
+one model with all ten entries separated: by selecting, for each of the
+nine successive inequalities in \eqref{eq:cichon-linear-order}, whether to
+close the subalgebra tightly (forcing equality) or loosely (forcing strict
+inequality), we obtain an entire Boolean cube of $2^9 = 512$ intermediate
+models inside a \emph{single} generic extension.
+
+Let $e \subseteq \{0, 1, \dots, 8\}$ denote a \emph{strictness pattern}:
+$i \in e$ means that the $i$-th inequality in the ordered list
+\[
+  (\aleph_1,\; \addN,\; \covN,\; \frakb,\; \nonM,\; \covM,\; \frakd,\; \nonN,\; \cofN,\; \cont)
+\]
+is strict ($<$), and $i \notin e$ means equality ($=$). Order patterns by
+inclusion of their sets of strict gaps: $e \le f \iff e \subseteq f$.
+
+\begin{theorem}[The 512-model Cicho\'n cube]
+\label{thm:cichon-cube}
+Over a ground model $M$ of $\ZFC + \CH$, there exists a single ccc forcing
+poset $\mathbb{P}$ and a commutative diagram of complete subalgebras
+$(\mathbb{B}_e)_{e \subseteq \{0,\dots,8\}}$ of $\mathrm{ro}(\mathbb{P})$
+such that for every $\mathbb{P}$-generic filter $G$ over $M$, writing
+$M_e = M[G \cap \mathbb{B}_e]$:
+\begin{enumerate}
+  \item In $M_e$, the ten entries of Cicho\'n's diagram satisfy the exact
+    strictness pattern $e$ (the $i$-th inequality is strict if and only if
+    $i \in e$).
+  \item Model inclusion agrees \emph{exactly} with pattern inclusion:
+    \[
+      M_e \subseteq M_f \iff e \subseteq f.
+    \]
+  \item For every vertex $e$, there exists a real $a_e \in \omega^\omega \cap
+    M_e \setminus M$ that separates $e$ from every pattern not containing it:
+    $a_e \in M_f \iff e \subseteq f$.
+  \item Every strict refinement $e \subsetneq f$ admits a ccc quotient step
+    from any generic extension at $e$ to a generic extension at $f$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We establish the theorem in four steps, proving the stronger statement for
+any finite partial order $(I, \le)$ equipped with a target assignment
+$p : I \to \text{Targets}$ whose continuum coordinate is monotone
+($i \le j \implies p(i).c \le p(j).c$), and then specialising to the cube
+$I = \pow{\{0, \dots, 8\}}$.
+
+\medskip
+\noindent\textbf{Step 1: Simultaneous Avoidance Lemma and marked diagrams.}
+Let $\kappa = \max(\aleph_0, \max_{i \in I} p(i).c)$ and define supply
+cardinals recursively by $\operatorname{supply}(\kappa, 0) = \kappa$ and
+$\operatorname{supply}(\kappa, n+1) = \operatorname{supply}(\kappa, n)^+$.
+We claim that if $|I| = n$, $|D| \ge \operatorname{supply}(\kappa, n)$,
+and for every labelling $\ell : I \to D$ and $i \in I$ we are given a
+forbidden set $\operatorname{bad}(\ell, i) \subseteq D$ of size
+$\le \kappa$ depending only on $(\ell(j))_{j \neq i}$, then there exists
+$\ell : I \to D$ with $\ell(i) \notin \operatorname{bad}(\ell, i)$ for all
+$i \in I$. We induct on $n$: the case $n = 0$ is vacuous. For $n + 1$,
+reserve $D_0 \subseteq D$ of size $\rho = \operatorname{supply}(\kappa, n)
+< |D|$ for coordinates $1, \dots, n$, and fix a dummy element $a_0 \in D$.
+Since $|D_0^n| = \rho$ and each $\operatorname{bad}((a_0, x), 0)$ has size
+$\le \kappa \le \rho$, their union $U = \bigcup_{x \in D_0^n}
+\operatorname{bad}((a_0, x), 0)$ has size $\le \rho < |D|$. Pick
+$a \in D \setminus U$; by independence, $a \notin \operatorname{bad}((a, x),
+0)$ for every $x \in D_0^n$. Applying the inductive hypothesis to $D_0$
+with forbidden sets $\operatorname{bad}'(x, k) = \operatorname{bad}((a, x),
+k) \cap D_0$ produces $x \in D_0^n$ completing $\ell = (a, x)$.
+
+Now take a universal ccc complete Boolean algebra $\mathbb{B}$ from the
+Universal Restriction Theorem (\cref{thm:cichon-maximum}) for bound
+$\kappa$, equipped with pairwise distinct Cohen real names
+$(x_d)_{d \in D}$ ($\llbracket x_d = x_{d'} \rrbracket = \mathbf{0}$ for
+$d \neq d'$) where $|D| = \operatorname{supply}(\kappa, |I|)$. Form the
+well-founded poset $\operatorname{Lab}(I, D)$ of downward-labelled
+configurations $a = (i, \sigma)$ ($i \in I$, $\sigma : I_{\le i} \to D$),
+ordered by $(i, \sigma) \le (j, \tau) \iff i \le j \land \tau \restriction
+I_{\le i} = \sigma$. By well-founded recursion on $a = (i, \sigma)$, apply
+the Universal Restriction Theorem to choose a complete subalgebra
+$G(a) \le \mathbb{B}$ realising $p(i)$, with $|\mathcal{R}(G(a))| \le
+p(i).c \le \kappa$, and containing the seed $\{x_{\sigma(i)}\} \cup
+\bigcup_{b < a} \mathcal{R}(G(b))$ (size $\le p(i).c$ by monotonicity of
+$p.c$). For any $\mathbb{A} \le \mathbb{B}$ with $|\mathcal{R}(\mathbb{A})|
+\le \kappa$, put $\operatorname{possible}(\mathbb{A}) = \{d \in D :
+\exists y \in \mathcal{R}(\mathbb{A}),\; \llbracket x_d = y \rrbracket >
+\mathbf{0}\}$. For each fixed $y$, the values $\llbracket x_d = y
+\rrbracket$ are pairwise disjoint, so ccc gives at most countably many such
+$d$, whence $|\operatorname{possible}(\mathbb{A})| \le \kappa$. For any
+global labelling $\ell : I \to D$, put
+\[
+  \operatorname{bad}(\ell, i) = \bigcup_{j \in I :\, i \not\le j}
+    \operatorname{possible}\bigl(G(j, \ell \restriction I_{\le j})\bigr).
+\]
+Then $|\operatorname{bad}(\ell, i)| \le |I|\cdot \kappa = \kappa$, and
+whenever $i \not\le j$ we have $i \notin I_{\le j}$, so
+$\operatorname{bad}(\ell, i)$ is independent of $\ell(i)$. Simultaneous
+avoidance yields $\ell : I \to D$ such that $\mathbb{B}_i = G(i, \ell
+\restriction I_{\le i})$ and $z_i = x_{\ell(i)} \in \mathcal{R}(\mathbb{B}_i)$
+satisfy: $i \le j \implies \mathbb{B}_i \le \mathbb{B}_j$, and whenever
+$i \not\le j$, $\llbracket z_i = y \rrbracket = \mathbf{0}$ for every
+$y \in \mathcal{R}(\mathbb{B}_j)$.
+
+\medskip
+\noindent\textbf{Step 2: Prepared finite-aleph levels and countable
+collapse.}
+Define the prepared cardinal levels $\operatorname{level}(1) = \aleph_1$
+and $\operatorname{level}(n + 2) = \cont^{+(n+1)}$ (iterated cardinal
+successors of the ground continuum $\cont$). For each strictness pattern
+$e \subseteq \{0, \dots, 8\}$, let $r_e(0) = 1$ and $r_e(k+1) = r_e(k) +
+\mathbf{1}_{k \in e}$ (so $r_e(9) = 1 + |e|$, monotone in $e$), and define
+the target tuple $p_e$ with $b_i = \operatorname{level}(r_e(i+1))$,
+$d_i = \operatorname{level}(r_e(8-i))$, and $c = \max(\cont,
+\operatorname{level}(r_e(9)))$. Taking one universal algebra $\mathbb{B}$
+for this diagram (or for all countably many finite monotone finite-aleph
+diagrams at once), reflect the positive cone of $\mathbb{B}$, all complete
+subalgebras $\mathbb{B}_e$, and the separating names $z_e$ into a single
+countable transitive model $M_0$ (obtaining a ccc poset $P \in M_0$ with
+complete subposets $P_e$).
+
+\medskip
+\noindent\textbf{Step 3: Countably closed base change to $\CH$ and
+Easton's lemma.}
+Force over $M_0$ with the countably closed collapse
+$Q = \Col(\omega_1, \cont^{M_0})$, let $H$ be $Q$-generic over $M_0$, and
+set $M = M_0[H]$. Then $M$ has the same reals and $\omega_1$ as $M_0$,
+satisfies $\CH$, and every ccc poset of $M_0$ (in particular $P$ and every
+$P_e$) remains ccc in $M$. Now let $G$ be any $P$-generic filter over $M$,
+and put $G_e = G \cap P_e$, $N_e = M_0[G_e]$, and $M_e = M[G_e]$. By
+product commutativity, $M_e = M_0[H][G_e] = M_0[G_e][H] = N_e[H]$, where
+$H$ is $Q$-generic over $N_e$. Because $P_e$ is ccc and $Q$ is countably
+closed in $M_0$, \emph{Easton's lemma} implies that forcing with $Q$ over
+$N_e$ adds \emph{no new reals} and preserves $\omega_1$. Consequently:
+\begin{itemize}
+  \item $M_e$ and $N_e$ have identical reals (and $M$ and $M_0$ have
+    identical reals). Hence each separating real $a_e = z_e^{G_e} \in
+    \omega^\omega \cap N_e \setminus M_0$ lies in $\omega^\omega \cap M_e
+    \setminus M$ and satisfies $a_e \in M_f \iff a_e \in N_f \iff e
+    \subseteq f$. This forces exact model inclusion $M_e \subseteq M_f
+    \iff e \subseteq f$, proving (2) and (3).
+  \item If $e \neq \emptyset$, then $r_e(9) \ge 2$, so every non-$\aleph_1$
+    entry of $p_e$ in $N_e$ is strictly above $\cont^{M_0} = |Q|$ and shifts
+    in $M_e = N_e[H]$ to the exact consecutive finite aleph
+    $\aleph_{r_e(k)}$ (unaffected by $H$ since $H$ adds no new reals and
+    preserves $\omega_1$). If $e = \emptyset$, then $\cont^{N_\emptyset} =
+    \cont^{M_0}$ is collapsed by $H$ to $\aleph_1$, so $M_\emptyset \models
+    \CH$ and all ten entries equal $\aleph_1$. This proves (1).
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 4: CCC quotients.}
+Let $\mathbb{B}_e = \mathrm{ro}(P_e)^M \le \mathrm{ro}(P)^M$. Whenever
+$e \subsetneq f$, the inclusion $\mathbb{B}_e \hookrightarrow \mathbb{B}_f$
+is a complete embedding in $M$. For any $\mathbb{B}_e$-generic extension
+$M[G_e]$, the quotient algebra $\mathbb{B}_f / G_e \in M[G_e]$ is ccc in
+$M[G_e]$ (any uncountable antichain in $\mathbb{B}_f / G_e$ would yield an
+uncountable antichain in $\mathbb{B}_f$ inside $M$, since $\omega_1$ is
+preserved). Forcing with $\mathbb{B}_f / G_e$ over $M[G_e]$ produces a
+$\mathbb{B}_f$-generic extension of $M$ realising pattern $f$, proving (4).
+\end{proof}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  vnode/.style={
+    draw=accentteal,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\scriptsize,
+    minimum width=1.12cm,
+    minimum height=0.52cm,
+    inner sep=2pt
+  },
+  cnode/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\scriptsize,
+    align=center,
+    minimum width=2.55cm,
+    minimum height=0.88cm,
+    inner sep=3pt
+  }
+]
+  % Top: linear order with 9 gap slots
+  \node[font=\footnotesize\bfseries, text=accentteal] at (5.8, 3.65)
+    {Nine gap slots along the linear order (all $2^9 = 512$ strictness patterns in one extension)};
+  \node[vnode] (x0) at (0.0, 2.8) {$\aleph_1$};
+  \node[vnode] (x1) at (1.3, 2.8) {$\addN$};
+  \node[vnode] (x2) at (2.6, 2.8) {$\covN$};
+  \node[vnode] (x3) at (3.9, 2.8) {$\frakb$};
+  \node[vnode] (x4) at (5.2, 2.8) {$\nonM$};
+  \node[vnode] (x5) at (6.5, 2.8) {$\covM$};
+  \node[vnode] (x6) at (7.8, 2.8) {$\frakd$};
+  \node[vnode] (x7) at (9.1, 2.8) {$\nonN$};
+  \node[vnode] (x8) at (10.4, 2.8) {$\cofN$};
+  \node[vnode] (x9) at (11.7, 2.8) {$\cont$};
+
+  \foreach \a/\b/\lbl in {x0/x1/0, x1/x2/1, x2/x3/2, x3/x4/3, x4/x5/4, x5/x6/5, x6/x7/6, x7/x8/7, x8/x9/8} {
+    \draw[->, thick, accentteal] (\a) -- node[above=4pt, font=\tiny, fill=white, inner sep=0.6pt] {\lbl} (\b);
+  }
+
+  % Highlight the 5 topologically read cardinals
+  \draw[dashed, thick, amber, rounded corners=3pt] (3.25, 2.38) rectangle (7.15, 3.10);
+  \draw[dashed, thick, amber, rounded corners=3pt] (11.08, 2.38) rectangle (12.32, 3.10);
+  \node[font=\tiny\sffamily, text=amber] at (5.2, 2.15)
+    {four topological coordinates: \law{Hu}, \law{M}, \law{R}, \law{Me}};
+  \node[font=\tiny\sffamily, text=amber] at (11.7, 2.15) {$\neg$\law{BN}};
+
+  % Bottom: 4-corner comparison over L
+  \node[font=\footnotesize\bfseries, text=linknavy] at (5.8, 1.35)
+    {Independently toggling \law{R} ($\covM > \aleph_1$) and \law{M} ($\nonM > \aleph_1$) over $L$ (with $\frakb = \fraks = \frakt = \aleph_1$, $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, Souslin tree)};
+
+  \node[cnode] (cohen)  at (1.5, 0.3) {\textbf{Cohen} $\Add(\omega, \omega_2)$\\[-1pt]\law{R}: Yes \quad \law{M}: No};
+  \node[cnode] (fsrand) at (5.8, 0.3) {\textbf{FS Random} ($\omega_2$)\\[-1pt]\law{R}: Yes \quad \law{M}: Yes};
+  \node[cnode] (rand)   at (1.5, -0.85) {\textbf{Iterated Sacks} ($\omega_2$)\\[-1pt]\law{R}: No \quad \law{M}: No};
+  \node[cnode] (ralg)   at (5.8, -0.85) {\textbf{Random algebra} $\Random(\omega_2)$\\[-1pt]\law{R}: No \quad \law{M}: Yes};
+
+  \draw[<->, thick, linknavy] (cohen) -- (fsrand);
+  \draw[<->, thick, linknavy] (cohen) -- (rand);
+  \draw[<->, thick, linknavy] (fsrand) -- (ralg);
+  \draw[<->, thick, linknavy] (rand) -- (ralg);
+
+  \node[font=\scriptsize, align=left, text=linknavy] at (9.9, -0.25)
+    {Note: the Random algebra\\has $\covM = \aleph_1 < \nonM$,\\reversing the middle\\inequality $\nonM \le \covM$\\of the linear order above.};
+\end{tikzpicture}
+\caption{Top: the nine gap slots of the 512-model Cicho\'n cube
+(\cref{thm:cichon-cube}). Bottom: four classical constructions over $L$
+separating \law{R} and \law{M} independently while keeping six of the
+ten core laws false.}
+\label{fig:cichon-cube-corners}
+\end{figure}
+
+Notice how different the 512-model cube is from a mere list of
+512 existence proofs: the inclusion relations between intermediate models
+match the partial order of strictness patterns exactly, and moving from $e$
+to any $f \supseteq e$ is achieved by forcing with the ccc quotient
+$\mathbb{B}_f / (G \cap \mathbb{B}_e)$.
+
+\section{How Much Topology Does Cicho\'n's Diagram Determine?}
+\label{sec:cichon-vs-topology}
+
+Five of the thirteen exact topological laws depend only on whether the five
+cardinals
+\[
+  \frakb \le \nonM \le \covM \le \frakd \le \cont
+\]
+exceed $\aleph_1$. Testing this monotonicity chain in the ordering
+\eqref{eq:cichon-linear-order} produces just \textbf{six} possible truth
+strings (from all five above $\aleph_1$ down to all five equal to $\aleph_1$).
+\cref{tab:cichon-cube-comparison} compares the 512 vertices of the cube
+against the \NumExactProfiles\ exact topological profiles.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparing the 512 vertices of the Cicho\'n cube against the \NumExactProfiles\ exact topological profiles.}
+\label{tab:cichon-cube-comparison}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$(\frakb, \nonM, \covM, \frakd, \cont)$ above $\aleph_1$ & Cube vertices & Matching 101-profiles \\
+\midrule
+$(+, +, +, +, +)$ & 448 & 15 \\
+$(-, +, +, +, +)$ &  32 & 12 \\
+$(-, -, +, +, +)$ &  16 &  6 \\
+$(-, -, -, +, +)$ &   8 &  6 \\
+$(-, -, -, -, +)$ &   7 & 12 \\
+$(-, -, -, -, -)$ &   1 &  2 \\
+\midrule
+Total matching & 512 & 53 \\
+Profiles at no vertex & --- & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two sharp lessons emerge immediately from \cref{tab:cichon-cube-comparison}
+and \cref{fig:cichon-cube-corners}:
+\begin{enumerate}
+  \item \textbf{A fixed ordering hides independent topological worlds.}
+    In the cube, the linear order forces $\nonM \le \covM$, so $48$ of the
+    \NumExactProfiles\ exact profiles---precisely those with
+    $\covM = \aleph_1 < \nonM$ (cells $2$, $2\mathrm{B}$, $4$, $6$,
+    $6\mathrm{B}$, $9$, $11$, and $11\mathrm{P}$, such as the random algebra
+    $\Random(\omega_2)$, Laver forcing, and Mathias forcing)---appear at
+    \emph{no} vertex of the cube. By contrast, Cohen forcing and the
+    finite-support random iteration satisfy $\nonM \le \covM$ and do appear
+    at cube vertices. Comparing four constructions over $L$---Cohen, Random
+    algebra, finite-support Random iteration, and iterated Sacks---all four
+    share $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, a Souslin tree, and
+    $\frakb = \fraks = \frakt = \aleph_1$, yet realise all four combinations
+    of \law{R} ($\covM > \aleph_1$) and \law{M} ($\nonM > \aleph_1$).
+  \item \textbf{Fixing the entire diagram still leaves topology free.}
+    Under $\CH$, every single entry of Cicho\'n's diagram collapses to
+    $\aleph_1$, yet both signs of Souslin's hypothesis (\law{O}) remain
+    consistent. Stronger still, starting from \emph{any} vertex $M_e$ of
+    the cube, one can pass to either complete $\CH$ profile in at most two
+    strict Boolean forcing steps that add \emph{no new reals}:
+    \begin{itemize}
+      \item \emph{To $\CH$ with a Souslin tree (at most one step):} force
+        with $\Add(\omega_1, 1)$ (countable partial functions from
+        $\omega_1$ to $2$). Being countably closed, it adds no new reals
+        and preserves $\omega_1$; by the density argument of
+        \cref{prop:raise-power}, it forces $\Diam$, hence $\CH$ (collapsing
+        all ten entries of Cicho\'n's diagram to $\aleph_1$) and a normal
+        binary Souslin tree (\cref{thm:diamond-to-souslin}).
+      \item \emph{To $\CH$ with Souslin's hypothesis (at most two steps):}
+        first reach $\CH$ with a Souslin tree as above (unless already at
+        $\CH + \SH$), then force with Jensen's length-$\omega_2$
+        countable-support iteration of the simultaneous destroyer $R$
+        (\cref{thm:realise-special-five}(2)), which adds no new reals and
+        destroys every Souslin tree.
+    \end{itemize}
+    Alternating these two steps toggles whether every ccc linearly ordered
+    space is separable arbitrarily many finite times while leaving both the
+    reals and the entire Cicho\'n diagram completely frozen.
+\end{enumerate}
+
+In Part~\ref{part:universes}, we turn from Cicho\'n's diagram alone to the
+full set of \NumExactProfiles\ topological profiles and their
+twenty-seven-law extensions.

@@ -1,0 +1,111 @@
+\chapter*{Preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+A single question runs through modern general topology: when a statement
+resists proof in $\ZFC$, is it a missing trick or a property of the universe
+of sets in which we work? The product of $\aleph_1$ copies of the two-point
+discrete space is a compact Hausdorff space of weight $\aleph_1$ and
+cardinality $2^{\aleph_1}$. Even when we fix both cardinalities
+$2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, the question whether every sequence
+in $2^{\omega_1}$ admits a convergent subsequence cannot be settled in
+$\ZFC$: it holds under the Proper Forcing Axiom and fails in the iterated
+Sacks model over $L$. Give $\omega_1$ the cofinite topology, and ask whether
+it contains a nonconstant path: the answer depends not on the topology of a
+single space, but on whether $[0,1]$ can be partitioned into $\aleph_1$
+disjoint nonempty closed sets.
+
+The earlier volumes of \emph{Topology by Example} classify concrete
+topological spaces against curated lists of binary properties (Volumes~1--3)
+and cardinal invariants (Volume~4). This volume applies the same point of
+view one layer higher. The objects of study are models of $\ZFC$; the
+properties are universal topological theorems that $\ZFC$ leaves undecided;
+and a counterexample to an implication between two topological laws is a
+forcing universe in which the first law holds and the second fails.
+
+This book subsumes and replaces the earlier companion work \emph{Set Theory
+by Example}. It gathers the combinatorial $\ZFC$ core (van~Douwen's diagram,
+Cicho\'n's diagram, the $\Delta$-system lemma, $\Diam$-to-Souslin trees,
+Martin's axiom, Ketonen's $P$-point theorem, Luzin and Sierpi\'nski sets),
+the forcing machinery (countable transitive models, Boolean completions and
+diagrams, finite-support and proper countable-support iterations, supercompact
+cardinals, and Cicho\'n's maximum without large cardinals), the complete
+classification of all \NumExactProfiles\ exact profiles and both Pareto
+frontiers for the frontier laws, the profile--law matrix on the full
+27-law suite, and a broad synthesis of forcing-driven resolutions across five
+branches of general topology.
+
+\section*{Design of the Book}
+
+The presentation leads with concrete topology and $\ZFC$ implications before
+introducing forcing. Readers who want to know what different universes look
+like to a topologist can read Part~\ref{part:laws} straight through without
+constructing a single generic extension; readers interested in the forcing
+machinery itself can move to Part~\ref{part:forcing} and see how Boolean
+completions, hitting-family preservation, proper iterations, and Cicho\'n's
+maximum are built; Part~\ref{part:universes} closes the classifications of
+Part~\ref{part:laws}; and Part~\ref{part:applications} applies these tools
+to classical problems concerning compact Hausdorff spaces, topological groups,
+normality and Moore spaces, selection principles and pointwise function
+spaces, and $\beta\N\setminus\N$.
+
+The main text is written as pure, self-contained informal mathematics for a
+working mathematician or graduate student familiar with general topology and
+basic axiomatic set theory (ordinals, cardinals, transfinite recursion, and
+elementary Baire category). We keep formal verification details out of the
+mathematical prose so that every definition, theorem, and proof can be read
+on its own merits.
+
+\section*{A Note on Formal Verification}
+
+The definitions, equivalences, combinatorial theorems, forcing constructions,
+and topological applications presented as verified in this monograph are
+backed by machine-checked proofs in Lean~4. An important logical distinction
+applies throughout. Every forcing construction produces a countable transitive
+model of $\ZFC$ satisfying a closed first-order sentence expressing a set of
+set-theoretic hypotheses, while the topological deductions from those
+hypotheses are proved in the ambient universe of sets. Moreover, constructing
+countable transitive models of all of $\ZFC$ uses the strength of the ambient
+foundation (whereas working over finite fragments of $\ZFC$ follows by the
+Reflection Theorem in the usual way), and a handful of results explicitly
+marked in the text assume a supercompact cardinal. Exact statement mappings,
+the full scope of the verification certificates, and repository paths are
+collected in \cref{app:provenance}.
+
+\section*{Reading Guide}
+
+\begin{itemize}
+  \item \textbf{\Cref{ch:introduction}} opens with two motivating topological
+    puzzles, introduces universes as examples, states the five headline
+    results, and fixes standing conventions.
+  \item \textbf{Part~\ref{part:laws} (\cref{ch:exact-laws,ch:combinatorial-zfc,ch:topological-extremes,ch:further-laws})}
+    develops the exact laws (thirteen statements with exact set-theoretic
+    translations), the combinatorial $\ZFC$ core reducing $8{,}192$
+    truth-value assignments to \NumExactProfiles\ profiles, both Pareto
+    frontiers for the frontier laws (the exact laws together with \law{W},
+    \law{T}, and \law{K}), and the finer laws (fourteen statements without
+    known exact translations) together with the \NumFullBasis\ generating
+    $\ZFC$ implications on the full 27-law suite.
+  \item \textbf{Part~\ref{part:forcing} (\cref{ch:forcing-and-boolean,ch:finite-support,ch:proper-and-large-cardinals,ch:cichons-maximum})}
+    develops forcing over countable transitive models, Boolean completions and
+    factorisation diagrams, finite-support ccc and $\sigma$-centred iterations
+    with hitting-family preservation, proper forcing, countable-support
+    iterations, supercompact cardinals and $\PFA$, and Cicho\'n's maximum
+    together with its 512-model cube without large cardinals.
+  \item \textbf{Part~\ref{part:universes} (\cref{ch:realising-101,ch:last-eight-capture,ch:extremes-and-matrix,ch:twenty-seven-frontier})}
+    realises all \NumExactProfiles\ exact profiles (including the single
+    Boolean lottery forcing and the eight guided-capture universes), builds
+    the nine extremal models for the frontier laws, analyses the profile--law
+    matrix (\NumMatrixSettled\ of \NumMatrixTotal\ settled, \NumMatrixIndep\
+    fixed-profile independences), and surveys the \NumCompleteModels\ complete
+    models for the full suite together with the open frontier.
+  \item \textbf{Part~\ref{part:applications} (\cref{ch:compact-hausdorff,ch:topological-groups,ch:normality-moore-dowker,ch:selection-and-cp,ch:ultrafilters-and-beta-n})}
+    presents forcing resolutions across compact Hausdorff spaces, topological
+    groups and Malykhin's problem, normality, Moore spaces and Dowker filters,
+    selection principles and $C_p(X)$, and ultrafilters on $\N$ and $\omega_1$.
+  \item \textbf{Appendices~\ref{app:laws-and-axioms}--\ref{app:provenance}}
+    collect generated reference tables for all laws, principles, and
+    consistency regimes; the generating $\ZFC$ implications; all
+    \NumExactProfiles\ exact profiles; the profile--law matrix, complete
+    models for the full suite, and nine extremal universes; and the
+    open-problem index, metamathematical scope, and Lean~4 map.
+\end{itemize}

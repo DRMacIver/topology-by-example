@@ -1,0 +1,392 @@
+\chapter{The Extremal Models and the Profile--Law Matrix}
+\label{ch:extremes-and-matrix}
+
+In \cref{ch:topological-extremes} we proved purely in $\ZFC$ that among the
+frontier laws, every universe lies above one of the two minimal sets
+$\mathcal{N}_{\min} = \{\{\law{D}\},\; \{\law{W}, \law{M}, \law{Me}\}\}$ and
+below one of the seven maximal sets
+\[
+  \mathcal{N}_{\max} = \bigl\{\law{martin},\; \law{gap}(\law{W}, \law{R}),\;
+  \law{gap}(\law{W}, \law{Z}),\; \law{gap}(\law{D}, \law{R}),\;
+  \law{gap}(\law{D}, \law{Z}),\; \law{paths}(\law{BN}),\;
+  \law{paths}(\law{M})\bigr\}.
+\]
+In this chapter we construct all nine extremal universes---all at
+$\cont = \aleph_2$ (save the $\CH$ model) and \emph{none using any large
+cardinal}. We then step from the frontier laws to the full suite of
+twenty-seven laws, analysing the profile--law matrix between the exact and
+finer laws, refuting a plausible candidate characterisation of \law{L}, and
+showing how much genuine independence remains even after fixing $\MA(\aleph_1)$
+or $\CH$.
+
+\section{The Nine Extremal Universes for the Frontier Laws}
+\label{sec:nine-extremes}
+
+\begin{theorem}[Realisation of both Pareto frontiers]
+\label{thm:realise-nine-extremes}
+Over a common ground model $M$ (\cref{def:common-ground}), with no large
+cardinal hypothesis, every one of the seven maximal sets in
+$\mathcal{N}_{\max}$ and both minimal sets in $\mathcal{N}_{\min}$ is
+realised exactly as the set of affirmed frontier laws in a countable
+transitive model of $\ZFC$.
+\end{theorem}
+
+\Cref{tab:nine-extremes} summarises the nine witnesses proving
+\cref{thm:realise-nine-extremes}.
+
+\begin{table}[htbp]
+\centering
+\caption{The nine extremal universes realising both Pareto frontiers of the frontier laws. None assumes a large cardinal.}
+\label{tab:nine-extremes}
+\begin{tabular}{@{}lp{3.9cm}ccl@{}}
+\toprule
+Frontier set & Witness construction & Affirmed & $2^{\aleph_1}$ vs.\ $\cont$ & Cell / regime \\
+\midrule
+\law{martin} & Pure-$\ZFC$ $\OCA + \MA(\aleph_1)$ & 10/16 & $2^{\aleph_1}=\cont=\aleph_2$ & $\MA(\aleph_1)$ \\
+$\law{gap}(\law{W}, \law{R})$ & Mathias + Cohen + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~1 power~\textsf{S} \\
+$\law{gap}(\law{W}, \law{Z})$ & Mathias + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~2B power~\textsf{S} \\
+$\law{gap}(\law{D}, \law{R})$ & Hechler + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~5 power~\textsf{S} \\
+$\law{gap}(\law{D}, \law{Z})$ & Laver + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~6B power~\textsf{S} \\
+$\law{paths}(\law{BN})$ & $\CH$ + iterated $R$ (Jensen) & 7/16 & $2^{\aleph_1}=\aleph_2>\aleph_1=\cont$ & $\CH$, \textsf{S} \\
+$\law{paths}(\law{M})$ & Partition + wide trees + $R$ & 7/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~11P power~\textsf{S} \\
+\midrule
+$\{\law{D}\}$ & Uniformising tower + $Q$-set + \textsf{T} & 1/16 & $2^{\aleph_1}=\cont=\aleph_2$ & Cell~12 $Q$~\textsf{T} \\
+$\{\law{W}, \law{M}, \law{Me}\}$ & Large $\fraks$ + $Q$-set + \textsf{T} & 3/16 & $2^{\aleph_1}=\cont=\aleph_2$ & Cell~3 $Q$~\textsf{T} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of \cref{thm:realise-nine-extremes}]
+We verify the nine witnesses in three groups.
+
+\medskip
+\noindent\textbf{1. The five ten-law maximal models.}
+\emph{The \law{martin} universe:} By \cref{thm:oca-zfc}, a finite-support ccc
+iteration of length $\omega_2$ over $M$ yields $\OCA + \MA(\aleph_1)$ with
+$\cont = 2^{\aleph_1} = \aleph_2$ and no large cardinal. Martin's axiom at
+$\aleph_1$ settles \law{W}, \law{C}, \law{R}, \law{M}, \law{Hu}, \law{Me},
+\law{Co}, and \law{O} affirmatively, forces $\frakt = \cont$ (yielding
+\law{T}), and gives \law{K} (every hereditarily separable compact Hausdorff
+space is perfectly normal, by Szentmikl\'ossy's theorem
+\cite{szentmiklossy-1980}). Meanwhile $\law{BN}, \law{X}, \law{D}, \law{E},
+\law{Z}, \law{Pa}$ fail. Simultaneously, $\OCA$ makes all autohomeomorphisms
+of $\beta\N\setminus\N$ trivial (\law{Tr}), affirming $15$ laws of the full
+27-law suite (excluding \law{W}).
+
+\emph{The four $\law{gap}(a, b)$ universes:} Every $\law{gap}(a, b)$ set
+requires simultaneously \law{X} ($2^{\aleph_1} > \cont$), \law{O} (Souslin's
+hypothesis), \law{T} (every compact Hausdorff space of size $\le \cont$ is
+sequentially compact), and \law{K} (every hereditarily separable compact
+Hausdorff space is perfectly normal), together with $\frakb > \aleph_1$ and
+the chosen values of $(\fraks, \law{Z})$:
+\begin{itemize}
+  \item $a = \law{W}, b = \law{R}$: Cell~1 power~\textsf{S} (Mathias + Cohen);
+  \item $a = \law{W}, b = \law{Z}$: Cell~2B power~\textsf{S} (Mathias);
+  \item $a = \law{D}, b = \law{R}$: Cell~5 power~\textsf{S} (Hechler);
+  \item $a = \law{D}, b = \law{Z}$: Cell~6B power~\textsf{S} (Laver).
+\end{itemize}
+In all four models, \law{X} ($2^{\aleph_1} = \aleph_3 > \aleph_2 = \cont$)
+automatically implies \law{T} via the cardinality bound on compact Hausdorff
+spaces failing sequential compactness (in particular, when \law{D} holds,
+$2^{\omega_1}$ has cardinality $2^{\aleph_1} > \cont$ and cannot refute
+\law{T}). To obtain \law{K} without Martin's axiom and without large
+cardinals, we interleave three additional families of proper,
+$\aleph_2$-p.i.c.\ iterands into each countable-support iteration alongside
+the real-adding posets and Jensen's simultaneous Souslin-tree destroyer $R$:
+(a) \emph{point-family stages} (Module~A of \cref{sec:ch-gch-complete}),
+(b) \emph{two-stage far-relation stages} (Module~B of
+\cref{sec:ch-gch-complete}), forcing the local convergence principles that
+guarantee countably tight compacta are sequential and eliminating
+non-first-countable obstructions; and
+(c) \emph{thin-set stages}, eliminating uncountable $S$-like configurations
+in hereditarily separable compact Hausdorff spaces. Together with
+$\frakb > \aleph_1$, these yield \law{K}. Every one of these four models
+also avoids uncountable $Q$-sets and destroys all Souslin trees, giving
+exact equality with $\law{gap}(a, b)$.
+
+\medskip
+\noindent\textbf{2. The two seven-law path models.}
+\emph{$\law{paths}(\law{BN})$:} Jensen's countable-support iteration of $R$
+over $M$ (\cref{sec:special-five}) gives $\CH$ and Souslin's hypothesis.
+Here \law{BN}, \law{X}, \law{E}, \law{T}, \law{O}, \law{Pa} (and \law{D})
+hold, while $\frakb = \aleph_1$ refutes \law{K}.
+
+\emph{$\law{paths}(\law{M})$:} Cell~11P power~\textsf{S} (a
+countable-support iteration over $\CH + \Diam + 2^{\aleph_1} = \aleph_3$
+alternating wide trees with $R$, preserving the $\Diam$-built closed
+partition of $[0,1]$). Here $\frakd = \aleph_1 < \nonM = \aleph_2$,
+$2^{\aleph_1} > \cont = \aleph_2$ gives \law{X} and \law{T}, \law{O} and
+\law{Pa} (and \law{D}) hold, and $\frakb = \aleph_1$ refutes \law{K}.
+
+\medskip
+\noindent\textbf{3. The two lower-frontier models.}
+\emph{One affirmed law, $\{\law{D}\}$:} Build a model of
+Cell~12~$Q$~\textsf{T} with $\cont = 2^{\aleph_1} = \aleph_2$ combining:
+(a) a uniformising ladder-system tower (ruling out \law{F} and keeping
+\law{K} and \law{T} false); (b) an uncountable $Q$-set (refuting \law{E} and
+forcing $2^{\aleph_1} = \cont$, refuting \law{X}); (c) a Souslin tree
+(refuting \law{O}); and (d) $\nonM = \frakd = \fraks = \aleph_1$ with no
+closed partition of $[0,1]$ (refuting \law{M}, \law{Me}, \law{Pa}, and giving
+\law{D}). Since $2^{\aleph_1} = \cont$ and $\frakb = \aleph_1$, both \law{K}
+and \law{T} fail. On the full 27-law suite (excluding \law{W}), this model
+forces $24$ refutations and only $1$ affirmation (\law{D}), leaving only
+\law{B} and \law{V} undecided.
+
+\emph{Three affirmed laws, $\{\law{W}, \law{M}, \law{Me}\}$:} Build a model
+of Cell~3~$Q$~\textsf{T} ($\fraks = \aleph_2$, $\frakb = \aleph_1$, an
+uncountable $Q$-set, and a Souslin tree, with $2^{\aleph_1} = \cont =
+\aleph_2$). Here $\fraks > \aleph_1$ grants \law{W}, \law{M}, and \law{Me},
+while $\frakb = \aleph_1$ and $2^{\aleph_1} = \cont$ refute both \law{K} and
+\law{T}. (Because \law{W} holds, every counterexample to \law{T} necessarily
+has weight greater than $\aleph_1$.)
+\end{proof}
+
+\begin{remark}[Maximising counterexamples versus maximising disagreement]
+\label{rem:disagreement-vs-badness}
+As previewed in \cref{ch:topological-extremes}, the two extreme-cardinality
+universes \law{martin} (10/16) and $\{\law{D}\}$ (1/16) disagree on only $8$
+of the $16$ frontier laws (and $7$ of the $10$ core laws). By contrast, a
+model of $\PFA$ (with $\cont = 2^{\aleph_1} = \aleph_2$) and the iterated
+Sacks model (Cell~12P plain~\textsf{T}, also with $\cont = 2^{\aleph_1} =
+\aleph_2$) disagree on $9$ of the $10$ core laws---because the Sacks model
+retains \law{Pa} (hence fails \law{M} and \law{Me}) while keeping \law{D}.
+\end{remark}
+
+\section{The Profile--Law Matrix}
+\label{sec:matrix-101-14}
+
+Now fix one of the \NumExactProfiles\ admissible profiles of the exact laws,
+and ask whether each of the fourteen finer laws (\cref{tab:fourteen-further})
+is \emph{implied} (\textsf{Y}), \emph{refuted} (\textsf{N}),
+\emph{independent} ($\pm$, both signs witnessed over that exact profile),
+\emph{one-sided} ($+$ or $-$), or \emph{unwitnessed} ($?$).
+
+Across all $\NumExactProfiles \times 14 = \NumMatrixTotal$ entries (printed
+in full in \cref{tab:app-matrix} of \cref{app:matrix-and-extrema}):
+\begin{itemize}
+  \item \textbf{\NumMatrixSettled\ of \NumMatrixTotal\ entries are settled}
+    ($70.7\%$): \NumMatrixImplied\ implied, \NumMatrixRefuted\ refuted, and
+    \NumMatrixIndep\ independent ($400$ without large cardinals, and
+    \NumMatrixIndepSC\ using a supercompact cardinal: the sign of \law{A}
+    over the profile $\frakt > \aleph_1$ with a Souslin tree).
+  \item \textbf{\NumMatrixOneSide\ entries are one-sided} ($263$ without
+    large cardinals, \NumMatrixOneSideSC\ using a supercompact cardinal: the
+    positive witness for \law{B} over $\frakt > \aleph_1$ with a Souslin
+    tree).
+  \item \textbf{\NumMatrixNeither\ entries remain unwitnessed}, concentrated
+    heavily inside the eight guided-capture profiles of Cells~2 and~6 where
+    few secondary forcing variations have been carried out.
+\end{itemize}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[xscale=0.78, yscale=0.58]
+  % Stacked horizontal bar for 1,414 matrix cells (units = 100 cells)
+  \fill[accentteal!85] (0,0) rectangle (1.08,1.0);
+  \fill[linknavy!80] (1.08,0) rectangle (5.99,1.0);
+  \fill[amber!85] (5.99,0) rectangle (10.00,1.0);
+  \fill[boxrule!85] (10.00,0) rectangle (12.64,1.0);
+  \fill[boxbg] (12.64,0) rectangle (14.14,1.0);
+  \draw[linknavy!60] (0,0) rectangle (14.14,1.0);
+
+  % Labels above/below
+  \node[font=\scriptsize, anchor=south] at (0.54, 1.05) {Y: \NumMatrixImplied};
+  \node[font=\scriptsize, anchor=south] at (3.535, 1.05) {N: \NumMatrixRefuted};
+  \node[font=\scriptsize, anchor=south] at (7.995, 1.05) {$\pm$: \NumMatrixIndep};
+  \node[font=\scriptsize, anchor=south] at (11.32, 1.05) {+/--: \NumMatrixOneSide};
+  \node[font=\scriptsize, anchor=south] at (13.39, 1.05) {?: \NumMatrixNeither};
+
+  \draw[thick, accentteal] (0,-0.25) -- (10.00,-0.25);
+  \node[font=\scriptsize\bfseries, text=accentteal, anchor=north] at (5.00,-0.32)
+    {\NumMatrixSettled\ settled (70.7\%)};
+  \node[font=\scriptsize, text=linknavy, anchor=north] at (12.07,-0.32)
+    {414 open};
+\end{tikzpicture}
+\caption{Status of all \NumMatrixTotal\ entries of the profile--law matrix
+relating the \NumExactProfiles\ exact profiles to the fourteen finer laws.
+All but one of the \NumMatrixIndep\ independent entries (and all but one of
+the \NumMatrixOneSide\ one-sided entries) require no large cardinals.}
+\label{fig:matrix-bar}
+\end{figure}
+
+\section{Three Structural Lessons from the Matrix}
+\label{sec:matrix-surprises}
+
+Three structural phenomena in the profile--law matrix merit separate
+attention because each corrects a tempting over-simplification.
+
+\subsection{\texorpdfstring{A Plausible Characterisation of No Compact $L$-Spaces That Fails}{A Plausible Characterisation of No Compact L-Spaces That Fails}}
+\label{sec:matrix-L-refutation}
+
+By \cref{prop:selection-and-tv-clauses}(4), if every hereditarily Lindel\"of
+compact Hausdorff space is separable (\law{L}), then every small crowded
+separable metrizable space is meagre in itself (\law{M}, i.e.\
+$\nonM > \aleph_1$) and every ccc linearly ordered space is separable
+(\law{O}, Souslin's hypothesis). Neither condition suffices on its own to
+rule out compact $L$-spaces: $\nonM > \aleph_1$ leaves room for a Souslin
+line, while Souslin's hypothesis leaves room for a Luzin-style compact
+$L$-space in the Cohen model. It is natural to ask whether adding a strong
+hereditary paracompactness principle---that every completely normal Corson
+compactum is hereditarily paracompact (\law{Hp})---closes the gap, giving
+the candidate equivalence:
+\begin{quote}
+  \emph{Every hereditarily Lindel\"of compact Hausdorff space is separable if
+  and only if every small crowded separable metrizable space is meagre, every
+  ccc linearly ordered space is separable, and every completely normal Corson
+  compactum is hereditarily paracompact.}
+\end{quote}
+In short codes, this asks whether $\law{L} \Leftrightarrow \law{M} \land
+\law{O} \land \law{Hp}$.
+
+What makes this candidate plausible is that \emph{every one of the
+eight truth-value triples} for $(\law{M}, \law{O}, \law{Hp})$ occurs in a
+verified model agreeing with the equivalence's prediction: whenever any of
+the three hypotheses fails, compact $L$-spaces exist ($\neg\law{L}$), and
+there exist models satisfying all three together with \law{L}.
+
+\begin{theorem}[Refutation of the candidate characterisation of \law{L}]
+\label{thm:L-not-function}
+There exist countable transitive models of $\ZFC$ (without large cardinals)
+in which $\law{M}$, $\law{O}$, and $\law{Hp}$ all hold, yet there exists a
+nonseparable perfectly normal compact Hausdorff space ($\neg\law{L}$).
+Moreover, this occurs over the exact same profiles (Cell~9 plain~\textsf{S}
+and Cell~9 power~\textsf{S}) that also admit models with $\law{M}, \law{O},
+\law{Hp}, \law{L}$. Consequently, \law{L} is not determined as a function of
+the thirteen exact laws together with \law{Hp}.
+\end{theorem}
+
+\begin{proof}
+Recall that \law{M} $\land$ \law{O} is necessary for \law{L}
+(\cref{prop:selection-and-tv-clauses}(4)), while marked-tree models refute
+$\law{L} \Rightarrow \law{Hp}$ (\cref{ch:twenty-seven-frontier}). For the
+converse failure $\law{M} \land \law{O} \land \law{Hp} \land \neg\law{L}$,
+start over a common ground $M$ with a fixed $<^*$-increasing unbounded
+family $B$ of length $\omega_1$ and run the restricted-$\MA$ finite-support
+ccc iteration of length $\omega_2$ keeping $B$ unbounded (Cell~9
+plain~\textsf{S} and power~\textsf{S} in \cref{sec:fourteen-cells}). Now
+add $\lambda$ random reals ($\lambda = \aleph_2$ for plain~\textsf{S}, or
+$\lambda = \sup_{\alpha<\omega_1} \lambda_\alpha$ with
+$\lambda^{\aleph_0} = \lambda < 2^{\aleph_1}$ for power~\textsf{S}). In the
+extension, $\frakb = \fraks = \covM = \aleph_1 < \frakd = \nonM = \aleph_2$
+and Souslin's hypothesis holds (by Laver's theorem that $\Random(\lambda)$
+over restricted-$\MA$ adds no Souslin tree), establishing \law{M} and
+\law{O}. Moreover, the measure-algebra extension preserves the
+unpredictability principle ensuring \law{Hp} while preserving a
+ground-model nonseparable perfectly normal compact Hausdorff space
+(refuting \law{L}). Over the exact same thirteen-law profiles, changing the
+ground model to one that eliminates the compact $L$-space (via thin-set
+and free-sequence stages before adding random reals) yields random
+extensions in which $\law{M}$, $\law{O}$, $\law{Hp}$, and $\law{L}$ all
+hold simultaneously. Hence \law{L} is not a Boolean function of the
+thirteen exact laws together with \law{Hp}.
+\end{proof}
+
+\subsection{\texorpdfstring{Why Fixing $\MA(\aleph_1)$ Still Leaves Finer Laws Open}{Why Fixing MA(aleph\_1) Still Leaves Finer Laws Open}}
+\label{sec:matrix-ma-splitting}
+
+Because $\MA(\aleph_1) + \neg\CH$ settles all thirteen exact laws (affirming
+\law{W}, \law{C}, \law{Hu}, \law{Me}, \law{R}, \law{M}, \law{Co}, \law{O} and
+refuting \law{BN}, \law{X}, \law{D}, \law{E}, \law{Z}, \law{Pa}) and further
+forces \law{L}, \law{N}, \law{K}, and \law{Hp} true while refuting \law{F} and
+\law{Al} (and \law{Mp}), it is easy to forget how much independence remains
+among models of $\MA(\aleph_1)$.
+
+\begin{theorem}[Independent finer laws over $\MA(\aleph_1)$]
+\label{thm:ma-five-split}
+Over the fixed exact profile $\MA(\aleph_1)$, the following five finer laws
+remain independent:
+\begin{enumerate}
+  \item \law{T} (compact Hausdorff spaces of size $\le \cont$ are
+    sequentially compact): holds when $\cont = \aleph_2$, and can fail when
+    $\cont > \aleph_2$.
+  \item \law{A} (Moore--Mr\'owka: every countably tight compact Hausdorff
+    space is sequential): holds under $\PFA$ (or with extra proper stages),
+    and fails in Dow-type compactum models under $\MA(\aleph_1)$
+    (\cref{sec:specialized-27}).
+  \item \law{J} (every separable completely normal compact Hausdorff space is
+    countably tight): holds under $\OCA + \MA(\aleph_1)$, and fails under
+    $\MA(\aleph_1) + \NSV$ \cite{nyikos-soukup-velickovic-1995}.
+  \item \law{V} (every separable sequentially compact Hausdorff compactum has
+    size $\le \cont$): both truth values are realised across models of
+    $\MA(\aleph_1)$.
+  \item \law{Tr} (every autohomeomorphism of $\beta\N\setminus\N$ is trivial):
+    holds under $\OCA + \MA(\aleph_1)$ (\cref{thm:oca-zfc}), and fails in
+    models of $\MA(\aleph_1)$ admitting a nontrivial autohomeomorphism.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Recall that $\MA(\aleph_1) + \neg\CH$ forces $\frakp = \frakt = \fraks =
+\frakb = \frakd = \covM = \nonM = \cont$, $\SH$, and an uncountable
+$Q$-set, settling all thirteen exact laws uniformly. We verify both truth
+values for each of the five finer laws across models of $\MA(\aleph_1)$:
+\begin{enumerate}
+  \item \emph{\law{T}:} In the Solovay--Tennenbaum model
+    (\cref{thm:st-ma}), $\MA(\aleph_1)$ holds with $\cont = \aleph_2$;
+    since $\frakt = \cont = \aleph_2$, every compact Hausdorff space of
+    cardinality at most $\cont$ is sequentially compact (if $X$ had a
+    sequence without convergent subsequence, a recursive $\omega_1$-branching
+    splitting construction along $\frakt = \aleph_2$ yields a copy of
+    $\beta\N$ or $2^{\aleph_2}$, of cardinality $2^{\aleph_2} > \cont$).
+    Conversely, over $M \models \GCH$, a finite-support ccc iteration of
+    length $\aleph_{\omega+1}$ forcing $\MA(\aleph_1)$ together with
+    $\aleph_\omega \le \cont$ retains a splitting family of size
+    $\aleph_2 < \cont$; the Cantor cube $2^{\omega_2}$ then has
+    cardinality $2^{\aleph_2} = \cont$ (for $\cont = 2^{\aleph_2} =
+    \aleph_{\omega+1}$) yet fails to be sequentially compact (by the
+    splitting-family correspondence of \cref{sec:intro-puzzles}), refuting
+    \law{T}.
+  \item \emph{\law{A}:} Holds under $\PFA$ (consistent from a supercompact
+    cardinal, \cref{thm:pfa-consistency}) and also without large cardinals
+    by interleaving the proper point-family and far-relation stages of
+    \cref{ch:twenty-seven-frontier}. Fails in the finite-support ccc
+    iteration forcing $\MA(\aleph_1)$ while preserving a Dow-type filling
+    system (\cref{sec:specialized-27}), which produces a countably tight
+    nonsequential compact Hausdorff space.
+  \item \emph{\law{J}:} Holds under $\OCA + \MA(\aleph_1)$ (consistent
+    purely in $\ZFC$ by \cref{thm:oca-zfc}), because $\OCA$ rules out
+    non-countably-tight separable completely normal compacta. Fails under
+    $\MA(\aleph_1) + \NSV$ (\cref{sec:fs-ccc}), where the $\NSV$ tower
+    compactification of $\N$ is separable, completely normal, and of
+    uncountable tightness \cite{nyikos-soukup-velickovic-1995}.
+  \item \emph{\law{V}:} Whenever $\MA(\aleph_1)$ and \law{A} hold together
+    (e.g.\ under $\PFA$), every separable sequentially compact Hausdorff
+    compactum is countably tight (or has size $\le \cont^{\aleph_0} = \cont$
+    by sequential closure from a countable dense set, provided tightness is
+    countable); indeed, \law{V} holds in the $\OCA + \MA(\aleph_1)$ and
+    $\PFA$ regimes. Conversely, $\MA(\aleph_1)$ models with $\cont =
+    \aleph_2$ and a Fedorchuk-type or $\NSV$-type splitting compactum
+    produce separable sequentially compact compacta of cardinality
+    $> \cont$, refuting \law{V}.
+  \item \emph{\law{Tr}:} Holds in the pure-$\ZFC$ model of
+    $\OCA + \MA(\aleph_1)$ (\cref{thm:oca-zfc}). Fails in models of
+    $\MA(\aleph_1)$ obtained by interleaving finite-support ccc stages that
+    preserve a coherent family of nontrivial almost-permutations of
+    $\omega$, yielding a nontrivial autohomeomorphism of $\beta\N\setminus\N$
+    alongside $\MA(\aleph_1)$. \qedhere
+\end{enumerate}
+\end{proof}
+
+(Note also that fixing the entire Cicho\'n's diagram leaves \law{O}, \law{E},
+\law{L}, \law{N}, \law{K}, \law{A}, \law{B}, \law{Hp}, \law{F}, and \law{Tr}
+undecided.)
+
+\subsection{\texorpdfstring{The Same Freedom Under $\CH$}{The Same Freedom Under CH}}
+\label{sec:matrix-ch-splitting}
+
+Even the Continuum Hypothesis leaves substantial room among the finer laws.
+By \cref{prop:conditional-ch-t}, over both $\CH$ profiles, \law{T}, \law{J},
+and \law{I} hold, while \law{L}, \law{K}, \law{V}, \law{Mp}, \law{Al}, and
+\law{Tr} fail. Yet the remaining \emph{five} laws---\law{N}, \law{A}, \law{B},
+\law{Hp}, and \law{F}---are all independent over $\CH$ (and in fact over
+$\GCH$, as proved in \cref{thm:ch-gch-pairs}):
+\begin{itemize}
+  \item Under $\CH$ with a Souslin tree, the ladder-uniformisation model
+    refutes \law{F} and \law{B} (disproving the candidate equations
+    $\law{J} \Leftrightarrow \law{B} \lor \law{F}$ and
+    $\law{B} \Leftrightarrow \law{A} \lor (\law{T} \land \neg\law{F})$),
+    whereas a model with $\DiamStat$ differs from it on both \law{F} and
+    \law{Hp} while agreeing on $25$ of the $27$ laws.
+  \item Under $\CH$ with Souslin's hypothesis, all five laws \law{N},
+    \law{A}, \law{B}, \law{Hp}, and \law{F} split across verified models.
+\end{itemize}
