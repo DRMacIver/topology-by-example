@@ -49,9 +49,13 @@ variable [TopologicalSpace X] {j : X → Z} {s : X → I → ℕ → Z}
 
 /-- A subspace refined using external sequences converging to its points. -/
 structure Trace (j : X → Z) (s : X → I → ℕ → Z) : Prop where
+  /-- Distinct points of the refined space have distinct images. -/
   injective : Injective j
+  /-- The sequences lie outside the image. -/
   away : ∀ x i n, s x i n ∉ range j
+  /-- Each sequence converges to the point to which it is assigned. -/
   tend : ∀ x i, Tendsto (s x i) atTop (𝓝 (j x))
+  /-- The open sets are those of the refined topology. -/
   opens : ∀ U, IsOpen U ↔ ∀ x ∈ U, ∃ O, IsOpen O ∧ Tails (s x) O ∧ j ⁻¹' O ⊆ U
 
 namespace Trace

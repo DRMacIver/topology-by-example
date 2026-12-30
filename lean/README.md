@@ -6053,6 +6053,29 @@ products and an extension by ordered pairs.
   layers. `Spaces/OrderedCantorPairs` defines the homogeneous layer and collects
   the properties of both spaces.
 
+### Refinements by external sequences
+
+The modules of `Theorems/SequenceApex/` refine the topology of a subspace by
+sequences in its complement and study self-maps of connected spaces.
+
+- `Basic` defines the refinement, in which a neighbourhood of a point contains
+  the trace of an open set around tails of the sequences assigned to it, and
+  describes closures.
+- `Bases` and `Category` treat countable π-weight and the Baire property of
+  refined dense subspaces, and `Closure` treats countable tightness and the
+  Pytkeev property.
+- `Separation` proves that refinements in Hausdorff spaces are sequentially
+  discrete and gives a condition for complete regularity. `Fan` proves that
+  countable fan tightness makes the refinement discrete if the ambient space
+  is also first countable.
+- `Small` treats continuous self-maps that move points to fewer than continuum
+  many values, and `Collapse` classifies them on connected spaces with a
+  totally separated puncture.
+- `Choice` chooses distinct labels by recursion of length at most the
+  continuum, reserving a second label at each stage. `Projection` shows that
+  dense Gδ sets in certain products have large projections from every nonempty
+  open set.
+
 ### Sequences and compact covers
 
 - `Operators/OpenExtensionAlpha` and `ClosedExtensionAlpha` compare

@@ -1,5 +1,5 @@
 ---
-name: 'Partial collapses at a dispersion point'
+name: 'Continuous self-maps of a connected Tychonoff space with a totally separated puncture that move points to fewer than $\mathfrak c$ values are constant or collapse part of the space to the puncture'
 kind: general
 concerns:
   properties: [has-dispersion-point, totally-separated, fixed-point-property, completely-regular, t2]
@@ -8,24 +8,29 @@ lean: TopologyByExample.SequenceApex.Small.classification
 ---
 ## Statement
 
-Let $X$ be a connected Tychonoff space with a point $p$ such that
+Let $X$ be a [connected](../properties/connected.md),
+[completely regular](../properties/completely-regular.md)
+[Hausdorff](../properties/t2.md) space with a point $p$ such that
 $X\setminus\{p\}$ is [totally separated](../properties/totally-separated.md).
-Suppose $f\colon X\to X$ maps the points it moves to fewer than
-$\mathfrak c$ distinct values. Then $f$ is continuous if and only if
-it is constant or has the following form for a clopen subset $U$
-of $X\setminus\{p\}$.
+Let $f\colon X\to X$ be a map with
+$$
+|f[\{x\in X:f(x)\ne x\}]|<\mathfrak c.
+$$
+Then $f$ is continuous if and only if it is constant or there is a clopen
+subset $U$ of $X\setminus\{p\}$ with
 $$
 f(x)=\begin{cases}x&x\in U,\\p&x\notin U.\end{cases}
 $$
 
 ## Proof
 
-Such a partial collapse is continuous. In the punctured space the
+A map of the displayed form is continuous. In the punctured space the
 two defining pieces are clopen, and every neighbourhood of $p$
 maps into itself. Its range $U\cup\{p\}$ is connected and closed.
 
 Conversely let $f$ be continuous and nonconstant. Its connected
-range must contain $p$. The [retraction criterion](small-moved-image-retraction.md)
+range must contain $p$, since connected subsets of the totally separated
+space $X\setminus\{p\}$ have at most one point. The [retraction criterion](small-moved-image-retraction.md)
 then gives $f(p)=p$.
 
 Each closed set $C=U\cup\{p\}$ as above satisfies $f[C]\subseteq C$.

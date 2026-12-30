@@ -1,5 +1,5 @@
 ---
-name: 'Countable fan tightness forces a discrete refinement'
+name: 'Refinements by external sequences inside a first countable Hausdorff space are discrete if they have countable fan tightness'
 kind: general
 concerns:
   properties: [countable-fan-tightness, discrete, first-countable, t2]
@@ -8,11 +8,11 @@ lean: TopologyByExample.SequenceApex.Trace.discrete
 ---
 ## Statement
 
-Let $X\subseteq Z$ where $Z$ is [first countable](../properties/first-countable.md)
-and [Hausdorff](../properties/t2.md). If the
-[refinement by external sequences](external-sequences-closure.md)
+Let $X$ be a subset of a [first countable](../properties/first-countable.md)
+[Hausdorff](../properties/t2.md) space $Z$. If a
+[refinement of $X$ by external sequences](external-sequences-closure.md)
 has [countable fan tightness](../properties/countable-fan-tightness.md),
-it is [discrete](../properties/discrete.md).
+then it is [discrete](../properties/discrete.md).
 
 ## Proof
 

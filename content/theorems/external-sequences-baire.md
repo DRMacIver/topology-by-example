@@ -1,5 +1,5 @@
 ---
-name: 'Testing the Baire property before refinement'
+name: 'A dense subspace refined by external sequences is a Baire space exactly when its trace on every countable intersection of dense open sets is dense'
 kind: general
 concerns:
   properties: [baire]
@@ -8,9 +8,10 @@ lean: TopologyByExample.SequenceApex.Trace.baire_iff
 ---
 ## Statement
 
-Suppose $X$ is dense in $Z$, with at least one external sequence
-assigned to each point. The [refinement](external-sequences-closure.md)
-of $X$ is [Baire](../properties/baire.md) if and only if
+Let $X$ be a dense subset of a space $Z$, and let $X^*$ be the
+[refinement of $X$ by external sequences](external-sequences-closure.md)
+$s_{x,i}$ for $x\in X$ and $i\in I$, where $I\ne\varnothing$. Then $X^*$ is
+a [Baire space](../properties/baire.md) if and only if
 $X\cap\bigcap_n V_n$ is dense in $Z$ for every sequence of dense
 open subsets $V_n$ of $Z$.
 

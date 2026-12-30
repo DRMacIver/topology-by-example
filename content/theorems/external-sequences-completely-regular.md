@@ -1,5 +1,5 @@
 ---
-name: 'Complete regularity from normal punctures'
+name: 'Refinements by finitely many external sequences at each point are completely regular if the ambient space is Hausdorff and its punctures are normal'
 kind: general
 concerns:
   properties: [completely-regular, t2, normal]
@@ -8,16 +8,17 @@ lean: TopologyByExample.SequenceApex.Trace.completely_regular
 ---
 ## Statement
 
-Let $X\subseteq Z$ with $Z$ [Hausdorff](../properties/t2.md).
-Suppose $Z\setminus\{x\}$ is [normal](../properties/normal.md)
-for every $x\in X$. Assign finitely many external sequences to each
-point. Then the [refined space](external-sequences-closure.md)
-is [completely regular](../properties/completely-regular.md).
+Let $X$ be a subset of a [Hausdorff](../properties/t2.md) space $Z$ such
+that $Z\setminus\{x\}$ is [normal](../properties/normal.md) for every
+$x\in X$. If the index set $I$ is finite, then every
+[refinement of $X$ by external sequences](external-sequences-closure.md)
+$s_{x,i}$ for $x\in X$ and $i\in I$ is
+[completely regular](../properties/completely-regular.md).
 
 ## Proof
 
 For a basic neighbourhood $\{x\}\cup(X\cap O)$, choose a tail of
-each sequence at $x$ contained in $O$. In the punctured space the
+each sequence at $x$ contained in $O$. In the punctured space $Z\setminus\{x\}$ the
 union $F$ of these tails is closed. Indeed each tail together with
 $x$ is compact in $Z$, and the union is finite.
 

@@ -1,5 +1,5 @@
 ---
-name: 'A small image of the moved points forces a retraction'
+name: 'A continuous self-map of a connected Tychonoff space is a retraction if it moves points to fewer than $\mathfrak c$ values'
 kind: general
 concerns:
   properties: [connected, completely-regular, t2, fixed-point-property]
@@ -8,8 +8,10 @@ lean: TopologyByExample.SequenceApex.Small.idempotent
 ---
 ## Statement
 
-Let $X$ be a [connected](../properties/connected.md) Tychonoff space
-and $f\colon X\to X$ continuous. Suppose
+Let $X$ be a [connected](../properties/connected.md),
+[completely regular](../properties/completely-regular.md)
+[Hausdorff](../properties/t2.md) space
+and let $f\colon X\to X$ be continuous. Suppose
 $$
 |f[\{x\in X:f(x)\ne x\}]|<\mathfrak c.
 $$

@@ -9445,6 +9445,11 @@ public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
 public import TopologyByExample.Theorems.SequenceApex.Choice
 public import TopologyByExample.Theorems.SequenceApex.Projection
+public import TopologyByExample.Theorems.SequenceApex.Category
+public import TopologyByExample.Theorems.SequenceApex.Closure
+public import TopologyByExample.Theorems.SequenceApex.Collapse
+public import TopologyByExample.Theorems.SequenceApex.Fan
+public import TopologyByExample.Theorems.SequenceApex.Separation
 public import TopologyByExample.Theorems.SequenceClosed
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialFamilies.Principle

@@ -1,5 +1,5 @@
 ---
-name: 'Countable π-bases pass to dense refinements by external sequences'
+name: 'Refinements of dense subspaces by external sequences preserve countable π-weight'
 kind: general
 concerns:
   properties: [countable-pi-weight]
@@ -8,11 +8,11 @@ lean: TopologyByExample.SequenceApex.Trace.pi
 ---
 ## Statement
 
-Let $X$ be dense in a space $Z$ of
-[countable π-weight](../properties/countable-pi-weight.md).
-Assign a nonempty family of external sequences at each point.
-The [refinement](external-sequences-closure.md) of $X$ has countable
-π-weight.
+Let $X$ be a dense subset of a space $Z$ of
+[countable $\pi$-weight](../properties/countable-pi-weight.md), and let $I$
+be a nonempty set. Every
+[refinement of $X$ by external sequences](external-sequences-closure.md)
+$s_{x,i}$ for $x\in X$ and $i\in I$ has countable $\pi$-weight.
 
 ## Proof
 

@@ -1,5 +1,5 @@
 ---
-name: 'Closure in a refinement by external sequences'
+name: 'In a refinement by external sequences a point is in the closure of a set not containing it exactly when infinitely many terms of one of its sequences are in the original closure'
 kind: general
 concerns:
   properties: [countable-tightness, sequentially-discrete]
@@ -8,9 +8,9 @@ lean: TopologyByExample.SequenceApex.Trace.closure_iff
 ---
 ## Statement
 
-Let $X\subseteq Z$. For each $x\in X$ fix sequences
-$s_{x,i}\colon\mathbb N\to Z\setminus X$, indexed by $i\in I$,
-converging to $x$ in $Z$. In the *refinement by external sequences*,
+Let $X$ be a subset of a space $Z$ and let $I$ be a set. For each $x\in X$
+and $i\in I$ fix a sequence $s_{x,i}\colon\mathbb N\to Z\setminus X$
+converging to $x$ in $Z$. These are the *external sequences* assigned to $x$. In the *refinement by external sequences*,
 a basic neighbourhood of $x$ has the form
 $$
 \{x\}\cup(X\cap O),

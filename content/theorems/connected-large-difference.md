@@ -1,5 +1,5 @@
 ---
-name: 'The size of a relatively open part of a connected set'
+name: 'Nonempty proper relatively open subsets of connected subspaces of completely regular spaces have at least $\mathfrak c$ points'
 kind: general
 concerns:
   properties: [connected, completely-regular]

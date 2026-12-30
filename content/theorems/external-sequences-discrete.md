@@ -1,5 +1,5 @@
 ---
-name: 'External sequences destroy nontrivial convergent sequences'
+name: 'Refinements by external sequences of subspaces of Hausdorff spaces are sequentially discrete'
 kind: general
 concerns:
   properties: [sequentially-discrete, t2]
@@ -8,8 +8,8 @@ lean: TopologyByExample.SequenceApex.Trace.sequentially_discrete
 ---
 ## Statement
 
-If $X$ is a subset of a [Hausdorff](../properties/t2.md) space $Z$,
-its [refinement by external sequences](external-sequences-closure.md)
+Every [refinement by external sequences](external-sequences-closure.md)
+of a subset $X$ of a [Hausdorff](../properties/t2.md) space $Z$
 is [sequentially discrete](../properties/sequentially-discrete.md).
 
 ## Proof
