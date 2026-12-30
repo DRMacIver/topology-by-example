@@ -6,9 +6,7 @@ lean_proof: TopologyByExample.HalfLineBridges.Example.dispersion required_pos_di
 ---
 ## Proof
 
-Delete a countable dense subset of the two circles and the countably
-many exceptional coordinates. The
-[dispersion argument](../../theorems/two-circle-dispersion.md) shows
-that every surviving noncentre can be separated from any other point
-by a clopen set in the complement. The centres themselves form a
-scattered Hausdorff space. $\blacksquare$
+[Ostaszewski’s space is Hausdorff](../ostaszewski-space/t2.md), hence $T_1$.
+The two-circle construction over a $T_1$ space of centres
+[has a countable dispersion set](../../theorems/two-circle-dispersion.md).
+$\blacksquare$

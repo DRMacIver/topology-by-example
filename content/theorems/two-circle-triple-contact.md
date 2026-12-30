@@ -1,5 +1,5 @@
 ---
-name: 'Neighbourhoods of the two poles meet near every nonisolated centre'
+name: 'Neighbourhoods of the omitted points meet near every nonisolated centre'
 kind: general
 concerns:
   properties: [semi-hausdorff, dim-at-most-one]
@@ -12,7 +12,8 @@ In the [two-circle construction](two-circle-real-charts.md) with
 $T_1$ centre space $X$, place the intervals of each circle inside
 a punctured circle parametrised by $\mathbb R$, translating their
 coordinates by distinct nonnegative multiples of $8$. Denote the
-omitted points of $A,B$ by $p,q$ respectively.
+omitted points of $A,B$ by $p,q$ respectively, and call them the
+*poles*.
 
 At any nonisolated centre $x$, every three open neighbourhoods of
 $p,q,x$, one of each, have nonempty triple intersection.

@@ -64,7 +64,7 @@ theorem opposite_set :
   wrap_set (open_blocks T) (le_refl 0)
 
 /-- The first enlargement covers precisely the first circle. -/
-def first_circle : Growth (root T).set Unit (root T).set (range (blocks T)) := by
+def firstCircle : Growth (root T).set Unit (root T).set (range (blocks T)) := by
   refine Growth.one (opposite T) ?_ ?_
   · rw [opposite_set]
     ext y

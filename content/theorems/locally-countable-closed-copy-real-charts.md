@@ -13,12 +13,19 @@ Let $X$ be a [locally countable](../properties/locally-countable.md)
 [Hausdorff](../properties/t2.md) space with at most countably many
 isolated points. It embeds as a closed subspace of a
 [locally 1-Euclidean](../properties/locally-one-euclidean.md) space $Y$
-whose complement of $X$ is a dense compact open union of two open circles.
+in which the complement of $X$ is dense and compact, and is the union of
+two open subspaces of $Y$ homeomorphic to the
+[circle](../spaces/circle/index.md).
 
-For each of compactness, countable compactness, the Lindelöf property,
-countable spread and hereditary separability, $Y$ has the property
-if and only if $X$ does. If $X$ is nonempty, $Y$ is connected,
-has no [cut point](../properties/has-cut-point.md) and is not Hausdorff.
+The space $Y$ is [compact](../properties/compact.md),
+[countably compact](../properties/countably-compact.md) or
+[Lindelöf](../properties/lindelof.md), has
+[countable spread](../properties/countable-spread.md), or is
+[hereditarily separable](../properties/hereditarily-separable.md),
+if and only if $X$ has the same property. If $X$ is nonempty then $Y$ is
+[connected](../properties/connected.md), has no
+[cut point](../properties/has-cut-point.md) and is not
+Hausdorff.
 
 ## Proof
 

@@ -10,13 +10,16 @@ lean: TopologyByExample.HalfLineBridges.calculate
 
 In the [two-circle construction](two-circle-real-charts.md) let the
 space $X$ of centres be infinite and [$T_1$](../properties/t1.md).
-Use the indicated placements of all intervals by translates through
-distinct multiples of $8$ in real charts, one in each circle.
+In each circle fix an open subspace homeomorphic to $\mathbb R$, and
+place the intervals of the construction there by translates through
+distinct multiples of $8$.
 
-At every basepoint of the resulting space $Y$ the fundamental group
-is free of rank $|X|$. First integral homology is free abelian of
-rank $|X|$. All higher homotopy groups vanish, as do the singular
-homology groups in degrees at least two with coefficients in any
+At every basepoint of the resulting space $Y$ the
+[fundamental group](../glossary/fundamental-group.md) is free of rank
+$|X|$. First integral [homology](../glossary/singular-homology.md) is
+free abelian of rank $|X|$. The space $Y$ is
+[aspherical](../properties/aspherical.md), and its singular homology
+groups in degrees at least two vanish with coefficients in any
 commutative ring.
 
 ## Proof
@@ -25,7 +28,7 @@ We order the real charts so that each chart after the first meets
 the earlier union in two disjoint open intervals, both meeting the
 first chart.
 
-*The first circle.* Start with the real chart $A_0$ in $A$. It omits
+*The first circle.* Start with the chosen copy $A_0$ of $\mathbb R$ in $A$. It omits
 one point of the circle. Add the chart consisting of $A$ minus the
 point of coordinate $0$ in $A_0$. Its overlap with $A_0$ is the
 union of two open rays.
