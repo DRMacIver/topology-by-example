@@ -32,7 +32,7 @@ One half of this interval is identified with an open interval in the
 right interval of the first centre, the other half with one in the left
 interval of the second. In each circle fix an open subspace
 homeomorphic to $\mathbb R$, and place the chosen intervals there by
-translating bounded intervals through distinct multiples of $8$.
+translating bounded intervals through distinct nonnegative multiples of $8$.
 
 At a nonisolated centre the basic neighbourhoods in $O$ consist of
 the centre and tails of a sequence of disjoint earlier basic sets.

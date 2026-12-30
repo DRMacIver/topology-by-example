@@ -1,5 +1,5 @@
 ---
-name: 'Uncountably many homeomorphism orbits in the two-circle space'
+name: 'A two-circle space of countable spread has uncountably many homeomorphism orbits'
 kind: general
 concerns:
   properties: [finitely-many-orbits, countable-spread, homeomorphism-fixed-point-property]
@@ -8,17 +8,25 @@ lean: TopologyByExample.HalfLineBridges.Invariance.many_orbits
 ---
 ## Statement
 
-Under the hypotheses of the
-[common fixed point theorem](two-circle-common-fixed-point.md),
-suppose in addition that the two-circle space $Y$ has
-[countable spread](../properties/countable-spread.md).
-Then the action of its homeomorphism group has uncountably many
+Let the space $X$ of centres in the
+[two-circle construction](two-circle-real-charts.md) be an uncountable
+[$T_1$](../properties/t1.md) space in which each point has a
+neighbourhood with countable closure. Place the intervals of each circle
+inside a punctured circle parametrised by $\mathbb R$, translating their
+coordinates by distinct nonnegative multiples of $8$. If the resulting
+space $Y$ has [countable spread](../properties/countable-spread.md), then
+the action of its homeomorphism group has uncountably many
 [orbits](../properties/finitely-many-orbits.md).
 
 ## Proof
 
-Use $K(p)$ from the common fixed point theorem. It is invariant and
-contains every nonisolated centre. Moreover $K(p)\cap A=\{p\}$,
+Let $A$ be the first circle and $p$ its pole, the omitted point. Let
+$J_{ij}$ be the intervals on the second circle and $q_{ij}$ their
+midpoints, the *junctions*. Put
+$K(p)=\bigcap_{U\in\mathcal N(p)}\operatorname{int}\overline U$. Every
+homeomorphism [fixes $p$](two-circle-common-fixed-point.md), so $K(p)$
+is invariant. By the same theorem's proof it contains every nonisolated
+centre. Moreover $K(p)\cap A=\{p\}$,
 since $A$ is an open Hausdorff subspace and any two of its points
 have disjoint open neighbourhoods in $Y$.
 

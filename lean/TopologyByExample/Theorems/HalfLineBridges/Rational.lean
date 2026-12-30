@@ -49,4 +49,11 @@ theorem not_euler [Infinite ι] (e : SingularHomology ℤ Y (n + 1) ≃ₗ[ℤ] 
   have : Finite ι := b.linearIndependent.finite
   exact _root_.not_finite ι
 
+/-- A free basis of integral homology in a positive degree gives a rational basis with the
+same indices. If it is infinite, the Euler characteristic does not vanish. -/
+theorem rational_basis_and_not_euler (e : SingularHomology ℤ Y (n + 1) ≃ₗ[ℤ] (ι →₀ ℤ)) :
+    Nonempty (Module.Basis ι ℚ (SingularHomology ℚ Y (n + 1))) ∧
+      (Infinite ι → ¬EulerCharacteristicZeroSpace Y) :=
+  ⟨rational_basis n e, fun _ ↦ not_euler n e⟩
+
 end TopologyByExample.HalfLineBridges

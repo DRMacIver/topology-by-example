@@ -1,18 +1,18 @@
 ---
-name: 'A rational basis from free integral homology'
+name: 'A basis of free integral homology gives a basis of rational homology'
 kind: general
 concerns:
   properties: [euler-characteristic-zero, finitely-generated-homology]
 status: lean
-lean: TopologyByExample.HalfLineBridges.rational_basis
+lean: TopologyByExample.HalfLineBridges.rational_basis_and_not_euler
 ---
 ## Statement
 
-Suppose $n>0$ and the integral singular homology group
+Suppose $n>0$ and the integral [singular homology](../glossary/singular-homology.md) group
 $H_n(X;\mathbb Z)$ is free abelian with basis indexed by $I$.
 Then $H_n(X;\mathbb Q)$ has a basis indexed by $I$.
-In particular, if $I$ is infinite then $X$ fails the finiteness
-condition for [vanishing Euler characteristic](../properties/euler-characteristic-zero.md).
+In particular, if $I$ is infinite then $X$ does not have
+[vanishing Euler characteristic](../properties/euler-characteristic-zero.md).
 
 ## Proof
 
@@ -28,4 +28,8 @@ It follows that the images of an integral basis span over
 $\mathbb Q$. A rational relation among these images would give an
 integral relation after clearing denominators and multiplying by a
 further positive integer as above. Independence over $\mathbb Z$
-forces all coefficients to be zero. $\blacksquare$
+forces all coefficients to be zero.
+
+If $I$ is infinite, $H_n(X;\mathbb Q)$ is therefore infinite-dimensional,
+whereas vanishing Euler characteristic requires finite dimension in
+every degree. $\blacksquare$

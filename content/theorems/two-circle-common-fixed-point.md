@@ -1,5 +1,5 @@
 ---
-name: 'A common fixed point for all homeomorphisms of the two-circle space'
+name: 'Every homeomorphism of the two-circle space fixes the pole of the first circle'
 kind: general
 concerns:
   properties: [homeomorphism-fixed-point-property, locally-countable, t1]
@@ -8,16 +8,23 @@ lean: TopologyByExample.HalfLineBridges.Invariance.fixed
 ---
 ## Statement
 
-Use the [two-circle construction](two-circle-real-charts.md) with an
-uncountable $T_1$ centre space $X$ in which each point has a
-neighbourhood with countable closure. Use the numbered intervals in
-the [triple contact lemma](two-circle-triple-contact.md). Every
-homeomorphism of the resulting space $Y$ fixes the pole $p$ of the
-first circle.
+Let the space $X$ of centres in the
+[two-circle construction](two-circle-real-charts.md) be an uncountable
+[$T_1$](../properties/t1.md) space in which each point has a
+neighbourhood with countable closure. Place the intervals of each circle
+inside a punctured circle parametrised by $\mathbb R$, translating their
+coordinates by distinct nonnegative multiples of $8$. Let $p$ be the
+omitted point of the first circle $A$, called its *pole*. Then every
+homeomorphism of the resulting space $Y$ fixes $p$.
 
 ## Proof
 
-For $y\in Y$ let
+Write $B$ for the second circle, $L_i,R_i$ for the two intervals on $A$
+belonging to an isolated centre $i$, and $J_{ij}$ for the interval on $B$
+belonging to a pair, with midpoint $q_{ij}$. As in the
+[construction](two-circle-real-charts.md), the points assigned to $i$ are
+those of $L_i$ and $R_i$ and all the $q_{ij}$. No points are assigned to a
+nonisolated centre. For $y\in Y$ let
 $$
 K(y)=\bigcap_{U\in\mathcal N(y)}\operatorname{int}\overline U.
 $$

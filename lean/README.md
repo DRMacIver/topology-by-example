@@ -5769,9 +5769,13 @@ General results extracted from solutions of open problems:
   coordinates on a closed interval by the identity, giving homeomorphism groups of
   quasi-regular spaces with half-line charts that are uncountable, nonabelian and
   not torsion.
+  `Kernel`, `Kernels` and `Fixed` show that every homeomorphism fixes the omitted
+  point of the first circle, and `Orbit` and `Isolated` deduce uncountably many
+  homeomorphism orbits under countable spread. `Rational` turns a basis of
+  integral homology in a positive degree into a rational basis.
   `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
   `ExampleHigh`, `ExampleRegular`, `ExampleDimension`,
-  `ExampleMaps`).
+  `ExampleMaps`, `ExampleOrbits`, `ExampleEuler`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with
