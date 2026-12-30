@@ -121,4 +121,10 @@ theorem ae_mem {U : Set ℝ} (hu : MeasurableSet U) : ∀ᵐ x ∂volume, x ∈ 
   rw [indicator_of_notMem (not_not.mpr hm)] at hx
   exact mem_point (hx.mono_left scale_le)
 
+/-- Members of the chosen ultrafilters have positive lower density along the
+chosen radii, and in particular are not null. -/
+theorem density_ultrafilters {x : ℝ} {U : Set ℝ} (hu : U ∈ point x) :
+    (∃ ε : ℝ≥0∞, 0 < ε ∧ ∀ᶠ r in (scale : Filter ℝ), ε ≤ fraction U x r) ∧ volume U ≠ 0 :=
+  ⟨positive_fraction hu, nonnull hu⟩
+
 end TopologyByExample.BooleanSierpinski

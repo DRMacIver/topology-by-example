@@ -5,6 +5,8 @@ concerns:
   properties: [strongly-choquet, baire, gdelta-diagonal]
 status: lean
 lean: TopologyByExample.MeasureInterval.measurable_subspaces
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 2.6, p. 276", note: "Borel sets of the density topology are the measurable sets"}
 ---
 ## Statement
 
@@ -12,7 +14,7 @@ Let $X$ be the [measure refinement](measure-traces-closures.md)
 of a Lebesgue measurable set $S$ of finite measure.
 The following are equivalent for $A\subseteq X$.
 
-1. $A$ has the property of Baire in $X$.
+1. $A$ has the [property of Baire](../glossary/meagre-and-nowhere-dense.md) in $X$.
 2. $A$ is Borel in $X$.
 3. $A$ is Lebesgue measurable on the real line.
 4. $A$ is [strongly Choquet](../properties/strongly-choquet.md)
@@ -44,7 +46,8 @@ gives a winning strategy in $A$.
 
 *From the game to the Baire property.* The identity from $X$ into
 the Euclidean line is a continuous injection, since ordinary
-neighbourhoods are accepted and closed tests have traces inside
-themselves. Thus the diagonal of $X$ is the inverse image of a
-$G_\delta$ diagonal. The [strongly Choquet subspace theorem](strongly-choquet-subspace-baire-property.md)
+neighbourhoods are accepted and $K^*\subseteq K$ for every Euclidean
+closed set $K$. Thus the diagonal of $X$ is the inverse image of the
+closed diagonal of the plane, so $X$ has a
+[$G_\delta$-diagonal](../properties/gdelta-diagonal.md). The [strongly Choquet subspace theorem](strongly-choquet-subspace-baire-property.md)
 gives the property of Baire in $X$. $\blacksquare$

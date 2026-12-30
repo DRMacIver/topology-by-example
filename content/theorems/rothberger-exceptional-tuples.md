@@ -5,7 +5,7 @@ concerns:
   properties: [rothberger, omega-rothberger]
   operators: [product]
 status: lean
-lean: TopologyByExample.BooleanTrace.single_power
+lean: TopologyByExample.BooleanTrace.rothberger_power_subspace
 ---
 ## Statement
 
@@ -21,8 +21,11 @@ Then every subspace of every finite power of $X$ is
 
 ## Proof
 
-Induct on $m$, starting with the one-point power $X^0$.
-Use one infinite block of rows for the given selection. The
+Call the families in the sequence its rows. Induct on $m$. In the
+one-point power $X^0$ choose a set containing the point from the first
+row, if there is one, and make arbitrary choices elsewhere.
+
+For $m\ge1$ use one infinite block of rows for the given selection. The
 exceptional tuples lie on countably many slices $x_i=c$, with
 $c\in C$, and diagonals $x_i=x_j$, with $i\ne j$.
 

@@ -1,5 +1,5 @@
 ---
-name: 'Transversals of fully closed maps with compact image are strongly Choquet'
+name: 'Partial transversals of fully closed maps with compact image are strongly Choquet'
 kind: general
 concerns:
   properties: [strongly-choquet, compact, t2]
@@ -11,7 +11,8 @@ lean: TopologyByExample.FullyClosedMaps.transversal
 Let $f:X\to Y$ be continuous from a compact Hausdorff space
 to a Hausdorff space. Suppose $f$ is fully closed, meaning that
 the images of any two disjoint closed sets have finite intersection.
-Let $K\subseteq X$ meet each fibre in at most one point.
+Let $K\subseteq X$ be a *partial transversal*, meaning that it
+meets each fibre in at most one point.
 If $f[K]$ is compact, then $K$ is
 [strongly Choquet](../properties/strongly-choquet.md).
 

@@ -6,6 +6,8 @@ concerns:
   properties: [regular-hausdorff, countable-spread, second-countable, t1]
 status: lean
 lean: TopologyByExample.FullyClosedMaps.countable_large
+references:
+- {source: kunen-2008-locally-connected-hl, locator: "Theorem 4.1, p. 7", note: "a related theorem on three-point fibres of maps from compact spaces, under a colouring axiom"}
 ---
 ## Statement
 
@@ -16,10 +18,13 @@ Let $f:X\to Y$ be a continuous closed map from a
 [regular Hausdorff](../properties/regular-hausdorff.md) space of
 [countable spread](../properties/countable-spread.md) to a
 [second countable](../properties/second-countable.md)
-[$T_1$](../properties/t1.md) space. Suppose $f$ is *fully closed*,
-meaning that $f[A]\cap f[B]$ is finite whenever $A,B\subseteq X$
-are disjoint closed sets. Then only countably many fibres have
-at least three points.
+[$T_1$](../properties/t1.md) space. Suppose that $f[A]\cap f[B]$ is
+finite whenever $A,B\subseteq X$ are disjoint closed sets. Then only
+countably many fibres have at least three points.
+
+A continuous closed map with this finiteness property is called
+*fully closed* here. For maps between compact Hausdorff spaces this
+is the usual meaning of the term.
 
 ## Proof
 

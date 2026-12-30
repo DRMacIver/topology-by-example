@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [strongly-choquet, submetrizable]
 status: lean
-lean: TopologyByExample.MeasureInterval.compact_basis
+lean: TopologyByExample.MeasureInterval.measurable_subspace
 ---
 ## Statement
 
