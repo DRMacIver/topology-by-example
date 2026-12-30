@@ -1,5 +1,5 @@
 ---
-name: Hemicompactness of binary products
+name: A product of two nonempty spaces is hemicompact iff both factors are
 kind: transfer
 operator: product
 rule: iff-all

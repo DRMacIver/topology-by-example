@@ -6523,4 +6523,9 @@ sequences in its complement and study self-maps of connected spaces.
   at a point, and `ThinTrace` selects from it a scattered subspace whose closed sets are
   countable or cocountable. `TwoSizes` and `Cocountable` deduce perfect normality and
   functional countability from this dichotomy, and the failure of Dieudonné
-  completeness and of the Δ-space property.
+  completeness and of the Δ-space property. `Spaces/Independence/FedorchukFibres` finds
+  such sequences at every point of Fedorchuk's compactum, and `ThinFedorchuk` studies
+  the resulting perfectly normal scattered subspace.
+- `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
+  both forms of countable fan tightness, and that a nonempty binary product is
+  hemicompact exactly when both factors are.

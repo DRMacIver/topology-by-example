@@ -57,6 +57,7 @@ theorem cardinality : #(Space d) = 𝔠 :=
   (exists_space (Classical.arbitrary (Fedorchuk.Space d))).choose_spec.1.trans
     (Diamond.continuum_hypothesis d).symm
 
+/-- The trace has continuum many points. -/
 instance : Uncountable (Space d) :=
   aleph0_lt_mk_iff.mp (aleph0_lt_continuum.trans_eq (cardinality d).symm)
 

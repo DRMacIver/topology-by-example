@@ -8672,6 +8672,7 @@ public import TopologyByExample.Theorems.FanGuessing.Splitting
 public import TopologyByExample.Theorems.FanGuessing.Stages
 public import TopologyByExample.Theorems.FanGuessing.Steps
 public import TopologyByExample.Theorems.FanGuessing.TreeLevels
+public import TopologyByExample.Theorems.FanHemiProducts
 public import TopologyByExample.Theorems.FanTestBouquet
 public import TopologyByExample.Theorems.FewerThanContinuum
 public import TopologyByExample.Theorems.FiberBounds

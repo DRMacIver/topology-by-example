@@ -1,5 +1,5 @@
 ---
-name: Products of spaces of countable fan tightness with first countable spaces
+name: Multiplying by a first countable space preserves countable fan tightness
 kind: transfer
 operator: product
 clauses:

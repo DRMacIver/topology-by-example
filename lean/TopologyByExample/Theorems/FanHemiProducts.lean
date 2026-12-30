@@ -59,6 +59,7 @@ theorem fan {r : Size} (hx : FanTightness r X) [FirstCountableTopology Y] :
   rw [Nat.unpair_pair]
   exact mem_range_self t
 
+/-- The first countable factor may come first. -/
 theorem fan_left {r : Size} [FirstCountableTopology X] (hy : FanTightness r Y) :
     FanTightness r (X × Y) :=
   FanTightness.of_isEmbedding (Homeomorph.prodComm X Y).isEmbedding (fan hy)
@@ -74,6 +75,7 @@ theorem hemi [h : Hemicompact X] [h' : Hemicompact Y] : Hemicompact (X × Y) := 
   simp only [Nat.unpair_pair]
   exact fun _ h ↦ ⟨hi (mem_image_of_mem _ h), hj (mem_image_of_mem _ h)⟩
 
+/-- Hemicompactness passes to retracts. -/
 theorem retract [h : Hemicompact X] {i : Y → X} {p : X → Y}
     (hi : Continuous i) (hp : Continuous p) (e : Function.LeftInverse p i) :
     Hemicompact Y := by
@@ -82,6 +84,7 @@ theorem retract [h : Hemicompact X] {i : Y → X} {p : X → Y}
   obtain ⟨n, hn⟩ := hk' _ (ha.image hi)
   exact ⟨n, fun y hy ↦ ⟨i y, hn (mem_image_of_mem _ hy), e y⟩⟩
 
+/-- A nonempty product is hemicompact exactly when both factors are. -/
 theorem hemi_iff [Nonempty X] [Nonempty Y] :
     Hemicompact (X × Y) ↔ Hemicompact X ∧ Hemicompact Y := by
   obtain ⟨x⟩ := ‹Nonempty X›

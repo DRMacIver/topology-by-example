@@ -1,5 +1,5 @@
 ---
-name: Closed fibres at accumulation points
+name: 'At every point a decreasing $\omega_1$-sequence of closed sets controls all closures'
 status: lean
 lean: TopologyByExample.Independence.fedorchuk_fibres
 order: 1
