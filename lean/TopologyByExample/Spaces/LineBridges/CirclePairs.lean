@@ -25,6 +25,7 @@ namespace TopologyByExample.LineBridges
 
 namespace BridgedEarring
 
+/-- The circle carrying the nth mark. -/
 def circle (n : ℕ) : ℕ := (visit n).1
 
 /-- The two circles carrying the marks of the nth bridge. -/

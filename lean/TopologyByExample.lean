@@ -9092,6 +9092,7 @@ public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.HalfLineBridges.MotionsLaw
 public import TopologyByExample.Theorems.LineBridges.Arc
+public import TopologyByExample.Theorems.LineBridges.Compact
 public import TopologyByExample.Theorems.LineBridges.CompactOpen
 public import TopologyByExample.Theorems.LineBridges.Extension
 public import TopologyByExample.Theorems.LineBridges.Invariants

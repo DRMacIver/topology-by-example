@@ -1302,7 +1302,8 @@ show that an injective path has one direction and that no arc joins a bridge to
 its first mark. `Retain` and `Tail` keep strong connectedness in subspaces
 containing a dense tail of a row, hence after finite deletions. `Pieces`,
 `Growth`, `Local`, `Calculation` and `Invariants` compute the homotopy and
-homology of the space when the old part is contractible.
+homology of the space when the old part is contractible. `Compact` treats local
+compactness, local metrizability and compact boundedness.
 
 `Spaces/LineBridges` gives two examples whose rows are translates of the
 rationals. `Jumps` and `Enumeration` enumerate the rationals with large downward
@@ -1311,6 +1312,9 @@ defines a rigid line with a fixed-point-free open self-embedding and a periodic
 line. `Rational` identifies the homeomorphism group of the periodic line with the
 additive rationals and finds dense orbits, and `Profile` treats the compact-open
 topology, torsion, fixed points and the fundamental groups of both lines.
+`Tour` and `CirclePairs` enumerate a dense set of marks on the circles of the
+Hawaiian earring so that no two circles are joined twice, `Earring` adds the
+bridges, and `EarringProfile` proves the local properties.
 
 ### Mapping tori with cofinite height
 

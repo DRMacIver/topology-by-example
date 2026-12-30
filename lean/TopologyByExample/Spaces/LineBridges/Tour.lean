@@ -45,6 +45,7 @@ def scan : ℕ ≃ ℕ × ℕ where
       Nat.unpair_pair]
     exact Prod.ext (by dsimp; omega) rfl
 
+/-- The line visited by the kth request. -/
 def request (k : ℕ) := (scan k).1
 
 theorem request_le (k : ℕ) : request k ≤ k := by
@@ -56,9 +57,11 @@ theorem request_parity (k : ℕ) : request k % 2 = k % 2 := by
   change (2 * (Nat.unpair (k / 2)).1 + k % 2) % 2 = k % 2
   omega
 
+/-- The kth request as a line and a rational coordinate on it. -/
 def index : ℕ ≃ ℕ × ℚ :=
   scan.trans (Equiv.prodCongr (Equiv.refl _) (Denumerable.eqv ℚ).symm)
 
+/-- A rational point of a line, with its coordinate taken as a real number. -/
 def rational (p : ℕ × ℚ) : ℕ × ℝ := (p.1, (p.2 : ℝ))
 
 theorem rational_injective : Injective rational := fun _ _ e ↦

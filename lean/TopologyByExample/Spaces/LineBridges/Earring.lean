@@ -52,6 +52,7 @@ theorem line_open (m : ℕ) : IsOpenEmbedding (fun t : ℝ ↦ (m, t)) := by
   rw [eq]
   exact (isOpen_discrete _).prod hu
 
+/-- The chart of a punctured circle centred at the nth mark. -/
 def chart (n : ℕ) (t : ℝ) : HawaiianEarring :=
   coord (circle n, (visit n).2 + t)
 
@@ -81,6 +82,7 @@ theorem dense : row.DenseRow () := by
 /-- The enlarged space. -/
 abbrev Space := row.Space
 
+/-- The common point of the circles differs from the first bridge. -/
 instance nontrivial : Nontrivial Space :=
   ⟨row.base HawaiianEarring.origin, row.joint ((), 0), row.apart _ _⟩
 
