@@ -5557,6 +5557,11 @@ public import TopologyByExample.Spaces.InitialChains
 public import TopologyByExample.Spaces.InjectiveMADCompact
 public import TopologyByExample.Spaces.InjectiveMADTests
 public import TopologyByExample.Spaces.RankedCompactification
+public import TopologyByExample.Spaces.SpreadClosure.Accumulation
+public import TopologyByExample.Spaces.SpreadClosure.Assignment
+public import TopologyByExample.Spaces.SpreadClosure.RankedValues
+public import TopologyByExample.Spaces.SpreadClosure.Ranks
+public import TopologyByExample.Spaces.SpreadClosure.Rows
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.IntegerGroup
 public import TopologyByExample.Spaces.InterlockingInterval
