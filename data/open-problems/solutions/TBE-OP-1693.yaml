@@ -1,15 +1,31 @@
 problem_id: TBE-OP-1693
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.totallyNontrivial
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  CH rules out the required condition 𝔠 ≠ ℵ₁. This proves consistency of the negation.
-  It remains to establish consistency of the full conjunction, including this cardinal
-  requirement.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.ContinuumConjunctions.totallyNontrivial
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      CH rules out the required condition 𝔠 ≠ ℵ₁. This proves consistency of the negation.
+      It remains to establish consistency of the full conjunction, including this cardinal
+      requirement.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1693.proved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1693.certificate
+    points: 30
+    notes: >-
+      The mixed iteration of Shelah and Steprāns (2002, Theorem 2.1) gives Martin’s axiom with
+      continuum ℵ₂ and a nowhere trivial autohomeomorphism of ℕ*. Prescribing the pullback of an
+      infinite set under an earlier permutation forces disagreement there with each candidate map.
+      This completes the other consistency direction.
