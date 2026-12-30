@@ -4194,6 +4194,13 @@ public import TopologyByExample.Spaces.CHBouquetValues
 public import TopologyByExample.Spaces.CWStarNeighbourhoods
 public import TopologyByExample.Spaces.CantorTailFibres
 public import TopologyByExample.Spaces.CantorTraceCountability
+public import TopologyByExample.Spaces.BoundaryGerms.Accumulation
+public import TopologyByExample.Spaces.BoundaryGerms.Capture
+public import TopologyByExample.Spaces.BoundaryGerms.Coherence
+public import TopologyByExample.Spaces.BoundaryGerms.Layer
+public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
+public import TopologyByExample.Spaces.BoundaryGerms.Reserve
+public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.ChainRationalCuts
