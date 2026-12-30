@@ -5730,5 +5730,14 @@ General results extracted from solutions of open problems:
   `FirstCircle`, `Shared`, `WindowsOrder`, `Between`, `Sweep`, `LastCircle`,
   `CentreWindows`, `CentreOrder`, `Ordered` and `OrderedCover` build a well-ordered
   cover by real charts, and `Calculation` computes the fundamental group and
-  homology. `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under
-  diamond (`Example`, `ExampleCover`, `ExampleGroups`).
+  homology. `LeafTrace`, `RegularPoints`, `Gaps`, `Passages`, `OpenGaps`,
+  `Exceptions` and `Outside` show that all but countably many points of the
+  circles have closed neighbourhood bases. `RegularDense`, `Perfect`, `Ends` and
+  `Dispersion` deduce quasi-regularity, the transfer of the closed Gδ property
+  and a countable dispersion set. `Spaces/OstaszewskiBridges` applies this to
+  Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
+  `ExampleHigh`, `ExampleRegular`).
+- `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
+  extent are countable, and that such spaces are Baire when countable sets are
+  closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with
+  countably many clopen sets injectively into a countable binary cube.

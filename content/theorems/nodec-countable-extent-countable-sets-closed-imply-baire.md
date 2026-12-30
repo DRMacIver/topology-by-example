@@ -1,7 +1,7 @@
 ---
-name: Baire category for nodec weak P-spaces of countable extent
+name: Nodec spaces of countable extent with all countable sets closed are Baire
 kind: implication
-hypotheses: [nodec, countable-extent, countable-sets-closed]
+hypotheses: [countable-sets-closed, nodec, countable-extent]
 conclusion: baire
 status: lean
 lean: TopologyByExample.NodecSpace.baire_of_countableExtent
@@ -15,7 +15,9 @@ is [Baire](../properties/baire.md).
 
 ## Proof
 
-Every meagre set $M$ is [countable](meagre-nodec-countable-extent-imply-countable.md).
-If $x$ lies in its interior, then $M\setminus\{x\}$ is closed,
-making $x$ isolated. No nowhere dense set contains an isolated
-point, so this is impossible. $\blacksquare$
+Every nowhere dense set is closed and discrete, since all its subsets
+are nowhere dense and hence closed. Countable extent makes it countable,
+so every meagre set $M$ is countable. If $x$ lies in the interior of
+$M$, then $M\setminus\{x\}$ is countable and hence closed, making $x$
+isolated. No nowhere dense set contains an isolated point, so this is
+impossible. Thus every meagre set has empty interior. $\blacksquare$
