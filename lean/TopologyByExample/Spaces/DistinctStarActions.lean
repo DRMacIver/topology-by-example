@@ -30,11 +30,14 @@ namespace TopologyByExample.DistinctStarFan
 
 open IsolatedFibres SequentialFan
 
+/-- Compact subsets of the compactified sequential fan are closed. -/
 local instance baseKC : KCSpace Base := TailCleanup2MainClosures.onePoint_sequentialFan_kcSpace
 
+/-- Every closure point on the base is the limit of a sequence. -/
 local instance baseFrechet : FrechetUrysohnSpace Base :=
   TailCleanup2MainClosures.onePoint_sequentialFan_frechetUrysohnSpace
 
+/-- The KC property applied to singletons. -/
 local instance baseT1 : T1Space Base :=
   ⟨fun _ ↦ KCSpace.isClosed_of_isCompact _ isCompact_singleton⟩
 
