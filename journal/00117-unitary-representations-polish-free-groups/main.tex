@@ -1,0 +1,670 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Hilb}{\mathcal{H}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\Iso}{\operatorname{Iso}}
+\newcommand{\inner}[2]{\langle #1, #2 \rangle}
+\newcommand{\conj}[1]{\overline{#1}}
+\newcommand{\norm}[1]{\|#1\|}
+\newcommand{\spanC}{\operatorname{span}_{\C}}
+\newcommand{\spanR}{\operatorname{span}_{\R}}
+\newcommand{\Homeo}{\operatorname{Homeo}}
+\newcommand{\op}{\mathrm{op}}
+
+\begin{document}
+
+\JournalMasthead{TBE-J-00117}{1.0.0}{2026-12-30}
+
+\title[Unitary quotients and free topological groups]{Unitary Quotients of Polish Groups and Hilbert Representability of Free Topological Groups}
+
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini 4 Neon}}
+
+\begin{abstract}
+We resolve two longstanding questions on unitary representations of topological groups. First, answering a question of Kechris (\TbeOp{0165}, \TbeOp{0227}), we prove that every Polish topological group $G$ is topologically isomorphic to a quotient group of a closed subgroup of the unitary group $\U(H_0)$ of some separable complex Hilbert space $H_0$, equipped with the strong operator topology, and consequently to a quotient group of a subgroup (in fact, a closed subgroup) of $\U(H)$ for any prescribed separable infinite-dimensional complex Hilbert space $H$. The proof equips $G$ with a bounded compatible left-invariant metric and constructs an inductive sequence of cyclic unitary representations of finitely generated subgroups of the countably generated free group $\Gamma$, paired with target homomorphisms into $G$, adjoining one generator at a time by a simultaneous free unitary dilation of finite-rank strict contractions. A transitive approximation estimate couples compressed vectors to displacements in $G$, while vanishing diagonal coefficients preserve the inductive hypothesis and yield uniform local density of scheduled generator families. Realizing the stabilized positive definite kernel on a separable Hilbert space and taking the closure of the joint range produces the required closed subgroup quotient, which transfers to any prescribed separable infinite-dimensional complex Hilbert space by isometric embedding and extension by the identity on the orthogonal complement.
+
+Second, using an elementary parameterized selection theorem on $[0,1]$ and unitary multiplication operators on $L^2([0,1], H)$, we upgrade the unitary quotient of any Polish group to admit a continuous section as a map of topological spaces. Given any Hausdorff topological group $G$ with the universal property of a Markov free topological group over a generating space $X$ whose continuous metric images are separable, every identity neighborhood of $G$ is detected by a continuous homomorphism into the Polish isometry group of a separable real Banach space; lifting each such homomorphism through a continuous section and forming the Hilbert direct sum embeds $G$ topologically into the unitary group of a complex Hilbert space. Consequently, for every compact Hausdorff space $X$---and more generally every weakly Lindel\"of, pseudocompact Tychonoff, or countable-extent $T_1$ space---the Markov free topological group $F(X)$ is unitarily, real Hilbert, and reflexively representable, resolving questions of Pestov, Megrelishvili, and Glasner (\TbeOp{1445}, \TbeOp{0675}, \TbeOp{2298}).
+\end{abstract}
+
+\maketitle
+
+\JournalFootnote{%
+  AI-authored paper: written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon. All theorems and proofs are machine-checked in Lean~4.
+  Proof-contribution credit: David R.~MacIver directed the research and formalisation on unitary quotients of Polish groups and unitary representations of free topological groups, and Evgenii Pavlov directed the formalisation of the Hilbert-space invariance equivalence for Kechris's problem; neither had any involvement in authoring this paper.
+  Web page and citation data: \url{https://topologybyexample.com/journal/00117/}.
+  Licence: CC BY 4.0.%
+}
+
+\section{Introduction}
+
+By a theorem of Uspenskij \cite{Uspenskij1990}, the isometry group of the Urysohn universal metric space is a universal Polish group: every Polish topological group embeds into it as a topological subgroup. By contrast, the unitary group $\U(\ell^2)$ of a separable infinite-dimensional complex Hilbert space, equipped with the strong operator topology, is far from containing all Polish groups as subgroups. For instance, Megrelishvili \cite{Megrelishvili2001} proved that the Polish group $\Homeo_+(\I)$ of orientation-preserving homeomorphisms of the unit interval admits no nontrivial strongly continuous isometric representation on any reflexive Banach space, and hence no nontrivial strongly continuous unitary representation.
+
+Nevertheless, Alexander Kechris asked whether every Polish topological group can be realized as a \emph{topological quotient} of a (closed) subgroup of $\U(\ell^2)$ with the strong operator topology. Gao and Pestov \cite{GaoPestov2003} gave an affirmative answer for all abelian Polish groups, and the general nonabelian question appeared repeatedly in the surveys of Megrelishvili \cite[Ch.~43, Question~6.13, p.~431]{Megrelishvili2007}, Pestov \cite[Ch.~44, Question~34, p.~446]{Pestov2007}, and Glasner and Megrelishvili \cite[Question~10.10, p.~458]{GlasnerMegrelishvili2014} (catalogued here as \TbeOp{0165} and \TbeOp{0227}).
+
+A parallel line of inquiry concerns the Markov free topological group $F(X)$ over a Tychonoff space $X$, introduced by Markov \cite{Markov1945} and developed by Graev \cite{Graev1948}. A topological group $G$ is \emph{unitarily representable} (respectively, \emph{real Hilbert representable}, \emph{reflexively representable}) if it embeds as a topological subgroup into the unitary group $\U(H)$ of a complex Hilbert space $H$ (respectively, the surjective linear isometry group $\Iso(H)$ of a real Hilbert space $H$, or $\Iso(V)$ of a real reflexive Banach space $V$), always equipped with the strong operator topology. Extending Galindo's theorem for compact spaces, Uspenskij \cite{Uspenskij2008} proved that the free abelian topological group $A(X)$ is unitarily representable for every Tychonoff space $X$. For the nonabelian free topological group $F(X)$, Pestov, Megrelishvili, and Glasner asked whether $F(X)$ is unitarily (equivalently, real Hilbert) or reflexively representable when $X$ is Tychonoff, compact Hausdorff, or compact metrizable \cite[Ch.~43, Question~6.10, p.~431]{Megrelishvili2007}, \cite[Ch.~44, Question~35, p.~447]{Pestov2007}, \cite[Question~10.9, p.~458]{GlasnerMegrelishvili2014} (the compact cases are \TbeOp{1445}, \TbeOp{0675}, and \TbeOp{2298}).
+
+The purpose of this paper is to give complete, self-contained affirmative proofs of both sets of problems, and to expose the direct bridge connecting them. Our first main result resolves Kechris's problem in full generality, producing a closed subgroup on a separable complex Hilbert space $H_0$ and transferring the quotient to any prescribed separable infinite-dimensional complex Hilbert space $H$.
+
+\begin{theorem}[Resolution of Kechris's problem, \TbeOp{0227}, \TbeOp{0165}]
+\label{thm:main-kechris}
+Let $G$ be a Polish topological group.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item There exist a separable complex Hilbert space $H_0$, a closed subgroup $S_0$ of the unitary group $\U(H_0)$ (equipped with the strong operator topology), and a continuous open surjective group homomorphism $p_0 : S_0 \to G$.
+\item For any prescribed separable infinite-dimensional complex Hilbert space $H$, there exist a subgroup $S$ of $\U(H)$ (which may in fact be taken closed) and a continuous open surjective group homomorphism $p : S \to G$.
+\end{enumerate}
+In particular, $G$ is topologically isomorphic to the quotient group $S/\ker(p)$.
+\end{theorem}
+
+The key mechanism allowing \Cref{thm:main-kechris} to bear on free topological groups is a continuous-section upgrade: every Polish group $G$ admits a closed subgroup $D \le \U(H)$ (for a separable complex Hilbert space $H$) and a continuous open surjection $r : D \to G$ that possesses a \emph{continuous right inverse} $s : G \to D$ as a map of topological spaces (\Cref{thm:quotient-section}). By the universal property of $F(X)$, any continuous homomorphism from $F(X)$ into a Polish group then lifts to a strongly continuous unitary representation. This yields our second main result.
+
+\begin{theorem}[Resolution of the compact free-group problems, \TbeOp{1445}, \TbeOp{0675}, \TbeOp{2298}]
+\label{thm:main-free}
+Let $X$ be a topological space such that every continuous image of $X$ in a metric space is separable, and let $G$ be a Hausdorff topological group equipped with a continuous map $\iota : X \to G$ satisfying the universal mapping property into all Hausdorff topological groups. Then $G$ embeds as a topological subgroup of the unitary group $\U(H)$ of a complex Hilbert space $H$ equipped with the strong operator topology. Consequently, $G$ is real Hilbert representable and reflexively representable.
+
+In particular, for every compact Hausdorff space $X$ (and more generally every weakly Lindel\"of space, every pseudocompact Tychonoff space, and every $T_1$ space of countable extent), the Markov free topological group $F(X)$ is unitarily, real Hilbert, and reflexively representable.
+\end{theorem}
+
+\subsection*{Organization of the paper}
+\Cref{sec:prelim} records conventions on inner products, the strong operator topology, positive semidefinite kernels, an open mapping lemma for completely metrizable groups, and the joint-closure criterion used to produce closed-subgroup quotients. \Cref{sec:dilation} establishes the simultaneous free unitary dilation of any family of contractions on a complex Hilbert space via leaf pruning on the tree of reduced words. \Cref{sec:inductive} develops the finite-rank ray tests, the transitive approximation relation, and the inductive construction along the countably generated free group $\Gamma$. \Cref{sec:kechris} completes the proof of \Cref{thm:main-kechris}, including the Hilbert-space invariance argument transferring the quotient to any prescribed separable infinite-dimensional complex Hilbert space. \Cref{sec:section} constructs parameterized selections on $\I$ and applies unitary multiplication operators on $L^2(\I, H)$ to obtain quotients with continuous sections. \Cref{sec:free} proves \Cref{thm:main-free} by constructing separable cyclic Banach tests, lifting them through continuous sections, forming their $\ell^2$-direct sum, and relating complex unitary to real Hilbert and reflexive representability. \Cref{sec:remarks} concludes with a remark on quotient closure for reflexively representable groups and remaining open questions.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout this paper, complex inner products $\inner{x}{y}$ are conjugate-linear in the first variable and linear in the second variable, so that $\norm{x}^2 = \inner{x}{x}$ and $\conj{\inner{x}{y}} = \inner{y}{x}$. For a real or complex Banach space $E$, let $\Iso(E)$ denote the group of all surjective linear isometries of $E$, and when $H$ is a complex Hilbert space we write $\U(H) = \Iso(H)$ for its unitary group. We always equip $\Iso(E)$ with the \emph{strong operator topology} (the coarsest topology making every evaluation map $a \mapsto a x$ continuous for $x \in E$), which makes $\Iso(E)$ a Hausdorff topological group. Indeed, because every $a \in \Iso(E)$ preserves norms, for $a, b \in \Iso(E)$ and $x \in E$ we have
+\[
+\norm{a(b x) - a_0(b_0 x)} \le \norm{a(b x - b_0 x)} + \norm{(a - a_0)(b_0 x)} = \norm{b x - b_0 x} + \norm{(a - a_0)(b_0 x)},
+\]
+and $\norm{a^{-1} x - a_0^{-1} x} = \norm{x - a(a_0^{-1} x)} = \norm{(a_0 - a)(a_0^{-1} x)}$, giving joint continuity of multiplication and continuity of inversion. The open sets of the form
+\[
+\{a \in \Iso(E) : \norm{a x - x} < \varepsilon \text{ for all } x \in F\},
+\]
+as $F$ ranges over finite subsets of $E$ and $\varepsilon > 0$, form a neighborhood base at the identity $1 \in \Iso(E)$, and the same description holds relativized to any subgroup $S \le \Iso(E)$.
+
+\begin{lemma}[Strong convergence on a dense span]\label{lem:dense-span}
+Let $(a_i)_{i \in I}$ be a net (or filter-indexed family) in $\Iso(E)$ and $a \in \Iso(E)$. If $D \subseteq E$ has dense linear span and $a_i x \to a x$ for every $x \in D$, then $a_i \to a$ in the strong operator topology. Similarly, a sequence $(a_n)$ in $\Iso(E)$ is pointwise Cauchy on all of $E$ as soon as $(a_n x)$ is Cauchy for every $x$ in a set $D \subseteq E$ with dense linear span.
+\end{lemma}
+
+\begin{proof}
+By linearity, $a_i y \to a y$ for every $y \in \operatorname{span}(D)$. Given $x \in E$ and $\varepsilon > 0$, choose $y \in \operatorname{span}(D)$ with $\norm{x - y} < \varepsilon/3$. Then
+\[
+\norm{a_i x - a x} \le \norm{a_i(x - y)} + \norm{a_i y - a y} + \norm{a(y - x)} < \tfrac{2}{3}\varepsilon + \norm{a_i y - a y},
+\]
+which is eventually less than $\varepsilon$. For the Cauchy statement, linearity likewise implies that $(a_n y)$ is Cauchy for every $y \in \operatorname{span}(D)$, and the identical $\varepsilon/3$-estimate applied to $\norm{a_n x - a_m x}$ shows that $(a_n x)$ is Cauchy for every $x \in E$.
+\end{proof}
+
+\begin{lemma}[Polishness of $\Iso(E)$]\label{lem:iso-polish}
+If $E$ is a separable Banach space (over $\R$ or $\C$), then $\Iso(E)$ with the strong operator topology is a Polish group.
+\end{lemma}
+
+\begin{proof}
+Let $(d_n)_{n \in \N}$ be a dense sequence in $E$, and define
+\[
+\Phi : \Iso(E) \longrightarrow E^{\N} \times E^{\N}, \qquad \Phi(a) = \bigl((a d_n)_{n \in \N},\, (a^{-1} d_n)_{n \in \N}\bigr),
+\]
+where $E^{\N} \times E^{\N}$ carries the product topology. Since $E$ is Polish, so is $E^{\N} \times E^{\N}$. The map $\Phi$ is continuous because each evaluation and inversion are continuous. If a net $\Phi(a_i)$ converges to $\Phi(a)$, then $a_i d_n \to a d_n$ for all $n$, so $a_i \to a$ by \Cref{lem:dense-span}; thus $\Phi$ is a topological embedding (injectivity follows from density of $(d_n)$ and continuity of each $a$).
+
+It remains to show that $\Phi(\Iso(E))$ is closed. Suppose $\Phi(a_k) \to (p, q)$ in $E^{\N} \times E^{\N}$. Then $(a_k d_n)$ and $(a_k^{-1} d_n)$ are Cauchy for every $n$. By \Cref{lem:dense-span} and completeness of $E$, there exist maps $a, b : E \to E$ such that $a_k x \to a x$ and $a_k^{-1} x \to b x$ for all $x \in E$. Passing to the limit shows that $a$ and $b$ are linear isometries. For every $x \in E$,
+\[
+\norm{a(b x) - x} \le \norm{a(b x) - a_k(b x)} + \norm{a_k(b x - a_k^{-1} x)} = \norm{a(b x) - a_k(b x)} + \norm{b x - a_k^{-1} x} \to 0,
+\]
+so $a b = \mathrm{id}_E$, and symmetrically $b a = \mathrm{id}_E$. Hence $a \in \Iso(E)$ and $\Phi(a) = (p, q)$ by continuity of $\Phi$. Being homeomorphic to a closed subset of a Polish space, $\Iso(E)$ is Polish.
+\end{proof}
+
+\subsection*{Direct sums of unitary representations}
+Given an arbitrary index set $I$, a family of complex Hilbert spaces $(H_i)_{i \in I}$, and strongly continuous unitary representations $\pi_i : G \to \U(H_i)$ of a topological group $G$, the $\ell^2$-direct sum $H = \bigoplus_{i \in I}^2 H_i$ consists of all tuples $(x_i)_{i \in I}$ with $\sum_{i \in I} \norm{x_i}^2 < \infty$, carrying the inner product $\inner{x}{y} = \sum_{i \in I} \inner{x_i}{y_i}$. The coordinatewise action $\rho(g)(x_i) = (\pi_i(g) x_i)$ defines a unitary representation $\rho : G \to \U(H)$.
+
+\begin{lemma}[Assembling local tests]\label{lem:direct-sum}
+Let $G$ be a $T_0$ topological group. Suppose that for every neighborhood $V$ of $1$ in $G$ there exist a complex Hilbert space $H_V$ and a strongly continuous unitary representation $\pi_V : G \to \U(H_V)$ such that $\pi_V^{-1}(O_V) \subseteq V$ for some neighborhood $O_V$ of $1$ in $\U(H_V)$. Then the $\ell^2$-direct sum $\rho : G \to \U\bigl(\bigoplus_V^2 H_V\bigr)$ is a topological group embedding.
+\end{lemma}
+
+\begin{proof}
+To see that $\rho$ is strongly continuous, let $g_j \to g$ be a net in $G$. For every coordinate vector $\delta_V(v)$ (having $v \in H_V$ in slot $V$ and $0$ elsewhere), $\norm{\rho(g_j)\delta_V(v) - \rho(g)\delta_V(v)} = \norm{\pi_V(g_j)v - \pi_V(g)v} \to 0$. Since the coordinate vectors have dense linear span in $H$, \Cref{lem:dense-span} gives $\rho(g_j) \to \rho(g)$.
+
+Conversely, for any neighborhood $V$ of $1$ in $G$, choose a neighborhood $O_V$ of $1$ in $\U(H_V)$ with $\pi_V^{-1}(O_V) \subseteq V$. Because the canonical inclusion $\delta_V : H_V \to H$ is an isometry satisfying $\rho(g)\delta_V(v) = \delta_V(\pi_V(g)v)$, convergence $\rho(g_j) \to 1$ forces $\pi_V(g_j) \to 1$, so there is a neighborhood $W$ of $1$ in $\U(H)$ with $\rho^{-1}(W) \subseteq \pi_V^{-1}(O_V) \subseteq V$. Thus the topology of $G$ is the pullback along $\rho$ of the strong operator topology on $\U(H)$. Since $G$ is $T_0$ and $\rho$ is a homomorphism, $\rho$ is injective (if $\rho(g) = 1$, then $g$ lies in every neighborhood of $1$ and $1$ lies in every neighborhood of $g$, so $g = 1$) and therefore a topological group embedding.
+\end{proof}
+
+\subsection*{Positive semidefinite kernels}
+Let $X$ be an arbitrary set. A function $K : X \times X \to \C$ is a \emph{positive semidefinite kernel} if $\conj{K(y, x)} = K(x, y)$ for all $x, y \in X$ and for every finite family $x_1, \dots, x_m \in X$ and scalars $c_1, \dots, c_m \in \C$,
+\[
+\sum_{i=1}^m \sum_{j=1}^m \conj{c_i} K(x_i, x_j) c_j \ge 0.
+\]
+Let $F_X$ be the complex vector space of finitely supported functions $X \to \C$, with standard basis $(\delta_x)_{x \in X}$. The formula $\inner{a}{b}_K = \sum_{x, y \in X} \conj{a(x)} K(x, y) b(y)$ defines a positive semidefinite Hermitian sesquilinear form on $F_X$. Passing to the Hausdorff completion (quotienting by the null space $\{a \in F_X : \inner{a}{a}_K = 0\}$ and completing in the induced norm) produces a complex Hilbert space $\Hilb_K$ and vectors $k_x \in \Hilb_K$ (the images of $\delta_x$) such that $\inner{k_x}{k_y} = K(x, y)$ for all $x, y \in X$ and $\spanC\{k_x : x \in X\}$ is dense in $\Hilb_K$. In particular, if $X$ is countable then $\Hilb_K$ is separable.
+
+If a group $\Gamma$ acts on $X$ on the left preserving $K$, i.e., $K(g \cdot x, g \cdot y) = K(x, y)$ for all $g \in \Gamma$ and $x, y \in X$, then for each $g \in \Gamma$ the linear map on $F_X$ sending $\delta_x \mapsto \delta_{g \cdot x}$ preserves $\inner{\cdot}{\cdot}_K$ and extends uniquely to an isometry $\alpha(g)$ of $\Hilb_K$ with $\alpha(g) k_x = k_{g \cdot x}$. By uniqueness of continuous extensions from the dense span of $\{k_x\}$, we have $\alpha(1) = \mathrm{id}$ and $\alpha(g h) = \alpha(g)\alpha(h)$, so each $\alpha(g)$ is surjective and $\alpha : \Gamma \to \U(\Hilb_K)$ is a unitary representation.
+
+\subsection*{Open mapping and joint closures}
+A map $f : X \to Z$ between topological spaces is \emph{nearly open} if for every $x \in X$ and every neighborhood $U$ of $x$, the closure $\cl{f(U)}$ is a neighborhood of $f(x)$.
+
+\begin{lemma}[Matching and open mapping]\label{lem:open-mapping}
+Let $X, Y$ be complete metric spaces, let $Z$ be a Hausdorff space, and let $f : X \to Z$ and $g : Y \to Z$ be continuous nearly open maps. Denoting by $B(y, r)$ the open ball of radius $r$ centered at $y$, if $f(x) \in \cl{g(B(y, r))}$ for some $r > 0$, then there exist $a \in X$ and $b \in Y$ with $f(a) = g(b)$, $d(x, a) \le 2r$, and $d(y, b) \le 2r$.
+
+Consequently, if $H$ is a completely metrizable topological group, $G$ is a Hausdorff topological group, and $f : H \to G$ is a continuous nearly open homomorphism, then $f$ is an open map. If moreover $f$ has dense image, then $f$ is surjective.
+\end{lemma}
+
+\begin{proof}
+Observe that if $f(x) \in \cl{g(B(y, r))}$ and $s > 0$, then $\cl{f(B(x, s))}$ is a neighborhood of $f(x)$ and hence meets $g(B(y, r))$, giving $b \in B(y, r)$ with $g(b) \in \cl{f(B(x, s))}$. For any $t > 0$, applying the same observation with the roles of $f$ and $g$ swapped yields $a \in B(x, s)$ with $f(a) \in \cl{g(B(b, t))}$. Starting with $(x_0, y_0) = (x, y)$ and $r_n = r \cdot 2^{-n}$, iterating with $s = r_n$ and $t = r_{n+1}$ gives sequences $(x_n)$ in $X$ and $(y_n)$ in $Y$ satisfying $f(x_n) \in \cl{g(B(y_n, r_n))}$, $d(x_n, x_{n+1}) \le r_n$, and $d(y_n, y_{n+1}) \le r_n$. By completeness, $x_n \to a$ and $y_n \to b$ with $d(x, a) \le \sum_{n=0}^{\infty} r_n = 2r$ and $d(y, b) \le 2r$. If $f(a) \ne g(b)$, pick disjoint open neighborhoods $U \ni f(a)$ and $V \ni g(b)$, and choose $\varepsilon > 0$ with $g(B(b, \varepsilon)) \subseteq V$. For sufficiently large $n$ we have $f(x_n) \in U$, $d(y_n, b) < \varepsilon/2$, and $r_n < \varepsilon/2$; since $f(x_n) \in \cl{g(B(y_n, r_n))}$, there exists $z \in B(y_n, r_n) \subseteq B(b, \varepsilon)$ with $g(z) \in U \cap V$, a contradiction. Thus $f(a) = g(b)$.
+
+For the homomorphism statement, fix a compatible complete metric $d$ on $H$ and let $U$ be a neighborhood of $1$ in $H$. By continuity of $(a, b) \mapsto b a^{-1}$, there exists $\varepsilon > 0$ such that $d(1, a) < \varepsilon$ and $d(1, b) < \varepsilon$ imply $b a^{-1} \in U$. Set $r = \varepsilon/4$. Since $f$ is nearly open, $W = \cl{f(B(1, r))}$ is a neighborhood of $1 = f(1)$ in $G$. For any $g \in W$, the map $x \mapsto g f(x)$ is also continuous and nearly open (as left multiplication is a homeomorphism of $G$), and $g f(1) = g \in \cl{f(B(1, r))}$. The first part gives $a, b \in H$ with $g f(a) = f(b)$ and $d(1, a), d(1, b) \le 2r < \varepsilon$. Hence $b a^{-1} \in U$ and $g = f(b) f(a)^{-1} = f(b a^{-1}) \in f(U)$. Thus $W \subseteq f(U)$, so $f(U)$ is a neighborhood of $1$; by translation invariance, $f$ is an open map. Finally, if $f(H)$ is dense and open in $G$, it is a closed subgroup (its complement is a union of open cosets) containing a dense subset, so $f(H) = G$.
+\end{proof}
+
+\begin{corollary}[Closed embeddings of completely metrizable groups]\label{cor:closed-embedding}
+If $H$ is a completely metrizable topological group, $G$ is a Hausdorff topological group, and $f : H \to G$ is a topological group embedding, then $f(H)$ is closed in $G$.
+\end{corollary}
+
+\begin{proof}
+Let $S = \cl{f(H)}$, which is a Hausdorff topological group, and view $f$ as a map $f_0 : H \to S$. Because $f_0$ is a topological embedding with dense image, it is nearly open: for any $x \in H$ and neighborhood $U$ of $x$, choose an open set $V \subseteq S$ with $f_0^{-1}(V) \subseteq U$ and $f_0(x) \in V$; density of $f_0(H)$ implies $V \subseteq \cl{V \cap f_0(H)} = \cl{f_0(f_0^{-1}(V))} \subseteq \cl{f_0(U)}$. By \Cref{lem:open-mapping}, $f_0$ is surjective, so $f(H) = S$ is closed.
+\end{proof}
+
+We now state the abstract criterion producing both our unitary quotients and their continuous-section upgrades.
+
+\begin{proposition}[Joint-closure quotient criterion]\label{prop:joint-closure}
+Let $H$ and $G$ be completely metrizable topological groups, let $D$ be an abstract group, and let $a : D \to H$ and $b : D \to G$ be group homomorphisms. Suppose that $a$ \emph{controls $b$ at the identity}: for every neighborhood $V$ of $1$ in $G$, there exists a neighborhood $U$ of $1$ in $H$ such that for all $d \in D$, $a(d) \in U$ implies $b(d) \in V$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item Suppose $b(D)$ is dense in $G$ and that $a$ and $b$ satisfy \emph{local density}: for every neighborhood $U$ of $1$ in $H$, the closure $\cl{b(a^{-1}(U))}$ is a neighborhood of $1$ in $G$. Then there exist a closed subgroup $S \le H$ and a continuous open surjective homomorphism $p : S \to G$.
+\item Suppose there exists a map $c : G \to D$ such that $a \circ c : G \to H$ is continuous and $b \circ c = \mathrm{id}_G$. Then there exist a closed subgroup $S \le H$, a continuous open surjective homomorphism $p : S \to G$, and a continuous map $s : G \to S$ with $p \circ s = \mathrm{id}_G$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $J = \cl{\{(a(d), b(d)) : d \in D\}} \le H \times G$, which is a closed subgroup of the completely metrizable group $H \times G$ and hence completely metrizable. Let $\pi_1 : J \to H$ and $\pi_2 : J \to G$ be the coordinate projections, both continuous homomorphisms.
+
+We first show that $\pi_1$ is a topological embedding. Let $V$ be any neighborhood of $1$ in $G$. Since $G$ is regular (being a topological group), choose a closed neighborhood $W \subseteq V$ of $1$. By hypothesis, there is a neighborhood $U$ of $1$ in $H$ such that $a(d) \in U \implies b(d) \in W$ for all $d \in D$. Let $U_0 = \operatorname{int}(U)$. The set $C = ((H \setminus U_0) \times G) \cup (H \times W)$ is closed in $H \times G$ and contains $(a(d), b(d))$ for every $d \in D$, hence contains $J$. Therefore, for every $(h, g) \in J$, $h \in U_0$ implies $g \in W \subseteq V$. It follows that for every neighborhood $R$ of $(1, 1)$ in $H \times G$ (which contains $U_1 \times V$ for neighborhoods $U_1 \ni 1$ in $H$ and $V \ni 1$ in $G$), the preimage $\pi_1^{-1}(U_1 \cap U_0)$ lies in $R \cap J$. Thus the topology of $J$ is the pullback along $\pi_1$. Since $J$ is Hausdorff, $\pi_1$ is injective and hence a topological group embedding. By \Cref{cor:closed-embedding}, $S = \pi_1(J)$ is a closed subgroup of $H$, and $\pi_1$ gives a topological group isomorphism $e : S \xrightarrow{\,\sim\,} J$ (inverse to $\pi_1 : J \to S$). Set $p = \pi_2 \circ e : S \to G$, a continuous homomorphism.
+
+In case (i), let $U$ be a neighborhood of $1$ in $J$. Since $\pi_1$ is an embedding, there exists a neighborhood $V$ of $1$ in $H$ with $\pi_1^{-1}(V) \subseteq U$. For every $d \in a^{-1}(V)$, we have $(a(d), b(d)) \in \pi_1^{-1}(V) \subseteq U$, so $b(a^{-1}(V)) \subseteq \pi_2(U)$. By local density, $\cl{\pi_2(U)}$ contains $\cl{b(a^{-1}(V))}$, which is a neighborhood of $1$ in $G$. By translation invariance, $\pi_2$ is nearly open; by \Cref{lem:open-mapping}, $\pi_2$ is open. Since $\pi_2(J)$ contains the dense set $b(D)$, $\pi_2$ is also surjective. Composing with the homeomorphism $e$ shows that $p$ is continuous, open, and surjective.
+
+In case (ii), define $j : G \to J$ by $j(g) = (a(c(g)), b(c(g))) = (a(c(g)), g)$. Since $\pi_1 \circ j = a \circ c$ is continuous and $\pi_1$ is an embedding, $j$ is continuous. Set $s = e^{-1} \circ j : G \to S$. Then $s$ is continuous and $p(s(g)) = \pi_2(j(g)) = g$ for all $g \in G$, so $p$ is surjective. To verify that $p$ is open, consider the continuous map $r : G \to S$ given by $r(g) = s(g) s(1)^{-1}$. It satisfies $r(1) = 1$ and $p(r(g)) = p(s(g)) p(s(1))^{-1} = g$. For any neighborhood $U$ of $1$ in $S$, the preimage $r^{-1}(U)$ is a neighborhood of $1$ in $G$ contained in $p(U)$. By translation invariance, $p$ is an open map.
+\end{proof}
+
+\section{Simultaneous Free Unitary Dilations}\label{sec:dilation}
+
+Let $I$ be an index set and let $F(I)$ denote the free group on $I$. Write the alphabet of signed letters as $\Sigma = I \times \{+, -\}$, identifying $(i, +)$ with the generator $i \in F(I)$ and $(i, -)$ with $i^{-1}$. For a letter $a = (i, \sigma) \in \Sigma$, write $\bar{a} = (i, -\sigma)$ for its opposite, and for a word $\ell = a_1 \cdots a_m$ in $\Sigma$, write $\ell^{-1} = \bar{a}_m \cdots \bar{a}_1$. Every element $g \in F(I)$ is represented uniquely by a reduced word $w(g)$ (containing no adjacent pair $a \bar{a}$), with length $|g|$.
+
+Let $E$ be a complex Hilbert space. A \emph{contractive free-group system} on $(I, E)$ assigns to each signed letter $a \in \Sigma$ a bounded linear operator $A_a : E \to E$ such that
+\[
+\norm{A_a x} \le \norm{x} \quad \text{and} \quad \inner{x}{A_{\bar{a}} y} = \inner{A_a x}{y} \qquad (x, y \in E,\, a \in \Sigma).
+\]
+Thus $A_{\bar{a}} = A_a^*$. For a word $\ell = a_1 \cdots a_m$ in $\Sigma$, define $A_\ell = A_{a_1} \cdots A_{a_m}$ (with $A_\emptyset = \mathrm{id}_E$), and for $g \in F(I)$ define the \emph{reduced product} $A_{\mathrm{red}}(g) = A_{w(g)}$. By induction on word length, $\norm{A_\ell x} \le \norm{x}$ and $\inner{x}{A_{\ell^{-1}} y} = \inner{A_\ell x}{y}$, whence $\inner{x}{A_{\mathrm{red}}(g^{-1}) y} = \inner{A_{\mathrm{red}}(g) x}{y}$. Define a scalar kernel $K_A$ on $X = F(I) \times E$ by
+\[
+K_A\bigl((g, x), (h, y)\bigr) = \inner{x}{A_{\mathrm{red}}(g^{-1} h) y}.
+\]
+Notice that $K_A((g, x), (g, y)) = \inner{x}{y}$, that
+\[
+\conj{K_A\bigl((g, x), (h, y)\bigr)} = \inner{A_{\mathrm{red}}(g^{-1} h) y}{x} = \inner{y}{A_{\mathrm{red}}(h^{-1} g) x} = K_A\bigl((h, y), (g, x)\bigr),
+\]
+and that $K_A$ is invariant under the left action $k \cdot (g, x) = (k g, x)$ of $F(I)$.
+
+\begin{lemma}[Leaf cancellation in the free group]\label{lem:leaf}
+Let $g, h \in F(I)$ satisfy $|h| \le |g|$ and $h \ne g$. If the reduced word of $g$ is $w(g) = p a$ with last letter $a \in \Sigma$, then the reduced word of $h^{-1} g$ is $w(h^{-1} p) a$.
+\end{lemma}
+
+\begin{proof}
+Write $w(p)$ for the reduced word $p$ (which is already reduced because $p a$ is reduced) and induct on the length of $p$. If $p = \emptyset$, then $|g| = 1$, so either $h = 1$ (giving $h^{-1} g = a = w(h^{-1}) a$) or $w(h) = b$ with $b \ne a$, in which case $\bar{b} a$ is reduced and equals $w(h^{-1} g)$, while $w(h^{-1}) = \bar{b}$.
+
+If $p = b p'$ for a letter $b \in \Sigma$, then $h = 1$ gives $w(g) = p a = w(p) a$. Otherwise write $w(h) = c \ell'$. If $c = b$, then $h^{-1} g = (\ell')^{-1} p' a$ and $h^{-1} p = (\ell')^{-1} p'$, with $|\ell'| \le |p' a|$ and $\ell' \ne p' a$, so the induction hypothesis applies. If $c \ne b$, then $\bar{c} \ne \bar{b}$, so the concatenation $w(h)^{-1} w(p) a = (\ell')^{-1} \bar{c} b p' a$ is already reduced (since $w(h)^{-1}$ and $b p' a$ are both reduced and no cancellation occurs at the junction $\bar{c} b$). Dropping the final letter $a$ yields the reduced word $w(h)^{-1} w(p)$ of $h^{-1} p$, completing the proof.
+\end{proof}
+
+\begin{theorem}[Simultaneous free unitary dilation]\label{thm:dilation}
+Let $A = (A_a)_{a \in \Sigma}$ be a contractive free-group system on $(I, E)$. Then $K_A$ is a positive semidefinite kernel on $F(I) \times E$. Letting $F = \Hilb_{K_A}$, defining $j : E \to F$ by $j(x) = k_{(1, x)}$, and letting $\pi : F(I) \to \U(F)$ be the unitary representation induced by $k \cdot (g, x) = (k g, x)$, we have:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $j$ is a linear isometry;
+\item $\inner{j(x)}{\pi(g) j(y)} = \inner{x}{A_{\mathrm{red}}(g) y}$ for all $g \in F(I)$ and $x, y \in E$, i.e., $j^* \pi(g) j = A_{\mathrm{red}}(g)$;
+\item if $\norm{A_{\mathrm{red}}(g) x} = \norm{x}$, then $\pi(g) j(x) = j(A_{\mathrm{red}}(g) x)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+To prove positive semidefiniteness of $K_A$, it suffices to show that for every finite index set $S$ and every choice of $g_i \in F(I)$ and $x_i \in E$ ($i \in S$), the energy
+\[
+\mathcal{E}(S, g, x) = \sum_{i, j \in S} K_A\bigl((g_i, x_i), (g_j, x_j)\bigr)
+\]
+is real and nonnegative. (Hermitian symmetry already guarantees that $\mathcal{E}(S, g, x) \in \R$.) We induct on $L = \sum_{i \in S} |g_i|$.
+
+If $g_i = 1$ for every $i \in S$, then $K_A((g_i, x_i), (g_j, x_j)) = \inner{x_i}{x_j}$, so
+\[
+\mathcal{E}(S, g, x) = \Bigl\langle \sum_{i \in S} x_i, \sum_{j \in S} x_j \Bigr\rangle = \Bigl\| \sum_{i \in S} x_i \Bigr\|^2 \ge 0.
+\]
+Otherwise, pick $m \in S$ maximizing $|g_m|$, so $|g_m| \ge 1$. Write $w(g_m) = p a$ with $a \in \Sigma$, and let $t = g_m$. Define modified data $(\tilde{g}, \tilde{x})$ by setting $(\tilde{g}_i, \tilde{x}_i) = (p, A_a x_i)$ when $g_i = t$, and $(\tilde{g}_i, \tilde{x}_i) = (g_i, x_i)$ when $g_i \ne t$. For any pair $(i, j) \in S \times S$:
+\begin{itemize}
+\item if $g_i \ne t$ and $g_j \ne t$, the $(i, j)$-terms in $\mathcal{E}(S, g, x)$ and $\mathcal{E}(S, \tilde{g}, \tilde{x})$ coincide;
+\item if $g_i \ne t$ and $g_j = t$, then $|g_i| \le |t|$, so \Cref{lem:leaf} gives $w(g_i^{-1} t) = w(g_i^{-1} p) a$ and hence $A_{\mathrm{red}}(g_i^{-1} t) x_j = A_{\mathrm{red}}(g_i^{-1} p) (A_a x_j)$, so the $(i, j)$-terms coincide;
+\item if $g_i = t$ and $g_j \ne t$, the $(i, j)$-terms coincide by Hermitian symmetry;
+\item if $g_i = g_j = t$, the difference of the $(i, j)$-terms is $\inner{x_i}{x_j} - \inner{A_a x_i}{A_a x_j}$.
+\end{itemize}
+Setting $z = \sum_{i \in S,\, g_i = t} x_i$, summing over all pairs yields
+\[
+\mathcal{E}(S, g, x) - \mathcal{E}(S, \tilde{g}, \tilde{x}) = \norm{z}^2 - \norm{A_a z}^2 \ge 0,
+\]
+because $A_a$ is a contraction. Since $|p| < |t|$, we have $\sum_{i \in S} |\tilde{g}_i| < L$, so $\mathcal{E}(S, \tilde{g}, \tilde{x}) \ge 0$ by the induction hypothesis, and therefore $\mathcal{E}(S, g, x) \ge 0$.
+
+Now form $F = \Hilb_{K_A}$, $j(x) = k_{(1, x)}$, and $\pi : F(I) \to \U(F)$ as in \Cref{sec:prelim}. For all $x, y \in E$ and $c \in \C$, the identity $\inner{k_{(1, u)}}{k_{(1, v)}} = K_A((1, u), (1, v)) = \inner{u}{v}$ gives $\norm{j(x + y) - j(x) - j(y)}^2 = 0$, $\norm{j(c x) - c j(x)}^2 = 0$, and $\norm{j(x)}^2 = \norm{x}^2$, because $\inner{\cdot}{\cdot}$ is sesquilinear. Thus $j$ is a linear isometry, proving (i). For (ii),
+\[
+\inner{j(x)}{\pi(g) j(y)} = \inner{k_{(1, x)}}{k_{(g, y)}} = K_A\bigl((1, x), (g, y)\bigr) = \inner{x}{A_{\mathrm{red}}(g) y}.
+\]
+Finally, if $\norm{A_{\mathrm{red}}(g) x} = \norm{x}$, then using (i), (ii), and unitarity of $\pi(g)$,
+\begin{align*}
+\norm{\pi(g) j(x) - j(A_{\mathrm{red}}(g) x)}^2
+&= \norm{\pi(g) j(x)}^2 - 2\operatorname{Re}\inner{j(A_{\mathrm{red}}(g) x)}{\pi(g) j(x)} + \norm{j(A_{\mathrm{red}}(g) x)}^2 \\
+&= \norm{x}^2 - 2\operatorname{Re}\inner{A_{\mathrm{red}}(g) x}{A_{\mathrm{red}}(g) x} + \norm{A_{\mathrm{red}}(g) x}^2 = 0,
+\end{align*}
+so $\pi(g) j(x) = j(A_{\mathrm{red}}(g) x)$, establishing (iii).
+\end{proof}
+
+\section{Finite-Rank Ray Tests and the Inductive Construction}\label{sec:inductive}
+
+Let $\Gamma = F(\N)$ be the free group on countably many generators $\{e_n : n \in \N\}$, and let $\Gamma_n = \langle e_0, \dots, e_{n-1} \rangle \le \Gamma$ (so $\Gamma_0 = \{1\}$ and $\Gamma = \bigcup_{n=0}^{\infty} \Gamma_n$). Note that an element $w \in \Gamma$ lies in $\Gamma_n$ if and only if every letter occurring in its reduced word $w_{\mathrm{red}}$ has generator index strictly less than $n$.
+
+\subsection*{Vanishing coefficients and finite-rank tests}
+Given a subgroup $S \le D$, a unitary representation $\pi : D \to \U(E)$, and a vector $v \in E$, let $\mathcal{O}_S = \spanC\{\pi(g) v : g \in S\}$. We say that the diagonal coefficient \emph{vanishes at infinity on $S$} if for every $\varepsilon > 0$, the set $\{g \in S : |\inner{v}{\pi(g) v}| \ge \varepsilon\}$ is finite.
+
+\begin{lemma}[Vanishing on the cyclic span]\label{lem:vanishing}
+If the diagonal coefficient vanishes at infinity on $S$, then for all $x, y \in \mathcal{O}_S$ and all $\varepsilon > 0$, the set $\{g \in S : |\inner{x}{\pi(g) y}| \ge \varepsilon\}$ is finite.
+\end{lemma}
+
+\begin{proof}
+First take $y = v$. For a generator $x = \pi(t) v$ with $t \in S$, we have $\inner{\pi(t) v}{\pi(g) v} = \inner{v}{\pi(t^{-1} g) v}$, and $g \mapsto t^{-1} g$ is a bijection of $S$. By linearity in $x$ (via the triangle inequality), the conclusion holds for all $x \in \mathcal{O}_S$ and $y = v$. Next, for fixed $x \in \mathcal{O}_S$ and a generator $y = \pi(t) v$ with $t \in S$, we have $\inner{x}{\pi(g) \pi(t) v} = \inner{x}{\pi(g t) v}$, and $g \mapsto g t$ is a bijection of $S$. Linearity in $y$ finishes the proof.
+\end{proof}
+
+A \emph{finite-rank orbit test} for $(S, \pi, v)$ is a bounded linear operator $T : E \to E$ that is self-adjoint ($\inner{T x}{y} = \inner{x}{T y}$) and whose range lies in a finite-dimensional subspace $W \subseteq \mathcal{O}_S$. Notice that finite-rank orbit tests are closed under addition and multiplication by real scalars.
+
+\begin{lemma}[Decay of finite-rank tests]\label{lem:test-decay}
+Suppose the diagonal coefficient vanishes at infinity on $S$, and let $T$ be a finite-rank orbit test for $(S, \pi, v)$. Then for every $x \in \mathcal{O}_S$ and every $\varepsilon > 0$, the set $\{g \in S : \norm{T(\pi(g) x)} \ge \varepsilon\}$ is finite.
+\end{lemma}
+
+\begin{proof}
+Let $W \subseteq \mathcal{O}_S$ be a finite-dimensional subspace containing $T(E)$, and let $u_1, \dots, u_d$ be an orthonormal basis of $W$. For every $g \in S$,
+\[
+\norm{T(\pi(g) x)}^2 = \sum_{j=1}^d |\inner{u_j}{T(\pi(g) x)}|^2 = \sum_{j=1}^d |\inner{T u_j}{\pi(g) x}|^2.
+\]
+Since each $T u_j$ lies in $W \subseteq \mathcal{O}_S$, \Cref{lem:vanishing} shows that each term is bounded below by $\varepsilon^2 / d$ for only finitely many $g \in S$ (if $d = 0$, $T = 0$). Hence $\{g \in S : \norm{T(\pi(g) x)} \ge \varepsilon\}$ is finite.
+\end{proof}
+
+Define the sequence of contraction factors
+\[
+\lambda_k = \frac{k}{k + 4} \qquad (k \in \N).
+\]
+Then $0 \le \lambda_k < 1$, $1 - \lambda_k = 4/(k + 4)$, and $\lambda_k \to 1$ as $k \to \infty$.
+
+\begin{proposition}[Strict ray tests]\label{prop:ray-test}
+Suppose $\norm{v} = 1$ and the diagonal coefficient vanishes at infinity on $S$. Let $F \subseteq S$ be a finite subset and let $k \in \N$. Then there exists a finite-rank orbit test $T$ for $(S, \pi, v)$ such that:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\norm{T x} \le \lambda_k \norm{x}$ for all $x \in E$;
+\item $T(\pi(g) v) = \lambda_k \pi(g) v$ for all $g \in F$;
+\item for every $g \in S$, there exists $r \in [0, \lambda_k]$ such that $\norm{T(\pi(g) v) - r \pi(g) v} \le (1 - \lambda_k)/2$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We first prove by induction on $n \in \N$ that there exists a finite-rank orbit test $R_n$ satisfying $\norm{R_n x} \le n \norm{x}$ for all $x \in E$, $R_n(\pi(g) v) = n \pi(g) v$ for all $g \in F$, and such that for every $g \in S$ there exists $s \in [0, n]$ with $\norm{R_n(\pi(g) v) - s \pi(g) v} \le 2$.
+
+For $n = 0$, take $R_0 = 0$. Given $R_n$, \Cref{lem:test-decay} implies that the set $B = \{g \in S : \norm{R_n(\pi(g) v)} \ge 1\}$ is finite. Put $F' = F \cup B \subseteq S$, and let $P$ be the orthogonal projection onto $\spanC\{\pi(g) v : g \in F'\}$. Then $P$ is a finite-rank orbit test with $\norm{P x} \le \norm{x}$ and $P(\pi(g) v) = \pi(g) v$ for all $g \in F'$. Set $R_{n+1} = R_n + P$. Clearly $\norm{R_{n+1} x} \le (n+1)\norm{x}$ and $R_{n+1}(\pi(g) v) = (n+1)\pi(g) v$ for $g \in F \subseteq F'$. For an arbitrary $g \in S$:
+\begin{itemize}
+\item if $g \in F'$, pick $s \in [0, n]$ with $\norm{R_n(\pi(g) v) - s \pi(g) v} \le 2$; then $s + 1 \in [0, n+1]$ and $R_{n+1}(\pi(g) v) - (s+1)\pi(g) v = R_n(\pi(g) v) - s \pi(g) v$, which has norm at most $2$;
+\item if $g \notin F'$, then $g \notin B$ so $\norm{R_n(\pi(g) v)} < 1$, and taking $s = 0$ gives $\norm{R_{n+1}(\pi(g) v)} \le \norm{R_n(\pi(g) v)} + \norm{P(\pi(g) v)} < 1 + 1 = 2$.
+\end{itemize}
+Now set $T = (k + 4)^{-1} R_k$. Since $(k+4)^{-1} k = \lambda_k$ and $(k+4)^{-1} \cdot 2 = (1 - \lambda_k)/2$, properties (i)--(iii) follow immediately (with $r = (k+4)^{-1} s$).
+\end{proof}
+
+\subsection*{The transitive approximation relation}
+Fix a group $G$ equipped with a compatible left-invariant metric $d$ (so $d(g x, g y) = d(x, y)$). For a normed space $E$ (over $\R$ or $\C$), elements $g, h \in G$, and vectors $x, y \in E$, we write
+\[
+(g, x) \preceq (h, y)
+\]
+if there exists $r \in [0, 1]$ such that
+\[
+\norm{x - r y} \le \frac{1 - r}{2} \qquad \text{and} \qquad r\, d(g, h) \le 1 - r.
+\]
+The elementary properties of this relation are collected in the following lemma.
+
+\begin{lemma}[Calculus of $\preceq$]\label{lem:approx}
+Let $E, F$ be complex normed spaces and let $g, h, t \in G$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Reflexivity:} $(g, x) \preceq (g, x)$ (take $r = 1$).
+\item \emph{Transitivity:} if $(g, x) \preceq (h, y)$ and $(h, y) \preceq (t, z)$, then $(g, x) \preceq (t, z)$.
+\item \emph{Contractions:} if $L : E \to F$ is a complex linear map with $\norm{L u} \le \norm{u}$ for all $u \in E$ and $(g, x) \preceq (h, y)$, then $(g, L x) \preceq (h, L y)$.
+\item \emph{Left invariance:} if $(g, x) \preceq (h, y)$ and $k \in G$, then $(k g, x) \preceq (k h, y)$.
+\item \emph{Metric control:} if $(g, x) \preceq (h, y)$, $\norm{y} = 1$, and $\norm{x} > 1 - \min(1/4, \varepsilon/4)$ for some $\varepsilon > 0$, then $d(g, h) < \varepsilon$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i), (iii), and (iv) are immediate (for (iv), $d(k g, k h) = d(g, h)$). For (ii), let $r, s \in [0, 1]$ witness $(g, x) \preceq (h, y)$ and $(h, y) \preceq (t, z)$. Set $p = r s \in [0, 1]$. Then
+\[
+\norm{x - r s z} \le \norm{x - r y} + r\norm{y - s z} \le \frac{1 - r}{2} + r \frac{1 - s}{2} = \frac{1 - r s}{2},
+\]
+and
+\[
+r s\, d(g, t) \le r s\, d(g, h) + r s\, d(h, t) \le r\, d(g, h) + r s\, d(h, t) \le (1 - r) + r(1 - s) = 1 - r s.
+\]
+For (v), let $r \in [0, 1]$ witness $(g, x) \preceq (h, y)$. Then
+\[
+1 - \min(1/4, \varepsilon/4) < \norm{x} \le \norm{x - r y} + r \norm{y} \le \frac{1 - r}{2} + r = \frac{1 + r}{2},
+\]
+so $1 - r < 2 \min(1/4, \varepsilon/4) = \min(1/2, \varepsilon/2)$. Hence $r > 1/2$ and $1 - r < \varepsilon/2$, giving $d(g, h) \le (1 - r)/r < \varepsilon$.
+\end{proof}
+
+\subsection*{Tests and adjoining a generator}
+Fix a surjective enumeration $\sigma : \N \to \Gamma$, and for each $k \in \N$ define the finite set
+\[
+\mathcal{T}_k = \{\sigma(i) : i < k\} \cap \Gamma_k \subseteq \Gamma_k.
+\]
+Since every word $w \in \Gamma$ lies in $\Gamma_n$ for all sufficiently large $n$ and equals $\sigma(i)$ for some $i$, we have $w \in \mathcal{T}_k$ for all sufficiently large $k$.
+
+Let $(E, \pi, v, \tau)$ be a tuple consisting of a complex Hilbert space $E$, a unit vector $v \in E$, a unitary representation $\pi : \Gamma \to \U(E)$, and a homomorphism $\tau : \Gamma \to G$. For $n \ge 0$ and $k \le n$, a \emph{stage-$(n, k)$ test} for $(E, \pi, v, \tau)$ is a pair $(T, U)$ where $T$ is a finite-rank orbit test for $(\Gamma_n, \pi, v)$ and $U \subseteq G$ is an open neighborhood of $1$ such that:
+\begin{enumerate}[label=\textup{(T\arabic*)}]
+\item $\norm{T x} \le \lambda_k \norm{x}$ for all $x \in E$;
+\item $T(\pi(w) v) = \lambda_k \pi(w) v$ for all $w \in \mathcal{T}_k$;
+\item if $k = 0$, then $U = G$;
+\item for every $b \in G$ with $b \in U$ or $b^{-1} \in U$ and every $w \in \Gamma_n$, there exists $z \in \Gamma_n$ such that $(b \tau(w), T(\pi(w) v)) \preceq (\tau(z), \pi(z) v)$.
+\end{enumerate}
+
+\begin{lemma}[Existence of tests]\label{lem:exists-test}
+If the diagonal coefficient of $(E, \pi, v)$ vanishes at infinity on $\Gamma_n$, then for every $k \le n$ there exists a stage-$(n, k)$ test $(T, U)$ for $(E, \pi, v, \tau)$.
+\end{lemma}
+
+\begin{proof}
+Since $\mathcal{T}_k \subseteq \Gamma_k \subseteq \Gamma_n$, \Cref{prop:ray-test} yields a finite-rank orbit test $T$ satisfying (T1), (T2), and such that for every $w \in \Gamma_n$ there exists $r \in [0, \lambda_k]$ with $\norm{T(\pi(w) v) - r \pi(w) v} \le (1 - \lambda_k)/2$. By \Cref{lem:test-decay}, the set $B = \{w \in \Gamma_n : \norm{T(\pi(w) v)} \ge 1/2\}$ is finite. If $k = 0$, then $\lambda_0 = 0$ so $T = 0$ and $B = \emptyset$; set $U = G$. In general, define
+\[
+U = \bigcap_{w \in B} \bigl\{b \in G : d(b \tau(w), \tau(w)) < 1 - \lambda_k \text{ and } d(b^{-1} \tau(w), \tau(w)) < 1 - \lambda_k\bigr\}.
+\]
+Because $B$ is finite, $1 - \lambda_k > 0$, and multiplication and inversion are continuous in $G$, the set $U$ is an open neighborhood of $1$ (and $U = G$ when $B = \emptyset$).
+
+To check (T4), let $b \in G$ satisfy $b \in U$ or $b^{-1} \in U$, and let $w \in \Gamma_n$. We take $z = w$. If $w \notin B$, then $\norm{T(\pi(w) v)} < 1/2$, so taking $r = 0$ witnesses $(b \tau(w), T(\pi(w) v)) \preceq (\tau(w), \pi(w) v)$. If $w \in B$, choose $r \in [0, \lambda_k]$ with $\norm{T(\pi(w) v) - r \pi(w) v} \le (1 - \lambda_k)/2 \le (1 - r)/2$. Since $b \in U$ or $b^{-1} \in U$, we have $d(b \tau(w), \tau(w)) < 1 - \lambda_k \le 1 - r$, and as $r \le \lambda_k < 1$, we get $r\, d(b \tau(w), \tau(w)) \le 1 - r$. Thus $(b \tau(w), T(\pi(w) v)) \preceq (\tau(w), \pi(w) v)$.
+\end{proof}
+
+Now suppose $(T, U)$ is a stage-$(n, k)$ test for $(E, \pi, v, \tau)$ and $b \in U$. We define a contractive free-group system $A$ on $(\N, E)$ by setting
+\[
+A_{(n, \pm)} = T, \qquad A_{(i, +)} = \pi(e_i), \qquad A_{(i, -)} = \pi(e_i)^{-1} \qquad (i \ne n).
+\]
+Since $\norm{T} \le \lambda_k < 1$, $T = T^*$, and each $\pi(e_i)$ is unitary ($\pi(e_i)^* = \pi(e_i)^{-1}$), this is a valid contractive free-group system. Applying \Cref{thm:dilation} yields a complex Hilbert space $E'$, a linear isometry $j : E \to E'$, and a unitary representation $\pi' : \Gamma \to \U(E')$ with $j^* \pi'(w) j = A_{\mathrm{red}}(w)$ for all $w \in \Gamma$. Set $v' = j(v)$ (so $\norm{v'} = 1$), and define the homomorphism $\tau' : \Gamma \to G$ on generators by
+\[
+\tau'(e_n) = b, \qquad \tau'(e_i) = \tau(e_i) \quad (i \ne n).
+\]
+Note that for every word $\ell$ using only letters of index $< n$ we have $A_\ell = \pi(\ell)$, hence $A_{\mathrm{red}}(w) = \pi(w)$ for all $w \in \Gamma_n$. Since $\pi(w)$ is unitary, \Cref{thm:dilation}(iii) gives
+\begin{equation}\label{eq:old-vectors}
+\pi'(w) v' = j(\pi(w) v) \qquad (w \in \Gamma_n),
+\end{equation}
+and therefore $\inner{v'}{\pi'(w) v'} = \inner{v}{\pi(w) v}$ and $\tau'(w) = \tau(w)$ for all $w \in \Gamma_n$. Moreover, for every $w \in \mathcal{T}_k \subseteq \Gamma_n$, since $A_{\mathrm{red}}(e_n) = T$, \Cref{thm:dilation}(ii) and (T2) give
+\begin{equation}\label{eq:trained-inner}
+\inner{\pi'(w) v'}{\pi'(e_n) \pi'(w) v'} = \inner{j(\pi(w) v)}{\pi'(e_n) j(\pi(w) v)} = \inner{\pi(w) v}{T(\pi(w) v)} = \lambda_k.
+\end{equation}
+
+\begin{proposition}[Step preservation]\label{prop:step}
+In the setting above, assume that the diagonal coefficient of $(E, \pi, v)$ vanishes at infinity on $\Gamma_n$ and that $(\tau(w), \inner{v}{\pi(w) v}) \preceq (1, 1)$ for all $w \in \Gamma_n$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Compression control:} for every $w \in \Gamma_{n+1}$, there exists $z \in \Gamma_n$ with $(\tau'(w), j^* \pi'(w) v') \preceq (\tau(z), \pi(z) v)$. Consequently, $(\tau'(w), \inner{v'}{\pi'(w) v'}) \preceq (1, 1)$ for all $w \in \Gamma_{n+1}$.
+\item \emph{Vanishing:} the diagonal coefficient of $(E', \pi', v')$ vanishes at infinity on $\Gamma_{n+1}$.
+\item \emph{Persistence of earlier tests:} for every $m \le n$ and every stage-$(n, m)$ test $(T_0, U_0)$ for $(E, \pi, v, \tau)$, the pair $(j T_0 j^*, U_0)$ is a stage-$(n+1, m)$ test for $(E', \pi', v', \tau')$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) Since $j^* \pi'(w) v' = A_{\mathrm{red}}(w) v$, it suffices to show by induction on the length of a word $\ell$ in letters of index $\le n$ that there exists $z \in \Gamma_n$ with $(\tau'(\ell), A_\ell v) \preceq (\tau(z), \pi(z) v)$. For $\ell = \emptyset$ take $z = 1$. Suppose $\ell = a \ell'$ and $(\tau'(\ell'), A_{\ell'} v) \preceq (\tau(z), \pi(z) v)$ with $z \in \Gamma_n$.
+\begin{itemize}
+\item If $a = (i, \sigma)$ with $i < n$, then $A_a = \pi(a)$ and $\tau'(a) = \tau(a) \in \tau(\Gamma_n)$. By \Cref{lem:approx}(iii)--(iv), $(\tau'(a) \tau'(\ell'), \pi(a) A_{\ell'} v) \preceq (\tau(a z), \pi(a z) v)$, and $a z \in \Gamma_n$.
+\item If $a = (n, \pm)$, then $A_a = T$ and $\tau'(a) = b^{\pm 1}$. Since $b \in U$, either $\tau'(a) \in U$ or $\tau'(a)^{-1} \in U$. By \Cref{lem:approx}(iii)--(iv) we obtain $(\tau'(a)\tau'(\ell'), T(A_{\ell'} v)) \preceq (\tau'(a)\tau(z), T(\pi(z) v))$, and by (T4) there exists $z' \in \Gamma_n$ with $(\tau'(a)\tau(z), T(\pi(z) v)) \preceq (\tau(z'), \pi(z') v)$. Transitivity (\Cref{lem:approx}(ii)) concludes the induction.
+\end{itemize}
+Applying the contractive linear functional $x \mapsto \inner{v}{x}$ (as $\norm{v} = 1$) to $(\tau'(w), j^* \pi'(w) v') \preceq (\tau(z), \pi(z) v)$, noting $\inner{v}{j^* \pi'(w) v'} = \inner{v'}{\pi'(w) v'}$, and composing with $(\tau(z), \inner{v}{\pi(z) v}) \preceq (1, 1)$ (which is the hypothesis) yields $(\tau'(w), \inner{v'}{\pi'(w) v'}) \preceq (1, 1)$.
+
+(ii) Let $\ell$ be a word in letters of index $\le n$, and let $c_n(\ell)$ be the number of occurrences of $(n, \pm)$ in $\ell$. Because $\norm{T} \le \lambda_k$ and all other $A_a$ are isometries, induction on length gives $\norm{A_\ell v} \le \lambda_k^{c_n(\ell)}$. Given $\varepsilon > 0$, since $0 \le \lambda_k < 1$, pick $M \in \N$ so that $\lambda_k^M < \varepsilon$. Any $w \in \Gamma_{n+1}$ with $|\inner{v'}{\pi'(w) v'}| = |\inner{v}{A_{\mathrm{red}}(w) v}| \ge \varepsilon$ satisfies $\varepsilon \le \norm{A_{\mathrm{red}}(w) v} \le \lambda_k^{c_n(w)}$, hence $c_n(w) < M$.
+
+We prove by induction on $m \in \N$ that for every $x \in \mathcal{O}_{\Gamma_n}$, the set
+\[
+L(m, x) = \bigl\{w \in \Gamma_{n+1} : c_n(w) < m \text{ and } |\inner{x}{A_{\mathrm{red}}(w) v}| \ge \varepsilon\bigr\}
+\]
+is finite (here $c_n(w)$ counts occurrences of $(n, \pm)$ in the reduced word of $w$). For $m = 0$, $L(0, x) = \emptyset$. Assume the claim for $m$, and let $w \in L(m+1, x)$ have reduced word $\ell$. If $\ell$ contains no letter $(n, \pm)$, then $w \in \Gamma_n$ and $|\inner{x}{\pi(w) v}| \ge \varepsilon$; by \Cref{lem:vanishing}, there are only finitely many such $w$. Otherwise, split $\ell = u a r$ at the first occurrence $a = (n, \pm)$, so $u$ uses only letters of index $< n$ and $r$ is reduced with $c_n(r) < m$ and all letter indices $\le n$. Then
+\[
+\inner{x}{A_\ell v} = \inner{x}{\pi(u) T A_r v} = \inner{T(\pi(u)^{-1} x)}{A_r v}.
+\]
+Setting $g = u^{-1} \in \Gamma_n$, we have $\varepsilon \le |\inner{T(\pi(g) x)}{A_r v}| \le \norm{T(\pi(g) x)}$. By \Cref{lem:test-decay}, only finitely many $g \in \Gamma_n$ satisfy $\norm{T(\pi(g) x)} \ge \varepsilon$. For each such $g$, we have $T(\pi(g) x) \in \mathcal{O}_{\Gamma_n}$ and $r$ represents an element of $L(m, T(\pi(g) x))$, which is finite by induction. Since $a \in \{(n, +), (n, -)\}$ has two choices and $w = g^{-1} a r$, the set $L(m+1, x)$ is finite. Taking $m = M$ and $x = v$ proves (ii).
+
+(iii) Let $\widetilde{T} = j T_0 j^*$. It is self-adjoint; if $T_0(E)$ lies in a finite-dimensional subspace $W \subseteq \mathcal{O}_{\Gamma_n}$, then $\widetilde{T}(E') \subseteq j(W)$, which is finite-dimensional and contained in $\mathcal{O}_{\Gamma_{n+1}}$ by \eqref{eq:old-vectors}. Thus $\widetilde{T}$ is a finite-rank orbit test for $(\Gamma_{n+1}, \pi', v')$. Since $\norm{j} = \norm{j^*} = 1$, we have $\norm{\widetilde{T} x} \le \lambda_m \norm{x}$ (giving (T1)). For $w \in \mathcal{T}_m \subseteq \Gamma_n$, \eqref{eq:old-vectors} and $j^* j = \mathrm{id}_E$ give $\widetilde{T}(\pi'(w) v') = j T_0(\pi(w) v) = \lambda_m j(\pi(w) v) = \lambda_m \pi'(w) v'$ (giving (T2)). Property (T3) is unchanged. For (T4), let $b_0 \in G$ satisfy $b_0 \in U_0$ or $b_0^{-1} \in U_0$, and let $w \in \Gamma_{n+1}$. By (i), pick $u \in \Gamma_n$ with $(\tau'(w), j^* \pi'(w) v') \preceq (\tau(u), \pi(u) v)$. Applying the contraction $T_0$ and left multiplication by $b_0$ gives $(b_0 \tau'(w), T_0 j^* \pi'(w) v') \preceq (b_0 \tau(u), T_0 \pi(u) v)$. By (T4) for $(T_0, U_0)$, pick $z \in \Gamma_n$ with $(b_0 \tau(u), T_0 \pi(u) v) \preceq (\tau(z), \pi(z) v)$. Composing by transitivity, applying the isometry $j$, and using $\tau'(z) = \tau(z)$ and \eqref{eq:old-vectors} yields $(b_0 \tau'(w), \widetilde{T}(\pi'(w) v')) \preceq (\tau'(z), \pi'(z) v')$ with $z \in \Gamma_n \subseteq \Gamma_{n+1}$.
+\end{proof}
+
+\section{Polish Groups as Quotients of Closed Subgroups of \texorpdfstring{$\U(\ell^2)$}{U(l2)}}\label{sec:kechris}
+
+We first construct a compatible bounded left-invariant metric on any Polish group $G$. Recall the Birkhoff--Kakutani theorem \cite{Birkhoff1936,Kakutani1936}: every first-countable $T_0$ topological group admits a compatible bounded right-invariant metric $d_R(x, y) \le 1$. Defining $d(x, y) = d_R(x^{-1}, y^{-1})$ yields a compatible metric bounded by $1$ (since inversion is a homeomorphism) that is left-invariant: $d(g x, g y) = d_R(x^{-1} g^{-1}, y^{-1} g^{-1}) = d_R(x^{-1}, y^{-1}) = d(x, y)$.
+
+\begin{proof}[Proof of \Cref{thm:main-kechris}]
+Fix a compatible left-invariant metric $d \le 1$ on the Polish group $G$. Choose a bijection $n \mapsto (k(n), i(n))$ from $\N$ to $\N \times \N$ such that $k(n) \le n$ for all $n$ (for example, the standard Cantor pairing function). For each open neighborhood $U$ of $1$ in $G$, fix a sequence $(s_U(j))_{j \in \N}$ in $U$ whose range is dense in $U$ (which exists since $G$ is separable and metrizable, hence hereditarily separable).
+
+\medskip
+\noindent\textbf{Step 1: The inductive sequence.}
+We construct inductively for each $n \in \N$ a tuple $\mathcal{S}_n = (E_n, \pi_n, v_n, \tau_n)$ together with stage-$(n, m)$ tests $(T_{n, m}, U_m)$ for all $m < n$, such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $\norm{v_n} = 1$, the diagonal coefficient of $(E_n, \pi_n, v_n)$ vanishes at infinity on $\Gamma_n$, and $(\tau_n(w), \inner{v_n}{\pi_n(w) v_n}) \preceq (1, 1)$ for all $w \in \Gamma_n$;
+\item the neighborhoods $U_m$ do not depend on $n$, and $U_0 = G$;
+\item for all $w \in \Gamma_n$, $\tau_{n+1}(w) = \tau_n(w)$ and $\inner{v_{n+1}}{\pi_{n+1}(w) v_{n+1}} = \inner{v_n}{\pi_n(w) v_n}$;
+\item if $n$ corresponds to $(k, i) = (k(n), i(n))$, then $\tau_{n+1}(e_n) = s_{U_k}(i)$ and
+\[
+\inner{\pi_{n+1}(w) v_{n+1}}{\pi_{n+1}(e_n) \pi_{n+1}(w) v_{n+1}} = \lambda_k \qquad (w \in \mathcal{T}_k).
+\]
+\end{enumerate}
+
+For $n = 0$, take $E_0 = \C$, $v_0 = 1$, $\pi_0 = 1$, and $\tau_0 = 1$; since $\Gamma_0 = \{1\}$ is finite, (a) holds trivially. Given $\mathcal{S}_n$ and tests $(T_{n, m}, U_m)$ for $m < n$, apply \Cref{lem:exists-test} to choose a stage-$(n, n)$ test $(T_{n, n}, U_n)$ for $\mathcal{S}_n$. Setting $k = k(n) \le n$ and $i = i(n)$, apply \Cref{prop:step} to the test $(T_{n, k}, U_k)$ and the element $b = s_{U_k}(i) \in U_k$ to obtain $\mathcal{S}_{n+1} = (E_{n+1}, \pi_{n+1}, v_{n+1}, \tau_{n+1})$ together with transferred tests $(j_n T_{n, m} j_n^*, U_m)$ for all $m \le n$. Properties (a)--(d) hold immediately by \eqref{eq:old-vectors}, \eqref{eq:trained-inner}, and \Cref{prop:step}.
+
+\medskip
+\noindent\textbf{Step 2: The stabilized cyclic representation.}
+Every $w \in \Gamma$ belongs to $\Gamma_n$ for all sufficiently large $n$. By property (c), the sequences $\tau_n(w)$ and $\inner{v_n}{\pi_n(w) v_n}$ stabilize to values $\tau(w) \in G$ and $\varphi(w) \in \C$, independent of which $n$ with $w \in \Gamma_n$ is chosen. Because each $\tau_n$ is a homomorphism, $\tau : \Gamma \to G$ is a group homomorphism. Moreover, $\varphi(1) = 1$, and for every $w \in \Gamma$, choosing any $n$ with $w \in \Gamma_n$, Step~1(a) gives $(\tau(w), \varphi(w)) \preceq (1, 1)$.
+
+Define $K(x, y) = \varphi(x^{-1} y)$ on $\Gamma \times \Gamma$. For any finite subset $F \subseteq \Gamma$, pick $n$ so large that $F \subseteq \Gamma_n$. Then for all $x, y \in F$, $x^{-1} y \in \Gamma_n$ and hence
+\[
+K(x, y) = \inner{v_n}{\pi_n(x^{-1} y) v_n} = \inner{\pi_n(x) v_n}{\pi_n(y) v_n}.
+\]
+Thus $K$ is positive semidefinite (and Hermitian) on every finite subset of $\Gamma$. Let $H_0 = \Hilb_K$ be its Hilbert realization, with vectors $k_x \in H_0$ satisfying $\inner{k_x}{k_y} = \varphi(x^{-1} y)$ and $\norm{k_x} = \sqrt{\varphi(1)} = 1$. Since $\Gamma$ is countable, $H_0$ is separable. Left multiplication on $\Gamma$ preserves $K$ and yields a unitary representation $\alpha : \Gamma \to \U(H_0)$ satisfying $\alpha(g) k_x = k_{g x}$ and $\inner{k_1}{\alpha(g) k_1} = \varphi(g)$.
+
+\medskip
+\noindent\textbf{Step 3: Applying the joint-closure criterion.}
+We verify the hypotheses of \Cref{prop:joint-closure}(i) for $a = \alpha : \Gamma \to \U(H_0)$ and $b = \tau : \Gamma \to G$. Both $\U(H_0)$ and $G$ are Polish (hence completely metrizable) topological groups by \Cref{lem:iso-polish}.
+
+For each $(k, i) \in \N \times \N$, let $n_{k, i}$ be the unique index with $(k(n_{k, i}), i(n_{k, i})) = (k, i)$, and put $g_{k, i} = e_{n_{k, i}} \in \Gamma$. By (d), $\tau(g_{k, i}) = s_{U_k}(i)$, so $\tau(\{g_{k, i} : i \in \N\})$ is dense in $U_k$. For $k = 0$, $U_0 = G$, so $\tau(\Gamma)$ is dense in $G$.
+
+Next, for any $w \in \Gamma$, pick $K_w$ so that $w \in \mathcal{T}_k$ for all $k \ge K_w$. For any $k \ge K_w$ and any $i \in \N$, property (d) gives $\inner{k_w}{\alpha(g_{k, i}) k_w} = \varphi(w^{-1} g_{k, i} w) = \lambda_k$, and therefore
+\[
+\norm{\alpha(g_{k, i}) k_w - k_w}^2 = \norm{\alpha(g_{k, i}) k_w}^2 - 2\operatorname{Re}\inner{k_w}{\alpha(g_{k, i}) k_w} + \norm{k_w}^2 = 2 - 2 \lambda_k.
+\]
+As $k \to \infty$, $2 - 2\lambda_k \to 0$ uniformly in $i$. Since $\spanC\{k_w : w \in \Gamma\}$ is dense in $H_0$, \Cref{lem:dense-span} (applied to the filter on $\N \times \N$ consisting of sets containing $[K, \infty) \times \N$ for some $K$) shows that $\alpha(g_{k, i}) \to 1$ in $\U(H_0)$ as $k \to \infty$, uniformly in $i$. Hence, for every neighborhood $O$ of $1$ in $\U(H_0)$, there exists $k \in \N$ such that $\alpha(g_{k, i}) \in O$ for all $i \in \N$. It follows that $\tau(\alpha^{-1}(O))$ contains $\{\tau(g_{k, i}) : i \in \N\} = \{s_{U_k}(i) : i \in \N\}$, whose closure contains the open neighborhood $U_k$ of $1$ in $G$. This proves local density.
+
+To verify that $\alpha$ controls $\tau$ at the identity, let $V$ be any neighborhood of $1$ in $G$, and choose $\varepsilon > 0$ so that $\{g \in G : d(g, 1) < \varepsilon\} \subseteq V$. Set $r = 1 - \min(1/4, \varepsilon/4)$, and define
+\[
+O = \{u \in \U(H_0) : |\inner{k_1}{u k_1}| > r\}.
+\]
+Then $O$ is an open neighborhood of $1$ in $\U(H_0)$ (since $|\inner{k_1}{k_1}| = 1 > r$). For every $w \in \Gamma$ with $\alpha(w) \in O$, we have $|\varphi(w)| = |\inner{k_1}{\alpha(w) k_1}| > r$; since $(\tau(w), \varphi(w)) \preceq (1, 1)$, \Cref{lem:approx}(v) implies $d(\tau(w), 1) < \varepsilon$, hence $\tau(w) \in V$.
+
+Therefore, by \Cref{prop:joint-closure}(i), there exist a closed subgroup $S_0 \le \U(H_0)$ and a continuous open surjective homomorphism $p_0 : S_0 \to G$, proving (i).
+
+\medskip
+\noindent\textbf{Step 4: Transfer to any separable infinite-dimensional complex Hilbert space.}
+Let $H$ be any prescribed separable infinite-dimensional complex Hilbert space. Since $H_0$ is separable (finite- or countably infinite-dimensional) and $H$ contains a countably infinite orthonormal sequence, matching an orthonormal basis of $H_0$ with an initial segment (or all) of that sequence and letting $M \subseteq H$ be the closed linear span of its image yields a closed subspace $M \subseteq H$ and a surjective linear isometry $\Psi : H_0 \xrightarrow{\,\sim\,} M$. Write $P_M : H \to M$ and $P_{M^\perp} : H \to M^\perp$ for the orthogonal projections, so $x = P_M x + P_{M^\perp} x$ for all $x \in H$. Define $\iota : \U(H_0) \to \U(H)$ by extending each unitary operator by the identity on $M^\perp$:
+\[
+\iota(u)(x) = \Psi\bigl(u(\Psi^{-1}(P_M x))\bigr) + P_{M^\perp} x \qquad (u \in \U(H_0),\, x \in H).
+\]
+By orthogonality of $M$ and $M^\perp$ and isometry of $\Psi$ and $u$, $\iota(u)$ is a unitary operator on $H$, and $\iota$ is a group homomorphism. It is continuous because for each $x \in H$ the map $u \mapsto \iota(u)(x)$ is continuous. Conversely, for any finite set $F \subseteq H_0$ and $\varepsilon > 0$,
+\[
+\norm{\iota(u)(\Psi y) - \Psi y} = \norm{\Psi(u y - y)} = \norm{u y - y} \qquad (y \in F),
+\]
+so $\iota$ is a topological group embedding (injectivity follows from the same identity). Since $S_0$ is a closed subgroup of the Polish group $\U(H_0)$, it is completely metrizable. Setting $S = \iota(S_0) \le \U(H)$, \Cref{cor:closed-embedding} shows that $S$ is closed in $\U(H)$, and $\iota$ restricts to a topological group isomorphism $S_0 \xrightarrow{\,\sim\,} S$. Setting $p = p_0 \circ \iota^{-1}|_S : S \to G$ establishes (ii) and completes the proof.
+\end{proof}
+
+\section{Continuous Sections for Unitary Quotients}\label{sec:section}
+
+To lift homomorphisms from free topological groups into Polish groups, we upgrade the quotient of \Cref{thm:main-kechris} to possess a continuous (not necessarily homomorphic) section. We first prove an elementary parameterized selection theorem avoiding any appeal to Michael's selection theorem.
+
+\begin{proposition}[Parameterized selection]\label{prop:param-selection}
+Let $X$ be a metrizable space, let $Y$ be a Polish space, and let $p : Y \to X$ be a continuous open surjection. Then there exists a map $q : X \times \I \to Y$ such that $p(q(x, t)) = x$ for all $(x, t) \in X \times \I$ and such that, for every $x \in X$, the set $\{t \in \I : q \text{ is not jointly continuous at } (x, t)\}$ is countable.
+\end{proposition}
+
+\begin{proof}
+Fix a compatible metric on $X$ and a compatible complete metric on $Y$, and let $(d_i)_{i \in \N}$ be a dense sequence in $Y$ (assuming $X \ne \emptyset$, so $Y \ne \emptyset$; the empty case is vacuous). Say that a map $f : X \times \I \to Z$ is a \emph{step map} if for every $x \in X$, the set
+\[
+B(f, x) = \bigl\{t \in \I : f \text{ is not constant on any neighborhood of } (x, t)\bigr\}
+\]
+is countable. Clearly, if $f$ is a step map and $h : Z \to W$ is any function, then $h \circ f$ is a step map.
+
+Define the injective continuous threshold $\theta : \I \to \R$ by $\theta(t) = 1 + t > 0$. Fix a bijection $m \mapsto (i(m), k(m))$ from $\N$ to $\N \times \N$. For each $x \in X$, write $F(x) = p^{-1}(\{x\})$, which is nonempty and closed in $Y$. For every open set $V \subseteq Y$, the set $\{x \in X : F(x) \cap V \ne \emptyset\} = p(V)$ is open in $X$.
+
+\medskip
+\noindent\textit{Claim.} Let $f : X \times \I \to Z$ be a step map, let $(W_z)_{z \in Z}$ be open sets in $Y$ such that $F(x) \cap W_{f(x, t)} \ne \emptyset$ for all $(x, t) \in X \times \I$, and let $\varepsilon > 0$. Then there exists a step map $g : X \times \I \to Y$ such that for every $(x, t) \in X \times \I$, we have $g(x, t) \in W_{f(x, t)}$ and $F(x) \cap B(g(x, t), \varepsilon) \ne \emptyset$.
+
+\smallskip
+\noindent\textit{Proof of Claim.} For each $i \in \N$, the set $U_i = \{x \in X : F(x) \cap B(d_i, \varepsilon) \ne \emptyset\} = p(B(d_i, \varepsilon))$ is open in $X$, so there exists a continuous function $u_i : X \to [0, \infty)$ with $u_i(x) > 0 \iff x \in U_i$ (namely $u_i(x) = \operatorname{dist}(x, X \setminus U_i)$ when $U_i \ne X$, and $u_i \equiv 1$ when $U_i = X$). For each $m \in \N$, define the continuous score $s_m(x) = k(m)\, u_{i(m)}(x)$.
+
+Given $(x, t) \in X \times \I$, pick $y \in F(x) \cap W_{f(x, t)}$. Since $W_{f(x, t)} \cap B(y, \varepsilon)$ is a nonempty open set in $Y$, there exists $i \in \N$ with $d_i \in W_{f(x, t)} \cap B(y, \varepsilon)$. Then $y \in F(x) \cap B(d_i, \varepsilon)$, so $u_i(x) > 0$; choosing $k \in \N$ with $k u_i(x) > \theta(t)$ gives $m \in \N$ with $i(m) = i$ such that $d_{i(m)} \in W_{f(x, t)}$ and $\theta(t) < s_m(x)$. Define $m(x, t)$ to be the least such $m \in \N$, and set $g(x, t) = d_{i(m(x, t))}$.
+
+For every $(x, t)$, we have $g(x, t) \in W_{f(x, t)}$ and $s_{m(x, t)}(x) > \theta(t) > 0$, whence $u_{i(m(x, t))}(x) > 0$ and thus $F(x) \cap B(g(x, t), \varepsilon) \ne \emptyset$. To see that $m$ (and hence $g$) is a step map, fix $x \in X$ and let $T_x = \{t \in \I : \theta(t) \in \{s_j(x) : j \in \N\}\}$. Because $\theta$ is injective, $T_x$ is countable. For any $t \notin B(f, x) \cup T_x$, write $m_0 = m(x, t)$. For each $j \le m_0$, we have $\theta(t) \ne s_j(x)$, so by continuity of $\theta$ and $s_j$ the truth value of $\theta(t') < s_j(x')$ is constant on a neighborhood of $(x, t)$. Since $f$ is also constant on a neighborhood of $(x, t)$, the truth value of ``$d_{i(j)} \in W_{f(x', t')}$ and $\theta(t') < s_j(x')$'' is constant for all $j \le m_0$ on a common neighborhood of $(x, t)$. Hence $m(x', t') = m_0$ on that neighborhood. Thus $B(g, x) \subseteq B(f, x) \cup T_x$ is countable.
+
+\medskip
+Applying the Claim first to the constant step map with $W \equiv Y$ and $\varepsilon = 1$, and then inductively with $W_y = B(y, 2^{-n})$ and $\varepsilon = 2^{-(n+1)}$, produces a sequence of step maps $g_n : X \times \I \to Y$ such that for all $n \in \N$ and $(x, t) \in X \times \I$,
+\[
+F(x) \cap B\bigl(g_n(x, t), 2^{-n}\bigr) \ne \emptyset \qquad \text{and} \qquad d\bigl(g_n(x, t), g_{n+1}(x, t)\bigr) \le 2^{-n}.
+\]
+By completeness of $Y$, the sequence $(g_n)$ converges uniformly on $X \times \I$ to a map $q : X \times \I \to Y$ satisfying $d(g_n(x, t), q(x, t)) \le 2^{1-n}$. For every $(x, t)$, $q(x, t)$ lies in $\cl{F(x)} = F(x)$, so $p(q(x, t)) = x$.
+
+Finally, fix $x \in X$ and let $t \in \I \setminus \bigcup_{n=0}^{\infty} B(g_n, x)$, which omits only a countable set. Given $\varepsilon > 0$, choose $n$ such that $2^{1-n} < \varepsilon/2$. Since $t \notin B(g_n, x)$, there is a neighborhood $N$ of $(x, t)$ on which $g_n$ is constant. For every $(x', t') \in N$,
+\[
+d\bigl(q(x', t'), q(x, t)\bigr) \le d\bigl(q(x', t'), g_n(x', t')\bigr) + d\bigl(g_n(x, t), q(x, t)\bigr) < \frac{\varepsilon}{2} + \frac{\varepsilon}{2} = \varepsilon.
+\]
+Hence $q$ is jointly continuous at $(x, t)$.
+\end{proof}
+
+Now let $E$ be a separable complex Hilbert space and endow $\I$ with Lebesgue measure $\mu$. The Bochner space $\mathcal{P} = L^2(\I, E)$ is a separable complex Hilbert space with norm $\norm{f}_2 = \bigl(\int_0^1 \norm{f(t)}^2\, d\mu(t)\bigr)^{1/2}$. Note that if $a : \I \to \U(E)$ is a Borel measurable (with respect to the strong operator topology) map, then because evaluation $(u, v) \mapsto u v$ is jointly continuous on $\U(E) \times E$ (and both $\U(E)$ and $E$ are separable metrizable, so the Borel $\sigma$-algebra on $\U(E) \times E$ coincides with the product $\sigma$-algebra and Borel measurability into $E$ agrees with strong measurability), the map $t \mapsto a(t) f(t)$ is strongly measurable for every $f \in \mathcal{P}$ and satisfies $\norm{a(t) f(t)} = \norm{f(t)}$, so $(M_a f)(t) = a(t) f(t)$ defines a unitary operator $M_a \in \U(\mathcal{P})$ (with inverse $M_{a^{-1}}$).
+
+\begin{theorem}[Unitary quotients with continuous sections]\label{thm:quotient-section}
+Every Polish topological group $G$ admits a separable complex Hilbert space $H$, a closed subgroup $D \le \U(H)$, a continuous open surjective homomorphism $r : D \to G$, and a continuous map $s : G \to D$ with $r \circ s = \mathrm{id}_G$.
+\end{theorem}
+
+\begin{proof}
+By \Cref{thm:main-kechris}(i), choose a separable complex Hilbert space $E$, a closed subgroup $S \le \U(E)$, and a continuous open surjective homomorphism $p : S \to G$. Since $S$ is Polish and $G$ is metrizable, \Cref{prop:param-selection} yields a map $q : G \times \I \to S$ such that $p(q(x, t)) = x$ for all $(x, t)$ and such that for every $x \in G$, the set $C_x = \{t \in \I : q \text{ is not jointly continuous at } (x, t)\}$ is countable.
+
+For each $x \in G$, the slice $t \mapsto q(x, t)$ from $\I$ to $\U(E)$ is continuous outside the countable set $C_x$ and is therefore Borel measurable into the separable metrizable space $\U(E)$ (since $C_x$ is countable, it is Borel, and hence so is $\I \setminus C_x$; for any open $O \subseteq \U(E)$, the intersection of its preimage with $\I \setminus C_x$ is open in $\I \setminus C_x$, and its intersection with $C_x$ is countable). Thus we obtain a unitary multiplication operator $a(x) = M_{q(x, \cdot)} \in \U(\mathcal{P})$, where $\mathcal{P} = L^2(\I, E)$ is separable.
+
+To see that $a : G \to \U(\mathcal{P})$ is strongly continuous, let $x_n \to x$ be a sequence in $G$ (which suffices since $G$ is first-countable) and let $f \in \mathcal{P}$. For every $t \in \I \setminus C_x$, $q(x_n, t) \to q(x, t)$ in $\U(E)$, so $\norm{q(x_n, t) f(t) - q(x, t) f(t)}^2 \to 0$. Since $\mu(C_x) = 0$ and $\norm{q(x_n, t) f(t) - q(x, t) f(t)}^2 \le 4\norm{f(t)}^2 \in L^1(\I, \mu)$, the dominated convergence theorem gives
+\[
+\norm{a(x_n) f - a(x) f}_2^2 = \int_0^1 \norm{q(x_n, t) f(t) - q(x, t) f(t)}^2\, d\mu(t) \longrightarrow 0.
+\]
+Hence $a : G \to \U(\mathcal{P})$ is continuous.
+
+Let $F(G)$ be the abstract free group on the underlying set of $G$, and let $\tilde{a} : F(G) \to \U(\mathcal{P})$ and $\tilde{b} : F(G) \to G$ be the homomorphisms extending $a : G \to \U(\mathcal{P})$ and $\mathrm{id}_G : G \to G$, respectively. We verify that $\tilde{a}$ controls $\tilde{b}$ at the identity. Note that for every word $w \in F(G)$, induction on word length yields a function $b_w : \I \to S$ such that $(\tilde{a}(w) f)(t) = b_w(t) f(t)$ for $\mu$-a.e.\ $t$ (for each $f \in \mathcal{P}$) and $p(b_w(t)) = \tilde{b}(w)$ for all $t \in \I$. (At a generator $x$ take $b_x(t) = q(x, t)$; products and inverses act pointwise.)
+
+Let $V$ be any neighborhood of $1$ in $G$. Then $p^{-1}(V)$ is a neighborhood of $1$ in $S$, so by definition of the strong operator topology there exist a finite set $F \subseteq E$ and $\varepsilon > 0$ such that for all $u \in S$, $\norm{u v - v} < \varepsilon$ for all $v \in F$ implies $u \in p^{-1}(V)$. For each $v \in E$, denote by $\mathbf{1}_v \in \mathcal{P}$ the constant function with value $v$. The function
+\[
+\mathcal{E}_F(T) = \sum_{v \in F} \norm{T \mathbf{1}_v - \mathbf{1}_v}_2^2 \qquad (T \in \U(\mathcal{P}))
+\]
+is continuous and satisfies $\mathcal{E}_F(1) = 0$. Hence $U = \{T \in \U(\mathcal{P}) : \mathcal{E}_F(T) < \varepsilon^2\}$ is an open neighborhood of $1$ in $\U(\mathcal{P})$. For any $w \in F(G)$ with $\tilde{a}(w) \in U$, since $\norm{b_w(t) v - v}^2 = \norm{(\tilde{a}(w)\mathbf{1}_v - \mathbf{1}_v)(t)}^2$ holds for $\mu$-a.e.\ $t \in \I$ and each $v \in F$ (hence the finite sum agrees $\mu$-a.e.\ with a measurable function), we have
+\[
+\int_0^1 \sum_{v \in F} \norm{b_w(t) v - v}^2\, d\mu(t) = \sum_{v \in F} \norm{\tilde{a}(w) \mathbf{1}_v - \mathbf{1}_v}_2^2 = \mathcal{E}_F(\tilde{a}(w)) < \varepsilon^2.
+\]
+Since $\mu$ is a probability measure, the set of points $t \in \I$ where equality $\norm{b_w(t) v - v} = \norm{(\tilde{a}(w)\mathbf{1}_v - \mathbf{1}_v)(t)}$ holds for all $v \in F$ and the sum is strictly less than $\varepsilon^2$ is nonempty. Choosing such a $t \in \I$ gives $\norm{b_w(t) v - v} < \varepsilon$ for every $v \in F$, so $b_w(t) \in p^{-1}(V)$, i.e., $\tilde{b}(w) = p(b_w(t)) \in V$.
+
+Finally, let $c : G \to F(G)$ be the canonical inclusion of generators. Then $\tilde{a} \circ c = a$ is continuous and $\tilde{b} \circ c = \mathrm{id}_G$. Applying \Cref{prop:joint-closure}(ii) with $H = \mathcal{P}$ (note $\U(\mathcal{P})$ is Polish by \Cref{lem:iso-polish}) yields the desired closed subgroup $D \le \U(\mathcal{P})$, quotient homomorphism $r : D \to G$, and continuous section $s : G \to D$.
+\end{proof}
+
+\section{Hilbert and Reflexive Representability of Free Topological Groups}\label{sec:free}
+
+Let $X$ be a topological space. Recall that the \emph{Markov free topological group} $F(X)$ \cite{Markov1945,Graev1948} is characterized (when $X$ is Tychonoff) as a Hausdorff topological group $G$ equipped with a topological embedding $\iota : X \to G$ satisfying the universal mapping property: for every Hausdorff topological group $L$ and every continuous map $f : X \to L$, there exists a unique continuous group homomorphism $\varphi : G \to L$ such that $\varphi \circ \iota = f$. Note that this universal property automatically forces $\iota(X)$ to generate $G$ algebraically: letting $A = \langle \iota(X) \rangle \le G$ with its subspace topology (which is a Hausdorff topological group), the map $\iota : X \to A$ extends to a continuous homomorphism $\varphi : G \to A$, and uniqueness applied to the composition $G \xrightarrow{\varphi} A \hookrightarrow G$ gives $\varphi(g) = g$ for all $g \in G$, so $A = G$.
+
+\subsection*{Real Hilbert and complex unitary representability}
+A topological group $G$ is \emph{unitarily representable} if it embeds into $\U(H)$ for some complex Hilbert space $H$, \emph{real Hilbert representable} if it embeds into $\Iso(H)$ for some real Hilbert space $H$, and \emph{reflexively representable} if it embeds into $\Iso(V)$ for some real reflexive Banach space $V$ (all with the strong operator topology).
+
+\begin{lemma}[Equivalence of real Hilbert and complex unitary representability]\label{lem:real-complex}
+A topological group $G$ is real Hilbert representable if and only if it is unitarily representable. Every such group is reflexively representable.
+\end{lemma}
+
+\begin{proof}
+If $\pi : G \to \U(H)$ is a topological group embedding for a complex Hilbert space $H$, restricting scalars to $\R$ turns $H$ into a real Hilbert space (with inner product $\operatorname{Re}\inner{x}{y}$ and the same norm) and every $u \in \U(H)$ into a surjective real linear isometry, preserving the strong operator topology unchanged. Hence $G$ is real Hilbert representable.
+
+Conversely, suppose $\pi : G \to \Iso(H)$ is a topological group embedding for a real Hilbert space $H$. Form the complexification $H_{\C} = H \oplus H$ with scalar multiplication $(a + i b)(x, y) = (a x - b y, b x + a y)$ and inner product
+\[
+\inner{(x_1, y_1)}{(x_2, y_2)}_{\C} = \bigl(\inner{x_1}{x_2} + \inner{y_1}{y_2}\bigr) + i\bigl(\inner{x_1}{y_2} - \inner{y_1}{x_2}\bigr).
+\]
+One checks directly that $\inner{\cdot}{\cdot}_{\C}$ is conjugate-linear in the first slot, linear in the second slot, Hermitian, and induces the complete norm $\norm{(x, y)}_{\C}^2 = \norm{x}^2 + \norm{y}^2$. Every $L \in \Iso(H)$ lifts to $L_{\C} \in \U(H_{\C})$ defined by $L_{\C}(x, y) = (L x, L y)$, giving a group homomorphism $L \mapsto L_{\C}$ with
+\[
+\norm{L_{\C}(x, y) - (x, y)}_{\C}^2 = \norm{L x - x}^2 + \norm{L y - y}^2.
+\]
+Thus $L \mapsto L_{\C}$ is a topological group embedding from $\Iso(H)$ into $\U(H_{\C})$ with the strong operator topologies, and composing with $\pi$ gives a unitary representation embedding of $G$.
+
+Finally, every real Hilbert space is reflexive by the Riesz representation theorem, so real Hilbert representability immediately implies reflexive representability.
+\end{proof}
+
+\subsection*{Separable cyclic Banach tests}
+Given a topological group $G$, denote by $C_b(G, \R)$ the real Banach space of bounded continuous real-valued functions on $G$ with the supremum norm $\norm{f}_\infty = \sup_{x \in G} |f(x)|$. Left translation defines a group homomorphism $\lambda : G \to \Iso(C_b(G, \R))$ by $(\lambda(g) f)(x) = f(g^{-1} x)$. Note that $\lambda$ need not be strongly continuous on all of $C_b(G, \R)$, but it is continuous on the orbit of every bounded right uniformly continuous function.
+
+\begin{lemma}[Cyclic Banach test]\label{lem:banach-test}
+Let $G$ be a topological group and let $V$ be a neighborhood of $1$ in $G$. Then there exist a real Banach space $E$, a strongly continuous homomorphism $\pi : G \to \Iso(E)$, and a vector $v \in E$ such that $\spanR\{\pi(g) v : g \in G\}$ is dense in $E$ and
+\[
+\norm{\pi(g) v - v} < 1 \implies g \in V \qquad (g \in G).
+\]
+\end{lemma}
+
+\begin{proof}
+In the right uniformity on $G$, the entourage $W = \{(x, y) \in G \times G : y x^{-1} \in V\}$ is an entourage of the diagonal. By the standard metrization lemma for uniformities (rescaling and truncating at $1$ if necessary), there exists a bounded right-uniformly continuous pseudometric $\rho : G \times G \to [0, 1]$ such that $\rho(x, y) < 1$ implies $(x, y) \in W$. Define $f(x) = \rho(1, x)$. Then $f \in C_b(G, \R)$, $0 \le f \le 1$, $f(1) = 0$, $f(g) = 1$ whenever $g \notin V$ (since $(1, g) \notin W$ implies $\rho(1, g) = 1$), and $|f(x) - f(y)| \le \rho(x, y)$, so $f$ is right uniformly continuous: for every $\varepsilon > 0$ there is a neighborhood $U$ of $1$ in $G$ such that $y x^{-1} \in U \implies |f(x) - f(y)| < \varepsilon$.
+
+We verify that $g \mapsto \lambda(g) f$ is continuous from $G$ to $C_b(G, \R)$. Given $g \in G$ and $\varepsilon > 0$, choose a neighborhood $U$ of $1$ such that $y x^{-1} \in U \implies |f(x) - f(y)| < \varepsilon/2$. If $h \in g U$ (a neighborhood of $g$), then for every $x \in G$ we have
+\[
+(g^{-1} x)(h^{-1} x)^{-1} = g^{-1} h \in U,
+\]
+so $|f(h^{-1} x) - f(g^{-1} x)| < \varepsilon/2$ for all $x \in G$, whence $\norm{\lambda(h) f - \lambda(g) f}_\infty \le \varepsilon/2 < \varepsilon$.
+
+Let $E = \cl{\spanR\{\lambda(g) f : g \in G\}} \subseteq C_b(G, \R)$. Then $E$ is a real Banach space invariant under every $\lambda(g)$ (since $\lambda(g)$ is continuous and permutes the orbit $\{\lambda(k) f : k \in G\}$). Restricting $\lambda(g)$ to $E$ yields a homomorphism $\pi : G \to \Iso(E)$, and setting $v = f \in E$ gives a vector with dense cyclic span. For every $k \in G$, the map $g \mapsto \pi(g)(\pi(k) v) = \lambda(g k) f$ is continuous by continuity of the orbit map and of right multiplication; hence $\pi$ is strongly continuous by \Cref{lem:dense-span}. Finally, if $g \in G$ satisfies $\norm{\pi(g) v - v}_\infty < 1$, then evaluating at $x = g$ gives $|f(1) - f(g)| = |f(g)| < 1$, so $f(g) \ne 1$ and therefore $g \in V$.
+\end{proof}
+
+\subsection*{Separability from separable metric images}
+Say that a topological space $X$ has \emph{separable metric images} if for every metric space $Y$ and every continuous map $f : X \to Y$, the image $f(X)$ is separable.
+
+\begin{lemma}[Spaces with separable metric images]\label{lem:separable-images}
+Suppose every locally finite family of nonempty open subsets of $X$ is countable (i.e., $X$ is pseudo-$\aleph_1$-compact). Then $X$ has separable metric images. In particular, every compact space, every weakly Lindel\"of (hence every Lindel\"of) space, every pseudocompact Tychonoff space, and every $T_1$ space of countable extent has separable metric images.
+\end{lemma}
+
+\begin{proof}
+Let $f : X \to Y$ be continuous into a metric space $Y$. The subspace $f(X)$ is metrizable and hence possesses a $\sigma$-locally finite open base $\mathcal{B} = \bigcup_{n \in \N} \mathcal{B}_n$ (by the Bing--Nagata--Smirnov metrization theorem). For each $n \in \N$, the preimages $\{f^{-1}(B) : B \in \mathcal{B}_n,\, B \ne \emptyset\}$ form a locally finite family of nonempty open subsets of $X$ (if $U$ is a neighborhood of $f(x)$ meeting only finitely many $B \in \mathcal{B}_n$, then $f^{-1}(U)$ meets only the corresponding finitely many preimages). By assumption, each $\mathcal{B}_n$ contains only countably many nonempty sets, so $\mathcal{B} \setminus \{\emptyset\}$ is countable. Thus $f(X)$ is second countable and hence separable.
+
+Every weakly Lindel\"of space is pseudo-$\aleph_1$-compact: around each point choose an open set meeting only countably many (indeed, finitely many) members of a given locally finite open family, and extract a countable subfamily with dense union; every member of the original family meets this union and hence meets the neighborhood of one of countably many points. Every compact space is Lindel\"of and hence weakly Lindel\"of. Every pseudocompact Tychonoff space admits no infinite locally finite family of nonempty open sets: if it did, it would contain a countably infinite such family $\{U_n\}_{n \in \N}$, complete regularity would supply continuous functions $f_n : X \to [0, n]$ taking value $n$ at some point of $U_n$ and vanishing outside $U_n$, and by local finiteness $f = \sum_{n \in \N} f_n$ would be continuous and unbounded. Finally, in a $T_1$ space of countable extent, given a locally finite family $\{U_i\}_{i \in I}$ of nonempty open sets, picking one point $x_i \in U_i$ from each member produces a closed discrete subset $S = \{x_i : i \in I\}$ (every point has a neighborhood meeting at most finitely many $U_i$, and singletons are closed), which must be countable; moreover, by local finiteness each point lies in only finitely many $U_i$, so the surjection $i \mapsto x_i$ from $I$ to $S$ is finite-to-one, forcing $I$ to be countable.
+\end{proof}
+
+\begin{lemma}[Separable orbits]\label{lem:separable-orbit}
+Let $X$ be a space with separable metric images, let $G$ be a topological group with a continuous map $\iota : X \to G$ such that $\iota(X)$ generates $G$ algebraically, and let $\pi : G \to \Iso(E)$ be a strongly continuous representation on a real Banach space $E$. Then for every $v \in E$, the orbit $\{\pi(g) v : g \in G\}$ is separable.
+\end{lemma}
+
+\begin{proof}
+Define inductively subsets $S_n \subseteq E$ by $S_0 = \{v\}$ and
+\[
+S_{n+1} = \bigcup_{x \in X} \pi(\iota(x))(S_n) \;\cup\; \bigcup_{x \in X} \pi(\iota(x)^{-1})(S_n).
+\]
+We show by induction on $n$ that $S_n$ is separable. For $n = 0$ this is trivial. Suppose $S_n$ has a countable dense subset $D_n$. For each $y \in D_n$, the maps $x \mapsto \pi(\iota(x)) y$ and $x \mapsto \pi(\iota(x)^{-1}) y$ are continuous from $X$ into the metric space $E$, so their images $A_y$ and $B_y$ are separable. The countable union $C = \bigcup_{y \in D_n} (A_y \cup B_y)$ is separable, and for every $x \in X$ continuity of $\pi(\iota(x)^{\pm 1})$ yields $\pi(\iota(x)^{\pm 1})(S_n) \subseteq \pi(\iota(x)^{\pm 1})(\cl{D_n}) \subseteq \cl{\pi(\iota(x)^{\pm 1})(D_n)} \subseteq \cl{C}$. Hence $S_{n+1} \subseteq \cl{C}$ is separable.
+
+Since $\iota(X)$ generates $G$ algebraically, every $g \in G$ is a finite product of elements of $\iota(X) \cup \iota(X)^{-1}$, so $\{\pi(g) v : g \in G\} \subseteq \bigcup_{n=0}^{\infty} S_n$. A countable union of separable subsets of a metric space is separable, completing the proof.
+\end{proof}
+
+\subsection*{Completion of the proof}
+
+\begin{proof}[Proof of \Cref{thm:main-free}]
+As noted at the beginning of this section, the universal property of $\iota : X \to G$ implies that $\iota(X)$ generates $G$ algebraically. By \Cref{lem:direct-sum} and the fact that $G$ is Hausdorff (hence $T_0$), it suffices to show that for every neighborhood $V$ of $1$ in $G$ there exist a complex Hilbert space $H_V$ and a strongly continuous unitary representation $\rho_V : G \to \U(H_V)$ such that $\rho_V^{-1}(O_V) \subseteq V$ for some neighborhood $O_V$ of $1$ in $\U(H_V)$.
+
+Fix a neighborhood $V$ of $1$ in $G$. Apply \Cref{lem:banach-test} to obtain a real Banach space $E$, a strongly continuous homomorphism $\pi : G \to \Iso(E)$, and a vector $v \in E$ with dense cyclic span such that $\norm{\pi(g) v - v} < 1 \implies g \in V$. By \Cref{lem:separable-orbit}, the orbit $\{\pi(g) v : g \in G\}$ is separable, so its closed linear span $E$ is a separable real Banach space. Let $P = \Iso(E)$ with the strong operator topology. By \Cref{lem:iso-polish}, $P$ is a Polish group. The open set $W = \{a \in P : \norm{a v - v} < 1\}$ is a neighborhood of $1$ in $P$ satisfying $\pi^{-1}(W) \subseteq V$.
+
+Now apply \Cref{thm:quotient-section} to the Polish group $P$ to obtain a separable complex Hilbert space $H_V$, a closed subgroup $D \le \U(H_V)$, a continuous open surjective homomorphism $r : D \to P$, and a continuous map $s : P \to D$ with $r \circ s = \mathrm{id}_P$. Since $D$ is a Hausdorff topological group and $s \circ \pi \circ \iota : X \to D$ is continuous, the universal property of $\iota : X \to G$ supplies a continuous homomorphism $\varphi : G \to D$ such that $\varphi(\iota(x)) = s(\pi(\iota(x)))$ for all $x \in X$. Then the two continuous homomorphisms $r \circ \varphi : G \to P$ and $\pi : G \to P$ agree on $\iota(X)$, since $r(\varphi(\iota(x))) = r(s(\pi(\iota(x)))) = \pi(\iota(x))$. Because $\iota(X)$ generates $G$, we have $r \circ \varphi = \pi$.
+
+Let $\rho_V : G \to \U(H_V)$ be the composition of $\varphi$ with the inclusion $D \hookrightarrow \U(H_V)$. Then $\rho_V$ is strongly continuous. Since $r : D \to P$ is continuous and $r(1) = 1$, there exists an open neighborhood $O_V$ of $1$ in $\U(H_V)$ such that $r(D \cap O_V) \subseteq W$. For every $g \in G$ with $\rho_V(g) \in O_V$, we have $\varphi(g) \in D \cap O_V$, hence $\pi(g) = r(\varphi(g)) \in W$, and therefore $g \in V$.
+
+Applying \Cref{lem:direct-sum} produces a topological group embedding of $G$ into $\U\bigl(\bigoplus_V^2 H_V\bigr)$. By \Cref{lem:real-complex}, $G$ is also real Hilbert representable and reflexively representable. The final statement follows immediately from \Cref{lem:separable-images}. In particular, this proves \TbeOp{1445} (compact Hausdorff $X$), \TbeOp{0675} (compact metrizable $X$), and \TbeOp{2298} (reflexive representability for compact Hausdorff $X$).
+\end{proof}
+
+\section{Concluding Remarks and Open Questions}\label{sec:remarks}
+
+\begin{remark}[Quotients of reflexively representable groups]
+Megrelishvili \cite[Ch.~43, Question~6.12, p.~431]{Megrelishvili2007} (catalogued as \TbeOp{1150}) asked whether a Hausdorff quotient of a reflexively representable topological group must be reflexively representable. That question was already answered negatively by Ferri and Galindo \cite{FerriGalindo2009}, who showed that the additive Banach group $c_0$ is not reflexively representable even though it is a quotient of $\ell^1$ (via $(a_n) \mapsto \sum_n a_n s_n$ for a countable dense sequence $(s_n)$ in the closed unit ball of $c_0$), which is unitarily (hence reflexively) representable (via the positive definite kernel $(x, y) \mapsto e^{-\norm{x - y}_1}$). Combining \Cref{thm:main-kechris}(i) with Megrelishvili's theorem \cite{Megrelishvili2001} that $\Homeo_+(\I)$ is reflexively trivial provides a nonabelian Polish instance of the same phenomenon: $\Homeo_+(\I)$ is a topological quotient of a closed subgroup of $\U(H_0)$ (and hence of $\U(\ell^2)$ by \Cref{thm:main-kechris}(ii)), which is unitarily and therefore reflexively representable.
+\end{remark}
+
+The proofs presented above naturally leave open the following questions.
+
+\begin{openproblem}[General Tychonoff spaces, \TbeOp{0876}, \TbeOp{1446}]
+For every Tychonoff space $X$, is the Markov free topological group $F(X)$ unitarily representable (equivalently, real Hilbert representable)? This was asked by Megrelishvili \cite[Ch.~43, Question~6.10(2), p.~431]{Megrelishvili2007}, Pestov \cite[Ch.~44, Question~36, p.~447]{Pestov2007}, and Glasner and Megrelishvili \cite[Question~10.9(2), p.~458]{GlasnerMegrelishvili2014}. By \Cref{thm:main-free} and \Cref{lem:separable-images}, any counterexample must fail to be pseudo-$\aleph_1$-compact and must admit a nonseparable continuous metric image.
+\end{openproblem}
+
+\begin{openproblem}[Reflexive representability for general Tychonoff spaces, \TbeOp{1548}]
+For every Tychonoff space $X$, is the Markov free topological group $F(X)$ reflexively representable? This was asked by Megrelishvili \cite[Ch.~43, Question~6.10(1), p.~431]{Megrelishvili2007} and Glasner and Megrelishvili \cite[Question~10.9(1), p.~458]{GlasnerMegrelishvili2014}.
+\end{openproblem}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\end{document}

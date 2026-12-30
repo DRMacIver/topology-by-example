@@ -1,0 +1,642 @@
+\documentclass[11pt,reqno]{amsart}
+\input{preamble.tex}
+
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Bohr}[1]{#1^{\#}}
+\newcommand{\dual}[1]{\widehat{#1}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\vary}{\operatorname{vary}}
+\newcommand{\Good}{\operatorname{Good}}
+\newcommand{\Stage}{\operatorname{Stage}}
+\newcommand{\Lists}{\operatorname{Lists}}
+\newcommand{\Detect}{\operatorname{Detect}}
+\newcommand{\Code}{\operatorname{Code}}
+
+\title[Bohr maps of bounded-exponent abelian groups]{Bohr Homeomorphisms and Embeddings of Bounded-Exponent Abelian Groups}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\date{30 December 2026}
+
+\begin{document}
+\begin{abstract}
+We resolve in $\ZFC$ two questions of Dikranjan and Shakhmatov (with Question~51 also attributed to Kunen) from \emph{Open Problems in Topology~II} concerning the Bohr topology $\Bohr{G}$ on abelian groups of bounded exponent, with no cardinality restriction. First, if $G$ and $H$ are abelian groups of bounded exponent whose Bohr topologies $\Bohr{G}$ and $\Bohr{H}$ are homeomorphic, then $G$ and $H$ are almost isomorphic, meaning that they contain isomorphic subgroups of finite index (\TbeOp{0690}). Second, if $G$ and $H$ are abelian groups of bounded exponent and there exists a continuous injection $\Bohr{G} \to \Bohr{H}$ (in particular, if $\Bohr{G}$ embeds homeomorphically into $\Bohr{H}$), then $G$ contains a finite-index subgroup that embeds algebraically into $H$ (\TbeOp{1964}).
+
+The proof proceeds in three self-contained stages. First, combining the Baire category theorem on the compact character group with a product form of the Hales--Jewett theorem and compactness reflection from countable subgroups, we show that every Bohr-continuous map between bounded-exponent abelian groups locally preserves both $q$-torsion and $q$-multiples---and hence every layer $L_{p,i}(D) = D[p] \cap p^i D$ of the $p$-torsion height filtration---on finite-index subgroups. Second, counting pairwise disjoint cosets of finite-index subgroups shows that a Bohr homeomorphism preserves finiteness and all infinite cardinalities of the successive quotients $L_{p,i}(D)/L_{p,i+1}(D)$, while a Bohr-continuous injection yields cardinal inequalities from infinite complements of $L_{p,i+1}(D)$ in $L_{p,i}(D)$ into $L_{p,i}(E)$. Third, Zorn's lemma extends height-preserving homomorphisms on the prime torsion subgroups to global homomorphisms. In the homeomorphism case, matching successive layers up to finite errors yields homomorphisms in both directions that are inverse modulo finite images on each prime torsion subgroup, forcing a finite kernel and finite-index image via an iterate argument; in the continuous-injection case, a layerwise folding map on the target yields a homomorphism with finite kernel. In both cases, separating the finitely many nonzero kernel elements by characters restricts the homomorphism to a finite-index subgroup on which it is injective.
+\end{abstract}
+\JournalMasthead{TBE-J-00120}{1.0.0}{2026-12-30}
+\maketitle
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6; directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00120/}. CC BY 4.0.}
+
+\section{Introduction}\label{sec:intro}
+
+For a discrete abelian group $G$, the \emph{Bohr topology} $\Bohr{G}$ is the coarsest topology on $G$ making every group homomorphism (character) $\chi : G \to \T$ continuous, where $\T$ denotes the circle group with its usual Euclidean topology. Equivalently, $\Bohr{G}$ is the finest totally bounded Hausdorff group topology on $G$, and it coincides with the subspace topology inherited from the Bohr compactification of $G$. The systematic topological study of $\Bohr{G}$ was launched by van~Douwen~\cite{vanDouwen1990}, who asked whether any two discrete abelian groups of the same cardinality must have homeomorphic Bohr topologies. That question was answered negatively in $\ZFC$ by Kunen~\cite{Kunen1998} and Dikranjan and Watson~\cite{DikranjanWatson2001}: for distinct primes $p \neq q$, infinite vector spaces of equal cardinality over $\F_p$ and $\F_q$ are not Bohr-homeomorphic.
+
+On the positive side, Hart and Kunen~\cite{HartKunen1999} investigated the Bohr topology of general discrete structures and showed that infinite abelian groups that are \emph{almost isomorphic}---meaning that they possess isomorphic subgroups of finite index---have homeomorphic Bohr topologies. For arbitrary abelian groups, the converse fails: for instance, $\Q$ and $\Q/\Z \times \Z$ are Bohr-homeomorphic without being almost isomorphic (see~\cite{DikranjanShakhmatov2007}). It is therefore natural to ask whether Bohr topology recovers the algebraic structure up to finite index within well-behaved classes of abelian groups, in particular among groups of \emph{bounded exponent} (groups $G$ for which there exists an integer $m \ge 1$ with $g^m = 1$ for all $g \in G$). By Pr\"ufer's first theorem (see~\cite[Theorem~17.2]{Fuchs1970}), every bounded-exponent abelian group is a direct sum of finite cyclic groups, whose isomorphism type is governed by the cardinalities of the successive quotients of the $p$-torsion height filtration $D[p] \cap p^i D$ (the Ulm--Kaplansky invariants).
+
+In Chapter~41 of \emph{Open Problems in Topology~II}, Dikranjan and Shakhmatov~\cite[p.~401]{DikranjanShakhmatov2007} posed the following two questions for abelian groups of bounded exponent:
+\begin{itemize}
+  \item \emph{Question~51} (attributed to Dikranjan, Shakhmatov, and Kunen; \TbeOp{0690}): If two abelian groups $G$ and $H$ of bounded exponent have homeomorphic Bohr topologies $\Bohr{G} \cong \Bohr{H}$, must $G$ and $H$ be almost isomorphic?
+  \item \emph{Question~50} (attributed to Dikranjan and Shakhmatov; \TbeOp{1964}): If $G$ and $H$ are abelian groups of bounded exponent such that $\Bohr{G}$ embeds homeomorphically into $\Bohr{H}$, must $G$ contain a finite-index subgroup that embeds algebraically into $H$?
+\end{itemize}
+
+In this paper we answer both questions affirmatively in $\ZFC$, for abelian groups of arbitrary cardinality, and we strengthen the embedding theorem to arbitrary continuous injections.
+
+\begin{theorem}[Dikranjan--Shakhmatov--Kunen, \TbeOp{0690}]\label{thm:main-homeo}
+Let $G$ and $H$ be abelian groups of bounded exponent. If $\Bohr{G}$ and $\Bohr{H}$ are homeomorphic, then $G$ and $H$ are almost isomorphic; that is, there exist finite-index subgroups $K_1 \le G$ and $K_2 \le H$ such that $K_1 \cong K_2$.
+\end{theorem}
+
+\begin{theorem}[Dikranjan--Shakhmatov, \TbeOp{1964}]\label{thm:main-mono}
+Let $G$ and $H$ be abelian groups of bounded exponent. If there exists a continuous injection $\Bohr{G} \to \Bohr{H}$ (in particular, if $\Bohr{G}$ embeds homeomorphically into $\Bohr{H}$), then $G$ contains a finite-index subgroup $K \le G$ that embeds algebraically into $H$.
+\end{theorem}
+
+Notice that our proofs do not invoke Pr\"ufer's structure theorem; instead, they work directly with the $p$-torsion height filtration and extend height-preserving homomorphisms by Zorn's lemma. The argument unfolds in three modular stages:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item \emph{Local algebraic rigidity of Bohr-continuous maps} (\cref{sec:prelim,sec:local}). Switching to additive notation $(D, +)$ and $(E, +)$ with common exponent bound $N \ge 1$, continuity of $f : \Bohr{D} \to \Bohr{E}$ yields a purely algebraic local character-test condition: for every character $b \in \dual{E}$ and base point $v \in D$, there is a finite tuple of characters $y = (y_1, \dots, y_n)$ on $D$ whose common kernel $K(y)$ satisfies $b(f(v + x)) = b(f(v))$ for all $x \in K(y)$. For countable $D$, we apply the Baire category theorem on the compact Hausdorff character group $\dual{E}$ to find a uniform test length $m$, a nonempty open set $U \subseteq \dual{E}$ carrying finite lists of bounded-index kernels that cover intersections of length-$m$ tests, and persistent shifts ensuring that finite constraints survive small perturbations. A product version of the Hales--Jewett theorem~\cite{HalesJewett1963} then produces an affine family of test rows whose difference from its central row is additive in the parameter. That additivity forces any map with $f(0) = 0$ satisfying local character tests to preserve $q$-torsion and $q$-multiples on finite-index subgroups. A compactness argument on $\dual{D}^n$ lifts these local preservation results from countable subgroups to groups of arbitrary cardinality.
+  \item \emph{Cardinal invariants of the $p$-torsion filtration} (\cref{sec:layers}). For each prime $p \mid N$, we consider the descending filtration $L_{p,i}(D) = D[p] \cap p^i D$, which terminates at $L_{p,b}(D) = \{0\}$ where $p^b$ is the exact $p$-part of $N$. Since each $L_{p,i}(D)$ is a vector space over $\F_p = \Z/p\Z$, it splits internally as $C \oplus L_{p,i+1}(D)$. Applying local layer preservation to a Bohr homeomorphism $e : D \to E$ and its inverse shows that finiteness of successive complements is preserved in both directions, and that on infinite complements the projected map into the target complement has countable fibres (because pairwise disjoint cosets of finite-index subgroups form a countable family), forcing $\card{C} = \card{B}$. For a Bohr-continuous injection $f : D \to E$, the same localization directly yields $\card{C} \le \card{L_{p,i}(E)}$ whenever $C$ is infinite.
+  \item \emph{Height-preserving extension and finite defects} (\cref{sec:extend,sec:proofs}). Using Zorn's lemma on valid partial graphs in the $p$-primary components, any family of $p$-height-preserving homomorphisms $f_p : D[p] \to E[p]$ ($p \mid N$) extends to a global homomorphism $F : D \to E$. For \cref{thm:main-homeo}, matching successive complements layer by layer yields height-preserving homomorphisms $f_p : D[p] \to E[p]$ and $g_p : E[p] \to D[p]$ that are inverse modulo finite images. Extending them to $F : D \to E$ and $G : E \to D$, an inductive iterate lemma forces some iterate of $\id_D - G \circ F$ and of $\id_E - F \circ G$ to have finite image, whence $\ker F$ is finite and $\im F$ has finite index in $E$. For \cref{thm:main-mono}, a descendingly constructed folding homomorphism $L_{p,i}(E) \times L_{p,i}(E) \to L_{p,i}(E)$ with finite kernel combines the complement injections into height-preserving maps $f_p : D[p] \to E[p]$ with finite kernel, whose extension $F : D \to E$ has finite kernel by the same iterate lemma. In both cases, separating the finitely many nonzero elements of $\ker F$ by characters produces a finite-index subgroup $L \le D$ with $L \cap \ker F = \{0\}$; in the homeomorphism case $F(L)$ also has finite index in $E$.
+\end{enumerate}
+
+The final section (\cref{sec:remarks}) collects brief remarks and records related questions on unbounded and torsion-free countable abelian groups that remain open.
+
+\section{Preliminaries on the Bohr Topology and Character Tests}\label{sec:prelim}
+
+Throughout the body of the proofs we write abelian groups additively, reserving multiplicative notation for the statements of \cref{thm:main-homeo,thm:main-mono} and the final translation back to them. A subgroup $K$ of an abelian group $D$ has \emph{finite index} if the quotient $D/K$ is finite (equivalently, finitely many cosets $x + K$ cover $D$), and we write $[D : K] = \card{D/K}$. For $K \le L \le D$, the relative index is $[L : K]$. We write $\N = \{0, 1, 2, \dots\}$.
+
+We identify the circle group $\T$ with the additive unit circle $\R/\Z$ via the topological group isomorphism $t + \Z \mapsto e^{2\pi i t}$. For an abelian group $D$, its \emph{character group} (dual) is
+\[
+  \dual{D} = \Hom(D, \T),
+\]
+equipped with the topology of pointwise convergence inherited from the product space $\T^D$. Since addition and zero are continuous in $\T$, $\dual{D}$ is a closed subgroup of the compact Hausdorff topological abelian group $\T^D$; hence $\dual{D}$ is itself a compact Hausdorff topological abelian group, and for every $x \in D$ the evaluation map $\varphi \mapsto \varphi(x)$ is continuous on $\dual{D}$.
+
+The \emph{Bohr topology} $\Bohr{D}$ on $D$ is the coarsest topology making every $\chi \in \dual{D}$ continuous. Thus a basic open neighbourhood of $v \in D$ in $\Bohr{D}$ has the form
+\[
+  \bigcap_{i=1}^{n} \bigl\{v + x \in D : y_i(x) \in W_i\bigr\},
+\]
+where $y_1, \dots, y_n \in \dual{D}$ and each $W_i \subseteq \T$ is an open neighbourhood of $0$.
+
+We recall three standard consequences of the divisibility of $\T$ (injectivity of $\T$ as a $\Z$-module, by Baer's criterion).
+
+\begin{lemma}[Extension, separation, and splitting of characters]\label{lem:char-ext}
+Let $A$, $B$, and $D$ be abelian groups.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $\varphi : A \to B$ is a homomorphism and $\chi \in \dual{A}$ satisfies $\ker \varphi \le \ker \chi$, then there exists $\psi \in \dual{B}$ such that $\psi \circ \varphi = \chi$.
+  \item For every nonzero element $x \in D$, there exists $\chi \in \dual{D}$ with $\chi(x) \neq 0$.
+  \item If $K, L \le D$ are subgroups and $w \in \dual{D}$ satisfies $K \cap L \le \ker w$, then there exist $u, v \in \dual{D}$ with $K \le \ker u$, $L \le \ker v$, and $u + v = w$.
+  \item Every finite-index subgroup $L \le D$ is the common kernel of a finite tuple of characters in $\dual{D}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), the condition $\ker \varphi \le \ker \chi$ implies that $\chi$ descends to a well-defined homomorphism $\bar{\chi} : \im(\varphi) \to \T$ satisfying $\bar{\chi}(\varphi(a)) = \chi(a)$. Because $\T$ is divisible, $\bar{\chi}$ extends across the inclusion $\im(\varphi) \hookrightarrow B$ to a homomorphism $\psi : B \to \T$, which satisfies $\psi \circ \varphi = \chi$.
+
+For (ii), define a nontrivial character on the cyclic subgroup $\langle x \rangle \le D$ by sending $x$ to $\frac{1}{r} + \Z$ if $x$ has finite order $r > 1$, or to $\frac{1}{2} + \Z$ if $x$ has infinite order; then extend it to $D$ by~(i).
+
+For (iii), consider the homomorphism $\varphi : D \to (D/K) \times (D/L)$ defined by $\varphi(d) = (d + K, d + L)$. Then $\ker \varphi = K \cap L \le \ker w$, so~(i) yields a character $\psi \in \dual{(D/K) \times (D/L)}$ such that $\psi(d + K, d + L) = w(d)$ for all $d \in D$. Setting $u(d) = \psi(d + K, 0)$ and $v(d) = \psi(0, d + L)$ gives characters $u, v \in \dual{D}$ satisfying $K \le \ker u$, $L \le \ker v$, and $u(d) + v(d) = \psi(d + K, d + L) = w(d)$.
+
+For (iv), let $\pi : D \to D/L$ be the quotient projection. By~(ii), for each nonzero coset $c \in D/L$ choose a character $\chi_c \in \dual{D/L}$ with $\chi_c(c) \neq 0$. Since $D/L$ is finite, enumerating the characters $\chi_c \circ \pi$ as $y = (y_1, \dots, y_n)$ gives $\bigcap_{i=1}^{n} \ker y_i = \ker \pi = L$. (If $D/L$ is trivial, take the empty tuple.)
+\end{proof}
+
+For a finite tuple $y = (y_1, \dots, y_n) \in \dual{D}^n$, denote its common kernel by
+\[
+  K(y) = \bigcap_{i=1}^{n} \ker y_i = \{x \in D : y_i(x) = 0 \text{ for all } 1 \le i \le n\},
+\]
+with the convention that $K(\emptyset) = D$ when $n = 0$. When $N \ge 1$ is an integer, write
+\[
+  R_N = \{t \in \T : N t = 0\} = \left\{\tfrac{k}{N} + \Z : 0 \le k < N\right\}
+\]
+for the finite $N$-torsion subgroup of $\T$, of cardinality $N$. Write $\Code(N, n) = R_N^{(R_N^n)}$ for the finite set of all functions $R_N^n \to R_N$.
+
+\begin{lemma}[Bounded-exponent duals and common kernels]\label{lem:bounded-dual}
+Let $N \ge 1$, and let $D$ be an abelian group satisfying $N x = 0$ for all $x \in D$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $X$ is a topological space and $f : X \to \T$ is a continuous map with $N f(x) = 0$ for all $x \in X$, then $f$ is locally constant. In particular, for every $x \in D$, the evaluation map $\varphi \mapsto \varphi(x)$ is locally constant on $\dual{D}$.
+  \item Every nonempty open subset $U \subseteq \dual{D}$ contains a coset $a + \Lambda$ for some $a \in U$ and some open subgroup $\Lambda \le \dual{D}$.
+  \item For every $n \in \N$ and every tuple $y \in \dual{D}^n$, the subgroup $K(y)$ has finite index in $D$, with $[D : K(y)] \le N^n$.
+  \item For every $n \in \N$ and every tuple $y \in \dual{D}^n$, there exists a map $a : \Code(N, n) \to \dual{D}$ whose image contains every $w \in \dual{D}$ satisfying $K(y) \le \ker w$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $x \in X$. Since $R_N$ is finite and $\T$ is Hausdorff, the set $S = R_N \setminus \{f(x)\}$ is closed in $\T$. Its complement $\T \setminus S$ is an open neighbourhood of $f(x)$, so $f^{-1}(\T \setminus S)$ is an open neighbourhood of $x$ on which $f$ takes the constant value $f(x)$. For any $x \in D$ and $\varphi \in \dual{D}$, we have $N \varphi(x) = \varphi(N x) = 0$, so evaluation at $x$ is locally constant on $\dual{D}$.
+
+For (ii), pick $a \in U$. By definition of the pointwise topology, there exist a finite set $S \subseteq D$ and open neighbourhoods $W_x \subseteq \T$ of $a(x)$ ($x \in S$) such that $\{\psi \in \dual{D} : \psi(x) \in W_x \text{ for all } x \in S\} \subseteq U$. Set $\Lambda = \{\psi \in \dual{D} : \psi(x) = 0 \text{ for all } x \in S\}$. Clearly $\Lambda$ is a subgroup of $\dual{D}$, it is open as a finite intersection of open sets by~(i), and $a + \Lambda \subseteq U$.
+
+For (iii), the homomorphism $\beta : D \to R_N^n$, $x \mapsto (y_1(x), \dots, y_n(x))$, has kernel $K(y)$. Thus $D/K(y) \cong \im(\beta) \subseteq R_N^n$, so $[D : K(y)] \le \card{R_N^n} = N^n$.
+
+For (iv), consider the map $\beta : D \to R_N^n$, $x \mapsto (y_1(x), \dots, y_n(x))$, and choose a section $s : \im(\beta) \to D$ with $\beta(s(t)) = t$ for all $t \in \im(\beta)$. For each character $w \in \dual{D}$ with $K(y) \le \ker w$, define its code $c_w \in \Code(N, n)$ by $c_w(t) = w(s(t))$ for $t \in \im(\beta)$ and $c_w(t) = 0$ otherwise. For every $x \in D$, we have $\beta(s(\beta(x)) - x) = 0$, so $s(\beta(x)) - x \in K(y) \le \ker w$ and therefore $w(x) = w(s(\beta(x))) = c_w(\beta(x))$. Thus $w \mapsto c_w$ is injective on $W = \{w \in \dual{D} : K(y) \le \ker w\}$. Defining $a(c) = w$ when $c = c_w$ for some (necessarily unique) $w \in W$, and $a(c) = 0$ otherwise, gives the required map.
+\end{proof}
+
+We also record the elementary fact that for any finite-index subgroup $L$ of an abelian group $D$ and any subgroup $M$ with $M \le L \le D$, the index is multiplicative: $[D : M] = [D : L][L : M]$; in particular, if $M \le J < L$ and $0 < [L : M] < \infty$, then $0 < [J : M] < [L : M]$ since $[L : J] \ge 2$. Moreover, for any finite-index subgroup $M \le D$, the set of subgroups $J$ with $M \le J \le D$ is finite, since they correspond bijectively to subgroups of the finite quotient $D/M$. Finally, a finite intersection of finite-index subgroups has finite index, and if $M_1, M_2 \le D$ have finite index, then $[D : M_1 \cap M_2] \le [D : M_1][D : M_2]$ (via the injection $D/(M_1 \cap M_2) \hookrightarrow (D/M_1) \times (D/M_2)$).
+
+Our entire topological input is isolated in the following algebraic condition.
+
+\begin{definition}[Local character tests]\label{def:local-tests}
+Let $D$ and $E$ be abelian groups. A function $f : D \to E$ \emph{satisfies local character tests} if for every character $b \in \dual{E}$ and every $v \in D$, there exist $n \in \N$ and a tuple $y \in \dual{D}^n$ such that
+\[
+  b(f(v + x)) = b(f(v)) \qquad \text{for all } x \in K(y).
+\]
+\end{definition}
+
+\begin{lemma}[Basic properties of local character tests]\label{lem:tests-basic}
+Let $D, E, T, U$ be abelian groups and $N \ge 1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $N y = 0$ for all $y \in E$ and $f : \Bohr{D} \to \Bohr{E}$ is continuous, then $f$ satisfies local character tests.
+  \item The identity map $\id_D : D \to D$ satisfies local character tests.
+  \item If $f : D \to E$ satisfies local character tests and $\alpha : T \to D$, $\beta : E \to U$ are homomorphisms, then $\beta \circ f \circ \alpha : T \to U$ satisfies local character tests.
+  \item If $f : D \to E$ satisfies local character tests and $a \in D$, then the centred translate $x \mapsto f(a + x) - f(a)$ satisfies local character tests.
+  \item \textup{(Pullback.)} If $N x = 0$ for all $x \in D$, $f : D \to E$ satisfies local character tests with $f(0) = 0$, $H \le E$ is a subgroup, and $L \le H$ has finite index in $H$, then there exists a finite-index subgroup $M \le D$ such that for all $x \in M$, if $f(x) \in H$ then $f(x) \in L$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), fix $b \in \dual{E}$ and $v \in D$. Since $b : \Bohr{E} \to \T$ is continuous, the composition $b \circ f : \Bohr{D} \to \T$ is continuous and satisfies $N(b(f(x))) = 0$ for all $x \in D$. By \cref{lem:bounded-dual}(i), $\{x \in D : b(f(x)) = b(f(v))\}$ is a $\Bohr{D}$-open neighbourhood of $v$. By definition of $\Bohr{D}$, it contains $v + \bigcap_{i=1}^n y_i^{-1}(W_i)$ for finitely many $y_i \in \dual{D}$ and open neighbourhoods $W_i$ of $0$, and hence contains $v + K(y)$.
+
+For (ii), given $b \in \dual{D}$ and $v \in D$, take $n = 1$ and $y = (b)$: for $x \in \ker b$, $b(v + x) = b(v) + b(x) = b(v)$.
+
+For (iii), given $c \in \dual{U}$ and $t \in T$, apply \cref{def:local-tests} to $c \circ \beta \in \dual{E}$ and $\alpha(t) \in D$ to obtain $y = (y_1, \dots, y_n) \in \dual{D}^n$. Then the tuple $(y_1 \circ \alpha, \dots, y_n \circ \alpha) \in \dual{T}^n$ witnesses the condition for $\beta \circ f \circ \alpha$ at $c$ and $t$, since $\alpha(t + x) = \alpha(t) + \alpha(x)$.
+
+For (iv), given $b \in \dual{E}$ and $v \in D$, apply \cref{def:local-tests} to $b$ and $a + v$; since $b(f(a + v + x) - f(a)) = b(f(a + v + x)) - b(f(a))$, the same tuple $y$ works.
+
+For (v), by \cref{lem:char-ext}(iv), choose $z_1, \dots, z_n \in \dual{H}$ with $L = K(z)$. By \cref{lem:char-ext}(i), extend each $z_i$ across the inclusion $H \hookrightarrow E$ to a character $b_i \in \dual{E}$. Applying \cref{def:local-tests} to $b_i$ at $0$ (using $f(0) = 0$) yields tuples $y^{(i)}$ with $b_i(f(x)) = 0$ for all $x \in K(y^{(i)})$. Put $M = \bigcap_{i=1}^n K(y^{(i)})$ (with $M = D$ if $n = 0$). By \cref{lem:bounded-dual}(iii), each $K(y^{(i)})$ has finite index in $D$, so $M$ has finite index in $D$. If $x \in M$ and $f(x) \in H$, then $z_i(f(x)) = b_i(f(x)) = 0$ for all $i$, so $f(x) \in L$.
+\end{proof}
+
+\section{Local Preservation of Torsion and Multiples}\label{sec:local}
+
+This section establishes the main analytic--combinatorial engine of the paper: every map between bounded-exponent abelian groups satisfying local character tests (and mapping $0$ to $0$) preserves $q$-torsion and $q$-multiples on finite-index subgroups.
+
+Call a function $h : D \to \T$ \emph{locally constant on finite-index cosets} if for every $v \in D$ there exists a finite-index subgroup $M \le D$ such that $h(v + z) = h(v)$ for all $z \in M$.
+
+\begin{lemma}[Finite cofinal covers]\label{lem:cofinal}
+Let $D$ be an abelian group and let $h : D \to \T$ be locally constant on finite-index cosets.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $L \le D$ has finite index and there exists $v \in L$ with $h(v) \neq 0$, then there exists a finite family $\mathcal{S}$ of finite-index proper subgroups $J < L$ such that every subgroup $A \le L$ on which $h$ vanishes identically is contained in some $J \in \mathcal{S}$.
+  \item For every $n \in \N$ and every finite-index subgroup $L \le D$, there exists a finite family $\mathcal{S}$ of finite-index subgroups of $D$, on each of which $h$ vanishes identically, such that every subgroup $A \le L$ with $[L : A] \le n$ and $h|_A = 0$ is contained in some $J \in \mathcal{S}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), pick a finite-index subgroup $M \le D$ such that $h(v + z) = h(v)$ for all $z \in M$. Let
+\[
+  \mathcal{S} = \{L \cap J : M \le J \le D \text{ and } L \cap J \neq L\}.
+\]
+Since $M$ has finite index in $D$, there are only finitely many overgroups $J$ of $M$, and each $L \cap J$ has finite index in $D$. Hence $\mathcal{S}$ is a finite family of finite-index proper subgroups of $L$. Given any subgroup $A \le L$ with $h|_A = 0$, put $J = A + M$. Then $M \le J$ and $A \le L \cap J$. We cannot have $L \cap J = L$: otherwise $v \in L \le A + M$, so $v = a + m$ for some $a \in A$ and $m \in M$, yielding $h(a) = h(v - m) = h(v) \neq 0$ (since $-m \in M$), which contradicts $h|_A = 0$. Therefore $L \cap J \in \mathcal{S}$.
+
+For (ii), we induct on $n$, generalizing over all finite-index $L \le D$. For $n = 0$, take $\mathcal{S} = \emptyset$, since every subgroup $A \le L$ has $[L : A] \ge 1$. For the step from $n$ to $n + 1$, if $h|_L = 0$, then $\mathcal{S} = \{L\}$ works. Otherwise, apply~(i) to obtain a finite family $\mathcal{S}_0$ of finite-index proper subgroups $J < L$. For each $J \in \mathcal{S}_0$, the induction hypothesis gives a finite family $\mathcal{T}_J$ of finite-index subgroups on which $h$ vanishes; put $\mathcal{S} = \bigcup_{J \in \mathcal{S}_0} \mathcal{T}_J$. This is finite. If $A \le L$ satisfies $1 \le [L : A] \le n + 1$ and $h|_A = 0$, then $A \le J$ for some $J \in \mathcal{S}_0$. Because $J < L$ and $[L : A] = [L : J][J : A] > 0$, we have $1 \le [J : A] < [L : A] \le n + 1$, so $[J : A] \le n$. By choice of $\mathcal{T}_J$, there is $K \in \mathcal{T}_J \subseteq \mathcal{S}$ with $A \le K$.
+\end{proof}
+
+\begin{definition}[Active maps and detection]
+Let $T$ and $E$ be abelian groups. A function $g : T \to E$ is \emph{active} if:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $g(0) = 0$;
+  \item for every $b \in \dual{E}$, the composition $b \circ g : T \to \T$ is locally constant on finite-index cosets; and
+  \item for every finite-index subgroup $L \le T$, there exists $x \in L$ with $g(x) \neq 0$.
+\end{enumerate}
+For $n \in \N$ and a tuple $b = (b_1, \dots, b_n) \in \dual{E}^n$, we say that $b$ \emph{detects $g$ at scale $n$} (written $\Detect(g, n, b)$) if there is no finite-index subgroup $M \le T$ with $[T : M] \le n$ such that $b_j(g(x)) = 0$ for all $x \in M$ and all $1 \le j \le n$.
+\end{definition}
+
+\begin{lemma}[Simultaneous detection, probes, and alphabet encoding]\label{lem:probes}
+Let $T$ and $E$ be abelian groups, let $g : T \to E$ be active, and let $U \subseteq \dual{E}$ be a nonempty open set.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every finite-index subgroup $L \le T$ and every $w \in \dual{E}$, there exist $b \in U$ and $x \in L$ such that $(b + w)(g(x)) \neq 0$.
+  \item For every finite set $A$, every family $(L_i)_{i \in A}$ of finite-index subgroups of $T$, and every family $(w_i)_{i \in A}$ in $\dual{E}$, there exists $b \in U$ such that for each $i \in A$ there is $x_i \in L_i$ with $(b + w_i)(g(x_i)) \neq 0$.
+  \item For every $n \in \N$, every finite set $A$, and every family $(w_i)_{i \in A}$ in $\dual{E}^n$, there exists $b \in U^n$ such that $\Detect(g, n, b + w_i)$ holds for every $i \in A$.
+  \item For every open subgroup $\Lambda \le \dual{E}$, every $n \in \N$, and every finite set $I$, there exists a family $(b_i)_{i \in I}$ in $\Lambda^n$ such that $\Detect\bigl(g, n, \sum_{i \in S} b_i\bigr)$ holds for every nonempty subset $S \subseteq I$.
+  \item If $N \ge 1$ satisfies $N y = 0$ for all $y \in E$, put $X = (\Z/N\Z)^n$, and for $S \subseteq I$ and $x \in X$ define $\vary_S(x) \in X^I$ by $(\vary_S(x))_i = x$ if $i \in S$ and $0$ otherwise. Then for every open subgroup $\Lambda \le \dual{E}$, every $n \in \N$, and every finite set $I$, there exists a homomorphism $F : X^I \to \dual{E}$ with image contained in $\Lambda$ such that for every nonempty $S \subseteq I$, the tuple $\bigl(F(\vary_S(e_1)), \dots, F(\vary_S(e_n))\bigr)$ detects $g$ at scale $n$, where $e_1, \dots, e_n$ is the standard basis of $X$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), suppose for contradiction that $(b + w)(g(x)) = 0$ for all $b \in U$ and $x \in L$. Fix $a \in U$. For each $d \in \dual{E}$, the set $V_d = \{z \in \dual{E} : z - d - w \in U\}$ is open in $\dual{E}$, and these sets cover $\dual{E}$ (given $z$, take $d = z - a - w$). By compactness of $\dual{E}$, there is a finite subset $s \subseteq \dual{E}$ such that $\dual{E} = \bigcup_{d \in s} V_d$. For each $d \in s$, since $d \circ g$ is locally constant at $0$ and $g(0) = 0$, there is a finite-index subgroup $M_d \le T$ on which $d \circ g = 0$. Put $M = \bigcap_{d \in s} M_d$ (taking $M = T$ if $s = \emptyset$). Since $L \cap M$ has finite index in $T$ and $g$ is active, pick $x \in L \cap M$ with $g(x) \neq 0$, and by \cref{lem:char-ext}(ii) pick $z \in \dual{E}$ with $z(g(x)) \neq 0$. Choose $d \in s$ with $z - d - w \in U$. Then by assumption $0 = ((z - d - w) + w)(g(x)) = z(g(x)) - d(g(x)) = z(g(x))$, a contradiction.
+
+For (ii), we induct on $\card{A}$, generalizing over all nonempty open subsets $U \subseteq \dual{E}$. If $A = \emptyset$, pick any $b \in U$. For $A = A' \cup \{i_0\}$ with $i_0 \notin A'$, apply~(i) to $U$, $L_{i_0}$, and $w_{i_0}$ to obtain $b_0 \in U$ and $x_{i_0} \in L_{i_0}$ with $(b_0 + w_{i_0})(g(x_{i_0})) \neq 0$. The set
+\[
+  U' = U \cap \bigl\{c \in \dual{E} : (c + w_{i_0})(g(x_{i_0})) \neq 0\bigr\}
+\]
+is open (as $\T$ is Hausdorff and evaluation at $g(x_{i_0})$ is continuous), nonempty (it contains $b_0$), and contained in $U$. Applying the induction hypothesis to $A'$ and $U'$ yields $b \in U' \subseteq U$ satisfying the conclusion for all $i \in A'$ as well as for $i_0$.
+
+For (iii), we prove by induction on $n$ (generalizing over all finite sets $A$) the stronger statement that for any families $(L_i)_{i \in A}$ of finite-index subgroups of $T$ and $(w_i)_{i \in A}$ in $\dual{E}^n$, there exists $b \in U^n$ such that no $i \in A$ and no subgroup $M \le L_i$ with $1 \le [L_i : M] \le n$ satisfies $(b_j + w_{i,j})(g(x)) = 0$ for all $x \in M$ and all $1 \le j \le n$. Taking $L_i = T$ recovers~(iii). For $n = 0$, the set $U^0$ is nonempty (containing the empty tuple) and the condition holds vacuously. For the step from $n$ to $n + 1$, apply~(ii) to $(L_i)_{i \in A}$ and $(w_{i,1})_{i \in A}$ to choose $a \in U$ such that for each $i \in A$ there is $x_i \in L_i$ with $(a + w_{i,1})(g(x_i)) \neq 0$. By \cref{lem:cofinal}(i) applied to $(a + w_{i,1}) \circ g$ on $L_i$, pick a finite family $\mathcal{S}_i$ of finite-index proper subgroups $J < L_i$ covering all subgroups of $L_i$ on which $(a + w_{i,1}) \circ g$ vanishes. Apply the induction hypothesis to the finite disjoint union $A' = \bigsqcup_{i \in A} \mathcal{S}_i$, with subgroups $J$ and truncated shifts $(w_{i,2}, \dots, w_{i,n+1})$, to obtain $b' \in U^n$. Put $b = (a, b'_1, \dots, b'_n) \in U^{n+1}$. If $i \in A$ and $M \le L_i$ satisfies $1 \le [L_i : M] \le n + 1$ and $(b_j + w_{i,j}) \circ g|_M = 0$ for all $j$, then $M \le J$ for some $J \in \mathcal{S}_i$. Since $J < L_i$, we have $1 \le [J : M] < [L_i : M] \le n + 1$, so $[J : M] \le n$, contradicting the induction hypothesis on $(i, J) \in A'$.
+
+For (iv), we induct on $\card{I}$. If $I = \emptyset$, there are no nonempty subsets. For $I = I_0 \cup \{i_0\}$ with $i_0 \notin I_0$, let $(b_i)_{i \in I_0}$ be given by the induction hypothesis. Applying~(iii) to the open set $U = \Lambda$ and the finite family of shift tuples $\bigl(\sum_{i \in S} b_i\bigr)_{S \subseteq I_0}$ gives a tuple $b_{i_0} \in \Lambda^n$ such that $\Detect\bigl(g, n, b_{i_0} + \sum_{i \in S} b_i\bigr)$ holds for every $S \subseteq I_0$. Keeping $b_i$ unchanged for $i \in I_0$ completes the induction step.
+
+For (v), choose $(b_i)_{i \in I}$ in $\Lambda^n$ by~(iv), with $b_i = (b_{i,1}, \dots, b_{i,n})$. Since $N E = 0$, every character $\chi \in \dual{E}$ satisfies $N \chi = 0$; hence for each $(i, j) \in I \times \{1, \dots, n\}$ there is a unique homomorphism $\gamma_{i,j} : \Z/N\Z \to \Lambda$ sending $1 \mapsto b_{i,j}$. Define $F : X^I \to \dual{E}$ by
+\[
+  F(u) = \sum_{i \in I} \sum_{j=1}^{n} \gamma_{i,j}(u_{i,j}),
+\]
+viewing $\Lambda$ as a subgroup of $\dual{E}$. Clearly $F$ is a homomorphism with image in $\Lambda$, and for every nonempty $S \subseteq I$ and every $1 \le j \le n$, we have $F(\vary_S(e_j)) = \sum_{i \in S} \gamma_{i,j}(1) = \sum_{i \in S} b_{i,j}$. Thus the tuple $(F(\vary_S(e_j)))_{j=1}^n$ equals $\sum_{i \in S} b_i$, which detects $g$ at scale $n$.
+\end{proof}
+
+Next, we organize finite character tests on a bounded-exponent map into closed stages and apply the Baire category theorem on the compact Hausdorff dual $\dual{E}$.
+
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$, and let $r : D \to E$ satisfy local character tests with $r(0) = 0$. For $m \in \N$, $b \in \dual{E}$, and $y \in \dual{D}^m$, define the predicate
+\[
+  \Good(r, b, y) \iff \bigl(\forall x \in K(y),\; b(r(x)) = 0\bigr).
+\]
+For any subset $S \subseteq D$, define the $m$-th \emph{stage}
+\[
+  \Stage_m(r, S) = \bigl\{b \in \dual{E} : \exists y \in \dual{D}^m,\; \Good(r, b, y) \text{ and } S \subseteq K(y)\bigr\}.
+\]
+We say that $d \in \dual{E}$ is \emph{$m$-persistent} (for $r$) if for every finite subset $S \subseteq D$ with $d \in \Stage_m(r, S)$, the set $\Stage_m(r, S)$ is a neighbourhood of $d$ in $\dual{E}$.
+
+\begin{lemma}[Closed stages, uniform bound, and persistence]\label{lem:stages}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$, and let $r : D \to E$ satisfy local character tests with $r(0) = 0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item For every $m \in \N$, the set $\{(b, y) \in \dual{E} \times \dual{D}^m : \Good(r, b, y)\}$ is closed, and for every $S \subseteq D$, the set $\Stage_m(r, S)$ is closed in $\dual{E}$.
+  \item There exists $m \in \N$ such that $\Stage_m(r, \emptyset) = \dual{E}$.
+  \item If $D$ is countable, then for every $m \in \N$, every countable set $I$, and every family $(s_i)_{i \in I}$ in $\dual{E}$, there exists $d_0 \in \dual{E}$ such that $d_0 + s_i$ is $m$-persistent for every $i \in I$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), suppose $(b, y) \in \dual{E} \times \dual{D}^m$ fails $\Good(r, b, y)$. Then there exists $x \in K(y)$ such that $b(r(x)) \neq 0$. Because $\T$ is Hausdorff and evaluation at $r(x)$ is continuous on $\dual{E}$, the condition $b'(r(x)) \neq 0$ holds on a neighbourhood of $b$. Because evaluation at $x$ is locally constant on $\dual{D}$ (\cref{lem:bounded-dual}(i)), the finite conjunction $y'_i(x) = 0$ ($1 \le i \le m$) holds on a neighbourhood of $y$. Thus the complement of $\Good(r, \cdot, \cdot)$ is open. For any $S \subseteq D$, the set
+\[
+  \mathcal{C} = \bigl\{(b, y) \in \dual{E} \times \dual{D}^m : \Good(r, b, y)\bigr\} \cap \bigcap_{x \in S} \bigcap_{i=1}^{m} \bigl\{(b, y) : y_i(x) = 0\bigr\}
+\]
+is closed in the compact space $\dual{E} \times \dual{D}^m$, hence compact. Its projection $\Stage_m(r, S)$ onto the Hausdorff space $\dual{E}$ is therefore compact, hence closed.
+
+For (ii), since $r(0) = 0$ and $r$ satisfies local character tests, we have $\dual{E} = \bigcup_{n \in \N} \Stage_n(r, \emptyset)$. Note that $\Stage_n(r, \emptyset) \subseteq \Stage_{n'}(r, \emptyset)$ whenever $n \le n'$ (pad a test tuple with zero characters), and $\Stage_n(r, \emptyset) + \Stage_{n'}(r, \emptyset) \subseteq \Stage_{n+n'}(r, \emptyset)$ (concatenate tuples). By~(i) and the Baire category theorem in the compact Hausdorff space $\dual{E}$, some $\Stage_n(r, \emptyset)$ has nonempty interior. Pick $a \in \operatorname{int}(\Stage_n(r, \emptyset))$. The open sets $\{z \in \dual{E} : z - c \in \operatorname{int}(\Stage_n(r, \emptyset))\}$ ($c \in \dual{E}$) cover $\dual{E}$ (take $c = z - a$), so by compactness finitely many of them, indexed by a finite set $s \subseteq \dual{E}$, cover $\dual{E}$. For each $c \in s$, pick $k(c) \in \N$ with $c \in \Stage_{k(c)}(r, \emptyset)$, and set $m = n + \max_{c \in s} k(c)$. For any $b \in \dual{E}$, pick $c \in s$ with $b - c \in \Stage_n(r, \emptyset)$; then $b = (b - c) + c \in \Stage_n(r, \emptyset) + \Stage_{k(c)}(r, \emptyset) \subseteq \Stage_m(r, \emptyset)$.
+
+For (iii), for each pair $(i, S)$ with $i \in I$ and $S \subseteq D$ finite, let
+\[
+  F_{i, S} = \bigl\{d \in \dual{E} : d + s_i \in \Stage_m(r, S) \setminus \operatorname{int}(\Stage_m(r, S))\bigr\}.
+\]
+Since translation $\tau_i(d) = d + s_i$ is a homeomorphism of $\dual{E}$ and $\Stage_m(r, S)$ is closed by~(i), each $F_{i, S}$ is closed. Moreover, $F_{i, S}$ has empty interior: if $V \subseteq F_{i, S}$ were nonempty and open, then $\tau_i(V)$ would be an open subset of $\Stage_m(r, S)$, hence contained in $\operatorname{int}(\Stage_m(r, S))$, contradicting $V \subseteq F_{i, S}$. Since both $I$ and the collection of finite subsets of $D$ are countable, the Baire category theorem in $\dual{E}$ supplies a point $d_0 \in \dual{E} \setminus \bigcup_{i, S} F_{i, S}$. For every $i \in I$ and every finite $S \subseteq D$, if $d_0 + s_i \in \Stage_m(r, S)$, then $d_0 + s_i \in \operatorname{int}(\Stage_m(r, S))$, so $\Stage_m(r, S)$ is a neighbourhood of $d_0 + s_i$.
+\end{proof}
+
+Now fix $m \in \N$ from \cref{lem:stages}(ii), and set $B = N^{2m}$. Whenever $y, z \in \dual{D}^m$, \cref{lem:bounded-dual}(iii) gives $[D : K(y) \cap K(z)] \le [D : K(y)][D : K(z)] \le B$. For $k, l \in \N$, define $\Lists(r, m, k, l)$ to be the set of all pairs $(b, W) \in \dual{E} \times (\dual{D}^l)^k$, writing $W = (W_1, \dots, W_k)$ with $W_i \in \dual{D}^l$, such that:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $\Good(r, b, W_i)$ holds for all $1 \le i \le k$; and
+  \item for all $c, d \in \dual{E}$ with $c + d = b$ and all $y, z \in \dual{D}^m$ with $\Good(r, c, y)$ and $\Good(r, d, z)$, there exists $i \in \{1, \dots, k\}$ such that $K(y) \cap K(z) \le K(W_i)$.
+\end{enumerate}
+
+\begin{lemma}[Finite lists and closure under persistence]\label{lem:lists}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$, let $r : D \to E$ satisfy local character tests with $r(0) = 0$, and let $m \in \N$ and $B = N^{2m}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item There exist $k, l \in \N$ and a nonempty open set $U \subseteq \dual{E}$ such that for every $b \in U$, there exists $W \in (\dual{D}^l)^k$ with $(b, W) \in \cl{\Lists(r, m, k, l)}$.
+  \item If $(b, W) \in \cl{\Lists(r, m, k, l)}$, then $\Good(r, b, W_i)$ holds for every $1 \le i \le k$.
+  \item If $(c + d, W) \in \cl{\Lists(r, m, k, l)}$, $d$ is $m$-persistent for $r$, and $y, z \in \dual{D}^m$ satisfy $\Good(r, c, y)$ and $\Good(r, d, z)$, then there exists $i \in \{1, \dots, k\}$ such that $K(y) \cap K(z) \le K(W_i)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), we first show that every $b \in \dual{E}$ lies in the projection of $\Lists(r, m, k, l)$ for some $k, l \in \N$. Since $r$ satisfies local character tests, $b \circ r : D \to \T$ is locally constant on finite-index cosets. Applying \cref{lem:cofinal}(ii) to $b \circ r$ with $L = D$ and index bound $B$ produces finitely many finite-index subgroups $J_1, \dots, J_k \le D$, on each of which $b \circ r$ vanishes identically, such that every subgroup $A \le D$ with $[D : A] \le B$ and $b \circ r|_A = 0$ is contained in some $J_i$. By \cref{lem:char-ext}(iv), write each $J_i$ as the common kernel of a finite tuple of characters on $D$, and pad all tuples with zeros to a common length $l$ to obtain $W = (W_1, \dots, W_k) \in (\dual{D}^l)^k$ with $K(W_i) = J_i$. Then $\Good(r, b, W_i)$ holds for each $i$. Moreover, if $c + d = b$ and $y, z \in \dual{D}^m$ satisfy $\Good(r, c, y)$ and $\Good(r, d, z)$, then $b \circ r = c \circ r + d \circ r$ vanishes on $K(y) \cap K(z)$, and $[D : K(y) \cap K(z)] \le B$; hence $K(y) \cap K(z) \le J_i = K(W_i)$ for some $i$. Thus $(b, W) \in \Lists(r, m, k, l)$.
+
+For each pair $(k, l) \in \N^2$, the projection $S_{k, l} = \pi_1\bigl(\cl{\Lists(r, m, k, l)}\bigr)$ is the continuous image of a compact set into the Hausdorff space $\dual{E}$, hence closed. Since $\dual{E} = \bigcup_{k, l \in \N} S_{k, l}$, the Baire category theorem yields $(k, l) \in \N^2$ such that $U = \operatorname{int}(S_{k, l})$ is nonempty.
+
+For (ii), for each $i$ the projection $(b', W') \mapsto (b', W'_i)$ is continuous and sends $\Lists(r, m, k, l)$ into the closed set $\Good(r, \cdot, \cdot)$ (\cref{lem:stages}(i)); hence it sends $\cl{\Lists(r, m, k, l)}$ into the same closed set.
+
+For (iii), suppose for contradiction that for every $i \in \{1, \dots, k\}$ there exist $x_i \in K(y) \cap K(z)$ and $j_i \in \{1, \dots, l\}$ such that $W_{i, j_i}(x_i) \neq 0$. Put $S = \{x_1, \dots, x_k\}$. Then $S \subseteq K(z)$ and $\Good(r, d, z)$, so $d \in \Stage_m(r, S)$. Because $d$ is $m$-persistent, $\Stage_m(r, S)$ is a neighbourhood of $d$ in $\dual{E}$. Consider the set of pairs $(b', W') \in \dual{E} \times (\dual{D}^l)^k$ such that $b' - c \in \Stage_m(r, S)$ and $W'_{i, j_i}(x_i) \neq 0$ for all $1 \le i \le k$. By continuity of subtraction and evaluation (and Hausdorffness of $\T$), this is a neighbourhood of $(c + d, W)$. Since $(c + d, W) \in \cl{\Lists(r, m, k, l)}$, this neighbourhood contains some point $(b', W') \in \Lists(r, m, k, l)$. Choose $z' \in \dual{D}^m$ with $\Good(r, b' - c, z')$ and $S \subseteq K(z')$. Applying property~(b) of $\Lists(r, m, k, l)$ to the decomposition $c + (b' - c) = b'$ and the tests $(y, z')$, we obtain $i \in \{1, \dots, k\}$ with $K(y) \cap K(z') \le K(W'_i)$. However, $x_i \in K(y) \cap S \subseteq K(y) \cap K(z')$, so $W'_{i, j_i}(x_i) = 0$, a contradiction.
+\end{proof}
+
+We now apply the Hales--Jewett theorem~\cite{HalesJewett1963} in product form. For any finite set $X$ (carrying an abelian group structure) and any finite colour set $\Sigma$, the Hales--Jewett theorem applied to the finite alphabet $X \times X$ yields a finite set $I$ such that every colouring $\kappa : (X \times X)^I \to \Sigma$ admits a monochromatic combinatorial line $\ell : X \times X \to (X \times X)^I$---that is, a nonempty set of variable coordinates $S \subseteq I$ and fixed values $(u_i, v_i) \in X \times X$ for $i \notin S$ such that $(\ell(x, y))_i = (x, y)$ for $i \in S$ and $(\ell(x, y))_i = (u_i, v_i)$ for $i \notin S$. Setting $u_i = v_i = 0$ for $i \in S$, we obtain $u, v \in X^I$, a nonempty subset $S \subseteq I$, and a colour $\sigma \in \Sigma$ such that
+\begin{equation}\label{eq:prod-hj}
+  \kappa\bigl(u + \vary_S(x),\, v + \vary_S(y)\bigr) = \sigma \qquad \text{for all } x, y \in X.
+\end{equation}
+
+\begin{proposition}[Local torsion and multiples, countable case]\label{prop:local-countable}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$ with $D$ countable, let $r : D \to E$ satisfy local character tests with $r(0) = 0$, and let $q \in \N$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $q x = 0$ for all $x \in D$, then there exists a finite-index subgroup $M \le D$ such that $q r(x) = 0$ for all $x \in M$.
+  \item If $q y = 0$ for all $y \in E$, then there exists a finite-index subgroup $M \le D$ such that $r(q x) = 0$ for all $x \in M$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We unify both statements by defining a homomorphism $\iota : D \to D$ and a map $g : D \to E$: in case~(i), set $\iota(t) = t$ and $g(t) = q r(t)$; in case~(ii), set $\iota(t) = q t$ and $g(t) = r(q t)$. Suppose for contradiction that no finite-index subgroup $M \le D$ satisfies $g|_M = 0$.
+
+We first verify that $g$ is active. Clearly $g(0) = 0$ (since $r(0) = 0$), and by assumption $g$ does not vanish on any finite-index subgroup. For any $b \in \dual{E}$ and $v \in D$, applying local character tests of $r$ to $b$ and $\iota(v)$ gives a finite-index subgroup $M_0 \le D$ such that $b(r(\iota(v) + x)) = b(r(\iota(v)))$ for all $x \in M_0$. Then $M = \iota^{-1}(M_0)$ has finite index in $D$, and for every $t \in M$: in case~(i), $b(g(v + t)) = q b(r(v + t)) = q b(r(v)) = b(g(v))$; in case~(ii), $b(g(v + t)) = b(r(q v + q t)) = b(r(q v)) = b(g(v))$. Thus $g$ is active.
+
+Apply \cref{lem:stages}(ii) to get $m \in \N$ with $\Stage_m(r, \emptyset) = \dual{E}$, and put $B = N^{2m}$. For each $b \in \dual{E}$, choose $y_b \in \dual{D}^m$ with $\Good(r, b, y_b)$, and by \cref{lem:bounded-dual}(iv) choose a map $a_b : \Code(N, m) \to \dual{D}$ whose image contains every character vanishing on $K(y_b)$. Apply \cref{lem:lists}(i) to obtain $k, l \in \N$ and a nonempty open set $U \subseteq \dual{E}$, and for each $b \in U$ choose $W_b = (W_{b,1}, \dots, W_{b,k}) \in (\dual{D}^l)^k$ with $(b, W_b) \in \cl{\Lists(r, m, k, l)}$.
+
+By \cref{lem:bounded-dual}(ii), pick $a_0 \in U$ and an open subgroup $\Lambda \le \dual{E}$ such that $a_0 + \Lambda \subseteq U$. Put $X = (\Z/N\Z)^B$ and consider the finite colour set
+\[
+  \Sigma = \{1, \dots, k\} \times \bigl(\Code(N, m) \times \Code(N, m)\bigr)^l.
+\]
+By the product Hales--Jewett theorem~\eqref{eq:prod-hj}, choose a finite set $I$ such that every colouring $\kappa : X^I \times X^I \to \Sigma$ admits a monochromatic product line. By \cref{lem:probes}(v) applied to the active map $g$ with scale $B$ and open subgroup $\Lambda$, choose a homomorphism $F : X^I \to \dual{E}$ with image in $\Lambda$ such that $(F(\vary_S(e_j)))_{j=1}^B$ detects $g$ at scale $B$ for every nonempty $S \subseteq I$.
+
+Since $X^I$ is finite and $D$ is countable, \cref{lem:stages}(iii) supplies $d_0 \in \dual{E}$ such that $d_0 + F(y)$ is $m$-persistent for every $y \in X^I$. For $x, y \in X^I$, define
+\[
+  \lambda(x) = a_0 - d_0 + F(x), \qquad \mu(y) = d_0 + F(y).
+\]
+Then $\lambda(x) + \mu(y) = a_0 + F(x + y) \in a_0 + \Lambda \subseteq U$, and $\mu(y)$ is $m$-persistent. By \cref{lem:lists}(iii) applied to $\lambda(x) + \mu(y)$ and $(y_{\lambda(x)}, y_{\mu(y)})$, there exists $i \in \{1, \dots, k\}$ such that
+\[
+  K(y_{\lambda(x)}) \cap K(y_{\mu(y)}) \le K(W_{\lambda(x)+\mu(y),\, i}).
+\]
+In particular, $[D : K(W_{\lambda(x)+\mu(y),\, i})] \le [D : K(y_{\lambda(x)}) \cap K(y_{\mu(y)})] \le B$. For each $j \in \{1, \dots, l\}$, the character $W_{\lambda(x)+\mu(y),\, i,\, j}$ vanishes on $K(y_{\lambda(x)}) \cap K(y_{\mu(y)})$, so by \cref{lem:char-ext}(iii) it splits as $u_j + v_j$ with $K(y_{\lambda(x)}) \le \ker u_j$ and $K(y_{\mu(y)}) \le \ker v_j$; by choice of $a_{\lambda(x)}$ and $a_{\mu(y)}$, pick codes $p_j, q_j \in \Code(N, m)$ with $u_j = a_{\lambda(x)}(p_j)$ and $v_j = a_{\mu(y)}(q_j)$. Assign to $(x, y)$ the colour $\kappa(x, y) = \bigl(i, (p_j, q_j)_{j=1}^l\bigr) \in \Sigma$.
+
+By choice of $I$, there exist $u, v \in X^I$, a nonempty subset $S \subseteq I$, and a single colour $\sigma = \bigl(i, (p_j, q_j)_{j=1}^l\bigr) \in \Sigma$ satisfying~\eqref{eq:prod-hj}. Put
+\[
+  b_* = a_0 + F(u + v) \in U, \qquad G(x) = F(\vary_S(x)) \quad (x \in X),
+\]
+and write $\Phi(x) = W_{b_* + G(x),\, i} \in \dual{D}^l$. Since $\lambda(u + \vary_S(x)) + \mu(v + \vary_S(y)) = b_* + G(x + y)$ for all $x, y \in X$, the monochromaticity condition~\eqref{eq:prod-hj} gives:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+  \item $[D : K(\Phi(0))] \le B$;
+  \item $\Good(r, b_* + G(x), \Phi(x))$ for every $x \in X$ (by \cref{lem:lists}(ii)); and
+  \item $\Phi(x + y) = \alpha(x) + \beta(y)$ for all $x, y \in X$, where $\alpha_j(x) = a_{\lambda(u + \vary_S(x))}(p_j)$ and $\beta_j(y) = a_{\mu(v + \vary_S(y))}(q_j)$.
+\end{enumerate}
+From~(3) we deduce that $\Psi(x) = \Phi(x) - \Phi(0)$ is a homomorphism $X \to \dual{D}^l$: indeed,
+\begin{align*}
+  \Phi(x + y) - \Phi(0)
+  &= \alpha(x) + \beta(y) - \alpha(0) - \beta(0) \\
+  &= \bigl(\alpha(x) + \beta(0) - \alpha(0) - \beta(0)\bigr) + \bigl(\alpha(0) + \beta(y) - \alpha(0) - \beta(0)\bigr) \\
+  &= \bigl(\Phi(x) - \Phi(0)\bigr) + \bigl(\Phi(y) - \Phi(0)\bigr).
+\end{align*}
+Consequently, for every $x \in X$, every $j \in \{1, \dots, l\}$, and every $z \in D$,
+\begin{equation}\label{eq:scale-id}
+  \Phi(q x)_j(z) - \Phi(0)_j(z) = q\bigl(\Phi(x)_j(z) - \Phi(0)_j(z)\bigr) = \Phi(x)_j(q z) - \Phi(0)_j(q z).
+\end{equation}
+Notice also that whenever $x \in X$ and $z \in K(\Phi(0))$ satisfy $\Phi(x)_j(z) = \Phi(0)_j(z)$ for all $1 \le j \le l$, we have $z \in K(\Phi(x))$, so property~(2) applied to $x$ and $0$ gives $(b_* + G(x))(r(z)) = 0$ and $b_*(r(z)) = 0$, and hence $G(x)(r(z)) = 0$.
+
+Now define $M = \iota^{-1}(K(\Phi(0))) \le D$. By~(1), $M$ has finite index $[D : M] \le [D : K(\Phi(0))] \le B$ (since $D/M$ embeds into $D/K(\Phi(0))$ via $\iota$). Let $t \in M$ and $x \in X$, and set $z = \iota(t) \in K(\Phi(0))$.
+\begin{itemize}
+  \item In case~(i), $q z = q t = 0$, so~\eqref{eq:scale-id} yields $\Phi(q x)_j(z) = \Phi(0)_j(z)$ for all $j$. Therefore $G(q x)(r(z)) = 0$, and since $G$ is a homomorphism, $G(x)(g(t)) = G(x)(q r(t)) = (q G(x))(r(t)) = G(q x)(r(z)) = 0$.
+  \item In case~(ii), $q E = 0$ implies $q \chi = 0$ for every $\chi \in \dual{E}$, so $G(q x) = q G(x) = 0$. Since $z = q t$, \eqref{eq:scale-id} yields $\Phi(x)_j(q t) - \Phi(0)_j(q t) = \Phi(q x)_j(t) - \Phi(0)_j(t) = 0$ for all $j$ (since $G(q x) = 0$ gives $\Phi(q x) = W_{b_*, i} = \Phi(0)$). Therefore $G(x)(g(t)) = G(x)(r(q t)) = G(x)(r(z)) = 0$.
+\end{itemize}
+In either case, taking $x = e_1, \dots, e_B$ shows that $G(e_j)(g(t)) = 0$ for all $t \in M$ and all $1 \le j \le B$. Since $[D : M] \le B$, this contradicts the fact that $(G(e_j))_{j=1}^B = (F(\vary_S(e_j)))_{j=1}^B$ detects $g$ at scale $B$.
+\end{proof}
+
+We next remove the countability assumption by compactness of $\dual{D}^n$.
+
+\begin{lemma}[Reflection from countable subgroups]\label{lem:reflection}
+Let $N \ge 1$, let $D$ be an abelian group killed by $N$, and let $P(x)$ be a property of elements $x \in D$. If every countable subgroup $L \le D$ possesses a finite-index subgroup $M \le L$ such that $P(x)$ holds for all $x \in M$, then $D$ itself possesses a finite-index subgroup $M \le D$ such that $P(x)$ holds for all $x \in M$.
+\end{lemma}
+
+\begin{proof}
+Suppose for contradiction that no finite-index subgroup of $D$ is contained in $\{x \in D : P(x)\}$. Fix $n \in \N$. For each $x \in D$ with $\neg P(x)$, let $V_x = \{y \in \dual{D}^n : x \in K(y)\}$. By \cref{lem:bounded-dual}(i), each $V_x$ is open in $\dual{D}^n$. By \cref{lem:bounded-dual}(iii), every $K(y)$ has finite index in $D$, so by assumption contains some $x$ with $\neg P(x)$; hence $\dual{D}^n = \bigcup_{\neg P(x)} V_x$. By compactness of $\dual{D}^n$, there exists a finite subset $S_n \subseteq D$ such that for every $y \in \dual{D}^n$ there is $x \in S_n \cap K(y)$ with $\neg P(x)$.
+
+Let $L \le D$ be the subgroup generated by the countable set $\bigcup_{n \in \N} S_n$. Then $L$ is countable, so by hypothesis there exists a finite-index subgroup $M \le L$ such that $P(x)$ holds for all $x \in M$. Write $M = K(z)$ for some $n \in \N$ and $z = (z_1, \dots, z_n) \in \dual{L}^n$ (by \cref{lem:char-ext}(iv)). By \cref{lem:char-ext}(i), extend each $z_i$ across $L \hookrightarrow D$ to a character $y_i \in \dual{D}$. By choice of $S_n$, there exists $x \in S_n \cap K(y)$ with $\neg P(x)$. Since $x \in S_n \subseteq L$ and $z_i(x) = y_i(x) = 0$ for all $i$, we have $x \in M$, so $P(x)$ holds, a contradiction.
+\end{proof}
+
+For any abelian group $D$, any integers $p, i \in \N$, and any $q \in \N$, write
+\[
+  D[q] = \{x \in D : q x = 0\}, \qquad q D = \{q x : x \in D\}, \qquad L_{p,i}(D) = D[p] \cap p^i D.
+\]
+
+\begin{theorem}[Local preservation of layers]\label{thm:local-layers}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups of arbitrary cardinality killed by $N$, and let $f : D \to E$ satisfy local character tests.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $f(0) = 0$ and $q \in \N$, there exists a finite-index subgroup $M \le D$ such that $q f(x) = 0$ for all $x \in M \cap D[q]$.
+  \item If $f(0) = 0$ and $q \in \N$, there exists a finite-index subgroup $M \le D$ such that $f(x) \in q E$ for all $x \in M \cap q D$.
+  \item For all $p, i \in \N$ and every base point $a \in D$, there exists a finite-index subgroup $M \le D$ such that
+  \[
+    f(a + x) - f(a) \in L_{p,i}(E) \qquad \text{for all } x \in M \cap L_{p,i}(D).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For (i), apply \cref{lem:reflection} to the group $D[q]$ (which is killed by $N$) with the property $P(x) \equiv (q f(x) = 0)$: for any countable subgroup $L \le D[q]$, the restriction $f|_L : L \to E$ satisfies local character tests (\cref{lem:tests-basic}(iii)) with $f(0) = 0$, and $q L = 0$, so \cref{prop:local-countable}(i) gives a finite-index subgroup of $L$ on which $q f = 0$. Reflection thus yields a finite-index subgroup $K \le D[q]$ on which $q f = 0$. Applying \cref{lem:tests-basic}(v) to $\id_D$ (which satisfies local character tests by \cref{lem:tests-basic}(ii)) and $K \le D[q] \le D$ produces a finite-index subgroup $M \le D$ with $M \cap D[q] \le K$, so $q f(x) = 0$ for all $x \in M \cap D[q]$.
+
+For (ii), let $\pi : E \to E/qE$ be the quotient projection. Then $E/qE$ is killed by both $N$ and $q$, and $\pi \circ f : D \to E/qE$ satisfies local character tests (\cref{lem:tests-basic}(iii)) with $\pi(f(0)) = 0$. By \cref{lem:reflection} and \cref{prop:local-countable}(ii) applied to $\pi \circ f$ on countable subgroups of $D$, there exists a finite-index subgroup $P \le D$ such that $\pi(f(q z)) = 0$, i.e., $f(q z) \in q E$, for all $z \in P$. Let $\mu_q : D \to q D$ be the surjection $z \mapsto q z$. Then $\mu_q(P)$ has finite index in $q D$ (as $D/P$ surjects onto $q D/\mu_q(P)$). Applying \cref{lem:tests-basic}(v) to $\id_D$ and $\mu_q(P) \le q D \le D$ yields a finite-index subgroup $M \le D$ with $M \cap q D \le \mu_q(P)$. Every $x \in M \cap q D$ has the form $x = q z$ for some $z \in P$, and hence $f(x) = f(q z) \in q E$.
+
+For (iii), let $f_a(x) = f(a + x) - f(a)$. By \cref{lem:tests-basic}(iv), $f_a$ satisfies local character tests and $f_a(0) = 0$. Applying~(i) with $q = p$ and~(ii) with $q = p^i$ to $f_a$ yields finite-index subgroups $M_1, M_2 \le D$. Then $M = M_1 \cap M_2$ has finite index in $D$, and for every $x \in M \cap L_{p,i}(D)$ we have $p f_a(x) = 0$ and $f_a(x) \in p^i E$, so $f_a(x) \in L_{p,i}(E)$.
+\end{proof}
+
+\section{Cardinal Invariants of the \texorpdfstring{$p$}{p}-Torsion Filtration}\label{sec:layers}
+
+Let $N \ge 1$, and let $D$ and $E$ be abelian groups killed by $N$. Clearly $L_{p,0}(D) = D[p]$ and $L_{p,i+1}(D) \le L_{p,i}(D)$ for all $p, i \in \N$. For any prime $p \mid N$, write $N = p^b t$ with $b \ge 1$ and $\gcd(p, t) = 1$. We call $(b, t)$ the \emph{$p$-part decomposition} of $N$.
+
+\begin{lemma}[Termination and splitting of layers]\label{lem:split}
+Let $N \ge 1$, let $D$ be an abelian group killed by $N$, and let $p$ be a prime dividing $N$ with $N = p^b t$, $b \ge 1$, and $\gcd(p, t) = 1$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $x \in D$ satisfies $p^b x = 0$ and $x \in p^b D$, then $x = 0$. In particular, $L_{p,b}(D) = \{0\}$.
+  \item For every $i \in \N$, there exists a subgroup $C \le L_{p,i}(D)$ such that $L_{p,i}(D) = C \oplus L_{p,i+1}(D)$ internally (meaning $C \cap L_{p,i+1}(D) = \{0\}$ and $C + L_{p,i+1}(D) = L_{p,i}(D)$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (i), write $x = p^b y$ with $y \in D$. Then $t x = t p^b y = N y = 0$. Since $\gcd(p^b, t) = 1$, choose integers $\alpha, \beta$ with $\alpha p^b + \beta t = 1$; then $x = \alpha(p^b x) + \beta(t x) = 0$. Since $b \ge 1$, every $x \in L_{p,b}(D)$ satisfies $p x = 0$ and hence $p^b x = 0$, so $L_{p,b}(D) = \{0\}$.
+
+For (ii), since $p L_{p,i}(D) = 0$, the group $L_{p,i}(D)$ carries a unique $\F_p$-vector-space structure, and $L_{p,i+1}(D)$ is an $\F_p$-subspace. Choosing a complementary $\F_p$-subspace $C$ (by extending a basis of $L_{p,i+1}(D)$ to a basis of $L_{p,i}(D)$ via Zorn's lemma) gives the required internal direct sum.
+\end{proof}
+
+Note that if $A$ is an infinite abelian group and $M \le A$ has finite index, then $A \cong (A/M) \times M$ as sets, so $\card{A} = [A : M] \cdot \card{M} = \card{M}$.
+
+\begin{lemma}[Countability of disjoint finite-index cosets]\label{lem:disjoint-cosets}
+Let $A$ be an abelian group, let $(M_\alpha)_{\alpha \in I}$ be a family of finite-index subgroups of $A$, and let $(x_\alpha)_{\alpha \in I}$ be elements of $A$ such that the cosets $x_\alpha + M_\alpha$ are pairwise disjoint (i.e., if $x_\alpha + u = x_\beta + v$ with $u \in M_\alpha$ and $v \in M_\beta$, then $\alpha = \beta$). Then $I$ is countable.
+\end{lemma}
+
+\begin{proof}
+Partition $I$ into the sets $I_n = \{\alpha \in I : [A : M_\alpha] = n\}$ for $n \in \N_{\ge 1}$. It suffices to show that $\card{I_n} \le n$ for every $n$. Let $F \subseteq I_n$ be any finite subset, and set $M = \bigcap_{\alpha \in F} M_\alpha$. Then $M$ has finite index $d = [A : M] \ge 1$. For each $\alpha \in F$, choose a set $R_\alpha \subseteq M_\alpha$ of coset representatives for $M_\alpha / M$; thus $\card{R_\alpha} = [M_\alpha : M] = d/n$. The map $\bigsqcup_{\alpha \in F} R_\alpha \to A/M$ sending $u \in R_\alpha$ to $x_\alpha + u + M$ is injective: if $x_\alpha + u - (x_\beta + v) \in M \le M_\beta$ for $u \in R_\alpha$ and $v \in R_\beta$, then $x_\alpha + u = x_\beta + (v + (x_\alpha + u - x_\beta - v))$ with the parenthesized element in $M_\beta$, forcing $\alpha = \beta$ by disjointness, and then $u - v \in M$, forcing $u = v$ by choice of $R_\alpha$. Therefore
+\[
+  \card{F} \cdot \frac{d}{n} = \sum_{\alpha \in F} \card{R_\alpha} \le \card{A/M} = d,
+\]
+and dividing by $d/n > 0$ gives $\card{F} \le n$. Since this holds for every finite subset $F \subseteq I_n$, we have $\card{I_n} \le n$.
+\end{proof}
+
+We now derive the cardinal comparison theorems for both Bohr-continuous injections and Bohr homeomorphisms.
+
+\begin{proposition}[Layer comparison for continuous injections]\label{prop:inj-card}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$, and let $f : D \to E$ be an injection satisfying local character tests. For any $p, i \in \N$ and any infinite subgroup $C \le L_{p,i}(D)$, we have $\card{C} \le \card{L_{p,i}(E)}$.
+\end{proposition}
+
+\begin{proof}
+By \cref{thm:local-layers}(iii) applied at $a = 0$, choose a finite-index subgroup $M \le D$ such that $f(x) - f(0) \in L_{p,i}(E)$ for all $x \in M \cap L_{p,i}(D)$. Put $A = C \cap M$. Then $A$ has finite index in the infinite group $C$, so $\card{A} = \card{C}$. Since $f$ is injective, the map $A \to L_{p,i}(E)$, $x \mapsto f(x) - f(0)$, is injective. Hence $\card{C} = \card{A} \le \card{L_{p,i}(E)}$.
+\end{proof}
+
+\begin{proposition}[Complement comparison for Bohr bijections]\label{prop:bij-card}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$, and let $e : D \to E$ be a bijection such that both $e$ and $e^{-1}$ satisfy local character tests. For any $p, i \in \N$, suppose $L_{p,i}(D) = C \oplus L_{p,i+1}(D)$ and $L_{p,i}(E) = B \oplus L_{p,i+1}(E)$ internally.
+\begin{enumerate}[label=\textup{(\roman*)}]
+  \item If $B$ is finite, then $C$ is finite.
+  \item If $C$ is infinite, then $B$ is infinite and $\card{C} = \card{B}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Let $\rho : L_{p,i}(E) \to B$ denote the projection with kernel $L_{p,i+1}(E)$ determined by the internal direct sum $L_{p,i}(E) = B \oplus L_{p,i+1}(E)$.
+
+For (i), assume $B$ is finite. Apply \cref{thm:local-layers}(iii) to $e$ at $0$ (for layer $i$) and to $e^{-1}$ at $e(0)$ (for layer $i + 1$) to obtain finite-index subgroups $M \le D$ and $P \le E$ such that:
+\begin{itemize}
+  \item $e(x) - e(0) \in L_{p,i}(E)$ for all $x \in M \cap L_{p,i}(D)$; and
+  \item $e^{-1}(e(0) + y) \in L_{p,i+1}(D)$ for all $y \in P \cap L_{p,i+1}(E)$ (since $e^{-1}(e(0)) = 0$).
+\end{itemize}
+Since $B$ is finite and $P$ has finite index in $E$, the subgroup $K = \ker \rho \cap (P \cap L_{p,i}(E))$ has finite index in $L_{p,i}(E)$. By \cref{lem:tests-basic}(iv,v) applied to the centred map $x \mapsto e(x) - e(0)$ and $K \le L_{p,i}(E) \le E$, choose a finite-index subgroup $Q \le D$ such that whenever $x \in Q$ and $e(x) - e(0) \in L_{p,i}(E)$, we have $e(x) - e(0) \in K$. For any $x \in C \cap M \cap Q$, put $y = e(x) - e(0)$. Because $x \in M \cap L_{p,i}(D)$, we have $y \in L_{p,i}(E)$; because $x \in Q$, we get $y \in K = L_{p,i+1}(E) \cap P$; hence $x = e^{-1}(e(0) + y) \in L_{p,i+1}(D)$. Since $C \cap L_{p,i+1}(D) = \{0\}$, we obtain $C \cap M \cap Q = \{0\}$. As $M \cap Q$ has finite index in $D$, the trivial subgroup has finite index in $C$, so $C$ is finite.
+
+For (ii), assume $C$ is infinite. By~(i), the complement $B$ must also be infinite. It suffices to prove $\card{C} \le \card{B}$, as symmetry yields $\card{B} \le \card{C}$. By \cref{thm:local-layers}(iii) applied to $e$ at $0$ (for layer $i$), choose a finite-index subgroup $M \le D$ such that $e(x) - e(0) \in L_{p,i}(E)$ for all $x \in M \cap L_{p,i}(D)$. Put $A = C \cap M$, so $\card{A} = \card{C}$, and define $\Phi : A \to B$ by $\Phi(x) = \rho(e(x) - e(0))$.
+
+We claim that every fibre $\Phi^{-1}(b)$ ($b \in B$) is countable. Fix $b \in B$ and put $I = \Phi^{-1}(b)$. For each $x \in I$, since $\rho(e(x) - e(0)) = b$, the element $u_x = e(x) - (b + e(0))$ lies in $L_{p,i+1}(E)$. By \cref{thm:local-layers}(iii) applied to $e^{-1}$ at $e(x)$ (for layer $i + 1$), choose a finite-index subgroup $Q_x \le E$ such that
+\[
+  e^{-1}(e(x) + v) - x \in L_{p,i+1}(D) \qquad \text{for all } v \in Q_x \cap L_{p,i+1}(E).
+\]
+Set $K_x = Q_x \cap L_{p,i+1}(E)$, which has finite index in $L_{p,i+1}(E)$. We verify that the cosets $u_x + K_x$ ($x \in I$) are pairwise disjoint in $L_{p,i+1}(E)$: if $u_x + v = u_z + w$ with $v \in K_x$ and $w \in K_z$, then adding $b + e(0)$ gives $e(x) + v = e(z) + w$. Writing $t = e^{-1}(e(x) + v) = e^{-1}(e(z) + w)$, our choice of $Q_x$ and $Q_z$ gives both $t - x \in L_{p,i+1}(D)$ and $t - z \in L_{p,i+1}(D)$, hence $x - z = (t - z) - (t - x) \in L_{p,i+1}(D)$. Since $x, z \in C$ and $C \cap L_{p,i+1}(D) = \{0\}$, we conclude $x = z$. By \cref{lem:disjoint-cosets}, the fibre $I = \Phi^{-1}(b)$ is countable.
+
+Since $B$ is infinite, we conclude $\card{C} = \card{A} \le \aleph_0 \cdot \card{B} = \card{B}$. By symmetry, $\card{B} \le \card{C}$, so $\card{C} = \card{B}$.
+\end{proof}
+
+\section{Height-Preserving Extension from the Prime Torsion}\label{sec:extend}
+
+In this section we prove a purely algebraic extension theorem for bounded-exponent abelian groups: any family of height-preserving homomorphisms on the prime torsion subgroups extends simultaneously to a global homomorphism.
+
+For a prime $p$ and abelian groups $D, E$, a homomorphism $f : D[p] \to E[p]$ \emph{preserves $p$-heights} if for all $i \in \N$ and $x \in D[p]$, $x \in p^i D$ implies $f(x) \in p^i E$.
+
+\begin{theorem}[Height-preserving extension]\label{thm:extend}
+Let $N \ge 1$, let $D$ and $E$ be abelian groups killed by $N$, and for each prime $p \mid N$ let $f_p : D[p] \to E[p]$ be a homomorphism preserving $p$-heights. Then there exists a homomorphism $F : D \to E$ such that $F(x) = f_p(x)$ for every prime $p \mid N$ and every $x \in D[p]$.
+\end{theorem}
+
+\begin{proof}
+We first fix a single prime $p \mid N$ with $p$-part decomposition $N = p^b t$ ($b \ge 1$, $\gcd(p, t) = 1$) and construct a homomorphism $g_p : D \to E$ such that $g_p(x) = f_p(x)$ for all $x \in D[p]$, and $g_p(x) = 0$ for every prime $q \mid N$ with $q \neq p$ and every $x \in D[q]$.
+
+Call a subgroup $R \le D \times E$ \emph{valid} if every pair $(x, y) \in R$ satisfies:
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item $p^b x = 0$ and $p^b y = 0$;
+  \item if $x = 0$, then $y = 0$; and
+  \item for every $i \in \N$, if $x \in p^i D$, then $y \in p^i E$.
+\end{enumerate}
+Let $\dom(R) = \{x \in D : \exists y \in E,\; (x, y) \in R\}$ denote the first projection of $R$. Condition~(b) implies that for any valid $R$ and any $x \in \dom(R)$, there is a unique $y \in E$ with $(x, y) \in R$ (since $(x, y), (x, y') \in R$ gives $(0, y - y') \in R$, hence $y = y'$).
+
+The graph $R_0 = \{(x, f_p(x)) : x \in D[p]\}$ is a valid subgroup of $D \times E$: since $b \ge 1$, $p^b$ kills both $D[p]$ and $E[p]$; if $x = 0$ then $f_p(0) = 0$; and $f_p$ preserves $p$-heights. Moreover, the union of any nonempty chain of valid subgroups is again a valid subgroup (since validity is a pointwise condition on pairs). By Zorn's lemma applied to the nonempty poset of valid subgroups containing $R_0$, there exists a maximal valid subgroup $S \le D \times E$ containing $R_0$.
+
+\emph{Claim:} $\dom(S) = D[p^b]$. Indeed, $\dom(S) \le D[p^b]$ by~(a). Suppose for contradiction that there exists $x \in D[p^b] \setminus \dom(S)$. Since $p^b x = 0 \in \dom(S)$, let $m \in \{1, \dots, b\}$ be minimal such that $p^m x \in \dom(S)$, and put $v = p^{m-1} x$. Then $p^b v = 0$, $v \notin \dom(S)$, and $p v \in \dom(S)$.
+
+Consider the predicate $P(i) \equiv (\exists a \in \dom(S),\; a + v \in p^i D)$. Clearly $P(0)$ holds (with $a = 0$). Furthermore, $P(i)$ implies $i < b$: if $i \ge b$ and $a + v \in p^i D \subseteq p^b D$ for some $a \in \dom(S)$, then $p^b(a + v) = p^b a + p^b v = 0$, so \cref{lem:split}(i) forces $a + v = 0$, hence $v = -a \in \dom(S)$, a contradiction. Let $k \in \{0, \dots, b - 1\}$ be the largest integer for which $P(k)$ holds, choose $a \in \dom(S)$ with $a + v \in p^k D$, and set $z = a + v$. Then:
+\begin{itemize}
+  \item $p^b z = 0$, $z \notin \dom(S)$, $p z \in \dom(S)$, and $z \in p^k D$;
+  \item for every $a' \in \dom(S)$ and every $i \in \N$, if $a' + z \in p^i D$, then $i \le k$ (since $a' + a \in \dom(S)$ and $(a' + a) + v = a' + z$).
+\end{itemize}
+Since $p z \in \dom(S)$, pick $s \in E$ with $(p z, s) \in S$. Because $z \in p^k D$, we have $p z \in p^{k+1} D$, so validity~(c) of $S$ yields $u \in E$ with $s = p^{k+1} u$. Define $w = p^k u \in p^k E$. Then $p w = p^{k+1} u = s$, so $(p z, p w) \in S$. Moreover, multiplying $(p z, s) \in S$ by $p^{b-1}$ gives $(p^b z, p^{b-1} s) = (0, p^{b-1} s) \in S$, so validity~(b) gives $p^{b-1} s = 0$, i.e., $p^b w = p^{b-1} (p w) = 0$.
+
+Now form the subgroup $S' = S + \Z(z, w) \le D \times E$. Since $z \notin \dom(S)$, we have $S \lneq S'$. We verify that $S'$ is valid. Consider any element $(a' + n z, d' + n w) \in S'$ with $(a', d') \in S$ and $n \in \Z$.
+\begin{itemize}
+  \item If $p \mid n$, write $n = p r$ with $r \in \Z$. Then $(n z, n w) = r(p z, p w) \in S$, so $(a' + n z, d' + n w) \in S$, and conditions (a)--(c) follow from validity of $S$.
+  \item If $p \nmid n$, choose integers $\alpha, \beta$ with $\alpha p + \beta n = 1$. Set $a'' = \beta a' - \alpha(p z) \in \dom(S)$. Then
+  \[
+    \beta(a' + n z) = \beta a' + (1 - \alpha p) z = a'' + z.
+  \]
+  Condition~(a) holds because $p^b$ kills $a', z, d', w$. For~(b), if $a' + n z = 0$, then $a'' + z = 0$, whence $z = -a'' \in \dom(S)$, a contradiction. For~(c), suppose $a' + n z \in p^i D$. Then $a'' + z = \beta(a' + n z) \in p^i D$, so $i \le k$ by maximality of $k$. Hence $z \in p^k D \subseteq p^i D$, so $a' = (a' + n z) - n z \in p^i D$. By validity~(c) of $S$, we get $d' \in p^i E$; since $w \in p^k E \subseteq p^i E$, we conclude $d' + n w \in p^i E$.
+\end{itemize}
+Thus $S'$ is a valid subgroup strictly containing $S$, contradicting maximality. This proves the claim $\dom(S) = D[p^b]$.
+
+Let $\sigma_S : D[p^b] \to E$ be the function whose graph is $S$; since $S$ is a subgroup, $\sigma_S$ is a homomorphism. Because $\gcd(p^b, t) = 1$, choose integers $\alpha, \beta$ with $\alpha p^b + \beta t = 1$, and define the homomorphism $\pi_p : D \to D$ by $\pi_p(x) = \beta t x$. Then:
+\begin{itemize}
+  \item for every $x \in D$, $p^b \pi_p(x) = \beta p^b t x = \beta N x = 0$, so $\pi_p(x) \in D[p^b]$;
+  \item for every $x \in D[p]$, $\pi_p(x) = (1 - \alpha p^b) x = x$ (as $b \ge 1$);
+  \item for every prime $q \mid N$ with $q \neq p$ and every $x \in D[q]$, since $q \mid p^b t$ and $q \neq p$, we have $q \mid t$, so $\pi_p(x) = \beta t x = 0$.
+\end{itemize}
+Setting $g_p = \sigma_S \circ \pi_p : D \to E$ yields a homomorphism such that $g_p(x) = \sigma_S(x) = f_p(x)$ for $x \in D[p]$ (since $R_0 \le S$), and $g_p(x) = \sigma_S(0) = 0$ for $x \in D[q]$ whenever $q \mid N$ is a prime distinct from $p$.
+
+Finally, summing over the finitely many distinct prime divisors of $N$, define
+\[
+  F = \sum_{p \mid N} g_p : D \to E
+\]
+(if $N = 1$, the empty sum is $F = 0$ and the conclusion is vacuous). For each prime $p \mid N$ and each $x \in D[p]$, every term $g_q(x)$ with $q \neq p$ vanishes, so $F(x) = g_p(x) = f_p(x)$.
+\end{proof}
+
+\section{Finite Defects and Proofs of the Main Theorems}\label{sec:proofs}
+
+We need one final elementary lemma reducing finiteness questions on a bounded-exponent group to its prime torsion subgroups.
+
+\begin{lemma}[Iterates finite on prime torsion]\label{lem:iterate}
+Let $D$ be an abelian group, let $T : D \to D$ be an endomorphism, let $N \ge 1$, and let $S \subseteq D$ be a subset such that $N x = 0$ for all $x \in S$. If $T(D[p])$ is finite for every prime $p \mid N$, then there exists $n \in \N$ such that $T^n(S)$ is finite.
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $N$, generalizing over all subsets $S \subseteq D$ killed by $N$. If $N = 1$, then $S \subseteq \{0\}$, so $n = 0$ suffices. Otherwise, choose a prime $p \mid N$ and write $N = p m$ with $1 \le m < N$. Let $\mu_p : D \to D$ be multiplication by $p$. Then every element of $\mu_p(S)$ is killed by $m$, and every prime divisor of $m$ divides $N$. By the induction hypothesis, there exists $n \in \N$ such that $T^n(\mu_p(S))$ is finite. Since $T$ is a homomorphism, $\mu_p$ commutes with $T$, and hence $\mu_p(T^n(S)) = T^n(\mu_p(S))$ is finite.
+
+Set $S' = T^n(S)$ and $A = \mu_p(S')$. For each $c \in A$, choose $y_c \in D$ with $p y_c = c$. For any $x \in S'$, putting $c = p x \in A$, we have $p(x - y_c) = 0$, so $x - y_c \in D[p]$ and thus
+\[
+  T(x) = T(y_c) + T(x - y_c) \in T(y_c) + T(D[p]).
+\]
+Hence $T^{n+1}(S) = T(S') \subseteq \bigcup_{c \in A} \bigl(T(y_c) + T(D[p])\bigr)$, which is a finite union of finite sets and therefore finite.
+\end{proof}
+
+We also recall two elementary facts about $\F_p$-vector spaces (for a prime $p$): if $V$ is an infinite $\F_p$-vector space with basis $I$, then $I$ is infinite and $\card{V} = \card{\bigoplus_{I} \F_p} = \max(\card{I}, p) = \card{I}$. Consequently, any two infinite $\F_p$-vector spaces of equal cardinality have bases of equal cardinality and are therefore isomorphic as $\F_p$-vector spaces (and in particular as abelian groups).
+
+\subsection*{Proof of \texorpdfstring{\cref{thm:main-homeo}}{Theorem~\ref{thm:main-homeo}}}
+
+Let $G$ and $H$ be abelian groups killed by positive integers $m$ and $n$, respectively, and let $e_0 : \Bohr{G} \to \Bohr{H}$ be a homeomorphism. Set $N = mn \ge 1$, and pass to the additive groups $D = (G, +)$ and $E = (H, +)$, both of which are killed by $N$. The bijection $e : D \to E$ induced by $e_0$ is a homeomorphism $\Bohr{D} \to \Bohr{E}$, so by \cref{lem:tests-basic}(i) both $e$ and $e^{-1}$ satisfy local character tests.
+
+For abelian groups $L$ and $K$, call a pair of homomorphisms $f : L \to K$ and $g : K \to L$ \emph{almost inverse} if both images
+\[
+  \{x - g(f(x)) : x \in L\} \qquad \text{and} \qquad \{y - f(g(y)) : y \in K\}
+\]
+are finite. For subgroups $L \le D[p]$ and $K \le E[p]$, say that $f : L \to K$ \emph{respects the $p$-filtration} if for all $j \in \N$ and $x \in L$, $x \in L_{p,j}(D)$ implies $f(x) \in L_{p,j}(E)$.
+
+Fix any prime $p \mid N$ with $p$-part decomposition $N = p^b t$ ($b \ge 1$, $\gcd(p, t) = 1$). We construct by descending induction on $i = b, b - 1, \dots, 0$ a pair of almost-inverse homomorphisms $f_i : L_{p,i}(D) \to L_{p,i}(E)$ and $g_i : L_{p,i}(E) \to L_{p,i}(D)$ that both respect the $p$-filtration.
+
+\emph{Base case $i = b$.} By \cref{lem:split}(i), $L_{p,b}(D) = \{0\}$ and $L_{p,b}(E) = \{0\}$; take $f_b = 0$ and $g_b = 0$.
+
+\emph{Inductive step from $i + 1$ to $i$.} Given $f_{i+1}, g_{i+1}$, apply \cref{lem:split}(ii) to choose internal direct sum decompositions
+\[
+  L_{p,i}(D) = C \oplus L_{p,i+1}(D) \qquad \text{and} \qquad L_{p,i}(E) = B \oplus L_{p,i+1}(E).
+\]
+We construct almost-inverse homomorphisms $u : C \to B$ and $v : B \to C$:
+\begin{itemize}
+  \item If $C$ is finite, then by \cref{prop:bij-card}(i) (applied to $e^{-1}$), $B$ is also finite; set $u = 0$ and $v = 0$, which are trivially almost inverse.
+  \item If $C$ is infinite, then by \cref{prop:bij-card}(ii), $B$ is infinite and $\card{C} = \card{B}$. Since $C$ and $B$ are infinite $\F_p$-vector spaces of equal cardinality, there is an isomorphism $u : C \xrightarrow{\sim} B$; set $v = u^{-1}$, which satisfies $\id_C - v \circ u = 0$ and $\id_B - u \circ v = 0$.
+\end{itemize}
+Define $f_i : L_{p,i}(D) \to L_{p,i}(E)$ and $g_i : L_{p,i}(E) \to L_{p,i}(D)$ as the direct sums
+\[
+  f_i(c + y) = u(c) + f_{i+1}(y), \qquad g_i(d + z) = v(d) + g_{i+1}(z)
+\]
+for $c \in C$, $y \in L_{p,i+1}(D)$, $d \in B$, and $z \in L_{p,i+1}(E)$. Then for every $c + y \in L_{p,i}(D)$,
+\[
+  (c + y) - g_i(f_i(c + y)) = \bigl(c - v(u(c))\bigr) + \bigl(y - g_{i+1}(f_{i+1}(y))\bigr),
+\]
+so $\im(\id - g_i \circ f_i)$ is contained in $\im(\id_C - v \circ u) + \im(\id - g_{i+1} \circ f_{i+1})$, which is finite. Symmetrically, $\im(\id - f_i \circ g_i)$ is finite; thus $(f_i, g_i)$ are almost inverse. To see that $f_i$ respects the $p$-filtration, let $j \in \N$ and $x \in L_{p,i}(D) \cap L_{p,j}(D)$. If $j \le i$, then $f_i(x) \in L_{p,i}(E) \le L_{p,j}(E)$. If $j > i$, then $j \ge i + 1$, so $x \in L_{p,i+1}(D)$; thus its $C$-component is $0$ and $f_i(x) = f_{i+1}(x) \in L_{p,j}(E)$ by the induction hypothesis. By symmetry, $g_i$ also respects the $p$-filtration.
+
+At $i = 0$, since $L_{p,0}(D) = D[p]$ and $L_{p,0}(E) = E[p]$, we obtain for every prime $p \mid N$ almost-inverse $p$-height-preserving homomorphisms $f_p : D[p] \to E[p]$ and $g_p : E[p] \to D[p]$. By \cref{thm:extend}, there exist global homomorphisms $F : D \to E$ and $G : E \to D$ such that $F|_{D[p]} = f_p$ and $G|_{E[p]} = g_p$ for every prime $p \mid N$.
+
+Consider the endomorphism $T = \id_D - G \circ F : D \to D$. For every prime $p \mid N$ and every $x \in D[p]$, we have $T(x) = x - g_p(f_p(x))$, so $T(D[p])$ is finite. By \cref{lem:iterate} (with $S = D$), there exists $r \in \N$ such that $T^r(D)$ is finite. Every $x \in \ker F$ satisfies $T(x) = x - G(0) = x$, and hence $x = T^r(x) \in T^r(D)$. Therefore $\ker F$ is finite.
+
+Symmetrically, letting $T' = \id_E - F \circ G : E \to E$, there exists $s \in \N$ such that $(T')^s(E)$ is finite. Let $\pi : E \to E/\im(F)$ be the quotient projection. For every $y \in E$, $\pi(T'(y)) = \pi(y) - \pi(F(G(y))) = \pi(y)$, so by induction $\pi((T')^s(y)) = \pi(y)$. Thus $E/\im(F) = \pi((T')^s(E))$ is finite, meaning that $\im(F)$ has finite index in $E$.
+
+Finally, because $\ker F$ is finite, $\{0\}$ has finite index in $\ker F$. Applying \cref{lem:tests-basic}(v) to $\id_D$ and $\{0\} \le \ker F \le D$ yields a finite-index subgroup $L \le D$ such that $L \cap \ker F = \{0\}$. Then $F|_L : L \to F(L)$ is an isomorphism. Moreover, $[F(D) : F(L)] \le [D : L] < \infty$ (since $D/L$ surjects onto $F(D)/F(L)$), so $[E : F(L)] = [E : F(D)][F(D) : F(L)] < \infty$. Writing $K_1 \le G$ and $K_2 \le H$ for the subgroups corresponding to $L$ and $F(L)$ in multiplicative notation, we obtain isomorphic finite-index subgroups of $G$ and $H$. \hfill$\square$
+
+\subsection*{Proof of \texorpdfstring{\cref{thm:main-mono}}{Theorem~\ref{thm:main-mono}}}
+
+We first record three elementary facts about finite kernels.
+\begin{enumerate}[label=\textup{(\alph*)}]
+  \item If $\alpha : A \to B$ and $\beta : C \to D$ are homomorphisms with finite kernels, then $\alpha \times \beta : A \times C \to B \times D$ has finite kernel $\ker \alpha \times \ker \beta$.
+  \item If $\alpha : A \to B$ and $\beta : B \to C$ are homomorphisms with finite kernels, then $\beta \circ \alpha$ has finite kernel: the restricted homomorphism $\alpha|_{\ker(\beta \circ \alpha)} : \ker(\beta \circ \alpha) \to \ker \beta$ has finite target and finite kernel $\ker(\beta \circ \alpha) \cap \ker \alpha \le \ker \alpha$, so $\ker(\beta \circ \alpha)$ is finite.
+  \item If $N \ge 1$, $N D = 0$, and $F : D \to E$ is a homomorphism such that $F(D[p]) \subseteq E[p]$ and $\ker(F|_{D[p]})$ is finite for every prime $p \mid N$, then $\ker F$ is finite. Indeed, apply \cref{lem:iterate} to $T = \id_{\ker F}$ and $S = \ker F$: for every prime $p \mid N$, $(\ker F)[p] = \ker(F|_{D[p]})$ is finite, so $\ker F = T^r(\ker F)$ is finite.
+\end{enumerate}
+
+Next we construct a layerwise folding map on a bounded-exponent group.
+
+\begin{lemma}[Folding two copies of a filtered group]\label{lem:fold}
+Let $N \ge 1$, let $E$ be an abelian group killed by $N$, and let $p \mid N$ be a prime with $p$-part decomposition $N = p^b t$. For every $i \le b$, there exists a homomorphism $\mu_i : L_{p,i}(E) \times L_{p,i}(E) \to L_{p,i}(E)$ with finite kernel such that for all $j \in \N$ and all $x, y \in L_{p,i}(E) \cap L_{p,j}(E)$, we have $\mu_i(x, y) \in L_{p,j}(E)$.
+\end{lemma}
+
+\begin{proof}
+We proceed by descending induction on $i = b, b - 1, \dots, 0$. For $i = b$, $L_{p,b}(E) = \{0\}$ by \cref{lem:split}(i), so $\mu_b = 0$ works. For the step from $i + 1$ to $i$, choose an internal direct sum decomposition $L_{p,i}(E) = B \oplus L_{p,i+1}(E)$ by \cref{lem:split}(ii). We define a homomorphism $\delta : B \times B \to B$ with finite kernel: if $B$ is finite, take $\delta = 0$; if $B$ is infinite, then $B \times B$ and $B$ are infinite $\F_p$-vector spaces of equal cardinality $\card{B \times B} = \card{B}$, so choose an isomorphism $\delta : B \times B \xrightarrow{\sim} B$ (with trivial kernel). Now define $\mu_i : L_{p,i}(E) \times L_{p,i}(E) \to L_{p,i}(E)$ by
+\[
+  \mu_i(b_1 + z_1,\, b_2 + z_2) = \delta(b_1, b_2) + \mu_{i+1}(z_1, z_2)
+\]
+for $b_1, b_2 \in B$ and $z_1, z_2 \in L_{p,i+1}(E)$. Up to the coordinate-reordering isomorphism $L_{p,i}(E)^2 \cong (B \times B) \times L_{p,i+1}(E)^2$ and the isomorphism $B \times L_{p,i+1}(E) \cong L_{p,i}(E)$, the map $\mu_i$ is $\delta \times \mu_{i+1}$, so $\ker \mu_i$ is finite by~(a) and~(b) above. For filtration preservation, let $j \in \N$ and $x, y \in L_{p,i}(E) \cap L_{p,j}(E)$. If $j \le i$, then $\mu_i(x, y) \in L_{p,i}(E) \le L_{p,j}(E)$. If $j > i$, then $j \ge i + 1$, so $x, y \in L_{p,i+1}(E)$; their $B$-components vanish and $\mu_i(x, y) = \mu_{i+1}(x, y) \in L_{p,j}(E)$ by the induction hypothesis.
+\end{proof}
+
+Now let $G$ and $H$ be abelian groups killed by positive integers $m$ and $n$, respectively, and let $f_0 : \Bohr{G} \to \Bohr{H}$ be a continuous injection. Set $N = mn \ge 1$, and pass to the additive groups $D = (G, +)$ and $E = (H, +)$, both killed by $N$. The induced map $f : D \to E$ is injective and satisfies local character tests by \cref{lem:tests-basic}(i).
+
+Fix any prime $p \mid N$ with $p$-part decomposition $N = p^b t$ ($b \ge 1$, $\gcd(p, t) = 1$). We construct by descending induction on $i = b, b - 1, \dots, 0$ a homomorphism $f_i : L_{p,i}(D) \to L_{p,i}(E)$ with finite kernel that respects the $p$-filtration.
+
+\emph{Base case $i = b$.} By \cref{lem:split}(i), $L_{p,b}(D) = \{0\}$; take $f_b = 0$.
+
+\emph{Inductive step from $i + 1$ to $i$.} Given $f_{i+1}$, choose an internal direct sum decomposition $L_{p,i}(D) = C \oplus L_{p,i+1}(D)$ by \cref{lem:split}(ii). We first construct a homomorphism $u : C \to L_{p,i}(E)$ with finite kernel:
+\begin{itemize}
+  \item If $C$ is finite, take $u = 0$.
+  \item If $C$ is infinite, then by \cref{prop:inj-card} we have $\card{C} \le \card{L_{p,i}(E)}$. In particular, $L_{p,i}(E)$ is infinite, so $C \times L_{p,i}(E)$ and $L_{p,i}(E)$ are infinite $\F_p$-vector spaces of equal cardinality $\card{C \times L_{p,i}(E)} = \max(\card{C}, \card{L_{p,i}(E)}) = \card{L_{p,i}(E)}$. Choosing an isomorphism $\psi : C \times L_{p,i}(E) \xrightarrow{\sim} L_{p,i}(E)$ and setting $u(c) = \psi(c, 0)$ yields an injective homomorphism $u : C \to L_{p,i}(E)$ (hence with trivial kernel).
+\end{itemize}
+Let $\iota : L_{p,i+1}(E) \hookrightarrow L_{p,i}(E)$ be the inclusion, let $\mu_i : L_{p,i}(E) \times L_{p,i}(E) \to L_{p,i}(E)$ be the folding map provided by \cref{lem:fold}, and define $f_i : L_{p,i}(D) \to L_{p,i}(E)$ by
+\[
+  f_i(c + y) = \mu_i\bigl(u(c),\, \iota(f_{i+1}(y))\bigr) \qquad \bigl(c \in C,\; y \in L_{p,i+1}(D)\bigr).
+\]
+Since $f_i$ is the composition of the isomorphism $L_{p,i}(D) \cong C \times L_{p,i+1}(D)$, the product map $u \times (\iota \circ f_{i+1})$, and $\mu_i$, properties~(a) and~(b) imply that $\ker f_i$ is finite. To verify that $f_i$ respects the $p$-filtration, let $j \in \N$ and $x \in L_{p,i}(D) \cap L_{p,j}(D)$. If $j \le i$, then $f_i(x) \in L_{p,i}(E) \le L_{p,j}(E)$. If $j > i$, then $j \ge i + 1$, so $x \in L_{p,i+1}(D)$; thus its $C$-component is $0$ and $f_i(x) = \mu_i(0, f_{i+1}(x)) \in L_{p,j}(E)$ by the induction hypothesis and \cref{lem:fold} (as $0, f_{i+1}(x) \in L_{p,i}(E) \cap L_{p,j}(E)$).
+
+At $i = 0$, we obtain for each prime $p \mid N$ a $p$-height-preserving homomorphism $f_p : D[p] \to E[p]$ with finite kernel. By \cref{thm:extend}, there exists a global homomorphism $F : D \to E$ extending all $f_p$. By property~(c) above, $\ker F$ is finite. Applying \cref{lem:tests-basic}(v) to $\id_D$ and $\{0\} \le \ker F \le D$ yields a finite-index subgroup $L \le D$ with $L \cap \ker F = \{0\}$, so $F|_L : L \to E$ is an injective homomorphism. Translating back to multiplicative notation gives a finite-index subgroup $K \le G$ that embeds algebraically into $H$. \hfill$\square$
+
+\section{Concluding Remarks and Open Questions}\label{sec:remarks}
+
+For finite groups, any two groups are almost isomorphic via their trivial subgroups, whereas $\Bohr{G}$ and $\Bohr{H}$ are discrete and hence homeomorphic if and only if $\card{G} = \card{H}$; likewise, the converse of \cref{thm:main-mono} fails ($G = \Z/2\Z$, $H = \{0\}$). Note also that the proof of \cref{thm:main-homeo} requires only a bijection whose forward and inverse maps satisfy local character tests, and \cref{thm:main-mono} holds for any continuous injection $\Bohr{G} \to \Bohr{H}$, not merely a topological embedding.
+
+When bounded exponent is dropped, rigidity remains open even for countable abelian groups:
+\begin{itemize}
+  \item Are $\Z$ and $\Q$ weakly Bohr-homeomorphic (does $\Bohr{\Q}$ embed into $\Bohr{\Z}$, as $\Bohr{\Z}$ embeds into $\Bohr{\Q}$ by \cref{lem:char-ext}(i))? (Dikranjan--Shakhmatov~\cite[Ch.~41, Question~52(i), p.~401]{DikranjanShakhmatov2007}; \TbeOp{1146}.)
+  \item Are $\Bohr{\Z}$ and $\Bohr{(\Q/\Z)}$ homeomorphic, or weakly Bohr-homeomorphic? (Dikranjan--Shakhmatov~\cite[Ch.~41, Question~52(ii), p.~401]{DikranjanShakhmatov2007}; \TbeOp{1541}, \TbeOp{1968}.)
+  \item Are $\Bohr{\Z}$ and $\Bohr{(\Z \times \Z)}$, or $\Bohr{\Q}$ and $\Bohr{\Z}$, homeomorphic? (Galindo--Hern\'andez--Wu~\cite[Ch.~42, Question~1, p.~410]{GalindoHernandezWu2007}, the first part due to van~Douwen; \TbeOp{0236}, \TbeOp{0319}.)
+\end{itemize}
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

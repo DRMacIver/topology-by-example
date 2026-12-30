@@ -2334,6 +2334,11 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/CombSpace.lean`: the comb space `TopologyByExample.CombSpace`:
   compact, metrizable, path connected (indeed contractible), not locally connected; and the
   deleted comb, connected but not path connected.
+- `Spaces/SquareFlaps` constructs a contractible compact space with an open
+  projection onto the interval. Every fibre is an arc and every point lies
+  on a continuous section. `SquareFlapsCuts` proves that deleting any
+  proper subset of a fibre leaves a path connected space.
+  `SquareFlapsProfile` gives the dimension and dispersion bounds.
 - `TopologyByExample/Spaces/ConeLexicographicSquare.lean`: the cone over the lexicographic square
   (the one-point compactification of `L × [0, 1)`): compact, first countable, Hausdorff, path
   connected, locally connected, not locally path connected, not separable, not completely

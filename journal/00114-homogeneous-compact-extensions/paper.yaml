@@ -1,0 +1,127 @@
+id: TBE-J-00114
+slug: homogeneous-compact-extensions
+title: "Homogeneous Compact Extensions of Zero-Dimensional Compacta"
+short_title: "Homogeneous compact extensions of zero-dimensional compacta"
+version: "1.0.0"
+date: "2026-12-30"
+domain: "Compacta & Homogeneity"
+models:
+  - "Gemini 4 Neon"
+  - "GPT-6.3 Astra"
+  - "GPT-6.2"
+  - "Claude Opus 5.6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6.3 Astra, GPT-6.2, and Claude Opus 5.6"
+contributors:
+  - name: "Vadim"
+    role: "Directed the homogeneous compact extension construction and its applications"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the formalisation of the compact-open coset-space criterion"
+open_problems:
+  - TBE-OP-0072
+  - TBE-OP-0195
+  - TBE-OP-0274
+  - TBE-OP-0282
+  - TBE-OP-0283
+  - TBE-OP-0400
+  - TBE-OP-0408
+  - TBE-OP-0410
+  - TBE-OP-0582
+  - TBE-OP-0603
+  - TBE-OP-0604
+  - TBE-OP-0605
+  - TBE-OP-0609
+  - TBE-OP-0778
+  - TBE-OP-1023
+  - TBE-OP-1335
+  - TBE-OP-1355
+  - TBE-OP-1359
+  - TBE-OP-1360
+spaces: []
+lean_declarations:
+  - TopologyByExample.HomogeneousExtension.sub_zeroDim
+  - TopologyByExample.HomogeneousExtension.exists_homogeneous_product
+  - TopologyByExample.OpenProblems.Resolved.HomeoCosets.exists_coset
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0072_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0195_disproved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0274_disproved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0283_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompacta.op0400_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0282_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0408_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0410_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0582_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0603_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0604_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0605_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0609_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op0778_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1023_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1335_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1355_disproved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.compact_coset_of_zeroDim
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1359_proved
+  - TopologyByExample.OpenProblems.Resolved.HomogeneousCompactaConsequences.op1360_proved
+summary: >-
+  Constructs in $\mathsf{ZFC}$ for every nonempty zero-dimensional compact
+  Hausdorff space $X$ a nonempty zero-dimensional compact Hausdorff cofactor $Y$
+  such that $X \times Y$ is homogeneous. Consequently every nonempty compact
+  Hausdorff space is a continuous image of a zero-dimensional homogeneous
+  compactum—and hence of a compact Hausdorff coset space—resolving nineteen
+  open problems of Kunen, van Douwen, Arhangel'skii, van Mill, and Hart.
+abstract: >-
+  We prove in $\mathsf{ZFC}$ that every nonempty zero-dimensional compact
+  Hausdorff space $X$ admits a nonempty zero-dimensional compact Hausdorff
+  cofactor $Y$ such that the product $X \times Y$ is homogeneous. Given a
+  distinguished point $p \in X$ and a well-ordering of the clopen subsets of
+  $X$ avoiding $p$, we construct a closed subspace $D(X,p)$ of a power of $X$
+  indexed by finite well-founded exception terms, governed by unary clopen
+  exclusions and binary first-difference exclusions. A recursive reindexing of
+  terms outside any root coordinate yields a splitting homeomorphism
+  $D(X,p) \cong X \times D(X,p)$ whose continuity follows from local constancy
+  of the at most one extra forbidden label, while well-founded branch avoidance
+  ensures that every point of $D(X,p)$ admits a root coordinate equal to $p$.
+  Iterating this construction across a countable tower of products produces a
+  homogeneous zero-dimensional compactum $H(X)$ satisfying
+  $X \times H(X) \cong H(X)$. Passing to the ultrafilter compactification of the
+  underlying discrete set shows that every nonempty compact Hausdorff space is a
+  continuous image of a zero-dimensional homogeneous compactum. Using a
+  compact-open coset-space criterion together with clopen swaps, every nonempty
+  zero-dimensional homogeneous compact Hausdorff space is a coset space of its
+  homeomorphism group, so every nonempty compact Hausdorff space is in fact a
+  continuous image of a compact Hausdorff coset space. These results settle
+  nineteen open problems posed by Kunen, van Douwen, Arhangel'skii, van Mill,
+  and Hart, including Kunen's factor and retract questions for
+  zero-dimensional compacta and infinite compact $F$-spaces, the existence of
+  homogeneous compact cofactors for $\beta\mathbb{N}$, $\mathbb{N}^*$,
+  $\omega_1 + 1$, and uncountable Alexandroff one-point compactifications, and
+  negative answers to the nonhomogeneity questions of van Douwen (for
+  $\beta\mathbb{N}$ and compacta $Y$ with $|Y| > 2^{\pi w(Y)}$) and of Hart
+  and van Mill (for $\mathbb{N}^*$) for compact preimages.
+novelty_note: >-
+  Motorov (1989) and Dow and Pearl (1997) proved that the countable power of
+  every first-countable zero-dimensional compactum (indeed, every
+  first-countable zero-dimensional space) is homogeneous, leaving open whether
+  arbitrary zero-dimensional compact Hausdorff spaces are direct factors or
+  retracts of homogeneous compacta (Kunen, 1990; van Mill, 2007) and whether
+  every compact Hausdorff space is a continuous image of a homogeneous compactum
+  or of a compact coset space (Arhangel'skii, 2010, 2017; Arhangel'skii and van
+  Mill, 2014; Hart and van Mill, 2025), as well as van Douwen's nonhomogeneity
+  questions for compact preimages of $\beta\mathbb{N}$ and spaces with
+  $|Y| > 2^{\pi w(Y)}$ (Pearl, 2003) and Hart and van Mill's corresponding
+  question for $\mathbb{N}^*$ (Hart and van Mill, 2025). Ford (1954) and
+  Arhangel'skii
+  and Tkachenko (2008) developed the classical micro-transitivity criterion for
+  identifying homogeneous spaces as coset spaces of their homeomorphism groups,
+  while van Mill and Ridderbos (2005) constructed a compact homogeneous space
+  that is not a retract of any coset space. In $\mathsf{ZFC}$, the present
+  paper introduces a well-founded exception-term splitting construction that
+  yields a homogeneous zero-dimensional compact cofactor for every nonempty
+  zero-dimensional compact Hausdorff space and combines it with a self-contained
+  compact-open coset-space criterion and clopen swaps to resolve all nineteen
+  cited questions. No claim of priority is made beyond the cited literature.
+versions:
+  - version: "1.0.0"
+    date: "2026-12-30"
+    summary: "Initial published release."
+    pdf: "releases/TBE-J-00114-v1.0.0.pdf"
