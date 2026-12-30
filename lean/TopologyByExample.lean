@@ -4277,6 +4277,7 @@ public import TopologyByExample.Spaces.ManyOrigins
 public import TopologyByExample.Spaces.MarkedBaloghLines
 public import TopologyByExample.Spaces.MarkedTriangle.Witness
 public import TopologyByExample.Spaces.MetricAmalgamSize
+public import TopologyByExample.Spaces.MeasureInterval
 public import TopologyByExample.Spaces.MetricBridgeBouquetValues
 public import TopologyByExample.Spaces.MisraLimitDispersion
 public import TopologyByExample.Spaces.Octagon.Witness
