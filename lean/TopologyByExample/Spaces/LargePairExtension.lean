@@ -29,7 +29,10 @@ noncomputable section
 
 open Extension Cardinal Function
 
+/-- The Cantor cube of weight continuum. -/
 abbrev K := ℝ → Bool
+
+/-- The ordered pair extension of the Cantor cube of weight continuum. -/
 abbrev Model := Extension K
 
 instance : Nonempty Model := ⟨base fun _ ↦ false⟩

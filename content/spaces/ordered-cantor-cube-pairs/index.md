@@ -15,7 +15,7 @@ forms:
 Let $K=\{0,1\}^{\mathbb R}$ be the [Cantor cube of weight
 $\mathfrak c$](../cantor-cube-continuum/index.md).
 Take its [ordered pair extension](../../theorems/ordered-pair-extension.md).
-Keep $K$ open and for each pair of distinct $a,b\in K$ add a point $p_{ab}$.
+This keeps $K$ open and for each ordered pair of distinct $a,b\in K$ adds a point $p_{ab}$.
 A basic neighbourhood of $p_{ab}$ consists of $p_{ab}$ together with
 $U\setminus\{a,b\}$, where $U$ is an open set in $K$ containing $a$ and $b$.
 

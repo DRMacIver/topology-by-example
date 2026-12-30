@@ -4315,6 +4315,7 @@ public import TopologyByExample.Spaces.LabelledCones
 public import TopologyByExample.Spaces.LambdaPrimeFan
 public import TopologyByExample.Spaces.LambdaPrimeFanCharacter
 public import TopologyByExample.Spaces.LambdaPrimeFanStrict
+public import TopologyByExample.Spaces.LargePairExtension
 public import TopologyByExample.Spaces.LambdaPrimeFanWitness
 public import TopologyByExample.Spaces.LargeBlockTreeNeighbourhoods
 public import TopologyByExample.Spaces.LargeOrientation
@@ -5144,7 +5145,6 @@ public import TopologyByExample.Spaces.SplitTreeTraces
 public import TopologyByExample.Spaces.SplitTreeImages
 public import TopologyByExample.Spaces.DoubledKatetovRemainder
 public import TopologyByExample.Spaces.CantorCubeFaceLimits
-public import TopologyByExample.Spaces.LargePairExtension
 public import TopologyByExample.Spaces.CantorCubeFaceSequences
 public import TopologyByExample.Spaces.CantorDoubledFinitePoints
 public import TopologyByExample.Spaces.CantorPlusCofinitePoint

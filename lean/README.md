@@ -6297,6 +6297,8 @@ products and an extension by ordered pairs.
   collects networks, cardinality and dimension for the extension of Cantor
   space. `Spaces/OrderedCantorPairs` defines the homogeneous layer and collects
   the properties of both spaces.
+- `Spaces/LargePairExtension` treats the extension of the Cantor cube of weight
+  continuum, which is separable but has no σ-locally finite network.
 
 ### Refinements by external sequences
 
