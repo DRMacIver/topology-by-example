@@ -7,11 +7,11 @@ module
 
 public import TopologyByExample.Theorems.RudinDiagonal.Projective
 public import TopologyByExample.Spaces.RudinDiagonal.Original
+public import TopologyByExample.Spaces.RudinDiagonal.Spread
 public import TopologyByExample.Spaces.RudinDiagonal.Profile
 public import TopologyByExample.Spaces.RudinDiagonal.Realcompact
 import all TopologyByExample.Spaces.RudinDiagonal.Original
-import all TopologyByExample.Spaces.RudinDiagonal.Profile
-public import TopologyByExample.Spaces.RudinDiagonal.Realcompact
+import all TopologyByExample.Spaces.RudinDiagonal.Spread
 import all TopologyByExample.Spaces.LeafBundle002
 
 /-!
