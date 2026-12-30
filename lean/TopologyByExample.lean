@@ -4364,6 +4364,9 @@ public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RefinedRationalColumns
 public import TopologyByExample.Spaces.RigidPoset
 public import TopologyByExample.Spaces.RudinManifoldValues
+public import TopologyByExample.Spaces.RudinDiagonal.Original
+public import TopologyByExample.Spaces.RudinDiagonal.LinearLimits
+public import TopologyByExample.Spaces.RudinDiagonal.Piecewise
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
 public import TopologyByExample.Spaces.ScatteredRankValues
 public import TopologyByExample.Spaces.ScottChainAlmostP
