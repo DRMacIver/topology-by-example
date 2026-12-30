@@ -1,12 +1,14 @@
 ---
-name: Exactly which pairs are joined by an arc
+name: Two points are the endpoints of an arc exactly when their projections to the square differ
 status: lean
 lean: TopologyByExample.BoundaryGerms.arc_iff
 ---
 ## Statement
 
-Points $x,y$ are the endpoints of an embedded arc if and only
-if $\pi(x)\ne\pi(y)$.
+Let $X$ be [the space](../index.md) and $\pi:X\to[0,1]^2$ its
+projection to the square. Points $x,y\in X$ are the endpoints of an
+[arc](../../../properties/arc-connected.md), a subspace homeomorphic
+to $[0,1]$, if and only if $\pi(x)\ne\pi(y)$.
 
 ## Proof
 

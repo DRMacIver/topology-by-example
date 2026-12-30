@@ -1,5 +1,5 @@
 ---
-name: 'Lifting hereditary Lindelöfness through finite-to-one open maps'
+name: 'A Gδ space with a finite-to-one open map to a hereditarily Lindelöf space is hereditarily Lindelöf'
 kind: general
 concerns:
   properties: [gdelta-space, hereditarily-lindelof]
@@ -8,11 +8,11 @@ lean: TopologyByExample.BoundaryGerms.FiniteOpen.hereditary
 ---
 ## Statement
 
-Suppose $f:X\to Y$ is open with finite fibres, $X$ is a
+Suppose $f:X\to Y$ is an open map, not necessarily continuous, and
+every fibre $f^{-1}(y)$ is finite. If $X$ is a
 [$G_\delta$ space](../properties/gdelta-space.md) and $Y$ is
-[hereditarily Lindelöf](../properties/hereditarily-lindelof.md).
-Then $X$ is hereditarily Lindelöf. Continuity and separation
-assumptions are unnecessary.
+[hereditarily Lindelöf](../properties/hereditarily-lindelof.md),
+then $X$ is hereditarily Lindelöf.
 
 ## Proof
 

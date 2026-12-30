@@ -1,5 +1,5 @@
 ---
-name: 'Repeated projections in locally connected Hausdorff subspaces'
+name: 'Points with equal images are isolated in locally connected Hausdorff subspaces when the multiple values form a totally disconnected set'
 kind: general
 concerns:
   properties: [locally-connected, t2, totally-disconnected, has-isolated-point]
@@ -8,13 +8,13 @@ lean: TopologyByExample.BoundaryGerms.isolated_collision
 ---
 ## Statement
 
-Suppose $f:X\to Y$ is open, continuous and locally injective.
-Assume the points of $Y$ with more than one preimage lie in a
+Suppose $f:X\to Y$ is open and continuous, and each point of $X$ has
+an open neighbourhood on which $f$ is injective. Assume the points of $Y$ with more than one preimage lie in a
 [totally disconnected](../properties/totally-disconnected.md)
 subset $A$ of $Y$. In any
 [locally connected](../properties/locally-connected.md)
 [Hausdorff](../properties/t2.md) subspace $Z\subseteq X$, two
-distinct points of the same fibre are both isolated in $Z$.
+distinct points $x,y$ with $f(x)=f(y)$ are both isolated in $Z$.
 
 ## Proof
 

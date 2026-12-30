@@ -1,5 +1,5 @@
 ---
-name: 'Moving the values on countably many open fibres'
+name: 'A continuous surjection onto a metrizable space with open fibres over a countable codense set can be changed on them to miss that set'
 kind: general
 concerns:
   properties: [metrizable]
@@ -12,8 +12,8 @@ Let $f:X\to Y$ be a continuous surjection onto a
 [metrizable](../properties/metrizable.md) space. Suppose
 $D\subseteq Y$ is countable, $Y\setminus D$ is dense and
 $f^{-1}(d)$ is open for every $d\in D$. There is a continuous
-surjection $g:X\to Y\setminus D$ agreeing with $f$ wherever
-$f$ takes a value outside $D$.
+surjection $g:X\to Y\setminus D$ with $g(x)=f(x)$ whenever
+$f(x)\notin D$.
 
 ## Proof
 

@@ -8,8 +8,10 @@ lean: TopologyByExample.BoundaryGerms.FiniteOpen.image_gdelta
 ---
 ## Statement
 
-If $f:X\to Y$ is open and finite-to-one, then $f[A]$ is
-$G_\delta$ whenever $A\subseteq X$ is $G_\delta$.
+Let $f:X\to Y$ be an open map, not necessarily continuous, with
+every fibre $f^{-1}(y)$ finite. If $A\subseteq X$ is a
+[$G_\delta$ set](../glossary/g-delta-and-f-sigma-sets.md), then
+$f[A]$ is a $G_\delta$ set in $Y$.
 
 ## Proof
 

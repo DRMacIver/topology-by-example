@@ -8,8 +8,8 @@ lean: TopologyByExample.BoundaryGerms.FiniteOpen.extent_image
 ---
 ## Statement
 
-Let $f:X\to Y$ be a continuous surjection whose fibres are
-discrete subspaces. If $X$ has
+Let $f:X\to Y$ be a continuous surjection whose fibres $f^{-1}(y)$
+are [discrete](../properties/discrete.md) subspaces. If $X$ has
 [countable extent](../properties/countable-extent.md), so does $Y$.
 
 ## Proof

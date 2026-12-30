@@ -1,5 +1,5 @@
 ---
-name: 'Lifting countable spread through finite-to-one open maps'
+name: 'A T₁ Gδ space with a finite-to-one open map to a space of countable spread has countable spread'
 kind: general
 concerns:
   properties: [gdelta-space, t1, countable-spread]
@@ -8,17 +8,20 @@ lean: TopologyByExample.BoundaryGerms.FiniteOpen.spread
 ---
 ## Statement
 
-Suppose $f:X\to Y$ is open with finite fibres and $X$ is a
+Suppose $f:X\to Y$ is an open map, not necessarily continuous, and
+every fibre $f^{-1}(y)$ is finite. Let $X$ be a
 [T₁](../properties/t1.md) [$G_\delta$ space](../properties/gdelta-space.md).
 If $Y$ has [countable spread](../properties/countable-spread.md),
 so does $X$.
 
 ## Proof
 
-Take a discrete set $D\subseteq X$. It is locally closed.
+Take a discrete subspace $D\subseteq X$. It is a
+[$G_\delta$ set](../glossary/g-delta-and-f-sigma-sets.md).
 Indeed, for each $x\in D$ take an open $U_x$ meeting $D$ only
-at $x$. The open set $U_x\setminus\{x\}$ misses $\overline D$.
-Thus $D=\overline D\cap\bigcup_{x\in D}U_x$ is $G_\delta$.
+at $x$. The set $U_x\setminus\{x\}$ is open and misses $D$, so it misses
+$\overline D$. Thus $D=\overline D\cap\bigcup_{x\in D}U_x$, the
+intersection of a $G_\delta$ set and an open set.
 
 Choose countably many open supersets $V_n$ of $D$ that
 [recover its trace on each fibre](finite-to-one-gdelta-traces.md).

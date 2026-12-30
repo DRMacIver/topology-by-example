@@ -1668,6 +1668,11 @@ countable compact set at each point open.
   `SquareProfile` imports the modules on its properties. `Push` proves that it
   is contractible, `Exchange` finds a self-map without a fixed point, and
   `Size` treats extent and spread.
+* `Distinct` shows that an embedded arc in the square meets each fibre at most
+  once. `Interpolate` and `Arcs` join points with different projections by
+  arcs, and `Loops` joins the two copies of a point by an injective path.
+* `Menger` shows that the refined Cantor set is not projectively Menger, and
+  `RemainderProfile` imports the modules on its properties.
 
 ### Duplication in compact open patches
 
@@ -1682,6 +1687,13 @@ open sets.
   local Euclidean models and `Reflection` the Hausdorff reflection.
 * `Homotopy` and `Avoid` lift deformations that avoid the duplicated points.
   `Swap` lifts a self-map so that it exchanges two copies of a fixed point.
+* `Paths` lifts paths with chosen endpoints, and `Subspaces` shows that points
+  with equal projections are isolated in locally connected Hausdorff subspaces.
+* `Finite`, `Hereditary`, `LiftSpread`, `DiscreteFibres` and `Second` treat
+  finite-to-one open maps whose domain has all closed sets Gδ, lifting
+  hereditary Lindelöfness, countable spread and extent, and second countability.
+* `Punctures` changes a continuous surjection on countably many open fibres and
+  derives an obstruction to the projective Menger property.
 
 ### Marked sums along an ultrafilter
 

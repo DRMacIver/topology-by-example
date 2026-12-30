@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CountablePunctures
 import Mathlib.Tactic.TypeStar
+import Mathlib.Topology.Metrizable.Urysohn
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -26,11 +27,14 @@ open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.BoundaryGerms
 
-theorem shift {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
+/-- A continuous surjection with open fibres over a countable set with dense
+complement can be changed on these fibres so that its range is the complement. -/
+theorem shift {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [MetrizableSpace Y]
     {f : X → Y} (hc : Continuous f) (hs : Surjective f) {D : Set Y}
     (hd : D.Countable) (ho : ∀ y ∈ D, IsOpen (f ⁻¹' {y})) (ha : Dense Dᶜ) :
     ∃ g : X → ↥Dᶜ, Continuous g ∧ Surjective g ∧ ∀ x, f x ∉ D → (g x).val = f x := by
   classical
+  let := metrizableSpaceMetric Y
   have := hd.to_subtype
   obtain ⟨e, he⟩ := Countable.exists_injective_nat D
   choose b hb using fun d : D ↦ ha.denseRange_subtypeVal.exists_dist_lt d.val
@@ -67,16 +71,37 @@ theorem shift {X Y : Type*} [TopologicalSpace X] [MetricSpace Y]
   rw [eq _ ht]
   linarith
 
-/-- Open fibres over a dense subset of a perfect Polish image rule
-out the projective Menger property. -/
-theorem punctures {X : Type*} {Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+private theorem punctures_small {X : Type*} {Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [PolishSpace Y] [PerfectSpace Y] [Nonempty Y] {f : X → Y}
     (hc : Continuous f) (hs : Surjective f) (ho : Dense {y : Y | IsOpen (f ⁻¹' {y})}) :
     ¬ ProjectivelyMenger X := by
   obtain ⟨D, hd, hm, hi⟩ := ho.exists_countable_dense_subset
-  let := metrizableSpaceMetric Y
   obtain ⟨g, hg, ht, -⟩ := shift hc hs hm (fun _ ↦ @hd _)
     (dense_compl_of_countable_of_baireSpace hm)
   exact fun h ↦ CountablePunctures.not_menger hm hi (h _ g hg ht)
+
+/-- Open fibres over a dense subset of a perfect Polish image rule
+out the projective Menger property. -/
+theorem punctures {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [PolishSpace Y] [PerfectSpace Y] [Nonempty Y] {f : X → Y}
+    (hc : Continuous f) (hs : Surjective f) (ho : Dense {y : Y | IsOpen (f ⁻¹' {y})}) :
+    ¬ ProjectivelyMenger X := by
+  obtain ⟨φ, hφ⟩ := exists_embedding_l_infty Y
+  let h : Y ≃ₜ range φ := hφ.toHomeomorph
+  have : PolishSpace (range φ) := h.symm.isClosedEmbedding.polishSpace
+  have : PerfectSpace (range φ) := by
+    refine perfectSpace_iff_forall_not_isolated.mpr fun z ↦ neBot_iff.mpr fun e ↦ ?_
+    have hz := h.symm.isOpenMap _ ((isOpen_singleton_iff_punctured_nhds z).mpr e)
+    rw [image_singleton] at hz
+    exact not_isOpen_singleton (h.symm z) hz
+  apply punctures_small (h.continuous.comp hc) (h.surjective.comp hs)
+  apply (h.surjective.denseRange.dense_image h.continuous ho).mono
+  rintro _ ⟨y, hy, rfl⟩
+  change IsOpen ((h ∘ f) ⁻¹' {h y})
+  have he : (h ∘ f) ⁻¹' {h y} = f ⁻¹' {y} := by
+    ext x
+    exact h.injective.eq_iff
+  rw [he]
+  exact hy
 
 end TopologyByExample.BoundaryGerms

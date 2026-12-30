@@ -1,5 +1,5 @@
 ---
-name: 'A countable family of open sets recovers a Gδ set on each finite fibre'
+name: 'For each Gδ set in a space mapped with finite fibres, countably many open supersets suffice to cut it out on every fibre'
 kind: general
 concerns:
   properties: [gdelta-space]
@@ -8,10 +8,12 @@ lean: TopologyByExample.BoundaryGerms.FiniteOpen.traces
 ---
 ## Statement
 
-Let $f:X\to Y$ have finite fibres. For every $G_\delta$ set
-$A\subseteq X$ there are countably many open supersets of $A$
-such that on each fibre at least one of them has exactly the
-same trace as $A$.
+Let $f:X\to Y$ be a map from a topological space to a set, with
+every fibre $f^{-1}(y)$ finite. For every
+[$G_\delta$ set](../glossary/g-delta-and-f-sigma-sets.md)
+$A\subseteq X$ there is a countable family $\mathcal V$ of open sets
+containing $A$ such that for each $y\in Y$ some $V\in\mathcal V$ has
+$V\cap f^{-1}(y)=A\cap f^{-1}(y)$.
 
 ## Proof
 

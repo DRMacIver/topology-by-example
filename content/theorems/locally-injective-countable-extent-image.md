@@ -20,3 +20,6 @@ on which $f$ is injective. For any neighbourhood $V$ of $f(x)$,
 the neighbourhood $U\cap f^{-1}(V)$ contains some $z\ne x$
 with $f(z)\in A$. Then $f(z)\ne f(x)$, so $f(x)$ is an
 accumulation point of $A$. $\blacksquare$
+
+A locally injective map has discrete fibres, so this is a special case of
+[countable extent under maps with discrete fibres](discrete-fibres-countable-extent-image.md).

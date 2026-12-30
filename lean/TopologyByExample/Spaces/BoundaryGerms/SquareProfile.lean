@@ -7,7 +7,9 @@ module
 
 public import TopologyByExample.Spaces.BoundaryGerms.Dense
 public import TopologyByExample.Spaces.BoundaryGerms.Diagonal
+public import TopologyByExample.Spaces.BoundaryGerms.Distinct
 public import TopologyByExample.Spaces.BoundaryGerms.Exchange
+public import TopologyByExample.Spaces.BoundaryGerms.Loops
 public import TopologyByExample.Spaces.BoundaryGerms.Push
 public import TopologyByExample.Spaces.BoundaryGerms.Size
 public import TopologyByExample.Spaces.BoundaryGerms.Surface

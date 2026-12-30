@@ -1,5 +1,5 @@
 ---
-name: 'Open fibres over a dense subset of a perfect Polish image'
+name: 'A space with a continuous surjection onto a nonempty perfect Polish space and open fibres over a dense set is not projectively Menger'
 kind: general
 concerns:
   properties: [projectively-menger, polish, has-isolated-point]
@@ -8,10 +8,11 @@ lean: TopologyByExample.BoundaryGerms.punctures
 ---
 ## Statement
 
-Suppose $X$ maps continuously onto a nonempty
-[Polish](../properties/polish.md) space $Y$ without isolated
-points. If the points of $Y$ with open fibre are dense, then
-$X$ is [not projectively Menger](../properties/projectively-menger.md).
+Let $f:X\to Y$ be a continuous surjection onto a nonempty
+[Polish](../properties/polish.md) space without
+[isolated points](../properties/has-isolated-point.md). If the points
+$y\in Y$ with $f^{-1}(y)$ open in $X$ form a dense subset of $Y$, then
+$X$ is not [projectively Menger](../properties/projectively-menger.md).
 
 ## Proof
 

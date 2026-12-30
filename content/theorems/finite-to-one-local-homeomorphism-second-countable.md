@@ -1,5 +1,5 @@
 ---
-name: 'Finite-to-one local homeomorphisms lift second countability to Gδ spaces'
+name: 'A Gδ space with a finite-to-one local homeomorphism to a second countable space is second countable'
 kind: general
 concerns:
   properties: [gdelta-space, second-countable, locally-second-countable]
@@ -7,6 +7,10 @@ status: lean
 lean: TopologyByExample.BoundaryGerms.FiniteOpen.second_countable
 ---
 ## Statement
+
+Call a map *finite-to-one* if each of its fibres is finite. A
+*local homeomorphism* is a map for which every point of the domain has
+an open neighbourhood mapped homeomorphically onto an open set.
 
 Suppose $f:X\to Y$ is a finite-to-one local homeomorphism,
 $X$ is a [$G_\delta$ space](../properties/gdelta-space.md)

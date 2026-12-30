@@ -1,5 +1,5 @@
 ---
-name: 'Countable extent across finite-to-one continuous open surjections'
+name: 'A finite-to-one continuous open surjection from a T₁ Gδ space preserves and reflects countable extent'
 kind: general
 concerns:
   properties: [countable-extent, countable-spread, gdelta-space, t1]
@@ -8,6 +8,7 @@ lean: TopologyByExample.BoundaryGerms.FiniteOpen.extent
 ---
 ## Statement
 
+Call a map *finite-to-one* if each of its fibres is finite.
 Let $f:X\to Y$ be a finite-to-one continuous open surjection
 from a [T₁](../properties/t1.md)
 [$G_\delta$ space](../properties/gdelta-space.md).

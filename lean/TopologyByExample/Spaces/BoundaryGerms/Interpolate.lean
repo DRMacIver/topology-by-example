@@ -49,6 +49,7 @@ private theorem mix_positive {x y t : I} (h : x ≠ y) (h₀ : t ≠ 0) (h₁ : 
     (mul_pos hb (lt_of_le_of_ne x.property.1 (unitInterval.coe_ne_zero.mpr hx).symm))
     (mul_nonneg ha.le y.property.1)
 
+/-- The height `t(1 - t)`, which vanishes only at the two endpoints. -/
 def arch (t : I) : I := t * σ t
 
 theorem continuous_arch : Continuous arch := by unfold arch; fun_prop
