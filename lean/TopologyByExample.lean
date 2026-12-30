@@ -7246,6 +7246,7 @@ public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.ThreeColourGraph
 public import TopologyByExample.Spaces.ThreeSequenceDispersionSpace
 public import TopologyByExample.Spaces.ThreeSphereProfile
+public import TopologyByExample.Spaces.LongRaySphere
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Spaces.TinyBundle002
