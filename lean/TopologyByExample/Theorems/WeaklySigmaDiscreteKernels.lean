@@ -32,7 +32,7 @@ theorem WeaklySigmaDiscreteSpace.vanDouwen [WeaklySigmaDiscreteSpace X] : VanDou
   obtain ⟨D, hd, hc, he⟩ := out (X := X)
   refine VanDouwenDSpace.of_layers D (fun n ↦ ?_) hc he
   intro N hn
-  have : DiscreteTopology (D n) := (hd n).1
+  have : DiscreteTopology (D n) := (hd n).to_subtype
   refine ⟨univ, isClosed_univ, ?_, eq_univ_of_forall fun x ↦ ?_⟩
   · exact ⟨inferInstance⟩
   exact mem_iUnion₂.mpr ⟨x, mem_univ x, (hn x).1⟩
