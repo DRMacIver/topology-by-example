@@ -4939,6 +4939,7 @@ public import TopologyByExample.Spaces.UltrafilterRows.Cantor
 public import TopologyByExample.Spaces.UltrafilterRows.Demands
 public import TopologyByExample.Spaces.UltrafilterRows.EarlierCodes
 public import TopologyByExample.Spaces.UltrafilterRows.Independence
+public import TopologyByExample.Spaces.UltrafilterRows.Obstructions
 public import TopologyByExample.Spaces.UltrafilterRows.Profile
 public import TopologyByExample.Spaces.UltrafilterRows.Ranks
 public import TopologyByExample.Spaces.UltrafilterRows.Selection
