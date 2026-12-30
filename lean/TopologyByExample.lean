@@ -4952,6 +4952,8 @@ public import TopologyByExample.Spaces.BranchHedgehog.ArmCharts
 public import TopologyByExample.Spaces.BranchHedgehog.Group
 public import TopologyByExample.Spaces.BranchHedgehog.Representatives
 public import TopologyByExample.Spaces.BranchHedgehog.Shuffle
+public import TopologyByExample.Spaces.BranchHedgehog.Compression
+public import TopologyByExample.Spaces.BranchHedgehog.Inversion
 public import TopologyByExample.Spaces.BranchHedgehog.Choquet
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
 public import TopologyByExample.Spaces.BranchHedgehog.Space
