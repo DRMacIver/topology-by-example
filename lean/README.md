@@ -4534,6 +4534,12 @@ products with a second-countable factor and for closed continuous images.
 Suslin line as its height. The resulting compact perfectly normal space is
 connected and totally path disconnected, but not locally connected.
 
+`Spaces/RudinDiagonal` compares two normal surfaces in ZFC.
+Rudin's piecewise linear changes of height preclude even a small diagonal.
+The second atlas uses translations in a fixed vertical coordinate, which
+give a Gδ diagonal. Neither surface admits a coarser metrizable topology.
+The proofs use the fibre tests in `Theorems/RudinDiagonal/Traces`.
+
 `Axioms/ClubGuessingStar.lean` states Good's club-guessing principle using only
 ordinal ladders and cofinal intersections. `Spaces/GoodDowker*` constructs the
 ordinal Dowker example from it. `Spaces/GoodManifoldConstruction.lean` constructs

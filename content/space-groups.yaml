@@ -55,6 +55,9 @@
 - id: pointwise-function-spaces
   name: Pointwise function spaces
   spaces: [cp-rationals, cp-unit-interval, cp-sorgenfrey-line, cp-mad-psi-space, cp-omega-one, cp-omega-one-plus-one, cp-cp-omega-one-plus-one]
+- id: rudin-manifolds
+  name: Rudin's manifolds
+  spaces: [rudin-manifold, translation-rudin-manifold]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
