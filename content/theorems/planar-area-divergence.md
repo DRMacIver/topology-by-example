@@ -1,5 +1,5 @@
 ---
-name: 'Divergence of normalised collar area for fixed-point-free continuous maps'
+name: 'Divergence of normalised neighbourhood area for fixed-point-free continuous maps'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]

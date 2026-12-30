@@ -1,5 +1,5 @@
 ---
-name: 'One thin collar contains a family of discs for each controlled scale'
+name: 'One thin neighbourhood contains a family of discs for each controlled scale'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]

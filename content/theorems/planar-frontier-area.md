@@ -1,5 +1,5 @@
 ---
-name: 'A collar area estimate from the length of the frontier'
+name: 'A neighbourhood area estimate from the length of the frontier'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]

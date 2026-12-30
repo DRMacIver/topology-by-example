@@ -17,6 +17,7 @@ contains $x,y\in K$ with
 $$
  |x-y|<|f(x)-f(y)|.
 $$
+
 ## Proof
 
 In the [variable-radius obstruction](planar-variable-expansion.md)

@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]
 status: lean
-lean: TopologyByExample.PlanarLipschitz.not_integrable_logSlope
+lean: TopologyByExample.PlanarLipschitz.logSlope_osgood
 ---
 ## Statement
 

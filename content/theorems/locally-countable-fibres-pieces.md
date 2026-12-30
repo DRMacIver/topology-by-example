@@ -12,7 +12,8 @@ Let $p:X\to J$ be continuous, with $X$
 [locally second countable](../properties/locally-second-countable.md)
 and $J$ [$T_1$](../properties/t1.md).
 Suppose every point has a neighbourhood meeting only countably many
-fibres. If each fibre is covered by $n$ zero-dimensional subspaces
+fibres. If each fibre is covered by $n$
+[zero-dimensional](../properties/zero-dimensional.md) subspaces
 for the same finite $n$, so is $X$.
 
 ## Proof

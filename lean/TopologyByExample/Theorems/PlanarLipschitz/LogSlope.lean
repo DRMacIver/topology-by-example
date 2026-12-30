@@ -81,4 +81,11 @@ theorem not_integrable_logSlope (hM : 0 < M) :
   field_simp
   linarith [Nat.cast_nonneg (α := ℝ) i]
 
+/-- The logarithmic modulus is monotone and positive, and its reciprocal
+is not integrable at zero. -/
+theorem logSlope_osgood (hM : 0 < M) :
+    MonotoneOn (logSlope M) (Icc 0 1) ∧ (∀ t ∈ Ioc 0 1, 0 < logSlope M t) ∧
+      ¬IntegrableOn (fun t ↦ (logSlope M t)⁻¹) (Ioc 0 1) :=
+  ⟨monotone_logSlope hM, logSlope_pos hM, not_integrable_logSlope hM⟩
+
 end TopologyByExample.PlanarLipschitz

@@ -1,5 +1,5 @@
 ---
-name: 'A continuous map with small collars on varying invariant subcontinua'
+name: 'A continuous map with small neighbourhood area on varying invariant subcontinua'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]

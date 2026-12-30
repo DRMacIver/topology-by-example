@@ -26,5 +26,5 @@ $\blacksquare$
 
 In particular, nonexpansiveness on all pairs within some fixed
 positive distance preserves all sufficiently small thresholds.
-One can even restrict this assumption to
+For a continuous map one can even restrict this assumption to
 [certain failures of local connectedness](planar-fixed-near-singularities.md).

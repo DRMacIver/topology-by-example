@@ -11,7 +11,9 @@ Let $f_i:X\to Y$ be continuous maps whose index set carries a
 proper filter. Suppose that for each closed $A\subseteq X$,
 eventually
 $$A=f_i^{-1}\big(\overline{f_i(A)}\big).$$
-If eventually $\dim f_i(X)\le n$, then $\dim X\le n$.
+Let $n\ge0$ be an integer and write $\dim$ for
+[covering dimension](../properties/finite-dimensional.md). If
+eventually $\dim f_i(X)\le n$, then $\dim X\le n$.
 
 ## Proof
 

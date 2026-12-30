@@ -5,6 +5,8 @@ concerns:
   properties: [continuum-space, connected, fixed-point-property, locally-connected]
 status: lean
 lean: TopologyByExample.PlanarLipschitz.fixed_of_orbits
+references:
+- {source: blokh-fokkink-mayer-oversteegen-tymchatyn-plane-continua, locator: "Section 1.0.2, pp. 1–2", note: "history of the problem; attributes the locally connected case to Borsuk"}
 ---
 ## Statement
 

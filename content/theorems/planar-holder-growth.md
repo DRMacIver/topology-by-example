@@ -14,7 +14,8 @@ no fixed point and satisfies
 $$
  |f(x)-f(y)|\le C|x-y|^p\qquad(x,y\in K)
 $$
-for some $C\ge0$ and $p>0$. Write $U_\delta$ for the open
+for some $C\ge0$ and $p>0$. Such a map is called *Hölder* with
+exponent $p$. Write $U_\delta$ for the open
 $\delta$-neighbourhood of $K$, $|S|$ for area and $\mathcal H^1$
 for one-dimensional Hausdorff measure. There are $c,\varepsilon>0$
 such that for $0<\delta\le\varepsilon$,

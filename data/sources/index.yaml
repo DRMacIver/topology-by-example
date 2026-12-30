@@ -1022,6 +1022,15 @@
   pages: 71–76
   url: https://arxiv.org/abs/1901.01420v3
 
+- id: blokh-fokkink-mayer-oversteegen-tymchatyn-plane-continua
+  kind: reference
+  authors: [Alexander M. Blokh, Robbert J. Fokkink, John C. Mayer, Lex G. Oversteegen, E. D. Tymchatyn]
+  title: Fixed point theorems for plane continua with applications
+  year: 2012
+  publisher: arXiv
+  url: https://arxiv.org/abs/1004.0214
+  notes: Page numbers are those of arXiv version 2, 12 January 2012.
+
 - id: borges-1972-four-generalizations
   kind: reference
   authors: [C. R. Borges]

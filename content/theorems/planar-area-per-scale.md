@@ -1,5 +1,5 @@
 ---
-name: 'A separate collar area contribution from every controlled scale'
+name: 'A separate neighbourhood area contribution from every controlled scale'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]

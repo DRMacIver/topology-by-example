@@ -1,5 +1,5 @@
 ---
-name: 'A linear collar area bound implies the fixed-point property'
+name: 'A linear neighbourhood area bound implies the fixed-point property'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]

@@ -1,5 +1,5 @@
 ---
-name: 'A logarithmic collar area obstruction for Lipschitz maps'
+name: 'A logarithmic neighbourhood area obstruction for Lipschitz maps'
 kind: general
 concerns:
   properties: [continuum-space, connected, fixed-point-property]
