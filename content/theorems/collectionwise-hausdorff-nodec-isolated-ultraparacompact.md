@@ -1,5 +1,5 @@
 ---
-name: Disjoint refinements from collectionwise Hausdorff separation and a discrete derivative
+name: Collectionwise Hausdorff nodec spaces with dense isolated points are ultraparacompact
 kind: implication
 hypotheses: [collectionwise-hausdorff, dense-isolated-points, nodec]
 conclusion: ultraparacompact

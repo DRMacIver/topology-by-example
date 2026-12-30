@@ -1,5 +1,5 @@
 ---
-name: Countable neighbourhoods from extremal disconnectedness and a discrete derivative
+name: Countably tight extremally disconnected nodec spaces with dense isolated points are locally countable
 kind: implication
 hypotheses: [countable-tightness, extremally-disconnected, dense-isolated-points, nodec]
 conclusion: locally-countable
