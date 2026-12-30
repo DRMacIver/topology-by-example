@@ -250,6 +250,13 @@ def test_other_properties_conditional_chains(sparse_content):
     assert len(clauses) == 2
     assert all(set(c.axioms) == {"martins-axiom-aleph-one"} for c in clauses)
     excluded = conditional_refutations(sparse_content, study)
-    assert len(excluded) == 236
+    # PFA makes countably compact, completely normal spaces ω-bounded.
+    # This excludes 60 further profiles through this secondary property.
+    assert len(excluded) == 296
+    assert any(
+        r.axioms == ("pfa",) and r.theorem == "pfa-countably-compact-completely-normal-implies-omega-bounded"
+        for reasons in excluded.values()
+        for r in reasons
+    )
     assert not excluded.keys() & study.sparse.witnesses.keys()
-    assert len(excluded.keys() & conditional_witnesses(sparse_content, study).keys()) >= 101
+    assert len(excluded.keys() & conditional_witnesses(sparse_content, study).keys()) >= 113
