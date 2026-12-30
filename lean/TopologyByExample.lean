@@ -4971,6 +4971,7 @@ public import TopologyByExample.Spaces.SplitTreeTraces
 public import TopologyByExample.Spaces.SplitTreeImages
 public import TopologyByExample.Spaces.DoubledKatetovRemainder
 public import TopologyByExample.Spaces.CantorCubeFaceLimits
+public import TopologyByExample.Spaces.LargePairExtension
 public import TopologyByExample.Spaces.CantorCubeFaceSequences
 public import TopologyByExample.Spaces.CantorDoubledFinitePoints
 public import TopologyByExample.Spaces.CantorPlusCofinitePoint
