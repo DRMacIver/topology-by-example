@@ -51,7 +51,7 @@ sets can have infinitely many points outside a given auxiliary neighbourhood. -/
 private theorem select_three [CompactSpace Y] [FirstCountableTopology Y] (f : X → Y)
     (x : X) (s : ℕ → Set X)
     (hs : ∀ n, (s n).Countable ∧ (s n).Infinite ∧ Converges x (s n))
-    (h : ∀ y : Y, ∃ V ∈ 𝓝 x, ∀ A ⊆ V,
+    (h : ∀ y : Y, ∃ V ∈ 𝓝 x, ∀ A ⊆ V, A ⊆ ⋃ i, s i →
       (∀ U ∈ 𝓝 y, ∀ W ∈ 𝓝 x, ((A \ f ⁻¹' U) \ W).Finite) → Converges x A) :
     ∃ A ⊆ ⋃ n, s n, A.Countable ∧ A.Infinite ∧ Converges x A ∧ Captures s A .three := by
   obtain ⟨y, hy⟩ := frequent_preimages f s fun n ↦ (hs n).2.1
@@ -66,9 +66,10 @@ private theorem select_three [CompactSpace Y] [FirstCountableTopology Y] (f : X 
     refine ⟨hz.1, ?_⟩
     exact Classical.byContradiction fun h ↦ hz.2 ⟨hz.1.1, h⟩
   have hsub (j : ℕ) : t j ⊆ s (n j) := fun _ hz ↦ hz.1.1
-  refine ⟨⋃ j, t j, iUnion_subset fun j ↦ (hsub j).trans (subset_iUnion s _),
+  have hts : (⋃ j, t j) ⊆ ⋃ i, s i := iUnion_subset fun j ↦ (hsub j).trans (subset_iUnion s _)
+  refine ⟨⋃ j, t j, hts,
     countable_iUnion fun j ↦ (hs (n j)).1.mono (hsub j),
-    (ht 0).mono (subset_iUnion t _), hV _ (iUnion_subset fun _ ↦ inter_subset_right) ?_, ?_⟩
+    (ht 0).mono (subset_iUnion t _), hV _ (iUnion_subset fun _ ↦ inter_subset_right) hts ?_, ?_⟩
   · intro W hw Z hz
     obtain ⟨m, hm⟩ := hu.mem_iff.mp hw
     refine ((finite_Iio m).biUnion (t := fun j ↦ s (n j) \ Z) fun j _ ↦
@@ -103,7 +104,7 @@ theorem rationalSequence_three : Space .three (OnePoint RationalSequence) := by
     obtain ⟨K, hk, ho, hr⟩ := hex
     refine ⟨((↑) '' K)ᶜ, (isOpen_compl_image_coe.mpr ⟨hk.isClosed, hk⟩).mem_nhds
       infty_notMem_image_coe, ?_⟩
-    intro A ha hA W hw
+    intro A ha _ hA W hw
     obtain ⟨C, hc, hcw⟩ := hasBasis_nhds_infty.mem_iff.mp hw
     rw [← compl_image_coe] at hcw
     have hm : r ∉ g '' (C ∩ Kᶜ) := by
@@ -219,7 +220,7 @@ theorem branch_three : Space .three AlmostDisjointNoetherianNat := by
     exact ⟨_, (hclosed r).isOpen_compl.mem_nhds hx, fun _ ↦ Subset.rfl⟩
   obtain ⟨V, hv, hr⟩ := hex
   refine ⟨V, hv, ?_⟩
-  intro A ha hA W hw
+  intro A ha _ hA W hw
   have hfin (b : ℕ → Bool) (hb : x ∉ branch b) : (A ∩ branch b).Finite := by
     by_cases he : r = b
     · subst b

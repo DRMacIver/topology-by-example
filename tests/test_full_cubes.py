@@ -1301,8 +1301,9 @@ def _check_marked_euler_split_main(real_content):
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         # The k-network product rules coalesce five supplier profiles.
         # Extension transfers distinguish one more term on the changed side.
+        # Seven products now have a known α₃ sign, adding one term on each side.
         assert axis == "h-space" and inputs == 1178
-        assert len(neutral) == 298 and len(changed) == 587
+        assert len(neutral) == 299 and len(changed) == 588
         assert "0" * 99 in neutral & changed
 
 
