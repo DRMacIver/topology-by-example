@@ -5111,6 +5111,7 @@ public import TopologyByExample.Spaces.CompactHausdorffFedorchuk
 public import TopologyByExample.Spaces.CompactHausdorffHighWeightSpaces
 public import TopologyByExample.Spaces.CompactHausdorffOstaszewski
 public import TopologyByExample.Spaces.OstaszewskiCardinals
+public import TopologyByExample.Spaces.OstaszewskiUltranormal
 public import TopologyByExample.Spaces.OstaszewskiFanConsequences
 public import TopologyByExample.Spaces.OstaszewskiFanExample
 public import TopologyByExample.Spaces.OstaszewskiFanProfile
@@ -8970,6 +8971,7 @@ public import TopologyByExample.Theorems.PolishTreesNetwork
 public import TopologyByExample.Theorems.PolishTreesPatches
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
+public import TopologyByExample.Theorems.HalfLineBridges.MotionsLaw
 public import TopologyByExample.Theorems.PrefixEscape
 public import TopologyByExample.Theorems.PrefixLayers.Clopen
 public import TopologyByExample.Theorems.PrefixLayers.Complete

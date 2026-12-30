@@ -30,6 +30,18 @@ variable {Y : Type*} [TopologicalSpace Y] (h : LocalModels.Charts Y (Ici (0 : �
 
 include h hq
 
+/-- Inside some open line, changes of coordinates on closed subintervals extend by the identity. -/
+theorem motions [Nonempty Y] : ∃ f : ℝ → Y, IsOpenEmbedding f ∧ ∃ a b : ℝ, a < b ∧
+    ∀ c d, a ≤ c → c < d → d ≤ b → IsClosed (f '' Icc c d) ∧
+      ∀ e : ℝ ≃o ℝ, e c = c → e d = d → ∃ g : Y ≃ₜ Y,
+        (∀ t ∈ Icc c d, g (f t) = f (e t)) ∧ ∀ y ∉ f '' Icc c d, g y = y := by
+  obtain ⟨f, hf⟩ := interior_chart h (Classical.arbitrary Y)
+  obtain ⟨a, b, hab, hk⟩ := SmallArcs.closed_interval hq hf
+  refine ⟨f, hf, a, b, hab, fun c d hc _ hd ↦ ?_⟩
+  have hk' := subinterval hf hk hc hd
+  exact ⟨hk', fun e he he' ↦ ⟨move hf hk' e he he',
+    fun _ ht ↦ move_at hf hk' e he he' ht, fun _ hy ↦ move_outside hf hk' e he he' hy⟩⟩
+
 theorem uncountable [Nonempty Y] : ¬CountableHomeomorphismGroup Y := by
   obtain ⟨f, hf⟩ := interior_chart h (Classical.arbitrary Y)
   obtain ⟨a, b, hab, hk⟩ := SmallArcs.closed_interval hq hf

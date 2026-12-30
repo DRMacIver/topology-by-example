@@ -1,5 +1,5 @@
 ---
-name: 'Uncountably many homeomorphisms in a half-line chart'
+name: Quasi-regular spaces with half-line charts have uncountably many homeomorphisms
 kind: implication
 hypotheses: [locally-half-line, quasi-regular]
 conclusion: ~countable-homeomorphism-group
@@ -15,16 +15,10 @@ has [uncountably many homeomorphisms](../properties/countable-homeomorphism-grou
 
 ## Proof
 
-As in the [Cantor set argument](half-line-charts-contain-cantor-set.md),
-$X$ contains an open copy $U$ of the line. Choose a nonempty open set
-$V$ with $\overline V\subseteq U$ by quasi-regularity. Take a nondegenerate
-compact interval $[a,b]$ in $V$. This interval is closed in $U$, and its
-closure in $X$ is contained in $\overline V\subseteq U$, so it is closed
-in $X$.
-
-For any $c,d\in(a,b)$ the increasing piecewise linear homeomorphism of
-$[a,b]$ taking $c$ to $d$ and linear on either side of $c$ extends by
-the identity outside the interval. Indeed, $[a,b]$ and $X\setminus(a,b)$
-are closed and the maps agree at both endpoints. The same argument
-works for the inverse. With $c$ fixed, the uncountably many choices of
-$d$ give distinct homeomorphisms. $\blacksquare$
+Take $f$ and $a<b$ from the theorem on
+[homeomorphisms supported in an interval](half-line-quasi-regular-small-support.md),
+and fix $c\in(a,b)$. For each $d\in(a,b)$ let $e_d$ be the increasing
+bijection of $\mathbb R$ that is the identity outside $(a,b)$, takes $c$ to
+$d$ and is linear on $[a,c]$ and on $[c,b]$. The corresponding homeomorphism
+of $X$ takes $f(c)$ to $f(d)$. The uncountably many choices of $d$ give
+distinct homeomorphisms. $\blacksquare$

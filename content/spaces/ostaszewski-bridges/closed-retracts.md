@@ -6,6 +6,7 @@ lean_proof: TopologyByExample.HalfLineBridges.Example.not_closed_retracts requir
 ---
 ## Proof
 
-Choose an isolated centre. The [retraction onto the end of its left
-half block](../../theorems/two-circle-nonclosed-interval-retract.md)
-has a nonclosed interval as its image. $\blacksquare$
+Ostaszewski’s space is [Hausdorff](../ostaszewski-space/t2.md), hence
+$T_1$, and the points of its first level are isolated. An
+[isolated centre gives a retraction](../../theorems/two-circle-nonclosed-interval-retract.md)
+onto an interval that is not closed. $\blacksquare$

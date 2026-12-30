@@ -1,5 +1,5 @@
 ---
-name: 'A Cantor set inside a half-line chart'
+name: Nonempty spaces with half-line charts contain a Cantor set
 kind: implication
 hypotheses: [locally-half-line]
 conclusion: contains-cantor-set

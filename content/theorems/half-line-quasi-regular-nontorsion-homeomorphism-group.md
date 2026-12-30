@@ -1,5 +1,5 @@
 ---
-name: 'An infinite-order motion in a half-line chart'
+name: Quasi-regular spaces with half-line charts have a homeomorphism of infinite order
 kind: implication
 hypotheses: [locally-half-line, quasi-regular]
 conclusion: ~torsion-homeomorphism-group
@@ -16,7 +16,7 @@ has a homeomorphism of [infinite order](../properties/torsion-homeomorphism-grou
 ## Proof
 
 On a closed interval $[a,b]$ inside an open line, take an
-[increasing homeomorphism](half-line-quasi-regular-uncountable-homeomorphism-group.md)
+[increasing homeomorphism](half-line-quasi-regular-small-support.md)
 moving an interior point $u$ to the right, extended by the identity
 elsewhere. Its successive iterates at $u$ are strictly increasing in
 the interval coordinate, so no positive power is the identity.

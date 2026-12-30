@@ -1,5 +1,5 @@
 ---
-name: 'A nonclosed retract at every isolated centre'
+name: Two-circle spaces with an isolated centre have a nonclosed retract
 kind: general
 concerns:
   properties: [closed-retracts, t1]
@@ -8,15 +8,18 @@ lean: TopologyByExample.HalfLineBridges.SmallArcs.not_closed_retracts
 ---
 ## Statement
 
-Let the $T_1$ centre space of the
-[two-circle construction](two-circle-real-charts.md) have an isolated
-centre $i$. Then the constructed space has a
+Let the space of centres in the
+[two-circle construction](two-circle-real-charts.md) be
+[$T_1$](../properties/t1.md) with an isolated point $i$, and place the
+intervals on the circles as for the
+[theorem on closed neighbourhoods](two-circle-regular-points.md).
+Then the resulting space has a
 [nonclosed retract](../properties/closed-retracts.md).
 
 ## Proof
 
-Write $g(t)$ for the first circle in the coordinates of $L_i$,
-extended a little beyond both ends. Use the tent function
+Let $g:\mathbb R\to A$ be the chart of the first circle $A$, translated
+so that $L_i=g((0,4))$ with its given coordinates. Use the tent function
 $$
 u(t)=\max(0,\min(t,2-t)).
 $$

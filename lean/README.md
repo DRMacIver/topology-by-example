@@ -1089,6 +1089,7 @@ any uncountable subset has closure containing a tail. A closed set is
 either countable and compact or cocountable. The contrast between countable
 π-weight and uncountable network weight is part of the calculation in
 `Spaces.OstaszewskiCardinals`.
+`Spaces.OstaszewskiUltranormal` separates disjoint closed sets by clopen sets.
 
 The compact fan over this space appears in `Spaces.OstaszewskiFanExample`,
 `Spaces.OstaszewskiFanProfile` and `Spaces.OstaszewskiFanConsequences`.
@@ -5745,8 +5746,17 @@ General results extracted from solutions of open problems:
   `Dispersion` deduce quasi-regularity, the transfer of the closed Gδ property
   and a countable dispersion set. `Layers`, `Filling` and `Upper` bound the
   covering dimension by two when the centres have covering dimension zero.
+  `Tent` and `Retract` retract the space onto a nonclosed interval. `Interval`
+  pastes maps along a closed interval inside an open line, and `Pinch` gives a
+  fixed-point-free map on any quasi-regular space with an open circle.
+  `Interior` finds an open line, and hence a Cantor set, in any nonempty space with
+  half-line charts. `Bend`, `Motion`, `Action` and `MotionsLaw` extend changes of
+  coordinates on a closed interval by the identity, giving homeomorphism groups of
+  quasi-regular spaces with half-line charts that are uncountable, nonabelian and
+  not torsion.
   `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
-  `ExampleHigh`, `ExampleRegular`, `ExampleDimension`).
+  `ExampleHigh`, `ExampleRegular`, `ExampleDimension`,
+  `ExampleMaps`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with

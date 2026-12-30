@@ -1,8 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.HalfLineBridges.Example.ultranormal
-lean_proof: TopologyByExample.HalfLineBridges.Example.ultranormal required_pos_diamond
+lean: TopologyByExample.Ostaszewski.ultranormal
+lean_proof: TopologyByExample.Ostaszewski.ultranormal required_pos_diamond
 ---
 ## Proof
 
