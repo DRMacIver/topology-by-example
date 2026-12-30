@@ -10,7 +10,7 @@ lean: TopologyByExample.ChartOrdinal.ClosedIntersection.reflect
 Let $X$ be a [$T_1$](../properties/t1.md) space in which any two
 uncountable closed sets meet. Let $f:X\to Y$ be continuous, where
 $Y$ [embeds in a $W$-group](../properties/embeds-in-w-group.md).
-Let $L$ be a linearly ordered space with no last point. Suppose
+Let $L$ be a linear order with no last point, with the order topology. Suppose
 that each proper initial segment is countable, every countable
 set is bounded above and every nonempty bounded above set has a
 supremum.

@@ -27,11 +27,14 @@ namespace TopologyByExample.ChartOrdinal
 
 open GoodManifold OrdinalCombinatorics Order
 
+/-- The least countable ordinal. -/
 local instance : OrderBot Index := WellFoundedLT.toOrderBot Index
 
+/-- Suprema of bounded sets of countable ordinals. -/
 local instance : ConditionallyCompleteLinearOrderBot Index :=
   WellFoundedLT.conditionallyCompleteLinearOrderBot Index
 
+/-- The order topology on the countable ordinals. -/
 local instance : TopologicalSpace Index := Preorder.topology Index
 
 local instance : OrderTopology Index := ⟨rfl⟩

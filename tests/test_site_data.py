@@ -1469,6 +1469,18 @@ def test_cardinal_monograph(built):
 
 
 @pytest.mark.integration
+def test_forcing_monograph(built):
+    book = built.site.monograph_by_id["05-set-theoretic-universes-for-topology"]
+    assert (book.volume, book.status) == (5, "series")
+    assert ("chapter", "Thirteen Exact Topological Laws") in built.site.monograph_outline(book)
+    for path in ("axioms/index.html", "monographs/set-theory-by-example.html"):
+        assert f'href="../{book.page_href}"' in (built.out / path).read_text(encoding="utf-8")
+    assert f'href="{book.page_href}"' in (built.out / "about.html").read_text(encoding="utf-8")
+    html = (built.out / book.page_href).read_text(encoding="utf-8")
+    assert 'href="../axioms/index.html"' in html
+
+
+@pytest.mark.integration
 def test_glossary_page_and_concepts(built, content):
     """The unified glossary covers concepts, properties, spaces, families, constructions, cardinal
     functions and axioms, and spaces such as nat-top-scott link to standalone concept definitions."""

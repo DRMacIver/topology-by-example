@@ -22,8 +22,8 @@ maximal set $A$ meeting each $U_x$ in at most one point. It is
 closed discrete, since $X$ is $T_1$. Such a set must be countable,
 as otherwise it splits into two disjoint uncountable closed sets.
 
-By maximality the sections $R[a]$ for $a\in A$ cover $X$, so some
-$R[a]$ is uncountable. If $y$ belongs to its closure, $U_y$ meets
+Write $R[a]=\{y:(a,y)\in R\}$. By maximality the sets $R[a]$ for
+$a\in A$ cover $X$, so some $R[a]$ is uncountable. If $y$ belongs to its closure, $U_y$ meets
 $R[a]$. Hence $U_y\subseteq(R\circ R)[a]$. The closed complement
 of the interior of $(R\circ R)[a]$ misses $\overline{R[a]}$, so
 it is countable. Outside that complement any two points can be

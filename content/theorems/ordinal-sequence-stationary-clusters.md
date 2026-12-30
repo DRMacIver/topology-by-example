@@ -1,5 +1,5 @@
 ---
-name: Stationary many cuts with left cluster points
+name: Stationarily many cuts with left cluster points
 kind: general
 concerns: {properties: [locally-countable, countable-extent]}
 status: lean
@@ -23,6 +23,7 @@ Fix a closed unbounded set $C$. By countable extent, $a[C]$ has
 an accumulation point $p$. A countable neighbourhood of $p$
 meets $a[C]$ only at bounded indices. Hence there is a least
 $c$ for which $p$ is an accumulation point of $a[C\cap[0,c]]$.
+Finite subsets of a $T_1$ space have no accumulation points, so $c>0$.
 
 Given $b<c$, a neighbourhood of $p$ misses all points of
 $a[C\cap[0,b]]$ other than possibly $p$. We can also avoid $a(c)$
