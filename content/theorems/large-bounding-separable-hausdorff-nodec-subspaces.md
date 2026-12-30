@@ -1,5 +1,5 @@
 ---
-name: 'Subspaces of countable extent in separable Hausdorff nodec spaces'
+name: 'If $\mathfrak b>\aleph_1$, subspaces of countable extent in separable Hausdorff nodec spaces are countable'
 kind: general
 concerns:
   properties: [separable, t2, nodec, countable-extent, countable]
@@ -9,9 +9,12 @@ lean: TopologyByExample.NodecDensity.small
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$. In a separable Hausdorff
-[nodec](../properties/nodec.md) space $X$, every subspace of
-[countable extent](../properties/countable-extent.md) is countable.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+In a [separable](../properties/separable.md)
+[Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md)
+space $X$, every subspace of
+[countable extent](../properties/countable-extent.md) is
+[countable](../properties/countable.md).
 
 ## Proof
 

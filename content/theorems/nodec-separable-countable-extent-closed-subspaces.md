@@ -1,5 +1,5 @@
 ---
-name: 'Closed subsets of separable nodec spaces of countable extent'
+name: 'Closed subspaces of separable nodec spaces of countable extent are separable'
 kind: general
 concerns:
   properties: [nodec, separable, countable-extent]
@@ -8,7 +8,8 @@ lean: TopologyByExample.NodecDensity.closed_separable
 ---
 ## Statement
 
-In a separable [nodec](../properties/nodec.md) space $X$ of
+In a [separable](../properties/separable.md)
+[nodec](../properties/nodec.md) space $X$ of
 [countable extent](../properties/countable-extent.md), every closed
 subspace is separable.
 

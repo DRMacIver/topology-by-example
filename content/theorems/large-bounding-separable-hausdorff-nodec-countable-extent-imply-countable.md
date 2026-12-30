@@ -1,5 +1,5 @@
 ---
-name: 'The countable extent bound for separable Hausdorff nodec spaces'
+name: 'If $\mathfrak b>\aleph_1$, separable Hausdorff nodec spaces of countable extent are countable'
 kind: implication
 hypotheses: [separable, t2, nodec, countable-extent]
 conclusion: countable
@@ -9,8 +9,11 @@ lean: TopologyByExample.NodecDensity.countable
 ---
 ## Statement
 
-If $\mathfrak b>\aleph_1$, every separable Hausdorff nodec
-space of countable extent is countable.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every [separable](../properties/separable.md)
+[Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md) is
+[countable](../properties/countable.md).
 
 ## Proof
 

@@ -4962,6 +4962,7 @@ public import TopologyByExample.Theorems.NodecCompactSets
 public import TopologyByExample.Theorems.NodecCoveringDimension
 public import TopologyByExample.Theorems.NodecCoverings
 public import TopologyByExample.Theorems.NodecDensity.Classes
+public import TopologyByExample.Theorems.NodecDensity.Closed
 public import TopologyByExample.Theorems.NodecDensity.Hereditary
 public import TopologyByExample.Theorems.NodecDensity.Networks
 public import TopologyByExample.Theorems.NodecObstruction.Boundary

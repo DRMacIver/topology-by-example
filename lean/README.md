@@ -763,7 +763,10 @@ For definitions, examples and queries see the [guide to the properties](../notes
   tightness (`Bounds`) and computes the hereditary density (`Hereditary`).
   `Classes` treats the indistinguishability classes of nonclosed points and the
   half separation axiom. `Orbits` and `Networks` treat compact sets and
-  k-networks when the homeomorphism orbits are open.
+  k-networks when the homeomorphism orbits are open. `Tests`, `Bounding` and
+  `Meagre` show that small sets of nonisolated points in separable Hausdorff
+  spaces are meagre, where small means below the bounding number. `Extent` and
+  `Closed` apply this to separable nodec spaces of countable extent.
 * `Theorems/OrderGraphFundamental` computes the fundamental groupoids of
   height-one orders. `SubmaximalFiniteImage`, `SubmaximalAspherical` and
   `SubmaximalFree` use finite images to compute higher homotopy and

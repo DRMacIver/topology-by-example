@@ -1,5 +1,5 @@
 ---
-name: 'The separable R₁ nodec case up to indistinguishability'
+name: 'If $\mathfrak b>\aleph_1$, a separable R₁ nodec space of countable extent has countable Kolmogorov quotient'
 kind: general
 concerns:
   properties: [separable, r1, nodec, countable-extent]
@@ -9,9 +9,12 @@ lean: TopologyByExample.NodecDensity.quotient
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$. A separable
-[$R_1$](../properties/r1.md) nodec space $X$ of countable extent
-has countable Kolmogorov quotient.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every [separable](../properties/separable.md)
+[$R_1$](../properties/r1.md) [nodec](../properties/nodec.md) space
+of [countable extent](../properties/countable-extent.md) has
+[countable](../properties/countable.md)
+[Kolmogorov quotient](../operators/kolmogorov-quotient.md).
 
 ## Proof
 

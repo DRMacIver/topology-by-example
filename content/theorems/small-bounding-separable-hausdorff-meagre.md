@@ -1,5 +1,5 @@
 ---
-name: 'Small sets of nonisolated points in separable Hausdorff spaces'
+name: 'In a separable Hausdorff space, sets of fewer than $\mathfrak b$ nonisolated points are meagre'
 kind: general
 concerns:
   properties: [separable, t2]
@@ -10,9 +10,12 @@ lean: TopologyByExample.NodecDensity.meagre
 
 Let $X$ be [separable](../properties/separable.md) and
 [Hausdorff](../properties/t2.md). If $A\subseteq X$ contains no
-isolated point of $X$ and $|A|<\mathfrak b$, then $A$ is meagre in
-$X$. Here $\mathfrak b$ is the least size of a family in
-$\mathbb N^{\mathbb N}$ with no common eventual upper bound.
+isolated point of $X$ and $|A|<\mathfrak b$, then $A$ is
+[meagre](../glossary/meagre-and-nowhere-dense.md) in $X$. Here
+$\mathfrak b$ is the
+[bounding number](../axioms/bounding-number-aleph-one.md), the least
+size of a family in $\mathbb N^{\mathbb N}$ with no common eventual
+upper bound.
 
 ## Proof
 

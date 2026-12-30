@@ -1,5 +1,5 @@
 ---
-name: 'An uncountable nowhere dense subset in a separable Hausdorff space'
+name: 'If $\mathfrak b>\aleph_1$, uncountable subsets of separable Hausdorff spaces contain uncountable nowhere dense sets'
 kind: general
 concerns:
   properties: [separable, t2]
@@ -9,9 +9,11 @@ lean: TopologyByExample.NodecDensity.thin
 ---
 ## Statement
 
-If $\mathfrak b>\aleph_1$, every uncountable subset $A$ of a
-separable Hausdorff space $X$ contains an uncountable subset
-nowhere dense in $X$.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every uncountable subset $A$ of a
+[separable](../properties/separable.md)
+[Hausdorff](../properties/t2.md) space $X$ contains an uncountable
+set [nowhere dense](../glossary/meagre-and-nowhere-dense.md) in $X$.
 
 ## Proof
 
