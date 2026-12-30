@@ -1,0 +1,24 @@
+---
+name: Compact tests from fixed points and fan tightness in finite dimension
+kind: implication
+hypotheses: [pseudoradial, hereditarily-lindelof, finite-dimensional, fixed-point-property, countable-fan-tightness]
+conclusion: k1-space
+status: lean
+lean: TopologyByExample.FanTightness.compact_test_fixed
+---
+## Statement
+
+Let $X$ be [pseudoradial](../properties/pseudoradial.md) and
+[hereditarily Lindelöf](../properties/hereditarily-lindelof.md) with
+[countable fan tightness](../properties/countable-fan-tightness.md).
+If $X$ is [finite-dimensional](../properties/finite-dimensional.md) and has the
+[fixed point property](../properties/fixed-point-property.md),
+then $X$ is a [$k_1$-space](../properties/k1-space.md).
+
+## Proof
+
+Each point has a [closed specialisation](fixed-point-property-closed-specialization.md),
+so finite dimension gives [compact point closures](finite-dimensional-compact-point-closures.md).
+Hence every closed irreducible subspace is
+[compact](irreducible-fan-finite-dimension.md).
+Apply the [criterion using closed irreducible subspaces](irreducible-fan-compact-tests.md). $\blacksquare$
