@@ -4199,6 +4199,7 @@ public import TopologyByExample.Spaces.BoundaryGerms.Capture
 public import TopologyByExample.Spaces.BoundaryGerms.Coherence
 public import TopologyByExample.Spaces.BoundaryGerms.Layer
 public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
+public import TopologyByExample.Spaces.BoundaryGerms.Menger
 public import TopologyByExample.Spaces.BoundaryGerms.Reserve
 public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
