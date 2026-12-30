@@ -60,7 +60,7 @@ convergent sequence. No topological group structure is
 Every [bijection between discrete subspaces](results/discrete-extension.md)
 extends to a homeomorphism of $X$.
 
-In the [rigid countable trace space](../rigid-countable/index.md),
+In the [rigid trace construction](../../theorems/rigid-clopen-traces.md),
 the ultrafilters were chosen to prohibit even local movement of
 points. Here a single choice is transported along the orbit.
 Varying that choice gives
