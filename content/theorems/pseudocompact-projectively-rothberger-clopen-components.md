@@ -9,7 +9,7 @@ lean: TopologyByExample.ClopenCantor.connected
 
 In a [pseudocompact](../properties/pseudocompact.md)
 [projectively Rothberger](../properties/projectively-rothberger.md)
-space, every nonempty clopen set contains a nonempty connected clopen set.
+space, every nonempty clopen set contains a nonempty connected clopen set. Such a set is a component of the space.
 
 ## Proof
 

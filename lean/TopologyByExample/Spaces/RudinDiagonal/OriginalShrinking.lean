@@ -29,9 +29,6 @@ namespace Original
 open RudinManifold
 open scoped Cardinal
 
-/-- The original surface has the cardinality of the continuum. -/
-theorem cardinality : Cardinal.mk Space = 𝔠 := RudinDiagonal.cardinality
-
 /-- Under CH the original surface is shrinking. -/
 theorem shrinking_of_ch (h : (𝔠 : Cardinal.{0}) = ℵ₁) : ShrinkingSpace Space := by
   have := first_countable (fun i ↦ run (sheet i)) embedding_run run_cover

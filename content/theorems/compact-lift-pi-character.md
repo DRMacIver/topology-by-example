@@ -9,8 +9,8 @@ lean: TopologyByExample.CountablePiCharacter.of_compact_subset
 
 Let $K$ be a compact subset of an [$R_1$ space](../properties/r1.md)
 $X$ and let $x\in K$. Suppose $K$ has countable character in $X$,
-so there are countably many open neighbourhoods $U_n$ of $K$ with
-one contained in each neighbourhood of $K$. If $K$ has
+so there are countably many open neighbourhoods $U_n$ of $K$ such that
+each neighbourhood of $K$ contains one of them. If $K$ has
 [countable $\pi$-character](../properties/countable-pi-character.md),
 then $x$ has a countable local $\pi$-base in $X$.
 

@@ -1,5 +1,5 @@
 ---
-name: Countable π-character at points of countable type
+name: Countable tightness and π-character in R₁ spaces of pointwise countable type
 kind: implication
 hypotheses: [r1, countable-tightness, pointwise-countable-type]
 conclusion: countable-pi-character
