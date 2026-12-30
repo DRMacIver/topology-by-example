@@ -1,5 +1,5 @@
 ---
-name: A countable family of label sets giving k-Lindelöf filter trees
+name: 'A filter tree of cocountable sets is $k$-Lindelöf if countably many label sets refine the filter and become members on adding the complement of any countable set'
 kind: general
 concerns: {properties: [k-lindelof, lindelof]}
 status: lean
@@ -22,8 +22,9 @@ is [$k$-Lindelöf](../properties/k-lindelof.md).
 Take a $k$-cover $\mathcal U$. For each finite set $p$ of pairs
 $(s,n)$ of a word and an integer $n\ge0$, choose $V_p\in\mathcal U$
 containing all $B(s,E_n)$ for $(s,n)\in p$ if possible, and any
-member otherwise. Here $B$ denotes the same star formula even
-when $E_n$ need not be a filter member. For each $(s,n)\in p$
+member otherwise. Here $C(s)$ is the set of words with prefix $s$ and
+$B(s,A)=\{s\}\cup\bigcup_{a\in A}C(sa)$ for every $A\subseteq I$, whether
+or not $A\in\mathcal F$. For each $(s,n)\in p$
 with $s\in V_p$, record the labels $a$ with $C(sa)\not\subseteq V_p$.
 The recorded set for each $p$ is countable by openness and the
 hypothesis on $\mathcal F$.

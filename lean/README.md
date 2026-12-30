@@ -6025,6 +6025,16 @@ for filters on arbitrary alphabets.
   closure, and `ClosureSelections` proves that its tree is a Pytkeev space
   without countable fan tightness. `Spaces/FilterWords/ClosureValues` collects
   the values of the tree over the unit interval.
+- `ThinTraces` bounds families with locally finite thinnings in Lindelöf
+  Σ-spaces and derives an obstruction for the trees.
+- `Prefixes` treats prefixes of compact sets and countability of compact sets.
+  `PatternClosure` closes countable alphabets under countable sets assigned to
+  finite patterns, and `CompactSubcover` uses this to prove that certain trees
+  are k-Lindelöf. `CompactTargets` characterises the k-Menger trees.
+- `TwoTails` orders words over two linearly ordered alphabets, and
+  `OrderTopology` identifies the order topology with the topology of a tree.
+  `Spaces/FilterWords/Asymmetric` and `AsymmetricValues` treat the example with
+  alphabets of types ω₁ and ω.
 
 ### Large products and ordered pairs of points
 

@@ -1,5 +1,5 @@
 ---
-name: Long subalphabets obstruct the Lindelöf Σ property
+name: 'A filter tree is not a Lindelöf Σ-space if no sequence in some uncountable set of letters converges along the filter'
 kind: general
 concerns: {properties: [lindelof-sigma, lindelof, anticompact]}
 status: lean
@@ -7,10 +7,10 @@ lean: TopologyByExample.FilterTree.not_lindelof_sigma
 ---
 ## Statement
 
-Let $\mathcal F$ contain every singleton complement. Suppose
-there is an uncountable subalphabet $J$ from which no sequence
-is eventually in each filter member. Then the
-[filter tree](filter-tree-monotonically-normal.md) is not
+Let $\mathcal F$ be a filter on a set $I$ containing the complement of every
+singleton. Suppose there is an uncountable set $J\subseteq I$ such that no
+sequence in $J$ is eventually in every member of $\mathcal F$. Then the
+[filter tree](filter-tree-monotonically-normal.md) of $\mathcal F$ is not
 a [Lindelöf Σ-space](../properties/lindelof-sigma.md).
 
 ## Proof

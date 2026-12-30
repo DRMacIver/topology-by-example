@@ -139,7 +139,7 @@
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space,
            cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences, corkscrew-with-line,
            second-category-strongly-connected, almost-disjoint-sequence-limits, labelled-cylinders, prufer-irrational-spikes,
-           summable-filter-tree, countable-closure-tree,
+           summable-filter-tree, countable-closure-tree, asymmetric-ordered-tree,
            product-filter-tree, almost-disjoint-filter-tree, cocountable-branch-tree, euclidean-union-small-closed-sets, rational-sequence-bridges,
            sigma-product-levels, scale-with-escape-point, cofinite-rows-omega-one, luzin-midpoint-section]
 - id: franklin-rajagopalan

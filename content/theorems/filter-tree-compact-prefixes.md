@@ -1,5 +1,5 @@
 ---
-name: Prefix closure preserves compactness in filter trees
+name: 'The set of prefixes of the words in a compact subset of a filter tree is compact'
 kind: general
 concerns: {properties: [compact, k-lindelof]}
 status: lean
@@ -7,8 +7,10 @@ lean: TopologyByExample.FilterTree.compact_prefixes
 ---
 ## Statement
 
-In any [filter tree](filter-tree-monotonically-normal.md), if $K$
-is compact then so is the set $P(K)$ of prefixes of words in $K$.
+If $K$ is a [compact](../properties/compact.md) subset of a
+[filter tree](filter-tree-monotonically-normal.md), then the set $P(K)$ of
+all prefixes of words in $K$, including the words in $K$ themselves,
+is compact.
 
 ## Proof
 

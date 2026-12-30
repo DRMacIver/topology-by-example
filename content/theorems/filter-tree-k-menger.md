@@ -1,5 +1,5 @@
 ---
-name: A characterization of k-Menger filter trees
+name: 'A filter tree is $k$-Menger exactly when every filter member has countable complement and no sequence of letters converges along the filter'
 kind: general
 concerns: {properties: [k-menger, lindelof, anticompact, strategically-k-rothberger]}
 status: lean
@@ -29,6 +29,7 @@ of the root. The [compact tail theorem](k-menger-compact-tail.md)
 would put some whole child cone in a compact set. That cone is
 closed and hence compact, a contradiction.
 
-Conversely the two stated conditions even give a
-[winning strategy for single choices](filter-tree-strategic-compact.md)
-in the compact-target game. $\blacksquare$
+Conversely, under the two stated conditions the tree is even
+[strategically $k$-Rothberger](filter-tree-strategic-compact.md).
+Playing a winning strategy against a given sequence of $k$-covers selects
+one member of each so that the selected sets form a $k$-cover. $\blacksquare$

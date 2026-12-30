@@ -1,5 +1,5 @@
 ---
-name: A countable exceptional alphabet bounds compact subsets of a filter tree
+name: 'Compact subsets of a filter tree are countable if the filter contains the complement of every countable set disjoint from some fixed countable set'
 kind: general
 concerns: {properties: [compact-sets-countable, anticompact]}
 status: lean

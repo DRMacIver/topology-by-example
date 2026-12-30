@@ -1,5 +1,5 @@
 ---
-name: A compact bound for sequences of sets in k-Menger spaces
+name: 'In a $k$-Menger space a sequence of sets that is eventually in every neighbourhood of a compact set has a tail contained in a compact set'
 kind: general
 concerns: {properties: [k-menger, compact]}
 status: lean
@@ -7,11 +7,11 @@ lean: TopologyByExample.CoverGames.compact_tail_of_k_menger
 ---
 ## Statement
 
-Let $X$ be [$k$-Menger](../properties/k-menger.md), $K\subseteq X$
-compact, and $S_n\subseteq X$. Suppose for each open set $U$
-containing $K$ we have $S_n\subseteq U$ for all sufficiently large
-$n$. Then some compact subset of $X$ contains all sufficiently late
-$S_n$.
+Let $X$ be a [$k$-Menger](../properties/k-menger.md) space, let $K\subseteq X$
+be [compact](../properties/compact.md) and let $S_n\subseteq X$ for
+$n\in\mathbb N$. Suppose that for each open set $U\supseteq K$ we have
+$S_n\subseteq U$ for all sufficiently large $n$. Then some compact subset
+of $X$ contains $S_n$ for all sufficiently large $n$.
 
 ## Proof
 

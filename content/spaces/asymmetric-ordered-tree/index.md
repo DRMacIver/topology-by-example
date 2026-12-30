@@ -11,18 +11,27 @@ forms:
 ---
 ## Definition
 
-Take finite words, including the empty word, over a left alphabet
-$L$ of type $\omega_1$ and a disjoint right alphabet $R$ of type
-$\omega$. Compare words lexicographically with their terminal
-symbol placed in the order
+Let $L$ be a set of *left letters* ordered in type $\omega_1$, and let $R$
+be a disjoint set of *right letters* ordered in type $\omega$, written
+$0,1,2,\ldots$. Call a set $A\subseteq L\cup R$ *allowed* if there are
+thresholds $a\in L$ and $b\in R$ such that $A$ contains all left letters
+$x\ge a$ and all right letters $y\ge b$. The allowed sets form a filter.
+The space is its
+[filter tree](../../theorems/filter-tree-monotonically-normal.md). Its points
+are the finite words over $L\cup R$, including the empty word. With $C(s)$ the
+set of all words beginning with $s$, the *stars*
+$$
+\{s\}\cup\bigcup_{x\in A}C(sx),\qquad A\text{ allowed},
+$$
+form a neighbourhood base at $s$.
+
+Equivalently, order the words lexicographically, where the end of a word
+counts as a symbol and the symbols are ordered as
 $$
 L+\{\mathrm{end}\}+R^{\mathrm{op}}.
 $$
-Give this linear order its order topology. Equivalently, by the
-[two-tail order theorem](../../theorems/filter-tree-two-tail-order.md),
-a basic neighbourhood at a word $s$ consists of $s$ and the entire
-cones of extensions of $sa$ for a tail of left letters $a$ and a
-tail of right letters. The two thresholds may be chosen independently.
+The topology is the
+[order topology of this linear order](../../theorems/filter-tree-two-tail-order.md).
 
 ## Description
 
@@ -34,7 +43,6 @@ cannot equal the diagonal, since each section would make a singleton
 a $G_\delta$. The tree is
 [homogeneous on ordered pairs](strongly-2-homogeneous.md).
 
-The tree admits a [Rothberger strategy](strategically-rothberger.md)
-but [no 2-Markov Menger strategy](2-markov-menger.md).
-For compact targets, [countable subcovers](k-lindelof.md)
-exist but [finite selections from sequences](k-menger.md) can fail.
+The tree is [strategically Rothberger](strategically-rothberger.md)
+but [not 2-Markov Menger](2-markov-menger.md).
+It is [$k$-Lindelöf](k-lindelof.md) but [not $k$-Menger](k-menger.md).
