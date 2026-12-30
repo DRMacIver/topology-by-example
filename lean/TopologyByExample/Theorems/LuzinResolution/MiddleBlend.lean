@@ -33,6 +33,7 @@ open scoped unitInterval
 
 variable {E : Set ℝ}
 
+/-- The convex combination giving weight `w` to `a`. -/
 noncomputable def mix (w a b : ℝ) := w * a + (1 - w) * b
 
 variable {w : ℝ} {p q : Space E}

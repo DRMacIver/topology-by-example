@@ -32,6 +32,7 @@ open scoped unitInterval
 
 variable {E : Set ℝ}
 
+/-- Half the larger horizontal difference between two points, a number in `[0,1]`. -/
 noncomputable def radius (q p : Space E) :=
   max |t p - t q| |u p - u q| / 2
 
@@ -47,6 +48,8 @@ theorem radius_bound (q p : Space E) : radius q p ≤ 1 := by
   constructor <;> linarith [(abs_le.mp hp).1, (abs_le.mp hp).2, (abs_le.mp hq).1,
     (abs_le.mp hq).2]
 
+/-- How far `p` is raised: the height reached is at least that of `q` and at
+least the square root of the radius. -/
 noncomputable def duration (q p : Space E) : I :=
   ⟨√(max (v q) (√(radius q p))), Real.sqrt_nonneg _, Real.sqrt_le_one.mpr
     (max_le (le_v q) (Real.sqrt_le_one.mpr (radius_bound q p)))⟩
@@ -59,6 +62,7 @@ theorem continuous_duration (q : Space E) : Continuous (duration q) := by
   unfold duration radius
   fun_prop
 
+/-- Raise each point vertically for its own duration. -/
 noncomputable def lift (q : Section E) (a : I × Section E) : Section E :=
   ⟨(zero E).push (a.1 * duration q.val a.2.val) a.2.val, push_mem _ _⟩
 
