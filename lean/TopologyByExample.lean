@@ -5027,6 +5027,7 @@ public import TopologyByExample.Spaces.CompactDoublePowerStar
 public import TopologyByExample.Spaces.CompactGDeltaTightness
 public import TopologyByExample.Spaces.CompactHausdorffBatch10NSVGammaN
 public import TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
+public import TopologyByExample.Spaces.OstaszewskiFanOtherCones
 public import TopologyByExample.Spaces.CompactHausdorffBatch12SuslinFedorchuk77
 public import TopologyByExample.Spaces.CompactHausdorffBatch13SuslinNSV
 public import TopologyByExample.Spaces.CompactHausdorffBatch2Spaces
