@@ -1,5 +1,5 @@
 ---
-name: An obstruction to the Δ property from the sizes of closed sets
+name: Uncountable spaces whose closed sets are countable or cocountable are not Δ-spaces
 kind: general
 concerns: {properties: [delta-set-space, countable]}
 status: lean

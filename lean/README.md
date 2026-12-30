@@ -6512,3 +6512,8 @@ sequences in its complement and study self-maps of connected spaces.
   theorem for every infinite bound, and `LocalSize` deduces cardinality bounds for
   locally countable spaces. `NetworkCuts` gives local countability from countable
   networks on neighbourhoods when no injective sequence converges.
+  `Captures` describes a decreasing ω₁-sequence of closed sets that controls closures
+  at a point, and `ThinTrace` selects from it a scattered subspace whose closed sets are
+  countable or cocountable. `TwoSizes` and `Cocountable` deduce perfect normality and
+  functional countability from this dichotomy, and the failure of Dieudonné
+  completeness and of the Δ-space property.

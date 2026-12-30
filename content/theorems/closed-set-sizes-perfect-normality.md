@@ -1,5 +1,5 @@
 ---
-name: Perfect normality from the sizes of closed sets
+name: 'Normal locally countable $T_1$ spaces whose closed sets are countable or cocountable are perfectly normal'
 kind: general
 concerns: {properties: [locally-countable, normal, perfectly-normal]}
 status: lean

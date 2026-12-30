@@ -1,5 +1,5 @@
 ---
-name: The cocountable filter obstructs complete uniformities
+name: Uncountable separable locally countable spaces whose closed sets are countable or cocountable are not Dieudonné complete
 kind: general
 concerns: {properties: [dieudonne-complete, locally-countable, separable]}
 status: lean

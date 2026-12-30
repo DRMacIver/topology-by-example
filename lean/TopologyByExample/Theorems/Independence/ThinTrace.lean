@@ -45,13 +45,13 @@ private theorem exits_unbounded (h : Captures p E) (a : Stage) :
     hk.not_ge (WellFoundedLT.min_le (show k ∈ T from he))
 
 /-- One point at each possible first exit from the given family. -/
-def IsExitTrace {Y : Type} (F : Stage → Set Y) (S : Set Y) : Prop :=
+def IsExitTrace {Y : Type*} (F : Stage → Set Y) (S : Set Y) : Prop :=
   ∃ f : {i : Stage | ∃ y : Y, y ∉ F i ∧ ∀ j < i, y ∈ F j} → Y,
     S = range f ∧ ∀ i, f i ∉ F i.val ∧ ∀ j < i.val, f i ∈ F j
 
 /-- A trace of size ℵ₁ carrying the right-separated order of first exits.
 Every closed set in it is countable or has countable complement. -/
-theorem Captures.trace {Y : Type} [TopologicalSpace Y] [T1Space Y]
+theorem Captures.trace {Y : Type*} [TopologicalSpace Y] [T1Space Y]
     {q : Y} {F : Stage → Set Y} (h : Captures q F) :
     ∃ S : Set Y, #S = ℵ₁ ∧ q ∉ S ∧ LocallyCountableSpace S ∧ ScatteredSpace S ∧
       IsExitTrace F S ∧ ∀ A : Set S, IsClosed A → A.Countable ∨ Aᶜ.Countable := by
@@ -75,6 +75,10 @@ theorem Captures.trace {Y : Type} [TopologicalSpace Y] [T1Space Y]
     · exact he
     · exact (hout j (e ▸ hin i j.val hgt)).elim
   let S := range f
+  have hsize : #S = ℵ₁ := by
+    have he := mk_range_eq_of_injective hf
+    rw [hj, lift_uzero, lift_aleph, Ordinal.lift_one] at he
+    exact he
   have hn : q ∉ S := by
     rintro ⟨i, hi⟩
     exact hout i (hi.symm ▸ h.mem _)
@@ -100,7 +104,7 @@ theorem Captures.trace {Y : Type} [TopologicalSpace Y] [T1Space Y]
   have hg : Surjective g := by
     rintro ⟨_, i, rfl⟩
     exact ⟨i, rfl⟩
-  refine ⟨S, (mk_range_eq f hf).trans hj, hn, ⟨?_⟩,
+  refine ⟨S, hsize, hn, ⟨?_⟩,
     scatteredSpace_iff_exists_isolated.mpr ?_, ⟨f, rfl, fun i ↦ ⟨hout i, hin i⟩⟩, ?_⟩
   · intro y
     obtain ⟨i, rfl⟩ := hg y

@@ -1,5 +1,5 @@
 ---
-name: Countable subsets of locally countable spaces
+name: 'Countable subsets of locally countable $T_1$ spaces are $G_\delta$ sets'
 kind: general
 concerns: {properties: [locally-countable, t1, gdelta-points]}
 status: lean
