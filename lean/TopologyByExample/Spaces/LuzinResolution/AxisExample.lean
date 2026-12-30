@@ -44,7 +44,9 @@ private theorem thin : Thin (chosen ch) := ((incomparable ch).choose_spec.1 ∅)
 
 private theorem throughout : Throughout (chosen ch) := ((incomparable ch).choose_spec.1 ∅).2.1
 
-theorem rigidity : RigidSpace (Example ch) := ((incomparable ch).choose_spec.1 ∅).2.2.1
+theorem rigidity : RigidSpace (Example ch) := by
+  obtain ⟨-, -, -, -, -, -, -, h, -⟩ := (incomparable ch).choose_spec.1 ∅
+  exact h
 
 theorem hereditarilySeparable : HereditarilySeparableSpace (Example ch) := by
   have := (thin ch).hereditarilySeparable
