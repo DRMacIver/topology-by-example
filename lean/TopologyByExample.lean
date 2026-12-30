@@ -4935,6 +4935,15 @@ public import TopologyByExample.Spaces.CantorDoubledFinitePoints
 public import TopologyByExample.Spaces.CantorPlusCofinitePoint
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.CantorSetPerfect
+public import TopologyByExample.Spaces.ColourGraph.Base
+public import TopologyByExample.Spaces.ColourGraph.Example
+public import TopologyByExample.Spaces.ColourGraph.Isolated
+public import TopologyByExample.Spaces.ColourGraph.Probe
+public import TopologyByExample.Spaces.ColourGraph.Seed
+public import TopologyByExample.Spaces.ColourGraph.Values
+public import TopologyByExample.Spaces.ColourGraph.CoverValues
+public import TopologyByExample.Spaces.ColourGraph.Dimension
+public import TopologyByExample.Spaces.ColourGraph.IntervalParts
 public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
