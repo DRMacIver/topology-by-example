@@ -1,5 +1,5 @@
 ---
-name: 'A Markov Rothberger strategy for pseudonormal nodec spaces of countable spread under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, pseudonormal nodec spaces of countable spread are Markov Rothberger'
 kind: implication
 hypotheses: [countable-spread, pseudonormal, nodec]
 conclusion: markov-rothberger
@@ -9,8 +9,11 @@ lean: TopologyByExample.NodecMartin.pseudo_markov
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every pseudonormal nodec space
-of countable spread is Markov Rothberger.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [pseudonormal](../properties/pseudonormal.md)
+[nodec](../properties/nodec.md) space of
+[countable spread](../properties/countable-spread.md) is
+[Markov Rothberger](../properties/markov-rothberger.md).
 
 ## Proof
 

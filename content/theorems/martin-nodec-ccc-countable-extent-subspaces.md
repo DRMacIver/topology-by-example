@@ -1,5 +1,5 @@
 ---
-name: 'Subspaces of countable extent in Hausdorff ccc nodec spaces under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, subspaces of countable extent in Hausdorff ccc nodec spaces are countable'
 kind: general
 concerns:
   properties: [t2, countable-chain-condition, nodec, countable-extent, countable]
@@ -9,9 +9,11 @@ lean: TopologyByExample.NodecMartin.subspaces
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. In a Hausdorff
-[nodec](../properties/nodec.md) space with the countable chain
-condition, every subspace of countable extent is countable.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+In a [Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space satisfying the
+[countable chain condition](../properties/countable-chain-condition.md),
+every subspace of [countable extent](../properties/countable-extent.md)
+is [countable](../properties/countable.md).
 
 ## Proof
 

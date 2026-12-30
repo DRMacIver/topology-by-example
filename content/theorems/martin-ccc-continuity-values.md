@@ -1,18 +1,22 @@
 ---
-name: 'Countably many values at points of continuity'
+name: 'If $\mathsf{MA}(\aleph_1)$, a map from a ccc space with countable nowhere dense sets takes countably many values at its points of continuity'
 kind: general
 concerns:
   properties: [countable-chain-condition, second-countable, t1, functionally-countable]
 axioms: [martins-axiom-aleph-one]
 status: lean
 lean: TopologyByExample.NodecMartin.image
+references:
+- source: kunen-1976-luzin-spaces
+  locator: 'Lemma 2.1, p. 196'
+  note: 'The case of continuous maps from a Luzin space to Cantor space.'
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Let $X$ satisfy the
-[countable chain condition](../properties/countable-chain-condition.md)
-and have only countable nowhere dense subsets. For any map $f$
-from $X$ to a second countable $T_1$ space, the set of all $f(x)$
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Let $X$ satisfy the [countable chain condition](../properties/countable-chain-condition.md), and suppose all
+[nowhere dense](../glossary/meagre-and-nowhere-dense.md) subsets of $X$ are countable. For every map $f$
+from $X$ to a [second countable](../properties/second-countable.md) [$T_1$](../properties/t1.md) space, the set of all $f(x)$
 at points $x$ of continuity of $f$ is countable.
 
 ## Proof

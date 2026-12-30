@@ -1,5 +1,5 @@
 ---
-name: 'Selection principles in nodec spaces of countable spread under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, R₁, pseudonormal or collectionwise Hausdorff nodec spaces of countable spread have countable networks and strong selection properties'
 kind: general
 concerns:
   properties: [nodec, countable-spread, r1, pseudonormal, collectionwise-hausdorff, markov-rothberger, sigma-compact, gamma-space, countable-network]
@@ -9,10 +9,16 @@ lean: TopologyByExample.NodecMartin.profile
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Let $X$ be nodec and of countable
-spread. If $X$ is $R_1$, pseudonormal or collectionwise Hausdorff,
-then $X$ has a countable network, is $\sigma$-compact and Markov
-Rothberger, and is a $\gamma$-space.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Let $X$ be [nodec](../properties/nodec.md) and of
+[countable spread](../properties/countable-spread.md). If $X$ is
+[$R_1$](../properties/r1.md),
+[pseudonormal](../properties/pseudonormal.md) or
+[collectionwise Hausdorff](../properties/collectionwise-hausdorff.md),
+then $X$ has a [countable network](../properties/countable-network.md),
+is [$\sigma$-compact](../properties/sigma-compact.md) and
+[Markov Rothberger](../properties/markov-rothberger.md), and is a
+[$\gamma$-space](../properties/gamma-space.md).
 
 ## Proof
 

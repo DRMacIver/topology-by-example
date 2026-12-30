@@ -1,5 +1,5 @@
 ---
-name: 'Decisions through all countable stages reduce to one stage'
+name: 'In a ccc space, coherent decisions through all countable stages reduce to one stage'
 kind: general
 concerns:
   properties: [countable-chain-condition]

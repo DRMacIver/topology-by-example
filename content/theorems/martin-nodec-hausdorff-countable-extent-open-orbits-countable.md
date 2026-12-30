@@ -1,5 +1,5 @@
 ---
-name: 'Countability from open orbits, countable extent and the Hausdorff nodec conditions'
+name: 'If $\mathsf{MA}(\aleph_1)$, Hausdorff nodec spaces of countable extent with open orbits are countable'
 kind: implication
 hypotheses: [t2, open-orbits, nodec, countable-extent]
 conclusion: countable
@@ -9,9 +9,10 @@ lean: TopologyByExample.NodecMartin.orbits
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every Hausdorff nodec space
-of countable extent with [open orbits](../properties/open-orbits.md)
-is countable.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md) with
+[open orbits](../properties/open-orbits.md) is [countable](../properties/countable.md).
 
 ## Proof
 

@@ -1,5 +1,5 @@
 ---
-name: 'Deciding open tests on a nonempty open set'
+name: 'If $\mathsf{MA}(\aleph_1)$, families of $\aleph_1$ open sets can be decided by pairwise intersecting open sets'
 kind: general
 concerns:
   properties: [countable-chain-condition]
@@ -9,12 +9,13 @@ lean: TopologyByExample.NodecMartin.coherent
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Suppose $X$ satisfies the countable
-chain condition and all its nowhere dense sets are countable.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Let $X$ satisfy the [countable chain condition](../properties/countable-chain-condition.md), and suppose all
+[nowhere dense](../glossary/meagre-and-nowhere-dense.md) subsets of $X$ are countable.
 Let $R$ be a nonempty open set in which every nonempty open subset
 is uncountable. Given open sets $U_\alpha$ for $\alpha<\omega_1$,
 there are pairwise intersecting open sets $W_\alpha\subseteq R$
-such that for every $\beta\le\alpha$,
+such that for all $\beta\le\alpha<\omega_1$,
 
 $$W_\alpha\subseteq\overline{U_\beta}
   \quad\text{or}\quad W_\alpha\cap U_\beta=\varnothing.$$

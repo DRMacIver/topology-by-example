@@ -1,17 +1,22 @@
 ---
-name: 'Finding an uncountable nowhere dense subset among nonisolated points'
+name: 'If $\mathsf{MA}(\aleph_1)$, every uncountable set of nonisolated points in a Hausdorff space has an uncountable nowhere dense subset'
 kind: general
 concerns:
   properties: [t2, countable]
 axioms: [martins-axiom-aleph-one]
 status: lean
 lean: TopologyByExample.NodecMartin.small_part
+references:
+- source: kunen-1976-luzin-spaces
+  locator: 'Theorem 0.0, p. 191'
+  note: 'Under $\mathsf{MA}+\neg\mathrm{CH}$, a Hausdorff space with countably many isolated points contains no Luzin set.'
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every uncountable set of
-nonisolated points of a [Hausdorff](../properties/t2.md) space $X$
-contains an uncountable subset nowhere dense in $X$.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every uncountable set of nonisolated points of a
+[Hausdorff](../properties/t2.md) space $X$ contains an uncountable
+subset [nowhere dense](../glossary/meagre-and-nowhere-dense.md) in $X$.
 
 ## Proof
 

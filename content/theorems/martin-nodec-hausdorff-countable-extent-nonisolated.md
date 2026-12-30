@@ -1,5 +1,5 @@
 ---
-name: 'The nonisolated points in a Hausdorff nodec space of countable extent'
+name: 'If $\mathsf{MA}(\aleph_1)$, a Hausdorff nodec space of countable extent has only countably many nonisolated points'
 kind: general
 concerns:
   properties: [nodec, t2, countable-extent]
@@ -9,8 +9,9 @@ lean: TopologyByExample.NodecMartin.few
 ---
 ## Statement
 
-Assume [Martin's axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md).
-In every Hausdorff nodec space of countable extent, only countably
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+In every [Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md), only countably
 many points are nonisolated.
 
 ## Proof

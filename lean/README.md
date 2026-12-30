@@ -769,6 +769,13 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Closed` apply this to separable nodec spaces of countable extent. `Selection`
   deduces countable networks and selection properties, and the module
   `Theorems/NodecDensity` itself treats normal spaces.
+* `Theorems/NodecMartin` derives consequences of MA(ℵ₁). `QSet` and `Rows` treat
+  small subsets of second countable T₁ spaces, `Range` and `Decisions` treat ccc
+  spaces whose nowhere dense sets are countable, and `Filter`, `Unions`, `Collapse`
+  and `Small` show that no such Hausdorff space has size ℵ₁. `Nonisolated` finds
+  uncountable nowhere dense sets of nonisolated points in Hausdorff spaces.
+  `Extent`, `Classes` and the module `Theorems/NodecMartin` itself apply this to
+  nodec spaces of countable extent or countable spread.
 * `Theorems/OrderGraphFundamental` computes the fundamental groupoids of
   height-one orders. `SubmaximalFiniteImage`, `SubmaximalAspherical` and
   `SubmaximalFree` use finite images to compute higher homotopy and

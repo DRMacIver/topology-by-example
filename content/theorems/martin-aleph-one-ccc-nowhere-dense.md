@@ -1,5 +1,5 @@
 ---
-name: 'Uncountable nowhere dense sets in a Hausdorff ccc space of size aleph one'
+name: 'If $\mathsf{MA}(\aleph_1)$, every Hausdorff ccc space of size $\aleph_1$ has an uncountable nowhere dense subset'
 kind: general
 concerns:
   properties: [countable-chain-condition, t2]
@@ -9,9 +9,10 @@ lean: TopologyByExample.NodecMartin.small
 ---
 ## Statement
 
-Assume [Martin's axiom at $\aleph_1$](../axioms/martins-axiom-aleph-one.md).
-In a Hausdorff space of cardinality $\aleph_1$ satisfying the
-countable chain condition, some nowhere dense set is uncountable.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [Hausdorff](../properties/t2.md) space of cardinality $\aleph_1$ satisfying the
+[countable chain condition](../properties/countable-chain-condition.md)
+has an uncountable [nowhere dense](../glossary/meagre-and-nowhere-dense.md) subset.
 
 ## Proof
 

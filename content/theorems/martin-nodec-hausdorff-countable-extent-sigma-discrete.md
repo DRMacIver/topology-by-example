@@ -1,5 +1,5 @@
 ---
-name: 'σ-discreteness of Hausdorff nodec spaces of countable extent under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, Hausdorff nodec spaces of countable extent are σ-discrete'
 kind: implication
 hypotheses: [t2, nodec, countable-extent]
 conclusion: sigma-discrete
@@ -9,8 +9,10 @@ lean: TopologyByExample.NodecMartin.sigma
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every Hausdorff nodec space
-of countable extent is [$\sigma$-discrete](../properties/sigma-discrete.md).
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md) is
+[$\sigma$-discrete](../properties/sigma-discrete.md).
 
 ## Proof
 

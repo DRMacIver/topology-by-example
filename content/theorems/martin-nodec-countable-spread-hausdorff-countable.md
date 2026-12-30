@@ -1,7 +1,7 @@
 ---
-name: 'Hausdorff nodec spaces of countable spread are countable under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, Hausdorff nodec spaces of countable spread are countable'
 kind: implication
-hypotheses: [t2, countable-spread, nodec]
+hypotheses: [countable-spread, t2, nodec]
 conclusion: countable
 axioms: [martins-axiom-aleph-one]
 status: lean
@@ -9,8 +9,10 @@ lean: TopologyByExample.NodecMartin.spread
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every Hausdorff nodec space
-of [countable spread](../properties/countable-spread.md) is countable.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space of
+[countable spread](../properties/countable-spread.md) is
+[countable](../properties/countable.md).
 
 ## Proof
 

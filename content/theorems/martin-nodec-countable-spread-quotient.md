@@ -1,5 +1,5 @@
 ---
-name: 'Countable Kolmogorov quotients in nodec spaces of countable spread'
+name: 'If $\mathsf{MA}(\aleph_1)$, R₁, pseudonormal or collectionwise Hausdorff nodec spaces of countable spread have countable Kolmogorov quotient'
 kind: general
 concerns:
   properties: [nodec, countable-spread, r1, pseudonormal, collectionwise-hausdorff]
@@ -9,13 +9,14 @@ lean: TopologyByExample.NodecMartin.quotient
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Let $X$ be nodec and of countable
-spread. Its Kolmogorov quotient is countable under any of the
-following assumptions.
-
-* $X$ is [$R_1$](../properties/r1.md).
-* $X$ is [pseudonormal](../properties/pseudonormal.md).
-* $X$ is [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md).
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Let $X$ be [nodec](../properties/nodec.md) and of
+[countable spread](../properties/countable-spread.md). If $X$ is
+[$R_1$](../properties/r1.md),
+[pseudonormal](../properties/pseudonormal.md) or
+[collectionwise Hausdorff](../properties/collectionwise-hausdorff.md),
+then its [Kolmogorov quotient](../operators/kolmogorov-quotient.md) is
+[countable](../properties/countable.md).
 
 ## Proof
 

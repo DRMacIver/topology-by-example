@@ -1,5 +1,5 @@
 ---
-name: 'A countable dispersion set for Hausdorff nodec spaces of countable extent'
+name: 'If $\mathsf{MA}(\aleph_1)$, Hausdorff nodec spaces of countable extent have a countable dispersion set'
 kind: implication
 hypotheses: [t2, nodec, countable-extent]
 conclusion: has-countable-dispersion-set
@@ -9,8 +9,9 @@ lean: TopologyByExample.NodecMartin.dispersion
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every Hausdorff nodec space
-of countable extent has a
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [Hausdorff](../properties/t2.md) [nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md) has a
 [countable dispersion set](../properties/has-countable-dispersion-set.md).
 
 ## Proof

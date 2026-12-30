@@ -1,5 +1,5 @@
 ---
-name: 'Recognizing arbitrary subsets of a small second countable T₁ space'
+name: 'If $\mathsf{MA}(\kappa)$, all subsets of a set of size at most $\kappa$ in a second countable T₁ space are relatively $F_\sigma$'
 kind: general
 concerns:
   properties: [second-countable, t1]
@@ -8,11 +8,12 @@ lean: TopologyByExample.NodecMartin.closed_cover
 ---
 ## Statement
 
-Let $\kappa$ be infinite and assume $\mathsf{MA}(\kappa)$.
-If $E$ has cardinality at most $\kappa$ in a
-[second countable](../properties/second-countable.md)
+Let $\kappa$ be an infinite cardinal. Assume $\mathsf{MA}(\kappa)$, the
+statement of [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md)
+with $\kappa$ in place of $\aleph_1$. If $E$ is a subset of cardinality at
+most $\kappa$ in a [second countable](../properties/second-countable.md)
 [$T_1$](../properties/t1.md) space, then every subset of $E$ is
-relatively $F_\sigma$, hence also relatively $G_\delta$.
+relatively [$F_\sigma$](../glossary/g-delta-and-f-sigma-sets.md) in $E$.
 
 ## Proof
 
@@ -36,4 +37,8 @@ membership in $E\setminus A$ correctly at each point. Hence
 
 $$A=E\cap\bigcup_k\bigcap_{n\ge k}(X\setminus U_n).$$
 
-Apply the same argument to $E\setminus A$ for the other conclusion. $\blacksquare$
+This is a union of relatively closed subsets of $E$. $\blacksquare$
+
+Taking complements, every subset of $E$ is also relatively $G_\delta$. The
+conclusion also holds, with no use of Martin's axiom, for
+[sets of size below the pseudo-intersection number](q-sets-below-pseudointersection.md).

@@ -1,7 +1,7 @@
 ---
-name: 'Countability for pseudonormal T₀ nodec spaces of countable spread under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, pseudonormal T₀ nodec spaces of countable spread are countable'
 kind: implication
-hypotheses: [countable-spread, t0, pseudonormal, nodec]
+hypotheses: [countable-spread, pseudonormal, t0, nodec]
 conclusion: countable
 axioms: [martins-axiom-aleph-one]
 status: lean
@@ -9,8 +9,11 @@ lean: TopologyByExample.NodecMartin.pseudo_countable
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every pseudonormal $T_0$ nodec space
-of countable spread is countable.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [pseudonormal](../properties/pseudonormal.md)
+[$T_0$](../properties/t0.md) [nodec](../properties/nodec.md) space of
+[countable spread](../properties/countable-spread.md) is
+[countable](../properties/countable.md).
 
 ## Proof
 

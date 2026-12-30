@@ -4991,6 +4991,7 @@ public import TopologyByExample.Theorems.NodecDensity.Classes
 public import TopologyByExample.Theorems.NodecDensity.Closed
 public import TopologyByExample.Theorems.NodecDensity.Hereditary
 public import TopologyByExample.Theorems.NodecDensity.Networks
+public import TopologyByExample.Theorems.NodecMartin
 public import TopologyByExample.Theorems.NodecMartin.Concentration
 public import TopologyByExample.Theorems.NodecMartin.Modification
 public import TopologyByExample.Theorems.NodecObstruction.Boundary

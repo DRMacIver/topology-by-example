@@ -1,5 +1,5 @@
 ---
-name: 'A countable network for R₁ nodec spaces of countable spread under Martin''s axiom'
+name: 'If $\mathsf{MA}(\aleph_1)$, R₁ nodec spaces of countable spread have a countable network'
 kind: implication
 hypotheses: [countable-spread, r1, nodec]
 conclusion: countable-network
@@ -9,8 +9,11 @@ lean: TopologyByExample.NodecMartin.r1_network
 ---
 ## Statement
 
-Assume $\mathsf{MA}(\aleph_1)$. Every $R_1$ nodec space
-of countable spread has a countable network.
+Assume [$\mathsf{MA}(\aleph_1)$](../axioms/martins-axiom-aleph-one.md).
+Every [$R_1$](../properties/r1.md)
+[nodec](../properties/nodec.md) space of
+[countable spread](../properties/countable-spread.md) has a
+[countable network](../properties/countable-network.md).
 
 ## Proof
 
