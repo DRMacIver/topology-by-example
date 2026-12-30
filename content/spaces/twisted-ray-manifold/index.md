@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.ChartDiagonal.nontrivial, lean_proof: TopologyByExample.ChartDiagonal.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.ChartDiagonal.Space required_pos_ch
-  module: TopologyByExample.Spaces.ChartDiagonal.Translation
+  module: TopologyByExample.Spaces.ChartDiagonal.Paths
 forms:
   subject: the twisted ray manifold
 ---
@@ -60,3 +60,5 @@ Its [square fails normality](results/non-normal-square.md).
 Every [map from a Lindelöf space](results/lindelof-maps.md) contracts
 inside one chart. The manifold is therefore
 [weakly contractible](weakly-contractible.md).
+The [late ray fibres](results/late-fibres.md) prevent both a
+[contraction](contractible.md) and an [H-space multiplication](h-space.md).
