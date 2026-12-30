@@ -24,8 +24,7 @@ and [failure of CH](../../axioms/ch.md), two ingredients are available.
   $\mathfrak p=\mathfrak c$ for the pseudo-intersection number $\mathfrak p$.
   The bounding number $\mathfrak b$ satisfies
   [$\mathfrak p\le\mathfrak b$](../../theorems/pseudo-intersection-number-le-bounding-number.md),
-  so $\mathfrak b=\mathfrak c>\aleph_1$,
-  so any $\aleph_1$ functions from $\omega$ to $\omega$ have a common
+  so $\mathfrak b=\mathfrak c>\aleph_1$. Hence any $\aleph_1$ functions from $\omega$ to $\omega$ have a common
   eventual upper bound.
 
 Use [clopen separation on binary layers](../../theorems/binary-layers-ultranormal.md).
