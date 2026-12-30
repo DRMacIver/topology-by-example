@@ -5,7 +5,9 @@ from types import SimpleNamespace
 
 import pytest
 
-from topology_by_example.frontier_tour import Face, Snapshot, check, main, recipes, sample, weakenings
+from topology_by_example.frontier_tour import (
+    Contrast, Face, Snapshot, check, contrasts, main, recipes, sample, weakenings,
+)
 
 
 @pytest.fixture
@@ -105,3 +107,37 @@ def test_nested_catalogue_proof_is_a_single_operand():
     pool = recipes(content, profiles)
     assert recipe in pool and "solution(tbe-op-6174)" not in pool
     assert profiles["solution(tbe-op-6174)"] is profiles["TBE-OP-6174"]
+
+
+def test_contrast_requires_known_failures_and_distinct_pairs(data):
+    (gap,) = check(data, [("a", "b", "~c")])
+    # Y fails b, Z fails a, both satisfy ~c. X has no answer for c.
+    pair = Contrast("z", "a", "y", "b", 1, ())
+    assert list(contrasts(data, [gap, gap], min_shared=1)) == [(gap, pair)]
+    data.known["?nonempty"] = 7
+    data.known["~d"] = 2
+    assert not list(contrasts(data, [gap], min_shared=2))
+    data.known["d"] = 4
+    assert not list(contrasts(data, [gap], min_shared=1))
+    ((_, other),) = contrasts(data, [gap], min_shared=1, extra_conflicts=1)
+    assert other.other_conflicts == ("d",) and other.agreements == 1
+    # If only recipes refute a and b, unknowns on the named spaces
+    # cannot serve as counterexamples.
+    del data.direct["~a"], data.direct["~b"]
+    data.known["~a"] = 8
+    data.known["~b"] = 16
+    assert not list(contrasts(data, [gap], min_shared=0, extra_conflicts=1))
+
+
+def test_contrast_command(data, tmp_path, capsys):
+    path = tmp_path / "snapshot"
+    data.save(path)
+    args = ["contrast", str(path), "--seed", "8", "--draws", "0", "--min-shared", "1"]
+    assert main(args) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["terms"] == ["a", "b", "~c"]
+    assert result["contrast"] == dict(left="z", left_fails="a", right="y", right_fails="b",
+                                      agreements=1, other_conflicts=[])
+    for flag, value in [("--min-shared", "-1"), ("--extra-conflicts", "-1"), ("--count", "0")]:
+        with pytest.raises(SystemExit):
+            main([*args, flag, value])

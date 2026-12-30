@@ -9,7 +9,7 @@ from contextlib import closing
 from dataclasses import asdict, dataclass
 from functools import reduce
 import gc
-from itertools import batched
+from itertools import batched, combinations, islice
 import json
 import math
 from operator import and_
@@ -197,7 +197,7 @@ def weakenings(laws: dict[str, list[str]], width: int) -> Iterator[tuple[tuple[s
                         yield (*rest, new), key
 
 
-def sample(data: Snapshot, *, seed: int, count: int, width: int = 3, require=(),
+def sample(data: Snapshot, *, seed: int, count: int | None, width: int = 3, require=(),
            draws: int = 20000, bias: str = "mixed") -> list[Gap]:
     """Exponential races give weighted sampling without replacement."""
     rng = Random(seed)
@@ -206,7 +206,7 @@ def sample(data: Snapshot, *, seed: int, count: int, width: int = 3, require=(),
     props = sorted(p for p in data.variables if not p.startswith("?") and p not in fixed)
     if not 2 <= width <= len(props) + len(fixed) or len(fixed) > width:
         raise ValueError("invalid width for the given properties")
-    if draws < 0 or count < 1:
+    if draws < 0 or (count is not None and count < 1):
         raise ValueError("expected nonnegative draws and a positive count")
 
     def proposals():
@@ -235,6 +235,79 @@ def sample(data: Snapshot, *, seed: int, count: int, width: int = 3, require=(),
             ranked.append((-math.log1p(-rng.random()) / weight, candidate))
     ranked.sort(key=lambda pair: pair[0])
     return [candidate for _, candidate in ranked[:count]]
+
+
+def _indices(mask: int) -> Iterator[int]:
+    while mask:
+        bit = mask & -mask
+        yield bit.bit_length() - 1
+        mask ^= bit
+
+
+@dataclass(frozen=True)
+class Contrast:
+    """Each named space fails one different sign of the same question."""
+
+    left: str
+    left_fails: str
+    right: str
+    right_fails: str
+    agreements: int
+    other_conflicts: tuple[str, ...]
+
+
+def contrasts(data: Snapshot, gaps: Iterable[Gap], *, min_shared: int = 100,
+              extra_conflicts: int = 0) -> Iterator[tuple[Gap, Contrast]]:
+    """Keep the draw order, using each unordered pair of examples at most once."""
+    if min_shared < 0 or extra_conflicts < 0:
+        raise ValueError("expected nonnegative agreement and conflict limits")
+
+    # Transpose the SAT-closed evidence for named spaces only. A property
+    # with an unknown sign on either side contributes to neither count.
+    n = len(data.names)
+    named = (1 << n) - 1
+    props = sorted(p for p in data.variables if not p.startswith("?"))
+    yes, no = [0] * n, [0] * n
+    for i, p in enumerate(props):
+        for rows, term in ((yes, p), (no, "~" + p)):
+            for j in _indices(named & data.known.get(term, 0)):
+                rows[j] |= 1 << i
+
+    # Index close pairs once. Testing each question separately would
+    # repeatedly enumerate large Cartesian products of deletion witnesses.
+    adjacent = [0] * n
+    for i in range(n):
+        a, b = yes[i], no[i]
+        for j in range(i):
+            different = (a & no[j]) | (b & yes[j])
+            if 2 <= different.bit_count() <= 2 + extra_conflicts:
+                if ((a & yes[j]) | (b & no[j])).bit_count() >= min_shared:
+                    adjacent[i] |= 1 << j
+                    adjacent[j] |= 1 << i
+
+    def find(terms):
+        # Witness the whole deletion directly and refute the missing
+        # sign. Thus two sides already account for exactly two conflicts.
+        faces = [(intersection(data.direct, rest) & data.known.get(opposite(t), 0) & named, t)
+                 for t, rest in deletions(terms)]
+        faces.sort(key=lambda pair: pair[0].bit_count())
+        for (left, p), (right, q) in combinations(faces, 2):
+            for i in _indices(left):
+                if not (hits := right & adjacent[i]):
+                    continue
+                j = next(_indices(hits))
+                adjacent[i] &= ~(1 << j)
+                adjacent[j] &= ~(1 << i)
+                shared = (yes[i] & yes[j]) | (no[i] & no[j])
+                conflicts = (yes[i] & no[j]) | (no[i] & yes[j])
+                skip = {p.removeprefix("~"), q.removeprefix("~")}
+                other = tuple(props[k] for k in _indices(conflicts) if props[k] not in skip)
+                return Contrast(data.names[i], p, data.names[j], q, shared.bit_count(), other)
+        return None
+
+    for question in gaps:
+        if pair := find(question.terms):
+            yield question, pair
 
 
 def check(data: Snapshot, questions: Iterable[tuple[str, ...]], *,
@@ -272,15 +345,19 @@ def main(argv=None) -> int:
     commands = parser.add_subparsers(dest="action", required=True)
     create = commands.add_parser("snapshot", help="freeze the evidence in a JSON file")
     draw = commands.add_parser("draw", help="draw a seeded sample from a snapshot")
+    contrast = commands.add_parser("contrast", help="draw questions with two closely matched near misses")
     verify = commands.add_parser("check", help="check a list and give witnesses for the deletions")
-    for sub in (create, draw, verify):
+    for sub in (create, draw, contrast, verify):
         sub.add_argument("snapshot", type=Path)
-    draw.add_argument("--seed", type=int, required=True)
-    draw.add_argument("--width", type=int, default=3)
-    draw.add_argument("--require", action="append", default=[], metavar="LITERAL")
-    draw.add_argument("--draws", type=int, default=20000, help="random proposals besides weakenings")
-    draw.add_argument("--count", type=int, default=20)
-    draw.add_argument("--bias", choices=("mixed", "proof", "example"), default="mixed")
+    for sub in (draw, contrast):
+        sub.add_argument("--seed", type=int, required=True)
+        sub.add_argument("--width", type=int, default=3)
+        sub.add_argument("--require", action="append", default=[], metavar="LITERAL")
+        sub.add_argument("--draws", type=int, default=20000, help="random proposals besides weakenings")
+        sub.add_argument("--count", type=int, default=20)
+        sub.add_argument("--bias", choices=("mixed", "proof", "example"), default="mixed")
+    contrast.add_argument("--min-shared", type=int, default=100, help="minimum number of agreeing properties")
+    contrast.add_argument("--extra-conflicts", type=int, default=0, help="permitted further disagreements")
     verify.add_argument("questions", type=Path, help="one space-separated assignment per line")
     verify.add_argument("--independent-exclusions", action="store_true",
                         help="also require that forbidding the other assignments leaves each possible")
@@ -290,9 +367,17 @@ def main(argv=None) -> int:
         return 0
     data = Snapshot.read(args.snapshot)
     try:
-        if args.action == "draw":
-            results = sample(data, seed=args.seed, count=args.count, width=args.width, require=args.require,
+        if args.action in ("draw", "contrast"):
+            if args.count < 1:
+                parser.error("expected a positive count")
+            count = None if args.action == "contrast" else args.count
+            results = sample(data, seed=args.seed, count=count, width=args.width, require=args.require,
                              bias=args.bias, draws=args.draws)
+            if args.action == "contrast":
+                pairs = contrasts(data, results, min_shared=args.min_shared, extra_conflicts=args.extra_conflicts)
+                for question, pair in islice(pairs, args.count):
+                    print(json.dumps({**asdict(question), "contrast": asdict(pair)}, ensure_ascii=False))
+                return 0
         else:
             lines = args.questions.read_text(encoding="utf8").splitlines()
             results = check(data, (tuple(line.split()) for line in lines if line.strip()),
