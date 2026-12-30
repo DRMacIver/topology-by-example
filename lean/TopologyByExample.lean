@@ -9995,6 +9995,10 @@ public import TopologyByExample.Theorems.FiniteOpenCircles
 public import TopologyByExample.Theorems.CurveGroups
 public import TopologyByExample.Theorems.HawaiianEarringGroups
 public import TopologyByExample.Spaces.HawaiianWildPoint
+public import TopologyByExample.Spaces.LineBridges.CirclePairs
+public import TopologyByExample.Spaces.LineBridges.Earring
+public import TopologyByExample.Spaces.LineBridges.EarringProfile
+public import TopologyByExample.Spaces.LineBridges.Tour
 public import TopologyByExample.Spaces.MengerWildPoints
 public import TopologyByExample.Theorems.CdhMetrizable
 public import TopologyByExample.Theorems.FibreContraction
