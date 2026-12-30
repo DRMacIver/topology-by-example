@@ -30,7 +30,7 @@ open Function WeakPPoints
 variable {X Y K J : Type} [TopologicalSpace X] [TopologicalSpace Y]
     [TopologicalSpace K] {e : X → K × (J → Bool)} {κ θ : Cardinal.{0}}
 
-/-- Separate two disjoint zero sets on the compact product. -/
+/-- Disjoint closed sets in a compact zero-dimensional space have a clopen separator. -/
 theorem compact_separator [CompactSpace Y] [ZeroDimensionalSpace Y] {A B : Set Y}
     (ha : IsClosed A) (hb : IsClosed B) (hd : Disjoint A B) :
     ∃ U, IsClopen U ∧ A ⊆ U ∧ B ⊆ Uᶜ := by

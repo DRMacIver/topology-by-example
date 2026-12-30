@@ -4740,3 +4740,24 @@
   pages: 299–306
   doi: 10.1090/S0002-9947-1972-0314619-7
   notes: Definition 3.1 and Theorems 3.2 and 3.4 were checked directly.
+
+- id: engelking-1966-cartesian-products
+  kind: reference
+  authors: [Ryszard Engelking]
+  title: On functions defined on Cartesian products
+  year: 1966
+  journal: Fundamenta Mathematicae
+  volume: 59
+  number: 2
+  pages: 221–231
+  doi: 10.4064/fm-59-2-221-231
+  notes: Theorem 1 (p. 224) and Corollary 1 (p. 225) were checked directly. They concern Σ-products.
+
+- id: reznichenko-tkachenko-2025-korovin-orbits
+  kind: reference
+  authors: [Evgenii Reznichenko, Mikhail Tkachenko]
+  title: Regular rigid Korovin orbits
+  year: 2025
+  publisher: arXiv
+  url: https://arxiv.org/abs/2502.00570v1
+  notes: Propositions 2.2 and 3.5 were checked directly.

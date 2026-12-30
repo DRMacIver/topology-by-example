@@ -27,7 +27,7 @@ namespace TopologyByExample.RigidTraces
 variable {I : Type*} {X : I → Type*} [∀ i, TopologicalSpace (X i)]
 
 /-- Each subspace of a sum is naturally a sum of subspaces. -/
-def split_sum (A : Set (Σ i, X i)) : (Σ i, ↥(Sigma.mk i ⁻¹' A)) ≃ₜ A := by
+def splitSum (A : Set (Σ i, X i)) : (Σ i, ↥(Sigma.mk i ⁻¹' A)) ≃ₜ A := by
   let e : (Σ i, ↥(Sigma.mk i ⁻¹' A)) ≃ A :=
     ⟨fun y ↦ ⟨⟨y.1, y.2.val⟩, y.2.property⟩,
       fun y ↦ ⟨y.val.1, y.val.2, y.property⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
@@ -43,7 +43,7 @@ theorem sum_hereditary (h : ∀ i, HereditarilyParacompactSpace (X i)) :
   constructor
   intro A
   have (i : I) : ParacompactSpace ↥(Sigma.mk i ⁻¹' A) := (h i).out _
-  exact (split_sum A).paracompactSpace_iff.mp inferInstance
+  exact (splitSum A).paracompactSpace_iff.mp inferInstance
 
 theorem sum_extremal (h : ∀ i, ExtremallyDisconnected (X i)) :
     ExtremallyDisconnected (Σ i, X i) := by

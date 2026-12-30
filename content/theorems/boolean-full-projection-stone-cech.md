@@ -1,14 +1,21 @@
 ---
-name: Identifying the Stone–Čech compactification by small projections
+name: 'A Boolean product is the Stone–Čech compactification of subspaces with full small projections'
 kind: general
 concerns: {properties: [t2, compact, completely-regular]}
 status: lean
 lean: TopologyByExample.StarUltrafilters.Full.stone_cech
+references:
+  - {source: engelking-1966-cartesian-products, locator: "Corollary 1, p. 225", note: "for Σ-products of compact spaces, credited there to Glicksberg"}
 ---
 ## Statement
 
-Under the [full projection hypothesis](boolean-full-projection-extension.md),
-if $K$ is compact Hausdorff there is a homeomorphism
+Let $K$ be a [compact](../properties/compact.md)
+[Hausdorff](../properties/t2.md) space, $J$ a set and $\kappa$ an infinite
+cardinal with $|K|\le\kappa$. Let $e:X\to K\times 2^J$ induce the topology
+of $X$ and have [full projections up to $\kappa$](boolean-full-projection-extension.md),
+that is, $e(X)$ projects onto $K\times 2^F$ whenever $|F|\le\kappa$. Then there
+is a homeomorphism from the
+[Stone–Čech compactification](../glossary/stone-cech-compactification.md)
 $$
 \beta X\longrightarrow K\times 2^J
 $$

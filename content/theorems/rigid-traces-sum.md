@@ -1,5 +1,5 @@
 ---
-name: 'Rigidity of sums of dense clopen trace refinements'
+name: 'A sum of dense clopen trace refinements is rigid exactly when distinct sets have dense symmetric difference'
 kind: general
 concerns:
   properties: [rigid, extremally-disconnected]

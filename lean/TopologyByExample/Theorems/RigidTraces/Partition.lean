@@ -32,8 +32,10 @@ def tails : Setoid Branch where
 /-- The eventual equality classes. -/
 abbrev Index := Quotient tails
 
+/-- The eventual equality class of a branch. -/
 def label (x : Branch) : Index := Quotient.mk tails x
 
+/-- The branches in one eventual equality class. -/
 def fibre (i : Index) : Set Branch := {x | label x = i}
 
 theorem out_mem (i : Index) : i.out ∈ fibre i := Quotient.out_eq _

@@ -1140,6 +1140,12 @@ by category, and `Choquet` the strongly Choquet subspaces of nodec spaces.
 `Perfect`, `Normal` and `Patches` treat Borel sets, normal subspaces and open
 pieces of the refinement of all of Baire space, which
 `Spaces/RigidTraces/Full` presents as a space.
+`Partition` splits Baire space into continuum many countable dense classes
+and `Countable` refines each. `Transport` compares open pieces of sums,
+`Overlap` characterises common open pieces by symmetric differences and
+`Swap` characterises rigid sums. `Sums` passes local properties to
+topological sums. `Spaces/RigidTraces/Total` treats the sum of all the
+classes and proves that sums of countable T₁ spaces are σ-closed-discrete.
 
 ### Clopen refinements of Sierpiński sets under CH
 
@@ -1205,6 +1211,11 @@ ultrafilter on each infinite set. `Bounds`, `Columns` and `Windows` build
 the coordinates, and `Points`, `Evaluation` and `Separation` the space.
 `Projection`, `Cellularity`, `Dense`, `Disjoint` and `Criterion` prove the
 star-compactness criterion. `Restriction` and `Star` apply it.
+`Cylinders`, `Support` and `Dependence` show that maps on dense subspaces of
+K × 2^J depend on few coordinates. `Extension` extends them when small
+projections are full, `Compactification` identifies the Stone–Čech
+compactification, and `ZeroSets` and `Reflection` treat strong
+zero-dimensionality.
 `Spaces/StarUltrafilters/Example` takes the one-point compactification of a
 discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
 
@@ -4493,6 +4504,15 @@ each open set containing a fibre contains a whole pseudometric ball around it.
 defines a function of a radius with a prescribed value on each of a sequence of
 shrinking closed annuli, using a given path across each gap between them. It is
 continuous at every radius larger than some inner radius.
+
+### A free Souslin tree from diamond
+
+`Theorems/ProjectiveFree` builds a tree of integer sequences in which every
+set of pairs of nodes reflects. `Recursion` is a well-founded recursion with
+a local condition, `Rows` defines nodes and the tree, `Stage` and `Limit`
+carry out successor and limit levels, and `Diamond` proves existence. The
+proof is by Deklan Webster. Its declarations keep the namespace
+`OpenProblems.Resolved`, where they were first proved.
 
 ### Simultaneous diamond guesses
 
