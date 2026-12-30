@@ -5,14 +5,17 @@ concerns:
   properties: [compact, t2]
 status: lean
 lean: TopologyByExample.PlanarLipschitz.idempotent_finite_sums
+references:
+  - {source: fernandez-breton-ultrafilters-ramsey, locator: "Lemma 15", note: "the Ellis–Numakura lemma, with the minimal subsemigroup argument"}
 ---
 ## Statement
 
 For a sequence $a=(a_j)_{j\ge0}$ of positive integers write
 $\operatorname{FS}(a)$ for the sums $\sum_{j\in J} a_j$ over
 nonempty finite sets of indices $J$.
-There is a free ultrafilter $p$ on $\mathbb N$ containing
-$\operatorname{FS}(a)$ such that $p+p=p$, where
+There is a free ultrafilter $p$ on $\mathbb N$, that is, one
+containing no finite set, which contains $\operatorname{FS}(a)$ and
+is *idempotent*, meaning $p+p=p$, where
 $$
 B\in p+q
 \quad\Longleftrightarrow\quad

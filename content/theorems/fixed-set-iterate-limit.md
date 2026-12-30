@@ -20,8 +20,7 @@ $$
 g\in\bigcap_{N\ge0}
  \overline{\{f^{n+1}:n\in S,\ n\ge N\}}
 $$
-for the topology of pointwise convergence. No continuity of $g$
-is asserted.
+for the topology of pointwise convergence.
 
 ## Proof
 
@@ -45,3 +44,7 @@ is fixed by $P$ and $g$. Conversely, $Pg=PfP=fP^2=g$.
 If $g(x)=x$ then $P(x)=Pg(x)=x$ and $f(x)=g(x)=x$.
 The commutation property follows from that of $P$.
 $\blacksquare$
+
+The map $g$ can be discontinuous. For $f(x)=x^2$ on $[0,1]$ the
+iterates converge pointwise to the function equal to $1$ at $1$ and
+to $0$ elsewhere, so this function is the only possible $g$.

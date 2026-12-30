@@ -15,8 +15,7 @@ such that for each $i$ and each pair $x,y\in K$,
 $$
 \limsup_{n\to\infty}|f_i^n(x)-f_i^n(y)|\le |x-y|.
 $$
-Then there is a common fixed point. The bound need not be
-uniform in $i,x,y$.
+Then there is a common fixed point.
 
 ## Proof
 

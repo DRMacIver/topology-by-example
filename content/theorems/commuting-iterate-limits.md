@@ -17,7 +17,8 @@ $$
 \limsup_{\substack{n\to\infty\\ n\in S_i}}
  d(f_i^{n+1}(x),f_i^{n+1}(y))\le d(x,y).
 $$
-Then there are commuting nonexpansive maps $g_i:X\to X$ such that
+Then there are commuting maps $g_i:X\to X$ that are *nonexpansive*,
+meaning $d(g_i(x),g_i(y))\le d(x,y)$ for all $x,y$, such that
 $g_i$ and $f_i$ have precisely the same fixed points for each $i$.
 
 ## Proof

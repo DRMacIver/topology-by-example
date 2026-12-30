@@ -9,7 +9,8 @@ lean: TopologyByExample.BaireWeakLindelof.countable_of_union
 
 In a [weakly Lindelöf](../properties/weakly-lindelof.md)
 [Baire](../properties/baire.md) space, every disjoint family of
-nonempty open sets with $F_\sigma$ union is countable.
+nonempty open sets with $F_\sigma$ union is countable. An
+*$F_\sigma$ set* is a union of countably many closed sets.
 
 ## Proof
 

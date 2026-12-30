@@ -4667,3 +4667,12 @@
   publisher: arXiv
   url: https://arxiv.org/abs/1301.1197
   notes: Proposition 1.36 was checked in arXiv version 1.
+
+- id: fernandez-breton-ultrafilters-ramsey
+  kind: reference
+  authors: [David J. Fernández-Bretón]
+  title: Using Ultrafilters to Prove Ramsey-type Theorems
+  year: 2022
+  publisher: arXiv
+  url: https://arxiv.org/abs/1711.01304
+  notes: Lemma numbers are those of arXiv version 5.
