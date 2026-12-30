@@ -115,7 +115,7 @@
 - id: continua
   name: Plane continua and related spaces
   spaces: [fixed-point-pseudocircle, comb-space, topologists-sine-curve, closed-topologists-sine-curve,
-           extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
+           extended-topologists-sine-curve, square-with-flaps, warsaw-circle, infinite-broom, closed-infinite-broom,
            hawaiian-earring, wazewski-universal-dendrite, two-rigid-dendrites, three-rigid-dendrites,
            two-open-rigid-dendrites, three-open-rigid-dendrites, pseudo-arc, arcless-hereditarily-decomposable-continuum,
            bucket-handle, dyadic-solenoid, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,

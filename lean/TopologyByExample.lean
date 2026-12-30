@@ -4351,6 +4351,9 @@ public import TopologyByExample.Spaces.SmallDenseCubeValues
 public import TopologyByExample.Spaces.SorgenfreyCountableType
 public import TopologyByExample.Spaces.SplitArensFort
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
+public import TopologyByExample.Spaces.SquareFlaps
+public import TopologyByExample.Spaces.SquareFlapsCuts
+public import TopologyByExample.Spaces.SquareFlapsProfile
 public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.SuccessorEdgePlank
