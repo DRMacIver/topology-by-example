@@ -61,12 +61,12 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.TinyTeX
-          key: tinytex-v2026.12-${{ runner.os }}-${{ runner.arch }}-35pkgs
+          key: tinytex-v2026.12-${{ runner.os }}-${{ runner.arch }}-36pkgs
 
       - name: Install TinyTeX and required LaTeX packages
         env:
           TINYTEX_PACKAGES: >-
-            aliascnt amscls amsfonts amsmath bibtex booktabs carlisle cleveref ec enumitem environ
+            aliascnt amscls amsfonts amsmath bibtex booktabs carlisle changepage cleveref ec enumitem environ
             etoolbox figureversions fontaxes geometry hyperref lm mathtools memoir microtype newpx
             newtx oberdiek pdfcol pgf pxfonts tcolorbox tex-gyre tikzfill trimspaces txfonts xcolor
             xkeyval xpatch xstring
