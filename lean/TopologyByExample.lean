@@ -4193,6 +4193,14 @@ public import TopologyByExample.Spaces.BrianStackValues
 public import TopologyByExample.Spaces.CHBouquetValues
 public import TopologyByExample.Spaces.CWStarNeighbourhoods
 public import TopologyByExample.Spaces.CantorTailFibres
+public import TopologyByExample.Spaces.OrderedCantorPairs
+public import TopologyByExample.Spaces.OrderedCantorPairs.Blocks
+public import TopologyByExample.Spaces.OrderedCantorPairs.Density
+public import TopologyByExample.Spaces.OrderedCantorPairs.Lifts
+public import TopologyByExample.Spaces.OrderedCantorPairs.Model
+public import TopologyByExample.Spaces.OrderedCantorPairs.Motion
+public import TopologyByExample.Spaces.OrderedCantorPairs.Orbits
+public import TopologyByExample.Spaces.OrderedCantorPairs.Patch
 public import TopologyByExample.Spaces.CantorTraceCountability
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.CantorTraceRemainder
