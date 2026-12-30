@@ -1,0 +1,35 @@
+---
+name: 'Compact-open composition over a compactly generated parameter space'
+kind: general
+concerns:
+  properties: [k2-space, compact-open-homeo-group]
+status: lean
+lean: TopologyByExample.BranchHedgehog.composition_families
+---
+## Statement
+
+Suppose $P$ is [compactly generated](../properties/k2-space.md).
+For any spaces $X,Y,Z$ let $p\mapsto f_p$ and $p\mapsto g_p$
+be continuous maps from $P$ to $C(X,Y)$ and $C(Y,Z)$,
+respectively. Then $p\mapsto g_p\circ f_p$ is continuous
+as a map to $C(X,Z)$. All three function spaces carry the
+compact-open topology.
+
+## Proof
+
+By compact generation it suffices to check continuity after
+precomposition with any continuous map from a compact Hausdorff space.
+So we may assume $P$ itself is compact Hausdorff.
+
+Fix $p\in P$, a compact set $K\subseteq X$ and an open set
+$U\subseteq Z$ with $g_p[f_p[K]]\subseteq U$. The condition
+$f_q[K]\subseteq g_p^{-1}(U)$ holds on an open neighbourhood
+of $p$. Take a compact neighbourhood $A$ of $p$ inside it.
+By the [compact union of images theorem](compact-open-family-images.md),
+$$
+L=\bigcup_{q\in A} f_q[K]
+$$
+is a compact subset of $g_p^{-1}(U)$. Thus $g_q[L]\subseteq U$
+on a neighbourhood of $p$. Intersecting with $A$ gives a
+neighbourhood on which $g_q[f_q[K]]\subseteq U$, as required.
+$\blacksquare$
