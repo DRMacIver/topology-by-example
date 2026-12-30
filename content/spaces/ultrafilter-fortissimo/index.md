@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.UltrafilterFortissimo.Space ℝ
-  module: TopologyByExample.Spaces.UltrafilterFortissimo
+  module: TopologyByExample.Spaces.FortissimoExtensionDiscrete
 forms:
   subject: the ultrafilter closed extension of the Fortissimo space
 ---
@@ -37,3 +37,9 @@ Playing first at the point $p$ of $F$ gives a
 In the finite-choice games on [$k$-covers](results/two-covers.md) and
 [$\omega$-covers](results/finite-targets.md) the second player cannot win by
 using only the last two covers.
+
+The ordinary points of $F$ form an uncountable discrete subspace, so the space
+does not have [countable spread](countable-spread.md). Nor does it have
+[countable tightness](countable-tightness.md). It is nevertheless
+[σ-discrete](sigma-discrete.md), [subparacompact](subparacompact.md) and
+[countably metacompact](countably-metacompact.md).

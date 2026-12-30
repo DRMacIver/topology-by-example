@@ -1,5 +1,5 @@
 ---
-name: A $G_\delta$ point from a maximal countable support
+name: 'Compact spaces that inject into a $\Sigma$-product have a $G_\delta$ point'
 kind: general
 concerns: {properties: [compact, corson-compact, gdelta-points, t1]}
 status: lean
@@ -12,8 +12,7 @@ admits a continuous injection into $\prod_{i\in I}Y_i$, where each $Y_i$ is
 [$T_1$](../properties/t1.md) with
 [$G_\delta$ points](../properties/gdelta-points.md). Fix a base point
 $b_i$ in each factor. If every image point differs from $b$ in at most
-countably many coordinates, then $K$ has a $G_\delta$ point. In particular
-this holds for nonempty [Corson compacta](../properties/corson-compact.md).
+countably many coordinates, then $K$ has a $G_\delta$ point.
 
 ## Proof
 
@@ -26,3 +25,7 @@ intersection by compactness. Zorn's lemma gives a maximal point $x$.
 Its upper set is the singleton $\{x\}$. It is an intersection of the sets
 $\{y:y_i=x_i\}$ over the countable support of $x$. Each of these is a
 $G_\delta$ by continuity, proving the claim. $\blacksquare$
+
+A [Corson compact](../properties/corson-compact.md) space embeds in such a
+subspace of a power of $\mathbb R$, with base point $0$. So every nonempty
+Corson compact space has a $G_\delta$ point.

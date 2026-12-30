@@ -1,5 +1,5 @@
 ---
-name: Points of countable character in subspaces of W-groups
+name: 'Points of countable character meet every nonempty $G_\delta$ set in subspaces of W-groups of pointwise countable type'
 kind: general
 concerns: {properties: [pointwise-countable-type, embeds-in-w-group, first-countable, gdelta-points]}
 status: lean

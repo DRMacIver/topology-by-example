@@ -1,18 +1,18 @@
 ---
-name: 'Near constancy in an F-space with a countable local base modulo countable sets'
+name: 'Continuous functions on an F-space are nearly constant at a point with a countable local base modulo countable sets'
 kind: general
 concerns:
   properties: [f-space, countable-sets-closed, first-countable]
 status: lean
-lean: TopologyByExample.FSpaceDeletion.near_constant
+lean: TopologyByExample.FSpaceDeletion.near_constant_and_constant
 ---
 ## Statement
 
 Suppose $x$ in an [F-space](../properties/f-space.md) $X$ has
 neighbourhoods $B_n$ for $n\in\mathbb N$ such that for each
 neighbourhood $U$ of $x$ some $B_n\setminus U$ is countable.
-Then each continuous $f:X\to\mathbb R$ is constant on a neighbourhood
-of $x$ up to countably many exceptions. If
+Let $f:X\to\mathbb R$ be continuous. Then $x$ has a neighbourhood in
+which $f$ takes the value $f(x)$ at all but countably many points. If
 [all countable sets are closed](../properties/countable-sets-closed.md),
 $f$ is constant on a neighbourhood of $x$.
 

@@ -1,5 +1,5 @@
 ---
-name: Small diagonals and first countability in subspaces of W-groups
+name: Subspaces of W-groups with pointwise countable type and a small diagonal are first countable
 kind: implication
 hypotheses: [embeds-in-w-group, pointwise-countable-type, small-diagonal]
 conclusion: first-countable

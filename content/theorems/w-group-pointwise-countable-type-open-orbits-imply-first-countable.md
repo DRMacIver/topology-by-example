@@ -1,7 +1,7 @@
 ---
-name: Open orbits and first countability in subspaces of W-groups
+name: Subspaces of W-groups with pointwise countable type and open orbits are first countable
 kind: implication
-hypotheses: [embeds-in-w-group, pointwise-countable-type, open-orbits]
+hypotheses: [embeds-in-w-group, open-orbits, pointwise-countable-type]
 conclusion: first-countable
 status: lean
 lean: TopologyByExample.Independence.wgroup_firstCountable_orbits
@@ -16,6 +16,6 @@ with [open homeomorphism orbits](../properties/open-orbits.md) that
 ## Proof
 
 Each orbit is nonempty and open, so
-[contains a point of countable character](w-group-pointwise-countable-type-countable-character.md).
+[contains a point with a countable local base](w-group-pointwise-countable-type-countable-character.md).
 A homeomorphism takes its countable local base to one at any other point
 of that orbit. $\blacksquare$

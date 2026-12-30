@@ -6660,6 +6660,15 @@ sequences in its complement and study self-maps of connected spaces.
   Rothberger game in ultrafilter attachments with a countable core.
   `Spaces/UltrafilterFortissimo` applies this to a Fortissimo space and shows that the
   last two covers do not suffice for a win on finite or compact targets.
+  `Spaces/FortissimoExtensionCover` and `Spaces/FortissimoExtensionDiscrete` cover that
+  space by countably many closed pieces and by countably many discrete ones.
+- `Theorems/FSpaceDeletion` shows that continuous real functions on an F-space are
+  constant up to countably many exceptions near a point with a countable local base
+  modulo countable sets.
+- `Theorems/Independence/SparsePoint` finds a Gδ point in a compact space that injects
+  into a Σ-product. `GroupPoints`, `GroupOrbits` and `GroupUnit` in the same directory
+  use it to get points of countable character, first countability and H-space structures
+  in subspaces of W-groups.
 - `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere

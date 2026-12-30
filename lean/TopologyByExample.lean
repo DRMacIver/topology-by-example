@@ -4628,6 +4628,9 @@ public import TopologyByExample.Theorems.Independence.DiscreteTrace
 public import TopologyByExample.Theorems.Independence.EscapingTags
 public import TopologyByExample.Theorems.Independence.FreeSequence
 public import TopologyByExample.Theorems.Independence.FreeSets
+public import TopologyByExample.Theorems.Independence.GroupOrbits
+public import TopologyByExample.Theorems.Independence.GroupPoints
+public import TopologyByExample.Theorems.Independence.GroupUnit
 public import TopologyByExample.Theorems.Independence.Hull
 public import TopologyByExample.Theorems.Independence.Images
 public import TopologyByExample.Theorems.Independence.InseparableSequence
@@ -4642,6 +4645,7 @@ public import TopologyByExample.Theorems.Independence.Punctured
 public import TopologyByExample.Theorems.Independence.PuncturedTopology
 public import TopologyByExample.Theorems.Independence.RadialMartin
 public import TopologyByExample.Theorems.Independence.RegularRows
+public import TopologyByExample.Theorems.Independence.SparsePoint
 public import TopologyByExample.Theorems.Independence.TagSelections
 public import TopologyByExample.Theorems.Independence.TaggedIndependence
 public import TopologyByExample.Theorems.Independence.ThinTrace
@@ -8269,6 +8273,8 @@ public import TopologyByExample.Theorems.CoverMore
 public import TopologyByExample.Theorems.CoverMorePara
 public import TopologyByExample.Theorems.CoverPairs
 public import TopologyByExample.Theorems.CozeroComplements
+public import TopologyByExample.Theorems.FSpaceDeletion.Bands
+public import TopologyByExample.Theorems.FSpaceDeletion.Local
 public import TopologyByExample.Theorems.CozeroMore
 public import TopologyByExample.Theorems.CpCompact
 public import TopologyByExample.Theorems.CpCompactScattered

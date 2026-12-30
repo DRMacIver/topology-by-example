@@ -1,7 +1,7 @@
 ---
-name: H-spaces from zero-dimensional subspaces of W-groups
+name: Zero-dimensional subspaces of W-groups with pointwise countable type are H-spaces
 kind: implication
-hypotheses: [embeds-in-w-group, pointwise-countable-type, zero-dimensional]
+hypotheses: [zero-dimensional, embeds-in-w-group, pointwise-countable-type]
 conditions: [nonempty]
 conclusion: h-space
 status: lean
@@ -17,6 +17,6 @@ that [embeds in a W-group](../properties/embeds-in-w-group.md) admits an
 ## Proof
 
 Taking the whole space as a nonempty $G_\delta$ gives a
-[point of countable character](w-group-pointwise-countable-type-countable-character.md).
+[point with a countable local base](w-group-pointwise-countable-type-countable-character.md).
 In a zero-dimensional space
 [one such point suffices](zero-dimensional-point-countable-character-h-space.md). $\blacksquare$

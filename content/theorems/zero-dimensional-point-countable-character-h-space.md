@@ -1,5 +1,5 @@
 ---
-name: An H-space unit from a point of countable character
+name: Zero-dimensional spaces with a countable local base at one point are H-spaces
 kind: general
 concerns: {properties: [zero-dimensional, h-space, first-countable]}
 status: lean
@@ -7,8 +7,8 @@ lean: TopologyByExample.Independence.countable_character_unit
 ---
 ## Statement
 
-A [zero-dimensional](../properties/zero-dimensional.md) space with
-at least one point of countable character admits an
+A [zero-dimensional](../properties/zero-dimensional.md) space in which
+at least one point has a countable local base admits an
 [H-space structure](../properties/h-space.md).
 
 ## Proof

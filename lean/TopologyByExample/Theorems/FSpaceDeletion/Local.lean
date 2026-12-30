@@ -81,6 +81,13 @@ theorem constant [CountableSetsClosed X] (hx : BasisAt x) {f : X → ℝ} (hf : 
   exact mem_of_superset (inter_mem hu (ho.mem_nhds hx')) fun _ h ↦
     by_contra fun hn ↦ h.2 ⟨h.1, hn⟩
 
+/-- A continuous real function is constant near such a point up to countably many
+exceptions, and without exceptions if all countable sets are closed. -/
+theorem near_constant_and_constant (hx : BasisAt x) {f : X → ℝ} (hf : Continuous f) :
+    (∃ U ∈ 𝓝 x, (U \ f ⁻¹' {f x}).Countable) ∧
+      (CountableSetsClosed X → f ⁻¹' {f x} ∈ 𝓝 x) :=
+  ⟨near_constant hx hf, fun _ ↦ constant hx hf⟩
+
 /-- A countable fibre of a continuous real function isolates the
 point if countable sets are closed. -/
 theorem isolated [CountableSetsClosed X] (hx : BasisAt x) {f : X → ℝ} (hf : Continuous f)
