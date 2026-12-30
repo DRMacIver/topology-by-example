@@ -9013,6 +9013,7 @@ public import TopologyByExample.Theorems.PolishTreesPatches
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.HalfLineBridges.MotionsLaw
+public import TopologyByExample.Theorems.LineBridges.Extension
 public import TopologyByExample.Theorems.PrefixEscape
 public import TopologyByExample.Theorems.PrefixLayers.Clopen
 public import TopologyByExample.Theorems.PrefixLayers.Complete

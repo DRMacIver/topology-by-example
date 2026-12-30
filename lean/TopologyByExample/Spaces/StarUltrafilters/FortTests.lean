@@ -25,6 +25,7 @@ noncomputable section
 
 open Function
 
+/-- The isolated point of the Fort space with the given label. -/
 def label (j : Labels) : Target := j
 
 theorem label_open (j) : IsOpen ({label j} : Set Target) := by

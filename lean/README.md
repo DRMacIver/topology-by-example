@@ -1241,6 +1241,22 @@ discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
 zero-dimensionality and the size of its nonempty Gδ sets. `ExamplePartition`
 gives the partition, `FortCover` weak Lindelöfness, and `LargeFort` the bounds
 on size and density and a nonempty Gδ set with empty interior.
+`CozeroImages` and `CozeroProjection` in `Theorems/StarUltrafilters` project
+cozero sets along compact factors and under full small projections. `FortTests`
+and `FortCozero` in `Spaces/StarUltrafilters` use them to refute cozero
+complementation, and refute the F-space property through the open projection.
+
+### Rows of bridges between real charts
+
+`Theorems/LineBridges` joins consecutive marked points of a Hausdorff space by
+new points whose neighbourhoods use one half of each real chart. `Rows` and
+`Topology` build the space, and `Window`, `Charts` and `Remainder` give interval
+charts at the new points, second countability and the closed discrete
+complement. `Edges`, `Graph`, `Start` and `Walk` recover the rows from the pairs
+of points without disjoint neighbourhoods. `Constant` shows that a dense row
+makes every map to a Hausdorff space constant, `Rigid` bounds the homeomorphism
+group by the set of rows, and `Extension` gives rigid strongly connected
+extensions.
 
 ### Mapping tori with cofinite height
 

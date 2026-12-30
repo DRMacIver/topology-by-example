@@ -1,8 +1,8 @@
 ---
-name: 'Bounding the homeomorphism group by the number of rows'
+name: 'With a dense row of bridges the homeomorphism group injects into the set of rows'
 kind: general
 concerns:
-  properties: [countable-homeomorphism-group, nontrivial-point-stabilizers]
+  properties: [countable-homeomorphism-group]
 status: lean
 lean: TopologyByExample.LineBridges.Rows.injects
 ---
@@ -14,9 +14,13 @@ enlarged space injects into $I$.
 
 ## Proof
 
-A homeomorphism sends the first mark of a fixed dense row to
-the first mark of some row $j\in I$, by the
-[graph of inseparable pairs](line-bridges-trivial-stabilizer.md).
-Send the homeomorphism to $j$. If two homeomorphisms give
-the same $j$, following the first by the inverse of the second
-fixes the original mark, so is the identity. $\blacksquare$
+Join two distinct points by an edge if they have no disjoint
+neighbourhoods. The edges form the rays
+$p_{i0},b_{i0},p_{i1},b_{i1},\ldots$ for $i\in I$, so the first
+marks are exactly the points with a single neighbour. A
+homeomorphism therefore sends the first mark of a fixed dense
+row to the first mark of some row $j\in I$. Send the
+homeomorphism to $j$. If two homeomorphisms give the same $j$,
+following the first by the inverse of the second fixes the
+original mark, so it is
+[the identity](line-bridges-trivial-stabilizer.md). $\blacksquare$

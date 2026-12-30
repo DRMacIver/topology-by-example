@@ -62,6 +62,7 @@ theorem preserves (e : D.Space ≃ₜ D.Space) (y : Y) :
   have hf := (D.walk e.symm hj n).2
   exact (D.apart y (j, n) ((e.symm_apply_eq.mpr he.symm).symm.trans hf)).elim
 
+/-- The map induced on the old space by a homeomorphism of the enlarged space. -/
 def restrict (e : D.Space ≃ₜ D.Space) (y : Y) := (D.preserves e y).choose
 
 theorem restriction (e : D.Space ≃ₜ D.Space) (y : Y) :

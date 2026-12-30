@@ -1,5 +1,5 @@
 ---
-name: 'A rigid strongly connected extension by countably many bridges'
+name: 'Hausdorff spaces with a dense sequence of real charts have rigid strongly connected extensions'
 kind: general
 concerns:
   properties: [rigid, strongly-connected, locally-hausdorff, second-countable]
@@ -8,21 +8,22 @@ lean: TopologyByExample.LineBridges.extension
 ---
 ## Statement
 
-Let $Y$ be Hausdorff with a sequence of open embeddings
+Let $Y$ be [Hausdorff](../properties/t2.md) with a sequence of open embeddings
 $a_n\colon\mathbb R\to Y$ such that the points $a_n(0)$ are
 distinct and dense in $Y$. Then $Y$ embeds as an open dense
 subspace of a [rigid](../properties/rigid.md),
 [strongly connected](../properties/strongly-connected.md),
 [locally Hausdorff](../properties/locally-hausdorff.md) space $X$.
 
-The complement is countable, closed and discrete. Every point
-there has a real chart. If $Y$ is
+The complement is countable, closed and discrete. Each of its
+points has an open neighbourhood in $X$ homeomorphic to an open
+subset of $\mathbb R$. If $Y$ is
 [second countable](../properties/second-countable.md), so is $X$.
 
 ## Proof
 
 Add [one row of bridges](line-bridges-constant.md) along this
-sequence. That result gives strong connectedness, and the
+sequence. Every continuous real function is then constant, and the
 [bound by the number of rows](line-bridges-group-bound.md)
 gives rigidity.
 

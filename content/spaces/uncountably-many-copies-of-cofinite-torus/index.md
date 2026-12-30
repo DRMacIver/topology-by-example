@@ -16,7 +16,7 @@ declare each copy open.
 
 ## Description
 
-The sum is $T_1$, [paracompact](../../theorems/product-with-discrete-first-factor-paracompact.md)
+The sum is [$T_1$](../../theorems/product-t1.md), [paracompact](../../theorems/product-with-discrete-first-factor-paracompact.md)
 and [nowhere locally compact](../../theorems/product-nowhere-locally-compact-clauses.md).
 It is [first countable](../../theorems/product-first-countable.md)
 and therefore has [countable strong fan tightness](../../theorems/first-countable-implies-countable-strong-fan-tightness.md).
@@ -29,6 +29,7 @@ and hence the [zero-set F-space property](../../theorems/basically-disconnected-
 
 The singleton cover of $D$ has no countable subcover, so the
 [projection onto $D$](../../theorems/product-lindelof-first-factor.md)
-rules out Lindelöfness. Even the fixed $\omega$-cover by finite
-unions of copies defeats all countable selections. Thus the sum
-fails the [$\omega$-Menger property](../../theorems/omega-menger-implies-menger.md).
+rules out Lindelöfness. The finite unions of copies form an
+[$\omega$-cover](../../glossary/selection-principles-and-covers.md), and
+countably many of them meet only countably many copies. Thus the sum
+fails the [$\omega$-Menger property](../../properties/omega-menger.md).

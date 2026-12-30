@@ -27,6 +27,7 @@ namespace Rows
 
 variable {Y I : Type} [TopologicalSpace Y] (D : Rows Y I)
 
+/-- The topology with the prescribed neighbourhood filters. -/
 instance : TopologicalSpace D.Space := TopologicalSpace.mkOfNhds D.prescription
 
 theorem nhds_eq (x : D.Space) : 𝓝 x = D.prescription x := by

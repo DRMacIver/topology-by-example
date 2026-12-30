@@ -5,10 +5,13 @@ lean: TopologyByExample.StarUltrafilters.not_f
 ---
 ## Proof
 
-The projection onto $K$ is continuous, open and onto. If $X$ were
-an F-space, so would $K$ be. Indeed the inverse image of a closure
-under this projection is the closure of the inverse image, and
-inverse images of cozero sets are cozero.
+The map $q\mapsto\lim_q g$ into $K\times 2^J$ has
+[full projections up to $\lambda$](../../theorems/boolean-full-projection-extension.md).
+Its first coordinate is therefore a continuous surjection $X\to K$,
+and it is [open](../../theorems/open-projection-full-cube.md). Open
+continuous surjections
+[preserve the F-space property](../../theorems/open-strongly-connected-fibres-cozero-closures.md),
+so if $X$ were an F-space, $K$ would be one too.
 
 Take two disjoint countably infinite sets of isolated points of
 $K$. Both are cozero as countable unions of clopen singletons.

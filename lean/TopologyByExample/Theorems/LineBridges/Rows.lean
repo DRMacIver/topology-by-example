@@ -26,8 +26,11 @@ namespace TopologyByExample.LineBridges
 
 /-- One real chart for each marked point. The marks are all different. -/
 structure Rows (Y I : Type) [TopologicalSpace Y] where
+  /-- The real chart at each place of each row. -/
   chart : I × ℕ → ℝ → Y
+  /-- Every chart is an open embedding. -/
   opened : ∀ b, IsOpenEmbedding (chart b)
+  /-- The centres of the charts are distinct. -/
   distinct : Injective (fun b ↦ chart b 0)
 
 variable {Y I : Type} [TopologicalSpace Y]
@@ -48,12 +51,16 @@ variable (D : Rows Y I)
 /-- The underlying set after adding one bridge for each pair of consecutive marks. -/
 def Space (_D : Rows Y I) := Y ⊕ (I × ℕ)
 
+/-- The marked point at the centre of a chart. -/
 def mark (b : I × ℕ) : Y := D.chart b 0
 
+/-- The inclusion of the old space. -/
 def base (x : Y) : D.Space := Sum.inl x
 
+/-- The bridge from a mark to the next mark of its row. -/
 def joint (b : I × ℕ) : D.Space := Sum.inr b
 
+/-- A marked point, seen in the enlarged space. -/
 def point (b : I × ℕ) := D.base (D.mark b)
 
 theorem apart (x : Y) (b : I × ℕ) : D.base x ≠ D.joint b := by

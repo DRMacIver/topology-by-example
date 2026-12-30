@@ -44,6 +44,7 @@ theorem chart_at (b : I × ℕ) : LocalModels.At (D.joint b) ℝ := by
   have ht : LocalModels.At (D.cross b 0) ℝ := hz.push (D.window_open b hi)
   rw [D.cross_zero] at ht
   exact ht
+
 /-- An old chart persists. Each new point has an interval chart. -/
 theorem line [LocalModels.Charts Y ℝ] : LocalModels.Charts D.Space ℝ := by
   constructor

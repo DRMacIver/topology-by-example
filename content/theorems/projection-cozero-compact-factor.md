@@ -7,8 +7,10 @@ lean: TopologyByExample.StarUltrafilters.project_cozero
 ---
 ## Statement
 
-If $Y$ is a nonempty compact space, the first projection of a
-cozero set in $K\times Y$ is cozero in $K$.
+Let $K$ be a topological space and $Y$ a nonempty
+[compact](../properties/compact.md) space. The projection to $K$ of a
+[cozero set](../glossary/zero-and-cozero-sets.md) in $K\times Y$ is a
+cozero set in $K$.
 
 ## Proof
 

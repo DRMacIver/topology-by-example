@@ -7,10 +7,14 @@ lean: TopologyByExample.StarUltrafilters.Full.complemented
 ---
 ## Statement
 
-Suppose $e:X\to K\times 2^J$ induces the topology of $X$, where
-$K$ is compact Hausdorff, and $\lambda\ge |K|$ is infinite. If
-$e$ realizes all prescriptions on $K$ and at most $\lambda$ bits
-and $X$ is cozero complemented, then $K$ is cozero complemented.
+Let $K$ be a [compact](../properties/compact.md)
+[Hausdorff](../properties/t2.md) space, $J$ a set, $2=\{0,1\}$ the
+discrete space and $\lambda$ an infinite cardinal with $|K|\le\lambda$.
+Let $e:X\to K\times 2^J$ induce the topology of $X$ and have
+[full projections up to $\lambda$](boolean-full-projection-extension.md),
+that is, $e(X)$ projects onto $K\times 2^F$ whenever $|F|\le\lambda$.
+If $X$ is [cozero complemented](../properties/cozero-complemented.md),
+then so is $K$.
 
 ## Proof
 

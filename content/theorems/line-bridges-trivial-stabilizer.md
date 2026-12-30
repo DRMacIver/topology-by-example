@@ -1,5 +1,5 @@
 ---
-name: 'The first mark of a dense row determines a homeomorphism'
+name: 'A homeomorphism fixing the first mark of a dense row of bridges is the identity'
 kind: general
 concerns:
   properties: [nontrivial-point-stabilizers, rigid]
@@ -9,8 +9,8 @@ lean: TopologyByExample.LineBridges.Rows.determines
 ## Statement
 
 In the [construction by rows of bridges](line-bridges-constant.md),
-any homeomorphism fixing the first mark of a dense row is the
-identity.
+any homeomorphism of the enlarged space fixing the first mark
+$p_{i0}$ of a dense row is the identity.
 
 ## Proof
 
