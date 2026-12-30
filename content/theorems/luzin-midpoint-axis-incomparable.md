@@ -20,9 +20,10 @@ the maps
 $$
 p_t\longmapsto p_{\max(a,\min(b,t))},\qquad -1\le a\le b\le 1.
 $$
-Thus every self-map is a retraction onto a closed interval of
+Thus every continuous self-map is a retraction onto a closed interval of
 positions, allowing a singleton. In particular each space is
-[rigid](../properties/rigid.md).
+[rigid](../properties/rigid.md). Each also has the
+[fixed-point property](../properties/fixed-point-property.md).
 
 ## Proof
 

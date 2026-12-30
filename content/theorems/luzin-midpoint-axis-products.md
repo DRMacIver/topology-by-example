@@ -4,13 +4,18 @@ kind: general
 concerns:
   properties: [connected, punctiform, rigid, fixed-point-property]
 status: lean
-lean: TopologyByExample.LuzinResolution.Axis.Products.classification
+lean: TopologyByExample.LuzinResolution.Axis.Products.classification_properties
 ---
 ## Statement
 
-Take a family of [selected axes](luzin-midpoint-axis-family.md)
-with the stated test property. Form the product $P_S$ of the axes
-with indices in any set $S$, using each at most once.
+Let $L\subseteq(-1,1)$ satisfy the [Luzin condition](luzin-resolution-sites.md)
+and meet every nonempty open subinterval uncountably. Let $E_i\subseteq L$,
+for $i\subseteq\mathbb R$, be such that for all $i,j$, every continuous
+$g:A_L\to\mathbb R$ and every nonempty open $U\subseteq(-1,1)$,
+uncountably many $y\in E_j\cap U$ satisfy both numbered conditions of the
+[choice of sites](luzin-midpoint-axis-family.md). Call the
+[midpoint axes](resolved-prism-axis-fixed.md) $A_i=A_{E_i}$ *selected axes*.
+For a set $S$ of indices put $P_S=\prod_{i\in S}A_i$.
 
 Every continuous self-map of $P_S$ acts separately in each coordinate,
 clamping it to a closed subinterval of positions. Conversely any such
@@ -22,7 +27,7 @@ It is also connected and punctiform.
 ## Proof
 
 The argument for [maps between the axes](luzin-midpoint-axis-incomparable.md)
-uses only the test property once the family is chosen.
+uses only these hypotheses on the sets $E_i$.
 Given $f:P_S\to A_j$, varying a single coordinate $i\ne j$ leaves $f$
 unchanged since the resulting map $A_i\to A_j$ is constant.
 

@@ -118,6 +118,14 @@ theorem classification (F : Box E A → Box E A) :
   rw [show (fun x ↦ F x i) = (fun x ↦ clip a b (x i)) from funext he]
   exact (continuous_clip _ _ hab).comp (continuous_apply i)
 
+/-- The self-maps of a subproduct, together with its topological properties. -/
+theorem classification_properties (A : Set (Set ℝ)) :
+    (∀ F : Box E A → Box E A, Continuous F ↔ ∀ i : A, ∃ a b : Points (E i.val),
+      pos a ≤ pos b ∧ ∀ x, F x i = clip a b (x i)) ∧
+    ConnectedSpace (Box E A) ∧ PunctiformSpace (Box E A) ∧ RigidSpace (Box E A) ∧
+    FixedPointProperty (Box E A) :=
+  ⟨fun F ↦ classification h F, properties h A⟩
+
 /-- Embedding, retraction and reverse surjection all recover the same order. -/
 theorem order (A B : Set (Set ℝ)) :
     ((∃ e : Box E A → Box E B, IsEmbedding e) ↔ A ⊆ B) ∧

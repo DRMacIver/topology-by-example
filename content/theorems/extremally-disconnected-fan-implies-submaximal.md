@@ -1,7 +1,7 @@
 ---
 name: Dense subsets are open under extremal disconnectedness and fan tightness at countable closed pseudocharacter
 kind: implication
-hypotheses: [extremally-disconnected, countable-closed-pseudocharacter, countable-fan-tightness]
+hypotheses: [extremally-disconnected, countable-fan-tightness, countable-closed-pseudocharacter]
 conclusion: submaximal
 status: lean
 lean: TopologyByExample.ExtremalFan.submaximal

@@ -8,17 +8,14 @@ lean: TopologyByExample.LuzinResolution.Axis.Products.order
 ---
 ## Statement
 
-For [products of distinct selected axes](luzin-midpoint-axis-products.md)
+Let $S,T$ be sets of indices. For the
+[products $P_S,P_T$ of distinct selected axes](luzin-midpoint-axis-products.md)
 the following are equivalent.
 
 1. $S\subseteq T$.
 2. $P_S$ embeds in $P_T$.
 3. $P_S$ is homeomorphic to a retract of $P_T$.
 4. There is a continuous surjection $P_T\to P_S$.
-
-In particular, [CH](../axioms/ch.md) gives
-$2^{2^{\mathfrak c}}$ pairwise nonhomeomorphic connected,
-punctiform, rigid spaces with the fixed-point property.
 
 ## Proof
 
@@ -30,10 +27,11 @@ If $j\in S\setminus T$, every map $P_S\to P_T$ is insensitive to
 coordinate $j$ by the
 [coordinate argument](luzin-midpoint-axis-products.md). It cannot be
 injective. Likewise the $j$-th output of a map $P_T\to P_S$ must be
-constant, ruling out a surjection.
+constant, ruling out a surjection. $\blacksquare$
 
-A homeomorphism would give inclusion in both directions. Under CH
-the [family of axes](luzin-midpoint-axis-incomparable.md) has
-$2^{\mathfrak c}$ indices, giving the stated number of distinct
-products by taking all subsets of this index set.
-$\blacksquare$
+Now assume the [continuum hypothesis](../axioms/ch.md). There is then a
+[family of selected axes](luzin-midpoint-axis-family.md) with
+$2^{\mathfrak c}$ indices. A homeomorphism $P_S\cong P_T$ gives
+inclusion in both directions, so $S=T$. The products $P_S$ are thus
+$2^{2^{\mathfrak c}}$ pairwise nonhomeomorphic spaces. Each is
+[connected, punctiform and rigid, with the fixed-point property](luzin-midpoint-axis-products.md).

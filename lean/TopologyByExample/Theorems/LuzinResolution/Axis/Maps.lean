@@ -51,12 +51,21 @@ theorem rigid (h : Family L E) (i : Set ℝ) : RigidSpace (Points (E i)) :=
 /-- CH gives a pairwise incomparable family indexed by all sets of reals,
 with complete control of endomorphisms. -/
 theorem incomparable (ch : Cardinal.continuum.{0} = Cardinal.aleph 1) :
-    ∃ E : Set ℝ → Set ℝ, (∀ i, Thin (E i) ∧ Throughout (E i) ∧ RigidSpace (Points (E i)) ∧
+    ∃ E : Set ℝ → Set ℝ, (∀ i, Thin (E i) ∧ Throughout (E i) ∧
+      ConnectedSpace (Points (E i)) ∧ PunctiformSpace (Points (E i)) ∧
+      StronglyChoquetSpace (Points (E i)) ∧ SubmetrizableSpace (Points (E i)) ∧
+      FixedPointProperty (Points (E i)) ∧ RigidSpace (Points (E i)) ∧
       ∀ f : Points (E i) → Points (E i), Continuous f ↔ ∃ a b, pos a ≤ pos b ∧ f = clip a b) ∧
-      ∀ i j, i ≠ j → ∀ f : Points (E i) → Points (E j), Continuous f → ∀ p q, f p = f q := by
+      (∀ i j, i ≠ j → ∀ f : Points (E i) → Points (E j), Continuous f → ∀ p q, f p = f q) ∧
+      ∀ i j, Nonempty (Points (E i) ≃ₜ Points (E j)) → i = j := by
   obtain ⟨L, E, h⟩ := family ch
-  exact ⟨E, fun i ↦ ⟨h.member i, h.throughout i, rigid h i, self_maps h i⟩,
-    fun _ _ hn _ hf ↦ h.constant hn hf⟩
+  refine ⟨E, fun i ↦ ⟨h.member i, h.throughout i, connected (h.member i),
+    punctiform (h.member i) (h.throughout i), choquet _, submetric _, fixed (h.member i),
+    rigid h i, self_maps h i⟩, fun _ _ hn _ hf ↦ h.constant hn hf, ?_⟩
+  rintro i j ⟨e⟩
+  by_contra hn
+  obtain ⟨p, q, hpq⟩ := exists_pair_ne (Points (E i))
+  exact hpq (e.injective (h.constant hn e.continuous p q))
 
 end Axis
 
