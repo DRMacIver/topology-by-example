@@ -4950,6 +4950,9 @@ public import TopologyByExample.Spaces.BranchHedgehog.Fixed
 public import TopologyByExample.Spaces.BranchHedgehog.Local
 public import TopologyByExample.Spaces.BranchHedgehog.ArmCharts
 public import TopologyByExample.Spaces.BranchHedgehog.Group
+public import TopologyByExample.Spaces.BranchHedgehog.Cuts
+public import TopologyByExample.Spaces.BranchHedgehog.FixedRoot
+public import TopologyByExample.Spaces.BranchHedgehog.ThreeOrbits
 public import TopologyByExample.Spaces.BranchHedgehog.Representatives
 public import TopologyByExample.Spaces.BranchHedgehog.Shuffle
 public import TopologyByExample.Spaces.BranchHedgehog.Choquet
