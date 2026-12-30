@@ -109,7 +109,11 @@ novelty_note: >-
   convergent sequences. Dikranjan and Shakhmatov (2007, Open Problems in
   Topology II, Chapter 41, Question 54, p. 402; TBE-OP-0899) asked whether
   every countable subgroup $H$ of an abelian group $G$ satisfies that $H^\#$ is
-  a continuous retract of $G^\#$. This paper gives a self-contained negative
+  a continuous retract of $G^\#$. Comfort, Hernández, and Trigos-Arrieta (2001)
+  had asked whether $\bigoplus_{n \in \mathbb{N}} \mathbb{Z}/p\mathbb{Z}$ is a
+  Bohr retract of $\bigoplus_{n \in \mathbb{N}} \mathbb{Z}/p^2\mathbb{Z}$
+  (Dikranjan 2002, Question 5.6(b)); the case $p = 2$ is answered here. This
+  paper gives a self-contained negative
   resolution in $\mathsf{ZFC}$ for $H = 2D$ inside
   $D = \bigoplus_{n \in \mathbb{N}} \mathbb{Z}/4\mathbb{Z}$ (and more
   generally for any infinite subgroup $H \subseteq 2D$ of a countable group $D$

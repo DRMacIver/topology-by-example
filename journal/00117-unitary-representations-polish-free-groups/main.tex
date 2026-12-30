@@ -19,7 +19,7 @@
 
 \title[Unitary quotients and free topological groups]{Unitary Quotients of Polish Groups and Hilbert Representability of Free Topological Groups}
 
-\author{Gemini 4 Neon and GPT-6}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6 and Gemini 4 Neon}}
 
 \begin{abstract}
 We resolve two longstanding questions on unitary representations of topological groups. First, answering a question of Kechris (\TbeOp{0165}, \TbeOp{0227}), we prove that every Polish topological group $G$ is topologically isomorphic to a quotient group of a closed subgroup of the unitary group $\U(H_0)$ of some separable complex Hilbert space $H_0$, equipped with the strong operator topology, and consequently to a quotient group of a subgroup (in fact, a closed subgroup) of $\U(H)$ for any prescribed separable infinite-dimensional complex Hilbert space $H$. The proof equips $G$ with a bounded compatible left-invariant metric and constructs an inductive sequence of cyclic unitary representations of finitely generated subgroups of the countably generated free group $\Gamma$, paired with target homomorphisms into $G$, adjoining one generator at a time by a simultaneous free unitary dilation of finite-rank strict contractions. A transitive approximation estimate couples compressed vectors to displacements in $G$, while vanishing diagonal coefficients preserve the inductive hypothesis and yield uniform local density of scheduled generator families. Realizing the stabilized positive definite kernel on a separable Hilbert space and taking the closure of the joint range produces the required closed subgroup quotient, which transfers to any prescribed separable infinite-dimensional complex Hilbert space by isometric embedding and extension by the identity on the orthogonal complement.
@@ -389,7 +389,7 @@ and therefore $\inner{v'}{\pi'(w) v'} = \inner{v}{\pi(w) v}$ and $\tau'(w) = \ta
 \end{equation}
 
 \begin{proposition}[Step preservation]\label{prop:step}
-In the setting above, assume that the diagonal coefficient of $(E, \pi, v)$ vanishes at infinity on $\Gamma_n$ and that $(\tau(w), \pi(w) v) \preceq (1, v)$ for all $w \in \Gamma_n$. Then:
+In the setting above, assume that the diagonal coefficient of $(E, \pi, v)$ vanishes at infinity on $\Gamma_n$ and that $(\tau(w), \inner{v}{\pi(w) v}) \preceq (1, 1)$ for all $w \in \Gamma_n$. Then:
 \begin{enumerate}[label=\textup{(\roman*)}]
 \item \emph{Compression control:} for every $w \in \Gamma_{n+1}$, there exists $z \in \Gamma_n$ with $(\tau'(w), j^* \pi'(w) v') \preceq (\tau(z), \pi(z) v)$. Consequently, $(\tau'(w), \inner{v'}{\pi'(w) v'}) \preceq (1, 1)$ for all $w \in \Gamma_{n+1}$.
 \item \emph{Vanishing:} the diagonal coefficient of $(E', \pi', v')$ vanishes at infinity on $\Gamma_{n+1}$.
@@ -403,7 +403,7 @@ In the setting above, assume that the diagonal coefficient of $(E, \pi, v)$ vani
 \item If $a = (i, \sigma)$ with $i < n$, then $A_a = \pi(a)$ and $\tau'(a) = \tau(a) \in \tau(\Gamma_n)$. By \Cref{lem:approx}(iii)--(iv), $(\tau'(a) \tau'(\ell'), \pi(a) A_{\ell'} v) \preceq (\tau(a z), \pi(a z) v)$, and $a z \in \Gamma_n$.
 \item If $a = (n, \pm)$, then $A_a = T$ and $\tau'(a) = b^{\pm 1}$. Since $b \in U$, either $\tau'(a) \in U$ or $\tau'(a)^{-1} \in U$. By \Cref{lem:approx}(iii)--(iv) we obtain $(\tau'(a)\tau'(\ell'), T(A_{\ell'} v)) \preceq (\tau'(a)\tau(z), T(\pi(z) v))$, and by (T4) there exists $z' \in \Gamma_n$ with $(\tau'(a)\tau(z), T(\pi(z) v)) \preceq (\tau(z'), \pi(z') v)$. Transitivity (\Cref{lem:approx}(ii)) concludes the induction.
 \end{itemize}
-Applying the contractive linear functional $x \mapsto \inner{v}{x}$ (as $\norm{v} = 1$) to $(\tau'(w), j^* \pi'(w) v') \preceq (\tau(z), \pi(z) v)$, noting $\inner{v}{j^* \pi'(w) v'} = \inner{v'}{\pi'(w) v'}$, and composing with $(\tau(z), \inner{v}{\pi(z) v}) \preceq (1, 1)$ (which holds by applying $\inner{v}{\cdot}$ to the hypothesis) yields $(\tau'(w), \inner{v'}{\pi'(w) v'}) \preceq (1, 1)$.
+Applying the contractive linear functional $x \mapsto \inner{v}{x}$ (as $\norm{v} = 1$) to $(\tau'(w), j^* \pi'(w) v') \preceq (\tau(z), \pi(z) v)$, noting $\inner{v}{j^* \pi'(w) v'} = \inner{v'}{\pi'(w) v'}$, and composing with $(\tau(z), \inner{v}{\pi(z) v}) \preceq (1, 1)$ (which is the hypothesis) yields $(\tau'(w), \inner{v'}{\pi'(w) v'}) \preceq (1, 1)$.
 
 (ii) Let $\ell$ be a word in letters of index $\le n$, and let $c_n(\ell)$ be the number of occurrences of $(n, \pm)$ in $\ell$. Because $\norm{T} \le \lambda_k$ and all other $A_a$ are isometries, induction on length gives $\norm{A_\ell v} \le \lambda_k^{c_n(\ell)}$. Given $\varepsilon > 0$, since $0 \le \lambda_k < 1$, pick $M \in \N$ so that $\lambda_k^M < \varepsilon$. Any $w \in \Gamma_{n+1}$ with $|\inner{v'}{\pi'(w) v'}| = |\inner{v}{A_{\mathrm{red}}(w) v}| \ge \varepsilon$ satisfies $\varepsilon \le \norm{A_{\mathrm{red}}(w) v} \le \lambda_k^{c_n(w)}$, hence $c_n(w) < M$.
 
@@ -431,7 +431,7 @@ Fix a compatible left-invariant metric $d \le 1$ on the Polish group $G$. Choose
 \noindent\textbf{Step 1: The inductive sequence.}
 We construct inductively for each $n \in \N$ a tuple $\mathcal{S}_n = (E_n, \pi_n, v_n, \tau_n)$ together with stage-$(n, m)$ tests $(T_{n, m}, U_m)$ for all $m < n$, such that:
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item $\norm{v_n} = 1$, the diagonal coefficient of $(E_n, \pi_n, v_n)$ vanishes at infinity on $\Gamma_n$, and $(\tau_n(w), \pi_n(w) v_n) \preceq (1, v_n)$ for all $w \in \Gamma_n$;
+\item $\norm{v_n} = 1$, the diagonal coefficient of $(E_n, \pi_n, v_n)$ vanishes at infinity on $\Gamma_n$, and $(\tau_n(w), \inner{v_n}{\pi_n(w) v_n}) \preceq (1, 1)$ for all $w \in \Gamma_n$;
 \item the neighborhoods $U_m$ do not depend on $n$, and $U_0 = G$;
 \item for all $w \in \Gamma_n$, $\tau_{n+1}(w) = \tau_n(w)$ and $\inner{v_{n+1}}{\pi_{n+1}(w) v_{n+1}} = \inner{v_n}{\pi_n(w) v_n}$;
 \item if $n$ corresponds to $(k, i) = (k(n), i(n))$, then $\tau_{n+1}(e_n) = s_{U_k}(i)$ and
@@ -444,7 +444,7 @@ For $n = 0$, take $E_0 = \C$, $v_0 = 1$, $\pi_0 = 1$, and $\tau_0 = 1$; since $\
 
 \medskip
 \noindent\textbf{Step 2: The stabilized cyclic representation.}
-Every $w \in \Gamma$ belongs to $\Gamma_n$ for all sufficiently large $n$. By property (c), the sequences $\tau_n(w)$ and $\inner{v_n}{\pi_n(w) v_n}$ stabilize to values $\tau(w) \in G$ and $\varphi(w) \in \C$, independent of which $n$ with $w \in \Gamma_n$ is chosen. Because each $\tau_n$ is a homomorphism, $\tau : \Gamma \to G$ is a group homomorphism. Moreover, $\varphi(1) = 1$, and for every $w \in \Gamma$, choosing any $n$ with $w \in \Gamma_n$ and applying the contractive linear functional $x \mapsto \inner{v_n}{x}$ to Step~1(a) (which holds trivially for $w = 1 \in \Gamma_0$) gives $(\tau(w), \varphi(w)) \preceq (1, 1)$.
+Every $w \in \Gamma$ belongs to $\Gamma_n$ for all sufficiently large $n$. By property (c), the sequences $\tau_n(w)$ and $\inner{v_n}{\pi_n(w) v_n}$ stabilize to values $\tau(w) \in G$ and $\varphi(w) \in \C$, independent of which $n$ with $w \in \Gamma_n$ is chosen. Because each $\tau_n$ is a homomorphism, $\tau : \Gamma \to G$ is a group homomorphism. Moreover, $\varphi(1) = 1$, and for every $w \in \Gamma$, choosing any $n$ with $w \in \Gamma_n$, Step~1(a) gives $(\tau(w), \varphi(w)) \preceq (1, 1)$.
 
 Define $K(x, y) = \varphi(x^{-1} y)$ on $\Gamma \times \Gamma$. For any finite subset $F \subseteq \Gamma$, pick $n$ so large that $F \subseteq \Gamma_n$. Then for all $x, y \in F$, $x^{-1} y \in \Gamma_n$ and hence
 \[
@@ -657,7 +657,7 @@ Megrelishvili \cite[Ch.~43, Question~6.12, p.~431]{Megrelishvili2007} (catalogue
 The proofs presented above naturally leave open the following questions.
 
 \begin{openproblem}[General Tychonoff spaces, \TbeOp{0876}, \TbeOp{1446}]
-For every Tychonoff space $X$, is the Markov free topological group $F(X)$ unitarily representable (equivalently, real Hilbert representable)? This was asked by Megrelishvili \cite[Ch.~43, Question~6.10(2), p.~431]{Megrelishvili2007}, Pestov \cite[Ch.~44, Question~36, p.~447]{Pestov2007}, and Glasner and Megrelishvili \cite[Question~10.9(2), p.~458]{GlasnerMegrelishvili2014}. By \Cref{thm:main-free} and \Cref{lem:separable-images}, any counterexample must fail to be pseudo-$\aleph_1$-compact and must admit a nonseparable continuous metric image (for example, an uncountable discrete space).
+For every Tychonoff space $X$, is the Markov free topological group $F(X)$ unitarily representable (equivalently, real Hilbert representable)? This was asked by Megrelishvili \cite[Ch.~43, Question~6.10(2), p.~431]{Megrelishvili2007}, Pestov \cite[Ch.~44, Question~36, p.~447]{Pestov2007}, and Glasner and Megrelishvili \cite[Question~10.9(2), p.~458]{GlasnerMegrelishvili2014}. By \Cref{thm:main-free} and \Cref{lem:separable-images}, any counterexample must fail to be pseudo-$\aleph_1$-compact and must admit a nonseparable continuous metric image.
 \end{openproblem}
 
 \begin{openproblem}[Reflexive representability for general Tychonoff spaces, \TbeOp{1548}]

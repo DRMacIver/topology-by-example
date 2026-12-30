@@ -8,7 +8,7 @@ This paper answers all of these questions affirmatively in ZFC, showing that eve
 - **Bounded generation height four (Bennett and Chaber, TBE-OP-2217, TBE-OP-1812).** Every space in $\mathrm{MOBI}_1$ lies in the fourth generation of $\mathrm{MOBI}_1$, and every space in $\mathrm{MOBI}_2$ lies in the fourth generation of $\mathrm{MOBI}_2$.
 - **Equality on Hausdorff spaces (Bennett and Chaber, TBE-OP-2219).** Every Hausdorff space in $\mathrm{MOBI}_1$ belongs to $\mathrm{MOBI}_2$, so allowing merely $T_1$ intermediate spaces creates no additional Hausdorff spaces.
 - **Perfect-map invariance (Arhangel'skii, TBE-OP-0803, TBE-OP-0616).** Every $T_1$ perfect image of a space in $\mathrm{MOBI}_1$ lies in $\mathrm{MOBI}_1$, and every Hausdorff perfect image of a space in $\mathrm{MOBI}_2$ lies in $\mathrm{MOBI}_2$. In fact, the argument for $\mathrm{MOBI}_1$ requires no Hausdorff assumption on the fibres of the perfect map.
-- **Countable productivity (Nagami).** Both $\mathrm{MOBI}_1$ and $\mathrm{MOBI}_2$ are closed under countable Cartesian products, by taking coordinatewise products of the four-step chains.
+- **Countable productivity (Nagami, TBE-OP-2218, TBE-OP-1813).** Both $\mathrm{MOBI}_1$ and $\mathrm{MOBI}_2$ are closed under countable Cartesian products, by taking coordinatewise products of the four-step chains.
 
 ### How the proof works
 

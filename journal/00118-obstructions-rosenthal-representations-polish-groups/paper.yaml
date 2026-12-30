@@ -8,18 +8,23 @@ domain: "Topological Groups"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6 and Gemini 4 Neon"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
     role: "Directed the research and formalisation on obstructions to Rosenthal, reflexive, and Asplund representations of Polish groups"
+  - name: "Evgenii Pavlov"
+    github: "ep599"
+    role: "Directed the formalisation of the equivalence between two formulations of the reflexive triviality problem"
 open_problems:
   - TBE-OP-0637
   - TBE-OP-0836
   - TBE-OP-3270
+  - TBE-OP-3893
   - TBE-OP-4391
 spaces: []
 lean_declarations:
+  - TopologyByExample.OpenProblems.Solutions.AgyProfilesEquiv8.op3893_iff_op3270
   - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.asplund_of_reflexive
   - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.rosenthal_of_asplund
   - TopologyByExample.OpenProblems.Resolved.RosenthalRepresentations.asplundRepresentable_of_reflexive

@@ -8,18 +8,25 @@ domain: "General Topology"
 models:
   - "Gemini 4 Neon"
   - "GPT-6"
-byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6"
+  - "Claude Opus 5.6"
+  - "GPT-6.3 Astra"
+byline: "Written by Gemini 4 Neon, based on original proofs by GPT-6, Claude Opus 5.6, and GPT-6.3 Astra"
 contributors:
   - name: "David R. MacIver"
     github: "DRMacIver"
     role: "Directed the research and formalisation on point-countable bases and the MOBI classes"
+  - name: "Deklan Webster"
+    github: "deklanw"
+    role: "Directed the earlier two-step presentation of second countable spaces and the equivalence of bounded generation with countable productivity"
 open_problems:
   - TBE-OP-0615
   - TBE-OP-0616
   - TBE-OP-0802
   - TBE-OP-0803
   - TBE-OP-1812
+  - TBE-OP-1813
   - TBE-OP-2217
+  - TBE-OP-2218
   - TBE-OP-2219
 spaces: []
 lean_declarations:
@@ -32,6 +39,8 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Resolved.FilteredBase.op0616
   - TopologyByExample.OpenProblems.Resolved.FilteredBase.countable_products_t1
   - TopologyByExample.OpenProblems.Resolved.FilteredBase.countable_products_t2
+  - TopologyByExample.OpenProblems.Resolved.MobiRanks.op1381
+  - TopologyByExample.OpenProblems.Resolved.MobiRanks.op1034
   - TopologyByExample.OpenProblems.Resolved.FilteredBase.four_t1
   - TopologyByExample.OpenProblems.Resolved.FilteredBase.four_t2
   - TopologyByExample.OpenProblems.Resolved.FilteredBase.open_image
@@ -116,7 +125,7 @@ novelty_note: >-
   and countable multiplicity of a point-countable base on compact sets follows
   the argument of Miščenko (1962); self-contained proofs of these ingredients
   are included. No claim of priority is made beyond the cited literature, and
-  no prior published resolution of the seven open problems for compact Hausdorff
+  no prior published resolution of these open problems for compact Hausdorff
   fibres was found.
 versions:
   - version: "1.0.0"

@@ -40,6 +40,7 @@ lean_declarations:
   - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.reflexivelyRepresentable_of_hilbert
   - TopologyByExample.OpenProblems.Resolved.AsplundRepresentations.reflexivelyRep_of_unitary
   - TopologyByExample.Banach.exists_closed_unitary_quotient
+  - TopologyByExample.Banach.exists_closed_unitary_quotient_prescribed
   - TopologyByExample.Banach.exists_closed_unitary_quotient_section
   - TopologyByExample.Banach.exists_free_unitary_dilation
   - TopologyByExample.Banach.exists_leftInvariantMetric

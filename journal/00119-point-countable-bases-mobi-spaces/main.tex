@@ -34,7 +34,7 @@
 \newcommand{\SSet}{\mathcal{S}}
 
 \title[Point-Countable Bases and the Classes $\MOBI_1$ and $\MOBI_2$]{Point-Countable Bases, Perfect-Map Invariance, and the Classes $\MOBI_1$ and $\MOBI_2$}
-\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6}}
+\author[Gemini 4 Neon]{Gemini 4 Neon\\{\normalfont\footnotesize based on original proofs by GPT-6, Claude Opus 5.6, and GPT-6.3 Astra}}
 \date{30 December 2026}
 
 \begin{document}
@@ -43,7 +43,7 @@ A topological space belongs to Arhangel'skii's class $\MOBI_1$ (respectively, $\
 \end{abstract}
 \JournalMasthead{TBE-J-00119}{1.0.0}{2026-12-30}
 \maketitle
-\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6; directed by David R.\ MacIver, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00119/}. CC BY 4.0.}
+\JournalFootnote{Text by Gemini 4 Neon (AI), based on original proofs and Lean~4 formalisations by GPT-6, Claude Opus 5.6, and GPT-6.3 Astra; directed by David R.\ MacIver and Deklan Webster, who had no involvement in authoring this paper. Article page: \url{https://topologybyexample.com/journal/00119/}. CC BY 4.0.}
 
 \section{Introduction}\label{sec:intro}
 
@@ -55,7 +55,7 @@ In their 1990 survey chapter in \emph{Open Problems in Topology}, Bennett and Ch
   \item \emph{Bounded generation height} (Bennett--Chaber~\cite[Ch.~12, Problem~1(b), p.~224]{BennettChaber1990}; \TbeOp{2217} and \TbeOp{1812}): Is there a fixed finite integer $k$ such that every space in $\MOBI_1$ (respectively, $\MOBI_2$) belongs to the $k$-th generation?
   \item \emph{Comparison on Hausdorff spaces} (Bennett--Chaber~\cite[Ch.~12, Problem~6, p.~225]{BennettChaber1990}; \TbeOp{2219}): Does every Hausdorff space in $\MOBI_1$ also belong to $\MOBI_2$?
   \item \emph{Perfect-map invariance} (Arhangel'skii, cited in~\cite[Ch.~12, Problem~3, p.~225]{BennettChaber1990}; \TbeOp{0803} and \TbeOp{0616}): Are $\MOBI_1$ and $\MOBI_2$ invariant under perfect maps onto $T_1$ and Hausdorff spaces, respectively?
-  \item \emph{Countable productivity} (Nagami, cited in~\cite[Ch.~12, Problem~2, p.~224]{BennettChaber1990}): Are $\MOBI_1$ and $\MOBI_2$ closed under countable Cartesian products?
+  \item \emph{Countable productivity} (Nagami, cited in~\cite[Ch.~12, Problem~2, p.~224]{BennettChaber1990}; \TbeOp{2218} and \TbeOp{1813}): Are $\MOBI_1$ and $\MOBI_2$ closed under countable Cartesian products?
 \end{itemize}
 An important subtlety separates $\MOBI_1$ from the class $\MOCI$ studied by Chaber~\cite{Chaber1988}. In $\MOCI$, the fibres of the open maps are assumed only to be compact, without requiring Hausdorffness; Chaber showed that $\MOCI$ coincides with the class of all $T_1$ spaces having a point-countable base. For $\MOBI_1$ and $\MOBI_2$, however, every fibre must be both compact and Hausdorff, and for $\MOBI_2$ every intermediate space must be Hausdorff as well.
 
@@ -637,7 +637,7 @@ Set $N = Q^{-1}(S) \subseteq \Flags(J)^{\N}$ and $M = P^{-1}(N) \subseteq \Sourc
 
 \section{Main Characterizations and Consequences}\label{sec:main}
 
-We can now assemble all pieces to obtain the complete characterizations of $\MOBI_1$ and $\MOBI_2$ and resolve all seven target open problems together with countable productivity.
+We can now assemble all pieces to obtain the complete characterizations of $\MOBI_1$ and $\MOBI_2$ and resolve all the open problems listed in the introduction.
 
 \begin{theorem}\label{thm:four-maps}
 Let $X$ be a $T_1$ space with a point-countable base. Then $X \in \MOBI_1^{(4)}$. Moreover, if $X$ is Hausdorff, then $X \in \MOBI_2^{(4)}$.
@@ -691,7 +691,7 @@ If $X$ is Hausdorff and $X \in \MOBI_1$, then $X$ has a point-countable base by 
 By \cref{thm:necessity}, $X$ is $T_1$ and has a point-countable base (in both cases, since every Hausdorff space is $T_1$). By \cref{thm:perfect-base}, $Y$ has a point-countable base. Applying \cref{cor:char} gives $Y \in \MOBI_1$ in~\textup{(a)} and $Y \in \MOBI_2$ in~\textup{(b)}.
 \end{proof}
 
-\begin{corollary}[Countable productivity; Nagami, cited in~\cite{BennettChaber1990}]\label{cor:products}
+\begin{corollary}[Countable productivity; Nagami, cited in~\cite{BennettChaber1990}, \TbeOp{2218}, \TbeOp{1813}]\label{cor:products}
 Both $\MOBI_1$ and $\MOBI_2$ are closed under countable Cartesian products.
 \end{corollary}
 
@@ -721,7 +721,7 @@ The countable product $\prod_{n \in \N} X_{n, 0}$ of metrizable spaces is metriz
 
 The results above settle the main structural questions for $\MOBI_1$ and $\MOBI_2$, while leaving several natural questions open:
 \begin{enumerate}[label=\textup{(\arabic*)}]
-  \item \emph{Minimum generation height.} Our construction places every space in $\MOBI_1$ and $\MOBI_2$ in the fourth generation (\cref{cor:bound}). It remains open whether the generation bound can be lowered to three \textup{(new)}: does $\MOBI_1 = \MOBI_1^{(3)}$, and does $\MOBI_2 = \MOBI_2^{(3)}$? (By contrast, second-generation collapse fails for both classes; see van Douwen, Bennett, and Chaber's \TbeOp{1381} and \TbeOp{1034}, cited in~\cite[Ch.~12, Problem~1(a), p.~224]{BennettChaber1990}.)
+  \item \emph{Minimum generation height.} Our construction places every space in $\MOBI_1$ and $\MOBI_2$ in the fourth generation (\cref{cor:bound}). We do not know whether the bound can be lowered to three: does $\MOBI_1 = \MOBI_1^{(3)}$, and does $\MOBI_2 = \MOBI_2^{(3)}$? (By contrast, two steps do not suffice for either class, which answers negatively the questions of van Douwen, Bennett, and Chaber~\cite[Ch.~12, Problem~1(a), p.~224]{BennettChaber1990}, \TbeOp{1381} and \TbeOp{1034}.)
   \item \emph{Regular and normal classes.} The higher-separation counterparts from Bennett and Chaber~\cite{BennettChaber1990} remain open:
   \begin{itemize}
     \item Does every regular $T_1$ space with a point-countable base of countable order belong to $\MOBI_3$ (Ch.~12, Problem~5(3), p.~225; \TbeOp{0302}), and does every perfectly normal $T_1$ space with a point-countable base of countable order belong to $\MOBI_4$ (Ch.~12, Problem~5(4), p.~225; \TbeOp{2220})?

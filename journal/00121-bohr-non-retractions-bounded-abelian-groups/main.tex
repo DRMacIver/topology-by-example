@@ -49,6 +49,8 @@ Taking $D = \bigoplus_{n \in \N} \Z/4\Z$ and $H = 2D \cong \bigoplus_{n \in \N} 
 There exist a countable abelian group $D$ and a countably infinite subgroup $H \le D$ such that $H\bohr$ is not a continuous retract of $D\bohr$. In particular, Question~54 of Dikranjan and Shakhmatov~\cite{DikranjanShakhmatov2007} (\TbeOp{0899}) has a negative answer in $\ZFC$.
 \end{corollary}
 
+For a prime $p$, Comfort, Hern\'andez, and Trigos-Arrieta~\cite{ComfortHernandezTrigosArrieta2001} asked whether the subgroup $\bigoplus_{n \in \N} \Z/p\Z$ of $\bigoplus_{n \in \N} \Z/p^2\Z$ is a retract in the Bohr topology; Dikranjan~\cite[Question~5.6(b)]{Dikranjan2002} recorded the question as open even for $p = 2$. The example constructed in the proof of \cref{cor:main} answers the case $p = 2$ negatively.
+
 The subgroup $H = 2D$ inside $D = \bigoplus_{n \in \N} \Z/4\Z$ is obviously not a direct summand of $D$, so it is not a homomorphic retract. The point of \cref{thm:conflict} is that it is not even a \emph{topological} retract: no continuous map $r : D\bohr \to H\bohr$ fixing $H$ pointwise exists at all.
 
 \subsection*{Overview of the proof}
@@ -625,19 +627,7 @@ Let $D = \bigoplus_{n \in \N} \Z/4\Z$, which is a countable abelian group satisf
 
 The counterexample $H = 2D$ inside $D = \bigoplus_{n \in \N} \Z/4\Z$ highlights the role of algebraic embedding conditions in the existence of Bohr retractions. Whenever a subgroup $H$ of an abelian group $G$ is an algebraic direct summand ($G = H \oplus K$), the projection $r : G \to H$ along $K$ is a group homomorphism and is therefore continuous from $G\bohr$ to $H\bohr$, since precomposing any character of $H$ with $r$ produces a character of $G$. In particular, every subgroup of an abelian group of prime exponent $p$ (a vector space over $\F_p$)—such as exponent $2$ or $3$—is a continuous, indeed homomorphic, retract in the Bohr topology. Thus exponent $4$ is the smallest bounded exponent in which a countable subgroup can fail to be a Bohr retract.
 
-Recall that a subgroup $H \le G$ is \emph{pure} if $nH = H \cap nG$ for every integer $n \ge 1$. Our counterexample fails purity completely, since every nonzero element of $H = 2D$ is divisible by $2$ in $D$ without being divisible by $2$ in $H$. (In a bounded abelian group, every pure subgroup is in fact an algebraic direct summand, hence automatically a Bohr retract.) This suggests several natural follow-up questions:
-
-\begin{openproblem}
-Must every countable \emph{pure} subgroup $H$ of an arbitrary abelian group $G$ satisfy that $H\bohr$ is a continuous retract of $G\bohr$?
-\end{openproblem}
-
-\begin{openproblem}
-For a countable bounded abelian group $D$ (for instance, of exponent $4$ or $p^2$), is there an algebraic characterization of the subgroups $H \le D$ such that $H\bohr$ is a continuous retract of $D\bohr$?
-\end{openproblem}
-
-\begin{openproblem}
-For an odd prime $p$, does the subgroup $pD$ of $D = \bigoplus_{n \in \N} \Z/p^2\Z$ fail to be a continuous retract of $D\bohr$? (The uniform test-length, finite-index lift, and Hales--Jewett arguments suggest an analogous obstruction for exponent $p^2$.)
-\end{openproblem}
+Recall that a subgroup $H \le G$ is \emph{pure} if $nH = H \cap nG$ for every integer $n \ge 1$. Our counterexample fails purity completely, since every nonzero element of $H = 2D$ is divisible by $2$ in $D$ without being divisible by $2$ in $H$. (In a bounded abelian group, every pure subgroup is in fact an algebraic direct summand, hence automatically a Bohr retract.) We do not know whether purity suffices in general: must every countable pure subgroup $H$ of an arbitrary abelian group $G$ satisfy that $H\bohr$ is a continuous retract of $G\bohr$?
 
 \bibliographystyle{amsplain}
 \bibliography{references}

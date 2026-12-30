@@ -177,9 +177,9 @@ abstract: >-
   while $C_p([0, 1])$ is not a $\mu$-space (TBE-OP-2266). Finally, because a
   perfect map from a stratifiable space with a clopen base onto a space with a
   countable network induces a guarded base, no such space maps perfectly onto
-  $C_k(\mathbb{N}^{\mathbb{N}})$. This refutes the Ceder–Nyikos Classic
-  Problem IV conjectures that every $M_1$-space is a perfect image of an
-  $M_0$-space (TBE-OP-0264) and that every stratifiable space lies in Oka's
+  $C_k(\mathbb{N}^{\mathbb{N}})$. This answers negatively the Ceder–Nyikos Classic
+  Problem IV questions whether every $M_1$-space is a perfect image of an
+  $M_0$-space (TBE-OP-0264) and whether every stratifiable space lies in Oka's
   class $EM_3$ (TBE-OP-0368), as well as Gruenhage's question whether every
   $M_1$-space is a perfect image of a strongly zero-dimensional $M_1$-space
   (TBE-OP-1384).
@@ -193,8 +193,8 @@ novelty_note: >-
   self-contained way). For function spaces, Gartside and Reznichenko (2000)
   proved that $C_k(X)$ is stratifiable for every Polish space $X$, Gruenhage
   and Tamano (2005) proved that $C_k(X)$ is $M_1$ for every $\sigma$-compact
-  Polish space $X$, and Tamano (2008, Theorem 1) proved that $C_k(P)$ is $M_1$
-  for the irrationals $P \cong \mathbb{N}^{\mathbb{N}}$; accordingly,
+  Polish space $X$, and Tamano (2008, Theorem 1) proved that $C_k(X)$ is $M_1$
+  for every Polish space $X$; accordingly,
   TBE-OP-0217 is presented here as a known theorem recovered by specializing
   our hereditary $M_1$ result for Polish domains to Baire space. Tamano and
   Todorčević (2005) studied when $C_p(X, \{0,1\})$ and $C_p(X, \mathbb{R})$
