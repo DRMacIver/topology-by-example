@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.ChartDiagonal.nontrivial, lean_proof: TopologyByExample.ChartDiagonal.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.ChartDiagonal.Space required_pos_ch
-  module: TopologyByExample.Spaces.ChartDiagonal.Paths
+  module: TopologyByExample.Spaces.ChartDiagonal.Projective
 forms:
   subject: the twisted ray manifold
 references:
