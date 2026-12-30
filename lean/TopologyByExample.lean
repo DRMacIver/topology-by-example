@@ -6644,6 +6644,15 @@ public import TopologyByExample.Spaces.PairAlphaSlice
 public import TopologyByExample.Spaces.PairAlphaTree
 public import TopologyByExample.Spaces.PairProximalTree
 public import TopologyByExample.Spaces.PairedMoore
+public import TopologyByExample.Spaces.ArensFortExtension
+public import TopologyByExample.Spaces.ArensFortInheritance
+public import TopologyByExample.Spaces.OscillatingCategory
+public import TopologyByExample.Spaces.OscillatingDiagonal
+public import TopologyByExample.Spaces.OscillatingExtension
+public import TopologyByExample.Spaces.OscillatingIsolated
+public import TopologyByExample.Spaces.OscillatingLindelof
+public import TopologyByExample.Spaces.OscillatingPairs
+public import TopologyByExample.Spaces.OscillatingProfile
 public import TopologyByExample.Spaces.ParabolicSheets
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ParityGroup
