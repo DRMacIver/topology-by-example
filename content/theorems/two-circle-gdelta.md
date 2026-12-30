@@ -8,11 +8,12 @@ lean: TopologyByExample.HalfLineBridges.Bands.gdelta_transfer
 ---
 ## Statement
 
-Suppose $X$ is a [$T_1$](../properties/t1.md)
-[$G_\delta$ space](../properties/gdelta-space.md) with a basis as
-in the [two-circle construction](two-circle-real-charts.md). With
-the [numbered intervals](two-circle-regular-points.md) the resulting
-space $Y$ is a $G_\delta$ space.
+Suppose the space $X$ of centres in the
+[two-circle construction](two-circle-real-charts.md) is a
+[$T_1$](../properties/t1.md) [$G_\delta$ space](../properties/gdelta-space.md),
+and place the intervals on the circles as for the
+[theorem on closed neighbourhoods](two-circle-regular-points.md).
+Then the resulting space $Y$ is a $G_\delta$ space.
 
 ## Proof
 
