@@ -1,10 +1,10 @@
 ---
-name: 'Open indistinguishability classes of nonclosed points'
+name: 'Nonclosed points of a nodec space with separated closed points have open indistinguishability classes'
 kind: general
 concerns:
   properties: [nodec, pseudonormal, collectionwise-hausdorff, t-half]
 status: lean
-lean: TopologyByExample.NodecDensity.local_class
+lean: TopologyByExample.NodecDensity.nonclosed_classes
 ---
 ## Statement
 
@@ -12,8 +12,8 @@ Let $X$ be [nodec](../properties/nodec.md), and suppose any two
 distinct closed points have disjoint open neighbourhoods. For each
 point $x$ with $\{x\}$ not closed, the class of points topologically
 indistinguishable from $x$ is open and consists entirely of nonclosed
-points. Consequently the closed points form a closed Hausdorff
-subspace.
+points. The set of closed points is closed in $X$ and is
+[Hausdorff](../properties/t2.md) as a subspace.
 
 ## Proof
 

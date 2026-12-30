@@ -1,7 +1,7 @@
 ---
 name: 'Countable spread and tightness give hereditary separability in nodec spaces'
 kind: implication
-hypotheses: [nodec, countable-spread, countable-tightness]
+hypotheses: [countable-tightness, countable-spread, nodec]
 conclusion: hereditarily-separable
 status: lean
 lean: TopologyByExample.NodecDensity.hereditary_separable

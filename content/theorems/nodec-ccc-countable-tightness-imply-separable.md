@@ -1,7 +1,7 @@
 ---
 name: 'Countably tight nodec spaces with the countable chain condition are separable'
 kind: implication
-hypotheses: [nodec, countable-chain-condition, countable-tightness]
+hypotheses: [countable-tightness, nodec, countable-chain-condition]
 conclusion: separable
 status: lean
 lean: TopologyByExample.NodecDensity.separable

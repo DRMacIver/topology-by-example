@@ -100,6 +100,21 @@ theorem closed (hn : NodecSpace X) (hs : Separates X) :
   obtain ⟨U, ho, hx, ha, -⟩ := local_class hn hs hx
   exact mem_of_superset (ho.mem_nhds hx) ha
 
+/-- The class of each nonclosed point is open and consists of nonclosed points,
+and the closed points form a closed Hausdorff subspace. -/
+theorem nonclosed_classes (hn : NodecSpace X) (hs : Separates X) :
+    (∀ x ∉ closedPoints X, IsOpen {y : X | Inseparable x y} ∧
+      {y : X | Inseparable x y} ⊆ (closedPoints X)ᶜ) ∧
+    IsClosed (closedPoints X) ∧ T2Space (closedPoints X) := by
+  refine ⟨fun x hx ↦ ?_, closed hn hs, hausdorff hs⟩
+  obtain ⟨U, ho, hm, ha, he⟩ := local_class hn hs hx
+  have hu : {y : X | Inseparable x y} = U := by
+    refine Subset.antisymm (fun y hy ↦ ?_) he
+    have hy' : Inseparable x y := hy
+    exact (hy'.mem_open_iff ho).mp hm
+  rw [hu]
+  exact ⟨ho, ha⟩
+
 theorem half [T0Space X] (hn : NodecSpace X) (hs : Separates X) : THalfSpace X := by
   intro x
   apply or_iff_not_imp_right.mpr

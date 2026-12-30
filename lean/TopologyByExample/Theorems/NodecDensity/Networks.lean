@@ -26,13 +26,21 @@ open KolmogorovQuotient
 
 variable {X : Type*} [TopologicalSpace X] [OpenOrbitsSpace X] [R1Space X]
 
-/-- Each compact subset meets only finitely many classes of
-indistinguishable points. -/
+/-- The Kolmogorov quotient of an R₁ nodec space with open orbits is anticompact. -/
 theorem quotient_anticompact (hn : NodecSpace X) : AnticompactSpace (SeparationQuotient X) := by
   have : UniqueSequentialLimitsSpace (SeparationQuotient X) :=
     ⟨fun {_ _ _} h h' ↦ tendsto_nhds_unique h h'⟩
   have := openOrbitsSpace (X := X) inferInstance
   exact anticompact (hn.of_isEmbedding isEmbedding_mkSection)
+
+/-- The quotient is anticompact, and each compact subset of the space meets only
+finitely many classes of indistinguishable points. -/
+theorem compact_classes (hn : NodecSpace X) :
+    AnticompactSpace (SeparationQuotient X) ∧
+      ∀ K : Set X, IsCompact K → (SeparationQuotient.mk '' K).Finite := by
+  have := quotient_anticompact hn
+  exact ⟨this, fun _ hk ↦ AnticompactSpace.finite_of_isCompact _
+    (hk.image SeparationQuotient.continuous_mk)⟩
 
 theorem upgrade [CountableNetwork X] (hn : NodecSpace X) : CountableKNetwork X := by
   have := quotient_anticompact hn

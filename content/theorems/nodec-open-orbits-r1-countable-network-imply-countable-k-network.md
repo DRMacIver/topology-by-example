@@ -1,7 +1,7 @@
 ---
-name: 'Countable networks on R₁ nodec spaces with open orbits'
+name: 'R₁ nodec spaces with open orbits and a countable network have a countable $k$-network'
 kind: implication
-hypotheses: [nodec, open-orbits, r1, countable-network]
+hypotheses: [open-orbits, r1, countable-network, nodec]
 conclusion: countable-k-network
 status: lean
 lean: TopologyByExample.NodecDensity.upgrade

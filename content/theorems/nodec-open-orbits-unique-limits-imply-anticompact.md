@@ -1,7 +1,7 @@
 ---
 name: 'Nodec spaces with open orbits and unique sequential limits are anticompact'
 kind: implication
-hypotheses: [nodec, open-orbits, unique-sequential-limits]
+hypotheses: [open-orbits, unique-sequential-limits, nodec]
 conclusion: anticompact
 status: lean
 lean: TopologyByExample.NodecDensity.anticompact

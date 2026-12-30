@@ -1,7 +1,7 @@
 ---
 name: 'Nodec spaces with open orbits are R₀'
 kind: implication
-hypotheses: [nodec, open-orbits]
+hypotheses: [open-orbits, nodec]
 conclusion: r0
 status: lean
 lean: TopologyByExample.NodecDensity.symmetric

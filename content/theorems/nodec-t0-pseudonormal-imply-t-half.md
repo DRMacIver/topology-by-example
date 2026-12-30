@@ -1,7 +1,7 @@
 ---
 name: 'Pseudonormal T₀ nodec spaces are T₁⁄₂'
 kind: implication
-hypotheses: [nodec, t0, pseudonormal]
+hypotheses: [t0, pseudonormal, nodec]
 conclusion: t-half
 status: lean
 lean: TopologyByExample.NodecDensity.pseudo_half

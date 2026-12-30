@@ -1,7 +1,7 @@
 ---
-name: 'σ-locally finite networks on R₁ nodec spaces with open orbits'
+name: 'R₁ nodec spaces with open orbits and a σ-locally finite network have a σ-locally finite $k$-network'
 kind: implication
-hypotheses: [nodec, open-orbits, r1, sigma-locally-finite-network]
+hypotheses: [open-orbits, r1, sigma-locally-finite-network, nodec]
 conclusion: sigma-locally-finite-k-network
 status: lean
 lean: TopologyByExample.NodecDensity.sigma_upgrade

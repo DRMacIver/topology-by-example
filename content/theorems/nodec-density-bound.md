@@ -12,8 +12,12 @@ For every [nodec](../properties/nodec.md) space $X$,
 $$
 d(X)\leq\max\{c(X),t(X)\}.
 $$
-Here $d$ is density, $c$ cellularity and $t$ tightness, all taken
-to be at least $\aleph_0$. No separation assumption is needed.
+Here the density $d(X)$ is the least size of a dense subset. The
+cellularity $c(X)$ is the supremum of the sizes of disjoint families
+of nonempty open sets. The tightness $t(X)$ is the least cardinal
+$\kappa$ such that every point in the closure of a set $A\subseteq X$
+lies in the closure of a subset of $A$ of size at most $\kappa$. All
+three are taken to be at least $\aleph_0$. No separation axiom is assumed.
 
 ## Proof
 

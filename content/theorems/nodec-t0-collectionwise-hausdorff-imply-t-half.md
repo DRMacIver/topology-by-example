@@ -1,7 +1,7 @@
 ---
 name: 'Collectionwise Hausdorff T₀ nodec spaces are T₁⁄₂'
 kind: implication
-hypotheses: [nodec, t0, collectionwise-hausdorff]
+hypotheses: [t0, collectionwise-hausdorff, nodec]
 conclusion: t-half
 status: lean
 lean: TopologyByExample.NodecDensity.cwh_half

@@ -759,6 +759,11 @@ For definitions, examples and queries see the [guide to the properties](../notes
 * `Theorems/NodecCoverings` and `NodecCoveringDimension` treat refinements
   and dimension. `Cardinals/NodecLindelof` computes the hereditary Lindelöf
   degree and the Lindelöf degree on nodec spaces.
+* `Theorems/NodecDensity` bounds the density of nodec spaces by cellularity and
+  tightness (`Bounds`) and computes the hereditary density (`Hereditary`).
+  `Classes` treats the indistinguishability classes of nonclosed points and the
+  half separation axiom. `Orbits` and `Networks` treat compact sets and
+  k-networks when the homeomorphism orbits are open.
 * `Theorems/OrderGraphFundamental` computes the fundamental groupoids of
   height-one orders. `SubmaximalFiniteImage`, `SubmaximalAspherical` and
   `SubmaximalFree` use finite images to compute higher homotopy and

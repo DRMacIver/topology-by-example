@@ -12,9 +12,13 @@ For every [nodec](../properties/nodec.md) space $X$,
 $$
 hd(X)=\max\{s(X),t(X)\}.
 $$
-Here $hd$ is the supremum of densities of subspaces, $s$ is
-spread and $t$ is tightness. All invariants are taken to be at
-least $\aleph_0$.
+Here the hereditary density $hd(X)$ is the supremum of the least
+sizes of dense subsets of subspaces of $X$. The spread $s(X)$ is the
+supremum of the sizes of [discrete](../properties/discrete.md)
+subspaces. The tightness $t(X)$ is the least cardinal $\kappa$ such
+that every point in the closure of a set $A\subseteq X$ lies in the
+closure of a subset of $A$ of size at most $\kappa$. All three are
+taken to be at least $\aleph_0$.
 
 ## Proof
 

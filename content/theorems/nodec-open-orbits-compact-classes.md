@@ -4,14 +4,15 @@ kind: general
 concerns:
   properties: [nodec, open-orbits, r1, anticompact]
 status: lean
-lean: TopologyByExample.NodecDensity.quotient_anticompact
+lean: TopologyByExample.NodecDensity.compact_classes
 ---
 ## Statement
 
 In an [R₁](../properties/r1.md) [nodec](../properties/nodec.md)
 space with [open homeomorphism orbits](../properties/open-orbits.md),
 the [Kolmogorov quotient](../operators/kolmogorov-quotient.md)
-is anticompact. In particular each compact set of the original space
+is [anticompact](../properties/anticompact.md), and each
+[compact](../properties/compact.md) set of the original space
 meets only finitely many classes of indistinguishable points.
 
 ## Proof
