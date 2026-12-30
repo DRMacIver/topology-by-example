@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.descend
 ---
 ## Statement
 
-Let $D$ be a nonempty Baire P-space and $Y$ a regular second-countable
+Let $D$ be a nonempty [Baire](../properties/baire.md) [P-space](../properties/p-space.md) and $Y$ a regular second-countable
 space. Suppose $X\subseteq D\times Y$ is a graph on which every
 vertical value occurs over each nonempty open subset of $D$. Write
 $q:X\to Y$ for the second projection. If $q^{-1}(S)$ and $q^{-1}(T)$

@@ -17,8 +17,8 @@ dense set contains a sequence of pairwise disjoint dense sets.
 Fix a countable basis $\mathcal B$ of nonempty open sets.
 Each $B\in\mathcal B$ meets the given dense set in infinitely
 many points. Otherwise this intersection would be closed but
-dense in $B$, making $B$ a nonempty finite open set in a
-crowded $T_1$ space.
+dense in $B$, making $B$ a nonempty finite open set. In a $T_1$
+space its points would then be isolated.
 
 Enumerate $\mathcal B\times\mathbb N$. For each pair $(B,n)$
 choose a previously unused point of the dense set in $B$.

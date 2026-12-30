@@ -80,7 +80,7 @@
   references:
   - source: blass-2003-combinatorial-cardinal
     locator: §11
-  note: Hechler or Mathias forcing of length $\omega_2$ over a model with $2^{\aleph_1}>\aleph_2$ yields $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ with $2^{\aleph_1}>\mathfrak c$.
+  note: A countable-support iteration of Mathias forcing of length $\omega_2$ over a model of CH with $2^{\aleph_1}>\aleph_2$ yields $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ with $2^{\aleph_1}>\mathfrak c$.
 - axioms:
   - martins-axiom-sigma-centred
   - ~ch
@@ -117,7 +117,7 @@
     locator: Chapter V, Lemma 7.12 and Chapter VII, Exercise H10
   - source: blass-2003-combinatorial-cardinal
     locator: §11
-  note: Forcing over $L$ first with $\mathrm{Add}(\omega_1,\aleph_3)$ and then with a length-$\omega_2$ finite-support iteration of $\sigma$-centred Mathias–Prikry or Hechler forcings preserves a ground-model Souslin tree while yielding $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ and $2^{\aleph_1}=\aleph_3>\mathfrak c$.
+  note: Forcing over $L$ first with $\mathrm{Add}(\omega_1,\aleph_3)$ and then with a length-$\omega_2$ finite-support iteration of products of $\sigma$-centred Mathias–Prikry and Hechler forcings preserves a ground-model Souslin tree while yielding $\mathfrak s=\mathfrak c=\aleph_2>\aleph_1$ and $2^{\aleph_1}=\aleph_3>\mathfrak c$.
 - axioms:
   - binary-souslin-tree
   - martins-axiom-sigma-centred

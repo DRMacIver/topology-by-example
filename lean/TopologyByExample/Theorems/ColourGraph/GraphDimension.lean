@@ -71,7 +71,7 @@ theorem countable_dimensional [ZeroDimensionalSpace D] [CountableDimensionalSpac
 include g in
 /-- Graphs over a small base have dimension at most one if the vertical
 factor is the union of two zero-dimensional subspaces. -/
-theorem dimension_one [BaireSpace D] [T1Space D] [PSpace D]
+theorem dimension_one [T1Space D] [PSpace D]
     [RegularSpace Y] [SecondCountableTopology Y]
     (h : ClopenOnNowhereDense D) (c : D ↪ (ℕ → Bool))
     (S T : Set Y) [ZeroDimensionalSpace S] [ZeroDimensionalSpace T]

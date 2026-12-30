@@ -70,7 +70,7 @@ theorem code_injective : Injective D.code := by
   simp [code,bit,hx.not_gt,hy.not_gt,hm] at h
   exact h.mp rfl
 
-/-- The space embeds into the product of the binary cube and the interval. -/
+/-- The space embeds into the product of the binary cube and the colour space. -/
 theorem embedding : IsEmbedding D.coordinates :=
   ⟨D.inducing,fun _ _ he ↦ D.code_injective (congrArg Prod.fst he)⟩
 

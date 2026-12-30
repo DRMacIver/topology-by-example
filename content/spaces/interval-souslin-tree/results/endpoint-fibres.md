@@ -1,13 +1,13 @@
 ---
 name: Disjoint zero sets without a clopen separator
 status: lean
-lean: TopologyByExample.ProjectiveTree.no_clopen_separator
+lean: TopologyByExample.ProjectiveTree.endpoint_fibres
 order: 30
 ---
 ## Statement
 
-The sets $q^{-1}(0)$ and $q^{-1}(1)$ are disjoint zero sets with
-no clopen separator.
+The sets $q^{-1}(0)$ and $q^{-1}(1)$ are disjoint zero sets, and no
+clopen set contains the first and misses the second.
 
 ## Proof
 

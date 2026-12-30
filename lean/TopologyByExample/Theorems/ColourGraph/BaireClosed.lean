@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.ColourGraph.BaireGraph
 public import TopologyByExample.Theorems.CompletelyBaire
 public import TopologyByExample.Theorems.DenseSets
@@ -67,11 +68,12 @@ private theorem baire_strip [BaireSpace D] [PSpace D] [SecondCountableTopology Y
   have := hh.isOpenEmbedding_subtypeVal.baireSpace
   exact hf.baire
 
-/-- Graphs over nodec Baire P-spaces with each colour dense are completely
+/-- Graphs over nodec P-spaces with each colour dense are completely
 Baire if the vertical factor is completely Baire, regular and second countable. -/
-theorem Full.completely_baire [BaireSpace D] [PSpace D] [RegularSpace Y]
+theorem Full.completely_baire [PSpace D] [RegularSpace Y]
     [SecondCountableTopology Y] (h : g.Full) (hd : NodecSpace D) (hy : CompletelyBaire Y) :
     CompletelyBaire X := by
+  have : BaireSpace D := NodecSpace.baire_of_almostP hd AlmostPSpace.of_pSpace
   intro F hF
   let p := fun z : F ↦ g.base z.val
   have hp : Continuous p := g.continuous_base.comp continuous_subtypeVal

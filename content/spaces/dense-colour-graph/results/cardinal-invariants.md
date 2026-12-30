@@ -10,6 +10,14 @@ The cellularity, density, network weight, extent, spread,
 Lindelöf degree, hereditary density and hereditary Lindelöf
 degree are all $\mathfrak c$.
 
+Here cellularity, extent and spread bound the sizes of disjoint
+families of nonempty open sets, of closed discrete subsets and of
+discrete subsets. Density is the least size of a dense subset, and
+[network weight](../../../glossary/network-and-pi-base.md) the least size
+of a network. The Lindelöf degree is the least infinite $\kappa$ such that
+every open cover has a subcover of size at most $\kappa$. The hereditary
+versions are suprema over all subspaces.
+
 ## Proof
 
 The [partition argument](large-discrete.md) gives a family of
