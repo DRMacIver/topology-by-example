@@ -34,8 +34,6 @@ structure GridMarks {F : Type} (v : F × Grid) (P C Q : Bool) where
   D : Set (CoreBase.Space v P C Q)
   /-- There are countably many sites. -/
   count : D.Countable
-  /-- Only rational times are marked. -/
-  rational : D ⊆ CoreBase.Space.marks v P C Q
   /-- All rational times over the distinguished first coordinate are marked. -/
   axis : ∀ x ∈ CoreBase.Space.marks v P C Q, x.vertex.1 = v.1 → x ∈ D
   /-- Sites requiring tails of rows. -/

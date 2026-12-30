@@ -7,12 +7,12 @@ module
 
 public import TopologyByExample.Theorems.CoreCube.SiteExtension
 public import TopologyByExample.Theorems.ArcConnectedness
-import TopologyByExample.Theorems.CoreCube.Retraction
+import TopologyByExample.Theorems.CoreCube.SiteRetraction
 import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Topology.Order.IntermediateValue
 
 /-!
-# Obstructions to injective paths with local attachments at marked sites
+# Obstructions to injective paths with local attachments
 
 Every neighbourhood of a row point contains its site. To rule out both
 injective path connectedness and its local version it suffices to show that
@@ -20,8 +20,9 @@ no injective path joins one such pair. Near the row endpoint the path stays
 inside the bare row space, so its feet cannot range over a countable set.
 
 On a part of the base parametrised injectively by a real coordinate, an
-excursion from the site and back would have to visit an unmarked intermediate
-level twice. The corresponding fibre is still a singleton after the attachments.
+excursion from the site and back would have to visit an intermediate
+level twice. The path has compact range, so we can avoid the countably
+many marks and attachment sites visited by this path.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -102,19 +103,6 @@ private theorem between_off_countable {a b : ℝ} (hab : a < b) {D : Set ℝ} (h
   by_contra! h
   exact hab.not_ge (Cardinal.Real.Ioo_countable_iff.mp (hD.mono h))
 
-private theorem outside_marks {τ : A.B → ℝ} {a : ℝ} (ha : a ∉ τ '' A.D)
-    {y : Y} (hy : τ (L.proj y) = a) : y = L.sectionMap (L.proj y) := by
-  have hn : L.proj y ∉ A.D := fun h ↦ ha ⟨_, h, hy⟩
-  have hi : y ∈ range L.i := by
-    by_contra h
-    obtain ⟨d, _, hd⟩ := L.over y h
-    apply hn
-    rw [proj, comp_apply, hd]
-    exact d.property
-  obtain ⟨x, rfl⟩ := hi
-  rw [L.proj_i] at hn ⊢
-  exact congrArg L.i (foot_unique hn rfl)
-
 private theorem no_excursion (τ : A.B → ℝ) (hτ : Continuous τ) (d : A.D)
     {c : ℝ} (hd : c < τ d.val) (hi : InjOn τ (τ ⁻¹' Ioi c))
     (p : Path (L.i (row (d, 0) none)) (L.i (base d.val))) (hp : Injective p) (t : I) :
@@ -130,14 +118,15 @@ private theorem no_excursion (τ : A.B → ℝ) (hτ : Continuous τ) (d : A.D)
     rw [comp_apply, comp_apply, p.target, L.proj_i]
     rfl
   by_contra hn
+  have hD := (L.countable_sites (isLindelof_range p.continuous)).image τ
   obtain ⟨u, hu, hc, hut, huD⟩ :
-      ∃ u ∈ uIcc (τ d.val) (g t), c < u ∧ u ≠ g t ∧ u ∉ τ '' A.D := by
+      ∃ u ∈ uIcc (τ d.val) (g t), c < u ∧ u ≠ g t ∧ u ∉ τ '' L.sites (range p) := by
     rcases lt_or_gt_of_ne (show g t ≠ τ d.val from hn) with h | h
     · obtain ⟨u, ⟨hu, hb⟩, hD⟩ :=
-        between_off_countable (max_lt hd h) (A.count.image τ)
+        between_off_countable (max_lt hd h) hD
       obtain ⟨hc, ht⟩ := max_lt_iff.mp hu
       exact ⟨u, mem_uIcc.mpr (.inr ⟨ht.le, hb.le⟩), hc, ht.ne', hD⟩
-    · obtain ⟨u, ⟨hu, hb⟩, hD⟩ := between_off_countable h (A.count.image τ)
+    · obtain ⟨u, ⟨hu, hb⟩, hD⟩ := between_off_countable h hD
       exact ⟨u, mem_uIcc.mpr (.inl ⟨hu.le, hb.le⟩), hd.trans hu, hb.ne, hD⟩
   obtain ⟨a, ha, hga⟩ := intermediate_value_uIcc (a := 0) (b := t) hg.continuousOn
     (show u ∈ uIcc (g 0) (g t) by rwa [h0])
@@ -146,8 +135,9 @@ private theorem no_excursion (τ : A.B → ℝ) (hτ : Continuous τ) (d : A.D)
   have he : L.proj (p a) = L.proj (p b) :=
     hi (show c < g a from hc.trans_eq hga.symm)
       (show c < g b from hc.trans_eq hgb.symm) (hga.trans hgb.symm)
-  have hab : a = b := hp ((L.outside_marks huD hga).trans
-    ((congrArg L.sectionMap he).trans (L.outside_marks huD hgb).symm))
+  have hn : L.proj (p a) ∉ L.sites (range p) := fun h ↦ huD ⟨_, h, hga⟩
+  have hab : a = b := hp ((L.unique_off_sites hn (mem_range_self a) rfl).trans
+    (L.unique_off_sites hn (mem_range_self b) he.symm).symm)
   rw [uIcc_of_le (show 0 ≤ t from bot_le)] at ha
   rw [uIcc_of_le (show t ≤ 1 from le_top)] at hb
   exact hut (hga.symm.trans (congrArg g (le_antisymm ha.2 (hab ▸ hb.1))))

@@ -85,6 +85,23 @@ theorem open_range_includeBare :
     | left s => exact s.elim
     | right t => exact t.elim
 
+omit [TopologicalSpace S] [TopologicalSpace T] in
+theorem attached_site {x : Space A S T} (h : x ∉ range includeBare) :
+    ∃ b ∈ A.D, projectBare x = base b := by
+  cases x with
+  | base b => exact (h ⟨base b, rfl⟩).elim
+  | row r i => exact (h ⟨row r i, rfl⟩).elim
+  | left _ => exact ⟨_, A.p.property, rfl⟩
+  | right _ => exact ⟨_, A.q.property, rfl⟩
+
+omit [TopologicalSpace S] [TopologicalSpace T] in
+theorem projected_subset (K : Set (Space A S T)) :
+    (foot ∘ projectBare) '' (K \ range includeBare) ⊆ A.D := by
+  rintro _ ⟨x, hx, rfl⟩
+  obtain ⟨b, hb, he⟩ := attached_site hx.2
+  rw [comp_apply, he]
+  exact hb
+
 /-- The construction with two attachments is a site extension, also if
 both attachments were placed at the same mark. -/
 def asSiteExtension : SiteExtension A (Space A S T) where
@@ -99,12 +116,13 @@ def asSiteExtension : SiteExtension A (Space A S T) where
     | base _ | row _ _ => exact specializes_rfl
     | left s => exact foot_specializes (left s)
     | right t => exact foot_specializes (right t)
-  sites := {A.p, A.q}
   over x hx := by
-    cases x with
-    | base b => exact (hx ⟨base b, rfl⟩).elim
-    | row r i => exact (hx ⟨row r i, rfl⟩).elim
-    | left _ => exact ⟨A.p, Or.inl rfl, rfl⟩
-    | right _ => exact ⟨A.q, Or.inr rfl, rfl⟩
+    obtain ⟨b, _, he⟩ := attached_site hx
+    exact ⟨b, he⟩
+  small K _ := A.count.mono (projected_subset K)
+
+theorem countable_sites :
+    (asSiteExtension.sites (univ : Set (Space A S T))).Countable :=
+  A.count.union (A.count.mono (projected_subset _))
 
 end TopologyByExample.CoreCube.Space

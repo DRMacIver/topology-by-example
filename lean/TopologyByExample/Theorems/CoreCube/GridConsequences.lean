@@ -14,6 +14,8 @@ public import TopologyByExample.Theorems.CoreCube.RowLeaves
 public import TopologyByExample.Theorems.CoreBase.GridOrder
 import TopologyByExample.Theorems.CoreBase.Homotopy
 import TopologyByExample.Theorems.EmbeddingHeredity
+import TopologyByExample.Theorems.CoreCube.SiteCuts
+import TopologyByExample.Theorems.CoreCube.SiteOriginal
 
 /-!
 # Restrictions on arbitrary attachments to the time and grid base
@@ -46,17 +48,11 @@ theorem second_category_iff : ¬IsMeagre (univ : Set X) ↔ Q = true := by
   rw [CoreCube.Space.meagre_iff]
   exact CoreBase.Space.second_category_iff (v := v) (P := P) (C := C) (Q := Q)
 
-/-- A point of irrational time in the final interval is a cut point.
+/-- A point at an unmarked time in the final interval is a cut point.
 When that interval is absent every punctured base is dense and connected. -/
 theorem cut_iff [PathConnectedSpace F] : HasCutPoint X ↔ Q = true := by
   have : ConnectedSpace (CoreBase.Space v P C Q) := CoreBase.Space.connected
-  constructor
-  · intro h
-    by_contra hn
-    exact CoreCube.Space.no_cut (CoreBase.Space.puncture (Bool.eq_false_iff.mpr hn)) h
-  · intro hQ
-    obtain ⟨b, hb, hc⟩ := CoreBase.Space.cut (v := v) (P := P) (C := C) hQ
-    exact CoreCube.Space.has_cut ⟨b, fun hd ↦ hb (M.rational hd), hc⟩
+  exact site_cut (M := M) (u := u) CoreCube.Space.asSiteExtension CoreCube.Space.countable_sites
 
 /-- The cut-point and category properties have the same truth value. -/
 theorem second_category_iff_cut [PathConnectedSpace F] :

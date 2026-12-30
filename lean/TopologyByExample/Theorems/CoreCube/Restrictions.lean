@@ -41,6 +41,10 @@ structure GridRestrictions (X : Type) [TopologicalSpace X] : Prop where
   not_strong : ¬StronglyConnectedSpace X
   /-- The specialization grid has a directed obstruction. -/
   not_d : ¬DSpace X
+  /-- Its grid retract also obstructs well-filteredness without assuming T₀. -/
+  not_filtered : ¬WellFilteredSpace X
+  /-- A site has a strict specialization. -/
+  not_r0 : ¬R0Space X
   /-- The early open part fails the Baire property. -/
   not_baire : ¬BaireSpace X
   /-- A countable set cannot disperse the grid. -/
@@ -78,20 +82,23 @@ structure GridRestrictions (X : Type) [TopologicalSpace X] : Prop where
   /-- Each convergence test forces the uniform cutoff rule. -/
   convergence : Alpha.Space .four X ∨ FanTightness .fin X ∨ RadialSpace X →
     CountablePiCharacter X
-  /-- Category and cut points detect the same final interval. -/
-  category : ¬IsMeagre (univ : Set X) ↔ HasCutPoint X
-  /-- Neither injective path property permits a cut. -/
-  no_cut : InjectivelyPathConnectedSpace X ∨ LocallyInjectivelyPathConnectedSpace X →
-    ¬HasCutPoint X
+  /-- A cut requires the final interval. -/
+  category_of_cut : HasCutPoint X → ¬IsMeagre (univ : Set X)
+  /-- For Lindelöf spaces some point of the final interval is a cut. -/
+  cut_of_lindelof : LindelofSpace X → ¬IsMeagre (univ : Set X) → HasCutPoint X
+  /-- Neither injective path property permits the final interval. -/
+  meagre : InjectivelyPathConnectedSpace X ∨ LocallyInjectivelyPathConnectedSpace X →
+    IsMeagre (univ : Set X)
   /-- In the locally path connected case both path properties follow from the end tests. -/
-  paths : LocallyPathConnectedSpace X → CozeroComplementedSpace X → ¬HasCutPoint X →
+  paths : LocallyPathConnectedSpace X → CozeroComplementedSpace X → IsMeagre (univ : Set X) →
     InjectivelyPathConnectedSpace X ∧ LocallyInjectivelyPathConnectedSpace X
 
 /-- If the tag is absent or the time-zero fibre is unchanged, the global path
 test needs no local path connectedness assumption. -/
 structure RootRestrictions (X : Type) [TopologicalSpace X] : Prop extends GridRestrictions X where
   /-- The ordinary full grid supplies injective paths. -/
-  global_path : CozeroComplementedSpace X → ¬HasCutPoint X → InjectivelyPathConnectedSpace X
+  global_path : CozeroComplementedSpace X → IsMeagre (univ : Set X) →
+    InjectivelyPathConnectedSpace X
 
 namespace SiteExtension
 
@@ -102,9 +109,11 @@ include L
 /-- Assemble the restrictions using the two end tests and the row pattern. -/
 theorem restrictions [SecondCountableTopology A.B] [PathConnectedSpace X]
     (pat : RowPattern A) (off : ∀ b ∉ A.D, (∀ y, b ⤳ y → b = y) ∨ CoreBase.Rich b)
-    (hd : ¬DSpace (Bare A)) (hdisp : ¬HasCountableDispersionSet (Bare A))
+    (hd : ¬DSpace (Bare A)) (hw : ¬WellFilteredSpace X)
+    (hdisp : ¬HasCountableDispersionSet (Bare A))
     (hi : ¬HasIsolatedPoint (Bare A)) (hb : ¬BaireSpace X)
-    {Q : Bool} (hc : ¬IsMeagre (univ : Set X) ↔ Q = true) (hcut : HasCutPoint X ↔ Q = true)
+    {Q : Bool} (hc : ¬IsMeagre (univ : Set X) ↔ Q = true) (hf : HasCutPoint X → Q = true)
+    (hcut : (L.sites univ).Countable → (HasCutPoint X ↔ Q = true))
     (hq : InjectivelyPathConnectedSpace X ∨ LocallyInjectivelyPathConnectedSpace X →
       Q = false)
     (hp : LocallyPathConnectedSpace X → CozeroComplementedSpace X → Q = false →
@@ -115,6 +124,8 @@ theorem restrictions [SecondCountableTopology A.B] [PathConnectedSpace X]
   homeomorphisms := L.homeomorphismFixedPointProperty off pat
   not_strong := L.not_stronglyConnected pat
   not_d := L.not_dSpace hd
+  not_filtered := hw
+  not_r0 := L.not_r0
   not_baire := hb
   not_dispersion := L.not_hasCountableDispersionSet hdisp
   not_metacompact := L.not_countablyMetacompact
@@ -133,9 +144,10 @@ theorem restrictions [SecondCountableTopology A.B] [PathConnectedSpace X]
   not_pseudonormal := L.not_pseudonormal
   not_isolated := L.not_hasIsolatedPoint hi
   convergence := L.pi_character_of_convergence pat
-  category := hc.trans hcut.symm
-  no_cut h c := Bool.noConfusion ((hq h).symm.trans (hcut.mp c))
-  paths hl h n := hp hl h (Bool.eq_false_iff.mpr (mt hcut.mpr n))
+  category_of_cut h := hc.mpr (hf h)
+  cut_of_lindelof _ h := (hcut (L.countable_sites isLindelof_univ)).mpr (hc.mp h)
+  meagre h := not_not.mp (fun c ↦ Bool.noConfusion ((hq h).symm.trans (hc.mp c)))
+  paths hl h n := hp hl h (Bool.eq_false_iff.mpr fun hq ↦ hc.mpr hq n)
 
 end SiteExtension
 

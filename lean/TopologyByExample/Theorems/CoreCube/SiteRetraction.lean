@@ -12,12 +12,12 @@ public import TopologyByExample.Theorems.CoreCube.RealTests
 import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!
-# Category, cozero complements and cuts under attachment at marked sites
+# Category, cozero complements and cuts under attachment
 
 The projection onto the bare row space is open. Both directions of the
 retraction preserve meagreness under preimages, and a real-valued function
 cannot distinguish any point from its site. For cuts we use the projection
-to the original base, whose fibres are singletons off the marks.
+to the original base, whose fibres are singletons off the marks and attachment sites.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -94,23 +94,24 @@ theorem cozero_iff : CozeroComplementedSpace Y ↔ CozeroComplementedSpace A.B :
     · rw [← he, ← preimage_union]
       exact h.preimage L.openQuotient.isOpenMap
 
-theorem unique_off_marks {b : A.B} (hb : b ∉ A.D) {y : Y} (h : L.proj y = b) :
+theorem unique_off_sites {K : Set Y} {b : A.B} (hb : b ∉ L.sites K)
+    {y : Y} (hy : y ∈ K) (h : L.proj y = b) :
     y = L.sectionMap b := by
-  by_cases hy : y ∈ range L.i
-  · obtain ⟨x, rfl⟩ := hy
-    exact (congrArg L.i (L.left x).symm).trans (congrArg L.i (foot_unique hb h))
-  · obtain ⟨d, _, he⟩ := L.over _ hy
-    have hd : d.val = b := (congrArg foot he).symm.trans h
-    exact (hb (hd ▸ d.property)).elim
+  have hi : y ∈ range L.i := by
+    by_contra hn
+    exact hb (.inr ⟨y, ⟨hy, hn⟩, h⟩)
+  obtain ⟨x, rfl⟩ := hi
+  exact (congrArg L.i (L.left x).symm).trans
+    (congrArg L.i (foot_unique (fun hd ↦ hb (.inl hd)) h))
 
 /-- It suffices to exhibit a cut point away from the sites. -/
 theorem has_cut [PreconnectedSpace Y]
-    (h : ∃ b ∉ A.D, ¬IsPreconnected ({b}ᶜ : Set A.B)) : HasCutPoint Y := by
+    (h : ∃ b ∉ L.sites univ, ¬IsPreconnected ({b}ᶜ : Set A.B)) : HasCutPoint Y := by
   obtain ⟨b, hb, hc⟩ := h
   refine ⟨L.sectionMap b, fun g ↦ hc ?_⟩
   have he : L.proj '' ({L.sectionMap b}ᶜ : Set Y) = {b}ᶜ := by
     ext x
-    exact ⟨by rintro ⟨y, hy, rfl⟩ h'; exact hy (L.unique_off_marks hb h'),
+    exact ⟨by rintro ⟨y, hy, rfl⟩ h'; exact hy (L.unique_off_sites hb (mem_univ _) h'),
       fun hx ↦ ⟨L.sectionMap x, fun h' ↦ hx (L.left_proj.injective h'), L.left_proj _⟩⟩
   rw [← he]
   exact g.image _ L.continuous_proj.continuousOn

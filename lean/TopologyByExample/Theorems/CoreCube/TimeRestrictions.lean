@@ -65,7 +65,7 @@ variable [T2Space Z] [SecondCountableTopology F] [SecondCountableTopology Z]
   [PathConnectedSpace (E.Space v P C Q)]
 
 /-- The enlarged time grid under either rule for the cutoffs, with arbitrary
-attachments at any or all of its marks. -/
+attachments at arbitrary sites. -/
 theorem restrictions : GridRestrictions X := by
   have : SecondCountableTopology (CoreBase.Space v P C Q) :=
     CoreBase.Space.second_of_secondCountable
@@ -73,16 +73,20 @@ theorem restrictions : GridRestrictions X := by
     secondCountableTopology_induced _ _ Subtype.val
   have : PathConnectedSpace X := L.pathConnectedSpace
   exact L.restrictions (N.pattern u) (fun b _ ↦ E.branching b)
-    (not_dSpace (N := N) (u := u)) (not_hasCountableDispersionSet (N := N) (u := u))
+    (not_dSpace (N := N) (u := u))
+    (CoreBase.Space.not_wellFiltered_of_retract (L.continuous_sectionMap.comp E.continuous_incl)
+      (E.continuous_proj.comp L.continuous_proj) fun x ↦ congrArg
+        (fun y : E.Space v P C Q ↦ y.val.1) (L.left_proj (E.incl x)))
+    (not_hasCountableDispersionSet (N := N) (u := u))
     (not_hasIsolatedPoint (N := N) (u := u)) (site_not_baire L)
-    (site_category L) (site_cut L) (q_of_injective_paths L) fun _ ↦ both_paths L
+    (site_category L) (final_of_cut L) (site_cut L) (q_of_injective_paths L) fun _ ↦ both_paths L
 
 /-- The stronger path test when the extra layer has its original time-zero fibre. -/
 theorem root_restrictions (h₀ : C = false → ∀ z ∈ E.fibre 0, z = E.root) :
     RootRestrictions X := by
   have : PathConnectedSpace X := L.pathConnectedSpace
   refine ⟨restrictions L, fun h hn ↦ ?_⟩
-  have hq := Bool.eq_false_iff.mpr (mt (site_cut L).mpr hn)
+  have hq := Bool.eq_false_iff.mpr fun hq ↦ (site_category L).mpr hq hn
   exact (injective_paths L (c_of_cozero L h₀ h) hq).1
 
 end
@@ -103,7 +107,7 @@ theorem weak_of_contraction (h : E.Contracts) (hf : LocalContractible F) :
 
 omit L in
 /-- A comb attached at a single time prevents local connectedness, even
-after attaching further spaces at the marks. -/
+after attaching further spaces. -/
 theorem comb_not_locallyConnected {t : ℝ} (h₀ : 0 ≤ t) (ht : t ≤ 3)
     {R : TimeMarks (TimeExtension.atTime CombSpace.origin t ht) M}
     (L : SiteExtension (R.design u) X) : ¬LocallyConnectedSpace X := by

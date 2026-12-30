@@ -11,7 +11,7 @@ import all TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.SpecializationContractions
 
 /-!
-# Local contractibility under attachments at marked sites
+# Local contractibility under attachments to the base
 
 The projection to the bare row space is a homotopy equivalence on
 each open set and on each full preimage. Intersecting an open set with

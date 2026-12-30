@@ -31,7 +31,6 @@ variable {F : Type} [TopologicalSpace F] [Countable F] [T0Space F]
 def originalMarks : GridMarks v P C Q where
   D := CoreBase.Space.marks v P C Q
   count := CoreBase.Space.countable_marks
-  rational := Set.Subset.rfl
   axis _ h _ := h
   active := CoreBase.Space.active v P C Q N
   early _ h := Or.inr h

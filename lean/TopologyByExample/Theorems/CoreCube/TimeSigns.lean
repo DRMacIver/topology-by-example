@@ -10,7 +10,8 @@ public import TopologyByExample.Theorems.CoreCube.Retraction
 public import TopologyByExample.Theorems.CoreCube.RowCategory
 public import TopologyByExample.Theorems.CoreBase.GridOrder
 import TopologyByExample.Theorems.CoreBase.TimeCategory
-import TopologyByExample.Theorems.CoreBase.TimeCuts
+import TopologyByExample.Theorems.CoreCube.SiteCuts
+import TopologyByExample.Theorems.CoreCube.SiteOriginal
 import TopologyByExample.Theorems.EmbeddingHeredity
 import TopologyByExample.Theorems.SparseTwin047
 import Mathlib.Tactic.NormNum
@@ -62,14 +63,8 @@ theorem not_hasCountableDispersionSet : ¬HasCountableDispersionSet X := by
 variable [ConnectedSpace (E.Space v P C Q)]
 
 /-- The cut-point test is independent of the attachments and of the initial time fibres. -/
-theorem cut_iff : HasCutPoint X ↔ Q = true := by
-  constructor
-  · intro h
-    by_contra hn
-    exact no_cut (E.puncture (Bool.eq_false_iff.mpr hn)) h
-  · intro h
-    obtain ⟨b, ht, hb, hc⟩ := E.cut (v := v) (P := P) (C := C) h
-    exact has_cut ⟨b, fun hd ↦ hb (N.late b hd ht), hc⟩
+theorem cut_iff : HasCutPoint X ↔ Q = true :=
+  site_cut (N := N) (u := u) asSiteExtension CoreCube.Space.countable_sites
 
 theorem second_category_iff_cut : ¬IsMeagre (univ : Set X) ↔ HasCutPoint X := by
   rw [cut_iff, meagre_iff]

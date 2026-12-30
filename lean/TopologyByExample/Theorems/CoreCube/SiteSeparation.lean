@@ -14,7 +14,7 @@ import TopologyByExample.Theorems.CoreCube.SiteOriginal
 # Two closed points with no disjoint neighbourhoods
 
 The terminal points of the first two rows over one site stay closed
-and discrete after arbitrary attachment at marked sites.
+and discrete after arbitrary attachment to the base.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -30,6 +30,15 @@ namespace SiteExtension
 variable {A : Design} {Y : Type} [TopologicalSpace Y] (L : SiteExtension A Y)
 
 include L
+
+/-- The site specializes to both points of a closed discrete pair.
+Symmetry of specialization would identify the pair. -/
+theorem not_r0 : ¬R0Space Y := by
+  intro _
+  obtain ⟨x, y, hne, hx, hy, hc, hd⟩ := L.terminal_pair
+  have hyc : IsClosed ({y} : Set Y) :=
+    isClosed_of_subset_discrete_closed (singleton_subset_iff.mpr (mem_insert_of_mem _ rfl)) hd hc
+  exact hne ((hy.symm.trans hx).mem_closed hyc rfl)
 
 /-- The closed discrete terminal pair has no disjoint open expansion. -/
 theorem not_collectionwiseHausdorff : ¬CollectionwiseHausdorffSpace Y := by

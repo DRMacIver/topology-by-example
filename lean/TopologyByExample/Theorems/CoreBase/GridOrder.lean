@@ -9,6 +9,7 @@ public import TopologyByExample.Theorems.CoreBase.GridFibres
 public import TopologyByExample.Theorems.DomainTheoryProperties
 public import TopologyByExample.Theorems.CountableDispersionSet
 import TopologyByExample.Theorems.SparseTwin047
+import TopologyByExample.Theorems.DomainProducts
 import Mathlib.Topology.Algebra.Module.Cardinality
 import Mathlib.Tactic.NormNum
 
@@ -60,6 +61,18 @@ theorem not_dSpace : ¬DSpace (Space v P C Q) := by
   exact Grid.not_dSpace_of_cofinal continuous_vertex.snd
     (directed_image_spec i.continuous Grid.directed)
     fun g ↦ ⟨i g, mem_image_of_mem i (mem_univ g), specLE_refl g⟩
+
+/-- Well-filteredness passes to the grid retract, which is T₀ even when
+the ambient space is not. There it would give monotone convergence. -/
+theorem not_wellFiltered_of_retract {X : Type} [TopologicalSpace X]
+    {s : Space v P C Q → X} {r : X → Space v P C Q} (hs : Continuous s)
+    (hr : Continuous r) (hl : LeftInverse r s) : ¬WellFilteredSpace X := by
+  intro _
+  let i := gridSection v C Q (zero_allowed (P := P)) (by norm_num)
+  have : WellFilteredSpace Grid := wellFilteredSpace_of_retract (s ∘ i)
+    (fun x ↦ (r x).vertex.2) (hs.comp i.continuous) (continuous_vertex.snd.comp hr)
+    fun g ↦ congrArg (fun b : Space v P C Q ↦ b.vertex.2) (hl (i g))
+  exact Grid.not_dSpace dSpace_of_wellFilteredSpace
 
 /-- An interval of disjoint nontrivial connected grid sections rules out
 a countable dispersion set. -/

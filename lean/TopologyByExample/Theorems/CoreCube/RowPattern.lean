@@ -88,7 +88,7 @@ open CoreBase
 variable {F Z : Type} {v : F × Grid} {P C Q : Bool}
 
 /-- A system of marks on the enlarged grid. The original marks persist and
-additional marks may be placed freely up to time three. -/
+additional marks may be placed freely. -/
 structure TimeMarks (E : TimeExtension Z) (M : GridMarks v P C Q) where
   /-- Marked points of the enlarged grid. -/
   D : Set (E.Space v P C Q)
@@ -96,8 +96,6 @@ structure TimeMarks (E : TimeExtension Z) (M : GridMarks v P C Q) where
   count : D.Countable
   /-- All original marks are retained. -/
   main : MapsTo E.incl M.D D
-  /-- Only rational times may be marked on the final interval. -/
-  late : ∀ x ∈ D, 3 < x.val.1.time → x.val.1 ∈ CoreBase.Space.marks v P C Q
   /-- The set of active sites. -/
   active : Set D
   /-- All original active sites remain active. -/

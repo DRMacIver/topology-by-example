@@ -6,9 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.CoreBase.TimeExtension
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Topology.Order.IntermediateValue
-import Mathlib.Tactic.NormNum
 
 /-!
 # Punctures of time extensions
@@ -30,24 +27,6 @@ open CoreBase.Space
 
 variable {F Z : Type} [TopologicalSpace F] [TopologicalSpace Z] (E : TimeExtension Z)
   {v : F × Grid} {P C Q : Bool}
-
-/-- An irrational time on the final interval gives a cut away from all marks. -/
-theorem cut (hQ : Q = true) :
-    ∃ x : E.Space v P C Q, 3 < x.val.1.time ∧ x.val.1 ∉ marks v P C Q ∧
-      ¬IsPreconnected ({x}ᶜ : Set (E.Space v P C Q)) := by
-  obtain ⟨t, hi, h3, h4⟩ := exists_irrational_btwn (by norm_num : (3 : ℝ) < 4)
-  have h0 : 0 < t := lt_trans (by norm_num) h3
-  let x := E.incl (axis v C Q t (P := P) ⟨h0.le, fun _ ↦ h4.le⟩)
-  let a := E.incl (axis v C Q 0 (P := P) zero_allowed)
-  let b := E.incl (axis v C Q 4 (P := P) ⟨by norm_num, fun _ ↦ le_rfl⟩)
-  let p := fun z : E.Space v P C Q ↦ z.val.1.time
-  have hp : Continuous p := continuous_time.comp E.continuous_proj
-  refine ⟨x, h3, hi, fun hc ↦ ?_⟩
-  have ha : a ∈ ({x}ᶜ : Set (E.Space v P C Q)) := fun e ↦ h0.ne (congrArg p e)
-  have hb : b ∈ ({x}ᶜ : Set (E.Space v P C Q)) := fun e ↦ h4.ne' (congrArg p e)
-  obtain ⟨y, hy, he⟩ := hc.intermediate_value ha hb hp.continuousOn
-    (show t ∈ Icc (p a) (p b) from ⟨h0.le, h4.le⟩)
-  exact hy (E.whisker_unique hQ (x := x) (y := y) h3 he.symm).symm
 
 private def clip (x : E.Space v P C Q) (hQ : Q = false) :
     C(E.Space v P C Q, E.Space v P C Q) where

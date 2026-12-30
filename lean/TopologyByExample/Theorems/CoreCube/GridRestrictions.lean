@@ -63,17 +63,20 @@ theorem restrictions [SecondCountableTopology F] : RootRestrictions X := by
   have hc (h : CozeroComplementedSpace X) : C = true :=
     CoreBase.Space.no_extra_of_cozero (v := v) (P := P) (Q := Q) (L.cozero_iff.mp h)
   refine ⟨L.restrictions (M.pattern u) (fun b _ ↦ CoreBase.Space.branching b)
-    (not_dSpace (M := M) (u := u)) (not_hasCountableDispersionSet (M := M) (u := u))
+    (not_dSpace (M := M) (u := u))
+    (CoreBase.Space.not_wellFiltered_of_retract L.continuous_sectionMap L.continuous_proj
+      L.left_proj)
+    (not_hasCountableDispersionSet (M := M) (u := u))
     (not_hasIsolatedPoint (M := M) (u := u)) (site_not_baire L)
-    (site_category L) (site_cut L) (q_of_injective_paths L) ?_, ?_⟩
+    (site_category L) (final_of_cut L) (site_cut L) (q_of_injective_paths L) ?_, ?_⟩
   · intro _ h hq
     exact ⟨(injective_paths L (hc h) hq).1 inferInstance,
       locallyInjective_of_locallyPathConnected L (hc h) hq⟩
   · intro h hn
-    have hq := Bool.eq_false_iff.mpr (mt (site_cut L).mpr hn)
+    have hq := Bool.eq_false_iff.mpr fun hq ↦ (site_category L).mpr hq hn
     exact (injective_paths L (hc h) hq).1 inferInstance
 
-/-- Countable Alexandrov vertex, still with an arbitrary choice of marked sites. -/
+/-- Countable Alexandrov vertex, still with an arbitrary choice of sites. -/
 theorem original_restrictions [Countable F] [AlexandrovDiscrete F] :
     OriginalRestrictions X := by
   have : SecondCountableTopology F := by infer_instance

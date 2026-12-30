@@ -14,15 +14,16 @@ import Mathlib.Analysis.Real.Cardinality
 import Mathlib.Data.Fintype.Card
 
 /-!
-# Recognising labelled leaves after attaching at marked sites
+# Recognising labelled leaves after attaching spaces
 
 The number of strict predecessors of a leaf without branching live
 successors is its branch height plus one. Openness of the original
 subspace and the retraction preserve this count. Consequently
 an autohomeomorphism carrying an original leaf to an original leaf fixes
-it. Any continuous real function takes only countably many values off
-the original space. Thus a homeomorphism cannot move the closure of all
-active sites into the attachments if that closure maps onto an interval.
+it. A continuous real function takes only countably many values on
+the new points in any Lindelöf subspace. Thus a homeomorphism cannot
+move all active sites of a Lindelöf base into the attachments if
+their closure maps onto an interval.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -175,15 +176,14 @@ theorem leaf_fixed_of_spine (e : Y ≃ₜ Y) (s : A.Index)
     exact (L.leaf_not_live s ((live_iff e _).mp h)).elim
 
 omit hoff in
-/-- The image of the attachments under a continuous real function is countable. -/
-theorem countable_image_compl {f : Y → ℝ} (hf : Continuous f) :
-    (f '' (range L.i)ᶜ).Countable := by
-  refine (A.count.image (f ∘ L.sectionMap)).mono ?_
+/-- A Lindelöf test sees only countably many real values in the attachments. -/
+theorem countable_image_compl {f : Y → ℝ} (hf : Continuous f) {K : Set Y}
+    (hk : IsLindelof K) : (f '' (K \ range L.i)).Countable := by
+  refine ((L.small K hk).image (f ∘ L.sectionMap)).mono ?_
   rintro _ ⟨y, hy, rfl⟩
-  obtain ⟨d, _, hd⟩ := L.over _ hy
-  have hs := L.gen y
-  rw [hd] at hs
-  exact ⟨d, d.property, (hs.map hf).eq⟩
+  exact ⟨_, mem_image_of_mem _ hy, ((L.specializes_proj y).map hf).eq⟩
+
+variable [LindelofSpace A.B]
 
 omit hoff in
 /-- Some active site must go to the original open subspace. -/
@@ -192,15 +192,17 @@ theorem active_site_in_range (h : RowPattern A) (e : Y ≃ₜ Y) :
   obtain ⟨t, ht, hi⟩ := h.interval
   let f := t ∘ L.proj ∘ e.symm
   have hf : Continuous f := ht.comp (L.continuous_proj.comp e.symm.continuous)
-  have hn : ¬Ioo (0 : ℝ) 1 ⊆ f '' (range L.i)ᶜ := fun hs ↦
+  let K := range (e ∘ L.sectionMap)
+  have hk : IsLindelof K := isLindelof_range (e.continuous.comp L.continuous_sectionMap)
+  have hn : ¬Ioo (0 : ℝ) 1 ⊆ f '' (K \ range L.i) := fun hs ↦
     zero_lt_one.not_ge (Cardinal.Real.Ioo_countable_iff.mp
-      ((L.countable_image_compl hf).mono hs))
+      ((L.countable_image_compl hf hk).mono hs))
   obtain ⟨z, hz, hne⟩ := not_subset.mp hn
   obtain ⟨b, hb, he⟩ := hi hz
   have hm : e (L.sectionMap b) ∈ range L.i := by
     by_contra h
     apply hne
-    refine ⟨_, h, ?_⟩
+    refine ⟨_, ⟨mem_range_self b, h⟩, ?_⟩
     change t (L.proj (e.symm (e (L.sectionMap b)))) = z
     rw [e.symm_apply_apply, L.left_proj, he]
   obtain ⟨_, hy, d, hd, rfl⟩ := mem_closure_iff.mp hb _
