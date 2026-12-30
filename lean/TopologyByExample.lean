@@ -6867,6 +6867,8 @@ public import TopologyByExample.Spaces.ReflectionTree
 public import TopologyByExample.Spaces.RealDirectSumCountability
 public import TopologyByExample.Spaces.RealDirectSumWedge
 public import TopologyByExample.Spaces.RealExtensions
+public import TopologyByExample.Spaces.BooleanLuzin.Example
+public import TopologyByExample.Spaces.BooleanLuzin.Profile
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealWithTwoGenericPoints
 public import TopologyByExample.Spaces.ReciprocalLine
