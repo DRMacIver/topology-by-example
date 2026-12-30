@@ -4203,6 +4203,10 @@ public import TopologyByExample.Spaces.CofiniteDescendingCircles
 public import TopologyByExample.Spaces.CofiniteOrdinalColumns
 public import TopologyByExample.Spaces.CofiniteOrdinalColumns.Basic
 public import TopologyByExample.Spaces.CofiniteOrdinalColumns.Rigid
+public import TopologyByExample.Spaces.CofiniteTorus.Example
+public import TopologyByExample.Spaces.CofiniteTorus.Half
+public import TopologyByExample.Spaces.CofiniteTorus.Puncture
+public import TopologyByExample.Spaces.CofiniteTorus.Rational
 public import TopologyByExample.Spaces.CountableDeletionToronto
 public import TopologyByExample.Spaces.DeletionToronto
 public import TopologyByExample.Spaces.DeletionTorontoInitial
