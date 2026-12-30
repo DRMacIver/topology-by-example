@@ -4204,6 +4204,8 @@ public import TopologyByExample.Spaces.BoundaryGerms.Marks
 public import TopologyByExample.Spaces.BoundaryGerms.Partitions
 public import TopologyByExample.Spaces.BoundaryGerms.Shells
 public import TopologyByExample.Spaces.BoundaryGerms.Shrinking
+public import TopologyByExample.Spaces.BoundaryGerms.Obstructions
+public import TopologyByExample.Spaces.BoundaryGerms.Rows
 public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
 public import TopologyByExample.Spaces.BoundaryGerms.Reserve
 public import TopologyByExample.Spaces.BoundaryGerms.Supports
