@@ -9,21 +9,37 @@ lean: TopologyByExample.NodecOrbit.exists_core
 ---
 ## Statement
 
-Assume that [a Luzin set exists](../axioms/exists-luzin-set.md).
-There is a crowded completely normal Hausdorff space of countable
-π-weight which is simultaneously [nodec](../properties/nodec.md),
-[extremally disconnected](../properties/extremally-disconnected.md)
-and [Pytkeev](../properties/pytkeev.md). It is hereditarily separable,
-hereditarily Lindelöf and hereditarily Rothberger, and is a strongly
-paracompact van Douwen D-space. It has neither a σ-locally finite
-network nor a locally countable network.
+Assume that [a Luzin set exists](../axioms/exists-luzin-set.md). There is a
+dense Luzin set $S$ in [Baire space](../spaces/baire-space/index.md) such that
+for every free ultrafilter $r$ on $\mathbb N$ the
+[translated refinement](translated-nodec-traces.md) $X_r(S)$ has all of the
+following properties.
+
+* It is [Hausdorff](../properties/t2.md),
+  [completely normal](../properties/completely-normal.md) and hence normal,
+  and has no [isolated point](../properties/has-isolated-point.md).
+* It has [countable π-weight](../properties/countable-pi-weight.md), so it is
+  [separable](../properties/separable.md) and satisfies the
+  [countable chain condition](../properties/countable-chain-condition.md).
+* It is [nodec](../properties/nodec.md),
+  [extremally disconnected](../properties/extremally-disconnected.md) and
+  [Pytkeev](../properties/pytkeev.md).
+* It is [hereditarily separable](../properties/hereditarily-separable.md) and
+  [hereditarily Lindelöf](../properties/hereditarily-lindelof.md), and all its
+  subspaces are [Rothberger](../properties/rothberger.md).
+* It is [strongly paracompact](../properties/strongly-paracompact.md) and a
+  [van Douwen D-space](../properties/van-douwen-d-space.md).
+* It has neither a
+  [σ-locally finite network](../properties/sigma-locally-finite-network.md) nor a
+  [locally countable network](../properties/locally-countable-network.md). In
+  particular it has no [countable network](../properties/countable-network.md)
+  and no [countable $k$-network](../properties/countable-k-network.md).
 
 ## Proof
 
-Adjoin all eventually zero branches to a Luzin set in Baire space.
+Adjoin all eventually zero sequences to a Luzin set in Baire space.
 The result $S$ is dense and remains a Luzin set since we have added
-only countably many points. Take any
-[translated nodec refinement](translated-nodec-traces.md) $X_r(S)$.
+only countably many points. Let $r$ be any free ultrafilter on $\mathbb N$.
 
 Each nonempty basic trace $U^*$ contains $S\cap U$. Thus there are
 no isolated points and the intersections of $S$ with nonempty

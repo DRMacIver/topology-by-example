@@ -71,13 +71,24 @@ theorem unique {z w : Lift r S × Lift s S} (hz : z ∈ relation S r s d k)
 
 /-- Equal parity choices separate the shifted graph. Opposite choices
 separate the diagonal. The same argument works beyond any finite
-initial segments. -/
-theorem discrete_relations (S : Set Branch) (r s : Free) :
-    ∃ d ≤ 1, ∀ k, IsDiscrete (relation S r s d k) := by
+initial segments. For equal ultrafilters the shifted graph always works. -/
+theorem closed_discrete_relations (S : Set Branch) (r s : Free) :
+    ∃ d ≤ 1, (r = s → d = 1) ∧
+      ∀ k, IsClosed (relation S r s d k) ∧ IsDiscrete (relation S r s d k) := by
   obtain ⟨a, ha, hr⟩ := parity r
   obtain ⟨b, hb, hs⟩ := parity s
   let d : ℕ := if a = b then 1 else 0
-  refine ⟨d, by unfold d; split <;> decide, fun k ↦ ?_⟩
+  have heq : r = s → d = 1 := by
+    intro h
+    have hs' : {n : ℕ | n % 2 = b} ∈ r.val := by
+      rw [h]
+      exact hs
+    have hm : {n : ℕ | n % 2 = a} ∩ {n : ℕ | n % 2 = b} ∈ r.val := inter_mem hr hs'
+    obtain ⟨n, hn, hn'⟩ := Ultrafilter.nonempty_of_mem hm
+    change n % 2 = a at hn
+    change n % 2 = b at hn'
+    exact if_pos (hn.symm.trans hn')
+  refine ⟨d, by unfold d; split <;> decide, heq, fun k ↦ ⟨closed_relation S r s d k, ?_⟩⟩
   let A := {n : ℕ | n % 2 = a} ∩ Ici (k + d)
   let B := {n : ℕ | n % 2 = b} ∩ Ici k
   have hA : A ∈ r.val := inter_mem hr (r.property (Ici_mem_atTop _))
@@ -93,5 +104,10 @@ theorem discrete_relations (S : Set Branch) (r s : Free) :
   refine Subset.antisymm (fun w hw ↦ (unique (A := A) (B := B) hz hw.2
     (fun _ h ↦ h.2) (fun _ h ↦ h.2) he hw.1.1 hw.1.2).symm) ?_
   exact singleton_subset_iff.mpr ⟨⟨mem_gate _ hA, mem_gate _ hB⟩, hz⟩
+
+theorem discrete_relations (S : Set Branch) (r s : Free) :
+    ∃ d ≤ 1, ∀ k, IsDiscrete (relation S r s d k) := by
+  obtain ⟨d, hd, -, h⟩ := closed_discrete_relations S r s
+  exact ⟨d, hd, fun k ↦ (h k).2⟩
 
 end TopologyByExample.NodecOrbit

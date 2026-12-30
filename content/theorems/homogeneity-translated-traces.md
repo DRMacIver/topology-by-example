@@ -1,16 +1,18 @@
 ---
-name: 'Strong local homogeneity of the translated refinement of a subgroup'
+name: 'Translated refinements of subgroups of Baire space are homogeneous and strongly locally homogeneous'
 kind: general
 concerns:
   properties: [strongly-locally-homogeneous, homogeneous, nodec]
 status: lean
-lean: TopologyByExample.NodecOrbit.Subgroup.strongly_locally_homogeneous
+lean: TopologyByExample.NodecOrbit.Subgroup.homogeneity
 ---
 ## Statement
 
-For any subgroup $S$ of the Boolean group of branches, the
-[translated refinement](translated-nodec-traces.md) $X_r(S)$
-is homogeneous and
+Give [Baire space](../spaces/baire-space/index.md) $\mathbb N^{\mathbb N}$ the
+group operation $\oplus$ of coordinatewise bitwise exclusive or. For any
+subgroup $S$ and any free ultrafilter $r$ on $\mathbb N$, the
+[translated refinement](translated-nodec-traces.md) $X_r(S)$ is
+[homogeneous](../properties/homogeneous.md) and
 [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md).
 
 ## Proof

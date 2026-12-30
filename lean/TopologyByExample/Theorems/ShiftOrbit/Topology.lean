@@ -80,17 +80,9 @@ theorem extremal : ExtremallyDisconnected (a.Lift r) :=
 
 /-- The closure of an accepted ordinary patch can avoid a projected
 nowhere dense set off its centre. -/
-theorem nodec : NodecSpace (a.Lift r) := by
-  intro A hn
-  have h := nowhereDense_image (a.direction r) (S := range a.orbit) a.dense hn
-  have ho := isClosed_closure (s := project '' A) |>.isOpen_compl
-  have hd := interior_eq_empty_iff_dense_compl.mp h
-  refine isOpen_compl_iff.mp ((model _ _).isOpen_iff.mpr fun x hx ↦ ?_)
-  obtain ⟨V, hv, hv', hs⟩ := a.remote r x.val.property ho hd
-  refine ⟨V, hv', hv, fun z hz ha ↦ ?_⟩
-  rcases hs (BooleanLuzin.mem_closure hz) with he | hm
-  · exact hx (project_injective he ▸ ha)
-  exact hm (subset_closure (mem_image_of_mem _ ha))
+theorem nodec : NodecSpace (a.Lift r) :=
+  nodec_of_remote (a.direction r) (S := range a.orbit) a.dense
+    fun _ hx _ ho hd ↦ a.remote r hx ho hd
 
 /-- The lift of a free dense orbit of a mixing action of an infinite group. -/
 theorem lift_properties [Infinite G] :

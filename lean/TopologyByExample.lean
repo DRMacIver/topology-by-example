@@ -4941,6 +4941,10 @@ public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.NodecCompactSets
 public import TopologyByExample.Theorems.NodecCoveringDimension
 public import TopologyByExample.Theorems.NodecCoverings
+public import TopologyByExample.Theorems.NodecOrbit.Action
+public import TopologyByExample.Theorems.NodecOrbit.Graph
+public import TopologyByExample.Theorems.NodecOrbit.Profile
+public import TopologyByExample.Theorems.NodecOrbit.Recursion
 public import TopologyByExample.Theorems.NodecOrbitDegree
 public import TopologyByExample.Theorems.NodecOrder
 public import TopologyByExample.Theorems.NodecSequences

@@ -98,4 +98,18 @@ theorem pair (f : Branch) {M : Set Branch} (hm : IsMeagre M) :
   exact ⟨fun n ↦ (p n).val.1, fun n ↦ (p n).val.2, funext fun n ↦ (p n).property,
     fun h ↦ hp (.inl (.inl h)), fun h ↦ hp (.inl (.inr h)), fun h ↦ hp (.inr h)⟩
 
+theorem read_le (x y : Branch) (n : ℕ) : read x y n ≤ max (x n) (y n) := by
+  change (if cutoff (x n) < y n then y n else x n).unpair.1 ≤ _
+  split
+  · exact (Nat.unpair_left_le _).trans (le_max_right _ _)
+  · exact (Nat.unpair_left_le _).trans (le_max_left _ _)
+
+/-- The code is continuous, bounded by the larger coordinate, and takes every
+value on a pair avoiding a given meagre set along with its sum. -/
+theorem pair_code : Continuous (fun z : Branch × Branch ↦ read z.1 z.2) ∧
+    (∀ x y n, read x y n ≤ max (x n) (y n)) ∧
+    ∀ (f : Branch) (M : Set Branch), IsMeagre M →
+      ∃ x y : Branch, read x y = f ∧ x ∉ M ∧ y ∉ M ∧ x ⊕ₙ y ∉ M :=
+  ⟨continuous_read, read_le, fun f _ hm ↦ pair f hm⟩
+
 end TopologyByExample.NodecOrbit

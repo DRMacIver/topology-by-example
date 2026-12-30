@@ -1221,6 +1221,17 @@ refinements, and `Maximal` puts them on any countably infinite group.
 `Arithmetic` and `Progressions` give the density of polynomial tuples and its
 consequences for polynomial maps, integer arithmetic and translations.
 
+### Clopen refinements of Boolean subgroups of Baire space
+
+`Theorems/NodecOrbit` uses coordinatewise exclusive or on Baire space (`Boolean`).
+`Codes` and `Shift` choose pairs outside a meagre set with a prescribed code, or
+related by the left shift. `Stage` and `Recursion` build a Luzin subgroup under CH
+whose square is coded onto Baire space. `Direction` translates one shell
+ultrafilter to all points and proves that dense sets have nodec refinements,
+`Action` treats homogeneity for subgroups, and `Luzin` and `Profile` give the
+properties of the refinements of dense Luzin sets. `Shell` and `Graph` find closed
+discrete tail relations in products of two refinements.
+
 ### Clopen refinements of Sierpiński sets under CH
 
 `Theorems/BooleanSierpinski` topologises a set of finite outer measure by traces

@@ -94,6 +94,7 @@ theorem seed_subgroup : Subgroup seed := by
   refine ⟨max n m, fun k hk ↦ ?_⟩
   simp [plus, hn k ((le_max_left _ _).trans hk), hm k ((le_max_right _ _).trans hk)]
 
+/-- Extend a finite sequence by zeros. -/
 def truncate (n : ℕ) (f : Fin n → ℕ) : Branch := fun i ↦ if hi : i < n then f ⟨i, hi⟩ else 0
 
 theorem seed_countable : seed.Countable := by

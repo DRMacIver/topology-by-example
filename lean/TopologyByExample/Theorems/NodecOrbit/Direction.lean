@@ -70,6 +70,7 @@ abbrev Lift (S : Set Branch) := BooleanLuzin.Space (direction r) S
 
 variable {S : Set Branch}
 
+/-- The ordinary labels separate points. -/
 instance : T2Space (Lift r S) := BooleanLuzin.t2
 
 /-- The old labels give a bijection with the original subset. -/
@@ -86,16 +87,7 @@ theorem extremal (hd : Dense S) : ExtremallyDisconnected (Lift r S) :=
   extremallyDisconnected (direction r) hd
 
 /-- Traces on any dense subset give a nodec space. -/
-theorem nodec (hd : Dense S) : NodecSpace (Lift r S) := by
-  intro A hn
-  have h := nowhereDense_image (direction r) hd hn
-  have ho := isClosed_closure (s := project '' A) |>.isOpen_compl
-  have hd' := interior_eq_empty_iff_dense_compl.mp h
-  refine isOpen_compl_iff.mp ((model _ _).isOpen_iff.mpr fun x hx ↦ ?_)
-  obtain ⟨V, hv, hv', hs⟩ := remote r (project x) ho hd'
-  refine ⟨V, hv', hv, fun z hz ha ↦ ?_⟩
-  rcases hs (BooleanLuzin.mem_closure hz) with he | hm
-  · exact hx (project_injective he ▸ ha)
-  exact hm (subset_closure (mem_image_of_mem _ ha))
+theorem nodec (hd : Dense S) : NodecSpace (Lift r S) :=
+  nodec_of_remote (direction r) hd fun x _ _ ho hd' ↦ remote r x ho hd'
 
 end TopologyByExample.NodecOrbit

@@ -1,5 +1,5 @@
 ---
-name: 'Translating a single ultrafilter to obtain a nodec refinement'
+name: 'The translates of one shell ultrafilter give a nodec refinement of every dense subset of Baire space'
 kind: general
 concerns:
   properties: [nodec, extremally-disconnected, zero-dimensional, countable-pi-weight]
@@ -8,18 +8,20 @@ lean: TopologyByExample.NodecOrbit.nodec
 ---
 ## Statement
 
-In [Baire space](../spaces/baire-space/index.md)
-$P=\mathbb N^{\mathbb N}$ use coordinatewise bitwise exclusive or
-$\oplus$. Fix a free ultrafilter $r$ on $\mathbb N$ and choose
-[a shell ultrafilter](branch-shell-ultrafilters.md) $p$ at $0$
-with prescription $r$. At $x$ use its translate $p_x=x\oplus p$,
-so $U\in p_x$ precisely when $x\oplus U\in p$.
+Give [Baire space](../spaces/baire-space/index.md)
+$P=\mathbb N^{\mathbb N}$ the group operation $\oplus$ of coordinatewise
+bitwise exclusive or. For a free ultrafilter $r$ on $\mathbb N$ fix an
+ultrafilter $p$ on $P$ satisfying the three conditions for
+[shell ultrafilters](branch-shell-ultrafilters.md) at the zero sequence with
+the given $r$. For $x\in P$ let $p_x$ be the translate of $p$ by $x$, so
+$U\in p_x$ precisely when $x\oplus U\in p$.
 
-For any dense $S\subseteq P$ let $X_r(S)$ be $S$ with base
+For any $S\subseteq P$ the *translated refinement* $X_r(S)$ is the set $S$
+with base
 $$
 U^*=\{x\in S:U\in p_x\},\qquad U\subseteq P\text{ open}.
 $$
-Then $X_r(S)$ is [nodec](../properties/nodec.md).
+If $S$ is dense in $P$, then $X_r(S)$ is [nodec](../properties/nodec.md).
 
 ## Proof
 

@@ -66,6 +66,11 @@ theorem strongly_locally_homogeneous : StronglyLocallyHomogeneousSpace (Lift r S
   OpenProblems.Solutions.ClopenTranslationSwap.stronglyLocallyHomogeneousSpace_of_zeroDimensional
     (hs.transitive r)
 
+/-- Refinements of subgroups are homogeneous, also locally. -/
+theorem homogeneity :
+    HomogeneousSpace (Lift r S) ∧ StronglyLocallyHomogeneousSpace (Lift r S) :=
+  ⟨hs.homogeneous r, hs.strongly_locally_homogeneous r⟩
+
 theorem uncountable_patch (hn : ¬ S.Countable) (hd : seed ⊆ S) (U : Set Branch)
     (ho : IsOpen U) (hu : U.Nonempty) : ¬ (S ∩ U).Countable := by
   intro hc

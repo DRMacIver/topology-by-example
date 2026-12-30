@@ -1,5 +1,5 @@
 ---
-name: 'Choosing a branch and its shift outside a meagre set'
+name: 'Some point of Baire space, its left shift and their sum all avoid a given meagre set'
 kind: general
 concerns:
   properties: [baire, countable-extent]
@@ -10,8 +10,8 @@ lean: TopologyByExample.NodecOrbit.shift_pair
 
 Write $\oplus$ for coordinatewise bitwise exclusive or on
 [Baire space](../spaces/baire-space/index.md) $P=\mathbb N^{\mathbb N}$,
-and let $T$ be the left shift, $Tx(n)=x(n+1)$. For any meagre
-$M\subseteq P$ there is an $x$ with $x,Tx,x\oplus Tx\notin M$.
+and let $T:P\to P$ be the left shift, $Tx(n)=x(n+1)$. For any meagre
+$M\subseteq P$ there is an $x\in P$ with $x,Tx,x\oplus Tx\notin M$.
 
 ## Proof
 

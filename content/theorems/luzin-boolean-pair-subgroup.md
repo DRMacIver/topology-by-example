@@ -1,5 +1,5 @@
 ---
-name: 'A Luzin subgroup coding every branch by pairs'
+name: 'Under CH, a Luzin subgroup of Baire space whose pairs code every point'
 kind: general
 concerns:
   properties: [baire, countable-extent, omega-menger, projectively-menger]
@@ -11,11 +11,11 @@ lean: TopologyByExample.NodecOrbit.exists_good
 
 Assume the [continuum hypothesis](../axioms/ch.md). Give
 [Baire space](../spaces/baire-space/index.md) $P=\mathbb N^{\mathbb N}$
-the operation $\oplus$ of coordinatewise bitwise exclusive or.
-Write $C$ for the [pair code](boolean-pair-code.md) and $T$ for
-the left shift. There is a subgroup $S\subseteq P$ such that
+the group operation $\oplus$ of coordinatewise bitwise exclusive or.
+Write $C:P^2\to P$ for the [pair code](boolean-pair-code.md) and $T$ for
+the left shift, $Tx(n)=x(n+1)$. There is a subgroup $S\subseteq P$ such that
 
-* $S$ contains every eventually zero branch,
+* $S$ contains every eventually zero sequence,
 * $S$ is a Luzin set, meaning it is uncountable and meets each
   meagre set countably,
 * $C(S\times S)=P$, and
@@ -24,9 +24,9 @@ the left shift. There is a subgroup $S\subseteq P$ such that
 ## Proof
 
 The countable base gives at most continuum many closed sets.
-List the closed nowhere dense sets as $F_\alpha$ and all branches
+List the closed nowhere dense sets as $F_\alpha$ and all points of $P$
 as $f_\alpha$ for $\alpha<\omega_1$, allowing repetitions. Start
-with the countable subgroup of eventually zero branches. At each
+with the countable subgroup of eventually zero sequences. At each
 stage let $H$ be the union of that subgroup and all earlier
 subgroups. It is countable. We will extend it while keeping all
 new points out of the meagre set
@@ -45,7 +45,7 @@ $$
 Adjoin the resulting $z,Tz$ to $K$. The same calculation keeps the
 new points out of $M$, and $z$ did not occur at any earlier stage.
 
-In the union $S$ all targets have been coded. The fresh branches
+In the union $S$ all targets have been coded. The fresh points
 $z$ witness the last condition and hence uncountability. Each
 $F_\beta$ meets $S$ only in the countable group already present
 before stage $\beta$. Every meagre set is covered by countably
