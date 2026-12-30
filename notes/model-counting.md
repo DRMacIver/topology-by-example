@@ -151,7 +151,8 @@ on spaces.
 * `rows project` is convenient for small ad hoc questions. With `--count-only` it
   counts the row engine's ZFC projection directly. Use `--assumptions` for signed
   restrictions there. `--where` and `--status` do not constrain that count. Without
-  `--count-only` it materialises patterns up to `--limit` and matches indexed evidence.
+  `--count-only` it materialises the patterns and matches indexed evidence. More than
+  `--limit` patterns is an error, not a truncated answer.
   Use positive `--ambient compact,t2` disjoint from the listed properties, and
   `--view marginals|pairs|gaps` with filters for analysis. Ad hoc projections skip pending
   analysis and have a different witness pool from installed studies.
@@ -680,7 +681,8 @@ estimated $-\log_2(1-f)$ upper-bit gain only for the distribution sampled and
 a successful exclusion. It says nothing about the likelihood of a proof.
 Use a held-out sample to evaluate a shortlist, report seed, sample size and
 filters, and recount promising changes exactly. The [one per cent experiment](one-percent/README.md)
-found witnesses for 255 of 258 promising exclusions. See also the
+found witnesses for 255 of 258 promising exclusions, 214 in ZFC and 41 under
+additional axioms. See also the
 [triple ranking](triple-priorities/README.md) for overlap and sampling bias.
 
 ## Snapshots and credit
