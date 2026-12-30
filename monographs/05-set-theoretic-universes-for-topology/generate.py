@@ -215,16 +215,162 @@ def tex_escape(text: str) -> str:
 
 def tex_mixed(text: str) -> str:
     """Convert text that may contain inline $...$ math and Unicode into pure-ASCII LaTeX."""
+    return format_math_text(text)
+
+
+_UNICODE_COMPOUNDS: list[tuple[str, str]] = [
+    ("2^{\u2135\u2080} < 2^{\u2135\u2081}", r"$2^{\aleph_0} < 2^{\aleph_1}$"),
+    ("2^{\u2135_0} < 2^{\u2135_1}", r"$2^{\aleph_0} < 2^{\aleph_1}$"),
+    ("2^\u2135\u2081 > \U0001d520", r"$2^{\aleph_1} > \mathfrak{c}$"),
+    ("2^\U0001d520", r"$2^{\mathfrak{c}}$"),
+    ("2^\u2135", r"$2^{\aleph}$"),
+    ("\u03b2\u2115\u2216\u2115", r"$\beta\mathbb{N}\setminus\mathbb{N}$"),
+    ("\u03b2\u2115", r"$\beta\mathbb{N}$"),
+    ("\u2115*", r"$\mathbb{N}^*$"),
+    ("\U0001d51f > \u2135\u2081", r"$\mathfrak{b} > \aleph_1$"),
+    ("\U0001d521 > \u2135\u2081", r"$\mathfrak{d} > \aleph_1$"),
+    ("\U0001d530 = \u2135\u2081", r"$\mathfrak{s} = \aleph_1$"),
+    ("\U0001d531 > \u2135\u2081", r"$\mathfrak{t} > \aleph_1$"),
+    ("MA(\u2135\u2081)", r"$\mathsf{MA}(\aleph_1)$"),
+    ("cov(M) > \u2135\u2081", r"$\operatorname{cov}(\mathcal{M}) > \aleph_1$"),
+    ("non(M) > \u2135\u2081", r"$\operatorname{non}(\mathcal{M}) > \aleph_1$"),
+    ("\u2135\u2080", r"$\aleph_0$"),
+    ("\u2135\u2081", r"$\aleph_1$"),
+    ("\u2135\u2082", r"$\aleph_2$"),
+    ("\u2135\u2083", r"$\aleph_3$"),
+    ("\u03c9\u2081", r"$\omega_1$"),
+    ("\u03c9\u2082", r"$\omega_2$"),
+    ("\u03b1\u2081", r"$\alpha_1$"),
+    ("\u03b1\u2082", r"$\alpha_2$"),
+    ("T\u2080", r"$T_0$"),
+    ("T\u2081", r"$T_1$"),
+    ("dim \u2264 k", r"$\dim \le k$"),
+    ("weight \u2264 \u03c4", r"weight $\le \tau$"),
+]
+
+_ASCII_MATH_SUBS: list[tuple[str, str]] = [
+    (r"2\^aleph_2 <= c", r"$2^{\aleph_2} \le \mathfrak{c}$"),
+    (r"\b2\^c\b", r"$2^{\mathfrak{c}}$"),
+    (r"d_cl\(omega1\) <= c", r"$d_{\mathrm{cl}}(\omega_1) \le \mathfrak{c}$"),
+    (r"\bMA\(aleph_1\)", r"$\\mathsf{MA}(\\aleph_1)$"),
+    (r"cov\(M\) = aleph_1 < c", r"$\\operatorname{cov}(\\mathcal{M}) = \\aleph_1 < \\mathfrak{c}$"),
+    (r"non\(N\) = aleph_1", r"$\\operatorname{non}(\\mathcal{N}) = \\aleph_1$"),
+    (r"cof\(N\) = aleph_1", r"$\\operatorname{cof}(\\mathcal{N}) = \\aleph_1$"),
+    (r"cov\(N\) = c\b", r"$\\operatorname{cov}(\\mathcal{N}) = \\mathfrak{c}$"),
+    (r"\bs < c and s < aleph_omega\b", r"$\\mathfrak{s} < \\mathfrak{c}$ and $\\mathfrak{s} < \\aleph_\\omega$"),
+    (r"\bs < c\b", r"$\\mathfrak{s} < \\mathfrak{c}$"),
+    (r"\bs <= aleph_2\b", r"$\\mathfrak{s} \\le \\aleph_2$"),
+    (r"\bd <= aleph_2\b", r"$\\mathfrak{d} \\le \\aleph_2$"),
+    (r"\bt = c\b", r"$\\mathfrak{t} = \\mathfrak{c}$"),
+    (r"\bb = c\b", r"$\\mathfrak{b} = \\mathfrak{c}$"),
+    (r"\bc = aleph_2\b", r"$\\mathfrak{c} = \\aleph_2$"),
+    (r"\bc >= aleph_3\b", r"$\\mathfrak{c} \\ge \\aleph_3$"),
+    (r"\bu < a\b", r"$\\mathfrak{u} < \\mathfrak{a}$"),
+    (r"\bt > aleph_1\b", r"$\\mathfrak{t} > \\aleph_1$"),
+    (r"\bP_aleph2\b", r"$P_{\\aleph_2}$"),
+    (r"\bS_1\(Gamma, Gamma\)", r"$S_1(\\Gamma, \\Gamma)$"),
+    (r"\bC_p\(X\)", r"$C_p(X)$"),
+    (r"\bC\(omega\*\)", r"$C(\\omega^*)$"),
+    (r"\bG_delta\b", r"$G_\\delta$"),
+    (r"\bdelta_p\b", r"$\\delta_p$"),
+    (r"\bgamma_p\b", r"$\\gamma_p$"),
+    (r"Sigma\^0", r"$\\Sigma^0$"),
+    (r"beta N \\ N", r"$\\beta\\mathbb{N}\\setminus\\mathbb{N}$"),
+    (r"\baleph_1\b", r"$\\aleph_1$"),
+    (r"\baleph_2\b", r"$\\aleph_2$"),
+    (r"\baleph_omega\b", r"$\\aleph_\\omega$"),
+    (r"\bomega_1\b", r"$\\omega_1$"),
+    (r"\bomega_2\b", r"$\\omega_2$"),
+    (r"\bomega1\b", r"$\\omega_1$"),
+    (r"\bomega2\b", r"$\\omega_2$"),
+    (r"\bT5\b", r"$T_5$"),
+    (r"\bT_0\b", r"$T_0$"),
+    (r"\bT_1\b", r"$T_1$"),
+    (r"\bF\+", r"$F^+$"),
+    (r"\bQ-set\b", r"$Q$-set"),
+    (r"\bP-point\b", r"$P$-point"),
+    (r"\bQ-point\b", r"$Q$-point"),
+    (r"\bD-space\b", r"$D$-space"),
+    (r"\bc-Luzin\b", r"$\\mathfrak{c}$-Luzin"),
+    (r"\bsigma-centred\b", r"$\\sigma$-centred"),
+    (r"\bat most c\b", r"at most $\\mathfrak{c}$"),
+    (r"\bcardinality b\b", r"cardinality $\\mathfrak{b}$"),
+    (r"\binvariant ni\b", r"invariant $\\mathfrak{ni}$"),
+    (r"\bnumber p\b", r"number $\\mathfrak{p}$"),
+    (r"<= c\b", r"$\\le \\mathfrak{c}$"),
+    (r"\[0,1\]", r"$[0, 1]$"),
+    (r"\bdim <= k\b", r"$\\dim \\le k$"),
+    (r"\bweight <= \\tau\b", r"weight $\\le \\tau$"),
+]
+
+_NAME_DIACRITICS: list[tuple[str, str]] = [
+    ("Lindelof", r'Lindel{\"o}f'),
+    ("Szentmiklossy", r"Szentmikl{\'o}ssy"),
+    ("Dieudonne", r"Dieudonn{\'e}"),
+    ("Raikov", r"Ra{\u{\i}}kov"),
+    ("Hajnal-Juhasz", r"Hajnal--Juh{\'a}sz"),
+    ("Howes-Miscenko", r"Howes--Mi{\v{s}}{\v{c}}enko"),
+    ("Nyikos-Soukup-Velickovic", r"Nyikos--Soukup--Veli{\v{c}}kovi{\'c}"),
+    ("Arhangel'skii", r"Arhangel'ski{\u{\i}}"),
+    ("Frechet-Urysohn", r"Fr{\'e}chet--Urysohn"),
+    ("Rudin-Keisler", r"Rudin--Keisler"),
+]
+
+_PLACEHOLDER_PREFIX = "\x00TBE"
+
+
+def _merge_adjacent_math(s: str) -> str:
+    """Merge adjacent inline math spans like '$a$$b$' into '$ab$' (never emitting '$$')."""
+    prev = None
+    while prev != s:
+        prev = s
+        s = re.sub(r"\$([^$]+)\$\$([^$]+)\$", r"$\1\2$", s)
+    return s
+
+
+def _format_plain_segment(text: str) -> str:
+    """Format a segment outside inline $...$ into clean pure-ASCII LaTeX."""
+    text = text.replace("`", "")
+    # Stash protected replacements so tex_escape doesn't escape backslashes/braces/$.
+    stashed: list[str] = []
+
+    def stash(val: str) -> str:
+        idx = len(stashed)
+        stashed.append(val)
+        return f"{_PLACEHOLDER_PREFIX}{idx}\x00"
+
+    for src, dst in _UNICODE_COMPOUNDS:
+        if src in text:
+            text = text.replace(src, stash(dst))
+    for src, dst in _NAME_DIACRITICS:
+        if src in text:
+            text = text.replace(src, stash(dst))
+    for pat, repl in _ASCII_MATH_SUBS:
+        # Handle literal replacements safely without regex backref issues.
+        text = re.sub(pat, lambda m, r=repl.replace("\\\\", "\\"): stash(r), text)
+
+    escaped = tex_escape(text)
+    for idx, val in enumerate(stashed):
+        escaped = escaped.replace(f"{_PLACEHOLDER_PREFIX}{idx}\x00", val)
+    return _merge_adjacent_math(escaped)
+
+
+def format_math_text(text: str) -> str:
+    """Convert mixed plain/Unicode/inline-$...$ text to clean pure-ASCII LaTeX."""
+    text = text.replace("`", "")
+    # First normalize full compound strings that may contain raw $...$ or braces.
+    if "2^{\u2135_0} < 2^{\u2135_1}" in text:
+        text = text.replace("2^{\u2135_0} < 2^{\u2135_1}", "$2^{\\aleph_0} < 2^{\\aleph_1}$")
     parts = text.split("$")
     if len(parts) % 2 == 1 and len(parts) > 1:
         rebuilt: list[str] = []
         for idx, part in enumerate(parts):
             if idx % 2 == 0:
-                rebuilt.append(tex_escape(part))
+                rebuilt.append(_format_plain_segment(part))
             else:
                 rebuilt.append("$" + bib_ascii(part) + "$")
-        return "".join(rebuilt)
-    return tex_escape(text)
+        return _merge_adjacent_math("".join(rebuilt))
+    return _format_plain_segment(text)
 
 
 def load_source_index() -> list[dict]:
@@ -325,9 +471,7 @@ def _collect_forcing_solutions() -> tuple[int, int, int, dict[str, list[tuple[st
                 custom_fds.add(str(fd))
         meta = cat.get(pid, {})
         domain = str(meta.get("domain", "other"))
-        title = str(meta.get("title") or meta.get("statement", "")[:72]).strip()
-        if len(title) > 74:
-            title = title[:71].rstrip() + "..."
+        title = str(meta.get("title") or meta.get("statement", "")).strip()
         best = next(a for a in awards if isinstance(a, dict) and a.get("forcing_declaration"))
         decl = str(best.get("lean_declaration", ""))
         fd = str(best.get("forcing_declaration", ""))
@@ -524,14 +668,17 @@ def generate_laws_and_axioms(u: Universe) -> str:
         r"\bottomrule",
         r"\endfoot",
     ])
+    def _fmt_lit(raw: str) -> str:
+        s = str(raw)
+        if s.startswith("~"):
+            body = tex_escape(s[1:]).replace("-", r"-\allowbreak{}")
+            return rf"$\neg$\texttt{{{body}}}"
+        body = tex_escape(s).replace("-", r"-\allowbreak{}")
+        return rf"\texttt{{{body}}}"
+
     for idx, entry in enumerate(cons_yaml, 1):
-        axs = ", ".join(tex_escape(str(a)) for a in entry.get("axioms", []))
-        note = tex_mixed(str(entry.get("note", "")).strip())
-        if len(note) > 220:
-            # Keep compact and clean without breaking inline $...$ math.
-            cut = note.rfind(" ", 0, 200)
-            if cut > 0 and note[:cut].count("$") % 2 == 0:
-                note = note[:cut].rstrip(" ,;:") + "..."
+        axs = ", ".join(_fmt_lit(a) for a in entry.get("axioms", []))
+        note = format_math_text(str(entry.get("note", "")).strip())
         lines.append(f"{idx} & {axs} & {note} \\\\")
     lines.extend([
         r"\end{longtable}",
@@ -624,7 +771,7 @@ def generate_universes_101(u: Universe, mat: Matrix) -> str:
         r"\midrule",
         r"\endfirsthead",
         r"\toprule",
-        r"\# & Profile & 13-bit vector & Construction \\",
+        r"\# & Profile & Truth pattern & Construction \\",
         r"\midrule",
         r"\endhead",
         r"\bottomrule",
@@ -685,11 +832,14 @@ def generate_universes_101(u: Universe, mat: Matrix) -> str:
 
 
 def _cell_symbol_tex(sym: str) -> str:
-    return (
-        sym.replace("\u00b1", r"$\pm$")
-        .replace("\u2212", r"$-$")
-        .replace("\u2020", r"$^\dagger$")
-    )
+    return {
+        "\u00b1\u2020": r"$\pm^\dagger$",
+        "+\u2020": r"$+^\dagger$",
+        "\u2212\u2020": r"$-^\dagger$",
+        "-\u2020": r"$-^\dagger$",
+        "\u00b1": r"$\pm$",
+        "\u2212": r"$-$",
+    }.get(sym, sym)
 
 
 def generate_matrix_and_extrema(u: Universe, mat: Matrix) -> str:
@@ -813,8 +963,8 @@ def generate_matrix_and_extrema(u: Universe, mat: Matrix) -> str:
         r"\centering",
         r"\caption{The seven maximal (top) and two minimal (bottom) answer sets for the frontier laws.}",
         r"\label{tab:app-nine-extrema}",
-        r"\small",
-        r"\begin{tabular}{@{}lp{5.8cm}rrr@{}}",
+        r"{\small\setlength{\tabcolsep}{4.5pt}",
+        r"\begin{tabular}{@{}lp{5.1cm}rrr@{}}",
         r"\toprule",
         r"Construction & Affirmative Answers & Core & Exact & Frontier \\",
         r"\midrule",
@@ -841,7 +991,7 @@ def generate_matrix_and_extrema(u: Universe, mat: Matrix) -> str:
         lines.append(f"{title} & {c_tex} & {s10} & {s13} & {s16} \\\\")
     lines.extend([
         r"\bottomrule",
-        r"\end{tabular}",
+        r"\end{tabular}}",
         r"\end{table}",
         "",
     ])
@@ -976,15 +1126,7 @@ def generate_provenance_and_lean(
         for row in items
     }
     def _clean_op_title(raw: str) -> str:
-        t = raw.replace("`", "")
-        t = t.replace("2^{\u2135_0} < 2^{\u2135_1}", "$2^{\\aleph_0} < 2^{\\aleph_1}$")
-        t = t.replace("2^\u2135", "$2^{\\aleph}$")
-        t = t.replace("2^\U0001d520", "$2^{\\mathfrak{c}}$")
-        t = t.replace("Sigma^0", "$\\Sigma^0$")
-        t = t.replace("beta N \\ N", "$\\beta\\mathbb{N}\\setminus\\mathbb{N}$")
-        t = t.replace("omega_1", "$\\omega_1$")
-        t = t.replace("<= c", "$\\le \\mathfrak{c}$")
-        return tex_mixed(t)
+        return format_math_text(raw)
 
     for pid in flagship_ids:
         if pid not in all_by_id:
