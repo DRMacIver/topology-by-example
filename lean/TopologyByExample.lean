@@ -4268,6 +4268,8 @@ public import TopologyByExample.Spaces.EvenTails
 public import TopologyByExample.Spaces.EventuallyConstantGraphValues
 public import TopologyByExample.Spaces.Fedorchuk77NotLocallyConnected
 public import TopologyByExample.Spaces.FedorchukCardinalities
+public import TopologyByExample.Spaces.Independence.DenseFedorchuk
+public import TopologyByExample.Spaces.Independence.DensePointFamilies
 public import TopologyByExample.Spaces.FedorchukNotLocallyConnected
 public import TopologyByExample.Spaces.FiniteCosingletonScott
 public import TopologyByExample.Spaces.FiniteIncidence
