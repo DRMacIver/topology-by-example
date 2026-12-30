@@ -9186,6 +9186,7 @@ public import TopologyByExample.Theorems.LineBridges.Avoid
 public import TopologyByExample.Theorems.LineBridges.Baire
 public import TopologyByExample.Theorems.LineBridges.Compact
 public import TopologyByExample.Theorems.LineBridges.CompactOpen
+public import TopologyByExample.Theorems.LineBridges.DispersionDimension
 public import TopologyByExample.Theorems.LineBridges.Extension
 public import TopologyByExample.Theorems.LineBridges.Invariants
 public import TopologyByExample.Theorems.LineBridges.Meta

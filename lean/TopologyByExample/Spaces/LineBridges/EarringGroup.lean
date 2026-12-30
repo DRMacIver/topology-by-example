@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.LineBridges.EarringRegular
+public import TopologyByExample.Spaces.LineBridges.EarringStars
 public import TopologyByExample.Spaces.LineBridges.SmallLoops
 public import TopologyByExample.Theorems.LineBridges.Consequences
 

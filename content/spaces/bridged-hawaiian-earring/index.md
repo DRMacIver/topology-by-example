@@ -64,5 +64,7 @@ The space is [locally metrizable](locally-metrizable.md) and
 The marks form a single
 [dense row](../../theorems/line-bridges-constant.md), which
 makes the space [strongly connected](strongly-connected.md)
-and [rigid](rigid.md). Any two distinct points are nevertheless joined by an
+and [rigid](rigid.md). It is not [finite-dimensional](finite-dimensional.md),
+but a [countable dispersion set](has-countable-dispersion-set.md) makes it
+[countable-dimensional](../../theorems/locally-metrizable-locally-compact-lindelof-dispersion-implies-countable-dimensional.md). Any two distinct points are nevertheless joined by an
 [embedded arc](arc-connected.md).

@@ -1332,6 +1332,11 @@ rows of bridges over any path connected Hausdorff space, in the fundamental grou
 and first homology. `InfiniteRank` and `Consequences` derive the failure of finite
 generation and of vanishing Euler characteristic.
 
+`Feeble` shows that adding bridges preserves and reflects feeble compactness.
+`Dispersion` moves countable dispersion sets across countable remainders, and
+`DispersionDimension` deduces countable dimension in Lindelöf, locally compact,
+locally metrizable spaces.
+
 `Theorems/RealChartPunctures` deletes a closed discrete set of points with real
 charts, leaving a path connected subspace. `Detour` and `Adjust` move a map from
 a compact Hausdorff space off one point, `Replace` moves it off all of them
@@ -1353,7 +1358,8 @@ Hausdorff subspaces, and `EarringArcs` deduces arc connectedness. `SmallLoops`
 shows that adding bridges to a path connected Hausdorff space is injective on
 homotopy groups, so the bridged earring is not semilocally simply connected.
 `EarringGroup` computes its fundamental group and first homology relative to
-those of the earring.
+those of the earring. `EarringRegular` refutes semiregularity, and `EarringStars`
+finds a countable dispersion set and refutes strong star-compactness.
 
 ### Mapping tori with cofinite height
 

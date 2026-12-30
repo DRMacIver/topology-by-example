@@ -1,5 +1,5 @@
 ---
-name: 'Countable dispersion sets and countable remainders'
+name: 'Adding or removing countably many points does not affect having a countable dispersion set'
 kind: general
 concerns:
   properties: [has-countable-dispersion-set, totally-disconnected]

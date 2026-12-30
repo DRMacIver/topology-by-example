@@ -8,13 +8,10 @@ lean: TopologyByExample.LineBridges.Rows.feeble
 ---
 ## Statement
 
-Given a space $Y$ with [line bridges](line-bridges-constant.md)
-and resulting space $X$, the following are equivalent.
-
-* $X$ is [feebly compact](../properties/feebly-compact.md).
-* $Y$ is feebly compact.
-
-Here $Y$ may be any space with the prescribed open embeddings.
+Let $X$ be built from a space $Y$ by [rows of bridges](line-bridges-constant.md)
+along open embeddings $a_{in}\colon\mathbb R\to Y$ with distinct marks. Here $Y$
+need not be Hausdorff. Then $X$ is
+[feebly compact](../properties/feebly-compact.md) if and only if $Y$ is.
 
 ## Proof
 

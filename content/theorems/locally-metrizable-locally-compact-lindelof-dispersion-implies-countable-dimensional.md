@@ -1,5 +1,5 @@
 ---
-name: 'Countable dimension from local compactness, local metrizability and dispersion in a Lindelöf space'
+name: 'Lindelöf, locally compact, locally metrizable spaces with a countable dispersion set are countable-dimensional'
 kind: implication
 hypotheses: [has-countable-dispersion-set, locally-metrizable, locally-compact, lindelof]
 conclusion: countable-dimensional
@@ -24,6 +24,6 @@ The dispersion set restricts to each piece. Thus each piece
 [has covering dimension at most one](dispersion-sigma-compact-subspace-dimension.md).
 Being compact metrizable, it is also second countable and regular,
 so it is [countable-dimensional](finite-dimensional-second-countable-regular-implies-countable-dimensional.md).
-Taking together the countably many decompositions gives a countable
-cover of the original space by zero-dimensional subspaces.
+The [countable union](countable-dimensional-from-countable-cover.md) of
+the pieces is therefore countable-dimensional.
 $\blacksquare$
