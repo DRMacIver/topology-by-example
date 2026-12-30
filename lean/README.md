@@ -1077,7 +1077,9 @@ set with no intermediate σ-compact set.
 * `Theorems/LuzinResolution` resolves points on the axis of a triangular
   prism into intervals. `Spaces/LuzinResolution/InfiniteRank` chooses the
   sites from a Luzin set, and `Spaces/LuzinResolution/Example` collects the
-  properties of the resulting space.
+  properties of the resulting space. `Spaces/LuzinResolution/Midpoint` keeps
+  only the midpoint of each interval, and `Spaces/LuzinResolution/AxisExample`
+  gives a rigid connected punctiform midpoint axis under CH.
 
 ### Ostaszewski’s perfectly normal space
 

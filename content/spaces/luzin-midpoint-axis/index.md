@@ -52,8 +52,9 @@ tail to the adjacent endpoint. In particular the axis has the
 [fixed-point property](fixed-point-property.md) and is
 [rigid](rigid.md).
 
-The choice of sites supplies $2^{\mathfrak c}$ such axes.
-All maps between different members are constant. The
+The choice of sites supplies
+[$2^{\mathfrak c}$ such axes](../../theorems/luzin-midpoint-axis-incomparable.md),
+and every continuous map between different members is constant. The
 [products of distinct members](../../theorems/luzin-midpoint-axis-products.md)
 are still connected, punctiform and rigid, and their
 [embedding order](../../theorems/luzin-midpoint-axis-order.md)

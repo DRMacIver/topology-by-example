@@ -8,10 +8,10 @@ lean: TopologyByExample.UltrafilterRows.CommonClosure.bound
 ## Statement
 
 A [locally countable](../properties/locally-countable.md)
-[shrinking](../properties/shrinking.md) space admitting an injection
-into a second-countable space with the
-[common closure property](common-closure-countable-intersections.md)
-has cardinality at most $\aleph_1$.
+[shrinking](../properties/shrinking.md) space $X$ has cardinality at most
+$\aleph_1$ whenever some injection of $X$ into a
+[second-countable](../properties/second-countable.md) space satisfies the
+[common closure condition](common-closure-countable-intersections.md).
 
 ## Proof
 

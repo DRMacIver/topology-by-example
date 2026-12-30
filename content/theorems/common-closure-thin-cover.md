@@ -1,5 +1,5 @@
 ---
-name: An increasing open cover containing only countable closed subsets in each member
+name: An increasing open cover whose members contain only countable closed sets
 kind: general
 concerns: {properties: [locally-countable, shrinking, second-countable]}
 status: lean
@@ -8,7 +8,7 @@ lean: TopologyByExample.UltrafilterRows.CommonClosure.chain
 ## Statement
 
 Suppose $X$ is [locally countable](../properties/locally-countable.md)
-and $e:X\to Y$ is an injection into a second-countable space satisfying
+and $e:X\to Y$ is an injection into a second-countable space. Suppose $e$ satisfies
 the [common closure condition](common-closure-countable-intersections.md).
 There is an increasing open cover $(U_\alpha)_{\alpha<\omega_1}$ of
 $X$ such that each closed subset of $X$ contained in one $U_\alpha$

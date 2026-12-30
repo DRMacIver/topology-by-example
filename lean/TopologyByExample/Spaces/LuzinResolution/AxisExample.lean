@@ -34,19 +34,27 @@ open Midpoint
 
 variable (ch : Cardinal.continuum.{0} = Cardinal.aleph 1)
 
+/-- The master set of sites containing every member of the family. -/
+noncomputable def ambient : Set ℝ := (Selection.family ch).choose
+
+/-- The family of subsets of the master set, indexed by sets of reals. -/
+noncomputable def members : Set ℝ → Set ℝ := (Selection.family ch).choose_spec.choose
+
+/-- The family has the test property controlling maps between its axes. -/
+theorem selected : Selection.Family (ambient ch) (members ch) :=
+  (Selection.family ch).choose_spec.choose_spec
+
 /-- The sites in the member indexed by the empty set. -/
-noncomputable def chosen : Set ℝ := (incomparable ch).choose ∅
+noncomputable def chosen : Set ℝ := members ch ∅
 
 /-- The selected midpoint axis. -/
 abbrev Example := Points (chosen ch)
 
-private theorem thin : Thin (chosen ch) := ((incomparable ch).choose_spec.1 ∅).1
+private theorem thin : Thin (chosen ch) := (selected ch).member ∅
 
-private theorem throughout : Throughout (chosen ch) := ((incomparable ch).choose_spec.1 ∅).2.1
+private theorem throughout : Throughout (chosen ch) := (selected ch).throughout ∅
 
-theorem rigidity : RigidSpace (Example ch) := by
-  obtain ⟨-, -, -, -, -, -, -, h, -⟩ := (incomparable ch).choose_spec.1 ∅
-  exact h
+theorem rigidity : RigidSpace (Example ch) := rigid (selected ch) ∅
 
 theorem hereditarilySeparable : HereditarilySeparableSpace (Example ch) := by
   have := (thin ch).hereditarilySeparable

@@ -18,10 +18,11 @@ forms:
 ## Definition
 
 Assume the [existence of a Luzin set](../../axioms/exists-luzin-set.md).
-Take the [Luzin resolution of a prism](../luzin-resolution/index.md),
-with sites [placed throughout an open set](../../theorems/luzin-resolution-placement.md)
-as in the [choice of sites](../../theorems/luzin-resolution-orbits.md).
-Over each exceptional position $(x,0,0)$ keep just the midpoint
+Take the [Luzin resolution of a prism](../luzin-resolution/index.md).
+Its sites $E$ are chosen inside an open $U\subseteq(-1,1)$ with the
+[first two properties listed here](../../theorems/luzin-midpoint-section-homeomorphisms.md).
+In particular every nonempty open subset of $U$ contains uncountably
+many sites. Over each position $(x,0,0)$ with $x\in E$ keep just the midpoint
 $z_x=0$ of the inserted interval. Keep all other fibres unchanged.
 Give this [section](../../theorems/resolved-prism-midpoint-section.md)
 the subspace topology.
@@ -42,9 +43,10 @@ Both spaces fail [local second countability](locally-second-countable.md)
 at every retained exceptional midpoint.
 
 The section has [pointed contractions](pointed-contractions.md)
-at every point. Every [homeomorphism](homeomorphism-fixed-point-property.md)
-fixes the same distinguished point, but a map towards a deleted fibre
-endpoint [has no fixed point](fixed-point-property.md).
+at every point. Some point is
+[fixed by every autohomeomorphism](../../theorems/luzin-midpoint-section-homeomorphisms.md),
+but a map towards a deleted fibre endpoint
+[has no fixed point](fixed-point-property.md).
 
 The section gives a
 [dense nullhomotopic embedding with nonmetrizable image](../../theorems/luzin-resolution-midpoint-sharpness.md).
