@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.GoodDowker.OrdinalDowker required_pos_club_2d_guessing_2d_star
-  module: TopologyByExample.Spaces.ChartOrdinal.TailCriterion
+  module: TopologyByExample.Spaces.ClubDiagonal.Applications
 forms:
   subject: Good’s ordinal Dowker space
 ---
