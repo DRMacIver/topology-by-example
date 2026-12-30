@@ -1074,6 +1074,10 @@ set with no intermediate σ-compact set.
   identifies the exceptional circles, and `SphereProperties`,
   `SphereSubsets` and `SphereCardinals` give the topology and exact
   cardinal invariants.
+* `Theorems/LuzinResolution` resolves points on the axis of a triangular
+  prism into intervals. `Spaces/LuzinResolution/InfiniteRank` chooses the
+  sites from a Luzin set, and `Spaces/LuzinResolution/Example` collects the
+  properties of the resulting space.
 
 ### Ostaszewski’s perfectly normal space
 
@@ -1083,6 +1087,13 @@ any uncountable subset has closure containing a tail. A closed set is
 either countable and compact or cocountable. The contrast between countable
 π-weight and uncountable network weight is part of the calculation in
 `Spaces.OstaszewskiCardinals`.
+
+The compact fan over this space appears in `Spaces.OstaszewskiFanExample`,
+`Spaces.OstaszewskiFanProfile` and `Spaces.OstaszewskiFanConsequences`.
+Under diamond the fan is contractible, completely normal and sequentially
+compact, but fails sequentiality. The construction uses the compact fan
+results in `Theorems.OstaszewskiFan`. Under PFA the obstruction from
+`Theorems.OrdinalContractionLocal` precludes this combination.
 
 ### Universal hereditarily indecomposable continuum
 
@@ -4556,6 +4567,12 @@ products with a second-countable factor and for closed continuous images.
 `Spaces/SuslinCantorCone.lean` uses a bounded closed interval in the selected
 Suslin line as its height. The resulting compact perfectly normal space is
 connected and totally path disconnected, but not locally connected.
+
+`Spaces/RudinDiagonal` compares two normal surfaces in ZFC.
+Rudin's piecewise linear changes of height preclude even a small diagonal.
+The second atlas uses translations in a fixed vertical coordinate, which
+give a Gδ diagonal. Neither surface admits a coarser metrizable topology.
+The proofs use the fibre tests in `Theorems/RudinDiagonal/Traces`.
 
 `Axioms/ClubGuessingStar.lean` states Good's club-guessing principle using only
 ordinal ladders and cofinal intersections. `Spaces/GoodDowker*` constructs the
