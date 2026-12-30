@@ -12,6 +12,5 @@ The puncture $X\setminus\{p\}$ is
 ## Proof
 
 Projection to the label is continuous there, since the topology
-refines that inherited from the strip. It is injective by the
-[choice of labels](choices.md). For distinct points, some coordinate
+refines that inherited from the strip. It is injective, as different entries [occupy different labels](choices.md). For distinct points, some coordinate
 of their labels differs. Its two fibres give a clopen separation. $\blacksquare$

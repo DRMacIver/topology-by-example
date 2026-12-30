@@ -1,14 +1,14 @@
 ---
-name: 'Approaching a common boundary from both sides'
+name: 'If the closures of two open sets cover the compactified strip and both sets meet one vertical line, some graph point has a sequence in each'
 order: 3
 status: lean
 lean: TopologyByExample.SequenceApex.boundary
 ---
 ## Statement
 
-Let $U,V$ be open in $Z$, with closures covering $Z$.
-Suppose a vertical line in the strip meets both.
-Some graph point has one of its external sequences entirely in $U$
+In the notation of the [definition](../index.md), let $U,V$ be open in $Z$,
+with closures covering $Z$. Suppose a vertical line $\{q\}\times\mathbb R$
+meets both. Some graph point has one of its external sequences entirely in $U$
 and the other entirely in $V$.
 
 ## Proof
@@ -22,5 +22,5 @@ is connected, the closures meet there.
 Choose such a label outside $D$ and any prescribed set of fewer
 than $\mathfrak c$ labels. At a point of the common closure on its
 line, there are sequences converging to it from $U\cap(D\times H)$
-and $V\cap(D\times H)$, by openness and density. Thus the first
-type of choice [in the construction](../index.md) applies. $\blacksquare$
+and $V\cap(D\times H)$, by openness and density. Thus the choice in the first family for the pair $U,V$ is required, and
+the chosen entry is as claimed. $\blacksquare$

@@ -41,21 +41,23 @@ of fewer than $\mathfrak c$ labels.
    predicts a point of the strip different from the entry's point.
    Reserve the predicted point's label.
 
-Make the choices with [disjoint sets of labels](results/choices.md)
-across choices. Let $X$ consist of the chosen points and $p$.
+Make the choices so that different entries [occupy different labels and none
+occupies a label reserved by another](results/choices.md). The chosen points
+form the *graph*, which has at most one point on each vertical line
+$\{q\}\times\mathbb R$. Let $X$ consist of the graph and $p$.
 The two external sequences for each chosen point are those of
 its entry. At $p$ use twice the same sequence $(q_{k(n)},n)$,
-where $k\colon\mathbb N\to\mathbb N$ takes each value infinitely
-often. Give $X$ the
+where $k\colon\mathbb N\to\mathbb N$ takes each value infinitely often.
+All these sequences lie in $D\times H$, which misses $X$ since the labels of
+the chosen points are outside $D$. Give $X$ the
 [refinement by these external sequences](../../theorems/external-sequences-closure.md).
 Thus a basic neighbourhood of $x$ is $\{x\}\cup(O\cap X)$ for an
 open $O\subseteq Z$ containing both assigned tails.
 
 ## Description
 
-The graph is [dense](results/large-projections.md) and has at most
-one point on each vertical line. Its [apex](has-dispersion-point.md)
-makes the space connected. Every [convergent sequence](sequentially-discrete.md)
+The graph is [dense in $Z$](results/large-projections.md). The space is connected, and
+the apex is a [dispersion point](has-dispersion-point.md). Every [convergent sequence](sequentially-discrete.md)
 is eventually constant, yet the space is [Baire](baire.md),
 [completely regular](completely-regular.md) and
 [Pytkeev](pytkeev.md). It has a [countable π-base](countable-pi-weight.md)

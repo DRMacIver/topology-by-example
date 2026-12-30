@@ -23,7 +23,9 @@ namespace TopologyByExample.SequenceApex
 
 /-- Keep the end and one point of the strip for each realised requirement. -/
 inductive Space where
+  /-- The end of the strip. -/
   | apex
+  /-- The point chosen for a requirement. -/
   | node (i : Index)
 
 open Space

@@ -1,12 +1,12 @@
 ---
-name: 'Continuum many nonconstant retractions'
+name: 'There are exactly continuum many nonconstant continuous self-maps'
 order: 9
 status: lean
 lean: TopologyByExample.SequenceApex.endomorphisms
 ---
 ## Statement
 
-There are exactly $\mathfrak c$ nonconstant continuous self-maps.
+There are exactly $\mathfrak c$ nonconstant continuous maps $X\to X$.
 
 ## Proof
 

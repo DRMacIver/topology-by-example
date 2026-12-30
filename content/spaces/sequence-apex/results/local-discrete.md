@@ -1,5 +1,5 @@
 ---
-name: 'Closed discrete sets in every open set'
+name: 'Every nonempty open set contains a closed discrete set of size continuum'
 order: 5
 status: lean
 lean: TopologyByExample.SequenceApex.inside
@@ -11,14 +11,14 @@ $\mathfrak c$ that is closed in $X$ and discrete.
 
 ## Proof
 
-For $t\notin H$ the trace of $C\times\{t\}$ on the graph is
-closed in $X$ since the whole line is compact in $Z$.
-It is discrete. The ambient complement of the line contains
+Let $t\in\mathbb R\setminus H$. The set $C\times\{t\}$ is compact and so closed
+in $Z$, and its trace on the graph is closed in $X$. The trace is discrete,
+since the complement of $C\times\{t\}$ in $Z$ contains
 all assigned sequences and thus gives a neighbourhood of each
 point of the trace meeting it only there.
 
-Every nonempty refined open set contains the trace of a nonempty
-ambient open set since the designated sequences have nonempty tails.
+Every nonempty open set of $X$ contains the trace of a nonempty open set
+of $Z$, one containing tails of the sequences assigned to a point.
 The latter contains a nonempty open rectangle in the strip.
 Choose $t$ in its height interval outside $H$. The part of the
 graph in this rectangle at height $t$ has cardinality

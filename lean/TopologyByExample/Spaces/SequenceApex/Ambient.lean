@@ -106,10 +106,15 @@ theorem approach {z : Ambient} {O : Set Ambient} (ho : IsOpen O) (hz : z ∈ clo
 
 /-- A possible point of the graph with two designated sequences. -/
 structure Entry where
+  /-- The possible point of the graph. -/
   point : Strip
+  /-- Its label is not one of the labels of the marks. -/
   fresh : point.1 ∉ omitted
+  /-- The two designated sequences. -/
   seq : Bool → ℕ → Ambient
+  /-- Both sequences converge to the point. -/
   tends : ∀ b, Tendsto (seq b) atTop (𝓝 (e point))
+  /-- Both sequences consist of marks. -/
   marked : ∀ b n, seq b n ∈ marks
 
 /-- Each entry occupies one label, regardless of the chosen height

@@ -17,8 +17,7 @@ $\overline U\cup\overline V$ contains $X$, hence all of $Z$.
 The label projection of $U$ contains $D$, since the sequence at
 $p$ visits every label $q_n$ in each tail. The projection of $V$
 is nonempty open, since $B$ is nonempty and $V$ contains assigned
-tails. Thus some vertical line meets both $U$ and $V$. The
-[common boundary construction](results/boundary.md) gives a graph
+tails. Thus some vertical line meets both $U$ and $V$. The [first family of choices](results/boundary.md) gives a graph
 point with one sequence entirely in $U$ and the other entirely in
 $V$. Whichever side contains this point must contain both tails
 in its ambient open part, contradicting disjointness. $\blacksquare$

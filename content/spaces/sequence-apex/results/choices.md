@@ -1,14 +1,14 @@
 ---
-name: 'The graph can be chosen'
+name: 'The entries can be chosen with distinct labels, none reserved by another entry'
 order: 1
 status: lean
 lean: TopologyByExample.SequenceApex.exists_selection
 ---
 ## Statement
 
-There is a simultaneous choice of the entries
-[in the definition](../index.md) with their occupied and reserved
-labels disjoint across choices.
+In the notation of the [definition](../index.md), one entry and one reserved
+label can be chosen for every required choice, so that different choices
+occupy different labels and no choice occupies a label reserved by another.
 
 ## Proof
 
@@ -22,5 +22,5 @@ For each required choice the acceptable pairs of an entry and a
 reserved label can avoid any prescribed set of fewer than
 $\mathfrak c$ labels. The
 [distinct label selection](../../../theorems/distinct-labels-reserving-one.md)
-applies. When no extra reservation is specified one may reserve
-the occupied label. $\blacksquare$
+applies. In the first two families any label may be reserved, for example the
+occupied one. $\blacksquare$

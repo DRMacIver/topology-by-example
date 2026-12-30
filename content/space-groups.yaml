@@ -152,7 +152,7 @@
   spaces: [mixed-limits, incidence-chain-without-ends, complete-erdos-dispersion-space, complete-metric-biconnected-space,
            oscillatory-punctiform-graph, compact-clopen-transversal, clopen-refinement, dense-colour-graph,
            clopen-dispersion-tree, dispersion-point-double,
-           countable-deletion-apex, partial-binary-rows]
+           countable-deletion-apex, sequence-apex, partial-binary-rows]
 - id: compact-hausdorff-banach
   name: Compact Hausdorff, Corson, Eberlein, and Stone spaces
   spaces: [cantor-cube-continuum, cantor-cube-omega-one, tychonoff-cube-omega-one,

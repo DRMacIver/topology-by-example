@@ -6096,6 +6096,16 @@ sequences in its complement and study self-maps of connected spaces.
   continuum, reserving a second label at each stage. `Projection` shows that
   dense Gδ sets in certain products have large projections from every nonempty
   open set.
+- `Spaces/SequenceApex/` applies this to a rigid graph in a compactified strip
+  over Cantor space. `Ambient`, `Coding` and `Requests` give the strip, the
+  codes for continuous maps and the choice of the graph, and `Model` defines
+  the space. `Meet`, `Image` and `Patches` treat large Gδ sets, the Baire
+  property and closed discrete sets, and `Boundary` and `Connected` prove that
+  the apex is a dispersion point. `Diagonal` and `LocalMaps` bound the images of
+  moved points, `LocalRigidity` deduces that continuous injections of open
+  subspaces are inclusions, and `Wings` and `Monoid` count the self-maps.
+  `Properties` and `Spaces/SequenceApex` collect the properties of the space
+  and classify its continuous self-maps.
 
 ### Sequences and compact covers
 

@@ -1,5 +1,5 @@
 ---
-name: 'A local bound for the moved image'
+name: 'A self-map continuous at each point of a closed set moves the points of its interior to fewer than continuum many values'
 order: 11
 status: lean
 lean: TopologyByExample.SequenceApex.small_on
@@ -15,8 +15,7 @@ $$
 ## Proof
 
 Put $g=f$ on $A$ and $g=p$ outside $A$, and form the code
-$((a_n,g(a_n)))$ from a dense sequence in $X$ as in the
-[global bound](moved-image.md).
+$((a_n,g(a_n)))$ from a dense sequence in $X$ as for a [continuous self-map](moved-image.md).
 
 If the code predicts $z$ in the strip at a chosen entry $x$,
 then for every refined neighbourhood $U$ of $x$ and every
@@ -30,6 +29,6 @@ It also forces $z=f(x)$. Otherwise take disjoint neighbourhoods
 of $z$ and $f(x)$ in $Z$, the former missing $p$ as well.
 A sufficiently small $U$ maps under $f$ into the latter,
 so $g[U]$ misses the former. Thus all predictions in the strip
-belong to the graph. On $\operatorname{int} A$ the code predicts
-$f(x)$ by continuity, and the [prediction bound](predictions.md)
-gives the same estimate as before. $\blacksquare$
+belong to the graph. On $\operatorname{int} A$ the code predicts $f(x)$ by continuity. The
+[bound on labels](predictions.md) now gives the estimate as in the
+[global case](moved-image.md). $\blacksquare$

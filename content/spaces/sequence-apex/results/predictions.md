@@ -1,21 +1,20 @@
 ---
-name: 'Predictions on the graph'
+name: 'Fewer than continuum many labels block all predictions of a sequence that predicts only graph points'
 order: 6
 status: lean
 lean: TopologyByExample.SequenceApex.Safe.block
 ---
 ## Statement
 
-Suppose that all points of the strip predicted by a sequence $d$
-at chosen entries lie on the graph. There is a set $B$ of fewer
-than $\mathfrak c$ labels such that, whenever $d$ predicts a graph
-point at a different graph point, at least one of their labels
-belongs to $B$.
+In the notation of the [definition](../index.md), let $d$ be a sequence of
+pairs in $Z$. Suppose that every point of the strip that $d$ predicts at a
+chosen entry lies on the graph. There is a set $B$ of fewer than $\mathfrak c$
+labels such that, whenever $d$ predicts a graph point at the entry of a
+different graph point, at least one of their labels belongs to $B$.
 
 ## Proof
 
-Otherwise the third type of choice [in the definition](../index.md)
-could be made outside any prescribed set of fewer than
+Otherwise the choice for $d$ in the third family could be made outside any prescribed set of fewer than
 $\mathfrak c$ labels, using the existing entries as candidates.
 It was therefore required. It supplied an entry and a predicted
 point of the strip different from that entry's point, with the

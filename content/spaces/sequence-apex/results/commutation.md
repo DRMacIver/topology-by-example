@@ -6,7 +6,7 @@ lean: TopologyByExample.SequenceApex.commute
 ---
 ## Statement
 
-Any two nonconstant continuous self-maps commute.
+Any two nonconstant continuous maps $X\to X$ commute.
 
 ## Proof
 
