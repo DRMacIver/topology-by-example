@@ -99,7 +99,7 @@ two valid implications $\law{F} \Rightarrow \law{Hp}$ and $\law{A}
 
 \begin{table}[htbp]
 \centering
-\caption{The six $\GCH$ models settling all $20$ directed pairs among $\{\law{N}, \law{A}, \law{B}, \law{Hp}, \law{F}\}$.}
+\caption{The six $\GCH$ models settling all $20$ directed pairs among $\{\law{N}, \law{A}, \law{B}, \law{Hp}, \law{F}\}$. A question mark means that the sign is not determined by the construction as given.}
 \label{tab:gch-six-models}
 \begin{tabular}{@{}clccccc@{}}
 \toprule
@@ -108,9 +108,9 @@ Row & $\GCH$ construction & \law{N} & \law{A} & \law{B} & \law{Hp} & \law{F} \\
 1 & Ranked ideal chains & $-$ & $-$ & $-$ & $+$ & $+$ \\
 2 & Ladder uniformisation + Modules~A, B & $+$ & $+$ & $+$ & $-$ & $-$ \\
 3 & Weighted ladders (\cref{sec:weighted-ladders}) & $-$ & $-$ & $-$ & $+$ & $-$ \\
-4 & One-point thinning & $-$ & $-$ & $+$ & $-$ & $-$ \\
-5 & Capturing over a compactum & $+$ & $-$ & $-$ & $-$ & $-$ \\
-6 & Terminal paths (\cref{sec:terminal-paths}) & $-$ & $+$ & $+$ & $-$ & $-$ \\
+4 & One-point thinning & $-$ & $-$ & $+$ & ? & ? \\
+5 & Capturing over a compactum & $+$ & $-$ & $-$ & ? & ? \\
+6 & Terminal paths (\cref{sec:terminal-paths}) & $-$ & $+$ & $+$ & ? & ? \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -196,14 +196,14 @@ is near every $A$ in $b$. Let $\mathcal{F}$ be all sets $O$ of boxes
 $\sigma$-ideal $J \subseteq \mathcal{F}$ containing all singletons
 $\{\{A\}\}$ ($A \in \mathcal{A}$) by transfinite recursion along an
 enumeration of $\mathcal{F}$, adjoining $O$ whenever no countable union of
-earlier members together with $O$ covers $T$ (Axiom~6 ensures the initial
-singletons generate a proper $\sigma$-ideal). Crucially, for every
+earlier members together with $O$ covers $T$ (the last clause in the definition of a
+point family ensures that the initial singletons generate a proper $\sigma$-ideal). Crucially, for every
 $O \in \mathcal{F} \setminus J$, the set of \emph{bad points}
 $z \in T$ with $\{b \in O : z \in b\} \in J$ is covered by a single
 $W \in J$: pick $W_0 \in J$ with $O \cup W_0$ covering $T$; if no $W \in J$
 covered all bad points, recursively choose bad points $x^{(k)} \notin W_0
 \cup \bigcup_{j<k} \{b \in O : x^{(j)} \in b\}$; by countable compactness
-(Axiom~4), extract a limit $y \in T$ and subsequence $(x^{(k_r)})$, pick
+(the accumulation clause), extract a limit $y \in T$ and subsequence $(x^{(k_r)})$, pick
 $b \in O \cup W_0$ with $y \in b$, so $x^{(k_r)} \in b$ for all large $r$;
 hence $b \in O$, and two indices $r_1 < r_2$ yield a contradiction.
 
@@ -232,8 +232,7 @@ non-$J$ subset (and similarly $m'_O$ for $h(O)$ and $y^{(2)}$). Building a
 descending chain $(q_k)$ in $\mathbb{P} \cap K_1$ meeting every dense
 $D \in K_1$ while confining all new points after stage $k$ to be near
 $(y^{(1)})_{m_k}$ (and in $h(q_k)$ near $(y^{(2)})_{m_k}$) with $m_k \to
-\infty$, the union $a' = \bigcup_k a_{q_k}$ remains small (by Axiom~5
-regular separation at $y^{(1)}$ and $y^{(2)}$) and keeps all restricted
+\infty$, the union $a' = \bigcup_k a_{q_k}$ remains small (by the regular separation at $y^{(1)}$ and $y^{(2)}$) and keeps all restricted
 promises outside $J$. Collecting them produces a master condition
 $q^* \le q_k, h(q_k)$ for all $k$, proving total properness and
 $\aleph_2$-p.i.c.
@@ -420,7 +419,7 @@ $\law{K} \Leftrightarrow \law{L} \land \law{N}$.)
 \section{Moving Branches, Labelled Towers, and Covering Algebras}
 \label{sec:specialized-27}
 
-Six further specialized constructions complete the web of separations among
+Several further specialized constructions complete the web of separations among
 the fourteen finer laws:
 
 \subsection{\texorpdfstring{A $Q$-Set on a Moving Branch ($\law{L} \land \neg\law{A}$)}{A Q-Set on a Moving Branch (L and not A)}}
@@ -529,7 +528,7 @@ A model is \emph{complete} for our classification if it decides \emph{all}
 twenty-seven laws simultaneously inside a single countable transitive model
 of $\ZFC$. \Cref{app:matrix-and-extrema} lists all \NumCompleteModels\
 complete models for the full suite (none requiring a large cardinal), spanning
-eleven exact profiles:
+fifteen exact profiles:
 \begin{itemize}
   \item $\CH$ with a Souslin tree (3 complete models, splitting on \law{Hp}
     and \law{F});
@@ -595,8 +594,8 @@ single models (with all allowed inputs witnessed):
 
 \begin{openproblem}[The \NumMatrixNeither\ unwitnessed matrix entries]
 Fill the \NumMatrixNeither\ unwitnessed entries in the profile--law matrix
-(concentrated in Cells~2 and~6, plus Cell~1 $Q$ and Cell~2B $Q$ for \law{V}
-and \law{B}) and upgrade the \NumMatrixOneSide\ one-sided entries to either
+($60$ of them in Cells~2 and~6; the laws most often unwitnessed are \law{V},
+\law{I}, \law{B}, and \law{L}) and upgrade the \NumMatrixOneSide\ one-sided entries to either
 implications or independences.
 \end{openproblem}
 

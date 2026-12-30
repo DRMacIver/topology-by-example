@@ -1179,6 +1179,8 @@ ultrafilter on each infinite set. `Bounds`, `Columns` and `Windows` build
 the coordinates, and `Points`, `Evaluation` and `Separation` the space.
 `Projection`, `Cellularity`, `Dense`, `Disjoint` and `Criterion` prove the
 star-compactness criterion. `Restriction` and `Star` apply it.
+`Spaces/StarUltrafilters/Example` takes the one-point compactification of a
+discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
 
 ### Local developments and Gδ sets in submetacompact spaces
 
@@ -1849,8 +1851,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   Topology and Domain Theory*, *Polish Spaces*, *Homeomorphism Groups*, *Other Properties*),
   alongside the six foundational studies `S1`–`S6`.
 - **`Forcing/` and `Axioms/`** The countable
-  transitive model (CTM) forcing and combinatorial set-theory library backing the companion
-  monograph *Set Theory by Example* (`v0.5.0`). See the
+  transitive model (CTM) forcing and combinatorial set-theory library backing
+  Volume 5, *Set-Theoretic Universes for Topology*. See the
   [guide to the forcing library](TopologyByExample/Forcing/README.md). `Forcing/Cichon/` proves Cichoń's
   maximum without large cardinals (`Cichon.maximum_nine`). `Forcing/UniverseSpectrum/Rows/Table.lean` has the
   single list `profiles` of the 101 assignments to thirteen topological properties of a universe which occur, and
@@ -1863,7 +1865,7 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   model, the Laver model, and Baumgartner's full $\mathsf{PFA}$ model from a supercompact
   cardinal), proves syntactic ZFC independence for 19 core axioms, and certifies the
   joint-consistency regimes in `content/consistency.yaml`. The discovery tool extends the
-  companion's 257/330 matrix with the two-column principle in Model 2. It has 258/345
+  basic 257/330 matrix with the two-column principle in Model 2. It has 258/345
   verified entries across 23 columns.
 - **`Cardinals/`** covers topological cardinal functions under
   the $\aleph_0$-floor convention, their ZFC Hasse web, the exponential inequalities of Pospíšil,
@@ -5696,3 +5698,10 @@ General results extracted from solutions of open problems:
   and `Envelope` treat density, cut points and covering properties, and
   `Characterisation` identifies the locally countable Hausdorff closed subspaces of
   countably compact hereditarily separable spaces with real charts.
+  `Trace` and `CoverProfile` treat closures of neighbourhoods of the centres,
+  quasi-H-closedness and countable dimension. `Growth`, `Windows`, `Wrap`,
+  `FirstCircle`, `Shared`, `WindowsOrder`, `Between`, `Sweep`, `LastCircle`,
+  `CentreWindows`, `CentreOrder`, `Ordered` and `OrderedCover` build a well-ordered
+  cover by real charts, and `Calculation` computes the fundamental group and
+  homology. `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under
+  diamond (`Example`, `ExampleCover`, `ExampleGroups`).

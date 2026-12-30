@@ -47,9 +47,10 @@ guess $G$ in advance, we describe every element of $M[G]$ inside $M$ as a
 new set, and which finite prefixes $p \in 2^{<\omega}$ validate each
 membership. Evaluating every recipe along $G$ produces the extension $M[G]$.
 Repeating this construction with $\aleph_2$ independent coordinates adds
-$\aleph_2$ new reals simultaneously, refuting $\CH$ (and hence \law{BN}) and
-turning the ground-model reals into a meagre set in $M[G]$ (raising $\covM$
-and yielding \law{R} when iterated regularly).
+$\aleph_2$ new reals simultaneously, refuting $\CH$ (and hence \law{BN}).
+Any $\aleph_1$ meagre Borel sets of the extension are coded using only
+$\aleph_1$ of the coordinates, and the Cohen real at any other coordinate
+avoids them all. So $\covM > \aleph_1$, and \law{R} holds.
 
 The rest of this chapter turns this picture into rigorous mathematics, using
 countable transitive models \cite{cohen-1963,kunen-1980-independence-proofs,
@@ -66,9 +67,12 @@ $\ZFC$ (or, strictly inside first-order $\ZFC$, of a sufficiently large
 finite fragment of $\ZFC$ supplied by the Reflection Theorem) supports exact
 agreement of all $\Delta_0$ concepts---ordered pairs, empty set, unions,
 functions, $\omega$, and ordinal order---with the ambient universe. Starting
-from any set model of $\ZFC$, Downward L\"owenheim--Skolem yields a
-countable elementary submodel, and the Mostowski collapse
-\cite{mostowski-1949} turns it into an isomorphic countable transitive model.
+from any \emph{well-founded} set model of $\ZFC$, Downward
+L\"owenheim--Skolem yields a countable elementary submodel, and the Mostowski
+collapse \cite{mostowski-1949} turns it into an isomorphic countable transitive
+model. (An ill-founded model has no transitive collapse, so the existence of a
+countable transitive model is a stronger hypothesis than the consistency of
+$\ZFC$.)
 
 Let $M$ be a countable transitive model of $\ZFC$, and let
 $\mathbb{P} = (P, \le, \mathbf{1}) \in M$ be a \emph{forcing poset}: a
@@ -340,12 +344,12 @@ M[G]$, so $M[G]$ is transitive.
     By the Truth Lemma, $\mu^G = \{x \in \tau^G : M[G] \models
     \varphi(x, \vec{\pi}^G)\}$.
   \item \emph{Power Set:} given $\tau \in M^{\mathbb{P}}$, let $N \in M$ be
-    the set of all nice names (\cref{def:chain-closure}(3)) for subsets of
-    $\dom(\tau)$, and set $\dot{S} = N \times \{\mathbf{1}\} \in
+    the set of all names $\bigcup_{\sigma \in \dom(\tau)} (\{\sigma\} \times
+    C_\sigma)$ with each $C_\sigma \in M$ an antichain in $P$, and set $\dot{S} = N \times \{\mathbf{1}\} \in
     M^{\mathbb{P}}$. For any $X \in M[G]$ with $X \subseteq \tau^G$, pick a
     name $\dot{X}$ for $X$; for each $\sigma \in \dom(\tau)$ choose a
     maximal antichain $C_\sigma$ inside $\{p \in P : p \forces^* \sigma \in
-    \dot{X} \land \sigma \in \tau\}$. The nice name
+    \dot{X} \land \sigma \in \tau\}$. The name
     $\nu = \bigcup_{\sigma \in \dom(\tau)} (\{\sigma\} \times C_\sigma)$
     belongs to $N$ and satisfies $\nu^G = X$, so $X \in \dot{S}^G$.
     (Intersecting with $\pow{\tau^G}$ via Separation gives the exact power
@@ -408,8 +412,10 @@ $G$ $\mathbb{P}$-generic over $M$.
     \]
   \item If $\mathbb{P}$ is $\kappa$-closed in $M$, then $M[G]$ adds no new
     sequences of elements of $M$ of length strictly less than $\kappa$. In
-    particular, countably closed forcings add no new reals, preserve $\omega_1$
-    and $\cont$, and preserve all cardinals and cofinalities $\le \kappa$.
+    particular, countably closed forcings add no new reals and preserve
+    $\omega_1$, and $\kappa$-closed forcings preserve all cardinals and
+    cofinalities $\le \kappa$. (The set of reals is unchanged, but its
+    cardinality may drop: $\Col(\omega_1, \cont)$ forces $\CH$.)
 \end{enumerate}
 \end{theorem}
 
@@ -550,6 +556,7 @@ Parts~\ref{part:forcing}--\ref{part:universes}:
     summands incompatible) chooses one $\mathbb{P}_j$ generically: every
     generic extension equals $M[G_j]$ for a unique $j$, and every $j$ occurs
     with positive Boolean value. If $\mathbb{P}_j$ forces a property $\varphi_j$
+    (mentioning only ground-model parameters)
     and the $\varphi_j$ are pairwise incompatible, the truth values
     $\llbracket \varphi_j \rrbracket$ form a partition of unity in the
     completion: nonzero, pairwise disjoint, and with least upper bound
@@ -576,13 +583,15 @@ $\bigcup_{a \in A} (\{\check{a}\} \times C_a)$. For each $a \in X$, choose a
 condition $p_a \in G \cap C_a$ (which exists by the Truth Lemma) and let
 $\alpha(a) < \delta$ be the least ordinal such that $p_a$ belongs to
 $i_{\alpha(a)}[P_{\alpha(a)}]$ (if only a dense union is assumed, first
-refine $p_a$ inside $G$ to a condition in the union). By hypothesis, the map
+replace $p_a$ by a condition of $G$ in the union that extends a member of
+$C_a$). By hypothesis, the map
 $a \mapsto \alpha(a)$ in $M[G]$ is bounded below some $\alpha < \delta$.
-Then $X = \{a \in A : C_a \cap i_\alpha[P_\alpha] \cap G \neq \emptyset\}$:
-every $a \in X$ has witness $p_a \in C_a \cap i_\alpha[P_\alpha] \cap G$,
-while no $a \in A \setminus X$ can have any witness in $C_a \cap G$. Because
-$C_a \cap i_\alpha[P_\alpha] \in M$ and $i_\alpha^{-1}[G] \in M[i_\alpha^{-1}[G]]$,
-it follows that $X \in M[i_\alpha^{-1}[G]]$.
+Let $E_a \in M$ be the set of $u \in P_\alpha$ such that $i_\alpha(u)$ extends
+a member of $C_a$. Then $X = \{a \in A : E_a \cap i_\alpha^{-1}[G] \neq
+\emptyset\}$: every $a \in X$ has a witness $u$ with $i_\alpha(u) = p_a$, and
+if $u \in E_a \cap i_\alpha^{-1}[G]$, then upward closure puts a member of
+$C_a$ in $G$, so $a \in X$. Because $(E_a)_{a \in A} \in M$, it follows that
+$X \in M[i_\alpha^{-1}[G]]$.
 \end{proof}
 
 Notice that \cref{thm:stage-capture} places no bound on the cardinality of
@@ -644,8 +653,9 @@ $L$-stage of every image element, then cut out the range inside $L_\beta$
 by Separation. For Power Set, given $a \in L^M$, use Replacement in $M$ on
 the set $\pow{a}^M \cap L^M$ to bound the least $L$-stage $\beta$ containing
 all constructible subsets of $a$; then $\pow{a}^{L^M} = \pow{a}^M \cap
-L_\beta \in L_{\beta+1}$. Choice holds because every $a \in L_\alpha$ is
-well-ordered by $<_\alpha \in L_{\alpha+1}$. Finally, the recursion
+L_\beta \in L_{\beta+1}$. Choice holds because the recursion defining $<_\alpha$ can be
+carried out inside $L^M$, so $<_\alpha$ belongs to $L^M$ and well-orders every
+$a \in L_\alpha$. Finally, the recursion
 $\alpha \mapsto L_\alpha$ is $\Delta_1$-definable and hence absolute across
 every transitive model $N \models \ZFC$ with $\Ord \cap N = \Ord \cap M$,
 giving $L^M = L^N \subseteq N$ (minimality).
@@ -747,9 +757,10 @@ $M$ of $\GCH$, forcing with $\Add(\omega, \lambda)$ adds $\lambda$ new reals
 cofinalities, and preserves every ground-model binary Souslin tree because
 $\Add(\omega, \lambda)$ is \emph{Knaster} (every uncountable subset has an
 uncountable pairwise compatible subfamily, and the product of any Knaster
-poset with a ccc poset is ccc). Moreover, the added Cohen reals hit every
-ground-model meagre Borel set in a countable set, so they form a Luzin set
-of size $\aleph_1$, yielding $\nonM = \frakb = \fraks = \aleph_1$ while
+poset with a ccc poset is ccc). Moreover, every meagre set of the
+extension is contained in a meagre Borel set coded using only countably many
+coordinates, and the Cohen reals at all other coordinates avoid it. So any
+$\aleph_1$ of the added reals form a Luzin set, yielding $\nonM = \frakb = \fraks = \aleph_1$ while
 $\covM = \frakd = \cont = \lambda$ whenever $\lambda$ is regular and at
 least $\aleph_2$.
 \end{construction}
@@ -772,19 +783,24 @@ $\dot{f} \le \check{k}$ everywhere. Thus over $M \models \GCH$,
 $\Random(\lambda)$ (for $\lambda \ge \aleph_2$ with $\lambda^{\aleph_0} = \lambda$)
 yields $\frakb = \frakd = \fraks = \covM = \aleph_1 < \nonM = \covN = \cont = \lambda$,
 preserves ground-model Souslin trees, and adds a Sierpi\'nski set of size
-$\aleph_1$ (the random reals escape every ground null set).
+$\aleph_1$ (each null set of the extension is contained in one coded using
+countably many coordinates, and the random reals at all other coordinates
+avoid it).
 \end{construction}
 
 \begin{construction}[Countably closed power raising and collapsing]
 \label{con:countably-closed}
-To make $2^{\aleph_1} > \cont$ without adding reals or changing $\cont$,
+To make $2^{\aleph_1}$ large without adding reals or changing $\cont$,
 force with $\mathrm{Fn}_{\omega_1}(\kappa \times \omega_1, 2)$ (countable
-partial functions ordered by reverse inclusion) for any $\kappa > \cont$
-(e.g.\ $\kappa = \aleph_3$ over $M \models \GCH$, or $\kappa = \cont^+$).
-Being countably closed, it adds no new reals, preserves $\omega_1$, preserves
-$\CH$ or $\neg\CH$ and all cardinal characteristics of the continuum, and
-(under $\CH$ in $M$) is $\aleph_2$-cc by the countable $\Delta$-system lemma,
-preserving all cardinals while setting $2^{\aleph_1} \ge \kappa$.
+partial functions ordered by reverse inclusion) over a model of $\CH$, for any
+$\kappa \ge \aleph_2$ (e.g.\ $\kappa = \aleph_3$ over $M \models \GCH$).
+Being countably closed, it adds no new reals and preserves $\omega_1$ and
+$\CH$; by $\CH$ in $M$ and the $\Delta$-system lemma for countable sets it is
+$\aleph_2$-cc, so it preserves all cardinals while setting
+$2^{\aleph_1} \ge \kappa$. The hypothesis $\CH$ is needed: over a model of
+$\neg\CH$ this forcing collapses $\cont$ to $\aleph_1$. To obtain
+$2^{\aleph_1} > \cont > \aleph_1$, force with it first for some
+$\kappa \ge \aleph_3$, and then add $\aleph_2$ Cohen reals.
 
 Conversely, to \emph{collapse} $2^{\aleph_1}$ down to $\aleph_2$ (when
 $\cont = \aleph_2$) without adding reals or disturbing cardinals $\le \aleph_2$,
@@ -794,9 +810,8 @@ partial functions of size $< \omega_2$ from $\omega_2$ to $2^{\aleph_1}$
 $\omega$ and preserves $\omega_1, \omega_2$, and all cardinals $\le \aleph_2$,
 while surjecting $\omega_2$ onto the old $2^{\aleph_1}$ and hence yielding
 $2^{\aleph_1} = \aleph_2 = \cont$). This clean orthogonal transform allows
-any cell-row model with $2^{\aleph_1} > \cont = \aleph_2$ to produce its
-\emph{plain} counterpart ($2^{\aleph_1} = \cont = \aleph_2$, no $Q$-set)
-automatically, while preserving all cardinal characteristics, Borel's
+any model with $2^{\aleph_1} > \cont = \aleph_2$ to be turned into one with
+$2^{\aleph_1} = \cont = \aleph_2$ and still no uncountable $Q$-set, while preserving all cardinal characteristics, Borel's
 conjecture, closed partitions, and Souslin trees.
 \end{construction}
 
@@ -813,7 +828,7 @@ Construction & Key property & Cardinals / reals changed & Primary laws affected 
 G\"odel's $L$ & Inner model, $\GCH$, $\Diam$, $\DiamStat$ & All characteristics $=\aleph_1$; Souslin tree & $\law{BN}, \law{X}, \law{D}, \law{E}, \law{Pa}$; $\neg\law{O}, \neg\law{M}$ \\
 Cohen $\Add(\omega, \lambda)$\newline ($\lambda \ge \aleph_2$ reg.) & ccc, Knaster, adds $\lambda$ Cohen reals & $\cont = \covM = \frakd = \lambda$; $\frakb = \fraks = \nonM = \aleph_1$ & $\law{R}, \law{Me}, \neg\law{BN}, \neg\law{M}, \neg\law{Z}$; keeps $\neg\law{O}$ \\
 $\Random(\lambda)$\newline ($\lambda^{\aleph_0}=\lambda \ge \aleph_2$) & ccc, $\omega^\omega$-bounding, adds $\lambda$ random reals & $\cont = \nonM = \covN = \lambda$; $\frakb = \frakd = \fraks = \covM = \aleph_1$ & $\law{M}, \neg\law{BN}, \neg\law{R}, \neg\law{Me}$; keeps $\neg\law{O}$ \\
-$\mathrm{Fn}_{\omega_1}(\kappa \times \omega_1, 2)$\newline ($\kappa > \cont$) & $\sigma$-closed, $\aleph_2$-cc under $\CH$ & No new reals; raises $2^{\aleph_1} \ge \kappa$ & Turns on $\law{X}$ (and $\law{E}, \law{T}$) without changing $\cont$ \\
+$\mathrm{Fn}_{\omega_1}(\kappa \times \omega_1, 2)$\newline (over $\CH$, $\kappa \ge \aleph_2$) & $\sigma$-closed, $\aleph_2$-cc & No new reals; raises $2^{\aleph_1} \ge \kappa$ & Keeps $\law{BN}, \law{X}, \law{E}, \law{T}$; for $\kappa \ge \aleph_3$, $\law{X}$ then survives adding $\aleph_2$ Cohen reals \\
 $\Col(\omega_2, 2^{\aleph_1})$\newline ($\cont = \aleph_2$) & $\aleph_2$-closed & No new subsets of $\omega_1$; sets $2^{\aleph_1} = \aleph_2$ & Turns off $\law{X}$ while preserving $\law{E}$, $\law{O}$, and characteristics \\
 \bottomrule
 \end{tabular}

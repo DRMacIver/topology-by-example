@@ -31,6 +31,13 @@ realised exactly as the set of affirmed frontier laws in a countable
 transitive model of $\ZFC$.
 \end{theorem}
 
+As for the exact profiles (\cref{rem:formal-scope-profiles}), the formal proofs
+verify inside each model the set-theoretic translations of the thirteen exact
+laws. For \law{T} and \law{K}, which have no known exact translation, they
+verify set-theoretic hypotheses that decide the required signs. The
+equivalences for the exact laws, and the deductions of \law{T}, \law{K}, and
+their negations, are proved in the ambient universe.
+
 \Cref{tab:nine-extremes} summarises the nine witnesses proving
 \cref{thm:realise-nine-extremes}.
 
@@ -47,11 +54,11 @@ $\law{gap}(\law{W}, \law{R})$ & Mathias + Cohen + $R$ + pts/thin & 10/16 & $2^{\
 $\law{gap}(\law{W}, \law{Z})$ & Mathias + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~2B power~\textsf{S} \\
 $\law{gap}(\law{D}, \law{R})$ & Hechler + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~5 power~\textsf{S} \\
 $\law{gap}(\law{D}, \law{Z})$ & Laver + $R$ + pts/thin & 10/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~6B power~\textsf{S} \\
-$\law{paths}(\law{BN})$ & $\CH$ + iterated $R$ (Jensen) & 7/16 & $2^{\aleph_1}=\aleph_2>\aleph_1=\cont$ & $\CH$, \textsf{S} \\
+$\law{paths}(\law{BN})$ & $\CH$ + iterated $R$ & 7/16 & $2^{\aleph_1}=\aleph_2>\aleph_1=\cont$ & $\CH$, \textsf{S} \\
 $\law{paths}(\law{M})$ & Partition + wide trees + $R$ & 7/16 & $2^{\aleph_1}>\cont=\aleph_2$ & Cell~11P power~\textsf{S} \\
 \midrule
 $\{\law{D}\}$ & Uniformising tower + $Q$-set + \textsf{T} & 1/16 & $2^{\aleph_1}=\cont=\aleph_2$ & Cell~12 $Q$~\textsf{T} \\
-$\{\law{W}, \law{M}, \law{Me}\}$ & Large $\fraks$ + $Q$-set + \textsf{T} & 3/16 & $2^{\aleph_1}=\cont=\aleph_2$ & Cell~3 $Q$~\textsf{T} \\
+$\{\law{W}, \law{M}, \law{Me}\}$ & Large $\fraks$ + $Q$-set + \textsf{T} & 3/16 & $2^{\aleph_1}=\cont=\aleph_2$ & Cell~4 $Q$~\textsf{T} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -92,7 +99,7 @@ $2^{\omega_1}$ has cardinality $2^{\aleph_1} > \cont$ and cannot refute
 \law{T}). To obtain \law{K} without Martin's axiom and without large
 cardinals, we interleave three additional families of proper,
 $\aleph_2$-p.i.c.\ iterands into each countable-support iteration alongside
-the real-adding posets and Jensen's simultaneous Souslin-tree destroyer $R$:
+the real-adding posets and the simultaneous Souslin-tree destroyer $R$:
 (a) \emph{point-family stages} (Module~A of \cref{sec:ch-gch-complete}),
 (b) \emph{two-stage far-relation stages} (Module~B of
 \cref{sec:ch-gch-complete}), forcing the local convergence principles that
@@ -106,7 +113,7 @@ exact equality with $\law{gap}(a, b)$.
 
 \medskip
 \noindent\textbf{2. The two seven-law path models.}
-\emph{$\law{paths}(\law{BN})$:} Jensen's countable-support iteration of $R$
+\emph{$\law{paths}(\law{BN})$:} the countable-support iteration of $R$
 over $M$ (\cref{sec:special-five}) gives $\CH$ and Souslin's hypothesis.
 Here \law{BN}, \law{X}, \law{E}, \law{T}, \law{O}, \law{Pa} (and \law{D})
 hold, while $\frakb = \aleph_1$ refutes \law{K}.
@@ -115,8 +122,9 @@ hold, while $\frakb = \aleph_1$ refutes \law{K}.
 countable-support iteration over $\CH + \Diam + 2^{\aleph_1} = \aleph_3$
 alternating wide trees with $R$, preserving the $\Diam$-built closed
 partition of $[0,1]$). Here $\frakd = \aleph_1 < \nonM = \aleph_2$,
-$2^{\aleph_1} > \cont = \aleph_2$ gives \law{X} and \law{T}, \law{O} and
-\law{Pa} (and \law{D}) hold, and $\frakb = \aleph_1$ refutes \law{K}.
+so \law{M} holds; $2^{\aleph_1} > \cont = \aleph_2$ gives \law{X}, \law{E}, and
+\law{T}; \law{O}, \law{Pa}, and \law{D} also hold; and $\frakb = \aleph_1$
+refutes \law{K}.
 
 \medskip
 \noindent\textbf{3. The two lower-frontier models.}
@@ -133,8 +141,8 @@ forces $24$ refutations and only $1$ affirmation (\law{D}), leaving only
 \law{B} and \law{V} undecided.
 
 \emph{Three affirmed laws, $\{\law{W}, \law{M}, \law{Me}\}$:} Build a model
-of Cell~3~$Q$~\textsf{T} ($\fraks = \aleph_2$, $\frakb = \aleph_1$, an
-uncountable $Q$-set, and a Souslin tree, with $2^{\aleph_1} = \cont =
+of Cell~4~$Q$~\textsf{T} ($\fraks = \aleph_2$, $\frakb = \covM = \aleph_1$
+(so \law{R} fails), an uncountable $Q$-set, and a Souslin tree, with $2^{\aleph_1} = \cont =
 \aleph_2$). Here $\fraks > \aleph_1$ grants \law{W}, \law{M}, and \law{Me},
 while $\frakb = \aleph_1$ and $2^{\aleph_1} = \cont$ refute both \law{K} and
 \law{T}. (Because \law{W} holds, every counterexample to \law{T} necessarily
@@ -144,12 +152,12 @@ has weight greater than $\aleph_1$.)
 \begin{remark}[Maximising counterexamples versus maximising disagreement]
 \label{rem:disagreement-vs-badness}
 As previewed in \cref{ch:topological-extremes}, the two extreme-cardinality
-universes \law{martin} (10/16) and $\{\law{D}\}$ (1/16) disagree on only $8$
-of the $16$ frontier laws (and $7$ of the $10$ core laws). By contrast, a
+universes \law{martin} (10/16) and $\{\law{D}\}$ (1/16) disagree on $11$ of the $16$ frontier laws, but on only $8$ of the $10$
+core laws. By contrast, a
 model of $\PFA$ (with $\cont = 2^{\aleph_1} = \aleph_2$) and the iterated
 Sacks model (Cell~12P plain~\textsf{T}, also with $\cont = 2^{\aleph_1} =
-\aleph_2$) disagree on $9$ of the $10$ core laws---because the Sacks model
-retains \law{Pa} (hence fails \law{M} and \law{Me}) while keeping \law{D}.
+\aleph_2$) disagree on $9$ of the $10$ core laws, because the Sacks model affirms \law{E} as well as \law{D}, and
+\law{E} fails under $\PFA$.
 \end{remark}
 
 \section{The Profile--Law Matrix}
@@ -173,8 +181,8 @@ in full in \cref{tab:app-matrix} of \cref{app:matrix-and-extrema}):
     large cardinals, \NumMatrixOneSideSC\ using a supercompact cardinal: the
     positive witness for \law{B} over $\frakt > \aleph_1$ with a Souslin
     tree).
-  \item \textbf{\NumMatrixNeither\ entries remain unwitnessed}, concentrated
-    heavily inside the eight guided-capture profiles of Cells~2 and~6 where
+  \item \textbf{\NumMatrixNeither\ entries remain unwitnessed}, of which $57$ lie in the eight guided-capture
+    profiles of Cells~2 and~6, where
     few secondary forcing variations have been carried out.
 \end{itemize}
 
@@ -240,9 +248,9 @@ In short codes, this asks whether $\law{L} \Leftrightarrow \law{M} \land
 
 What makes this candidate plausible is that \emph{every one of the
 eight truth-value triples} for $(\law{M}, \law{O}, \law{Hp})$ occurs in a
-verified model agreeing with the equivalence's prediction: whenever any of
-the three hypotheses fails, compact $L$-spaces exist ($\neg\law{L}$), and
-there exist models satisfying all three together with \law{L}.
+verified model agreeing with the equivalence's prediction: for each triple in
+which some hypothesis fails, some model realises that triple together with
+$\neg\law{L}$, and some model satisfies all three together with \law{L}.
 
 \begin{theorem}[Refutation of the candidate characterisation of \law{L}]
 \label{thm:L-not-function}
@@ -288,7 +296,7 @@ Because $\MA(\aleph_1) + \neg\CH$ settles all thirteen exact laws (affirming
 \law{W}, \law{C}, \law{Hu}, \law{Me}, \law{R}, \law{M}, \law{Co}, \law{O} and
 refuting \law{BN}, \law{X}, \law{D}, \law{E}, \law{Z}, \law{Pa}) and further
 forces \law{L}, \law{N}, \law{K}, and \law{Hp} true while refuting \law{F} and
-\law{Al} (and \law{Mp}), it is easy to forget how much independence remains
+\law{Al}, it is easy to forget how much independence remains
 among models of $\MA(\aleph_1)$.
 
 \begin{theorem}[Independent finer laws over $\MA(\aleph_1)$]
@@ -316,18 +324,17 @@ remain independent:
 \end{theorem}
 
 \begin{proof}
-Recall that $\MA(\aleph_1) + \neg\CH$ forces $\frakp = \frakt = \fraks =
-\frakb = \frakd = \covM = \nonM = \cont$, $\SH$, and an uncountable
-$Q$-set, settling all thirteen exact laws uniformly. We verify both truth
+Recall that $\MA(\aleph_1)$ makes $\frakp$, $\frakt$, $\fraks$, $\frakb$,
+$\frakd$, $\covM$, and $\nonM$ all greater than $\aleph_1$, and gives $\SH$
+and an uncountable $Q$-set, settling all thirteen exact laws uniformly. We verify both truth
 values for each of the five finer laws across models of $\MA(\aleph_1)$:
 \begin{enumerate}
   \item \emph{\law{T}:} In the Solovay--Tennenbaum model
     (\cref{thm:st-ma}), $\MA(\aleph_1)$ holds with $\cont = \aleph_2$;
     since $\frakt = \cont = \aleph_2$, every compact Hausdorff space of
-    cardinality at most $\cont$ is sequentially compact (if $X$ had a
-    sequence without convergent subsequence, a recursive $\omega_1$-branching
-    splitting construction along $\frakt = \aleph_2$ yields a copy of
-    $\beta\N$ or $2^{\aleph_2}$, of cardinality $2^{\aleph_2} > \cont$).
+    cardinality at most $\cont$ is sequentially compact (a compact Hausdorff space that is not
+    sequentially compact has cardinality at least $2^{\frakt} = 2^{\aleph_2}
+    > \cont$, by a binary splitting tree of height $\frakt$).
     Conversely, over $M \models \GCH$, a finite-support ccc iteration of
     length $\aleph_{\omega+1}$ forcing $\MA(\aleph_1)$ together with
     $\aleph_\omega \le \cont$ retains a splitting family of size
@@ -346,18 +353,43 @@ values for each of the five finer laws across models of $\MA(\aleph_1)$:
   \item \emph{\law{J}:} Holds under $\OCA + \MA(\aleph_1)$ (consistent
     purely in $\ZFC$ by \cref{thm:oca-zfc}), because $\OCA$ rules out
     non-countably-tight separable completely normal compacta. Fails under
-    $\MA(\aleph_1) + \NSV$ (\cref{sec:fs-ccc}), where the $\NSV$ tower
+    $\MA(\aleph_1) + \NSV$ (\cref{sec:nsv-towers}), where the $\NSV$ tower
     compactification of $\N$ is separable, completely normal, and of
     uncountable tightness \cite{nyikos-soukup-velickovic-1995}.
-  \item \emph{\law{V}:} Whenever $\MA(\aleph_1)$ and \law{A} hold together
-    (e.g.\ under $\PFA$), every separable sequentially compact Hausdorff
-    compactum is countably tight (or has size $\le \cont^{\aleph_0} = \cont$
-    by sequential closure from a countable dense set, provided tightness is
-    countable); indeed, \law{V} holds in the $\OCA + \MA(\aleph_1)$ and
-    $\PFA$ regimes. Conversely, $\MA(\aleph_1)$ models with $\cont =
-    \aleph_2$ and a Fedorchuk-type or $\NSV$-type splitting compactum
-    produce separable sequentially compact compacta of cardinality
-    $> \cont$, refuting \law{V}.
+  \item \emph{\law{V}:} There is always a separable sequentially compact
+    Hausdorff compactum with at least $2^{\frakt}$ points. To obtain it,
+    build a binary tree of height $\frakt$ of infinite subsets of $\N$ by
+    splitting each node into two infinite halves and taking
+    pseudo-intersections at limits, and close up the points
+    $(\mathbf{1}_{n \in A})_A$ ($n \in \N$, $A$ a node) in the Cantor cube
+    indexed by the nodes. Distinct branches give distinct points of the
+    closure. In outline, the closure is sequentially compact for the following
+    reason. Suppose that the coordinates of some sequence of its points split
+    every infinite set of indices. Repeated division then gives a strictly
+    increasing sequence of nodes. A diagonal set of indices can be chosen so that
+    the coordinate at each node above all of these is eventually $0$ along it.
+    Such a set is split by no node, a contradiction.
+    So some infinite set of indices is split by no coordinate, and the
+    subsequence along it converges.
+    Hence \law{V} fails whenever $2^{\frakt} > \cont$, and in particular when
+    $\frakt = \cont$. This covers every model of $\MA(\aleph_1)$ with
+    $\cont = \aleph_2$, including models of $\PFA$ and the model of
+    $\OCA + \MA(\aleph_1)$. Conversely, \law{V} holds in a model of
+    $\MA(\aleph_1)$ with $\cont \ge \aleph_3$, $\fraks = \aleph_2$, and
+    $2^{\aleph_2} \le \cont$. There $\pow{\N}$ is an increasing union of
+    $\cont$ families $\mathcal{C}_i$, each smaller than $\cont$, such that
+    whenever $L$ and $L_i$ are free filters, $L_i$ agrees with $L$ on
+    $\mathcal{C}_i$, and $A_i \in L$, $B_i \in L_i$ for all $i$, some infinite $M_0 \subseteq \N$
+    has the property that every infinite $M \subseteq M_0$ meets both $A_i$
+    and $B_i$ in infinite sets for some $i$. Also $2^\kappa \le \cont$ for
+    every $\kappa < \cont$. Let $X$ be a separable compact Hausdorff space
+    with more than $\cont$ points and dense sequence $(d_n)$. The
+    neighbourhood traces of the points outside the sequence are free filters,
+    and by counting, some such point $x$ agrees on each $\mathcal{C}_i$ with
+    another such point $x_i \neq x$. Choose neighbourhoods of $x$ and $x_i$
+    with disjoint closures, and let $A_i$ and $B_i$ be their traces. No
+    subsequence of $(d_n)_{n \in M_0}$ converges, so $X$ is not sequentially
+    compact.
   \item \emph{\law{Tr}:} Holds in the pure-$\ZFC$ model of
     $\OCA + \MA(\aleph_1)$ (\cref{thm:oca-zfc}). Fails in models of
     $\MA(\aleph_1)$ obtained by interleaving finite-support ccc stages that

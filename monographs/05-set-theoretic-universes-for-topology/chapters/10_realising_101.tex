@@ -61,8 +61,10 @@ and any generic collapse of a model to $\GCH + \Diam$ provide such ground
 models.)
 \end{definition}
 
-Note that in a common ground $M$, $\Diam$ yields not only a single normal
-binary Souslin tree, but in fact a pair of Souslin trees $S_0, S_1 \in M$
+A common ground need not satisfy $\Diam$, but a preliminary forcing with
+$\Add(\omega_1, 1)$ makes $\Diam$ true, adds no reals, and preserves $\GCH$
+and $T$. We make this step whenever $\Diam$ is needed. Then $\Diam$ yields
+not only a single normal binary Souslin tree, but in fact a pair of Souslin trees $S_0, S_1 \in M$
 whose product $S_0 \times S_1$ is ccc. Coding the pair $(S_0, S_1)$ into a
 single Souslin tree $W$ shows that any cardinal-preserving forcing over $M$
 that preserves $W$ as a Souslin tree automatically preserves a pair of
@@ -84,10 +86,10 @@ Souslin trees with ccc product.
 ]
 % Special profiles row
 \node[lbl, anchor=west] at (-0.2, 6.2) {Five Special Profiles};
-\node[spec] at (1.1, 5.25) {$\CH$, \textsf{T}\\1, 5a};
+\node[spec] at (1.1, 5.25) {$\CH$, \textsf{T}\\common ground};
 \node[spec] at (3.7, 5.25) {$\CH$, \textsf{S}\\iterated $R$};
 \node[spec] at (6.3, 5.25) {$\MA(\aleph_1)$\\(\textsf{S} forced)};
-\node[spec] at (8.9, 5.25) {$\frakt>\aleph_1$, \textsf{T}\\6b, 7a};
+\node[spec] at (8.9, 5.25) {$\frakt>\aleph_1$, \textsf{T}\\$\sigma$-centred $\MA$};
 \node[spec] at (11.5, 5.25) {$\frakt>\aleph_1$, $\neg\MA$, \textsf{S}\\mixed fill};
 
 % 16 cells grid (4 x 4)
@@ -158,7 +160,7 @@ the remaining coordinates fixed.
 \begin{proposition}[Raising the power of $\aleph_1$]
 \label{prop:raise-power}
 Let $M$ be a common ground. Forcing with $\Add(\omega_1, \aleph_3)$ over $M$
-is countably closed, $\aleph_2$-cc, adds no new reals, preserves $\CH$ and
+is countably closed, $\aleph_2$-cc, adds no new reals, preserves $\CH$, forces
 $\Diam$, preserves every ground-model Souslin tree, and yields
 $2^{\aleph_1} = \aleph_3$. Any subsequent forcing of size at most $\aleph_2$
 that has the $\aleph_2$-cc, preserves $\aleph_1$, and forces $\cont = \aleph_2$
@@ -177,8 +179,8 @@ and higher points of the club, letting $\delta$ be the countable supremum of
 all ordinals and row indices used; then $\delta$ is forced into the club
 while its own row remains untouched, so prescribing that row to match the
 decided subset below $\delta$ gives density. Finally, a subsequent
-$\aleph_2$-cc forcing of size at most $\aleph_2$ cannot collapse $\aleph_3$
-or add more than $\aleph_2$ new subsets of $\omega_1$, so
+$\aleph_2$-cc forcing of size at most $\aleph_2$ does not collapse $\aleph_3$, and there are at most
+$\aleph_2^{\aleph_1} = \aleph_3$ nice names for subsets of $\omega_1$, so
 $2^{\aleph_1} = \aleph_3 > \aleph_2 = \cont$ persists.
 \end{proof}
 
@@ -264,8 +266,8 @@ hypothesis holds) requires different machinery depending on the row:
 
 \begin{itemize}
   \item \textbf{Preserving a pair of Souslin trees (\textsf{T} rows).} Given a
-    pair $(S, T)$ of Souslin trees with ccc product (which exists in every
-    common ground), any iteration preserving the coding tree $W$ keeps $S \times
+    pair $(S, T)$ of Souslin trees with ccc product (which exists once $\Diam$
+    has been forced), any iteration preserving the coding tree $W$ keeps $S \times
     T$ ccc. Forcing with $S$ at the end adds no reals, keeps all five
     cardinal characteristics above or equal to $\aleph_1$ unchanged, eliminates
     all uncountable $Q$-sets, preserves failure of Borel's conjecture (and
@@ -278,18 +280,18 @@ hypothesis holds) requires different machinery depending on the row:
     destroys every uncountable $Q$-set, one cannot kill remaining Souslin
     trees after building a $Q$-set. Instead, when $2^{\aleph_1} = \aleph_2 =
     \cont$, one interleaves stages that force with each candidate Souslin tree
-    along the iteration of length $\omega_2$. Since forcing with a Souslin
-    tree adds no reals, it preserves the $Q$-set coding and destroys each tree
-    via its own generic branch.
+    along the iteration of length $\omega_2$. Forcing with a Souslin tree adds no reals, so the codes already added
+    keep working, and the tree is destroyed by its own generic branch. The new
+    subsets of the intended $Q$-set are coded at later stages.
   \item \textbf{Destroying all Souslin trees at once (power~\textsf{S} rows,
     $2^{\aleph_1} > \aleph_2$).} When $2^{\aleph_1} > \aleph_2$, there can be
     more than $\aleph_2$ Souslin trees, so an iteration of length $\omega_2$
-    cannot enumerate them individually. Instead, one uses Jensen's single
+    cannot enumerate them individually. Instead, one uses a single
     proper poset $R$ that destroys \emph{every} ground-model Souslin tree
     simultaneously.
 \end{itemize}
 
-\begin{construction}[Jensen's simultaneous Souslin-tree destroyer $R$ \cite{jensen-1972-fine-structure}]
+\begin{construction}[A proper poset $R$ destroying all Souslin trees]
 \label{con:destroy-all-souslin}
 Define a \emph{node} to be a pair $(T, x)$ where $T$ is a Souslin tree and
 $x \in T$. Two nodes are \emph{related} if they lie in the same tree and are
@@ -392,7 +394,7 @@ in total, including \cref{thm:realise-special-five}).
 \begin{proof}
 The eighty-eight extensions are constructed explicitly in the three recipe
 groups immediately below: the six finite-support ccc cells (Cells~1, 3, 5, 7,
-8, and~9; $36$ profiles) in Section~10.4.1, the eight countable-support
+8, and~9; $36$ profiles) in \cref{sec:fs-cells}, the eight countable-support
 proper cells (Cells~2B, 4, 6B, 10, 11, 11P, 12, and~12P; $48$ profiles) in
 \cref{sec:cs-cells}, and the four random-real profiles of Cell~6 in
 \cref{sec:cell6-random}. In every cell, the three structural coordinates are
@@ -416,7 +418,7 @@ verified uniformly using the orthogonal toolkit of
   \item \emph{Souslin columns (\textsf{T} versus \textsf{S}):} \textsf{T}
     rows preserve a ground-model normal binary Souslin tree (or a pair of
     Souslin trees with ccc product when a final tree step eliminates
-    $Q$-sets); power~\textsf{S} rows interleave Jensen's simultaneous
+    $Q$-sets); power~\textsf{S} rows interleave the simultaneous
     destroyer $R$ (\cref{con:destroy-all-souslin}); plain~\textsf{S} rows
     use coherent-tree $\MA$ (\cref{thm:coherent-tree}), collapse from
     power~\textsf{S}, or Laver's random-algebra theorem; and $Q$~\textsf{S}
@@ -432,12 +434,14 @@ We now present the exact recipes for all fourteen classical cells (84
 profiles). Complete parameter checks appear in \cref{app:101-universes}.
 
 \subsection{Finite-Support ccc Cells (Cells 1, 3, 5, 7, 8, and 9)}
+\label{sec:fs-cells}
 
 \begin{itemize}
   \item \textbf{Cell~1 $(>,>,>,>,>)$.}
-    \emph{Power~\textsf{T}:} $\MA_{\aleph_1}(\sigma\text{-centred})$ over
-    $M[\Add(\omega_1, \aleph_3)]$ (or over $M$ with a Souslin tree preserved
-    by property~K).
+    \emph{Power~\textsf{T}:} over $M[\Add(\omega_1, \aleph_3)]$, a
+    finite-support iteration of length $\omega_2$ of products of
+    Mathias--Prikry forcing with an ultrafilter and Hechler forcing. These
+    are $\sigma$-centred, so a ground-model Souslin tree survives.
     \emph{Plain~\textsf{T}:} force with one tree $S$ from a ccc-product pair
     $(S, T)$ over $\MA_{\aleph_1}(\sigma\text{-centred})$.
     \emph{Plain~\textsf{S}:} coherent-tree $\MA$ followed by forcing with the
@@ -496,7 +500,8 @@ profiles). Complete parameter checks appear in \cref{app:101-universes}.
 
   \item \textbf{Cell~7 $(1,1,>,>,>)$.}
     \emph{Power~\textsf{T} / plain~\textsf{T}:} finite-support iteration of
-    random forcing $\Random(1)$ of length $\omega_2$ (Model~A / A1).
+    random forcing $\Random(1)$ of length $\omega_2$, over
+    $M[\Add(\omega_1, \aleph_3)]$ for the power row.
     \emph{Power~\textsf{S}:} countable-support iteration alternating
     \emph{narrow-set forcing} (conditions $(s, Y)$ where $s$ is a finite
     sequence in $2^{<\omega}$ and $Y \subseteq 2^{<\omega}$ has bounded width
@@ -526,7 +531,8 @@ profiles). Complete parameter checks appear in \cref{app:101-universes}.
 
   \item \textbf{Cell~9 $(1,1,>,1,>)$.}
     \emph{Power~\textsf{T} / plain~\textsf{T}:} add $\aleph_2$ random reals
-    over the Cohen model (Model~9b / 9c), eliminating $Q$-sets in the plain
+    over the Cohen model (with $2^{\aleph_1} = \aleph_3$ prepared first for
+    the power row), eliminating $Q$-sets in the plain
     row by a final Souslin-tree step.
     \emph{Power~\textsf{S} / plain~\textsf{S}:} over $M$, fix a
     $<^*$-increasing unbounded family $B$ of length $\omega_1$ and iterate all
@@ -535,7 +541,7 @@ profiles). Complete parameter checks appear in \cref{app:101-universes}.
     random reals (or $\lambda = \sup_{\alpha<\omega_1} \lambda_\alpha$ with
     $\lambda^{\aleph_0} = \lambda < 2^{\aleph_1}$ for power~\textsf{S}) adds
     no Souslin tree by an extension of Laver's random-algebra theorem
-    \cite{laver-1976-borel}.
+    \cite{laver-1987-random-souslin}.
     \emph{$Q$~\textsf{T} / $Q$~\textsf{S}:} countable-support iteration
     alternating Miller forcing with the \emph{large-norm creature $Q$-set
     posets} $Q_Y$ described in \cref{sec:cs-cells}, plus Souslin-tree stages
@@ -587,7 +593,7 @@ Souslin's hypothesis.
 
   \item \textbf{Cell~6B $(1,>,>,1,>)$, Borel's conjecture.}
     \emph{Power / plain (\textsf{T}, \textsf{S}):} countable-support Laver
-    iteration (Models~11 / 11a, \cref{sec:concrete-proper}).
+    iteration (\cref{sec:concrete-proper}).
     \emph{$Q$~\textsf{T} / $Q$~\textsf{S}:} alternate Laver forcing with
     \emph{measured creature posets} whose labels have prescribed density
     among trace-compatible families. Using Fubini's theorem on the uniform
@@ -598,7 +604,7 @@ Souslin's hypothesis.
 
   \item \textbf{Cell~10 $(1,1,>,1,1)$.}
     \emph{Power / plain (\textsf{T}, \textsf{S}):} countable-support Miller
-    iteration (Models~13 / 13a).
+    iteration.
     \emph{$Q$~\textsf{T} / $Q$~\textsf{S}:} over $\CH$, fix $k_j = j^2$ and
     choose $X = \{x_\alpha : \alpha < \omega_1\}$ with each $x_\alpha$ random
     over the earlier points. Alternate Miller forcing with \emph{small-slalom
@@ -638,8 +644,8 @@ Souslin's hypothesis.
 
   \item \textbf{Cell~12P $(1,1,1,1,1)$, closed partition of $[0,1]$.}
     \emph{Power~\textsf{T} / plain~\textsf{T}:} countable-support Sacks
-    iteration (Models~B / B1, where Miller's theorem preserves a closed
-    partition of $[0,1]$ \cite{miller-1982-partitions}).
+    iteration, in which Miller's theorem preserves a closed partition of
+    $[0,1]$ \cite{miller-1980-disjoint-closed-sets}.
     \emph{Power~\textsf{S} / plain~\textsf{S} / $Q$~\textsf{T} /
     $Q$~\textsf{S}:} under $\Diam$, build the partition together with the
     Judah--Shelah sequence $(B_\delta)_{\delta < \omega_1}$ so that every
@@ -651,7 +657,7 @@ Souslin's hypothesis.
 
   \item \textbf{Cell~11P $(1,1,1,1,>)$, closed partition of $[0,1]$.}
     \emph{Power~\textsf{T} / plain~\textsf{T}:} add $\aleph_2$ random reals
-    to a model of $\CH$ (Models~9 / 9a; Miller's theorem \cite{miller-1982-partitions}
+    to a model of $\CH$ (Miller's theorem \cite{miller-1980-disjoint-closed-sets}
     yields \law{Pa}, and random forcing gives $\covM = \frakd = \aleph_1 <
     \nonM = \aleph_2$).
     \emph{Power~\textsf{S} / plain~\textsf{S} / $Q$~\textsf{T} /
@@ -668,19 +674,22 @@ many random reals $\Random(\lambda)$ ($\lambda \ge \aleph_2$) to a ground
 model $V$ satisfying $\frakb > \aleph_1$:
 
 \begin{itemize}
-  \item \textbf{Cell~6 plain~\textsf{T} (Model~9d) and power~\textsf{T}
-    (Model~9e).} Start with $V$ equal to Model~7a (plain, $\MA_{\aleph_1}
-    (\sigma\text{-centred})$ + Souslin tree) or Model~7b (power, with
-    $2^{\aleph_1} = \aleph_3$). Since $\covM > \aleph_1$ in $V$, every set of
+  \item \textbf{Cell~6 plain~\textsf{T} and power~\textsf{T}.} For the plain
+    row, let $V$ be the model of $\MA_{\aleph_1}(\sigma\text{-centred})$ with
+    a Souslin tree from \cref{thm:realise-special-five}(4). For the power row,
+    let $V$ be the model of Cell~1 power~\textsf{T} in \cref{sec:fs-cells},
+    where $2^{\aleph_1} = \aleph_3$. Since $\covM > \aleph_1$ in $V$, every set of
     size $\aleph_1$ in $V$ has strong measure zero; adding $\aleph_2$ random
     reals is $\omega^\omega$-bounding (keeping $\frakb > \aleph_1$ and
     preserving old strong measure zero sets, so Borel's conjecture fails),
     preserves the Souslin tree (by property~K), and forces
-    $\fraks = \covM = \aleph_1 < \nonM = \aleph_2$. For Model~9d, remove any
-    uncountable $Q$-set by a final Souslin-tree step.
+    $\fraks = \covM = \aleph_1 < \nonM = \aleph_2$. In the plain row there is no
+    uncountable $Q$-set, by the first elimination argument of
+    \cref{sec:orthogonal-transforms}.
   \item \textbf{Cell~6 plain~\textsf{S} and power~\textsf{S}.} Start with
     $V \models \MA(\aleph_1)$ and $\GCH$ from $\aleph_2$ upwards. By
-    \emph{Laver's theorem} on measure algebras, forcing with $\Random(\lambda)$
+    \emph{Laver's theorem} on measure algebras
+    \cite{laver-1987-random-souslin}, forcing with $\Random(\lambda)$
     over $\MA(\aleph_1)$ adds \emph{no Souslin tree} (giving \law{O} true).
     Taking $\lambda = \aleph_2$ yields $\cont = 2^{\aleph_1} = \aleph_2$
     (\textbf{Cell~6 plain~\textsf{S}}). Taking $\lambda$ to be the supremum
@@ -692,10 +701,13 @@ model $V$ satisfying $\frakb > \aleph_1$:
 
 This accounts for $5 + 84 + 4 = 93$ of the \NumExactProfiles\ profiles. The
 remaining eight---all six rows of Cell~2 together with $Q$~\textsf{T} and
-$Q$~\textsf{S} of Cell~6---must combine $\covM = \aleph_1 < \frakb$ with an
-uncountable strong measure zero set \emph{without} being obtainable by adding
-random reals over $\MA(\aleph_1)$ (which destroys all uncountable $Q$-sets by
-the increasing-union obstruction of \cref{ch:last-eight-capture}).
+$Q$~\textsf{S} of Cell~6---must combine $\covM = \aleph_1 < \frakb$ and
+an uncountable strong measure zero set with an uncountable $Q$-set or with
+$\fraks > \aleph_1$. Adding $\aleph_1$ or more random reals over
+$\MA(\aleph_1)$ gives neither: it makes $\fraks = \aleph_1$, and it destroys
+all uncountable $Q$-sets, by the first elimination argument of
+\cref{sec:orthogonal-transforms}. (When exactly $\aleph_1$ are added,
+\cref{prop:increasing-union-no-qset} gives a second proof.)
 
 \section{One Boolean Forcing for All \texorpdfstring{\NumExactProfiles}{101}\ Profiles}
 \label{sec:spectrum-lottery}
@@ -735,8 +747,8 @@ the thirteen exact topological laws.
 \begin{proof}
 Each of the \NumExactProfiles\ profiles $v$ possesses a uniform finite-depth
 forcing recipe $\mathcal{R}_v$ over an arbitrary common ground $M$: for the
-ninety-three profiles of this chapter, $\mathcal{R}_v$ is a chain of one to
-four steps (optional $\Add(\omega_1, \aleph_3)$ preparation, main ccc or
+ninety-three profiles of this chapter, $\mathcal{R}_v$ is a short finite chain
+of steps (optional $\Add(\omega_1, 1)$ or $\Add(\omega_1, \aleph_3)$ preparation, main ccc or
 countable-support iteration, optional $\Random(\lambda)$, optional Souslin-tree
 or $\Col(\omega_2, \mathcal{P}(\omega_1))$ step), and for the eight profiles
 of \cref{ch:last-eight-capture}, $\mathcal{R}_v$ is the corresponding guided
@@ -744,13 +756,12 @@ capture recipe (with optional collapse).
 
 Form the \emph{lottery sum} $\mathbb{P} = \{\mathbf{1}\} \sqcup
 \bigsqcup_{v \in S} \mathbb{P}_v$, where $\mathbb{P}_v$ is the forcing poset
-defined by the recipe $\mathcal{R}_v$ over $M$ (truncated to its first
-proper-extension step so that every generic strictly extends $M$; for the
-profile realised by $M$ itself, $\CH$ with a Souslin tree, adjoin a trivial
-non-reals-changing step such as adding a single Cohen real to $\omega_1$ or
-taking a nontrivial forcing that preserves $\CH$ and $T$---in fact,
-$\Add(\omega_1, 1)$ is countably closed, adds no new reals, preserves $\CH$ and
-every Souslin tree $T$, and yields a strictly larger transitive model).
+obtained by composing all the steps of the recipe $\mathcal{R}_v$ into one
+iteration over $M$, so that every generic extension satisfies $v$ and
+strictly extends $M$. For $\CH$ with a Souslin tree, which $M$ already
+satisfies, use $\Add(\omega_1, 1)$: it is countably closed, adds no new
+reals, preserves $\CH$ and every Souslin tree $T$, and yields a strictly
+larger transitive model.
 In a lottery sum $\mathbb{P}$, any $\mathbb{P}$-generic filter $G$
 chooses a unique maximal atom below $\mathbf{1}$, corresponding to one index
 $v \in S$, and intersects $\mathbb{P}_v$ in a $\mathbb{P}_v$-generic filter
@@ -773,16 +784,20 @@ By taking a sub-lottery over any nonempty subset $S_0 \subseteq S$, one
 obtains a single Boolean forcing whose spectrum is \emph{any} prescribed
 nonempty subset of the \NumExactProfiles\ profiles.
 
+\begin{remark}[What the formal verification covers]
+\label{rem:formal-scope-profiles}
+For each profile, the formal proofs show that some countable transitive model
+of $\ZFC$ satisfies the set-theoretic translations of the thirteen laws with
+the prescribed signs, while the equivalence of each law with its translation
+is proved in the ambient universe and not re-derived inside the model
+(\cref{sec:app-scope}).
+\end{remark}
+
 \section{Summary of the \texorpdfstring{\NumConsistencyRegimes}{26}\ Consistency Regimes}
 \label{sec:consistency-regimes}
 
-Across the full programme of this monograph, the forcing constructions
-distil into \NumConsistencyRegimes\ multi-axiom joint-consistency regimes
-(indexed completely in \cref{app:laws-and-axioms}). Most of them---every
-regime used for the \NumExactProfiles\ exact profiles, all nine extremal
-universes for the frontier laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, and
-Cicho\'n's maximum with its 512-model cube---require no large cardinals at
-all. Only the regimes invoking $\PFA$, the supercompact Cohen-real forcing
-for the Normal Moore Space Conjecture, or Sipacheva's normal-ultrafilter
-Boolean group require a supercompact cardinal (explicitly flagged in
-\cref{app:laws-and-axioms,app:matrix-and-extrema,app:provenance}).
+\Cref{app:laws-and-axioms} lists \NumConsistencyRegimes\ multi-axiom
+joint-consistency regimes used across the series. Only the two involving
+$\PFA$ assume a supercompact cardinal. The constructions of the
+\NumExactProfiles\ exact profiles, the nine extremal universes, the
+$\OCA + \MA(\aleph_1)$ model, and the Cicho\'n cube use no large cardinal.

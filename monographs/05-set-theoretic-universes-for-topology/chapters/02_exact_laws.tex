@@ -260,9 +260,11 @@ By the theorem of Malliaris and Shelah \cite{malliaris-shelah-2015-cofinality},
 $\frakp = \frakt$ in $\ZFC$; in particular, $\frakt > \aleph_1$ is equivalent
 to $\frakp > \aleph_1$.
 
-($\Leftarrow$) Suppose $\frakt = \aleph_1$, and let
+($\Rightarrow$) Suppose $\frakt = \aleph_1$, and let
 $(T_\alpha)_{\alpha < \omega_1}$ be a strictly $\subseteq^*$-decreasing tower
-of infinite subsets of $\omega$ with no infinite pseudo-intersection. Put
+of infinite subsets of $\omega$ with no infinite pseudo-intersection.
+Discarding the first term, we may assume that $\omega \setminus T_0$ is
+infinite. Put
 $S_\alpha = \omega \setminus T_\alpha$, so $(S_\alpha)_{\alpha < \omega_1}$
 is strictly $\subseteq^*$-increasing and every infinite $A \subseteq \omega$
 meets some $S_\alpha$ in an infinite set. Define the Franklin--Rajagopalan
@@ -309,7 +311,7 @@ $A \cup (H \setminus V_\gamma)$ and
 $B \cup (X \setminus (V_\gamma \cup H))$ are disjoint open sets separating
 $H$ and $K$. Thus $X$ refutes \law{C}.
 
-($\Rightarrow$) Suppose $\frakt > \aleph_1$, hence $\frakp > \aleph_1$. Let
+($\Leftarrow$) Suppose $\frakt > \aleph_1$, hence $\frakp > \aleph_1$. Let
 $X$ be a countably compact, separable, first countable, locally compact,
 normal Hausdorff space of size at most $\aleph_1$, with countable dense
 subset $D \subseteq X$. Suppose for a contradiction that $X$ is not compact.
@@ -369,8 +371,9 @@ $\omega^\omega$, which are second countable and hence Lindel\"of.
     unbounded family of size $\aleph_1$, and take the open covers
     $\mathcal{U}_n = \{U_{n,k} : k < \omega\}$ where
     $U_{n,k} = \{f \in X : f(n) \le k\}$. Given finite subfamilies
-    $\mathcal{F}_n \subseteq \mathcal{U}_n$, define
-    $g(n) = \max(\{0\} \cup \{k : U_{n,k} \in \mathcal{F}_n\})$. Some
+    $\mathcal{F}_n \subseteq \mathcal{U}_n$, let $g(n)$ be some $k$ with
+    $\bigcup \mathcal{F}_n \subseteq U_{n,k}$, which exists because the sets
+    $U_{n,k}$ increase with $k$. Some
     $f \in X$ satisfies $f(n) > g(n)$ for infinitely many $n$, so $X$ is not
     Hurewicz.
   \item If $\frakd = \aleph_1$, let $D \subseteq \omega^\omega$ be a
@@ -438,7 +441,7 @@ space has countable extent if and only if there is no uncountable $Q$-set.
 \end{theorem}
 
 \begin{proof}
-($\Leftarrow$) Suppose $Q \subseteq 2^\omega$ is an uncountable $Q$-set;
+($\Rightarrow$) Suppose $Q \subseteq 2^\omega$ is an uncountable $Q$-set;
 passing to a subset (the $Q$-set property is hereditary), assume
 $|Q| = \aleph_1$. Form the Cantor-tree Mr\'owka--Isbell $\Psi$-space
 \[
@@ -474,11 +477,13 @@ open sets
 \]
 are disjoint and contain $A$ and $B$ respectively. Thus $X$ refutes \law{E}.
 
-($\Rightarrow$) Conversely, let $X$ be a separable, first countable, locally
+($\Leftarrow$) Conversely, let $X$ be a separable, first countable, locally
 compact, normal Hausdorff space with a countable dense set $D$ and an
-uncountable closed discrete subspace $Y \subseteq X$. By first countability,
-choose for each $y \in Y$ a sequence $(d_{y,n})_{n<\omega}$ in $D$ converging
-to $y$. Identifying $D$ with $\omega$, define $f : Y \to 2^\omega$ by letting
+uncountable closed discrete subspace $Y \subseteq X$. Discarding the countable
+set $Y \cap D$, we may assume that $Y \cap D = \emptyset$. By first
+countability, choose for each $y \in Y$ a sequence $(d_{y,n})_{n<\omega}$ in $D$
+converging to $y$; since $y \notin D$, the set $\{d_{y,n} : n < \omega\}$ is
+infinite. Identifying $D$ with $\omega$, define $f : Y \to 2^\omega$ by letting
 $f(y)$ be the indicator function of $\{d_{y,n} : n < \omega\} \subseteq \omega$.
 If $y \neq y'$ in $Y$, Hausdorffness yields disjoint open neighbourhoods of
 $y$ and $y'$, so the sets $\{d_{y,n}\}$ and $\{d_{y',n}\}$ cannot be equal
@@ -491,16 +496,11 @@ $U_0 = U \cap D$. For every $m < \omega$, the set
   F_m = \{z \in 2^D : |\{d \in D \setminus U_0 : z(d) = 1\}| \le m\}
 \]
 is closed in $2^D$. Every $y \in A$ has $d_{y,n} \in U_0$ for all but finitely
-many $n$, so $f(y) \in \bigcup_{m<\omega} F_m$. Every $y \in Y \setminus A$
-has $d_{y,n} \in V \cap D \subseteq D \setminus U_0$ for all but finitely
-many $n$, so if $f(y)$ is infinite (ensure $y$ is not isolated, or if $y$ is
-isolated in $Y$ then $\{f(y)\}$ is still a singleton closed set---in fact
-adjoining the at most countable set of isolated points of $X$ is harmless,
-since every subset of a countable set is $F_\sigma$, and for non-isolated $y$,
-$\{d_{y,n}\}$ is infinite so $f(y) \notin \bigcup_m F_m$). Hence
-$f(A \setminus I)$ is relatively $F_\sigma$ in $f(Y \setminus I)$, where
-$I$ is the countable set of isolated points of $X$, showing that
-$f(Y \setminus I)$ is an uncountable $Q$-set in $2^D \cong 2^\omega$.
+many $n$, so $f(y) \in \bigcup_{m<\omega} F_m$. If $y \in Y \setminus A$, then
+$d_{y,n} \in V \cap D \subseteq D \setminus U_0$ for all but finitely many $n$,
+and $\{d_{y,n} : n < \omega\}$ is infinite, so $f(y) \notin \bigcup_m F_m$.
+Hence $f(A)$ is relatively $F_\sigma$ in $f(Y)$. Since $A$ was arbitrary and $f$
+is injective, $f(Y)$ is an uncountable $Q$-set in $2^D \cong 2^\omega$.
 \end{proof}
 
 Recall that a subset $X$ of a metric space $(M, d)$ has \emph{strong measure
@@ -533,20 +533,18 @@ We first note that $X$ is \emph{concentrated} on $[\omega]^{<\omega}$: if
 $V \subseteq \pow{\omega}$ is any open set containing $[\omega]^{<\omega}$,
 then $X \setminus V$ is countable. Indeed, for each $m < \omega$, the set
 $\{F \subseteq [0, m)\}$ is finite and contained in $V$, so there exists
-$h(m) > m$ such that every $A \subseteq \omega$ agreeing with some
-$F \subseteq [0, m)$ on $[0, h(m))$---that is, satisfying
-$A \cap [m, h(m)) = \emptyset$---lies in $V$. If $g_\alpha$ satisfies
-$g_\alpha(k+1) \ge h(g_\alpha(k))$ for some $k$, then setting
-$m = g_\alpha(k) + 1$ shows that $\ran(g_\alpha) \cap [m, h(m)) = \emptyset$
-(after replacing $h(m)$ by $\max_{j \le m} h(j)$ and checking $g_\alpha(k+1)
-\ge h(g_\alpha(k) + 1)$), so $\ran(g_\alpha) \in V$. Hence every
-$\ran(g_\alpha) \notin V$ has $g_\alpha$ dominated everywhere by the
-recursively defined function $r(0) = g_\alpha(0)$, $r(k+1) = h(r(k)+1)$
-(taking the maximum over countably many starting values $r(0) = c$), so
-there can be only countably many such $\alpha$: otherwise a single upper
-bound on $\{g_\alpha : \ran(g_\alpha) \notin V\}$ would exist, contradicting
-that every uncountable cofinal segment of the $\frakb$-scale $(g_\alpha)$ is
-unbounded.
+$h(m) > m$ such that every $A \subseteq \omega$ with
+$A \cap [m, h(m)) = \emptyset$ lies in $V$; enlarging the values, we may take
+$h$ to be nondecreasing. If $g_\alpha(k+1) \ge h(g_\alpha(k) + 1)$ for some
+$k$, then $m = g_\alpha(k) + 1$ satisfies
+$\ran(g_\alpha) \cap [m, h(m)) = \emptyset$, so $\ran(g_\alpha) \in V$. Hence if
+$\ran(g_\alpha) \notin V$ and $g_\alpha(0) = c$, then $g_\alpha$ is dominated
+everywhere by the function $r_c$ given by $r_c(0) = c$ and
+$r_c(k+1) = h(r_c(k) + 1)$. Choose $r \in \omega^\omega$ with
+$r_c \le^* r$ for every $c < \omega$. Then $g_\alpha \le^* r$ whenever
+$\ran(g_\alpha) \notin V$. If there were uncountably many such $\alpha$, they
+would be cofinal in $\omega_1$, and $r$ would bound the whole sequence
+$(g_\alpha)_{\alpha < \omega_1}$, which is unbounded.
 
 Now let $(\mathcal{U}_n)_{n<\omega}$ be a sequence of open covers of $X$.
 Enumerate $[\omega]^{<\omega} = \{F_k : k < \omega\}$. At each even index
@@ -674,12 +672,18 @@ Hence $\chi_{F_\xi \cup F_\eta} \in B_\xi \cap B_\eta$, so $B_\xi \cap B_\eta
 
 Thus \law{Co} holds if and only if every ccc poset of size at most $\aleph_1$
 has precaliber $\aleph_1$ (by passing between a ccc poset and the complex of
-its finite compatible subsets). Finally, $\MA(\aleph_1)$ trivially implies
-precaliber $\aleph_1$ for ccc posets of size $\aleph_1$ (by the standard
-ccc product or dense-set argument, or directly: in fact the non-trivial
-direction is that precaliber $\aleph_1$ for all ccc posets of size $\aleph_1$
-implies $\MA(\aleph_1)$), which is a theorem of Todor\v{c}evi\'c
-and Veli\v{c}kovi\'c \cite{todorcevic-velickovic-1987}.
+its finite compatible subsets). Finally, $\MA(\aleph_1)$ implies that every ccc poset $P$ has precaliber
+$\aleph_1$. Given $\{p_\alpha : \alpha < \omega_1\} \subseteq P$, some $p \in P$
+is such that for every $\beta < \omega_1$ the conditions below some $p_\alpha$
+with $\alpha \ge \beta$ are dense below $p$. Otherwise every condition would
+have an extension $r$ and an ordinal $\beta_r < \omega_1$ such that $r$ is
+incompatible with $p_\alpha$ for all $\alpha \ge \beta_r$; a maximal antichain
+of such $r$ is countable, and any $p_\alpha$ with $\alpha$ above all its
+$\beta_r$ would be incompatible with every member of it. A filter containing
+$p$ and meeting these $\aleph_1$ dense sets contains uncountably many of the
+$p_\alpha$, and they are centred. The converse, that precaliber $\aleph_1$ for all ccc
+posets of size at most $\aleph_1$ implies $\MA(\aleph_1)$, is a theorem of
+Todor\v{c}evi\'c and Veli\v{c}kovi\'c \cite{todorcevic-velickovic-1987}.
 \end{proof}
 
 \begin{theorem}[Linearly ordered ccc spaces and Souslin's hypothesis, \law{O}]

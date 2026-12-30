@@ -223,12 +223,10 @@ theorems:
     title: Rearrangement number bound $\operatorname{non}(\mathcal{M}) \le \mathfrak{rr}$
     blurb: In ZFC, the rearrangement number of conditionally convergent real series is at least the uniformity of the meagre ideal, settling the Blass–Brendle–Brian–Hamkins–Hardy–Larson problem.
     theme: set-theory
-    monograph: 05-set-theoretic-universes-for-topology
   - theorem: adp-equals-dp
     title: Equality of almost disjointness principle cardinals $\mathfrak{adp} = \mathfrak{dp}$
     blurb: In ZFC, restricting the first family to be almost disjoint does not change the weak-separation cardinal $\mathfrak{dp}$, and analogously $\mathfrak{adp}_2 = \mathfrak{ap}$.
     theme: set-theory
-    monograph: 05-set-theoretic-universes-for-topology
   - theorem: k-cascade-group-finite-powers-countably-compact
     title: Cascade countable compactness in powers of Hausdorff topological groups
     blurb: For any Hausdorff topological group $G$, $k$-cascade countable compactness implies countable compactness of $G^k$, and Schreier-cascade countable compactness implies countable compactness of $G^{\mathbb{N}}$.

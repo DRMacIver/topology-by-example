@@ -227,18 +227,18 @@ This contradicts the hitting principle of the Laver model.
 \label{sec:app-delta-gamma}
 
 For a free ultrafilter $p$ on $\omega$, a space $X$ has the $\gamma_p$
-(respectively, $\delta_p$) property if open covers of the appropriate type
-($\omega$-covers) admit $p$-convergent (respectively, $p$-limit-stable)
-selections. Notice that a classical $\delta$-set automatically has
+property if every open $\omega$-cover of $X$ contains a $p$-convergent
+sequence, and the $\delta_p$ property if $X$ belongs to the closure of every
+open $\omega$-cover under $p$-limits. Notice that a classical $\delta$-set
+automatically has
 $\delta_p$ for every free ultrafilter $p$ (downward closure of families
 stable under $p$-limits yields stability under ordinary lower limits).
 
 \begin{theorem}[Independence of $\forall p,\; \delta_p \Rightarrow \forall q,\; \gamma_q$]
 \label{thm:app-delta-gamma}
-Relative to $\ZFC$ (without large cardinals), it is independent whether a
-space (of reals) having the $\delta_p$ property for some/all free
-ultrafilters $p$ must have the $\gamma_q$ property for all free ultrafilters
-$q$.
+It is independent of $\ZFC$ (without large cardinals) whether every set of
+reals that has the $\delta_p$ property for all free ultrafilters $p$ has the
+$\gamma_q$ property for all free ultrafilters $q$.
 \end{theorem}
 
 \begin{proof}
@@ -382,12 +382,12 @@ Each of the following three statements holds under $\PFA$ (consistent
 relative to a supercompact cardinal) and fails under $\Diam$ or $\CH$ (no
 large cardinals):
 \begin{enumerate}
-  \item If $C_p(X)$ is Lindel\"of, then every compact subspace of $C_p(X)$
+  \item If $X$ is Lindel\"of, then every compact subspace of $C_p(X)$
     has countable tightness (Arhangel'ski\u{\i}'s conjecture).
   \item If every closed subspace of $C_p(X)$ is separable, then $C_p(X)$ is
     hereditarily separable.
   \item Every compact subspace of a $C_p(X)$ whose domain $X$ is
-    hereditarily Lindel\"of is separable (equivalently, metrizable).
+    hereditarily Lindel\"of is separable.
 \end{enumerate}
 \end{theorem}
 
@@ -396,7 +396,8 @@ large cardinals):
 (1) Let $X$ be Tychonoff Lindel\"of and $K \subseteq C_p(X)$ be compact.
 If $K$ had uncountable tightness, then because no closed subspace of $K$
 maps continuously onto $2^{\omega_1}$ (impossible for a separating Lindel\"of
-$X$ in $\ZFC$), by \v{S}apirovski\u{\i}'s theorem $K$ would contain a
+$X$ in $\ZFC$), by a theorem of Juh\'asz and Szentmikl\'ossy
+\cite{juhasz-szentmiklossy-1992} $K$ would contain a
 convergent free sequence $(k_\alpha)_{\alpha < \omega_1}$ converging to
 $p \in K$, with $A_\alpha = \cl{\{k_\beta : \beta < \alpha\}}$ and
 $B_\alpha = \cl{\{k_\beta : \beta \ge \alpha\}}$ disjoint. Set
@@ -605,12 +606,15 @@ x) \in \R^2$. Then $\mathrm{probe}$ is injective, and for \emph{every}
 subset $A \subseteq \mathrm{Full}(p)$, the set $\mathrm{probe}[A]$ is
 closed in $C_p(X(p))^2$: by compactness of $Z$, if $f$ lies in the
 closure of $\mathrm{probe}[A]$, then some $t \in Z$ satisfies $f(z, u) =
-\mathrm{dir}(t, z)$ for all $z \neq t$; for every mode of $p(t)$ (in
-particular $\mathrm{pair}(a, b)$ with $a \neq b$), there exist $d, e \in
-C$ with $\mathrm{view}_t(p, (t, d)) = (a, 0)$ and $\mathrm{view}_t(p,
-(t, e)) = (b, 0)$ (forcing $f$ to take two distinct values on the fibre
-over $t$, whereas every $\mathrm{probe}(w)$ with $w \neq t$ is constant on
-that fibre), so $f = \mathrm{probe}(t)$ and $t \in A$.
+\mathrm{dir}(t, z)$ for all $z \neq t$; if $p(t) = \mathrm{none}$, continuity of $f$
+over $t$ contradicts the density of the directions $\mathrm{dir}(t, z)$ as
+$z \to t$. If $p(t) = \mathrm{pair}(a, b)$, points over $z$ converge to
+points over $t$ both as $z \to t$ with $\mathrm{dir}(t, z) \to a$ and as
+$z \to t$ with $\mathrm{dir}(t, z) \to b$, so $f$ would take both values
+$a \neq b$ at the same point. Hence $p(t) = \mathrm{full}$, and letting
+$\mathrm{dir}(t, z) \to d$ gives $f(t, d) = d$, so $f = \mathrm{probe}(t)$.
+Every $\mathrm{probe}(w)$ with $w \neq t$ is constant on the fibre over $t$
+and $f$ is not, so $t \in A$.
 
 In particular, $\mathrm{probe}[\mathrm{Full}(p)]$ is an uncountable
 closed discrete subset of $C_p(X(p))^2$, refuting Lindel\"ofness.

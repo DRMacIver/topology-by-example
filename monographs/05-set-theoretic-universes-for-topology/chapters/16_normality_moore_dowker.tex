@@ -172,16 +172,19 @@ collectionwise Hausdorffness.
 \end{proof}
 
 By contrast, in any model containing an uncountable $Q$-set (for instance,
-Model~7a of \cref{ch:realising-101}, or under $\MA(\aleph_1)$), the
+the special profile of \cref{thm:realise-special-five} with
+$\frakt > \aleph_1$ and a Souslin tree, or under $\MA(\aleph_1)$), the
 tangent-disk (Niemytzki) plane over a $Q$-set of size $\aleph_1$ is a normal,
 nonmetrizable Moore space of cardinality at most $\cont$
 (\cref{thm:law-E}). Similarly, Silver observed that under $\MA(\aleph_1)$
 the branch space over a $Q$-set of size $\aleph_1$ gives a perfectly normal
 space with a point-countable base that fails collectionwise Hausdorffness.
-(Notice that the consistency of metrizability of all normal Moore spaces or
-all normal manifolds \emph{without} large cardinals is not addressed by
-\cref{thm:app-normal-moore}, and the consistency of a normal non-submetrizable
-Moore space remains open.)
+Some large cardinal hypothesis is needed for the first statement of
+\cref{thm:app-normal-moore}: Fleissner \cite{fleissner-1982-normal-moore}
+showed that if every normal Moore space is metrizable, then there is an inner
+model with a measurable cardinal. We do not address the corresponding question
+for normal manifolds, and the consistency of a normal non-submetrizable Moore
+space remains open.
 
 \section{\texorpdfstring{Nonreflection Under $\square_{\omega_1}$}{Nonreflection Under square\_(omega\_1)}}
 \label{sec:app-square-cwh}
@@ -325,32 +328,28 @@ forbids expanding all $\aleph_1$ tips.)
 \section{Dowker's 1952 Filter Conjecture}
 \label{sec:app-dowker-filter}
 
-In his landmark 1951/52 paper on countably paracompact spaces
-\cite{dowker-1952-filter}, C.~H.~Dowker raised a purely combinatorial
-question about directed binary graphs on $\omega_2$ (equivalent to a
-separability/normality question on countably paracompact spaces), later
-settled consistently by Balogh and Gruenhage
-\cite{balogh-gruenhage-1991-dowker}.
+In 1952 C.~H.~Dowker \cite{dowker-1952-filter} asked whether there is a
+filter with the two combinatorial properties below. Balogh and Gruenhage
+\cite{balogh-gruenhage-1991-dowker} showed that it is consistent that there
+is one on $\omega_2$.
 
 \begin{theorem}[Consistent Dowker filter \cite{balogh-gruenhage-1991-dowker}]
 \label{thm:app-dowker-filter}
-Relative to $\ZFC$ (with no large cardinal hypothesis), there exists a
-countably closed forcing poset producing a family of directed graphs on
-$\omega_2$ and a filter satisfying Dowker's colouring/mutual-pair condition
-for every binary colouring of pairs on $\omega_2$.
+It is consistent with $\ZFC$ (no large cardinals are needed) that there are
+a set $S$ of size $\aleph_2$ and a proper filter $\mathcal{F}$ on $S$ such
+that
+\begin{enumerate}
+  \item for every $f : S \to \mathcal{F}$ there are distinct $x, y \in S$
+    with $y \in f(x)$ and $x \in f(y)$;
+  \item for every $X \subseteq S$ there is $f : S \to \mathcal{F}$ such that,
+    for all $x \in X$ and $y \in S \setminus X$, either $y \notin f(x)$ or
+    $x \notin f(y)$.
+\end{enumerate}
 \end{theorem}
 
 \begin{proof}
-We construct a set $S$ (of size $\aleph_2$) and a proper filter
-$\mathcal{F}$ on $S$ satisfying both conditions of Dowker's filter
-conjecture \cite{dowker-1952-filter}:
-\begin{enumerate}
-  \item (\emph{mutual hit}) for every $f : S \to \mathcal{F}$, there exist
-    distinct $x, y \in S$ with $y \in f(x)$ and $x \in f(y)$;
-  \item (\emph{bipartition separation}) for every $X \subseteq S$, there
-    exists $f : S \to \mathcal{F}$ such that for all $x \in X$ and
-    $y \in S \setminus X$, either $y \notin f(x)$ or $x \notin f(y)$.
-\end{enumerate}
+We construct $S$ and $\mathcal{F}$ by forcing. We call (1) the \emph{mutual-hit}
+property and (2) \emph{bipartition separation}.
 
 \emph{Step~1: The countably closed forcing and simultaneous pattern
 property.}
@@ -456,8 +455,8 @@ l \in Q,\; R(l, x)\}$ (positive). Recursively pick an $\omega_1$-sequence
 $D_Q = \{x_\alpha : \alpha < \omega_1\} \subseteq Z_Q$ with pairwise
 disjoint token sets (so every countable set of tokens misses
 $\mathrm{tokens}_H(x)$ for some $x \in D_Q$). Apply block tests to
-$(D_Q, H)$ to get $E_Q$ (size $\le \aleph_1$), let $L_Q$ be the anchors
-in $E_Q$, and let $Z'_Q$ be the union of $D_Q$, the vertices of $E_Q$, and
+$(D_Q, H)$ to get $E_Q$ (size $\le \aleph_1$), let $L_Q$ be the set of first
+coordinates of members of $E_Q$, and let $Z'_Q$ be the union of $D_Q$, the vertices of $E_Q$, and
 the second coordinates of $H[D_Q]$ (size $\le \aleph_1$). Now close
 $\emptyset$ in $\omega$ steps under $Q \mapsto L_Q$ ($Q$ finite) to get
 $D^* \subseteq I \times S$ of size $\le \aleph_1$ with $L_Q \subseteq D^*$
@@ -484,7 +483,7 @@ Lindel\"of Hausdorff space be Lindel\"of? and (2) must every uncountable
 regular $T_1$ Lindel\"of space contain a Lindel\"of subspace of size
 $\aleph_1$ (Hajnal--Juh\'asz)?
 
-\begin{theorem}[Independence for first-countable linearly Lindel\"of spaces \cite{pavlov-2011-linearly-lindelof}]
+\begin{theorem}[Independence for first-countable linearly Lindel\"of spaces]
 \label{thm:app-linearly-lindelof}
 The statement ``every first-countable linearly Lindel\"of Hausdorff space is
 Lindel\"of'' is independent of $\ZFC$ (without large cardinals).
@@ -731,7 +730,7 @@ Following Porter \cite{qagt-v28n2-p161-porter}, a space $X$ is
 neighbourhood assignment $N : X \to \tau(X)$ ($x \in N(x)$) a countable
 subset $K(N) \subseteq X$ (the \emph{kernel}) such that $\bigcup_{x \in K(N)}
 N(x) = X$, monotonically: if $N_1(x) \subseteq N_2(x)$ for all $x$, then
-$K(N_1) \subseteq K(N_2)$ (or the dual monotone inclusion). Recall also that
+$K(N_2) \subseteq K(N_1)$. Recall also that
 $X$ is a \emph{$D$-space} if every open neighbourhood assignment $N$ has a
 closed discrete kernel $D \subseteq X$ with $\bigcup_{x \in D} N(x) = X$
 (see Gruenhage \cite{gruenhage-2011-d-spaces}).
@@ -756,7 +755,7 @@ such that $V(x) \subseteq U(x)$ for all $x$ implies $s(U) \subseteq s(V)$
 
 \emph{Reflection lemma for $\frakb > \aleph_1$.}
 Suppose $\frakb > \aleph_1$ and $D : \N^X \to \pow{X}$ is monotone
-($f \le g \implies D(g) \subseteq D(f)$) with countable values. For
+($f \le g \implies D(f) \subseteq D(g)$) with countable values. For
 $C \subseteq X$, define $\mathrm{cut}(C, f)(x) = f(x)$ if $x \in C$ and
 $0$ otherwise. For any countable $C \subseteq X$, the union $U_C =
 \bigcup_{f \in \N^X} D(\mathrm{cut}(C, f))$ is countable: if not, pick

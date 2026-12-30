@@ -125,12 +125,13 @@ $\delta = N \cap \omega_1^M < \omega_1^M$, contradicting surjectivity.
 \section{Concrete Proper Posets Beyond CCC}
 \label{sec:concrete-proper}
 
-Six classical proper posets on trees (and their creature generalisations)
+Five classical proper posets and the creature forcings
 form the working vocabulary of Parts~\ref{part:universes}
-and~\ref{part:applications}. In each case, conditions are subtrees
-$T \subseteq \omega^{<\omega}$ (or $2^{<\omega}$) ordered by inclusion
-($S \le T \iff S \subseteq T$), with a distinguished \emph{stem}
-$\mathrm{stem}(T)$ above which the tree branches:
+and~\ref{part:applications}. For Laver, Sacks, and Miller forcing, conditions
+are subtrees $T \subseteq \omega^{<\omega}$ (or $2^{<\omega}$) ordered by
+inclusion ($S \le T \iff S \subseteq T$), with a distinguished \emph{stem}
+$\mathrm{stem}(T)$ above which the tree branches; the conditions of the other
+posets are described below:
 \begin{itemize}
   \item \textbf{Laver forcing $\Laver$ \cite{laver-1976-borel}:} subtrees
     $T \subseteq \omega^{<\omega}$ such that every node $t \in T$ extending
@@ -184,8 +185,8 @@ $\mathrm{stem}(T)$ above which the tree branches:
   \item \textbf{Creature forcing and measured trees:} conditions are
     sequences of finite ``creatures'' (local finite choices equipped with a
     sub-additive \emph{norm} measuring branching richness), ordered by
-    merging/shrinking blocks so that the norm diverges to infinity. Creature
-    posets satisfy Axiom~A via fusion on norm thresholds, allow exact
+    merging/shrinking blocks so that the norm diverges to infinity. The creature
+    posets used here satisfy Axiom~A via fusion on norm thresholds, allow exact
     localisation of new reals (giving Borel's conjecture or small covering
     numbers alongside uncountable $Q$-sets or large splitting numbers), and
     provide fine-grained control over $\mathfrak{s}, \mathfrak{b},
@@ -220,9 +221,7 @@ $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
 of length $\delta$, conditions $p \in \mathbb{P}_\alpha$ are partial
 functions whose domain (support) $\dom(p) \subseteq \alpha$ is
 \emph{countable} in $M$, with the same pointwise forcing order as in
-\cref{sec:fs-ccc}. (Every iterand $\dot{\mathbb{Q}}_\alpha$ is presented as
-a set of ground names for conditions together with a definable order relation
-uniform across all larger transitive models.)
+\cref{sec:fs-ccc}.
 
 \begin{theorem}[Shelah's Fundamental Properness Preservation Theorem \cite{shelah-1998-proper}]
 \label{thm:shelah-preservation}
@@ -429,7 +428,7 @@ be a countable-support iteration in $M$.
     forced to satisfy the $\aleph_2$-properness isomorphism condition (for
     two countable elementary submodels $N_0, N_1 \prec H(\theta)$ and an
     $\in$-isomorphism $h : N_0 \xrightarrow{\sim} N_1$ fixing
-    $N_0 \cap N_1$ pointwise and fixing $\mathbb{Q}$, every
+    $\mathbb{Q}$ and its order, every
     $p \in \mathbb{Q} \cap N_0$ has an $(N_0, \mathbb{Q})$-generic extension
     $q \le p$ such that every common extension of $q$ and any
     $a \in \mathbb{Q} \cap N_0$ also extends $h(a)$), then
@@ -465,11 +464,12 @@ $r \in \mathbb{P}_\kappa$ extends both $p_\xi$ and $p_\eta$, proving
 $\kappa$-cc.
 
 (2) First observe that the isomorphism condition is preserved by
-countable-support iterations: by the exact same transfinite induction on
+countable-support iterations of length $\delta < \omega_2^M$, for isomorphisms
+that do not move the coordinates: by the same transfinite induction on
 $\alpha \le \delta$ as in \cref{thm:shelah-preservation}, given any
 $\in$-isomorphism $h : N_0 \xrightarrow{\sim} N_1$ of countable elementary
-submodels of $H(\theta)^M$ fixing $N_0 \cap N_1$ pointwise and fixing the
-iteration sequence, and any $p \in \mathbb{P}_\alpha \cap N_0$, there exists
+submodels of $H(\theta)^M$ fixing the
+iteration sequence and fixing every ordinal in $N_0 \cap (\delta + 1)$, and any $p \in \mathbb{P}_\alpha \cap N_0$, there exists
 an $(N_0, \mathbb{P}_\alpha)$-generic condition $q \le p$ that \emph{moves}
 the generic filter along $h$: every common extension $v$ of $q$ and any
 $a \in \mathbb{P}_\alpha \cap N_0$ also extends $h(a)$ (in particular, $q$
@@ -479,10 +479,10 @@ for all $a \in \mathbb{P}_\alpha \cap N_0$, and since $p \in \mathbb{P}_\alpha
 Indeed, at successor stages $\alpha = \gamma + 1$, if $q_0 \in
 \mathbb{P}_\gamma$ is $(N_0, \mathbb{P}_\gamma)$-generic and moves along
 $h$, then in any $G_\gamma \ni q_0$ the map $h$ lifts to an isomorphism
-$h_{G_\gamma} : N_0[G_\gamma] \xrightarrow{\sim} N_1[G_\gamma]$ fixing
-$N_0[G_\gamma] \cap N_1[G_\gamma]$ pointwise (using that $h$ preserves
-membership in $G_\gamma$ on $N_0 \cap \mathbb{P}_\gamma$, and fixing
-$\dot{\mathbb{Q}}_\gamma^{G_\gamma}$); applying the $\aleph_2$-p.i.c.\ of
+$h_{G_\gamma} : N_0[G_\gamma] \xrightarrow{\sim} N_1[G_\gamma]$ (using that
+$h$ preserves membership in $G_\gamma$ on $N_0 \cap \mathbb{P}_\gamma$), which
+fixes $\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ and its order because $h$ fixes their
+names; applying the $\aleph_2$-p.i.c.\ of
 $\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ gives a name $\dot{r}$ moving along
 $h_{G_\gamma}$, and $q_0^\frown \dot{r}$ moves along $h$. At limit stages
 $\alpha$, the union $q' = \bigcup_n q_n$ of the recursive sequence in
@@ -491,8 +491,11 @@ as well) moves along $h$ coordinatewise because any $a \in \mathbb{P}_\alpha
 \cap N_0$ has $\dom(a) \subseteq N_0 \cap \alpha \subseteq \bigcup_n
 \alpha_n$.
 
-To deduce $\aleph_2$-cc for $\mathbb{P}_\delta$ ($\delta \le \omega_2^M$),
-let $\{p_\xi : \xi < \omega_2^M\} \subseteq \mathbb{P}_\delta$. Pick a
+To deduce $\aleph_2$-cc for $\mathbb{P}_\delta$, first suppose
+$\delta < \omega_2^M$, and fix in $M$ a surjection $e : \omega_1^M \to
+\delta + 1$, which we put into every submodel below. Isomorphic submodels have
+the same countable ordinals, so an isomorphism fixing $e$ fixes every ordinal
+of $N_\xi \cap (\delta + 1) = e[N_\xi \cap \omega_1^M]$. Now let $\{p_\xi : \xi < \omega_2^M\} \subseteq \mathbb{P}_\delta$. Pick a
 regular uncountable $\theta \in M$ with $\pow{\mathbb{P}_\delta}^M \in
 H(\theta)^M$, and for each $\xi < \omega_2^M$ choose a countable elementary
 submodel $N_\xi \prec H(\theta)^M$ in $M$ containing the iteration sequence,
@@ -515,14 +518,27 @@ $\in$-isomorphism fixing $R = N_\xi \cap N_\eta$ pointwise, fixing
 $\mathbb{P}_\delta$ and $\le_\delta$, and satisfying $h(p_\xi) = p_\eta$.
 By the iteration isomorphism condition above, there exists $q \le p_\xi$
 moving along $h$, which implies $q \le h(p_\xi) = p_\eta$. Thus $p_\xi$ and
-$p_\eta$ are compatible, proving $\aleph_2$-cc.
+$p_\eta$ are compatible, proving $\aleph_2$-cc for $\delta < \omega_2^M$.
+
+For $\delta = \omega_2^M$, press down on the ordinals $\xi < \omega_2^M$ of
+cofinality $\omega_1$ as in (1): there are $\gamma < \omega_2^M$ and a set
+$I \subseteq \omega_2^M$ of size $\aleph_2^M$ such that $\dom(p_\xi) \cap \xi
+\subseteq \gamma$ for $\xi \in I$, and $\dom(p_\xi) \subseteq \eta$ for
+$\xi < \eta$ in $I$. By the $\aleph_2$-cc of $\mathbb{P}_\gamma$, there are
+$\xi < \eta$ in $I$ such that $p_\xi \restriction \gamma$ and
+$p_\eta \restriction \gamma$ have a common extension $r_0 \in
+\mathbb{P}_\gamma$. Since $\dom(p_\xi) \setminus \gamma$ and $\dom(p_\eta)
+\setminus \gamma$ are disjoint, $r_0 \cup (p_\xi \setminus \gamma) \cup
+(p_\eta \setminus \gamma)$ is a condition extending both $p_\xi$ and
+$p_\eta$.
 
 Finally, to prove that $\CH$ holds in $M[G_\alpha]$ for every $\alpha <
 \omega_2^M$, suppose for a contradiction that $M[G_\alpha]$ has $\aleph_2$
 distinct subsets of $\omega$, named by $(\dot{x}_\xi)_{\xi < \omega_2^M}$
 (with a condition $p \in G_\alpha$ forcing them pairwise distinct). Choose
 countable elementary submodels $N_\xi \prec H(\theta)^M$ containing $p$,
-$\mathbb{P}_\alpha$, $\dot{x}_\xi$, and $\omega$. By the exact same
+$\mathbb{P}_\alpha$, $\dot{x}_\xi$, $\omega$, and a fixed surjection
+$\omega_1^M \to \alpha + 1$. By the exact same
 Mostowski-collapse and $\Delta$-system pigeonhole argument under
 $M \models \CH$, pick distinct $\xi, \eta$ and an isomorphism
 $h : N_\xi \xrightarrow{\sim} N_\eta$ fixing $N_\xi \cap N_\eta$ pointwise
@@ -743,13 +759,15 @@ $\omega_1^{M[G_\kappa]} = \omega_1^M$ for any $\mathbb{P}_\kappa$-generic
 filter $G_\kappa$ over $M$. By \cref{thm:cs-cc}(1), $\mathbb{P}_\kappa$ is
 $\kappa$-cc in $M$, so $\kappa$ and all cardinals $\ge \kappa$ are
 preserved. For every cardinal $\alpha \in (\omega_1^M, \kappa)$, the L\'evy
-collapse $\Col(\omega_1, \alpha)$ is countably closed (hence proper,
-\cref{thm:proper-basic}(2)) and lies in $V_\kappa^M$; since $f$ hits the
-check name $\check{\Col}(\omega_1, \alpha)$ at some stage $\beta < \kappa$
-(taking a $\kappa$-supercompact embedding $j$ with $j(f)(\kappa) =
-\check{\Col}(\omega_1, \alpha)$ and reflecting the existence of $\beta <
-j(\kappa)$ below $\kappa$), $\Col(\omega_1, \alpha)$ is forced into the
-iteration and collapses $\alpha$ to $\omega_1$. Thus
+collapse $\Col(\omega_1, \alpha)$, computed in any extension $M[G_\beta]$
+with $\beta < \kappa$, is countably closed there (hence proper,
+\cref{thm:proper-basic}(2)) and has a name in $V_\kappa^M$; and there is a stage
+$\beta < \kappa$, with $\beta > \alpha$, at which $f(\beta)$ is a
+$\mathbb{P}_\beta$-name for $\Col(\omega_1, \alpha)$ as computed in
+$M[G_\beta]$ (take a supercompactness embedding $j$ for which $j(f)(\kappa)$ is
+such a $\mathbb{P}_\kappa$-name, and reflect the existence of such a stage
+below $j(\kappa)$ to one below $\kappa$). So stage $\beta$ collapses $\alpha$
+to $\omega_1$. Thus
 $\omega_2^{M[G_\kappa]} = \kappa$.
 
 To verify $\PFA$ in $M[G_\kappa]$, let $\mathbb{Q} \in M[G_\kappa]$ be a
@@ -849,13 +867,17 @@ $\tilde{j}(\mathcal{D})$''. By elementarity of $\tilde{j}$, $M[G_\kappa]$
 contains a filter on $\mathbb{Q}$ meeting every member of $\mathcal{D}$.
 
 Finally, $\PFA$ implies $\MA(\aleph_1)$ (every ccc poset is proper by
-\cref{thm:proper-basic}(1)), hence $\frakt = \cont$; it implies $\OCA$
-(given $X$ not $\sigma$-$K_1$-homogeneous, force with $\Col(\omega_1, \cont)$
+\cref{thm:proper-basic}(1)), so $\cont > \aleph_1$ in $M[G_\kappa]$. By the
+$\kappa$-cc and \cref{thm:stage-capture}, every real of $M[G_\kappa]$ belongs
+to some $M[G_\alpha]$ with $\alpha < \kappa$, and each $M[G_\alpha]$ has fewer
+than $\kappa$ reals because $|\mathbb{P}_\alpha| < \kappa$ and $\kappa$ is
+strongly inaccessible in $M$. So $\cont = \kappa = \aleph_2$, and
+$\MA(\aleph_1)$ gives $\frakt = \cont = 2^{\aleph_1}$
+(\cref{thm:bell,thm:ma-consequences}). It also implies $\OCA$:
+given $X$ not $\sigma$-$K_1$-homogeneous, force with $\Col(\omega_1, \cont)$,
 which is countably closed and preserves non-$\sigma$-$K_1$-homogeneity,
 followed by the ccc finite-clique poset of \cref{thm:oca-zfc}, a proper
-two-step composition yielding an uncountable $K_0$-clique); and together
-with $\OCA$ and $\MA(\aleph_1)$ it forces $\cont = 2^{\aleph_1} = \aleph_2$
-\cite{baumgartner-1984-pfa,velickovic-1992-oca}.
+two-step composition yielding an uncountable $K_0$-clique.
 \end{proof}
 
 A variant assuming $\GCH$ at $\kappa$ ($2^\kappa = \kappa^+$) additionally

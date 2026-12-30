@@ -1,4 +1,4 @@
-\chapter{Compact Hausdorff Spaces, Tightness, and Homogeneity}
+\chapter{Compact Hausdorff Spaces and Tightness}
 \label{ch:compact-hausdorff}
 
 Parts~\ref{part:laws}--\ref{part:universes} treated universal laws across
@@ -23,8 +23,9 @@ compactification is a countably tight, nonsequential compact Hausdorff space.
 
 A stronger theorem shows that $\CH$ itself does not settle either question,
 nor the compactness of perfectly normal countably compact Hausdorff spaces
-(compare Eisworth \cite{eisworth-2001-ch-first-countable} and
-Dow--Eisworth \cite{dow-eisworth-2014-ch-moore-mrowka}).
+(compare Eisworth and Roitman \cite{eisworth-roitman-1999}, who showed that
+$\CH$ is consistent with the absence of Ostaszewski spaces, Eisworth
+\cite{eisworth-2001-ch-first-countable}, and Dow--Eisworth \cite{dow-eisworth-2014-ch-moore-mrowka}).
 
 \begin{theorem}[Independence of Moore--Mr\'owka, Ostaszewski, and Nyikos's question under $\CH$]
 \label{thm:app-ch-moore-mrowka}
@@ -44,14 +45,29 @@ of $\ZFC + \GCH$):
 \emph{Refutations under $\Diam$.} Ostaszewski's construction
 \cite{ostaszewski-1976} uses $\Diam$ (which implies $\CH$) to define a
 locally compact, locally countable Hausdorff topology on $\omega_1$ in which
-every open initial segment is countable and every uncountable closed set
-contains a final segment. Every open set is therefore countable or
-cocountable, making the space countably compact, perfectly normal (as
-verified below), and noncompact---refuting (2) and (3). Its one-point
-compactification is compact Hausdorff and countably tight, yet the point at
-infinity lies in the closure of $\omega_1$ without being the limit of any
-sequence in $\omega_1$ (every countable subset is bounded and has compact
-closure in $\omega_1$), refuting (1).
+every initial segment is open, every countably infinite set has a limit
+point, and every uncountable closed set contains a final segment. The space
+is therefore countably compact and noncompact, and every open set is countable
+or cocountable, so it is perfectly normal (as verified in the proof of (2)
+below)---refuting (2) and (3).
+
+The space is also hereditarily separable. Suppose that $Y \subseteq \omega_1$
+has no countable dense subset. Recursively choose $y_\alpha \in Y$ for
+$\alpha < \omega_1$ outside the closure of $Y \cap \sup_{\beta < \alpha}
+(y_\beta + 1)$; the sequence is strictly increasing, and $y_\alpha \notin
+\cl{\{y_\beta : \beta < \alpha\}}$. The open set $[0, y_\alpha] \setminus
+\cl{\{y_\beta : \beta < \alpha\}}$ meets $D = \{y_\alpha : \alpha < \omega_1\}$
+only in $y_\alpha$, so $D$ is discrete. Split $D$ into two uncountable pieces;
+an open set containing one piece and missing the other is neither countable nor
+cocountable, a contradiction.
+
+Let $\omega_1 \cup \{\infty\}$ be the one-point compactification, which is
+compact Hausdorff. It is countably tight: points of $\omega_1$ have countable
+neighbourhoods, and if $\infty \in \cl{A}$ with $A \subseteq \omega_1$, then a
+countable dense $B \subseteq A$ also has $\infty \in \cl{B}$. The point
+$\infty$ lies in the closure of $\omega_1$ but is not the limit of any
+sequence in $\omega_1$, since every such sequence has a cluster point in
+$\omega_1$. This refutes (1).
 
 \emph{Affirmations in the $\GCH$ ladder model.} Work in the
 countable-support $\GCH$ ladder model of \cref{thm:gch-ladder-model} (no
@@ -193,8 +209,7 @@ forces $p = g(x) \in Y$. Hence $X$ is sequential.
 Recall that a space $X$ is \emph{radial} if whenever $x \in \cl{A}$, there is
 a transfinite sequence in $A$ converging to $x$. Under $\Diam$, Fedorchuk's
 compactum gives a completely normal ($T_5$) compact Hausdorff space that is
-not radial (and indeed not first countable at any point of a non-radial
-closure). In the opposite direction, a countable-support iteration adapted
+not radial. In the opposite direction, a countable-support iteration adapted
 from Eisworth, Nyikos, and Shelah \cite{eisworth-nyikos-shelah-2006} yields
 consistent radiality without large cardinals.
 
@@ -244,7 +259,7 @@ X$ isolated by columns).
 
 \medskip
 \noindent\textbf{Part A: Every ccc $T_5$ compactum is hereditarily
-Lindel\"of (hence first countable when separable).}
+Lindel\"of (hence perfectly normal and first countable).}
 Suppose for a contradiction that $X$ is a ccc, $T_5$ compact Hausdorff
 space that is not hereditarily Lindel\"of, so it contains a right-separated
 $\omega_1$-sequence $(x_\alpha, U_\alpha)_{\alpha < \omega_1}$ with
@@ -298,8 +313,9 @@ $\omega_1$ yields an incidence table satisfying both base axioms and
 sequential expansion (from sequential compactness plus the Tietze
 expansions above). Applying discrete selection yields an uncountable
 discrete subset of $Z$, contradicting countable spread. Hence $X$ is
-hereditarily Lindel\"of (and if separable, perfectly normal and first
-countable).
+hereditarily Lindel\"of. Every open subset of $X$ is then a countable union of
+closed sets, so $X$ is perfectly normal, and its points, being $G_\delta$ in a
+compact space, have countable character.
 
 \medskip
 \noindent\textbf{Part B: Radiality of every $T_5$ compactum.}
@@ -315,10 +331,15 @@ contradiction that $A \subseteq \bigcup_i P_i$ with $x \notin P_i$ closed.
 Choose closed neighbourhoods $C_i \in \mathcal{N}(x)$ missing $P_i$, and
 set $F = \bigcap_i C_i$. First, $F \cap \cl{A}$ has ccc for pairwise
 disjoint open sets $(V_j)_{j \in J}$ with $d_j \in V_j \cap F \cap \cl{A}$:
-by $T_5$, separate $\cl{\{d_j\}}$ from $(\cl{\{d_j\}} \cup \bigcup_j V_j)^c$
-by open $U$ and $W$, and put $W_j = V_j \cap U$; every compact $P_i$
-disjoint from $F$ meets only finitely many $W_j$, while each $W_j$ meets
-$A \subseteq \bigcup_i P_i$, so $J$ is countable. Next, note that any
+put $E = \{d_j : j \in J\}$ and use $T_5$ to separate $E$ from
+$(\cl{E} \cup \bigcup_j V_j)^c$ (neither set meets the closure of the other)
+by disjoint open $U$ and $W$, and put $W_j = V_j \cap U$. Every compact $P_i$
+(which is disjoint from $F$) meets only finitely many $W_j$: otherwise points
+$p_j \in P_i \cap W_j$ for infinitely many $j$ have an accumulation point
+$z \in P_i \cap \cl{U}$; then $z \notin W$, so $z \in \cl{E} \subseteq F$ or
+$z \in V_j$ for some $j$, and both are impossible, since $P_i \cap F =
+\emptyset$ and $V_j$ contains at most one of the chosen points. Each $W_j$
+meets $A \subseteq \bigcup_i P_i$, so $J$ is countable. Next, note that any
 infinite subset of $X$ contains a discrete countable subset $D = \{d_n\}$;
 taking pairwise disjoint open $V_n \ni d_n$ and shrinking via $T_5$ gives
 open tests $W_n \ni d_n$ eventually contained in every open neighbourhood of
@@ -514,11 +535,11 @@ By \v{S}neider's theorem, $X$ is metrizable.
 \section{\texorpdfstring{Sokolov Compacta and Point-Finite Families in $C_p(X)$}{Sokolov Compacta and Point-Finite Families in C\_p(X)}}
 \label{sec:app-sokolov}
 
-A space $X$ is a \emph{Sokolov space} \cite{sokolov-1984} if for every
+A space $X$ is a \emph{Sokolov space} \cite{tkachuk-2005-nice-class} if for every
 countable family of closed sets in finite powers of $X$, there exists a
-continuous retraction $r : X \to X$ with separable metrizable (for compact
-countable-range examples, countable) image preserving every set in the
-family ($r^n(F) \subseteq F$ for every $F \subseteq X^n$ in the family). A compact
+continuous map $r : X \to X$ whose image has a countable network and which
+preserves every set in the family ($r^n(F) \subseteq F$ for every $F \subseteq
+X^n$ in the family). A compact
 Sokolov space is countably tight, and the closures of its countable subsets
 are metrizable.
 
@@ -534,7 +555,8 @@ is metrizable'' is independent of $\ZFC$.
 countable-support iteration of length $\omega_2$ over a countable
 transitive model of $V = L$, followed by forcing with a merging binary
 Souslin tree (no large cardinals required). This model satisfies the
-$P$-ideal alternative $P_{22}$ of Dow and Tall
+$P$-ideal alternative $P_{22}$, introduced by Eisworth and Nyikos
+\cite{eisworth-nyikos-2009} and used by Dow and Tall
 \cite{dow-tall-2017-pfa-s}: for every stationary $S \subseteq \omega_1$ and
 every $P$-ideal $J \subseteq [S]^{\le \aleph_0}$ (meaning $J$ contains
 $[S]^{<\omega}$, is downward closed and closed under finite unions, and
@@ -641,9 +663,9 @@ $S = \omega_1$ and $J$:
     This contradicts our hypothesis on $C_p(X)$.
   \item If a stationary $D \subseteq \omega_1$ satisfies
     $J \cap \pow{D} \subseteq [D]^{<\omega}$, pick $c \in \cl{p[D]} \cap
-    \Delta$ (Step~3). Since $X \times X$ is countably tight (Step~2;
-    in fact, the same argument gives countable tightness for any compact
-    Sokolov space, and here $Y$ has a countable subset converging to $c$),
+    \Delta$ (Step~3). Since $X \times X$ is countably tight (by
+    Step~2, as a product of two countably tight compact Hausdorff spaces is
+    countably tight),
     pick countable $C \subseteq p[D]$ with $c \in \cl{C}$, let $K =
     \cl{\pi_1[C] \cup \pi_2[C]}$ (metrizable), take open $W_k \supseteq
     \Delta$ as above, and pick distinct $\alpha_k \in D$ with
@@ -697,7 +719,7 @@ $\delta \to \omega_1$ in $S$ (fixed coordinates stay equal, while
 $\infty$-coordinates exceed every compact level bound), forcing $a \in F$,
 a contradiction. Given any sequence of closed sets $F_n \subseteq K^{n+1}$,
 picking $\delta \in S_0 \setminus \bigcup_n B_{F_n}$ shows that $K$ is a
-Sokolov compactum (following Sokolov \cite{sokolov-1984}).
+Sokolov compactum (compare Sokolov \cite{sokolov-1993}).
 
 To construct $L$ using $\Diam$, fix a $\Diam$-sequence
 $(G_\mu)_{\mu < \omega_1}$ and an injection $c$ coding finite lists of
@@ -719,8 +741,8 @@ $a_k \in S$.
 Finally, suppose for a contradiction that $(U_\alpha)_{\alpha < \omega_1}$
 is an uncountable point-finite family of nonempty open subsets of $C_p(K)$.
 For each $\alpha > 0$, pick $f_\alpha \in U_\alpha$, a tolerance
-$1/(N_\alpha + 1)$, a finite constraint $\rho_\alpha$ on points of level
-$< \alpha$ (matching $f_\alpha$ on rational-valued checks), and an
+$1/(N_\alpha + 1)$, a finite constraint $\rho_\alpha$ on $\infty$ and points of
+level $< \alpha$ (matching $f_\alpha$ on rational-valued checks), and an
 injective tuple $w_\alpha$ of length $q_\alpha > 0$ of points of level
 $\ge \alpha$ (containing $(\alpha, 0)$) with rational target values
 $c_\alpha(i)$ such that matching $\rho_\alpha$ and $c_\alpha$ within
@@ -732,7 +754,8 @@ find $\delta > \alpha_0$ with $q(\delta) = q_0$ and $z(\delta, k, i) =
 w_{a_k}(i)$ for a sequence $(a_k)$ in $S$ (necessarily injective since
 $\mathrm{lev}(z(\delta, k, 0))$ strictly increases). Pick a continuous
 function $g \in C(K, \R)$ agreeing with $f_{\alpha_0}$ on the finite set
-of points in $\rho_0$ (all at levels $< \alpha_0 < \delta$) and taking
+of points in $\rho_0$ (each equal to $\infty$ or at a level
+$< \alpha_0 < \delta$) and taking
 value $l_i$ at $(\delta, i)$ for each $i < q_0$. Because
 $w_{a_k}(i) = z(\delta, k, i) \to (\delta, i)$ as $k \to \infty$,
 continuity of $g$ places $g \in U_{a_k}$ for all sufficiently large $k$,
@@ -744,13 +767,45 @@ contradicting point-finiteness.
 
 An \emph{Efimov space} is an infinite compact Hausdorff space containing
 neither a nontrivial convergent sequence nor a topological copy of $\beta\N$.
-Such spaces cannot exist under $\CH$ (by law~\law{I}, proved via
-\v{S}apirovski\u{\i}'s theorem). In contrast, adding $\aleph_2$ Cohen reals
-to $L$ produces a small hereditarily separable compactum with no nontrivial
-convergent sequence and of cardinality at most $\cont$ (which therefore
-cannot contain $\beta\N$ when $\cont = \aleph_2$ and $2^{\aleph_0} <
-2^{\aleph_1}$, or specifically embeds as a set into $2^{\omega_1}$ because
-$2^{\aleph_1} = \cont$ in this model).
+When $\cont < 2^{\aleph_1}$, and in particular under $\CH$, no such space has
+cardinality at most $\cont$, by the following consequence of the
+\v{C}ech--Posp\'{\i}\v{s}il argument.
+
+\begin{lemma}[Small compacta have convergent sequences]
+\label{lem:app-small-compacta-sequences}
+Every infinite compact Hausdorff space of cardinality less than
+$2^{\aleph_1}$ contains a nontrivial convergent sequence.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be such a space. Suppose first that $X$ is scattered. The set $X'$ of
+nonisolated points is closed, and nonempty because $X$ is infinite and
+compact, so it has a relatively isolated point $x$. Choose a compact
+neighbourhood $C$ of $x$ with $C \cap X' = \{x\}$. Then $C$ is infinite, and
+all its points except $x$ are isolated in $X$. Every open set containing $x$
+contains all but finitely many points of $C$, so any injective sequence in
+$C \setminus \{x\}$ converges to $x$.
+
+Otherwise $X$ contains a nonempty closed subspace $K$ without isolated points.
+We claim that some $x \in K$ is a $G_\delta$ point of $K$. If not, then every
+nonempty closed $G_\delta$ subset of $K$ has at least two points, and Urysohn
+functions separating two of them give two disjoint nonempty closed $G_\delta$
+subsets of it. Hence we can choose nonempty closed $G_\delta$ sets $K_s
+\subseteq K$ for $s \in 2^{<\omega_1}$ with $K_\emptyset = K$, with $K_{s
+^\frown 0}$ and $K_{s^\frown 1}$ disjoint subsets of $K_s$, and with $K_s =
+\bigcap_{\alpha < \mathrm{ht}(s)} K_{s \upharpoonright \alpha}$ at limit
+levels, where compactness keeps $K_s$ nonempty. For $b \in 2^{\omega_1}$ the
+sets $\bigcap_{\alpha < \omega_1} K_{b \upharpoonright \alpha}$ are nonempty
+and pairwise disjoint, so $|X| \ge 2^{\aleph_1}$, a contradiction. So let $x$
+be a $G_\delta$ point of $K$. By compactness $x$ has a countable neighbourhood
+base in $K$, and it is not isolated in $K$, so a nontrivial sequence in $K$
+converges to $x$.
+\end{proof}
+
+In contrast, adding $\aleph_2$ Cohen reals to $L$ produces a hereditarily
+separable compactum of cardinality at most $\cont$ with no nontrivial
+convergent sequence; here $2^{\aleph_1} = \cont$. It is an Efimov space, since
+$|\beta\N| = 2^{\cont} > \cont$.
 
 \begin{theorem}[Small hereditarily separable compactum without convergent sequences in the Cohen model]
 \label{thm:app-efimov-cohen}
@@ -1255,7 +1310,7 @@ If $x \in T \sqcup \xi$, $\varepsilon + 1 < \mathrm{rk}(x)$, and some
 $A \subseteq \mathrm{pool}_\xi$ satisfies $\mathrm{rlim}(A,
 \varepsilon)$, attach $\xi$ with rank $\varepsilon + 1$, copying $x$ on
 older cones ($R(\xi, p) \iff R(x, p)$ for $p \in T \sqcup \xi$), and set
-its own cone to be
+its own cone to be $\{\xi\} \cup W_\xi$, where
 \[
   W_\xi = \bigcup_{n < \omega,\; j < g_\xi(n)}
   \{y \in T \sqcup \xi : R(y, e_\xi(j)) \land R(y, x) \land
@@ -1266,7 +1321,7 @@ $\mathrm{pool}_\xi$). Because each $i < \omega$ leaves only finitely many
 pairs $(n, j)$ with $n \le i$ and $j < g_\xi(n)$, the cone-system axioms
 (2) and (3) are preserved for every older $q = e_\xi(i)$, and
 $\mathrm{pool}_\xi \subseteq W_\xi$. Otherwise, attach $\xi$ as an
-isolated point of rank $0$ with empty cone, copying $t$ on older cones.
+isolated point of rank $0$ with cone $\{\xi\}$, copying $t$ on older cones.
 
 To verify $(\star)$ for the completed union $\mathrm{Pt}$, take any $S$
 with $\mathrm{rlim}(S, \varepsilon)$, pick a free
@@ -1278,10 +1333,11 @@ $F \subseteq \mathrm{Pt}$, choose $Y(F) \in S \setminus F$ inside
 $\mathrm{cone}(x)$ agreeing with $x$ on every $q \in F$. By the schedule
 property, pick $\xi < \omega_1$ with $l(\xi) = (x, \varepsilon)$, $x \in
 T \sqcup \xi$, and infinitely many $n$ with $Y(\mathrm{pref}_\xi(n)) =
-e_\xi(j)$ for some $j < g_\xi(n)$. Because $Y(F) \notin F$, these points
-are pairwise distinct and lie in $A = S \cap \mathrm{pool}_\xi$. Hence
+e_\xi(j)$ for some $j < g_\xi(n)$. These points lie in $A = S \cap
+\mathrm{pool}_\xi$. Because $Y(F) \notin F$ and $e_\xi$ is surjective, each of
+them occurs for only finitely many $n$, so $A$ is infinite. Hence
 stage $\xi$ fires, giving $\mathrm{rk}(\xi) = \varepsilon + 1$ and
-$A \subseteq W_\xi = \mathrm{cone}(\xi)$, proving $(\star)$. By Step~2,
+$A \subseteq W_\xi \subseteq \mathrm{cone}(\xi)$, proving $(\star)$. By Step~2,
 the resulting space $Y_\beta$ is compact, scattered, Hausdorff, and
 sequential of exact sequential order $\beta + 1$.
 

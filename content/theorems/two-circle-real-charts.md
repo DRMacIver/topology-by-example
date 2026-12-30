@@ -34,6 +34,9 @@ if and only if $X$ has the same property. If $X$ is nonempty then $Y$ is
 [cut point](../properties/has-cut-point.md) and is not
 [Hausdorff](../properties/t2.md).
 
+The construction of $Y$ in the proof is called the *two-circle
+construction*, and the points of $X$ are its *centres*.
+
 ## Proof
 
 We construct a simple parametrised curve through each basic set, trace

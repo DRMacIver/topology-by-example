@@ -19,7 +19,8 @@ the diagram's linear order, and compare this cube directly with the
 \section{Separating All Ten Entries Without Large Cardinals}
 \label{sec:cichon-max}
 
-Recall the ten entries of Cicho\'n's diagram (\cref{fig:vandouwen-cichon}):
+Recall the cardinals in Cicho\'n's diagram (\cref{fig:vandouwen-cichon}),
+including the endpoints $\aleph_1$ and $\cont$:
 $\aleph_1$, $\addN$, $\covN$, $\addM$, $\frakb$, $\nonM$, $\covM$, $\frakd$,
 $\cofM$, $\nonN$, $\cofN$, and $\cont$. Because of the two ZFC identities
 $\addM = \min(\frakb, \covM)$ and $\cofM = \max(\frakd, \nonM)$ (Miller--Truss),
@@ -46,11 +47,11 @@ $\mathbb{P}$ that forces
   \nonM &= \kappa_4, & \covM &= \kappa_5, & \frakd &= \kappa_6, \\
   \nonN &= \kappa_7, & \cofN &= \kappa_8, & \cont  &= \lambda.
 \end{align*}
-In particular, taking $\kappa_i = \aleph_{i+1}$ and $\lambda = \aleph_{10}$
+In particular, if $\cont \le \aleph_{10}$ in the ground model (for example
+under $\CH$), taking $\kappa_i = \aleph_{i+1}$ and $\lambda = \aleph_{10}$
 separates all ten values in Cicho\'n's diagram simultaneously without any
-large cardinal hypothesis (when $\lambda$ is singular, $\lambda^{\aleph_0}
-= \lambda$ excludes $\aleph_\omega$, so one takes a cardinal of uncountable
-cofinality such as $\aleph_{10}$ or $\aleph_{\omega+1}$).
+large cardinal hypothesis. The cardinal $\lambda$ may be singular, but
+$\lambda^{\aleph_0} = \lambda$ requires uncountable cofinality.
 \end{theorem}
 
 \begin{proof}
@@ -326,8 +327,8 @@ inclusion of their sets of strict gaps: $e \le f \iff e \subseteq f$.
 
 \begin{theorem}[The 512-model Cicho\'n cube]
 \label{thm:cichon-cube}
-Over a ground model $M$ of $\ZFC + \CH$, there exists a single ccc forcing
-poset $\mathbb{P}$ and a commutative diagram of complete subalgebras
+There exist a countable transitive model $M$ of $\ZFC + \CH$, a single ccc
+forcing poset $\mathbb{P} \in M$, and a commutative diagram of complete subalgebras
 $(\mathbb{B}_e)_{e \subseteq \{0,\dots,8\}}$ of $\mathrm{ro}(\mathbb{P})$
 such that for every $\mathbb{P}$-generic filter $G$ over $M$, writing
 $M_e = M[G \cap \mathbb{B}_e]$:
@@ -612,7 +613,7 @@ and \cref{fig:cichon-cube-corners}:
         binary Souslin tree (\cref{thm:diamond-to-souslin}).
       \item \emph{To $\CH$ with Souslin's hypothesis (at most two steps):}
         first reach $\CH$ with a Souslin tree as above (unless already at
-        $\CH + \SH$), then force with Jensen's length-$\omega_2$
+        $\CH + \SH$), then force with the length-$\omega_2$
         countable-support iteration of the simultaneous destroyer $R$
         (\cref{thm:realise-special-five}(2)), which adds no new reals and
         destroys every Souslin tree.

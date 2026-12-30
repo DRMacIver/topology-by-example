@@ -106,30 +106,24 @@ instance by using a bijection $\omega_2 \times \omega_2 \times \omega_2 \to
 We construct a finite-support iteration
 $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \omega_2 \rangle$
 maintaining inductively that each $\mathbb{P}_\alpha$ is ccc and has size
-at most $\aleph_1$ for $\alpha < \omega_2$ (taking nice names for elements
-of each iterand on the underlying set $\omega_1$). Notice that since
-$|\mathbb{P}_\alpha| \le \aleph_1$ and $\mathbb{P}_\alpha$ is ccc, every
+at most $\aleph_2$ (after passing to a dense subset, taking nice names for
+elements of each iterand on the underlying set $\omega_1$). Notice that since
+$|\mathbb{P}_\alpha| \le \aleph_2$ and $\mathbb{P}_\alpha$ is ccc, every
 antichain of $\mathbb{P}_\alpha$ is countable, so there are at most
-$|\mathbb{P}_\alpha|^{\aleph_0} \le \aleph_1^{\aleph_0} \le 2^{\aleph_0}
-\le 2^{\aleph_1} = \aleph_2$ antichains in $\mathbb{P}_\alpha$, and hence
+$|\mathbb{P}_\alpha|^{\aleph_0} \le \aleph_2^{\aleph_0} \le
+(2^{\aleph_1})^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ antichains in $\mathbb{P}_\alpha$, and hence
 at most $\aleph_2^{\aleph_1} = (2^{\aleph_1})^{\aleph_1} = 2^{\aleph_1} =
 \aleph_2$ nice $\mathbb{P}_\alpha$-names for subsets of $\omega_1 \times
 \omega_1$ (coding binary relations on $\omega_1$). At stage $\alpha <
 \omega_2$, enumerate all nice $\mathbb{P}_\alpha$-names for partial orders
 on $\omega_1$ forced by $\mathbf{1}_{\mathbb{P}_\alpha}$ to be ccc (with
 the trivial one-element poset on $\omega_1$ included) as
-$(\dot{\mathbb{R}}_{\alpha, \xi})_{\xi < \omega_2}$, and set
-$\dot{\mathbb{Q}}_\alpha = \dot{\mathbb{R}}_{\pi_0(\alpha), \pi_1(\alpha)}$.
-(If $\alpha$ happens to have $|\dot{\mathbb{Q}}_\alpha| \le \aleph_1$ on
-the canonical set $\omega_1$, replacing each coordinate name by its
-canonical nice name keeps $|\mathbb{P}_\beta| \le \aleph_2$ for all
-$\beta \le \omega_2$; in fact, by $\alpha < \omega_2$, closing under nice
-names of size $\le \aleph_1$ with countable supports keeps
-$|\mathbb{P}_\alpha| \le \aleph_1$ when $\CH$ holds in $M$, or
-$|\mathbb{P}_\alpha| \le \aleph_2$ in general---note that
-$\aleph_2^{\aleph_0} \le (2^{\aleph_1})^{\aleph_0} = 2^{\aleph_1} =
-\aleph_2$ still gives at most $\aleph_2^{\aleph_1} = \aleph_2$ nice names
-for ccc posets on $\omega_1$.)
+$(\dot{\mathbb{R}}_{\alpha, \xi})_{\xi < \omega_2}$, and let
+$\dot{\mathbb{Q}}_\alpha$ be a $\mathbb{P}_\alpha$-name for
+$\dot{\mathbb{R}}_{\pi_0(\alpha), \pi_1(\alpha)}$ if this poset is still ccc
+in $M[G_\alpha]$, and for the trivial poset on $\omega_1$ otherwise. (A poset
+that is ccc in $M[G_{\omega_2}]$ is ccc in every $M[G_\alpha]$ containing it,
+so no poset needed at the end is discarded.)
 
 By \cref{thm:fs-ccc}, $\mathbb{P}_{\omega_2}$ is ccc in $M$, so all
 cardinals and cofinalities are preserved in any generic extension
@@ -172,22 +166,23 @@ preserved). Pick a nice $\mathbb{P}_\gamma$-name $\dot{\mathbb{R}}$ for
 $\mathbb{Q}_0$ such that $\mathbf{1}_{\mathbb{P}_\gamma} \forces
 ``\dot{\mathbb{R}} \text{ is ccc}''$ (modifying $\dot{\mathbb{R}}$ to the
 trivial poset outside a condition $p \in G_\gamma$ forcing ccc). Choose
-$\alpha \ge \gamma$ such that $\dot{\mathbb{Q}}_\alpha = \dot{\mathbb{R}}$.
-Then the stage-$\alpha$ generic filter $G(\alpha) \in M[G_{\alpha+1}]
+$\alpha \ge \gamma$ such that $\dot{\mathbb{R}} =
+\dot{\mathbb{R}}_{\pi_0(\alpha), \pi_1(\alpha)}$. Since $\mathbb{Q}_0$ is ccc
+in $M[G_\alpha]$, it is the iterand at stage $\alpha$. Then the stage-$\alpha$ generic filter $G(\alpha) \in M[G_{\alpha+1}]
 \subseteq M[G_{\omega_2}]$ is $\mathbb{Q}_0$-generic over $M[G_\alpha]
 \supseteq M[G_\gamma]$, so it meets every dense set $D \cap \mathbb{Q}_0 \in
 \mathcal{D}_0 \subseteq M[G_\gamma]$. The upward closure of $G(\alpha)$ in
 $\mathbb{Q}$ is therefore a filter meeting every $D \in \mathcal{D}$.
 \end{proof}
 
-By restricting the bookkeeping to $\sigma$-centred posets on $\omega$ (fixing
+By restricting the bookkeeping to $\sigma$-centred posets on $\omega_1$ (fixing
 a Souslin tree $T \in M$), one obtains the $\sigma$-centred variant:
 
 \begin{theorem}[$\MA(\sigma\text{-centred})$ with a Souslin tree]
 \label{thm:ma-sigma-souslin}
 Over a ground model $M \models \GCH$ with a normal binary Souslin tree
 $T \in M$, a finite-support iteration of length $\omega_2$ of all
-$\sigma$-centred posets on $\omega$ yields a model of
+$\sigma$-centred posets on $\omega_1$ yields a model of
 \[
   \MA(\sigma\text{-centred}) + \frakt = \cont = 2^{\aleph_1} = \aleph_2
   + \text{``$T$ is a Souslin tree''} + \neg\MA(\aleph_1).
@@ -210,11 +205,13 @@ Construct the finite-support iteration
 $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \omega_2 \rangle$
 over $M$ using the same bookkeeping as in \cref{thm:st-ma}, except that
 $\dot{\mathbb{Q}}_\alpha$ ranges over nice names for $\sigma$-centred
-partial orders on $\omega$ (or on $\omega_1$; for $\MA(\sigma\text{-centred})$
-for $\le \aleph_1$ dense sets, every $\sigma$-centred poset of any size
-shrinks by the exact closing-off argument of \cref{thm:st-ma} to a
-$\sigma$-centred subposet of size $\le \aleph_1$ on $\omega_1$, so we book
-all nice names for $\sigma$-centred posets on $\omega_1$). Note that every
+partial orders on $\omega_1$. This suffices for $\MA(\sigma\text{-centred})$
+with $\le \aleph_1$ dense sets: in the closing-off argument of
+\cref{thm:st-ma} adjoin at each step a common extension of every finite subset
+of $Q_n$ that has one, rather than only of compatible pairs. Then every
+$\sigma$-centred poset shrinks to a subposet of size $\le \aleph_1$ in which
+the traces of the centred pieces are still centred. A poset that is
+$\sigma$-centred at some stage remains so at all later stages. Note that every
 $\sigma$-centred poset is ccc, so $\mathbb{P}_{\omega_2}$ is ccc and
 $\cont = 2^{\aleph_1} = \aleph_2$.
 
@@ -262,15 +259,16 @@ sets is met in $M[G_{\omega_2}]$, establishing $\MA(\sigma\text{-centred})$.
 Finally, Bell's theorem (\cref{thm:bell}) gives $\frakt = \cont = \aleph_2$.
 \end{proof}
 
-Adding $\NSV$ (Nyikos--Soukup--Veli\v{c}kovi\'c towers
-\cite{nyikos-soukup-velickovic-1995}) into the bookkeeping produces both
-$\MA(\aleph_1) + \NSV$ (Model~6, where $\NSV$ is forced by ccc posets over
-$\omega_1$) and the Souslin-preserving $\MA(\sigma\text{-centred}) + \NSVs$
-(Model~6b, using $\sigma$-centred tower-refining posets). And by taking an
-iteration of length $\aleph_{\omega+1}$ (or starting from a model with
-$\cont = \aleph_\omega$ or larger) one obtains large-continuum $\MA(\aleph_1)$
-models as well as Kunen-style $\sigma$-centred models separating
-$\frakp = \aleph_1 < \frakb = \fraks = \aleph_2$.
+If one first adds a Cohen real and forces with a suitable ccc product, the same
+two iterations give models of $\MA(\aleph_1) + \NSVs$ and of
+$\MA(\sigma\text{-centred}) + \NSVs$ with a Souslin tree, where $\NSVs$ asserts
+the existence of a tower of Nyikos, Soukup, and Veli\v{c}kovi\'c
+\cite{nyikos-soukup-velickovic-1995} (\cref{thm:nsv-models}). An iteration of
+length $\aleph_{\omega+1}$ over a model of $\GCH$ gives $\MA(\aleph_1)$ with
+$\cont = \aleph_{\omega+1}$ (\cref{prop:large-powers}). Iterations of
+length $\omega_2$ that preserve a fixed tower separate
+$\frakp = \aleph_1 < \frakb = \fraks = \aleph_2$ (Cell~1 in
+\cref{ch:realising-101}).
 
 \section{\texorpdfstring{Pure-$\ZFC$ Construction of $\OCA + \MA(\aleph_1)$}{Pure-ZFC Construction of OCA + MA(aleph\_1)}}
 \label{sec:oca-zfc}
@@ -283,8 +281,8 @@ of $K_1$-homogeneous sets (where $K_1 = [X]^2 \setminus K_0$), or there
 is an uncountable $K_0$-homogeneous subset $Y \subseteq X$.
 
 Although $\OCA$ is an immediate consequence of $\PFA$ (which uses a
-supercompact cardinal), Todor\v{c}evi\'c \cite{todorcevic-1989-partition} and
-Veli\v{c}kovi\'c \cite{velickovic-1992-oca} showed that $\OCA + \MA(\aleph_1)
+supercompact cardinal), Todor\v{c}evi\'c \cite{todorcevic-1989-partition}
+showed that $\OCA + \MA(\aleph_1)
 + \cont = 2^{\aleph_1} = \aleph_2$ is consistent relative to $\ZFC$ alone.
 
 \begin{theorem}[Pure-$\ZFC$ model of $\OCA + \MA(\aleph_1)$ \cite{todorcevic-1989-partition}]
@@ -298,8 +296,11 @@ $\beta\N\setminus\N$, \law{Tr}).
 \end{theorem}
 
 \begin{proof}
-We first note that every separable metrizable space embeds in $\omega^\omega$
-(or $2^\omega$), and any symmetric open colouring $K_0 \subseteq [X]^2$ is
+We first note that every separable metrizable space is a continuous injective
+image of a subspace of $\omega^\omega$ (its completion is a continuous
+injective image of a closed subset of $\omega^\omega$). Open colourings pull
+back along the injection, and homogeneous sets correspond in both directions.
+So we may assume $X \subseteq \omega^\omega$, and any symmetric open colouring $K_0 \subseteq [X]^2$ is
 the restriction of a symmetric union of products of basic clopen cylinders
 $[s] \times [t]$ ($s, t \in \omega^{<\omega}$, coded by a subset $B \subseteq
 \omega^{<\omega} \times \omega^{<\omega}$). The proof splits into three steps.
@@ -310,7 +311,7 @@ Let $X \subseteq \omega^\omega$ carry a symmetric open colouring $K_0
 \subseteq [X]^2$, and put $K_1 = [X]^2 \setminus K_0$. Given a countable set
 $W$ of finite sequences of points of $X$ (say of common length $m$), an
 index $k < m$, and a finite assignment $\vec{U}$ of basic clopen
-neighbourhoods restricting the coordinates $j \neq k$ (or restricting a
+neighbourhoods restricting the coordinates (or restricting a
 finite subset of coordinates, including a finite set $E$ of previously fixed
 points), define the \emph{bad slice} $S(W, k, \vec{U})$ to be the set of all
 $x \in X$ such that:
@@ -377,7 +378,7 @@ $\{w(j), y_{\alpha_{\eta, j}}\} \in K_0$ for all $j < k$:
     every $j < k$. By the inductive hypothesis (applied to arbitrary
     neighbourhoods of $y_{\alpha_{\eta, k}}$), $y_{\alpha_{\eta, k}}$ lies
     in the closure of $\{w(k) : w \in W' \text{ and } w(j) \in V_j \text{ for
-    } j > k\}$. Because $\alpha_{\eta, k}$ was chosen past the avoidance
+    } j \ge k\}$. Because $\alpha_{\eta, k}$ was chosen past the avoidance
     bound for $W$ and $\{y_{\alpha_{\eta, 0}}, \dots, y_{\alpha_{\eta, k-1}}\}$,
     $y_{\alpha_{\eta, k}}$ cannot lie in this bad slice. Therefore there
     exists $w \in W' \cap V$ with $\{w(k), y_{\alpha_{\eta, k}}\} \in K_0$.
@@ -410,11 +411,10 @@ $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \omega_2 \rangle$
 maintaining $|\mathbb{P}_\alpha| \le \aleph_1$ (and hence $M[G_\alpha]
 \models \CH$) for all $\alpha < \omega_2$:
 \begin{itemize}
-  \item On one half of the stages (say even ordinals), book all nice names
+  \item At the stages $\alpha$ of cofinality at most $\omega$, book all nice names
     for ccc posets on $\omega_1$ as in \cref{thm:st-ma}, ensuring
     $\MA(\aleph_1)$ and $\cont = 2^{\aleph_1} = \aleph_2$ in $M[G_{\omega_2}]$.
-  \item On the other half (say odd ordinals $\alpha$ of uncountable
-    cofinality), let the $\DiamStat$-guess hand us a pair of names
+  \item At the stages $\alpha$ of cofinality $\omega_1$, let the $\DiamStat$-guess hand us a pair of names
     $(\dot{X}_\alpha, \dot{B}_\alpha)$ supported below $\alpha$. In
     $M[G_\alpha]$ (which satisfies $\CH$), if $\dot{X}_\alpha^{G_\alpha}$ is
     not $\sigma$-$K_1$-homogeneous for the open colouring coded by
@@ -447,9 +447,10 @@ iteration guesses $(\dot{X}_\alpha, \dot{B}_\alpha)$ correctly (matching
 $(X \restriction \alpha, B)$). Then stage $\alpha$ forces an uncountable
 $K_0$-clique inside $X \restriction \alpha \subseteq X$.
 
-Finally, $\OCA$ refutes $\NSV$ and implies triviality of all
-autohomeomorphisms of $\beta\N\setminus\N$ (\law{Tr}) (see
-\cite{todorcevic-1989-partition,velickovic-1992-oca}). No large cardinal is used.
+Finally, $\OCA$ and $\MA(\aleph_1)$ together refute $\NSV$
+(\cref{thm:oca-no-nsv}) and imply that all autohomeomorphisms of
+$\beta\N\setminus\N$ are trivial (\law{Tr}), by a theorem of Veli\v{c}kovi\'c
+\cite{velickovic-1993-oca}. No large cardinal is used.
 \end{proof}
 
 \section{Preserving Ground Families Along Finite-Support Iterations}
@@ -485,8 +486,9 @@ hitting families of size $\aleph_1$:
   \item \textbf{Splitting families ($\fraks = \aleph_1$):} take
     $S_\alpha \subseteq \omega$ and say $S_\alpha$ hits $A \in [\omega]^\omega$
     if $S_\alpha$ splits $A$.
-  \item \textbf{Towers ($\frakt = \aleph_1$) and $\NSV$-towers:} take a
-    $\subseteq^*$-increasing sequence $(S_\alpha)_{\alpha < \omega_1}$ and say
+  \item \textbf{Towers ($\frakt = \aleph_1$):} take a
+    $\subseteq^*$-increasing sequence $(S_\alpha)_{\alpha < \omega_1}$ whose
+    complements have no infinite pseudo-intersection, and say
     $S_\alpha$ hits $A \in [\omega]^\omega$ if $A \cap S_\alpha$ is infinite.
 \end{itemize}
 
@@ -502,15 +504,15 @@ instance, $A \cap F_\xi \neq \emptyset$ for all $\xi \ge \eta$). Assume that:
 \begin{enumerate}
   \item in $M$, every infinite $A \subseteq \omega$ is tested by some
     $\eta < \omega_1$; and
-  \item at every successor stage $\alpha < \delta$, the iterand
+  \item at every stage $\alpha < \delta$, the iterand
     $\dot{\mathbb{Q}}_\alpha$ preserves this testing property (for any
     $\mathbb{P}_\alpha$-generic $G_\alpha$, if every infinite $A \subseteq
     \omega$ in $M[G_\alpha]$ is tested by some $\eta < \omega_1$, then the
     same holds in $M[G_\alpha][G(\alpha)]$).
 \end{enumerate}
 Then in $M[G_\delta]$, every infinite $A \subseteq \omega$ is tested by some
-$\eta < \omega_1$ (and hence the corresponding ground family $\mathcal{F}$
-survives as a hitting, unbounded, or splitting family of size $\aleph_1$).
+$\eta < \omega_1$, so the ground family $\mathcal{F}$ survives as a hitting
+family of size $\aleph_1$.
 \end{theorem}
 
 \begin{proof}
@@ -552,31 +554,21 @@ $\omega_1$). For any $\gamma \in J$, choose $\xi \in I$ with $W_\xi \subseteq
 W_\gamma$; then $\theta(\xi) \le \eta$ tests $W_\xi$, and hence also tests
 its superset $W_\gamma$.
 
-Now let $A \subseteq \omega$ be infinite in $M[G_\beta]$. Because the
-iteration has finite supports and $A$ is a subset of $\omega$, fix a
-$\mathbb{P}_\beta$-name $\dot{A}$ for $A$ coded by a nice name table
-$D \subseteq \mathbb{P}_\beta \times \omega$ (with $(p, i) \in D \iff p
-\forces \check{i} \in \dot{A}$). By \cref{thm:stage-capture} applied to a
-countable subset of $\mathbb{P}_\beta$ (or simply picking $\alpha < \beta$
-when $\cf(\beta) > \omega$---note that when $\cf(\beta) = \omega$, $D$ itself
-may be supported only in $\beta$, so fix a condition table $D \in M[G_\alpha]$
-coding the quotient forcing evaluation for some $\alpha < \beta$ whenever
-$\cf(\beta) > \omega$, and for $\cf(\beta) = \omega$ let
-$\alpha = 0$ and take $D \subseteq \mathbb{P}_\beta \times \omega$ in $M$
-directly): in either case, for a fixed $\alpha < \beta$ we have a ground
-decision table $D \in M[G_\alpha]$ such that $i \in A \iff \exists p \in
-G_\beta / G_\alpha,\; (p, i) \in D$.
+Now let $A \subseteq \omega$ be infinite in $M[G_\beta]$. Fix a
+$\mathbb{P}_\beta$-name $\dot{A} \in M$ for $A$, and put $D = \{(p, i) \in
+\mathbb{P}_\beta \times \omega : p \forces \check{i} \in \dot{A}\}$. Then
+$D \in M$ by the Definability Lemma, and $i \in A \iff \exists p \in
+G_\beta,\; (p, i) \in D$ by the Truth Lemma.
 
-For every ordinal $\gamma$ with $\alpha < \gamma < \beta$, define inside
+For every ordinal $\gamma < \beta$, define inside
 $M[G_\gamma]$ the set of ``possible members''
 \[
   W(\gamma) = \bigl\{i \in \omega : \exists q \in \mathbb{P}_\beta / G_\gamma,\;
     (q, i) \in D\bigr\} \in M[G_\gamma].
 \]
-(Note that $\mathbb{P}_\beta / G_\gamma$ is defined inside $M[G_\beta]$ for
-all $\gamma \in (\alpha, \beta)$ uniformly by $\{q \in \mathbb{P}_\beta :
-q \restriction \gamma \in G_\gamma\}$, so $(W(\gamma))_{\alpha < \gamma <
-\beta}$ is definable inside $M[G_\beta]$.) For $\alpha < \xi < \gamma <
+(Here $\mathbb{P}_\beta / G_\gamma = \{q \in \mathbb{P}_\beta :
+q \restriction \gamma \in G_\gamma\}$ is defined uniformly in $\gamma$, so
+$(W(\gamma))_{\gamma < \beta}$ belongs to $M[G_\beta]$.) For $\xi < \gamma <
 \beta$, we have $\mathbb{P}_\beta / G_\gamma \subseteq \mathbb{P}_\beta /
 G_\xi$, so $W(\gamma) \subseteq W(\xi)$: the sets form a decreasing chain
 linearly ordered by inclusion. Moreover, $A \subseteq W(\gamma)$ for every
@@ -584,25 +576,41 @@ $\gamma$, so each $W(\gamma)$ is infinite. By the inductive hypothesis at
 $\gamma < \beta$, each $W(\gamma)$ is tested in $M[G_\gamma]$ (and hence in
 $M[G_\beta]$, as $\omega_1$ is preserved) by some ordinal below $\omega_1$.
 Applying Claim~2 inside $M[G_\beta]$ yields a single ordinal $\eta <
-\omega_1$ testing $W(\gamma)$ for \emph{every} $\gamma \in (\alpha, \beta)$.
+\omega_1$ testing $W(\gamma)$ for \emph{every} $\gamma < \beta$.
 
 We claim that $\eta$ tests $A$ in $M[G_\beta]$. Suppose for a contradiction
 that some ground test $X$ passing $\eta$ is disjoint from $A$. In
-$M[G_\beta]$, pick a condition $p \in \mathbb{P}_\beta / G_\alpha$ (actually
-in $G_\beta / G_\alpha$) forcing that no $(q, i) \in D$ with $i \in X$
+$M[G_\beta]$, pick a condition $p \in G_\beta$ forcing that no $(q, i) \in D$ with $i \in X$
 belongs to the generic filter. Because $\mathbb{P}_\beta$ has \emph{finite
 supports}, $\dom(p) \subseteq \beta$ is finite, so there exists an ordinal
-$\gamma$ with $\alpha < \gamma < \beta$ and $\dom(p) \subseteq \gamma$.
+$\gamma < \beta$ with $\dom(p) \subseteq \gamma$.
 Because $\eta$ tests $W(\gamma)$, there exists $i \in W(\gamma) \cap X$,
 witnessed by some condition $q \in \mathbb{P}_\beta / G_\gamma$ with
 $(q, i) \in D$. Now both $p \restriction \gamma$ and $q \restriction \gamma$
 belong to the filter $G_\gamma$, so they admit a common extension $r \in
 G_\gamma$. Because $\dom(p) \subseteq \gamma$, the amalgam
 $w = r \cup (q \setminus \gamma)$ is a valid condition in
-$\mathbb{P}_\beta / G_\alpha$ extending $p$, $q$, and $r$. Thus $w \le p$
+$\mathbb{P}_\beta$ extending $p$, $q$, and $r$. Thus $w \le p$
 and $(q, i) \in D$ with $w \le q$ forces $\check{i} \in \dot{A} \cap
 \check{X}$, contradicting the choice of $p$.
 \end{proof}
+
+The proof uses only that supersets of infinite sets are infinite. So it also
+applies when $\omega$ is replaced by a countable set $I \in M$ and
+``infinite'' by ``meeting every member of $\mathcal{E}$'', for a fixed family
+$\mathcal{E} \in M$ of subsets of $I$. For unbounded families take
+$I = \omega \times \omega$, let $\mathcal{E}$ consist of the columns
+$\{n\} \times \omega$, and let the tests at $\eta$ be the sets
+$\{(n, v) : n \ge m,\ v < x_\eta(n)\}$ for $m < \omega$, where
+$(x_\eta)_{\eta < \omega_1}$ is unbounded and increasing modulo finite.
+A set meeting every column contains the graph of a function $g$, and if
+$x_\eta \not\le^* g$, then the graph of $g$ meets the tests at $\eta$ and at
+all later indices. For splitting families take $I = \omega$, and let the tests
+at $\eta$ be the sets $S_\eta \setminus m$ and $\omega \setminus (S_\eta \cup
+m)$ for $m < \omega$, where $(S_\eta)_{\eta < \omega_1}$ is chosen so that every
+infinite subset of $\omega$ in $M$ is split by all but countably many
+$S_\eta$. Under $\CH$ there is such a sequence: enumerate the infinite subsets
+of $\omega$ in type $\omega_1$, and let $S_\eta$ split the first $\eta$ of them.
 
 This single preservation schema powers four finite-support iterations of
 length $\omega_2$ over $M \models \GCH$ (each realising a distinct cell of
@@ -629,7 +637,7 @@ exact laws with $\covM = \aleph_2$):
     ground-model Souslin trees. (Topologically, this yields \law{Hu}, \law{Me},
     \law{R}, \law{M}, and \law{D}.)
   \item \textbf{Finite-support Canjar iteration:} iterating Mathias-style
-    forcings $\Mathias(\mathcal{U})$ associated with selective/Canjar
+    forcings $\Mathias(\mathcal{U})$ associated with Canjar
     ultrafilters $\mathcal{U}$ that keep a fixed ground unbounded family
     unbounded yields $\frakb = \aleph_1 < \fraks = \covM = \frakd = \nonM =
     \cont = \aleph_2$ while preserving ground-model Souslin trees (Cell~3
@@ -649,7 +657,8 @@ uncountable $Q$-sets? Standard $\MA(\aleph_1)$ destroys all Souslin trees,
 but it also raises $\frakt = \cont$ and forces an uncountable $Q$-set.
 
 The remedy is a \emph{coherent Souslin tree} $T \in M$ (built under $\Diam$):
-an $\omega_1$-tree $T \subseteq \omega_1^{<\omega_1}$ (or $2^{<\omega_1}$)
+a normal Souslin tree $T \subseteq 2^{<\omega_1}$, closed under changing
+finitely many bits of a node,
 such that any two nodes $s, t \in T$ at the same level $\alpha$ differ on
 only \emph{finitely} many coordinates below $\alpha$. Because of coherence,
 flipping finitely many bits yields automorphisms carrying any node to any
@@ -669,10 +678,10 @@ $\aleph_1$ whose product $\dot{\mathbb{Q}} \times \check{T}$ remains ccc.
     down). Because $T$ is a Souslin tree, forcing with $T$ is ccc and adds
     \emph{no new reals}.
   \item In the final extension $M[G_{\omega_2}][b]$, \emph{Souslin's
-    hypothesis holds}: every Souslin tree $S \in M[G_{\omega_2}]$ either has
-    ccc product with $T$ (and is therefore specialised during the iteration)
-    or embeds a club-isomorphic copy of $T$ (in which case the generic branch
-    $b$ through $T$ induces a cofinal branch through $S$). Moreover, since $T$
+    hypothesis holds}: for every $T$-name of a tree order on $\omega_1$ forced to
+    be Souslin, the tree of its decided initial segments is specialised in
+    $M[G_{\omega_2}]$, which gives an uncountable antichain, a contradiction.
+    Moreover, since $T$
     adds no new reals, \emph{no uncountable $Q$-set exists} in $M[G_{\omega_2}][b]$.
 \end{enumerate}
 \end{theorem}
@@ -706,10 +715,11 @@ some $\alpha < \omega_1$. Every node $s \in T$ of height $\ge \alpha$
 extends a member of every $A_n$ (and hence of every $D_n$). Consequently,
 forcing with $T$ adds no new countable sequences of ordinals, and in
 particular no new reals. By the argument immediately following this theorem,
-forcing with any binary Souslin tree destroys every uncountable $Q$-set.
+forcing with any binary Souslin tree leaves no uncountable $Q$-set.
 
 (3) Suppose for a contradiction that $N[b]$ contains a Souslin tree (which
-we may present as a tree order on $\omega_1$). Pick a $T$-name $\dot{R} \in
+we may present as a tree order on $\omega_1$ in which $\beta$ below $\gamma$
+implies $\beta < \gamma$). Pick a $T$-name $\dot{R} \in
 N$ and a condition $s_0 \in b$ forcing that $\dot{R}$ is a Souslin tree
 order on $\omega_1$. Inside $N$, call a pair $(s, \beta) \in T \times
 \omega_1$ a \emph{special node} if $s_0 \subseteq s$, $\beta \subseteq
@@ -766,7 +776,10 @@ subsets $F_\xi \subseteq U$ of common size $m$ such that for all $\xi \neq
 \eta$, some $u \in F_\xi$ is $<_U$-comparable with some $v \in F_\eta$.
 Because $U$ is a tree of height $\omega_1$, the Baumgartner--Malitz--Reinhardt
 lemma produces an uncountable chain in $U$ inside $N[b']$, contradicting the
-Claim. Hence $\mathbb{S}(U) \times T_{s_0}$ is ccc in $N$. Applying
+Claim. Hence $\mathbb{S}(U) \times T_{s_0}$ is ccc in $N$. Every
+$T$-generic extension of $N$ is also the extension by a branch through $s_0$
+(change the generic branch at finitely many coordinates), so $\mathbb{S}(U)$ is
+ccc in all of them, and $\mathbb{S}(U) \times T$ is ccc in $N$. Applying
 $\MA_{\aleph_1}(\text{posets with ccc product with } T)$ in $N$ yields a
 specialising map $h : U \to \omega$ in $N$ (with $u <_U v \implies h(u) \neq
 h(v)$).
@@ -788,23 +801,27 @@ contradicting that $h$ is specialising. Hence $A$ is an uncountable
 antichain in $\dot{R}^b$, contradicting that $\dot{R}^b$ is a Souslin tree.
 \end{proof}
 
-The same observation explains why forcing with a Souslin tree destroys
-\emph{every} uncountable $Q$-set. Let $S \subseteq 2^{<\omega_1}$ be a binary
+A related observation explains why forcing with a Souslin tree leaves
+\emph{no} uncountable $Q$-set. Let $S \subseteq 2^{<\omega_1}$ be a binary
 Souslin tree over a transitive model $V$, and let $b$ be $S$-generic over $V$.
 Since $S$ is ccc and $\omega$-distributive (given countably many open dense
 sets $D_n$ of $S$, choose maximal antichains $A_n \subseteq D_n$; each $A_n$
 is countable, so all elements of $\bigcup_n A_n$ lie below some level
 $\alpha < \omega_1$, and any node on level $\alpha$ extends a member of every
-$D_n$), $V[b]$ has the exact same reals as $V$. Given any uncountable set
-$Q \subseteq 2^\omega$ in $V$, index an $\omega_1$-subset
-$\{q_\alpha : \alpha < \omega_1\} \subseteq Q$ and use the generic branch $b$
-to carve out $A = \{q_\alpha : \text{the } (\alpha+1)\text{-st step of } b
-\text{ is } 1\} \subseteq Q$. If $A$ were relatively $F_\sigma$ in $Q$, a
-single real $r \in V[b] = V$ would code the countable sequence of closed sets
-cutting out $A$, placing $A$ in $V$. Then some node $t \in S$ would decide
-every turning direction above level $\mathrm{ht}(t)$, contradicting that $S$
-splits above every node (every Souslin tree admits a pruned subtree with no
-maximal or non-splitting nodes).
+$D_n$), $V[b]$ has the exact same reals as $V$. We may assume that $S$ is normal:
+every node has both immediate successors and has extensions at every higher
+level. Let $Q \subseteq 2^\omega$ be an uncountable set in $V[b]$, and let
+$(q_\alpha)_{\alpha < \omega_1}$ be a one-to-one sequence in $Q$, with a name
+in $V$. The nodes deciding $q_\alpha$ are dense, because no reals are added,
+and a maximal antichain of them is countable. So there is in $V$ a function
+$g : \omega_1 \to \omega_1$ with $g(\alpha) > \alpha$ such that every node of
+height at least $g(\alpha)$ decides $q_\alpha$. Put $A = \{q_\alpha :
+b(g(\alpha)) = 1\}$. If $A$ were relatively $F_\sigma$ in $Q$, some real
+$r \in V[b]$, and hence $r \in V$, would code an $F_\sigma$ set $F$ with
+$A = F \cap Q$, and some node $t$ would force this. Take $\alpha \ge
+\mathrm{ht}(t)$ and a node $s$ of height $g(\alpha)$ above $t$. It decides
+$q_\alpha$, and hence whether $q_\alpha \in F$, but both values of
+$b(g(\alpha))$ are still possible above $s$, a contradiction.
 
 This one-paragraph argument simultaneously explains why:
 \begin{itemize}

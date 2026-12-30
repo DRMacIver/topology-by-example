@@ -4,13 +4,13 @@
 Ninety-three of the \NumExactProfiles\ admissible profiles of the exact laws
 yielded to the classical toolkit of \cref{ch:realising-101}. Eight profiles
 resisted every standard iteration: all six profiles of Cell~2 and the two
-$Q$-set profiles of Cell~6. Every one of them demands
+$Q$-set profiles of Cell~6. Every one of them is realised here with
 \[
   \frakt = \covM = \aleph_1 < \frakb = \frakd = \nonM = \cont = \aleph_2
 \]
 together with an uncountable strong measure zero set $U \subseteq 2^\omega$
 (so Borel's conjecture fails, $\neg\law{Z}$). Six of the eight also require
-$\fraks = \aleph_2$, and four require an uncountable $Q$-set---forcing
+$\fraks > \aleph_1$, and four require an uncountable $Q$-set---forcing
 $\covM = \aleph_1 < \frakb$, $\neg\law{Z}$, and an uncountable $Q$-set to
 coexist inside one universe.
 
@@ -81,7 +81,8 @@ measure zero set of cardinality $\aleph_1$.
       T = \bigcup \{K_x : x \in U,\; K_x \text{ is countable}\}.
     \]
     Then $T$ has strong measure zero, and $T$ meets every $Q$-set in a
-    \emph{countable} set. (More generally, if $(u_j)_{j<\omega}$ is a
+    \emph{countable} set. (A more general statement, which we record without proof: if
+    $(u_j)_{j<\omega}$ is a
     sequence of continuous maps $2^\omega \to 2^\omega$, then fewer than
     $\covM$ distinct limits $\lim_j u_j(y)$ with $y \in T$ can lie in any
     $Q$-set; in Cell~2, passing to a subsequence unsplit by all $\aleph_1$
@@ -122,8 +123,8 @@ More generally, suppose $|I| < \frakb$, and for each $i \in I$ and $n <
 bits of $u \in 2^\omega$, such that for every $i \in I$ there exists
 $u_i \in U$ with $u_i \in A_{i,n}$ for infinitely many $n$. Put
 $t_i(n) = \min\{m \ge n : u_i \in A_{i,m}\}$. Because $|I| < \frakb$, choose
-a strictly increasing $d : \omega \to \omega$ with $d(n) > n$ eventually
-dominating every $t_i$. Define a strictly increasing interval partition
+a strictly increasing $d : \omega \to \omega$ with $d(n) > n$ such that, for
+every $i \in I$, $t_i(n) < d(n)$ for all sufficiently large $n$. Define a strictly increasing interval partition
 $p_0 = 0$, $p_{j+1} = d(p_j)$, and apply the single-guess lemma to the
 lengths $h(j) = \max_{n < p_{j+1}} g(n)$ to get strings $(c_j)_{j<\omega}$
 with $|c_j| = h(j)$ guessing $U$ infinitely often. Then for every
@@ -234,7 +235,8 @@ so $f(F_n) \le F_{n+1}$ for all $n$. By the single-guess lemma, choose
 strings $(s_j)_{j<\omega}$ with $|s_j| = F_j$ guessing $U$ infinitely often.
 For each $u \in U$ and $n < \omega$, put $t_u(n) = \min\{j \ge n : u \in
 [s_j]\}$. Because $|U| < \frakb$, choose a monotone function $d : \omega \to
-\omega$ with $d(n) > n$ eventually dominating every $t_u$. Set
+\omega$ with $d(n) > n$ such that, for every $u \in U$, $t_u(n) < d(n)$ for all
+sufficiently large $n$. Set
 $D(i) = d^{(b(i))}(i)$ (the $b(i)$-fold iterate of $d$ at $i$).
 
 For any $x \in 2^\omega$ and $a < \omega$, define the \emph{hit counter}
@@ -330,7 +332,7 @@ The proof occupies the remainder of this chapter.
 \Cref{sec:capture-engine} establishes the guided-capture iteration engine
 and its preservation of $\covM = \aleph_1$ and $\frakt = \aleph_1$;
 \cref{sec:capture-coding} adds the $Q$-set and $2^{\aleph_1}$ coding
-modules; \cref{sec:cell6-signs} adds the signed $\fraks = \aleph_2$ module
+modules; \cref{sec:cell6-signs} adds the signed $\fraks = \aleph_1$ module
 for Cell~6 (together with Souslin preservation and killing); and
 \cref{sec:one-random-6qt} gives the alternative one-random-real route to
 Cell~6~$Q$~\textsf{T}. Together these assemble all eight profiles in
@@ -597,21 +599,24 @@ by a family of $\aleph_1$ sign sequences $z_\alpha \in \{-1, +1\}^I$
 ($\alpha < \omega_1$) prepared in a preliminary countably closed forcing.
 
 The preserved invariant at every cut is a bounded-degree multilinear
-polynomial inequality: for every sequence $(F_n)$ in the model of square-free
+polynomial inequality. Let $M$ be a suitable countable elementary submodel,
+put $\alpha = M \cap \omega_1$, and let $x$ be a finite tuple of distinct
+points of $U \setminus M$. For every sequence $(F_n)$ in $N_i(x)$ of
+square-free
 real polynomials in signs $z_a \in \{-1, +1\}$ with uniformly bounded degree
 $d$, uniformly bounded sup norm, and
 \[
   \sup_{L \neq \emptyset} \sum_n |[L] F_n| < \infty,
 \]
-every row assignment $c = z_\alpha$ satisfies
+the assignment $c = z_\alpha$, which is external to $N_i(x)$, satisfies
 \begin{equation}
 \label{eq:sign-ineq}
   \limsup_{n \to \infty} \bigl(F_n(c) - [\emptyset] F_n\bigr) \ge 0.
 \end{equation}
 Here $[\emptyset] F_n$ is the constant term (mean under independent fair
 signs). Applying \eqref{eq:sign-ineq} to $\pm$ the variables along any
-infinite subset of $\omega$ guarantees that some $z_\alpha$ takes both signs
-infinitely often---so the family of rows is a splitting family of size
+infinite subset of $\omega$ in $N_i(x)$ shows that $z_\alpha$ takes both signs
+infinitely often on that subset, so the family of rows is a splitting family of size
 $\aleph_1$, forcing $\fraks = \aleph_1$.
 
 Three technical ingredients make \eqref{eq:sign-ineq} survive ultrafilter
@@ -672,10 +677,8 @@ In summary, all six profiles of Cell~2 are obtained as follows:
 preserved ccc-product Souslin pair; \emph{Cell~2~$Q$~\textsf{S}} directly
 via guided capture with coding and individual tree-killing stages;
 \emph{Cell~2 power~\textsf{T}} via guided capture over
-$2^{\aleph_1} = \aleph_3$ followed by forcing with one tree of the Souslin
-pair; \emph{Cell~2 plain~\textsf{T}} by forcing with one tree of the
-Souslin pair over Cell~2~$Q$~\textsf{T} (destroying all $Q$-sets while
-keeping the second Souslin tree); \emph{Cell~2 power~\textsf{S}} via the
+$2^{\aleph_1} = \aleph_3$; \emph{Cell~2 plain~\textsf{T}} by applying
+\cref{prop:power-collapse} to Cell~2 power~\textsf{T}; \emph{Cell~2 power~\textsf{S}} via the
 three-step mixed iteration with $H_\kappa$; and \emph{Cell~2
 plain~\textsf{S}} by applying \cref{prop:power-collapse} to Cell~2
 power~\textsf{S}. Together with Cell~6~$Q$~\textsf{S} above and
@@ -734,8 +737,8 @@ $A_{N,n}$ ($n \ge N$) partition $E$ modulo null sets; those with
 $p_{N,n} \ge 1/n^2$ carry measure $> \Pr(E)/2$, and on each of them the
 conditional probability that $r(n, x_\xi(n)) \neq b$ exceeds $1/4$. Thus
 $\Pr(E \setminus D_\xi) > \Pr(E)/8$, a contradiction. Therefore $\{F_\xi :
-\xi < \omega_1\}$ is a splitting family (and also builds a tower of length
-$\omega_1$, confirming $\frakt = \aleph_1$).
+\xi < \omega_1\}$ is a splitting family, so $\fraks = \aleph_1$, and $\frakt = \aleph_1$
+because $\frakt \le \fraks$.
 
 \emph{$X$ remains a $Q$-set.} Given a name for a subset $Y \subseteq X$,
 approximate the membership event of each $x \in X$ by clopen sets $E_{x,n}$

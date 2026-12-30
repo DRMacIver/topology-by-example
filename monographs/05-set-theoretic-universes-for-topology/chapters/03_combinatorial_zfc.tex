@@ -24,6 +24,13 @@ defined in \cref{ch:exact-laws}, we recall:
     infinite maximal almost disjoint (MAD) family of infinite subsets of
     $\omega$ (distinct members have finite intersection, and no infinite
     subset of $\omega$ is almost disjoint from every member).
+  \item $\frakh$ (the \emph{distributivity number}): the least number of dense
+    open families of infinite subsets of $\omega$ whose intersection is not
+    dense. Here a family is \emph{open} if it contains every infinite set
+    almost included in one of its members, and \emph{dense} if every infinite
+    subset of $\omega$ includes a member. In $\ZFC$,
+    $\frakt \le \frakh \le \min(\frakb, \fraks)$
+    \cite{blass-2003-combinatorial-cardinal}.
   \item $\addM$ and $\cofM$ (the \emph{additivity} and \emph{cofinality} of
     the meagre ideal $\Mideal$): the least size of a family of meagre sets
     whose union is nonmeagre, and the least size of a family of meagre sets
@@ -189,7 +196,7 @@ the alternating interval set $S_f = \bigcup_{k<\omega} [f^{2k}(0), f^{2k+1}(0))$
 infinite $A \subseteq \omega$, let $g(n)$ be the least element of $A$
 strictly greater than $n$ (and define $h(n) = g(g(n))$). Pick
 $f \in \mathcal{D}$ with $h \le^* f$, so for all sufficiently large $m$ the
-interval $[m, f(m))$ contains at least two elements of $A$; in particular,
+interval $[m, f(m))$ contains at least one element of $A$; in particular,
 every sufficiently large interval $[f^{2k}(0), f^{2k+1}(0))$ and every
 sufficiently large gap $[f^{2k+1}(0), f^{2k+2}(0))$ meets $A$. Thus both
 $A \cap S_f$ and $A \setminus S_f$ are infinite, so $\{S_f : f \in \mathcal{D}\}$
@@ -199,7 +206,8 @@ is splitting.
 subsets of $\omega$ with $|\mathcal{R}| < \frakb$. For each
 $R \in \mathcal{R}$, let $f_R(n)$ be the least $m > n$ such that
 $R \cap [n, m)$ contains at least two elements. Pick $g \in \omega^\omega$
-strictly increasing with $f_R \le^* g$ for all $R \in \mathcal{R}$, and set
+strictly increasing with $g(n) > n$ for all $n$ and $f_R \le^* g$ for all
+$R \in \mathcal{R}$, and set
 $X = \bigcup_{k<\omega} [g^{2k}(0), g^{2k+1}(0))$. By the exact same
 argument as in (3), $X$ splits every $R \in \mathcal{R}$, so $\mathcal{R}$ is
 not reaping. Clearly $\frakr \le |\pow{\omega}| = \cont$.
@@ -300,9 +308,11 @@ on $|s|$: set $U_\emptyset = X$; given $U_s$, since $X$ is crowded and
 separable, choose a countably infinite sequence of pairwise disjoint nonempty
 open subsets $U_{s^\frown n}$ ($n < \omega$) with
 $\cl{U_{s^\frown n}} \subseteq U_s$ and $\diam(U_{s^\frown n}) < 2^{-|s|}$
-whose union is dense in $U_s$ (choose a maximal pairwise disjoint family of
-such open balls in $U_s$; it is countable by separability, infinite because
-$U_s$ is crowded, and its union is dense by maximality). For each $k < \omega$,
+whose union is dense in $U_s$ (fix $p \in U_s$ and choose a maximal pairwise
+disjoint family of such open balls with closures in $U_s \setminus \{p\}$; it
+is countable by separability, and its union is dense by maximality because
+$p$ is not isolated; it is infinite, since the closure of a finite union would
+miss $p$). For each $k < \omega$,
 $G_k = \bigcup_{s \in \omega^k} U_s$ is open and dense in $X$, so
 $G = \bigcap_{k<\omega} G_k$ is a dense $G_\delta$ subspace of $X$. By
 completeness of $d$, each branch $f \in \omega^\omega$ determines a unique
@@ -351,9 +361,13 @@ $(A_\alpha)_{\alpha < \omega_1}$ with $A_\alpha \subseteq \alpha$ such that
 for every $X \subseteq \omega_1$, the set
 $\{\alpha < \omega_1 : X \cap \alpha = A_\alpha\}$ is stationary in
 $\omega_1$ (meets every closed unbounded subset of $\omega_1$). Its
-strengthening $\DiamStat$ (diamond for stationary systems) asserts that for
-every family of subsets indexed by stationary subsets of $\omega_1$, a
-single guessing sequence predicts traces on stationary subsets.
+strengthening $\DiamStat$ (Fleissner's diamond for stationary systems) asserts
+the following for every regular uncountable $\kappa$. Suppose that a stationary
+set $S(f) \subseteq \kappa$ is assigned to each $f : \kappa \to \kappa$, and
+that whether $\alpha \in S(f)$ depends only on $f \restriction \alpha$. Then
+there are functions $g_\alpha : \alpha \to \kappa$ ($\alpha < \kappa$) such that
+$\{\alpha \in S(f) : f \restriction \alpha = g_\alpha\}$ is stationary for
+every $f$.
 
 \begin{theorem}[Jensen's $\Diam \Rightarrow \CH \land \neg\law{O}$ \cite{jensen-1972-fine-structure}]
 \label{thm:diamond-to-souslin}
@@ -409,14 +423,21 @@ Souslin tree.
 
 \begin{theorem}[Bell's theorem \cite{bell-1981-combinatorial-principle}]
 \label{thm:bell}
-$\MA(\sigma\text{-centred})$ implies $\frakp = \cont$.
+The cardinal $\frakp$ is the least $\kappa$ for which
+$\MA_\kappa(\sigma\text{-centred})$, Martin's axiom for $\sigma$-centred posets
+and $\kappa$ dense sets, fails. In particular,
+$\MA(\sigma\text{-centred})$ is equivalent to $\frakp = \cont$.
 \end{theorem}
 
 \begin{proof}
+That $\MA_\kappa(\sigma\text{-centred})$ holds for every $\kappa < \frakp$ is
+the theorem of \cite{bell-1981-combinatorial-principle}. We prove the other
+direction, that $\MA_\kappa(\sigma\text{-centred})$ implies $\kappa < \frakp$
+for infinite $\kappa$.
 Recall that a forcing poset $(P, \le)$ is \emph{$\sigma$-centred} if $P$ is a
 countable union of centred subsets (every finite subset of a centred set has
 a common extension). Let $\mathcal{F} \subseteq [\omega]^\omega$ be a family
-of size $\kappa < \cont$ with the strong finite intersection property.
+of size at most $\kappa$ with the strong finite intersection property.
 Define the Mathias-like poset $\mathbb{P}_{\mathcal{F}}$ of pairs $(s, H)$
 where $s \in [\omega]^{<\omega}$ and $H \in [\mathcal{F}]^{<\omega}$,
 ordered by $(s', H') \le (s, H)$ if $s \subseteq s'$, $H \subseteq H'$, and
@@ -429,7 +450,7 @@ For each $F \in \mathcal{F}$, the set $D_F = \{(s, H) : F \in H\}$ is dense
 (add $F$ to $H$). For each $n < \omega$, the set
 $E_n = \{(s, H) : |s| \ge n\}$ is dense because $\bigcap H$ is infinite (by
 the SFIP), so we may adjoin elements of $\bigcap H$ to $s$. Since
-$|\mathcal{F}| + \aleph_0 < \cont$, $\MA(\sigma\text{-centred})$ yields a
+$|\mathcal{F}| + \aleph_0 \le \kappa$, $\MA_\kappa(\sigma\text{-centred})$ yields a
 filter $G \subseteq \mathbb{P}_{\mathcal{F}}$ meeting every $D_F$ and every
 $E_n$. Let $P = \bigcup \{s : (s, H) \in G\}$. Then $P$ is infinite (since
 $G$ meets every $E_n$). For any $F \in \mathcal{F}$, pick $(s_0, H_0) \in G
@@ -449,11 +470,9 @@ In $\ZFC$:
     asserted for $\aleph_1$ dense sets, which immediately implies
     $\aleph_1 < \cont$ since adding a new real meets $\cont$ dense sets) and
     Souslin's hypothesis $\neg\exists\text{ Souslin tree}$.
-  \item $\frakt > \aleph_1$ (and hence $\MA(\sigma\text{-centred})$ and
-    $\MA(\aleph_1)$) implies the existence of an uncountable $Q$-set (i.e.\
-    $\neg\law{E}$).
-  \item $\OCA(\aleph_1) \land \MA(\aleph_1)$ implies $\neg\NSV$ (no
-    Nyikos--Soukup--Veli\v{c}kovi\'c tower; see \cite{nyikos-soukup-velickovic-1995}).
+  \item $\frakt > \aleph_1$ implies the existence of an uncountable $Q$-set
+    (i.e.\ $\neg\law{E}$). In particular $\MA(\aleph_1)$ does, and so does
+    $\MA(\sigma\text{-centred})$ together with $\neg\CH$.
 \end{enumerate}
 \end{theorem}
 
@@ -536,7 +555,8 @@ Indeed, verify this key lemma: let $\mathcal{B}$ be a filter base of size
 $< \frakd$ containing the Fr\'echet filter, and let
 $A_0 \supseteq A_1 \supseteq \cdots$ be a decreasing sequence of sets in the
 filter generated by $\mathcal{B}$. For each $B \in \mathcal{B}$, define
-$f_B(n) = \min(B \cap A_n)$ (well-defined because $B \cap A_n$ is infinite).
+$f_B(n) = \min\bigl((B \cap A_n) \setminus [0, n]\bigr)$ (well-defined because
+$B \cap A_n$ is infinite).
 Since $|\mathcal{B}| < \frakd$, there exists a strictly increasing
 $g \in \omega^\omega$ not eventually dominated by any $f_B$; that is, for
 every $B \in \mathcal{B}$ there are infinitely many $n$ with
@@ -545,8 +565,7 @@ $P \subseteq^* A_m$ for every $m$ (since $A_n \subseteq A_m$ for $n \ge m$,
 leaving at most $\bigcup_{n < m} [0, g(n)]$ outside $A_m$). And for every
 $B \in \mathcal{B}$, for each of the infinitely many $n$ with
 $f_B(n) \le g(n)$, the point $f_B(n)$ belongs to $B \cap A_n \cap [0, g(n)]
-\subseteq B \cap P$; hence $B \cap P$ is infinite (if we choose $f_B(n) =
-\min((B \cap A_n) \setminus [0, n])$ so the points go to infinity.) Thus
+\subseteq B \cap P$; since $f_B(n) > n$, the set $B \cap P$ is infinite. Thus
 $\mathcal{B} \cup \{P\}$ generates a proper filter.
 
 At successor step $\alpha + 1$, if some $A^\alpha_n \notin \mathcal{F}_\alpha$,
@@ -602,17 +621,18 @@ Let $2^\omega = \bigsqcup_{\alpha < \omega_1} F_\alpha$ be a partition into
 nonempty closed sets (called \emph{pieces}). Let $U$ be the union of all
 basic clopen sets in $2^\omega$ that meet only countably many pieces, and
 put $F = 2^\omega \setminus U$. Since there are only countably many basic
-clopen sets, only countably many pieces meet $U$; hence $F$ is nonempty and
-is a union of pieces. If a single piece $F_\alpha$ contained $F \cap V \neq
+clopen sets, only countably many pieces meet $U$; hence $F$ is nonempty, and
+the nonempty \emph{traces} $F_\alpha \cap F$ partition it into closed sets. If a
+single piece $F_\alpha$ contained $F \cap V \neq
 \emptyset$ for some open set $V \subseteq 2^\omega$, then choosing a basic
 clopen set $B \subseteq V$ meeting $F \cap V$, every piece meeting $B$ would
 be either $F_\alpha$ or a piece meeting $U$---only countably many in
 total---forcing $B \subseteq U$ and contradicting $B \cap F \neq \emptyset$.
-Thus every piece contained in $F$ is nowhere dense in $F$. In particular,
-$F$ has no isolated points (since singletons would be open pieces).
+Thus every trace $F_\alpha \cap F$ is nowhere dense in $F$. In particular,
+$F$ has no isolated points (an open singleton would lie in a single trace).
 
 Choose a countable dense subset $D$ of $F$, and let $H$ be the union of the
-countably many pieces meeting $D$. Then $P = F \setminus H$ is a nonempty
+countably many traces meeting $D$. Then $P = F \setminus H$ is a nonempty
 $G_\delta$ subset of the compact space $F$ (hence a Polish space). No
 nonempty open subset $W$ of $P$ has compact closure in $P$: if $\cl{W}^P$
 were compact, then it would be closed in $F$ and contain $W = V \cap P$ for
@@ -625,8 +645,8 @@ By a standard Cantor--Lusin scheme (as in \cref{prop:polish-cichon-invariance},
 using non-compactness of every nonempty open subset to find an infinite
 discrete sequence of disjoint nonempty open subsets at each step), $P$
 contains a closed copy $C$ of Baire space $\omega^\omega$. Each intersection
-$C \cap F_\alpha$ is closed in $C$; since $C \cap F_\alpha \subseteq F_\alpha$
-is a closed subset of the compact space $2^\omega$, it is in fact
+$C \cap F_\alpha$ is empty or is a closed subset of the compact trace
+$F_\alpha \cap F \subseteq P$, because $C$ is closed in $P$; so it is
 \emph{compact}. Thus $\omega^\omega \cong C$ is covered by $\aleph_1$
 compact sets $K_\alpha$. For each compact $K_\alpha \subseteq \omega^\omega$
 and each $n < \omega$, the projection $\{f(n) : f \in K_\alpha\} \subseteq
@@ -677,7 +697,7 @@ Translate each law into its set-theoretic equivalent from
     (hence $\sigma$-centred) Cohen forcing $\mathrm{Fn}(\omega, 2)$ shows
     that no $\aleph_1$ nowhere dense sets cover $2^\omega$. It also yields an
     uncountable $Q$-set by \cref{thm:ma-consequences}(3) ($\neg \law{E}$).
-  \item $\MA(\aleph_1)$ implies $\frakt = \cont > \aleph_1$ (\law{C}) and
+  \item $\MA(\aleph_1)$ implies $\frakt \ge \frakp > \aleph_1$ (\law{C}) and
     Souslin's hypothesis (\law{O}) by \cref{thm:bell,thm:ma-consequences}.
   \item $\fraks > \aleph_1$ implies $\nonM \ge \fraks > \aleph_1$ (\law{M})
     and $\frakd \ge \fraks > \aleph_1$ (\law{Me}) by
@@ -758,11 +778,12 @@ Translate each law into its set-theoretic equivalent from
   \draw[arr] (BN) -- (X);
   \draw[arr] (X)  -- (E);
   \draw[arr, dashed, amber] (C) to[out=-55,in=-145] node[below=2pt, font=\scriptsize] {$\neg$E} (E);
-  \draw[arr, dashed, amber] (BN) -- node[above, font=\scriptsize] {$\neg$M} (nPa);
+  \draw[arr, dashed, amber] (BN) -- node[above, font=\scriptsize] {Pa} (nPa);
+  \draw[arr, dashed, amber] (BN) -- node[pos=0.6, above, font=\scriptsize] {$\neg$M} (M);
 \end{tikzpicture}
 \caption{Implication graph among the thirteen exact topological laws (positive
-edges from \cref{thm:exact-18-clauses}; dashed edges indicate negative
-conclusions: \law{C} $\Rightarrow \neg$\law{E}, \law{BN} $\Rightarrow \neg$\law{M},
+edges from \cref{thm:exact-18-clauses}; a dashed edge implies the opposite of its
+target, as its label shows: \law{C} $\Rightarrow \neg$\law{E}, \law{BN} $\Rightarrow \neg$\law{M},
 and \law{BN} $\Rightarrow$ \law{Pa}).}
 \label{fig:13-law-hasse}
 \end{figure}

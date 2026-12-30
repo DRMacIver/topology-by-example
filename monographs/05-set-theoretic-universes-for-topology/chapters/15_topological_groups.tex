@@ -15,7 +15,7 @@ and Sipacheva's extremally disconnected group from a normal ultrafilter.
 
 Malykhin asked whether every separable (equivalently, countable) Hausdorff
 Fr\'echet--Urysohn topological group must be metrizable. Under $\CH$,
-countable compact-like Fr\'echet groups fail to be metrizable; in the
+there are nonmetrizable separable Fr\'echet--Urysohn groups; in the
 opposite direction, Hru\v{s}\'ak and Ramos-Garc\'ia
 \cite{hrusak-ramos-garcia-2014} resolved Malykhin's problem positively in a
 forcing model satisfying an ideal dichotomy (extended to sequential
@@ -38,8 +38,8 @@ Hru\v{s}\'ak--Shibakov \cite{qagt-v41n1-p29-hrusak}).
         the double arrow space does not embed into any Hausdorff Fr\'echet
         group);
       \item every countable precompact subgroup of a Hausdorff sequential
-        group (in particular, every Hausdorff sequential group topology on
-        $\mathbb{Z}$) is metrizable \cite{shibakov-2020-precompact,qagt-v41n1-p29-hrusak}.
+        group (in particular, every precompact Hausdorff sequential group
+        topology on $\mathbb{Z}$) is metrizable \cite{shibakov-2020-precompact,qagt-v41n1-p29-hrusak}.
     \end{enumerate}
 \end{enumerate}
 Consequently, Malykhin's problem is independent of $\ZFC$ (no large
@@ -363,8 +363,8 @@ This yields a strong obstruction, contradicting the strong ideal
 dichotomy. Hence $H$ is metrizable (applying this to $G = \mathbb{Z}$
 gives metrizability of every precompact Hausdorff sequential group
 topology on $\mathbb{Z}$).
-(The existence of a nonmetrizable countable precompact subgroup of a
-Hausdorff sequential group in some model of $\ZFC$ remains open.)
+(Under $\CH$ the conclusion of (2)(b) fails: a countable dense subgroup of
+the group in (1) is precompact and nonmetrizable.)
 \end{proof}
 
 \section{Hereditarily Normal Countably Compact Groups}
@@ -379,7 +379,8 @@ $\PFA$ forces an affirmative answer (compare Buzyakova
 \begin{theorem}[Independence for $T_5$ countably compact groups]
 \label{thm:app-hfd-group}
 The statement ``every hereditarily normal countably compact Hausdorff
-topological group is compact'' is independent of $\ZFC$:
+topological group is compact'' fails under $\CH$ and holds under $\PFA$, and
+so is independent of $\ZFC$ relative to a supercompact cardinal:
 \begin{enumerate}
   \item Under $\CH$, there exists a hereditarily normal, countably compact,
     noncompact Hausdorff Boolean group \cite{hajnal-juhasz-1976-hfd}.
@@ -514,24 +515,24 @@ and metrizable, $G$ is compact.
 
 When does an infinite abelian group $G$ admit a countably compact Hausdorff
 group topology? Dikranjan and Shakhmatov
-\cite{dikranjan-shakhmatov-2015-markov-connected-groups} isolated necessary
-algebraic conditions (involving the sizes of torsion and divisible
-subgroups) and established consistent sufficiency.
+\cite{dikranjan-shakhmatov-2005-forcing} stated two necessary algebraic
+conditions (on the free rank and on the sizes of certain torsion subgroups) and
+proved by forcing that they are consistently sufficient for groups of
+cardinality at most $2^{\cont}$.
 
 \begin{theorem}[Consistent countably compactable abelian groups under $\GCH$]
 \label{thm:app-cc-abelian}
-In a model of $\GCH$ (no large cardinals required), there exists a matrix
-supplying simultaneous density on tails and arbitrary countable projections
-on fresh columns, which equips every qualifying countable-plus-free (or
-direct-sum-character) abelian group satisfying the algebraic criterion of
-Dikranjan and Shakhmatov
-\cite{dikranjan-shakhmatov-2015-markov-connected-groups} with a separable
-countably compact Hausdorff group topology.
+It is consistent with $\ZFC + \GCH$ (no large cardinals required) that an
+abelian group $G$ admits a separable countably compact Hausdorff group topology
+if and only if all of the following hold: $|G| \le 2^{\cont}$; either $G$ has
+free rank at least $\cont$ or $G$ has bounded exponent; and for all integers
+$m, n > 0$ the group $\{h \in mG : nh = 0\}$ is finite or has cardinality at
+least $\cont$.
 \end{theorem}
 
 \begin{proof}
 Recall the two algebraic conditions of Dikranjan and Shakhmatov
-\cite{dikranjan-shakhmatov-2015-markov-connected-groups} on an abelian
+\cite{dikranjan-shakhmatov-2005-forcing} on an abelian
 group $G$ (written additively):
 \begin{itemize}
   \item (\textsf{PS}) Either $G$ has free rank at least $\cont$, or $G$ has
@@ -568,10 +569,14 @@ level $n$ of $\alpha \neq \beta$.
     $f_n = \mathrm{id}_H$ yields $|H| \ge 2^{\aleph_0} = \cont$.
   \item For \textsf{PS}: if $G$ has unbounded exponent, then $mG$ is
     infinite for every $m > 0$. Applying the tree lemma to $f_n(x) = n!\,
-    x$ yields $(g(\alpha))_{\alpha \in 2^\omega}$ such that $q g(\alpha)
-    \neq q g(\beta)$ for all distinct $\alpha, \beta$ and all nonzero
-    $q \in \mathbb{Z}$. Hence any subgroup $H \le G$ with $|H| < \cont$
-    misses $\mathbb{Z} g(\alpha) \setminus \{0\}$ for some $\alpha$, and
+    x$ yields $(g(\alpha))_{\alpha \in 2^\omega}$ such that, for each nonzero
+    $q \in \mathbb{Z}$, the map $\alpha \mapsto q g(\alpha)$ is at most
+    $2^{|q|}$-to-one: if $\alpha \neq \beta$ split at a level $n \ge |q|$,
+    then $q$ divides $n!$, so $n!\, g(\alpha) \neq n!\, g(\beta)$ gives
+    $q g(\alpha) \neq q g(\beta)$. If $H \le G$ has $|H| < \cont$, then at
+    most $|H| \cdot \aleph_0 < \cont$ many $\alpha$ satisfy
+    $q g(\alpha) \in H$ for some $q \neq 0$. Hence some $\alpha$ has
+    $q g(\alpha) \notin H$ for every $q \neq 0$, and
     transfinite recursion of length $\cont$ produces a $\mathbb{Z}$-linearly
     independent subset of size $\cont$.
 \end{itemize}
@@ -701,20 +706,19 @@ subsequence for some $m \in \N$.
     \setminus J) \in W$; then $w - \chi(d)$ is a cluster point of
     $(\chi(s_n))$, giving $n$ with $\chi(s_n + d) \in W$.
 \end{enumerate}
-(While necessity holds in $\ZFC$, full sufficiency in $\ZFC$ for all
-cardinalities up to $2^{\cont}$ remains open.)
+(Necessity holds in $\ZFC$; we do not treat sufficiency in $\ZFC$ alone.)
 \end{proof}
 
 \section{\texorpdfstring{Ramsey and $\alpha_2$ Topological Groups}{Ramsey and alpha\_2 Topological Groups}}
 \label{sec:app-ramsey-groups}
 
-Recall that a space $X$ has the \emph{Ramsey property} (or $\alpha_{1.5}$-like
-diagonal convergence) at $x$ if for every sequence of sequences converging to
-$x$ (arranged as a matrix), one can extract a convergent sequence hitting
-infinitely many rows in a prescribed combinatorial pattern (specifically, in
-the Nogura--Shakhmatov sense \cite{nogura-shakhmatov-1995}, every $\alpha_{1.5}$
-topological group has the Ramsey property). Recall also the law \law{Al}:
-every $\alpha_2$ space is $\alpha_1$ (\cref{ch:further-laws}).
+A space $X$ has the \emph{Ramsey property} (in the sense of
+Nogura and Shakhmatov \cite{nogura-shakhmatov-1995}) if whenever
+$s(n, m) \to y(n)$ as $m \to \infty$ for each $n$ and $y(n) \to x$ as
+$n \to \infty$, there exists an infinite $I \subseteq \N$ such that every
+neighbourhood $U \ni x$ contains $s(n, m)$ for all sufficiently large
+$n, m \in I$ with $n < m$. Recall also the law \law{Al}: every $\alpha_2$
+space is $\alpha_1$ (\cref{ch:further-laws}).
 
 \begin{theorem}[Independence of the Ramsey property for $\alpha_2$ groups]
 \label{thm:app-ramsey-groups}
@@ -724,13 +728,6 @@ it fails under $\CH$ and holds in the Laver model.
 \end{theorem}
 
 \begin{proof}
-Recall that a space $X$ has the \emph{Ramsey property} (in the sense of
-Nogura and Shakhmatov \cite{nogura-shakhmatov-1995}) if whenever
-$s(n, m) \to y(n)$ as $m \to \infty$ for each $n$ and $y(n) \to x$ as
-$n \to \infty$, there exists an infinite $I \subseteq \N$ such that every
-neighbourhood $U \ni x$ contains $s(n, m)$ for all sufficiently large
-$n, m \in I$ with $n < m$.
-
 \emph{Failure under $\CH$ (construction of a countable, precompact,
 Hausdorff, Boolean $\alpha_2$ group failing the Ramsey property).}
 Let $I = \N \times \N$, $K = (\mathbb{Z}/2)^I$, and $P = K \times
@@ -820,14 +817,14 @@ $A_i$ infinitely).
 \emph{Step~1 ($\alpha_2 \implies \alpha_1$, Dow \cite{dow-1990-laver-alpha}):}
 Let $X$ be an $\alpha_2$ space, $x \in X$, and $(s_n)$ countably infinite
 sets converging to $x$. Put $D = \bigcup_n s_n$ and fix a bijection
-$f : \N \simeq D$. The family $\mathcal{H} = \{B \subseteq X : B \text{
+$f : \N \simeq D$. The family $\mathcal{H} = \{B \subseteq D : B \text{
 infinite and } \exists V \to x \text{ with } (s_n \cap B) \setminus V
 \text{ finite } \forall n\}$ is $\omega$-hitting: given infinite $A_i
-\subseteq X$, let $t_i = A_i \cap s_{n_i}$ if some $A_i \cap s_{n_i}$ is
+\subseteq D$, let $t_i = A_i \cap s_{n_i}$ if some $A_i \cap s_{n_i}$ is
 infinite (and $t_i = s_0$ otherwise), use $\alpha_2$ to pick $V \to x$
 meeting every $t_i$ infinitely, let $D_i = A_i \setminus \bigcup_{n \le i}
 s_n$ in the remaining case (and $\emptyset$ otherwise), and set
-$B = V \cup \bigcup_i D_i$. Pull $\mathcal{H}$ back along $f$ to obtain a
+$B = (V \cap D) \cup \bigcup_i D_i$. Pull $\mathcal{H}$ back along $f$ to obtain a
 hitting subfamily $\{B_\alpha : \alpha \in I\}$ of size $|I| < \frakb$,
 witnessed by $V_\alpha \to x$. Let $b_\alpha(n)$ bound
 $f^{-1}[(s_n \cap B_\alpha) \setminus V_\alpha]$, and pick $g : \N \to \N$
@@ -945,8 +942,8 @@ For the lower bound, pick $x_\alpha \in (\bigcap_{\beta < \alpha} N_\beta)
 \setminus N_\alpha$ for each $\alpha < \omega_1$. Whenever $\alpha <
 \beta$, we have $x_\beta \in N_\alpha$ and $x_\alpha \notin N_\alpha$, so
 $x_\alpha^{-1} x_\beta \notin N_\alpha \supseteq H$. Thus the cosets
-$x_\alpha H$ are pairwise distinct, giving $[G : H] = \aleph_1$. (Whether
-this holds in $\ZFC$ alone remains open.)
+$x_\alpha H$ are pairwise distinct, giving $[G : H] = \aleph_1$. (We do
+not treat the question in $\ZFC$ alone.)
 \end{proof}
 
 \section{Sipacheva's Extremally Disconnected Boolean Group}
@@ -954,15 +951,14 @@ this holds in $\ZFC$ alone remains open.)
 
 A space $X$ is a \emph{Moscow space} if for every open set $U \subseteq X$,
 its closure $\cl{U}$ is a union of $G_\delta$ sets. Every extremally
-disconnected space is trivially a Moscow space, yet Sipacheva
-\cite{sipacheva-2021-ed-group} showed that the square of an extremally
-disconnected Boolean topological group need not be Moscow.
+disconnected space is trivially a Moscow space. From a measurable cardinal
+Sipacheva \cite{sipacheva-2021-ed-group} constructed a nondiscrete extremally
+disconnected Hausdorff topological group; we show that its square is not Moscow.
 
-\begin{theorem}[Sipacheva's non-Moscow square \cite{sipacheva-2021-ed-group}]
+\begin{theorem}[A non-Moscow square of Sipacheva's group]
 \label{thm:app-sipacheva}
-Relative to the existence of a supercompact cardinal (in fact, a normal
-$\kappa$-complete ultrafilter on a well-ordered set), there exists an
-extremally disconnected Boolean Hausdorff topological group $G$ (which is a
+If there is a measurable cardinal (in particular, if there is a supercompact
+cardinal), then there exists an extremally disconnected Boolean Hausdorff topological group $G$ (which is a
 $P$-space) whose square $G \times G$ is not a Moscow space.
 \end{theorem}
 
@@ -1061,6 +1057,6 @@ Moscow, some $G_\delta$-set $S$ would satisfy $(0, 0) \in S \subseteq
 $(0, 0)$, so it contains $(e_j, e_i)$ for some $i < j$. Then $(e_j, e_i)$
 lies in the open set $\{(a, b) : \mathrm{mn}(b) < \mathrm{mn}(a) \land
 a \neq 0\}$, which is disjoint from $V$, contradicting $(e_j, e_i) \in
-\cl{V}$. (Whether a $\ZFC$ example exists, or whether every square of an
-extremally disconnected group can consistently be Moscow, remains open.)
+\cl{V}$. (We do not treat the consistency of the statement that every square
+of an extremally disconnected group is Moscow.)
 \end{proof}

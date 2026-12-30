@@ -40,7 +40,7 @@ independent of $\ZFC$, with no large cardinal hypothesis required.
 
 \begin{proof}
 \emph{Affirmative side.}
-Under $\CH$, we have $2^{\aleph_0} = \aleph_1 < \aleph_2 = 2^{\aleph_1}$
+Under $\CH$, we have $2^{\aleph_0} = \aleph_1 < 2^{\aleph_1}$
 and Parovi\v{c}enko's theorem supplies $2^{\cont}$ autohomeomorphisms of
 $\omega^*$ (only $\cont$ of which are trivial), so both the hypothesis and
 conclusion hold. (The implication also holds vacuously in any model with
@@ -179,8 +179,7 @@ behaviours:
   \item For every fixed free ultrafilter $\mathcal{U}$, there is a family
     of at most $\cont$ free ultrafilters containing a Rudin--Keisler image
     of $\mathcal{U}$ below every free ultrafilter (leaving no incomparable
-    partner outside the family; compare Goto \cite{goto-2000-comparability},
-    Proposition~10.4).
+    partner outside the family; compare Goto \cite{goto-2000-comparability}).
   \item Every free ultrafilter on $\omega$ admits a free finite-to-one image
     of character at most $\aleph_1 < \cont$, answering Hart and van Mill
     \cite{hart-van-mill-1990-open-problems}, Question~24.
@@ -302,7 +301,9 @@ $\ZFC$:
     colouring decided by no uniform ultrafilter.
   \item Under $\PFA$ (consistent relative to a supercompact cardinal), such a
     deciding uniform ultrafilter exists (\cite{todorcevic-1989-partition},
-    Theorem~8.13).
+    Theorem~8.13). Todor\v{c}evi\'c remarks there that no large cardinal is
+    needed for the consistency of this conclusion; the argument given here
+    uses $\PFA$.
 \end{enumerate}
 \end{theorem}
 
@@ -433,10 +434,10 @@ uniform ultrafilter on $\omega_1$ deciding every coherent sequence.
 \section{\texorpdfstring{The Nikodym Cardinal $\mathfrak{ni}$}{The Nikodym Cardinal ni}}
 \label{sec:app-nikodym}
 
-A compact Hausdorff space $K$ has the \emph{Nikodym property} if every
+A totally disconnected compact Hausdorff space $K$ has the \emph{Nikodym property} if every
 pointwise bounded sequence of signed regular Borel measures on the clopen
 algebra of $K$ is uniformly bounded. Let $\mathfrak{ni}$ denote the least
-weight of an infinite compact Hausdorff space with the Nikodym property.
+weight of an infinite totally disconnected compact Hausdorff space with the Nikodym property.
 Sobota \cite{sobota-2019-nikodym} established the fundamental bounds
 $\frakp \le \fraks \le \mathfrak{ni} \le \cont$.
 
@@ -601,7 +602,8 @@ Kat\v{e}tov-uniform (given $X \in \mathcal{I}^+(\mathcal{A})$, pick
 countably many $a_n \in \mathcal{A}$ meeting $X$ infinitely, bound their
 birth stages below $\alpha$, and choose $\alpha$ with $T(\alpha)(0) = X$;
 its map $f \in M$ remains good for $\mathcal{A}$). To prove
-Kat\v{e}tov-maximality \cite{hrusak-garcia-ferreira-2001}, let $f$ witness
+Kat\v{e}tov-maximality (compare
+\cite{arciga-hrusak-martinez-ranero-2013}), let $f$ witness
 $\mathcal{A} \le_K \mathcal{B}$ for MAD $\mathcal{B}$, and put
 $E = \{b \in \mathcal{B} : f[b] \notin \mathcal{I}(\mathcal{A})\}$. Then
 $E$ is finite (else tightness yields $Y \in \mathcal{I}(\mathcal{A})$

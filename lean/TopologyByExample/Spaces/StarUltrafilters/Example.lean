@@ -39,6 +39,7 @@ instance : TopologicalSpace Labels := ⊥
 instance : DiscreteTopology Labels := ⟨rfl⟩
 instance : Uncountable Labels := inferInstanceAs (Uncountable firstScale.Stage)
 
+/-- The one-point compactification of the labels, used as the compact factor. -/
 abbrev Target := OnePoint Labels
 
 theorem mk_target : #Target = ℵ₁ := by
