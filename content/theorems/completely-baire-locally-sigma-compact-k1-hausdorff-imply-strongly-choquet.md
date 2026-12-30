@@ -1,7 +1,7 @@
 ---
-name: 'Completely Baire locally σ-compact k₁-Hausdorff spaces are strongly Choquet'
+name: 'Completely Baire locally σ-compact $k_1$-Hausdorff spaces are strongly Choquet'
 kind: implication
-hypotheses: [completely-baire, locally-sigma-compact, k1-hausdorff]
+hypotheses: [locally-sigma-compact, k1-hausdorff, completely-baire]
 conclusion: strongly-choquet
 status: lean
 lean: TopologyByExample.BranchHedgehog.Choquet.of_k1

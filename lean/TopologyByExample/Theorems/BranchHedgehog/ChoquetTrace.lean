@@ -27,17 +27,23 @@ namespace TopologyByExample.BranchHedgehog
 
 namespace Choquet
 
+/-- A marked point together with a set, played as a neighbourhood of the point. -/
 abbrev Mark (X : Type*) := X × Set X
+/-- A reply depending on the turn, the earlier moves and the current move. -/
 abbrev Strategy (X : Type*) := (n : ℕ) → (Fin n → Mark X) → Mark X → Set X
 
 variable {X : Type*} [TopologicalSpace X]
 
+/-- Each reply to a neighbourhood of the marked point is a smaller neighbourhood of it. -/
 def Legal (V : Strategy X) : Prop :=
   ∀ n t p, p.2 ∈ 𝓝 p.1 → V n t p ∈ 𝓝 p.1 ∧ V n t p ⊆ p.2
 
+/-- Each move after the first lies inside the reply to the move before it. -/
 def Follows (V : Strategy X) (p : ℕ → Mark X) : Prop :=
   ∀ n, (p (n + 1)).2 ⊆ V n (past p n) (p n)
 
+/-- A strategy on the ambient space that wins every play whose marks stay in a given
+nonempty strongly Choquet subspace. -/
 theorem track {S : Set X} (hs : StronglyChoquetSpace S) (hne : S.Nonempty) :
     ∃ V : Strategy X, Legal V ∧
       ∀ p : ℕ → Mark X, (∀ n, (p n).2 ∈ 𝓝 (p n).1) → Follows V p →

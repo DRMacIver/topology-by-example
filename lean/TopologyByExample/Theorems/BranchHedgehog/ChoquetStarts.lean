@@ -34,6 +34,7 @@ def simultaneous : Strategy X
   | 0, t, p => V p.1 0 t p
   | n + 1, t, p => V (t 0).1 (n + 1) t p ∩ simultaneous n (t ∘ Fin.succ) p
 
+/-- Playing legal strategies simultaneously is legal. -/
 theorem legal (h : ∀ x, Legal (V x)) : Legal (simultaneous V) := by
   intro n
   induction n with
@@ -43,6 +44,7 @@ theorem legal (h : ∀ x, Legal (V x)) : Legal (simultaneous V) := by
     exact ⟨inter_mem (h _ _ t p hp).1 (ih _ p hp).1, inter_subset_left.trans (h _ _ t p hp).2⟩
 
 omit [TopologicalSpace X] in
+/-- The simultaneous reply lies inside the reply of the game started at turn `i`. -/
 theorem start (i : ℕ) (p : ℕ → Mark X) (n : ℕ) :
     simultaneous V (n + i) (past p (n + i)) (p (n + i)) ⊆
       V (p i).1 n (past (fun k ↦ p (k + i)) n) (p (n + i)) := by
@@ -55,6 +57,7 @@ theorem start (i : ℕ) (p : ℕ → Mark X) (n : ℕ) :
     exact inter_subset_right.trans (ih (fun k ↦ p (k + 1)))
 
 omit [TopologicalSpace X] in
+/-- A play following the simultaneous strategy follows the game started at turn `i`. -/
 theorem tail {p : ℕ → Mark X} (h : Follows (simultaneous V) p) (i : ℕ) :
     Follows (V (p i).1) (fun n ↦ p (n + i)) := by
   intro n

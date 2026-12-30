@@ -1791,6 +1791,12 @@ The modules of `Theorems/BranchHedgehog/` hold the general results.
   Fréchet–Urysohn property and α₃.
 * `Selection` chooses approximations in a monotonically normal space, and
   `Actions` finds contractible neighbourhoods from an action of the unit interval.
+* `ChoquetTrace` lifts strong Choquet strategies from subspaces, `ChoquetStarts`
+  runs a new game from each turn, and `ChoquetGlue` combines them when every nonempty
+  closed set has a nonempty relatively open part in a strongly Choquet subspace.
+  `ChoquetPieces` applies this to fibres over scattered spaces and to an open set and
+  its complement, `ChoquetBaire` to countable closed covers in completely Baire
+  spaces, and `ChoquetLocal` to locally σ-compact spaces.
 
 ### Marked sums along an ultrafilter
 

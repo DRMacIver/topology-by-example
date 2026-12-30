@@ -28,6 +28,7 @@ namespace Choquet
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- A space with strongly Choquet fibres over a scattered space is strongly Choquet. -/
 theorem fibres [ScatteredSpace Y] {f : X → Y} (hf : Continuous f)
     (hs : ∀ y ∈ range f, StronglyChoquetSpace (f ⁻¹' {y})) :
     StronglyChoquetSpace X := by
@@ -38,6 +39,7 @@ theorem fibres [ScatteredSpace Y] {f : X → Y} (hf : Continuous f)
   exact ⟨_, isOpen_interior.preimage hf, ⟨x, mem_interior_iff_mem_nhds.mpr hv, hx⟩,
     _, hs _ (mem_range_self x), fun a h ↦ ht ⟨interior_subset h.1, a, h.2, rfl⟩⟩
 
+/-- A space is strongly Choquet if an open set and its complement are. -/
 theorem open_part {U : Set X} (hu : IsOpen U)
     (ho : StronglyChoquetSpace U) (hc : StronglyChoquetSpace (Uᶜ : Set X)) :
     StronglyChoquetSpace X := by

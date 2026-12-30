@@ -7767,6 +7767,12 @@ public import TopologyByExample.Theorems.BranchHedgehog.Actions
 public import TopologyByExample.Theorems.BranchHedgehog.Amalgamation
 public import TopologyByExample.Theorems.BranchHedgehog.Bisequential
 public import TopologyByExample.Theorems.BranchHedgehog.Choices
+public import TopologyByExample.Theorems.BranchHedgehog.ChoquetBaire
+public import TopologyByExample.Theorems.BranchHedgehog.ChoquetGlue
+public import TopologyByExample.Theorems.BranchHedgehog.ChoquetLocal
+public import TopologyByExample.Theorems.BranchHedgehog.ChoquetPieces
+public import TopologyByExample.Theorems.BranchHedgehog.ChoquetStarts
+public import TopologyByExample.Theorems.BranchHedgehog.ChoquetTrace
 public import TopologyByExample.Theorems.BranchHedgehog.Criterion
 public import TopologyByExample.Theorems.BranchHedgehog.Selection
 public import TopologyByExample.Theorems.BranchHedgehog.Strong

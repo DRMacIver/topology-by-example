@@ -31,6 +31,8 @@ namespace Choquet
 
 variable {X : Type*} [TopologicalSpace X]
 
+/-- A space is strongly Choquet if every nonempty closed set has a nonempty relatively
+open part inside a strongly Choquet subspace. -/
 theorem glue (h : ScatteredBy (fun S : Set X ↦ StronglyChoquetSpace S)) :
     StronglyChoquetSpace X := by
   obtain ⟨r, hr⟩ := scatteredBy_iff_rank.mp h

@@ -1,5 +1,5 @@
 ---
-name: 'The strong Choquet game on an open set and its complement'
+name: 'A space is strongly Choquet if an open set and its complement are strongly Choquet'
 kind: general
 concerns:
   properties: [strongly-choquet]
@@ -8,9 +8,9 @@ lean: TopologyByExample.BranchHedgehog.Choquet.open_part
 ---
 ## Statement
 
-Suppose $U$ is open in $X$ and both $U$ and $X\setminus U$
-are [strongly Choquet](../properties/strongly-choquet.md)
-as subspaces. Then $X$ is strongly Choquet.
+Let $U$ be an open subset of a space $X$. If $U$ and $X\setminus U$
+are both [strongly Choquet](../properties/strongly-choquet.md) as
+subspaces, then $X$ is strongly Choquet.
 
 ## Proof
 

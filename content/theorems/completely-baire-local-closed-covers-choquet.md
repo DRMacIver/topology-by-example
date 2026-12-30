@@ -1,5 +1,5 @@
 ---
-name: 'Local countable closed covers by strongly Choquet spaces'
+name: 'Completely Baire spaces with local countable closed covers by strongly Choquet subspaces are strongly Choquet'
 kind: general
 concerns:
   properties: [strongly-choquet, completely-baire]
@@ -8,11 +8,11 @@ lean: TopologyByExample.BranchHedgehog.Choquet.closed_cover
 ---
 ## Statement
 
-Let $X$ be [completely Baire](../properties/completely-baire.md).
-Suppose each point has a neighbourhood covered by countably many
-closed subsets of $X$ which are
-[strongly Choquet](../properties/strongly-choquet.md)
-as subspaces. Then $X$ is strongly Choquet.
+Let $X$ be a [completely Baire](../properties/completely-baire.md)
+space. Suppose that each point has a neighbourhood contained in the union
+of countably many closed subsets of $X$
+that are [strongly Choquet](../properties/strongly-choquet.md) as
+subspaces. Then $X$ is strongly Choquet.
 
 ## Proof
 

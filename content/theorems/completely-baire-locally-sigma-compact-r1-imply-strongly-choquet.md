@@ -1,7 +1,7 @@
 ---
 name: 'Completely Baire locally σ-compact R₁ spaces are strongly Choquet'
 kind: implication
-hypotheses: [completely-baire, locally-sigma-compact, r1]
+hypotheses: [locally-sigma-compact, r1, completely-baire]
 conclusion: strongly-choquet
 status: lean
 lean: TopologyByExample.BranchHedgehog.Choquet.of_r1

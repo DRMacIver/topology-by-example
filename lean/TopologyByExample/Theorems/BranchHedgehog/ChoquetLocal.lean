@@ -33,6 +33,7 @@ open CompactTests
 
 variable {X : Type*} [TopologicalSpace X] [h : LocallySigmaCompactSpace X]
 
+/-- Completely Baire locally σ-compact R₁ spaces are strongly Choquet. -/
 theorem of_r1 [R1Space X] (hb : CompletelyBaire X) : StronglyChoquetSpace X := by
   apply closed_cover hb (ι := ℕ)
   intro x
@@ -43,6 +44,7 @@ theorem of_r1 [R1Space X] (hb : CompletelyBaire X) : StronglyChoquetSpace X := b
   have := isCompact_iff_compactSpace.mp (hk n).closure
   exact StronglyChoquetSpace.weak
 
+/-- Completely Baire locally σ-compact k₁-Hausdorff spaces are strongly Choquet. -/
 theorem of_k1 [hk1 : KOneHausdorff X] (hb : CompletelyBaire X) : StronglyChoquetSpace X := by
   apply closed_cover hb (ι := ℕ)
   intro x

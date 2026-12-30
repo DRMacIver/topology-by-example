@@ -1,5 +1,5 @@
 ---
-name: 'Strong Choquet fibres over a scattered space'
+name: 'A space with strongly Choquet fibres over a scattered space is strongly Choquet'
 kind: general
 concerns:
   properties: [strongly-choquet, scattered]
@@ -8,10 +8,10 @@ lean: TopologyByExample.BranchHedgehog.Choquet.fibres
 ---
 ## Statement
 
-Let $f:X\to Y$ be continuous with $Y$
-[scattered](../properties/scattered.md). If each nonempty
-fibre of $f$ is [strongly Choquet](../properties/strongly-choquet.md),
-then $X$ is strongly Choquet.
+Let $f:X\to Y$ be a continuous map to a
+[scattered](../properties/scattered.md) space $Y$. If each nonempty
+fibre of $f$ is [strongly Choquet](../properties/strongly-choquet.md)
+as a subspace of $X$, then $X$ is strongly Choquet.
 
 ## Proof
 

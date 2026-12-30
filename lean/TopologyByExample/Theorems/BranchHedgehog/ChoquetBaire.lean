@@ -31,6 +31,8 @@ namespace Choquet
 
 variable {X : Type*} [TopologicalSpace X]
 
+/-- A completely Baire space with local countable covers by closed strongly Choquet
+subspaces is strongly Choquet. -/
 theorem closed_cover (hb : CompletelyBaire X) {ι : Type*} [Countable ι]
     (h : ∀ x : X, ∃ S : ι → Set X, (⋃ i, S i) ∈ 𝓝 x ∧
       ∀ i, IsClosed (S i) ∧ StronglyChoquetSpace (S i)) : StronglyChoquetSpace X := by
