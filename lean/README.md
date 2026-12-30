@@ -5259,6 +5259,14 @@ cardinality continuum fails both realcompactness and Dieudonné completeness.
 `Theorems/AlphaFrechet` reduces every universal implication in the five-level
 α hierarchy to countable Hausdorff Fréchet–Urysohn spaces.
 
+`Theorems/AlphaSymmetricTest` gives a corresponding test on sober
+symmetrizable Fréchet–Urysohn spaces with a countable network.
+`Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
+premises other than α₁.₅. In the latter construction α₁.₅ is equivalent
+to α₁ on the original convergent sets. `Spaces/AlphaSymmetricExample`
+and `Spaces/AlphaSymmetricOriginsExample` realise α₄ without α₃ in
+the two classes using a labelled maximal almost disjoint family.
+
 `Theorems/PairAlphaCopies` proves that countably many indistinguishable
 copies preserve α₂ and that α₁.₅ on the product gives α₁ on the original
 space. Thus the two universal implications from α₂ to the two stronger

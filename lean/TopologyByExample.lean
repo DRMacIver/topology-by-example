@@ -6749,6 +6749,14 @@ public import TopologyByExample.Spaces.PairAlphaGapExample
 public import TopologyByExample.Spaces.PairAlphaGapFilter
 public import TopologyByExample.Spaces.CompactSelectionExample
 public import TopologyByExample.Spaces.PairAlphaSlice
+public import TopologyByExample.Spaces.AlphaSymmetricExample
+public import TopologyByExample.Spaces.AlphaSymmetricOriginsExample
+public import TopologyByExample.Theorems.AlphaSymmetric
+public import TopologyByExample.Theorems.AlphaSymmetricOrigins
+public import TopologyByExample.Theorems.AlphaSymmetricOriginsCompact
+public import TopologyByExample.Theorems.AlphaSymmetricOriginsTest
+public import TopologyByExample.Theorems.AlphaSymmetricSeparation
+public import TopologyByExample.Theorems.AlphaSymmetricTest
 public import TopologyByExample.Spaces.PairAlphaTree
 public import TopologyByExample.Spaces.PairProximalTree
 public import TopologyByExample.Spaces.PairedMoore
