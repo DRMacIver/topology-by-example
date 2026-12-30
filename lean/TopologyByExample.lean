@@ -6653,6 +6653,10 @@ public import TopologyByExample.Spaces.OscillatingIsolated
 public import TopologyByExample.Spaces.OscillatingLindelof
 public import TopologyByExample.Spaces.OscillatingPairs
 public import TopologyByExample.Spaces.OscillatingProfile
+public import TopologyByExample.Spaces.CrowdedSplitRows
+public import TopologyByExample.Spaces.SplitExtension
+public import TopologyByExample.Spaces.SplitProjection
+public import TopologyByExample.Spaces.SplitRows
 public import TopologyByExample.Spaces.ParabolicSheets
 public import TopologyByExample.Spaces.ParacompactCantorChains
 public import TopologyByExample.Spaces.ParityGroup

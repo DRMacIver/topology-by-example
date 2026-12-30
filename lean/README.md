@@ -5091,6 +5091,9 @@ and not Hausdorff.
 `Spaces/OscillatingPairs` gives two rows above each countable ordinal.
 `OscillatingLindelof`, `OscillatingCategory`, `OscillatingIsolated` and
 `OscillatingDiagonal` treat the topology and countable images on subspaces.
+`Spaces/SplitRows` and `SplitProjection` separate the two sides. `SplitExtension`
+adds isolated points and `CrowdedSplitRows` takes a countable group factor.
+The square in each case has an uncountable closed discrete subspace.
 `Spaces/ArensFortExtension` and `ArensFortInheritance` construct a closed
 embedding with a countable dense set of isolated points in the complement.
 `OscillatingExtension` and `OscillatingProfile` apply this to the rows.
