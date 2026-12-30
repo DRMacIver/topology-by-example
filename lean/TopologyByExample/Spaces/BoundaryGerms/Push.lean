@@ -28,6 +28,7 @@ namespace TopologyByExample.BoundaryGerms
 
 open scoped unitInterval
 
+/-- Raise the height of a point of the square to at least the time parameter. -/
 def push (z : I × Base) : Base := (z.2.1, max z.2.2 z.1)
 
 theorem continuous_push : Continuous push := by unfold push; fun_prop

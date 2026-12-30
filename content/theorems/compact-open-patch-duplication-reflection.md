@@ -1,5 +1,5 @@
 ---
-name: 'The Hausdorff reflection of a space with duplicated patches'
+name: 'The projection from a space with duplicated points is its Hausdorff reflection if the points without a duplicate are dense'
 kind: general
 concerns:
   properties: [t2, closed-retracts]
@@ -8,11 +8,12 @@ lean: TopologyByExample.BoundaryGerms.Attachment.factor
 ---
 ## Statement
 
-Consider [duplication in compact open patches](compact-open-patch-duplication.md).
-If $M\setminus i[P]$ is dense in $M$, the projection $\pi:X\to M$
-is the Hausdorff reflection. Every continuous map $f:X\to Z$
-to a [Hausdorff](../properties/t2.md) space has a unique
-continuous factorisation $f=g\circ\pi$.
+Let $X$, $\pi:X\to M$, $i:P\to M$ and the copies $o[M]$, $e[P]$ be as in
+[duplication in compact open patches](compact-open-patch-duplication.md). Suppose that
+$M\setminus i[P]$ is dense in $M$. Then $\pi$ is the Hausdorff reflection of
+$X$: for every continuous map $f$ from $X$ to a
+[Hausdorff](../properties/t2.md) space $Z$ there is exactly one continuous map
+$g:M\to Z$ with $f=g\circ\pi$.
 
 ## Proof
 

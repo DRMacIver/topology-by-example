@@ -1652,6 +1652,24 @@ countable compact set at each point open.
 * `Layer` defines the topology. `Capture` and `Accumulation` find continuum many
   accumulation points of a countable subset of any uncountable set, and
   `LayerProfile` collects the remaining properties.
+* `Square` duplicates the points of a Cantor set on the edge of a square, and
+  `SquareProfile` imports the modules on its properties. `Push` proves that it
+  is contractible, `Exchange` finds a self-map without a fixed point, and
+  `Size` treats extent and spread.
+
+### Duplication in compact open patches
+
+The modules of `Theorems/BoundaryGerms/` add a second copy of some points of a
+Hausdorff space, along a continuous injection from a space covered by compact
+open sets.
+
+* `Attachment` defines the set and its charts. `Charts` gives the topology and
+  shows that the projection is a local homeomorphism, and `Closed` shows that
+  the extra points form a closed copy of the source.
+* `Extent` and `Spread` treat countable extent and countable spread, `Models`
+  local Euclidean models and `Reflection` the Hausdorff reflection.
+* `Homotopy` and `Avoid` lift deformations that avoid the duplicated points.
+  `Swap` lifts a self-map so that it exchanges two copies of a fixed point.
 
 ### Marked sums along an ultrafilter
 

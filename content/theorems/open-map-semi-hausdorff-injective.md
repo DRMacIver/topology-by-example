@@ -1,5 +1,5 @@
 ---
-name: 'Injectivity of open maps from semi-Hausdorff spaces'
+name: 'Continuous open maps from semi-Hausdorff spaces with at most one point in each fibre over a dense set are injective'
 kind: general
 concerns:
   properties: [semi-hausdorff]

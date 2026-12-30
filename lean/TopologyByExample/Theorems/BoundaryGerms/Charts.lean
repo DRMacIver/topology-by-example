@@ -30,6 +30,7 @@ namespace Attachment
 
 variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M] (D : Attachment P M)
 
+/-- A set is open if its inverse image under every chart is open. -/
 instance topology : TopologicalSpace D.Space :=
   ⨆ K, coinduced (D.chart K) inferInstance
 

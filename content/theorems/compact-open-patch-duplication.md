@@ -1,5 +1,5 @@
 ---
-name: 'Duplicating points in compact open patches'
+name: 'Duplicating points in compact open patches gives a local homeomorphism with fibres of at most two points'
 kind: general
 concerns:
   properties: [t2, locally-hausdorff]

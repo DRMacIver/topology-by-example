@@ -1,11 +1,12 @@
 ---
-name: A dense compact copy of the square
+name: 'The ordinary copy of the square is compact and dense'
 status: lean
 lean: TopologyByExample.BoundaryGerms.dense_compact
 ---
 ## Statement
 
-The ordinary square is a compact dense subspace.
+In [the space](../index.md), the ordinary copy $o[M]$ of the square is compact
+and dense.
 
 ## Proof
 

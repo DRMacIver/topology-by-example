@@ -4217,6 +4217,7 @@ public import TopologyByExample.Spaces.BoundaryGerms.Exchange
 public import TopologyByExample.Spaces.BoundaryGerms.Push
 public import TopologyByExample.Spaces.BoundaryGerms.Size
 public import TopologyByExample.Spaces.BoundaryGerms.Square
+public import TopologyByExample.Spaces.BoundaryGerms.SquareProfile
 public import TopologyByExample.Spaces.BoundaryGerms.Surface
 public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.ChainRationalCuts
@@ -8528,6 +8529,12 @@ public import TopologyByExample.Theorems.ErdosInfinityBranches
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
 public import TopologyByExample.Theorems.BoundaryGerms.Corners
+public import TopologyByExample.Theorems.BoundaryGerms.Avoid
+public import TopologyByExample.Theorems.BoundaryGerms.Extent
+public import TopologyByExample.Theorems.BoundaryGerms.Models
+public import TopologyByExample.Theorems.BoundaryGerms.Reflection
+public import TopologyByExample.Theorems.BoundaryGerms.Spread
+public import TopologyByExample.Theorems.BoundaryGerms.Swap
 public import TopologyByExample.Theorems.EuclideanRecognition
 public import TopologyByExample.Theorems.EuclideanRecognitionBaire
 public import TopologyByExample.Theorems.EuclideanRecognitionCover

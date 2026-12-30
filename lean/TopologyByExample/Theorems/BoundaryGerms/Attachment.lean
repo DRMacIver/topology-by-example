@@ -27,9 +27,13 @@ namespace TopologyByExample.BoundaryGerms
 
 /-- A map describing where to put the additional points. -/
 structure Attachment (P M : Type*) [TopologicalSpace P] [TopologicalSpace M] where
+  /-- The point of the base over which an additional point lies. -/
   place : P → M
+  /-- Different additional points lie over different points. -/
   injection : Injective place
+  /-- The placement is continuous. -/
   continuous : Continuous place
+  /-- The compact open sets cover the additional points. -/
   cover : ∀ x : P, ∃ U, IsOpen U ∧ IsCompact U ∧ x ∈ U
 
 /-- The compact open patches, including the empty patch. -/
@@ -42,10 +46,13 @@ variable {P M : Type*} [TopologicalSpace P] [TopologicalSpace M] (D : Attachment
 /-- The underlying set with one extra point for each member of the source. -/
 def Space (_D : Attachment P M) := M ⊕ P
 
+/-- The ordinary copy of a point of the base. -/
 def old (m : M) : D.Space := Sum.inl m
 
+/-- An additional point. -/
 def extra (x : P) : D.Space := Sum.inr x
 
+/-- Send each point to the point of the base that it lies over. -/
 def project : D.Space → M := Sum.elim id D.place
 
 theorem different (m : M) (x : P) : D.old m ≠ D.extra x := Sum.inl_ne_inr

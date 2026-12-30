@@ -1,5 +1,5 @@
 ---
-name: Square with duplicated Cantor germs
+name: Square with a duplicated Cantor set
 aliases: []
 construction: base
 conditions:
@@ -7,14 +7,15 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BoundaryGerms.Square
-  module: TopologyByExample.Spaces.BoundaryGerms.Square
+  module: TopologyByExample.Spaces.BoundaryGerms.SquareProfile
 forms:
-  subject: the square with duplicated Cantor germs
+  subject: the square with a duplicated Cantor set
 ---
 ## Definition
 
 Let $M=[0,1]^2$ and put the middle-thirds Cantor set $C$ on the
-lower edge. Give $C$ the finer topology of the
+lower edge. Identify $C$ with $\{0,1\}^{\mathbb N}$ by the usual
+homeomorphism and give it the finer topology of the
 [Cantor set with countable compact patches](../cantor-germ-remainder/index.md)
 and call this space $P$. Its inclusion $i:P\to M$ is a continuous
 injection.

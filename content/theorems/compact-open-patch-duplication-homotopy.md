@@ -1,5 +1,5 @@
 ---
-name: 'An instantaneous deformation gives a homotopy equivalence after duplication'
+name: 'The projection from a space with duplicated points is a homotopy equivalence if a deformation of the base instantly avoids those points'
 kind: general
 concerns:
   properties: [contractible]
@@ -8,11 +8,10 @@ lean: TopologyByExample.BoundaryGerms.Attachment.equivalence
 ---
 ## Statement
 
-For [duplication in compact open patches](compact-open-patch-duplication.md),
-suppose $H:[0,1]\times M\to M$ is a homotopy with $H_0=\mathrm{id}$
-such that $H_t[M]$ misses $i[P]$ for every $t>0$. Then
-$\pi:X\to M$ is a homotopy equivalence. In particular $X$ is
-[contractible](../properties/contractible.md) whenever $M$ is.
+Let $X$, $\pi:X\to M$, $i:P\to M$ and the copies $o[M]$, $e[P]$ be as in
+[duplication in compact open patches](compact-open-patch-duplication.md). Suppose that
+$H:[0,1]\times M\to M$ is continuous, that $H_0=\mathrm{id}$ and that
+$H_t[M]$ misses $i[P]$ for every $t>0$. Then $\pi$ is a homotopy equivalence.
 
 ## Proof
 
@@ -28,3 +27,6 @@ at all times, since positive times avoid all duplicated points.
 This proves continuity even at time zero on each open set
 $[0,1]\times s_K[M]$. These sets cover, so $G$ is a homotopy
 from the identity to $g\circ\pi$. $\blacksquare$
+
+In particular $X$ is [contractible](../properties/contractible.md) whenever
+$M$ is.

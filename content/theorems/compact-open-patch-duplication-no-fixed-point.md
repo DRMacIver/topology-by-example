@@ -1,5 +1,5 @@
 ---
-name: 'Lifting a self-map to swap the copies of a unique fixed point'
+name: 'A space with duplicated points fails the fixed-point property if a self-map of the base has a unique fixed point that is duplicated and maps no other point to a duplicated point'
 kind: general
 concerns:
   properties: [fixed-point-property]
@@ -8,10 +8,11 @@ lean: TopologyByExample.BoundaryGerms.Attachment.no_fixed_point_property
 ---
 ## Statement
 
-In [duplication in compact open patches](compact-open-patch-duplication.md),
-suppose a continuous self-map $f$ of $M$ has a unique fixed
-point $a=i(p)$ and $f[M\setminus\{a\}]$ misses $i[P]$. Then
-$X$ fails the [fixed-point property](../properties/fixed-point-property.md).
+Let $X$, $\pi:X\to M$, $i:P\to M$ and the copies $o[M]$, $e[P]$ be as in
+[duplication in compact open patches](compact-open-patch-duplication.md). Suppose that a continuous map
+$f:M\to M$ has exactly one fixed point $a$, that $a=i(p)$ for some $p\in P$,
+and that $f[M\setminus\{a\}]$ misses $i[P]$. Then $X$ does not have the
+[fixed-point property](../properties/fixed-point-property.md).
 
 ## Proof
 

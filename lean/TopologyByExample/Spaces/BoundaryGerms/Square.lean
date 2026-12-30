@@ -53,6 +53,7 @@ def square : Attachment chosen.Layer Base where
     let ⟨U, hx, ho, hc, _⟩ := chosen.small_patch p
     ⟨U, ho, hc, hx⟩
 
+/-- The square with the points of the Cantor set on its lower edge duplicated. -/
 abbrev Square := square.Space
 
 instance : Nontrivial Square :=

@@ -1,12 +1,14 @@
 ---
-name: Hausdorff reflection onto the closed square
+name: 'The projection to the square is the Hausdorff reflection'
 status: lean
 lean: TopologyByExample.BoundaryGerms.reflection
 ---
 ## Statement
 
-Every continuous map from the enlarged square to a Hausdorff
-space factors uniquely through $\pi$ by a continuous map.
+Let $X$ be [the space](../index.md) and $\pi:X\to M$ its projection to the
+square. For every continuous map $f$ from $X$ to a
+[Hausdorff](../../../properties/t2.md) space $Z$ there is exactly one
+continuous map $g:M\to Z$ with $f=g\circ\pi$.
 
 ## Proof
 

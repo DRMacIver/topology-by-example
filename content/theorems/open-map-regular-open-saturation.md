@@ -1,5 +1,5 @@
 ---
-name: 'Regular open sets are saturated for open maps with small fibres on a dense set'
+name: 'Regular open sets are saturated for continuous open maps with at most one point in each fibre over a dense set'
 kind: general
 concerns:
   properties: [semiregular, semi-hausdorff]
@@ -8,10 +8,10 @@ lean: TopologyByExample.BoundaryGerms.saturated
 ---
 ## Statement
 
-Suppose $f:X\to Y$ is continuous and open, and some dense
-$A\subseteq Y$ has $|f^{-1}(y)|\le 1$ for every $y\in A$.
-Every [regular open](../properties/semiregular.md) set $U$
-in $X$ is saturated, meaning $f^{-1}(f[U])=U$.
+Let $f:X\to Y$ be continuous and open, and let $A\subseteq Y$ be a dense set
+with $|f^{-1}(y)|\le 1$ for every $y\in A$. Then every
+[regular open](../glossary/regular-open-set.md) set $U$ in $X$ is saturated,
+that is, $f^{-1}(f[U])=U$.
 
 ## Proof
 

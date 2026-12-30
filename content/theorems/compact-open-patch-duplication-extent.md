@@ -1,5 +1,5 @@
 ---
-name: 'Countable extent under duplication in compact open patches'
+name: 'A space with points duplicated in compact open patches has countable extent exactly when the base and the space of extra points do'
 kind: general
 concerns:
   properties: [countable-extent]
@@ -8,10 +8,10 @@ lean: TopologyByExample.BoundaryGerms.Attachment.countable_extent
 ---
 ## Statement
 
-The space $X$ formed by
-[duplication in compact open patches](compact-open-patch-duplication.md)
-has [countable extent](../properties/countable-extent.md) if and
-only if both $M$ and $P$ do.
+Let $X$, $\pi:X\to M$, $i:P\to M$ and the copies $o[M]$, $e[P]$ be as in
+[duplication in compact open patches](compact-open-patch-duplication.md). Then $X$ has
+[countable extent](../properties/countable-extent.md) if and only if both $M$
+and $P$ do.
 
 ## Proof
 
