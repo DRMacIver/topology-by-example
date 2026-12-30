@@ -4934,6 +4934,14 @@ public import TopologyByExample.Spaces.CantorCubeFaceSequences
 public import TopologyByExample.Spaces.CantorDoubledFinitePoints
 public import TopologyByExample.Spaces.CantorPlusCofinitePoint
 public import TopologyByExample.Spaces.CantorSet
+public import TopologyByExample.Spaces.UltrafilterRows.Assignment
+public import TopologyByExample.Spaces.UltrafilterRows.Cantor
+public import TopologyByExample.Spaces.UltrafilterRows.Demands
+public import TopologyByExample.Spaces.UltrafilterRows.EarlierCodes
+public import TopologyByExample.Spaces.UltrafilterRows.Independence
+public import TopologyByExample.Spaces.UltrafilterRows.Profile
+public import TopologyByExample.Spaces.UltrafilterRows.Ranks
+public import TopologyByExample.Spaces.UltrafilterRows.Selection
 public import TopologyByExample.Spaces.CantorSetPerfect
 public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
