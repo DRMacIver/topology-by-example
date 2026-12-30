@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1691
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / Gemini / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1691.disproved1691
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1691.consistent
+points: 30
+notes: >-
+  In a Cohen extension with non(ℳ) = ℵ₁ and cov(ℳ) > ℵ₃, the product σ-algebra on ℵ₃ blocks of
+  binary arrays cannot be a quotient of a complete Boolean algebra. By the obstruction of Dow
+  and Vermeer its Stone space is compact and basically disconnected and cannot embed in any
+  Hausdorff extremally disconnected space. This establishes negative consistency only.
