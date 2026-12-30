@@ -1,5 +1,5 @@
 ---
-name: Normality transfers to ultrafilters on binary prefixes
+name: Normality of a Cantor tree space gives codes for all sets of tips in its ultrafilter extension
 kind: general
 concerns: {properties: [normal, completely-normal, ultranormal]}
 status: lean

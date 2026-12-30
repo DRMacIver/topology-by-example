@@ -6,5 +6,5 @@ lean_proof: TopologyByExample.TipExtension.extent required_pos_martins_2d_axiom_
 ---
 ## Proof
 
-All subsets of the tips are closed, so the uncountable set of tips
+[Every set of tips is closed](../../theorems/ultrafilter-tips.md), so the uncountable set of tips
 has no accumulation point. $\blacksquare$

@@ -1,5 +1,5 @@
 ---
-name: 'Choosing distinct labels with a second label in reserve'
+name: 'Continuum many large relations admit choices with distinct labels, each reserving a second label'
 kind: general
 concerns:
   properties: [rigid, has-dispersion-point]
@@ -19,8 +19,11 @@ Equality within a single choice is allowed.
 ## Proof
 
 Well-order $J$ in its initial ordinal and proceed by recursion.
-At each step the labels chosen or reserved earlier form the union
+At each step fewer than $\mathfrak c$ choices have been made, so the
+labels chosen or reserved earlier form the union
 of two sets of cardinality less than $\mathfrak c$.
 This union still has cardinality less than $\mathfrak c$, so
-a choice outside it is possible. This works for singular
+there is $(a_i,b_i)\in R_i$ with both $p(a_i)$ and $b_i$ outside it.
+For $j$ earlier than $i$ the sets $\{p(a_i),b_i\}$ and $\{p(a_j),b_j\}$
+are therefore disjoint, which gives both conclusions. This works for singular
 $\mathfrak c$ as well. $\blacksquare$

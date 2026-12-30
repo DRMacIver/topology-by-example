@@ -1,5 +1,5 @@
 ---
-name: Simultaneous selection and complete normality on a Cantor tree
+name: Ultrafilters with singleton selections on a normal Cantor tree give complete normality and countable strong fan tightness
 kind: general
 concerns: {properties: [countable-strong-fan-tightness, completely-normal, extremally-disconnected]}
 status: lean
@@ -7,14 +7,16 @@ lean: TopologyByExample.TipExtension.branching
 ---
 ## Statement
 
-In the [extension by ultrafilters on binary prefixes](ultrafilter-prefix-codes.md),
-suppose the ordinary Cantor-tree space is normal and $F$
-has the singleton selection property. For every sequence
-$A_n\in F$ this means we can choose $x_n\in A_n$ with
+Let $Q\subseteq 2^\omega$ be such that the ordinary
+[Cantor-tree space](cantor-tree-tip-codes.md) on $Q$ is
+[normal](../properties/normal.md). Let $F$ be a free ultrafilter on
+$\mathbb N$ with the singleton selection property: for every sequence
+$(A_n)$ of members of $F$ there are $x_n\in A_n$ with
 $\{x_n:n\in\mathbb N\}\in F$.
 
-The extension is [completely normal](../properties/completely-normal.md),
-[extremally disconnected](../properties/extremally-disconnected.md)
+Then the [extension by the images of $F$ on binary prefixes](ultrafilter-prefix-codes.md)
+is [completely normal](../properties/completely-normal.md) and
+[extremally disconnected](../properties/extremally-disconnected.md),
 and has [countable strong fan tightness](../properties/countable-strong-fan-tightness.md).
 
 ## Proof
@@ -25,5 +27,7 @@ The [codes](ultrafilter-prefix-codes.md) give
 holds for any ultrafilters. Singleton selection passes to each
 image ultrafilter $U_q$ by pulling the given sets back to lengths,
 making the selections there and mapping them forward again.
-Thus the [strong fan test](ultrafilter-tips-strong-fan.md)
-holds at every tip. $\blacksquare$
+A free ultrafilter with singleton selections is a
+[rapid P-point](single-ultrafilter-strong-fan-tightness.md), so the
+[criterion for strong fan tightness](ultrafilter-tips-strong-fan.md)
+applies. $\blacksquare$

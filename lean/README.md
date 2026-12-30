@@ -6100,12 +6100,18 @@ products and an extension by ordered pairs.
   selections (`Rapid`). `Local` and `Classification` show that these extensions
   are the neighbourhoods of nonisolated points in extremally disconnected
   Hausdorff spaces satisfying the same selection rules.
+- In `Theorems/SequenceApex`, `Projection` bounds below the projections of open
+  parts of a dense Gδ set in a product, and `Choice` meets continuum many
+  requirements with distinct labels while reserving a second label each time.
 - `Theorems/TipExtension` adjoins a family of ultrafilter limits to the integers
   (`Basic`). `Compact`, `Normal` and `Covers` treat countably compact sets,
   normality and para-Lindelöfness. `Obstruction` obtains a rapid P-point from
   a nondiscrete F-space of countable strong fan tightness. `Selection` proves
   extremal disconnectedness and characterises both fan selection rules by the
-  P-point and rapid P-point conditions at each tip.
+  P-point and rapid P-point conditions at each tip. `Prefixes` copies one
+  ultrafilter along the branches of a normal Cantor tree, and
+  `Spaces/TipExtension/Example` does this on a Q-set of size ℵ₁, assuming
+  Martin's axiom for σ-centred posets and the failure of CH.
 - `Theorems/FiniteRows` studies the topology whose proper closed sets meet
   finitely many rows of a partition. `Obstruction` bounds the number of escaping
   sequences in a k-Lindelöf space, using the pairs in `Pairing`. `Compact`,

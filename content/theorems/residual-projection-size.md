@@ -1,5 +1,5 @@
 ---
-name: 'Large projections in open patches of a residual set'
+name: 'Every nonempty open part of a dense Gδ set in a product has a projection of size at least the continuum'
 kind: general
 concerns:
   properties: [baire, second-countable, polish, has-isolated-point]

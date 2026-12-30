@@ -12,8 +12,8 @@ public import TopologyByExample.Theorems.PrefixLayers.Codes
 /-!
 # A single ultrafilter sampled along many binary branches
 
-Adapted from the supplied argument for A050 and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting and extending an argument supplied to the project.
 -/
 
 @[expose] public section

@@ -7389,6 +7389,7 @@ public import TopologyByExample.Spaces.TodorcevicPairs.Threshold.Compact
 public import TopologyByExample.Spaces.TodorcevicPairs.Threshold.Values
 public import TopologyByExample.Spaces.TodorcevicPairs.Tower
 public import TopologyByExample.Spaces.TodorcevicPairs.TowerInvariants
+public import TopologyByExample.Spaces.TipExtension.Example
 public import TopologyByExample.Spaces.TodorcevicPairs.Values
 public import TopologyByExample.Spaces.TodorcevicStrongS
 public import TopologyByExample.Spaces.TodorcevicStrongSResults
@@ -7437,7 +7438,6 @@ public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterChain
 public import TopologyByExample.Spaces.UltrafilterCofinite
-public import TopologyByExample.Spaces.TipExtension.Example
 public import TopologyByExample.Spaces.UltrafilterCoherence
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeLarge
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
@@ -9443,6 +9443,8 @@ public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.SeparationPairs
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqDiscreteTransfers
+public import TopologyByExample.Theorems.SequenceApex.Choice
+public import TopologyByExample.Theorems.SequenceApex.Projection
 public import TopologyByExample.Theorems.SequenceClosed
 public import TopologyByExample.Theorems.SequentialCube
 public import TopologyByExample.Theorems.SequentialFamilies.Principle
