@@ -12,11 +12,14 @@ $\lambda=2^{2^\kappa}$, $\mu=2^\lambda$, take $|A|=\mu$,
 and let $K$ be a nonempty set of size at most $\mu$.
 Put $J=A^\kappa\times A$.
 
-There is a map $g:A\to K\times 2^J$ with both properties below.
+There is a map $g:A\to K\times 2^J$ with both properties below. We call
+the elements of $A$ *rows* and those of $J$ *columns*. The *bit* of row
+$a$ in column $j$ is the coordinate of $g(a)$ at $j$.
 
-* Every $k\in K$ and assignment to at most $\lambda$ bits occurs.
+* For every $k\in K$ and every assignment of bits to at most $\lambda$
+  columns, some row has first coordinate $k$ and those bits.
 * Given $T\subseteq A$ and nonempty $B\subseteq A$, each of size at
-  most $\kappa$, some column of the map agrees on $T$ with the
+  most $\kappa$, the bits in some column agree on $T$ with the
   characteristic function of $B$.
 
 ## Proof

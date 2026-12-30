@@ -30,6 +30,7 @@ variable {t : Scale}
 
 /-- A point is a good ultrafilter carried by at most κ atoms. -/
 @[ext] structure Point (t : Scale) where
+  /-- The ultrafilter on atoms. -/
   val : Ultrafilter t.Atom
   good : Good val t.Stage
   carried : ∃ S : Set t.Atom, #S ≤ t.κ ∧ S ∈ val
@@ -43,6 +44,7 @@ def principal (a : t.Atom) : Point t where
   carried := ⟨{a}, (le_aleph0_iff_set_countable.mpr (countable_singleton _)).trans
     t.unc.le, rfl⟩
 
+/-- Principal ultrafilters are points. -/
 instance : Nonempty (Point t) := Nonempty.map principal (inferInstance : Nonempty t.Atom)
 
 theorem small_on (S : Set t.Atom) (hs : #S ≤ t.κ) :

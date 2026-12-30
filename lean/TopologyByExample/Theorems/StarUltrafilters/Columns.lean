@@ -33,7 +33,9 @@ variable {K : Type}
 A small list of columns can receive arbitrary values. Conversely the bits
 on a small family of atoms can be prescribed using just one column. -/
 structure Matrix (t : Scale) (K : Type) where
+  /-- The first coordinate of each atom. -/
   first : t.Atom → K
+  /-- The bit of each atom in each column. -/
   bit : t.Atom → t.Column → Bool
   realize : ∀ (k : K) (F : Set t.Column), #F ≤ t.bound → ∀ b : t.Column → Bool,
     ∃ a, first a = k ∧ ∀ j ∈ F, bit a j = b j

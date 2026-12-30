@@ -20,16 +20,20 @@ $$
 g:A\longrightarrow K\times 2^J
 $$
 as in the [column construction](../../theorems/independent-columns-membership.md).
-It realizes every simultaneous choice of a first coordinate and at most
-$\lambda$ bits. It also records arbitrary membership tests on sets of
-at most $\kappa$ rows.
+Call the elements of $A$ *rows* and those of $J$ *columns*. The *bit*
+of row $a$ in column $j$ is the coordinate of $g(a)$ at $j$. Every
+choice of a first coordinate and of bits in at most $\lambda$ columns
+occurs in some row. If $T\subseteq A$ and $\varnothing\ne B\subseteq A$
+have size at most $\kappa$, the bits in some column agree on $T$ with
+the characteristic function of $B$.
 
 The points of $X$ are the ultrafilters $q$ on $A$ that are
 [good for $\kappa$](../../theorems/good-ultrafilter-countable-avoidance.md)
 and contain some set of size at most $\kappa$. Give $X$ the topology
-induced by $q\mapsto\lim_q g$. The limit exists and is unique by
-compactness and the Hausdorff property. The results hold for every
-such choice of $g$.
+induced by $q\mapsto\lim_q g$, where $\lim_q g$ is the point all of whose
+neighbourhoods $W$ satisfy $g^{-1}(W)\in q$. It exists and is unique
+since $K\times 2^J$ is compact and Hausdorff. The results hold for
+every such choice of $g$.
 
 ## Description
 

@@ -60,7 +60,7 @@ theorem criterion (t : Scale) (small : ∀ x, ∃ S : Set A, #S ≤ t.κ ∧ S �
       (∀ i, S i ∈ u (q i)) → (∀ i, #(S i) ≤ t.κ) → Pairwise (Function.onFun Disjoint S) →
       ∃ x, Tendsto q (p : Filter t.Stage) (𝓝 x)) : StarCompact X := by
   intro U ho hc
-  obtain ⟨p, hp, H, hh⟩ := regular_good t.reg
+  obtain ⟨p, hp, H, hh⟩ := regular_good t.Stage
   obtain ⟨V, hv, hit⟩ := dense_list (I := t.Stage)
     (fun D hd he ↦ (cell D hd he).trans_eq t.mk_stage.symm) ho hc
   let W (i : t.Stage) := V '' (H i : Set t.Stage)

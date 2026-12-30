@@ -9,11 +9,13 @@ lean: TopologyByExample.StarUltrafilters.sum_good
 
 Let $p$ be an ultrafilter on $I$ and $q_i$ ultrafilters on $A$. Suppose
 they are all [good for the same set](good-ultrafilter-countable-avoidance.md)
-$L$. If there are pairwise disjoint $S_i\in q_i$, then the sum
+$L$. Call the members of an ultrafilter its *supports*. If the $q_i$ have
+pairwise disjoint supports $S_i\in q_i$, then the ultrafilter $q$ on $A$
+defined by
 $$
 B\in q\quad\Longleftrightarrow\quad\{i:B\in q_i\}\in p
 $$
-is also good for $L$.
+is also good for $L$. We call $q$ the *sum* of the $q_i$ along $p$.
 
 ## Proof
 
