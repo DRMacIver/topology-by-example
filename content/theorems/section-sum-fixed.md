@@ -1,5 +1,5 @@
 ---
-name: Continuous self-maps of marked sums
+name: 'A nonconstant self-map of a marked sum is continuous exactly when it is continuous on the ordinary sum and fixes the marks of an ultrafilter set of rows'
 kind: general
 concerns: {properties: [hyperconnected, fixed-point-property]}
 status: lean
@@ -7,15 +7,15 @@ lean: TopologyByExample.SectionSum.self_iff
 ---
 ## Statement
 
-Let $p$ be a free ultrafilter and $K$ a Hausdorff space such that
-$\mathbb N\times K$ is compactly generated. For the
-[marked sum](section-sum-density.md) $X(p,a)$ with marks $m_n=(n,a_n)$,
-a nonconstant function $f:X(p,a)\to X(p,a)$ is continuous if and only if
+Let $p$ be a [free ultrafilter](../glossary/filter-and-ultrafilter.md) on
+$\mathbb N$ and let $K$ be a [Hausdorff](../properties/t2.md) space such that
+the ordinary sum $\mathbb N\times K$ is
+[compactly generated](../properties/k2-space.md). Let $X(p,a)$ be the
+[marked sum](section-sum-density.md) with marks $m_n=(n,a_n)$.
+A nonconstant function $f:X(p,a)\to X(p,a)$ is continuous if and only if
 
-* it is continuous for the original disjoint sum topology, and
+* it is continuous as a map from the ordinary sum to itself, and
 * $\{n:f(m_n)=m_n\}\in p$.
-
-In particular the space has the [fixed-point property](../properties/fixed-point-property.md).
 
 ## Proof
 
@@ -45,5 +45,8 @@ $g(n)=n$ gives the second condition.
 Conversely, preimages of nonempty open sets are open in the old sum.
 Each contains the marks whose indices belong both to the fixed set
 and to the set of indices of marks in the given open set. This
-intersection belongs to $p$, as required. A constant map fixes its
-value and a nonconstant continuous map fixes infinitely many marks. $\blacksquare$
+intersection belongs to $p$, as required. $\blacksquare$
+
+A constant map fixes its value and a nonconstant continuous map fixes
+infinitely many marks. So $X(p,a)$ has the
+[fixed-point property](../properties/fixed-point-property.md).

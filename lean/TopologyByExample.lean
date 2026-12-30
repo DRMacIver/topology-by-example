@@ -9968,6 +9968,8 @@ public import TopologyByExample.Theorems.RetractGames
 public import TopologyByExample.Theorems.ScatteredClosedRetracts
 public import TopologyByExample.Theorems.SectionCompactTests
 public import TopologyByExample.Theorems.SectionGames
+public import TopologyByExample.Theorems.SectionSum.Closed
+public import TopologyByExample.Theorems.SectionSum.Fixed
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.JonesGraphOrders
 public import TopologyByExample.Theorems.DenseGraphNormal

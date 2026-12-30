@@ -1,19 +1,22 @@
 ---
-name: Separation of compact sets in a marked sum
+name: 'Marked sums of a free ultrafilter have a KC square, are strongly KC or are punctiform if the rows are Hausdorff, strongly KC or totally disconnected'
 kind: general
 concerns: {properties: [strongly-kc, kc-square, punctiform]}
 status: lean
-lean: TopologyByExample.SectionSum.kcSquare
+lean: TopologyByExample.SectionSum.separation
 ---
 ## Statement
 
-Let $p$ be free and $X(p,a)$ the [marked sum](section-sum-density.md).
+Let $p$ be a [free ultrafilter](../glossary/filter-and-ultrafilter.md) on
+$\mathbb N$ and let $X(p,a)$ be a [marked sum](section-sum-density.md) of
+copies of a space $K$.
 
-* If $K$ is Hausdorff then $X(p,a)$ [has a KC square](../properties/kc-square.md).
+* If $K$ is [Hausdorff](../properties/t2.md), then $X(p,a)$
+  [has a KC square](../properties/kc-square.md).
 * If the ordinary sum $\mathbb N\times K$ is
-  [strongly KC](../properties/strongly-kc.md), so is $X(p,a)$.
-* If $K$ is totally disconnected then $X(p,a)$ is
-  [punctiform](../properties/punctiform.md).
+  [strongly KC](../properties/strongly-kc.md), then so is $X(p,a)$.
+* If $K$ is [totally disconnected](../properties/totally-disconnected.md),
+  then $X(p,a)$ is [punctiform](../properties/punctiform.md).
 
 ## Proof
 

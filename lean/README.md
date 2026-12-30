@@ -1599,6 +1599,22 @@ Scott dcpos with neighbourhood bases of upward closures of such compact sets.
   `MarkedScottDiagonal` gives a compact-set cover with no countable
   subfamily covering all pairs for an uncountable set of marks.
 
+### Marked sums along an ultrafilter
+
+The modules of `Theorems/SectionSum/` mark one point in each of countably many
+copies of a space, and keep the open sets of the sum that contain the marks of
+an ultrafilter set of rows.
+
+* `Basic` defines the topology. `Compact` shows that countably compact sets
+  meet finitely many rows if the ultrafilter is free, and that compactly
+  generated spaces do not distinguish the new topology from the sum. `Closed`
+  treats density, KC squares, strongly KC and punctiform spaces.
+* `Images` shows that nonconstant continuous maps between marked sums detect
+  the Rudin–Keisler order, and `Fixed` describes the continuous self-maps.
+* `Theorems.UltrafilterMotion` finds a member of an ultrafilter that a map
+  without fixed points moves off itself. `Theorems.UltrafilterStationary`
+  deduces that a map preserving an ultrafilter is the identity on a member.
+
 ### Compact tests and homeomorphism actions
 
 * `Spaces.OmegaOneEventualSuccessors` defines the topology on ω₁ whose

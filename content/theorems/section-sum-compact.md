@@ -1,17 +1,20 @@
 ---
-name: The compact and countably compact subsets of a marked sum
+name: 'The compact and the countably compact subsets of a marked sum of a free ultrafilter are those of the ordinary sum'
 kind: general
 concerns: {properties: [compact, countably-compact]}
 status: lean
-lean: TopologyByExample.SectionSum.cc_iff
+lean: TopologyByExample.SectionSum.compact_subsets
 ---
 ## Statement
 
-For $p$ free, a subset of [the marked sum](section-sum-density.md)
-$X(p,a)$ is countably compact if and only if it was countably compact
-in the original sum $\mathbb N\times K$. The same holds for compactness.
-Each such subset occupies only finitely many rows and carries its
-original subspace topology.
+Let $p$ be a [free ultrafilter](../glossary/filter-and-ultrafilter.md) on
+$\mathbb N$ and let $X(p,a)$ be a [marked sum](section-sum-density.md) of
+copies of a space $K$. A subset of $X(p,a)$ is
+[countably compact](../properties/countably-compact.md) if and only if it is
+countably compact in the ordinary sum $\mathbb N\times K$, and it is
+[compact](../properties/compact.md) if and only if it is compact in the
+ordinary sum. Every countably compact subset meets only finitely many rows,
+and the two topologies induce the same topology on it.
 
 ## Proof
 

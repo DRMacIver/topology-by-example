@@ -30,11 +30,19 @@ variable {K : Type} {p : Ultrafilter ℕ} {a : ℕ → K}
 /-- Row $n$ is a copy of $K$ with a marked point $a_n$. -/
 def Space (_p : Ultrafilter ℕ) (_a : ℕ → K) : Type := ℕ × K
 
+/-- A point of the ordinary sum as a point of the marked sum. -/
 def put (p : Ultrafilter ℕ) (a : ℕ → K) (x : ℕ × K) : Space p a := x
+
+/-- The underlying point of the ordinary sum. -/
 def val (x : Space p a) : ℕ × K := x
+
+/-- The index of the row containing a point. -/
 def row (x : Space p a) : ℕ := (val x).1
+
+/-- The marked point of a row. -/
 def mark (p : Ultrafilter ℕ) (a : ℕ → K) (n : ℕ) : Space p a := put p a (n, a n)
 
+/-- The marked sum and the ordinary sum have the same points. -/
 def equiv : Space p a ≃ ℕ × K where
   toFun := val
   invFun := put p a

@@ -1,5 +1,5 @@
 ---
-name: Compact tests recover the original sum
+name: 'Maps from compactly generated spaces into a marked sum of a free ultrafilter are continuous exactly when they are continuous into the ordinary sum'
 kind: general
 concerns: {properties: [compact, kc-square]}
 status: lean
@@ -7,10 +7,12 @@ lean: TopologyByExample.SectionSum.continuous_iff
 ---
 ## Statement
 
-For a compactly generated space $D$ and a free ultrafilter $p$, a map
-$D\to X(p,a)$ into [the marked sum](section-sum-density.md) is continuous
-if and only if the same map into the ordinary sum $\mathbb N\times K$
-is continuous.
+Let $p$ be a [free ultrafilter](../glossary/filter-and-ultrafilter.md) on
+$\mathbb N$, let $X(p,a)$ be a [marked sum](section-sum-density.md) of
+copies of a space $K$, and let $D$ be a
+[compactly generated](../properties/k2-space.md) space. A map $D\to X(p,a)$
+is continuous if and only if it is continuous as a map into the ordinary sum
+$\mathbb N\times K$.
 
 ## Proof
 

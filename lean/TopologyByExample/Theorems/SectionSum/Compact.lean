@@ -73,6 +73,14 @@ theorem compact_iff (A : Set (Space p a)) : IsCompact A ↔ IsCompact (val '' A)
   have hc := h.image (continuous_put (a := a) (p := p))
   rwa [image_image, show (fun x ↦ put p a (val x)) = id from rfl, image_id] at hc
 
+/-- The compact and countably compact sets are those of the ordinary sum. Each of them meets
+finitely many rows, and the two topologies agree on it, since `put` is continuous. -/
+theorem compact_subsets (A : Set (Space p a)) :
+    (IsCountablyCompact A ↔ IsCountablyCompact (val '' A)) ∧
+    (IsCompact A ↔ IsCompact (val '' A)) ∧
+    (IsCountablyCompact A → (row '' A).Finite ∧ ContinuousOn val A) :=
+  ⟨cc_iff hp A, compact_iff hp A, fun h ↦ ⟨finite_rows h, continuousOn_val hp h⟩⟩
+
 theorem continuous_iff {D : Type} [TopologicalSpace D] [CompactlyGeneratedSpace D]
     (f : D → Space p a) : Continuous f ↔ Continuous (val ∘ f) := by
   refine ⟨fun hf ↦ ?_, fun hf ↦ continuous_put.comp hf⟩

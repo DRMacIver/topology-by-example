@@ -87,6 +87,13 @@ theorem punctiform (hp : (p : Filter ℕ) ≤ cofinite) [TotallyDisconnectedSpac
   exact (h.image _ (continuousOn_val hp hA.isCountablyCompact)).subsingleton
     (mem_image_of_mem _ hx) (mem_image_of_mem _ hy)
 
+/-- Three separation properties of compact sets passing to the marked sum. -/
+theorem separation (hp : (p : Filter ℕ) ≤ cofinite) :
+    (T2Space K → KCSquare (Space p a)) ∧
+    (StronglyKCSpace (ℕ × K) → StronglyKCSpace (Space p a)) ∧
+    (TotallyDisconnectedSpace K → PunctiformSpace (Space p a)) :=
+  ⟨fun _ ↦ kcSquare hp, fun _ ↦ stronglyKC hp, fun _ ↦ punctiform hp⟩
+
 end
 
 end TopologyByExample.SectionSum
