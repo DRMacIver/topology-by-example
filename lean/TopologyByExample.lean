@@ -4342,6 +4342,7 @@ public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleGroups
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleHigh
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleRegular
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleDimension
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleMaps
 public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.ParticularPointLayers
 public import TopologyByExample.Spaces.PixleyRoyDevelopment
