@@ -25,6 +25,7 @@ noncomputable section
 
 open Cardinal Ordinal
 
+/-- The countable ordinals with the lower-set topology. -/
 abbrev Tail := LowerOrdinal.{0} (Ordinal.omega 1)
 
 /-- The lower-set topology on the order sum ω* + ω₁. -/
@@ -34,7 +35,9 @@ instance : LinearOrder Space := inferInstanceAs (LinearOrder (ℕᵒᵈ ⊕ₗ T
 instance : TopologicalSpace Space := Topology.lowerSet _
 instance : Topology.IsLowerSet Space := ⟨rfl⟩
 
+/-- The points of the reverse sequence. -/
 def left (n : ℕᵒᵈ) : Space := toLex (Sum.inl n)
+/-- The points of the copy of the countable ordinals. -/
 def right (a : Tail) : Space := toLex (Sum.inr a)
 
 private theorem cases_point (x : Space) :

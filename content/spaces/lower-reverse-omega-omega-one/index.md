@@ -13,7 +13,8 @@ forms:
 
 Put the natural numbers in reverse order, then place a copy
 of the countable ordinals above all of them. On this order sum
-$\omega^*+\omega_1$ take all lower sets as open sets. Thus
+$\omega^*+\omega_1$ take as open sets all lower sets, the sets that
+contain every predecessor of each of their points. Thus
 every point $x$ has a least open neighbourhood, the set of
 all $y\le x$.
 

@@ -1943,6 +1943,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianAlgebraRetraction` and `ArtinianAlgebraFixed` apply the comparisons to
   covering dimension, H-spaces and fixed points.
   `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `Spaces/LowerOrdinals` applies it to the successor of the continuum, and
+  `Spaces/LowerOmegaTail` puts a decreasing sequence below the countable ordinals.
   `ArtinianOrdinalTails` controls the sizes of their closed sets.
   `ArtinianProductActions`, `ArtinianProductCovers` and `ArtinianProductFixed`
   transport automorphisms, separation, covering dimension and fixed points

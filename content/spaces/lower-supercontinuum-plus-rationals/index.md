@@ -15,8 +15,9 @@ and the [rational numbers](../rationals/index.md).
 ## Description
 
 This space has a [countable $\pi$-base](../../theorems/sum-countable-pi-weight.md)
-despite its [cardinality above the continuum](../../theorems/sum-cardinality-at-most-c.md).
-In the first summand every nonempty open set contains the open
+despite its [cardinality above the continuum](../../theorems/sum-cardinality-at-most-c.md),
+which comes from the $\mathfrak c^+$ points of the first summand.
+In that summand every nonempty open set contains the open
 singleton $\{0\}$. In the second, take an ordinary countable base.
 
 The first summand is [hereditarily connected](../lower-set-supercontinuum-ordinal/hereditarily-connected.md),
