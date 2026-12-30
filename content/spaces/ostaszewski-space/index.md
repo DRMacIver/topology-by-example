@@ -8,7 +8,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.Ostaszewski.nontrivial required_pos_diamond}
 lean:
   type: TopologyByExample.Ostaszewski.OstaszewskiSpace required_pos_diamond
-  module: TopologyByExample.Spaces.OstaszewskiUltranormal
+  module: TopologyByExample.Spaces.OstaszewskiImages
 forms:
   subject: Ostaszewski’s space
 references:
