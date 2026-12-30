@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [completely-normal, hereditarily-lindelof, finite-dimensional, countable-dimensional]
 status: lean
-lean: TopologyByExample.LuzinResolution.Thin.subdimension
+lean: TopologyByExample.LuzinResolution.Thin.subspace_dimensions
 ---
 ## Statement
 

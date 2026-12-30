@@ -71,4 +71,12 @@ theorem Model.dimension (A : Model E Y) (h : Thin E) (n : ℕ) :
   exact PolishSpaces.not_coveringDimLe_fin_unitInterval 2
     ((PolishSpaces.coveringDimLe_of_isClosedEmbedding hf hd).mono (Nat.le_of_lt_succ hn))
 
+/-- In a thin resolution every subspace has dimension at most three,
+and those containing all positive heights have dimension exactly three. -/
+theorem Thin.subspace_dimensions (h : Thin E) :
+    (∀ S : Set (Space E), CoveringDimLe S 3) ∧
+      ∀ S : Set (Space E), {p | 0 < v p} ⊆ S → ∀ n, CoveringDimLe S n ↔ 3 ≤ n :=
+  ⟨fun _ ↦ h.subdimension IsEmbedding.subtypeVal, fun S hS n ↦
+    Model.dimension ⟨Subtype.val, IsEmbedding.subtypeVal, fun p hp ↦ ⟨⟨p, hS hp⟩, rfl⟩⟩ h n⟩
+
 end TopologyByExample.LuzinResolution
