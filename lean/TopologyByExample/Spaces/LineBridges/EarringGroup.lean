@@ -5,10 +5,13 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.LineBridges.EarringCentre
 public import TopologyByExample.Spaces.LineBridges.EarringRegular
+public import TopologyByExample.Spaces.LineBridges.EarringSeparation
 public import TopologyByExample.Spaces.LineBridges.EarringStars
 public import TopologyByExample.Spaces.LineBridges.SmallLoops
 public import TopologyByExample.Theorems.LineBridges.Consequences
+public import TopologyByExample.Theorems.LineBridges.Retracts
 
 /-!
 # The fundamental group and first homology of the bridged earring

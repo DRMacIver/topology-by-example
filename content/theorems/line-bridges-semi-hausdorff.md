@@ -20,8 +20,9 @@ $\operatorname{int}\overline U$ is a regular open neighbourhood
 of $x$ disjoint from $\overline V$, as required.
 
 Disjoint open neighbourhoods suffice whenever they exist.
-The [inseparable pairs](line-bridges-hausdorff-subspaces.md)
-in the whole space are exactly a bridge and one of its marks.
+The pairs of points without them
+[are exactly](line-bridges-trivial-stabilizer.md) a bridge and one of
+its marks.
 
 If $x$ is a mark and $y$ its bridge, take disjoint old open
 neighbourhoods of the two marks for $U$ and $V$. Both have

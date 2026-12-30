@@ -69,23 +69,25 @@ theorem image_walk {i : I} (hd : D.DenseRow i) {f : D.Space → E.Space} (hf : C
       (fun n ↦ ⟨p n, hk n, (hp n).symm⟩))
   exact .inr ⟨j, p, hp, hs, hu⟩
 
-/-- The image of every nonconstant map contains all marks and bridges
-beyond some position on a row of the target. -/
+/-- A nonconstant map induces an unbounded walk along a single target row, and its
+image contains all marks and bridges of that row from the start of the walk on. -/
 theorem image_tail {i : I} (hd : D.DenseRow i) {f : D.Space → E.Space} (hf : Continuous f) :
-    (∀ x y, f x = f y) ∨ ∃ j k, ∀ n ≥ k, E.vertex j n ∈ range f := by
+    (∀ x y, f x = f y) ∨ ∃ (j : J) (p : ℕ → ℕ),
+      (∀ n, f (D.vertex i n) = E.vertex j (p n)) ∧ (∀ n, p (n + 1) ≤ p n + 1) ∧
+      (¬ ∃ k, ∀ n, p n < k) ∧ ∀ m ≥ p 0, E.vertex j m ∈ range f := by
   rcases D.image_walk E hd hf with h | ⟨j, p, hp, hs, hu⟩
   · exact .inl h
   right
-  refine ⟨j, p 0, fun m hm ↦ ?_⟩
+  refine ⟨j, p, hp, hs, hu, fun m hm ↦ ?_⟩
   obtain ⟨n, rfl⟩ := crossed hs hu m hm
   exact ⟨D.vertex i n, hp n⟩
 
 theorem constant_or_dense {i : I} (hd : D.DenseRow i) (he : ∀ j, E.DenseRow j)
     {f : D.Space → E.Space} (hf : Continuous f) : (∀ x y, f x = f y) ∨ DenseRange f := by
-  rcases D.image_tail E hd hf with h | ⟨j, k, h⟩
+  rcases D.image_tail E hd hf with h | ⟨j, p, -, -, -, h⟩
   · exact .inl h
   right
-  apply Dense.mono _ (E.dense_vertices (he j) k)
+  apply Dense.mono _ (E.dense_vertices (he j) (p 0))
   rintro _ ⟨n, hn, rfl⟩
   exact h n hn
 

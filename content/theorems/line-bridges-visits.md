@@ -1,5 +1,5 @@
 ---
-name: 'Nonconstant maps preserve bounds on gaps between visits to neighbourhoods'
+name: 'Nonconstant maps preserve bounds on the gaps between visits of a row to neighbourhoods'
 kind: general
 concerns:
   properties: [fixed-point-property, strongly-connected]
@@ -22,12 +22,12 @@ meets every sufficiently late block $w_m,\ldots,w_{m+L}$.
 ## Proof
 
 Use the [unbounded walk](line-bridges-walk.md)
-$f(v_n)=w_{p(n)}$ with successive indices differing by at most one.
+$f(v_n)=w_{p(n)}$, in which $p(n+1)\le p(n)+1$.
 Given a neighbourhood $U$ of $f(x)$, take $N$ such that every
 block of $L+1$ vertices starting at or after $N$ meets $f^{-1}(U)$.
 
 For $m\ge p(N)$, let $t$ be the first index at or after $N$
-with $p(t)>m+L$. Then $t\ge N+L+1$. The preceding $L+1$ values
+with $p(t)>m+L$, which exists because $p$ is unbounded. Then $t\ge N+L+1$. The preceding $L+1$ values
 of $p$ are all at most $m+L$ by the choice of $t$, and all
 at least $m$ because the walk advances by at most one at a time.
 The corresponding source block meets $f^{-1}(U)$, giving

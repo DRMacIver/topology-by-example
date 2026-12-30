@@ -1337,6 +1337,13 @@ generation and of vanishing Euler characteristic.
 `DispersionDimension` deduces countable dimension in Lindelöf, locally compact,
 locally metrizable spaces.
 
+`Separation` proves that bridges over a Hausdorff space give a semi-Hausdorff
+space, and `Closures` refutes superconnectedness and the anti-Urysohn property.
+`Vertices` and `Images` show that a nonconstant map from a space with a dense row
+walks along a single target row and covers a tail of it. `Retracts` deduces that
+proper retracts are singletons when every row is dense, and `Returns` that such
+maps preserve bounds on the gaps between visits to neighbourhoods.
+
 `Theorems/RealChartPunctures` deletes a closed discrete set of points with real
 charts, leaving a path connected subspace. `Detour` and `Adjust` move a map from
 a compact Hausdorff space off one point, `Replace` moves it off all of them
@@ -1360,6 +1367,8 @@ homotopy groups, so the bridged earring is not semilocally simply connected.
 `EarringGroup` computes its fundamental group and first homology relative to
 those of the earring. `EarringRegular` refutes semiregularity, and `EarringStars`
 finds a countable dispersion set and refutes strong star-compactness.
+`EarringSeparation` refutes the anti-Urysohn property, and `EarringCentre` shows
+that every nonconstant continuous selfmap fixes the common point of the circles.
 
 ### Mapping tori with cofinite height
 

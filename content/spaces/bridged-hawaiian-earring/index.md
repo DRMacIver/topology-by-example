@@ -68,3 +68,8 @@ and [rigid](rigid.md). It is not [finite-dimensional](finite-dimensional.md),
 but a [countable dispersion set](has-countable-dispersion-set.md) makes it
 [countable-dimensional](../../theorems/locally-metrizable-locally-compact-lindelof-dispersion-implies-countable-dimensional.md). Any two distinct points are nevertheless joined by an
 [embedded arc](arc-connected.md).
+
+Every nonconstant continuous selfmap
+[fixes the common point](results/common-fixed-point.md) $o$, so the space has
+the [fixed-point property](fixed-point-property.md). Its proper retracts
+[are singletons](../../theorems/line-bridges-retracts.md).

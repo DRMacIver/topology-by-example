@@ -1,5 +1,5 @@
 ---
-name: 'A nonconstant map from a dense row traverses a tail of a target row'
+name: 'A nonconstant map from a dense row follows a single target row and covers a tail of it'
 kind: general
 concerns:
   properties: [strongly-connected, semi-hausdorff]
@@ -9,19 +9,26 @@ lean: TopologyByExample.LineBridges.Rows.image_tail
 ## Statement
 
 Let $X$ and $Z$ be formed from Hausdorff spaces by adding
-[line bridges](line-bridges-constant.md). Suppose one row of
-marks is dense in the old part of $X$. Every nonconstant
-continuous map $f\colon X\to Z$ has in its image all but finitely
-many marks and bridges of some single row of $Z$.
-
-## Proof
-
-In each row write the points in the order
+[line bridges](line-bridges-constant.md). In each row write the marks and
+bridges, its *vertices*, in the order
 $$
 v_0=p_0,\quad v_1=b_0,\quad v_2=p_1,\quad v_3=b_1,\quad\ldots.
 $$
-The [inseparable pairs](line-bridges-hausdorff-subspaces.md)
-are exactly successive pairs in one of these sequences. By
+Suppose the marks of some row of $X$, with vertices $v_n$, are dense in the
+old part of $X$, and let $f\colon X\to Z$ be continuous and nonconstant.
+Then there are a row of $Z$, with vertices $w_m$, and an unbounded function
+$p\colon\mathbb N\to\mathbb N$ such that for all $n$
+$$
+f(v_n)=w_{p(n)},\qquad p(n+1)\le p(n)+1.
+$$
+Moreover the image of $f$ contains $w_m$ for every $m\ge p(0)$.
+
+## Proof
+
+Call two distinct points inseparable if they have no disjoint
+neighbourhoods. The inseparable pairs
+[are exactly](line-bridges-trivial-stabilizer.md) the successive pairs of
+vertices in a single row. By
 continuity, two successive points in the chosen source row
 have equal or inseparable images.
 

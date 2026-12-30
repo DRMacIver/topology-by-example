@@ -1,5 +1,5 @@
 ---
-name: 'Maps to spaces with dense rows are constant or have dense image'
+name: 'Maps to a space all of whose rows of marks are dense are constant or have dense image'
 kind: general
 concerns:
   properties: [strongly-connected, closed-retracts]
