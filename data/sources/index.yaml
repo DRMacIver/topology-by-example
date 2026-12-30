@@ -45,6 +45,18 @@
   doi: 10.2140/pjm.1965.15.1401
   url: https://doi.org/10.2140/pjm.1965.15.1401
 
+- id: demarr-1963
+  kind: reference
+  authors: [Ralph DeMarr]
+  title: Common fixed points for commuting contraction mappings
+  year: 1963
+  journal: Pacific Journal of Mathematics
+  volume: 13
+  issue: 4
+  pages: 1139–1141
+  doi: 10.2140/pjm.1963.13.1139
+  url: https://msp.org/pjm/1963/13-4/p07.xhtml
+
 - id: baron-2017-big-graphs
   kind: reference
   authors: [Karol Baron]

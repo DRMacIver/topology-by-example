@@ -5,6 +5,8 @@ concerns:
   properties: [continuum-space, connected, fixed-point-property]
 status: lean
 lean: TopologyByExample.PlanarLipschitz.common_fixed_nonexpansive
+references:
+  - {source: demarr-1963, locator: "Theorem, p. 1139", note: "the case of compact convex subsets of Banach spaces"}
 ---
 ## Statement
 

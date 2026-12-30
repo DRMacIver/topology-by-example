@@ -15,8 +15,7 @@ $$
 A=\bigcap_{i\in I,\ n\ge0} f_i^n(X).
 $$
 Every nonempty compact set $S$ satisfying $f_i(S)\subseteq S$ for
-all $i$ meets $A$. Also, every map commuting with the whole family
-sends $A$ into itself.
+all $i$ meets $A$.
 
 ## Proof
 
@@ -25,8 +24,8 @@ apply the corresponding powers in succession. The result is in
 $S$. It also belongs to each of the listed ranges, since
 commutativity lets us take any one power last. All the ranges are
 closed by compactness and the Hausdorff property. Compactness of
-$S$ now gives a point in $S\cap A$.
+$S$ now gives a point in $S\cap A$. $\blacksquare$
 
-If $g$ commutes with every $f_i$, then $g(f_i^n(x))=f_i^n(g(x))$.
-Hence $g$ preserves every range in the intersection.
-$\blacksquare$
+Every map $g$ commuting with the whole family sends $A$ into itself.
+Indeed $g(f_i^n(x))=f_i^n(g(x))$, so $g$ preserves every range in
+the intersection.

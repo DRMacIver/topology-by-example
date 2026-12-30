@@ -8,7 +8,8 @@ order: 36
 
 Fix any nonempty index set $I$. Then $c\in M$ if and only if
 every commuting family $(g_i)_{i\in I}$ of nonexpansive self-maps
-of $K_c$ has a common fixed point.
+of $K_c$ has a common fixed point. Here $g$ is *nonexpansive* if
+$|g(x)-g(y)|\le|x-y|$ for all $x,y$.
 
 ## Proof
 

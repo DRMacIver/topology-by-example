@@ -13,9 +13,6 @@ Let $f:X\to X$ be a nonexpansive map of a
 $d(f(x),f(y))\le d(x,y)$ for all $x,y$. Then $f$ preserves the
 distance between any two points in $\bigcap_{n\ge0} f^n(X)$.
 
-In particular, if $A\subseteq f(A)$ then $f$ preserves distances
-on $A$, even if $A$ is not closed.
-
 ## Proof
 
 Take $x,y$ in the intersection. For each $n$ choose preimages
@@ -29,6 +26,7 @@ But $f^{j-i-1}$ sends $u,v$ to $x,y$, hence
 $$
 d(x,y)\le d(u,v)<d(f(x),f(y))+2\varepsilon.
 $$
-Let $\varepsilon$ decrease to zero. For the final assertion,
-$A\subseteq f(A)$ gives $A\subseteq f^n(X)$ for every $n$ by
-induction. $\blacksquare$
+Let $\varepsilon$ decrease to zero. $\blacksquare$
+
+If $A\subseteq f(A)$, then $A\subseteq f^n(X)$ for every $n$ by
+induction. So $f$ preserves distances on $A$, even if $A$ is not closed.

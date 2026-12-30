@@ -10,7 +10,8 @@ when: [empty-interior]
 Suppose $K_c$ has empty interior. For any fixed nonempty index set
 $I$, membership of $c$ in $M$ is equivalent to the existence of a
 common fixed point for every commuting family of nonexpansive
-self-maps of $J_c$ indexed by $I$.
+self-maps of $J_c$ indexed by $I$. Here $g$ is *nonexpansive* if
+$|g(x)-g(y)|\le|x-y|$ for all $x,y$.
 
 ## Proof
 
