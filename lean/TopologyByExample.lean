@@ -5360,6 +5360,7 @@ public import TopologyByExample.Spaces.LuzinBooleanCylinders
 public import TopologyByExample.Spaces.LuzinBooleanDecomposition
 public import TopologyByExample.Spaces.LuzinBooleanGeneric
 public import TopologyByExample.Spaces.LuzinBooleanHurewicz
+public import TopologyByExample.Spaces.LuzinBooleanProfile
 public import TopologyByExample.Spaces.LuzinBooleanMatrix
 public import TopologyByExample.Spaces.LuzinBooleanPivot
 public import TopologyByExample.Spaces.LuzinBooleanPowers
