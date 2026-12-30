@@ -41,7 +41,7 @@ include hm hn in
 /-- It also suffices to separate distinct closed points, even without
 the R₀ property. -/
 theorem classes (hs : NodecDensity.Separates X) : Countable (SeparationQuotient X) := by
-  let Z := {z : SeparationQuotient X | mkSection z ∉ NodecDensity.closedPoints X}
+  let Z := {z : SeparationQuotient X | mkSection z ∉ closedPoints X}
   have h : Countable Z := by
     choose U ho hu _ hi using fun z : Z ↦ NodecDensity.local_class hn hs z.property
     refine CountableSpread.countable_index (fun z : Z ↦ mkSection z.val) U ho ?_
@@ -49,13 +49,13 @@ theorem classes (hs : NodecDensity.Separates X) : Countable (SeparationQuotient 
     refine ⟨fun hj ↦ Subtype.ext ?_, by rintro rfl; exact hu _⟩
     simpa only [mk_mkSection] using SeparationQuotient.mk_eq_mk.mpr (hi i _ hj)
   have := NodecDensity.hausdorff hs
-  have : CountableSpread (NodecDensity.closedPoints X) :=
+  have : CountableSpread (closedPoints X) :=
     countableSpread_of_embedding .subtypeVal
-  have h' : Countable (NodecDensity.closedPoints X) :=
+  have h' : Countable (closedPoints X) :=
     spread hm (hn.of_isEmbedding .subtypeVal)
   have hd := (countable_coe_iff.mp h').image SeparationQuotient.mk
   refine countable_univ_iff.mp ((hd.union (countable_coe_iff.mp h)).mono fun z _ ↦ ?_)
-  by_cases hz : mkSection z ∈ NodecDensity.closedPoints X
+  by_cases hz : mkSection z ∈ closedPoints X
   · exact .inl ⟨mkSection z, hz, mk_mkSection z⟩
   · exact .inr hz
 
