@@ -29,7 +29,7 @@ open OpenProblems.Solutions.CompactOpenPermutations
 
 variable {X : Type*} [TopologicalSpace X] [PSpace X]
 
-local instance : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
+attribute [local instance] compactOpenHomeoTopology
 
 /-- On a T₀ P-space, eventual pointwise agreement suffices for compact-open continuity. -/
 theorem PSpace.continuous_of_eventually_agrees [T0Space X]
