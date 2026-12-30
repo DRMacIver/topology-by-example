@@ -3,7 +3,7 @@ name: Spaces defined by ultrafilter limits of rows
 kind: general
 concerns: {properties: [sequentially-discrete, t2]}
 status: lean
-lean: TopologyByExample.UltrafilterRows.rows
+lean: TopologyByExample.UltrafilterRows.row_space
 ---
 ## Statement
 
