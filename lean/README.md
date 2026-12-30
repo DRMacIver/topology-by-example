@@ -3669,6 +3669,17 @@ characterizes collectionwise Hausdorffness and property D.
 `Spaces.ColumnSequenceNormalMoore` proves metrizability for normal
 σ-discrete collectionwise Hausdorff Moore spaces.
 
+## Labelled cylinders
+
+`Spaces/LabelledCylinders` builds a space of infinite words and row limits.
+`LabelledCylindersRows` and `LabelledCylindersFamily` reserve two classes
+of rows before the maximal extension. The height function controls
+separation and covering dimension. `LabelledCylindersProfile` collects
+the properties preserved for arbitrarily large alphabets.
+`LabelledCylindersObstructions` treats covering properties,
+`LabelledCylindersGroups` uses the Corson compactification, and
+`Theorems/LabelledCylindersOrder` supplies the local compactness test.
+
 ## Moore spaces from finite matrices
 
 `Spaces.MooreGraphExamples` collects the spaces, their separation and
