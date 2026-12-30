@@ -5,10 +5,11 @@ lean: TopologyByExample.RealDirectSum.vectorTopology
 ---
 Use coordinatewise addition and scalar multiplication. Around each
 point $x$ the boxes $|y_i-x_i|<\varepsilon_i$ with all
-$\varepsilon_i>0$ form a neighbourhood basis. They are open on
-each finite-dimensional stage. Conversely, given an open set $U$
-containing $x$, start on a stage containing $x$ with a closed box
-about $x$ inside $U$. At each successive stage, compactness of the
+$\varepsilon_i>0$ form a neighbourhood basis. Each box meets every
+$\mathbb R^n$ in an open set, so it is open. Conversely, given an open
+set $U$ containing $x$, start in some $\mathbb R^n$ containing $x$ with
+a closed box about $x$ inside $U$. In passing from each $\mathbb R^m$
+to $\mathbb R^{m+1}$, compactness of the
 previous box allows a positive width in the extra coordinate while
 keeping the enlarged closed box in $U$. The resulting open box
 lies in $U$ since every point has finite support.

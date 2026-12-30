@@ -69,7 +69,7 @@
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
   spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,
-           modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner,
+           modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner, doubled-sigma-corner, doubled-fortissimo,
            rigid-bridged-line, periodic-bridged-line]
 - id: real-line-refinements
   name: Refinements of the real line
@@ -94,7 +94,7 @@
            golomb-space, kirch-space, irrational-slope, gustin-sequence-space, roy-lattice-space, roy-lattice-subspace]
 - id: ultrafilters
   name: Ultrafilter spaces
-  spaces: [single-ultrafilter, shared-ultrafilter, thick-ultrafilter-fan, free-ultrafilter-topology, ultra-heights, ultrafilter-levels, strong-ultrafilter, stone-cech-naturals,
+  spaces: [single-ultrafilter, shared-ultrafilter, all-ultrafilters-with-open-point, thick-ultrafilter-fan, free-ultrafilter-topology, ultra-heights, ultrafilter-levels, strong-ultrafilter, stone-cech-naturals,
            stone-cech-uncountable, stone-cech-two-to-c, beta-nat-identified-pair, beta-half-line-remainder,
            beta-half-line-high-weight-remainder, beta-half-line-identified-pair,
            katetov-subspace, novak-space, duplicate-novak-space,
@@ -119,7 +119,7 @@
            arens-fort-tagged-pairs, crowded-split-rows]
 - id: hedgehogs
   name: Hedgehogs and wedges
-  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, circle-with-attached-lines, countable-bouquet-of-circles, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone, cocountable-wedge]
+  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, circle-with-attached-lines, countable-bouquet-of-circles, sphere-necklace, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone, cocountable-wedge]
 - id: continua
   name: Plane continua and related spaces
   spaces: [fixed-point-pseudocircle, comb-space, topologists-sine-curve, closed-topologists-sine-curve,

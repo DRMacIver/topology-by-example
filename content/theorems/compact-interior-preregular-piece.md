@@ -1,7 +1,7 @@
 ---
-name: A preregular piece of a compact neighbourhood
+name: A compact set with interior contains a preregular one when every point has a preregular neighbourhood
 kind: general
-concerns: {properties: [compact, r1, nowhere-locally-compact]}
+concerns: {properties: [compact, r1]}
 status: lean
 lean: TopologyByExample.CompactCharts.exists_compact_piece
 ---

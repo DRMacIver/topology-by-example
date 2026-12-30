@@ -1,8 +1,8 @@
 ---
-name: Compact pieces in closed subsets of finite-dimensional CW-complexes
+name: Closed subsets of finite-dimensional CW-complexes have relatively open parts with compact closure
 kind: general
 concerns:
-  properties: [cw-complex, finite-dimensional, strongly-choquet]
+  properties: [cw-complex, finite-dimensional, compact]
 status: lean
 lean: TopologyByExample.CWComplexes.cScattered
 ---

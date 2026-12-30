@@ -1,5 +1,5 @@
 ---
-name: 'Property $\alpha_4$ in CW-complexes'
+name: 'CW-complexes with property $\alpha_4$ are weakly first countable'
 kind: implication
 hypotheses: [cw-complex, alpha-4]
 conclusion: weakly-first-countable

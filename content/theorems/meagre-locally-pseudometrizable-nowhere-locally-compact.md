@@ -1,5 +1,5 @@
 ---
-name: Compact sets in meagre locally pseudometrizable spaces
+name: Meagre locally pseudometrizable spaces are nowhere locally compact
 kind: implication
 hypotheses: [locally-pseudometrizable, ~second-category]
 conclusion: nowhere-locally-compact

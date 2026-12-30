@@ -1,11 +1,11 @@
 ---
-name: Counting regular open sets in an extremally disconnected space
+name: Extremally disconnected spaces with countably many clopen sets have countably many regular open sets
 kind: implication
-hypotheses: [countably-many-clopen-sets, extremally-disconnected]
+hypotheses: [extremally-disconnected, countably-many-clopen-sets]
 conclusion: countably-many-regular-open-sets
 status: lean
 lean: TopologyByExample.countable_regularOpen_of_extremallyDisconnected
-lean_proof: '@TopologyByExample.countable_regularOpen_of_extremallyDisconnected X t h2 h1'
+lean_proof: '@TopologyByExample.countable_regularOpen_of_extremallyDisconnected X t h1 h2'
 ---
 ## Statement
 

@@ -15,8 +15,8 @@ Every [finite-dimensional](../properties/finite-dimensional.md)
 ## Proof
 
 CW-complexes are [paracompact](cw-complex-implies-paracompact.md)
-and [Hausdorff](cw-complex-implies-t2.md), hence
-[regular](paracompact-t2-implies-normal.md).
+and [Hausdorff](cw-complex-implies-t2.md), hence [normal](paracompact-t2-implies-normal.md)
+and therefore regular.
 Every nonempty closed subset has a
 [relatively open piece with compact closure](cw-finite-dimensional-compact-pieces.md).
 The [strategy from countably compact pieces](regular-countably-compact-pieces-strongly-choquet.md)

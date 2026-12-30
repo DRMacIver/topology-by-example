@@ -5733,6 +5733,13 @@ construction or its results.
 - `Spaces/UltrafilterCollapse`: two sequences with an ultrafilter point.
 - `Spaces/UltrafilterLevelsAnalytic`: the tower of free ultrafilters is not K-analytic.
 - `Spaces/WideSetLayers`: layers of points attached to wide subsets of a Cantor cube.
+- `Spaces/AllUltrafiltersWithOpenPoint`: all free ultrafilters on ℕ with a shared isolated point.
+- `Spaces/CantorPairsCategory`: the space of two-point subsets of the Cantor set is meagre.
+- `Spaces/DoubledFortissimo`: a Fortissimo space with two limit points.
+- `Spaces/DoubledSigmaCorner`: a countable-support cube with its opposite corner doubled.
+- `Spaces/LiphamConeSquare`: the cone blow-up over the Sorgenfrey line has a non-Lindelöf square.
+- `Spaces/RealDirectSumProfile`: the vector topology of the countable direct sum of real lines.
+- `Spaces/SphereNecklace`: a CW-complex with a two-sphere at each point of a circle.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
 - `Spaces/ClosedDouble`: two copies of a space identified off a closed set.
 - `Spaces/MooreSheets`: a Rothberger space with Gδ points that is not subparacompact.
@@ -5760,6 +5767,16 @@ construction or its results.
 - `Theorems/GroupableSums`: groupable ω-subcovers of disjoint sums.
 - `Theorems/HurewiczGroupable`: groupable ω-subcovers from Hurewicz finite powers.
 - `Theorems/IsolatedLayers`: compact sets in spaces with a dense layer of isolated points.
+- `Theorems/AnalyticRealImages`: real images of scattered and σ-discrete K-analytic spaces.
+- `Theorems/CWAlphaFour`: the α₄ property and weak first countability in CW-complexes.
+- `Theorems/ClopensAndComponents`: clopen and regular open sets, and isolated points in open components.
+- `Theorems/CompactTestsWithOrigins`: compact subspaces and countable sets after splitting a point.
+- `Theorems/CountableDeletionColours`: disjoint dense sets surviving countable deletions.
+- `Theorems/FiniteDimensionalTopCells`: top cells of finite-dimensional CW-complexes.
+- `Theorems/PreregularCompactPieces`: compact sets in spaces whose points have preregular neighbourhoods.
+- `Theorems/RealVectorTopologies`: pseudocompact real topological vector spaces are indiscrete.
+- `Theorems/SemiHausdorffSelections`: regular open sets and Rothberger selections in semi-Hausdorff spaces.
+- `Theorems/WedgeClosedRetracts`: closed retracts of a closed-point wedge and its summands.
 - `Theorems/PSpaceGroupable`: γ-subcovers in Lindelöf P-spaces.
 - `Theorems/PSpaceProductGames`: cover selection in products with a Lindelöf P-space.
 - `Theorems/ScatteredClosedRetracts`: closed retracts in scattered locally compact spaces.

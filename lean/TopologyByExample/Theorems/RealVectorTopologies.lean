@@ -6,7 +6,6 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.OrderExtra
-public import TopologyByExample.Spaces.RealDirectSum
 public import TopologyByExample.Theorems.FeebleDenseSets
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
@@ -16,7 +15,6 @@ import Mathlib.Topology.UniformSpace.Uniformizable
 # Scaling in real topological vector spaces
 
 In a pseudocompact vector space every neighbourhood of zero is the whole space.
-For a nonmetrizable example of a real vector topology we use the countable direct sum.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -26,10 +24,6 @@ public section
 open Set Filter Topology
 
 namespace TopologyByExample
-
-/-- The direct-limit topology on finitely supported sequences is a vector topology. -/
-theorem RealDirectSum.vectorTopology : RealVectorTopologySpace RealDirectSum :=
-  ⟨inferInstance, inferInstance, inferInstance, ⟨continuous_smul⟩⟩
 
 variable {X : Type*} [TopologicalSpace X]
 

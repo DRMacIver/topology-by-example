@@ -1,5 +1,5 @@
 ---
-name: 'Sequential closures of compact-finite families in $\alpha_4$ spaces'
+name: 'Sequential closures of compact-finite families in $T_1$ spaces with property $\alpha_4$ are point-finite'
 kind: general
 concerns:
   properties: [alpha-4, t1]
@@ -10,12 +10,14 @@ lean: TopologyByExample.Alpha.pointFinite_seqClosure
 
 Let $X$ be a [$T_1$](../properties/t1.md) space with
 [property $\alpha_4$](../properties/alpha-4.md). Let $(A_i)_{i\in I}$
-be a compact-finite family, meaning that for every compact set $K$
-there are only finitely many $i$ with $K\cap A_i\ne\varnothing$.
+be a compact-finite family of subsets of $X$, meaning that for every
+compact set $K$ there are only finitely many $i$ with
+$K\cap A_i\ne\varnothing$.
 
-Then the sequential closures of the $A_i$ form a point-finite
-family. In other words, for each $x$ only finitely many $A_i$
-admit a sequence converging to $x$.
+The *sequential closure* of $A_i$ is the set of all limits of
+sequences in $A_i$. The sequential closures of the sets $A_i$ form a
+point-finite family. In other words, for each $x$ only finitely many
+$A_i$ contain a sequence converging to $x$.
 
 ## Proof
 

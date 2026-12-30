@@ -1,11 +1,11 @@
 ---
-name: Isolated points in open components
+name: $R_0$ spaces with open components and dense isolated points are discrete
 kind: implication
-hypotheses: [open-components, dense-isolated-points, r0]
+hypotheses: [r0, open-components, dense-isolated-points]
 conclusion: discrete
 status: lean
 lean: TopologyByExample.discrete_of_openComponents_denseIsolated
-lean_proof: '@TopologyByExample.discrete_of_openComponents_denseIsolated X t h3 h1 h2'
+lean_proof: '@TopologyByExample.discrete_of_openComponents_denseIsolated X t h1 h2 h3'
 ---
 ## Statement
 

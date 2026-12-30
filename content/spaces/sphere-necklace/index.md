@@ -33,5 +33,5 @@ through any point. This makes it [symmetrizable](symmetrizable.md)
 and [weakly first countable](weakly-first-countable.md).
 
 Every neighbourhood of $(p,q)$ meets infinitely many of the
-attached spheres away from their poles. Thus the vertex
+attached spheres away from their poles. Thus this point
 [has no compact neighbourhood](locally-compact.md).

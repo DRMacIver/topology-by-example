@@ -7,11 +7,13 @@ module
 
 public import TopologyByExample.Spaces.LiphamConeWitnesses
 public import TopologyByExample.Theorems.LindelofPowers
+public import TopologyByExample.Theorems.PlanarBaireTransfers
 
 /-!
 # The square of the cone blow-up over the Sorgenfrey line
 
 The closed fibre gives a closed copy of the Sorgenfrey plane in the square.
+The Baire property of the blow-up is in the imported `PlanarBaireTransfers`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver.

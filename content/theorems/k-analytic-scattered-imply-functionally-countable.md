@@ -1,5 +1,5 @@
 ---
-name: Countable real images of scattered K-analytic spaces
+name: Scattered K-analytic spaces are functionally countable
 kind: implication
 hypotheses: [k-analytic, scattered]
 conclusion: functionally-countable

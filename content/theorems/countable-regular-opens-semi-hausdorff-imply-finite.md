@@ -1,7 +1,7 @@
 ---
-name: Semi-Hausdorff spaces of finite cellularity
+name: Semi-Hausdorff spaces with countably many regular open sets are finite
 kind: implication
-hypotheses: [countably-many-regular-open-sets, semi-hausdorff]
+hypotheses: [semi-hausdorff, countably-many-regular-open-sets]
 conclusion: finite
 status: lean
 lean: TopologyByExample.SemiHausdorffSpace.finite_of_regularOpens

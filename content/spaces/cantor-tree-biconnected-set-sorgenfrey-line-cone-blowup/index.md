@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.LiphamCone.SorgenfreyCone.nontrivial}
 lean:
   type: TopologyByExample.LiphamCone.SorgenfreyCone
-  module: TopologyByExample.Spaces.LiphamConeWitnesses
+  module: TopologyByExample.Spaces.LiphamConeSquare
 forms:
   subject: "the cone blow-up of the Cantor tree biconnected set over the Sorgenfrey line"
 ---
@@ -48,4 +48,5 @@ neighbourhoods while some point of $\Phi$ has none, so it is neither [homogeneou
 [countable dense homogeneous](countable-dense-homogeneous.md). It is [perfectly normal](perfectly-normal.md), and so [normal](normal.md),
 [completely regular](completely-regular.md) and [regular](regular.md). It is
 [first countable](first-countable.md) and [Lindelöf](lindelof.md), but neither
-[second countable](second-countable.md) nor [metrizable](metrizable.md).
+[second countable](second-countable.md) nor [metrizable](metrizable.md), and its
+[square is not Lindelöf](lindelof-square.md).

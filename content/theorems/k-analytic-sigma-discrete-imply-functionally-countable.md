@@ -1,5 +1,5 @@
 ---
-name: Countable real images of σ-discrete K-analytic spaces
+name: σ-discrete K-analytic spaces are functionally countable
 kind: implication
 hypotheses: [k-analytic, sigma-discrete]
 conclusion: functionally-countable

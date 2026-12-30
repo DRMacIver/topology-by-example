@@ -1,5 +1,5 @@
 ---
-name: Compact sets in meagre spaces with preregular neighbourhoods
+name: Meagre spaces with preregular neighbourhoods are nowhere locally compact
 kind: general
 concerns: {properties: [r1, second-category, nowhere-locally-compact]}
 status: lean

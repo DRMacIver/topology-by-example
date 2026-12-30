@@ -1,7 +1,7 @@
 ---
-name: Isolated points in feebly compact semi-Hausdorff Rothberger spaces
+name: Isolated points are dense in feebly compact semi-Hausdorff Rothberger spaces
 kind: implication
-hypotheses: [feebly-compact, rothberger, semi-hausdorff]
+hypotheses: [semi-hausdorff, feebly-compact, rothberger]
 conclusion: dense-isolated-points
 status: lean
 lean: TopologyByExample.SemiHausdorffSpace.denseIsolatedPoints

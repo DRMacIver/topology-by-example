@@ -1,5 +1,5 @@
 ---
-name: Compact sets in meagre locally Hausdorff spaces
+name: Meagre locally Hausdorff spaces are nowhere locally compact
 kind: implication
 hypotheses: [locally-hausdorff, ~second-category]
 conclusion: nowhere-locally-compact
