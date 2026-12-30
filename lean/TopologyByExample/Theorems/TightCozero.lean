@@ -22,7 +22,7 @@ public section
 
 open Set Filter Topology TopologicalSpace
 
-namespace TopologyByExample.ExtremalFan
+namespace TopologyByExample.TightCozero
 
 noncomputable section
 
@@ -30,7 +30,7 @@ variable {X : Type*} [TopologicalSpace X] [CompletelyRegularSpace X] [CountablyT
 
 /-- One cozero subset of an open set suffices to witness any single
 point of its closure. -/
-theorem cozero_witness {U : Set X} (ho : IsOpen U) {x : X} (hx : x ∈ closure U) :
+theorem witness {U : Set X} (ho : IsOpen U) {x : X} (hx : x ∈ closure U) :
     ∃ V ⊆ U, IsCozero V ∧ x ∈ closure V := by
   obtain ⟨A, hs, hc, ha⟩ := CountablyTightSpace.out U x hx
   obtain ⟨V, hv, hav, hvu⟩ := exists_cozero_of_lindelof hc.isLindelof ho hs
@@ -41,8 +41,8 @@ and the exterior of its closure. -/
 theorem extremal [FSpace X] : ExtremallyDisconnected X := by
   refine ⟨fun U ho ↦ isClosed_compl_iff.mp (isClosed_of_closure_subset ?_)⟩
   intro x hx he
-  obtain ⟨V, hv, cv, xv⟩ := cozero_witness ho he
-  obtain ⟨W, hw, cw, xw⟩ := cozero_witness isClosed_closure.isOpen_compl hx
+  obtain ⟨V, hv, cv, xv⟩ := witness ho he
+  obtain ⟨W, hw, cw, xw⟩ := witness isClosed_closure.isOpen_compl hx
   have hd : Disjoint V W :=
     disjoint_compl_right.mono (hv.trans subset_closure) hw
   obtain ⟨f, hf⟩ := cozero_repr cv
@@ -53,4 +53,4 @@ theorem extremal [FSpace X] : ExtremallyDisconnected X := by
 
 end
 
-end TopologyByExample.ExtremalFan
+end TopologyByExample.TightCozero
