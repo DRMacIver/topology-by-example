@@ -1,7 +1,7 @@
 ---
-name: Two small transpositions force Hausdorff separation
+name: KC Fréchet–Urysohn spaces with dense isolated points and a compact-open topological homeomorphism group are Hausdorff
 kind: implication
-hypotheses: [kc-space, frechet-urysohn, dense-isolated-points, compact-open-homeo-group]
+hypotheses: [kc-space, frechet-urysohn, compact-open-homeo-group, dense-isolated-points]
 conclusion: t2
 status: lean
 lean: TopologyByExample.CompactOpenTests.t2_of_group
@@ -14,7 +14,6 @@ Let $X$ be a [KC](../properties/kc-space.md)
 If the homeomorphism group is a
 [topological group in the compact-open topology](../properties/compact-open-homeo-group.md),
 then $X$ is [Hausdorff](../properties/t2.md).
-Continuity of composition alone suffices.
 
 ## Proof
 
@@ -42,3 +41,5 @@ choose an isolated point $y$ in their intersection, a term $x$ of
 the first sequence in $P$ and a term $z$ of the second in $Q$.
 The transpositions $(x\,y)$ and $(y\,z)$ then give a composite
 carrying $x\in A$ to $z\in B$, a contradiction. $\blacksquare$
+
+The proof uses only the continuity of composition.

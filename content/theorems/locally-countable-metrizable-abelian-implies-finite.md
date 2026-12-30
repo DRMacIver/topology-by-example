@@ -1,7 +1,7 @@
 ---
 name: Locally countable metrizable spaces with abelian homeomorphism groups are finite
 kind: implication
-hypotheses: [locally-countable, metrizable, abelian-homeomorphism-group]
+hypotheses: [metrizable, locally-countable, abelian-homeomorphism-group]
 conclusion: finite
 status: lean
 lean: TopologyByExample.CountableMetrizable.finite_of_locallyCountable_abelian

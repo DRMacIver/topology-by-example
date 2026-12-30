@@ -1,7 +1,7 @@
 ---
-name: Compact connected sets in nodec spaces with unique sequential limits
+name: Nodec spaces with unique sequential limits are punctiform
 kind: implication
-hypotheses: [nodec, unique-sequential-limits]
+hypotheses: [unique-sequential-limits, nodec]
 conclusion: punctiform
 status: lean
 lean: TopologyByExample.NodecSpace.punctiform_of_unique

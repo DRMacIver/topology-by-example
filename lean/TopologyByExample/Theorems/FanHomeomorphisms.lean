@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SwapsAndSeparation
+public import TopologyByExample.Theorems.FanLimits
 public import TopologyByExample.Theorems.LeafBundle012
 public import TopologyByExample.Spaces.OpcSequentialFan
 

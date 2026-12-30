@@ -1,5 +1,5 @@
 ---
-name: Isolated points in semi-Hausdorff nodec $k_1$-spaces
+name: 'Semi-Hausdorff nodec $k_1$-spaces have dense isolated points'
 kind: implication
 hypotheses: [k1-space, semi-hausdorff, nodec]
 conclusion: dense-isolated-points

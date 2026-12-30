@@ -183,6 +183,18 @@
     The preprint describes the Cantor fan both as a union of segments
     and as a quotient collapsing one end of a Cantor cylinder.
 
+- id: banakh-bokalo-tkachuk-2020-scattered-compact-sets
+  kind: reference
+  authors: [Taras Banakh, Bogdan Bokalo, Vladimir Tkachuk]
+  title: Scattered compact sets in continuous images of Čech-complete spaces
+  year: 2020
+  journal: Topology and its Applications
+  volume: 281
+  pages: '107213'
+  doi: 10.1016/j.topol.2020.107213
+  url: https://arxiv.org/abs/1904.08969v2
+  notes: Theorem 4 and its proof were checked directly in the arXiv version.
+
 - id: banakh-guran-protasov-permutation-topologies
   kind: reference
   authors:

@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.JonesGraphLocalNature
 public import TopologyByExample.Spaces.JonesGraphCompact
+public import TopologyByExample.Spaces.JonesOpenInversion
 public import TopologyByExample.Theorems.LeafBundle022
 public import TopologyByExample.Theorems.CountableCompactSubsets
 

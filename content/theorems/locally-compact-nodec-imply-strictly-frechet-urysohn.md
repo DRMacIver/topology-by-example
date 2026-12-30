@@ -1,5 +1,5 @@
 ---
-name: Strict Fréchet selection in locally compact nodec spaces
+name: Locally compact nodec spaces are strictly Fréchet–Urysohn
 kind: implication
 hypotheses: [locally-compact, nodec]
 conclusion: strictly-frechet-urysohn

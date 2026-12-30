@@ -1,5 +1,5 @@
 ---
-name: Compact-open continuity of inversion on a compact KC space
+name: Inversion is continuous for the compact-open topology on a compact KC space
 kind: general
 status: lean
 lean: TopologyByExample.CompactOpenTests.continuous_symm_of_compact_kc

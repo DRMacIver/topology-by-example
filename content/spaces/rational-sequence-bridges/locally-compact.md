@@ -5,7 +5,7 @@ lean: TopologyByExample.RationalSequenceBridges.locallyCompact
 ---
 The first sheet $L$ is closed in the locally compact product
 $R\times\mathbb R^2$, since the irrationals form a
-[closed discrete set in $R$](../rational-sequence-topology/closed-discrete-continuum.md)
+[closed discrete set in $R$](../rational-sequence-topology/results/irrationals-closed-discrete.md)
 and $R$ is [locally compact](../rational-sequence-topology/results/locally-compact.md).
 The plane $P$ is locally compact too.
 

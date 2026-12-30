@@ -1,5 +1,5 @@
 ---
-name: Two sheets joined along the rational columns
+name: Two sheets joined at one point of each rational column
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.RationalSequenceBridges.nontrivial, lean_proof: '@Nontrivial.to_nonempty _ TopologyByExample.RationalSequenceBridges.nontrivial'}
@@ -8,7 +8,7 @@ lean:
   type: TopologyByExample.RationalSequenceBridges.Space
   module: TopologyByExample.Spaces.RationalSequenceBridges
 forms:
-  subject: the two sheets joined along the rational columns
+  subject: the two sheets joined at one point of each rational column
 ---
 ## Definition
 

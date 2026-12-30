@@ -14,7 +14,7 @@ its intersection with $\{1\}\times\mathbb R$ is exactly
 $\{1\}\times(\mathbb R\setminus\mathbb Q)$.
 
 This closed subspace of the image is [homeomorphic to Baire space](../baire-space/results/irrationals.md)
-$\mathbb N^{\mathbb N}$. It cannot be Menger, since a
+$\mathbb N^{\mathbb N}$. It cannot be [Menger](../../properties/menger.md), since a
 [Menger countable power has compact factor](../../theorems/countable-power-menger-implies-compact.md)
 and the discrete naturals are not compact. The Menger property
 passes to closed subspaces by enlarging each open cover member to

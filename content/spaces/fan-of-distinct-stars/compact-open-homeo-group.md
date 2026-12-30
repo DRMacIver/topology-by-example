@@ -16,10 +16,11 @@ Each $D_k$ has at least the cardinality of $D_0=\mathbb R$, so
 $|S_k|=|D_k|$. These cardinalities strictly increase by Cantor's
 theorem.
 
-*The two fixed points.* Every homeomorphism therefore preserves each star. It fixes the
-vertex as well. A sequence with one point in each successive star
-of a fixed spine tends to the vertex, and its image still converges
-there and cannot [converge to infinity](../opc-sequential-fan/index.md). This also fixes infinity.
+*The two fixed points.* Every homeomorphism therefore preserves each star. It also fixes the vertex. Indeed, a sequence with one point in each successive star
+of a fixed spine tends to the vertex, and its image meets the same stars in the same order, so it also tends to the
+vertex. It does not converge to infinity, since some
+[neighbourhood of infinity](../opc-sequential-fan/index.md) omits the whole
+spine. So the vertex is fixed, and then infinity is fixed as well.
 
 *Finitely many tests.* Consider a
 [compact-open test](../../properties/compact-open-homeo-group.md).
@@ -39,9 +40,8 @@ In each exceptional star $S$, put $L=K\cap S$. The
 Since $f[L]$ is compact and hence closed in $S$,
 [choose an open set](../../properties/normal.md) $V$ of $S$
 containing $f[L]$ with closure in $S$ inside $g^{-1}(U)$. Then
-$f'[L]\subseteq V$ and $g'[\overline V]\subseteq U$ are
-compact-open neighbourhood conditions on $f'$ and $g'$, since
-$S$ is clopen. Taking them together for the finitely many stars
+$f'[L]\subseteq V$ and $g'[\overline V]\subseteq U$ are compact-open conditions on homeomorphisms $f'$ and $g'$, satisfied by $f$
+and $g$, since $S$ is clopen. They imply $g'(f'(L))\subseteq U$. Taking them together for the finitely many stars
 proves continuity of composition. Finally
 [inversion is continuous](../../theorems/compact-kc-homeomorphism-inversion.md)
 by [the KC property](kc-space.md) and compactness. $\blacksquare$

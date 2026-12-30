@@ -6,6 +6,10 @@ conclusion: countable
 axioms: ['~bounding-number-aleph-one']
 status: lean
 lean: TopologyByExample.CompactlyAnalytic.countable_of_compactSetsCountable
+references:
+- source: banakh-bokalo-tkachuk-2020-scattered-compact-sets
+  locator: Theorem 4
+  note: 'the implication from (1) to (3)'
 ---
 ## Statement
 

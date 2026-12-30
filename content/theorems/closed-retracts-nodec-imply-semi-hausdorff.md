@@ -1,5 +1,5 @@
 ---
-name: Regular open separation by testing one-point identifications
+name: Nodec spaces with closed retracts are semi-Hausdorff
 kind: implication
 hypotheses: [closed-retracts, nodec]
 conclusion: semi-hausdorff

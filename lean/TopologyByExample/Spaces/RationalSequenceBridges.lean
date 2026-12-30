@@ -11,7 +11,7 @@ public import TopologyByExample.Spaces.SparseTwin051
 public import TopologyByExample.Theorems.SubmetrizableMaps
 
 /-!
-# Two sheets joined along the rational columns
+# Two sheets joined at one point of each rational column
 
 Join a sheet over the rational sequence space to an ordinary plane along
 a closed discrete graph hitting every rational column. The resulting
@@ -261,12 +261,12 @@ theorem connected : PreconnectedSpace Space := by
   · have he := full_of_clopen hu.compl h
     exact Or.inl (eq_empty_of_forall_notMem fun x ↦ eq_univ_iff_forall.mp he x)
 
-private def off_axis (x : RationalSequence) : Set Space :=
+private def offAxis (x : RationalSequence) : Set Space :=
   {z | z.pos.1.1 = toReal x ∧ z.pos.2.2 ≠ 0}
 
-private theorem open_off_axis (x : RationalSequence) : IsOpen (off_axis x) := by
+private theorem open_offAxis (x : RationalSequence) : IsOpen (offAxis x) := by
   constructor
-  · have he : left ⁻¹' off_axis x =
+  · have he : left ⁻¹' offAxis x =
         {p : sheet | p.val.1 ∈ basicNhd x 0 ∧ p.val.2.2 ≠ 0} := by
       ext p
       change (toReal p.val.1 = toReal x ∧ p.val.2.2 ≠ 0) ↔ _
@@ -281,7 +281,7 @@ private theorem open_off_axis (x : RationalSequence) : IsOpen (off_axis x) := by
     exact ((isOpen_basicNhd x 0).preimage (continuous_fst.comp continuous_subtypeVal)).inter
       (isClosed_singleton.isOpen_compl.preimage
         (continuous_snd.comp (continuous_snd.comp continuous_subtypeVal)))
-  · have he : right ⁻¹' off_axis x = ∅ := eq_empty_of_forall_notMem fun _ h ↦ h.2 rfl
+  · have he : right ⁻¹' offAxis x = ∅ := eq_empty_of_forall_notMem fun _ h ↦ h.2 rfl
     rw [he]
     exact isOpen_empty
 
@@ -292,7 +292,7 @@ theorem not_separable : ¬SeparableSpace Space := by
   apply not_countable_irrationals
   apply (hc.image (fun z ↦ toReal.symm z.pos.1.1)).mono
   intro x hx
-  obtain ⟨z, hz, hm⟩ := dense_iff_inter_open.mp hd _ (open_off_axis x)
+  obtain ⟨z, hz, hm⟩ := dense_iff_inter_open.mp hd _ (open_offAxis x)
     ⟨transverse x hx 1, rfl, one_ne_zero⟩
   exact ⟨z, hm, (congrArg toReal.symm hz.1).trans (toReal.symm_apply_apply x)⟩
 

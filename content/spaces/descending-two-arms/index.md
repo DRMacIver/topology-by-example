@@ -25,8 +25,10 @@ neighbourhood of every one of its points.
 
 ## Description
 
-The levels give [σ-discreteness](sigma-discrete.md), while descending
-one arm at a time gives [σ-compactness](sigma-compact.md). The arms
+The space is [σ-discrete](sigma-discrete.md), since each level is discrete.
+It is [σ-compact](sigma-compact.md), since each $C(b,n,r)$ is compact and
+countably many of them cover the space. The arms
 are disjoint closed sets that [cannot be separated](normal.md).
-Every nonempty closed set contains an entire level of some arm, so
-[pseudonormality](pseudonormal.md) holds vacuously.
+Every nonempty closed set contains an entire level of some arm and is
+uncountable. So the only countable closed set is empty, and the space is
+[pseudonormal](pseudonormal.md).

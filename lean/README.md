@@ -385,6 +385,9 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * `Theorems/NodecDensePart`, `NodecFirst`, `NodecQuasiRegular`,
   `NodecPunctiform`, `NodecDeletion`, `NodecKC`, `NodecSingletonNetwork`
   and `Spaces/NodecLuzin` concern nowhere dense sets.
+  `Theorems/NodecLocalSelection`, `NodecRetractSeparation` and
+  `NodecUniqueCompacta` treat strict Fréchet–Urysohn selection, regular open
+  separation and compact connected subsets.
   `Theorems/SubmaximalChoquet`, `SubmaximalComponents`,
   `SubmaximalMeasurable` and `MeasurableUltrafilter` link submaximality
   with games, connectedness and measurable cardinals.
@@ -2696,6 +2699,8 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   countably compact nor normal); compact subsets lie in finitely many basic neighbourhoods.
 - `TopologyByExample/Spaces/RationalSequenceCompactification.lean`: its one-point
   compactification `OnePoint RationalSequence`: sequentially compact, not first countable.
+- `TopologyByExample/Spaces/RationalSequenceBridges.lean`: a connected locally compact submetrizable
+  space that is not separable, joining a sheet over the rational sequence topology to a plane.
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
   locally compact, not Lindelöf, not separable; normal but not completely normal.
@@ -2861,6 +2866,7 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/DyadicTree.lean` defines the dyadic trees of integer lines. The modules `DyadicDispersion`, `DyadicRefinement`, `DyadicCover` and `DyadicRegular` treat their dispersion point, paracompactness and semiregularity. The modules `DyadicCompact`, `DyadicSequences`, `DyadicCofinite` and `DyadicDiagonal` study compact sets and sequences for the ultrafilter and cofinite cases.
 - `TopologyByExample/Theorems/CompactComponents.lean` proves compactness of components in countable normal metacompact spaces.
 - `TopologyByExample/Spaces/DescendingComb.lean` gives a semiregular completely normal descending chain with private leaves.
+- `TopologyByExample/Spaces/DescendingTwoArms.lean` gives a σ-compact σ-discrete pseudonormal space that is not normal.
 - `TopologyByExample/Spaces/ThickFan.lean`, `ThickLimits.lean` and `ThickSpines.lean` study pseudocompact fans with a filter on the row limits.
 - `TopologyByExample/Spaces/BranchPair.lean`, `BranchCover.lean` and `BranchFacts.lean` give a non-Hausdorff Fréchet–Urysohn space with KC square.
 - `TopologyByExample/Spaces/FanCover.lean` studies compact sets, covers and sequences in the Khalimsky fan.
@@ -2891,6 +2897,15 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/MetricFan.lean`, `TopologyByExample/Spaces/SequentialFan.lean`,
   `TopologyByExample/Spaces/OpcSequentialFan.lean`: the metric fan, the sequential fan `S_ω`, and
   their common one-point compactification.
+- `TopologyByExample/Theorems/SwapsAndSeparation.lean`: transpositions of isolated points as compact-open
+  tests in KC spaces. `FanHomeomorphisms.lean` shows that composition is discontinuous on the
+  homeomorphism group of the compactified sequential fan, although inversion is continuous.
+- `TopologyByExample/Theorems/IsolatedFibres.lean` replaces isolated points by spaces, and
+  `InvariantFibreTests.lean` treats homeomorphisms preserving the fibres.
+  `Spaces/FanOfDistinctStars.lean` and `DistinctStarActions.lean` replace the isolated points of the
+  compactified fan by stars of different sizes, which makes composition continuous.
+- `TopologyByExample/Theorems/ScatteredCompactTests.lean`: the compact-open group theorem for scattered
+  P-spaces.
 - `TopologyByExample/Spaces/MichaelLine.lean`,
   `TopologyByExample/Spaces/MichaelLineTimesIrrationals.lean`: the Michael line, and its product
   with the irrationals (`ℕ → ℕ`), which is not countably paracompact.
@@ -3889,7 +3904,7 @@ The spaces that show the limits of these theorems are `Spaces/NovakLevels`, `Nov
 `NovakSuffixLevels` and `NovakDenseTopology` (countably compact spaces built from Novák's
 space), `CorkscrewSequences`, `ThomasCorkscrewSequences`, `SeparableCorkscrewSequences` and
 `SecondCategoryStronglyConnected` (sequences in regular spaces on which continuous real
-functions agree at two points), `CantorPairs`, `FamilyLimits`, `FilterTree`, `SigmaLevels`,
+functions agree at two points), `CorkscrewWithLine` (a line attached to such a space), `CantorPairs`, `FamilyLimits`, `FilterTree`, `SigmaLevels`,
 `HyperconnectedEuclideanUnion` and `UltrafilterFiniteSubsets`.
 
 ## Countable-deletion refinements
@@ -5558,7 +5573,8 @@ can encode the representatives of an entire closed discrete set.
 subsets of the real axis. `Spaces.PrueferCrossing` and
 `Spaces.PrueferPseudo` give the exact tests for normality, countable
 paracompactness and pseudonormality. `Spaces.PrueferExamples` includes
-an uncountable λ-set of centres, obtained using `Spaces.PsiScale`.
+an uncountable λ-set of centres, obtained using `Spaces.PsiScale`. `Spaces.PruferIrrationalSpikes`
+attaches lines to the full half-plane and is not projectively Menger.
 
 ## Perfect normality and realcompactness
 
@@ -5664,7 +5680,8 @@ cardinality, reduces the homotopical ones to the existence of a nonconstant path
 relates that to partitions of the unit interval into `ℵ₁` closed sets and to Martin's axiom.
 `Theorems/DeterminedClasses`, `Theorems/CountableRankOrbits` and `Theorems/CountableMetrizableActions` prove
 the implications special to real intervals, one-point compactifications of discrete spaces, homogeneous
-partition spaces and countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
+partition spaces and countable metrizable spaces. `Theorems/LocallyCountableMetricActions` extends the
+last case to locally countable metrizable spaces. `Spaces/DeterminedClassWitnesses` has examples for them.
 `Theorems/CompactOpenShifts` and `Theorems/CountableMetrizableOrbits` treat the orbits and the compact-open topology
 for metrizable spaces that are countable or have a dense set of isolated points, with examples in
 `Spaces/CountableMetrizableWitnesses`. `Theorems/DoorSymmetry` and `Spaces/DoorWitnesses` treat door spaces.
@@ -5779,6 +5796,12 @@ construction or its results.
 - `Theorems/CompactlyAnalyticCountable`: k-analytic spaces in which countable sets are closed.
 - `Theorems/CompactlyAnalyticGroupable`: grouping ω-covers of compact-valued images of Baire space.
 - `Theorems/CompactlyAnalyticMeasure`: compact subsets of K-analytic spaces with large images.
+- `Theorems/KAnalyticBounding` and `Spaces/ScaleWithEscapePoint`: an uncountable K-analytic space with
+  only countable compact subsets exists if and only if 𝔟 = ℵ₁.
+  `Axioms/Independence/ScaleEscapeCertificate` gives the independence certificate.
+- `Theorems/DiagonalTargets`: Markov Rothberger spaces with a small diagonal are countable.
+- `Theorems/JonesGraphOrders`: compact subsets of Jones graphs are countable, and Jones graphs are not
+  locally orderable.
 - `Theorems/CompactlyGeneratedLocallyCompactProduct`: products of locally compact and compactly generated spaces.
 - `Theorems/CopiesWithLimit`: copies of a compact space with a limit point.
 - `Theorems/CountableDeletionGames`: selection principles and countable deletions.

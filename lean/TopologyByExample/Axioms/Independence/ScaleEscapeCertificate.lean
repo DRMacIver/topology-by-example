@@ -19,12 +19,13 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver.
 -/
 
-public noncomputable section
+@[expose] public noncomputable section
 
 namespace TopologyByExample.ScaleEscape
 
-/-- Transfer the bounding number certificate to the existence of an uncountable
-K-analytic space whose compact subsets are all countable. -/
+/-- Independence certificate for the sentence expressing `𝔟 = ℵ₁`, which read in the universe
+`ZFSet.{0}` is equivalent to the existence of an uncountable K-analytic space whose compact
+subsets are all countable. -/
 def existenceIndependentOfZFC :
     Forcing.IndependentOfZFC (∃ (X : Type) (t : TopologicalSpace X),
       @CompactSetsCountable X t ∧ @CompactlyAnalytic X t ∧ ¬Countable X) :=

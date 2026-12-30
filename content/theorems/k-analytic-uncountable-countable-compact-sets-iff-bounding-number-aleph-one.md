@@ -1,11 +1,15 @@
 ---
-name: The bounding number and uncountable K-analytic spaces with only countable compact subsets
+name: 'An uncountable K-analytic space with only countable compact subsets exists if and only if $\mathfrak b=\aleph_1$'
 kind: general
 concerns:
   properties: [k-analytic, compact-sets-countable, countable]
   spaces: [scale-with-escape-point]
 status: lean
 lean: TopologyByExample.ScaleEscape.exists_iff
+references:
+- source: banakh-bokalo-tkachuk-2020-scattered-compact-sets
+  locator: Theorem 4
+  note: 'the equivalence of $\omega_1<\mathfrak b$ with the countability of every K-analytic space whose compact subsets are countable'
 ---
 ## Statement
 
