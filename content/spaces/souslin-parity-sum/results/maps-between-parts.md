@@ -13,10 +13,11 @@ map $f:S\to X_j$ has countable range.
 
 Write the open complement of the graph of $f$ in $S\times X_j$
 as the restriction of an open set $U\subseteq X_i\times X_j$.
-The [mixed product argument](mixed-products.md) applied to
-the family consisting only of $U$ gives a level $\alpha$.
-Every pair in $U$ of heights at least $\alpha$ lies in a
-product of cones contained in $U$ with both roots below $\alpha$.
+Apply the claim in the proof of the
+[mixed product theorem](mixed-products.md) to the family consisting only
+of $U$. It gives a level $\alpha$ such that every pair in $U$ with both
+heights at least $\alpha$ lies in a product of cones contained in
+$U$, with both roots of height below $\alpha$.
 Thus both coordinates can be replaced by arbitrary predecessors
 of height at least $\alpha$.
 

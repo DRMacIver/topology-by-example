@@ -1,5 +1,5 @@
 ---
-name: Failure of Lindelöfness in the cube
+name: The cube is not Lindelöf
 status: lean
 lean: TopologyByExample.ProjectiveParity.Family.not_lindelof_cube
 order: 50

@@ -1,12 +1,12 @@
 ---
-name: Every subspace has Lindelöf square
+name: Every subspace has a Lindelöf square
 status: lean
 lean: TopologyByExample.ProjectiveParity.Family.subspace
 order: 30
 ---
 ## Statement
 
-For each $S\subseteq X$, the square $S^2$ is Lindelöf.
+For each $S\subseteq X$, the square $S^2$ is [Lindelöf](../../../properties/lindelof.md).
 
 ## Proof
 

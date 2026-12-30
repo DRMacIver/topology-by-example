@@ -14,8 +14,8 @@ forms:
 ---
 ## Definition
 
-Assume [diamond](../../axioms/diamond.md). Take an
-[integer tree reflecting pairs](../../theorems/diamond-reflection-for-pairs-of-tree-nodes.md).
+Assume [diamond](../../axioms/diamond.md). Take a tree of integer sequences as in the
+[reflection theorem for pairs of nodes](../../theorems/diamond-reflection-for-pairs-of-tree-nodes.md).
 Its nodes are integer sequences of countable ordinal length,
 with countably many nodes at each height, every integer allowed
 as a next letter and extensions to all higher levels. A name
@@ -35,9 +35,10 @@ k & e_0(k)&e_1(k)&e_2(k)\\ \hline
 \end{array}
 $$
 
-Applying $e_i$ letter by letter gives a
-[binary Souslin tree reflecting pairs](../../theorems/diamond-binary-tree-reflecting-pairs.md)
-$T_i$. Write $p_i(u)$ for the resulting node of $T_i$.
+Each $e_i$ takes both values. Applying it letter by letter gives a
+[normal binary Souslin tree](../../axioms/binary-souslin-tree.md)
+$T_i$ which reflects pairs, by the
+[projection argument](../../theorems/diamond-binary-tree-reflecting-pairs.md). Write $p_i(u)$ for the resulting node of $T_i$.
 
 Choose a map $\xi\mapsto(m_0(\xi),m_1(\xi),m_2(\xi))$
 from $\omega_1$ to triples of names such that every triple
@@ -46,7 +47,8 @@ so a partition of $\omega_1$ into $\aleph_1$ sets of size
 $\aleph_1$ suffices.
 
 For $i=0,1,2$, give the nodes of $T_i$ the
-[marker topology](../../theorems/souslin-colours-realization.md)
+topology of a
+[tree with marker coordinates](../../theorems/souslin-marker-control-of-pairs.md)
 with one colour. In detail, a node $x$ of height $\alpha$
 gets a code $b_x\in 2^{\omega_1}$ by retaining its original
 letters below $\alpha$ and setting
@@ -57,7 +59,8 @@ $$
 The codes carry the subspace topology of the product of
 discrete two-point spaces. Call the resulting space $X_i$.
 
-The **Souslin parity sum** is the topological sum
+The **Souslin parity sum** is the
+[topological sum](../../operators/sum.md)
 $X=X_0\sqcup X_1\sqcup X_2$.
 
 ## Description
@@ -68,11 +71,12 @@ two columns of the table. This makes
 Together with the reflection property it gives a
 [Lindelöf square for every subspace](results/subspace-squares.md).
 
-The three bits always have even parity. The joint markers
-eventually violate this relation for any three given points,
-while points projected from a common high node obey it for
-arbitrarily long initial segments. This yields a
+The three bits always have even parity. For any three given
+points, one in each summand, the joint markers violate this
+relation at arbitrarily high coordinates. The three projections of
+a common node obey it at every coordinate below its height. This
+yields a
 [non-Lindelöf cube](results/cube.md).
 
 All countable sets are [closed](countable-sets-closed.md).
-Even [every crowded subspace is rigid](results/rigid-subspaces.md).
+Even [every subspace without isolated points is rigid](results/rigid-subspaces.md).

@@ -7,7 +7,7 @@ lean: TopologyByExample.ProjectiveTree.Data.split_open
 ---
 ## Statement
 
-In a [tree with marker coordinates](souslin-colours-realization.md),
+In a [tree with marker coordinates](souslin-marker-control-of-pairs.md),
 each point lies in the closures of two disjoint open sets.
 
 ## Proof
@@ -24,6 +24,7 @@ tests and an open colour condition. Pick an even index $n$
 with $i_n$ outside those tests. Preserve the tested bits and
 all earlier bits on the list, and flip the bit at $i_n$.
 Starting at the root, realize these finite prescriptions on a
-cone. There is a node on the cone of the same colour as $x$.
+cone, as in the [realization theorem](souslin-colours-realization.md).
+There is a node on the cone of the same colour as $x$.
 This gives a point of $U$ in the neighbourhood. Use an odd
 index for $V$. $\blacksquare$

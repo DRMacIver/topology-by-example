@@ -1,12 +1,12 @@
 ---
-name: Every crowded subspace is rigid
+name: Every subspace without isolated points is rigid
 status: lean
 lean: TopologyByExample.ProjectiveParity.Family.rigid_subspace
 order: 80
 ---
 ## Statement
 
-Every subspace of $X$ without isolated points is rigid.
+Every subspace of $X$ without isolated points is [rigid](../../../properties/rigid.md).
 
 ## Proof
 

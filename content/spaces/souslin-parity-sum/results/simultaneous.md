@@ -6,11 +6,13 @@ order: 10
 ---
 ## Statement
 
-Let $i\ne j$. Suppose $x\in X_i$ and $y\in X_j$ extend the
-projections of a common integer row $u$. For any respective open
-neighbourhoods $U,V$, there is a single extension $w$ of $u$
-such that every extension of $p_i(w)$ belongs to $U$ and every
-extension of $p_j(w)$ belongs to $V$.
+Let $i\ne j$ and let $u$ be a node of the integer tree. Suppose
+$x\in X_i$ extends $p_i(u)$ and $y\in X_j$ extends $p_j(u)$. For any
+open neighbourhoods $U$ of $x$ in $X_i$ and $V$ of $y$ in $X_j$,
+there is a single node $w$ of the integer tree extending $u$ such
+that every extension of $p_i(w)$ in $T_i$ belongs to $U$ and every
+extension of $p_j(w)$ in $T_j$ belongs to $V$. Here a node extends
+itself.
 
 ## Proof
 
@@ -23,6 +25,6 @@ values of the two codes by a single integer.
 
 Process the finite list in increasing order. Whenever a new
 coordinate must be set, extend to its level and choose the
-desired integer successor. The final row $w$ has all tested
+desired integer successor. The final node $w$ has all tested
 coordinates below its height. The two projected cones
 therefore lie in $U,V$ respectively. $\blacksquare$
