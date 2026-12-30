@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [baire, zero-dimensional, extremally-disconnected]
 status: lean
-lean: TopologyByExample.BooleanLuzin.baire
+lean: TopologyByExample.BooleanLuzin.luzin_refinement
 ---
 ## Statement
 

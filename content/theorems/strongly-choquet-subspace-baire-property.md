@@ -4,13 +4,13 @@ kind: general
 concerns:
   properties: [strongly-choquet, gdelta-diagonal, baire]
 status: lean
-lean: TopologyByExample.MeasureInterval.property_of_baire
+lean: TopologyByExample.MeasureInterval.baire_property_remainder
 ---
 ## Statement
 
 Let $X$ have a [$G_\delta$ diagonal](../properties/gdelta-diagonal.md).
 Every [strongly Choquet](../properties/strongly-choquet.md) subspace
-$Y$ has the property of Baire in $X$. In fact
+$Y$ has the [property of Baire](../glossary/meagre-and-nowhere-dense.md) in $X$. In fact
 $\overline Y\setminus Y$ is meagre in $X$.
 
 ## Proof

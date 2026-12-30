@@ -5,7 +5,7 @@ concerns:
   properties: [hurewicz, omega-hurewicz]
   operators: [product]
 status: lean
-lean: TopologyByExample.BooleanTrace.eventuallyFinite_power
+lean: TopologyByExample.BooleanTrace.hurewicz_power_subspace
 ---
 ## Statement
 
@@ -19,8 +19,8 @@ $$
 belongs to $\bigcup\mathcal F_k$ for all but finitely many $k$,
 except possibly when two coordinates of $x$ agree or one belongs to $C$.
 
-Then the same conclusion holds without exceptions. In particular
-every subspace of every finite power is
+Then in every finite power the same conclusion holds without
+exceptions. In particular every subspace of every finite power is
 [Hurewicz](../properties/hurewicz.md).
 
 ## Proof
@@ -28,7 +28,8 @@ every subspace of every finite power is
 Induct on $m$. For the one-point space $X^0$ take a set containing
 the point whenever one is available.
 
-At the next step, keep the given finite selections. The exceptional
+Call the families in
+the sequence its rows. At the next step, keep the given finite selections. The exceptional
 tuples lie in countably many slices $x_i=c$ with $c\in C$ and
 diagonals $x_i=x_j$ with $i\ne j$. Each is the image of a continuous
 map from the preceding power, inserting a fixed value or repeating
@@ -39,5 +40,6 @@ Every exceptional tuple covered in each row is covered by these
 enlargements from some row on.
 
 For a subspace lift its open covers to open families in the full
-power. Every point of the subspace lies in every row union, giving
-the desired Hurewicz selections. $\blacksquare$
+power. Every point of the subspace lies in every row union, so the
+selections satisfy the
+[indexed form of the Hurewicz property](hurewicz-indexed-selections.md). $\blacksquare$

@@ -5,6 +5,8 @@ concerns:
   properties: [normal, closed-discrete-continuum, countably-many-regular-open-sets]
 status: lean
 lean: TopologyByExample.MeasureInterval.inner_null
+references:
+  - {source: tall-1976-density-topology, locator: "Corollary 3.8, p. 279", note: "normal subspaces of the density topology"}
 ---
 ## Statement
 

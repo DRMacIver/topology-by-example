@@ -1,10 +1,12 @@
 ---
-name: 'Cardinal functions of positive measurable refinements'
+name: Cardinal functions of measure refinements of positive measure
 kind: general
 concerns:
   properties: [weight-at-most-c, cardinality-c, closed-discrete-continuum, countably-many-open-sets, countably-many-regular-open-sets]
 status: lean
 lean: TopologyByExample.MeasureInterval.fullSize
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 4.10, p. 283", note: "spread, weight and Lindelöf number of the density topology"}
 ---
 ## Statement
 
@@ -13,9 +15,14 @@ of a Lebesgue measurable set of positive finite measure. Then
 $$
 |X|=e(X)=s(X)=hd(X)=hL(X)=L(X)=nw(X)=w(X)=\mathfrak c.
 $$
-Here $e,s,hd,hL,L,nw,w$ denote extent, spread, hereditary density,
-hereditary Lindelöf degree, Lindelöf degree, network weight and
-weight. The space has $\mathfrak c$ clopen sets and $\mathfrak c$
+Here $w$ and $nw$ are the least sizes of a base and of a
+[network](../glossary/network-and-pi-base.md). The Lindelöf degree $L$
+is the least $\kappa$ such that every open cover has a subcover of
+size at most $\kappa$. The extent $e$ and the spread $s$ are the
+suprema of the sizes of closed discrete and of discrete subspaces.
+The hereditary density $hd$ and hereditary Lindelöf degree $hL$ are
+the suprema of the densities and Lindelöf degrees of the subspaces.
+The space has $\mathfrak c$ clopen sets and $\mathfrak c$
 regular open sets, but $2^{\mathfrak c}$ open sets.
 
 ## Proof

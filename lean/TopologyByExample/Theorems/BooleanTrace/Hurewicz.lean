@@ -51,4 +51,27 @@ theorem EventuallyFinite.of_power (h : ∀ n, EventuallyFinite (Fin n → X)) :
 theorem EventuallyFinite.omega (h : ∀ n, EventuallyFinite (Fin n → X)) : OmegaHurewicz X :=
   fun n ↦ EventuallyFinite.hurewicz (h n)
 
+/-- Finite selection off slices and diagonals in the positive powers gives
+eventual finite selection in every finite power and makes all its subspaces
+Hurewicz. -/
+theorem hurewicz_power_subspace (h : ∀ n, 1 ≤ n → EventuallyFiniteAway X n) (n : ℕ) :
+    EventuallyFinite (Fin n → X) ∧ ∀ T : Set (Fin n → X), Hurewicz T := by
+  classical
+  have he : EventuallyFinite (Fin n → X) := by
+    refine eventuallyFinite_power (fun m ↦ ?_) n
+    rcases Nat.eq_zero_or_pos m with rfl | hm
+    · intro I U _
+      have aux (k) : ∃ F : Finset (I k),
+          (∃ j, (default : Fin 0 → X) ∈ U k j) → ∃ i ∈ F, default ∈ U k i := by
+        by_cases hk : ∃ j, (default : Fin 0 → X) ∈ U k j
+        · obtain ⟨j, hj⟩ := hk
+          exact ⟨{j}, fun _ ↦ ⟨j, Finset.mem_singleton_self j, hj⟩⟩
+        · exact ⟨∅, fun hh ↦ (hk hh).elim⟩
+      choose F hF using aux
+      refine ⟨F, ∅, countable_empty, fun t _ _ hu ↦ Eventually.of_forall fun k ↦ ?_⟩
+      obtain rfl := Subsingleton.elim t default
+      exact hF k (hu k)
+    · exact h m hm
+  exact ⟨he, EventuallyFinite.subspace he⟩
+
 end TopologyByExample.BooleanTrace

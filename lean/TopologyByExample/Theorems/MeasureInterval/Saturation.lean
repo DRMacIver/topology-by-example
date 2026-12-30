@@ -106,4 +106,15 @@ theorem density_eq (hf : volume S ≠ ∞) (hm : NullMeasurableSet S volume) (hp
   have hn' : nullUniformityNumber ≤ #(project '' D) := csInf_le' ⟨_, hn, rfl⟩
   exact hn'.trans (mk_image_le.trans hc)
 
+/-- Rational translates of a positive outer measure set meet every positive
+Lebesgue measurable set, and are dense in every measurable refinement. -/
+theorem saturation_dense (ha : volume A ≠ 0) :
+    (∀ C : Set ℝ, NullMeasurableSet C volume → volume C ≠ 0 → (C ∩ saturation A).Nonempty) ∧
+    ∀ T : Set ℝ, volume T ≠ ∞ → NullMeasurableSet T volume →
+      Dense ((project (S := T)) ⁻¹' saturation A) := by
+  refine ⟨fun C hC hp ↦ ?_, fun T hf hm ↦ dense_saturation hf hm ha⟩
+  obtain ⟨B, hb, hB, he⟩ := hC.exists_measurable_subset_ae_eq
+  exact (meets_saturation ha hB ((measure_congr he).trans_ne hp)).mono
+    (inter_subset_inter_left _ hb)
+
 end TopologyByExample.MeasureInterval

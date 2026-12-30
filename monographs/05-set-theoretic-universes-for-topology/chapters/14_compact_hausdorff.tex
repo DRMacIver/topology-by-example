@@ -1,0 +1,1507 @@
+\chapter{Compact Hausdorff Spaces and Tightness}
+\label{ch:compact-hausdorff}
+
+Parts~\ref{part:laws}--\ref{part:universes} treated universal laws across
+all models of set theory. In Part~\ref{part:applications} we turn to flagship
+classical and recent open problems in five branches of general topology
+whose resolutions rely on custom forcing constructions beyond the basic
+combinatorial axioms. We begin with compact Hausdorff spaces. Throughout,
+every theorem states its exact set-theoretic hypothesis and indicates when
+only one consistency direction is established.
+
+\section{\texorpdfstring{Moore--Mr\'owka and Ostaszewski Spaces Under $\CH$}{Moore--Mrowka and Ostaszewski Spaces Under CH}}
+\label{sec:app-ch-moore-mrowka}
+
+Two foundational problems ask whether the Continuum Hypothesis alone decides
+the Moore--Mr\'owka problem (must every countably tight compact Hausdorff
+space be sequential?) and the existence of an Ostaszewski space (a countably
+compact, perfectly normal, noncompact Hausdorff space that is locally
+countable and has every open set countable or cocountable). Under Jensen's
+principle $\Diam$---which implies $\CH$---Ostaszewski
+\cite{ostaszewski-1976} constructed an Ostaszewski space, whose one-point
+compactification is a countably tight, nonsequential compact Hausdorff space.
+
+A stronger theorem shows that $\CH$ itself does not settle either question,
+nor the compactness of perfectly normal countably compact Hausdorff spaces
+(compare Eisworth and Roitman \cite{eisworth-roitman-1999}, who showed that
+$\CH$ is consistent with the absence of Ostaszewski spaces, Eisworth
+\cite{eisworth-2001-ch-first-countable}, and Dow--Eisworth \cite{dow-eisworth-2014-ch-moore-mrowka}).
+
+\begin{theorem}[Independence of Moore--Mr\'owka, Ostaszewski, and Nyikos's question under $\CH$]
+\label{thm:app-ch-moore-mrowka}
+Relative to the consistency of $\ZFC$ (with no large cardinal hypothesis),
+each of the following statements is independent of $\ZFC + \CH$ (and in fact
+of $\ZFC + \GCH$):
+\begin{enumerate}
+  \item Every countably tight compact Hausdorff space is sequential
+    (\law{A}).
+  \item There exists no Ostaszewski space.
+  \item Every perfectly normal countably compact Hausdorff space is compact
+    (\law{N}).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Refutations under $\Diam$.} Ostaszewski's construction
+\cite{ostaszewski-1976} uses $\Diam$ (which implies $\CH$) to define a
+locally compact, locally countable Hausdorff topology on $\omega_1$ in which
+every initial segment is open, every countably infinite set has a limit
+point, and every uncountable closed set contains a final segment. The space
+is therefore countably compact and noncompact, and every open set is countable
+or cocountable, so it is perfectly normal (as verified in the proof of (2)
+below)---refuting (2) and (3).
+
+The space is also hereditarily separable. Suppose that $Y \subseteq \omega_1$
+has no countable dense subset. Recursively choose $y_\alpha \in Y$ for
+$\alpha < \omega_1$ outside the closure of $Y \cap \sup_{\beta < \alpha}
+(y_\beta + 1)$; the sequence is strictly increasing, and $y_\alpha \notin
+\cl{\{y_\beta : \beta < \alpha\}}$. The open set $[0, y_\alpha] \setminus
+\cl{\{y_\beta : \beta < \alpha\}}$ meets $D = \{y_\alpha : \alpha < \omega_1\}$
+only in $y_\alpha$, so $D$ is discrete. Split $D$ into two uncountable pieces;
+an open set containing one piece and missing the other is neither countable nor
+cocountable, a contradiction.
+
+Let $\omega_1 \cup \{\infty\}$ be the one-point compactification, which is
+compact Hausdorff. It is countably tight: points of $\omega_1$ have countable
+neighbourhoods, and if $\infty \in \cl{A}$ with $A \subseteq \omega_1$, then a
+countable dense $B \subseteq A$ also has $\infty \in \cl{B}$. The point
+$\infty$ lies in the closure of $\omega_1$ but is not the limit of any
+sequence in $\omega_1$, since every such sequence has a cluster point in
+$\omega_1$. This refutes (1).
+
+\emph{Affirmations in the $\GCH$ ladder model.} Work in the
+countable-support $\GCH$ ladder model of \cref{thm:gch-ladder-model} (no
+large cardinals required), in which $\CH$ holds together with the
+Point-Family Principle, the Splitting Far-Relation Principle, and the
+Sequentially Compact Point Principle (\cref{def:three-gch-principles}).
+
+\medskip
+\noindent\textbf{Proof of (3) (\law{N}: Nyikos's question).}
+Let $X$ be a countably compact, perfectly normal Hausdorff space. Observe
+first that $X$ has no uncountable discrete subspace: if $D \subseteq X$ is
+discrete, pick open $U_x$ with $U_x \cap D = \{x\}$ and set $W =
+\bigcup_{x \in D} U_x$; by perfect normality $W = \bigcup_{n<\omega} F_n$
+with each $F_n$ closed in $X$. Some $F_n \cap D$ is uncountable (hence
+infinite) and closed discrete in $X$ (if $y \in \cl{F_n \cap D}$, then
+$y \in F_n \subseteq W$, so $y \in U_x$ for some $x \in D$, and $U_x \cap D
+= \{x\}$ forces $y = x$), contradicting countable compactness. Moreover,
+every point $x \in X$ is closed and hence $G_\delta$; in a regular
+countably compact space, a $G_\delta$ point possesses a decreasing
+countable open neighbourhood base $(B_n(x))_{n<\omega}$ with
+$\cl{B_{n+1}(x)} \subseteq B_n(x)$.
+
+Suppose for a contradiction that $X$ is not compact. Since $X$ is countably
+compact, it is not Lindel\"of: fix an open cover $\mathcal{U}$ of $X$ with
+no countable subcover. Recursively choose $y_\alpha \in X$ and $V_\alpha
+\in \mathcal{U}$ ($\alpha < \omega_1$) with $y_\alpha \in V_\alpha
+\setminus \bigcup_{\beta < \alpha} V_\beta$. By perfect normality, the open
+set $W = \bigcup_{\alpha < \omega_1} V_\alpha$ is $F_\sigma$, say $W =
+\bigcup_{n<\omega} F_n$ with each $F_n$ closed in $X$; choose $m$ such that
+$S = \{\alpha < \omega_1 : y_\alpha \in F_m\}$ is uncountable. By
+regularity, choose open $O_\alpha \ni y_\alpha$ with $\cl{O_\alpha}
+\subseteq V_\alpha$. There must exist a countable subset $C = \{d_j : j <
+\omega\} \subseteq \{y_\alpha : \alpha \in S\}$ such that
+$\{\alpha \in S : y_\alpha \in \cl{C}\}$ is uncountable: otherwise, by
+recursion on $\xi < \omega_1$ we could select $\alpha_\xi \in S$ with
+$y_{\alpha_\xi} \notin \cl{\{y_{\alpha_\eta} : \eta < \xi\}}$ and
+$\alpha_\xi > \sup_{\eta < \xi} \alpha_\eta$, making $\{y_{\alpha_\xi} :
+\xi < \omega_1\}$ both left- and right-separated (hence an uncountable
+discrete subspace of $X$), a contradiction.
+
+Now define a point family $(T, \mathcal{A})$ in the sense of
+\cref{def:three-gch-principles}(1): for each $x \in \cl{C}$, set
+$\operatorname{desc}(x) = \{(n, j) \in \omega \times \omega : d_j \in
+B_n(x)\}$; put $T = \{\operatorname{desc}(x) : x \in \cl{C}\}$ and
+$\mathcal{A} = \{d^{-1}[O] : O \subseteq X \text{ open and } \exists \alpha
+< \omega_1,\; \cl{O} \subseteq V_\alpha\}$. We verify all six axioms:
+(i) $T \neq \emptyset$ since $C \neq \emptyset$;
+(ii) rows decrease since $B_{n+1}(x) \subseteq B_n(x)$;
+(iii) every row is nonempty since $C$ is dense in $\cl{C}$;
+(iv) given $(x_k)$ in $\cl{C}$, countable compactness of the closed set
+$\cl{C} \subseteq F_m$ gives a cluster point $x \in \cl{C}$; whenever
+$x_k \in B_n(x)$, some $B_r(x_k) \subseteq B_n(x)$, so
+$\operatorname{desc}(x_k)$ is near $\operatorname{desc}(x)_n$;
+(v) given $x \in \cl{C} \subseteq F_m \subseteq W$, pick $\alpha$ with
+$x \in V_\alpha$, open $O$ with $x \in O \subseteq \cl{O} \subseteq
+V_\alpha$, and $n$ with $\cl{B_n(x)} \subseteq O$; then every $y \in
+\cl{C}$ lies either in $O$ (so $\operatorname{desc}(y)$ is near
+$d^{-1}[O] \in \mathcal{A}$) or in $X \setminus \cl{B_n(x)}$ (so some
+$B_r(y)$ misses $B_n(x)$);
+(vi) given $d^{-1}[O_i] \in \mathcal{A}$ with $\cl{O_i} \subseteq
+V_{\alpha_i}$ ($i < \omega$), let $\beta = \sup_i \alpha_i < \omega_1$ and
+pick $\gamma \in S$ with $\gamma > \beta$ and $y_\gamma \in \cl{C}$; then
+$y_\gamma \notin \cl{O_i}$ for all $i$, so $\operatorname{desc}(y_\gamma)$
+is near no $d^{-1}[O_i]$.
+
+By the Point-Family Principle, $T$ contains an uncountable free subset
+$D$. For each $t \in D$, pick $x_t \in \cl{C}$ with $\operatorname{desc}(x_t)
+= t$ and $n_t < \omega$ witnessing freeness. If $x_s \in B_{n_t}(x_t)$,
+then some $B_r(x_s) \subseteq B_{n_t}(x_t)$, so $s$ is near $t_{n_t}$ and
+$s = t$. Thus $\{x_t : t \in D\}$ is an uncountable discrete subspace of
+$X$, a contradiction. Therefore $X$ is compact.
+
+\medskip
+\noindent\textbf{Proof of (2) (No Ostaszewski space).}
+Let $X$ be a regular, countably compact, locally countable Hausdorff space
+in which every open set is countable or cocountable. Every countable closed
+subset of $X$ is both countably compact and Lindel\"of, hence compact. For
+any two disjoint closed sets $F, G \subseteq X$, either $X \setminus F$ is
+countable (making $G \subseteq X \setminus F$ closed and countable, hence
+compact) or $F$ is countable (hence compact); in a Hausdorff space, a
+compact set and a disjoint closed set are separated by disjoint open sets,
+so $X$ is normal. Moreover, every closed set $F \subseteq X$ is $G_\delta$:
+if $X \setminus F$ is countable, then $F = \bigcap_{y \notin F} (X
+\setminus \{y\})$; if $F$ is countable, pick a countable open neighbourhood
+$U_x$ of each $x \in F$ and put $V = \bigcup_{x \in F} U_x$ (countable and
+open), so $F = V \cap \bigcap_{y \in V \setminus F} (X \setminus \{y\})$.
+Thus $X$ is countably compact and perfectly normal, hence compact by (3),
+contradicting the definition of an Ostaszewski space.
+
+\medskip
+\noindent\textbf{Proof of (1) (\law{A}: Moore--Mr\'owka).}
+Let $X$ be a countably tight compact Hausdorff space. First we show that
+$X$ is sequentially compact: suppose for a contradiction that a sequence
+$u : \omega \to X$ has no convergent subsequence. Define $R(A, B) \iff
+\cl{u[A]} \cap \cl{u[B]} = \emptyset$ for $A, B \subseteq \omega$. By
+compactness and normality of $X$ (Urysohn separation), $R$ is a far
+relation. It is splitting: for any infinite $b \subseteq \omega$, the
+subsequence $(u(n))_{n \in b}$ has at least two distinct cluster points
+$x \neq y$ (else compactness forces convergence to its unique cluster
+point); taking disjoint-closure open neighbourhoods $U \ni x$, $V \ni y$
+yields $A = u^{-1}[U]$, $B = u^{-1}[V]$ with $R(A, B)$ and both $b \cap A$,
+$b \cap B$ infinite. By the Splitting Far-Relation Principle, $R$ has a
+free sequence of pairs $(A_\xi, B_\xi)_{\xi < \omega_1}$. By compactness,
+for each $\eta < \omega_1$ pick $y_\eta \in \bigcap_{\xi \le \eta}
+\cl{u[B_\xi]} \cap \bigcap_{\xi > \eta} \cl{u[A_\xi]}$, and pick
+$x \in \bigcap_{\xi < \omega_1} \cl{\{y_\eta : \eta \ge \xi\}}$. By
+countable tightness, $x \in \cl{\{y_\eta : \eta \in I\}}$ for some countable
+$I \subseteq \omega_1$. Taking $\xi > \sup I$ gives $x \in \cl{u[A_\xi]}
+\cap \cl{u[B_\xi]}$, contradicting $R(A_\xi, B_\xi)$.
+
+Now let $Y \subseteq X$ be sequentially closed and $p \in \cl{Y}$; we show
+$p \in Y$. By countable tightness, pick $u : \omega \to Y$ with $p \in
+\cl{u[\omega]}$, and let $R(A, B) \iff \cl{u[A]} \cap \cl{u[B]} =
+\emptyset$. Let $\mathcal{T}$ be the collection of well-founded
+$\omega$-branching trees whose leaves are labelled by elements of $\omega$;
+then $|\mathcal{T}| = \cont = |\pow{\omega}|$. Define $\operatorname{val} :
+\mathcal{T} \to Y \cap \cl{u[\omega]}$ by well-founded recursion: a leaf
+labelled $n$ maps to $u(n)$, and a node with children $(t_k)_{k<\omega}$
+maps to $\lim_k \operatorname{val}(t_k)$ if the sequence converges in $X$
+(lying in $Y$ because $Y$ is sequentially closed), and to $u(0)$ otherwise.
+Fix a surjection $\pow{\omega} \twoheadrightarrow \mathcal{T}$ and let
+$g : \pow{\omega} \to Y \cap \cl{u[\omega]}$ be the composition with
+$\operatorname{val}$. For each $x \in \pow{\omega}$, pick an ultrafilter
+$y_x$ on $\omega$ with $u \to_{y_x} g(x)$; also pick an ultrafilter $z$
+with $u \to_z p$. Because $X$ is sequentially compact, every sequence in
+$\operatorname{range}(g)$ has a convergent subsequence whose limit lies in
+$\operatorname{range}(g)$ (via a new tree node), so $(y_x)_{x \in
+\pow{\omega}}$ is a sequentially compact family for $R$ (and represents
+every $n \in \omega$ via leaves). As just shown, countable tightness of $X$
+forbids any $\omega_1$-free sequence for $R$. By the Sequentially Compact
+Point Principle, some $x \in \pow{\omega}$ has $z$ and $y_x$ representing
+the same point modulo $R$. By Hausdorffness and regularity of $X$, this
+forces $p = g(x) \in Y$. Hence $X$ is sequential.
+\end{proof}
+
+\section{\texorpdfstring{Radiality of $T_5$ Compacta and Kat\v{e}tov's Square Problem}{Radiality of T\_5 Compacta and Katetov's Square Problem}}
+\label{sec:app-t5-radial}
+
+Recall that a space $X$ is \emph{radial} if whenever $x \in \cl{A}$, there is
+a transfinite sequence in $A$ converging to $x$. Under $\Diam$, Fedorchuk's
+compactum gives a completely normal ($T_5$) compact Hausdorff space that is
+not radial. In the opposite direction, a countable-support iteration adapted
+from Eisworth, Nyikos, and Shelah \cite{eisworth-nyikos-shelah-2006} yields
+consistent radiality without large cardinals.
+
+\begin{theorem}[Consistent radiality of completely normal compact Hausdorff spaces]
+\label{thm:app-t5-radial}
+Relative to $\ZFC$ (with no large cardinal hypothesis), it is consistent
+that \emph{every} completely normal ($T_5$) compact Hausdorff space is
+radial. Moreover, in the same model every ccc (in particular, every
+separable) completely normal compact Hausdorff space is hereditarily
+Lindel\"of and first countable.
+\end{theorem}
+
+\begin{proof}
+Work over a countable transitive model $M \models \CH + 2^{\aleph_1} >
+\aleph_2$ (e.g.\ prepared by $\Add(\omega_1, \aleph_3)$ over $L$,
+\cref{prop:raise-power}). Perform a countable-support iteration of length
+$\omega_2$ adapted from Eisworth, Nyikos, and Shelah
+\cite{eisworth-nyikos-shelah-2006}, interleaving three $\aleph_2$-p.i.c.\
+iterands:
+\begin{enumerate}
+  \item At nonzero limit stages: the \emph{simultaneous ladder forcing}
+    using anchored promises $(u, f, a)$ over all ladders $(R_i)_{i \in I}$
+    on $\omega_1$ increasing modulo finite sets, with forbidden sets
+    $\operatorname{ban}(u, \alpha, e) = \{(i, x) \in u \times \omega_1 :
+    x \in e \lor x \notin R_i(\alpha)\}$, ensuring every ladder hitting
+    all unbounded sets dominates an unbounded set locally modulo finite.
+  \item At odd stages: the \emph{simultaneous space forcing} using anchored
+    promises over a maximal safe subfamily $J \subseteq I$ of topologies on
+    $\omega_1$ equipped with countably complete free closed filter bases
+    $(F_i(\alpha))_{\alpha < \omega_1}$ and inner test tables $H_i(\beta,
+    n)$, forbidding complements of basic opens $U_i$ meeting $F_i(\beta)$.
+  \item At remaining even non-limit stages: Mathias forcing $\Mathias$,
+    driving $\frakb = \fraks = \aleph_2$.
+\end{enumerate}
+By \cref{thm:shelah-preservation,thm:cs-cc}(2), the resulting model $N$
+satisfies: (i) $\cont = \aleph_2 < 2^{\aleph_1}$; (ii) $\fraks > \aleph_1$
+(and $\frakb > \aleph_1$); (iii) the \emph{countable-column dichotomy} (for
+any family $(T_i)_{i<\omega_1}$ of countable subsets of $\omega_1$, there
+exists an uncountable $S \subseteq \omega_1$ such that either $S \cap T_i$
+is finite for all $i$, or every countably infinite $C \subseteq S$ meets
+some $T_i$ infinitely); and (iv) \emph{discrete selection for incidence
+tables} (for any base $(O_i)_{i<\omega_1}$ on $\omega_1 \subseteq X
+\subseteq \omega_2$ with bounded traces on $\omega_1$ satisfying sequential
+expansion along cofinal maps $f : A \to X$ escaping every point below any
+limit $\delta < \omega_1$, there exists an uncountable subset $B \subseteq
+X$ isolated by columns).
+
+\medskip
+\noindent\textbf{Part A: Every ccc $T_5$ compactum is hereditarily
+Lindel\"of (hence perfectly normal and first countable).}
+Suppose for a contradiction that $X$ is a ccc, $T_5$ compact Hausdorff
+space that is not hereditarily Lindel\"of, so it contains a right-separated
+$\omega_1$-sequence $(x_\alpha, U_\alpha)_{\alpha < \omega_1}$ with
+$x_\alpha \in U_\alpha$ open and $x_\beta \notin U_\alpha$ for $\alpha <
+\beta$. For each $\alpha < \omega_1$, choose by Urysohn's lemma a
+continuous $\varphi_\alpha : X \to [0, 1]$ with $\varphi_\alpha(x_\alpha) =
+1$ and $\varphi_\alpha \equiv 0$ on $X \setminus U_\alpha$. Put $q(y)(\alpha)
+= \varphi_\alpha(y)$ and $Y = q[X] \subseteq [0, 1]^{\omega_1}$. As a
+continuous image of $X$ (and closed surjection), $Y$ is compact Hausdorff,
+ccc, $T_5$, of weight $w(Y) \le \aleph_1$, and $r(\alpha) = q(x_\alpha)$ is
+right-separated by $V_\alpha = \{y \in Y : y(\alpha) \neq 0\}$.
+
+First, $Y$ has \emph{countable spread}: if $D = \{p_\alpha : \alpha <
+\omega_1\}$ were discrete in $Y$, fix a base $\mathcal{B}$ of size
+$\le \aleph_1$. For each $J \subseteq \omega_1$, by $T_5$ pick open $U_J$
+containing $\{p_\alpha : \alpha \in J\}$ with $\cl{U_J}$ missing
+$\{p_\alpha : \alpha \notin J\}$, and by ccc pick a maximal pairwise
+disjoint (hence countable) subfamily $\mathcal{C}_J \subseteq \{B \in
+\mathcal{B} : B \subseteq U_J\}$. Then $U_J \subseteq \cl{\bigcup
+\mathcal{C}_J} \subseteq \cl{U_J}$, recovering $J = \{\alpha : p_\alpha \in
+\cl{\bigcup \mathcal{C}_J}\}$ from $\mathcal{C}_J$. This forces
+$2^{\aleph_1} \le |\mathcal{B}|^{\aleph_0} \le \aleph_1^{\aleph_0} \le
+\cont$, contradicting $\cont < 2^{\aleph_1}$. Second, because $w(Y) \le
+\aleph_1 < \fraks$, $Y$ is \emph{sequentially compact} (\cref{cor:law-W}).
+
+Shrink each $V_\alpha$ by normality to open $U_\alpha \ni r(\alpha)$ with
+$\cl{U_\alpha} \subseteq V_\alpha$. Apply the countable-column dichotomy to
+the countable sets $r^{-1}[U_\alpha] \subseteq [0, \alpha]$ to obtain an
+uncountable $S \subseteq \omega_1$. If $S \cap r^{-1}[U_\alpha]$ were
+finite for all $\alpha$, deleting finitely many points from each $U_\alpha$
+would isolate $r[S]$ inside $Y$, contradicting countable spread. Hence
+every countably infinite $C \subseteq S$ meets some $r^{-1}[U_\alpha]$
+infinitely. Set $Z = \operatorname{cl}_{\mathrm{seq}}(r[S]) \subseteq Y$. For any
+$x \in Z$, pick $r(f(n)) \to x$ with $f(n) \in S$; either $\operatorname{range}(f)$
+is finite (so $x = r(i) \in V_i$) or it meets some $r^{-1}[U_i]$
+infinitely (so $x \in \cl{U_i} \subseteq V_i$). Thus every $x \in Z$ has
+an open neighbourhood $V_i$ with $r^{-1}[V_i]$ countable.
+
+Next note that in any $T_5$ compact Hausdorff space $Y$, if $f_n \to x$
+with $f_n \neq x$, then $\{f_n\}$ is closed discrete in the normal space
+$Y \setminus \{x\}$; applying Tietze's extension theorem to $y \mapsto
+\min\{N : \forall n \ge N,\; f_n \neq y\}$ yields a continuous $b : Y
+\setminus \{x\} \to \R$, and the open sets $W_n = \{y \in Y \setminus
+\{x\} : b(y) > n\}$ satisfy $f_n \in W_n$ and eventually lie inside every
+open neighbourhood $O \ni x$ (since $b$ is bounded on compact $Y \setminus
+O$). This implies that $Z$ is sequentially closed (hence sequentially
+compact, of countable spread, and of size $\le |r[S]|^{\aleph_0} \le \cont
+= \aleph_2$). Indexing an $\omega_1$-subset of $S$ into $Z$ and keeping
+basic open sets $(O_i)_{i<\omega_1}$ of $Z$ with countable trace on
+$\omega_1$ yields an incidence table satisfying both base axioms and
+sequential expansion (from sequential compactness plus the Tietze
+expansions above). Applying discrete selection yields an uncountable
+discrete subset of $Z$, contradicting countable spread. Hence $X$ is
+hereditarily Lindel\"of. Every open subset of $X$ is then a countable union of
+closed sets, so $X$ is perfectly normal, and its points, being $G_\delta$ in a
+compact space, have countable character.
+
+\medskip
+\noindent\textbf{Part B: Radiality of every $T_5$ compactum.}
+Let $X$ be any $T_5$ compact Hausdorff space, $A \subseteq X$, and
+$x \in \cl{A}$. If $x \in \cl{B}$ for some countable $B \subseteq A$, then
+$\cl{B}$ is a separable $T_5$ compactum, hence first countable by Part~A,
+so a sequence in $B$ converges to $x$.
+
+Assume now that $x \notin \cl{B}$ for every countable $B \subseteq A$. We
+first prove a \emph{countable-cover lemma}: no countable family of closed
+sets $(P_i)_{i<\omega}$ missing $x$ can cover $A$. Suppose for a
+contradiction that $A \subseteq \bigcup_i P_i$ with $x \notin P_i$ closed.
+Choose closed neighbourhoods $C_i \in \mathcal{N}(x)$ missing $P_i$, and
+set $F = \bigcap_i C_i$. First, $F \cap \cl{A}$ has ccc for pairwise
+disjoint open sets $(V_j)_{j \in J}$ with $d_j \in V_j \cap F \cap \cl{A}$:
+put $E = \{d_j : j \in J\}$ and use $T_5$ to separate $E$ from
+$(\cl{E} \cup \bigcup_j V_j)^c$ (neither set meets the closure of the other)
+by disjoint open $U$ and $W$, and put $W_j = V_j \cap U$. Every compact $P_i$
+(which is disjoint from $F$) meets only finitely many $W_j$: otherwise points
+$p_j \in P_i \cap W_j$ for infinitely many $j$ have an accumulation point
+$z \in P_i \cap \cl{U}$; then $z \notin W$, so $z \in \cl{E} \subseteq F$ or
+$z \in V_j$ for some $j$, and both are impossible, since $P_i \cap F =
+\emptyset$ and $V_j$ contains at most one of the chosen points. Each $W_j$
+meets $A \subseteq \bigcup_i P_i$, so $J$ is countable. Next, note that any
+infinite subset of $X$ contains a discrete countable subset $D = \{d_n\}$;
+taking pairwise disjoint open $V_n \ni d_n$ and shrinking via $T_5$ gives
+open tests $W_n \ni d_n$ eventually contained in every open neighbourhood of
+$\cl{D}$. Put $\mathrm{hull}(A) = \bigcup\{\cl{B} : B \in [A]^{\le
+\aleph_0}\}$; for any countable family of closed neighbourhoods $N_k$ of
+$x$, $\mathrm{hull}(A) \cap \bigcap_k N_k$ is infinite (else picking a
+closed neighbourhood $K$ avoiding it and points $a_t \in A \cap K \cap
+\bigcap_{k \in t} N_k$ yields a cluster point contradiction). Recursively
+build $\aleph_1$ mutually isolated compact closures $K_\alpha =
+\cl{D_\alpha} \subseteq \mathrm{hull}(A) \cap F$ with open tests
+$V_{\alpha, n}$ meeting $F \cap \cl{A}$. For every $J \subseteq \omega_1$,
+separate $\bigcup_{\alpha \in J} K_\alpha$ from $\bigcup_{\alpha \notin J}
+K_\alpha$ by open $U_J$ using $T_5$, and choose a maximal pairwise disjoint
+(hence countable) subset $M_J \subseteq \{(\alpha, n) : V_{\alpha, n}
+\subseteq U_J\}$. Then $J = \{\alpha < \omega_1 : K_\alpha \cap \cl{\bigcup_{p
+\in M_J} V_p} \neq \emptyset\}$, giving $2^{\aleph_1} \le |\omega_1 \times
+\omega|^{\aleph_0} \le \cont$, contradicting $\cont < 2^{\aleph_1}$.
+
+Now choose a family $\mathcal{S} \subseteq \pow{A}$ of \emph{minimum
+cardinality} $\kappa = |\mathcal{S}|$ such that $x \notin \cl{a}$ for all
+$a \in \mathcal{S}$ and $x \in \cl{B}$, where $B = \bigcup \mathcal{S}$.
+By the countable-cover lemma, $\kappa > \aleph_0$. Enumerate $\mathcal{S} =
+\{e_i : i < \kappa\}$, put $L_i = \bigcup_{j \le i} e_j$ (so $x \notin
+\cl{L_i}$ by minimality of $\kappa$), choose closed neighbourhoods
+$C_i \in \mathcal{N}(x)$ missing $\cl{L_i}$, and set $F = \cl{B} \cap
+\bigcap_{i<\kappa} C_i$. Then $F$ must be finite: otherwise, applying the
+open-test construction to $F$ and picking $b_n \in W_n \cap B$ gives a
+countable $D \subseteq B$ and $y \in F \cap \cl{D}$; choosing $f(z) <
+\kappa$ with $z \in e_{f(z)}$, either $f[D]$ is bounded by some $i <
+\kappa$ (putting $y \in \cl{L_i} \cap C_i = \emptyset$) or $f[D]$ is
+unbounded in $\kappa$ (giving $B \subseteq \bigcup_{z \in D} \cl{L_{f(z)}}$,
+contradicting the countable-cover lemma). Thus $F \setminus \{x\}$ is closed
+and misses $x$; choose a closed neighbourhood $T \in \mathcal{N}(x)$
+missing $F \setminus \{x\}$ and set $W_i = C_i \cap T$. For each
+$i < \kappa$, minimality of $\kappa$ yields $z_i \in B \cap \bigcap_{j \le
+i} W_j$. For any open neighbourhood $U \ni x$, the compact set $\cl{B}
+\setminus U$ is covered by $\{X \setminus W_i : i < \kappa\}$ (since
+$\cl{B} \cap \bigcap_i W_i \subseteq F \cap T \subseteq \{x\} \subseteq U$),
+so finitely many $X \setminus W_{i_1}, \dots, X \setminus W_{i_m}$ cover
+it; putting $i_0 = \max_r i_r$, every $j \ge i_0$ has $z_j \in U$. Thus
+$(z_i)_{i<\kappa}$ is a transfinite sequence in $A$ converging to $x$,
+proving that $X$ is radial.
+\end{proof}
+
+Kat\v{e}tov's problem asks whether a compact Hausdorff space $X$ whose square
+$X^2$ is hereditarily normal ($T_5$) must be metrizable. Larson and
+Todor\v{c}evi\'c \cite{larson-todorcevic-2002-katetov-problem} resolved the
+consistency of a positive answer using a Souslin-tree extension of a model
+of restricted Martin's axiom.
+
+\begin{theorem}[Larson--Todor\v{c}evi\'c's theorem on $T_5$ squares \cite{larson-todorcevic-2002-katetov-problem}]
+\label{thm:app-katetov-square}
+Relative to $\ZFC$, it is consistent (in a Souslin-tree extension of a model
+of a restricted form of Martin's axiom, with $2^{\aleph_1} = \cont =
+\aleph_2$) that every compact Hausdorff space $X$ whose square $X^2$ is
+hereditarily normal is metrizable.
+\end{theorem}
+
+\begin{proof}
+We first describe the Larson--Todor\v{c}evi\'c model. Start from $L$
+($\GCH + \Diam$), construct a \emph{merging} binary Souslin tree
+$S \subseteq 2^{<\omega_1}$ (closed under arbitrary coordinatewise choices
+between two nodes on the same level), run a finite-support ccc iteration of
+length $\omega_2$ preserving $S$ as a Souslin tree to force $\cont =
+2^{\aleph_1} = \aleph_2$ and $\MA(S)$ (Martin's axiom at $\aleph_1$ for
+posets that remain ccc after forcing with $S$), and finally force with $S$
+itself. In the resulting extension $N[G]$, three principles hold:
+\begin{enumerate}
+  \item $\cont = 2^{\aleph_1} = \aleph_2$, and hence by Shelah's theorem
+    $\Diam(T)$ holds for every stationary $T \subseteq \omega_2 \cap
+    \cf(\omega)$ with any countable alphabet;
+  \item \emph{Club separation:} for any relation $R(\alpha, i, \beta, j)$
+    ($\alpha, \beta < \omega_1$, $i, j \in \N$) monotone in $i, j$, if for
+    every $A \subseteq \omega_1$ there exists $h : \omega_1 \to \N$ with
+    $R(\alpha, h(\alpha), \beta, h(\beta))$ whenever $\beta < \alpha$ and
+    $(\alpha \in A \nleftrightarrow \beta \in A)$, then there exist a club
+    $C \subseteq \omega_1$ and $l : \omega_1 \to \N$ such that
+    $R(\alpha, l(\alpha), \beta, l(\beta))$ for all $\alpha \in C$ and
+    $\beta < \alpha$ (forced by $S$: at a cut $\alpha$ closed under name
+    decision levels, flipping bit $\alpha$ stays in $S$ and transfers the
+    forced value $n_\alpha$ to the same side of $A$);
+  \item \emph{Finite incidence:} call $T : \omega_1 \to [\omega_1]^{\le
+    \aleph_0}$ \emph{escaping} if every uniform ultrafilter $D$ on
+    $\omega_1$ contains $(U_n)_{n<\omega}$ such that every $T(b)$ misses
+    some $U_n$. Then every escaping $T$ admits $h : \omega_1 \to \N$ such
+    that $\{a \in T(b) : h(a) = n\}$ is finite for all $n \in \N$ and
+    $b < \omega_1$ (forced using $\MA(S)$ on the poset of finite subsets
+    $p \subseteq X \times \omega$ forbidding new $(x, n)$ from conflicting
+    with old $(y, m)$ when $n < m$ and $(x, y) \in R$, which stays ccc in
+    $N[G]$ by merging of $S$).
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Step 1: First-countable $T_5$ compacta are hereditarily
+paracompact.}
+Let $Z$ be a first-countable $T_5$ compact Hausdorff space (so $|Z| \le
+\cont = \aleph_2$ by Arhangel'ski\u{\i}'s theorem), and let $Y \subseteq Z$
+be open. Call $D \subseteq Y$ a \emph{patch} if $D$ is open in $Z$ and
+$Y \cap \cl{D} \subseteq D$.
+
+\begin{itemize}
+  \item \emph{Stationary open expansion:} Suppose $B \subseteq \omega_1$ is
+    stationary, $y : \omega_1 \to Z$ is injective on $B$, and
+    $(U_b)_{b<\omega_1}$ are open $\sigma$-compact sets covering $y[B]$ with
+    each $\{a \in B : y_a \in U_b\}$ countable. Exhaust each $U_b$ by
+    compact $L_{b,m} \subseteq U_b$ with $U_b = \bigcup_m \Int(L_{b,m})$,
+    reindex as $(K_i)_{i<\omega_1}$, and put $T(i) = \{a \in B : y_a \in
+    K_i\}$. Then $T$ is escaping (a uniform ultrafilter $D \ni B$ has
+    limit outside $\bigcup_b U_b$, whose countable local base misses each
+    $K_i$). Finite incidence yields a stationary colour class $C \subseteq
+    B$ with $y[C]$ locally finite in $\bigcup_b U_b$ (hence discrete).
+    Applying club separation to antitone bases $(W(a, n))$ at $y_a$ and
+    $T_5$-separations of bipartitions of $C$ yields a stationary $A
+    \subseteq C$ with pairwise disjoint open $O_a = W(a, f(a)) \ni y_a$.
+    Shrinking by $T_5$ to $V_a = O_a \cap G$ (separating $\cl{y[A]}$ from
+    $(Z \setminus \bigcup_{a \in A} O_a) \setminus \cl{y[A]}$) ensures that
+    every $\sigma$-compact $K$ either inside $\bigcup_b U_b$ or disjoint
+    from $\cl{y[B]}$ meets only countably many $V_a$.
+  \item \emph{Lindel\"of boundaries:} If $S \subseteq Y$ is open
+    $\sigma$-compact and $Y \cap \cl{S} \setminus S$ were not Lindel\"of,
+    a right-separated $(y_a)_{a<\omega_1}$ with open $\sigma$-compact
+    $U_a \ni y_a$ would yield by stationary open expansion a stationary
+    $A$ and open $V_a \ni y_a$ of which $S$ meets only countably many,
+    contradicting $y_a \in \cl{S}$. Thus $Y \cap \cl{S}$ is Lindel\"of and
+    covered by a larger open $\sigma$-compact $V \subseteq Y$.
+  \item \emph{$\omega_1$-chains:} Given Lindel\"of $K_a \subseteq Y$
+    ($a < \omega_1$), recursively choose open $\sigma$-compact $U_a
+    \subseteq Y$ containing $K_a \cup (Y \cap \cl{\bigcup_{b<a} U_b})$. By
+    first countability, $Z' = \bigcup_{a<\omega_1} U_a$ is a patch. The bad
+    cuts $B = \{a < \omega_1 : Y \cap \cl{\bigcup_{b<a} U_b} \not\subseteq
+    \bigcup_{b<a} U_b\}$ are nonstationary (otherwise pick $y_a$ witnessing
+    badness, apply stationary expansion to get $V_a \ni y_a$ meeting each
+    $U_b$ countably, choose $f(a) < a$ with $U_{f(a)} \cap V_a \neq
+    \emptyset$, and press down to a constant $b$, contradiction). Taking a
+    club $C \subseteq (\omega_1 \setminus B) \cup \{0\}$ and letting $r(a)$
+    be the next element of $C$ above $a$ partitions $Z'$ into $\sigma$-compact
+    patches $D_a = (\bigcup_{c<r(a)} U_c) \setminus (\bigcup_{c<a} U_c)$.
+  \item \emph{$\omega_2$-chain via $\Diam(A)$:} Since $|Y| \le \aleph_2$,
+    build an increasing $\omega_2$-chain $(U_a)_{a<\omega_2}$ of patches
+    covering $Y$, each partitioned as $U_a = \bigsqcup_{i<\omega_1} Q_{a,i}$
+    into $\sigma$-compact patches. Every bad cut $a < \omega_2$ has
+    countable cofinality (by first countability). If the bad cuts were
+    stationary, pick witnesses $y_a$ with $z_n \in Q_{b_n, i_n}$ ($b_n < a$,
+    $z_n \to y_a$), enlarge $\{y_a\} \cup \bigcup_n Q_{b_n, i_n}$ to open
+    $\sigma$-compact $P_a \subseteq U_a$, thin to a stationary $A$ with
+    $b < a \implies y_b \notin P_a$, and apply $\Diam(A)$ (at $\cf(\omega)$)
+    to obtain a stationary $S \subseteq A$ with pairwise disjoint open
+    $O_a \ni y_a$, shrunk to $V_a \ni y_a$. For each $a \in S$, pick
+    $f(a) < a$ and $i(a) < \omega_1$ with $Q_{f(a), i(a)} \subseteq P_a$
+    meeting $V_a$. Pressing down twice fixes $(b, j)$ on a stationary
+    $S' \subseteq S$, forcing $Q_{b,j}$ to meet uncountably many $V_a$,
+    contradiction. Cutting along a club of good cuts splits $Y$ into
+    pairwise disjoint clopen $\sigma$-compact (hence Lindel\"of) patches,
+    so $Y$ is paracompact.
+\end{itemize}
+
+\medskip
+\noindent\textbf{Step 2: Metrizability of $X$ when $X^2$ is $T_5$.}
+Assume $X$ is infinite compact Hausdorff with $X^2$ hereditarily normal.
+By Kat\v{e}tov's theorem, $X$ is perfectly normal: pick a countably
+infinite $E \subseteq X$ and a cluster point $x$ of $E$; put $Y = E \cup
+\{x\}$ and pick countable $C \subseteq Y \setminus \{x\}$ with $x \in
+\cl{C}$. For any closed $F \subseteq X$, the sets $(X \setminus F) \times
+\{x\}$ and $F \times C$ are separated in $X \times Y \hookrightarrow X^2$;
+taking disjoint open $U \supseteq (X \setminus F) \times \{x\}$ and
+$V \supseteq F \times C$ writes $F = \bigcap_{z \in C} \{w : (w, z) \in
+V\}$ as a $G_\delta$. Hence $X$ (and $X^2$) is first countable.
+
+By Step~1, $X^2 \setminus \Delta$ is paracompact. By regularity, fix a
+locally finite open cover $(V_i)_{i \in \iota}$ of $X^2 \setminus \Delta$
+with $\cl{V_i} \subseteq X^2 \setminus \Delta$. For any countable
+$A \subseteq X$, the index set $\mathrm{Ind}(A) = \{i : V_i \cap (A \times
+X) \neq \emptyset\}$ is countable (each $(a, x) \in V_i$ lies in some
+compact $\{a\} \times (X \setminus B_n(a)) \subseteq X^2 \setminus \Delta$,
+meeting only finitely many $V_i$). Choose a function $p(F, A) \in X$
+witnessing $\forall a \in A,\; (a, q) \in \bigcup_{i \in F} V_i$ whenever
+such $q$ exists, and close off recursively: $S_0 = \emptyset$,
+$S_{n+1} = S_n \cup \{p(F, S_n) : F \subseteq \mathrm{Ind}(S_n) \text{
+finite}\}$, and $A = \bigcup_n S_n$ (countable). Then $A$ is dense in $X$:
+if some $x \notin \cl{A}$, the compact set $\cl{A} \times \{x\} \subseteq
+X^2 \setminus \Delta$ meets only finitely many $V_i$ ($i \in F$); openness
+gives $F \subseteq \mathrm{Ind}(S_N)$ for some $N$. For each $n \ge N$,
+$x$ witnesses that $q_n = p(F, S_n) \in S_{n+1}$ satisfies $(a, q_n) \in
+\bigcup_{i \in F} V_i$ for all $a \in S_n$. Any cluster point $z \in
+\cl{A}$ of $(q_n)$ satisfies $(a, z) \in \cl{\bigcup_{i \in F} V_i}$ for
+all $a \in A$, hence $(z, z) \in \bigcup_{i \in F} \cl{V_i} \subseteq X^2
+\setminus \Delta$, a contradiction. By density of $A$, every $V_i$ meets
+$A \times X$, so $\mathrm{Ind}(A)$ is countable and $\Delta =
+\bigcap_{i \in \mathrm{Ind}(A)} (X^2 \setminus \cl{V_i})$ is $G_\delta$.
+By \v{S}neider's theorem, $X$ is metrizable.
+\end{proof}
+
+\section{\texorpdfstring{Sokolov Compacta and Point-Finite Families in $C_p(X)$}{Sokolov Compacta and Point-Finite Families in C\_p(X)}}
+\label{sec:app-sokolov}
+
+A space $X$ is a \emph{Sokolov space} \cite{tkachuk-2005-nice-class} if for every
+countable family of closed sets in finite powers of $X$, there exists a
+continuous map $r : X \to X$ whose image has a countable network and which
+preserves every set in the family ($r^n(F) \subseteq F$ for every $F \subseteq
+X^n$ in the family). A compact
+Sokolov space is countably tight, and the closures of its countable subsets
+are metrizable.
+
+\begin{theorem}[Independence of metrizability for Sokolov compacta]
+\label{thm:app-sokolov}
+Relative to $\ZFC$, the statement ``every compact Sokolov space $X$ such that
+every point-finite family of nonempty open subsets of $C_p(X)$ is countable
+is metrizable'' is independent of $\ZFC$.
+\end{theorem}
+
+\begin{proof}
+\emph{Positive consistency.} Work in a tight-model extension obtained by a
+countable-support iteration of length $\omega_2$ over a countable
+transitive model of $V = L$, followed by forcing with a merging binary
+Souslin tree (no large cardinals required). This model satisfies the
+$P$-ideal alternative $P_{22}$, introduced by Eisworth and Nyikos
+\cite{eisworth-nyikos-2009} and used by Dow and Tall
+\cite{dow-tall-2017-pfa-s}: for every stationary $S \subseteq \omega_1$ and
+every $P$-ideal $J \subseteq [S]^{\le \aleph_0}$ (meaning $J$ contains
+$[S]^{<\omega}$, is downward closed and closed under finite unions, and
+every sequence $(A_n)$ in $J$ admits $A \in J$ with $A_n \setminus A$
+finite for all $n$), either there is a stationary $E \subseteq S$ with
+$[E]^{\le \aleph_0} \subseteq J$, or there is a stationary $D \subseteq S$
+with $J \cap \pow{D} \subseteq [D]^{<\omega}$.
+
+Let $X$ be a compact Hausdorff Sokolov space such that every point-finite
+family of nonempty open subsets of $C_p(X)$ is countable. We prove that $X$
+is metrizable in four steps.
+
+\emph{Step~1: Closures of countable subsets are second countable.}
+For any countable $D = \{d_n : n < \omega\} \subseteq X$, apply the Sokolov
+property to preserve the closed singletons $\{(d_n, d_n)\} \subseteq X^2$.
+This produces a continuous $f : X \to X$ fixing $D$ (hence fixing $\cl{D}$
+pointwise) such that $f[X]$ has a countable network. Thus $\cl{D} \subseteq
+f[X]$ is a compact Hausdorff space with a countable network, and is
+therefore second countable (hence metrizable).
+
+\emph{Step~2: $X$ is countably tight.}
+Suppose for a contradiction that $X$ has uncountable tightness, so it
+contains a free sequence $(x_\alpha)_{\alpha < \omega_1}$: setting
+$B_\alpha = \cl{\{x_\beta : \beta < \alpha\}}$ and $A_\alpha =
+\cl{\{x_\beta : \beta \ge \alpha\}}$, we have $B_\alpha \cap A_\alpha =
+\emptyset$ and $T = \cl{\{x_\alpha : \alpha < \omega_1\}} = B_\alpha \cup
+A_\alpha$ for every $\alpha < \omega_1$. Apply the Sokolov property to
+preserve the four closed relations
+\[
+  D_0 = T \times X, \quad
+  D_1 = \Big(\bigcap_{\alpha < \omega_1} A_\alpha\Big) \times X, \quad
+  D_2 = B_1 \times X,
+\]
+and
+\[
+  D_3 = \{(s, t) \in X^2 : \forall \alpha < \omega_1,\;
+  t \in B_{\alpha+1} \lor s \in A_\alpha\}.
+\]
+Let $f : X \to X$ be continuous preserving $D_0, \dots, D_3$ with a
+countable network $\mathcal{N}$ on $f[X]$. For each $M \in \mathcal{N}$
+that is disjoint from $A_{\alpha}$ for some $\alpha < \omega_1$, pick the
+least such $\alpha_M$; since $\mathcal{N}$ is countable, choose
+$\delta < \omega_1$ above all $\alpha_M$. Then any $y \in f[X] \cap
+A_\delta$ belongs to every $A_\alpha$ (for if $y \notin A_\alpha$, pick
+$M \in \mathcal{N}$ with $y \in M \subseteq X \setminus A_\alpha$, forcing
+$\alpha_M \le \alpha$ and $y \notin A_\delta$). Pick $t \in T$ with
+$f(t) \notin B_\delta$ minimizing $\alpha$ such that $t \notin A_\alpha$
+(or $t \in \bigcap_\alpha A_\alpha$ if no such $\alpha$ exists, using
+$D_1$). Then $f(t) \in T \setminus B_\delta \subseteq A_\delta$, so
+$f(t) \in \bigcap_\alpha A_\alpha$. Let $J = \{\alpha < \omega_1 :
+\forall s \in T,\; (s \notin A_{\alpha+1} \implies f(s) \in B_\delta)\}$.
+If $J = \emptyset$, then $t \notin A_1$, hence $t \in B_1$, so $f(t) \in
+B_1$ by $D_2$, contradicting $f(t) \in A_1$. If $J \neq \emptyset$, let
+$c \in T$ be a cluster point of $(x_\alpha)_{\alpha \in J}$; each
+$x_\alpha \in B_{\alpha+1}$ maps into $B_\delta$, so $f(c) \in B_\delta$.
+On the other hand, whenever $t \in A_{\alpha+1}$ we have $\alpha \in J$
+and hence $c \in A_\alpha$ (as every $x_\beta$ with $\beta \ge \alpha$ lies
+in $A_\alpha$), so $(c, t) \in D_3$. Preservation of $D_3$ at $\delta$
+forces $f(t) \in B_{\delta+1}$ or $f(c) \in A_\delta$, contradicting
+$f(t) \in A_{\delta+1}$ and $f(c) \in B_\delta$.
+
+\emph{Step~3: Diagonal-accumulating pairs.}
+Assume for a contradiction that $X$ is not metrizable (equivalently, not
+second countable). By Step~1, no countable subset of $X$ is dense. Build
+recursively $x_\alpha \in X \setminus K_\alpha$, where $K_\alpha =
+\cl{\{x_\beta : \beta < \alpha\}}$, and put $Y = \cl{\{x_\alpha : \alpha <
+\omega_1\}}$. Then $Y$ is not second countable, each $K_\alpha$ is second
+countable (Step~1), and $Y = \bigcup_{\alpha < \omega_1} K_\alpha$ (Step~2).
+For each $\alpha < \omega_1$, cover the Lindel\"of space
+$(K_\alpha \times K_\alpha) \setminus \Delta$ by countably many open
+rectangles $U^1_{\alpha, n} \times U^2_{\alpha, n}$ with disjoint
+closures. Because $Y$ is compact Hausdorff and not second countable, it
+cannot have a $G_\delta$-diagonal, so for every $\alpha < \omega_1$ we can
+choose a pair $p_\alpha = (y_\alpha, z_\alpha) \in (Y \times Y) \setminus
+\Delta$ lying outside all $U^1_{\beta, n} \times U^2_{\beta, n}$ with
+$\beta < \alpha$ and $n < \omega$. For every uncountable $D \subseteq
+\omega_1$, $\cl{p[D]} \cap \Delta \neq \emptyset$: otherwise compact
+$\cl{p[D]}$ would be covered by finitely many rectangles
+$U^1_{\beta, n} \times U^2_{\beta, n}$ with $\beta \le b$, missing
+$p_\alpha$ for every $\alpha \in D$ with $\alpha > b$.
+
+\emph{Step~4: Applying $P_{22}$.}
+Define
+\[
+  J = \{A \in [\omega_1]^{\le \aleph_0} : \forall \text{ open }
+  O \supseteq \Delta,\; \{\alpha \in A : p_\alpha \notin O\}
+  \text{ is finite}\}.
+\]
+To see that $J$ is a $P$-ideal, given $(A_n)_{n<\omega}$ in $J$, note that
+$K = \cl{\{y_\alpha, z_\alpha : \alpha \in \bigcup_n A_n\}}$ is compact
+metrizable (Step~1), so there exist decreasing open sets $W_k \supseteq
+\Delta_X$ in $X^2$ whose traces on $K^2$ form a neighbourhood base at
+$\Delta_K$. Putting $B = \bigcup_n \{\alpha \in A_n : p_\alpha \in W_n\}$,
+each $A_n \setminus B$ is finite and $B \in J$. Apply $P_{22}$ to
+$S = \omega_1$ and $J$:
+\begin{itemize}
+  \item If a stationary $E \subseteq \omega_1$ satisfies
+    $[E]^{\le \aleph_0} \subseteq J$, then the nonempty (by Urysohn's
+    lemma) open sets $W_\alpha = \{f \in C_p(X) : f(y_\alpha) < 0 \text{
+    and } f(z_\alpha) > 1\}$ ($\alpha \in E$) form a point-finite family:
+    if $f \in W_\alpha$ for all $\alpha$ in some countably infinite $A
+    \subseteq E$, then $O = \{(u, v) \in X^2 : f(v) < f(u) + 1\}$ is an
+    open neighbourhood of $\Delta$ missing $p[A]$, contradicting $A \in J$.
+    This contradicts our hypothesis on $C_p(X)$.
+  \item If a stationary $D \subseteq \omega_1$ satisfies
+    $J \cap \pow{D} \subseteq [D]^{<\omega}$, pick $c \in \cl{p[D]} \cap
+    \Delta$ (Step~3). Since $X \times X$ is countably tight (by
+    Step~2, as a product of two countably tight compact Hausdorff spaces is
+    countably tight),
+    pick countable $C \subseteq p[D]$ with $c \in \cl{C}$, let $K =
+    \cl{\pi_1[C] \cup \pi_2[C]}$ (metrizable), take open $W_k \supseteq
+    \Delta$ as above, and pick distinct $\alpha_k \in D$ with
+    $p_{\alpha_k} \in W_k \cap C$. Then $\{\alpha_k : k < \omega\}
+    \subseteq D$ is infinite and lies in $J$, contradiction.
+\end{itemize}
+Hence $X$ is metrizable.
+
+\emph{Negative consistency under $\Diam$.}
+Let $\mathrm{Pt} = \omega_1 \times \N$, writing $\mathrm{lev}((\mu, i)) =
+\mu$. A \emph{ladder of tuples} $L = (q, z, g)$ assigns to each
+$\mu < \omega_1$ an arity $q(\mu) \in \N$, points $z(\mu, k, i) \in
+\mathrm{Pt}$ ($k \in \N$, $i < q(\mu)$), and levels $g(\mu, k) < \omega_1$
+such that: (i) $g(\mu, k) < \mathrm{lev}(z(\mu, k, i)) < \mu$;
+(ii) if $q(\mu) > 0$, then $\forall \beta < \mu\, \forall^\infty k\,
+(g(\mu, k) \ge \beta)$; (iii) $j < k \implies \mathrm{lev}(z(\mu, j, i))
+\le g(\mu, k)$; and (iv) $i \mapsto z(\mu, k, i)$ is injective on
+$\{0, \dots, q(\mu) - 1\}$.
+
+Define basic open neighbourhoods $\mathrm{nhd}(x, m)$ by transfinite
+recursion on $\mathrm{lev}(x) = \mu$: let $\mathrm{pick}(\mu, k)$ be the
+least $n \in \N$ such that the sets $\mathrm{nhd}(z(\mu, k, i), n)$
+($i < q(\mu)$) are pairwise disjoint and all contained in
+$\{\mathrm{lev} > g(\mu, k)\}$, and put
+\[
+  \mathrm{nhd}((\mu, i), m) = \{(\mu, i)\} \cup
+  \begin{cases}
+    \bigcup_{k \ge m} \mathrm{nhd}(z(\mu, k, i), \mathrm{pick}(\mu, k))
+    & \text{if } i < q(\mu), \\
+    \emptyset & \text{if } i \ge q(\mu).
+  \end{cases}
+\]
+By induction on $\mu$, the resulting topology on $\mathrm{Pt}$ is locally
+compact Hausdorff, every $\mathrm{nhd}(x, m)$ is compact open,
+$\{\mathrm{lev} < \mu\}$ is open (and closed whenever $q(\mu) = 0$),
+$z(\mu, k, i) \to (\mu, i)$ as $k \to \infty$ for $i < q(\mu)$, and every
+compact subset has bounded level. Let $K = \mathrm{Pt} \cup \{\infty\}$
+be its one-point compactification. Then $K$ is not metrizable, because its
+open subspace $\mathrm{Pt}$ is not Lindel\"of (covered by
+$\{\mathrm{lev} < \mu\}$).
+
+Suppose $S_0 = \{\mu < \omega_1 : q(\mu) = 0\}$ is stationary. For each
+$\delta \in S_0$, the retraction $\mathrm{cut}_\delta : K \to K$ fixing
+$\{\mathrm{lev} < \delta\}$ pointwise and sending all other points
+(including $\infty$) to $\infty$ is continuous with countable range. For
+any closed $F \subseteq K^n$, the set $B_F = \{\delta < \omega_1 : \exists
+p \in F,\; \mathrm{cut}_\delta \circ p \notin F\}$ is nonstationary:
+otherwise, by Fodor's lemma, $\mathrm{cut}_\delta \circ p_\delta = a$ is
+constant on a stationary $S \subseteq B_F$, and then $p_\delta \to a$ as
+$\delta \to \omega_1$ in $S$ (fixed coordinates stay equal, while
+$\infty$-coordinates exceed every compact level bound), forcing $a \in F$,
+a contradiction. Given any sequence of closed sets $F_n \subseteq K^{n+1}$,
+picking $\delta \in S_0 \setminus \bigcup_n B_{F_n}$ shows that $K$ is a
+Sokolov compactum (compare Sokolov \cite{sokolov-1993}).
+
+To construct $L$ using $\Diam$, fix a $\Diam$-sequence
+$(G_\mu)_{\mu < \omega_1}$ and an injection $c$ coding finite lists of
+points of $\mathrm{Pt}$ into $\omega_1$. Call $G_\mu$ \emph{rich} at
+$(\mu, q)$ ($q > 0$) if for every $\beta < \mu$ there is an injective
+$q$-tuple $z$ with $c(z) \in G_\mu$ and all coordinates at levels in
+$(\beta, \mu)$. If $\mu > 0$ and $G_\mu$ is rich at some $q > 0$, choose
+$q(\mu) = q$ and extract tuples $z(\mu, k, \cdot)$ coded in $G_\mu$ with
+cofinal $g(\mu, k)$; otherwise put $q(\mu) = 0$. Then $S_0 \supseteq
+\{\mu : G_\mu = \emptyset\}$ is stationary, and for any $q > 0$, any
+unbounded $S \subseteq \omega_1$, any injective $q$-tuples $w_\alpha :
+\{0, \dots, q-1\} \to \mathrm{Pt}$ ($\alpha \in S$) with
+$\mathrm{lev}(w_\alpha(i)) \ge \alpha$, and any $\beta < \omega_1$,
+intersecting $\{\mu : G_\mu = \{c(w_\alpha) : \alpha \in S\} \cap \mu\}$
+with the closure club above $\beta$ yields $\delta > \beta$ with
+$q(\delta) = q$ and every $z(\delta, k, \cdot) = w_{a_k}$ for some
+$a_k \in S$.
+
+Finally, suppose for a contradiction that $(U_\alpha)_{\alpha < \omega_1}$
+is an uncountable point-finite family of nonempty open subsets of $C_p(K)$.
+For each $\alpha > 0$, pick $f_\alpha \in U_\alpha$, a tolerance
+$1/(N_\alpha + 1)$, a finite constraint $\rho_\alpha$ on $\infty$ and points of
+level $< \alpha$ (matching $f_\alpha$ on rational-valued checks), and an
+injective tuple $w_\alpha$ of length $q_\alpha > 0$ of points of level
+$\ge \alpha$ (containing $(\alpha, 0)$) with rational target values
+$c_\alpha(i)$ such that matching $\rho_\alpha$ and $c_\alpha$ within
+$1/(N_\alpha + 1)$ guarantees membership in $U_\alpha$. By Fodor's lemma,
+$(N_\alpha, \rho_\alpha, (c_\alpha(0), \dots, c_\alpha(q_\alpha - 1))) =
+(N_0, \rho_0, l)$ is constant on a stationary $S \subseteq \omega_1$. Fix
+$\alpha_0 \in S$ and put $q_0 = |l| > 0$. By the guessing property of $L$,
+find $\delta > \alpha_0$ with $q(\delta) = q_0$ and $z(\delta, k, i) =
+w_{a_k}(i)$ for a sequence $(a_k)$ in $S$ (necessarily injective since
+$\mathrm{lev}(z(\delta, k, 0))$ strictly increases). Pick a continuous
+function $g \in C(K, \R)$ agreeing with $f_{\alpha_0}$ on the finite set
+of points in $\rho_0$ (each equal to $\infty$ or at a level
+$< \alpha_0 < \delta$) and taking
+value $l_i$ at $(\delta, i)$ for each $i < q_0$. Because
+$w_{a_k}(i) = z(\delta, k, i) \to (\delta, i)$ as $k \to \infty$,
+continuity of $g$ places $g \in U_{a_k}$ for all sufficiently large $k$,
+contradicting point-finiteness.
+\end{proof}
+
+\section{Small Hereditarily Separable Efimov-Type Compacta}
+\label{sec:app-efimov}
+
+An \emph{Efimov space} is an infinite compact Hausdorff space containing
+neither a nontrivial convergent sequence nor a topological copy of $\beta\N$.
+When $\cont < 2^{\aleph_1}$, and in particular under $\CH$, no such space has
+cardinality at most $\cont$, by the following consequence of the
+\v{C}ech--Posp\'{\i}\v{s}il argument.
+
+\begin{lemma}[Small compacta have convergent sequences]
+\label{lem:app-small-compacta-sequences}
+Every infinite compact Hausdorff space of cardinality less than
+$2^{\aleph_1}$ contains a nontrivial convergent sequence.
+\end{lemma}
+
+\begin{proof}
+Let $X$ be such a space. Suppose first that $X$ is scattered. The set $X'$ of
+nonisolated points is closed, and nonempty because $X$ is infinite and
+compact, so it has a relatively isolated point $x$. Choose a compact
+neighbourhood $C$ of $x$ with $C \cap X' = \{x\}$. Then $C$ is infinite, and
+all its points except $x$ are isolated in $X$. Every open set containing $x$
+contains all but finitely many points of $C$, so any injective sequence in
+$C \setminus \{x\}$ converges to $x$.
+
+Otherwise $X$ contains a nonempty closed subspace $K$ without isolated points.
+We claim that some $x \in K$ is a $G_\delta$ point of $K$. If not, then every
+nonempty closed $G_\delta$ subset of $K$ has at least two points, and Urysohn
+functions separating two of them give two disjoint nonempty closed $G_\delta$
+subsets of it. Hence we can choose nonempty closed $G_\delta$ sets $K_s
+\subseteq K$ for $s \in 2^{<\omega_1}$ with $K_\emptyset = K$, with $K_{s
+^\frown 0}$ and $K_{s^\frown 1}$ disjoint subsets of $K_s$, and with $K_s =
+\bigcap_{\alpha < \mathrm{ht}(s)} K_{s \upharpoonright \alpha}$ at limit
+levels, where compactness keeps $K_s$ nonempty. For $b \in 2^{\omega_1}$ the
+sets $\bigcap_{\alpha < \omega_1} K_{b \upharpoonright \alpha}$ are nonempty
+and pairwise disjoint, so $|X| \ge 2^{\aleph_1}$, a contradiction. So let $x$
+be a $G_\delta$ point of $K$. By compactness $x$ has a countable neighbourhood
+base in $K$, and it is not isolated in $K$, so a nontrivial sequence in $K$
+converges to $x$.
+\end{proof}
+
+In contrast, adding $\aleph_2$ Cohen reals to $L$ produces a hereditarily
+separable compactum of cardinality at most $\cont$ with no nontrivial
+convergent sequence; here $2^{\aleph_1} = \cont$. It is an Efimov space, since
+$|\beta\N| = 2^{\cont} > \cont$.
+
+\begin{theorem}[Small hereditarily separable compactum without convergent sequences in the Cohen model]
+\label{thm:app-efimov-cohen}
+Over $L$ (or any common ground $M \models \GCH$ containing a normal binary
+Souslin tree), adding $\aleph_2$ Cohen reals yields a model satisfying
+$2^{\aleph_1} = \cont = \aleph_2$ and preserving the Souslin tree, in which
+there exists an infinite, zero-dimensional, hereditarily separable (hence
+countably tight) compact Hausdorff space of cardinality at most $\cont$ with
+no nontrivial convergent sequence.
+\end{theorem}
+
+\begin{proof}
+Work over a countable transitive model $M \models V = L$ (giving $\GCH +
+\Diam$, and hence a normal binary Souslin tree $T \in M$), and force with
+the Cohen poset $\mathbb{P} = \Add(\omega, \omega_2)^M$ to obtain
+$N = M[G]$.
+
+\emph{Step~1: The Cohen model, Souslin tree survival, and simultaneous
+splitting.}
+Nice-name counting yields $2^{\aleph_1} = \cont = \aleph_2$ (and
+$\fraks = \aleph_1$). By the $\Delta$-system lemma applied to the finite
+supports of conditions, $\Add(\omega, \omega_2)$ satisfies Knaster's
+property~(K); hence for any ground-model ccc poset $Q$, the product
+$\mathbb{P} \times Q$ is ccc, so $Q$ remains ccc in $N$. Applying this to
+$Q = T$ (and noting that ccc forcing preserves $\omega_1$ and countable
+levels), $T$ survives as a normal binary Souslin tree in $N$.
+
+Index $\pow{\N}$ (written $\mathrm{Code}$) by $\omega_2$, and let
+$\mathrm{row}(i) : \N \to 2$ be the $i$-th Cohen real. For any countable
+relation $R \subseteq \mathrm{Code} \times \N$, by ccc $R$ has a nice name
+supported on a countable set of Cohen coordinates $\mathrm{bad}(R)
+\subseteq \mathrm{Code}$. For any $P \subseteq \mathrm{Code}$, write
+$\mathrm{numbers}(R, P) = \{n \in \N : \exists a \in P,\; (a, n) \in R\}$.
+By closing off a countable elementary-like subset $L \subseteq \omega_2$
+that captures nice names for $P \cap L$ and $Q \cap L$ using only
+coordinates in $L$, any Cohen coordinate $i \notin L \cup \mathrm{bad}(R)$
+is independent of $L$, $P \cap L$, $Q \cap L$, and $R$, and hence takes
+both values $0$ and $1$ infinitely often on every infinite set
+$\mathrm{numbers}(R, P \cap L)$ (and likewise for $Q \cap L$). Thus $N$
+satisfies the \emph{simultaneous splitting principle}: for all $P, Q
+\subseteq \mathrm{Code}$ and every operation $H : [\mathrm{Code}]^{<\omega}
+\to [\mathrm{Code}]^{\le \aleph_0}$, there is a countable $H$-closed $L
+\subseteq \mathrm{Code}$ such that every $\mathrm{row}(i)$ with $i \notin
+L \cup \mathrm{bad}(R)$ splits $\mathrm{numbers}(R, P \cap L)$ and
+$\mathrm{numbers}(R, Q \cap L)$ whenever they are infinite.
+
+\emph{Step~2: The recursive Boolean matrix space.}
+Let $\mathrm{Branch} = 2^{\omega_1}$ (of size $2^{\aleph_1} = \cont$) and
+$\mathrm{Node} = 2^{<\omega_1}$. For $x \in \mathrm{Branch}$ and
+$i < \omega_1$, write $\mathrm{path}(x, i) = x \upharpoonright i$, and for
+$t \in \mathrm{Node}$ of height $i$ and $j < i$, write
+$\mathrm{ancestor}(t, j) = t \upharpoonright j$. Fix an injection
+$\mathrm{num}_i : i \hookrightarrow \N$ for each $i < \omega_1$ and a
+colouring $\mathrm{paint} : \mathrm{Node} \to \N \to 2$ (chosen below).
+Define $\mathrm{read}(x, t) \in \{0, 1\}$ by well-founded recursion on
+$i = \mathrm{ht}(t)$:
+\begin{itemize}
+  \item if $t = \mathrm{path}(x, i)$, set $\mathrm{read}(x, t) = x(i)$;
+  \item if $t \neq \mathrm{path}(x, i)$, set
+    \[
+      D(x, t) = \{\mathrm{num}_i(j) : j < i,\;
+      \mathrm{read}(x, \mathrm{ancestor}(t, j)) \neq t(j)\}
+    \]
+    (nonempty because at the least $j < i$ with $x(j) \neq t(j)$ we have
+    $\mathrm{read}(x, \mathrm{ancestor}(t, j)) = x(j) \neq t(j)$), and put
+    $\mathrm{read}(x, t) = \mathrm{paint}(t)(\min D(x, t))$.
+\end{itemize}
+Equip $\mathrm{Branch}$ with the topology induced by $\mathrm{read} :
+\mathrm{Branch} \to 2^{\mathrm{Node}}$. Distinct branches $x \neq y$
+disagree at their least differing coordinate $i$, where
+$\mathrm{read}(x, \mathrm{path}(x, i)) = x(i) \neq y(i) =
+\mathrm{read}(y, \mathrm{path}(x, i))$, so $\mathrm{read}$ is injective.
+
+We verify \emph{local determination}: for every $x \in \mathrm{Branch}$ and
+$t \in \mathrm{Node}$, there is a finite $F \subseteq \omega_1$ such that
+whenever $y \in \mathrm{Branch}$ satisfies $\mathrm{read}(y, \mathrm{path}(x, i))
+= x(i)$ for all $i \in F$, we have $\mathrm{read}(y, t) = \mathrm{read}(x, t)$.
+By induction on $\mathrm{ht}(t) = i$: if $t = \mathrm{path}(x, i)$, take
+$F = \{i\}$; otherwise let $n_0 = \min D(x, t)$, note that $J = \{j < i :
+\mathrm{num}_i(j) \le n_0\}$ is finite because $\mathrm{num}_i$ is
+injective, pick finite $F_j$ for each $j \in J$ by induction, and set
+$F = \bigcup_{j \in J} F_j$. Then $\min D(y, t) = n_0$, giving
+$\mathrm{read}(y, t) = \mathrm{paint}(t)(n_0) = \mathrm{read}(x, t)$.
+
+It follows that $\mathrm{range}(\mathrm{read})$ is closed in the compact
+zero-dimensional Hausdorff cube $2^{\mathrm{Node}}$: any $u \in
+\cl{\mathrm{range}(\mathrm{read})}$ decodes recursively to $x \in
+\mathrm{Branch}$ via $x(i) = u(\mathrm{path}(x, i))$, and local
+determination at $(x, t)$ gives a basic clopen neighbourhood of $u$
+meeting $\mathrm{range}(\mathrm{read})$ at some $\mathrm{read}(y)$ with
+$u(t) = \mathrm{read}(y, t) = \mathrm{read}(x, t)$. Hence $\mathrm{Branch}$
+is infinite, compact, Hausdorff, zero-dimensional, and of size $\cont$.
+
+\emph{Step~3: Choosing $\mathrm{paint}$ from the Cohen rows.}
+Since $2^{\aleph_1} = \cont = |\mathrm{Code}|$, fix mutually disjoint
+injections $b : \mathrm{Branch} \hookrightarrow \mathrm{Code}$,
+$e : \mathrm{Node} \times 2 \hookrightarrow \mathrm{Code}$, and
+$\mathrm{pool} : \mathrm{Node} \times \omega_1 \hookrightarrow
+\mathrm{Code}$. For a branch $x$ first diverging from $t$ at level
+$j < \mathrm{ht}(t)$---meaning $\mathrm{token}(x, j) = (\mathrm{path}(x, j),
+x(j)) = (\mathrm{ancestor}(t, j), 1 - t(j)) =: \mathrm{opposite}(t, j)$---the
+set $D(x, t)$ depends only on $j$ and the values of $\mathrm{paint}$ on
+strict ancestors of $t$. Hence
+\[
+  R_t = \bigcup_{j < \mathrm{ht}(t)} \{(e(\mathrm{opposite}(t, j)),\,
+  \min D(x, t)) : \mathrm{token}(x, j) = \mathrm{opposite}(t, j)\}
+\]
+is a countable relation determined strictly below level $\mathrm{ht}(t)$.
+By transfinite recursion on $\mathrm{ht}(t) < \omega_1$, since
+$\mathrm{bad}(R_t)$ is countable while $\{\mathrm{pool}(t, \alpha) :
+\alpha < \omega_1\}$ is uncountable, choose $a(t) = \mathrm{pool}(t, f(t))
+\notin \mathrm{bad}(R_t)$ and set $\mathrm{paint}(t) = \mathrm{row}(a(t))$.
+
+\emph{Step~4: Reflection, hereditary separability, and no convergent
+sequences.}
+Given $A, B \subseteq \mathrm{Branch}$, define $\mathrm{observed}(A) =
+\{e(\mathrm{token}(x, j)) : x \in A,\; j < \omega_1\}$, and let
+$H : [\mathrm{Code}]^{<\omega} \to [\mathrm{Code}]^{\le \aleph_0}$ close
+a finite $F$ under: (1) $a(t) \in F \mapsto e(t, 0)$; (2) ancestors of
+nodes with $e(t, u) \in F$; (3) seen tokens $e(\mathrm{token}(x, j))$ for
+$b(x) \in F$, $e(t, u) \in F$, and $j \le \mathrm{ht}(t)$; (4) the first
+difference token $e(\mathrm{token}(x, i))$ for distinct $b(x), b(y) \in F$;
+and (5) one representative $b(y)$ in $A$ (resp.\ $B$) for each finite
+pattern of values $(\mathrm{read}(x, t), \mathrm{token}(x, \mathrm{ht}(t)))$
+over $e(t, u) \in F$.
+
+Applying simultaneous splitting to $(\mathrm{observed}(A),
+\mathrm{observed}(B), H)$ produces a countable $H$-closed $L \subseteq
+\mathrm{Code}$. Set $K = \{t \in \mathrm{Node} : \exists u,\; e(t, u) \in
+L\}$ (countable downward-closed subtree), $C = \{x \in A : b(x) \in L\}$,
+$E = \{x \in B : b(x) \in L\}$, and $\delta = \sup_{t \in K} (\mathrm{ht}(t)
++ 1) < \omega_1$. Then:
+\begin{itemize}
+  \item For every $x \in A \setminus C$ and finite $T \subseteq K$,
+    infinitely many $y \in C$ satisfy $\mathrm{read}(y, t) =
+    \mathrm{read}(x, t)$ for all $t \in T$ (by (5), avoiding any finite
+    already-chosen subset).
+  \item For every $t \notin K$, at most one $y \in C$ agrees with $t$ on
+    all $j < \min(\mathrm{ht}(t), \delta)$ (two distinct such branches
+    would have their first difference $i \in K$ by (4), so $i < \delta$ and
+    $t = \mathrm{path}(y, \mathrm{ht}(t)) \in K$, contradiction).
+  \item Consequently, for any $t \notin K$, the disagreement numbers
+    $\{\min D(y, t) : y \in C\}$ outside that at-most-one exception equal
+    $\mathrm{numbers}(R_t, \mathrm{observed}(A) \cap L)$ (since the first
+    divergence occurs below $\delta$). Because $a(t) \notin L \cup
+    \mathrm{bad}(R_t)$, $\mathrm{paint}(t)$ splits this set whenever it is
+    infinite. Since any finite $F \subseteq \mathrm{ht}(t)$ constrains only
+    $\mathrm{num}_{\mathrm{ht}(t)}(j) \le \max_{j \in F}
+    \mathrm{num}_{\mathrm{ht}(t)}(j)$, we obtain the \emph{splitting property}:
+    for any $x \in \mathrm{Branch}$ and $i < \omega_1$ with $t =
+    \mathrm{path}(x, i) \notin K$, if every finite $F \subseteq i$ has
+    infinitely many $y \in C$ agreeing with $x$ on $\mathrm{path}(x, j)$
+    ($j \in F$), then both values $e \in \{0, 1\}$ occur for
+    $\mathrm{read}(y, t) = e$ on infinitely many such $y \in C$.
+\end{itemize}
+
+For \emph{hereditary separability}, take any $A \subseteq \mathrm{Branch}$
+and apply reflection to $(A, \emptyset)$ to get countable $C \subseteq A$
+and $K$. For any $x \in A \setminus C$, induction on $\max F$ (using the
+splitting property when $\mathrm{path}(x, i) \notin K$ and recurrence when
+$\mathrm{path}(x, i) \in K$) shows that infinitely many $y \in C$ agree
+with $x$ on every finite on-path set $F$; by local determination,
+$x \in \cl{C}$. Thus $A$ is separable (and hence $\mathrm{Branch}$ is
+countably tight). (Applying reflection to two separated sets $A, B$
+similarly projects them to separated sets in the metrizable cube $2^K$,
+showing that $\mathrm{Branch}$ is even completely normal.)
+
+For \emph{no nontrivial convergent sequences}, suppose $f : \N \to
+\mathrm{Branch}$ is injective with $f(n) \to x$. Apply reflection to
+$(\mathrm{range}(f), \emptyset)$ to get countable $C \subseteq
+\mathrm{range}(f)$ and $K$. Then $C$ is infinite (either
+$\mathrm{range}(f) \subseteq C$, or some point of $\mathrm{range}(f)
+\setminus C$ accumulates on $C$). Since $K$ is countable, pick $i <
+\omega_1$ with $t = \mathrm{path}(x, i) \notin K$. Because $f(n) \to x$ and
+$f$ is injective, every finite $F \subseteq i$ has infinitely many $y \in C$
+agreeing with $x$ on $\mathrm{path}(x, j)$ ($j \in F$). By the splitting
+property with $F = \emptyset$ and $e = 1 - x(i)$, infinitely many $y \in C
+\subseteq \mathrm{range}(f)$ satisfy $\mathrm{read}(y, t) = 1 - x(i)$,
+contradicting $\mathrm{read}(f(n), t) \to \mathrm{read}(x, t) = x(i)$.
+\end{proof}
+
+\section{Eberlein Compacta and Zero-Dimensional Closed Subspaces}
+\label{sec:app-eberlein}
+
+Recall that an \emph{Eberlein compactum} is a compact Hausdorff space
+homeomorphic to a weakly compact subset of a Banach space (equivalently, a
+compact subspace of $c_0(\kappa)$ with the pointwise topology). Marciszewski
+\cite{marciszewski-2021-eberlein-problems} asked whether every
+nonmetrizable Eberlein compactum contains a nonmetrizable zero-dimensional
+closed subspace.
+
+\begin{theorem}[Independence for zero-dimensional subspaces of Eberlein compacta]
+\label{thm:app-eberlein}
+The statement ``every nonmetrizable Eberlein compactum contains a
+nonmetrizable zero-dimensional closed subspace'' is independent of $\ZFC$
+(without large cardinals): it fails under $\CH$ and holds under
+$\MA(\aleph_1)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Failure under $\CH$ \cite{marciszewski-2021-eberlein-problems}.}
+Under $\CH$, let $X \subseteq [0, 1]$ be a Luzin set
+(\cref{prop:luzin-sierpinski}): $X$ is uncountable and meets every meagre
+(in particular, every nowhere dense) subset of $[0, 1]$ in a countable set.
+Give $X$ the discrete topology and let $X_\infty = X \cup
+\{\infty\}$ be its one-point compactification. Form the closed subspace
+\[
+  \mathrm{Dup}(X) = \{(b, \infty) : b \in [0, 1]\} \cup
+  \{(x, x) : x \in X\} \subseteq [0, 1] \times X_\infty,
+\]
+writing $\mathrm{base}(b) = (b, \infty)$ and $\mathrm{block}(x) = (x, x)$.
+Each singleton $\{\mathrm{block}(x)\}$ is clopen, and basic open
+neighbourhoods of $\mathrm{base}(b)$ have the form
+$\{\mathrm{base}(c) : c \in O\} \cup \{\mathrm{block}(x) : x \in (O \cap
+X) \setminus E\}$ for open $O \ni b$ in $[0, 1]$ and finite $E \subseteq
+X$.
+
+Define $\iota : \mathrm{Dup}(X) \to \R^{\{\ast\} \cup X}$ by
+$\iota(\mathrm{base}(b))(\ast) = b$, $\iota(\mathrm{base}(b))(y) = 0$,
+$\iota(\mathrm{block}(x))(\ast) = x$, and $\iota(\mathrm{block}(x))(y) =
+\delta_{x, y}$. Since the first projection is continuous and each
+$\{\mathrm{block}(x)\}$ is clopen, $\iota$ is a continuous injection from
+a compact Hausdorff space, hence a topological embedding. Every image point
+has at most two nonzero coordinates, so $\iota[\mathrm{Dup}(X)] \subseteq
+c_0(\{\ast\} \cup X)$, proving that $\mathrm{Dup}(X)$ is an Eberlein
+compactum. It is nonmetrizable because the uncountable family of isolated
+singletons $\{\mathrm{block}(x)\}$ ($x \in X$) forces $w(\mathrm{Dup}(X))
+\ge |X| \ge \aleph_1$. (In fact $w(\mathrm{Dup}(X)) = \aleph_1$.)
+
+Now let $L \subseteq \mathrm{Dup}(X)$ be any closed zero-dimensional
+subspace, and put $Y = \{x \in X : \mathrm{block}(x) \in L\}$.
+\begin{itemize}
+  \item If $Y$ is countable, then every $z \in L$ vanishes under $\iota$
+    outside the countable coordinate set $\{\ast\} \cup Y$, so $L$ embeds
+    into $\R^{\{\ast\} \cup Y}$ and is metrizable.
+  \item If $Y$ is uncountable, let $C = \cl{Y}$ in $[0, 1]$. Because $X$ is
+    Luzin and $Y \subseteq X \cap C$ is uncountable, $C$ is not nowhere
+    dense, so $\Int(C) \neq \emptyset$. For every $b \in \Int(C)$, we must
+    have $\mathrm{base}(b) \in L$: otherwise, since $L$ is closed, there
+    exist open $O \ni b$ and finite $E \subseteq X$ such that
+    $\mathrm{block}(x) \notin L$ for all $x \in (O \cap X) \setminus E$;
+    yet $O \cap \Int(C)$ is a nonempty open subset of $[0, 1]$ and $Y$ is
+    dense in $C$, so $O \cap \Int(C) \cap Y$ is infinite and contains some
+    $x \notin E$, a contradiction. Choosing $c < d$ with $[c, d] \subseteq
+    \Int(C)$, the interval $\mathrm{base}[[c, d]] \subseteq L$ is a
+    nontrivial connected subset of $L$, contradicting that a compact
+    Hausdorff zero-dimensional space is totally disconnected.
+\end{itemize}
+Thus every zero-dimensional closed subspace of $\mathrm{Dup}(X)$ is
+metrizable.
+
+\emph{Truth under $\MA(\aleph_1)$.}
+Assume $\MA(\aleph_1)$, and let $K$ be a nonmetrizable Eberlein compactum,
+embedded via $e : K \hookrightarrow c_0(\Gamma)$. For each $x \in K$,
+$\mathrm{supp}(e(x)) = \{\gamma \in \Gamma : e(x)(\gamma) \neq 0\}$ is
+countable. The set $A = \{\gamma \in \Gamma : \exists x \in K,\;
+e(x)(\gamma) \neq 0\}$ must be uncountable (else $K$ would embed into
+$\R^A$ and be metrizable). Pick distinct coordinates $(i_\alpha)_{\alpha <
+\omega_1}$ in $A$ and points $x_\alpha \in K$ with $f_\alpha(i_\alpha)
+\neq 0$, where $f_\alpha = e(x_\alpha) \in c_0(\Gamma)$. Put
+$\Gamma_0 = \bigcup_{\alpha < \omega_1} \mathrm{supp}(f_\alpha)$, so
+$|\Gamma_0| \le \aleph_1$.
+
+Define a forcing poset $\mathbb{P}$ of pairs $p = (s_p, h_p)$, where
+$s_p \in [\omega_1]^{<\omega}$, $h_p \in [\Gamma \times \mathbb{Q} \times
+\mathbb{Q}]^{<\omega}$ is a finite set of triples $(\gamma, c, d)$ with
+$c \cdot d > 0$ (so $0 \notin [c, d]$), and $f_\alpha(\gamma) \notin
+(c, d)$ for all $\alpha \in s_p$ and $(\gamma, c, d) \in h_p$. Order
+$\mathbb{P}$ by reverse inclusion on both coordinates: $p \le q$ if and
+only if $s_q \subseteq s_p$ and $h_q \subseteq h_p$. (So $p, q$ are
+compatible whenever $f_\alpha(\gamma) \notin (c, d)$ holds for all cross
+pairs between $s_p, h_q$ and between $s_q, h_p$.)
+
+We verify that $\mathbb{P}$ is ccc. Let $A_0 \subseteq \mathbb{P}$ be
+uncountable, and let $F(p) = \{\gamma : \exists c, d,\; (\gamma, c, d) \in
+h_p\}$. By the $\Delta$-system lemma (\cref{lem:delta-system}), thin $A_0$
+to an uncountable $T$ whose sets $F(p)$ form a $\Delta$-system with finite
+root $R$. Because every $(\gamma, c, d) \in h_p$ has $c \cdot d > 0$, pick
+$n(p) \in \N$ such that $|y| \ge 1/(n(p) + 1)$ for all $(\gamma, c, d) \in
+h_p$ and $y \in (c, d)$. Since $R$ is finite and $\mathbb{Q}, \N$ are
+countable, thin $T$ further to an uncountable $T'$ on which both
+$h_R = \{t \in h_p : t_1 \in R\}$ and $n_0 = n(p)$ are constant. For each
+$p \in T'$, set
+\[
+  H(p) = \bigcup_{\alpha \in s_p} \{\gamma \in \Gamma : |f_\alpha(\gamma)|
+  \ge 1/(n_0 + 1)\}
+\]
+and $\mathrm{bad}(p) = \{q \in T' : H(p) \cap (F(q) \setminus R) \neq
+\emptyset\}$. Since $s_p$ is finite and each $f_\alpha \in c_0(\Gamma)$,
+$H(p)$ is finite; since the petals $F(q) \setminus R$ ($q \in T'$) are
+pairwise disjoint, $\mathrm{bad}(p)$ is finite. Moreover, if $p, q \in T'$
+and $q \notin \mathrm{bad}(p)$, then $f_\alpha(\gamma) \notin (c, d)$ for
+all $\alpha \in s_p$ and $(\gamma, c, d) \in h_q$ (for $\gamma \in R$, use
+$h_R \subseteq h_p$; for $\gamma \notin R$, use $\gamma \notin H(p)$, so
+$|f_\alpha(\gamma)| < 1/(n_0 + 1)$ while every $y \in (c, d)$ has $|y| \ge
+1/(n_0 + 1)$). Picking a countably infinite sequence $(u_i)_{i<\omega}$ of
+distinct elements of $T'$, choose $q \in T' \setminus \bigcup_i (\{u_i\}
+\cup \mathrm{bad}(u_i))$; since $\mathrm{bad}(q)$ is finite, choose $i$
+with $u_i \notin \mathrm{bad}(q)$. Then $u_i$ and $q$ are distinct and
+compatible. Hence $\mathbb{P}$ is ccc.
+
+By ccc, there exists $q \in \mathbb{P}$ such that every extension $r \le q$
+is compatible with $(\{\alpha\}, \emptyset)$ for uncountably many
+$\alpha < \omega_1$. In the ccc cone $\mathbb{P}_{\le q}$, the following
+$\le \aleph_1$ sets are dense:
+\begin{itemize}
+  \item $D_1(\beta) = \{r \le q : \exists \alpha \ge \beta,\; \alpha \in
+    s_r\}$ for $\beta < \omega_1$ (by choice of $q$);
+  \item $D_2(\gamma, a, b) = \{r \le q : \exists c, d \in \mathbb{Q},\;
+    a \le c < d \le b \land (\gamma, c, d) \in h_r\}$ for $\gamma \in
+    \Gamma_0$ and rational $a < b$ (given $r \le q$, the finite set
+    $\{0\} \cup \{f_\alpha(\gamma) : \alpha \in s_r\}$ misses some closed
+    rational subinterval $[c, d] \subseteq (a, b)$ with $c \cdot d > 0$).
+\end{itemize}
+By $\MA(\aleph_1)$, take a filter $G \subseteq \mathbb{P}_{\le q}$ meeting
+all $D_1(\beta)$ and $D_2(\gamma, a, b)$, and put $S = \bigcup_{r \in G}
+s_r$. Then $S \subseteq \omega_1$ is uncountable. Let
+$L = \cl{\{x_\alpha : \alpha \in S\}} \subseteq K$.
+
+To see that $L$ is zero-dimensional, since $L$ is compact Hausdorff it
+suffices to show that it is totally disconnected, i.e.\ that no coordinate
+projection $y \mapsto e(y)(\gamma)$ maps $L$ onto a set containing a
+nondegenerate interval $[a, b]$. If $\gamma \in \Gamma_0$, pick rationals
+$a < a' < b' < b$; meeting $D_2(\gamma, a', b')$ gives $a \le c < d \le b$
+with $e(x_\alpha)(\gamma) \notin (c, d)$ for all $\alpha \in S$, hence
+(since $(c, d)^c$ is closed) $e(y)(\gamma) \notin (c, d)$ for all $y \in
+L$, omitting $(c + d)/2$. If $\gamma \notin \Gamma_0$, then $e(y)(\gamma) =
+0$ for all $y \in L$.
+
+Finally, $L$ is nonmetrizable: if $L$ were compact metrizable, it would
+have a countable dense subset $D \subseteq L$, and $B = \bigcup_{d \in D}
+\mathrm{supp}(e(d))$ would be countable; then $e(y)(\gamma) = 0$ for all
+$y \in L$ and $\gamma \notin B$, forcing $i_\alpha \in B$ for every
+$\alpha \in S$, contradicting the uncountability of $S$ and injectivity of
+$\alpha \mapsto i_\alpha$.
+\end{proof}
+
+\section{\texorpdfstring{Sequential Order $\omega_1$ Without $\CH$}{Sequential Order omega\_1 Without CH}}
+\label{sec:app-seq-order}
+
+The \emph{sequential order} $\mathrm{so}(X)$ of a sequential space $X$ is
+the least ordinal $\alpha \le \omega_1$ such that iterating sequential
+closure $\alpha$ times closes every subset of $X$. Constructing a compact
+scattered sequential space of sequential order $\omega_1$ is straightforward
+under $\CH$, and Gaspar-Arreola, Hern\'andez-Hern\'andez, and Hru\v{s}\'ak
+\cite{gaspar-hernandez-hrusak-2018} showed that it also succeeds in the
+Cohen model, where $\CH$ fails.
+
+\begin{theorem}[Sequential order $\omega_1$ with $\neg\CH$ \cite{gaspar-hernandez-hrusak-2018}]
+\label{thm:app-seq-order}
+The assertion ``$\neg\CH$ and there exists a compact scattered sequential
+Hausdorff space of sequential order $\omega_1$'' is independent of $\ZFC$
+(without large cardinals).
+\end{theorem}
+
+\begin{proof}
+Clearly $\CH$ refutes the conjunction by negating $\neg\CH$. For the
+consistent affirmative direction, force with $\Add(\omega, \omega_2)$ over
+a countable transitive model $M \models V = L$. Then $\covM > \aleph_1$
+(so $\neg\CH$ holds). We first isolate the stationary escape principle
+forced in this model, then build compact scattered sequential spaces of
+every successor countable order $\beta + 1$, and finally take the
+one-point compactification of their disjoint union.
+
+\emph{Step~1: Stationary escape in the Cohen model.}
+Let $\mathrm{Table} = ([\omega_1]^{<\omega} \times \omega) \to (\omega_1
+\times \omega \times \omega)$. Say $f : \mathrm{Table} \to \alpha$
+\emph{reads below $a < \omega_1$} if for every $t \in \mathrm{Table}$ there
+is a finite $s \subseteq [a]^{<\omega} \times \omega$ such that $t' \upharpoonright
+s = t \upharpoonright s \implies f(t') = f(t)$. We claim the model
+satisfies \emph{stationary escape}: for every stationary $S \subseteq
+\omega_1$ and every $T : \omega_1 \to \mathrm{Table} \to \omega \to \omega$
+such that $t \mapsto T(a, t, m)$ reads below $a$ for all $a \in S$ and
+$m < \omega$, there exists $g : \omega_1 \to \omega^\omega$ such that for
+every $t \in \mathrm{Table}$, the set
+\[
+  \{a \in S : \exists^\infty n < \omega,\; T(a, t, n) < g(a)(n)\}
+\]
+is stationary.
+
+Indeed, encode pairs $(q, t(q))$ injectively into $\omega_1$ to convert $t$
+into a subset $X \subseteq \omega_1$ and $T$ into a rule book $R$ of
+records $(a, n, k, s)$ ($s \in [a]^{<\omega}$), writing $\mathrm{Offers}(R,
+X, a, n, k)$ when some $s \subseteq X$ satisfies $(a, n, k, s) \in R$. A
+nice name for $R$ uses at most $\aleph_1$ Cohen coordinates; pick an
+injection $j : \omega_1 \hookrightarrow \omega_2$ avoiding them, fix an
+injection $\pi : \omega \times \omega \hookrightarrow \omega$, and decode
+$g(a)(n)$ as the least $r$ where the $j(a)$-th Cohen real equals $1$ at
+$\pi(n, r)$. Given $X \subseteq \omega_1$, a nice name for $X$ decides each
+$i \in X$ on countably many Cohen coordinates; let $b(i) < \omega_1$ bound
+all $a$ with $j(a)$ in that support. At any $b$-closed ordinal $a \in S$,
+coordinate $j(a)$ is untouched by both $R$ and $X \cap a$. Given any
+condition $p$ and $N < \omega$, pick a column $n \ge N$ not yet touched by
+$p$ on coordinate $j(a)$, find $r \le p$ still free on column $n$ of
+$j(a)$ and forcing $\mathrm{Offers}(R, X, a, n, k)$ for some $k$, and
+extend $r$ on coordinate $j(a)$ by placing $0$ at $\pi(n, 0), \dots,
+\pi(n, k)$ and $1$ at $\pi(n, k + 1)$ to force $g(a)(n) = k + 1 > k$.
+Intersecting the resulting club of $b$-closed ordinals (also closed under
+the query encoding) with $S$ gives the desired stationary set.
+
+\emph{Step~2: Cone systems and their topology.}
+Call $(X, R, \mathrm{rk})$ (with $R \subseteq X \times X$ and $\mathrm{rk} :
+X \to \mathrm{Ord}$) a \emph{cone system} if:
+\begin{enumerate}
+  \item $R(p, p)$ for all $p \in X$, and $R(y, p) \land y \neq p \implies
+    \mathrm{rk}(y) < \mathrm{rk}(p)$;
+  \item if $\neg R(p, q)$, then $\{y : R(y, p) \land R(y, q)\}$ is covered
+    by finitely many cones $\{y : R(y, r)\}$ with $\mathrm{rk}(r) <
+    \mathrm{rk}(p)$;
+  \item if $R(p, q)$, then $\{y : R(y, p) \land \neg R(y, q)\}$ is covered
+    by finitely many cones $\{y : R(y, r)\}$ with $\mathrm{rk}(r) <
+    \mathrm{rk}(p)$;
+  \item for every $p \in X$, either $\mathrm{rk}(p) = 0$, or
+    $\mathrm{rk}(p) = \varepsilon + 1$ and there is an infinite $S
+    \subseteq \{y : R(y, p)\}$ with $\mathrm{rk}(y) \le \varepsilon$ on
+    $S$ and $\{y \in S : \mathrm{rk}(y) \le \gamma\}$ finite for all
+    $\gamma < \varepsilon$ (write $\mathrm{rlim}(S, \varepsilon)$);
+  \item there is a top point $t \in X$ with $\mathrm{rk}(t) > 0$ and
+    $R(y, t)$ for all $y \in X$.
+\end{enumerate}
+Topologise $X$ with the subbase of all cones $\mathrm{cone}(q) = \{y :
+R(y, q)\}$ and their complements (every cone is clopen). Then:
+\begin{itemize}
+  \item \emph{Compact:} for any ultrafilter $u$ on $X$, pick $x$ of minimum
+    rank with $\mathrm{cone}(x) \in u$; by (2) and (3), $u \to x$.
+  \item \emph{Hausdorff:} if $p \neq q$, then $\neg(R(p, q) \land R(q, p))$
+    by (1), so $\mathrm{cone}(p)$ or $\mathrm{cone}(q)$ separates them.
+  \item \emph{Scattered:} an element $p$ of minimum rank in any nonempty
+    $S \subseteq X$ satisfies $S \cap \mathrm{cone}(p) = \{p\}$.
+\end{itemize}
+Notice also that if $\mathrm{rlim}(S, \varepsilon)$ and
+$S \subseteq \mathrm{cone}(z)$ with $\mathrm{rk}(z) = \varepsilon + 1$,
+then every injective enumeration of $S$ converges to $z$: for any $q$, the
+points of $S$ disagreeing with $z$ on $q$ are covered by finitely many
+cones of rank $\le \varepsilon$ (by (2) and (3)), each meeting $S$ in a
+finite set.
+
+Suppose further that $\mathrm{rk}(t) < \omega_1$ and that the
+\emph{hitting property} holds:
+\[
+  (\star) \quad \mathrm{rlim}(S, \varepsilon) \implies
+  \exists z \in X,\; \mathrm{rk}(z) = \varepsilon + 1 \land
+  S \cap \mathrm{cone}(z) \text{ is infinite}.
+\]
+Then $X$ is sequential of \emph{exact sequential order} $\mathrm{rk}(t)$:
+\begin{itemize}
+  \item \emph{Lower bound:} if $s_n \to x$ with $\mathrm{rk}(s_n) \le
+    \beta$ and $\mathrm{range}(s)$ is infinite, extract $S \subseteq
+    \mathrm{range}(s)$ with $\mathrm{rlim}(S, \varepsilon)$
+    ($\varepsilon \le \beta$); by $(\star)$, a subsequence converges to
+    some $z$ of rank $\varepsilon + 1$, so by Hausdorffness $x = z$ has
+    rank $\le \beta + 1$. Thus the $\beta$-th sequential closure of
+    $\{y : \mathrm{rk}(y) = 0\}$ stays inside $\{\mathrm{rk} \le \beta\}$,
+    missing $t$ whenever $\beta < \mathrm{rk}(t)$.
+  \item \emph{Upper bound:} by induction on $\mathrm{rk}(x)$, every
+    $x \in \cl{M}$ lies in the $\mathrm{rk}(x)$-th sequential closure of
+    $M$. Assuming $x \notin M$, put $N = \{y \in \cl{M} : \mathrm{rk}(y) <
+    \mathrm{rk}(x)\}$ (so $x \in \cl{N}$), and let $\delta$ be the least
+    ordinal admitting a clopen $U \ni x$ inside $\mathrm{cone}(x)$ with
+    $\mathrm{rk} \le \delta$ on $N \cap U$. For every $\gamma < \delta$,
+    $\{y \in N \cap U : \mathrm{rk}(y) > \gamma\}$ is infinite (else
+    deleting finitely many cones lowers $\delta$). Since $\delta <
+    \omega_1$, diagonalize over $\gamma < \delta$ to pick an injective
+    sequence $(s_n)$ in $N \cap U$ with $\mathrm{rlim}(\{s_n\}, \delta)$. By $(\star)$, a subsequence converges to some $z \in
+    U$ of rank $\delta + 1$; necessarily $z = x$ (else $z \in N \cap U$
+    forces $\delta + 1 \le \delta$), so $\mathrm{rk}(x) = \delta + 1$ and
+    $x$ lies in the $(\delta + 1)$-st sequential closure of $M$.
+\end{itemize}
+
+\emph{Step~3: Building sequential order $\beta + 1$ for every $\beta <
+\omega_1$.}
+Fix $\beta < \omega_1$. Start with a countable well-founded tree $T
+\subseteq \N^{<\omega}$ whose root $t$ has rank $\beta + 1$ and where the
+immediate children of a node of rank $\varepsilon + 1$ have ranks $\le
+\varepsilon$ converging to $\varepsilon$, ordered by extension; this is a
+countable cone system of top rank $\beta + 1$.
+
+Set $\mathrm{Pt} = T \sqcup \omega_1$ (adding one point at each stage
+$\xi < \omega_1$). Using an Ulam matrix, partition $\omega_1$ into
+$\aleph_1$ disjoint stationary sets $S_{x, \varepsilon}$ indexed by
+$(x, \varepsilon) \in \mathrm{Pt} \times \omega_1$, writing $l(\xi) =
+(x, \varepsilon)$ for $\xi \in S_{x, \varepsilon}$. For each $\xi <
+\omega_1$, fix a surjection $e_\xi : \omega \twoheadrightarrow T \sqcup
+\xi$ and write $\mathrm{pref}_\xi(n) = \{e_\xi(0), \dots, e_\xi(n-1)\}$.
+Coding finite subsets of $\mathrm{Pt}$ into $[\omega_1]^{<\omega} \times
+\omega$ and applying stationary escape on each $S_{x, \varepsilon}$ to
+query $\mathrm{pref}_\xi(n)$ yields $g_\xi : \omega \to \omega$ such that
+for every $x \in \mathrm{Pt}$, $\varepsilon < \omega_1$, and $Y :
+[\mathrm{Pt}]^{<\omega} \to \mathrm{Pt}$, there exists $\xi < \omega_1$
+with $l(\xi) = (x, \varepsilon)$, $x \in T \sqcup \xi$, and infinitely
+many $n$ admitting $j < g_\xi(n)$ with $e_\xi(j) = Y(\mathrm{pref}_\xi(n))$.
+
+Now build the cone system on $\mathrm{Pt}$ by transfinite recursion on
+$\xi < \omega_1$. At stage $\xi$, let $(x, \varepsilon) = l(\xi)$, and
+form the candidate pool
+\[
+  \mathrm{pool}_\xi = \{e_\xi(j) : \exists n,\; j < g_\xi(n),\;
+  \mathrm{rk}(e_\xi(j)) \le \varepsilon,\; R(e_\xi(j), x),\;
+  \forall i < n,\; R(e_\xi(j), e_\xi(i)) \leftrightarrow R(x, e_\xi(i))\}.
+\]
+If $x \in T \sqcup \xi$, $\varepsilon + 1 < \mathrm{rk}(x)$, and some
+$A \subseteq \mathrm{pool}_\xi$ satisfies $\mathrm{rlim}(A,
+\varepsilon)$, attach $\xi$ with rank $\varepsilon + 1$, copying $x$ on
+older cones ($R(\xi, p) \iff R(x, p)$ for $p \in T \sqcup \xi$), and set
+its own cone to be $\{\xi\} \cup W_\xi$, where
+\[
+  W_\xi = \bigcup_{n < \omega,\; j < g_\xi(n)}
+  \{y \in T \sqcup \xi : R(y, e_\xi(j)) \land R(y, x) \land
+  \forall i < n,\; R(y, e_\xi(i)) \leftrightarrow R(x, e_\xi(i))\}
+\]
+(where the union ranges over pairs $(n, j)$ defining elements of
+$\mathrm{pool}_\xi$). Because each $i < \omega$ leaves only finitely many
+pairs $(n, j)$ with $n \le i$ and $j < g_\xi(n)$, the cone-system axioms
+(2) and (3) are preserved for every older $q = e_\xi(i)$, and
+$\mathrm{pool}_\xi \subseteq W_\xi$. Otherwise, attach $\xi$ as an
+isolated point of rank $0$ with cone $\{\xi\}$, copying $t$ on older cones.
+
+To verify $(\star)$ for the completed union $\mathrm{Pt}$, take any $S$
+with $\mathrm{rlim}(S, \varepsilon)$, pick a free
+ultrafilter $u$ on $S$, and let $x \in \mathrm{Pt}$ be its cone-system
+limit. Then $S \cap \mathrm{cone}(x)$ is infinite, forcing $\mathrm{rk}(x)
+> \varepsilon$. If $\mathrm{rk}(x) = \varepsilon + 1$, $x$ witnesses
+$(\star)$. Otherwise $\varepsilon + 1 < \mathrm{rk}(x)$. For each finite
+$F \subseteq \mathrm{Pt}$, choose $Y(F) \in S \setminus F$ inside
+$\mathrm{cone}(x)$ agreeing with $x$ on every $q \in F$. By the schedule
+property, pick $\xi < \omega_1$ with $l(\xi) = (x, \varepsilon)$, $x \in
+T \sqcup \xi$, and infinitely many $n$ with $Y(\mathrm{pref}_\xi(n)) =
+e_\xi(j)$ for some $j < g_\xi(n)$. These points lie in $A = S \cap
+\mathrm{pool}_\xi$. Because $Y(F) \notin F$ and $e_\xi$ is surjective, each of
+them occurs for only finitely many $n$, so $A$ is infinite. Hence
+stage $\xi$ fires, giving $\mathrm{rk}(\xi) = \varepsilon + 1$ and
+$A \subseteq W_\xi \subseteq \mathrm{cone}(\xi)$, proving $(\star)$. By Step~2,
+the resulting space $Y_\beta$ is compact, scattered, Hausdorff, and
+sequential of exact sequential order $\beta + 1$.
+
+\emph{Step~4: Sequential order $\omega_1$.}
+Set $X = \big(\bigoplus_{\beta < \omega_1} Y_\beta\big) \cup \{\infty\}$.
+Since each $Y_\beta$ is compact, open, Hausdorff, and scattered, $X$ is
+compact, Hausdorff, and scattered. For any $A \subseteq X$ and $x \in
+\cl{A}$: if $x \in Y_\beta$, then $Y_\beta$ is clopen so $x$ lies in the
+$(\beta + 1)$-st sequential closure of $A \cap Y_\beta$; if $x = \infty
+\notin A$, then $A$ meets infinitely many summands $Y_{\beta_n}$ (else it
+lies in a finite compact union), and picking $y_n \in A \cap Y_{\beta_n}$
+gives $y_n \to \infty$. Thus $X$ is sequential of order at most $\omega_1$.
+Conversely, for any $\beta < \omega_1$, a subset $A \subseteq Y_\beta$
+witnessing sequential order $> \beta$ in $Y_\beta$ has all its iterated
+sequential closures in $X$ trapped inside clopen $Y_\beta$, so
+$\mathrm{so}(X) > \beta$. Hence $\mathrm{so}(X) = \omega_1$.
+\end{proof}
+
+\section{\texorpdfstring{Isomorphic Universality of $C(\beta\N\setminus\N)$}{Isomorphic Universality of C(beta N \textbackslash{} N)}}
+\label{sec:app-c-omega-star}
+
+Finally, we consider the Banach space $C(\omega^*)$ of continuous real-valued
+functions on $\omega^* = \beta\N\setminus\N$ with the supremum norm. Is
+$C(\omega^*)$ isomorphically (or isometrically) universal for all Banach
+spaces $C(K)$ where $K$ is a compact Hausdorff space of weight at most
+$\cont$?
+
+\begin{theorem}[Independence of universality of $C(\omega^*)$ \cite{brech-koszmider-2012}]
+\label{thm:app-c-omega-star}
+Relative to $\ZFC$ (without large cardinals), it is independent whether
+every Banach space $C(K)$ for compact Hausdorff $K$ of weight at most $\cont$
+embeds isomorphically (or isometrically) into $C(\omega^*)$.
+\end{theorem}
+
+\begin{proof}
+\emph{Affirmation under $\CH$.} Let $K$ be a nonempty compact Hausdorff space
+of weight at most $\cont = \aleph_1$. Then $K$ embeds as a closed subspace
+of $[0, 1]^{\omega_1}$, so it is a continuous image of a zero-dimensional
+compact Hausdorff space of weight at most $\aleph_1$. By Parovi\v{c}enko's
+theorem, under $\CH$ every nonempty compact Hausdorff space of weight at
+most $\aleph_1$ is a continuous image of $\omega^*$. Composing gives a
+continuous surjection $\pi : \omega^* \to K$, and pullback $f \mapsto f
+\circ \pi$ embeds $C(K)$ isometrically into $C(\omega^*)$.
+
+\emph{Refutation in the Cohen model \cite{brech-koszmider-2012}.}
+Force with $\Add(\omega, \omega_2)$ over a countable transitive model of
+$V = L$ ($\GCH$). In the extension, $\cont = \aleph_2$ and the two-column
+matrix principle of Juh\'asz, Soukup, and Szentmikl\'ossy
+\cite{juhasz-soukup-szentmiklossy-1996-cohen} holds: there exist a linear
+order $I$ and families $C_i \subseteq \pow{\N}$ ($i \in I$) such that
+\begin{enumerate}
+  \item for every $E \subseteq \N$, there is $i \in I$ with $E \in C_j$
+    for all $j \ge i$;
+  \item there is an injection $\bigsqcup_{i \in I} \pow{C_i}
+    \hookrightarrow \pow{\N}$;
+  \item for any $A, B : I \to \pow{\N}$ and any proper filter $L$ on $\N$
+    such that every $E \subseteq \N$ satisfying $\forall i \in I\, \exists
+    j \ge i\, (A_j \subseteq E \lor B_j \subseteq E)$ belongs to $L$, there
+    exists $u : \pow{\N} \to I$ such that for all disjoint finite $F, G
+    \subseteq \pow{\N}$, there is $n \in \N$ with $n \in A_{u(S)}$ for all
+    $S \in F$ and $n \in B_{u(S)}$ for all $S \in G$.
+\end{enumerate}
+(In the Cohen model, $I = \omega_2$ and $C_i$ is the set of reals in the
+intermediate extension by the first $i$ Cohen reals, of size $\aleph_1$.)
+
+The space $K = [0, \omega_2]$ is compact Hausdorff of weight $\aleph_2 =
+\cont$. Suppose for a contradiction that $T : C([0, \omega_2]) \to
+C(\omega^*)$ is a bounded linear embedding: $c \|f\|_\infty \le \|Tf\|_\infty
+\le M \|f\|_\infty$ for some $c > 0$ and $M \ge 0$. For each $\alpha \le
+\omega_2$, let $\chi_\alpha = \mathbf{1}_{[0, \alpha]} \in C([0, \omega_2])$
+(continuous because $[0, \alpha] = [0, \alpha + 1)$ is clopen).
+
+\emph{Step~1: A cofinal map $g : I \to \omega_2$.}
+By Cantor's theorem and (2), $2^{|C_i|} \le \cont = \aleph_2$, so $|C_i| \le
+\aleph_1$ for every $i \in I$. Fix a well-ordering of $\pow{\N}$ in order
+type $\omega_2$, and set $g(i) = \min\{\mathrm{ord}(S) : S \notin C_i\} <
+\omega_2$. For any $\beta < \omega_2$, the set $Z = \{S : \mathrm{ord}(S)
+\le \beta\}$ has size $\le \aleph_1$. The indices $i(S)$ witnessing (1) for
+$S \in Z$ must have an upper bound $i_0 \in I$ (otherwise $\pow{\N} =
+\bigcup_{S \in Z} C_{i(S)}$ would have size $\le \aleph_1 < \aleph_2$).
+Then for every $j \ge i_0$, every $S \in Z$ lies in $C_j$, so $g(j) >
+\beta$.
+
+\emph{Step~2: Bounded variation.}
+For any strictly increasing $a_0 < a_1 < \dots < a_n \le \omega_2$ and any
+$u \in \omega^*$,
+\[
+  \sum_{s=0}^{n-1} |T\chi_{a_{s+1}}(u) - T\chi_{a_s}(u)| \le M.
+\]
+Indeed, let $e_s = \operatorname{sgn}(T\chi_{a_{s+1}}(u) -
+T\chi_{a_s}(u)) \in \{-1, 0, 1\}$ and $f = \sum_{s=0}^{n-1} e_s
+(\chi_{a_{s+1}} - \chi_{a_s})$. Since the intervals $(a_s, a_{s+1}]$ are
+pairwise disjoint, $\|f\|_\infty \le 1$, so the sum equals $Tf(u) \le
+M \|f\|_\infty \le M$.
+
+\emph{Step~3: One-sided cofinal bound.}
+For every $u \in \omega^*$ and $r < r'$, there exists $U \in u$ such that
+either $\forall i \in I\, \exists j \ge i\, \forall v \in U^*\,
+(T\chi_{g(j)}(v) \le r')$, or $\forall i \in I\, \exists j \ge i\, \forall
+v \in U^*\, (T\chi_{g(j)}(v) \ge r)$.
+
+Suppose not. For each $\alpha \le \omega_2$, extend $T\chi_\alpha$ via
+Tietze's extension theorem to $G_\alpha \in C(\beta\N)$, put $f_\alpha(n) =
+G_\alpha(n)$, and set $A_\alpha = \{n : f_\alpha(n) > r'\}$ and $B_\alpha =
+\{n : f_\alpha(n) < r\}$. For any $E \notin u$, we have $E^c \in u$; by the
+contradiction hypothesis applied to $U = E^c$, there exist $i_1, i_2 \in I$
+such that every $j \ge \max(i_1, i_2)$ has both some $v_1 \in (E^c)^*$ with
+$T\chi_{g(j)}(v_1) > r'$ (forcing $A_{g(j)} \not\subseteq E$) and some
+$v_2 \in (E^c)^*$ with $T\chi_{g(j)}(v_2) < r$ (forcing $B_{g(j)}
+\not\subseteq E$). Thus property~(3) applies to $(A_{g(i)}, B_{g(i)})$ and
+the filter $L = u$, yielding $h : \pow{\N} \to I$ such that $w = g \circ h$
+has full Boolean independence for $(A_{w(S)}, B_{w(S)})$ (forcing $w$ to be
+injective). By Ramsey's theorem and well-foundedness of ordinals, extract
+strictly increasing $a_s = w(S_s)$ ($s < \omega$). For every $m \in \N$,
+the set $Z_m = \{n \in \N : \forall s < m,\; (n \in A_{a_s} \text{ if } s
+\text{ even, } n \in B_{a_s} \text{ if } s \text{ odd})\}$ is infinite: if
+$Z_m \subseteq [0, N]$, independence on $\{S_0, \dots, S_{m+N}\}$ placing
+$n \in A_{a_{m+k}}$ if and only if $k \notin A_{a_{m+k}}$ yields $n \in Z_m$ (so
+$n \le N$) with $n \in A_{a_{m+n}} \iff n \notin A_{a_{m+n}}$, a
+contradiction. Choosing $n > M / (r' - r)$ and a free ultrafilter
+$v \in \omega^*$ containing $Z_{n+1}$ gives $T\chi_{a_s}(v) \ge r'$ for
+even $s \le n$ and $T\chi_{a_s}(v) \le r$ for odd $s \le n$, so the
+variation exceeds $n(r' - r) > M$, contradicting Step~2.
+
+\emph{Step~4: Two-sided $(c/4)$-stabilization.}
+Set $\varepsilon = c/4 > 0$. For each $u \in \omega^*$, let
+\[
+  \rho_u = \inf \{t \in \R : \exists U \in u,\; \forall i \in I\,
+  \exists j \ge i\, \forall v \in U^*\, (T\chi_{g(j)}(v) \le t)\}
+  \in [-M, M].
+\]
+Pick $U \in u$ witnessing $t < \rho_u + \varepsilon$. Applying Step~3 with
+$r = \rho_u - \varepsilon < r' = \rho_u - \varepsilon / 2$ yields $U' \in
+u$; the upper branch contradicts the definition of $\rho_u$, so the lower
+branch ($\ge \rho_u - \varepsilon$ on $(U')^*$ cofinally) holds. Put
+$U_u = U \cap U' \in u$. By compactness of $\omega^*$, fix a finite
+$F \subseteq \omega^*$ such that $\omega^* = \bigcup_{u \in F} U_u^*$.
+
+\emph{Step~5: Two-round averaging contradiction.}
+Enumerate the $m = 2|F| > 0$ requirements $F \times \{+, -\}$ (requiring
+$T\chi_{g(j)} \le \rho_u + c/4$ or $\ge \rho_u - c/4$ on $U_u^*$) as
+$e_0, \dots, e_{m-1}$. Using Step~1, recursively pick $j_s \in I$
+($s < \omega$) so that $a_s = g(j_s)$ is strictly increasing and $j_s$
+satisfies $e_{s \bmod m}$. Thus every block $\{mR, \dots, mR + m - 1\}$
+contains witnesses to both bounds on $U_u^*$ for every $u \in F$.
+
+Choose an integer $N > 2M / c$, put $L = mN$, and define
+\[
+  f = \sum_{s=0}^{L-1} \chi_{a_s} - \sum_{s=0}^{L-1} \chi_{a_{L+s}}
+  \in C([0, \omega_2]).
+\]
+Evaluating at $a_L$ gives $f(a_L) = 0 - L = -mN$, so $\|Tf\|_\infty \ge
+c |f(a_L)| = c m N$. On the other hand, for any $v \in \omega^*$, pick
+$u \in F$ with $v \in U_u^*$ and write $\varphi(s) = T\chi_{a_s}(v)$. In
+each block $R < 2N$, put $V_R = \sum_{i=0}^{m-1} |\varphi(mR + i + 1) -
+\varphi(mR + i)|$. Every $i < m$ lies within variation $V_R$ of both a
+value $\le \rho_u + c/4$ and a value $\ge \rho_u - c/4$, so
+$|\varphi(mR + i) - \rho_u| \le c/4 + V_R$. Summing over $i < m$ and
+$R < 2N$, and applying Step~2 ($\sum_{R<2N} V_R \le M$), yields
+\[
+  |Tf(v)| = \left|\sum_{s=0}^{L-1} (\varphi(s) - \rho_u) -
+  \sum_{s=0}^{L-1} (\varphi(L + s) - \rho_u)\right|
+  \le \sum_{s=0}^{2mN-1} |\varphi(s) - \rho_u|
+  \le m\!\left(2N \cdot \frac{c}{4} + M\right).
+\]
+Thus $c m N \le m(cN/2 + M)$, so $cN/2 \le M$, contradicting $N > 2M/c$.
+\end{proof}

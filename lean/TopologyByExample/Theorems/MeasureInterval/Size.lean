@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.MeasureInterval.Closure
 public import TopologyByExample.Theorems.MeasureInterval.Normal
 public import TopologyByExample.Cardinals.SparseTwin002
 public import TopologyByExample.Cardinals.OpenSetCount
@@ -100,5 +101,15 @@ theorem fullSize (hf : volume S ≠ ∞) (hm : NullMeasurableSet S volume)
   exact ⟨fullSize_of_discrete ((mk_le_of_injective project_injective).trans_eq mk_real)
     (weight_bound hf) hc hd hk, le_antisymm (hr.trans (regular_bound hf)) hcl,
     le_antisymm (regular_bound hf) (hcl.trans hr)⟩
+
+/-- The clopen sets are the traces of Borel sets, ordered modulo null sets on
+the hull, and there are at most continuum many regular open sets. -/
+theorem clopen_algebra (hf : volume S ≠ ∞) :
+    (∀ W : Set (Space S), IsClopen W ↔
+      ∃ U : Set ℝ, MeasurableSet U ∧ W = (model S).trace U) ∧
+    (∀ U V : Set ℝ, MeasurableSet U → MeasurableSet V →
+      ((model S).trace U ⊆ (model S).trace V ↔ volume ((hull S ∩ U) \ V) = 0)) ∧
+    regularOpenCount (Space S) ≤ 𝔠 ∧ weight (Space S) ≤ 𝔠 :=
+  ⟨clopen_tests hf, fun _ _ hu hv ↦ trace_subset_iff hf hu hv, regular_bound hf, weight_bound hf⟩
 
 end TopologyByExample.MeasureInterval

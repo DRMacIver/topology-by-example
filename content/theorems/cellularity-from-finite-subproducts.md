@@ -9,11 +9,11 @@ lean: TopologyByExample.MeasureInterval.cellularity_product
 ---
 ## Statement
 
-Let $\kappa$ be an infinite cardinal. A product
-$\prod_{i\in I} X_i$ of nonempty spaces has cellularity at most
-$\kappa$ if and only if every finite subproduct does. In particular
-a space with the [countable chain condition](../properties/countable-chain-condition.md)
-in every finite power has it in every power.
+The *cellularity* of a space is the supremum of the cardinalities of
+its families of pairwise disjoint nonempty open sets. Let $\kappa$ be
+an infinite cardinal. A product $\prod_{i\in I} X_i$ of nonempty
+spaces has cellularity at most $\kappa$ if and only if every finite
+subproduct does.
 
 ## Proof
 
@@ -35,3 +35,7 @@ finite subproduct, a contradiction.
 *From the product to finite subproducts.* Each projection is a
 continuous surjection since all factors are nonempty. Inverse
 images preserve disjointness, openness and nonemptiness. $\blacksquare$
+
+Taking $\kappa=\aleph_0$ and all factors equal, a space with the
+[countable chain condition](../properties/countable-chain-condition.md)
+in every finite power has it in every power.
