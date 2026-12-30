@@ -1,0 +1,12 @@
+problem_id: TBE-OP-9056
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp9056.proved9056
+points: 10
+notes: >-
+  A closed fibre in a homogeneous biconnected space contains the Stone–Čech compactification of
+  the natural numbers.
