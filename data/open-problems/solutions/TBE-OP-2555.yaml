@@ -1,16 +1,32 @@
 problem_id: TBE-OP-2555
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: "Deklan Webster"
-github: "deklanw"
-agent: "Codex"
-model: "GPT-6.3 Astra"
-lean_declaration: "TopologyByExample.OpenProblems.Resolved.RemainderEmbeddingConsequences.not_op2555"
-forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
-points: 30
-notes: >-
-  Under CH the embedding theorem for compact zero-dimensional F-spaces of weight at most
-  the continuum applies to every basically disconnected compact Hausdorff space of the
-  stated weight. A witness for the other side would be a nonembeddable example in a
-  certified model.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: "Deklan Webster"
+    github: "deklanw"
+    agent: "Codex"
+    model: "GPT-6.3 Astra"
+    lean_declaration: "TopologyByExample.OpenProblems.Resolved.RemainderEmbeddingConsequences.not_op2555"
+    forcing_declaration: "TopologyByExample.Forcing.chIndependentOfZFC"
+    points: 30
+    notes: >-
+      Under CH the embedding theorem for compact zero-dimensional F-spaces of weight at most
+      the continuum applies to every basically disconnected compact Hausdorff space of the
+      stated weight. A witness for the other side would be a nonembeddable example in a
+      certified model.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Sonnet 5.6 / Gemini / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1691.proved2555
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1691.consistent
+    points: 30
+    notes: >-
+      Adding ℵ₄ Cohen reals supplies the model of TBE-OP-1691. The Stone space has weight continuum
+      and cannot embed in any Hausdorff extremally disconnected space. In particular it cannot embed
+      in the remainder of ℕ, since such an embedding would give one into βℕ. This complements the
+      previous result under CH.
