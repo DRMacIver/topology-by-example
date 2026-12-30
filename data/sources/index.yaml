@@ -45,6 +45,18 @@
   doi: 10.2140/pjm.1965.15.1401
   url: https://doi.org/10.2140/pjm.1965.15.1401
 
+- id: demarr-1963
+  kind: reference
+  authors: [Ralph DeMarr]
+  title: Common fixed points for commuting contraction mappings
+  year: 1963
+  journal: Pacific Journal of Mathematics
+  volume: 13
+  issue: 4
+  pages: 1139–1141
+  doi: 10.2140/pjm.1963.13.1139
+  url: https://msp.org/pjm/1963/13-4/p07.xhtml
+
 - id: baron-2017-big-graphs
   kind: reference
   authors: [Karol Baron]
@@ -1002,6 +1014,78 @@
   url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
   notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.
 
+- id: aull-1973-aquaro
+  kind: reference
+  authors: [C. E. Aull]
+  title: A generalization of a theorem of Aquaro
+  year: 1973
+  journal: Bulletin of the Australian Mathematical Society
+  volume: 9
+  pages: 105–108
+  url: https://doi.org/10.1017/S0004972700042933
+
+- id: banakh-hryniv-2018-baire-category-groups
+  kind: reference
+  authors: [Taras Banakh, Olena Hryniv]
+  title: Some Baire category properties of topological groups
+  year: 2018
+  journal: Visnyk Lviv Univ. Ser. Mekh.-Mat.
+  volume: 86
+  pages: 71–76
+  url: https://arxiv.org/abs/1901.01420v3
+
+- id: bella-malykhin-1998-tightness-resolvability
+  kind: reference
+  authors: [Angelo Bella, Viacheslav I. Malykhin]
+  title: Tightness and resolvability
+  year: 1998
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 39
+  issue: 1
+  pages: 177–184
+  url: https://dml.cz/handle/10338.dmlcz/118996
+
+- id: blokh-fokkink-mayer-oversteegen-tymchatyn-plane-continua
+  kind: reference
+  authors: [Alexander M. Blokh, Robbert J. Fokkink, John C. Mayer, Lex G. Oversteegen, E. D. Tymchatyn]
+  title: Fixed point theorems for plane continua with applications
+  year: 2012
+  publisher: arXiv
+  url: https://arxiv.org/abs/1004.0214
+  notes: Page numbers are those of arXiv version 2, 12 January 2012.
+
+- id: borges-1972-four-generalizations
+  kind: reference
+  authors: [C. R. Borges]
+  title: Four generalizations of stratifiable spaces
+  year: 1972
+  publisher: General Topology and its Relations to Modern Analysis and Algebra (Third Prague Topological Symposium, 1971), Academia, Prague, 73–76
+  url: http://dml.cz/dmlcz/700790
+
+- id: cao-junnila-2007-volterra
+  kind: reference
+  authors: [Jiling Cao, Heikki J. K. Junnila]
+  title: When is a Volterra space Baire?
+  year: 2007
+  journal: Topology and its Applications
+  volume: 154
+  pages: 527–532
+  doi: 10.1016/j.topol.2006.05.009
+  notes: Not read directly. The theorem and its number come from a published review.
+
+- id: ceder-1964-maximally-resolvable
+  kind: reference
+  authors: [J. G. Ceder]
+  title: On maximally resolvable spaces
+  year: 1964
+  journal: Fundamenta Mathematicae
+  volume: 55
+  pages: 87–93
+  doi: 10.4064/fm-55-1-87-93
+  notes: >-
+    Not read directly. The theorem is cited as attributed to Ceder in a paper in
+    Commentationes Mathematicae Universitatis Carolinae 45 (2004), Theorem 7.
+
 - id: gartside-1997-monotonically-normal
   kind: reference
   authors: [Paul M. Gartside]
@@ -1014,6 +1098,35 @@
   notes: >-
     Not read directly. Theorem A is cited as in Juhász, Tkachuk and Wilson, arXiv 1610.04506.
 
+- id: isiwata-1967-mappings
+  kind: reference
+  authors: [Takesi Isiwata]
+  title: Mappings and spaces
+  year: 1967
+  journal: Pacific Journal of Mathematics
+  volume: 20
+  url: https://msp.org/pjm/1967/20-3/pjm-v20-n3-p07-p.pdf
+
+- id: kunen-2008-locally-connected-hl
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Locally Connected HL Compacta
+  year: 2008
+  publisher: arXiv
+  url: https://arxiv.org/abs/0808.2795
+
+- id: kakol-leiderman-2021-distinguished
+  kind: reference
+  authors: [Jerzy Kąkol, Arkady Leiderman]
+  title: A characterization of X for which spaces C_p(X) are distinguished and its applications
+  year: 2021
+  journal: Proceedings of the American Mathematical Society, Series B
+  volume: 8
+  pages: 86–99
+  doi: 10.1090/bproc/76
+  url: https://arxiv.org/abs/2011.14299
+  notes: Theorem 3.4 and its proof were checked in the arXiv version.
+
 - id: malykhin-1981-luzin
   kind: reference
   authors: [V. I. Malykhin]
@@ -1023,6 +1136,28 @@
   isbn: null
   url: https://www.mathnet.ru/eng/sm2602
   notes: Only the abstract was consulted.
+
+- id: ostaszewski-1976-perfectly-normal
+  kind: reference
+  authors: [A. J. Ostaszewski]
+  title: On countably compact, perfectly normal spaces
+  year: 1976
+  journal: Journal of the London Mathematical Society
+  volume: 14
+  pages: 505–516
+  doi: 10.1112/jlms/s2-14.3.505
+  notes: Not read directly. The bibliographic data comes from a later reference list.
+
+- id: wicke-worrell-1976-point-countability
+  kind: reference
+  authors: [Howard H. Wicke, John M. Worrell Jr.]
+  title: Point-countability and compactness
+  year: 1976
+  journal: Proceedings of the American Mathematical Society
+  volume: 55
+  pages: 427–431
+  url: https://doi.org/10.1090/S0002-9939-1976-0400166-X
+  notes: Not read directly. The theorem and bibliographic data come from later papers.
 
 - id: rudin-zenor-1976-normal-manifold
   kind: reference
@@ -4504,3 +4639,82 @@
   edition: arXiv version 1507.06362v3
   year: 2015
   url: https://arxiv.org/abs/1507.06362v3
+
+- id: manka-2012-tree-like-fixed-points
+  kind: reference
+  authors: [Roman Mańka]
+  title: Results and Problems in Fixed Point Theory for Tree-Like Continua
+  year: 2012
+  journal: Topology Proceedings
+  volume: 39
+  pages: 113–130
+  url: https://topology.nipissingu.ca/tp/reprints/v39/tp39008.pdf
+
+- id: lin-lin-2013-weak-m1
+  kind: reference
+  authors: [Fucai Lin, Shou Lin]
+  title: Some weak versions of the M₁-spaces
+  year: 2013
+  publisher: arXiv
+  url: https://arxiv.org/abs/1302.4200
+  notes: Page numbers are those of arXiv version 1.
+
+- id: kaplan-miller-simon-2013
+  kind: reference
+  authors: [Itay Kaplan, Benjamin Miller, Pierre Simon]
+  title: The Borel cardinality of Lascar strong types
+  year: 2013
+  publisher: arXiv
+  url: https://arxiv.org/abs/1301.1197
+  notes: Proposition 1.36 was checked in arXiv version 1.
+
+- id: fernandez-breton-ultrafilters-ramsey
+  kind: reference
+  authors: [David J. Fernández-Bretón]
+  title: Using Ultrafilters to Prove Ramsey-type Theorems
+  year: 2022
+  publisher: arXiv
+  url: https://arxiv.org/abs/1711.01304
+  notes: Lemma numbers are those of arXiv version 5.
+
+- id: encyclopedia-of-mathematics-luzin-space
+  kind: reference
+  authors: [Encyclopedia of Mathematics]
+  title: Luzin space
+  year: null
+  publisher: European Mathematical Society and EMS Press
+  url: https://encyclopediaofmath.org/wiki/Luzin_space
+  notes: Online article, consulted in December 2026.
+
+- id: tall-1976-density-topology
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: The density topology
+  year: 1976
+  journal: Pacific Journal of Mathematics
+  volume: 62
+  number: 1
+  pages: 275–284
+  doi: 10.2140/pjm.1976.62.275
+  url: https://msp.org/pjm/1976/62-1/pjm-v62-n1-p25-s.pdf
+  notes: Theorems 2.7, 2.9, 2.10 and 4.2 and the remarks on p. 282 were checked directly.
+
+- id: baillif-non-hausdorff-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: On non-Hausdorff manifolds
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2502.17707v5
+  notes: Section and page numbers are those of arXiv version 5, dated 25 March 2026.
+
+- id: kunen-1972-ultrafilters-independent-sets
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Ultrafilters and independent sets
+  year: 1972
+  journal: Transactions of the American Mathematical Society
+  volume: 172
+  pages: 299–306
+  doi: 10.1090/S0002-9947-1972-0314619-7
+  notes: Definition 3.1 and Theorems 3.2 and 3.4 were checked directly.

@@ -6,7 +6,7 @@ order: 70
 ---
 ## Statement
 
-The dense colour graph has covering dimension one.
+The dense colour graph has [covering dimension](../../../glossary/topological-dimension.md) one.
 
 ## Proof
 

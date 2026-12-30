@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.clopen_projects
 ---
 ## Statement
 
-Let $D$ be a Baire P-space and $Y$ a connected regular second-countable
+Let $D$ be a [Baire](../properties/baire.md) [P-space](../properties/p-space.md) and $Y$ a connected regular second-countable
 space. Suppose $X\subseteq D\times Y$ is a graph on which every
 vertical value occurs over every nonempty open subset of $D$.
 Every nonempty clopen subset $A$ of $X$ projects onto $Y$.

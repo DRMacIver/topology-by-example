@@ -1,5 +1,5 @@
 ---
-name: Hereditary paracompactness for graphs over Baire P-spaces of size at most the continuum
+name: Hereditary paracompactness for graphs over P-spaces of size at most the continuum
 kind: general
 concerns: {properties: [hereditarily-paracompact, baire, p-space, second-countable, cardinality-at-most-c]}
 status: lean
@@ -7,13 +7,20 @@ lean: TopologyByExample.ColourGraph.GraphMap.hereditarily_paracompact
 ---
 ## Statement
 
-Let $D$ be a $T_1$ Baire P-space of cardinality at most $\mathfrak c$
-in which each nowhere dense subset has a clopen neighbourhood inside
-each prescribed open neighbourhood. Let $Y$ be regular and second
-countable. Every graph $X\subseteq D\times Y$, meaning that first
-projection is injective, is [hereditarily paracompact](../properties/hereditarily-paracompact.md).
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) of cardinality
+at most $\mathfrak c$ in which each nowhere dense subset has a clopen
+neighbourhood inside each prescribed open neighbourhood. Let $Y$ be
+[regular](../properties/regular.md) and
+[second countable](../properties/second-countable.md). Every subspace
+$X\subseteq D\times Y$ on which the first projection is injective is
+[hereditarily paracompact](../properties/hereditarily-paracompact.md).
 
 ## Proof
+
+Nowhere dense subsets of $D$ are closed, since each point outside one
+is missed by a clopen neighbourhood of it. As $D$ is also an
+[almost P-space](p-space-implies-almost-p-space.md), it is
+[Baire](nodec-almost-p-space-imply-baire.md).
 
 An arbitrary subspace is still a graph over the same ambient
 factors. It suffices to prove paracompactness.

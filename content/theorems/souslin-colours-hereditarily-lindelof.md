@@ -7,14 +7,27 @@ lean: TopologyByExample.ProjectiveTree.Presentation.hereditarily_lindelof
 ---
 ## Statement
 
-Let $T$ be a normal Souslin tree with countable levels, height
-$\omega_1$ and no uncountable antichain. Write $s\le t$ for
-extension and $\uparrow s$ for the cone of extensions including
-$s$. Suppose $p:T\to X$ is onto and $q:X\to Y$ is continuous
-with $Y$ second countable. Call $q(p(x))$ the colour of $x$.
+Let $T$ be a nonempty partially ordered set whose elements, called
+nodes, have heights $h(x)<\omega_1$. Suppose that the nodes below
+a node $x$, including $x$ itself, form a chain with exactly one
+node at each height $\alpha\le h(x)$, and that $h$ is increasing
+along this chain. Suppose further that $T$ is a normal splitting
+Souslin tree, in the following sense.
 
-Assume every colour occurs in every cone. Suppose also that whenever
-$p(x)\in U$ with $U$ open, there are $s\ge x$ and an open
+- Every node $x$ has a node above it at each height $\beta$ with
+  $h(x)\le\beta<\omega_1$.
+- If $s<x$, some node $y\ne x$ with $y>s$ has the same height as $x$.
+- Distinct nodes of the same limit height have different sets of
+  strict predecessors.
+- Every set of pairwise incomparable nodes is countable.
+
+The *cone* at $s$ is $\uparrow s=\{x\in T:x\ge s\}$. Suppose
+$p:T\to X$ is onto and $q:X\to Y$ is continuous with $Y$
+[second countable](../properties/second-countable.md). Call $q(p(x))$
+the *colour* of $x$.
+
+Assume that $q(p(\uparrow s))=Y$ for every node $s$. Suppose also that
+whenever $p(x)\in U$ with $U$ open, there are $s\ge x$ and an open
 neighbourhood $V$ of the colour of $x$ with
 $$
 p(\uparrow s)\cap q^{-1}(V)\subseteq U.

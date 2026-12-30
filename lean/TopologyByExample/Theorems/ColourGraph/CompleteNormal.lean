@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.ColourGraph.Pieces
 public import TopologyByExample.Theorems.ColourGraph.Trim
 
@@ -76,12 +77,14 @@ end Side
 
 include g
 
-/-- A graph over a Hausdorff Baire P-space with clopen neighbourhoods
-for nowhere dense sets is completely normal whenever the vertical
-factor is regular and second countable. -/
-theorem completely_normal [BaireSpace D] [PSpace D] [T1Space D]
+/-- A graph over a T₁ P-space with clopen neighbourhoods for nowhere
+dense sets is completely normal whenever the vertical factor is regular
+and second countable. The base is automatically Baire. -/
+theorem completely_normal [PSpace D] [T1Space D]
     [RegularSpace Y] [SecondCountableTopology Y] (h : ClopenOnNowhereDense D) :
     CompletelyNormalSpace X := by
+  have : BaireSpace D :=
+    NodecSpace.baire_of_almostP (fun _ he ↦ h.closed he) AlmostPSpace.of_pSpace
   constructor
   intro A B ha hb
   obtain ⟨s⟩ := g.side_exists hb

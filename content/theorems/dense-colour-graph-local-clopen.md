@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.local_clopen
 ---
 ## Statement
 
-Let $D$ be a Baire P-space and $Y$ a regular second-countable space.
+Let $D$ be a [Baire](../properties/baire.md) [P-space](../properties/p-space.md) and $Y$ a regular second-countable space.
 Suppose $X\subseteq D\times Y$ is a graph and for every $y\in Y$
 the horizontal projection of $X\cap(D\times\{y\})$ is dense in $D$.
 For each clopen $A\subseteq X$ and each nonempty open $W\subseteq D$

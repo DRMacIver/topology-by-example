@@ -9,9 +9,10 @@ lean: TopologyByExample.ProjectiveTree.Presentation.factor
 
 Under the hypotheses and notation of the [Souslin tree covering
 theorem](souslin-colours-hereditarily-lindelof.md), take a continuous
-map $f:X\to Z$ into a second-countable $T_0$ space. There exists
-a countable ordinal $\alpha$ such that for every node $s$ at or
-above $\alpha$ there is a continuous $F_s:Y\to Z$ satisfying
+map $f:X\to Z$ into a [second-countable](../properties/second-countable.md)
+[$T_0$](../properties/t0.md) space. There exists a countable ordinal
+$\alpha$ such that for every node $s$ of height at least $\alpha$
+there is a continuous $F_s:Y\to Z$ satisfying
 $$
 f(p(x))=F_s(q(p(x)))\qquad(x\ge s).
 $$
