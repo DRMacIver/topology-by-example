@@ -63,8 +63,6 @@ theorem hereditary_shrinking (ch : continuum.{0} = ℵ₁) (S : Set Refinement) 
     ShrinkingSpace S := by
   have := hausdorff_space
   have := zero_dimensional
-  have := small_neighbourhoods
-  have := LocallyCountableSpace.countablyTightSpace (X := Refinement)
   exact (almost ch).shrinking projection.injective projection_continuous ch size.le S
 
 end
