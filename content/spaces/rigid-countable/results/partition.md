@@ -2,14 +2,16 @@
 name: 'Countable dense pieces with no common open subspaces'
 order: 10
 status: lean
-lean: TopologyByExample.RigidTraces.distinct
+lean: TopologyByExample.RigidTraces.class_partition
 ---
 ## Statement
 
-The [ambient refinement](../../rigid-traces/index.md) is partitioned
-into $\mathfrak c$ countable dense subspaces such that no two
-distinct parts have homeomorphic nonempty open pieces. The eventually
-zero sequences form one part.
+Call two sequences in $\mathbb N^{\mathbb N}$ *eventually equal* if they
+agree from some coordinate onward. The eventual equality classes partition
+the [rigid clopen refinement of Baire space](../../rigid-traces/index.md)
+into $\mathfrak c$ countable dense subspaces, and no two distinct classes
+have homeomorphic nonempty open subspaces. The eventually zero sequences
+form one class.
 
 ## Proof
 

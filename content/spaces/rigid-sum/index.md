@@ -38,5 +38,5 @@ by its [countable π-character](countable-pi-character.md). In
 particular it has the [Reznichenko property](../../theorems/pytkeev-implies-reznichenko.md).
 Normality and extremal disconnectedness give the
 [zero-set F-space property](../../theorems/normal-f-space-implies-zero-set-f-space.md).
-It is crowded and [anticompact](../../theorems/nodec-hausdorff-crowded-imply-anticompact.md),
-so it is [nowhere locally compact](../../theorems/anticompact-t1-crowded-imply-nowhere-locally-compact.md).
+It has [no isolated points](has-isolated-point.md) and is [anticompact](../../theorems/nodec-hausdorff-crowded-imply-anticompact.md),
+so it is [nowhere locally compact](../../theorems/crowded-anticompact-t0-nowhere-locally-compact.md).

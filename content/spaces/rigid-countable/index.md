@@ -17,8 +17,8 @@ take the subspace
 $$
 C=\{x\in\mathbb N^{\mathbb N}:\exists n\ \forall k\ge n,\ x(k)=0\}.
 $$
-Thus for every ordinary open set $U$ of Baire space there is a
-basic set $\{x\in C:U\in p_x\}$, where the point ultrafilters $p_x$
+Its topology has as a base the sets $\{x\in C:U\in p_x\}$ for $U$ open
+in ordinary Baire space, where the point ultrafilters $p_x$
 are fixed as in that construction.
 
 Any finite initial segment extends to a point of $C$, so $C$ is
@@ -36,13 +36,14 @@ It is [extremally disconnected](extremally-disconnected.md), so it is
 It is also [nodec](nodec.md). Consequently it is
 [Pytkeev](../../theorems/nodec-countable-pi-weight-crowded-t1-imply-pytkeev.md)
 and [anticompact](../../theorems/nodec-hausdorff-crowded-imply-anticompact.md),
-hence [nowhere locally compact](../../theorems/anticompact-t1-crowded-imply-nowhere-locally-compact.md).
+hence [nowhere locally compact](../../theorems/crowded-anticompact-t0-nowhere-locally-compact.md).
 
 Every subspace is regular and countable, hence
 [normal](../../theorems/regular-lindelof-implies-normal.md).
 The space is therefore completely normal Hausdorff. As it has more
 than one point, rigidity precludes even homogeneity.
 
-Even among countable dense subspaces of this one ambient space
-there are [continuum many distinct local homeomorphism types](results/partition.md).
+It is one of [continuum many countable dense subspaces](results/partition.md)
+of the ambient refinement, no two of which have homeomorphic nonempty
+open pieces.
 Their [topological sum](../rigid-sum/index.md) is rigid too.

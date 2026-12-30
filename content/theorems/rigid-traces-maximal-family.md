@@ -1,5 +1,5 @@
 ---
-name: 'Two to the continuum many incompatible strongly Choquet refinements'
+name: 'The rigid clopen refinement of Baire space has $2^{\mathfrak c}$ dense strongly Choquet subspaces with no common open pieces'
 kind: general
 concerns:
   properties: [rigid, strongly-choquet, projectively-menger, extremally-disconnected, countable-pi-weight, nodec]
@@ -11,7 +11,8 @@ lean: TopologyByExample.RigidTraces.maximal_family
 The [rigid clopen refinement of Baire space](../spaces/rigid-traces/index.md)
 has a family of $2^{\mathfrak c}$ dense
 [strongly Choquet](../properties/strongly-choquet.md) subspaces,
-all sharing one fixed dense $G_\delta$ set, such that no two have
+all containing one fixed dense $G_\delta$ set
+of the refinement, such that no two have
 homeomorphic nonempty open subspaces. Each is [rigid](../properties/rigid.md)
 and fails [projective Menger selection](../properties/projectively-menger.md).
 Their topological sum is also rigid.
@@ -38,7 +39,8 @@ S_A=G\cup\bigcup_{a\in A}D_a.
 $$
 These spaces are strongly Choquet by the
 [category test](strong-choquet-clopen-traces.md) since their ordinary
-complements are meagre. The symmetric difference of two distinct
+complements are meagre. Each contains $G$, so it is dense in $P$ and in
+the refinement, and it is [rigid](rigid-clopen-traces.md). The symmetric difference of two distinct
 choices contains a whole $D_a$. This proves the assertion on
 [open pieces](rigid-traces-open-pieces.md) and
 [the sum](rigid-traces-sum.md).

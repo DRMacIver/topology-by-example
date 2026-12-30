@@ -1146,6 +1146,9 @@ and `Countable` refines each. `Transport` compares open pieces of sums,
 `Swap` characterises rigid sums. `Sums` passes local properties to
 topological sums. `Spaces/RigidTraces/Total` treats the sum of all the
 classes and proves that sums of countable T₁ spaces are σ-closed-discrete.
+`Spaces/RigidTraces/Residual` adds classes to the branches with infinitely
+many zeros, giving strongly Choquet dense subspaces, and `Family` shows that
+there are 2^𝔠 of them with no common open pieces and a rigid sum.
 
 ### Clopen refinements of Sierpiński sets under CH
 

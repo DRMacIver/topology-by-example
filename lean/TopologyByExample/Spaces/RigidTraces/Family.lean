@@ -46,12 +46,22 @@ theorem enlarged_not_menger (A : Set Branch) : ¬ ProjectivelyMenger (Lift (enla
   exact hm.not_isDominating_range continuous_id fun g ↦
     ⟨g, mem_range_self _, Filter.Eventually.of_forall fun _ ↦ le_rfl⟩
 
-/-- There are two to the continuum many incompatible dense subspaces,
-all sharing a fixed residual set. All are strongly Choquet and rigid,
-and so is the sum rigid. -/
+private theorem dense_lift {S : Set Branch} (hd : Dense S) :
+    DenseRange (includeTrace (q := direction) (S := S)) := by
+  apply (dense_preimage direction hd (subset_univ _)).mono
+  intro y hy
+  exact ⟨⟨⟨project y, hy⟩⟩, project_injective rfl⟩
+
+/-- The refinement of Baire space has two to the continuum many dense subspaces
+containing one fixed dense Gδ set, no two with a common nonempty open piece. All are
+strongly Choquet and rigid, none is projectively Menger, and their sum is rigid. -/
 theorem maximal_family :
-    #(Set Branch) = 2 ^ 𝔠 ∧ frequentZeros ∈ residual Branch ∧
-    (∀ A : Set Branch, frequentZeros ⊆ enlarged A ∧ Dense (enlarged A) ∧
+    #(Set Branch) = 2 ^ 𝔠 ∧
+    (IsGδ (project ⁻¹' frequentZeros : Set Full) ∧
+      Dense (project ⁻¹' frequentZeros : Set Full)) ∧
+    (∀ A : Set Branch, frequentZeros ⊆ enlarged A ∧
+      IsEmbedding (includeTrace (q := direction) (S := enlarged A)) ∧
+      DenseRange (includeTrace (q := direction) (S := enlarged A)) ∧
       StronglyChoquetSpace (Lift (enlarged A)) ∧ RigidSpace (Lift (enlarged A)) ∧
       ¬ ProjectivelyMenger (Lift (enlarged A))) ∧
     (∀ A B : Set Branch, A ≠ B →
@@ -59,9 +69,12 @@ theorem maximal_family :
         (e : Z → Lift (enlarged A)) (g : Z → Lift (enlarged B)),
         IsOpenEmbedding e ∧ IsOpenEmbedding g) ∧
     RigidSpace (Σ A : Set Branch, Lift (enlarged A)) :=
-  ⟨family_card, residual_zeros,
-    fun A ↦ ⟨subset_union_left, enlarged_dense _, enlarged_strong _, rigid (enlarged_dense _),
-      enlarged_not_menger A⟩, fun A B h hn ↦
+  ⟨family_card,
+    ⟨gdelta_zeros.preimage continuous_project,
+      dense_preimage direction (dense_of_mem_residual residual_zeros) (subset_univ _)⟩,
+    fun A ↦ ⟨subset_union_left, embedding direction _, dense_lift (enlarged_dense A),
+      enlarged_strong _, rigid (enlarged_dense _), enlarged_not_menger A⟩,
+    fun A B h hn ↦
       ((criterion_pair (enlarged_dense A) (enlarged_dense B)).mp hn) (differences_dense h),
     enlarged_total_rigid⟩
 

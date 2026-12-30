@@ -7,7 +7,7 @@ lean: TopologyByExample.RigidTraces.forget_bijective
 ## Statement
 
 Sending each point to its underlying branch is a continuous
-bijection from the rigid sum onto the
+bijection from the [rigid sum](../index.md) onto the
 [rigid clopen refinement of Baire space](../../rigid-traces/index.md).
 
 ## Proof

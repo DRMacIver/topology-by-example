@@ -61,6 +61,27 @@ theorem distinct {i j : Index} {Y : Type*} [TopologicalSpace Y] [Nonempty Y]
   exact (show label (project (f y)) = i from (f y).val.property).symm.trans
     ((congrArg label he).trans (g y).val.property)
 
+open Cardinal hiding univ in
+/-- Eventual equality splits the refinement of Baire space into continuum many
+countable dense classes, no two of which share a nonempty open piece. -/
+theorem class_partition :
+    #Index = 𝔠 ∧
+    (∀ x y : Branch, label x = label y ↔ ∃ n, ∀ k ≥ n, x k = y k) ∧
+    (∀ i : Index, (fibre i).Countable ∧
+      IsEmbedding (includeTrace (q := direction) (S := fibre i)) ∧
+      DenseRange (includeTrace (q := direction) (S := fibre i))) ∧
+    ∀ i j : Index, i ≠ j →
+      ¬ ∃ (Z : Type) (_ : TopologicalSpace Z) (_ : Nonempty Z)
+        (e : Z → Piece i) (g : Z → Piece j), IsOpenEmbedding e ∧ IsOpenEmbedding g := by
+  refine ⟨classes_card, fun x y ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩,
+    fun i ↦ ⟨countable_fibre i, embedding direction _, dense_piece i⟩, ?_⟩
+  · have he : x =ᶠ[atTop] y := Quotient.exact h
+    exact eventually_atTop.mp he
+  · have he : x =ᶠ[atTop] y := eventually_atTop.mpr h
+    exact Quotient.sound he
+  · rintro i j h ⟨Z, _, _, e, g, he, hg⟩
+    exact h (distinct he hg)
+
 /-- The countable dense set of eventually zero branches. -/
 abbrev Core := Piece (label 0)
 
