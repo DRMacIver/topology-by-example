@@ -1039,6 +1039,17 @@
   publisher: General Topology and its Relations to Modern Analysis and Algebra (Third Prague Topological Symposium, 1971), Academia, Prague, 73–76
   url: http://dml.cz/dmlcz/700790
 
+- id: cao-junnila-2007-volterra
+  kind: reference
+  authors: [Jiling Cao, Heikki J. K. Junnila]
+  title: When is a Volterra space Baire?
+  year: 2007
+  journal: Topology and its Applications
+  volume: 154
+  pages: 527–532
+  doi: 10.1016/j.topol.2006.05.009
+  notes: Not read directly. The theorem and its number come from a published review.
+
 - id: ceder-1964-maximally-resolvable
   kind: reference
   authors: [J. G. Ceder]

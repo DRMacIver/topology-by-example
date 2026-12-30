@@ -5,6 +5,8 @@ hypotheses: [lindelof-sigma, gdelta-diagonal]
 conclusion: countable-network
 status: lean
 lean: TopologyByExample.LindelofSigma.countableNetwork_of_gdeltaDiagonal
+references:
+  - {source: li-lin-lin-2015-charming, locator: "Theorem 3.11", note: "the result for Tychonoff spaces, cited there to V. V. Tkachuk"}
 ---
 ## Statement
 

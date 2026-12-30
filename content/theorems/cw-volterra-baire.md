@@ -5,6 +5,8 @@ hypotheses: [cw-complex, volterra]
 conclusion: baire
 status: lean
 lean: TopologyByExample.CWComplexes.cw_baire_of_volterra
+references:
+  - {source: cao-junnila-2007-volterra, locator: "Theorem 2.5", note: "every stratifiable Volterra space is Baire"}
 ---
 ## Statement
 

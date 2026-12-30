@@ -5,6 +5,8 @@ hypotheses: [point-countable-base, r0, lindelof-sigma]
 conclusion: second-countable
 status: lean
 lean: TopologyByExample.HasPointCountableBase.secondCountable_of_lindelofSigma
+references:
+  - {source: li-lin-lin-2015-charming, locator: "Theorem 3.17", note: "the result for Tychonoff spaces, cited there to a survey by Gruenhage"}
 ---
 ## Statement
 
