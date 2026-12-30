@@ -7315,6 +7315,7 @@ public import TopologyByExample.Spaces.UltrafilterGraph
 public import TopologyByExample.Spaces.StarUltrafilters.Example
 public import TopologyByExample.Theorems.StarUltrafilters.Compactification
 public import TopologyByExample.Theorems.StarUltrafilters.Reflection
+public import TopologyByExample.Spaces.StarUltrafilters.ExampleInvariants
 public import TopologyByExample.Spaces.UltrafilterLayers
 public import TopologyByExample.Spaces.UltrafilterLimitFan
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
