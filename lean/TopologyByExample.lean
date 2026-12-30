@@ -7374,6 +7374,8 @@ public import TopologyByExample.Spaces.UltrafilterLayers
 public import TopologyByExample.Spaces.UltrafilterLimitFan
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Spaces.UltrafilterFortissimo
+public import TopologyByExample.Spaces.FortissimoExtensionCover
+public import TopologyByExample.Spaces.FortissimoExtensionDiscrete
 public import TopologyByExample.Spaces.UltrafilterSequence
 public import TopologyByExample.Spaces.UltrafilterSequenceRigid
 public import TopologyByExample.Spaces.UncountableJohnstone
