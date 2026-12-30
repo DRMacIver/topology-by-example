@@ -1,18 +1,20 @@
 ---
-name: A countable dispersion set in an ultrafilter extension
+name: 'An ultrafilter attachment with countable core to a totally disconnected space has a countable dispersion set'
 kind: general
 concerns: {properties: [has-countable-dispersion-set, totally-disconnected]}
 status: lean
-lean: TopologyByExample.UltrafilterClosedExtension.countable_dispersion
+lean: TopologyByExample.UltrafilterAttachment.countable_dispersion
 ---
 ## Statement
 
-Let $E$ be the [ultrafilter attachment](../operators/ultrafilter-attachment.md)
-to a space $X$ with all of $X$ marked, using an ultrafilter
-$\mathcal U$ on $\mathbb N$. If $X$ is totally disconnected, $E$ has
-a [countable dispersion set](../properties/has-countable-dispersion-set.md).
+Let $\mathcal F$ be an ultrafilter on a countable set, and let $K$ be a
+marked subset of a [totally disconnected](../properties/totally-disconnected.md)
+space $X$. The
+[ultrafilter attachment](../operators/ultrafilter-attachment.md)
+$U_{\mathcal F}(X,K)$ has a
+[countable dispersion set](../properties/has-countable-dispersion-set.md).
 
 ## Proof
 
-Delete the countable open part $\mathbb N$. The remaining subspace
-is homeomorphic to $X$. $\blacksquare$
+Delete the countable core. The remaining subspace
+is [homeomorphic to $X$](ultrafilter-attachment-closed-base.md). $\blacksquare$

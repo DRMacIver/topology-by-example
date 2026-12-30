@@ -61,3 +61,10 @@ generated filter converging to it, so the hedgehog is
 [countable powers](results/countable-powers.md) are strongly
 Fréchet–Urysohn and have property $\alpha_3$. The tips of the arms
 show that the hedgehog itself [fails $\alpha_2$](alpha-2.md).
+
+The compact arms make the space [strongly Choquet](strongly-choquet.md)
+and [countable-dimensional](countable-dimensional.md). Its
+[character and weight](results/character.md) are both $\mathfrak c$.
+Enlarging the root to a compact set does not help, since every
+[outer base of such a set](results/compact-character.md) also has size
+$\mathfrak c$.

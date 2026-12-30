@@ -1,20 +1,21 @@
 ---
-name: A first move on an ultrafilter extension
+name: 'An ultrafilter attachment with countable core is strategically Rothberger if some point has only cocountable neighbourhoods'
 kind: general
 concerns: {properties: [strategically-rothberger]}
 status: lean
-lean: TopologyByExample.UltrafilterClosedExtension.strategic
+lean: TopologyByExample.UltrafilterAttachment.strategic
 ---
 ## Statement
 
-Let $E$ be the [ultrafilter attachment](../operators/ultrafilter-attachment.md)
-to a space $X$ with all of $X$ marked, using an ultrafilter
-$\mathcal U$ on $\mathbb N$. Suppose some $p\in X$ has only cocountable
-neighbourhoods. Then $E$ is
+Let $\mathcal F$ be an ultrafilter on a countable set, and let $K$ be a
+marked subset of a space $X$. Suppose every neighbourhood of some point
+$p\in X$ has countable complement in $X$. Then the
+[ultrafilter attachment](../operators/ultrafilter-attachment.md)
+$U_{\mathcal F}(X,K)$ is
 [strategically Rothberger](../properties/strategically-rothberger.md).
 
 ## Proof
 
 The first move covers $p$. The chosen open set misses only
 countably many points of $X$ and there are only countably many
-added points. Cover the remaining points one per inning. $\blacksquare$
+points in the core. Cover the remaining points one per inning. $\blacksquare$

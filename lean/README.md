@@ -1779,6 +1779,11 @@ natural numbers and embed the hedgehog in a product of real lines.
   is contractible and locally contractible, `Fixed` that it has the fixed-point
   property, and `Dispersion` that it has a countable dispersion set.
 * `Failure` shows that it is not monotonically normal and `Tips` that it fails α₂.
+* `ArmCharts` finds an open part of each nonempty subset inside one arm. `Choquet`
+  and `Dimension` deduce that the hedgehog is strongly Choquet and
+  countable-dimensional.
+* `TipTails` follows the tips along each branch, and `Character` deduces that every
+  outer base of a compact set containing the root has size continuum.
 * `Branches` and `Filters` show that it is bisequential, and `Powers` deduces
   that its countable powers are strongly Fréchet–Urysohn and have α₃.
 
@@ -1791,6 +1796,8 @@ The modules of `Theorems/BranchHedgehog/` hold the general results.
   Fréchet–Urysohn property and α₃.
 * `Selection` chooses approximations in a monotonically normal space, and
   `Actions` finds contractible neighbourhoods from an action of the unit interval.
+* `Outer` bounds outer bases of compact sets from below by families of sequences
+  with no cluster points.
 * `ChoquetTrace` lifts strong Choquet strategies from subspaces, `ChoquetStarts`
   runs a new game from each turn, and `ChoquetGlue` combines them when every nonempty
   closed set has a nonempty relatively open part in a strongly Choquet subspace.
@@ -6594,6 +6601,8 @@ sequences in its complement and study self-maps of connected spaces.
 - `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
   both forms of countable fan tightness, and that a nonempty binary product is
   hemicompact exactly when both factors are.
+- `Theorems/ClosedUltrafilter` treats compact sets, countable dispersion sets and the
+  Rothberger game in ultrafilter attachments with a countable core.
 - `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere

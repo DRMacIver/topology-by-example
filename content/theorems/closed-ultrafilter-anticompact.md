@@ -1,29 +1,33 @@
 ---
-name: Compact subsets of an ultrafilter extension
+name: 'Attaching an ultrafilter on $\mathbb N$ preserves anticompactness'
 kind: general
 concerns: {properties: [anticompact]}
 status: lean
-lean: TopologyByExample.UltrafilterClosedExtension.anticompact
+lean: TopologyByExample.UltrafilterAttachment.anticompact
 ---
 ## Statement
 
-Let $E$ be the [ultrafilter attachment](../operators/ultrafilter-attachment.md)
-to a space $X$ with all of $X$ marked, using an ultrafilter
-$\mathcal U$ on $\mathbb N$. If $X$ is [anticompact](../properties/anticompact.md),
-then $E$ is anticompact.
+Let $\mathcal U$ be an ultrafilter on $\mathbb N$, and let $E$ be the
+[ultrafilter attachment](../operators/ultrafilter-attachment.md)
+$U_{\mathcal U}(X,K)$ for a marked subset $K$ of a space $X$. If $X$ is
+[anticompact](../properties/anticompact.md), then so is $E$.
 
 ## Proof
 
-Let $K$ be a compact subset of $E$. Its trace on the closed
-copy of $X$ is compact, hence finite.
+Let $S$ be a compact subset of $E$. Its trace on the
+[closed copy of $X$](ultrafilter-attachment-closed-base.md) is compact,
+hence finite.
 
-Collapse $X$ to $0$ and fix each point of $\mathbb N$. This gives a
-continuous map to $\mathbb N$ with the ultrafilter topology. Indeed,
-the inverse image of a nonempty open set has large trace on
-$\mathbb N$ and its trace on $X$ is either empty or all of $X$.
-The image of $K$ is finite, since the ultrafilter topology is
-[anticompact](../spaces/free-ultrafilter-topology/anticompact.md)
-for a free ultrafilter. For a principal ultrafilter every set containing
-its distinguished point is open, so the pairs containing that point
-give an open cover with no finite subcover of any infinite set.
-Thus $K$ also has finite trace on $\mathbb N$. $\blacksquare$
+Collapse $X$ to $0$ and fix each point of $\mathbb N$. Give $\mathbb N$
+the topology whose nonempty open sets are the members of $\mathcal U$.
+The map is continuous. Indeed, the inverse image of a nonempty open set
+has large trace on $\mathbb N$, and its trace on $X$ is either empty or
+all of $X$.
+
+The image $T$ of $S$ is therefore compact in this topology. If $T$ were
+infinite, it would contain two disjoint infinite sets, one of which
+would be an infinite set $B\notin\mathcal U$. The sets
+$\{b\}\cup(\mathbb N\setminus B)$ for $b\in B$ are open and cover
+$\mathbb N$, but each contains only one point of $B$. Thus no finite
+subfamily covers $T$, a contradiction. So $S$ has finite trace on
+$\mathbb N$ as well. $\blacksquare$

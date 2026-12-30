@@ -1,5 +1,5 @@
 ---
-name: The character and weight are both continuum
+name: 'The character of the root, the character of the space and its weight are all $\mathfrak c$'
 status: lean
 lean: TopologyByExample.BranchHedgehog.root_character
 ---

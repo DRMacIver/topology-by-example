@@ -5,7 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.BranchHedgehog.Character
+public import TopologyByExample.Spaces.BranchHedgehog.Choquet
 public import TopologyByExample.Spaces.BranchHedgehog.Cover
+public import TopologyByExample.Spaces.BranchHedgehog.Dimension
 public import TopologyByExample.Spaces.BranchHedgehog.Dispersion
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed
 public import TopologyByExample.Spaces.BranchHedgehog.Local

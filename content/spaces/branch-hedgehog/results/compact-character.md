@@ -1,12 +1,14 @@
 ---
-name: Outer bases of compact sets containing the root
+name: 'Every outer base of a compact set containing the root has size $\mathfrak c$'
 status: lean
 lean: TopologyByExample.BranchHedgehog.compact_character
 ---
 ## Statement
 
-Every outer base of open sets for a compact subset containing
-the root has cardinality exactly $\mathfrak c$.
+Let $K$ be a compact subset of [the hedgehog](../index.md) containing
+the root. Let $\mathcal B$ be an outer base for $K$, a family of open
+sets containing $K$ such that every open set containing $K$ contains
+a member of $\mathcal B$. Then $|\mathcal B|=\mathfrak c$.
 
 ## Proof
 

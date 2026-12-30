@@ -24,6 +24,7 @@ open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.BranchHedgehog
 
+/-- The tips of the arms indexed by the initial segments of a branch. -/
 def row (h : Branch) (n : ℕ) := tip (cut h n)
 
 theorem avoids (h : Branch) (v : Word) :

@@ -27,6 +27,7 @@ open scoped unitInterval
 theorem arm_embedding (w : Word) : IsEmbedding (arm w) :=
   ((continuous_arm w).isClosedEmbedding (arm_injective w)).isEmbedding
 
+/-- The points of one arm other than the root. -/
 def sector (w : Word) := {x | coord w x ≠ 0}
 
 theorem open_sector (w) : IsOpen (sector w) :=

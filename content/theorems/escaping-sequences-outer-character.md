@@ -1,5 +1,5 @@
 ---
-name: 'Outer bases detected by families of sequences'
+name: 'An uncountable family of escaping sequences bounds the outer bases of compact sets from below'
 kind: general
 concerns:
   properties: [pointwise-countable-type, first-countable]
@@ -17,10 +17,9 @@ $X$, and let $x\in X$. Suppose the following conditions hold.
   but finitely many $i$.
 
 If a compact set $K$ contains $x$, every outer base for $K$
-has size at least $|I|$. Here an outer base is a family of
-open sets containing $K$ which refines every open neighbourhood
-of $K$ from inside. In particular $X$ is not of
-[pointwise countable type](../properties/pointwise-countable-type.md).
+has size at least $|I|$. Here an outer base for $K$ is a family of
+open sets containing $K$ such that every open set containing $K$
+contains a member of the family.
 
 ## Proof
 
@@ -37,3 +36,7 @@ to the exceptional set for $B$.
 Consequently $|I|\leq|\mathcal B|\cdot\aleph_0$. Since $I$
 is uncountable this implies $|I|\leq|\mathcal B|$.
 $\blacksquare$
+
+In particular no compact set containing $x$ has a countable outer
+base, so $X$ is not of
+[pointwise countable type](../properties/pointwise-countable-type.md).
