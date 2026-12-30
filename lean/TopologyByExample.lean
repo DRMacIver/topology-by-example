@@ -5153,6 +5153,8 @@ public import TopologyByExample.Spaces.BranchHedgehog.Profile
 public import TopologyByExample.Spaces.BranchHedgehog.ThreeOrbits
 public import TopologyByExample.Spaces.BranchHedgehog.Representatives
 public import TopologyByExample.Spaces.BranchHedgehog.Shuffle
+public import TopologyByExample.Spaces.BranchHedgehog.Compression
+public import TopologyByExample.Spaces.BranchHedgehog.Inversion
 public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BranchHedgehog.TipTails
 public import TopologyByExample.Spaces.BranchHedgehog.Tips
