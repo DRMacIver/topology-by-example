@@ -4952,6 +4952,8 @@ public import TopologyByExample.Spaces.BranchHedgehog.ArmCharts
 public import TopologyByExample.Spaces.BranchHedgehog.Choquet
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
 public import TopologyByExample.Spaces.BranchHedgehog.Character
+public import TopologyByExample.Spaces.BranchHedgehog.BinaryExits
+public import TopologyByExample.Spaces.BranchHedgehog.CoverSize
 public import TopologyByExample.Spaces.BranchHedgehog.TipTails
 public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BranchHedgehog.Branches
