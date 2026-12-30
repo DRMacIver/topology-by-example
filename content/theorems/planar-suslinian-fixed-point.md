@@ -5,6 +5,8 @@ concerns:
   properties: [continuum-space, connected, fixed-point-property]
 status: lean
 lean: TopologyByExample.PlanarLipschitz.property_of_suslinian
+references:
+  - {source: manka-2012-tree-like-fixed-points, locator: "p. 115", note: "the Bell–Sieklucki theorem on invariant indecomposable continua in the boundary"}
 ---
 ## Statement
 

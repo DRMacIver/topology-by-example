@@ -5,6 +5,8 @@ concerns:
   properties: [continuum-space, fixed-point-property]
 status: lean
 lean: TopologyByExample.SubcontinuumMaps.exists_fixed_or_indecomposable
+references:
+  - {source: manka-2012-tree-like-fixed-points, locator: "Theorem 1.4, p. 114", note: "the case of tree-like metric continua"}
 ---
 ## Statement
 

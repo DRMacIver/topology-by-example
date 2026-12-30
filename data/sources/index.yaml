@@ -4627,3 +4627,13 @@
   edition: arXiv version 1507.06362v3
   year: 2015
   url: https://arxiv.org/abs/1507.06362v3
+
+- id: manka-2012-tree-like-fixed-points
+  kind: reference
+  authors: [Roman Mańka]
+  title: Results and Problems in Fixed Point Theory for Tree-Like Continua
+  year: 2012
+  journal: Topology Proceedings
+  volume: 39
+  pages: 113–130
+  url: https://topology.nipissingu.ca/tp/reprints/v39/tp39008.pdf

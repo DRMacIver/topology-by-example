@@ -14,7 +14,7 @@ is [Suslinian](planar-suslinian-fixed-point.md).
 
 ## Proof
 
-Let $D$ be a countable dispersion set in $K$. Every
+Let $K$ be such a set and $D$ a countable dispersion set in $K$. Every
 nondegenerate compact connected subset of $K$ meets $D$, since
 $K\setminus D$ is totally disconnected. Choosing a point of $D$
 in each member of a pairwise disjoint family of such subsets gives

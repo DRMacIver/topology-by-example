@@ -5,6 +5,8 @@ concerns:
   properties: [continuum-space, metrizable, arc-connected, fixed-point-property]
 status: lean
 lean: TopologyByExample.PlanarLipschitz.dendroid_subproperty
+references:
+  - {source: manka-2012-tree-like-fixed-points, locator: "Theorem 2.7, p. 117", note: "states the theorem for dendroids and attributes it to Borsuk"}
 ---
 ## Statement
 
