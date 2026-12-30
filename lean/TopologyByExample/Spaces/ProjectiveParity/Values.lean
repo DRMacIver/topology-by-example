@@ -56,6 +56,13 @@ end Family
 /-- The three-fold sum supplied by diamond. -/
 abbrev Space (h : OrdinalCombinatorics.Diamond) := (family h).SumSpace
 
+/-- Points in two different summands witness nontriviality. -/
+instance (h : OrdinalCombinatorics.Diamond) : Nontrivial (Space h) := by
+  let P := family h
+  obtain ⟨x⟩ := (inferInstance : Nonempty (P.X 0))
+  obtain ⟨y⟩ := (inferInstance : Nonempty (P.X 1))
+  exact ⟨⟨⟨0, x⟩, ⟨1, y⟩, fun he ↦ (zero_ne_one (α := Fin 3)) (congrArg Sigma.fst he)⟩⟩
+
 /-- Every subspace has Lindelöf square, but the whole cube is not
 Lindelöf. All crowded subspaces of the example are rigid. -/
 theorem example_properties (h : OrdinalCombinatorics.Diamond) :
