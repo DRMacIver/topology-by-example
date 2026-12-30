@@ -9,7 +9,7 @@ lean: TopologyByExample.LongRayProjection.integral
 
 Let $L$ denote the [long ray](../spaces/long-ray/index.md).
 For every space $X$ and every $n\ge0$, the projection $X\times L\to X$
-induces an isomorphism
+induces an isomorphism on [singular homology](../glossary/singular-homology.md)
 $$
 H_n(X\times L;\mathbb Z)\longrightarrow H_n(X;\mathbb Z).
 $$

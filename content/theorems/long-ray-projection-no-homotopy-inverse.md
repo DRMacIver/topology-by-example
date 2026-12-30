@@ -9,7 +9,8 @@ lean: TopologyByExample.LongRayProjection.no_left
 
 Let $X$ be nonempty and $L$ the [long ray](../spaces/long-ray/index.md).
 For the first projection $\pi:X\times L\to X$, no continuous
-$g:X\to X\times L$ satisfies $g\pi\simeq\mathrm{id}_{X\times L}$.
+$g:X\to X\times L$ makes $g\pi$
+[homotopic](../glossary/homotopy-and-retract.md) to the identity of $X\times L$.
 
 ## Proof
 

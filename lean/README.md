@@ -6566,3 +6566,5 @@ sequences in its complement and study self-maps of connected spaces.
 - `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
   both forms of countable fan tightness, and that a nonempty binary product is
   hemicompact exactly when both factors are.
+- `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
+  integral and rational homology but has no homotopy left inverse.

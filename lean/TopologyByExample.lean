@@ -10052,6 +10052,7 @@ public import TopologyByExample.Theorems.WeakDiamond.Guess
 public import TopologyByExample.Theorems.WeakDiamond.Space
 public import TopologyByExample.Theorems.WeakDiamond.TwoRows
 public import TopologyByExample.Theorems.WeakSphere
+public import TopologyByExample.Theorems.LongRayProjection
 public import TopologyByExample.Theorems.WeakSquareNetworks
 public import TopologyByExample.Theorems.WeaklyLindelof
 public import TopologyByExample.Theorems.WeaklyLindelofCompression
