@@ -4623,6 +4623,7 @@ public import TopologyByExample.Theorems.Independence.Compactification
 public import TopologyByExample.Theorems.Independence.DiscreteTrace
 public import TopologyByExample.Theorems.Independence.FreeSets
 public import TopologyByExample.Theorems.Independence.Hull
+public import TopologyByExample.Theorems.Independence.InseparableSequence
 public import TopologyByExample.Theorems.Independence.LocalSize
 public import TopologyByExample.Theorems.Independence.MengerCuts
 public import TopologyByExample.Theorems.Independence.NetworkCuts
@@ -4981,6 +4982,8 @@ public import TopologyByExample.Theorems.NodecDensity.Classes
 public import TopologyByExample.Theorems.NodecDensity.Closed
 public import TopologyByExample.Theorems.NodecDensity.Hereditary
 public import TopologyByExample.Theorems.NodecDensity.Networks
+public import TopologyByExample.Theorems.NodecMartin.Concentration
+public import TopologyByExample.Theorems.NodecMartin.Modification
 public import TopologyByExample.Theorems.NodecObstruction.Boundary
 public import TopologyByExample.Theorems.NodecObstruction.Clopen
 public import TopologyByExample.Theorems.NodecObstruction.Dichotomy

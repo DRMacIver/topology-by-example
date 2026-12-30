@@ -6565,6 +6565,12 @@ sequences in its complement and study self-maps of connected spaces.
   countable tightness are separable, and `RadialMartin` replaces countable tightness by
   radiality. Both use the versions with neighbourhood covers in
   `CompactHausdorffBatch7LitTheorems` and `CompactRadialMA`.
+  `InseparableSequence` shows that a discrete sequence of sets whose open expansions
+  always have a common point rules out countable metacompactness and finite covering
+  dimension.
+- `Theorems/NodecMartin/Concentration` and `Modification` pass from open sets to
+  unions of Gδ sets for spaces concentrated on a countable set, and deduce bounds for
+  the Lindelöf degree of the Gδ modification from the bounding number.
 - `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
   both forms of countable fan tightness, and that a nonempty binary product is
   hemicompact exactly when both factors are.

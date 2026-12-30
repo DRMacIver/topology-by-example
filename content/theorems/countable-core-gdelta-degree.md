@@ -1,5 +1,5 @@
 ---
-name: 'Concentration and the Lindelöf degree of the Gδ modification'
+name: 'Concentration on a countable set bounds the Lindelöf degree of the $G_\delta$ modification'
 kind: general
 concerns:
   properties: [lindelof-gdelta-modification, lindelof]
@@ -8,11 +8,14 @@ lean: TopologyByExample.NodecMartin.degree
 ---
 ## Statement
 
-Suppose $X$ has a countable subset $Q$ such that every open
-superset of $Q$ misses at most $\kappa$ points. For infinite
-$\kappa$ with $\kappa^+<\mathfrak b$, the Lindelöf degree of the
-[$G_\delta$ modification](../operators/gdelta-modification.md)
-of $X$ is at most $\kappa$.
+Let $Q$ be a countable subset of a space $X$, and let $\kappa$ be an
+infinite cardinal with $\kappa^+<\mathfrak b$, where $\mathfrak b$ is
+the [bounding number](../axioms/bounding-number-aleph-one.md).
+Suppose that $|X\setminus U|\le\kappa$ for every open set
+$U\supseteq Q$. Then the Lindelöf degree of the
+[$G_\delta$ modification](../operators/gdelta-modification.md) of $X$,
+the least infinite cardinal $\lambda$ such that every open cover has a
+subcover of cardinality at most $\lambda$, is at most $\kappa$.
 
 ## Proof
 

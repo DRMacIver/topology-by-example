@@ -1,5 +1,5 @@
 ---
-name: 'The Gδ modification of a space concentrated on a countable set'
+name: 'When $\mathfrak b>\aleph_1$, concentration on a countable set gives a Lindelöf $G_\delta$ modification'
 kind: general
 concerns:
   properties: [lindelof-gdelta-modification, lindelof]
