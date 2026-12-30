@@ -1,10 +1,12 @@
 ---
-name: 'Prescribing free ultrafilters on the shells of Baire space'
+name: 'Every free ultrafilter on the shells of Baire space extends to an ultrafilter converging to the centre'
 kind: general
 concerns:
   properties: [baire, zero-dimensional, countable-pi-weight]
 status: lean
-lean: TopologyByExample.RigidTraces.choice_exists
+lean: TopologyByExample.RigidTraces.exists_shell_ultrafilter
+references:
+  - {source: van-douwen-1981-remote-points, locator: "pp. 1–45", note: "background on remote points in spaces of countable π-weight"}
 ---
 ## Statement
 

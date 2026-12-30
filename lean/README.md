@@ -1126,6 +1126,15 @@ Rothberger selection across coordinate slices and diagonals.
 sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
 extremally disconnected example and its product obstruction.
 
+### Rigid clopen refinements of Baire space
+
+`Theorems/RigidTraces` first treats nodec spaces: `Hereditary` (countable
+extent), `Perfection` (closed sets are Gδ under ccc) and `Pytkeev`.
+`Meeting`, `Shells` and `Ultrafilter` build ultrafilters at points of Baire
+space with prescribed shells. `Codes` and `Diagonal` choose them so that no
+countable record matches two points, `Rigidity` deduces rigidity on every
+dense set and `Basic` the nodec property.
+
 ### Clopen refinements of Sierpiński sets under CH
 
 `Theorems/BooleanSierpinski` topologises a set of finite outer measure by traces

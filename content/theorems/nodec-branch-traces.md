@@ -1,14 +1,15 @@
 ---
-name: 'Nowhere density in rigid clopen trace refinements'
+name: 'Rigid clopen trace refinements keep the nowhere dense sets and are nodec'
 kind: general
 concerns:
   properties: [nodec, countable-pi-weight, has-isolated-point]
 status: lean
-lean: TopologyByExample.RigidTraces.nodec
+lean: TopologyByExample.RigidTraces.nowhere_dense_tests
 ---
 ## Statement
 
-Let $S$ be an ordinarily dense subset of Baire space with its
+Let $S$ be a dense subset of [Baire space](../spaces/baire-space/index.md)
+$P=\mathbb N^{\mathbb N}$ with its
 [rigid clopen trace refinement](rigid-clopen-traces.md).
 A subset of $S$ is nowhere dense in the refinement exactly when it
 is nowhere dense in ordinary Baire space. Every such set is closed
@@ -22,8 +23,8 @@ projection is continuous, the inverse image of an ordinary nowhere
 dense set is nowhere dense.
 
 Conversely, suppose the ordinary closure of $A\subseteq S$ contains
-a nonempty open $W$. For each $x\in W\cap S$ an accepted open test
-$U$ has $x\in\overline U$, so $U\cap W$ is nonempty and meets $A$.
+a nonempty open $W$. For each $x\in W\cap S$ every open
+$U\in p_x$ has $x\in\overline U$, so $U\cap W$ is nonempty and meets $A$.
 The trace of $U$ therefore meets $A$. This puts $W\cap S$ inside
 the refined closure of $A$.
 

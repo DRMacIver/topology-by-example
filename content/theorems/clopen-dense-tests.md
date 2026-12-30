@@ -1,5 +1,5 @@
 ---
-name: 'Simultaneous clopen refinements of dense open sets'
+name: 'Dense open sets have clopen shrinkings of which any n meet'
 kind: general
 concerns:
   properties: [zero-dimensional, countable-pi-weight]

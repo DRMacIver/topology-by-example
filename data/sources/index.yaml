@@ -4699,6 +4699,16 @@
   url: https://msp.org/pjm/1976/62-1/pjm-v62-n1-p25-s.pdf
   notes: Theorems 2.6–2.10, 3.7, 4.2, 4.10 and 4.13, Corollary 3.8 and the remarks on p. 282 were checked directly.
 
+- id: van-douwen-1981-remote-points
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: Remote points
+  year: 1981
+  journal: Dissertationes Mathematicae
+  volume: 188
+  pages: 1–45
+  notes: Not consulted directly. Known here from the bibliography and discussion of Juhász and van Mill (arXiv 1702.03714).
+
 - id: watson-1986-uniformization-suslin
   kind: reference
   authors: [Stephen Watson]

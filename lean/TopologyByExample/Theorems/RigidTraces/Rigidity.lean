@@ -117,4 +117,15 @@ theorem rigid (hs : Dense S) : RigidSpace (Lift S) := by
   ext x
   exact project_injective (agree hs hs f.isOpenEmbedding .id x)
 
+/-- One assignment of shell ultrafilters makes every homeomorphism between
+open pieces of lifts of dense sets the identity, so all the lifts are rigid. -/
+theorem simultaneous_rigidity :
+    (∀ x : Branch, ∃ r : Free, ∃ p : Choice x r, direction.point x = p.point) ∧
+      (∀ S T : Set Branch, Dense S → Dense T →
+        ∀ (U : Set (Lift S)) (V : Set (Lift T)), IsOpen U → IsOpen V →
+          ∀ (f : U ≃ₜ V) (x : U), project x.val = project (f x).val) ∧
+      ∀ S : Set Branch, Dense S → RigidSpace (Lift S) :=
+  ⟨fun x ↦ ⟨prescription x, choice x _, rfl⟩,
+    fun _ _ hs ht _ _ hu hv f x ↦ open_pieces hs ht hu hv f x, fun _ hs ↦ rigid hs⟩
+
 end TopologyByExample.RigidTraces

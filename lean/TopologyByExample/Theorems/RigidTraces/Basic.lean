@@ -84,6 +84,15 @@ theorem nodec (hd : Dense S) : NodecSpace (Lift S) := by
   · exact hx (project_injective he ▸ ha)
   exact hm (subset_closure (mem_image_of_mem _ ha))
 
+/-- The refinement has the ordinary nowhere dense sets, and all of
+them are closed and discrete. -/
+theorem nowhere_dense_tests (hd : Dense S) :
+    (∀ A : Set (Lift S), IsNowhereDense A ↔ IsNowhereDense (project '' A)) ∧
+      (∀ A : Set (Lift S), IsNowhereDense A → IsClosed A ∧ IsDiscrete A) ∧
+      NodecSpace (Lift S) :=
+  ⟨fun _ ↦ nowhere_iff hd,
+    fun A h ↦ ⟨nodec hd A h, NodecSpace.iff_discrete.mp (nodec hd) A h⟩, nodec hd⟩
+
 theorem pytkeev (hd : Dense S) : PytkeevSpace (Lift S) := by
   have := pi_weight hd
   exact crowded_weight (nodec hd) (no_isolated hd)

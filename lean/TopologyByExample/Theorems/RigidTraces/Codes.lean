@@ -38,6 +38,16 @@ theorem Choice.converges (p : Choice x r) : (p.point : Filter Branch) ≤ 𝓝 x
   obtain ⟨m, hm, h⟩ := mem_iUnion₂.mp hz
   exact hn (cyl_anti _ hm h.1)
 
+/-- The three conditions on a shell ultrafilter, with its convergence. -/
+theorem exists_shell_ultrafilter (x : Branch) (r : Free) :
+    ∃ p : Ultrafilter Branch, (p : Filter Branch) ≤ residual Branch ∧
+      (∀ a ∈ r.val, shells x a ∈ p) ∧
+      (∀ D : Set Branch, IsOpen D → Dense D →
+        ∃ V ∈ p, IsOpen V ∧ closure V ⊆ insert x D) ∧
+      (p : Filter Branch) ≤ 𝓝 x :=
+  ⟨(choice x r).point, (choice x r).avoids, (choice x r).controls,
+    (choice x r).remote, (choice x r).converges⟩
+
 /-- Distinct prescriptions can be distinguished by disjoint open tests. -/
 theorem separated (p : Choice x r) (q : Choice x s) (hn : r ≠ s) :
     ∃ U V : Set Branch, IsOpen U ∧ IsOpen V ∧ Disjoint U V ∧ U ∈ p.point ∧ V ∈ q.point := by
@@ -66,12 +76,12 @@ def Compatible (c : Code) (p q : Ultrafilter Branch) : Prop :=
     ∃ U ∈ p, IsOpen U ∧ MapsTo c.2 (c.1 ⁻¹' U) (closure V))
 
 /-- A source filter and the record determine at most one shell
-prescription at any given target point. -/
-theorem unique_target {p : Ultrafilter Branch} {c : Code}
-    (h : Compatible c p (choice y r).point)
-    (k : Compatible c p (choice y s).point) : r = s := by
+prescription at any given target point, for any candidates. -/
+theorem unique_prescription {p : Ultrafilter Branch} {c : Code}
+    (q : Choice y r) (t : Choice y s)
+    (h : Compatible c p q.point) (k : Compatible c p t.point) : r = s := by
   by_contra hn
-  obtain ⟨U, V, ho, hv, hd, hu, ht⟩ := separated (choice y r) (choice y s) hn
+  obtain ⟨U, V, ho, hv, hd, hu, ht⟩ := separated q t hn
   obtain ⟨A, ha, hA, hm⟩ := h.2 _ ho hu
   obtain ⟨B, hb, hB, hk⟩ := k.2 _ hv ht
   let W := interior (closure (c.2 '' (c.1 ⁻¹' (A ∩ B))))
@@ -83,6 +93,12 @@ theorem unique_target {p : Ultrafilter Branch} {c : Code}
   obtain ⟨b, hb, hbu⟩ := _root_.mem_closure_iff.mp (hs hw).1 W isOpen_interior hw
   obtain ⟨z, hz, hz'⟩ := _root_.mem_closure_iff.mp (hs hb).2 _ ho hbu
   exact Set.disjoint_left.mp hd hz hz'
+
+/-- The same uniqueness for the fixed candidates. -/
+theorem unique_target {p : Ultrafilter Branch} {c : Code}
+    (h : Compatible c p (choice y r).point)
+    (k : Compatible c p (choice y s).point) : r = s :=
+  unique_prescription _ _ h k
 
 theorem mk_branch : #Branch = 𝔠 := by
   rw [show #Branch = _ from mk_arrow ℕ ℕ, lift_id, mk_nat, aleph0_power_aleph0]

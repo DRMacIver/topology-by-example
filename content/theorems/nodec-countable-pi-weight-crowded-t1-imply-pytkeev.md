@@ -1,7 +1,7 @@
 ---
-name: 'Crowded nodec spaces of countable π-weight are Pytkeev under T₁'
+name: 'Crowded T₁ nodec spaces of countable π-weight are Pytkeev'
 kind: implication
-hypotheses: [t1, nodec, ~has-isolated-point, countable-pi-weight]
+hypotheses: [t1, countable-pi-weight, nodec, ~has-isolated-point]
 conclusion: pytkeev
 status: lean
 lean: TopologyByExample.RigidTraces.crowded_weight

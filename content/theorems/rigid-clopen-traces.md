@@ -1,17 +1,17 @@
 ---
-name: 'Simultaneous rigidity on every dense subset of Baire space'
+name: 'One choice of ultrafilters makes the clopen trace refinement of every dense subset of Baire space rigid'
 kind: general
 concerns:
   properties: [rigid, countable-pi-weight, extremally-disconnected, nodec]
 status: lean
-lean: TopologyByExample.RigidTraces.open_pieces
+lean: TopologyByExample.RigidTraces.simultaneous_rigidity
 ---
 ## Statement
 
 There is a single assignment $x\mapsto p_x$ of ultrafilters on
 $P=\mathbb N^{\mathbb N}$ as in the
 [shell construction](branch-shell-ultrafilters.md) with the following
-property. On every ordinarily dense $S\subseteq P$ take the
+property. On every $S\subseteq P$ dense in the usual topology take the
 [clopen trace topology](clopen-traces-open-sets.md) with basis
 $$
 U^*_S=\{x\in S:U\in p_x\},\qquad U\subseteq P\text{ open}.
@@ -36,15 +36,15 @@ Consider a homeomorphism $h$ from one open piece to another and
 $x$ in its domain. Record $(a_j,h(a_j))$ on a countable dense
 sequence of the domain. Such a sequence exists because traces of
 ordinary cylinders form a countable π-base. Indeed each nonempty
-ordinary open test $U$ contains a cylinder and its trace contains
+ordinary open $U$ contains a cylinder and its trace contains
 $U\cap S$, as $p_z$ converges to $z$.
 
 We verify compatibility from $p_x$ to $p_{h(x)}$.
 
 1. For every open $U\in p_x$, the domain meets $U$ in a nonempty
    relatively open set. A basic neighbourhood of $x$ in the domain
-   comes from another accepted test, whose intersection with $U$ is
-   nonempty open and meets $S$. Its image under $h$ is a nonempty
+   has the form $W^*_S$ with $W\in p_x$ open, and $U\cap W$ is a
+   nonempty open set, so it meets $S$. Its image under $h$ is a nonempty
    open piece in the refined target. Every such piece contains
    $V\cap T$ for a nonempty ordinary open $V$, so is somewhere dense
    in $P$. The recorded images of terms in $U$ are dense in that
