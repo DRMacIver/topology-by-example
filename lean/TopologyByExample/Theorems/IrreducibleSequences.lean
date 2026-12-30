@@ -93,19 +93,21 @@ private theorem chain_inter (h : FanTightness .fin X) (ha : IsSeqClosed A) (hx :
   obtain ⟨D, hd, hb⟩ := lower n
   exact closure_mono (inter_subset_inter_right A (subset_iInter₂ hb)) (hc _ hd).2
 
-/-- A point missing from a sequentially closed set is already in the closure
-of one of its irreducible subsets. -/
-theorem irreducible_subset (h : FanTightness .fin X) (ha : IsSeqClosed A)
+/- Every neighbourhood of a point outside the sequentially closed set
+meets the minimal closed part. -/
+private theorem minimal_irreducible (h : FanTightness .fin X) (ha : IsSeqClosed A)
     (hc : x ∈ closure A) (hx : x ∉ A) :
-    ∃ B ⊆ A, IsIrreducible B ∧ x ∈ closure B := by
+    ∃ M : Set X, IsClosed M ∧ IsIrreducible (A ∩ M) ∧ x ∈ closure (A ∩ M) ∧
+      ∀ D ⊆ M, IsClosed D → x ∈ closure (A ∩ D) → M ⊆ D := by
   let P := {F : Set X | IsClosed F ∧ x ∈ closure (A ∩ F)}
   obtain ⟨M, -, hm⟩ := zorn_superset_nonempty P (fun c hcp hchain hne ↦
     ⟨⋂₀ c, ⟨isClosed_sInter fun _ hF ↦ (hcp hF).1,
       chain_inter h ha hx (fun _ hF ↦ hcp hF) hchain hne⟩, fun _ hF ↦ sInter_subset_of_mem hF⟩)
     univ ⟨isClosed_univ, by simpa⟩
   obtain ⟨hM, hmA⟩ := hm.prop
-  refine ⟨A ∩ M, inter_subset_left, ⟨closure_nonempty_iff.mp ⟨x, hmA⟩,
-    isPreirreducible_iff_isClosed_union_isClosed.mpr ?_⟩, hmA⟩
+  refine ⟨M, hM, ⟨closure_nonempty_iff.mp ⟨x, hmA⟩,
+    isPreirreducible_iff_isClosed_union_isClosed.mpr ?_⟩, hmA,
+    fun _ hs hd hh ↦ hm.2 ⟨hd, hh⟩ hs⟩
   intro U V hu hv hcov
   have sub : A ∩ M ⊆ (A ∩ (M ∩ U)) ∪ (A ∩ (M ∩ V)) := by
     intro y hy
@@ -117,6 +119,14 @@ theorem irreducible_subset (h : FanTightness .fin X) (ha : IsSeqClosed A)
       ((hm.2 (show M ∩ U ∈ P from ⟨hM.inter hu, h⟩) inter_subset_left).trans inter_subset_right))
   exact Or.inr (inter_subset_right.trans
     ((hm.2 (show M ∩ V ∈ P from ⟨hM.inter hv, h⟩) inter_subset_left).trans inter_subset_right))
+
+/-- A point missing from a sequentially closed set is already in the closure
+of one of its irreducible subsets. -/
+theorem irreducible_subset (h : FanTightness .fin X) (ha : IsSeqClosed A)
+    (hc : x ∈ closure A) (hx : x ∉ A) :
+    ∃ B ⊆ A, IsIrreducible B ∧ x ∈ closure B := by
+  obtain ⟨M, -, hi, hcl, -⟩ := minimal_irreducible h ha hc hx
+  exact ⟨A ∩ M, inter_subset_left, hi, hcl⟩
 
 /-- Sobriety at locally closed points suffices to recover sequentiality. -/
 theorem sequential_td [TDSpace X] [QuasiSober X] (h : FanTightness .fin X) :
