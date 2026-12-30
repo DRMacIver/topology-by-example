@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0517
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0517.proved
+points: 180
+notes: >-
+  A transversal in the bucket-handle continuum with additional totally disconnected sets gives a
+  biconnected planar space in ZFC. No nontrivial connected subset has a dispersion point and no
+  nontrivial subset is widely connected.

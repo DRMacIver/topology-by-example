@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4706
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4603.proved4706
+points: 20
+notes: >-
+  By TBE-OP-4491 the two factors belong to efd-C, a class closed under joins. Each member lies
+  below an iterated suspension of the two-point space in the extension preorder, so TBE-OP-4609
+  and TBE-OP-4703 give ordinariness.

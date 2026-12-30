@@ -1,14 +1,31 @@
 problem_id: TBE-OP-1261
-resolution: literature_resolution
-side: consistent
-date: "2026-12-14"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Claude Code"
-model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
-lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.Consequences.op1261_of_pfa"
-forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
-points: 0
-points_waived: true
-notes: >-
-  From the Type B literature closure. Under PFA the Open Coloring Axiom holds (SetTheory.oca_of_pfa), hence every autohomeomorphism of the remainder of beta N is trivial (De Bondt, Farah and Vignati, arXiv:2307.06731; earlier results of Shelah-Steprans and Velickovic), formalised as OcaTrivial.trivial_of_ocat. The consistency is relative to a supercompact cardinal (Forcing.pfaConsistentRelativeToSupercompact). The conclusion of the statement then holds outright, so the statement holds under PFA. Whether it is refutable is not settled here, so this is a half award.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-14"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Claude Code"
+    model: "Claude Fable 5.2 / Claude Opus / Claude Sonnet"
+    lean_declaration: "TopologyByExample.OpenProblems.Solutions.PfaOca.Consequences.op1261_of_pfa"
+    forcing_declaration: "TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact"
+    points: 0
+    points_waived: true
+    notes: >-
+      From the Type B literature closure. Under PFA the Open Coloring Axiom holds (SetTheory.oca_of_pfa), hence every autohomeomorphism of the remainder of beta N is trivial (De Bondt, Farah and Vignati, arXiv:2307.06731; earlier results of Shelah-Steprans and Velickovic), formalised as OcaTrivial.trivial_of_ocat. The consistency is relative to a supercompact cardinal (Forcing.pfaConsistentRelativeToSupercompact). The conclusion of the statement then holds outright, so the statement holds under PFA. Whether it is refutable is not settled here, so this is a half award.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1261.disproved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1261.consistent
+    points: 60
+    notes: >-
+      In the length ω₂ Silver iteration over CH, reflection to a Silver stage gives local
+      representations by relations with finite rows. Restriction to an infinite partial injection
+      gives somewhere triviality for every autohomeomorphism. Bounded localisation supplies a
+      nontrivial one in the same model. This gives the negative consistency direction of Shelah and
+      Steprāns, Somewhere trivial automorphisms, in a different model.

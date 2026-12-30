@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1638
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1638.proved
+points: 60
+notes: >-
+  A homogeneous metric continuum whose neighbourhood components are n-manifolds admits a bundle
+  projection onto a compact n-manifold with zero-dimensional fibre. A controlled extension
+  theorem for Euclidean embeddings glues the local transverse slices. Shrinking neighbourhoods
+  of the identity in the homeomorphism group give the covering spaces and the inverse limit.

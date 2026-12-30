@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0533
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0533.disproved
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 90
+notes: >-
+  In the constructible universe, Dow's Lindelöf space (A new Lindelöf space with points Gδ,
+  Theorem 1.3) gives a tree of open sets. Successors cover the space but each countable branch
+  misses an entire fibre over a branch extending its prefix. This is the negative consistency
+  direction only.

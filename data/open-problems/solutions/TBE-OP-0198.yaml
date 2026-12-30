@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0198
+resolution: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0198.disproved
+points: 180
+notes: >-
+  The class of infinite discrete closed subspaces in a Urysohn space is not analytic. This rules
+  out a Borel reduction of homeomorphism to an analytic equivalence relation without determining
+  its precise complexity.

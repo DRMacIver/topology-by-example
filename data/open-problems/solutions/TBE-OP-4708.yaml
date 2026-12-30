@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4708
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4708.proved4708
+points: 20
+notes: >-
+  A partial map to the product gives a wedge problem by prescribing the two coordinates on
+  nested frontiers. Conversely the signs of a continuous extension of a signed distance let us
+  glue two product coordinates to a wedge map. These operations preserve the weak
+  infinite-dimensionality test.

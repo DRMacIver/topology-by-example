@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0270
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0270.disproved0270
+points: 180
+notes: >-
+  The space constructed for TBE-OP-0539 is a normal T₁ collectionwise normal para-Lindelöf space
+  which fails countable paracompactness, hence is not paracompact. This refutes Rudin’s
+  Conjecture 8.

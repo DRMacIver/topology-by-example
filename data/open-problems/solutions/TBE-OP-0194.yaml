@@ -1,16 +1,33 @@
 problem_id: TBE-OP-0194
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Antigravity
-model: Gemini 4 Neon
-lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12A.uncountableCardinalUniformUltrafilterSmallCharacter_not_of_gch
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-points: 90
-notes: >-
-  Half-award independence resolution (consistent_not) under GCH: a transfinite disjoint-pair
-  construction proves in ZFC that every uniform ultrafilter p on an infinite cardinal kappa
-  satisfies kappa^+ <= chi(p, beta kappa); under GCH (2^kappa = kappa^+), no uniform
-  ultrafilter has character < 2^kappa.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Antigravity
+    model: Gemini 4 Neon
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.AgySetTheoryWave12A.uncountableCardinalUniformUltrafilterSmallCharacter_not_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    points: 90
+    notes: >-
+      Half-award independence resolution (consistent_not) under GCH: a transfinite disjoint-pair
+      construction proves in ZFC that every uniform ultrafilter p on an infinite cardinal kappa
+      satisfies kappa^+ <= chi(p, beta kappa); under GCH (2^kappa = kappa^+), no uniform
+      ultrafilter has character < 2^kappa.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0194.proved0194
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0194.consistent
+    points: 90
+    notes: >-
+      Following Usuba, Monotonicity of the ultrafilter number function, use Cohen forcing over a
+      countable transitive model with a supercompact cardinal. A chain of coordinate sets of length
+      ω₁ contains all codes for traces on earlier stages. Completeness of the ground measure
+      concentrates each nice name on a single stage. The character inversion of TBE-OP-2141 gives
+      the required strict bound.

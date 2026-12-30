@@ -1,0 +1,16 @@
+problem_id: TBE-OP-3819
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2667.proved3819
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+points: 30
+notes: >-
+  Consistently yes, relative to a supercompact cardinal. Under finite control every normal Moore
+  space is metrizable. Each open continuous surjection with compact fibres from a metrizable
+  space gives a development of the range. Thus every member of MOBI₄ is metrizable by induction.
+  The identity map puts each member in generation one, corresponding to k = 0 in the statement.

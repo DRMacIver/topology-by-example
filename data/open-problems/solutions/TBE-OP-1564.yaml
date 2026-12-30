@@ -1,0 +1,14 @@
+problem_id: TBE-OP-1564
+resolution: literature_resolution
+side: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1564.proved1564
+points: 60
+notes: >-
+  A countable Boolean group as in Examples 20 and 21 of Hrušák and Shibakov, Invariant Ideal
+  Axiom and Definable Topology, is remotely sequential but not sequential. Its sequential
+  coreflection is k_ω.

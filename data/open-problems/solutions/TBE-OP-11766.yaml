@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11766
+resolution: literature_resolution
+side: consistent
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11766.proved
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under Martin’s axiom at ℵ₁, the metrizability argument of Banakh, Fedorchuk, Nikiel and
+  Tuncali for Suslinian continua, formalized in TBE-OP-1648, gives hereditary separability
+  without using local connectedness. The opposite side remains open.

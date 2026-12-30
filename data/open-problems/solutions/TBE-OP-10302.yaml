@@ -1,0 +1,13 @@
+problem_id: TBE-OP-10302
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp9489.proved10302
+points: 10
+notes: >-
+  Attach an interval between each point of Balogh’s Dowker space and a common vertex. The closed
+  subspace of tips witnesses failure of countable metacompactness. The arms force a fixed point
+  and the space is completely normal.

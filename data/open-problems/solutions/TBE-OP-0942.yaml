@@ -1,16 +1,33 @@
 problem_id: TBE-OP-0942
-resolution: consistent
-side: consistent
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherenceTower.groupwise_of_ch
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 90
-notes: >-
-  Under CH the tower number is the continuum. A descending chain of infinite
-  sets modulo finite separates a free ultrafilter from a fixed one under
-  every finite-to-one map. The implication holds because its antecedent fails.
-  This gives no inequality in a model of near coherence.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.NearCoherenceTower.groupwise_of_ch
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 90
+    notes: >-
+      Under CH the tower number is the continuum. A descending chain of infinite
+      sets modulo finite separates a free ultrafilter from a fixed one under
+      every finite-to-one map. The implication holds because its antecedent fails.
+      This gives no inequality in a model of near coherence.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0723.disproved0942
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0723.consistent
+    points: 90
+    notes: >-
+      In the restricted Matet iteration of Mildenberger and Shelah used for TBE-OP-0723, near
+      coherence of filters holds. Applying the padded interval argument of Blass and Laflamme gives
+      groupwise dense families with empty intersection indexed by a reaping family. Thus 𝔤 ≤ 𝔯 ≤ 𝔲,
+      refuting the proposed implication in this model. The earlier CH proof gives the other
+      direction.

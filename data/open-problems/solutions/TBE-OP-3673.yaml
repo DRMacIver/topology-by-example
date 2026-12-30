@@ -1,16 +1,33 @@
 problem_id: TBE-OP-3673
-resolution: consistent
-side: consistent_not
-date: "2026-12-20"
-contributor: Deklan Webster
-github: deklanw
-agent: Codex
-model: GPT-6.3 Astra
-lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderNovakCover.weak
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  The remainder has a dense set of size at most continuum, hence a dense union of at
-  most ℵ₁ nowhere dense singletons under CH. Every nonempty Gδ in its square has
-  interior, which rules out a countable family of nowhere dense sets with dense union.
-  The other direction requires a strict drop of the weak Novák number.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-20"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RemainderNovakCover.weak
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The remainder has a dense set of size at most continuum, hence a dense union of at
+      most ℵ₁ nowhere dense singletons under CH. Every nonempty Gδ in its square has
+      interior, which rules out a countable family of nowhere dense sets with dense union.
+      The other direction requires a strict drop of the weak Novák number.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3673.proved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3673.consistent
+    points: 30
+    notes: >-
+      The Mathias model separates the weak Novák numbers of the remainder and its square.
+      The proof uses the distributivity drop of Shelah and Spinas (arXiv:math/9606227).
+      For the square it obtains the upper bound ℵ₁ by organising relations from earlier
+      stages of the iteration and preserving towers with no infinite pseudointersection.
+      The earlier CH result gives the other consistency direction.

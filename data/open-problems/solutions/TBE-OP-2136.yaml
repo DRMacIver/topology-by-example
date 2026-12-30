@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2136
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2136.disproved
+points: 60
+notes: >-
+  Following Zhenyu Sun, Universal ideals and positive Borel complexity, Theorem A, construct an
+  Fσδ ideal which is not obtained by pulling the proposed universal ideal back along any
+  injection.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3547
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3547.proved
+points: 60
+notes: >-
+  Use the continuous linear surjection to embed the nonempty target in a product of lines. The
+  image can be parametrized by finite combinations of evaluations, yielding analyticity.

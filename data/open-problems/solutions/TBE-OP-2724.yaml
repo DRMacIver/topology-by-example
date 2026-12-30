@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2724
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2724.disproved
+points: 60
+notes: >-
+  Two σ-compact linear subspaces of ℓ² fail the compact-cover test at every countable ordinal.
+  Only one contains a copy of the Hilbert cube, so they are not homeomorphic. The proof leaves
+  aside the restriction to spaces where the cover ordinal exists. Pearl's 2004 status report,
+  Problems 584 and 585, records a negative answer via Cauty. This proof uses a separate
+  construction.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3043
+resolution: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3043.disproved
+points: 60
+notes: >-
+  Normal functors built from cycles of prescribed prime lengths cannot all be natural images of
+  a single normal functor. Its value on three points would have too few clopen sets.

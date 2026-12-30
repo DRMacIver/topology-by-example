@@ -1,17 +1,33 @@
 problem_id: TBE-OP-1998
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1998
-forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
-points: 30
-notes: >-
-  In the ideal model no Hausdorff group has sequential order two. Comparing finite iteration
-  with transfinite sequential closure at the finite ordinals excludes the proposed family at
-  the ordinal two. The opposite consistency direction remains to be formalised. Consistency
-  was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)),
-  Theorem 2.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.IdealModel.op1998
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      In the ideal model no Hausdorff group has sequential order two. Comparing finite iteration
+      with transfinite sequential closure at the finite ordinals excludes the proposed family at
+      the ordinal two. The opposite consistency direction remains to be formalised. Consistency
+      was known from A. Shibakov, No interesting sequential groups (Topology Appl. 228 (2017)),
+      Theorem 2.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1998.proved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1998.consistent
+    points: 30
+    notes: >-
+      Under CH a recursion choosing points and characters together gives a sequentially
+      compact sequential Hausdorff group of each prescribed positive countable sequential
+      order. Such a group is pseudocompact and therefore precompact. With the earlier
+      negative model this completes both consistency directions.

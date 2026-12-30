@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2638
+resolution: consistent
+side: consistent_not
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2638.disproved
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2638.hypothesisConsistent
+points: 30
+notes: >-
+  A binary Souslin tree yields an uncountable subspace of a compact Suslin interval. Its
+  intersection with each countable set’s closure is countable, which gives hereditary functional
+  countability. This is the negative consistency direction only.

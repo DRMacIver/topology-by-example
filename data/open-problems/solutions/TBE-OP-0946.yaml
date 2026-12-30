@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0946
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0717.proved0946
+points: 180
+notes: >-
+  Each positive nondecreasing subadditive sequence is realized by a single subspace of the
+  finitely supported real sequences. Polynomial evaluation controls all powers simultaneously. A
+  cochain argument on the cube of subspaces proves the lower bounds by showing that the common
+  intersection of the prescribed partitions escapes countably many forbidden planes.

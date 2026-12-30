@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2004
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2004.proved2004
+points: 60
+notes: >-
+  Every sequentially complete totally minimal nilpotent group is compact. After establishing
+  precompactness, the proof lifts convergent sequences through quotients and shows that each
+  term of the upper central series of the compact completion belongs to the original group.

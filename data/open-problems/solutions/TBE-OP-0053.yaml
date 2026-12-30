@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0053
+resolution: consistent
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0053.disproved
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 270
+notes: >-
+  Under CH a proposed universal group can be tested on isometry groups of spaces of bounded
+  arrays with rows supported in an ideal on ℕ. Translation lengths recover that ideal from
+  countably many orbit points. There are more ideals than the continuum many possible codes,
+  giving the negative consistency direction.

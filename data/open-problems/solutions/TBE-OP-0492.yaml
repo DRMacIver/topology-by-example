@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0492
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0492.disproved
+points: 180
+notes: >-
+  An inverse sequence of finite paths supplies a base continuum with a countable dense orbit.
+  Replacing points of that orbit by arcs produces an invertible indecomposable tree-like metric
+  continuum containing an arc, which rules out a homeomorphism to the pseudo-arc.

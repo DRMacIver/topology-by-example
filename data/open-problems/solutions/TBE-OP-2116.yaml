@@ -1,22 +1,40 @@
 problem_id: TBE-OP-2116
-resolution: literature_resolution
-side: consistent
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op2116
-forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
-points: 0
-points_waived: true
-notes: >-
-  Half solved: consistently yes, relative to a supercompact cardinal. Pad two disjoint closed
-  sets with empty sets to a discrete family indexed by a set of size ℵ₁. The assumed
-  separation then gives normality. After adding supercompact many Cohen reals, every normal
-  first countable space is collectionwise normal (FiniteControl.isCollectionwiseNormal,
-  formalised by Deklan Webster), and Bing's theorem gives metrizability. So the statement
-  follows from the consistency of the normal Moore space conjecture, due to Nyikos (Proc.
-  Amer. Math. Soc. 78 (1980)). The unpaid half is a model with a nonmetrizable Moore space in
-  which all such families are separated. The points are waived since this is a short corollary
-  of Webster's theorem.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op2116
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+    points: 0
+    points_waived: true
+    notes: >-
+      Half solved: consistently yes, relative to a supercompact cardinal. Pad two disjoint closed
+      sets with empty sets to a discrete family indexed by a set of size ℵ₁. The assumed
+      separation then gives normality. After adding supercompact many Cohen reals, every normal
+      first countable space is collectionwise normal (FiniteControl.isCollectionwiseNormal,
+      formalised by Deklan Webster), and Bing's theorem gives metrizability. So the statement
+      follows from the consistency of the normal Moore space conjecture, due to Nyikos (Proc.
+      Amer. Math. Soc. 78 (1980)). The unpaid half is a model with a nonmetrizable Moore space in
+      which all such families are separated. The points are waived since this is a short corollary
+      of Webster's theorem.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0380.disproved2116
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0380.consistent
+    points: 60
+    notes: >-
+      A ccc forcing over a model of CH adds a level matrix on ω₂. Every colouring by countable
+      ordinals admits vertex thresholds such that an edge meeting both thresholds has equally
+      coloured ends. Every set of ℵ₂ vertices contains edges of arbitrarily high level. The
+      associated Moore graph space separates every ℵ₁-indexed discrete family of closed sets and
+      cannot be metrizable. This gives the consistency direction known from LaBerge, A space with
+      normal countable-to-one regular preimages, by a direct graph construction.

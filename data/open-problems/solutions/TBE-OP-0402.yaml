@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0402
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0402.disproved0402
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0402.consistent
+points: 90
+notes: >-
+  Under Jensen's diamond, construct a Boolean algebra of Borel sets on the binary product whose
+  Stone space has Grothendieck C(K) but fails the Nikodým property. The argument uses the scaled
+  coordinate signs of Sobota and Zdomskyy and preserves cancellation while separating pairs of
+  sets for potential quotient maps. This proves negative consistency. The source asks for the
+  opposite model, which remains unsettled here.

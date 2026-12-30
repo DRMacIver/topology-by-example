@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4609
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4609.proved
+points: 20
+notes: >-
+  Pair consecutive partial maps. Combine a separation problem for the first domain and the
+  complement of its neighbourhood extension with the second partial map to obtain a suspension
+  problem. A finite inessential subsequence then gives one for the original maps.

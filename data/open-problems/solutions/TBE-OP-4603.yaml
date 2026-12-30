@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4603
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4603.proved4603
+points: 20
+notes: >-
+  After compactification, group scalar cutoffs for the extension problems into maps to the
+  Hilbert cube. Weak infinite dimension modulo the first target allows successive choices of
+  comparison functions. Their common coincidence set has a compact metric image on which the
+  first target is an absolute extensor. Apply the extension preorder there to the reserved
+  problem and take a finite subcover.

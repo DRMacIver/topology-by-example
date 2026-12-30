@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4491
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4491.proved
+points: 60
+notes: >-
+  Test ordinariness on a disjoint sum with one copy of the compact metric space per sequence of
+  closed pairs. The resulting uniform bound on the sizes of essential families gives finite
+  covering dimension by shrinking a finite open cover. The join closure argument applies to
+  iterated joins.

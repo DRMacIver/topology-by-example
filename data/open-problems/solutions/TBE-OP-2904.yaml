@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2904
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2904.proved
+points: 60
+notes: >-
+  Compactify the selections by closed relations with connected fibres. A minimax smoothing of
+  distance profiles approximates these relations by selections. Enlarging selected fibres over a
+  sequence of arcs encodes Hilbert cube points. Compact recognition from TBE-OP-4241 identifies
+  the space of relations with the Hilbert cube, and controlled Z-set unknotting matches the
+  multivalued relations with its pseudo-boundary.

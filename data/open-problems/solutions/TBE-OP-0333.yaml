@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0333
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0493.proved0333
+points: 180
+notes: >-
+  The pseudo-circle is an invertible hereditarily indecomposable continuum. It cannot be
+  homeomorphic to the pseudo-arc because the latter admits arbitrarily fine maps onto an
+  interval and the former does not.

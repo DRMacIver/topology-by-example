@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0139
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0139.disproved
+notes: >-
+  The construction adapts Yevhen and Yuliya Zelenyuk, Direct products of null semigroups and
+  rectangular bands in βℕ (2022). The continuous homomorphism distinguishes the principal
+  ultrafilters at 1 and 2. The image a of 1 satisfies a ≠ a + a = (a + a) + a.
+points: 180

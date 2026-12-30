@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1297
+resolution: literature_resolution
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1297.proved
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH every star-compact Moore space is compact, following van Douwen, Reed, Roscoe and
+  Tree, Star covering properties, Theorem 2.2.8. Finite star selections and the Baire property
+  give separability, hence cardinality at most ℵ₁. This is the positive consistency direction.

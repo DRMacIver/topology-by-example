@@ -1,0 +1,12 @@
+problem_id: TBE-OP-3875
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3875.proved
+notes: >-
+  A countable power absorbs the split factor. Apply TBE-OP-0015 to the resulting homeomorphism
+  of pointwise function spaces and transfer the dimension bound to the retract.
+points: 60

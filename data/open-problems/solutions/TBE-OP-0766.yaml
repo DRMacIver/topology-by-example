@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0766
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: Gemini / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0766.proved
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0766.consistent
+points: 90
+notes: >-
+  Relative to a supercompact cardinal, an Easton support product adds covering matrices at the
+  uncountable cardinals of countable cofinality below it. The rank segment at that cardinal
+  satisfies ZFC and the matrix hypothesis at every uncountable cardinal. Cardinal induction
+  produces coherent finite-to-one families, giving TWO a winning two-tactic for every infinite
+  set. This establishes positive consistency. The ZFC conjecture remains open here.

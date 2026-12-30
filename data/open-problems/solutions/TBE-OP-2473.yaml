@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2473
+resolution: literature_resolution
+side: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2473.proved
+points: 60
+notes: >-
+  The countable exceptional-set case of Levin and Tymchatyn, On the dimension of almost
+  n-dimensional spaces, Theorem 2.3, follows by splitting along countably many clopen sets.
+  Baire category yields disjoint zero-dimensional levels avoiding every exceptional fibre, which
+  project to the original space.

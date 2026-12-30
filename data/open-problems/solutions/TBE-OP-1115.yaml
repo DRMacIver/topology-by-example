@@ -1,0 +1,13 @@
+problem_id: TBE-OP-1115
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1115.proved
+points: 60
+notes: >-
+  The linear bijection from the function space on Y to that on compact X forces
+  pseudocompactness of Y. Extending to the Stone–Čech compactification and representing the
+  evaluations there rules out a remainder.

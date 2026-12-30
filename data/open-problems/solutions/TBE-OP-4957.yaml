@@ -1,23 +1,38 @@
 problem_id: TBE-OP-4957
-resolution: literature_resolution
-side: consistent
-date: "2026-12-29"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseProjection.op4957
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
-notes: >-
-  The remark after Open Problem 8.1.5 in A. V. Arhangel’skii and M. Tkachenko, Topological
-  Groups and Related Structures (2008), p. 526, records this under CH: the group of A.
-  Hajnal and I. Juhász, A separable normal topological group need not be Lindelöf, General
-  Topology Appl. 6 (1976), 199–205, is normal, countably compact, hereditarily separable and
-  noncompact, and it is ℝ-factorizable because precompact groups are (Corollary 8.1.17). The
-  Lean proof uses Deklan Webster’s GenericCube and FinallyDense modules, and its
-  construction of the subgroup is adapted from their StrongGroup and PerfectGroup.
-  ℝ-factorizability is proved directly. For each continuous real map, cylinders about a
-  countable dense set use only a countable initial segment of coordinates. The projection to
-  this segment is open and onto, and density gives a continuous factor through this
-  second-countable group. This award does not settle the ZFC question.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-29"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseProjection.op4957
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      The remark after Open Problem 8.1.5 in A. V. Arhangel’skii and M. Tkachenko, Topological
+      Groups and Related Structures (2008), p. 526, records this under CH: the group of A.
+      Hajnal and I. Juhász, A separable normal topological group need not be Lindelöf, General
+      Topology Appl. 6 (1976), 199–205, is normal, countably compact, hereditarily separable and
+      noncompact, and it is ℝ-factorizable because precompact groups are (Corollary 8.1.17). The
+      Lean proof uses Deklan Webster’s GenericCube and FinallyDense modules, and its
+      construction of the subgroup is adapted from their StrongGroup and PerfectGroup.
+      ℝ-factorizability is proved directly. For each continuous real map, cylinders about a
+      countable dense set use only a countable initial segment of coordinates. The projection to
+      this segment is open and onto, and density gives a continuous factor through this
+      second-countable group. This award does not settle the ZFC question.
+  - resolution: literature_resolution
+    side: proved
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Sonnet 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4957.proved
+    points: 30
+    notes: >-
+      The Boolean group of Hart and van Mill (1985, Example 3.3) gives a normal separable Hausdorff
+      group of countable extent which is not Lindelöf. Extension of real-valued functions and
+      factorization on the ambient Lindelöf group give ℝ-factorizability in ZFC, removing CH from
+      the earlier result.
