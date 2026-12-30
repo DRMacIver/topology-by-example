@@ -118,6 +118,13 @@ theorem fan_iff (hf : IsFreeUltrafilter U) :
     FanTightness .fin (SingleUltrafilter U) ↔ IsPPointUltrafilter U :=
   (Iff.intro pseudointersections fan).trans (pPoint_iff hf).symm
 
+/-- Fan tightness detects P-points, which are the free ultrafilters containing a
+common lower bound modulo finite sets for each sequence of members. -/
+theorem fan_characterization (hf : IsFreeUltrafilter U) :
+    (FanTightness .fin (SingleUltrafilter U) ↔ IsPPointUltrafilter U) ∧
+      (IsPPointUltrafilter U ↔ Pseudointersections U) :=
+  ⟨fan_iff hf, pPoint_iff hf⟩
+
 end
 
 end TopologyByExample.UltrafilterFan

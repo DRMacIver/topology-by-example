@@ -4737,6 +4737,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedSequential
 public import TopologyByExample.Theorems.DuplicateLocallyConnected
 public import TopologyByExample.Theorems.FeebleCompactness
 public import TopologyByExample.Theorems.FeebleDenseSets
+public import TopologyByExample.Theorems.FeebleLindelof
 public import TopologyByExample.Theorems.FeebleNormal
 public import TopologyByExample.Theorems.FiniteAvoidance
 public import TopologyByExample.Theorems.FiniteCellularity
@@ -10091,6 +10092,7 @@ public import TopologyByExample.Spaces.SignLimitTracks
 public import TopologyByExample.Spaces.MadLimitAlmostDiscrete
 public import TopologyByExample.Spaces.RationalKTopologyGames
 public import TopologyByExample.Spaces.UltrafilterSelection
+public import TopologyByExample.Theorems.UltrafilterFan.Rapid
 public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
 public import TopologyByExample.Theorems.DowCompacta.Space

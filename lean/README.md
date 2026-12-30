@@ -868,7 +868,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
 * `Theorems/ClosureCovers` treats H-closed, quasi-H-closed and almost
   Lindelöf spaces. `FeebleCompactness`, `QuasiRegular`, `HClosedEmbeddings`,
   `AlmostLindelof` and `QuasiHClosedProducts` give the main implications
-  and product laws. See `Spaces/CantorTraceRefinement` for a non-Baire
+  and product laws. `FeebleLindelof` finds compact neighbourhoods inside
+  Lindelöf ones in regular feebly compact spaces.
+  See `Spaces/CantorTraceRefinement` for a non-Baire
   H-closed example and `Operators/HClosedEnvelope` for closed embeddings
   of Tychonoff spaces in H-closed spaces.
 * `Theorems/CountableType*` and `Operators/CountableType*` treat products,
@@ -5839,6 +5841,9 @@ General results extracted from solutions of open problems:
 - `Spaces/UltrafilterSelection` uses the tower number to obtain a free ultrafilter
   with singleton selections. Its one-point extension of the integers has countable
   strong fan tightness and fails the Reznichenko property.
+  `Theorems/UltrafilterFan` characterises fan tightness of these extensions, by
+  P-points for finite selections (`Finite`) and by rapid P-points for singleton
+  selections (`Rapid`).
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.
