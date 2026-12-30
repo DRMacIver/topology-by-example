@@ -12,7 +12,7 @@ Suppose a space has an operator $m$ as in the definition of
 [monotone normality](../properties/monotonically-normal.md).
 Let $U$ be open, let $r,s\in U$ and suppose $s\in m(r,U)$.
 
-Say that $u,v$ **test** $a,b$ if there are disjoint open
+Say that $u,v$ *test* $a,b$ if there are disjoint open
 neighbourhoods $P$ of $a$ and $Q$ of $b$ with
 $$
 u\in m(a,P),\qquad v\in m(b,m(b,Q)).

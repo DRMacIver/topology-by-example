@@ -5,6 +5,8 @@ hypotheses: [monotonically-normal, countable-chain-condition]
 conclusion: hereditarily-lindelof
 status: lean
 lean: TopologyByExample.MonotoneContraction.hereditarilyLindelof
+references:
+  - {source: gartside-1997-monotonically-normal, locator: "Theorem A", note: "equality of cellularity and hereditary Lindelöf number for monotonically normal spaces"}
 ---
 ## Statement
 

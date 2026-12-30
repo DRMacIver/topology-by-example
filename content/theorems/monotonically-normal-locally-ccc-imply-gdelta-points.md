@@ -14,7 +14,10 @@ Every [locally ccc](../properties/locally-ccc.md)
 
 ## Proof
 
-Choose an open neighbourhood satisfying the countable chain condition.
+Choose a neighbourhood of the given point satisfying the countable
+chain condition. Its interior satisfies the condition too, since a
+disjoint family of open subsets of the interior is also one in the
+neighbourhood. Work in this open neighbourhood.
 Monotone normality passes to subspaces, so this neighbourhood is
 [hereditarily Lindelöf](monotonically-normal-countable-chain-condition-imply-hereditarily-lindelof.md)
 and regular, hence

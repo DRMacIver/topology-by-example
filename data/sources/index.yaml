@@ -1002,6 +1002,18 @@
   url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
   notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.
 
+- id: gartside-1997-monotonically-normal
+  kind: reference
+  authors: [Paul M. Gartside]
+  title: Cardinal invariants of monotonically normal spaces
+  year: 1997
+  journal: Topology and its Applications
+  volume: 77
+  pages: 303–314
+  doi: 10.1016/S0166-8641(96)00086-7
+  notes: >-
+    Not read directly. Theorem A is cited as in Juhász, Tkachuk and Wilson, arXiv 1610.04506.
+
 - id: malykhin-1981-luzin
   kind: reference
   authors: [V. I. Malykhin]

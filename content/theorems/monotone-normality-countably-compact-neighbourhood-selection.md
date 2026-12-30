@@ -57,6 +57,6 @@ A=\bigcup_n(S_n\cap U_n).
 $$
 This omits only finitely many points of each $S_n$, so it is countably
 infinite. Every neighbourhood of $p$ contains $U_k\cap S$ for some
-$k$. Only the finitely many rows with $n<k$ can contribute points
+$k$. Only the finitely many sets $S_n$ with $n<k$ can contribute points
 outside it, and each contributes just finitely many. Thus $A$ converges
 to $p$. $\blacksquare$

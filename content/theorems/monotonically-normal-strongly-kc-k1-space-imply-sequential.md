@@ -17,7 +17,7 @@ Every [monotonically normal](../properties/monotonically-normal.md)
 
 For every compact subspace $K$, the inclusion of $K$ satisfies the
 hypotheses of the [neighbourhood selection theorem](monotone-normality-countably-compact-neighbourhood-selection.md).
-Hence $K$ is strictly Fréchet–Urysohn. Taking all rows equal shows
+Hence $K$ is strictly Fréchet–Urysohn. Taking all the sets equal shows
 that every point in the closure of a subset of $K$ is a limit of a
 sequence in that subset.
 
