@@ -1,5 +1,5 @@
 ---
-name: Two zero-dimensional pieces in an ordered pair extension
+name: 'The ordered pair extension of a zero-dimensional space is countable-dimensional'
 kind: general
 concerns: {properties: [zero-dimensional, countable-dimensional]}
 status: lean
@@ -7,7 +7,7 @@ lean: TopologyByExample.OrderedCantorPairs.Extension.countable_dimension
 ---
 ## Statement
 
-The [ordered pair extension](ordered-pair-extension.md) of a zero-dimensional space is [countable-dimensional](../properties/countable-dimensional.md).
+The [ordered pair extension](ordered-pair-extension.md) of a [zero-dimensional](../properties/zero-dimensional.md) space is [countable-dimensional](../properties/countable-dimensional.md).
 
 ## Proof
 

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OrderedCantorPairs.Model
-  module: TopologyByExample.Spaces.OrderedCantorPairs
+  module: TopologyByExample.Spaces.OrderedCantorPairs.Profile
 forms:
   subject: the ordered pair extension of Cantor space
 ---
@@ -31,5 +31,7 @@ Yet every compact connected subspace is a [singleton or empty](punctiform.md).
 There are [two homeomorphism orbits](results/orbits.md). The old
 points form a [dense](separable.md) open Cantor space and the new ones form a
 [closed discrete](closed-discrete-continuum.md) set.
+The space has a [σ-locally finite network](sigma-locally-finite-network.md)
+but [no σ-locally finite $k$-network](sigma-locally-finite-k-network.md).
 One can make a [homogeneous space](../cantor-pair-layer/index.md)
 from a countably supported power by requiring infinitely many new entries.

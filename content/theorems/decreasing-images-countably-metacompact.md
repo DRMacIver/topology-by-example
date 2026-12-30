@@ -1,5 +1,5 @@
 ---
-name: 'A countable intersection test for countable metacompactness'
+name: 'A $T_1$ space is countably metacompact if decreasing closed sets with empty intersection have images with countably many common closure points'
 kind: general
 concerns:
   properties: [countably-metacompact, t1, gdelta-space]

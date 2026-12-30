@@ -1693,7 +1693,8 @@ countable compact set at each point open.
 * `Square` duplicates the points of a Cantor set on the edge of a square, and
   `SquareProfile` imports the modules on its properties. `Push` proves that it
   is contractible, `Exchange` finds a self-map without a fixed point, and
-  `Size` treats extent and spread.
+  `Size` treats extent and spread. `SquareCovers` proves countable
+  metacompactness.
 * `Distinct` shows that an embedded arc in the square meets each fibre at most
   once. `Interpolate` and `Arcs` join points with different projections by
   arcs, and `Loops` joins the two copies of a point by an injective path.
@@ -1725,6 +1726,10 @@ open sets.
   hereditary Lindelöfness, countable spread and extent, and second countability.
 * `Punctures` changes a continuous surjection on countably many open fibres and
   derives an obstruction to the projective Menger property.
+* `Tails` derives countable metacompactness from the closures of the images of
+  decreasing closed sets, and `Remainder` applies this to a space covered by a
+  countably compact subset and a continuous image. `DuplicateCovers` treats the
+  enlarged space.
 
 ### A hedgehog with branch-dependent neighbourhoods
 
@@ -6286,7 +6291,11 @@ products and an extension by ordered pairs.
   `Orbits` determine the two homeomorphism orbits, and `Motion` gives
   homeomorphisms without fixed points. `Density` and `Blocks` treat countable
   subsets, the countable chain condition and closed discrete subsets of marked
-  layers. `Spaces/OrderedCantorPairs` defines the homogeneous layer and collects
+  layers. `CompactBase` gives compact open bases for extensions of compact
+  zero-dimensional Hausdorff spaces, and `KNetwork` shows that such an extension
+  has a σ-locally finite k-network only over a countable space. `Profile`
+  collects networks, cardinality and dimension for the extension of Cantor
+  space. `Spaces/OrderedCantorPairs` defines the homogeneous layer and collects
   the properties of both spaces.
 
 ### Refinements by external sequences

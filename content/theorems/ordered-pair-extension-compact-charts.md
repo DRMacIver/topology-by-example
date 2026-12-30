@@ -1,13 +1,13 @@
 ---
-name: Compact totally separated neighbourhoods in ordered pair extensions
+name: 'Every point of the ordered pair extension of a compact zero-dimensional Hausdorff space has a compact open totally separated neighbourhood'
 kind: general
-concerns: {properties: [compact, zero-dimensional, t2, locally-hausdorff]}
+concerns: {properties: [compact, zero-dimensional, t2, totally-separated]}
 status: lean
 lean: TopologyByExample.OrderedCantorPairs.Extension.compact_open_charts
 ---
 ## Statement
 
-Let $X$ be compact, zero-dimensional and Hausdorff. Every point of its [ordered pair extension](ordered-pair-extension.md) belongs to a compact open totally separated subspace.
+Let $X$ be [compact](../properties/compact.md), [zero-dimensional](../properties/zero-dimensional.md) and [Hausdorff](../properties/t2.md). Every point of its [ordered pair extension](ordered-pair-extension.md) belongs to a compact open [totally separated](../properties/totally-separated.md) subspace.
 
 ## Proof
 

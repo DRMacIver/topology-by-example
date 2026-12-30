@@ -1,5 +1,5 @@
 ---
-name: 'Countable metacompactness from a countably compact subset and a coordinate map'
+name: 'A $T_1$ space is countably metacompact if the common closure condition holds off a countably compact subset'
 kind: general
 concerns:
   properties: [countably-metacompact, countably-compact, t1, second-countable, gdelta-space]
@@ -12,7 +12,7 @@ Let $X$ be [$T_1$](../properties/t1.md) and $f:X\to Y$ a
 continuous map with countable fibres into a
 [second-countable](../properties/second-countable.md)
 [$G_\delta$ space](../properties/gdelta-space.md).
-Suppose $X=K\cup j[P]$ where $K$ is
+Suppose $X=K\cup j[P]$ where the subspace $K$ is
 [countably compact](../properties/countably-compact.md)
 and $j:P\to X$ is continuous. If $f\circ j$ is injective and
 satisfies the [common closure condition](common-closure-countable-intersections.md),

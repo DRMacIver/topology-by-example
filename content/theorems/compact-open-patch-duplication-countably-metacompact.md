@@ -1,5 +1,5 @@
 ---
-name: 'Countable metacompactness after duplication in compact open patches'
+name: 'Duplication in compact open patches over a countably compact second countable $G_\delta$ space gives a countably metacompact space under the common closure condition'
 kind: general
 concerns:
   properties: [countably-metacompact, countably-compact, second-countable, gdelta-space]

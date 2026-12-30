@@ -37,7 +37,8 @@ and the [Hausdorff reflection](results/reflection.md).
 
 The space is [contractible](contractible.md) and locally a
 [two-dimensional half-space](locally-n-euclidean-half-space.md).
-It has [countable extent](countable-extent.md), but the extra
+It is [countably metacompact](countably-metacompact.md) and
+has [countable extent](countable-extent.md), but the extra
 points contain a discrete subspace of cardinality continuum.
 Thus it [fails countable spread](countable-spread.md) and
 [cannot be hereditarily separable](../../theorems/hereditarily-separable-implies-countable-spread.md).
