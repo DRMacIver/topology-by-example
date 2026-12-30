@@ -1,7 +1,7 @@
 ---
 name: A cozero set witnessing a closure point
 kind: general
-concerns: {properties: [completely-regular, countable-tightness, cozero-complemented]}
+concerns: {properties: [completely-regular, countable-tightness]}
 status: lean
 lean: TopologyByExample.TightCozero.witness
 ---
@@ -10,7 +10,7 @@ lean: TopologyByExample.TightCozero.witness
 Let $X$ be [completely regular](../properties/completely-regular.md)
 and [countably tight](../properties/countable-tightness.md).
 For any open $U\subseteq X$ and $x\in\overline U$, there is a
-cozero set $V\subseteq U$ with $x\in\overline V$.
+[cozero set](../glossary/zero-and-cozero-sets.md) $V\subseteq U$ with $x\in\overline V$.
 
 ## Proof
 

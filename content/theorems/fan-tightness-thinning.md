@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [countable-fan-tightness, countable-tightness]}
 status: lean
 lean: TopologyByExample.FanTightness.thin
+references:
+  - {source: bella-malykhin-1998-tightness-resolvability, locator: "Proposition 3.1, p. 182", note: "a similar selection of finite sets, giving a discrete set accumulating at the point"}
 ---
 ## Statement
 

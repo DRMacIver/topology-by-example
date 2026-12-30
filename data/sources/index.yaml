@@ -1022,6 +1022,17 @@
   pages: 71–76
   url: https://arxiv.org/abs/1901.01420v3
 
+- id: bella-malykhin-1998-tightness-resolvability
+  kind: reference
+  authors: [Angelo Bella, Viacheslav I. Malykhin]
+  title: Tightness and resolvability
+  year: 1998
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 39
+  issue: 1
+  pages: 177–184
+  url: https://dml.cz/handle/10338.dmlcz/118996
+
 - id: blokh-fokkink-mayer-oversteegen-tymchatyn-plane-continua
   kind: reference
   authors: [Alexander M. Blokh, Robbert J. Fokkink, John C. Mayer, Lex G. Oversteegen, E. D. Tymchatyn]
