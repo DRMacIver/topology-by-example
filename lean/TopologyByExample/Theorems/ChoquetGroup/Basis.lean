@@ -34,6 +34,7 @@ variable {G : Type*} [TopologicalSpace G] [Group G]
 abbrev Window (G : Type*) [TopologicalSpace G] [Group G] :=
   {U : Set G // IsOpen U ∧ (1 : G) ∈ U ∧ ∀ ⦃x : G⦄, x ∈ U → x⁻¹ ∈ U}
 
+/-- The whole group as a window. -/
 @[expose] def full : Window G := ⟨univ, isOpen_univ, trivial, fun _ _ => trivial⟩
 
 theorem one (U : Window G) : (1 : G) ∈ U.val := U.property.2.1
@@ -43,12 +44,15 @@ theorem inverse {U : Window G} {x : G} (hx : x ∈ U.val) : x⁻¹ ∈ U.val :=
 
 theorem nh (U : Window G) : U.val ∈ 𝓝 (1 : G) := U.property.1.mem_nhds (one U)
 
+/-- The intersection of two windows. -/
 @[expose] def meet (U V : Window G) : Window G :=
   ⟨U.val ∩ V.val, U.property.1.inter V.property.1, ⟨one _, one _⟩,
     fun _ h => ⟨inverse h.1, inverse h.2⟩⟩
 
+/-- The right translate `U * x` of a window. -/
 @[expose] def right (x : G) (U : Window G) := {y | y / x ∈ U.val}
 
+/-- The left translate `x * U` of a window. -/
 @[expose] def left (x : G) (U : Window G) := {y | x⁻¹ * y ∈ U.val}
 
 theorem mem_right (x : G) (U : Window G) : x ∈ right x U := by
@@ -80,6 +84,7 @@ theorem exists_half (U : Window G) :
   refine ⟨V, fun x y hx hy => ?_⟩
   simpa only [div_eq_mul_inv, inv_inv] using h _ (hv hx) _ (hv (inverse hy))
 
+/-- A window whose products of two members lie in `U`. -/
 def half (U : Window G) : Window G := (exists_half U).choose
 
 theorem multiply (U : Window G) {x y : G} (hx : x ∈ (half U).val)
@@ -144,6 +149,7 @@ noncomputable section
 
 variable {G : Type*} [TopologicalSpace G]
 
+/-- A move of the first player: a point and a set around it. -/
 abbrev Move (G : Type*) := G × Set G
 
 /-- A play may be chosen recursively using the entire finite history. -/
@@ -176,12 +182,15 @@ theorem win (p : ℕ → Move G) (hp : ∀ n, (p n).2 ∈ 𝓝 (p n).1)
 
 variable [Group G] [IsTopologicalGroup G] [LindelofSpace G]
 
+/-- A window together with the index of one of countably many centres. -/
 abbrev Code (G : Type*) [TopologicalSpace G] [Group G] := Window G × ℕ
 
 omit hc in
 theorem centres (U : Window G) : ∃ c : ℕ → G, ∀ y, ∃ i, y ∈ right (c i) (half U) :=
   subcover (fun x => right x (half U)) (fun _ => right_open _ _) (fun _ => mem_right _ _)
 
+/-- The move coded by a window and an index: a centre and the translate of the
+halved window to it. -/
 @[expose] def move (p : Code G) : Move G :=
   let x := (centres p.1).choose p.2
   (x, right x (half p.1))
@@ -199,6 +208,8 @@ theorem code_reply (n : ℕ) (t : Fin n → Code G) (p : Code G) :
     ∃ U : Window G, right (move p).1 U ⊆ reply n (move ∘ t) (move p) :=
   right_subset (legal _ _ _ (move_nhds p)).1
 
+/-- A window whose translate to the played point lies in the reply to the coded
+play. -/
 def answer (n : ℕ) (t : Fin n → Code G) (p : Code G) : Window G :=
   (code_reply n t p).choose
 
