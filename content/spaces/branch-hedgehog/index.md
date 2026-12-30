@@ -1,0 +1,56 @@
+---
+name: Hedgehog with branch-dependent neighbourhoods
+aliases: []
+construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
+lean:
+  type: TopologyByExample.BranchHedgehog.Space
+  module: TopologyByExample.Spaces.BranchHedgehog.Space
+forms:
+  subject: the hedgehog with branch-dependent neighbourhoods
+---
+## Definition
+
+Take one copy of $[0,1]$ for each finite word $w$ of natural
+numbers. Identify the zero endpoints to form a root $o$. Write
+$a_w(t)$ for the point at height $t$ on arm $w$. We describe
+the topology by real-valued coordinates.
+
+For each word $v$, use the coordinate $p_v$ which reads the
+height on its own arm and is zero on the others. For each
+infinite sequence $h\in\mathbb N^{\mathbb N}$, use one more
+coordinate $q_h$. Fix an injection $e$ from the finite words to
+$\mathbb N$. With $k=h(e(w))$, put
+$$
+q_h(a_w(t))=
+\begin{cases}
+\max\{0,(k+1)t-k\},&w\text{ is an initial segment of }h,\\
+0,&\text{otherwise}.
+\end{cases}
+$$
+All coordinates vanish at the root. Give the space the coarsest
+topology making them continuous, equivalently the subspace
+topology from the corresponding product of real lines.
+
+## Description
+
+Away from the root the arms are disjoint copies of $(0,1]$.
+At the root a single coordinate $q_h$ can exclude the tips of
+all arms along the branch $h$. Yet on each such arm it vanishes
+up to height $k/(k+1)$, which can be arbitrarily close to the
+tip. The digit at position $e(w)$ lets us specify that height
+separately for every arm. Distinct branches have only finitely
+many initial segments in common.
+
+The resulting hedgehog is [cosmic](cosmic.md) and
+[σ-compact](sigma-compact.md). It is
+[contractible](contractible.md),
+[locally contractible](locally-contractible.md), has a
+[countable dispersion set](has-countable-dispersion-set.md)
+and retains the [fixed-point property](fixed-point-property.md)
+of the [countable metric hedgehog](../countable-metric-hedgehog/index.md).
+Its complete normality follows from regularity and a countable
+network. The branch coordinates obstruct
+[monotone normality](monotonically-normal.md).
