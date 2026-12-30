@@ -9,7 +9,7 @@ lean: TopologyByExample.ChartGood.dimension_of_factor
 
 Let $X$ be [normal](../properties/normal.md) and $n\ge0$. Suppose
 that for every $m\ge0$ and continuous map $f:X\to\mathbb R^m$,
-there exist a space $Y$ of covering dimension at most $n$ and
+there exist a space $Y$ of [covering dimension](../properties/dim-at-most-one.md) at most $n$ and
 continuous maps $q:X\to Y$ and $g:Y\to\mathbb R^m$ with
 $f=g\circ q$ and $g(Y)=f(X)$. Then $\dim X\le n$.
 

@@ -9,8 +9,9 @@ order: 30
 Let $X$ be [Good’s Dowker manifold](../index.md). Every continuous
 map $f:X\to Y$ to a [Hausdorff](../../../properties/t2.md) space
 with a [$G_\delta$ diagonal](../../../properties/gdelta-diagonal.md)
-factors through its restriction to an open plane stage. In particular
-$f(X)$ is [σ-compact](../../../properties/sigma-compact.md).
+factors as $f=(f|_U)\circ r$ for some open subspace $U$ of $X$
+homeomorphic to $\mathbb R^2$ and some continuous map $r:X\to U$.
+In particular $f(X)$ is [σ-compact](../../../properties/sigma-compact.md).
 
 ## Proof
 

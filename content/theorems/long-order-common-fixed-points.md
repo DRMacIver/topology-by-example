@@ -1,7 +1,7 @@
 ---
 name: Common fixed points arbitrarily far along an ordered space
 kind: general
-concerns: {properties: [linearly-orderable, separable, fixed-point-property]}
+concerns: {properties: [linearly-orderable, separable]}
 status: lean
 lean: TopologyByExample.ChartGood.family_fixed
 ---

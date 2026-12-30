@@ -6,7 +6,7 @@ order: 40
 ---
 ## Statement
 
-[Good’s Dowker manifold](../index.md) has covering dimension two
+[Good’s Dowker manifold](../index.md) has [covering dimension](../../../properties/dim-at-most-one.md) two
 and needs exactly three [zero-dimensional](../../../properties/zero-dimensional.md)
 subspaces to cover it. The union $E$ of the attached intervals has
 dimension one and splits into two zero-dimensional subspaces.
@@ -15,7 +15,7 @@ dimension one and splits into two zero-dimensional subspaces.
 
 By [plane factorization](plane-factorization.md), any continuous map
 into a finite-dimensional real vector space factors through its
-restriction to a plane stage. Since the plane has dimension two,
+restriction to an open copy of the plane. Since the plane has dimension two,
 the [factorization criterion](../../../theorems/dimension-preserving-factorization.md)
 and [normality](../normal.md) give $\dim X\le2$.
 
