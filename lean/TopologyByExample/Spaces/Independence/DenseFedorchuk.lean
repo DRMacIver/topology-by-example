@@ -55,6 +55,7 @@ def carrier : Set (Fedorchuk.Space d) := (exists_space d).choose
 /-- A countably compact subspace with dense isolated points. -/
 abbrev Space := ↥(carrier d)
 
+/-- The trace contains the infinite discrete seed. -/
 instance : Infinite (Space d) := (exists_space d).choose_spec.1.to_subtype
 
 /-- The cluster-point choices give countable compactness. -/

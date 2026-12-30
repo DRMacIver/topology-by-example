@@ -28,14 +28,16 @@ open Cardinal hiding univ
 
 open Order
 
-variable {X I : Type} {κ : Cardinal.{0}}
+universe u
+
+variable {X I : Type u} {κ : Cardinal.{u}}
 
 private theorem free_above_family (F : X → Set X) (hκ : ℵ₀ ≤ κ)
     (hF : ∀ x, #(F x) ≤ κ) (hI : #I ≤ κ)
     (r : I → Cardinal) (hb : ∀ i, succ κ ≤ r i ∧ r i < #X) :
     ∃ D : Set X, (∀ i, r i ≤ #D) ∧ D.Pairwise (fun x y ↦ y ∉ F x) := by
   classical
-  let J := Shrink.{0} (range r)
+  let J := Shrink.{u} (range r)
   let e : range r ≃ J := equivShrink _
   let s : J → Cardinal := Subtype.val ∘ e.symm
   let _ := LinearOrder.lift' s (Subtype.val_injective.comp e.symm.injective)

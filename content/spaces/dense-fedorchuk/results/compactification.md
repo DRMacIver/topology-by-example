@@ -1,14 +1,15 @@
 ---
-name: The Stone–Čech compactification of the trace
+name: The Stone–Čech compactification of the trace is its closure in Fedorchuk’s compactum
 status: lean
 lean: TopologyByExample.Independence.DenseFedorchuk.compactification
 order: 1
 ---
 ## Statement
 
-The [Stone–Čech compactification](../../../theorems/small-countably-compact-stone-cech.md)
-of the trace is its closure in Fedorchuk’s compactum via the extension
-of the inclusion.
+The closure of the trace in
+[Fedorchuk’s compactum](../../fedorchuk-compactum/index.md) is its
+[Stone–Čech compactification](../../../glossary/stone-cech-compactification.md),
+by a homeomorphism fixing the points of the trace.
 
 ## Proof
 

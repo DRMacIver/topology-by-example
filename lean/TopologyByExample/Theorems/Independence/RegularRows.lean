@@ -28,7 +28,9 @@ open Cardinal hiding univ
 
 open Order
 
-variable {X J : Type} [LinearOrder J] [WellFoundedLT J]
+universe u
+
+variable {X J : Type u} [LinearOrder J] [WellFoundedLT J]
 
 /-- A single free set dominates a small increasing list of cardinals
 between the palette size and the size of the ambient set. -/

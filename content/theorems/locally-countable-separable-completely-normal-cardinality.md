@@ -1,5 +1,5 @@
 ---
-name: The continuum bound for locally countable separable completely normal spaces
+name: Locally countable separable completely normal spaces have at most continuum many points
 kind: implication
 hypotheses: [locally-countable, separable, completely-normal]
 conclusion: cardinality-at-most-c

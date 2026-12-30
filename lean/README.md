@@ -6490,3 +6490,8 @@ sequences in its complement and study self-maps of connected spaces.
   compactification of such a subspace, and `DiscreteTrace` makes its isolated points
   dense. `PointBases` finds Gδ points from a small diagonal and local bases of size at
   most ℵ₁, and `PointFamilies` gives the Pytkeev property in every subspace.
+  `Spaces/Independence` applies these to Fedorchuk's compactum under diamond.
+  `RegularRows` and `FreeSets` extend the arguments in `Hajnal` to Hajnal's free set
+  theorem for every infinite bound, and `LocalSize` deduces cardinality bounds for
+  locally countable spaces. `NetworkCuts` gives local countability from countable
+  networks on neighbourhoods when no injective sequence converges.

@@ -1,5 +1,5 @@
 ---
-name: Countable networks on neighbourhoods without injective convergent sequences
+name: Spaces with a countable network locally and no nontrivial convergent sequence are locally countable
 kind: implication
 hypotheses: [locally-countable-network, ~has-nontrivial-convergent-sequence]
 conclusion: locally-countable

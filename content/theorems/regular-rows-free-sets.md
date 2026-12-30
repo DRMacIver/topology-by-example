@@ -1,5 +1,5 @@
 ---
-name: Combining free sets of increasing regular sizes
+name: A single free set can be as large as every member of a short increasing list of cardinals
 kind: general
 concerns: {properties: [locally-countable, countable-spread]}
 status: lean
@@ -22,7 +22,7 @@ $\kappa^+$ colours whose colour classes are free. The domain has size
 $|X|$, since otherwise some point lies outside it and all outgoing
 neighbours of its points. That point can take a colour absent from
 its own forbidden set. By regularity of $\rho_j>\kappa^+$ some colour
-class has size at least $\rho_j$.
+class has size at least $\rho_j$. Take a subset of size $\rho_j$.
 
 From each $B_j$ delete all earlier $B_i$ and their forbidden neighbours.
 These deletions cost at most $\mu_j$ points, so the remaining row

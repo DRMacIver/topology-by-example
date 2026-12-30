@@ -24,7 +24,9 @@ namespace TopologyByExample.Independence
 
 open Cardinal hiding univ
 
-variable {X : Type} [TopologicalSpace X]
+universe u
+
+variable {X : Type u} [TopologicalSpace X]
 
 /-- A locally countable space of size above ℵ₁ has a discrete subset of
 full size. No separation hypothesis is necessary. -/
@@ -56,8 +58,11 @@ theorem size_bound : #X ≤ 𝔠 := by
 
 /-- Failure of the continuum hypothesis makes the bound strict. -/
 theorem strict_size_bound (h : ¬ continuum.{0} = ℵ₁) : #X < 𝔠 := by
+  have hc : (𝔠 : Cardinal.{u}) ≠ ℵ₁ := fun he ↦ h (Cardinal.lift_injective.{u} (by
+    rw [lift_continuum, lift_aleph, Ordinal.lift_one]
+    exact he))
   rcases le_or_gt (#X) ℵ₁ with hx | hx
-  · exact hx.trans_lt (lt_of_le_of_ne aleph_one_le_continuum (Ne.symm h))
+  · exact hx.trans_lt (lt_of_le_of_ne aleph_one_le_continuum hc.symm)
   exact (cantor _).trans_le (powerset_bound hx)
 
 end TopologyByExample.Independence

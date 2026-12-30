@@ -177,7 +177,7 @@
            efimov-non-tight-ord-ad-prod-zd, efimov-non-tight-ord-cone,
            efimov-non-tight-ord-prod-conn, efimov-non-tight-ord-prod-zd,
            efimov-non-tight-sep-cone, efimov-non-tight-sep-zd, fedorchuk-compactum,
-           fedorchuk-duplicate, fedorchuk-partial-duplicate, connected-fedorchuk-compactum,
+           small-fedorchuk, dense-fedorchuk, fedorchuk-duplicate, fedorchuk-partial-duplicate, connected-fedorchuk-compactum,
            connected-fedorchuk-duplicate, connected-fedorchuk-partial-duplicate,
            fedorchuk-stalk-dup-full, fedorchuk-stalk-dup-part, fedorchuk-77-conn,
            fedorchuk-77-sep-zd, fedorchuk-77-zd, irred-suslin-fedorchuk-77,

@@ -821,7 +821,7 @@ This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 open Set Cardinal Function
 namespace TopologyByExample.Hajnal
 
-private theorem exists_outside {X : Type} {s : Set X} (h : #s < #X) :
+private theorem exists_outside.{u} {X : Type u} {s : Set X} (h : #s < #X) :
     ∃ x, x ∉ s := by
   by_contra! hall
   have : s = Set.univ := Set.eq_univ_of_forall hall
@@ -829,7 +829,8 @@ private theorem exists_outside {X : Type} {s : Set X} (h : #s < #X) :
 
 /-- Allow a palette equal in size to the bound if each individual
 forbidden set is strictly smaller than the palette. -/
-theorem large_partial_coloring_of_bounds {X I : Type} [Nonempty I] (F : X → Set X) (κ : Cardinal)
+theorem large_partial_coloring_of_bounds.{u} {X I : Type u} [Nonempty I]
+    (F : X → Set X) (κ : Cardinal)
     (hκ : ℵ₀ ≤ κ) (hX : κ < #X) (hF : ∀ x, #(F x) ≤ κ) (hI : ∀ x, #(F x) < #I) :
     ∃ (D : Set X) (c : D → I), #D = #X ∧
       ∀ x y : D, x ≠ y → c x = c y → y.val ∉ F x.val := by
@@ -877,7 +878,8 @@ theorem large_partial_coloring_of_bounds {X I : Type} [Nonempty I] (F : X → Se
 
 /-- A partial proper coloring of full cardinality, using any palette larger than
 each point's set of forbidden neighbors. -/
-theorem large_partial_coloring {X I : Type} [Nonempty I] (F : X → Set X) (κ : Cardinal)
+theorem large_partial_coloring.{u} {X I : Type u} [Nonempty I]
+    (F : X → Set X) (κ : Cardinal)
     (hκ : ℵ₀ ≤ κ) (hI : κ < #I) (hX : κ < #X) (hF : ∀ x, #(F x) ≤ κ) :
     ∃ (D : Set X) (c : D → I), #D = #X ∧
       ∀ x y : D, x ≠ y → c x = c y → y.val ∉ F x.val :=
@@ -885,7 +887,8 @@ theorem large_partial_coloring {X I : Type} [Nonempty I] (F : X → Set X) (κ :
 
 /-- A regular cardinal above the palette size can be realized as the size
 of a free set even if the whole ambient space has singular cardinality. -/
-theorem regular_free_subset {X I : Type} [Nonempty I] (F : X → Set X) (κ ρ : Cardinal)
+theorem regular_free_subset.{u} {X I : Type u} [Nonempty I]
+    (F : X → Set X) (κ ρ : Cardinal)
     (hκ : ℵ₀ ≤ κ) (hI : κ < #I) (hρ : #I < ρ) (hr : ρ.IsRegular)
     (hX : ρ ≤ #X) (hF : ∀ x, #(F x) ≤ κ) :
     ∃ B : Set X, #B = ρ ∧ B.Pairwise (fun x y => y ∉ F x) := by
@@ -902,7 +905,7 @@ theorem regular_free_subset {X I : Type} [Nonempty I] (F : X → Set X) (κ ρ :
     exact hc a.val.val b.val.val (fun he => hne (congrArg Subtype.val he))
       (a.val.property.trans b.val.property.symm)
 
-private theorem bound_small_colors {I : Type} [LinearOrder I] {s : Set I}
+private theorem bound_small_colors.{u} {I : Type u} [LinearOrder I] {s : Set I}
     (hs : #s < Order.cof I) : ∃ i : I, ∀ j ∈ s, j < i :=
   not_isCofinal_iff.mp (fun h => hs.not_ge (Order.cof_le h))
 
@@ -939,17 +942,17 @@ theorem separated_rows {X : Type} (F : X → Set X) (κ : Cardinal) (hF : ∀ x,
     exact ⟨fun he => avoid (Or.inl (he ▸ hx.1)),
         fun he => avoid (Or.inr (mem_iUnion₂.mpr ⟨x,hx.1,he⟩))⟩
 
-private structure Row (X I : Type) (B : Set X) (ρ : Cardinal.{0}) where
+private structure Row.{u} (X I : Type u) (B : Set X) (ρ : Cardinal.{u}) where
   cutoff : I
   point : I × ρ.out ↪ X
   mem : ∀ p, point p ∈ B
   color : X → I
   recover : ∀ p, color (point p) = p.1
 
-private theorem next_row {X I J : Type} [LinearOrder J] [LinearOrder I] [Nonempty I]
+private theorem next_row.{u} {X I J : Type u} [LinearOrder J] [LinearOrder I] [Nonempty I]
     (F : X → Set X)
     (κ : Cardinal) (hω : ℵ₀ ≤ κ) (hcof : κ < Order.cof I) (hF : ∀ x, #(F x) ≤ κ)
-    (hJ : #J ≤ κ) {G : J → Set X} {r : J → Cardinal.{0}} (n : J)
+    (hJ : #J ≤ κ) {G : J → Set X} {r : J → Cardinal.{u}} (n : J)
     (hg : r n ≤ #(G n))
     (hreg : (r n).IsRegular) (hi : #I < r n)
     (old : ∀ j, j < n → Row X I (G j) (r j)) :
@@ -987,10 +990,10 @@ private theorem next_row {X I J : Type} [LinearOrder J] [LinearOrder I] [Nonempt
   exact (hcut _ _ hb).trans_eq (htcut (e p).property)
 
 /-- Choose the same column in all rows, above all their cutoffs. -/
-theorem free_of_regular_rows_indexed {X I J : Type} [LinearOrder I] [Nonempty I]
+theorem free_of_regular_rows_indexed.{u} {X I J : Type u} [LinearOrder I] [Nonempty I]
     [LinearOrder J] [WellFoundedLT J] (F : X → Set X)
     (κ : Cardinal) (hω : ℵ₀ ≤ κ) (hcof : κ < Order.cof I) (hF : ∀ x, #(F x) ≤ κ)
-    (hJ : #J ≤ κ) (G : J → Set X) (r : J → Cardinal.{0})
+    (hJ : #J ≤ κ) (G : J → Set X) (r : J → Cardinal.{u})
     (hg : ∀ n, r n ≤ #(G n))
     (hreg : ∀ n, (r n).IsRegular) (hi : ∀ n, #I < r n)
     (hsep : ∀ m n, m < n → ∀ x ∈ G m, ∀ y ∈ G n, y ≠ x ∧ y ∉ F x)

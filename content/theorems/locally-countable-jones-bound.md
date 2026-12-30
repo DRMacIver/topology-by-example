@@ -1,5 +1,5 @@
 ---
-name: Jones’s bound for the whole of a locally countable space
+name: 'A separable completely normal locally countable space with more than $\aleph_1$ points has at most continuum many subsets'
 kind: general
 concerns: {properties: [locally-countable, separable, completely-normal]}
 status: lean

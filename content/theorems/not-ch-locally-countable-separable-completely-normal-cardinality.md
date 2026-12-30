@@ -1,5 +1,5 @@
 ---
-name: A strict continuum bound when CH fails
+name: If CH fails, locally countable separable completely normal spaces have fewer than continuum many points
 kind: implication
 hypotheses: [locally-countable, separable, completely-normal]
 conclusion: cardinality-less-than-c

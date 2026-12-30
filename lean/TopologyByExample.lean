@@ -4597,9 +4597,13 @@ public import TopologyByExample.Theorems.HyperconnectedBaire
 public import TopologyByExample.Theorems.IndecomposableAvoidance
 public import TopologyByExample.Theorems.Independence.Compactification
 public import TopologyByExample.Theorems.Independence.DiscreteTrace
+public import TopologyByExample.Theorems.Independence.FreeSets
 public import TopologyByExample.Theorems.Independence.Hull
+public import TopologyByExample.Theorems.Independence.LocalSize
+public import TopologyByExample.Theorems.Independence.NetworkCuts
 public import TopologyByExample.Theorems.Independence.PointBases
 public import TopologyByExample.Theorems.Independence.PointFamilies
+public import TopologyByExample.Theorems.Independence.RegularRows
 public import TopologyByExample.Theorems.IndependentRetracts
 public import TopologyByExample.Theorems.IndependentSplitting.Basic
 public import TopologyByExample.Theorems.IndependentSplitting.Branches

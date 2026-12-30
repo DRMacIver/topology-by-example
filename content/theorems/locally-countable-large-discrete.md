@@ -1,5 +1,5 @@
 ---
-name: Large discrete subsets of locally countable spaces
+name: 'A locally countable space with more than $\aleph_1$ points has a discrete subset of full cardinality'
 kind: general
 concerns: {properties: [locally-countable, countable-spread]}
 status: lean
