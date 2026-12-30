@@ -1,7 +1,7 @@
 ---
 name: A final square in every neighbourhood of the diagonal
 kind: general
-concerns: {properties: [linearly-orderable, gdelta-diagonal]}
+concerns: {properties: [linearly-orderable]}
 status: lean
 lean: TopologyByExample.ChartGood.final_square
 ---
