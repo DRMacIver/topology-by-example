@@ -1,9 +1,11 @@
 ---
-name: A basis no larger than any nonempty open set gives disjoint dense sets
+name: Disjoint dense sets from a small basis and large open sets
 kind: general
 concerns: {properties: [omega-resolvable]}
 status: lean
 lean: TopologyByExample.OmegaResolvableSpace.of_large_opens
+references:
+  - {source: ceder-1964-maximally-resolvable, locator: "pp. 87–93", note: "maximal resolvability when the weight is at most the least size of a nonempty open set"}
 ---
 ## Statement
 
