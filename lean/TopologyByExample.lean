@@ -5466,6 +5466,8 @@ public import TopologyByExample.Spaces.DistinctStarActions
 public import TopologyByExample.Spaces.FanUniformWedge
 public import TopologyByExample.Spaces.FanWedge
 public import TopologyByExample.Spaces.FedorchukSpine
+public import TopologyByExample.Spaces.Independence.FedorchukFibres
+public import TopologyByExample.Spaces.Independence.ThinFedorchuk
 public import TopologyByExample.Spaces.FenceFanProperties
 public import TopologyByExample.Spaces.FewMapsLimits
 public import TopologyByExample.Spaces.FilippovDisk
