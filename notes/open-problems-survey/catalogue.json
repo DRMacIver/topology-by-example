@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11731,
-  "total_modules": 84,
+  "total_problems": 11732,
+  "total_modules": 85,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5588,
+      "B": 5589,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
-      "Type A (ZFC)": 10716,
+      "Type A (ZFC)": 10717,
       "Type B (Conditional)": 117
     },
     "by_provenance": {
-      "literature": 4890,
+      "literature": 4891,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,7 +27,7 @@
     "by_wave": {
       "Core": 7480,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1184,
+      "Wave 1 (OPIT I & II)": 1185,
       "Wave 3 (Monographs)": 1031,
       "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1398
     },
@@ -66,7 +66,7 @@
       },
       "compacta-homogeneity": {
         "label": "Compacta, Homogeneity & Efimov/Corson Spaces",
-        "count": 2827
+        "count": 2828
       },
       "frontier-mined": {
         "label": "Project Frontier & Dataset-Mined Conjectures",
@@ -493,6 +493,11 @@
         "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
         "lean_module": "TopologyByExample.OpenProblems.WeakBaseQuestion",
         "count": 5
+      },
+      "PowerFunctorQuestion": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.PowerFunctorQuestion",
+        "count": 1
       }
     }
   },
@@ -109714,7 +109719,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 5.7, p. 665",
       "axioms_or_forcing_note": "ZFC (solved affirmatively for normal functors; open for tau-normal functors of uncountable weight).",
-      "status_notes": "Open in ZFC as of 2026. Lean statement corrected 2026-12-18 (reported in issue #46): the hypotheses constrain the functor only on compact Hausdorff spaces, but the natural isomorphism with the power functor was required on every space, so a power functor retopologised off compact Hausdorff spaces satisfied the hypotheses and refuted the statement; the isomorphism and its naturality are now required on compact Hausdorff spaces only.",
+      "status_notes": "Lean statement corrected 2026-12-18 (reported in issue #46): the hypotheses constrain the functor only on compact Hausdorff spaces, but the natural isomorphism with the power functor was required on every space, so a power functor retopologised off compact Hausdorff spaces satisfied the hypotheses and refuted the statement; the isomorphism and its naturality are now required on compact Hausdorff spaces only. The minimality test excludes all countable bounds by definition. The identity functor therefore satisfies the hypotheses at ℵ₁ and refutes the conclusion. TBE-OP-11782 tests minimality against every smaller cardinal.",
       "rank": 3771,
       "id": "TBE-OP-3777"
     },
@@ -336944,6 +336949,39 @@
       "difficulty_reason": "The measure argument for TBE-OP-3023 fails because every probability measure charges a bounded set, and the category argument of Zapletal's Example 5.4.5 fails because the forcing makes the ground-model reals meagre.",
       "literature_search": "Two web searches in December 2026 found no answer.",
       "follow_up_to": "TBE-OP-3023"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.Opit2Ch57To70.MultiplicativeFunctorOfExactUncountableWeightIsPower",
+      "lean_module": "TopologyByExample.OpenProblems.PowerFunctorQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/PowerFunctorQuestion.lean",
+      "lean_line": 28,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Power classification of multiplicative functors of exact uncountable weight",
+      "domain": "compacta-homogeneity",
+      "domain_label": "Compacta, Homogeneity & Efimov/Corson Spaces",
+      "provenance": "literature",
+      "logical_type": "Type A (ZFC)",
+      "importance_score": 78,
+      "tier": "B",
+      "statement_prose": "Suppose τ is the least cardinal bounding the weights of F(X) over all compact metrizable spaces X, and τ is uncountable. Must a multiplicative τ-normal functor F on compact Hausdorff spaces be naturally isomorphic to the power functor of exponent τ?",
+      "standing_assumptions": [
+        "A multiplicative τ-normal functor on compact Hausdorff spaces with least weight bound τ > ℵ₀"
+      ],
+      "origin_authors": [
+        "E. V. Shchepin",
+        "T. Radul",
+        "M. Zarichnyi"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 5.7, p. 665",
+      "axioms_or_forcing_note": "ZFC",
+      "status_notes": "The weight comparison includes countable bounds. In particular the identity functor used for TBE-OP-3777 no longer meets the hypotheses.",
+      "rank": 11735,
+      "id": "TBE-OP-11782",
+      "difficulty": "D2",
+      "difficulty_reason": "A possible approach is to represent the image of the two-point space as a compact Boolean algebra and extend its power representation from finite spaces to all compacta via inverse limits and quotients.",
+      "literature_search": "A December 2026 search for multiplicative normal functors and power functors on compacta found work on normal functors but no proof of the exact uncountable-weight assertion.",
+      "follow_up_to": "TBE-OP-3777"
     }
   ],
   "legacy_points": {
