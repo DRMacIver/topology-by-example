@@ -4208,6 +4208,10 @@ public import TopologyByExample.Spaces.BoundaryGerms.Exchange
 public import TopologyByExample.Spaces.BoundaryGerms.Push
 public import TopologyByExample.Spaces.BoundaryGerms.Size
 public import TopologyByExample.Spaces.BoundaryGerms.Square
+public import TopologyByExample.Spaces.BoundaryGerms.Arcs
+public import TopologyByExample.Spaces.BoundaryGerms.Distinct
+public import TopologyByExample.Spaces.BoundaryGerms.Interpolate
+public import TopologyByExample.Spaces.BoundaryGerms.Loops
 public import TopologyByExample.Spaces.BoundaryGerms.Surface
 public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.ChainRationalCuts
