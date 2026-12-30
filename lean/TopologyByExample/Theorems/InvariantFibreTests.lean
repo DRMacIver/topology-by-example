@@ -33,7 +33,7 @@ variable {X : Type*} [TopologicalSpace X] {F : X → Type*} [∀ i, TopologicalS
 
 local notation "E" => IsolatedFibres F
 local notation "G" => (IsolatedFibres F ≃ₜ IsolatedFibres F)
-local instance : TopologicalSpace G := compactOpenHomeoTopology E
+attribute [local instance] compactOpenHomeoTopology
 
 private theorem test {f : G} {K U : Set E} (hk : IsCompact K) (hu : IsOpen U)
     (h : MapsTo f K U) : ∀ᶠ g : G in 𝓝 f, MapsTo g K U := by
