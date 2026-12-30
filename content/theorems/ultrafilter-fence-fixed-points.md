@@ -1,5 +1,5 @@
 ---
-name: A fixed point on fences with a common point at infinity
+name: Fences with a common point at infinity have the fixed-point property
 kind: general
 concerns: {properties: [fixed-point-property]}
 status: lean
@@ -7,16 +7,17 @@ lean: TopologyByExample.FenceArms.fixed
 ---
 ## Statement
 
-The [space of fences with a common point at infinity](ultrafilter-fence-arms.md)
+For every index set $I$ and every free ultrafilter on $\mathbb N$, the
+[space of fences with a common point at infinity](ultrafilter-fence-arms.md)
 has the [fixed-point property](../properties/fixed-point-property.md).
 
 ## Proof
 
 Suppose a continuous self-map $f$ has no fixed point. Then
-$f(p)=(i,m)$ for some arm $i$. The inverse image of the finite
-principal open set at $(i,m)$ is a neighbourhood of $p$. It
+$f(p)=(i,m)$ for some arm $i$. The inverse image of the finite [principal open set](ultrafilter-fence-arms.md) at $(i,m)$ is a neighbourhood of $p$. It
 contains points arbitrarily far out on that same arm. Indeed
-a small set meets a large witness in only finitely many points.
+a small set meets some large set in only finitely many points, and
+a large set has infinitely many points on each arm.
 Hence some $(i,n)$ maps to $(i,k)$ with $k\le m+1<n$.
 
 Along an arm, consecutive points are comparable in the specialization

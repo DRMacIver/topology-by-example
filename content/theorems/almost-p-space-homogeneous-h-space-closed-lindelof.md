@@ -1,5 +1,5 @@
 ---
-name: All Lindelöf subspaces are closed by homogeneity
+name: Lindelöf subspaces are closed in homogeneous totally path disconnected Hausdorff almost P-spaces with an H-space structure
 kind: general
 concerns: {properties: [almost-p-space, t2, h-space, totally-path-disconnected, homogeneous, lindelof]}
 status: lean
@@ -16,8 +16,8 @@ In a [homogeneous](../properties/homogeneous.md),
 
 ## Proof
 
-Take a point $e$ at which Lindelöf subspaces contain their
-[closure points](almost-p-space-h-space-lindelof-closures.md).
+Take a point $e$ such that
+[every Lindelöf subspace whose closure contains $e$ contains $e$](almost-p-space-h-space-lindelof-closures.md).
 Given a Lindelöf subspace $A$ and a point $x\in\overline A$,
 choose an autohomeomorphism $f$ with $f(x)=e$. The image $f(A)$
 is Lindelöf and $e$ lies in its closure, so $e\in f(A)$ and

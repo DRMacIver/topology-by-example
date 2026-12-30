@@ -12,8 +12,8 @@ public import Mathlib.SetTheory.Cardinal.Continuum
 /-!
 # Separation, cardinality and the common tip
 
-Adapted from the supplied Lean arguments for O009 and O025 by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting Lean arguments supplied to the project.
 -/
 
 @[expose] public section

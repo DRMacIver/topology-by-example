@@ -1,7 +1,7 @@
 ---
-name: A P-space criterion from a local Lindelöf condition and an H-space unit
+name: Homogeneous locally Lindelöf totally path disconnected Hausdorff almost P-spaces with an H-space structure are P-spaces
 kind: implication
-hypotheses: [almost-p-space, t2, totally-path-disconnected, h-space, homogeneous, locally-lindelof]
+hypotheses: [t2, totally-path-disconnected, h-space, homogeneous, locally-lindelof, almost-p-space]
 conclusion: p-space
 status: lean
 lean: TopologyByExample.AlmostPSpace.pSpace_of_local_unit

@@ -296,6 +296,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/HellyDiagonal` and `Operators/UncountableDuplicate` give obstructions.
 * `Theorems/AlmostPCozero` studies almost P-spaces, and `RealClopenCuts`
   studies real images with countably many clopen cuts.
+* `Theorems/AlmostPSpaces/` has three modules. `Complemented` treats cozero
+  complements, `Unit` shows that a two-sided unit is not a limit of a Lindelöf
+  subspace missing it and applies this to H-space structures, and
+  `HomogeneousUnit` gives the consequences for homogeneous spaces.
 * `Theorems/CozeroFibres` treats quotient maps on whose fibres continuous real
   functions are constant. `Basic` transfers zero-set separation, `Open` treats
   closures of cozero sets under open maps, and `Projection` and `Products` apply
@@ -5820,6 +5824,12 @@ General results extracted from solutions of open problems:
   argument uses countable sets of closed points in the Kolmogorov quotient.
 - `Spaces/UltrafilterFenceFan` separates paracompactness from strong
   paracompactness in a countable scattered space with closed compact sets.
+- `Theorems/FenceArms/` joins any number of alternating fences at one point
+  whose neighbourhoods are governed by a free ultrafilter. `Ideal` and `Space`
+  give the topology, `Thin` and `Fixed` prove that compact sets are finite and
+  that the fixed-point property holds, and `Covers` proves strong
+  paracompactness. `Features` and `Spectrum` give connected examples of every
+  infinite cardinality, and `Fortissimo` finds a closed Fortissimo subspace.
 - `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
   to control common roots. `CrossedExtensionCovers` lifts refinements
   using finitely many ancestors. `Operators/CrossedExtension` applies

@@ -32,7 +32,7 @@ variable {X Y K J : Type} [TopologicalSpace X] [TopologicalSpace Y]
 /-- The first coordinate sends every cozero set to a cozero set.
 The range need only be dense along each fibre once the given real
 function extends to the full product. -/
-theorem Full.cozero_image [CompactSpace K] [T2Space K]
+theorem Full.cozero_image
     (h : Full e κ) (hi : IsInducing e) (hk : ℵ₀ ≤ κ) (hc : #K ≤ κ)
     {U : Set X} (hu : IsCozero U) : IsCozero ((fun x ↦ (e x).1) '' U) := by
   obtain ⟨f, hf, hv⟩ := hu
@@ -52,7 +52,7 @@ theorem Full.cozero_image [CompactSpace K] [T2Space K]
   obtain ⟨x, hx, hx'⟩ := h y.1 _ ((le_aleph0_iff_set_countable.mpr hf.countable).trans hk) y.2
   exact ⟨x, hw _ hx hx', hx⟩
 
-theorem Full.complemented [CompactSpace K] [T2Space K] [CozeroComplementedSpace X]
+theorem Full.complemented [CozeroComplementedSpace X]
     (h : Full e κ) (hi : IsInducing e) (hk : ℵ₀ ≤ κ) (hc : #K ≤ κ) :
     CozeroComplementedSpace K := by
   refine complemented_image hi.continuous.fst ?_ (fun _ ↦ h.cozero_image hi hk hc)

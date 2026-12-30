@@ -1,7 +1,7 @@
 ---
-name: Cozero complements in almost P-spaces
+name: Cozero complemented almost P-spaces are basically disconnected
 kind: implication
-hypotheses: [almost-p-space, cozero-complemented]
+hypotheses: [cozero-complemented, almost-p-space]
 conclusion: basically-disconnected
 status: lean
 lean: TopologyByExample.AlmostPSpace.basicallyDisconnected
@@ -14,8 +14,8 @@ Every [cozero complemented](../properties/cozero-complemented.md)
 
 ## Proof
 
-Given a cozero set $U$, choose a disjoint cozero set $V$ with
-$U\cup V$ dense. Its complement is an intersection of two zero sets,
+Given a [cozero set](../glossary/zero-and-cozero-sets.md) $U$, choose a disjoint cozero set $V$ with
+$U\cup V$ dense. The complement of $U\cup V$ is an intersection of two zero sets,
 hence a $G_\delta$. It has empty interior, so it must be empty.
 Thus $U$ is the complement of $V$ and is closed. Its closure is
 $U$ itself, which is open. $\blacksquare$

@@ -4713,6 +4713,10 @@ public import TopologyByExample.Theorems.StarNetworkCCC
 public import TopologyByExample.Theorems.DiscreteLayerNetworks
 public import TopologyByExample.Theorems.DiscreteLayerIsolation
 public import TopologyByExample.Theorems.AlmostPPiWeight
+public import TopologyByExample.Theorems.AlmostPSpaces.Complemented
+public import TopologyByExample.Theorems.AlmostPSpaces.HomogeneousUnit
+public import TopologyByExample.Theorems.FenceArms.Fortissimo
+public import TopologyByExample.Theorems.FenceArms.Spectrum
 public import TopologyByExample.Theorems.SigmaNetworkSaturations
 public import TopologyByExample.Theorems.CountableCompactType
 public import TopologyByExample.Theorems.SigmaDiscreteCharacter
