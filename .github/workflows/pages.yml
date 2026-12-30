@@ -61,13 +61,13 @@ jobs:
         uses: actions/cache@v6
         with:
           path: ~/.TinyTeX
-          key: tinytex-v2026.12-${{ runner.os }}-${{ runner.arch }}-35pkgs
+          key: tinytex-v2026.12-${{ runner.os }}-${{ runner.arch }}-37pkgs
 
       - name: Install TinyTeX and required LaTeX packages
         env:
           TINYTEX_PACKAGES: >-
-            aliascnt amscls amsfonts amsmath bibtex booktabs carlisle cleveref ec enumitem environ
-            etoolbox figureversions fontaxes geometry hyperref lm mathtools memoir microtype newpx
+            aliascnt amscls amsfonts amsmath bibtex booktabs carlisle changepage cleveref ec enumitem environ
+            etoolbox figureversions fontaxes geometry hyperref ifmtarg lm mathtools memoir microtype newpx
             newtx oberdiek pdfcol pgf pxfonts tcolorbox tex-gyre tikzfill trimspaces txfonts xcolor
             xkeyval xpatch xstring
         run: |
@@ -75,6 +75,7 @@ jobs:
             curl -fsSL https://github.com/rstudio/tinytex-releases/releases/download/v2026.12/TinyTeX-1-linux-x86_64-v2026.12.tar.xz -o /tmp/TinyTeX-1.tar.xz
             tar -xJf /tmp/TinyTeX-1.tar.xz -C "$HOME"
             rm -f /tmp/TinyTeX-1.tar.xz
+            "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" update --self
             "$HOME/.TinyTeX/bin/x86_64-linux/tlmgr" install $TINYTEX_PACKAGES
           fi
           echo "$HOME/.TinyTeX/bin/x86_64-linux" >> "$GITHUB_PATH"
