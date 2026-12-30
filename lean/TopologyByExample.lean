@@ -4214,6 +4214,7 @@ public import TopologyByExample.Spaces.CompactSheets
 public import TopologyByExample.Spaces.ConeBlowUpValues
 public import TopologyByExample.Spaces.ConvexThickening
 public import TopologyByExample.Spaces.CountableClosureIntervalValues
+public import TopologyByExample.Spaces.FilterWords.ClosureValues
 public import TopologyByExample.Spaces.CountableClosureLineProductReals
 public import TopologyByExample.Spaces.CrownSheets
 public import TopologyByExample.Spaces.CubeChainValues
