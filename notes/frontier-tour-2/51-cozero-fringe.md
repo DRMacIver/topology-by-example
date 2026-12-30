@@ -12,7 +12,7 @@ have to meet the original ordinal space in exactly its isolated
 points. This uncountable set cannot be a countable union of closed
 sets, since each such closed discrete subset would be finite.
 
-177. [`almost-p-space cozero-complemented ~basically-disconnected`](../../content/theorems/almost-p-cozero-complemented-implies-basically-disconnected.md)
+177. [`almost-p-space cozero-complemented ~basically-disconnected`](../../content/theorems/almost-p-space-cozero-complemented-imply-basically-disconnected.md)
 178. [`locally-countable countably-compact t2 ~cozero-complemented`](../../content/spaces/ordinal-sequence-fringe/index.md)
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

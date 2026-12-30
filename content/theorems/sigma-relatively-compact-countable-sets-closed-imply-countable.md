@@ -1,5 +1,5 @@
 ---
-name: Relative compactness when countable sets are closed
+name: σ-relatively compact spaces with closed countable sets are countable
 kind: implication
 hypotheses: [sigma-relatively-compact, countable-sets-closed]
 conclusion: countable

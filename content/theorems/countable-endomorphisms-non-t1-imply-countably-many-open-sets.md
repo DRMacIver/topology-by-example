@@ -1,5 +1,5 @@
 ---
-name: Counting open sets with two-valued self-maps
+name: Non-T₁ spaces with countably many continuous self-maps have countably many open sets
 kind: implication
 hypotheses: [countable-endomorphisms, ~t1]
 conclusion: countably-many-open-sets

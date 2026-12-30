@@ -225,7 +225,6 @@ theorem not_small : ¬ #Space ≤ 𝔠 := by
   rw [mk_set, mk_real] at hc
   exact (Cardinal.cantor _).not_ge hc
 
-
 /-- Every dense family must see every column. Each marked condition sees only
 countably many of them. -/
 theorem large_density : ¬ Cardinals.density Space ≤ 𝔠 := by

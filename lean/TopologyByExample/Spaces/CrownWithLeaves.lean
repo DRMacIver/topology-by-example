@@ -80,6 +80,7 @@ theorem hasCutPoint : HasCutPoint Point := by
     ⟨leaf false, by simp⟩ ⟨hub false, by simp⟩
   exact hy (Or.inr hx)
 
+/-- The roots are the nonisolated points. -/
 private def IsRoot (x : Point) := ¬ IsOpen ({x} : Set Point)
 
 private theorem isRoot_iff {x : Point} : IsRoot x ↔ ∃ i, x = root i := by
@@ -89,6 +90,7 @@ private theorem map_root (e : Point ≃ₜ Point) (x : Point) : IsRoot (e x) ↔
   unfold IsRoot
   simpa using (e.isOpen_image (s := {x})).not
 
+/-- The hubs lie in every open set that contains a root. -/
 private def IsHub (x : Point) :=
   ∀ U : Set Point, IsOpen U → ∀ y ∈ U, IsRoot y → x ∈ U
 
@@ -112,6 +114,7 @@ private theorem map_hub (e : Point ≃ₜ Point) (x : Point) : IsHub (e x) ↔ I
       ((map_root f.symm y).mpr hr)
   exact ⟨fun h ↦ by simpa using hm e.symm (e x) h, hm e x⟩
 
+/-- Exchange the two points of each pair. -/
 private def flip : Point → Point
   | root i => root (!i)
   | leaf i => leaf (!i)

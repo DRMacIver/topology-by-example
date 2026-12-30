@@ -14,8 +14,12 @@ forms:
 
 Let $L$ be the [closed long ray](../closed-long-ray/index.md)
 with last point $\infty$. Adjoin a point $t$. A subset $U$ of
-$L\cup\{t\}$ is open if $U\cap L$ is open in $L$ and
+$X=L\cup\{t\}$ is open if $U\cap L$ is open in $L$ and
 $\infty\in U$ implies $t\in U$.
+
+Let $q\colon X\to L$ fix the points of $L$ and send $t$ to $\infty$. This
+projection is continuous. For $U$ open in $L$, the set $q^{-1}(U)$ has
+trace $U$ on $L$, and it contains $t$ if $\infty\in U$.
 
 ## Description
 

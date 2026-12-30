@@ -1,5 +1,5 @@
 ---
-name: Well-filteredness from countable compact subsets and unique sequential limits
+name: Unique sequential limits and countable compact subsets imply well-filteredness
 kind: implication
 hypotheses: [compact-sets-countable, unique-sequential-limits]
 conclusion: well-filtered

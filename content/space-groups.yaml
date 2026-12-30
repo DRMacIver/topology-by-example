@@ -7,8 +7,8 @@
 - id: finite
   name: Finite spaces
   spaces: [empty-space, one-point-space, three-point-discrete, sierpinski-space, sierpinski-square,
-           sierpinski-cube, four-point-crown, nonzero-sign-triples, antipodal-sign-triples, two-pole-antipodal-sign-triples, two-pole-sign-triples, sign-triple-symmetry-quotient, point-plus-sierpinski,
-           point-plus-indiscrete-pair, two-indiscrete-pairs, indiscrete-pair-closed-extension,
+           sierpinski-cube, four-point-crown, crown-with-leaves, nonzero-sign-triples, antipodal-sign-triples, two-pole-antipodal-sign-triples, two-pole-sign-triples, sign-triple-symmetry-quotient, point-plus-sierpinski,
+           point-plus-indiscrete-pair, finite-discrete-plus-indiscrete-pair, two-indiscrete-pairs, indiscrete-pair-closed-extension,
            indiscrete-pair-open-extension, pseudocircle]
 - id: euclidean
   name: Euclidean spaces and manifolds
@@ -28,7 +28,7 @@
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, finite-block-partition, sum-finite-stars, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
-           cofinite-topology, cofinite-cube, cofinite-whiskers, cofinite-torus, punctured-cofinite-torus, uncountably-many-copies-of-cofinite-torus, cofinite-reals-times-plane, affine-hyperplanes, polynomial-shears, cocountable-topology, singular-toronto, toronto-rows, finite-rows, lower-toronto, double-pointed-cocountable, hart-modified-cocountable,
+           cofinite-topology, cofinite-cube, cofinite-whiskers, cofinite-torus, punctured-cofinite-torus, uncountably-many-copies-of-cofinite-torus, cofinite-reals-times-plane, affine-hyperplanes, polynomial-shears, cocountable-topology, singular-toronto, toronto-rows, finite-rows, lower-toronto, double-pointed-cocountable, hart-modified-cocountable, shared-cofinite-core, cocountable-three-levels,
            uniform-cone-cocountable-reals]
 - id: chains-and-extensions
   name: Finite chains and extensions
@@ -41,7 +41,7 @@
            fort-spaces, fort-two-to-c, fort-rows, fortissimo-spaces, two-cardinal-p-space, fortissimo-sierpinski, modified-fort, arens-fort-space, arens-fort-tree, branch-fan]
 - id: ordered
   name: Ordinals and ordered spaces
-  spaces: [countable-ordinal-spaces, countable-infinite-rank-ordinal, omega-one, isolated-end, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, closed-ordinal-c-plus,
+  spaces: [countable-ordinal-spaces, countable-infinite-rank-ordinal, omega-one, isolated-end, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, ordinal-sequence-fringe, closed-ordinal-c-plus,
            initial-ordinal-two-to-c, initial-ordinal-successor-two-to-c,
            lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
@@ -60,11 +60,11 @@
   spaces: [rudin-manifold, translation-rudin-manifold]
 - id: planks
   name: Planks
-  spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
+  spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, ordinal-height-filter, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
            deleted-dieudonne-plank, cohen-modified-plank, tychonoff-corkscrew, deleted-tychonoff-corkscrew, thomas-corkscrew, hewitt-condensed-corkscrew]
 - id: long-lines
   name: Long lines
-  spaces: [long-ray, open-long-ray, joined-long-rays, long-line, closed-long-ray, long-ray-interval-tip,
+  spaces: [long-ray, open-long-ray, joined-long-rays, long-line, closed-long-ray, long-ray-interval-tip, long-ray-with-open-tip,
            altered-long-ray, long-circle]
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
@@ -130,7 +130,7 @@
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
-  spaces: [kannan-rajagopalan-hart, kannan-labelled-line, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, rational-tree, homogeneous-star-extension, paired-plane, paired-plane-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
+  spaces: [kannan-rajagopalan-hart, kannan-labelled-line, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, rational-tree, homogeneous-star-extension, paired-plane, paired-plane-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, marked-partial-cube, binary-graph-tails, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
            vaughan-space, todorcevic-strong-s-space, ostaszewski-space, ostaszewski-bridges, todorcevic-corson-compact, todorcevic-tower-compactum, todorcevic-left, todorcevic-right, todorcevic-threshold, peng-wu-powers, ellentuck-topology, gao-space, mad-psi-space, psi-spaces, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, branch-vectors, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, kojman-shelah-dowker, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, souslin-tree-dowker, interval-souslin-tree, souslin-parity-sum, suslin-binary-layers, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space,
            cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences,

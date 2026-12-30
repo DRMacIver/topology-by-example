@@ -1,5 +1,5 @@
 ---
-name: Hereditary Lindelöfness from countable spread and closed countable sets
+name: Spaces of countable spread with closed countable sets are hereditarily Lindelöf
 kind: implication
 hypotheses: [countable-sets-closed, countable-spread]
 conclusion: hereditarily-lindelof
@@ -15,11 +15,11 @@ A space of [countable spread](../properties/countable-spread.md) in which
 ## Proof
 
 Suppose a subspace $Y$ has a cover by relatively open sets with no
-countable subcover. For each $α<ω_1$, choose a point $x_α$ of $Y$
-outside the previously chosen sets, then a cover member $U_α$ containing
-$x_α$. This is possible since only countably many sets have been chosen.
+countable subcover. For each $\alpha<\omega_1$, choose a point $x_\alpha$ of $Y$
+outside the previously chosen sets, then a cover member $U_\alpha$ containing
+$x_\alpha$. This is possible since only countably many sets have been chosen.
 
-In the subspace of selected points, $U_α$ misses all points chosen
-after $x_α$. The points chosen before $x_α$ form a countable closed set,
-so removing them leaves a neighbourhood isolating $x_α$. This gives
+In the subspace of selected points, $U_\alpha$ misses all points chosen
+after $x_\alpha$. The points chosen before $x_\alpha$ form a countable closed set,
+so removing them leaves a neighbourhood isolating $x_\alpha$. This gives
 an uncountable discrete subspace, contradicting countable spread. $\blacksquare$

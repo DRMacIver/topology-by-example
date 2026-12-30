@@ -9,8 +9,7 @@ of closed sets. If it omits $\infty$, each closed piece is compact in the
 long ray and hence bounded. Countably many bounds have an [upper
 bound](../long-ray/results/countable-sets-bounded.md) in that ray, so the set misses a nonempty open tail.
 
-Let $q$ fix $L$ and send $t$ to $\infty$. This projection is
-continuous. Every continuous real function takes the same value
+Let $q\colon X\to L$ be the [projection](index.md) sending $t$ to $\infty$. Every continuous real function takes the same value
 at $t$ as at $\infty$, since every neighbourhood of $\infty$
 contains $t$. Thus a cozero set $U$ is exactly $q^{-1}(U\cap L)$.
 

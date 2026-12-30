@@ -1,5 +1,5 @@
 ---
-name: Coherence from countable compact subsets and unique sequential limits
+name: Unique sequential limits and countable compact subsets imply coherence
 kind: implication
 hypotheses: [compact-sets-countable, unique-sequential-limits]
 conclusion: coherent

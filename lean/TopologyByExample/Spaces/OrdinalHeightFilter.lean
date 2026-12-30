@@ -82,6 +82,7 @@ private theorem old_open : IsOpenMap old := by
   intro U hU
   exact ⟨by rwa [preimage_image_eq _ old_injective], by simp⟩
 
+/-- The basic neighbourhood of the tip given by a strip. -/
 private def basic (b : OmegaOne) (f : ℝ → ℕ) : Set Space :=
   insert tip (old '' strip b f)
 

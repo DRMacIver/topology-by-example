@@ -115,6 +115,7 @@ private theorem isolated_not_cozero : ¬IsCozero isolated := by
   obtain ⟨b, hb, hne⟩ := accPt_iff_nhds.mp hp {a} (hs.mem_nhds rfl)
   exact hne hb.1
 
+/-- The union of the levels indexed by natural numbers. -/
 private def levels : Set Space := {x | x.val.2 ∈ range (OnePoint.some : ℕ → OnePoint ℕ)}
 
 private theorem levels_cozero : IsCozero levels := by

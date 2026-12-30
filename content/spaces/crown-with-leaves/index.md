@@ -14,8 +14,8 @@ forms:
 ## Definition
 
 Start with the [four-point crown](../four-point-crown/index.md),
-with roots $r_0,r_1$ and hubs $h_0,h_1$. Adjoin a leaf $\ell_i$
-above each root $r_i$. A subset of these six points is open exactly
+writing $r_0,r_1$ for its minimal points, the *roots*, and $h_0,h_1$ for its
+maximal points, the *hubs*. Adjoin a *leaf* $\ell_i$ above each root $r_i$. A subset of these six points is open exactly
 when, for each $i\in\{0,1\}$, including $r_i$ forces it to include
 $h_0,h_1$ and $\ell_i$.
 

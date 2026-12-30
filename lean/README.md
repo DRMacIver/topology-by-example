@@ -908,6 +908,15 @@ For definitions, examples and queries see the [guide to the properties](../notes
   modulo a compact cover. `BasisMultiplicityCompact` and `BasisMultiplicityCharacter`
   handle compacta in spaces with point-countable bases. `StarCoverMultiplicity`
   and `Cardinals/StarMultiplicity` recover subcovers from star selections.
+* `Theorems/CountableCompactIntersections` and `CountableCompactImages` treat
+  spaces whose compact subsets are countable. Unique sequential limits then
+  give coherence and well-filteredness, and compact generation gives
+  sequentiality.
+* `Theorems/CountableSpreadDeletions` derives the hereditary Lindelöf property
+  from countable spread when countable sets are closed.
+  `CountingContinuousMaps` embeds the open sets of a space into its continuous
+  maps to a space that is not T₁, and shows that σ-relatively compact spaces with
+  closed countable sets are countable.
 
 #### Extensions and refinements
 
@@ -937,6 +946,11 @@ For definitions, examples and queries see the [guide to the properties](../notes
   into a Dowker space of countable π-character and supplies a concrete example.
 * `Operators/ClosedExtensionSingletons` separates the dense open image of a point
   from a nowhere dense closed image in the same space.
+* `Spaces/OrdinalSequenceFringe` attaches convergent sequences at the limit
+  ordinals below ω₁, giving a countably compact, locally countable Hausdorff
+  space that is not cozero complemented. `Spaces/LongRayWithOpenTip` adds an
+  open point to the closed long ray, giving a connected cozero complemented
+  space that is not basically disconnected.
 
 #### Open sets and star covers
 
@@ -967,6 +981,13 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Cardinals` compare pointwise and local bounds on layers of a basis.
 * `Cardinals/BooleanAntichains` bounds the size of an infinite complete Boolean algebra.
   `Cardinals/TwoPowerBounds` applies it to the regular open sets.
+* `Spaces/SharedCofiniteCore` and `CocountableThreeLevels` combine finite or
+  countable point stars with a closed discrete set of size continuum.
+  `Spaces/MarkedPartialCube` and `BinaryGraphTails` are first countable
+  semi-Hausdorff spaces with more than continuum many points, one with the
+  countable chain condition and one with a dense set of size continuum.
+  `Spaces/OrdinalHeightFilter` is an ω-bounded Hausdorff space of size
+  continuum whose weight is larger.
 
 ### Cross topologies
 
@@ -5237,6 +5258,14 @@ vary separability and tightness while remaining contractible.
 - `Theorems/HomeomorphismGroupSums.lean`: a preconnected summand lacking a clopen-hereditary
   property of the other summand is invariant under every homeomorphism of the sum, so the group
   splits; `Theorems/HomeomorphismGroupSums/Records.lean` states the resulting transfers.
+- `Theorems/PairOrbitActions.lean`: homeomorphisms commute when every orbit has at most two points.
+  `Spaces/CrownWithLeaves.lean` and `Spaces/IsolatedAndIndiscretePairs.lean` apply this to spaces
+  with six and four points, and `Spaces/PairOrbitCardinals.lean` computes their cardinal functions.
+- `Theorems/DoubledLineReflections.lean` exchanges any two points of the everywhere doubled line.
+  `Theorems/OrderedOpenOrbits.lean` shows that compact GO-spaces with open orbits are totally
+  disconnected. `Theorems/HalfSpaceMotions.lean` moves a point of a Euclidean chart inside any
+  neighbourhood, so a nondiscrete Hausdorff space with half-space charts has noncommuting
+  homeomorphisms, and with three points it has nontrivial point stabilizers.
 - `Operators/CofinitePointTests.lean` and `Operators/CofinitePointDimension.lean`
   treat k₃, the Rothberger game and covering dimension in cofinite-point extensions.
   `Theorems/CofinitePointHomology.lean` detects nonzero first homology using an

@@ -22,6 +22,7 @@ public noncomputable section
 
 namespace TopologyByExample.EverywhereDoubledLine
 
+/-- Send the real coordinate `t` to `a - t` and keep the sheet. -/
 private def reflect (a : ℝ) (x : EverywhereDoubledLine) := pt (a - coord x) (toProd x).2
 
 private theorem continuous_reflect (a : ℝ) : Continuous (reflect a) := by
@@ -38,6 +39,7 @@ private theorem continuous_reflect (a : ℝ) : Continuous (reflect a) := by
   rw [chart_of_ne h', chart_of_ne h]
   rfl
 
+/-- The reflection as a homeomorphism, equal to its own inverse. -/
 private def reflection (a : ℝ) : EverywhereDoubledLine ≃ₜ EverywhereDoubledLine :=
   let hi : Function.Involutive (reflect a) := fun x ↦ by
     change pt (a - (a - coord x)) (toProd x).2 = x
