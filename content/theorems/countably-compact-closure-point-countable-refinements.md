@@ -5,7 +5,7 @@ concerns: {properties: [regular, meta-lindelof, submetacompact, countably-compac
 status: lean
 lean: TopologyByExample.StronglyKCCriteria.compact_closure_of_stages
 references:
-  - {source: wicke-worrell-1976-point-countability, note: "Related theorem: countably compact T₁ weakly δθ-refinable spaces are compact."}
+  - {source: wicke-worrell-1976-point-countability, locator: "pp. 427–431", note: "Related theorem: countably compact T₁ weakly δθ-refinable spaces are compact."}
 ---
 ## Statement
 
