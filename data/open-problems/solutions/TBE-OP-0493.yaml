@@ -1,0 +1,13 @@
+problem_id: TBE-OP-0493
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0493.proved0493
+points: 180
+notes: >-
+  A lifting argument matches two circle maps approximately by a self-homeomorphism of the
+  pseudo-circle. Extending a logarithm makes one map constant outside the prescribed open set,
+  giving invertibility.
