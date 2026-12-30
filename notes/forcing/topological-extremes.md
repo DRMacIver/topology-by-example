@@ -2,6 +2,9 @@
 
 30 December 2026
 
+The [retrospective](retrospective.md) tells how we came to these sixteen questions and
+what we learnt from trying to settle many more.
+
 Give me a compact Hausdorff space with at most continuum many points. I would
 like to be able to extract a convergent subsequence from any sequence in it.
 If I were looking for counterexamples, I would like this to go wrong even
