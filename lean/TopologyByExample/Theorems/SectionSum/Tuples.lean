@@ -62,6 +62,16 @@ theorem interpolate (hp : (p : Filter ℕ) ≤ cofinite) {ι : Type} [Finite ι]
     rw [Homeomorph.trans_apply, he _ hj]
     exact hg' _ (fun h ↦ h (mem_image_of_mem _ hj))
 
+/-- Homeomorphisms match finite tuples of distinct points, and those supported in an open set
+act transitively on it. -/
+theorem transitive (hp : (p : Filter ℕ) ≤ cofinite) :
+    (∀ (n : ℕ) (x y : Fin n → Space p a), Function.Injective x → Function.Injective y →
+      ∃ e : Space p a ≃ₜ Space p a, ∀ i, e (x i) = y i) ∧
+    ∀ W : Set (Space p a), IsOpen W → ∀ x ∈ W, ∀ y ∈ W,
+      ∃ e : Space p a ≃ₜ Space p a, e x = y ∧ ∀ z, z ∉ W → e z = z :=
+  ⟨fun _ _ _ hx hy ↦ interpolate hp hx hy,
+    fun _ hW _ hx _ hy ↦ move hp (open_iff.mp hW).1 hx hy⟩
+
 theorem strongly_two (hp : (p : Filter ℕ) ≤ cofinite) :
     StronglyTwoHomogeneousSpace (Space p a) := by
   refine ⟨fun r s t u hrs htu ↦ ?_⟩

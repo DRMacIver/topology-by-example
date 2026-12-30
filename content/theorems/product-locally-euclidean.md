@@ -1,5 +1,5 @@
 ---
-name: Products preserve local Euclidean charts
+name: 'Products of two locally Euclidean spaces are locally Euclidean'
 kind: transfer
 operator: product
 clauses:
@@ -10,8 +10,9 @@ lean_proof: TopologyByExample.BoundaryGerms.prod_variable (b := false)
 ---
 ## Statement
 
-The product of two [locally Euclidean](../properties/locally-euclidean.md)
-spaces is locally Euclidean, allowing dimensions to vary.
+The [product](../operators/product.md) of two
+[locally Euclidean](../properties/locally-euclidean.md) spaces is locally
+Euclidean. The dimensions of the charts may depend on the points.
 
 ## Proof
 

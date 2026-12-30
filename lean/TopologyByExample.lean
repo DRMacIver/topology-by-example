@@ -8506,6 +8506,7 @@ public import TopologyByExample.Theorems.ErdosFamilyDimension
 public import TopologyByExample.Theorems.ErdosInfinityBranches
 public import TopologyByExample.Theorems.ErdosInfinityFixed
 public import TopologyByExample.Theorems.EuclideanCharts
+public import TopologyByExample.Theorems.BoundaryGerms.Corners
 public import TopologyByExample.Theorems.EuclideanRecognition
 public import TopologyByExample.Theorems.EuclideanRecognitionBaire
 public import TopologyByExample.Theorems.EuclideanRecognitionCover
@@ -9975,6 +9976,9 @@ public import TopologyByExample.Theorems.SectionCompactTests
 public import TopologyByExample.Theorems.SectionGames
 public import TopologyByExample.Theorems.SectionSum.Closed
 public import TopologyByExample.Theorems.SectionSum.Fixed
+public import TopologyByExample.Theorems.SectionSum.Marks
+public import TopologyByExample.Theorems.SectionSum.Networks
+public import TopologyByExample.Theorems.SectionSum.Tuples
 public import TopologyByExample.Theorems.CountablyCompactJones
 public import TopologyByExample.Theorems.JonesGraphOrders
 public import TopologyByExample.Theorems.DenseGraphNormal

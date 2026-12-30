@@ -68,6 +68,11 @@ theorem nowhere (hp : (p : Filter ℕ) ≤ cofinite) : NowhereLocallyCompactSpac
     ((open_iff.mp (isOpen_interior (s := A))).2 ⟨x, hx⟩))
   exact h₁ ⟨mark p a n, interior_subset h₂, rfl⟩
 
+/-- A marked sum of compact rows is hemicompact, but its compact sets have empty interior. -/
+theorem compact_rows (hp : (p : Filter ℕ) ≤ cofinite) [CompactSpace K] :
+    CompactTests.Hemicompact (Space p a) ∧ NowhereLocallyCompactSpace (Space p a) :=
+  ⟨hemicompact, nowhere hp⟩
+
 theorem not_cdh [T2Space K] [SecondCountableTopology K] [∀ x : K, NeBot (𝓝[≠] x)] :
     ¬CountableDenseHomogeneousSpace (Space p a) := by
   intro h

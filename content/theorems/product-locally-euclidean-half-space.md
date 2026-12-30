@@ -1,5 +1,5 @@
 ---
-name: Products preserve local Euclidean half-space charts
+name: 'Products of two spaces with Euclidean half-space charts have Euclidean half-space charts'
 kind: transfer
 operator: product
 clauses:
@@ -10,9 +10,10 @@ lean_proof: TopologyByExample.BoundaryGerms.prod_variable (b := true)
 ---
 ## Statement
 
-The product of two spaces [locally modelled on Euclidean
-half-spaces](../properties/locally-euclidean-half-space.md)
-is locally modelled on Euclidean half-spaces.
+If $X$ and $Y$ are both
+[locally Euclidean half-spaces](../properties/locally-euclidean-half-space.md),
+then so is their [product](../operators/product.md). The dimensions of the
+charts may depend on the points.
 
 ## Proof
 

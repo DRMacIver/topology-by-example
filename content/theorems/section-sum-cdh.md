@@ -1,5 +1,5 @@
 ---
-name: An obstruction to moving countable dense sets in a marked sum
+name: 'Marked sums of second countable Hausdorff spaces without isolated points are not countable dense homogeneous'
 kind: general
 concerns: {properties: [countable-dense-homogeneous, separable, fixed-point-property]}
 status: lean
@@ -7,9 +7,12 @@ lean: TopologyByExample.SectionSum.not_cdh
 ---
 ## Statement
 
-If $K$ is second countable, Hausdorff and has no isolated points, then
-[the marked sum](section-sum-density.md) $X(p,a)$ for a free ultrafilter
-$p$ is not [countable dense homogeneous](../properties/countable-dense-homogeneous.md).
+Let $K$ be a [second countable](../properties/second-countable.md)
+[Hausdorff](../properties/t2.md) space without
+[isolated points](../properties/has-isolated-point.md), and let $p$ be an
+[ultrafilter](../glossary/filter-and-ultrafilter.md) on $\mathbb N$. Then no
+[marked sum](section-sum-density.md) $X(p,a)$ of copies of $K$ is
+[countable dense homogeneous](../properties/countable-dense-homogeneous.md).
 
 ## Proof
 
@@ -18,6 +21,8 @@ ordinary sum since in each row just one point was removed. The ordinary
 sum is second countable, so this complement contains a countable set
 dense in the ordinary topology, hence dense in the coarsening.
 
-The [argument about fixed marks](section-sum-fixed.md) only needs the
-Hausdorff assumption on the rows. Any homeomorphism fixes the marks on a member of the ultrafilter,
-so it cannot carry the marks onto the second set. $\blacksquare$
+The [argument about fixed marks](section-sum-fixed.md) uses only that the
+rows are Hausdorff. It needs neither that $p$ is free nor that the ordinary
+sum is compactly generated. So any homeomorphism of $X(p,a)$ fixes the marks
+of a set of rows belonging to $p$, and cannot carry the set of marks onto the
+second set, which contains no mark. $\blacksquare$

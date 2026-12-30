@@ -1611,6 +1611,11 @@ an ultrafilter set of rows.
   treats density, KC squares, strongly KC and punctiform spaces.
 * `Images` shows that nonconstant continuous maps between marked sums detect
   the Rudin–Keisler order, and `Fixed` describes the continuous self-maps.
+* `Marks` shows that the marks form a dense retract, and treats the fixed-point
+  property, hemicompactness and countable dense homogeneity. `Networks` passes
+  countable k-networks to compact-covering images.
+* `Symmetry` lifts homeomorphisms of the sum that move finitely many rows, and
+  `Tuples` uses them to match finite tuples of distinct points.
 * `Theorems.UltrafilterMotion` finds a member of an ultrafilter that a map
   without fixed points moves off itself. `Theorems.UltrafilterStationary`
   deduces that a map preserving an ultrafilter is the identity on a member.
@@ -5386,6 +5391,9 @@ vary separability and tightness while remaining contractible.
   disconnected. `Theorems/HalfSpaceMotions.lean` moves a point of a Euclidean chart inside any
   neighbourhood, so a nondiscrete Hausdorff space with half-space charts has noncommuting
   homeomorphisms, and with three points it has nontrivial point stabilizers.
+- `Theorems/BoundaryGerms/Corners.lean` multiplies Euclidean charts, with or without
+  boundary. It straightens a corner by a homeomorphism from the closed quadrant to the
+  closed half-plane.
 - `Operators/CofinitePointTests.lean` and `Operators/CofinitePointDimension.lean`
   treat k₃, the Rothberger game and covering dimension in cofinite-point extensions.
   `Theorems/CofinitePointHomology.lean` detects nonzero first homology using an
