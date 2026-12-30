@@ -49,6 +49,13 @@ theorem countable_dimensional : CountableDimensionalSpace X := by
   · exact h₁
   exact h₂
 
+/-- The space is a union of two zero-dimensional pieces, and in particular
+countable-dimensional. -/
+theorem two_pieces :
+    (∃ S : Set X, ZeroDimensionalSpace S ∧ ZeroDimensionalSpace (Sᶜ : Set X)) ∧
+      CountableDimensionalSpace X :=
+  ⟨h.split, h.countable_dimensional⟩
+
 variable [HereditarilyLindelofSpace X]
 
 /-- In the hereditarily Lindelöf case the two pieces give a bound on

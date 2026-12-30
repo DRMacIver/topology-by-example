@@ -1,17 +1,17 @@
 ---
-name: Homeomorphisms on high cones
+name: Homeomorphisms act on the colours of high cones by homeomorphisms
 status: lean
 lean: TopologyByExample.ProjectiveTree.Data.homeomorphism_factors
 order: 100
 ---
 ## Statement
 
-For any homeomorphism $h$ there is a level such that on
-each cone based at or above it, $q\circ h=F\circ q$ for
-a homeomorphism $F$ of the interval, possibly depending
-on the cone.
+For any homeomorphism $e$ of the space onto itself there is
+$\beta<\omega_1$ such that on the cone at each node of length at least
+$\beta$, $q\circ e=F\circ q$ for a homeomorphism $F$ of $[0,1]$ onto
+itself, possibly depending on the cone.
 
 ## Proof
 
 This is [recovery of colours](../../../theorems/souslin-marker-recover-colours.md)
-for the connected, second-countable colour space $[0,1]$. $\blacksquare$
+for the connected, second-countable $T_0$ colour space $[0,1]$. $\blacksquare$

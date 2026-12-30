@@ -91,6 +91,13 @@ theorem recover_colours (e : D.Space ≃ₜ E.Space) : Nonempty (Y ≃ₜ Z) := 
   obtain ⟨F,-⟩ := hb s hs.ge
   exact ⟨F⟩
 
+/-- A homeomorphism acts on the colours of each sufficiently high cone by
+a homeomorphism, so the two colour spaces are homeomorphic. -/
+theorem homeomorphism_colours (e : D.Space ≃ₜ E.Space) :
+    (∃ b, ∀ s, b ≤ D.tree.height s → ∃ F : Y ≃ₜ Z,
+      ∀ x, D.tree.Prefix s x → E.colour (e x) = F (D.colour x)) ∧ Nonempty (Y ≃ₜ Z) :=
+  ⟨homeomorphism_factors e, recover_colours e⟩
+
 end Data
 
 end TopologyByExample.ProjectiveTree

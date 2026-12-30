@@ -62,3 +62,6 @@ Clopen sets [separate its points](totally-separated.md), yet they
 [do not form a base](zero-dimensional.md). Moreover the fibres of $q$
 over $0$ and $1$ are [disjoint zero sets with no clopen
 separator](results/endpoint-fibres.md).
+The covering dimension is [exactly one](results/dimension.md), and every
+homeomorphism of the space [preserves the union of these two
+fibres](results/endpoint-invariance.md).
