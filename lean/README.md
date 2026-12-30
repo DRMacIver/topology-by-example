@@ -4752,6 +4752,13 @@ that compact subspaces of a locally Hausdorff Rothberger space are scattered.
 `Theorems/GroupableTupleSelections.lean` uses clopen partitions and groupable
 ω-subcovers to obtain Rothberger selections for finite tuples.
 
+`Theorems/TwoMarkovGrid/` rules out winning 2-Markov Menger strategies.
+`GridCovers`, `GridChoice` and `GridGame` defeat such a strategy on an
+uncountable grid of points with locally finite thinnings. `GridProducts`
+applies this to products of uncountable weak P-spaces. `GridPSpace` and
+`GridRank` show that a Hausdorff 2-Markov Menger P-space is submaximal
+with empty second Cantor–Bendixson derivative.
+
 `Theorems/OmegaLindelofPowers.lean` proves that a space is ω-Lindelöf exactly
 when every finite power is Lindelöf. `Theorems/CpTightness.lean` applies this
 criterion to countable tightness of spaces of continuous functions with

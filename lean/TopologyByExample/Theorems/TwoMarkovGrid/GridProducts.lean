@@ -72,4 +72,5 @@ theorem countable_of_two_targets [CountableSetsClosed X] {k : Kind} (hk : k ≠ 
     ⟨fun b ↦ if b then y else x,rfl⟩
   exact not_two_of_product ((continuous_apply _).prodMk (continuous_apply _)) hs
     (h.finite_power hk).points
+
 end TopologyByExample.CoverGames

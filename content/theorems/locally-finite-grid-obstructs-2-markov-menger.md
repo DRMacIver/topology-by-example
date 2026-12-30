@@ -1,5 +1,5 @@
 ---
-name: Locally finite thinnings obstruct a 2-Markov Menger strategy
+name: An uncountable grid with locally finite thinnings rules out a 2-Markov Menger strategy
 kind: general
 concerns: {properties: [2-markov-menger, strategically-menger]}
 status: lean
@@ -8,7 +8,9 @@ lean: TopologyByExample.CoverGames.ThinGrid.not_two_markov
 ## Statement
 
 Suppose a space $X$ contains points $x_{ij}$ indexed by two uncountable
-sets $I,J$. Write $R_i=\{x_{ij}:j\in J\}$. Assume that
+sets $I,J$. Write $R_i=\{x_{ij}:j\in J\}$. An indexed family of sets is
+*locally finite* if every point of $X$ has a neighbourhood meeting the
+sets with only finitely many indices. Assume that
 
 * every infinite subfamily of the indexed rows $R_i$ has an infinite
   locally finite subfamily, and
@@ -20,8 +22,7 @@ Then $X$ is not [2-Markov Menger](../properties/2-markov-menger.md).
 ## Proof
 
 Suppose the second player has such a strategy. Write $F_n(C,D)$ for the
-union of its finite response in inning $n$ to current cover $D$ and
-preceding cover $C$. In inning zero the preceding cover has no effect.
+union of its finite response in inning $n$ to the current cover $D$ and the preceding cover $C$. In inning zero the preceding cover has no effect.
 
 Fix $k$. Call a row $i$ **available** if there is a cover $A$ with the
 following property. For every cover $C$ and infinite $D\subseteq J$
@@ -44,9 +45,10 @@ it for each of those rows. The finite response to $(B,A)$ misses some
 chosen row $i$. The finite response to $(C_i,B)$ misses one of its
 selected points, contradicting the witnesses.
 
-Choose $i$ available for every $k$ and corresponding covers $A_k$.
+Since $I$ is uncountable, some $i$ is available for every $k$. Choose
+corresponding covers $A_k$.
 Put $A_{-1}=A_0$. For each $k$ let $C=A_{k-1}$. The definition with
 arbitrary infinite $D$ says that only finitely many $j$ fail the two
-displayed requirements for every $B$. Take a single $j$ outside all
-these finite exceptional sets, and choose the corresponding $B_k$.
+displayed requirements for every $B$. Since $J$ is uncountable, there is a single $j$ outside all these
+finite exceptional sets. Take such a $j$, and choose the corresponding $B_k$.
 The play $B_0,A_0,B_1,A_1,\ldots$ misses $x_{ij}$ throughout. $\blacksquare$

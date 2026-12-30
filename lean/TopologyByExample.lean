@@ -8324,6 +8324,8 @@ public import TopologyByExample.Theorems.StrategicHemicompact
 public import TopologyByExample.Theorems.RothbergerArcs
 public import TopologyByExample.Theorems.DiagonalStrategies
 public import TopologyByExample.Theorems.SubparacompactPaths
+public import TopologyByExample.Theorems.TwoMarkovGrid.GridProducts
+public import TopologyByExample.Theorems.TwoMarkovGrid.GridRank
 public import TopologyByExample.Theorems.TwoPoleAsphericity
 public import TopologyByExample.Theorems.TwoSingletons
 public import TopologyByExample.Theorems.TychonoffCubeSymmetries

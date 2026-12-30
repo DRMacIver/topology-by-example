@@ -1,5 +1,5 @@
 ---
-name: Disjoint uncountable closed sets in 2-Markov Menger P-spaces
+name: A T₁ 2-Markov Menger P-space has only countably many pairwise disjoint uncountable closed sets
 kind: general
 concerns: {properties: [p-space, 2-markov-menger, t1]}
 status: lean
@@ -8,7 +8,7 @@ lean: TopologyByExample.PSpace.countable_large_closed
 ## Statement
 
 Every pairwise disjoint family of uncountable closed sets in a
-$T_1$ [2-Markov Menger](../properties/2-markov-menger.md)
+[$T_1$](../properties/t1.md) [2-Markov Menger](../properties/2-markov-menger.md)
 [P-space](../properties/p-space.md) is countable.
 
 ## Proof

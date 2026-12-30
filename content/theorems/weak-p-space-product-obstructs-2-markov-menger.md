@@ -22,3 +22,6 @@ the preimage under that coordinate map of the complement of
 $A\setminus\{i\}$ is an open neighbourhood meeting at most one
 selected row. Use the second coordinate in the same way to thin
 any infinite set of points on a fixed row. $\blacksquare$
+
+The [square of the fortissimo space](../spaces/fortissimo-square/2-markov-menger.md)
+of cardinality $\aleph_1$ is an example.

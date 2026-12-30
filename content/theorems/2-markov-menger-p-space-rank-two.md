@@ -7,10 +7,9 @@ lean: TopologyByExample.PSpace.second_derivative_empty
 ---
 ## Statement
 
-A Hausdorff [2-Markov Menger](../properties/2-markov-menger.md)
-[P-space](../properties/p-space.md) has
-[Cantor–Bendixson rank](../properties/finite-cantor-bendixson-rank.md)
-at most two.
+A [Hausdorff](../properties/t2.md) [2-Markov Menger](../properties/2-markov-menger.md)
+[P-space](../properties/p-space.md) has empty second [Cantor–Bendixson derivative](../glossary/cantor-bendixson-derivative.md),
+so its Cantor–Bendixson rank is at most two.
 
 ## Proof
 

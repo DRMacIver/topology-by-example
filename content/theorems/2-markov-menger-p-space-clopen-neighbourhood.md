@@ -1,5 +1,5 @@
 ---
-name: Clopen neighbourhoods in 2-Markov Menger P-spaces
+name: Points of a Hausdorff 2-Markov Menger P-space have clopen neighbourhoods with no other non-isolated point
 kind: general
 concerns: {properties: [p-space, 2-markov-menger, t2, has-isolated-point]}
 status: lean
@@ -7,7 +7,7 @@ lean: TopologyByExample.PSpace.clopen_isolation
 ---
 ## Statement
 
-In a Hausdorff [2-Markov Menger](../properties/2-markov-menger.md)
+In a [Hausdorff](../properties/t2.md) [2-Markov Menger](../properties/2-markov-menger.md)
 [P-space](../properties/p-space.md), every point $x$ has a clopen
 neighbourhood whose other points are isolated in the whole space.
 
@@ -26,4 +26,4 @@ the maximal family is countable, so the complement $U$ of its union
 is clopen. Each $y\in U\setminus\{x\}$ has a clopen neighbourhood
 inside $U\setminus\{x\}$. Maximality forces this neighbourhood to
 be countable. Removing all points other than $y$ leaves an open
-singleton since countable sets in a $T_1$ P-space are closed. $\blacksquare$
+singleton since [countable sets in a $T_1$ P-space are closed](t1-p-space-implies-countable-sets-closed.md). $\blacksquare$
