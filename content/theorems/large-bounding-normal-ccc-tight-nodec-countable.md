@@ -1,5 +1,5 @@
 ---
-name: 'Countability of normal countably tight T₀ nodec spaces with the countable chain condition'
+name: 'If $\mathfrak b>\aleph_1$ and $2^{\aleph_1}>\mathfrak c$, countably tight normal T₀ nodec spaces with the countable chain condition are countable'
 kind: implication
 hypotheses: [normal, countable-tightness, t0, nodec, countable-chain-condition]
 conclusion: countable
@@ -9,9 +9,12 @@ lean: TopologyByExample.NodecDensity.ccc_countable
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$ and $2^{\aleph_1}>\mathfrak c$.
-Every countably tight normal $T_0$ nodec space with the countable
-chain condition is countable.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md)
+and [$2^{\aleph_1}>\mathfrak c$](../axioms/continuum-power-aleph-one.md).
+Every [normal](../properties/normal.md) [$T_0$](../properties/t0.md) [nodec](../properties/nodec.md)
+space of [countable tightness](../properties/countable-tightness.md)
+satisfying the [countable chain condition](../properties/countable-chain-condition.md)
+is [countable](../properties/countable.md).
 
 ## Proof
 

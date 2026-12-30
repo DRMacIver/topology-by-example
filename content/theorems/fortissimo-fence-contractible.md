@@ -1,5 +1,5 @@
 ---
-name: A contraction by moving the cut along a fence
+name: The fan of fences is contractible
 kind: general
 concerns: {properties: [contractible]}
 status: lean

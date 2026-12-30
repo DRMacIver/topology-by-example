@@ -1,5 +1,5 @@
 ---
-name: 'Selection and networks for separable nodec spaces below the bounding number'
+name: 'If $\mathfrak b>\aleph_1$, weakly separated separable nodec spaces of countable extent are σ-compact with countable networks and strong selection properties'
 kind: general
 concerns:
   properties: [separable, nodec, countable-extent, r1, pseudonormal, collectionwise-hausdorff, countable-network, sigma-compact, markov-rothberger, gamma-space]
@@ -10,7 +10,9 @@ lean: TopologyByExample.NodecDensity.profile
 ## Statement
 
 Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
-Let $X$ be separable and nodec with countable extent. If $X$ is
+Let $X$ be a [separable](../properties/separable.md)
+[nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md). If $X$ is
 [$R_1$](../properties/r1.md),
 [pseudonormal](../properties/pseudonormal.md) or
 [collectionwise Hausdorff](../properties/collectionwise-hausdorff.md),

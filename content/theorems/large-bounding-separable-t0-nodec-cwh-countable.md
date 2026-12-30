@@ -1,5 +1,5 @@
 ---
-name: 'Separable collectionwise Hausdorff T₀ nodec spaces are countable when the bounding number is large'
+name: 'If $\mathfrak b>\aleph_1$, separable collectionwise Hausdorff T₀ nodec spaces are countable'
 kind: implication
 hypotheses: [separable, collectionwise-hausdorff, t0, nodec]
 conclusion: countable
@@ -9,8 +9,10 @@ lean: TopologyByExample.NodecDensity.cwh_countable
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$. Every separable collectionwise
-Hausdorff $T_0$ nodec space is countable.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every [separable](../properties/separable.md)
+[collectionwise Hausdorff](../properties/collectionwise-hausdorff.md)
+[$T_0$](../properties/t0.md) [nodec](../properties/nodec.md) space is [countable](../properties/countable.md).
 
 ## Proof
 

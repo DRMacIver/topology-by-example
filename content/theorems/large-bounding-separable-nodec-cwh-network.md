@@ -1,5 +1,5 @@
 ---
-name: 'A countable network in separable collectionwise Hausdorff nodec spaces'
+name: 'If $\mathfrak b>\aleph_1$, separable collectionwise Hausdorff nodec spaces have countable networks'
 kind: implication
 hypotheses: [separable, collectionwise-hausdorff, nodec]
 conclusion: countable-network
@@ -9,8 +9,10 @@ lean: TopologyByExample.NodecDensity.cwh_network
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$. Every separable collectionwise
-Hausdorff nodec space has a countable network.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every [separable](../properties/separable.md)
+[collectionwise Hausdorff](../properties/collectionwise-hausdorff.md)
+[nodec](../properties/nodec.md) space has a [countable network](../properties/countable-network.md).
 
 ## Proof
 

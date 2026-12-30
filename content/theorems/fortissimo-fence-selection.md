@@ -1,5 +1,5 @@
 ---
-name: A winning Rothberger strategy on the fan of fences
+name: The second player has a winning strategy in the Rothberger game on the fan of fences
 kind: general
 concerns: {properties: [strategically-rothberger]}
 status: lean

@@ -1,5 +1,5 @@
 ---
-name: Locally finite tail refinements in a fan of fences
+name: The fan of fences is paracompact
 kind: general
 concerns: {properties: [paracompact, compact]}
 status: lean

@@ -1,5 +1,5 @@
 ---
-name: 'The Markov Rothberger property for separable collectionwise Hausdorff nodec spaces'
+name: 'If $\mathfrak b>\aleph_1$, separable collectionwise Hausdorff nodec spaces are Markov Rothberger'
 kind: implication
 hypotheses: [separable, collectionwise-hausdorff, nodec]
 conclusion: markov-rothberger
@@ -9,8 +9,10 @@ lean: TopologyByExample.NodecDensity.cwh_markov
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$. Every separable collectionwise
-Hausdorff nodec space is Markov Rothberger.
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every [separable](../properties/separable.md)
+[collectionwise Hausdorff](../properties/collectionwise-hausdorff.md)
+[nodec](../properties/nodec.md) space is [Markov Rothberger](../properties/markov-rothberger.md).
 
 ## Proof
 

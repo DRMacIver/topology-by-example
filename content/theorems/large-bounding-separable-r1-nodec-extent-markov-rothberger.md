@@ -1,5 +1,5 @@
 ---
-name: 'The Markov Rothberger property for separable R₁ nodec spaces of countable extent'
+name: 'If $\mathfrak b>\aleph_1$, separable R₁ nodec spaces of countable extent are Markov Rothberger'
 kind: implication
 hypotheses: [separable, r1, nodec, countable-extent]
 conclusion: markov-rothberger
@@ -9,9 +9,11 @@ lean: TopologyByExample.NodecDensity.markov
 ---
 ## Statement
 
-Assume $\mathfrak b>\aleph_1$. Every separable $R_1$ nodec space
-of countable extent is
-[Markov Rothberger](../properties/markov-rothberger.md).
+Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md).
+Every [separable](../properties/separable.md) [$R_1$](../properties/r1.md)
+[nodec](../properties/nodec.md) space of
+[countable extent](../properties/countable-extent.md)
+is [Markov Rothberger](../properties/markov-rothberger.md).
 
 ## Proof
 

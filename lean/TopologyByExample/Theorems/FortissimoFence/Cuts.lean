@@ -28,6 +28,7 @@ local notation "I" => Fortissimo A
 local notation "X" => Space A
 local notation "pivot" => (Fortissimo.point : I)
 
+/-- Take the minimum of the left ends and the minimum of the right ends. -/
 def meet (a b : D) : D := ⟨(min (L a) (L b), min (R a) (R b)),
   min_le_min a.property.1 b.property.1,
   by
@@ -41,8 +42,10 @@ theorem mz (a : D) : meet a z = z := Subtype.ext (Prod.ext (Nat.min_zero _) (Nat
 theorem mono {a b c d : D} (h : sub a b) (k : sub c d) : sub (meet a c) (meet b d) :=
   ⟨min_le_min h.1 k.1, min_le_min h.2 k.2⟩
 
+/-- Cut a level off at `a`, sending the endpoint to `a`. -/
 def truncate (a : D) (t : T) := t.elim a (meet a)
 
+/-- Cut every arm off at the level `a`. -/
 def cut (a : D) (x : X) : X := (x.1, some (truncate a x.2))
 
 theorem ccut (a : D) : Continuous (cut (A := A) a) := by

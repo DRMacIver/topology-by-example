@@ -30,6 +30,7 @@ local notation "I" => Fortissimo A
 local notation "X" => Space A
 local notation "pivot" => (Fortissimo.point : I)
 
+/-- The points of all arms at a fixed level. -/
 def level (t : T) (i : I) : X := (i, t)
 
 theorem horizontal (t : T) : Continuous (level (A := A) t) := by
@@ -51,6 +52,7 @@ theorem strategy : CoverGames.Wins .point .one .history X := by
     exact ⟨(i, n), rfl⟩
   exact (CoverGames.prod_countable (Y := ℕ) CoverGames.fortissimo inferInstance).point_image qc qs
 
+/-- The endpoint of an arm. -/
 def tip (i : I) : X := (i, none)
 
 theorem emb : IsClosedEmbedding (tip (A := A)) := by

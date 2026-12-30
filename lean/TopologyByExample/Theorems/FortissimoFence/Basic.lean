@@ -26,9 +26,13 @@ noncomputable section
 /-- Vertices and edges in the half-infinite path, represented by their endpoints. -/
 abbrev D := {d : ℕ × ℕ // d.1 ≤ d.2 ∧ d.2 ≤ d.1 + 1}
 
+/-- The left end of a vertex or edge. -/
 def L (d : D) := d.val.1
+
+/-- The right end of a vertex or edge. -/
 def R (d : D) := d.val.2
 
+/-- The initial vertex of the path. -/
 def z : D := ⟨(0, 0), le_rfl, Nat.zero_le _⟩
 
 /-- Incidence, ordered by inclusion. -/
@@ -39,6 +43,7 @@ theorem low (n : ℕ) : {d : D | R d ≤ n}.Finite := by
     (Subtype.val_injective (p := fun z : ℕ × ℕ ↦ z.1 ≤ z.2 ∧ z.2 ≤ z.1 + 1)).injOn).subset ?_
   exact fun d h ↦ ⟨d.property.1.trans h, h⟩
 
+/-- The levels of an arm, with `none` for the endpoint. -/
 abbrev T := Option D
 
 /-- One fence with an endpoint for each label, with all initial vertices

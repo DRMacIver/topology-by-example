@@ -4870,6 +4870,9 @@ public import TopologyByExample.Theorems.FiniteCellularity
 public import TopologyByExample.Theorems.FiniteCellularityCriteria
 public import TopologyByExample.Theorems.FiniteCellularityImages
 public import TopologyByExample.Theorems.FiniteCellularitySelections
+public import TopologyByExample.Theorems.FortissimoFence.Contraction
+public import TopologyByExample.Theorems.FortissimoFence.Paracompact
+public import TopologyByExample.Theorems.FortissimoFence.Selection
 public import TopologyByExample.Theorems.FortissimoRowsLocal
 public import TopologyByExample.Theorems.FrechetAlpha
 public import TopologyByExample.Theorems.FrechetCompact
@@ -4965,6 +4968,7 @@ public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.NodecCompactSets
 public import TopologyByExample.Theorems.NodecCoveringDimension
 public import TopologyByExample.Theorems.NodecCoverings
+public import TopologyByExample.Theorems.NodecDensity
 public import TopologyByExample.Theorems.NodecDensity.Classes
 public import TopologyByExample.Theorems.NodecDensity.Closed
 public import TopologyByExample.Theorems.NodecDensity.Hereditary

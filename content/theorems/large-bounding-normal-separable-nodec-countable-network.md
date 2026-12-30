@@ -1,7 +1,7 @@
 ---
-name: 'Countable networks in separable normal nodec spaces under two cardinal inequalities'
+name: 'If $\mathfrak b>\aleph_1$ and $2^{\aleph_1}>\mathfrak c$, separable normal nodec spaces have countable networks'
 kind: implication
-hypotheses: [separable, normal, nodec]
+hypotheses: [normal, separable, nodec]
 conclusion: countable-network
 axioms: [~bounding-number-aleph-one, ~continuum-power-aleph-one]
 status: lean
@@ -11,7 +11,8 @@ lean: TopologyByExample.NodecDensity.normal_network
 
 Assume [$\mathfrak b>\aleph_1$](../axioms/bounding-number-aleph-one.md)
 and [$2^{\aleph_1}>\mathfrak c$](../axioms/continuum-power-aleph-one.md).
-Every separable normal nodec space has a countable network.
+Every [separable](../properties/separable.md) [normal](../properties/normal.md)
+[nodec](../properties/nodec.md) space has a [countable network](../properties/countable-network.md).
 
 ## Proof
 

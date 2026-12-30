@@ -1,5 +1,5 @@
 ---
-name: K-analyticity of the fan of fences
+name: The fan of fences is K-analytic exactly when it has countably many labels
 kind: general
 concerns: {properties: [k-analytic, countable]}
 status: lean

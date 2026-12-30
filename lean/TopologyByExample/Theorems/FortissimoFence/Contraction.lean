@@ -33,8 +33,10 @@ local notation "pivot" => (Fortissimo.point : I)
 
 open scoped unitInterval
 
+/-- Reparametrize the times before one by the nonnegative reals. -/
 def speed (t : unitInterval) := (t : ℝ) / (1 - t)
 
+/-- The vertex or edge of the path containing the point `speed t`. -/
 def step (t : unitInterval) : D :=
   ⟨(⌊speed t⌋₊, ⌈speed t⌉₊), Nat.floor_le_ceil _, Nat.ceil_le_floor_add_one _⟩
 

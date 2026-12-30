@@ -766,7 +766,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
   k-networks when the homeomorphism orbits are open. `Tests`, `Bounding` and
   `Meagre` show that small sets of nonisolated points in separable Hausdorff
   spaces are meagre, where small means below the bounding number. `Extent` and
-  `Closed` apply this to separable nodec spaces of countable extent.
+  `Closed` apply this to separable nodec spaces of countable extent. `Selection`
+  deduces countable networks and selection properties, and the module
+  `Theorems/NodecDensity` itself treats normal spaces.
 * `Theorems/OrderGraphFundamental` computes the fundamental groupoids of
   height-one orders. `SubmaximalFiniteImage`, `SubmaximalAspherical` and
   `SubmaximalFree` use finite images to compute higher homotopy and
@@ -6231,6 +6233,10 @@ General results extracted from solutions of open problems:
   infinite cardinality, and `Fortissimo` finds a closed Fortissimo subspace.
   `Rows` fixes the ultrafilter for the catalogue examples, computes their
   cardinalities and treats dense isolated points and submaximality.
+- `Theorems/FortissimoFence/` joins fences with endpoints so that the endpoints
+  form a closed Fortissimo subspace. `Cuts` and `Contraction` contract the space by
+  truncating its arms, `Paracompact` refines covers and `Selection` treats the
+  Rothberger game and K-analyticity.
 - `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
   to control common roots. `CrossedExtensionCovers` lifts refinements
   using finitely many ancestors. `Operators/CrossedExtension` applies
