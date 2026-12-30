@@ -5053,6 +5053,14 @@ public import TopologyByExample.Spaces.BingPart01
 public import TopologyByExample.Spaces.BingPart02
 public import TopologyByExample.Spaces.BlockTrees
 public import TopologyByExample.Spaces.BoundedHedgehog
+public import TopologyByExample.Spaces.BranchHedgehog.Coordinates
+public import TopologyByExample.Spaces.BranchHedgehog.Cover
+public import TopologyByExample.Spaces.BranchHedgehog.Dilation
+public import TopologyByExample.Spaces.BranchHedgehog.Dispersion
+public import TopologyByExample.Spaces.BranchHedgehog.Failure
+public import TopologyByExample.Spaces.BranchHedgehog.Fixed
+public import TopologyByExample.Spaces.BranchHedgehog.Local
+public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BoundedPrefixes
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.BranchComplements
