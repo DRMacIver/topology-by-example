@@ -7,7 +7,7 @@ order: 60
 ## Statement
 
 Both the points of rational colour and those of irrational colour
-form ultraparacompact subspaces of the graph.
+form [ultraparacompact](../../../properties/ultraparacompact.md) subspaces of the graph.
 
 ## Proof
 

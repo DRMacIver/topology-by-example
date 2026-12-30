@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.ColourGraph.CompleteNormal
 public import TopologyByExample.Theorems.ColourGraph.Fibres
 public import TopologyByExample.Theorems.ColourGraph.Extension
 public import TopologyByExample.Theorems.CozeroComplements
@@ -49,6 +50,16 @@ theorem cozero_of_open [NormalSpace X] {U : Set X} (ho : IsOpen U) (hg : IsGδ U
   rw [hu]
   exact zero_fibre_pi f
 
+/-- A second-countable T₀ space embeds as a set in the binary sequences. -/
+private theorem binary_colours [SecondCountableTopology Y] [T0Space Y] :
+    Nonempty (Y ↪ (ℕ → Bool)) := by
+  have he : Cardinal.mk (ℕ → Bool) = Cardinal.continuum := by
+    rw [Cardinal.mk_arrow,Cardinal.mk_bool,Cardinal.mk_nat,Cardinal.lift_id,
+      Cardinal.lift_id,Cardinal.two_power_aleph0]
+  refine Cardinal.lift_mk_le'.mp ?_
+  rw [he,Cardinal.lift_continuum,Cardinal.lift_uzero]
+  exact cardinal_mk_le_continuum_of_secondCountable_t0
+
 namespace GraphMap
 
 variable {g : GraphMap X D Y} [T1Space D] [PSpace D] [MetrizableSpace Y] [Nonempty Y]
@@ -82,12 +93,16 @@ theorem Full.erase (h : g.Full) (hd : ClopenOnNowhereDense D)
   exact isClosed_diagonal.isGδ.preimage
     (g.continuous_value.prodMk (hf.continuous.comp g.continuous_base))
 
-variable [SecondCountableTopology Y] [BaireSpace D]
+variable [SecondCountableTopology Y]
 
 /-- Every open subset of the graph contains a cozero set dense in it. -/
-theorem Full.dense_cozero [NormalSpace X] (h : g.Full) (hd : ClopenOnNowhereDense D)
-    (c : Y ↪ (ℕ → Bool)) (hi : ¬ HasIsolatedPoint Y) {U : Set X} (ho : IsOpen U) :
+theorem Full.dense_cozero (h : g.Full) (hd : ClopenOnNowhereDense D)
+    (hi : ¬ HasIsolatedPoint Y) {U : Set X} (ho : IsOpen U) :
     ∃ V ⊆ U, IsCozero V ∧ U ⊆ closure V := by
+  have : BaireSpace D :=
+    NodecSpace.baire_of_almostP (fun _ he ↦ hd.closed he) AlmostPSpace.of_pSpace
+  have := g.completely_normal hd
+  obtain ⟨c⟩ := binary_colours (Y := Y)
   obtain ⟨s⟩ := g.side_exists (A := U) (B := Uᶜ)
     (by rw [ho.isClosed_compl.closure_eq]; exact disjoint_compl_right)
   have hn := (isClosed_compl_and_isNowhereDense_compl.mpr

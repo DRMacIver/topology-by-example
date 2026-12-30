@@ -7,17 +7,17 @@ lean: TopologyByExample.ProjectiveTree.Presentation.clopen_projects
 ---
 ## Statement
 
-Under the hypotheses of the [Souslin tree covering
+Under the hypotheses and notation of the [Souslin tree covering
 theorem](souslin-colours-hereditarily-lindelof.md), suppose also
-that $Y$ is connected. Then $q(A)=Y$ for every nonempty clopen
+that $Y$ is [connected](../properties/connected.md). Then $q(A)=Y$ for every nonempty clopen
 $A\subseteq X$.
 
 ## Proof
 
 Apply [factorization on cones](souslin-colours-factor.md) to the
 indicator of $A$ with values in a two-point discrete space. By
-connectedness this indicator is constant on the image of every
-sufficiently high cone.
+connectedness this indicator is constant on $p(\uparrow s)$ for
+every node $s$ of sufficiently large height.
 
 Choose $x$ with $p(x)\in A$. By the neighbourhood hypothesis
 there is a cone above $x$ on which the colour of $x$ forces

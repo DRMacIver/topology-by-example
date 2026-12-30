@@ -54,6 +54,16 @@ theorem no_clopen_separator :
   obtain ⟨z,hz,he⟩ := D.presentation.clopen_projects hu ⟨x,h₀ hx⟩ 1
   exact h₁ he hz
 
+/-- The endpoint fibres are disjoint zero sets which no clopen set separates. -/
+theorem endpoint_fibres :
+    Disjoint ((interval ht ch).colour ⁻¹' {0}) ((interval ht ch).colour ⁻¹' {1}) ∧
+      ZeroSets.IsZeroSet ((interval ht ch).colour ⁻¹' {0}) ∧
+      ZeroSets.IsZeroSet ((interval ht ch).colour ⁻¹' {1}) ∧
+      ¬ ∃ U, IsClopen U ∧ (interval ht ch).colour ⁻¹' {0} ⊆ U ∧
+        (interval ht ch).colour ⁻¹' {1} ⊆ Uᶜ :=
+  ⟨(disjoint_singleton.mpr zero_ne_one).preimage (interval ht ch).colour,
+    zero_fibre ht ch 0, zero_fibre ht ch 1, no_clopen_separator ht ch⟩
+
 /-- No clopen base exists. -/
 theorem not_zero_dimensional : ¬ ZeroDimensionalSpace (Space ht ch) :=
   (interval ht ch).presentation.not_zero_dimensional

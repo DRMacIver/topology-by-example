@@ -7,11 +7,16 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.factor_inside
 ---
 ## Statement
 
-Suppose $X\subseteq D\times Y$ is a graph over a subset of a
-Baire P-space $D$, with $Y$ regular and second countable. Assume
-each $y\in Y$ occurs above every nonempty open subset of $D$.
+Let $D$ be a [Baire](../properties/baire.md)
+[P-space](../properties/p-space.md) and $Y$ a
+[regular](../properties/regular.md)
+[second-countable](../properties/second-countable.md) space. Let
+$X\subseteq D\times Y$ be a subspace on which the first projection is
+injective. We call the second coordinate of a point its *colour*.
+Assume that points of each colour $y\in Y$ occur above every nonempty
+open subset of $D$.
 
-Let $Z$ be second countable and $T_0$. For any continuous map
+Let $Z$ be second countable and [$T_0$](../properties/t0.md). For any continuous map
 $f:X\to Z$ and any nonempty open $W\subseteq D$ there is a
 nonempty open $U\subseteq W$ and a continuous $F:Y\to Z$ with
 $$

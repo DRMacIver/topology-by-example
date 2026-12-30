@@ -9,7 +9,7 @@ lean: TopologyByExample.ColourGraph.zero_dimensional_of_injection
 
 Suppose $X$ is [strongly paracompact](../properties/strongly-paracompact.md)
 and admits a continuous injection $p:X\to D$ to a
-[zero-dimensional](../properties/zero-dimensional.md) $T_1$ P-space.
+[zero-dimensional](../properties/zero-dimensional.md) $T_1$ [P-space](../properties/p-space.md).
 Then $X$ has a clopen base.
 
 ## Proof

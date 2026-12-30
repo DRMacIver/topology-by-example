@@ -7,11 +7,14 @@ lean: TopologyByExample.ColourGraph.GraphMap.uniform_strips
 ---
 ## Statement
 
-Let $D$ be a Baire P-space and $Y$ second countable. For a graph
-$X\subseteq D\times Y$ and an open cover $\mathcal U$ of $X$ there
-is a disjoint family of open subsets of $D$ with dense union having
-the following property. On each member $H$ there are open sets
-$V$ in $Y$ covering all colours that occur over $H$, such that
+Let $D$ be a [Baire](../properties/baire.md)
+[P-space](../properties/p-space.md) and $Y$
+[second countable](../properties/second-countable.md). Let
+$X\subseteq D\times Y$ be a subspace on which the first projection is
+injective, and $\mathcal U$ an open cover of $X$. There is a disjoint
+family of open subsets of $D$ with dense union having the following
+property. For each member $H$ there are open sets $V$ in $Y$ which
+cover the second coordinates of all points of $X$ over $H$, such that
 each trace $X\cap(H\times V)$ lies in a member of $\mathcal U$.
 
 ## Proof

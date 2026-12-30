@@ -9,7 +9,7 @@ lean: TopologyByExample.ColourGraph.nowhere_locally_compact
 ## Statement
 
 An [anticompact](../properties/anticompact.md) [$T_0$](../properties/t0.md)
-space without isolated points is [nowhere locally compact](../properties/nowhere-locally-compact.md).
+space without [isolated points](../properties/has-isolated-point.md) is [nowhere locally compact](../properties/nowhere-locally-compact.md).
 
 ## Proof
 

@@ -9,6 +9,9 @@ order: 110
 At every point $x$ both the character and the $\pi$-character
 are $2^{\mathfrak c}$. The weight, the $\pi$-weight and the
 cardinality of the clopen algebra also equal $2^{\mathfrak c}$.
+Here the character and $\pi$-character at $x$ are the least sizes of a
+[local base and a local $\pi$-base](../../../glossary/network-and-pi-base.md)
+at $x$, and the weight and $\pi$-weight those of a base and a $\pi$-base.
 
 ## Proof
 

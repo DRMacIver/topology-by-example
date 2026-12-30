@@ -1,0 +1,613 @@
+\chapter{The Full-Suite Frontier}
+\label{ch:twenty-seven-frontier}
+
+Combining the fourteen finer laws (\law{L}, \law{N}, \law{K}, \law{T},
+\law{A}, \law{B}, \law{J}, \law{V}, \law{I}, \law{Hp}, \law{F}, \law{Mp},
+\law{Al}, \law{Tr}) with the thirteen exact laws yields the full 27-law
+suite, governed by \NumFullBasis\ minimal generating $\ZFC$ implications and
+leaving \NumFullAllowed\ admissible truth-value combinations
+(\cref{ch:further-laws}). In this chapter we examine the directed pairs among
+the finer laws, their complete settlement under $\CH$ and $\GCH$, the
+specialized forcing constructions that separate the subtlest pairs, the
+\NumCompleteModels\ complete models for the full suite, and the open
+frontier.
+
+\section{Directed Pairs Among the Finer Laws}
+\label{sec:further-182-pairs}
+
+\begin{theorem}[Directed implications among the finer laws]
+\label{thm:further-182-pairs}
+Among the $14 \times 13 = 182$ ordered pairs $(P, Q)$ of distinct finer laws
+asking whether $P \Rightarrow Q$ holds in $\ZFC$:
+\begin{enumerate}
+  \item Two are provable in $\ZFC$: $\law{F} \Rightarrow \law{J}$ and
+    $\law{F} \Rightarrow \law{Hp}$.
+  \item Exactly $175$ are refuted by nineteen models (none requiring a large
+    cardinal).
+  \item Five remain open:
+    \[
+      \law{K} \stackrel{?}{\Rightarrow} \law{B},\quad
+      \law{A} \stackrel{?}{\Rightarrow} \law{B},\quad
+      \law{I} \stackrel{?}{\Rightarrow} \law{T},\quad
+      \law{I} \stackrel{?}{\Rightarrow} \law{J},\quad
+      \law{Mp} \stackrel{?}{\Rightarrow} \law{J}.
+    \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) is proved in \cref{thm:F-implies-E-implies-J,thm:F-implies-Hp}:
+\law{F} rules out uncountable $Q$-sets via the Cantor-tree $\Psi$-space
+(giving \law{E}), which forces every separable completely normal compact
+Hausdorff space to be countably tight (\law{J}); and \law{F} implies \law{Hp}
+by splitting at $\frakb = \aleph_1$ versus $\frakb > \aleph_1$. For (2),
+combining the $\GCH$ models of \cref{sec:ch-gch-complete} with the
+specialized separations in \cref{sec:terminal-paths,sec:specialized-27} and
+the cardinal-characteristic models of \cref{ch:realising-101,ch:extremes-and-matrix}
+supplies nineteen countermodels separating every pair except (1) and (3).
+(Notice that under $\CH$, \law{I}, \law{T}, and \law{J} all hold and
+$\law{A} \Rightarrow \law{B}$, so all five open questions live outside
+$\CH$.)
+\end{proof}
+
+\section{\texorpdfstring{Complete Settlement Under $\CH$ and $\GCH$}{Complete Settlement Under CH and GCH}}
+\label{sec:ch-gch-complete}
+
+Under either $\CH$ or $\GCH$, nine of the fourteen finer laws are fixed
+outright: \law{T}, \law{J}, and \law{I} hold, while \law{L}, \law{K}, \law{V},
+\law{Mp}, \law{Al}, and \law{Tr} fail. Only five laws remain variable:
+\[
+  \law{N},\quad \law{A},\quad \law{B},\quad \law{Hp},\quad \law{F}.
+\]
+
+\begin{theorem}[Exact implication table under $\CH$ and under $\GCH$]
+\label{thm:ch-gch-pairs}
+Over $\CH$ (and equally over $\GCH$), among the $5 \times 4 = 20$ directed
+pairs of distinct laws from $\{\law{N}, \law{A}, \law{B}, \law{Hp}, \law{F}\}$:
+\begin{enumerate}
+  \item Exactly \emph{two} hold: $\law{F} \Rightarrow \law{Hp}$ (which is a
+    theorem of $\ZFC$) and $\law{A} \Rightarrow \law{B}$ (given a sequence in
+    a completely normal compact Hausdorff space, the closure of its range is
+    separable and completely normal, hence countably tight by \law{J}, hence
+    sequential by \law{A}, giving a convergent subsequence).
+  \item All \emph{eighteen} remaining directed implications fail---even under
+    $\GCH$---witnessed by six models of $\GCH$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) follows from \cref{prop:conditional-ch-t}(1). For (2), the six
+$\GCH$ witnesses summarised in \cref{tab:gch-six-models} below refute all
+eighteen remaining directed implications simultaneously: reading down each
+column, a pair $(P, Q)$ is refuted whenever some row has $+$ in column $P$
+and $-$ in column $Q$. Direct inspection verifies every non-theorem pair:
+\begin{itemize}
+  \item Out of \law{N}: refuted into \law{A}, \law{B} by Row~5, and into
+    \law{Hp}, \law{F} by Row~2.
+  \item Out of \law{A}: refuted into \law{N} by Row~6, and into \law{Hp},
+    \law{F} by Row~2.
+  \item Out of \law{B}: refuted into \law{N} by Row~6, into \law{A} by
+    Row~4, and into \law{Hp}, \law{F} by Row~2.
+  \item Out of \law{Hp}: refuted into \law{N}, \law{A}, \law{B} by Row~1,
+    and into \law{F} by Row~3.
+  \item Out of \law{F}: refuted into \law{N}, \law{A}, \law{B} by Row~1.
+\end{itemize}
+That accounts for $4 + 3 + 4 + 4 + 3 = 18$ refuted pairs, leaving only the
+two valid implications $\law{F} \Rightarrow \law{Hp}$ and $\law{A}
+\Rightarrow \law{B}$.
+\end{proof}
+
+\begin{table}[htbp]
+\centering
+\caption{The six $\GCH$ models settling all $20$ directed pairs among $\{\law{N}, \law{A}, \law{B}, \law{Hp}, \law{F}\}$. A question mark means that the sign is not determined by the construction as given.}
+\label{tab:gch-six-models}
+\begin{tabular}{@{}clccccc@{}}
+\toprule
+Row & $\GCH$ construction & \law{N} & \law{A} & \law{B} & \law{Hp} & \law{F} \\
+\midrule
+1 & Ranked ideal chains & $-$ & $-$ & $-$ & $+$ & $+$ \\
+2 & Ladder uniformisation + Modules~A, B & $+$ & $+$ & $+$ & $-$ & $-$ \\
+3 & Weighted ladders (\cref{sec:weighted-ladders}) & $-$ & $-$ & $-$ & $+$ & $-$ \\
+4 & One-point thinning & $-$ & $-$ & $+$ & ? & ? \\
+5 & Capturing over a compactum & $+$ & $-$ & $-$ & ? & ? \\
+6 & Terminal paths (\cref{sec:terminal-paths}) & $-$ & $+$ & $+$ & ? & ? \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{\texorpdfstring{The $\GCH$ Ladder Model: Three Principles Without Adding Reals}{The GCH Ladder Model: Three Principles Without Adding Reals}}
+\label{sec:gch-ladder-principles}
+
+Row~2 of \cref{tab:gch-six-models} plays a central role both here and in
+\cref{sec:app-ch-moore-mrowka}. We state its three combinatorial principles
+explicitly and construct the forcing model over $L \models \GCH + \Diam$
+without adding reals.
+
+\begin{definition}[Point families, far relations, and sequentially compact families]
+\label{def:three-gch-principles}
+\begin{enumerate}
+  \item \textbf{Point-Family Principle.} For $t \subseteq \omega \times
+    \omega$, write $t_n = \{j \in \omega : (n, j) \in t\}$. Call $s$
+    \emph{near} $A \subseteq \omega$ if $s_m \subseteq A$ for some $m$, and
+    call $D \subseteq \pow{\omega \times \omega}$ \emph{free} if for every
+    $t \in D$ there is $n < \omega$ such that no $s \in D \setminus \{t\}$
+    is near $t_n$. A pair $(T, \mathcal{A})$ ($T \subseteq \pow{\omega
+    \times \omega}$, $\mathcal{A} \subseteq \pow{\omega}$) is a
+    \emph{point family} if $T \neq \emptyset$, each $t \in T$ has decreasing
+    nonempty rows $t_0 \supseteq t_1 \supseteq \cdots$, every sequence
+    $(s_k)$ in $T$ has an accumulation point $t \in T$ ($\forall n, i\,
+    \exists k > i,\; s_k$ near $t_n$), every $t \in T$ has $n < \omega$ and
+    $A \in \mathcal{A}$ such that every $s \in T$ is either near $A$ or has
+    some row disjoint from $t_n$, and no countable subfamily of $\mathcal{A}$
+    covers $T$ under nearness. The \emph{Point-Family Principle} asserts
+    that every point family admits an uncountable free subset $D \subseteq T$.
+  \item \textbf{Splitting Far-Relation Principle.} A symmetric relation
+    $R \subseteq \pow{\omega} \times \pow{\omega}$ is a \emph{far relation}
+    if $R(A, B) \implies A \cap B = \emptyset$, $R$ is downward closed in
+    each argument and closed under finite unions, and $R$ satisfies
+    interpolation: $R(A, B) \implies \exists C \subseteq \omega,\; R(A, C)
+    \land R(\omega \setminus C, B)$. It is \emph{splitting} if every
+    infinite $b \subseteq \omega$ contains infinite $b \cap A$ and
+    $b \cap B$ with $R(A, B)$. A \emph{free sequence of pairs of length
+    $\omega_1$} for $R$ is a sequence $(A_\xi, B_\xi)_{\xi < \omega_1}$
+    with $R(A_\xi, B_\xi)$ such that for every $\eta < \omega_1$ and all
+    finite $s \subseteq [0, \eta]$, $t \subseteq (\eta, \omega_1)$,
+    $\bigl(\bigcap_{\xi \in s} B_\xi\bigr) \cap \bigl(\bigcap_{\xi \in t}
+    A_\xi\bigr) \neq \emptyset$. The \emph{Splitting Far-Relation Principle}
+    asserts that every splitting far relation admits a free sequence of
+    length $\omega_1$.
+  \item \textbf{Sequentially Compact Point Principle.} Given a far relation
+    $R$, say two ultrafilters $v, w$ on $\omega$ represent the \emph{same
+    point modulo $R$} if $R(A, B) \land A \in v \implies B \notin w$. A
+    family $(y_x)_{x \in \pow{\omega}}$ of ultrafilters is
+    \emph{sequentially compact} for $R$ if every principal ultrafilter
+    $n \in \omega$ is represented by some $y_x$, and every sequence
+    $(x_k)$ in $\pow{\omega}$ has an infinite $b \subseteq \omega$ and
+    $x \in \pow{\omega}$ such that whenever $R(A, B)$ and $A \in y_x$,
+    eventually $B \notin y_{x_k}$ along $k \in b$. The \emph{Sequentially
+    Compact Point Principle} asserts that for every such family and every
+    ultrafilter $z$ on $\omega$, either $z$ represents the same point modulo
+    $R$ as some $y_x$, or $R$ admits a free sequence of length $\omega_1$.
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Consistency of the three principles with $\GCH$]
+\label{thm:gch-ladder-model}
+Over $L \models \GCH + \Diam$, there exists a countable-support iteration of
+length $\omega_2$ that adds no new countable sequences of ground-model
+ordinals (hence adds no new reals), preserves $\omega_1$, $\omega_2$, and
+full $\GCH$, and forces ladder uniformisation together with all three
+principles of \cref{def:three-gch-principles} (and therefore $\law{N},
+\law{A}, \law{B}, \neg\law{Hp}, \neg\law{F}$).
+\end{theorem}
+
+\begin{proof}
+The iteration alternates ladder-uniformisation stages with two modular
+forcing components, each totally proper (adding no new reals) and
+satisfying Shelah's $\aleph_2$-p.i.c.\ (\cref{thm:cs-cc}(2)).
+
+\medskip
+\noindent\textbf{Module A: Forcing an uncountable free subset for a point
+family $(T, \mathcal{A})$.}
+Call a finite set $b \subseteq \mathcal{A}$ (or finite set of pairs
+$(\xi, A)$ when indexing a family) a \emph{box}, writing $t \in b$ if $t$
+is near every $A$ in $b$. Let $\mathcal{F}$ be all sets $O$ of boxes
+(over $X = \{0\}$, or any countable index set). Build a maximal proper
+$\sigma$-ideal $J \subseteq \mathcal{F}$ containing all singletons
+$\{\{A\}\}$ ($A \in \mathcal{A}$) by transfinite recursion along an
+enumeration of $\mathcal{F}$, adjoining $O$ whenever no countable union of
+earlier members together with $O$ covers $T$ (the last clause in the definition of a
+point family ensures that the initial singletons generate a proper $\sigma$-ideal). Crucially, for every
+$O \in \mathcal{F} \setminus J$, the set of \emph{bad points}
+$z \in T$ with $\{b \in O : z \in b\} \in J$ is covered by a single
+$W \in J$: pick $W_0 \in J$ with $O \cup W_0$ covering $T$; if no $W \in J$
+covered all bad points, recursively choose bad points $x^{(k)} \notin W_0
+\cup \bigcup_{j<k} \{b \in O : x^{(j)} \in b\}$; by countable compactness
+(the accumulation clause), extract a limit $y \in T$ and subsequence $(x^{(k_r)})$, pick
+$b \in O \cup W_0$ with $y \in b$, so $x^{(k_r)} \in b$ for all large $r$;
+hence $b \in O$, and two indices $r_1 < r_2$ yield a contradiction.
+
+Call a countable $a \subseteq T$ \emph{small} if there is a countable
+$c \subseteq \mathcal{A}$ such that every $s \in T$ is either near some
+$A \in c$ or has a row avoiding all of $a$. Define conditions of
+$\mathbb{P}(T, \mathcal{A})$ to be pairs $p = (a_p, \Phi_p)$ where $a_p$ is
+countable and small and $\Phi_p \subseteq \mathcal{F} \setminus J$ is a
+countable set of promises, ordered by $q \le p$ if and only if $a_p \subseteq a_q$
+and $O \restriction (a_q \setminus a_p) := \{b \in O : \forall t \in
+a_q \setminus a_p,\; t \in b\} \in \Phi_q$ for every $O \in \Phi_p$.
+
+To verify total properness and $\aleph_2$-p.i.c., let $h : K_1
+\xrightarrow{\sim} K_2$ be an isomorphism of countable elementary submodels
+of $H(\theta)$ fixing $\mathbb{P}(T, \mathcal{A})$, and pick $y^{(1)},
+y^{(2)} \in T$ avoiding all members of $J \cap K_1$ and $J \cap K_2$.
+For any $q \in \mathbb{P} \cap K_1$ and dense $D \in K_1$, the set of boxes
+$b$ admitting no extension $r \in D$ of $q$ with $a_r \setminus a_q
+\subseteq b$ lies in $J \cap K_1$ (otherwise adding it as a promise and
+extending into $D$ yields a contradiction). Moreover, for any promise
+$O \in \Phi_q \cap K_1$, since $y^{(1)}$ is not bad for $O$, the set
+$\{b \in O : y^{(1)} \in b\} \notin J$ decomposes as a countable union over
+$m < \omega$ of $\{b \in O : \forall A \in b,\; (y^{(1)})_m \subseteq A\}$;
+since $J$ is a $\sigma$-ideal, some single $m_O < \omega$ yields a
+non-$J$ subset (and similarly $m'_O$ for $h(O)$ and $y^{(2)}$). Building a
+descending chain $(q_k)$ in $\mathbb{P} \cap K_1$ meeting every dense
+$D \in K_1$ while confining all new points after stage $k$ to be near
+$(y^{(1)})_{m_k}$ (and in $h(q_k)$ near $(y^{(2)})_{m_k}$) with $m_k \to
+\infty$, the union $a' = \bigcup_k a_{q_k}$ remains small (by the regular separation at $y^{(1)}$ and $y^{(2)}$) and keeps all restricted
+promises outside $J$. Collecting them produces a master condition
+$q^* \le q_k, h(q_k)$ for all $k$, proving total properness and
+$\aleph_2$-p.i.c.
+
+In the generic extension, for any $p \in \mathbb{P}$ and countable
+$c \subseteq \mathcal{A}$, avoiding the $J$-set $\bigcup_{O \in \Phi_p} W_O
+\cup \bigcup_{A \in c} \{\{A\}\}$ yields a point $z \in T$ near no
+$A \in c$ extending $p$. By total properness, every countable subset of
+the generic set $G_T = \bigcup_{p \in H} a_p$ lies inside some $a_q$ and is
+therefore small. Recursively pick $(t_\alpha, c_\alpha)_{\alpha < \omega_1}$
+with $t_\alpha \in G_T$ avoiding an increasing sequence of countable
+$c_\alpha \subseteq \mathcal{A}$ witnessing smallness of $\{t_\beta : \beta
+< \alpha\}$. Then $\{t_\alpha : \alpha < \omega_1\}$ is uncountable and free:
+for each $\alpha$, pick $m_1$ with no $t_\beta$ ($\beta < \alpha$) near
+$(t_\alpha)_{m_1}$, and pick $A \in c_{\alpha+1}$ and $m_2$ with
+$(t_\alpha)_{m_2} \subseteq A$ (so no $t_\gamma$ for $\gamma > \alpha$ is
+near $(t_\alpha)_{m_2}$); then $n = \max(m_1, m_2)$ isolates $t_\alpha$.
+
+\medskip
+\noindent\textbf{Module B: Two-stage forcing for both far-relation
+principles.}
+Let $R$ be a far relation on $\omega$ with no free sequence of length
+$\omega_1$ in $V \models \CH$. Call an $\omega_1$-indexed list of
+ultrafilters $(k_\xi)_{\xi < \omega_1}$ a \emph{point list} for $R$ if
+every sequence has an $R$-cluster point in the list and some countable
+$c_0 \subseteq \omega_1$ is $R$-dense. Both principles supply a point list
+$(k_\xi)$ and an ultrafilter $z$ separated from every $k_\xi$ under $\CH$:
+for a sequentially compact family $(y_x)_{x \in \pow{\omega}}$ omitting
+$z$, simply enumerate $\pow{\omega}$ in type $\omega_1$; for a splitting
+far relation $R$, take principal ultrafilters at $n < \omega$, enumerate
+all $\omega$-sequences from $\omega_1$ with range in $\alpha$ to pick
+$\beta\omega$-cluster points $k_\alpha$ ($\omega \le \alpha < \omega_1$),
+and build a $\subseteq^*$-decreasing $\omega_1$-tower $(f_\alpha)$ choosing
+at stage $\alpha$ either $q \cap A$ or $q \cap B$ (via splitting and
+interpolation) to stay far from a member of $k_\alpha$, extending $\{f_\alpha\}$
+to $z$.
+
+Write $P \in \cl{c}^R$ if $(\forall \eta \in c,\; A \in k_\eta) \land a \in
+P \implies \neg R(A, a)$, and say $P$ is \emph{strictly inside} $W$ if
+some $F \in P$ has $R(\omega \setminus W, F)$. If $R$ has no $\omega_1$-free
+sequence, transfinite recursion of length $\omega_1$ yields a \emph{Key
+Recursion Obstruction}: any set $X$ with $\pi : X \to \omega_1$ and
+relation $Q$ admitting $Q$-extensions strictly inside any countably many
+neighbourhoods of $z$ and preserving $z \notin \cl{\pi[g[\alpha]]}^R$ at
+countable limits would build a free sequence $(A_\alpha, B_\alpha)$ of
+length $\omega_1$. This implies both \emph{countable tightness at $z$} (if
+$D \subseteq \omega_1$ is closed under countable $R$-closures and $z \in
+\cl{D}^R$, then $z \in \cl{c}^R$ for some countable $c \subseteq D$) and
+\emph{countable lower bounds} (any decreasing countable chain of countable
+$c_v$ with $z \in \cl{c_v}^R$ admits a countable $d$ with $z \in \cl{d}^R$
+and $d \subseteq \cl{c_v}^R$ strictly inside countably many prescribed sets
+around $z$).
+
+\emph{Stage 1 (Countably closed descent $\mathbb{Q}_1$):} conditions are
+countable $c \subseteq \omega_1$ with $z \in \cl{c}^R$, ordered by $d \le c
+\iff d \subseteq \cl{c}^R$ (top element $c_0$). By countable lower bounds,
+$\mathbb{Q}_1$ is countably closed (adds no reals, satisfies $\aleph_2$-p.i.c.)
+and has size $\le \aleph_1$ under $\CH$. Moreover, by the Key Recursion
+Obstruction, for every downward-closed $D \subseteq \omega_1 \times
+\mathbb{Q}_1$, densely many $b \in \mathbb{Q}_1$ either forbid all
+$(\xi, q) \in D$ with $q \le b$ and $\xi \in \cl{b}^R$, or supply a
+countable $c \subseteq \omega_1$ with $(\xi, b) \in D$ for all $\xi \in c$
+and $b \subseteq \cl{c}^R$.
+
+\emph{Stage 2 (Promise poset $\dot{\mathbb{Q}}_2$):} along the generic
+decreasing sequence of closed sets of points generated by $\mathbb{Q}_1$,
+force with triples $(a, \beta, \Pi)$ where $a$ is a countable set of
+points, $\beta < \omega_1$ is a countable ordinal, and $\Pi$ is a countable
+set of \emph{promises} (uncountable families of pairs $(\alpha, W)$ such
+that some point of the $\alpha$-th set lies strictly inside $W$), requiring
+some set belonging to all points of $a$ to be far from a set belonging to
+all points of the $\beta$-th set. A stronger condition adds only points of
+the $\beta$-th set, inside uncountably many sets of each promise. This
+poset is totally proper and $\aleph_2$-p.i.c.\ (using the countable
+families of good sets to shrink promises to uniform sets $O$), adds no
+new reals, and constructs a free sequence of length $\omega_1$ for $R$
+along the generic $\omega_1$-sequence.
+
+\medskip
+\noindent\textbf{Module C: Countable-support iteration.}
+Over $L \models \GCH + \Diam$, iterate length $\omega_2$ with countable
+supports, scheduling ladder-uniformisation stages, Module~A stages for all
+point families, and consecutive pairs of Module~B stages ($\mathbb{Q}_1$
+followed by $\dot{\mathbb{Q}}_2$) for all far relations guessed by
+bookkeeping. By \cref{thm:shelah-preservation,thm:cs-cc}(2), the iteration
+is totally proper (adds no new countable sequences of ordinals, hence no
+new reals), is $\aleph_2$-cc, preserves $\omega_1, \omega_2$, and $\GCH$,
+and satisfies all three principles of \cref{def:three-gch-principles} plus
+ladder uniformisation (giving $\law{N}, \law{A}, \law{B}$ and refuting
+$\law{Hp}, \law{F}$).
+\end{proof}
+
+The six $\GCH$ witnesses highlight how finely forcing separates topological
+properties even when cardinal arithmetic is completely frozen:
+\begin{itemize}
+  \item \textbf{Ranked ideal chains ($\neg\law{N}, \neg\law{A}, \neg\law{B},
+    \law{Hp}, \law{F}$):} settles all failures from \law{Hp} and \law{F} to
+    \law{N}, \law{A}, and \law{B}.
+  \item \textbf{Ladder uniformisation with point principles ($\law{N},
+    \law{A}, \law{B}, \neg\law{Hp}, \neg\law{F}$):} a single countable-support
+    iteration interleaving point-family stages (giving \law{N}), two-step
+    far-relation stages (giving \law{A}, and hence \law{B} via \law{J}), and
+    double-successor ladder-uniformisation stages (refuting \law{Hp} and
+    \law{F}), restoring $\GCH$ by a high-cardinal collapse that adds no
+    $\omega_1$-sequences.
+  \item \textbf{Weighted ladders ($\neg\law{N}, \neg\law{A}, \neg\law{B},
+    \law{Hp}, \neg\law{F}$):} separates \law{Hp} from \law{F} even under
+    $\GCH + \Diam$ (\cref{sec:weighted-ladders}).
+  \item \textbf{One-point thinning ($\neg\law{N}, \neg\law{A}, \law{B}$):}
+    proves $\law{A} \Rightarrow \law{B}$ is \emph{strict} under $\GCH$, by
+    preserving a countably compact dense system (giving $\neg\law{A},
+    \neg\law{N}$) while forcing a free-sequence principle for relations
+    admitting a shrinking/thinning step (giving \law{B} via \law{J}).
+  \item \textbf{Capturing over a compactum ($\law{N}, \neg\law{A},
+    \neg\law{B}$):} preserves a fixed infinite, completely normal,
+    hereditarily separable compactum with no nontrivial convergent sequence
+    while adding free sets for point families to force \law{N}.
+  \item \textbf{Terminal paths ($\neg\law{N}, \law{A}, \law{B}$):} separates
+    \law{A} and \law{B} from \law{N} under $\GCH$ (\cref{sec:terminal-paths}).
+\end{itemize}
+
+\section{Terminal Paths and Higher-Path Compactifications}
+\label{sec:terminal-paths}
+
+To realise $\law{A} \land \neg\law{N}$ under $\GCH$---and even
+$\law{K} \land \law{A} \land \law{B} \land \law{J} \land \neg\law{N}$ at
+$\frakb > \aleph_1$---one must build a perfectly normal, countably compact,
+noncompact Hausdorff space $X$ that does \emph{not} obstruct countably tight
+compacta from being sequential.
+
+The naive obstacle is immediate: a first-countable countably compact space
+is sequentially closed in every Hausdorff compactification, so a countably
+tight compactification would contradict \law{A}. The \emph{terminal-path
+compactification} $K$ resolves this by placing uncountable tightness entirely
+in the remainder $R = K \setminus X$.
+
+\begin{construction}[Terminal-path compactification $K = X \sqcup R$]
+\label{con:terminal-paths}
+Define a \emph{path} to be a partial function from $\omega_1$ to
+$\{1, 2, \ldots, \omega\}$ with countable bounded domain such that before
+every mark there are only finitely many marks, all finite.
+\begin{itemize}
+  \item The \emph{live paths} $R$ have finitely many marks, all finite
+    (including the empty path).
+  \item The \emph{terminal paths} $X$ have either a final mark $\omega$ or
+    infinitely many successive finite marks.
+\end{itemize}
+At each height $\alpha < \omega_1$, a live projection $s$ splits into
+countably many options ($0$ leaves $s$ unchanged, $i \in \N_{\ge 1}$ adds
+mark $i$, $\omega$ terminates). Assign locally constant clopen colourings
+off the fibre over $s$ so that:
+\begin{enumerate}
+  \item for each live $p \in R$ and $i \ge 1$, the map $c \mapsto p[c, i]$ is
+    continuous on the tail of $\omega_1$ where it is defined;
+  \item using $\Diam$ to guess countable sets $D_\delta \subseteq X$ already
+    terminal by height $\delta$, whenever $s$ adheres to $D_\delta$ at height
+    $\alpha \ge \delta$, every finite colour on $D_\delta$ approaches $s$.
+\end{enumerate}
+\end{construction}
+
+The resulting space $K$ is compact Hausdorff (follow an ultrafilter along
+projections, choosing the unique finite option in the ultrafilter or $\omega$
+otherwise), first countable at every point of $X$, and has every compact
+subspace of $R$ scattered. By the $\Diam$ guesses, $X$ is countably compact,
+hereditarily separable, perfectly normal, and noncompact (refuting \law{N}),
+while continuous ordinal intervals inside $R$ let us force the free-sequence
+principles giving \law{A} (and hence \law{B} under $\CH$) without making $X$
+compact.
+
+\paragraph{Higher-path variant ($\law{K} \land \law{A} \land \neg\law{N}$).}
+To reach $\frakb > \aleph_1$ and \law{K} alongside $\law{A} \land \neg\law{N}$,
+adding dominating reals creates new terminal paths. One instead completes the
+path space separately in every extension (keeping the live paths $R$ fixed
+and adding only new terminal paths), adds a third colouring requirement
+ensuring that every compact subspace of $R$ lies inside a single finite-row
+\emph{exception} $J(Y)$, and formulates the closure property of $X$ purely in
+terms of \emph{hit families} of old basic clopens $\mathcal{B}$. That
+clopen-trace invariant survives forcing the free-sequence principles, the
+thin-set principle, and $\frakb > \aleph_1$---yielding \law{K}, \law{A},
+\law{B}, \law{J}, and $\neg\law{N}$ simultaneously. (This also refutes
+$\law{K} \Leftrightarrow \law{Hu} \land \law{L} \land \law{N}$ and
+$\law{K} \Leftrightarrow \law{L} \land \law{N}$.)
+
+\section{Moving Branches, Labelled Towers, and Covering Algebras}
+\label{sec:specialized-27}
+
+Several further specialized constructions complete the web of separations among
+the fourteen finer laws:
+
+\subsection{\texorpdfstring{A $Q$-Set on a Moving Branch ($\law{L} \land \neg\law{A}$)}{A Q-Set on a Moving Branch (L and not A)}}
+
+To combine an uncountable $Q$-set, $\frakt = \aleph_1 < \fraks = \frakb =
+\covM = \cont = 2^{\aleph_1} = \aleph_2$, Souslin's hypothesis, \law{L} (no
+compact $L$-space), and $\neg\law{A}$ (a nonsequential countably tight
+compactum), start in $L$ and force first with a coherent Souslin tree
+adding a branch $b \subseteq \omega_1$. Assign a fixed ground-model real
+$z_t \in 2^\omega$ to each possible node $t(g, \xi) = (\xi, (b \triangle g)
+\cap (\xi+1))$ for finite flips $g \in [\omega_1]^{<\omega}$. The list
+$(z_{t(\emptyset, \xi)})_{\xi < \omega_1}$ moves with $b$ and becomes a
+$Q$-set via finite-support separation forcing, while a fixed ground-model
+$\omega_1$-list fails to be a $Q$-set because every proposed code name is
+fixed by some singleton flip (preserving $\frakt = \aleph_1$).
+
+Symmetrising every later stage (Hechler, Laver--Prikry, $Q$-set separation,
+and thin-relation free-set stages) over the flip group
+$H = [C_\alpha]^{<\omega}$---choosing each identity factor from a coarsened
+preorder that agrees with the full prefix on countable sets---preserves the
+flip automorphisms through $\omega_2$, giving \law{L} and $\neg\law{A}$
+together with an uncountable $Q$-set.
+
+\subsection{\texorpdfstring{Labelled Towers ($\neg\law{C} \land \law{L} \land \neg\law{J}$)}{Labelled Towers (not C, L, and not J)}}
+
+Adding a Cohen real $c$ over a pre-prepared tree of almost-increasing subsets
+$B_t \subseteq \omega$ (with orthogonal traces on disjoint height intervals
+and different lower nodes) and taking $A_\xi = B_{t_\xi} \cap c$ along the
+moving branch creates an $\omega_1$-tower whose consecutive gaps are
+\emph{labelled} by the moving $Q$-set $x_\xi$. With $\frakb > \aleph_1$, a
+$Q$-set reading lemma turns gap labels into an interval-separation property
+making the tower compactification $\gamma\N$ completely normal with
+uncountable tightness (refuting \law{J}). Guarded ccc separation posets
+(whose products with every reserved order stay ccc) preserve either a second
+Souslin tree or the free-set stages yielding \law{L} and $\SH$, giving
+$\neg\law{C}, \law{L}, \neg\law{J}$ together.
+
+\subsection{\texorpdfstring{Label Covers ($\law{K} \land \neg\law{L}$)}{Label Covers (K and not L)}}
+
+Is every hereditarily separable compact Hausdorff space perfectly normal
+(\law{K}) while some perfectly normal compact Hausdorff space is nonseparable
+($\neg\law{L}$)? The answer is yes, refuting $K = L \land B$ and
+$K = Co \lor (A \land L)$.
+\begin{itemize}
+  \item For $\neg\law{L}$, construct under $\CH$ a Boolean algebra $B$ of
+    subsets of a set $X$ (from sets of finite binary strings admitting prefix
+    approximations modulo a level-density null ideal) with distinguished
+    elements $(H_i)_{i<\omega_1}$ such that no finite union of later $H_j$
+    covers $H_i$, and every uncountable family $b_i \subseteq H_i$ has some
+    $b_i$ covered by finitely many earlier $b_j$. The closure $Y \subseteq
+    2^{\omega_1}$ of indicator functions is compact, first countable,
+    hereditarily Lindel\"of (hence perfectly normal), and nonseparable.
+  \item For \law{K}, force with finite free sets of relations satisfying a
+    \emph{block filter-base condition}: any right-separated sequence in a
+    compact hereditarily separable Hausdorff space induces such a relation,
+    so an uncountable free set forbids it and makes every such space
+    hereditarily Lindel\"of (hence perfectly normal). Maintaining finite-cover
+    and $\equiv_D$-approximation preservation criteria keeps $B$ intact
+    throughout the iteration.
+\end{itemize}
+
+\subsection{\texorpdfstring{Weighted Ladders ($\law{Hp} \land \neg\law{F}$ Under $\GCH + \Diam$)}{Weighted Ladders (Hp and not F Under GCH + Diamond)}}
+\label{sec:weighted-ladders}
+
+To separate \law{Hp} from \law{F} under $\GCH + \Diam$, place a stationary
+ladder system $(h_e : \omega \to e)_{e \in S}$ with integer weights
+$f_e : \omega \to \omega$ on the edges between $e$ and $h_e(i)$. Force with
+countable partial functions $p : \omega_2 \times \omega_1 \to \omega$ such
+that along each strip $c$, for each $e \in S$ eventually either
+$p(c, h_e(i)) > f_e(i)$ or $p$ assigns the same colour in a scheduled cut
+$A_c$ to $e$ and $h_e(i)$. Every cut acquires disjoint open neighbourhoods
+(making the ladder space normal and first countable), yet a $\Diam$-protected
+goodness condition forces every proposed simultaneous separator $g$ to tie
+$g(h_e(i)) = f_e(i)$ infinitely often on some ladder (refuting \law{F}).
+Meanwhile, each partition lives on its own coordinate, leaving fresh
+coordinates to witness the unpredictability principle and prove \law{Hp}.
+
+\subsection{Further Targeted Separations}
+
+Four additional targeted constructions finish the nineteen countermodels and
+separate the remaining subtle pairs:
+\begin{itemize}
+  \item \textbf{Dow compacta ($\MA(\aleph_1) \land \neg\law{A}$):} a
+    finite-support iteration preserving a filling/Dow system gives
+    $\frakt > \aleph_1$ and $\SH$ (in fact $\MA(\aleph_1)$) together with a
+    countably tight nonsequential compactum, refuting $\law{N} \Rightarrow
+    \law{A}$ and $\law{K} \Rightarrow \law{A}$.
+  \item \textbf{Marked trees ($\law{K} \land \law{L} \land \neg\law{Hp}$):}
+    achieves $\law{Hu}, \law{C}, \law{L}, \law{N}, \law{K}$ while refuting
+    both \law{Co} and \law{Hp}, knocking out five candidate Boolean formulas
+    for \law{K} in a single stroke.
+  \item \textbf{Silver--Cohen reaching sets ($\law{J} \land \law{Tr}$ at
+    $\frakt > \aleph_1$ without $\MA$):} separates triviality of
+    $\mathrm{Aut}(\beta\N\setminus\N)$ and \law{Mp} across Miller and
+    large-tower profiles.
+  \item \textbf{Covered nodes, weighted hits, and ranked splitting:} supply
+    complete full-suite models with $\neg\law{L}$ over the $Q$-set
+    tower profile and ranked $\GCH + \SH$ models with $\law{Hp} \land
+    \law{F}$.
+\end{itemize}
+
+\section{The \texorpdfstring{\NumCompleteModels}{23}\ Complete Models for the Full Suite}
+\label{sec:complete-27}
+
+A model is \emph{complete} for our classification if it decides \emph{all}
+twenty-seven laws simultaneously inside a single countable transitive model
+of $\ZFC$. \Cref{app:matrix-and-extrema} lists all \NumCompleteModels\
+complete models for the full suite (none requiring a large cardinal), spanning
+fifteen exact profiles:
+\begin{itemize}
+  \item $\CH$ with a Souslin tree (3 complete models, splitting on \law{Hp}
+    and \law{F});
+  \item $\CH$ with Souslin's hypothesis (2 complete models, opposite on
+    $(\law{N}, \law{A}, \law{B})$ vs.\ $(\law{Hp}, \law{F})$);
+  \item Cell~6 plain~\textsf{T} (1 complete model, with \law{Tr} true);
+  \item Cell~8 power~\textsf{T}, plain~\textsf{T}, and plain~\textsf{S}
+    (1 each, the plain~\textsf{S} witness achieving $\law{N}, \law{A},
+    \law{B}, \law{Tr}$);
+  \item Cell~10 power~\textsf{T}, plain~\textsf{T} (1 each, \law{Mp} true)
+    and plain~\textsf{S} (2 complete models, splitting on \law{Mp} while
+    holding $\law{N}, \law{A}, \law{B}$);
+  \item Cell~12 power~\textsf{T} and plain~\textsf{T} (2 each, splitting on
+    $(\law{Hp}, \law{F})$) and plain~\textsf{S} (1 complete model);
+  \item Cell~12P power~\textsf{T} and plain~\textsf{T} (2 each, splitting on
+    $(\law{Hp}, \law{F})$) and plain~\textsf{S} (1 complete model).
+\end{itemize}
+
+Note that in every one of the \NumCompleteModels\ complete models, \law{L} is
+\emph{false}---reflecting the fact that complete witnesses combining
+\law{L} with decided values of all remaining laws (especially \law{I} and
+\law{Tr}) remain a natural target for future work.
+
+\section{The Open Frontier}
+\label{sec:open-frontier}
+
+Despite solving all \NumExactProfiles\ exact profiles, all nine sixteen-law
+extremes, and \NumMatrixSettled\ of \NumMatrixTotal\ matrix cells, the
+full-suite classification remains genuinely open in four well-defined
+directions:
+
+\begin{openproblem}[The five undecided pairs among the finer laws]
+Settle $\law{K} \Rightarrow \law{B}$, $\law{A} \Rightarrow \law{B}$,
+$\law{I} \Rightarrow \law{T}$, $\law{I} \Rightarrow \law{J}$, and
+$\law{Mp} \Rightarrow \law{J}$ in $\ZFC$ (or construct countermodels). Note
+that under $\CH$ or $\GCH$, all $20$ directed pairs among the five variable
+laws are already completely settled (\cref{thm:ch-gch-pairs}).
+\end{openproblem}
+
+\begin{openproblem}[The three surviving candidate equivalences]
+Among all \NumFullAllowed\ truth-value combinations allowed by the
+\NumFullBasis\ generating implications, only three candidate equivalences
+involving at most three laws on the right-hand side remain unrefuted by
+single models (with all allowed inputs witnessed):
+\begin{enumerate}
+  \item Does every infinite compact Hausdorff space contain $\beta\N$, a point
+    of countable $\pi$-character, or a nontrivial convergent sequence if and
+    only if $\CH$ holds ($\law{I} \stackrel{?}{\Leftrightarrow} \law{BN}$)?
+  \item Does every compact Hausdorff space of cardinality at most $\cont$
+    admit a convergent subsequence in every sequence if and only if either
+    $2^{\aleph_1} > \cont$, or else every completely normal compactum is
+    sequentially compact while some separable sequentially compact compactum
+    exceeds $\cont$
+    ($\law{T} \stackrel{?}{\Leftrightarrow} \law{X} \lor (\law{B} \land \neg\law{V})$)?
+  \item Does $\MA(\aleph_1)$ hold if and only if \law{B} and \law{Hp} hold
+    while \law{F} fails
+    ($\law{Co} \stackrel{?}{\Leftrightarrow} \law{B} \land \law{Hp} \land \neg\law{F}$)?
+\end{enumerate}
+(A fourth candidate, $\law{K} \stackrel{?}{\Leftrightarrow} \law{Hu} \land
+\law{O} \land \law{B}$, misses only the input $\neg\law{Hu}, \neg\law{O},
+\law{B}$.)
+\end{openproblem}
+
+\begin{openproblem}[The \NumMatrixNeither\ unwitnessed matrix entries]
+Fill the \NumMatrixNeither\ unwitnessed entries in the profile--law matrix
+($60$ of them in Cells~2 and~6; the laws most often unwitnessed are \law{V},
+\law{I}, \law{B}, and \law{L}) and upgrade the \NumMatrixOneSide\ one-sided entries to either
+implications or independences.
+\end{openproblem}
+
+\begin{openproblem}[The full-suite extremal gap]
+Excluding \law{W}, the \NumFullBasis\ generating implications permit between
+$1$ and $19$ affirmed laws in the full 27-law suite. Our single best
+universes currently affirm $15$ without large cardinals ($\OCA +
+\MA(\aleph_1)$ and the Hechler model, with $2$ and $4$ unsettled laws
+respectively) and $16$ from a supercompact cardinal ($\PFA$, leaving only
+\law{I} unsettled). At the lower end, the uniformising-tower $Q$-set model
+affirms $1$ law and refutes $24$, leaving only \law{B} and \law{V} between
+us and the sharp lower bound of $1$: \emph{can a single universe
+simultaneously refute \law{B} and \law{V} alongside the other $24$
+refutations?}
+\end{openproblem}
