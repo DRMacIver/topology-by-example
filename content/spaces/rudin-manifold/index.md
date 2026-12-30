@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinManifold.Space
-  module: TopologyByExample.Spaces.ChartLoops.Results
+  module: TopologyByExample.Spaces.ChartDimension.Results
 references:
   - {source: pi-base, locator: S000197}
   - {source: rudin-1990-two-manifolds, locator: "§1, pp. 138–140"}
@@ -105,3 +105,5 @@ The [plane charts](locally-n-euclidean.md) give a
 which is [not metrizable](metrizable.md).
 The [fundamental group](results/fundamental-group.md) is free of rank
 $\mathfrak c$, and all higher homotopy groups vanish.
+It has [covering dimension two](results/dimension.md) and can be
+covered by three zero-dimensional subspaces, the least possible number.
