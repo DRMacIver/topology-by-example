@@ -1133,6 +1133,16 @@ extent and shrinking from closures under a coordinate map.
 `Spaces/UltrafilterRows` assigns simultaneous limits on the Cantor set and
 gives a separable locally countable space that is shrinking exactly under CH.
 
+### Graphs with dense colours over P-spaces
+
+`Theorems/ColourGraph` modifies Boolean tests along a well order so that
+nowhere dense sets acquire clopen neighbourhoods while every colour stays
+dense. It proves complete normality, Baire and clopen separation theorems
+for graphs over P-spaces. `Spaces/ColourGraph` applies them to a colouring
+by the unit interval. The graph is completely normal and totally separated,
+its countable subsets are closed, and its endpoint fibres have no clopen
+separator.
+
 ### Prescribed thresholds for powers of a Lindelöf group
 
 `Spaces.PengWuPowers.Threshold` gives, for each positive n, a subgroup

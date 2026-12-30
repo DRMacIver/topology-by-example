@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.ClopenOnNowhereDense.labels
 ---
 ## Statement
 
-Let $D$ be a $T_1$ P-space in which every nowhere dense set has
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) in which every nowhere dense set has
 a clopen neighbourhood inside each of its open neighbourhoods.
 Suppose $(E_n)$ is a countable disjoint family with nowhere dense
 union and $U_n$ is open with $E_n\subseteq U_n$.

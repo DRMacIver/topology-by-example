@@ -24,9 +24,11 @@ B=[\mathbb R]^{\le\omega},\quad
 M=\omega_1\times\bigl([0,1]\times B\times[B]^{\le\omega}\bigr),
 \quad D=[M]^{\le\omega}.
 $$
-Call the elements of $M$ markers. Read the code $(t,T,\mathcal A)$
-of a point $d\in D$ from its unique marker of highest ordinal rank.
-If there is no such marker, use $(0,\varnothing,\varnothing)$.
+Call the elements of $M$ markers. The first coordinate of a marker is
+its rank and the second is its code. A point $d\in D$ has code
+$(t,T,\mathcal A)$ if some marker in $d$ carries this code and so does
+every marker in $d$ of the same or higher rank. There is at most one
+such code. If there is none, use $(0,\varnothing,\varnothing)$.
 Put $f(d)=t$.
 
 Write $\mathfrak c=|\mathbb R|$. Choose distinct sets $Q_j\subseteq\mathbb R$
@@ -47,13 +49,16 @@ Otherwise add $b_j=r_j$. Use all the tests in the final topology of $D$.
 
 ## Description
 
-The result is a [completely normal](completely-normal.md) Hausdorff space
+The result is a [completely normal](completely-normal.md),
+[totally separated](totally-separated.md) space
 in which [every countable subset is closed](countable-sets-closed.md).
 There is [no nonempty compact set of countable character](results/compact-character.md).
 The fibres above 0 and 1 are [disjoint zero sets with no clopen
 separator](results/endpoint-fibres.md).
 
-The horizontal space $D$ is a Baire P-space. Its original tests separate
-points. The modified tests put [clopen neighbourhoods around nowhere dense
+The horizontal space $D$ is a [P-space](../../properties/p-space.md), since
+its basic open sets allow countably many requirements. It is Baire because
+[dense open requirements preserve every colour](../../theorems/dense-colours-under-countable-refinement.md).
+Its original tests separate points. The modified tests put [clopen neighbourhoods around nowhere dense
 sets](results/nowhere-dense-cuts.md). Keeping all colour classes dense
 through this refinement is the key to the obstruction on the graph.
