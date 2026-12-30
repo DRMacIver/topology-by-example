@@ -1,5 +1,5 @@
 ---
-name: σ-connected Toronto spaces with closed Gδ sets are indiscrete
+name: 'σ-connected Toronto spaces whose closed sets are $G_\delta$ are indiscrete'
 kind: implication
 hypotheses: [toronto, gdelta-space, sigma-connected]
 conclusion: indiscrete
@@ -17,8 +17,10 @@ is [indiscrete](../properties/indiscrete.md).
 Suppose $X$ were a counterexample. It is
 [$R_0$](gdelta-space-implies-r0.md), so the
 [countable case](countable-r0-not-indiscrete-implies-not-sigma-connected.md)
-is impossible. It is [$T_0$](infinite-toronto-not-t0-implies-indiscrete.md)
-and hence $T_1$. Connectedness now excludes isolated points.
+is impossible and $X$ is uncountable. It is
+[$T_0$](infinite-toronto-not-t0-implies-indiscrete.md)
+and hence $T_1$. Since $X$ is
+[connected](sigma-connected-implies-connected.md), it has no isolated points.
 Thus each [proper closed subset](toronto-small-closed.md) has cardinality
 less than $\kappa=|X|$.
 

@@ -4658,3 +4658,12 @@
   publisher: arXiv
   url: https://arxiv.org/abs/1302.4200
   notes: Page numbers are those of arXiv version 1.
+
+- id: kaplan-miller-simon-2013
+  kind: reference
+  authors: [Itay Kaplan, Benjamin Miller, Pierre Simon]
+  title: The Borel cardinality of Lascar strong types
+  year: 2013
+  publisher: arXiv
+  url: https://arxiv.org/abs/1301.1197
+  notes: Proposition 1.36 was checked in arXiv version 1.
