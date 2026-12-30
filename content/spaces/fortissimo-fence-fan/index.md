@@ -26,8 +26,8 @@ of all but countably many arms.
 
 The fan is [contractible](contractible.md), [paracompact](paracompact.md)
 and [strategically Rothberger](strategically-rothberger.md).
-The endpoints form a closed [Fortissimo space](../fortissimo-uncountable/index.md)
-and prevent both [K-analyticity](k-analytic.md) and a
+The endpoints form a [closed](results/endpoints.md)
+[Fortissimo space](../fortissimo-uncountable/index.md) and prevent both [K-analyticity](k-analytic.md) and a
 [Markov Rothberger strategy](markov-rothberger.md).
 
 These five properties are unchanged on passing to the

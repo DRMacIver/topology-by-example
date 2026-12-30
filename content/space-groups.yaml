@@ -117,7 +117,7 @@
 - id: fans
   name: Fans and sequential spaces
   spaces: [alpha-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
-           club-fan, fan-of-distinct-stars, tail-fan]
+           club-fan, fan-of-distinct-stars, tail-fan, fortissimo-fence-fan, reduced-fortissimo-fence-fan]
 - id: oscillating-rows
   name: Oscillating pairs of rows
   spaces: [oscillating-pairs, arens-fort-oscillating-pairs, tagged-oscillating-pairs,

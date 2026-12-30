@@ -1,5 +1,5 @@
 ---
-name: The fan of fences is K-analytic exactly when it has countably many labels
+name: A fan of fences with Fortissimo endpoints is K-analytic exactly when it has countably many labels
 kind: general
 concerns: {properties: [k-analytic, countable]}
 status: lean

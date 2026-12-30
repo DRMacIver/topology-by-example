@@ -1,5 +1,5 @@
 ---
-name: The fan of fences is paracompact
+name: Every fan of fences with Fortissimo endpoints is paracompact
 kind: general
 concerns: {properties: [paracompact, compact]}
 status: lean

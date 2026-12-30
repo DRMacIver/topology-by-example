@@ -1,5 +1,5 @@
 ---
-name: The second player has a winning strategy in the Rothberger game on the fan of fences
+name: The second player has a winning strategy in the Rothberger game on a fan of fences with Fortissimo endpoints
 kind: general
 concerns: {properties: [strategically-rothberger]}
 status: lean

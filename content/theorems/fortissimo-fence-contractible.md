@@ -1,5 +1,5 @@
 ---
-name: The fan of fences is contractible
+name: Every fan of fences with Fortissimo endpoints is contractible
 kind: general
 concerns: {properties: [contractible]}
 status: lean

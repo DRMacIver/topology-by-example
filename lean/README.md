@@ -6249,7 +6249,8 @@ General results extracted from solutions of open problems:
 - `Theorems/FortissimoFence/` joins fences with endpoints so that the endpoints
   form a closed Fortissimo subspace. `Cuts` and `Contraction` contract the space by
   truncating its arms, `Paracompact` refines covers and `Selection` treats the
-  Rothberger game and K-analyticity.
+  Rothberger game and K-analyticity. `Spaces/FortissimoFence/Endpoints` treats the
+  fan with real labels and its Kolmogorov quotient.
 - `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
   to control common roots. `CrossedExtensionCovers` lifts refinements
   using finitely many ancestors. `Operators/CrossedExtension` applies

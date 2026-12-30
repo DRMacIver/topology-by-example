@@ -22,7 +22,8 @@ The following conditions on $U\subseteq X$ define the open sets of a topology.
 * If $(i,\infty)\in U$, then $(i,d)\in U$ for all sufficiently large $R(d)$.
 * If $(p,\infty)\in U$, then $(i,\infty)\in U$ for all but countably many $i$.
 
-This space $X$ is the *fan of fences* with set of labels $I$. For $i\in I$
+This space $X$ is the *fan of fences with Fortissimo endpoints*, or in
+short the fan of fences, with set of labels $I$. For $i\in I$
 the set $\{i\}\times(D\cup\{\infty\})$ is the $i$-*arm*, the points $(i,z)$
 are the *initial vertices*, and $(i,\infty)$ is the *endpoint* of its arm.
 
