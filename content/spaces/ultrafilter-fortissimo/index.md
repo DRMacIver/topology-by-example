@@ -13,8 +13,9 @@ forms:
 ## Definition
 
 Let $F$ be the [Fortissimo space](../fortissimo-uncountable/index.md)
-on $\mathbb R$ and let $\mathcal U$ be a free ultrafilter on
-$\mathbb N$. Take the disjoint union of the underlying sets of $F$ and
+on $\mathbb R\cup\{p\}$, whose only nonisolated point is $p$, and let
+$\mathcal U$ be a free [ultrafilter](../../glossary/filter-and-ultrafilter.md)
+on $\mathbb N$. Take the disjoint union of the underlying sets of $F$ and
 $\mathbb N$. A nonempty set is open if its trace on $F$ is open in
 $F$ and its trace on $\mathbb N$ belongs to $\mathcal U$.
 
@@ -25,13 +26,14 @@ $V\cup\mathbb N$.
 
 ## Description
 
-The space is [hyperconnected](hyperconnected.md) and
-[biconnected](biconnected.md). Deleting the added points leaves a
-totally disconnected space, while [no single point](has-dispersion-point.md)
+The space is [T₁](t1.md), [hyperconnected](hyperconnected.md) and
+[biconnected](biconnected.md). Deleting the [countable set $\mathbb N$](has-countable-dispersion-set.md)
+leaves a totally disconnected space, while [no single point](has-dispersion-point.md)
 has this effect. Its [compact subsets are finite](anticompact.md), so
 [it is sequentially discrete](../../theorems/anticompact-t1-implies-sequentially-discrete.md).
 
-The distinguished point of $F$ gives a
+Playing first at the point $p$ of $F$ gives a
 [winning Rothberger strategy](strategically-rothberger.md).
-For finite or compact targets even [seeing the last two covers](results/two-covers.md)
-does not suffice for a finite-choice win.
+In the finite-choice games on [$k$-covers](results/two-covers.md) and
+[$\omega$-covers](results/finite-targets.md) the second player cannot win by
+using only the last two covers.

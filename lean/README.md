@@ -6612,6 +6612,8 @@ sequences in its complement and study self-maps of connected spaces.
   hemicompact exactly when both factors are.
 - `Theorems/ClosedUltrafilter` treats compact sets, countable dispersion sets and the
   Rothberger game in ultrafilter attachments with a countable core.
+  `Spaces/UltrafilterFortissimo` applies this to a Fortissimo space and shows that the
+  last two covers do not suffice for a win on finite or compact targets.
 - `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere

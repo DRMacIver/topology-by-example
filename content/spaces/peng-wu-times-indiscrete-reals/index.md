@@ -28,6 +28,9 @@ This makes the product
 [strongly locally homogeneous](../../theorems/real-tvs-topology-implies-strongly-locally-homogeneous.md)
 and [contractible](../../theorems/real-tvs-topology-implies-contractible.md),
 hence [rationally acyclic](../../theorems/contractible-implies-rationally-acyclic.md).
-Distinct points in the same fibre over $V$ have identical neighbourhoods.
-The product fails the [van Douwen D property](../../properties/van-douwen-d-space.md)
+Distinct points in the same fibre over $V$ have identical neighbourhoods,
+so the product is not $T_1$. It is
+[homogeneous](../../theorems/bihomogeneous-implies-homogeneous.md), since
+[topological groups are bihomogeneous](../../theorems/admits-topological-group-structure-implies-bihomogeneous.md).
+Thus it fails the [van Douwen D property](../../properties/van-douwen-d-space.md)
 because a [homogeneous D-space is $T_1$](../../theorems/homogeneous-van-douwen-d-space-implies-t1.md).
