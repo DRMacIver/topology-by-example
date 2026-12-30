@@ -25,7 +25,7 @@ open Cardinal hiding univ
 
 /-- The open subsets of one countable neighbourhood per point form
 a basis. No separation assumption is needed. -/
-theorem weight_of_locallyCountable {X : Type} [TopologicalSpace X]
+theorem weight_of_locallyCountable {X : Type*} [TopologicalSpace X]
     [h : LocallyCountableSpace X] (hc : #X ≤ 𝔠) : WeightAtMostContinuum X := by
   choose N hn he using h.out
   let B := ⋃ x, 𝒫 (N x)

@@ -27,7 +27,7 @@ namespace TopologyByExample.SpreadClosure
 
 open Cardinal hiding univ
 
-variable {X : Type} [TopologicalSpace X] [R0Space X]
+variable {X : Type*} [TopologicalSpace X] [R0Space X]
 
 private theorem isolated_closed {x : X} (hx : IsOpen ({x} : Set X)) :
     IsClosed ({x} : Set X) := by
