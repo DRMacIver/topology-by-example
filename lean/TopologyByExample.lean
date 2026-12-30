@@ -4408,6 +4408,12 @@ public import TopologyByExample.Spaces.RationalUpperSets
 public import TopologyByExample.Spaces.Rectangles
 public import TopologyByExample.Spaces.RefinedRationalColumns
 public import TopologyByExample.Spaces.RigidPoset
+public import TopologyByExample.Spaces.SpreadClosure.DenseExtension
+public import TopologyByExample.Spaces.SpreadClosure.FixedValues
+public import TopologyByExample.Spaces.SpreadClosure.Mates
+public import TopologyByExample.Spaces.SpreadClosure.Moves
+public import TopologyByExample.Spaces.SpreadClosure.Retain
+public import TopologyByExample.Spaces.SpreadClosure.RigidGround
 public import TopologyByExample.Spaces.RudinManifoldValues
 public import TopologyByExample.Spaces.RudinDiagonal.Original
 public import TopologyByExample.Spaces.RudinDiagonal.LinearLimits
