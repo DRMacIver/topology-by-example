@@ -4972,6 +4972,15 @@ public import TopologyByExample.Spaces.BranchHedgehog.Character
 public import TopologyByExample.Spaces.BranchHedgehog.BinaryExits
 public import TopologyByExample.Spaces.BranchHedgehog.CoverSize
 public import TopologyByExample.Spaces.BranchHedgehog.MapTightness
+public import TopologyByExample.Spaces.BranchHedgehog.EqualSlopes
+public import TopologyByExample.Spaces.BranchHedgehog.ExchangeInjection
+public import TopologyByExample.Spaces.BranchHedgehog.GroupTightness
+public import TopologyByExample.Spaces.BranchHedgehog.Involutions
+public import TopologyByExample.Spaces.BranchHedgehog.MarkedExits
+public import TopologyByExample.Spaces.BranchHedgehog.MovingSupport
+public import TopologyByExample.Spaces.BranchHedgehog.MovingTests
+public import TopologyByExample.Spaces.BranchHedgehog.Reindexing
+public import TopologyByExample.Spaces.BranchHedgehog.SmallHeights
 public import TopologyByExample.Spaces.BranchHedgehog.TipTails
 public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BranchHedgehog.Branches
