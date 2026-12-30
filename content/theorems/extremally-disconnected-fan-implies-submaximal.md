@@ -1,7 +1,7 @@
 ---
-name: Dense subsets are open under extremal disconnectedness and fan tightness at countable closed pseudocharacter
+name: Extremally disconnected Hausdorff spaces of countable fan tightness are submaximal
 kind: implication
-hypotheses: [extremally-disconnected, countable-fan-tightness, countable-closed-pseudocharacter]
+hypotheses: [extremally-disconnected, t2, countable-fan-tightness]
 conclusion: submaximal
 status: lean
 lean: TopologyByExample.ExtremalFan.submaximal
@@ -9,7 +9,7 @@ lean: TopologyByExample.ExtremalFan.submaximal
 ## Statement
 
 Every [extremally disconnected](../properties/extremally-disconnected.md)
-space with [countable closed pseudocharacter](../properties/countable-closed-pseudocharacter.md)
+space with the [Hausdorff property](../properties/t2.md)
 and [countable fan tightness](../properties/countable-fan-tightness.md)
 is [submaximal](../properties/submaximal.md).
 
