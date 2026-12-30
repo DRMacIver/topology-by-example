@@ -1,10 +1,10 @@
 ---
-name: 'Dense cozero subsets from local complete regularity'
+name: Dense cozero subsets of open sets under the countable chain condition
 kind: general
 concerns:
   properties: [quasi-regular, completely-regular, countable-chain-condition, cozero-complemented]
 status: lean
-lean: TopologyByExample.HalfLineBridges.Functions.dense_cozero
+lean: TopologyByExample.LocalCozero.dense_cozero
 ---
 ## Statement
 

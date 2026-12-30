@@ -5734,10 +5734,17 @@ General results extracted from solutions of open problems:
   `Exceptions` and `Outside` show that all but countably many points of the
   circles have closed neighbourhood bases. `RegularDense`, `Perfect`, `Ends` and
   `Dispersion` deduce quasi-regularity, the transfer of the closed Gδ property
-  and a countable dispersion set. `Spaces/OstaszewskiBridges` applies this to
-  Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
-  `ExampleHigh`, `ExampleRegular`).
+  and a countable dispersion set. `Layers`, `Filling` and `Upper` bound the
+  covering dimension by two when the centres have covering dimension zero.
+  `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
+  `ExampleHigh`, `ExampleRegular`, `ExampleDimension`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with
   countably many clopen sets injectively into a countable binary cube.
+- `Theorems/LocalCozero` treats quasi-regular spaces whose points have completely
+  regular neighbourhoods. `Support` finds a nonempty cozero set inside every nonempty
+  open set, so strongly connected spaces of this kind are indiscrete. `Cozero` finds
+  dense cozero subsets of open sets under the countable chain condition and deduces
+  that the space is cozero complemented. Both apply to locally pseudometrizable
+  spaces and to locally compact locally Hausdorff spaces.

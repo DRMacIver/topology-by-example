@@ -5,26 +5,29 @@ lean: TopologyByExample.HalfLineBridges.Example.dimension
 ---
 ## Statement
 
-Ostaszewski’s space with two circles has covering dimension exactly
-two, although every point has an open neighbourhood homeomorphic to
-an open interval.
+Ostaszewski’s space with two circles has
+[covering dimension](../../../properties/dim-at-most-one.md) exactly two.
 
 ## Proof
 
-The [three neighbourhoods at the two poles and a nonisolated centre](../dim-at-most-one.md)
-give the lower bound.
+The two poles and a nonisolated centre show that the covering dimension
+is [not at most one](../dim-at-most-one.md).
 
-For the upper bound, any two disjoint closed subsets of the centre
-space can be separated by a clopen set. Indeed, by
-[the closed-set dichotomy](../../ostaszewski-space/results/closed.md)
-one of the two is compact, since two sets with countable complements
-in an uncountable space must intersect. Cover that compact set by
-finitely many clopen sets missing the other, using zero-dimensionality,
-and take their union.
+For the upper bound we show that [Ostaszewski’s space](../../ostaszewski-space/index.md)
+$O$ is [ultranormal](../../../properties/ultranormal.md). Let $F$ and $H$
+be disjoint closed subsets of $O$. Each is
+[compact or has countable complement](../../ostaszewski-space/results/closed.md).
+Since $O$ is uncountable, two sets with countable complements intersect,
+so one of the two, say $F$, is compact. As $O$ is
+[zero-dimensional](../../ostaszewski-space/zero-dimensional.md), finitely
+many clopen sets missing $H$ cover $F$. Their union is a clopen set
+containing $F$ and missing $H$.
 
-It follows that the centres have covering dimension at most zero.
-For a finite open cover, split off a clopen set inside the first
-member containing all points outside the union of the other members.
-Repeat on the clopen remainder to get a disjoint open shrinking.
-The [upper bound for the two-circle construction](../../../theorems/two-circle-dimension-bound.md)
+Hence $O$ has
+[covering dimension at most zero](../../../theorems/ultranormal-iff-covering-dimension-zero.md).
+It is also [Hausdorff](../../ostaszewski-space/t2.md), hence $T_1$. The
+[upper bound for the two-circle construction](../../../theorems/two-circle-dimension-bound.md)
 now gives covering dimension at most two. $\blacksquare$
+
+The space is nevertheless [locally 1-Euclidean](../locally-one-euclidean.md),
+so every point has an open neighbourhood homeomorphic to an open interval.

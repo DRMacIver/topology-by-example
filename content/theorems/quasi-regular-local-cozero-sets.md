@@ -1,10 +1,10 @@
 ---
-name: 'Local complete regularity and small cozero sets'
+name: Open sets in quasi-regular spaces with completely regular neighbourhoods contain nonempty cozero sets
 kind: general
 concerns:
   properties: [quasi-regular, completely-regular, strongly-connected]
 status: lean
-lean: TopologyByExample.HalfLineBridges.Functions.inside
+lean: TopologyByExample.LocalCozero.inside
 ---
 ## Statement
 

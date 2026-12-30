@@ -23,9 +23,9 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Function Filter Topology TopologicalSpace
 
-namespace TopologyByExample.HalfLineBridges
+namespace TopologyByExample
 
-namespace Functions
+namespace LocalCozero
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -100,6 +100,6 @@ theorem indiscrete (hl : Local X) (hq : QuasiRegularSpace X)
   exact .of_forall_inseparable fun x y ↦ inseparable_iff_forall_isOpen.mpr fun U hu ↦
     ⟨key U hu x y, key U hu y x⟩
 
-end Functions
+end LocalCozero
 
-end TopologyByExample.HalfLineBridges
+end TopologyByExample

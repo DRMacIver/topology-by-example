@@ -20,9 +20,9 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 
 open Set Function Filter Topology TopologicalSpace
 
-namespace TopologyByExample.HalfLineBridges
+namespace TopologyByExample
 
-namespace Functions
+namespace LocalCozero
 
 variable {X : Type*} [TopologicalSpace X]
 
@@ -95,6 +95,6 @@ theorem complemented_compact [LocallyCompactSpace X] [LocallyHausdorffSpace X]
     (hc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
       S.Countable) : CozeroComplementedSpace X := complemented local_compact hq hc
 
-end Functions
+end LocalCozero
 
-end TopologyByExample.HalfLineBridges
+end TopologyByExample

@@ -60,8 +60,8 @@ Yet it is [not Lindelöf](lindelof.md). It therefore fails
 and hence [subparacompactness](../../theorems/subparacompact-implies-submetacompact.md).
 The space is [quasi-H-closed](quasi-h-closed.md) but not
 [almost hereditarily Lindelöf](almost-hereditarily-lindelof.md).
-Although locally a line, it does not have
-[covering dimension at most one](dim-at-most-one.md), and it is not
+Although locally a line, it has
+[covering dimension two](results/dimension.md), and it is not
 [semi-Hausdorff](semi-hausdorff.md).
 Its [fundamental group](results/fundamental-group.md) is free of rank
 $\aleph_1$.
