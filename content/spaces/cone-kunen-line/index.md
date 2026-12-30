@@ -12,7 +12,7 @@ conditions:
   lean: TopologyByExample.ConeKunenLine.nontrivial
 lean:
   type: TopologyByExample.ConeKunenLine.Space required_pos_ch
-  module: TopologyByExample.Spaces.CompactHausdorffBatch12ConnectedT5
+  module: TopologyByExample.Spaces.OstaszewskiFanOtherCones
 references:
 - source: handbook-set-theoretic-topology
   locator: Chapter 7 (Roitman)
