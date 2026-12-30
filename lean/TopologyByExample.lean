@@ -7240,6 +7240,7 @@ public import TopologyByExample.Spaces.UltraconnectedSupports
 public import TopologyByExample.Spaces.UltrafilterAttachment
 public import TopologyByExample.Spaces.UltrafilterChain
 public import TopologyByExample.Spaces.UltrafilterCofinite
+public import TopologyByExample.Spaces.TipExtension.Example
 public import TopologyByExample.Spaces.UltrafilterCoherence
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeLarge
 public import TopologyByExample.Spaces.UltrafilterCorkscrewTreeSpaces
