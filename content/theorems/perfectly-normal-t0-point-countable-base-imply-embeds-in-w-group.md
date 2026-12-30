@@ -15,6 +15,6 @@ Every [perfectly normal](../properties/perfectly-normal.md)
 
 ## Proof
 
-In a perfectly normal space each closed set is a zero set. Thus every
+In a perfectly normal space each closed set is a [zero set](../glossary/zero-and-cozero-sets.md). Thus every
 member of the basis is a cozero set, and the
 [cozero basis criterion](point-countable-cozero-base-w-group.md) applies. $\blacksquare$

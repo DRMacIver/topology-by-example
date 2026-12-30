@@ -8,7 +8,7 @@ lean: TopologyByExample.EmbedsInWGroup.of_coordinates
 ## Statement
 
 Let $X$ be [$T_0$](../properties/t0.md) and let $f_i:X\to\mathbb R$
-be continuous functions whose cozero sets form a
+be continuous functions whose [cozero sets](../glossary/zero-and-cozero-sets.md) form a
 [point-countable basis](../properties/point-countable-base.md),
 counting the indices. Then $X$
 [embeds in a topological $W$-group](../properties/embeds-in-w-group.md).
