@@ -10,6 +10,9 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.InducedTightness
 public import TopologyByExample.Theorems.ChartShrinking.Size
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.CompactHausdorffCore
+public import Mathlib.Topology.Metrizable.Urysohn
+public import Mathlib.Topology.GDelta.MetrizableSpace
 
 /-!
 # Hereditary separation and shrinking from a countable closure difference
@@ -47,17 +50,19 @@ theorem subspaces (h : AlmostClosure e) (hi : Function.Injective e) (he : Contin
   have : ZeroDimensionalSpace S := zeroDimensionalSpace_of_isInducing IsInducing.subtypeVal
   exact (h.restrict S).separation (hi.comp Subtype.val_injective) (he.comp continuous_subtypeVal)
 
-theorem perfect [T1Space X] [PerfectlyNormalSpace Y]
+theorem perfect [T1Space X]
     (h : AlmostClosure e) (hi : Function.Injective e) (he : Continuous e) :
     PerfectlyNormalSpace X := by
   have := (h.separation hi he).1
   exact { toNormalSpace := normal_of_ultranormal, closed_gdelta := fun _ ↦ h.closed he }
 
 /-- The continuum-sized bound applies separately in every subspace. -/
-theorem shrinking [T2Space X] [CountablyTightSpace X]
+theorem shrinking [T2Space X]
     (h : AlmostClosure e) (hi : Function.Injective e) (he : Continuous e)
     (ch : continuum.{0} = ℵ₁) (hc : #X ≤ 𝔠) (S : Set X) : ShrinkingSpace S := by
   obtain ⟨hu, hp⟩ := h.subspaces hi he S
+  have := h.hereditary hi
+  have : CountablyTightSpace X := CompactHausdorff.hereditarilySeparable_countablyTight
   have := CountablyTightSpace.subtype S
   exact ChartShrinking.continuum ch ⟨normal_of_ultranormal, inferInstance⟩
     ((h.restrict S).common.extent (rangeFactorization_injective.mpr

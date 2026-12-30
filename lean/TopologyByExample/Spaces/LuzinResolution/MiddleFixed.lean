@@ -89,6 +89,16 @@ theorem homeomorphism_fixed (h : SetTheory.ExistsLuzinSet) :
   obtain ⟨p, hp⟩ := universal ((restriction (thin h) hu).trans e)
   exact ⟨fun f ↦ ⟨p, hp f⟩⟩
 
+/-- For a suitable set of sites, one point of the midpoint section is
+fixed by every homeomorphism of the section. -/
+theorem common_fixed (h : SetTheory.ExistsLuzinSet) :
+    ∃ E : Set ℝ, Thin E ∧ ¬E.Countable ∧ (∀ x ∈ E, |x| ≤ 1) ∧ (∃ U, Placed E U) ∧
+      Nonempty (Components.singletons (Space E) ≃ₜ CountableRank.Space) ∧
+      ∃ p : Section E, ∀ f : Section E ≃ₜ Section E, f p = p := by
+  obtain ⟨E, ht, hn, hb, ⟨U, hu⟩, ⟨e⟩⟩ := choice h
+  obtain ⟨p, hp⟩ := universal ((restriction ht hu).trans e)
+  exact ⟨E, ht, hn, hb, ⟨U, hu⟩, ⟨e⟩, p, hp⟩
+
 end Midpoint
 
 end TopologyByExample.LuzinResolution

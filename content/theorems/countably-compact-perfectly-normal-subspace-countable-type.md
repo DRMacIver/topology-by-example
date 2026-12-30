@@ -11,8 +11,7 @@ lean: TopologyByExample.LuzinResolution.subspace_countable_type
 Every subspace of a [countably compact](../properties/countably-compact.md),
 [perfectly normal](../properties/perfectly-normal.md)
 [Hausdorff space](../properties/t2.md) is of
-[countable type](../properties/countable-type.md). In fact each
-compact subset of the subspace itself has countable outer character.
+[countable type](../properties/countable-type.md).
 
 ## Proof
 
@@ -29,3 +28,6 @@ $\overline{V_i}$ for every $i$, hence in $K$, a contradiction.
 
 Intersect the outer base with the given subspace.
 $\blacksquare$
+
+The proof does not enlarge $K$. Every compact subset of the subspace
+itself has countable character there.

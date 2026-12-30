@@ -1,20 +1,31 @@
 ---
-name: 'Every homeomorphism of the chosen midpoint section fixes the same point'
+name: 'A midpoint section with a point fixed by every homeomorphism'
 kind: general
 axioms: [exists-luzin-set]
 concerns:
   properties: [homeomorphism-fixed-point-property, fixed-point-property]
 status: lean
-lean: TopologyByExample.LuzinResolution.Midpoint.homeomorphism_fixed
+lean: TopologyByExample.LuzinResolution.Midpoint.common_fixed
 ---
 ## Statement
 
 Assume the [existence of a Luzin set](../axioms/exists-luzin-set.md).
-Use the sites chosen for the [infinite orbit example](luzin-resolution-orbits.md).
-There is a point of its midpoint section fixed by every
-autohomeomorphism.
+There are an open $U\subseteq(-1,1)$ and an uncountable $E\subseteq U$
+satisfying the [Luzin condition](luzin-resolution-sites.md) such that
+
+* every nonempty open subset of $U$ meets $E$ in uncountably many points,
+* the [subspace $S(X_E)$ of singleton components](luzin-resolution-prescribe.md)
+  in the [resolved prism](resolved-prism.md) $X_E$ is homeomorphic to the
+  [countable ordinal interval of infinite rank](../spaces/countable-infinite-rank-ordinal/index.md),
+* some point of the [midpoint section](resolved-prism-midpoint-section.md)
+  $M_E$ is fixed by every autohomeomorphism of $M_E$.
 
 ## Proof
+
+The interval is countable, compact and metrizable, so it has a nowhere
+dense copy in $(-1,1)$. The construction in the
+[prescription theorem](luzin-resolution-prescribe.md) for this copy
+gives $U$ and $E$ with the first two properties.
 
 The set of points without second countable neighbourhoods is
 intrinsic. So is the subspace of those points forming singleton

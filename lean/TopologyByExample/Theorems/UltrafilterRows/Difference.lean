@@ -57,6 +57,11 @@ theorem common (h : AlmostClosure e) : CommonClosure (Set.rangeFactorization e) 
   rw [closure_subtype, ← image_comp] at hx
   exact hx
 
+/-- The common closure condition holds for the map induced on every subspace. -/
+theorem common_subspaces (h : AlmostClosure e) (S : Set X) :
+    CommonClosure (Set.rangeFactorization (e ∘ (Subtype.val : S → X))) :=
+  (h.restrict S).common
+
 /-- A countable coordinate approximation plus its missed points is dense. -/
 theorem dense [SecondCountableTopology Y] (h : AlmostClosure e) (hi : Function.Injective e) :
     SeparableSpace X := by

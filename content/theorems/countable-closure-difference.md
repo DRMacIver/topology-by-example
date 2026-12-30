@@ -4,6 +4,10 @@ kind: general
 concerns: {properties: [hereditarily-separable, separable]}
 status: lean
 lean: TopologyByExample.UltrafilterRows.AlmostClosure.hereditary
+references:
+  - source: juhasz-kunen-rudin-1976
+    locator: '§1, pp. 998–1001'
+    note: 'construction of a refined topology on a set of reals'
 ---
 ## Statement
 
