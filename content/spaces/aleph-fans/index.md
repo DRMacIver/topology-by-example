@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AlephFans.Space
-  module: TopologyByExample.Spaces.AlephFans
+  module: TopologyByExample.Spaces.AlephFanOrder
 forms:
   subject: the space of fans of increasing cardinality
 ---

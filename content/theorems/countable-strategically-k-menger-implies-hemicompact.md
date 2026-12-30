@@ -1,5 +1,5 @@
 ---
-name: 'A $k$-Menger strategy on a countable space gives hemicompactness'
+name: 'Countable strategically $k$-Menger spaces are hemicompact'
 kind: implication
 hypotheses: [countable, strategically-k-menger]
 conclusion: hemicompact

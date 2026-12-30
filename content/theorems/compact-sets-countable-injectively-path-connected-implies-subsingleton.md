@@ -1,7 +1,7 @@
 ---
-name: The compact image of an injective path
+name: Injectively path connected spaces with countable compact sets have at most one point
 kind: implication
-hypotheses: [compact-sets-countable, injectively-path-connected]
+hypotheses: [injectively-path-connected, compact-sets-countable]
 conclusion: subsingleton
 status: lean
 lean: TopologyByExample.CompactSetsCountable.subsingleton

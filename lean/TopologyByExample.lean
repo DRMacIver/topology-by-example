@@ -4425,6 +4425,7 @@ public import TopologyByExample.Spaces.SingularTorontoNeighbourhoods
 public import TopologyByExample.Spaces.SmallDenseCubeValues
 public import TopologyByExample.Spaces.SorgenfreyCountableType
 public import TopologyByExample.Spaces.SplitArensFort
+public import TopologyByExample.Spaces.SplitBernsteinStack
 public import TopologyByExample.Spaces.SplitCompactum.Convergence
 public import TopologyByExample.Spaces.SquareFlaps
 public import TopologyByExample.Spaces.SquareFlapsCuts
@@ -4676,6 +4677,8 @@ public import TopologyByExample.Theorems.FSpaceNetwork
 public import TopologyByExample.Theorems.StarNetworkImages
 public import TopologyByExample.Theorems.SigmaDiscreteStars
 public import TopologyByExample.Theorems.CountableCompactSubsets
+public import TopologyByExample.Theorems.CountableCompactPaths
+public import TopologyByExample.Theorems.DiagonalCantorCopies
 public import TopologyByExample.Theorems.CountableNetworkProducts
 public import TopologyByExample.Theorems.CountableParacompactnessFrontiers
 public import TopologyByExample.Theorems.CountableProductCompactness
@@ -4714,6 +4717,8 @@ public import TopologyByExample.Theorems.DenseSetAssignments
 public import TopologyByExample.Theorems.DenseSetExamples
 public import TopologyByExample.Theorems.DenseSetStructure
 public import TopologyByExample.Theorems.DenseSets
+public import TopologyByExample.Theorems.DisplacedSets
+public import TopologyByExample.Theorems.MeagreNodec
 public import TopologyByExample.Theorems.DenseSplitting
 public import TopologyByExample.Theorems.DenseStrataCovers
 public import TopologyByExample.Theorems.DiagonalPowers
@@ -5420,6 +5425,7 @@ public import TopologyByExample.Spaces.ForkGroup
 public import TopologyByExample.Spaces.ForkPower
 public import TopologyByExample.Spaces.ForkTips
 public import TopologyByExample.Spaces.ForkTools
+public import TopologyByExample.Spaces.ForkedRealLine
 public import TopologyByExample.Spaces.FortBeta
 public import TopologyByExample.Spaces.FortPlank
 public import TopologyByExample.Spaces.FortissimoGraph
@@ -5525,6 +5531,8 @@ public import TopologyByExample.Spaces.LuzinHeights
 public import TopologyByExample.Spaces.HeightLeaves
 public import TopologyByExample.Spaces.TwinApexLayers
 public import TopologyByExample.Spaces.TwinApex
+public import TopologyByExample.Spaces.TwoDenseSingletons
+public import TopologyByExample.Spaces.TwoDenseSingletonsCardinals
 public import TopologyByExample.Spaces.RationalColumnBridges
 public import TopologyByExample.Spaces.MadMarkers
 public import TopologyByExample.Spaces.MadMarkerTests
@@ -5645,6 +5653,8 @@ public import TopologyByExample.Spaces.KannanHausdorff
 public import TopologyByExample.Spaces.KannanPropagation
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyFanBasis
+public import TopologyByExample.Spaces.KhalimskyFanFixedPoint
+public import TopologyByExample.Spaces.KhalimskyLineHomeomorphisms
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KhalimskyOmegaOne
 public import TopologyByExample.Spaces.KhalimskyOmegaOneOpen
@@ -6614,6 +6624,8 @@ public import TopologyByExample.Theorems.CompactTestsR1
 public import TopologyByExample.Theorems.CompactTraceChoices
 public import TopologyByExample.Theorems.CompactTraceSelection
 public import TopologyByExample.Theorems.CompactTupleSelections
+public import TopologyByExample.Theorems.CompactSubspaceSelections
+public import TopologyByExample.Theorems.CountableStrategicHemicompact
 public import TopologyByExample.Theorems.CoreCompactRefinement
 public import TopologyByExample.Theorems.CoreWeight
 public import TopologyByExample.Theorems.CountableWeakBases
@@ -6944,6 +6956,7 @@ public import TopologyByExample.Spaces.PseudoArcSquares
 public import TopologyByExample.Spaces.PseudoRay
 public import TopologyByExample.Spaces.PseudoTelescope
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.PseudocircleFiniteUpper
 public import TopologyByExample.Spaces.PseudocircleAspherical
 public import TopologyByExample.Spaces.PsiExamples
 public import TopologyByExample.Spaces.PsiSpaceFrechetGroup
@@ -7882,6 +7895,8 @@ public import TopologyByExample.Spaces.CantorFanPoles
 public import TopologyByExample.Spaces.CantorFanOrbits
 public import TopologyByExample.Spaces.CantorFanGroup
 public import TopologyByExample.Spaces.CantorFanExamples
+public import TopologyByExample.Spaces.CantorFanPoleCaps
+public import TopologyByExample.Spaces.CantorFanPolePaths
 public import TopologyByExample.Spaces.CirclePowerCylinder
 public import TopologyByExample.Spaces.CircleTowerTD
 public import TopologyByExample.Spaces.UpperRationalRay
@@ -7911,6 +7926,7 @@ public import TopologyByExample.Spaces.LinedPoset.Star
 public import TopologyByExample.Spaces.LinedPoset.Wings
 public import TopologyByExample.Spaces.DeterminedClassWitnesses
 public import TopologyByExample.Spaces.DuplicateHofmannLawson
+public import TopologyByExample.Spaces.DuplicateFigureEightPower
 public import TopologyByExample.Spaces.FibredLimitCopies
 public import TopologyByExample.Spaces.IntervalLeaves
 public import TopologyByExample.Spaces.IntervalTree
@@ -8387,6 +8403,8 @@ public import TopologyByExample.Theorems.DispersionLocallyConnectedObstructions
 public import TopologyByExample.Theorems.DispersionNetwork
 public import TopologyByExample.Theorems.DispersionOpenCovers
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionT0
+public import TopologyByExample.Theorems.MovingGenericPoints
 public import TopologyByExample.Theorems.DispersionSetOnlyMainClosures
 public import TopologyByExample.Theorems.DispersionSetWellFiltered
 public import TopologyByExample.Theorems.DispersionTail
@@ -9702,6 +9720,7 @@ public import TopologyByExample.Theorems.TwoDiscreteLayers
 public import TopologyByExample.Theorems.TwoLayerGroup
 public import TopologyByExample.Theorems.UltraHomotopy
 public import TopologyByExample.Theorems.UltraconnectedCovers
+public import TopologyByExample.Theorems.UltraconnectedHomotopy
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltraconnectedFixedPoints
 public import TopologyByExample.Theorems.UltraconnectedMetacompact
@@ -9841,6 +9860,8 @@ public import TopologyByExample.Spaces.TaggedSpace.Properties
 public import TopologyByExample.Spaces.UltrafilterCollapse
 public import TopologyByExample.Spaces.UltrafilterLevelsAnalytic
 public import TopologyByExample.Spaces.WideSetLayers
+public import TopologyByExample.Spaces.WideCofiniteLevels
+public import TopologyByExample.Spaces.AlephFanOrder
 public import TopologyByExample.Theorems.AlphaFiniteFactor
 public import TopologyByExample.Theorems.BaireChoquetProduct
 public import TopologyByExample.Theorems.BoundedCoversProduct

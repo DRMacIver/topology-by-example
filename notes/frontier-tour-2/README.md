@@ -45,8 +45,7 @@ a dense set of size continuum.
 What happens if we combine the distinguishing features of two nearly
 identical spaces? The [contrast sampler](../../docs/frontier-tour.md#compare-two-near-misses)
 pairs two spaces which each miss a different sign, with a proof of its
-opposite. At the strictest setting they agree on at least a hundred
-properties and differ on just the two signs among properties known on
+opposite. With the default settings they agree on at least a hundred properties and differ on just the two signs among properties known on
 both sides. Wider comparisons allow more differences.
 
 Four initial draws, each capped at 5,000 questions, gave 4,382

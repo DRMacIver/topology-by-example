@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.CantorFan
+public import TopologyByExample.Spaces.CantorFanPoleCaps
+public import TopologyByExample.Theorems.CantorFanProperties
 public import TopologyByExample.Theorems.CWComplexProperties
 import TopologyByExample.Spaces.Circle
 import Mathlib.SetTheory.Cardinal.Free

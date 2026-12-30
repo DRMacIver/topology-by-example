@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CantorFan.Space ℝ true
-  module: TopologyByExample.Spaces.CantorFanExamples
+  module: TopologyByExample.Spaces.CantorFanPolePaths
 forms:
   subject: the suspension of the Cantor cube of weight $\mathfrak c$
 ---

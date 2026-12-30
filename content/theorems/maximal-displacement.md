@@ -1,5 +1,5 @@
 ---
-name: Covering the points moved by a homeomorphism
+name: The points moved by a homeomorphism lie in three translates of a set disjoint from its image
 kind: general
 concerns:
   properties: [homeomorphism-fixed-point-property]

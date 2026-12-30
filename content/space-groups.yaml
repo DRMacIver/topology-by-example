@@ -9,7 +9,8 @@
   spaces: [empty-space, one-point-space, three-point-discrete, sierpinski-space, sierpinski-square,
            sierpinski-cube, four-point-crown, crown-with-leaves, nonzero-sign-triples, antipodal-sign-triples, two-pole-antipodal-sign-triples, two-pole-sign-triples, sign-triple-symmetry-quotient, point-plus-sierpinski,
            point-plus-indiscrete-pair, finite-discrete-plus-indiscrete-pair, two-indiscrete-pairs, indiscrete-pair-closed-extension,
-           indiscrete-pair-open-extension, pseudocircle]
+           indiscrete-pair-open-extension, pseudocircle,
+           two-dense-singletons]
 - id: euclidean
   name: Euclidean spaces and manifolds
   spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus, punctured-tori,
@@ -28,7 +29,7 @@
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, finite-block-partition, sum-finite-stars, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
-           cofinite-topology, cofinite-cube, cofinite-whiskers, cofinite-torus, punctured-cofinite-torus, uncountably-many-copies-of-cofinite-torus, cofinite-reals-times-plane, affine-hyperplanes, polynomial-shears, cocountable-topology, singular-toronto, toronto-rows, finite-rows, lower-toronto, double-pointed-cocountable, hart-modified-cocountable, shared-cofinite-core, cocountable-three-levels,
+           cofinite-topology, cofinite-cube, cofinite-whiskers, cofinite-torus, punctured-cofinite-torus, uncountably-many-copies-of-cofinite-torus, cofinite-reals-times-plane, affine-hyperplanes, polynomial-shears, wide-cofinite-levels, cocountable-topology, singular-toronto, toronto-rows, finite-rows, lower-toronto, double-pointed-cocountable, hart-modified-cocountable, shared-cofinite-core, cocountable-three-levels,
            uniform-cone-cocountable-reals]
 - id: chains-and-extensions
   name: Finite chains and extensions
@@ -70,7 +71,8 @@
   name: Doubled points and non-Hausdorff manifolds
   spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,
            modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner, doubled-sigma-corner, doubled-fortissimo,
-           rigid-bridged-line, periodic-bridged-line, bridged-hawaiian-earring]
+           rigid-bridged-line, periodic-bridged-line, bridged-hawaiian-earring,
+           forked-real-line]
 - id: real-line-refinements
   name: Refinements of the real line
   spaces: [alternating-line, sorgenfrey-line, sorgenfrey-plane, k-topology, k-interval, rational-sequence-topology, michael-line,
@@ -108,7 +110,8 @@
            one-point-todorcevic-strong-s, ostaszewski-compactification, opc-sigma-product-real-lines]
 - id: compact-squares
   name: Concentric circles and the Alexandroff square
-  spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
+  spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor,
+           duplicate-figure-eight-power]
 - id: fans
   name: Fans and sequential spaces
   spaces: [alpha-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
@@ -189,7 +192,7 @@
            nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, alexandrov-lex-sum, non-coherent-alexandrov, countable-upper-faces, rooted-fork, descending-comb, descending-two-arms,
            almost-disjoint-noetherian-nat, branch-mad, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
            khalimsky-sequence-interval, rationals-sierpinski-wedge, real-line-sierpinski-wedge, sierpinski-circle, mixed-ray, cantor-two-origins,
-           circle-doubled-sequence, open-extension-cofinite-naturals, cofinite-point-open-extension-cofinite-naturals, pseudocircle-cofinite-extension, cofinite-suspension, double-cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
+           circle-doubled-sequence, open-extension-cofinite-naturals, cofinite-point-open-extension-cofinite-naturals, pseudocircle-cofinite-extension, pseudocircle-finite-upper, cofinite-suspension, double-cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
            cofinite-with-discrete-tail]
 - id: polish-and-rigid
   name: Polish, infinite-dimensional, and rigid spaces
@@ -201,7 +204,7 @@
            large-rigid-dyadic-continuum, punctured-large-rigid-dyadic-continuum, nonseparable-rigid-cw-complex-component, nonseparable-rigid-cw-complex, punctured-rigid-square-sum, rigid-rational-sequence-space, luzin-midpoint-axis]
 - id: scattered-and-dowker
   name: Scattered spaces, quotients, and Dowker constructions
-  spaces: [balogh-dowker, luzin-levels, marked-balogh, interval-fan-marked-balogh,
+  spaces: [balogh-dowker, split-bernstein-stack, luzin-levels, marked-balogh, interval-fan-marked-balogh,
            marked-balogh-fan-plus-figure-eight, rigid-dowker, solomon-repeated-isolated-levels, double-solomon,
            double-solomon-repeated-isolated-levels, scattered-double-interval,
            scattered-omega-one-interval, scattered-omega-one-double-top,

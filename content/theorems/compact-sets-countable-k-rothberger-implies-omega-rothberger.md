@@ -14,7 +14,8 @@ space is [$\omega$-Rothberger](../properties/omega-rothberger.md).
 
 ## Proof
 
-Each compact subspace is Rothberger. Assign a different cover index to
+Each compact subspace is countable and hence Rothberger. Given a
+sequence of open covers of it, assign a different cover index to
 each of its points and choose a member of that cover containing the
 point. Make arbitrary choices at the remaining indices.
 

@@ -1,7 +1,7 @@
 ---
-name: Discreteness from local injective paths and countable compact sets
+name: Locally injectively path connected spaces with countable compact sets are discrete
 kind: implication
-hypotheses: [compact-sets-countable, locally-injectively-path-connected]
+hypotheses: [locally-injectively-path-connected, compact-sets-countable]
 conclusion: discrete
 status: lean
 lean: TopologyByExample.CompactSetsCountable.discrete

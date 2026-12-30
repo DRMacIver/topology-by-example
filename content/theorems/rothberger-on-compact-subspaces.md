@@ -1,5 +1,5 @@
 ---
-name: Rothberger selection on compact subspaces
+name: '$k$-Rothberger spaces with Rothberger compact subspaces are Rothberger'
 kind: general
 concerns:
   properties: [k-rothberger, rothberger]

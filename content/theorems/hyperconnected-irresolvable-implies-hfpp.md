@@ -1,5 +1,5 @@
 ---
-name: Fixed points in hyperconnected irresolvable spaces
+name: Hyperconnected irresolvable spaces have the homeomorphism fixed-point property
 kind: implication
 hypotheses: [hyperconnected, ~resolvable]
 conclusion: homeomorphism-fixed-point-property

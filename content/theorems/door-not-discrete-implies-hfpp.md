@@ -1,5 +1,5 @@
 ---
-name: Fixed points in nondiscrete door spaces
+name: Nondiscrete door spaces have the homeomorphism fixed-point property
 kind: implication
 hypotheses: [door, ~discrete]
 conclusion: homeomorphism-fixed-point-property

@@ -1,5 +1,5 @@
 ---
-name: An open set of fixed points
+name: Homeomorphisms of hyperconnected irresolvable spaces fix a nonempty open set pointwise
 kind: general
 concerns:
   properties: [hyperconnected, resolvable, homeomorphism-fixed-point-property]

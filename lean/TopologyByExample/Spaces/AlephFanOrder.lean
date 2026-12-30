@@ -30,6 +30,7 @@ namespace TopologyByExample.AlephFans
 
 open Space
 
+/-- The roots are isolated in the derived set, so the second derived set is empty. -/
 theorem rank : FiniteCantorBendixsonRankSpace Space := by
   have roots : ∀ x ∈ cbDerivedSet (univ : Set Space), ∃ n, x = root n := by
     rintro (n | ⟨n, k, a⟩) hx
@@ -238,6 +239,7 @@ private theorem between {U : Set Space} {n m : ℕ} (a : Index n) (hr : root n �
       have hk := Sum.Lex.inr_le_inr_iff.mp h.2
       exact hk
 
+/-- Placing half of each level on either side of the root orders the fans. -/
 theorem orderable : ∃ o : LinearOrder Space, @OrderTopology Space _ o.toPreorder := by
   refine ⟨fanOrder, ⟨le_antisymm rays ?_⟩⟩
   intro U ho

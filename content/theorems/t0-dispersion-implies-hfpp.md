@@ -1,5 +1,5 @@
 ---
-name: Fixed points in T₀ spaces with a dispersion point
+name: T₀ spaces with a dispersion point have the homeomorphism fixed-point property
 kind: implication
 hypotheses: [t0, has-dispersion-point]
 conclusion: homeomorphism-fixed-point-property
@@ -14,10 +14,11 @@ Every [$T_0$ space](../properties/t0.md) with a
 
 ## Proof
 
-The [$T_1$ case](t1-dispersion-implies-hfpp.md) is known. Otherwise
-choose a nonclosed singleton $\{a\}$ and a point $b\ne a$ in its
+If the space is $T_1$, then
+[every homeomorphism has a fixed point](t1-dispersion-implies-hfpp.md). Otherwise choose a nonclosed singleton $\{a\}$ and a point $b\ne a$ in its
 closure. Every neighbourhood of $b$ contains $a$, so $\{a,b\}$ is
-connected. Every dispersion point must therefore be one of $a,b$.
+connected and does not lie in the complement of a dispersion point.
+Every dispersion point is therefore one of $a,b$.
 
 A homeomorphism permutes the dispersion points, since deleting
 corresponding points gives homeomorphic subspaces. If it moved a

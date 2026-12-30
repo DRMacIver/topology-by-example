@@ -70,6 +70,7 @@ private theorem contains_tail {U : Set Space} (ho : IsOpen U) (hu : U.Nonempty) 
   obtain ⟨hxy, hmy⟩ := max_le_iff.mp (show max x.row (m + 1) ≤ y.row from hy)
   exact by_contra fun h ↦ Nat.not_le_of_gt hmy (hm (mem_image_of_mem _ ⟨hxy, h⟩))
 
+/-- The tails form a countable π-base. -/
 theorem piWeight : CountablePiWeight Space := by
   refine ⟨range tail, ⟨?_, ?_⟩, countable_range tail⟩
   · rintro _ ⟨n, rfl⟩
@@ -84,6 +85,7 @@ private theorem dense_tail (n : ℕ) : Dense (tail n) := by
   obtain ⟨m, hm⟩ := contains_tail ho hu
   exact ⟨⟨max m n, ∅⟩, hm (le_max_left m n), le_max_right m n⟩
 
+/-- The complements of the tails are nowhere dense and cover the space. -/
 theorem meagre : ¬ ¬ IsMeagre (univ : Set Space) := by
   apply not_not.mpr
   refine isMeagre_iff_countable_union_isNowhereDense.mpr
@@ -113,6 +115,8 @@ private theorem avoid {E : Set Space} (h : E.Countable) (n : ℕ) :
     fun a _ ↦ ⟨⟨n, a⟩, hall a, rfl⟩
   exact not_countable (countable_univ_iff.mp ((h.image _).mono hu))
 
+/-- Two dense Gδ sets each contain a tail up to countably many points, so they meet in
+every row far enough along. -/
 theorem volterra : VolterraSpace Space := by
   intro A B da ga db gb
   obtain ⟨a, ha⟩ := da.nonempty

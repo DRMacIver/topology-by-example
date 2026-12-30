@@ -1,5 +1,5 @@
 ---
-name: Moving a generic point and a closed point
+name: A homeomorphism without fixed points moves a generic point and a closed point through four points
 kind: general
 concerns:
   properties: [has-generic-point, has-closed-point, homeomorphism-fixed-point-property, at-least-four-points]

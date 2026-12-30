@@ -30,8 +30,11 @@ variable {X : Type*} [TopologicalSpace X]
 
 /-- A closed uncountable piece retained in the construction. -/
 private structure Piece (X : Type*) [TopologicalSpace X] where
+  /-- The underlying set. -/
   carrier : Set X
+  /-- The set is closed. -/
   closed : IsClosed carrier
+  /-- The set is uncountable. -/
   large : ¬ carrier.Countable
 
 /-- Retain an uncountable closed part on the outside of a Gδ set. -/

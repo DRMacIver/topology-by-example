@@ -25,6 +25,7 @@ open Set
 
 namespace TopologyByExample
 
+/-- A meagre nodec space is a countable union of closed discrete subspaces. -/
 theorem NodecSpace.sigmaClosedDiscrete {X : Type*} [TopologicalSpace X] (h : NodecSpace X)
     (hm : ¬ ¬ IsMeagre (univ : Set X)) : SigmaClosedDiscreteSpace X := by
   obtain ⟨S, hS, hc, hu⟩ := isMeagre_iff_eq_countable_union_isNowhereDense.mp (not_not.mp hm)

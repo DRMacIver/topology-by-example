@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Spaces.LeafBundle007
+public import TopologyByExample.Spaces.FanCover
+public import TopologyByExample.Spaces.KhalimskyFanBasis
 public import TopologyByExample.Theorems.PolishSpacesProperties
 
 /-!

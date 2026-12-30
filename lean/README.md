@@ -351,6 +351,7 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   properties in a submaximal P-space.
 * `Theorems/OrbitSizes`, `SubmaximalOrbits`, `Spaces/GrowingIntervals`,
   `AlephFans` and `AlephFanSheets` analyse homeomorphism orbits.
+  `AlephFanOrder` orders the fans and bounds their Cantor–Bendixson rank.
   `Spaces/RealStars`, `RealStarsBases`, `RealStarsCovers` and
   `RealStarsFunctions` treat stars with real-valued edge labels.
 * `Theorems/NodecCompactSubspaces`, `TwoTopsDensity`,
@@ -2870,6 +2871,7 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/ThickFan.lean`, `ThickLimits.lean` and `ThickSpines.lean` study pseudocompact fans with a filter on the row limits.
 - `TopologyByExample/Spaces/BranchPair.lean`, `BranchCover.lean` and `BranchFacts.lean` give a non-Hausdorff Fréchet–Urysohn space with KC square.
 - `TopologyByExample/Spaces/FanCover.lean` studies compact sets, covers and sequences in the Khalimsky fan.
+  `KhalimskyFanFixedPoint.lean` proves the fixed-point property.
 - `TopologyByExample/Spaces/SharedUnbounded.lean` constructs an unbounded continuous function on the shared ultrafilter space.
 - `TopologyByExample/Theorems/CofiniteRow.lean` adds a common convergent sequence to a space.
 - `TopologyByExample/Theorems/RightAttachment.lean` adds rational shadows and a tip, with transfers in `RightCompact`, `RightDispersion`, `RightRegular`, `RightSequence` and `RightSize`.
@@ -2892,6 +2894,8 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Theorems/WedgeSequences.lean` transfers nontrivial convergent sequences from a summand to a wedge sum.
 - `TopologyByExample/Theorems/LocalExtremal.lean` and `PseudoExtremal.lean` give two criteria for local connectedness of extremally disconnected spaces.
 - `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
+  `KhalimskyLineHomeomorphisms.lean` shows that its homeomorphisms are determined by the
+  images of two neighbours.
 - `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
   the open long ray, the closed long ray (`OnePoint LongRay`) and the long line.
 - `TopologyByExample/Spaces/MetricFan.lean`, `TopologyByExample/Spaces/SequentialFan.lean`,
@@ -3738,8 +3742,8 @@ arc connectedness of indiscrete locally arc-connected spaces.
     `ℂP²`, `S²` and `S³`.
   - `TopologyByExample/Spaces/CircleWedgeGadgets.lean`: `S¹ ∨ K` and `(S¹ ∨ K) × S³`.
 
-- `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
-  point that is not T₀ is indiscrete.
+- `TopologyByExample/Theorems/DispersionT0.lean`: a homeomorphism of a T₀ space
+  fixes every dispersion point.
 - `TopologyByExample/Theorems/BiconnectedWellFiltered.lean`: every biconnected
   space is well-filtered, with no separation axiom assumed. A minimal closed set
   witnessing a failure would carry an ultrafilter of sets with nonempty relative
@@ -5691,6 +5695,36 @@ space to the neighbourhood filter of its nonisolated point, and `Spaces/Sierpins
 `Spaces/MetricStar` and `Spaces/MetricStarCardinals` define metrizable almost discrete spaces of prescribed cardinality.
 `Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
 or locally homeomorphic to the real line.
+
+## Fixed points, category and compact sets
+
+`Theorems/DisplacedSets` covers the points moved by a homeomorphism by three
+translates of a set disjoint from its image. This gives fixed points in
+hyperconnected irresolvable spaces and in nondiscrete door spaces.
+`Theorems/MovingGenericPoints` finds four points in a space where a generic
+point and a closed point both move. `Spaces/TwoDenseSingletons` attains the
+bound and `TwoDenseSingletonsCardinals` computes its cardinal functions.
+
+`Spaces/ForkedRealLine` contracts compact families in the branching line, and
+all of the subspace with a single branching time.
+`Spaces/CantorFanPoleCaps` and `CantorFanPolePaths` show that a suspended
+Cantor cube is a union of two contractible open sets, yet has an uncountable
+fundamental group when the cube has infinitely many factors.
+`Spaces/DuplicateFigureEightPower` and `PseudocircleFiniteUpper` keep the
+fundamental group of a retract in an almost P-space and in a locally finite
+pseudonormal space. `Theorems/UltraconnectedHomotopy` contracts sphere maps
+into ultraconnected spaces without injective convergent sequences.
+
+`Spaces/WideCofiniteLevels` is a meagre Volterra space with a countable
+π-base, and `Theorems/MeagreNodec` covers a meagre nodec space by countably
+many closed discrete subspaces.
+`Theorems/CompactSubspaceSelections` lifts Rothberger selections from compact
+subspaces in a k-Rothberger space. `Theorems/CountableStrategicHemicompact`
+obtains hemicompactness from a winning strategy on a countable space.
+`Spaces/SplitBernsteinStack` is a scattered Lindelöf space whose square is
+not Lindelöf. `Theorems/CountableCompactPaths` compares injective paths with
+countable compact sets, and `Theorems/DiagonalCantorCopies` finds a Cantor set
+in every uncountable compact space with a Gδ diagonal, without separation axioms.
 
 ## Compactness and selection games: modules
 

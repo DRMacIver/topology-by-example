@@ -87,16 +87,20 @@ open AlexandroffDuplicate
 /-- The power is taken with the ordinary product topology before duplication. -/
 abbrev Space := AlexandroffDuplicate (ℝ → FigureEight)
 
+/-- The inner layer is nonempty. -/
 theorem nonempty : Nonempty Space := Nonempty.map inner inferInstance
 
+/-- The two copies of any point are distinct. -/
 theorem nontrivial : Nontrivial Space := by
   let x : ℝ → FigureEight := fun _ ↦ Bouquet.center
   exact ⟨⟨inner x, outer x, inner_ne_outer _ _⟩⟩
 
+/-- The duplicate of a compact power is compact. -/
 theorem compactSpace : CompactSpace Space := by
   have := FigureEight.compactSpace
   infer_instance
 
+/-- Every nonempty Gδ set has nonempty interior, since the power has uncountably many factors. -/
 theorem almostP : AlmostPSpace Space := by
   have : Nontrivial FigureEight := Bouquet.nontrivial
   exact almostP_of_power

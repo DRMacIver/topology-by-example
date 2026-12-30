@@ -1,5 +1,5 @@
 ---
-name: Weak contractibility of ultraconnected spaces without injective convergent sequences
+name: Nonempty ultraconnected spaces without nontrivial convergent sequences are weakly contractible
 kind: implication
 hypotheses: [ultraconnected, ~has-nontrivial-convergent-sequence, ~empty-space-property]
 conclusion: weakly-contractible
@@ -15,8 +15,8 @@ is [weakly contractible](../properties/weakly-contractible.md).
 
 ## Proof
 
-The space is nonempty by hypothesis. It remains to contract every
-map from a sphere. Let $f\colon S^n\to X$ be continuous. If its image were infinite,
+Let $X$ be such a space and let $f\colon S^n\to X$ be continuous. We show
+that $f$ is homotopic to a constant map. If its image were infinite,
 we could choose a sequence of points of the sphere with pairwise
 distinct images. Passing to a convergent subsequence on the sphere
 would give an injective convergent sequence in $X$.

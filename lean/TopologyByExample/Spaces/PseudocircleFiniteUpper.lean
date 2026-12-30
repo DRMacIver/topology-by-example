@@ -66,6 +66,7 @@ open FiniteUpper
 /-- The product with the upper Vietoris hyperspace of the discrete reals. -/
 abbrev Space := Pseudocircle × FiniteUpper (WithDiscreteTopology ℝ)
 
+/-- The nonempty subsets of a finite set form a finite open set. -/
 theorem locallyFinite : LocallyFiniteSpace Space := by
   refine ⟨fun ⟨x, A⟩ ↦ ?_⟩
   refine ⟨univ ×ˢ box (A.val : Set (WithDiscreteTopology ℝ)), ?_,
@@ -73,6 +74,7 @@ theorem locallyFinite : LocallyFiniteSpace Space := by
   exact (isOpen_univ.prod (open_box (isOpen_discrete _))).mem_nhds
     ⟨mem_univ x, Subset.rfl⟩
 
+/-- The only countable closed set is empty. -/
 theorem pseudonormal : PseudonormalSpace Space := by
   have : Uncountable (WithDiscreteTopology ℝ) := ⟨DiscreteReals.not_countable⟩
   refine ⟨fun {S T} hc hs _ _ ↦ ?_⟩

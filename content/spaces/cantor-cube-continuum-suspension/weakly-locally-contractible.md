@@ -5,12 +5,11 @@ lean: TopologyByExample.CantorFan.suspension_weaklyLocallyContractible
 lean_proof: >-
   TopologyByExample.CantorFan.suspension_weaklyLocallyContractible ℝ
 ---
-Write $q(b,t)$ for the image of $(b,t)$ in the suspension. Delete
-the upper pole. On this open set the homotopy
+Write $q(b,t)$ for the image of $(b,t)$ in the suspension. Delete the upper pole. The homotopy
 $$
  H(s,q(b,t))=q(b,(1-s)t)
 $$
-contracts this open set to the lower pole. The only ambiguous choice
+contracts the remaining open set to the lower pole. The only ambiguous choice
 of $b$ occurs at $t=0$, where the homotopy fixes the pole.
 
 The product of the identity on the interval with $q$ is a

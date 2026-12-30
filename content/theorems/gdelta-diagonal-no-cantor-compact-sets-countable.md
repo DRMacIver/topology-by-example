@@ -1,5 +1,5 @@
 ---
-name: A Cantor copy in every uncountable compact set under a $G_\delta$ diagonal
+name: 'Compact sets are countable in spaces with a $G_\delta$ diagonal and no Cantor set'
 kind: implication
 hypotheses: [gdelta-diagonal, ~contains-cantor-set]
 conclusion: compact-sets-countable
@@ -16,8 +16,8 @@ and [contains no Cantor set](../properties/contains-cantor-set.md), then
 
 Suppose $K$ is an uncountable compact subspace. Work throughout in
 $K$, which inherits the diagonal condition. Choose
-[closed sets $D_0,D_1,\ldots$ separating ordered pairs](lindelof-diagonal-closed-separation.md).
-Each $D_n$ is compact, so it is a
+[closed sets $D_0,D_1,\ldots$ separating ordered pairs](lindelof-diagonal-closed-separation.md):
+for distinct $x,y\in K$ some $D_n$ contains $x$ and misses $y$. Each $D_n$ is compact, so it is a
 [$G_\delta$ in $K$](lindelof-gdelta-diagonal-compact-subsets.md).
 Thus its complement is a countable union of closed sets.
 
