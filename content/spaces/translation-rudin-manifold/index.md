@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinDiagonal.Surface
-  module: TopologyByExample.Spaces.RudinDiagonal.Continuum
+  module: TopologyByExample.Spaces.ChartLoops.Results
 references:
   - {source: rudin-1990-two-manifolds, locator: "§1, pp. 138–140", note: "Underlying construction. The vertical changes of parameter are modified here."}
 forms:
@@ -54,6 +54,8 @@ The surface is [path connected](path-connected.md),
 [countably paracompact](countably-paracompact.md). It has
 [countable extent](countable-extent.md) and a
 [discrete subspace of cardinality continuum](results/discrete-subset.md).
+The [fundamental group](results/fundamental-group.md) is free of rank
+$\mathfrak c$, and all higher homotopy groups vanish.
 
 Its [shrinking property is equivalent to the continuum hypothesis](shrinking.md).
 When that hypothesis fails, the surface is

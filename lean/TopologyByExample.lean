@@ -4381,6 +4381,10 @@ public import TopologyByExample.Spaces.RudinDiagonal.Realcompact
 public import TopologyByExample.Spaces.RudinDiagonal.Continuum
 public import TopologyByExample.Spaces.RudinDiagonal.Independence
 public import TopologyByExample.Spaces.RudinDiagonal.OriginalShrinking
+public import TopologyByExample.Spaces.ChartLoops.Atlases
+public import TopologyByExample.Spaces.ChartLoops.Order
+public import TopologyByExample.Spaces.ChartLoops.Results
+public import TopologyByExample.Spaces.ChartLoops.Sides
 public import TopologyByExample.Spaces.RudinDiagonal.Separation
 public import TopologyByExample.Spaces.RudinDiagonal.Shrinkage
 public import TopologyByExample.Spaces.RudinDiagonal.Spread
