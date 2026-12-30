@@ -8,7 +8,7 @@ conditions:
 - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ProjectiveTree.Space required_pos_binary_2d_souslin_2d_tree required_pos_ch
-  module: TopologyByExample.Spaces.ProjectiveTree.ProductValues
+  module: TopologyByExample.Spaces.ProjectiveTree.Weight
 forms:
   subject: the interval-coloured Souslin tree
 ---
