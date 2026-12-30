@@ -5330,6 +5330,12 @@ public import TopologyByExample.Spaces.FiniteSupportFilters
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportScott
+public import TopologyByExample.Spaces.FiniteRows
+public import TopologyByExample.Spaces.FiniteRows.Countability
+public import TopologyByExample.Spaces.FiniteRows.Games
+public import TopologyByExample.Spaces.FiniteRows.Limits
+public import TopologyByExample.Spaces.FiniteRows.Local
+public import TopologyByExample.Spaces.FiniteRows.Paths
 public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Theorems.ProductiveMichael
 public import TopologyByExample.Theorems.ProjectiveCompactClosure
