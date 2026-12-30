@@ -4228,6 +4228,8 @@ public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.BoundaryGerms.Arcs
 public import TopologyByExample.Spaces.BoundaryGerms.Dense
+public import TopologyByExample.Spaces.BoundaryGerms.CountableDimension
+public import TopologyByExample.Spaces.BoundaryGerms.InfiniteDimension
 public import TopologyByExample.Spaces.BoundaryGerms.Diagonal
 public import TopologyByExample.Spaces.BoundaryGerms.Distinct
 public import TopologyByExample.Spaces.BoundaryGerms.Exchange
