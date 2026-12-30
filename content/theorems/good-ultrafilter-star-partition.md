@@ -1,5 +1,5 @@
 ---
-name: Dense star-compact pieces with the same Stone–Čech compactification
+name: Good ultrafilter spaces split into dense star-compact pieces with the same Stone–Čech compactification
 kind: general
 concerns: {properties: [star-compact, omega-resolvable, countable-sets-closed]}
 status: lean
@@ -7,16 +7,23 @@ lean: TopologyByExample.StarUltrafilters.resolution
 ---
 ## Statement
 
-In the [good ultrafilter construction](compact-open-image-star-compact-weak-p.md)
-one can partition $X$ into $|X|$ dense star-compact subspaces.
-Each piece realizes every pattern on $K$ and at most $\lambda=2^{2^\kappa}$
-Boolean coordinates. Each has the same Stone–Čech compactification
-$K\times 2^J$ as $X$, with the identification given by the original map
-on the piece.
+Let $X$ be the [good ultrafilter space](good-ultrafilter-large-intersections.md)
+given by an uncountable regular cardinal $\kappa$, a nonempty
+[compact](../properties/compact.md) [Hausdorff](../properties/t2.md) space
+$K$ with $|K|\le\kappa$ and a map $g:A\to K\times 2^J$. Put
+$\lambda=2^{2^\kappa}$ and $e(q)=\lim_q g$ for $q\in X$.
+
+There is a partition of $X$ into $2^\lambda$ dense
+[star-compact](../properties/star-compact.md) subspaces $D$ such that
+$e|_D$ has [full projections up to $\lambda$](boolean-full-projection-extension.md)
+and there is a homeomorphism from the
+[Stone–Čech compactification](../glossary/stone-cech-compactification.md)
+$\beta D$ onto $K\times 2^J$ whose composite with the canonical map
+$D\to\beta D$ is $e|_D$.
 
 ## Proof
 
-Write $\mu=2^\lambda=|X|$ and let $A$ be the set of $\mu$ atoms.
+Write $\mu=2^\lambda=|A|$, and call the elements of $A$ *atoms*.
 A prescription consists of a point of $K$ and values for at most
 $\lambda$ bits. There are at most $\mu$ prescriptions, since
 $|J|=\mu$ and $\mu^\lambda=\mu$. Each has $\mu$ realizations among
@@ -39,6 +46,8 @@ Apply the [star-compactness criterion](star-compact-disjoint-supports.md)
 as in the construction of $X$. The cellularity and small-support
 bounds still hold by the full projections. The only additional
 point is that every test defining $D_i$ asks for a fixed set of
-atoms to belong to the ultrafilter. Such a test passes to an
+atoms to belong to the ultrafilter. Such a condition passes to an
 [ultrafilter sum](good-ultrafilter-disjoint-sum.md) of points that
 all pass it. Thus the required limits remain in $D_i$. $\blacksquare$
+
+Since $|X|=2^\lambda$, no partition of $X$ has more parts.

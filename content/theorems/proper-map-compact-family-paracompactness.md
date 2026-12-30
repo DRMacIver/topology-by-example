@@ -1,5 +1,5 @@
 ---
-name: 'Paracompactness under proper maps with a compact family of self-maps'
+name: 'Paracompactness transfers along proper maps whose fibres are covered by a compact family of self-maps'
 kind: general
 concerns:
   properties: [paracompact, compact]
@@ -10,16 +10,14 @@ lean: TopologyByExample.CofiniteTorus.paracompact_iff_of_family
 ## Statement
 
 Let $q:X\to Y$ be a continuous closed surjection with compact fibres.
-Suppose $H$ is compact and $\Phi:H\times X\to X$ is continuous,
+Suppose $H$ is [compact](../properties/compact.md) and $\Phi:H\times X\to X$ is continuous,
 with
 $$
 q^{-1}\{q(x)\}\subseteq\{\Phi(h,x):h\in H\}
 \qquad(x\in X).
 $$
 Then $X$ is [paracompact](../properties/paracompact.md) if and only
-if $Y$ is paracompact. In particular, finitely many continuous
-self-maps suffice if their values at each point include its whole
-fibre. The self-maps may also send points outside their fibres.
+if $Y$ is paracompact.
 
 ## Proof
 
@@ -36,7 +34,7 @@ has a neighbourhood meeting only finitely many members and the
 points with fibre in that neighbourhood form an open set. This
 applies to $\pi$ by compactness of $H$.
 
-If $z\in W_i$, then $q^{-1}\{q(z)\}\subseteq P_i$. Thus
+If $z\in W_i$, then $q^{-1}\{q(z)\}\subseteq P_i$. Thus the sets
 $$
 U_i\cap\bigl(Y\setminus q(X\setminus P_i)\bigr)
 $$
@@ -50,3 +48,7 @@ locally finite open refinement, pull it back along $q$ and
 intersect each member with its assigned finite subfamily. The
 resulting open refinement is locally finite. This direction
 requires no family of self-maps. $\blacksquare$
+
+In particular, finitely many continuous self-maps suffice if their values
+at each point include its whole fibre. They may also send points outside
+their fibres.

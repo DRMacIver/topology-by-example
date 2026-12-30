@@ -1,11 +1,12 @@
 ---
-name: 'Hausdorff images of sets with dense vertical sections'
+name: 'Hausdorff-valued maps on sets with dense hyperconnected vertical sections factor through the projection'
 kind: general
 concerns:
   properties: [hyperconnected, t2]
   operators: [product]
 status: lean
-lean: TopologyByExample.CofiniteTorus.factor_fst
+lean: TopologyByExample.CofiniteTorus.vertical_sections
+
 ---
 ## Statement
 

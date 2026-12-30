@@ -1,5 +1,5 @@
 ---
-name: 'Compactness in a cofinite mapping torus'
+name: 'A subset of a cofinite mapping torus is compact exactly when its projection and slices are'
 kind: general
 concerns:
   properties: [compact, has-cofinite-topology]
@@ -10,12 +10,12 @@ lean: TopologyByExample.CofiniteTorus.compact_iff
 
 For a subset $K$ of the
 [cofinite mapping torus](cofinite-mapping-torus.md) $T(g,C)$,
-compactness is equivalent to compactness of all of the sets
+[compactness](../properties/compact.md) is equivalent to compactness of all of the sets
 $$
 \{x:L_x\cap K\ne\varnothing\},\qquad
 \{x:q(x,t)\in K\}\quad(t\in C).
 $$
-The first set counts a vertex under both labels at which it occurs.
+Here a vertex $q(x,b)=q(g(x),a)$ in $K$ puts both $x$ and $g(x)$ in the first set.
 
 ## Proof
 

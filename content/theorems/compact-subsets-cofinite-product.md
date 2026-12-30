@@ -1,5 +1,5 @@
 ---
-name: 'Compact subsets of products with a cofinite space'
+name: 'A subset of a product with a cofinite space is compact exactly when its projection and slices are'
 kind: general
 concerns:
   properties: [compact, has-cofinite-topology]

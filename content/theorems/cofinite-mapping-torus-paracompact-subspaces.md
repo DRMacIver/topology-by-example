@@ -1,5 +1,5 @@
 ---
-name: 'When a subspace of a cofinite mapping torus is paracompact'
+name: 'A subspace of a cofinite mapping torus with densely many full sections is paracompact exactly when it is a union of sections'
 kind: general
 concerns:
   properties: [countable-closed-pseudocharacter, countably-paracompact, paracompact, hereditarily-paracompact]
@@ -21,9 +21,6 @@ If $A$ is dense in $X$, the following are equivalent.
 1. $S$ is [countably paracompact](../properties/countably-paracompact.md).
 2. $S$ is [paracompact](../properties/paracompact.md).
 3. Every vertical section meeting $S$ is contained in $S$.
-
-The implication from 1 to 3 does not require hereditary
-paracompactness.
 
 ## Proof
 
@@ -56,3 +53,5 @@ all the finitely many $U_i$ and so close to $x$ that $q(z,t)\in O$.
 Then $N$ meets $L_z$, which is contained in $S$. Hyperconnectedness
 of $L_z$ puts $q(z,s)$ in the relative closure of $N$, but every
 selected cover member misses it. This contradiction proves 3. $\blacksquare$
+
+The implication from 1 to 3 does not require hereditary paracompactness.

@@ -1,19 +1,18 @@
 ---
-name: 'First countability under finite-to-one closed surjections'
+name: 'Finite-to-one closed continuous surjections preserve first countability'
 kind: general
 concerns:
   properties: [first-countable, finite]
 status: lean
-lean: TopologyByExample.CofiniteTorus.firstCountable_of_finite
+lean: TopologyByExample.CofiniteTorus.closed_character
+
 ---
 ## Statement
 
-A closed continuous finite-to-one surjection preserves
-[first countability](../properties/first-countable.md).
-
-More precisely, if $q:X\to Y$ is a closed continuous surjection,
-a point $y\in Y$ has a countable neighbourhood base exactly when
-its fibre has a countable neighbourhood base in $X$.
+Let $q:X\to Y$ be a closed continuous surjection. A point $y\in Y$ has a
+countable neighbourhood base exactly when its fibre has a countable
+neighbourhood base in $X$. If all fibres of $q$ are finite and $X$ is
+[first countable](../properties/first-countable.md), then so is $Y$.
 
 ## Proof
 

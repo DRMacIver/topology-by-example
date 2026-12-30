@@ -109,4 +109,16 @@ theorem nowhere_iff [Nonempty ι] :
     exact hx
   rwa [h.out _ hl] at hm
 
+/-- The basic properties of the cofinite mapping torus. -/
+theorem mapping_torus [Nonempty ι] :
+    IsClosedMap (fold g ι) ∧ (∀ y, (fold g ι ⁻¹' {y}).Finite) ∧
+      (ParacompactSpace (Space g ι) ↔ ParacompactSpace X) ∧
+      (NowhereLocallyCompactSpace (Space g ι) ↔ NowhereLocallyCompactSpace X) ∧
+      (T1Space X → T1Space (Space g ι)) ∧
+      (Countable ι →
+        (FirstCountableTopology X → FirstCountableTopology (Space g ι)) ∧
+        (SecondCountableTopology X → SecondCountableTopology (Space g ι))) :=
+  ⟨closed_fold g ι, finite_fibre g ι, paracompact_iff g ι, nowhere_iff g ι,
+    fun _ ↦ inferInstance, fun _ ↦ ⟨fun _ ↦ inferInstance, fun _ ↦ inferInstance⟩⟩
+
 end TopologyByExample.CofiniteTorus

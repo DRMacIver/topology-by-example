@@ -1,11 +1,12 @@
 ---
-name: 'The cofinite mapping torus of a homeomorphism'
+name: 'The cofinite mapping torus of a homeomorphism is paracompact exactly when the base is'
 kind: general
 concerns:
   properties: [paracompact, compact, t1, first-countable, second-countable, nowhere-locally-compact, has-cofinite-topology]
   operators: [product]
 status: lean
-lean: TopologyByExample.CofiniteTorus.paracompact_iff
+lean: TopologyByExample.CofiniteTorus.mapping_torus
+
 ---
 ## Statement
 
@@ -13,9 +14,9 @@ Let $g:X\to X$ be a homeomorphism. Give an infinite set $C$ the
 [cofinite topology](../properties/has-cofinite-topology.md) and
 mark two distinct points $a,b$ of $C$. Write $T(g,C)$ for the
 quotient of $X\times C$ identifying $(x,b)$ with $(g(x),a)$,
-and write $q$ for the quotient map. Call the points $q(x,a)$
-the vertices and the sets $L_x=q(\{x\}\times C)$ the vertical
-sections.
+and write $q$ for the quotient map. We call $T(g,C)$ the *cofinite
+mapping torus* of $g$, the points $q(x,a)$ its *vertices* and the sets
+$L_x=q(\{x\}\times C)$ its *vertical sections*.
 
 The quotient map is closed with finite fibres. The torus is
 [paracompact](../properties/paracompact.md) precisely when $X$

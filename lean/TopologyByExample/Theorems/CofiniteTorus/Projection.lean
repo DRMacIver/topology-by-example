@@ -82,4 +82,15 @@ theorem factor_fst [IrreducibleSpace Z] [T2Space Y]
   · rwa [show f ∘ (fun p : S ↦ p.val.1) = F from (funext he).symm]
   · exact funext fun x ↦ (hg.2 (j x)).symm
 
+/-- A set with dense vertical sections over a hyperconnected factor is dense,
+projects openly onto the base, and its Hausdorff-valued maps factor through
+the projection. -/
+theorem vertical_sections [IrreducibleSpace Z] (hs : ∀ x, Dense {t | (x, t) ∈ S}) :
+    Dense S ∧ IsOpenMap (fun p : S ↦ p.val.1) ∧ Surjective (fun p : S ↦ p.val.1) ∧
+      ∀ (W : Type w) [TopologicalSpace W] [T2Space W] (F : S → W), Continuous F →
+        ∃! f : X → W, Continuous f ∧ ∀ p : S, F p = f p.val.1 := by
+  refine ⟨dense_prod hs, open_fst hs, fun x ↦ ?_, fun W _ _ F hF ↦ factor_fst hs hF⟩
+  obtain ⟨t, ht⟩ := (hs x).nonempty
+  exact ⟨⟨(x, t), ht⟩, rfl⟩
+
 end TopologyByExample.CofiniteTorus

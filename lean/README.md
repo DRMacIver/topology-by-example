@@ -1221,10 +1221,31 @@ compactification, and `ZeroSets` and `Reflection` treat strong
 zero-dimensionality. `Size` computes the size of the space and of its
 nonempty intersections of few open sets, and `Invariants` prescribes the
 compact factor of the Stone–Čech compactification together with these sizes.
+`Colours`, `Blocks`, `Partition` and `Resolution` split the space into dense
+star-compact subspaces with the same Stone–Čech compactification.
+`Rectangles` and `WeakCover` prove weak Lindelöfness of sets with dense
+vertical sections.
 `Spaces/StarUltrafilters/Example` takes the one-point compactification of a
 discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
 `ExampleInvariants` gives its Stone–Čech compactification, strong
-zero-dimensionality and the size of its nonempty Gδ sets.
+zero-dimensionality and the size of its nonempty Gδ sets. `ExamplePartition`
+gives the partition, `FortCover` weak Lindelöfness, and `LargeFort` the bounds
+on size and density and a nonempty Gδ set with empty interior.
+
+### Mapping tori with cofinite height
+
+`Theorems/CofiniteTorus` replaces the interval in a mapping torus by an
+infinite cofinite space with two marked points. `Basic` builds the closed
+finite-to-one quotient. `Proper` transfers paracompactness along proper maps
+whose fibres are covered by a compact family of self-maps, `Character` treats
+countable character and nowhere local compactness, and `Transfers` applies
+both to the torus. `Projection` factors Hausdorff-valued maps on sets with
+dense vertical sections, and `Invariant` describes and extends such maps on the
+torus. `Compact` tests compactness by the projection and the slices and collects
+the basic properties. `Obstruction` and `Saturated` characterise the paracompact
+subspaces with densely many full sections, and `Deletions` treats finite and
+compact deletions. `Strip` studies the open set of unmarked heights, showing
+failures of local connectedness and semiregularity.
 
 ### Local developments and Gδ sets in submetacompact spaces
 

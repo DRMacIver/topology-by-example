@@ -69,4 +69,18 @@ theorem nowhere_source [NowhereLocallyCompactSpace Y] (ho : IsOpenMap q) (hc : C
     interior_maximal (image_mono interior_subset) (ho _ isOpen_interior) (mem_image_of_mem q hx)
   rwa [NowhereLocallyCompactSpace.out _ (hk.image hc)] at h
 
+/-- Countable character along a closed continuous surjection, and first
+countability when its fibres are finite. -/
+theorem closed_character (ho : IsClosedMap q) (hc : Continuous q) (hs : Surjective q) :
+    (∀ y, (𝓝 y).IsCountablyGenerated ↔ (𝓝ˢ (q ⁻¹' {y})).IsCountablyGenerated) ∧
+      ((∀ y, (q ⁻¹' {y}).Finite) → FirstCountableTopology X → FirstCountableTopology Y) :=
+  ⟨character_iff ho hc hs, fun hf _ ↦ firstCountable_of_finite ho hc hs hf⟩
+
+/-- Nowhere local compactness passes to proper images and to domains of open maps. -/
+theorem nowhere_transfer (hc : Continuous q) :
+    (IsProperMap q → Surjective q →
+      NowhereLocallyCompactSpace X → NowhereLocallyCompactSpace Y) ∧
+    (IsOpenMap q → NowhereLocallyCompactSpace Y → NowhereLocallyCompactSpace X) :=
+  ⟨fun hq hs _ ↦ nowhere_image hq hs, fun ho _ ↦ nowhere_source ho hc⟩
+
 end TopologyByExample.CofiniteTorus

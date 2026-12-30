@@ -4494,6 +4494,9 @@ public import TopologyByExample.Theorems.ClosedEquivalence
 public import TopologyByExample.Theorems.CocountableBijection
 public import TopologyByExample.Theorems.CofinitePointCriteria
 public import TopologyByExample.Theorems.CofinitePowerArcs
+public import TopologyByExample.Theorems.CofiniteTorus.Compact
+public import TopologyByExample.Theorems.CofiniteTorus.Deletions
+public import TopologyByExample.Theorems.CofiniteTorus.Projection
 public import TopologyByExample.Theorems.CofiniteRank
 public import TopologyByExample.Theorems.CommonLimitFilters
 public import TopologyByExample.Theorems.CompactTestSequences

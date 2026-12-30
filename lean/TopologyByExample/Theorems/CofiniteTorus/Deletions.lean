@@ -83,4 +83,17 @@ theorem constant_off_finite {Y : Type w} [TopologicalSpace Y] [T2Space Y]
   obtain ⟨G, ⟨hg, he⟩, -⟩ := extension_off_compact hk.isCompact (vertical_of_finite hk) hf
   exact (he p).symm.trans ((h G hg p.val q.val).trans (he q))
 
+/-- A nonempty finite deletion destroys countable paracompactness, but preserves
+nowhere local compactness and the unique extension of Hausdorff-valued maps. -/
+theorem finite_deletion (hc : CountableClosedPseudocharacter X)
+    (hk : K.Finite) (hne : K.Nonempty) :
+    ¬CountablyParacompactSpace (Kᶜ : Set (Space g ι)) ∧
+      NowhereLocallyCompactSpace (Kᶜ : Set (Space g ι)) ∧
+      ∀ (Y : Type w) [TopologicalSpace Y] [T2Space Y] (F : (Kᶜ : Set (Space g ι)) → Y),
+        Continuous F → ∃! G : Space g ι → Y,
+          Continuous G ∧ ∀ p : (Kᶜ : Set (Space g ι)), G p.val = F p :=
+  ⟨not_countablyParacompact_off_finite hc hk hne,
+    nowhere_of_vertical (S := Kᶜ) (vertical_of_finite hk),
+    fun _ _ _ _ hF ↦ extension_off_compact hk.isCompact (vertical_of_finite hk) hF⟩
+
 end TopologyByExample.CofiniteTorus
