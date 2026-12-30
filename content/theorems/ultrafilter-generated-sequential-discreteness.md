@@ -7,7 +7,8 @@ lean: TopologyByExample.UltrafilterRows.sequential
 ---
 ## Statement
 
-Assign countably many ultrafilters $u_{x,i}$ on $X$ to each $x\in X$.
+Assign an [ultrafilter](../glossary/filter-and-ultrafilter.md) $u_{x,i}$
+on $X$ to each $x\in X$ and $i\in\mathbb N$.
 Declare $U$ open when $U\in u_{x,i}$ for every $x\in U$ and every $i$.
 If the resulting topology is [Hausdorff](../properties/t2.md), it is
 [sequentially discrete](../properties/sequentially-discrete.md).
@@ -17,12 +18,13 @@ If the resulting topology is [Hausdorff](../properties/t2.md), it is
 Suppose a sequence converges to $x$. Let $R$ be its range minus $x$.
 Each neighbourhood of $x$ misses only finitely many points of $R$.
 
-If $R$ is infinite, put an uncountable almost disjoint family of
-infinite sets inside it. For example, label distinct points of $R$
+If $R$ is infinite, choose an uncountable family of infinite subsets
+of $R$, any two of which have finite intersection. For example, label distinct points of $R$
 by the nodes of the binary tree and use the sets along its branches.
 Each $u_{x,i}$ contains at most one member of the family. Otherwise
-it would contain a finite set missing $x$, contrary to convergence
-to $x$. Pick a member $A$ belonging to none of these ultrafilters.
+it would contain a finite set missing $x$. The complement of that set
+is an open neighbourhood of $x$, so it also belongs to $u_{x,i}$,
+which is impossible. Pick a member $A$ belonging to none of these ultrafilters.
 
 Then $X\setminus A$ belongs to every $u_{x,i}$. Each point $y$ outside
 $A\cup\{x\}$ has an open neighbourhood missing $A$. Indeed, separate

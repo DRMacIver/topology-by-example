@@ -7,9 +7,11 @@ lean: TopologyByExample.UltrafilterRows.clopen
 ---
 ## Statement
 
-Consider a [space defined by ultrafilter limits of rows](ultrafilter-rows.md)
-with metric coordinate space $Y$. Suppose the relation $y\prec x$
-defined by $y\ne x$ and $y$ occurring in the array at $x$ is well-founded.
+Consider a [space defined by ultrafilter limits of rows](ultrafilter-rows.md),
+for the ultrafilter $p$ given there, in which $Y$ is a metric space.
+Write $y\prec x$ if $y\ne x$ and $y$ occurs in the array at $x$.
+Suppose this relation is *well-founded*: every nonempty subset of $X$
+has a member $x$ with no $y\prec x$ in the subset.
 Then every open neighbourhood of $x$ contains a countable clopen
 neighbourhood of $x$ with compact image under $e$.
 
@@ -25,4 +27,5 @@ countable set $V$ is open, since at $x$ it contains all the entries
 that were in $U$. Its image is compact. In any open cover, a member
 containing $e(x)$ covers all but finitely many of the compact
 pieces, by convergence of the arrays. The remaining pieces each
-need only finitely many members. Thus $V=e^{-1}[e[V]]$ is also closed. $\blacksquare$
+need only finitely many members. So $e[V]$ is closed in $Y$. Since $e$ is
+injective and continuous, $V=e^{-1}[e[V]]$ is closed. $\blacksquare$

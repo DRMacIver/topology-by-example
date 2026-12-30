@@ -87,6 +87,16 @@ theorem no_sequences [T2Space Y] (hi : Function.Injective e)
   have := hausdorff f e hi ht
   exact sequential (X := Space f) (u := filters f) fun _ ↦ Iff.rfl
 
+/-- The chosen ultrafilter is free. For arrays converging in a Hausdorff
+coordinate space, the coordinate map is continuous and the space of rows
+is Hausdorff and sequentially discrete. -/
+theorem rows [T2Space Y] (hi : Function.Injective e)
+    (ht : ∀ x, Tendsto (e ∘ f x) cofinite (𝓝 (e x))) :
+    (free : Filter ℕ) ≤ cofinite ∧ Continuous (e ∘ coord f) ∧ T2Space (Space f) ∧
+      SequentiallyDiscreteSpace (Space f) :=
+  ⟨by rw [Nat.cofinite_eq_atTop]; exact Ultrafilter.of_le _,
+    continuous f e ht, hausdorff f e hi ht, no_sequences f e hi ht⟩
+
 end
 
 end TopologyByExample.UltrafilterRows

@@ -1,13 +1,14 @@
 ---
 name: Spaces defined by ultrafilter limits of rows
 kind: general
-concerns: {properties: [sequentially-discrete, t2, submetrizable]}
+concerns: {properties: [sequentially-discrete, t2]}
 status: lean
-lean: TopologyByExample.UltrafilterRows.no_sequences
+lean: TopologyByExample.UltrafilterRows.rows
 ---
 ## Statement
 
-Fix a free ultrafilter $p$ on $\mathbb N$. At each point $x$ of a set
+There is a free [ultrafilter](../glossary/filter-and-ultrafilter.md)
+$p$ on $\mathbb N$ with the following property. At each point $x$ of a set
 $X$ take an array $a_x:\mathbb N^2\to X$. Declare $U$ open if
 $$
 x\in U\quad\Longrightarrow\quad
@@ -20,7 +21,7 @@ Hausdorff and [sequentially discrete](../properties/sequentially-discrete.md).
 
 ## Proof
 
-The preimage of an open neighbourhood of $e(x)$ contains cofinitely
+Any free ultrafilter $p$ will do. The preimage of an open neighbourhood of $e(x)$ contains cofinitely
 many entries of each row at $x$, proving continuity. Injectivity gives
 the Hausdorff property. The defining ultrafilters at $x$ are the
 images of $p$ under the row maps. Apply
