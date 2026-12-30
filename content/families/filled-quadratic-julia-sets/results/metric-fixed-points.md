@@ -14,10 +14,6 @@ $\int_0^1 t/E(t)\,dt=\infty$. The following are equivalent.
    $|g(x)-g(y)|\le d+E(d)$ whenever $0<d=|x-y|<\varepsilon$,
    for some $0<\varepsilon\le1$, has a fixed point.
 
-For example, one can take
-$E(d)=C d^2(1+\log(1/d))$ for any $C>0$. The test applies even
-when the Julia set is not locally connected.
-
 ## Proof
 
 The [filled set](../values/compact.md) is compact and its
@@ -26,6 +22,10 @@ It is [connected exactly on $M$](connectedness.md).
 Now use the
 [metric fixed point criterion for connectedness](../../../theorems/planar-connected-by-metric-fixed-points.md).
 Outside $M$ even the [half-turn](isometry-fixed-points.md) has no
-fixed point. For the example see the
-[logarithmic estimate](../../../theorems/planar-fixed-by-log-error.md).
-$\blacksquare$
+fixed point. $\blacksquare$
+
+For example, one can take $E(d)=C d^2(1+\log(1/d))$ for any $C>0$.
+Here $E(d)=d\,\omega(d)$ for the
+[logarithmic modulus](../../../theorems/planar-logarithmic-modulus.md)
+$\omega(d)=C d(1+\log(1/d))$. This is positive and nondecreasing, and
+$\int_0^1 t/E(t)\,dt=\int_0^1 dt/\omega(t)=\infty$.
