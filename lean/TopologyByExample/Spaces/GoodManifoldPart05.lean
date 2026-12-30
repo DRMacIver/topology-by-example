@@ -949,25 +949,38 @@ theorem exists_controlled_topologies (G : ClubGuessingStarSequence) (S : Station
         (fun p ↦ ⟨p.val, monotone_stage hab p.property⟩) :=
   (localControl_hasStageExtension G S).exists_coherent_topologies
 
+/-- The constructed family retains both the surface controls and every stage control. -/
+theorem exists_surface_with_stages (G : ClubGuessingStarSequence) (S : StationaryLevels) :
+    ∃ D : StageData, ∃ P : OriginProfile G S,
+      SurfaceControl D P ∧ ∀ a, LocalControl G S a (D.topology a) := by
+  obtain ⟨t, ht, hc⟩ := exists_controlled_topologies G S
+  exact ⟨controlledStageData G S t ht hc, (LocalControl.inducedOriginControl G S t ht hc).profile,
+    LocalControl.surfaceControl G S t ht hc, ht⟩
+
 /-- The actual stage family and its induced origin profile satisfy every surface control. -/
 theorem exists_controlled_surface (G : ClubGuessingStarSequence) (S : StationaryLevels) :
     ∃ D : StageData, ∃ P : OriginProfile G S, SurfaceControl D P := by
-  obtain ⟨t, ht, hc⟩ := exists_controlled_topologies G S
-  exact ⟨controlledStageData G S t ht hc, (LocalControl.inducedOriginControl G S t ht hc).profile,
-    LocalControl.surfaceControl G S t ht hc⟩
+  obtain ⟨D, P, H, _⟩ := exists_surface_with_stages G S
+  exact ⟨D, P, H⟩
 
 /-- The constructed stage family, selected from the proved simultaneous construction. -/
 def constructedStages (G : ClubGuessingStarSequence) (S : StationaryLevels) : StageData :=
-  Classical.choose (exists_controlled_surface G S)
+  Classical.choose (exists_surface_with_stages G S)
 
 /-- The actual origin profile in the selected construction. -/
 def constructedOriginProfile (G : ClubGuessingStarSequence) (S : StationaryLevels) :
-    OriginProfile G S := Classical.choose (Classical.choose_spec (exists_controlled_surface G S))
+    OriginProfile G S := Classical.choose (Classical.choose_spec (exists_surface_with_stages G S))
 
 /-- All controls hold for the selected actual construction. -/
 theorem constructedSurfaceControl (G : ClubGuessingStarSequence) (S : StationaryLevels) :
     SurfaceControl (constructedStages G S) (constructedOriginProfile G S) :=
-  Classical.choose_spec (Classical.choose_spec (exists_controlled_surface G S))
+  (Classical.choose_spec (Classical.choose_spec (exists_surface_with_stages G S))).1
+
+/-- Local plane charts, density of the original strip and the attached interval
+charts survive in the selected stage topologies. -/
+theorem constructedLocalControl (G : ClubGuessingStarSequence) (S : StationaryLevels) :
+    ∀ a, LocalControl G S a ((constructedStages G S).topology a) :=
+  (Classical.choose_spec (Classical.choose_spec (exists_surface_with_stages G S))).2
 
 /-- Good's manifold under the precise club-guessing principle. -/
 abbrev Space (h : ClubGuessingStar) :=
