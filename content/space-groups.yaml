@@ -13,7 +13,7 @@
 - id: euclidean
   name: Euclidean spaces and manifolds
   spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus, punctured-tori,
-           real-projective-plane]
+           real-projective-plane, twisted-ray-manifold]
 - id: attached-rays-and-products
   name: Rays of complexes and their products
   spaces: [attached-rays, icosahedral-ray-cross-three-sphere, icosahedral-ray-cross-circle,
