@@ -4953,6 +4953,7 @@ public import TopologyByExample.Spaces.BranchHedgehog.Choquet
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
 public import TopologyByExample.Spaces.BranchHedgehog.Character
 public import TopologyByExample.Spaces.BranchHedgehog.TipTails
+public import TopologyByExample.Spaces.BranchHedgehog.SelectionFailure
 public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BranchHedgehog.Branches
 public import TopologyByExample.Spaces.BranchHedgehog.Filters
