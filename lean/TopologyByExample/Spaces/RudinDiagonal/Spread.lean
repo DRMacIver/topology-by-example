@@ -37,7 +37,7 @@ private theorem inherited : Inherited (fun a ↦ (panel a).p) := by
   exact hx
 
 /-- A discrete subset of size continuum in the translated atlas. -/
-theorem discrete_subset : ∃ A : Set Surface, IsDiscrete A ∧ 𝔠 ≤ Cardinal.mk A := by
+theorem discrete_subset : ∃ A : Set Surface, IsDiscrete A ∧ Cardinal.mk A = 𝔠 := by
   refine large_discrete inherited (fun x ↦ point true (x, mid))
     (fun _ _ h ↦ congrArg Prod.fst (injective_lower h)) fun a ↦ ?_
   exact ⟨_, (embedding (some a)).isOpen_range, ⟨_, anchor a mid⟩, fun _ h ↦ supports_mid h⟩
