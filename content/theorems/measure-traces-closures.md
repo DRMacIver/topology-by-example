@@ -4,11 +4,13 @@ kind: general
 concerns:
   properties: [extremally-disconnected, zero-dimensional]
 status: lean
-lean: TopologyByExample.BooleanSierpinski.closure_union
+lean: TopologyByExample.BooleanSierpinski.refinement_closures
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 2.10, p. 277", note: "reports Scheinberg's extremally disconnected enlargement of the density topology"}
 ---
 ## Statement
 
-Let $S\subseteq\mathbb R$ have finite outer measure. Choose a
+Let $S\subseteq\mathbb R$ have finite outer measure. Fix a
 measurable hull $P\supseteq S$ with $\lambda(P)=\lambda^*(S)$
 and the [point ultrafilters](measure-traces-density.md) $p_x$.
 On
@@ -16,7 +18,8 @@ $$
 X=\{x\in S:P\in p_x\}
 $$
 take the traces $U^*=\{x\in X:U\in p_x\}$ of measurable sets as a
-base. We call this the *measure refinement* of $S$.
+base. We call this the *measure refinement* of $S$. A point $x$
+*accepts* a set $U$ if $U\in p_x$.
 
 For every family of measurable sets $(U_i)_{i\in I}$ some countable
 $J\subseteq I$ satisfies
@@ -24,7 +27,7 @@ $$
 \overline{\bigcup_{i\in I}U_i^*}
   = \left(\bigcup_{i\in J}(P\cap U_i)\right)^*.
 $$
-In particular the space is
+The space is [zero-dimensional](../properties/zero-dimensional.md) and
 [extremally disconnected](../properties/extremally-disconnected.md).
 
 ## Proof
@@ -46,4 +49,11 @@ Thus $W^*$ is a closed set containing all $U_i^*$.
 Conversely, any basic neighbourhood $V^*$ of a point of $W^*$ gives
 $V\cap W$ positive measure. For some $i\in J$ the set $V\cap P\cap U_i$
 then has positive measure. Its trace witnesses that $V^*$ meets
-$U_i^*$. $\blacksquare$
+$U_i^*$.
+
+Every open set is a union of traces, so its closure is a trace and
+therefore open. $\blacksquare$
+
+Almost every point of $P$ accepts $P$, so $X$ omits only a null
+subset of $S$. In particular $\lambda^*(X)=\lambda^*(S)$, and $X$ is
+empty when $S$ is null.

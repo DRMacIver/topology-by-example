@@ -107,4 +107,9 @@ theorem meagre_product {f : X → ℝ} {g : Y → ℝ} (hc : Continuous f) (hd :
     (difference_open hf hg) hm
   exact h.mono fun p _ ↦ Set.sub_mem_sub (mem_range_self p.1) (mem_range_self p.2)
 
+/-- The difference set meets null sets countably and is meagre. -/
+theorem NullTuples.difference_set (hs : NullTuples S) :
+    (∀ N : Set ℝ, volume N = 0 → ((S - S) ∩ N).Countable) ∧ IsMeagre (S - S) :=
+  ⟨fun _ h ↦ hs.countable_difference h, hs.meagre_difference⟩
+
 end TopologyByExample.BooleanSierpinski

@@ -5,6 +5,8 @@ concerns:
   properties: [countable-extent, lindelof, hereditarily-lindelof, hurewicz]
 status: lean
 lean: TopologyByExample.BooleanSierpinski.classification
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 4.2, p. 281, and p. 282", note: "hereditarily Lindelöf subspaces of the density topology and of Scheinberg's extremally disconnected enlargement"}
 ---
 ## Statement
 
@@ -33,6 +35,7 @@ on, except for a null set. Its intersection with the subspace is
 countable. In row $k$ enlarge the finite choice by covering the
 first $k$ exceptional points. This proves the third condition.
 
-Every Hurewicz space is Lindelöf, so the third condition gives
+Every Hurewicz space is [Menger](hurewicz-implies-menger.md) and hence
+[Lindelöf](menger-implies-lindelof.md), so the third condition gives
 the fourth and sixth, and either of those gives the fifth. Finally
 [Lindelöf spaces have countable extent](lindelof-implies-countable-extent.md). $\blacksquare$
