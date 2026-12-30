@@ -531,7 +531,7 @@ def conditional_profiles(content):
     return profiles
 
 
-def joint_theory(content, variables, rules, guards):
+def _joint_theory(content, variables, rules, guards):
     """Eliminate the CH switch. (CH → A) and (¬CH → B) imply A ∨ B."""
     _, implied = canonical_rules(content, ('ch',))
     _, base = canonical_rules(content)
@@ -666,7 +666,7 @@ def coverage(content, *, extra=(), queries=None, progress=lambda _: None, inspec
     large = expressions.pop(_MEASURABLE, ())
     expressions[()].update(extra)
     answers = {q: Answer() for q in (assignments(content.properties) if queries is None else queries)}
-    with closing(joint_theory(content, variables, rules, guards)) as theory:
+    with closing(_joint_theory(content, variables, rules, guards)) as theory:
         progress(f'{len(profiles)} spaces and existence results, {len(theory.rules)} clauses')
         profiles.update(constructions(content, theory, profiles, expressions.pop(())))
         progress(f'{len(profiles)} profiles including constructions')

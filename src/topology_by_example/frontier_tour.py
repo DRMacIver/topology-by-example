@@ -117,7 +117,7 @@ def snapshot(content: Content, progress=print) -> Snapshot:
         content, profiles, extract_theory_cnf(content))
     # Put named spaces first, in exactly the order of the direct masks.
     seeds = {k: profiles[k] for k in [*names, *sorted(profiles.keys() - set(names))]}
-    with closing(pair_coverage.joint_theory(content, variables, rules, guards)) as theory:
+    with closing(pair_coverage._joint_theory(content, variables, rules, guards)) as theory:
         progress(f"{len(seeds)} spaces and existence results, {len(theory.rules)} clauses")
         expressions = recipes(content, profiles)
         known = defaultdict(int)
