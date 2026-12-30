@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0202
+resolution: consistent
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0202.disproved
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 90
+notes: >-
+  A binary Souslin tree gives two ccc idealized forcings on Cantor space by coding a branch and
+  a specializing relation. In the product a countable hull containing the dense families
+  deciding the names cannot have a master condition. This establishes only the negative
+  consistency direction.
