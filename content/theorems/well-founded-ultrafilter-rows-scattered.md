@@ -1,15 +1,19 @@
 ---
 name: Well-founded row topologies are scattered
 kind: general
-concerns: {properties: [scattered, sequentially-discrete]}
+concerns: {properties: [scattered]}
 status: lean
 lean: TopologyByExample.UltrafilterRows.Earlier.scattered
 ---
 ## Statement
 
-In a [topology defined by ultrafilter limits of rows](ultrafilter-rows.md),
-write $y\prec x$ if $y\ne x$ occurs in the array at $x$. If $\prec$ is
-well founded, then the space is [scattered](../properties/scattered.md).
+Let $p$ be the ultrafilter given by the theorem on
+[ultrafilter limits of rows](ultrafilter-rows.md), and give a set $X$
+the topology defined there by an array $a_x$ at each point $x$.
+Write $y\prec x$ if $y\ne x$ and $y$ occurs in the array at $x$.
+Suppose this relation is *well-founded*: every nonempty subset of $X$
+has a member $x$ with no $y\prec x$ in the subset.
+Then $X$ is [scattered](../properties/scattered.md).
 
 ## Proof
 

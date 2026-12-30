@@ -23,7 +23,7 @@ are closed. Thus here every discrete subspace is closed.
 Given an uncountable subset $S$ of the deleted square, thin its
 first projection to a closed discrete set while retaining
 uncountably many pairs. A countable projection already works,
-since all countable sets in a Hausdorff P-space are closed discrete.
+since all countable sets in a Hausdorff P-space are closed and [discrete](p-space-countable-discrete.md).
 Otherwise take an [uncountable discrete subset](uncountable-discrete-subset-hausdorff-p-space.md)
 of the projection and retain all pairs projecting into it.
 Do the same for the second projection of the remaining family.

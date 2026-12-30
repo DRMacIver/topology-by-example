@@ -1125,6 +1125,15 @@ Rothberger selection across coordinate slices and diagonals.
 sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
 extremally disconnected example and its product obstruction.
 
+### Clopen refinements of Sierpiński sets under CH
+
+`Theorems/BooleanSierpinski` topologises a set of finite outer measure by traces
+of measurable sets, computes its closures and meagre sets, and proves Hurewicz
+and category theorems for its powers. `Spaces/BooleanSierpinski` applies them to
+a Sierpiński set avoiding null tuples. The space is Baire and extremally
+disconnected, every subspace of every finite power is Hurewicz, and every power
+with at least two coordinates is meagre.
+
 ### Ultrafilter rows and a refinement of the Cantor set
 
 `Theorems/UltrafilterRows` studies topologies given by countably many
@@ -1141,7 +1150,8 @@ dense. It proves complete normality, Baire and clopen separation theorems
 for graphs over P-spaces. `Spaces/ColourGraph` applies them to a colouring
 by the unit interval. The graph is completely normal and totally separated,
 its countable subsets are closed, and its endpoint fibres have no clopen
-separator.
+separator. It is also hereditarily paracompact, with every subspace a D-space
+in the sense of van Douwen, but it is not strongly paracompact.
 
 ### Prescribed thresholds for powers of a Lindelöf group
 
