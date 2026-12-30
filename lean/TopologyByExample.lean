@@ -5238,6 +5238,7 @@ public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
 public import TopologyByExample.Spaces.CccComplexSpace
+public import TopologyByExample.Spaces.TaggedCorson
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.ChenScott
 public import TopologyByExample.Spaces.ChenTopology
