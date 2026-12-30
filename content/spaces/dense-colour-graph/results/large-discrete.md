@@ -11,7 +11,7 @@ $\mathfrak c$ which is closed and discrete in the whole graph.
 
 ## Proof
 
-Choose countably many [free tests](free-tests.md) outside the
+Choose countably infinitely many [free tests](free-tests.md) outside the
 exceptional family for $U$. Their combined answer partitions the
 graph into $\mathfrak c$ clopen sets all meeting $U$. Each part
 is open since it is pulled back from a countable intersection of

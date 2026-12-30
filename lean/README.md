@@ -1162,7 +1162,16 @@ separator. It is also hereditarily paracompact, with every subspace a D-space
 in the sense of van Douwen, but it is not strongly paracompact. Its covering
 dimension is one, by a bound for completely normal unions of two ultraparacompact
 subspaces. It is completely Baire and strongly Choquet, and every open set has a
-dense cozero subset.
+dense cozero subset. Its weight and all local π-characters are 2^𝔠, while its
+cellularity, extent and network weight are 𝔠. It is not monotonically normal.
+
+### Local developments and Gδ sets in submetacompact spaces
+
+`Theorems/LocalDevelopments` combines local structure over submetacompact
+spaces. `LocalDevelopment` treats developments, `FibreTests` tests Gδ sets
+over a submetacompact base, `LocalGDelta` treats closed sets and diagonals,
+`Discrete` treats σ-discrete decompositions, and `LocalCompact` applies
+the closed set criterion to hereditarily Lindelöf spaces.
 
 ### Prescribed thresholds for powers of a Lindelöf group
 
@@ -5661,3 +5670,14 @@ General results extracted from solutions of open problems:
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.
+- `Theorems/HalfLineBridges` surrounds a scattered space by two open circles.
+  `Roots`, `Peel`, `Rows`, `DisjointBasis`, `Rank` and `Basis` build compact open
+  bases from disjoint tails in locally countable locally compact Hausdorff spaces.
+  `Segments`, `Concatenate`, `Series` and `Limits` join injective routes, and `Ports`,
+  `Steps`, `Arms`, `Merge`, `Layout`, `Recursion` and `Centres` choose a route through
+  every basic set by well-founded recursion. `Atlas`, `Circles`, `Cuts`,
+  `Identification`, `Carrier`, `Cells`, `Stubs`, `Leaves`, `Junctions`, `Connectors`
+  and `Space` glue the circles and give the real charts. `Density`, `NoCuts`, `Cover`
+  and `Envelope` treat density, cut points and covering properties, and
+  `Characterisation` identifies the locally countable Hausdorff closed subspaces of
+  countably compact hereditarily separable spaces with real charts.

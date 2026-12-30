@@ -59,6 +59,9 @@ separator](results/endpoint-fibres.md).
 The graph is [hereditarily paracompact](hereditarily-paracompact.md) but
 [not strongly paracompact](strongly-paracompact.md). Every subspace is a
 [D-space in the sense of van Douwen](results/hereditarily-d-space.md).
+It is [not monotonically normal](monotonically-normal.md). Its
+[weight is $2^{\mathfrak c}$](results/maximal-bases.md) and its
+[network weight is $\mathfrak c$](results/cardinal-invariants.md).
 
 Its [covering dimension is one](results/covering-dimension.md). It is
 [strongly Choquet](strongly-choquet.md) and

@@ -8,8 +8,9 @@ lean: TopologyByExample.HalfLineBridges.representation
 ---
 ## Statement
 
-Let $X$ have a well-founded relation $\prec$ and neighbourhood bases
-$(K(x,n))_{n\in\mathbb N}$ of the following form. There is a countable
+Let $X$ be a topological space with a well-founded relation $\prec$ and,
+at each $x\in X$, a neighbourhood base $(K(x,n))_{n\in\mathbb N}$ of the
+following form. There is a countable
 set $D$ of points $i$ with $K(i,n)=\{i\}$ for every $n$. At each
 $x\notin D$ there are pairwise disjoint sets
 $P_j=K(x_j,m_j)$ missing $x$, with $x_j\prec x$, such that
@@ -19,19 +20,26 @@ $$
 
 There is a closed embedding of $X$ into a
 [locally 1-Euclidean](../properties/locally-one-euclidean.md) space $Y$
-whose complement of $X$ is dense, compact and covered by two open
-copies of the circle disjoint from $X$.
+in which the complement of $X$ is dense and compact, and is the union of
+two open subspaces of $Y$ homeomorphic to the
+[circle](../spaces/circle/index.md).
 
-Each of compactness, countable compactness, the Lindelöf property,
-countable spread and hereditary separability holds for $Y$ if and only
-if it holds for $X$. If $X$ is nonempty then $Y$ is connected, has no
-[cut point](../properties/has-cut-point.md) and is not Hausdorff.
+The space $Y$ is [compact](../properties/compact.md),
+[countably compact](../properties/countably-compact.md) or
+[Lindelöf](../properties/lindelof.md), has
+[countable spread](../properties/countable-spread.md), or is
+[hereditarily separable](../properties/hereditarily-separable.md),
+if and only if $X$ has the same property. If $X$ is nonempty then $Y$ is
+[connected](../properties/connected.md), has no
+[cut point](../properties/has-cut-point.md) and is not
+[Hausdorff](../properties/t2.md).
 
 ## Proof
 
 We construct a simple parametrised curve through each basic set, trace
 out real charts along these curves and recover the original topology on
-the points of $X$. Call the points of $X$ the *centres*.
+the points of $X$. A *real chart* is a homeomorphism from an open interval
+onto an open subspace. Call the points of $X$ the *centres*.
 
 *Two circles and their common intervals.* Start with circles $A$ and
 $B$. On $A$ take two disjoint open intervals $L_i,R_i$ for each $i\in D$,

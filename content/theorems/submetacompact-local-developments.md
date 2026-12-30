@@ -5,6 +5,8 @@ concerns:
   properties: [submetacompact, developable]
 status: lean
 lean: TopologyByExample.HalfLineBridges.develop
+references:
+  - {source: encyclopedia-general-topology, locator: "p. 6", note: "the theorem of Worrell and Wicke deriving developability from submetacompactness and a base of countable order"}
 ---
 ## Statement
 

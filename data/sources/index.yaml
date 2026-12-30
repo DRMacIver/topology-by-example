@@ -4698,3 +4698,12 @@
   doi: 10.2140/pjm.1976.62.275
   url: https://msp.org/pjm/1976/62-1/pjm-v62-n1-p25-s.pdf
   notes: Theorems 2.7, 2.9, 2.10 and 4.2 and the remarks on p. 282 were checked directly.
+
+- id: baillif-non-hausdorff-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: On non-Hausdorff manifolds
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2502.17707v5
+  notes: Section and page numbers are those of arXiv version 5, dated 25 March 2026.
