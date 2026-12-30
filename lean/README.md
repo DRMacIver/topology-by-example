@@ -4183,8 +4183,13 @@ hereditary Lindelöfness, `Factor` and `Images` treat maps into second-countable
 spaces, and `Clopen` treats connected colour spaces. `Schedule`, `Bits`, `Space`
 and `Markers` construct such a space from a binary Souslin tree, and
 `Realization` obtains every nonempty second-countable space of size at most ℵ₁
-as an open image. `Spaces/ProjectiveTree/` takes the unit interval as the
-colour space under CH.
+as an open image. `Diagonal`, `Products` and `Delta` refute the small diagonal
+property, the Lindelöf property for products of distinct colour fibres, and
+the Δ property. `LowCodes`, `SplitCube` and `DenseGdelta` restrict codes to a
+countable level and obtain pairwise disjoint dense Gδ sets.
+`Spaces/ProjectiveTree/` takes the unit interval as the colour space under CH.
+Its `ProductValues` treats the endpoint fibres, and `Weight` computes the
+weight, character and π-character of the general construction.
 
 `Spaces/TodorcevicPairs/` proves three ZFC existence theorems. A pair of
 first-countable spaces has hereditarily separable and hereditarily Lindelöf

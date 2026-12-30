@@ -6,10 +6,12 @@ order: 60
 ---
 ## Statement
 
-The weight is $\aleph_1$, and the character and $\pi$-character
-at every point are both $\aleph_1$.
+The weight, the least size of a base, is $\aleph_1$. At every point
+the least size of a local base and the least size of a [local
+$\pi$-base](../../../properties/countable-pi-character.md) are both
+$\aleph_1$.
 
 ## Proof
 
-Apply the [marker-coordinate bounds](../../../theorems/souslin-marker-character.md)
+Apply the [general computation](../../../theorems/souslin-marker-character.md)
 with the second-countable colour space $[0,1]$. $\blacksquare$

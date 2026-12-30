@@ -11,5 +11,6 @@ $G_\delta$ sets.
 
 ## Proof
 
-Restricting the binary codes to a countably infinite initial
-segment gives the [general construction](../../../theorems/souslin-marker-disjoint-dense-gdelta.md). $\blacksquare$
+Apply the [general construction](../../../theorems/souslin-marker-disjoint-dense-gdelta.md),
+which restricts the binary codes to a countably infinite initial
+segment. $\blacksquare$
