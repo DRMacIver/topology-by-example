@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3790
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3790.disproved
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3790.consistent
+points: 30
+notes: >-
+  In the model adding ℵ₂ Cohen reals over GCH, a Bernstein-style colouring forces every
+  monochromatic compact copy to be scattered. A minimal closed set invariant under all
+  self-embeddings of a scattered compactum gives a finite obstruction. This establishes the
+  negative consistency direction following Bregman, Šapirovskiĭ and Šostak, On partition of
+  topological spaces, §§6–8.

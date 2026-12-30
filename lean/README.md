@@ -239,6 +239,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   cardinality at most the continuum, and under GCH at any cardinality.
   The `Spaces/LayeredLines` example is uniquely homogeneous with a
   Cantor subspace.
+* `Theorems/TorontoLimits` tests sequential discreteness of countably compact
+  KC spaces by deleting points and applies the test to Toronto spaces.
+  `Theorems/TorontoLocal` shows that regular countably compact Toronto spaces
+  are Noetherian.
 * `Theorems/GammaSize`, `Spaces/GammaSet`, `Operators/RefinedGamma`
   and `RefinedHurewicz` study small spaces and countable deletions.
   `Spaces/AlphaRoot` and `MatrixRoot` separate convergence properties.
@@ -292,6 +296,14 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `Spaces/HellyDiagonal` and `Operators/UncountableDuplicate` give obstructions.
 * `Theorems/AlmostPCozero` studies almost P-spaces, and `RealClopenCuts`
   studies real images with countably many clopen cuts.
+* `Theorems/AlmostPSpaces/` has three modules. `Complemented` treats cozero
+  complements, `Unit` shows that a two-sided unit is not a limit of a Lindelöf
+  subspace missing it and applies this to H-space structures, and
+  `HomogeneousUnit` gives the consequences for homogeneous spaces.
+* `Theorems/CozeroFibres` treats quotient maps on whose fibres continuous real
+  functions are constant. `Basic` transfers zero-set separation, `Open` treats
+  closures of cozero sets under open maps, and `Projection` and `Products` apply
+  both to products with a strongly connected factor.
 * `Theorems/ClopenSeparators`, `ClopenTraces` and `CompactClopens` use
   clopen sets to bound continuous images. `ClopenStarCovers`,
   `ClopenStarRefinement` and `ComponentStars` treat clopen refinements
@@ -860,7 +872,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
 * `Theorems/ClosureCovers` treats H-closed, quasi-H-closed and almost
   Lindelöf spaces. `FeebleCompactness`, `QuasiRegular`, `HClosedEmbeddings`,
   `AlmostLindelof` and `QuasiHClosedProducts` give the main implications
-  and product laws. See `Spaces/CantorTraceRefinement` for a non-Baire
+  and product laws. `FeebleLindelof` finds compact neighbourhoods inside
+  Lindelöf ones in regular feebly compact spaces.
+  See `Spaces/CantorTraceRefinement` for a non-Baire
   H-closed example and `Operators/HClosedEnvelope` for closed embeddings
   of Tychonoff spaces in H-closed spaces.
 * `Theorems/CountableType*` and `Operators/CountableType*` treat products,
@@ -1090,6 +1104,8 @@ either countable and compact or cocountable. The contrast between countable
 π-weight and uncountable network weight is part of the calculation in
 `Spaces.OstaszewskiCardinals`.
 `Spaces.OstaszewskiUltranormal` separates disjoint closed sets by clopen sets.
+`Spaces.OstaszewskiImages` shows that continuous real functions have countable
+range and that a small diagonal excludes strong collectionwise normality.
 
 The compact fan over this space appears in `Spaces.OstaszewskiFanExample`,
 `Spaces.OstaszewskiFanProfile` and `Spaces.OstaszewskiFanConsequences`.
@@ -1231,6 +1247,42 @@ discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
 zero-dimensionality and the size of its nonempty Gδ sets. `ExamplePartition`
 gives the partition, `FortCover` weak Lindelöfness, and `LargeFort` the bounds
 on size and density and a nonempty Gδ set with empty interior.
+`CozeroImages` and `CozeroProjection` in `Theorems/StarUltrafilters` project
+cozero sets along compact factors and under full small projections. `FortTests`
+and `FortCozero` in `Spaces/StarUltrafilters` use them to refute cozero
+complementation, and refute the F-space property through the open projection.
+
+### Rows of bridges between real charts
+
+`Theorems/LineBridges` joins consecutive marked points of a Hausdorff space by
+new points whose neighbourhoods use one half of each real chart. `Rows` and
+`Topology` build the space, and `Window`, `Charts` and `Remainder` give interval
+charts at the new points, second countability and the closed discrete
+complement. `Edges`, `Graph`, `Start` and `Walk` recover the rows from the pairs
+of points without disjoint neighbourhoods. `Constant` shows that a dense row
+makes every map to a Hausdorff space constant, `Rigid` bounds the homeomorphism
+group by the set of rows, and `Extension` gives rigid strongly connected
+extensions. `CompactOpen` shows that a dense row makes the compact-open
+homeomorphism group discrete. `Pattern` takes translates of one dense sequence
+in the real line as rows. `Move` extends translations to open embeddings, and
+`Acts` and `Period` identify the homeomorphisms with the periods of the set of
+offsets. `Actions` treats rigidity, fixed points and subgroups of offsets, and
+`Order` shows that the group has no torsion.
+`Straight` and `Paths` join points by injective paths when some bridge jumps
+down across any two coordinates. `Turn`, `Lift`, `Direction`, `Sign` and `Arc`
+show that an injective path has one direction and that no arc joins a bridge to
+its first mark. `Retain` and `Tail` keep strong connectedness in subspaces
+containing a dense tail of a row, hence after finite deletions. `Pieces`,
+`Growth`, `Local`, `Calculation` and `Invariants` compute the homotopy and
+homology of the space when the old part is contractible.
+
+`Spaces/LineBridges` gives two examples whose rows are translates of the
+rationals. `Jumps` and `Enumeration` enumerate the rationals with large downward
+jumps, and `Offsets` takes rational multiples of √2 as offsets. `Examples`
+defines a rigid line with a fixed-point-free open self-embedding and a periodic
+line. `Rational` identifies the homeomorphism group of the periodic line with the
+additive rationals and finds dense orbits, and `Profile` treats the compact-open
+topology, torsion, fixed points and the fundamental groups of both lines.
 
 ### Mapping tori with cofinite height
 
@@ -1246,6 +1298,12 @@ the basic properties. `Obstruction` and `Saturated` characterise the paracompact
 subspaces with densely many full sections, and `Deletions` treats finite and
 compact deletions. `Strip` studies the open set of unmarked heights, showing
 failures of local connectedness and semiregularity.
+
+`Spaces/CofiniteTorus` treats the torus of halving on the rationals with
+countable height. `Half` shows that Hausdorff-valued maps are constant and treats
+finite deletions, `Rational` finds the compact deletions preserving
+paracompactness, `Puncture` deletes the vertex at zero, and `Example` collects
+the failures of local connectedness and semiregularity.
 
 ### Local developments and Gδ sets in submetacompact spaces
 
@@ -4563,6 +4621,19 @@ subspace has a Lindelöf square while the cube is not Lindelöf. `MixedMaps`
 and `Movement` treat continuous maps and rigidity, and `Basic`, `Category`,
 `Size` and `Values` compute the remaining properties.
 
+`Theorems/SouslinPowers` extends the reflection of pairs to relations on
+finite tuples of nodes, allowing repeated branches. `Requirements`, `Tasks`,
+`Limit`, `Bounds`, `Reflection` and `Diamond` adapt Deklan Webster's
+construction. `Family` chooses finitely many binary projections whose only
+missing joint word is zero, and `Space` forms the sum of their marker spaces.
+`Cylinders`, `Attain`, `Selection`, `Strips` and `Positive` show that all
+powers of subspaces below the number of summands are Lindelöf, and `Negative`
+that the next power of the whole space is not. `FiniteProducts` proves that
+Lindelöf subspaces of finite products of completely regular functionally
+countable spaces are functionally countable. `Properties` and `Threshold`
+deduce that under diamond any finite exponent at least two can be the first
+non-Lindelöf power of a functionally countable weak P-space.
+
 ### Simultaneous diamond guesses
 
 [`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)
@@ -5753,6 +5824,12 @@ General results extracted from solutions of open problems:
   argument uses countable sets of closed points in the Kolmogorov quotient.
 - `Spaces/UltrafilterFenceFan` separates paracompactness from strong
   paracompactness in a countable scattered space with closed compact sets.
+- `Theorems/FenceArms/` joins any number of alternating fences at one point
+  whose neighbourhoods are governed by a free ultrafilter. `Ideal` and `Space`
+  give the topology, `Thin` and `Fixed` prove that compact sets are finite and
+  that the fixed-point property holds, and `Covers` proves strong
+  paracompactness. `Features` and `Spectrum` give connected examples of every
+  infinite cardinality, and `Fortissimo` finds a closed Fortissimo subspace.
 - `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
   to control common roots. `CrossedExtensionCovers` lifts refinements
   using finitely many ancestors. `Operators/CrossedExtension` applies
@@ -5802,6 +5879,22 @@ General results extracted from solutions of open problems:
 - `Spaces/UltrafilterSelection` uses the tower number to obtain a free ultrafilter
   with singleton selections. Its one-point extension of the integers has countable
   strong fan tightness and fails the Reznichenko property.
+  `Theorems/UltrafilterFan` characterises fan tightness of these extensions, by
+  P-points for finite selections (`Finite`) and by rapid P-points for singleton
+  selections (`Rapid`). `Local` and `Classification` show that these extensions
+  are the neighbourhoods of nonisolated points in extremally disconnected
+  Hausdorff spaces satisfying the same selection rules.
+- `Theorems/FiniteRows` studies the topology whose proper closed sets meet
+  finitely many rows of a partition. `Obstruction` bounds the number of escaping
+  sequences in a k-Lindelöf space, using the pairs in `Pairing`. `Compact`,
+  `Negative`, `Positive` and `Network` describe the compact sets and decide
+  k-Lindelöfness, hemicompactness under k-Menger and countable networks.
+  `Extension`, `Homotopy`, `Retract` and `Symmetry` treat maps, relative
+  homotopies, retracts and compactly supported permutations.
+- `Spaces/FiniteRows` applies this to countable rows indexed by the reals, a
+  strongly Choquet W-space with a countable network which is not k-Lindelöf.
+  Its supporting modules `Countability`, `Games`, `Limits`, `Local` and `Paths`
+  prove the criteria for arbitrary partitions.
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.
@@ -5849,10 +5942,13 @@ General results extracted from solutions of open problems:
   `Alternate` supplies paths with changed limits at their ends. `InjectivePaths`
   concludes that infinitely many Hausdorff centres give an injectively path
   connected space.
+  `Partition` and `OpenFamily` test small diagonals on countable Fσ partitions
+  and open Fσ families, and `Diagonal` reduces the small diagonal of the space
+  to that of the centres.
   `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
   `ExampleHigh`, `ExampleRegular`, `ExampleDimension`,
   `ExampleMaps`, `ExampleOrbits`, `ExampleEuler`,
-  `ExamplePaths`).
+  `ExamplePaths`, `ExampleDiagonal`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with

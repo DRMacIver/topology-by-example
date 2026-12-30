@@ -1,0 +1,17 @@
+problem_id: TBE-OP-3041
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0402.disproved3041
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0402.consistent
+points: 30
+notes: >-
+  Under Jensen's diamond, the Grothendieck compactum of TBE-OP-0402 satisfies the catalogue
+  version of property (∗). Fair coin measure on the underlying algebra has countable type by
+  clopen approximation. The scaled sign functionals are individually absolutely continuous and
+  pointwise bounded on clopen indicators, with unbounded norms. The opposite model asked for in
+  the source remains unsettled here.
