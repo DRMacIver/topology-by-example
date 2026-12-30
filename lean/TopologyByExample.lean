@@ -4347,6 +4347,7 @@ public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleMaps
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleOrbits
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleEuler
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExamplePaths
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleDiagonal
 public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.ParticularPointLayers
 public import TopologyByExample.Spaces.PixleyRoyDevelopment
