@@ -27,7 +27,7 @@ noncomputable section
 
 open Cardinal
 
-variable {X : Type} [TopologicalSpace X]
+variable {X : Type*} [TopologicalSpace X]
 
 /-- Choose a separate representative of each basic open set for every colour. -/
 theorem of_large_opens {B : Set (Set X)} (hb : IsTopologicalBasis B)
@@ -36,7 +36,7 @@ theorem of_large_opens {B : Set (Set X)} (hb : IsTopologicalBasis B)
   classical
   let C := {U ∈ B | U.Nonempty}
   have hs : #(ℕ × C) ≤ max ℵ₀ (#B) := by
-    rw [mk_prod, lift_id, lift_id, mk_nat]
+    rw [mk_prod, mk_nat, lift_aleph0, lift_uzero]
     exact mul_le_of_le (le_max_left _ _) (le_max_left _ _)
       ((mk_le_mk_of_subset (show C ⊆ B from fun _ hu => hu.1)).trans (le_max_right _ _))
   obtain ⟨f, hf, hu⟩ := exists_injective_choice (fun t : ℕ × C => t.2.val)
@@ -66,7 +66,7 @@ theorem large_opens [HomogeneousSpace X] [LindelofSpace X] (hc : ¬ #X < 𝔠)
     obtain ⟨n, z, hz, rfl⟩ := mem_iUnion.mp (hg (mem_univ y))
     exact ⟨(n, ⟨z, hz⟩), rfl⟩
   have hle := mk_le_of_surjective hs
-  rw [mk_prod, lift_id, lift_id, mk_nat] at hle
+  rw [mk_prod, mk_nat, lift_aleph0, lift_uzero] at hle
   exact le_of_not_gt fun hlt => hc
     (hle.trans_lt (mul_lt_of_lt aleph0_le_continuum aleph0_lt_continuum hlt))
 
