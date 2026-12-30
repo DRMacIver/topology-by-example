@@ -1,0 +1,13 @@
+problem_id: TBE-OP-4745
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4708.proved4745
+points: 20
+notes: >-
+  The transformations between partial maps to products and wedges in TBE-OP-4708 enlarge the
+  sets where extension is possible. Comparing the resulting Borst ranks in both directions gives
+  equality of the transfinite dimensions.
