@@ -4207,6 +4207,12 @@ public import TopologyByExample.Spaces.BoundaryGerms.Accumulation
 public import TopologyByExample.Spaces.BoundaryGerms.Capture
 public import TopologyByExample.Spaces.BoundaryGerms.Coherence
 public import TopologyByExample.Spaces.BoundaryGerms.Layer
+public import TopologyByExample.Spaces.BoundaryGerms.Common
+public import TopologyByExample.Spaces.BoundaryGerms.Cylinders
+public import TopologyByExample.Spaces.BoundaryGerms.Marks
+public import TopologyByExample.Spaces.BoundaryGerms.Partitions
+public import TopologyByExample.Spaces.BoundaryGerms.Shells
+public import TopologyByExample.Spaces.BoundaryGerms.Shrinking
 public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
 public import TopologyByExample.Spaces.BoundaryGerms.Menger
 public import TopologyByExample.Spaces.BoundaryGerms.RemainderProfile
