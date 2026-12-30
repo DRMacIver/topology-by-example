@@ -1,18 +1,31 @@
 problem_id: TBE-OP-11259
-resolution: consistent
-date: "2026-12-26"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.LiphamGroup.lipham_unique
-side: consistent
-forcing_declaration: TopologyByExample.OpenProblems.Solutions.LiphamGroup.chConsistent
-points: 20
-notes: >-
-  Assuming cov(ℳ) = 𝔠, a separable Hausdorff Boolean group of
-  cardinality continuum is biconnected, has no dispersion point and
-  admits only translations as continuous injective self-maps. The proof
-  uses a separator in a measure algebra, Webster’s sign requests and a
-  coordinatewise diagonal argument. CH suffices, so this gives the
-  consistent positive side. The unconditional question remains open here.
+awards:
+  - resolution: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.LiphamGroup.lipham_unique
+    side: consistent
+    forcing_declaration: TopologyByExample.OpenProblems.Solutions.LiphamGroup.chConsistent
+    points: 20
+    notes: >-
+      Assuming cov(ℳ) = 𝔠, a separable Hausdorff Boolean group of
+      cardinality continuum is biconnected, has no dispersion point and
+      admits only translations as continuous injective self-maps. The proof
+      uses a separator in a measure algebra, Webster’s sign requests and a
+      coordinatewise diagonal argument. CH suffices, so this gives the
+      consistent positive side. The unconditional question remains open here.
+  - resolution: proved
+    date: "2026-12-29"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Sonnet 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.TbeOp11259.proved
+    points: 20
+    notes: >-
+      A biconnected space with no dispersion point has a sharply transitive homeomorphism group
+      given by translations. This removes CH from the earlier result. Joint continuity of the group
+      operation is not asserted.
