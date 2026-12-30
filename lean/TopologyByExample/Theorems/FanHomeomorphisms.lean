@@ -55,7 +55,7 @@ theorem denseIsolatedPoints : DenseIsolatedPoints (OnePoint SequentialFan) := by
       exact ⟨_, hn, grid_open 0 n⟩
     exact ⟨_, hx, grid_open m n⟩
 
-local instance : TopologicalSpace (Y ≃ₜ Y) := compactOpenHomeoTopology Y
+attribute [local instance] compactOpenHomeoTopology
 
 /-- The inverse operation is continuous on the compactified fan. -/
 theorem continuous_symm :
