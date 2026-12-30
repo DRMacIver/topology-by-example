@@ -36,7 +36,8 @@ topology from the corresponding product of real lines.
 
 ## Description
 
-Away from the root the arms are disjoint copies of $(0,1]$.
+Away from the root the arms are disjoint copies of $(0,1]$. These
+punctured arms are open, since $p_w(x)>0$ precisely when $x=a_w(t)$ with $t>0$.
 At the root a single coordinate $q_h$ can exclude the tips of
 all arms along the branch $h$. Yet on each such arm it vanishes
 up to height $k/(k+1)$, which can be arbitrarily close to the
@@ -71,3 +72,10 @@ and [countable-dimensional](countable-dimensional.md). Its
 Enlarging the root to a compact set does not help, since every
 [outer base of such a set](results/compact-character.md) also has size
 $\mathfrak c$.
+
+The homeomorphism group has [exactly three orbits](results/three-orbits.md),
+and every homeomorphism fixes the root. Hence the hedgehog is not
+[countable dense homogeneous](countable-dense-homogeneous.md). Inversion is
+discontinuous in the
+[compact-open topology](compact-open-homeo-group.md) on this group. Although
+the hedgehog is σ-compact, it is not [$k$-Menger](k-menger.md).

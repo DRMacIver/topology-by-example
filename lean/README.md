@@ -1787,6 +1787,16 @@ natural numbers and embed the hedgehog in a product of real lines.
   that the hedgehog contracts to each point with that point fixed.
 * `TipTails` follows the tips along each branch, and `Character` deduces that every
   outer base of a compact set containing the root has size continuum.
+* `Shuffle` exchanges two arms and changes the heights on one of them.
+  `Representatives` deduces that there are finitely many homeomorphism orbits, and
+  `Group` that the homeomorphism group is neither abelian nor torsion and that every
+  point has a nontrivial stabiliser.
+* `FixedRoot` shows that every homeomorphism fixes the root, so that the hedgehog is
+  not countable dense homogeneous. `Cuts` finds the cut points, and `ThreeOrbits`
+  deduces that there are exactly three orbits.
+* `Compression` squares the heights on one arm at a time and proves convergence to the
+  identity in the compact-open topology. `Inversion` shows that the inverses do not
+  converge, and `SelectionFailure` that the hedgehog is not k-Menger.
 * `Branches` and `Filters` show that it is bisequential, and `Powers` deduces
   that its countable powers are strongly Fréchet–Urysohn and have α₃.
 

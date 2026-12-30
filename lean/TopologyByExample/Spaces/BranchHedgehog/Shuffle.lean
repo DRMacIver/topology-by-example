@@ -48,6 +48,7 @@ theorem continuous_change {f : Space → Space} (v w : Word)
   exact ⟨⟨ho v, ho w⟩, continuous_id.continuousOn.congr fun x hx ↦
     he x (not_ne_iff.mp fun h ↦ hx (.inl h)) (not_ne_iff.mp fun h ↦ hx (.inr h))⟩
 
+/-- Exchange the arms `v` and `w`, applying `e` to the heights on arm `v` only. -/
 def changeArms (v w : Word) (e : I ≃ₜ I) (x : Space) : Space :=
   arm (Equiv.swap v w (label x))
     (if label x = v then e (height v x) else height (label x) x)

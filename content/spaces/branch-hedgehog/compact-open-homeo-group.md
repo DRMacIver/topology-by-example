@@ -9,8 +9,8 @@ Inversion is discontinuous at the identity. For each word $w$
 let $f_w$ [square the height](finitely-many-orbits.md) on
 arm $w$ and fix the rest of the space.
 
-These homeomorphisms converge to the identity as $w$ leaves
-finite sets of words. Given a compact set $K$ contained in
+In the compact-open topology these homeomorphisms converge to the
+identity as $w$ leaves finite sets of words. Given a compact set $K$ contained in
 an open set $U$, let $V$ consist of points whose whole radial
 segment to the root lies in $U$. This is open by continuity
 of the [radial contraction](contractible.md) and compactness

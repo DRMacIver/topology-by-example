@@ -29,6 +29,7 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- The homeomorphism of the unit interval which squares each height. -/
 def compress : I ≃ₜ I := HomeoGroups.unitIntervalPow 2 (by norm_num)
 
 theorem compress_val (t : I) : (compress t).val = t.val ^ 2 := by
@@ -37,6 +38,7 @@ theorem compress_val (t : I) : (compress t).val = t.val ^ 2 := by
 
 theorem compress_zero : compress 0 = 0 := Subtype.ext (by simp [compress_val])
 
+/-- Square the height on arm `w` and fix all other arms. -/
 def press (w : Word) : Space ≃ₜ Space := shuffle compress_zero w w
 
 theorem press_arm (w v : Word) (t : I) :
