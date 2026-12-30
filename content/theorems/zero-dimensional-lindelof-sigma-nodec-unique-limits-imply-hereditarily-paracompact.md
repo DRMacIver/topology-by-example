@@ -1,0 +1,21 @@
+---
+name: Hereditary paracompactness of zero-dimensional nodec Lindelöf Σ-spaces with unique sequential limits
+kind: implication
+hypotheses: [zero-dimensional, nodec, unique-sequential-limits, lindelof-sigma]
+conclusion: hereditarily-paracompact
+status: lean
+lean: TopologyByExample.NodecSpace.hereditary_of_lindelofSigma
+---
+## Statement
+
+Every [zero-dimensional](../properties/zero-dimensional.md)
+[nodec](../properties/nodec.md) [Lindelöf Σ-space](../properties/lindelof-sigma.md)
+with [unique sequential limits](../properties/unique-sequential-limits.md)
+is [hereditarily paracompact](../properties/hereditarily-paracompact.md).
+
+## Proof
+
+There are [only countably many non-isolated points](lindelof-sigma-nodec-countable-derivative.md).
+The clopen base then gives
+[disjoint refinements on all subspaces](countable-derivative-ultraparacompact-subspaces.md).
+A disjoint open cover is locally finite. $\blacksquare$
