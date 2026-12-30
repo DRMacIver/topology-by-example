@@ -94,7 +94,7 @@ abbrev CircleStages := (Unit ⊕ₗ ℕ) ⊕ₗ Unit
 
 /-- In total these charts cover everything except the centres. -/
 def circles : Growth (root T).set CircleStages (root T).set (range (embed T))ᶜ :=
-  ((first_circle T).append (sweep T)).append (finish T)
+  ((firstCircle T).append (sweep T)).append (finish T)
 
 end Bands
 

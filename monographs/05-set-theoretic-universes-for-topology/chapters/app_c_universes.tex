@@ -1,0 +1,63 @@
+% Appendix C wrapper -- pure ASCII
+
+This appendix lists all \NumExactProfiles\ admissible profiles of the exact
+topological laws of \cref{ch:exact-laws}, together with their truth-value
+patterns and the forcing constructions realising them (developed in
+\cref{ch:realising-101,ch:last-eight-capture}). Every profile is realised
+over a common ground model satisfying $\GCH$ and containing a normal binary
+Souslin tree, and all \NumExactProfiles\ arise as possible generic outcomes of
+a single Boolean forcing (\cref{thm:spectrum-lottery}).
+
+Some constructions in the tables below are referred to by a number or a letter.
+\Cref{tab:numbered-models} says what each stands for. The ground model $M$
+satisfies $\GCH$ and contains a normal binary Souslin tree, and $M^{+}$ denotes
+$M[\Add(\omega_1,\aleph_3)]$, in which $\CH$ holds and $2^{\aleph_1} =
+\aleph_3$ (\cref{prop:raise-power}). Model~5a would serve equally well in place
+of $M^{+}$ in Models 9a, 9c, 11a, 13a, A1, and~B1. Iterations have length $\omega_2$ unless
+another length is given.
+
+{\small
+\begin{longtable}{@{}l>{\raggedright\arraybackslash}p{8.2cm}>{\raggedright\arraybackslash}p{4.4cm}@{}}
+\caption{The numbered and lettered models.}
+\label{tab:numbered-models}\\
+\toprule
+Model & Construction & Discussed in \\
+\midrule
+\endfirsthead
+\toprule
+Model & Construction & Discussed in \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & The constructible universe $L$ of a countable transitive model & \cref{thm:godel-L} \\
+2 & $\aleph_2$ Cohen reals over $M$ & \cref{con:cohen} \\
+3 & $\aleph_\omega$ Cohen reals over $M$ & \cref{prop:large-powers}(1) \\
+4 & Finite-support iteration of ccc posets for $\MA(\aleph_1)$ & \cref{thm:st-ma} \\
+5a & $\Add(\omega_1,\aleph_{\omega+1})$ over $M$ & \cref{prop:large-powers}(2) \\
+5b & $\aleph_2$ Cohen reals over $M^{+}$ & \cref{con:cohen}, \cref{prop:raise-power} \\
+6 & $\MA(\aleph_1)$ together with an NSV tower & \cref{thm:nsv-models}(1) \\
+6b & $\MA(\sigma\text{-centred})$, a Souslin tree, and $\NSVs$ & \cref{thm:nsv-models}(2) \\
+7a & Finite-support iteration of $\sigma$-centred posets over $M$, keeping a Souslin tree & \cref{thm:ma-sigma-souslin} \\
+7b & Finite-support iteration over $M^{+}$ of $\sigma$-centred posets, among them Mathias--Prikry posets for ultrafilters & \cref{sec:fourteen-cells} \\
+8 & Finite-support ccc iteration for $\OCAa$ and $\MA(\aleph_1)$, over a model of $\GCH + \DiamStat$ & \cref{thm:oca-zfc} \\
+8a & Finite-support ccc iteration for $\OCA$ and $\MA(\aleph_1)$, over a model of $\GCH + \DiamStat$ & \cref{thm:oca-zfc} \\
+9 & $\aleph_2$ random reals over $M$ & \cref{con:random} \\
+9a & $\aleph_2$ random reals over $M^{+}$ & \cref{sec:cs-cells} \\
+9b & $\aleph_2$ random reals over Model~2 & \cref{sec:fourteen-cells} \\
+9c & $\aleph_2$ random reals over Model~5b & \cref{sec:fourteen-cells} \\
+9d & $\aleph_2$ random reals over Model~7a & \cref{sec:cell6-random} \\
+9e & $\aleph_2$ random reals over Model~7b & \cref{sec:cell6-random} \\
+10 & Iteration of length $\aleph_{\omega+1}$ for $\MA(\aleph_1)$ with $\cont = \aleph_{\omega+1}$ & \cref{prop:large-powers}(3) \\
+11 & Countable-support iteration of Laver forcing over $M$ & \cref{sec:concrete-proper} \\
+11a & The same over $M^{+}$ & \cref{sec:cs-cells} \\
+12 & Countable-support proper iteration for $\PFA$ of length $\kappa$, over a model with a supercompact cardinal $\kappa$ & \cref{thm:pfa-consistency} \\
+13 & Countable-support iteration of Miller forcing over $M$ & \cref{sec:concrete-proper} \\
+13a & The same over $M^{+}$ & \cref{sec:cs-cells} \\
+A & Finite-support iteration of random forcing over $M$ & \cref{sec:hitting-preservation} \\
+A1 & The same over $M^{+}$ & \cref{sec:fourteen-cells} \\
+B & Countable-support iteration of Sacks forcing over $M$ & \cref{sec:concrete-proper} \\
+B1 & The same over $M^{+}$ & \cref{sec:cs-cells} \\
+\end{longtable}}
+
+\input{generated/universes_101}
