@@ -1,0 +1,13 @@
+problem_id: TBE-OP-2771
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2771.proved
+points: 60
+notes: >-
+  Extend truncated functions to the Stone–Čech compactifications and use the finite supports of
+  the inverse linear maps to transfer the countable intersection of countable unions of compact
+  sets.

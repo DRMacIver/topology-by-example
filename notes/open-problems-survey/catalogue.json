@@ -3,23 +3,23 @@
   "generated": "2026-12-29",
   "project": "Topology by Example",
   "description": "Ranked catalogue of topology problems with Lean statements and provenance for literature questions and project-generated problems.",
-  "total_problems": 11732,
-  "total_modules": 85,
+  "total_problems": 11735,
+  "total_modules": 87,
   "total_new_definitions": 195,
   "summary": {
     "by_tier": {
       "S": 96,
       "A": 973,
-      "B": 5589,
+      "B": 5592,
       "C": 5074
     },
     "by_logical_type": {
       "Type C (Consistency)": 898,
       "Type A (ZFC)": 10717,
-      "Type B (Conditional)": 117
+      "Type B (Conditional)": 120
     },
     "by_provenance": {
-      "literature": 4891,
+      "literature": 4894,
       "literature-and-frontier": 81,
       "frontier-mined": 6289,
       "classification": 471
@@ -27,14 +27,14 @@
     "by_wave": {
       "Core": 7480,
       "Wave 4 (Recent Progress/EGT/HSTT)": 638,
-      "Wave 1 (OPIT I & II)": 1185,
+      "Wave 1 (OPIT I & II)": 1186,
       "Wave 3 (Monographs)": 1031,
-      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1398
+      "Wave 2 (Pearl/QAGT/SPM/ArXiv)": 1400
     },
     "by_domain": {
       "set-theoretic-topology": {
         "label": "Set-Theoretic Topology",
-        "count": 1142
+        "count": 1143
       },
       "continua-dimension": {
         "label": "Continua, Hyperspaces & Dimension Theory",
@@ -50,7 +50,7 @@
       },
       "topological-groups": {
         "label": "Topological Groups & Topological Algebra",
-        "count": 1679
+        "count": 1681
       },
       "cardinal-invariants-partitions": {
         "label": "Cardinal Invariants, Scattered Spaces & Partitions",
@@ -497,6 +497,16 @@
       "PowerFunctorQuestion": {
         "wave": "Wave 1 (OPIT I & II)",
         "lean_module": "TopologyByExample.OpenProblems.PowerFunctorQuestion",
+        "count": 1
+      },
+      "BaireCodingQuestions": {
+        "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+        "lean_module": "TopologyByExample.OpenProblems.BaireCodingQuestions",
+        "count": 2
+      },
+      "RegularMcpQuestion": {
+        "wave": "Wave 1 (OPIT I & II)",
+        "lean_module": "TopologyByExample.OpenProblems.RegularMcpQuestion",
         "count": 1
       }
     }
@@ -47593,7 +47603,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(a), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Under V = L the implication holds because DIA fails, both with the catalogue coding topology induced by t on ℕ → ℕ and with ordinary Baire space. The catalogue coding makes every topology with two indistinguishable points projective, and an informal argument, not checked in Lean, then refutes the stated axiom in ZFC. A faithful version should use ordinary Baire space and Hausdorff spaces. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Example 21, give an analytic remotely sequential non-sequential group with k_ω sequential coreflection, which answers the source’s question negatively.",
+      "status_notes": "The stated axiom allows non-Hausdorff spaces and uses the given topology in every coordinate of the space of codes. Two indistinguishable points make every set of codes projective. The resulting ZFC counterexample to this axiom makes the implication vacuous. TBE-OP-11783 uses Hausdorff spaces and the usual topology on Baire space, in keeping with Hrušák and Shibakov’s conventions.",
       "rank": 1562,
       "id": "TBE-OP-1562"
     },
@@ -47622,7 +47632,7 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(b), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Formalization corrected on 2026-12-11 (issue #46). The Lean statement assumes the Definable Ideal Axiom. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, prove the implication from strong grooming under large cardinals using a stronger dichotomy. Under V = L the implication holds because DIA fails, both with the catalogue coding topology and with ordinary Baire space. As explained at TBE-OP-1562, the stated axiom appears to be refutable in ZFC because of the coding topology. Whether a faithful form of DIA alone gives the conclusion was not determined.",
+      "status_notes": "The stated axiom allows non-Hausdorff spaces and uses the given topology in every coordinate of the space of codes. Two indistinguishable points make every set of codes projective. The resulting ZFC counterexample to this axiom makes the implication vacuous. TBE-OP-11784 uses Hausdorff spaces and the usual topology on Baire space, in keeping with Hrušák and Shibakov’s conventions.",
       "rank": 1563,
       "id": "TBE-OP-1563",
       "difficulty": "D4",
@@ -51753,7 +51763,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685",
       "axioms_or_forcing_note": "Large cardinals (Good and Knight proved that a non-CWH MCP space implies a measurable cardinal, and that two measurable cardinals yield such a space).",
-      "status_notes": "Independent, relative to a supercompact cardinal. Good and Knight’s lower bound rules out the example in a model without Grothendieck universes. They also construct an example from two measurable cardinals. The example formalised here, a grid with row and column ultrafilters, uses a supercompact cardinal, which is a stronger hypothesis. Whether one measurable cardinal suffices is TBE-OP-11171. Formalization corrected on 2026-12-11 (issue #46): the question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement.",
+      "status_notes": "Independent, relative to a supercompact cardinal. Good and Knight’s lower bound rules out the example in a model without Grothendieck universes. They also construct an example from two measurable cardinals. The example formalised here, a grid with row and column ultrafilters, uses a supercompact cardinal, which is a stronger hypothesis. TBE-OP-11171 shows that one measurable cardinal suffices for a Hausdorff example. TBE-OP-11785 asks for a regular example. Formalization corrected on 2026-12-11 (issue #46): the question concerns Hausdorff spaces. Originally posed conditionally on the existence of a measurable cardinal; restated 2026-12-14 as the plain statement.",
       "rank": 1709,
       "id": "TBE-OP-1709"
     },
@@ -319424,7 +319434,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685 (the question as posed; follow-up to TBE-OP-1709)",
       "axioms_or_forcing_note": "Stated as the implication from the existence of a measurable cardinal; a model question, answered by a model of the existence of a measurable cardinal in which the conclusion fails.",
-      "status_notes": "Good and Knight showed that such a space gives a measurable cardinal and that two measurable cardinals give such a space; whether one suffices is the question. Follow-up to TBE-OP-1709, which states the conclusion alone; this entry is the source's question, answered by a model of the existence of a measurable cardinal in which the conclusion fails or by a proof in ZFC.",
+      "status_notes": "A countably complete free ultrafilter suffices for the Hausdorff statement. The example fails regularity. TBE-OP-11785 asks for a regular example under the same hypothesis, following Good and Knight’s separation convention.",
       "rank": 11124,
       "id": "TBE-OP-11171",
       "follow_up_to": "TBE-OP-1709",
@@ -336982,6 +336992,109 @@
       "difficulty_reason": "A possible approach is to represent the image of the two-point space as a compact Boolean algebra and extend its power representation from finite spaces to all compacta via inverse limits and quotients.",
       "literature_search": "A December 2026 search for multiplicative normal functors and power functors on compacta found work on normal functors but no proof of the exact uncountable-weight assertion.",
       "follow_up_to": "TBE-OP-3777"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.BaireCodingQuestions.RemotelySequentialGroup",
+      "lean_module": "TopologyByExample.OpenProblems.BaireCodingQuestions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/BaireCodingQuestions.lean",
+      "lean_line": 37,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Remotely sequential groups under the Hausdorff Definable Ideal Axiom",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Assume the Definable Ideal Axiom for countable Hausdorff spaces with projective families of open sets, coded using ordinary Baire space. Must every projective countable remotely sequential Hausdorff group be first countable or a k_ω-space?",
+      "standing_assumptions": [
+        "Countable Hausdorff topological groups",
+        "Ordinary Baire topology on codes for open sets",
+        "Definable Ideal Axiom for countable Hausdorff projective spaces"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 22(a), p. 14",
+      "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
+      "status_notes": "Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology, Example 21, give a remotely sequential nonsequential Boolean group. The intended negative answer to the group question must be distinguished from a certified refutation of the conditional statement.",
+      "rank": 11736,
+      "id": "TBE-OP-11783",
+      "literature_search": "A December 2026 check of Hrušák and Shibakov’s survey and Invariant Ideal Axiom and Definable Topology found the Boolean group example and the large-cardinal theorem for the axiom.",
+      "follow_up_to": "TBE-OP-1562",
+      "difficulty": "D2",
+      "difficulty_reason": "A candidate counterexample is a countable analytic group that is remotely sequential but nonsequential. Refuting the implication also requires a model of the axiom."
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.BaireCodingQuestions.StronglyGroomedGroup",
+      "lean_module": "TopologyByExample.OpenProblems.BaireCodingQuestions",
+      "lean_file": "lean/TopologyByExample/OpenProblems/BaireCodingQuestions.lean",
+      "lean_line": 46,
+      "wave": "Wave 2 (Pearl/QAGT/SPM/ArXiv)",
+      "title": "Strongly groomed groups under the Hausdorff Definable Ideal Axiom",
+      "domain": "topological-groups",
+      "domain_label": "Topological Groups & Topological Algebra",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 84,
+      "tier": "B",
+      "statement_prose": "Under the Definable Ideal Axiom for countable Hausdorff spaces, must every projective countable strongly groomed Hausdorff group be first countable or have a k_ω sequential coreflection? Projectivity uses ordinary Baire space throughout.",
+      "standing_assumptions": [
+        "Countable Hausdorff topological groups",
+        "Ordinary Baire topology on codes for open sets",
+        "Definable Ideal Axiom for countable Hausdorff projective spaces"
+      ],
+      "origin_authors": [
+        "M. Hrusak",
+        "A. Shibakov"
+      ],
+      "source_id": "qagt-v41n1-p29-hrusak",
+      "locator": "Question 22(b), p. 14",
+      "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
+      "status_notes": "Hrušák and Shibakov prove a classification under a stronger dichotomy in Invariant Ideal Axiom and Definable Topology, Theorem 14. The question here assumes only the Hausdorff Definable Ideal Axiom.",
+      "rank": 11737,
+      "id": "TBE-OP-11784",
+      "difficulty": "D4",
+      "difficulty_reason": "The dichotomy from large cardinals gives a classification, but deducing it from the Definable Ideal Axiom alone requires controlling the sequential coreflection.",
+      "literature_search": "A December 2026 search of Hrušák and Shibakov’s survey and later work found the large-cardinal result and no decision from this version of the axiom alone.",
+      "follow_up_to": "TBE-OP-1563"
+    },
+    {
+      "lean_name": "TopologyByExample.OpenProblems.RegularMcpQuestion.SingleMeasurableRegularNonCwhMcp",
+      "lean_module": "TopologyByExample.OpenProblems.RegularMcpQuestion",
+      "lean_file": "lean/TopologyByExample/OpenProblems/RegularMcpQuestion.lean",
+      "lean_line": 29,
+      "wave": "Wave 1 (OPIT I & II)",
+      "title": "Regular MCP spaces failing collectionwise Hausdorffness from one measurable cardinal",
+      "domain": "set-theoretic-topology",
+      "domain_label": "Set-Theoretic Topology",
+      "provenance": "literature",
+      "logical_type": "Type B (Conditional)",
+      "importance_score": 83,
+      "tier": "B",
+      "statement_prose": "Does the existence of a measurable cardinal imply the existence of a regular Hausdorff monotonically countably paracompact space that is not collectionwise Hausdorff?",
+      "standing_assumptions": [
+        "Regular Hausdorff monotonically countably paracompact spaces",
+        "Existence of a measurable cardinal"
+      ],
+      "origin_authors": [
+        "C. Good",
+        "R. W. Knight",
+        "I. S. Stares"
+      ],
+      "source_id": "pearl-2007-open-problems-ii",
+      "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685 (the question as posed; follow-up to TBE-OP-1709)",
+      "axioms_or_forcing_note": "Stated as the implication from the existence of a measurable cardinal; a model question, answered by a model of the existence of a measurable cardinal in which the conclusion fails.",
+      "status_notes": "Good and Knight assume regularity and T₁ throughout Monotonically countably paracompact, collectionwise Hausdorff spaces and measurable cardinals. They prove a lower bound of one measurable cardinal and give a construction using two.",
+      "rank": 11738,
+      "id": "TBE-OP-11785",
+      "follow_up_to": "TBE-OP-11171",
+      "model_question": "consistent_not",
+      "difficulty": "D3",
+      "difficulty_reason": "A second measurable cardinal supplies a second ultrafilter in the known regular construction. The one-ultrafilter grid fails regularity at its extra point.",
+      "literature_search": "A December 2026 search for regular MCP spaces from a single measurable cardinal found the bounds of Good and Knight but no decision of the regular variant."
     }
   ],
   "legacy_points": {

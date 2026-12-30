@@ -1,0 +1,13 @@
+problem_id: TBE-OP-9489
+resolution: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp9489.proved9489
+points: 10
+notes: >-
+  Attach an interval between each point of the scattered rank space and a common vertex. The
+  tips retain nonrealcompactness and the arms force a fixed point, while the whole space is
+  perfectly normal.
