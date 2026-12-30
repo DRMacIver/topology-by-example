@@ -4478,6 +4478,7 @@ public import TopologyByExample.Spaces.SpokedCircleSurjections
 public import TopologyByExample.Spaces.SpokedCircleValues
 public import TopologyByExample.Spaces.UltrafilterFibreGroups
 public import TopologyByExample.Spaces.SectionSumCantor
+public import TopologyByExample.Spaces.SectionSumCompletion
 public import TopologyByExample.Theorems.AcyclicCoefficients
 public import TopologyByExample.Theorems.AttachedLineSymmetric
 public import TopologyByExample.Theorems.BinaryCylinderControl
