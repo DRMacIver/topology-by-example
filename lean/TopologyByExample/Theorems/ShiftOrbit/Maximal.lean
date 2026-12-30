@@ -125,7 +125,7 @@ theorem group_topologies [Countable G] {F : Set (Set G)}
   refine ⟨b, f, hs, ht, fun i j hn ↦ ⟨fun e ↦ ?_⟩,
     fun i j hn Z _ m n u v hu hv ↦ hf.common_powers hn hu hv, fun j ↦ ?_⟩
   · have : DiscreteTopology (b.Lift (f i)) := hf.common hn IsEmbedding.id e.isEmbedding
-    exact b.no_isolated _ ⟨b.pt _ 1, isOpen_discrete _⟩
+    exact b.no_isolated (f i) ⟨b.pt (f i) 1, isOpen_discrete _⟩
   obtain ⟨h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈⟩ := b.lift_properties (f j)
   exact ⟨(hb j).1, h₁, h₂, h₃, h₄, h₅, h₆, h₇, h₈, b.no_group _⟩
 
