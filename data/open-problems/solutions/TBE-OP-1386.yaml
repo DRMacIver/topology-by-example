@@ -1,20 +1,22 @@
 problem_id: TBE-OP-1386
-resolution: consistent
-side: consistent_not
+resolution: literature_resolution
+side: disproved
 date: "2026-12-29"
 contributor: "David R. MacIver"
 github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
+agent: "Claude / Codex"
+model: "Claude / GPT-6"
 lean_declaration: TopologyByExample.OpenProblems.Resolved.LocalHeights.not_op1386
-forcing_declaration: TopologyByExample.Forcing.diamondForStationarySystemsIndependentOfZFC
-points: 30
+points: 60
 notes: >-
-  Under diamond for stationary systems take countably many discrete copies of a
-  left-separated Lindelöf label space on ω₁. A neighbourhood of an extra point must contain
-  sufficiently high tails locally over the labels. This space is stratifiable and
-  Fréchet–Urysohn with a point-countable k-network. Closing a countable initial segment
-  under choices rules out a countable family at the extra point capturing the vertical
-  sequences inside each neighbourhood. A point-countable cs* network would give such a
-  countable family. Lindelöfness of the label space also excludes a closed copy of the
-  sequential fan on ω₁. Positive consistency remains open.
+  Negative in ZFC. Junhui Kim's review (Zbl 1203.54010) of M. Sakai, “On k-networks
+  and weak bases for spaces”, Topology Appl. 157 (2010), 2383–2388,
+  doi:10.1016/j.topol.2010.07.009, reports a counterexample to Problem 1.4.
+  The review does not specify the axioms used. The proof here follows Claude's
+  suggestion in PR #2435. Take discrete copies of the Bernstein Michael line at
+  natural heights and require locally uniform tails at the extra point. The resulting
+  stratifiable Fréchet–Urysohn space has a point-countable k-network. Diagonalizing
+  at an isolated Bernstein point rules out any countable family capturing the
+  vertical sequences inside every neighbourhood of the extra point.
+  A point-countable cs*-network would supply such a family. Lindelöfness of the label
+  space excludes a closed copy of the uncountable sequential fan.
