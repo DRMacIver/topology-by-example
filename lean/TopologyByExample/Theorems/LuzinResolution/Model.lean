@@ -26,6 +26,7 @@ namespace TopologyByExample.LuzinResolution
 /-- A subspace of the resolution containing all positive heights,
 presented by an embedding. -/
 structure Model (E : Set ℝ) (Y : Type*) [TopologicalSpace Y] where
+  /-- The embedding into the resolution. -/
   map : Y → Space E
   embed : IsEmbedding map
   covers : ∀ p, 0 < v p → p ∈ range map
