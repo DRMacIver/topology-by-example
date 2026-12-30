@@ -6516,6 +6516,13 @@ public import TopologyByExample.Theorems.OrderRealizationOrbits
 public import TopologyByExample.Spaces.RigidContinuumCube.Connected
 public import TopologyByExample.Spaces.RigidCubeQuotient.Nonempty
 public import TopologyByExample.Spaces.RigidSlots
+public import TopologyByExample.Spaces.SpreadClosure.CoverValues
+public import TopologyByExample.Spaces.SpreadClosure.Lindelof
+public import TopologyByExample.Spaces.SpreadClosure.Multiplicity
+public import TopologyByExample.Spaces.SpreadClosure.Patches
+public import TopologyByExample.Spaces.SpreadClosure.Projection
+public import TopologyByExample.Spaces.SpreadClosure.Reflect
+public import TopologyByExample.Spaces.SpreadClosure.Tags
 public import TopologyByExample.Spaces.RigidSlots.Compact
 public import TopologyByExample.Spaces.RigidSlots.Family
 public import TopologyByExample.Theorems.CofiniteTopologyHomeomorphisms
