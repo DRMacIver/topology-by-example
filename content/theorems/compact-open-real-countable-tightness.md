@@ -5,6 +5,9 @@ concerns:
   properties: [countable-tightness, k-lindelof, completely-regular]
 status: lean
 lean: TopologyByExample.BranchHedgehog.countable_tightness_real
+references:
+  - source: osipov-2018-compact-open-selection
+    locator: Lemma 3.8
 ---
 ## Statement
 
