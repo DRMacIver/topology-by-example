@@ -4707,3 +4707,14 @@
   publisher: arXiv
   url: https://arxiv.org/abs/2502.17707v5
   notes: Section and page numbers are those of arXiv version 5, dated 25 March 2026.
+
+- id: kunen-1972-ultrafilters-independent-sets
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Ultrafilters and independent sets
+  year: 1972
+  journal: Transactions of the American Mathematical Society
+  volume: 172
+  pages: 299–306
+  doi: 10.1090/S0002-9947-1972-0314619-7
+  notes: Definition 3.1 and Theorems 3.2 and 3.4 were checked directly.

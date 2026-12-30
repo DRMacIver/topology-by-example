@@ -17,9 +17,10 @@ Moreover, $p^{-1}(C)$ is star-compact for every closed subset $C$ of $K$.
 ## Proof
 
 Choose an uncountable regular cardinal $\kappa\ge |K|$, for instance
-the successor of $\max(\aleph_0,|K|)$. Take $\lambda=2^{2^\kappa}$
-and the [map of rows](independent-columns-membership.md)
-$g:A\to K\times 2^J$. Use the [space of good ultrafilters](good-ultrafilter-space-separation.md)
+the successor of $\max(\aleph_0,|K|)$. Take $\lambda=2^{2^\kappa}$,
+a set $A$ of size $2^\lambda$ and $J=A^\kappa\times A$, with the
+[map](independent-columns-membership.md) $g:A\to K\times 2^J$ realizing
+every pattern on at most $\lambda$ columns. Use the [space of good ultrafilters](good-ultrafilter-space-separation.md)
 $X$ with $e(q)=\lim_q g$. The separating columns give both injectivity
 and closedness of countable sets. This embeds $X$ in a compact Hausdorff
 space, so $X$ is Tychonoff.

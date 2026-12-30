@@ -1164,6 +1164,21 @@ dimension is one, by a bound for completely normal unions of two ultraparacompac
 subspaces. It is completely Baire and strongly Choquet, and every open set has a
 dense cozero subset. Its weight and all local π-characters are 2^𝔠, while its
 cellularity, extent and network weight are 𝔠. It is not monotonically normal.
+`Factor` factors continuous maps locally through the colours, `Horizontal`
+describes the clopen sets, and `Recover` recovers the base and the colour
+space from the graph. `Invariant` and `OpenEndpoints` show that open maps
+preserve the endpoint fibres, so the graph does not have open orbits.
+
+### Star-compact spaces of good ultrafilters
+
+`Theorems/StarUltrafilters` maps a star-compact Tychonoff space with all
+countable sets closed openly onto each nonempty compact Hausdorff space.
+`Finite` separates a good ultrafilter from countably many others, `Sum`
+treats sums on disjoint supports and `Regular` supplies a regular good
+ultrafilter on each infinite set. `Bounds`, `Columns` and `Windows` build
+the coordinates, and `Points`, `Evaluation` and `Separation` the space.
+`Projection`, `Cellularity`, `Dense`, `Disjoint` and `Criterion` prove the
+star-compactness criterion. `Restriction` and `Star` apply it.
 
 ### Local developments and Gδ sets in submetacompact spaces
 

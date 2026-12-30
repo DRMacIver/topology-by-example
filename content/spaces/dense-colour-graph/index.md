@@ -55,6 +55,9 @@ in which [every countable subset is closed](countable-sets-closed.md).
 There is [no nonempty compact set of countable character](results/compact-character.md).
 The fibres above 0 and 1 are [disjoint zero sets with no clopen
 separator](results/endpoint-fibres.md).
+Every homeomorphism of the graph [preserves the union of these two
+fibres](../../theorems/dense-interval-graph-endpoints.md), and the graph
+[does not have open orbits](open-orbits.md).
 
 The graph is [hereditarily paracompact](hereditarily-paracompact.md) but
 [not strongly paracompact](strongly-paracompact.md). Every subspace is a

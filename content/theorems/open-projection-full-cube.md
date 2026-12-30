@@ -7,7 +7,8 @@ lean: TopologyByExample.StarUltrafilters.Full.open_fst
 ---
 ## Statement
 
-Let $e:X\to K\times 2^J$ induce the topology on $X$, with $2$ discrete.
+Let $K$ be a topological space, $J$ a set and $2=\{0,1\}$ the discrete
+space. Let $X$ carry the topology induced by a map $e:X\to K\times 2^J$.
 If $e(X)$ projects onto $K\times 2^F$ for every $F$ of size at most
 some infinite cardinal $\lambda$, then the first coordinate map $X\to K$
 is open.

@@ -7,9 +7,13 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.clopen_iff
 ---
 ## Statement
 
-Let $D$ be a Baire P-space and $Y$ connected, regular and
-second countable. Let $X$ be the graph of a function $D\to Y$
-with every fibre dense in $D$. Its clopen subsets are exactly
+Let $D$ be a [Baire](../properties/baire.md)
+[P-space](../properties/p-space.md) and $Y$ a
+[connected](../properties/connected.md),
+[regular](../properties/regular.md) and
+[second-countable](../properties/second-countable.md) space. Let
+$X=\{(d,f(d)):d\in D\}\subseteq D\times Y$ be the graph of a function
+$f:D\to Y$ with every fibre $f^{-1}(y)$ dense in $D$. Its clopen subsets are exactly
 the inverse images of clopen sets of $D$ under the first
 projection $p$.
 
@@ -23,7 +27,7 @@ $J\subseteq H$.
 
 On some nonempty open $U\subseteq J$, membership in $A$ is
 [decided by a clopen subset of $Y$](dense-colour-graph-local-clopen.md).
-Since every colour occurs above $U$, that clopen set contains
+Since every $y\in Y$ is a value of $f$ on $U$, that clopen set contains
 $K$ and misses $L$, contradicting connectedness.
 
 Thus $p(A)$ is open, and the same applies to $p(X\setminus A)$.

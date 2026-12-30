@@ -42,6 +42,7 @@ abbrev Stage := Index t.κ
 
 theorem mk_stage : #t.Stage = t.κ := mk_index _
 
+/-- There are uncountably many stages. -/
 instance : Uncountable t.Stage :=
   Cardinal.aleph0_lt_mk_iff.mp (t.unc.trans_eq t.mk_stage.symm)
 
@@ -64,6 +65,7 @@ theorem many_atoms : t.bound < #t.Atom := (cantor _).trans_eq t.mk_atom.symm
 
 theorem atom_infinite : ℵ₀ ≤ #t.Atom := t.bound_infinite.trans t.many_atoms.le
 
+/-- There are infinitely many atoms. -/
 instance : Infinite t.Atom := aleph0_le_mk_iff.mp t.atom_infinite
 
 end Scale

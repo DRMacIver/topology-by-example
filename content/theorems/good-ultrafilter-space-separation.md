@@ -8,13 +8,17 @@ lean: TopologyByExample.StarUltrafilters.separate
 ## Statement
 
 Use $A,J,K,\kappa,g$ from the [column construction](independent-columns-membership.md)
-with $K$ compact Hausdorff. Let $X$ consist of the ultrafilters $q$ on $A$
+with $K$ [compact](../properties/compact.md)
+[Hausdorff](../properties/t2.md). Let $X$ consist of the ultrafilters $q$ on $A$
 [good for $\kappa$](good-ultrafilter-countable-avoidance.md) and containing
 a set of size at most $\kappa$. Give $X$ the topology induced by
 $$
 e(q)=\lim_q g\in K\times 2^J.
 $$
-If $D\subseteq X$ is countable and $q\notin D$, a single Boolean
+Here $\lim_q g$ is the unique point all of whose neighbourhoods $W$
+satisfy $g^{-1}(W)\in q$. It exists since $K\times 2^J$ is compact Hausdorff.
+
+If $D\subseteq X$ is countable and $q\in X\setminus D$, a single Boolean
 coordinate of $e$ is $1$ at $q$ and $0$ throughout $D$.
 
 ## Proof

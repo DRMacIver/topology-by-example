@@ -19,7 +19,8 @@ is at most $\kappa$. Suppose that
    of the union of finitely many members of $\mathcal U$,
 4. whenever $(x_j)_{j<\kappa}$ have pairwise disjoint small supports and
    $p$ is an ultrafilter on $\kappa$ [good for $\kappa$](good-ultrafilter-countable-avoidance.md),
-   this family has a limit in $X$ along $p$.
+   this family has a limit in $X$ along $p$, that is, a point $x$ such
+   that $\{j:x_j\in W\}\in p$ for every neighbourhood $W$ of $x$.
 
 Then $X$ is [star-compact](../properties/star-compact.md).
 

@@ -44,6 +44,7 @@ def principal (a : t.Atom) : Point t where
   carried := ⟨{a}, (le_aleph0_iff_set_countable.mpr (countable_singleton _)).trans
     t.unc.le, rfl⟩
 
+/-- Principal ultrafilters are points. -/
 instance : Nonempty (Point t) := Nonempty.map principal (inferInstance : Nonempty t.Atom)
 
 theorem small_on (S : Set t.Atom) (hs : #S ≤ t.κ) :

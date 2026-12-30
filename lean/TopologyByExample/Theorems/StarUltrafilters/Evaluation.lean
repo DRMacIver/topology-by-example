@@ -45,6 +45,7 @@ def atomMap (a : t.Atom) : K × (t.Column → Bool) := (M.first a, M.bit a)
 def eval (x : Space M) : K × (t.Column → Bool) :=
   Ultrafilter.extend (atomMap M) ((forget M x).val)
 
+/-- The topology induced by evaluation. -/
 instance : TopologicalSpace (Space M) := induced (eval M) inferInstance
 
 theorem inducing : IsInducing (eval M) := ⟨rfl⟩
