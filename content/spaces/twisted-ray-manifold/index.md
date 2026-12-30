@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.ChartDiagonal.nontrivial, lean_proof: TopologyByExample.ChartDiagonal.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.ChartDiagonal.Space required_pos_ch
-  module: TopologyByExample.Spaces.RudinDiagonal.Twisted
+  module: TopologyByExample.Spaces.ChartDiagonal.Translation
 forms:
   subject: the twisted ray manifold
 ---
@@ -57,3 +57,6 @@ Its [diagonal is a $G_\delta$](gdelta-diagonal.md), yet
 [no countable family of open sets distinguishes all points](results/no-countable-separation.md).
 In particular it is [not submetrizable](submetrizable.md).
 Its [square fails normality](results/non-normal-square.md).
+Every [map from a Lindelöf space](results/lindelof-maps.md) contracts
+inside one chart. The manifold is therefore
+[weakly contractible](weakly-contractible.md).

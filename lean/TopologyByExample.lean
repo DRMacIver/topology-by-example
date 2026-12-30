@@ -7127,6 +7127,8 @@ public import TopologyByExample.Spaces.ChartDiagonal.Consequences
 public import TopologyByExample.Spaces.ChartDiagonal.Construction
 public import TopologyByExample.Spaces.ChartDiagonal.Manifold
 public import TopologyByExample.Spaces.RudinDiagonal.Twisted
+public import TopologyByExample.Spaces.ChartDiagonal.Lindelof
+public import TopologyByExample.Spaces.ChartDiagonal.Translation
 public import TopologyByExample.Spaces.TwistedFunctions
 public import TopologyByExample.Spaces.TwistedLongRay
 public import TopologyByExample.Spaces.TwoEndedQuadrant
