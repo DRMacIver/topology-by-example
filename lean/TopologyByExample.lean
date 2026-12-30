@@ -4624,6 +4624,7 @@ public import TopologyByExample.Theorems.Independence.DiscreteTrace
 public import TopologyByExample.Theorems.Independence.FreeSets
 public import TopologyByExample.Theorems.Independence.Hull
 public import TopologyByExample.Theorems.Independence.LocalSize
+public import TopologyByExample.Theorems.Independence.MengerCuts
 public import TopologyByExample.Theorems.Independence.NetworkCuts
 public import TopologyByExample.Theorems.Independence.PointBases
 public import TopologyByExample.Theorems.Independence.PointFamilies
@@ -5925,6 +5926,7 @@ public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongLineBundleEnds
 public import TopologyByExample.Spaces.LongRationalRay
 public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.LongRaySphere
 public import TopologyByExample.Spaces.LongRayWeights
 public import TopologyByExample.Spaces.LongRayWithOpenTip
 public import TopologyByExample.Spaces.LongSpaceCardinalities
@@ -7525,7 +7527,6 @@ public import TopologyByExample.Spaces.ThreeColourGraphProfile
 public import TopologyByExample.Spaces.EventualSignsProfile
 public import TopologyByExample.Spaces.ThreeSequenceDispersionSpace
 public import TopologyByExample.Spaces.ThreeSphereProfile
-public import TopologyByExample.Spaces.LongRaySphere
 public import TopologyByExample.Spaces.TightNovak
 public import TopologyByExample.Spaces.TinyBundle001
 public import TopologyByExample.Spaces.TinyBundle002

@@ -30,6 +30,8 @@ theorem chart (x : ThreeSphere × LongRay) : ModelAt true x 4 := by
     At.pull threeSphereHomeomorphEuclSphere3.isOpenEmbedding (from_charts _)
   exact (hc.change (coords 3)).prod (long_ray.out x.2)
 
+theorem fixed : Fixed true (ThreeSphere × LongRay) := ⟨4, chart⟩
+
 end
 
 end TopologyByExample.LongRaySphere

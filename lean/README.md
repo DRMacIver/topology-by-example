@@ -6551,7 +6551,9 @@ sequences in its complement and study self-maps of connected spaces.
   `RegularRows` and `FreeSets` extend the arguments in `Hajnal` to Hajnal's free set
   theorem for every infinite bound, and `LocalSize` deduces cardinality bounds for
   locally countable spaces. `NetworkCuts` gives local countability from countable
-  networks on neighbourhoods when no injective sequence converges.
+  networks on neighbourhoods when no injective sequence converges. `MengerCuts` finds
+  clopen neighbourhoods of Menger zero sets in zero-dimensional spaces and deduces
+  strong zero-dimensionality from Menger fibres.
   `Captures` describes a decreasing ω₁-sequence of closed sets that controls closures
   at a point, and `ThinTrace` selects from it a scattered subspace whose closed sets are
   countable or cocountable. `TwoSizes` and `Cocountable` deduce perfect normality and
@@ -6568,3 +6570,5 @@ sequences in its complement and study self-maps of connected spaces.
   hemicompact exactly when both factors are.
 - `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
   integral and rational homology but has no homotopy left inverse.
+  `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere
+  and the long ray.

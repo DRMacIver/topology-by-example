@@ -67,7 +67,7 @@
 - id: long-lines
   name: Long lines
   spaces: [long-ray, open-long-ray, joined-long-rays, long-line, closed-long-ray, long-ray-interval-tip, long-ray-with-open-tip,
-           altered-long-ray, long-circle]
+           altered-long-ray, long-circle, three-sphere-times-long-ray]
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
   spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,

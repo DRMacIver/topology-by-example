@@ -94,7 +94,6 @@ theorem clopen_menger_zero {A U : Set X} (ha : IsZeroSet A) (hm : Wins .point .f
     have hr : r m ≤ r n := one_div_le_one_div_of_le (by positivity) (by gcongr)
     exact ((hsub m hm).2.trans_le hr).not_ge (le_of_lt hy)
 
-
 /-- It suffices to have a Menger intermediate fibre for every real function. -/
 theorem strong_of_intermediate_menger
     (h : ∀ k : X → ℝ, Continuous k → ∃ r ∈ Ioo (0 : ℝ) 1,

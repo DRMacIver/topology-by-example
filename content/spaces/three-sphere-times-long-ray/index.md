@@ -18,9 +18,11 @@ Take the [product](../../operators/product.md) $S^3\times L$ of the
 
 ## Description
 
-Both factors are simply connected, hence so is the
-[product](../../theorems/product-simply-connected.md). Every point
-has a [four-dimensional half-space chart](results/charts.md).
+The [three-sphere](../three-sphere/simply-connected.md) and the
+[long ray](../long-ray/simply-connected.md) are simply connected, hence
+so is their [product](../../theorems/product-simply-connected.md). The
+product is [locally a Euclidean half-space](locally-n-euclidean-half-space.md)
+of [dimension four](results/charts.md).
 
 The projection to the sphere induces isomorphisms on
 [integral](../../theorems/long-ray-product-integral-homology.md) and

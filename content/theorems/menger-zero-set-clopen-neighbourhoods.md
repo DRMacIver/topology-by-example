@@ -7,7 +7,7 @@ lean: TopologyByExample.Independence.clopen_menger_zero
 ---
 ## Statement
 
-Let $A$ be a zero set in a [zero-dimensional](../properties/zero-dimensional.md)
+Let $A$ be a [zero set](../glossary/zero-and-cozero-sets.md) in a [zero-dimensional](../properties/zero-dimensional.md)
 space $X$. If the subspace $A$ is [Menger](../properties/menger.md), every open
 set $U$ containing $A$ contains a clopen neighbourhood of $A$.
 
