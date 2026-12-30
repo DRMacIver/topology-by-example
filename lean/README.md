@@ -728,6 +728,11 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Cardinals/NodecSpaces` compares spread, cellularity and extent,
   `Spaces/PrimeIdealNodec` treats prime ideals, and
   `Operators/PrivateSequenceDensity` treats private sequences.
+* `Spaces/ClopenRefinement` builds a topology on finite supports by adjoining clopen cuts.
+  `Spaces/ClopenRefinementProperties` and `ClopenRefinementCovers` treat the example on ω₁.
+  `Theorems/ClopenRefinementObstruction` bounds the size of discrete subspaces
+  in a closure under complete normality. `Theorems/FiniteSupportCovers`
+  gives hereditary metacompactness.
 * `Theorems/NodecCoverings` and `NodecCoveringDimension` treat refinements
   and dimension. `Cardinals/NodecLindelof` computes the hereditary Lindelöf
   degree and the Lindelöf degree on nodec spaces.

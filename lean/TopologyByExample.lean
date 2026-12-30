@@ -4326,6 +4326,17 @@ public import TopologyByExample.Spaces.ParticularPointLayers
 public import TopologyByExample.Spaces.PixleyRoyDevelopment
 public import TopologyByExample.Spaces.PortBouquetHubs
 public import TopologyByExample.Spaces.PrimeIdealNodec
+public import TopologyByExample.Spaces.ClopenRefinement
+public import TopologyByExample.Spaces.ClopenRefinementCellularity
+public import TopologyByExample.Spaces.ClopenRefinementCovers
+public import TopologyByExample.Spaces.ClopenRefinementCuts
+public import TopologyByExample.Spaces.ClopenRefinementCylinders
+public import TopologyByExample.Spaces.ClopenRefinementIteration
+public import TopologyByExample.Spaces.ClopenRefinementPoints
+public import TopologyByExample.Spaces.ClopenRefinementProperties
+public import TopologyByExample.Spaces.ClopenRefinementSchedule
+public import TopologyByExample.Spaces.ClopenRefinementSeparation
+public import TopologyByExample.Spaces.ClopenRefinementSupports
 public import TopologyByExample.Spaces.ProperSpecializations
 public import TopologyByExample.Spaces.PrueferHalfPlaneCovers
 public import TopologyByExample.Spaces.PseudocompactNonCountablyMetacompact
