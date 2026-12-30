@@ -130,7 +130,8 @@
            vaughan-space, todorcevic-strong-s-space, ostaszewski-space, todorcevic-corson-compact, todorcevic-tower-compactum, todorcevic-left, todorcevic-right, todorcevic-threshold, peng-wu-powers, ellentuck-topology, gao-space, mad-psi-space, psi-spaces, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, branch-vectors, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, kojman-shelah-dowker, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, souslin-tree-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space,
            cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences,
-           second-category-strongly-connected, almost-disjoint-sequence-limits, summable-filter-tree,
+           second-category-strongly-connected, almost-disjoint-sequence-limits, labelled-cylinders,
+           summable-filter-tree,
            product-filter-tree, almost-disjoint-filter-tree, euclidean-union-small-closed-sets,
            sigma-product-levels, cofinite-rows-omega-one]
 - id: franklin-rajagopalan
