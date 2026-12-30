@@ -1,7 +1,7 @@
 # Set Theory by Example (WIP Monograph)
 
-Status: Superseded by the LaTeX WIP monograph at `monographs/wip/set-theory-by-example/` (v0.1.0,
-compiled via `uv run python monographs/build.py set-theory-by-example --out-dir work/monographs`).
+Status: Superseded by Volume 5, *Set-Theoretic Universes for Topology*
+(`monographs/05-set-theoretic-universes-for-topology/`).
 Kept as an early Markdown working note. All 46 resolved cells of the 4 × 12
 simultaneous-satisfiability matrix, every ZFC implication cited below, and all 12 syntactic ZFC
 independence theorems (24 unprovability theorems) are Lean-verified on branch
