@@ -4203,6 +4203,13 @@ public import TopologyByExample.Spaces.OrderedCantorPairs.Motion
 public import TopologyByExample.Spaces.OrderedCantorPairs.Orbits
 public import TopologyByExample.Spaces.OrderedCantorPairs.Patch
 public import TopologyByExample.Spaces.CantorTraceCountability
+public import TopologyByExample.Spaces.BoundaryGerms.Accumulation
+public import TopologyByExample.Spaces.BoundaryGerms.Capture
+public import TopologyByExample.Spaces.BoundaryGerms.Coherence
+public import TopologyByExample.Spaces.BoundaryGerms.Layer
+public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
+public import TopologyByExample.Spaces.BoundaryGerms.Reserve
+public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.ChainRationalCuts
