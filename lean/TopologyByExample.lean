@@ -4221,6 +4221,8 @@ public import TopologyByExample.Spaces.BoundaryGerms.Reserve
 public import TopologyByExample.Spaces.BoundaryGerms.Shells
 public import TopologyByExample.Spaces.BoundaryGerms.Shrinking
 public import TopologyByExample.Spaces.BoundaryGerms.Obstructions
+public import TopologyByExample.Spaces.BoundaryGerms.Hereditary
+public import TopologyByExample.Spaces.BoundaryGerms.Levels
 public import TopologyByExample.Spaces.BoundaryGerms.Rows
 public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
