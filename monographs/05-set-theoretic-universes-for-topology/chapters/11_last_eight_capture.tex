@@ -102,36 +102,191 @@ measure zero set of cardinality $\aleph_1$.
 \end{enumerate}
 \end{theorem}
 
-\begin{proof}[Proof idea]
-(1) Since $U$ is strong measure zero and $|U| = \aleph_1 < \frakb$, every
-subset $A \subseteq U$ is Rothberger (bounding the refinement lengths of
-open covers uniformly by $d \in \omega^\omega$, then choosing one cylinder of
-length $d(n)$ per $n$). Given continuous maps $f_n : 2^\omega \to \omega$,
-partition $\omega$ into infinite blocks $B_i$; on $A = \{x \in U : K_x
-\text{ countable}\}$, compactness of $2^\omega$ makes the set of $x \in A$
-for which every $y \in K_x$ matches a fixed assignment $v \in \omega^{B_i}$
-somewhere in $B_i$ a relatively open cover of $A$. Rothberger selection
-yields a single $g \in \omega^\omega$ matching $f_n(y)$ infinitely often for
-every $y \in T$. Applying this to prefix codes proves that $T$ has strong
-measure zero. On a $Q$-set $Q$ of size $\aleph_1 < \frakb$, any family of
-functions $a_n : Q \to \omega$ agrees eventually on each $y \in Q$ with
-continuous readings $f_n : 2^\omega \to \omega$ (label the closed pieces of
-the fibres of $a_n$ and bound stabilization lengths uniformly). If $T \cap Q$
-were uncountable, the matching characterization of $\covM$ would supply
-functions $a_n$ on $T \cap Q$ that no single $g \in \omega^\omega$ matches
-even once---a contradiction.
+\begin{proof}
+We first establish a basic consequence of strong measure zero.
 
-(2) Otherwise, counting how often a point of a fat subset meets a fast guess
-yields a function agreeing infinitely often with every member of a family
-witnessing $\covM$, contradicting $\covM < \frakb$.
+\medskip
+\noindent\textbf{Preliminary (Diagonal-Guess Lemma).}
+If $U \subseteq 2^\omega$ has strong measure zero and $g : \omega \to \omega$
+is any function, then there exists a sequence of binary strings
+$(s_j)_{j<\omega}$ with $|s_j| = g(j)$ such that every $u \in U$ extends
+$s_j$ for \emph{infinitely many} $j$. Indeed, using a bijection
+$\langle \cdot, \cdot \rangle : \omega \times \omega \to \omega$ with
+$k \le \langle k, n \rangle$, apply strong measure zero for each $k$ to
+obtain strings $(s_{k,n})_{n<\omega}$ of length $g(\langle k, n \rangle)$
+covering $U$, and set $s_{\langle k, n \rangle} = s_{k,n}$; every $u \in U$
+extends $s_{\langle k, n \rangle}$ for some $n$, for every $k < \omega$.
 
-(3) For each bad $z \in Z$, pick $u_z \in U$ and the infinite set $D_z =
-\{j : z \in C_j(u_z)\}$. Because $|Z| < \frakb$, there is an interval
-partition $(I_i)$ of $\omega$ such that every $D_z$ meets almost all $I_i$.
-Let $f(i)$ bits of $u$ determine $C_j(u)$ for all $j \in I_i$, and pick a
-guess $(s_i)$ of $U$ with $|s_i| = f(i)$. Then every bad $z$ lies in
-infinitely many sets $\bigcup_{j \in I_i} C_j(s_i)$, whose measures have a
-finite sum---so the bad set is null by Borel--Cantelli.
+More generally, suppose $|I| < \frakb$, and for each $i \in I$ and $n <
+\omega$ let $A_{i,n} \subseteq 2^\omega$ depend only on the first $g(n)$
+bits of $u \in 2^\omega$, such that for every $i \in I$ there exists
+$u_i \in U$ with $u_i \in A_{i,n}$ for infinitely many $n$. Put
+$t_i(n) = \min\{m \ge n : u_i \in A_{i,m}\}$. Because $|I| < \frakb$, choose
+a strictly increasing $d : \omega \to \omega$ with $d(n) > n$ eventually
+dominating every $t_i$. Define a strictly increasing interval partition
+$p_0 = 0$, $p_{j+1} = d(p_j)$, and apply the single-guess lemma to the
+lengths $h(j) = \max_{n < p_{j+1}} g(n)$ to get strings $(c_j)_{j<\omega}$
+with $|c_j| = h(j)$ guessing $U$ infinitely often. Then for every
+$i \in I$ and infinitely many $j$, $u_i$ extends $c_j$ and
+$t_i(p_j) \in [p_j, p_{j+1})$; since $g(t_i(p_j)) \le h(j)$, $c_j$ agrees
+with $u_i$ on the first $g(t_i(p_j))$ bits, so $c_j \in A_{i, t_i(p_j)}$.
+
+\medskip
+\noindent\textbf{Proof of (3) (Diagonal-guess joint condition).}
+Let $W = \{z \in Z : \exists u \in U,\; \exists^\infty j,\; z \in C_j(u)\}$.
+Then $|W| \le |Z| < \frakb$. For each $j$, let $g(j)$ be large enough that
+$C_j(u)$ depends only on the first $g(j)$ bits of $u$. Applying the
+Diagonal-Guess Lemma to $I = W$ and $A_{z,j} = \{u \in 2^\omega : z \in
+C_j(u)\}$ produces a strictly increasing sequence $(p_j)$ and strings
+$(c_j)$ such that every $z \in W$ belongs to infinitely many sets
+$B_j = \bigcup_{n \in [p_j, p_{j+1})} C_n(c_j)$. For each $j$,
+\[
+  \mu(B_j) \le \sum_{n=p_j}^{p_{j+1}-1} 2^{-n}
+  \le \sum_{n \ge p_j} 2^{-n} = 2 \cdot 2^{-p_j} \le 2 \cdot 2^{-j},
+\]
+since $p_j \ge j$. Thus $\sum_{j<\omega} \mu(B_j) < \infty$, so by the
+Borel--Cantelli lemma $\limsup_j B_j$---and hence $W$---has Lebesgue
+measure zero.
+
+\medskip
+\noindent\textbf{Proof of (1) (Countable sections stay SMZ and avoid
+$Q$-sets).}
+Put $A = \{x \in U : K_x \text{ is countable}\}$, so $A$ has strong measure
+zero and $|A| \le \aleph_1 < \frakb$. First observe that $A$ is
+\emph{Rothberger}: given any sequence $(\mathcal{U}_n)_{n<\omega}$ of open
+covers of $A$, for each $x \in A$ and $n < \omega$ choose $r_x(n)$ so that
+the cylinder $[x \restriction r_x(n)]$ is contained in some member of
+$\mathcal{U}_n$. Because $|A| < \frakb$, pick a single $d \in \omega^\omega$
+eventually dominating every $r_x$. By the single-guess lemma, choose
+strings $(s_n)$ with $|s_n| = d(n)$ guessing $A$ infinitely often; whenever
+$[s_n]$ meets some $U \in \mathcal{U}_n$ containing it, pick that $U_n \in
+\mathcal{U}_n$ (else arbitrary). Then every $x \in A$ belongs to infinitely
+many $U_n$.
+
+Next we prove a \emph{simultaneous matching lemma} on $T = \bigcup_{x \in A}
+K_x$: given any sequence of continuous functions $f_n : 2^\omega \to \omega$,
+there exists $g \in \omega^\omega$ such that for every $y \in T$,
+$f_n(y) = g(n)$ for infinitely many $n$. Partition $\omega$ into infinitely
+many infinite blocks $(B_i)_{i<\omega}$. Fix $i$ and $x \in A$. Because
+$K_x$ is countable, assign each $y \in K_x$ a distinct index $m(y) \in B_i$,
+and define $v_x : B_i \to \omega$ by $v_x(m(y)) = f_{m(y)}(y)$ (and $0$
+elsewhere). By continuity of $f_m$, the open sets
+$V_m = f_m^{-1}(\{v_x(m)\})$ ($m \in B_i$) cover the compact set $K_x$, so
+a finite subfamily $F_{x,i} \subseteq B_i$ covers $K_x$. Because $K$ is
+closed in $2^\omega \times 2^\omega$ and $2^\omega$ is compact, the set
+\[
+  O_{x,i} = \Bigl\{x' \in A : K_{x'} \subseteq \bigcup_{m \in F_{x,i}} V_m\Bigr\}
+\]
+is an open neighbourhood of $x$ in $A$. Applying the Rothberger property of
+$A$ to the open covers $\mathcal{U}_i = \{O_{x,i} : x \in A\}$ gives
+assignments $v_{x_i} : B_i \to \omega$ (define $g$ by gluing them on the
+pairwise disjoint blocks $B_i$). For every $y \in T$, pick $x \in A$ with
+$y \in K_x$; then $x \in O_{x_i, i}$ for infinitely many $i$, and for each
+such $i$ there is $m \in F_{x_i, i} \subseteq B_i$ with $f_m(y) = v_{x_i}(m)
+= g(m)$. Thus $f_m(y) = g(m)$ for infinitely many $m$.
+
+In particular, for any strictly increasing $h : \omega \to \omega$, applying
+this to the continuous functions $f_n(y) = y \restriction h(n)$ (coded in
+$\omega$) produces a single sequence of strings of length $h(n)$ covering
+$T$; thus $T$ has strong measure zero.
+
+Now let $Q \subseteq 2^\omega$ be any $Q$-set, and suppose for a
+contradiction that $T \cap Q$ is uncountable. Shrink to a subset
+$Q' \subseteq T \cap Q$ of cardinality $\aleph_1 = \covM$. By the matching
+characterisation of $\covM$, there exists a family $\{a_y : y \in Q'\}
+\subseteq \omega^\omega$ such that no single $g \in \omega^\omega$ matches
+every $a_y$ infinitely often. Because $Q'$ is a $Q$-set, for each $n, k <
+\omega$ the set $\{y \in Q' : a_y(n) = k\}$ is relatively $F_\sigma$ in
+$Q'$, say $Q' \cap \bigcup_{m<\omega} F_{n,k,m}$ with each $F_{n,k,m}$
+closed in $2^\omega$. For each $y \in Q'$, choose $m_y \in \omega^\omega$ such that for every
+$n < \omega$, we have $a_y(n) \le m_y(n)$ and $y \in F_{n, a_y(n), m}$ for
+some $m \le m_y(n)$. Because $|Q'| = \aleph_1 < \frakb$, pick a single
+$b_0 \in \omega^\omega$ eventually dominating every $m_y$. Now, for each
+$y \in Q'$ and $n < \omega$, there are only finitely many pairs $(k, m)$
+with $k, m \le b_0(n)$ and $k \neq a_y(n)$; each corresponding closed set
+$F_{n, k, m}$ is disjoint from $\{y\}$, so the minimum ultrametric distance
+$\delta_y(n) = \min\{\operatorname{dist}(y, F_{n, k, m}) : k, m \le b_0(n),\;
+k \neq a_y(n)\}$ is strictly positive (set $\delta_y(n) = 1$ if no such pair
+exists). Choose $r_y(n) \in \omega$ with $2^{-r_y(n)} < \delta_y(n)$. Using
+$|Q'| = \aleph_1 < \frakb$ a second time, pick $b_1 \in \omega^\omega$ with
+$b_1 \ge b_0$ eventually dominating every $r_y$. For each $n < \omega$,
+define $f_n : 2^\omega \to \omega$ on each basic clopen cylinder $[w]$ of
+length $b_1(n)$ to be the least $k \le b_0(n)$ such that $[w] \cap F_{n, k, m}
+\neq \emptyset$ for some $m \le b_0(n)$ (and $0$ if no such $k$ exists).
+Because $f_n$ is constant on cylinders of length $b_1(n)$, it is continuous.
+For every $y \in Q'$ and every $n$ large enough that $m_y(n) \le b_0(n)$ and
+$r_y(n) \le b_1(n)$, the cylinder $[y \restriction b_1(n)]$ meets
+$F_{n, a_y(n), m}$ for some $m \le b_0(n)$ (at $y$ itself) and misses every
+$F_{n, k, m}$ with $k \neq a_y(n)$ and $k, m \le b_0(n)$, so
+$f_n(y) = a_y(n)$. Applying the simultaneous matching lemma to $(f_n)$ gives
+$g \in \omega^\omega$ matching $f_n(y)$---and hence $a_y(n)$---infinitely
+often for every $y \in Q'$, contradicting the choice of $\{a_y\}$.
+
+\medskip
+\noindent\textbf{Proof of (2) ($\sigma$-scatteredness).}
+Because $\covM < \frakb$, the matching characterisation of $\covM$ supplies
+an index set $I$ with $|I| < \frakb$, a bounding function $b : \omega \to
+\omega$ (strictly positive), and functions $z_i : \omega \to \omega$
+($i \in I$) with $z_i(n) < b(n)$ such that every $c \in \omega^\omega$
+eventually avoids some $z_i$ ($\forall^\infty n,\; c(n) \neq z_i(n)$).
+Define a strictly increasing scale $F_0 = 0$, $F_{n+1} = f(F_n) + F_n + 1$,
+so $f(F_n) \le F_{n+1}$ for all $n$. By the single-guess lemma, choose
+strings $(s_j)_{j<\omega}$ with $|s_j| = F_j$ guessing $U$ infinitely often.
+For each $u \in U$ and $n < \omega$, put $t_u(n) = \min\{j \ge n : u \in
+[s_j]\}$. Because $|U| < \frakb$, choose a monotone function $d : \omega \to
+\omega$ with $d(n) > n$ eventually dominating every $t_u$. Set
+$D(i) = d^{(b(i))}(i)$ (the $b(i)$-fold iterate of $d$ at $i$).
+
+For any $x \in 2^\omega$ and $a < \omega$, define the \emph{hit counter}
+\[
+  \mathrm{hits}(x, a) = \bigl|\{j < a : x \in [s_j]\}\bigr|,
+\]
+and set $e(x, i) = \mathrm{hits}(x, D(i) + 1) \bmod b(i)$. Notice that
+$x \mapsto \mathrm{hits}(x, a)$ depends only on $x \restriction F_{a-1}$ and
+is therefore continuous (locally constant).
+
+We first find $i_0 \in I$ such that for every $u \in U$, $e(u, n) \neq
+z_{i_0}(n)$ for all sufficiently large $n$. Suppose not: then for every
+$i \in I$ there exists $u_i \in U$ with $e(u_i, n) = z_i(n)$ for infinitely
+many $n$. Because $e(x, n)$ depends only on the first $F_{D(n)}$ bits of
+$x$, the Diagonal-Guess Lemma produces a strictly increasing sequence
+$(p_j)$ and strings $(c_j)$ such that for every $i \in I$ and infinitely
+many $j$, some $n \in [p_j, p_{j+1})$ satisfies $e(c_j, n) = z_i(n)$.
+Define $q(n)$ to be the unique $j$ with $n \in [p_j, p_{j+1})$ (for
+$n \ge 0$), and put $c(n) = e(c_{q(n)}, n)$. By choice of $(z_i)$, pick
+$i \in I$ and $N$ with $c(n) \neq z_i(n)$ for all $n \ge N$; picking
+$j \ge N$ and $n \in [p_j, p_{j+1})$ with $e(c_j, n) = z_i(n)$ gives
+$n \ge p_j \ge j \ge N$ and $c(n) = e(c_j, n) = z_i(n)$, a contradiction.
+
+For each $k < \omega$, define
+\[
+  K_k = \bigl\{x \in 2^\omega :
+    (\forall i \ge k,\; \exists j \in [i, d(i)),\; x \in [s_j]) \;\land\;
+    (\forall i \ge k,\; e(x, i) \neq z_{i_0}(i))\bigr\}.
+\]
+Each $K_k$ is a countable intersection of clopen sets (finite unions of
+cylinders $[s_j]$ and level sets of the locally constant map $e(\cdot, i)$),
+hence closed. Every $u \in U$ eventually satisfies both clauses, so
+$U \subseteq \bigcup_{k<\omega} K_k$.
+
+Finally, suppose for a contradiction that some $Y \subseteq U \cap K_k$ is
+$f$-fat, witnessed by $v \in Y$ and level $l$. Notice the \emph{dodge
+lemma}: whenever $y \in Y \cap [v \restriction l]$, $l \le F_a$, and
+$a \le b'$, we can find $y' \in Y \cap [y \restriction F_a]$ with
+$\mathrm{hits}(y', b' + 1) = \mathrm{hits}(y, a + 1)$ (induct on $b'$:
+given $y_1 \in Y$, $f$-fatness at length $F_{b'}$ gives two points
+$y', y'' \in Y \cap [y_1 \restriction F_{b'}]$ differing before length
+$f(F_{b'}) \le F_{b'+1}$, so at least one of them misses $[s_{b'+1}]$ and
+leaves the hit count unchanged). Now put $i = \max(k, l) + 1$ and choose
+$r \in \{0, \dots, b(i) - 1\}$ with
+$(\mathrm{hits}(v, i) + r) \equiv z_{i_0}(i) \pmod{b(i)}$. Because
+$v \in K_k$ experiences at least one hit inside every window $[m, d(m))$
+for $m \ge i \ge k$, repeating $r$ times finds $a' = a + 1$ with
+$i \le a' \le d^{(r)}(i) \le d^{(b(i))}(i) = D(i)$ and
+$\mathrm{hits}(v, a + 1) = \mathrm{hits}(v, i) + r$. Applying the dodge
+lemma from $a$ to $D(i)$ produces $y \in Y$ with
+$\mathrm{hits}(y, D(i) + 1) = \mathrm{hits}(v, a + 1)$, so
+$e(y, i) = z_{i_0}(i)$, contradicting $y \in K_k$.
 \end{proof}
 
 An analogous narrow-set version of (3) shows that if a $Q$-set $X$ is built
@@ -160,11 +315,35 @@ keep $\covM = \aleph_1$ throughout.
 \section{Overview of the Eight Guided-Capture Constructions}
 \label{sec:eight-overview}
 
-\Cref{tab:eight-models} lists the eight remaining profiles and the exact
-architecture used for each. Notice that in Cell~6~$Q$~\textsf{T} there are
-two completely different proofs: the full signed guided-capture iteration
+\begin{theorem}[Realising the last eight exact profiles]
+\label{thm:last-eight-guided-capture}
+Every common ground model $M$ (\cref{def:common-ground}) admits forcing
+extensions (without large cardinals) realising all six profiles of Cell~2
+and both $Q$-set profiles of Cell~6: every one satisfies
+$\frakt = \covM = \aleph_1 < \frakb = \frakd = \nonM = \cont = \aleph_2$
+and $\neg\law{Z}$, with the exact $(\fraks, 2^{\aleph_1}, Q\text{-set},
+\text{Souslin})$ values listed in \cref{tab:eight-models}.
+\end{theorem}
+
+\begin{proof}
+The proof occupies the remainder of this chapter.
+\Cref{sec:capture-engine} establishes the guided-capture iteration engine
+and its preservation of $\covM = \aleph_1$ and $\frakt = \aleph_1$;
+\cref{sec:capture-coding} adds the $Q$-set and $2^{\aleph_1}$ coding
+modules; \cref{sec:cell6-signs} adds the signed $\fraks = \aleph_2$ module
+for Cell~6 (together with Souslin preservation and killing); and
+\cref{sec:one-random-6qt} gives the alternative one-random-real route to
+Cell~6~$Q$~\textsf{T}. Together these assemble all eight profiles in
+\cref{tab:eight-models}.
+\end{proof}
+
+\Cref{tab:eight-models} summarises the eight profiles and their
+constructions. Notice that in Cell~6~$Q$~\textsf{T} there are two
+completely different proofs: the full signed guided-capture iteration
 (which also delivers 6~$Q$~\textsf{S}) and a short one-random-real route
-starting from 2~$Q$~\textsf{T} (\cref{sec:one-random-6qt}).
+starting from 2~$Q$~\textsf{T} (\cref{sec:one-random-6qt}). The remainder
+of this chapter (\cref{sec:capture-engine,sec:capture-coding,sec:cell6-signs,sec:one-random-6qt})
+forms the proof of \cref{thm:last-eight-guided-capture}.
 
 \begin{table}[htbp]
 \centering
@@ -448,24 +627,60 @@ choices and countable-support limits:
     assigned distinct output variables via an injective labelling $\Lambda_D$
     fixing constant germs, defining a transferred polynomial $K_D F$ whose
     coefficients are the $D$-limits of those of $F_s$.
-  \item \textbf{Simultaneous finite intersections on the coding alphabet.}
-    To impose finitely many sign constraints $f_j(s)$ (with prescribed signs
-    $\varepsilon_j$) together with bounded-error requirements
-    $|R_{\ell,s}(z_\alpha)| < \delta$ and finitely many column prescriptions
-    $B_F$, split the coordinates into \emph{frozen} (constant on a large
-    fibre), \emph{heavy} (carrying an atom of mass $\ge (\log m_j)^{-2}$),
-    and \emph{light} coordinates. For any subset $D \subseteq m_j \setminus E_j$
-    of at most $t$ external columns, bounded differences controls the
-    correlation polynomials $Z_D(z) = \mu((L_s(z) - p)\chi_D(s))$ so that
-    $\Delta_{n,j}(z) = \sum_D Z_D(z)^{2r}$ has uniformly bounded norm and
-    expectation tending to $0$. Combining these with the frozen/heavy
-    indicator and the squared error penalty $K \sum_\ell R_{\ell,s}(z)^2$
-    yields positive finite intersections via \eqref{eq:sign-ineq}.
+  \item \textbf{Walsh--Fourier test scores and column localization.}
+    On each finite block $j$ of the coding alphabet $I_j$, agreement with a
+    prescribed sign pattern $e : s \to 2$ ($|s| \le b$) while keeping
+    finitely many residual Fourier probes $(F_{a,k})$ below $\delta$ is
+    certified by the Walsh--Fourier test score
+    \[
+      \operatorname{score}(\eta, r; H, E, B)(z)
+      = H(z) - \frac{E(z)}{\eta^{2r}} - \frac{B(z)}{\eta},
+    \]
+    where $H(z) \le 1$ is the stabilized indicator polynomial of the
+    frozen/heavy coordinates, $E$ is a quadratic majorant energy penalty
+    built from correlations $Z_D(z) = \mu((L_s(z) - p)\chi_D(s))$ ($D
+    \subseteq m_j \setminus E_j$, $|D| \le t$) whose Walsh coefficients decay
+    to $0$ as $j \to \infty$, and $B$ is a residual quadratic penalty bounded
+    linearly in the residual coefficient bound $\varepsilon$. Whenever
+    $\operatorname{score}(\eta, r; H, E, B)(z) > 0$, at least a
+    $2^{-(b+t+3)}$-fraction of live letters simultaneously fit any
+    prescribed trace pattern on $t \le q$ non-exceptional coordinates, match
+    $e$ on $s$, and keep every $|F_{a,k}(z)| < \delta$. Taking $j \to \infty$
+    kills $E$ coefficientwise and shrinking $\varepsilon$ kills $B$, leaving
+    $H(z) > 0$.
+
+    Finally, although signed positivity quantifies over all $\aleph_1$
+    finite sign prescriptions $a \subseteq \omega_1$, the ambient capture
+    frame's localization property yields for each finite $a$ a countable
+    cutoff $\xi(a) < \omega_1$ above which every column eventually avoids the
+    exceptional columns of chosen certificates uniformly across all
+    parameters. Closing at a countable ordinal $\delta < \omega_1$ closed
+    under $a \mapsto \xi(a)$ reduces signed positivity over all of $\omega_1$
+    to the \emph{countably many} finite prescriptions $a \subseteq \delta$,
+    keeping signed positivity Borel and inside the capture algebra.
 \end{enumerate}
 
-At limits, a transfer induction carries \eqref{eq:sign-ineq} through every
-proper cut, delivering \textbf{Cell~6~$Q$~\textsf{S}} (and, without tree
-destruction stages, \textbf{Cell~6~$Q$~\textsf{T}}).
+At limits, calendar reflection reduces proving that $\{z_\alpha : \alpha <
+\omega_1\}$ splits every infinite $A \subseteq \omega$ to verifying splitting
+at every nonzero proper prefix cut, where the transfer induction carries
+\eqref{eq:sign-ineq} through every fan, cone, and tree-killing step. This
+delivers \textbf{Cell~6~$Q$~\textsf{S}} (and, without tree-destruction
+stages, \textbf{Cell~6~$Q$~\textsf{T}}).
+
+In summary, all six profiles of Cell~2 are obtained as follows:
+\emph{Cell~2~$Q$~\textsf{T}} directly via two-step guided capture with a
+preserved ccc-product Souslin pair; \emph{Cell~2~$Q$~\textsf{S}} directly
+via guided capture with coding and individual tree-killing stages;
+\emph{Cell~2 power~\textsf{T}} via guided capture over
+$2^{\aleph_1} = \aleph_3$ followed by forcing with one tree of the Souslin
+pair; \emph{Cell~2 plain~\textsf{T}} by forcing with one tree of the
+Souslin pair over Cell~2~$Q$~\textsf{T} (destroying all $Q$-sets while
+keeping the second Souslin tree); \emph{Cell~2 power~\textsf{S}} via the
+three-step mixed iteration with $H_\kappa$; and \emph{Cell~2
+plain~\textsf{S}} by applying \cref{prop:power-collapse} to Cell~2
+power~\textsf{S}. Together with Cell~6~$Q$~\textsf{S} above and
+Cell~6~$Q$~\textsf{T} (\cref{sec:one-random-6qt}), this completes the proof
+of \cref{thm:last-eight-guided-capture}.
 
 \section{A Shorter Route to Cell~6~$Q$~\textsf{T}: One Random Real}
 \label{sec:one-random-6qt}

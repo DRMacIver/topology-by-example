@@ -35,34 +35,192 @@ cardinals):
 \end{theorem}
 
 \begin{proof}
-(1) \emph{Failure under $\CH$.} By an $\omega_1$-recursion under $\CH$, build
-a special Luzin set of integer sequences that is Rothberger (hence Menger)
-yet whose square fails Menger via a full-sumset argument. Embedding
-$\omega^\omega$ into $\R$ produces two identical Menger subspaces of $\R$
-with non-Menger product.
+(1) \emph{Failure under $\CH$.}
+Identify $\omega^\omega$ with the topological abelian group
+$\mathbb{Z}^\omega$ (product topology). Under $\CH$, enumerate all closed
+nowhere-dense subsets of $\mathbb{Z}^\omega$ as $(F_\alpha)_{\alpha <
+\omega_1}$ and all points of $\mathbb{Z}^\omega$ as $(r_\alpha)_{\alpha <
+\omega_1}$. Recursively on $\alpha < \omega_1$, the set
+$M_\alpha = \bigcup_{\beta \le \alpha} F_\beta \cup \{x_\beta, y_\beta :
+\beta < \alpha\}$ is meagre, and hence so is $M_\alpha \cup (r_\alpha -
+M_\alpha)$. By Baire category, pick $x_\alpha \in \mathbb{Z}^\omega
+\setminus (M_\alpha \cup (r_\alpha - M_\alpha))$ and set $y_\alpha =
+r_\alpha - x_\alpha$. Put $L = \{x_\alpha, y_\alpha : \alpha <
+\omega_1\}$. Then $L$ is a Luzin set in $\mathbb{Z}^\omega$ (uncountable,
+meeting every $F_\beta$ inside $\{x_\alpha, y_\alpha : \alpha < \beta\}$)
+and satisfies $L + L = \mathbb{Z}^\omega$.
 
-\emph{Truth in the Miller model \cite{zdomskyy-2018-menger}.} In the
-countable-support Miller model (\cref{sec:concrete-proper}), the reaping and
-grouping principles ($\frakr = \aleph_1 < \frakg$) supply pointwise bounds
-that combine simultaneously across both factors of a product of two Menger
-spaces, yielding Menger covers of the product.
+To see that $L$ is Rothberger (hence Menger), let $(\mathcal{U}_n)_{n <
+\omega}$ be open covers of $L$, and fix a countable dense sequence
+$(d_n)_{n < \omega}$ in $L$. On even turns $2n$, pick $U_{2n} \in
+\mathcal{U}_{2n}$ containing $d_n$; then $V = \bigcup_n U_{2n}$ is open
+dense, so $L \setminus V$ is closed nowhere dense in $L$, hence meagre,
+hence countable (as $L$ is Luzin). Enumerating $L \setminus V = \{g_n\}$
+and picking $U_{2n+1} \in \mathcal{U}_{2n+1}$ containing $g_n$ covers $L$.
+Yet $L \times L$ is not Menger: the open covers $\mathcal{U}_n =
+\{\{(x, y) \in L^2 : x(n) + y(n) < k\} : k \in \mathbb{Z}\}$ admit no
+covering finite subfamilies $\mathcal{F}_n$, because letting $b(n)$ be the
+maximum threshold in $\mathcal{F}_n$ and picking $(x, y) \in L^2$ with
+$x + y = b$ (since $L + L = \mathbb{Z}^\omega$) misses
+$\bigcup_n \bigcup \mathcal{F}_n$. Embedding $\mathbb{Z}^\omega \simeq
+\omega^\omega \hookrightarrow \R$ transports $L$ to a Menger subspace of
+$\R$ with non-Menger square.
+
+\emph{Truth in the Miller model \cite{zdomskyy-2018-menger}.}
+In the countable-support Miller model (\cref{sec:concrete-proper}), three
+principles hold:
+\begin{itemize}
+  \item (\emph{reaping}) there is $\mathcal{B} \subseteq [\omega]^\omega$
+    of size $\le \aleph_1$ such that every $x \subseteq \omega$ either
+    contains or is disjoint from some $b \in \mathcal{B}$;
+  \item (\emph{grouping}) for any $\mathcal{D} \subseteq
+    \pow{\pow{\omega}}$ of size $\le \aleph_1$ such that every $d \in
+    \mathcal{D}$ and $f : \omega \to \omega$ admit $a \in d$ containing
+    $[n, f(n)]$ for infinitely many $n$, there is an infinite $b \subseteq
+    \omega$ with $b \subseteq^* a_d$ for some $a_d \in d$ for every
+    $d \in \mathcal{D}$;
+  \item (\emph{approximation}) for any $F : (\omega \to \pow{\omega}) \to
+    \pow{\omega^\omega}$ with $|F(a)| \le \aleph_1$ for all $a$, there
+    exists $d : \omega \to \omega$ such that for every $x \subseteq \omega$
+    there exists $a : \omega \to \pow{\omega}$ such that every $b \in F(a)$
+    has some $n \in \omega$ with $b(n) < d(n)$ and $x \cap [0, b(n)) =
+    a(n) \cap [0, b(n))$.
+\end{itemize}
+
+Call $u : X \to \omega$ \emph{upper semicontinuous} if $\{x : u(x) \le m\}$
+is open for every $m$. Note first that if $X$ is Menger and
+$h : X \times \omega \to \omega$ is upper semicontinuous in $x$, then
+reaping and grouping yield a family $\mathcal{F} \subseteq \omega^\omega$
+of size $\le \aleph_1$ pointwise bounding $\{h(x, \cdot) : x \in X\}$:
+for any $H : X \times \omega \to \omega$ upper semicontinuous in $x$,
+monotone in $n$, with $H(x, n) \ge n$, and any $f : \omega \to \omega$,
+let $g(n) = \max(n, \max_{i \le n} f(i))$ and $T_x(j) = g(H(x, j)) + 1$;
+by Mengerness of $X$, pick $s_0$ such that $\forall x, k\, \exists n \ge
+k,\; T_x^{n+1}(n) < s_0(n)$, let $s$ be the monotone hull of $s_0$, and
+set $a = \bigcup_i [s(i), g(s(i))]$. Then $a$ contains $[s(k), f(s(k))]$
+for all $k$, and for every $x, k$ some $n \ge k$ has $[n, H(x, n)] \cap
+a = \emptyset$ (else $g(s(i)) < T_x^{i+1}(n)$ inductively for all $i$,
+contradicting $s_0(n) \le g(s(n)) < T_x^{n+1}(n) < s_0(n)$). Applying
+grouping to $D_b = \{a : \forall x, k\, \exists n \ge k,\; [n, H_b(x, n)]
+\cap a = \emptyset\}$ for $b \in \mathcal{B}$ (where $t_b(n) = \min(b \cap
+[n, \infty))$ and $H_b(x, n) = \mathrm{grow}(h(x))(t_b(n))$) yields an
+infinite $c \subseteq \omega$ with $c \subseteq^* a_b \in D_b$; putting
+$r(n) = \min(c \cap [n, \infty))$, the family $\mathcal{F} = \{r \circ
+t_b : b \in \mathcal{B}\}$ bounds every $h(x, \cdot)$ pointwise (pick
+$b \in \mathcal{B}$ either inside or disjoint from $\{i :
+\mathrm{grow}(h(x))(i) < r(i)\}$; the disjoint case contradicts
+$a_b \in D_b$).
+
+Now let $X, Y$ be separable metrizable Menger spaces with countable regular
+bases $(U_i)$ and $(V_i)$. For $a \subseteq \omega$ and $r \in \omega$,
+define the closed cells
+\[
+  \mathrm{cell}_X(a, r) = \bigcap_{2i < r}
+  \begin{cases} \cl{U_i} & 2i \in a, \\ X \setminus U_i & 2i \notin a,
+  \end{cases}
+  \qquad
+  \mathrm{cell}_Y(a, r) = \bigcap_{2i+1 < r}
+  \begin{cases} \cl{V_i} & 2i + 1 \in a, \\ Y \setminus V_i & 2i + 1
+  \notin a. \end{cases}
+\]
+Call $a$ \emph{realized} in $X$ if $\bigcap_r \mathrm{cell}_X(a, r) \neq
+\emptyset$; if not, $h_a(x) = \min\{r : x \notin \mathrm{cell}_X(a, r)\}$
+is upper semicontinuous (set $h_a \equiv 0$ if realized). Given increasing
+open covers $W_{n, 0} \subseteq W_{n, 1} \subseteq \cdots$ of $X \times
+Y$, for each $a : \omega \to \pow{\omega}$ pick $\le \aleph_1$-sized
+pointwise bounding families $B_a, D_a$ for $(h_{a(n)})$ on $X$ and
+$(h'_{a(n)})$ on $Y$. When $a(n)$ is realized by $(x, y)$, pick $k_a(n)$
+with $\mathrm{cell}_X(a(n), k_a(n)) \times \mathrm{cell}_Y(a(n), k_a(n))
+\subseteq W_{n, k_a(n)}$ (else $0$), and set $F(a) = \{n \mapsto
+\max(k_a(n), f(n), g(n)) : f \in B_a,\; g \in D_a\}$ (size $\le
+\aleph_1$). Apply approximation to $F$ to obtain $d : \omega \to \omega$.
+For any $(x, y) \in X \times Y$, code it as $z = \{2i : x \in U_i\} \cup
+\{2i + 1 : y \in V_i\}$; approximation supplies $a$, and picking $b \in
+F(a)$ bounding $h_{a(\cdot)}(x)$ and $h'_{a(\cdot)}(y)$ yields $n$ with
+$b(n) < d(n)$ and $z \cap [0, b(n)) = a(n) \cap [0, b(n))$, forcing
+$(x, y) \in \mathrm{cell}_X(a(n), b(n)) \times \mathrm{cell}_Y(a(n), b(n))
+\subseteq W_{n, b(n)} \subseteq W_{n, d(n)}$. Thus $X \times Y$ is Menger.
 
 (2) \emph{Failure under $\CH$ \cite{just-miller-scheepers-szeptycki-1995}.}
-By an $\omega_1$-recursion under $\CH$, construct two Sierpi\'nski sets
-$X, Y \subseteq (0, 1/2)$ such that $X + Y = (0, 1) \setminus \Q$. By
-Borel--Cantelli, every Sierpi\'nski set in $\R$ is Hurewicz. However,
-addition followed by the continuous Gauss continued-fraction homeomorphism
-$(0, 1) \setminus \Q \to \omega^\omega$ maps $X \times Y$ continuously onto
-all of $\omega^\omega$, which is not Hurewicz (as it dominates itself).
+Under $\CH$, enumerate all Lebesgue-null $G_\delta$ subsets of $\R$ as
+$(N_\alpha)_{\alpha < \omega_1}$ and all irrationals in $(0, 1)$ as
+$(r_\alpha)_{\alpha < \omega_1}$. At stage $\alpha < \omega_1$, let
+$a = \max(0, r_\alpha - 1/2)$, $b = \min(1/2, r_\alpha)$, and
+$M_1 = \bigcup_{\beta < \alpha} N_\beta$. Since the countable union of
+null sets $M_1 \cup (r_\alpha - M_1) \cup \{x_\beta, r_\alpha - y_\beta :
+\beta < \alpha\} \cup \{q - y_\beta, r_\alpha + x_\beta - q : \beta <
+\alpha,\; q \in \mathbb{Q}\}$ has measure $0 < b - a$, pick $x_\alpha$ in
+$(a, b)$ outside it and put $y_\alpha = r_\alpha - x_\alpha$. Then
+$X = \{x_\alpha : \alpha < \omega_1\}$ and $Y = \{y_\alpha : \alpha <
+\omega_1\}$ are Sierpi\'nski sets in $(0, 1/2)$ with $X + Y = (0, 1)
+\setminus \mathbb{Q}$. Every Sierpi\'nski set in $(0, 1/2)$ is Hurewicz:
+given open covers $\mathcal{U}_n$ without finite subcovers, extract
+countable subcovers $(U_{n, k})$, pick $m(n)$ leaving tail measure
+$\mu(E_n) < 2^{-(n+1)}$, note $E = X \cap \limsup_n E_n$ is countable by
+Borel--Cantelli, enumerate $E = \{e_i\}$, and form finite subfamilies
+$\mathcal{F}_n \subseteq \mathcal{U}_n$ covering $\bigcup_{k \le m(n)}
+U_{n, k}$, $\{e_i : i \le n\}$, and one missed point from each earlier
+$\mathcal{F}_j$ ($j < n$). Yet $(x, y) \mapsto \mathrm{cf}(x + y)$, where
+$\mathrm{cf} : (0, 1) \setminus \mathbb{Q} \to \omega^\omega$ is the
+continuous Gauss continued-fraction map $\mathrm{cf}(t)(n) = \lfloor
+1/T^n(t) \rfloor$ ($T(t) = 1/t - \lfloor 1/t \rfloor$), maps $X \times Y$
+continuously onto a dominating subset of $\omega^\omega$, so the covers
+$\{\{(x, y) : \mathrm{cf}(x + y)(n) \le k\} : k \in \omega\}$ witness that
+$X \times Y$ is not Hurewicz (indeed not Menger).
 
-\emph{Truth in the Laver model \cite{repovs-zdomskyy-2025}.} In the
-countable-support Laver model (\cref{sec:concrete-proper}), suppose a
-Lindel\"of product $X \times Y$ of two Hurewicz spaces failed to be
-Hurewicz. A failed selection produces an $\omega$-hitting family of finite
-tests on basic open rectangles: Hurewiczness of the factors handles countably
-many challenges simultaneously, and eventual domination shows that no
-subfamily of size strictly less than $\frakb$ is hitting---contradicting the
-Laver model's hitting-family principle.
+\emph{Truth in the Laver model \cite{repovs-zdomskyy-2025}.}
+In the countable-support Laver model (\cref{sec:concrete-proper}),
+$\frakb > \aleph_1$ and every $\omega$-hitting family on a countable set
+has a hitting subfamily of size $< \frakb$ (see
+\cref{thm:app-ramsey-groups}). Let $X, Y$ be Hurewicz with $X \times Y$
+Lindel\"of. If $X \times Y$ failed to be Hurewicz, we obtain a descending
+sequence of increasing proper open covers $W_{n, k}$ of $X \times Y$
+($n \le n' \implies W_{n', k} \subseteq W_{n, k}$; $k \le k' \implies
+W_{n, k} \subseteq W_{n, k'}$) that is unbounded: every $f : \omega \to
+\omega$ leaves some $z \in X \times Y$ outside $W_{n, f(n)}$ for
+infinitely many $n$. By Lindel\"ofness, refine each cover $n$ by
+countably many open rectangles $A_{n, j} \times B_{n, j} \subseteq
+W_{n, m_{n, j}}$.
+
+Let $\mathrm{Test} = \omega \times [\omega]^{<\omega}$, with
+$\mathrm{depth}(n, w) = \max(w \cup \{0\})$ and cell $\mathrm{cell}(n, w)
+= \{(x, y) : \forall j < \mathrm{depth}(n, w),\; (j \in w \implies x
+\notin A_{n, j}) \land (j \notin w \implies y \notin B_{n, j})\}$. Define
+\[
+  \mathcal{F} = \{J \subseteq \mathrm{Test} : \exists z \in X \times Y,\;
+  \forall p \in X \times Y,\; \forall^\infty n,\; \forall d \in J,\;
+  d_1 = n \implies (z \notin W_{n, \mathrm{depth}(d)} \lor p \notin
+  \mathrm{cell}(d))\}.
+\]
+\begin{itemize}
+  \item \emph{$\mathcal{F}$ is $\omega$-hitting:} Given infinite $S_i
+    \subseteq \mathrm{Test}$: for each $i$ with unbounded rows, pick
+    $d_{i, k} \in S_i$ with $(d_{i, k})_1 \ge k$, put $f(k) = \max_{i \le
+    k} \mathrm{depth}(d_{i, k})$, and pick $z \in X \times Y$ missing
+    $W_{n, f(n)}$ infinitely often (hitting all horizontally unbounded
+    $S_i$). For each $i$ concentrated on a fixed row $n_i$, take a free
+    ultrafilter $u$ on $\{d \in S_i : d_1 = n_i\}$ and its limit bitset
+    $T_i = \{j : \{d : j \in d_2\} \in u\}$; either $\{A_{n_i, j} : j \in
+    T_i\}$ covers $X$ or $\{B_{n_i, j} : j \notin T_i\}$ covers $Y$.
+    Applying Hurewiczness of $X$ and $Y$ to these covers yields $k(i)$
+    such that $J = \{d : z \notin W_{d_1, \mathrm{depth}(d)} \lor \exists
+    i,\; d_1 = n_i \land \mathrm{cell}(d) \text{ misses } V_{\le k(i)}
+    \times W'_{\le k(i)}\}$ belongs to $\mathcal{F}$ and meets every $S_i$
+    infinitely.
+  \item \emph{No subfamily of size $< \frakb$ is hitting:} If $\mathcal{G}
+    \subseteq \mathcal{F}$ has $|\mathcal{G}| < \frakb$ with witnesses
+    $z_J \in W_{n, f_J(n)}$, pick $g : \omega \to \omega$ eventually
+    dominating all $f_J$, put $h(n) = \max_{j < g(n)} m_{n, j}$, and pick
+    $p \in X \times Y$ missing $W_{n, h(n)}$ infinitely often. For each
+    such $n$, $p$ misses all $A_{n, j} \times B_{n, j}$ ($j < g(n)$),
+    giving $d \in \mathrm{Test}$ with $d_1 = n$, $\mathrm{depth}(d) =
+    g(n)$, and $p \in \mathrm{cell}(d)$. The resulting infinite set $A_p$
+    must meet some $J \in \mathcal{G}$ infinitely; yet for all large $n$,
+    $f_J(n) \le g(n) = \mathrm{depth}(d)$ puts $z_J \in W_{n,
+    \mathrm{depth}(d)}$ while $p \in \mathrm{cell}(d)$, contradicting
+    $J \in \mathcal{F}$.
+\end{itemize}
+This contradicts the hitting principle of the Laver model.
 \end{proof}
 
 \section{Ultrafilter Selection Principles: $\delta_p$ Versus $\gamma_p$}
@@ -84,19 +242,130 @@ $q$.
 \end{theorem}
 
 \begin{proof}
-\emph{Failure under $\CH$.} Following Bardyla, \v{S}upina, and Zdomskyy
-\cite{bardyla-supina-zdomskyy-functional}, $\CH$ yields a $\delta$-set
-without the classical $\gamma$-property. It therefore has $\delta_p$ for
-every free ultrafilter $p$, yet cannot have $\gamma_q$ for all free $q$.
+Recall the exact definitions for a free ultrafilter $p \in \beta\omega
+\setminus \omega$: $X$ satisfies $\delta_p$ if for every open
+$\omega$-cover $\mathcal{U}$ of $X$ and every family $\mathcal{V} \supseteq
+\mathcal{U}$ closed under $p$-limits $p\text{-}\lim_n V_n = \{x : \{n : x
+\in V_n\} \in p\}$, we have $X \in \mathcal{V}$; and $X$ satisfies
+$\gamma_p$ if every open $\omega$-cover $\mathcal{U}$ contains a sequence
+$(U_n)$ such that $\{n : x \in U_n\} \in p$ for every $x \in X$. The
+classical Gerlits--Nagy $\delta$-property replaces $p\text{-}\lim_n V_n$
+by $\liminf_n V_n$.
 
-\emph{Truth under Borel's conjecture plus a $P$-point.} Alternate
-tower-Mathias and Laver forcing with countable supports of length $\omega_2$
-over a model of $\CH$ to obtain Borel's conjecture (\law{Z}) together with a
-$P$-point $p$ for families of size at most $\aleph_1$. For this ultrafilter
-$p$, the $\delta_p$ property forces every subset of size $\aleph_1$ to have
-strong measure zero; Borel's conjecture therefore forces the space to be
-countable, so it trivially satisfies $\gamma_q$ for every free ultrafilter
-$q$.
+\emph{Failure under $\CH$.}
+First, $\delta \implies \forall p\; \delta_p$: given $\mathcal{V} \supseteq
+\mathcal{U}$ closed under $p$-limits, its downward closure $\mathcal{D}$
+is closed under $\liminf$ (because $p$ contains all cofinite sets, so
+$\liminf_n B_n \subseteq p\text{-}\lim_n B_n$), forcing $X \in \mathcal{D}$
+and hence $X \in \mathcal{V}$. Second, under $\CH$, $(\forall p\;
+\gamma_p) \implies \gamma$: if a countable open $\omega$-cover
+$\mathcal{V} = \{V_n\}$ (with $V_n \neq X$) had no $\gamma$-subcover, then
+every infinite $A \subseteq \omega$ leaves some $x \in X$ missing $V_n$ for
+infinitely many $n \in A$; enumerating all $f : \omega \to \omega$ in
+length $\omega_1$ builds a tower generating a free ultrafilter $p$ meeting
+every dense set $D_f = \{B \in [\omega]^\omega : \exists x \in X\, \forall
+m \in B,\; x \notin V_{f(m)}\}$, refuting $\gamma_p$.
+
+It therefore suffices to construct under $\CH$ a $\delta$-set of reals
+that is not a $\gamma$-set (following Bardyla, \v{S}upina, and Zdomskyy
+\cite{bardyla-supina-zdomskyy-functional}). For a strictly increasing
+$b : \omega \to \omega$, define pairwise disjoint rows $\mathrm{row}(b, n)
+= \bigcup_k [b(\langle n, k \rangle), b(\langle n, k \rangle + 1))$, and
+say $x \in 2^\omega$ satisfies $\mathrm{Miss}(b, x)$ if for all large $n$
+and all large $k$, $x$ vanishes identically on $[b(\langle n, k \rangle),
+b(\langle n, k \rangle + 1))$. Given any infinite $c \subseteq \omega$ and
+countable family $B$ of strictly increasing functions, take a free
+ultrafilter $u \ni c$; since rows are disjoint, $\mathrm{row}(b, n)^c \in
+u$ for all large $n$, and a diagonal subset $s \subseteq c$ eventually
+inside all these complements gives $x = \mathbf{1}_s$ with infinite
+support in $c$ satisfying $\mathrm{Miss}(b, x)$ for all $b \in B$. Under
+$\CH$, enumerate all strictly increasing $t_\alpha : \omega \to \omega$
+($\alpha < \omega_1$) and recursively pick $a_\alpha \in 2^\omega$ with
+infinite support in $\mathrm{range}(t_\alpha)$ satisfying
+$\mathrm{Miss}(b, a_\alpha)$ for all $b \in \{\mathrm{id}\} \cup
+\{t_\beta : \beta \le \alpha\}$. Set $X = [\omega]^{<\omega} \cup
+\{a_\alpha : \alpha < \omega_1\} \subseteq 2^\omega$ (embedded in $\R$
+as a Cantor subspace).
+\begin{itemize}
+  \item \emph{Not a $\gamma$-set:} The clopen sets $U_i = \{x \in X :
+    x(i) = 0\}$ form an open $\omega$-cover (using $\mathrm{Miss}(\mathrm{id},
+    a_\alpha)$), yet any sequence $(U_{f(n)})$ with infinite range
+    contains the infinite support of some $a_\alpha$, refuting
+    $\gamma$-convergence.
+  \item \emph{A $\delta$-set:} Given an open $\omega$-cover $\mathcal{U}$
+    and $\mathcal{L} \supseteq \mathcal{U}$ closed under $\liminf$: for
+    each $\alpha < \omega_1$, exhaust the countable set $D_\alpha =
+    [\omega]^{<\omega} \cup \{a_\beta : \beta < \alpha\}$ by finite $E_i$,
+    pick $u_i \in \mathcal{U}$ containing $E_i \cup \{x : \forall j \ge
+    i,\; x(j) = 0\}$, and by compactness of $2^i$ pick $m(i)$ so $u_i$
+    contains all $x \in X$ vanishing on $[i, m(i))$. Put $b(0) = 0$,
+    $b(j + 1) = \max(b(j) + 1, m(b(j)))$, and pick $\gamma(\alpha) \ge
+    \alpha$ with $\mathrm{Miss}(b, a_\beta)$ for all $\beta \ge
+    \gamma(\alpha)$. Then $V_\alpha = \liminf_n \liminf_k
+    u_{b(\langle n, k \rangle)} \in \mathcal{L}$ covers $D_\alpha \cup
+    \{a_\beta : \beta \ge \gamma(\alpha)\}$. Iterating $\alpha_0 = 0$,
+    $\alpha_{n+1} = \gamma(\alpha_n)$, the limit $\liminf_n V_{\alpha_n}
+    \in \mathcal{L}$ covers all of $X$.
+\end{itemize}
+
+\emph{Truth under Borel's conjecture plus a large $P$-point.}
+Work over a countable transitive model $M \models V = L$ ($\CH$), and run a
+countable-support iteration $\mathbb{P}_{\omega_2}$ of length $\omega_2$
+alternating two $\aleph_2$-p.i.c.\ iterands with the Laver property:
+\begin{enumerate}
+  \item At even stages $\beta < \omega_2$: let $\mathcal{T}_\beta$ be the
+    tower of $\omega$ together with all earlier generic sets $x_\xi$
+    ($\xi < \beta$ even), and let $\mathcal{H}_\beta = \{A \subseteq
+    \omega : \forall T \in \mathcal{T}_\beta,\; A \cap T \text{ is
+    infinite}\}$ (inductively a selective coideal). Force with Mathias
+    forcing $\Mathias(\mathcal{H}_\beta)$ relative to $\mathcal{H}_\beta$
+    (pairs $(s, A)$ with $A \in \mathcal{H}_\beta$ and $\max s < \min A$).
+  \item At odd stages $\beta < \omega_2$: force with Laver forcing
+    $\Laver$.
+\end{enumerate}
+Both iterands are $\aleph_2$-p.i.c.\ (so $\mathbb{P}_{\omega_2}$ is
+$\aleph_2$-cc and preserves $\omega_1, \omega_2$) and have the Laver
+property (for $\Mathias(\mathcal{H}_\beta)$, selective-coideal fusion
+produces ground-model slaloms of width $2^{m+1}$). Since Laver forcing
+occurs cofinally often, the extension satisfies Borel's conjecture
+(\law{Z}: every strong measure zero set of reals is countable). Moreover,
+the final tower $\mathcal{T} = \{\omega\} \cup \{x_\beta : \beta <
+\omega_2 \text{ even}\}$ is almost-decreasing, and for every family
+$\mathcal{C} \subseteq \pow{\omega}$ of size $\le \aleph_1$ (appearing at
+some stage $\alpha < \omega_2$ by $\aleph_2$-cc), choosing an even
+$\beta \ge \alpha$ gives $x_\beta \in \mathcal{T}$ unsplit by every
+$s \in \mathcal{C}$. Extending the filter generated by $\mathcal{T}$ to a
+free ultrafilter $p$ yields a \emph{large $P$-point}: every subfamily
+$\mathcal{A} \subseteq p$ of size $\le \aleph_1$ has a pseudo-intersection
+$T \in p$.
+
+Now let $X \subseteq \R$ satisfy $\delta_p$. We prove that every subset
+$R \subseteq X$ of size $\le \aleph_1$ has strong measure zero (forcing
+$X$ to be countable by Borel's conjecture, and hence satisfying $\gamma_q$
+for every free ultrafilter $q$ via $V_k \in \mathcal{U}$ covering the
+first $k + 1$ points). Given positive radii $(\varepsilon_k)$, pick
+$r_n > 0$ with $r_n \le \varepsilon_{\langle n, j \rangle}$ for all
+$j \le n$, and let $P_n(S)$ assert that every $r_n$-separated finite
+subset of $S \cap R$ has size $\le n + 1$. Note that every finite
+$F \subseteq X$ has an open neighbourhood $U = \bigcup_{x \in F}
+B(x, r_{|F|}/2)$ satisfying $P_{|F|}(U \cup R^c)$, so $\mathcal{U} =
+\{V \text{ open} : \exists n,\; P_n(V \cup R^c)\}$ is an open
+$\omega$-cover (unless some $P_n(X)$ already holds). Call $S$
+\emph{approximated} if there exist $(B_{i, j})_{i, j < \omega}$ with
+$\forall i, j\, \exists n \ge j,\; P_n(B_{i, j})$ and $\forall x \in S\,
+\exists i\, \forall^\infty j,\; x \in B_{i, j}$, and let $\mathcal{W} =
+\{V \subseteq X : (\exists n,\; P_n(V \cup R^c)) \lor \mathrm{Approx}(V
+\cup R^c)\}$. For any sequence $(V_n)$ in $\mathcal{W}$, since $|R| \le
+\aleph_1$ and $p$ is a large $P$-point, the sets $\{n : x \in V_n\} \in p$
+($x \in R \cap p\text{-}\lim_n V_n$) have an infinite pseudo-intersection
+$B \in p$, whose increasing enumeration $(u(k))$ satisfies
+$(p\text{-}\lim_n V_n) \cup R^c \subseteq \liminf_k (V_{u(k)} \cup R^c)$.
+Because $\mathcal{W}$ is closed under $\liminf$ (and downward closed),
+$\mathcal{W}$ is closed under $p$-limits. By $\delta_p$, $X \in
+\mathcal{W}$, so $X$ is approximated; diagonalizing writes $X = \bigcup_n
+A_n$ with $P_n(A_n)$, and covering each $A_n \cap R$ by at most $n + 1$
+balls of radius $r_n$ around a maximal $r_n$-separated subset shows that
+$R$ has strong measure zero.
 \end{proof}
 
 \section{Three Classical $C_p(X)$ Principles: $\PFA$ Versus $\Diam$ and $\CH$}
@@ -124,42 +393,119 @@ large cardinals):
 
 \begin{proof}
 \emph{Positive direction under $\PFA$.}
-(1) Apply the Dow--Juh\'asz selection theorem under $\PFA$ to the initial
-closures of a convergent free sequence in a compact subspace $K \subseteq
-C_p(X)$; such a sequence exists whenever $K$ has uncountable tightness, by
-the Juh\'asz--Szentmikl\'ossy theorem and the obstruction to mapping
-continuously onto $2^{\omega_1}$ (using that $C_p(X)$ is Lindel\"of).
+(1) Let $X$ be Tychonoff Lindel\"of and $K \subseteq C_p(X)$ be compact.
+If $K$ had uncountable tightness, then because no closed subspace of $K$
+maps continuously onto $2^{\omega_1}$ (impossible for a separating Lindel\"of
+$X$ in $\ZFC$), by \v{S}apirovski\u{\i}'s theorem $K$ would contain a
+convergent free sequence $(k_\alpha)_{\alpha < \omega_1}$ converging to
+$p \in K$, with $A_\alpha = \cl{\{k_\beta : \beta < \alpha\}}$ and
+$B_\alpha = \cl{\{k_\beta : \beta \ge \alpha\}}$ disjoint. Set
+$Y = \bigcup_{\alpha < \omega_1} A_\alpha$ (countably compact) and
+$F_\alpha = Y \cap A_\alpha = Y \setminus B_\alpha$ (open, increasing,
+covering $Y$). For $z \in Y$, put $v(z, x) = |z(x) - p(x)|$, pick $x_z \in
+X$ with $v(z, x_z) > 0$, pick $b_z < \omega_1$ with $z \in F_{b_z}$, and
+set $U_z = F_{b_z} \cap \{w \in Y : v(w, x_z) > v(z, x_z)/2\}$ and
+$V_z = Y \setminus F_{b_z}$ (which has the finite intersection property).
+Applying the Dow--Juh\'asz selection theorem under $\PFA$ yields
+$(w_\alpha)_{\alpha < \omega_1}$ and $(s_\alpha)_{\alpha < \omega_1}$ in
+$Y$ such that $\eta < \delta \implies w_\eta \in U_{s_\delta}$ and
+$\zeta \ge \delta \implies w_\zeta \in V_{s_\delta}$. Then $\alpha \mapsto
+b(s_\alpha)$ is strictly increasing (since $w_\alpha \in F_{b(s_\delta)}
+\setminus F_{b(s_\alpha)}$), so $v(w_\alpha, t) \to 0$ as $\alpha \to
+\omega_1$ for every $t \in X$. By Lindel\"ofness of $X$, for each $n$
+cover $X$ by countably many open sets $\{x : v(w_\alpha, x) < 1/(n + 1)\}$
+and bound all chosen $\alpha$ below some $a < \omega_1$. Applying this to
+$x = x_{s_a}$ and $\varepsilon = v(s_a, x_{s_a})/2$ produces $d < a$ with
+$v(w_d, x_{s_a}) < v(s_a, x_{s_a})/2$, contradicting $w_d \in U_{s_a}$.
 
 (2) By Todor\v{c}evi\'c's theorem \cite{todorcevic-1989-oca}, $\PFA$
 implies that every regular space of countable spread is hereditarily
-Lindel\"of. If every closed subspace of $C_p(X)$ is separable, then $C_p(X)$
-has countable spread, so under $\PFA$ every finite power of $X$ is
-hereditarily Lindel\"of (by Arhangel'ski\u{\i}--Pytkeev duality); hence
-$C_p(X)$ is hereditarily separable.
+Lindel\"of. If every closed subspace of $C_p(X)$ is separable, then
+$C_p(X)$ has countable spread (every discrete subset lies in any dense
+subset of its closure). Consequently, for any discrete $S \subseteq
+X^2 \setminus \Delta$, taking Tychonoff bump functions $u_p, v_p : X \to
+[0, 1]$ isolating $p = (x, y) \in S$ yields an isolated family
+$(1 + u_p - v_p)/2$ in $C_p(X)$, so $X^2 \setminus \Delta$ has countable
+spread and is therefore HL. Covering $X^2 \setminus \Delta$ by countably
+many open rectangles supplies a countable separating family $\Phi
+\subseteq C(X, [0, 1])$. For any $n$ and any discrete $S \subseteq
+X^{(n)}$ (injective $n$-tuples), partitioning $S$ by the countably many
+choices of separating tuples from $\Phi$ and forming Lagrangian bump
+products isolates each piece inside $C_p(X)$, so every $X^{(n)}$ has
+countable spread and is HL. Thus every finite power $X^n$ is HL, so by
+Velichko--Zenor duality $C_p(X)$ is hereditarily separable.
 
-(3) Under $\PFA$, Reznichenko's finite-block argument together with
-countable tightness in finite powers extracts a countable set of evaluation
-points separating the compactum $K \subseteq C_p(X)$; thus $K$ is second
-countable and hence separable.
+(3) Assume $\PFA$ and let $X$ be HL with $K \subseteq C_p(X)$ compact.
+We show that for every $t > 0$ there is a countable $A_t \subseteq X$ such
+that $f \upharpoonright A_t = g \upharpoonright A_t \implies \forall x,\;
+|f(x) - g(x)| \le t$ for $f, g \in K$ (then $S = \bigcup_n A_{1/(n+1)}$
+embeds $K \hookrightarrow \R^S$, making $K$ second countable and hence
+separable). Otherwise, recursively choose $x_\alpha \in X$ and $f_\alpha,
+g_\alpha \in K$ agreeing on $\{x_\gamma : \gamma < \alpha\}$ with
+$|f_\alpha(x_\alpha) - g_\alpha(x_\alpha)| > t$, and put $V_\alpha =
+\{u : |f_\alpha(u) - g_\alpha(u)| > t\}$. Szentmikl\'ossy's poset
+$\{p \in [\omega_1]^{<\omega} : \forall \alpha < \beta \in p,\; x_\beta
+\notin V_\alpha\}$ cannot be ccc (else $\MA(\aleph_1)$ yields an
+uncountable discrete subset of HL $X$). Applying the $\Delta$-system lemma
+to an uncountable antichain gives strictly increasing blocks
+$p(\alpha, 0), \dots, p(\alpha, m - 1)$ ($\alpha < \omega_1$) such that
+$\alpha < \beta \implies \exists i, j < m,\; x_{p(\beta, j)} \in
+V_{p(\alpha, i)}$. Setting $w_\alpha(i, 1) = f_{p(\alpha+1, i)}$ and
+$w_\alpha(i, 0) = g_{p(\alpha+1, i)}$ defines an uncountable free sequence
+in the compact space $K^{m \times 2} \hookrightarrow C_p((m \times 2)
+\times X)$, contradicting part~(1).
 
 \emph{Counterexamples under $\Diam$ and $\CH$.}
-(1) Under $\Diam$, build a tower of Cantor sets producing a Lindel\"of space
-$X$ of Boolean rows with the pointwise topology; the column evaluations
-together with the zero function form a compact subspace of $C_p(X)$ in which
-$0$ lies in the closure of the columns but in the closure of no countable
-subset of them.
+(1) Under $\Diam$, set $\mathrm{Col} = \omega_1 \times 2^\omega$. Build
+address maps $G_b : \mathrm{Col} \to 2^\omega$ ($b < \omega_1$) with
+$G_b(b, s) = s$ and $G_b(x) = H(G_c(x))$ near level $c < b$ for some
+continuous surjection $H : 2^\omega \twoheadrightarrow 2^\omega$, using a
+Rasiowa--Sikorski fusion at each stage $b$ to seal $\Diam$-guessed finite
+cylinder conditions against the countable set $\bigcup_{d < b}
+\mathrm{rows}(G, d)$ (using a clopen collapse $2^\omega \twoheadrightarrow
+2^\omega$ sending a finite set to a point killed by a test $t : 2^\omega
+\twoheadrightarrow 2$). Let $X = \bigcup_{a < \omega_1} \mathrm{rows}(G,
+a) \subseteq 2^{\mathrm{Col}}$ (Tychonoff, and Lindel\"of because any open
+cover reflects via a $\Diam$-guess to a countable family of cylinders
+sealing all rows). Then $K = \{0\} \cup \{\mathrm{col}(x) : x \in
+\mathrm{Col}\} \subseteq C_p(X)$ (where $\mathrm{col}(x)(y) =
+\mathbf{1}_{y(x) = 1}$) is compact (by compactness of $2^\omega$ and local
+factoring through $G_a$) and has uncountable tightness: $0 \in
+\cl{\{\mathrm{col}(\alpha, \vec{0}) : \alpha < \omega_1\}}$, yet any
+countable subset of $\mathrm{ran}(\mathrm{col})$ has levels bounded below
+some $a < \omega_1$ and stays inside a closed set missing $0$.
 
-(2) Under $\Diam$, define a non-Lindel\"of Tychonoff topology on $\omega_1$
-by transfinite recursion on generating continuous functions: $\Diam$ guesses
-finite conditions satisfied by elements of closed sets in $C_p(X)$, and
-countably many functions meeting those conditions are added so every closed
-subspace of $C_p(X)$ is separable while $C_p(X)$ itself is not hereditarily
-separable.
+(2) Under $\Diam$, recursively build a Tychonoff topology on $X = \omega_1$
+via points $p : \omega_1 \to \overline{\R}^{\mathrm{Ix}}$ (where
+$\mathrm{Ix} = \{\ast\} \cup (\omega_1 \times \{0, 1\})$) and coherent
+compacta $T_s$ with semi-open onto truncations $T_s \twoheadrightarrow
+T_\delta$ ($\delta \le s$). At stage $s$: assign coordinate $(s, 0)$ by
+greedily meeting requests admissible for the $\Diam$-guess $P_\delta$ (when
+$s = \delta + n$); assign coordinate $(s, 1)$ to be $\mathbf{1}_{\{s\}}$
+(making the $(s, 1)$-evaluations a left-separated $\omega_1$-sequence, so
+$C_p(X)$ is not hereditarily separable); and pick $p(s)$ by Baire category
+avoiding nowhere-dense frontiers of omitted sets for all earlier
+$\delta \le s$. For any closed $M \subseteq C_p(X)$, $\Diam$ yields a
+cofinal sequence of stages $\delta_i < l_i \le \delta_{i+1}$ where
+$P_{\delta_i}$ captures the finite rational conditions satisfied by $M$
+below $\delta_i$; density preservation and frontier avoidance force every
+admissible coordinate $(\delta_i + n, 0)$ into $M$, and greedy satisfaction
+makes this countable subset dense in $M$.
 
-(3) Under $\CH$, the product of two compactifications embeds by evaluation
-over a hereditarily Lindel\"of domain and carries an uncountable discrete
-diagonal; separability of every compact subspace would force hereditary
-separability, yielding a contradiction.
+(3) Under $\CH$, fix $u : \omega_1 \hookrightarrow \omega^\omega$ and
+coherent injections $\mathrm{code}_\beta : \beta \hookrightarrow \omega$.
+Using Baire category at each stage $\beta < \omega_1$, build split quotas
+$g_0, g_1 : \omega_1 \to \omega^\omega$ (partitioning $\omega$ into two
+colours $0, 1$ at each $\beta$) so that the one-point compactifications
+$A, B$ of the resulting Todor\v{c}evi\'c ladder spaces $\mathrm{Space}(u,
+g_0)$ and $\mathrm{Space}(u, g_1)$ have all finite powers $A^n, B^n$
+hereditarily separable, while the diagonal $\{(\alpha, \alpha) : \alpha <
+\omega_1\} \subseteq A \times B$ is discrete (since $g_0$ and $g_1$ use
+disjoint colours above the unique index with code $0$). Let $X = C_p(A)
+\oplus C_p(B)$ (hereditarily Lindel\"of by Velichko--Zenor duality).
+Evaluation embeds $A \times B$ into $C_p(X)$ as a compact subspace $K$ of
+uncountable spread; if every compact subspace of $C_p(X)$ were separable,
+$K$ would have countable spread, a contradiction.
 \end{proof}
 
 \section{Non-Productivity of Lindel\"of and Normal $C_p(X)$}
@@ -176,25 +522,107 @@ Tychonoff space $X$ such that $C_p(X)$ is Lindel\"of (hence normal), yet
 $C_p(X) \times C_p(X)$ is neither Lindel\"of nor normal.
 \end{theorem}
 
-\begin{proof}[Proof outline]
-Choose $\omega_1$ labels in the Cantor set $2^\omega$ that are generic in
-every finite power. Replace certain labels by a copy of the plane $\R^2$ and
-other labels by a single point approached by nearby labels through two
-chosen directions only. Use $\Diam$ to predict families of finite evaluation
-tests. Because no continuous real-valued function on $\R^2$ is injective, any
-function escaping a predicted family can be kept continuous by trading a
-later plane for a two-direction point on which it takes equal values;
-consequently every continuous real function on $X$ is constant on all but
-countably many fibres, tests reflect to earlier labels, and $C_p(X)$ is
-Lindel\"of. By contrast, a \emph{pair} of real functions can be injective on
-$\R^2$: in $C_p(X)^2$, the projections onto the remaining plane fibres form
-a closed discrete set of size $\cont$, refuting Lindel\"ofness. Finally,
-$C_p(X)^2$ is ccc and has a base of size at most $\cont$, so closures of
-open sets are coded by countable sequences of basic open sets (at most
-$\cont$ in total), whereas normality would require $2^{\cont}$ distinct
-separations of subsets of the closed discrete set. (Whether it is
-consistent that Lindel\"ofness or normality of $C_p(X)$ is always preserved
-in squares remains open.)
+\begin{proof}
+Let $Z = 2^\omega$ and $C = \R^2$. Fix a countable dense sequence
+$(d_n)_{n < \omega}$ in $C$, and define a symmetric direction map
+$\mathrm{dir}(t, x) = d_{\mathrm{unpair}_1(\Delta(t, x))}$ for distinct
+$t, x \in Z$ (locally constant off the diagonal, taking a dense set of
+values in $C$ in every punctured neighbourhood of each $t$).
+
+\emph{Step~1: The space $X(p)$ and scalar shrinking.}
+A \emph{plan} $p : Z \to \{\mathrm{none}, \mathrm{full}\} \cup
+\{\mathrm{pair}(a, b) : a \neq b \in C\}$ assigns to each $t \in Z$ a
+fibre mode. Define
+\[
+  (\mathrm{centre}, \mathrm{lens})(p(t), d, u) =
+  \begin{cases}
+    (0,\; 0) & p(t) = \mathrm{none}, \\
+    (d,\; u) & p(t) = \mathrm{full}, \\
+    (0,\; (\min(\|u - a\|, \|u - b\|), 0)) & p(t) = \mathrm{pair}(a, b).
+  \end{cases}
+\]
+Put $\mathrm{view}_t(p, (x, d)) = \mathrm{centre}(p(t), d)$ if $x = t$ and
+$\mathrm{lens}(p(t), \mathrm{dir}(t, x))$ otherwise. Let $X(p) \subseteq
+Z \times C^Z$ be the image of $(x, d) \mapsto (x, t \mapsto
+\mathrm{view}_t(p, (x, d)))$; then $X(p)$ is Tychonoff of cardinality at
+most $\cont$. Call $g : Z \times C \to \R$ \emph{valid for $p$} if it
+factors as a continuous real-valued function on $X(p)$. Notice the
+\emph{scalar shrinking lemma}: for any continuous $f : \R^2 \to \R$, the
+intermediate value theorem applied to $u \mapsto f(u, 1 - |u|) - f(-u,
+|u| - 1)$ supplies distinct $a \neq b \in C$ with $f(a) = f(b)$. Thus,
+given any subset $A$ of full fibres of $p$ and any valid $g$, replacing
+each $t \in A$ by $\mathrm{pair}(a_t, b_t)$ (with $g(t, a_t) = g(t, b_t)$)
+and setting $h(t, d) = g(t, a_t)$ removes all full fibres in $A$ while
+keeping $h$ valid.
+
+\emph{Step~2: Luzin labels and $\Diam$-recursion.}
+Under $\CH$, Baire category and Kuratowski--Ulam yield an injective
+sequence $L = (r_\alpha)_{\alpha < \omega_1}$ in $Z$ such that
+$Z \setminus \mathrm{range}(L)$ is dense and every dense open subset of
+$Z^n$ catches all injective tuples from $L$ on some tail $[i, \omega_1)$.
+For any valid $(p, g)$ supported on $L$, $g$ is constant on the fibre
+over $r_j$ for all sufficiently large $j < \omega_1$.
+
+Let $\mathrm{Test}$ be the set of finite basic rational evaluation
+conditions on $Z \times C$; call $T \in \mathrm{Test}$ \emph{early at $i$}
+if all labels $r_k$ occurring in $T$ satisfy $k < i$. Say
+$\mathrm{Ready}(L, i, A, p)$ holds if whenever some valid $g$ for $p$
+avoids all early tests in $A$, some valid $h$ avoids them and is constant
+on every fibre $r_j$ ($j \ge i$). Using a $\Diam$-sequence
+$(d_i)_{i < \omega_1}$ coding subsets of $\mathrm{Test}$, recursively build
+a plan $p$ supported on $L$ with uncountably many full fibres
+$r_{\mathrm{cut}(i)}$ ($i < \omega_1$): at stage $i$, if some completion
+$(v, g)$ of $p \upharpoonright (< i)$ avoids all early tests in
+$c^{-1}(d_i)$, apply scalar shrinking on $\{r_j : j \ge i\}$ to obtain
+$(w, h)$ constant past $c$, pick $b > \max(i, c)$, and set
+$p(r_b) = \mathrm{full}$ (preserving validity of $h$ for all later
+extensions), ensuring $\mathrm{Ready}(L, i, c^{-1}(d_i), p)$.
+
+\emph{Step~3: $C_p(X(p))$ is Lindel\"of.}
+Cover $C_p(X(p))$ by a family $A \subseteq \mathrm{Test}$ of basic open
+sets. Any test $T \in A$ hit by a valid $f$ that is constant on all
+fibres $r_j$ ($j \ge i$) induces a pattern $q$ at new slots
+$b_0, \dots, b_{n-1} \ge i$ (replacing old $r_j$ by balls in $C$, off-$L$
+labels by clopens in $Z$, and new $r_{b_k}$ by variable slots). By
+density of $\mathrm{dir}$ and fibre constancy, whenever a tuple of
+positions lies in the interior of the closure of a set of realizations of
+$q$ in $A$, $f$ hits a test fitting $q$ at some point of that set. By the
+Luzin tail property on the nowhere-dense boundary of the realization set
+of $q$, there is a threshold $a(q) < \omega_1$ past which every late
+tuple lies in the interior of the closure of the early realizations of
+$q$. By $\Diam$, pick a stage $i < \omega_1$ closed under $\mathrm{cut}$
+and all $a(q)$ such that $B = c^{-1}(d_i) = A \cap (< i)$. If some valid
+$g$ missed every test in $B$, $\mathrm{Ready}(L, i, B, p)$ would yield a
+valid $f$ constant on $\{r_j : j \ge i\}$ missing $B$; yet $f$ hits some
+$T \in A$, whose reflected pattern gives an early test $S \in B$ hit by
+$f$, contradiction. Thus the countable subfamily $B$ covers $C_p(X(p))$.
+
+\emph{Step~4: $C_p(X(p))^2$ is neither Lindel\"of nor normal.}
+Let $\mathrm{Full}(p)$ be the uncountable set of full fibres of $p$ (so
+$|\mathrm{Full}(p)| = \aleph_1 = \cont$). For each $w \in \mathrm{Full}(p)$,
+define $\mathrm{probe}(w) \in C_p(X(p))^2$ by $x \mapsto \mathrm{view}_w(p,
+x) \in \R^2$. Then $\mathrm{probe}$ is injective, and for \emph{every}
+subset $A \subseteq \mathrm{Full}(p)$, the set $\mathrm{probe}[A]$ is
+closed in $C_p(X(p))^2$: by compactness of $Z$, if $f$ lies in the
+closure of $\mathrm{probe}[A]$, then some $t \in Z$ satisfies $f(z, u) =
+\mathrm{dir}(t, z)$ for all $z \neq t$; for every mode of $p(t)$ (in
+particular $\mathrm{pair}(a, b)$ with $a \neq b$), there exist $d, e \in
+C$ with $\mathrm{view}_t(p, (t, d)) = (a, 0)$ and $\mathrm{view}_t(p,
+(t, e)) = (b, 0)$ (forcing $f$ to take two distinct values on the fibre
+over $t$, whereas every $\mathrm{probe}(w)$ with $w \neq t$ is constant on
+that fibre), so $f = \mathrm{probe}(t)$ and $t \in A$.
+
+In particular, $\mathrm{probe}[\mathrm{Full}(p)]$ is an uncountable
+closed discrete subset of $C_p(X(p))^2$, refuting Lindel\"ofness.
+Finally, $C_p(X(p))^2$ is dense in $(\R^{X(p)})^2$ and therefore ccc, and
+has a base of size at most $\cont$. Hence every open set has closure equal
+to the closure of a countable union of basic open sets, giving at most
+$\cont^{\aleph_0} = \cont$ distinct closures of open sets. Normality would
+separate $\mathrm{probe}[A]$ from $\mathrm{probe}[\mathrm{Full}(p)
+\setminus A]$ for every $A \subseteq \mathrm{Full}(p)$, requiring
+$2^{\cont} = 2^{\aleph_1} \le \cont$ distinct closures of open sets, a
+contradiction. (Whether it is consistent that Lindel\"ofness or normality
+of $C_p(X)$ is always preserved in squares remains open.)
 \end{proof}
 
 \section{The Ultrafilter Number $\fraku < \fraka$ and $\cont$-Luzin Sets}
@@ -217,28 +645,121 @@ Under $\CH$, every free ultrafilter on $\omega$ has no countable filter base
 (by a diagonalisation), so $\fraku \ge \aleph_1$, while $\fraka \le \cont =
 \aleph_1$, refuting $\fraku < \fraka$.
 
-For the consistent affirmative direction, iterate a proper forcing poset of
-length $\omega_2$ with countable supports over a model of $\CH$ (following
-Guzm\'an and Kalajdzievski \cite{guzman-kalajdzievski-2021}). Conditions are
-trees of finite sets of integers branching along a big family of finite
-sets, equipped with a countable union of almost disjoint families whose
-members the generic set must almost avoid. Each step therefore kills a
-potential maximal almost disjoint family of size $\aleph_1$, raising $\fraka$
-to $\aleph_2$. Crucially, the forcing preserves ground-model $P$-points, so
-a $P$-point of the ground model continues to generate an ultrafilter with a
-base of size $\aleph_1$ in the extension, keeping $\fraku = \aleph_1 <
-\aleph_2 = \fraka$.
+For the consistent affirmative direction, work over a countable transitive
+model $M \models \CH$ and iterate the Guzm\'an--Kalajdzievski poset
+$\mathbb{Q}$ \cite{guzman-kalajdzievski-2021} with countable supports
+for length $\omega_2$.
+
+\emph{The poset $\mathbb{Q}$.}
+Call $Z \subseteq [\omega]^{<\omega}$ \emph{big} if for all $k, m \in
+\omega$ and $c : \omega \to k$, some nonempty $z \in Z$ with $\min z \ge
+m$ is $c$-monochromatic. Call $Z'$ a \emph{refinement} of $Z$ if every
+$z' \in Z'$ contains some $z \in Z$. Call $X \subseteq \omega$
+\emph{$Z$-positive} if $\{z \in Z : z \subseteq X\}$ is big, and call $Z$
+\emph{$\mathcal{A}$-wide} if $(\bigcup F)^c$ is $Z$-positive for every
+finite $F \subseteq \mathcal{A}$. A \emph{promise} is a ground-model
+family $\mathcal{A} \subseteq \pow{\omega}$ that is a countable union of
+almost disjoint families. Conditions in $\mathbb{Q}$ are triples
+$(Z, S, \mathcal{A}) \in V$ where:
+\begin{enumerate}
+  \item $Z \subseteq [\omega]^{<\omega} \setminus \{\emptyset\}$ is
+    $\mathcal{A}$-wide and $\mathcal{A}$ is a promise;
+  \item $S \subseteq [\omega]^{<\omega}$ has a unique \emph{stem} $o \in
+    S$ such that every $s \in S$ end-extends $o$ ($\max o < \min(s
+    \setminus o)$), and for every $s \in S$ and $z \in Z$ with $\max s <
+    \min z$, some nonempty $x \subseteq z$ satisfies $s \cup x \in S$.
+\end{enumerate}
+Order $\mathbb{Q}$ by $(Z', S', \mathcal{B}) \le (Z, S, \mathcal{A})$ if
+$Z'$ refines $Z$, $S' \subseteq S$, and every $\mathcal{B}$-wide
+refinement of $Z'$ in $V$ is $\mathcal{A}$-wide.
+
+\emph{Raising $\fraka$ to $\aleph_2$.}
+The poset $\mathbb{Q}$ satisfies the $\aleph_2$-p.i.c., so the
+countable-support iteration of length $\omega_2$ over $\CH$ is proper and
+$\aleph_2$-cc (preserving $\omega_1$ and $\omega_2$). For any uncountable
+almost disjoint family $\mathcal{A}$, the condition
+$([\omega]^{<\omega} \setminus \{\emptyset\}, [\omega]^{<\omega},
+\mathcal{A})$ belongs to $\mathbb{Q}$, and the generic real $X_G =
+\bigcup\{o : (Z, S, \mathcal{A}) \in G\}$ is infinite and almost disjoint
+from every $a \in \mathcal{A}$ (given $(Z', S', \mathcal{B})$ below it,
+restrict $Z'$ and $S'$ above the stem to $\omega \setminus a$ using
+$(\mathcal{B} \cup \mathcal{A})$-wideness). By $\aleph_2$-cc, every
+$\aleph_1$-sized almost disjoint family in the extension appears at some
+stage $\alpha < \omega_2$ and is killed at a later stage, giving
+$\fraka \ge \aleph_2$.
+
+\emph{Preserving a ground-model $P$-point $U$.}
+By the Blass--Shelah preservation theorem for countable-support proper
+iterations, to keep a ground-model $P$-point $U$ generating an ultrafilter
+of base size $\aleph_1$ in the extension (forcing $\fraku = \aleph_1 <
+\aleph_2 = \fraka$), it suffices to show that for any jointly total
+dense-open properties $A_i, B_i$ ($i \in \omega$), every condition has an
+extension forcing either $\{i : A_i\}$ or $\{i : B_i\}$ to contain a
+member of $U$.
+\begin{itemize}
+  \item \emph{Pure decision:} For fixed $i$, skeleton fusion yields
+    $(Z_1, S_1, \mathcal{E})$ with unchanged stem $o$ deciding $A_i$ or
+    $B_i$ on every proper extension $s \in S_1 \setminus \{o\}$; by
+    wideness splitting, one side remains $\mathcal{E}$-wide.
+  \item \emph{Readiness:} Call $(p, \mathcal{A})$ \emph{$A$-ready} at $s$
+    if $\mathrm{Far}(s) = \{i : A_i \text{ holds on all sufficiently high
+    extensions of } s\} \in U$. If $A$-readiness is not dense, then
+    $B$-readiness is dense below an extension; skeleton fusion yields
+    $(q, \mathcal{E})$ ready at every $s \in q.S$.
+  \item \emph{Modulo-$4$ pruning:} Because $U$ is a $P$-point, pick a
+    pseudo-intersection $X \in U$ of $\{\mathrm{Far}(s) : s \in q.S\}$.
+    Fix a wideness test sequence $(T_l)$ for $(q.Z, \mathcal{E})$ and
+    choose $n_0 < n_1 < \cdots$ so each interval $[n_j, n_{j+1})$ contains
+    monochromatic windows for $q.Z \upharpoonright T_l$ ($l \le j$) for
+    $j$-colourings, exceeds the $\mathrm{Far}$-threshold for all
+    $s \subseteq [0, n_j)$ and $i \in X \cap [n_{j+1}, \infty)$, and
+    exceeds the extension threshold for all $s \subseteq [0, n_j)$ and
+    $i < n_j$ in $\mathrm{Far}(s)$. Pick $c \in \{0, 1, 2, 3\}$ with
+    $R_c = \bigcup_w [n_{4w+c}, n_{4w+c+1}) \in U$, and prune $q.Z$ and
+    new elements of $q.S$ to lie strictly inside the opposite intervals
+    $[n_{4w+c+2}, n_{4w+c+3})$ ($w \ge w_0$). The pruned condition remains
+    $\mathcal{E}$-wide (via the windows) and forces $A_i$ for every
+    $i \in X \cap R_c \cap [n_{4w_0+c+4}, \infty)$ (any step crossing
+    $n_{4w+c+3}$ jumps directly to at least $n_{4w+c+6}$).
+\end{itemize}
 \end{proof}
 
 A subset $L \subseteq \R$ is \emph{$\cont$-Luzin} if $|L| = \cont$ and $L$
 meets every meagre set in a set of size strictly less than $\cont$. Note
-that $\CH$ rules out $\covM = \aleph_1 < \cont$, whereas a finite-support
-Hechler iteration at a singular strong limit cardinal $\kappa$ of
-cofinality $\omega_1$ produces $\frakd = \covM = \aleph_1 < \cont$ together
-with a $\cont$-Luzin set (each stage adds a fresh binary real; every
-nowhere dense tree misses a tail of these reals, and a countable union of
-bounded parts has size $< \kappa$; transfer to $\R$ via dense $G_\delta$
-copies of $\omega^\omega$).
+that $\CH$ rules out $\covM = \aleph_1 < \cont$, whereas the opposite
+holds at singular continuum.
+
+\begin{proposition}[A $\cont$-Luzin set with $\covM = \aleph_1 < \cont$]
+\label{prop:c-luzin}
+Relative to $\ZFC$ (with no large cardinals), it is consistent that
+$\frakd = \covM = \aleph_1 < \cont$ and there exists a $\cont$-Luzin
+subset of $\R$.
+\end{proposition}
+
+\begin{proof}
+Over a countable transitive model $M \models V = L$, pick a strong limit
+cardinal $\kappa > \aleph_2$ of cofinality $\omega_1$ (e.g.\
+$\beth_{\omega_1}$), so $\kappa^{\aleph_0} = \kappa$, and fix a cofinal
+subset $D \subseteq \kappa$ of order type $\omega_1$. Force with the
+finite-support iteration $\mathbb{P}_\kappa$ of Hechler forcing of length
+$\kappa$. Because $\mathbb{P}_\kappa$ is ccc, cardinals and cofinalities
+are preserved, and nice-name counting gives $\cont = \kappa^{\aleph_0} =
+\kappa > \aleph_1$. By ccc and $\cf(\kappa) > \omega$, every real and
+every nowhere-dense tree $T \subseteq 2^{<\omega}$ in $M[G]$ appears in
+some intermediate extension $M[G_\beta]$ ($\beta < \kappa$). The generic
+dominating reals added at stages in $D$ form a dominating family of size
+$\aleph_1$, so $\frakd = \aleph_1$ and hence $\covM = \aleph_1$. At each
+stage $\beta < \kappa$, Hechler forcing adds a Cohen real $c_\beta \in
+2^\omega \cap M[G_{\beta+1}]$ avoiding $[T]$ for every nowhere-dense tree
+$T \in M[G_\beta]$. Put $L = \{c_\beta : \beta < \kappa\} \subseteq
+2^\omega$. Then $|L| = \kappa = \cont$, every nowhere-dense set in
+$2^\omega$ appears at some $\beta < \kappa$ and meets $L$ only in
+$\{c_\alpha : \alpha < \beta\}$ (of size $< \kappa$), and every meagre set
+is a countable union of nowhere-dense sets, hence meets $L$ in size
+$< \kappa$ (since $\cf(\kappa) = \omega_1 > \omega$). Transferring via
+dense $G_\delta$ copies of $\omega^\omega$ in $2^\omega$ and $\R$ gives
+a $\cont$-Luzin subset of $\R$.
+\end{proof}
 
 \section{Todor\v{c}evi\'c's Statement (T): Pointed CCC Spaces}
 \label{sec:app-statement-t}
@@ -259,13 +780,57 @@ is cosmic).
 
 \begin{proof}
 Following Todor\v{c}evi\'c \cite{todorcevic-1989-partition} (Theorem~3.5),
-let $c : [\omega_1]^2 \to \omega$ be a strong colouring at $\frakb = \aleph_1$
-and extend it with diagonal value $0$. Take the rows of this colouring as
-points of the space. Matching finite tests ensures mutual incidence for
-every neighbourhood assignment indexed by $\omega_1$. If the space had a
-countable network $\mathcal{N}$, then by the pigeonhole principle
-uncountably many rows would share a single network member $N \in \mathcal{N}$
-contained in their diagonal neighbourhoods; matching against the spare
-colour $1$ produces a contradiction. (The consistency of the universal
-implication remains open.)
+let $\Gamma = \frakb = \aleph_1$ and fix an unbounded $<^*$-increasing
+sequence $(f_\alpha)_{\alpha < \Gamma}$ in $\omega^\omega$. For $\alpha,
+\beta < \Gamma$, let $\mathrm{osc}(f_\alpha, f_\beta)$ count the number
+of sign changes of $f_\alpha - f_\beta$. By Todor\v{c}evi\'c's oscillation
+matrix lemma, for every cofinal $s \subseteq \Gamma$ and escaping
+injective tuples $x : s \to \Gamma^m$, there is a matrix $h : m^2 \to
+\omega$ such that for every $k \in \omega$ there exist $a, b \in s$ with
+$x_a(i) < x_b(j)$ and $\mathrm{osc}(f_{x_a(i)}, f_{x_b(j)}) = h(i, j) +
+k$.
+
+Let $\mathrm{block}(k) = \mathrm{unpair}_1(\mathrm{unpair}_2(k))$ (which
+is constant on intervals $[b^2, b^2 + L]$ for $b = \langle m, L + 1
+\rangle$), and fix a surjection $e : \omega \twoheadrightarrow \bigsqcup_n
+[(\omega^n)^2 \times \omega]^{<\omega}$ enumerating finite lookup tables.
+Define a symmetric colouring $\mathrm{color}(\alpha, \beta) =
+\mathrm{lookup}(e(\mathrm{block}(\mathrm{osc}(f_{\min}, f_{\max}))),
+\min, \max)$ (defaulting to $0$), and for each $d \in \omega$ put
+$\mathrm{shade}_d(\alpha, \beta) = d$ if $\alpha = \beta$ and
+$\mathrm{color}(\alpha, \beta)$ otherwise. Stabilizing prefixes of
+length $n$ yields the \emph{matching principle}: for every cofinal
+$s \subseteq \Gamma$, finite array $x : \Gamma \to \Gamma^I$, and $d \in
+\omega$, there exist distinct $a, b \in s$ such that
+\[
+  \mathrm{shade}_d(x_a(i), x_b(j)) = \mathrm{shade}_d(x_a(i), x_a(j)) =
+  \mathrm{shade}_d(x_b(i), x_b(j))
+  \qquad \text{for all } i, j \in I.
+\]
+
+Now define $X_d = \{\mathrm{row}_d(\alpha) : \alpha < \Gamma\} \subseteq
+\omega^\Gamma$, where $\mathrm{row}_d(\alpha)(\beta) =
+\mathrm{shade}_d(\alpha, \beta)$, with the pointwise topology.
+\begin{itemize}
+  \item \emph{Mutual incidence (in every finite/countable power $X_d^I$):}
+    Given an $\omega_1$-indexed neighbourhood assignment $(x_\alpha,
+    U_\alpha)_{\alpha < \Gamma}$, thin to a cofinal $s \subseteq \Gamma$
+    on which the finite active coordinate set $R \subseteq I$ and the
+    size $n$ of the finite constraining column set $G_\alpha \subseteq
+    \Gamma$ are constant. Combining row indices and column indices into
+    arrays $y_\alpha : R \sqcup \{0, \dots, n - 1\} \to \Gamma$ and
+    applying the matching principle yields distinct $a, b \in s$ with
+    $x_a \in U_b$ and $x_b \in U_a$.
+  \item \emph{Non-cosmicity of $X_0$:} Suppose $\mathcal{N}$ were a
+    countable network for $X_0$. For each $\alpha < \Gamma$, choose
+    $V_\alpha \in \mathcal{N}$ with $\mathrm{row}_0(\alpha) \in V_\alpha
+    \subseteq \{x \in X_0 : x(\alpha) = 0\}$. By pigeonhole, some
+    $V \in \mathcal{N}$ equals $V_\alpha$ on a cofinal $s \subseteq
+    \Gamma$. Applying the matching principle with $d = 1$ (on the identity
+    map $a \mapsto a$) yields distinct $a, b \in s$ with
+    $\mathrm{color}(a, b) = 1$, so $\mathrm{row}_0(a)(b) = 1$,
+    contradicting $\mathrm{row}_0(a) \in V = V_b \subseteq \{x : x(b) =
+    0\}$.
+\end{itemize}
+(The consistency of the universal implication remains open.)
 \end{proof}

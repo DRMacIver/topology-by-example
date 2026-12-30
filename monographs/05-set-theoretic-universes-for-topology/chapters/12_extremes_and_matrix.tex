@@ -90,13 +90,15 @@ automatically implies \law{T} via the cardinality bound on compact Hausdorff
 spaces failing sequential compactness (in particular, when \law{D} holds,
 $2^{\omega_1}$ has cardinality $2^{\aleph_1} > \cont$ and cannot refute
 \law{T}). To obtain \law{K} without Martin's axiom and without large
-cardinals, we interleave two additional families of proper,
+cardinals, we interleave three additional families of proper,
 $\aleph_2$-p.i.c.\ iterands into each countable-support iteration alongside
 the real-adding posets and Jensen's simultaneous Souslin-tree destroyer $R$:
-(a) \emph{free-sequence and compact-point stages}, enforcing the local
-convergence principle that guarantees countably tight compacta are
-sequential and eliminating non-first-countable obstructions; and
-(b) \emph{thin-set stages}, eliminating uncountable $S$-like configurations
+(a) \emph{point-family stages} (Module~A of \cref{sec:ch-gch-complete}),
+(b) \emph{two-stage far-relation stages} (Module~B of
+\cref{sec:ch-gch-complete}), forcing the local convergence principles that
+guarantee countably tight compacta are sequential and eliminating
+non-first-countable obstructions; and
+(c) \emph{thin-set stages}, eliminating uncountable $S$-like configurations
 in hereditarily separable compact Hausdorff spaces. Together with
 $\frakb > \aleph_1$, these yield \law{K}. Every one of these four models
 also avoids uncountable $Q$-sets and destroys all Souslin trees, giving
@@ -258,14 +260,25 @@ Recall that \law{M} $\land$ \law{O} is necessary for \law{L}
 (\cref{prop:selection-and-tv-clauses}(4)), while marked-tree models refute
 $\law{L} \Rightarrow \law{Hp}$ (\cref{ch:twenty-seven-frontier}). For the
 converse failure $\law{M} \land \law{O} \land \law{Hp} \land \neg\law{L}$,
-take random extensions of the restricted-$\MA$ ground models described in
-Cell~9 plain~\textsf{S} and power~\textsf{S} (\cref{sec:fourteen-cells}):
-they satisfy $\frakb = \fraks = \covM = \aleph_1 < \frakd = \nonM = \aleph_2$
-and Souslin's hypothesis (giving \law{M} and \law{O}). Adding random reals
-preserves a ground-model compact $L$-space (refuting \law{L}) while the
-unpredictability principle ensuring \law{Hp} holds. Over the exact same
-thirteen-law profiles, changing the ground model yields random extensions in
-which $\law{M}, \law{O}, \law{Hp}$, and $\law{L}$ all hold simultaneously.
+start over a common ground $M$ with a fixed $<^*$-increasing unbounded
+family $B$ of length $\omega_1$ and run the restricted-$\MA$ finite-support
+ccc iteration of length $\omega_2$ keeping $B$ unbounded (Cell~9
+plain~\textsf{S} and power~\textsf{S} in \cref{sec:fourteen-cells}). Now
+add $\lambda$ random reals ($\lambda = \aleph_2$ for plain~\textsf{S}, or
+$\lambda = \sup_{\alpha<\omega_1} \lambda_\alpha$ with
+$\lambda^{\aleph_0} = \lambda < 2^{\aleph_1}$ for power~\textsf{S}). In the
+extension, $\frakb = \fraks = \covM = \aleph_1 < \frakd = \nonM = \aleph_2$
+and Souslin's hypothesis holds (by Laver's theorem that $\Random(\lambda)$
+over restricted-$\MA$ adds no Souslin tree), establishing \law{M} and
+\law{O}. Moreover, the measure-algebra extension preserves the
+unpredictability principle ensuring \law{Hp} while preserving a
+ground-model nonseparable perfectly normal compact Hausdorff space
+(refuting \law{L}). Over the exact same thirteen-law profiles, changing the
+ground model to one that eliminates the compact $L$-space (via thin-set
+and free-sequence stages before adding random reals) yields random
+extensions in which $\law{M}$, $\law{O}$, $\law{Hp}$, and $\law{L}$ all
+hold simultaneously. Hence \law{L} is not a Boolean function of the
+thirteen exact laws together with \law{Hp}.
 \end{proof}
 
 \subsection{Why Fixing $\MA(\aleph_1)$ Still Leaves Finer Laws Open}
@@ -301,6 +314,58 @@ remain independent:
     models of $\MA(\aleph_1)$ admitting a nontrivial autohomeomorphism.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+Recall that $\MA(\aleph_1) + \neg\CH$ forces $\frakp = \frakt = \fraks =
+\frakb = \frakd = \covM = \nonM = \cont$, $\SH$, and an uncountable
+$Q$-set, settling all thirteen exact laws uniformly. We verify both truth
+values for each of the five finer laws across models of $\MA(\aleph_1)$:
+\begin{enumerate}
+  \item \emph{\law{T}:} In the Solovay--Tennenbaum model
+    (\cref{thm:st-ma}), $\MA(\aleph_1)$ holds with $\cont = \aleph_2$;
+    since $\frakt = \cont = \aleph_2$, every compact Hausdorff space of
+    cardinality at most $\cont$ is sequentially compact (if $X$ had a
+    sequence without convergent subsequence, a recursive $\omega_1$-branching
+    splitting construction along $\frakt = \aleph_2$ yields a copy of
+    $\beta\N$ or $2^{\aleph_2}$, of cardinality $2^{\aleph_2} > \cont$).
+    Conversely, over $M \models \GCH$, a finite-support ccc iteration of
+    length $\aleph_{\omega+1}$ forcing $\MA(\aleph_1)$ together with
+    $\aleph_\omega \le \cont$ retains a splitting family of size
+    $\aleph_2 < \cont$; the Cantor cube $2^{\omega_2}$ then has
+    cardinality $2^{\aleph_2} = \cont$ (for $\cont = 2^{\aleph_2} =
+    \aleph_{\omega+1}$) yet fails to be sequentially compact (by the
+    splitting-family correspondence of \cref{sec:intro-puzzles}), refuting
+    \law{T}.
+  \item \emph{\law{A}:} Holds under $\PFA$ (consistent from a supercompact
+    cardinal, \cref{thm:pfa-consistency}) and also without large cardinals
+    by interleaving the proper point-family and far-relation stages of
+    \cref{ch:twenty-seven-frontier}. Fails in the finite-support ccc
+    iteration forcing $\MA(\aleph_1)$ while preserving a Dow-type filling
+    system (\cref{sec:specialized-27}), which produces a countably tight
+    nonsequential compact Hausdorff space.
+  \item \emph{\law{J}:} Holds under $\OCA + \MA(\aleph_1)$ (consistent
+    purely in $\ZFC$ by \cref{thm:oca-zfc}), because $\OCA$ rules out
+    non-countably-tight separable completely normal compacta. Fails under
+    $\MA(\aleph_1) + \NSV$ (\cref{sec:fs-ccc}), where the $\NSV$ tower
+    compactification of $\N$ is separable, completely normal, and of
+    uncountable tightness \cite{nyikos-soukup-velickovic-1995}.
+  \item \emph{\law{V}:} Whenever $\MA(\aleph_1)$ and \law{A} hold together
+    (e.g.\ under $\PFA$), every separable sequentially compact Hausdorff
+    compactum is countably tight (or has size $\le \cont^{\aleph_0} = \cont$
+    by sequential closure from a countable dense set, provided tightness is
+    countable); indeed, \law{V} holds in the $\OCA + \MA(\aleph_1)$ and
+    $\PFA$ regimes. Conversely, $\MA(\aleph_1)$ models with $\cont =
+    \aleph_2$ and a Fedorchuk-type or $\NSV$-type splitting compactum
+    produce separable sequentially compact compacta of cardinality
+    $> \cont$, refuting \law{V}.
+  \item \emph{\law{Tr}:} Holds in the pure-$\ZFC$ model of
+    $\OCA + \MA(\aleph_1)$ (\cref{thm:oca-zfc}). Fails in models of
+    $\MA(\aleph_1)$ obtained by interleaving finite-support ccc stages that
+    preserve a coherent family of nontrivial almost-permutations of
+    $\omega$, yielding a nontrivial autohomeomorphism of $\beta\N\setminus\N$
+    alongside $\MA(\aleph_1)$. \qedhere
+\end{enumerate}
+\end{proof}
 
 (Note also that fixing the entire Cicho\'n's diagram leaves \law{O}, \law{E},
 \law{L}, \law{N}, \law{K}, \law{A}, \law{B}, \law{Hp}, \law{F}, and \law{Tr}

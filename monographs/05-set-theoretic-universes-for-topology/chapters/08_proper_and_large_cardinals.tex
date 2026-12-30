@@ -233,41 +233,182 @@ for every $\alpha < \delta$, then $\mathbb{P}_\delta$ is proper in $M$ (and
 in particular preserves $\omega_1$).
 \end{theorem}
 
-\begin{proof}[Proof outline]
-One proves the stronger inductive statement: for every $\alpha \le \delta$,
-every $\beta < \alpha$, every sufficiently large regular $\theta$, every
-countable $N \prec H(\theta)^M$ containing the iteration and $\beta, \alpha$,
-every $(N, \mathbb{P}_\beta)$-generic condition $q \in \mathbb{P}_\beta$,
-and every $\mathbb{P}_\beta$-name $\dot{p}$ forced by $q$ to lie in
-$(\mathbb{P}_\alpha / \dot{G}_\beta) \cap N[\dot{G}_\beta]$, there exists an
-$(N, \mathbb{P}_\alpha)$-generic condition $q' \in \mathbb{P}_\alpha$ with
-$q' \restriction \beta = q$ and $q' \forces \dot{p} \in \dot{G}_\alpha$.
+\begin{proof}
+We prove the following stronger statement $\Phi(\alpha)$ by transfinite
+induction on $\alpha \le \delta$:
 
-At successor stages $\alpha = \gamma + 1$, apply the inductive hypothesis to
-$\gamma$ to obtain $q_0 \in \mathbb{P}_\gamma$, and then apply properness of
-$\dot{\mathbb{Q}}_\gamma$ inside $M[G_\gamma]$ over the countable elementary
-submodel $N[G_\gamma] \prec H(\theta)^{M[G_\gamma]}$ (using that
-$(N, \mathbb{P}_\gamma)$-genericity ensures $N[G_\gamma]$ is elementary with
-$N[G_\gamma] \cap \omega_1^M = N \cap \omega_1^M$) to obtain a name
-$\dot{r} \in \dot{\mathbb{Q}}_\gamma$ that is
-$(N[\dot{G}_\gamma], \dot{\mathbb{Q}}_\gamma)$-generic below $\dot{p}(\gamma)$;
-then $q' = q_0^\frown \dot{r}$ works.
+\medskip
+\noindent\emph{Claim $\Phi(\alpha)$:} For every ordinal $\beta < \alpha$,
+every regular uncountable cardinal $\theta \in M$ with $\pow{\mathbb{P}_\delta}^M
+\in H(\theta)^M$, every countable elementary submodel $N \prec H(\theta)^M$
+in $M$ containing the iteration sequence and $\alpha, \beta$, every
+$(N, \mathbb{P}_\beta)$-generic condition $q \in \mathbb{P}_\beta$, and
+every $\mathbb{P}_\beta$-name $\dot{p}$ such that $q$ forces
+``$\dot{p} \in \mathbb{P}_\alpha \cap \check{N}$ and $\dot{p} \restriction
+\check{\beta} \in \dot{G}_\beta$'', there exists an
+$(N, \mathbb{P}_\alpha)$-generic condition $q' \in \mathbb{P}_\alpha$ such
+that $q' \restriction \beta = q$ and $q' \forces \dot{p} \in \dot{G}_\alpha$.
 
-At limit stages $\alpha$, if $\cf(\alpha) = \omega$ fix a cofinal sequence
-$\beta = \alpha_0 < \alpha_1 < \cdots$ in $N \cap \alpha$; if
-$\cf(\alpha) > \omega$, fix a cofinal sequence $(\alpha_n)_{n<\omega}$ in the
-countable ordinal $\sup(N \cap \alpha)$. Enumerate all $\mathbb{P}_\alpha$-names
-in $N$ for dense subsets of $\mathbb{P}_\alpha$ (or for ordinals) as
-$(\dot{D}_n)_{n<\omega}$. By induction on $n$, build conditions
+\medskip
+\noindent (Notice that taking $\beta = 0$, $q = \mathbf{1}_{\mathbb{P}_0}$,
+and $\dot{p} = \check{p}$ for $p \in \mathbb{P}_\delta \cap N$ immediately
+recovers properness of $\mathbb{P}_\delta$.)
+
+We first record the standard lifting lemma for countable elementary submodels:
+if $q_0 \in \mathbb{P}_\gamma$ is $(N, \mathbb{P}_\gamma)$-generic and
+$G_\gamma$ is $\mathbb{P}_\gamma$-generic over $M$ with $q_0 \in G_\gamma$,
+then
+\[
+  N[G_\gamma] = \{\tau^{G_\gamma} : \tau \in N \cap M^{\mathbb{P}_\gamma}\}
+\]
+is a countable elementary submodel of $H(\theta)^{M[G_\gamma]}$ satisfying
+$N[G_\gamma] \cap M = N$ (and in particular $N[G_\gamma] \cap \omega_1^M =
+N \cap \omega_1^M$). Indeed, countability holds because $N$ is countable;
+for the Tarski--Vaught test, if $M[G_\gamma] \models \exists x\,
+\varphi(x, \vec{\tau}^{G_\gamma})$ with $\vec{\tau} \in N$, then by the
+Maximum Principle inside $H(\theta)^M$ (which holds in $N$ by elementarity),
+the set $D = \{r \in \mathbb{P}_\gamma : r \forces \neg\exists x\,\varphi \text{
+or } \exists \sigma \in M^{\mathbb{P}_\gamma},\; r \forces \varphi(\sigma,
+\vec{\tau})\}$ belongs to $N$ and is dense; $(N, \mathbb{P}_\gamma)$-genericity
+yields $r \in G_\gamma \cap D \cap N$, which by elementarity supplies a
+witness $\sigma \in N \cap M^{\mathbb{P}_\gamma}$ with $M[G_\gamma] \models
+\varphi(\sigma^{G_\gamma}, \vec{\tau}^{G_\gamma})$. To see
+$N[G_\gamma] \cap M = N$, if $\tau \in N$ and $\tau^{G_\gamma} = a \in M$,
+the dense set $\{r \in \mathbb{P}_\gamma : r \forces \tau \notin \check{M}
+\text{ or } \exists x \in M,\; r \forces \tau = \check{x}\}$ belongs to $N$
+and meets $G_\gamma \cap N$, placing $a \in N$ by elementarity.
+
+\medskip
+\noindent\textbf{Successor case $\alpha = \gamma + 1$.}
+If $\beta < \gamma$, first apply $\Phi(\gamma)$ to $(\beta, q, \dot{p}
+\restriction \check{\gamma})$ to obtain an $(N, \mathbb{P}_\gamma)$-generic
+condition $q_0 \in \mathbb{P}_\gamma$ with $q_0 \restriction \beta = q$ and
+$q_0 \forces \dot{p} \restriction \check{\gamma} \in \dot{G}_\gamma$; if
+$\beta = \gamma$, set $q_0 = q$. Let $G_\gamma$ be any
+$\mathbb{P}_\gamma$-generic filter over $M$ with $q_0 \in G_\gamma$. By the
+lifting lemma, $N[G_\gamma] \prec H(\theta)^{M[G_\gamma]}$ is countable and
+contains $\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ and $\dot{p}(\gamma)^{G_\gamma}$.
+Since $\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ is forced to be proper, inside
+$M[G_\gamma]$ there exists an
+$(N[G_\gamma], \dot{\mathbb{Q}}_\gamma^{G_\gamma})$-generic condition
+$r \le \dot{p}(\gamma)^{G_\gamma}$. By the Maximum Principle
+(\cref{thm:forcing-fundamental}(3)), pick a $\mathbb{P}_\gamma$-name
+$\dot{r}$ in $M$ such that $q_0$ forces ``$\dot{r}$ is
+$(N[\dot{G}_\gamma], \dot{\mathbb{Q}}_\gamma)$-generic and $\dot{r} \le
+\dot{p}(\gamma)$''. Set $q' = q_0^\frown \dot{r} \in \mathbb{P}_{\gamma+1}$.
+
+Clearly $q' \restriction \beta = q_0 \restriction \beta = q$, and since
+$q_0 \forces \dot{p} \restriction \check{\gamma} \in \dot{G}_\gamma$ and
+$q_0 \forces \dot{r} \le \dot{p}(\gamma)$, we have $q' \forces \dot{p} \in
+\dot{G}_{\gamma+1}$. To verify that $q'$ is $(N, \mathbb{P}_{\gamma+1})$-generic,
+let $D \in N$ be dense in $\mathbb{P}_{\gamma+1}$ and let $w = w_0^\frown
+\dot{w}_1 \le q'$. Take a $\mathbb{P}_\gamma$-generic filter $G_\gamma$
+over $M$ containing $w_0$ (hence containing $q_0$). Inside $M[G_\gamma]$,
+define
+\[
+  D' = \bigl\{t \in \dot{\mathbb{Q}}_\gamma^{G_\gamma} :
+    \exists u \in G_\gamma,\; u^\frown \check{t} \in D\bigr\}
+\]
+(more precisely, using names $\dot{t} \in \dot{\mathbb{Q}}_\gamma$ with
+$u^\frown \dot{t} \in D$ and $\dot{t}^{G_\gamma} = t$). Since $D, G_\gamma
+\in N[G_\gamma]$, we have $D' \in N[G_\gamma]$ (by elementarity of
+$N[G_\gamma]$ in $H(\theta)^{M[G_\gamma]}$), and $D'$ is dense in
+$\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ (given any $t_0 \in
+\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ with name $\dot{t}_0$, the set
+$\{u \in \mathbb{P}_\gamma : \exists u' \le u\,\exists \dot{t},\;
+u'^\frown \dot{t} \in D \land u'^\frown \dot{t} \le u^\frown \dot{t}_0\}$
+is dense in $\mathbb{P}_\gamma$, hence meets $G_\gamma$). Since
+$\dot{w}_1^{G_\gamma} \le \dot{r}^{G_\gamma}$ and $\dot{r}^{G_\gamma}$ is
+$(N[G_\gamma], \dot{\mathbb{Q}}_\gamma^{G_\gamma})$-generic, there exist
+$t \in D' \cap N[G_\gamma]$ and $t' \in \dot{\mathbb{Q}}_\gamma^{G_\gamma}$
+with $t' \le \dot{w}_1^{G_\gamma}, t$. Unpacking $t \in D' \cap N[G_\gamma]$
+inside $N[G_\gamma]$ yields $u^\frown \dot{s} \in D \cap N$ with $u \in
+G_\gamma$ and $\dot{s}^{G_\gamma} = t$. Choosing a condition $v_0 \in
+G_\gamma$ extending both $w_0$ and $u$ and forcing a name $\dot{t}'$ to
+extend both $\dot{w}_1$ and $\dot{s}$, the condition $v_0^\frown \dot{t}'$
+extends both $w$ and $u^\frown \dot{s} \in D \cap N$. Thus $D \cap N$ is
+predense below $q'$.
+
+\medskip
+\noindent\textbf{Limit case $\alpha$.}
+Set $\alpha^* = \sup(N \cap \alpha) \le \alpha$. Because $N$ is countable in
+$M$, choose in $M$ a strictly increasing sequence
+\[
+  \beta = \alpha_0 < \alpha_1 < \alpha_2 < \cdots
+\]
+of ordinals in $N \cap \alpha$ that is cofinal in $\alpha^*$ (this handles
+both $\cf(\alpha) = \omega$ and $\cf(\alpha) > \omega$ uniformly).
+Enumerate in $M$ all dense open subsets of $\mathbb{P}_\alpha$ belonging to
+$N$ as $(D_n)_{n < \omega}$.
+
+By recursion on $n < \omega$ inside $M$, construct conditions
 $q_n \in \mathbb{P}_{\alpha_n}$ and $\mathbb{P}_{\alpha_n}$-names $\dot{p}_n$
-such that $q_n$ is $(N, \mathbb{P}_{\alpha_n})$-generic,
-$q_{n+1} \restriction \alpha_n = q_n$, and $q_n$ forces $\dot{p}_n \in
-(\mathbb{P}_\alpha / \dot{G}_{\alpha_n}) \cap N[\dot{G}_{\alpha_n}]$ to extend
-$\dot{p}_{n-1}$ and decide a member of $\dot{D}_n \cap N$. Take the union
-$q' = \bigcup_{n<\omega} q_n$. Because the supports $\dom(q_n) \subseteq
-N \cap \alpha$ form a countable union of countable sets, $\dom(q')$ is
-countable in $M$, so $q' \in \mathbb{P}_\alpha$, and by construction $q'$ is
-$(N, \mathbb{P}_\alpha)$-generic with $q' \restriction \beta = q$.
+such that:
+\begin{enumerate}
+  \item $q_0 = q$, $\dot{p}_0 = \dot{p}$, and $q_{n+1} \restriction \alpha_n
+    = q_n$ for all $n < \omega$;
+  \item $q_n$ is $(N, \mathbb{P}_{\alpha_n})$-generic;
+  \item $q_n$ forces ``$\dot{p}_n \in \mathbb{P}_\alpha \cap \check{N}$ and
+    $\dot{p}_n \restriction \check{\alpha}_n \in \dot{G}_{\alpha_n}$'';
+  \item for every $n < \omega$, $q_n$ forces ``$\dot{p}_{n+1} \in
+    \check{D}_n$ and $\dot{p}_{n+1} \le \dot{p}_n$''.
+\end{enumerate}
+To carry out step $n \to n + 1$, let $G_{\alpha_n}$ be any
+$\mathbb{P}_{\alpha_n}$-generic filter over $M$ with $q_n \in G_{\alpha_n}$,
+and put $p_n = \dot{p}_n^{G_{\alpha_n}} \in \mathbb{P}_\alpha \cap N$.
+Because $p_n \restriction \alpha_n \in G_{\alpha_n}$ and $D_n \in N$ is
+dense open in $\mathbb{P}_\alpha$, define inside $N$:
+\[
+  E = \bigl\{u \in \mathbb{P}_{\alpha_n} : u \perp (p_n \restriction
+    \alpha_n) \text{ or } \exists v \in D_n,\;
+    v \le p_n \land v \restriction \alpha_n = u\bigr\}.
+\]
+The set $E$ belongs to $N$ and is dense in $\mathbb{P}_{\alpha_n}$: given
+any $u \in \mathbb{P}_{\alpha_n}$ compatible with $p_n \restriction
+\alpha_n$, pick $u_0 \le u, p_n \restriction \alpha_n$; then
+$u_0 \cup (p_n \setminus \alpha_n)$ is a condition in $\mathbb{P}_\alpha$
+extending $p_n$, so density of $D_n$ yields $v \in D_n$ extending it, and
+$v \restriction \alpha_n \le u$ belongs to $E$. Because $q_n$ is
+$(N, \mathbb{P}_{\alpha_n})$-generic, $G_{\alpha_n}$ meets $E \cap N$ at
+some $u$ (necessarily compatible with $p_n \restriction \alpha_n \in
+G_{\alpha_n}$). By elementarity of $N$, there exists $v \in D_n \cap N$
+such that $v \le p_n$ and $v \restriction \alpha_n = u \in G_{\alpha_n}$.
+By the Maximum Principle in $M$, choose a $\mathbb{P}_{\alpha_n}$-name
+$\dot{p}_{n+1}$ such that $q_n$ forces ``$\dot{p}_{n+1} \in \check{D}_n
+\cap \check{N}$, $\dot{p}_{n+1} \le \dot{p}_n$, and $\dot{p}_{n+1}
+\restriction \check{\alpha}_n \in \dot{G}_{\alpha_n}$''. Finally, apply
+the inductive hypothesis $\Phi(\alpha_{n+1})$ to $(\alpha_n, q_n,
+\dot{p}_{n+1} \restriction \check{\alpha}_{n+1})$ to obtain an
+$(N, \mathbb{P}_{\alpha_{n+1}})$-generic condition $q_{n+1} \in
+\mathbb{P}_{\alpha_{n+1}}$ with $q_{n+1} \restriction \alpha_n = q_n$ and
+$q_{n+1} \forces \dot{p}_{n+1} \restriction \check{\alpha}_{n+1} \in
+\dot{G}_{\alpha_{n+1}}$.
+
+Define $q' = \bigcup_{n < \omega} q_n$ on $\alpha^*$ (and empty on
+$\alpha \setminus \alpha^*$). Because each $q_n$ has countable support
+contained in $\alpha_n < \alpha^*$ and $q_{n+1} \restriction \alpha_n = q_n$,
+the support of $q'$ is $\bigcup_{n < \omega} \dom(q_n)$, a countable union
+of countable sets in $M$, hence countable in $M$. Therefore
+$q' \in \mathbb{P}_\alpha$, $q' \restriction \alpha_n = q_n$ for every
+$n < \omega$, and in particular $q' \restriction \beta = q_0 = q$.
+
+We verify that $q'$ forces $\dot{p}_n \in \dot{G}_\alpha$ for every $n < \omega$
+(which simultaneously gives $q' \forces \dot{p} \in \dot{G}_\alpha$ at
+$n = 0$ and $(N, \mathbb{P}_\alpha)$-genericity since $\dot{p}_{n+1}$ is
+forced into $\check{D}_n \cap \check{N}$). For every $k \ge n$, since
+$q' \restriction \alpha_k = q_k$ forces both $\dot{p}_k \restriction
+\check{\alpha}_k \in \dot{G}_{\alpha_k}$ and $\dot{p}_k \le \dot{p}_n$,
+upward closure of $\dot{G}_{\alpha_k}$ gives $q' \restriction \alpha_k
+\forces \dot{p}_n \restriction \check{\alpha}_k \in \dot{G}_{\alpha_k}$.
+In any $\mathbb{P}_\alpha$-generic filter $G_\alpha$ containing $q'$,
+write $p_n = \dot{p}_n^{G_\alpha} \in \mathbb{P}_\alpha \cap N$; then
+$\dom(p_n) \subseteq N \cap \alpha \subseteq \alpha^* = \bigcup_k \alpha_k$,
+and $p_n \restriction \alpha_k \in G_{\alpha_k}$ for every $k \ge n$.
+Because $q' \restriction \alpha_k$ forces $q'(\xi) \le p_n(\xi)$ for every
+$\xi \in \dom(p_n) \cap \alpha_k$ (and $\dom(p_n) \subseteq \bigcup_k
+\alpha_k$), $q'$ forces $\dot{p}_n \in \dot{G}_\alpha$.
+Thus every dense open $D_n \in N$ meets $G_\alpha \cap N$ whenever
+$q' \in G_\alpha$, so $D_n \cap N$ is predense below $q'$.
 \end{proof}
 
 To preserve $\aleph_2$ and keep $\cont = \aleph_2$ at length $\omega_2$, we
@@ -286,16 +427,119 @@ be a countable-support iteration in $M$.
   \item \textbf{Shelah's $\aleph_2$-p.i.c.:} Assume $M \models \CH$ and
     $\delta \le \omega_2^M$. If every iterand $\dot{\mathbb{Q}}_\alpha$ is
     forced to satisfy the $\aleph_2$-properness isomorphism condition (for
-    two countable $N_0, N_1 \prec H(\theta)$ with $N_0 \cap \omega_1 <
-    N_1 \cap \omega_1$ and an isomorphism $h : N_0 \to N_1$ fixing
-    $N_0 \cap N_1$, every $p \in \mathbb{Q} \cap N_0$ has a common
-    extension $q$ with $h(p)$ that is $(N_0, \mathbb{Q})$-generic and
-    carries compatible transfers under $h$---or even if this holds at
-    stationarily many heights), then $\mathbb{P}_\delta$ is
-    $\aleph_2$-cc in $M$ and forces $\CH$ at every intermediate stage
-    $\alpha < \omega_2^M$.
+    two countable elementary submodels $N_0, N_1 \prec H(\theta)$ and an
+    $\in$-isomorphism $h : N_0 \xrightarrow{\sim} N_1$ fixing
+    $N_0 \cap N_1$ pointwise and fixing $\mathbb{Q}$, every
+    $p \in \mathbb{Q} \cap N_0$ has an $(N_0, \mathbb{Q})$-generic extension
+    $q \le p$ such that every common extension of $q$ and any
+    $a \in \mathbb{Q} \cap N_0$ also extends $h(a)$), then
+    $\mathbb{P}_\delta$ is $\aleph_2$-cc in $M$ and forces $\CH$ at every
+    intermediate stage $\alpha < \omega_2^M$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+(1) Let $\{p_\xi : \xi < \kappa\} \subseteq \mathbb{P}_\kappa$ be a family
+of $\kappa$ conditions in $M$. Because $\kappa$ is strongly inaccessible
+(in particular regular and $\lambda^{\aleph_0} < \kappa$ for every cardinal
+$\lambda < \kappa$), each countable support $\dom(p_\xi) \subseteq \kappa$
+is bounded below $\kappa$, and the $\Delta$-system lemma for countable sets
+applies on $\kappa$: by pressing down $\sup\{\alpha : \alpha \in \dom(p_\xi)
+\cap \xi\}$ on the stationary set $S = \{\xi < \kappa : \cf(\xi) > \omega\}$
+using Fodor's lemma, there exist a stationary subset $I_0 \subseteq S$ and
+an ordinal $\gamma < \kappa$ such that $\dom(p_\xi) \cap \xi \subseteq \gamma$
+for all $\xi \in I_0$. Thinning $I_0$ further to a cofinal subset $I$ of
+size $\kappa$ such that $\xi < \eta$ in $I$ implies $\sup(\dom(p_\xi)) <
+\eta$, we obtain $\dom(p_\xi) \cap \dom(p_\eta) \subseteq \gamma$ for all
+distinct $\xi, \eta \in I$.
+
+Now recall that $\mathbb{P}_\gamma \in H(\kappa)^M$, so
+$|\mathbb{P}_\gamma|^M < \kappa$. By the pigeonhole principle, pick distinct
+$\xi, \eta \in I$ such that $p_\xi \restriction \gamma = p_\eta \restriction
+\gamma$. Because $(\dom(p_\xi) \setminus \gamma) \cap (\dom(p_\eta)
+\setminus \gamma) = \emptyset$, the union $r = (p_\xi \restriction \gamma)
+\cup (p_\xi \setminus \gamma) \cup (p_\eta \setminus \gamma)$ has countable
+support in $\kappa$ and satisfies $r \restriction \zeta \forces r(\zeta) \le
+p_\xi(\zeta), p_\eta(\zeta)$ for every $\zeta \in \dom(r)$. Hence
+$r \in \mathbb{P}_\kappa$ extends both $p_\xi$ and $p_\eta$, proving
+$\kappa$-cc.
+
+(2) First observe that the isomorphism condition is preserved by
+countable-support iterations: by the exact same transfinite induction on
+$\alpha \le \delta$ as in \cref{thm:shelah-preservation}, given any
+$\in$-isomorphism $h : N_0 \xrightarrow{\sim} N_1$ of countable elementary
+submodels of $H(\theta)^M$ fixing $N_0 \cap N_1$ pointwise and fixing the
+iteration sequence, and any $p \in \mathbb{P}_\alpha \cap N_0$, there exists
+an $(N_0, \mathbb{P}_\alpha)$-generic condition $q \le p$ that \emph{moves}
+the generic filter along $h$: every common extension $v$ of $q$ and any
+$a \in \mathbb{P}_\alpha \cap N_0$ also extends $h(a)$ (in particular, $q$
+forces ``$\check{a} \in \dot{G}_\alpha \iff \check{h(a)} \in \dot{G}_\alpha$''
+for all $a \in \mathbb{P}_\alpha \cap N_0$, and since $p \in \mathbb{P}_\alpha
+\cap N_0$ and $q \le p$, taking $v = q$ and $a = p$ gives $q \le h(p)$).
+Indeed, at successor stages $\alpha = \gamma + 1$, if $q_0 \in
+\mathbb{P}_\gamma$ is $(N_0, \mathbb{P}_\gamma)$-generic and moves along
+$h$, then in any $G_\gamma \ni q_0$ the map $h$ lifts to an isomorphism
+$h_{G_\gamma} : N_0[G_\gamma] \xrightarrow{\sim} N_1[G_\gamma]$ fixing
+$N_0[G_\gamma] \cap N_1[G_\gamma]$ pointwise (using that $h$ preserves
+membership in $G_\gamma$ on $N_0 \cap \mathbb{P}_\gamma$, and fixing
+$\dot{\mathbb{Q}}_\gamma^{G_\gamma}$); applying the $\aleph_2$-p.i.c.\ of
+$\dot{\mathbb{Q}}_\gamma^{G_\gamma}$ gives a name $\dot{r}$ moving along
+$h_{G_\gamma}$, and $q_0^\frown \dot{r}$ moves along $h$. At limit stages
+$\alpha$, the union $q' = \bigcup_n q_n$ of the recursive sequence in
+\cref{thm:shelah-preservation} (building each $q_{n+1}$ to move along $h$
+as well) moves along $h$ coordinatewise because any $a \in \mathbb{P}_\alpha
+\cap N_0$ has $\dom(a) \subseteq N_0 \cap \alpha \subseteq \bigcup_n
+\alpha_n$.
+
+To deduce $\aleph_2$-cc for $\mathbb{P}_\delta$ ($\delta \le \omega_2^M$),
+let $\{p_\xi : \xi < \omega_2^M\} \subseteq \mathbb{P}_\delta$. Pick a
+regular uncountable $\theta \in M$ with $\pow{\mathbb{P}_\delta}^M \in
+H(\theta)^M$, and for each $\xi < \omega_2^M$ choose a countable elementary
+submodel $N_\xi \prec H(\theta)^M$ in $M$ containing the iteration sequence,
+$\delta$, and $p_\xi$. Let $\pi_\xi : N_\xi \xrightarrow{\sim}
+\overline{N}_\xi$ be the Mostowski collapse of $N_\xi$ onto a countable
+transitive set $\overline{N}_\xi$. Because $M \models \CH$, there are at
+most $(2^{\aleph_0})^M = \aleph_1^M$ countable transitive sets and hence at
+most $\aleph_1^M$ possible tuples $(\overline{N}_\xi, \pi_\xi(\mathbb{P}_\delta),
+\pi_\xi(\le_\delta), \pi_\xi(p_\xi))$. Moreover, by the $\Delta$-system
+lemma for countable sets under $\CH$ ($\aleph_1^{\aleph_0} = \aleph_1 <
+\aleph_2$), thin $\{N_\xi : \xi < \omega_2^M\}$ to a subset $I \subseteq
+\omega_2^M$ of size $\aleph_2^M$ forming a $\Delta$-system with a single
+countable root $R$. Since $R$ is countable and each $\overline{N}_\xi$ is
+countable, there are at most $\aleph_0^{\aleph_0} = 2^{\aleph_0} =
+\aleph_1^M$ possible functions $\pi_\xi \restriction R$. By the pigeonhole
+principle, pick distinct $\xi, \eta \in I$ with identical collapsed tuples
+and identical maps $\pi_\xi \restriction R = \pi_\eta \restriction R$. Then
+$h = \pi_\eta^{-1} \circ \pi_\xi : N_\xi \xrightarrow{\sim} N_\eta$ is an
+$\in$-isomorphism fixing $R = N_\xi \cap N_\eta$ pointwise, fixing
+$\mathbb{P}_\delta$ and $\le_\delta$, and satisfying $h(p_\xi) = p_\eta$.
+By the iteration isomorphism condition above, there exists $q \le p_\xi$
+moving along $h$, which implies $q \le h(p_\xi) = p_\eta$. Thus $p_\xi$ and
+$p_\eta$ are compatible, proving $\aleph_2$-cc.
+
+Finally, to prove that $\CH$ holds in $M[G_\alpha]$ for every $\alpha <
+\omega_2^M$, suppose for a contradiction that $M[G_\alpha]$ has $\aleph_2$
+distinct subsets of $\omega$, named by $(\dot{x}_\xi)_{\xi < \omega_2^M}$
+(with a condition $p \in G_\alpha$ forcing them pairwise distinct). Choose
+countable elementary submodels $N_\xi \prec H(\theta)^M$ containing $p$,
+$\mathbb{P}_\alpha$, $\dot{x}_\xi$, and $\omega$. By the exact same
+Mostowski-collapse and $\Delta$-system pigeonhole argument under
+$M \models \CH$, pick distinct $\xi, \eta$ and an isomorphism
+$h : N_\xi \xrightarrow{\sim} N_\eta$ fixing $N_\xi \cap N_\eta$ pointwise
+(hence fixing $\omega$ and every $n < \omega$ pointwise), fixing
+$\mathbb{P}_\alpha$ and $p$, and satisfying $h(\dot{x}_\xi) = \dot{x}_\eta$.
+Take an $(N_\xi, \mathbb{P}_\alpha)$-generic condition $q \le p$ moving
+along $h$. For every $n < \omega$, the dense set $D_n = \{r \in
+\mathbb{P}_\alpha : r \forces \check{n} \in \dot{x}_\xi \text{ or } r
+\forces \check{n} \notin \dot{x}_\xi\}$ lies in $N_\xi$, so $D_n \cap N_\xi$
+is predense below $q$. For any $a \in D_n \cap N_\xi$, if $a \forces
+\check{n} \in \dot{x}_\xi$ then by elementarity $h(a) \forces \check{n} \in
+\dot{x}_\eta$ (since $h(\check{n}) = \check{n}$ and $h(\dot{x}_\xi) =
+\dot{x}_\eta$), and any common extension of $q$ and $a$ also extends $h(a)$
+and hence forces $\check{n} \in \dot{x}_\xi \cap \dot{x}_\eta$; the
+negative case is identical. Therefore $q \forces \dot{x}_\xi = \dot{x}_\eta$,
+contradicting $q \le p$.
+\end{proof}
 
 The classic Laver, Sacks, Miller, Mathias, and Silver iterations of length
 $\omega_2$ over $M \models \GCH$ all satisfy $\aleph_2$-p.i.c.\ (since their
@@ -364,21 +608,108 @@ $\kappa$-complete ultrafilter $U$ on $\Pkl{\kappa}{\lambda}$ whose ultrapower
 embedding $j : V \to N$ satisfies $j(f)(\kappa) = x$.
 \end{theorem}
 
-\begin{proof}[Proof idea]
-Suppose no such function $f$ exists. Define recursively a function
-$f : \kappa \to V_\kappa$ by putting $f(\alpha) = x_\alpha$ if there exist
-a counterexample pair $(x_\alpha, \lambda_\alpha)$ witnessing that
-$f \restriction \alpha$ fails at $\alpha$ (choosing $\lambda_\alpha$
-minimal), and $f(\alpha) = \emptyset$ otherwise. Take the least $\lambda$
-and a set $x$ with $|\tc(x)| \le \lambda$ for which $f$ fails: that is,
-$j(f)(\kappa) \neq x$ for every $\lambda$-supercompact embedding $j : V \to N$
-with $j(f)(\kappa)$. Choose a $\lambda'$-supercompact embedding $j : V \to N$
-for $\lambda'$ sufficiently large (e.g.\ $\lambda' = |V_{\lambda+2}|$); by
-closure of $N$, $N$ sees that $f$ fails at $(\kappa, \lambda, x)$, so
-$j(f)(\kappa)$ is defined as some counterexample $(x^*, \lambda^*)$ with
-$\lambda^* \le \lambda$---giving a contradiction when we pull back the
-reflection of the failure at $x$ itself (since $j(f)(\kappa)$ would have to
-equal a witness $x$ in $N$).
+\begin{proof}
+Fix a well-ordering $\triangleleft$ of $V_\kappa$. Say that a pair
+$(\lambda_1, x)$ is a \emph{counterexample} for a function
+$r : \alpha \to V_\alpha$ at an uncountable cardinal $\alpha$ if
+$\lambda_1 \ge \alpha$ is a cardinal, $|\tc(x)| \le \lambda_1$, and no
+normal fine $\alpha$-complete ultrafilter $U$ on $\Pkl{\alpha}{\lambda_1}$
+satisfies $j_U(r)(\alpha) = x$ (where $j_U : V \to N_U$ is the transitive
+Mostowski collapse of the ultrapower $V^{\Pkl{\alpha}{\lambda_1}}/U$).
+
+Define $f : \kappa \to V_\kappa$ by transfinite recursion on $\alpha <
+\kappa$: if $\alpha$ is an uncountable cardinal and there exists a
+counterexample $(\lambda_1, x)$ for $f \restriction \alpha$ at $\alpha$ with
+$\lambda_1 \in [\alpha, \kappa)$ and $x \in V_\kappa$, let $\lambda_\alpha$
+be the \emph{least} such cardinal $\lambda_1$, let $x_\alpha$ be the
+$\triangleleft$-least set $x \in V_\kappa$ such that $(\lambda_\alpha, x)$
+is a counterexample at $\alpha$, and put $f(\alpha) = x_\alpha$; otherwise
+put $f(\alpha) = \emptyset$.
+
+Suppose for a contradiction that $f$ fails to be a Laver function at
+$\kappa$. Let $\lambda \ge \kappa$ be the \emph{least} cardinal for which
+there exists a set $x$ with $|\tc(x)| \le \lambda$ such that $(\lambda, x)$
+is a counterexample for $f$ at $\kappa$. Set $\mu = 2^{\lambda^{<\kappa}}$,
+so that every subset of $\Pkl{\kappa}{\lambda'}$ (and hence every normal
+fine $\kappa$-complete ultrafilter on $\Pkl{\kappa}{\lambda'}$) for any
+$\lambda' \le \lambda$, as well as $H(\lambda^+)$ (since $|H(\lambda^+)| =
+2^\lambda \le \mu$), has size at most $\mu$. Because $\kappa$ is
+supercompact, pick a normal fine $\kappa$-complete ultrafilter $W$ on
+$\Pkl{\kappa}{\mu}$ with ultrapower embedding $j : V \to N$, so
+$\crit(j) = \kappa$, $j(\kappa) > \mu$, and ${}^\mu N \subseteq N$.
+
+Check what $N$ sees at stage $\kappa < j(\kappa)$ of the recursive
+definition of $j(f)$:
+\begin{enumerate}
+  \item For every $\alpha < \kappa$, since $f(\alpha) \in V_\kappa$ and
+    $\crit(j) = \kappa$, strong inaccessibility of $\kappa$ ensures
+    $\operatorname{rank}(f(\alpha)) < \kappa$, so $j(f)(\alpha) =
+    j(f(\alpha)) = f(\alpha)$. Hence $j(f) \restriction \kappa = f$.
+  \item Since $\lambda < j(\kappa)$ and $H(\lambda^+) \subseteq N$ (and
+    $|H(\lambda^+)| \le \mu$, so in fact $H(\lambda^+) \subseteq
+    V_{j(\kappa)}^N$), every normal fine $\kappa$-complete ultrafilter $U$
+    on $\Pkl{\kappa}{\lambda'}$ ($\lambda' \le \lambda$) lies in $N$, and
+    because ${}^\mu N \subseteq N$ and $\lambda'^{<\kappa} \le \mu$, the
+    ultrapower $N_U^N$ computed inside $N$ agrees with $N_U$ on all sets
+    of rank $\le \lambda' + 2$ (and in particular on the value
+    $j_U(f)(\kappa)$: every function $g : \Pkl{\kappa}{\lambda'} \to
+    V_\kappa$ lies in $N$, and $j_U(f)(\kappa) = [(\alpha \mapsto
+    f(\alpha))]_U$ is computed identically in $N$ and in $V$).
+  \item Consequently, for every $\lambda' \in [\kappa, \lambda]$ and every
+    $x$ with $|\tc(x)| \le \lambda'$, $(\lambda', x)$ is a counterexample
+    for $f$ at $\kappa$ in $N$ if and only if it is one in $V$.
+\end{enumerate}
+Therefore, in $N$, $\kappa$ is active and $\lambda$ is the \emph{least}
+cardinal $\ge \kappa$ possessing a counterexample for $j(f) \restriction
+\kappa = f$ at $\kappa$. By definition of $j(f)$, the set
+$y := j(f)(\kappa)$ belongs to $N$ (with $|\tc(y)| \le \lambda$, hence
+$y \in H(\lambda^+)$) and satisfies that $(\lambda, y)$ is a counterexample
+for $f$ at $\kappa$ in $N$---and hence also in $V$.
+
+Now define the projected ultrafilter on $\Pkl{\kappa}{\lambda}$:
+\[
+  U = \bigl\{A \subseteq \Pkl{\kappa}{\lambda} : j[\lambda] \in j(A)\bigr\}.
+\]
+Because $j[\lambda] \in \Pkl{j(\kappa)}{j(\lambda)}^N$ (as $|j[\lambda]| =
+\lambda < j(\kappa)$), $U$ is a normal fine $\kappa$-complete ultrafilter on
+$\Pkl{\kappa}{\lambda}$. Let $j_U : V \to N_U$ be its ultrapower embedding,
+and define the canonical factor map $k : N_U \to N$ by
+\[
+  k([g]_U) = j(g)(j[\lambda])
+  \qquad (g : \Pkl{\kappa}{\lambda} \to V).
+\]
+By \L o\'s's theorem, $k$ is a well-defined elementary embedding with
+$k \circ j_U = j$ (since $k([c_x]_U) = j(c_x)(j[\lambda]) = j(x)$ for
+constant functions $c_x$). We verify that $k(\alpha) = \alpha$ for every
+ordinal $\alpha \le \lambda$: for any $\alpha < \lambda$, consider the
+function $h_\alpha : \Pkl{\kappa}{\lambda} \to \lambda$ given by
+$h_\alpha(s) = \operatorname{otp}(s \cap \alpha)$. Because $j$ is strictly
+increasing on ordinals, $k([h_\alpha]_U) = \operatorname{otp}(j[\lambda]
+\cap j(\alpha)) = \operatorname{otp}(j[\alpha]) = \alpha$. By induction on
+$\alpha < \lambda$, the ordinals $\alpha$ are the exact elements of the
+range of $k$ below $\lambda$, so $k(\alpha) = \alpha$ for all $\alpha <
+\lambda$; moreover, for $\alpha = \lambda$, $k([s \mapsto
+\operatorname{otp}(s)]_U) = \operatorname{otp}(j[\lambda]) = \lambda$,
+giving $k(\lambda) = \lambda$ as well. Since every $z \in H(\lambda^+)$ is
+isomorphic to the Mostowski collapse of a well-founded extensional relation
+$E_z \subseteq \lambda \times \lambda$, and $k$ fixes every ordinal $\le
+\lambda$ (and hence every subset $A \subseteq \lambda$, since $\alpha \in
+k(A) \iff k(\alpha) \in k(A) \iff \alpha \in A$ and $k(A) \subseteq
+k(\lambda) = \lambda$), it follows that $k(z) = z$ for every
+$z \in H(\lambda^+)$.
+
+In particular, since $\kappa \le \lambda$ and $y \in H(\lambda^+)$, we have
+$k(\kappa) = \kappa$ and $k(y) = y$. Applying $k$ yields
+\[
+  k\bigl(j_U(f)(\kappa)\bigr)
+  = k(j_U(f))(k(\kappa))
+  = j(f)(\kappa)
+  = y
+  = k(y).
+\]
+By injectivity of the elementary embedding $k$, we conclude
+$j_U(f)(\kappa) = y$, contradicting that $(\lambda, y)$ is a counterexample
+for $f$ at $\kappa$.
 \end{proof}
 
 \begin{theorem}[Baumgartner's consistency of $\PFA$ \cite{baumgartner-1984-pfa}]
@@ -394,52 +725,137 @@ exists a filter $G \subseteq \mathbb{Q}$ meeting every $D \in \mathcal{D}$
 $\OCA$).
 \end{theorem}
 
-\begin{proof}[Proof outline]
+\begin{proof}
 Fix a Laver diamond function $f : \kappa \to V_\kappa^M$ in $M$
 (\cref{thm:laver-diamond}). Define a countable-support iteration
 $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \kappa \rangle$
-recursively: at stage $\alpha < \kappa$, if $f(\alpha)$ is a
+inside $M$ by transfinite recursion: at stage $\alpha < \kappa$, if
+$\mathbb{P}_\alpha \in V_\kappa^M$ and $f(\alpha)$ is a
 $\mathbb{P}_\alpha$-name forced by $\mathbf{1}_{\mathbb{P}_\alpha}$ to be a
-proper forcing poset (and $\mathbb{P}_\alpha \in V_\kappa^M$), set
-$\dot{\mathbb{Q}}_\alpha = f(\alpha)$; otherwise let $\dot{\mathbb{Q}}_\alpha$
-be the trivial one-element poset. By \cref{thm:shelah-preservation},
-$\mathbb{P}_\kappa$ is proper in $M$ (preserving $\omega_1$). By
-\cref{thm:cs-cc}(1), since $\kappa$ is strongly inaccessible and each
-$\dot{\mathbb{Q}}_\alpha$ lies in $V_\kappa^M$, $\mathbb{P}_\kappa$ is
-$\kappa$-cc (preserving $\kappa$ and all cardinals $\ge \kappa$). Because
-Laver's diamond hits every poset in $V_\kappa^M$ cofinally often (including
-all L\'evy collapses $\Col(\omega_1, \alpha)$ for $\alpha < \kappa$),
-every cardinal in $(\omega_1^M, \kappa)$ is collapsed, so
+proper forcing poset, set $\dot{\mathbb{Q}}_\alpha = f(\alpha)$; otherwise
+let $\dot{\mathbb{Q}}_\alpha$ be the trivial one-element poset. Note that
+since $\kappa$ is strongly inaccessible in $M$ and each $f(\alpha) \in
+V_\kappa^M$, induction on $\alpha < \kappa$ shows $\mathbb{P}_\alpha \in
+V_\kappa^M$ for all $\alpha < \kappa$.
+
+By \cref{thm:shelah-preservation}, $\mathbb{P}_\kappa$ is proper in $M$, so
+$\omega_1^{M[G_\kappa]} = \omega_1^M$ for any $\mathbb{P}_\kappa$-generic
+filter $G_\kappa$ over $M$. By \cref{thm:cs-cc}(1), $\mathbb{P}_\kappa$ is
+$\kappa$-cc in $M$, so $\kappa$ and all cardinals $\ge \kappa$ are
+preserved. For every cardinal $\alpha \in (\omega_1^M, \kappa)$, the L\'evy
+collapse $\Col(\omega_1, \alpha)$ is countably closed (hence proper,
+\cref{thm:proper-basic}(2)) and lies in $V_\kappa^M$; since $f$ hits the
+check name $\check{\Col}(\omega_1, \alpha)$ at some stage $\beta < \kappa$
+(taking a $\kappa$-supercompact embedding $j$ with $j(f)(\kappa) =
+\check{\Col}(\omega_1, \alpha)$ and reflecting the existence of $\beta <
+j(\kappa)$ below $\kappa$), $\Col(\omega_1, \alpha)$ is forced into the
+iteration and collapses $\alpha$ to $\omega_1$. Thus
 $\omega_2^{M[G_\kappa]} = \kappa$.
 
-To verify $\PFA$ in $M[G_\kappa]$, let $\dot{\mathbb{Q}}$ be a
-$\mathbb{P}_\kappa$-name forced to be proper, and let
-$\{\dot{D}_\xi : \xi < \omega_1\}$ be names for dense subsets of
-$\dot{\mathbb{Q}}$. Choose $\lambda$ sufficiently large that
-$\mathbb{P}_\kappa$, $\dot{\mathbb{Q}}$, and all $\dot{D}_\xi$ belong to
-$H(\lambda)^M$ (and $\lambda \ge |\dot{\mathbb{Q}}| + \kappa$), and let
-$j : M \to N$ be a $\lambda$-supercompact embedding with
-$j(f)(\kappa) = \dot{\mathbb{Q}}$. Because $\mathbb{P}_\kappa$ is $\kappa$-cc
-and supported below $\kappa$, $j(\mathbb{P}_\kappa) \restriction \kappa =
-\mathbb{P}_\kappa$, and stage $\kappa$ of $j(\mathbb{P}_\kappa)$ is literally
-$\dot{\mathbb{Q}}$. Writing the tail iteration as $\dot{\mathbb{R}}_{\mathrm{tail}}$,
-we factor $j(\mathbb{P}_\kappa) \cong \mathbb{P}_\kappa * \dot{\mathbb{Q}} *
-\dot{\mathbb{R}}_{\mathrm{tail}}$.
+To verify $\PFA$ in $M[G_\kappa]$, let $\mathbb{Q} \in M[G_\kappa]$ be a
+proper forcing poset and let $\mathcal{D} \in M[G_\kappa]$ be a family of
+at most $\aleph_1$ dense subsets of $\mathbb{Q}$. If $\mathcal{D} =
+\emptyset$, the upward closure of $\mathbf{1}_{\mathbb{Q}}$ trivially meets
+every member of $\mathcal{D}$. Otherwise fix a surjection
+$g : \omega_1^M \twoheadrightarrow \mathcal{D}$ in $M[G_\kappa]$. Choose a
+$\mathbb{P}_\kappa$-name $\dot{\mathbb{Q}}$ for $\mathbb{Q}$ such that
+$\mathbf{1}_{\mathbb{P}_\kappa} \forces ``\dot{\mathbb{Q}} \text{ is
+proper}''$ (modifying $\dot{\mathbb{Q}}$ to be trivial off a condition in
+$G_\kappa$ forcing properness). Pick a cardinal $\lambda \ge \kappa$ in $M$
+large enough that $\mathbb{P}_\kappa, \dot{\mathbb{Q}} \in H(\lambda)^M$ and
+$|\dot{\mathbb{Q}}|^M \le \lambda$, and put $\mu = 2^{\lambda^{<\kappa}}$
+(so that $\pow{\mathbb{Q}}^{M[G_\kappa]}$ and properness of $\dot{\mathbb{Q}}$
+are correctly seen in $N[G_\kappa]$). By \cref{thm:laver-diamond}, pick a
+normal fine $\kappa$-complete ultrafilter $U$ on $\Pkl{\kappa}{\mu}$ in $M$
+with ultrapower embedding $j : M \to N$ satisfying $\crit(j) = \kappa$,
+$j(\kappa) > \mu$, ${}^\mu N \subseteq N$, and $j(f)(\kappa) =
+\dot{\mathbb{Q}}$.
 
-Take a generic filter $G_\kappa * H * K$ for $j(\mathbb{P}_\kappa)$ over $M$.
-Because $j(p) = p$ for all $p \in \mathbb{P}_\kappa$ (each $p$ has countable
-support bounded below $\kappa$), the embedding lifts to
-$j : M[G_\kappa] \to N[G_\kappa * H * K]$. By $\lambda$-closure of $N$ and
-$\dot{D}_\xi \in H(\lambda)^M$, we have $\dot{D}_\xi^{G_\kappa} \in N[G_\kappa]$
-for each $\xi < \omega_1$, and since $H$ is $\dot{\mathbb{Q}}^{G_\kappa}$-generic
-over $N[G_\kappa]$, the filter $H$ meets every $\dot{D}_\xi^{G_\kappa}$. Thus
-$N[G_\kappa * H * K]$ satisfies: ``there exists a filter on
-$\dot{\mathbb{Q}}^{G_\kappa}$ meeting every $\dot{D}_\xi^{G_\kappa}$
-($\xi < \omega_1$)''; notice that $\dot{\mathbb{R}}_{\mathrm{tail}}$ is a
-countable-support iteration of proper forcings, so it preserves $\omega_1$,
-and this existential statement is preserved upward from $N[G_\kappa * H]$
-to $N[G_\kappa * H * K]$. By elementarity of $j$, $M[G_\kappa]$ also
-contains a filter meeting every $\dot{D}_\xi^{G_\kappa}$.
+Examine the shifted iteration $j(\mathbb{P}_\kappa) \in N$ of length
+$j(\kappa)$:
+\begin{enumerate}
+  \item Every stage $\alpha < \kappa$ has $j(f)(\alpha) = j(f(\alpha)) =
+    f(\alpha)$ (since $f(\alpha) \in V_\kappa^M$ and $\crit(j) = \kappa$),
+    and every condition $p \in \mathbb{P}_\kappa$ has countable support
+    bounded below $\kappa$ with coordinates in $V_\kappa^M$, so $j(p) = p$.
+    Hence $j(\mathbb{P}_\kappa) \restriction \kappa = \mathbb{P}_\kappa$.
+  \item At stage $\kappa$, $j(f)(\kappa) = \dot{\mathbb{Q}}$. Because
+    $\mathbb{P}_\kappa$ is $\kappa$-cc and ${}^\mu N \subseteq N$ (with
+    $\mu$ large enough to contain all $\mathbb{P}_\kappa$-names for
+    countable submodels of $H(\theta)$ witnessing properness of
+    $\dot{\mathbb{Q}}$), $\mathbf{1}_{\mathbb{P}_\kappa}$ forces
+    ``$\dot{\mathbb{Q}}$ is proper'' in $N$ as well. Hence stage $\kappa$
+    of $j(\mathbb{P}_\kappa)$ is literally $\dot{\mathbb{Q}}$.
+  \item Above stage $\kappa$, the tail $\dot{\mathbb{R}}_{\mathrm{tail}}$
+    is a countable-support iteration of proper forcings in $N[G_\kappa *
+    H]$, hence proper in $N[G_\kappa * H]$ by \cref{thm:shelah-preservation}.
+\end{enumerate}
+Thus $j(\mathbb{P}_\kappa)$ factors as $\mathbb{P}_\kappa * \dot{\mathbb{Q}}
+* \dot{\mathbb{R}}_{\mathrm{tail}}$.
+
+Take a generic filter $G_\kappa * H * K$ for $j(\mathbb{P}_\kappa)$ over
+$M$ extending $G_\kappa$ (which is also generic over $N \subseteq M$).
+Because $j(p) = p \in G_\kappa * H * K$ for every $p \in G_\kappa$, the
+embedding $j$ lifts to an elementary embedding
+\[
+  \tilde{j} : M[G_\kappa] \to N[G_\kappa * H * K],
+  \qquad \tilde{j}(\tau^{G_\kappa}) = j(\tau)^{G_\kappa * H * K}.
+\]
+(Well-definedness and elementarity follow from the Truth Lemma:
+$M[G_\kappa] \models \varphi(\vec{\tau}^{G_\kappa}) \iff \exists p \in
+G_\kappa,\; p \forces \varphi(\vec{\tau}) \implies j(p) = p \in G_\kappa *
+H * K$ forces $N \models \varphi(j(\vec{\tau}))$ by elementarity of $j$.)
+Since $\crit(j) = \kappa > \omega_1^M = \omega_1^{M[G_\kappa]}$, $\tilde{j}$
+fixes $\omega_1^M$ and every $\xi < \omega_1^M$ pointwise.
+
+Because $\mu \ge |\dot{\mathcal{D}}|^M + \kappa$ and ${}^\mu N \subseteq N$,
+we have $\mathcal{D} \in N[G_\kappa]$ (and $\mathbb{Q} \in N[G_\kappa]$);
+moreover, since $|\mathbb{Q}| \le \lambda \le \mu$, the restriction
+$\tilde{j} \restriction \mathbb{Q}$ belongs to $N[G_\kappa]$ (it is coded
+by a $\mathbb{P}_\kappa$-name of size $\le \mu$ belonging to $N$).
+Because $H$ is $\mathbb{Q}$-generic over $N[G_\kappa]$, it meets every
+dense set $D \in \mathcal{D} \subseteq N[G_\kappa]$, and
+$H' := \tilde{j}[H] \in N[G_\kappa * H] \subseteq N[G_\kappa * H * K]$.
+
+Inside $N[G_\kappa * H * K]$, define the upward closure of $H'$ in
+$\tilde{j}(\mathbb{Q})$:
+\[
+  F = \bigl\{r \in \tilde{j}(\mathbb{Q}) :
+    \exists y \in H',\; y \le_{\tilde{j}(\mathbb{Q})} r\bigr\}
+  \in N[G_\kappa * H * K].
+\]
+We verify that $F$ is a filter on $\tilde{j}(\mathbb{Q})$ meeting every
+$D' \in \tilde{j}(\mathcal{D})$:
+\begin{itemize}
+  \item $\mathbf{1}_{\tilde{j}(\mathbb{Q})} = \tilde{j}(\mathbf{1}_{\mathbb{Q}})
+    \in H' \subseteq F$, and $F$ is upward closed by transitivity of
+    $\le_{\tilde{j}(\mathbb{Q})}$.
+  \item If $r_1, r_2 \in F$ are witnessed by $\tilde{j}(q_1), \tilde{j}(q_2)
+    \in H'$ ($q_1, q_2 \in H$), directedness of $H$ gives $q \in H$ with
+    $q \le q_1, q_2$; then $\tilde{j}(q) \in H' \subseteq F$ extends both
+    $r_1$ and $r_2$.
+  \item Let $D' \in \tilde{j}(\mathcal{D})$. By elementarity of $\tilde{j}$,
+    $\tilde{j}(g) : \omega_1^M \twoheadrightarrow \tilde{j}(\mathcal{D})$ is
+    surjective, so $D' = \tilde{j}(g)(\xi)$ for some $\xi < \omega_1^M$.
+    Since $\tilde{j}(\xi) = \xi$, we have $D' = \tilde{j}(g(\xi))$. Because
+    $g(\xi) \in \mathcal{D} \subseteq N[G_\kappa]$ is dense in $\mathbb{Q}$
+    and $H$ is $\mathbb{Q}$-generic over $N[G_\kappa]$, choose $q \in H \cap
+    g(\xi)$. Then $\tilde{j}(q) \in H' \subseteq F$ and $\tilde{j}(q) \in
+    \tilde{j}(g(\xi)) = D'$.
+\end{itemize}
+Thus $N[G_\kappa * H * K]$ satisfies the first-order statement ``there
+exists a filter on $\tilde{j}(\mathbb{Q})$ meeting every member of
+$\tilde{j}(\mathcal{D})$''. By elementarity of $\tilde{j}$, $M[G_\kappa]$
+contains a filter on $\mathbb{Q}$ meeting every member of $\mathcal{D}$.
+
+Finally, $\PFA$ implies $\MA(\aleph_1)$ (every ccc poset is proper by
+\cref{thm:proper-basic}(1)), hence $\frakt = \cont$; it implies $\OCA$
+(given $X$ not $\sigma$-$K_1$-homogeneous, force with $\Col(\omega_1, \cont)$
+which is countably closed and preserves non-$\sigma$-$K_1$-homogeneity,
+followed by the ccc finite-clique poset of \cref{thm:oca-zfc}, a proper
+two-step composition yielding an uncountable $K_0$-clique); and together
+with $\OCA$ and $\MA(\aleph_1)$ it forces $\cont = 2^{\aleph_1} = \aleph_2$
+\cite{baumgartner-1984-pfa,velickovic-1992-oca}.
 \end{proof}
 
 A variant assuming $\GCH$ at $\kappa$ ($2^\kappa = \kappa^+$) additionally

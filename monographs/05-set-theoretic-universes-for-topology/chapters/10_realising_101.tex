@@ -389,6 +389,45 @@ non-$Q$-set profiles of Cell~6 ($93$ of the \NumExactProfiles\ exact profiles
 in total, including \cref{thm:realise-special-five}).
 \end{theorem}
 
+\begin{proof}
+The eighty-eight extensions are constructed explicitly in the three recipe
+groups immediately below: the six finite-support ccc cells (Cells~1, 3, 5, 7,
+8, and~9; $36$ profiles) in Section~10.4.1, the eight countable-support
+proper cells (Cells~2B, 4, 6B, 10, 11, 11P, 12, and~12P; $48$ profiles) in
+\cref{sec:cs-cells}, and the four random-real profiles of Cell~6 in
+\cref{sec:cell6-random}. In every cell, the three structural coordinates are
+verified uniformly using the orthogonal toolkit of
+\cref{sec:orthogonal-transforms}:
+\begin{itemize}
+  \item \emph{Cardinal preservation and $\cont = \aleph_2$:} every
+    finite-support iteration is ccc (\cref{thm:fs-ccc}), and every
+    countable-support iteration of length $\omega_2$ over $\CH$ uses proper
+    $\aleph_2$-p.i.c.\ iterands (\cref{thm:shelah-preservation,thm:cs-cc}(2)),
+    so $\omega_1$ and $\omega_2$ are preserved and $\cont = \aleph_2$.
+  \item \emph{Power, plain, and $Q$-set rows:} power rows prepare
+    $2^{\aleph_1} = \aleph_3$ via $\Add(\omega_1, \aleph_3)$
+    (\cref{prop:raise-power}); plain rows follow either by the real-preserving
+    $\aleph_2$-closed collapse $\Col(\omega_2, \pow{\omega_1})$
+    (\cref{prop:power-collapse}) or by one of the four $Q$-set elimination
+    arguments (many Cohen/random reals, cofinal Cohen reals, Suslin ccc
+    iterations, or forcing with a Souslin tree); $Q$-set rows interleave
+    almost-disjoint or creature $Q$-set coding posets for all $\aleph_2$
+    subsets of $\omega_1$ (keeping $2^{\aleph_1} = \cont = \aleph_2$).
+  \item \emph{Souslin columns (\textsf{T} versus \textsf{S}):} \textsf{T}
+    rows preserve a ground-model normal binary Souslin tree (or a pair of
+    Souslin trees with ccc product when a final tree step eliminates
+    $Q$-sets); power~\textsf{S} rows interleave Jensen's simultaneous
+    destroyer $R$ (\cref{con:destroy-all-souslin}); plain~\textsf{S} rows
+    use coherent-tree $\MA$ (\cref{thm:coherent-tree}), collapse from
+    power~\textsf{S}, or Laver's random-algebra theorem; and $Q$~\textsf{S}
+    rows destroy all $\aleph_2$ candidate Souslin trees individually during
+    the iteration.
+\end{itemize}
+Combining the $84 + 4 = 88$ profiles constructed below with the $5$ special
+profiles of \cref{thm:realise-special-five} yields all $93$ profiles without
+large cardinals.
+\end{proof}
+
 We now present the exact recipes for all fourteen classical cells (84
 profiles). Complete parameter checks appear in \cref{app:101-universes}.
 
@@ -526,7 +565,7 @@ Souslin's hypothesis.
     $Q$-set posets $Q_Y$ (finitely branching trees of subsets
     $D_j \subseteq 2^{k_j}$ from rapid families $\Omega_j$ that realise all
     patterns on growing finite sets, coding $Y$ via $x_\xi \restriction k_j \in
-    D_j$ eventually iff $\xi \in Y$) with Mathias forcing below a generic
+    D_j$ eventually if and only if $\xi \in Y$) with Mathias forcing below a generic
     tower $(T_\alpha)_{\alpha < \omega_2}$, forcing the creature trees to
     branch only on levels in $T_\alpha$. This preserves small-slalom
     localization ($\covM = \aleph_1$) and Borel's conjecture.
