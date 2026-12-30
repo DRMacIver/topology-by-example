@@ -21,7 +21,7 @@ If it were Menger it would be
 Its compact subsets are closed in $Y$, so $D$ would be a $G_\delta$ too.
 
 The complement of each point is dense and open. By the
-[Baire category theorem](../properties/baire.md) the countable
+[Baire category theorem](completely-metrizable-implies-baire.md) the countable
 intersection $Y\setminus D$ is dense. Thus $D$ and its complement
 would be disjoint dense $G_\delta$ sets in a nonempty Baire space,
 which is impossible. $\blacksquare$

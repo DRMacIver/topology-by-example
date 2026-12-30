@@ -6,7 +6,8 @@ lean_proof: TopologyByExample.ChartDiagonal.not_projectively_menger required_pos
 ---
 Choose $k$ large enough that $D=\{a_i:i\le k\}$ contains a
 countable dense set in the line. Such an index exists because
-every countable subset of $\omega_1$ is bounded.
+every countable subset of $\omega_1$ is bounded. The set $D$ is
+itself countable since $k<\omega_1$.
 
 In the [observation $P_k$](results/closure.md), the level where
 the third coordinate is $1$ is closed and a $G_\delta$. It consists
