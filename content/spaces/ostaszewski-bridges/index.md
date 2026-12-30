@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HalfLineBridges.Example.Space required_pos_diamond
-  module: TopologyByExample.Spaces.OstaszewskiBridges.ExampleHigh
+  module: TopologyByExample.Spaces.OstaszewskiBridges.ExampleRegular
 forms:
   subject: Ostaszewski’s space with two circles
 references:
