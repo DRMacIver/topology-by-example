@@ -7318,6 +7318,8 @@ public import TopologyByExample.Theorems.StarUltrafilters.Compactification
 public import TopologyByExample.Theorems.StarUltrafilters.Reflection
 public import TopologyByExample.Spaces.StarUltrafilters.ExampleInvariants
 public import TopologyByExample.Spaces.StarUltrafilters.ExamplePartition
+public import TopologyByExample.Spaces.StarUltrafilters.FortCover
+public import TopologyByExample.Spaces.StarUltrafilters.LargeFort
 public import TopologyByExample.Spaces.UltrafilterLayers
 public import TopologyByExample.Spaces.UltrafilterLimitFan
 public import TopologyByExample.Spaces.UltrafilterRudinDowker
