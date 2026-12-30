@@ -46,15 +46,16 @@ space.
 These two puzzles are not isolated curiosities. In fact, as we shall prove in
 Part~\ref{part:laws}, asking for a nonconstant path into cofinite $\omega_1$
 automatically forces the dominating number $\frakd$ to equal $\aleph_1$, which
-in turn produces a Lindel\"of space of cardinality at most $\aleph_1$ that
-fails the Menger covering property. And if we collect sixteen attractive
-topological statements into a single list---counting both the path principle
+turns out to be incompatible with keeping every small Lindel\"of space
+Menger. And if we collect sixteen attractive topological statements into a
+single list---the \emph{frontier laws}, including both the path principle
 and the two opposite sides of sequential compactness for $2^{\omega_1}$---then
-the nicest possible universe grants ten of the sixteen, the nastiest possible
-universe refutes fifteen of the sixteen, \emph{both} achieve
+the nicest maximal universes affirm ten of the sixteen, the nastiest minimal
+universe affirms only one, \emph{both} achieve
 $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ with no large cardinals, and \emph{in
 both universes every path in cofinite $\omega_1$ is constant}. Insisting on a
-nonconstant path lowers the best attainable score from ten to seven.
+nonconstant path forces a trade-off that reduces the largest attainable
+collection of affirmed laws from ten to seven.
 
 \section{Universes as Examples}
 \label{sec:intro-paradigm}
@@ -96,57 +97,59 @@ coexist inside a single universe.
 Five interlocking bodies of results organise this monograph.
 
 \begin{enumerate}
-  \item \textbf{Thirteen exact topological laws and \NumExactProfiles\ universes
+  \item \textbf{The exact laws and \NumExactProfiles\ universes
     (\cref{ch:exact-laws,ch:combinatorial-zfc,ch:realising-101,ch:last-eight-capture}).}
-    Thirteen natural topological statements admit exact set-theoretic
-    equivalences, covering cardinal arithmetic ($\CH$ and
+    Thirteen topological statements---the \emph{exact laws}---admit exact
+    set-theoretic equivalences, covering cardinal arithmetic ($\CH$ and
     $2^{\aleph_1} > \cont$), six cardinal characteristics at $\aleph_1$
     ($\fraks, \frakt, \frakb, \frakd, \covM, \nonM$), nonexistence of
     uncountable $Q$-sets, Borel's conjecture, Martin's axiom at $\aleph_1$,
     Souslin's hypothesis, and partitions of $[0,1]$ into $\aleph_1$ disjoint
-    nonempty closed sets. Eighteen irredundant $\ZFC$ implications reduce the
-    $2^{13} = 8{,}192$ Boolean assignments to exactly \NumExactProfiles\
-    admissible profiles: five special profiles together with sixteen
-    six-element cells. \emph{Every one of the \NumExactProfiles\ profiles is
-    realised} over a common ground model satisfying $\GCH$ and containing a
-    normal binary Souslin tree---including the eight difficult guided-capture
-    universes in which $\covM = \aleph_1 < \frakb$ coexists with an
-    uncountable strong measure zero set. Moreover, all \NumExactProfiles\
-    profiles arise as the exact spectrum of generic outcomes of a single
-    Boolean forcing (\cref{thm:spectrum-lottery}).
+    nonempty closed sets. Eighteen minimal generating $\ZFC$ implications
+    reduce the $2^{13} = 8{,}192$ truth-value assignments to exactly
+    \NumExactProfiles\ admissible profiles: five special profiles together
+    with sixteen six-element cells. \emph{Every one of the \NumExactProfiles\
+    profiles is realised} over a common ground model satisfying $\GCH$ and
+    containing a normal binary Souslin tree---including the eight difficult
+    guided-capture universes in which $\covM = \aleph_1 < \frakb$ coexists
+    with an uncountable strong measure zero set. Moreover, all
+    \NumExactProfiles\ profiles arise as the exact spectrum of generic
+    outcomes of a single Boolean forcing (\cref{thm:spectrum-lottery}).
 
-  \item \textbf{Extremal universes for sixteen topological laws
+  \item \textbf{Extremal universes for the frontier laws
     (\cref{ch:topological-extremes,ch:extremes-and-matrix}).}
-    Combining the thirteen exact laws with three further laws from an initial
-    ten-question comparison (keeping both sequential compactness of small-base
-    countably compact spaces and its negation, metrizability of sequentially
-    compact dyadic compacta, so that a reader may weight the two opposite uses
-    of $2^{\omega_1}$ independently) yields sixteen laws. Every admissible
-    answer set contains one of \textbf{two minimal} sets ($\{\law{D}\}$ and
-    $\{\law{W}, \law{M}, \law{Me}\}$) and is contained in one of \textbf{seven
-    maximal} sets. Every one of these nine extremal sets is realised by a
-    single countable transitive model without large cardinals. Consequently,
-    for \emph{every} monotone scoring rule on the sixteen laws, both optima
-    are attained among these nine models. For equal weights, the sharp bounds
-    are \textbf{1} and \textbf{10} out of 16, both attained with
+    Adjoining three further statements to the exact laws---including both
+    sequential compactness of small-base countably compact spaces and its
+    negation, metrizability of sequentially compact dyadic compacta, since
+    the two express distinct topological desiderata about
+    $2^{\omega_1}$---gives the sixteen \emph{frontier laws}. There is no
+    single nicest or single nastiest universe: every admissible set of
+    affirmed frontier laws contains one of \textbf{two minimal} sets
+    ($\{\law{D}\}$ and $\{\law{W}, \law{M}, \law{Me}\}$) and is contained in
+    one of \textbf{seven maximal} sets. Every one of these nine extremal sets
+    is realised by a single countable transitive model without large
+    cardinals. In particular, every universe affirms between \textbf{1} and
+    \textbf{10} of the frontier laws, and both extremes are attained at
     $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$.
 
-  \item \textbf{Fourteen further laws and the \NumExactProfiles $\times 14$
-    matrix (\cref{ch:further-laws,ch:extremes-and-matrix,ch:twenty-seven-frontier}).}
-    Fourteen additional topological laws---concerning separability and
-    sequentiality of compact Hausdorff spaces, Corson compacta,
-    $\aleph_1$-collectionwise Hausdorffness of normal first-countable spaces,
-    products of Menger sets, Shelah/Arkhangel'ski\u{\i} $\alpha_2$ versus
-    $\alpha_1$ spaces, and triviality of autohomeomorphisms of
-    $\beta\N\setminus\N$---lack known set-theoretic translations. Together with
-    the exact thirteen, they obey a minimum basis of \NumFullBasis\ clauses
-    (225 prime implicates, \NumFullAllowed\ Boolean candidates). Across the
-    $\NumExactProfiles \times 14 = \NumMatrixTotal$ profile--law pairs,
-    \NumMatrixSettled\ are settled: \NumMatrixImplied\ implied,
-    \NumMatrixRefuted\ refuted, and \NumMatrixIndep\ genuinely independent at a
-    \emph{fixed} exact profile (only \NumMatrixIndepSC\ using a supercompact
-    cardinal). A single model realises all twenty-seven signs simultaneously
-    for \NumCompleteModels\ complete profiles.
+  \item \textbf{The finer laws and the profile--law matrix
+    (\cref{ch:further-laws,ch:extremes-and-matrix,ch:twenty-seven-frontier}).}
+    Fourteen additional topological statements---the \emph{finer laws},
+    concerning separability and sequentiality of compact Hausdorff spaces,
+    Corson compacta, $\aleph_1$-collectionwise Hausdorffness of normal
+    first-countable spaces, products of Menger sets, Arkhangel'ski\u{\i}
+    $\alpha_2$ versus $\alpha_1$ spaces, and triviality of autohomeomorphisms
+    of $\beta\N\setminus\N$---lack known exact set-theoretic translations.
+    Together with the exact laws they form the \emph{full suite} of
+    twenty-seven laws, governed by \NumFullBasis\ generating $\ZFC$
+    implications (generating 225 minimal exclusions and leaving
+    \NumFullAllowed\ admissible truth-value combinations). Across the
+    \NumMatrixTotal\ pairs in the profile--law matrix, \NumMatrixSettled\ are
+    settled: \NumMatrixImplied\ implied, \NumMatrixRefuted\ refuted, and
+    \NumMatrixIndep\ genuinely independent at a \emph{fixed} exact profile
+    (only \NumMatrixIndepSC\ using a supercompact cardinal). A single model
+    decides the full suite simultaneously for \NumCompleteModels\ complete
+    profiles.
 
   \item \textbf{Cicho\'n's maximum and the 512-model cube
     (\cref{ch:cichons-maximum}).}
@@ -221,5 +224,5 @@ hypothesis is stated explicitly in the theorem.
     \law{E}, \law{Z}, \law{Co}, \law{O}, \law{Pa} are introduced in
     \cref{ch:exact-laws} (and the remaining fifteen codes in
     \cref{ch:topological-extremes,ch:further-laws}) and reserved strictly for
-    dense reference tables, diagrams, and clause indices.
+    dense reference tables, diagrams, and implication lists.
 \end{itemize}

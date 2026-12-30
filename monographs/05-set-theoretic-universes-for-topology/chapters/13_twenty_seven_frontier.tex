@@ -1,42 +1,30 @@
-\chapter{The Twenty-Seven-Law Frontier}
+\chapter{The Full-Suite Frontier}
 \label{ch:twenty-seven-frontier}
 
-Adding the fourteen further topological laws (\law{L}, \law{N}, \law{K},
-\law{T}, \law{A}, \law{B}, \law{J}, \law{V}, \law{I}, \law{Hp}, \law{F},
-\law{Mp}, \law{Al}, \law{Tr}) to the thirteen exact laws yields a
-twenty-seven-law system governed by \NumFullBasis\ irredundant clauses,
-leaving \NumFullAllowed\ admissible Boolean assignments
+Combining the fourteen finer laws (\law{L}, \law{N}, \law{K}, \law{T},
+\law{A}, \law{B}, \law{J}, \law{V}, \law{I}, \law{Hp}, \law{F}, \law{Mp},
+\law{Al}, \law{Tr}) with the thirteen exact laws yields the full 27-law
+suite, governed by \NumFullBasis\ minimal generating $\ZFC$ implications and
+leaving \NumFullAllowed\ admissible truth-value combinations
 (\cref{ch:further-laws}). In this chapter we examine the directed pairs among
-the fourteen further laws, their complete settlement under $\CH$ and $\GCH$,
-the specialized forcing constructions that separate the subtlest pairs, the
-\NumCompleteModels\ complete twenty-seven-law models, and the honest map of
-the open frontier.
+the finer laws, their complete settlement under $\CH$ and $\GCH$, the
+specialized forcing constructions that separate the subtlest pairs, the
+\NumCompleteModels\ complete models for the full suite, and the open
+frontier.
 
-\section{Directed Pairs Among the Fourteen Further Laws}
+\section{Directed Pairs Among the Finer Laws}
 \label{sec:further-182-pairs}
 
-There are $14 \times 13 = 182$ ordered pairs $(P, Q)$ of distinct laws among
-the fourteen further laws asking whether $P \Rightarrow Q$ holds in $\ZFC$.
-Only \emph{two} are provable, \emph{175 are refuted} by just nineteen
-verified models (none using any large cardinal), and \emph{five remain open}:
-
-\begin{itemize}
-  \item \textbf{The two $\ZFC$ implications:}
-    \begin{enumerate}
-      \item $\law{F} \Rightarrow \law{J}$: every normal first-countable
-        $T_1$ space being $\aleph_1$-collectionwise Hausdorff rules out
-        uncountable $Q$-sets (via the Niemytzki plane over an
-        $\aleph_1$-subset of a $Q$-set, giving \law{E}), and \law{E} in turn
-        forces every separable completely normal compact Hausdorff space to be
-        countably tight (\law{J}, via an $\omega_1$-tower compactification).
-      \item $\law{F} \Rightarrow \law{Hp}$: splitting at $\frakb = \aleph_1$
-        versus $\frakb > \aleph_1$, a completely normal Corson compactum
-        failing hereditary paracompactness yields either a stationary
-        prediction failure (for $\frakb > \aleph_1$) or a closed discrete set
-        with punctured-neighbourhood clopen pieces labelled by an unbounded
-        scale (for $\frakb = \aleph_1$), contradicting \law{F}.
-    \end{enumerate}
-  \item \textbf{The five undecided directed pairs:}
+\begin{theorem}[Directed implications among the finer laws]
+\label{thm:further-182-pairs}
+Among the $14 \times 13 = 182$ ordered pairs $(P, Q)$ of distinct finer laws
+asking whether $P \Rightarrow Q$ holds in $\ZFC$:
+\begin{enumerate}
+  \item Two are provable in $\ZFC$: $\law{F} \Rightarrow \law{J}$ and
+    $\law{F} \Rightarrow \law{Hp}$.
+  \item Exactly $175$ are refuted by nineteen models (none requiring a large
+    cardinal).
+  \item Five remain open:
     \[
       \law{K} \stackrel{?}{\Rightarrow} \law{B},\quad
       \law{A} \stackrel{?}{\Rightarrow} \law{B},\quad
@@ -44,16 +32,28 @@ verified models (none using any large cardinal), and \emph{five remain open}:
       \law{I} \stackrel{?}{\Rightarrow} \law{J},\quad
       \law{Mp} \stackrel{?}{\Rightarrow} \law{J}.
     \]
-    (Notice that under $\CH$, \law{I}, \law{T}, and \law{J} all hold, and
-    \law{A} implies \law{B}---so all five open questions live entirely
-    outside the standard $\CH$ regime or involve separating \law{I} from
-    $\CH$!)
-\end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part (1) is proved in \cref{thm:F-implies-E-implies-J,thm:F-implies-Hp}:
+\law{F} rules out uncountable $Q$-sets via the Cantor-tree $\Psi$-space
+(giving \law{E}), which forces every separable completely normal compact
+Hausdorff space to be countably tight (\law{J}); and \law{F} implies \law{Hp}
+by splitting at $\frakb = \aleph_1$ versus $\frakb > \aleph_1$. For (2),
+combining the $\GCH$ models of \cref{sec:ch-gch-complete} with the
+specialized separations in \cref{sec:terminal-paths,sec:specialized-27} and
+the cardinal-characteristic models of \cref{ch:realising-101,ch:extremes-and-matrix}
+supplies nineteen countermodels separating every pair except (1) and (3).
+(Notice that under $\CH$, \law{I}, \law{T}, and \law{J} all hold and
+$\law{A} \Rightarrow \law{B}$, so all five open questions live outside
+$\CH$.)
+\end{proof}
 
 \section{Complete Settlement Under $\CH$ and $\GCH$}
 \label{sec:ch-gch-complete}
 
-Under either $\CH$ or $\GCH$, nine of the fourteen further laws are fixed
+Under either $\CH$ or $\GCH$, nine of the fourteen finer laws are fixed
 outright: \law{T}, \law{J}, and \law{I} hold, while \law{L}, \law{K}, \law{V},
 \law{Mp}, \law{Al}, and \law{Tr} fail. Only five laws remain variable:
 \[
@@ -71,9 +71,22 @@ pairs of distinct laws from $\{\law{N}, \law{A}, \law{B}, \law{Hp}, \law{F}\}$:
     separable and completely normal, hence countably tight by \law{J}, hence
     sequential by \law{A}, giving a convergent subsequence).
   \item All \emph{eighteen} remaining directed implications fail---even under
-    $\GCH$!---witnessed by six models of $\GCH$.
+    $\GCH$---witnessed by six models of $\GCH$.
 \end{enumerate}
 \end{theorem}
+
+\begin{proof}
+Part (1) follows from \cref{prop:conditional-ch-t}(1). For (2), the six
+$\GCH$ witnesses summarised below refute all eighteen remaining directed
+implications simultaneously (for instance, the first refutes all six arrows
+out of $\{\law{Hp}, \law{F}\}$ into $\{\law{N}, \law{A}, \law{B}\}$, the
+second refutes all six arrows out of $\{\law{N}, \law{A}, \law{B}\}$ into
+$\{\law{Hp}, \law{F}\}$, the third separates \law{Hp} from \law{F}, the
+fourth refutes $\law{B} \Rightarrow \law{A}$ and $\law{B} \Rightarrow \law{N}$,
+the fifth refutes $\law{N} \Rightarrow \law{A}$ and $\law{N} \Rightarrow
+\law{B}$, and the sixth refutes $\law{A} \Rightarrow \law{N}$ and
+$\law{B} \Rightarrow \law{N}$).
+\end{proof}
 
 The six $\GCH$ witnesses highlight how finely forcing separates topological
 properties even when cardinal arithmetic is completely frozen:
@@ -111,13 +124,13 @@ To realise $\law{A} \land \neg\law{N}$ under $\GCH$---and even
 $\law{K} \land \law{A} \land \law{B} \land \law{J} \land \neg\law{N}$ at
 $\frakb > \aleph_1$---one must build a perfectly normal, countably compact,
 noncompact Hausdorff space $X$ that does \emph{not} obstruct countably tight
-compacta from being sequential!
+compacta from being sequential.
 
 The naive obstacle is immediate: a first-countable countably compact space
 is sequentially closed in every Hausdorff compactification, so a countably
 tight compactification would contradict \law{A}. The \emph{terminal-path
 compactification} $K$ resolves this by placing uncountable tightness entirely
-in the remainder $R = K \setminus X$!
+in the remainder $R = K \setminus X$.
 
 \begin{construction}[Terminal-path compactification $K = X \sqcup R$]
 \label{con:terminal-paths}
@@ -150,7 +163,7 @@ subspace of $R$ scattered. By the $\Diam$ guesses, $X$ is countably compact,
 hereditarily separable, perfectly normal, and noncompact (refuting \law{N}),
 while continuous ordinal intervals inside $R$ let us force the free-sequence
 principles giving \law{A} (and hence \law{B} under $\CH$) without making $X$
-compact!
+compact.
 
 \paragraph{Higher-path variant ($\law{K} \land \law{A} \land \neg\law{N}$).}
 To reach $\frakb > \aleph_1$ and \law{K} alongside $\law{A} \land \neg\law{N}$,
@@ -162,14 +175,15 @@ ensuring that every compact subspace of $R$ lies inside a single finite-row
 terms of \emph{hit families} of old basic clopens $\mathcal{B}$. That
 clopen-trace invariant survives forcing the free-sequence principles, the
 thin-set principle, and $\frakb > \aleph_1$---yielding \law{K}, \law{A},
-\law{B}, \law{J}, and $\neg\law{N}$ simultaneously! (This also refutes
-$K = Hu \land L \land N$ and $K = L \land N$ at once.)
+\law{B}, \law{J}, and $\neg\law{N}$ simultaneously. (This also refutes
+$\law{K} \Leftrightarrow \law{Hu} \land \law{L} \land \law{N}$ and
+$\law{K} \Leftrightarrow \law{L} \land \law{N}$.)
 
 \section{Moving Branches, Labelled Towers, and Covering Algebras}
 \label{sec:specialized-27}
 
 Six further specialized constructions complete the web of separations among
-the fourteen further laws:
+the fourteen finer laws:
 
 \subsection{A $Q$-Set on a Moving Branch ($\law{L} \land \neg\law{A}$)}
 
@@ -201,7 +215,7 @@ moving branch creates an $\omega_1$-tower whose consecutive gaps are
 \emph{labelled} by the moving $Q$-set $x_\xi$. With $\frakb > \aleph_1$, a
 $Q$-set reading lemma turns gap labels into an interval-separation property
 making the tower compactification $\gamma\N$ completely normal with
-uncountable tightness (refuting \law{J}!). Guarded ccc separation posets
+uncountable tightness (refuting \law{J}). Guarded ccc separation posets
 (whose products with every reserved order stay ccc) preserve either a second
 Souslin tree or the free-set stages yielding \law{L} and $\SH$, giving
 $\neg\law{C}, \law{L}, \neg\law{J}$ together.
@@ -244,7 +258,7 @@ $A_c$ to $e$ and $h_e(i)$. Every cut acquires disjoint open neighbourhoods
 goodness condition forces every proposed simultaneous separator $g$ to tie
 $g(h_e(i)) = f_e(i)$ infinitely often on some ladder (refuting \law{F}).
 Meanwhile, each partition lives on its own coordinate, leaving fresh
-coordinates to witness the unpredictability principle and prove \law{Hp}!
+coordinates to witness the unpredictability principle and prove \law{Hp}.
 
 \subsection{Further Targeted Separations}
 
@@ -265,18 +279,18 @@ separate the remaining subtle pairs:
     $\mathrm{Aut}(\beta\N\setminus\N)$ and \law{Mp} across Miller and
     large-tower profiles.
   \item \textbf{Covered nodes, weighted hits, and ranked splitting:} supply
-    complete twenty-seven-law models with $\neg\law{L}$ over the $Q$-set
+    complete full-suite models with $\neg\law{L}$ over the $Q$-set
     tower profile and ranked $\GCH + \SH$ models with $\law{Hp} \land
     \law{F}$.
 \end{itemize}
 
-\section{The \NumCompleteModels\ Complete Twenty-Seven-Law Models}
+\section{The \NumCompleteModels\ Complete Models for the Full Suite}
 \label{sec:complete-27}
 
 A model is \emph{complete} for our classification if it decides \emph{all}
 twenty-seven laws simultaneously inside a single countable transitive model
 of $\ZFC$. \Cref{app:matrix-and-extrema} lists all \NumCompleteModels\
-complete twenty-seven-law models (none requiring a large cardinal), spanning
+complete models for the full suite (none requiring a large cardinal), spanning
 eleven exact profiles:
 \begin{itemize}
   \item $\CH$ with a Souslin tree (3 complete models, splitting on \law{Hp}
@@ -306,10 +320,10 @@ Note that in every one of the \NumCompleteModels\ complete models, \law{L} is
 
 Despite solving all \NumExactProfiles\ exact profiles, all nine sixteen-law
 extremes, and \NumMatrixSettled\ of \NumMatrixTotal\ matrix cells, the
-twenty-seven-law classification remains genuinely open in four well-defined
+full-suite classification remains genuinely open in four well-defined
 directions:
 
-\begin{openproblem}[The five undecided pairs among the fourteen further laws]
+\begin{openproblem}[The five undecided pairs among the finer laws]
 Settle $\law{K} \Rightarrow \law{B}$, $\law{A} \Rightarrow \law{B}$,
 $\law{I} \Rightarrow \law{T}$, $\law{I} \Rightarrow \law{J}$, and
 $\law{Mp} \Rightarrow \law{J}$ in $\ZFC$ (or construct countermodels). Note
@@ -317,37 +331,46 @@ that under $\CH$ or $\GCH$, all $20$ directed pairs among the five variable
 laws are already completely settled (\cref{thm:ch-gch-pairs}).
 \end{openproblem}
 
-\begin{openproblem}[The three surviving Boolean equations]
-Among all \NumFullAllowed\ assignments allowed by the \NumFullBasis\
-irredundant clauses, only three Boolean equations of arity at most $3$ remain
-unrefuted by single models (with all allowed inputs witnessed):
-\[
-  \law{I} \stackrel{?}{=} \law{BN},\qquad
-  \law{T} \stackrel{?}{=} \law{X} \lor (\law{B} \land \neg\law{V}),\qquad
-  \law{Co} \stackrel{?}{=} \law{B} \land \law{Hp} \land \neg\law{F}.
-\]
-The first asks the single biggest question on the whole list: \emph{must
-$\CH$ hold if every infinite compact Hausdorff space without a nontrivial
-convergent sequence or point of countable $\pi$-character contains $\beta\N$?}
-(A fourth candidate, $\law{K} \stackrel{?}{=} \law{Hu} \land \law{O} \land
-\law{B}$, misses only the input $\neg\law{Hu}, \neg\law{O}, \law{B}$.)
+\begin{openproblem}[The three surviving candidate equivalences]
+Among all \NumFullAllowed\ truth-value combinations allowed by the
+\NumFullBasis\ generating implications, only three candidate equivalences
+involving at most three laws on the right-hand side remain unrefuted by
+single models (with all allowed inputs witnessed):
+\begin{enumerate}
+  \item Does every infinite compact Hausdorff space contain $\beta\N$, a point
+    of countable $\pi$-character, or a nontrivial convergent sequence if and
+    only if $\CH$ holds ($\law{I} \stackrel{?}{\Leftrightarrow} \law{BN}$)?
+  \item Does every compact Hausdorff space of cardinality at most $\cont$
+    admit a convergent subsequence in every sequence if and only if either
+    $2^{\aleph_1} > \cont$, or else every completely normal compactum is
+    sequentially compact while some separable sequentially compact compactum
+    exceeds $\cont$
+    ($\law{T} \stackrel{?}{\Leftrightarrow} \law{X} \lor (\law{B} \land \neg\law{V})$)?
+  \item Does $\MA(\aleph_1)$ hold if and only if \law{B} and \law{Hp} hold
+    while \law{F} fails
+    ($\law{Co} \stackrel{?}{\Leftrightarrow} \law{B} \land \law{Hp} \land \neg\law{F}$)?
+\end{enumerate}
+(A fourth candidate, $\law{K} \stackrel{?}{\Leftrightarrow} \law{Hu} \land
+\law{O} \land \law{B}$, misses only the input $\neg\law{Hu}, \neg\law{O},
+\law{B}$.)
 \end{openproblem}
 
-\begin{openproblem}[The \NumMatrixNeither\ unwitnessed matrix cells]
-Fill the \NumMatrixNeither\ unwitnessed profile--law cells (concentrated in
-Cells~2 and~6, plus Cell~1 $Q$ and Cell~2B $Q$ for \law{V} and \law{B}) and
-upgrade the \NumMatrixOneSide\ one-sided cells to either implications or
-independences.
+\begin{openproblem}[The \NumMatrixNeither\ unwitnessed matrix entries]
+Fill the \NumMatrixNeither\ unwitnessed entries in the profile--law matrix
+(concentrated in Cells~2 and~6, plus Cell~1 $Q$ and Cell~2B $Q$ for \law{V}
+and \law{B}) and upgrade the \NumMatrixOneSide\ one-sided entries to either
+implications or independences.
 \end{openproblem}
 
-\begin{openproblem}[The twenty-seven-law extremal gap]
-On all twenty-seven laws, the \NumFullBasis\ clauses allow scores between
-$1$ and $19$ (dropping \law{W}). Our single best universes currently achieve
-$15$ without large cardinals ($\OCA + \MA(\aleph_1)$ and the Hechler model,
-with $2$ and $4$ unsettled laws respectively) and $16$ from a supercompact
-cardinal ($\PFA$, leaving only \law{I} unsettled). At the lower end, the
-uniformising-tower $Q$-set model gives $1$ affirmation and $24$ refutations,
-leaving only \law{B} and \law{V} between us and the sharp lower bound of $1$:
-\emph{can a single universe simultaneously violate \law{B} and \law{V}
-alongside the other $24$ refutations?}
+\begin{openproblem}[The full-suite extremal gap]
+Excluding \law{W}, the \NumFullBasis\ generating implications permit between
+$1$ and $19$ affirmed laws in the full 27-law suite. Our single best
+universes currently affirm $15$ without large cardinals ($\OCA +
+\MA(\aleph_1)$ and the Hechler model, with $2$ and $4$ unsettled laws
+respectively) and $16$ from a supercompact cardinal ($\PFA$, leaving only
+\law{I} unsettled). At the lower end, the uniformising-tower $Q$-set model
+affirms $1$ law and refutes $24$, leaving only \law{B} and \law{V} between
+us and the sharp lower bound of $1$: \emph{can a single universe
+simultaneously refute \law{B} and \law{V} alongside the other $24$
+refutations?}
 \end{openproblem}

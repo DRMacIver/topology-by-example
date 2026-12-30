@@ -5,7 +5,20 @@ One-step Cohen and random forcings can separate $\covM$, $\nonM$, $\frakb$,
 and $\frakd$, yet they leave $\frakp = \frakt = \aleph_1$ and preserve Souslin
 trees. To force Martin's axiom, $\frakt > \aleph_1$, Souslin's hypothesis,
 $\OCA$, or combinations such as $\frakb = \aleph_1 < \fraks = \covM = \aleph_2$,
-we iterate ccc posets with \emph{finite supports}.
+we must apply forcing posets one after another along a transfinite sequence
+of length $\omega_2$, catching every new object of size $\aleph_1$ at some
+stage before the end.
+
+Using \emph{finite supports}---so that each condition constrains only
+finitely many coordinates---guarantees by the $\Delta$-system lemma that the
+countable chain condition survives every step and every limit stage, so no
+cardinals collapse. The trade-off is unavoidable: every nontrivial
+finite-support iteration of infinite length adds Cohen reals at limits of
+countable cofinality, forcing $\covM = \aleph_2$ (and hence \law{R} and
+$\neg\law{Z}$) at length $\omega_2$. Thus finite-support iterations cover
+every universe with $\covM > \aleph_1$, while universes with
+$\covM = \aleph_1$ (such as Borel's conjecture) require the proper
+countable-support iterations of \cref{ch:proper-and-large-cardinals}.
 
 \section{Finite-Support CCC Iterations and Martin's Axiom}
 \label{sec:fs-ccc}
@@ -87,7 +100,7 @@ on $\omega$ (fixing a Souslin tree $T \in M$ and noting that any
 $\sigma$-centred poset preserves $T$ as a Souslin tree, since each centred
 piece cannot contain two incompatible nodes forcing an uncountable antichain
 in $T$---in fact, the product of any $\sigma$-centred poset with a ccc poset
-is ccc!), one obtains the $\sigma$-centred variant:
+is ccc). One obtains the $\sigma$-centred variant:
 
 \begin{theorem}[$\MA(\sigma\text{-centred})$ with a Souslin tree]
 \label{thm:ma-sigma-souslin}
@@ -117,13 +130,13 @@ Recall Todor\v{c}evi\'c's \emph{Open Colouring Axiom} ($\OCA$,
 \cite{todorcevic-1989-oca}): for every separable metrizable space $X$ and
 every open subset $K_0 \subseteq [X]^2$ (identified with symmetric open
 subsets of $X \times X \setminus \Delta$), either $X$ is a countable union
-of $K_0$-homogeneous sets (pairs in $K_1 = [X]^2 \setminus K_0$), or there
+of $K_1$-homogeneous sets (where $K_1 = [X]^2 \setminus K_0$), or there
 is an uncountable $K_0$-homogeneous subset $Y \subseteq X$.
 
 Although $\OCA$ is an immediate consequence of $\PFA$ (which uses a
 supercompact cardinal), Todor\v{c}evi\'c \cite{todorcevic-1989-oca} and
 Veli\v{c}kovi\'c \cite{velickovic-1992-oca} showed that $\OCA + \MA(\aleph_1)
-+ \cont = 2^{\aleph_1} = \aleph_2$ is consistent relative to $\ZFC$ alone!
++ \cont = 2^{\aleph_1} = \aleph_2$ is consistent relative to $\ZFC$ alone.
 
 \begin{theorem}[Pure-$\ZFC$ model of $\OCA + \MA(\aleph_1)$ \cite{todorcevic-1989-oca}]
 \label{thm:oca-zfc}
@@ -166,9 +179,9 @@ together with $\MA(\aleph_1)$ forces $\cont = \aleph_2$.)
 
 Crucially, this model requires \emph{no large cardinal hypothesis}: it lives
 purely over $L$ (or any ground of $\GCH$), and in \cref{ch:extremes-and-matrix}
-it serves as the equal-weight $10/16$ champion \law{martin} for the sixteen
-topological laws while simultaneously refuting $\NSV$ and making all
-autohomeomorphisms of $\beta\N\setminus\N$ trivial (\law{Tr}).
+it serves as the $\law{martin}$ maximal universe for the frontier laws while
+simultaneously refuting $\NSV$ and making all autohomeomorphisms of
+$\beta\N\setminus\N$ trivial (\law{Tr}).
 \end{proof}
 
 \section{Preserving Ground Families Along Finite-Support Iterations}
@@ -180,7 +193,7 @@ when $\delta$ is a limit ordinal of uncountable cofinality (in particular,
 $\covM = \aleph_2$ at length $\omega_2$). Nevertheless, finite-support
 iterations can preserve \emph{small} witnesses for $\frakb = \aleph_1$,
 $\fraks = \aleph_1$, $\frakt = \aleph_1$, or $\frakp = \aleph_1$---provided
-every iterand satisfies a single uniform hitting condition!
+every iterand satisfies a single uniform hitting condition.
 
 \begin{definition}[Eventually hitting families]
 \label{def:eventually-hitting}
@@ -248,20 +261,22 @@ $\omega \to \omega$, pick a countable sequence of $\mathbb{P}_{\beta_n}$-names
 bounding $\dot{g}$ on tails: at each $n$, the outer bound in $M[G_{\beta_n}]$
 takes only countably many values for $\dot{g}(k)$ along maximal antichains,
 so the inductive hypothesis gives a single $f_\alpha$ (above a common stage
-$\sup_n \alpha_n < \omega_1$) escaping $\dot{g}$!
+$\sup_n \alpha_n < \omega_1$) escaping $\dot{g}$.
 \end{proof}
 
-This single preservation schema powers four cornerstone finite-support
-iterations of length $\omega_2$ over $M \models \GCH$:
+This single preservation schema powers four finite-support iterations of
+length $\omega_2$ over $M \models \GCH$ (each realising a distinct cell of
+exact laws with $\covM = \aleph_2$):
 \begin{enumerate}
-  \item \textbf{Finite-support random iteration (Model A):} iterating random
+  \item \textbf{Finite-support random iteration:} iterating random
     forcing $\Random(1)$ with finite supports keeps $\frakb = \aleph_1$
     (random forcing is $\omega^\omega$-bounding, so ground unbounded families
-    survive every successor and limit step!), while Cohen reals added at
-    limits drive $\covM = \aleph_2$, and random reals drive
+    survive every successor and limit step), while Cohen reals added at
+    limits drive $\covM = \aleph_2$, random reals drive
     $\nonM = \frakd = \aleph_2$, and $\fraks = \aleph_1$ as well because a
     ground-model splitting family survives both random forcing and
-    finite-support limits).
+    finite-support limits. (Topologically, this yields \law{R}, \law{M}, and
+    \law{Me} while keeping \law{D} and $\neg\law{Hu}$.)
   \item \textbf{Finite-support Hechler iteration:} Hechler forcing
     $\Hechler$ consists of pairs $(s, f)$ with $s \in \omega^{<\omega}$ and
     $f \in \omega^\omega$, ordered by $(t, g) \le (s, f)$ if $s \subseteq t$,
@@ -270,8 +285,9 @@ iterations of length $\omega_2$ over $M \models \GCH$:
     Iterating $\Hechler$ with finite supports of length $\omega_2$ yields
     $\frakb = \frakd = \covM = \nonM = \cont = \aleph_2$ while keeping
     $\fraks = \aleph_1$ (by Baumgartner--Dordal \cite{baumgartner-dordal-1985}:
-    a ground splitting family survives Hechler forcing!) and preserving
-    ground-model Souslin trees.
+    a ground splitting family survives Hechler forcing) and preserving
+    ground-model Souslin trees. (Topologically, this yields \law{Hu}, \law{Me},
+    \law{R}, \law{M}, and \law{D}.)
   \item \textbf{Finite-support Canjar iteration:} iterating Mathias-style
     forcings $\Mathias(\mathcal{U})$ associated with selective/Canjar
     ultrafilters $\mathcal{U}$ that keep a fixed ground unbounded family
@@ -279,7 +295,7 @@ iterations of length $\omega_2$ over $M \models \GCH$:
     \cont = \aleph_2$ while preserving ground-model Souslin trees (Cell~3
     in \cref{ch:realising-101}).
   \item \textbf{Finite-support $Q$-set / narrow iterations:} interleaving
-    almost-disjoint coding posets (which are $\sigma$-centred!) with Hechler,
+    almost-disjoint coding posets (which are $\sigma$-centred) with Hechler,
     Canjar, or Cohen stages creates an uncountable $Q$-set while keeping
     $\frakb = \aleph_1$ or $\fraks = \aleph_1$ and preserving Souslin trees.
 \end{enumerate}
@@ -290,14 +306,14 @@ iterations of length $\omega_2$ over $M \models \GCH$:
 How do we toggle Souslin's hypothesis (\law{O}) from false (\textsf{T}) to
 true (\textsf{S}) without disturbing cardinal characteristics or creating
 uncountable $Q$-sets? Standard $\MA(\aleph_1)$ destroys all Souslin trees,
-but it also raises $\frakt = \cont$ and forces an uncountable $Q$-set!
+but it also raises $\frakt = \cont$ and forces an uncountable $Q$-set.
 
 The remedy is a \emph{coherent Souslin tree} $T \in M$ (built under $\Diam$):
 an $\omega_1$-tree $T \subseteq \omega_1^{<\omega_1}$ (or $2^{<\omega_1}$)
 such that any two nodes $s, t \in T$ at the same level $\alpha$ differ on
 only \emph{finitely} many coordinates below $\alpha$. Because of coherence,
 flipping finitely many bits yields automorphisms carrying any node to any
-other node at the same level!
+other node at the same level.
 
 \begin{theorem}[Coherent-tree $\MA$ and killing all Souslin trees]
 \label{thm:coherent-tree}
@@ -311,7 +327,7 @@ $\aleph_1$ whose product $\dot{\mathbb{Q}} \times \check{T}$ remains ccc.
     $\frakb = \fraks = \covM = \nonM = \frakd = \cont = 2^{\aleph_1} = \aleph_2$.
   \item Now force over the resulting model with $T$ itself (ordered upside
     down). Because $T$ is a Souslin tree, forcing with $T$ is ccc and adds
-    \emph{no new reals}!
+    \emph{no new reals}.
   \item In the final extension $M[G_{\omega_2}][b]$, \emph{Souslin's
     hypothesis holds}: every Souslin tree $S \in M[G_{\omega_2}]$ either has
     ccc product with $T$ (and is therefore specialised during the iteration)
@@ -350,5 +366,5 @@ This one-paragraph argument simultaneously explains why:
     (the $Q$-set \textsf{S} columns in \cref{ch:realising-101}) requires a
     genuinely different approach: \emph{destroying proposed Souslin trees
     directly} inside the iteration rather than forcing with a single Souslin
-    tree at the end!
+    tree at the end.
 \end{itemize}

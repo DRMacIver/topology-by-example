@@ -1,210 +1,275 @@
-\chapter{Ultrafilters and the Stone--\v{C}ech Remainder $\beta\N\setminus\N$}
+\chapter{Ultrafilters, $\beta\N\setminus\N$, and MAD Families}
 \label{ch:ultrafilters-and-beta-n}
 
-The Stone--\v{C}ech remainder $\omega^* = \beta\N \setminus \N$ is the
-Stone space of the Boolean algebra $\mathcal{P}(\N)/\mathrm{fin}$: its
-points are the nonprincipal ultrafilters on $\N$, and its clopen sets are
-the sets $A^* = \{u \in \omega^* : A \in u\}$ for infinite $A \subseteq \N$.
-Because $\mathcal{P}(\N)/\mathrm{fin}$ is the universal quotient of the
-power set of a countable set, nearly every question about $\omega^*$---its
-autohomeomorphisms, Rudin--Keisler order, $P$- and $Q$-points, operator
-properties of $C(\omega^*)$, and maximal almost-disjoint families---is
-deeply independent of $\ZFC$.
+The Stone--\v{C}ech remainder $\omega^* = \beta\N\setminus\N$ translates
+combinatorics on $\pow{\omega}/\mathrm{Fin}$ directly into compact
+zero-dimensional topology. In this final chapter we treat five flagship
+independence theorems on $\omega^*$, ultrafilters on $\omega_1$, and
+almost disjoint families: triviality of autohomeomorphisms and Moore's
+Problem~1 without large cardinals, near coherence and Rudin--Keisler images
+in the Miller model, coherent binary sequences on $\omega_1$, the Nikodym
+cardinal $\mathfrak{ni}$, and Kat\v{e}tov-maximal, uniform, and weakly tight
+MAD families. We close with a brief epilogue returning to the question with
+which the book began.
 
-\section{Automorphisms of $\omega^*$}
-\label{sec:aut-omega-star}
+\section{Autohomeomorphisms of $\beta\N\setminus\N$ and Moore's Problem~1}
+\label{sec:app-aut-omega-star}
 
-An autohomeomorphism $h : \omega^* \to \omega^*$ is \emph{trivial} if it is
-induced by a bijection $e : A \xrightarrow{\sim} B$ between cofinite subsets
-of $\N$, meaning that $h(u) = e_*(u)$ (the pushforward ultrafilter along $e$)
-for every $u \in \omega^*$. Recall law~\law{Tr} from \cref{ch:further-laws}:
-\emph{every autohomeomorphism of $\omega^*$ is trivial}.
+An autohomeomorphism of $\omega^*$ is \emph{trivial} if it is induced by a
+bijection between two cofinite subsets of $\N$ (law~\law{Tr}). Under $\CH$,
+Parovi\v{c}enko's theorem yields $2^{\cont}$ autohomeomorphisms, only
+$\cont$ of which are trivial. Under $\OCA$ (and hence under $\PFA$, or in
+the pure-$\ZFC$ $\OCA + \MA(\aleph_1)$ model of \cref{thm:oca-zfc}), every
+autohomeomorphism of $\omega^*$ is trivial.
 
-\subsection{Triviality Under $\OCA$ (No Large Cardinals)}
+Moore's Problem~1 asks whether $2^{\aleph_0} < 2^{\aleph_1}$ forces every
+autohomeomorphism of $\omega^*$ to be trivial. Farah and Shelah
+\cite{farah-shelah-2014-trivial-aut} proved the consistency of a positive
+answer starting from a measurable cardinal. Using a combined Cohen and
+Silver forcing model, one obtains the same separation \emph{without any
+large cardinal}.
 
-By Todor\v{c}evi\'c--Veli\v{c}kovi\'c (and Shelah--Stepr\={a}ns under
-$\PFA$), the Open Colouring Axiom ($\OCA$) alone implies that every
-autohomeomorphism of $\omega^*$ is trivial! Combined with
-\cref{thm:oca-zfc} (which constructs $\OCA + \MA(\aleph_1)$ by a
-finite-support ccc iteration of length $\omega_2$ with \emph{no large
-cardinal}), we obtain the consistency of \law{Tr} purely over an arbitrary
-countable transitive model of $\ZFC + \GCH$.
-
-\subsection{Nontriviality Under $\CH$}
-
-On the other side, Walter Rudin (1956) proved under $\CH$ that there are
-$2^{\cont}$ autohomeomorphisms of $\omega^*$, whereas there are only $\cont$
-trivial ones (since there are only $\cont$ bijections between cofinite
-subsets of $\N$). Even more vividly, using a $P$-point under $\CH$
-(Ketonen's theorem, \cref{thm:ketonen}), one glues a $P$-point to its image
-under a fixed-point-free involution to construct an explicit autohomeomorphism
-$h : \omega^* \to \omega^*$ that is induced by \emph{no} self-map
-$g : \N \to \N$ at all (and therefore cannot be trivial, since every trivial
-autohomeomorphism is induced by extending its cofinite bijection arbitrarily
-to $\N$).
-
-\subsection{Moore's Problem 1, Strict Powers, and Permutation Towers}
-
-Beyond pure $\OCA$ versus $\CH$, forcing separates triviality of
-$\mathrm{Aut}(\omega^*)$ from $\MA(\aleph_1)$ and from $\CH$ across the
-matrix of Part~\ref{part:universes}:
-\begin{itemize}
-  \item \textbf{Silver--Cohen reaching sets and permutation towers:} as seen
-    in \cref{ch:extremes-and-matrix,ch:twenty-seven-frontier}, \law{Tr} holds
-    in Cell~6 plain~\textsf{T} (a random-automorphism model using
-    $\aleph_2$ random reals and averaging over coordinate permutations) and
-    in Cell~8 plain~\textsf{S} (via reaching sets), yet fails in the
-    Miller model and in permutation-tower models with $\law{X} \land \law{L}
-    \land \neg\law{Tr}$.
-  \item \textbf{Strict-power constructions:} control precisely how many
-    cofinal chains and homeomorphism orbits exist on $\omega^*$ when
-    $2^{\aleph_1} > \cont$ versus $2^{\aleph_1} = \cont$.
-\end{itemize}
-
-\section{Near Coherence of Filters and Rudin--Keisler Images in the Miller Model}
-\label{sec:ncf-miller}
-
-Two nonprincipal ultrafilters $u, v \in \omega^*$ are \emph{nearly
-coherent} if there exists a finite-to-one map $f : \N \to \N$ such that
-$f_*(u) = f_*(v)$. Blass and Shelah proved that the \emph{Near Coherence of
-Filters} principle ($\mathsf{NCF}$: every two nonprincipal ultrafilters on
-$\N$ are nearly coherent) holds in the iterated Miller model
-(Cell~10, \cref{sec:cs-cells})!
-
-In fact, Blass's grouping argument in the Miller model yields two striking
-topological consequences for $\omega^*$:
-\begin{enumerate}
-  \item \textbf{Small-character projections.} Sending each natural number to
-    the first cut above it in a finite-to-one grouping sends a reaping family
-    of size $< \cont$ to a base for the projected ultrafilter. Thus every
-    nonprincipal ultrafilter in the Miller model has a Rudin--Keisler image
-    of character strictly below $\cont$ (indeed $\fraku = \aleph_1 < \cont =
-    \aleph_2$)!
-  \item \textbf{Common limits and compression.} By $\mathsf{NCF}$, every free
-    ultrafilter shares a common nonprincipal finite-to-one image with one
-    fixed ultrafilter $u_0$. The sequences of principal ultrafilters obtained
-    from these maps produce a cover of $\omega^*$ by $\cont$ cluster sets,
-    and in any family of more than $\cont$ points of $\omega^*$, uncountably
-    many share a single such finite-to-one image!
-\end{enumerate}
-
-\section{$P$-Points, $Q$-Points, and $\cont$-Chain Points}
-\label{sec:p-q-points}
-
-Special classes of ultrafilters dictate the local topology of $\omega^*$:
-\begin{itemize}
-  \item A \textbf{$P$-point} is a nonprincipal ultrafilter $u$ such that every
-    countable intersection of sets in $u$ contains a pseudointersection in
-    $u$ (equivalently, every $G_\delta$ containing $u$ is a neighbourhood of
-    $u$ in $\omega^*$).
-  \item A \textbf{$Q$-point} is a nonprincipal ultrafilter $u$ such that for
-    every partition of $\N$ into finite sets, some member of $u$ meets each
-    piece in at most one point.
-  \item A \textbf{Ramsey (selective) ultrafilter} is one that is both a
-    $P$-point and a $Q$-point (equivalently, every colouring
-    $[\N]^2 \to 2$ has a homogeneous set in $u$).
-\end{itemize}
-
-By Ketonen's theorem (\cref{thm:ketonen}), $\frakd = \cont$ (in particular
-$\CH$ or $\MA$) implies the existence of $P$-points. By contrast:
-\begin{itemize}
-  \item \textbf{The Silver model} (countable-support iteration of Silver
-    forcing of length $\omega_2$) provides a classic arena for studying
-    $Q$-points and $P$-points---contrasting with Shelah's celebrated model
-    with \emph{no} $P$-points at all, obtained by a countable-support
-    iteration of Grigorieff-style forcing killing each $P$-point in turn.
-  \item \textbf{$\cont$-chain points in the Cohen model:} a point $u \in
-    \omega^*$ is a \emph{$\cont$-chain point} if it is the limit of a
-    well-ordered $\cont$-sequence of points (or lies in the intersection of
-    a strictly decreasing $\cont$-chain of clopen sets with no smaller
-    intersection). By studying Cohen meets in $\omega^*$, forcing determines
-    precisely how $\cont$-chain points and weak $P$-points coexist when
-    $\covM = \cont > \nonM = \aleph_1$.
-\end{itemize}
-
-\section{Coherent Ultrafilters on $\omega_1$}
-\label{sec:coherent-omega1}
-
-Moving from $\omega$ to $\omega_1$, a sequence of ultrafilters or a
-system of decisions on $\omega_1$ is \emph{coherent} if every two members
-agree modulo the nonstationary ideal (or bounded sets) on a club or large
-set. Under $\PFA + 2^{\aleph_1} = \aleph_2$ (assuming a supercompact
-cardinal), strong reflection forces coherent decision systems on $\omega_1$
-to trivialise (analogous to triviality of $\mathrm{Aut}(\omega^*)$ under
-$\OCA$), whereas under $\Diam$ diagonalisation constructs wildly
-non-coherent sequences of decisions on $\omega_1$ that cannot be captured
-by any single global ultrafilter.
-
-\section{Nikodym, Vitali--Hahn--Saks, and Grothendieck Properties}
-\label{sec:nikodym-vhs-grothendieck}
-
-A Boolean algebra $\mathcal{A}$ (viewed through its Stone space
-$\mathrm{St}(\mathcal{A})$ and the Banach space $C(\mathrm{St}(\mathcal{A}))$)
-has:
-\begin{itemize}
-  \item the \textbf{Grothendieck property} if every weak$^*$ convergent
-    sequence of bounded finitely additive signed measures on $\mathcal{A}$
-    converges weakly;
-  \item the \textbf{Nikodym property} if every pointwise bounded sequence of
-    bounded finitely additive signed measures on $\mathcal{A}$ is uniformly
-    bounded;
-  \item the \textbf{Vitali--Hahn--Saks (VHS) property} if every pointwise
-    convergent sequence of bounded finitely additive signed measures on
-    $\mathcal{A}$ is uniformly strongly additive.
-\end{itemize}
-It is a theorem of Molto/Schachermayer that $\mathrm{VHS} \iff
-\mathrm{Nikodym} + \mathrm{Grothendieck}$ (and every $\sigma$-complete
-Boolean algebra has all three properties). For $\mathcal{P}(\N)/\mathrm{fin}$,
-all three hold in $\ZFC$! However, for \emph{subalgebras} of
-$\mathcal{P}(\N)$ (and for sequence-weight spaces on $\beta\N$), forcing
-constructions distinguish Nikodym, VHS, and Grothendieck cleanly---showing
-for instance that under $\frakp = \cont$ (or via $\mathrm{Aut}(\beta\N)$
-operator bounds and sequence weights), one can construct subalgebras of
-$\mathcal{P}(\N)$ satisfying Grothendieck without Nikodym, and vice versa.
-
-\section{Kat\v{e}tov-Maximal, Uniform, and Weakly Tight MAD Families}
-\label{sec:katetov-mad}
-
-Finally, let $\mathcal{A} \subseteq [\N]^\omega$ be an infinite
-\emph{maximal almost-disjoint} (MAD) family, and let $\mathcal{I}(\mathcal{A})$
-be the ideal on $\N$ generated by finite sets and finite unions of members
-of $\mathcal{A}$. Given two ideals $\mathcal{I}, \mathcal{J}$ on $\N$, the
-\emph{Kat\v{e}tov order} $\mathcal{I} \le_K \mathcal{J}$ holds if there is a
-function $f : \N \to \N$ such that $f^{-1}(A) \in \mathcal{J}$ for every
-$A \in \mathcal{I}$.
-
-A MAD family $\mathcal{A}$ is \emph{Kat\v{e}tov-maximal} (or
-\emph{uniform} / \emph{weakly tight}) according to how maps $f : \N \to \N$
-interact with $\mathcal{I}(\mathcal{A})$. A crisp combinatorial theorem
-(using finite-to-one approximations that preserve ideals in both directions)
-proves:
-\begin{theorem}[Tight Kat\v{e}tov-uniform MAD families are Kat\v{e}tov-maximal]
-\label{thm:katetov-maximal}
-Every tight Kat\v{e}tov-uniform MAD family $\mathcal{A}$ on $\N$ is
-Kat\v{e}tov-maximal: there is no strictly stronger non-trivial ideal
-receiving a Kat\v{e}tov reduction from $\mathcal{I}(\mathcal{A})$ within
-the admissible profile class.
+\begin{theorem}[Independence of Moore's Problem~1 without large cardinals]
+\label{thm:app-moore-p1}
+The implication ``$2^{\aleph_0} < 2^{\aleph_1} \Rightarrow$ every
+autohomeomorphism of $\omega^*$ is trivial (\law{Tr})'' is independent of
+$\ZFC$, with no large cardinal hypothesis required.
 \end{theorem}
 
-Under $\CH$, $\MA(\aleph_1)$, or suitable $\fraka$-preserving iterations,
-such tight Kat\v{e}tov-uniform MAD families exist---closing our circle back
-to the very first combinatorial cardinals ($\frakp, \frakt, \fraks, \fraka,
-\frakb, \frakd, \covM, \nonM$) with which this monograph began.
+\begin{proof}
+\emph{Affirmative side.} Whenever $2^{\aleph_0} = 2^{\aleph_1}$ (for
+instance, in any model with $\MA(\aleph_1)$ and a nontrivial
+autohomeomorphism, or any $\neg\CH$ model with $2^{\aleph_0} = 2^{\aleph_1}$),
+the premise $2^{\aleph_0} < 2^{\aleph_1}$ is false, so the implication holds
+vacuously.
 
-\begin{summarybox}[Epilogue]
-We started with two elementary questions: whether every sequence in the
-Cantor cube $2^{\omega_1}$ has a convergent subsequence, and whether
-cofinite $\omega_1$ admits a nonconstant path. Answering them demanded
-eighteen chapters, from exact $\ZFC$ translations and Pareto frontiers,
-through countable transitive models, proper iterations, and Cicho\'n's
-maximum, to the \NumExactProfiles\ exact universes, the guided-capture
-constructions, the \NumMatrixSettled\ settled cells of the $101 \times 14$
-matrix, and forcing resolutions spanning compact Hausdorff spaces,
-topological groups, Moore spaces, selection principles, and $\omega^*$.
-Yet the deepest lesson of the classification is modest and concrete:
-\emph{no single model of set theory is simply ``good'' or ``bad'' for
-topology}. Every axiom buys theorems at a measurable price, every
-consistency proof leaves explicit frontiers open, and the landscape of
-set-theoretic universes for topology is every bit as rich as the landscape
-of topological spaces itself.
-\end{summarybox}
+\emph{Countermodel without large cardinals.} In the combined Cohen and
+Silver forcing model (contrast Farah--Shelah \cite{farah-shelah-2014-trivial-aut},
+who used a measurable cardinal), the strict power inequality
+$2^{\aleph_0} < 2^{\aleph_1}$ holds, while every automorphism of
+$\pow{\omega}/\mathrm{Fin}$ is induced by a relation on $\omega$ with
+finite rows. By the standard lifting argument for trivial automorphisms,
+every such finite-row relation is induced modulo finite sets by a bijection
+between cofinite subsets of $\N$, proving \law{Tr}.
+\end{proof}
+
+\section{Near Coherence and Rudin--Keisler Images in the Miller Model}
+\label{sec:app-miller-images}
+
+Two free ultrafilters $\mathcal{U}, \mathcal{V}$ on $\omega$ are
+\emph{nearly coherent} if there exists a finite-to-one map $f : \omega \to
+\omega$ such that $f(\mathcal{U}) = f(\mathcal{V})$. By Blass and Shelah
+\cite{blass-shelah-1989-near-coherence}, the principle of near coherence of
+filters (NCF) holds in the countable-support Miller model
+(\cref{sec:concrete-proper}), where $\frakr = \aleph_1 < \frakg = \frakd =
+\cont = \aleph_2$.
+
+\begin{theorem}[Three consequences of near coherence in the Miller model]
+\label{thm:app-miller-images}
+In the countable-support Miller model (no large cardinals required), all
+three of the following hold, refuting the corresponding $\GCH$ or $\CH$
+behaviours:
+\begin{enumerate}
+  \item For every fixed free ultrafilter $\mathcal{U}$, there is a family
+    of at most $\cont$ free ultrafilters containing a Rudin--Keisler image
+    of $\mathcal{U}$ below every free ultrafilter (leaving no incomparable
+    partner outside the family; compare Goto \cite{goto-2000-comparability},
+    Proposition~10.4).
+  \item Every free ultrafilter on $\omega$ admits a free finite-to-one image
+    of character at most $\aleph_1 < \cont$, answering Hart and van Mill
+    \cite{hart-van-mill-1990-open-problems}, Question~24.
+  \item The space $\omega^*$ is covered by fewer than $2^{\cont}$ cluster
+    sets of sequences of principal ultrafilters.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+All three assertions follow from NCF and the small character bound in the
+Miller model:
+(1) The free Rudin--Keisler images of a fixed free ultrafilter $\mathcal{U}$
+form a family of size at most $|\omega^\omega| = \cont$. By NCF, every free
+ultrafilter shares a common finite-to-one image with $\mathcal{U}$, leaving
+no incomparable partner for that family. (Under $\GCH$, by contrast,
+shrinking clopen sets avoids any $\aleph_1$ given tests and yields an
+incomparable partner.)
+
+(2) In the Miller model, every free ultrafilter has a free finite-to-one
+image generated by at most $\aleph_1$ sets. Since $\cont = \aleph_2 >
+\aleph_1$, this image has character strictly below $\cont$. (Under $\CH$,
+every free ultrafilter on $\omega$ has character exactly $\cont$.)
+
+(3) By NCF, every free ultrafilter shares a common free finite-to-one image
+with a fixed ultrafilter $\mathcal{U}$. Because there are only $\cont$
+finite-to-one maps $\omega \to \omega$, sequences of principal ultrafilters
+yield a cover by fewer than $2^{\cont}$ cluster sets. (Under $\GCH$,
+decreasing clopen sets avoid any $\aleph_1$ cluster sets since convergent
+sequences in $\beta\N$ are eventually constant.)
+\end{proof}
+
+\section{Coherent Binary Sequences on $\omega_1$}
+\label{sec:app-coherent-omega1}
+
+Does every coherent binary colouring on countable initial segments of
+$\omega_1$ admit a uniform ultrafilter on $\omega_1$ that eventually decides
+every initial segment modulo finite sets? Todor\v{c}evi\'c
+\cite{todorcevic-1989-partition} proved that $\PFA$ answers this positively,
+while $\Diam$ provides a counterexample.
+
+\begin{theorem}[Independence for deciding uniform ultrafilters on $\omega_1$]
+\label{thm:app-coherent-omega1}
+The existence of a uniform ultrafilter on $\omega_1$ deciding every
+coherent binary colouring of countable initial segments is independent of
+$\ZFC$:
+\begin{enumerate}
+  \item Under $\Diam$ (no large cardinals), there exists a coherent binary
+    colouring decided by no uniform ultrafilter.
+  \item Under $\PFA$ (consistent relative to a supercompact cardinal), such a
+    deciding uniform ultrafilter exists (\cite{todorcevic-1989-partition},
+    Theorem~8.13).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Under $\Diam$, build a coherent binary colouring of countable initial
+segments level by level. Whenever $\Diam$ guesses an uncountable subset
+$A \subseteq \omega_1$ at a countable limit $\alpha$ together with a colour
+flag $i \in \{0, 1\}$, extend the colouring at $\alpha$ so that an
+increasing cofinal subsequence of $A \cap \alpha$ avoids colour $i$, while
+preserving coherence with all earlier rows (only finitely many disagreements
+with each prior row). Consequently, on every uncountable subset $A$, neither
+colour is eventually decided modulo finite sets on all initial segments,
+ruling out every uniform ultrafilter.
+
+(2) Under $\PFA$ (with its consequences $2^{\aleph_1} = \cont = \aleph_2$),
+for each coherent sequence a proper forcing chooses a decision meeting each
+of at most $\aleph_1$ previously selected base sets uncountably often.
+Iterating these choices across all coherent sequences and extending by the
+cocountable filter yields the desired uniform ultrafilter.
+\end{proof}
+
+\section{The Nikodym Cardinal $\mathfrak{ni}$}
+\label{sec:app-nikodym}
+
+A compact Hausdorff space $K$ has the \emph{Nikodym property} if every
+pointwise bounded sequence of signed regular Borel measures on the clopen
+algebra of $K$ is uniformly bounded. Let $\mathfrak{ni}$ denote the least
+weight of an infinite compact Hausdorff space with the Nikodym property.
+Sobota \cite{sobota-2019-nikodym} established the fundamental bounds
+$\frakp \le \fraks \le \mathfrak{ni} \le \cont$.
+
+\begin{theorem}[Independence of $\mathfrak{ni} = \frakp$ \cite{sobota-2019-nikodym}]
+\label{thm:app-nikodym}
+The equality $\mathfrak{ni} = \frakp$ is independent of $\ZFC$ (without
+large cardinals).
+\end{theorem}
+
+\begin{proof}
+If $\frakp = \cont$ (for example, under $\CH$ or $\MA(\sigma\text{-centred})$),
+then $\frakp \le \mathfrak{ni} \le \cont$ forces $\mathfrak{ni} = \frakp$
+(note that $\omega^*$ itself has weight $\cont$ and the Nikodym property by
+Nikodym's classical theorem).
+
+Conversely, assume $\frakp = \aleph_1 < \fraks$ (which holds, for instance,
+in Cell~1, Cell~2, Cell~2B, Cell~3, or Cell~4 of \cref{ch:realising-101}).
+Any infinite compact Hausdorff space containing a nontrivial convergent
+sequence fails the Nikodym property, as witnessed by multiples of
+differences of point masses along the sequence. On the other hand, by
+\cref{cor:law-W}, every compact Hausdorff space of weight strictly less than
+$\fraks$ is sequentially compact and therefore contains a nontrivial
+convergent sequence. Hence $\mathfrak{ni} \ge \fraks > \aleph_1 = \frakp$.
+\end{proof}
+
+\section{Kat\v{e}tov-Maximal, Uniform, and Weakly Tight MAD Families}
+\label{sec:app-katetov-mad}
+
+Recall that a maximal almost disjoint (MAD) family $\mathcal{A}$ on $\omega$
+generates an ideal $\mathcal{I}(\mathcal{A})$ of sets covered by finitely
+many members of $\mathcal{A}$ modulo finite sets. Given two ideals
+$\mathcal{I}, \mathcal{J}$ on $\omega$, $\mathcal{I} \le_K \mathcal{J}$ in
+the \emph{Kat\v{e}tov order} if there exists a function $f : \omega \to
+\omega$ with $f^{-1}(I) \in \mathcal{J}$ for all $I \in \mathcal{I}$.
+A MAD family $\mathcal{A}$ is \emph{Kat\v{e}tov-maximal} if its ideal is
+maximal among MAD ideals (compare Arciga-Alejandre--Hru\v{s}\'ak--Mart\'inez-Ranero
+\cite{arciga-hrusak-martinez-ranero-2013} and Guzm\'an
+\cite{guzman-katetov-mad}), \emph{Kat\v{e}tov-uniform} if every positive
+set supports a restriction reducing back to $\mathcal{I}(\mathcal{A})$
+\cite{hrusak-garcia-ferreira-2001}, and \emph{tight} (respectively,
+\emph{weakly tight}) if every countable family of positive sets admits a
+single ideal member meeting all (respectively, infinitely many) of them
+in an infinite set.
+
+\begin{theorem}[MAD families in the Kat\v{e}tov order under $\CH$ and $\Diam$]
+\label{thm:app-katetov-mad}
+\begin{enumerate}
+  \item Under $\CH$ (no large cardinals), there exists a tight,
+    Kat\v{e}tov-uniform, Kat\v{e}tov-maximal MAD family on $\omega$
+    \cite{hrusak-garcia-ferreira-2001,arciga-hrusak-martinez-ranero-2013}.
+  \item Under $\Diam$ (no large cardinals), there exists a Kat\v{e}tov-maximal
+    MAD family on $\omega$ that is not weakly tight (and hence not tight).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Construct by recursion under $\CH$ a tight MAD family $\mathcal{A}$
+together with finite-to-one maps preserving $\mathcal{I}(\mathcal{A})$ under
+both images and preimages, ensuring that every $\mathcal{I}(\mathcal{A})$-positive
+set contains the range of one of these maps (when adjoining a new set
+orthogonal to earlier rows, close it under the countably many maps in both
+directions and remove finitely many predecessors from each set in the
+enumeration; the resulting disjoint pieces preserve the generated ideal).
+This makes $\mathcal{A}$ tight and Kat\v{e}tov-uniform. To verify
+Kat\v{e}tov-maximality (following Hru\v{s}\'ak and Garc\'ia-Ferreira
+\cite{hrusak-garcia-ferreira-2001}), given a reduction to another MAD ideal
+$\mathcal{I}(\mathcal{B})$, tightness forces all but finitely many members
+of $\mathcal{B}$ to have small images; discarding the exceptions, selecting
+preimages on the remaining positive image, and applying uniformity reverses
+the reduction.
+
+(2) Using $\Diam$ to kill potential witnesses along an $\omega_1$-recursion,
+construct a Kat\v{e}tov-maximal MAD family carrying a sequence of positive
+columns such that every member of the generated ideal meets only finitely
+many columns in an infinite set. This directly refutes weak tightness (and
+hence tightness). (Compare Guzm\'an \cite{guzman-katetov-mad}, who built a
+weakly tight Kat\v{e}tov-maximal non-tight family under $\frakh = \cont$;
+whether every Kat\v{e}tov-maximal MAD family can consistently be tight
+remains open.)
+\end{proof}
+
+\section*{Epilogue: Back to Where a Topologist Wants to Live}
+\addcontentsline{toc}{section}{Epilogue: Back to Where a Topologist Wants to Live}
+
+We opened this volume with two concrete questions: whether every sequence in
+$2^{\omega_1}$ admits a convergent subsequence, and whether cofinite
+$\omega_1$ admits a nonconstant continuous path. Looking back across all
+four parts, a clear picture emerges:
+\begin{itemize}
+  \item \textbf{Pure $\ZFC$ fixes the exact trade-offs.} Eighteen minimal
+    generating implications reduce the $8{,}192$ truth-value assignments on
+    the exact laws to \NumExactProfiles\ admissible profiles; one equivalence
+    and ten implications pin down both Pareto frontiers of the frontier laws
+    (seven maximal sets and two minimal sets); and \NumFullBasis\ generating
+    implications govern the full 27-law suite.
+  \item \textbf{There is no single nicest or nastiest universe.} Even on the
+    frontier laws, Martin's axiom trades away \law{E} and \law{X}, the four
+    $\law{gap}$ sets trade away \law{C} and \law{Co} while splitting over
+    $\{\law{W}, \law{D}\}$ and $\{\law{R}, \law{Z}\}$, and demanding a
+    nonconstant path in cofinite $\omega_1$ cuts every maximal set from ten
+    laws down to seven. At the bottom, $\{\law{D}\}$ and
+    $\{\law{W}, \law{M}, \law{Me}\}$ are incomparable minima.
+  \item \textbf{Most of the landscape needs no large cardinals.} All
+    \NumExactProfiles\ exact profiles (realised as the exact spectrum of a
+    single Boolean forcing), all nine extremal universes for the frontier
+    laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, Cicho\'n's maximum with its
+    512-model cube, all \NumCompleteModels\ complete models for the full
+    suite, and $400$ of the \NumMatrixIndep\ fixed-profile independences
+    require no large cardinals at all.
+  \item \textbf{Rich structure remains open.} Fixing $\CH$, fixing
+    $\MA(\aleph_1)$, or fixing all of Cicho\'n's diagram still leaves
+    central topological questions genuinely undecided, and the three
+    surviving candidate equivalences of \cref{ch:twenty-seven-frontier}---above
+    all, whether \law{I} forces $\CH$---mark the clearest targets ahead.
+\end{itemize}
+
+The answer to ``where would a topologist want to live?'' is therefore not a
+single axiom, but a map of the admissible universes and the forcing bridges
+connecting them.

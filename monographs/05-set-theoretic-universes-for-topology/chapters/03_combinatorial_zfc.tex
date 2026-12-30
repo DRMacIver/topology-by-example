@@ -7,9 +7,9 @@ combinatorial set theory that binds together the thirteen exact laws of
 prove the classical $\ZFC$ combinatorial theorems (the $\Delta$-system lemma,
 Jensen's diamond-to-Souslin construction, Bell's theorem, almost-disjoint
 coding, Ketonen's $P$-point theorem, Luzin and Sierpi\'nski sets, and the
-closed-partition bound on $\frakd$), and deduce the exact \NumExactBasis-clause
-reduction from $2^{13} = 8{,}192$ Boolean assignments to the
-\NumExactProfiles\ admissible profiles.
+closed-partition bound on $\frakd$), and deduce the \NumExactBasis\
+generating $\ZFC$ implications that reduce the $2^{13} = 8{,}192$ truth-value
+assignments on the exact laws to the \NumExactProfiles\ admissible profiles.
 
 \section{van~Douwen's Diagram and Cicho\'n's Diagram}
 \label{sec:diagrams}
@@ -181,7 +181,7 @@ length $|\alpha| < \frakt$ and therefore admits an infinite
 pseudo-intersection $T_\alpha$. Since $\kappa < \frakt$, the entire sequence
 $(T_\alpha)_{\alpha < \kappa}$ has an infinite pseudo-intersection $P$. For
 each $\alpha < \kappa$, $P \subseteq^* T_{\alpha+1}$, so $P$ is not split by
-$S_\alpha$. Hence $\mathcal{S}$ is not splitting!
+$S_\alpha$. Hence $\mathcal{S}$ is not splitting.
 For $\fraks \le \frakd$, let $\mathcal{D}$ be a dominating family of strictly
 increasing functions in $\omega^\omega$. For each $f \in \mathcal{D}$, define
 the alternating interval set $S_f = \bigcup_{k<\omega} [f^{2k}(0), f^{2k+1}(0))$
@@ -191,7 +191,7 @@ strictly greater than $n$ (and define $h(n) = g(g(n))$). Pick
 $f \in \mathcal{D}$ with $h \le^* f$, so for all sufficiently large $m$ the
 interval $[m, f(m))$ contains at least two elements of $A$; in particular,
 every sufficiently large interval $[f^{2k}(0), f^{2k+1}(0))$ and every
-sufficiently large gap $[f^{2k+1}(0), f^{2k+2}(0))$ meets $A$! Thus both
+sufficiently large gap $[f^{2k+1}(0), f^{2k+2}(0))$ meets $A$. Thus both
 $A \cap S_f$ and $A \setminus S_f$ are infinite, so $\{S_f : f \in \mathcal{D}\}$
 is splitting.
 
@@ -216,7 +216,7 @@ all such $A$. Set $C = \{c_n : n < \omega\}$ where $c_n \in B_n$ satisfies
 $c_n > g(n)$. Then $C$ is infinite, meets each $B_n$ in a single point, and
 meets each other $A \in \mathcal{A}$ in only finitely many points (since
 $c_n > g(n) \ge f_A(n)$ for all large $n$). Thus $\mathcal{A}$ is not
-maximal! Finally, to see $\fraka \le \cont$ (in fact, there exists a MAD
+maximal. Finally, to see $\fraka \le \cont$ (in fact, there exists a MAD
 family of size $\cont$), note that the branches $\{q \restriction n : n < \omega\}$
 ($q \in 2^\omega$) form an almost disjoint family of size $\cont$ in
 $2^{<\omega} \cong \omega$, and Zorn's lemma extends it to a MAD family of
@@ -282,7 +282,7 @@ every $x \in S$ is either eventually $0$ or eventually $1$ on $A$:
 Since $A$ is infinite, each set in this countable union is closed and nowhere
 dense in $2^\omega$ (any finite partial assignment extends to a coordinate in
 $A \setminus m$ with the opposite value). Thus every non-splitting subset of
-$2^\omega$ is meagre! Taking the contrapositive, every nonmeagre subset of
+$2^\omega$ is meagre. Taking the contrapositive, every nonmeagre subset of
 $2^\omega$ is a splitting family, so $\fraks \le \nonM$.
 \end{proof}
 
@@ -486,17 +486,17 @@ $\aleph_1$ dense sets avoiding each real in $2^\omega$ would produce a real
 not in $2^\omega$.)
 
 (3) We show that every subset $Q \subseteq 2^\omega$ of cardinality
-$|Q| < \frakp$ is a $Q$-set! Since $\frakp = \frakt$
+$|Q| < \frakp$ is a $Q$-set. Since $\frakp = \frakt$
 (\cite{malliaris-shelah-2015-cofinality}), $\frakt > \aleph_1$ then makes
 every subset of $2^\omega$ of size $\aleph_1$ an uncountable $Q$-set. (More
 directly, under $\MA(\sigma\text{-centred})$, apply the exact same
 almost-disjoint coding poset $\mathbb{P}_A$ from (1) to the pairwise almost
-disjoint branch cones $\{q \restriction n : n < \omega\}$ for $q \in Q$!
+disjoint branch cones $\{q \restriction n : n < \omega\}$ for $q \in Q$.
 Given any $A \subseteq Q$, the generic set $B_A \subseteq 2^{<\omega}$ codes
 $A$ as $\{q \in Q : \exists m,\; \forall n \ge m,\; q \restriction n \notin
 B_A\}$, which is manifestly a countable union of relatively closed sets
-$Q \cap \{q : \forall n \ge m,\; q \restriction n \notin B_A\}$! Thus
-$A$ is relatively $F_\sigma$ in $Q$!)
+$Q \cap \{q : \forall n \ge m,\; q \restriction n \notin B_A\}$. Thus
+$A$ is relatively $F_\sigma$ in $Q$.)
 
 For the general implication $\frakp > \aleph_1 \Rightarrow \text{every }
 Q \subseteq 2^\omega \text{ of size } \aleph_1 \text{ is a } Q\text{-set}$,
@@ -530,7 +530,7 @@ and take unions at limit ordinals (note that if $\mathcal{F}$ is a proper
 filter with a base $\mathcal{B}$ of size $< \frakd = \cont$, then any
 countable decreasing sequence $A_0 \supseteq A_1 \supseteq \cdots$ in
 $\mathcal{F}$ has a pseudo-intersection $P$ such that $\mathcal{F} \cup \{P\}$
-still generates a proper filter!).
+still generates a proper filter.)
 
 Indeed, verify this key lemma: let $\mathcal{B}$ be a filter base of size
 $< \frakd$ containing the Fr\'echet filter, and let
@@ -546,7 +546,7 @@ leaving at most $\bigcup_{n < m} [0, g(n)]$ outside $A_m$). And for every
 $B \in \mathcal{B}$, for each of the infinitely many $n$ with
 $f_B(n) \le g(n)$, the point $f_B(n)$ belongs to $B \cap A_n \cap [0, g(n)]
 \subseteq B \cap P$; hence $B \cap P$ is infinite (if we choose $f_B(n) =
-\min((B \cap A_n) \setminus [0, n])$ so the points go to infinity!). Thus
+\min((B \cap A_n) \setminus [0, n])$ so the points go to infinity.) Thus
 $\mathcal{B} \cup \{P\}$ generates a proper filter.
 
 At successor step $\alpha + 1$, if some $A^\alpha_n \notin \mathcal{F}_\alpha$,
@@ -627,7 +627,7 @@ discrete sequence of disjoint nonempty open subsets at each step), $P$
 contains a closed copy $C$ of Baire space $\omega^\omega$. Each intersection
 $C \cap F_\alpha$ is closed in $C$; since $C \cap F_\alpha \subseteq F_\alpha$
 is a closed subset of the compact space $2^\omega$, it is in fact
-\emph{compact}! Thus $\omega^\omega \cong C$ is covered by $\aleph_1$
+\emph{compact}. Thus $\omega^\omega \cong C$ is covered by $\aleph_1$
 compact sets $K_\alpha$. For each compact $K_\alpha \subseteq \omega^\omega$
 and each $n < \omega$, the projection $\{f(n) : f \in K_\alpha\} \subseteq
 \omega$ is compact and hence finite; letting $g_\alpha(n)$ be its maximum,
@@ -636,28 +636,28 @@ Therefore $\{g_\alpha : \alpha < \omega_1\}$ is a dominating family of size
 $\aleph_1$, so $\frakd = \aleph_1$.
 \end{proof}
 
-\section{The Eighteen-Clause Web and the 101 Profiles}
+\section{The Eighteen Generating Implications and the 101 Profiles}
 \label{sec:exact-clause-proofs}
 
 Collecting the theorems of this chapter and \cref{ch:exact-laws}, we obtain
-a complete, irredundant set of eighteen implications among the thirteen exact
-topological laws:
+a complete, minimal generating set of eighteen $\ZFC$ implications among the
+exact laws:
 
-\begin{theorem}[The eighteen implications among the thirteen exact laws]
+\begin{theorem}[The eighteen implications among the exact laws]
 \label{thm:exact-18-clauses}
-In $\ZFC$, the following implications hold among the thirteen exact
-topological laws of \cref{tab:thirteen-exact}:
+In $\ZFC$, the following implications hold among the exact laws of
+\cref{tab:thirteen-exact}:
 \begin{enumerate}
-  \item \law{BN} implies \law{X}, \law{Pa}, and $\neg \law{M}$ (3 clauses).
+  \item \law{BN} implies \law{X}, \law{Pa}, and $\neg \law{M}$ (3 implications).
   \item \law{C} implies $\neg \law{D}$, $\neg \law{E}$, \law{Hu}, and \law{R}
-    (4 clauses).
-  \item \law{Co} implies \law{C} and \law{O} (2 clauses).
-  \item $\neg \law{D}$ implies \law{M} and \law{Me} (2 clauses).
-  \item \law{X} implies \law{E} (1 clause).
-  \item \law{Hu} implies \law{M} and \law{Me} (2 clauses).
-  \item \law{Z} implies \law{Hu} (1 clause).
-  \item \law{Me} implies $\neg \law{Pa}$ (1 clause).
-  \item \law{R} implies \law{Me} and $\neg \law{Z}$ (2 clauses).
+    (4 implications).
+  \item \law{Co} implies \law{C} and \law{O} (2 implications).
+  \item $\neg \law{D}$ implies \law{M} and \law{Me} (2 implications).
+  \item \law{X} implies \law{E} (1 implication).
+  \item \law{Hu} implies \law{M} and \law{Me} (2 implications).
+  \item \law{Z} implies \law{Hu} (1 implication).
+  \item \law{Me} implies $\neg \law{Pa}$ (1 implication).
+  \item \law{R} implies \law{Me} and $\neg \law{Z}$ (2 implications).
 \end{enumerate}
 \end{theorem}
 
@@ -668,7 +668,7 @@ Translate each law into its set-theoretic equivalent from
   \item $\CH$ ($\cont = \aleph_1$) implies $2^{\aleph_1} > \aleph_1 = \cont$
     by Cantor's theorem (\law{X}); implies $\nonM = \aleph_1$ since
     $\nonM \le \cont$ ($\neg \law{M}$); and implies \law{Pa} because
-    $[0,1]$ is the union of its $\cont = \aleph_1$ singleton closed sets!
+    $[0,1]$ is the union of its $\cont = \aleph_1$ singleton closed sets.
   \item $\frakt > \aleph_1$ implies $\fraks \ge \frakt > \aleph_1$
     ($\neg \law{D}$), $\frakb \ge \frakt > \aleph_1$ (\law{Hu}), and
     $\covM > \aleph_1$ (\law{R}): by Bell's theorem (\cref{thm:bell}) and
@@ -686,7 +686,7 @@ Translate each law into its set-theoretic equivalent from
     (\law{E}): if $Q \subseteq 2^\omega$ is a $Q$-set of size $\aleph_1$,
     every subset of $Q$ is relatively $F_\sigma$, hence given by a countable
     sequence of closed subsets of $2^\omega$; there are only
-    $\cont^{\aleph_0} = \cont$ such codes, forcing $2^{\aleph_1} \le \cont$!
+    $\cont^{\aleph_0} = \cont$ such codes, forcing $2^{\aleph_1} \le \cont$.
   \item $\frakb > \aleph_1$ implies $\nonM \ge \frakb > \aleph_1$ (\law{M})
     and $\frakd \ge \frakb > \aleph_1$ (\law{Me}) by
     \cref{thm:cichon-diagram}.
@@ -698,8 +698,8 @@ Translate each law into its set-theoretic equivalent from
     by \cref{thm:cichon-diagram}, and implies $\neg \law{Z}$ because if
     $\covM > \aleph_1$ then \emph{every} subset of $\R$ of size $\aleph_1$
     is Rothberger (by \cref{thm:law-HuMeR}(3), since every subspace of $\R$
-    is second countable, hence Lindel\"of!), giving an uncountable metrizable
-    Rothberger space! \qedhere
+    is second countable, hence Lindel\"of), giving an uncountable metrizable
+    Rothberger space. \qedhere
 \end{enumerate}
 \end{proof}
 
@@ -805,7 +805,7 @@ $\frakt > \aleph_1$ (\law{C}):
         If $\law{D}$ holds ($\fraks = \aleph_1$) and $\law{Me}$ holds
         ($\frakd > \aleph_1$), then $\law{Pa}$ is false;
         $(\law{Hu}, \law{R}, \law{Z})$ takes 5 choices as before, except that
-        when $\law{Hu}$ fails, $\law{M}$ is free! Counting explicitly:
+        when $\law{Hu}$ fails, $\law{M}$ is free. Counting explicitly:
         $\law{Hu}$ true gives 3 choices for $(\law{R}, \law{Z})$ (Cells 5, 6,
         6B), and $\law{Hu}$ false forces $\law{Z}$ false while $(\law{R}, \law{M})$
         takes 4 choices (Cells 7, 8, 9, 10), giving $3 + 4 = \mathbf{7}$ cells.
@@ -826,10 +826,9 @@ $\frakt > \aleph_1$ (\law{C}):
 Summing the three cases yields $2 + 3 + 96 = 101$ admissible profiles.
 \end{proof}
 
-Notice that the eighteen implications of \cref{thm:exact-18-clauses} are
-irredundant and minimal over all conjunctive normal forms on the thirteen
-variables (as verified in \cref{app:clauses}, where all 46 prime implicates
-are generated by closing these eighteen clauses under resolution). In
-Part~\ref{part:universes} we show that \emph{every single one} of these
-\NumExactProfiles\ profiles is realised in a forcing extension of a common
-ground model.
+Notice that the eighteen implications of \cref{thm:exact-18-clauses} form a
+minimal generating set for all $\ZFC$ implications among the exact laws (as
+verified in \cref{app:clauses}, where all 46 minimal exclusions follow from
+these eighteen implications). In Part~\ref{part:universes} we show that
+every single one of these \NumExactProfiles\ profiles is realised in a
+forcing extension of a common ground model.

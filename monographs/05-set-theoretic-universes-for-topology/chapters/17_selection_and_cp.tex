@@ -1,190 +1,271 @@
 \chapter{Selection Principles and Pointwise Function Spaces}
 \label{ch:selection-and-cp}
 
-Selection principles and spaces $C_p(X)$ of continuous real-valued functions
-with the topology of pointwise convergence form one of the most active bridges
-between combinatorial set theory and general topology. The covering laws
-\law{Me} (Menger), \law{Hu} (Hurewicz), \law{R} (Rothberger), and \law{Z}
-(Borel's conjecture) of \cref{ch:exact-laws} sit at the base of the Scheepers
-diagram; in this chapter we explore the deeper forcing separations on
-$\gamma$-sets, Laver and Miller sparse sets, Borel squares, $C_p(X)$ under
-$\PFA$ versus $\Diam$/$\CH$, singular and $\cont$-Luzin sets, coarse
-slaloms, and Todor\v{c}evi\'c's Statements~(T) and~(W).
+Selection principles and pointwise function spaces $C_p(X)$ translate
+covering properties of a space $X$ directly into convergence and
+separability properties of $C_p(X)$ and into cardinal characteristics of
+$\omega^\omega$. In this chapter we establish independence results for
+products of Menger and Hurewicz spaces, ultrafilter selection principles
+($\delta_p$ versus $\gamma_p$), three classical $C_p(X)$ principles under
+$\PFA$ versus $\Diam$/$\CH$, non-productivity of Lindel\"of and normal
+$C_p(X)$, the cardinal inequality $\fraku < \fraka$ together with
+$\cont$-Luzin sets, and Todor\v{c}evi\'c's pointed ccc principle.
 
-\section{The Scheepers Diagram: Menger, Hurewicz, Rothberger, and $\gamma$-Sets}
-\label{sec:scheepers-diagram}
+\section{Products of Menger and Hurewicz Spaces}
+\label{sec:app-menger-hurewicz}
 
-Recall the classical covering selection principles for a space $X$ and a
-sequence $(\mathcal{U}_n)_{n<\omega}$ of open covers of $X$:
-\begin{itemize}
-  \item \textbf{Menger ($\mathsf{S}_{\mathrm{fin}}(\mathcal{O}, \mathcal{O})$):}
-    pick finite $\mathcal{F}_n \subseteq \mathcal{U}_n$ with
-    $\bigcup_n \bigcup \mathcal{F}_n = X$.
-  \item \textbf{Hurewicz ($\mathsf{U}_{\mathrm{fin}}(\mathcal{O}, \Gamma)$):}
-    pick finite $\mathcal{F}_n \subseteq \mathcal{U}_n$ so that every
-    $x \in X$ belongs to $\bigcup \mathcal{F}_n$ for all sufficiently large
-    $n$.
-  \item \textbf{Rothberger ($\mathsf{S}_1(\mathcal{O}, \mathcal{O})$):}
-    pick one $U_n \in \mathcal{U}_n$ with $\bigcup_n U_n = X$.
-  \item \textbf{$\gamma$-set ($\Gamma$):} for every sequence
-    $(\mathcal{U}_n)_{n<\omega}$ of \emph{$\omega$-covers} (every finite
-    subset of $X$ is contained in a single member of $\mathcal{U}_n$), pick
-    $U_n \in \mathcal{U}_n$ so that every $x \in X$ lies in $U_n$ for all
-    sufficiently large $n$.
-\end{itemize}
-By Gerlits--Nagy, a Tychonoff space $X$ is a $\gamma$-set if and only if
-$C_p(X)$ is Fr\'echet--Urysohn!
+Recall the Menger and Hurewicz covering properties from
+\cref{ch:exact-laws}. Under $\CH$, neither property is preserved by finite
+squares, whereas in the Miller and Laver models productivity holds
+(Zdomskyy \cite{zdomskyy-2018-menger}, Just--Miller--Scheepers--Szeptycki
+\cite{just-miller-scheepers-szeptycki-1995}, and Repov\v{s}--Zdomskyy
+\cite{repovs-zdomskyy-2025}).
 
-\subsection{Laver, Miller, Cohen, and Random Selection Models}
-
-The canonical proper and ccc forcing models separate nearly every arrow in
-the Scheepers diagram (and its point-set analogues such as $\delta_p
-\Rightarrow \gamma_p$):
-\begin{itemize}
-  \item \textbf{Laver model ($\frakb > \aleph_1 = \covM$, Borel's
-    conjecture):} In the Laver model, every $\omega$-hitting family contains
-    an $\omega$-hitting subfamily of size at most $\aleph_1$. Consequently,
-    every $\subseteq^*$-chain of infinite subsets of $\N$ either has an
-    infinite pseudointersection or a coinitial subfamily of size $\aleph_1$;
-    since $\frakb > \aleph_1$, there is a single increasing $g \in \omega^\omega$
-    such that every member of the chain meets almost all intervals
-    $[N, g(N))$. This drives the Laver selection theorems separating
-    strong-measure-zero, $\gamma$-set, and Hurewicz classes.
-  \item \textbf{Miller model ($\frakd > \aleph_1 = \nonM = \covM$):} Miller
-    forcing yields sparse matrix structures over $\CH$ (using blocks,
-    decoding intervals, and selection lemmas) that produce uncountable sets
-    witnessing exact separations between Hurewicz, Menger, and $\gamma$-set
-    properties---without adding Cohen reals or killing ground-model
-    nonmeagre sets.
-  \item \textbf{Cohen and random selections:} Adding Cohen reals creates
-    Luzin sets (witnessing Menger/Rothberger failures while keeping
-    $\nonM = \aleph_1$), while adding random reals creates Sierpi\'nski sets
-    (which are Hurewicz and preserve Borel's conjecture over $\frakb >
-    \aleph_1$, yet fail to be Rothberger when $\covM = \aleph_1$).
-  \item \textbf{Borel squares and Borel $P$-points:} Separating whether the
-    \emph{square} $X \times X$ of a Hurewicz or $\gamma$-set remains in the
-    same class (or whether $\delta_p \Rightarrow \gamma_p$ holds for Borel
-    families) uses difference-row and block-sequence matrices inside
-    proper iterations, producing sharp consistent counterexamples without
-    large cardinals.
-\end{itemize}
-
-\section{Function Spaces $C_p(X)$ Under $\PFA$ Versus $\Diam$ and $\CH$}
-\label{sec:cp-pfa-ch}
-
-The pointwise function space $C_p(X)$ turns covering and spread questions
-about $X$ into tightness, sequentiality, and separability questions about
-$C_p(X)$ (by Arhangel'ski\u{\i}--Pytkeev duality, $t(C_p(X)) \le \aleph_0$ iff
-every finite power $X^n$ is Lindel\"of).
-
-\subsection{Eliminating $S$-Spaces and Pathological $C_p(X)$ Under $\PFA$}
-
-Recall that an \emph{$S$-space} is a regular hereditarily separable space
-that is not Lindel\"of (its dual is an $L$-space: regular hereditarily
-Lindel\"of and not separable).
-
-\begin{theorem}[Todor\v{c}evi\'c's $\PFA$ theorem: no $S$-spaces]
-\label{thm:pfa-no-s-spaces}
-Under $\PFA$ (consistent relative to a supercompact cardinal), every
-regular hereditarily separable space is Lindel\"of. Equivalently, there are
-\emph{no $S$-spaces}---and in particular, no $S$-groups and every regular
-hereditarily separable space is completely normal / paracompact!
+\begin{theorem}[Independence of Menger and Hurewicz productivity]
+\label{thm:app-menger-hurewicz}
+Both of the following statements are independent of $\ZFC$ (without large
+cardinals):
+\begin{enumerate}
+  \item The product of any two Menger subspaces of $\R$ is Menger
+    (\law{Mp}).
+  \item Every Lindel\"of product of two Hurewicz spaces is Hurewicz (and in
+    particular the product of any two Hurewicz subspaces of $\R$ is
+    Hurewicz).
+\end{enumerate}
 \end{theorem}
 
-(Recall that in contrast, Moore famously constructed an $L$-space in $\ZFC$
-in 2006, shattering the symmetry between $S$-spaces and $L$-spaces! Compact
-$L$-spaces, however, remain independent of $\ZFC$: law~\law{L}.)
+\begin{proof}
+(1) \emph{Failure under $\CH$.} By an $\omega_1$-recursion under $\CH$, build
+a special Luzin set of integer sequences that is Rothberger (hence Menger)
+yet whose square fails Menger via a full-sumset argument. Embedding
+$\omega^\omega$ into $\R$ produces two identical Menger subspaces of $\R$
+with non-Menger product.
 
-Under $\PFA$, the same spread/Lindel\"of dichotomy controls closed separable
-subspaces and selection properties in $C_p(X)$:
-\begin{itemize}
-  \item Every compact Hausdorff space in which every closed separable
-    subspace has controlled tightness obeys strong convergence laws under
-    $\PFA$ (without needing $\CH$).
-  \item In $C_p(X)$, $\PFA$ forces strong selection and tightness axioms
-    that fail in every $\CH$ or $\Diam$ model.
-\end{itemize}
+\emph{Truth in the Miller model \cite{zdomskyy-2018-menger}.} In the
+countable-support Miller model (\cref{sec:concrete-proper}), the reaping and
+grouping principles ($\frakr = \aleph_1 < \frakg$) supply pointwise bounds
+that combine simultaneously across both factors of a product of two Menger
+spaces, yielding Menger covers of the product.
 
-\subsection{$\Diam$, $\CH$, and Split-Square Counterexamples}
+(2) \emph{Failure under $\CH$ \cite{just-miller-scheepers-szeptycki-1995}.}
+By an $\omega_1$-recursion under $\CH$, construct two Sierpi\'nski sets
+$X, Y \subseteq (0, 1/2)$ such that $X + Y = (0, 1) \setminus \Q$. By
+Borel--Cantelli, every Sierpi\'nski set in $\R$ is Hurewicz. However,
+addition followed by the continuous Gauss continued-fraction homeomorphism
+$(0, 1) \setminus \Q \to \omega^\omega$ maps $X \times Y$ continuously onto
+all of $\omega^\omega$, which is not Hurewicz (as it dominates itself).
 
-On the opposite side, $\CH$ and $\Diam$ build rich families of counterexamples
-in $C_p(X)$:
-\begin{itemize}
-  \item Using $\Diam$, one constructs zero-dimensional spaces $X$ for which
-    $C_p(X)$ fails selection and Lindel\"of-power principles while $X$
-    itself satisfies strong covering properties.
-  \item \emph{Split-square constructions} use Luzin-like cones, layers, and
-    guessing patterns to separate selection principles on $X$ from those on
-    $X^2$ (and hence on $C_p(X)$ versus $C_p(X^2)$), proving that several
-    natural implications in Arhangel'ski\u{\i}'s $C_p$-theory are strictly
-    independent of $\ZFC$.
-\end{itemize}
+\emph{Truth in the Laver model \cite{repovs-zdomskyy-2025}.} In the
+countable-support Laver model (\cref{sec:concrete-proper}), suppose a
+Lindel\"of product $X \times Y$ of two Hurewicz spaces failed to be
+Hurewicz. A failed selection produces an $\omega$-hitting family of finite
+tests on basic open rectangles: Hurewiczness of the factors handles countably
+many challenges simultaneously, and eventual domination shows that no
+subfamily of size strictly less than $\frakb$ is hitting---contradicting the
+Laver model's hitting-family principle.
+\end{proof}
 
-\section{Singular Sets, $\fraku < \fraka$, and $\cont$-Luzin Sets}
-\label{sec:singular-luzin}
+\section{Ultrafilter Selection Principles: $\delta_p$ Versus $\gamma_p$}
+\label{sec:app-delta-gamma}
 
-Three cardinal-characteristic phenomena intersect selection principles:
-\begin{itemize}
-  \item \textbf{Singular sets and $\fraku < \fraka$.} Recall that $\fraku$ is
-    the least size of a base for a nonprincipal ultrafilter on $\N$, while
-    $\fraka$ is the least size of an infinite maximal almost-disjoint (MAD)
-    family on $\N$. By Blass--Shelah (and Guzman--Kalajdzievski), forcing
-    with big-family-style proper posets (cf.\ Cell~4 in
-    \cref{sec:cs-cells}) yields $\fraku < \fraka$ (and $\fraku < \fraks$),
-    which strongly constrains almost-disjoint families and the existence of
-    singular sets of reals.
-  \item \textbf{$\cont$-Luzin sets at $\covM = \aleph_1 < \cont$.} A
-    \emph{$\cont$-Luzin set} is a subset $X \subseteq 2^\omega$ of
-    cardinality $\cont$ meeting every meagre set in a set of cardinality
-    strictly less than $\cont$. Naively, one expects $\covM = \aleph_1$ to
-    obstruct $\cont$-Luzin sets; in fact, carefully controlled ccc/proper
-    forcing constructions show that singular $\cont$-Luzin sets can occur
-    even when $\covM = \aleph_1 < \cont$ (distinguishing $\covM$ from
-    $\cofM$ and $\nonM$ in the Cicho\'n diagram).
-\end{itemize}
+For a free ultrafilter $p$ on $\omega$, a space $X$ has the $\gamma_p$
+(respectively, $\delta_p$) property if open covers of the appropriate type
+($\omega$-covers) admit $p$-convergent (respectively, $p$-limit-stable)
+selections. Notice that a classical $\delta$-set automatically has
+$\delta_p$ for every free ultrafilter $p$ (downward closure of families
+stable under $p$-limits yields stability under ordinary lower limits).
 
-\section{Coarse Slaloms and Small Prediction Numbers}
-\label{sec:coarse-slaloms}
-
-In coarse geometry and asymptotics, cellular coarse structures on $\N$
-exhibit set-theoretic sensitivity governed by slaloms (sequences of finite
-sets of bounded cardinality capturing almost every term of a sequence in
-$\omega^\omega$).
-
-By adapting a $\CH$ recursion on countable ordinals to arbitrary
-slaloms, one schedules countably many requests for edges inside finite sets:
-choosing endpoints in sufficiently large sets avoids the equivalence classes
-of all previous finite joins, so a single matching witnesses failure of
-discreteness for every infinite set whose associated sequence is captured by
-the same slalom! This produces small cellular coarse structures controlled
-precisely by $\addN$ and $\cofN$ (the localization/prediction cardinals in
-Cicho\'n's diagram, \cref{ch:cichons-maximum}), connecting coarse geometry
-directly to the slalom-based preservation theorems of Part~\ref{part:universes}.
-
-\section{Todor\v{c}evi\'c's Statements (T) and (W)}
-\label{sec:todorcevic-tw}
-
-We close this chapter with a jewel of combinatorial set-theoretic topology
-due to Todor\v{c}evi\'c \cite{todorcevic-1989-partition}: using the strong
-colouring at the bounding number $\frakb$ (a symmetric/asymmetric colouring
-of pairs from $\frakb$ witnessing maximal oscillatory complexity), one
-obtains a space $X$ with the \emph{pointed ccc} (every uncountable family
-of basic open sets admits an uncountable subfamily in which points and open
-sets agree on the prescribed test) in \emph{all} finite and countable powers
-$X^\omega$!
-
-\begin{theorem}[Noncosmic spaces with pointed ccc in all countable powers]
-\label{thm:pointed-ccc}
-Take the rows of Todor\v{c}evi\'c's strong colouring at $\frakb$, assigning
-a constant value along the diagonal. When $\frakb = \aleph_1$, the
-resulting space $X$ is noncosmic (has no countable network) yet $X^\omega$
-satisfies the pointed ccc. Moreover, changing the diagonal colour produces
-two spaces $X_0, X_1$ each having the pointed ccc whose product $X_0 \times
-X_1$ \emph{fails} the pointed ccc!
+\begin{theorem}[Independence of $\forall p,\; \delta_p \Rightarrow \forall q,\; \gamma_q$]
+\label{thm:app-delta-gamma}
+Relative to $\ZFC$ (without large cardinals), it is independent whether a
+space (of reals) having the $\delta_p$ property for some/all free
+ultrafilters $p$ must have the $\gamma_q$ property for all free ultrafilters
+$q$.
 \end{theorem}
 
-Together with law~\law{Hu} ($\frakb > \aleph_1$), this shows how the single
-cardinal $\frakb = \aleph_1$ simultaneously drives failures of Hurewicz
-covering (Part~\ref{part:laws}), failures of perfect normality in
-hereditarily separable compacta (\law{K}), and sharp productivity failures
-for chain conditions and cosmicity.
+\begin{proof}
+\emph{Failure under $\CH$.} Following Bardyla, \v{S}upina, and Zdomskyy
+\cite{bardyla-supina-zdomskyy-functional}, $\CH$ yields a $\delta$-set
+without the classical $\gamma$-property. It therefore has $\delta_p$ for
+every free ultrafilter $p$, yet cannot have $\gamma_q$ for all free $q$.
+
+\emph{Truth under Borel's conjecture plus a $P$-point.} Alternate
+tower-Mathias and Laver forcing with countable supports of length $\omega_2$
+over a model of $\CH$ to obtain Borel's conjecture (\law{Z}) together with a
+$P$-point $p$ for families of size at most $\aleph_1$. For this ultrafilter
+$p$, the $\delta_p$ property forces every subset of size $\aleph_1$ to have
+strong measure zero; Borel's conjecture therefore forces the space to be
+countable, so it trivially satisfies $\gamma_q$ for every free ultrafilter
+$q$.
+\end{proof}
+
+\section{Three Classical $C_p(X)$ Principles: $\PFA$ Versus $\Diam$ and $\CH$}
+\label{sec:app-cp-pfa}
+
+For any Tychonoff space $X$, let $C_p(X)$ denote the space of continuous
+real-valued functions on $X$ with the topology of pointwise convergence.
+Three classical statements connect $C_p(X)$ to compact Hausdorff spaces and
+hereditary separability.
+
+\begin{theorem}[Three independences for $C_p(X)$]
+\label{thm:app-cp-pfa}
+Each of the following three statements holds under $\PFA$ (consistent
+relative to a supercompact cardinal) and fails under $\Diam$ or $\CH$ (no
+large cardinals):
+\begin{enumerate}
+  \item If $C_p(X)$ is Lindel\"of, then every compact subspace of $C_p(X)$
+    has countable tightness (Arhangel'ski\u{\i}'s conjecture).
+  \item If every closed subspace of $C_p(X)$ is separable, then $C_p(X)$ is
+    hereditarily separable.
+  \item Every compact subspace of a $C_p(X)$ whose domain $X$ is
+    hereditarily Lindel\"of is separable (equivalently, metrizable).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Positive direction under $\PFA$.}
+(1) Apply the Dow--Juh\'asz selection theorem under $\PFA$ to the initial
+closures of a convergent free sequence in a compact subspace $K \subseteq
+C_p(X)$; such a sequence exists whenever $K$ has uncountable tightness, by
+the Juh\'asz--Szentmikl\'ossy theorem and the obstruction to mapping
+continuously onto $2^{\omega_1}$ (using that $C_p(X)$ is Lindel\"of).
+
+(2) By Todor\v{c}evi\'c's theorem \cite{todorcevic-1989-oca}, $\PFA$
+implies that every regular space of countable spread is hereditarily
+Lindel\"of. If every closed subspace of $C_p(X)$ is separable, then $C_p(X)$
+has countable spread, so under $\PFA$ every finite power of $X$ is
+hereditarily Lindel\"of (by Arhangel'ski\u{\i}--Pytkeev duality); hence
+$C_p(X)$ is hereditarily separable.
+
+(3) Under $\PFA$, Reznichenko's finite-block argument together with
+countable tightness in finite powers extracts a countable set of evaluation
+points separating the compactum $K \subseteq C_p(X)$; thus $K$ is second
+countable and hence separable.
+
+\emph{Counterexamples under $\Diam$ and $\CH$.}
+(1) Under $\Diam$, build a tower of Cantor sets producing a Lindel\"of space
+$X$ of Boolean rows with the pointwise topology; the column evaluations
+together with the zero function form a compact subspace of $C_p(X)$ in which
+$0$ lies in the closure of the columns but in the closure of no countable
+subset of them.
+
+(2) Under $\Diam$, define a non-Lindel\"of Tychonoff topology on $\omega_1$
+by transfinite recursion on generating continuous functions: $\Diam$ guesses
+finite conditions satisfied by elements of closed sets in $C_p(X)$, and
+countably many functions meeting those conditions are added so every closed
+subspace of $C_p(X)$ is separable while $C_p(X)$ itself is not hereditarily
+separable.
+
+(3) Under $\CH$, the product of two compactifications embeds by evaluation
+over a hereditarily Lindel\"of domain and carries an uncountable discrete
+diagonal; separability of every compact subspace would force hereditary
+separability, yielding a contradiction.
+\end{proof}
+
+\section{Non-Productivity of Lindel\"of and Normal $C_p(X)$}
+\label{sec:app-cp-square}
+
+Compare Dow and Simon \cite{dow-simon-2006-cp-psi} on pointwise function
+spaces over $\Psi$-spaces. Under $\Diam$, even a Lindel\"of (hence normal)
+$C_p(X)$ can have a square that is neither Lindel\"of nor normal.
+
+\begin{theorem}[A Lindel\"of $C_p(X)$ with non-normal, non-Lindel\"of square]
+\label{thm:app-cp-square}
+Under $\Diam$ (consistent with $\ZFC$, no large cardinals), there exists a
+Tychonoff space $X$ such that $C_p(X)$ is Lindel\"of (hence normal), yet
+$C_p(X) \times C_p(X)$ is neither Lindel\"of nor normal.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Choose $\omega_1$ labels in the Cantor set $2^\omega$ that are generic in
+every finite power. Replace certain labels by a copy of the plane $\R^2$ and
+other labels by a single point approached by nearby labels through two
+chosen directions only. Use $\Diam$ to predict families of finite evaluation
+tests. Because no continuous real-valued function on $\R^2$ is injective, any
+function escaping a predicted family can be kept continuous by trading a
+later plane for a two-direction point on which it takes equal values;
+consequently every continuous real function on $X$ is constant on all but
+countably many fibres, tests reflect to earlier labels, and $C_p(X)$ is
+Lindel\"of. By contrast, a \emph{pair} of real functions can be injective on
+$\R^2$: in $C_p(X)^2$, the projections onto the remaining plane fibres form
+a closed discrete set of size $\cont$, refuting Lindel\"ofness. Finally,
+$C_p(X)^2$ is ccc and has a base of size at most $\cont$, so closures of
+open sets are coded by countable sequences of basic open sets (at most
+$\cont$ in total), whereas normality would require $2^{\cont}$ distinct
+separations of subsets of the closed discrete set. (Whether it is
+consistent that Lindel\"ofness or normality of $C_p(X)$ is always preserved
+in squares remains open.)
+\end{proof}
+
+\section{The Ultrafilter Number $\fraku < \fraka$ and $\cont$-Luzin Sets}
+\label{sec:app-u-less-a}
+
+Recall the ultrafilter number $\fraku$ (the least size of a filter base for a
+free ultrafilter on $\omega$) and the almost disjointness number $\fraka$.
+Guzm\'an and Kalajdzievski \cite{guzman-kalajdzievski-2021} resolved the
+long-standing consistency of $\fraku < \fraka$ without large cardinals.
+
+\begin{theorem}[Independence of $\fraku < \fraka$ \cite{guzman-kalajdzievski-2021}]
+\label{thm:app-u-less-a}
+The inequality $\fraku < \fraka$ is independent of $\ZFC$ (without large
+cardinals): it fails under $\CH$ and holds in a proper countable-support
+iteration of length $\omega_2$.
+\end{theorem}
+
+\begin{proof}
+Under $\CH$, every free ultrafilter on $\omega$ has no countable filter base
+(by a diagonalisation), so $\fraku \ge \aleph_1$, while $\fraka \le \cont =
+\aleph_1$, refuting $\fraku < \fraka$.
+
+For the consistent affirmative direction, iterate a proper forcing poset of
+length $\omega_2$ with countable supports over a model of $\CH$ (following
+Guzm\'an and Kalajdzievski \cite{guzman-kalajdzievski-2021}). Conditions are
+trees of finite sets of integers branching along a big family of finite
+sets, equipped with a countable union of almost disjoint families whose
+members the generic set must almost avoid. Each step therefore kills a
+potential maximal almost disjoint family of size $\aleph_1$, raising $\fraka$
+to $\aleph_2$. Crucially, the forcing preserves ground-model $P$-points, so
+a $P$-point of the ground model continues to generate an ultrafilter with a
+base of size $\aleph_1$ in the extension, keeping $\fraku = \aleph_1 <
+\aleph_2 = \fraka$.
+\end{proof}
+
+A subset $L \subseteq \R$ is \emph{$\cont$-Luzin} if $|L| = \cont$ and $L$
+meets every meagre set in a set of size strictly less than $\cont$. Note
+that $\CH$ rules out $\covM = \aleph_1 < \cont$, whereas a finite-support
+Hechler iteration at a singular strong limit cardinal $\kappa$ of
+cofinality $\omega_1$ produces $\frakd = \covM = \aleph_1 < \cont$ together
+with a $\cont$-Luzin set (each stage adds a fresh binary real; every
+nowhere dense tree misses a tail of these reals, and a countable union of
+bounded parts has size $< \kappa$; transfer to $\R$ via dense $G_\delta$
+copies of $\omega^\omega$).
+
+\section{Todor\v{c}evi\'c's Statement (T): Pointed CCC Spaces}
+\label{sec:app-statement-t}
+
+Recall that a space is \emph{cosmic} if it has a countable network.
+Todor\v{c}evi\'c \cite{todorcevic-1989-partition} used his method of minimal
+walks and strong colourings at $\frakb = \aleph_1$ to construct a
+non-cosmic space refuting a universal pointed-ccc implication.
+
+\begin{theorem}[Non-cosmic space from $\frakb = \aleph_1$ \cite{todorcevic-1989-partition}]
+\label{thm:app-statement-t}
+Whenever $\frakb = \aleph_1$ (which holds in $L$, in the Cohen model, and
+under $\CH$), there exists a non-cosmic space satisfying the mutual-incidence
+condition for every $\omega_1$-indexed neighbourhood assignment (refuting
+the universal implication that every pointed-ccc / mutual-incidence space
+is cosmic).
+\end{theorem}
+
+\begin{proof}
+Following Todor\v{c}evi\'c \cite{todorcevic-1989-partition} (Theorem~3.5),
+let $c : [\omega_1]^2 \to \omega$ be a strong colouring at $\frakb = \aleph_1$
+and extend it with diagonal value $0$. Take the rows of this colouring as
+points of the space. Matching finite tests ensures mutual incidence for
+every neighbourhood assignment indexed by $\omega_1$. If the space had a
+countable network $\mathcal{N}$, then by the pigeonhole principle
+uncountably many rows would share a single network member $N \in \mathcal{N}$
+contained in their diagonal neighbourhoods; matching against the spare
+colour $1$ produces a contradiction. (The consistency of the universal
+implication remains open.)
+\end{proof}

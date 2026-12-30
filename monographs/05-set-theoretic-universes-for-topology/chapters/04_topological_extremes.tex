@@ -1,21 +1,24 @@
-\chapter{The Sixteen-Law Extremes: Upper and Lower Frontiers}
+\chapter{The Frontier Laws: Upper and Lower Pareto Frontiers}
 \label{ch:topological-extremes}
 
 If a topologist could choose the universe of set theory in which to work,
 which one would be the nicest---granting as many attractive theorems as
 possible? And which one would be the nastiest---supplying as many
-counterexamples as possible? In this chapter we turn that question into a
-sharp theorem for sixteen topological laws, deriving both Pareto frontiers
-purely in $\ZFC$. The nine joint models that realise these two frontiers
-without large cardinals are constructed in \cref{ch:extremes-and-matrix}.
+counterexamples as possible? In this chapter we show that for the sixteen
+\emph{frontier laws} there is no single nicest universe and no single nastiest
+universe. Instead, we determine both inclusion-maximal and inclusion-minimal
+frontiers (the upper and lower Pareto frontiers) purely in $\ZFC$, and trace
+the forced trade-offs among the laws. The nine joint models that realise
+these two frontiers without large cardinals are constructed in
+\cref{ch:extremes-and-matrix}.
 
-\section{The Sixteen Questions}
+\section{The Frontier Laws}
 \label{sec:sixteen-questions}
 
-Our list combines an initial ten-question comparison with the thirteen exact
-laws of \cref{ch:exact-laws}. Seven laws appear in both lists (\law{D},
-\law{C}, \law{E}, \law{R}, \law{Z}, \law{O}, \law{M}), so the union contains
-sixteen distinct statements:
+Our list combines a ten-law core comparison with the thirteen exact laws of
+\cref{ch:exact-laws}. Seven laws appear in both lists (\law{D}, \law{C},
+\law{E}, \law{R}, \law{Z}, \law{O}, \law{M}), so their union---the
+\emph{frontier laws}---contains sixteen distinct statements:
 \begin{itemize}
   \item the thirteen exact laws \law{BN}, \law{X}, \law{D}, \law{C},
     \law{Hu}, \law{Me}, \law{R}, \law{M}, \law{E}, \law{Z}, \law{Co},
@@ -30,49 +33,50 @@ sixteen distinct statements:
 \end{itemize}
 
 Keeping both \law{W} and $\law{D} = \neg\law{W}$ is deliberate: they express
-two quite different topological wishes about the Cantor cube $2^{\omega_1}$,
-and retaining both lets a reader assign them independent weights. Under equal
-weights they contribute exactly one point between them.
+two opposite topological desires about the Cantor cube $2^{\omega_1}$, and in
+any universe exactly one of the two holds.
 
-The ten questions of the original comparison are \law{W}, \law{D}, \law{C},
-\law{E}, \law{R}, \law{Z}, \law{T}, \law{K}, \law{O}, and \law{M}.
+For comparison with the classical literature, the ten-law core consists of
+\law{W}, \law{D}, \law{C}, \law{E}, \law{R}, \law{Z}, \law{T}, \law{K},
+\law{O}, and \law{M}.
 
 \section{Necessary Conditions and the Two Frontiers}
 \label{sec:extremes-frontiers}
 
-Let $S$ denote the set of affirmative answers held by a universe among the
-sixteen laws. We say that $S$ is \emph{admissible} if it satisfies all
-$\ZFC$ implications among the sixteen laws. In fact, only eleven elementary
-implications are needed to pin down both inclusion frontiers completely.
+Only one equivalence and ten implications in $\ZFC$ are needed to pin down
+both inclusion frontiers completely.
 
-\begin{proposition}[Sufficient restrictions for the frontiers]
+\begin{proposition}[Equivalence and implications governing the frontiers]
 \label{prop:extremes-admissible}
-In $\ZFC$, the set $S$ of laws among the sixteen that hold in any universe
-satisfies all of the following conditions:
+The following hold in $\ZFC$ among the frontier laws:
 \begin{enumerate}
-  \item $\law{W} \in S \iff \law{D} \notin S$.
-  \item $\law{W} \in S \Rightarrow \law{M} \in S \land \law{Me} \in S$.
-  \item $\law{C} \in S \Rightarrow \law{W} \in S \land \law{R} \in S \land \law{E} \notin S$.
-  \item $\law{X} \in S \Rightarrow \law{E} \in S$.
-  \item $\law{Co} \in S \Rightarrow \law{C} \in S$.
-  \item $\law{R} \in S \Rightarrow \law{Me} \in S \land \law{Z} \notin S$.
-  \item $\law{Z} \in S \Rightarrow \law{Hu} \in S$.
-  \item $\law{K} \in S \Rightarrow \law{Hu} \in S$.
-  \item $\law{Hu} \in S \Rightarrow \law{Me} \in S$.
-  \item $\law{Pa} \in S \Rightarrow \law{Me} \notin S$.
-  \item $\law{BN} \in S \Rightarrow \law{Pa} \in S \land \law{M} \notin S$.
+  \item $\law{W} \iff \neg\law{D}$.
+  \item $\law{W} \Rightarrow \law{M} \land \law{Me}$.
+  \item $\law{C} \Rightarrow \law{W} \land \law{R} \land \neg\law{E}$.
+  \item $\law{X} \Rightarrow \law{E}$.
+  \item $\law{Co} \Rightarrow \law{C}$.
+  \item $\law{R} \Rightarrow \law{Me} \land \neg\law{Z}$.
+  \item $\law{Z} \Rightarrow \law{Hu}$.
+  \item $\law{K} \Rightarrow \law{Hu}$.
+  \item $\law{Hu} \Rightarrow \law{Me}$.
+  \item $\law{Pa} \Rightarrow \neg\law{Me}$.
+  \item $\law{BN} \Rightarrow \law{Pa} \land \neg\law{M}$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-Conditions (1)--(7) and (9)--(11) are direct restatements of
-\cref{cor:law-W} and \cref{thm:exact-18-clauses}. Only condition (8)---that
-\law{K} implies \law{Hu}, i.e.\ $\frakb > \aleph_1$---lies outside the
-thirteen exact laws. By a theorem of Todor\v{c}evi\'c \cite{todorcevic-1989-partition}, if
-$\frakb = \aleph_1$ then there exists a hereditarily separable compact
-Hausdorff space that is not first countable (and hence not perfectly normal),
-refuting \law{K} (see also \cref{ch:further-laws}).
+Items (1)--(7) and (9)--(11) are direct restatements of \cref{cor:law-W} and
+\cref{thm:exact-18-clauses}. Only item (8)---that \law{K} implies \law{Hu},
+i.e.\ $\frakb > \aleph_1$---lies outside the exact laws. By a theorem of
+Todor\v{c}evi\'c \cite{todorcevic-1989-partition}, if $\frakb = \aleph_1$
+then there exists a hereditarily separable compact Hausdorff space that is
+not first countable (and hence not perfectly normal), refuting \law{K} (see
+also \cref{ch:further-laws}).
 \end{proof}
+
+Now let $S$ denote the subset of the frontier laws that hold in a given
+universe of set theory. We say that $S$ is \emph{admissible} if it respects
+the equivalence and ten implications of \cref{prop:extremes-admissible}.
 
 Define seven candidate upper-frontier (``nice'') sets and two candidate
 lower-frontier (``nasty'') sets:
@@ -100,15 +104,16 @@ where
 
 \begin{theorem}[Classification of the upper and lower frontiers]
 \label{thm:extremes-bounds}
-Let $S$ be any subset of the sixteen laws satisfying conditions (1)--(11) of
-\cref{prop:extremes-admissible}. Then:
+Let $S$ be any admissible subset of the frontier laws (satisfying items
+(1)--(11) of \cref{prop:extremes-admissible}, written as membership
+conditions on $S$). Then:
 \begin{enumerate}
   \item There exists $L \in \mathcal{N}_{\min}$ such that $L \subseteq S$.
   \item There exists $U \in \mathcal{N}_{\max}$ such that $S \subseteq U$.
-  \item All nine sets in $\mathcal{N}_{\max} \cup \mathcal{N}_{\min}$ satisfy
-    conditions (1)--(11). Moreover, $\mathcal{N}_{\max}$ is an antichain of
-    size $7$ under inclusion, and $\mathcal{N}_{\min}$ is an antichain of
-    size $2$ under inclusion.
+  \item All nine sets in $\mathcal{N}_{\max} \cup \mathcal{N}_{\min}$ are
+    admissible. Moreover, $\mathcal{N}_{\max}$ is an antichain of size $7$
+    under inclusion, and $\mathcal{N}_{\min}$ is an antichain of size $2$
+    under inclusion.
 \end{enumerate}
 \end{theorem}
 
@@ -208,31 +213,29 @@ $\{\law{W}, \law{M}, \law{Me}\}$ are disjoint and nonempty.
   \node[font=\footnotesize\bfseries, text=amber] at (4.7, -0.45)
     {Lower Pareto frontier: 2 minimal (``nasty'') sets};
 \end{tikzpicture}
-\caption{Schematic of the two Pareto frontiers for the sixteen topological laws
-(\cref{thm:extremes-bounds}). The five sets on the left and centre score
-$10/16$ under equal weights; the two \law{paths} sets score $7/16$; the two
-minimal sets score $1/16$ and $3/16$.}
+\caption{The two Pareto frontiers for the frontier laws
+(\cref{thm:extremes-bounds}). The five sets on the left and centre each
+affirm $10$ of the $16$ laws; the two \law{paths} sets each affirm $7$; the
+two minimal sets affirm $1$ and $3$.}
 \label{fig:sixteen-frontiers}
 \end{figure}
 
-\begin{corollary}[Optimality for every monotone preference]
+\begin{corollary}[Completeness of the Pareto frontiers]
 \label{cor:monotone-optimality}
 Suppose every set in $\mathcal{N}_{\max} \cup \mathcal{N}_{\min}$ is
 realised by a universe of set theory (proved in \cref{ch:extremes-and-matrix}).
-Let $\mathcal{F}$ be the family of all realised answer sets among the sixteen
-laws. Then:
+Let $\mathcal{F}$ be the family of all realised sets of affirmed frontier laws.
+Then:
 \begin{enumerate}
   \item A set $S$ is inclusion-maximal in $\mathcal{F}$ if and only if
     $S \in \mathcal{N}_{\max}$, and inclusion-minimal in $\mathcal{F}$ if and
     only if $S \in \mathcal{N}_{\min}$.
-  \item For \emph{every} linearly ordered set $(A, \le)$ and every monotone
-    function $f : \pow{\mathcal{Q}} \to A$ (where $\mathcal{Q}$ is the set of
-    sixteen laws), there exist $L \in \mathcal{N}_{\min}$ and
-    $U \in \mathcal{N}_{\max}$ such that $f(L) \le f(S) \le f(U)$ for every
-    $S \in \mathcal{F}$.
-  \item In particular, under equal weights, $1 \le |S| \le 10$ for every
-    $S \in \mathcal{F}$, attained by $\{\law{D}\}$ and by $\law{martin}$
-    (as well as each of the four $\law{gap}$ sets).
+  \item Every monotone criterion on $\mathcal{F}$---in particular, every
+    nonnegative notion of ``better'' that never penalises gaining an extra
+    theorem---attains both its maximum and its minimum among these nine sets.
+  \item In particular, $1 \le |S| \le 10$ for every $S \in \mathcal{F}$,
+    attained by $\{\law{D}\}$ and by each of $\law{martin}$ and the four
+    $\law{gap}$ sets.
 \end{enumerate}
 \end{corollary}
 
@@ -241,67 +244,67 @@ Immediate from \cref{thm:extremes-bounds}: if $S \in \mathcal{F}$ is maximal
 and $S \subseteq U \in \mathcal{N}_{\max} \subseteq \mathcal{F}$, maximality
 forces $S = U$; conversely, if $U \in \mathcal{N}_{\max}$ and
 $U \subseteq S \subseteq U' \in \mathcal{N}_{\max}$, the antichain property
-forces $U = U'$, hence $U = S$. The minimal case is dual. For (2), take $L$
-minimising $f$ on the finite set $\mathcal{N}_{\min}$ and $U$ maximising $f$
-on $\mathcal{N}_{\max}$; then monotonicity gives
-$f(L) \le f(L_S) \le f(S) \le f(U_S) \le f(U)$ where $L_S \subseteq S \subseteq U_S$.
-Part (3) follows by counting cardinalities: $|\{\law{D}\}| = 1$,
-$|\{\law{W}, \law{M}, \law{Me}\}| = 3$, $|\law{martin}| = |\law{gap}(a,b)| = 10$,
-and $|\law{paths}(a)| = 7$.
+forces $U = U'$, hence $U = S$. The minimal case is dual. For (2), if
+$f : \mathcal{F} \to (A, \le)$ is monotone into any linearly ordered set, take
+$L$ minimising $f$ on the finite set $\mathcal{N}_{\min}$ and $U$ maximising
+$f$ on $\mathcal{N}_{\max}$; then $f(L) \le f(L_S) \le f(S) \le f(U_S) \le
+f(U)$ where $L_S \subseteq S \subseteq U_S$. Part (3) follows by counting
+cardinalities: $|\{\law{D}\}| = 1$, $|\{\law{W}, \law{M}, \law{Me}\}| = 3$,
+$|\law{martin}| = |\law{gap}(a,b)| = 10$, and $|\law{paths}(a)| = 7$.
 \end{proof}
 
-Note the robustness of \cref{cor:monotone-optimality}: even if further $\ZFC$
-implications were discovered later, they could never alter either frontier
-so long as all nine extremal sets remain realised. Settling intermediate
-combinations between the bounds can be rich mathematics, but it can never
-change the optimal recommendation under any monotone preference.
+Notice the stability of \cref{cor:monotone-optimality}: even if further
+$\ZFC$ implications among the frontier laws are discovered later, they can
+never alter either Pareto frontier so long as all nine extremal sets remain
+realised.
 
-\section{Pricing Individual Wishes and Maximising Disagreement}
+\section{Structural Trade-Offs and Maximising Disagreement}
 \label{sec:pricing-and-disagreement}
 
-\cref{cor:monotone-optimality} turns philosophical preferences into concrete
-arithmetic. Adding nonnegative weights along each of the nine sets immediately
-computes the optimum for any linear valuation (including setting weight zero
-on laws a reader ignores):
+Because the upper frontier has seven incomparable maxima and the lower
+frontier has two incomparable minima, there is no single nicest universe and
+no single nastiest universe for the frontier laws. Every choice among the
+nine extremal sets records a forced structural trade-off:
 \begin{itemize}
-  \item \textbf{The price of a path in cofinite $\omega_1$.} Under equal
-    weights, the five top universes achieve $10/16$, and \emph{none} of them
-    contains \law{Pa}. Demanding \law{Pa} forces us into
-    $\law{paths}(\law{BN})$ or $\law{paths}(\law{M})$: it costs \law{Me},
-    hence \law{W}, \law{Hu}, and \law{R}, hence \law{C} and \law{Co}, and
-    also \law{Z} and \law{K} (both imply \law{Hu}). Of the remaining eight
-    laws, \law{BN} and \law{M} conflict. So the best attainable score drops
-    from $10$ to $7$; giving \law{Pa} weight at least $4$ brings both
-    \law{paths} choices level with the five ten-theorem universes.
-  \item \textbf{Restricted to the thirteen exact laws.} Dropping \law{W},
-    \law{T}, and \law{K} leaves scores $7$ for \law{martin} and the two
-    \law{W}-side \law{gap} sets, \textbf{8} for the two \law{D}-side
-    \law{gap} sets (Hechler and Laver), $6$ for both \law{paths} sets, $1$
-    for $\{\law{D}\}$, and $2$ for $\{\law{W}, \law{M}, \law{Me}\}$.
-  \item \textbf{At the nasty end.} The entire calculation for any nonnegative
-    weights compares the weight of \law{D} against the sum of the weights of
-    \law{W}, \law{M}, and \law{Me}.
+  \item \textbf{Martin's axiom versus no uncountable $Q$-sets.} The set
+    $\law{martin}$ is the only maximal set affirming \law{C} (compactness of
+    small normal countably compact spaces) and \law{Co} ($\MA(\aleph_1)$).
+    It must therefore give up \law{E} (no uncountable $Q$-sets) and \law{X}
+    ($2^{\aleph_1} > \cont$). By contrast, the four $\law{gap}$ sets keep
+    both \law{E} and \law{X} while trading away \law{C} and \law{Co}, and
+    they split freely over the two independent dichotomies $\{\law{W},
+    \law{D}\}$ and $\{\law{R}, \law{Z}\}$.
+  \item \textbf{Paths in cofinite $\omega_1$.} None of the five ten-law
+    maxima contains \law{Pa}. Demanding a nonconstant path into cofinite
+    $\omega_1$ forces $\frakd = \aleph_1$ ($\neg\law{Me}$), which eliminates
+    \law{W}, \law{Hu}, \law{R}, \law{C}, \law{Co}, \law{Z}, and \law{K} all
+    at once. Between the remaining candidates, \law{BN} ($\CH$) and \law{M}
+    ($\nonM > \aleph_1$) conflict, leaving the two seven-law maxima
+    $\law{paths}(\law{BN})$ and $\law{paths}(\law{M})$.
+  \item \textbf{Restriction to the exact laws.} Dropping \law{W}, \law{T},
+    and \law{K} leaves $\law{martin}$ and the two \law{W}-side $\law{gap}$
+    sets affirming $7$ of the $13$ exact laws, the two \law{D}-side
+    $\law{gap}$ sets (Hechler and Laver) affirming \textbf{8}, both
+    $\law{paths}$ sets affirming $6$, $\{\law{D}\}$ affirming $1$, and
+    $\{\law{W}, \law{M}, \law{Me}\}$ affirming $2$.
+  \item \textbf{The two incompatible minima.} At the bottom of the inclusion
+    order, any universe must either accept \law{D} (allowing a counterexample
+    to \law{W}, and potentially losing all fifteen other frontier laws) or
+    accept \law{W} (which automatically forces both \law{M} and \law{Me}).
 \end{itemize}
 
 Finally, it is worth separating two different objectives that are easily
-conflated: \emph{making topology as bad as possible} and \emph{making two
-universes disagree as much as possible}. On the original ten questions
-(\law{W}, \law{D}, \law{C}, \law{E}, \law{R}, \law{Z}, \law{T}, \law{K},
-\law{O}, \law{M}), consider the three laws:
-\begin{itemize}
-  \item \law{C} (compactness of small normal countably compact spaces),
-  \item \law{Z} (metrizable Rothberger spaces are countable), and
-  \item \law{M} (small crowded separable metrizable spaces are meagre---phrased
-    with reversed sign).
-\end{itemize}
-No universe satisfies both \law{C} and \law{Z} (since \law{C} implies
-\law{R}, which refutes \law{Z}). In fact, any two universes can disagree on
-at most \emph{nine} of the ten questions, and $\PFA$ together with the
-iterated Sacks model over $L$ achieves all nine disagreements---even while
-agreeing that $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$! Yet in the Sacks
-model, \law{D} and \law{E} both hold (score $2/10$). Passing to the
-uniformising-tower model with an uncountable $Q$-set eliminates \law{E} and
-drops the score to $1/10$, but simultaneously \emph{loses a disagreement}
-with $\PFA$, because \law{E} fails under $\PFA$ as well. The two equal-weight
-extrema for the sixteen laws therefore disagree on eight of the original ten
-questions rather than nine.
+conflated: \emph{making as many laws fail as possible} and \emph{making two
+universes disagree as much as possible}. On the ten-law core (\law{W},
+\law{D}, \law{C}, \law{E}, \law{R}, \law{Z}, \law{T}, \law{K}, \law{O},
+\law{M}), no universe satisfies both \law{C} and \law{Z} (since \law{C}
+implies \law{R}, which refutes \law{Z}). Consequently, any two universes can
+disagree on at most \emph{nine} of the ten core laws, and $\PFA$ together
+with the iterated Sacks model over $L$ achieves all nine disagreements---even
+while agreeing that $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$. Yet in the
+Sacks model, \law{D} and \law{E} both hold ($2$ of the $10$ core laws).
+Passing to the uniformising-tower model with an uncountable $Q$-set
+eliminates \law{E} and drops the count to $1$ of $10$, but simultaneously
+\emph{loses a disagreement} with $\PFA$, because \law{E} fails under $\PFA$
+as well. The two extreme cardinalities among the frontier laws therefore
+disagree on eight of the ten core laws rather than nine.

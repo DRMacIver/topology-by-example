@@ -1,8 +1,8 @@
 \chapter{Realising the \NumExactProfiles\ Exact Universes}
 \label{ch:realising-101}
 
-In \cref{ch:combinatorial-zfc}, eighteen $\ZFC$ implications reduced the
-$2^{13} = 8{,}192$ Boolean assignments to our thirteen exact topological laws
+In \cref{ch:combinatorial-zfc}, eighteen generating $\ZFC$ implications
+reduced the $2^{13} = 8{,}192$ truth-value assignments to the exact laws
 to exactly \NumExactProfiles\ admissible profiles: five special profiles and
 sixteen six-element cells. In this chapter we build a single common ground
 model and realise ninety-three of those \NumExactProfiles\ profiles by
@@ -23,7 +23,7 @@ $M$ of $\ZFC + \GCH$ containing a normal binary Souslin tree.
 
 Recall the decomposition of the \NumExactProfiles\ admissible profiles
 established in \cref{thm:exact-18-clauses} (see \cref{app:101-universes} for
-the complete indexed catalogue).
+the complete indexed list).
 
 \begin{itemize}
   \item \textbf{Five special profiles:}
@@ -270,7 +270,7 @@ hypothesis holds) requires different machinery depending on the row:
     cardinal characteristics above or equal to $\aleph_1$ unchanged, eliminates
     all uncountable $Q$-sets, preserves failure of Borel's conjecture (and
     Borel's conjecture itself when $\frakb > \aleph_1$), preserves closed
-    partitions of $[0,1]$, and leaves $T$ as a Souslin tree! This immediately
+    partitions of $[0,1]$, and leaves $T$ as a Souslin tree. This immediately
     turns any $\Diam$-based construction with $2^{\aleph_1} = \cont$ into a
     plain~\textsf{T} model.
   \item \textbf{Killing all Souslin trees one by one ($Q$-set \textsf{S}
@@ -286,10 +286,10 @@ hypothesis holds) requires different machinery depending on the row:
     more than $\aleph_2$ Souslin trees, so an iteration of length $\omega_2$
     cannot enumerate them individually. Instead, one uses Jensen's single
     proper poset $R$ that destroys \emph{every} ground-model Souslin tree
-    simultaneously!
+    simultaneously.
 \end{itemize}
 
-\begin{construction}[Jensen's simultaneous Souslin-tree destroyer $R$]
+\begin{construction}[Jensen's simultaneous Souslin-tree destroyer $R$ \cite{jensen-1972-fine-structure}]
 \label{con:destroy-all-souslin}
 Define a \emph{node} to be a pair $(T, x)$ where $T$ is a Souslin tree and
 $x \in T$. Two nodes are \emph{related} if they lie in the same tree and are
@@ -323,7 +323,17 @@ Souslin tree in the final model (by reflection at $\omega_2$).
 \section{The Five Special Profiles}
 \label{sec:special-five}
 
-All five special profiles are realised over a common ground $M$:
+\begin{theorem}[Realising the five special profiles]
+\label{thm:realise-special-five}
+Every common ground model $M$ (\cref{def:common-ground}) admits countable
+transitive extensions (without large cardinals) realising all five special
+profiles: $\CH$ with a Souslin tree, $\CH$ with $\SH$, $\MA(\aleph_1)$,
+$\frakt > \aleph_1$ with a Souslin tree, and $\frakt > \aleph_1$ with $\SH$
+and $\neg\MA(\aleph_1)$.
+\end{theorem}
+
+\begin{proof}
+All five special profiles are realised over $M$ as follows:
 
 \begin{enumerate}
   \item \textbf{$\CH$ with a Souslin tree (\law{BN} true, \law{O} false).}
@@ -363,14 +373,24 @@ All five special profiles are realised over a common ground $M$:
     all ccc posets of size $\aleph_1$ that preserve $f$ with finite supports
     of length $\omega_2$ therefore forces $\MA_{\aleph_1}(\sigma\text{-centred})$
     (so $\frakt > \aleph_1$), destroys every Souslin tree (giving $\SH$), and
-    preserves $f$ (refuting $\MA(\aleph_1)$ and hence \law{Co}).
+    preserves $f$ (refuting $\MA(\aleph_1)$ and hence \law{Co}). \qedhere
 \end{enumerate}
+\end{proof}
 
 \section{The Fourteen Classical Cells}
 \label{sec:fourteen-cells}
 
-We summarise the exact recipes for all fourteen classical cells (84 profiles).
-Complete parameter checks appear in \cref{app:101-universes}.
+\begin{theorem}[Realising the fourteen classical cells]
+\label{thm:realise-fourteen-cells}
+Every common ground model $M$ (\cref{def:common-ground}) admits forcing
+extensions (without large cardinals) realising all $84$ profiles in Cells~1,
+2B, 3, 4, 5, 6B, 7, 8, 9, 10, 11, 11P, 12, and 12P, together with all four
+non-$Q$-set profiles of Cell~6 ($93$ of the \NumExactProfiles\ exact profiles
+in total, including \cref{thm:realise-special-five}).
+\end{theorem}
+
+We now present the exact recipes for all fourteen classical cells (84
+profiles). Complete parameter checks appear in \cref{app:101-universes}.
 
 \subsection{Finite-Support ccc Cells (Cells 1, 3, 5, 7, 8, and 9)}
 
@@ -475,7 +495,8 @@ Complete parameter checks appear in \cref{app:101-universes}.
     Martin's axiom with $\frakb = \aleph_1 < \frakd$). Adding $\aleph_2$
     random reals (or $\lambda = \sup_{\alpha<\omega_1} \lambda_\alpha$ with
     $\lambda^{\aleph_0} = \lambda < 2^{\aleph_1}$ for power~\textsf{S}) adds
-    no Souslin tree by an extension of Laver's random-algebra theorem!
+    no Souslin tree by an extension of Laver's random-algebra theorem
+    \cite{laver-1976-borel}.
     \emph{$Q$~\textsf{T} / $Q$~\textsf{S}:} countable-support iteration
     alternating Miller forcing with the \emph{large-norm creature $Q$-set
     posets} $Q_Y$ described in \cref{sec:cs-cells}, plus Souslin-tree stages
@@ -497,9 +518,10 @@ Souslin's hypothesis.
 \begin{itemize}
   \item \textbf{Cell~2B $(>,>,>,1,>)$, Borel's conjecture.}
     \emph{Power / plain (\textsf{T}, \textsf{S}):} countable-support Mathias
-    iteration (Laver's model for Borel's conjecture
-    \cite{laver-1976-borel}, giving $\frakh = \frakb = \fraks = \aleph_2$ and
-    $\covM = \aleph_1$ by the Laver property).
+    iteration (following Laver's model for Borel's conjecture
+    \cite{laver-1976-borel} and Brendle's analysis of splitting and bounding,
+    giving $\frakh = \frakb = \fraks = \aleph_2$ and $\covM = \aleph_1$ by the
+    Laver property).
     \emph{$Q$~\textsf{T} / $Q$~\textsf{S}:} alternate large-norm creature
     $Q$-set posets $Q_Y$ (finitely branching trees of subsets
     $D_j \subseteq 2^{k_j}$ from rapid families $\Omega_j$ that realise all
@@ -511,7 +533,8 @@ Souslin's hypothesis.
 
   \item \textbf{Cell~4 $(>,1,>,1,>)$.}
     \emph{Power / plain (\textsf{T}, \textsf{S}):} iterate the
-    \emph{big-families poset} (pairs $(Z, S)$ where $Z \subseteq
+    \emph{big-families poset} (compare \cite{blass-shelah-1989-near-coherence}
+    and \cite{fischer-steprans-2008}: pairs $(Z, S)$ where $Z \subseteq
     [\omega]^{<\omega}$ contains monochromatic members arbitrarily far out
     for every finite colouring of $\omega$, and $S$ is a tree of finite sets
     extending along $Z$). The generic real is unsplit by old sets, raising
@@ -589,8 +612,9 @@ Souslin's hypothesis.
 
   \item \textbf{Cell~11P $(1,1,1,1,>)$, closed partition of $[0,1]$.}
     \emph{Power~\textsf{T} / plain~\textsf{T}:} add $\aleph_2$ random reals
-    to a model of $\CH$ (Models~9 / 9a; Miller's theorem yields \law{Pa}, and
-    random forcing gives $\covM = \frakd = \aleph_1 < \nonM = \aleph_2$).
+    to a model of $\CH$ (Models~9 / 9a; Miller's theorem \cite{miller-1982-partitions}
+    yields \law{Pa}, and random forcing gives $\covM = \frakd = \aleph_1 <
+    \nonM = \aleph_2$).
     \emph{Power~\textsf{S} / plain~\textsf{S} / $Q$~\textsf{T} /
     $Q$~\textsf{S}:} replace Sacks forcing by wide trees in the Cell~12P
     constructions above; wide-tree fusion preserves the $\Diam$-built
@@ -624,7 +648,7 @@ model $V$ satisfying $\frakb > \aleph_1$:
     of a strictly increasing $\omega_1$-sequence of cardinals each larger than
     the power set of the preceding ones ensures $\lambda^{\aleph_0} = \lambda$
     and (by K\"onig's theorem) $2^{\aleph_1} = \lambda^{\aleph_1} > \lambda =
-    \cont$, giving \textbf{Cell~6 power~\textsf{S}}!
+    \cont$, giving \textbf{Cell~6 power~\textsf{S}}.
 \end{itemize}
 
 This accounts for $5 + 84 + 4 = 93$ of the \NumExactProfiles\ profiles. The
@@ -637,9 +661,9 @@ the increasing-union obstruction of \cref{ch:last-eight-capture}).
 \section{One Boolean Forcing for All \NumExactProfiles\ Profiles}
 \label{sec:spectrum-lottery}
 
-A striking structural consequence of constructing all \NumExactProfiles\
-profiles uniformly over a common ground $M$ is that they do not merely exist
-in \NumExactProfiles\ separate models: they are the \emph{exact} set of
+A structural consequence of constructing all \NumExactProfiles\ profiles
+uniformly over a common ground $M$ is that they do not merely exist in
+\NumExactProfiles\ separate models: they are the \emph{exact} set of
 possible generic outcomes of a single Boolean forcing over $M$.
 
 \begin{definition}[Spectrum of a forcing poset]
@@ -717,7 +741,7 @@ Across the full programme of this monograph, the forcing constructions
 distil into \NumConsistencyRegimes\ multi-axiom joint-consistency regimes
 (indexed completely in \cref{app:laws-and-axioms}). Most of them---every
 regime used for the \NumExactProfiles\ exact profiles, all nine extremal
-universes for the sixteen laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, and
+universes for the frontier laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, and
 Cicho\'n's maximum with its 512-model cube---require no large cardinals at
 all. Only the regimes invoking $\PFA$, the supercompact Cohen-real forcing
 for the Normal Moore Space Conjecture, or Sipacheva's normal-ultrafilter

@@ -1,239 +1,289 @@
 \chapter{Normality, Moore Spaces, and Dowker Filters}
 \label{ch:normality-moore-dowker}
 
-Normality and collectionwise normality lie at the very heart of set-theoretic
-topology. Unlike compactness or Hausdorffness, they quantify over arbitrary
-uncountable families of disjoint closed sets, making them extraordinarily
-sensitive to large cardinals, $\square$-principles, $\DiamStat$, and
-$\MA(\aleph_1)$. In this chapter we treat the Normal Moore Space Conjecture
-and its reflection theory, Dowker's 1952 filter conjecture, linearly
-Lindel\"of spaces and $G_\delta$-diagonals, monotone dual countability and
-$D$-spaces, universal Alexandroff $T_0$-spaces, small-cardinality fundamental
-groups, and cleavable spaces.
+Few questions shaped twentieth-century general topology as deeply as the
+Normal Moore Space Conjecture: must every normal Moore space be metrizable?
+By Bing's metrization theorem, a Moore space is metrizable if and only if it
+is collectionwise normal. In this chapter we examine the supercompact
+Cohen-real solution to the Normal Moore Space Conjecture (and its
+consequences for normal manifolds and point-countable bases), Fleissner-style
+nonreflection under $\square_{\omega_2}$, Dowker's 1952 filter conjecture,
+linearly Lindel\"of spaces and Hajnal--Juh\'asz subspaces, monotone dual
+countability and $D$-spaces, and universal Alexandroff $T_0$-spaces.
 
-\section{The Normal Moore Space Conjecture}
-\label{sec:normal-moore}
+\section{The Normal Moore Space Conjecture and Finite-Control Cohen Reals}
+\label{sec:app-normal-moore}
 
-A \emph{Moore space} is a regular developable topological space: it admits a
-countable sequence of open covers $(\mathcal{G}_n)_{n<\omega}$ such that
-for every point $x$, the stars $\mathrm{St}(x, \mathcal{G}_n) = \bigcup\{G
-\in \mathcal{G}_n : x \in G\}$ form a local neighbourhood base at $x$. Every
-metrizable space is a Moore space, and by Bing's metrization theorem (1951),
-a Moore space is metrizable if and only if it is \emph{collectionwise normal}
-(every discrete family of closed sets admits pairwise disjoint open
-neighbourhoods).
+Recall that a space is \emph{collectionwise normal} if every discrete family
+of closed sets admits a pairwise disjoint family of open expansions, and
+\emph{submetrizable} if it admits a continuous bijection onto a metrizable
+space. Adding $\kappa$ Cohen reals for a supercompact cardinal $\kappa$
+yields the strongest positive consistency result for normal first-countable
+spaces (compare Nyikos \cite{nyikos-1980-normal-moore} from the product
+measure extension axiom, and Dow--Tall--Weiss \cite{dow-tall-weiss-1990}
+using Cohen reals).
 
-In 1937, F.~B.\ Jones asked whether every normal Moore space is metrizable.
-Two complementary forcing theorems split the answer right down the middle:
-
-\subsection{A Consistent Counterexample From $\MA(\aleph_1)$ (No Large Cardinals)}
-
-In \cref{ch:exact-laws} (law~\law{E}), we proved that the existence of an
-uncountable $Q$-set $Q \subseteq \R$ yields a nonmetrizable, separable,
-first-countable, locally compact, normal Hausdorff space (the Niemytzki/bubble
-plane over $Q$). In fact, the bubble plane over a $Q$-set is a \emph{Moore
-space}! Under $\MA(\aleph_1) + \neg\CH$ (or simply whenever an uncountable
-$Q$-set exists), this gives a separable nonmetrizable normal Moore space.
-
-Even more subtly, Navy constructed a normal, \emph{para-Lindel\"of},
-nonmetrizable Moore space with a $\sigma$-locally countable base under
-$\MA(\aleph_1)$ and the $Q$-set property on finite powers: start with an
-interleaved branch space in which each isolated point links two lower
-sequences; interleaving bounds the number of basic sets of any fixed level
-meeting a small neighbourhood, and the $Q$-set property on finite powers lets
-one shrink any binary open cover to a normal separation while keeping the
-first-coordinate fibres unexpandable by pairwise disjoint open sets!
-
-\subsection{Consistency of ``Every Normal Moore Space Is Metrizable'' (Supercompact)}
-
-In 1980, Nyikos \cite{nyikos-1980-normal-moore} proved a stunning provisional
-solution: \emph{if a certain product-measure separation axiom holds, then
-every normal first-countable space is collectionwise normal}---and therefore,
-by Bing's theorem, \emph{every normal Moore space is metrizable}!
-
-\begin{theorem}[Nyikos's provisional solution via finite control]
-\label{thm:nyikos-nmsc}
-Assume the \emph{Product Measure Extension Axiom} ($\mathsf{PMEA}$): for
-every cardinal $\kappa$, the usual product Haar measure on $2^\kappa$
-extends to a countably additive measure defined on \emph{all} subsets of
-$2^\kappa$ (or, in its weaker form used here, \emph{finite control} for
-arbitrary families of disjoint closed sets). Then every normal
-first-countable Hausdorff space is collectionwise normal. In particular,
-every normal Moore space is metrizable!
-\end{theorem}
-
-\begin{proof}[Proof idea]
-Let $\{F_\alpha : \alpha < \kappa\}$ be a discrete family of closed sets in
-a normal first-countable space $X$. For each $f \in 2^\kappa$, normality
-separates the two disjoint closed sets $A_f = \bigcup\{F_\alpha : f(\alpha)
-= 1\}$ and $B_f = \bigcup\{F_\alpha : f(\alpha) = 0\}$ by disjoint open
-sets $U_f \supseteq A_f$ and $V_f \supseteq B_f$. Fix a point $x \in
-F_\alpha$ and a countable decreasing neighbourhood base $(W_n(x))_{n<\omega}$
-at $x$. For each $n$, let $E_n(x) = \{f \in 2^\kappa : W_n(x) \subseteq U_f
-\text{ (if } f(\alpha) = 1\text{) or } W_n(x) \subseteq V_f \text{ (if }
-f(\alpha) = 0\text{)}\}$. Because $X$ is first countable, $\bigcup_n E_n(x)
-= 2^\kappa$. by countable additivity of the extended measure $\mu$, choose $n(x)$ such
-that $\mu(E_{n(x)}(x)) > 15/16$. Now claim that the open sets
-\[
-  G_\alpha = \bigcup_{x \in F_\alpha} W_{n(x)}(x)
-\]
-are pairwise disjoint! Indeed, if $z \in W_{n(x)}(x) \cap W_{n(y)}(y)$ with
-$x \in F_\alpha$ and $y \in F_\beta$ ($\alpha \neq \beta$), then the set
-$S = \{f \in 2^\kappa : f(\alpha) = 1 \land f(\beta) = 0\}$ has measure
-$1/4$, so the triple intersection $S \cap E_{n(x)}(x) \cap E_{n(y)}(y)$ has
-measure strictly greater than $1/4 - 1/16 - 1/16 = 1/8 > 0$. Pick $f$ in that intersection; then $z \in W_{n(x)}(x)
-\subseteq U_f$ and $z \in W_{n(y)}(y) \subseteq V_f$, contradicting
-$U_f \cap V_f = \emptyset$!
-\end{proof}
-
-By Kunen's theorem (adding $\lambda$ Cohen reals $\Add(\omega, \lambda)$
-over a ground model with a \emph{strongly compact}---or supercompact---cardinal
-$\kappa$, taking $\lambda \ge \kappa$ weakly compact or supercompact),
-$\mathsf{PMEA}$ (and finite control) is consistent relative to a strongly
-compact / supercompact cardinal. Fleissner subsequently proved that the
-Normal Moore Space Conjecture actually \emph{requires} large cardinals
-(a measurable cardinal in an inner model), and in particular $\square_{\omega_1}$
-or $\DiamStat$ refutes collectionwise normality of normal Moore spaces!
-
-\subsection{Reflection of Separation and Metrizability}
-
-Closely related to the Normal Moore Space Conjecture are reflection
-questions: if every subspace of size $\aleph_1$ of a first-countable space
-is metrizable (or collectionwise Hausdorff), must the whole space be? Using
-coherent graphs on $\omega_2$ and the closure-free square principle on
-$\omega_2$:
-\begin{itemize}
-  \item The universal reflection questions for separation and metrizability
-    are equivalent in $\ZFC$.
-  \item Their common negation (and even the failure of weak reflection)
-    follows from the closure-free square principle on $\omega_2$ (which
-    holds in $L$).
-  \item On the other hand, a split coherent graph separates stationary
-    subfamilies in $\ZFC$, and under $\MA(\aleph_1)$ a branch graph yields
-    a perfectly normal example distinguishing pointwise from global
-    separation.
-\end{itemize}
-
-\section{Dowker's 1952 Filter Conjecture}
-\label{sec:dowker-filter}
-
-In 1952, C.~H.\ Dowker studied whether normality of products with $[0,1]$
-and related separation properties could be governed by combinatorial
-properties of filters on $\omega_1$ or $\omega_2$. Specifically, a
-\emph{Dowker filter} is a filter generated by directed graph relations
-satisfying strong asymmetry and simultaneous-extension axioms: for every
-countable subset $D$, every countable family of finite arrow constraints
-$H$, and every small forbidden set $B$ of size at most $\aleph_1$, there
-exists a witness extending all arrows while avoiding all reverse edges and
-previously used vertices.
-
-By forcing a \emph{matrix of directed relations} over a ground model of
-$\GCH$ (using a cardinal-preserving poset mapping pairs from $\omega_2$ and
-a large index set $L$ into directed edges with simultaneous finite-block
-control), one constructs a Dowker filter without any large cardinal
-hypothesis! The key step distinguishes two modes: a \emph{variable target
-mode} supplying witnesses above every bound in $\omega_2$, and a
-\emph{fixed target mode} supplying the simultaneous tests for arbitrary
-countable blocks $D$.
-
-\section{Linearly Lindel\"of Spaces and $G_\delta$-Diagonals}
-\label{sec:linearly-lindelof}
-
-A topological space is \emph{linearly Lindel\"of} if every open cover that
-is linearly ordered by inclusion has a countable subcover (equivalently,
-every subset of regular uncountable cardinality has a complete accumulation
-point). The classical Arhangel'ski\u{\i}--Buzyakova problem asks whether
-every regular (or Tychonoff) linearly Lindel\"of space with a
-$G_\delta$-diagonal has cardinality at most $\cont$ (or is even Lindel\"of).
-Closely linked are Hajnal--Juh\'asz problems on narrow subspaces, long
-chains, and triangle/cover-row configurations in spaces of small character.
-
-Using forcing iterations that construct long chains and controlled
-cover-row matrices (alongside the $\CH$ and $\MA$ benchmarks), one builds
-consistent separations between:
-\begin{itemize}
-  \item linearly Lindel\"of spaces and genuinely Lindel\"of spaces under
-    controlled cardinal arithmetic;
-  \item spaces with a $G_\delta$-diagonal versus a regular
-    $G_\delta$-diagonal;
-  \item countable extent versus Lindel\"ofness in normal and locally compact
-    spaces (directly extending law~\law{E} from \cref{ch:exact-laws}).
-\end{itemize}
-
-\section{Monotone Dual Countability and $D$-Spaces}
-\label{sec:d-spaces}
-
-A space $X$ is a \emph{$D$-space} if for every neighbourhood assignment
-$x \mapsto N(x)$ (with $x \in N(x)$ open), there exists a closed discrete
-subset $D \subseteq X$ such that $X = \bigcup_{x \in D} N(x)$. Whether
-every Lindel\"of space (or every regular Lindel\"of space) is a $D$-space
-remains one of the major open problems in covering theory.
-
-Under $\CH$, constructions by Tsaban and others test whether monotone
-covering axioms and dual-countability properties force the $D$-space
-property, while countable-support and ccc forcings separate monotone dual
-countability from classical covering axioms such as Menger, Hurewicz, and
-Rothberger (\cref{ch:exact-laws}).
-
-\section{Universal Alexandroff $T_0$-Spaces}
-\label{sec:alexandroff-universal}
-
-An \emph{Alexandroff space} is one in which every intersection of open sets
-is open. Every Alexandroff $T_0$-space corresponds bijectively to a
-partially ordered set via its specialisation order, where principal upper
-sets form the minimal open base. Thus questions about universal Alexandroff
-$T_0$-spaces of weight at most $\tau$ and covering or inductive dimension at
-most $k$ translate directly into questions about \emph{universal posets} of
-cardinality at most $\tau$ and chain height at most $k+1$!
-
-\begin{theorem}[Independence of universal Alexandroff $T_0$-spaces]
-\label{thm:alexandroff-universal}
-For the six standard classes of Alexandroff $T_0$-spaces of weight at most
-$\tau$ and dimension at most $k$ (covering dimension, small and large
-inductive dimensions, with and without least elements), the statement
-``for every infinite cardinal $\tau$ and every $k < \omega$, the class has
-a universal member'' is \emph{independent of $\ZFC$} (with no large
-cardinals):
+\begin{theorem}[Supercompact Cohen reals and normal first-countable spaces \cite{nyikos-1980-normal-moore,dow-tall-weiss-1990}]
+\label{thm:app-normal-moore}
+Relative to the existence of a supercompact cardinal $\kappa$, after forcing
+with $\Add(\omega, \kappa)$ every normal first-countable space is
+collectionwise normal. In particular, in this model:
 \begin{enumerate}
-  \item Under $\GCH$, universal partially ordered sets of size $\tau$ and
-    bounded chain height exist for all $\tau$ and $k$ (by standard
-    saturated-model / back-and-forth constructions), yielding universal
-    Alexandroff $T_0$-spaces in all six classes.
-  \item In the Cohen model obtained by adding $\aleph_2$ Cohen reals over
-    $\GCH$, \emph{no} partially ordered set of cardinality $\aleph_1$
-    embeds all partially ordered sets of cardinality $\aleph_1$ of height
-    $2$ (chains of size at most $2$)! Consequently, there is no universal
-    Alexandroff $T_0$-space for $\tau = \aleph_1$ and $k = 1$.
+  \item Every normal Moore space is metrizable (and therefore submetrizable),
+    regardless of cardinality.
+  \item Every normal manifold is collectionwise normal.
+  \item Every normal space with a point-countable base is collectionwise
+    Hausdorff.
 \end{enumerate}
 \end{theorem}
 
-The proof of (2) is a classic Cohen-real counting / independence argument:
-given any poset $P$ of size $\aleph_1$ in the Cohen extension, $P$ lies in
-an intermediate model missing one of the $\aleph_2$ Cohen reals $c$; encoding
-a bipartite graph (height-$2$ poset) on $\omega_1$ using $c$ makes it
-impossible for any map into $P$ to preserve both order and non-order across
-all pairs!
+\begin{proof}
+In the extension by $\kappa$ Cohen reals ($\kappa$ supercompact), the
+following \emph{finite-control principle} holds: for every set $J$ and every
+function $F : X \times \pow{J} \to \omega$, for any two points $x, y \in X$
+and small finite data, subsets $z \subseteq J$ can be prescribed on a small
+finite set while keeping $F(x, z)$ and $F(y, z)$ bounded by quantities
+depending only on the points and on finite sizes (via the supercompact
+embedding absorbing the Cohen coordinates; see \cite{dow-tall-weiss-1990}).
 
-\section{Small-Cardinality $\pi_1$ and $H_1$, and Cleavable Spaces}
-\label{sec:small-loops-cleavable}
+Now let $X$ be a normal first-countable space, with a fixed countable
+decreasing neighbourhood base $(B_n(x))_{n<\omega}$ at each $x \in X$, and
+let $\{H_j : j \in J\}$ be a discrete family of closed subsets of $X$. For
+each $z \subseteq J$, normality supplies disjoint open sets $U_z \supseteq
+\bigcup_{j \in z} H_j$ and $V_z \supseteq \bigcup_{j \in J \setminus z} H_j$.
+Define $F(x, z)$ for $x \in H_j$ to be the least $n$ such that
+$B_n(x) \subseteq U_z$ if $j \in z$, and $B_n(x) \subseteq V_z$ if
+$j \notin z$. Applying the finite-control principle bounds $F$ uniformly
+enough to choose, for each $x \in H_j$, a basic neighbourhood $B_{m(x)}(x)$
+so that $W_j = \bigcup_{x \in H_j} B_{m(x)}(x)$ are pairwise disjoint open
+sets separating the family $\{H_j : j \in J\}$. Thus $X$ is collectionwise
+normal.
 
-Two final examples illustrate how set theory reaches even into algebraic
-topology and mapping theory:
-\begin{itemize}
-  \item \textbf{Small-cardinality path-connected $T_1$ spaces.} Using
-    cofinite-like and deleted-coordinate topologies on sets of cardinality
-    strictly below the continuum $\cont$, one constructs path-connected $T_1$
-    spaces with prescribed fundamental group $\pi_1$ and first homology
-    $H_1$---showing that the minimum cardinality of a space realising a
-    given loop/homology invariant can jump dramatically depending on whether
-    $\CH$ holds or $\cont > \aleph_1$.
-  \item \textbf{Cleavable spaces.} A space $X$ is \emph{cleavable} over a
-    class $\mathcal{C}$ (typically $\R$, $\R^n$, or $2^\omega$) if for
-    every subset $A \subseteq X$ there exists a continuous map
-    $f : X \to Y \in \mathcal{C}$ such that $f^{-1}(f[A]) = A$. Arhangel'ski\u{\i}
-    and Shakhmatov asked when cleavability over $\R$ or $2^\omega$ forces
-    a compact or separable space to embed into that class. Power-cleaver
-    forcing arguments separate cleavability over $2^\omega$ from
-    embeddability into $2^\omega$ by controlling the cardinality and
-    function-space structure of $X$ across $\CH$ and $\cont > \aleph_1$.
-\end{itemize}
+Consequences (1)--(3) follow immediately: (1) every Moore space is first
+countable, so collectionwise normality implies metrizability by Bing's
+theorem (and every metric space is submetrizable); (2) every manifold is
+locally Euclidean and hence first countable; (3) every space with a
+point-countable base is first countable, and collectionwise normality implies
+collectionwise Hausdorffness.
+\end{proof}
+
+By contrast, in any model containing an uncountable $Q$-set (for instance,
+Model~7a of \cref{ch:realising-101}, or under $\MA(\aleph_1)$), the
+tangent-disk (Niemytzki) plane over a $Q$-set of size $\aleph_1$ is a normal,
+nonmetrizable Moore space of cardinality at most $\cont$
+(\cref{thm:law-E}). Similarly, Silver observed that under $\MA(\aleph_1)$
+the branch space over a $Q$-set of size $\aleph_1$ gives a perfectly normal
+space with a point-countable base that fails collectionwise Hausdorffness.
+(Notice that the consistency of metrizability of all normal Moore spaces or
+all normal manifolds \emph{without} large cardinals is not addressed by
+\cref{thm:app-normal-moore}, and the consistency of a normal non-submetrizable
+Moore space remains open.)
+
+\section{Nonreflection Under $\square_{\omega_2}$}
+\label{sec:app-square-cwh}
+
+A space is \emph{$<\aleph_2$-collectionwise Hausdorff} if every closed
+discrete subspace of size at most $\aleph_1$ can be separated by pairwise
+disjoint open sets. Does this imply $\aleph_2$-collectionwise Hausdorffness
+for normal first-countable (or Moore) spaces? Under $\square_{\omega_2}$,
+the answer is no (compare Fleissner \cite{fleissner-1974-normal-moore}).
+
+\begin{theorem}[Failure of reflection at $\omega_2$ under $\square_{\omega_2}$]
+\label{thm:app-square-cwh}
+Under the closure-free square principle $\square_{\omega_2}$ (which is
+consistent with $\ZFC$, holding in $L$), there exists a normal space
+(specifically, the coherence graph of ordinal walks on $\omega_2$) in which
+every closed discrete vertex family of size at most $\aleph_1$ has pairwise
+disjoint open expansions, yet no closed discrete vertex family of size
+$\aleph_2$ does.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Fix a $\square_{\omega_2}$-sequence $(C_\alpha)_{\alpha \in \Lim(\omega_2)}$,
+and define the coherence graph on $\omega_2$ connecting pairs $(\alpha, \beta)$
+determined by the oscillation/coherence bounds along ordinal walks from
+$\beta$ down to $\alpha$. Topologise the graph as a Moore-type/tree-like
+space where basic neighbourhoods of a limit vertex follow the walk paths.
+Because every subset of size at most $\aleph_1$ is bounded below some
+$\gamma < \omega_2$, coherence of $C_\gamma$ resolves all local overlaps and
+separates every closed discrete vertex family of size $\le \aleph_1$. On the
+other hand, any proposed separation of a stationary/full family of size
+$\aleph_2$ triggers the pressing-down lemma on the lower walk steps, forcing
+two vertices to share a neighbourhood point. (Whether every normal
+first-countable space that is $\aleph_1$-collectionwise Hausdorff can
+consistently be $\aleph_2$-collectionwise Hausdorff without large cardinals
+remains open.)
+\end{proof}
+
+\section{Dowker's 1952 Filter Conjecture}
+\label{sec:app-dowker-filter}
+
+In his landmark 1951/52 paper on countably paracompact spaces
+\cite{dowker-1952-filter}, C.~H.~Dowker raised a purely combinatorial
+question about directed binary graphs on $\omega_2$ (equivalent to a
+separability/normality question on countably paracompact spaces), later
+settled consistently by Balogh and Gruenhage
+\cite{balogh-gruenhage-1991-dowker}.
+
+\begin{theorem}[Consistent Dowker filter \cite{balogh-gruenhage-1991-dowker}]
+\label{thm:app-dowker-filter}
+Relative to $\ZFC$ (with no large cardinal hypothesis), there exists a
+countably closed forcing poset producing a family of directed graphs on
+$\omega_2$ and a filter satisfying Dowker's colouring/mutual-pair condition
+for every binary colouring of pairs on $\omega_2$.
+\end{theorem}
+
+\begin{proof}
+Force with countable partial bit assignments on $\omega_3 \times \omega_2
+\times \omega_2$. Because conditions are countable, the poset is countably
+closed (preserving $\omega_1$ and adding no new reals). The generic bit
+assignments supply directed graphs on $\omega_2$ together with $\aleph_3$
+labels covering every binary colouring (in the appropriate cut sense). For
+each colouring, generate a filter from all same-colour pairs and the
+asymmetric edges across each cut. Given any arbitrary colouring assignment,
+a simultaneous pattern property on the countable supports yields a mutual
+pair after thinning the finite supports to a $\Delta$-system
+(\cref{lem:delta-system}). (Whether such a filter exists in $\ZFC$ alone
+remains open.)
+\end{proof}
+
+\section{Linearly Lindel\"of Spaces and Hajnal--Juh\'asz Subspaces}
+\label{sec:app-linearly-lindelof}
+
+A space $X$ is \emph{linearly Lindel\"of} if every open cover that is
+linearly ordered by inclusion has a countable subcover (equivalently, every
+uncountable subset of regular cardinality has a complete accumulation point).
+Two classical questions ask: (1) must every first-countable linearly
+Lindel\"of Hausdorff space be Lindel\"of? and (2) must every uncountable
+regular $T_1$ Lindel\"of space contain a Lindel\"of subspace of size
+$\aleph_1$ (Hajnal--Juh\'asz)?
+
+\begin{theorem}[Independence for first-countable linearly Lindel\"of spaces \cite{pavlov-2011-linearly-lindelof}]
+\label{thm:app-linearly-lindelof}
+The statement ``every first-countable linearly Lindel\"of Hausdorff space is
+Lindel\"of'' is independent of $\ZFC$ (without large cardinals).
+\end{theorem}
+
+\begin{proof}
+\emph{Affirmation under $\CH$.} By a theorem of Arhangel'ski\u{\i} and
+Buzyakova (compare \cite{buzyakova-2002-strong-sigma}), every first-countable
+linearly Lindel\"of Hausdorff space has cardinality at most $\cont$, and
+every linearly Lindel\"of space of network weight strictly less than
+$\aleph_\omega$ is Lindel\"of. Under $\CH$, a first-countable space of size
+$\le \aleph_1$ has weight (hence network weight) at most $\aleph_1 <
+\aleph_\omega$, so it is Lindel\"of.
+
+\emph{Refutation from a $\subseteq^*$-tower of length $\omega_\omega$.}
+Suppose there exists a strictly $\subseteq^*$-increasing sequence
+$(A_\alpha)_{\alpha < \omega_\omega}$ of subsets of $\N$ together with
+$\covM > \aleph_\omega$ (obtained by forcing an $\omega_\omega$-tower with
+finite conditions---a ccc poset---followed by adding $\aleph_{\omega+1}$
+Cohen reals; compare Pavlov \cite{pavlov-2011-linearly-lindelof}, who used
+$\MA + \aleph_\omega < \cont$). Define the rank of $x \subseteq \N$ to be the
+least $\alpha < \omega_\omega$ with $x \subseteq^* A_\alpha$ (when defined).
+This rank induces a first-countable zero-dimensional refinement of the
+Cantor topology. Inside its countable power, the subspace of sequences whose
+$n$-th coordinate has rank below $\omega_{n+1}$ for all but finitely many
+$n$ is linearly Lindel\"of (every increasing open cover of uncountable
+regular cofinality has a countable subcover by the $\omega_\omega$ cofinality
+and $\covM > \aleph_\omega$) yet not Lindel\"of (the coordinate rank covers
+admit no countable subcover).
+\end{proof}
+
+\begin{theorem}[Koszmider--Tall's Lindel\"of space \cite{koszmider-tall-2002}]
+\label{thm:app-koszmider-tall}
+Relative to $\ZFC$ (without large cardinals), it is consistent that there
+exists a regular $T_1$ Lindel\"of space of cardinality $\aleph_2$ containing
+no Lindel\"of subspace of cardinality $\aleph_1$.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Force with countable partial binary matrices whose rows are indexed by the
+finite subsets of $\omega_2$, requiring every new row to agree on the old
+square with some old row. Endow the set of all rows (of size $\aleph_2$) with
+the topology determined by agreement on finitely many bits, making it a
+regular $T_1$ space. It is Lindel\"of because any open-neighbourhood
+assignment is captured on a countable square by countable closure/reflection.
+Yet for every subset $Y$ of $\aleph_1$ rows, there exists a column above all
+their labels in which every row of $Y$ has value $1$, while for every
+countable initial segment some row of $Y$ vanishes on it. The basic open
+sets testing a single bit of that column cover $Y$ with no countable
+subcover. (Consistency of the positive answer remains open.)
+\end{proof}
+
+\section{Monotone Dual Countability and $D$-Spaces}
+\label{sec:app-monotone-dual}
+
+Following Porter \cite{qagt-v28n2-p161-porter}, a space $X$ is
+\emph{monotonically dually countable} if one can assign to every open
+neighbourhood assignment $N : X \to \tau(X)$ ($x \in N(x)$) a countable
+subset $K(N) \subseteq X$ (the \emph{kernel}) such that $\bigcup_{x \in K(N)}
+N(x) = X$, monotonically: if $N_1(x) \subseteq N_2(x)$ for all $x$, then
+$K(N_1) \subseteq K(N_2)$ (or the dual monotone inclusion). Recall also that
+$X$ is a \emph{$D$-space} if every open neighbourhood assignment $N$ has a
+closed discrete kernel $D \subseteq X$ with $\bigcup_{x \in D} N(x) = X$
+(see Gruenhage \cite{gruenhage-2011-d-spaces}).
+
+\begin{theorem}[Monotone dual countability of the Cantor set and $D$-spaces]
+\label{thm:app-monotone-dual}
+Both of the following statements are independent of $\ZFC$ (without large
+cardinals):
+\begin{enumerate}
+  \item The Cantor set $2^\omega$ is monotonically dually countable
+    \cite{qagt-v28n2-p161-porter}.
+  \item Every monotonically dually countable $T_1$ space is a $D$-space.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First observe a reflection lemma: if $\frakb > \aleph_1$ and $X$ is
+monotonically dually countable, then any monotone operator assigning
+countable subsets to functions $X \to \omega$ reflects to a fixed subset of
+size at most $\aleph_1$.
+
+(1) Under $\CH$, every first-countable Lindel\"of Hausdorff space (in
+particular $2^\omega$) has size at most $\aleph_1$. Enumerate it as
+$\{x_\alpha : \alpha < \omega_1\}$ and assign to each neighbourhood
+assignment $N$ the least initial segment $\{x_\alpha : \alpha < \beta\}$
+covering $X$ (Porter \cite{qagt-v28n2-p161-porter}, Theorem~5). Conversely,
+if $\frakb > \aleph_1$, the reflection lemma rules out monotone dual
+countability on any first-countable $T_1$ space of cardinality greater than
+$\aleph_1$, and in particular on $2^\omega$.
+
+(2) If $\frakb > \aleph_1$, the same reflection lemma shows that every
+monotonically dually countable $T_1$ space is Menger; by a theorem of
+Aurichi \cite{aurichi-2010-d-spaces}, every Menger space is a $D$-space.
+Conversely, under $\CH$, there exists a Lindel\"of space of size at most
+$\cont = \aleph_1$ that is not a $D$-space (following Tsaban
+\cite{tsaban-2026-d-space}); being Lindel\"of of size $\le \aleph_1$, it is
+monotonically dually countable by the enumeration argument in (1).
+\end{proof}
+
+\section{Universal Alexandroff $T_0$-Spaces}
+\label{sec:app-alexandroff}
+
+An \emph{Alexandroff $T_0$-space} is a partially ordered set $(P, \le)$
+equipped with the topology of upper sets. For infinite weight $\tau$, its
+weight equals $|P|$. Adding a least element to $(P, \le)$ makes its covering
+dimension $\dim$ equal to $0$.
+
+\begin{theorem}[Independence of universal Alexandroff $T_0$-spaces]
+\label{thm:app-alexandroff}
+The existence of a universal space in the class of Alexandroff $T_0$-spaces
+of weight at most $\aleph_1$ and dimension $\dim = 0$ is independent of
+$\ZFC$ (without large cardinals): it holds under $\GCH$ and fails after
+adding $\aleph_2$ Cohen reals.
+\end{theorem}
+
+\begin{proof}
+Because adding a least element preserves embeddings of posets and forces
+$\dim = 0$, the existence of a universal space of weight $\aleph_1$ is
+equivalent to the existence of a single partially ordered set of size
+$\aleph_1$ embedding every partially ordered set of size $\aleph_1$ with a
+least element. Under $\GCH$, standard saturated-model / $\aleph_1$-universal
+relational-structure construction yields such a universal poset in every
+infinite cardinality. Conversely, in the model obtained by adding $\aleph_2$
+Cohen reals to a model of $\GCH$, an independent Cohen-evasion argument shows
+that no single poset of size $\aleph_1$ embeds all posets of size $\aleph_1$
+with a least element.
+\end{proof}

@@ -12,6 +12,20 @@ iterations} \cite{shelah-1998-proper,baumgartner-1984-pfa,jech-2003-set-theory}.
 \section{Internal \texorpdfstring{$H(\theta)$}{H(theta)}, Properness, and Axiom~A}
 \label{sec:proper-foundations}
 
+Before defining properness formally, keep one concrete obstacle in mind.
+Borel's conjecture (\law{Z}: every strong measure zero subset of $\R$ is
+countable) fails whenever $\covM > \aleph_1$ (by \cref{thm:exact-18-clauses}),
+and \cref{ch:finite-support} showed that every infinite finite-support
+iteration adds Cohen reals and pushes $\covM$ up. To preserve $\covM = \aleph_1$
+(or to iterate tree forcings such as Laver, Sacks, or Miller forcing), we must
+let conditions have \emph{countable} supports. The danger is that countable
+supports usually destroy the countable chain condition and risk collapsing
+$\omega_1$. Shelah's \emph{properness} is the exact geometric guarantee that
+prevents $\omega_1$ from collapsing: for every countable elementary submodel
+$N$ capturing a small piece of the universe, every condition in $N$ can be
+extended to a master condition $q$ forcing $N[G]$ to add no new countable
+ordinals below $\omega_1$.
+
 Let $M$ be a transitive model of $\ZFC$. For a regular uncountable cardinal
 $\theta \in M$, let
 \[
@@ -93,7 +107,7 @@ $p_{n+1}$. Because $C_n \in N$ is countable and $\omega \subseteq N$, every
 member of $C_n$ lies in $N$, so $C_n \subseteq D_n \cap N$. Take a fusion
 lower bound $q \in P$ with $q \le_n p_n$ for all $n$. Since
 $q \le p_{n+1}$ and $C_n \subseteq D_n \cap N$ is predense below $p_{n+1}$,
-$D_n \cap N$ is predense below $q$!).
+$D_n \cap N$ is predense below $q$.
 
 (4) Suppose for a contradiction that $p \forces_{\mathbb{P}} \dot{f} :
 \check{\omega} \to \check{\omega}_1^M$ is surjective. Pick $\theta \in M$
@@ -105,7 +119,7 @@ r \forces \dot{f}(\check{n}) = \check{\alpha}\}$ belongs to $N$, so
 $D_n \cap N$ is predense below $q$. Every $r \in D_n \cap N$ forces
 $\dot{f}(\check{n})$ to lie in $N \cap \omega_1^M$ (by elementarity of $N$).
 Hence $q \forces \ran(\dot{f}) \subseteq \check{\delta}$, where
-$\delta = N \cap \omega_1^M < \omega_1^M$---contradicting surjectivity!
+$\delta = N \cap \omega_1^M < \omega_1^M$, contradicting surjectivity.
 \end{proof}
 
 \section{Concrete Proper Posets Beyond CCC}
@@ -130,8 +144,8 @@ $\mathrm{stem}(T)$ above which the tree branches:
     \mathrm{stem}(T)$ eventually dominates every ground-model function in
     $\omega^\omega$), and enjoys the \emph{Laver property} (every new
     function bounded by a ground function $h \in \omega^\omega$ is caught by
-    a ground slalom of width $2^n$---hence $\Laver$ adds no Cohen reals and
-    no random reals!).
+    a ground slalom of width $2^n$, so $\Laver$ adds no Cohen reals and
+    no random reals).
   \item \textbf{Sacks forcing $\Sacks$:} perfect subtrees
     $T \subseteq 2^{<\omega}$ (every node has a splitting extension). Fusion
     requires agreement of the first $n$ splitting levels. $\Sacks$ satisfies
@@ -160,7 +174,7 @@ $\mathrm{stem}(T)$ above which the tree branches:
     iteration of length $\omega_2$), adds a dominating real (the enumerating
     function of $x$), and is proper (satisfying pure decision; in fact
     $\Mathias(\mathcal{U})$ is $\sigma$-centred, while unrestricted $\Mathias$
-    factors as $\pow{\omega}/\mathrm{Fin}$ followed by $\Mathias(\mathcal{U})$!).
+    factors as $\pow{\omega}/\mathrm{Fin}$ followed by $\Mathias(\mathcal{U})$).
   \item \textbf{Silver forcing $\Silver$:} partial functions
     $p : \omega \rightharpoonup 2$ with \emph{coinfinite} domain, ordered by
     reverse inclusion. $\Silver$ satisfies Axiom~A, is $\omega^\omega$-bounding,
@@ -177,6 +191,26 @@ $\mathrm{stem}(T)$ above which the tree branches:
     provide fine-grained control over $\mathfrak{s}, \mathfrak{b},
     \covM, \nonM$ simultaneously.
 \end{itemize}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the concrete proper forcing posets iterated with countable supports.}
+\label{tab:concrete-proper}
+\small
+\begin{tabular}{@{}p{2.3cm}p{2.8cm}p{3.9cm}p{4.2cm}@{}}
+\toprule
+Poset & Generic real added & Preservation properties & Topological effect ($\omega_2$-iter.) \\
+\midrule
+Laver $\Laver$ & Dominating real & Laver property; no Cohen or random reals & $\frakb=\frakd=\nonM=\aleph_2$, $\covM=\aleph_1$, \law{Z} (Borel's conj.) \\
+Sacks $\Sacks$ & Minimal-degree real & $\omega^\omega$-bounding, Sacks property; keeps $\neg\law{O}$, \law{Pa} & All characteristics $=\aleph_1$ at $\cont=\aleph_2$; minimal \law{D} world \\
+Miller $\Miller$ & Unbounded real & No dominating or Cohen reals; keeps $P$-points & $\frakd=\aleph_2$, $\frakb=\covM=\aleph_1$, $\frakr=\aleph_1<\frakg$, \law{Mp} \\
+Mathias $\Mathias$ & Unsplit dominating real & Proper, pure decision; destroys small splitting families & $\fraks=\frakb=\frakd=\nonM=\aleph_2$, $\covM=\aleph_1$, \law{W}, \law{Z} \\
+$\Mathias(\mathcal{U})$ & Unsplit real in $\mathcal{U}$ & $\sigma$-centred; preserves Canjar properties & Used in finite-support Canjar and $Q$-set iterations \\
+Silver $\Silver$ & Partial binary real & $\omega^\omega$-bounding, Sacks property & Tower, coding, and $\beta\N\setminus\N$ models \\
+Creature posets & Norm-controlled sequence & Axiom~A via norm fusion; tailored localisation & Simultaneous control of $\fraks, \frakb, \covM, \nonM$ with \law{Z} or $Q$-sets \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Countable-Support Iterations, Preservation, and Stage Capture}
 \label{sec:cs-iterations}
@@ -229,7 +263,7 @@ $q_n \in \mathbb{P}_{\alpha_n}$ and $\mathbb{P}_{\alpha_n}$-names $\dot{p}_n$
 such that $q_n$ is $(N, \mathbb{P}_{\alpha_n})$-generic,
 $q_{n+1} \restriction \alpha_n = q_n$, and $q_n$ forces $\dot{p}_n \in
 (\mathbb{P}_\alpha / \dot{G}_{\alpha_n}) \cap N[\dot{G}_{\alpha_n}]$ to extend
-$\dot{p}_{n-1}$ and decide a member of $\dot{D}_n \cap N$! Take the union
+$\dot{p}_{n-1}$ and decide a member of $\dot{D}_n \cap N$. Take the union
 $q' = \bigcup_{n<\omega} q_n$. Because the supports $\dom(q_n) \subseteq
 N \cap \alpha$ form a countable union of countable sets, $\dom(q')$ is
 countable in $M$, so $q' \in \mathbb{P}_\alpha$, and by construction $q'$ is
@@ -268,7 +302,7 @@ $\omega_2$ over $M \models \GCH$ all satisfy $\aleph_2$-p.i.c.\ (since their
 iterands have size $\le \cont = \aleph_1$ at each intermediate stage), so
 every one of them preserves $\omega_1$ and $\omega_2$, forces
 $\cont = \aleph_2$, and captures every small subset and small family of reals
-at some stage $\alpha < \omega_2$ by \cref{thm:stage-capture}!
+at some stage $\alpha < \omega_2$ by \cref{thm:stage-capture}.
 
 Finally, two technical refinements extend countable-support iterations to
 the hardest constructions in Parts~\ref{part:universes}
@@ -344,7 +378,7 @@ closure of $N$, $N$ sees that $f$ fails at $(\kappa, \lambda, x)$, so
 $j(f)(\kappa)$ is defined as some counterexample $(x^*, \lambda^*)$ with
 $\lambda^* \le \lambda$---giving a contradiction when we pull back the
 reflection of the failure at $x$ itself (since $j(f)(\kappa)$ would have to
-equal a witness $x$ in $N$)!
+equal a witness $x$ in $N$).
 \end{proof}
 
 \begin{theorem}[Baumgartner's consistency of $\PFA$ \cite{baumgartner-1984-pfa}]
@@ -388,7 +422,7 @@ $j : M \to N$ be a $\lambda$-supercompact embedding with
 $j(f)(\kappa) = \dot{\mathbb{Q}}$. Because $\mathbb{P}_\kappa$ is $\kappa$-cc
 and supported below $\kappa$, $j(\mathbb{P}_\kappa) \restriction \kappa =
 \mathbb{P}_\kappa$, and stage $\kappa$ of $j(\mathbb{P}_\kappa)$ is literally
-$\dot{\mathbb{Q}}$! Writing the tail iteration as $\dot{\mathbb{R}}_{\mathrm{tail}}$,
+$\dot{\mathbb{Q}}$. Writing the tail iteration as $\dot{\mathbb{R}}_{\mathrm{tail}}$,
 we factor $j(\mathbb{P}_\kappa) \cong \mathbb{P}_\kappa * \dot{\mathbb{Q}} *
 \dot{\mathbb{R}}_{\mathrm{tail}}$.
 
@@ -405,7 +439,7 @@ $\dot{\mathbb{Q}}^{G_\kappa}$ meeting every $\dot{D}_\xi^{G_\kappa}$
 countable-support iteration of proper forcings, so it preserves $\omega_1$,
 and this existential statement is preserved upward from $N[G_\kappa * H]$
 to $N[G_\kappa * H * K]$. By elementarity of $j$, $M[G_\kappa]$ also
-contains a filter meeting every $\dot{D}_\xi^{G_\kappa}$!
+contains a filter meeting every $\dot{D}_\xi^{G_\kappa}$.
 \end{proof}
 
 A variant assuming $\GCH$ at $\kappa$ ($2^\kappa = \kappa^+$) additionally
@@ -413,8 +447,7 @@ controls $2^{\cont} = \aleph_3$ (or, in general, keeps $2^{\cont}$ small
 enough to avoid unwanted cardinal-exponentiation bounds in applications such
 as Efimov spaces in Volume~2).
 Notice, however, how much of our programme avoids supercompact cardinals
-entirely: \emph{all \NumExactProfiles\ exact profiles, all nine extremal
-universes for the sixteen laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, Cicho\'n's
-maximum and its 512-model cube, and \NumMatrixIndep\ minus \NumMatrixIndepSC\
-(400 of 401) of our fixed-profile independences require no large cardinals
-at all!}
+entirely: all \NumExactProfiles\ exact profiles, all nine extremal
+universes for the frontier laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, Cicho\'n's
+maximum and its 512-model cube, and $400$ of our \NumMatrixIndep\
+fixed-profile independences require no large cardinals at all.

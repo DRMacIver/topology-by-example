@@ -1,10 +1,10 @@
 \chapter{The Last Eight Universes: Guided Capture Iterations}
 \label{ch:last-eight-capture}
 
-Ninety-three of the \NumExactProfiles\ admissible profiles of our thirteen
-exact laws yielded to the classical toolkit of \cref{ch:realising-101}. Eight
-profiles resisted every standard iteration: all six profiles of Cell~2 and
-the two $Q$-set profiles of Cell~6. Every one of them demands
+Ninety-three of the \NumExactProfiles\ admissible profiles of the exact laws
+yielded to the classical toolkit of \cref{ch:realising-101}. Eight profiles
+resisted every standard iteration: all six profiles of Cell~2 and the two
+$Q$-set profiles of Cell~6. Every one of them demands
 \[
   \frakt = \covM = \aleph_1 < \frakb = \frakd = \nonM = \cont = \aleph_2
 \]
@@ -163,8 +163,8 @@ keep $\covM = \aleph_1$ throughout.
 \Cref{tab:eight-models} lists the eight remaining profiles and the exact
 architecture used for each. Notice that in Cell~6~$Q$~\textsf{T} there are
 two completely different proofs: the full signed guided-capture iteration
-(which also delivers 6~$Q$~\textsf{S}) and a remarkably short one-random-real
-route starting from 2~$Q$~\textsf{T} (\cref{sec:one-random-6qt}).
+(which also delivers 6~$Q$~\textsf{S}) and a short one-random-real route
+starting from 2~$Q$~\textsf{T} (\cref{sec:one-random-6qt}).
 
 \begin{table}[htbp]
 \centering
@@ -188,6 +188,19 @@ Profile & $\fraks$ & $2^{\aleph_1}$ & $Q$-set & Souslin & Construction \\
 
 \section{Fixed Perfect Trees, Ultrafilter Guides, and Coherent Supports}
 \label{sec:capture-engine}
+
+For a reader encountering guided capture for the first time, the construction
+splits cleanly into three layers: (1) before forcing begins, fix a single
+$\aleph_1$-sized set $U \subseteq 2^\omega$ and a perfect-tree poset $J$ so
+that fresh tuples from $U$ act like $J^n$-generics; (2) prepare coherent
+countable \emph{guides} in a preliminary countably closed forcing so that
+conditions with overlapping countable supports agree on all but finitely
+many coordinates and still satisfy ccc; and (3) run a length-$\omega_2$
+iteration preserving both ccc and narrow-list localization ($\covM =
+\aleph_1$) while capturing $U$ along every earlier growth speed (so
+$\neg\law{Z}$ persists). The extra-vertex orders $\Theta_{i,n}$ simply
+remember $n$ free parameter points from $U$ so that Borel filter choices can
+be made uniformly across all parameters.
 
 We work over a common ground $V$ satisfying $\CH + \Diam$, with
 $2^{\aleph_1} = \aleph_3$ for the power rows (prepared by
@@ -257,14 +270,14 @@ countable supports disagree on only finitely many guides, the pattern
 preparation yields three pillars at every cut $i \le \kappa$:
 \begin{enumerate}
   \item \textbf{Countable chain condition} of all $\Theta_{i,n}$ (and size
-    $\le \aleph_1$ for $i < \kappa$), even with countable supports!
+    $\le \aleph_1$ for $i < \kappa$), even with countable supports.
   \item \textbf{Pure decisions:} any name for an integer or finite-alphabet
     decision can be decided without changing the guide on the tail $T_i$.
   \item \textbf{Narrow list preservation:} every new word in an admissible
     product $\prod_j H_j$ is eventually contained in a ground-model list of
     width $\lfloor m_j^\epsilon \rfloor$. Taking the union of $\aleph_1$
     ground lists shows that the old reals cover the space with $\aleph_1$
-    meagre sets, yielding $\covM = \aleph_1$ in the final model!
+    meagre sets, yielding $\covM = \aleph_1$ in the final model.
 \end{enumerate}
 
 \subsection{Borel Filter Choices and the Extra-Vertex Induction}
@@ -357,7 +370,7 @@ Two finite estimates govern this ideal:
 Moreover, ground-model localization of the exceptional sets $E_j(u)$ reduces
 testing positivity over all finite $F \subseteq \omega_1$ to testing only
 countably many finite subsets $F \subseteq D$ inside a countable closure $D$,
-making positivity Borel! Thus the ultrafilters contain every $B_\xi$, so along
+making positivity Borel. Thus the ultrafilters contain every $B_\xi$, so along
 the generic branch both $Y$ and $X \setminus Y$ are relatively $F_\sigma$ in
 $X$. Interleaving coding stages for all $\aleph_2$ subsets of $\omega_1$ with
 capture stages yields \textbf{Cell~2~$Q$~\textsf{T}}.
@@ -420,7 +433,7 @@ Here $[\emptyset] F_n$ is the constant term (mean under independent fair
 signs). Applying \eqref{eq:sign-ineq} to $\pm$ the variables along any
 infinite subset of $\omega$ guarantees that some $z_\alpha$ takes both signs
 infinitely often---so the family of rows is a splitting family of size
-$\aleph_1$, forcing $\fraks = \aleph_1$!
+$\aleph_1$, forcing $\fraks = \aleph_1$.
 
 Three technical ingredients make \eqref{eq:sign-ineq} survive ultrafilter
 choices and countable-support limits:
@@ -458,8 +471,8 @@ destruction stages, \textbf{Cell~6~$Q$~\textsf{T}}).
 \label{sec:one-random-6qt}
 
 For \textbf{Cell~6~$Q$~\textsf{T}} alone---where Souslin's hypothesis is not
-required---a remarkably short argument avoids the polynomial inequality
-entirely: \emph{start with Cell~2~$Q$~\textsf{T} and add a single random real}.
+required---a short argument avoids the polynomial inequality
+entirely: start with Cell~2~$Q$~\textsf{T} and add a single random real.
 
 \begin{theorem}[One random real over Cell~2~$Q$~\textsf{T}]
 \label{thm:one-random-6qt}
@@ -527,7 +540,7 @@ $\neg\law{Z}$), ccc of size at most $\cont$ (keeping $\cont = 2^{\aleph_1} =
 \end{proof}
 
 With \cref{ch:realising-101,ch:last-eight-capture} complete, \emph{every one
-of the \NumExactProfiles\ admissible profiles of the thirteen exact
-topological laws is realised over a common ground model without large
-cardinals}, and all \NumExactProfiles\ appear simultaneously as the exact
-spectrum of the single Boolean lottery forcing of \cref{thm:spectrum-lottery}.
+of the \NumExactProfiles\ admissible profiles of the exact laws is realised
+over a common ground model without large cardinals}, and all
+\NumExactProfiles\ appear simultaneously as the exact spectrum of the single
+Boolean lottery forcing of \cref{thm:spectrum-lottery}.

@@ -1,13 +1,60 @@
-\chapter{Forcing, Boolean Completions, and Composable Diagrams}
+\chapter{Forcing, Boolean Completions, and Factorisation Diagrams}
 \label{ch:forcing-and-boolean}
 
 Having established the topological laws and their $\ZFC$ implications in
-Part~\ref{part:laws}, we now build the model-theoretic engine used to
-construct universes of set theory in which prescribed combinations of laws
-hold or fail. We adopt the standard method of forcing over countable
-transitive models of $\ZFC$ \cite{cohen-1963,kunen-1980-independence-proofs,
-jech-2003-set-theory,halbeisen-2025-combinatorial-set-theory}, paired with
-complete Boolean algebras and composable diagrams of forcing orders
+Part~\ref{part:laws}, we now build the method used to construct universes of
+set theory in which prescribed combinations of laws hold or fail. Before
+giving the formal definitions, we begin with a concrete example showing what
+forcing actually does to the real line and why it separates topological laws.
+
+\section{A Concrete First Example: Adding a Cohen Real}
+\label{sec:forcing-cohen-intro}
+
+Suppose we start with a universe $M$ in which the Continuum Hypothesis holds,
+and we want to enlarge $M$ to a new universe $M[G]$ containing a new infinite
+binary sequence $c \in 2^\omega \setminus M$ without collapsing any
+cardinals. Think of building $c$ by finite approximations: a \emph{condition}
+is simply a finite binary string $p \in 2^{<\omega}$, promising that $c$ will
+begin with $p$. A longer string $q \supseteq p$ carries more information and
+is therefore \emph{stronger} (written $q \le p$). This poset is Cohen forcing
+$\Add(\omega, 1)$.
+
+Every requirement we want $c$ to satisfy corresponds to a \emph{dense} set of
+finite strings---a property that can always be ensured by lengthening any
+given prefix:
+\begin{itemize}
+  \item For each $n < \omega$, the set $D_n = \{p \in 2^{<\omega} : |p| > n\}$
+    is dense: it forces $c$ to be a total function $\omega \to 2$.
+  \item For each sequence $x \in 2^\omega \cap M$, the set
+    $E_x = \{p \in 2^{<\omega} : \exists n < |p|,\; p(n) \neq x(n)\}$ is
+    dense: it forces $c \neq x$.
+  \item More generally, for every closed nowhere dense set $F \subseteq 2^\omega$
+    coded in $M$, the set $E_F = \{p \in 2^{<\omega} : [p] \cap F = \emptyset\}$
+    is dense, where $[p] = \{y \in 2^\omega : p \subseteq y\}$ is the basic
+    clopen cylinder determined by $p$. It forces $c \notin F$.
+\end{itemize}
+A \emph{generic filter} $G \subseteq 2^{<\omega}$ over $M$ is a compatible
+collection of prefixes meeting every dense set definable inside $M$. Because
+all elements of $G$ agree on their overlap and $G$ meets every $D_n$, the
+union $c = \bigcup G$ is an element of $2^\omega$. Because $G$ meets every
+$E_F$, $c$ escapes \emph{every meagre Borel set coded in $M$}.
+
+The subtlety of forcing is that $M[G]$ must contain not just $c$, but every
+set definable from $c$ and elements of $M$---for instance, the real numbers
+computed from $c$ by Turing reductions or Borel maps. Rather than trying to
+guess $G$ in advance, we describe every element of $M[G]$ inside $M$ as a
+\emph{name}: a recipe telling us which previously constructed sets enter the
+new set, and which finite prefixes $p \in 2^{<\omega}$ validate each
+membership. Evaluating every recipe along $G$ produces the extension $M[G]$.
+Repeating this construction with $\aleph_2$ independent coordinates adds
+$\aleph_2$ new reals simultaneously, refuting $\CH$ (and hence \law{BN}) and
+turning the ground-model reals into a meagre set in $M[G]$ (raising $\covM$
+and yielding \law{R} when iterated regularly).
+
+The rest of this chapter turns this picture into rigorous mathematics, using
+countable transitive models \cite{cohen-1963,kunen-1980-independence-proofs,
+jech-2003-set-theory,halbeisen-2025-combinatorial-set-theory} together with
+complete Boolean algebras and factorisation diagrams
 \cite{rodrigues-teoria-dos-conjuntos}.
 
 \section{Countable Transitive Models and Generic Extensions}
@@ -169,7 +216,7 @@ $\xi \le \gamma$ by $\kappa$-closure. Then $p_\gamma \forces \dot{f} =
 \check{g}$ where $g(\xi) = b_\xi$ lies in $M$.
 \end{proof}
 
-\section{Boolean Completions, Complete Embeddings, and Composable Diagrams}
+\section{Boolean Completions, Complete Embeddings, and Factorisation Diagrams}
 \label{sec:boolean-diagrams}
 
 An individual countable transitive model is only the endpoint of a forcing
@@ -316,7 +363,7 @@ it follows that $X \in M[i_\alpha^{-1}[G]]$.
 \end{proof}
 
 Notice that \cref{thm:stage-capture} places no bound on the cardinality of
-the ambient ground set $A$! Moreover, by encoding any nonempty family
+the ambient ground set $A$. Moreover, by encoding any nonempty family
 $\mathcal{F}$ of subsets of a ground set $B$ of size $\le \aleph_1$ as a
 single binary relation $R \subseteq \omega_1 \times B$ whose sections are the
 members of $\mathcal{F}$, applying \cref{thm:stage-capture} to
@@ -384,7 +431,7 @@ is dominated by a ground-model function): given a name $\dot{f}$ and a
 condition $B$ of positive measure, for each $n$ pick $k_n$ such that
 $\mu(B \cap \{x : \dot{f}(n) \le k_n\}) > \mu(B)(1 - \varepsilon 2^{-n})$;
 intersecting over all $n$ leaves a positive-measure condition forcing
-$\dot{f} \le \check{k}$ everywhere! Thus over $M \models \GCH$,
+$\dot{f} \le \check{k}$ everywhere. Thus over $M \models \GCH$,
 $\Random(\lambda)$ (for $\lambda \ge \aleph_2$ with $\lambda^{\aleph_0} = \lambda$)
 yields $\frakb = \frakd = \fraks = \covM = \aleph_1 < \nonM = \covN = \cont = \lambda$,
 preserves ground-model Souslin trees, and adds a Sierpi\'nski set of size
@@ -409,9 +456,28 @@ partial functions of size $< \omega_2$ from $\omega_2$ to $2^{\aleph_1}$
 (which is $\aleph_2$-closed, so it adds no new subsets of $\omega_1$ or
 $\omega$ and preserves $\omega_1, \omega_2$, and all cardinals $\le \aleph_2$,
 while surjecting $\omega_2$ onto the old $2^{\aleph_1}$ and hence yielding
-$2^{\aleph_1} = \aleph_2 = \cont$!). This clean orthogonal transform allows
+$2^{\aleph_1} = \aleph_2 = \cont$). This clean orthogonal transform allows
 any cell-row model with $2^{\aleph_1} > \cont = \aleph_2$ to produce its
 \emph{plain} counterpart ($2^{\aleph_1} = \cont = \aleph_2$, no $Q$-set)
 automatically, while preserving all cardinal characteristics, Borel's
 conjecture, closed partitions, and Souslin trees.
 \end{construction}
+
+\begin{table}[htbp]
+\centering
+\caption{Summary of the inner model and one-step forcing building blocks
+over a ground model $M \models \GCH$.}
+\label{tab:one-step-blocks}
+\small
+\begin{tabular}{@{}p{3.1cm}p{2.7cm}p{3.8cm}p{3.5cm}@{}}
+\toprule
+Construction & Key property & Cardinals / reals changed & Primary laws affected \\
+\midrule
+G\"odel's $L$ & Inner model, $\GCH$, $\Diam$, $\DiamStat$ & All characteristics $=\aleph_1$; Souslin tree & $\law{BN}, \law{X}, \law{D}, \law{E}, \law{Pa}$; $\neg\law{O}, \neg\law{M}$ \\
+Cohen $\Add(\omega, \lambda)$\newline ($\lambda \ge \aleph_2$ reg.) & ccc, Knaster, adds $\lambda$ Cohen reals & $\cont = \covM = \frakd = \lambda$; $\frakb = \fraks = \nonM = \aleph_1$ & $\law{R}, \law{Me}, \neg\law{BN}, \neg\law{M}, \neg\law{Z}$; keeps $\neg\law{O}$ \\
+$\Random(\lambda)$\newline ($\lambda^{\aleph_0}=\lambda \ge \aleph_2$) & ccc, $\omega^\omega$-bounding, adds $\lambda$ random reals & $\cont = \nonM = \covN = \lambda$; $\frakb = \frakd = \fraks = \covM = \aleph_1$ & $\law{M}, \neg\law{BN}, \neg\law{R}, \neg\law{Me}$; keeps $\neg\law{O}$ \\
+$\mathrm{Fn}_{\omega_1}(\kappa \times \omega_1, 2)$\newline ($\kappa > \cont$) & $\sigma$-closed, $\aleph_2$-cc under $\CH$ & No new reals; raises $2^{\aleph_1} \ge \kappa$ & Turns on $\law{X}$ (and $\law{E}, \law{T}$) without changing $\cont$ \\
+$\Col(\omega_2, 2^{\aleph_1})$\newline ($\cont = \aleph_2$) & $\aleph_2$-closed & No new subsets of $\omega_1$; sets $2^{\aleph_1} = \aleph_2$ & Turns off $\law{X}$ while preserving $\law{E}$, $\law{O}$, and characteristics \\
+\bottomrule
+\end{tabular}
+\end{table}

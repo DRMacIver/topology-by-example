@@ -8,7 +8,7 @@ laws---\law{Hu} ($\frakb > \aleph_1$), \law{M} ($\nonM > \aleph_1$), \law{R}
 can the ten entries of Cicho\'n's diagram be separated from one another?
 And how much of topology does Cicho\'n's diagram actually determine?
 
-In this chapter we present the celebrated theorem of Goldstern, Kellner,
+In this chapter we present the theorem of Goldstern, Kellner,
 Mej\'ia, and Shelah \cite{goldstern-kellner-mejia-shelah-2019} separating
 all ten entries of Cicho\'n's diagram simultaneously \emph{without large
 cardinals}, sharpen it to a single generic extension containing all
@@ -47,9 +47,10 @@ $\mathbb{P}$ that forces
   \nonN &= \kappa_7, & \cofN &= \kappa_8, & \cont  &= \lambda.
 \end{align*}
 In particular, taking $\kappa_i = \aleph_{i+1}$ and $\lambda = \aleph_{10}$
-(or $\aleph_\omega$ is excluded by $\lambda^{\aleph_0}=\lambda$, so take
-$\lambda = \aleph_{\omega+1}$ or $\aleph_{10}$) separates all ten values in
-Cicho\'n's diagram simultaneously without any large cardinal hypothesis.
+separates all ten values in Cicho\'n's diagram simultaneously without any
+large cardinal hypothesis (when $\lambda$ is singular, $\lambda^{\aleph_0}
+= \lambda$ excludes $\aleph_\omega$, so one takes a cardinal of uncountable
+cofinality such as $\aleph_{10}$ or $\aleph_{\omega+1}$).
 \end{theorem}
 
 \begin{proof}[Architecture of the proof]
@@ -68,10 +69,7 @@ subalgebras and elementary-submodel thinning):
     one uses the \emph{relational characterization} of each cardinal
     characteristic ($\mathbf{R} = (A, B, R)$: $\mathfrak{b}(\mathbf{R})$
     and $\mathfrak{d}(\mathbf{R})$) and tracks, for every iterand condition,
-    the exact ground-model set of names on which it depends. (A subtle
-    bookkeeping fact is that even when a name is countably generated, the
-    transitive closure of all its dependencies can be uncountable;
-    windowed bookkeeping records the least dependency sets uniformly.)
+    the exact ground-model set of names on which it depends.
   \item \textbf{Controlling the right half by thinning (complete subalgebras).}
     Rather than forcing the right half sequentially with large cardinals
     (as in the Boolean ultrapower method of
@@ -84,7 +82,7 @@ subalgebras and elementary-submodel thinning):
     builds an increasing tower of elementary submodels of length $\kappa_i$
     and preserves its generic witnesses while discarding extraneous
     coordinates outside the subalgebra. Because $\mathbb{B}$ is a complete
-    subalgebra of a ccc Boolean algebra, $\mathbb{B}$ is automatically ccc!
+    subalgebra of a ccc Boolean algebra, $\mathbb{B}$ is automatically ccc.
   \item \textbf{Simultaneous satisfaction of all nine equations.} The
     localization, meagre-order, category, and null relational invariants
     transfer directly between the ambient universe and the submodel generic
@@ -111,7 +109,7 @@ one model with all ten entries separated: by selecting, for each of the
 nine successive inequalities in \eqref{eq:cichon-linear-order}, whether to
 close the subalgebra tightly (forcing equality) or loosely (forcing strict
 inequality), we obtain an entire Boolean cube of $2^9 = 512$ intermediate
-models inside a \emph{single} generic extension!
+models inside a \emph{single} generic extension.
 
 Let $e \subseteq \{0, 1, \dots, 8\}$ denote a \emph{strictness pattern}:
 $i \in e$ means that the $i$-th inequality in the ordered list
@@ -187,8 +185,8 @@ $M_e = M[G \cap \mathbb{B}_e]$:
   }
 
   % Highlight the 5 topologically read cardinals
-  \draw[dashed, thick, amber, rounded corners=3pt] (3.25, 2.38) rectangle (7.15, 3.22);
-  \draw[dashed, thick, amber, rounded corners=3pt] (11.08, 2.38) rectangle (12.32, 3.22);
+  \draw[dashed, thick, amber, rounded corners=3pt] (3.25, 2.38) rectangle (7.15, 3.10);
+  \draw[dashed, thick, amber, rounded corners=3pt] (11.08, 2.38) rectangle (12.32, 3.10);
   \node[font=\tiny\sffamily, text=amber] at (5.2, 2.15)
     {four topological coordinates: \law{Hu}, \law{M}, \law{R}, \law{Me}};
   \node[font=\tiny\sffamily, text=amber] at (11.7, 2.15) {$\neg$\law{BN}};
@@ -213,11 +211,11 @@ $M_e = M[G \cap \mathbb{B}_e]$:
 \caption{Top: the nine gap slots of the 512-model Cicho\'n cube
 (\cref{thm:cichon-cube}). Bottom: four classical constructions over $L$
 separating \law{R} and \law{M} independently while keeping six of the
-original ten laws false.}
+ten core laws false.}
 \label{fig:cichon-cube-corners}
 \end{figure}
 
-Notice how remarkably different the 512-model cube is from a mere list of
+Notice how different the 512-model cube is from a mere list of
 512 existence proofs: the inclusion relations between intermediate models
 match the partial order of strictness patterns exactly, and moving from $e$
 to any $f \supseteq e$ is achieved by forcing with the ccc quotient
@@ -263,21 +261,24 @@ and \cref{fig:cichon-cube-corners}:
 \begin{enumerate}
   \item \textbf{A fixed ordering hides independent topological worlds.}
     In the cube, the linear order forces $\nonM \le \covM$, so $48$ of the
-    \NumExactProfiles\ topological profiles appear at \emph{no} vertex of the
-    cube (for instance, the Cohen model has $\nonM = \aleph_1 < \covM$, and
-    the finite-support random model has $\frakb = \aleph_1 < \covM, \nonM$).
-    Indeed, comparing four constructions over $L$---Cohen, Random algebra,
-    finite-support Random iteration, and iterated Sacks---all four share
-    $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, a Souslin tree, and
+    \NumExactProfiles\ exact profiles---precisely those with
+    $\covM = \aleph_1 < \nonM$ (cells $2$, $2\mathrm{B}$, $4$, $6$,
+    $6\mathrm{B}$, $9$, $11$, and $11\mathrm{P}$, such as the random algebra
+    $\Random(\omega_2)$, Laver forcing, and Mathias forcing)---appear at
+    \emph{no} vertex of the cube. By contrast, Cohen forcing and the
+    finite-support random iteration satisfy $\nonM \le \covM$ and do appear
+    at cube vertices. Comparing four constructions over $L$---Cohen, Random
+    algebra, finite-support Random iteration, and iterated Sacks---all four
+    share $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, a Souslin tree, and
     $\frakb = \fraks = \frakt = \aleph_1$, yet realise all four combinations
-    of \law{R} ($\covM > \aleph_1$) and \law{M} ($\nonM > \aleph_1$)!
+    of \law{R} ($\covM > \aleph_1$) and \law{M} ($\nonM > \aleph_1$).
   \item \textbf{Fixing the entire diagram still leaves topology free.}
     Under $\CH$, every single entry of Cicho\'n's diagram collapses to
     $\aleph_1$, yet both signs of Souslin's hypothesis (\law{O}) remain
     consistent. Stronger still, starting from \emph{any} vertex of the cube,
     one can pass to either complete $\CH$ profile (with a Souslin tree or
     with Souslin's hypothesis) in at most two strict Boolean steps that add
-    \emph{no new reals}! Thus one can even alternate between the two $\CH$
+    \emph{no new reals}. Thus one can even alternate between the two $\CH$
     profiles---toggling whether every ccc linearly ordered space is
     separable---arbitrarily many times while leaving the entire Cicho\'n
     diagram completely frozen.
