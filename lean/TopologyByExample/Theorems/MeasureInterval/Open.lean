@@ -73,4 +73,13 @@ theorem ccc_powers (hf : volume S ≠ ∞) (I : Type) : cellularity (I → Space
   le_antisymm (power_bound le_rfl
     (fun n ↦ (cellularity_eq_aleph0_iff.mpr (ccc_power hf n)).le) I) (aleph0_le_cellularity _)
 
+/-- Nonempty open sets contain large closed discrete sets, and there are
+continuum many pairwise disjoint dense sets. -/
+theorem large_open_resolvable (hf : volume S ≠ ∞) (hm : NullMeasurableSet S volume) :
+    (∀ U : Set (Space S), IsOpen U → U.Nonempty →
+      ∃ D ⊆ U, IsClosed D ∧ IsDiscrete D ∧ #D = 𝔠) ∧
+    ∃ D : ℝ → Set (Space S), (∀ i, Dense (D i)) ∧
+      Pairwise (fun i j ↦ Disjoint (D i) (D j)) :=
+  ⟨fun _ ho hn ↦ large_open hf hm ho hn, resolvable hf hm mk_real.le⟩
+
 end TopologyByExample.MeasureInterval

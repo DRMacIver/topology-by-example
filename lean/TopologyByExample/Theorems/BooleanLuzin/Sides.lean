@@ -102,4 +102,35 @@ theorem product_not_lindelof (hu : ¬ S.Countable) :
     intro a ha
     exact ⟨(⟨⟨a, ha⟩⟩, ⟨⟨a, ha⟩⟩), rfl, rfl⟩
 
+/-- For any directions from the right and from the left over an uncountable set, the
+matching pairs form an uncountable closed discrete set in the product. -/
+theorem opposite_refinements {q r : Direction ℝ} (hq : ∀ x, Ioi x ∈ q.point x)
+    (hr : ∀ x, Iio x ∈ r.point x) {S : Set ℝ} (hu : ¬ S.Countable) :
+    (∃ D : Set (Space q S × Space r S), IsClosed D ∧ IsDiscrete D ∧ ¬ D.Countable) ∧
+      ¬ LindelofSpace (Space q S × Space r S) := by
+  let D : Set (Space q S × Space r S) := {t | project t.1 = project t.2}
+  have hc : IsClosed D := isClosed_eq (continuous_project.comp continuous_fst)
+    (continuous_project.comp continuous_snd)
+  have hd : IsDiscrete D := by
+    refine isDiscrete_iff_forall_mem_exists_isOpen.mpr fun x hx ↦ ?_
+    change project x.1 = project x.2 at hx
+    refine ⟨(model q S).trace (Ioi (project x.1)) ×ˢ (model r S).trace (Iio (project x.2)),
+      ((model q S).isOpen_trace isOpen_Ioi).prod ((model r S).isOpen_trace isOpen_Iio),
+      Subset.antisymm ?_ ?_⟩
+    · rintro y ⟨⟨hy, hy'⟩, he⟩
+      change project y.1 = project y.2 at he
+      have h₁ : project x.1 ≤ project y.1 := by simpa using mem_closure hy
+      have h₂ : project y.2 ≤ project x.2 := by simpa using mem_closure hy'
+      have h := h₁.antisymm (by rwa [he, hx])
+      exact Prod.ext (project_injective h.symm)
+        (project_injective (he.symm.trans (h.symm.trans hx)))
+    exact singleton_subset_iff.mpr ⟨⟨hq _, hr _⟩, hx⟩
+  have hn : ¬ D.Countable := by
+    intro h
+    apply hu
+    apply (h.image fun t ↦ project t.1).mono
+    intro a ha
+    exact ⟨(⟨⟨a, ha⟩⟩, ⟨⟨a, ha⟩⟩), rfl, rfl⟩
+  exact ⟨⟨D, hc, hd, hn⟩, fun h ↦ hn (hc.isLindelof.countable_of_isDiscrete hd)⟩
+
 end TopologyByExample.BooleanLuzin

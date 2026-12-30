@@ -5,6 +5,8 @@ concerns:
   properties: [lindelof, hereditarily-lindelof, hurewicz, countable-extent, separable]
 status: lean
 lean: TopologyByExample.MeasureInterval.lindelof_tests
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 4.2, p. 281", note: "hereditarily Lindelöf subspaces of the density topology are Sierpiński sets"}
 ---
 ## Statement
 

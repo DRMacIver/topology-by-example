@@ -1,8 +1,8 @@
 ---
-name: 'Why a measure refinement has meagre higher powers'
+name: 'Null tuple avoidance gives meagre higher powers'
 kind: general
 concerns:
-  properties: [baire, second-category, countable-sets-closed]
+  properties: [baire, second-category]
   operators: [product, countable-power]
 status: lean
 lean: TopologyByExample.BooleanSierpinski.meagre_power

@@ -6,6 +6,9 @@ concerns:
   properties: [countable-extent, extremally-disconnected, hereditarily-paracompact, t2, rothberger, projectively-rothberger, countable-sets-closed, baire, hereditarily-lindelof, hurewicz]
 status: lean
 lean: TopologyByExample.BooleanSierpinski.of_sierpinski
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 4.2, p. 281, and p. 282", note: "Sierpiński sets as hereditarily Lindelöf subspaces of the density topology and of Scheinberg's extremally disconnected enlargement"}
+  - {source: just-miller-scheepers-szeptycki-1995, locator: "Theorem 2.10, p. 13 of the preprint", note: "Sierpiński sets of reals with the usual topology satisfy S₁(Γ,Γ) but are not Rothberger"}
 ---
 ## Statement
 

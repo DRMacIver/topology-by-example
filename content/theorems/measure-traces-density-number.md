@@ -4,7 +4,9 @@ kind: general
 concerns:
   properties: [separable, density-at-most-c, second-category]
 status: lean
-lean: TopologyByExample.MeasureInterval.density_eq
+lean: TopologyByExample.MeasureInterval.density_uniformity
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 4.13, p. 283", note: "density of the density topology as the least size of a set of full outer measure"}
 ---
 ## Statement
 
