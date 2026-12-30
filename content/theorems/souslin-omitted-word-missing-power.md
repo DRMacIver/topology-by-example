@@ -1,5 +1,5 @@
 ---
-name: The first non-Lindelöf power of a sum of binary projections
+name: The power of a sum of binary projections indexed by its summands is not Lindelöf
 kind: general
 concerns: {properties: [lindelof-square, omega-lindelof]}
 status: lean
@@ -8,7 +8,7 @@ lean: TopologyByExample.ProjectivePowers.Family.negative
 ## Statement
 
 For a [sum of binary projections](diamond-souslin-omitted-word.md)
-$X_I$, the power $X_I^I$ is not Lindelöf.
+$X_I$ with $I$ finite, the power $X_I^I$ is not [Lindelöf](../properties/lindelof.md).
 
 ## Proof
 

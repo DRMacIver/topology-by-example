@@ -1,5 +1,5 @@
 ---
-name: Lindelöf subspaces of finite products of functionally countable spaces
+name: Lindelöf subspaces of finite products of completely regular functionally countable spaces are functionally countable
 kind: general
 concerns: {properties: [functionally-countable, completely-regular, lindelof]}
 status: lean
@@ -7,14 +7,18 @@ lean: TopologyByExample.FunctionallyCountable.lindelof_induced
 ---
 ## Statement
 
-Every Lindelöf subspace of a finite product of completely
-regular functionally countable spaces is functionally countable.
-More generally, the topology of the Lindelöf space $X$ need only
-be induced by a map $f:X\to\prod_{i\in I}Y_i$ to such a product.
+Let $I$ be a finite set and let $Y_i$ for $i\in I$ be
+[completely regular](../properties/completely-regular.md)
+[functionally countable](../properties/functionally-countable.md) spaces.
+If $X$ is a [Lindelöf](../properties/lindelof.md) space whose topology is
+induced by a map $f:X\to\prod_{i\in I}Y_i$, then $X$ is functionally
+countable. In particular, every Lindelöf subspace of
+$\prod_{i\in I}Y_i$ is functionally countable.
 
 ## Proof
 
-Let $g:X\to\mathbb R$ be continuous. Assume $X$ is nonempty.
+Let $g:X\to\mathbb R$ be continuous. If $X$ is empty, so is the
+range of $g$. Otherwise argue as follows.
 For every $x\in X$ and positive integer $n$, choose a basic
 open rectangle about $f(x)$ whose preimage lies in
 $\{y:|g(y)-g(x)|<1/(2n)\}$. On each factor choose a continuous

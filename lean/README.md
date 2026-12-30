@@ -4602,6 +4602,19 @@ subspace has a Lindelöf square while the cube is not Lindelöf. `MixedMaps`
 and `Movement` treat continuous maps and rigidity, and `Basic`, `Category`,
 `Size` and `Values` compute the remaining properties.
 
+`Theorems/SouslinPowers` extends the reflection of pairs to relations on
+finite tuples of nodes, allowing repeated branches. `Requirements`, `Tasks`,
+`Limit`, `Bounds`, `Reflection` and `Diamond` adapt Deklan Webster's
+construction. `Family` chooses finitely many binary projections whose only
+missing joint word is zero, and `Space` forms the sum of their marker spaces.
+`Cylinders`, `Attain`, `Selection`, `Strips` and `Positive` show that all
+powers of subspaces below the number of summands are Lindelöf, and `Negative`
+that the next power of the whole space is not. `FiniteProducts` proves that
+Lindelöf subspaces of finite products of completely regular functionally
+countable spaces are functionally countable. `Properties` and `Threshold`
+deduce that under diamond any finite exponent at least two can be the first
+non-Lindelöf power of a functionally countable weak P-space.
+
 ### Simultaneous diamond guesses
 
 [`Theorems/DiamondArrays.lean`](TopologyByExample/Theorems/DiamondArrays.lean)

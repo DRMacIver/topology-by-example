@@ -1,5 +1,5 @@
 ---
-name: Refining a finite-power cover with repeated components
+name: Open covers of finite powers of a sum of binary projections contain products of cones
 kind: general
 concerns: {properties: [lindelof-square, hereditarily-lindelof]}
 status: lean
@@ -8,16 +8,17 @@ lean: TopologyByExample.ProjectivePowers.Family.attain
 ## Statement
 
 Let $X_I$ be a [sum of binary projections](diamond-souslin-omitted-word.md),
-$S\subseteq X_I$, and $\mathcal U$ a family of open sets
-covering $S^m$ in $X_I^m$, where $m>0$. Fix summand indices
-$\sigma(k)\in I$ for $k<m$ which miss some element of $I$.
+with the projections $p_i$ defined there. Let $S\subseteq X_I$, let $m>0$ be
+finite, and let $\mathcal U$ be a family of open subsets of $X_I^m$ covering
+$S^m$. Fix $\sigma:m\to I$ which is not onto.
 
-Suppose $x\in S^m$ and $x_k$ extends the projection onto
-$X_{\sigma(k)}$ of the row named by $(\alpha,\pi(k))$.
-There exist extensions $q_k$ of these rows, identical whenever
-$\pi(k)=\pi(l)$, such that a single member of $\mathcal U$
-contains the product of the cones above
-$p_{\sigma(k)}(q_k)$.
+Let $\alpha<\omega_1$ and $\pi:m\to\omega$, and let $x\in S^m$ be such that
+each $x_k$ belongs to the cone above $p_{\sigma(k)}(\alpha,\pi(k))$ in
+$X_{\sigma(k)}$. Then there are names $q_k$ for $k<m$, each naming an
+extension of the node $(\alpha,\pi(k))$, with $q_k=q_l$ whenever
+$\pi(k)=\pi(l)$, such that a single member of $\mathcal U$ contains the
+product of the cones above $p_{\sigma(k)}(q_k)$ in $X_{\sigma(k)}$.
+Extensions may be the nodes themselves.
 
 ## Proof
 

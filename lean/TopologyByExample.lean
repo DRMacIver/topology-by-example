@@ -9357,6 +9357,7 @@ public import TopologyByExample.Theorems.SmallSpaceSymmetry
 public import TopologyByExample.Theorems.SmallSetTopology
 public import TopologyByExample.Theorems.SmallWeightPseudo
 public import TopologyByExample.Theorems.SolenoidProducts
+public import TopologyByExample.Theorems.SouslinPowers.Threshold
 public import TopologyByExample.Theorems.SouslinResolution.Compactum
 public import TopologyByExample.Theorems.SouslinResolution.Extension
 public import TopologyByExample.Theorems.SouslinResolution.Labels

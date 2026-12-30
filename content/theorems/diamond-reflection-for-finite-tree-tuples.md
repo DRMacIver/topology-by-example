@@ -1,35 +1,43 @@
 ---
 name: Diamond gives simultaneous reflection for finite tuples of tree nodes
 kind: general
-concerns: {properties: [countable-chain-condition]}
+axioms: [diamond]
 status: lean
 lean: TopologyByExample.ProjectivePowers.exists_tree
+references:
+  - source: handbook-set-theoretic-topology
+    locator: "Chapter 6 (Todorčević), Theorem 6.6, p. 268"
+    note: "a full Souslin tree under diamond"
 ---
 ## Statement
 
-Assume [diamond](../axioms/diamond.md). There is a
-[free tree of integer sequences](diamond-reflection-for-pairs-of-tree-nodes.md)
-with the following additional property. Write $u\le v$ when
-the row named by $u$ is an initial segment of the row named
-by $v$, allowing equality.
+Assume [diamond](../axioms/diamond.md). There are rows
+$r_{\alpha,k}:\omega_1\to\mathbb Z$ for $\alpha<\omega_1$ and $k<\omega$
+which have the two properties in the
+[reflection theorem for pairs of nodes](diamond-reflection-for-pairs-of-tree-nodes.md)
+and the further property below. As there, the name $u=(\alpha,k)$ denotes
+the node $r_{\alpha,k}\restriction\alpha$ of height $\alpha$, and a function
+*extends* $u$ if it agrees with this row below $\alpha$. Write $u\le v$ when
+the node named by $u$ is an initial segment of the node named by $v$,
+possibly equal to it.
 
-For every $n<\omega$ and every relation $R$ on $n$-tuples
-of node names, there are arbitrarily high levels $\alpha$
-with the following implication. Suppose $x_i:\omega_1\to\mathbb Z$
-extends the row named by $(\alpha,\pi(i))$ for each $i<n$.
-Call a tuple $q$ **compatible** with $\pi$ if
-$\pi(i)=\pi(j)$ implies $q_i=q_j$.
+Let $n<\omega$ and let $R$ be a set of $n$-tuples of names. An $n$-tuple $q$
+of names *meets* $R$ if some $p\in R$ satisfies $p_i\le q_i$ for all $i<n$.
+Given $\pi:n\to\omega$, call $q$ *compatible* with $\pi$ if $\pi(i)=\pi(j)$
+implies $q_i=q_j$.
 
-Suppose that whenever $u_i$ are initial segments of $x_i$
-strictly below $\alpha$, there is a compatible tuple $q$ with
-$u_i\le q_i$ for all $i$ which also extends some member of $R$
-coordinatewise. Then some tuple in $R$ already consists of
-initial segments of the $x_i$ strictly below $\alpha$.
+There are arbitrarily large $\alpha<\omega_1$ for which the following holds
+for every $\pi:n\to\omega$ and all functions $x_i:\omega_1\to\mathbb Z$
+extending $(\alpha,\pi(i))$ for $i<n$. Suppose that for every $n$-tuple $u$
+of names of heights below $\alpha$ such that each $x_i$ extends $u_i$, there
+is a tuple $q$ compatible with $\pi$ which meets $R$ and satisfies
+$u_i\le q_i$ for all $i<n$. Then some $p\in R$ consists of names of heights
+below $\alpha$ such that each $x_i$ extends $p_i$.
 
 ## Proof
 
-Use the diamond construction of the
-[free tree](diamond-reflection-for-pairs-of-tree-nodes.md).
+Modify the recursive construction in the
+[reflection theorem for pairs of nodes](diamond-reflection-for-pairs-of-tree-nodes.md).
 Encode all finite tuples of names by countable ordinals. Each
 guess at level $\alpha$ decodes to a relation for each finite
 length.
@@ -38,8 +46,8 @@ At a nonzero limit start countably many branches, one from each
 earlier node. List countably many tasks. Raise all the branches
 above each earlier height in turn, and consider each finite
 list $\pi$ of branch numbers, now allowing repetitions.
-If there is a simultaneous extension below $\alpha$ on which
-the indicated tuple extends a member of the guessed relation,
+If there is a simultaneous extension below $\alpha$ for which
+the indicated tuple meets the guessed relation,
 make that extension. Repeated branch numbers must receive
 the same extension. If this is impossible, record the current
 tuple of nodes as a witness to impossibility. At the end the

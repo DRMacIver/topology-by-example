@@ -7,14 +7,14 @@ lean: TopologyByExample.ProjectivePowers.Family.positive
 ---
 ## Statement
 
-Let $X_I$ be a [sum of binary projections](diamond-souslin-omitted-word.md).
-For every $S\subseteq X_I$ and every $m<|I|$, the power $S^m$
-is Lindelöf.
+Let $X_I$ be a [sum of binary projections](diamond-souslin-omitted-word.md)
+with $I$ finite. For every $S\subseteq X_I$ and every $m<|I|$, the
+power $S^m$ is [Lindelöf](../properties/lindelof.md).
 
 ## Proof
 
 Induct on $m$. The zeroth power is a singleton. For the
-inductive step, suppose a family of open sets in $X_I^m$
+inductive step let $m>0$, and suppose a family of open sets in $X_I^m$
 covers $S^m$.
 
 Fix a list of summands $\sigma:m\to I$. Let $R$ consist of
