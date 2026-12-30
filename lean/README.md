@@ -6201,6 +6201,27 @@ sequences in its complement and study self-maps of connected spaces.
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with
   countably many clopen sets injectively into a countable binary cube.
+- `Theorems/LocalAttachment` attaches a space along a map so that each new point lies in
+  the closure of its site. `Theorems/CoreBase` and `Theorems/CoreCube` study such
+  attachments to a grid with a real time coordinate and to the labelled rows over it.
+  In `CoreBase`, `LocalCells`, `LocalContractibility` and the `Grid*` modules treat the
+  original grid, and the `Time*` modules enlarge its time coordinate, for instance by a
+  comb at a single time (`TimeComb`). In `CoreCube`, `SiteExtension` and
+  `SiteConstruction` allow arbitrary spaces at arbitrary sites, and the other `Site*`
+  modules treat homotopy type, category, cuts, injective paths and fixed leaves.
+  `Restrictions`, `GridRestrictions` and `TimeRestrictions` collect the resulting
+  restrictions. `Convergence`, `Pointwise` and `PiWeight` compare the cutoff rules. For
+  two attachments, `RowCriterion` tells when their homeomorphism groups account for all
+  homeomorphisms, with consequences in `RowAlgebra` and `RowTopology`. `RowGrid` and
+  `RowDense` give markings for which the base is fixed pointwise. `RowDirected`,
+  `RowLimits` and `GridDispersion` characterise d-spaces, limit point compactness and
+  countable dispersion, and `GridGeneric` gives a counterexample to the plain
+  conjunction for dispersion.
+- `Theorems/TaggedLayer` (`Basic`, `Arcs`, `Paths`) adds an open copy of a subspace whose
+  points specialise to the originals and finds injective paths across it.
+  `Theorems/ProductPathSections` lifts injective paths from a product along a section.
+- `Theorems/UnionProfileBound` bounds the number of unions of partial profiles which
+  known signs can distinguish.
 - `Theorems/LocalCozero` treats quasi-regular spaces whose points have completely
   regular neighbourhoods. `Support` finds a nonempty cozero set inside every nonempty
   open set, so strongly connected spaces of this kind are indiscrete. `Cozero` finds

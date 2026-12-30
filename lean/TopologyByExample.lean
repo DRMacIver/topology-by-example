@@ -4515,6 +4515,18 @@ public import TopologyByExample.Theorems.ClosedEquivalence
 public import TopologyByExample.Theorems.CocountableBijection
 public import TopologyByExample.Theorems.CofinitePointCriteria
 public import TopologyByExample.Theorems.CofinitePowerArcs
+public import TopologyByExample.Theorems.CoreCube.GridGeneric
+public import TopologyByExample.Theorems.CoreCube.GridRestrictions
+public import TopologyByExample.Theorems.CoreCube.HomotopyRestriction
+public import TopologyByExample.Theorems.CoreCube.RowAlgebra
+public import TopologyByExample.Theorems.CoreCube.RowCriterion
+public import TopologyByExample.Theorems.CoreCube.RowDense
+public import TopologyByExample.Theorems.CoreCube.RowLimits
+public import TopologyByExample.Theorems.CoreCube.RowPaths
+public import TopologyByExample.Theorems.CoreCube.RowSpecializations
+public import TopologyByExample.Theorems.CoreCube.RowTopology
+public import TopologyByExample.Theorems.CoreCube.SiteConstruction
+public import TopologyByExample.Theorems.CoreCube.TimeRestrictions
 public import TopologyByExample.Theorems.CofiniteTorus.Compact
 public import TopologyByExample.Theorems.CofiniteTorus.Deletions
 public import TopologyByExample.Theorems.CofiniteTorus.Projection
@@ -9782,6 +9794,7 @@ public import TopologyByExample.Theorems.UniformConeFixedPoint
 public import TopologyByExample.Theorems.UniformConeMetric
 public import TopologyByExample.Theorems.UniformConeSequentialLimits
 public import TopologyByExample.Theorems.UniformConeTransfers
+public import TopologyByExample.Theorems.UnionProfileBound
 public import TopologyByExample.Theorems.UnionProfileFamily
 public import TopologyByExample.Theorems.UniqueSequentialLimits
 public import TopologyByExample.Theorems.UniqueSequentialPaths
