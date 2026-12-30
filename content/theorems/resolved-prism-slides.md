@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [countable-homeomorphism-group, abelian-homeomorphism-group, torsion-homeomorphism-group]
 status: lean
-lean: TopologyByExample.LuzinResolution.Model.uncountable_motion
+lean: TopologyByExample.LuzinResolution.Model.large_group
 ---
 ## Statement
 

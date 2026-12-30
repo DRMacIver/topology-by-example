@@ -10,7 +10,7 @@ lean: TopologyByExample.LuzinResolution.Thin.not_semiMetric
 
 Assume $E\subseteq[-1,1]$ is uncountable and satisfies the
 [Luzin condition](luzin-resolution-sites.md). In the
-[resolved prism](resolved-prism.md) write $p_a$ for the point
+[resolved prism](resolved-prism.md), for $|a|\le1$ write $p_a$ for the point
 over $(a,0,0)$ with $z_a=0$ if $a\in E$, and the unique point
 there otherwise. No subspace $Y$ containing every $p_a$ is
 [semimetrizable](../properties/semimetrizable.md).

@@ -10,8 +10,9 @@ lean: TopologyByExample.IsTotallyDisconnected.finite_of_noInfiniteDiscreteSubspa
 
 If $X$ has [no infinite discrete subspace](../properties/no-infinite-discrete-subspace.md),
 every [totally disconnected](../properties/totally-disconnected.md) subspace
-of $X$ is [finite](../properties/finite.md). In particular, every dispersion
-set in $X$ has finite complement.
+of $X$ is [finite](../properties/finite.md). In particular, if
+$D\subseteq X$ has totally disconnected complement, then $X\setminus D$
+is finite.
 
 ## Proof
 

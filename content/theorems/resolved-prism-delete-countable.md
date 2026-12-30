@@ -2,7 +2,7 @@
 name: 'Deleting the axis and countably many further points'
 kind: general
 concerns:
-  properties: [path-connected, has-cut-point, has-countable-dispersion-set]
+  properties: [path-connected, has-cut-point]
 status: lean
 lean: TopologyByExample.LuzinResolution.pathConnected_compl
 ---
@@ -10,8 +10,8 @@ lean: TopologyByExample.LuzinResolution.pathConnected_compl
 
 In any [resolved prism](resolved-prism.md), delete an arbitrary
 subset of the axis $\{v=0\}$ and any countable set of other points.
-The remainder is [path connected](../properties/path-connected.md)
-and contains more than one point.
+The remainder is nonempty and
+[path connected](../properties/path-connected.md).
 
 ## Proof
 

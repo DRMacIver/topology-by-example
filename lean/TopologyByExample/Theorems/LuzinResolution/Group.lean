@@ -88,6 +88,12 @@ theorem not_torsion : ¬TorsionHomeomorphismGroup Y := by
   obtain ⟨n, hn, he⟩ := h.out f
   exact (hm hn).ne (congrArg (t ∘ A.map) (congrFun he q).symm)
 
+/-- The homeomorphism group is uncountable, nonabelian and has an
+element of infinite order. -/
+theorem large_group : ¬CountableHomeomorphismGroup Y ∧
+    ¬AbelianHomeomorphismGroup Y ∧ ¬TorsionHomeomorphismGroup Y :=
+  ⟨A.uncountable_motion, A.not_abelian, A.not_torsion⟩
+
 end Model
 
 end TopologyByExample.LuzinResolution
