@@ -1,5 +1,5 @@
 ---
-name: Rothberger strategies on finite powers of filter trees
+name: 'Finite powers of filter trees of cocountable sets are strategically Rothberger'
 kind: general
 concerns: {properties: [strategically-rothberger, lindelof]}
 status: lean

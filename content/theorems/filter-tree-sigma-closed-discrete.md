@@ -1,5 +1,5 @@
 ---
-name: Closed discrete layers of a filter tree
+name: 'A filter tree is σ-closed-discrete exactly when some countable intersection of filter members is empty'
 kind: general
 concerns: {properties: [sigma-closed-discrete, every-subset-gdelta]}
 status: lean

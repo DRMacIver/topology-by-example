@@ -1,5 +1,5 @@
 ---
-name: A subalphabet obstructing 2-Markov Menger strategies
+name: 'A filter tree is not 2-Markov Menger if no sequence in some uncountable set of letters converges along the filter'
 kind: general
 concerns: {properties: [2-markov-menger, anticompact, strategically-menger]}
 status: lean

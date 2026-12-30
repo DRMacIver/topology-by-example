@@ -6827,6 +6827,12 @@ public import TopologyByExample.Spaces.CofiniteCube
 public import TopologyByExample.Spaces.CorkscrewSequences
 public import TopologyByExample.Spaces.FamilyLimits
 public import TopologyByExample.Spaces.FilterTree
+public import TopologyByExample.Theorems.FilterWords.CountableValues
+public import TopologyByExample.Theorems.FilterWords.Games
+public import TopologyByExample.Theorems.FilterWords.GridWords
+public import TopologyByExample.Theorems.FilterWords.Intersections
+public import TopologyByExample.Theorems.FilterWords.Refinements
+public import TopologyByExample.Theorems.FilterWords.Size
 public import TopologyByExample.Spaces.HyperconnectedEuclideanUnion
 public import TopologyByExample.Spaces.NovakCones
 public import TopologyByExample.Spaces.NovakDenseTopology

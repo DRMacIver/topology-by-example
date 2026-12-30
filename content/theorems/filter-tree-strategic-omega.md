@@ -1,5 +1,5 @@
 ---
-name: Rothberger strategies for finite targets on filter trees
+name: 'The second player wins the $\omega$-Rothberger game on filter trees of cocountable sets'
 kind: general
 concerns: {properties: [omega-rothberger, strategically-rothberger, lindelof]}
 status: lean
@@ -7,12 +7,14 @@ lean: TopologyByExample.FilterTree.strategic_omega
 ---
 ## Statement
 
-If every member of $\mathcal F$ has countable complement, the
-second player has a winning strategy in the
-[$\omega$-Rothberger game](../properties/omega-rothberger.md)
-on the [filter tree](filter-tree-monotonically-normal.md).
-In this game the player chooses one member of each $\omega$-cover
-and must produce an $\omega$-cover.
+Let every member of $\mathcal F$ have countable complement, and let $X$ be
+the [filter tree](filter-tree-monotonically-normal.md) of $\mathcal F$. On
+each turn $n\in\mathbb N$ the first player presents an
+[$\omega$-cover](../properties/omega-rothberger.md) of $X$ and the second
+player selects one member of it. The second player wins if the selected
+sets together form an $\omega$-cover.
+
+The second player has a winning strategy in this game.
 
 ## Proof
 

@@ -1,5 +1,5 @@
 ---
-name: A finite selection test for countable fan tightness of filter trees
+name: 'A filter tree has countable fan tightness exactly when the filter admits finite selections from positive sets'
 kind: general
 concerns: {properties: [countable-fan-tightness, countable-tightness]}
 status: lean

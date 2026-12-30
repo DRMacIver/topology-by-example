@@ -1,5 +1,5 @@
 ---
-name: Fixed-point-free involutions on filter trees
+name: 'Filter trees have fixed-point-free involutions if the filter contains the complement of every singleton'
 kind: general
 concerns: {properties: [homeomorphism-fixed-point-property, homogeneous]}
 status: lean

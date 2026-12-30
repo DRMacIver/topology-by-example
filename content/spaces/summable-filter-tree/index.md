@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FilterTree.SummableTree
-  module: TopologyByExample.Spaces.FilterTree
+  module: TopologyByExample.Theorems.FilterWords.CountableValues
 forms:
   subject: the tree of the summable ideal
 ---
@@ -22,7 +22,7 @@ The sets $\operatorname{cone}(s)$ are open. For $J\in I$ put
 $$
 \operatorname{star}(s,J)=\{s\}\cup\bigcup_{n\in N\setminus J}\operatorname{cone}(s\frown n).
 $$
-These sets are open, and they form a neighbourhood base at $s$. Points are closed, since for $t\ne s$ there is at most one $n$ with $s\in\operatorname{cone}(t\frown n)$.
+These sets are open, and they form a neighbourhood base at $s$. So $T(I)$ is the [filter tree](../../theorems/filter-tree-monotonically-normal.md) of the filter $\{N\setminus J:J\in I\}$. Points are closed, since for $t\ne s$ there is at most one $n$ with $s\in\operatorname{cone}(t\frown n)$.
 
 *Closures.* Let $A\subseteq T(I)$ and $s\notin A$. Put
 $$

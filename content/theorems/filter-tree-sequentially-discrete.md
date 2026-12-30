@@ -1,5 +1,5 @@
 ---
-name: Convergent sequences in filter trees
+name: 'A filter tree is sequentially discrete exactly when no sequence of letters converges along the filter'
 kind: general
 concerns: {properties: [sequentially-discrete, anticompact]}
 status: lean

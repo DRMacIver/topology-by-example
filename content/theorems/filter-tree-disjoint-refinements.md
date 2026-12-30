@@ -1,9 +1,11 @@
 ---
-name: Disjoint open refinements on all subspaces of filter trees
+name: 'Every subspace of a filter tree is ultraparacompact if the filter contains the complement of every singleton'
 kind: general
 concerns: {properties: [ultraparacompact, hereditarily-paracompact]}
 status: lean
 lean: TopologyByExample.FilterTree.subspace_ultraparacompact
+references:
+  - {source: nyikos-1997-tree-topologies, locator: 'Corollary 4.3', note: 'hereditary paracompactness for the filter of cofinite sets'}
 ---
 ## Statement
 

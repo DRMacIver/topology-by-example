@@ -1,5 +1,5 @@
 ---
-name: The first level of a proper filter tree is nowhere dense and nonclosed
+name: 'The filter tree of a proper filter is not nodec'
 kind: general
 concerns: {properties: [nodec, has-isolated-point]}
 status: lean

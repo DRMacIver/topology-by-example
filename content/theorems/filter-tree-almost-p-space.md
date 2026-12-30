@@ -1,5 +1,5 @@
 ---
-name: The countable intersection property on filter trees
+name: 'The filter tree of a proper filter is an almost P-space exactly when countable intersections of filter members are nonempty'
 kind: general
 concerns: {properties: [almost-p-space, gdelta-space, has-isolated-point]}
 status: lean

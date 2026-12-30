@@ -1,5 +1,5 @@
 ---
-name: Finite ancestry makes every filter tree a Δ-space
+name: 'Every filter tree is a Δ-space'
 kind: general
 concerns: {properties: [delta-set-space]}
 status: lean

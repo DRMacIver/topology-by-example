@@ -1,5 +1,5 @@
 ---
-name: A sequential test for anticompactness of filter trees
+name: 'A filter tree is anticompact exactly when no sequence of letters converges along the filter'
 kind: general
 concerns: {properties: [anticompact, sequentially-discrete]}
 status: lean

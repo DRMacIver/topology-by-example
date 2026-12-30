@@ -3,6 +3,10 @@ value: true
 status: lean
 lean: TopologyByExample.FilterTree.family_monotone
 ---
-All singleton exceptions are allowed, so the
-[star operator](../../theorems/filter-tree-monotonically-normal.md)
-gives monotone normality. $\blacksquare$
+The space is the
+[filter tree](../../theorems/filter-tree-monotonically-normal.md) of the filter
+$\{\mathbb N\setminus J:J\in I\}$, where $I$ is the ideal in the
+[definition](index.md).
+Since $I$ contains every singleton, the filter contains the complement of
+every singleton, and such trees are
+[monotonically normal](../../theorems/filter-tree-monotonically-normal.md). $\blacksquare$

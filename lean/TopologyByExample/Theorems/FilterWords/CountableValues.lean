@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.IdealPointMad
 public import TopologyByExample.Theorems.FilterWords.FirstLevel
 public import TopologyByExample.Theorems.FilterWords.Involution
 public import TopologyByExample.Theorems.FilterWords.FiniteChoices
@@ -24,8 +25,6 @@ David R. MacIver.
 open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.FilterTree
-
-
 
 /-- The summable tree admits arbitrary ordered pair matchings. -/
 theorem summable_pairs : StronglyTwoHomogeneousSpace SummableTree :=

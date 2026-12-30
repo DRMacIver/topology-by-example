@@ -1,5 +1,5 @@
 ---
-name: Finite matchings on open sets of filter trees
+name: 'Finite matchings inside an open set of a filter tree extend to homeomorphisms supported there'
 kind: general
 concerns: {properties: [strongly-2-homogeneous, strongly-locally-homogeneous, homogeneous]}
 status: lean

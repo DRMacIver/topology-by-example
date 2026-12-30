@@ -1,5 +1,5 @@
 ---
-name: Bases of size at most the continuum on filter trees
+name: 'Filter trees of cocountable sets on an infinite alphabet of size at most the continuum have weight at most the continuum'
 kind: general
 concerns: {properties: [weight-at-most-c, cardinality-at-most-c, lindelof]}
 status: lean

@@ -139,5 +139,4 @@ theorem strongly_two_homogeneous (h : OmitsPoints F) :
     (show v ∈ ({u} : Set (Tree F))ᶜ from Ne.symm hu)
   exact ⟨e.trans g,(congrArg g he).trans (hf _ (fun hh ↦ hh rfl)),hg⟩
 
-
 end TopologyByExample.FilterTree

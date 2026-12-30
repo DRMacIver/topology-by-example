@@ -1,5 +1,5 @@
 ---
-name: The second level obstructs extremal disconnectedness of filter trees
+name: 'Filter trees of proper filters containing the complement of every singleton are not extremally disconnected'
 kind: general
 concerns: {properties: [extremally-disconnected, zero-dimensional]}
 status: lean

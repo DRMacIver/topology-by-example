@@ -1,5 +1,5 @@
 ---
-name: Countable π-character on a filter tree
+name: 'A filter tree has countable π-character exactly when some countable set meets every filter member'
 kind: general
 concerns: {properties: [countable-pi-character, has-isolated-point]}
 status: lean

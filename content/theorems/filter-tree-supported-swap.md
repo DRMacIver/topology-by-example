@@ -1,5 +1,5 @@
 ---
-name: Local involutions on filter trees
+name: 'Two points of an open set in a filter tree are interchanged by an involution supported there'
 kind: general
 concerns: {properties: [strongly-locally-homogeneous, bihomogeneous, homogeneous]}
 status: lean

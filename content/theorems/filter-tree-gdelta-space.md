@@ -1,5 +1,5 @@
 ---
-name: A dichotomy for closed sets on filter trees
+name: 'A filter tree is a $G_\delta$ space exactly when some countable intersection of filter members is empty'
 kind: general
 concerns: {properties: [gdelta-space, every-subset-gdelta, sigma-closed-discrete]}
 status: lean

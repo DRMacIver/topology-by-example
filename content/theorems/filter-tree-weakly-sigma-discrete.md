@@ -1,5 +1,5 @@
 ---
-name: The levels of a filter tree witness weak σ-discreteness
+name: 'Every filter tree is weakly σ-discrete'
 kind: general
 concerns: {properties: [weakly-sigma-discrete, sigma-discrete]}
 status: lean

@@ -1,5 +1,5 @@
 ---
-name: Rothberger strategies for compact targets on filter trees
+name: 'Filter trees of cocountable sets without convergent sequences of letters are strategically $k$-Rothberger'
 kind: general
 concerns: {properties: [strategically-k-rothberger, anticompact, omega-rothberger]}
 status: lean

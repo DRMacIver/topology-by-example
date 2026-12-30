@@ -1,5 +1,5 @@
 ---
-name: An obstruction to a small diagonal on filter trees
+name: 'Filter trees of cocountable sets on an uncountable alphabet have no small diagonal'
 kind: general
 concerns: {properties: [small-diagonal, lindelof]}
 status: lean

@@ -5984,6 +5984,28 @@ General results extracted from solutions of open problems:
 - `Spaces/CrossedIncidences` shows that crossed extensions of the
   incidence spaces remain submetacompact.
 
+### Trees of words ordered by a filter
+
+The modules of `Theorems/FilterWords/` study the trees of `Spaces/FilterTree`
+for filters on arbitrary alphabets.
+
+- `Stars` proves that stars are clopen and that the trees are monotonically
+  normal. `Swap` and `Homogeneous` interchange points inside open sets and
+  extend finite matchings, and `Involution` gives a homeomorphism without
+  fixed points.
+- `Character`, `Compact` and `FiniteChoices` characterise countable
+  π-character, anticompactness and countable fan tightness by the filter.
+- `Layers` and `Intersections` characterise σ-closed-discrete trees, Gδ spaces
+  and almost P-spaces by countable intersections of filter members.
+- `Predecessors` and `Refinements` use the finiteness of the set of prefixes
+  for the Δ-space property and for disjoint refinements in subspaces.
+- `Walk` and `Games` characterise Lindelöf trees and give Rothberger strategies
+  on their finite powers. `GridWords` obstructs 2-Markov Menger strategies, and
+  `Size` treats the weight and small diagonals.
+- `FirstLevel` treats nodec and extremally disconnected trees, and
+  `CountableValues` collects values of the summable, product and almost
+  disjoint trees.
+
 ### Large products and ordered pairs of points
 
 The modules of `Theorems/OrderedCantorPairs/` treat subspaces of large

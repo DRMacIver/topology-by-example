@@ -1,5 +1,5 @@
 ---
-name: A Lindelöf test for filter trees
+name: 'A filter tree is Lindelöf exactly when every filter member has countable complement'
 kind: general
 concerns: {properties: [lindelof, strategically-rothberger]}
 status: lean

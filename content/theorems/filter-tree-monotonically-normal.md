@@ -1,27 +1,34 @@
 ---
-name: Monotone normality of filter trees
+name: 'Filter trees are monotonically normal if the filter contains the complement of every singleton'
 kind: general
 concerns: {properties: [monotonically-normal, t1, zero-dimensional]}
 status: lean
 lean: TopologyByExample.FilterTree.monotonically_normal
+references:
+  - {source: nyikos-1997-tree-topologies, locator: 'Example 2 and Theorem 4.2', note: 'the filter of cofinite sets, as the fine wedge topology'}
 ---
 ## Statement
 
-Let $\mathcal F$ be a filter on an alphabet $I$. Its **filter tree**
-$T(\mathcal F)$ consists of the finite words over $I$, including the
-empty word. Write $C(s)$ for the cone of words with prefix $s$,
-including $s$ itself. A neighbourhood base at $s$ consists of the stars
+Let $\mathcal F$ be a [filter](../glossary/filter-and-ultrafilter.md) on
+a set $I$, the *alphabet*. Here $\mathcal F$ may contain the empty set, and
+is called *proper* if it does not. The **filter tree** $T(\mathcal F)$ is the
+set of finite words over $I$, including the empty word, which is the *root*.
+Write $C(s)$ for the *cone* of all words with prefix $s$, including $s$
+itself. The *child cones* at $s$ are the cones $C(sa)$ of its *children*
+$sa$ for $a\in I$. The topology has as a neighbourhood base at $s$ the
+*stars*
 $$
 B(s,A)=\{s\}\cup\bigcup_{a\in A} C(sa),\qquad A\in\mathcal F.
 $$
-These give a topology. Intersect two label sets to refine two stars
-with the same centre. Each other point of a star has its entire
-cone in that star.
 
-If $I\setminus\{a\}\in\mathcal F$ for each $a\in I$, the tree is
+If $I\setminus\{a\}\in\mathcal F$ for each $a\in I$, then $T(\mathcal F)$ is
 [monotonically normal](../properties/monotonically-normal.md).
 
 ## Proof
+
+The stars define a topology in which they are open. Intersect two label
+sets to refine two stars with the same centre. Each other point of a
+star has its entire cone in that star.
 
 Each word $s$ can avoid any other word $t$ by omitting at most
 one letter, the next letter of $t$ when $s$ is a proper prefix of
