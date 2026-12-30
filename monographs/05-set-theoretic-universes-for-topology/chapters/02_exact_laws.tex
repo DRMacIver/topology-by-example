@@ -1,0 +1,810 @@
+\chapter{Thirteen Exact Topological Laws}
+\label{ch:exact-laws}
+
+\section{Definitions and Equivalence Table}
+\label{sec:exact-definitions}
+
+Among the universal topological statements left undecided by $\ZFC$, a
+distinguished core of thirteen laws admits \emph{exact} set-theoretic
+translations: each topological law is provably equivalent in $\ZFC$ to a
+purely set-theoretic assertion about cardinal arithmetic, cardinal
+characteristics of the continuum, special sets of reals, forcing axioms,
+trees, or closed partitions. This chapter defines all thirteen laws and
+gives complete, self-contained proofs of their equivalences.
+
+Throughout, a space or base is called \emph{small} if its cardinality is at
+most $\aleph_1$. Recall the three standard selective covering properties for a
+topological space $X$:
+\begin{itemize}
+  \item $X$ is \emph{Menger} if for every sequence $(\mathcal{U}_n)_{n<\omega}$
+    of open covers of $X$ there exist finite subfamilies
+    $\mathcal{F}_n \subseteq \mathcal{U}_n$ such that
+    $\bigcup_{n<\omega} \mathcal{F}_n$ covers $X$.
+  \item $X$ is \emph{Hurewicz} if for every sequence $(\mathcal{U}_n)_{n<\omega}$
+    of open covers of $X$ there exist finite subfamilies
+    $\mathcal{F}_n \subseteq \mathcal{U}_n$ such that every point of $X$
+    belongs to $\bigcup \mathcal{F}_n$ for all sufficiently large $n$.
+  \item $X$ is \emph{Rothberger} if for every sequence
+    $(\mathcal{U}_n)_{n<\omega}$ of open covers of $X$ there exist members
+    $U_n \in \mathcal{U}_n$ such that $\bigcup_{n<\omega} U_n = X$.
+\end{itemize}
+A space $X$ has the \emph{countable chain condition} (ccc) if every pairwise
+disjoint family of nonempty open subsets of $X$ is countable. A space has
+\emph{countable extent} if every closed discrete subspace is countable. A
+space is \emph{crowded} if it has no isolated points. A compact Hausdorff
+space is \emph{dyadic} if it is a continuous image of a Cantor cube
+$2^\kappa$ for some cardinal $\kappa$. A compact Hausdorff space is
+\emph{Corson} if it embeds into a $\Sigma$-product
+\[
+  \Sigma(\R^\kappa) = \{x \in \R^\kappa : |\{\alpha < \kappa : x(\alpha) \neq 0\}| \le \aleph_0\}
+\]
+for some cardinal $\kappa$. A space is \emph{extremally disconnected} if the
+closure of every open set is open.
+
+\begin{table}[htbp]
+\centering
+\caption{The thirteen exact topological laws and their set-theoretic equivalents.}
+\label{tab:thirteen-exact}
+\small
+\begin{tabular}{@{}lp{6.8cm}p{5.5cm}@{}}
+\toprule
+Code & Topological Law & Equivalent Set-Theoretic Statement \\
+\midrule
+\law{BN} & Every nonmetrizable dyadic compactum contains a copy of $\beta\N$. & $\CH$ ($2^{\aleph_0} = \aleph_1$) \\
+\law{X}  & Every extremally disconnected closed subspace of a separable compact Hausdorff space is ccc. & $2^{\aleph_1} > \cont$ \\
+\law{D}  & Every sequentially compact dyadic compactum is metrizable. & $\fraks = \aleph_1$ \\
+\law{C}  & Every small countably compact, separable, first countable, locally compact, normal Hausdorff space is compact. & $\frakt > \aleph_1$ \\
+\law{Hu} & Every small Lindel\"of space is Hurewicz. & $\frakb > \aleph_1$ \\
+\law{Me} & Every small Lindel\"of space is Menger. & $\frakd > \aleph_1$ \\
+\law{R}  & Every small Lindel\"of space is Rothberger. & $\covM > \aleph_1$ \\
+\law{M}  & Every small crowded separable metrizable space is meagre in itself. & $\nonM > \aleph_1$ \\
+\law{E}  & Every small separable, first countable, locally compact, normal Hausdorff space has countable extent. & No uncountable $Q$-set exists \\
+\law{Z}  & Every metrizable Rothberger space is countable. & Borel's conjecture \\
+\law{Co} & Every ccc Corson compactum is metrizable. & $\MA(\aleph_1)$ \\
+\law{O}  & Every ccc linearly ordered space is separable. & Souslin's hypothesis \\
+\law{Pa} & Every uncountable space with the cofinite topology has a nonconstant path. & $[0,1]$ is a union of $\aleph_1$ disjoint nonempty closed sets \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We group the proofs into four themes: cardinal arithmetic (\law{BN},
+\law{X}), cardinal characteristics at $\aleph_1$ (\law{D}, \law{C}, \law{Hu},
+\law{Me}, \law{R}, \law{M}), special sets and forcing or tree principles
+(\law{E}, \law{Z}, \law{Co}, \law{O}), and closed partitions (\law{Pa}).
+
+\section{Cardinal Arithmetic: \texorpdfstring{$\CH$}{CH} and \texorpdfstring{$2^{\aleph_1} > \cont$}{2\textasciicircum aleph1 > c}}
+\label{sec:exact-arithmetic}
+
+\begin{theorem}[Dyadic compacta and $\beta\N$, \law{BN}]
+\label{thm:law-BN}
+Every nonmetrizable dyadic compactum contains a topological copy of
+$\beta\N$ if and only if the Continuum Hypothesis $\CH$ holds.
+\end{theorem}
+
+\begin{proof}
+Suppose first that $\CH$ holds, so $\cont = \aleph_1$, and let $K$ be a
+nonmetrizable dyadic compactum. By a classical theorem of Efimov and
+Engelking--Pe\l czy\'nski (see \cite{engelking}), every nonmetrizable dyadic
+compactum contains a closed copy of the Cantor cube $2^{\omega_1}$. Under
+$\CH$, the cube $2^{\omega_1} = 2^\cont$ contains a copy of $\beta\N$:
+enumerate all subsets of $\N$ as $(A_\alpha)_{\alpha < \cont}$ and define
+$e : \N \to 2^\cont$ by $e(n)(\alpha) = \mathbf{1}_{A_\alpha}(n)$. By the
+universal property of the Stone--\v{C}ech compactification, $e$ extends to a
+continuous map $\tilde{e} : \beta\N \to 2^\cont$. Distinct ultrafilters
+$u, v \in \beta\N$ contain disjoint sets $A \in u$ and $B \in v$; choosing
+$\alpha$ with $A = A_\alpha$ gives $\tilde{e}(u)(\alpha) = 1$ and
+$\tilde{e}(v)(\alpha) = 0$. Hence $\tilde{e}$ is a continuous injection from
+a compact space to a Hausdorff space, and therefore a topological embedding.
+
+Conversely, suppose $\CH$ fails, so $\aleph_1 < \cont$. The Cantor cube
+$2^{\omega_1}$ is dyadic and nonmetrizable (its character at every point is
+$\aleph_1$). Finite intersections of subbasic cylinders form a base of size
+$\aleph_1$, so $w(2^{\omega_1}) = \aleph_1$. On the other hand, $\beta\N$ has
+$\cont$ pairwise distinct clopen sets, corresponding to the subsets of $\N$;
+because every clopen set in a compact space is a finite union of members of
+any fixed base, $w(\beta\N) \ge \cont$ (in fact $w(\beta\N) = \cont$). Since
+weight is monotone under passing to subspaces, $\beta\N$ cannot embed into
+$2^{\omega_1}$.
+\end{proof}
+
+\begin{remark}
+Using weight rather than cardinality in the converse of \cref{thm:law-BN}
+avoids any dependence on cardinal exponentiation: even in a model where
+$2^{\aleph_1} = 2^\cont > \cont$, the weight inequality
+$w(\beta\N) = \cont > \aleph_1 = w(2^{\omega_1})$ rules out an embedding.
+\end{remark}
+
+\begin{theorem}[Extremally disconnected closed subspaces, \law{X}]
+\label{thm:law-X}
+Every extremally disconnected closed subspace of a separable compact
+Hausdorff space has the countable chain condition if and only if
+$2^{\aleph_1} > \cont$.
+\end{theorem}
+
+\begin{proof}
+We first verify that a compact Hausdorff space $K$ embeds as a closed
+subspace of a separable compact Hausdorff space if and only if $w(K) \le \cont$.
+If $w(K) \le \cont$, fix a base $\mathcal{B}$ of size at most $\cont$. For
+each pair $(U, V) \in \mathcal{B} \times \mathcal{B}$ with
+$\cl{U} \subseteq V$, Urysohn's lemma supplies a continuous map
+$f_{U,V} : K \to [0,1]$ equal to $0$ on $\cl{U}$ and to $1$ on
+$K \setminus V$. Since $K$ is regular Hausdorff, the diagonal map
+$x \mapsto (f_{U,V}(x))$ separates points and is therefore a closed embedding
+of $K$ into $[0,1]^{|\mathcal{B} \times \mathcal{B}|}$, which embeds into
+$[0,1]^\cont$. By the Hewitt--Marczewski--Pondiczery theorem, $[0,1]^\cont$
+is separable: transporting coordinates along a bijection
+$\cont \leftrightarrow 2^\omega$, functions taking rational values on the
+pieces of a finite partition of $2^\omega$ into basic clopen sets form a
+countable dense subset. Conversely, if $K$ is a closed subspace of a
+separable compact Hausdorff space $S$ with countable dense set $D$, every
+regular open set $U \subseteq S$ satisfies $U = \Int(\cl{U \cap D})$, so $S$
+has at most $2^{|D|} = \cont$ regular open sets; because $S$ is regular, the
+regular open sets form a base for $S$, yielding $w(K) \le w(S) \le \cont$.
+
+Suppose now that $2^{\aleph_1} > \cont$, and let $K$ be an extremally
+disconnected compact Hausdorff space of weight at most $\cont$. Suppose for a
+contradiction that $\{U_\alpha : \alpha < \omega_1\}$ is a pairwise disjoint
+family of nonempty open subsets of $K$. For each $A \subseteq \omega_1$, put
+$V_A = \cl{\bigcup_{\alpha \in A} U_\alpha}$. Extremal disconnectedness makes
+each $V_A$ clopen. If $A \neq B$, pick without loss of generality
+$\alpha \in A \setminus B$; then $U_\alpha \subseteq V_A$, while $U_\alpha$ is
+an open set disjoint from $\bigcup_{\beta \in B} U_\beta$ and hence from its
+closure $V_B$. Thus $V_A \neq V_B$, giving $2^{\aleph_1}$ distinct clopen
+sets in $K$. Yet by compactness every clopen set in $K$ is a finite union of
+members of a fixed base $\mathcal{B}$ of size at most $\cont$, so $K$ has at
+most $|[\mathcal{B}]^{<\omega}| \le \cont$ clopen sets. This gives
+$2^{\aleph_1} \le \cont$, a contradiction.
+
+Conversely, suppose $2^{\aleph_1} = \cont$, and let $K = \beta D(\omega_1)$
+be the Stone--\v{C}ech compactification of a discrete space of cardinality
+$\aleph_1$. For every open set $U \subseteq K$, its trace
+$A = U \cap D(\omega_1)$ is dense in $U$, so $\cl{U} = \cl{A}$; extending
+$\mathbf{1}_A : D(\omega_1) \to \{0,1\}$ continuously to $K$ shows that
+$\cl{A}$ is clopen, so $K$ is extremally disconnected. The singletons of
+$D(\omega_1)$ witness that $K$ fails ccc. Finally, the clopen sets of $K$
+correspond bijectively to $\pow{\omega_1}$, so $w(K) = 2^{\aleph_1} = \cont$,
+and by the first paragraph $K$ embeds as a closed subspace of $[0,1]^\cont$,
+refuting \law{X}.
+\end{proof}
+
+\section{Six Cardinal Characteristics at \texorpdfstring{$\aleph_1$}{aleph1}}
+\label{sec:exact-characteristics}
+
+Recall the definitions of the six cardinal characteristics entering our exact
+laws (their $\ZFC$ inequalities are proved in \cref{ch:combinatorial-zfc}):
+\begin{itemize}
+  \item $\fraks$ (the \emph{splitting number}) is the least size of a family
+    $\mathcal{S} \subseteq [\omega]^\omega$ such that every
+    $A \in [\omega]^\omega$ is split by some $S \in \mathcal{S}$ (both
+    $A \cap S$ and $A \setminus S$ are infinite).
+  \item $\frakp$ (the \emph{pseudo-intersection number}) is the least size of
+    a family $\mathcal{F} \subseteq [\omega]^\omega$ with the strong finite
+    intersection property (every finite subfamily has infinite intersection)
+    that admits no infinite pseudo-intersection ($P \in [\omega]^\omega$ with
+    $P \subseteq^* F$ for all $F \in \mathcal{F}$).
+  \item $\frakt$ (the \emph{tower number}) is the least length of a
+    well-ordered $\subseteq^*$-decreasing sequence of infinite subsets of
+    $\omega$ with no infinite pseudo-intersection.
+  \item $\frakb$ (the \emph{bounding number}) is the least size of a family
+    $\mathcal{F} \subseteq \omega^\omega$ with no $\le^*$-upper bound in
+    $\omega^\omega$.
+  \item $\frakd$ (the \emph{dominating number}) is the least size of a family
+    $\mathcal{F} \subseteq \omega^\omega$ that is cofinal in
+    $(\omega^\omega, \le^*)$.
+  \item $\covM$ and $\nonM$ (the \emph{covering} and \emph{uniformity}
+    numbers of the meagre ideal $\Mideal$) are, respectively, the least size
+    of a family of meagre subsets of $\R$ covering $\R$, and the least size of
+    a nonmeagre subset of $\R$.
+\end{itemize}
+In \cref{ch:combinatorial-zfc} we verify that $\covM$ and $\nonM$ take the
+same values on $\R$, $\omega^\omega$, $2^\omega$, and every nonempty crowded
+Polish space.
+
+\begin{theorem}[Sequential compactness of dyadic compacta, \law{D}]
+\label{thm:law-D}
+Every sequentially compact dyadic compactum is metrizable if and only if
+$\fraks = \aleph_1$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\fraks = \aleph_1$, and let $\mathcal{S} = \{S_\alpha : \alpha < \omega_1\}$
+be a splitting family on $\omega$. Define a sequence $(x_n)_{n<\omega}$ in
+$2^{\omega_1}$ by $x_n(\alpha) = \mathbf{1}_{S_\alpha}(n)$. For any infinite
+$I \subseteq \omega$, some $S_\alpha$ splits $I$, so $(x_n(\alpha))_{n \in I}$
+takes both values $0$ and $1$ infinitely often and $(x_n)_{n \in I}$ fails to
+converge. Thus $2^{\omega_1}$ is not sequentially compact. Every
+nonmetrizable dyadic compactum contains a closed copy of $2^{\omega_1}$ (as
+in \cref{thm:law-BN}), and sequential compactness passes to closed subspaces,
+so no nonmetrizable dyadic compactum is sequentially compact.
+
+Conversely, suppose $\fraks > \aleph_1$. Then $2^{\omega_1}$ is a
+nonmetrizable dyadic compactum that is sequentially compact: given any
+sequence $(x_n)_{n<\omega}$ in $2^{\omega_1}$, the family
+$\{\{n < \omega : x_n(\alpha) = 1\} : \alpha < \omega_1\}$ has size at most
+$\aleph_1 < \fraks$ and therefore fails to split some infinite set
+$I \subseteq \omega$. Every coordinate sequence $(x_n(\alpha))_{n \in I}$ is
+then eventually constant, so $(x_n)_{n \in I}$ converges in $2^{\omega_1}$.
+\end{proof}
+
+\begin{corollary}[Small-base sequential compactness, \law{W}]
+\label{cor:law-W}
+Every countably compact space with a base of size at most $\aleph_1$ is
+sequentially compact if and only if $\fraks > \aleph_1$. Consequently,
+\law{W} is equivalent to $\neg \law{D}$.
+\end{corollary}
+
+\begin{proof}
+If $\fraks = \aleph_1$, the cube $2^{\omega_1}$ is compact (hence countably
+compact), has a base of size $\aleph_1$, and is not sequentially compact by
+\cref{thm:law-D}. Conversely, suppose $\fraks > \aleph_1$, let $X$ be a
+countably compact space with a base $\mathcal{B}$ of size at most $\aleph_1$,
+and let $(x_n)_{n<\omega}$ be a sequence in $X$. The family
+$\{\{n < \omega : x_n \in B\} : B \in \mathcal{B}\}$ has size at most
+$\aleph_1 < \fraks$, so there exists an infinite set $I \subseteq \omega$
+split by none of its members. By countable compactness, the subsequence
+$(x_n)_{n \in I}$ has a cluster point $x \in X$. For every basic
+neighbourhood $B \in \mathcal{B}$ of $x$, the set
+$\{n \in I : x_n \in B\}$ is infinite; since $I$ is not split by
+$\{n < \omega : x_n \in B\}$, its complement $\{n \in I : x_n \notin B\}$
+must be finite. Hence $(x_n)_{n \in I}$ converges to $x$.
+\end{proof}
+
+\begin{theorem}[Compactness of small normal countably compact spaces, \law{C}]
+\label{thm:law-C}
+Every small countably compact, separable, first countable, locally compact,
+normal Hausdorff space is compact if and only if $\frakt > \aleph_1$.
+\end{theorem}
+
+\begin{proof}
+By the theorem of Malliaris and Shelah \cite{malliaris-shelah-2015-cofinality},
+$\frakp = \frakt$ in $\ZFC$; in particular, $\frakt > \aleph_1$ is equivalent
+to $\frakp > \aleph_1$.
+
+($\Rightarrow$) Suppose $\frakt = \aleph_1$, and let
+$(T_\alpha)_{\alpha < \omega_1}$ be a strictly $\subseteq^*$-decreasing tower
+of infinite subsets of $\omega$ with no infinite pseudo-intersection.
+Discarding the first term, we may assume that $\omega \setminus T_0$ is
+infinite. Put
+$S_\alpha = \omega \setminus T_\alpha$, so $(S_\alpha)_{\alpha < \omega_1}$
+is strictly $\subseteq^*$-increasing and every infinite $A \subseteq \omega$
+meets some $S_\alpha$ in an infinite set. Define the Franklin--Rajagopalan
+tower space $X = \omega \sqcup \omega_1$: points of $\omega$ are isolated,
+and for each $\alpha < \omega_1$, basic open neighbourhoods of $\alpha$ are
+\[
+  U(\beta, \alpha, F) = (\beta, \alpha] \cup \bigl((S_\alpha \setminus S_\beta) \setminus F\bigr),
+\]
+where $\beta < \alpha$ (taking $S_{-1} = \emptyset$ and $(-1, 0] = \{0\}$ for
+$\alpha = 0$) and $F \subseteq \omega$ is finite. Then $|X| = \aleph_1$, and
+$\omega$ is dense because every $S_\alpha \setminus S_\beta$ is infinite.
+Each $\alpha < \omega_1$ is countable, so choosing a cofinal sequence in
+$\alpha$ (or the predecessor at a successor ordinal) yields a countable base
+of clopen sets at $\alpha$. Put $V_\alpha = [0, \alpha] \cup S_\alpha$.
+Transfinite induction shows that each $V_\alpha$ is compact and clopen: at
+a successor $\alpha = \gamma + 1$, every neighbourhood of $\alpha$ covers all
+but finitely many points of $S_\alpha \setminus S_\gamma$; at a limit
+$\alpha$, a neighbourhood of $\alpha$ contains $U(\beta, \alpha, F)$ for
+some $\beta < \alpha$ and finite $F$, leaving a subset of the compact set
+$V_\beta \cup F$. Since $V_\gamma$ is clopen and disjoint from
+$U(\gamma, \alpha, \emptyset)$ for $\gamma < \alpha$, and points of $\omega$
+are isolated, $X$ is Hausdorff and locally compact.
+
+The strictly increasing open cover $\{V_\alpha : \alpha < \omega_1\}$ has no
+finite subcover, so $X$ is not compact. For countable compactness, let
+$I \subseteq X$ be countably infinite. If $I \cap \omega_1$ is infinite, it
+has a cluster point in $[0, \sup(I \cap \omega_1)]$ because the subspace
+topology on $\omega_1$ is the order topology. Otherwise $I \cap \omega$ is
+infinite; since $(T_\alpha)$ has no infinite pseudo-intersection, there is a
+least $\alpha < \omega_1$ with $I \cap S_\alpha$ infinite, and then
+$I \cap (S_\alpha \setminus S_\beta)$ is infinite for every $\beta < \alpha$,
+making $\alpha$ a cluster point of $I$.
+
+For normality, let $H, K \subseteq X$ be disjoint closed sets. Their traces
+$H \cap \omega_1$ and $K \cap \omega_1$ are disjoint closed subsets of
+$\omega_1$ in the order topology; since any two closed unbounded subsets of
+$\omega_1$ intersect, one of them---say $H \cap \omega_1$---is bounded below
+some $\gamma < \omega_1$. The compact Hausdorff zero-dimensional clopen set
+$V_\gamma$ splits $H \cap V_\gamma$ and $K \cap V_\gamma$ by disjoint clopen
+sets $A, B \subseteq V_\gamma$. Outside $V_\gamma$, the set
+$H \setminus V_\gamma$ is contained in the discrete open subspace
+$\omega \setminus S_\gamma$ and is therefore clopen in $X$. Hence
+$A \cup (H \setminus V_\gamma)$ and
+$B \cup (X \setminus (V_\gamma \cup H))$ are disjoint open sets separating
+$H$ and $K$. Thus $X$ refutes \law{C}.
+
+($\Leftarrow$) Suppose $\frakt > \aleph_1$, hence $\frakp > \aleph_1$. Let
+$X$ be a countably compact, separable, first countable, locally compact,
+normal Hausdorff space of size at most $\aleph_1$, with countable dense
+subset $D \subseteq X$. Suppose for a contradiction that $X$ is not compact.
+By local compactness, choose for each $x \in X$ a compact neighbourhood
+$K_x$ of $x$. The family $\mathcal{F} = \{D \setminus K_x : x \in X\}$ has
+size at most $|X| \le \aleph_1 < \frakp$. It has the strong finite
+intersection property: for any finite $F \subseteq X$, the union
+$K = \bigcup_{x \in F} K_x$ is compact, so $X \setminus K$ is a nonempty open
+set; it must be infinite (otherwise $X$ would be compact), and since $X$ is
+Hausdorff and $D$ is dense, $D \setminus K$ is infinite. By $\frakp > \aleph_1$,
+$\mathcal{F}$ has an infinite pseudo-intersection $P \subseteq D$. By
+countable compactness, $P$ has a cluster point $x \in X$. Then $\Int(K_x)$
+meets $P$ infinitely often, contradicting $P \subseteq^* D \setminus K_x$.
+\end{proof}
+
+\begin{theorem}[Small Lindel\"of spaces and Hurewicz, Menger, Rothberger, \law{Hu}, \law{Me}, \law{R}]
+\label{thm:law-HuMeR}
+The following three equivalences hold in $\ZFC$:
+\begin{enumerate}
+  \item Every small Lindel\"of space is Hurewicz (\law{Hu}) if and only if
+    $\frakb > \aleph_1$.
+  \item Every small Lindel\"of space is Menger (\law{Me}) if and only if
+    $\frakd > \aleph_1$.
+  \item Every small Lindel\"of space is Rothberger (\law{R}) if and only if
+    $\covM > \aleph_1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For the ($\Leftarrow$) directions, let $X$ be a Lindel\"of space and let
+$(\mathcal{U}_n)_{n<\omega}$ be a sequence of open covers of $X$. By
+Lindel\"ofness, replace each $\mathcal{U}_n$ by a countable subcover
+$\{U_{n,k} : k < \omega\}$. For each $x \in X$ and $n < \omega$, let
+$f_x(n)$ be the least $k$ with $x \in U_{n,k}$.
+
+(1) If $|X| < \frakb$, pick $g \in \omega^\omega$ with $f_x \le^* g$ for all
+$x \in X$. Putting $\mathcal{F}_n = \{U_{n,k} : k \le g(n)\}$, every $x \in X$
+belongs to $\bigcup \mathcal{F}_n$ for all sufficiently large $n$.
+
+(2) If $|X| < \frakd$, pick $g \in \omega^\omega$ not eventually dominated by
+any $f_x$. Then for each $x \in X$ there exists $n < \omega$ with
+$f_x(n) \le g(n)$, so $\bigcup_{n<\omega} \{U_{n,k} : k \le g(n)\}$ covers
+$X$.
+
+(3) If $|X| < \covM$, define for each $x \in X$ the set
+$M_x = \{g \in \omega^\omega : \forall n < \omega,\; x \notin U_{n,g(n)}\}$.
+Each $M_x$ is closed (a membership failure depends on a single coordinate) and
+nowhere dense (for any prefix $s \in \omega^n$, choosing $k$ with
+$x \in U_{n,k}$ produces a basic open set $[s^\frown k]$ disjoint from
+$M_x$). By $|X| < \covM$, pick $g \in \omega^\omega \setminus \bigcup_{x \in X} M_x$;
+then $\{U_{n,g(n)} : n < \omega\}$ covers $X$.
+
+For the ($\Rightarrow$) directions, consider subspaces of Baire space
+$\omega^\omega$, which are second countable and hence Lindel\"of.
+\begin{itemize}
+  \item If $\frakb = \aleph_1$, let $X \subseteq \omega^\omega$ be an
+    unbounded family of size $\aleph_1$, and take the open covers
+    $\mathcal{U}_n = \{U_{n,k} : k < \omega\}$ where
+    $U_{n,k} = \{f \in X : f(n) \le k\}$. Given finite subfamilies
+    $\mathcal{F}_n \subseteq \mathcal{U}_n$, let $g(n)$ be some $k$ with
+    $\bigcup \mathcal{F}_n \subseteq U_{n,k}$, which exists because the sets
+    $U_{n,k}$ increase with $k$. Some
+    $f \in X$ satisfies $f(n) > g(n)$ for infinitely many $n$, so $X$ is not
+    Hurewicz.
+  \item If $\frakd = \aleph_1$, let $D \subseteq \omega^\omega$ be a
+    dominating family of size $\aleph_1$ and close it under finite
+    modifications: $X = \{h \in \omega^\omega : \exists f \in D,\; h =^* f\}$.
+    Then $|X| = \aleph_1$. For any finite subfamilies
+    $\mathcal{F}_n \subseteq \mathcal{U}_n$, define $g$ as above, pick
+    $f \in D$ with $g + 1 \le^* f$, and modify $f$ on the finitely many
+    coordinates where $f(n) \le g(n)$ to obtain $h \in X$ lying outside
+    $\bigcup_{n<\omega} \bigcup \mathcal{F}_n$. Thus $X$ is not Menger.
+  \item If $\covM = \aleph_1$, recall the standard characterisation of $\covM$
+    (see \cite{bartoszynski-judah-1995}, Theorem~2.4.1): $\covM$ is the least
+    cardinality of a family $\mathcal{E} \subseteq \omega^\omega$ such that
+    for every $g \in \omega^\omega$ some $f \in \mathcal{E}$ eventually
+    avoids $g$ ($f(n) \neq g(n)$ for all sufficiently large $n$). Closing
+    $\mathcal{E}$ under finite modifications yields $X \subseteq \omega^\omega$
+    of size $\aleph_1$ such that for every $g \in \omega^\omega$ some
+    $f \in X$ satisfies $f(n) \neq g(n)$ for \emph{all} $n < \omega$. For the
+    open covers $\mathcal{V}_n = \{\{f \in X : f(n) = k\} : k < \omega\}$, no
+    selection $g \in \omega^\omega$ covers $X$. Thus $X$ is not Rothberger.
+    \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Meagreness of small crowded separable metrizable spaces, \law{M}]
+\label{thm:law-M}
+Every small crowded separable metrizable space is meagre in itself if and
+only if $\nonM > \aleph_1$.
+\end{theorem}
+
+\begin{proof}
+Suppose $\nonM > \aleph_1$, and let $X$ be a crowded separable metrizable
+space of size at most $\aleph_1$. Its metric completion $\widehat{X}$ is a
+nonempty crowded Polish space (if $X = \emptyset$, the claim is trivial).
+Since $|X| < \nonM$ and $\nonM$ is invariant across nonempty crowded Polish
+spaces (\cref{prop:polish-cichon-invariance}), $X$ is meagre in $\widehat{X}$:
+$X \subseteq \bigcup_{n<\omega} F_n$ with each $F_n$ closed and nowhere dense
+in $\widehat{X}$. By density of $X$, each $F_n \cap X$ is closed and nowhere
+dense in $X$ (if $U \subseteq \widehat{X}$ is open and $U \cap X \subseteq F_n$,
+then $U \subseteq \cl{U \cap X} \subseteq F_n$), so $X$ is meagre in itself.
+
+Conversely, suppose $\nonM = \aleph_1$, and let $X \subseteq \R$ be a
+nonmeagre set of cardinality $\aleph_1$. Let $C$ be the union of all open
+intervals with rational endpoints that meet $X$ in a countable set. Since
+$X \cap C$ is countable (hence meagre), $X_0 = X \setminus C$ is still
+nonmeagre in $\R$, has cardinality $\aleph_1$, and is crowded. Moreover,
+$X_0$ is not meagre in itself: if $X_0 = \bigcup_{n<\omega} A_n$ with each
+$A_n$ nowhere dense in $X_0$, then each closure $\cl{A_n}^{\R}$ is nowhere
+dense in $\R$ (if an open interval $I$ lay in $\cl{A_n}^{\R}$, then
+$I \cap X_0$ would be a nonempty open subset of $X_0$ in which $A_n$ is
+dense), contradicting that $X_0$ is nonmeagre in $\R$.
+\end{proof}
+
+\section{Special Sets, Martin's Axiom, Souslin's Hypothesis, and Closed Partitions}
+\label{sec:exact-special}
+
+A subset $Q \subseteq 2^\omega$ (or $Q \subseteq \R$) is a \emph{$Q$-set} if
+every subset of $Q$ is relatively $F_\sigma$ (equivalently, relatively
+$G_\delta$) in $Q$.
+
+\begin{theorem}[Countable extent and $Q$-sets, \law{E}]
+\label{thm:law-E}
+Every small separable, first countable, locally compact, normal Hausdorff
+space has countable extent if and only if there is no uncountable $Q$-set.
+\end{theorem}
+
+\begin{proof}
+($\Rightarrow$) Suppose $Q \subseteq 2^\omega$ is an uncountable $Q$-set;
+passing to a subset (the $Q$-set property is hereditary), assume
+$|Q| = \aleph_1$. Form the Cantor-tree Mr\'owka--Isbell $\Psi$-space
+\[
+  X = 2^{<\omega} \sqcup Q,
+\]
+where each node $s \in 2^{<\omega}$ is isolated and a basic open
+neighbourhood of $q \in Q$ has the form
+$U(q, m) = \{q\} \cup \{q \restriction n : n \ge m\}$ ($m < \omega$). Then
+$|X| = \aleph_1$, the countable set $2^{<\omega}$ is dense, and $Q$ is an
+uncountable closed discrete subspace (since $U(q, 0) \cap Q = \{q\}$). Each
+$U(q, m)$ is a compact convergent sequence together with its limit, and
+distinct branches $q \neq q'$ agree on only finitely many initial segments,
+so $X$ is first countable, locally compact, and Hausdorff.
+
+In fact, $X$ is completely normal (and hence normal). Let $A, B \subseteq X$
+be separated sets ($A \cap \cl{B} = \emptyset$ and $\cl{A} \cap B = \emptyset$).
+Because $Q$ is a $Q$-set, write $A \cap Q = \bigcup_{n<\omega} (F_n \cap Q)$
+with each $F_n \subseteq 2^\omega$ closed. For each $q \in A \cap Q$, choose
+$m_q < \omega$ so that $U(q, m_q)$ is disjoint from $B$. For each $n < \omega$,
+let $U_n = \bigcup \{U(q, m_q) : q \in F_n \cap Q\}$. Then $\cl{U_n}$ misses
+$B$: it misses every isolated node in $B \cap 2^{<\omega}$, and any
+$r \in B \cap Q$ lies outside the closed set $F_n$, so some prefix
+$r \restriction k$ has cylinder $[r \restriction k]$ disjoint from $F_n$,
+whence $U(r, k)$ is disjoint from $U_n$. Adjoining the open set
+$A \cap 2^{<\omega}$ gives a countable open cover $(U_n)_{n<\omega}$ of $A$
+with $\cl{U_n} \cap B = \emptyset$. By symmetry, there is a countable open
+cover $(V_n)_{n<\omega}$ of $B$ with $\cl{V_n} \cap A = \emptyset$. The
+open sets
+\[
+  \bigcup_{n<\omega} \Bigl(U_n \setminus \bigcup_{i \le n} \cl{V_i}\Bigr)
+  \quad\text{and}\quad
+  \bigcup_{n<\omega} \Bigl(V_n \setminus \bigcup_{i \le n} \cl{U_i}\Bigr)
+\]
+are disjoint and contain $A$ and $B$ respectively. Thus $X$ refutes \law{E}.
+
+($\Leftarrow$) Conversely, let $X$ be a separable, first countable, locally
+compact, normal Hausdorff space with a countable dense set $D$ and an
+uncountable closed discrete subspace $Y \subseteq X$. Discarding the countable
+set $Y \cap D$, we may assume that $Y \cap D = \emptyset$. By first
+countability, choose for each $y \in Y$ a sequence $(d_{y,n})_{n<\omega}$ in $D$
+converging to $y$; since $y \notin D$, the set $\{d_{y,n} : n < \omega\}$ is
+infinite. Identifying $D$ with $\omega$, define $f : Y \to 2^\omega$ by letting
+$f(y)$ be the indicator function of $\{d_{y,n} : n < \omega\} \subseteq \omega$.
+If $y \neq y'$ in $Y$, Hausdorffness yields disjoint open neighbourhoods of
+$y$ and $y'$, so the sets $\{d_{y,n}\}$ and $\{d_{y',n}\}$ cannot be equal
+(in fact their intersection is finite); thus $f$ is injective and $f(Y)$ is
+uncountable. For any $A \subseteq Y$, both $A$ and $Y \setminus A$ are closed
+in $X$ because $Y$ is closed and discrete. By normality, choose disjoint open
+sets $U \supseteq A$ and $V \supseteq Y \setminus A$, and let
+$U_0 = U \cap D$. For every $m < \omega$, the set
+\[
+  F_m = \{z \in 2^D : |\{d \in D \setminus U_0 : z(d) = 1\}| \le m\}
+\]
+is closed in $2^D$. Every $y \in A$ has $d_{y,n} \in U_0$ for all but finitely
+many $n$, so $f(y) \in \bigcup_{m<\omega} F_m$. If $y \in Y \setminus A$, then
+$d_{y,n} \in V \cap D \subseteq D \setminus U_0$ for all but finitely many $n$,
+and $\{d_{y,n} : n < \omega\}$ is infinite, so $f(y) \notin \bigcup_m F_m$.
+Hence $f(A)$ is relatively $F_\sigma$ in $f(Y)$. Since $A$ was arbitrary and $f$
+is injective, $f(Y)$ is an uncountable $Q$-set in $2^D \cong 2^\omega$.
+\end{proof}
+
+Recall that a subset $X$ of a metric space $(M, d)$ has \emph{strong measure
+zero} if for every sequence of positive reals $(\varepsilon_n)_{n<\omega}$
+there exist sets $S_n \subseteq M$ with $\diam(S_n) \le \varepsilon_n$ such
+that $X \subseteq \bigcup_{n<\omega} S_n$. \emph{Borel's conjecture} asserts
+that every strong measure zero subset of $\R$ (equivalently, of $2^\omega$)
+is countable.
+
+\begin{lemma}[Bounding scales are Rothberger]
+\label{lem:bounding-scale-rothberger}
+If $\frakb = \aleph_1$, then Cantor space $2^\omega$ contains a Rothberger
+subspace of cardinality $\aleph_1$.
+\end{lemma}
+
+\begin{proof}
+Identify $2^\omega$ with $\pow{\omega}$. Since $\frakb = \aleph_1$, construct
+by transfinite recursion a sequence $(g_\alpha)_{\alpha < \omega_1}$ of
+strictly increasing functions in $\omega^\omega$ such that
+$g_\beta \le^* g_\alpha$ for all $\beta < \alpha$ and $\{g_\alpha : \alpha < \omega_1\}$
+is unbounded under $\le^*$ (at step $\alpha$, given an unbounded family
+$\{f_\xi : \xi < \omega_1\}$, pick $g_\alpha$ strictly increasing and
+dominating $f_\alpha$ together with all countably many $g_\beta$,
+$\beta < \alpha$). Let $X \subseteq \pow{\omega}$ consist of the ranges
+$\ran(g_\alpha)$ ($\alpha < \omega_1$) together with all finite subsets
+$[\omega]^{<\omega}$. Since each range uniquely determines its strictly
+increasing enumeration, $|X| = \aleph_1$.
+
+We first note that $X$ is \emph{concentrated} on $[\omega]^{<\omega}$: if
+$V \subseteq \pow{\omega}$ is any open set containing $[\omega]^{<\omega}$,
+then $X \setminus V$ is countable. Indeed, for each $m < \omega$, the set
+$\{F \subseteq [0, m)\}$ is finite and contained in $V$, so there exists
+$h(m) > m$ such that every $A \subseteq \omega$ with
+$A \cap [m, h(m)) = \emptyset$ lies in $V$; enlarging the values, we may take
+$h$ to be nondecreasing. If $g_\alpha(k+1) \ge h(g_\alpha(k) + 1)$ for some
+$k$, then $m = g_\alpha(k) + 1$ satisfies
+$\ran(g_\alpha) \cap [m, h(m)) = \emptyset$, so $\ran(g_\alpha) \in V$. Hence if
+$\ran(g_\alpha) \notin V$ and $g_\alpha(0) = c$, then $g_\alpha$ is dominated
+everywhere by the function $r_c$ given by $r_c(0) = c$ and
+$r_c(k+1) = h(r_c(k) + 1)$. Choose $r \in \omega^\omega$ with
+$r_c \le^* r$ for every $c < \omega$. Then $g_\alpha \le^* r$ whenever
+$\ran(g_\alpha) \notin V$. If there were uncountably many such $\alpha$, they
+would be cofinal in $\omega_1$, and $r$ would bound the whole sequence
+$(g_\alpha)_{\alpha < \omega_1}$, which is unbounded.
+
+Now let $(\mathcal{U}_n)_{n<\omega}$ be a sequence of open covers of $X$.
+Enumerate $[\omega]^{<\omega} = \{F_k : k < \omega\}$. At each even index
+$n = 2k$, pick $U_{2k} \in \mathcal{U}_{2k}$ containing $F_k$. The union
+$\bigcup_{k<\omega} U_{2k}$ is the trace on $X$ of an open set
+$V \subseteq \pow{\omega}$ containing $[\omega]^{<\omega}$. By concentration,
+$X \setminus V$ is countable; use the odd indices $n = 2k + 1$ to choose
+$U_{2k+1} \in \mathcal{U}_{2k+1}$ covering the elements of $X \setminus V$
+one by one. Then $\bigcup_{n<\omega} U_n = X$, so $X$ is Rothberger.
+\end{proof}
+
+\begin{theorem}[Rothberger metrizable spaces and Borel's conjecture, \law{Z}]
+\label{thm:law-Z}
+Every metrizable Rothberger space is countable if and only if Borel's
+conjecture holds.
+\end{theorem}
+
+\begin{proof}
+($\Leftarrow$) Assume Borel's conjecture, and let $(X, d)$ be a nonempty
+metrizable Rothberger space. Every continuous real image of $X$ is Rothberger
+and therefore has strong measure zero (at stage $n$, cover the image by open
+intervals of length $\varepsilon_n$ and select one), hence is countable by
+Borel's conjecture. Likewise, $(X, d)$ itself has strong measure zero (at
+stage $n$, cover $X$ by balls of radius $\varepsilon_n / 3$ and select one).
+In particular, $X$ is separable (take $\varepsilon_n$ hitting every $1/k$
+infinitely often and collect the centres). Let $\{d_k : k < \omega\}$ be a
+countable dense subset of $X$. For each $k$, the continuous map
+$x \mapsto d(x, d_k)$ has countable range in $\R$. For each $k < \omega$ and
+each $n \ge 1$, since $d(X, d_k)$ is countable, choose
+$r_{k,n} \in (1/(n+1), 1/n) \setminus d(X, d_k)$. Then each open ball
+$B(d_k, r_{k,n})$ is clopen in $X$, and the countable family
+$\{B(d_k, r_{k,n}) : k < \omega,\, n \ge 1\}$ forms a base for $X$: given
+$x \in U$ open, pick $\delta > 0$ with $B(x, \delta) \subseteq U$, choose
+$n \ge 1$ with $2/n < \delta$, and pick $d_k$ with $d(x, d_k) < 1/(n+1) <
+r_{k,n}$; then $x \in B(d_k, r_{k,n}) \subseteq B(x, 2/n) \subseteq U$. Thus $X$ is second countable and
+zero-dimensional, so mapping $x$ to the indicator sequence of this countable
+clopen base embeds $X$ into $2^\omega$. Since the image is Rothberger, it
+has strong measure zero in $2^\omega$, and composing with the standard
+$1$-Lipschitz embedding of $2^\omega$ into $[0,1]$ yields a strong measure
+zero subset of $\R$. By Borel's conjecture, $X$ is countable.
+
+($\Rightarrow$) Conversely, assume \law{Z}, and suppose for a contradiction
+that $2^\omega$ contains an uncountable strong measure zero set. Choose a
+subset $X \subseteq 2^\omega$ of cardinality $\aleph_1$ with strong measure
+zero. By \cref{lem:bounding-scale-rothberger}, \law{Z} implies
+$\frakb > \aleph_1$. We show that $X$ is Rothberger, contradicting \law{Z}.
+Let $(\mathcal{U}_n)_{n<\omega}$ be a sequence of open covers of $X$. For each
+$x \in X$ and $n < \omega$, let $f_x(n)$ be the least $k \ge 1$ such that
+the open ball $B(x, 1/k)$ in $X$ is contained in some member of
+$\mathcal{U}_n$. Since $|X| = \aleph_1 < \frakb$, choose $g \in \omega^\omega$
+with $f_x \le^* g$ for all $x \in X$. For each $m < \omega$, put
+\[
+  X_m = \{x \in X : \forall n \ge m,\; f_x(n) \le g(n)\},
+\]
+so $X = \bigcup_{m<\omega} X_m$. Partition $\omega$ into pairwise disjoint
+infinite sets $A_m$ with $A_m \subseteq [m, \infty)$. Each $X_m$ has strong
+measure zero, so there exist sets $S_n$ ($n \in A_m$) with
+$\diam(S_n) < 1 / (g(n) + 1)$ covering $X_m$. If $S_n$ contains some point
+$x \in X_m$, then since $n \ge m$ we have $f_x(n) \le g(n)$, so
+$S_n \cap X \subseteq B(x, 1/f_x(n)) \subseteq U_n$ for some
+$U_n \in \mathcal{U}_n$; pick this $U_n$ (and choose $U_n \in \mathcal{U}_n$
+arbitrarily if $S_n \cap X_m = \emptyset$). Then $\bigcup_{n<\omega} U_n$
+covers every $X_m$ and hence all of $X$, a contradiction.
+\end{proof}
+
+\begin{theorem}[Corson compacta and $\MA(\aleph_1)$, \law{Co}]
+\label{thm:law-Co}
+Every ccc Corson compactum is metrizable if and only if $\MA(\aleph_1)$ holds.
+\end{theorem}
+
+\begin{proof}
+We relate \law{Co} to the combinatorial principle that every ccc poset of
+size at most $\aleph_1$ has \emph{precaliber $\aleph_1$} (every uncountable
+subset contains an uncountable centred subset, i.e.\ one whose finite
+subsets all have common lower bounds), equivalently that there is no
+\emph{ccc complex} on an uncountable set (a downward-closed family
+$\mathcal{K} \subseteq [\omega_1]^{<\omega}$ containing all singletons,
+admitting no uncountable pairwise incompatible subfamily, and containing no
+uncountable subset whose finite subsets all lie in $\mathcal{K}$).
+
+Let $X$ be a nonmetrizable ccc Corson compactum, embedded in
+$\Sigma(\R^\kappa)$. For each $\alpha < \kappa$, define the open sets
+$U_\alpha^+ = \{x \in X : x(\alpha) > 0\}$ and $U_\alpha^- = \{x \in X :
+x(\alpha) < 0\}$. Because $X$ is not metrizable, uncountably many coordinates
+are non-constant (in fact, uncountably many $\alpha$ have $U_\alpha$ nonempty;
+even more precisely, by a standard argument, pick a rational $\varepsilon > 0$
+such that uncountably many coordinates $\alpha$ admit a point $x \in X$ with
+$|x(\alpha)| > \varepsilon$, and shrink to an uncountable subset
+$I \subseteq \kappa$ on which, say, $V_\alpha = \{x \in X : x(\alpha) >
+\varepsilon\}$ is nonempty for all $\alpha \in I$). Define
+\[
+  \mathcal{K} = \Bigl\{F \in [I]^{<\omega} : \bigcap_{\alpha \in F} V_\alpha \neq \emptyset\Bigr\}.
+\]
+Clearly $\mathcal{K}$ is downward closed and contains all singletons. It has
+no uncountable pairwise incompatible subfamily because for incompatible
+$F, G \in \mathcal{K}$ the nonempty open sets $\bigcap_{\alpha \in F} V_\alpha$
+and $\bigcap_{\alpha \in G} V_\alpha$ are disjoint, and $X$ is ccc. Finally,
+$\mathcal{K}$ has no uncountable centred subset $B \subseteq I$: otherwise, by
+compactness of $X$, the family $\{\cl{V_\alpha} : \alpha \in B\}$ has the
+finite intersection property and therefore contains a common point $x \in X$,
+satisfying $x(\alpha) \ge \varepsilon > 0$ for uncountably many $\alpha$,
+contradicting $x \in \Sigma(\R^\kappa)$.
+
+Conversely, given a ccc complex $\mathcal{K}$ on $\omega_1$, form the space
+$X = \{A \subseteq \omega_1 : [A]^{<\omega} \subseteq \mathcal{K}\} \subseteq
+2^{\omega_1}$ with the product topology. Since $\mathcal{K}$ is downward
+closed and contains no uncountable centred subset, $X$ is a compact subspace
+of $\Sigma(2^{\omega_1}) \subseteq \Sigma(\R^{\omega_1})$ (hence a Corson
+compactum). For each $F \in \mathcal{K}$, the basic clopen set
+$C_F = \{x \in X : F \subseteq x\}$ is nonempty (as $\chi_F \in C_F$), and
+$X$ is nonmetrizable because every singleton $\{\alpha\}$ lies in $X$ while
+$\emptyset \in X$ cannot have a countable neighbourhood base (every finite
+set $F$ misses uncountably many $\alpha$). Moreover, $X$ is ccc: given an
+uncountable family of nonempty basic open sets $B_\xi = \{x \in X : F_\xi
+\subseteq x,\, G_\xi \cap x = \emptyset\}$, apply the $\Delta$-system lemma
+(\cref{lem:delta-system}) to $(F_\xi \cup G_\xi)$; passing to an uncountable subfamily with root $R$
+on which $F_\xi \cap R$ and $G_\xi \cap R$ are constant, notice that the sets
+$F_\xi$ cannot be pairwise incompatible in $\mathcal{K}$ because $\mathcal{K}$
+is a ccc complex. Thus there exist distinct $\xi, \eta$ such that
+$F_\xi \cup F_\eta \in \mathcal{K}$, and since the tails $(F_\xi \cup G_\xi)
+\setminus R$ and $(F_\eta \cup G_\eta) \setminus R$ are disjoint while the
+roots agree, $(F_\xi \cup F_\eta) \cap (G_\xi \cup G_\eta) = \emptyset$.
+Hence $\chi_{F_\xi \cup F_\eta} \in B_\xi \cap B_\eta$, so $B_\xi \cap B_\eta
+\neq \emptyset$.
+
+Thus \law{Co} holds if and only if every ccc poset of size at most $\aleph_1$
+has precaliber $\aleph_1$ (by passing between a ccc poset and the complex of
+its finite compatible subsets). Finally, $\MA(\aleph_1)$ implies that every ccc poset $P$ has precaliber
+$\aleph_1$. Given $\{p_\alpha : \alpha < \omega_1\} \subseteq P$, some $p \in P$
+is such that for every $\beta < \omega_1$ the conditions below some $p_\alpha$
+with $\alpha \ge \beta$ are dense below $p$. Otherwise every condition would
+have an extension $r$ and an ordinal $\beta_r < \omega_1$ such that $r$ is
+incompatible with $p_\alpha$ for all $\alpha \ge \beta_r$; a maximal antichain
+of such $r$ is countable, and any $p_\alpha$ with $\alpha$ above all its
+$\beta_r$ would be incompatible with every member of it. A filter containing
+$p$ and meeting these $\aleph_1$ dense sets contains uncountably many of the
+$p_\alpha$, and they are centred. The converse, that precaliber $\aleph_1$ for all ccc
+posets of size at most $\aleph_1$ implies $\MA(\aleph_1)$, is a theorem of
+Todor\v{c}evi\'c and Veli\v{c}kovi\'c \cite{todorcevic-velickovic-1987}.
+\end{proof}
+
+\begin{theorem}[Linearly ordered ccc spaces and Souslin's hypothesis, \law{O}]
+\label{thm:law-O}
+Every ccc linearly ordered topological space is separable if and only if
+Souslin's hypothesis holds (equivalently, there is no binary Souslin tree).
+\end{theorem}
+
+\begin{proof}
+Recall that a \emph{Souslin line} is a nonseparable ccc linearly ordered
+topological space (LOTS), and a \emph{Souslin tree} is an $\omega_1$-tree
+with no uncountable chains and no uncountable antichains. It is a classical
+theorem of Kurepa and Miller (see \cite{kunen-1980-independence-proofs},
+Chapter~II, \S4, and \cite{halbeisen-2025-combinatorial-set-theory}) that a
+Souslin line exists if and only if a (normal binary) Souslin tree exists:
+\begin{itemize}
+  \item Given a Souslin line $L$, construct a sequence of nonempty open
+    intervals $I_\alpha$ ($\alpha < \omega_1$) ordered by reverse inclusion:
+    at successor stages split an interval into two disjoint nonempty open
+    subintervals (possible after removing points without nontrivial open
+    neighbourhoods and using nonseparability), and at limit stages take the
+    interior of an intersection. The resulting tree of intervals has height
+    $\omega_1$, has no uncountable antichains (by ccc), and has no
+    uncountable chains (since a strictly decreasing $\omega_1$-sequence of
+    open intervals in a LOTS yields an uncountable pairwise disjoint family
+    of nonempty open intervals on its left or right sides).
+  \item Conversely, given a normal binary Souslin tree $T$, order the set
+    $B(T)$ of maximal branches of $T$ lexicographically. The resulting linear
+    order is nonseparable (any countable subset of branches uses only boundedly
+    many levels below some $\alpha < \omega_1$, leaving any branch through a
+    node at level $\alpha$ isolated from the closure of the countable set)
+    and ccc (every nonempty open interval contains the branch cone above some
+    node $t \in T$, so an uncountable family of disjoint open intervals would
+    produce an uncountable antichain in $T$). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[Paths in cofinite spaces and closed partitions, \law{Pa}]
+\label{thm:law-Pa}
+The following three statements are equivalent in $\ZFC$:
+\begin{enumerate}
+  \item Every uncountable space with the cofinite topology admits a
+    nonconstant continuous path $[0,1] \to X$ (\law{Pa}).
+  \item The unit interval $[0,1]$ is the union of $\aleph_1$ pairwise
+    disjoint nonempty closed sets.
+  \item Cantor space $2^\omega$ is the union of $\aleph_1$ pairwise disjoint
+    nonempty closed sets.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+$(2) \Rightarrow (1)$: Let $[0,1] = \bigsqcup_{\alpha < \omega_1} F_\alpha$ be
+a partition into nonempty closed sets, and let $X$ be an uncountable space
+with the cofinite topology. Choose an injection $i : \omega_1 \hookrightarrow X$,
+and define $f : [0,1] \to X$ by $f(t) = i(\alpha)$ for $t \in F_\alpha$.
+Clearly $f$ is nonconstant. For any proper closed set $K \subseteq X$, $K$ is
+finite, so $f^{-1}(K)$ is a finite union of closed sets $F_\alpha$ and is
+therefore closed in $[0,1]$. Thus $f$ is continuous.
+
+$(1) \Rightarrow (2)$: Apply \law{Pa} to $\omega_1$ with the cofinite
+topology to obtain a nonconstant continuous map $f : [0,1] \to \omega_1$.
+The nonempty fibres $F_\alpha = f^{-1}(\{\alpha\})$ are pairwise disjoint
+closed subsets of $[0,1]$, at least two and at most $\aleph_1$ in number. By
+Sierpi\'nski's theorem \cite{sierpinski-1918-continuum}, $[0,1]$ cannot be
+partitioned into countably infinitely many pairwise disjoint nonempty closed
+sets; nor can it be partitioned into finitely many ($n \ge 2$), since $[0,1]$
+is connected. Therefore there are exactly $\aleph_1$ nonempty fibres.
+
+$(2) \Rightarrow (3)$: Let $\pi : 2^\omega \to [0,1]$ be the standard
+continuous surjective binary expansion map
+$\pi(x) = \sum_{n=0}^\infty x(n) 2^{-n-1}$. Pulling back a partition
+$[0,1] = \bigsqcup_{\alpha < \omega_1} F_\alpha$ into nonempty closed sets
+yields a partition $2^\omega = \bigsqcup_{\alpha < \omega_1} \pi^{-1}(F_\alpha)$
+into $\aleph_1$ pairwise disjoint nonempty closed sets.
+
+$(3) \Rightarrow (2)$: This direction requires care at the dyadic rationals,
+which have two binary expansions. Suppose
+$2^\omega = \bigsqcup_{\alpha < \omega_1} F_\alpha$ is a partition into
+nonempty closed sets. First note that from this partition we obtain a
+partition of Baire space $\omega^\omega$ into at most $\aleph_1$ compact sets
+(explicitly, as in the proof of \cref{prop:partition-implies-d}, removing the
+union of all basic clopen sets meeting only countably many pieces leaves a
+nonempty crowded closed subspace $F \subseteq 2^\omega$, and removing
+countably many pieces covering a countable dense subset of $F$ leaves a
+nonempty Polish space with no nonempty relatively compact open subset, which
+contains a closed copy of $\omega^\omega$; intersecting the pieces $F_\alpha$
+with this closed copy yields a partition
+$\omega^\omega = \bigsqcup_{\beta < \omega_1} K_\beta$ into nonempty compact
+sets, each $K_\beta$ being compact in $2^\omega$ and closed in $\omega^\omega$,
+hence compact in $\omega^\omega$.
+
+Now enumerate the countable set of all eventually constant binary sequences
+as $\{d_n : n < \omega\} \subseteq 2^\omega$. For each $x \in 2^\omega
+\setminus \{d_n : n < \omega\}$, define $g_x \in \omega^\omega$ by letting
+$g_x(n)$ be the \emph{least} index $k < \omega$ such that $x(k) \neq d_n(k)$.
+The relation
+\[
+  R = \bigl\{(x, f) \in 2^\omega \times \omega^\omega : \forall n, k < \omega,\;
+  \bigl(x(k) \neq d_n(k) \Rightarrow f(n) \le k\bigr) \land
+  \bigl(f(n) = k \Rightarrow x(k) \neq d_n(k)\bigr)\bigr\}
+\]
+is closed in $2^\omega \times \omega^\omega$, because each condition involves
+only finitely many coordinates. For each compact piece $K_\beta$, the preimage
+$E_\beta = \{x \in 2^\omega : \exists f \in K_\beta,\; (x, f) \in R\}$ is the
+projection of the closed set $R \cap (2^\omega \times K_\beta)$ along the
+compact factor $K_\beta$, and is therefore closed in $2^\omega$. Moreover,
+no $d_n$ belongs to any $E_\beta$, and the sets $E_\beta$ are pairwise
+disjoint because $g_x$ is uniquely determined by $x$.
+
+Form the partition $\mathcal{S}$ of $2^\omega$ consisting of all nonempty
+$E_\beta$ together with the singletons $\{d_n\}$ ($n < \omega$). Then
+$|\mathcal{S}| \le \aleph_1$, and every two distinct binary sequences with
+the same image under $\pi$ are eventually constant (dyadic rationals) and
+therefore appear as \emph{singleton} pieces. Hence the images $\pi(S)$ for
+$S \in \mathcal{S}$ are closed, nonempty, and pairwise disjoint or equal in
+$[0,1]$. (Indeed, if $x \in S$ and $y \in T$ with $\pi(x) = \pi(y)$ and
+$x \neq y$, then $x$ and $y$ are both eventually constant, so $S = \{x\}$ and
+$T = \{y\}$, whence $\pi(S) = \pi(T)$.) Discarding duplicate singletons
+gives a partition of $[0,1]$ into at most $\aleph_1$ pairwise disjoint
+nonempty closed sets. Since the singleton pieces cover the dense set of
+dyadic rationals, no piece of the partition has nonempty interior, so each
+piece is nowhere dense; by the Baire category theorem, there cannot be
+countably many pieces, so there are exactly $\aleph_1$.
+\end{proof}
