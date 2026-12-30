@@ -9879,6 +9879,7 @@ public import TopologyByExample.Spaces.LineBridges.Arms
 public import TopologyByExample.Spaces.LineBridges.Branch
 public import TopologyByExample.Spaces.LineBridges.EarringArcs
 public import TopologyByExample.Spaces.LineBridges.SmallLoops
+public import TopologyByExample.Spaces.LineBridges.EarringGroup
 public import TopologyByExample.Spaces.LineBridges.Hub
 public import TopologyByExample.Spaces.LineBridges.Remote
 public import TopologyByExample.Spaces.LineBridges.Tracks
