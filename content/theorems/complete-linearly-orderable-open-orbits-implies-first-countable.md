@@ -1,11 +1,11 @@
 ---
-name: Open orbits in a complete linear order
+name: Completely linearly orderable spaces with open orbits are first countable
 kind: implication
-hypotheses: [complete-linearly-orderable, open-orbits]
+hypotheses: [open-orbits, complete-linearly-orderable]
 conclusion: first-countable
 status: lean
 lean: TopologyByExample.OpenOrbitsSpace.first_of_completeOrder
-lean_proof: '@TopologyByExample.OpenOrbitsSpace.first_of_completeOrder X t h2 h1'
+lean_proof: '@TopologyByExample.OpenOrbitsSpace.first_of_completeOrder X t h1 h2'
 ---
 ## Statement
 

@@ -1,5 +1,5 @@
 ---
-name: Local countability obstructs resolvability in weakly Volterra spaces
+name: 'Locally countable weakly Volterra $T_1$ spaces are irresolvable'
 kind: implication
 hypotheses: [locally-countable, t1, weakly-volterra]
 conclusion: ~resolvable

@@ -24,6 +24,7 @@ open Set Function
 
 namespace TopologyByExample.WeakComb
 
+/-- The spine coordinate, folded upwards along a tooth attached at `a`. -/
 private def onSpine (a : ℝ) : WeakComb → ℝ
   | spine x => x
   | branch n t _ => if mark n = a then a + |t| else mark n
@@ -43,6 +44,7 @@ private theorem onSpine_continuous (a : ℝ) : Continuous (onSpine a) := by
   · simp only [ite_eq_right h]
     exact continuous_const
 
+/-- The signed coordinate on the tooth `n`, extended by zero. -/
 private def onTooth (n : ℕ) : WeakComb → ℝ
   | spine _ => 0
   | branch m t _ => if m = n then t else 0

@@ -1,5 +1,5 @@
 ---
-name: 'The weight of a $W$-space'
+name: 'A $W$-space has weight at most $\max\{\aleph_0,|X|\}$'
 kind: general
 concerns:
   properties: [w-space, weight-at-most-c, cardinality-at-most-c]
@@ -8,6 +8,8 @@ lean: TopologyByExample.WSpace.weight_le_card
 ---
 ## Statement
 
+For a space $X$ let the weight $w(X)$ be the least infinite cardinal
+$\kappa$ such that $X$ has a base with at most $\kappa$ members.
 For every [$W$-space](../properties/w-space.md) $X$,
 $$
 w(X)\le\max\{\aleph_0,|X|\}.

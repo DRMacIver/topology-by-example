@@ -25,6 +25,7 @@ open scoped unitInterval
 
 namespace TopologyByExample.SatW2CocountableHedgehog
 
+/-- Multiply the height on each spine by the time parameter. -/
 private def expand : I × Hedgehog → Hedgehog
   | (_, .center) => .center
   | (t, .spine i r) => radialPath i r t

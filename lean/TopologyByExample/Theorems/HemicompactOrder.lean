@@ -34,6 +34,7 @@ section Order
 
 variable [LinearOrder X]
 
+/-- Every point has a neighbourhood base of convex sets. -/
 private def ConvexBase (X : Type*) [TopologicalSpace X] [LinearOrder X] : Prop :=
   ∀ x : X, ∀ U ∈ 𝓝 x, ∃ V ∈ 𝓝 x, OrdConnected V ∧ V ⊆ U
 

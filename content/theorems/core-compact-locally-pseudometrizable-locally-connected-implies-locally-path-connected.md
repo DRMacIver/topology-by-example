@@ -1,5 +1,5 @@
 ---
-name: Local path connectedness in core-compact locally pseudometrizable spaces
+name: Core-compact, locally pseudometrizable, locally connected spaces are locally path connected
 kind: implication
 hypotheses: [core-compact, locally-pseudometrizable, locally-connected]
 conclusion: locally-path-connected
@@ -27,7 +27,7 @@ extends to a cover of $U$ by adjoining $U\setminus C$.
 All these sets are open in the ambient space, so finitely many
 cover $V$. Discarding $U\setminus C$ leaves a finite cover of $C$.
 
-Thus $U$ is weakly locally compact. It is also locally connected,
+Thus $U$ is [weakly locally compact](../properties/weakly-locally-compact.md). It is also locally connected,
 being open, so it is
 [locally path connected](pseudometrizable-weakly-locally-compact-locally-connected-implies-locally-path-connected.md).
 Its path components are open, and

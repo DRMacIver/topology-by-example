@@ -14,7 +14,8 @@ forms:
 
 The points are finite words in the alphabet $\mathcal P(\mathbb N)$,
 including the empty word. The children of a word $s$ are the words
-$as$ obtained by prepending a letter $a$.
+$as$ obtained by prepending a letter $a$. The *subtree* at $s$ consists
+of all words ending in $s$, including $s$ itself.
 
 A set is open if it includes all but countably many children of each
 of its members. This condition is preserved by arbitrary unions and

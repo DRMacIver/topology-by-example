@@ -1,5 +1,5 @@
 ---
-name: A dense open set on which all traces are $G_\delta$
+name: 'Locally countable $T_1$ spaces have a dense open set with all traces $G_\delta$'
 kind: general
 concerns:
   properties: [locally-countable, t1, every-subset-gdelta]

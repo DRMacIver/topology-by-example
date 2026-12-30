@@ -136,7 +136,7 @@
            cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences,
            second-category-strongly-connected, almost-disjoint-sequence-limits, labelled-cylinders,
            summable-filter-tree,
-           product-filter-tree, almost-disjoint-filter-tree, euclidean-union-small-closed-sets,
+           product-filter-tree, almost-disjoint-filter-tree, cocountable-branch-tree, euclidean-union-small-closed-sets,
            sigma-product-levels, cofinite-rows-omega-one, luzin-midpoint-section]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
@@ -162,7 +162,8 @@
            nyikos-bella-ch-radial-connected, ch-compact-s-space, ch-sequential-scattered-s,
            luzin-compact-s-space, luzin-comb-compact, connected-ostaszewski-compactum,
            todorcevic-strong-s-cone, todorcevic-strong-s-prod-seq, lexicographic-cube-kappa,
-           connected-lexicographic-cube-kappa, lexicographic-interval-cantor,
+           connected-lexicographic-cube-kappa, split-lexicographic-continuum,
+           lexicographic-interval-cantor,
            lexicographic-dowker-cone, long-lexicographic-product, long-lexicographic-ray,
            closed-long-ray-c-plus, split-interval-pseudo-arc]
 - id: efimov-and-fedorchuk

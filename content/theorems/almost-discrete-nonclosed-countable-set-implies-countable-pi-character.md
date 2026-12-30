@@ -1,5 +1,5 @@
 ---
-name: 'A countable local $\pi$-base from a nonclosed countable set'
+name: 'Almost discrete spaces with a nonclosed countable set have countable $\pi$-character'
 kind: implication
 hypotheses: [almost-discrete, ~countable-sets-closed]
 conclusion: countable-pi-character

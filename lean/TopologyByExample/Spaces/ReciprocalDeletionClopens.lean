@@ -35,6 +35,7 @@ theorem linearlyOrderable :
   obtain ⟨x, hx, h⟩ := ((countable_range puncture).dense_compl ℝ).exists_between hab
   exact ⟨⟨x, hx⟩, h⟩
 
+/-- The indices of the deleted points above `x`. -/
 private def cuts (x : Space) : Set ℕ := {n | x.val < puncture n}
 
 private theorem avoids {x y : Space} (he : cuts x = cuts y) (n : ℕ)

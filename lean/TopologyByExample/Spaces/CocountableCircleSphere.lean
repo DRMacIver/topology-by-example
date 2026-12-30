@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Operators.GlobalCocountable
 public import TopologyByExample.Spaces.CWManifoldLandmarks
+public import TopologyByExample.Theorems.CoarseningLift
 import TopologyByExample.Theorems.CountableDeletionTransfer
 import TopologyByExample.Theorems.SparseTwin031
 

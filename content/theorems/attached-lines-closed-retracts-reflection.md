@@ -17,7 +17,7 @@ then $X$ has closed retracts.
 ## Proof
 
 Let $i\colon X\to L(X)$ be the [zero section](attached-lines-zero-section.md)
-and $p\colon L(X)\to X$ the projection. For a retraction $r\colon X\to X$
+and $p\colon L(X)\to X$ the continuous projection $p(x,t)=x$. For a retraction $r\colon X\to X$
 onto $A$, the composite $i\circ r\circ p$ maps into $i(A)$ and fixes
 every point there. Hence $i(A)$ is closed in $L(X)$, and its inverse
 image $A$ under $i$ is closed in $X$. $\blacksquare$

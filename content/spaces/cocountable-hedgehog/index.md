@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.SatW2CocountableHedgehog.nonempty}
 lean:
   type: TopologyByExample.SatW2CocountableHedgehog.Hedgehog
-  module: TopologyByExample.Spaces.CocountableHedgehog
+  module: TopologyByExample.Spaces.CocountableHedgehogContraction
 forms:
   subject: the cocountable hedgehog
 ---

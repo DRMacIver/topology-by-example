@@ -45,8 +45,10 @@ theorem completelyOrderable :
 theorem compactSpace : CompactSpace Space :=
   compactSpace_of_completeLinearOrder
 
+/-- The lower copy of a point. -/
 private def lower (x : Base) : Space := toLex (x, false)
 
+/-- The upper copy of a point. -/
 private def upper (x : Base) : Space := toLex (x, true)
 
 private theorem pair_lt (x : Base) : lower x < upper x :=

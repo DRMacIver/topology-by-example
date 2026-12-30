@@ -8,9 +8,10 @@ lean: TopologyByExample.finite_characters_of_fg_firstHomology
 ---
 ## Statement
 
-Let $H_1(X;\mathbb Z)$ be finitely generated. For every $x\in X$
-and every finite abelian group $A$, there are only finitely many
-homomorphisms $\pi_1(X,x)\to A$.
+Let $X$ be a space whose first integral singular homology group
+$H_1(X;\mathbb Z)$ is finitely generated. For every $x\in X$ and every
+finite abelian group $A$, there are only finitely many homomorphisms
+from the fundamental group $\pi_1(X,x)$ to $A$.
 
 ## Proof
 

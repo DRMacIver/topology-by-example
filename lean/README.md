@@ -189,6 +189,10 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   `LayeredSheets` and `LayeredSheetMaps` study discrete covers and images.
 * `Theorems/WedgeDiagonals`, `WedgeSmallDiagonal`, `WedgeNetworks` and
   `WedgePathComponents` apply to `Spaces/WedgeRoyLattice`.
+  `WedgeFiniteFundamentalGroup` lifts loops in a wedge of copies to the
+  space of labels. `FiniteHomologyCharacters` bounds the number of
+  characters of a fundamental group by finite generation of first homology
+  and applies this to `Spaces/ThreeColourGraph`.
   `Operators/DenseAttachmentIsolated` and `DenseAttachmentRetracts` supply
   examples in `Spaces/DenseAttachmentExamples`. See also
   `Spaces/SplitCocountableRows`.
@@ -932,6 +936,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Spaces/CocountableRows`, `FortissimoRows` and `FiniteCosingletonScott`
   contrast the Volterra properties with countability conditions.
   `Theorems/VolterraPairCriteria` relates resolvability to category.
+  `Theorems/CountableVolterraTraces` shows that locally countable weakly
+  Volterra T₁ spaces are irresolvable. `Spaces/IrresolvableRationalsVolterra`
+  and `Spaces/CocountableBranchTree`, a resolvable P-space, are examples.
   `LocalPiBaseCriteria` and `StrongZeroDimensionalRetracts` treat local
   π-bases and extensions along retractions.
 * `Theorems/IsolatedComplement*` gives covering and separation results
@@ -2207,20 +2214,27 @@ The [ranked triples](../notes/triple-priorities/investigation.md) also use
 `Theorems/CofiniteContractible.lean`, `Operators/SumCompactCovers.lean` and
 the space modules `CountableFenceFan`, `MADRationalCylinder`, `CocountableHedgehog`,
 `OddSupportBingH`, `RealUpperFaces` and `SierpinskiPowerGeneric`.
+`Spaces/CocountableHedgehogContraction.lean` contracts the cocountable hedgehog and gives it an H-space structure.
 `Operators/ClosedExtensionK.lean` transfers the k-Lindelöf property across a closed
 extension. `Theorems/LocalCompactStars.lean` gives strong paracompactness from local
 relative compactness and para-Lindelöfness.
+`Theorems/LocallyLindelofGroups.lean` proves that locally Lindelöf topological groups are strongly paracompact.
 `Theorems/AttachedLinesCovers.lean` shows that attaching a line at each point
 preserves and reflects meta-Lindelöfness.
+`Theorems/AttachedLineRetracts.lean` shows that closedness of all retracts passes back to the original space.
 `Theorems/KThreeSequential.lean` and `Theorems/KThreeTight.lean` test closures on
 compact Hausdorff subsets. `Theorems/KThreeSobriety.lean` proves that Noetherian
 subspaces of k₃-spaces are finite and derives sobriety for hereditarily
 paracompact k₃-spaces and for k₃-spaces that are W-spaces.
+`Theorems/PointGameWeight.lean` bounds the weight of a W-space by its cardinality.
 `Spaces/CornerCube.lean` modifies the cube topology
 at one corner to separate local arc connectedness from arc connectedness.
 `Spaces/CocompactOrdinal.lean` separates the compact map and compact subspace
 tests in a space with unique sequential limits.
 `Theorems/CutPointDensity.lean` bounds the size of a cut-point space using a dense set.
+`Spaces/WeakCombCuts.lean` separates a comb of lines with the weak topology at each of its points.
+`Theorems/CocountableArcs.lean` finds a Cantor set in every arc and shows that the global cocountable
+coarsening preserves injective paths but contains no Cantor set.
 `Theorems/SymmetrizableSize.lean` bounds the cardinality of symmetrizable spaces of weight at most ℵ₁.
 `Spaces/TailFan.lean` describes a fan of weight greater than the continuum with a Gδ diagonal.
 `Theorems/TailFanSelection.lean` uses the criterion of `Theorems/CountableExceptions.lean` to
@@ -3860,6 +3874,9 @@ injective sequence converging to all of its terms. `Theorems/FeeblyCompactBaire`
 feebly compact quasi-regular spaces. `Theorems/UpperVietorisFiniteContractible` contains the
 transfers of anticompactness, local contractibility and the Baire property for `FiniteUpper`.
 `Theorems/CoreCompactKNetwork` derives countable bases from k-networks in core-compact spaces.
+`Theorems/CoreCompactConnectedCharts` and `DiscreteConnectedCharts` use connected open pseudometrizable
+neighbourhoods. They give local path connectedness in core-compact spaces and a partition topology in
+σ-discrete spaces.
 `Theorems/NetworkSubmetacompact` gives submetacompactness for countably paracompact spaces
 with σ-locally finite networks. `Spaces/QSetCentreNetwork` describes the k-network of the
 Q-set with a layer of centres and proves a countable metacompactness criterion using fibres.
@@ -5627,6 +5644,11 @@ points and pointed contractions of door spaces with a focal point.
 ω-bounded and has the homeomorphism fixed-point property.
 `Theorems/OrdinalFirstCountable` identifies the first uncountable ordinal as the
 only uncountable first countable ordinal space.
+`Theorems/HemicompactOrder` proves that hemicompact GO-spaces are locally compact, and
+`Theorems/OpenOrbitsOrder` that complete linear orders with open homeomorphism orbits are first
+countable. `Spaces/SplitLexicographicContinuum` doubles the points of a connected ordered space to
+separate density from weight at the continuum. `Spaces/AlternatingLineCompactCover` and
+`Spaces/ReciprocalDeletionClopens` treat two subspaces of the real line.
 `Theorems/OrdinalRank` shows that an ordinal space of finite Cantor–Bendixson rank
 is countable with finitely many homeomorphism orbits.
 `Theorems/OrdinalHomeomorphismGroup` proves that a noncompact ordinal space is
@@ -5644,6 +5666,7 @@ for metrizable spaces that are countable or have a dense set of isolated points,
 `Spaces/CountableMetrizableWitnesses`. `Theorems/DoorSymmetry` and `Spaces/DoorWitnesses` treat door spaces.
 `Theorems/AlmostDiscreteStructure` relates local properties, cozero sets and the compact-open topology of an almost discrete
 space to the neighbourhood filter of its nonisolated point, and `Spaces/SierpinskiLimits` has examples that are not `T₁`.
+`Theorems/AlmostDiscreteBases` obtains countable local bases and π-bases at the nonisolated point.
 `Spaces/MetricStar` and `Spaces/MetricStarCardinals` define metrizable almost discrete spaces of prescribed cardinality.
 `Theorems/OneDimensionalManifolds` shows that a manifold of covering dimension at most one is discrete
 or locally homeomorphic to the real line.

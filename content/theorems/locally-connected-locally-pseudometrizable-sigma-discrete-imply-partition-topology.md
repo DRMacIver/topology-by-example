@@ -1,5 +1,5 @@
 ---
-name: A partition topology from connected neighbourhoods and a discrete cover
+name: σ-discrete, locally connected, locally pseudometrizable spaces have a partition topology
 kind: implication
 hypotheses: [sigma-discrete, locally-connected, locally-pseudometrizable]
 conclusion: partition-topology

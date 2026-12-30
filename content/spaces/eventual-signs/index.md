@@ -5,7 +5,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: TopologyByExample.EventualSigns.nonempty}
 lean:
   type: TopologyByExample.EventualSigns.Space
-  module: TopologyByExample.Spaces.EventualSigns
+  module: TopologyByExample.Spaces.EventualSignsProfile
 forms:
   subject: the space of eventually constant signs on the even positions
 ---

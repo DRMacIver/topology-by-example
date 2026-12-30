@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.AlternatingLine.Space
-  module: TopologyByExample.Spaces.AlternatingLine
+  module: TopologyByExample.Spaces.AlternatingLineCompactCover
 references:
   - {source: pikul-2020-locally-ordered, locator: "Example 2.5, pp. 117–118", note: "A variant with different interval endpoints."}
 forms:
