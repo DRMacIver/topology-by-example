@@ -71,4 +71,9 @@ theorem meagre_of_countable_inter (h : ∀ N : Set ℝ, volume N = 0 → (S ∩ 
 theorem NullTuples.meagre_difference (hs : NullTuples S) : IsMeagre (S - S) :=
   meagre_of_countable_inter fun _ h ↦ hs.countable_difference h
 
+/-- The difference set meets null sets countably and is meagre. -/
+theorem NullTuples.difference_set (hs : NullTuples S) :
+    (∀ N : Set ℝ, volume N = 0 → ((S - S) ∩ N).Countable) ∧ IsMeagre (S - S) :=
+  ⟨fun _ h ↦ hs.countable_difference h, hs.meagre_difference⟩
+
 end TopologyByExample.BooleanSierpinski
