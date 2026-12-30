@@ -10,6 +10,8 @@ lean:
   module: TopologyByExample.Spaces.ChartDiagonal.Construction
 forms:
   subject: the twisted ray manifold
+references:
+  - {source: rudin-zenor-1976, locator: "pp. 129–134", note: "a perfectly normal nonmetrizable manifold under the continuum hypothesis"}
 ---
 ## Definition
 
@@ -46,7 +48,7 @@ The translations satisfy two further conditions.
   sufficiently late $i$ with $(a_i,1)\in\overline{c_X(D)}$ satisfy
   $R_{a_i}\times\mathbb R\subseteq\overline D$.
 
-Fix any such choices. The stated properties hold for every choice.
+Fix such choices.
 
 ## Description
 

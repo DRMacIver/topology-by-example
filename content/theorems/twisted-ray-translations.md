@@ -9,7 +9,9 @@ lean: TopologyByExample.ChartDiagonal.translations
 
 Fix an enumeration $(a_i)_{i<\omega_1}$ of the reals without
 repetition and let $S$ have the [strip charts](ray-surface-charts.md)
-$(x,z_i)$ on $U_i$ and collapse map $c$ constructed from this plan.
+$(x,z_i)$ on $U_i$ and collapse map $c$ constructed there from this
+enumeration and a listing of the nonempty countable subsets of $S$ in
+$\omega_1$ steps.
 The enumeration already gives [the continuum hypothesis](../axioms/ch.md).
 Write $R_a=\{a\}\times[0,\infty)$.
 

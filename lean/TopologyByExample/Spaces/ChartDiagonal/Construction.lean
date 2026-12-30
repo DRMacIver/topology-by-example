@@ -32,13 +32,14 @@ theorem surface (h : (𝔠 : Cardinal.{0}) = ℵ₁) (a : Stage ≃ ℝ) :
     ∃ e : Plan, e.rank = a.symm ∧
       letI := e.space
       Continuous collapse ∧ (∀ i, Continuous (e.row i).z ∧
-        (e.row i).domain = e.seen i ∧ Nonempty ((e.row i).domain ≃ₜ Strip)) ∧
+        (e.row i).domain = e.seen i ∧
+        IsEmbedding ((e.row i).coord ∘ (Subtype.val : (e.row i).domain → Point))) ∧
         ∀ D : Set Point, D.Countable → ∃ i, ∀ p ∉ (e.row i).domain,
           collapse p ∈ closure (collapse '' D) → p ∈ closure D := by
   let e : Plan := ⟨a.symm, (seed h).seq⟩
   let _ := e.space
   exact ⟨e, rfl, e.continuous_collapse rfl, fun i ↦
-    ⟨e.continuous_height rfl i, (e.entry i).domain, ⟨e.coordinates rfl i⟩⟩, e.late rfl⟩
+    ⟨e.continuous_height rfl i, (e.entry i).domain, e.coord_embedding rfl i⟩, e.late rfl⟩
 
 /-- For any such surface plan there are compatible translations
 satisfying both the local estimates and the lifted closure test. -/
