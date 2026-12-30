@@ -1084,6 +1084,13 @@ either countable and compact or cocountable. The contrast between countable
 π-weight and uncountable network weight is part of the calculation in
 `Spaces.OstaszewskiCardinals`.
 
+The compact fan over this space appears in `Spaces.OstaszewskiFanExample`,
+`Spaces.OstaszewskiFanProfile` and `Spaces.OstaszewskiFanConsequences`.
+Under diamond the fan is contractible, completely normal and sequentially
+compact, but fails sequentiality. The construction uses the compact fan
+results in `Theorems.OstaszewskiFan`. Under PFA the obstruction from
+`Theorems.OrdinalContractionLocal` precludes this combination.
+
 ### Universal hereditarily indecomposable continuum
 
 `Spaces.UniversalHI.Space` constructs a compact connected metric space by
