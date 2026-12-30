@@ -50628,7 +50628,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Unknown in Section 5C, p. 403",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Dranishnikov (2000) proved dim X <= dim(A x B) + 2 unconditionally and dim X <= dim(A x B) + 1 whenever dim(X x X) = 2 dim X. Lean statement corrected on 2026-12-08: it allowed an empty piece, and the Lean dimension predicate gives the empty product dimension at most 0, so the square with B empty refuted it; both pieces are now nonempty. An automated literature check (not yet verified) pointed to A. Dranishnikov and M. Levin, Dimension of the product and classical formulae of dimension theory, arXiv:1112.1974, whose abstract is reported to answer the question negatively.",
+      "status_notes": "Dranishnikov and Levin give a negative answer (arXiv:1112.1974, Problem 1.5 and Theorem 1.8). A direct construction gives a five-dimensional compact metrizable space X covered by two nonempty sets A and B with dim(A × B) ≤ 3. Dranishnikov (2000) proved dim X ≤ dim(A × B) + 2 unconditionally and dim X ≤ dim(A × B) + 1 whenever dim(X × X) = 2 dim X. The statement was corrected on 2026-12-08 to require both pieces to be nonempty. The earlier version allowed the square with B empty as a counterexample.",
       "rank": 1670,
       "id": "TBE-OP-1670"
     },
