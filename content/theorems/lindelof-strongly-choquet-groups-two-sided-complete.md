@@ -4,6 +4,10 @@ kind: general
 concerns: {properties: [admits-topological-group-structure, lindelof, strongly-choquet]}
 status: lean
 lean: TopologyByExample.ChoquetGroup.complete
+references:
+  - source: banakh-hryniv-2018-baire-category-groups
+    locator: Theorem 3
+    note: 'A topological group is Choquet if and only if its Raikov completion is Choquet and contains it as a $G_\delta$-dense subgroup. For Lindelöf T₀ groups this gives completeness.'
 ---
 ## Statement
 
@@ -23,7 +27,7 @@ the interiors of its replies.
 ### Countable families of scales
 
 Given countably many scales, enlarge them to a countable family
-$\mathcal A$ containing $G$ and closed under intersections and
+$\mathcal A$ containing $G$ and closed under finite intersections and
 $U\mapsto U'$. Impose two further requirements.
 
 * For every $U\in\mathcal A$ and $g\in G$, some $V\in\mathcal A$

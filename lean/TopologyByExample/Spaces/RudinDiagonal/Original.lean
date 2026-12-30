@@ -31,6 +31,15 @@ namespace Original
 open RudinManifold RudinManifold.Panel TopologicalSpace
 open scoped Cardinal
 
+/-- Rudin's original surface has the cardinality of the continuum. -/
+theorem cardinality : Cardinal.mk Space = 𝔠 := by
+  let e : Space ≃ Bool × D :=
+    ⟨fun z ↦ (z.below, z.pos), fun z ↦ ⟨z.1, z.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
+  have hI : Cardinal.mk I = 𝔠 := Cardinal.mk_Ioo_real zero_lt_one
+  rw [Cardinal.mk_congr e]
+  simp only [D, Cardinal.mk_prod, Cardinal.lift_id, hI, Cardinal.mk_bool,
+    Cardinal.continuum_mul_self, Cardinal.ofNat_mul_continuum]
+
 theorem small : SmallIntersections (incl true) :=
   fun hs ht hd ↦ lower_inter hs ht hd
 
@@ -66,7 +75,7 @@ private theorem inherited : Inherited (fun a ↦ (chart a).p) := by
   exact hx
 
 /-- A discrete subset of Rudin's manifold of size continuum. -/
-theorem discrete_subset : ∃ A : Set Space, IsDiscrete A ∧ 𝔠 ≤ Cardinal.mk A := by
+theorem discrete_subset : ∃ A : Set Space, IsDiscrete A ∧ Cardinal.mk A = 𝔠 := by
   refine large_discrete inherited (fun x ↦ incl true (x, mid))
     (fun _ _ h ↦ congrArg (fun z ↦ z.pos.1) h) fun a ↦ ?_
   exact ⟨_, (embedding_run (some a)).isOpen_range, ⟨_, run_anchor a mid⟩,

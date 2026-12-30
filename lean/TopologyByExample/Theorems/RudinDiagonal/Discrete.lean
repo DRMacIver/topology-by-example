@@ -85,10 +85,10 @@ private theorem isolated {C : I → Panel} (hc : Inherited C) :
 variable {X : Type} [TopologicalSpace X]
 
 /-- Any of the atlases with Rudin's dependency condition admits a
-discrete selection on continuum many lower fibres. -/
+discrete selection on exactly continuum many lower fibres. -/
 theorem large_discrete {C : I → Panel} (hc : Inherited C) (p : I → X) (hp : Injective p)
     (ho : ∀ a, ∃ U, IsOpen U ∧ p a ∈ U ∧ ∀ x, p x ∈ U → x ∈ supp (C a)) :
-    ∃ A : Set X, IsDiscrete A ∧ 𝔠 ≤ Cardinal.mk A := by
+    ∃ A : Set X, IsDiscrete A ∧ Cardinal.mk A = 𝔠 := by
   obtain ⟨f, hf, he⟩ := isolated hc
   refine ⟨range (p ∘ f), ?_, ?_⟩
   · rw [isDiscrete_iff_forall_mem_exists_isOpen]
@@ -99,18 +99,18 @@ theorem large_discrete {C : I → Panel} (hc : Inherited C) (p : I → X) (hp : 
     exact congrArg p (he t s (h _ hx))
   · rw [Cardinal.mk_range_eq _ (hp.comp hf), Cardinal.mk_Ioo_real zero_lt_one]
 
-theorem no_spread (h : ∃ A : Set X, IsDiscrete A ∧ 𝔠 ≤ Cardinal.mk A) :
+theorem no_spread (h : ∃ A : Set X, IsDiscrete A ∧ Cardinal.mk A = 𝔠) :
     ¬ CountableSpread X := by
   obtain ⟨A, hd, ha⟩ := h
   intro hs
   exact Cardinal.aleph0_lt_continuum.not_ge
-    (ha.trans (Cardinal.le_aleph0_iff_set_countable.mpr (hs.out A hd)))
+    (ha.ge.trans (Cardinal.le_aleph0_iff_set_countable.mpr (hs.out A hd)))
 
 theorem no_complete [SeparableSpace X]
-    (h : ∃ A : Set X, IsDiscrete A ∧ 𝔠 ≤ Cardinal.mk A) : ¬ CompletelyNormalSpace X := by
+    (h : ∃ A : Set X, IsDiscrete A ∧ Cardinal.mk A = 𝔠) : ¬ CompletelyNormalSpace X := by
   obtain ⟨A, hd, ha⟩ := h
   let : DiscreteTopology A := isDiscrete_iff_discreteTopology.mp hd
-  exact not_completelyNormalSpace_of_continuum_le_mk ha
+  exact not_completelyNormalSpace_of_continuum_le_mk ha.ge
 
 /-- A marked point in a parametrisation forces a lower fibre in that chart. -/
 theorem supports_mid {C : Panel} {x : I} (h : incl true (x, mid) ∈ range (run C)) :

@@ -6,7 +6,7 @@ order: 1
 ---
 ## Statement
 
-For every continuous map $f:M\to Y$ to a
+Let $M$ be [Rudin's manifold](../index.md) and $J=(0,1)$. For every continuous map $f:M\to Y$ to a
 [second countable](../../../properties/second-countable.md)
 [Urysohn](../../../properties/urysohn.md) space,
 $t\mapsto f(x,-t)$ is constant on $J$ for all but countably many $x\in J$.

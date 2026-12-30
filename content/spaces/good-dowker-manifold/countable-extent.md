@@ -3,6 +3,8 @@ value: true
 status: lean
 lean: TopologyByExample.ChartShrinking.manifold_extent
 lean_proof: by exact TopologyByExample.ChartShrinking.manifold_extent required_pos_club_2d_guessing_2d_star
+references:
+- {source: good-1996-dowker-manifolds, locator: "Claim 3.4, pp. 10–11", note: "the limit argument for origins"}
 ---
 ## Proof
 

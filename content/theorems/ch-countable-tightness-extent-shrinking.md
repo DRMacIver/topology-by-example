@@ -30,7 +30,7 @@ supplies the size assumption for first-countable Hausdorff spaces with
 compact neighbourhoods, open components and countable extent. This
 includes normal Hausdorff manifolds of countable extent, with or without
 boundary. First countability also gives countable tightness. Thus under
-CH the only additional requirement for shrinking in that setting is
-countable metacompactness. It is necessary since
+CH a normal space in that setting is shrinking if and only if it is
+countably metacompact. The condition is necessary since
 [shrinking implies countable paracompactness](shrinking-implies-countably-paracompact.md),
 which [implies countable metacompactness](countably-paracompact-implies-countably-metacompact.md).

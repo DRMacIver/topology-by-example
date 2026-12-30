@@ -15,8 +15,8 @@ $$
 Z=\{x\in X:\{U\in\mathcal U:x\in U\}\text{ is countable}\}.
 $$
 Then $Z$ is closed and $\mathcal U$ admits a
-[shrinking](../properties/shrinking.md) if and only if its restriction
-to $Z$ does.
+[shrinking](../properties/shrinking.md) if and only if the family
+$(U\cap Z)_{U\in\mathcal U}$, indexed by $\mathcal U$, does in $Z$.
 
 ## Proof
 

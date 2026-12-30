@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [countable-extent, t1]}
 status: lean
 lean: TopologyByExample.ChartShrinking.select_low
+references:
+- {source: aull-1973-aquaro, locator: "Theorem 1 and its proof, pp. 106–107"}
 ---
 ## Statement
 

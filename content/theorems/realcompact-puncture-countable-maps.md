@@ -30,6 +30,6 @@ a net of the maps tending to the identity. Continuity of $g$ on $Y$
 shows that $f$ takes the same value at these two points.
 
 Every coordinate of the real evaluation map on $Y$ consequently has
-a limit along $\mathcal F$. Its image is closed by realcompactness,
-so the filter converges in $Y$. But in $X$ the same filter converges
+a limit along $\mathcal F$. This map is a closed embedding by
+realcompactness, so the filter converges in $Y$. But in $X$ the same filter converges
 to $x$, contradicting Hausdorffness. $\blacksquare$

@@ -68,7 +68,8 @@ Repeat this construction at all countable ordinals. Start with a
 family closed under the scale operations. At stage $\alpha$ use the
 union of the starting family and all earlier families to obtain
 $S_\alpha$, $O_{\alpha n}$ and $W_\alpha$. Include $W_\alpha$ and
-close again to obtain $\mathcal A_\alpha$.
+close again to obtain $\mathcal A_\alpha$. The *label* at $\alpha$ of a
+point of $S_\alpha$ is the unique $n$ for which $O_{\alpha n}$ contains it.
 
 ### Prescribing the labels
 
@@ -85,7 +86,9 @@ kernel. The two plays give a limit at those scales. This limit agrees
 with each earlier point modulo its kernel, by testing convergence at
 half of each scale. At the initial stage start anywhere. Now use the
 choice of $y$ above to obtain the desired label while preserving
-every earlier agreement. The point $y_b$ meets all the requirements.
+every earlier agreement. For $\alpha<b$, the relation
+$y_b\sim_{\mathcal A_\alpha}y_\alpha$ and $W_\alpha\in\mathcal A_\alpha$ give
+$y_b\in y_\alpha W_\alpha$. Thus $y_b$ meets all the requirements.
 
 Finally each point has a neighbourhood and two distinct indices
 $\alpha,\beta$ such that any point of the neighbourhood in

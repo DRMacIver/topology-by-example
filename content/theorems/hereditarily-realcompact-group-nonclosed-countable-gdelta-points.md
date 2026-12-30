@@ -15,9 +15,10 @@ has [Gδ points](../properties/gdelta-points.md).
 
 ## Proof
 
-Let $B$ be countable and take $v\in\overline B\setminus B$.
+Let $B$ be a countable set that is not closed and take $v\in\overline B\setminus B$.
 The maps $R_z(y)=zv^{-1}y$ for $z\in B$ are continuous and move
 every point. The identity belongs to their pointwise closure by
-continuity of multiplication. Every punctured subspace is realcompact,
-so the [criterion for a single point](realcompact-puncture-countable-maps.md)
+continuity of multiplication. The space is itself realcompact, hence
+[Hausdorff](realcompact-implies-hausdorff.md), and every punctured
+subspace is realcompact, so the [criterion for a single point](realcompact-puncture-countable-maps.md)
 applies at every point. $\blacksquare$
