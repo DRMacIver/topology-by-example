@@ -76518,8 +76518,8 @@
       ],
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 8 (Gruenhage), Unknown in Section 2, p. 205",
-      "axioms_or_forcing_note": "ZFC (Vaughan proved a positive answer under SCH and for an unbounded class of cardinals in ZFC; full ZFC answer is open)",
-      "status_notes": "Open in ZFC; improves Lemin-Lemin's kappa^{aleph_0} weight bound to minimal weight kappa.",
+      "axioms_or_forcing_note": "GCH gives a positive answer. A negative answer is consistent relative to a supercompact cardinal.",
+      "status_notes": "The question asks for weight κ in place of Lemin and Lemin’s bound κ^ℵ₀. If K is at least the continuum and K^ℵ₀ exceeds its second successor, the required universal space fails to exist at that successor. The negative consistency proof uses a supercompact cardinal.",
       "rank": 2587,
       "id": "TBE-OP-2587"
     },
