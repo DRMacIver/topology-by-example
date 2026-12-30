@@ -7132,6 +7132,9 @@ public import TopologyByExample.Spaces.ChartDiagonal.Translation
 public import TopologyByExample.Spaces.ChartDiagonal.Fibres
 public import TopologyByExample.Spaces.ChartDiagonal.Paths
 public import TopologyByExample.Spaces.ChartDiagonal.Projective
+public import TopologyByExample.Spaces.ChartDiagonal.Dimension
+public import TopologyByExample.Spaces.ChartDiagonal.Images
+public import TopologyByExample.Spaces.ChartDiagonal.Pieces
 public import TopologyByExample.Spaces.TwistedFunctions
 public import TopologyByExample.Spaces.TwistedLongRay
 public import TopologyByExample.Spaces.TwoEndedQuadrant

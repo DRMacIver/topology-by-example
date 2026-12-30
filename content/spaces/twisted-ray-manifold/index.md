@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.ChartDiagonal.nontrivial, lean_proof: TopologyByExample.ChartDiagonal.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.ChartDiagonal.Space required_pos_ch
-  module: TopologyByExample.Spaces.ChartDiagonal.Projective
+  module: TopologyByExample.Spaces.ChartDiagonal.Dimension
 forms:
   subject: the twisted ray manifold
 ---
@@ -62,3 +62,5 @@ inside one chart. The manifold is therefore
 [weakly contractible](weakly-contractible.md).
 The [late ray fibres](results/late-fibres.md) prevent both a
 [contraction](contractible.md) and an [H-space multiplication](h-space.md).
+The [covering dimension is three](results/dimension.md) and four
+zero-dimensional subspaces are necessary and sufficient to cover it.
