@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11776
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11776.proved
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11776.consistent
+points: 30
+notes: >-
+  Under V = L a nonreflecting stationary set at each relevant successor cardinal
+  gives the full number of uniform ultrafilter extensions of any countably complete
+  uniform filter there. This gives positive consistency for the statement over all
+  infinite cardinals. The ZFC question remains open here.

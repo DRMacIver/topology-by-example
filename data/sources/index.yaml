@@ -4297,6 +4297,18 @@
   pages: 565–576
   url: https://dml.cz/handle/10338.dmlcz/118863
 
+- id: garcia-ferreira-tamariz-mascarua-1994-p-sequential
+  kind: reference
+  authors: [Salvador García-Ferreira, Angel Tamariz-Mascarúa]
+  title: p-sequential like properties in function spaces
+  year: 1994
+  journal: Commentationes Mathematicae Universitatis Carolinae
+  volume: 35
+  issue: 4
+  pages: 753–771
+  url: https://dml.cz/handle/10338.dmlcz/118717
+  notes: The definitions on pp. 753–757 and Lemma 2.11 and Theorem 2.12 on p. 765 were checked directly.
+
 - id: farhangi-katznelson-2026
   kind: reference
   authors: [Sohail Farhangi]

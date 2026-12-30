@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0709
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0709.disproved
+points: 180
+notes: >-
+  Inserting arcs over a countable dense orbit in the pseudo-arc gives an invertible chainable
+  metric continuum containing an arc. This excludes a homeomorphism to the hereditarily
+  indecomposable pseudo-arc. The construction uses the library's chain-matching argument and a
+  pointwise form of Bing's endpoint theorem.
