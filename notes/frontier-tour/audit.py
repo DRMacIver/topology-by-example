@@ -38,11 +38,11 @@ def entries():
 
 
 def audit(snapshot, questions):
-    """Verify minimality, independence of the exclusions and the recorded Lean conclusions."""
-    gaps = check(snapshot, [terms for _, terms, _, _ in questions])
-    exclusions = [terms for _, terms, section, _ in questions if section == "theorems"]
-    if exclusions:
-        check(snapshot, exclusions, independent_exclusions=True)
+    """Verify minimality, Boolean independence and the recorded Lean conclusions."""
+    # For each question require a model avoiding every other assignment,
+    # even the ones that we ultimately realised by examples.
+    gaps = check(snapshot, (q for _, q, _, _ in questions), independent_exclusions=True)
+    examples = set()
     c = load_content(study_manifests=False)
     if c.problems:
         raise ValueError(c.problems[:10])
@@ -58,6 +58,9 @@ def audit(snapshot, questions):
             if sorted(forbidden) != sorted(terms):
                 raise ValueError(f"{number}: {key} excludes {forbidden}, expected {terms}")
         else:
+            if key in examples:
+                raise ValueError(f"{number}: example {key} already counted")
+            examples.add(key)
             if key not in carriers or space_requirements(c, key):
                 raise ValueError(f"{key} is not an unconditional space")
             row = space_row(c, key)
