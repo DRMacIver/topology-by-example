@@ -4446,6 +4446,8 @@ public import TopologyByExample.Spaces.CWZeroExtension
 public import TopologyByExample.Spaces.CocountableCircleSphere
 public import TopologyByExample.Spaces.CofinitePointSphere
 public import TopologyByExample.Spaces.FoldedFan
+public import TopologyByExample.Spaces.FoldedFanContraction
+public import TopologyByExample.Spaces.FoldedFanGeometry
 public import TopologyByExample.Spaces.GateRigid.Equivalences
 public import TopologyByExample.Spaces.GateRigid.Section
 public import TopologyByExample.Spaces.GateSpace.ContractModel

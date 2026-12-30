@@ -13,6 +13,8 @@ public import TopologyByExample.Theorems.PlanarLipschitz.InvariantLogarithmic
 public import TopologyByExample.Theorems.PlanarLipschitz.LogError
 public import TopologyByExample.Theorems.PlanarLipschitz.MetricPlane
 public import TopologyByExample.Theorems.PlanarLipschitz.OrbitCriterion
+public import TopologyByExample.Theorems.PlanarLipschitz.Sections
+public import TopologyByExample.Theorems.PlanarLipschitz.SigmaLength
 public import TopologyByExample.Theorems.PlanarLipschitz.Singular
 public import TopologyByExample.Theorems.PlanarLipschitz.PowerError
 public import TopologyByExample.Theorems.PlanarLipschitz.Sparse
