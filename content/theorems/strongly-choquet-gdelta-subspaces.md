@@ -1,10 +1,12 @@
 ---
-name: 'Gδ subspaces of strongly Choquet spaces'
+name: '$G_\delta$ subspaces of strongly Choquet spaces'
 kind: general
 concerns:
-  properties: [strongly-choquet, gdelta-space]
+  properties: [strongly-choquet]
 status: lean
 lean: TopologyByExample.LuzinResolution.Choquet.subspace
+references:
+  - {source: kaplan-miller-simon-2013, locator: "Proposition 1.36", note: 'nonempty $G_\delta$ subspaces'}
 ---
 ## Statement
 

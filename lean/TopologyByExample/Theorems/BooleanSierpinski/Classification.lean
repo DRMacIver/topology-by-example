@@ -84,4 +84,14 @@ theorem exists_iff : ExistsSierpinskiSet ↔
   exact fun h ↦ not_countable (countable_univ_iff.mp
     ((h.preimage project_injective).mono fun _ _ ↦ mem_range_self _))
 
+/-- In the measure refinement the meagre sets are the null sets. They are closed,
+discrete and nowhere dense, and the space is Baire. -/
+theorem null_ideal {S : Set ℝ} (hf : volume S ≠ ∞) :
+    (∀ D : Set (Space S), (IsMeagre D ↔ volume (project '' D) = 0) ∧
+      (volume (project '' D) = 0 → IsClosed D ∧ IsDiscrete D ∧ IsNowhereDense D)) ∧
+      BaireSpace (Space S) ∧ CountableSetsClosed (Space S) ∧ NodecSpace (Space S) := by
+  refine ⟨fun D ↦ ⟨meagre_iff hf, fun hz ↦ ?_⟩, baire hf, countableSetsClosed S, nodec hf⟩
+  have h : IsClosed D ∧ IsDiscrete D := closed_discrete_of_null (.id (X := Space S)) hz
+  exact ⟨h.1, h.2, (nowhereDense_iff hf).mpr hz⟩
+
 end TopologyByExample.BooleanSierpinski

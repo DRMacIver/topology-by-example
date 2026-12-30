@@ -24,6 +24,7 @@ namespace TopologyByExample.MeasureInterval
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
+/-- An open set together with a record of the moves played so far. -/
 private abbrev Cell (X Y : Type*) := Set X × (ℕ → Y × Set Y)
 
 variable (e : Y → X) (V : (n : ℕ) → (Fin n → Y × Set Y) → Y × Set Y → Set Y)
@@ -180,5 +181,17 @@ theorem property_of_baire [StronglyChoquetSpace Y] (he : IsInducing e)
   filter_upwards [countable_iInter_mem.mpr
     (fun n ↦ residual_of_dense_open (ho n).1 (ho n).2)] with x hx
   exact ⟨fun h ↦ hs ⟨h, hx⟩, fun h ↦ subset_closure h⟩
+
+/-- A strongly Choquet subspace of a space with a Gδ diagonal has the property
+of Baire, and its closure adds only a meagre set. -/
+theorem baire_property_remainder [StronglyChoquetSpace Y] (he : IsInducing e)
+    (hg : IsGδ (diagonal X)) :
+    BaireMeasurableSet (range e) ∧ IsMeagre (closure (range e) \ range e) := by
+  refine ⟨property_of_baire he hg, ?_⟩
+  obtain ⟨E, ho, hs⟩ := dense_tests he hg
+  unfold IsMeagre
+  filter_upwards [countable_iInter_mem.mpr
+    (fun n ↦ residual_of_dense_open (ho n).1 (ho n).2)] with x hx
+  exact fun h ↦ h.2 (hs ⟨h.1, hx⟩)
 
 end TopologyByExample.MeasureInterval

@@ -50,8 +50,10 @@ open Set Topology Filter TopologicalSpace Cardinal
 
 namespace TopologyByExample
 
+universe u
+
 /-- Sets that are at least as large as the index set have distinct representatives. -/
-theorem exists_injective_choice {ι Z : Type} (S : ι → Set Z) (h : ∀ i, #ι ≤ #(S i)) :
+theorem exists_injective_choice {ι Z : Type u} (S : ι → Set Z) (h : ∀ i, #ι ≤ #(S i)) :
     ∃ f : ι → Z, Function.Injective f ∧ ∀ i, f i ∈ S i := by
   classical
   obtain ⟨r, hr, hord⟩ := exists_ord_eq ι

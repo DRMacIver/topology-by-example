@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [separable, nodec]
 status: lean
-lean: TopologyByExample.MeasureInterval.dense_iff
+lean: TopologyByExample.MeasureInterval.closure_outer_measure
 ---
 ## Statement
 

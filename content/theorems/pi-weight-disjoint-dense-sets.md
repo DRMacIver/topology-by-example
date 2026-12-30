@@ -12,8 +12,7 @@ Let $\kappa$ be infinite. Suppose that $X$ has a
 [$\pi$-base](../properties/countable-pi-weight.md)
 of size at most $\kappa$ and every nonempty open set has at least
 $\kappa$ points. Then $X$ has a family of pairwise disjoint dense
-sets indexed by $\kappa$. In particular $X$ is
-[$\omega$-resolvable](../properties/omega-resolvable.md).
+sets indexed by $\kappa$.
 
 ## Proof
 
@@ -25,3 +24,6 @@ have been used, even if $\kappa$ is singular. For each $i$ let
 $D_i=\{x_{i,B}:B\in\mathcal B\}$. These sets are pairwise disjoint
 and meet every member of the $\pi$-base, hence are dense.
 If $X$ is empty the family indexed by $\kappa$ consists of empty sets. $\blacksquare$
+
+In particular $X$ is [$\omega$-resolvable](../properties/omega-resolvable.md).
+This extends the [corresponding result for a base](large-open-sets-omega-resolvable.md).

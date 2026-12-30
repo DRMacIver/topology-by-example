@@ -1,5 +1,5 @@
 ---
-name: 'Strongly Choquet Gδ spaces are completely Baire'
+name: 'Strongly Choquet $G_\delta$ spaces are completely Baire'
 kind: implication
 hypotheses: [gdelta-space, strongly-choquet]
 conclusion: completely-baire

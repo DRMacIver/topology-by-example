@@ -4,7 +4,9 @@ kind: general
 concerns:
   properties: [zero-dimensional, extremally-disconnected, countably-many-regular-open-sets, weight-at-most-c]
 status: lean
-lean: TopologyByExample.MeasureInterval.trace_subset_iff
+lean: TopologyByExample.MeasureInterval.clopen_algebra
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 2.8, p. 276", note: "the regular open algebra of the density topology is the measure algebra"}
 ---
 ## Statement
 
@@ -25,8 +27,7 @@ and [weight at most $\mathfrak c$](../properties/weight-at-most-c.md).
 
 Write a clopen set as a union of basic open sets. It equals its
 closure, so the [countable union formula](measure-traces-closures.md)
-represents it by a single Borel test. Lebesgue measurable tests can
-be replaced by Borel ones since their difference is null.
+represents it as the trace of a single Borel set.
 
 *From null difference to inclusion.* The trace operation preserves
 complements and finite intersections, and $P^*=X$. Thus the trace
@@ -35,9 +36,9 @@ of $(P\cap U)\setminus V$ is $U^*\setminus V^*$. No point
 
 *From inclusion to null difference.* If $(P\cap U)\setminus V$ had
 positive measure, its trace would be nonempty by the
-[positive test criterion](measure-traces-closures.md).
+[positive measure criterion for traces](measure-traces-closures.md).
 This would contradict $U^*\subseteq V^*$.
 
-There are only $\mathfrak c$ Borel tests. Every regular open set is
+There are only $\mathfrak c$ Borel subsets of the line. Every regular open set is
 clopen since $X$ is extremally disconnected, and the clopen sets
 form a base. $\blacksquare$

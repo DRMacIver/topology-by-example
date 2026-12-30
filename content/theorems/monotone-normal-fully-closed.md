@@ -17,8 +17,11 @@ subsets of $X$. If $X^3$ satisfies the
 [countable chain condition](../properties/countable-chain-condition.md),
 only countably many fibres contain three or more points.
 
-In particular this applies to fully closed maps with separable
-monotonically normal domain.
+In particular this applies to every
+[fully closed map](oca-fully-closed-three-point-fibres.md) from a
+[separable](../properties/separable.md) monotonically normal space to
+a $T_1$ space, since the cube of a separable space is separable and
+so satisfies the countable chain condition.
 
 ## Proof
 

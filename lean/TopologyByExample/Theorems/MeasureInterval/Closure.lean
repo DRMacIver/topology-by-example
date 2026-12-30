@@ -102,4 +102,11 @@ theorem dense_iff (hf : volume S ≠ ∞) :
     exact (ENNReal.eq_sub_of_add_eq hf ((add_comm _ _).trans h)).trans (tsub_self _)
   exact fun x ↦ hull_subset_closure hf D (trace_mono_ae hz (mem_hull x))
 
+/-- The closure formula, preservation of outer measure and the density criterion. -/
+theorem closure_outer_measure (hf : volume S ≠ ∞) :
+    closure D = D ∪ (model S).trace (hull (project '' D)) ∧
+    volume (project '' closure D) = volume (project '' D) ∧
+    (Dense D ↔ volume (project '' D) = volume S) :=
+  ⟨closure_eq D hf, measure_closure D hf, dense_iff D hf⟩
+
 end TopologyByExample.MeasureInterval
