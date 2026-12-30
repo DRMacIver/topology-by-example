@@ -67,6 +67,7 @@ theorem key_injective (s : List (L ⊕ R)) : Injective (key s) := by
 /-- Read words in extension order, reversing the storage convention. -/
 def read (x : Word L R) : LotOrder.X (key (L := L) (R := R)) := List.reverse x
 
+/-- The lexicographic order for the common ordering key. -/
 local instance : LinearOrder (LotOrder.X (key (L := L) (R := R))) :=
   LotOrder.order key key_injective
 
