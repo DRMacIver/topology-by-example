@@ -4338,6 +4338,7 @@ public import TopologyByExample.Spaces.Orientations
 public import TopologyByExample.Spaces.OstaszewskiNotLocallyConnected
 public import TopologyByExample.Spaces.OstaszewskiBridges.Example
 public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleCover
+public import TopologyByExample.Spaces.OstaszewskiBridges.ExampleGroups
 public import TopologyByExample.Spaces.PLots
 public import TopologyByExample.Spaces.ParticularPointLayers
 public import TopologyByExample.Spaces.PixleyRoyDevelopment
