@@ -100,6 +100,9 @@ For a different use of the [21-coordinate construction](../deferred-proofs/core-
 see [local generic points](local-attachments.md). The note gives the
 homeomorphism group of the two-site construction under a sharp recognition
 condition and bounds how many profiles arbitrary attachments can add.
+The [finite sum calculation](generic-sums.md) allows arbitrary mixtures
+of these grids and $T_0$ spaces with generic points, using all 273
+properties on each sum.
 
 ## Reproduce the certificates
 
