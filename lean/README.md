@@ -1074,6 +1074,10 @@ set with no intermediate σ-compact set.
   identifies the exceptional circles, and `SphereProperties`,
   `SphereSubsets` and `SphereCardinals` give the topology and exact
   cardinal invariants.
+* `Theorems/LuzinResolution` resolves points on the axis of a triangular
+  prism into intervals. `Spaces/LuzinResolution/InfiniteRank` chooses the
+  sites from a Luzin set, and `Spaces/LuzinResolution/Example` collects the
+  properties of the resulting space.
 
 ### Ostaszewski’s perfectly normal space
 

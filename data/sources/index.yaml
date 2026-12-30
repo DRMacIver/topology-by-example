@@ -4637,3 +4637,12 @@
   volume: 39
   pages: 113–130
   url: https://topology.nipissingu.ca/tp/reprints/v39/tp39008.pdf
+
+- id: lin-lin-2013-weak-m1
+  kind: reference
+  authors: [Fucai Lin, Shou Lin]
+  title: Some weak versions of the M₁-spaces
+  year: 2013
+  publisher: arXiv
+  url: https://arxiv.org/abs/1302.4200
+  notes: Page numbers are those of arXiv version 1.

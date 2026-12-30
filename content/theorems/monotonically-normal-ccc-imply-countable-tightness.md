@@ -5,6 +5,8 @@ hypotheses: [monotonically-normal, countable-chain-condition]
 conclusion: countable-tightness
 status: lean
 lean: TopologyByExample.MonotoneContraction.countablyTight
+references:
+  - {source: lin-lin-2013-weak-m1, locator: "Corollary 5.2, p. 7", note: "tightness is at most cellularity in monotonically normal spaces, credited to Gartside (1997)"}
 ---
 ## Statement
 

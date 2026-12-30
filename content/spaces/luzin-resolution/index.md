@@ -14,6 +14,9 @@ lean:
   module: TopologyByExample.Spaces.LuzinResolution.Example
 forms:
   subject: the Luzin resolution of a prism
+references:
+  - {source: encyclopedia-general-topology, locator: "Article b-11, p. 72", note: "Filippov’s related construction replacing points of a Luzin set with circles"}
+  - {source: kunen-2008-locally-connected-hl, locator: "Section 2, pp. 2–3", note: "Filippov’s construction, and when the resulting space is hereditarily separable and hereditarily Lindelöf"}
 ---
 ## Definition
 
@@ -38,7 +41,7 @@ each $(x,0,0)$ for $x\in E$ by an interval. Elsewhere the equations
 determine every coordinate.
 
 Specify the choice of $E$ further as follows. Let $L$ consist of
-points with no second countable neighbourhood. Require the points
+the points of the resulting space with no second countable neighbourhood. Require the points
 forming singleton components of $L$ to give a copy of the
 [countable ordinal interval of infinite rank](../countable-infinite-rank-ordinal/index.md).
 Such a [choice is possible](../../theorems/luzin-resolution-orbits.md)
@@ -46,19 +49,19 @@ and gives [infinitely many orbits](finitely-many-orbits.md).
 
 ## Description
 
-This [compact](compact.md) Hausdorff continuum is
+This [compact](compact.md) [Hausdorff](t2.md) space is
 [hereditarily separable](hereditarily-separable.md) and
 [perfectly normal](perfectly-normal.md). It has a
 [basis of weakly contractible open sets](../../theorems/resolved-prism-weak-neighbourhoods.md)
 but is [not locally second countable](locally-second-countable.md).
 
-The distinction between contracting spheres and contracting
-neighbourhoods is particularly sharp here. A map from any
+A continuous map to this space from any
 [pseudocompact space](../../properties/pseudocompact.md)
 is [nullhomotopic exactly when its image is metrizable](../../theorems/resolved-prism-nullhomotopy.md).
-On most of the inserted intervals even a
-[homotopy starting at the identity](../../theorems/resolved-prism-fixed-points-of-homotopies.md)
-must leave every point fixed. The space is
+[All but countably many](../../theorems/resolved-prism-condensation.md)
+of the inserted intervals consist of points left fixed by every
+[homotopy starting at the identity](../../theorems/resolved-prism-fixed-points-of-homotopies.md).
+The space is
 [weakly contractible](weakly-contractible.md) and fails
 [semilocal contractibility](semilocally-contractible.md).
 

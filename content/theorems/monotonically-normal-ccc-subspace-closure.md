@@ -14,7 +14,7 @@ then each $x\in\overline A$ belongs to the closure of some countable $B\subseteq
 ## Proof
 
 Suppose $x\notin A$, since otherwise one can take $B=\{x\}$.
-Write $m$ for the monotone normality operator and $V=X\setminus\{x\}$.
+Write $m(y,U)$ for the open neighbourhoods given by monotone normality, and put $V=X\setminus\{x\}$.
 The sets $W_a=A\cap m(a,V)$ for $a\in A$ form an open cover of $A$.
 Take a maximal disjoint family of nonempty open subsets of $A$,
 each contained in some $W_a$. This family is countable and its union
