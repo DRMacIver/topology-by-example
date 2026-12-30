@@ -54,7 +54,7 @@ def query : Stage ↪ Set ℝ :=
     rw [Stage, ClopenRefinement.mk_index, mk_set, mk_real]
     exact power_le_power_left two_ne_zero seed_small))
 
-/-- A code carried by a unique marker of highest rank. -/
+/-- From some marker on, every marker of the same or higher rank carries the code `c`. -/
 def Last (x : Seed) (c : Code) :=
   ∃ i, (i,c) ∈ x.val ∧ ∀ y ∈ x.val, y.1 < i ∨ y.2 = c
 
@@ -65,7 +65,7 @@ private theorem unique_last {x : Seed} {a b : Code} (ha : Last x a) (hb : Last x
   exact (hb _ hi).elim (fun h ↦ ((ha _ hj).resolve_left (not_lt_of_ge h.le)).symm) id
 
 open scoped Classical in
-/-- Read the code on the last marker when it is unambiguous. -/
+/-- Read the code carried by all markers from some rank on, if there is one. -/
 def decode (x : Seed) : Code :=
   if h : ∃ c, Last x c then h.choose else (0,⟨∅,countable_empty⟩,⟨∅,countable_empty⟩)
 

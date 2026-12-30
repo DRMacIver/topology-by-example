@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.ClopenOnNowhereDense.extend
 ---
 ## Statement
 
-Suppose $D$ is a $T_1$ P-space with a clopen neighbourhood of each
+Suppose $D$ is a $T_1$ [P-space](../properties/p-space.md) with a clopen neighbourhood of each
 nowhere dense set inside every prescribed open neighbourhood.
 Let $E\subseteq D$ be nowhere dense and let $Y$ be a nonempty
 set of size at most $\mathfrak c$. Every map $f:E\to Y$ extends

@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.baire
 ---
 ## Statement
 
-Let $D$ be a Baire P-space and $Y$ a second-countable Baire space.
+Let $D$ be a [Baire](../properties/baire.md) [P-space](../properties/p-space.md) and $Y$ a second-countable Baire space.
 Suppose $X\subseteq D\times Y$ is a graph on which every vertical
 value occurs over each nonempty open subset of $D$. Then $X$ is
 [Baire](../properties/baire.md).
