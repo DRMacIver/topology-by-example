@@ -46747,8 +46747,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2B.3 (?503), p. 328",
-      "axioms_or_forcing_note": "Follows from the Singular Cardinals Hypothesis (SCH) via Cater-Erdos-Galvin (1978); ZFC status without SCH remains open.",
-      "status_notes": "Open in ZFC without SCH.",
+      "axioms_or_forcing_note": "GCH gives the formula. Its failure is consistent relative to a supercompact cardinal.",
+      "status_notes": "In the negative model a strong limit cardinal κ admits fewer than κ^ℵ₀ binary functions realising all countable patterns. A dense pseudocompact subgroup of the compact Boolean cube then witnesses failure of the formula.",
       "rank": 1532,
       "id": "TBE-OP-1532"
     },

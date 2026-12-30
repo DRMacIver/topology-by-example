@@ -1,20 +1,37 @@
 problem_id: TBE-OP-1532
-resolution: literature_resolution
-side: consistent
-date: "2026-12-27"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudocompactDensity.op1532_of_gch
-forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
-notes: >-
-  The formula holds under the generalized continuum hypothesis. A compact group is a
-  continuous image of a Cantor cube, and the map depends on a set of coordinates which is
-  not larger than the weight; a family of functions which realises all countable patterns
-  gives a dense pseudocompact subgroup of the required size in ZFC. For the lower bound the
-  Baire category theorem shows that the size of a dense pseudocompact subgroup is not a
-  cardinal of countable cofinality equal to the logarithm of the weight. The failure of the
-  formula in a model of ZFC is not treated; it needs a failure of the singular cardinals
-  hypothesis.
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.PseudocompactDensity.op1532_of_gch
+    forcing_declaration: TopologyByExample.Cardinals.gchConsistentWithZFC
+    notes: >-
+      The formula holds under the generalized continuum hypothesis. A compact group is a
+      continuous image of a Cantor cube, and the map depends on a set of coordinates which is
+      not larger than the weight; a family of functions which realises all countable patterns
+      gives a dense pseudocompact subgroup of the required size in ZFC. For the lower bound the
+      Baire category theorem shows that the size of a dense pseudocompact subgroup is not a
+      cardinal of countable cofinality equal to the logarithm of the weight. The failure of the
+      formula in a model of ZFC is not treated; it needs a failure of the singular cardinals
+      hypothesis.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1532.disproved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1532.consistent
+    points: 30
+    notes: >-
+      Relative to a supercompact cardinal there is a strong limit κ with a family of fewer
+      than κ^ℵ₀ binary functions on κ realising every countable pattern. This yields a dense
+      pseudocompact subgroup of the compact Boolean cube smaller than the formula predicts.
+      Together with the earlier GCH proof this gives both consistency directions, with the
+      large cardinal hypothesis on the negative side.
