@@ -5129,9 +5129,11 @@ public import TopologyByExample.Spaces.BranchHedgehog.Local
 public import TopologyByExample.Spaces.BranchHedgehog.ArmCharts
 public import TopologyByExample.Spaces.BranchHedgehog.Choquet
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
+public import TopologyByExample.Spaces.BranchHedgehog.Character
+public import TopologyByExample.Spaces.BranchHedgehog.Space
+public import TopologyByExample.Spaces.BranchHedgehog.TipTails
 public import TopologyByExample.Spaces.BranchHedgehog.Powers
 public import TopologyByExample.Spaces.BranchHedgehog.Profile
-public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BranchHedgehog.Tips
 public import TopologyByExample.Spaces.BoundedPrefixes
 public import TopologyByExample.Spaces.BoxRealPower
