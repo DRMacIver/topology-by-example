@@ -1,5 +1,5 @@
 ---
-name: 'Retaining one dense row in a space with bridges'
+name: A subspace containing a dense tail of a row of bridges is strongly connected
 kind: general
 concerns:
   properties: [strongly-connected]

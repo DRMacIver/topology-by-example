@@ -71,12 +71,19 @@ theorem different (hp : IsEmbedding p) : P.enter (p 0) ≠ P.enter (p 1) := by
   rw [← hz]
   exact hf (mem_of_mem_nhds hv) hu (lt_of_le_of_ne (bot_le : (0 : I) ≤ u) hn.symm)
 
-/-- A bridge and its first mark do not lie at the ends of an embedded arc. -/
+/-- Some two points are not joined by an embedded arc. -/
 theorem not_arc_connected [Nonempty J] : ¬ ArcConnectedSpace P.Space := by
   intro h
   let b : J × ℕ := (Classical.arbitrary J, 0)
   obtain ⟨q, hq⟩ := h.exists_arc _ _ (P.rows.apart (P.rows.mark b) b)
   apply P.different hq
+  rw [q.source, q.target]
+  rfl
+
+/-- No embedded arc joins any bridge to its first mark. -/
+theorem no_arcs [Nonempty J] : ¬ ArcConnectedSpace P.Space ∧
+    ∀ (b : J × ℕ) (q : Path (P.rows.joint b) (P.rows.point b)), ¬ IsEmbedding q := by
+  refine ⟨P.not_arc_connected, fun b q hq ↦ P.different hq ?_⟩
   rw [q.source, q.target]
   rfl
 

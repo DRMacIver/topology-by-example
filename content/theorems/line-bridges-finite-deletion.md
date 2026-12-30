@@ -1,5 +1,5 @@
 ---
-name: 'Strong connectedness after finitely many deletions in a space with bridges'
+name: A space with a dense row of bridges stays strongly connected after finite deletions
 kind: general
 concerns:
   properties: [strongly-connected, has-cut-point]
@@ -8,8 +8,9 @@ lean: TopologyByExample.LineBridges.Rows.finite_deletion
 ---
 ## Statement
 
-In a [space with rows of bridges](line-bridges-constant.md)
-and at least one dense row, deleting any finite set leaves a
+In the [construction by rows of bridges](line-bridges-constant.md)
+suppose one row of marks $\{p_{in}:n\in\mathbb N\}$ is dense in $Y$.
+Deleting any finite set from the enlarged space leaves a
 [strongly connected](../properties/strongly-connected.md) subspace.
 
 ## Proof

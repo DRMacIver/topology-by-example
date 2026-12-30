@@ -6,14 +6,20 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LineBridges.Rational
+public import TopologyByExample.Theorems.LineBridges.Arc
+public import TopologyByExample.Theorems.LineBridges.Invariants
 public import TopologyByExample.Theorems.LineBridges.Order
+public import TopologyByExample.Theorems.LineBridges.Paths
+public import TopologyByExample.Theorems.LineBridges.Tail
+import Mathlib.Analysis.LocallyConvex.WithSeminorms
 
 /-!
-# Homeomorphism properties of the periodic example
+# Properties of the rigid and periodic examples
 
-The group is discrete in the compact-open topology. Translating
-by the basic period gives an element of infinite order without
-fixed points.
+The homeomorphism group of the periodic line is discrete in the
+compact-open topology. Translating by the basic period gives an
+element of infinite order without fixed points. Both lines have
+free fundamental groups of countably infinite rank.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.
 -/
@@ -40,6 +46,24 @@ theorem not_torsion : ¬ TorsionHomeomorphismGroup PeriodicLine :=
 
 theorem no_homeo_fixed : ¬ HomeomorphismFixedPointProperty PeriodicLine :=
   periodic.not_homeo_fixed period basic_positive.ne'
+
+/-- The homotopy and homology of the rigid line. -/
+theorem rigid_groups :
+    (∀ y : RigidLine, Nonempty (FundamentalGroup RigidLine y ≃* FreeGroup (ℕ × ℕ))) ∧
+      Nonempty (SingularHomology ℤ RigidLine 1 ≃ₗ[ℤ] ((ℕ × ℕ) →₀ ℤ)) ∧
+      (∀ (R : Type) [CommRing R] (n : ℕ),
+        Subsingleton (SingularHomology R RigidLine (n + 2))) ∧
+      AsphericalSpace RigidLine :=
+  natural.rows.countable_calculation.2
+
+/-- The homotopy and homology of the periodic line. -/
+theorem periodic_groups :
+    (∀ y : PeriodicLine, Nonempty (FundamentalGroup PeriodicLine y ≃* FreeGroup (ℚ × ℕ))) ∧
+      Nonempty (SingularHomology ℤ PeriodicLine 1 ≃ₗ[ℤ] ((ℚ × ℕ) →₀ ℤ)) ∧
+      (∀ (R : Type) [CommRing R] (n : ℕ),
+        Subsingleton (SingularHomology R PeriodicLine (n + 2))) ∧
+      AsphericalSpace PeriodicLine :=
+  periodic.rows.countable_calculation.2
 
 end Example
 

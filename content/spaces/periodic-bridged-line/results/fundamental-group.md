@@ -1,7 +1,7 @@
 ---
 name: Free fundamental group of rank $\aleph_0$
 status: lean
-lean: TopologyByExample.LineBridges.Rows.countable_calculation
+lean: TopologyByExample.LineBridges.Example.periodic_groups
 ---
 ## Statement
 

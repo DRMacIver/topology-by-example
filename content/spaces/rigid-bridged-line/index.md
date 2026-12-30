@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LineBridges.Example.RigidLine
-  module: TopologyByExample.Spaces.LineBridges.Examples
+  module: TopologyByExample.Spaces.LineBridges.Profile
 forms:
   subject: the rigid bridged line
 ---

@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [arc-connected, injectively-path-connected, locally-one-euclidean]
 status: lean
-lean: TopologyByExample.LineBridges.Pattern.not_arc_connected
+lean: TopologyByExample.LineBridges.Pattern.no_arcs
 ---
 ## Statement
 

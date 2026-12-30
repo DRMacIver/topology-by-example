@@ -1264,6 +1264,13 @@ in the real line as rows. `Move` extends translations to open embeddings, and
 `Acts` and `Period` identify the homeomorphisms with the periods of the set of
 offsets. `Actions` treats rigidity, fixed points and subgroups of offsets, and
 `Order` shows that the group has no torsion.
+`Straight` and `Paths` join points by injective paths when some bridge jumps
+down across any two coordinates. `Turn`, `Lift`, `Direction`, `Sign` and `Arc`
+show that an injective path has one direction and that no arc joins a bridge to
+its first mark. `Retain` and `Tail` keep strong connectedness in subspaces
+containing a dense tail of a row, hence after finite deletions. `Pieces`,
+`Growth`, `Local`, `Calculation` and `Invariants` compute the homotopy and
+homology of the space when the old part is contractible.
 
 `Spaces/LineBridges` gives two examples whose rows are translates of the
 rationals. `Jumps` and `Enumeration` enumerate the rationals with large downward
@@ -1271,7 +1278,7 @@ jumps, and `Offsets` takes rational multiples of √2 as offsets. `Examples`
 defines a rigid line with a fixed-point-free open self-embedding and a periodic
 line. `Rational` identifies the homeomorphism group of the periodic line with the
 additive rationals and finds dense orbits, and `Profile` treats the compact-open
-topology, torsion and fixed points.
+topology, torsion, fixed points and the fundamental groups of both lines.
 
 ### Mapping tori with cofinite height
 

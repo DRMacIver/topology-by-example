@@ -1,5 +1,5 @@
 ---
-name: 'Injective paths across the line of bridges'
+name: Bridges with large downward jumps give injective paths between all points
 kind: general
 concerns:
   properties: [injectively-path-connected, locally-one-euclidean]
@@ -8,7 +8,7 @@ lean: TopologyByExample.LineBridges.Pattern.injective_paths
 ---
 ## Statement
 
-In the [translated construction](translated-line-bridge-periods.md),
+In a [line with translated rows of bridges](translated-line-bridge-periods.md),
 suppose for any $u,v\in\mathbb R$ some bridge has its first mark
 above $u$ and its second mark below $v$. Then the space is
 [injectively path connected](../properties/injectively-path-connected.md).
