@@ -38,6 +38,7 @@ def Space (_ : Matrix t K) := Point t
 /-- The underlying bijection remembers the ultrafilter. -/
 def forget : Space M ≃ Point t := Equiv.refl _
 
+/-- The coordinates of a single atom. -/
 def atomMap (a : t.Atom) : K × (t.Column → Bool) := (M.first a, M.bit a)
 
 /-- Evaluation at all the columns, together with the compact factor. -/

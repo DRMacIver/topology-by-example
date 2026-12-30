@@ -28,6 +28,7 @@ open Function WeakPPoints
 
 /-- An uncountable regular cardinal bounding the compact coordinate. -/
 structure Scale where
+  /-- The cardinal itself. -/
   κ : Cardinal.{0}
   reg : κ.IsRegular
   unc : ℵ₀ < κ

@@ -30,6 +30,7 @@ variable {t : Scale}
 
 /-- A point is a good ultrafilter carried by at most κ atoms. -/
 @[ext] structure Point (t : Scale) where
+  /-- The ultrafilter on atoms. -/
   val : Ultrafilter t.Atom
   good : Good val t.Stage
   carried : ∃ S : Set t.Atom, #S ≤ t.κ ∧ S ∈ val
