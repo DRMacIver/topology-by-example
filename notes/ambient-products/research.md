@@ -3,9 +3,7 @@
 The starting point is the projection at `cb51b679da` onto all 273 counted
 properties. The pilot gives 343,022,031,909,038,842 candidate assignments
 after imposing [the ambient conditions](ambient.txt). The first 24 signs imply the other 97. This
-number includes any existing witnesses. The complete unconditional and
-conditional witness inventory across the project bounds the possible error
-in treating every candidate as missing. Count every newly impossible
+number includes any existing witnesses. Count every newly excluded
 assignment once, irrespective of how many arguments rule it out.
 
 The first targets are checked restrictions with a large effect after
@@ -69,6 +67,63 @@ product with nonempty second factor would force a connected non-$R_1$
 first factor to be strongly connected. For the last two, the obstruction
 is basic disconnectedness of the second factor. The script uses the
 catalogue's operator clauses throughout.
+
+## Counting complete assignments
+
+The catalogue snapshot of the all-properties scope records
+427,587,579,247,780,475 candidates that survive all recorded conditional
+tests. Of these, the 121 signs select 343,022,031,909,038,842, about
+80.22%. The following counts keep the original coordinates and signs
+fixed. The last line omits the extra partition principle to isolate the
+part of the calculation that does not use its cited consistency result.
+
+| Revision and scope | Surviving candidates | Cumulative exclusions | Fraction excluded |
+| --- | ---: | ---: | ---: |
+| `cb51b679da` | 343,022,031,909,038,842 | 0 | 0 |
+| `ea3aab233d` | 327,265,252,393,574,786 | 15,756,779,515,464,056 | 4.5935% |
+| `450c00871f` | 320,609,543,554,546,378 | 22,412,488,354,492,464 | 6.5338% |
+| `f636af1ec4` | 309,458,872,779,047,902 | 33,563,159,129,990,940 | 9.7845% |
+| `6d26d42c0c` omitting `continuum-partition` | 317,111,254,748,811,790 | 25,910,777,160,227,052 | 7.5537% |
+
+For each revision, run the current [counting program](count.py) with
+the repository root of that revision as the working directory. Keep
+`ambient.txt` next to the script.
+
+~~~sh
+uv run python notes/ambient-products/count.py
+uv run python notes/ambient-products/count.py --omit continuum-partition
+~~~
+
+The conditional count tests the existence of an extension to the
+auxiliary properties separately for each context. It never requires two
+different extensions of set theory to assign their auxiliary properties
+in the same way. A failure in one context suffices to exclude a candidate
+from this count. This is a conditional resolution of the row and does
+not in general establish a ZFC exclusion. The option `--unconditional`
+instead uses only the unconditional clauses, giving a different starting
+population.
+
+After substituting literals forced by the ambient conditions over ZFC,
+the program eliminates the uncounted properties by resolution. For a
+variable $p$, delete the clauses containing it in either polarity and
+add each non-tautological resolvent unless already implied. This gives
+exactly the assignments that extend to at least one value of $p$.
+Constraints on the counted properties can be added before this projection
+or afterwards with the same result. The program uses this observation
+to carry forward the intersection as it processes the contexts. Finally
+it splits the result into disjoint cases, counts each projected formula
+and adds the counts. Sampling helps choose the next proof to attempt.
+It plays no part in this total.
+
+The starting snapshot credits 804,750,946,729 complete profiles to the
+conditional lower bound across all properties. The precise number of
+these in the ambient region is unnecessary for a conservative comparison.
+If $N$ is the initial count, $E$ the exclusions and $L$ that global
+credit, at worst every one of the $L$ profiles occurs in the excluded
+part. The proportion removed from the gap after accounting for that
+credit is at least $(E-L)/(N-L)$. The total credit is under 0.00024%
+of the original region. This calculation uses the recorded lower bound
+and makes no assumption about the number of undiscovered witnesses.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
