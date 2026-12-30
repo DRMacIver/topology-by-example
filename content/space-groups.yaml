@@ -13,7 +13,7 @@
 - id: euclidean
   name: Euclidean spaces and manifolds
   spaces: [real-line, unit-interval, half-open-interval, plane, integer-punctured-plane, closed-half-plane, circle, sphere, torus, punctured-tori,
-           real-projective-plane]
+           real-projective-plane, twisted-ray-manifold]
 - id: attached-rays-and-products
   name: Rays of complexes and their products
   spaces: [attached-rays, icosahedral-ray-cross-three-sphere, icosahedral-ray-cross-circle,
@@ -24,7 +24,7 @@
            baire-metric-c, finite-support-sequences, special-luzin-set, generic-luzin-set, refined-generic-luzin, paired-luzin, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals, l1-supercontinuum]
 - id: continuum-products
   name: Infinite products and subspaces
-  spaces: [sigma-product-real-lines, punctured-sigma-product-real-lines, countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, punctured-continuum-cube, cantor-cube-two-to-c, large-cantor-cube, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, countable-power-long-ray, countable-power-figure-eight, babel-cube, connected-babel-cube, babel-cube-indiscrete, connected-babel-cube-indiscrete]
+  spaces: [luzin-boolean-group, sigma-product-real-lines, punctured-sigma-product-real-lines, countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, punctured-continuum-cube, cantor-cube-two-to-c, large-cantor-cube, tychonoff-cube-two-to-c, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube, countable-power-long-ray, countable-power-figure-eight, babel-cube, connected-babel-cube, babel-cube-indiscrete, connected-babel-cube-indiscrete]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, finite-block-partition, sum-finite-stars, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
@@ -109,6 +109,10 @@
   name: Fans and sequential spaces
   spaces: [alpha-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
            club-fan, tail-fan]
+- id: oscillating-rows
+  name: Oscillating pairs of rows
+  spaces: [oscillating-pairs, arens-fort-oscillating-pairs, tagged-oscillating-pairs,
+           arens-fort-tagged-pairs, crowded-split-rows]
 - id: hedgehogs
   name: Hedgehogs and wedges
   spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, circle-with-attached-lines, countable-bouquet-of-circles, compact-supercontinuum-star, uniform-corkscrew-cone, suslin-cantor-cone, cocountable-wedge]
@@ -126,7 +130,8 @@
            vaughan-space, todorcevic-strong-s-space, ostaszewski-space, todorcevic-corson-compact, todorcevic-tower-compactum, todorcevic-left, todorcevic-right, todorcevic-threshold, peng-wu-powers, ellentuck-topology, gao-space, mad-psi-space, psi-spaces, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, branch-vectors, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, kojman-shelah-dowker, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, souslin-tree-dowker, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space,
            cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences,
-           second-category-strongly-connected, almost-disjoint-sequence-limits, summable-filter-tree,
+           second-category-strongly-connected, almost-disjoint-sequence-limits, labelled-cylinders,
+           summable-filter-tree,
            product-filter-tree, almost-disjoint-filter-tree, euclidean-union-small-closed-sets,
            sigma-product-levels, cofinite-rows-omega-one]
 - id: franklin-rajagopalan
@@ -184,6 +189,7 @@
 - id: polish-and-rigid
   name: Polish, infinite-dimensional, and rigid spaces
   spaces: [pol-compactum, rsw-space, van-mill-remainder, compact-cubes, disjoint-cubes, hilbert-cube-with-tail,
+           hilbert-cube-cone-factor,
            compact-uncountable-star, uncountable-petal-bouquet, rigid-dendrite,
            open-rigid-dendrite, rigid-hilbert-cube, rigid-real-power, rigid-square, rigid-square-bouquet, two-rigid-square-bouquets, three-rigid-square-bouquets, rigid-bouquet-plane, rigid-rationals, rigid-fan-earring-extension,
            weighted-integer-group, van-mill-boolean-group, punctured-van-mill-group,

@@ -1092,6 +1092,18 @@ Intersecting subcontinua are nested, and every hereditarily indecomposable
 metric continuum embeds by successively lifting a map into the cube.
 `OpenProblems.Resolved.CookUniversal` proves TBE-OP-2086.
 
+### A Baire Luzin Boolean group under CH
+
+`Spaces/LuzinBoolean` constructs a dense subgroup of a Boolean cube
+without nontrivial convergent sequences. `LuzinBooleanMatrix` assigns
+rows and columns under CH. `LuzinBooleanPowers` and `LuzinBooleanBaire`
+give hereditary Rothberger and Baire finite powers.
+`Theorems/LuzinBooleanCountablePower` gives the countable product criterion.
+`Spaces/LuzinBooleanHurewicz` applies a translate covering theorem to
+rule out the Hurewicz property. `Spaces/LuzinBooleanProfile` applies
+`Theorems/DenseCubeSeparation`, `DenseCubeMonotone` and `DenseCubeDifferences`
+to obtain three further obstructions from the embedding into the cube.
+
 ### Prescribed thresholds for powers of a Lindelöf group
 
 `Spaces.PengWuPowers.Threshold` gives, for each positive n, a subgroup
@@ -3683,6 +3695,17 @@ characterizes collectionwise Hausdorffness and property D.
 `Spaces.ColumnSequenceNormalMoore` proves metrizability for normal
 σ-discrete collectionwise Hausdorff Moore spaces.
 
+## Labelled cylinders
+
+`Spaces/LabelledCylinders` builds a space of infinite words and row limits.
+`LabelledCylindersRows` and `LabelledCylindersFamily` reserve two classes
+of rows before the maximal extension. The height function controls
+separation and covering dimension. `LabelledCylindersProfile` collects
+the properties preserved for arbitrarily large alphabets.
+`LabelledCylindersObstructions` treats covering properties,
+`LabelledCylindersGroups` uses the Corson compactification, and
+`Theorems/LabelledCylindersOrder` supplies the local compactness test.
+
 ## Moore spaces from finite matrices
 
 `Spaces.MooreGraphExamples` collects the spaces, their separation and
@@ -4543,6 +4566,14 @@ its closed embedding transfers the covering and complete-normality obstructions.
 The surface is normal, arc connected and locally arc connected. Six direct facts
 in `GoodManifoldProperties.lean` determine its full 28-property study profile.
 
+`Theorems/ChartDiagonal` gives a criterion for a coarser metrizable topology
+using closures of diagonal sections. It also constructs line bundles over
+surfaces with a prescribed closure test. Under CH, `Spaces/ChartDiagonal/Manifold`
+uses one of these bundles to produce a perfectly normal, hereditarily separable
+three-manifold with a Gδ diagonal and no coarser metrizable topology.
+`Consequences` rules out a normal square and a regular Gδ diagonal.
+`Construction` collects the chart, translation and projection theorems.
+
 `Forcing/Ambient/`, `Forcing/Certificates/` and `Axioms/Independence/` connect the forcing library's internal axioms to the
 Lean propositions used by the axiom records. `Forcing/Ambient/Ordinals.lean` and `Order.lean`
 compute the library's relativised notions in the universe `Set.univ : Set ZFSet.{0}` and transfer
@@ -4951,6 +4982,19 @@ vary separability and tightness while remaining contractible.
   contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
   dyadic continuum is nonempty.
 
+## A nonhomogeneous square root of the Hilbert cube
+
+`Theorems/ConeSquare/OrderFactor` treats Hilbert cube factors constructed
+by attaching cylinders. `TaperSquare` shrinks the fibres over the axes of
+a square. `OrderSquare` combines this with the join of two finite order
+complexes to identify the square of a cone with the Hilbert cube.
+
+`Spaces/ConeSquare/Higman` applies the construction to the Higman order
+complex. `Consequences` identifies the higher powers and `Orbits` shows
+that the vertex and its complement are exactly the two homeomorphism orbits.
+`Motions` and `Profile` give the punctures, point stabilizers and local
+contractibility. `Theorems/ContractibleProducts` proves the product criterion.
+
 ## Hilbert cube Z-sets
 
 `Theorems/UnknotExtension.lean` extends homeomorphisms between Z-sets
@@ -5102,6 +5146,16 @@ Its sets converging to the root are the sets meeting each branch in a finite set
 set is closed and the second player has no winning strategy in the Menger game.
 `Spaces/OrdinalThresholdSeparation` proves that it is strongly Choquet with groupable ω-subcovers,
 and not Hausdorff.
+`Spaces/OscillatingPairs` gives two rows above each countable ordinal.
+`OscillatingLindelof`, `OscillatingCategory`, `OscillatingIsolated` and
+`OscillatingDiagonal` treat the topology and countable images on subspaces.
+`Spaces/SplitRows` and `SplitProjection` separate the two sides. `SplitExtension`
+adds isolated points and `CrowdedSplitRows` takes a countable group factor.
+The square in each case has an uncountable closed discrete subspace.
+`Spaces/ArensFortExtension` and `ArensFortInheritance` construct a closed
+embedding with a countable dense set of isolated points in the complement.
+`OscillatingExtension` and `OscillatingProfile` apply this to the rows.
+
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
 successive oscillation counts to separate Rothberger from ω-Lindelöf, and
 `Spaces/PairedMooreSeparation` proves that it is Tychonoff.
