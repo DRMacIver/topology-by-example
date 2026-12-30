@@ -53,13 +53,6 @@ theorem rigid : RigidSpace P.SumSpace := by
 
 end Family
 
-/-- Different summands contain different points. -/
-instance (P : Family) : Nontrivial P.SumSpace := by
-  obtain ⟨x⟩ := (inferInstance : Nonempty (P.X 0))
-  obtain ⟨y⟩ := (inferInstance : Nonempty (P.X 1))
-  exact ⟨P.incl 0 x, P.incl 1 y, fun h ↦
-    (by decide : (0 : Fin 3) ≠ 1) (congrArg Sigma.fst h)⟩
-
 /-- The three-fold sum supplied by diamond. -/
 abbrev Space (h : OrdinalCombinatorics.Diamond) := (family h).SumSpace
 
