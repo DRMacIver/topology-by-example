@@ -1,0 +1,213 @@
+\chapter{Compact Hausdorff Spaces}
+\label{ch:compact-hausdorff}
+
+Part~\ref{part:universes} built models of set theory to classify twenty-seven
+universal topological laws. In this final part of the monograph we step back
+and show how the same forcing toolkit---countable-support proper iterations,
+ccc incidence posets, finite-support Cohen and random variations, $\Diam$ and
+$\CH$ recursions, and supercompact cardinals---resolves classical open
+problems across five core areas of general topology. Each chapter presents
+the main topological reductions and structural forcing arguments; exact
+source provenance and metamathematical scope are collected in
+\cref{app:provenance}.
+
+We begin with compact Hausdorff spaces, where set-theoretic independence
+governs sequentiality, radiality, hereditary normality of squares,
+tightness, Efimov spaces, Eberlein subspaces, and Banach spaces of continuous
+functions.
+
+\section{The Moore--Mr\'owka Problem Under $\CH$ and Free-Sequence Principles}
+\label{sec:moore-mrowka-ch}
+
+The Moore--Mr\'owka problem asks whether every compact Hausdorff space of
+countable tightness is sequential (law~\law{A} in Part~\ref{part:laws}).
+Under $\PFA$, Balogh proved that the answer is yes; under $\CH$, Ostaszewski
+and Fedorchuk constructed counterexamples using $\Diam$. A subtler question
+posed by Nyikos asks whether $\CH$ alone allows \emph{three} free-set
+principles to hold simultaneously---or, conversely, whether $\CH$ can force
+every compact Hausdorff space of countable tightness to be sequential.
+
+Using the countable-support iteration of \cref{sec:ch-gch-complete} (the
+ladder-and-point iteration preserving $\CH$ by adding no countable sets of
+ground elements), one obtains $\CH$ together with three point-and-free-set
+principles simultaneously:
+\begin{enumerate}
+  \item Every compact Hausdorff space of countable tightness admits a
+    point-capturing principle along $\omega_1$-sequences of basic open sets.
+  \item Every far relation on a sequence in a countably tight compactum
+    admits a free sequence of length $\omega_1$.
+  \item Every countable-tightness point admits a convergent sequence from any
+    subset accumulating at it.
+\end{enumerate}
+Together with $\CH$, these three principles force every compact Hausdorff
+space of countable tightness to be sequential---even though $\CH$ itself
+gives a rich supply of nonsequential compacta in other models (such as the
+capturing model of \cref{ch:twenty-seven-frontier}). Thus the failure of
+Moore--Mr\'owka under $\CH$ is \emph{not} a consequence of $\CH$ alone, but
+depends on additional guessing or ladder hypotheses beyond $\CH$.
+
+\section{Hereditary Normality, Radiality, and Squares of Compacta}
+\label{sec:t5-radial-squares}
+
+A topological space is \emph{radial} if whenever a point $x$ lies in the
+closure of a subset $A$, there is a transfinite sequence in $A$ (of some
+regular length) converging to $x$. By a theorem of Arhangel'ski\u{\i},
+every compact Hausdorff space is radial if it is sequential, and under $\CH$
+it is natural to ask whether every compact Hausdorff $T_5$ (hereditarily
+normal) space is radial.
+
+\subsection{An Incidence-Table Model for $T_5 \Rightarrow \mathrm{Radial}$ Under $\CH$}
+
+Surprisingly, the answer is consistently \emph{yes} under $\CH$ (with no
+large cardinals). The forcing isolates a combinatorial \emph{incidence-table
+principle} linking countable subsets of $\omega_1$ to closed-set separation
+in compacta. Under this principle plus $\CH$:
+\begin{itemize}
+  \item Every separable $T_5$ compact Hausdorff space is sequential (and
+    hence has countable limits for every accumulating sequence).
+  \item Given any $T_5$ compact Hausdorff space $X$ and any point
+    $x \in \cl{A} \setminus A$, one builds a transfinite sequence in $A$
+    converging to $x$ by tracking the separation between closed subsets of
+    $\cl{A}$ along a filtration of length $\omega_1$.
+\end{itemize}
+To realise the incidence-table principle, one constructs a ccc forcing
+iteration preserving $\CH$ (and optionally $\frakb > \aleph_1$ in a companion
+variant) that supplies separation witnesses for every $\aleph_1$-sized table
+of disjoint open sets without adding uncountable bad sequences.
+
+\subsection{Hereditary Normality of Squares}
+
+A classical theorem of Kat\v{e}tov states that if $X$ is compact Hausdorff
+and $X^2$ is hereditarily normal, then $X$ is metrizable (in fact,
+$X \times Y$ hereditarily normal with $Y$ non-discrete forces every point of
+$X$ to be a $G_\delta$). When compactness is relaxed---or when one passes
+to $\omega_1$-indexed compacta and tree-like spaces---hereditary normality of
+squares becomes sensitive to set-theoretic incidence principles. Using
+tree-incidence forcings that preserve a normal $\omega_1$-tree while forcing
+separation along pairs of branches, one controls precisely which products
+and squares of compact or locally compact spaces remain hereditarily normal
+(in particular refuting conjectured $\ZFC$ implications between hereditary
+normality of squares and metrizability-like properties).
+
+\section{Sokolov Compacta and Hereditary Normality}
+\label{sec:sokolov-compacta}
+
+A compact Hausdorff space is \emph{Sokolov} if for every continuous map
+into a separable metrizable space, there is a separable closed subspace on
+which the map retains a controlled retraction hierarchy (more formally,
+Sokolov's property asks for a family of retractions in the spirit of
+Valdivia and Corson compacta, so that continuous real-valued functions
+factorise nicely). In general, the existence of nonmetrizable compacta with
+tight retraction hierarchies depends on a combination of four hypotheses:
+\begin{enumerate}
+  \item tree arithmetic preserving $\omega_1$-level counts;
+  \item a small pseudocharacter / $\pi$-character bound on dense sets;
+  \item a colouring / partition principle controlling pairs of points;
+  \item a higher diamond principle guessing $\omega_2$-sized families of
+    retractions.
+\end{enumerate}
+By a countable-support iteration tracking all four readings simultaneously
+(keeping track of activated tests, admissible refinements, and arithmetic
+bounds across $\omega_2$ steps), one obtains a consistent model realizing
+these four principles simultaneously and resolving the corresponding
+Sokolov-compactum question without large cardinals.
+
+\section{Efimov Spaces and Small Splitting Number}
+\label{sec:efimov-spaces}
+
+An \emph{Efimov space} is an infinite compact Hausdorff space that contains
+neither a nontrivial convergent sequence nor a topological copy of $\beta\N$
+(equivalently, a counterexample to law~\law{A} restricted to $\beta\N$, or a
+failure of law~\law{I} without countable $\pi$-character). Whether an Efimov
+space exists in $\ZFC$ remains one of the most famous open problems in
+general topology.
+
+While $\ZFC$ alone has not settled the question, forcing determines sharp
+structural boundaries on Efimov spaces:
+\begin{itemize}
+  \item \textbf{Small splitting number and Dow's growth forcings.} Under
+    $\fraks = \aleph_1$ together with suitable cardinal arithmetic
+    ($2^{\fraks} = \cont$ or $\neg\CH$ with $\fraks = \aleph_1 < \frakb$),
+    iterated ccc and proper forcings build Efimov spaces by taking inverse
+    limits of length $\omega_1$ or $\omega_2$ of compact zero-dimensional
+    spaces, where a small splitting family kills all candidate convergent
+    sequences while a maximal-trace / growth condition blocks every copy of
+    $\beta\N$ (via a theorem of Fedorchuk/Dow showing that a copy of
+    $\beta\N$ forces an independent family of size $\cont$).
+  \item \textbf{The role of $2^{\cont}$.} Recall from Volume~2 and
+    \cref{ch:proper-and-large-cardinals} that controlling $2^{\cont}$ (e.g.\
+    keeping $2^{\cont} < \aleph_\omega$ or matching $\aleph_{\omega_1}$)
+    interacts directly with Dow's theorem on the nonexistence of Efimov
+    spaces under large-cardinal or $\PFA$-style axioms.
+\end{itemize}
+
+\section{Zero-Dimensional Subspaces of Eberlein Compacta}
+\label{sec:eberlein-subspaces}
+
+An \emph{Eberlein compactum} is a compact Hausdorff space homeomorphic to a
+weakly compact subset of a Banach space (equivalently, by Amir--Lindenstrauss,
+a subspace of the $\sigma$-product $\Sigma(\R^\kappa)$ in the product
+topology). By a classic theorem of Benyamini, Rudin, and Wage, every
+Eberlein compactum is scattered if and only if its dual Banach space has a
+certain structure, and every Eberlein compactum contains a dense
+$G_\delta$ metrizable subspace.
+
+A natural question asks whether every zero-dimensional subspace (or every
+strongly zero-dimensional subspace) of an Eberlein compactum satisfies
+strong covering or embedding properties into $c_0(\kappa)$-balls, and how
+Eberlein compacta behave under $\MA(\aleph_1)$ versus $\CH$. Because every
+Eberlein compactum is a Corson compactum (\cref{ch:exact-laws}), every ccc
+Eberlein compactum is already metrizable in $\ZFC$ (Rosenthal's theorem);
+forcing enters when examining non-ccc Eberlein compacta, their
+hereditarily normal or paracompact subspaces, and comparisons with
+Gul'ko and Corson compacta.
+
+\section{Sequential Order $\omega_1$ Without $\CH$}
+\label{sec:sequential-order}
+
+Recall that for a sequential space $X$, the \emph{sequential closure}
+$A^{(1)}$ of a subset $A \subseteq X$ is the set of limits of convergent
+sequences from $A$. Iterating transfinitely gives $A^{(\alpha)}$, and the
+\emph{sequential order} $\mathrm{so}(X)$ is the least ordinal $\alpha \le
+\omega_1$ such that $A^{(\alpha)} = \cl{A}$ for every $A \subseteq X$. A
+space is Fr\'echet--Urysohn precisely when $\mathrm{so}(X) \le 1$.
+
+A celebrated question of Arhangel'ski\u{\i} and Nyikos asks whether there
+exists a compact Hausdorff sequential space of sequential order $\omega_1$
+(or whether sequential order of compact sequential spaces is bounded below
+$\omega_1$ under $\PFA$). While $\CH$ easily produces compact sequential
+spaces of sequential order $\omega_1$ (by building a maximal almost-disjoint
+family or an Ostaszewski-like inverse limit), the \emph{Cohen escape}
+forcing constructs a compact Hausdorff sequential space of sequential order
+$\omega_1$ \emph{without $\CH$}: adding Cohen reals (which leave a
+ground-model $\omega_1$-sequence of sequential-closure stages uncollapsed)
+preserves the strictness of the sequential-closure hierarchy $A^{(\alpha)}
+\subsetneq A^{(\alpha+1)}$ for all $\alpha < \omega_1$, while a carefully
+controlled compactification keeps the space sequential!
+
+\section{Spaces of Continuous Functions $C(\omega^*)$ and $C([0,\omega_2])$}
+\label{sec:c-omega-star}
+
+Banach-space theory meets set-theoretic topology directly in the spaces
+$C(K)$ of continuous real-valued functions on compact Hausdorff spaces $K$.
+A central theme is the existence of long chains, biorthogonal systems, and
+weakly compact / Corson-type subspaces inside $C(\omega^*)$ and
+$C([0, \omega_2])$.
+
+Using ordinal-chain constructions and forcing with finite approximations:
+\begin{itemize}
+  \item In $C([0, \omega_2])$ and $C(\omega^*)$, the existence of
+    uncountable strictly increasing or orthogonal chains of continuous
+    functions depends sensitively on $\CH$, $\frakt$, and $\MA(\aleph_1)$:
+    under $\MA(\aleph_1)$, ccc posets build large almost-disjoint or
+    biorthogonal systems in $C(\omega^*)$, whereas ordinal-chain
+    obstructions in $\ZFC$ or under $\PFA$ rule out pathological chains
+    and force every continuous image or quotient of $C(\omega^*)$ to retain
+    regularity properties.
+  \item More broadly, these Banach-space properties tie back to
+    \cref{ch:exact-laws} (law~\law{Co}, metrizability of ccc Corson
+    compacta) and to \cref{ch:ultrafilters-and-beta-n}, where the
+    Nikodym, Vitali--Hahn--Saks, and Grothendieck properties of the Boolean
+    algebra $\mathcal{P}(\N)/\mathrm{fin}$ (whose Stone space is $\omega^*$)
+    are analysed directly.
+\end{itemize}

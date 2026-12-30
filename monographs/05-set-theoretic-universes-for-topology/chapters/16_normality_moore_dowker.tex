@@ -1,0 +1,239 @@
+\chapter{Normality, Moore Spaces, and Dowker Filters}
+\label{ch:normality-moore-dowker}
+
+Normality and collectionwise normality lie at the very heart of set-theoretic
+topology. Unlike compactness or Hausdorffness, they quantify over arbitrary
+uncountable families of disjoint closed sets, making them extraordinarily
+sensitive to large cardinals, $\square$-principles, $\DiamStat$, and
+$\MA(\aleph_1)$. In this chapter we treat the Normal Moore Space Conjecture
+and its reflection theory, Dowker's 1952 filter conjecture, linearly
+Lindel\"of spaces and $G_\delta$-diagonals, monotone dual countability and
+$D$-spaces, universal Alexandroff $T_0$-spaces, small-cardinality fundamental
+groups, and cleavable spaces.
+
+\section{The Normal Moore Space Conjecture}
+\label{sec:normal-moore}
+
+A \emph{Moore space} is a regular developable topological space: it admits a
+countable sequence of open covers $(\mathcal{G}_n)_{n<\omega}$ such that
+for every point $x$, the stars $\mathrm{St}(x, \mathcal{G}_n) = \bigcup\{G
+\in \mathcal{G}_n : x \in G\}$ form a local neighbourhood base at $x$. Every
+metrizable space is a Moore space, and by Bing's metrization theorem (1951),
+a Moore space is metrizable if and only if it is \emph{collectionwise normal}
+(every discrete family of closed sets admits pairwise disjoint open
+neighbourhoods).
+
+In 1937, F.~B.\ Jones asked whether every normal Moore space is metrizable.
+Two complementary forcing theorems split the answer right down the middle:
+
+\subsection{A Consistent Counterexample From $\MA(\aleph_1)$ (No Large Cardinals)}
+
+In \cref{ch:exact-laws} (law~\law{E}), we proved that the existence of an
+uncountable $Q$-set $Q \subseteq \R$ yields a nonmetrizable, separable,
+first-countable, locally compact, normal Hausdorff space (the Niemytzki/bubble
+plane over $Q$). In fact, the bubble plane over a $Q$-set is a \emph{Moore
+space}! Under $\MA(\aleph_1) + \neg\CH$ (or simply whenever an uncountable
+$Q$-set exists), this gives a separable nonmetrizable normal Moore space.
+
+Even more subtly, Navy constructed a normal, \emph{para-Lindel\"of},
+nonmetrizable Moore space with a $\sigma$-locally countable base under
+$\MA(\aleph_1)$ and the $Q$-set property on finite powers: start with an
+interleaved branch space in which each isolated point links two lower
+sequences; interleaving bounds the number of basic sets of any fixed level
+meeting a small neighbourhood, and the $Q$-set property on finite powers lets
+one shrink any binary open cover to a normal separation while keeping the
+first-coordinate fibres unexpandable by pairwise disjoint open sets!
+
+\subsection{Consistency of ``Every Normal Moore Space Is Metrizable'' (Supercompact)}
+
+In 1980, Nyikos \cite{nyikos-1980-normal-moore} proved a stunning provisional
+solution: \emph{if a certain product-measure separation axiom holds, then
+every normal first-countable space is collectionwise normal}---and therefore,
+by Bing's theorem, \emph{every normal Moore space is metrizable}!
+
+\begin{theorem}[Nyikos's provisional solution via finite control]
+\label{thm:nyikos-nmsc}
+Assume the \emph{Product Measure Extension Axiom} ($\mathsf{PMEA}$): for
+every cardinal $\kappa$, the usual product Haar measure on $2^\kappa$
+extends to a countably additive measure defined on \emph{all} subsets of
+$2^\kappa$ (or, in its weaker form used here, \emph{finite control} for
+arbitrary families of disjoint closed sets). Then every normal
+first-countable Hausdorff space is collectionwise normal. In particular,
+every normal Moore space is metrizable!
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Let $\{F_\alpha : \alpha < \kappa\}$ be a discrete family of closed sets in
+a normal first-countable space $X$. For each $f \in 2^\kappa$, normality
+separates the two disjoint closed sets $A_f = \bigcup\{F_\alpha : f(\alpha)
+= 1\}$ and $B_f = \bigcup\{F_\alpha : f(\alpha) = 0\}$ by disjoint open
+sets $U_f \supseteq A_f$ and $V_f \supseteq B_f$. Fix a point $x \in
+F_\alpha$ and a countable decreasing neighbourhood base $(W_n(x))_{n<\omega}$
+at $x$. For each $n$, let $E_n(x) = \{f \in 2^\kappa : W_n(x) \subseteq U_f
+\text{ (if } f(\alpha) = 1\text{) or } W_n(x) \subseteq V_f \text{ (if }
+f(\alpha) = 0\text{)}\}$. Because $X$ is first countable, $\bigcup_n E_n(x)
+= 2^\kappa$. by countable additivity of the extended measure $\mu$, choose $n(x)$ such
+that $\mu(E_{n(x)}(x)) > 15/16$. Now claim that the open sets
+\[
+  G_\alpha = \bigcup_{x \in F_\alpha} W_{n(x)}(x)
+\]
+are pairwise disjoint! Indeed, if $z \in W_{n(x)}(x) \cap W_{n(y)}(y)$ with
+$x \in F_\alpha$ and $y \in F_\beta$ ($\alpha \neq \beta$), then the set
+$S = \{f \in 2^\kappa : f(\alpha) = 1 \land f(\beta) = 0\}$ has measure
+$1/4$, so the triple intersection $S \cap E_{n(x)}(x) \cap E_{n(y)}(y)$ has
+measure strictly greater than $1/4 - 1/16 - 1/16 = 1/8 > 0$. Pick $f$ in that intersection; then $z \in W_{n(x)}(x)
+\subseteq U_f$ and $z \in W_{n(y)}(y) \subseteq V_f$, contradicting
+$U_f \cap V_f = \emptyset$!
+\end{proof}
+
+By Kunen's theorem (adding $\lambda$ Cohen reals $\Add(\omega, \lambda)$
+over a ground model with a \emph{strongly compact}---or supercompact---cardinal
+$\kappa$, taking $\lambda \ge \kappa$ weakly compact or supercompact),
+$\mathsf{PMEA}$ (and finite control) is consistent relative to a strongly
+compact / supercompact cardinal. Fleissner subsequently proved that the
+Normal Moore Space Conjecture actually \emph{requires} large cardinals
+(a measurable cardinal in an inner model), and in particular $\square_{\omega_1}$
+or $\DiamStat$ refutes collectionwise normality of normal Moore spaces!
+
+\subsection{Reflection of Separation and Metrizability}
+
+Closely related to the Normal Moore Space Conjecture are reflection
+questions: if every subspace of size $\aleph_1$ of a first-countable space
+is metrizable (or collectionwise Hausdorff), must the whole space be? Using
+coherent graphs on $\omega_2$ and the closure-free square principle on
+$\omega_2$:
+\begin{itemize}
+  \item The universal reflection questions for separation and metrizability
+    are equivalent in $\ZFC$.
+  \item Their common negation (and even the failure of weak reflection)
+    follows from the closure-free square principle on $\omega_2$ (which
+    holds in $L$).
+  \item On the other hand, a split coherent graph separates stationary
+    subfamilies in $\ZFC$, and under $\MA(\aleph_1)$ a branch graph yields
+    a perfectly normal example distinguishing pointwise from global
+    separation.
+\end{itemize}
+
+\section{Dowker's 1952 Filter Conjecture}
+\label{sec:dowker-filter}
+
+In 1952, C.~H.\ Dowker studied whether normality of products with $[0,1]$
+and related separation properties could be governed by combinatorial
+properties of filters on $\omega_1$ or $\omega_2$. Specifically, a
+\emph{Dowker filter} is a filter generated by directed graph relations
+satisfying strong asymmetry and simultaneous-extension axioms: for every
+countable subset $D$, every countable family of finite arrow constraints
+$H$, and every small forbidden set $B$ of size at most $\aleph_1$, there
+exists a witness extending all arrows while avoiding all reverse edges and
+previously used vertices.
+
+By forcing a \emph{matrix of directed relations} over a ground model of
+$\GCH$ (using a cardinal-preserving poset mapping pairs from $\omega_2$ and
+a large index set $L$ into directed edges with simultaneous finite-block
+control), one constructs a Dowker filter without any large cardinal
+hypothesis! The key step distinguishes two modes: a \emph{variable target
+mode} supplying witnesses above every bound in $\omega_2$, and a
+\emph{fixed target mode} supplying the simultaneous tests for arbitrary
+countable blocks $D$.
+
+\section{Linearly Lindel\"of Spaces and $G_\delta$-Diagonals}
+\label{sec:linearly-lindelof}
+
+A topological space is \emph{linearly Lindel\"of} if every open cover that
+is linearly ordered by inclusion has a countable subcover (equivalently,
+every subset of regular uncountable cardinality has a complete accumulation
+point). The classical Arhangel'ski\u{\i}--Buzyakova problem asks whether
+every regular (or Tychonoff) linearly Lindel\"of space with a
+$G_\delta$-diagonal has cardinality at most $\cont$ (or is even Lindel\"of).
+Closely linked are Hajnal--Juh\'asz problems on narrow subspaces, long
+chains, and triangle/cover-row configurations in spaces of small character.
+
+Using forcing iterations that construct long chains and controlled
+cover-row matrices (alongside the $\CH$ and $\MA$ benchmarks), one builds
+consistent separations between:
+\begin{itemize}
+  \item linearly Lindel\"of spaces and genuinely Lindel\"of spaces under
+    controlled cardinal arithmetic;
+  \item spaces with a $G_\delta$-diagonal versus a regular
+    $G_\delta$-diagonal;
+  \item countable extent versus Lindel\"ofness in normal and locally compact
+    spaces (directly extending law~\law{E} from \cref{ch:exact-laws}).
+\end{itemize}
+
+\section{Monotone Dual Countability and $D$-Spaces}
+\label{sec:d-spaces}
+
+A space $X$ is a \emph{$D$-space} if for every neighbourhood assignment
+$x \mapsto N(x)$ (with $x \in N(x)$ open), there exists a closed discrete
+subset $D \subseteq X$ such that $X = \bigcup_{x \in D} N(x)$. Whether
+every Lindel\"of space (or every regular Lindel\"of space) is a $D$-space
+remains one of the major open problems in covering theory.
+
+Under $\CH$, constructions by Tsaban and others test whether monotone
+covering axioms and dual-countability properties force the $D$-space
+property, while countable-support and ccc forcings separate monotone dual
+countability from classical covering axioms such as Menger, Hurewicz, and
+Rothberger (\cref{ch:exact-laws}).
+
+\section{Universal Alexandroff $T_0$-Spaces}
+\label{sec:alexandroff-universal}
+
+An \emph{Alexandroff space} is one in which every intersection of open sets
+is open. Every Alexandroff $T_0$-space corresponds bijectively to a
+partially ordered set via its specialisation order, where principal upper
+sets form the minimal open base. Thus questions about universal Alexandroff
+$T_0$-spaces of weight at most $\tau$ and covering or inductive dimension at
+most $k$ translate directly into questions about \emph{universal posets} of
+cardinality at most $\tau$ and chain height at most $k+1$!
+
+\begin{theorem}[Independence of universal Alexandroff $T_0$-spaces]
+\label{thm:alexandroff-universal}
+For the six standard classes of Alexandroff $T_0$-spaces of weight at most
+$\tau$ and dimension at most $k$ (covering dimension, small and large
+inductive dimensions, with and without least elements), the statement
+``for every infinite cardinal $\tau$ and every $k < \omega$, the class has
+a universal member'' is \emph{independent of $\ZFC$} (with no large
+cardinals):
+\begin{enumerate}
+  \item Under $\GCH$, universal partially ordered sets of size $\tau$ and
+    bounded chain height exist for all $\tau$ and $k$ (by standard
+    saturated-model / back-and-forth constructions), yielding universal
+    Alexandroff $T_0$-spaces in all six classes.
+  \item In the Cohen model obtained by adding $\aleph_2$ Cohen reals over
+    $\GCH$, \emph{no} partially ordered set of cardinality $\aleph_1$
+    embeds all partially ordered sets of cardinality $\aleph_1$ of height
+    $2$ (chains of size at most $2$)! Consequently, there is no universal
+    Alexandroff $T_0$-space for $\tau = \aleph_1$ and $k = 1$.
+\end{enumerate}
+\end{theorem}
+
+The proof of (2) is a classic Cohen-real counting / independence argument:
+given any poset $P$ of size $\aleph_1$ in the Cohen extension, $P$ lies in
+an intermediate model missing one of the $\aleph_2$ Cohen reals $c$; encoding
+a bipartite graph (height-$2$ poset) on $\omega_1$ using $c$ makes it
+impossible for any map into $P$ to preserve both order and non-order across
+all pairs!
+
+\section{Small-Cardinality $\pi_1$ and $H_1$, and Cleavable Spaces}
+\label{sec:small-loops-cleavable}
+
+Two final examples illustrate how set theory reaches even into algebraic
+topology and mapping theory:
+\begin{itemize}
+  \item \textbf{Small-cardinality path-connected $T_1$ spaces.} Using
+    cofinite-like and deleted-coordinate topologies on sets of cardinality
+    strictly below the continuum $\cont$, one constructs path-connected $T_1$
+    spaces with prescribed fundamental group $\pi_1$ and first homology
+    $H_1$---showing that the minimum cardinality of a space realising a
+    given loop/homology invariant can jump dramatically depending on whether
+    $\CH$ holds or $\cont > \aleph_1$.
+  \item \textbf{Cleavable spaces.} A space $X$ is \emph{cleavable} over a
+    class $\mathcal{C}$ (typically $\R$, $\R^n$, or $2^\omega$) if for
+    every subset $A \subseteq X$ there exists a continuous map
+    $f : X \to Y \in \mathcal{C}$ such that $f^{-1}(f[A]) = A$. Arhangel'ski\u{\i}
+    and Shakhmatov asked when cleavability over $\R$ or $2^\omega$ forces
+    a compact or separable space to embed into that class. Power-cleaver
+    forcing arguments separate cleavability over $2^\omega$ from
+    embeddability into $2^\omega$ by controlling the cardinality and
+    function-space structure of $X$ across $\CH$ and $\cont > \aleph_1$.
+\end{itemize}

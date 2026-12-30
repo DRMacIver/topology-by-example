@@ -1,0 +1,354 @@
+\chapter{Finite-Support Iterations and Preserving Families}
+\label{ch:finite-support}
+
+One-step Cohen and random forcings can separate $\covM$, $\nonM$, $\frakb$,
+and $\frakd$, yet they leave $\frakp = \frakt = \aleph_1$ and preserve Souslin
+trees. To force Martin's axiom, $\frakt > \aleph_1$, Souslin's hypothesis,
+$\OCA$, or combinations such as $\frakb = \aleph_1 < \fraks = \covM = \aleph_2$,
+we iterate ccc posets with \emph{finite supports}.
+
+\section{Finite-Support CCC Iterations and Martin's Axiom}
+\label{sec:fs-ccc}
+
+Let $M$ be a countable transitive model of $\ZFC$ and let $\delta \in M$ be
+an ordinal. A \emph{finite-support iteration} of length $\delta$ in $M$ is a
+sequence $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
+such that for each $\alpha < \delta$:
+\begin{itemize}
+  \item $\dot{\mathbb{Q}}_\alpha$ is a $\mathbb{P}_\alpha$-name forced by
+    $\mathbf{1}_{\mathbb{P}_\alpha}$ to be a forcing poset;
+  \item conditions $p \in \mathbb{P}_\alpha$ are partial functions with
+    \emph{finite} domain $\dom(p) \subseteq \alpha$ such that for each
+    $\xi \in \dom(p)$, $p(\xi)$ is a $\mathbb{P}_\xi$-name forced by
+    $p \restriction \xi$ to lie in $\dot{\mathbb{Q}}_\xi$;
+  \item $q \le p$ if $\dom(p) \subseteq \dom(q)$ and for every
+    $\xi \in \dom(p)$, $q \restriction \xi \forces_{\mathbb{P}_\xi}
+    q(\xi) \le_{\dot{\mathbb{Q}}_\xi} p(\xi)$.
+\end{itemize}
+At every limit $\alpha \le \delta$, $\mathbb{P}_\alpha = \bigcup_{\beta < \alpha}
+\mathbb{P}_\beta$. For $\beta < \alpha$, the inclusion
+$\mathbb{P}_\beta \hookrightarrow \mathbb{P}_\alpha$ is a complete embedding.
+
+\begin{theorem}[Solovay--Tennenbaum ccc preservation \cite{solovay-tennenbaum-1971}]
+\label{thm:fs-ccc}
+If $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
+is a finite-support iteration in $M$ such that
+$\mathbf{1}_{\mathbb{P}_\alpha} \forces ``\dot{\mathbb{Q}}_\alpha \text{ is ccc}''$
+for every $\alpha < \delta$, then $\mathbb{P}_\delta$ is ccc in $M$.
+\end{theorem}
+
+\begin{proof}
+We induct on $\delta$. The successor step $\delta = \alpha + 1$ holds because
+a two-step iteration of ccc posets is ccc: given an uncountable family
+$\{(p_\xi, \dot{q}_\xi) : \xi < \omega_1\}$ in $\mathbb{P}_\alpha *
+\dot{\mathbb{Q}}_\alpha$, if no two were compatible, then the name
+$\dot{A} = \{(\dot{q}_\xi, p_\xi) : \xi < \omega_1\}$ would be forced by
+some $p \in \mathbb{P}_\alpha$ to be an uncountable antichain in
+$\dot{\mathbb{Q}}_\alpha$ (since the set of $\xi$ with $p_\xi \in G$ is
+uncountable for some generic $G$ by ccc of $\mathbb{P}_\alpha$---more
+precisely, some $p \in \mathbb{P}_\alpha$ forces $|\{\xi : p_\xi \in \dot{G}\}|
+= \aleph_1$), contradicting that $\dot{\mathbb{Q}}_\alpha$ is forced to be
+ccc.
+
+At a limit ordinal $\delta$, let $\{p_\xi : \xi < \omega_1\} \subseteq
+\mathbb{P}_\delta$. Since each $\dom(p_\xi)$ is a finite subset of $\delta$,
+apply the $\Delta$-system lemma (\cref{lem:delta-system}) to obtain an
+uncountable subset $I \subseteq \omega_1$ such that $\{\dom(p_\xi) : \xi \in I\}$
+forms a $\Delta$-system with finite root $R$. If $R = \emptyset$, any two
+conditions in $I$ have disjoint domains and are immediately compatible (take
+their union). Otherwise, let $\beta = \max(R) + 1 < \delta$. Then
+$p_\xi \restriction \beta \in \mathbb{P}_\beta$ for all $\xi \in I$. By the
+inductive hypothesis, $\mathbb{P}_\beta$ is ccc, so there exist distinct
+$\xi, \eta \in I$ and a condition $r_0 \in \mathbb{P}_\beta$ extending both
+$p_\xi \restriction \beta$ and $p_\eta \restriction \beta$. Since
+$(\dom(p_\xi) \setminus \beta) \cap (\dom(p_\eta) \setminus \beta) = \emptyset$,
+the union $r = r_0 \cup (p_\xi \setminus \beta) \cup (p_\eta \setminus \beta)$
+is a condition in $\mathbb{P}_\delta$ extending both $p_\xi$ and $p_\eta$.
+\end{proof}
+
+By \cref{thm:stage-capture}, when $\delta$ is regular uncountable (for
+instance $\delta = \omega_2$), every subset of a ground set $A$ of size
+$< \delta$ in the final extension $M[G_\delta]$---and in fact every real and
+every small family of reals---already appears in some intermediate model
+$M[G_\alpha]$ with $\alpha < \delta$. Combining this with a bookkeeping
+function enumerating all nice names for ccc posets on $\omega_1$ yields the
+classic Solovay--Tennenbaum theorem:
+
+\begin{theorem}[Solovay--Tennenbaum $\MA(\aleph_1)$ model \cite{solovay-tennenbaum-1971}]
+\label{thm:st-ma}
+Let $M$ be a countable transitive model of $\ZFC$ with $2^{\aleph_1} = \aleph_2$
+(for instance $M \models \GCH$). There is a finite-support ccc iteration
+$\mathbb{P}_{\omega_2}$ of length $\omega_2$ in $M$ forcing
+$\MA(\aleph_1) + \cont = 2^{\aleph_1} = \aleph_2$.
+\end{theorem}
+
+By identical bookkeeping over the restricted class of $\sigma$-centred posets
+on $\omega$ (fixing a Souslin tree $T \in M$ and noting that any
+$\sigma$-centred poset preserves $T$ as a Souslin tree, since each centred
+piece cannot contain two incompatible nodes forcing an uncountable antichain
+in $T$---in fact, the product of any $\sigma$-centred poset with a ccc poset
+is ccc!), one obtains the $\sigma$-centred variant:
+
+\begin{theorem}[$\MA(\sigma\text{-centred})$ with a Souslin tree]
+\label{thm:ma-sigma-souslin}
+Over a ground model $M \models \GCH$ with a normal binary Souslin tree
+$T \in M$, a finite-support iteration of length $\omega_2$ of all
+$\sigma$-centred posets on $\omega$ yields a model of
+\[
+  \MA(\sigma\text{-centred}) + \frakt = \cont = 2^{\aleph_1} = \aleph_2
+  + \text{``$T$ is a Souslin tree''} + \neg\MA(\aleph_1).
+\]
+\end{theorem}
+
+Adding $\NSV$ (Nyikos--Soukup--Veli\v{c}kovi\'c towers
+\cite{nyikos-soukup-velickovic-1995}) into the bookkeeping produces both
+$\MA(\aleph_1) + \NSV$ (Model~6, where $\NSV$ is forced by ccc posets over
+$\omega_1$) and the Souslin-preserving $\MA(\sigma\text{-centred}) + \NSVs$
+(Model~6b, using $\sigma$-centred tower-refining posets). And by taking an
+iteration of length $\aleph_{\omega+1}$ (or starting from a model with
+$\cont = \aleph_\omega$ or larger) one obtains large-continuum $\MA(\aleph_1)$
+models as well as Kunen-style $\sigma$-centred models separating
+$\frakp = \aleph_1 < \frakb = \fraks = \aleph_2$.
+
+\section{Pure-$\ZFC$ Construction of $\OCA + \MA(\aleph_1)$}
+\label{sec:oca-zfc}
+
+Recall Todor\v{c}evi\'c's \emph{Open Colouring Axiom} ($\OCA$,
+\cite{todorcevic-1989-oca}): for every separable metrizable space $X$ and
+every open subset $K_0 \subseteq [X]^2$ (identified with symmetric open
+subsets of $X \times X \setminus \Delta$), either $X$ is a countable union
+of $K_0$-homogeneous sets (pairs in $K_1 = [X]^2 \setminus K_0$), or there
+is an uncountable $K_0$-homogeneous subset $Y \subseteq X$.
+
+Although $\OCA$ is an immediate consequence of $\PFA$ (which uses a
+supercompact cardinal), Todor\v{c}evi\'c \cite{todorcevic-1989-oca} and
+Veli\v{c}kovi\'c \cite{velickovic-1992-oca} showed that $\OCA + \MA(\aleph_1)
++ \cont = 2^{\aleph_1} = \aleph_2$ is consistent relative to $\ZFC$ alone!
+
+\begin{theorem}[Pure-$\ZFC$ model of $\OCA + \MA(\aleph_1)$ \cite{todorcevic-1989-oca}]
+\label{thm:oca-zfc}
+Let $M$ be a countable transitive model of $\ZFC + \GCH$. There is a
+finite-support ccc iteration $\mathbb{P}_{\omega_2}$ of length $\omega_2$ in
+$M$ forcing $\OCA + \MA(\aleph_1) + \cont = 2^{\aleph_1} = \aleph_2$ (and
+hence $\neg\NSV$ and triviality of all autohomeomorphisms of
+$\beta\N\setminus\N$, \law{Tr}).
+\end{theorem}
+
+\begin{proof}[Proof structure]
+At each stage $\alpha < \omega_2$, bookkeeping hands us either a ccc poset
+$\dot{\mathbb{Q}}$ on $\omega_1$ (for $\MA(\aleph_1)$) or a pair
+$(\dot{X}, \dot{K}_0)$ where $\dot{X}$ is a separable metrizable space
+(coded as a subset of $2^\omega$ of size $\aleph_1$, which suffices since
+$\cont = \aleph_2$ and one handles larger $X$ by reflecting or ensuring
+every $K_0$ either has a countable $K_1$-decomposition or an uncountable
+$K_0$-clique). If $\dot{X}$ cannot be covered by countably many
+$K_1$-homogeneous sets, force with the \emph{Todor\v{c}evi\'c colouring poset}
+$\mathbb{P}(X, K_0)$ of finite $K_0$-homogeneous subsets of $X$, ordered by
+reverse inclusion.
+
+To ensure $\mathbb{P}(X, K_0)$ is ccc, first remove the countable union of
+all open sets whose intersections with $X$ can be covered by countably many
+$K_1$-homogeneous sets (leaving a nonempty subspace $X'$ in which every
+nonempty relatively open set is not $\sigma$-$K_1$-homogeneous), and then
+consider the finite-product colouring poset: given $\aleph_1$ finite
+$K_0$-homogeneous sets $\{a_\xi : \xi < \omega_1\}$ of the same size $n$,
+pass to a $\Delta$-system with root $R$ and remove $R$ to get pairwise
+disjoint $n$-tuples $b_\xi \subseteq X'$. Because $K_0$ is open in $[X']^2$,
+choose disjoint basic open neighbourhoods $U_{\xi, i}$ around the points of
+$b_\xi$ such that every pair from $U_{\xi, i} \times U_{\xi, j}$ ($i \neq j$)
+lies in $K_0$. Working with the induced open colouring on $[X']^n$, the
+absence of a countable $K_1$-decomposition of any nonempty relatively open
+subset of $X'$ ensures that $\mathbb{P}(X', K_0)$ has no uncountable
+antichain, proving ccc. (In the full iteration, a reflection argument at
+stage $\omega_2$ together with the $\MA(\aleph_1)$ stages handles all
+instances $(X, K_0)$ of size at most $\cont = \aleph_2$, since $\OCA$
+together with $\MA(\aleph_1)$ forces $\cont = \aleph_2$.)
+
+Crucially, this model requires \emph{no large cardinal hypothesis}: it lives
+purely over $L$ (or any ground of $\GCH$), and in \cref{ch:extremes-and-matrix}
+it serves as the equal-weight $10/16$ champion \law{martin} for the sixteen
+topological laws while simultaneously refuting $\NSV$ and making all
+autohomeomorphisms of $\beta\N\setminus\N$ trivial (\law{Tr}).
+\end{proof}
+
+\section{Preserving Ground Families Along Finite-Support Iterations}
+\label{sec:hitting-preservation}
+
+Every nontrivial finite-support iteration of length $\ge \omega$ adds Cohen
+reals at limit stages of countable cofinality, forcing $\covM \ge \cf(\delta)$
+when $\delta$ is a limit ordinal of uncountable cofinality (in particular,
+$\covM = \aleph_2$ at length $\omega_2$). Nevertheless, finite-support
+iterations can preserve \emph{small} witnesses for $\frakb = \aleph_1$,
+$\fraks = \aleph_1$, $\frakt = \aleph_1$, or $\frakp = \aleph_1$---provided
+every iterand satisfies a single uniform hitting condition!
+
+\begin{definition}[Eventually hitting families]
+\label{def:eventually-hitting}
+Let $A$ be an infinite set and let $\mathcal{H}$ be a family of ``large''
+subsets of $A$ (for instance, infinite subsets of $\omega$, or sets of
+functions dominating a given bound). A sequence $(x_\alpha)_{\alpha < \omega_1}$
+of elements in a target space $E$, together with a binary relation
+$\mathrm{Hit}(x, H)$ between $E$ and $\mathcal{H}$, \emph{eventually hits}
+$\mathcal{H}$ if for every $H \in \mathcal{H}$ there exists $\alpha < \omega_1$
+such that $\mathrm{Hit}(x_\beta, H)$ holds for all $\beta \ge \alpha$ (or,
+in the weaker unbounded/splitting form, for at least one $\beta < \omega_1$:
+for every $H \in \mathcal{H}$, $\exists \beta < \omega_1,\; \mathrm{Hit}(x_\beta, H)$).
+\end{definition}
+
+Three flagship examples in set-theoretic topology are all instances of
+hitting families of size $\aleph_1$:
+\begin{itemize}
+  \item \textbf{Unbounded families ($\frakb = \aleph_1$):} take
+    $x_\alpha \in \omega^\omega$ and say $x_\alpha$ hits $g \in \omega^\omega$
+    if $x_\alpha \not\le^* g$.
+  \item \textbf{Splitting families ($\fraks = \aleph_1$):} take
+    $S_\alpha \subseteq \omega$ and say $S_\alpha$ hits $A \in [\omega]^\omega$
+    if $S_\alpha$ splits $A$.
+  \item \textbf{Towers ($\frakt = \aleph_1$) and $\NSV$-towers:} take a
+    $\subseteq^*$-increasing sequence $(S_\alpha)_{\alpha < \omega_1}$ and say
+    $S_\alpha$ hits $A \in [\omega]^\omega$ if $A \cap S_\alpha$ is infinite.
+\end{itemize}
+
+\begin{theorem}[Finite-support preservation of hitting families]
+\label{thm:fs-hitting}
+Let $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
+be a finite-support ccc iteration in $M$ preserving $\omega_1$. Suppose that
+a ground-model family $\mathcal{X} = \{x_\alpha : \alpha < \omega_1\} \in M$
+eventually hits all relevant sets in $M$ (in the sense of a definable
+preservation schema such as ``for every $p \in \mathbb{P}$ and every
+$\mathbb{P}$-name $\dot{H}$ for a large set, some $x_\alpha$ is forced to
+hit $\dot{H}$'', strengthened to the countable-trace condition
+\emph{hits below} for each iterand $\dot{\mathbb{Q}}_\alpha$: for every
+condition $q \in \dot{\mathbb{Q}}_\alpha$ and every name $\dot{H}$ for a
+large set, the ground-model set
+$\{a : \exists r \le q,\; r \forces \check{a} \in \dot{H}\}$ is large, or
+equivalently every countable sequence of conditions gives a single ground
+large set met by $\dot{H}$). Then $\mathcal{X}$ remains a hitting family in
+$M[G_\delta]$.
+\end{theorem}
+
+\begin{proof}[Proof idea (limit step)]
+We check the preservation inductively on $\alpha \le \delta$. Successor steps
+hold directly by the \emph{hits below} property of $\dot{\mathbb{Q}}_\alpha$.
+At a limit stage $\delta$ of uncountable cofinality, every name $\dot{H}$ for
+a subset of $\omega$ (or function $\omega \to \omega$) has countable support
+and therefore lies in some $M[G_\beta]$ with $\beta < \delta$, where the
+inductive hypothesis applies. At a limit stage $\delta$ of countable
+cofinality, fix an increasing cofinal sequence $\beta_0 < \beta_1 < \cdots < \delta$
+and a condition $p \in \mathbb{P}_\delta$ forcing $\dot{H}$ to be large.
+Pick $\beta_0$ containing $\dom(p)$. For each $n < \omega$, define a
+$\mathbb{P}_{\beta_n}$-name $\dot{H}_n$ for the set of elements $a$ such that
+some extension of $p$ in $\mathbb{P}_\delta / G_{\beta_n}$ forces
+$\check{a} \in \dot{H}$. Each $\dot{H}_n$ is forced to be large (since
+$\dot{H}$ is forced to be a subset of $\dot{H}_n$). For a concrete case---say
+preserving an unbounded family $\mathcal{X} = \{f_\alpha : \alpha < \omega_1\}$
+across a finite-support iteration of \emph{Hechler} or \emph{random}
+forcing---for any single $\mathbb{P}_\delta$-name $\dot{g}$ for a function
+$\omega \to \omega$, pick a countable sequence of $\mathbb{P}_{\beta_n}$-names
+bounding $\dot{g}$ on tails: at each $n$, the outer bound in $M[G_{\beta_n}]$
+takes only countably many values for $\dot{g}(k)$ along maximal antichains,
+so the inductive hypothesis gives a single $f_\alpha$ (above a common stage
+$\sup_n \alpha_n < \omega_1$) escaping $\dot{g}$!
+\end{proof}
+
+This single preservation schema powers four cornerstone finite-support
+iterations of length $\omega_2$ over $M \models \GCH$:
+\begin{enumerate}
+  \item \textbf{Finite-support random iteration (Model A):} iterating random
+    forcing $\Random(1)$ with finite supports keeps $\frakb = \aleph_1$
+    (random forcing is $\omega^\omega$-bounding, so ground unbounded families
+    survive every successor and limit step!), while Cohen reals added at
+    limits drive $\covM = \aleph_2$, and random reals drive
+    $\nonM = \frakd = \aleph_2$, and $\fraks = \aleph_1$ as well because a
+    ground-model splitting family survives both random forcing and
+    finite-support limits).
+  \item \textbf{Finite-support Hechler iteration:} Hechler forcing
+    $\Hechler$ consists of pairs $(s, f)$ with $s \in \omega^{<\omega}$ and
+    $f \in \omega^\omega$, ordered by $(t, g) \le (s, f)$ if $s \subseteq t$,
+    $f \le g$, and $t(i) \ge f(i)$ for all $i \in \dom(t) \setminus \dom(s)$.
+    It is $\sigma$-centred and adds a dominating real over the ground model.
+    Iterating $\Hechler$ with finite supports of length $\omega_2$ yields
+    $\frakb = \frakd = \covM = \nonM = \cont = \aleph_2$ while keeping
+    $\fraks = \aleph_1$ (by Baumgartner--Dordal \cite{baumgartner-dordal-1985}:
+    a ground splitting family survives Hechler forcing!) and preserving
+    ground-model Souslin trees.
+  \item \textbf{Finite-support Canjar iteration:} iterating Mathias-style
+    forcings $\Mathias(\mathcal{U})$ associated with selective/Canjar
+    ultrafilters $\mathcal{U}$ that keep a fixed ground unbounded family
+    unbounded yields $\frakb = \aleph_1 < \fraks = \covM = \frakd = \nonM =
+    \cont = \aleph_2$ while preserving ground-model Souslin trees (Cell~3
+    in \cref{ch:realising-101}).
+  \item \textbf{Finite-support $Q$-set / narrow iterations:} interleaving
+    almost-disjoint coding posets (which are $\sigma$-centred!) with Hechler,
+    Canjar, or Cohen stages creates an uncountable $Q$-set while keeping
+    $\frakb = \aleph_1$ or $\fraks = \aleph_1$ and preserving Souslin trees.
+\end{enumerate}
+
+\section{Coherent Souslin Trees and Removing All Souslin Trees}
+\label{sec:coherent-souslin}
+
+How do we toggle Souslin's hypothesis (\law{O}) from false (\textsf{T}) to
+true (\textsf{S}) without disturbing cardinal characteristics or creating
+uncountable $Q$-sets? Standard $\MA(\aleph_1)$ destroys all Souslin trees,
+but it also raises $\frakt = \cont$ and forces an uncountable $Q$-set!
+
+The remedy is a \emph{coherent Souslin tree} $T \in M$ (built under $\Diam$):
+an $\omega_1$-tree $T \subseteq \omega_1^{<\omega_1}$ (or $2^{<\omega_1}$)
+such that any two nodes $s, t \in T$ at the same level $\alpha$ differ on
+only \emph{finitely} many coordinates below $\alpha$. Because of coherence,
+flipping finitely many bits yields automorphisms carrying any node to any
+other node at the same level!
+
+\begin{theorem}[Coherent-tree $\MA$ and killing all Souslin trees]
+\label{thm:coherent-tree}
+Let $M$ be a countable transitive model of $\ZFC + \GCH$ containing a coherent
+Souslin tree $T \in M$. Consider a finite-support iteration
+$\mathbb{P}_{\omega_2}$ of all ccc posets $\dot{\mathbb{Q}}$ of size
+$\aleph_1$ whose product $\dot{\mathbb{Q}} \times \check{T}$ remains ccc.
+\begin{enumerate}
+  \item $\mathbb{P}_{\omega_2}$ preserves $T$ as a Souslin tree and forces
+    $\MA_{\aleph_1}(\text{posets with ccc product with } T)$, together with
+    $\frakb = \fraks = \covM = \nonM = \frakd = \cont = 2^{\aleph_1} = \aleph_2$.
+  \item Now force over the resulting model with $T$ itself (ordered upside
+    down). Because $T$ is a Souslin tree, forcing with $T$ is ccc and adds
+    \emph{no new reals}!
+  \item In the final extension $M[G_{\omega_2}][b]$, \emph{Souslin's
+    hypothesis holds}: every Souslin tree $S \in M[G_{\omega_2}]$ either has
+    ccc product with $T$ (and is therefore specialised during the iteration)
+    or embeds a club-isomorphic copy of $T$ (in which case the generic branch
+    $b$ through $T$ induces a cofinal branch through $S$). Moreover, since $T$
+    adds no new reals, \emph{no uncountable $Q$-set exists} in $M[G_{\omega_2}][b]$.
+\end{enumerate}
+\end{theorem}
+
+The same observation explains why forcing with a Souslin tree destroys
+\emph{every} uncountable $Q$-set. Let $S \subseteq 2^{<\omega_1}$ be a binary
+Souslin tree over a transitive model $V$, and let $b$ be $S$-generic over $V$.
+Since $S$ is ccc and $\omega$-distributive (given countably many open dense
+sets $D_n$ of $S$, choose maximal antichains $A_n \subseteq D_n$; each $A_n$
+is countable, so all elements of $\bigcup_n A_n$ lie below some level
+$\alpha < \omega_1$, and any node on level $\alpha$ extends a member of every
+$D_n$), $V[b]$ has the exact same reals as $V$. Given any uncountable set
+$Q \subseteq 2^\omega$ in $V$, index an $\omega_1$-subset
+$\{q_\alpha : \alpha < \omega_1\} \subseteq Q$ and use the generic branch $b$
+to carve out $A = \{q_\alpha : \text{the } (\alpha+1)\text{-st step of } b
+\text{ is } 1\} \subseteq Q$. If $A$ were relatively $F_\sigma$ in $Q$, a
+single real $r \in V[b] = V$ would code the countable sequence of closed sets
+cutting out $A$, placing $A$ in $V$. Then some node $t \in S$ would decide
+every turning direction above level $\mathrm{ht}(t)$, contradicting that $S$
+splits above every node (every Souslin tree admits a pruned subtree with no
+maximal or non-splitting nodes).
+
+This one-paragraph argument simultaneously explains why:
+\begin{itemize}
+  \item Every Souslin-tree extension produces a \emph{plain} row
+    ($\law{E}$ holds, no uncountable $Q$-set) whenever $2^{\aleph_1} = \cont$;
+  \item Alternating Hechler forcing (or Cohen forcing) with the coherent-tree
+    forcing yields the \emph{plain} Souslin-free cells (Cells~1, 5, and~8 in
+    \cref{ch:realising-101}); and
+  \item Preserving a ground-model $Q$-set while forcing Souslin's hypothesis
+    (the $Q$-set \textsf{S} columns in \cref{ch:realising-101}) requires a
+    genuinely different approach: \emph{destroying proposed Souslin trees
+    directly} inside the iteration rather than forcing with a single Souslin
+    tree at the end!
+\end{itemize}

@@ -1,0 +1,263 @@
+\chapter{Topological Groups and Malykhin's Problem}
+\label{ch:topological-groups}
+
+The interaction between a Hausdorff topology and a group structure imposes
+rigid homogeneity and local-to-global constraints: a single point's
+neighbourhood filter determines the entire space. Yet set-theoretic
+independence cuts just as deeply here as in compact Hausdorff spaces. In
+this chapter we present the forcing-driven resolution of Malykhin's problem
+via the ideal dichotomy, $\CH$ and $\Diam$ counterexample groups,
+countably compactable and pseudocompact abelian groups, Ramsey and
+$\alpha_2$ convergence groups, Lindel\"of $P$-groups under $\PFA$, and
+extremally disconnected Boolean groups from normal ultrafilters.
+
+\section{Malykhin's Problem and the Hru\v{s}\'ak--Shibakov Ideal Dichotomy}
+\label{sec:malykhin-problem}
+
+In 1978, Malykhin asked one of the most famous questions in the theory of
+topological groups:
+
+\begin{quote}
+\emph{Must every countable Fr\'echet--Urysohn Hausdorff topological group be
+metrizable?}
+\end{quote}
+
+(Equivalently, since a countable topological group is metrizable if and only
+if it is first countable, must every countable Fr\'echet--Urysohn group have
+a countable neighbourhood base at the identity?) Under $\CH$, $\MA(\aleph_1)$,
+or even $\frakp = \frakb$, counterexamples exist in profusion (constructed
+by Malykhin, Nyikos, and Shibakov via maximal ideals or ladder-like
+topologies on $\bigoplus_\omega \Z/2\Z$ or $\Q$). Yet in 2017, Hru\v{s}\'ak
+and Shibakov stunned the field by proving that the answer is consistently
+\emph{yes} (without large cardinals!).
+
+\subsection{The Obstruction on $\N$}
+
+The proof divides cleanly into a purely topological reduction in $\ZFC$ and
+a forcing construction of a combinatorial \emph{ideal dichotomy}. Suppose
+for a contradiction that $G$ is a countable, nonmetrizable, Fr\'echet--Urysohn,
+Hausdorff topological group. Fix a bijection $e : \N \xrightarrow{\sim} G$
+and a non-identity element $g \in G \setminus \{1\}$. Pull back three
+families to $\N$:
+\begin{itemize}
+  \item $\mathcal{I} = \{X \subseteq \N : e[X] \text{ is nowhere dense in } G\}$
+    (a proper ideal on $\N$ containing all finite sets);
+  \item $\mathcal{D} = \{d \subseteq \N : G \setminus e[d] \in \mathcal{N}(1)\}$
+    (the ideal of complements of identity neighbourhoods);
+  \item $\mathcal{C} = \{c \subseteq \N : e[c] \text{ converges to } 1\}$
+    (note that every $c \in \mathcal{C}$ is almost disjoint from every
+    $d \in \mathcal{D}$).
+\end{itemize}
+Because $G$ is a group, the translation/twist map
+$(a, b) \mapsto e^{-1}(\mathrm{twist}_g(e(a), e(b)))$ transfers the group
+multiplication onto $\N$. Because $G$ is Fr\'echet--Urysohn and nonmetrizable,
+the triple $(\mathcal{I}, \mathcal{D}, \mathcal{C})$ satisfies four
+combinatorial axioms:
+\begin{enumerate}
+  \item \textbf{Small tests:} given $X \in \mathcal{I}$ and countably many
+    sets $F_j$, there is a sequence of infinite subsets $E_i \subseteq X$
+    (pairwise almost disjoint from each $F_j$) such that every converging
+    sequence from outside $X$ interacts with some $E_i$ in a controlled way.
+  \item \textbf{Splitting:} for any countable family $(X_i)_{i<\omega}$ of
+    subsets of $\N$, there exists $d \in \mathcal{D}$ such that for every
+    $i$, either $X_i \cap d$ is not nowhere dense (so $e[X_i \cap d]$ is
+    somewhere dense) or $X_i$ misses $d$ up to $\mathcal{I}$.
+  \item \textbf{Covering under twist:} for any countable family of binary
+    relations $R_i$ on $\N$ covering the graph of the twist map (for all
+    $a \neq 1$, either $R_i(a, b)$ or $R_i(a, ab^{-1})$), there is a
+    convergent set $c \in \mathcal{C}$ witnessing non-nowhere-denseness.
+  \item \textbf{Extraction:} every set $A \subseteq \N$ either contains an
+    infinite subset in $\mathcal{D}$ (controlled by the twist map) or an
+    infinite convergent sequence $c \in \mathcal{C}$.
+\end{enumerate}
+
+\subsection{Forcing the Dichotomy}
+
+The \emph{ideal dichotomy} asserts that no triple
+$(\mathcal{I}, \mathcal{D}, \mathcal{C})$ on $\N$ satisfies these
+obstruction axioms (along with the dual sequential-group and ideal-group
+variants for sequential and $k_\omega$ countable groups). A countable-support
+proper forcing iteration---alternating selective ultrafilter/Mathias-like
+stages that diagonalise potential ideals $\mathcal{I}$ with stages that
+defeat proposed covering families $(R_i)$ and capture potential
+counterexample topologies---destroys every candidate obstruction over a
+ground model of $\CH$ (with no large cardinal hypothesis!). In the
+resulting model:
+\begin{itemize}
+  \item Every countable Fr\'echet--Urysohn Hausdorff topological group is
+    metrizable (an affirmative answer to Malykhin's problem).
+  \item Every countable sequential Hausdorff topological group is either
+    metrizable or contains an open copy of the Fr\'echet--Urysohn fan /
+    $S_\omega$ hierarchy as prescribed by the Hru\v{s}\'ak--Shibakov
+    classification of sequential and ideal groups.
+\end{itemize}
+
+\section{$\CH$ and $\Diam$ Counterexample Groups}
+\label{sec:ch-counterexample-groups}
+
+On the opposite side of the independence ledger, $\CH$ and $\Diam$ supply
+extraordinarily pathological Hausdorff topological groups:
+
+\begin{itemize}
+  \item \textbf{A perfectly normal, hereditarily separable, non-Lindel\"of
+    group ($\CH$).} Constructing a \emph{hereditarily finally dense} (HFD)
+    subgroup $G \le (\Z/2\Z)^{\omega_1}$ in the sense of Hajnal and Juh\'asz
+    whose points are determined by countably many coordinates yields a
+    Hausdorff topological group that is hereditarily separable, completely
+    normal, has $G_\delta$ points, and is \emph{perfectly normal} (every
+    closed subset of an HFD set differs by only finite sets from a subset
+    depending on countably many coordinates). Yet for every countable ordinal
+    $\gamma$, infinitely many elements of $G$ vanish on an interval ending at
+    $\gamma$ while only finitely many vanish on a tail---preventing
+    Lindel\"ofness!
+  \item \textbf{A separable extremally disconnected group with a closed
+    discrete set of size $\cont$ ($\CH$).} In the style of Malykhin, put an
+    extremally disconnected Hausdorff group topology on the Boolean group
+    $Q \oplus H$, where $Q$ is countable and dense and $H$ has a basis
+    $\{x_\xi : \xi < \omega_1\}$ whose tails generate the identity
+    neighbourhoods of $H$. Passing to the index-$2$ subgroup $G$ of
+    elements with an \emph{even} number of $H$-basis terms keeps $Q \subseteq
+    G$ (so $G$ is separable and extremally disconnected), while the elements
+    $\{x_0 + x_\xi : \xi \neq 0\}$ form a closed discrete subset of size
+    $\aleph_1 = \cont$ (their unique accumulation point $x_0$ lies outside
+    $G$!). By Jones's lemma, $G$ is not normal; by Fleissner's analogue, it
+    fails even weaker separation properties.
+  \item \textbf{Null sequences and finite linear forms on a Boolean cube.}
+    Maintaining a ``suitable'' family of null sequences---where on each row,
+    infinitely many finite linear forms vanish on every term of any given
+    finite subfamily---allows one to construct characters respecting
+    convergence with arbitrarily late nonzero values on the coordinate
+    vectors of every row. This yields sharp separations between
+    pseudocompact, countably compact, and convergent-sequence properties in
+    Boolean topological groups.
+\end{itemize}
+
+\section{Countably Compactable and Pseudocompact Abelian Groups}
+\label{sec:cc-abelian-groups}
+
+When does an infinite abelian group admit a countably compact (without
+nontrivial convergent sequences) or pseudocompact Hausdorff group topology?
+Forcing settles several delicate rows of the classification:
+\begin{itemize}
+  \item \textbf{Wide groups and free abelian groups.} Using selective
+    ultrafilters and $\MA$-style or $\CH$-style constructions, one builds
+    countably compact Hausdorff group topologies on prescribed abelian groups
+    with no nontrivial convergent sequences, while simultaneously controlling
+    which finite powers $G^n$ remain countably compact (recall that
+    countable compactness of $G^2$ can fail even when $G$ is countably
+    compact, though $k$-cascade countable compactness forces $G^k$ to be
+    countably compact).
+  \item \textbf{Final-row separations.} Combining countable-support proper
+    iterations with combinatorial matrix / row principles resolves whether
+    pseudocompact abelian groups of controlled weight or cardinality must
+    be metrizable or contain nontrivial convergent sequences, cleanly
+    separating the $\CH$/$\MA$ constructions from $\ZFC$ bounds.
+\end{itemize}
+
+\section{Ramsey and $\alpha_2$ Convergence Groups}
+\label{sec:ramsey-alpha2-groups}
+
+Arhangel'ski\u{\i}'s sheaf-amalgamation properties $\alpha_1$--$\alpha_4$
+classify how countably many sequences converging to a point can be combined:
+a space is \emph{$\alpha_2$} if given countably many sequences converging to
+$x$, there is a single sequence converging to $x$ meeting infinitely many
+terms of each (equivalently, choosing one element from each).
+
+By a theorem of Nyikos, every $\alpha_4$ Fr\'echet--Urysohn topological
+group is $\alpha_3$ (and in fact under $\PFA$ or in the Laver model, every
+Fr\'echet--Urysohn group obeys strong Ramsey-type convergence laws). By
+constructing \emph{mask} families of finite subsets and comparing the Laver
+model (where $\frakb > \aleph_1$ and $\omega$-hitting families shrink to
+size $\aleph_1$) against $\CH$ (where diagonalisation builds $\alpha_2$
+groups failing $\alpha_1$ and vice versa), forcing pinpoints precisely
+which implications among the $\alpha_i$ properties and the Ramsey
+convergence properties hold for Hausdorff topological groups.
+
+\section{Lindel\"of $P$-Groups Under $\PFA$}
+\label{sec:lindelof-p-groups}
+
+A $P$-space is one in which every $G_\delta$ set is open (equivalently, every
+countable intersection of open sets is open). A famous question asks whether
+every Lindel\"of $P$-group (or every Lindel\"of $P$-space with good
+algebraic structure) satisfies strong cardinality or chain bounds, and how
+thin-branch structures behave in Lindel\"of $P$-groups.
+
+Under the Proper Forcing Axiom ($\PFA$, assuming a supercompact cardinal),
+every tree of height $\omega_1$ and width controlled by countable
+intersections of clopen sets in a Lindel\"of $P$-group admits either a
+cofinal branch or a refining decomposition. This thin-branch dichotomy rules
+out pathological Lindel\"of $P$-groups under $\PFA$, contrasting sharply
+with $\CH$ constructions where inverse limits of countable-box products
+build non-trivial Lindel\"of $P$-groups of cardinality $\aleph_1$ with
+large character or unusual quotient behaviour.
+
+\section{Extremally Disconnected Groups From Normal Ultrafilters}
+\label{sec:sipacheva-group}
+
+We close with one of the oldest and most striking large-cardinal questions
+in topological algebra, due to Arhangel'ski\u{\i} (1967):
+
+\begin{quote}
+\emph{Does there exist in $\ZFC$ a nondiscrete extremally disconnected
+Hausdorff topological group?}
+\end{quote}
+
+Recall that a space is \emph{extremally disconnected} if the closure of
+every open set is open. By a theorem of Frol\'ik, a nondiscrete extremally
+disconnected group cannot be compact (nor even have a nontrivial convergent
+sequence). Under $\CH$, Malykhin constructed a countable extremally
+disconnected Hausdorff group (using a Ramsey ultrafilter), and in fact one
+can even make it separable with a closed discrete set of size $\cont$ as in
+\cref{sec:ch-counterexample-groups}.
+
+In 2021, Sipacheva proved that a \emph{normal ultrafilter} (equivalently, a
+measurable cardinal!) yields an extraordinarily simple, canonical
+extremally disconnected Boolean group that is simultaneously a $P$-space!
+
+\begin{theorem}[Sipacheva's normal-ultrafilter Boolean group]
+\label{thm:sipacheva-group}
+Let $\mathcal{U}$ be a normal ultrafilter on a linear order (specifically, a
+$\kappa$-complete normal ultrafilter on a measurable cardinal $\kappa$).
+Equip the Boolean group $G = \bigoplus_{i \in \kappa} \Z/2\Z$ with the
+group topology generated by the open subgroups
+\[
+  H_A = \{g \in G : \supp(g) \subseteq A\}
+  \qquad (A \in \mathcal{U}).
+\]
+Then $G$ is a nondiscrete, Hausdorff, extremally disconnected topological
+group and a $P$-space!
+\end{theorem}
+
+\begin{proof}[Proof idea]
+For every $A \in \mathcal{U}$, $H_A$ is an open (hence clopen) subgroup of
+$G$, and $\bigcap_{A \in \mathcal{U}} H_A = \{0\}$ because $\mathcal{U}$ is
+nonprincipal, so $G$ is Hausdorff and nondiscrete. Because $\mathcal{U}$ is
+countably complete (indeed $\kappa$-complete), any countable intersection
+$\bigcap_n H_{A_n} = H_{\bigcap_n A_n}$ is open, making $G$ a $P$-space.
+
+To prove extremal disconnectedness, define on $G \setminus \{0\}$ the map
+$m(g) = \min \supp(g)$. This map is \emph{locally constant} away from $0$:
+if $g \neq 0$, pick $A \in \mathcal{U}$ avoiding all elements $\le m(g)$
+(possible since $\mathcal{U}$ is nonprincipal); then for every $h \in H_A$,
+$\min \supp(g + h) = m(g)$. Given any open set $O \subseteq G$ with
+$0 \in \cl{O} \setminus O$, we must show $0 \in \Int(\cl{O})$ (by
+homogeneity, it suffices to check closure at $0$). For each $A \in
+\mathcal{U}$, $O \cap H_A$ is nonempty; apply normality (Fodor's pressing-down
+lemma / diagonal intersection!) to the regressive-like structure of the
+minimum supports of elements of $O$ to find a single $B \in \mathcal{U}$ such
+that $H_B \subseteq \cl{O}$. Explicitly, the map sending each $g \in G
+\setminus \{0\}$ to its support interacts with $\mathcal{U}$'s normality
+property so that the set of minimal supports witnessing membership in $O$
+either avoids a set in $\mathcal{U}$ (contradicting $0 \in \cl{O}$) or
+contains a diagonal intersection forcing an entire subgroup $H_B$ into
+$\cl{O}$.
+\end{proof}
+
+Because a measurable cardinal is a strictly stronger large-cardinal
+hypothesis than $\ZFC$ (and cannot exist in $L$ by Scott's theorem),
+Sipacheva's theorem does \emph{not} use a supercompact cardinal---only a
+measurable cardinal---and raises the tantalising boundary between
+$\CH$/$\MA$-style countable extremally disconnected groups (which exist
+without large cardinals) and the $\ZFC$ existence of nondiscrete extremally
+disconnected groups, which remains famously open (and is tied to whether
+there exists a non-trivial $P$-point-like filter on a group in $\ZFC$).

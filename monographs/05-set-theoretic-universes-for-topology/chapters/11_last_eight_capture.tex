@@ -1,0 +1,533 @@
+\chapter{The Last Eight Universes: Guided Capture Iterations}
+\label{ch:last-eight-capture}
+
+Ninety-three of the \NumExactProfiles\ admissible profiles of our thirteen
+exact laws yielded to the classical toolkit of \cref{ch:realising-101}. Eight
+profiles resisted every standard iteration: all six profiles of Cell~2 and
+the two $Q$-set profiles of Cell~6. Every one of them demands
+\[
+  \frakt = \covM = \aleph_1 < \frakb = \frakd = \nonM = \cont = \aleph_2
+\]
+together with an uncountable strong measure zero set $U \subseteq 2^\omega$
+(so Borel's conjecture fails, $\neg\law{Z}$). Six of the eight also require
+$\fraks = \aleph_2$, and four require an uncountable $Q$-set---forcing
+$\covM = \aleph_1 < \frakb$, $\neg\law{Z}$, and an uncountable $Q$-set to
+coexist inside one universe.
+
+This chapter begins with the structural obstructions that explain why naive
+adaptations of Cohen, random, Laver, or creature forcing fail here, and then
+constructs all eight profiles over a common ground model without large
+cardinals.
+
+\section{Combinatorial Obstructions in Cells 2 and 6}
+\label{sec:capture-obstructions}
+
+Before building a forcing, it pays to understand what the axioms of Cells~2
+and~6 forbid. Fix a subset $U \subseteq 2^\omega$ of cardinality $\aleph_1$
+with strong measure zero, and assume $\covM = \aleph_1 < \frakb$.
+
+\subsection{Why Adding Random Reals Over $\MA(\aleph_1)$ Cannot Give a $Q$-Set}
+
+In \cref{sec:cell6-random}, adding $\aleph_2$ random reals to a model of
+$\MA(\aleph_1)$ produced both non-$Q$-set Souslin-free rows of Cell~6. Why
+cannot adding $\aleph_1$ random reals over $\MA(\aleph_1)$ yield the $Q$-set
+rows?
+
+\begin{proposition}[Increasing-union obstruction to $Q$-sets]
+\label{prop:increasing-union-no-qset}
+Suppose that $2^\omega = \bigcup_{\xi < \omega_1} R_\xi$ is an increasing
+union of proper subsets $R_\xi \subsetneq 2^\omega$, each closed under finite
+joins and arithmetical definability. Then $2^\omega$ contains \emph{no}
+uncountable $Q$-set.
+\end{proposition}
+
+\begin{proof}
+Suppose for a contradiction that $X = \{x_\alpha : \alpha < \omega_1\}
+\subseteq 2^\omega$ consists of distinct reals. For each $\xi < \omega_1$,
+let $b_\xi \in 2^\omega$ code the countable sequence
+$(x_{\omega\xi + n})_{n < \omega}$, choose $\zeta(\xi) \ge \xi$ with
+$b_\xi \in R_{\zeta(\xi)}$, and pick a real $r_\xi \notin R_{\zeta(\xi)}$.
+Define $Y \subseteq X$ by setting $x_{\omega\xi + n} \in Y \iff r_\xi(n) = 1$.
+If $Y$ were relatively $F_\sigma$ in $X$, some real code $d \in 2^\omega$
+would cut out $Y$ from $X$. Pick $\xi$ with $d \in R_\xi \subseteq
+R_{\zeta(\xi)}$. Then $r_\xi$ is arithmetical in the join of $d$ and $b_\xi$
+(to compute $r_\xi(n)$, read $x_{\omega\xi+n}$ from $b_\xi$ and test whether
+it lies in the $F_\sigma$ set coded by $d$), forcing $r_\xi \in R_{\zeta(\xi)}$,
+a contradiction.
+\end{proof}
+
+In an extension by $\aleph_1$ random reals over $\MA(\aleph_1)$ (or over any
+model of $\cont = \aleph_1$), the reals decompose as the increasing union of
+the reals in the proper initial subalgebras---immediately ruling out every
+uncountable $Q$-set.
+
+\subsection{Thinness, Countable Sections, and the Diagonal-Guess Condition}
+
+Call a sequence of binary strings $(s_i)_{i<\omega}$ a \emph{guess} of $U$ if
+every $u \in U$ extends infinitely many $s_i$. Say that $U$ is
+\emph{captured along $f \in \omega^\omega$} if there exist finite sets $S_n$
+of at most $n$ strings of length $f(n)$ such that for every $u \in U$,
+$u \restriction f(n) \in S_n$ for all sufficiently large $n$.
+
+\begin{theorem}[Obstructions for strong measure zero under $\covM = \aleph_1 < \frakb$]
+\label{thm:cell26-obstructions}
+Assume $\covM = \aleph_1 < \frakb$, and let $U \subseteq 2^\omega$ be a strong
+measure zero set of cardinality $\aleph_1$.
+\begin{enumerate}
+  \item \textbf{Countable sections stay strong measure zero and avoid $Q$-sets.}
+    Let $K \subseteq 2^\omega \times 2^\omega$ be a closed relation, write
+    $K_x = \{y : (x, y) \in K\}$, and set
+    \[
+      T = \bigcup \{K_x : x \in U,\; K_x \text{ is countable}\}.
+    \]
+    Then $T$ has strong measure zero, and $T$ meets every $Q$-set in a
+    \emph{countable} set. (More generally, if $(u_j)_{j<\omega}$ is a
+    sequence of continuous maps $2^\omega \to 2^\omega$, then fewer than
+    $\covM$ distinct limits $\lim_j u_j(y)$ with $y \in T$ can lie in any
+    $Q$-set; in Cell~2, passing to a subsequence unsplit by all $\aleph_1$
+    bit tests converges on every $x \in U$ and hits any $Q$-set only
+    countably often.)
+  \item \textbf{$\sigma$-scatteredness (thinness).} For any strictly
+    increasing $f \in \omega^\omega$, call $Y \subseteq 2^\omega$ \emph{fat}
+    if some initial segment $v$ of a point in $Y$ has the property that every
+    $w \supseteq v$ occurring as an initial segment in $Y$ has two extensions
+    of length $f(|w|)$ occurring in $Y$. Then $U$ is covered by countably
+    many closed sets $K_n$ such that no $U \cap K_n$ contains a fat subset.
+  \item \textbf{Diagonal-guess joint condition.} Let $Z \subseteq 2^\omega$
+    have size strictly less than $\frakb$. For each $u \in 2^\omega$ and
+    $j < \omega$, let $C_j(u) \subseteq 2^\omega$ be a clopen set of measure
+    at most $2^{-j}$ depending on only finitely many bits of $u$. Then the
+    set of $z \in Z$ such that $\exists u \in U$ with $z \in C_j(u)$ for
+    infinitely many $j$ has Lebesgue measure zero.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof idea]
+(1) Since $U$ is strong measure zero and $|U| = \aleph_1 < \frakb$, every
+subset $A \subseteq U$ is Rothberger (bounding the refinement lengths of
+open covers uniformly by $d \in \omega^\omega$, then choosing one cylinder of
+length $d(n)$ per $n$). Given continuous maps $f_n : 2^\omega \to \omega$,
+partition $\omega$ into infinite blocks $B_i$; on $A = \{x \in U : K_x
+\text{ countable}\}$, compactness of $2^\omega$ makes the set of $x \in A$
+for which every $y \in K_x$ matches a fixed assignment $v \in \omega^{B_i}$
+somewhere in $B_i$ a relatively open cover of $A$. Rothberger selection
+yields a single $g \in \omega^\omega$ matching $f_n(y)$ infinitely often for
+every $y \in T$. Applying this to prefix codes proves that $T$ has strong
+measure zero. On a $Q$-set $Q$ of size $\aleph_1 < \frakb$, any family of
+functions $a_n : Q \to \omega$ agrees eventually on each $y \in Q$ with
+continuous readings $f_n : 2^\omega \to \omega$ (label the closed pieces of
+the fibres of $a_n$ and bound stabilization lengths uniformly). If $T \cap Q$
+were uncountable, the matching characterization of $\covM$ would supply
+functions $a_n$ on $T \cap Q$ that no single $g \in \omega^\omega$ matches
+even once---a contradiction.
+
+(2) Otherwise, counting how often a point of a fat subset meets a fast guess
+yields a function agreeing infinitely often with every member of a family
+witnessing $\covM$, contradicting $\covM < \frakb$.
+
+(3) For each bad $z \in Z$, pick $u_z \in U$ and the infinite set $D_z =
+\{j : z \in C_j(u_z)\}$. Because $|Z| < \frakb$, there is an interval
+partition $(I_i)$ of $\omega$ such that every $D_z$ meets almost all $I_i$.
+Let $f(i)$ bits of $u$ determine $C_j(u)$ for all $j \in I_i$, and pick a
+guess $(s_i)$ of $U$ with $|s_i| = f(i)$. Then every bad $z$ lies in
+infinitely many sets $\bigcup_{j \in I_i} C_j(s_i)$, whose measures have a
+finite sum---so the bad set is null by Borel--Cantelli.
+\end{proof}
+
+An analogous narrow-set version of (3) shows that if a $Q$-set $X$ is built
+by the creature coding posets of \cref{sec:cs-cells}, then $X$ must be
+generic \emph{over} $U$, not conversely. Moreover, naive attempts to combine
+capture with creature coding fail for two distinct reasons:
+\begin{itemize}
+  \item \textbf{Cohen leakage:} adding a dominating real and an unsplit real
+    while blindly preserving capture along uniform pair-guesses repeated after
+    Laver steps drives $\covM$ up to $\aleph_2$.
+  \item \textbf{Measured-creature blindness:} any measured creature poset
+    whose legal values are inherited by subcreatures and where every
+    large-measure subset contains a subcreature can force $U$ to be captured
+    along $f$ only if $U$ was \emph{already} captured along $f$ in the ground
+    model.
+\end{itemize}
+
+The way around all of these obstructions is to fix a \emph{single} family of
+perfect trees $J$ at the very beginning, so that finite tuples of late points
+of $U$ behave like $J^n$-generic tuples over countable elementary submodels,
+and to perform \emph{weakened} capture step by step: instead of capturing
+$U$ along every function of an extension simultaneously, each capture step
+handles one earlier speed $f$, while countable supports with coherent guides
+keep $\covM = \aleph_1$ throughout.
+
+\section{Overview of the Eight Guided-Capture Constructions}
+\label{sec:eight-overview}
+
+\Cref{tab:eight-models} lists the eight remaining profiles and the exact
+architecture used for each. Notice that in Cell~6~$Q$~\textsf{T} there are
+two completely different proofs: the full signed guided-capture iteration
+(which also delivers 6~$Q$~\textsf{S}) and a remarkably short one-random-real
+route starting from 2~$Q$~\textsf{T} (\cref{sec:one-random-6qt}).
+
+\begin{table}[htbp]
+\centering
+\caption{The eight profiles of Cells~2 and~6 completed by guided capture. All eight satisfy $\frakt = \covM = \aleph_1 < \frakb = \frakd = \nonM = \cont = \aleph_2$ and $\neg\law{Z}$, with no large cardinal hypothesis.}
+\label{tab:eight-models}
+\begin{tabular}{@{}lccccp{5.5cm}@{}}
+\toprule
+Profile & $\fraks$ & $2^{\aleph_1}$ & $Q$-set & Souslin & Construction \\
+\midrule
+2 power \textsf{T} & $\aleph_2$ & $>\aleph_2$ & no & yes & Guided capture \\
+2 power \textsf{S} & $\aleph_2$ & $>\aleph_2$ & no & no & Guided capture + mixed $H_i$ iteration \\
+2 plain \textsf{T} & $\aleph_2$ & $\aleph_2$ & no & yes & Power collapse of 2 power \textsf{T} \\
+2 plain \textsf{S} & $\aleph_2$ & $\aleph_2$ & no & no & Power collapse of 2 power \textsf{S} \\
+2 $Q$ \textsf{T}   & $\aleph_2$ & $\aleph_2$ & yes & yes & Guided capture + coding alphabet \\
+2 $Q$ \textsf{S}   & $\aleph_2$ & $\aleph_2$ & yes & no & Guided capture + coding + tree steps \\
+6 $Q$ \textsf{T}   & $\aleph_1$ & $\aleph_2$ & yes & yes & One random real over 2 $Q$ \textsf{T} (or signs) \\
+6 $Q$ \textsf{S}   & $\aleph_1$ & $\aleph_2$ & yes & no & Guided capture + coding + trees + signs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Fixed Perfect Trees, Ultrafilter Guides, and Coherent Supports}
+\label{sec:capture-engine}
+
+We work over a common ground $V$ satisfying $\CH + \Diam$, with
+$2^{\aleph_1} = \aleph_3$ for the power rows (prepared by
+$\Add(\omega_1, \aleph_3)$) and $2^{\aleph_1} = \aleph_2$ for the $Q$-set
+rows. Set $\kappa = \omega_2$.
+
+\subsection{The Rapid Scale, the Set $U$, and the Perfect Tree Order $J$}
+
+Define a rapid integer scale $(m_j)_{j<\omega}$ by setting $m_0 \ge 16$,
+$e_0(n) = n$, $e_{r+1}(n) = 2^{e_r(n)}$, and $m_{j+1} = e_{j+3}(m_j)$. Then
+for every fixed $r$,
+\[
+  \Bigl(\prod_{k<j} e_r(m_k)\Bigr)^j = m_j^{o(1)},
+\]
+so products, power sets, and polynomial-length vectors of alphabets stay
+within the same family of bounded-exponent alphabets, and any fixed finite
+iteration of taking square roots of widths $\lfloor m_j^\epsilon \rfloor$
+remains available.
+
+Using $\Diam$, build a sequence $U = \{u_\nu : \nu < \omega_1\}$ of distinct
+points in $2^\omega$ together with a ccc poset $J$ of perfect subsets of
+$2^\omega$ (containing all basic cylinders and closed under nonempty cylinder
+restrictions) satisfying:
+\begin{enumerate}
+  \item Every finite power $J^l$ is ccc and has the \emph{Sacks property}:
+    given a name for a function in $\omega^\omega$, a condition, and any
+    ground-model width $h(j) \to \infty$, some refinement forces inclusion
+    at every $j$ in a ground-model list of width $h(j)$.
+  \item Every condition of $J$ contains $u_\nu$ for unboundedly many $\nu$.
+  \item For every countable elementary submodel $M$ containing the
+    construction, any tuple of $l$ distinct points of $U \setminus M$ forms a
+    $J^l$-generic over $M$ (via membership in closed sets).
+\end{enumerate}
+From these properties, $U$ satisfies two invariants that we recover at every
+cut $i \le \kappa$ of the iteration:
+\begin{itemize}
+  \item \textbf{Section property:} for every Borel relation $B(x, y)$ on a
+    finite power of $U$ (with $y$ a single variable), there is a countable
+    $D \subseteq U$ such that whenever some $y \in U$ outside the entries of
+    $x$ satisfies $B(x, y)$, some $y \in D$ does so too.
+  \item \textbf{Localization:} for every Borel map $g : U^n \to \prod_j H_j$
+    into an admissible alphabet sequence, there is a \emph{ground-model}
+    list $(L_j)$ of the requested width $\lfloor m_j^\epsilon \rfloor$ such
+    that $g(x)(j) \in L_j$ for all sufficiently large $j$ (threshold
+    depending on $x$), for every $x \in U^n$.
+\end{itemize}
+(When a $Q$-set is required, we also select in $V$ a second sequence
+$X = \{x_\xi : \xi < \omega_1\}$ of words in $\prod_j m_j$ that eventually
+avoid every ground-model list of width $\lfloor \sqrt{m_j} \rfloor$.)
+
+\subsection{Ultrafilter Guides and Countable-Support Pure Decisions}
+
+A \emph{guide} at a coordinate $i < \kappa$ specifies the fixed part of a
+forcing condition (for an ultrafilter tree step, its stem) such that two
+conditions sharing the same guide have a common refinement at that guide.
+In a preliminary countably closed, $\kappa$-cc forcing $A_\kappa$ over
+$\CH$, we lay down countable families of partial guide assignments on
+countable subsets of $\kappa$ that agree modulo finite sets on every
+pairwise overlap. Let $W = V[A_\kappa]$, and for $D \subseteq \kappa$ let
+$T_D$ be the poset of \emph{patterns} (countable partial assignments on $D$
+coherent with the generic family).
+
+In $W$, we define the actual iteration $P_i$ ($i \le \kappa$) together with
+auxiliary orders $\Theta_{i,n}$ starting with $J^n$ ($n$ \emph{extra
+vertices}, so $\Theta_{i,0} = P_i$). Because two conditions with overlapping
+countable supports disagree on only finitely many guides, the pattern
+preparation yields three pillars at every cut $i \le \kappa$:
+\begin{enumerate}
+  \item \textbf{Countable chain condition} of all $\Theta_{i,n}$ (and size
+    $\le \aleph_1$ for $i < \kappa$), even with countable supports!
+  \item \textbf{Pure decisions:} any name for an integer or finite-alphabet
+    decision can be decided without changing the guide on the tail $T_i$.
+  \item \textbf{Narrow list preservation:} every new word in an admissible
+    product $\prod_j H_j$ is eventually contained in a ground-model list of
+    width $\lfloor m_j^\epsilon \rfloor$. Taking the union of $\aleph_1$
+    ground lists shows that the old reals cover the space with $\aleph_1$
+    meagre sets, yielding $\covM = \aleph_1$ in the final model!
+\end{enumerate}
+
+\subsection{Borel Filter Choices and the Extra-Vertex Induction}
+
+At each ultrafilter-tree step, we must choose ultrafilters uniformly over
+all finite parameter tuples $x \in U^n$ so that the new branch captures $U$
+at a prescribed speed $f$ (putting a finite list covering $U$ into the branch)
+and keeps every new word inside a narrow ground list. Using the section
+property, an inductive Borel choice lemma reduces any countable collection of
+Borel finite-partition requests with arbitrary parameter tuples to the
+parameter-free case ($m = 0$) over a countable elementary subset
+$D \subseteq U$.
+
+Three types of Boolean algebras feed into this ultrafilter selection:
+\begin{itemize}
+  \item a countable alphabet $I$ (ordinary alphabet for pure capture, or the
+    coding alphabet of \cref{sec:capture-coding} for $Q$-sets);
+  \item the Boolean completion of a normal Souslin tree $S$ (presented on
+    single countable levels);
+  \item a Borel algebra of $k$ additional vertices on $U^k$ modulo the
+    $\sigma$-ideal of sets containing no tuple of distinct entries outside a
+    countable subset of $U$.
+\end{itemize}
+
+The heart of the proof is the \emph{extra-vertex induction} on cuts
+$i \le \kappa$, maintaining simultaneously:
+\begin{enumerate}
+  \item ccc, pure decisions, and localization for every $\Theta_{i,n}$, with
+    complete forgetful embeddings $\Theta_{i,n} \hookrightarrow \Theta_{i,n+k}$
+    and vertex-permutation isomorphisms;
+  \item \textbf{Induced genericity:} for suitable countable elementary
+    submodels $M$ (carrying a generic pattern on $M \cap \kappa$) and every
+    tuple $x$ of $n$ distinct points of $U \setminus M$, the tuple $x$
+    together with the actual coordinate generics induces a
+    $\Theta_{i,n}$-generic over $M$, giving the extension $N_i(x)$;
+  \item \textbf{Extension (quotient) property:} for any Boolean value
+    $b \in M$ of $\Theta_{i,n+k}$ with projection $\pi b$ to $\Theta_{i,n}$,
+    $\pi b$ holds at $x$ in $N_i(x)$ if and only if outside every countable
+    forbidden subset of $U$ there exist $k$ further distinct points $y \in U$
+    outside $M$ and $x$ with $b$ true at $(x, y)$;
+  \item both invariants (section property and ground-model localization) of
+    $U$ hold in $W_i = W[G_i]$.
+\end{enumerate}
+
+For \textbf{Cell~2 power~\textsf{T}}, only the ordinary alphabet and
+ultrafilter-tree steps (using the \emph{same} ultrafilter at every node of a
+given tree step, which adds an unsplit real and forces $\fraks = \aleph_2$
+along with a dominating real forcing $\frakb = \aleph_2$) are needed. The
+extension induction succeeds through $\kappa = \omega_2$, and
+\cref{prop:power-collapse} immediately yields \textbf{Cell~2 plain~\textsf{T}}.
+
+\section{Coding a $Q$-Set and Killing Souslin Trees}
+\label{sec:capture-coding}
+
+To add an uncountable $Q$-set (obtaining \textbf{Cell~2~$Q$~\textsf{T}}),
+replace the ordinary alphabet at coding stages by a disjoint union $I =
+\bigsqcup_{j<\omega} I_j$ of blocks of size $m_j$. In the ground model $V$,
+assign independent fair signs $\sigma_p(s) \in \{-1, +1\}$ ($p < m_j$,
+$s \in I_j$) so that for all sufficiently large $j$ and all nonempty
+$A \subseteq m_j$ with $|A| \le j$, the character
+$\chi_A(s) = \prod_{p \in A} \sigma_p(s)$ satisfies
+\[
+  \bigl|\mathbb{E}_{I_j} \chi_A\bigr| \le m_j^{-1/4}.
+\]
+(This exists by Hoeffding's inequality and a union bound.)
+
+To code a subset $Y \subseteq \omega_1$, let $B_\xi \subseteq I$ collect all
+letters $s \in I_j$ whose sign in column $x_\xi(j)$ equals $+1$ if $\xi \in Y$
+and $-1$ if $\xi \notin Y$. Call $V_0 \subseteq I$ \emph{large} if for some
+rational $0 < d \le 1/4$ and integer $c \ge 1$ there are witnesses of
+arbitrarily high order $n$: a block $j \ge n$, a probability measure $\mu$ on
+$V_0 \cap I_j$, and an exceptional set $E \subseteq m_j$ with $|E| \le c
+m_j^{1/4}$ such that
+\[
+  \bigl|\mu(\chi_A)\bigr| \le m_j^{-d}
+  \qquad (\emptyset \neq A \subseteq m_j \setminus E,\; |A| \le n).
+\]
+Call $V_0$ \emph{positive} if $V_0 \cap B_F$ is large for every finite
+$F \subseteq \omega_1$ (where $B_F = \bigcap_{\xi \in F} B_\xi$).
+
+Two finite estimates govern this ideal:
+\begin{itemize}
+  \item \textbf{Conditioning:} given a witness of order $2n$, conditioning on
+    any event of measure $a \ge m_j^{-d/10}$ preserves order $n$ (with
+    exponent $d/8$ and constant $c+1$) by the Gram-matrix Bessel bound on
+    characters; in particular, finite unions of non-large sets are non-large.
+  \item \textbf{Thinning:} random sampling shrinks the support of $\mu$ to
+    size at most $m_j^\tau$ while preserving small character correlations.
+\end{itemize}
+Moreover, ground-model localization of the exceptional sets $E_j(u)$ reduces
+testing positivity over all finite $F \subseteq \omega_1$ to testing only
+countably many finite subsets $F \subseteq D$ inside a countable closure $D$,
+making positivity Borel! Thus the ultrafilters contain every $B_\xi$, so along
+the generic branch both $Y$ and $X \setminus Y$ are relatively $F_\sigma$ in
+$X$. Interleaving coding stages for all $\aleph_2$ subsets of $\omega_1$ with
+capture stages yields \textbf{Cell~2~$Q$~\textsf{T}}.
+
+\subsection{Eliminating Souslin Trees: Individual Destruction vs.\ Mixed Iteration}
+
+The two Souslin-free strategies diverge cleanly according to $2^{\aleph_1}$:
+\begin{itemize}
+  \item \textbf{Individual destruction (Cell~2~$Q$~\textsf{S} and
+    Cell~6~$Q$~\textsf{S}).} Because $2^{\aleph_1} = \aleph_2$, we can book
+    all candidate normal splitting Souslin trees along $\omega_2$ stages
+    (allotting $\omega_1$ guides to each such stage). At a scheduled tree $S$,
+    the extra-vertex quotient either provides a way to kill $S$ using extra
+    branches, or else forcing with $S$ works directly inside the enlarged
+    orders $\Theta_{i,n}$. Either way, $S$ is destroyed without losing the
+    section property, localization, or $Q$-set coding.
+  \item \textbf{Large-power mixed iteration (Cell~2 power~\textsf{S} and
+    plain~\textsf{S}).} When $2^{\aleph_1} = \aleph_3 > \aleph_2$, there are
+    too many Souslin trees to list individually. Fix the entire ccc chain
+    $(P_i)_{i \le \kappa}$ first (including $\kappa$ unbounded discrete
+    coordinates that permit guide-pattern permutations), and define in each
+    $W_i = W[G_i]$ an auxiliary antichain-destroying iteration $H_i$ by
+    $H_{i+1} = H_i * R(T_i)$ (where $R(T_i)$ uses conditional promises to add
+    uncountable antichains to all Souslin trees while preserving ccc of the
+    tail pattern order $T_i$), taking coherent threads of nonzero Boolean
+    values at limits of countable cofinality and direct unions at uncountable
+    cofinality. Simultaneous induction proves the tower-master assertion,
+    ccc of $T_\beta$, absence of new countable sequences of ordinals, and
+    the $\aleph_2$-cc (via pattern permutations). Thus $H_\kappa$ destroys
+    every Souslin tree without adding reals, preserving $\covM = \aleph_1 <
+    \frakb = \frakd = \fraks = \nonM = \cont = \aleph_2 < 2^{\aleph_1}$ and
+    $\neg\law{Z}$. That yields \textbf{Cell~2 power~\textsf{S}}; collapsing
+    $2^{\aleph_1}$ via \cref{prop:power-collapse} gives \textbf{Cell~2
+    plain~\textsf{S}}.
+\end{itemize}
+
+\section{Cell~6 with a $Q$-Set: Sign Polynomials and Germ Labels}
+\label{sec:cell6-signs}
+
+To lower $\fraks$ from $\aleph_2$ to $\aleph_1$ while keeping the guided
+capture and $Q$-set machinery, we can no longer use the \emph{same}
+ultrafilter at every node of an ultrafilter tree step (which adds an unsplit
+real). Instead, we use \emph{different} ultrafilters across nodes, coordinated
+by a family of $\aleph_1$ sign sequences $z_\alpha \in \{-1, +1\}^I$
+($\alpha < \omega_1$) prepared in a preliminary countably closed forcing.
+
+The preserved invariant at every cut is a bounded-degree multilinear
+polynomial inequality: for every sequence $(F_n)$ in the model of square-free
+real polynomials in signs $z_a \in \{-1, +1\}$ with uniformly bounded degree
+$d$, uniformly bounded sup norm, and
+\[
+  \sup_{L \neq \emptyset} \sum_n |[L] F_n| < \infty,
+\]
+every row assignment $c = z_\alpha$ satisfies
+\begin{equation}
+\label{eq:sign-ineq}
+  \limsup_{n \to \infty} \bigl(F_n(c) - [\emptyset] F_n\bigr) \ge 0.
+\end{equation}
+Here $[\emptyset] F_n$ is the constant term (mean under independent fair
+signs). Applying \eqref{eq:sign-ineq} to $\pm$ the variables along any
+infinite subset of $\omega$ guarantees that some $z_\alpha$ takes both signs
+infinitely often---so the family of rows is a splitting family of size
+$\aleph_1$, forcing $\fraks = \aleph_1$!
+
+Three technical ingredients make \eqref{eq:sign-ineq} survive ultrafilter
+choices and countable-support limits:
+\begin{enumerate}
+  \item \textbf{Analytic estimates.} By multilinearity, polarization, and the
+    hypercontractive fourth-moment bound $\|G\|_4 \le 3^{d/2} \|G\|_2$, finite
+    restrictions converge uniformly over the sign cube, and in bounded degree
+    and norm $\max_L |[L] F| \to 0 \implies \|F\|_2 \to 0$ uniformly in the
+    variable set.
+  \item \textbf{Germ labels.} When pushing a bounded polynomial field $F_s$
+    through an ultrafilter $D$, distinct variable-valued germs modulo $D$ are
+    assigned distinct output variables via an injective labelling $\Lambda_D$
+    fixing constant germs, defining a transferred polynomial $K_D F$ whose
+    coefficients are the $D$-limits of those of $F_s$.
+  \item \textbf{Simultaneous finite intersections on the coding alphabet.}
+    To impose finitely many sign constraints $f_j(s)$ (with prescribed signs
+    $\varepsilon_j$) together with bounded-error requirements
+    $|R_{\ell,s}(z_\alpha)| < \delta$ and finitely many column prescriptions
+    $B_F$, split the coordinates into \emph{frozen} (constant on a large
+    fibre), \emph{heavy} (carrying an atom of mass $\ge (\log m_j)^{-2}$),
+    and \emph{light} coordinates. For any subset $D \subseteq m_j \setminus E_j$
+    of at most $t$ external columns, bounded differences controls the
+    correlation polynomials $Z_D(z) = \mu((L_s(z) - p)\chi_D(s))$ so that
+    $\Delta_{n,j}(z) = \sum_D Z_D(z)^{2r}$ has uniformly bounded norm and
+    expectation tending to $0$. Combining these with the frozen/heavy
+    indicator and the squared error penalty $K \sum_\ell R_{\ell,s}(z)^2$
+    yields positive finite intersections via \eqref{eq:sign-ineq}.
+\end{enumerate}
+
+At limits, a transfer induction carries \eqref{eq:sign-ineq} through every
+proper cut, delivering \textbf{Cell~6~$Q$~\textsf{S}} (and, without tree
+destruction stages, \textbf{Cell~6~$Q$~\textsf{T}}).
+
+\section{A Shorter Route to Cell~6~$Q$~\textsf{T}: One Random Real}
+\label{sec:one-random-6qt}
+
+For \textbf{Cell~6~$Q$~\textsf{T}} alone---where Souslin's hypothesis is not
+required---a remarkably short argument avoids the polynomial inequality
+entirely: \emph{start with Cell~2~$Q$~\textsf{T} and add a single random real}.
+
+\begin{theorem}[One random real over Cell~2~$Q$~\textsf{T}]
+\label{thm:one-random-6qt}
+Let $N$ be a model of Cell~2~$Q$~\textsf{T} constructed as in
+\cref{sec:capture-coding}, with $Q$-set $X = \{x_\xi : \xi < \omega_1\}
+\subseteq \prod_{n \ge 1} m_n$. Let $r$ be a single random real over $N$,
+viewed as independent fair bits $r(n, i) \in \{0, 1\}$ for $n \ge 1$ and
+$i < m_n$. Then $N[r]$ satisfies \textbf{Cell~6~$Q$~\textsf{T}}:
+$\fraks = \frakt = \covM = \aleph_1 < \frakb = \frakd = \nonM = \cont =
+2^{\aleph_1} = \aleph_2$, $\neg\law{Z}$, an uncountable $Q$-set ($X$ itself),
+and a Souslin tree.
+\end{theorem}
+
+\begin{proof}
+By the list property of the Cell~2~$Q$~\textsf{T} iteration, for any
+sequence of lists $L_n \subseteq m_n$ of size at most $4(n+1)^4$ in $N$, all
+but countably many $\xi < \omega_1$ satisfy $x_\xi(n) \notin L_n$ eventually.
+
+\emph{Covering number $\covM = \aleph_1$.} Given a random-algebra name $w$
+for a word in $\prod_n m_n$, let $L_n$ consist of all letters with
+$\Pr(w(n) = i) \ge 1/n^2$ (so $|L_n| \le n^2$). Pick $\xi$ eventually avoiding
+$L_n$; then $\sum_n \Pr(w(n) = x_\xi(n)) < \infty$, so $w$ is almost surely
+eventually different from $x_\xi$. Thus the $\aleph_1$ meagre sets
+$\{w : w(n) \neq x_\xi(n) \text{ eventually}\}$ still cover the product,
+giving $\covM = \aleph_1$.
+
+\emph{Splitting number $\fraks = \aleph_1$ (and $\frakt = \aleph_1$).} Set
+$F_\xi = \{n \ge 1 : r(n, x_\xi(n)) = 1\}$. Given a name $G$ for an infinite
+subset of $\N_{\ge 1}$, suppose for a contradiction that uncountably many
+$\xi$ admit a bit $b$ and threshold $N_0$ such that
+$D_\xi = \{\forall n \in G \cap [N_0, \infty),\; r(n, x_\xi(n)) = b\}$ has
+positive probability. By clopen approximation in measure, thin to an
+uncountable set of $\xi$ and a single nonempty clopen set $E$ with
+$\Pr(E \setminus D_\xi) < \Pr(E)/16$. For $1 \le N \le n$, put
+$A_{N,n} = E \cap \{n = \min(G \cap [N, \infty))\}$ and $p_{N,n} =
+\Pr(A_{N,n})$. List $i < m_n$ if some $1 \le N \le n$ has $p_{N,n} \ge 1/n^2$
+and $|\Pr(A_{N,n} \cap \{r(n, i) = b\}) - p_{N,n}/2| \ge p_{N,n}/4$. Because
+the signs $2\mathbf{1}_{\{r(n,i)=b\}} - 1$ are orthonormal as $i$ varies,
+Bessel's inequality bounds the number of such $i$ for each pair $(N, n)$ by
+$4/p_{N,n} \le 4n^2$, so the union over $N \le n$ has size at most $4n^3$.
+Choose a retained $\xi$ eventually avoiding these lists, and pick $N > N_0$
+past the exceptions with $\sum_{n \ge N} 1/n^2 < \Pr(E)/2$. The events
+$A_{N,n}$ ($n \ge N$) partition $E$ modulo null sets; those with
+$p_{N,n} \ge 1/n^2$ carry measure $> \Pr(E)/2$, and on each of them the
+conditional probability that $r(n, x_\xi(n)) \neq b$ exceeds $1/4$. Thus
+$\Pr(E \setminus D_\xi) > \Pr(E)/8$, a contradiction. Therefore $\{F_\xi :
+\xi < \omega_1\}$ is a splitting family (and also builds a tower of length
+$\omega_1$, confirming $\frakt = \aleph_1$).
+
+\emph{$X$ remains a $Q$-set.} Given a name for a subset $Y \subseteq X$,
+approximate the membership event of each $x \in X$ by clopen sets $E_{x,n}$
+with error at most $2^{-n}$. Because $X$ is a $Q$-set in $N$ of size
+$\aleph_1 < \frakb$, the integer code of $E_{x,n}$ is a pointwise limit of
+continuous functions on the ambient product, and a single eventual bound on
+stabilization lengths yields continuous maps $f_n$ in $N$ such that
+$f_n(x) = \mathrm{code}(E_{x,n})$ eventually for every $x \in X$. By
+Borel--Cantelli, $x \in Y \iff r \in E(f_n(x))$ eventually holds with Boolean
+value $1$ for every $x \in X$, which is manifestly $F_\sigma$ in $x$. The
+same argument for $X \setminus Y$ shows that $X$ stays a $Q$-set.
+
+\emph{Remaining values.} A single measure algebra is $\omega^\omega$-bounding
+(preserving $\frakb > \aleph_1$ and old strong measure zero sets, so
+$\neg\law{Z}$), ccc of size at most $\cont$ (keeping $\cont = 2^{\aleph_1} =
+\aleph_2$), and Knaster (preserving the ground-model Souslin tree).
+\end{proof}
+
+With \cref{ch:realising-101,ch:last-eight-capture} complete, \emph{every one
+of the \NumExactProfiles\ admissible profiles of the thirteen exact
+topological laws is realised over a common ground model without large
+cardinals}, and all \NumExactProfiles\ appear simultaneously as the exact
+spectrum of the single Boolean lottery forcing of \cref{thm:spectrum-lottery}.

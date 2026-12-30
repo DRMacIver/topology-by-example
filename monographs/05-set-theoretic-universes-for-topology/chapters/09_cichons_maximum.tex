@@ -1,0 +1,288 @@
+\chapter{Cicho\'n's Maximum and the 512-Model Cube}
+\label{ch:cichons-maximum}
+
+In Part~\ref{part:laws} we saw that five of the thirteen exact topological
+laws---\law{Hu} ($\frakb > \aleph_1$), \law{M} ($\nonM > \aleph_1$), \law{R}
+($\covM > \aleph_1$), \law{Me} ($\frakd > \aleph_1$), and \law{BN}
+($\cont = \aleph_1$)---are read directly off Cicho\'n's diagram. How freely
+can the ten entries of Cicho\'n's diagram be separated from one another?
+And how much of topology does Cicho\'n's diagram actually determine?
+
+In this chapter we present the celebrated theorem of Goldstern, Kellner,
+Mej\'ia, and Shelah \cite{goldstern-kellner-mejia-shelah-2019} separating
+all ten entries of Cicho\'n's diagram simultaneously \emph{without large
+cardinals}, sharpen it to a single generic extension containing all
+$2^9 = 512$ intermediate models corresponding to strictness patterns along
+the diagram's linear order, and compare this cube directly with the
+\NumExactProfiles\ topological profiles.
+
+\section{Separating All Ten Entries Without Large Cardinals}
+\label{sec:cichon-max}
+
+Recall the ten entries of Cicho\'n's diagram (\cref{fig:vandouwen-cichon}):
+$\aleph_1$, $\addN$, $\covN$, $\addM$, $\frakb$, $\nonM$, $\covM$, $\frakd$,
+$\cofM$, $\nonN$, $\cofN$, and $\cont$. Because of the two ZFC identities
+$\addM = \min(\frakb, \covM)$ and $\cofM = \max(\frakd, \nonM)$ (Miller--Truss),
+at most ten distinct values can appear simultaneously: $\aleph_1$ together
+with the nine cardinals
+\begin{equation}
+\label{eq:cichon-linear-order}
+  \aleph_1 \le \addN \le \covN \le \frakb \le \nonM \le \covM \le \frakd
+  \le \nonN \le \cofN \le \cont.
+\end{equation}
+(This is the ``left-to-right'' linear order; note that in general $\ZFC$ does
+not decide $\covM \le \nonM$ or $\nonM \le \covM$, nor $\frakb \le \covN$
+versus $\covN \le \frakb$.)
+
+\begin{theorem}[Cicho\'n's maximum without large cardinals \cite{goldstern-kellner-mejia-shelah-2019}]
+\label{thm:cichon-maximum}
+Let $\kappa_1 \le \kappa_2 \le \kappa_3 \le \kappa_4 \le \kappa_5 \le \kappa_6
+\le \kappa_7 \le \kappa_8 \le \lambda$ be cardinals such that
+$\kappa_1, \dots, \kappa_8$ are regular uncountable and
+$\lambda^{\aleph_0} = \lambda$. Then there exists a ccc forcing poset
+$\mathbb{P}$ that forces
+\begin{align*}
+  \addN &= \kappa_1, & \covN &= \kappa_2, & \frakb &= \kappa_3, \\
+  \nonM &= \kappa_4, & \covM &= \kappa_5, & \frakd &= \kappa_6, \\
+  \nonN &= \kappa_7, & \cofN &= \kappa_8, & \cont  &= \lambda.
+\end{align*}
+In particular, taking $\kappa_i = \aleph_{i+1}$ and $\lambda = \aleph_{10}$
+(or $\aleph_\omega$ is excluded by $\lambda^{\aleph_0}=\lambda$, so take
+$\lambda = \aleph_{\omega+1}$ or $\aleph_{10}$) separates all ten values in
+Cicho\'n's diagram simultaneously without any large cardinal hypothesis.
+\end{theorem}
+
+\begin{proof}[Architecture of the proof]
+The construction combines four ideas (originally using strongly compact
+cardinals in \cite{goldstern-kellner-shelah-2019}, and freed from large
+cardinals in \cite{goldstern-kellner-mejia-shelah-2019} via Boolean
+subalgebras and elementary-submodel thinning):
+\begin{enumerate}
+  \item \textbf{The left half ($\addN, \covN, \frakb, \nonM$).} Start with a
+    finite-support ccc iteration $\mathbb{P}^0$ adding reals of four
+    controlled types so that the left half of Cicho\'n's diagram achieves
+    $\aleph_1 < \kappa_1 < \kappa_2 < \kappa_3 < \kappa_4$ (using
+    $\sigma$-centred localization posets for $\addN$, subalgebras of random
+    forcing for $\covN$, Hechler forcing for $\frakb$, and Cohen forcing for
+    $\nonM$, with $\kappa_5 = \lambda$ temporarily on the right). Specifically,
+    one uses the \emph{relational characterization} of each cardinal
+    characteristic ($\mathbf{R} = (A, B, R)$: $\mathfrak{b}(\mathbf{R})$
+    and $\mathfrak{d}(\mathbf{R})$) and tracks, for every iterand condition,
+    the exact ground-model set of names on which it depends. (A subtle
+    bookkeeping fact is that even when a name is countably generated, the
+    transitive closure of all its dependencies can be uncountable;
+    windowed bookkeeping records the least dependency sets uniformly.)
+  \item \textbf{Controlling the right half by thinning (complete subalgebras).}
+    Rather than forcing the right half sequentially with large cardinals
+    (as in the Boolean ultrapower method of
+    \cite{goldstern-kellner-shelah-2019}), one constructs inside
+    $\mathbb{P}^0$ a carefully chosen \emph{complete subalgebra}
+    $\mathbb{B} \subseteq \mathrm{ro}(\mathbb{P}^0)$ closed under countable
+    operations and under chosen witness bounds for the dual characteristics
+    $\covM, \frakd, \nonN, \cofN$. Specifically, for each of the four
+    right-hand cardinals $\kappa_5, \kappa_6, \kappa_7, \kappa_8$, one
+    builds an increasing tower of elementary submodels of length $\kappa_i$
+    and preserves its generic witnesses while discarding extraneous
+    coordinates outside the subalgebra. Because $\mathbb{B}$ is a complete
+    subalgebra of a ccc Boolean algebra, $\mathbb{B}$ is automatically ccc!
+  \item \textbf{Simultaneous satisfaction of all nine equations.} The
+    localization, meagre-order, category, and null relational invariants
+    transfer directly between the ambient universe and the submodel generic
+    extensions $M[G \cap \mathbb{B}]$: witnesses on the left remain
+    unbounded/small because no new escaping real is added at the wrong
+    cofinality, while witnesses on the right remain dominating/covering
+    because the subalgebra was explicitly closed under the relevant
+    predicting functions.
+  \item \textbf{Arbitrary ground models and ambient reflection.} Carrying out
+    the construction over a countable collapse of an initial segment of the
+    universe with prescribed regular cardinals $\kappa_1, \dots, \kappa_8$
+    and $\lambda$, and then reflecting the forcing relation back up to the
+    ambient universe, yields a single ccc forcing poset forcing all nine
+    equalities simultaneously---with no $\GCH$ assumption and no regularity
+    assumption on $\lambda$ (only $\lambda^{\aleph_0} = \lambda$). \qedhere
+\end{enumerate}
+\end{proof}
+
+\section{The 512-Model Cube in One Generic Extension}
+\label{sec:cichon-cube}
+
+The thinning mechanism of \cref{thm:cichon-maximum} does more than produce
+one model with all ten entries separated: by selecting, for each of the
+nine successive inequalities in \eqref{eq:cichon-linear-order}, whether to
+close the subalgebra tightly (forcing equality) or loosely (forcing strict
+inequality), we obtain an entire Boolean cube of $2^9 = 512$ intermediate
+models inside a \emph{single} generic extension!
+
+Let $e \subseteq \{0, 1, \dots, 8\}$ denote a \emph{strictness pattern}:
+$i \in e$ means that the $i$-th inequality in the ordered list
+\[
+  (\aleph_1,\; \addN,\; \covN,\; \frakb,\; \nonM,\; \covM,\; \frakd,\; \nonN,\; \cofN,\; \cont)
+\]
+is strict ($<$), and $i \notin e$ means equality ($=$). Order patterns by
+inclusion of their sets of strict gaps: $e \le f \iff e \subseteq f$.
+
+\begin{theorem}[The 512-model Cicho\'n cube]
+\label{thm:cichon-cube}
+Over a ground model $M$ of $\ZFC + \CH$, there exists a single ccc forcing
+poset $\mathbb{P}$ and a commutative diagram of complete subalgebras
+$(\mathbb{B}_e)_{e \subseteq \{0,\dots,8\}}$ of $\mathrm{ro}(\mathbb{P})$
+such that for every $\mathbb{P}$-generic filter $G$ over $M$, writing
+$M_e = M[G \cap \mathbb{B}_e]$:
+\begin{enumerate}
+  \item In $M_e$, the ten entries of Cicho\'n's diagram satisfy the exact
+    strictness pattern $e$ (the $i$-th inequality is strict if and only if
+    $i \in e$).
+  \item Model inclusion agrees \emph{exactly} with pattern inclusion:
+    \[
+      M_e \subseteq M_f \iff e \subseteq f.
+    \]
+  \item For every vertex $e$, there exists a real $a_e \in \omega^\omega \cap
+    M_e \setminus M$ that separates $e$ from every pattern not containing it:
+    $a_e \in M_f \iff e \subseteq f$.
+  \item Every strict refinement $e \subsetneq f$ admits a ccc quotient step
+    from any generic extension at $e$ to a generic extension at $f$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  >=Stealth,
+  vnode/.style={
+    draw=accentteal,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\scriptsize,
+    minimum width=1.12cm,
+    minimum height=0.52cm,
+    inner sep=2pt
+  },
+  cnode/.style={
+    draw=linknavy,
+    fill=boxbg,
+    rounded corners=2pt,
+    font=\scriptsize,
+    align=center,
+    minimum width=2.55cm,
+    minimum height=0.88cm,
+    inner sep=3pt
+  }
+]
+  % Top: linear order with 9 gap slots
+  \node[font=\footnotesize\bfseries, text=accentteal] at (5.8, 3.65)
+    {Nine gap slots along the linear order (all $2^9 = 512$ strictness patterns in one extension)};
+  \node[vnode] (x0) at (0.0, 2.8) {$\aleph_1$};
+  \node[vnode] (x1) at (1.3, 2.8) {$\addN$};
+  \node[vnode] (x2) at (2.6, 2.8) {$\covN$};
+  \node[vnode] (x3) at (3.9, 2.8) {$\frakb$};
+  \node[vnode] (x4) at (5.2, 2.8) {$\nonM$};
+  \node[vnode] (x5) at (6.5, 2.8) {$\covM$};
+  \node[vnode] (x6) at (7.8, 2.8) {$\frakd$};
+  \node[vnode] (x7) at (9.1, 2.8) {$\nonN$};
+  \node[vnode] (x8) at (10.4, 2.8) {$\cofN$};
+  \node[vnode] (x9) at (11.7, 2.8) {$\cont$};
+
+  \foreach \a/\b/\lbl in {x0/x1/0, x1/x2/1, x2/x3/2, x3/x4/3, x4/x5/4, x5/x6/5, x6/x7/6, x7/x8/7, x8/x9/8} {
+    \draw[->, thick, accentteal] (\a) -- node[above=4pt, font=\tiny, fill=white, inner sep=0.6pt] {\lbl} (\b);
+  }
+
+  % Highlight the 5 topologically read cardinals
+  \draw[dashed, thick, amber, rounded corners=3pt] (3.25, 2.38) rectangle (7.15, 3.22);
+  \draw[dashed, thick, amber, rounded corners=3pt] (11.08, 2.38) rectangle (12.32, 3.22);
+  \node[font=\tiny\sffamily, text=amber] at (5.2, 2.15)
+    {four topological coordinates: \law{Hu}, \law{M}, \law{R}, \law{Me}};
+  \node[font=\tiny\sffamily, text=amber] at (11.7, 2.15) {$\neg$\law{BN}};
+
+  % Bottom: 4-corner comparison over L
+  \node[font=\footnotesize\bfseries, text=linknavy] at (5.8, 1.35)
+    {Independently toggling \law{R} ($\covM > \aleph_1$) and \law{M} ($\nonM > \aleph_1$) over $L$ (with $\frakb = \fraks = \frakt = \aleph_1$, $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$, Souslin tree)};
+
+  \node[cnode] (cohen)  at (1.5, 0.3) {\textbf{Cohen} $\Add(\omega, \omega_2)$\\[-1pt]\law{R}: Yes \quad \law{M}: No};
+  \node[cnode] (fsrand) at (5.8, 0.3) {\textbf{FS Random} ($\omega_2$)\\[-1pt]\law{R}: Yes \quad \law{M}: Yes};
+  \node[cnode] (rand)   at (1.5, -0.85) {\textbf{Iterated Sacks} ($\omega_2$)\\[-1pt]\law{R}: No \quad \law{M}: No};
+  \node[cnode] (ralg)   at (5.8, -0.85) {\textbf{Random algebra} $\Random(\omega_2)$\\[-1pt]\law{R}: No \quad \law{M}: Yes};
+
+  \draw[<->, thick, linknavy] (cohen) -- (fsrand);
+  \draw[<->, thick, linknavy] (cohen) -- (rand);
+  \draw[<->, thick, linknavy] (fsrand) -- (ralg);
+  \draw[<->, thick, linknavy] (rand) -- (ralg);
+
+  \node[font=\scriptsize, align=left, text=linknavy] at (9.9, -0.25)
+    {Note: the Random algebra\\has $\covM = \aleph_1 < \nonM$,\\reversing the middle\\inequality $\nonM \le \covM$\\of the linear order above.};
+\end{tikzpicture}
+\caption{Top: the nine gap slots of the 512-model Cicho\'n cube
+(\cref{thm:cichon-cube}). Bottom: four classical constructions over $L$
+separating \law{R} and \law{M} independently while keeping six of the
+original ten laws false.}
+\label{fig:cichon-cube-corners}
+\end{figure}
+
+Notice how remarkably different the 512-model cube is from a mere list of
+512 existence proofs: the inclusion relations between intermediate models
+match the partial order of strictness patterns exactly, and moving from $e$
+to any $f \supseteq e$ is achieved by forcing with the ccc quotient
+$\mathbb{B}_f / (G \cap \mathbb{B}_e)$.
+
+\section{How Much Topology Does Cicho\'n's Diagram Determine?}
+\label{sec:cichon-vs-topology}
+
+Five of the thirteen exact topological laws depend only on whether the five
+cardinals
+\[
+  \frakb \le \nonM \le \covM \le \frakd \le \cont
+\]
+exceed $\aleph_1$. Testing this monotonicity chain in the ordering
+\eqref{eq:cichon-linear-order} produces just \textbf{six} possible truth
+strings (from all five above $\aleph_1$ down to all five equal to $\aleph_1$).
+\cref{tab:cichon-cube-comparison} compares the 512 vertices of the cube
+against the \NumExactProfiles\ exact topological profiles.
+
+\begin{table}[htbp]
+\centering
+\caption{Comparing the 512 vertices of the Cicho\'n cube against the \NumExactProfiles\ exact topological profiles.}
+\label{tab:cichon-cube-comparison}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+$(\frakb, \nonM, \covM, \frakd, \cont)$ above $\aleph_1$ & Cube vertices & Matching 101-profiles \\
+\midrule
+$(+, +, +, +, +)$ & 448 & 15 \\
+$(-, +, +, +, +)$ &  32 & 12 \\
+$(-, -, +, +, +)$ &  16 &  6 \\
+$(-, -, -, +, +)$ &   8 &  6 \\
+$(-, -, -, -, +)$ &   7 & 12 \\
+$(-, -, -, -, -)$ &   1 &  2 \\
+\midrule
+Total matching & 512 & 53 \\
+Profiles at no vertex & --- & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two sharp lessons emerge immediately from \cref{tab:cichon-cube-comparison}
+and \cref{fig:cichon-cube-corners}:
+\begin{enumerate}
+  \item \textbf{A fixed ordering hides independent topological worlds.}
+    In the cube, the linear order forces $\nonM \le \covM$, so $48$ of the
+    \NumExactProfiles\ topological profiles appear at \emph{no} vertex of the
+    cube (for instance, the Cohen model has $\nonM = \aleph_1 < \covM$, and
+    the finite-support random model has $\frakb = \aleph_1 < \covM, \nonM$).
+    Indeed, comparing four constructions over $L$---Cohen, Random algebra,
+    finite-support Random iteration, and iterated Sacks---all four share
+    $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$, a Souslin tree, and
+    $\frakb = \fraks = \frakt = \aleph_1$, yet realise all four combinations
+    of \law{R} ($\covM > \aleph_1$) and \law{M} ($\nonM > \aleph_1$)!
+  \item \textbf{Fixing the entire diagram still leaves topology free.}
+    Under $\CH$, every single entry of Cicho\'n's diagram collapses to
+    $\aleph_1$, yet both signs of Souslin's hypothesis (\law{O}) remain
+    consistent. Stronger still, starting from \emph{any} vertex of the cube,
+    one can pass to either complete $\CH$ profile (with a Souslin tree or
+    with Souslin's hypothesis) in at most two strict Boolean steps that add
+    \emph{no new reals}! Thus one can even alternate between the two $\CH$
+    profiles---toggling whether every ccc linearly ordered space is
+    separable---arbitrarily many times while leaving the entire Cicho\'n
+    diagram completely frozen.
+\end{enumerate}
+
+In Part~\ref{part:universes}, we turn from Cicho\'n's diagram alone to the
+full set of \NumExactProfiles\ topological profiles and their
+twenty-seven-law extensions.

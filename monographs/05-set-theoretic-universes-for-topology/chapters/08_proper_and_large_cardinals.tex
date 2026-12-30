@@ -1,0 +1,420 @@
+\chapter{Proper Forcing, Countable-Support Iterations, and Large Cardinals}
+\label{ch:proper-and-large-cardinals}
+
+Finite-support iterations preserve the countable chain condition, yet every
+nontrivial finite-support iteration of infinite length adds Cohen reals. To
+force Borel's conjecture, preserve small splitting or covering numbers
+alongside $\frakb > \aleph_1$, construct guided capture iterations, or force
+the Proper Forcing Axiom ($\PFA$), we must leave finite supports behind and
+use Shelah's theory of \emph{proper forcing} and \emph{countable-support
+iterations} \cite{shelah-1998-proper,baumgartner-1984-pfa,jech-2003-set-theory}.
+
+\section{Internal \texorpdfstring{$H(\theta)$}{H(theta)}, Properness, and Axiom~A}
+\label{sec:proper-foundations}
+
+Let $M$ be a transitive model of $\ZFC$. For a regular uncountable cardinal
+$\theta \in M$, let
+\[
+  H(\theta)^M = \{x \in M : |\tc(x)|^M < \theta\}
+\]
+denote the collection of sets in $M$ of hereditary cardinality strictly less
+than $\theta$ (where $\tc(x)$ is the transitive closure of $x$). Every set in
+$M$ belongs to $H(\theta)^M$ for arbitrarily large regular uncountable
+cardinals $\theta \in M$. By applying Choice inside $M$ to fix a well-ordering
+of $H(\theta)^M$ and closing under Skolem hulls over $\omega$, the Downward
+L\"owenheim--Skolem theorem holds internally in $M$: for every countable
+subset $X \subseteq H(\theta)^M$ in $M$, there exists a countable elementary
+submodel $N \prec (H(\theta)^M, \in)$ in $M$ containing $X$. For any such
+$N$, $\omega \subseteq N$, $\omega_1^M \in N$, every countable $a \in N$
+satisfies $a \subseteq N$, and $N \cap \omega_1^M$ is a countable ordinal.
+
+\begin{definition}[$N$-generic conditions, properness, and Axiom~A]
+\label{def:proper-and-axiom-a}
+Let $\mathbb{P} = (P, \le, \mathbf{1}) \in M$ be a forcing poset.
+\begin{enumerate}
+  \item A subset $A \subseteq P$ is \emph{predense below $q \in P$} if every
+    $r \le q$ is compatible with some $a \in A$.
+  \item Given $N \subseteq M$, a condition $q \in P$ is
+    \emph{$(N, \mathbb{P})$-generic} if for every dense set $D \subseteq P$
+    with $D \in N$, the intersection $D \cap N$ is predense below $q$.
+    (Equivalently, $q$ forces that $N[\dot{G}] \cap M = N$ whenever
+    $N \prec H(\theta)^M$ contains $\mathbb{P}$ and $\pow{P}^M \in H(\theta)^M$.)
+  \item $\mathbb{P}$ is \emph{proper} in $M$ if for every regular uncountable
+    $\theta \in M$ with $\pow{P}^M \in H(\theta)^M$, every countable
+    elementary submodel $N \prec H(\theta)^M$ in $M$ containing $\mathbb{P}$,
+    and every $p \in P \cap N$, there exists an $(N, \mathbb{P})$-generic
+    condition $q \le p$.
+  \item (Baumgartner \cite{baumgartner-1984-pfa}) $\mathbb{P}$ satisfies
+    \emph{Axiom~A} in $M$ if there exists a sequence of preorders
+    $(\le_n)_{n<\omega}$ on $P$ in $M$ such that:
+    \begin{enumerate}
+      \item $q \le_0 p \implies q \le p$ and $q \le_{n+1} p \implies q \le_n p$;
+      \item every \emph{fusion sequence} $p_0 \ge_0 p_1 \ge_1 p_2 \ge_2 \cdots$
+        in $M$ has a common lower bound $q \in P$ with $q \le_n p_n$ for all
+        $n < \omega$; and
+      \item for every $p \in P$, every $n < \omega$, and every antichain
+        $A \subseteq P$ in $M$, there exists $q \le_n p$ such that
+        $\{a \in A : a \text{ is compatible with } q\}$ is countable in $M$.
+    \end{enumerate}
+\end{enumerate}
+\end{definition}
+
+\begin{theorem}[Basic properties of properness \cite{shelah-1998-proper,baumgartner-1984-pfa}]
+\label{thm:proper-basic}
+Let $M$ be a transitive model of $\ZFC$ and $\mathbb{P} \in M$.
+\begin{enumerate}
+  \item Every ccc poset in $M$ is proper in $M$ (every condition is
+    $(N, \mathbb{P})$-generic).
+  \item Every countably closed poset in $M$ is proper in $M$.
+  \item Every Axiom~A poset in $M$ is proper in $M$.
+  \item If $M$ is countable, $\mathbb{P}$ is proper in $M$, and $G$ is
+    $\mathbb{P}$-generic over $M$, then $\omega_1^{M[G]} = \omega_1^M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) If $D \in N$ is dense, elementarity gives a maximal antichain
+$A \subseteq D$ with $A \in N$. By ccc, $A$ is countable in $M$, hence
+$A \subseteq N$, so $A \subseteq D \cap N$ is predense below every condition.
+
+(2) Enumerate all dense sets $D \in N$ as $(D_n)_{n<\omega}$ (in $M$, since
+$N$ is countable in $M$). Starting from $p_0 = p \in P \cap N$, choose
+$p_{n+1} \in D_n \cap N$ with $p_{n+1} \le p_n$ (possible by elementarity).
+By countable closure, choose $q \in P$ with $q \le p_n$ for all $n$. Then
+$q$ extends a member of $D_n \cap N$ for every $n$, so $q$ is
+$(N, \mathbb{P})$-generic.
+
+(3) Enumerate all dense sets $D \in N$ as $(D_n)_{n<\omega}$ and fix
+$p_0 = p \in P \cap N$. Inductively, given $p_n \in P \cap N$ and $D_n \in N$,
+apply Axiom~A(c) inside $N$ (using elementarity of $N$ in $H(\theta)$) to
+find a condition $p_{n+1} \le_n p_n$ with $p_{n+1} \in N$ and a countable
+subset $C_n \subseteq D_n$ with $C_n \in N$ such that $C_n$ is predense below
+$p_{n+1}$. Because $C_n \in N$ is countable and $\omega \subseteq N$, every
+member of $C_n$ lies in $N$, so $C_n \subseteq D_n \cap N$. Take a fusion
+lower bound $q \in P$ with $q \le_n p_n$ for all $n$. Since
+$q \le p_{n+1}$ and $C_n \subseteq D_n \cap N$ is predense below $p_{n+1}$,
+$D_n \cap N$ is predense below $q$!).
+
+(4) Suppose for a contradiction that $p \forces_{\mathbb{P}} \dot{f} :
+\check{\omega} \to \check{\omega}_1^M$ is surjective. Pick $\theta \in M$
+regular uncountable with $\pow{P}^M, \dot{f} \in H(\theta)^M$, and choose a
+countable $N \prec H(\theta)^M$ in $M$ containing $p, \mathbb{P}, \dot{f}$.
+By properness, pick an $(N, \mathbb{P})$-generic $q \le p$. For every
+$n < \omega$, the dense set $D_n = \{r \in P : \exists \alpha < \omega_1^M,\;
+r \forces \dot{f}(\check{n}) = \check{\alpha}\}$ belongs to $N$, so
+$D_n \cap N$ is predense below $q$. Every $r \in D_n \cap N$ forces
+$\dot{f}(\check{n})$ to lie in $N \cap \omega_1^M$ (by elementarity of $N$).
+Hence $q \forces \ran(\dot{f}) \subseteq \check{\delta}$, where
+$\delta = N \cap \omega_1^M < \omega_1^M$---contradicting surjectivity!
+\end{proof}
+
+\section{Concrete Proper Posets Beyond CCC}
+\label{sec:concrete-proper}
+
+Six classical proper posets on trees (and their creature generalisations)
+form the working vocabulary of Parts~\ref{part:universes}
+and~\ref{part:applications}. In each case, conditions are subtrees
+$T \subseteq \omega^{<\omega}$ (or $2^{<\omega}$) ordered by inclusion
+($S \le T \iff S \subseteq T$), with a distinguished \emph{stem}
+$\mathrm{stem}(T)$ above which the tree branches:
+\begin{itemize}
+  \item \textbf{Laver forcing $\Laver$ \cite{laver-1976-borel}:} subtrees
+    $T \subseteq \omega^{<\omega}$ such that every node $t \in T$ extending
+    $\mathrm{stem}(T)$ has \emph{infinitely many} immediate successors in $T$.
+    The fusion orders $S \le_n T$ require $S \subseteq T$ and agreement of
+    the first $n$ splitting levels above the stem (which preserves the stem
+    and all nodes up to height $n$ above it). $\Laver$ satisfies Axiom~A,
+    has \emph{pure decision} (for any sentence $\varphi$ and condition $T$,
+    some $S \le_0 T$ decides $\varphi$ without lengthening the stem), adds a
+    \emph{dominating real} (the generic branch $\ell = \bigcup_{T \in G}
+    \mathrm{stem}(T)$ eventually dominates every ground-model function in
+    $\omega^\omega$), and enjoys the \emph{Laver property} (every new
+    function bounded by a ground function $h \in \omega^\omega$ is caught by
+    a ground slalom of width $2^n$---hence $\Laver$ adds no Cohen reals and
+    no random reals!).
+  \item \textbf{Sacks forcing $\Sacks$:} perfect subtrees
+    $T \subseteq 2^{<\omega}$ (every node has a splitting extension). Fusion
+    requires agreement of the first $n$ splitting levels. $\Sacks$ satisfies
+    Axiom~A, is $\omega^\omega$-bounding, adds a minimal real of minimal
+    degree, and has the \emph{Sacks property} (every new function bounded by
+    a ground function is caught by a ground slalom of prescribed fast-growing
+    finite width), preserving ground-model Souslin trees, $\frakb = \frakd =
+    \fraks = \covM = \nonM = \aleph_1$, and closed partitions of $2^\omega$.
+  \item \textbf{Miller (rational perfect) forcing $\Miller$:} superperfect
+    subtrees $T \subseteq \omega^{<\omega}$ (every node extends to a node
+    with \emph{infinitely many} immediate successors). $\Miller$ satisfies
+    Axiom~A, adds an unbounded real (so $\frakd = \aleph_2$ after $\omega_2$
+    steps), adds no dominating real (keeping $\frakb = \aleph_1$), adds no
+    Cohen reals (keeping $\covM = \aleph_1$), and preserves P-points and
+    yields near coherence of filters ($\mathfrak{u} < \mathfrak{g}$ and
+    $\frakr = \aleph_1 < \frakg$).
+  \item \textbf{Mathias forcing $\Mathias$ and $\Mathias(\mathcal{U})$
+    \cite{mathias-happy-families}:} pairs $(s, A)$ where $s \in [\omega]^{<\omega}$,
+    $A \in [\omega]^\omega$, and $\max(s) < \min(A)$, ordered by
+    $(t, B) \le (s, A)$ if $s \subseteq t$, $B \subseteq A$, and
+    $t \setminus s \subseteq A$. In the restricted form $\Mathias(\mathcal{U})$
+    (for a free ultrafilter or selective filter $\mathcal{U}$), we require
+    $A \in \mathcal{U}$. Mathias forcing adds an \emph{unsplit real} (the
+    generic subset $x = \bigcup_{(s,A) \in G} s$ is almost contained in or
+    almost disjoint from every ground set, driving $\fraks = \aleph_2$ in an
+    iteration of length $\omega_2$), adds a dominating real (the enumerating
+    function of $x$), and is proper (satisfying pure decision; in fact
+    $\Mathias(\mathcal{U})$ is $\sigma$-centred, while unrestricted $\Mathias$
+    factors as $\pow{\omega}/\mathrm{Fin}$ followed by $\Mathias(\mathcal{U})$!).
+  \item \textbf{Silver forcing $\Silver$:} partial functions
+    $p : \omega \rightharpoonup 2$ with \emph{coinfinite} domain, ordered by
+    reverse inclusion. $\Silver$ satisfies Axiom~A, is $\omega^\omega$-bounding,
+    has the Sacks property, and is widely used in coding and tower-based
+    constructions (often interleaved with Cohen forcing for reaching-set
+    arguments).
+  \item \textbf{Creature forcing and measured trees:} conditions are
+    sequences of finite ``creatures'' (local finite choices equipped with a
+    sub-additive \emph{norm} measuring branching richness), ordered by
+    merging/shrinking blocks so that the norm diverges to infinity. Creature
+    posets satisfy Axiom~A via fusion on norm thresholds, allow exact
+    localisation of new reals (giving Borel's conjecture or small covering
+    numbers alongside uncountable $Q$-sets or large splitting numbers), and
+    provide fine-grained control over $\mathfrak{s}, \mathfrak{b},
+    \covM, \nonM$ simultaneously.
+\end{itemize}
+
+\section{Countable-Support Iterations, Preservation, and Stage Capture}
+\label{sec:cs-iterations}
+
+In a \emph{countable-support iteration}
+$\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
+of length $\delta$, conditions $p \in \mathbb{P}_\alpha$ are partial
+functions whose domain (support) $\dom(p) \subseteq \alpha$ is
+\emph{countable} in $M$, with the same pointwise forcing order as in
+\cref{sec:fs-ccc}. (Every iterand $\dot{\mathbb{Q}}_\alpha$ is presented as
+a set of ground names for conditions together with a definable order relation
+uniform across all larger transitive models.)
+
+\begin{theorem}[Shelah's Fundamental Properness Preservation Theorem \cite{shelah-1998-proper}]
+\label{thm:shelah-preservation}
+If $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
+is a countable-support iteration in $M$ such that
+$\mathbf{1}_{\mathbb{P}_\alpha} \forces ``\dot{\mathbb{Q}}_\alpha \text{ is proper}''$
+for every $\alpha < \delta$, then $\mathbb{P}_\delta$ is proper in $M$ (and
+in particular preserves $\omega_1$).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+One proves the stronger inductive statement: for every $\alpha \le \delta$,
+every $\beta < \alpha$, every sufficiently large regular $\theta$, every
+countable $N \prec H(\theta)^M$ containing the iteration and $\beta, \alpha$,
+every $(N, \mathbb{P}_\beta)$-generic condition $q \in \mathbb{P}_\beta$,
+and every $\mathbb{P}_\beta$-name $\dot{p}$ forced by $q$ to lie in
+$(\mathbb{P}_\alpha / \dot{G}_\beta) \cap N[\dot{G}_\beta]$, there exists an
+$(N, \mathbb{P}_\alpha)$-generic condition $q' \in \mathbb{P}_\alpha$ with
+$q' \restriction \beta = q$ and $q' \forces \dot{p} \in \dot{G}_\alpha$.
+
+At successor stages $\alpha = \gamma + 1$, apply the inductive hypothesis to
+$\gamma$ to obtain $q_0 \in \mathbb{P}_\gamma$, and then apply properness of
+$\dot{\mathbb{Q}}_\gamma$ inside $M[G_\gamma]$ over the countable elementary
+submodel $N[G_\gamma] \prec H(\theta)^{M[G_\gamma]}$ (using that
+$(N, \mathbb{P}_\gamma)$-genericity ensures $N[G_\gamma]$ is elementary with
+$N[G_\gamma] \cap \omega_1^M = N \cap \omega_1^M$) to obtain a name
+$\dot{r} \in \dot{\mathbb{Q}}_\gamma$ that is
+$(N[\dot{G}_\gamma], \dot{\mathbb{Q}}_\gamma)$-generic below $\dot{p}(\gamma)$;
+then $q' = q_0^\frown \dot{r}$ works.
+
+At limit stages $\alpha$, if $\cf(\alpha) = \omega$ fix a cofinal sequence
+$\beta = \alpha_0 < \alpha_1 < \cdots$ in $N \cap \alpha$; if
+$\cf(\alpha) > \omega$, fix a cofinal sequence $(\alpha_n)_{n<\omega}$ in the
+countable ordinal $\sup(N \cap \alpha)$. Enumerate all $\mathbb{P}_\alpha$-names
+in $N$ for dense subsets of $\mathbb{P}_\alpha$ (or for ordinals) as
+$(\dot{D}_n)_{n<\omega}$. By induction on $n$, build conditions
+$q_n \in \mathbb{P}_{\alpha_n}$ and $\mathbb{P}_{\alpha_n}$-names $\dot{p}_n$
+such that $q_n$ is $(N, \mathbb{P}_{\alpha_n})$-generic,
+$q_{n+1} \restriction \alpha_n = q_n$, and $q_n$ forces $\dot{p}_n \in
+(\mathbb{P}_\alpha / \dot{G}_{\alpha_n}) \cap N[\dot{G}_{\alpha_n}]$ to extend
+$\dot{p}_{n-1}$ and decide a member of $\dot{D}_n \cap N$! Take the union
+$q' = \bigcup_{n<\omega} q_n$. Because the supports $\dom(q_n) \subseteq
+N \cap \alpha$ form a countable union of countable sets, $\dom(q')$ is
+countable in $M$, so $q' \in \mathbb{P}_\alpha$, and by construction $q'$ is
+$(N, \mathbb{P}_\alpha)$-generic with $q' \restriction \beta = q$.
+\end{proof}
+
+To preserve $\aleph_2$ and keep $\cont = \aleph_2$ at length $\omega_2$, we
+pair properness with Shelah's $\aleph_2$-properness isomorphism condition
+($\aleph_2$-p.i.c.) or, at inaccessible length $\kappa$, the $\kappa$-cc:
+
+\begin{theorem}[Chain conditions for countable-support iterations \cite{shelah-1998-proper}]
+\label{thm:cs-cc}
+Let $\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \delta \rangle$
+be a countable-support iteration in $M$.
+\begin{enumerate}
+  \item \textbf{Strongly inaccessible length:} If $\delta = \kappa$ is
+    strongly inaccessible in $M$ and each $\dot{\mathbb{Q}}_\alpha$ is forced
+    to have size $< \kappa$ (with $\mathbb{P}_\alpha \in H(\kappa)^M$), then
+    $\mathbb{P}_\kappa$ is $\kappa$-cc in $M$.
+  \item \textbf{Shelah's $\aleph_2$-p.i.c.:} Assume $M \models \CH$ and
+    $\delta \le \omega_2^M$. If every iterand $\dot{\mathbb{Q}}_\alpha$ is
+    forced to satisfy the $\aleph_2$-properness isomorphism condition (for
+    two countable $N_0, N_1 \prec H(\theta)$ with $N_0 \cap \omega_1 <
+    N_1 \cap \omega_1$ and an isomorphism $h : N_0 \to N_1$ fixing
+    $N_0 \cap N_1$, every $p \in \mathbb{Q} \cap N_0$ has a common
+    extension $q$ with $h(p)$ that is $(N_0, \mathbb{Q})$-generic and
+    carries compatible transfers under $h$---or even if this holds at
+    stationarily many heights), then $\mathbb{P}_\delta$ is
+    $\aleph_2$-cc in $M$ and forces $\CH$ at every intermediate stage
+    $\alpha < \omega_2^M$.
+\end{enumerate}
+\end{theorem}
+
+The classic Laver, Sacks, Miller, Mathias, and Silver iterations of length
+$\omega_2$ over $M \models \GCH$ all satisfy $\aleph_2$-p.i.c.\ (since their
+iterands have size $\le \cont = \aleph_1$ at each intermediate stage), so
+every one of them preserves $\omega_1$ and $\omega_2$, forces
+$\cont = \aleph_2$, and captures every small subset and small family of reals
+at some stage $\alpha < \omega_2$ by \cref{thm:stage-capture}!
+
+Finally, two technical refinements extend countable-support iterations to
+the hardest constructions in Parts~\ref{part:universes}
+and~\ref{part:applications}:
+\begin{itemize}
+  \item \textbf{Labelled fusion:} when several distinct requirements (for
+    example, compact-point tasks, thin-set tasks, and tree-preservation tasks)
+    must be handled simultaneously during a single fusion limit, one attaches
+    finitely many \emph{labels} to each fusion stage and strengthens the
+    condition to satisfy all active labels simultaneously before advancing
+    the stem height.
+  \item \textbf{Guided stage capture:} in the last eight universes of
+    \cref{ch:last-eight-capture}, conditions carry \emph{guides} naming
+    restricted families of successors from which later conditions must be
+    drawn, allowing pure decisions and extra test branches to persist across
+    limit stages without leaking Cohen reals.
+\end{itemize}
+
+\section{Supercompact Cardinals, Laver's Diamond, and \texorpdfstring{$\PFA$}{PFA}}
+\label{sec:supercompact-pfa}
+
+A small, explicitly marked fraction of the results in this monograph uses a
+large-cardinal hypothesis: the existence of a \emph{supercompact cardinal}.
+
+\begin{definition}[Supercompact cardinals \cite{solovay-reinhardt-kanamori-1978}]
+\label{def:supercompact}
+Let $\kappa$ be an uncountable cardinal and $\lambda \ge \kappa$. Denote by
+$\Pkl{\kappa}{\lambda} = \{x \subseteq \lambda : |x| < \kappa\}$ the set of
+subsets of $\lambda$ of size $< \kappa$. A nonprincipal ultrafilter $U$ on
+$\Pkl{\kappa}{\lambda}$ is:
+\begin{itemize}
+  \item \emph{$\kappa$-complete} if it is closed under intersections of fewer
+    than $\kappa$ sets;
+  \item \emph{fine} if for every $\alpha < \lambda$, the cone
+    $\{x \in \Pkl{\kappa}{\lambda} : \alpha \in x\}$ belongs to $U$;
+  \item \emph{normal} if every regressive choice function $f$ defined on a
+    set $A \in U$ (i.e.\ $f(x) \in x$ for all $x \in A$) is constant on a
+    subset $B \in U$ with $B \subseteq A$.
+\end{itemize}
+A cardinal $\kappa$ is \emph{$\lambda$-supercompact} if $\Pkl{\kappa}{\lambda}$
+carries a normal fine $\kappa$-complete ultrafilter, and \emph{supercompact}
+if it is $\lambda$-supercompact for every cardinal $\lambda \ge \kappa$.
+\end{definition}
+
+Equivalently, $\kappa$ is $\lambda$-supercompact if and only if there exists
+a nontrivial elementary embedding $j : V \to N$ into a transitive inner model
+$N$ with critical point $\crit(j) = \kappa$, $j(\kappa) > \lambda$, and
+${}^\lambda N \subseteq N$ (obtained as the Mostowski collapse of the
+ultrapower $V^{\Pkl{\kappa}{\lambda}} / U$, with $U$ recovered from $j$ via
+$A \in U \iff j[\lambda] \in j(A)$). Every supercompact cardinal is
+strongly inaccessible (in fact measurable and a limit of measurables).
+
+\begin{theorem}[Laver's Diamond Theorem \cite{laver-1978-supercompact}]
+\label{thm:laver-diamond}
+If $\kappa$ is a supercompact cardinal, there exists a function
+$f : \kappa \to V_\kappa$ such that for every set $x$ and every cardinal
+$\lambda \ge \max(\kappa, |\tc(x)|)$, there exists a normal fine
+$\kappa$-complete ultrafilter $U$ on $\Pkl{\kappa}{\lambda}$ whose ultrapower
+embedding $j : V \to N$ satisfies $j(f)(\kappa) = x$.
+\end{theorem}
+
+\begin{proof}[Proof idea]
+Suppose no such function $f$ exists. Define recursively a function
+$f : \kappa \to V_\kappa$ by putting $f(\alpha) = x_\alpha$ if there exist
+a counterexample pair $(x_\alpha, \lambda_\alpha)$ witnessing that
+$f \restriction \alpha$ fails at $\alpha$ (choosing $\lambda_\alpha$
+minimal), and $f(\alpha) = \emptyset$ otherwise. Take the least $\lambda$
+and a set $x$ with $|\tc(x)| \le \lambda$ for which $f$ fails: that is,
+$j(f)(\kappa) \neq x$ for every $\lambda$-supercompact embedding $j : V \to N$
+with $j(f)(\kappa)$. Choose a $\lambda'$-supercompact embedding $j : V \to N$
+for $\lambda'$ sufficiently large (e.g.\ $\lambda' = |V_{\lambda+2}|$); by
+closure of $N$, $N$ sees that $f$ fails at $(\kappa, \lambda, x)$, so
+$j(f)(\kappa)$ is defined as some counterexample $(x^*, \lambda^*)$ with
+$\lambda^* \le \lambda$---giving a contradiction when we pull back the
+reflection of the failure at $x$ itself (since $j(f)(\kappa)$ would have to
+equal a witness $x$ in $N$)!
+\end{proof}
+
+\begin{theorem}[Baumgartner's consistency of $\PFA$ \cite{baumgartner-1984-pfa}]
+\label{thm:pfa-consistency}
+Let $M$ be a countable transitive model of $\ZFC$ containing a supercompact
+cardinal $\kappa$. Then there exists a countable-support iteration
+$\mathbb{P}_\kappa$ of length $\kappa$ in $M$ that is proper and $\kappa$-cc,
+collapses $\kappa$ to $\omega_2$, and forces the \emph{Proper Forcing Axiom}
+($\PFA$): for every proper forcing poset $\mathbb{Q}$ and every family
+$\mathcal{D}$ of at most $\aleph_1$ dense subsets of $\mathbb{Q}$, there
+exists a filter $G \subseteq \mathbb{Q}$ meeting every $D \in \mathcal{D}$
+(together with $\cont = 2^{\aleph_1} = \aleph_2$, $\frakt = \cont$, and
+$\OCA$).
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Fix a Laver diamond function $f : \kappa \to V_\kappa^M$ in $M$
+(\cref{thm:laver-diamond}). Define a countable-support iteration
+$\langle \mathbb{P}_\alpha, \dot{\mathbb{Q}}_\alpha : \alpha < \kappa \rangle$
+recursively: at stage $\alpha < \kappa$, if $f(\alpha)$ is a
+$\mathbb{P}_\alpha$-name forced by $\mathbf{1}_{\mathbb{P}_\alpha}$ to be a
+proper forcing poset (and $\mathbb{P}_\alpha \in V_\kappa^M$), set
+$\dot{\mathbb{Q}}_\alpha = f(\alpha)$; otherwise let $\dot{\mathbb{Q}}_\alpha$
+be the trivial one-element poset. By \cref{thm:shelah-preservation},
+$\mathbb{P}_\kappa$ is proper in $M$ (preserving $\omega_1$). By
+\cref{thm:cs-cc}(1), since $\kappa$ is strongly inaccessible and each
+$\dot{\mathbb{Q}}_\alpha$ lies in $V_\kappa^M$, $\mathbb{P}_\kappa$ is
+$\kappa$-cc (preserving $\kappa$ and all cardinals $\ge \kappa$). Because
+Laver's diamond hits every poset in $V_\kappa^M$ cofinally often (including
+all L\'evy collapses $\Col(\omega_1, \alpha)$ for $\alpha < \kappa$),
+every cardinal in $(\omega_1^M, \kappa)$ is collapsed, so
+$\omega_2^{M[G_\kappa]} = \kappa$.
+
+To verify $\PFA$ in $M[G_\kappa]$, let $\dot{\mathbb{Q}}$ be a
+$\mathbb{P}_\kappa$-name forced to be proper, and let
+$\{\dot{D}_\xi : \xi < \omega_1\}$ be names for dense subsets of
+$\dot{\mathbb{Q}}$. Choose $\lambda$ sufficiently large that
+$\mathbb{P}_\kappa$, $\dot{\mathbb{Q}}$, and all $\dot{D}_\xi$ belong to
+$H(\lambda)^M$ (and $\lambda \ge |\dot{\mathbb{Q}}| + \kappa$), and let
+$j : M \to N$ be a $\lambda$-supercompact embedding with
+$j(f)(\kappa) = \dot{\mathbb{Q}}$. Because $\mathbb{P}_\kappa$ is $\kappa$-cc
+and supported below $\kappa$, $j(\mathbb{P}_\kappa) \restriction \kappa =
+\mathbb{P}_\kappa$, and stage $\kappa$ of $j(\mathbb{P}_\kappa)$ is literally
+$\dot{\mathbb{Q}}$! Writing the tail iteration as $\dot{\mathbb{R}}_{\mathrm{tail}}$,
+we factor $j(\mathbb{P}_\kappa) \cong \mathbb{P}_\kappa * \dot{\mathbb{Q}} *
+\dot{\mathbb{R}}_{\mathrm{tail}}$.
+
+Take a generic filter $G_\kappa * H * K$ for $j(\mathbb{P}_\kappa)$ over $M$.
+Because $j(p) = p$ for all $p \in \mathbb{P}_\kappa$ (each $p$ has countable
+support bounded below $\kappa$), the embedding lifts to
+$j : M[G_\kappa] \to N[G_\kappa * H * K]$. By $\lambda$-closure of $N$ and
+$\dot{D}_\xi \in H(\lambda)^M$, we have $\dot{D}_\xi^{G_\kappa} \in N[G_\kappa]$
+for each $\xi < \omega_1$, and since $H$ is $\dot{\mathbb{Q}}^{G_\kappa}$-generic
+over $N[G_\kappa]$, the filter $H$ meets every $\dot{D}_\xi^{G_\kappa}$. Thus
+$N[G_\kappa * H * K]$ satisfies: ``there exists a filter on
+$\dot{\mathbb{Q}}^{G_\kappa}$ meeting every $\dot{D}_\xi^{G_\kappa}$
+($\xi < \omega_1$)''; notice that $\dot{\mathbb{R}}_{\mathrm{tail}}$ is a
+countable-support iteration of proper forcings, so it preserves $\omega_1$,
+and this existential statement is preserved upward from $N[G_\kappa * H]$
+to $N[G_\kappa * H * K]$. By elementarity of $j$, $M[G_\kappa]$ also
+contains a filter meeting every $\dot{D}_\xi^{G_\kappa}$!
+\end{proof}
+
+A variant assuming $\GCH$ at $\kappa$ ($2^\kappa = \kappa^+$) additionally
+controls $2^{\cont} = \aleph_3$ (or, in general, keeps $2^{\cont}$ small
+enough to avoid unwanted cardinal-exponentiation bounds in applications such
+as Efimov spaces in Volume~2).
+Notice, however, how much of our programme avoids supercompact cardinals
+entirely: \emph{all \NumExactProfiles\ exact profiles, all nine extremal
+universes for the sixteen laws, pure-$\ZFC$ $\OCA + \MA(\aleph_1)$, Cicho\'n's
+maximum and its 512-model cube, and \NumMatrixIndep\ minus \NumMatrixIndepSC\
+(400 of 401) of our fixed-profile independences require no large cardinals
+at all!}

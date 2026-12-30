@@ -1,0 +1,225 @@
+\chapter{Introduction: Where Would a Topologist Want to Live?}
+\label{ch:introduction}
+
+\section{Two Motivating Puzzles}
+\label{sec:intro-puzzles}
+
+Give the Cantor cube $2^{\omega_1}$ its usual product topology. It is a
+compact Hausdorff space of weight $\aleph_1$ and cardinality $2^{\aleph_1}$.
+Now ask: \emph{must every sequence in $2^{\omega_1}$ have a convergent
+subsequence?}
+
+A sequence $(x_n)_{n < \omega}$ in $2^{\omega_1}$ determines, for each
+coordinate $\alpha < \omega_1$, the subset $A_\alpha = \{n < \omega :
+x_n(\alpha) = 1\}$ of $\N$. An infinite set $I \subseteq \N$ indexes a
+convergent subsequence precisely when every $A_\alpha$ is eventually constant
+on $I$---that is, either $I \cap A_\alpha$ or $I \setminus A_\alpha$ is
+finite. Thus $(x_n)$ fails to have a convergent subsequence if and only if
+the family $\{A_\alpha : \alpha < \omega_1\}$ splits every infinite subset of
+$\N$ into two infinite parts. The least size of a splitting family is the
+splitting number $\fraks$. Even when we prescribe both
+\[
+  2^{\aleph_0} = 2^{\aleph_1} = \aleph_2,
+\]
+so that the cardinality and weight of $2^{\omega_1}$ stay fixed, $\ZFC$ cannot
+settle whether $\fraks = \aleph_1$ or $\fraks > \aleph_1$. Under the Proper
+Forcing Axiom ($\PFA$), every compact Hausdorff space of cardinality at most
+the continuum $\cont$ is sequentially compact, so every sequence in
+$2^{\omega_1}$ has a convergent subsequence. In the iterated Sacks model over
+G\"odel's constructible universe $L$, the cube $2^{\omega_1}$ itself fails to
+be sequentially compact.
+
+Now ask a second, seemingly unrelated question. Give $\omega_1$ the cofinite
+topology, in which the proper closed sets are precisely the finite sets.
+\emph{Does $\omega_1$ admit a nonconstant continuous path $[0,1] \to \omega_1$?}
+A map $f : [0,1] \to \omega_1$ is continuous precisely when every fibre
+$f^{-1}(\{\alpha\})$ is closed in $[0,1]$. If $f$ is nonconstant, its
+nonempty fibres partition $[0,1]$ into at least two and at most $\aleph_1$
+pairwise disjoint nonempty closed sets. By Sierpi\'nski's theorem
+(\cite{sierpinski-1918-continuum}), a continuum cannot be partitioned into
+countably infinitely many pairwise disjoint nonempty closed sets, so there
+must be exactly $\aleph_1$ pieces. Conversely, indexing any partition of
+$[0,1]$ into $\aleph_1$ nonempty closed sets by distinct points of any
+uncountable cofinite space defines a nonconstant continuous path into that
+space.
+
+These two puzzles are not isolated curiosities. In fact, as we shall prove in
+Part~\ref{part:laws}, asking for a nonconstant path into cofinite $\omega_1$
+automatically forces the dominating number $\frakd$ to equal $\aleph_1$, which
+in turn produces a Lindel\"of space of cardinality at most $\aleph_1$ that
+fails the Menger covering property. And if we collect sixteen attractive
+topological statements into a single list---counting both the path principle
+and the two opposite sides of sequential compactness for $2^{\omega_1}$---then
+the nicest possible universe grants ten of the sixteen, the nastiest possible
+universe refutes fifteen of the sixteen, \emph{both} achieve
+$2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$ with no large cardinals, and \emph{in
+both universes every path in cofinite $\omega_1$ is constant}. Insisting on a
+nonconstant path lowers the best attainable score from ten to seven.
+
+\section{Universes as Examples}
+\label{sec:intro-paradigm}
+
+In Volumes~1--3 of \emph{Topology by Example}, a classification fixes a
+collection of binary properties of topological spaces and asks, for every
+truth-value assignment, whether some space realises it or some theorem rules
+it out. In this volume we lift that paradigm by one level, as summarised in
+\cref{tab:universe-analogy}.
+
+\begin{table}[htbp]
+\centering
+\caption{Lifting the classification paradigm from spaces to models of set theory.}
+\label{tab:universe-analogy}
+\begin{tabular}{@{}p{6.0cm}p{7.6cm}@{}}
+\toprule
+\textbf{Classification of Spaces} & \textbf{Classification of Universes} \\
+\midrule
+A topological space $X$ & A countable transitive model $M$ of $\ZFC$ \\
+A binary property of spaces & A universal topological law undecided by $\ZFC$ \\
+An implication $\forall X,\; P(X) \Rightarrow Q(X)$ & A theorem of $\ZFC$ relating two topological laws \\
+A counterexample space & A forcing extension or inner model \\
+A realised profile & A model in which all specified laws take the stated truth values simultaneously \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This perspective immediately enforces a discipline that informal folklore
+often blurs. Saying that a law $P$ can hold and a law $Q$ can fail requires
+two models; saying that $P \land \neg Q$ can occur requires \emph{one} model
+satisfying both simultaneously. Similarly, when one asks for a ``nice'' or
+``nasty'' universe for topology, one cannot simply check off columns from
+different forcing extensions: all desired theorems (or counterexamples) must
+coexist inside a single universe.
+
+\section{Headline Results}
+\label{sec:intro-headlines}
+
+Five interlocking bodies of results organise this monograph.
+
+\begin{enumerate}
+  \item \textbf{Thirteen exact topological laws and \NumExactProfiles\ universes
+    (\cref{ch:exact-laws,ch:combinatorial-zfc,ch:realising-101,ch:last-eight-capture}).}
+    Thirteen natural topological statements admit exact set-theoretic
+    equivalences, covering cardinal arithmetic ($\CH$ and
+    $2^{\aleph_1} > \cont$), six cardinal characteristics at $\aleph_1$
+    ($\fraks, \frakt, \frakb, \frakd, \covM, \nonM$), nonexistence of
+    uncountable $Q$-sets, Borel's conjecture, Martin's axiom at $\aleph_1$,
+    Souslin's hypothesis, and partitions of $[0,1]$ into $\aleph_1$ disjoint
+    nonempty closed sets. Eighteen irredundant $\ZFC$ implications reduce the
+    $2^{13} = 8{,}192$ Boolean assignments to exactly \NumExactProfiles\
+    admissible profiles: five special profiles together with sixteen
+    six-element cells. \emph{Every one of the \NumExactProfiles\ profiles is
+    realised} over a common ground model satisfying $\GCH$ and containing a
+    normal binary Souslin tree---including the eight difficult guided-capture
+    universes in which $\covM = \aleph_1 < \frakb$ coexists with an
+    uncountable strong measure zero set. Moreover, all \NumExactProfiles\
+    profiles arise as the exact spectrum of generic outcomes of a single
+    Boolean forcing (\cref{thm:spectrum-lottery}).
+
+  \item \textbf{Extremal universes for sixteen topological laws
+    (\cref{ch:topological-extremes,ch:extremes-and-matrix}).}
+    Combining the thirteen exact laws with three further laws from an initial
+    ten-question comparison (keeping both sequential compactness of small-base
+    countably compact spaces and its negation, metrizability of sequentially
+    compact dyadic compacta, so that a reader may weight the two opposite uses
+    of $2^{\omega_1}$ independently) yields sixteen laws. Every admissible
+    answer set contains one of \textbf{two minimal} sets ($\{\law{D}\}$ and
+    $\{\law{W}, \law{M}, \law{Me}\}$) and is contained in one of \textbf{seven
+    maximal} sets. Every one of these nine extremal sets is realised by a
+    single countable transitive model without large cardinals. Consequently,
+    for \emph{every} monotone scoring rule on the sixteen laws, both optima
+    are attained among these nine models. For equal weights, the sharp bounds
+    are \textbf{1} and \textbf{10} out of 16, both attained with
+    $2^{\aleph_0} = 2^{\aleph_1} = \aleph_2$.
+
+  \item \textbf{Fourteen further laws and the \NumExactProfiles $\times 14$
+    matrix (\cref{ch:further-laws,ch:extremes-and-matrix,ch:twenty-seven-frontier}).}
+    Fourteen additional topological laws---concerning separability and
+    sequentiality of compact Hausdorff spaces, Corson compacta,
+    $\aleph_1$-collectionwise Hausdorffness of normal first-countable spaces,
+    products of Menger sets, Shelah/Arkhangel'ski\u{\i} $\alpha_2$ versus
+    $\alpha_1$ spaces, and triviality of autohomeomorphisms of
+    $\beta\N\setminus\N$---lack known set-theoretic translations. Together with
+    the exact thirteen, they obey a minimum basis of \NumFullBasis\ clauses
+    (225 prime implicates, \NumFullAllowed\ Boolean candidates). Across the
+    $\NumExactProfiles \times 14 = \NumMatrixTotal$ profile--law pairs,
+    \NumMatrixSettled\ are settled: \NumMatrixImplied\ implied,
+    \NumMatrixRefuted\ refuted, and \NumMatrixIndep\ genuinely independent at a
+    \emph{fixed} exact profile (only \NumMatrixIndepSC\ using a supercompact
+    cardinal). A single model realises all twenty-seven signs simultaneously
+    for \NumCompleteModels\ complete profiles.
+
+  \item \textbf{Cicho\'n's maximum and the 512-model cube
+    (\cref{ch:cichons-maximum}).}
+    Without large cardinals, all ten entries of Cicho\'n's diagram can be
+    simultaneously separated (Goldstern--Kellner--Mej\'ia--Shelah
+    \cite{goldstern-kellner-mejia-shelah-2019}). Stronger still, a single
+    generic extension contains a complete cube of $2^9 = 512$ intermediate
+    models realising every choice of which successive inequalities in the
+    diagram's linear order are strict, with model inclusion agreeing exactly
+    with inclusion of the set of strict gaps. Comparing this cube with our
+    \NumExactProfiles\ profiles pinpoints precisely how much topology
+    Cicho\'n's diagram determines---and how much it leaves free.
+
+  \item \textbf{Forcing across five branches of general topology
+    (\cref{ch:compact-hausdorff,ch:topological-groups,ch:normality-moore-dowker,ch:selection-and-cp,ch:ultrafilters-and-beta-n}).}
+    The final part applies these forcing engines to classical and recent open
+    problems in compact Hausdorff spaces (Moore--Mr\'owka under $\CH$,
+    radiality of completely normal compacta, Sokolov and Efimov compacta,
+    Eberlein subspaces, sequential order), topological groups (Malykhin's
+    problem and the Hru\v{s}\'ak--Shibakov ideal dichotomy, countably
+    compactable abelian groups, Ramsey/$\alpha_2$ groups, Lindel\"of
+    $P$-groups, and extremally disconnected groups from normal ultrafilters),
+    normality and Moore spaces (supercompact Cohen-real forcing,
+    $\square_{\omega_1}$ walk graphs, Dowker's 1952 filter conjecture,
+    monotone dual countability, and universal Alexandroff spaces), selection
+    principles and $C_p(X)$ (Scheepers's diagram, Todor\v{c}evi\'c's no-$S$-space
+    theorem, squares of Lindel\"of $C_p(X)$), and $\beta\N\setminus\N$
+    (autohomeomorphisms under $\OCA$ and $\CH$, near coherence in the Miller
+    model, $P$-points and $Q$-points, $\cont$-chain points, coherent
+    ultrafilters on $\omega_1$, and Kat\v{e}tov-maximal MAD families).
+\end{enumerate}
+
+\section{Standing Conventions}
+\label{sec:intro-conventions}
+
+We work in Zermelo--Fraenkel set theory with the Axiom of Choice ($\ZFC$).
+Whenever a theorem invokes an additional hypothesis---whether $\CH$, $\Diam$,
+$\MA(\aleph_1)$, $\PFA$, or the existence of a supercompact cardinal---that
+hypothesis is stated explicitly in the theorem.
+
+\begin{itemize}
+  \item \textbf{Ordinals and cardinals.} We identify each cardinal with its
+    initial ordinal; $\omega$ denotes the least infinite ordinal and
+    $\aleph_0 = |\omega|$. The continuum is $\cont = 2^{\aleph_0}$. For a set
+    $X$ and cardinal $\kappa$, $[X]^\kappa$, $[X]^{<\kappa}$, and
+    $[X]^{\le\kappa}$ denote the families of subsets of $X$ of size exactly
+    $\kappa$, strictly less than $\kappa$, and at most $\kappa$, respectively.
+  \item \textbf{Almost inclusion and eventual domination.} For subsets
+    $A, B \subseteq \omega$, we write $A \subseteq^* B$ if $A \setminus B$ is
+    finite, and $A =^* B$ if $A \subseteq^* B$ and $B \subseteq^* A$. For
+    functions $f, g \in \omega^\omega$, we write $f \le^* g$ if
+    $\{n \in \omega : f(n) > g(n)\}$ is finite.
+  \item \textbf{Small spaces.} In stating topological laws, a space (or a
+    base) is called \emph{small} if it has cardinality at most $\aleph_1$.
+  \item \textbf{Forcing orientation.} We follow the standard set-theoretic
+    convention (Kunen \cite{kunen-1980-independence-proofs}, Jech
+    \cite{jech-2003-set-theory}): in a forcing poset
+    $\mathbb{P} = (P, \le, \mathbf{1})$, $q \le p$ means that $q$ is
+    \emph{stronger} than (extends) $p$, carrying at least as much information,
+    and $\mathbf{1}$ is the weakest condition. Two conditions $p, q \in P$ are
+    compatible if they have a common extension $r \le p, q$.
+  \item \textbf{Separation axioms.} Following the convention of this series,
+    $T_3^*$ means regular (without assuming $T_1$), $T_4^*$ means normal,
+    $T_5^*$ means completely (hereditarily) normal, and $T_6^*$ means
+    perfectly normal; a space is regular Hausdorff, normal Hausdorff,
+    completely normal Hausdorff, or perfectly normal Hausdorff when $T_1$ is
+    also required. In compact Hausdorff spaces all separation axioms up to
+    $T_4^*$ hold automatically.
+  \item \textbf{Short codes.} In prose and theorem statements we always use
+    full mathematical names for topological laws. Short codes such as
+    \law{BN}, \law{X}, \law{D}, \law{C}, \law{Hu}, \law{Me}, \law{R}, \law{M},
+    \law{E}, \law{Z}, \law{Co}, \law{O}, \law{Pa} are introduced in
+    \cref{ch:exact-laws} (and the remaining fifteen codes in
+    \cref{ch:topological-extremes,ch:further-laws}) and reserved strictly for
+    dense reference tables, diagrams, and clause indices.
+\end{itemize}
