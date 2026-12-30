@@ -28,8 +28,8 @@ namespace TopologyByExample.HalfLineBridges
 
 open Circles
 
-/-- The complement of a finite union of open sets cannot meet its closure
-in a nonempty open set. Apply this to a finite cover of a dense compact set. -/
+/-- A space with a dense compact subset is quasi-H-closed. Finitely many
+members of an open cover contain the compact set, so their union is dense. -/
 theorem dense_compact {Y : Type*} [TopologicalSpace Y] {K : Set Y}
     (hk : IsCompact K) (hd : Dense K) : QuasiHClosedSpace Y := by
   refine QuasiHClosedSpace.iff_dense.mpr fun U ho hu ↦ ?_

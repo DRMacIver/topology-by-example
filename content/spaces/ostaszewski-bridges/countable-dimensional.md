@@ -8,7 +8,7 @@ lean_proof: TopologyByExample.HalfLineBridges.Example.countableDimensional requi
 
 The [centres](results/centres.md) are
 [zero-dimensional](../ostaszewski-space/zero-dimensional.md).
-Each circle is compact and has real charts, hence
+Each circle is compact and locally Euclidean, hence it has
 [Euclidean half-space charts](../../theorems/locally-euclidean-implies-locally-euclidean-half-space.md).
 It is therefore [countable-dimensional](../../theorems/locally-euclidean-half-space-lindelof-implies-countable-dimensional.md).
 Together the three pieces give a

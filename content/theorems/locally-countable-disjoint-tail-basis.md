@@ -12,8 +12,9 @@ Let $X$ be [locally countable](../properties/locally-countable.md),
 [locally compact](../properties/locally-compact.md) and
 [Hausdorff](../properties/t2.md).
 There is a well-founded relation $\prec$ on $X$ and, at each $x\in X$,
-a neighbourhood base $(K(x,n))_{n\in\mathbb N}$ of countable compact
-open sets with the following properties.
+a neighbourhood base $(K(x,n))_{n\in\mathbb N}$ of
+[countable](../properties/countable.md)
+[compact](../properties/compact.md) open sets with the following properties.
 
 * For an isolated $x$, all $K(x,n)$ equal $\{x\}$.
 * For every other $x$ there is a sequence $P_j=K(x_j,m_j)$ with
