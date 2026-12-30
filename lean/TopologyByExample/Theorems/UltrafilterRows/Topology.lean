@@ -90,7 +90,7 @@ theorem no_sequences [T2Space Y] (hi : Function.Injective e)
 /-- The chosen ultrafilter is free. For arrays converging in a Hausdorff
 coordinate space, the coordinate map is continuous and the space of rows
 is Hausdorff and sequentially discrete. -/
-theorem rows [T2Space Y] (hi : Function.Injective e)
+theorem row_space [T2Space Y] (hi : Function.Injective e)
     (ht : ∀ x, Tendsto (e ∘ f x) cofinite (𝓝 (e x))) :
     (free : Filter ℕ) ≤ cofinite ∧ Continuous (e ∘ coord f) ∧ T2Space (Space f) ∧
       SequentiallyDiscreteSpace (Space f) :=
