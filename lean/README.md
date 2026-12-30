@@ -5115,6 +5115,16 @@ Its sets converging to the root are the sets meeting each branch in a finite set
 set is closed and the second player has no winning strategy in the Menger game.
 `Spaces/OrdinalThresholdSeparation` proves that it is strongly Choquet with groupable ω-subcovers,
 and not Hausdorff.
+`Spaces/OscillatingPairs` gives two rows above each countable ordinal.
+`OscillatingLindelof`, `OscillatingCategory`, `OscillatingIsolated` and
+`OscillatingDiagonal` treat the topology and countable images on subspaces.
+`Spaces/SplitRows` and `SplitProjection` separate the two sides. `SplitExtension`
+adds isolated points and `CrowdedSplitRows` takes a countable group factor.
+The square in each case has an uncountable closed discrete subspace.
+`Spaces/ArensFortExtension` and `ArensFortInheritance` construct a closed
+embedding with a countable dense set of isolated points in the complement.
+`OscillatingExtension` and `OscillatingProfile` apply this to the rows.
+
 `Spaces/PairedMoore` combines two copies of Moore’s construction with
 successive oscillation counts to separate Rothberger from ω-Lindelöf, and
 `Spaces/PairedMooreSeparation` proves that it is Tychonoff.
