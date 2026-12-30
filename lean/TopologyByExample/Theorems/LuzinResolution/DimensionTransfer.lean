@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.LuzinResolution.Cubical
+public import TopologyByExample.Theorems.PolishSpacesBrouwerDim
 import Mathlib.Topology.ShrinkingLemma
 
 /-!
