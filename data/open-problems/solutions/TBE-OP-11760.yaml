@@ -1,0 +1,15 @@
+problem_id: TBE-OP-11760
+resolution: consistent
+side: consistent
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11760.proved
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 30
+notes: >-
+  Under CH the summable remainder is homeomorphic to the free ultrafilters on the natural
+  numbers by the construction for TBE-OP-1736. In particular there is a continuous open
+  surjection. This gives the positive consistency direction only.
