@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RudinDiagonal.Surface
-  module: TopologyByExample.Spaces.RudinDiagonal.Images
+  module: TopologyByExample.Spaces.RudinDiagonal.Continuum
 references:
   - {source: rudin-1990-two-manifolds, locator: "§1, pp. 138–140", note: "Underlying construction. The vertical changes of parameter are modified here."}
 forms:
@@ -47,9 +47,14 @@ This [normal Hausdorff](normal-hausdorff.md) surface has
 [$G_\delta$-diagonal](gdelta-diagonal.md). It is
 [not submetrizable](submetrizable.md). Every continuous real-valued
 function is [constant on all but countably many lower fibres](results/constant-fibres.md).
+The [square fails normality](results/non-normal-square.md).
 
 The surface is [path connected](path-connected.md),
 [separable](separable.md) and
 [countably paracompact](countably-paracompact.md). It has
 [countable extent](countable-extent.md) and a
 [discrete subspace of cardinality continuum](results/discrete-subset.md).
+
+Its [shrinking property is equivalent to the continuum hypothesis](shrinking.md).
+When that hypothesis fails, the surface is
+[collectionwise normal and countably paracompact but fails shrinking](results/nonshrinking.md).

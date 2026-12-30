@@ -4363,6 +4363,11 @@ public import TopologyByExample.Spaces.RudinDiagonal.Paracompact
 public import TopologyByExample.Spaces.RudinDiagonal.Profile
 public import TopologyByExample.Spaces.RudinDiagonal.Images
 public import TopologyByExample.Spaces.RudinDiagonal.Realcompact
+public import TopologyByExample.Spaces.RudinDiagonal.Continuum
+public import TopologyByExample.Spaces.RudinDiagonal.Independence
+public import TopologyByExample.Spaces.RudinDiagonal.OriginalShrinking
+public import TopologyByExample.Spaces.RudinDiagonal.Separation
+public import TopologyByExample.Spaces.RudinDiagonal.Shrinkage
 public import TopologyByExample.Spaces.RudinDiagonal.Spread
 public import TopologyByExample.Spaces.RudinDiagonal.Translations
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
