@@ -6,6 +6,9 @@ strategy and future volume prospectuses, see
 
 ## Forcing
 
+The [retrospective](forcing/retrospective.md) follows the question of how nice or nasty topology
+can be from the first comparisons through the 101 profiles to the nine extremal examples.
+
 The [forcing library](../lean/TopologyByExample/Forcing/README.md) realises all 101 assignments to the thirteen exact
 [properties of a universe](#properties-of-universes), and contains Cichoń's maximum without large cardinals. The
 [construction guide](forcing/topological-models/handoff.md) links the proofs for the further properties,
