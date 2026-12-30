@@ -35,11 +35,17 @@ variable {E : Set ℝ}
 is twice b. The last condition gives room for the graph with fibre
 coordinate c and constant height b. -/
 structure Window (E : Set ℝ) where
+  /-- The site. -/
   x : E
+  /-- The centre of the interval of fibre coordinates. -/
   w : ℝ
+  /-- The radius of the interval of fibre coordinates. -/
   ε : ℝ
+  /-- The horizontal radius about the site. -/
   ρ : ℝ
+  /-- Half the vertical extent. -/
   b : ℝ
+  /-- The fibre coordinate of the graph, inside the interval. -/
   c : ℝ
   hx : |(x : ℝ)| ≤ 1
   hρ : 0 < ρ

@@ -32,6 +32,7 @@ variable {E : Set ℝ}
 /-- For a countable set of sites we can match the free coordinates
 simultaneously inside cones of arbitrarily small positive height. -/
 structure Correction (S : Set E) where
+  /-- The bounded function matching the free coordinates near each site of `S`. -/
   val : ℝ × Space E → ℝ
   bound : ∀ a, |val a| ≤ 1
   cont : ∀ a, 0 < a.1 → ContinuousAt val a
