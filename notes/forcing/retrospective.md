@@ -259,9 +259,9 @@ can then be used for coding the subsets of the $Q$-set.
 
 One [attempt](open-cell-obstructions.md#a-forcing-that-captures-a-set-and-adds-a-cohen-real)
 supplied the cover, a dominating real and an unsplit real. It also
-added a Cohen real. Repeat that cofinally often in a ccc iteration of
-length $\omega_2$ and any family of $\aleph_1$ meagre Borel sets will
-have its codes present by some earlier stage. A later Cohen real
+added a Cohen real. Repeat that cofinally often in an iteration of
+length $\omega_2$ in which the codes for any $\aleph_1$ meagre Borel
+sets are present by some earlier stage. A later Cohen real
 escapes them all. We would have lost the small category cover.
 An obstruction to a promising method is useful mathematics. We would
 have drawn quite the wrong conclusion had we counted it as evidence
@@ -574,8 +574,8 @@ compact and whether every separable sequentially compact Hausdorff
 compactum has size at most the continuum. Two more
 counterexamples *in the same universe with those other answers* would
 attain the lower bound of one there too. At the other end the rules
-allow 19. Our comparison gives 15 in the open colouring model and
-16 under PFA from a supercompact. We do not know the sharp upper
+allow 19. Our comparison gives at least 15 in the open colouring model
+and at least 16 under PFA from a supercompact. We do not know the sharp upper
 bound from this work.
 
 For the sixteen questions there is no such qualification left about
