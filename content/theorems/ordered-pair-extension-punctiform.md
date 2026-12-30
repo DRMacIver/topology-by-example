@@ -1,5 +1,5 @@
 ---
-name: 'Compact connected subsets of the ordered pair extension'
+name: 'The ordered pair extension of a zero-dimensional $T_1$ space is punctiform'
 kind: general
 concerns:
   properties: [punctiform, zero-dimensional, t1]
@@ -11,8 +11,7 @@ lean: TopologyByExample.OrderedCantorPairs.Extension.punctiform
 The [ordered pair extension](ordered-pair-extension.md) of a
 [zero-dimensional](../properties/zero-dimensional.md)
 [$T_1$](../properties/t1.md) space is
-[punctiform](../properties/punctiform.md). The base may have isolated
-points here.
+[punctiform](../properties/punctiform.md).
 
 ## Proof
 

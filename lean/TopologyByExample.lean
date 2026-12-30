@@ -4881,6 +4881,10 @@ public import TopologyByExample.Theorems.OpenFamilySums
 public import TopologyByExample.Theorems.OpenMarks
 public import TopologyByExample.Theorems.OpenPartitionRefinements
 public import TopologyByExample.Theorems.OrderGraphFundamental
+public import TopologyByExample.Theorems.OrderedCantorPairs.Automorphisms
+public import TopologyByExample.Theorems.OrderedCantorPairs.Connected
+public import TopologyByExample.Theorems.OrderedCantorPairs.Homogeneous
+public import TopologyByExample.Theorems.OrderedCantorPairs.LargeOpen
 public import TopologyByExample.Theorems.OrdinalImages
 public import TopologyByExample.Theorems.PairedMooreHurewicz
 public import TopologyByExample.Theorems.PairedMooreSquare

@@ -25,13 +25,18 @@ universe u
 
 /-- An ordered pair of distinct points. -/
 structure Edge (X : Type u) where
+  /-- The first entry of the pair. -/
   left : X
+  /-- The second entry of the pair. -/
   right : X
+  /-- The entries are distinct. -/
   ne : left ≠ right
 
 /-- The old points and one new point for each ordered pair. -/
 inductive Extension (X : Type u)
+  /-- An old point. -/
   | base (x : X)
+  /-- The new point of an ordered pair. -/
   | tip (e : Edge X)
 
 namespace Extension

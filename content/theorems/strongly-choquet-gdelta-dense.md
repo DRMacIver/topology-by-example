@@ -1,17 +1,18 @@
 ---
-name: 'Strong Choquet strategies on Gδ-dense subspaces'
+name: '$G_\delta$-dense subspaces of strongly Choquet spaces are strongly Choquet'
 kind: general
 concerns:
   properties: [strongly-choquet]
 status: lean
 lean: TopologyByExample.OrderedCantorPairs.strong_dense
+references:
+  - {source: banakh-hryniv-2018-baire-category-groups, locator: 'remark before Problem 1'}
 ---
 ## Statement
 
 If $X$ is [strongly Choquet](../properties/strongly-choquet.md)
 and $S\subseteq X$ meets every nonempty $G_\delta$ set of $X$,
-then $S$ is strongly Choquet. This is distinct from
-[inheritance by $G_\delta$ subspaces](strongly-choquet-gdelta-subspaces.md).
+then $S$ is strongly Choquet.
 
 ## Proof
 

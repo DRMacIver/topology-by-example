@@ -1,5 +1,5 @@
 ---
-name: 'Homogeneity from a partition into two transitive parts'
+name: 'The marked layer of an uncountable power is homogeneous if the marked set and its complement are orbits'
 kind: general
 concerns:
   properties: [homogeneous, finitely-many-orbits]
@@ -8,26 +8,27 @@ lean: TopologyByExample.OrderedCantorPairs.Layer.homogeneous
 ---
 ## Statement
 
-Let $K$ have a marked subset $P$ and a point $d\in K\setminus P$.
-Suppose the homeomorphisms preserving $P$ as a set act transitively
-on $P$ and on its complement. For an uncountable index set $I$, put
+Let $K$ be a space, let $P\subseteq K$ and let $d\in K\setminus P$.
+For an index set $I$, the *marked layer* of $K^I$ is the subspace
 $$
 L=\{x\in K^I:\{i:x_i\ne d\}\text{ is countable and }
                    \{i:x_i\in P\}\text{ is infinite}\}.
 $$
-Then $L$ is [homogeneous](../properties/homogeneous.md).
+Suppose that the homeomorphisms $h$ of $K$ with $h(P)=P$ act
+transitively on $P$ and on $K\setminus P$. If $I$ is uncountable, then
+$L$ is [homogeneous](../properties/homogeneous.md).
 
 ## Proof
 
-Given $x,y\in L$, the sets of marked coordinates of $x$ and $y$
-are countably infinite, and their complements both have cardinality
+Call $i$ a marked coordinate of $x$ if $x_i\in P$. Given $x,y\in L$, the sets of marked coordinates of $x$ and $y$ are countably infinite, since $d\notin P$, and their complements both have cardinality
 $|I|$. Choose a permutation $\sigma$ of $I$ matching these two
 partitions, so $x_{\sigma(i)}\in P$ exactly when $y_i\in P$.
 For each $i$ choose a homeomorphism $h_i$ preserving $P$ and sending
 $x_{\sigma(i)}$ to $y_i$.
 
-The product homeomorphism $H(z)_i=h_i(z_{\sigma(i)})$ preserves
-the number of marked entries. Outside a countable set both
+The homeomorphism $H(z)_i=h_i(z_{\sigma(i)})$ of $K^I$ preserves
+the number of marked coordinates. Outside a countable set both
 $x_{\sigma(i)}$ and $y_i$ equal $d$, so $h_i$ fixes $d$.
-Thus $H$ and its inverse preserve countable support.
+Thus $H(z)$ differs from $d$ in only countably many coordinates
+exactly when $z$ does.
 Its restriction to $L$ sends $x$ to $y$. $\blacksquare$

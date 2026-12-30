@@ -5970,6 +5970,26 @@ General results extracted from solutions of open problems:
 - `Spaces/CrossedIncidences` shows that crossed extensions of the
   incidence spaces remain submetacompact.
 
+### Large products and ordered pairs of points
+
+The modules of `Theorems/OrderedCantorPairs/` treat subspaces of large
+products and an extension by ordered pairs.
+
+- `DenseGame` passes winning strategies in the strong Choquet game to
+  Gδ-dense subspaces, and `Projections` applies this to subspaces of products
+  that match every point on countable sets of coordinates. `W` treats
+  subspaces whose points differ in countably many coordinates, in all universes.
+- `Changes` proves that subspaces closed under finite changes inherit
+  constancy of continuous maps to T₁ spaces.
+- `Layer` defines the countably supported tuples with infinitely many marked
+  entries. `Homogeneous` proves homogeneity from two transitive parts of the
+  factor, and `LargeOpen` finds a retract homeomorphic to the factor in every
+  neighbourhood.
+- `Basic` adds a point for each ordered pair of distinct points. `Cuts` and
+  `Connected` treat Hausdorff images and compact connected subsets,
+  `Incidence` recovers the old points from the separation relation and
+  `Automorphisms` characterises the homeomorphisms.
+
 ### Sequences and compact covers
 
 - `Operators/OpenExtensionAlpha` and `ClosedExtensionAlpha` compare

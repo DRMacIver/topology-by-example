@@ -1,5 +1,5 @@
 ---
-name: 'Strong Choquet strategies from countable projections'
+name: 'Subspaces of products of strongly Choquet spaces that match every point on countable sets of coordinates are strongly Choquet'
 kind: general
 concerns:
   properties: [strongly-choquet]
