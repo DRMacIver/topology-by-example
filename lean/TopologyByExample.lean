@@ -4499,6 +4499,7 @@ public import TopologyByExample.Spaces.StrataProducts
 public import TopologyByExample.Spaces.StratifiedStrip
 public import TopologyByExample.Spaces.SuccessorEdgePlank
 public import TopologyByExample.Spaces.SuccessorEdgePlank.Basic
+public import TopologyByExample.Spaces.SummableArrow
 public import TopologyByExample.Spaces.SwingleValues
 public import TopologyByExample.Spaces.TriangleIncidenceCardinals
 public import TopologyByExample.Spaces.TrianglePair.Properties
@@ -6979,7 +6980,6 @@ public import TopologyByExample.Spaces.CofiniteCube
 public import TopologyByExample.Spaces.CorkscrewSequences
 public import TopologyByExample.Spaces.FamilyLimits
 public import TopologyByExample.Spaces.FilterTree
-public import TopologyByExample.Spaces.SummableArrow
 public import TopologyByExample.Theorems.FilterWords.CountableValues
 public import TopologyByExample.Theorems.FilterWords.Games
 public import TopologyByExample.Theorems.FilterWords.GridWords

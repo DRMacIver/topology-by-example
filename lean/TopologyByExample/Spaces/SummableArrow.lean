@@ -26,6 +26,7 @@ noncomputable section
 
 open FilterTree
 
+/-- The product of the summable tree and the double arrow space. -/
 abbrev Model := SummableTree × DoubleArrow
 
 /-- The vertical compacta over finite sets of words are cofinal. -/

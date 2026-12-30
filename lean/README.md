@@ -6255,7 +6255,9 @@ for filters on arbitrary alphabets.
   `Size` treats the weight and small diagonals.
 - `FirstLevel` treats nodec and extremally disconnected trees, and
   `CountableValues` collects values of the summable, product and almost
-  disjoint trees.
+  disjoint trees. `Spaces/SummableArrow` shows that compact subsets of the
+  product of the summable tree and the double arrow space lie over finitely
+  many words.
 - `ClosureFilter` defines the filter of sets whose complements have countable
   closure, and `ClosureSelections` proves that its tree is a Pytkeev space
   without countable fan tightness. `Spaces/FilterWords/ClosureValues` collects
