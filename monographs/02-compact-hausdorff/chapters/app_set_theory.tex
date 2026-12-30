@@ -4,16 +4,17 @@
 This appendix provides a concise quick reference for the cardinal
 characteristics, combinatorial principles, forcing axioms, $\ZFC$ implication
 web, and machine-checked consistency certificates invoked in
-Part~\ref{part:beyond-zfc} and \cref{app:conditional,app:theorems}. Complete
-developments and full proofs of van Douwen's diagram, the $\Delta$-system
+Part~\ref{part:beyond-zfc} and \cref{app:conditional,app:theorems}.
+Mathematical accounts of van Douwen's diagram, the $\Delta$-system
 lemma, combinatorial axiom implications, proper forcing, countable-support
-iterations, and all fifteen countable transitive model ($M[G]$) forcing
-constructions live in the companion work \emph{Set Theory by Example},
-Version~0.5.0.
+iterations, and the fifteen countable transitive model ($M[G]$) forcing
+constructions live in Volume~5, \emph{Set-Theoretic Universes for Topology},
+Version~1.0.0 (which subsumes and replaces \emph{Set Theory by Example}).
 
-\begin{summarybox}[Companion Work: \emph{Set Theory by Example} (Version~0.5.0)]
-Both set-theoretic layers backing Volume~2 are machine-checked in Lean~4 and
-proved in full in \emph{Set Theory by Example} (Version~0.5.0): (1)~the
+\begin{summarybox}[Volume~5: \emph{Set-Theoretic Universes for Topology} (Version~1.0.0)]
+Both set-theoretic layers backing Volume~2 are machine-checked in Lean~4.
+The mathematics behind them is presented in Volume~5, \emph{Set-Theoretic Universes for Topology}
+(Version~1.0.0): (1)~the
 internal $\ZFC$ combinatorial core (definitions of
 $\mathfrak{p}, \mathfrak{t}, \mathfrak{b}, \mathfrak{d}, \mathfrak{s},
 \mathfrak{r}, \mathfrak{a}$, van Douwen's diagram, the $\Delta$-system lemma,
@@ -33,7 +34,7 @@ appearing in Part~\ref{part:beyond-zfc}.
 
 \begin{table}[htbp]
 \centering
-\caption{Quick reference for the set-theoretic axioms and cardinal characteristics invoked in Volume~2 (full definitions and proofs in \emph{Set Theory by Example}, Version~0.5.0).}
+\caption{Quick reference for the set-theoretic axioms and cardinal characteristics invoked in Volume~2 (definitions and discussion in Volume~5, \emph{Set-Theoretic Universes for Topology}, Version~1.0.0).}
 \label{tab:st-axioms-summary}
 \scriptsize
 \setlength{\tabcolsep}{3.5pt}
@@ -61,8 +62,8 @@ $\mathsf{PFA}$ & Proper Forcing Axiom (Baumgartner--Shelah game, $\le\aleph_1$ d
 \label{sec:st-implications}
 % ============================================================================
 
-Every implication below is proved inside $\ZFC$ and verified in Lean~4 (full
-proofs in \emph{Set Theory by Example}, Version~0.5.0):
+Every implication below is a theorem of $\ZFC$ and verified in Lean~4 (for
+proofs and references see Volume~5, \emph{Set-Theoretic Universes for Topology}, Version~1.0.0):
 \begin{itemize}
   \item \emph{Van Douwen's diagram:}
     $\aleph_1 \le \mathfrak{p} \le \mathfrak{t} \le \mathfrak{b} \le
@@ -105,8 +106,8 @@ Souslin tree exists.
 % ============================================================================
 
 The relative and joint consistency of every single-axiom and multi-axiom regime
-used in Volume~2 is machine-checked inside Lean~4 in \emph{Set Theory by
-Example} (Version~0.5.0): Models~1--11 relative to $\mathrm{Con}(\ZFC)$ and
+used in Volume~2 is machine-checked inside Lean~4 in Volume~5,
+\emph{Set-Theoretic Universes for Topology} (Version~1.0.0): Models~1--11 relative to $\mathrm{Con}(\ZFC)$ and
 Model~12 ($\mathsf{PFA}$) relative to
 $\mathrm{Con}(\ZFC + \exists\text{ supercompact cardinal})$.
 \Cref{tab:joint-consistency} summarises all fifteen certified regimes, and
@@ -119,7 +120,7 @@ appendix and Part~\ref{part:beyond-zfc}.
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.0cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{2.2cm}@{}}
 \toprule
-\textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Lean~4 CTM forcing model (\emph{STbE} v0.5.0)} & \textbf{References} \\
+\textbf{Consistent axiom set} & \textbf{Verified $\ZFC$ consequences} & \textbf{Lean~4 CTM forcing model (Volume~5, v1.0.0)} & \textbf{References} \\
 \midrule
 $\Diam$, $\diamondsuit_{\mathrm{stat}}$ &
 $\CH$, $\ST$, $\diamondsuit_{\mathrm{stat}}$, $\mathfrak{p}=\dots=\mathfrak{a}=\aleph_1$ &
@@ -202,7 +203,7 @@ $\mathsf{MA}(\aleph_1)$, $\mathsf{OCA}(\aleph_1)$, $\neg\mathsf{NSV}$, $\cont=\a
 \cite{laver-1978,baumgartner-1984} \\
 \bottomrule
 \end{tabular}
-\caption{Joint consistency reference table: every axiom regime invoked in Volume~2 is machine-checked inside Lean~4 and proved in full in \emph{Set Theory by Example}, Version~0.5.0.}
+\caption{Joint consistency reference table: every axiom regime invoked in Volume~2 is machine-checked inside Lean~4. Volume~5, \emph{Set-Theoretic Universes for Topology}, Version~1.0.0, describes each numbered model and its construction.}
 \label{tab:joint-consistency}
 \end{table}
 

@@ -221,7 +221,12 @@ create, `actions/runs?head_sha=$sha` for checks, `actions/runs/$run_id/cancel` t
 3. **Do not** run `gh pr merge --auto`: because the repository ruleset / branch protection on `main` is
    disabled, `--auto` merges immediately without waiting for CI. Leave the unified PR open while CI and local
    verification run, and merge it manually once all checks are green (Section 7).
-4. Once Checks has started on the integration head, cancel only superseded pull-request
+4. You may always cancel CI runs that get in the way of the integration build, drafts included
+   (standing permission from the owner). A draft's **Lean plan** job holds a runner while it waits for
+   its turn, so many drafts at once can starve the integration build. Never cancel a run whose result
+   you need, such as the integration PR's or `main`'s. A cancelled draft needs its Checks rerun
+   before it is ready.
+5. Once Checks has started on the integration head, cancel superseded pull-request
    Checks runs. Branch names can coincide across forks.
    For each included PR, use its reviewed head SHA and verify the PR number in the run details
    before cancelling. Leave unrelated workflows and runs for newer commits alone.

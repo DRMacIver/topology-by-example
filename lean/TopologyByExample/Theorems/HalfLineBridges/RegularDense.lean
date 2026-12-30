@@ -40,7 +40,7 @@ theorem real_dense {Y : Type} [TopologicalSpace Y] (h : LocalModels.Charts Y ℝ
 
 variable {X : Type} [TopologicalSpace X] [T1Space X] (T : Layout X) [Countable T.leaf]
 
-/-- Use the ordinary points on the open circles as cut points for small intervals. -/
+/-- The points of the two circles outside the countable exceptional set. -/
 def ordinary : Set (Space T) := (range (embed T))ᶜ ∩ (exceptions T)ᶜ
 
 theorem regular (h : Realizes T) {y : Space T} (hy : y ∈ ordinary T) : RegularPoint y :=
