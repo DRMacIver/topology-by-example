@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4241
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4241.disproved
+points: 60
+notes: >-
+  The shrinking countable star and the simple triod are smooth fans distinguished by their
+  endpoint sets. Both full Vietoris hyperspaces are Hilbert cubes. The compact recognition
+  argument uses controlled unknotting, shrinking over a cylinder and a dyadic resolution using
+  the scaling action. Question 33 requires infinitely many endpoints only for the first fan.
+  That these hyperspaces are Hilbert cubes is a case of the theorem of D. W. Curtis and R. M.
+  Schori, Hyperspaces of Peano continua are Hilbert cubes, Fund. Math. 101 (1978).

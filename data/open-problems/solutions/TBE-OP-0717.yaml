@@ -1,0 +1,12 @@
+problem_id: TBE-OP-0717
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0717.proved0717
+points: 180
+notes: >-
+  The polynomial construction for TBE-OP-0946 gives a separable metric space with dim(Xⁿ) =
+  ⌈n√2⌉ for every positive integer n. In particular the squared ratios converge to 2.

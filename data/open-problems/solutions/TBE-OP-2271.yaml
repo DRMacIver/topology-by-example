@@ -1,0 +1,14 @@
+problem_id: TBE-OP-2271
+resolution: literature_resolution
+side: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2271.disproved
+points: 60
+notes: >-
+  Yuxu Chen's construction in A non-sober core-compact meet-continuous dcpo (arXiv:2610.22033,
+  Theorem 6.4) gives a meet-continuous dcpo whose Scott space is core-compact and fails
+  sobriety.

@@ -134,9 +134,9 @@ jobs:
     needs: plan
     if: needs.plan.outputs.run == 'true'
     runs-on: ubuntu-latest
-    # Most parts take under 6 minutes, and a longer run means that the runner is stuck. The part
-    # `main` takes 10 to 20.
-    timeout-minutes: ${{ matrix.part == 'main' && 45 || 15 }}
+    # Most parts take under 7 minutes, but `all-pending` has taken 14 and `main` 38. A much longer
+    # run means that the runner is stuck.
+    timeout-minutes: ${{ matrix.part == 'main' && 60 || 30 }}
     strategy:
       # A part lost with its runner can then be rerun alone.
       fail-fast: false
