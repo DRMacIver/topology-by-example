@@ -64,4 +64,19 @@ theorem normal_sigma {A : Set Full} [NormalSpace A]
   rw [Subtype.range_val]
   exact meagre_of_normal ha
 
+/-- Nonmeagre Borel sets contain large closed discrete sets, and Borel
+subsets of normal subspaces are meagre. -/
+theorem normal_category :
+    (∀ A : Set Full, @MeasurableSet _ (borel Full) A → ¬ IsMeagre A →
+      ∃ K ⊆ A, IsClosed K ∧ IsDiscrete K ∧ Cardinal.mk K = Cardinal.continuum) ∧
+    ∀ A : Set Full, NormalSpace A →
+      (∀ B ⊆ A, @MeasurableSet _ (borel Full) B → IsMeagre B) ∧
+      (@MeasurableSet _ (borel Full) A → SigmaClosedDiscreteSpace A) := by
+  refine ⟨fun A ha hn ↦
+    thin_discrete ((borel_nodec (nodec dense_univ) A).mpr ha) hn, fun A _ ↦ ⟨?_, normal_sigma⟩⟩
+  intro B hs hb
+  refine inner_meagre (IsEmbedding.subtypeVal (p := (· ∈ A))) ?_
+    ((borel_nodec (nodec dense_univ) B).mpr hb)
+  rwa [Subtype.range_val]
+
 end TopologyByExample.RigidTraces

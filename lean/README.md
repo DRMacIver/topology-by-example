@@ -1134,6 +1134,12 @@ extent), `Perfection` (closed sets are Gδ under ccc) and `Pytkeev`.
 space with prescribed shells. `Codes` and `Diagonal` choose them so that no
 countable record matches two points, `Rigidity` deduces rigidity on every
 dense set and `Basic` the nodec property.
+`Strategy`, `Game` and `Projection` characterise the strongly Choquet traces
+by category, and `Choquet` the strongly Choquet subspaces of nodec spaces.
+`Luzin` and `Meagre` classify small subspaces of nodec spaces. `Category`,
+`Perfect`, `Normal` and `Patches` treat Borel sets, normal subspaces and open
+pieces of the refinement of all of Baire space, which
+`Spaces/RigidTraces/Full` presents as a space.
 
 ### Clopen refinements of Sierpiński sets under CH
 

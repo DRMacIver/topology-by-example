@@ -2,7 +2,7 @@
 name: 'Uncountable Lindelöf subspaces and Luzin sets'
 order: 70
 status: lean
-lean: TopologyByExample.RigidTraces.exists_lindelof
+lean: TopologyByExample.RigidTraces.lindelof_luzin
 ---
 ## Statement
 
@@ -19,8 +19,8 @@ applies since $X$ is nodec with countable π-weight. It says that
 $A$ is Lindelöf exactly when it meets every nowhere dense set in a
 countable set. By taking countable unions one can equally test all
 meagre sets. These [agree with the ordinary meagre sets](meagre-sets.md),
-so for uncountable $A$ this is the Luzin property of $\pi[A]$.
+so for uncountable $A$ this is the Luzin property of $\pi[A]$. $\blacksquare$
 
 In particular the same subspaces are obtained by asking for
 countable extent, hereditary separability, hereditary Lindelöfness
-or the Rothberger property. $\blacksquare$
+or the Rothberger property.

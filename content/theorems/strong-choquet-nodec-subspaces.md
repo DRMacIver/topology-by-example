@@ -1,5 +1,5 @@
 ---
-name: 'Strongly Choquet subspaces in nodec spaces'
+name: 'Strongly Choquet subspaces of nodec spaces are the $G_\delta$ subspaces'
 kind: general
 concerns:
   properties: [strongly-choquet, gdelta-space, gdelta-diagonal, nodec]

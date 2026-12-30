@@ -152,4 +152,15 @@ theorem exists_lindelof :
   rw [image_preimage_eq _ onto]
   exact hl.countable_inter
 
+/-- The uncountable Lindelöf subspaces are the lifts of Luzin sets, so one
+exists exactly when a Luzin set does. -/
+theorem lindelof_luzin :
+    (∀ A : Set Full, (¬ A.Countable ∧ LindelofSpace A) ↔ IsLuzinSet (project '' A)) ∧
+      ((∃ A : Set Full, ¬ A.Countable ∧ LindelofSpace A) ↔
+        ∃ L : Set Branch, IsLuzinSet L) := by
+  refine ⟨fun A ↦ ⟨fun h ↦ ⟨fun hc ↦ h.1 ?_, (lindelof_iff A).mp h.2⟩, fun h ↦
+    ⟨fun hc ↦ h.not_countable (hc.image project),
+      (lindelof_iff A).mpr h.countable_inter⟩⟩, exists_lindelof⟩
+  exact (hc.preimage project_injective).mono (subset_preimage_image project A)
+
 end TopologyByExample.RigidTraces

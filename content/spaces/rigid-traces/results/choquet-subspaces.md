@@ -13,9 +13,6 @@ For $A\subseteq X$ the following are equivalent.
 * $\overline{\pi[A]}\setminus\pi[A]$ is meagre in ordinary Baire
   space, taking ordinary closure.
 
-In particular, for dense subspaces the test is simply that the
-ordinary projection is residual.
-
 ## Proof
 
 The [category criterion](../../../theorems/strong-choquet-clopen-traces.md)
@@ -24,8 +21,10 @@ second, note that the diagonal of $X$ is $G_\delta$ by continuity
 and injectivity of $\pi$. The [countable π-base](../countable-pi-weight.md)
 implies the countable chain condition. Thus
 [every closed set is $G_\delta$](../../../theorems/ccc-quasi-regular-nodec-imply-gdelta-space.md)
-since $X$ is zero-dimensional and nodec. Apply the
-[strong Choquet subspace theorem](../../../theorems/strong-choquet-nodec-subspaces.md).
+since $X$ is zero-dimensional and nodec. As $X$ is itself
+[strongly Choquet](../strongly-choquet.md), the
+[strong Choquet subspace theorem](../../../theorems/strong-choquet-nodec-subspaces.md)
+applies. $\blacksquare$
 
-A dense subspace projects to a dense set, so the ordinary closure
-in the third test is then the entire space. $\blacksquare$
+A dense subspace projects to a dense set, so for dense $A$ the third
+condition says that $\pi[A]$ is residual.

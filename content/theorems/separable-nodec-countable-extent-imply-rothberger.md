@@ -1,7 +1,7 @@
 ---
 name: 'Separable nodec spaces of countable extent are Rothberger'
 kind: implication
-hypotheses: [nodec, separable, countable-extent]
+hypotheses: [separable, nodec, countable-extent]
 conclusion: rothberger
 status: lean
 lean: TopologyByExample.RigidTraces.rothberger

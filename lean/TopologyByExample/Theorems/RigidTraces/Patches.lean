@@ -108,4 +108,12 @@ theorem not_projectively_menger_patch [Nonempty Y] (he : IsOpenEmbedding e) :
   exact hm.not_isDominating_range continuous_id fun g ↦
     ⟨g, mem_range_self _, Filter.Eventually.of_forall fun _ ↦ le_rfl⟩
 
+/-- Every nonempty open patch maps onto ordinary Baire space with a closed
+discrete section, and is neither normal nor projectively Menger. -/
+theorem patch_profile [Nonempty Y] (he : IsOpenEmbedding e) :
+    (∃ f : Y → Branch, ∃ r : Branch → Y, Continuous f ∧ LeftInverse f r ∧
+      IsClosed (range r) ∧ IsDiscrete (range r)) ∧
+      ¬ NormalSpace Y ∧ ¬ ProjectivelyMenger Y :=
+  ⟨section_patch he, not_normal_patch he, not_projectively_menger_patch he⟩
+
 end TopologyByExample.RigidTraces

@@ -1,15 +1,18 @@
 ---
-name: 'Every normal subspace has inner category zero'
+name: 'Borel subsets of normal subspaces are meagre'
 order: 50
 status: lean
-lean: TopologyByExample.RigidTraces.inner_meagre
+lean: TopologyByExample.RigidTraces.normal_category
 ---
 ## Statement
+
+Every nonmeagre Borel subset of $X$ contains a closed discrete subset of
+$X$ of cardinality $\mathfrak c$.
 
 If $Y\subseteq X$ is [normal](../../../properties/normal.md), every
 Borel set $B$ of $X$ contained in $Y$ is meagre in $X$. In particular
 every normal Borel subspace is
-[σ-closed-discrete](meagre-sets.md).
+[σ-closed-discrete](../../../properties/sigma-closed-discrete.md).
 
 ## Proof
 
@@ -29,4 +32,7 @@ nonmeagre, then $B\cap\overline D$ would also be nonmeagre and Borel.
 A closed discrete set of size $\mathfrak c$ in this intersection
 lies in $\operatorname{cl}_Y D$, a separable closed subspace of the
 normal space $Y$. This contradicts
-[Jones' lemma](../../../theorems/jones-lemma-implies-not-normal.md). $\blacksquare$
+[Jones' lemma](../../../theorems/jones-lemma-implies-not-normal.md).
+
+If $Y$ itself is Borel, it is therefore meagre, hence
+[σ-closed-discrete](meagre-sets.md). $\blacksquare$

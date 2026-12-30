@@ -1,8 +1,8 @@
 ---
-name: 'Large nowhere dense compact sets inside sets of second category'
+name: 'Nonmeagre sets with the property of Baire contain nowhere dense compact sets of size continuum'
 kind: general
 concerns:
-  properties: [completely-metrizable, second-countable, has-isolated-point, baire, cardinality-c]
+  properties: [polish, has-isolated-point, baire, cardinality-c]
 status: lean
 lean: TopologyByExample.RigidTraces.thin_compact
 ---
@@ -10,7 +10,8 @@ lean: TopologyByExample.RigidTraces.thin_compact
 
 Let $X$ be a [Polish](../properties/polish.md) space without
 [isolated points](../properties/has-isolated-point.md). Every
-nonmeagre subset of $X$ with the property of Baire contains a
+nonmeagre subset of $X$ with the
+[property of Baire](../glossary/meagre-and-nowhere-dense.md) contains a
 nowhere dense compact set of cardinality $\mathfrak c$.
 
 ## Proof

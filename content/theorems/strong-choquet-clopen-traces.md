@@ -1,5 +1,5 @@
 ---
-name: 'A category test for strongly Choquet clopen traces'
+name: 'Clopen traces are strongly Choquet exactly when the ordinary remainder is meagre'
 kind: general
 concerns:
   properties: [strongly-choquet, completely-metrizable, baire, gdelta-diagonal]
@@ -8,16 +8,19 @@ lean: TopologyByExample.RigidTraces.strong_space
 ---
 ## Statement
 
-Let $P$ be [completely metrizable](../properties/completely-metrizable.md).
+Let $P$ be a [completely metrizable](../properties/completely-metrizable.md) space.
 At each point $x$ take an ultrafilter $p_x$ converging to $x$ and
 containing all residual sets. Require also that for each dense open
 $D$ some open $V\in p_x$ has $\overline V\subseteq D\cup\{x\}$.
 
-On any $S\subseteq P$ take the
-[clopen trace topology](clopen-traces-open-sets.md). This topology is
-[strongly Choquet](../properties/strongly-choquet.md) exactly when
-$\overline S\setminus S$ is meagre in $P$, using ordinary closure.
-No density assumption on $S$ is needed.
+Give $S\subseteq P$ the topology with basis
+$$
+U^*=\{x\in S:U\in p_x\},\qquad U\subseteq P\text{ open}.
+$$
+For dense $S$ this is the [clopen trace topology](clopen-traces-open-sets.md).
+It is [strongly Choquet](../properties/strongly-choquet.md) exactly when
+$\overline S\setminus S$ is [meagre](../glossary/meagre-and-nowhere-dense.md)
+in $P$, where the closure is taken in $P$.
 
 ## Proof
 

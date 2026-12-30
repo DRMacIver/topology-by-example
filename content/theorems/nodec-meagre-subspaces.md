@@ -1,5 +1,5 @@
 ---
-name: 'Meagre sets in crowded nodec spaces'
+name: 'Meagre, σ-discrete and σ-closed-discrete subspaces agree in crowded $T_D$ nodec spaces'
 kind: general
 concerns:
   properties: [t-d, nodec, has-isolated-point, sigma-discrete, sigma-closed-discrete, baire]

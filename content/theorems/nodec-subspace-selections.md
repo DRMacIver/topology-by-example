@@ -1,5 +1,5 @@
 ---
-name: 'Subspaces of nodec spaces of countable π-weight'
+name: 'Countable extent, Lindelöfness and the Rothberger property agree on subspaces of nodec spaces of countable π-weight'
 kind: general
 concerns:
   properties: [nodec, countable-pi-weight, countable-extent, countable-spread, hereditarily-separable, hereditarily-lindelof, lindelof, rothberger]

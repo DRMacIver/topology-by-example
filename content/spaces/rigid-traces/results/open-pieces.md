@@ -2,7 +2,7 @@
 name: 'Every open piece maps onto ordinary Baire space'
 order: 10
 status: lean
-lean: TopologyByExample.RigidTraces.section_patch
+lean: TopologyByExample.RigidTraces.patch_profile
 ---
 ## Statement
 

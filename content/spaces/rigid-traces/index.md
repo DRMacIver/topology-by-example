@@ -26,11 +26,19 @@ $q(x,r)$ on $P$ satisfying the following conditions.
 * For each dense open $D$, it contains an open $V$ whose ordinary
   closure is contained in $D\cup\{x\}$.
 
-Well order $P$. At each $x$, take $p_x=q(x,r)$ so that none of the
-[compatibility tests](../../theorems/branch-rigidity-codes.md) from
-an earlier $p_y$ to $p_x$ succeeds for any countable record.
-The [simultaneous rigidity theorem](../../theorems/rigid-clopen-traces.md)
-shows that such a choice is always possible.
+A *record* is a sequence $(a_j,b_j)_{j\in\mathbb N}$ of pairs of points
+of $P$. Write $B(U)=\{b_j:a_j\in U\}$. The record is *compatible* from an
+ultrafilter $p$ to an ultrafilter $q$ on $P$ if $B(U)$ is somewhere dense
+for every open $U\in p$, and for every open $V\in q$ some open $U\in p$
+satisfies $B(U)\subseteq\overline V$.
+
+Choose a free ultrafilter $r_x$ for each $x$ and put $p_x=q(x,r_x)$, so
+that for distinct $x,y$ there are not both a record compatible from $p_x$
+to $p_y$ and a record compatible from $p_y$ to $p_x$. Such a choice can be
+made along a well order of $P$. At each point, an earlier point and a record
+[exclude at most one ultrafilter](../../theorems/branch-rigidity-codes.md).
+There are at most $\mathfrak c$ such pairs and $2^{\mathfrak c}$ free
+ultrafilters on $\mathbb N$.
 
 Give the same set of branches the topology with basis
 $$
@@ -42,12 +50,12 @@ shows these sets form a base and $\pi$ is continuous.
 
 ## Description
 
-Every homeomorphism between open pieces of dense subspaces fixes
-each branch in its domain. In particular $X$ is [rigid](rigid.md).
+Every homeomorphism between open pieces of dense subspaces
+[fixes each branch in its domain](../../theorems/rigid-clopen-traces.md). In particular $X$ is [rigid](rigid.md).
 It is [strongly Choquet](strongly-choquet.md) and
 [extremally disconnected](extremally-disconnected.md).
 Its [countable π-base](countable-pi-weight.md) coexists with
-[a closed discrete set of size $\mathfrak c$](closed-discrete-continuum.md)
+[a closed discrete set of size $\mathfrak c$](results/open-pieces.md)
 inside every nonempty open set.
 
 The two topologies have [the same meagre sets](results/meagre-sets.md).

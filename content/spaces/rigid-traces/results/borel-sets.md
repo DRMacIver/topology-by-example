@@ -7,7 +7,8 @@ lean: TopologyByExample.RigidTraces.borel_iff
 ## Statement
 
 A subset of $X$ is Borel exactly when its ordinary projection has
-the property of Baire.
+the
+[property of Baire](../../../glossary/meagre-and-nowhere-dense.md).
 
 ## Proof
 

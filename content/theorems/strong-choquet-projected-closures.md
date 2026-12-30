@@ -1,5 +1,5 @@
 ---
-name: 'Strong Choquet strategies from projected closures'
+name: 'Small projected closures and a meagre remainder give the strong Choquet property'
 kind: general
 concerns:
   properties: [strongly-choquet, completely-metrizable, baire]
@@ -8,8 +8,9 @@ lean: TopologyByExample.RigidTraces.projected_strategy
 ---
 ## Statement
 
-Let $g:Y\to P$ be continuous with $P$ completely metrizable. Write
-$R=g[Y]$ and suppose $\overline R\setminus R$ is meagre in $P$.
+Let $g:Y\to P$ be continuous with $P$
+[completely metrizable](../properties/completely-metrizable.md). Write
+$R=g[Y]$ and suppose $\overline R\setminus R$ is [meagre](../glossary/meagre-and-nowhere-dense.md) in $P$.
 Assume that for every neighbourhood $U$ of $y$ in $Y$ and every
 dense open $D$ in $P$ there is a neighbourhood $V\subseteq U$ of $y$
 satisfying
