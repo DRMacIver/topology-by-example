@@ -5461,6 +5461,10 @@ public import TopologyByExample.Spaces.ChartWGroup.Vertical
 public import TopologyByExample.Spaces.ChartGood.Values
 public import TopologyByExample.Spaces.ChartGood.Vertical
 public import TopologyByExample.Spaces.ChartShrinking.Levels
+public import TopologyByExample.Spaces.ChartOrdinal.Applications
+public import TopologyByExample.Spaces.ChartOrdinal.Example
+public import TopologyByExample.Spaces.ChartOrdinal.Profile
+public import TopologyByExample.Spaces.ChartOrdinal.TailCriterion
 public import TopologyByExample.Spaces.ChartShrinking.Surface
 public import TopologyByExample.Spaces.GraphUltrafilters
 public import TopologyByExample.Spaces.GridAttachment
