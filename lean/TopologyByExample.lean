@@ -4822,6 +4822,8 @@ public import TopologyByExample.Spaces.CocompactOrdinal
 public import TopologyByExample.Spaces.CornerCube
 public import TopologyByExample.Spaces.PointedThreeSphere
 public import TopologyByExample.Spaces.SierpinskiDensity
+public import TopologyByExample.Spaces.BooleanSierpinski.Example
+public import TopologyByExample.Spaces.BooleanSierpinski.Profile
 public import TopologyByExample.Spaces.SierpinskiPowerGeneric
 public import TopologyByExample.Spaces.RealUpperFaces
 public import TopologyByExample.Spaces.RealUpperFacesHyperconnected
