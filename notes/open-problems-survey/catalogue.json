@@ -106923,8 +106923,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 46 (weak Novak number), p. 112",
-      "axioms_or_forcing_note": "Consistent equality holds when h = aleph_1 (e.g. under CH); strict inequality is open.",
-      "status_notes": "Distinct from the covering Novak number drop n(N*) > n(N* x N*); open.",
+      "axioms_or_forcing_note": "CH gives equality. The Mathias model gives strict inequality.",
+      "status_notes": "The strict drop of the weak Novák number follows from the distributivity drop in the Mathias model (Shelah and Spinas, arXiv:math/9606227). Both consistency directions are formalised. The covering Novák number asks for a cover of the entire space and is a separate question.",
       "rank": 3673,
       "id": "TBE-OP-3673"
     },
