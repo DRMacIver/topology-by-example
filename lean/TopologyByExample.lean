@@ -4612,6 +4612,7 @@ public import TopologyByExample.Theorems.HyperconnectedPiBases
 public import TopologyByExample.Theorems.HyperconnectedBaire
 public import TopologyByExample.Theorems.IndecomposableAvoidance
 public import TopologyByExample.Theorems.Independence.Captures
+public import TopologyByExample.Theorems.Independence.CechMartin
 public import TopologyByExample.Theorems.Independence.Cocountable
 public import TopologyByExample.Theorems.Independence.Compactification
 public import TopologyByExample.Theorems.Independence.DiscreteTrace
@@ -4621,6 +4622,7 @@ public import TopologyByExample.Theorems.Independence.LocalSize
 public import TopologyByExample.Theorems.Independence.NetworkCuts
 public import TopologyByExample.Theorems.Independence.PointBases
 public import TopologyByExample.Theorems.Independence.PointFamilies
+public import TopologyByExample.Theorems.Independence.RadialMartin
 public import TopologyByExample.Theorems.Independence.RegularRows
 public import TopologyByExample.Theorems.Independence.ThinTrace
 public import TopologyByExample.Theorems.Independence.TwoSizes
@@ -10107,6 +10109,7 @@ public import TopologyByExample.Theorems.CompactSemiregularRothberger
 public import TopologyByExample.Theorems.CompactlyAnalyticCountable
 public import TopologyByExample.Theorems.CompactlyAnalyticGroupable
 public import TopologyByExample.Theorems.CompactlyAnalyticMeasure
+public import TopologyByExample.Theorems.AnalyticQuotient
 public import TopologyByExample.Theorems.KAnalyticBounding
 public import TopologyByExample.Theorems.CompactlyGeneratedLocallyCompactProduct
 public import TopologyByExample.Theorems.CopiesWithLimit

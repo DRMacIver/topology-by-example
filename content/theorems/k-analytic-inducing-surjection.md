@@ -1,5 +1,5 @@
 ---
-name: Lifting compact resolutions along an inducing surjection
+name: K-analyticity lifts along inducing surjections
 kind: general
 concerns: {properties: [k-analytic, compact]}
 status: lean

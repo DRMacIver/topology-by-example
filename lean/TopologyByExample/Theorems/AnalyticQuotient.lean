@@ -36,6 +36,7 @@ theorem of_inducing_surjection {p : X → Y} (hp : IsInducing p) (hs : Function.
   filter_upwards [hu f V hv (hs.preimage_subset_preimage_iff.mp hf)] with g hg
   exact preimage_mono hg
 
+/-- A space is K-analytic exactly when its Kolmogorov quotient is. -/
 theorem quotient_iff : CompactlyAnalytic (SeparationQuotient X) ↔ CompactlyAnalytic X :=
   ⟨of_inducing_surjection SeparationQuotient.isInducing_mk SeparationQuotient.surjective_mk,
     fun h ↦ h.image SeparationQuotient.continuous_mk SeparationQuotient.surjective_mk⟩

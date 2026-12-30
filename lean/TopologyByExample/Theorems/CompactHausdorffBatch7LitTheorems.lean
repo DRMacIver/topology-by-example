@@ -540,21 +540,6 @@ private theorem ma_sample_of_covers {X : Type u} [TopologicalSpace X] [RegularSp
     exact closure_mono hsub (hz ⟨p, hpG⟩)
   exact ((hU_spec α).1 n |>.2.2.1 hzU).2 hzF
 
-/-- The compact case of the sampling lemma, used in `CompactRadialMA`. -/
-private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
-    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
-      S.Countable)
-    (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1))
-    {O : Set X} (hOo : IsOpen O) (hOne : O.Nonempty)
-    (hOnosep : ∀ V ⊆ O, IsOpen V → V.Nonempty → ¬SeparableSpace V)
-    (good : Set X → Set X) (hg : ∀ C : Set X, C.Countable → Dense (good C)) :
-    ∃ (E : OmegaOne → Set X) (z : X), (∀ α, (E α).Countable) ∧
-      (∀ α, E α ⊆ O ∩ good (⋃ β : Iio α, E β.val)) ∧ z ∈ closure (⋃ α, E α) ∧
-      ∀ C ⊆ ⋃ α, E α, C.Countable → z ∉ closure C :=
-  ma_sample_of_covers (fun _ _ ↦ Set.univ) (fun _ _ ↦ univ_mem) (fun f ↦ by
-    obtain ⟨z, _, hz⟩ := isCompact_univ.ultrafilter_le_nhds' f univ_mem
-    exact fun _ ↦ ⟨z, hz⟩) hccc hMA hOo hOne hOnosep good hg
-
 /-- Under Martin's axiom at `ℵ₁`, a regular ccc space of countable tightness is separable
 if there are `ℵ₁` neighbourhood covers testing convergence of ultrafilters. -/
 theorem maAlephOne_covers_ccc_countablyTight_separable {X : Type u} [TopologicalSpace X]

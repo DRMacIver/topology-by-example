@@ -6113,6 +6113,7 @@ construction or its results.
 - `Theorems/CompactlyAnalyticCountable`: k-analytic spaces in which countable sets are closed.
 - `Theorems/CompactlyAnalyticGroupable`: grouping ω-covers of compact-valued images of Baire space.
 - `Theorems/CompactlyAnalyticMeasure`: compact subsets of K-analytic spaces with large images.
+- `Theorems/AnalyticQuotient`: K-analyticity along inducing surjections and Kolmogorov quotients.
 - `Theorems/KAnalyticBounding` and `Spaces/ScaleWithEscapePoint`: an uncountable K-analytic space with
   only countable compact subsets exists if and only if 𝔟 = ℵ₁.
   `Axioms/Independence/ScaleEscapeCertificate` gives the independence certificate.
@@ -6549,6 +6550,10 @@ sequences in its complement and study self-maps of connected spaces.
   completeness and of the Δ-space property. `Spaces/Independence/FedorchukFibres` finds
   such sequences at every point of Fedorchuk's compactum, and `ThinFedorchuk` studies
   the resulting perfectly normal scattered subspace.
+  Under Martin's axiom at ℵ₁, `CechMartin` proves that Čech-complete ccc spaces of
+  countable tightness are separable, and `RadialMartin` replaces countable tightness by
+  radiality. Both use the versions with neighbourhood covers in
+  `CompactHausdorffBatch7LitTheorems` and `CompactRadialMA`.
 - `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
   both forms of countable fan tightness, and that a nonempty binary product is
   hemicompact exactly when both factors are.
