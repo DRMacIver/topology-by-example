@@ -2390,6 +2390,10 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   countable (so separable and Lindelöf), Hausdorff, regular, normal, not weakly locally compact
   (so not compact), not sequential, not first countable; perfectly normal; its compact sets are
   finite.
+- `TopologyByExample/Spaces/BranchRows.lean` and `ArensFortTree` give isolated rows indexed
+  by finite binary words and one tip on each branch. `ArensFortBranch` identifies the
+  open Arens–Fort subspaces. `BranchSeparation`, `BranchColors` and `BranchRowsProfile`
+  treat their clopen neighbourhoods, failure of normality and covering properties.
 - `TopologyByExample/Spaces/Rationals.lean`: the rationals `ℚ` are not weakly locally compact.
 - `TopologyByExample/Spaces/RationalTree.lean` defines a countable homogeneous contractible
   space with no connected neighbourhood basis.

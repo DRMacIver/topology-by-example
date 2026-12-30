@@ -4812,6 +4812,12 @@ public import TopologyByExample.Spaces.ArclessDecomposableContinuum
 public import TopologyByExample.Spaces.ArclessDecomposableProperties
 public import TopologyByExample.Spaces.ArclessPol
 public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.ArensFortBranch
+public import TopologyByExample.Spaces.ArensFortTree
+public import TopologyByExample.Spaces.BranchColors
+public import TopologyByExample.Spaces.BranchRows
+public import TopologyByExample.Spaces.BranchRowsProfile
+public import TopologyByExample.Spaces.BranchSeparation
 public import TopologyByExample.Spaces.ArensFortTriangle
 public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.AttachedRays

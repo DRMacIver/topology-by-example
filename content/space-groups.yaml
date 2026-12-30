@@ -38,7 +38,7 @@
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
   spaces: [particular-point-topologies, closed-extension-discrete-supercontinuum, excluded-point-topologies, either-or, rationals-open-extension,
-           fort-spaces, fort-two-to-c, fort-rows, fortissimo-spaces, two-cardinal-p-space, fortissimo-sierpinski, modified-fort, arens-fort-space, branch-fan]
+           fort-spaces, fort-two-to-c, fort-rows, fortissimo-spaces, two-cardinal-p-space, fortissimo-sierpinski, modified-fort, arens-fort-space, arens-fort-tree, branch-fan]
 - id: ordered
   name: Ordinals and ordered spaces
   spaces: [countable-ordinal-spaces, countable-infinite-rank-ordinal, omega-one, isolated-end, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, closed-ordinal-c-plus,
