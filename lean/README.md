@@ -1089,6 +1089,7 @@ any uncountable subset has closure containing a tail. A closed set is
 either countable and compact or cocountable. The contrast between countable
 π-weight and uncountable network weight is part of the calculation in
 `Spaces.OstaszewskiCardinals`.
+`Spaces.OstaszewskiUltranormal` separates disjoint closed sets by clopen sets.
 
 The compact fan over this space appears in `Spaces.OstaszewskiFanExample`,
 `Spaces.OstaszewskiFanProfile` and `Spaces.OstaszewskiFanConsequences`.
@@ -1124,6 +1125,30 @@ Rothberger selection across coordinate slices and diagonals.
 `Theorems/BooleanLuzin` applies this to open sets of a Baire space, with generic
 sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
 extremally disconnected example and its product obstruction.
+
+### Rigid clopen refinements of Baire space
+
+`Theorems/RigidTraces` first treats nodec spaces: `Hereditary` (countable
+extent), `Perfection` (closed sets are Gδ under ccc) and `Pytkeev`.
+`Meeting`, `Shells` and `Ultrafilter` build ultrafilters at points of Baire
+space with prescribed shells. `Codes` and `Diagonal` choose them so that no
+countable record matches two points, `Rigidity` deduces rigidity on every
+dense set and `Basic` the nodec property.
+`Strategy`, `Game` and `Projection` characterise the strongly Choquet traces
+by category, and `Choquet` the strongly Choquet subspaces of nodec spaces.
+`Luzin` and `Meagre` classify small subspaces of nodec spaces. `Category`,
+`Perfect`, `Normal` and `Patches` treat Borel sets, normal subspaces and open
+pieces of the refinement of all of Baire space, which
+`Spaces/RigidTraces/Full` presents as a space.
+`Partition` splits Baire space into continuum many countable dense classes
+and `Countable` refines each. `Transport` compares open pieces of sums,
+`Overlap` characterises common open pieces by symmetric differences and
+`Swap` characterises rigid sums. `Sums` passes local properties to
+topological sums. `Spaces/RigidTraces/Total` treats the sum of all the
+classes and proves that sums of countable T₁ spaces are σ-closed-discrete.
+`Spaces/RigidTraces/Residual` adds classes to the branches with infinitely
+many zeros, giving strongly Choquet dense subspaces, and `Family` shows that
+there are 2^𝔠 of them with no common open pieces and a rigid sum.
 
 ### Clopen refinements of Sierpiński sets under CH
 
@@ -1189,8 +1214,38 @@ ultrafilter on each infinite set. `Bounds`, `Columns` and `Windows` build
 the coordinates, and `Points`, `Evaluation` and `Separation` the space.
 `Projection`, `Cellularity`, `Dense`, `Disjoint` and `Criterion` prove the
 star-compactness criterion. `Restriction` and `Star` apply it.
+`Cylinders`, `Support` and `Dependence` show that maps on dense subspaces of
+K × 2^J depend on few coordinates. `Extension` extends them when small
+projections are full, `Compactification` identifies the Stone–Čech
+compactification, and `ZeroSets` and `Reflection` treat strong
+zero-dimensionality. `Size` computes the size of the space and of its
+nonempty intersections of few open sets, and `Invariants` prescribes the
+compact factor of the Stone–Čech compactification together with these sizes.
+`Colours`, `Blocks`, `Partition` and `Resolution` split the space into dense
+star-compact subspaces with the same Stone–Čech compactification.
+`Rectangles` and `WeakCover` prove weak Lindelöfness of sets with dense
+vertical sections.
 `Spaces/StarUltrafilters/Example` takes the one-point compactification of a
 discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
+`ExampleInvariants` gives its Stone–Čech compactification, strong
+zero-dimensionality and the size of its nonempty Gδ sets. `ExamplePartition`
+gives the partition, `FortCover` weak Lindelöfness, and `LargeFort` the bounds
+on size and density and a nonempty Gδ set with empty interior.
+
+### Mapping tori with cofinite height
+
+`Theorems/CofiniteTorus` replaces the interval in a mapping torus by an
+infinite cofinite space with two marked points. `Basic` builds the closed
+finite-to-one quotient. `Proper` transfers paracompactness along proper maps
+whose fibres are covered by a compact family of self-maps, `Character` treats
+countable character and nowhere local compactness, and `Transfers` applies
+both to the torus. `Projection` factors Hausdorff-valued maps on sets with
+dense vertical sections, and `Invariant` describes and extends such maps on the
+torus. `Compact` tests compactness by the projection and the slices and collects
+the basic properties. `Obstruction` and `Saturated` characterise the paracompact
+subspaces with densely many full sections, and `Deletions` treats finite and
+compact deletions. `Strip` studies the open set of unmarked heights, showing
+failures of local connectedness and semiregularity.
 
 ### Local developments and Gδ sets in submetacompact spaces
 
@@ -4186,10 +4241,20 @@ and `Markers` construct such a space from a binary Souslin tree, and
 as an open image. `Diagonal`, `Products` and `Delta` refute the small diagonal
 property, the Lindelöf property for products of distinct colour fibres, and
 the Δ property. `LowCodes`, `SplitCube` and `DenseGdelta` restrict codes to a
-countable level and obtain pairwise disjoint dense Gδ sets.
+countable level and obtain pairwise disjoint dense Gδ sets. `SplitOpen` puts
+each point in the closures of two disjoint open sets. `RealBasis` and
+`RealDimension` treat any space generated by its clopen sets and one real
+function. It is a union of two zero-dimensional pieces, and if hereditarily
+Lindelöf all its subspaces have covering dimension at most one. `MapCones`
+sends high cones into cones under continuous injections, `HomeoColours`
+recovers a connected second-countable T₀ colour space from the topology, and
+`ColourOrbits` shows that open orbits make closed invariant sets of colours open.
 `Spaces/ProjectiveTree/` takes the unit interval as the colour space under CH.
 Its `ProductValues` treats the endpoint fibres, and `Weight` computes the
 weight, character and π-character of the general construction.
+`DimensionValues` shows that the covering dimension is exactly one, and
+`OrbitValues` that homeomorphisms preserve the union of the endpoint fibres,
+so the orbits are not all open.
 
 `Spaces/TodorcevicPairs/` proves three ZFC existence theorems. A pair of
 first-countable spaces has hereditarily separable and hereditarily Lindelöf
@@ -4468,6 +4533,35 @@ each open set containing a fibre contains a whole pseudometric ball around it.
 defines a function of a radius with a prescribed value on each of a sequence of
 shrinking closed annuli, using a given path across each gap between them. It is
 continuous at every radius larger than some inner radius.
+
+### A free Souslin tree from diamond
+
+`Theorems/ProjectiveFree` builds a tree of integer sequences in which every
+set of pairs of nodes reflects. `Recursion` is a well-founded recursion with
+a local condition, `Rows` defines nodes and the tree, `Stage` and `Limit`
+carry out successor and limit levels, and `Diamond` proves existence. The
+proof is by Deklan Webster. Its declarations keep the namespace
+`OpenProblems.Resolved`, where they were first proved.
+`BinaryCodes`, `Normal`, `Reflection` and `Tree` map the integer letters to
+two letters and obtain a normal binary Souslin tree reflecting pairs.
+`ReflectingData` uses it in the marker construction of `ProjectiveTree`.
+`PairControl` selects countable subfamilies on separated pairs, `PairCover`
+and `OffDiagonal` characterize Lindelöf sets off the diagonal, and `Square`
+shows that for T₁ colours the square is Lindelöf exactly for one colour.
+`Movement` bounds the image of the moved points of a continuous map,
+`Rigidity` and `Selfmaps` deduce rigidity, and `Interval` gives the example
+with colours in the unit interval.
+
+`Theorems/ProjectiveParity` adds two lemmas on the integer tree. `Labels`
+prescribes finitely many letters above a node, and `Relations` reflects a
+relation on pairs from two extension tests. `Spaces/ProjectiveParity` maps
+the integer letters to three bits of even parity and takes the sum of the
+three marker spaces. `Encoding` and `Family` give the construction, `Cones`,
+`MixedControl` and `Mixed` prove that products of two different summands are
+hereditarily Lindelöf, and `Square`, `Triple` and `Cube` show that every
+subspace has a Lindelöf square while the cube is not Lindelöf. `MixedMaps`
+and `Movement` treat continuous maps and rigidity, and `Basic`, `Category`,
+`Size` and `Values` compute the remaining properties.
 
 ### Simultaneous diamond guesses
 
@@ -5734,10 +5828,52 @@ General results extracted from solutions of open problems:
   `Exceptions` and `Outside` show that all but countably many points of the
   circles have closed neighbourhood bases. `RegularDense`, `Perfect`, `Ends` and
   `Dispersion` deduce quasi-regularity, the transfer of the closed Gδ property
-  and a countable dispersion set. `Spaces/OstaszewskiBridges` applies this to
-  Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
-  `ExampleHigh`, `ExampleRegular`).
+  and a countable dispersion set. `Layers`, `Filling` and `Upper` bound the
+  covering dimension by two when the centres have covering dimension zero.
+  `Tent` and `Retract` retract the space onto a nonclosed interval. `Interval`
+  pastes maps along a closed interval inside an open line, and `Pinch` gives a
+  fixed-point-free map on any quasi-regular space with an open circle.
+  `Interior` finds an open line, and hence a Cantor set, in any nonempty space with
+  half-line charts. `Bend`, `Motion`, `Action` and `MotionsLaw` extend changes of
+  coordinates on a closed interval by the identity, giving homeomorphism groups of
+  quasi-regular spaces with half-line charts that are uncountable, nonabelian and
+  not torsion.
+  `Kernel`, `Kernels` and `Fixed` show that every homeomorphism fixes the omitted
+  point of the first circle, and `Orbit` and `Isolated` deduce uncountably many
+  homeomorphism orbits under countable spread. `Rational` turns a basis of
+  integral homology in a positive degree into a rational basis.
+  `Passage` joins injective paths with prescribed supports. `Angles`, `View`,
+  `Spin`, `PathCore`, `Rising`, `Terminal` and `TilePaths` follow the circles and
+  the curves at the centres, `Depart`, `JunctionPaths`, `Far`, `LeafTurns`,
+  `GapPaths` and `CirclePaths` treat the pairs of points case by case, and
+  `Alternate` supplies paths with changed limits at their ends. `InjectivePaths`
+  concludes that infinitely many Hausdorff centres give an injectively path
+  connected space.
+  `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
+  `ExampleHigh`, `ExampleRegular`, `ExampleDimension`,
+  `ExampleMaps`, `ExampleOrbits`, `ExampleEuler`,
+  `ExamplePaths`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with
   countably many clopen sets injectively into a countable binary cube.
+- `Theorems/LocalCozero` treats quasi-regular spaces whose points have completely
+  regular neighbourhoods. `Support` finds a nonempty cozero set inside every nonempty
+  open set, so strongly connected spaces of this kind are indiscrete. `Cozero` finds
+  dense cozero subsets of open sets under the countable chain condition and deduces
+  that the space is cozero complemented. Both apply to locally pseudometrizable
+  spaces and to locally compact locally Hausdorff spaces.
+- `Theorems/PrefixLayers` puts a copy of a space on each finite binary word and adds
+  a tip for each of a family of branches. `Space`, `Tails` and `Clopen` give the
+  topology, the basic neighbourhoods and a clopen base. `Complete` gives compact
+  neighbourhoods, `Perfect` treats closed sets as countable intersections of open
+  sets, and `Covers` passes on the countable chain condition and defeats strong
+  star-Lindelöfness. `Exhaust`, `Envelope` and `Separate` prove ultranormality from
+  eventual bounds and codes for sets of tips. `Codes` reads codes off a normal
+  Cantor-tree space and bounds off the bounding number. `Rays` and `Regions` find
+  point-countable clopen families in nonseparable hereditarily Lindelöf lines.
+  `Line` and `Criterion` combine them into a perfectly normal ccc space that is not
+  strongly star-Lindelöf. `Spaces/PrefixLayers` applies this to the Suslin double
+  arrow. `Example` has the properties needing only a binary Souslin tree. `Normal`
+  proves perfect normality under MA(σ-centred) and ¬CH, and the failure of normality
+  and countable paracompactness under CH.

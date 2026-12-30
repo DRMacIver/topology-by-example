@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.HalfLineBridges.Example.Space required_pos_diamond
-  module: TopologyByExample.Spaces.OstaszewskiBridges.ExampleRegular
+  module: TopologyByExample.Spaces.OstaszewskiBridges.ExamplePaths
 forms:
   subject: Ostaszewski’s space with two circles
 references:
@@ -32,7 +32,7 @@ One half of this interval is identified with an open interval in the
 right interval of the first centre, the other half with one in the left
 interval of the second. In each circle fix an open subspace
 homeomorphic to $\mathbb R$, and place the chosen intervals there by
-translating bounded intervals through distinct multiples of $8$.
+translating bounded intervals through distinct nonnegative multiples of $8$.
 
 At a nonisolated centre the basic neighbourhoods in $O$ consist of
 the centre and tails of a sequence of disjoint earlier basic sets.
@@ -60,8 +60,9 @@ Yet it is [not Lindelöf](lindelof.md). It therefore fails
 and hence [subparacompactness](../../theorems/subparacompact-implies-submetacompact.md).
 The space is [quasi-H-closed](quasi-h-closed.md) but not
 [almost hereditarily Lindelöf](almost-hereditarily-lindelof.md).
-Although locally a line, it does not have
-[covering dimension at most one](dim-at-most-one.md), and it is not
-[semi-Hausdorff](semi-hausdorff.md).
+Although locally a line, it has
+[covering dimension two](results/dimension.md), and it is not
+[semi-Hausdorff](semi-hausdorff.md). Any two of its points are joined by an
+[injective path](injectively-path-connected.md), but not always by an embedded arc.
 Its [fundamental group](results/fundamental-group.md) is free of rank
 $\aleph_1$.
