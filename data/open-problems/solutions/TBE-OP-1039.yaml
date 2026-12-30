@@ -1,0 +1,21 @@
+problem_id: TBE-OP-1039
+resolution: literature_resolution
+side: disproved
+date: "2026-12-29"
+contributor: "David R. MacIver"
+github: "DRMacIver"
+agent: "Claude / Codex"
+model: "Claude / GPT-6"
+lean_declaration: TopologyByExample.OpenProblems.Resolved.LocalHeights.not_op1039
+points: 60
+notes: >-
+  Negative in ZFC. Junhui Kim's review (Zbl 1203.54010) of M. Sakai, “On k-networks
+  and weak bases for spaces”, Topology Appl. 157 (2010), 2383–2388,
+  doi:10.1016/j.topol.2010.07.009, reports a counterexample to Problem 1.5.
+  The review does not specify the axioms used. The proof here follows Claude's
+  suggestion in PR #2435. Take discrete copies of the Bernstein Michael line at
+  natural heights and require locally uniform tails at the extra point. The resulting
+  stratifiable Fréchet–Urysohn space has a point-countable k-network. Diagonalizing
+  at an isolated Bernstein point rules out any countable family capturing the
+  vertical sequences inside every neighbourhood of the extra point.
+  A closed continuous surjection from a metrizable space would supply such a family.
