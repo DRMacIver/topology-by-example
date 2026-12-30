@@ -18,8 +18,9 @@ is [hereditarily Lindelöf](../properties/hereditarily-lindelof.md).
 ## Proof
 
 An uncountable discrete set would contain an
-[uncountable closed discrete set](extremally-disconnected-discrete-subsets.md).
-Thus every subspace has countable spread. Each open subspace is
+[uncountable closed discrete set](extremally-disconnected-discrete-subsets.md),
+contrary to countable extent. Thus every subspace has
+[countable spread](../properties/countable-spread.md). Each open subspace is
 therefore [Lindelöf](countable-spread-meta-lindelof-implies-lindelof.md).
 Given a cover of any subspace, lift its members to ambient open
 sets and take a countable subcover of their union. $\blacksquare$

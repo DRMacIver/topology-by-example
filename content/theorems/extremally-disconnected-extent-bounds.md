@@ -18,10 +18,6 @@ For any infinite cardinal $\kappa$ the following are equivalent.
 3. Every family of open sets in $X$ has a subfamily of size at most $\kappa$ with the same union.
 4. Every discrete subset of $X$ has size at most $\kappa$.
 
-Condition 3 means that each subspace has Lindelöf degree at most
-$\kappa$. An open family covers its union, and a cover of any
-subspace can be lifted to an open family in $X$.
-
 ## Proof
 
 Each open subspace is
@@ -38,3 +34,14 @@ For the third, take a discrete subset $D$ and for each $x\in D$
 choose an open set $U_x$ meeting $D$ exactly at $x$. A subfamily
 with the same union must retain all $U_x$. Thus $|D|\leq\kappa$.
 The last condition immediately gives the first. $\blacksquare$
+
+## Consequences
+
+The *extent*, *cellularity* and *spread* of $X$ are the least infinite
+cardinals $\kappa$ satisfying conditions 1, 2 and 4 respectively. The
+*hereditary Lindelöf degree* is the least infinite $\kappa$ such that
+every open cover of every subspace has a subcover of size at most
+$\kappa$. This is the least infinite $\kappa$ satisfying condition 3.
+Indeed, an open family covers its union, and a cover of a subspace by
+relatively open sets consists of the traces of an open family in $X$.
+Thus the four cardinals are equal for the spaces considered here.
