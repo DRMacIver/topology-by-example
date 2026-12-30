@@ -1002,6 +1002,16 @@
   url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
   notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.
 
+- id: woods-1976-small-normal-f-spaces
+  kind: reference
+  authors: [R. Grant Woods]
+  title: The structure of small normal F-spaces
+  year: 1976
+  journal: Topology Proceedings
+  volume: 1
+  pages: 173–179
+  notes: Corollary 2.1 (p. 175) was checked in the article.
+
 - id: misra-1972
   kind: reference
   authors: [A. K. Misra]

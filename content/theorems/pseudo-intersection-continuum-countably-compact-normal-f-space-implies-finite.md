@@ -6,6 +6,10 @@ hypotheses: [t2, normal, countably-compact, f-space, cardinality-less-than-2-to-
 conclusion: finite
 status: lean
 lean: TopologyByExample.ExtremalTree.finite_of_p_eq
+references:
+  - source: woods-1976-small-normal-f-spaces
+    locator: 'Corollary 2.1, p. 175'
+    note: 'under CH, normal countably compact F-spaces are ω-bounded'
 ---
 ## Statement
 

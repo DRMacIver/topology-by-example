@@ -20,8 +20,9 @@ for all sufficiently large $n$, where $x|n$ is the prefix of length $n$.
 ## Proof
 
 Suppose $Q$ is a $Q$-set. Each colour class of $f$ is a relative
-$F_\sigma$. List closed subsets $F_j$ of Cantor space whose traces on $Q$
-cover the two classes, labelling each $F_j$ by the colour of its trace.
+$F_\sigma$. List closed subsets $F_j$ of Cantor space, each labelled by a colour,
+so that the traces $F_j\cap Q$ cover $Q$ and $f$ takes the value of the
+label of $F_j$ on $F_j\cap Q$.
 Give a word of length $n$ the label of the first $F_j$ meeting its
 cylinder. Use colour $0$ if there is no such $F_j$.
 

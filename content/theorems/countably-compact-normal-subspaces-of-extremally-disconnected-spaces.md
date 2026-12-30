@@ -30,4 +30,6 @@ terms of $(x_n)$ on those indices have disjoint closures in $K$.
 Apply the [cardinal bound from small $Q$-sets](small-q-sets-and-normal-spaces.md)
 with $\kappa=\mathfrak p$, using the
 [$Q$-set property below $\mathfrak p$](q-sets-below-pseudointersection.md).
+The inequalities $\aleph_0\le\mathfrak p\le\mathfrak c$ are shown in the proof of the
+[bound for normal subspaces of F-spaces](countably-compact-normal-subspaces-of-f-spaces.md).
 $\blacksquare$
