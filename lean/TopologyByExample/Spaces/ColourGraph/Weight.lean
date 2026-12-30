@@ -35,6 +35,15 @@ theorem stage_cardinality : #Stage = 2 ^ 𝔠 := by
   have hs : #Seed = 𝔠 := (mk_congr projection).symm.trans cardinality
   rw [Stage,ClopenRefinement.mk_index,hs]
 
+/-- There are `2 ^ 𝔠` clopen tests, and all but countably many can be
+prescribed freely, countably many at a time, inside any nonempty open set. -/
+theorem independent_tests : #Stage = 2 ^ 𝔠 ∧
+    (∀ (j : Stage) (b : Bool), IsClopen {x : Space | test j x = b}) ∧
+    ∀ U : Set Space, IsOpen U → U.Nonempty →
+      ∃ S : Set Stage, S.Countable ∧ ∀ {κ : Type} [Countable κ] (e : κ ↪ Stage),
+        (∀ k, e k ∉ S) → ∀ b : κ → Bool, ∃ x ∈ U, ∀ k, test (e k) x = b k :=
+  ⟨stage_cardinality, clopen_test, fun _ ho hn ↦ free_outside ho hn⟩
+
 /-- A local π-base even for the clopen neighbourhoods at a single point
 already has maximum cardinality. -/
 theorem lower_for_clopens (x : Space) {B : Set (Set Space)}

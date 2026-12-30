@@ -20,8 +20,8 @@ For any open neighbourhood $W$ of $x$ choose a supported
 prescription $P$ about its base point which suffices for membership
 in $W$ in the colour of $x$. Write $P^-$ for its part before $j$,
 including all original membership tests. Realize $P^-$ in the
-colour of $x$ with test $j$ opposite to its value at $x$.
-This gives $y\notin U$.
+colour of $x$ by a graph point $y$ whose answer to test $j$ is
+opposite to that of $x$. Then $y\notin U$.
 
 Now $P^-\cup Q_y$ is consistent since $y$ realizes both. Hence
 $P\cup Q_y$ is also consistent, since $Q_y$ uses only tests before
