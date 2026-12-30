@@ -22,7 +22,7 @@ of size $\kappa$, using a free ultrafilter on the natural numbers.
 The additional point and countable arms give
 $\kappa\cdot\aleph_0+1=\kappa$ points.
 
-Principal open sets distinguish arm points from the extra point
+[Principal open sets](ultrafilter-fence-arms.md) distinguish arm points from the extra point
 and from one another, since the fence order is antisymmetric.
 An even point cannot be separated from its adjacent odd point
 by an open set containing the former and missing the latter.

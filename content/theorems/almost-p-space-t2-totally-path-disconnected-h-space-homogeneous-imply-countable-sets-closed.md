@@ -1,7 +1,7 @@
 ---
-name: Closed countable sets from homogeneity and an H-space unit
+name: Countable sets are closed in homogeneous totally path disconnected Hausdorff almost P-spaces with an H-space structure
 kind: implication
-hypotheses: [almost-p-space, t2, totally-path-disconnected, h-space, homogeneous]
+hypotheses: [t2, totally-path-disconnected, h-space, homogeneous, almost-p-space]
 conclusion: countable-sets-closed
 status: lean
 lean: TopologyByExample.AlmostPSpace.closed_countable_of_unit

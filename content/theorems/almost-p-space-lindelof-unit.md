@@ -1,5 +1,5 @@
 ---
-name: Lindelöf subspaces cannot accumulate at a missing unit
+name: A two-sided unit in a Hausdorff almost P-space is not a limit of a Lindelöf subspace missing it
 kind: general
 concerns: {properties: [almost-p-space, t2, lindelof, h-space]}
 status: lean

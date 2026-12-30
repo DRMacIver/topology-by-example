@@ -1,5 +1,5 @@
 ---
-name: Fences with a common point at infinity
+name: A topology joining fences at a common point at infinity
 kind: general
 concerns: {properties: [anticompact, fixed-point-property, strongly-paracompact]}
 status: lean
@@ -33,11 +33,15 @@ The small sets form an ideal. For a finite set take $C=A$.
 For a union of two small sets intersect their large witnesses.
 This stays large by the filter property, and its $r$-neighbourhood
 lies in both of the original $r$-neighbourhoods. Heredity is immediate.
-Together with the upper set condition this gives the topology axioms.
+Together with the upper set condition this gives the topology axioms. $\blacksquare$
+
+For $a\in A$ the *principal open set* at $a$ consists of $a$ and,
+if its index is even, its neighbours on the arm. It is finite and
+is the least open set containing $a$.
 
 The ideal is also closed under fixed finite thickenings. Indeed
 $(N_s B)\cap N_r C\subseteq N_s(B\cap N_{r+s}C)$, a finite set
 since each finite-radius ball is finite. Hence one can avoid any
-small set by an open neighbourhood of $p$. Take $p$ and all points
-whose principal upper sets miss the given set. The omitted points
-lie within distance one of that set. $\blacksquare$
+small set by an open neighbourhood of $p$. Take $p$ and all points of $A$
+whose principal open sets miss the given set. The omitted points
+lie within distance one of that set.

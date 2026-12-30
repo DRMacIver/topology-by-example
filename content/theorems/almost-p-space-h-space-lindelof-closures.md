@@ -1,5 +1,5 @@
 ---
-name: Lindelöf closures at the unit of an H-space
+name: A totally path disconnected Hausdorff almost P-space with an H-space structure has a point that no Lindelöf subspace missing it accumulates at
 kind: general
 concerns: {properties: [almost-p-space, t2, lindelof, h-space, totally-path-disconnected]}
 status: lean
