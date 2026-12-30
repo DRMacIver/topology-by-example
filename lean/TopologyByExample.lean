@@ -6735,6 +6735,8 @@ public import TopologyByExample.Spaces.OrbitPairs
 public import TopologyByExample.Spaces.OrderedRigidity
 public import TopologyByExample.Spaces.OrderedTags
 public import TopologyByExample.Spaces.OrderedTree
+public import TopologyByExample.Spaces.FilterWords.Asymmetric
+public import TopologyByExample.Spaces.FilterWords.AsymmetricValues
 public import TopologyByExample.Spaces.OrdinalBernsteinGraph
 public import TopologyByExample.Spaces.OrdinalFan
 public import TopologyByExample.Spaces.OrdinalLayers
