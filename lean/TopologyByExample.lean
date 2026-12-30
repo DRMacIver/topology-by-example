@@ -5151,10 +5151,14 @@ public import TopologyByExample.Spaces.BranchHedgehog.Cuts
 public import TopologyByExample.Spaces.BranchHedgehog.Cycles
 public import TopologyByExample.Spaces.BranchHedgehog.Dilation
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
+public import TopologyByExample.Spaces.BranchHedgehog.BinaryExits
+public import TopologyByExample.Spaces.BranchHedgehog.CoverSize
 public import TopologyByExample.Spaces.BranchHedgehog.Dispersion
 public import TopologyByExample.Spaces.BranchHedgehog.ExchangeLimits
 public import TopologyByExample.Spaces.BranchHedgehog.ExchangePairs
 public import TopologyByExample.Spaces.BranchHedgehog.Failure
+public import TopologyByExample.Spaces.BranchHedgehog.Space
+public import TopologyByExample.Spaces.BranchHedgehog.TipTails
 public import TopologyByExample.Spaces.BranchHedgehog.Filters
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed
 public import TopologyByExample.Spaces.BranchHedgehog.FixedRoot
@@ -5168,9 +5172,7 @@ public import TopologyByExample.Spaces.BranchHedgehog.Profile
 public import TopologyByExample.Spaces.BranchHedgehog.Representatives
 public import TopologyByExample.Spaces.BranchHedgehog.SelectionFailure
 public import TopologyByExample.Spaces.BranchHedgehog.Shuffle
-public import TopologyByExample.Spaces.BranchHedgehog.Space
 public import TopologyByExample.Spaces.BranchHedgehog.ThreeOrbits
-public import TopologyByExample.Spaces.BranchHedgehog.TipTails
 public import TopologyByExample.Spaces.BranchHedgehog.Tips
 public import TopologyByExample.Spaces.BoundedPrefixes
 public import TopologyByExample.Spaces.BoxRealPower
