@@ -36,7 +36,7 @@ variable {X : Type*} [TopologicalSpace X]
 /-- Small scalar multiples of a neighbourhood of any point are eventually inside
 any prescribed neighbourhood of zero. Thus a proper closed neighbourhood of zero
 would give a sequence of open sets witnessing failure of feeble compactness. -/
-private theorem nhds_zero_eq_top [AddCommGroup X] [IsTopologicalAddGroup X] [Module ℝ X]
+private theorem nhds_zero_eq_top [AddCommGroup X] [Module ℝ X]
     [ContinuousSMul ℝ X] [RegularSpace X] (h : FeeblyCompactSpace X) :
     𝓝 (0 : X) = ⊤ := by
   refine top_unique fun S hs x ↦ ?_
