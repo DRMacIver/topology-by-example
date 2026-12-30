@@ -1,5 +1,5 @@
 ---
-name: 'An ambient closed discrete set inside every uncountable subset'
+name: 'Without Luzin sets, every uncountable subset of a T₀ nodec space of countable π-weight contains an uncountable closed discrete set'
 kind: general
 concerns:
   properties: [countable-pi-weight, nodec, countable-extent, t0]

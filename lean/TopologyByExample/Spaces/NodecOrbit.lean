@@ -46,8 +46,10 @@ abbrev Space := Lift selected (base hCH)
 theorem profile : Core (Space hCH) :=
   core (chosen hCH).dense (chosen hCH).luzin _
 
+/-- The refinement contains the zero sequence. -/
 instance : Nonempty (Space hCH) := ⟨⟨⟨0, (chosen hCH).zero⟩⟩⟩
 
+/-- The underlying Luzin set is uncountable. -/
 instance : Uncountable (Space hCH) := ⟨uncountable _ (chosen hCH).luzin⟩
 
 theorem cardinality : CardinalityContinuum (Space hCH) := by

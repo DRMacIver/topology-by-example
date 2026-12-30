@@ -19,7 +19,7 @@ write $\oplus$ for coordinatewise bitwise exclusive or and $T$
 for the left shift, $Tx(n)=x(n+1)$.
 
 Choose a [Luzin subgroup](../../theorems/luzin-boolean-pair-subgroup.md)
-$S\subseteq P$ containing all eventually zero branches. Thus $S$
+$S\subseteq P$ containing all eventually zero sequences. Thus $S$
 is uncountable and meets every meagre subset of $P$ countably.
 Use the construction there to ensure that the
 [pair code](../../theorems/boolean-pair-code.md) $C$ maps $S^2$
@@ -30,7 +30,7 @@ Fix a free ultrafilter $r$ on $\mathbb N$ and choose an
 $P$ at $0$ with the following properties.
 
 * Every residual set belongs to $p$.
-* For $A\in r$ the branches whose first nonzero entry occurs at
+* For $A\in r$ the sequences whose first nonzero entry occurs at
   an index in $A$ form a member of $p$.
 * For each dense open $D$ there is an open $V\in p$ with
   $\overline V\subseteq D\cup\{0\}$.
@@ -41,7 +41,8 @@ $$
 U^*=\{x\in S:U\in p_x\},\qquad U\subseteq P\text{ open}.
 $$
 These cover $S$ and $(U\cap V)^*=U^*\cap V^*$. Write $X$ for the
-resulting space.
+resulting space, a [translated refinement](../../theorems/translated-nodec-traces.md)
+of $S$.
 
 ## Description
 
@@ -57,9 +58,12 @@ Every subspace is [Rothberger](results/hereditary.md), while each
 [projectively Hurewicz subspace](results/small.md) is countable.
 The space is [hereditarily Lindelöf](hereditarily-lindelof.md)
 and [hereditarily separable](hereditarily-separable.md).
-It is completely normal Hausdorff, strongly paracompact and a
-van Douwen D-space by the
-[Luzin refinement theorem](../../theorems/luzin-nodec-refinement.md).
+Since it is also [zero-dimensional](zero-dimensional.md) and
+[Hausdorff](submetrizable.md), it is
+[perfectly normal](../../theorems/regular-hereditarily-lindelof-implies-perfectly-normal.md)
+and [strongly paracompact](../../theorems/regular-lindelof-implies-strongly-paracompact.md).
+By Rothberger selection it is a
+[van Douwen D-space](../../theorems/t1-menger-implies-van-douwen-d-space.md).
 
 Every nonempty open part of the square
 [maps onto Baire space](results/surjection.md) and

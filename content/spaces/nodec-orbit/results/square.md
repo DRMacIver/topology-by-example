@@ -1,13 +1,14 @@
 ---
-name: 'Failure of normality and countable paracompactness throughout the square'
+name: 'No nonempty open part of the square is normal or countably paracompact'
 order: 5
 status: lean
 lean: TopologyByExample.NodecOrbit.example_square
 ---
 ## Statement
 
-No nonempty open subspace of $X^2$ is normal or countably
-paracompact.
+Let $X$ be [the space](../index.md). No nonempty open subspace of $X^2$ is
+[normal](../../../properties/normal.md) or
+[countably paracompact](../../../properties/countably-paracompact.md).
 
 ## Proof
 

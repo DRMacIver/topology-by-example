@@ -1,5 +1,5 @@
 ---
-name: 'Thinning uncountable sets of points with nowhere dense singletons'
+name: 'Without Luzin sets, an uncountable set of points with nowhere dense singletons in a space of countable π-weight has an uncountable nowhere dense subset'
 kind: general
 concerns:
   properties: [countable-pi-weight, nodec, countable-extent]
@@ -13,7 +13,7 @@ Assume [there is no Luzin set](../axioms/exists-luzin-set.md).
 Let $X$ be a space of [countable π-weight](../properties/countable-pi-weight.md)
 and $A\subseteq X$ uncountable. Suppose $\{x\}$ is nowhere dense
 in $X$ for each $x\in A$. Then $A$ contains an uncountable subset
-nowhere dense in $X$. No separation hypothesis is needed.
+nowhere dense in $X$.
 
 ## Proof
 

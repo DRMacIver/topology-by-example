@@ -80,7 +80,7 @@
            michael-line-times-irrationals, indiscrete-rational-extension, indiscrete-irrational-extension,
            pointed-rational-extension, pointed-irrational-extension, discrete-rational-extension,
            countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point, tangora-connected-space,
-           diagonal-sequence-line, boolean-luzin, boolean-sierpinski, measure-interval]
+           diagonal-sequence-line, boolean-luzin, nodec-orbit, boolean-sierpinski, measure-interval]
 - id: plane-topologies
   name: Topologies on the plane
   spaces: [niemytzki-plane, layered-moore, moore-words, aleph-words, fibre-line, rational-extension-plane, butterfly-space, rational-tangent-disc,

@@ -1,5 +1,5 @@
 ---
-name: 'Characterizing Luzin set existence by uncountable nodec spaces'
+name: 'A Luzin set exists exactly when some uncountable T₀ nodec space has countable π-weight and countable extent'
 kind: general
 concerns:
   properties: [nodec, t0, countable-pi-weight, countable-extent, countable]

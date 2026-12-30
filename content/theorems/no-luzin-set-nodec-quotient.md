@@ -1,5 +1,5 @@
 ---
-name: 'Counting distinguishable points in subspaces of nodec spaces'
+name: 'Without Luzin sets, a subspace of countable extent in a nodec space of countable π-weight has countable Kolmogorov quotient'
 kind: general
 concerns:
   properties: [countable-pi-weight, nodec, countable-extent, t0]
@@ -27,4 +27,5 @@ If uncountably many others remained, the
 uncountable $D\subseteq A$ nowhere dense in $X$. All subsets of
 $D$ would be closed in $X$ by the nodec hypothesis. Hence $D$
 would be closed and discrete in $Y$, contradicting countable
-extent. $\blacksquare$
+extent. So $A$ is countable, and it has one point for each point of the
+quotient. $\blacksquare$

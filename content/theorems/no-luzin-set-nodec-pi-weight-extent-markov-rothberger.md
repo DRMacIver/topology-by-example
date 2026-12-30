@@ -1,7 +1,7 @@
 ---
 name: 'Without Luzin sets, nodec spaces of countable π-weight and extent are Markov Rothberger'
 kind: implication
-hypotheses: [nodec, countable-pi-weight, countable-extent]
+hypotheses: [countable-pi-weight, nodec, countable-extent]
 conclusion: markov-rothberger
 axioms: [~exists-luzin-set]
 status: lean

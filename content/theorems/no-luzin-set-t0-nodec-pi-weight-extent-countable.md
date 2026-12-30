@@ -1,7 +1,7 @@
 ---
 name: 'Without Luzin sets, T₀ nodec spaces of countable π-weight and extent are countable'
 kind: implication
-hypotheses: [nodec, countable-pi-weight, countable-extent, t0]
+hypotheses: [countable-pi-weight, t0, nodec, countable-extent]
 conclusion: countable
 axioms: [~exists-luzin-set]
 status: lean

@@ -1,5 +1,5 @@
 ---
-name: 'Thinning sets using a countable clopen π-base'
+name: 'Without Luzin sets, uncountable subsets of a space with a countable clopen π-base and nowhere dense singletons have uncountable nowhere dense subsets'
 kind: general
 concerns:
   properties: [countable-pi-weight, has-isolated-point, polish]
@@ -10,7 +10,7 @@ lean: TopologyByExample.NodecObstruction.Code.thin
 ## Statement
 
 Assume [there is no Luzin set](../axioms/exists-luzin-set.md).
-Suppose $X$ has a countable π-base of clopen sets and every singleton
+Suppose $X$ has a countable [π-base](../properties/countable-pi-weight.md) of clopen sets and every singleton
 is nowhere dense. Every uncountable subset of $X$ contains an
 uncountable nowhere dense subset.
 

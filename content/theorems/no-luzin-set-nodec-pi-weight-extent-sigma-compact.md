@@ -1,7 +1,7 @@
 ---
 name: 'Without Luzin sets, nodec spaces of countable π-weight and extent are σ-compact'
 kind: implication
-hypotheses: [nodec, countable-pi-weight, countable-extent]
+hypotheses: [countable-pi-weight, nodec, countable-extent]
 conclusion: sigma-compact
 axioms: [~exists-luzin-set]
 status: lean

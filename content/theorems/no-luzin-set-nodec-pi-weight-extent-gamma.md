@@ -1,7 +1,7 @@
 ---
 name: 'Without Luzin sets, nodec spaces of countable π-weight and extent are γ-spaces'
 kind: implication
-hypotheses: [nodec, countable-pi-weight, countable-extent]
+hypotheses: [countable-pi-weight, nodec, countable-extent]
 conclusion: gamma-space
 axioms: [~exists-luzin-set]
 status: lean
@@ -19,7 +19,8 @@ has the [Gerlits–Nagy γ property](../properties/gamma-space.md).
 
 The property [passes back from the Kolmogorov quotient](kolmogorov-quotient-gamma-space.md),
 which [is countable](no-luzin-set-nodec-quotient.md). In an infinite
-countable space enumerate the points and from the $n$th ω-cover
-choose a member containing the first $n$ points. Every point lies
-in all but finitely many choices. Finite spaces have no ω-cover by
+countable space enumerate the points and for each $n$ choose a member $U_n$
+of a given ω-cover containing the first $n$ points. Every point lies
+in all but finitely many $U_n$. No proper subset occurs infinitely often,
+so the chosen members form an infinite family and hence a γ-cover. Finite spaces have no ω-cover by
 proper open sets. $\blacksquare$

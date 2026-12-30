@@ -1,5 +1,5 @@
 ---
-name: 'Counting distinguishable points with somewhere dense singletons'
+name: 'A T₀ subspace of a space of countable π-weight has only countably many points whose closure has nonempty interior'
 kind: general
 concerns:
   properties: [countable-pi-weight, t0, has-isolated-point]

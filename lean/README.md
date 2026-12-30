@@ -1231,6 +1231,19 @@ ultrafilter to all points and proves that dense sets have nodec refinements,
 `Action` treats homogeneity for subgroups, and `Luzin` and `Profile` give the
 properties of the refinements of dense Luzin sets. `Shell` and `Graph` find closed
 discrete tail relations in products of two refinements.
+`Pairs`, `Selection` and `Extent` map every nonempty open part of such a product
+onto Baire space, derive failures of selection, and find uncountable closed
+discrete sets there. `Spaces/NodecOrbit` applies all this to the Luzin subgroup.
+
+### Nodec spaces and the existence of Luzin sets
+
+`Theorems/NodecObstruction` assumes that there is no Luzin set. `Clopen` maps a
+space with a countable clopen π-base to a Polish space to thin uncountable sets,
+`Boundary` reduces any countable π-base to clopen sets by deleting boundaries, and
+`Sparse` combines them. `Quotient` and `Small` show that nodec spaces of countable
+π-weight and countable extent have countable Kolmogorov quotients, with cover
+properties as consequences. `Dichotomy` characterises the existence of a Luzin set
+by nodec spaces.
 
 ### Clopen refinements of Sierpiński sets under CH
 

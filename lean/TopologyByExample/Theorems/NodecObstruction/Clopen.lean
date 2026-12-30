@@ -50,6 +50,7 @@ def bits (x : X) (i : c.I) : Fin 2 := LocallyConstant.ofIsClopen (c.test i).isCl
 /-- The Polish target. -/
 abbrev Target := ↥(closure (range c.bits))
 
+/-- The target is closed in a countable power of a finite discrete space. -/
 instance : PolishSpace c.Target := by
   have := c.countable
   have : PolishSpace (c.I → Fin 2) := {}
