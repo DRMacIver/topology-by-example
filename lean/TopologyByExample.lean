@@ -4731,6 +4731,7 @@ public import TopologyByExample.Theorems.AlmostPPiWeight
 public import TopologyByExample.Theorems.AlmostPSpaces.Complemented
 public import TopologyByExample.Theorems.AlmostPSpaces.HomogeneousUnit
 public import TopologyByExample.Theorems.FenceArms.Fortissimo
+public import TopologyByExample.Theorems.FenceArms.Rows
 public import TopologyByExample.Theorems.FenceArms.Spectrum
 public import TopologyByExample.Theorems.SigmaNetworkSaturations
 public import TopologyByExample.Theorems.CountableCompactType

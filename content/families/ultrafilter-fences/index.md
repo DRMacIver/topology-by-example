@@ -16,16 +16,18 @@ forms:
 ## Definition
 
 Fix a free [ultrafilter](../../glossary/filter-and-ultrafilter.md)
-$\mathcal U$ on $\mathbb N$. Use the same ultrafilter on every arm.
-Take one copy of the fence $0<1>2<3>\cdots$ for each $i\in I$
-and add a point $p$.
+$\mathcal U$ on $\mathbb N$. The points are the pairs
+$(i,n)\in I\times\mathbb N$ and one further point $p$. For $i\in I$ the
+points $(i,n)$ form the *arm* $i$, which is ordered as the fence
+$(i,0)<(i,1)>(i,2)<(i,3)>\cdots$.
 
-An open set must be upward closed on each arm. If it contains $p$,
-its omitted arm points $B$ must also satisfy the following condition.
-There is a set $C\subseteq I\times\mathbb N$ with each section
-$C_i\in\mathcal U$ such that for every $r\in\mathbb N$ only finitely
-many points of $B$ are within $r$ steps of $C$ on their own arms.
-See [the topology and the ideal of omitted sets](../../theorems/ultrafilter-fence-arms.md).
+A set $V$ is open if it is upward closed on each arm and, in case
+$p\in V$, the set $B$ of all arm points outside $V$ is *small*. This means
+that there is a set $C\subseteq I\times\mathbb N$ with
+$\{n:(i,n)\in C\}\in\mathcal U$ for every $i\in I$ such that for every
+$r\in\mathbb N$ only finitely many points of $B$ are within $r$ steps of
+$C$ on their own arms.
+These sets [form a topology](../../theorems/ultrafilter-fence-arms.md).
 
 ## Description
 

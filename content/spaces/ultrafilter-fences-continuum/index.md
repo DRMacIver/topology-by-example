@@ -3,6 +3,7 @@ name: 'Ultrafilter fences with $\mathfrak c$ arms'
 family: ultrafilter-fences
 construction: base
 hypothesis: [uncountable, continuum]
+hypothesis_phrase: '$|I|=\mathfrak c$'
 order: 2
 witness: {I: 'ℝ'}
 witness_proofs: {continuum: Cardinal.mk_real}
@@ -15,9 +16,12 @@ forms:
 ---
 ## Definition
 
-Use [fences with a common ultrafilter end](../../families/ultrafilter-fences/index.md),
-taking the set of arms to be $\mathbb R$.
+This is the [space of fences with a common ultrafilter end](../../families/ultrafilter-fences/index.md)
+whose set of arms is $\mathbb R$.
 
 ## Description
 
-At this size the fixed-point property holds even though all compact sets are finite and the tightness is uncountable.
+The space has [cardinality $\mathfrak c$](../../families/ultrafilter-fences/values/cardinality-c.md). It has
+the [fixed-point property](../../families/ultrafilter-fences/values/fixed-point-property.md), although
+[every compact subset is finite](../../families/ultrafilter-fences/values/anticompact.md) and it
+[fails countable tightness](../../families/ultrafilter-fences/values/countable-tightness.md).

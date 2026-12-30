@@ -5977,6 +5977,8 @@ General results extracted from solutions of open problems:
   that the fixed-point property holds, and `Covers` proves strong
   paracompactness. `Features` and `Spectrum` give connected examples of every
   infinite cardinality, and `Fortissimo` finds a closed Fortissimo subspace.
+  `Rows` fixes the ultrafilter for the catalogue examples, computes their
+  cardinalities and treats dense isolated points and submaximality.
 - `Spaces/CrossedExtensionCoherent` uses compact open neighbourhoods
   to control common roots. `CrossedExtensionCovers` lifts refinements
   using finitely many ancestors. `Operators/CrossedExtension` applies

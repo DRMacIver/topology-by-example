@@ -15,9 +15,15 @@ forms:
 ---
 ## Definition
 
-Use [fences with a common ultrafilter end](../../families/ultrafilter-fences/index.md),
-taking the set of arms to be $\mathbb N$.
+This is the [space of fences with a common ultrafilter end](../../families/ultrafilter-fences/index.md)
+whose set of arms is $\mathbb N$.
 
 ## Description
 
-The whole space is countable. As for the [countable fan of fences](../countable-fence-fan/index.md), there are countably many alternating chains. The neighbourhoods of the common point give this example both strong paracompactness and anticompactness.
+The space is [countably infinite](../../families/ultrafilter-fences/values/countably-infinite.md) and has
+the [fixed-point property](../../families/ultrafilter-fences/values/fixed-point-property.md). It is
+[strongly paracompact](../../families/ultrafilter-fences/values/strongly-paracompact.md), and
+[every compact subset is finite](../../families/ultrafilter-fences/values/anticompact.md). The
+[countable fan of fences](../countable-fence-fan/index.md) also joins
+countably many alternating chains at one point, but it
+[fails strong paracompactness](../countable-fence-fan/strongly-paracompact.md).

@@ -3,6 +3,7 @@ name: 'Ultrafilter fences with $2^{\mathfrak c}$ arms'
 family: ultrafilter-fences
 construction: base
 hypothesis: [uncountable, power]
+hypothesis_phrase: '$|I|=2^{\mathfrak c}$'
 order: 3
 witness: {I: 'Set ℝ'}
 witness_proofs: {uncountable: TopologyByExample.FenceArms.set_real_uncountable, power: TopologyByExample.FenceArms.set_real_size}
@@ -15,9 +16,12 @@ forms:
 ---
 ## Definition
 
-Use [fences with a common ultrafilter end](../../families/ultrafilter-fences/index.md),
-taking the set of arms to be $\mathcal P(\mathbb R)$.
+This is the [space of fences with a common ultrafilter end](../../families/ultrafilter-fences/index.md)
+whose set of arms is $\mathcal P(\mathbb R)$.
 
 ## Description
 
-This member has the cardinality of the [fan of fences](../fence-fan/index.md). The ultrafilter neighbourhood condition allows a star-finite refinement for every open cover.
+The space has [cardinality $2^{\mathfrak c}$](../../families/ultrafilter-fences/values/cardinality-2-to-c.md).
+It is [strongly paracompact](../../families/ultrafilter-fences/values/strongly-paracompact.md) and has the
+[fixed-point property](../../families/ultrafilter-fences/values/fixed-point-property.md), but it
+[fails countable tightness](../../families/ultrafilter-fences/values/countable-tightness.md).

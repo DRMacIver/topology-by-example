@@ -12,8 +12,11 @@ public import TopologyByExample.Theorems.DenseSets
 /-!
 # Profiles of the fence spaces for infinite sets of arms
 
-Adapted from the supplied Lean arguments for O009 and O025 by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+For infinitely many arms the isolated points are dense and the space is not submaximal.
+The examples use one fixed free ultrafilter.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting Lean arguments supplied to the project.
 -/
 
 @[expose] public section
@@ -48,6 +51,7 @@ theorem isolated (a : A) (ha : a.2 % 2 ≠ 0) : IsOpen ({pt a} : Set X) := by
   rw [← he]
   exact starOpen _
 
+/-- The arm points with odd index. -/
 def odd : Set X := pt '' {a | a.2 % 2 ≠ 0}
 
 /-- An open set that reaches an arm always reaches an odd vertex. -/
