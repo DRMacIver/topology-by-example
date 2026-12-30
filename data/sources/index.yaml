@@ -1002,6 +1002,24 @@
   url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
   notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.
 
+- id: malykhin-1981-luzin
+  kind: reference
+  authors: [V. I. Malykhin]
+  title: On Luzin spaces
+  year: 1981
+  publisher: Mathematics of the USSR-Sbornik 39 (3), 405–415
+  isbn: null
+  url: https://www.mathnet.ru/eng/sm2602
+  notes: Only the abstract was consulted.
+
+- id: zenor-1972-regular-gdelta-diagonals
+  kind: reference
+  authors: [Phillip L. Zenor]
+  title: Spaces with regular Gδ-diagonals
+  year: 1972
+  publisher: General Topology and its Relations to Modern Analysis and Algebra (Third Prague Topological Symposium, 1971), Academia, Prague, 471–473
+  url: http://dml.cz/dmlcz/700742
+
 - id: woods-1976-small-normal-f-spaces
   kind: reference
   authors: [R. Grant Woods]

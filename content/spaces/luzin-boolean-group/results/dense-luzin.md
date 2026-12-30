@@ -3,6 +3,8 @@ name: A dense Luzin subset of the cube
 status: lean
 lean: TopologyByExample.LuzinBoolean.dense_luzin
 order: 4
+references:
+  - {source: malykhin-1981-luzin, locator: "Abstract, Theorem 2", note: "Dense Luzin subgroups of Boolean groups under CH."}
 ---
 ## Statement
 

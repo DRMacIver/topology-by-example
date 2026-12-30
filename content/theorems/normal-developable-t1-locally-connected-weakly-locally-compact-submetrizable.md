@@ -5,6 +5,8 @@ hypotheses: [normal, t1, developable, locally-connected, weakly-locally-compact]
 conclusion: submetrizable
 status: lean
 lean: TopologyByExample.ChartDiagonal.local_submetrizable
+references:
+  - {source: handbook-set-theoretic-topology, locator: "ch. 14, Theorem 2.21, p. 642", note: "Reed and Zenor: locally compact, locally connected normal Moore spaces are metrizable"}
 ---
 ## Statement
 

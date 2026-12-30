@@ -5,6 +5,8 @@ concerns:
   properties: [rothberger, separable, baire, admits-topological-group-structure]
 status: lean
 lean: TopologyByExample.LuzinBoolean.rothberger_of_luzin
+references:
+  - {source: just-miller-scheepers-szeptycki-1995, locator: "Theorem 2.7", note: "The classical case of Lusin sets of reals."}
 ---
 ## Statement
 

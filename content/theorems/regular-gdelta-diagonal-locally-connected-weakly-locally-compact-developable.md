@@ -1,10 +1,12 @@
 ---
-name: A regular Gδ-diagonal gives a development under local connectedness and compact neighbourhoods
+name: "A regular $G_\\delta$-diagonal gives a development under local connectedness and compact neighbourhoods"
 kind: implication
 hypotheses: [regular-gdelta-diagonal, locally-connected, weakly-locally-compact]
 conclusion: developable
 status: lean
 lean: TopologyByExample.ChartDiagonal.developable
+references:
+  - {source: zenor-1972-regular-gdelta-diagonals, locator: "Theorem 5, pp. 472–473", note: "metrizability from a regular $G_\\delta$-diagonal in locally connected, locally peripherally compact spaces; the proof first obtains a development"}
 ---
 ## Statement
 

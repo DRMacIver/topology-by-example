@@ -11,13 +11,15 @@ lean: TopologyByExample.LuzinBoolean.selects_of_nowhereDense
 Let $S$ be a subset of a [separable](../properties/separable.md)
 [Baire](../properties/baire.md)
 [topological group](../properties/admits-topological-group-structure.md) $K$.
-Suppose that for each nowhere dense set $M$ in $K$, every subset of
-$S\cap M$ is [Rothberger](../properties/rothberger.md).
-Then every subset of $S$ is Rothberger.
+Say that $T\subseteq K$ *admits selections* if, for every sequence of
+nonempty covers of $T$ by open sets of $K$, one can choose one member of
+each cover so that the chosen sets cover $T$. Suppose that for each nowhere
+dense set $M$ in $K$, every subset of $S\cap M$ admits selections.
+Then every subset of $S$ admits selections.
 
-Here we can use covers by open sets of $K$. Restricting them to the
-subspace or extending relative open sets to ambient open sets preserves
-the selection problem. Each cover is required to be nonempty.
+Extending relatively open sets to open sets of $K$, or restricting open sets
+of $K$, shows that $T$ admits selections exactly when the subspace $T$ is
+[Rothberger](../properties/rothberger.md).
 
 ## Proof
 

@@ -6,6 +6,8 @@ concerns:
   operators: [product]
 status: lean
 lean: TopologyByExample.LuzinBoolean.omegaRothberger_of_powers
+references:
+  - {source: just-miller-scheepers-szeptycki-1995, locator: "Theorem 3.8"}
 ---
 ## Statement
 
