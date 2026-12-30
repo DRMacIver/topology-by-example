@@ -32774,8 +32774,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 4, p. 25",
-      "axioms_or_forcing_note": "ZFC problem; affirmative answer also resolves Junnila-Yun's question on Frechet M_3-spaces.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 4, p. 25).",
+      "axioms_or_forcing_note": "The counterexample works in ZFC. An affirmative answer also resolves Junnila-Yun's question on Frechet M_3-spaces.",
+      "status_notes": "Negative in ZFC. One counterexample settles TBE-OP-1039 and TBE-OP-1386. See Sakai (2010), doi:10.1016/j.topol.2010.07.009, reviewed in Zbl 1203.54010 (Problem 1.5). Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 4, p. 25).",
       "rank": 1039,
       "id": "TBE-OP-1039"
     },
@@ -42594,8 +42594,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 4 (Liu-Tanaka), Problem 2, p. 24",
-      "axioms_or_forcing_note": "ZFC problem; affirmative answer resolves Gruenhage-Michael-Tanaka Question 10.2.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 2, p. 24). Formalization corrected on 2026-12-11 (issue #46). The chosen member of a cs*-network contains the limit as well as infinitely many terms.",
+      "axioms_or_forcing_note": "The counterexample works in ZFC. An affirmative answer resolves Gruenhage-Michael-Tanaka Question 10.2.",
+      "status_notes": "Negative in ZFC. One counterexample settles TBE-OP-1039 and TBE-OP-1386. See Sakai (2010), doi:10.1016/j.topol.2010.07.009, reviewed in Zbl 1203.54010 (Problem 1.4). Surveyed in Open Problems in Topology II (Ch. 4 (Liu-Tanaka), Problem 2, p. 24). Formalization corrected on 2026-12-11 (issue #46). The chosen member of a cs*-network contains the limit as well as infinitely many terms.",
       "rank": 1386,
       "id": "TBE-OP-1386"
     },
