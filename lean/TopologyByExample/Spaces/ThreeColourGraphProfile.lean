@@ -16,5 +16,6 @@ public import TopologyByExample.Theorems.FiniteHomologyCharacters
 
 The imported modules contain the properties of the space, including its first homology.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver.
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver.
 -/
