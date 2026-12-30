@@ -1,13 +1,13 @@
 ---
-name: Small diagonals and local bases of size at most $\aleph_1$
+name: 'In a $T_1$ space with a small diagonal, a point with a local base of size at most $\aleph_1$ is a $G_\delta$ point'
 kind: general
 concerns: {properties: [small-diagonal, t1, gdelta-points]}
 status: lean
-lean: TopologyByExample.Independence.gdelta_of_local_base
+lean: TopologyByExample.Independence.gdelta_of_card
 ---
 ## Statement
 
-Let $x$ have a local base of size at most $\aleph_1$ in a
+Let $x$ have a local base of at most $\aleph_1$ open sets in a
 [$T_1$](../properties/t1.md) space with a
 [small diagonal](../properties/small-diagonal.md).
 Then $\{x\}$ is a [$G_\delta$ set](../properties/gdelta-points.md).

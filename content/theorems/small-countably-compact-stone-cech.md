@@ -1,5 +1,5 @@
 ---
-name: Small subspaces realizing prescribed Stone–Čech compactifications
+name: Every small set in a countably tight compact Hausdorff space lies in a small countably compact subspace whose Stone–Čech compactification is the closure of the set
 kind: general
 concerns: {properties: [countably-compact, compact, t2, countable-tightness, ultranormal]}
 status: lean
@@ -11,9 +11,10 @@ Suppose $X$ is [compact](../properties/compact.md),
 [Hausdorff](../properties/t2.md) and
 [countably tight](../properties/countable-tightness.md).
 For every nonempty $D\subseteq X$ with $|D|\leq\mathfrak c$ there is a
-[countably compact](../properties/countably-compact.md) space
-$D\subseteq S\subseteq\overline D$, of size at most $\mathfrak c$, with
-$\beta S=\overline D$ via the natural inclusion.
+[countably compact](../properties/countably-compact.md) subspace $S$ of $X$ with
+$D\subseteq S\subseteq\overline D$ and $|S|\leq\mathfrak c$ such that
+$\overline D$ is the [Stone–Čech compactification](../glossary/stone-cech-compactification.md)
+$\beta S$, by a homeomorphism fixing the points of $S$.
 If $X$ is [zero-dimensional](../properties/zero-dimensional.md), one can
 take $S$ [ultranormal](../properties/ultranormal.md).
 

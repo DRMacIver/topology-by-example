@@ -1,5 +1,5 @@
 ---
-name: Small diagonals and weight at most continuum under CH
+name: 'Under CH, $T_1$ spaces of weight at most continuum with a small diagonal have $G_\delta$ points'
 kind: implication
 hypotheses: [t1, weight-at-most-c, small-diagonal]
 conclusion: gdelta-points

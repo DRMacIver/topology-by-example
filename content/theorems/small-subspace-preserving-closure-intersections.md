@@ -1,5 +1,5 @@
 ---
-name: A small subspace preserving intersections of closures
+name: Small sets in countably compact spaces of countable tightness lie in small countably compact subspaces that witness intersections of closures
 kind: general
 concerns: {properties: [countably-compact, countable-tightness, cardinality-at-most-c]}
 status: lean
@@ -10,7 +10,7 @@ lean: TopologyByExample.Independence.exists_closure_hull
 Let $D$ be a nonempty subset of size at most $\mathfrak c$ in a
 [countably compact](../properties/countably-compact.md) space $X$ of
 [countable tightness](../properties/countable-tightness.md). There is a
-countably compact $H$ with $D\subseteq H\subseteq\overline D$ and
+countably compact subspace $H$ of $X$ with $D\subseteq H\subseteq\overline D$ and
 $|H|\leq\mathfrak c$ such that whenever $A,B\subseteq H$ and
 $\overline A\cap\overline B\ne\varnothing$, this intersection meets $H$.
 All closures here are taken in $X$.

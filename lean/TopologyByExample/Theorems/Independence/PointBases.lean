@@ -26,6 +26,8 @@ open Cardinal hiding univ
 
 open scoped Ordinal
 
+universe u
+
 variable {X : Type*} [TopologicalSpace X] [T1Space X]
 
 /-- In a T₁ space with a small diagonal, every point with an open local
@@ -60,27 +62,36 @@ theorem gdelta_of_local_base (h : SmallDiagonal X) (x : X)
     (((h.countable_range_of_tendsto ht).biUnion fibers).mono ?_))
   exact fun a _ ↦ mem_iUnion₂.mpr ⟨f a, mem_range_self a, rfl⟩
 
-/-- A basis of size at most ℵ₁ supplies the required local bases. -/
-theorem gdelta_of_weight {Y : Type} [TopologicalSpace Y] [T1Space Y]
-    (h : SmallDiagonal Y) {B : Set (Set Y)} (hb : IsTopologicalBasis B) (hc : #B ≤ ℵ₁)
-    (x : Y) : IsGδ ({x} : Set Y) := by
+/-- In a T₁ space with a small diagonal, every point with a local base of at most
+ℵ₁ open sets is a Gδ point. -/
+theorem gdelta_of_card (h : SmallDiagonal X) (x : X)
+    (B : Set (Set X)) (ho : ∀ U ∈ B, IsOpen U) (hx : ∀ U ∈ B, x ∈ U)
+    (hb : ∀ V : Set X, IsOpen V → x ∈ V → ∃ U ∈ B, U ⊆ V)
+    (hc : #B ≤ ℵ₁) : IsGδ ({x} : Set X) := by
   have he : #OmegaOne = ℵ₁ := by
     change #(ω₁ : Ordinal.{0}).ToType = ℵ₁
     rw [mk_toType, Ordinal.card_omega]
-  obtain ⟨e⟩ := (Cardinal.le_def B OmegaOne).mp (hc.trans_eq he.symm)
-  refine gdelta_of_local_base h x {U ∈ B | x ∈ U} (fun _ hu ↦ hb.isOpen hu.1)
-    (fun _ hu ↦ hu.2) ?_ ?_
-  · intro V hv hx
-    obtain ⟨U, hu, hxu, huv⟩ := hb.exists_subset_of_mem_open hx hv
-    exact ⟨U, ⟨hu, hxu⟩, huv⟩
-  · exact ⟨fun U ↦ e ⟨U.val, U.property.1⟩, fun _ _ haa ↦
-      Subtype.ext (congrArg (fun z : B ↦ z.val) (e.injective haa))⟩
+  obtain ⟨i⟩ : Nonempty (B ↪ OmegaOne) := lift_mk_le'.mp (by
+    rw [he, lift_uzero, lift_aleph, Ordinal.lift_one]
+    exact hc)
+  exact gdelta_of_local_base h x B ho hx hb i
+
+/-- A basis of size at most ℵ₁ supplies the required local bases. -/
+theorem gdelta_of_weight (h : SmallDiagonal X) {B : Set (Set X)}
+    (hb : IsTopologicalBasis B) (hc : #B ≤ ℵ₁) (x : X) : IsGδ ({x} : Set X) := by
+  refine gdelta_of_card h x {U ∈ B | x ∈ U} (fun _ hu ↦ hb.isOpen hu.1)
+    (fun _ hu ↦ hu.2) ?_ ((mk_le_mk_of_subset (sep_subset B fun U ↦ x ∈ U)).trans hc)
+  intro V hv hx
+  obtain ⟨U, hu, hxu, huv⟩ := hb.exists_subset_of_mem_open hx hv
+  exact ⟨U, ⟨hu, hxu⟩, huv⟩
 
 /-- Under CH the weight bound by the continuum suffices. -/
-theorem gdelta_of_ch {Y : Type} [TopologicalSpace Y] [T1Space Y] [WeightAtMostContinuum Y]
+theorem gdelta_of_ch {Y : Type u} [TopologicalSpace Y] [T1Space Y] [WeightAtMostContinuum Y]
     (ch : continuum.{0} = ℵ₁) (h : SmallDiagonal Y) (x : Y) :
     IsGδ ({x} : Set Y) := by
+  have hch := congrArg Cardinal.lift.{u} ch
+  rw [lift_continuum, lift_aleph, Ordinal.lift_one] at hch
   obtain ⟨B, hb, hc⟩ := WeightAtMostContinuum.out (X := Y)
-  exact gdelta_of_weight h hb (hc.trans_eq ch) x
+  exact gdelta_of_weight h hb (hc.trans_eq hch) x
 
 end TopologyByExample.Independence

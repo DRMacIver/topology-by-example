@@ -6451,3 +6451,9 @@ sequences in its complement and study self-maps of connected spaces.
   arrow. `Example` has the properties needing only a binary Souslin tree. `Normal`
   proves perfect normality under MA(σ-centred) and ¬CH, and the failure of normality
   and countable paracompactness under CH.
+- `Theorems/Independence` prepares subspaces of countably tight compacta. `Hull`
+  enlarges a set of size at most the continuum to a countably compact subspace that
+  meets intersections of closures, `Compactification` identifies the Stone–Čech
+  compactification of such a subspace, and `DiscreteTrace` makes its isolated points
+  dense. `PointBases` finds Gδ points from a small diagonal and local bases of size at
+  most ℵ₁, and `PointFamilies` gives the Pytkeev property in every subspace.
