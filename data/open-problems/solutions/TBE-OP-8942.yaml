@@ -1,21 +1,35 @@
 problem_id: TBE-OP-8942
-resolution: consistent
-side: consistent
-date: "2026-12-26"
-contributor: David R. MacIver
-github: DRMacIver
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Resolved.op8942
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 10
-notes: >-
-  Under CH, adapt Deklan Webster’s construction for TBE-OP-2585 to a cube of unit
-  intervals. Each row reserves finitely many coordinates to defeat a possible separation
-  by two countable unions of basic boxes. Schedule each pair cofinally often. The Baire
-  category theorem on the remaining coordinates and a Δ-system argument give hereditary
-  Lindelöfness. Thus every open set has such a countable representation. Every countable
-  deletion leaves a nontrivial connected space. Prescribed tails of the rows make every
-  countable set closed. Regularity and Lindelöfness give full normality. Every countable
-  subspace is closed discrete, so every compact set is finite. The opposite consistency
-  direction remains open.
+awards:
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-26"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.op8942
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 10
+    notes: >-
+      Under CH, adapt Deklan Webster’s construction for TBE-OP-2585 to a cube of unit
+      intervals. Each row reserves finitely many coordinates to defeat a possible separation
+      by two countable unions of basic boxes. Schedule each pair cofinally often. The Baire
+      category theorem on the remaining coordinates and a Δ-system argument give hereditary
+      Lindelöfness. Thus every open set has such a countable representation. Every countable
+      deletion leaves a nontrivial connected space. Prescribed tails of the rows make every
+      countable set closed. Regularity and Lindelöfness give full normality. Every countable
+      subspace is closed discrete, so every compact set is finite. The opposite consistency
+      direction remains open.
+  - resolution: proved
+    date: "2026-12-30"
+    contributor: David R. MacIver
+    github: DRMacIver
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.DenseColourGraph.op8942
+    points: 10
+    notes: >-
+      Yes, in ZFC. The graph of a dense colouring of a P-space by the unit interval is
+      hereditarily paracompact, Hausdorff and anticompact but not zero-dimensional, so it
+      answers TBE-OP-9178. The equivalences recorded for TBE-OP-9178 and TBE-OP-9177 then
+      give a space without a countable dispersion set.

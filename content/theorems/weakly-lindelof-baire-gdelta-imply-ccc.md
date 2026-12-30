@@ -1,5 +1,5 @@
 ---
-name: Weakly Lindelöf Baire spaces with closed Gδ sets satisfy the countable chain condition
+name: Weakly Lindelöf Baire spaces with all closed sets $G_\delta$ satisfy the countable chain condition
 kind: implication
 hypotheses: [weakly-lindelof, baire, gdelta-space]
 conclusion: countable-chain-condition
