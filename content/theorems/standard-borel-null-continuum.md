@@ -9,7 +9,8 @@ lean: TopologyByExample.MeasureInterval.large_null
 ## Statement
 
 Let $\mu$ be a countable sum of finite measures on a standard
-Borel space $T$. Every uncountable Borel set $A\subseteq T$
+Borel space $T$, that is, a measurable space isomorphic to a Borel
+subset of a Polish space. Every uncountable Borel set $A\subseteq T$
 contains a Borel set $N$ of cardinality $\mathfrak c$ with $\mu(N)=0$.
 
 ## Proof

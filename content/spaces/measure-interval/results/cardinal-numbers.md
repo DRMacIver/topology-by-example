@@ -2,7 +2,7 @@
 name: 'Density and the category invariants of the refinement'
 order: 7
 status: lean
-lean: TopologyByExample.MeasureInterval.density_eq
+lean: TopologyByExample.MeasureInterval.example_category_numbers
 ---
 ## Statement
 

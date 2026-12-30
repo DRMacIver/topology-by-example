@@ -2,7 +2,7 @@
 name: 'Normal Borel subspaces are exactly the null sets'
 order: 4
 status: lean
-lean: TopologyByExample.MeasureInterval.normal_strong
+lean: TopologyByExample.MeasureInterval.example_normal_borel
 ---
 ## Statement
 

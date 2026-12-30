@@ -2,7 +2,7 @@
 name: 'Meagre sets are exactly Lebesgue null sets'
 order: 1
 status: lean
-lean: TopologyByExample.MeasureInterval.example_meagre_iff
+lean: TopologyByExample.MeasureInterval.example_null_sets
 ---
 ## Statement
 

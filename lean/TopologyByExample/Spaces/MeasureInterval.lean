@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Spaces.WideDiscreteWinning
 public import TopologyByExample.Theorems.MeasureInterval.Open
 public import TopologyByExample.Theorems.MeasureInterval.Lindelof
 public import TopologyByExample.Theorems.MeasureInterval.Ideals
@@ -110,5 +111,40 @@ theorem example_meagre_iff {D : Set Example} :
 theorem example_dense_iff {D : Set Example} :
     Dense D ↔ volume (project '' D) = 1 := by
   rw [dense_iff D finite, show volume interval = 1 by simp [interval, Real.volume_Ioo]]
+
+/-- Meagre, nowhere dense and null sets agree, and are closed and discrete. -/
+theorem example_null_sets (A : Set Example) :
+    List.TFAE [IsMeagre A, IsNowhereDense A, volume (project '' A) = 0] ∧
+      (volume (project '' A) = 0 → IsClosed A ∧ IsDiscrete A) := by
+  refine ⟨?_, fun hz ↦ closed_discrete_of_null (.id (X := Example)) (D := A) hz⟩
+  tfae_have 1 ↔ 3 := meagre_iff finite
+  tfae_have 2 ↔ 3 := nowhereDense_iff finite
+  tfae_finish
+
+/-- A Borel subspace is normal exactly when it is null, or discrete. -/
+theorem example_normal_borel {A : Set Example} (hA : @MeasurableSet _ (borel Example) A) :
+    List.TFAE [NormalSpace A, volume (project '' A) = 0, DiscreteTopology A] := by
+  have hs : StronglyChoquetSpace A := ((measurable_subspaces finite measurable A).out 1 3).mp hA
+  have h := normal_strong finite (IsEmbedding.subtypeVal (p := (· ∈ A)))
+  rw [range_comp, Subtype.range_val] at h
+  tfae_have 1 → 2 := fun hn ↦ (h.out 0 1).mp ⟨hn, hs⟩
+  tfae_have 2 → 3 := (h.out 1 2).mp
+  tfae_have 3 → 1 := fun hd ↦ ((h.out 2 0).mp hd).1
+  tfae_finish
+
+/-- Every power is ccc and strongly Choquet. -/
+theorem example_powers (I : Type) :
+    cellularity (I → Example) = ℵ₀ ∧ StronglyChoquetSpace (I → Example) :=
+  ⟨ccc_powers finite I, WideDiscrete.Turns.strong fun _ ↦ example_stronglyChoquet⟩
+
+/-- Density and the category invariants are those of the null ideal. -/
+theorem example_category_numbers :
+    density Example = CardinalCharacteristics.nullUniformityNumber ∧
+    CardinalCharacteristics.meagreUniformityNumberOf Example =
+      CardinalCharacteristics.nullUniformityNumber ∧
+    CardinalCharacteristics.meagreCoveringNumberOf Example =
+      CardinalCharacteristics.nullCoveringNumber :=
+  ⟨density_eq finite measurable positive, uniformity_eq finite measurable positive,
+    covering_eq finite measurable positive⟩
 
 end TopologyByExample.MeasureInterval

@@ -18,9 +18,9 @@ The following are equivalent.
 Apply the [dense Lindelöf subspace theorem](../../../theorems/measure-traces-dense-lindelof.md)
 to $(0,1)$. In the first implication, a Sierpiński set $S$ gives
 the dense set $(S+\mathbb Q)\cap(0,1)$. Conversely the subspace
-in the fourth condition already is a Sierpiński set on the line.
+in the fourth condition already is a Sierpiński set on the line. $\blacksquare$
 
 Any dense Lindelöf subspace is uncountable by
 [full outer measure](dense-sets.md), and has countable extent.
 It therefore [cannot be strongly Choquet](../../../theorems/measure-traces-strong-countable-extent.md),
-so is [not Borel in $X$](borel-sets.md). $\blacksquare$
+so is [not Borel in $X$](borel-sets.md).

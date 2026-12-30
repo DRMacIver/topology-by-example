@@ -2,7 +2,7 @@
 name: 'Arbitrary powers satisfy the countable chain condition and are strongly Choquet'
 order: 6
 status: lean
-lean: TopologyByExample.MeasureInterval.ccc_powers
+lean: TopologyByExample.MeasureInterval.example_powers
 ---
 ## Statement
 

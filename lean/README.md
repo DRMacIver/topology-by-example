@@ -1169,6 +1169,16 @@ describes the clopen sets, and `Recover` recovers the base and the colour
 space from the graph. `Invariant` and `OpenEndpoints` show that open maps
 preserve the endpoint fibres, so the graph does not have open orbits.
 
+### Subspaces of measure refinements and the interval
+
+`Theorems/MeasureInterval` studies the refinement of a set of finite outer
+measure from `Theorems/BooleanSierpinski`. For a measurable set the Borel sets,
+the sets with the property of Baire, the Lebesgue measurable sets and the
+strongly Choquet subspaces coincide. Normal subspaces contain no Borel set of
+positive measure. It also computes the cardinal functions and proves that dense
+Lindelöf subspaces exist exactly when a Sierpiński set does.
+`Spaces/MeasureInterval` applies this to the open unit interval.
+
 ### Star-compact spaces of good ultrafilters
 
 `Theorems/StarUltrafilters` maps a star-compact Tychonoff space with all
