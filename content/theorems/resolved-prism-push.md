@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [weakly-contractible, contractible]
 status: lean
-lean: TopologyByExample.LuzinResolution.Correction.push_map
+lean: TopologyByExample.LuzinResolution.push_exists
 ---
 ## Statement
 

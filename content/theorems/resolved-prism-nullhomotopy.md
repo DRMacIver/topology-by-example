@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [pseudocompact, metrizable, countable-network, contractible]
 status: lean
-lean: TopologyByExample.LuzinResolution.Thin.null_iff_metrizable
+lean: TopologyByExample.LuzinResolution.Thin.null_criterion
 ---
 ## Statement
 

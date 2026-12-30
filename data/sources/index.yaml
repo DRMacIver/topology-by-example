@@ -1064,6 +1064,14 @@
   volume: 20
   url: https://msp.org/pjm/1967/20-3/pjm-v20-n3-p07-p.pdf
 
+- id: kunen-2008-locally-connected-hl
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Locally Connected HL Compacta
+  year: 2008
+  publisher: arXiv
+  url: https://arxiv.org/abs/0808.2795
+
 - id: kakol-leiderman-2021-distinguished
   kind: reference
   authors: [Jerzy Kąkol, Arkady Leiderman]

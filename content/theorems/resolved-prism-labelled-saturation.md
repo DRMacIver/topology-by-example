@@ -10,9 +10,9 @@ lean: TopologyByExample.LuzinResolution.Thin.labelled
 
 Let $M$ be [pseudocompact](../properties/pseudocompact.md),
 $Y$ second countable and [Tychonoff](../properties/tychonoff-space.md),
-and let $f:M\to X_E$, $g:M\to Y$ be continuous.
-Assume the [Luzin condition](luzin-resolution-sites.md) on the
-[resolved prism](resolved-prism.md).
+and let $f:M\to X_E$, $g:M\to Y$ be continuous,
+where $X_E$ is the [resolved prism](resolved-prism.md). Assume the
+[Luzin condition](luzin-resolution-sites.md) on $E$.
 
 There is a countable $C\subseteq E$ such that whenever $x\notin C$
 and $f(m)\in F_x$, every $q\in F_x$ occurs as $f(m')$ for some

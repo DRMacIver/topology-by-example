@@ -15,16 +15,13 @@ if and only if $E$ is countable.
 ## Proof
 
 For countable $E$ the space embeds in a countable product of real
-lines and so is metrizable. In a compatible metric, choose at
-each point of an open set a ball contained in it and halve the
-radius. When two resulting balls meet, the centre of the one
-with smaller radius belongs to the original larger ball. This
-gives a monotone normality operator.
+lines and so is metrizable.
+[Metrizable spaces are monotonically normal](metrizable-implies-monotonically-normal.md).
 
 Conversely, the positive-height part $v>0$ is
 [second countable](resolved-prism-countable-coordinates.md).
-It is dense. From any point one can increase the height slightly
-while keeping $t$ fixed. Starting at height zero, take
+It is dense. From a point $p$ at height zero one can increase
+the height slightly while keeping $t$ fixed. At small height $v>0$ take
 $u=vz_x(p)$ if $p\in F_x$, and $u=0$ at an ordinary point.
 The lifted points converge to $p$ by the
 [neighbourhood description](resolved-prism.md).

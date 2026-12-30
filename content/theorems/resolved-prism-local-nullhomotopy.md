@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [locally-contractible, semilocally-contractible, locally-second-countable]
 status: lean
-lean: TopologyByExample.LuzinResolution.Thin.local_null_iff
+lean: TopologyByExample.LuzinResolution.Thin.local_tfae
 ---
 ## Statement
 

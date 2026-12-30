@@ -110,4 +110,21 @@ theorem push_map {M : Type*} [TopologicalSpace M] {f : M → Space E}
 
 end Correction
 
+/-- For countably many selected sites there is a push with all the
+properties used later. It starts at the identity and retracts onto a slab
+at each positive time. Maps meeting only selected fibres move continuously. -/
+theorem push_exists (hS : S.Countable) : ∃ P : I → Space E → Space E,
+    (∀ p, P 0 p = p) ∧
+    (∀ s : I, 0 < (s : ℝ) → Continuous (P s) ∧ (∀ p, (s : ℝ) ^ 2 ≤ v (P s p)) ∧
+      ∀ p, (s : ℝ) ^ 2 ≤ v p → P s p = p) ∧
+    (∀ {M : Type*} [TopologicalSpace M] {f : M → Space E}, Continuous f →
+      sites (range f) ⊆ S → Continuous fun a : I × M ↦ P a.1 (f a.2)) ∧
+    (Continuous fun a : I × Space E ↦ base (P a.1 a.2)) ∧
+    ∀ x ∈ S, Continuous fun a : I × Space E ↦ z x (P a.1 a.2) := by
+  obtain ⟨A⟩ := correction hS
+  refine ⟨A.push, A.push_zero, fun s hs ↦ ⟨?_, A.raised s, A.fixed s⟩, A.push_map,
+    continuous_iff_continuousAt.mpr A.base_cont, fun _ hx ↦ A.selected_cont hx⟩
+  exact continuous_iff_continuousAt.mpr fun p ↦
+    (A.positive_cont (s, p) hs).comp (f := fun q ↦ (s, q)) (by fun_prop)
+
 end TopologyByExample.LuzinResolution

@@ -5,6 +5,8 @@ concerns:
   properties: [perfectly-normal, compact, t2]
 status: lean
 lean: TopologyByExample.LuzinResolution.Thin.perfect
+references:
+- {source: kunen-2008-locally-connected-hl, locator: "Section 2, Theorem 2.5, p. 3", note: "the corresponding result for Filippov’s space, where points are replaced by spheres"}
 ---
 ## Statement
 

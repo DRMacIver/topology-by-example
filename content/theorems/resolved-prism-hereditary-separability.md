@@ -5,6 +5,8 @@ concerns:
   properties: [hereditarily-separable, second-countable]
 status: lean
 lean: TopologyByExample.LuzinResolution.Thin.hereditarilySeparable
+references:
+- {source: kunen-2008-locally-connected-hl, locator: "Section 2, Theorem 2.5, p. 3", note: "the corresponding result for Filippov’s space, where points are replaced by spheres"}
 ---
 ## Statement
 

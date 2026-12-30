@@ -12,6 +12,7 @@ public import TopologyByExample.Theorems.LocalHomotopy
 public import TopologyByExample.Theorems.LocalCountability
 import all TopologyByExample.Theorems.LocalHomotopy
 import TopologyByExample.Theorems.HomologyPairs
+import Mathlib.Tactic.TFAE
 
 /-!
 # Weakly contractible neighbourhoods and the semilocal obstruction
@@ -83,6 +84,20 @@ theorem Thin.local_null_iff (h : Thin E) (p : Space E) :
     exact ⟨K, hk, secondCountable_of_sites hs⟩
   rintro ⟨U, hu, hs⟩
   exact ⟨U, hu, h.null _⟩
+
+/-- The four descriptions of the locus of local contractibility. -/
+theorem Thin.local_tfae (h : Thin E) (p : Space E) : List.TFAE [
+    ∃ U ∈ 𝓝 p, (sites U).Countable,
+    ∃ U ∈ 𝓝 p, SecondCountableTopology U,
+    ∀ V ∈ 𝓝 p, ∃ W ∈ 𝓝 p, IsOpen W ∧ W ⊆ V ∧ ContractibleSpace W,
+    ∃ U ∈ 𝓝 p, (⟨Subtype.val, continuous_subtypeVal⟩ : C(U, Space E)).Nullhomotopic] := by
+  tfae_have 1 ↔ 2 := exists_congr fun U ↦ and_congr_right fun _ ↦ h.sites_iff U
+  tfae_have 2 → 3 := fun hp _ hv ↦ h.local_contractible p hp hv
+  tfae_have 3 → 4 := fun hc ↦ by
+    obtain ⟨W, hw, -, -, hW⟩ := hc univ univ_mem
+    exact ⟨W, hw, (id_nullhomotopic W).comp_right ⟨Subtype.val, continuous_subtypeVal⟩⟩
+  tfae_have 4 → 2 := (h.local_null_iff p).mp
+  tfae_finish
 
 theorem Thin.not_locallySecondCountable (h : Thin E) (hb : ∀ x ∈ E, |x| ≤ 1)
     (he : ¬E.Countable) : ¬LocallySecondCountableSpace (Space E) := by

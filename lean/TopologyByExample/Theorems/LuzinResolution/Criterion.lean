@@ -72,6 +72,15 @@ theorem Thin.null_iff_metrizable (h : Thin E) (f : C(M, Space E)) :
 
 end
 
+/-- The criterion for pseudocompact domains, together with the implications
+that hold for all domains and for domains with a countable network. -/
+theorem Thin.null_criterion (h : Thin E) (f : C(M, Space E)) :
+    (PseudocompactSpace M → (f.Nullhomotopic ↔ MetrizableSpace (range f))) ∧
+    (MetrizableSpace (range f) → f.Nullhomotopic) ∧
+    (CountableNetwork M → f.Nullhomotopic) :=
+  ⟨fun _ ↦ h.null_iff_metrizable f,
+    fun hm ↦ null_of_sites f ((h.sites_metrizable_iff _).mpr hm), fun _ ↦ h.null_network f⟩
+
 /-- Countably many compact pieces suffice for the same test. -/
 theorem Thin.sigma_null_iff [SigmaCompactSpace M] (h : Thin E) (f : C(M, Space E)) :
     f.Nullhomotopic ↔ MetrizableSpace (range f) := by

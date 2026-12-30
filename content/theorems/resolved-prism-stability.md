@@ -8,7 +8,7 @@ lean: TopologyByExample.LuzinResolution.Thin.stability
 ---
 ## Statement
 
-Let $P$ be a compact connected second countable Hausdorff space
+Let $P$ be a nonempty compact connected second countable Hausdorff space
 and $M$ [pseudocompact](../properties/pseudocompact.md).
 Assume the [Luzin condition](luzin-resolution-sites.md) for the
 [resolved prism](resolved-prism.md) $X_E$. For every continuous
@@ -23,11 +23,8 @@ is either empty or all of $P$.
 
 ## Proof
 
-The product $P\times M$ is pseudocompact. Indeed the maximum
-over $P$ of the absolute value of a continuous real function on
-the product depends continuously on $m$. Upper bounds persist on
-a neighbourhood by compactness of $P$, and lower bounds persist by
-testing at a maximizer. Thus the maximum is bounded on $M$.
+The product $P\times M$ is
+[pseudocompact because $P$ is compact](product-pseudocompact-compact-factor.md).
 
 Choose a dense sequence $(s_n)$ in $P$. Apply
 [labelled saturation](resolved-prism-labelled-saturation.md) to
