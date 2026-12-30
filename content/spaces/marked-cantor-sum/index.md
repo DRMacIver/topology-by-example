@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SectionSum.CantorRows.X
-  module: TopologyByExample.Spaces.SectionSumCantor
+  module: TopologyByExample.Spaces.SectionSumCompletion
 forms:
   subject: the marked sum of Cantor sets
 ---

@@ -1747,7 +1747,12 @@ an ultrafilter set of rows.
   countable k-networks to compact-covering images.
 * `Symmetry` lifts homeomorphisms of the sum that move finitely many rows, and
   `Tuples` uses them to match finite tuples of distinct points.
+* `Dimension` covers a sum of compact zero-dimensional rows by zero-dimensional
+  subspaces, and `Fan` shows that countable fan tightness fails when no mark is
+  isolated in its row.
 * `Spaces.SectionSumCantor` is the marked sum of Cantor spaces.
+  `Spaces.SectionSumCompletion` adds its dimension, fan tightness and the first
+  α-property.
 * `Theorems.UltrafilterMotion` finds a member of an ultrafilter that a map
   without fixed points moves off itself. `Theorems.UltrafilterStationary`
   deduces that a map preserving an ultrafilter is the identity on a member.
@@ -6042,6 +6047,10 @@ construction or its results.
 - `Spaces/RealDirectSumProfile`: the vector topology of the countable direct sum of real lines.
 - `Spaces/SphereNecklace`: a CW-complex with a two-sphere at each point of a circle.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
+- `Theorems/CoreCompactStrongFan`: countably tight spaces that are core-compact, or regular and
+  countably compact, have countable strong fan tightness.
+- `Theorems/DispersionHyperconnected`: countable open sets in hyperconnected spaces with a countable
+  dispersion set.
 - `Theorems/HyperconnectedBaire`: arbitrary products of hyperconnected Baire spaces are Baire.
 - `Theorems/CompactAlpha`: the first α-property from bijections continuous on compact sets.
 - `Theorems/NodecOrbitNetwork` and `NodecOrbitDegree`: with a σ-locally finite network the Lindelöf

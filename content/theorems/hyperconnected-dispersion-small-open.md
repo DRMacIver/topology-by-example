@@ -1,5 +1,5 @@
 ---
-name: Countable open sets in hyperconnected spaces with a countable dispersion set
+name: A nonempty hyperconnected space with a countable dispersion set has a nonempty countable open set
 kind: general
 concerns: {properties: [hyperconnected, has-countable-dispersion-set, countable]}
 status: lean

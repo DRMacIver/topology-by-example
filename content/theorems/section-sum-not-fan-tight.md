@@ -1,5 +1,5 @@
 ---
-name: Finite selections in a sum with nonisolated marks
+name: A marked sum with nonisolated marks fails countable fan tightness
 kind: general
 concerns: {properties: [countable-fan-tightness, t1]}
 status: lean

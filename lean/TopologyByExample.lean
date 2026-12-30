@@ -6290,6 +6290,7 @@ public import TopologyByExample.Theorems.MovingCutReal
 public import TopologyByExample.Theorems.DisconnectedStabilizers
 public import TopologyByExample.Theorems.ClosedPointNetwork
 public import TopologyByExample.Theorems.CoreCompactFan
+public import TopologyByExample.Theorems.CoreCompactStrongFan
 public import TopologyByExample.Theorems.AlephOneCoherence
 public import TopologyByExample.Theorems.CoherentArcSplice
 public import TopologyByExample.Theorems.CompactRemainders
@@ -6639,6 +6640,7 @@ public import TopologyByExample.Theorems.GraphRecognition
 public import TopologyByExample.Theorems.GraphSeparation
 public import TopologyByExample.Theorems.DispersionComponents
 public import TopologyByExample.Theorems.DispersionIsolated
+public import TopologyByExample.Theorems.DispersionHyperconnected
 public import TopologyByExample.Theorems.DispersionPathCardinality
 public import TopologyByExample.Theorems.DispersionPathComponents
 public import TopologyByExample.Theorems.DispersionPathDensity

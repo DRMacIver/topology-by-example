@@ -1,10 +1,14 @@
 ---
-name: Countable strong fan tightness in regular countably compact spaces
+name: Regular countably compact spaces of countable tightness have countable strong fan tightness
 kind: implication
 hypotheses: [regular, countably-compact, countable-tightness]
 conclusion: countable-strong-fan-tightness
 status: lean
 lean: TopologyByExample.FanTightness.strong_of_regular_countablyCompact
+references:
+  - source: arhangelskii-bella-fan-tightness
+    locator: Corollary 2, p. 567
+    note: Proves countable fan tightness under the same hypotheses.
 ---
 ## Statement
 

@@ -1,5 +1,5 @@
 ---
-name: Dimension of a marked sum of compact zero-dimensional rows
+name: A marked sum of compact zero-dimensional rows is countable-dimensional
 kind: general
 concerns: {properties: [countable-dimensional, compact, zero-dimensional]}
 status: lean
