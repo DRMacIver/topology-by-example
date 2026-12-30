@@ -39,12 +39,17 @@ theorem tightness_characterization {X Y : Type u} [TopologicalSpace X]
   obtain ⟨B, hb, hc, ht⟩ := subcover_le_tightness hγ hv h₀ h₁ ha
   exact ⟨B, hb, hc.trans h, ht⟩
 
-theorem countable_tightness_real {X : Type} [TopologicalSpace X] [CompletelyRegularSpace X] :
+theorem countable_tightness_real {X : Type u} [TopologicalSpace X] [CompletelyRegularSpace X] :
     CountablyTightSpace C(X, ℝ) ↔ CountableSubcover .compact X := by
-  rw [← tightness_eq_aleph0_iff, le_antisymm_iff,
-    and_iff_left (aleph0_le_tightness _),
-    tightness_characterization (γ := fun t : I ↦ t.val) continuous_subtypeVal
-      (isOpen_Iio (a := (1 : ℝ))) zero_lt_one (lt_irrefl (1 : ℝ)) le_rfl]
+  have e : C(X, ℝ) ≃ₜ C(X, ULift.{u} ℝ) :=
+    (Homeomorph.refl X).arrowCongr Homeomorph.ulift.symm
+  have h := tightness_characterization (X := X) (Y := ULift.{u} ℝ) (κ := ℵ₀)
+    (γ := fun t : I ↦ ULift.up t.val) (continuous_uliftUp.comp continuous_subtypeVal)
+    ((isOpen_Iio (a := (1 : ℝ))).preimage continuous_uliftDown)
+    (zero_lt_one (α := ℝ)) (lt_irrefl (1 : ℝ)) le_rfl
+  refine (Homeomorph.countablyTightSpace_iff e).trans (tightness_eq_aleph0_iff.symm.trans ?_)
+  rw [le_antisymm_iff, and_iff_left (aleph0_le_tightness _)]
+  refine h.trans ?_
   simp only [le_aleph0_iff_set_countable]
   exact ⟨fun h ↦ ⟨h⟩, fun h ↦ h.out⟩
 

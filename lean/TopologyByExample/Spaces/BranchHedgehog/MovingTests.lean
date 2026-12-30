@@ -27,12 +27,13 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- The compact-open topology on the homeomorphism group. -/
 local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
 
 theorem moving_tests {W : Set (Space ≃ₜ Space)} (hw : W ∈ 𝓝 (Homeomorph.refl Space)) :
     ∃ K : Set Space, IsCompact K ∧ ∃ V ∈ 𝓝 (0 : ℝ), ∀ (p : Word → Word)
       (hi : Involutive p) (hc : Controlled p),
-      (∀ w, p w ≠ w → ∀ t, arm w t ∈ K → t.val ∈ V) → arm_involution hi hc ∈ W := by
+      (∀ w, p w ≠ w → ∀ t, arm w t ∈ K → t.val ∈ V) → armInvolution hi hc ∈ W := by
   obtain ⟨O, ho, hw'⟩ := (mem_nhds_induced Homeomorph.toContinuousMap _ _).mp hw
   obtain ⟨S, hf, hs, hsub⟩ := ContinuousMap.mem_nhds_iff.mp ho
   have h (s : S) : ∃ V ∈ 𝓝 (0 : ℝ), ∀ w v (t : I),
@@ -45,7 +46,7 @@ theorem moving_tests {W : Set (Space ≃ₜ Space)} (hw : W ∈ 𝓝 (Homeomorph
   refine ⟨_, hk, ⋂ s, V s, iInter_mem.mpr hv, fun p hi hc hm ↦ hw' (hsub ?_)⟩
   intro K U hku x hx
   obtain ⟨w, t, rfl⟩ := exists_arm x
-  change arm_involution hi hc (arm w t) ∈ U
+  change armInvolution hi hc (arm w t) ∈ U
   rw [involution_arm]
   by_cases he : p w = w
   · rw [he]

@@ -1,12 +1,13 @@
 ---
-name: Compact-open function spaces have tightness continuum
+name: 'The compact-open spaces of maps to $\mathbb R$ and to itself have tightness $\mathfrak c$'
 status: lean
 lean: TopologyByExample.BranchHedgehog.self_and_real
 ---
 ## Statement
 
-For this hedgehog $X$, both $C(X,\mathbb R)$ and $C(X,X)$
-with the compact-open topology have tightness $\mathfrak c$.
+Let $X$ be the [hedgehog with branch-dependent neighbourhoods](../index.md).
+Both $C(X,\mathbb R)$ and $C(X,X)$, with the compact-open topology, have
+[tightness](../../../theorems/compact-open-tightness-characterization.md) $\mathfrak c$.
 
 ## Proof
 

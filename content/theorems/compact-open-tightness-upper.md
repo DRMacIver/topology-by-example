@@ -1,5 +1,5 @@
 ---
-name: 'A tightness bound for compact-open maps into a pseudometric space'
+name: 'Small $k$-subcovers bound the compact-open tightness of maps into a pseudometric space'
 kind: general
 concerns:
   properties: [countable-tightness, k-lindelof, pseudometrizable]
@@ -8,12 +8,18 @@ lean: TopologyByExample.BranchHedgehog.tightness_of_small_subcovers
 ---
 ## Statement
 
-Let $X$ be any space and $Y$ a
-[pseudometric space](../properties/pseudometrizable.md).
-Suppose every [$k$-cover](../properties/k-lindelof.md)
-of $X$ has a $k$-subcover of cardinality at most the
-infinite cardinal $\kappa$. Then $t(C(X,Y))\leq\kappa$
-in the compact-open topology.
+The compact-open topology on the space $C(X,Y)$ of continuous maps has as a
+subbase the sets of all $f$ with $f[K]\subseteq U$, for $K\subseteq X$ compact
+and $U\subseteq Y$ open.
+The *tightness* $t(Z)$ of a space $Z$ is the least infinite cardinal $\kappa$ such
+that whenever $z\in\overline A$ for some $A\subseteq Z$, there is $B\subseteq A$
+with $|B|\leq\kappa$ and $z\in\overline B$.
+A *$k$-subcover* of a [$k$-cover](../properties/k-lindelof.md) is a subfamily
+which is itself a $k$-cover.
+
+Let $X$ be any space, $Y$ a [pseudometric space](../properties/pseudometrizable.md) and
+$\kappa$ an infinite cardinal. If every $k$-cover of $X$ has a $k$-subcover of cardinality
+at most $\kappa$, then $t(C(X,Y))\leq\kappa$.
 
 ## Proof
 

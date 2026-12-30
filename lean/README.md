@@ -1825,6 +1825,15 @@ natural numbers and embed the hedgehog in a product of real lines.
   exchanges and to cycles of three arms. `Composition` deduces that composition and
   squaring of homeomorphisms are discontinuous, and that neither the homeomorphism group
   nor the space of self-maps is compactly generated.
+* `MapTightness` computes the tightness of the compact-open spaces of maps to the real
+  line and to the hedgehog itself, which is the continuum.
+* `SmallHeights` compares neighbourhoods of the root with small heights on all arms, and
+  `Reindexing` turns suitable involutions of the words into homeomorphisms.
+  `EqualSlopes` finds a Cantor set of branches reading full heights, and `MarkedExits`
+  compact sets of tips along them. `MovingTests`, `MovingSupport` and
+  `ExchangeInjection` choose arms to exchange near the identity. `Involutions` deduces
+  that the identity is a limit of involutions passing only finitely many of the compact
+  tests, and `GroupTightness` that the homeomorphism group has tightness the continuum.
 * `Branches` and `Filters` show that it is bisequential, and `Powers` deduces
   that its countable powers are strongly Fréchet–Urysohn and have α₃.
 
@@ -1841,6 +1850,10 @@ The modules of `Theorems/BranchHedgehog/` hold the general results.
   with no cluster points.
 * `LargeCovers` bounds the size of k-subcovers from below by a compact space of
   sequences with no cluster points.
+* `TightnessLower` and `TightnessUpper` bound the tightness of compact-open function
+  spaces by the sizes of k-subcovers, and `TightnessLaw` combines the bounds. In
+  particular the real-valued functions are countably tight exactly when the source is
+  k-Lindelöf.
 * `CompositionFamilies` shows that composition preserves continuity of families of maps
   over a compactly generated parameter space, for the compact-open topology.
 * `ChoquetTrace` lifts strong Choquet strategies from subspaces, `ChoquetStarts`

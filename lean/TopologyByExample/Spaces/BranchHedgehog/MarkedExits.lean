@@ -36,12 +36,14 @@ theorem marked_not_zero (r : Code) {n : ℕ} (hn : marker + 1 ≤ n) :
   rw [marker_bit] at h
   exact one_ne_zero h
 
+/-- The root and the tips of the first departures from an encoded branch after the marker. -/
 def markedTest (r : Code) : Set Space :=
   insert root (range (fun i ↦ exits (encode r) (i + (marker + 1))))
 
 theorem compact_marked (r : Code) : IsCompact (markedTest r) :=
   ((exits_converge (encode r)).comp (tendsto_add_atTop_nat (marker + 1))).isCompact_insert_range
 
+/-- The open set of points whose coordinate along the zero branch is less than one. -/
 def window := {x : Space | watch zeroBranch x < 1}
 
 theorem open_window : IsOpen window := isOpen_lt (continuous_watch _) continuous_const

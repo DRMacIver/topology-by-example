@@ -28,6 +28,7 @@ namespace TopologyByExample.BranchHedgehog
 
 namespace Binary
 
+/-- The compact-open topology on the homeomorphism group. -/
 local instance : TopologicalSpace (Space ≃ₜ Space) := compactOpenHomeoTopology Space
 
 /-- Involutions sending a point of all but finitely many marked tests
@@ -54,7 +55,7 @@ theorem closure_exchanges : Homeomorph.refl Space ∈ closure exchanges := by
     · obtain ⟨r, hr, h⟩ := D.visible w hx
       exact ⟨_, mem_insert_of_mem _ (mem_image_of_mem parameter hr), h⟩
     exact ⟨_, mem_insert _ _, full_zero _⟩
-  let f := arm_involution hp hc
+  let f := armInvolution hp hc
   refine ⟨f, ht p hp hc ?_, ?_, D.finite.subset ?_⟩
   · intro w hw
     rcases hm w hw with hx | ⟨v, -, rfl⟩
@@ -65,9 +66,16 @@ theorem closure_exchanges : Homeomorph.refl Space ∈ closure exchanges := by
   intro r hr
   by_contra h
   obtain ⟨w, hw, hx⟩ := D.hits r h
-  have hh : arm_involution hp hc (arm w 1) ∈ window := hr hx
+  have hh : armInvolution hp hc (arm w 1) ∈ window := hr hx
   rw [involution_arm, he w hw] at hh
   exact excluded _ hh
+
+/-- The marked tests are compact subsets of one open set, and the identity is in the closure
+of the involutions passing only finitely many of them. -/
+theorem involution_tests :
+    (∀ r, IsCompact (markedTest r) ∧ markedTest r ⊆ window) ∧ IsOpen window ∧
+      Homeomorph.refl Space ∈ closure exchanges :=
+  ⟨fun r ↦ ⟨compact_marked r, marked_in_window r⟩, open_window, closure_exchanges⟩
 
 end Binary
 

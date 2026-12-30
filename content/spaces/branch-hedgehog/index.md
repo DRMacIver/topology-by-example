@@ -84,4 +84,7 @@ group is [not compactly generated](results/compact-open-generation.md).
 Although the hedgehog is σ-compact, it is neither
 [$k$-Menger](k-menger.md) nor even [$k$-Lindelöf](k-lindelof.md). Some
 [$k$-cover](results/large-k-cover.md) has no $k$-subcover with fewer than
-$\mathfrak c$ members.
+$\mathfrak c$ members. In the compact-open topology, the spaces of continuous maps
+[to the real line and to the hedgehog itself](results/compact-open-tightness.md) and the
+[homeomorphism group](results/homeomorphism-tightness.md) all have tightness
+$\mathfrak c$.

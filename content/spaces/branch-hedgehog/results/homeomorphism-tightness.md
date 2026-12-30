@@ -1,13 +1,12 @@
 ---
-name: Tightness continuum in the compact-open homeomorphism group
+name: 'The homeomorphism group has tightness $\mathfrak c$ in the compact-open topology'
 status: lean
 lean: TopologyByExample.BranchHedgehog.Binary.group_tightness
 ---
 ## Statement
 
-The compact-open homeomorphism group of the hedgehog has
-tightness $\mathfrak c$. A family of involutions witnesses
-the lower bound at the identity.
+The homeomorphism group of the [hedgehog with branch-dependent neighbourhoods](../index.md),
+with the compact-open topology, has [tightness](../../../theorems/compact-open-tightness-characterization.md) $\mathfrak c$.
 
 ## Proof
 
@@ -21,3 +20,5 @@ Each involution passes only finitely many of the tests, so
 the subfamily has cardinality at least $\mathfrak c$.
 There are [at most $\mathfrak c$ continuous self-maps](compact-open-tightness.md),
 which gives the matching upper bound. $\blacksquare$
+
+The lower bound is thus witnessed at the identity by a family of involutions.

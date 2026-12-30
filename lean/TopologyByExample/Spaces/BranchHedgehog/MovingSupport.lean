@@ -28,12 +28,19 @@ namespace Binary
 
 /-- A support from which to move tips to the zero branch. -/
 structure Support (K : Set Space) (V : Set ℝ) where
+  /-- The arms to be moved. -/
   arms : Set Word
+  /-- The selected parameters. -/
   codes : Set Code
+  /-- Only finitely many parameters are selected. -/
   finite : codes.Finite
+  /-- The chosen arms meet the compact set only at allowed heights. -/
   small : ∀ w ∈ arms, ∀ t, arm w t ∈ K → t.val ∈ V
+  /-- Some selected branch reads the full height on each chosen arm. -/
   visible : ∀ w ∈ arms, ∃ r ∈ codes, ∀ t, watch (parameter r) (arm w t) = t.val
+  /-- No chosen arm lies along the zero branch. -/
   separate : ∀ w ∈ arms, w ∉ range (cut zeroBranch)
+  /-- Every other marked test contains the tip of a chosen arm. -/
   hits : ∀ r ∉ codes, ∃ w ∈ arms, tip w ∈ markedTest r
 
 theorem moving_support {K : Set Space} (hk : IsCompact K) {V : Set ℝ} (hv : V ∈ 𝓝 0) :

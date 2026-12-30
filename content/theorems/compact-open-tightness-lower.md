@@ -1,5 +1,5 @@
 ---
-name: 'Compact-open tightness bounds the size of $k$-subcovers'
+name: 'Every $k$-cover has a $k$-subcover no larger than the compact-open tightness'
 kind: general
 concerns:
   properties: [countable-tightness, k-lindelof, completely-regular]
@@ -8,15 +8,19 @@ lean: TopologyByExample.BranchHedgehog.subcover_le_tightness
 ---
 ## Statement
 
-Suppose $X$ is [completely regular](../properties/completely-regular.md).
-Let $Y$ admit a path $\gamma\colon[0,1]\to Y$ and an open
-set $V$ containing $\gamma(0)$ but missing $\gamma(1)$.
-Give $C(X,Y)$ the compact-open topology and let
-$\kappa=t(C(X,Y))$, with tightness taken to be at least
-$\aleph_0$.
+The compact-open topology on the space $C(X,Y)$ of continuous maps has as a
+subbase the sets of all $f$ with $f[K]\subseteq U$, for $K\subseteq X$ compact
+and $U\subseteq Y$ open.
+The *tightness* $t(Z)$ of a space $Z$ is the least infinite cardinal $\kappa$ such
+that whenever $z\in\overline A$ for some $A\subseteq Z$, there is $B\subseteq A$
+with $|B|\leq\kappa$ and $z\in\overline B$.
+A *$k$-subcover* of a [$k$-cover](../properties/k-lindelof.md) is a subfamily
+which is itself a $k$-cover.
 
-Every [$k$-cover](../properties/k-lindelof.md) of $X$ has
-a $k$-subcover of cardinality at most $\kappa$.
+Let $X$ be [completely regular](../properties/completely-regular.md). Let $Y$ be a space
+with a path $\gamma\colon[0,1]\to Y$ and an open set $V$ containing $\gamma(0)$ but
+missing $\gamma(1)$. Then every $k$-cover of $X$ has a $k$-subcover of cardinality at most
+$t(C(X,Y))$.
 
 ## Proof
 

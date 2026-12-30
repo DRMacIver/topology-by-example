@@ -34,12 +34,15 @@ theorem reserved_injective : Injective reserved := by
   intro a b h
   simpa using congrArg List.getLast? (number_injective h)
 
+/-- The reserved position whose digit is always one. -/
 def marker := reserved 0
 
+/-- Put the digit one in front of a binary sequence. -/
 def marked (r : Code) : Code
   | 0 => true
   | k + 1 => r k
 
+/-- Write a marked binary sequence at the reserved positions, with zeros elsewhere. -/
 def encode (r : Code) : Code := extend reserved (marked r) (fun _ ↦ false)
 
 theorem at_reserved (r : Code) (k : ℕ) : encode r (reserved k) = marked r k :=
@@ -62,8 +65,10 @@ theorem encoded_continuous : Continuous encode := by
   refine (continuous_const (y := false)).congr fun r ↦ ?_
   exact (extend_apply' (marked r) (fun _ ↦ false) n hn).symm
 
+/-- The binary branch encoding a point of the Cantor space. -/
 def parameter (r : Code) : Branch := digits (encode r)
 
+/-- The branch all of whose digits are zero. -/
 def zeroBranch : Branch := fun _ ↦ 0
 
 theorem marker_bit (r) : parameter r marker = 1 := by

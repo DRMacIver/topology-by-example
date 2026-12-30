@@ -26,6 +26,7 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- Move each point to the same height on the arm given by a map of words. -/
 def reindex (p : Word → Word) (x : Space) :=
   arm (p (label x)) (height (label x) x)
 
@@ -73,7 +74,8 @@ theorem continuous_reindex {p : Word → Word} (hc : Controlled p) :
   filter_upwards [(open_sector w).mem_nhds hw] with y hy
   exact (reindex_arm p w (height w y)).symm.trans (congrArg (reindex p) (on_arm hy))
 
-def arm_involution {p : Word → Word} (hi : Involutive p) (hc : Controlled p) :
+/-- The homeomorphism permuting the arms by a controlled involution of the words. -/
+def armInvolution {p : Word → Word} (hi : Involutive p) (hc : Controlled p) :
     Space ≃ₜ Space :=
   let h : Involutive (reindex p) := by
     intro x
@@ -82,7 +84,7 @@ def arm_involution {p : Word → Word} (hi : Involutive p) (hc : Controlled p) :
   ⟨⟨reindex p, reindex p, h, h⟩, continuous_reindex hc, continuous_reindex hc⟩
 
 theorem involution_arm {p : Word → Word} (hi : Involutive p) (hc : Controlled p)
-    (w : Word) (t : I) : arm_involution hi hc (arm w t) = arm (p w) t :=
+    (w : Word) (t : I) : armInvolution hi hc (arm w t) = arm (p w) t :=
   reindex_arm p w t
 
 end TopologyByExample.BranchHedgehog

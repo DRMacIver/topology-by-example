@@ -1,17 +1,15 @@
 ---
-name: Involutions near the identity passing only finitely many compact tests
+name: 'The identity is a limit of involutions each passing only finitely many of continuum many compact tests'
 status: lean
-lean: TopologyByExample.BranchHedgehog.Binary.closure_exchanges
+lean: TopologyByExample.BranchHedgehog.Binary.involution_tests
 ---
 ## Statement
 
-Let $X$ be this hedgehog. In the compact-open topology,
-the identity lies in the closure
-of a family of involutions with the following property.
-There are compact sets $K_r$ indexed by $r\in 2^{\mathbb N}$,
-all inside a single open set $U$, such that each involution
-in the family satisfies $f[K_r]\subseteq U$ for only finitely
-many $r$.
+Let $X$ be the [hedgehog with branch-dependent neighbourhoods](../index.md). There are an
+open set $U\subseteq X$ and compact sets $K_r\subseteq U$, indexed by
+$r\in 2^{\mathbb N}$, with the following property. In the compact-open topology on the
+homeomorphism group of $X$, the identity lies in the closure of the set of involutions $f$
+such that $f[K_r]\subseteq U$ for only finitely many $r$.
 
 ## Proof
 
