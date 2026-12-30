@@ -30,19 +30,26 @@ variable {I K : Type} [TopologicalSpace K]
 
 open Cardinal WeakPPoints MrowkaQSetConstruction
 
-/-- Work with a normal tree space and a bound on the size of an
-unbounded family. Neither hypothesis mentions the ordered space. -/
+/-- A nonseparable perfectly normal zero-dimensional compact line, a normal tree space
+on ℵ₁ branches and ℵ₁ < 𝔟 give a perfectly normal ccc space with compact
+neighbourhoods that is not strongly star-Lindelöf. -/
 theorem from_line [ZeroDimensionalSpace K] [CompactSpace K] [PerfectlyNormalSpace K]
+    {Q : Set (ℕ → Bool)} (hq : #Q = ℵ₁)
     (hl : ∃ o : LinearOrder K, @OrderTopology K _ o.toPreorder)
-    (h : ¬SeparableSpace K) (hn : NormalSpace (MrowkaQSet cantorQ))
+    (h : ¬SeparableSpace K) (hn : NormalSpace (MrowkaQSet Q))
     (hb : ℵ₁ < CardinalCharacteristics.boundingNumber) :
     ∃ d : Diagram Stage K, WeaklyLocallyCompactSpace d.Space ∧
       UltranormalSpace d.Space ∧ PerfectlyNormalSpace d.Space ∧
+      (∀ S : Set (Set d.Space), (∀ U ∈ S, IsOpen U ∧ U.Nonempty) →
+        S.PairwiseDisjoint id → S.Countable) ∧
       ¬ StarCover.StronglyStarLindelof d.Space := by
   have := stage_uncountable
-  obtain ⟨d, hp, hc⟩ := line_diagram hl h
+  have : HereditarilyLindelofSpace K :=
+    hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace
+  obtain ⟨d, hp, hc⟩ := line_diagram hq hl h
   have hu := d.ultranormal (dominated_of_small ((mk_index ℵ₁).trans_lt hb)) (hc hn)
-  exact ⟨d, d.compact_neighbourhoods, hu, d.perfect hu, d.not_strongly_star hp⟩
+  exact ⟨d, d.compact_neighbourhoods, hu, d.perfect hu,
+    d.ccc countableChainCondition_of_hereditarilyLindelofSpace, d.not_strongly_star hp⟩
 
 end
 

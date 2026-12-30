@@ -4699,6 +4699,18 @@
   url: https://msp.org/pjm/1976/62-1/pjm-v62-n1-p25-s.pdf
   notes: Theorems 2.7, 2.9, 2.10 and 4.2 and the remarks on p. 282 were checked directly.
 
+- id: watson-1986-uniformization-suslin
+  kind: reference
+  authors: [Stephen Watson]
+  title: "Locally compact normal meta-Lindelöf spaces may not be paracompact: an application of uniformization and Suslin lines"
+  year: 1986
+  journal: Proceedings of the American Mathematical Society
+  volume: 98
+  number: 4
+  pages: 676–680
+  doi: 10.1090/S0002-9939-1986-0861774-1
+  notes: Known here from the published abstract only.
+
 - id: baillif-non-hausdorff-manifolds
   kind: reference
   authors: [Mathieu Baillif]

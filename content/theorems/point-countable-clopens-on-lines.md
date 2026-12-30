@@ -7,8 +7,10 @@ lean: TopologyByExample.PrefixLayers.regions
 ---
 ## Statement
 
-A nonseparable, hereditarily Lindelöf, zero-dimensional linearly
-ordered topological space $K$ admits a family $(V_i)_{i<\omega_1}$ of
+A non[separable](../properties/separable.md),
+[hereditarily Lindelöf](../properties/hereditarily-lindelof.md),
+[zero-dimensional](../properties/zero-dimensional.md)
+[linearly orderable](../properties/linearly-orderable.md) space $K$ admits a family $(V_i)_{i<\omega_1}$ of
 nonempty clopen sets such that every point belongs to at most
 countably many $V_i$.
 

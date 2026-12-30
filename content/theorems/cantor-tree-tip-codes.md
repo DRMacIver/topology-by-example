@@ -7,9 +7,10 @@ lean: TopologyByExample.PrefixLayers.prefix_codes
 ---
 ## Statement
 
-Let $Q\subseteq 2^\omega$. Suppose the
-[Cantor-tree Mrówka space](../spaces/mrowka-qset/index.md)
-on $Q$ is normal. Every $A\subseteq Q$ admits a set
+Let $Q\subseteq 2^\omega$. The *Cantor-tree Mrówka space* on $Q$ is
+$2^{<\omega}\sqcup Q$, where the finite words are isolated *nodes* and each *tip*
+$q\in Q$ has the basic neighbourhoods $\{q\}\cup\{q\upharpoonright n:n\ge k\}$ for
+$k<\omega$. Suppose it is [normal](../properties/normal.md). Every $A\subseteq Q$ admits a set
 $P\subseteq 2^{<\omega}$ such that for each $q\in Q$ and all
 sufficiently large $n$,
 $$

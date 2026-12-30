@@ -7,7 +7,7 @@ lean: TopologyByExample.PrefixLayers.Diagram.compact_neighbourhoods
 ---
 ## Statement
 
-Let $K$ be compact. For each $i\in I$ choose a nonempty clopen set
+Let $K$ be a [compact](../properties/compact.md) space. For each $i\in I$ choose a nonempty clopen set
 $V_i\subseteq K$ and a binary word $s_i(n)$ of length $n$ for each
 $n<\omega$. Require that for $i\ne j$ the words $s_i(n)$ and $s_j(n)$
 are distinct for all sufficiently large $n$.
@@ -17,7 +17,11 @@ Add one point $p_i$ for each $i\in I$, with neighbourhood base
 $$
 W(i,m)=\{p_i\}\cup\bigcup_{n\ge m}\{s_i(n)\}\times V_i.
 $$
-Then every point has a compact neighbourhood.
+Call the result a *binary layer space* based on $K$, with *tips* $p_i$,
+*regions* $V_i$ and *layers* $K_s$. The same definition makes sense for
+any space $K$. When $K$ is compact, every point has a compact
+neighbourhood, so the space is
+[weakly locally compact](../properties/weakly-locally-compact.md).
 
 ## Proof
 

@@ -30,6 +30,7 @@ variable {I K : Type} [TopologicalSpace K]
 
 open Cardinal WeakPPoints
 
+/-- The well-ordered index type of length ω₁. -/
 abbrev Stage := Index (ℵ₁ : Cardinal.{0})
 
 theorem countable_before (i : Stage) : (Iic i).Countable :=

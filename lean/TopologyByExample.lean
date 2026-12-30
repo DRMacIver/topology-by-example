@@ -8966,6 +8966,11 @@ public import TopologyByExample.Theorems.PolishTreesPatches
 public import TopologyByExample.Theorems.PortAdjunctionCover
 public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.PrefixEscape
+public import TopologyByExample.Theorems.PrefixLayers.Clopen
+public import TopologyByExample.Theorems.PrefixLayers.Complete
+public import TopologyByExample.Theorems.PrefixLayers.Covers
+public import TopologyByExample.Theorems.PrefixLayers.Criterion
+public import TopologyByExample.Theorems.PrefixLayers.Separate
 public import TopologyByExample.Theorems.ProductPaths
 public import TopologyByExample.Theorems.ProfilePartialBinaryRows
 public import TopologyByExample.Theorems.ProfileSequentialBridgeTree

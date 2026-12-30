@@ -8,7 +8,7 @@ lean: TopologyByExample.PrefixLayers.Diagram.zero
 ## Statement
 
 In the [binary layer construction](binary-layers-compact.md), if
-$K$ is zero-dimensional, so is the resulting space. Compactness
+$K$ is [zero-dimensional](../properties/zero-dimensional.md), so is the resulting space. Compactness
 of $K$ is unnecessary here.
 
 ## Proof

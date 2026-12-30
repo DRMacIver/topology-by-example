@@ -5748,3 +5748,14 @@ General results extracted from solutions of open problems:
   dense cozero subsets of open sets under the countable chain condition and deduces
   that the space is cozero complemented. Both apply to locally pseudometrizable
   spaces and to locally compact locally Hausdorff spaces.
+- `Theorems/PrefixLayers` puts a copy of a space on each finite binary word and adds
+  a tip for each of a family of branches. `Space`, `Tails` and `Clopen` give the
+  topology, the basic neighbourhoods and a clopen base. `Complete` gives compact
+  neighbourhoods, `Perfect` treats closed sets as countable intersections of open
+  sets, and `Covers` passes on the countable chain condition and defeats strong
+  star-Lindelöfness. `Exhaust`, `Envelope` and `Separate` prove ultranormality from
+  eventual bounds and codes for sets of tips. `Codes` reads codes off a normal
+  Cantor-tree space and bounds off the bounding number. `Rays` and `Regions` find
+  point-countable clopen families in nonseparable hereditarily Lindelöf lines.
+  `Line` and `Criterion` combine them into a perfectly normal ccc space that is not
+  strongly star-Lindelöf.

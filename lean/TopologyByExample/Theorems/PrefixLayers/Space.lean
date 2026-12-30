@@ -31,17 +31,23 @@ variable {I K : Type} [TopologicalSpace K]
 /-- Codes for the branches together with the part of each layer a
 neighbourhood of the branch point sees. -/
 structure Diagram (I K : Type) [TopologicalSpace K] where
+  /-- The word of length `n` on the branch of `i`. -/
   key : I → ℕ → List Bool
+  /-- The `n`th word has length `n`. -/
   length : ∀ i n, (key i n).length = n
+  /-- Distinct branches eventually have distinct words. -/
   split : ∀ i j, i ≠ j → ∃ m, ∀ n ≥ m, key i n ≠ key j n
+  /-- The part of each layer on its branch that a tip sees. -/
   region : I → Set K
+  /-- Regions are clopen. -/
   clopen : ∀ i, IsClopen (region i)
+  /-- Regions are nonempty. -/
   meets : ∀ i, (region i).Nonempty
 
 namespace Diagram
 
 /-- The extra points are called tips. Each finite string indexes a
-copy of the compact space K. -/
+copy of the space K. -/
 inductive Space (d : Diagram I K) where
   | tip (i : I)
   | layer (s : List Bool) (x : K)

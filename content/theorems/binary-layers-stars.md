@@ -1,7 +1,7 @@
 ---
 name: Point-countable regions obstruct strong star-Lindelöfness
 kind: general
-concerns: {properties: [strongly-star-lindelof, countable-chain-condition]}
+concerns: {properties: [strongly-star-lindelof]}
 status: lean
 lean: TopologyByExample.PrefixLayers.Diagram.not_strongly_star
 ---

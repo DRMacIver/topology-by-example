@@ -8,12 +8,14 @@ lean: TopologyByExample.PrefixLayers.Diagram.ultranormal
 ## Statement
 
 Use the [binary layer construction](binary-layers-compact.md) with
-$K$ compact, perfectly normal and zero-dimensional. Suppose that
+$K$ compact, [perfectly normal](../properties/perfectly-normal.md)
+and [zero-dimensional](../properties/zero-dimensional.md). Suppose that
 
 * every family of functions $a_i:\omega\to\omega$ indexed by $I$
-  has a common eventual upper bound, and
+  has a common eventual upper bound, that is, a function $g$ such that for
+  each $i$ one has $a_i(n)\le g(n)$ for all sufficiently large $n$, and
 * for every $A\subseteq I$ there is a set $P$ of finite binary words
-  such that for each $i$, eventually $s_i(n)\in P$ if and only if
+  such that for each $i$ and all sufficiently large $n$, $s_i(n)\in P$ if and only if
   $i\in A$.
 
 Then the space is [ultranormal](../properties/ultranormal.md).

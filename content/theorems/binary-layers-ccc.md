@@ -8,7 +8,9 @@ lean: TopologyByExample.PrefixLayers.Diagram.ccc
 ## Statement
 
 The [binary layer construction](binary-layers-compact.md)
-preserves the countable chain condition, even without compactness.
+preserves the [countable chain condition](../properties/countable-chain-condition.md):
+if $K$ satisfies it, so does the resulting space. Compactness of $K$
+is unnecessary.
 
 ## Proof
 

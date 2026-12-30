@@ -7,7 +7,7 @@ lean: TopologyByExample.PrefixLayers.Diagram.closed_gdelta
 ---
 ## Statement
 
-If $K$ is perfectly normal, every closed set in the
+If $K$ is [perfectly normal](../properties/perfectly-normal.md), every closed set in the
 [binary layer construction](binary-layers-compact.md) is a $G_\delta$.
 Compactness of $K$ is unnecessary.
 
