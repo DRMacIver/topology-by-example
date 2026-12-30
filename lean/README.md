@@ -5777,4 +5777,7 @@ General results extracted from solutions of open problems:
   Cantor-tree space and bounds off the bounding number. `Rays` and `Regions` find
   point-countable clopen families in nonseparable hereditarily Lindelöf lines.
   `Line` and `Criterion` combine them into a perfectly normal ccc space that is not
-  strongly star-Lindelöf.
+  strongly star-Lindelöf. `Spaces/PrefixLayers` applies this to the Suslin double
+  arrow. `Example` has the properties needing only a binary Souslin tree. `Normal`
+  proves perfect normality under MA(σ-centred) and ¬CH, and the failure of normality
+  and countable paracompactness under CH.

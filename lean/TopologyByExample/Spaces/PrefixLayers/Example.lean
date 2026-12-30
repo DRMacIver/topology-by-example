@@ -43,10 +43,13 @@ theorem choose_diagram :
   have := Conditional.zeroDimensionalSpace (h := ht)
   have := Conditional.compactSpace (h := ht)
   have := Conditional.perfectlyNormalSpace (h := ht)
-  exact line_diagram Conditional.exists_linearOrder_orderTopology Conditional.not_separableSpace
+  exact line_diagram cantorQ_card Conditional.exists_linearOrder_orderTopology
+    Conditional.not_separableSpace
 
+/-- Binary layers of the Suslin double arrow with point-countable regions. -/
 def data := (choose_diagram ht).choose
 
+/-- The space of binary layers of the Suslin double arrow. -/
 abbrev Space := (data ht).Space
 
 theorem nontrivial : Nontrivial (Space ht) := by

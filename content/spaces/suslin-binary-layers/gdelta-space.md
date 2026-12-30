@@ -6,5 +6,5 @@ lean_proof: TopologyByExample.PrefixLayers.Example.gdelta required_pos_binary_2d
 ---
 ## Proof
 
-The Suslin double arrow is perfectly normal. Apply the
+The Suslin double arrow is [perfectly normal](../suslin-double-arrow/perfectly-normal.md). Apply the
 [closed-set argument for binary layers](../../theorems/binary-layers-gdelta.md). $\blacksquare$

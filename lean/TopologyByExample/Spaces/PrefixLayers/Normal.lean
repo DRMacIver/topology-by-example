@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.PrefixLayers.Example
-public import TopologyByExample.Theorems.JonesPiBounds
+public import TopologyByExample.Theorems.PiExtent
 
 /-!
 # Normality and countable paracompactness for the same binary diagram
@@ -45,9 +45,10 @@ theorem ultra (hma : SetTheory.MartinsAxiomSigmaCentredFull)
 theorem positive (hma : SetTheory.MartinsAxiomSigmaCentredFull)
     (hnch : Cardinal.continuum.{0} ≠ ℵ₁) :
     CechCompleteSpace (Space ht) ∧ PerfectlyNormalSpace (Space ht) ∧
-      HasCountableChainCondition (Space ht) ∧ ¬StarCover.StronglyStarLindelof (Space ht) := by
+      WeaklyLindelofSpace (Space ht) ∧ ¬StarCover.StronglyStarLindelof (Space ht) := by
   have := Conditional.perfectlyNormalSpace (h := ht)
-  exact ⟨cech ht, (data ht).perfect (ultra ht hma hnch), ccc ht, not_star ht⟩
+  exact ⟨cech ht, (data ht).perfect (ultra ht hma hnch), WeaklyLindelofSpace.of_ccc (ccc ht),
+    not_star ht⟩
 
 theorem pi : CountablePiCharacter (Space ht) := by
   have := cech ht
@@ -66,7 +67,7 @@ theorem continuum_tips (hch : Cardinal.continuum.{0} = ℵ₁) :
 theorem not_normal (hch : Cardinal.continuum.{0} = ℵ₁) : ¬NormalSpace (Space ht) := by
   intro h
   have := pi ht
-  exact JonesPiCharacter.no_continuum (ccc ht) (continuum_tips ht hch)
+  exact PiExtent.normal (ccc ht) (continuum_tips ht hch)
 
 theorem not_ultra (hch : Cardinal.continuum.{0} = ℵ₁) : ¬UltranormalSpace (Space ht) := by
   intro h
@@ -76,7 +77,12 @@ theorem not_paracompact (hch : Cardinal.continuum.{0} = ℵ₁) :
     ¬CountablyParacompactSpace (Space ht) := by
   intro h
   have := pi ht
-  exact JonesPiCharacter.no_continuum_paracompact (ccc ht) (continuum_tips ht hch)
+  exact PiExtent.countablyParacompact (ccc ht) (continuum_tips ht hch)
+
+/-- Under CH the space is neither countably paracompact nor normal. -/
+theorem ch_failures (hch : Cardinal.continuum.{0} = ℵ₁) :
+    ¬CountablyParacompactSpace (Space ht) ∧ ¬NormalSpace (Space ht) :=
+  ⟨not_paracompact ht hch, not_normal ht hch⟩
 
 end Example
 

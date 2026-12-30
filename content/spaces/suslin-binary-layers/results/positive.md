@@ -26,5 +26,14 @@ This gives perfect normality. The
 The [tip cover](../strongly-star-lindelof.md) gives the negative
 assertion. $\blacksquare$
 
-Under CH the [Jones bound](../../../theorems/normal-ccc-countable-pi-character-small-extent.md)
-rules out this combination in any space.
+Under [CH](../../../axioms/ch.md) no space has this combination. Let $X$ be
+Čech complete, perfectly normal and weakly Lindelöf. It is
+[completely Baire](../../../theorems/cech-complete-implies-completely-baire.md),
+so it satisfies the
+[countable chain condition](../../../theorems/weakly-lindelof-baire-gdelta-imply-ccc.md),
+and it is [first countable](../../../theorems/cech-complete-perfectly-normal-implies-first-countable.md).
+Hence it has [no closed discrete set of size continuum](../../../theorems/ccc-pi-character-normal-extent.md).
+Under CH this gives
+[countable extent](../../../theorems/ch-uncountable-extent-implies-closed-discrete-continuum.md),
+and therefore
+[strong star-Lindelöfness](../../../theorems/t1-countable-extent-imply-strongly-star-lindelof.md).
