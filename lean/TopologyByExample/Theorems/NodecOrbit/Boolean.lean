@@ -25,6 +25,7 @@ open RigidTraces (Branch)
 /-- Coordinatewise bitwise exclusive or. -/
 def plus (x y : Branch) : Branch := fun n ↦ x n ^^^ y n
 
+/-- Coordinatewise bitwise exclusive or. -/
 scoped infixl:65 " ⊕ₙ " => TopologyByExample.NodecOrbit.plus
 
 theorem comm (x y : Branch) : x ⊕ₙ y = y ⊕ₙ x :=
