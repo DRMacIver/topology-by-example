@@ -5462,6 +5462,7 @@ public import TopologyByExample.Spaces.FenceApex
 public import TopologyByExample.Spaces.FenceTransfers
 public import TopologyByExample.Spaces.FenceSeparation
 public import TopologyByExample.Spaces.LuzinFence
+public import TopologyByExample.Spaces.NodecOrbit
 public import TopologyByExample.Spaces.BranchingLuzinFences
 public import TopologyByExample.Spaces.OpenFence
 public import TopologyByExample.Spaces.BranchingFenceT0
