@@ -6979,6 +6979,7 @@ public import TopologyByExample.Spaces.ShrinkingBouquet
 public import TopologyByExample.Spaces.SierpinskiCircle
 public import TopologyByExample.Spaces.SierpinskiPowerWeight
 public import TopologyByExample.Spaces.SierpinskiSelections
+public import TopologyByExample.Spaces.DensityPowers
 public import TopologyByExample.Spaces.SierpinskiSum
 public import TopologyByExample.Spaces.SigmaConnectedMillerSet
 public import TopologyByExample.Spaces.SigmaProduct.Extent

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SierpinskiDensity.CHSpace required_pos_ch
-  module: TopologyByExample.Spaces.SierpinskiSelections
+  module: TopologyByExample.Spaces.DensityPowers
 forms:
   subject: the density refinement of a Sierpiński set
 ---
