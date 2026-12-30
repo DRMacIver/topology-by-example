@@ -1,5 +1,5 @@
 ---
-name: A generic point from category and countable π-weight
+name: 'Hyperconnected spaces of second category with countable $\pi$-weight have a generic point'
 kind: implication
 hypotheses: [hyperconnected, countable-pi-weight, second-category]
 conclusion: has-generic-point
@@ -10,7 +10,7 @@ lean: TopologyByExample.GenericPiBase.generic
 
 Every [hyperconnected](../properties/hyperconnected.md) space of
 [countable $\pi$-weight](../properties/countable-pi-weight.md) that
-is of second category has a [generic point](../properties/has-generic-point.md).
+is of [second category](../properties/second-category.md) has a [generic point](../properties/has-generic-point.md).
 
 ## Proof
 

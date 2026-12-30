@@ -4620,6 +4620,7 @@ public import TopologyByExample.Theorems.Independence.Avoidance
 public import TopologyByExample.Theorems.Independence.Captures
 public import TopologyByExample.Theorems.Independence.CechMartin
 public import TopologyByExample.Theorems.Independence.Cocountable
+public import TopologyByExample.Theorems.Independence.CompactCube
 public import TopologyByExample.Theorems.Independence.Compactification
 public import TopologyByExample.Theorems.Independence.Copies
 public import TopologyByExample.Theorems.Independence.Deletion
@@ -4917,6 +4918,7 @@ public import TopologyByExample.Theorems.GDeltaLindelofTransfers
 public import TopologyByExample.Theorems.GDeltaPower
 public import TopologyByExample.Theorems.GDeltaTransfers
 public import TopologyByExample.Theorems.GenericNodec
+public import TopologyByExample.Theorems.GenericPiBase
 public import TopologyByExample.Theorems.HClosedEmbeddings
 public import TopologyByExample.Theorems.HurewiczGapFilters
 public import TopologyByExample.Theorems.HurewiczPowerCriterion

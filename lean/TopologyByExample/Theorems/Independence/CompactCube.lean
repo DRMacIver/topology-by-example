@@ -84,5 +84,4 @@ theorem not_scattered_iff_compact_cube :
   exact not_scattered_compact_of_cube hk hf hs
     (ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal)
 
-
 end TopologyByExample.Independence

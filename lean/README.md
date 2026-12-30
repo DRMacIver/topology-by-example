@@ -6130,6 +6130,9 @@ construction or its results.
 - `Theorems/DispersionHyperconnected`: countable open sets in hyperconnected spaces with a countable
   dispersion set.
 - `Theorems/HyperconnectedBaire`: arbitrary products of hyperconnected Baire spaces are Baire.
+- `Theorems/GenericPiBase` finds a generic point in a hyperconnected space of second
+  category with countable π-weight, and a countable π-base in a separable hereditarily
+  connected space without a generic point.
 - `Theorems/CompactAlpha`: the first α-property from bijections continuous on compact sets.
 - `Theorems/NodecOrbitNetwork` and `NodecOrbitDegree`: with a σ-locally finite network the Lindelöf
   degree bounds the number of points that are not limits of injective sequences.
@@ -6601,6 +6604,9 @@ sequences in its complement and study self-maps of connected spaces.
   choose homogeneous sequences avoiding finite lists, `Copies` repeats each vertex, and
   `Levels` and `Neighbours` show that the space with repeated vertices is not
   countably metacompact, finite-dimensional or pseudonormal.
+- `Theorems/Independence/CompactCube` extends maps from compact subspaces of Tychonoff
+  spaces and characterises nonscattered Čech-complete spaces by a compact subset of
+  countable outer character mapping onto the Hilbert cube.
 - `Theorems/FanHemiProducts` shows that multiplying by a first countable space preserves
   both forms of countable fan tightness, and that a nonempty binary product is
   hemicompact exactly when both factors are.
