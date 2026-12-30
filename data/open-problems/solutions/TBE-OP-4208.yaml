@@ -1,0 +1,14 @@
+problem_id: TBE-OP-4208
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Opus 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4208.proved
+points: 60
+notes: >-
+  A finite graph whose third symmetric product is a product of two nondegenerate metric continua
+  is an arc. Branching is excluded by the local geometry of book centres and connected sets
+  approaching pairs of singular points. The circle case uses invariance of domain and continuous
+  logarithms.
