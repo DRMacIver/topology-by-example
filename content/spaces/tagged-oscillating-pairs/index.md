@@ -6,6 +6,10 @@ conditions:
 lean:
   type: TopologyByExample.SplitRows.Old
   module: TopologyByExample.Spaces.SplitExtension
+references:
+  - source: peng-2015-l-space-square
+    locator: 'Theorem 1.1, p. 233'
+    note: 'A different L-space whose square has an uncountable closed discrete subset.'
 forms:
   subject: the tagged oscillating pairs
 ---

@@ -18,8 +18,8 @@ to $T$ in this ambient product. In detail, let $A$ be the
 [Arens–Fort space](../arens-fort-space/index.md) with distinguished
 point $p$. Fix a dense sequence $(d_k)$ in $Z$, which exists by
 [separability of the first factor](../arens-fort-oscillating-pairs/results/dense-sequence.md)
-and finiteness of the second. Number the columns of $A$ using a pairing
-function $\langle\cdot,\cdot\rangle:\mathbb N^2\to\mathbb N$.
+and finiteness of the second. Number the columns of $A$ using a
+bijection $\langle\cdot,\cdot\rangle:\mathbb N^2\to\mathbb N$.
 The space is the following subspace of $Z\times A$.
 $$
 X=(T\times\{p\})\cup\{(d_k,(\langle k,j\rangle,n)):

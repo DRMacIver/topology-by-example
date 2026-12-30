@@ -14,9 +14,9 @@ is an uncountable closed discrete subset of $T^2$.
 
 ## Proof
 
-Take $(t_{i,s},t_{j,t})$ in the square. In both factors fix the
+Take $(t_{i,b},t_{j,c})$ in the square. In both factors fix the
 side and the entry in column $\alpha=\max\{i,j\}$. For this
-neighbourhood to meet $M$ we need $s=0$ and $t=1$.
+neighbourhood to meet $M$ we need $b=0$ and $c=1$.
 The two prescribed entries are then distinct.
 
 A pair matched at $\beta>\alpha$ has equal entries in that column,

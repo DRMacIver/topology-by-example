@@ -60,6 +60,9 @@ For $F\subseteq D$ put
 $$
 \widehat F=F\cup\{p_r:r\in M,\ V_{r,j}\subseteq F\text{ for some }j\}.
 $$
+We call $\widehat F$ the *enlargement* of $F$, or $F$ enlarged. The
+cylinder $[d]_m$ has *length* $m$, and the tail $V_{r,j}$ has *cutoff* $j$.
+
 The **labelled cylinder space** $X$ has as a base all $\widehat{[d]_m}$
 and all $\widehat{V_{r,j}}$ for $r\in M$.
 

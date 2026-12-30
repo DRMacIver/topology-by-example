@@ -55,7 +55,7 @@ and keep the remaining points fixed. At $t=0$ the value is independent
 of $z$, and at $t=\delta$ the formulas agree. This gives continuous
 maps missing the apex. In any compatible metric the diameter of the
 part of height at most $\delta$ tends to zero by compactness. Hence
-the maps approximate the identity uniformly, making $(v,v)$ a Z-point.
+the maps approximate the identity uniformly, making $(v,v)$ a [Z-point](hilbert-cube-taper-square.md).
 
 Finally $P\times Q\cong Q$ by the
 [cubical cone theorem](hilbert-cube-order-cone.md). The

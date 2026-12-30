@@ -15,7 +15,8 @@ $$
 P(S)=\{x\in I^S:\{i:x_i>0\}\text{ is a chain}\}.
 $$
 Then $P(S)\times Q$ is homeomorphic to the
-[Hilbert cube](../spaces/hilbert-cube/index.md) $Q$.
+[Hilbert cube](../spaces/hilbert-cube/index.md) $Q$. That is, $P(S)$ is a
+*Hilbert cube factor*.
 
 ## Proof
 

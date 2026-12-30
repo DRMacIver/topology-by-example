@@ -23,7 +23,9 @@ $X\times G$.
 The group factor has [no isolated points](../boolean-character-group/has-isolated-point.md).
 It is [countable](../boolean-character-group/countable.md), yet
 [every convergent sequence is eventually constant](../boolean-character-group/sequentially-discrete.md).
-The product keeps the latter property, which is why this factor is useful here.
+The space $X$ is [anticompact](../arens-fort-tagged-pairs/anticompact.md) and Hausdorff,
+so it is [sequentially discrete](../../theorems/anticompact-t1-implies-sequentially-discrete.md)
+too, and [the product keeps this property](../../theorems/product-sequentially-discrete.md).
 
 The product is [hereditarily Lindelöf](../../theorems/product-hereditarily-lindelof-countable-network.md).
 Its square maps continuously onto the

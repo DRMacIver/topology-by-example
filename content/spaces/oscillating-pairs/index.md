@@ -6,6 +6,10 @@ conditions:
 lean:
   type: TopologyByExample.OscillatingPairs.Space
   module: TopologyByExample.Spaces.OscillatingProfile
+references:
+  - source: moore-l-space-problem
+    locator: 'arXiv version 1 (math/0501524), Theorem 5.3, Proposition 7.10 and Theorem 7.12'
+    note: 'The oscillation theorem, countability of the levels of the oscillation tree, and countable range of continuous functions into $[0,1]$ on the original space.'
 forms:
   subject: the space of oscillating pairs of rows
 ---

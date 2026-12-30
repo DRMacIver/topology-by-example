@@ -31,9 +31,10 @@ There are [exactly two homeomorphism orbits](results/two-orbits.md),
 the vertex and its complement. Deleting $v$ leaves a copy of $K$ as a
 retract. Deleting a point at height one leaves a contractible space.
 [No point is a cut point](has-cut-point.md), and the cone is
-[locally contractible](locally-contractible.md). In the square, the pair of
-vertices can be avoided by arbitrarily small changes of the identity
-because the join of two copies of $K$ contracts.
+[locally contractible](locally-contractible.md). In the square of the cone
+on $K$ alone, the pair of vertices
+[can be avoided by arbitrarily small changes of the identity](../../theorems/hilbert-cube-order-complex-square.md),
+because [the join of two copies of $K$ is contractible](../../theorems/order-complex-acyclic-join.md).
 
 [Every higher finite power](results/higher-powers.md) and
 [the countable power](results/countable-power.md) are also Hilbert cubes.

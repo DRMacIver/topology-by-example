@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [corson-compact, van-douwen-d-space]}
 status: lean
 lean: TopologyByExample.Subspaces.dSpace_of_corsonCompact
+references:
+  - {source: gruenhage-2011-d-spaces, locator: "Theorem 4.3", note: "states that Corson compacta are hereditarily D-spaces"}
 ---
 ## Statement
 

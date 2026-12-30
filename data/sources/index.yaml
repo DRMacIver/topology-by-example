@@ -1696,6 +1696,17 @@
   notes: 'Edited volume; the front matter shows no edition statement. Printed copyright line: ''Elsevier
     B.V. 2007''. The preface is dated September 2006.'
 
+- id: peng-2015-l-space-square
+  kind: reference
+  authors:
+    - Yinhe Peng
+  title: An L space with non-Lindelöf square
+  year: 2015
+  journal: Topology Proceedings
+  volume: 46
+  pages: 233–242
+  url: https://topology.nipissingu.ca/tp/reprints/v46/tp46017.pdf
+
 - id: peng-wu-2018-lindelof-group
   kind: reference
   authors:

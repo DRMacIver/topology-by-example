@@ -7,7 +7,7 @@ concerns:
 status: lean
 lean: TopologyByExample.ConeSquare.Arm.factor
 references:
-  - {source: west-1974-sums, locator: "Theorem C and Lemma 6", note: "The special case of the intermediate sum theorem used here, and the tilting argument."}
+  - {source: west-1974-sums, locator: "Theorems C and D and Lemma 6", note: "The intermediate sum and mapping cylinder theorems, quoted there from earlier papers, each of which contains this result, and the tilting argument."}
 ---
 ## Statement
 

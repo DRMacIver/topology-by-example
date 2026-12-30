@@ -15,6 +15,6 @@ with $x_i$ on $F$ and has $y(\alpha)=n$.
 
 Otherwise take a counterexample $(F_i,\alpha_i,n_i)$ at each $i$.
 Let $w_i$ be $x_i$ with the entry in column $\alpha_i$ replaced
-by $n_i$. This preserves all columns through $i$. Apply the
+by $n_i$. This preserves all columns through $i$. A row $x_i$ of index at most $\gamma$ has $i\le\gamma$, so only countably many $i$ give such rows. Apply the
 [pattern theorem](hitting.md) with $F_i\cup\{\alpha_i\}$.
 The later row that it supplies contradicts the choice at $i$. $\blacksquare$

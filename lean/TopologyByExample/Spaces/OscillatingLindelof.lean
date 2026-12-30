@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Lucas Wiman. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Lucas Wiman
 -/
 module
 
@@ -10,7 +10,8 @@ public import TopologyByExample.Spaces.OscillatingPairs
 /-!
 # Hereditary Lindelöfness of the pairs of rows
 
-This adapts the Δ-system argument for Moore's L-space. The orbit only
+This adapts the Δ-system argument for Moore's L-space in
+`TopologyByExample.Spaces.MooreLSpace.Space`, by Lucas Wiman. The orbit only
 needs to visit a patch for each required colour. Each ordinal labels two
 rows, so any uncountable set of rows still has unbounded indices.
 
