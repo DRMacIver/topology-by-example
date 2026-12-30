@@ -1,10 +1,12 @@
 ---
-name: 'Locally countable closed subspaces of countably compact spaces with real charts'
+name: 'Locally countable closed subspaces of countably compact locally 1-Euclidean spaces'
 kind: general
 concerns:
   properties: [locally-countable, locally-compact, t2, locally-one-euclidean, countable-spread, hereditarily-separable, countably-compact]
 status: lean
 lean: TopologyByExample.HalfLineBridges.embedding_iff
+references:
+  - {source: baillif-non-hausdorff-manifolds, locator: "Examples 6.5 and 6.9, pp. 32–36", note: "related one-dimensional non-Hausdorff manifolds with countably compact subspaces"}
 ---
 ## Statement
 
@@ -27,7 +29,7 @@ The [construction with two circles](locally-countable-closed-copy-real-charts.md
 gives the required embedding, preserving both countable compactness
 and hereditary separability.
 
-*Recovering the properties of $X$.* Spaces with real charts have
+*Recovering the properties of $X$.* Locally 1-Euclidean spaces have
 [half-line charts](locally-one-euclidean-implies-locally-half-line.md)
 and hence are [locally compact](locally-half-line-implies-locally-compact.md).
 Intersecting compact neighbourhoods with a closed subspace preserves
@@ -37,3 +39,6 @@ countable compactness also passes to the subspace. Hereditary
 separability passes to all subspaces and
 [implies countable spread](hereditarily-separable-implies-countable-spread.md).
 $\blacksquare$
+
+If $X$ is nonempty, the surrounding space constructed here is not Hausdorff,
+by the [same construction](locally-countable-closed-copy-real-charts.md).
