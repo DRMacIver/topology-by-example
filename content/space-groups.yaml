@@ -55,6 +55,9 @@
 - id: pointwise-function-spaces
   name: Pointwise function spaces
   spaces: [cp-rationals, cp-unit-interval, cp-sorgenfrey-line, cp-mad-psi-space, cp-omega-one, cp-omega-one-plus-one, cp-cp-omega-one-plus-one]
+- id: rudin-manifolds
+  name: Rudin's manifolds
+  spaces: [rudin-manifold, translation-rudin-manifold]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, deleted-ordinal-square, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
@@ -66,7 +69,7 @@
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
   spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,
-           modified-telophase, omega-one-plus-one-doubled-endpoint]
+           modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner]
 - id: real-line-refinements
   name: Refinements of the real line
   spaces: [alternating-line, sorgenfrey-line, sorgenfrey-plane, k-topology, k-interval, rational-sequence-topology, michael-line,
@@ -101,7 +104,7 @@
 - id: compactifications
   name: Compactifications
   spaces: [opc-rationals, opc-rationals-square, compactification-discrete-supercontinuum, rational-sequence-compactification,
-           one-point-todorcevic-strong-s, ostaszewski-compactification]
+           one-point-todorcevic-strong-s, ostaszewski-compactification, opc-sigma-product-real-lines]
 - id: compact-squares
   name: Concentric circles and the Alexandroff square
   spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
@@ -151,9 +154,9 @@
            reals-continuum-power, stone-cech-omega-one, measure-algebra-stone-space,
            measure-algebra-two-to-c, connected-eberlein-comb, first-countable-corson-non-eberlein,
            kunen-ch-corson-compactum, kunen-ch-corson-cube, kunen-ch-corson-diag-quot-prod-seq,
-           filippov-disk, filippov-sphere, gruenhage-nyikos-non-zd, gruenhage-nyikos-zd, helly-mod-double-arrow,
+           filippov-disk, filippov-sphere, luzin-resolution, gruenhage-nyikos-non-zd, gruenhage-nyikos-zd, helly-mod-double-arrow,
            compact-suslin-interval, suslin-double-arrow, suslin-parovicenko-interval,
-           suslin-parovicenko-zero-dim, mrowka-qset-compact, cone-mrowka-qset, cone-kunen-line,
+           suslin-parovicenko-zero-dim, mrowka-qset-compact, cone-mrowka-qset, cone-kunen-line, ostaszewski-fan,
            nsv-gamma-n-compact, nsv-gamma-n-compact-sigma-centred, nyikos-bella-ch-radial,
            nyikos-bella-ch-radial-connected, ch-compact-s-space, ch-sequential-scattered-s,
            luzin-compact-s-space, luzin-comb-compact, connected-ostaszewski-compactum,
@@ -181,7 +184,7 @@
            chen-dcpo, diagonal-sequence-line-times-chen, gap-grid, gap-grid-times-l1, nat-top-scott, omega-one-succ-scott,
            finite-support-scott, support-scott, sierpinski-levels, power-nat-scott, sierpinski-continuum-power, real-scott, unit-interval-scott, two-chains-top-scott, two-chain-scott-circles, descending-circles, point-star-real-projective-plane, five-sheet-presentation, star-five-sheet-presentation, cocountable-copies-five-sheet-presentation, projective-plane-star-plus-figure-eight, cocountable-copies-circle, cocountable-copies-real-projective-plane,
            two-omega-one-top-scott, omega-one-top-noetherian, nat-upper-alexandrov, binary-prefix, ultrafilter-faces, nat-upper-closed-extension,
-           nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, non-coherent-alexandrov, rooted-fork, descending-comb,
+           nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, alexandrov-lex-sum, non-coherent-alexandrov, countable-upper-faces, rooted-fork, descending-comb,
            almost-disjoint-noetherian-nat, branch-mad, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
            khalimsky-sequence-interval, rationals-sierpinski-wedge, real-line-sierpinski-wedge, sierpinski-circle, mixed-ray, cantor-two-origins,
            circle-doubled-sequence, open-extension-cofinite-naturals, cofinite-point-open-extension-cofinite-naturals, pseudocircle-cofinite-extension, cofinite-suspension, double-cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
