@@ -59,4 +59,5 @@ The space is [locally metrizable](locally-metrizable.md) and
 The marks form a single
 [dense row](../../theorems/line-bridges-constant.md), which
 makes the space [strongly connected](strongly-connected.md)
-and [rigid](rigid.md).
+and [rigid](rigid.md). Any two distinct points are nevertheless joined by an
+[embedded arc](arc-connected.md).

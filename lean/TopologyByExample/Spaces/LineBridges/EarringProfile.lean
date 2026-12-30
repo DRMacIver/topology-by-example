@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.LineBridges.Earring
+public import TopologyByExample.Spaces.LineBridges.EarringArcs
 public import TopologyByExample.Theorems.LineBridges.Compact
 public import TopologyByExample.Theorems.LineBridges.Local
 public import TopologyByExample.Theorems.LineBridges.Tail

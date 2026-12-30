@@ -35,10 +35,15 @@ theorem distinct {m n : ℕ} (h : link m = link n) : m = n :=
 
 /-- A path from a bridge to the common point in the indicated circle. -/
 structure Branch (n i : ℕ) (A : Set Space) : Prop where
+  /-- The set contains a path from the bridge to the common point. -/
   joins : JoinedIn A (link n) hub
+  /-- No other bridge lies in the set. -/
   only : ∀ k, link k ∈ A → k = n
+  /-- The other points of the set lie on the chosen circle. -/
   where_old : ∀ m t, old m t ∈ A → m = i
+  /-- The first mark of the bridge is omitted. -/
   first : marked n ∉ A
+  /-- The second mark of the bridge is omitted. -/
   last : marked (n + 1) ∉ A
 
 private theorem branch_of_set (n i : ℕ) (V : Set ℝ)

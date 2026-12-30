@@ -28,10 +28,15 @@ namespace BridgedEarring
 /-- A path to the common point passing no bridge and respecting the
 one-sided restrictions at both marks of the nth bridge. -/
 structure Remote (n : ℕ) (x : Space) (i : ℕ) (A : Set Space) : Prop where
+  /-- The set contains a path from the point to the common point. -/
   joins : JoinedIn A x hub
+  /-- No bridge lies in the set. -/
   only : ∀ k, link k ∉ A
+  /-- Points other than the common point lie on one circle. -/
   where_old : ∀ m t, old m t ∈ A → m = i
+  /-- If the first mark is present, the side approaching the bridge is absent. -/
   first : marked n ∈ A → ∀ t < 0, old (circle n) ((visit n).2 + t) ∉ A
+  /-- If the second mark is present, the side approaching the bridge is absent. -/
   last : marked (n + 1) ∈ A →
     ∀ t > 0, old (circle (n + 1)) ((visit (n + 1)).2 + t) ∉ A
 

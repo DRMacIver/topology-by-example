@@ -30,6 +30,7 @@ def hub : Space := row.base (HomeoGroups.earringHomeomorph OnePoint.infty)
 /-- Ordinary real coordinates in the punctured circles. -/
 def old (m : ℕ) (t : ℝ) : Space := row.base (coord (m, t))
 
+/-- The nth bridge. -/
 def link (n : ℕ) : Space := row.joint ((), n)
 
 theorem old_cases (y : HawaiianEarring) :
