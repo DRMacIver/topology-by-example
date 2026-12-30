@@ -25,6 +25,7 @@ namespace TopologyByExample.ChartOrdinal
 
 open GoodManifold OrdinalCombinatorics Order
 
+/-- The order topology on the countable ordinals. -/
 local instance : TopologicalSpace Index := Preorder.topology Index
 
 local instance : OrderTopology Index := ⟨rfl⟩
