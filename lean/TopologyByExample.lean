@@ -4973,6 +4973,12 @@ public import TopologyByExample.Spaces.UltrafilterRows.Profile
 public import TopologyByExample.Spaces.UltrafilterRows.Ranks
 public import TopologyByExample.Spaces.UltrafilterRows.Selection
 public import TopologyByExample.Spaces.CantorSetPerfect
+public import TopologyByExample.Spaces.ColourGraph.Base
+public import TopologyByExample.Spaces.ColourGraph.Example
+public import TopologyByExample.Spaces.ColourGraph.Isolated
+public import TopologyByExample.Spaces.ColourGraph.Probe
+public import TopologyByExample.Spaces.ColourGraph.Seed
+public import TopologyByExample.Spaces.ColourGraph.Values
 public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
