@@ -21,7 +21,7 @@ repetition and put
 $$
 q_{3n}=n,\qquad q_{3n+1}=-n-1,\qquad q_{3n+2}=r_n.
 $$
-Distinct offsets have irrational difference, so all marks are distinct.
+Distinct elements of $S$ have irrational difference, so all marks are distinct.
 
 Keep the ordinary real line open. Add one point $b_{sn}$ for each
 row and each $n\in\mathbb N$. Its basic neighbourhoods are
@@ -34,8 +34,9 @@ $$
 ## Description
 
 This is a [strongly connected](strongly-connected.md) space with
-[real charts](locally-one-euclidean.md). The homeomorphisms are
-controlled by translations of the set of offsets. Since $S$ has a
+[real charts](locally-one-euclidean.md). Every homeomorphism is a
+[translation by some $t$ with $t+S=S$](../../theorems/translated-line-bridge-periods.md).
+Since $S$ has a
 least element, the space is [rigid](rigid.md). Yet shifting every
 row forward by one gives a
 [continuous map without a fixed point](fixed-point-property.md).

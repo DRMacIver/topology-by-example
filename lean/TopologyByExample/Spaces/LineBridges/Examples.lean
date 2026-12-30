@@ -34,9 +34,13 @@ def natural : Pattern ℕ := Pattern.scaled (Nat.cast_injective (R := ℚ))
 /-- All rational multiples of the basic displacement. -/
 def periodic : Pattern ℚ := Pattern.scaled injective_id
 
+/-- The line with rows of bridges at the nonnegative integer multiples of √2. -/
 abbrev RigidLine := natural.Space
+
+/-- The line with rows of bridges at all rational multiples of √2. -/
 abbrev PeriodicLine := periodic.Space
 
+/-- The line embeds in the space, so there are at least two points. -/
 instance nontrivial {I : Type} (P : Pattern I) : Nontrivial P.Space :=
   P.rows.base_injective.nontrivial
 

@@ -69,7 +69,8 @@
 - id: doubled-points
   name: Doubled points and non-Hausdorff manifolds
   spaces: [lines-with-origins, many-lines, circle-two-origins, everywhere-doubled-line, double-origin-plane, telophase,
-           modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner]
+           modified-telophase, omega-one-plus-one-doubled-endpoint, split-ordinal-corner,
+           rigid-bridged-line, periodic-bridged-line]
 - id: real-line-refinements
   name: Refinements of the real line
   spaces: [alternating-line, sorgenfrey-line, sorgenfrey-plane, k-topology, k-interval, rational-sequence-topology, michael-line,

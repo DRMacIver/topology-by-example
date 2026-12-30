@@ -56,7 +56,9 @@ theorem amounts : range periodic.amount = range periodic.offset := by
 theorem group :
     ∃ e : ℚ ≃ (PeriodicLine ≃ₜ PeriodicLine),
       (∀ q, periodic.amount (e q) = √2 * (q : ℝ)) ∧
-      ∀ q r, e (q + r) = (e q).trans (e r) := by
+      (∀ q r, e (q + r) = (e q).trans (e r)) ∧
+      (∀ q x, e q (periodic.rows.base x) = periodic.rows.base (√2 * (q : ℝ) + x)) ∧
+      ∀ q s n, e q (periodic.rows.joint (s, n)) = periodic.rows.joint (q + s, n) := by
   choose f hf using fun q ↦ periodic.realizes (rational_period q)
   have hi : Injective f := fun q r h ↦ periodic.injective
     ((hf q).symm.trans ((congrArg periodic.amount h).trans (hf r)))
@@ -64,10 +66,16 @@ theorem group :
     intro e
     obtain ⟨q, hq⟩ := amounts.subset (mem_range_self (f := periodic.amount) e)
     exact ⟨q, periodic.amount_injective ((hf q).trans hq)⟩
-  refine ⟨Equiv.ofBijective _ ⟨hi, hs⟩, hf, fun q r ↦ ?_⟩
-  change f (q + r) = (f q).trans (f r)
-  apply periodic.amount_injective
-  rw [periodic.compose, hf, hf, hf, offset_add, add_comm]
+  refine ⟨Equiv.ofBijective _ ⟨hi, hs⟩, hf, fun q r ↦ ?_, fun q x ↦ ?_, fun q s n ↦ ?_⟩
+  · change f (q + r) = (f q).trans (f r)
+    apply periodic.amount_injective
+    rw [periodic.compose, hf, hf, hf, offset_add, add_comm]
+  · exact (periodic.acts (f q) x).trans
+      (congrArg (fun t ↦ periodic.rows.base (t + x)) (hf q))
+  obtain ⟨j, hj, he⟩ := periodic.offset_image (f q) s
+  have h : j = q + s := periodic.injective (by rw [hj, hf, offset_add])
+  change f q (periodic.rows.joint (s, n)) = _
+  rw [he n, h]
 
 /-- All old points have dense orbits despite discreteness of the group. -/
 theorem dense_orbit (x : ℝ) :

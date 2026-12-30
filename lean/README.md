@@ -1265,6 +1265,14 @@ in the real line as rows. `Move` extends translations to open embeddings, and
 offsets. `Actions` treats rigidity, fixed points and subgroups of offsets, and
 `Order` shows that the group has no torsion.
 
+`Spaces/LineBridges` gives two examples whose rows are translates of the
+rationals. `Jumps` and `Enumeration` enumerate the rationals with large downward
+jumps, and `Offsets` takes rational multiples of √2 as offsets. `Examples`
+defines a rigid line with a fixed-point-free open self-embedding and a periodic
+line. `Rational` identifies the homeomorphism group of the periodic line with the
+additive rationals and finds dense orbits, and `Profile` treats the compact-open
+topology, torsion and fixed points.
+
 ### Mapping tori with cofinite height
 
 `Theorems/CofiniteTorus` replaces the interval in a mapping torus by an

@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LineBridges.Example.PeriodicLine
-  module: TopologyByExample.Spaces.LineBridges.Examples
+  module: TopologyByExample.Spaces.LineBridges.Profile
 forms:
   subject: the periodic bridged line
 ---
@@ -21,7 +21,7 @@ repetition and put
 $$
 q_{3n}=n,\qquad q_{3n+1}=-n-1,\qquad q_{3n+2}=r_n.
 $$
-Distinct offsets have irrational difference, so all marks are distinct.
+Distinct elements of $S$ have irrational difference, so all marks are distinct.
 
 Keep the ordinary real line open. Add one point $b_{sn}$ for each
 row and each $n\in\mathbb N$. Its basic neighbourhoods are

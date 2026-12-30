@@ -1,5 +1,5 @@
 ---
-name: The additive group of rational translations
+name: The homeomorphism group is the additive group of the rationals
 status: lean
 lean: TopologyByExample.LineBridges.Example.group
 ---

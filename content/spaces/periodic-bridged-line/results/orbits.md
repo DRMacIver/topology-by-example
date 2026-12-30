@@ -1,5 +1,5 @@
 ---
-name: Dense orbits on the real line
+name: Every point of the real line has a dense orbit
 status: lean
 lean: TopologyByExample.LineBridges.Example.dense_orbit
 ---
