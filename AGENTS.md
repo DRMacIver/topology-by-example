@@ -212,6 +212,10 @@ references/, work/         gitignored: reference copies; scratch work and agents
 
 The everyday ones; the full list is in [`docs/agents/commands.md`](docs/agents/commands.md).
 
+**Before counting profiles, estimating the effect of a property or theorem, or investigating a gap,
+read [Model counting and resolving gaps](notes/model-counting.md).** Use `topology_by_example.rows`
+for study statuses and the bounds counter for global projections. A SAT model alone supplies no space.
+
 ```sh
 uv sync
 uv run pytest                                          # unit tests + data-integrity tests, in parallel (-n 0: serial, or one test)
@@ -338,6 +342,7 @@ Read the ones your task touches.
 | File | Read it when |
 |---|---|
 | [`notes/ROADMAP.md`](notes/ROADMAP.md) | always, after this file: current state, the next batch, follow-ups, later plans, the owner's open decisions |
+| [`notes/model-counting.md`](notes/model-counting.md) | choosing a counting method, upper and lower bounds, property queries, gap resolution, conditional evidence and scoring |
 | [`docs/agents/design.md`](docs/agents/design.md) | before proposing a change of direction or design: the owner's decisions and conventions |
 | [`docs/agents/state.md`](docs/agents/state.md) | to know what each study, phase and batch built (counts, spaces, Lean files) |
 | [`docs/agents/working-method.md`](docs/agents/working-method.md) | before running or joining a batch of work: pipeline, worker conditions, lessons |
