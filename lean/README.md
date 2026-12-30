@@ -5259,6 +5259,12 @@ cardinality continuum fails both realcompactness and Dieudonné completeness.
 `Theorems/AlphaFrechet` reduces every universal implication in the five-level
 α hierarchy to countable Hausdorff Fréchet–Urysohn spaces.
 
+`Spaces/AlphaRothberger` constructs countable Hausdorff Fréchet–Urysohn
+k-Rothberger spaces separating consecutive α-properties. The α₁.₅ example
+uses diamond and the other three use CH. The construction preserves
+single choices from compact covers while building a family of generators
+for the convergent sets.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

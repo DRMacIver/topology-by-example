@@ -110,7 +110,7 @@
   spaces: [concentric-circles, alexandroff-square, alexandroff-duplicate-cantor]
 - id: fans
   name: Fans and sequential spaces
-  spaces: [alpha-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
+  spaces: [alpha-matrices, k-rothberger-matrices, dyadic-trees, metric-fan, symmetric-rows, symmetric-fan, branch-pair, sequential-fan, thick-sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort, franklin-compact,
            club-fan, tail-fan]
 - id: oscillating-rows
   name: Oscillating pairs of rows
