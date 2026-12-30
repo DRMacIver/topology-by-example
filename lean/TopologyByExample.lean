@@ -4367,6 +4367,17 @@ public import TopologyByExample.Spaces.RudinManifoldValues
 public import TopologyByExample.Spaces.RudinDiagonal.Original
 public import TopologyByExample.Spaces.RudinDiagonal.LinearLimits
 public import TopologyByExample.Spaces.RudinDiagonal.Piecewise
+public import TopologyByExample.Spaces.RudinDiagonal.Atlas
+public import TopologyByExample.Spaces.RudinDiagonal.Charts
+public import TopologyByExample.Spaces.RudinDiagonal.Comparison
+public import TopologyByExample.Spaces.RudinDiagonal.Diagonal
+public import TopologyByExample.Spaces.RudinDiagonal.Example
+public import TopologyByExample.Spaces.RudinDiagonal.Geometry
+public import TopologyByExample.Spaces.RudinDiagonal.Normal
+public import TopologyByExample.Spaces.RudinDiagonal.Paracompact
+public import TopologyByExample.Spaces.RudinDiagonal.Profile
+public import TopologyByExample.Spaces.RudinDiagonal.Spread
+public import TopologyByExample.Spaces.RudinDiagonal.Translations
 public import TopologyByExample.Spaces.ScatteredRankCountableSets
 public import TopologyByExample.Spaces.ScatteredRankValues
 public import TopologyByExample.Spaces.ScottChainAlmostP
