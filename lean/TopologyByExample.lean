@@ -5376,6 +5376,9 @@ public import TopologyByExample.Spaces.GoodManifoldPart02
 public import TopologyByExample.Spaces.GoodManifoldPart03
 public import TopologyByExample.Spaces.GoodManifoldPart04
 public import TopologyByExample.Spaces.GoodManifoldPart05
+public import TopologyByExample.Spaces.ChartShrinking.Example
+public import TopologyByExample.Spaces.ChartShrinking.Levels
+public import TopologyByExample.Spaces.ChartShrinking.Surface
 public import TopologyByExample.Spaces.GraphUltrafilters
 public import TopologyByExample.Spaces.GridAttachment
 public import TopologyByExample.Spaces.Gustin
