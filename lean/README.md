@@ -1246,6 +1246,22 @@ extent and shrinking from closures under a coordinate map.
 `Spaces/UltrafilterRows` assigns simultaneous limits on the Cantor set and
 gives a separable locally countable space that is shrinking exactly under CH.
 
+### Accumulation at every label and ultrafilter topologies
+
+`Theorems/SpreadClosure` collects tools for labellings under which every
+infinite set accumulates at each label. `Selection` labels compact extremally
+disconnected spaces of size two to the continuum with as many labels as points,
+and `Small` passes to small subspaces, which are anticompact. `Tails`,
+`Pullback` and `Seed` find disjoint countably closed sets with a common adherent
+point in every Hausdorff space containing βℕ and keep them in subspaces of size
+continuum. `Base` combines these in a dense subspace of the absolute of the
+Cantor space. `Ultra` and `Support` treat the topology given by one ultrafilter
+at each point, the case of constant rows in `Theorems/UltrafilterRows`.
+`Unbounded` excludes finite covering dimension by families of closed sets,
+`LocalWeight` bounds the weight of locally countable spaces, and
+`IsolatedActions` bounds the π-weight of R₀ spaces with countably many
+homeomorphisms and dense isolated points.
+
 ### Graphs with dense colours over P-spaces
 
 `Theorems/ColourGraph` modifies Boolean tests along a well order so that

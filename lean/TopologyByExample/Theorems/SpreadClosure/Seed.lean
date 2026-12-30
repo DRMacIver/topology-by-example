@@ -55,11 +55,15 @@ theorem rows_of_beta [T2Space X] [h : ContainsBetaNat X] : HasRows X := by
   exact (closure_minimal ht (isClosed_closure.isCompact.image he.continuous).isClosed).trans
     (image_mono (hc i _ hm (hn.preimage he.injective)))
 
-/-- If the original space has weight at most continuum, continuum
-many prescribed points suffice to retain the obstruction. -/
-theorem seed (hw : WeightAtMostContinuum X) (h : HasRows X) :
-    ∃ A : Set X, #A ≤ 𝔠 ∧ ∀ Y : Set X, A ⊆ Y → HasRows Y := by
-  obtain ⟨H,hd,hc,x,hx⟩ := h
+/-- In a space of weight at most continuum, continuum many points suffice to keep
+a common adherent point of countably closed sets in every larger subspace. -/
+theorem seed_traces (hw : WeightAtMostContinuum X) {H : ℕ → Set X}
+    (hc : ∀ i, ∀ S ⊆ H i, S.Countable → closure S ⊆ H i) {x : X}
+    (hx : ∀ i, x ∈ closure (H i)) :
+    ∃ A : Set X, #A ≤ 𝔠 ∧ ∀ Y : Set X, A ⊆ Y →
+      (∀ i, ∀ S ⊆ (Subtype.val ⁻¹' H i : Set Y), S.Countable →
+        closure S ⊆ (Subtype.val ⁻¹' H i : Set Y)) ∧
+      ∃ h : x ∈ Y, ∀ i, (⟨x,h⟩ : Y) ∈ closure (Subtype.val ⁻¹' H i : Set Y) := by
   have aux (i : ℕ) : ∃ D ⊆ H i, #D ≤ 𝔠 ∧ x ∈ closure D := by
     have hl := (density_le_weight (H i)).trans
       ((weight_subtype_le (H i)).trans (weight_le_continuum_iff.mpr hw))
@@ -69,17 +73,25 @@ theorem seed (hw : WeightAtMostContinuum X) (h : HasRows X) :
     exact closure_subtype.mp (hD ⟨y,hy⟩)
   choose D hs hm hy using aux
   let A := insert x (⋃ i, D i)
-  refine ⟨A,?_,fun Y hY ↦ ?_⟩
+  refine ⟨A,?_,fun Y hY ↦ ⟨?_,hY (mem_insert _ _),fun i ↦ ?_⟩⟩
   · have hu : #(⋃ i, D i) ≤ 𝔠 :=
       (mk_iUnion_le D).trans ((mul_le_mul' (mk_nat.trans_le aleph0_le_continuum)
         (ciSup_le' hm)).trans_eq (mul_eq_self aleph0_le_continuum))
     exact mk_insert_le.trans (add_le_of_le aleph0_le_continuum hu
       (one_le_aleph0.trans aleph0_le_continuum))
-  refine ⟨fun i ↦ Subtype.val ⁻¹' H i,fun _ _ h ↦ (hd h).preimage _,?_,
-    ⟨x,hY (mem_insert _ _)⟩,fun i ↦ ?_⟩
   · intro i S hS hn y h
     exact hc i _ (image_subset_iff.mpr hS) (hn.image _) (closure_subtype.mp h)
   refine closure_subtype.mpr (closure_mono (fun z hz ↦ ?_) (hy i))
   exact ⟨⟨z,hY (Or.inr (mem_iUnion.mpr ⟨i,hz⟩))⟩,hs i hz,rfl⟩
+
+/-- If the original space has weight at most continuum, continuum
+many prescribed points suffice to retain the obstruction. -/
+theorem seed (hw : WeightAtMostContinuum X) (h : HasRows X) :
+    ∃ A : Set X, #A ≤ 𝔠 ∧ ∀ Y : Set X, A ⊆ Y → HasRows Y := by
+  obtain ⟨H,hd,hc,x,hx⟩ := h
+  obtain ⟨A,ha,hA⟩ := seed_traces hw hc hx
+  refine ⟨A,ha,fun Y hY ↦ ?_⟩
+  obtain ⟨ht,hm,he⟩ := hA Y hY
+  exact ⟨fun i ↦ Subtype.val ⁻¹' H i,fun _ _ h ↦ (hd h).preimage _,ht,⟨x,hm⟩,he⟩
 
 end TopologyByExample.SpreadClosure

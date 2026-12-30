@@ -1,5 +1,5 @@
 ---
-name: Dense subspaces with continuum many accumulation labels
+name: 'Dense subspaces of size $\mathfrak c$ in which infinite sets accumulate at each of $\mathfrak c$ labels'
 kind: general
 concerns: {properties: [compact, t2, extremally-disconnected, countable-pi-weight, weight-at-most-c, cardinality-c]}
 status: lean
@@ -7,21 +7,23 @@ lean: TopologyByExample.SpreadClosure.dense_marked
 ---
 ## Statement
 
-Let $K$ be a nonempty compact Hausdorff extremally disconnected
+Let $K$ be a nonempty [compact](../properties/compact.md) [Hausdorff](../properties/t2.md)
+[extremally disconnected](../properties/extremally-disconnected.md)
 space without isolated points, of [countable $\pi$-weight](../properties/countable-pi-weight.md)
-and [weight at most $\mathfrak c$](../properties/weight-at-most-c.md).
-There is a dense subspace $Y$ of size $\mathfrak c$ with a labelling
-by any prescribed set of size $\mathfrak c$ such that every infinite
-subset of $Y$ accumulates in every layer. One may at the same time
-require a sequence of disjoint countably closed subsets of $Y$ whose
-closures have a common point.
+and [weight at most $\mathfrak c$](../properties/weight-at-most-c.md),
+and let $P$ be a set of size $\mathfrak c$. There are a dense subspace $Y$
+of $K$ of size $\mathfrak c$ and a function $\ell:Y\to P$ such that every
+infinite subset of $Y$ has, for each $p\in P$, an accumulation point
+$y\in Y$ with $\ell(y)=p$. Moreover $Y$ contains a sequence of pairwise
+disjoint sets whose closures in $Y$ have a common point, each of which
+contains the closure in $Y$ of each of its countable subsets.
 
 ## Proof
 
 The cardinality of $K$ is at most $2^{\mathfrak c}$ since a point
 is determined by the basic neighbourhoods containing it. The
 [accumulation point bound](spread-functions-dense-subspaces.md)
-gives the reverse inequality. Use a
+gives the reverse inequality, as $K$ is infinite. Use a
 [spread function with the required labels](spread-functions-full-labels.md)
 on $K$.
 

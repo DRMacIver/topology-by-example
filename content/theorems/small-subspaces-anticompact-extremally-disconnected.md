@@ -1,5 +1,5 @@
 ---
-name: Small subspaces of extremally disconnected compacta are anticompact
+name: 'Subspaces of cardinality at most $\mathfrak c$ of extremally disconnected compact Hausdorff spaces are anticompact'
 kind: general
 concerns: {properties: [anticompact, compact, t2, extremally-disconnected]}
 status: lean
@@ -7,9 +7,9 @@ lean: TopologyByExample.SpreadClosure.small_anticompact
 ---
 ## Statement
 
-Every subspace of cardinality at most $\mathfrak c$ of a compact
-Hausdorff extremally disconnected space is
-[anticompact](../properties/anticompact.md).
+Every subspace of cardinality at most $\mathfrak c$ of a [compact](../properties/compact.md)
+[Hausdorff](../properties/t2.md) [extremally disconnected](../properties/extremally-disconnected.md)
+space is [anticompact](../properties/anticompact.md).
 
 ## Proof
 

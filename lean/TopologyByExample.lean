@@ -9642,6 +9642,17 @@ public import TopologyByExample.Theorems.SpecialAronszajnCountablyParacompact
 public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SplitHomeomorphisms
+public import TopologyByExample.Theorems.SpreadClosure.Base
+public import TopologyByExample.Theorems.SpreadClosure.IsolatedActions
+public import TopologyByExample.Theorems.SpreadClosure.LocalWeight
+public import TopologyByExample.Theorems.SpreadClosure.Pullback
+public import TopologyByExample.Theorems.SpreadClosure.Seed
+public import TopologyByExample.Theorems.SpreadClosure.Selection
+public import TopologyByExample.Theorems.SpreadClosure.Small
+public import TopologyByExample.Theorems.SpreadClosure.Support
+public import TopologyByExample.Theorems.SpreadClosure.Tails
+public import TopologyByExample.Theorems.SpreadClosure.Ultra
+public import TopologyByExample.Theorems.SpreadClosure.Unbounded
 public import TopologyByExample.Theorems.SpreadDensity
 public import TopologyByExample.Theorems.SpreadDimension
 public import TopologyByExample.Theorems.SpreadPiecesPFA

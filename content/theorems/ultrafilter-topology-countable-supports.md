@@ -1,5 +1,5 @@
 ---
-name: Countable supports for an ultrafilter topology
+name: Topologies prescribed by ultrafilters with countable members are locally countable
 kind: general
 concerns: {properties: [locally-countable]}
 status: lean
@@ -7,7 +7,8 @@ lean: TopologyByExample.SpreadClosure.Ultra.locallyCountable
 ---
 ## Statement
 
-Assign an ultrafilter $\mathcal U_x$ to each point of $X$, declaring
+Assign an [ultrafilter](../glossary/filter-and-ultrafilter.md)
+$\mathcal U_x$ on $X$ to each point $x$ of $X$, declaring
 $V$ open if $V\in\mathcal U_x$ for every $x\in V$. If every
 $\mathcal U_x$ has a countable member, the resulting space is
 [locally countable](../properties/locally-countable.md).

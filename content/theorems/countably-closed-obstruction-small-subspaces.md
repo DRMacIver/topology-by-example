@@ -1,24 +1,26 @@
 ---
-name: Preserving a common adherent point in small subspaces
+name: 'A common adherent point of countably closed sets survives in subspaces containing $\mathfrak c$ suitable points'
 kind: general
-concerns: {properties: [weight-at-most-c, cardinality-c, countable-tightness]}
+concerns: {properties: [weight-at-most-c]}
 status: lean
-lean: TopologyByExample.SpreadClosure.seed
+lean: TopologyByExample.SpreadClosure.seed_traces
 ---
 ## Statement
 
-Suppose $X$ has [weight at most $\mathfrak c$](../properties/weight-at-most-c.md)
-and contains pairwise disjoint countably closed sets $H_n$
-whose closures all contain $x$. There is $A\subseteq X$ of size
-at most $\mathfrak c$ such that every intermediate subspace
-$A\subseteq Y\subseteq X$ retains the obstruction. The traces
-$H_n\cap Y$ are countably closed in $Y$ and all have $x$ in their
-closures there.
+Call a set countably closed if it contains the closure of each of its
+countable subsets. Suppose $X$ has
+[weight at most $\mathfrak c$](../properties/weight-at-most-c.md) and
+$(H_n)_{n\in\mathbb N}$ are countably closed subsets of $X$ whose closures
+all contain $x$. There is $A\subseteq X$ of size at most $\mathfrak c$
+such that for every $Y$ with $A\subseteq Y\subseteq X$ the point $x$
+belongs to $Y$, each trace $H_n\cap Y$ is countably closed in the
+subspace $Y$, and $x$ is in the closure of each trace in $Y$.
 
 ## Proof
 
 Each $H_n$ has weight at most $\mathfrak c$. Take one point from
 each nonempty member of a base of that size in $H_n$. Let $A$
 contain just the selected points for all $n$, together with $x$.
-The selected points in each $H_n$ still have $x$ in their closure
-in $Y$, and countable closedness passes to the traces. $\blacksquare$
+The points selected in $H_n$ are dense in $H_n$, so $x$ is in their
+closure, also in $Y$. If $S\subseteq H_n\cap Y$ is countable, then its
+closure in $Y$ is $\overline S\cap Y\subseteq H_n\cap Y$. $\blacksquare$

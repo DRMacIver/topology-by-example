@@ -1,13 +1,13 @@
 ---
-name: Disjoint countably closed sets with a common adherent point
+name: 'Hausdorff spaces containing $\beta\mathbb N$ have disjoint countably closed sets with a common adherent point'
 kind: general
-concerns: {properties: [contains-beta-nat, t2, countable-tightness]}
+concerns: {properties: [contains-beta-nat, t2]}
 status: lean
 lean: TopologyByExample.SpreadClosure.rows_of_beta
 ---
 ## Statement
 
-Every Hausdorff space containing a
+Every [Hausdorff](../properties/t2.md) space containing a
 [copy of $\beta\mathbb N$](../properties/contains-beta-nat.md)
 has a sequence of pairwise disjoint countably closed sets whose
 closures have a point in common. Here a set is countably closed

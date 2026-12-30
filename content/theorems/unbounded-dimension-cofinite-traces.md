@@ -1,7 +1,7 @@
 ---
-name: Cofinite traces force infinite covering dimension
+name: Closed sets with cofinite traces of neighbourhoods force infinite covering dimension
 kind: general
-concerns: {properties: [finite-dimensional, normal]}
+concerns: {properties: [finite-dimensional]}
 status: lean
 lean: TopologyByExample.SpreadClosure.unbounded_of_cofinite
 ---

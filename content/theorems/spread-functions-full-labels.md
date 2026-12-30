@@ -1,5 +1,5 @@
 ---
-name: Spread functions with as many labels as points
+name: 'Compact extremally disconnected spaces of size $2^{\mathfrak c}$ have labellings for which infinite sets accumulate at every label'
 kind: general
 concerns: {properties: [extremally-disconnected, compact, t2]}
 status: lean
@@ -11,9 +11,9 @@ Let $K$ be an infinite [compact](../properties/compact.md)
 [Hausdorff](../properties/t2.md)
 [extremally disconnected](../properties/extremally-disconnected.md)
 space of cardinality $2^{\mathfrak c}$. For every nonempty $P$ of
-cardinality at most $2^{\mathfrak c}$ there is a labelling
-$\ell:K\to P$ such that every infinite subset has an accumulation
-point of each label.
+cardinality at most $2^{\mathfrak c}$ there is a function
+$\ell:K\to P$ such that every infinite subset of $K$ has, for each
+$p\in P$, an accumulation point $x$ with $\ell(x)=p$.
 
 ## Proof
 

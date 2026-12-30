@@ -1,7 +1,7 @@
 ---
-name: Countably many symmetries and dense isolated points give a countable π-base in R₀ spaces
+name: R₀ spaces with dense isolated points and a countable homeomorphism group have countable π-weight
 kind: implication
-hypotheses: [r0, dense-isolated-points, countable-homeomorphism-group]
+hypotheses: [r0, countable-homeomorphism-group, dense-isolated-points]
 conclusion: countable-pi-weight
 status: lean
 lean: TopologyByExample.SpreadClosure.piWeight_of_countable_homeo
@@ -17,7 +17,8 @@ has [countable $\pi$-weight](../properties/countable-pi-weight.md).
 
 Each isolated singleton is closed. Indeed, if $y$ belongs to the
 closure of $\{x\}$ then $x$ belongs to the closure of $\{y\}$, so
-openness of $\{x\}$ forces $x=y$. Thus any two isolated points may
-be interchanged by a homeomorphism fixing every other point. All
-isolated points lie in a single countable orbit if there are any.
-Their open singletons therefore form a countable $\pi$-base. $\blacksquare$
+openness of $\{x\}$ forces $x=y$. Thus the singletons of isolated points are open and closed, and any two
+isolated points may be interchanged by a homeomorphism fixing every
+other point. If there are isolated points, they all lie in the orbit
+of one of them, which is countable. As every nonempty open set contains
+an isolated point, the open singletons form a countable $\pi$-base. $\blacksquare$
