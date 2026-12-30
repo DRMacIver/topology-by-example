@@ -5411,6 +5411,10 @@ public import TopologyByExample.Spaces.GoodManifoldPart04
 public import TopologyByExample.Spaces.GoodManifoldPart05
 public import TopologyByExample.Spaces.ChartShrinking.Example
 public import TopologyByExample.Spaces.ChartShrinking.Levels
+public import TopologyByExample.Spaces.ChartOrdinal.Applications
+public import TopologyByExample.Spaces.ChartOrdinal.Example
+public import TopologyByExample.Spaces.ChartOrdinal.Profile
+public import TopologyByExample.Spaces.ChartOrdinal.TailCriterion
 public import TopologyByExample.Spaces.ChartShrinking.Surface
 public import TopologyByExample.Spaces.GraphUltrafilters
 public import TopologyByExample.Spaces.GridAttachment
