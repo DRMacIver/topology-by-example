@@ -1,5 +1,5 @@
 ---
-name: Countably closed families force infinite dimension in modified layers
+name: Disjoint countably closed sets with a common adherent point make a modified layered space infinite-dimensional
 kind: general
 concerns: {properties: [finite-dimensional, countable-pi-weight, extremally-disconnected]}
 status: lean
@@ -7,13 +7,17 @@ lean: TopologyByExample.SpreadClosure.dimension_of_rows
 ---
 ## Statement
 
-Let $X$ be a regular Hausdorff extremally disconnected space without
-isolated points, of countable $\pi$-weight. Suppose $\ell:X\to P$
-is a labelling by a join semilattice such that every infinite subset
-of $X$ accumulates in every layer. Suppose further that $X$ has
-pairwise disjoint countably closed sets $H_n$ with a common adherent
-point $x$. Then the countable modification $Y$ of the
-[layered topology](../glossary/layered-topology.md) is not
+Let $X$ be a [regular](../properties/regular.md) [Hausdorff](../properties/t2.md)
+[extremally disconnected](../properties/extremally-disconnected.md)
+space without isolated points, of
+[countable $\pi$-weight](../properties/countable-pi-weight.md).
+Let $\ell:X\to P$ be a labelling by a join semilattice such that every
+infinite subset of $X$ accumulates in every layer $\ell^{-1}(p)$. Let $Y$
+be the [countable modification](countable-modification-local-pi-bases.md)
+of the [layered topology](../glossary/layered-topology.md) on $X$. Call a set
+countably closed if it contains the closure of each of its countable
+subsets. If $X$ has pairwise disjoint countably closed sets $H_n$, for
+$n\in\mathbb N$, whose closures have a common point $x$, then $Y$ is not
 [finite-dimensional](../properties/finite-dimensional.md).
 
 ## Proof

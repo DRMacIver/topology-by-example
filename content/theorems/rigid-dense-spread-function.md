@@ -1,5 +1,5 @@
 ---
-name: Rigid dense subspaces with prescribed points and accumulation labels
+name: 'Every set of at most $\mathfrak c$ points of a separable crowded extremally disconnected compact Hausdorff space of weight at most $\mathfrak c$ lies in a rigid dense subspace of size $\mathfrak c$'
 kind: general
 concerns: {properties: [separable, t2, compact, extremally-disconnected, rigid, cardinality-c, weight-at-most-c]}
 status: lean
@@ -7,13 +7,16 @@ lean: TopologyByExample.SpreadClosure.Moves.rigid_dense
 ---
 ## Statement
 
-Let $K$ be a nonempty separable compact Hausdorff extremally
-disconnected space without isolated points, of weight at most
-$\mathfrak c$. Every $A\subseteq K$ of size at most $\mathfrak c$
-is contained in a [rigid](../properties/rigid.md) dense subspace
-$Y$ of size $\mathfrak c$ admitting a labelling by the finite subsets
-of $\mathbb R$ for which each infinite subset accumulates in every
-layer.
+Let $K$ be a nonempty [separable](../properties/separable.md)
+[compact](../properties/compact.md) [Hausdorff](../properties/t2.md)
+[extremally disconnected](../properties/extremally-disconnected.md)
+space without isolated points, of
+[weight at most $\mathfrak c$](../properties/weight-at-most-c.md).
+Every $A\subseteq K$ of size at most $\mathfrak c$ is contained in a
+[rigid](../properties/rigid.md) dense subspace $Y$ of size $\mathfrak c$
+that has a function $\ell$ from $Y$ to the set of finite subsets of
+$\mathbb R$ such that every infinite subset of $Y$ has, for each finite
+$p\subseteq\mathbb R$, an accumulation point $y\in Y$ with $\ell(y)=p$.
 
 ## Proof
 

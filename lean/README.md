@@ -1272,6 +1272,15 @@ topology and proves scatteredness and local countability, and `Accumulation`
 proves countable compactness and closedness of the colour classes. `Rows` shows
 that these classes exclude normality and finite covering dimension, and
 `RankedValues` collects the remaining properties.
+`DenseExtension` extends maps and self-homeomorphisms from dense subspaces of
+extremally disconnected spaces. `Mates`, `Moves`, `Retain` and `RigidGround` use
+it to choose a rigid dense subspace of the absolute of the Cantor space in which
+infinite sets accumulate at every finite set of reals, and `FixedValues` has its
+properties. `Tags` layers that space by its labels and takes the countable
+modification. `Projection` and `Patches` find continuum many disjoint dense Gδ
+sets, `Multiplicity` excludes finite covering dimension, `Lindelof` excludes
+Lindelöf neighbourhoods, `Reflect` transfers rigidity through maps to regular
+spaces, and `CoverValues` collects the resulting properties.
 
 ### Graphs with dense colours over P-spaces
 

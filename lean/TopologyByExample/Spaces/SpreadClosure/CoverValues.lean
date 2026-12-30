@@ -27,6 +27,7 @@ open Cardinal hiding univ
 
 namespace Tagged
 
+/-- The space has a point, since the ground space is infinite. -/
 instance : Nonempty Tagged := ⟨tag fixedMark (Classical.arbitrary FixedBase)⟩
 
 /-- Under CH the space has the first uncountable cardinality. -/

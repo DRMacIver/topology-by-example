@@ -1,5 +1,5 @@
 ---
-name: Density and π-weight
+name: 'The density and the $\pi$-weight are $\mathfrak c$'
 status: lean
 lean: TopologyByExample.SpreadClosure.Tagged.density_piWeight
 order: 1

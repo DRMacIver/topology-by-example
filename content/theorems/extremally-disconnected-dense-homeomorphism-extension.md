@@ -1,5 +1,5 @@
 ---
-name: Self-homeomorphisms of dense subspaces extend in extremally disconnected compacta
+name: Self-homeomorphisms of dense subspaces of extremally disconnected compact Hausdorff spaces extend to the whole space
 kind: general
 concerns: {properties: [extremally-disconnected, compact, t2, rigid]}
 status: lean
@@ -7,7 +7,8 @@ lean: TopologyByExample.SpreadClosure.extend_homeo
 ---
 ## Statement
 
-Let $X$ be compact Hausdorff and extremally disconnected. Every
+Let $X$ be a [compact](../properties/compact.md) [Hausdorff](../properties/t2.md)
+[extremally disconnected](../properties/extremally-disconnected.md) space. Every
 self-homeomorphism of a dense subspace $S$ is the restriction of
 a self-homeomorphism of $X$.
 

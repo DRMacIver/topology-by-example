@@ -90,23 +90,31 @@ def FixedBase := ↥rigid_choice.choose
 /-- The finite label of a point in the rigid ground space. -/
 def fixedMark : FixedBase → Mark := rigid_choice.choose_spec.2.2.2.1.choose
 
+/-- The subspace topology inherited from the absolute. -/
 instance : TopologicalSpace FixedBase :=
   inferInstanceAs (TopologicalSpace ↥rigid_choice.choose)
 
+/-- The rigid ground space is Tychonoff, as a subspace of a compact Hausdorff space. -/
 instance : T35Space FixedBase := inferInstanceAs (T35Space ↥rigid_choice.choose)
 
+/-- Clopen subsets of the absolute separate the points. -/
 instance : TotallySeparatedSpace FixedBase :=
   inferInstanceAs (TotallySeparatedSpace ↥rigid_choice.choose)
 
+/-- A dense subspace of the absolute has no isolated points. -/
 instance : PerfectSpace FixedBase := perfectSpace_of_dense rigid_choice.choose_spec.1
 
+/-- Extremal disconnectedness passes to the dense subspace. -/
 instance : ExtremallyDisconnected FixedBase :=
   TopologyByExample.ExtremallyDisconnected.of_dense rigid_choice.choose_spec.1
 
+/-- A countable π-base of the absolute restricts to the dense subspace. -/
 instance : CountablePiWeight FixedBase := countablePiWeight_of_dense rigid_choice.choose_spec.1
 
+/-- The identity is the only self-homeomorphism of the ground space. -/
 instance : RigidSpace FixedBase := rigid_choice.choose_spec.2.2.1
 
+/-- Every infinite set accumulates at each finite label. -/
 instance : Spread fixedMark := rigid_choice.choose_spec.2.2.2.1.choose_spec
 
 /-- The obstruction in the rigid ground. -/
@@ -115,9 +123,11 @@ theorem fixed_rows : HasRows FixedBase := rigid_choice.choose_spec.2.2.2.2
 /-- Size of the rigid ground. -/
 theorem card_fixed : #FixedBase = 𝔠 := rigid_choice.choose_spec.2.1
 
+/-- The ground space is infinite. -/
 instance : Infinite FixedBase :=
   aleph0_le_mk_iff.mp (aleph0_le_continuum.trans_eq card_fixed.symm)
 
+/-- Compact subsets are finite, since the space has at most continuum many points. -/
 instance : AnticompactSpace FixedBase := small_anticompact rigid_choice.choose_spec.2.1.le
 
 end TopologyByExample.SpreadClosure

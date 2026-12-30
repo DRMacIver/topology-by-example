@@ -1,5 +1,5 @@
 ---
-name: Maps from modified layers into regular spaces
+name: A map from a modified layered space to a regular space is continuous exactly when it is continuous on the original space
 kind: general
 concerns: {properties: [regular, extremally-disconnected, countable-pi-weight, rigid]}
 status: lean
@@ -7,13 +7,17 @@ lean: TopologyByExample.SpreadClosure.continuous_iff
 ---
 ## Statement
 
-Let $X$ be regular Hausdorff and extremally disconnected without
-isolated points, of countable $\pi$-weight. Suppose $\ell:X\to P$
-is a labelling by a join semilattice such that each infinite subset
-accumulates in every layer. Form the countable modification $Y$ of
-the [layered topology](../glossary/layered-topology.md).
-A map into a regular space is continuous on $Y$ exactly when it is
-continuous on the original $X$.
+Let $X$ be a [regular](../properties/regular.md) [Hausdorff](../properties/t2.md)
+[extremally disconnected](../properties/extremally-disconnected.md)
+space without isolated points, of
+[countable $\pi$-weight](../properties/countable-pi-weight.md).
+Let $\ell:X\to P$ be a labelling by a join semilattice such that every
+infinite subset of $X$ accumulates in every layer $\ell^{-1}(p)$. Let $Y$
+be the [countable modification](countable-modification-local-pi-bases.md)
+of the [layered topology](../glossary/layered-topology.md) on $X$.
+
+A map from the common underlying set to a regular space is continuous on
+$Y$ if and only if it is continuous on $X$.
 
 ## Proof
 

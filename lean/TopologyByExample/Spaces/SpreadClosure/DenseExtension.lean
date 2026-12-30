@@ -26,7 +26,7 @@ open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.SpreadClosure
 
-variable {X Y : Type} [TopologicalSpace X] [ExtremallyDisconnected X]
+variable {X Y : Type*} [TopologicalSpace X] [ExtremallyDisconnected X]
   [TopologicalSpace Y] [CompactSpace Y] [T2Space Y] {S : Set X}
 
 /-- A continuous map from a dense subspace of an extremally disconnected
@@ -61,6 +61,12 @@ theorem continuous_extension (hd : Dense S) {f : S → Y} (hf : Continuous f) :
     exact disjoint_left.mp h h₁ h₂
   exact disjoint_left.mp
     (ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen hg' ha hb) hx hx'
+
+/-- Every continuous map from a dense subspace of an extremally disconnected space to a
+compact Hausdorff space is the restriction of a continuous map on the whole space. -/
+theorem exists_continuous_extension (hd : Dense S) {f : S → Y} (hf : Continuous f) :
+    ∃ g : X → Y, Continuous g ∧ ∀ x : S, g x = f x :=
+  ⟨hd.extend f,continuous_extension hd hf,hd.extend_eq hf⟩
 
 /-- Extend a self-homeomorphism of a dense subspace by extending both directions. -/
 theorem extend_homeo [CompactSpace X] [T2Space X] (hd : Dense S) (e : S ≃ₜ S) :

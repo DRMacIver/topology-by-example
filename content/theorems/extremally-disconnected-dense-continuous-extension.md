@@ -1,15 +1,16 @@
 ---
-name: Extending maps on dense subspaces of extremally disconnected spaces
+name: Continuous maps from dense subspaces of extremally disconnected spaces to compact Hausdorff spaces extend
 kind: general
 concerns: {properties: [extremally-disconnected, compact, t2]}
 status: lean
-lean: TopologyByExample.SpreadClosure.continuous_extension
+lean: TopologyByExample.SpreadClosure.exists_continuous_extension
 ---
 ## Statement
 
 Every continuous map from a dense subspace $S$ of an
 [extremally disconnected](../properties/extremally-disconnected.md)
-space $X$ to a compact Hausdorff space $K$ extends continuously to $X$.
+space $X$ to a [compact](../properties/compact.md) [Hausdorff](../properties/t2.md)
+space $K$ is the restriction of a continuous map $X\to K$.
 
 ## Proof
 

@@ -1,5 +1,5 @@
 ---
-name: Compact closure of a countably compact set in a Lindelöf subspace
+name: In a regular space a countably compact subset of a Lindelöf subspace has compact closure in that subspace
 kind: general
 concerns: {properties: [regular, countably-compact, lindelof, compact]}
 status: lean
@@ -7,8 +7,10 @@ lean: TopologyByExample.SpreadClosure.compact_trace
 ---
 ## Statement
 
-In a regular space let $D\subseteq L$, with $D$ countably compact
-and $L$ Lindelöf. Then $L\cap\overline D$ is compact.
+In a [regular](../properties/regular.md) space let $D\subseteq L$, with $D$
+[countably compact](../properties/countably-compact.md) and $L$
+[Lindelöf](../properties/lindelof.md). Then $L\cap\overline D$ is
+[compact](../properties/compact.md).
 
 ## Proof
 

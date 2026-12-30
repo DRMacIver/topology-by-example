@@ -12,7 +12,8 @@ forms:
 ## Definition
 
 Start with the [rigid dense subspace of the absolute of Cantor space](../rigid-dense-cantor-absolute/index.md)
-$X$ with its labelling $\ell:X\to[\mathbb R]^{<\omega}$.
+$X$ with its labelling $\ell$ by finite subsets of $\mathbb R$: every
+infinite subset of $X$ has an accumulation point in $X$ with each label.
 Order the finite subsets of $\mathbb R$ by inclusion.
 
 First take the [layered topology](../../glossary/layered-topology.md)
@@ -32,10 +33,10 @@ sets with a common adherent point in the original $X$ become
 
 The empty label gives [countable compactness](countably-compact.md),
 and finite unions give the [countable chain condition](countable-chain-condition.md),
-hence weak Lindelöfness. There are
+hence [weak Lindelöfness](../../properties/weakly-lindelof.md). There are
 [continuum many disjoint dense $G_\delta$ sets](results/dense-tests.md),
 so no point is isolated. Since the space is
 [totally separated](totally-separated.md), no component is open.
 
-The space has [no countable dense set](separable.md). Its countable
-dense homogeneity is therefore vacuous.
+The space has [no countable dense set](separable.md), so it is vacuously
+[countable dense homogeneous](../../properties/countable-dense-homogeneous.md).
