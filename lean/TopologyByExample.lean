@@ -4199,6 +4199,9 @@ public import TopologyByExample.Spaces.OrderedCantorPairs.Blocks
 public import TopologyByExample.Spaces.OrderedCantorPairs.Density
 public import TopologyByExample.Spaces.OrderedCantorPairs.Lifts
 public import TopologyByExample.Spaces.OrderedCantorPairs.Model
+public import TopologyByExample.Spaces.OrderedCantorPairs.CompactBase
+public import TopologyByExample.Spaces.OrderedCantorPairs.KNetwork
+public import TopologyByExample.Spaces.OrderedCantorPairs.Profile
 public import TopologyByExample.Spaces.OrderedCantorPairs.Motion
 public import TopologyByExample.Spaces.OrderedCantorPairs.Orbits
 public import TopologyByExample.Spaces.OrderedCantorPairs.Patch
