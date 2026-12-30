@@ -1,5 +1,5 @@
 ---
-name: Separating the non-isolated points gives disjoint refinements on all subspaces
+name: If the non-isolated points have pairwise disjoint open neighbourhoods, every subspace is ultraparacompact
 kind: general
 concerns: {properties: [ultraparacompact, collectionwise-hausdorff, hereditarily-paracompact]}
 status: lean
@@ -7,7 +7,7 @@ lean: TopologyByExample.SubmaximalSpace.ultra_subspace_of_expansion
 ---
 ## Statement
 
-If the non-isolated points of $X$ have pairwise disjoint open
+If the non-[isolated](../glossary/cantor-bendixson-derivative.md) points of $X$ have pairwise disjoint open
 neighbourhoods, every subspace of $X$ is
 [ultraparacompact](../properties/ultraparacompact.md).
 

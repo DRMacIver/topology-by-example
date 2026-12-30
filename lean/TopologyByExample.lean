@@ -6722,6 +6722,7 @@ public import TopologyByExample.Theorems.StrategicSelectionTree
 public import TopologyByExample.Theorems.StrongFrechetUrysohn
 public import TopologyByExample.Theorems.StrongZeroDimensionalRetracts
 public import TopologyByExample.Theorems.SubcontinuumMaps
+public import TopologyByExample.Theorems.SparseSubmaximal.DisjointLayer
 public import TopologyByExample.Theorems.SubmaximalAspherical
 public import TopologyByExample.Theorems.SubmaximalFiltered
 public import TopologyByExample.Theorems.SubmaximalFiniteImage

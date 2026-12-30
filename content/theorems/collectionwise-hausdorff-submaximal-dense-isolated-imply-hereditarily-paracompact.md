@@ -1,5 +1,5 @@
 ---
-name: Hereditary paracompactness from collectionwise Hausdorffness and dense isolated points
+name: Collectionwise Hausdorff submaximal spaces with dense isolated points are hereditarily paracompact
 kind: implication
 hypotheses: [collectionwise-hausdorff, submaximal, dense-isolated-points]
 conclusion: hereditarily-paracompact

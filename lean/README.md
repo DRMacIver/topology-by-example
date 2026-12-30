@@ -370,6 +370,9 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
 * `Theorems/PiBaseResolvability`, `SubmaximalCharacter`, `SubmaximalStarCovers`,
   `SubmaximalStrongStars`, `SubmaximalConsequences`, `SubmaximalExtent`
   and `SubmaximalLocal` study discrete sets and isolated points.
+  `SparseSubmaximal/` refines open covers of every subspace by disjoint open
+  sets. `SparseLayer` assumes that the non-isolated points are countable,
+  and `DisjointLayer` that they have disjoint open neighbourhoods.
 * `Spaces/OverlappingShifts`, `CofiniteEarringGroups`, `Operators/DiscreteTailGroups`
   and `Theorems/DiscreteTailOrder` treat homotopy and discrete tails.
   `Spaces/FiniteChainSum`, `CofiniteLeftRays`, `Theorems/CountableSaturations`
