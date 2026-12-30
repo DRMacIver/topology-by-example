@@ -123,84 +123,22 @@ theorem regular_exterior {V : Set X} (hv : IsOpen V) : IsRegularOpen (closure V)
 
 variable [CountableSpread X]
 
-private theorem below_bound (hp : ContinuumPartition) {D B : Set X} (hc : #D ≤ 𝔠)
-    (hd : ∀ W : Set X, IsRegularOpen W → W ⊆ B → W.Nonempty → (W ∩ D).Nonempty) :
-    #{U : Set X | IsRegularOpen U ∧ U ⊆ B} ≤ 𝔠 := by
+/-- A small set meeting all nonempty regular opens suffices for counting them. -/
+theorem regular_opens_of_meets (hp : ContinuumPartition) {D : Set X} (hc : #D ≤ 𝔠)
+    (hd : ∀ W : Set X, IsRegularOpen W → W.Nonempty → (W ∩ D).Nonempty) :
+    #{U : Set X | IsRegularOpen U} ≤ 𝔠 := by
   classical
   obtain ⟨I, lo, wf, hi, hb, hp⟩ := hp
-  let L := {U : Set X | IsRegularOpen U ∧ U ⊆ B}
+  let L := {U : Set X | IsRegularOpen U}
   have codes (U : L) : ∃ c : Σ i : I, Iio i → D,
       (∀ a, (c.2 a).val ∈ U.val) ∧ ∀ V : L, (∀ a, (c.2 a).val ∈ V.val) → U.val ⊆ V.val := by
-    obtain ⟨i, f, hm, hs⟩ := small_code (no_left_sequence hp) U.property.1.isOpen
-      (fun _ hv ↦ hd _ (U.property.1.inter (regular_exterior hv.isOpen))
-        (sdiff_subset.trans U.property.2))
-    exact ⟨⟨i, f⟩, hm, fun V ↦ hs V.val V.property.1⟩
+    have hu : IsRegularOpen U.val := U.property
+    obtain ⟨i, f, hm, hs⟩ := small_code (no_left_sequence hp) hu.isOpen
+      (fun _ hv ↦ hd _ (hu.inter (regular_exterior hv.isOpen)))
+    exact ⟨⟨i, f⟩, hm, fun V ↦ hs V.val V.property⟩
   choose c hm hs using codes
   refine (mk_le_of_injective (f := c) ?_).trans (code_bound hi hb hc)
   intro U V he
   exact Subtype.ext (Subset.antisymm (hs U V (he.symm ▸ hm V)) (hs V U (he ▸ hm U)))
-
-omit [CountableSpread X] in
-private theorem count_from_traces (C : Set X) (hc : C.Countable)
-    (V : X → Set X) (hv : ∀ x ∈ C, IsRegularOpen (V x))
-    (hd : Dense (⋃ x ∈ C, V x))
-    (hb : ∀ x ∈ C, #{U : Set X | IsRegularOpen U ∧ U ⊆ V x} ≤ 𝔠) :
-    #{U : Set X | IsRegularOpen U} ≤ 𝔠 := by
-  let L (x : C) := {U : Set X | IsRegularOpen U ∧ U ⊆ V x}
-  let R := {U : Set X | IsRegularOpen U}
-  let trace (U : R) (x : C) : L x :=
-    ⟨U.val ∩ V x, IsRegularOpen.inter U.property (hv _ x.property), inter_subset_right⟩
-  have recover (U : R) : closure (⋃ x : C, (trace U x).val) = closure U.val := by
-    refine Subset.antisymm (closure_mono (iUnion_subset fun _ ↦ inter_subset_left))
-      (closure_minimal (fun y hy ↦ ?_) isClosed_closure)
-    have h := (IsRegularOpen.isOpen U.property).closure_inter ⟨hd y, hy⟩
-    refine closure_mono ?_ h
-    rintro z ⟨hz, hu⟩
-    obtain ⟨x, hx, hz⟩ := mem_iUnion₂.mp hz
-    exact mem_iUnion.mpr ⟨⟨x, hx⟩, hu, hz⟩
-  have inj : Function.Injective trace := by
-    intro U W h
-    have he : closure U.val = closure W.val := by rw [← recover U, ← recover W, h]
-    exact Subtype.ext (by rw [← isRegularOpen_iff.mp U.property, ← isRegularOpen_iff.mp W.property,
-      he])
-  refine (mk_le_of_injective inj).trans ?_
-  rw [mk_pi]
-  refine (Cardinal.prod_le_prod _ (fun _ : C ↦ (𝔠 : Cardinal.{u}))
-    (fun x ↦ hb x x.property)).trans ?_
-  rw [Cardinal.prod_const, lift_id, lift_id]
-  exact (power_le_power_left (aleph0_pos.trans_le aleph0_le_continuum).ne'
-    (le_aleph0_iff_set_countable.mpr hc)).trans_eq continuum_power_aleph0
-
-/-- If the regular open algebra is too large, some nonempty regular open region
-has no subset of size at most continuum meeting even the regular open pieces
-of any of its nonempty regular open subsets. -/
-theorem large_region (hp : ContinuumPartition)
-    (h : ¬ #{U : Set X | IsRegularOpen U} ≤ 𝔠) :
-    ∃ B : Set X, IsRegularOpen B ∧ B.Nonempty ∧
-      ∀ V : Set X, IsRegularOpen V → V ⊆ B → V.Nonempty →
-        ∀ D : Set X, #D ≤ 𝔠 → ∃ W : Set X, IsRegularOpen W ∧ W ⊆ V ∧ W.Nonempty ∧
-          Disjoint W D := by
-  classical
-  let S := {V : Set X | IsRegularOpen V ∧ #{U : Set X | IsRegularOpen U ∧ U ⊆ V} ≤ 𝔠}
-  have ho : IsOpen (⋃₀ S) := isOpen_sUnion fun _ hv ↦ hv.1.isOpen
-  refine ⟨_, regular_exterior ho, ?_, ?_⟩
-  · by_contra! hn
-    have hd : Dense (⋃₀ S) := fun x ↦ by
-      by_contra hx
-      exact (show (closure (⋃₀ S))ᶜ.Nonempty from ⟨x, hx⟩).ne_empty hn
-    choose! V hv hx using fun x (h : x ∈ ⋃₀ S) ↦ mem_sUnion.mp h
-    obtain ⟨C, hs, hc, hcov⟩ := exists_countable_cover CountableSpread.out (⋃₀ S) V
-      (fun x h ↦ ⟨(hv x h).1.isOpen, hx x h⟩)
-    have hs' : C ⊆ ⋃ x ∈ C, V x := fun x hc ↦ mem_biUnion hc (hx x (hs hc))
-    have hd' : Dense (⋃ x ∈ C, V x) := fun x ↦ closure_minimal
-      (hcov.trans (union_subset (closure_mono hs') subset_closure)) isClosed_closure (hd x)
-    exact h (count_from_traces C hc V (fun x hh ↦ (hv x (hs hh)).1) hd'
-      (fun x hh ↦ (hv x (hs hh)).2))
-  intro V hv hs hn D hd
-  by_contra! hbad
-  have hvS : V ∈ S := ⟨hv, below_bound hp hd fun W hw hs hn ↦
-    not_disjoint_iff_nonempty_inter.mp (hbad W hw hs hn)⟩
-  obtain ⟨x, hx⟩ := hn
-  exact hs hx (subset_closure (mem_sUnion.mpr ⟨V, hvS, hx⟩))
 
 end TopologyByExample.ContinuumPartition
