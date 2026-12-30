@@ -6,7 +6,7 @@ order: 90
 ---
 ## Statement
 
-For every open subset $U$ of the graph there is a cozero set $V$
+For every open subset $U$ of the graph there is a [cozero set](../../../glossary/zero-and-cozero-sets.md) $V$
 with $V\subseteq U\subseteq\overline V$.
 
 ## Proof

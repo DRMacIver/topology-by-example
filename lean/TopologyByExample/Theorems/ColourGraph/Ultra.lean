@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.ColourGraph.StripPartitions
 public import TopologyByExample.Theorems.ColourGraph.DiscreteLabels
 
@@ -67,13 +68,15 @@ theorem partition_near_thin
   · exact fun _ _ hne ↦ disjoint_left.mpr fun _ ha hb ↦ disjoint_left.mp (hd hne) ha.1 hb.1
   exact fun j ↦ ⟨i j,fun _ h' ↦ hs j ⟨hsub j h'.1,ht' j h'.2⟩⟩
 
-variable [BaireSpace D] [SecondCountableTopology Y]
+variable [SecondCountableTopology Y]
 
 include g in
 /-- Disjoint clopen patches at exceptional points combine with the
 partition of the dense union of strips. -/
 theorem partition (h : ClopenOnNowhereDense D) (c : D ↪ (ℕ → Bool))
     (ho : ∀ i, IsOpen (U i)) (hc : ⋃ i, U i = univ) : PartitionOn U univ := by
+  have : BaireSpace D :=
+    NodecSpace.baire_of_almostP (fun _ he ↦ h.closed he) AlmostPSpace.of_pSpace
   obtain ⟨E,he,hr⟩ := g.partition_off_thin ho hc
   obtain ⟨P,hp,hs,ht⟩ := g.partition_near_thin h c he ho hc
   have h' := hr.inter hp.compl.isOpen

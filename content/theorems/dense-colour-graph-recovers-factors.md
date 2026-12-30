@@ -7,10 +7,15 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.recover
 ---
 ## Statement
 
-Suppose $D,D'$ are zero-dimensional Baire P-spaces and $Y,Y'$
-are connected, second-countable regular $T_0$ spaces. Let $X,X'$
-be nonempty graphs of functions $D\to Y$ and $D'\to Y'$ with
-all fibres dense in their respective domains. If $X$ and $X'$
+Suppose $D,D'$ are [zero-dimensional](../properties/zero-dimensional.md)
+[Baire](../properties/baire.md) [P-spaces](../properties/p-space.md) and
+$Y,Y'$ are [connected](../properties/connected.md),
+[second-countable](../properties/second-countable.md)
+[regular](../properties/regular.md) [$T_0$](../properties/t0.md) spaces.
+Let $X\subseteq D\times Y$ and $X'\subseteq D'\times Y'$ be the nonempty
+graphs of functions $D\to Y$ and $D'\to Y'$ with all fibres dense in
+their respective domains. We call the second coordinate of a point of a
+graph its *colour*. If $X$ and $X'$
 are homeomorphic, so are $D$ and $D'$, and so are $Y$ and $Y'$.
 
 ## Proof
