@@ -1,0 +1,15 @@
+problem_id: TBE-OP-0907
+resolution: literature_resolution
+side: proved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0907.proved
+points: 180
+notes: >-
+  Following Claude and Cinna Davis, Metrizable spaces whose completions all have larger small
+  inductive dimension, Theorem 1, construct a metrizable space with a clopen base. Every
+  completely metrizable space containing it has a nonconstant path, so the small inductive
+  dimensions already differ at zero.
