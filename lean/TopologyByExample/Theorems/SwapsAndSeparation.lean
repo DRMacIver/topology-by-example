@@ -30,7 +30,7 @@ namespace TopologyByExample.CompactOpenTests
 
 variable {X : Type*} [TopologicalSpace X] [KCSpace X]
 
-local instance : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
+attribute [local instance] compactOpenHomeoTopology
 
 /-- Inversion exchanges the test on a compact set and an open set with the test
 on their complements in reverse order. -/
