@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.JacobsonSpace
 public import TopologyByExample.Theorems.SeparationMore
 public import TopologyByExample.Theorems.Collectionwise
 public import TopologyByExample.Theorems.DenseSets
@@ -23,9 +24,6 @@ open Set Filter Topology TopologicalSpace Function
 namespace TopologyByExample.NodecDensity
 
 variable {X : Type*} [TopologicalSpace X]
-
-/-- The subspace of closed points. -/
-def closedPoints (X : Type*) [TopologicalSpace X] := {x : X | IsClosed ({x} : Set X)}
 
 /-- Only pairs of distinct closed points need to be separated. -/
 def Separates (X : Type*) [TopologicalSpace X] : Prop :=
