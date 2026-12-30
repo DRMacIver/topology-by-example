@@ -1,5 +1,5 @@
 ---
-name: Countable subsets closed in the ambient Lindelöf Σ-space
+name: A subset of a Lindelöf Σ-space is countable if all its countable subsets are closed in the space
 kind: general
 concerns: {properties: [lindelof-sigma, countable-sets-closed, countable]}
 status: lean
@@ -14,8 +14,11 @@ countable.
 
 ## Proof
 
-Otherwise, by the [finite trace criterion](lindelof-sigma-finite-compact-traces.md),
+Otherwise, by the [criterion on compact sets](lindelof-sigma-finite-compact-traces.md),
 some compact set meets $D$ in an infinite set. Choose a countably
 infinite subset of the intersection. It is closed, and remains
 closed after any one of its points is removed. This gives an
 infinite closed discrete subspace of a compact space, a contradiction. $\blacksquare$
+
+The case $D=X$ is the countability of
+[Lindelöf Σ-spaces with all countable sets closed](lindelof-sigma-countable-sets-closed.md).

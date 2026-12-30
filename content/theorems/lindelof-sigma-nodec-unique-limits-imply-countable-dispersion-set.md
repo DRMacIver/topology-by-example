@@ -1,7 +1,7 @@
 ---
-name: A countable dispersion set in a nodec Lindelöf Σ-space with unique sequential limits
+name: Nodec Lindelöf Σ-spaces with unique sequential limits have countable dispersion sets
 kind: implication
-hypotheses: [nodec, unique-sequential-limits, lindelof-sigma]
+hypotheses: [unique-sequential-limits, nodec, lindelof-sigma]
 conclusion: has-countable-dispersion-set
 status: lean
 lean: TopologyByExample.NodecSpace.dispersion_of_lindelofSigma

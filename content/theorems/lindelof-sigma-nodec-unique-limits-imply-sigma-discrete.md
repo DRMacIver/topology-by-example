@@ -1,7 +1,7 @@
 ---
 name: Nodec Lindelöf Σ-spaces with unique sequential limits are σ-discrete
 kind: implication
-hypotheses: [nodec, unique-sequential-limits, lindelof-sigma]
+hypotheses: [unique-sequential-limits, nodec, lindelof-sigma]
 conclusion: sigma-discrete
 status: lean
 lean: TopologyByExample.NodecSpace.sigma_discrete_of_lindelofSigma

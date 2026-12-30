@@ -1,5 +1,5 @@
 ---
-name: Finite compact traces force countability in a Lindelöf Σ-space
+name: A subset of a Lindelöf Σ-space meeting every compact set in a finite set is countable
 kind: general
 concerns: {properties: [lindelof-sigma, anticompact, countable]}
 status: lean
@@ -9,7 +9,7 @@ lean: TopologyByExample.LindelofSigma.countable_of_finite_compact_traces
 
 Let $X$ be a [Lindelöf Σ-space](../properties/lindelof-sigma.md).
 If a subset $D\subseteq X$ meets every compact subset of $X$ in
-only finitely many points then $D$ is countable.
+only finitely many points, then $D$ is countable.
 
 ## Proof
 
@@ -29,6 +29,9 @@ remain. Yet this compact set meets $D$ in infinitely many points,
 a contradiction.
 
 Thus for each $K$ some finite intersection of members of
-$\mathcal N$ contains $K$ and has finite trace on $D$. There are
-only countably many such finite intersections. Their traces cover
-$D$. $\blacksquare$
+$\mathcal N$ contains $K$ and meets $D$ in a finite set. There are only countably many
+such finite intersections, and their intersections with $D$ cover $D$.
+$\blacksquare$
+
+Taking $D=X$ shows again that an [anticompact](../properties/anticompact.md)
+Lindelöf Σ-space is countable.

@@ -916,7 +916,10 @@ For definitions, examples and queries see the [guide to the properties](../notes
   the study of products, squares and countable powers with the Lindelöf property.
   `Operators/ProjectiveCocountable` and `Spaces/LinkedCompactRows` give examples.
 * `Theorems/LindelofSigma` and its companion modules study networks
-  modulo a compact cover. `BasisMultiplicityCompact` and `BasisMultiplicityCharacter`
+  modulo a compact cover. `CompactTraces/` bounds subsets meeting every
+  compact set in a finite set (`Traces`) and applies this to the
+  non-isolated points of nodec spaces (`NodecTraces`).
+  `BasisMultiplicityCompact` and `BasisMultiplicityCharacter`
   handle compacta in spaces with point-countable bases. `StarCoverMultiplicity`
   and `Cardinals/StarMultiplicity` recover subcovers from star selections.
 * `Theorems/CountableCompactIntersections` and `CountableCompactImages` treat
