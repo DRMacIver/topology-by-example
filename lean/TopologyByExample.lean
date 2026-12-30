@@ -5145,9 +5145,12 @@ public import TopologyByExample.Spaces.BranchHedgehog.Filters
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed
 public import TopologyByExample.Spaces.BranchHedgehog.Local
 public import TopologyByExample.Spaces.BranchHedgehog.Group
+public import TopologyByExample.Spaces.BranchHedgehog.Cuts
+public import TopologyByExample.Spaces.BranchHedgehog.FixedRoot
 public import TopologyByExample.Spaces.BranchHedgehog.Meet
 public import TopologyByExample.Spaces.BranchHedgehog.Powers
 public import TopologyByExample.Spaces.BranchHedgehog.Profile
+public import TopologyByExample.Spaces.BranchHedgehog.ThreeOrbits
 public import TopologyByExample.Spaces.BranchHedgehog.Representatives
 public import TopologyByExample.Spaces.BranchHedgehog.Shuffle
 public import TopologyByExample.Spaces.BranchHedgehog.Space
