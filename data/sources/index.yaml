@@ -4676,3 +4676,12 @@
   publisher: arXiv
   url: https://arxiv.org/abs/1711.01304
   notes: Lemma numbers are those of arXiv version 5.
+
+- id: encyclopedia-of-mathematics-luzin-space
+  kind: reference
+  authors: [Encyclopedia of Mathematics]
+  title: Luzin space
+  year: null
+  publisher: European Mathematical Society and EMS Press
+  url: https://encyclopediaofmath.org/wiki/Luzin_space
+  notes: Online article, consulted in December 2026.

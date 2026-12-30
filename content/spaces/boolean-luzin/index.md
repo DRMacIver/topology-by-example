@@ -10,6 +10,12 @@ lean:
   module: TopologyByExample.Spaces.BooleanLuzin.Profile
 forms:
   subject: the clopen refinement of a Luzin set
+references:
+  - source: encyclopedia-of-mathematics-luzin-space
+    locator: closing paragraph of the main text
+    note: >-
+      states that CH gives a regular, hereditarily separable, hereditarily Lindelöf,
+      extremally disconnected Luzin space of countable π-weight and size continuum
 ---
 ## Definition
 
@@ -44,8 +50,8 @@ Every subspace of every finite power is
 [Rothberger](results/finite-powers.md). Even the countable power is
 [hereditarily Lindelöf](results/countable-power.md) and
 [hereditarily separable](results/separable-power.md).
-Yet reversing the chosen rays gives a second space with the same
-properties whose [product with the first is not Lindelöf](productively-lindelof.md).
+Yet reversing the chosen rays gives a second hereditarily Lindelöf
+space whose [product with the first is not Lindelöf](productively-lindelof.md).
 
 The space is [submetrizable](submetrizable.md), hence Hausdorff.
 Its [clopen base](zero-dimensional.md) and
@@ -54,7 +60,7 @@ Its [clopen base](zero-dimensional.md) and
 and therefore [complete normality](../../theorems/hereditarily-paracompact-t2-implies-completely-normal.md).
 In particular it is [shrinking](../../theorems/normal-paracompact-implies-shrinking.md).
 Single points are [$G_\delta$](../../theorems/t2-hereditarily-lindelof-implies-gdelta-points.md),
-but the countable set of rationals is dense and proper.
+but the countable set of rationals is dense and proper, so it is not closed.
 
 [Countable spread](../../theorems/hereditarily-lindelof-implies-countable-spread.md)
 and extremal disconnectedness give

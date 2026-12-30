@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.BooleanLuzin.Example
 public import TopologyByExample.Theorems.BooleanLuzin.CountablePower
 public import TopologyByExample.Theorems.BooleanLuzin.Category
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.LindelofPowers
 
 /-!
 # A clopen refinement of a Luzin set
@@ -66,5 +67,10 @@ theorem example_hereditarilySeparable : HereditarilySeparableSpace (Example hCH)
 /-- Even the countable power is hereditarily separable. -/
 theorem example_countablePower_separable : HereditarilySeparableSpace (ℕ → Example hCH) :=
   countablePower_separable right (generic hCH)
+
+/-- The countable power is Lindelöf. -/
+theorem powerfullyLindelof : PowerfullyLindelof (Example hCH) := by
+  have := example_countablePower hCH
+  infer_instance
 
 end TopologyByExample.BooleanLuzin

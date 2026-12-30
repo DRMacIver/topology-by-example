@@ -1115,6 +1115,14 @@ rule out the Hurewicz property. `Spaces/LuzinBooleanProfile` applies
 `Theorems/DenseCubeSeparation`, `DenseCubeMonotone` and `DenseCubeDifferences`
 to obtain three further obstructions from the embedding into the cube.
 
+### Clopen refinements of Luzin sets under CH
+
+`Theorems/BooleanTrace` topologises a set by traces of ultrafilters and lifts
+Rothberger selection across coordinate slices and diagonals.
+`Theorems/BooleanLuzin` applies this to open sets of a Baire space, with generic
+sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
+extremally disconnected example and its product obstruction.
+
 ### Prescribed thresholds for powers of a Lindelöf group
 
 `Spaces.PengWuPowers.Threshold` gives, for each positive n, a subgroup

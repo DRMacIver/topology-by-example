@@ -49,4 +49,22 @@ theorem Single.of_power (h : ∀ n, Single (Fin n → X)) : Single X :=
 theorem Single.omega (h : ∀ n, Single (Fin n → X)) : Wins .omega .one .sequence X :=
   omega_selection_of_fin fun n ↦ Single.rothberger (h n)
 
+/-- Selection off slices and diagonals in the positive powers makes every
+subspace of every finite power Rothberger. -/
+theorem rothberger_power_subspace (h : ∀ n, 1 ≤ n → SingleAway X n) (n : ℕ)
+    (T : Set (Fin n → X)) : Wins .point .one .sequence T := by
+  refine Single.subspace (single_power (fun m ↦ ?_) n) T
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · intro I hi U _
+    have aux (k) : ∃ i : I k,
+        (∃ j, (default : Fin 0 → X) ∈ U k j) → default ∈ U k i := by
+      by_cases hk : ∃ j, (default : Fin 0 → X) ∈ U k j
+      · exact ⟨hk.choose, fun _ ↦ hk.choose_spec⟩
+      · exact ⟨Classical.arbitrary _, fun hh ↦ (hk hh).elim⟩
+    choose f hf using aux
+    refine ⟨f, ∅, countable_empty, fun t _ _ hu ↦ ⟨0, ?_⟩⟩
+    obtain rfl := Subsingleton.elim t default
+    exact hf 0 (hu 0)
+  · exact h m hm
+
 end TopologyByExample.BooleanTrace

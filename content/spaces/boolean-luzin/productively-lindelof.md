@@ -4,7 +4,7 @@ status: lean
 lean: TopologyByExample.BooleanLuzin.not_productivelyLindelof
 lean_proof: TopologyByExample.BooleanLuzin.not_productivelyLindelof required_pos_ch
 ---
-Repeat the [construction](index.md) with $(-\infty,s)$ in the
+Keep the set $S$ and repeat the [construction](index.md) with $(-\infty,s)$ in the
 ultrafilter at $s$ in place of $(s,\infty)$. The [finite-power proof](results/finite-powers.md)
 uses only convergence and avoidance of meagre sets, so this second
 space is also hereditarily Rothberger and hence Lindelöf.
