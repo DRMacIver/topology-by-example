@@ -47,5 +47,3 @@ an uncountable discrete subspace.
 The labels give a continuous real function with finite fibres.
 Every [F-space subspace](results/f-spaces.md) is countable, as is
 every [semiregular or strongly locally homogeneous subspace](results/regular.md).
-Compare the [homogeneous nodec refinement of a Luzin subgroup](../nodec-orbit/index.md),
-which is strongly locally homogeneous and has a non-Lindelöf square.
