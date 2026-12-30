@@ -4941,6 +4941,7 @@ public import TopologyByExample.Spaces.ColourGraph.Isolated
 public import TopologyByExample.Spaces.ColourGraph.Probe
 public import TopologyByExample.Spaces.ColourGraph.Seed
 public import TopologyByExample.Spaces.ColourGraph.Values
+public import TopologyByExample.Spaces.ColourGraph.CoverValues
 public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
