@@ -4947,6 +4947,8 @@ complexes to identify the square of a cone with the Hilbert cube.
 `Spaces/ConeSquare/Higman` applies the construction to the Higman order
 complex. `Consequences` identifies the higher powers and `Orbits` shows
 that the vertex and its complement are exactly the two homeomorphism orbits.
+`Motions` and `Profile` give the punctures, point stabilizers and local
+contractibility. `Theorems/ContractibleProducts` proves the product criterion.
 
 ## Hilbert cube Z-sets
 

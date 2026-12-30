@@ -6822,6 +6822,8 @@ public import TopologyByExample.Spaces.RigidHigman
 public import TopologyByExample.Spaces.ConeSquare.Consequences
 public import TopologyByExample.Spaces.ConeSquare.Higman
 public import TopologyByExample.Spaces.ConeSquare.Orbits
+public import TopologyByExample.Spaces.ConeSquare.Motions
+public import TopologyByExample.Spaces.ConeSquare.Profile
 public import TopologyByExample.Spaces.RigidSixPointOrder
 public import TopologyByExample.Spaces.RigidSquareBouquet
 public import TopologyByExample.Spaces.RigidTreeAttachment

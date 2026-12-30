@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.ConeSquare.Higman.nontrivial}
 lean:
   type: TopologyByExample.ConeSquare.Higman.Space
-  module: TopologyByExample.Spaces.ConeSquare.Orbits
+  module: TopologyByExample.Spaces.ConeSquare.Profile
 forms:
   subject: the cone on the product of the Higman order complex and the Hilbert cube
 ---
@@ -28,8 +28,10 @@ This [compact](compact.md) [metrizable](metrizable.md) space is
 [not homogeneous](homogeneous.md), yet
 [its square is homeomorphic to the Hilbert cube](results/hilbert-cube-square.md).
 There are [exactly two homeomorphism orbits](results/two-orbits.md),
-the vertex and its complement. Deleting $v$ leaves a copy of $K$ as a retract. Deleting a point at
-height one leaves a contractible space. In the square, the pair of
+the vertex and its complement. Deleting $v$ leaves a copy of $K$ as a
+retract. Deleting a point at height one leaves a contractible space.
+[No point is a cut point](has-cut-point.md), and the cone is
+[locally contractible](locally-contractible.md). In the square, the pair of
 vertices can be avoided by arbitrarily small changes of the identity
 because the join of two copies of $K$ contracts.
 
