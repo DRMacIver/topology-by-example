@@ -6750,6 +6750,8 @@ public import TopologyByExample.Spaces.OmegaOneEventualSuccessors
 public import TopologyByExample.Spaces.SuccessorTails.Compact
 public import TopologyByExample.Spaces.SuccessorTails.Properties
 public import TopologyByExample.Spaces.SuccessorTails.Tests
+public import TopologyByExample.Spaces.SuccessorTails.Alpha
+public import TopologyByExample.Spaces.SuccessorTails.Cofinal
 public import TopologyByExample.Spaces.OmegaOneInitialCantor
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPGroup
 public import TopologyByExample.Spaces.OmegaOneOmegaTwoPSpace
