@@ -1,6 +1,7 @@
 # Space, weight, density, Lindelöf degree, spread, extent, Lean profile.
 - [acyclic-higman-order, 84, 8, 25, 37, 25, TopologyByExample.FinitePoset.Pi1Cert.Examples.acyclic84_finiteProfile]
 - [antipodal-sign-triples, 13, 4, 3, 6, 3, TopologyByExample.Cardinals.Unfloored.SignRanks.antipodal]
+- [crown-with-leaves, 6, 4, 2, 4, 2, TopologyByExample.CrownWithLeaves.finiteProfile]
 - [disc-face-space, 84, 27, 15, 42, 15, TopologyByExample.FaceDisc.finiteProfile]
 - [discrete-three, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.discreteThree]
 - [eight-point-single-beat, 8, 2, 3, 3, 3, TopologyByExample.SingleBeat.finiteProfile]
@@ -9,6 +10,7 @@
 - [excluded-point-countable-plus-indiscrete-pair, 4, 3, 2, 3, 1, TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountablePlusIndiscretePair]
 - [excluded-point-countable-plus-point, 4, 3, 2, 3, 2, TopologyByExample.Cardinals.Unfloored.Examples.excludedPointCountablePlusPoint]
 - [finite-discrete, 2, 2, 2, 2, 2, TopologyByExample.Cardinals.Unfloored.Examples.finiteDiscrete]
+- [finite-discrete-plus-indiscrete-pair, 3, 3, 3, 3, 2, TopologyByExample.IsolatedAndIndiscretePairs.finiteProfile]
 - [finite-presentation-22851dff, 93, 6, 42, 45, 42, TopologyByExample.Cardinals.Unfloored.Examples.finitePresentation22851dff]
 - [five-point-diamond-with-leaf, 5, 2, 1, 3, 1, TopologyByExample.Cardinals.Unfloored.Examples.fivePointDiamondWithLeaf]
 - [five-point-diamond-with-leaf-plus-indiscrete-pair, 6, 3, 2, 4, 1, TopologyByExample.Cardinals.Unfloored.Examples.fivePointDiamondWithLeafPlusIndiscretePair]
@@ -76,6 +78,7 @@
 - [three-point-discrete, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete]
 - [two-copies-of-four-point-crown, 8, 4, 4, 4, 4, TopologyByExample.Cardinals.Unfloored.Examples.twoCopiesFourPointCrown]
 - [two-copies-of-one-point-open-extension, 4, 2, 2, 2, 2, TopologyByExample.Cardinals.Unfloored.Examples.twoCopiesOnePointOpenExtension]
+- [two-dense-singletons, 3, 1, 2, 2, 2, TopologyByExample.TwoDenseSingletons.finiteProfile]
 - [two-indiscrete-pairs, 2, 2, 2, 2, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs]
 - [triangle-incidence, 9, 3, 6, 6, 6, TopologyByExample.FiniteIncidence.triangleProfile]
 - [two-point-indiscrete, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete]
