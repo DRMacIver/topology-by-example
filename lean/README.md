@@ -1087,6 +1087,16 @@ Intersecting subcontinua are nested, and every hereditarily indecomposable
 metric continuum embeds by successively lifting a map into the cube.
 `OpenProblems.Resolved.CookUniversal` proves TBE-OP-2086.
 
+### A Baire Luzin Boolean group under CH
+
+`Spaces/LuzinBoolean` constructs a dense subgroup of a Boolean cube
+without nontrivial convergent sequences. `LuzinBooleanMatrix` assigns
+rows and columns under CH. `LuzinBooleanPowers` and `LuzinBooleanBaire`
+give hereditary Rothberger and Baire finite powers.
+`Theorems/LuzinBooleanCountablePower` gives the countable product criterion.
+`Spaces/LuzinBooleanHurewicz` applies a translate covering theorem to
+rule out the Hurewicz property.
+
 ### Prescribed thresholds for powers of a Lindelöf group
 
 `Spaces.PengWuPowers.Threshold` gives, for each positive n, a subgroup
