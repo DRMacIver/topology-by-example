@@ -2,8 +2,10 @@
 
 This directory holds **companion monographs** to the *Topology by Example*
 series—standalone, formally verified works providing shared mathematical
-foundations (such as set-theoretic forcing, large cardinals, and independence
-proofs) that support multiple numbered volumes.
+foundations that support multiple numbered volumes.
+
+The former companion work *Set Theory by Example* has been subsumed and
+replaced by **Volume 5**, [*Set-Theoretic Universes for Topology*](../05-set-theoretic-universes-for-topology/).
 
 ## Conventions
 

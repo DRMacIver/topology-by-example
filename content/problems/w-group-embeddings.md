@@ -21,6 +21,9 @@ A separable subspace of a topological $W$-group is
 hence [paracompact](../theorems/pseudometrizable-implies-paracompact.md)
 and therefore [countably paracompact](../theorems/paracompact-implies-countably-paracompact.md).
 Thus any Dowker example must be nonseparable.
+Under [club guessing with cofinal intersections](../axioms/club-guessing-star.md),
+[Good’s ordinal Dowker space](../spaces/good-ordinal-dowker-space/index.md)
+[does not embed](../spaces/good-ordinal-dowker-space/embeds-in-w-group.md).
 
 The [punctured Σ-product of continuum many real lines](../spaces/punctured-sigma-product-real-lines/index.md)
 [embeds](../spaces/punctured-sigma-product-real-lines/embeds-in-w-group.md)
