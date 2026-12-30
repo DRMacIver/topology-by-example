@@ -1,22 +1,25 @@
 ---
-name: 'Injective paths through the two-circle space'
+name: 'Two-circle spaces with infinitely many Hausdorff centres are injectively path connected'
 kind: general
 concerns:
-  properties: [injectively-path-connected, arc-connected, locally-one-euclidean]
+  properties: [injectively-path-connected, t2, locally-one-euclidean]
 status: lean
 lean: TopologyByExample.HalfLineBridges.Paths.injective_paths
 ---
 ## Statement
 
-The [two-circle construction](two-circle-real-charts.md) on an
-infinite Hausdorff space $X$ of centres is
-[injectively path connected](../properties/injectively-path-connected.md).
-In each punctured circle place the intervals by translations
-by distinct nonnegative multiples of $8$.
+Let the space $X$ of centres in the
+[two-circle construction](two-circle-real-charts.md) be infinite and
+[Hausdorff](../properties/t2.md). Place the intervals of each circle
+inside a punctured circle parametrised by $\mathbb R$, translating their
+coordinates by distinct nonnegative multiples of $8$. Then the resulting
+space is [injectively path connected](../properties/injectively-path-connected.md).
 
 ## Proof
 
-Use the notation of the construction. Call an isolated centre a *leaf*.
+Use the notation of the construction. Call an isolated centre $i$ a *leaf*
+and $L_i,R_i$ its two *blocks*. The omitted point of each punctured
+circle is its *pole*.
 Every basic set contains a leaf by well-founded descent, so there are
 infinitely many leaves since $X$ is infinite and Hausdorff.
 
@@ -29,10 +32,10 @@ rules follow directly from the identifications.
 * When moving upwards to $c_j$ in $R_i$ or to $c_i$ in $L_j$, one
   can end at the junction $q_{ij}$. Thus a path can turn from
   increasing to decreasing by taking the junction and leaving it
-  along the other half block. The points at the cuts in $A$ are
+  along the other block. The points at the cuts in $A$ are
   omitted.
-* Write $g_{ij}$ for the point of $B$ at coordinate $-1$ of the
-  extended chart for $J_{ij}$. From $g_{ij}$ one may enter $R_i$
+* Write $g_{ij}$ for the lower endpoint of $J_{ij}$ in $B$, at
+  coordinate $-1$ of its translate. From $g_{ij}$ one may enter $R_i$
   just above $a_j$ and move upwards. Equivalently, one may descend
   to $a_j$ in $R_i$ and end at $g_{ij}$.
 
@@ -47,7 +50,7 @@ coordinate, without repeating a point.
 to its right mark in $R_i$, and from the other to its left mark in
 $L_j$. The pieces are disjoint. Complete the path with the
 connector through $q_{ij}$. Both curves leave the necessary parts
-of the half blocks free, including the junction, so only consecutive
+of the blocks free, including the junction, so only consecutive
 pieces meet and only at the joins.
 
 **A centre and a junction $q_{ij}$.** From $i$ go straight up $R_i$
@@ -79,7 +82,7 @@ in $R_k$ from above.
 * If $R_k$ lies before $H$, start in $H'$, turn through $q_{ii}$
   into $H$ and descend to the target.
 * Otherwise start in $H$. Choose a leaf $j$ with $d(j)>d(l)$ and
-  both blocks above the target block. Turn into the opposite type
+  both blocks above $R_k$. Turn into the opposite type
   of block of $j$, using $q_{ij}$ if $H=R_i$ and $q_{ji}$ if
   $H=L_i$. Descend to the target. The ascent lay below the target
   coordinate even if $H=R_k$, because it used only coordinates
@@ -95,7 +98,7 @@ It remains to start at a point of $B$ outside $A$ and the junctions
 and reach a centre or $A$. Go forwards in the punctured-circle
 coordinate of $B$ to the first $g_{ij}$ at or above the starting
 coordinate. Again use $-\infty$ for its pole. The choice exists
-because the numbered intervals are unbounded above and locally
+because the intervals $J_{kl}$ are unbounded above and locally
 finite. This initial segment misses all $J_{kl}$, hence misses $A$,
 the junctions and the centres. From $g_{ij}$ continue along one
 of the constructed paths to a centre, or go upwards around $A$ to

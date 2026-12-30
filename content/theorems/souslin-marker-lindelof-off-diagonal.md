@@ -28,7 +28,8 @@ many rows and columns, those for the nodes below the selected
 level. Each line is homeomorphic to the
 [hereditarily Lindelöf space $X$](souslin-colours-hereditarily-lindelof.md),
 so the remaining part also has a countable subcover.
-Now take the countable union over $I$.
+Now take the countable union over $I$. $\blacksquare$
 
-The criterion passes to every subset of $A$, so Lindelöfness
-here also gives hereditary Lindelöfness. $\blacksquare$
+The criterion passes to every subset of $A$, so if $A$ is
+Lindelöf, then it is
+[hereditarily Lindelöf](../properties/hereditarily-lindelof.md).

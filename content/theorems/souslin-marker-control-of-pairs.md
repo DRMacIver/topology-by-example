@@ -7,10 +7,20 @@ lean: TopologyByExample.ProjectiveFree.pair_control
 ---
 ## Statement
 
-Let $X$ be a [tree with marker coordinates](souslin-colours-realization.md)
-with second-countable colour space $Y$, where the underlying
-tree [reflects pairs](diamond-binary-tree-reflecting-pairs.md).
-Write $b_x$ for the binary code and $q(x)$ for the colour.
+Let $T$ be a [normal binary Souslin tree](../axioms/binary-souslin-tree.md),
+let $h(x)<\omega_1$ be the length of the sequence $x\in T$, and let $Y$ be
+a topological space. Take maps $m:\omega_1\to T$ and $c:\omega_1\to Y$ all
+of whose fibres are unbounded. Extend each $x\in T$ to
+$b_x\in 2^{\omega_1}$ by setting, for $\xi\ge h(x)$, $b_x(\xi)=1$ exactly
+when $m(\xi)=x$. Let $X$ be the set $T$ with the topology induced by
+$x\mapsto(b_x,c(h(x)))\in 2^{\omega_1}\times Y$, as in the
+[realization theorem](souslin-colours-realization.md). Call $X$ a *tree with
+marker coordinates*, $Y$ its *colour space*, $b_x$ the *code* of $x$ and
+$q(x)=c(h(x))$ the *colour* of $x$. The *cone* at a node consists of
+the node and all its extensions.
+
+Suppose $Y$ is [second countable](../properties/second-countable.md)
+and $T$ [reflects pairs](diamond-binary-tree-reflecting-pairs.md).
 
 For any family of open subsets of $X^2$ and any $i<\omega_1$
 there are a countable subfamily and a level $\beta$ with the
@@ -40,6 +50,7 @@ given node. Refine the two colour conditions to basic sets
 $B,C$ containing the given colours. The two new roots belong
 to the relation for $B,C$, and their letters at $i$ differ
 since this coordinate is already below the two original heights.
-Reflection gives a pair of predecessors below $\beta$, hence
-predecessors also of $x,y$. Their chosen family member works
-for every stated pair $(z,w)$. $\blacksquare$
+Reflection gives a pair of predecessors below $\beta$. They are
+also predecessors of $x,y$, and of $z,w$ for every stated pair
+$(z,w)$, whose heights are at least $\beta$. Their chosen family
+member therefore contains $(z,w)$. $\blacksquare$

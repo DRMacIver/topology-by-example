@@ -9,16 +9,17 @@ lean: TopologyByExample.ProjectiveFree.clopen_cut
 
 Let $X$ satisfy the hypotheses of the
 [selection theorem](souslin-marker-control-of-pairs.md),
-and suppose also that the colour space is connected.
+and suppose also that the colour space is
+[connected](../properties/connected.md).
 For every clopen $C$ of $X$, every subset of
-$C\times(X\setminus C)$ is Lindelöf.
+$C\times(X\setminus C)$ is [Lindelöf](../properties/lindelof.md).
 
 ## Proof
 
-On every sufficiently high cone, membership in $C$ is
-given by a [clopen colour condition](souslin-colours-clopens.md).
-Connectedness makes this condition constant. Fix a level
-$\alpha$ from which this holds. Two nodes on opposite
+Apply [factorization on cones](souslin-colours-factor.md) to the
+indicator of $C$ with values in a two-point discrete space. Since
+the colour space is connected, the indicator is constant on every
+cone at a node of height at least some $\alpha<\omega_1$. Two nodes on opposite
 sides of the cut at or above $\alpha$ must differ at a
 coordinate below $\alpha$, since otherwise they share a
 predecessor on level $\alpha$. This part of the product

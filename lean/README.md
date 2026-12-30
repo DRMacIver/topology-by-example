@@ -1218,9 +1218,13 @@ star-compactness criterion. `Restriction` and `Star` apply it.
 K × 2^J depend on few coordinates. `Extension` extends them when small
 projections are full, `Compactification` identifies the Stone–Čech
 compactification, and `ZeroSets` and `Reflection` treat strong
-zero-dimensionality.
+zero-dimensionality. `Size` computes the size of the space and of its
+nonempty intersections of few open sets, and `Invariants` prescribes the
+compact factor of the Stone–Čech compactification together with these sizes.
 `Spaces/StarUltrafilters/Example` takes the one-point compactification of a
 discrete space of size ℵ₁ as compact image, giving uncountable cellularity.
+`ExampleInvariants` gives its Stone–Čech compactification, strong
+zero-dimensionality and the size of its nonempty Gδ sets.
 
 ### Local developments and Gδ sets in submetacompact spaces
 
@@ -4516,6 +4520,15 @@ a local condition, `Rows` defines nodes and the tree, `Stage` and `Limit`
 carry out successor and limit levels, and `Diamond` proves existence. The
 proof is by Deklan Webster. Its declarations keep the namespace
 `OpenProblems.Resolved`, where they were first proved.
+`BinaryCodes`, `Normal`, `Reflection` and `Tree` map the integer letters to
+two letters and obtain a normal binary Souslin tree reflecting pairs.
+`ReflectingData` uses it in the marker construction of `ProjectiveTree`.
+`PairControl` selects countable subfamilies on separated pairs, `PairCover`
+and `OffDiagonal` characterize Lindelöf sets off the diagonal, and `Square`
+shows that for T₁ colours the square is Lindelöf exactly for one colour.
+`Movement` bounds the image of the moved points of a continuous map,
+`Rigidity` and `Selfmaps` deduce rigidity, and `Interval` gives the example
+with colours in the unit interval.
 
 ### Simultaneous diamond guesses
 
@@ -5796,9 +5809,17 @@ General results extracted from solutions of open problems:
   point of the first circle, and `Orbit` and `Isolated` deduce uncountably many
   homeomorphism orbits under countable spread. `Rational` turns a basis of
   integral homology in a positive degree into a rational basis.
+  `Passage` joins injective paths with prescribed supports. `Angles`, `View`,
+  `Spin`, `PathCore`, `Rising`, `Terminal` and `TilePaths` follow the circles and
+  the curves at the centres, `Depart`, `JunctionPaths`, `Far`, `LeafTurns`,
+  `GapPaths` and `CirclePaths` treat the pairs of points case by case, and
+  `Alternate` supplies paths with changed limits at their ends. `InjectivePaths`
+  concludes that infinitely many Hausdorff centres give an injectively path
+  connected space.
   `Spaces/OstaszewskiBridges` applies this to Ostaszewski’s space under diamond (`Example`, `ExampleCover`, `ExampleGroups`,
   `ExampleHigh`, `ExampleRegular`, `ExampleDimension`,
-  `ExampleMaps`, `ExampleOrbits`, `ExampleEuler`).
+  `ExampleMaps`, `ExampleOrbits`, `ExampleEuler`,
+  `ExamplePaths`).
 - `Theorems/NodecExtent` shows that meagre subsets of nodec spaces of countable
   extent are countable, and that such spaces are Baire when countable sets are
   closed. `Theorems/CountableClopenCoordinates` maps a totally separated space with

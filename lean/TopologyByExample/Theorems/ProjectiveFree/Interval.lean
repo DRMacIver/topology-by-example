@@ -51,6 +51,7 @@ theorem not_strong (D : Data unitInterval) : ¬ StronglyZeroDimensionalSpace D.S
 rigid even on all crowded subspaces. -/
 theorem rigid_interval (h : OrdinalCombinatorics.Diamond) :
     ∃ D : Data unitInterval,
+      (Continuous D.colour ∧ IsOpenMap D.colour ∧ Surjective D.colour) ∧
       HereditarilyLindelofSpace D.Space ∧ CountableSetsClosed D.Space ∧
       ProjectivelySigmaCompact D.Space ∧ ShrinkingSpace D.Space ∧
       ¬ StronglyZeroDimensionalSpace D.Space ∧ RigidSpace D.Space ∧
@@ -58,9 +59,10 @@ theorem rigid_interval (h : OrdinalCombinatorics.Diamond) :
       ∀ (S : Set D.Space) (f : S → D.Space), Continuous f →
         (f '' {x | f x ≠ x.val}).Countable := by
   have hc : #unitInterval ≤ 𝔠 := (mk_set_le _).trans_eq mk_real
-  let D := reflecting_data h hc
-  have ht : ReflectsPairs D.tree := reflecting_data_spec h hc
-  exact ⟨D,D.hereditarily_lindelof,D.countable_closed,D.projectively_sigma_compact,
+  let D := reflectingData h hc
+  have ht : ReflectsPairs D.tree := reflectingData_spec h hc
+  exact ⟨D,⟨D.continuous_colour,D.presentation.open_colour,D.onto_colour⟩,
+    D.hereditarily_lindelof,D.countable_closed,D.projectively_sigma_compact,
     D.shrinking,not_strong D,rigid ht,rigid_subspace ht,
     fun _ _ hf ↦ countable_moved_image ht hf⟩
 

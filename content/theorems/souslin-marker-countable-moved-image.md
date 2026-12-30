@@ -7,7 +7,7 @@ lean: TopologyByExample.ProjectiveFree.countable_moved_image
 ---
 ## Statement
 
-Let $X$ be a [tree with marker coordinates](souslin-colours-realization.md)
+Let $X$ be a [tree with marker coordinates](souslin-marker-control-of-pairs.md)
 with second-countable colour space, where the underlying
 tree [reflects pairs](diamond-binary-tree-reflecting-pairs.md).
 For every $S\subseteq X$ and continuous $f:S\to X$,

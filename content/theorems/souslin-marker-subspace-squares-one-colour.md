@@ -1,5 +1,5 @@
 ---
-name: Every subspace has Lindelöf square for one colour
+name: Every subspace of a one-coloured tree reflecting pairs has a Lindelöf square
 kind: general
 concerns: {properties: [lindelof-square, hereditarily-lindelof]}
 status: lean
