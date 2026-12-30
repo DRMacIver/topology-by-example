@@ -4206,6 +4206,8 @@ public import TopologyByExample.Spaces.BoundaryGerms.Dense
 public import TopologyByExample.Spaces.BoundaryGerms.Diagonal
 public import TopologyByExample.Spaces.BoundaryGerms.Exchange
 public import TopologyByExample.Spaces.BoundaryGerms.Push
+public import TopologyByExample.Spaces.BoundaryGerms.Rothberger
+public import TopologyByExample.Spaces.BoundaryGerms.Small
 public import TopologyByExample.Spaces.BoundaryGerms.Size
 public import TopologyByExample.Spaces.BoundaryGerms.Square
 public import TopologyByExample.Spaces.BoundaryGerms.Surface
