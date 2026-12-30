@@ -1,0 +1,16 @@
+problem_id: TBE-OP-11764
+resolution: consistent
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11764.disproved
+forcing_declaration: TopologyByExample.Forcing.binarySouslinTreeIndependentOfZFC
+points: 30
+notes: >-
+  A binary Souslin tree gives a compact Souslin interval. A family of continuous coordinates
+  maps it onto a nonmetrizable perfectly normal compactum whose splitting tree contains a
+  downward closed Aronszajn subtree. This proves the negative consistency direction only. The
+  consistency of the universal assertion remains open here.
