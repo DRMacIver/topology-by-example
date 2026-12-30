@@ -31,7 +31,7 @@ letter below the height of $x$ and otherwise records whether
 $x$ is marked at $\xi$.
 
 Write $X_I=\bigsqcup_{i\in I}X_i$. The lower powers of this
-sum will be [Lindelöf](souslin-omitted-word-lower-powers.md),
+sum will be [Lindelöf](../properties/lindelof.md),
 and the power indexed by $I$ will
 [fail to be Lindelöf](souslin-omitted-word-missing-power.md).
 For a related choice of permitted words, see the
