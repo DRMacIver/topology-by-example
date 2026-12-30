@@ -12,10 +12,10 @@ cases:
 ---
 ## Proof
 
-The refinement is [locally countable](locally-countable.md),
+The space is [locally countable](locally-countable.md),
 [ultranormal](ultranormal.md), Hausdorff and
 [countably paracompact](countably-paracompact.md). The
-projection to Cantor space satisfies the common closure condition
+continuous bijection to Cantor space satisfies the common closure condition
 by [simultaneous accumulation](results/simultaneous.md).
 
 The [exact bound for shrinking](../../theorems/common-closure-shrinking-criterion.md)

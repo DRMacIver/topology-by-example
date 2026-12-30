@@ -805,7 +805,9 @@ For definitions, examples and queries see the [guide to the properties](../notes
   and `FrechetNetworkCovers` treat local countability, π-bases and
   covering properties. `KNetworkCharacter` proves countable character
   for compact sets in first countable spaces with σ-locally finite
-  k-networks. `Spaces/RowwiseCofinite` gives a countable
+  k-networks. `KNetworkCompactOpenTraces` counts the preimages of compact
+  open sets under a continuous map from a Lindelöf space.
+  `Spaces/RowwiseCofinite` gives a countable
   Fréchet–Urysohn space with a countable k-network and uncountable
   π-character.
 * `Theorems/DiscreteLayerIsolation` and `DiscreteLayerNetworks`
@@ -1695,6 +1697,11 @@ countable compact set at each point open.
 * `Distinct` shows that an embedded arc in the square meets each fibre at most
   once. `Interpolate` and `Arcs` join points with different projections by
   arcs, and `Loops` joins the two copies of a point by an injective path.
+* `Cylinders`, `Marks` and `Shells` build a tree of marked points in countably
+  many sets whose closures share a perfect set. `Common` finds continuum many
+  common accumulation points of such sets in the refined topology.
+  `Partitions` deduces ultranormality and countable paracompactness, and
+  `Shrinking` shows that the shrinking property is equivalent to CH.
 * `Menger` shows that the refined Cantor set is not projectively Menger, and
   `RemainderProfile` imports the modules on its properties.
 
@@ -6272,7 +6279,8 @@ products and an extension by ordered pairs.
 - `Basic` adds a point for each ordered pair of distinct points. `Cuts` and
   `Connected` treat Hausdorff images and compact connected subsets,
   `Incidence` recovers the old points from the separation relation and
-  `Automorphisms` characterises the homeomorphisms.
+  `Automorphisms` characterises the homeomorphisms. `Network` transfers
+  σ-locally finite networks between a space and its extension.
 - `Spaces/OrderedCantorPairs/` applies this to Cantor space. `Patch` and
   `Model` give an open Cantor neighbourhood of every point, `Lifts` and
   `Orbits` determine the two homeomorphism orbits, and `Motion` gives

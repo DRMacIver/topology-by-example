@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
 public import TopologyByExample.Spaces.BoundaryGerms.Menger
+public import TopologyByExample.Spaces.BoundaryGerms.Shrinking
 
 /-!
 # The Cantor set with countable compact patches

@@ -1,22 +1,21 @@
 ---
-name: Common accumulation points in the refined topology
+name: 'Countably many sets with uncountably many common closure points in the Cantor set have continuum many common accumulation points'
 status: lean
 lean: TopologyByExample.BoundaryGerms.Assignment.simultaneous
 ---
 ## Statement
 
 Let $A_0,A_1,\ldots$ be subsets of the
-[refined Cantor set](../index.md). If their closures in the
+[space](../index.md). If their closures in the
 ordinary Cantor set have uncountable intersection, then they
-have $\mathfrak c$ common accumulation points in the refined
-topology.
+have at least $\mathfrak c$ common accumulation points in the space.
 
 ## Proof
 
 The intersection of the ordinary closures contains a nonempty
 perfect set $K$. We construct a binary tree of clopen cylinders
 meeting $K$, with one marked point per node. Choose a sequence
-of colours $i(n)\in\mathbb N$ taking every value infinitely often.
+of indices $i(n)\in\mathbb N$ taking every value infinitely often.
 
 Start with the full Cantor set. In the cylinder at a node of
 level $n$, take two disjoint smaller cylinders meeting $K$.
@@ -36,16 +35,18 @@ at the node and the marks of the two child trees. Thus $x$ lies
 in the closure of the marks in one of the child cylinders.
 
 For such an $x$ the mark at each node on its branch is the
-**only** mark in its first-difference shell around $x$. Indeed,
+only mark in its set $B_n(x)$, in the notation of the
+[construction](../index.md). Indeed,
 marks outside the node differ from $x$ earlier, while all marks
 in either child tree agree with $x$ longer, since they are in the
 second cylinder of the first split.
 
 Enumerate $S$ by $s$. Choose a countable ordinal $\alpha$ above
-the ranks of all marks. Each of the distinct reserved sites
-$x=a(s,\alpha,t)$ belongs to $\overline S\setminus S$.
+the ranks of all marks. For $t\in C$ the points
+$x=a(s,\alpha,t)$ are distinct and each belongs to $\overline S\setminus S$.
 In constructing $P_x$ we must select each mark along the branch
-of $x$, since it is the only candidate in its shell. These marks
-tend to $x$ inside $P_x$ and every colour recurs infinitely often.
+of $x$, since it is the only term of $s$ in its set $B_n(x)$. These marks
+tend to $x$ inside $P_x$, and every index recurs infinitely often
+along the branch.
 So $x$ is a common accumulation point. Varying $t$ gives
 $\mathfrak c$ witnesses. $\blacksquare$

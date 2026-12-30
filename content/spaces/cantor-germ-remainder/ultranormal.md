@@ -11,7 +11,7 @@ The identity map to ordinary Cantor space is a
 [common closure condition](../../theorems/common-closure-countable-intersections.md)
 by [simultaneous accumulation](results/simultaneous.md).
 Both topologies are zero-dimensional. For the finer topology
-this follows from local countability and local compactness
-together with Hausdorff separation. Apply the
+this follows from [local countability](locally-countable.md),
+since the space is Hausdorff and [locally compact](locally-compact.md). Apply the
 [common closure theorem for ultranormality](../../theorems/common-closure-ultranormal.md).
 $\blacksquare$

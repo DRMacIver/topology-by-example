@@ -29,10 +29,12 @@ namespace Colours.Node
 
 variable {C : Colours} (p : C.Node)
 
+/-- The mark reached from a node of level `m` along a finite binary word. -/
 def read (p : C.Node) (m : ℕ) : List Bool → Bits
   | [] => p.mark m
   | b :: w => (p.child b).read (m + 1) w
 
+/-- All marks at a node of level `m` and at its descendants. -/
 def marks (m : ℕ) := range (p.read m)
 
 theorem marked (m : ℕ) : p.mark m ∈ p.marks m := ⟨[], rfl⟩

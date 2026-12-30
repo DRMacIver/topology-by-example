@@ -29,23 +29,31 @@ open PiNat
 
 /-- A sequence of sets sharing a perfect subset of their closures. -/
 structure Colours where
+  /-- The sets indexed by the colours. -/
   sets : ℕ → Set Bits
+  /-- The common perfect set. -/
   kernel : Set Bits
+  /-- The common set is perfect. -/
   perfect : Perfect kernel
+  /-- The common set lies in the closure of each of the sets. -/
   dense : ∀ n, kernel ⊆ closure (sets n)
 
 namespace Colours
 
 /-- A cylinder centred in the perfect set. -/
 structure Node (C : Colours) where
+  /-- The centre of the cylinder. -/
   centre : Bits
+  /-- The centre lies in the perfect set. -/
   mem : centre ∈ C.kernel
+  /-- The number of coordinates fixed by the cylinder. -/
   width : ℕ
 
 namespace Node
 
 variable {C : Colours} (p : C.Node)
 
+/-- The cylinder of a node. -/
 def body := cylinder p.centre p.width
 
 theorem centre_mem : p.centre ∈ p.body := self_mem_cylinder _ _
@@ -82,6 +90,7 @@ theorem split : ∃ f : Bool → C.Node, (∀ b, (f b).body ⊆ p.body ∧ p.wid
   exact (Nat.lt_succ_self _).not_ge
     ((mem_cylinder_iff_le_firstDiff hn _).mp (mem_cylinder_iff_eq.mpr he))
 
+/-- Two disjoint smaller cylinders centred in the perfect set. -/
 def fork : Bool → C.Node := p.split.choose
 
 theorem part (b : Bool) : (p.fork b).body ⊆ p.body := (p.split.choose_spec.1 b).1
@@ -90,6 +99,7 @@ theorem wider (b : Bool) : p.width < (p.fork b).width := (p.split.choose_spec.1 
 
 theorem apart : Disjoint (p.fork false).body (p.fork true).body := p.split.choose_spec.2
 
+/-- The two parts of the first smaller cylinder. The second one is kept for a mark. -/
 def child : Bool → C.Node := (p.fork false).fork
 
 theorem inside (b : Bool) : (p.child b).body ⊆ p.body :=
@@ -105,6 +115,7 @@ theorem available (n : ℕ) : ((p.fork true).body ∩ C.sets n).Nonempty :=
   mem_closure_iff.mp (C.dense n (p.fork true).mem) _ (p.fork true).opened
     (p.fork true).centre_mem
 
+/-- A point of the set with index `n` in the cylinder kept for the mark. -/
 def mark (n : ℕ) := (p.available n).choose
 
 theorem reserved (n : ℕ) : p.mark n ∈ (p.fork true).body :=

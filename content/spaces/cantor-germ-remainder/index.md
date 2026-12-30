@@ -61,3 +61,10 @@ bijection onto the Cantor set, but has
 Despite this large discrete subspace, every uncountable set
 contains a [countable subset with continuum many accumulation points](results/accumulation.md).
 In particular the space has [countable extent](countable-extent.md).
+Even [countably many sets at once](results/simultaneous.md) have
+common accumulation points when their closures in the Cantor set
+have uncountable intersection. It follows that the space is
+[ultranormal](ultranormal.md) and
+[countably paracompact](countably-paracompact.md). It is
+[shrinking](shrinking.md) if and only if the
+[continuum hypothesis](../../axioms/ch.md) holds.

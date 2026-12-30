@@ -1,7 +1,7 @@
 ---
-name: Counting traces of compact open sets on Lindelöf spaces
+name: 'A continuous map from a Lindelöf space to a space with a σ-locally finite $k$-network has only countably many preimages of compact open sets'
 kind: general
-concerns: {properties: [sigma-locally-finite-k-network, lindelof, compact-open-basis]}
+concerns: {properties: [sigma-locally-finite-k-network, lindelof]}
 status: lean
 lean: TopologyByExample.CompactOpenTraces.countable
 ---
