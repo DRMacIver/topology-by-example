@@ -7769,6 +7769,7 @@ public import TopologyByExample.Theorems.CountableSupportCoarse
 public import TopologyByExample.Theorems.CountableTargets
 public import TopologyByExample.Theorems.CountableTightness.Families
 public import TopologyByExample.Theorems.CountableTorus
+public import TopologyByExample.Theorems.CountablyCompactClosure
 public import TopologyByExample.Theorems.CountablyCompactPerfectlyNormalWeight
 public import TopologyByExample.Theorems.CountablyParacompactCwh
 public import TopologyByExample.Theorems.CountablyParacompactRelative

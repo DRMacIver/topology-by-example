@@ -12,7 +12,8 @@ Then $H_n(X;R)=0$ for all commutative rings $R$ and all $n\ge 2$.
 
 ## Proof
 
-The initial chart and each new chart are contractible. The overlap
+The initial chart and each new chart are contractible. The initial
+chart has no earlier charts, so its overlap is empty. The overlap
 of a new chart with the earlier union is the disjoint union of two
 contractible open sets. Its positive homology therefore vanishes.
 In degree $n\ge 2$ these are exactly the conditions for

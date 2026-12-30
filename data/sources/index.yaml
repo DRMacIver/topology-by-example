@@ -1097,6 +1097,17 @@
   doi: 10.1112/jlms/s2-14.3.505
   notes: Not read directly. The bibliographic data comes from a later reference list.
 
+- id: wicke-worrell-1976-point-countability
+  kind: reference
+  authors: [Howard H. Wicke, John M. Worrell Jr.]
+  title: Point-countability and compactness
+  year: 1976
+  journal: Proceedings of the American Mathematical Society
+  volume: 55
+  pages: 427–431
+  url: https://doi.org/10.1090/S0002-9939-1976-0400166-X
+  notes: Not read directly. The theorem and bibliographic data come from later papers.
+
 - id: rudin-zenor-1976-normal-manifold
   kind: reference
   authors: [Mary Ellen Rudin, Phillip Zenor]

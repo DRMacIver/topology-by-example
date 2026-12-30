@@ -14,12 +14,18 @@ $$
 U_i\cap\left(B\cup\bigcup_{j<i}U_j\right)=L_i\cup R_i,
 $$
 where $L_i$ and $R_i$ are disjoint contractible open sets, both
-meeting $B$. Then at every basepoint the fundamental group of $X$
-is free on $I$.
+meeting $B$. We call this a well-ordered open cover with *two sides at
+each step*. Its *charts* are $B$, the *initial chart*, and the sets
+$U_i$. The *sides* of $U_i$ are $L_i$ and $R_i$.
+
+At every basepoint the fundamental group of $X$ is free on $I$.
 
 ## Proof
 
-Fix $x\in B$ and choose anchors $l_i\in L_i\cap B$ and $r_i\in R_i\cap B$.
+Fix $x\in B$ and write products in $\pi_1(X,x)$ with the last loop
+traversed on the left. Inversion identifies this group with the one
+using the opposite order, so the convention does not affect the
+conclusion. Choose anchors $l_i\in L_i\cap B$ and $r_i\in R_i\cap B$.
 Let $F$ be the free group on symbols $s_i$. Give the points of each
 chart labels in $F$. A path in one chart with initial point $a$ and
 final point $b$ has increment $k(b)^{-1}k(a)$ using the labels $k$
