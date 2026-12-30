@@ -23590,8 +23590,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems F43, p. 30",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems F43, p. 30; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Settled in ZFC.",
+      "status_notes": "Listed as open in Pearl (2003), Contributed Problems F43, p. 30. Proved here in ZFC.",
       "rank": 714,
       "id": "TBE-OP-0714"
     },
@@ -23671,8 +23671,8 @@
       ],
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems R6, p. 52",
-      "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems R6, p. 52; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "axioms_or_forcing_note": "Settled in ZFC.",
+      "status_notes": "Listed as open in Pearl (2003), Contributed Problems R6, p. 52. Proved here in ZFC.",
       "rank": 717,
       "id": "TBE-OP-0717"
     },
@@ -25687,7 +25687,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "New Classic Problems (Nyikos), Problem 11, p. 101",
       "axioms_or_forcing_note": "Consistency / independence question relative to ZFC (possibly involving forcing or large cardinals).",
-      "status_notes": "Open in Pearl (2003), New Classic Problems (Nyikos), Problem 11, p. 101; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Listed in Pearl (2003), New Classic Problems (Nyikos), Problem 11, p. 101. Both consistency directions are formalised here.",
       "rank": 788,
       "id": "TBE-OP-0788"
     },
@@ -26000,8 +26000,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 22, Problems 538-539, p. 364",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Continuous analogue of Jung's 1988 classification of maximal Cartesian closed categories of algebraic domains.",
+      "axioms_or_forcing_note": "Settled in ZFC.",
+      "status_notes": "Continuous analogue of Jung's 1988 classification of maximal Cartesian closed categories of algebraic domains. Proved here in ZFC.",
       "rank": 799,
       "id": "TBE-OP-0799"
     },
@@ -27558,7 +27558,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Open Problem 3.6.4, Sec. 3.6, p. 193",
       "axioms_or_forcing_note": "ZFC (C_p(X) is itself Raikov-complete as an additive group iff X is discrete).",
-      "status_notes": "Open in ZFC.",
+      "status_notes": "Proved here in ZFC.",
       "rank": 854,
       "id": "TBE-OP-0854"
     },
@@ -29056,8 +29056,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 67 (Kulesza-Levy-Matveev), Question 2, p. 727",
-      "axioms_or_forcing_note": "ZFC open; every metric space admits a completion preserving covering dimension dim",
-      "status_notes": "Open in ZFC; positive answer for a space with ind(X) = 0 would automatically yield a metric space with ind = 0 and Ind >= 1.",
+      "axioms_or_forcing_note": "Settled in ZFC. Every metric space admits a completion preserving covering dimension.",
+      "status_notes": "Proved here in ZFC, for a space with ind = 0 all of whose completions have larger small inductive dimension.",
       "rank": 907,
       "id": "TBE-OP-0907"
     },
@@ -29223,8 +29223,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 129, p. 385",
-      "axioms_or_forcing_note": "ZFC open problem; Schori (1965) constructed a universal chainable continuum, while Bing's ambient planar version remains open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Settled in ZFC. Schori (1965) constructed a universal chainable continuum. The question concerns Bing's planar version.",
+      "status_notes": "Refuted here in ZFC.",
       "rank": 913,
       "id": "TBE-OP-0913"
     },
@@ -29392,8 +29392,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 19 (Kato, Minimal Sets and Chaos in the Sense of Devaney on Continuum-Wise Expansive Homeomorphisms), Question 3.6, p. 273",
-      "axioms_or_forcing_note": "ZFC open problem; Kato proved every minimal set is 0-dimensional and there exist arbitrarily large minimal sets, while existence of a Cantor-set minimal set remains open.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Settled in ZFC. Kato proved that every minimal set is zero-dimensional and that there exist arbitrarily large minimal sets.",
+      "status_notes": "Proved here in ZFC.",
       "rank": 919,
       "id": "TBE-OP-0919"
     },
@@ -30154,7 +30154,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 15 (Pol-Torunczyk), Conjecture in Section 6A, p. 403",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Kulesza (1996) realized several families of subadditive sequences including (1, 1, 2, ...), while full realization remains open.",
+      "status_notes": "Kulesza (1996) realized several families of subadditive sequences including (1, 1, 2, ...). The full realization is proved here in ZFC.",
       "rank": 946,
       "id": "TBE-OP-0946",
       "difficulty": "D3",
@@ -34520,7 +34520,7 @@
       "source_id": "tkachuk-2011-cp-theory-vol1",
       "locator": "Vol. 1, Open Problem 4.6.7 (cardinality kappa), p. 457",
       "axioms_or_forcing_note": "ZFC (pure C_p-theory)",
-      "status_notes": "Open in ZFC as of 2026. Published in Arhangel'skii (1988a).",
+      "status_notes": "Published in Arhangel'skii (1988a). Proved here in ZFC.",
       "rank": 1101,
       "id": "TBE-OP-1101"
     },
@@ -34915,7 +34915,7 @@
       ],
       "source_id": "tkachuk-2016-cp-theory-vol4",
       "locator": "Vol. 4, Open Problem 4.5.1, p. 658",
-      "axioms_or_forcing_note": "Open in ZFC; compactness is known to be l-invariant.",
+      "axioms_or_forcing_note": "Settled in ZFC. Compactness is known to be l-invariant.",
       "status_notes": "Published in Arhangel'skii (1992b).",
       "rank": 1115,
       "id": "TBE-OP-1115"
@@ -36939,8 +36939,8 @@
       ],
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Ch. 1 (Aarts–Oversteegen, Matchbox Manifolds), Question 20, p. 10",
-      "axioms_or_forcing_note": "ZFC open problem; orbits of flows on solenoids are all homeomorphic, while irrational torus-flow orbits remain open in general.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "Settled in ZFC.",
+      "status_notes": "Proved here in ZFC.",
       "rank": 1187,
       "id": "TBE-OP-1187"
     },
@@ -39045,8 +39045,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 2 (Steprāns), Question 3.3, p. 18; Ch. 7 (Hart-van Mill), Question 6, p. 104",
-      "axioms_or_forcing_note": "Open in ZFC; motivated by Shelah and Steprans's (1988) PFA proof of triviality.",
-      "status_notes": "Still open in Hart-van Mill (2025) as well.",
+      "axioms_or_forcing_note": "Independent of ZFC; motivated by Shelah and Steprans's (1988) PFA proof of triviality.",
+      "status_notes": "Listed as open in Hart and van Mill (2025). Both consistency directions are formalised here.",
       "rank": 1261,
       "id": "TBE-OP-1261"
     },
@@ -43614,8 +43614,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 25, Question 5.14 (?584), p. 421",
-      "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Countably many pairwise non-homeomorphic sigma-compact pre-Hilbert spaces are classical; whether continuum-many exist remains open.",
+      "axioms_or_forcing_note": "Settled in ZFC.",
+      "status_notes": "Countably many pairwise non-homeomorphic sigma-compact pre-Hilbert spaces are classical. The existence of continuum many is proved here in ZFC.",
       "rank": 1421,
       "id": "TBE-OP-1421"
     },
@@ -47662,8 +47662,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 13, p. 11",
-      "axioms_or_forcing_note": "ZFC problem; consistent examples or partial results are known under additional axioms, while ZFC resolution remains open.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 41(1) (2023).",
+      "axioms_or_forcing_note": "Settled in ZFC.",
+      "status_notes": "Surveyed in QAGT 41(1) (2023). Settled here in ZFC by a countable Boolean group.",
       "rank": 1564,
       "id": "TBE-OP-1564"
     },
@@ -49731,7 +49731,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 37 (Prajs), Question 9, p. 348",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Proved here in ZFC.",
       "rank": 1638,
       "id": "TBE-OP-1638"
     },
@@ -51378,8 +51378,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9 (Reed), Problem 2.3, p. 167",
-      "axioms_or_forcing_note": "True under V = L (Fleissner 1974), and under MA for separable or size < c spaces (Alster-Przymusinski 1976, 1977); open in ZFC.",
-      "status_notes": "Open in ZFC.",
+      "axioms_or_forcing_note": "True under V = L (Fleissner 1974), and under MA for separable or size < c spaces (Alster-Przymusinski 1976, 1977); consistently false.",
+      "status_notes": "Independent of ZFC. The positive direction holds under diamond for stationary systems and GCH, and the negative direction in a ccc extension. Both are formalised here.",
       "rank": 1696,
       "id": "TBE-OP-1696"
     },
@@ -60114,7 +60114,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 6 (Dikranjan-Megrelishvili), Question 8.16, p. 309",
       "axioms_or_forcing_note": "ZFC question; proved for abelian groups (Theorem 8.15) and for h-sequentially complete nilpotent groups.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Proved here in ZFC.",
       "rank": 2004,
       "id": "TBE-OP-2004"
     },
@@ -61690,8 +61690,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 20(4), p. 641",
-      "axioms_or_forcing_note": "ZFC (an affirmative answer would immediately resolve van Mill's problem on infinite-dimensional compacta whose finite powers lack 1-dimensional subsets).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "axioms_or_forcing_note": "Settled in ZFC. The proof uses compacta whose finite powers lack one-dimensional subsets.",
+      "status_notes": "Refuted here in ZFC.",
       "rank": 2061,
       "id": "TBE-OP-2061"
     },
@@ -336991,7 +336991,8 @@
       "difficulty": "D2",
       "difficulty_reason": "A possible approach is to represent the image of the two-point space as a compact Boolean algebra and extend its power representation from finite spaces to all compacta via inverse limits and quotients.",
       "literature_search": "A December 2026 search for multiplicative normal functors and power functors on compacta found work on normal functors but no proof of the exact uncountable-weight assertion.",
-      "follow_up_to": "TBE-OP-3777"
+      "follow_up_to": "TBE-OP-3777",
+      "points": 30
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.BaireCodingQuestions.RemotelySequentialGroup",
@@ -337026,7 +337027,8 @@
       "follow_up_to": "TBE-OP-1562",
       "difficulty": "D2",
       "difficulty_reason": "A candidate counterexample is a countable analytic group that is remotely sequential but nonsequential. Refuting the implication also requires a model of the axiom.",
-      "model_question": "consistent_not"
+      "model_question": "consistent_not",
+      "points": 30
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.BaireCodingQuestions.StronglyGroomedGroup",
@@ -337061,7 +337063,8 @@
       "difficulty_reason": "The dichotomy from large cardinals gives a classification, but deducing it from the Definable Ideal Axiom alone requires controlling the sequential coreflection.",
       "literature_search": "A December 2026 search of Hrušák and Shibakov’s survey and later work found the large-cardinal result and no decision from this version of the axiom alone.",
       "follow_up_to": "TBE-OP-1563",
-      "model_question": "consistent_not"
+      "model_question": "consistent_not",
+      "points": 120
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RegularMcpQuestion.SingleMeasurableRegularNonCwhMcp",
@@ -337096,7 +337099,8 @@
       "model_question": "consistent_not",
       "difficulty": "D3",
       "difficulty_reason": "A second measurable cardinal supplies a second ultrafilter in the known regular construction. The one-ultrafilter grid fails regularity at its extra point.",
-      "literature_search": "A December 2026 search for regular MCP spaces from a single measurable cardinal found the bounds of Good and Knight but no decision of the regular variant."
+      "literature_search": "A December 2026 search for regular MCP spaces from a single measurable cardinal found the bounds of Good and Knight but no decision of the regular variant.",
+      "points": 60
     }
   ],
   "legacy_points": {

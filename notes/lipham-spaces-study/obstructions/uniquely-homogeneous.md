@@ -10,7 +10,7 @@ proves Lemma U, a version of Lemma V for monotone admissibility of whole
 cosets, and the corresponding reduction in ZFC. Separately, the
 [coordinate argument](../../deferred-proofs/boolean-lipham.md) gives a
 uniquely homogeneous Lipham space under $\operatorname{cov}(\mathcal M)=\mathfrak c$,
-in particular under CH. The ZFC existence question remains open here.
+in particular under CH. A ZFC example was formalised later, in `OpenProblems/Resolved/TbeOp11259.lean`.
 The following is the earlier working notebook.
 
 **Status (stage 2, 2026-12-18): not settled.** The best informal results are two ZFC lemmas (U, V). Together

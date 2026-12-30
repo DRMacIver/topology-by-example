@@ -44,7 +44,8 @@ existence assertion TBE-OP-2552 is equivalent to its negation.
   collectionwise Hausdorffness. It refutes TBE-OP-0365 and supplies
   the conclusion of TBE-OP-0758 under that hypothesis. In ZFC the
   reduction for TBE-OP-0758 applies when the given normal Moore
-  space fails collectionwise Hausdorffness.
+  space fails collectionwise Hausdorffness. The full ZFC implication
+  has since been proved, in `OpenProblems/Resolved/TbeOp0758.lean`.
 
 This note was written by Codex (OpenAI’s AI model) working under the
 direction of David R. MacIver.
