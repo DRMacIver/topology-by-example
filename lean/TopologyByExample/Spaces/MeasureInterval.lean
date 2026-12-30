@@ -124,12 +124,12 @@ theorem example_null_sets (A : Set Example) :
 /-- A Borel subspace is normal exactly when it is null, or discrete. -/
 theorem example_normal_borel {A : Set Example} (hA : @MeasurableSet _ (borel Example) A) :
     List.TFAE [NormalSpace A, volume (project '' A) = 0, DiscreteTopology A] := by
-  have hs : StronglyChoquetSpace A := ((measurable_subspaces finite measurable A).out 1 3).mp hA
+  have hs : StronglyChoquetSpace A := ((measurable_subspaces finite measurable A).out 2 4).mp hA
   have h := normal_strong finite (IsEmbedding.subtypeVal (p := (· ∈ A)))
   rw [range_comp, Subtype.range_val] at h
-  tfae_have 1 → 2 := fun hn ↦ (h.out 0 1).mp ⟨hn, hs⟩
-  tfae_have 2 → 3 := (h.out 1 2).mp
-  tfae_have 3 → 1 := fun hd ↦ ((h.out 2 0).mp hd).1
+  tfae_have 1 → 2 := fun hn ↦ (h.out 1 2).mp ⟨hn, hs⟩
+  tfae_have 2 → 3 := (h.out 2 3).mp
+  tfae_have 3 → 1 := fun hd ↦ ((h.out 3 1).mp hd).1
   tfae_finish
 
 /-- Every power is ccc and strongly Choquet. -/

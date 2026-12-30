@@ -5718,7 +5718,10 @@ General results extracted from solutions of open problems:
   `Characterisation` identifies the locally countable Hausdorff closed subspaces of
   countably compact hereditarily separable spaces with real charts.
   `Trace` and `CoverProfile` treat closures of neighbourhoods of the centres,
-  quasi-H-closedness and countable dimension. `Growth`, `Windows`, `Wrap`,
+  quasi-H-closedness and countable dimension. `Poles`, `Collapse`, `Contact`
+  and `High` study neighbourhoods of the omitted points and bound the covering
+  dimension below by two, and `OrderedArcs` shows that arc connected locally
+  orderable spaces are semi-Hausdorff. `Growth`, `Windows`, `Wrap`,
   `FirstCircle`, `Shared`, `WindowsOrder`, `Between`, `Sweep`, `LastCircle`,
   `CentreWindows`, `CentreOrder`, `Ordered` and `OrderedCover` build a well-ordered
   cover by real charts, and `Calculation` computes the fundamental group and
