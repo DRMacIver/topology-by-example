@@ -26,7 +26,7 @@ applies.
 $q:J\to M$ given by $q(x)=(x,-1/2)$. Every point of $M$ has a chart
 meeting only countably many lower fibres, so that chart has countable
 inverse image. For a closed set $S$, the closure of $q^{-1}(S)$ lies
-in the lower trace of $S$. The [normality argument](normal-hausdorff.md)
+in the lower trace $D(S\cap B)$ of $S$. The [normality argument](normal-hausdorff.md)
 shows that disjoint closed sets have lower traces with countable
 intersection. Since $J$ is second countable and all its nonempty
 open sets are uncountable, the

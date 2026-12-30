@@ -14,6 +14,13 @@ lean:
   module: TopologyByExample.Spaces.OstaszewskiFanConsequences
 forms:
   subject: the compact fan over Ostaszewski’s space
+references:
+- source: ostaszewski-1976-perfectly-normal
+  locator: "pp. 505–516"
+  note: "the base space, constructed from diamond"
+- source: encyclopedia-general-topology
+  locator: "pp. 166, 175"
+  note: "for the base space and the role of diamond"
 ---
 ## Definition
 

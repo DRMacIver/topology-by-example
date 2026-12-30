@@ -8,15 +8,17 @@ lean: TopologyByExample.OstaszewskiFan.quotient_fold
 ---
 ## Statement
 
-Let $X$ be a [Hausdorff](../properties/t2.md) space with
-[compact neighbourhoods](../properties/weakly-locally-compact.md).
-Write $X^*$ for its [one-point compactification](../operators/one-point-compactification.md).
+For any space $X$ write $X^*$ for its
+[one-point compactification](../operators/one-point-compactification.md).
 Call
 $$
 F(X)=\bigl(X\times(0,1]\bigr)^*
 $$
 the **compact fan** over $X$, with apex $a$ the added point.
-The map
+
+Suppose $X$ is [Hausdorff](../properties/t2.md) with
+[compact neighbourhoods](../properties/weakly-locally-compact.md).
+Then the map
 $$
 q\colon X^*\times[0,1]\longrightarrow F(X)
 $$

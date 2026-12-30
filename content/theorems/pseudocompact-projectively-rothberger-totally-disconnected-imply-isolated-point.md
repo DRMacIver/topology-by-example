@@ -1,5 +1,5 @@
 ---
-name: An isolated point from projective Rothberger
+name: An isolated point in totally disconnected projectively Rothberger spaces
 kind: implication
 hypotheses: [pseudocompact, totally-disconnected, projectively-rothberger]
 conditions: [nonempty]

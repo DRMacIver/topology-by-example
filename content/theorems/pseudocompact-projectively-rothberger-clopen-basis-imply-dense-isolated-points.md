@@ -1,5 +1,5 @@
 ---
-name: Dense isolated points from a clopen basis and projective Rothberger
+name: Dense isolated points in zero-dimensional projectively Rothberger spaces
 kind: implication
 hypotheses: [pseudocompact, totally-disconnected, zero-dimensional, projectively-rothberger]
 conclusion: dense-isolated-points

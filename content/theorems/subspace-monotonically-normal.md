@@ -5,6 +5,9 @@ concerns:
   properties: [monotonically-normal]
 status: lean
 lean: TopologyByExample.monotoneNormal_of_embedding
+references:
+  - source: borges-1972-four-generalizations
+    locator: Section 3, result 5, p. 76
 ---
 ## Statement
 

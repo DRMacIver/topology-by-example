@@ -7,6 +7,9 @@ axioms: [pfa]
 lean_proof: "fun s hs ↦ (@TopologyByExample.CompactHausdorff.closure_compact_tight_of_pfa_t5 X t h1 h2 h3 a1 s hs).1"
 status: lean
 lean: TopologyByExample.CompactHausdorff.closure_compact_tight_of_pfa_t5
+references:
+  - source: nyikos-soukup-velickovic-1995
+    locator: Corollary 1.4, p. 14
 ---
 ## Statement
 

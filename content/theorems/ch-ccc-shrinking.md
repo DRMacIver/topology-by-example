@@ -33,4 +33,4 @@ normal Hausdorff, countably paracompact and separable, hence
 [satisfies the countable chain condition](separable-implies-countable-chain-condition.md).
 It has countable extent, so it is even
 [collectionwise normal](countable-extent-normal-hausdorff-implies-collectionwise-normal.md).
-Its [shrinking property implies CH](../spaces/translation-rudin-manifold/shrinking.md). $\blacksquare$
+In particular it is collectionwise Hausdorff. Its [shrinking property implies CH](../spaces/translation-rudin-manifold/shrinking.md). $\blacksquare$

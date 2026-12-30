@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [realcompact, normal-hausdorff, gdelta-points]}
 status: lean
 lean: TopologyByExample.RudinDiagonal.realcompact_iff_fibres
+references:
+  - {source: isiwata-1967-mappings, locator: "Theorem 5.4, p. 466", note: "The analogous criterion for closed maps, without the condition on points."}
 ---
 ## Statement
 

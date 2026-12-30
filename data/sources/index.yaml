@@ -1022,6 +1022,14 @@
   pages: 71–76
   url: https://arxiv.org/abs/1901.01420v3
 
+- id: borges-1972-four-generalizations
+  kind: reference
+  authors: [C. R. Borges]
+  title: Four generalizations of stratifiable spaces
+  year: 1972
+  publisher: General Topology and its Relations to Modern Analysis and Algebra (Third Prague Topological Symposium, 1971), Academia, Prague, 73–76
+  url: http://dml.cz/dmlcz/700790
+
 - id: ceder-1964-maximally-resolvable
   kind: reference
   authors: [J. G. Ceder]
@@ -1047,6 +1055,15 @@
   notes: >-
     Not read directly. Theorem A is cited as in Juhász, Tkachuk and Wilson, arXiv 1610.04506.
 
+- id: isiwata-1967-mappings
+  kind: reference
+  authors: [Takesi Isiwata]
+  title: Mappings and spaces
+  year: 1967
+  journal: Pacific Journal of Mathematics
+  volume: 20
+  url: https://msp.org/pjm/1967/20-3/pjm-v20-n3-p07-p.pdf
+
 - id: kakol-leiderman-2021-distinguished
   kind: reference
   authors: [Jerzy Kąkol, Arkady Leiderman]
@@ -1068,6 +1085,17 @@
   isbn: null
   url: https://www.mathnet.ru/eng/sm2602
   notes: Only the abstract was consulted.
+
+- id: ostaszewski-1976-perfectly-normal
+  kind: reference
+  authors: [A. J. Ostaszewski]
+  title: On countably compact, perfectly normal spaces
+  year: 1976
+  journal: Journal of the London Mathematical Society
+  volume: 14
+  pages: 505–516
+  doi: 10.1112/jlms/s2-14.3.505
+  notes: Not read directly. The bibliographic data comes from a later reference list.
 
 - id: rudin-zenor-1976-normal-manifold
   kind: reference
