@@ -1,35 +1,36 @@
 ---
-name: 'Prescribing dense sets and tuples in a free shift orbit'
+name: 'Countably many infinite sets and a countable tuple can be made dense along one free orbit of the shift'
 kind: general
 concerns:
   properties: [countable, baire, homogeneous, countable-pi-weight]
 status: lean
-lean: TopologyByExample.ShiftOrbit.Escapes.exists_action
+lean: TopologyByExample.ShiftOrbit.Escapes.exists_shift
 ---
 ## Statement
 
-Let $G$ be a countably infinite group. Give
-$P=\mathbb N^G$ the product topology, and act by
-$(T_g x)(b)=x(bg)$. Let $\mathcal F$ be any countable family of
-infinite subsets of $G$.
+Let $G$ be a countably infinite group. Enumerating $G$ identifies
+$P=\mathbb N^G$ with [Baire space](../spaces/baire-space/index.md). Let
+$G$ act on $P$ by $(T_g x)(b)=x(bg)$. Let $\mathcal F$ be a countable
+family of infinite subsets of $G$. Let $I$ be a countable set, $J$ an
+infinite set, and $L_i\colon J\to G$ for $i\in I$ functions with finite
+fibres such that $j\mapsto L_i(j)L_k(j)^{-1}$ has finite fibres
+whenever $i\ne k$.
 
-One can choose $x\in P$ with a free dense orbit, such that
-$\{T_gx:g\in A\}$ is dense for every $A\in\mathcal F$.
-There is also a simultaneous version. Let $I$ be countable and
-let $L_i\colon J\to G$ for $i\in I$, where $J$ is infinite.
-Suppose each $L_i$ has finite fibres and, for $i\ne k$,
-$j\mapsto L_i(j)L_k(j)^{-1}$ has finite fibres. We may require
-$$
-\{(T_{L_i(j)}x)_{i\in I}: j\in J\}
-$$
-to be dense in $P^I$. These densities persist in every
-[clopen lift of the orbit](shift-orbit-topology.md) and the
-corresponding power.
+The action is [mixing](shift-orbit-topology.md), and there is a point
+$x\in P$ such that
+
+* the map $g\mapsto T_gx$ is injective with dense image,
+* $\{T_gx:g\in A\}$ is dense in $P$ for every $A\in\mathcal F$,
+* $\{(T_{L_i(j)}x)_{i\in I}:j\in J\}$ is dense in $P^I$.
+
+For every free ultrafilter $r$ on $\mathbb N$, each $A\in\mathcal F$ is
+then dense in the [lifted orbit](shift-orbit-topology.md) $X_r$ of $x$,
+and $\{(L_i(j))_{i\in I}:j\in J\}$ is dense in $X_r^I$.
 
 ## Proof
 
-The action is mixing. Given two nonempty open cylinders, say on
-finite sets of coordinates $E,F\subseteq G$, the requirements
+For mixing, take two nonempty open cylinders $U,V$, say on
+finite sets of coordinates $E,F\subseteq G$. The requirements
 $z\in U$, $T_g z\in V$ concern disjoint coordinates whenever
 $g\notin F^{-1}E$. They can then be met simultaneously.
 

@@ -79,8 +79,20 @@ theorem Escapes.exists_action [Countable G] [Infinite G] [Countable I] [Infinite
     ∃ a : Action G, (∀ B ∈ F, Dense (a.orbit '' B)) ∧
       ∀ r, DenseRange (fun j i ↦ a.pt r (L j i)) := by
   let e : G ≃ ℕ := Classical.choice nonempty_equiv_of_countable
-  obtain ⟨a, ha, hd⟩ := exists_action_extra e hc hi
+  obtain ⟨a, _, ha, hd⟩ := exists_action_extra e hc hi
     (fun t ↦ DenseRange (fun j i ↦ t (L j i))) (h.generic e)
   exact ⟨a, ha, fun r ↦ a.dense_tuples r hd⟩
+
+/-- The same prescriptions for the shift action itself, in Baire space and in every lift. -/
+theorem Escapes.exists_shift [Countable G] [Infinite G] [Countable I] [Infinite J]
+    (h : Escapes L) (e : G ≃ ℕ) {F : Set (Set G)} (hc : F.Countable)
+    (hi : ∀ B ∈ F, B.Infinite) :
+    ∃ a : Action G, a.move = shift e ∧ (∀ B ∈ F, Dense (a.orbit '' B)) ∧
+      DenseRange (fun j i ↦ a.orbit (L j i)) ∧
+      ∀ r, (∀ B ∈ F, Dense (a.pt r '' B)) ∧ DenseRange (fun j i ↦ a.pt r (L j i)) := by
+  obtain ⟨a, hm, ha, hd⟩ := exists_action_extra e hc hi
+    (fun t ↦ DenseRange (fun j i ↦ t (L j i))) (h.generic e)
+  exact ⟨a, hm, ha, hd, fun r ↦
+    ⟨fun B hB ↦ (a.dense_iff r B).mpr (ha B hB), a.dense_tuples r hd⟩⟩
 
 end TopologyByExample.ShiftOrbit

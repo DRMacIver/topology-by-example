@@ -63,4 +63,12 @@ theorem dense_progression (b k : ℤ) (hn : k ≠ 0) :
   have hs : Surjective (fun u : Unit → Space ↦ u ()) := fun y ↦ ⟨fun _ ↦ y, rfl⟩
   simpa [comp_def, advance] using hs.denseRange.comp hd (continuous_apply ())
 
+/-- Forward orbits of products of translations at distinct nonzero speeds, and one-sided
+arithmetic progressions, are dense. -/
+theorem dense_forward :
+    (∀ (I : Type) (k : I → ℤ), Injective k → (∀ i, k i ≠ 0) →
+      ∀ x : I → Space, DenseRange (fun n : ℕ ↦ (productShift k)^[n] x)) ∧
+    ∀ b k : ℤ, k ≠ 0 → DenseRange (fun n : ℕ ↦ point (b + k * n)) :=
+  ⟨fun _ _ hi hn ↦ all_orbits_dense hi hn, dense_progression⟩
+
 end TopologyByExample.ShiftOrbit

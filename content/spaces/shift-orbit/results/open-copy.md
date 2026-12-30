@@ -1,5 +1,5 @@
 ---
-name: 'Every nonempty open subset is a copy'
+name: 'Every nonempty open subset is homeomorphic to the whole space'
 order: 8
 status: lean
 lean: TopologyByExample.ShiftOrbit.open_copy

@@ -81,6 +81,16 @@ theorem Separated.powers (h : a.Separated f) (hij : i < j) {m n : ℕ}
   refine (IsLocallyConstant.iff_eventually_eq _).mpr fun z ↦ ?_
   exact (eventually_all.mpr fun k ↦ (hl k).eventually_eq z).mono fun _ hx ↦ funext hx
 
+/-- A separated sequence avoiding a small set of ultrafilters. Continuous maps into a member from
+subspaces of finite products of earlier members are locally constant. -/
+theorem ordered_family [Countable G] (a : Action G) {D : Set Free} (hd : #D < 2 ^ 𝔠) :
+    ∃ f : Stage → Free, (∀ i, f i ∉ D) ∧ a.Separated f ∧
+      ∀ (j : Stage) (n : ℕ) (s : Fin n → Stage), (∀ k, s k < j) →
+        ∀ (Z : Set ((k : Fin n) → a.Lift (f (s k)))) (u : Z → a.Lift (f j)),
+          Continuous u → IsLocallyConstant u := by
+  obtain ⟨f, hf, h⟩ := a.sequence hd
+  exact ⟨f, hf, h, fun _ _ _ hs _ _ hu ↦ h.locally_constant hs IsEmbedding.subtypeVal hu⟩
+
 end Action
 
 end TopologyByExample.ShiftOrbit

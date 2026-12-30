@@ -1,5 +1,5 @@
 ---
-name: 'Finite powers with only discrete common subspaces'
+name: 'Finite powers of distinct members of a separated sequence of lifted orbits have only discrete common subspaces'
 kind: general
 concerns:
   properties: [countable, homogeneous, discrete, countable-pi-weight]
@@ -8,9 +8,11 @@ lean: TopologyByExample.ShiftOrbit.Action.Separated.common_powers
 ---
 ## Statement
 
-For any two distinct members $X_\alpha,X_\beta$ of the
-[well-ordered family](ordered-shift-orbit-family.md), no nondiscrete
-space embeds in both $X_\alpha^m$ and $X_\beta^n$ for finite $m,n$.
+Let $X_\alpha,X_\beta$ be distinct members of a
+[separated sequence](ordered-shift-orbit-family.md) of
+[lifted orbits](shift-orbit-topology.md), and let $m,n$ be finite. Every
+space that embeds in both $X_\alpha^m$ and $X_\beta^n$ is
+[discrete](../properties/discrete.md).
 
 ## Proof
 

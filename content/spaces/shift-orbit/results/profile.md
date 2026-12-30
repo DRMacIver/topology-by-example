@@ -1,14 +1,20 @@
 ---
-name: 'Complete normality and K-analyticity without convergent sequences'
+name: 'The integer orbit is completely normal Hausdorff and K-analytic with countable π-character and no nontrivial convergent sequence'
 order: 6
 status: lean
 lean: TopologyByExample.ShiftOrbit.profile
 ---
 ## Statement
 
-The space is completely normal Hausdorff, homogeneous, of
-countable π-character and K-analytic. It has no nontrivial
-convergent sequence and does not embed in any Euclidean space.
+The space $X$ is
+[completely normal Hausdorff](../../../properties/completely-normal-hausdorff.md),
+[homogeneous](../../../properties/homogeneous.md) and
+[K-analytic](../../../properties/k-analytic.md), and it has
+[countable π-character](../../../properties/countable-pi-character.md). It
+has no
+[nontrivial convergent sequence](../../../properties/has-nontrivial-convergent-sequence.md)
+and is not
+[embeddable in a Euclidean space](../../../properties/embeddable-in-euclidean-space.md).
 
 ## Proof
 

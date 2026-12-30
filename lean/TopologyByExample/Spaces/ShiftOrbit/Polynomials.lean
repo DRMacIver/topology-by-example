@@ -71,16 +71,26 @@ theorem natural_escape : Escapes (fun n : ℕ ↦ values n) where
     (values_escape.pair i k he g h)
 
 theorem polynomial_action :
-    ∃ a : Action (Multiplicative ℤ), ∀ r,
-      DenseRange (fun (n : ℕ) P ↦ a.pt r (values n P)) := by
+    ∃ a : Action (Multiplicative ℤ), (∃ e : Multiplicative ℤ ≃ ℕ, a.move = shift e) ∧
+      DenseRange (fun (n : ℕ) P ↦ a.orbit (values n P)) ∧
+      ∀ r, DenseRange (fun (n : ℕ) P ↦ a.pt r (values n P)) := by
   have := countable_parameter
   have := labels_countable
   have := labels_infinite
-  obtain ⟨a, _, ha⟩ := natural_escape.exists_action countable_empty (by simp)
-  exact ⟨a, ha⟩
+  let e : Multiplicative ℤ ≃ ℕ := Classical.choice nonempty_equiv_of_countable
+  obtain ⟨a, hm, _, hd, ha⟩ := natural_escape.exists_shift e countable_empty (by simp)
+  exact ⟨a, ⟨e, hm⟩, hd, fun r ↦ (ha r).2⟩
 
 /-- The chosen integer action. -/
 def action := polynomial_action.choose
+
+/-- The chosen action is the shift, for some enumeration of the integers. -/
+theorem action_shift : ∃ e : Multiplicative ℤ ≃ ℕ, action.move = shift e :=
+  polynomial_action.choose_spec.1
+
+/-- The tuples of polynomial shifts of the starting point are dense in the power of Baire space. -/
+theorem action_dense : DenseRange (fun (n : ℕ) P ↦ action.orbit (values n P)) :=
+  polynomial_action.choose_spec.2.1
 
 /-- Fix one free shell ultrafilter for the concrete orbit. -/
 def prescription : Free := ⟨Ultrafilter.of atTop, Ultrafilter.of_le _⟩
@@ -101,7 +111,15 @@ def translation (k : ℤ) : Space ≃ₜ Space := action.left prescription (ofAd
 polynomial simultaneously. -/
 theorem dense_natural_values :
     DenseRange (fun (n : ℕ) (P : Parameter) ↦ point (P.val.eval n)) :=
-  polynomial_action.choose_spec prescription
+  polynomial_action.choose_spec.2.2 prescription
+
+/-- A starting point for the shift with dense polynomial tuples, and the density of the
+corresponding tuples of labels in the lift. -/
+theorem polynomial_tuples :
+    (∃ a : Action (Multiplicative ℤ), (∃ e : Multiplicative ℤ ≃ ℕ, a.move = shift e) ∧
+      DenseRange (fun (n : ℕ) P ↦ a.orbit (values n P))) ∧
+    DenseRange (fun (n : ℕ) (P : Parameter) ↦ point (P.val.eval n)) :=
+  ⟨⟨action, action_shift, action_dense⟩, dense_natural_values⟩
 
 /-- The corresponding statement at all integer times. -/
 theorem dense_values :

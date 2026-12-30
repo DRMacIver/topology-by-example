@@ -92,6 +92,16 @@ theorem nodec : NodecSpace (a.Lift r) := by
   · exact hx (project_injective he ▸ ha)
   exact hm (subset_closure (mem_image_of_mem _ ha))
 
+/-- The lift of a free dense orbit of a mixing action of an infinite group. -/
+theorem lift_properties [Infinite G] :
+    (∀ g k, a.left r g (a.pt r k) = a.pt r (g * k)) ∧
+    (∀ U V : Set (a.Lift r), IsOpen U → U.Nonempty → IsOpen V → V.Nonempty →
+      ∀ᶠ g in cofinite, ∃ x ∈ U, a.left r g x ∈ V) ∧
+    ¬ HasIsolatedPoint (a.Lift r) ∧ T2Space (a.Lift r) ∧ ZeroDimensionalSpace (a.Lift r) ∧
+    ExtremallyDisconnected (a.Lift r) ∧ NodecSpace (a.Lift r) ∧ CountablePiWeight (a.Lift r) :=
+  ⟨a.left_pt r, a.mixing_lift r, a.no_isolated r, inferInstance, inferInstance, a.extremal r,
+    a.nodec r, a.pi_weight r⟩
+
 end Action
 
 end TopologyByExample.ShiftOrbit

@@ -1,19 +1,19 @@
 ---
-name: 'Products of translations with every forward orbit dense'
+name: 'Products of translations at distinct nonzero speeds have every forward orbit dense'
 order: 2
 status: lean
-lean: TopologyByExample.ShiftOrbit.all_orbits_dense
+lean: TopologyByExample.ShiftOrbit.dense_forward
 ---
 ## Statement
 
-Let $I$ be any index set and $(k_i)_{i\in I}$ a family of
+Let $I$ be a set and $(k_i)_{i\in I}$ a family of
 distinct nonzero integers. Every forward orbit of the
 homeomorphism
 $$
 (x_i)_{i\in I}\longmapsto(x_i+k_i)_{i\in I}
 $$
-of $X^I$ is dense. In particular each infinite one-sided arithmetic
-progression with nonzero step is dense in $X$.
+of $X^I$ is dense. For all integers $b$ and $k\ne0$ the progression
+$\{b+kn:n=0,1,2,\ldots\}$ is dense in $X$.
 
 ## Proof
 

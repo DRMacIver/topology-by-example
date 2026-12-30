@@ -1,26 +1,26 @@
 ---
-name: 'Matching countable open sets while prescribing discrete points'
+name: 'Nonempty countable open sets in a crowded homogeneous zero-dimensional T₁ space are homeomorphic, with prescribed images of closed discrete sets'
 kind: general
 concerns:
   properties: [countable, homogeneous, zero-dimensional, t1, has-isolated-point]
 status: lean
-lean: TopologyByExample.ShiftOrbit.Patches.Rest.matching
+lean: TopologyByExample.ShiftOrbit.Patches.matching_subsets
 ---
 ## Statement
 
 Let $X$ be a [homogeneous](../properties/homogeneous.md),
 [zero-dimensional](../properties/zero-dimensional.md)
 [$T_1$](../properties/t1.md) space
-[without isolated points](../properties/has-isolated-point.md).
-Any two nonempty countable open subsets $U,V$ are homeomorphic.
-
-One can prescribe the images of marked points. Given closed discrete
-sets $A,B$ of $X$ with $A\subseteq U$, $B\subseteq V$, every
-bijection $f\colon A\to B$ extends to a homeomorphism $U\to V$.
+[without isolated points](../properties/has-isolated-point.md), and
+let $U,V$ be nonempty [countable](../properties/countable.md) open
+subsets. Let $A\subseteq U$ and $B\subseteq V$ be closed discrete
+subsets of $X$. Every bijection $f\colon A\to B$ extends to a
+homeomorphism $U\to V$.
 
 ## Proof
 
-Call $(x,y)\in U\times V$ admissible if both points are unmarked
+Call the points of $A$ and of $B$ *marked*. Call $(x,y)\in U\times V$
+admissible if $x\notin A$ and $y\notin B$,
 or $x\in A$ and $y=f(x)$. A nonempty open subset of $X$ cannot be
 contained in a discrete subspace, since isolating one of its points
 would give an isolated point of $X$. Thus admissible pairs project
@@ -46,5 +46,7 @@ same requirements.
 Each requested point is covered by its turn. We have partitioned
 both open sets into corresponding open pieces on which the chosen
 maps agree with all prescriptions. Gluing the maps and their
-inverses proves the claim. Taking both sets of marks empty gives the
-first assertion. $\blacksquare$
+inverses proves the claim. $\blacksquare$
+
+Taking $A$ and $B$ empty shows that any two nonempty countable open
+subsets of $X$ are homeomorphic.

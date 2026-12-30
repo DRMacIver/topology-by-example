@@ -72,6 +72,27 @@ theorem Rest.matching (r : Rest p q) (hc : ¬ HasIsolatedPoint X)
   obtain ⟨n, he⟩ := (show (x, y) ∈ range d from hd ▸ hx)
   exact ⟨n + 1, by simpa only [he] using (ht n).ny⟩
 
+/-- Two nonempty countable open sets are homeomorphic by a map extending any given bijection
+between closed discrete subsets of them. -/
+theorem matching_subsets (hc : ¬ HasIsolatedPoint X) {U V A B : Set X}
+    (hu : IsOpen U) (nu : U.Nonempty) (cu : U.Countable)
+    (hv : IsOpen V) (nv : V.Nonempty) (cv : V.Countable)
+    (ha : IsClosed A) (da : IsDiscrete A) (hb : IsClosed B) (db : IsDiscrete B)
+    (au : A ⊆ U) (bv : B ⊆ V) (f : A ≃ B) :
+    ∃ e : U ≃ₜ V, ∀ x : A, (e ⟨x.val, au x.property⟩).val = (f x).val := by
+  let p : A → X := Subtype.val
+  let q : A → X := Subtype.val ∘ f
+  have rp : range p = A := Subtype.range_val
+  have rq : range q = B := by
+    rw [show q = Subtype.val ∘ f from rfl, f.surjective.range_comp]
+    exact Subtype.range_val
+  have hp : Marked p := ⟨Subtype.val_injective, rp.symm ▸ ha, rp.symm ▸ da⟩
+  have hq : Marked q := ⟨Subtype.val_injective.comp f.injective, rq.symm ▸ hb, rq.symm ▸ db⟩
+  let r : Rest p q := ⟨U, V, hu, hv, nu, nv,
+    fun i ↦ ⟨fun _ ↦ bv (f i).property, fun _ ↦ au i.property⟩⟩
+  obtain ⟨e, he⟩ := r.matching hc hp hq cu cv
+  exact ⟨e, fun x ↦ (he ⟨x.val, au x.property⟩ x).mp rfl⟩
+
 /-- Without marks there is no constraint on a pair of open sets. -/
 theorem open_homeomorphic (hc : ¬ HasIsolatedPoint X)
     {U V : Set X} (hu : IsOpen U) (nu : U.Nonempty) (cu : U.Countable)

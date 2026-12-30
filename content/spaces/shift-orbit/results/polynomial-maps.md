@@ -1,14 +1,14 @@
 ---
-name: 'Polynomial maps continuous at one point'
+name: 'A polynomial map continuous at one point is constant or a translation'
 order: 3
 status: lean
-lean: TopologyByExample.ShiftOrbit.polynomial_continuousAt_iff
+lean: TopologyByExample.ShiftOrbit.polynomial_maps
 ---
 ## Statement
 
-A map $x\mapsto P(x)$ with $P\in\mathbb Z[t]$ is continuous at
-one point of $X$ if and only if it is constant or a translation.
-In all other cases its graph is dense in $X^2$.
+Let $P\in\mathbb Z[t]$. For every point $z$ of $X$, the map
+$n\mapsto P(n)$ of $X$ to itself is continuous at $z$ if and only if it is
+constant or a translation. In all other cases its graph is dense in $X^2$.
 
 ## Proof
 

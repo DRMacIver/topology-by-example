@@ -1,13 +1,13 @@
 ---
-name: 'Arbitrary bijections of discrete subsets extend'
+name: 'Every bijection between discrete subsets extends to a homeomorphism'
 order: 7
 status: lean
 lean: TopologyByExample.ShiftOrbit.extend_discrete
 ---
 ## Statement
 
-Every bijection of one discrete subset of $X$ onto another is the
-restriction of an autohomeomorphism.
+Every bijection from one discrete subset of $X$ onto another is the
+restriction of a homeomorphism of $X$ onto itself.
 
 ## Proof
 

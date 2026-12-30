@@ -1204,6 +1204,23 @@ classes and proves that sums of countable T₁ spaces are σ-closed-discrete.
 many zeros, giving strongly Choquet dense subspaces, and `Family` shows that
 there are 2^𝔠 of them with no common open pieces and a rigid sum.
 
+### Clopen refinements of group orbits
+
+`Theorems/ShiftOrbit` first matches countable open sets of crowded homogeneous
+zero-dimensional spaces piece by piece: `Marked`, `Step` and `Glue` give the
+construction, `Extension` prescribes images of closed discrete sets and `Copies`
+treats open subsets, countable sums and nodec spaces.
+`Action` defines free dense orbits of mixing actions on Baire space,
+`Direction` and `Lift` transport one shell ultrafilter along the orbit, and
+`Topology` and `Profile` give the properties of the resulting refinement.
+`Generic`, `Simultaneous` and `Tuples` find starting points with prescribed
+dense sets and tuples. `Shell` and `Images` recover the ultrafilter from
+subspaces and maps, `Selection` and `Family` choose a sequence of 2^𝔠 separated
+refinements, and `Maximal` puts them on any countably infinite group.
+`Spaces/ShiftOrbit` is the example on the integers. `Polynomials`, `Graphs`,
+`Arithmetic` and `Progressions` give the density of polynomial tuples and its
+consequences for polynomial maps, integer arithmetic and translations.
+
 ### Clopen refinements of Sierpiński sets under CH
 
 `Theorems/BooleanSierpinski` topologises a set of finite outer measure by traces

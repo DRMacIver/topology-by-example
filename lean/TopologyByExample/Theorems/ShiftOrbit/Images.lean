@@ -89,6 +89,12 @@ theorem discrete_common (h : r ∉ images Y) {i : Z → Y} {j : Z → a.Lift r}
   rw [← show j ⁻¹' {j z} = {z} from Set.ext fun x ↦ hj.injective.eq_iff]
   exact hl _
 
+/-- If the chosen filter does not occur in a space, continuous maps from its subspaces to the
+lift are locally constant, and only discrete subspaces embed in the lift. -/
+theorem subspace_maps (h : r ∉ images Y) {i : Z → Y} (hi : IsEmbedding i) {f : Z → a.Lift r}
+    (hf : Continuous f) : IsLocallyConstant f ∧ (IsEmbedding f → DiscreteTopology Z) :=
+  ⟨a.locally_constant (fun hr ↦ h (images_mono hi hr)) hf, fun hj ↦ a.discrete_common h hi hj⟩
+
 end Action
 
 end TopologyByExample.ShiftOrbit

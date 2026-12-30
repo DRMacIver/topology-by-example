@@ -1,14 +1,20 @@
 ---
-name: 'All normalized polynomial coordinates are simultaneously dense'
+name: 'The tuples of values of all nonzero integer polynomials without constant term are dense'
 order: 1
 status: lean
-lean: TopologyByExample.ShiftOrbit.dense_natural_values
+lean: TopologyByExample.ShiftOrbit.polynomial_tuples
 ---
 ## Statement
 
 Let $\mathcal P$ consist of the nonzero integer polynomials with
-zero constant term. The starting point required in the definition
-exists. In the resulting topology on $X=\mathbb Z$ the set
+zero constant term, and let $S=\mathbb N^{\mathbb Z}$ with the shifts
+$(T_kx)(j)=x(j+k)$. There is a point $x\in S$ with all shifts distinct
+such that
+$$
+\{(T_{P(n)}x)_{P\in\mathcal P}:n=0,1,2,\ldots\}
+$$
+is dense in $S^{\mathcal P}$. In the space $X$, whose underlying set is
+$\mathbb Z$, the set
 $$
 \{(P(n))_{P\in\mathcal P}:n=0,1,2,\ldots\}
 $$

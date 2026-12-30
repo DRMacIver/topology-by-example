@@ -82,18 +82,19 @@ requirements as well as any further generic condition. -/
 theorem exists_action_extra [Infinite G] {F : Set (Set G)} (hc : F.Countable)
     (hi : ∀ B ∈ F, B.Infinite) (P : (G → Branch) → Prop)
     (hp : ∀ᶠ x in residual Branch, P (fun g ↦ shift e g x)) :
-    ∃ a : Action G, (∀ B ∈ F, Dense (a.orbit '' B)) ∧ P a.orbit := by
+    ∃ a : Action G, a.move = shift e ∧ (∀ B ∈ F, Dense (a.orbit '' B)) ∧ P a.orbit := by
   have h : ∀ᶠ x in residual Branch, ∀ B ∈ F, Dense ((fun g ↦ shift e g x) '' B) :=
     (eventually_countable_ball hc).mpr fun B hB ↦ dense_generic e (hi B hB)
   obtain ⟨x, ⟨hx, hy⟩, hf, hd⟩ := (dense_of_mem_residual ((h.and hp).and
     ((free_generic e).and (dense_generic e (infinite_univ (α := G)))))).nonempty
   rw [image_univ] at hd
-  exact ⟨⟨shift e, shift_one e, shift_mul e, shift_mixing e, x, hf, hd⟩, hx, hy⟩
+  exact ⟨⟨shift e, shift_one e, shift_mul e, shift_mixing e, x, hf, hd⟩,
+    rfl, hx, hy⟩
 
 /-- There are no compatibility assumptions on the infinite sets. -/
 theorem exists_action [Infinite G] {F : Set (Set G)} (hc : F.Countable)
     (hi : ∀ B ∈ F, B.Infinite) : ∃ a : Action G, ∀ B ∈ F, Dense (a.orbit '' B) := by
-  obtain ⟨a, ha, _⟩ := exists_action_extra (Classical.choice nonempty_equiv_of_countable)
+  obtain ⟨a, _, ha, _⟩ := exists_action_extra (Classical.choice nonempty_equiv_of_countable)
     hc hi (fun _ ↦ True) (Eventually.of_forall fun _ ↦ trivial)
   exact ⟨a, ha⟩
 

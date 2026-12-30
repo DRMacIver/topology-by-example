@@ -80,6 +80,13 @@ theorem extend_discrete (hc : ¬ HasIsolatedPoint X) (hn : NodecSpace X)
   exact extend_marked hc (hn.closed_of_discrete da fun x _ h ↦ hc ⟨x, h⟩) da
     (hn.closed_of_discrete db fun x _ h ↦ hc ⟨x, h⟩) db f
 
+/-- Bijections between closed discrete sets extend, and in a nodec space so do those between
+arbitrary discrete sets. -/
+theorem extension (hc : ¬ HasIsolatedPoint X) {A B : Set X} (da : IsDiscrete A)
+    (db : IsDiscrete B) (h : (IsClosed A ∧ IsClosed B) ∨ NodecSpace X) (f : A ≃ B) :
+    ∃ e : X ≃ₜ X, ∀ x : A, e x = (f x).val :=
+  h.elim (fun hs ↦ extend_marked hc hs.1 da hs.2 db f) fun hn ↦ extend_discrete hc hn da db f
+
 end Patches
 
 end TopologyByExample.ShiftOrbit

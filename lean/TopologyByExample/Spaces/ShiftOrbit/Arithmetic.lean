@@ -113,4 +113,16 @@ theorem nowhere_continuous :
   exact ⟨nowhere_of_dense_graph dense_add, nowhere_of_dense_graph dense_mul,
     nowhere_of_dense_graph dense_neg⟩
 
+/-- Separate continuity of addition, the failures of continuity, and the dense graphs. -/
+theorem arithmetic :
+    (∀ x, Continuous (fun y ↦ operation (· + ·) (x, y)) ∧
+      Continuous (fun y ↦ operation (· + ·) (y, x))) ∧
+    ((∀ z, ¬ ContinuousAt (operation (· + ·)) z) ∧
+      (∀ z, ¬ ContinuousAt (operation (· * ·)) z) ∧
+      ∀ z, ¬ ContinuousAt (fun x ↦ point (-(point.symm x))) z) ∧
+    DenseRange (fun z ↦ (z, operation (· + ·) z)) ∧
+    DenseRange (fun z ↦ (z, operation (· * ·) z)) ∧
+    DenseRange (fun z ↦ (z, point (-(point.symm z)))) :=
+  ⟨separate_add, nowhere_continuous, dense_add, dense_mul, dense_neg⟩
+
 end TopologyByExample.ShiftOrbit

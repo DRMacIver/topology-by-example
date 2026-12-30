@@ -25,12 +25,11 @@ is dense in $S^{\mathcal P}$. Such a choice is
 [possible by Baire category](results/polynomial-tuples.md).
 
 Enumerate the integer coordinates by the natural numbers and fix
-a free ultrafilter $r$ on $\mathbb N$. Choose a
-[shell ultrafilter](../../theorems/branch-shell-ultrafilters.md)
-$p$ at $x$ with prescription $r$. Thus $p$ contains every residual
-set and the unions of shells prescribed by $r$, and for each dense
-open $D$ it contains an open $V$ with
-$\overline V\subseteq D\cup\{x\}$.
+a [free ultrafilter](../../glossary/filter-and-ultrafilter.md) $r$ on
+$\mathbb N$. Choose an ultrafilter $p$ on $S$ with the three properties
+of the [shell theorem](../../theorems/branch-shell-ultrafilters.md)
+for $x$ and $r$. In particular $p$ converges to $x$ and contains every
+residual set.
 
 The space $X$ has underlying set $\mathbb Z$. Its basic open sets
 are
@@ -42,10 +41,10 @@ of the orbit with its integer labels.
 
 ## Description
 
-Translation is a homeomorphism. Every infinite arithmetic
-progression is dense. In fact
-[simultaneous translations at distinct nonzero speeds](results/progressions.md)
-on a countable power have every forward orbit dense.
+Every translation is a homeomorphism, and every infinite arithmetic
+progression is dense. In fact a
+[product of translations at distinct nonzero speeds](results/progressions.md)
+has every forward orbit dense.
 Yet [addition is nowhere jointly continuous](results/arithmetic.md).
 Its graph is dense, as are the graphs of multiplication and
 negation. The only [polynomial maps](results/polynomial-maps.md)
@@ -63,5 +62,9 @@ extends to a homeomorphism of $X$.
 In the [rigid trace construction](../../theorems/rigid-clopen-traces.md),
 the ultrafilters were chosen to prohibit even local movement of
 points. Here a single choice is transported along the orbit.
-Varying that choice gives
-[as many distinct homeomorphism types as there are topologies on the integers](../../theorems/prescribed-dense-group-orbits.md).
+Varying the ultrafilter $r$ gives
+[$2^{2^{\aleph_0}}$ spaces](../../theorems/ordered-shift-orbit-family.md)
+on the same orbit, no two of which have a
+[common nondiscrete subspace](../../theorems/shift-orbit-finite-powers.md).
+There are [no more topologies than this](../../theorems/prescribed-dense-group-orbits.md)
+on the integers.

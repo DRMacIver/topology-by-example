@@ -1,15 +1,16 @@
 ---
-name: 'Dense arithmetic graphs and separate continuity'
+name: 'Addition is separately continuous but nowhere jointly continuous, and the graphs of the arithmetic operations are dense'
 order: 4
 status: lean
-lean: TopologyByExample.ShiftOrbit.nowhere_continuous
+lean: TopologyByExample.ShiftOrbit.arithmetic
 ---
 ## Statement
 
-Addition on $X$ is separately continuous and nowhere jointly
-continuous. Multiplication is nowhere jointly continuous, and
-negation is nowhere continuous. All three operations have dense
-graphs.
+Addition $X^2\to X$ is separately continuous and nowhere jointly
+continuous. Multiplication $X^2\to X$ is nowhere jointly continuous, and
+negation $X\to X$ is nowhere continuous. The graphs of all three
+operations are dense, in $X^3$ for addition and multiplication and in
+$X^2$ for negation.
 
 ## Proof
 

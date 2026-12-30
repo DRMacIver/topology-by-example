@@ -107,4 +107,11 @@ theorem polynomial_continuousAt_iff (P : ℤ[X]) (z : Space) :
   rw [he]
   exact (translation a).continuous.continuousAt
 
+/-- Constants and translations are continuous everywhere. All other polynomial maps are
+discontinuous everywhere and have dense graphs. -/
+theorem polynomial_maps (P : ℤ[X]) :
+    (∀ z, ContinuousAt (polynomial P) z ↔ (∃ a, P = C a) ∨ ∃ a, P = X + C a) ∧
+    ((∀ a, P ≠ C a) → (∀ a, P ≠ X + C a) → DenseRange (fun z ↦ (z, polynomial P z))) :=
+  ⟨polynomial_continuousAt_iff P, dense_graph⟩
+
 end TopologyByExample.ShiftOrbit
