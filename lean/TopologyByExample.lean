@@ -4226,6 +4226,7 @@ public import TopologyByExample.Spaces.BoundaryGerms.Arcs
 public import TopologyByExample.Spaces.BoundaryGerms.Dense
 public import TopologyByExample.Spaces.BoundaryGerms.Diagonal
 public import TopologyByExample.Spaces.BoundaryGerms.Distinct
+public import TopologyByExample.Spaces.BoundaryGerms.SquareCovers
 public import TopologyByExample.Spaces.BoundaryGerms.Exchange
 public import TopologyByExample.Spaces.BoundaryGerms.Interpolate
 public import TopologyByExample.Spaces.BoundaryGerms.Loops
