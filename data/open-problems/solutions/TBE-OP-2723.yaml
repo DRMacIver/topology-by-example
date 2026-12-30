@@ -1,0 +1,15 @@
+problem_id: TBE-OP-2723
+resolution: literature_resolution
+side: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2723.disproved
+points: 60
+notes: >-
+  Following Dobrowolski and Marciszewski, Failure of the Factor Theorem for Borel pre-Hilbert
+  spaces, Theorem 4.10 (2002), take square-summable sequences with finite rational coordinate
+  rank. An explicit retraction gives the finite-support points of the Hilbert cube. Brouwer's
+  fixed point theorem and a nested-balls argument rule out absorption by the countable power.

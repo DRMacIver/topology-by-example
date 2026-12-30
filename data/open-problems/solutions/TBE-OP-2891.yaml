@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2891
+resolution: proved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2504.proved2891
+points: 60
+notes: >-
+  The infinite-dimensional witness can be taken compact. Starting with a Rubin–Walsh compactum,
+  pass to its square if necessary. The fourth power contains a one-dimensional continuum.

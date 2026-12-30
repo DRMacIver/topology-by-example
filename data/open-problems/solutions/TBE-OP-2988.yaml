@@ -1,0 +1,17 @@
+problem_id: TBE-OP-2988
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2988.proved2988
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  In the constructible universe, label the spines by subsets of ω₁. Diamond-star gives clubs
+  where each label has an initial segment on a countable list. These guesses allow fan tails
+  avoiding all active rectangles at each ordinal. Diamond predicts traces of a proposed
+  separation and a diagonal choice of label contradicts separation. This establishes positive
+  consistency.

@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1721
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2988.proved1721
+forcing_declaration: TopologyByExample.Forcing.axLConsistentWithZFC
+points: 30
+notes: >-
+  In the constructible universe use the nonnormal product of TBE-OP-2988. Each fan is a closed
+  continuous image of a metric sum of convergent sequences. Leave two coordinates of a Σ-product
+  of fans free and encode initial segments of ω₁ using the other coordinates. Countable support
+  excludes the full initial segment, giving a closed copy of the nonnormal product and positive
+  consistency.

@@ -1,0 +1,12 @@
+problem_id: TBE-OP-2061
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2504.disproved2061
+points: 60
+notes: >-
+  A Rubin–Walsh compactum or its square contains no one-dimensional subspace but has one in its
+  square. This follows by constructing a one-dimensional continuum in the fourth power.

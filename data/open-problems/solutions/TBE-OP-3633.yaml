@@ -1,0 +1,13 @@
+problem_id: TBE-OP-3633
+resolution: disproved
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2504.disproved3633
+points: 60
+notes: >-
+  A Rubin–Walsh compactum has no positive-dimensional subspace with property C. Its fourth power
+  contains a one-dimensional continuum with property C, so the corresponding condition on closed
+  subspaces fails to pass to products.
