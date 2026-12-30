@@ -29,6 +29,8 @@ topology:
 2. **Šapirovskiĭ (1972) / Juhász (1971)**:
    * `maAlephOne_compact_t2_ccc_countablyTight_separable`: under `MA(ℵ₁)`, every compact Hausdorff
      space with the countable chain condition and countable tightness is separable.
+   * The same argument applies to regular spaces with a family of `ℵ₁` neighbourhood covers
+     detecting convergence of ultrafilters.
 3. **Szentmiklóssy (1980, Theorem 2.2)**:
    * `maAlephOne_compact_t2_hereditarilySeparable_perfectlyNormal`: under `MA(ℵ₁)`, every
      hereditarily separable compact Hausdorff space is perfectly normal (no compact S-spaces).
@@ -226,17 +228,20 @@ private theorem omegaOne_exists_gt_of_countable {s : Set OmegaOne} (hs : s.Count
 
 section SapirovskiiMA
 
-/-- Helper: in a compact `T₂` ccc space `X`, given a nonempty open set `O` with no nonempty
+/-- Helper: in a regular ccc space `X`, given a nonempty open set `O` with no nonempty
 separable open subset, for any countable set `C` there exists a sequence `U : ℕ → Set X` of
-nonempty open sets with `closure (U n) ⊆ O \ closure C` whose union is dense in `O`. -/
+nonempty open sets with `closure (U n) ⊆ O \ closure C` whose union is dense in `O`.
+Each also fits inside a member of a prescribed neighbourhood cover. -/
 private theorem exists_dense_open_seq_avoiding_countable {X : Type u} [TopologicalSpace X]
-    [CompactSpace X] [T2Space X]
+    [RegularSpace X]
+    (A : X → Set X) (ha : ∀ x, A x ∈ 𝓝 x)
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
       S.Countable)
     {O : Set X} (hOo : IsOpen O)
     (hOne : O.Nonempty) (hOnosep : ∀ V ⊆ O, IsOpen V → V.Nonempty → ¬SeparableSpace V)
     {C : Set X} (hCcnt : C.Countable) :
-    ∃ U : ℕ → Set X, (∀ n, IsOpen (U n) ∧ (U n).Nonempty ∧ closure (U n) ⊆ O \ closure C) ∧
+    ∃ U : ℕ → Set X, (∀ n, IsOpen (U n) ∧ (U n).Nonempty ∧
+      closure (U n) ⊆ O \ closure C ∧ ∃ x, U n ⊆ A x) ∧
       ∀ W ⊆ O, IsOpen W → W.Nonempty → ∃ n, (W ∩ U n).Nonempty := by
   classical
   have hOnondense : ∀ V ⊆ O, IsOpen V → V.Nonempty → (V \ closure C).Nonempty := by
@@ -255,7 +260,8 @@ private theorem exists_dense_open_seq_avoiding_countable {X : Type u} [Topologic
       mem_closure_iff.1 (hemp hyV) (G ∩ V) (hGo.inter hVo) ⟨hyW, hyV⟩
     exact ⟨⟨z, hzV⟩, hzG, hzC⟩
   let ℱ : Set (Set (Set X)) :=
-    {ℳ | (∀ U ∈ ℳ, IsOpen U ∧ U.Nonempty ∧ closure U ⊆ O \ closure C) ∧ ℳ.PairwiseDisjoint id}
+    {ℳ | (∀ U ∈ ℳ, IsOpen U ∧ U.Nonempty ∧ closure U ⊆ O \ closure C ∧ ∃ x, U ⊆ A x) ∧
+      ℳ.PairwiseDisjoint id}
   obtain ⟨ℳ, hℳmax⟩ : ∃ ℳ, Maximal (· ∈ ℱ) ℳ := by
     apply zorn_subset ℱ
     intro c hcS hch
@@ -271,15 +277,16 @@ private theorem exists_dense_open_seq_avoiding_countable {X : Type u} [Topologic
     obtain ⟨y, hyW, hynotC⟩ := hOnondense W hWO hWo hWne
     have hnhd : W ∩ (closure C)ᶜ ∈ 𝓝 y :=
       (hWo.inter isClosed_closure.isOpen_compl).mem_nhds ⟨hyW, hynotC⟩
-    obtain ⟨K, hKnhd, hKc, hKsub⟩ := exists_mem_nhds_isClosed_subset hnhd
+    obtain ⟨K, hKnhd, hKc, hKsub⟩ := exists_mem_nhds_isClosed_subset (inter_mem hnhd (ha y))
     obtain ⟨V, hVK, hVo, hyV⟩ := mem_nhds_iff.1 hKnhd
     have hVcl : closure V ⊆ O \ closure C :=
-      ((closure_minimal hVK hKc).trans hKsub).trans (inter_subset_inter_left _ hWO)
+      ((closure_minimal hVK hKc).trans (hKsub.trans inter_subset_left)).trans
+        (inter_subset_inter_left _ hWO)
     by_contra hno
     push Not at hno
     have hVdisj : ∀ U ∈ ℳ, Disjoint V U := fun U hU ↦
       disjoint_left.2 fun z hzV hzU ↦ by
-        have hmem : z ∈ W ∩ U := ⟨(hKsub (hVK hzV)).1, hzU⟩
+        have hmem : z ∈ W ∩ U := ⟨(hKsub (hVK hzV)).1.1, hzU⟩
         rw [hno U hU] at hmem
         exact hmem
     have hVnot : V ∉ ℳ := fun hV ↦
@@ -287,7 +294,7 @@ private theorem exists_dense_open_seq_avoiding_countable {X : Type u} [Topologic
     have hins : insert V ℳ ∈ ℱ := by
       refine ⟨?_, ?_⟩
       · rintro U (rfl | hU)
-        · exact ⟨hVo, ⟨y, hyV⟩, hVcl⟩
+        · exact ⟨hVo, ⟨y, hyV⟩, hVcl, y, hVK.trans (hKsub.trans inter_subset_right)⟩
         · exact hℳprop.1 U hU
       · intro U hU U' hU' hne
         rcases hU with rfl | hU <;> rcases hU' with rfl | hU'
@@ -359,8 +366,12 @@ end SapirovskiiMA
 
 /-- The sampling step in the MA argument. Each new countable sample can be
 restricted to a dense set prescribed by the previous samples. This also lets
-us control the fibres of a map when working with radial compacta. -/
-private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+us control the fibres of a map when working with radial compacta.
+The open sets at stage `α` each refine a member of the `α`th cover, so an
+ultrafilter through the generic filter converges. -/
+private theorem ma_sample_of_covers {X : Type u} [TopologicalSpace X] [RegularSpace X]
+    (A : OmegaOne → X → Set X) (ha : ∀ α x, A α x ∈ 𝓝 x)
+    (hc : ∀ f : Ultrafilter X, (∀ α, ∃ x, A α x ∈ f) → ∃ z, (f : Filter X) ≤ 𝓝 z)
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
       S.Countable)
     (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1))
@@ -381,7 +392,8 @@ private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2
     let Dlt : Set X := E ∪ ⋃ β : Iio α, (f β.val β.property).2
     let U : ℕ → Set X :=
       if hcnt : Dlt.Countable then
-        Classical.choose (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt)
+        Classical.choose (exists_dense_open_seq_avoiding_countable
+          (A α) (ha α) hccc hOo hOne hOnosep hcnt)
       else fun _ ↦ O
     (U, E)
   let seq : OmegaOne → (ℕ → Set X) × Set X := wellFounded_lt.fix recStep
@@ -409,19 +421,22 @@ private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2
     exact (hEcnt α).union (countable_iUnion fun β ↦ hEcnt β.val)
   have hU_spec : ∀ α : OmegaOne,
       (∀ n, IsOpen (U α n) ∧ (U α n).Nonempty ∧
-        closure (U α n) ⊆ O \ closure (E α ∪ ⋃ β : Iio α, E β.val)) ∧
+        closure (U α n) ⊆ O \ closure (E α ∪ ⋃ β : Iio α, E β.val) ∧
+        ∃ x, U α n ⊆ A α x) ∧
       ∀ W ⊆ O, IsOpen W → W.Nonempty → ∃ n, (W ∩ U α n).Nonempty := by
     intro α
     have hcnt := hDlt_cnt α
     have hUeq : U α =
-        Classical.choose (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt) := by
+        Classical.choose (exists_dense_open_seq_avoiding_countable
+          (A α) (ha α) hccc hOo hOne hOnosep hcnt) := by
       change (seq α).1 = _
       rw [hseq_eq α]
       dsimp only [recStep]
       rw [← hEeq α, dite_eq_left hcnt]
     rw [hUeq]
     exact Classical.choose_spec
-      (exists_dense_open_seq_avoiding_countable hccc hOo hOne hOnosep hcnt)
+      (exists_dense_open_seq_avoiding_countable
+          (A α) (ha α) hccc hOo hOne hOnosep hcnt)
   -- Apply `MA(ℵ₁)` to `SapCond O U`.
   have : Nonempty (SapCond O U) := ⟨⟨∅, by simpa using hOne⟩⟩
   have hCCC : SetTheory.CCC (SapCond O U) :=
@@ -474,21 +489,30 @@ private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2
     refine ⟨hgood.choose, hIntEq ▸ hgood.choose_spec.1, mem_iUnion.2 ⟨γ, ?_⟩⟩
     rw [hEeq γ]
     exact mem_iUnion.2 ⟨S', by simp only [pick, dite_eq_left hgood, mem_singleton_iff]⟩
-  have hdir : Directed (· ⊇ ·) (fun p : G ↦ closure ((O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D)) := by
+  let B (p : G) := (O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D
+  have hdir : Directed (· ⊇ ·) B := by
     intro p₁ p₂
     obtain ⟨q, hqG, hp₁q, hp₂q⟩ := hGfilt.2.1 p₁.val p₁.property p₂.val p₂.property
-    refine ⟨⟨q, hqG⟩, closure_mono (inter_subset_inter_left _ (inter_subset_inter_right _ ?_)),
-      closure_mono (inter_subset_inter_left _ (inter_subset_inter_right _ ?_))⟩
+    refine ⟨⟨q, hqG⟩, inter_subset_inter_left _ (inter_subset_inter_right _ ?_),
+      inter_subset_inter_left _ (inter_subset_inter_right _ ?_)⟩
     · exact biInter_subset_biInter_left hp₁q
     · exact biInter_subset_biInter_left hp₂q
   have : Nonempty G := hGfilt.1.to_subtype
-  obtain ⟨z, hz⟩ := IsCompact.nonempty_iInter_of_directed_nonempty_isCompact_isClosed
-    (fun p : G ↦ closure ((O ∩ ⋂ i ∈ p.val.S, U i.1 i.2) ∩ D)) hdir
-    (fun p ↦ (hmeetD p.val).mono subset_closure)
-    (fun _ ↦ isClosed_closure.isCompact) (fun _ ↦ isClosed_closure)
+  have hbase := hasBasis_iInf_principal hdir
+  have : (⨅ p : G, 𝓟 (B p)).NeBot := hbase.neBot_iff.mpr fun {p} _ ↦ hmeetD p.val
+  let f := Ultrafilter.of (⨅ p : G, 𝓟 (B p))
+  have hB (p : G) : B p ∈ (f : Filter X) :=
+    Ultrafilter.of_le _ (hbase.mem_iff.mpr ⟨p, trivial, subset_rfl⟩)
+  obtain ⟨z, hlim⟩ := hc f fun α ↦ by
+    obtain ⟨p, hp, n, hn⟩ := hGmeet (dset α) ⟨α, rfl⟩
+    obtain ⟨x, hx⟩ := ((hU_spec α).1 n).2.2.2
+    refine ⟨x, mem_of_superset (hB ⟨p, hp⟩) ?_⟩
+    exact inter_subset_left.trans (inter_subset_right.trans ((biInter_subset_of_mem hn).trans hx))
+  have hz (p : G) : z ∈ closure (B p) :=
+    mem_closure_iff_nhds.mpr fun _ hs ↦ nonempty_of_mem (inter_mem (hlim hs) (hB p))
   have hzD : z ∈ closure D := by
     obtain ⟨p₀, hp₀G⟩ := hGfilt.1
-    exact closure_mono inter_subset_right (mem_iInter.1 hz ⟨p₀, hp₀G⟩)
+    exact closure_mono inter_subset_right (hz ⟨p₀, hp₀G⟩)
   refine ⟨E, z, hEcnt, ?_, hzD, ?_⟩
   · intro α
     rw [hEeq α]
@@ -513,13 +537,30 @@ private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2
   have hzU : z ∈ closure (U α n) := by
     have hsub : (O ∩ ⋂ i ∈ p.S, U i.1 i.2) ∩ D ⊆ U α n :=
       inter_subset_left.trans (inter_subset_right.trans (biInter_subset_of_mem hn))
-    exact closure_mono hsub (mem_iInter.1 hz ⟨p, hpG⟩)
-  exact ((hU_spec α).1 n |>.2.2 hzU).2 hzF
+    exact closure_mono hsub (hz ⟨p, hpG⟩)
+  exact ((hU_spec α).1 n |>.2.2.1 hzU).2 hzF
 
-/-- **Šapirovskiĭ (1972) / Juhász (1971)**: under `MA(ℵ₁)`, every compact Hausdorff space with the
-countable chain condition and countable tightness is separable. -/
-theorem maAlephOne_compact_t2_ccc_countablyTight_separable {X : Type u} [TopologicalSpace X]
-    [CompactSpace X] [T2Space X] [CountablyTightSpace X]
+/-- The compact case of the sampling lemma, used in `CompactRadialMA`. -/
+private theorem ma_sample {X : Type u} [TopologicalSpace X] [CompactSpace X] [T2Space X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable)
+    (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1))
+    {O : Set X} (hOo : IsOpen O) (hOne : O.Nonempty)
+    (hOnosep : ∀ V ⊆ O, IsOpen V → V.Nonempty → ¬SeparableSpace V)
+    (good : Set X → Set X) (hg : ∀ C : Set X, C.Countable → Dense (good C)) :
+    ∃ (E : OmegaOne → Set X) (z : X), (∀ α, (E α).Countable) ∧
+      (∀ α, E α ⊆ O ∩ good (⋃ β : Iio α, E β.val)) ∧ z ∈ closure (⋃ α, E α) ∧
+      ∀ C ⊆ ⋃ α, E α, C.Countable → z ∉ closure C :=
+  ma_sample_of_covers (fun _ _ ↦ Set.univ) (fun _ _ ↦ univ_mem) (fun f ↦ by
+    obtain ⟨z, _, hz⟩ := isCompact_univ.ultrafilter_le_nhds' f univ_mem
+    exact fun _ ↦ ⟨z, hz⟩) hccc hMA hOo hOne hOnosep good hg
+
+/-- Under Martin's axiom at `ℵ₁`, a regular ccc space of countable tightness is separable
+if there are `ℵ₁` neighbourhood covers testing convergence of ultrafilters. -/
+theorem maAlephOne_covers_ccc_countablyTight_separable {X : Type u} [TopologicalSpace X]
+    [RegularSpace X] [CountablyTightSpace X]
+    (A : OmegaOne → X → Set X) (ha : ∀ α x, A α x ∈ 𝓝 x)
+    (hc : ∀ f : Ultrafilter X, (∀ α, ∃ x, A α x ∈ f) → ∃ z, (f : Filter X) ≤ 𝓝 z)
     (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
       S.Countable)
     (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) : SeparableSpace X := by
@@ -580,9 +621,22 @@ theorem maAlephOne_compact_t2_ccc_countablyTight_separable {X : Type u} [Topolog
         · exact hℳmax.1.2 hU hU' hne
     exact hVnot (hℳmax.2 hins (subset_insert V ℳsep) (mem_insert V ℳsep))
   obtain ⟨E, z, _, _, hz, havoid⟩ :=
-    ma_sample hccc hMA hOo hOne hOnosep (fun _ ↦ univ) (fun _ _ ↦ dense_univ)
+    ma_sample_of_covers A ha hc hccc hMA hOo hOne hOnosep (fun _ ↦ univ)
+      (fun _ _ ↦ dense_univ)
   obtain ⟨C, hC, hc, hzC⟩ := CountablyTightSpace.out (⋃ α, E α) z hz
   exact havoid C hC hc hzC
+
+/-- **Šapirovskiĭ (1972) / Juhász (1971)**: under `MA(ℵ₁)`, every compact Hausdorff space with the
+countable chain condition and countable tightness is separable. -/
+theorem maAlephOne_compact_t2_ccc_countablyTight_separable {X : Type u} [TopologicalSpace X]
+    [CompactSpace X] [T2Space X] [CountablyTightSpace X]
+    (hccc : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable)
+    (hMA : SetTheory.MartinsAxiomKappa (Cardinal.aleph 1)) : SeparableSpace X :=
+  maAlephOne_covers_ccc_countablyTight_separable (fun _ _ ↦ Set.univ)
+    (fun _ _ ↦ univ_mem) (fun f ↦ by
+      obtain ⟨z, _, hz⟩ := isCompact_univ.ultrafilter_le_nhds' f univ_mem
+      exact fun _ ↦ ⟨z, hz⟩) hccc hMA
 
 /-! ## Part 3: Szentmiklóssy (1980, Theorem 2.2) — `MA(ℵ₁) ⊢ Cmp ∧ T₂ ∧ hSep ⇒ T₆*` -/
 
