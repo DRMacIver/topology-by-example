@@ -1,5 +1,5 @@
 ---
-name: Rapid P-point neighbourhoods characterize the strong fan condition
+name: Rapid P-point neighbourhoods characterise countable strong fan tightness in extremally disconnected Hausdorff spaces
 kind: general
 concerns: {properties: [t2, extremally-disconnected, countable-strong-fan-tightness]}
 status: lean
@@ -17,9 +17,12 @@ with that point corresponding to the extra point.
 
 ## Proof
 
-Strong fan tightness implies ordinary fan tightness, giving the
+Strong fan tightness
+[implies fan tightness](countable-strong-fan-tightness-implies-countable-fan-tightness.md),
+giving the
 [open ultrafilter neighbourhoods](extremally-disconnected-fan-ultrafilter-neighbourhoods.md).
-The strong selection rule passes to subspaces, hence the corresponding
+The strong selection rule
+[passes to subspaces](fan-tightness-hereditary.md), hence the corresponding
 ultrafilters are [rapid P-points](single-ultrafilter-strong-fan-tightness.md).
 Conversely those neighbourhoods have the strong selection rule
 and are extremally disconnected. As in the finite selection case

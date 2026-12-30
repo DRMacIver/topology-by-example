@@ -1,5 +1,5 @@
 ---
-name: Rapid P-points and nondiscrete extremally disconnected spaces of countable strong fan tightness
+name: Nondiscrete extremally disconnected Hausdorff spaces of countable strong fan tightness exist exactly when rapid P-points exist
 kind: general
 concerns: {properties: [t2, discrete, extremally-disconnected, countable-strong-fan-tightness]}
 status: lean
@@ -16,8 +16,8 @@ on $\mathbb N$.
 ## Proof
 
 In such a space, a nonisolated point supplies the required ultrafilter
-by the [local characterization](extremally-disconnected-strong-fan-ultrafilter-neighbourhoods.md).
+by the [local characterisation](extremally-disconnected-strong-fan-ultrafilter-neighbourhoods.md).
 Conversely the [single ultrafilter space](../spaces/single-ultrafilter/index.md)
 of a rapid P-point is Hausdorff since the ultrafilter is free, and its
 extra point is nonisolated. The natural numbers are isolated,
-so the same characterization applies. $\blacksquare$
+so the same characterisation applies. $\blacksquare$

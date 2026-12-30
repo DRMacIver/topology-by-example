@@ -46,6 +46,11 @@ variable [TopologicalSpace X] {p : X → I}
 partition labelled by p. -/
 def Rows (p : X → I) : Prop := ∀ U : Set X, IsOpen U ↔ U.Nonempty → (p '' Uᶜ).Finite
 
+omit [TopologicalSpace X] in
+/-- The topology defined above is given by finite row complements. -/
+theorem rows_topology (p : X → I) : @Rows X I (topology p) p :=
+  fun _ ↦ Iff.rfl
+
 namespace Rows
 
 /-- A set contained in finitely many rows is closed. -/

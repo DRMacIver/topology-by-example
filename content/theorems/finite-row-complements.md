@@ -1,15 +1,17 @@
 ---
-name: 'Compact sets in the topology of finite row complements'
+name: In the topology of finite row complements the compact sets are those meeting each row in a finite set
 kind: general
 concerns:
-  properties: [compact, has-cofinite-topology, discrete]
+  properties: [compact, discrete]
 status: lean
 lean: TopologyByExample.FiniteRows.Rows.compact_iff
 ---
 ## Statement
 
-Partition $X$ into rows $R_i$, with arbitrary index set $I$.
-Declare the open sets to be $\varnothing$ and all sets whose
+Let $X$ be the union of disjoint rows $R_i$, indexed by labels $i$ in
+an arbitrary set $I$. A row may be empty, and a row or its label is
+*occupied* if the row is nonempty. In the *topology of finite row
+complements* the open sets are $\varnothing$ and all sets whose
 complements lie in the union of finitely many rows.
 Then $K\subseteq X$ is [compact](../properties/compact.md)
 if and only if every $K\cap R_i$ is finite.

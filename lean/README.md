@@ -5864,7 +5864,16 @@ General results extracted from solutions of open problems:
   strong fan tightness and fails the Reznichenko property.
   `Theorems/UltrafilterFan` characterises fan tightness of these extensions, by
   P-points for finite selections (`Finite`) and by rapid P-points for singleton
-  selections (`Rapid`).
+  selections (`Rapid`). `Local` and `Classification` show that these extensions
+  are the neighbourhoods of nonisolated points in extremally disconnected
+  Hausdorff spaces satisfying the same selection rules.
+- `Theorems/FiniteRows` studies the topology whose proper closed sets meet
+  finitely many rows of a partition. `Obstruction` bounds the number of escaping
+  sequences in a k-Lindelöf space, using the pairs in `Pairing`. `Compact`,
+  `Negative`, `Positive` and `Network` describe the compact sets and decide
+  k-Lindelöfness, hemicompactness under k-Menger and countable networks.
+  `Extension`, `Homotopy`, `Retract` and `Symmetry` treat maps, relative
+  homotopies, retracts and compactly supported permutations.
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.

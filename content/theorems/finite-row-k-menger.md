@@ -16,11 +16,12 @@ is [hemicompact](../properties/hemicompact.md).
 
 By [k-Lindelöfness](k-menger-implies-k-lindelof.md)
 and its [row criterion](finite-row-k-lindelof.md), every row is
-countable. If infinitely many rows are infinite, choose countably
-many of these and an injective sequence in each. The tails are
-closed. Each sequence escapes every compact set, and arbitrary
-finite selections from each of the sequences have compact union.
-This [contradicts the k-Menger principle](k-menger-finite-selections.md).
+countable. Suppose infinitely many rows are infinite, and let
+$S_0,S_1,\ldots$ be distinct infinite rows. If $D_n\subseteq S_n$ is
+finite for each $n$, then $\bigcup_n D_n$ is compact by the
+[compactness criterion](finite-row-complements.md). The
+[compact bound for finite selections](k-menger-finite-selections-compact-bound.md)
+puts some $S_n$ inside a compact set, contrary to the same criterion.
 
 Let $A$ be the union of the finitely many infinite rows.
 It is countable. The sets $(X\setminus A)\cup F$ with $F\subseteq A$

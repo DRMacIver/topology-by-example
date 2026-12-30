@@ -56,6 +56,11 @@ theorem perm_apply (h : Rows p) {K : Set X} (hk : IsCompact K)
     (e : Equiv.Perm X) (he : ∀ x ∉ K, e x = x) (x : X) : h.perm hk e he x = e x :=
   rfl
 
+/-- A permutation fixing the complement of a compact set is a homeomorphism. -/
+theorem isHomeomorph_perm (h : Rows p) {K : Set X} (hk : IsCompact K)
+    (e : Equiv.Perm X) (he : ∀ x ∉ K, e x = x) : IsHomeomorph e :=
+  (h.perm hk e he).isHomeomorph
+
 open scoped Classical in
 private def swap (h : Rows p) (a b : X) : X ≃ₜ X :=
   h.perm (isCompact_singleton (x := b) |>.insert a) (Equiv.swap a b) (fun _ hn ↦

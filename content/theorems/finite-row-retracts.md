@@ -1,8 +1,8 @@
 ---
-name: 'Retracts for finite row complements'
+name: Nonsingleton retracts for finite row complements are the sets meeting as many rows as the whole space
 kind: general
 concerns:
-  properties: [closed-retracts, hyperconnected, discrete]
+  properties: [closed-retracts]
 status: lean
 lean: TopologyByExample.FiniteRows.Rows.retract_iff
 ---
@@ -19,7 +19,8 @@ Write $p$ for the labelling map. Suppose $r\colon X\to S$ retracts onto
 $S$. Then $p[S]$ is infinite. Otherwise every subset of $S$ is discrete
 and closed in $X$. Splitting $S$ into two nonempty parts and taking
 preimages would express $X$ as the union of two proper closed sets.
-Both would meet only finitely many rows.
+Both would meet only finitely many rows, but infinitely many rows are
+occupied.
 
 For each $i\in p[S]$ the preimage of the $i$th row under $r$ is proper
 and closed, hence meets only finitely many rows. These preimages cover

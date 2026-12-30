@@ -1,5 +1,5 @@
 ---
-name: 'The k-Lindelöf threshold for finite row complements'
+name: Finite row complements give a k-Lindelöf space exactly when all rows are countable and countably many are infinite
 kind: general
 concerns:
   properties: [k-lindelof, compact, countable]

@@ -8,7 +8,7 @@ module
 public import TopologyByExample.Theorems.FiniteRows.Compact
 public import TopologyByExample.Theorems.CoverGames
 import TopologyByExample.Theorems.FiniteRows.Obstruction
-import TopologyByExample.Theorems.FiniteRows.Menger
+import TopologyByExample.Theorems.NetworkHemicompact
 import all TopologyByExample.Theorems.CoverGames
 
 /-!
@@ -108,7 +108,27 @@ theorem large_finite (h : Rows p) (hm : Wins .compact .fin .sequence X) :
     (large p).Finite := by
   by_contra hn
   let e := Set.Infinite.natEmbedding (large p) hn
-  exact not_kMenger (marks e) (h.tails e) (h.escape e) (h.fit e) hm
+  have hb : ∀ D : ℕ → Set X, (∀ j, (D j).Finite) → (∀ j, D j ⊆ p ⁻¹' {(e j).val}) →
+      ∃ K : Set X, IsCompact K ∧ (⋃ j, D j) ⊆ K := by
+    intro D hf hs
+    refine ⟨⋃ j, D j, (h.compact_iff _).mpr fun i ↦ ?_, Subset.rfl⟩
+    rcases ((⋃ j, D j) ∩ p ⁻¹' {i}).eq_empty_or_nonempty with he | ⟨x, hx, hi⟩
+    · rw [he]
+      exact finite_empty
+    obtain ⟨j, hj⟩ := mem_iUnion.mp hx
+    refine (hf j).subset ?_
+    rintro y ⟨hy, hi'⟩
+    obtain ⟨k, hk⟩ := mem_iUnion.mp hy
+    have hky : p y = (e k).val := hs k hk
+    have hjx : p x = (e j).val := hs j hj
+    have hyi : p y = i := hi'
+    have hxi : p x = i := hi
+    have hkj : k = j := e.injective
+      (Subtype.ext (hky.symm.trans (hyi.trans (hxi.symm.trans hjx))))
+    exact hkj ▸ hk
+  obtain ⟨j, C, hc, hs⟩ := compact_bound_of_finite_blocks hm _ hb
+  have hj : ¬(p ⁻¹' {(e j).val}).Finite := (e j).property
+  exact hj ((h.row_finite hc (e j).val).subset fun x hx ↦ ⟨hs hx, hx⟩)
 
 end Rows
 

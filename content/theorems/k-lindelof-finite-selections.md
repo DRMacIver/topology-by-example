@@ -1,5 +1,5 @@
 ---
-name: 'A compact bound on simultaneous finite selections obstructs k-Lindelöfness'
+name: Uncountably many escaping sequences with compactly bounded finite selections rule out k-Lindelöfness
 kind: general
 concerns:
   properties: [compact, k-lindelof]
@@ -17,7 +17,7 @@ the following conditions.
 * For every choice of finite sets $F_i\subseteq\mathbb N$,
   a single compact subset of $X$ contains all the $x_i[F_i]$.
 
-Then $I$ is countable. The sequences need not be disjoint.
+Then $I$ is countable.
 
 ## Proof
 
@@ -40,7 +40,7 @@ Take any countable subfamily and fix a representing pair for each of
 its members. Give the indices occurring in these pairs distinct natural
 number ranks. For each pair mark $d(i,j)$ at the endpoint of higher
 rank. Each index receives only finitely many marks, since it has only
-finitely many predecessors. The third hypothesis now gives a compact
+finitely many predecessors. The last hypothesis now gives a compact
 set containing every marked term. For each chosen $U_{ij}$ this compact
 set meets one of the two omitted tails, so the subfamily fails to be
 a k-cover. $\blacksquare$

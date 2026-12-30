@@ -1,5 +1,5 @@
 ---
-name: 'Countable networks for finite row complements'
+name: Finite row complements have a countable network exactly when rows are countable and at most continuum many are occupied
 kind: general
 concerns:
   properties: [countable-network, countable, t1]
@@ -10,8 +10,8 @@ lean: TopologyByExample.FiniteRows.Rows.network_iff
 
 A space with the [topology of finite row complements](finite-row-complements.md)
 has a [countable network](../properties/countable-network.md) exactly
-when each row is countable and the number of occupied rows is at most
-the continuum.
+when each row is countable and the number of
+[occupied](finite-row-complements.md) rows is at most the continuum.
 
 ## Proof
 

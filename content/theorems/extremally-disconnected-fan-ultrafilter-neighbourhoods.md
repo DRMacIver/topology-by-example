@@ -1,5 +1,5 @@
 ---
-name: Ultrafilter neighbourhoods in extremally disconnected spaces of countable fan tightness
+name: P-point neighbourhoods characterise countable fan tightness in extremally disconnected Hausdorff spaces
 kind: general
 concerns: {properties: [t2, extremally-disconnected, countable-fan-tightness]}
 status: lean
@@ -13,7 +13,7 @@ For a [Hausdorff](../properties/t2.md) space $X$ the following are equivalent.
   and has [countable fan tightness](../properties/countable-fan-tightness.md).
 * Each nonisolated point $x$ has an open neighbourhood homeomorphic to
   a [single ultrafilter space](../spaces/single-ultrafilter/index.md) $X_U$
-  for a [P-point](single-ultrafilter-fan-tightness.md) $U$, with its
+  for a [P-point](../glossary/p-point.md) $U$, with its
   extra point sent to $x$.
 
 ## Proof
@@ -22,7 +22,8 @@ Suppose the first condition holds, and let $I$ be the isolated points.
 [Every subset of the nonisolated points is closed](extremally-disconnected-fan-derivative.md).
 Thus $x\in\overline I$, since otherwise deleting all other nonisolated
 points from the open complement of $\overline I$ isolates $x$.
-Countable tightness gives a countable subset of $I$ accumulating at $x$.
+[Countable tightness](countable-fan-tightness-implies-countable-tightness.md)
+gives a countable subset of $I$ accumulating at $x$.
 It is infinite by Hausdorffness. Enumerate it without repetition as $(y_n)$.
 
 The traces $\{n:y_n\in V\}$ of neighbourhoods $V$ of $x$ generate
@@ -35,7 +36,8 @@ $B=\{y_n:n\in A\}$ meets every neighbourhood of $x$, so its
 closure is an open neighbourhood of $x$ by extremal disconnectedness.
 The only isolated points in $\overline B$ are those of $B$.
 Deleting all nonisolated points except $x$ leaves the open set
-$B\cup\{x\}$. This proves openness. Fan tightness passes to subspaces,
+$B\cup\{x\}$. This proves openness.
+[Fan tightness passes to subspaces](fan-tightness-hereditary.md),
 so $U$ is a [P-point](single-ultrafilter-fan-tightness.md).
 
 Conversely, every $X_U$ is extremally disconnected. The closure

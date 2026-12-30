@@ -1,8 +1,8 @@
 ---
-name: 'Extending maps into spaces with finite row complements'
+name: Maps into finite row complements extend from closed subsets when enough rows are available
 kind: general
 concerns:
-  properties: [t1, injectively-path-connected, closed-retracts]
+  properties: [t1]
 status: lean
 lean: TopologyByExample.FiniteRows.Rows.extend
 ---
@@ -10,10 +10,10 @@ lean: TopologyByExample.FiniteRows.Rows.extend
 
 Let $X$ have the [topology of finite row complements](finite-row-complements.md).
 Let $A$ be closed in a [$T_1$](../properties/t1.md) space $Y$.
-A continuous $f\colon A\to X$ extends continuously over $Y$ whenever
-$X$ has at least $|Y|$ occupied rows. The new points can have distinct
-row labels outside any prescribed forbidden set of labels, provided
-at least $|Y|$ occupied rows remain available.
+Let $B$ be a set of labels such that at least $|Y|$ occupied rows have
+labels outside $B$. Then every continuous $f\colon A\to X$ extends to
+a continuous map $Y\to X$ which sends the points of $Y\setminus A$ to
+distinct rows with labels outside $B$.
 
 ## Proof
 
@@ -23,3 +23,6 @@ subset $C$ of $X$, the preimage inside $A$ is closed in $Y$ since
 $A$ is closed. The remaining preimage is finite because $C$ meets
 only finitely many rows. Finite sets are closed in $Y$, so the full
 preimage is closed. $\blacksquare$
+
+With $B=\varnothing$, every continuous map $A\to X$ extends over $Y$
+as soon as $X$ has at least $|Y|$ occupied rows.
