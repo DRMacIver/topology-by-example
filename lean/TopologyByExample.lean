@@ -5388,6 +5388,9 @@ public import TopologyByExample.Spaces.ChartGood.Interval
 public import TopologyByExample.Spaces.ChartGood.Longitude
 public import TopologyByExample.Spaces.ChartGood.Model
 public import TopologyByExample.Spaces.ChartGood.Results
+public import TopologyByExample.Spaces.ChartWGroup.Contact
+public import TopologyByExample.Spaces.ChartWGroup.Results
+public import TopologyByExample.Spaces.ChartWGroup.Vertical
 public import TopologyByExample.Spaces.ChartGood.Values
 public import TopologyByExample.Spaces.ChartGood.Vertical
 public import TopologyByExample.Spaces.ChartShrinking.Levels
