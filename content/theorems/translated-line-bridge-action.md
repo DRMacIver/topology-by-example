@@ -1,5 +1,5 @@
 ---
-name: 'Free action on a line with translated rows of bridges'
+name: 'Only the identity homeomorphism of a line with translated rows of bridges has a fixed point'
 kind: general
 concerns:
   properties: [nontrivial-point-stabilizers, homeomorphism-fixed-point-property]
@@ -8,8 +8,9 @@ lean: TopologyByExample.LineBridges.Pattern.free
 ---
 ## Statement
 
-In the [space with translated rows of bridges](translated-line-bridge-periods.md),
-every point has trivial stabilizer.
+In a [line with translated rows of bridges](translated-line-bridge-periods.md),
+a homeomorphism of the space onto itself which fixes a point is the
+identity.
 
 ## Proof
 

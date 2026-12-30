@@ -75,6 +75,21 @@ theorem realizes {t : ℝ} (ht : Period (range P.offset) t) :
 theorem periods : range P.amount = {t | Period (range P.offset) t} :=
   Set.ext fun _ ↦ ⟨by rintro ⟨e, rfl⟩; exact P.period e, P.realizes⟩
 
+/-- Every homeomorphism is translation by a period and moves the bridges with their rows.
+Each period comes from exactly one homeomorphism, and composition adds the displacements. -/
+theorem classification :
+    (∀ e : P.Space ≃ₜ P.Space, Period (range P.offset) (P.amount e) ∧
+      (∀ x, e (P.rows.base x) = P.rows.base (P.amount e + x)) ∧
+      ∀ i j, P.offset j = P.amount e + P.offset i →
+        ∀ n, e (P.rows.joint (i, n)) = P.rows.joint (j, n)) ∧
+    (∀ t, Period (range P.offset) t → ∃! e : P.Space ≃ₜ P.Space, P.amount e = t) ∧
+    ∀ e g : P.Space ≃ₜ P.Space, P.amount (e.trans g) = P.amount g + P.amount e := by
+  refine ⟨fun e ↦ ⟨P.period e, P.acts e, fun i j hj n ↦ ?_⟩, fun t ht ↦ ?_, P.compose⟩
+  · obtain ⟨k, hk, he⟩ := P.offset_image e i
+    rw [he n, P.injective (hj.trans hk.symm)]
+  obtain ⟨e, he⟩ := P.realizes ht
+  exact ⟨e, he, fun g hg ↦ P.amount_injective (hg.trans he.symm)⟩
+
 theorem commutative : AbelianHomeomorphismGroup P.Space :=
   ⟨fun e g ↦ P.amount_injective (by rw [P.compose, P.compose, add_comm])⟩
 

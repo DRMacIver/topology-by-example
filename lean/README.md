@@ -1256,7 +1256,12 @@ complement. `Edges`, `Graph`, `Start` and `Walk` recover the rows from the pairs
 of points without disjoint neighbourhoods. `Constant` shows that a dense row
 makes every map to a Hausdorff space constant, `Rigid` bounds the homeomorphism
 group by the set of rows, and `Extension` gives rigid strongly connected
-extensions.
+extensions. `CompactOpen` shows that a dense row makes the compact-open
+homeomorphism group discrete. `Pattern` takes translates of one dense sequence
+in the real line as rows. `Move` extends translations to open embeddings, and
+`Acts` and `Period` identify the homeomorphisms with the periods of the set of
+offsets. `Actions` treats rigidity, fixed points and subgroups of offsets, and
+`Order` shows that the group has no torsion.
 
 ### Mapping tori with cofinite height
 

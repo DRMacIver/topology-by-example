@@ -8,11 +8,12 @@ lean: TopologyByExample.LineBridges.discrete_test
 ---
 ## Statement
 
-Let $x$ be a point of $X$ with trivial
-[stabilizer](../properties/nontrivial-point-stabilizers.md).
-If $x$ is isolated in its homeomorphism orbit, the
+Let $x$ be a point of a space $X$ with trivial stabilizer, meaning
+that only the identity homeomorphism $X\to X$ fixes $x$. Suppose $x$
+is isolated in its orbit, the set of its images under all
+homeomorphisms $X\to X$. Then the
 [compact-open topology](../properties/compact-open-homeo-group.md)
-on the homeomorphism group is discrete.
+on the homeomorphism group of $X$ is discrete.
 
 ## Proof
 

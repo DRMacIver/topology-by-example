@@ -27,21 +27,27 @@ namespace TopologyByExample.LineBridges
 
 /-- Translates of an injective dense sequence, with disjoint sets of marks. -/
 structure Pattern (I : Type) where
+  /-- The displacement of each row. -/
   offset : I → ℝ
+  /-- The sequence whose translates are the rows. -/
   seq : ℕ → ℝ
+  /-- The sequence is dense in the line. -/
   dense : DenseRange seq
+  /-- All marks in all rows are distinct. -/
   inj : Injective fun p : I × ℕ ↦ offset p.1 + seq p.2
 
 namespace Pattern
 
 variable {I : Type} (P : Pattern I)
 
+/-- The rows of marks, each with the translation of the line centred at the mark as chart. -/
 def rows : Rows ℝ I where
   chart b x := P.offset b.1 + P.seq b.2 + x
   opened b := (Homeomorph.addLeft (P.offset b.1 + P.seq b.2)).isOpenEmbedding
   distinct := by
     simpa only [add_zero] using P.inj
 
+/-- The line with one bridge between consecutive marks of every translated row. -/
 abbrev Space := P.rows.Space
 
 theorem chart (b : I × ℕ) (t : ℝ) :

@@ -14,7 +14,8 @@ is itself the identity.
 
 ## Proof
 
-If the displacement is $t$, the $n$th iterate takes the real
-point $0$ to $nt$. For $n>0$ this equals $0$ only when $t=0$,
-and the [period description](translated-line-bridge-periods.md)
-then gives the identity. $\blacksquare$
+Every homeomorphism is
+[translation by some period $t$](translated-line-bridge-periods.md)
+on the line. Its $n$th iterate takes the real point $0$ to $nt$. For
+$n>0$ this equals $0$ only when $t=0$, and the only homeomorphism
+with period $0$ is the identity. $\blacksquare$
