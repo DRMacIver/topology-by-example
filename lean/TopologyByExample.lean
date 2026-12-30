@@ -5276,6 +5276,7 @@ public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportPaths
 public import TopologyByExample.Spaces.FiniteSupportScott
 public import TopologyByExample.Spaces.FiniteRows
+public import TopologyByExample.Spaces.FiniteRows.Completion
 public import TopologyByExample.Spaces.FiniteRows.Countability
 public import TopologyByExample.Spaces.FiniteRows.Games
 public import TopologyByExample.Spaces.FiniteRows.Limits
