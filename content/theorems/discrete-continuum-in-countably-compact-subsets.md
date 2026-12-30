@@ -1,5 +1,5 @@
 ---
-name: A discrete continuum in an infinite countably compact subset
+name: A discrete set of size continuum in an infinite countably compact subset
 kind: general
 concerns:
   properties: [extremally-disconnected, t2, countably-compact, countable-spread]

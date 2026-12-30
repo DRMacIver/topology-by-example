@@ -2,7 +2,7 @@
 name: Complete normality bounds discrete sets in a closure
 kind: general
 concerns:
-  properties: [completely-normal, countable-spread]
+  properties: [completely-normal]
 status: lean
 lean: TopologyByExample.ExtremalCompactness.no_discrete_powerset
 ---

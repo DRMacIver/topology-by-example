@@ -14,8 +14,8 @@ import Mathlib.Topology.Baire.Lemmas
 /-!
 # Disjoint open sets along a binary tree
 
-A separation of two sets of tips forces their codes into disjoint
-descriptive classes. In particular the tree is not pseudonormal.
+If a set of tips and the remaining tips have disjoint open neighbourhoods,
+its set of codes is a Gδ in Cantor space. Hence the tree is not pseudonormal.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.

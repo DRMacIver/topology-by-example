@@ -24,7 +24,7 @@ unique highest one, so the resulting point has label $u$ and colour $v$.
 nonempty open set contains a cylinder involving only $T_i$ whose corresponding
 $S_i$ have already been added. Initially, prescriptions of membership in
 the $M_m$ form a base. At a limit, each nonempty open set contains a basic
-neighbourhood using only finitely many earlier cuts. This neighbourhood
+neighbourhood using only finitely many earlier sets $S_i$. This neighbourhood
 already occurred at an earlier stage.
 
 At stage $j$ write $A=A_j$ and $B=B_j$. Use the topology just before

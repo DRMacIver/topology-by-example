@@ -26,7 +26,7 @@ for some $N\in\mathbb N$ and $f:\mathbb N\to\mathbb N$.
 ## Description
 
 Each [branch is an open copy of the Arens–Fort space](results/branch.md).
-Two branches share only finitely many rows. Compare the
+Two distinct branches [share only finitely many rows](zero-dimensional.md). Compare the
 [Ψ-space of all binary branches](../psi-full-tree/index.md), where each
 word gives just one isolated point.
 
