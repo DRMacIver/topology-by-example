@@ -4944,6 +4944,8 @@ public import TopologyByExample.Spaces.BoundedHedgehog
 public import TopologyByExample.Spaces.BranchHedgehog.Coordinates
 public import TopologyByExample.Spaces.BranchHedgehog.Cover
 public import TopologyByExample.Spaces.BranchHedgehog.Dilation
+public import TopologyByExample.Spaces.BranchHedgehog.Connector
+public import TopologyByExample.Spaces.BranchHedgehog.Meet
 public import TopologyByExample.Spaces.BranchHedgehog.Dispersion
 public import TopologyByExample.Spaces.BranchHedgehog.Failure
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed
