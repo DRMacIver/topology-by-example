@@ -5584,6 +5584,7 @@ public import TopologyByExample.Spaces.LeafBundle011
 public import TopologyByExample.Spaces.LeafBundle012
 public import TopologyByExample.Spaces.LuzinResolution.InfiniteRank
 public import TopologyByExample.Spaces.LuzinResolution.Example
+public import TopologyByExample.Spaces.LuzinResolution.MiddleFixed
 public import TopologyByExample.Spaces.LeafBundle013
 public import TopologyByExample.Spaces.LeafBundle014
 public import TopologyByExample.Spaces.LeafBundle015
