@@ -13,8 +13,11 @@ import all TopologyByExample.Spaces.UltrafilterSelection
 /-!
 # Selecting on the charts of an ultrafilter extension
 
-Adapted from the supplied argument for A050 and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+In an extension by free ultrafilter tips, the finite and singleton fan selection
+rules hold exactly when every ultrafilter is a P-point, respectively a rapid P-point.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting and extending an argument supplied to the project.
 -/
 
 @[expose] public section

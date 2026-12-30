@@ -1,20 +1,22 @@
 ---
-name: Ultrafilter extensions are extremally disconnected
+name: Every extension by ultrafilter tips is extremally disconnected
 kind: general
-concerns: {properties: [extremally-disconnected, dense-isolated-points]}
+concerns: {properties: [extremally-disconnected]}
 status: lean
 lean: TopologyByExample.TipExtension.extremally_disconnected
 ---
 ## Statement
 
-The [space obtained by attaching ultrafilter tips](ultrafilter-tips.md)
-is [extremally disconnected](../properties/extremally-disconnected.md)
-for every family of ultrafilters.
+The [extension by the ultrafilter tips](ultrafilter-tips.md)
+$(U_i)_{i\in I}$ is
+[extremally disconnected](../properties/extremally-disconnected.md)
+for every family $(U_i)_{i\in I}$ of ultrafilters on $\mathbb N$.
 
 ## Proof
 
 Let $W$ be open and let $b_i\in\overline W$. If $b_i\in W$
-then $W\cap\mathbb N$ is large for $U_i$. Otherwise it is still
-large, since if it were small, the remaining nodes together with
-$b_i$ would give a neighbourhood of $b_i$ disjoint from $W$.
-Thus $\overline W$ is open at each of its tips. $\blacksquare$
+then $W\cap\mathbb N\in U_i$. This also holds if $b_i\notin W$:
+otherwise $\mathbb N\setminus W\in U_i$, and these nodes together with
+$b_i$ form a neighbourhood of $b_i$ disjoint from $W$. Hence
+$\overline W\cap\mathbb N\in U_i$ for every tip $b_i\in\overline W$, and
+$\overline W$ is open. $\blacksquare$

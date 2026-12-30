@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LineBridges.BridgedEarring.Space
-  module: TopologyByExample.Spaces.LineBridges.EarringProfile
+  module: TopologyByExample.Spaces.LineBridges.SmallLoops
 forms:
   subject: the bridged Hawaiian earring
 ---
@@ -51,7 +51,10 @@ $$
 
 The added points have open interval neighbourhoods. The earring
 remains a dense open compact subspace. As a neighbourhood of $o$ it
-shows that the space is [not $LC^1$](lc-one.md).
+shows that the space is [not $LC^1$](lc-one.md). In fact the space is
+[not semilocally simply connected](semilocally-simply-connected.md),
+since small loops of the earring still do not contract after the
+points are added.
 The space is [locally metrizable](locally-metrizable.md) and
 [locally path connected](locally-path-connected.md), hence
 [locally arc connected](../../theorems/locally-hausdorff-locally-path-connected-implies-locally-arc-connected.md).

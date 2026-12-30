@@ -1337,7 +1337,9 @@ topology, torsion, fixed points and the fundamental groups of both lines.
 Hawaiian earring so that no two circles are joined twice, `Earring` adds the
 bridges, and `EarringProfile` proves the local properties. `Hub`, `Arms`,
 `Branch`, `Remote` and `Tracks` route paths through the common point inside
-Hausdorff subspaces, and `EarringArcs` deduces arc connectedness.
+Hausdorff subspaces, and `EarringArcs` deduces arc connectedness. `SmallLoops`
+shows that adding bridges to a path connected Hausdorff space is injective on
+homotopy groups, so the bridged earring is not semilocally simply connected.
 
 ### Mapping tori with cofinite height
 
@@ -6087,7 +6089,9 @@ products and an extension by ordered pairs.
 - `Theorems/TipExtension` adjoins a family of ultrafilter limits to the integers
   (`Basic`). `Compact`, `Normal` and `Covers` treat countably compact sets,
   normality and para-Lindelöfness. `Obstruction` obtains a rapid P-point from
-  a nondiscrete F-space of countable strong fan tightness.
+  a nondiscrete F-space of countable strong fan tightness. `Selection` proves
+  extremal disconnectedness and characterises both fan selection rules by the
+  P-point and rapid P-point conditions at each tip.
 - `Theorems/FiniteRows` studies the topology whose proper closed sets meet
   finitely many rows of a partition. `Obstruction` bounds the number of escaping
   sequences in a k-Lindelöf space, using the pairs in `Pairing`. `Compact`,
