@@ -16,10 +16,10 @@ connected component in $L(X)$ is a singleton.
 
 Assume the [existence of a Luzin set](../axioms/exists-luzin-set.md).
 For every nonempty compact nowhere dense $K\subseteq(-1,1)$
-there is an uncountable set of [Luzin sites](luzin-resolution-sites.md)
-$E\subseteq[-1,1]$ such that in the
+there is an uncountable set $E\subseteq[-1,1]$ satisfying the
+[Luzin condition](luzin-resolution-sites.md) such that in the
 [resolved prism](resolved-prism.md) $X_E$, the subspace $S(X_E)$
-maps homeomorphically to $K$ by the coordinate $t$.
+is homeomorphic to $K$.
 
 ## Proof
 
@@ -47,7 +47,9 @@ subset can meet both $K$ and its complement. Every connected
 subset of $K$ is a singleton or empty, since any nondegenerate
 interval in $K$ would contradict nowhere density.
 
-Now [place Luzin sites throughout $U$](luzin-resolution-placement.md).
+Now take $E\subseteq U$ satisfying the Luzin condition and meeting
+every nonempty open subset of $U$ in an uncountable set, by the
+[placement theorem](luzin-resolution-placement.md).
 Then $L(X_E)$ is the
 [inverse image of the axis over $\overline U$](resolved-prism-local-countability-locus.md).
 Above a point of $\overline U\setminus K$ the entire inverse image

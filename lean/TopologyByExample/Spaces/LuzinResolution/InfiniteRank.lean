@@ -80,4 +80,13 @@ theorem infiniteOrbits (h : SetTheory.ExistsLuzinSet) :
     ¬FinitelyManyOrbitsSpace (Example h) :=
   fun hf ↦ distinguished h (Components.orbits hf)
 
+/-- Some uncountable thin set of sites has the ordinal interval as its
+space of singleton components, and its resolution has infinitely many orbits. -/
+theorem exists_infiniteOrbits (h : SetTheory.ExistsLuzinSet) :
+    ∃ E : Set ℝ, Thin E ∧ ¬E.Countable ∧ (∀ x ∈ E, |x| ≤ 1) ∧
+      Nonempty (Components.singletons (Space E) ≃ₜ CountableRank.Space) ∧
+      ¬FinitelyManyOrbitsSpace (Space E) :=
+  ⟨sitesOf h, thin h, uncountable h, bounded h,
+    (choice h).choose_spec.2.2.2.2, infiniteOrbits h⟩
+
 end TopologyByExample.LuzinResolution

@@ -14,9 +14,9 @@ Every nonempty [zero-dimensional](../properties/zero-dimensional.md)
 compact metric space $Y$ occurs, up to homeomorphism, as the
 [subspace $S(X_E)$ of singleton components](luzin-resolution-prescribe.md)
 of the locus without second countable neighbourhoods in a
-[resolved prism](resolved-prism.md) with uncountably many Luzin
-sites. Consequently nonhomeomorphic choices of $Y$ give
-nonhomeomorphic prisms.
+[resolved prism](resolved-prism.md), for some uncountable
+$E\subseteq[-1,1]$ satisfying the
+[Luzin condition](luzin-resolution-sites.md).
 
 ## Proof
 
@@ -26,9 +26,10 @@ by zero-dimensionality. Compose with a homeomorphism of the line
 onto $(-1,1)$. The image $K$ is compact and contains no
 nondegenerate interval, since $Y$ is totally disconnected.
 Thus $K$ is nowhere dense. Apply the
-[prescription theorem](luzin-resolution-prescribe.md) to $K$.
+[prescription theorem](luzin-resolution-prescribe.md) to $K$. $\blacksquare$
 
-Every homeomorphism preserves the locus of points without second
+**Remark.** Nonhomeomorphic choices of $Y$ give nonhomeomorphic
+prisms. Every homeomorphism preserves the locus of points without second
 countable neighbourhoods, and its restriction to that locus
 preserves connected components. It carries $S(X_E)$ homeomorphically
-onto the corresponding subspace of the target. $\blacksquare$
+onto the corresponding subspace of the target.

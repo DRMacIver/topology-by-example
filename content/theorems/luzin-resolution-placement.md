@@ -17,8 +17,8 @@ $V\subseteq U$.
 
 ## Proof
 
-Start with an [uncountable set of Luzin sites](luzin-resolution-sites.md)
-$L$ in the real line. Fix a countable dense set $D$ of real numbers
+Start with an [uncountable set $L$ of real numbers satisfying the
+Luzin condition](luzin-resolution-sites.md). Fix a countable dense set $D$ of real numbers
 and put
 $$
 E=U\cap\bigcup_{d\in D}(L+d).
