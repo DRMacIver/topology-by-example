@@ -1,15 +1,18 @@
 ---
-name: The continuous self-maps
+name: 'A nonconstant self-map is continuous exactly when it is continuous on the ordinary sum and fixes the marks of an ultrafilter set of rows'
 status: lean
-lean: TopologyByExample.SectionSum.self_iff
+lean: TopologyByExample.SectionSum.CantorRows.self_maps
 order: 1
 ---
 ## Statement
 
-A self-map $f$ is continuous exactly when it is constant or both of the
-following conditions hold.
+Let $p$ be the ultrafilter and $m_n$ the marks in the
+[definition of the space](../index.md). A map $f$ from the space to itself is
+continuous if and only if it is constant or both of the following conditions
+hold.
 
-1. In the usual sum topology $f$ is continuous.
+1. The map $f$ is continuous for the ordinary sum topology on
+   $\mathbb N\times C$.
 2. $\{n:f(m_n)=m_n\}\in p$.
 
 ## Proof

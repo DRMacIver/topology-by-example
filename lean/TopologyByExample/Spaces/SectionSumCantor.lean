@@ -29,8 +29,13 @@ noncomputable section
 
 open Cardinal
 
+/-- A row is a copy of Cantor space. -/
 abbrev Row := ℕ → Bool
+
+/-- The marked point of every row is the all-zero sequence. -/
 abbrev point (_ : ℕ) : Row := fun _ ↦ false
+
+/-- The marked sum of countably many Cantor spaces along a free ultrafilter. -/
 abbrev X := Space (hyperfilter ℕ) point
 
 theorem size : #X = 𝔠 := by
@@ -54,6 +59,14 @@ theorem hyper : PreirreducibleSpace X := hyperconnected
 theorem nlc : NowhereLocallyCompactSpace X := nowhere hyperfilter_le_cofinite
 
 theorem fpp : FixedPointProperty X := fixed_point
+
+/-- A nonconstant self-map is continuous exactly when it is continuous on the ordinary sum and
+fixes the marks of an ultrafilter set of rows. -/
+theorem self_maps (f : X → X) :
+    Continuous f ↔ (∀ x y, f x = f y) ∨
+      (Continuous (val ∘ f ∘ put (hyperfilter ℕ) point) ∧
+        {n | f (mark (hyperfilter ℕ) point n) = mark (hyperfilter ℕ) point n} ∈ hyperfilter ℕ) :=
+  self_iff hyperfilter_le_cofinite f
 
 theorem retract : ¬ClosedRetracts X := not_closed_retracts
 

@@ -105,7 +105,7 @@
            novak-level-space, novak-level-cone, novak-level-finite-cone, novak-suffix-level-space,
            separable-novak-suffix-level-space, novak-suffix-level-pairs, novak-suffix-level-dense-topology,
            finite-upper-free-ultrafilter-topology, countable-ultrafilter-group, ultrafilter-cantor-refinement, ultrafilter-cantor-tree, rigid-traces, rigid-countable, rigid-sum, shift-orbit, good-ultrafilter-stars,
-           ultrafilter-fences]
+           ultrafilter-fences, marked-cantor-sum]
 - id: compactifications
   name: Compactifications
   spaces: [opc-rationals, opc-rationals-square, compactification-discrete-supercontinuum, rational-sequence-compactification,
@@ -138,7 +138,7 @@
   spaces: [kannan-rajagopalan-hart, kannan-labelled-line, kannan-fan, kannan-limits, kannan-branches, kannan-grid, forward-grid, hyper-kannan, few-maps-limits, homogeneous-block-tree, rational-tree, homogeneous-star-extension, paired-plane, paired-plane-tree, large-block-tree-power, large-block-tree-double-power, marked-block-tree, rigid-block-tree, fan-block-tree, branching-line, scheduled-line, incidence-chain, incidence-cycles, two-limit-sequence, twin-ultrafilter-limits, two-limit-lattice, marked-partial-cube, binary-graph-tails, converging-sequence-non-hausdorff, mysior-space, mysior-plane, solomon-scattered,
            vaughan-space, todorcevic-strong-s-space, ostaszewski-space, ostaszewski-bridges, todorcevic-corson-compact, todorcevic-tower-compactum, todorcevic-left, todorcevic-right, todorcevic-threshold, peng-wu-powers, ellentuck-topology, gao-space, mad-psi-space, psi-spaces, layer-psi, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, branch-vectors, erdos-space, bing-example-g, bing-example-h, michael-bing-subspace, rudin-dowker-space, kojman-shelah-dowker, rudin-dowker-sum-bing-g, carvalho-rodrigues-dowker-p-space, nyikos-diamond-dowker, souslin-tree-dowker, interval-souslin-tree, souslin-parity-sum, suslin-binary-layers, good-dowker-manifold, rudin-realcompactification, fraga-rodrigues-countably-compact-group, fraga-rodrigues-wallace-semigroup,
            power-set-erdos-star, double-power-set-erdos-star, rudin-cyclic-monotonically-normal-space, tsaban-space, uniform-cone-bing-example-h, marked-word-space,
-           cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences, corkscrew-with-line,
+           cantor-germ-remainder, cantor-set-pairs, corkscrew-sequences, thomas-corkscrew-sequences, bardyla-osipov, separable-corkscrew-sequences, corkscrew-with-line,
            second-category-strongly-connected, almost-disjoint-sequence-limits, labelled-cylinders, prufer-irrational-spikes,
            summable-filter-tree, countable-closure-tree, asymmetric-ordered-tree,
            product-filter-tree, almost-disjoint-filter-tree, cocountable-branch-tree, euclidean-union-small-closed-sets, rational-sequence-bridges,

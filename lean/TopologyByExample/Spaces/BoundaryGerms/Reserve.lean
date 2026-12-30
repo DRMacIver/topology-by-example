@@ -75,11 +75,17 @@ private theorem available (s : Test) : 𝔠 ≤ #(room s) := by
 
 /-- Distinct sites with a specified reservoir of unused points. -/
 structure Assignment where
+  /-- The point chosen for a request. -/
   site : Request → Bits
+  /-- It lies in the closure of the requested sequence but is not one of its terms. -/
   fresh : ∀ a, site a ∈ closure (range a.1.val) \ range a.1.val
+  /-- Different requests receive different points. -/
   unique : Injective site
+  /-- A family of continuum many further points. -/
   spare : Bits → Bits
+  /-- The further points are distinct. -/
   different : Injective spare
+  /-- No further point is used for a request. -/
   unused : ∀ x, spare x ∉ range site
 
 theorem assign : Nonempty Assignment := by

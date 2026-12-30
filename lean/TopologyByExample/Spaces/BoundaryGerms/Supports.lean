@@ -37,6 +37,7 @@ def rank : Bits → OmegaOne :=
 theorem rank_site (a : Request) : D.rank (D.site a) = a.2.1 :=
   D.unique.extend_apply _ _ _
 
+/-- One point comes before another if its rank is smaller. -/
 def earlier (y x : Bits) := D.rank y < D.rank x
 
 theorem wf : WellFounded D.earlier :=
@@ -49,6 +50,7 @@ def candidate (x : Bits) (n : ℕ) (y : Bits) : Prop :=
     ∃ a, D.site a = x ∧ y ∈ range a.1.val
 
 open Classical in
+/-- Build the patch at a point from the patches at earlier points, one shell at a time. -/
 def combine (x : Bits) (prev : ∀ y, D.earlier y x → Set Bits) : Set Bits :=
   {z | if z = x then True
        else if h : ∃ y, D.candidate x (firstDiff z x) y then
@@ -60,6 +62,7 @@ def patch : Bits → Set Bits :=
   D.wf.fix D.combine
 
 open Classical in
+/-- The earlier patch reused on a shell around a point, or the empty set. -/
 def branch (x : Bits) (n : ℕ) : Set Bits :=
   if h : ∃ y, D.candidate x n y then D.patch h.choose else ∅
 

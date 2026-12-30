@@ -1,12 +1,12 @@
 ---
-name: A countable witness with continuum many accumulation points
+name: 'Every uncountable subset contains a countable set with continuum many accumulation points'
 status: lean
 lean: TopologyByExample.BoundaryGerms.Assignment.accumulation
 ---
 ## Statement
 
-Every uncountable subset contains a countable set with
-$\mathfrak c$ accumulation points in the space.
+Every uncountable subset of [the space](../index.md) contains a countable set
+with at least $\mathfrak c$ accumulation points in the space.
 
 ## Proof
 

@@ -1616,6 +1616,19 @@ Scott dcpos with neighbourhood bases of upward closures of such compact sets.
   `MarkedScottDiagonal` gives a compact-set cover with no countable
   subfamily covering all pairs for an uncountable set of marks.
 
+### Countable compact patches on the Cantor set
+
+The modules of `Spaces/BoundaryGerms/` refine the Cantor topology by making one
+countable compact set at each point open.
+
+* `Reserve` chooses distinct points in the closures of countable sets, indexed
+  by the countable ordinals. `Supports` defines the patches by recursion on the
+  ordinal, and `Coherence` shows that they are closed and agree near common
+  points.
+* `Layer` defines the topology. `Capture` and `Accumulation` find continuum many
+  accumulation points of a countable subset of any uncountable set, and
+  `LayerProfile` collects the remaining properties.
+
 ### Marked sums along an ultrafilter
 
 The modules of `Theorems/SectionSum/` mark one point in each of countably many
@@ -1633,6 +1646,7 @@ an ultrafilter set of rows.
   countable k-networks to compact-covering images.
 * `Symmetry` lifts homeomorphisms of the sum that move finitely many rows, and
   `Tuples` uses them to match finite tuples of distinct points.
+* `Spaces.SectionSumCantor` is the marked sum of Cantor spaces.
 * `Theorems.UltrafilterMotion` finds a member of an ultrafilter that a map
   without fixed points moves off itself. `Theorems.UltrafilterStationary`
   deduces that a map preserving an ultrafilter is the identity on a member.

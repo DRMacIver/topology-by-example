@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BoundaryGerms.Assignment.Layer TopologyByExample.BoundaryGerms.chosen
-  module: TopologyByExample.Spaces.BoundaryGerms.Layer
+  module: TopologyByExample.Spaces.BoundaryGerms.LayerProfile
 forms:
   subject: the Cantor set with countable compact patches
 ---

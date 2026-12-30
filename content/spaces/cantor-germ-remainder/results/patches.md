@@ -1,11 +1,12 @@
 ---
-name: The patches are compact open neighbourhoods
+name: 'Every point has a countable compact open neighbourhood'
 status: lean
 lean: TopologyByExample.BoundaryGerms.Assignment.small_patch
 ---
 ## Statement
 
-Each point lies in a countable compact open neighbourhood.
+Every point of [the space](../index.md) has a countable
+[compact](../../../properties/compact.md) open neighbourhood.
 
 ## Proof
 

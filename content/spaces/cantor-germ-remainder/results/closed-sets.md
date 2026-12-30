@@ -1,11 +1,12 @@
 ---
-name: Uncountable closed subsets have size continuum
+name: 'Every uncountable closed subset has cardinality continuum'
 status: lean
 lean: TopologyByExample.BoundaryGerms.Assignment.large_closed
 ---
 ## Statement
 
-Each uncountable closed subset has cardinality $\mathfrak c$.
+Every uncountable closed subset of [the space](../index.md) has cardinality
+$\mathfrak c$.
 
 ## Proof
 
