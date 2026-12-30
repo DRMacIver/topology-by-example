@@ -15,6 +15,9 @@ vanishing on singletons. If $f:X\to Y$ is continuous and
 $f(X)$ meets every $\mu$-null set in at most countably many points,
 then $f$ is constant on some nonempty open set.
 
+Here $\mu$ is *outer regular* if the measure of each measurable set is
+the infimum of the measures of the open sets containing it.
+
 ## Proof
 
 Let $D$ be countable and dense in $X$. Then $f(D)$ is null, so choose

@@ -107,4 +107,12 @@ theorem selection (hs : Supported e) (hi : Injective e) (ht : NullTuples (range 
     (fun x ↦ show e (q m x) ∈ Ioo (-(m : ℝ)) (m : ℝ) from x.property)
     (by rw [Real.volume_Ioo]; exact ENNReal.ofReal_ne_top) ha n (I := J)
 
+/-- Eventual finite selection holds in every finite power, and every subspace
+of every finite power is Hurewicz. -/
+theorem selection_subspace (hs : Supported e) (hi : Injective e) (ht : NullTuples (range e))
+    (n : ℕ) : EventuallyFinite (Fin n → X) ∧
+      ∀ T : Set (Fin n → X), SelectionPrinciples.Hurewicz T := by
+  have h : EventuallyFinite (Fin n → X) := selection hs hi ht n
+  exact ⟨h, EventuallyFinite.subspace h⟩
+
 end TopologyByExample.DensityPowers

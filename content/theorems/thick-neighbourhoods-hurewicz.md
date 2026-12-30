@@ -5,15 +5,14 @@ concerns:
   properties: [hurewicz, omega-hurewicz, hereditarily-lindelof]
   operators: [product]
 status: lean
-lean: TopologyByExample.DensityPowers.selection
+lean: TopologyByExample.DensityPowers.selection_subspace
 ---
 ## Statement
 
 Let $e:X\to\mathbb R$ be an injection satisfying the
 [neighbourhood condition](thick-neighbourhoods-lift.md).
-For every $m\ge 1$ and every Lebesgue null $N\subseteq\mathbb R^m$,
-assume that some countable $C\subseteq\mathbb R$ makes all tuples
-of distinct points of $e(X)\setminus C$ avoid $N$.
+Suppose that $e(X)$ satisfies the
+[null tuple avoidance condition](measure-traces-hurewicz-powers.md).
 
 In each finite power of $X$, given a sequence of open families, one
 can choose finitely many sets in each family so that each point in
@@ -28,8 +27,8 @@ of the measure refinement of a bounded open interval containing
 $e(X)$ by the [lifting lemma](thick-neighbourhoods-lift.md).
 Choose [finite selections up to a null set](measure-traces-finite-selections.md)
 there and pull them back. Every exceptional tuple either repeats a
-coordinate or has some coordinate in the countable set $e^{-1}(C)$
-supplied by the hypothesis for that null set. Apply
+coordinate or has some coordinate in $e^{-1}(C)$, where $C$ is the
+countable set supplied by the hypothesis for that null set. Apply
 [induction on tuple length](hurewicz-exceptional-tuples.md)
 to remove these exceptions.
 

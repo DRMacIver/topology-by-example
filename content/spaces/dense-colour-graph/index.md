@@ -60,6 +60,11 @@ The graph is [hereditarily paracompact](hereditarily-paracompact.md) but
 [not strongly paracompact](strongly-paracompact.md). Every subspace is a
 [D-space in the sense of van Douwen](results/hereditarily-d-space.md).
 
+Its [covering dimension is one](results/covering-dimension.md). It is
+[strongly Choquet](strongly-choquet.md) and
+[completely Baire](completely-baire.md), and
+[every open set has a dense cozero subset](results/dense-cozero.md).
+
 The horizontal space $D$ is a [P-space](../../properties/p-space.md), since
 its basic open sets allow countably many requirements. It is Baire because
 [dense open requirements preserve every colour](../../theorems/dense-colours-under-countable-refinement.md).

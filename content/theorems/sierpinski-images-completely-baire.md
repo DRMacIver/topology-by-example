@@ -16,6 +16,9 @@ measure $\mu$ vanishing on singletons. If $f:X\to Y$ is continuous
 and $f(X)$ meets each $\mu$-null set in at most countably many points,
 then $f(X)$ is countable.
 
+Here $\mu$ is *outer regular* if the measure of each measurable set is
+the infimum of the measures of the open sets containing it.
+
 ## Proof
 
 Let $O$ be the union of all open sets with countable image. Since

@@ -1,5 +1,5 @@
 ---
-name: Completely Baire graphs over nodec Baire P-spaces
+name: Completely Baire graphs over nodec P-spaces
 kind: general
 concerns: {properties: [completely-baire, baire, p-space, nodec, second-countable]}
 status: lean
@@ -7,13 +7,20 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.completely_baire
 ---
 ## Statement
 
-Let $D$ be a Baire P-space with every nowhere dense set closed.
-Let $Y$ be regular, second countable and completely Baire.
-Suppose $X\subseteq D\times Y$ is a graph such that all vertical
-values occur over every nonempty open subset of $D$.
-Then $X$ is [completely Baire](../properties/completely-baire.md).
+Let $D$ be a [P-space](../properties/p-space.md) with
+[every nowhere dense set closed](../properties/nodec.md).
+Let $Y$ be [regular](../properties/regular.md),
+[second countable](../properties/second-countable.md) and
+[completely Baire](../properties/completely-baire.md).
+Let $X\subseteq D\times Y$ be a subspace on which the first
+projection is injective. Suppose that every $y\in Y$ is the second
+coordinate of a point of $X$ over each nonempty open subset of $D$.
+Then $X$ is completely Baire.
 
 ## Proof
+
+The space $D$ is an [almost P-space](p-space-implies-almost-p-space.md),
+so it is [Baire](nodec-almost-p-space-imply-baire.md).
 
 Let $F$ be closed in $X$. Write $X\setminus F$ as the union of
 traces of countably many open rectangles, grouping them by a
@@ -26,7 +33,7 @@ which membership in the horizontal sides is constant, using the
 P-space property again. Over $H$ the set $F$ is given by requiring
 the vertical coordinate to lie in one fixed closed set $T\subseteq Y$.
 Thus this part of $F$ is a graph over the Baire P-space $H$
-with all colours in the Baire space $T$ occurring over every
+with all values in the Baire space $T$ occurring over every
 nonempty open subset of $H$. The [Baire theorem for graphs](dense-colour-graph-baire.md)
 applies.
 

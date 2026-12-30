@@ -1134,6 +1134,14 @@ a Sierpiński set avoiding null tuples. The space is Baire and extremally
 disconnected, every subspace of every finite power is Hurewicz, and every power
 with at least two coordinates is meagre.
 
+### Powers of the density refinement of a Sierpiński set
+
+`Theorems/DensityPowers` lifts open families to a measure refinement of the
+line and proves hereditary Hurewicz selection and hereditary separability for
+finite powers. `Spaces/DensityPowers` applies this to the density refinement of
+a Sierpiński set under CH, whose countable power is hereditarily Lindelöf and
+hereditarily separable.
+
 ### Ultrafilter rows and a refinement of the Cantor set
 
 `Theorems/UltrafilterRows` studies topologies given by countably many
@@ -1151,7 +1159,10 @@ for graphs over P-spaces. `Spaces/ColourGraph` applies them to a colouring
 by the unit interval. The graph is completely normal and totally separated,
 its countable subsets are closed, and its endpoint fibres have no clopen
 separator. It is also hereditarily paracompact, with every subspace a D-space
-in the sense of van Douwen, but it is not strongly paracompact.
+in the sense of van Douwen, but it is not strongly paracompact. Its covering
+dimension is one, by a bound for completely normal unions of two ultraparacompact
+subspaces. It is completely Baire and strongly Choquet, and every open set has a
+dense cozero subset.
 
 ### Prescribed thresholds for powers of a Lindelöf group
 

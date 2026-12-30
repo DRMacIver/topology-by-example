@@ -6,7 +6,7 @@ lean: TopologyByExample.DensityPowers.countablePower
 ---
 ## Statement
 
-Every subspace of $X^{\mathbb N}$ is Lindelöf.
+Every subspace of $S^{\mathbb N}$ is [Lindelöf](../../../properties/lindelof.md).
 
 ## Proof
 

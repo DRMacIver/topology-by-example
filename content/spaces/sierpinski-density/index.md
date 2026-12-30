@@ -56,3 +56,8 @@ Every [compact subset is finite](anticompact.md), so $S$ is
 It is [not Rothberger](rothberger.md). The $k$-Rothberger property
 would give the [$\omega$-Rothberger property](../../theorems/anticompact-k-rothberger-implies-omega-rothberger.md)
 and hence the [Rothberger property](../../theorems/omega-rothberger-implies-rothberger.md).
+
+[Every subspace of every finite power is Hurewicz](results/finite-powers.md).
+The countable power is [hereditarily Lindelöf](results/countable-power.md)
+and [hereditarily separable](results/countable-power-separable.md).
+The space is [not completely Baire](completely-baire.md).

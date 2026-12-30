@@ -6,7 +6,7 @@ lean: TopologyByExample.DensityPowers.example_subspace
 ---
 ## Statement
 
-For each finite $m$, every subspace of $X^m$ is
+For each finite $m$, every subspace of $S^m$ is
 [Hurewicz](../../../properties/hurewicz.md).
 
 ## Proof
