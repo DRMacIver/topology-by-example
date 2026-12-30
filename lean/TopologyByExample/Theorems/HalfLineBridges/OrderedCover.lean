@@ -15,7 +15,7 @@ public import Mathlib.SetTheory.Cardinal.Arithmetic
 # A well-ordered cover with two sides at every addition
 
 After the two circles have been covered, append the centre charts in their
-order of dependency. For an infinite Hausdorff input the set indexing the
+order of dependency. For an infinite T₁ input the set indexing the
 new charts has the cardinality of the original space.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver.

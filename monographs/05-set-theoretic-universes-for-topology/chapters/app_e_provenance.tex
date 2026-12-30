@@ -1,0 +1,100 @@
+% Appendix E wrapper -- pure ASCII (ONLY appendix containing Lean 4 references)
+
+\section{Formal Verification and Metamathematical Scope}
+\label{sec:app-scope}
+
+All definitions, implications, equivalences, combinatorial theorems, forcing
+models, and open-problem resolutions reported as verified in this monograph
+are formalised in Lean~4 against a pinned snapshot of Mathlib, in the
+\emph{Topology by Example} repository
+(\url{https://github.com/DRMacIver/topology-by-example}). The forcing library
+under \texttt{lean/TopologyByExample/Forcing/} comprises \NumForcingFiles\
+Lean~4 files.
+
+Three foundational boundaries govern every consistency and independence
+certificate in the formalisation (documented in
+\texttt{Forcing/Certificates/Basic.lean}):
+\begin{enumerate}
+  \item \textbf{Existence of countable transitive models.} First-order $\ZFC$
+    cannot prove the existence of a set model of all of $\ZFC$ (if it is
+    consistent). The formalisation constructs countable transitive models by
+    applying Downward L\"owenheim--Skolem and Mostowski collapse inside
+    Lean's cumulative set universe \texttt{ZFSet.\{u\}}, whose ambient type
+    theory is strictly stronger than $\ZFC$. Every forcing construction is
+    nevertheless proved parametrically over an arbitrary countable transitive
+    model, so the mathematical arguments transfer to finite fragments of
+    $\ZFC$ by the Reflection Theorem in the usual way.
+  \item \textbf{Soundness without completeness.} Syntactic unprovability
+    statements (\texttt{ConsistentWithZFC.not\_provable\_not} and
+    \texttt{IndependentOfZFC.independent}) refer to the library's
+    Hilbert-style calculus for first-order $\ZFC$, which is proved sound for
+    transitive models; no completeness theorem is formalised for it.
+  \item \textbf{Internal sentences versus ambient deductions.} A certificate
+    \texttt{ConsistentWithZFC H} exhibits a closed first-order sentence
+    $\sigma$ that holds in a countable transitive model of $\ZFC$ and is
+    equivalent to $H$ when interpreted in the ambient universe
+    \texttt{Set.univ : Set ZFSet.\{0\}}. A Lean proof of $H \Rightarrow P$ is
+    a theorem of Lean's type theory about that ambient universe, not a
+    syntactic derivation of a sentence expressing $P$ from $\ZFC + \sigma$.
+    In particular, \texttt{SplitByConsistentHypotheses P} certifies the two
+    hypotheses separately and proves $P$ and $\neg P$ from them in the
+    ambient universe; it does not formally interpret topology inside each
+    individual countable transitive model.
+\end{enumerate}
+
+Results that assume a supercompact cardinal (such as $\PFA$, the
+supercompact Cohen-real forcing for the Normal Moore Space Conjecture, and
+Sipacheva's normal-ultrafilter Boolean group, for which the text needs only
+a measurable cardinal) explicitly carry that hypothesis
+in their formal statements and are marked accordingly throughout the text and
+in \cref{tab:app-matrix,tab:app-complete-27}.
+
+\clearpage
+\section{Core Lean~4 Library Map}
+\label{sec:app-lean-map}
+
+\begin{longtable}{@{}p{4.4cm}>{\small\raggedright\arraybackslash}p{8.6cm}@{}}
+\caption{Principal Lean~4 modules backing Parts~\ref{part:laws}--\ref{part:applications}.}
+\label{tab:app-lean-map}\\
+\toprule
+Subject & Repository Path (\texttt{lean/TopologyByExample/...}) \\
+\midrule
+\endfirsthead
+\toprule
+Subject & Repository Path (\texttt{lean/TopologyByExample/...}) \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Core forcing engine & \path{Forcing/Boolean.lean}, \path{Forcing/Boolean/}, \path{Forcing/PreorderFilters.lean}, \path{Forcing/Ambient/}, \path{Forcing/Constructible/} \\
+Certificates and scope & \path{Forcing/Certificates/Basic.lean} \\
+Boolean completions and diagrams & \path{Forcing/Boolean/} (factorisation, marked names, joint meets, lotteries) \\
+Finite-support iterations & \path{Forcing/Iteration/FiniteSupport/}, \path{Forcing/MixedIteration/}, \path{Forcing/CoherentTree/}, \path{Forcing/OCAZFC/} \\
+Countable-support proper forcing & \path{Forcing/Iteration/CS/}, \path{Forcing/Iteration/Iterand/}, \path{Forcing/Capture/}, \path{Forcing/ProperForcingAxiom/} \\
+Cicho\'n's maximum and 512-cube & \path{Forcing/Cichon/Alephs/Cube.lean}, \path{Forcing/Cichon/Ambient/Maximum.lean}, \path{Forcing/Cichon/Return/Example.lean} \\
+13 exact laws and translations & \path{Forcing/Universe/Properties.lean}, \path{OpenProblems/Resolved/UniverseProperties/Translations.lean}, \path{PartitionTranslation.lean}, \path{ProfileInterpretation.lean} \\
+101-profile spectrum and lottery & \path{Forcing/UniverseSpectrum/Rows/Table.lean}, \path{Forcing/UniverseSpectrum/Spectrum/Lottery.lean} \\
+Last 8 guided-capture models & \path{Forcing/Capture/Models/}, \path{Forcing/Capture/Mixed/Final/Models.lean} \\
+16-law extremes classification & \path{OpenProblems/Resolved/UniverseProperties/Extremes.lean}, \path{Extremes/Patterns.lean}, \path{Extremes/Hypotheses.lean}, \path{Extremes/Models.lean} \\
+27-law rules and joint models & \path{OpenProblems/Resolved/UniverseProperties/}, \path{Forcing/FarRelationRows/}, \path{Forcing/ThinSets/}, \path{Forcing/Tracked/}, \path{Forcing/OrbitUT/}, \path{Forcing/TowerPoints/} \\
+Compact Hausdorff applications & \path{OpenProblems/Resolved/ChFreePoints.lean}, \path{T5RadialModel/}, \path{TreeIncidence/}, \path{KatetovSquare.lean}, \path{SokolovCompact.lean}, \path{CptLadderSpace.lean}, \path{TightModel/}, \path{CohenCompacta/}, \path{EberleinSolutions.lean}, \path{EscapeCones/}, \path{ChainAverage.lean} \\
+Topological groups and Malykhin & \path{OpenProblems/Resolved/RowForms.lean}, \path{Malykhin/}, \path{FrechetGroups/}, \path{SequentialGroups/}, \path{HfdGroup.lean}, \path{NoSGroups.lean}, \path{FinalRows/}, \path{Masks/}, \path{LindelofPGroups/}, \path{MeasurableGroup.lean} \\
+Normality, Moore, Dowker filter & \path{OpenProblems/Resolved/FiniteControlMoore.lean}, \path{ProductMeasuresModel.lean}, \path{MooreGraphSolution.lean}, \path{DowkerFilter/}, \path{ChainSpace.lean}, \path{Triangle/}, \path{MonotoneDual.lean}, \path{AlexandroffUniversal.lean} \\
+Selection and $C_p(X)$ & \path{OpenProblems/Resolved/LaverProducts.lean}, \path{Theorems/MillerProduct.lean}, \path{OpenProblems/Resolved/BorelPPoint/}, \path{UltrafilterLimits.lean}, \path{CpRowsSelection.lean}, \path{ClosedSeparablePFA.lean}, \path{SplitSquare/}, \path{FilterModelsCatch.lean}, \path{SingularLuzin/}, \path{Pointed.lean} \\
+Ultrafilters and $\beta\N\setminus\N$ & \path{OpenProblems/Resolved/StrictPowers/Moore.lean}, \path{Theorems/Consolidated/OcaTrivial.lean}, \path{OpenProblems/Resolved/MillerImages/}, \path{RemainderClopenAvoidance.lean}, \path{CoherentChoices/}, \path{Decisions/CoherentDecision.lean}, \path{Nikodym.lean}, \path{ProfileKatetov.lean}, \path{ProfileUntight.lean} \\
+\end{longtable}
+
+\section{Reproducing the Propositional and Matrix Calculations}
+\label{sec:app-repro}
+
+The propositional projections, clause bases, matrix summaries, and extremal
+frontier checks are reproduced from the repository root by:
+\begin{verbatim}
+uv run python -m topology_by_example.universes basis
+uv run python -m topology_by_example.universes basis --exact
+uv run python -m topology_by_example.universes basis --further
+uv run python -m topology_by_example.universes matrix --summary
+uv run pytest -n 0 tests/test_universe_rows.py::test_topological_extremes
+\end{verbatim}
+
+\input{generated/provenance_and_lean}

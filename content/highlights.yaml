@@ -223,12 +223,10 @@ theorems:
     title: Rearrangement number bound $\operatorname{non}(\mathcal{M}) \le \mathfrak{rr}$
     blurb: In ZFC, the rearrangement number of conditionally convergent real series is at least the uniformity of the meagre ideal, settling the Blass–Brendle–Brian–Hamkins–Hardy–Larson problem.
     theme: set-theory
-    monograph: set-theory-by-example
   - theorem: adp-equals-dp
     title: Equality of almost disjointness principle cardinals $\mathfrak{adp} = \mathfrak{dp}$
     blurb: In ZFC, restricting the first family to be almost disjoint does not change the weak-separation cardinal $\mathfrak{dp}$, and analogously $\mathfrak{adp}_2 = \mathfrak{ap}$.
     theme: set-theory
-    monograph: set-theory-by-example
   - theorem: k-cascade-group-finite-powers-countably-compact
     title: Cascade countable compactness in powers of Hausdorff topological groups
     blurb: For any Hausdorff topological group $G$, $k$-cascade countable compactness implies countable compactness of $G^k$, and Schreier-cascade countable compactness implies countable compactness of $G^{\mathbb{N}}$.
@@ -236,18 +234,18 @@ theorems:
     monograph: other-properties
 
 monograph_highlights:
-  set-theory-by-example:
-    - title: Fifteen countable transitive forcing models
-      blurb: Constructs fifteen models of ZFC—including Gödel’s $L$ with $\diamondsuit_{\mathrm{stat}}$, the Souslin-preserving $\sigma$-centred NSV model, the Laver model, and Baumgartner’s $\mathsf{PFA}$ model from a supercompact cardinal—and checks 257 of 330 cells of their simultaneous-satisfiability matrix.
+  05-set-theoretic-universes-for-topology:
+    - title: 101 exact universes from a single Boolean forcing
+      blurb: Proves exact set-theoretic translations for thirteen topological laws, reduces their 8,192 Boolean assignments to 101 admissible profiles, and realises all 101—including the eight guided-capture universes—as the spectrum of one Boolean lottery forcing without large cardinals.
       lean_role: forcing
-    - title: Full syntactic ZFC independence for nineteen axioms
-      blurb: Establishes both $\mathsf{ZFC} \nvdash \varphi$ and $\mathsf{ZFC} \nvdash \neg\varphi$ for nineteen core set-theoretic axioms, together with the syntactic relative consistency of $\mathsf{PFA}$ from a supercompact cardinal.
+    - title: Extremal universes for sixteen topological laws
+      blurb: Classifies both Pareto frontiers (seven maximal and two minimal universes), achieving scores of 10/16 and 1/16 at identical cardinal arithmetic $2^{\aleph_0}=2^{\aleph_1}=\aleph_2$ with no large cardinals.
       lean_role: forcing
-    - title: Countable-support iterated proper forcing and Shelah preservation
-      blurb: Develops internal $H(\theta)$, Baumgartner’s Axiom A, Laver forcing, Shelah’s preservation theorem for countable-support proper iterations with $\aleph_2$-p.i.c., and internal ultrapowers with Laver’s diamond.
+    - title: Cichoń’s maximum and its 512-model cube
+      blurb: Separates all entries of Cichoń’s diagram simultaneously without large cardinals, builds all 512 intermediate models of the strict-gap cube, and settles 1,000 of 1,414 cells of the 101×14 profile–law matrix with 23 complete 27-law models.
       lean_role: forcing
-    - title: Van Douwen’s diagram and combinatorial foundations
-      blurb: Proves the classical ZFC web among $\mathfrak{p}, \mathfrak{t}, \mathfrak{b}, \mathfrak{d}, \mathfrak{s}, \mathfrak{r}, \mathfrak{a}$, the $\Delta$-system lemma, Jensen’s $\diamondsuit$-to-Souslin construction, Ketonen’s $P$-point theorem, and all fifteen multi-axiom joint-consistency regimes.
+    - title: Forcing across general topology
+      blurb: Synthesises resolutions across compact Hausdorff spaces, Malykhin’s problem and topological groups, the Normal Moore Space Conjecture and Dowker filters, selection principles and $C_p(X)$, and Stone–Čech remainders.
       lean_role: axioms
   04-cardinal-functions:
     - title: Fifteen functions on finite spaces
