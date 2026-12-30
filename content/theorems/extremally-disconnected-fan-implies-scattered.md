@@ -16,5 +16,5 @@ is [scattered](../properties/scattered.md).
 ## Proof
 
 A nonempty subset either contains an isolated point of the whole
-space or lies in the [discrete first derivative](extremally-disconnected-fan-derivative.md).
+space or lies in the [closed discrete set of nonisolated points](extremally-disconnected-fan-derivative.md).
 In either case it has a relatively isolated point. $\blacksquare$
