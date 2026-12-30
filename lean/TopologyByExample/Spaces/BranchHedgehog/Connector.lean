@@ -62,6 +62,7 @@ theorem continuous_towards :
 
 variable {Y : Type*} [TopologicalSpace Y]
 
+/-- The end of the motion of the first map towards the second. -/
 def common (f g : C(Y, Space)) : C(Y, Space) :=
   ⟨fun y ↦ towards 1 (f y) (g y), continuous_towards.comp
     (continuous_const.prodMk (f.continuous.prodMk g.continuous))⟩

@@ -1782,6 +1782,9 @@ natural numbers and embed the hedgehog in a product of real lines.
 * `ArmCharts` finds an open part of each nonempty subset inside one arm. `Choquet`
   and `Dimension` deduce that the hedgehog is strongly Choquet and
   countable-dimensional.
+* `Meet` moves a point towards the common part of two arms. `Connector` deduces that
+  two maps into the hedgehog are homotopic relative to the set where they agree, and
+  that the hedgehog contracts to each point with that point fixed.
 * `TipTails` follows the tips along each branch, and `Character` deduces that every
   outer base of a compact set containing the root has size continuum.
 * `Branches` and `Filters` show that it is bisequential, and `Powers` deduces

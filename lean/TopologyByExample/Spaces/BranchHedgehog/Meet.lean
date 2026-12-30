@@ -26,6 +26,7 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- Lower the first point along its arm, but not below the height shared with the second. -/
 def towards (s : I) (x y : Space) :=
   arm (label x) (min (height (label x) x)
     (max (unitInterval.symm s) (height (label x) y)))

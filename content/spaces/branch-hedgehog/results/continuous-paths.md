@@ -1,14 +1,14 @@
 ---
-name: Paths varying continuously with both endpoints
+name: 'Continuous maps into the hedgehog are homotopic relative to any set where they agree'
 status: lean
 lean: TopologyByExample.BranchHedgehog.relative
 ---
 ## Statement
 
-For any space $Y$, any two continuous maps $f,g:Y\to X$
-into this hedgehog are homotopic relative to any set where
-they agree. In particular, there is a continuous choice of a
-path between any two points, constant when its endpoints agree.
+Let $X$ be [the hedgehog](../index.md) and let $f,g:Y\to X$ be continuous
+maps from any space $Y$. If $f$ and $g$ agree on a set $S\subseteq Y$, they
+are [homotopic](../../../glossary/homotopy-and-retract.md) relative to $S$,
+by a homotopy that is constant in time at each point of $S$.
 
 ## Proof
 
@@ -31,5 +31,8 @@ both endpoints.
 
 Follow $H_s(f(z),g(z))$ and then follow $H_s(g(z),f(z))$
 backwards. The two motions agree at the joining time and fix
-each point of coincidence. Taking $Y=X\times X$ with the two
-projections gives the asserted choice of paths. $\blacksquare$
+each point of coincidence. $\blacksquare$
+
+Take $Y=X\times X$ with the two projections and let $S$ be the diagonal.
+This gives a path between any two points of $X$ that varies continuously
+with both endpoints and is constant when they coincide.

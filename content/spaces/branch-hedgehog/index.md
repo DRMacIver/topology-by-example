@@ -51,6 +51,9 @@ The resulting hedgehog is [cosmic](cosmic.md) and
 [countable dispersion set](has-countable-dispersion-set.md)
 and retains the [fixed-point property](fixed-point-property.md)
 of the [countable metric hedgehog](../countable-metric-hedgehog/index.md).
+It [contracts to each of its points](pointed-contractions.md) with that
+point fixed, since any two continuous maps into it are
+[homotopic relative to the set where they agree](results/continuous-paths.md).
 Its complete normality follows from regularity and a countable
 network. The branch coordinates obstruct
 [monotone normality](monotonically-normal.md).
