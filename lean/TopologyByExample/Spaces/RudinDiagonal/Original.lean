@@ -31,6 +31,14 @@ namespace Original
 open RudinManifold RudinManifold.Panel TopologicalSpace
 open scoped Cardinal
 
+open Cardinal in
+/-- The original surface has the cardinality of the continuum. -/
+theorem cardinality : #Space = 𝔠 := by
+  let e : Space ≃ Bool × (I × I) :=
+    ⟨fun z ↦ (z.below, z.pos), fun z ↦ ⟨z.1, z.2⟩, fun _ ↦ rfl, fun _ ↦ rfl⟩
+  rw [mk_congr e, mk_prod, mk_prod, mk_bool, mk_Ioo_real zero_lt_one,
+    lift_id, lift_id, lift_id, continuum_mul_self, ofNat_mul_continuum]
+
 theorem small : SmallIntersections (incl true) :=
   fun hs ht hd ↦ lower_inter hs ht hd
 
