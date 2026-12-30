@@ -7,7 +7,7 @@ lean: TopologyByExample.ColourGraph.ClopenOnNowhereDense.discrete_labels
 ---
 ## Statement
 
-Let $D$ be a $T_1$ P-space in which every nowhere dense set has a
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) in which every nowhere dense set has a
 clopen neighbourhood in each of its open neighbourhoods. Let
 $E\subseteq D$ be nowhere dense with $|E|\le\mathfrak c$. Given
 an open neighbourhood $H_x$ of each $x\in E$ one can choose

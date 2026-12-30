@@ -28,20 +28,14 @@ open Set Function Filter Topology
 
 namespace TopologyByExample.ColourGraph
 
-open Cardinal
-
 /-- Closed subspaces of the dense colour graph are Baire. -/
 theorem completely_baire : CompletelyBaire Space :=
   full.completely_baire base_nodec CompletelyBaire.of_complete
 
 /-- Every graph open set contains a relatively dense cozero subset. -/
 theorem dense_cozero {U : Set Space} (ho : IsOpen U) :
-    ∃ V ⊆ U, IsCozero V ∧ U ⊆ closure V := by
-  have := completely_normal
-  have hc : Nonempty (unitInterval ↪ (ℕ → Bool)) := by
-    apply (le_def _ _).mp
-    rw [mk_unitInterval,mk_arrow,mk_bool,mk_nat,lift_id,lift_id,two_power_aleph0]
-  exact full.dense_cozero base_clopen hc.some interval_no_isolated ho
+    ∃ V ⊆ U, IsCozero V ∧ U ⊆ closure V :=
+  full.dense_cozero base_clopen interval_no_isolated ho
 
 /-- Apply the dense cozero result to the open exterior of the given set. -/
 theorem cozero_complemented : CozeroComplementedSpace Space := by

@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.GoodDowker.OrdinalDowker required_pos_club_2d_guessing_2d_star
-  module: TopologyByExample.Spaces.GoodOrdinalLevels
+  module: TopologyByExample.Spaces.ClubDiagonal.Applications
 forms:
   subject: Good’s ordinal Dowker space
 ---
@@ -34,6 +34,7 @@ or below its centre, and the ladder is cofinal, so increasing $k$ puts
 the entire set above any prescribed smaller ordinal. At points other than
 the centre a basic set contains a basic neighbourhood by induction inside
 the corresponding piece. Thus these families form local bases for a topology.
+Write $X$ for $\omega_1$ with this topology.
 
 ## Description
 

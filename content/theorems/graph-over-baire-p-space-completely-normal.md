@@ -1,5 +1,5 @@
 ---
-name: Complete normality for graphs over Baire P-spaces with clopen cuts
+name: Complete normality for graphs over P-spaces with clopen cuts
 kind: general
 concerns: {properties: [completely-normal, p-space, baire, regular, second-countable]}
 status: lean
@@ -7,13 +7,18 @@ lean: TopologyByExample.ColourGraph.GraphMap.completely_normal
 ---
 ## Statement
 
-Let $D$ be a $T_1$ Baire P-space in which every nowhere dense set has
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) in which every nowhere dense set has
 a clopen neighbourhood inside every prescribed open neighbourhood.
 Let $Y$ be regular and second countable. Any subspace
 $X\subseteq D\times Y$ on which the first projection is injective
 is [completely normal](../properties/completely-normal.md).
 
 ## Proof
+
+A nowhere dense set $E\subseteq D$ is closed, since each point outside $E$
+is missed by a clopen neighbourhood of $E$. As $D$ is also an
+[almost P-space](p-space-implies-almost-p-space.md), it is
+[Baire](nodec-almost-p-space-imply-baire.md).
 
 Let $A,B$ be separated subsets of $X$. We use rectangles in the
 product, always taking traces on $X$.

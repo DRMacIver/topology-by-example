@@ -7,11 +7,14 @@ lean: TopologyByExample.ColourGraph.GraphMap.dimension_one
 ---
 ## Statement
 
-Let $D$ be a $T_1$ Baire P-space of size at most $\mathfrak c$ in
-which each nowhere dense set has a clopen neighbourhood inside
-every prescribed open neighbourhood. Let $Y$ be regular and second
-countable and suppose $Y$ is the union of two zero-dimensional
-subspaces. Then every graph $X\subseteq D\times Y$ has
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) of size at most
+$\mathfrak c$ in which each nowhere dense set has a clopen
+neighbourhood inside every prescribed open neighbourhood. Let $Y$ be
+[regular](../properties/regular.md) and
+[second countable](../properties/second-countable.md), and suppose $Y$
+is the union of two [zero-dimensional](../properties/zero-dimensional.md)
+subspaces. Then every subspace $X\subseteq D\times Y$ on which the
+first projection is injective has
 [covering dimension at most one](../properties/dim-at-most-one.md).
 
 ## Proof

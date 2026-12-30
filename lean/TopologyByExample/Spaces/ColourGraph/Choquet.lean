@@ -44,6 +44,8 @@ theorem good_of_compatible {P : ℕ → Pattern Marker Stage}
   obtain ⟨n,hn⟩ := mem_iUnion.mp hj
   exact (hp n).supported.retain (subset_iUnion _ n) hn
 
+/-- The replies used by the tactic: traces of a supported horizontal prescription and a
+closed vertical set. -/
 private def reply (V : Set Space) : Prop :=
   ∃ (P : Pattern Marker Stage) (K : Set unitInterval),
     construction.Good univ P ∧ IsClosed K ∧ V = graph.rect (construction.realize P) K

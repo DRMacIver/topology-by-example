@@ -7,9 +7,12 @@ lean: TopologyByExample.ColourGraph.GraphMap.Full.endpoint_iff
 ---
 ## Statement
 
-Suppose $X\subseteq D\times[0,1]$ is a graph over a subset
-of a Baire P-space $D$ and every colour occurs above every
-nonempty open subset of $D$. A point has colour $0$ or $1$
+Let $D$ be a [Baire](../properties/baire.md)
+[P-space](../properties/p-space.md) and $X\subseteq D\times[0,1]$ a
+subspace on which the first projection is
+injective. We call the second coordinate of a point its *colour*.
+Suppose every colour in $[0,1]$
+occurs above every nonempty open subset of $D$. A point has colour $0$ or $1$
 if and only if every continuous open map $X\to[0,1]$ sends it
 to an endpoint.
 

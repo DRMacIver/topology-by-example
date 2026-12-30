@@ -7,13 +7,20 @@ lean: TopologyByExample.ColourGraph.GraphMap.ultraparacompact
 ---
 ## Statement
 
-Let $D$ be a $T_1$ Baire P-space of size at most $\mathfrak c$
-such that each nowhere dense subset has a clopen neighbourhood
-inside each of its open neighbourhoods. Let $Y$ be zero-dimensional
-and second countable. Every graph $X\subseteq D\times Y$ is
+Let $D$ be a $T_1$ [P-space](../properties/p-space.md) of size at most
+$\mathfrak c$ such that each nowhere dense subset has a clopen
+neighbourhood inside each of its open neighbourhoods. Let $Y$ be
+[zero-dimensional](../properties/zero-dimensional.md) and
+[second countable](../properties/second-countable.md). Every subspace
+$X\subseteq D\times Y$ on which the first projection is injective is
 [ultraparacompact](../properties/ultraparacompact.md).
 
 ## Proof
+
+Nowhere dense subsets of $D$ are closed, since each point outside one
+is missed by a clopen neighbourhood of it. As $D$ is also an
+[almost P-space](p-space-implies-almost-p-space.md), it is
+[Baire](nodec-almost-p-space-imply-baire.md).
 
 For an open cover of $X$ take [disjoint strips carrying uniform
 vertical refinements](graph-uniform-vertical-strips.md). On each
