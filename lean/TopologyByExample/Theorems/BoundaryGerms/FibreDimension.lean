@@ -40,7 +40,6 @@ theorem open_fibres_dimension
     (hj : IsClosedEmbedding j) (hq : Continuous q) (hs : Surjective q)
     (ha : Dense {z | IsOpen (q ⁻¹' {z})}) (hg : Continuous g)
     (he : f ∘ j = g ∘ q) : ¬ FiniteDimensionalSpace X := by
-  let := metrizableSpaceMetric Z
   obtain ⟨C, hc, -, hu, hm, h₀, hn⟩ := strata ha
   have hopen (i) : IsOpen (q ⁻¹' C i) := by
     refine isOpen_iff_mem_nhds.mpr fun p hp ↦ ?_

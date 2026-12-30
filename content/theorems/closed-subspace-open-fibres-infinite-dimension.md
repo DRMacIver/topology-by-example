@@ -1,5 +1,5 @@
 ---
-name: 'Open fibres on a closed subspace force infinite covering dimension'
+name: 'An open map with at most one-point fibres over a dense set and open fibres on a closed subspace over a Baire metrizable space has infinite-dimensional domain'
 kind: general
 concerns:
   properties: [finite-dimensional, baire, metrizable, has-isolated-point]
@@ -8,8 +8,8 @@ lean: TopologyByExample.BoundaryGerms.open_fibres_dimension
 ---
 ## Statement
 
-Let $f:X\to Y$ be an open map whose fibres have size at most
-one over a dense subset of $Y$. On a closed subspace $P$ of
+Let $f:X\to Y$ be an open map, not necessarily continuous,
+whose fibres have size at most one over a dense subset of $Y$. On a closed subspace $P$ of
 $X$ suppose $f$ factors as
 $$
 P\xrightarrow{q} Z\xrightarrow{g} Y,

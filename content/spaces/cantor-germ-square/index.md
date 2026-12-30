@@ -41,7 +41,14 @@ It is [countably metacompact](countably-metacompact.md) and
 has [countable extent](countable-extent.md), but the extra
 points contain a discrete subspace of cardinality continuum.
 Thus it [fails countable spread](countable-spread.md) and
-[cannot be hereditarily separable](../../theorems/hereditarily-separable-implies-countable-spread.md).
+[cannot be hereditarily separable](../../theorems/hereditarily-separable-implies-countable-spread.md),
+although it is [separable](separable.md).
+
+Although the charts are two-dimensional, the space is
+[not finite-dimensional](finite-dimensional.md). It is still
+[countable-dimensional](countable-dimensional.md).
+It is also [cozero complemented](cozero-complemented.md), since the
+ordinary square is a dense retract.
 
 Pushing the whole square upward gives the contraction.
 Sending it into one vertical segment and exchanging two copies

@@ -1705,6 +1705,10 @@ countable compact set at each point open.
   is contractible, `Exchange` finds a self-map without a fixed point, and
   `Size` treats extent and spread. `SquareCovers` proves countable
   metacompactness.
+* `CountableDimension` and `InfiniteDimension` show that the enlarged square is
+  countable-dimensional but not finite-dimensional. `Small` treats separability,
+  cozero complements and dispersion sets, and `Rothberger` the Cantor sets in
+  the square.
 * `Distinct` shows that an embedded arc in the square meets each fibre at most
   once. `Interpolate` and `Arcs` join points with different projections by
   arcs, and `Loops` joins the two copies of a point by an injective path.
@@ -1752,6 +1756,10 @@ open sets.
   σ-discrete, and `Delta` that they are not Δ-spaces.
 * `Separable` applies Jones's lemma to large discrete sets in closures of
   countable sets.
+* `Cozero` transfers cozero complementation between a space and a dense
+  retract. `Chains` bounds covering dimension below by chains of closed sets
+  under an open map, `Growth` and `Strata` build countable closed sets inside a
+  dense set, and `FibreDimension` combines them to give infinite dimension.
 
 ### A hedgehog with branch-dependent neighbourhoods
 

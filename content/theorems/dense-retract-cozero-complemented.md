@@ -1,5 +1,5 @@
 ---
-name: 'Cozero complements on dense retracts'
+name: 'A space with a dense retract is cozero complemented if and only if the retract is'
 kind: general
 concerns:
   properties: [cozero-complemented]

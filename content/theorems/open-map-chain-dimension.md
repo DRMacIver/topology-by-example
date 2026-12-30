@@ -1,5 +1,5 @@
 ---
-name: 'Closed sets with successive image accumulation force high dimension'
+name: 'If an open map is injective over a dense set, disjoint closed sets with successively accumulating images bound the covering dimension from below'
 kind: general
 concerns:
   properties: [finite-dimensional]
@@ -8,7 +8,8 @@ lean: TopologyByExample.BoundaryGerms.chain_obstruction
 ---
 ## Statement
 
-Let $f:X\to Y$ be open. Suppose the set of $y$ with
+Let $n\geq 0$ and let $f:X\to Y$ be an open map, not necessarily
+continuous. Suppose the set of $y$ with
 $|f^{-1}(y)|\leq 1$ is dense in $Y$. Let $E_0,\ldots,E_{n+1}$
 be pairwise disjoint closed sets in $X$ with $E_0\neq\varnothing$
 and

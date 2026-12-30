@@ -6,6 +6,8 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.BoundaryGerms.Growth
+public import Mathlib.Topology.Metrizable.Basic
+import Mathlib.Topology.Metrizable.Uniformity
 import Mathlib.Tactic.TypeStar
 
 /-!
@@ -24,13 +26,14 @@ open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.BoundaryGerms
 
-variable {Z : Type*} [MetricSpace Z] [BaireSpace Z] [PerfectSpace Z] [Nonempty Z]
-    {A : Set Z}
+variable {Z : Type*} [TopologicalSpace Z] [MetrizableSpace Z] [BaireSpace Z] [PerfectSpace Z]
+    [Nonempty Z] {A : Set Z}
 
 theorem strata (hd : Dense A) :
     ∃ C : ℕ → Set Z, (∀ n, IsClosed (C n)) ∧ (∀ n, (C n).Countable) ∧
       (∀ n, C n ⊆ A) ∧ Monotone C ∧ (C 0).Nonempty ∧
       ∀ n, C n ⊆ closure (C (n + 1) \ C n) := by
+  let := metrizableSpaceMetric Z
   let F := {S : Set Z // IsClosed S ∧ S.Countable ∧ S ⊆ A}
   have hg (s : F) : ∃ t : F, s.val ⊆ t.val ∧ s.val ⊆ closure (t.val \ s.val) := by
     obtain ⟨T, ht, hc, hu, hh⟩ := grow hd s.property.1 s.property.2.1

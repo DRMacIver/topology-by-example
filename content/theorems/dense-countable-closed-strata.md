@@ -1,5 +1,5 @@
 ---
-name: 'Successive countable closed sets in a dense subset'
+name: 'A dense subset of a metrizable Baire space without isolated points contains increasing countable closed sets, each in the closure of the next difference'
 kind: general
 concerns:
   properties: [baire, metrizable, has-isolated-point]
@@ -22,7 +22,7 @@ $$
 
 Fix a compatible metric and take a singleton in $A$ for $C_0$.
 Suppose $S=C_n$ has been constructed. The complement of $S$
-is a countable intersection of dense opens, hence dense.
+is a countable intersection of dense open sets, hence dense.
 It is also open, so $A\setminus S$ is dense.
 
 Fix an injection $e:S\times\mathbb N\to\mathbb N$ and positive
