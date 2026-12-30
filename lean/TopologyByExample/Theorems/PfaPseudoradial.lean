@@ -33,10 +33,11 @@ map `g : K → X` from a compact Hausdorff space is not closed.
   decide every countable set of earlier points. The sets `{η | w η ∈ st (q ξ)}`, and the countable
   sets of points whose closure contains `A ∩ g '' st (q ξ)` for some `ξ`, are the large sets of the
   Dow–Juhász forcing. The `ω₁`-sequence it gives contradicts countable tightness
-  (`Conditions.false_of_piece`).
+  (`Conditions.false_of_piece`). Only a pair separated by relatively disjoint neighbourhoods
+  in each condition is needed for this last step (`Conditions.false_of_separated`).
 
-This file was written by Claude (Anthropic's AI model) working under the direction of
-David R. MacIver.
+This file was written by Claude (Anthropic's AI model) and extended by Codex (OpenAI's AI model)
+working under the direction of David R. MacIver.
 -/
 
 public section
@@ -214,16 +215,19 @@ private structure Stage (C : Conditions.{u, v} g) (A : Set X) (b : Idx → Set I
   le_prev : ∀ η < ξ, v.1 ≤ (f η).1
   mem_piece : g v.2 ∈ A
   mem_prev : ∀ η < ξ, v.2 ∈ C.st (f η).1
-  sep : ∃ W V : Set X, IsClopen (Subtype.val ⁻¹' W : Set A) ∧ g v.2 ∈ W ∧ IsOpen V ∧
+  sep : ∃ W V : Set X, IsOpen W ∧ g v.2 ∈ W ∧ IsOpen V ∧
     (∀ x ∈ C.st v.1, g x ∈ V) ∧ ∀ a ∈ A, a ∈ W → a ∉ V
   decide : (∀ x ∈ C.st v.1, g x ∈ A → g x ∈ closure ((fun η ↦ g (f η).2) '' (b ξ ∩ Iio ξ))) ∨
     ∃ V, IsOpen V ∧ (∀ x ∈ C.st v.1, g x ∈ V) ∧
       Disjoint V ((fun η ↦ g (f η).2) '' (b ξ ∩ Iio ξ))
 
+/-- Below `p₀`, two points of each condition can be separated relative to a common subspace. -/
+@[expose] def Conditions.Separated (C : Conditions.{u, v} g) (A : Set X) (p₀ : C.P) : Prop :=
+  ∀ p ≤ p₀, ∃ a ∈ C.st p, ∃ b ∈ C.st p, g a ∈ A ∧ g b ∈ A ∧
+    ∃ W V : Set X, IsOpen W ∧ g a ∈ W ∧ IsOpen V ∧ g b ∈ V ∧ ∀ x ∈ A, x ∈ W → x ∉ V
+
 private theorem exists_stages (hg : Continuous g) (C : Conditions.{u, v} g) {A : Set X}
-    [ZeroDimensionalSpace A] (b : Idx → Set Idx) {p₀ : C.P}
-    (hp₀ : ∀ p ≤ p₀, ∃ a ∈ C.st p, ∃ b ∈ C.st p, g a ∈ A ∧ g b ∈ A ∧
-      ¬ Inseparable (g a) (g b)) :
+    (b : Idx → Set Idx) {p₀ : C.P} (hp₀ : C.Separated A p₀) :
     ∃ f : Idx → C.P × K, ∀ ξ, Stage C A b p₀ ξ f (f ξ) := by
   have : Nonempty (C.P × K) := ⟨p₀, (C.nonempty p₀).choose⟩
   refine exists_rec (Stage C A b p₀) (fun ξ f f' hff' v hv ↦ ?_) fun ξ f hf ↦ ?_
@@ -257,25 +261,16 @@ private theorem exists_stages (hg : Continuous g) (C : Conditions.{u, v} g) {A :
           (isClosed_closure.isOpen_compl.preimage hg) ⟨x, hx, hxT⟩
         exact ⟨p₂, hp₂, Or.inr ⟨(closure T)ᶜ, isClosed_closure.isOpen_compl, h₂,
           disjoint_compl_left.mono_right subset_closure⟩⟩
-    obtain ⟨y, hy, z, hz, hyA, hzA, hyz⟩ := hp₀ p₂ (hp₂.trans (hp₁ none))
-    obtain ⟨W, hW, hyW, hzW⟩ := exists_clopen (a := ⟨g y, hyA⟩) (b := ⟨g z, hzA⟩) hyz
-    obtain ⟨V, hV, hVW⟩ := isOpen_induced_iff.1 hW.compl.isOpen
-    have hzV : g z ∈ V := by
-      have : (⟨g z, hzA⟩ : A) ∈ Subtype.val ⁻¹' V := hVW ▸ hzW
-      exact this
+    obtain ⟨y, hy, z, hz, hyA, -, W, V, hW, hyW, hV, hzV, hWV⟩ :=
+      hp₀ p₂ (hp₂.trans (hp₁ none))
     obtain ⟨p₃, hp₃, h₃⟩ := C.restrict p₂ (g ⁻¹' V) (hV.preimage hg) ⟨z, hz, hzV⟩
     refine ⟨(p₃, y), (hp₃.trans hp₂).trans (hp₁ none),
       fun η hη ↦ (hp₃.trans hp₂).trans (hp₁ (some ⟨η, hη⟩)), hyA,
       fun η hη ↦ C.anti (hp₂.trans (hp₁ (some ⟨η, hη⟩))) hy,
-      ⟨Subtype.val '' W, V, ?_, ⟨_, hyW, rfl⟩, hV, h₃, ?_⟩, ?_⟩
-    · rwa [preimage_image_eq _ Subtype.val_injective]
-    · rintro _ - ⟨a, haW, rfl⟩ haV
-      have : a ∈ Subtype.val ⁻¹' V := haV
-      rw [hVW] at this
-      exact this haW
-    · rcases hT with hT | ⟨V', hV', h₂, hd⟩
-      · exact Or.inl fun x hx ↦ hT x (C.anti hp₃ hx)
-      · exact Or.inr ⟨V', hV', fun x hx ↦ h₂ x (C.anti hp₃ hx), hd⟩
+      ⟨W, V, hW, hyW, hV, h₃, hWV⟩, ?_⟩
+    rcases hT with hT | ⟨V', hV', h₂, hd⟩
+    · exact Or.inl fun x hx ↦ hT x (C.anti hp₃ hx)
+    · exact Or.inr ⟨V', hV', fun x hx ↦ h₂ x (C.anti hp₃ hx), hd⟩
 
 private instance : Nonempty OrdinalCombinatorics.OmegaOne := by
   rw [← mk_ne_zero_iff]
@@ -307,14 +302,11 @@ private theorem exists_initial [CountablyTightSpace X] (hg : Continuous g)
     ⟨i s, hδ (mem_image_of_mem i hs), hi s hs⟩
   exact ⟨δ, closure_mono hSδ hvS⟩
 
-/-- Under PFA and `𝔠 = ℵ₂` there are no conditions for a map from a compact space to a countably
-tight space such that a fixed zero-dimensional subspace contains images of two distinguishable
-points of every condition below a given one. -/
-theorem Conditions.false_of_piece [CompactSpace K] [CountablyTightSpace X] (hPFA : PFA)
+/-- Under PFA and `𝔠 = ℵ₂`, compactness and countable tightness rule out separation
+relative to a fixed subspace below any condition. -/
+theorem Conditions.false_of_separated [CompactSpace K] [CountablyTightSpace X] (hPFA : PFA)
     (hc : (𝔠 : Cardinal.{0}) = ℵ_ 2) (hg : Continuous g) (C : Conditions.{u, v} g) {A : Set X}
-    [ZeroDimensionalSpace A] {p₀ : C.P}
-    (hp₀ : ∀ p ≤ p₀, ∃ a ∈ C.st p, ∃ b ∈ C.st p, g a ∈ A ∧ g b ∈ A ∧
-      ¬ Inseparable (g a) (g b)) : False := by
+    {p₀ : C.P} (hp₀ : C.Separated A p₀) : False := by
   classical
   have : Nonempty (C.P × K) := ⟨p₀, (C.nonempty p₀).choose⟩
   obtain ⟨b, hb⟩ := exists_list hc
@@ -422,7 +414,7 @@ theorem Conditions.false_of_piece [CompactSpace K] [CountablyTightSpace X] (hPFA
           mem_iUnion₂.2 ⟨S, rfl, hs⟩⟩
       U := fun ξ ↦ Subtype.val ⁻¹' W ξ
       away := R
-      U_open := fun ξ ↦ (hW ξ).isOpen
+      U_open := fun ξ ↦ (hW ξ).preimage continuous_subtypeVal
       mem_U := fun ξ ↦ hwW ξ
       away_mem := fun ξ ↦ Or.inr ⟨ξ, rfl⟩
       H_has_A := by
@@ -445,6 +437,30 @@ theorem Conditions.false_of_piece [CompactSpace K] [CountablyTightSpace X] (hPFA
     exact (hs' ζ hζ).1 ⟨s, rfl⟩
   obtain ⟨y, hyV, η, hη, rfl⟩ := mem_closure_iff.1 hδ _ (hV s) (hqV s v hvs)
   exact hWV s _ (hwA (x η)) (hs η hη) hyV
+
+/-- Under PFA and `𝔠 = ℵ₂` there are no conditions for a map from a compact space to a countably
+tight space such that a fixed zero-dimensional subspace contains images of two distinguishable
+points of every condition below a given one. -/
+theorem Conditions.false_of_piece [CompactSpace K] [CountablyTightSpace X] (hPFA : PFA)
+    (hc : (𝔠 : Cardinal.{0}) = ℵ_ 2) (hg : Continuous g) (C : Conditions.{u, v} g) {A : Set X}
+    [ZeroDimensionalSpace A] {p₀ : C.P}
+    (hp₀ : ∀ p ≤ p₀, ∃ a ∈ C.st p, ∃ b ∈ C.st p, g a ∈ A ∧ g b ∈ A ∧
+      ¬ Inseparable (g a) (g b)) : False := by
+  apply C.false_of_separated hPFA hc hg (A := A) (p₀ := p₀)
+  intro p hp
+  obtain ⟨y, hy, z, hz, hyA, hzA, hyz⟩ := hp₀ p hp
+  obtain ⟨T, hT, hyT, hzT⟩ := exists_clopen (a := ⟨g y, hyA⟩) (b := ⟨g z, hzA⟩) hyz
+  obtain ⟨W, hW, hWT⟩ := isOpen_induced_iff.1 hT.isOpen
+  obtain ⟨V, hV, hVT⟩ := isOpen_induced_iff.1 hT.compl.isOpen
+  refine ⟨y, hy, z, hz, hyA, hzA, W, V, hW, ?_, hV, ?_, ?_⟩
+  · exact show (⟨g y, hyA⟩ : A) ∈ Subtype.val ⁻¹' W from hWT ▸ hyT
+  · exact show (⟨g z, hzA⟩ : A) ∈ Subtype.val ⁻¹' V from hVT ▸ hzT
+  intro x hx hxW hxV
+  have h₁ : (⟨x, hx⟩ : A) ∈ Subtype.val ⁻¹' W := hxW
+  have h₂ : (⟨x, hx⟩ : A) ∈ Subtype.val ⁻¹' V := hxV
+  rw [hWT] at h₁
+  rw [hVT] at h₂
+  exact h₂ h₁
 
 /-! ### Conditions from a sequence -/
 
@@ -679,7 +695,7 @@ private def Conditions.ofChain [CompactSpace K] [T2Space K] (hg : Continuous g) 
 
 /-- The preimage of a radially closed set under a map from a compact Hausdorff space is closed, or
 there are conditions. -/
-private theorem exists_conditions [CompactSpace K] [T2Space K] (hPFA : PFA) (hg : Continuous g)
+theorem exists_conditions [CompactSpace K] [T2Space K] (hPFA : PFA) (hg : Continuous g)
     {B : Set X} (hB : RadialMore.ChainClosed B) (hnc : ¬ IsClosed (g ⁻¹' B)) :
     ∃ C : Conditions.{u, u} g, Nonempty C.P := by
   classical
