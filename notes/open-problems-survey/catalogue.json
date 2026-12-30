@@ -99056,7 +99056,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Arhangel'skii Survey, From §2.3, p. 125",
       "axioms_or_forcing_note": "ZFC (tightness-preserving countably compact extensions)",
-      "status_notes": "Open in ZFC as of 2026. Asks whether every regular T1 space embeds in a countably compact regular T1 space without increasing tightness. Lean statement corrected on 2026-12-08: tightness was compared as a bare infimum, which is finite for discrete spaces (1 for the discrete naturals, which embed in no countably compact T1 space of tightness 1), so the statement was refuted trivially; it now compares max(t, aleph_0), following the usual convention that cardinal functions are infinite.",
+      "status_notes": "Settled negatively in ZFC: the sequential fan has no such embedding (Arhangel'skii and Bella 1996, Remark 2). Asks whether every regular T1 space embeds in a countably compact regular T1 space without increasing tightness. Lean statement corrected on 2026-12-08: tightness was compared as a bare infimum, which is finite for discrete spaces (1 for the discrete naturals, which embed in no countably compact T1 space of tightness 1), so the statement was refuted trivially; it now compares max(t, aleph_0), following the usual convention that cardinal functions are infinite.",
       "rank": 3391,
       "id": "TBE-OP-3391"
     },
