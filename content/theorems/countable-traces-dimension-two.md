@@ -9,10 +9,12 @@ lean: TopologyByExample.ChartDimension.CountableTraces.dimension
 
 Suppose $X$ is [normal](../properties/normal.md) and $p:X\to J$ is
 continuous, with $J$ and every fibre of $p$ [embeddable in the real
-line](../properties/embeddable-in-real-line.md). Write
-$D(S)=\overline{p(S)}$ in $J$.
+line](../properties/embeddable-in-real-line.md). Call
+$D(S)=\overline{p(S)}$, with closure in $J$, the *trace* of $S$.
 If $D(A)\cap D(B)$ is countable for every pair of disjoint closed
-sets $A,B$ in $X$, then $\dim X\le 2$.
+sets $A,B$ in $X$, then $X$ has
+[covering dimension](../properties/dim-at-most-one.md)
+$\dim X\le 2$.
 
 ## Proof
 

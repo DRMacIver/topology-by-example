@@ -8,7 +8,9 @@ lean: TopologyByExample.ChartDimension.dimension_union
 ## Statement
 
 Let $L$ be a closed $G_\delta$ in a [normal](../properties/normal.md)
-space $X$. If $\dim L\le n$ and $\dim(X\setminus L)\le n$, then
+space $X$, and write $\dim$ for
+[covering dimension](../properties/dim-at-most-one.md).
+If $\dim L\le n$ and $\dim(X\setminus L)\le n$, then
 $\dim X\le n$.
 
 ## Proof

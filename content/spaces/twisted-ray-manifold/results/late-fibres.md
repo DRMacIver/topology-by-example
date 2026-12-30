@@ -1,7 +1,7 @@
 ---
 name: The ray fibres seen by a path
 status: lean
-lean: TopologyByExample.ChartDiagonal.Ray.thin
+lean: TopologyByExample.ChartDiagonal.Ray.late_fibres
 order: 6
 ---
 ## Statement

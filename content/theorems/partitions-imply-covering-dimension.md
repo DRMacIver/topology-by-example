@@ -4,6 +4,9 @@ kind: general
 concerns: {properties: [normal, finite-dimensional, dim-at-most-one]}
 status: lean
 lean: TopologyByExample.ChartDimension.Partitions.coveringDimLe
+references:
+- {source: engelking-dimension-1978, locator: "Theorem 3.2.6, p. 230", note: "the characterisation for normal spaces, in both directions"}
+- {source: engelking-dimension-1978, locator: "Theorem 1.7.9 and Remark 1.7.10, pp. 67–68", note: "the implication proved here"}
 ---
 ## Statement
 

@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [embeddable-in-euclidean-space, zero-dimensional, countable-dimensional, finite-dimensional]}
 status: lean
 lean: TopologyByExample.ChartDimension.euclidean_pieces
+references:
+- {source: engelking-dimension-1978, locator: "Examples 1.5.9, p. 44", note: "a different decomposition of Euclidean n-space, by the number of rational coordinates"}
 ---
 ## Statement
 

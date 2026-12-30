@@ -10,7 +10,8 @@ lean: TopologyByExample.FibreHomotopy.stays
 Let $r:X\to Y$ be continuous, with $X$ [Hausdorff](../properties/t2.md)
 and $Y$ [second countable](../properties/second-countable.md) and
 [metrizable](../properties/metrizable.md). Suppose every path in $X$
-meets at most countably many nonsingleton fibres of $r$.
+meets at most countably many nonsingleton fibres of $r$. Here a
+fibre is *nonsingleton* if it has at least two points.
 
 Use a filter closed under countable intersections, as in the
 [closed slice lemma](closed-slices-late-fibres.md). Let

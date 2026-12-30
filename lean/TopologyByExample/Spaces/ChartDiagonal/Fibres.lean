@@ -67,9 +67,9 @@ theorem fibre (k i : Stage) (p : Space h) (he : observe h k p = edgeValue h i) :
   · exact (show NormalSurface.base.z q.base < 1 from base_mem.mpr hn).ne hy
   · exact (congrArg (seed h).rank hx).trans (Equiv.apply_symm_apply _ _)
 
-theorem large (k : Stage) :
-    ∀ᶠ i in atTop, (observe h k ⁻¹' {edgeValue h i}).Nontrivial := by
-  filter_upwards [eventually_gt_atTop k] with i hi
+/-- Every fibre beyond the chosen chart contains a whole line. -/
+theorem nontrivial_fibre (k i : Stage) (hi : k < i) :
+    (observe h k ⁻¹' {edgeValue h i}).Nontrivial := by
   let p (r : ℝ) : Space h := (⟨⟨(seed h).rank.symm i, 0⟩, r⟩ : Total Point)
   have hp (r : ℝ) : observe h k (p r) = edgeValue h i := by
     have hx : (seed h).rank (show Total Point from p r).base.x = i :=
@@ -77,6 +77,10 @@ theorem large (k : Stage) :
     exact (late h k (p r) le_rfl (hx.symm ▸ hi)).trans (congrArg _ hx)
   exact ⟨p 0, hp 0, p 1, hp 1, fun he ↦
     zero_ne_one (congrArg (fun z : Space h ↦ (show Total Point from z).label) he)⟩
+
+theorem large (k : Stage) :
+    ∀ᶠ i in atTop, (observe h k ⁻¹' {edgeValue h i}).Nontrivial :=
+  (eventually_gt_atTop k).mono fun i hi ↦ nontrivial_fibre h k i hi
 
 theorem closed_test (k : Stage) :
     Saturated (fun i ↦ observe h k ⁻¹' {edgeValue h i}) atTop := by

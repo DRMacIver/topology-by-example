@@ -12,9 +12,12 @@ Let $X$ be a [normal](../properties/normal.md)
 surjection onto a subspace of the line, with each fibre
 [embeddable in the line](../properties/embeddable-in-real-line.md).
 Suppose every point has a neighbourhood meeting only countably
-many fibres. Write $D(S)=\overline{p(S)}$ in $J$ and suppose
+many fibres. Call $D(S)=\overline{p(S)}$, with closure in $J$,
+the *trace* of $S$, and suppose
 $D(A)\cap D(B)$ is countable whenever $A,B$ are disjoint closed
-sets in $X$. Then $\dim X\le 1$.
+sets in $X$. Then $X$ has
+[covering dimension](../properties/dim-at-most-one.md)
+$\dim X\le 1$.
 
 ## Proof
 

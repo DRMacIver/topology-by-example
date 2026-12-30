@@ -67,6 +67,27 @@ theorem thin (k : Stage) : Thin (observe h k) := by
   exact ⟨(seed h).rank p.base.x, Or.resolve_left hm hy.not_gt,
     (late h k (γ t) hy (lt_of_not_ge fun hle ↦ hk (Or.inr hle))).symm⟩
 
+/-- The nonsingleton fibres, their sparsity along paths and the closed set test. -/
+theorem late_fibres (k : Stage) :
+    (∀ p q : Space h, p ≠ q → observe h k p = observe h k q →
+      ∃ i, k < i ∧ observe h k p = edgeValue h i) ∧
+    (∀ i, k < i → (observe h k ⁻¹' {edgeValue h i}).Nontrivial ∧
+      ∀ p : Space h, observe h k p = edgeValue h i ↔
+        0 ≤ (show Total Point from p).base.y ∧
+          (seed h).rank (show Total Point from p).base.x = i) ∧
+    Thin (observe h k) ∧
+    Saturated (fun i ↦ observe h k ⁻¹' {edgeValue h i}) atTop := by
+  refine ⟨fun p q hne he ↦ ?_, fun i hi ↦ ⟨nontrivial_fibre h k i hi, fun p ↦
+    ⟨fibre h k i p, fun ⟨hy, hx⟩ ↦
+      (late h k p hy (hx.symm ▸ hi)).trans (congrArg _ hx)⟩⟩, thin h k, closed_test h k⟩
+  let _ := (seed h).space
+  have hk : (show Total Point from p).base ∉ ((seed h).row k).domain :=
+    fun hp ↦ hne (unique h k p q he.symm hp)
+  rw [((seed h).entry k).domain] at hk
+  have hy := le_of_not_gt fun hn ↦ hk (Or.inl hn)
+  have hi := lt_of_not_ge fun hle ↦ hk (Or.inr hle)
+  exact ⟨_, hi, late h k p hy hi⟩
+
 /-- Countably many bounds are still bounded below the first uncountable ordinal. -/
 theorem countable_inter (k : Stage) : CountableInterFilter (atTop : Filter Stage) where
   countable_sInter_mem S hS hs := by
