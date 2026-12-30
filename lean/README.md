@@ -1199,6 +1199,13 @@ Rothberger selection across coordinate slices and diagonals.
 sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
 extremally disconnected example and its product obstruction.
 
+### A split Luzin subgroup under CH
+
+`Spaces/SplitLuzin` splits the points of an additive Luzin subgroup, using
+`Theorems/SplitLuzin`. `Symmetry` gives homogeneity, `RealFunctions` treats F-space
+subspaces, `Square` finds an uncountable discrete set in the square and `Powers`
+treats projectively Hurewicz subspaces of finite powers.
+
 ### Rigid clopen refinements of Baire space
 
 `Theorems/RigidTraces` first treats nodec spaces: `Hereditary` (countable

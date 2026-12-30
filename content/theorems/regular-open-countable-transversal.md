@@ -1,5 +1,5 @@
 ---
-name: 'A projection test for a countable set meeting every nonempty regular open set'
+name: 'Projections with small gaps give a countable set meeting every nonempty regular open set'
 kind: general
 concerns:
   properties: [countable-spread, countable-sets-closed, second-countable, semiregular]

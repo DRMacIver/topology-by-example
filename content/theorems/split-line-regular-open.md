@@ -1,5 +1,5 @@
 ---
-name: 'Two countability tests for subspaces of a split Luzin refinement'
+name: 'Semiregular and strongly locally homogeneous subspaces of a split Luzin refinement are countable'
 kind: general
 concerns:
   properties: [semiregular, strongly-locally-homogeneous, countable, countable-dimensional]
@@ -8,7 +8,8 @@ lean: TopologyByExample.SplitLuzin.countable_if
 ---
 ## Statement
 
-Let $S$ be a Luzin subset of the real line. A subspace of the
+Let $S$ be a Luzin subset of the real line, an uncountable set meeting
+every meagre set in a countable set. A subspace of the
 [split refinement](split-line-omega-covers.md) $T(S)$ is countable
 if it is [semiregular](../properties/semiregular.md) or
 [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md).

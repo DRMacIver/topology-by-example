@@ -1,11 +1,12 @@
 ---
-name: 'An uncountable discrete subspace of the square'
+name: 'The square contains an uncountable discrete subspace'
 order: 4
 status: lean
 lean: TopologyByExample.SplitLuzin.example_spread
 ---
 ## Statement
 
+Let $X$ be the [split Luzin subgroup](../index.md).
 The square of $X$ fails to have
 [countable spread](../../../properties/countable-spread.md).
 

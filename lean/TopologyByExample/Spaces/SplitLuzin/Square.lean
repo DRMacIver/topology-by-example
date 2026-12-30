@@ -24,6 +24,7 @@ namespace TopologyByExample.SplitLuzin
 
 variable {S : Set ℝ}
 
+/-- The ordered pair of the lower and upper points over a label. -/
 def pair (s : S) : Twin S × Twin S := (⟨s, false⟩, ⟨s, true⟩)
 
 theorem discrete_pairs (S : Set ℝ) : IsDiscrete (range (pair (S := S))) := by

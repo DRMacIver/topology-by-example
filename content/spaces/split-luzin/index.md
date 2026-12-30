@@ -30,13 +30,14 @@ $X$ and write $p(s^\pm)=s$.
 ## Description
 
 The projection $p$ is two-to-one. Any continuous map into a separable
-metric space must identify the two points over all but countably many
-labels. In fact, a subspace admits a
+metric space must
+[identify the two points](../../theorems/split-line-small-diagonal-maps.md)
+over all but countably many labels. In fact, a subspace admits a
 [separable compression](results/compression.md) exactly when it
 retains both points over only countably many labels.
 
 The space is [totally separated](totally-separated.md),
-[homogeneous](homogeneous.md) and [nodec](nodec.md). It is
+[homogeneous](homogeneous.md), [Baire](baire.md) and [nodec](nodec.md). It is
 [ω-Rothberger](omega-rothberger.md), so in particular
 [ω-Menger](../../theorems/omega-rothberger-implies-omega-menger.md).
 Every [subspace](results/hereditary.md) and every
@@ -47,3 +48,5 @@ an uncountable discrete subspace.
 The labels give a continuous real function with finite fibres.
 Every [F-space subspace](results/f-spaces.md) is countable, as is
 every [semiregular or strongly locally homogeneous subspace](results/regular.md).
+Since $X$ is uncountable, it is itself neither semiregular nor
+strongly locally homogeneous.

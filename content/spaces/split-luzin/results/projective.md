@@ -1,11 +1,12 @@
 ---
-name: 'Projectively Hurewicz subspaces of finite powers'
+name: 'Projectively Hurewicz subspaces of finite powers are countable'
 order: 7
 status: lean
 lean: TopologyByExample.SplitLuzin.example_projective
 ---
 ## Statement
 
+Let $X$ be the [split Luzin subgroup](../index.md).
 Every [projectively Hurewicz](../../../properties/projectively-hurewicz.md)
 subspace of every finite power of $X$ is countable.
 

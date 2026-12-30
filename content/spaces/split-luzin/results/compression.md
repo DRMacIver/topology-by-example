@@ -1,11 +1,12 @@
 ---
-name: 'Which subspaces admit a separable compression?'
+name: 'A subspace has a small diagonal exactly when it retains countably many pairs'
 order: 1
 status: lean
 lean: TopologyByExample.SplitLuzin.example_classification
 ---
 ## Statement
 
+Let $X$ be the [split Luzin subgroup](../index.md) with labels in $H$.
 For each $A\subseteq X$ the following are equivalent.
 
 1. $A$ has a [small diagonal](../../../properties/small-diagonal.md).

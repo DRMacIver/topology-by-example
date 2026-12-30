@@ -1,11 +1,12 @@
 ---
-name: 'F-space subspaces are countable'
+name: 'F-space subspaces are countable and discrete'
 order: 6
 status: lean
 lean: TopologyByExample.SplitLuzin.example_fSpace
 ---
 ## Statement
 
+Let $X$ be the [split Luzin subgroup](../index.md).
 Each [F-space](../../../properties/f-space.md) subspace of $X$ is
 countable and discrete.
 

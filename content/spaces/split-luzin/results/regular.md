@@ -1,11 +1,12 @@
 ---
-name: 'Semiregular and strongly locally homogeneous subspaces'
+name: 'Semiregular and strongly locally homogeneous subspaces are countable'
 order: 5
 status: lean
 lean: TopologyByExample.SplitLuzin.example_regular
 ---
 ## Statement
 
+Let $X$ be the [split Luzin subgroup](../index.md).
 Every [semiregular](../../../properties/semiregular.md) subspace
 of $X$ is countable. Every
 [strongly locally homogeneous](../../../properties/strongly-locally-homogeneous.md)

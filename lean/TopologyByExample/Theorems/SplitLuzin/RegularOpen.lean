@@ -23,7 +23,7 @@ namespace TopologyByExample.SplitLuzin
 
 section
 
-variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     [CountableSetsClosed X] [CountableSpread X] [SecondCountableTopology Y]
 
 omit [CountableSpread X] in

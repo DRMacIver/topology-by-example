@@ -52,6 +52,7 @@ theorem centre (x : Twin S) (V C : Set S) : x ∈ basic x V C := .inl rfl
 def SplitOpen (U : Set (Twin S)) : Prop :=
   ∀ x ∈ U, ∃ V C : Set S, IsOpen V ∧ x.label ∈ V ∧ C.Countable ∧ basic x V C ⊆ U
 
+/-- The split topology with countably many labels deleted from basic neighbourhoods. -/
 instance : TopologicalSpace (Twin S) where
   IsOpen := SplitOpen
   isOpen_univ := fun _ _ ↦ ⟨univ, ∅, isOpen_univ, mem_univ _, countable_empty, subset_univ _⟩

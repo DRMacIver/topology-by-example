@@ -10,7 +10,8 @@ lean: TopologyByExample.SplitLuzin.dense_of_supported
 
 Let $X$ be [Hausdorff](../properties/t2.md) and
 [strongly locally homogeneous](../properties/strongly-locally-homogeneous.md).
-A subset $D$ meeting every nonempty regular open set is dense in $X$.
+A subset $D$ meeting every nonempty
+[regular open set](../glossary/regular-open-set.md) is dense in $X$.
 
 ## Proof
 

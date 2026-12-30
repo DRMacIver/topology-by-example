@@ -109,7 +109,8 @@ theorem example_projective {ι : Type*} [Finite ι] (A : Set (ι → Space hCH))
 
 theorem example_no_fSpace : ¬ FSpace (Space hCH) := not_fSpace (data hCH).small
 
-theorem example_fSpace (A : Set (Space hCH)) [FSpace A] : A.Countable :=
-  countable_of_fSpace (data hCH).small A
+theorem example_fSpace (A : Set (Space hCH)) [FSpace A] :
+    A.Countable ∧ DiscreteTopology A :=
+  ⟨countable_of_fSpace (data hCH).small A, discrete_of_fSpace A⟩
 
 end TopologyByExample.SplitLuzin

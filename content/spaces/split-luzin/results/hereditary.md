@@ -1,11 +1,12 @@
 ---
-name: 'Rothberger selection in every subspace'
+name: 'Every subspace is Rothberger'
 order: 2
 status: lean
 lean: TopologyByExample.SplitLuzin.example_hereditary
 ---
 ## Statement
 
+Let $X$ be the [split Luzin subgroup](../index.md).
 Every subspace of $X$ is [Rothberger](../../../properties/rothberger.md).
 
 ## Proof

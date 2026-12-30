@@ -1,5 +1,5 @@
 ---
-name: 'Pulling ω-cover games back along closed maps with finite fibres'
+name: 'The ω-Rothberger and ω-Menger properties lift through closed maps with finite fibres'
 kind: general
 concerns:
   properties: [omega-menger, omega-rothberger]
