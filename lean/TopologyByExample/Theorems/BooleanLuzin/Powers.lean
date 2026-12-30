@@ -80,4 +80,12 @@ theorem hereditarilyLindelof (hg : Generic S) : HereditarilyLindelofSpace (Space
 theorem countablePower (hg : Generic S) : HereditarilyLindelofSpace (ℕ → Space q S) :=
   Single.countablePower (single q hg)
 
+/-- An injection into the range of a generic sequence whose neighbourhoods admit
+ordinary open sets makes every subspace of every finite power Rothberger. -/
+theorem rothberger_of_generic {Y : Type} [TopologicalSpace Y] {e : Y → A}
+    {x : OmegaOne → A} (hx : LuzinPair.TailGeneric x) (he : Injective e)
+    (hs : range e ⊆ range x) (h : HasOpenShadows e) (n : ℕ) (T : Set (Fin n → Y)) :
+    Wins .point .one .sequence T :=
+  Single.subspace (single_of_generic hx he hs h n) T
+
 end TopologyByExample.BooleanLuzin

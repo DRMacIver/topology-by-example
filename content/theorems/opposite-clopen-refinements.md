@@ -5,7 +5,7 @@ concerns:
   properties: [productively-lindelof, lindelof, countable-extent, extremally-disconnected]
   operators: [product]
 status: lean
-lean: TopologyByExample.BooleanLuzin.product_not_lindelof
+lean: TopologyByExample.BooleanLuzin.opposite_refinements
 ---
 ## Statement
 

@@ -2154,6 +2154,17 @@ structure Chart (a : I) where
 def Hits (p : Panel) (r : Req) : Prop :=
   ∃ w : Witness r, ∀ n, (p (w.d n).1).1 = r.kind ∧ (p (w.d n).1).2 mid = (w.d n).2
 
+/-- Retain the specified piecewise linear changes on the selected lower fibres.
+The midpoint condition alone would also allow other choices of atlas. -/
+def LinearHits (p : Panel) (r : Req) : Prop :=
+  ∃ w : Witness r, ∀ n, (p (w.d n).1).1 = r.kind ∧ (p (w.d n).1).2 mid = (w.d n).2 ∧
+    (r.kind = true → (p (w.d n).1).2 = changeHeight (w.d n).2)
+
+/-- In particular the midpoint of each selected fibre hits its prescribed point. -/
+theorem LinearHits.hits {p : Panel} {r : Req} (h : LinearHits p r) : Hits p r := by
+  obtain ⟨w, hw⟩ := h
+  exact ⟨w, fun n ↦ ⟨(hw n).1, (hw n).2.1⟩⟩
+
 /-- The local parametrisation is inherited through a vertical order isomorphism. -/
 def Inherits (p q : Panel) (x : I) : Prop :=
   ∃ e : I ≃o I, p =ᶠ[𝓝 x] reparam q e
@@ -2226,13 +2237,13 @@ private theorem lower_strips {r : Req} (w : Witness r) (c : ∀ n, Chart (w.d n)
     fun n ↦ ⟨⟨(ha n).2.le, (hb₁ n).le⟩, rfl⟩⟩
 
 /-- The successor step of the chart construction. -/
-theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
-    ∃ c : Chart a, (∀ r : Req, r.tag = a → Hits c.p r) ∧
+theorem next_linear_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
+    ∃ c : Chart a, (∀ r : Req, r.tag = a → LinearHits c.p r) ∧
       ∀ x ∈ supp c.p, x ≠ a → ∃ b, ∃ h : Prior b a, Inherits c.p (old b h).p x := by
   by_cases h : ∃ r, tag r = a
   · obtain ⟨r, rfl⟩ := h
     obtain ⟨w⟩ := witness_exists r
-    suffices ∃ c : Chart r.tag, Hits c.p r ∧ ∀ x ∈ supp c.p, x ≠ r.tag →
+    suffices ∃ c : Chart r.tag, LinearHits c.p r ∧ ∀ x ∈ supp c.p, x ≠ r.tag →
         ∃ b, ∃ h : Prior b r.tag, Inherits c.p (old b h).p x by
       obtain ⟨c, hc, ht⟩ := this
       exact ⟨c, fun s hs ↦ (tag_inj hs).symm ▸ hc, ht⟩
@@ -2247,7 +2258,7 @@ theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
       refine ⟨⟨s.assemble, s.assemble_good, s.anchor⟩, ⟨w, fun n ↦ ?_⟩, ?_⟩
       · have hz : s.assemble (w.d n).1 = p n (w.d n).1 :=
           s.assemble_strip (n := n) ⟨le_rfl, le_rfl⟩
-        simp only [hz, hk]
+        simp only [hz, hk, Bool.false_eq_true, false_implies, and_true]
         exact he _ _
       · intro x hx hn
         obtain ⟨n, hn, -⟩ := s.lower hx hn
@@ -2256,9 +2267,10 @@ theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
       let c (n) := old _ (w.prior n)
       obtain ⟨s, hs⟩ := lower_strips w c
       refine ⟨⟨s.assemble, s.assemble_good, s.anchor⟩, ⟨w, fun n ↦ ?_⟩, ?_⟩
-      · change (s.assemble _).1 = _ ∧ (s.assemble _).2 _ = _
+      · dsimp only
         rw [s.assemble_strip (hs n).1, (hs n).2]
-        simp only [reparam, (c n).anchor, CompTriple.comp_eq, hk, changeHeight_mid, and_self]
+        simp only [reparam, (c n).anchor, CompTriple.comp_eq, hk, changeHeight_mid,
+          and_self, implies_true]
       · intro x hx hn
         obtain ⟨n, -, he⟩ := s.lower hx hn
         rw [(hs n).2] at he
@@ -2268,18 +2280,35 @@ theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
     change x ∈ supp (basic a) at hx
     simp only [supp, basic, mem_ofPred_eq, hn, ↓reduceDIte, Bool.false_eq_true] at hx
 
+/-- The successor step of the chart construction. -/
+theorem next_chart (a : I) (old : ∀ b, Prior b a → Chart b) :
+    ∃ c : Chart a, (∀ r : Req, r.tag = a → Hits c.p r) ∧
+      ∀ x ∈ supp c.p, x ≠ a → ∃ b, ∃ h : Prior b a, Inherits c.p (old b h).p x := by
+  obtain ⟨c, hc, hi⟩ := next_linear_chart a old
+  exact ⟨c, fun r hr ↦ (hc r hr).hits, hi⟩
+
 /-- The charts of the manifold. -/
 def chart : ∀ a, Chart a :=
-  prior_wf.fix fun a old ↦ (next_chart a old).choose
+  prior_wf.fix fun a old ↦ (next_linear_chart a old).choose
+
+private theorem linear_chart_spec (a : I) :
+    (∀ r : Req, r.tag = a → LinearHits (chart a).p r) ∧
+    ∀ x ∈ supp (chart a).p, x ≠ a →
+      ∃ b, ∃ _ : Prior b a, Inherits (chart a).p (chart b).p x := by
+  have he : chart a = (next_linear_chart a fun b _ ↦ chart b).choose := by
+    rw [chart, WellFounded.fix_eq]
+  rw [he]
+  exact (next_linear_chart a fun b _ ↦ chart b).choose_spec
 
 private theorem chart_spec (a : I) :
     (∀ r : Req, r.tag = a → Hits (chart a).p r) ∧
     ∀ x ∈ supp (chart a).p, x ≠ a →
       ∃ b, ∃ _ : Prior b a, Inherits (chart a).p (chart b).p x := by
-  have he : chart a = (next_chart a fun b _ ↦ chart b).choose := by
-    rw [chart, WellFounded.fix_eq]
-  rw [he]
-  exact (next_chart a fun b _ ↦ chart b).choose_spec
+  obtain ⟨h, hi⟩ := linear_chart_spec a
+  exact ⟨fun r hr ↦ (h r hr).hits, hi⟩
+
+/-- The selected lower fibres use the specified piecewise linear parametrisation. -/
+theorem linear_hits (r : Req) : LinearHits (chart r.tag).p r := (linear_chart_spec _).1 _ rfl
 
 /-- The stage tagged by a requirement fulfils it. -/
 theorem hits (r : Req) : Hits (chart r.tag).p r := (chart_spec _).1 _ rfl

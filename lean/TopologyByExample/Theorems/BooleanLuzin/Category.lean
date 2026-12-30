@@ -83,4 +83,18 @@ theorem baire [RegularSpace A] (hd : Dense S) (hl : IsLuzinSet S)
   exact uncountable_open q h isOpen_interior ⟨x, hx⟩
     ((countable_iUnion fun i ↦ countable_nowhereDense q hd hl (hn i)).mono interior_subset)
 
+/-- The refinement of an everywhere uncountable Luzin set is Baire, its nonempty
+open sets are uncountable and its nowhere dense subsets are countable. -/
+theorem luzin_refinement [RegularSpace A] (hl : IsLuzinSet S)
+    (h : ∀ U : Set A, IsOpen U → U.Nonempty → ¬ (S ∩ U).Countable) :
+    BaireSpace (Space q S) ∧
+      (∀ W : Set (Space q S), IsOpen W → W.Nonempty → ¬ W.Countable) ∧
+      ∀ D : Set (Space q S), IsNowhereDense D → D.Countable := by
+  have hd : Dense S := dense_iff_inter_open.mpr fun U ho hn ↦ by
+    by_contra he
+    rw [Set.not_nonempty_iff_eq_empty, inter_comm] at he
+    exact h U ho hn (by rw [he]; exact countable_empty)
+  exact ⟨baire q hd hl h, fun _ ho hn ↦ uncountable_open q h ho hn,
+    fun _ hn ↦ countable_nowhereDense q hd hl hn⟩
+
 end TopologyByExample.BooleanLuzin
