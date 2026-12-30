@@ -20,10 +20,10 @@ ENTRY = re.compile(
 )
 
 
-def entries():
+def entries(directory=HERE, first=1):
     """The clickable assignments in the notes are the only list of questions."""
-    expected = 1
-    for path in sorted(HERE.glob("[0-9][0-9]-*.md")):
+    expected = first
+    for path in sorted(directory.glob("[0-9][0-9]-*.md")):
         previous = expected
         for i, line in enumerate(path.read_text().splitlines(), 1):
             if not re.match(r"^\d+\.", line):
@@ -76,8 +76,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--expect", type=int)
+    parser.add_argument("--second", action="store_true", help="read the tour beginning at 101")
     args = parser.parse_args()
-    questions = list(entries())
+    questions = list(entries(HERE.with_name("frontier-tour-2"), 101) if args.second else entries())
     if args.expect is not None and len(questions) != args.expect:
         parser.error(f"found {len(questions)} questions, expected {args.expect}")
     answers = list(audit(Snapshot.read(args.snapshot), questions))
