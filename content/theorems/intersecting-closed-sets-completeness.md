@@ -14,8 +14,11 @@ and [Lindelöfness](../properties/lindelof.md) are equivalent on $X$.
 
 ## Proof
 
-A Lindelöf Tychonoff space is realcompact, and a realcompact space
-is Dieudonné complete. For the remaining implication assume $X$
+A Lindelöf Tychonoff space is
+[realcompact](completely-regular-t0-lindelof-implies-realcompact.md), and a
+realcompact space is
+[Dieudonné complete](realcompact-implies-dieudonne-complete.md).
+Countable spaces are Lindelöf. For the remaining implication assume $X$
 uncountable and fix a compatible complete uniformity. By
 [small oscillation off a countable set](intersecting-closed-sets-uniformity.md)
 applied to the identity, the cocountable filter is Cauchy. It

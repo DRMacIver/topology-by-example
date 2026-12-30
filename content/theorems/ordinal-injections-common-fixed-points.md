@@ -9,7 +9,8 @@ lean: TopologyByExample.ChartOrdinal.common_fixed
 
 Give $\omega_1$ a topology finer than or equal to the order
 topology and assume [countable extent](../properties/countable-extent.md).
-Every countable family of continuous self-injections has a stationary
+Every countable family of continuous self-injections has a
+[stationary](../glossary/club-and-stationary-sets.md)
 set of common fixed points.
 
 ## Proof

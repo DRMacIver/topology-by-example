@@ -7,7 +7,8 @@ lean: TopologyByExample.ChartOrdinal.not_sigma
 ---
 ## Statement
 
-A stationary subset of $\omega_1$ with the ordinal subspace
+A [stationary](../glossary/club-and-stationary-sets.md)
+subset of $\omega_1$ with the order subspace
 topology is never [σ-discrete](../properties/sigma-discrete.md).
 
 ## Proof

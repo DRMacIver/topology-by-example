@@ -24,5 +24,5 @@ exceptional sets leaves a nonempty set on which $f$ is constant.
 
 Conversely, normality would give a continuous function taking
 values $0$ and $1$ respectively on disjoint uncountable closed
-sets. No single value could then have countable complement in
-the domain. $\blacksquare$
+sets. Every real number then differs from the function on an
+uncountable set. $\blacksquare$

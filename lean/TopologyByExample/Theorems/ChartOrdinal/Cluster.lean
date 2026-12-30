@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.LocalProperties
 public import TopologyByExample.Theorems.DiscreteCovers
 
 /-!
-# Stationary many left cluster points in a locally countable space
+# Stationarily many left cluster points in a locally countable space
 
 Given a club of indices of an injective transfinite sequence, take
 an accumulation point of the corresponding points. The least initial

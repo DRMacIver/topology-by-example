@@ -7,8 +7,10 @@ lean: TopologyByExample.ChartOrdinal.no_small_of_limits
 ---
 ## Statement
 
-Suppose $a:\omega_1\to X$ is injective and the set of cuts $c$
-where $a$ has a limit from the left is stationary. Then $X$
+Let $a:\omega_1\to X$ be injective. Call $p\in X$ a *left limit* of $a$
+at $c<\omega_1$ if every neighbourhood of $p$ contains $a[(b,c)]$ for
+some $b<c$. If the set of $c$ at which $a$ has a left limit is
+[stationary](../glossary/club-and-stationary-sets.md), then $X$
 has no [small diagonal](../properties/small-diagonal.md).
 
 ## Proof

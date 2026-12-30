@@ -10,7 +10,8 @@ lean: TopologyByExample.ChartOrdinal.ClosedIntersection.stationary_copy
 Let $X$ be an uncountable [locally countable](../properties/locally-countable.md)
 [$T_1$](../properties/t1.md) space in which any two uncountable closed
 sets meet. If $X$ [embeds in a $W$-group](../properties/embeds-in-w-group.md),
-then $X$ contains a closed copy of a stationary subset of $\omega_1$
+then $X$ contains a closed copy of a
+[stationary](../glossary/club-and-stationary-sets.md) subset of $\omega_1$
 with the order subspace topology.
 
 ## Proof
