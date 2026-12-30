@@ -12,7 +12,7 @@ import all TopologyByExample.Theorems.CoverGames
 import Mathlib.Tactic.TypeStar
 
 /-!
-# Eventual selections from compact covers under the Miller principles
+# Eventual selections from compact covers under reaping and grouping
 
 In a space of subsets, let the proper subsets be isolated and use the families of
 open supersets of compact sets as a base at the whole space. Strong fan tightness
@@ -123,15 +123,15 @@ private theorem strong (h : Wins .compact .one .sequence X) : FanTightness .one 
   exact closure_mono (range_subset_iff.mpr fun n ↦ mem_iUnion.mpr ⟨n, rfl⟩)
     (closure_of_cover hc ho)
 
-private theorem groups (hm : MillerPrinciples) (h : Wins .compact .one .sequence X)
-    {U : Set (Set X)} (hu : Legal .compact U) :
+private theorem groups (hr : MillerReaping) (hg : MillerGrouping)
+    (h : Wins .compact .one .sequence X) {U : Set (Set X)} (hu : Legal .compact U) :
     ∃ B : ℕ → Set (Set X), (∀ n, (B n).Finite ∧ B n ⊆ U) ∧
       Pairwise (fun i j ↦ Disjoint (B i) (B j)) ∧
       ∀ K : Set X, IsCompact K → ∀ᶠ n in atTop, ∃ W ∈ B n, K ⊆ W := by
   let : T1Space (Set X) := test_t1
   let := strong h
   obtain ⟨B, hb, hd, he⟩ := ReznichenkoSpace.iff_sets.mp
-    (ReznichenkoSpace.of_strongFan_miller (X := Set X) hm) U univ
+    (ReznichenkoSpace.of_strongFan_reaping_grouping (X := Set X) hr hg) U univ
     (closure_of_cover hu.2.2.2 hu.2.1) (hu.2.2.1 (by intro h; cases h))
   refine ⟨B, hb, hd, fun K hk ↦ ?_⟩
   filter_upwards [he _ (open_supersets hk) ⟨isOpen_univ, subset_univ _⟩] with n hn
@@ -140,9 +140,9 @@ private theorem groups (hm : MillerPrinciples) (h : Wins .compact .one .sequence
 
 end CompactGroups
 
-/-- Eventual compact selections hold under the Miller principles for
+/-- Eventual compact selections hold under reaping and grouping for
 every k-Rothberger space. -/
-theorem EventualCompactSelection.of_miller (hm : MillerPrinciples)
+theorem EventualCompactSelection.of_reaping_grouping (hr : MillerReaping) (hg : MillerGrouping)
     (h : Wins .compact .one .sequence X) : EventualCompactSelection X := by
   classical
   intro U hu
@@ -166,7 +166,7 @@ theorem EventualCompactSelection.of_miller (hm : MillerPrinciples)
       exact (hw n).1
     · rintro hn ⟨n, he⟩
       exact (hd n).2.2.1 hn (he ▸ hw n)
-  obtain ⟨B, hb, hdis, he⟩ := CompactGroups.groups hm h hU
+  obtain ⟨B, hb, hdis, he⟩ := CompactGroups.groups hr hg h hU
   have late (i : ℕ) : ∀ᶠ j in atTop, W i ∉ B j := by
     by_cases hi : ∃ k, W i ∈ B k
     · obtain ⟨k, hk⟩ := hi
@@ -188,5 +188,11 @@ theorem EventualCompactSelection.of_miller (hm : MillerPrinciples)
   filter_upwards [eventually_ge_atTop m] with n hn
   obtain ⟨V, hv, hs⟩ := hm (j n) (hn.trans (hj n))
   exact ⟨P n V, mem_image_of_mem _ hv, hs.trans (hp' n V hv)⟩
+
+/-- Eventual compact selections hold under the Miller principles for
+every k-Rothberger space. -/
+theorem EventualCompactSelection.of_miller (hm : MillerPrinciples)
+    (h : Wins .compact .one .sequence X) : EventualCompactSelection X :=
+  .of_reaping_grouping hm.1 hm.2.1 h
 
 end TopologyByExample.CoverGames

@@ -1136,6 +1136,18 @@
     property together in the extension described in Section 3. Corollary 2.6
     gives the bound for regular spaces of countable spread.
 
+- id: raghavan-todorcevic-2013-dichotomies
+  kind: reference
+  authors: [Dilip Raghavan, Stevo Todorčević]
+  title: Combinatorial dichotomies and cardinal invariants
+  edition: arXiv version 1305.5783v1
+  year: 2013
+  url: https://arxiv.org/abs/1305.5783v1
+  notes: >-
+    The proof of Theorem 43 interleaves proper forcings adding no reals
+    for the P-ideal dichotomy with other proper forcings. Its first
+    application uses Laver forcing at the other stages.
+
 - id: blass-rupprecht-ultrafilters
   kind: reference
   authors: [Andreas Blass, Nicholas Rupprecht]

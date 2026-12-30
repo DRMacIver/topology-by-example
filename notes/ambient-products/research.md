@@ -68,6 +68,59 @@ first factor to be strongly connected. For the last two, the obstruction
 is basic disconnectedness of the second factor. The script uses the
 catalogue's operator clauses throughout.
 
+## Interleaving the dichotomy and Miller forcing
+
+[Reaping, grouping and the dichotomy](../../content/axioms/reaping-grouping-dichotomy.md)
+are needed in a single extension. The topological implication is
+[checked with this joint hypothesis](../../content/theorems/reaping-grouping-dichotomy-markov.md).
+Here is the relative consistency argument by combining the cited
+iteration and preservation results. This is an application of their
+proofs. The precise joint statement is not the conclusion of Theorem 43,
+and this calculation does not supply a formal forcing certificate.
+
+Use the iteration in the [proof of Theorem 43 of Raghavan and
+Todorčević](https://arxiv.org/abs/1305.5783v1), starting with CH and
+a supercompact $\kappa$ with a Laver function. The proof uses proper
+posets adding no reals for the individual $P$-ideals. Keep these
+stages, replacing the real-adding forcing by Miller forcing. Reserve
+the ordinals of ground-model cofinality $\omega_1$ for Miller forcing.
+This restriction leaves the Laver bookkeeping argument unchanged.
+In the supercompactness embedding, $\kappa$ itself is regular above
+$\omega_1$ in the target before forcing, so stage $\kappa$ is available
+for the guessed ideal. The required hypotheses at the other stages
+are properness, countable supports and initial segments of size below
+$\kappa$ using names in $V_\kappa$. These are as in the cited argument.
+The dichotomy follows by the same argument. In particular we have
+no use for the additional Laver property that gives the cofinality
+calculation there.
+
+For reaping take a ground-model $P$-point, which exists by CH. The
+stages adding no reals leave its generated filter a $P$-point, since
+countable sequences of subsets of $\mathbb N$ are coded by reals.
+At the Miller stages use Lemma 1.5 of Goldstern, Judah and Shelah,
+and at all limits use Lemma 3.2 and Theorem 4.1 of Blass and Shelah.
+Thus the original $\aleph_1$ members still generate an ultrafilter.
+They reap every subset of $\mathbb N$.
+
+For grouping use the [reflection and tree argument for the Miller
+model](../../content/theorems/miller-model.md). The proper iteration
+has the $\kappa$ chain condition, $\kappa$ stays regular, and each
+initial segment adds fewer than $\kappa$ reals. The last bound follows
+by counting names below $\kappa$ in the ground model. Given at most
+$\aleph_1$ families in the extension, close under choices of interval
+witnesses and conditions forcing membership for the functions in
+each initial segment. This gives a club below $\kappa$. Choose a point
+$\alpha$ of this club of cofinality $\omega_1$. It has ground-model
+cofinality $\omega_1$ as well, since we may take it to be the supremum of
+a ground-model increasing sequence of length $\omega_1$ in a ground-model
+subclub, using the chain condition. Every real present at $\alpha$ occurs
+earlier. For each family, the old names whose membership is forced by
+an initial condition in the generic give a subfamily in the stage
+$\alpha$ model witnessing the interval condition there. The strict
+record values of the Miller real added at $\alpha$ give the required
+infinite set by the tree argument, and almost inclusion is absolute
+to the rest of the iteration.
+
 ## Counting complete assignments
 
 The catalogue snapshot of the all-properties scope records
@@ -84,6 +137,8 @@ part of the calculation that does not use its cited consistency result.
 | `450c00871f` | 320,609,543,554,546,378 | 22,412,488,354,492,464 | 6.5338% |
 | `f636af1ec4` | 309,458,872,779,047,902 | 33,563,159,129,990,940 | 9.7845% |
 | `6d26d42c0c` omitting `continuum-partition` | 317,111,254,748,811,790 | 25,910,777,160,227,052 | 7.5537% |
+| `cfdc322e4f` | 304,007,588,983,722,598 | 39,014,442,925,316,244 | 11.3737% |
+| `48e6892e90` | 301,458,648,590,112,032 | 41,563,383,318,926,810 | 12.1168% |
 
 For each revision, run the current [counting program](count.py) with
 the repository root of that revision as the working directory. Keep
