@@ -10,6 +10,7 @@ public import TopologyByExample.Theorems.ComplexDynamics.QuadraticHomology
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticGroups
 public import TopologyByExample.Theorems.ComplexDynamics.QuadraticIntervals
 public import TopologyByExample.Theorems.PlanarLipschitz.JuliaLocus
+public import TopologyByExample.Theorems.PlanarLipschitz.CommonJulia
 public import TopologyByExample.Theorems.PlaneTopology.ComplexSubspaces
 public import TopologyByExample.Theorems.CompleteMetricArcs
 import TopologyByExample.Theorems.ComplexDynamics.QuadraticJulia
