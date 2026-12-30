@@ -6,8 +6,9 @@ lean: TopologyByExample.FiniteRows.transversal
 ---
 ## Statement
 
-The transversal $K=\mathbb R\times\{0\}$ is compact and dense
-and has the cofinite topology.
+The transversal $K=\mathbb R\times\{0\}$ is
+[compact](../../../properties/compact.md) and dense and has the
+[cofinite topology](../../../properties/has-cofinite-topology.md).
 
 ## Proof
 

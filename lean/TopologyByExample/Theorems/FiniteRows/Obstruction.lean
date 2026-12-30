@@ -33,7 +33,7 @@ variable {X : Type u} [TopologicalSpace X] {I : Type v}
 every compact set. If arbitrary finite selections in each row fit in a
 single compact set, an uncountable family of rows with distinct binary
 codes prevents k-Lindelöfness. The rows need not be disjoint. -/
-theorem not_kLindelof [Uncountable I] (code : I ↪ (ℕ → Bool)) (p : I → ℕ → X)
+theorem not_kLindelof_of_code [Uncountable I] (code : I ↪ (ℕ → Bool)) (p : I → ℕ → X)
     (closed : ∀ i n, IsClosed (p i '' Ici n))
     (escape : ∀ K : Set X, IsCompact K → ∀ i, (p i ⁻¹' K).Finite)
     (fit : ∀ s : I → Set ℕ, (∀ i, (s i).Finite) →
@@ -84,7 +84,7 @@ theorem countable_of_finite_selections (h : CountableSubcover .compact X) (p : I
   by_contra hn
   have : Uncountable I := ⟨hn⟩
   rcases Embedding.total I (ℕ → Bool) with ⟨⟨e⟩⟩ | ⟨⟨e⟩⟩
-  · exact not_kLindelof e p closed escape fit h
+  · exact not_kLindelof_of_code e p closed escape fit h
   have : Uncountable (ℕ → Bool) := by
     constructor
     intro h
@@ -92,7 +92,7 @@ theorem countable_of_finite_selections (h : CountableSubcover .compact X) (p : I
     obtain ⟨n, hn⟩ := hf (fun k ↦ !(f k k))
     have := congrFun hn n
     simp at this
-  refine not_kLindelof (Embedding.refl _) (p ∘ e)
+  refine not_kLindelof_of_code (Embedding.refl _) (p ∘ e)
     (fun i ↦ closed (e i)) (fun K hk i ↦ escape K hk (e i)) ?_ h
   intro s hs
   obtain ⟨K, hk, hm⟩ := fit (s ∘ invFun e) fun _ ↦ hs _

@@ -1,12 +1,13 @@
 ---
-name: 'Which subspaces are strong deformation retracts?'
+name: Nonsingleton strong deformation retracts are the sets meeting continuum many rows
 order: 2
 status: lean
 lean: TopologyByExample.FiniteRows.retraction
 ---
 ## Statement
 
-A subset with at least two points is a strong deformation retract
+A subset with at least two points is a
+[strong deformation retract](../../../glossary/homotopy-and-retract.md)
 exactly when it meets continuum many rows.
 
 ## Proof

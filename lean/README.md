@@ -5874,6 +5874,10 @@ General results extracted from solutions of open problems:
   k-Lindelöfness, hemicompactness under k-Menger and countable networks.
   `Extension`, `Homotopy`, `Retract` and `Symmetry` treat maps, relative
   homotopies, retracts and compactly supported permutations.
+- `Spaces/FiniteRows` applies this to countable rows indexed by the reals, a
+  strongly Choquet W-space with a countable network which is not k-Lindelöf.
+  Its supporting modules `Countability`, `Games`, `Limits`, `Local` and `Paths`
+  prove the criteria for arbitrary partitions.
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.
