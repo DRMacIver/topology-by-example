@@ -4202,6 +4202,13 @@ public import TopologyByExample.Spaces.BoundaryGerms.LayerProfile
 public import TopologyByExample.Spaces.BoundaryGerms.Reserve
 public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
+public import TopologyByExample.Spaces.BoundaryGerms.Dense
+public import TopologyByExample.Spaces.BoundaryGerms.Diagonal
+public import TopologyByExample.Spaces.BoundaryGerms.Exchange
+public import TopologyByExample.Spaces.BoundaryGerms.Push
+public import TopologyByExample.Spaces.BoundaryGerms.Size
+public import TopologyByExample.Spaces.BoundaryGerms.Square
+public import TopologyByExample.Spaces.BoundaryGerms.Surface
 public import TopologyByExample.Spaces.CantorTraceRemainder
 public import TopologyByExample.Spaces.ChainRationalCuts
 public import TopologyByExample.Spaces.Clouds
