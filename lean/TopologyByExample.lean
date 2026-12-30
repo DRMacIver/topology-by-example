@@ -10175,6 +10175,7 @@ public import TopologyByExample.Spaces.LineBridges.SmallLoops
 public import TopologyByExample.Spaces.LineBridges.EarringGroup
 public import TopologyByExample.Spaces.LineBridges.EarringRegular
 public import TopologyByExample.Spaces.LineBridges.EarringSeparation
+public import TopologyByExample.Spaces.LineBridges.EarringCentre
 public import TopologyByExample.Spaces.LineBridges.EarringStars
 public import TopologyByExample.Spaces.LineBridges.Hub
 public import TopologyByExample.Spaces.LineBridges.Remote
