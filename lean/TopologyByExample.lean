@@ -5669,6 +5669,12 @@ public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LiftHull.Rothberger
 public import TopologyByExample.Spaces.LiftHull.Variants
 public import TopologyByExample.Spaces.LineWithDoubledRationals
+public import TopologyByExample.Spaces.LineBridges.Enumeration
+public import TopologyByExample.Spaces.LineBridges.Examples
+public import TopologyByExample.Spaces.LineBridges.Jumps
+public import TopologyByExample.Spaces.LineBridges.Offsets
+public import TopologyByExample.Spaces.LineBridges.Profile
+public import TopologyByExample.Spaces.LineBridges.Rational
 public import TopologyByExample.Spaces.LiphamAmalgamWitnesses
 public import TopologyByExample.Spaces.LiphamCategoryModels
 public import TopologyByExample.Spaces.LiphamConeCorkscrew
