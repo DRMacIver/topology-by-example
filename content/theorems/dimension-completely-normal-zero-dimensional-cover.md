@@ -5,6 +5,8 @@ concerns:
   properties: [completely-normal, zero-dimensional, lindelof, finite-dimensional]
 status: lean
 lean: TopologyByExample.LuzinResolution.ZeroLayers.dimension
+references:
+- {source: engelking-dimension-1978, locator: "Corollary 3.1.18, p. 215", note: "for hereditarily normal spaces covered by n+1 subspaces of covering dimension at most zero"}
 ---
 ## Statement
 

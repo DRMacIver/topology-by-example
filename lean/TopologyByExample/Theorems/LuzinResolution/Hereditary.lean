@@ -76,7 +76,7 @@ and those containing all positive heights have dimension exactly three. -/
 theorem Thin.subspace_dimensions (h : Thin E) :
     (∀ S : Set (Space E), CoveringDimLe S 3) ∧
       ∀ S : Set (Space E), {p | 0 < v p} ⊆ S → ∀ n, CoveringDimLe S n ↔ 3 ≤ n :=
-  ⟨fun _ ↦ h.subdimension IsEmbedding.subtypeVal, fun S hS n ↦
+  ⟨fun _ ↦ h.subdimension IsEmbedding.subtypeVal, fun _ hS n ↦
     Model.dimension ⟨Subtype.val, IsEmbedding.subtypeVal, fun p hp ↦ ⟨⟨p, hS hp⟩, rfl⟩⟩ h n⟩
 
 end TopologyByExample.LuzinResolution
