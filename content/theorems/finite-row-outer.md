@@ -1,5 +1,5 @@
 ---
-name: 'Countable outer character in row spaces'
+name: Sets have countable outer character in a finite row complement topology exactly when their complements meet countably many rows
 kind: general
 concerns:
   properties: [countable-type, pointwise-countable-type, has-compact-set-of-countable-character, compact]
@@ -9,8 +9,10 @@ lean: TopologyByExample.FiniteRows.Rows.outer_iff
 ## Statement
 
 In the [topology of finite row complements](finite-row-complements.md),
-a nonempty $A\subseteq X$ has countable outer character if and only if
-$X\setminus A$ meets only countably many rows.
+let $A\subseteq X$ be nonempty. Then $A$ has *countable outer character*,
+meaning that countably many open sets containing $A$ suffice for every
+open set containing $A$ to contain one of them, if and only if
+$X\setminus A$ meets at most countably many rows.
 
 ## Proof
 

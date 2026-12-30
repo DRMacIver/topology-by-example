@@ -1,5 +1,5 @@
 ---
-name: 'Lifting symmetric balls through a family of fibres'
+name: Symmetrizability lifts from a base and its fibres under two openness tests
 kind: general
 concerns:
   properties: [symmetrizable, weakly-first-countable]

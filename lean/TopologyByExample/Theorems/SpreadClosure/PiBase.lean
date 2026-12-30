@@ -61,4 +61,11 @@ theorem modified_piCharacter [h : CountablePiCharacter X] :
   obtain ⟨B,hb,hc⟩ := h.out ((of (X := X)).symm x)
   exact ⟨_,local_piBase (X := X) hb hc,hc.image ((of (X := X)).symm ⁻¹' ·)⟩
 
+/-- Countable modification preserves countable local π-bases, hence countable π-character. -/
+theorem preserves_piBases :
+    (∀ (x : X) (B : Set (Set X)), IsLocalPiBase x B → B.Countable →
+      IsLocalPiBase (of x) ((of.symm ⁻¹' ·) '' B)) ∧
+      (CountablePiCharacter X → CountablePiCharacter (CountableModification X)) :=
+  ⟨fun _ _ hb hc ↦ local_piBase hb hc, fun _ ↦ modified_piCharacter⟩
+
 end TopologyByExample.SpreadClosure

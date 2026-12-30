@@ -79,6 +79,13 @@ theorem first_iff (h : Rows p) : FirstCountableTopology X ↔ (range p).Countabl
     have := h.developable_iff.mpr hc
     exact Develop.first⟩
 
+/-- Developability, semimetrizability and first countability all say that at most countably
+many rows are occupied. -/
+theorem countable_rows_iff (h : Rows p) :
+    (Developable X ↔ (range p).Countable) ∧ (Semi X ↔ (range p).Countable) ∧
+      (FirstCountableTopology X ↔ (range p).Countable) :=
+  ⟨h.developable_iff, h.semi_iff, h.first_iff⟩
+
 end Rows
 
 end TopologyByExample.FiniteRows

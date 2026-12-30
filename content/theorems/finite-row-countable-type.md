@@ -1,10 +1,10 @@
 ---
-name: 'Countable type is controlled by the infinite rows'
+name: A finite row complement topology is of countable type exactly when at most countably many rows are infinite
 kind: general
 concerns:
   properties: [countable-type, pointwise-countable-type, has-compact-set-of-countable-character]
 status: lean
-lean: TopologyByExample.FiniteRows.Rows.countable_type_iff
+lean: TopologyByExample.FiniteRows.Rows.countable_types
 ---
 ## Statement
 

@@ -114,6 +114,15 @@ theorem one_iff [Nonempty X] (h : Rows p) :
   obtain ⟨K, hx, hk, hc⟩ := h.pointwise_iff.mpr ht x
   exact ⟨K, ⟨x, hx⟩, hk, hc⟩
 
+/-- All three countable type conditions say that at most countably many rows are infinite,
+the last one for nonempty spaces. -/
+theorem countable_types (h : Rows p) :
+    (CountableTypeSpace X ↔ (large p).Countable) ∧
+      (PointwiseCountableType X ↔ (large p).Countable) ∧
+      (Nonempty X → (HasCompactSetOfCountableCharacter X ↔ (large p).Countable)) :=
+  ⟨h.countable_type_iff, h.pointwise_iff.trans h.countable_type_iff,
+    fun _ ↦ h.one_iff.trans h.countable_type_iff⟩
+
 end Rows
 
 end TopologyByExample.FiniteRows

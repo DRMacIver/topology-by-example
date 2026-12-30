@@ -1262,6 +1262,9 @@ at each point, the case of constant rows in `Theorems/UltrafilterRows`.
 `IsolatedActions` bounds the π-weight of R₀ spaces with countably many
 homeomorphisms and dense isolated points. `Character` finds a finite open
 neighbourhood of any compact set of countable character in an anticompact space.
+`PiBase` and `LayeredPi` carry countable local π-bases through layering and
+countable modification. `Cofinal`, `Closure` and `Cellularity` then compute
+density, closures of open sets and the countable chain condition.
 
 `Spaces/SpreadClosure` refines `Base` by ultrafilters of lower rank. `Ranks`
 encodes requests, ranks and colours in the labels, `Assignment` defines the
@@ -6289,10 +6292,14 @@ sequences in its complement and study self-maps of connected spaces.
   k-Lindelöfness, hemicompactness under k-Menger and countable networks.
   `Extension`, `Homotopy`, `Retract` and `Symmetry` treat maps, relative
   homotopies, retracts and compactly supported permutations.
+  `Fibres`, `Weak` and `Symmetrizable` lift weak bases and symmetric balls from
+  a base and its fibres. `Outer`, `Dispersion` and `Development` characterise
+  countable type, countable dispersion sets and developability by the rows.
 - `Spaces/FiniteRows` applies this to countable rows indexed by the reals, a
   strongly Choquet W-space with a countable network which is not k-Lindelöf.
   Its supporting modules `Countability`, `Games`, `Limits`, `Local` and `Paths`
-  prove the criteria for arbitrary partitions.
+  prove the criteria for arbitrary partitions. `Completion` adds symmetrizability
+  and the failure of countable type and countable dispersion.
 - `Theorems/HittingFilter` constructs a filter under CH preserving finite blocks
   of selectors. `Spaces/HittingFilterSpace` realises countable strong fan tightness
   and the Reznichenko property without the Pytkeev property.

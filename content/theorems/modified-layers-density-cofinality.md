@@ -1,5 +1,5 @@
 ---
-name: Density in modified layered spaces is controlled by cofinality
+name: A modified layered space has density at most an infinite κ exactly when its labels have a cofinal set of size at most κ
 kind: general
 concerns: {properties: [separable, countable-pi-weight]}
 status: lean
@@ -7,14 +7,16 @@ lean: TopologyByExample.SpreadClosure.density_le_iff_cofinal
 ---
 ## Statement
 
-Let $X$ be a nonempty regular Hausdorff space of countable
-$\pi$-weight without isolated points. Let $\ell:X\to P$ be a labelling
-by a preordered set such that each infinite subset accumulates in
-every layer. Form the countable modification of the
-[layered topology](../glossary/layered-topology.md).
+Let $X$ be a nonempty regular Hausdorff space of
+[countable $\pi$-weight](../properties/countable-pi-weight.md) without
+isolated points. Let $\ell:X\to P$ be a labelling by a preordered set
+such that each infinite subset accumulates in every layer $\ell^{-1}(p)$.
+Form the [countable modification](countable-modification-local-pi-bases.md)
+of the [layered topology](../glossary/layered-topology.md).
 For an infinite cardinal $\kappa$, the new space has density at most
-$\kappa$ if and only if $P$ has a cofinal subset of size at most
-$\kappa$.
+$\kappa$ if and only if $P$ has a subset $C$ of size at most $\kappa$
+which is cofinal, that is, every $p\in P$ satisfies $p\le q$ for some
+$q\in C$.
 
 ## Proof
 

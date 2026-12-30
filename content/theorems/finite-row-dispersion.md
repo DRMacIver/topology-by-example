@@ -1,5 +1,5 @@
 ---
-name: 'Countable dispersion in row spaces'
+name: A finite row complement topology has a countable dispersion set exactly when finitely many rows cover all but countably many points
 kind: general
 concerns:
   properties: [has-countable-dispersion-set, totally-disconnected, discrete, hyperconnected]
@@ -22,5 +22,5 @@ of every row outside a finite family. Some such trace is nonempty.
 The subspace therefore has more than one point and is connected.
 
 Thus a deletion leaves a totally disconnected space exactly when the
-remaining points belong to finitely many rows. Taking the deleted set
-to be countable gives the criterion. $\blacksquare$
+remaining points belong to finitely many rows. Applying this to countable deleted
+sets gives the criterion. $\blacksquare$

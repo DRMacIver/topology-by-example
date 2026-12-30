@@ -1,10 +1,10 @@
 ---
-name: 'Development and the number of occupied rows'
+name: A finite row complement topology is developable exactly when at most countably many rows are nonempty
 kind: general
 concerns:
   properties: [first-countable, developable, semimetrizable, gdelta-points]
 status: lean
-lean: TopologyByExample.FiniteRows.Rows.developable_iff
+lean: TopologyByExample.FiniteRows.Rows.countable_rows_iff
 ---
 ## Statement
 

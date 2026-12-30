@@ -1,17 +1,19 @@
 ---
-name: Closures of open sets in modified layers with joins
+name: Open sets of a layered and countably modified space have closures of open sets of the original space
 kind: general
 concerns: {properties: [extremally-disconnected, countable-pi-weight, countable-tightness]}
 status: lean
-lean: TopologyByExample.SpreadClosure.closure_eq
+lean: TopologyByExample.SpreadClosure.open_closures
 ---
 ## Statement
 
-Let $X$ be regular Hausdorff without isolated points, of countable
-$\pi$-weight. Suppose $\ell:X\to P$ is a labelling by a join
-semilattice such that each infinite subset accumulates in every
-layer. Form the countable modification $Y$ of the
-[layered topology](../glossary/layered-topology.md).
+Let $X$ be regular Hausdorff without isolated points, of
+[countable $\pi$-weight](../properties/countable-pi-weight.md).
+Suppose $\ell:X\to P$ is a labelling by a join semilattice such that
+each infinite subset accumulates in every layer $\ell^{-1}(p)$. Form the
+[countable modification](countable-modification-local-pi-bases.md) $Y$
+of the [layered topology](../glossary/layered-topology.md). For
+$V\subseteq X$ and $p\in P$ put $V_{\ge p}=\{x\in V:\ell(x)\ge p\}$.
 For open $U$ in $Y$, let
 $$R(U)=\bigcup\{V:V\text{ open in }X,\ V_{\ge p}\subseteq U
                     \text{ for some }p\in P\}.$$

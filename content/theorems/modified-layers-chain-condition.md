@@ -1,5 +1,5 @@
 ---
-name: The chain condition of a modified layered space
+name: A modified layered space has the countable chain condition exactly when every pairwise incompatible set of labels is countable
 kind: general
 concerns: {properties: [countable-chain-condition, countable-pi-weight]}
 status: lean
@@ -10,11 +10,12 @@ lean: TopologyByExample.SpreadClosure.ccc_iff
 Let $X$ be a nonempty regular Hausdorff space without isolated points
 of [countable $\pi$-weight](../properties/countable-pi-weight.md).
 Let $\ell:X\to P$ be a labelling by a preordered set such that every
-infinite set accumulates in every layer. The countable modification
+infinite set accumulates in every layer $\ell^{-1}(p)$. Two labels are
+*compatible* when they have a common upper bound. The
+[countable modification](countable-modification-local-pi-bases.md)
 of the [layered topology](../glossary/layered-topology.md)
 satisfies the [countable chain condition](../properties/countable-chain-condition.md)
 if and only if every pairwise incompatible subset of $P$ is countable.
-Two labels are compatible when they have a common upper bound.
 
 ## Proof
 

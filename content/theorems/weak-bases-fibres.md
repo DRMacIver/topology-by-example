@@ -1,5 +1,5 @@
 ---
-name: 'Lifting countable weak bases through a family of fibres'
+name: Weak first countability lifts from a base and its fibres under two openness tests
 kind: general
 concerns:
   properties: [weakly-first-countable]

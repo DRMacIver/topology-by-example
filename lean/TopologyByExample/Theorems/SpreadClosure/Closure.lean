@@ -99,4 +99,11 @@ theorem extremallyDisconnected [ExtremallyDisconnected X] :
   rw [closure_eq hu]
   exact (ExtremallyDisconnected.open_closure _ (region_open U)).preimage continuous_forget
 
+/-- Closures of open sets come from the ground space, so extremal disconnectedness is kept. -/
+theorem open_closures :
+    (∀ U : Set (Modified ℓ), IsOpen U →
+      closure U = (tag ℓ).symm ⁻¹' closure (region U)) ∧
+      (ExtremallyDisconnected X → ExtremallyDisconnected (Modified ℓ)) :=
+  ⟨fun _ hu ↦ closure_eq hu, fun _ ↦ extremallyDisconnected⟩
+
 end TopologyByExample.SpreadClosure
