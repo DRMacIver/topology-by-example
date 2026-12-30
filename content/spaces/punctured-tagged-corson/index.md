@@ -6,7 +6,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Independence.TaggedCorson.Space required_neg_martins_2d_axiom_2d_aleph_2d_one
-  module: TopologyByExample.Spaces.TaggedCorson
+  module: TopologyByExample.Spaces.TaggedFurther
 forms:
   subject: the punctured tagged Corson space
 ---
@@ -42,3 +42,9 @@ The tags produce a discrete sequence of closed sets whose open
 expansions always have a common point. A different use
 of the tags produces [a locally finite sequence of nonempty
 open sets](feebly-compact.md).
+
+The space has [cardinality $\mathfrak c$, extent $\aleph_1$ and
+$2^{\aleph_1}$ homeomorphisms](results/sizes.md). One of these has
+[no periodic points](torsion-homeomorphism-group.md), and the
+homeomorphisms [do not form a topological group](compact-open-homeo-group.md)
+in the compact-open topology.

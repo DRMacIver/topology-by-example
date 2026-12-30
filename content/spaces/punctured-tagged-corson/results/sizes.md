@@ -1,5 +1,5 @@
 ---
-name: Three sharp cardinalities
+name: The space has size $\mathfrak c$, extent $\aleph_1$ and $2^{\aleph_1}$ homeomorphisms
 status: lean
 lean: TopologyByExample.Independence.TaggedCorson.sizes
 order: 1

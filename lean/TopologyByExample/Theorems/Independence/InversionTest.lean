@@ -30,13 +30,13 @@ namespace TopologyByExample.Independence
 /-- If a point can be reached from outside a fixed neighbourhood while
 on each specified compact set the motion stays within an arbitrarily
 small neighbourhood, then inversion is discontinuous. -/
-theorem inversion_test {X : Type*} [TopologicalSpace X] [T2Space X] (p : X)
+theorem inversion_discontinuous {X : Type*} [TopologicalSpace X] [T2Space X] (p : X)
     {V : Set X} (hv : IsOpen V) (hp : p ∈ V)
     (h : ∀ K : Set X, IsCompact K → ∀ U : Set X, IsOpen U → p ∈ U →
       ∃ e : X ≃ₜ X, e.symm p ∉ V ∧ (∀ x ∈ K, e x = x ∨ (x ∈ U ∧ e x ∈ U))) :
-    ¬ CompactOpenHomeoGroup X := by
-  intro hc
-  let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
+    let : TopologicalSpace (X ≃ₜ X) := compactOpenHomeoTopology X
+    ¬ Continuous fun f : X ≃ₜ X ↦ f.symm := by
+  intro _ hc
   let I := Compacts X × (OpenNhdsOf p)ᵒᵈ
   choose e he hm using fun i : I ↦ h i.1 i.1.isCompact
     (OrderDual.ofDual i.2 : OpenNhdsOf p)
@@ -56,9 +56,18 @@ theorem inversion_test {X : Type*} [TopologicalSpace X] [T2Space X] (p : X)
     · rw [hfix]
       exact hwk hx
     exact hu.elim (fun hu ↦ hu (hs hex)) (fun hu ↦ (hu (hs hxu) hx).elim)
-  have hinv := (hc.continuous_symm.tendsto (Homeomorph.refl X)).comp hlim
+  have hinv := (hc.tendsto (Homeomorph.refl X)).comp hlim
   rw [nhds_induced, tendsto_comap_iff, ContinuousMap.tendsto_nhds_compactOpen] at hinv
   obtain ⟨i, hi⟩ := (hinv _ isCompact_singleton V hv (singleton_subset_iff.mpr hp)).exists
   exact he i (hi (mem_singleton p))
+
+/-- Under the same hypothesis the homeomorphisms do not form a topological group in the
+compact-open topology. -/
+theorem inversion_test {X : Type*} [TopologicalSpace X] [T2Space X] (p : X)
+    {V : Set X} (hv : IsOpen V) (hp : p ∈ V)
+    (h : ∀ K : Set X, IsCompact K → ∀ U : Set X, IsOpen U → p ∈ U →
+      ∃ e : X ≃ₜ X, e.symm p ∉ V ∧ (∀ x ∈ K, e x = x ∨ (x ∈ U ∧ e x ∈ U))) :
+    ¬ CompactOpenHomeoGroup X :=
+  fun hc ↦ inversion_discontinuous p hv hp h hc.continuous_symm
 
 end TopologyByExample.Independence

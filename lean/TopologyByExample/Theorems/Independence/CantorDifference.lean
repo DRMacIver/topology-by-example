@@ -135,6 +135,17 @@ theorem aperiodic {x : ℕ → Bool} (hx : ∃ i, x i = true)
     rw [show n = 2 * (n / 2) + 1 by omega]
     exact toggle hf hk hx _
 
+/-- The zero sequence is the only periodic point of the successive difference map. -/
+theorem periodic_iff (x : ℕ → Bool) :
+    (∃ n : ℕ, 0 < n ∧ homeomorph^[n] x = x) ↔ x = fun _ ↦ false := by
+  constructor
+  · rintro ⟨n, hn, he⟩
+    by_contra hx
+    obtain ⟨i, hi⟩ := Function.ne_iff.mp hx
+    exact aperiodic ⟨i, Bool.eq_true_of_not_eq_false hi⟩ n hn he
+  · rintro rfl
+    exact ⟨1, Nat.one_pos, fixes_zero⟩
+
 end CantorDifference
 
 end TopologyByExample.Independence

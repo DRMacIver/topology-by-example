@@ -1,5 +1,5 @@
 ---
-name: Discontinuous inversion on punctured tagged complexes
+name: Homeomorphisms of a punctured tagged ccc complex are not a topological group in the compact-open topology
 kind: general
 concerns: {properties: [compact-open-homeo-group, locally-compact, strongly-zero-dimensional]}
 status: lean

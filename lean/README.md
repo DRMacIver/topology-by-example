@@ -6655,6 +6655,13 @@ sequences in its complement and study self-maps of connected spaces.
   Martin's axiom at ℵ₁, and `TaggedIndependence` proves that the existence of a
   Čech-complete ccc subspace of a W-group with uncountable extent is equivalent to that
   failure and independent of ZFC.
+- `Theorems/Independence/PuncturedExtent` computes the extent of a punctured ccc complex.
+  `RowHomeomorphisms` lifts Cantor homeomorphisms fixing zero to the space with repeated
+  vertices. `CantorDifference` and `TaggedDynamics` give one without periodic points, and
+  `TaggedCardinals` counts all homeomorphisms. `InversionTest` is a criterion for
+  discontinuity of inversion in the compact-open topology, and `CantorPrefix`,
+  `DelayPrefix`, `TaggedCompression` and `TaggedInversion` apply it to that space.
+  `Spaces/TaggedFurther` records the values for the punctured tagged Corson space.
 - `Theorems/Independence/CompactCube` extends maps from compact subspaces of Tychonoff
   spaces and characterises nonscattered Čech-complete spaces by a compact subset of
   countable outer character mapping onto the Hilbert cube.

@@ -1,5 +1,5 @@
 ---
-name: The size of the homeomorphism group of a punctured tagged complex
+name: A punctured tagged ccc complex on an infinite set $E$ has exactly $2^{|E|}$ homeomorphisms
 kind: general
 concerns: {properties: [countable-homeomorphism-group, torsion-homeomorphism-group, corson-compact]}
 status: lean

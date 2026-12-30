@@ -62,6 +62,7 @@ theorem delayed_true (n : ℕ) (x : Pair) (hx : x.1 = true) :
     simp [forward, hx]
   | succ n ih => exact ih (x.1, pop x.2) hx
 
+/-- The zero sequence. -/
 abbrev emptyBits : Bits := fun _ ↦ false
 
 theorem delayed_empty (n : ℕ) : delayed n (false, emptyBits) = (false, emptyBits) := by

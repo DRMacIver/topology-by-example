@@ -1,5 +1,5 @@
 ---
-name: Sharp extent of a punctured complex
+name: The extent of a punctured ccc complex is its number of vertices and is attained
 kind: general
 concerns: {properties: [countable-extent, closed-discrete-continuum, corson-compact]}
 status: lean
@@ -9,7 +9,7 @@ lean: TopologyByExample.Independence.Punctured.extent
 
 Let $\mathcal C$ be a [ccc complex](punctured-ccc-complex-extent.md) on an
 infinite set $E$. The largest cardinality of a closed discrete subspace
-of $X(\mathcal C)$ is $|E|$.
+of its punctured space $X(\mathcal C)$ is $|E|$.
 
 ## Proof
 

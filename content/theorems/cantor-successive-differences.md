@@ -1,9 +1,9 @@
 ---
-name: A Cantor homeomorphism with a single periodic point
+name: Successive differences give a Cantor homeomorphism with exactly one periodic point
 kind: general
 concerns: {properties: [torsion-homeomorphism-group, homeomorphism-fixed-point-property]}
 status: lean
-lean: TopologyByExample.Independence.CantorDifference.aperiodic
+lean: TopologyByExample.Independence.CantorDifference.periodic_iff
 ---
 ## Statement
 

@@ -1,9 +1,9 @@
 ---
-name: A test for discontinuity of inversion at one point
+name: Inversion is discontinuous when homeomorphisms close to the identity on compact sets displace a point by their inverses
 kind: general
 concerns: {properties: [compact-open-homeo-group, t2]}
 status: lean
-lean: TopologyByExample.Independence.inversion_test
+lean: TopologyByExample.Independence.inversion_discontinuous
 ---
 ## Statement
 
@@ -16,8 +16,8 @@ homeomorphism $e$ of $X$ such that
 * $e$ fixes $K\setminus U$ pointwise, and
 * $e[K\cap U]\subseteq U$.
 
-Then inversion is discontinuous in the
-[compact-open topology](../properties/compact-open-homeo-group.md).
+Then inversion on the group of homeomorphisms of $X$ is discontinuous
+in the [compact-open topology](../properties/compact-open-homeo-group.md).
 
 ## Proof
 

@@ -29,7 +29,10 @@ namespace TopologyByExample.Independence
 
 namespace CantorPrefix
 
+/-- Sequences of bits, with the product topology. -/
 abbrev Bits := ℕ → Bool
+
+/-- A first bit together with the remaining sequence. -/
 abbrev Pair := Bool × Bits
 
 /-- Prepend a bit. -/

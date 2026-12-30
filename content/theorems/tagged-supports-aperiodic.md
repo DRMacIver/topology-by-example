@@ -1,5 +1,5 @@
 ---
-name: An aperiodic homeomorphism of a punctured tagged complex
+name: Every punctured tagged complex has a homeomorphism without periodic points
 kind: general
 concerns: {properties: [homeomorphism-fixed-point-property, torsion-homeomorphism-group]}
 status: lean
