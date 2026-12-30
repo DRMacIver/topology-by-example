@@ -11,7 +11,7 @@ lean:
 forms:
   subject: the twisted ray manifold
 references:
-  - {source: rudin-zenor-1976, locator: "pp. 129–134", note: "a perfectly normal nonmetrizable manifold under the continuum hypothesis"}
+  - {source: rudin-zenor-1976-normal-manifold, locator: "pp. 129–134", note: "a perfectly normal nonmetrizable manifold under the continuum hypothesis"}
 ---
 ## Definition
 
