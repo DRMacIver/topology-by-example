@@ -1,15 +1,32 @@
 problem_id: TBE-OP-3703
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondObstructions.op3703
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 30
-notes: >-
-  Under Jensen’s diamond use Ostaszewski’s space as formalised in
-  Spaces.CompactHausdorffOstaszewski. It is countably compact, T₅ and noncompact.
-  Hereditary separability precludes an embedding of the nonseparable ordinal ω₁.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondObstructions.op3703
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 30
+    notes: >-
+      Under Jensen’s diamond use Ostaszewski’s space as formalised in
+      Spaces.CompactHausdorffOstaszewski. It is countably compact, T₅ and noncompact.
+      Hereditary separability precludes an embedding of the nonseparable ordinal ω₁.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Opus 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3703.proved
+    forcing_declaration: TopologyByExample.Forcing.pfaConsistentRelativeToSupercompact
+    points: 30
+    notes: >-
+      Under PFA a noncompact countably compact hereditarily normal space has an uncountable free
+      sequence. Blocking the sequence yields a subspace mapping onto ω₁ with compact Fréchet initial
+      segments by the theorem of Nyikos, Soukup and Veličković. Eisworth's countably tight perfect
+      preimage theorem then gives a copy of ω₁. The consistency certificate is relative to a
+      supercompact cardinal.
