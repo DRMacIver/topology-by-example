@@ -56,6 +56,8 @@ structure Data where
   /-- The Rothberger selection principle for ω-covers. -/
   selection : Wins .omega .one .sequence H
 
+/-- Under CH some additive subgroup of the real line is Luzin, meets every nonempty open
+set uncountably, and is ω-Rothberger. -/
 theorem exists_group (hCH : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty Data := by
   obtain ⟨x, hx, ht⟩ := exists_dense_generic ℝ hCH
   refine ⟨⟨group x, luzin hx, fun U ho hn hc ↦ ?_, group_selection hx⟩⟩

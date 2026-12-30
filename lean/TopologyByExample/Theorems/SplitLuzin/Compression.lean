@@ -9,7 +9,9 @@ public import TopologyByExample.Theorems.SplitLuzin.Pairs
 public import TopologyByExample.Theorems.SplitLuzin.Shadows
 public import TopologyByExample.Theorems.SplitLuzin.Separation
 public import TopologyByExample.Theorems.SeparableCompressionMaps
+public import Mathlib.Data.List.TFAE
 import TopologyByExample.Theorems.GDeltaProperties
+import Mathlib.Tactic.TFAE
 
 /-!
 # Exactly which subspaces of the split refinement admit compression
@@ -77,6 +79,8 @@ theorem countable_doubled [LindelofSpace A] (h : SmallDiagonal A) :
   intro he
   exact Bool.false_ne_true (congrArg (fun x : A ↦ x.val.side) he)
 
+/-- A small diagonal and a separable compression are each equivalent to having only
+countably many doubled labels. -/
 theorem classification [LindelofSpace A] :
     (SmallDiagonal A ↔ (doubled A).Countable) ∧
       (SeparableCompression A ↔ (doubled A).Countable) := by
@@ -85,5 +89,17 @@ theorem classification [LindelofSpace A] :
     exact SmallDiagonal.of_gdelta gdeltaDiagonal_of_submetrizable
   exact ⟨⟨countable_doubled, fun h ↦ hd (compression h)⟩,
     ⟨fun h ↦ countable_doubled (hd h), compression⟩⟩
+
+/-- For a Lindelöf subspace the count of doubled labels decides all four diagonal and
+compression properties. -/
+theorem classification_tfae [LindelofSpace A] :
+    List.TFAE [SmallDiagonal A, (doubled A).Countable, SeparableCompression A,
+      SubmetrizableSpace A, IsGδ (diagonal A)] := by
+  tfae_have 1 → 2 := countable_doubled
+  tfae_have 2 → 3 := compression
+  tfae_have 3 → 4 := fun _ ↦ SeparableCompression.submetrizable
+  tfae_have 4 → 5 := fun _ ↦ gdeltaDiagonal_of_submetrizable
+  tfae_have 5 → 1 := SmallDiagonal.of_gdelta
+  tfae_finish
 
 end TopologyByExample.SplitLuzin

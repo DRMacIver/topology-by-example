@@ -4,16 +4,16 @@ kind: general
 concerns:
   properties: [small-diagonal, separable-compression, lindelof, gdelta-diagonal, submetrizable]
 status: lean
-lean: TopologyByExample.SplitLuzin.classification
+lean: TopologyByExample.SplitLuzin.classification_tfae
 ---
 ## Statement
 
-For a [Lindelöf](../properties/lindelof.md) subspace $A$ of the
-[split refinement](split-line-omega-covers.md) $T(S)$ the following
-are equivalent.
+Let $S\subseteq\mathbb R$. For a [Lindelöf](../properties/lindelof.md)
+subspace $A$ of the [split refinement](split-line-omega-covers.md)
+$T(S)$ the following are equivalent.
 
 1. $A$ has a [small diagonal](../properties/small-diagonal.md).
-2. Only countably many labels have both copies in $A$.
+2. Only countably many $s\in S$ have both copies $s^-,s^+$ in $A$.
 3. $A$ admits a [separable compression](../properties/separable-compression.md).
 4. $A$ is [submetrizable](../properties/submetrizable.md).
 5. $A$ has a [$G_\delta$ diagonal](../properties/gdelta-diagonal.md).

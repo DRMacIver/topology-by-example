@@ -75,6 +75,12 @@ theorem single_of_gap {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
     exact ⟨Nat.pair (j + 1) 0, by rw [collect_pair]; exact hg j 0 _ hj⟩
   exact ⟨fun _ ↦ Classical.arbitrary _, fun x hx ↦ (hn ⟨_, x, hx, rfl⟩).elim⟩
 
+/-- In the situation of `single_of_gap` every subspace of the domain is Rothberger. -/
+theorem hereditary_of_gap {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+    [SecondCountableTopology Y] {p : X → Y}
+    (hc : ∀ U : Set X, IsOpen U → (p ⁻¹' closure (p '' U) \ U).Countable) (A : Set X) :
+    Wins .point .one .sequence A := Single.subspace (single_of_gap hc) A
+
 variable {S : Set ℝ}
 
 theorem single (h : IsLuzinSet S) : Single (Twin S) :=

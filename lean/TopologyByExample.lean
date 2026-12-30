@@ -9078,6 +9078,17 @@ public import TopologyByExample.Theorems.LuzinPairRecursion
 public import TopologyByExample.Theorems.LuzinPairSections
 public import TopologyByExample.Theorems.LuzinPairSelection
 public import TopologyByExample.Theorems.LuzinPairTail
+public import TopologyByExample.Theorems.SplitLuzin.Category
+public import TopologyByExample.Theorems.SplitLuzin.Compression
+public import TopologyByExample.Theorems.SplitLuzin.Consequences
+public import TopologyByExample.Theorems.SplitLuzin.Generated
+public import TopologyByExample.Theorems.SplitLuzin.Hereditary
+public import TopologyByExample.Theorems.SplitLuzin.Pairs
+public import TopologyByExample.Theorems.SplitLuzin.Separation
+public import TopologyByExample.Theorems.SplitLuzin.Shadows
+public import TopologyByExample.Theorems.SplitLuzin.Small
+public import TopologyByExample.Theorems.SplitLuzin.Subgroup
+public import TopologyByExample.Theorems.SplitLuzin.Words
 public import TopologyByExample.Theorems.LuzinSumObstruction
 public import TopologyByExample.Theorems.MillerConsequencesGamma
 public import TopologyByExample.Theorems.MengerTree

@@ -1,10 +1,10 @@
 ---
-name: 'A projection test for hereditary Rothberger selection'
+name: 'Every subspace is Rothberger when open sets fill their projected closures up to countable sets'
 kind: general
 concerns:
   properties: [rothberger, hereditarily-lindelof, second-countable]
 status: lean
-lean: TopologyByExample.SplitLuzin.single_of_gap
+lean: TopologyByExample.SplitLuzin.hereditary_of_gap
 ---
 ## Statement
 
@@ -16,7 +16,8 @@ $U\subseteq X$. Then every subspace of $X$ is
 
 ## Proof
 
-Let $T\subseteq X$ be nonempty. Given a sequence of open covers of
+The empty subspace is Rothberger. Let $T\subseteq X$ be
+nonempty. Given a sequence of open covers of
 $T$, write their members as traces of open sets in $X$. Choose
 $t_n\in T$ such that $\{p(t_n):n\in\mathbb N\}$ is dense in $p(T)$.
 From cover $2n$ choose a member containing $t_n$. If $U$ is the

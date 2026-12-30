@@ -1,5 +1,5 @@
 ---
-name: 'An ω-Rothberger additive Luzin subgroup of the real line'
+name: 'Under CH the real line has a dense ω-Rothberger additive Luzin subgroup'
 kind: general
 concerns:
   properties: [omega-rothberger, rothberger, admits-topological-group-structure]

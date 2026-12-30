@@ -8,8 +8,10 @@ lean: TopologyByExample.SplitLuzin.meagre
 ---
 ## Statement
 
-For a Luzin subset $S$ of the real line every meagre subset of the
-[split refinement](split-line-omega-covers.md) $T(S)$ is countable.
+Let $S$ be a Luzin subset of the real line, so $S$ is uncountable
+and meets every meagre subset of $\mathbb R$ countably. Then every
+meagre subset of the [split refinement](split-line-omega-covers.md)
+$T(S)$ is countable.
 
 ## Proof
 

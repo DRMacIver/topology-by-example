@@ -1254,6 +1254,18 @@ discrete tail relations in products of two refinements.
 onto Baire space, derive failures of selection, and find uncountable closed
 discrete sets there. `Spaces/NodecOrbit` applies all this to the Luzin subgroup.
 
+### Split refinements of a Luzin subgroup of the real line
+
+- `Theorems/SplitLuzin` builds under CH a dense additive Luzin subgroup of ℝ that is
+  ω-Rothberger (`Words`, `Small`, `Generated`, `Subgroup`). `Topology` splits every point of
+  a set of reals into two copies with one-sided neighbourhoods modulo countable sets, and
+  `Fibre` and `Projection` lift ω-selection through closed maps with finite fibres.
+  `Shadows` and `Category` show that open sets fill their projected closures up to countable
+  sets, and `Hereditary` deduces that every subspace is Rothberger. `Pairs`, `Compression`
+  and `Consequences` decide small diagonals and separable compressions by counting doubled
+  labels. `RegularOpen`, `Motions` and `Regular` show that semiregular and strongly locally
+  homogeneous subspaces are countable.
+
 ### Nodec spaces and the existence of Luzin sets
 
 `Theorems/NodecObstruction` assumes that there is no Luzin set. `Clopen` maps a
