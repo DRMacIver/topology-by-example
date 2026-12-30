@@ -6075,6 +6075,10 @@ products and an extension by ordered pairs.
   selections (`Rapid`). `Local` and `Classification` show that these extensions
   are the neighbourhoods of nonisolated points in extremally disconnected
   Hausdorff spaces satisfying the same selection rules.
+- `Theorems/TipExtension` adjoins a family of ultrafilter limits to the integers
+  (`Basic`). `Compact`, `Normal` and `Covers` treat countably compact sets,
+  normality and para-Lindelöfness. `Obstruction` obtains a rapid P-point from
+  a nondiscrete F-space of countable strong fan tightness.
 - `Theorems/FiniteRows` studies the topology whose proper closed sets meet
   finitely many rows of a partition. `Obstruction` bounds the number of escaping
   sequences in a k-Lindelöf space, using the pairs in `Pairing`. `Compact`,

@@ -10246,6 +10246,10 @@ public import TopologyByExample.Spaces.RationalKTopologyGames
 public import TopologyByExample.Spaces.UltrafilterSelection
 public import TopologyByExample.Theorems.UltrafilterFan.Classification
 public import TopologyByExample.Theorems.UltrafilterFan.Rapid
+public import TopologyByExample.Theorems.TipExtension.Compact
+public import TopologyByExample.Theorems.TipExtension.Covers
+public import TopologyByExample.Theorems.TipExtension.Normal
+public import TopologyByExample.Theorems.TipExtension.Obstruction
 public import TopologyByExample.Theorems.HittingFilter
 public import TopologyByExample.Spaces.HittingFilterSpace
 public import TopologyByExample.Theorems.DowCompacta.Space

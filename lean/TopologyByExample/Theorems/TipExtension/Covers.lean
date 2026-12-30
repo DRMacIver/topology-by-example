@@ -12,8 +12,8 @@ public import TopologyByExample.Theorems.Refinements
 /-!
 # The exact para-Lindelöf threshold for ultrafilter extensions
 
-Adapted from the supplied argument for A050 and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting and extending an argument supplied to the project.
 -/
 
 @[expose] public section
@@ -38,6 +38,7 @@ theorem tips : IsClosed (range b) ∧ IsDiscrete (range b) := by
   exact ⟨h _ Subset.rfl, isDiscrete_iff_forall_mem_exists_isClosed.mpr
     fun V hv ↦ ⟨V, h _ hv, inter_eq_left.mpr hv⟩⟩
 
+/-- The underlying set is the disjoint union of the nodes and the tips. -/
 def equiv (U : I → Ultrafilter ℕ) : Space U ≃ ℕ ⊕ I where
   toFun
     | .node n => .inl n

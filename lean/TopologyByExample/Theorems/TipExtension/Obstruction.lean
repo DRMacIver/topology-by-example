@@ -15,8 +15,8 @@ import all TopologyByExample.Theorems.UltrafilterFan.Classification
 /-!
 # A rapid P-point forced by the failure of para-Lindelöfness
 
-Adapted from the supplied argument for A050 and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting and extending an argument supplied to the project.
 -/
 
 @[expose] public section
@@ -41,7 +41,7 @@ theorem necessary [T2Space Y] [CompletelyRegularSpace Y] [FSpace Y]
   obtain ⟨U, hu, -⟩ := strong_local_iff.mp ⟨TightCozero.extremal, ht⟩ x hx
   exact ⟨U, hu⟩
 
-/-- Apply the obstruction with only the separation assumptions in A050. -/
+/-- Normality and the strong KC property supply the separation needed for the obstruction. -/
 theorem obstruction [NormalSpace Y] [StronglyKCSpace Y] [BasicallyDisconnectedSpace Y]
     (ht : FanTightness .one Y) (hn : ¬ParaLindelofSpace Y) :
     ∃ U, IsPPointUltrafilter U ∧ Rapid U := by

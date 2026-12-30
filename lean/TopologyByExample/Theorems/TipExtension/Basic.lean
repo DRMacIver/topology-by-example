@@ -10,8 +10,8 @@ public import TopologyByExample.Spaces.UltrafilterSelection
 /-!
 # Adjoining a family of ultrafilter limits to the natural numbers
 
-Adapted from the supplied argument for A050 and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting and extending an argument supplied to the project.
 -/
 
 @[expose] public section
@@ -26,7 +26,9 @@ variable {I : Type*} (U : I → Ultrafilter ℕ)
 
 /-- Isolated nodes and one new point for each ultrafilter in a family. -/
 inductive Space (_U : I → Ultrafilter ℕ) where
+  /-- An isolated node. -/
   | node (n : ℕ)
+  /-- The limit of the ultrafilter with index `i`. -/
   | tip (i : I)
 
 local notation "X" => Space U

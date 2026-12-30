@@ -12,8 +12,8 @@ public import TopologyByExample.Theorems.ClosedRetracts
 /-!
 # Countably compact subspaces of an ultrafilter extension
 
-Adapted from the supplied argument for A050 and extended by Codex
-(OpenAI's AI model) working under the direction of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, adapting and extending an argument supplied to the project.
 -/
 
 @[expose] public section
