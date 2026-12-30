@@ -61,4 +61,13 @@ theorem extremallyDisconnected (hf : volume S ≠ ∞) : ExtremallyDisconnected 
   rw [iUnion_subtype] at he
   exact he
 
+/-- The measure refinement is zero-dimensional and extremally disconnected, and
+closures of unions of traces are traces of countable unions. -/
+theorem refinement_closures (hf : volume S ≠ ∞) :
+    (∀ (I : Type*) (U : I → Set ℝ), (∀ i, MeasurableSet (U i)) →
+      ∃ D : Set I, D.Countable ∧ closure (⋃ i, (model S).trace (U i)) =
+        (model S).trace (⋃ i ∈ D, hull S ∩ U i)) ∧
+      ZeroDimensionalSpace (Space S) ∧ ExtremallyDisconnected (Space S) :=
+  ⟨fun _ U hu ↦ closure_union hf U hu, inferInstance, extremallyDisconnected hf⟩
+
 end TopologyByExample.BooleanSierpinski

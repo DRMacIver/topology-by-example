@@ -27,7 +27,8 @@ when $p\in U$, and it contains a tail of $T$ when it meets $C\cup\{e\}$.
 The space admits an [H-space structure](h-space.md) with unit $e$.
 It has the [fixed-point property](fixed-point-property.md), hence is
 [connected](../../theorems/fixed-point-property-implies-connected.md).
-It is [not path connected](path-connected.md).
+It is also [σ-connected](sigma-connected.md), but
+[no path](path-connected.md) joins $e$ to $p$.
 Its fundamental group at $p$ is
 [nonabelian](abelian-fundamental-group.md) and
 [has torsion](torsion-free-fundamental-group.md).

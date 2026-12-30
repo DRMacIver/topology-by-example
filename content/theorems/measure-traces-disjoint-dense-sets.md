@@ -4,13 +4,14 @@ kind: general
 concerns:
   properties: [omega-resolvable, closed-discrete-continuum, weight-at-most-c]
 status: lean
-lean: TopologyByExample.MeasureInterval.resolvable
+lean: TopologyByExample.MeasureInterval.large_open_resolvable
 ---
 ## Statement
 
 In the [measure refinement](measure-traces-closures.md) of a
 Lebesgue measurable set of positive finite measure, every nonempty
-open set contains a [closed discrete set of size $\mathfrak c$](../properties/closed-discrete-continuum.md).
+open set contains a set of size $\mathfrak c$ which is
+[closed and discrete](../properties/closed-discrete-continuum.md) in the whole space.
 There are $\mathfrak c$ pairwise disjoint dense sets.
 
 ## Proof

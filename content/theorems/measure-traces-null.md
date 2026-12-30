@@ -4,14 +4,18 @@ kind: general
 concerns:
   properties: [baire, countable-sets-closed, nodec]
 status: lean
-lean: TopologyByExample.BooleanSierpinski.meagre_iff
+lean: TopologyByExample.BooleanSierpinski.null_ideal
+references:
+  - {source: tall-1976-density-topology, locator: "Theorem 2.7, p. 276", note: "the corresponding equivalences for the density topology"}
 ---
 ## Statement
 
 In the [measure refinement](measure-traces-closures.md) $X$ of a set
 of finite outer measure, a subset $D$ is meagre if and only if
 $\lambda^*(D)=0$. These sets are all closed, discrete and nowhere
-dense. In particular $X$ is [Baire](../properties/baire.md).
+dense. In particular $X$ is [Baire](../properties/baire.md),
+[every countable set is closed](../properties/countable-sets-closed.md)
+and $X$ is [nodec](../properties/nodec.md).
 
 ## Proof
 

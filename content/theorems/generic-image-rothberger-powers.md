@@ -5,7 +5,7 @@ concerns:
   properties: [rothberger, omega-rothberger, second-countable]
   operators: [product]
 status: lean
-lean: TopologyByExample.BooleanLuzin.single_of_generic
+lean: TopologyByExample.BooleanLuzin.rothberger_of_generic
 ---
 ## Statement
 

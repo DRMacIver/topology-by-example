@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.FoldedFan.Space
-  module: TopologyByExample.Spaces.FoldedFan
+  module: TopologyByExample.Spaces.FoldedFanGeometry
 forms:
   subject: the folded fan
 ---
@@ -32,3 +32,7 @@ arbitrarily close to every point of the fan while
 [missing either prescribed layer](results/shore.md). Yet no such
 set can [miss both layers](results/union.md) once it comes close
 enough to both the vertex and the tops of the spokes.
+
+The fan [contracts to its vertex](results/pointed-contraction.md).
+Every [connected neighbourhood contains the vertex](results/connected-neighbourhoods.md),
+and every [nonempty subcontinuum has the fixed-point property](results/hereditary-fixed-points.md).

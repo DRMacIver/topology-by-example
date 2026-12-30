@@ -114,4 +114,12 @@ theorem stronglyChoquet_of_measurable (he : IsEmbedding e)
     (ha : NullMeasurableSet (range (project ∘ e)) volume) : StronglyChoquetSpace Y :=
   compact_strategy (project_injective.comp he.injective) (compact_basis he ha)
 
+/-- A Lebesgue measurable subspace has neighbourhood bases with compact real
+projections, and is strongly Choquet. -/
+theorem measurable_subspace (he : IsEmbedding e)
+    (ha : NullMeasurableSet (range (project ∘ e)) volume) :
+    (∀ y : Y, ∀ U ∈ 𝓝 y, ∃ V ∈ 𝓝 y, V ⊆ U ∧ IsCompact ((project ∘ e) '' V)) ∧
+      StronglyChoquetSpace Y :=
+  ⟨compact_basis he ha, stronglyChoquet_of_measurable he ha⟩
+
 end TopologyByExample.MeasureInterval

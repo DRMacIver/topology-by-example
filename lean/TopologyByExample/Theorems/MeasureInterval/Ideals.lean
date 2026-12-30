@@ -106,4 +106,10 @@ theorem covering_eq (hf : volume S ≠ ∞) (hm : NullMeasurableSet S volume)
     exact mem_sUnion.mpr ⟨_, mem_image_of_mem f hM, Or.inr ht⟩
   exact le_trans (csInf_le' ⟨_, hnf, hcf, rfl⟩) (mk_image_le.trans hκ.le)
 
+/-- The density and the uniformity of the meagre ideal both equal non(𝒩). -/
+theorem density_uniformity (hf : volume S ≠ ∞) (hm : NullMeasurableSet S volume)
+    (hp : volume S ≠ 0) : density (Space S) = nullUniformityNumber ∧
+      meagreUniformityNumberOf (Space S) = nullUniformityNumber :=
+  ⟨density_eq hf hm hp, uniformity_eq hf hm hp⟩
+
 end TopologyByExample.MeasureInterval
