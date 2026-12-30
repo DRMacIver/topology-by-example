@@ -8,8 +8,9 @@ lean: TopologyByExample.UltrafilterRows.CommonClosure.residual
 ## Statement
 
 Let $e:X\to Y$ be an injection into a [second countable](../properties/second-countable.md)
-space. Suppose that whenever $(A_n)_{n\in\mathbb N}$ is a sequence of
-countable subsets of $X$, we have
+space. Suppose that $e$ satisfies the *common closure condition*:
+whenever $(A_n)_{n\in\mathbb N}$ is a sequence of countable subsets
+of $X$, we have
 $$
 \bigcap_n\overline{e[A_n]}^{\,Y}\text{ uncountable}
 \quad\Longrightarrow\quad
