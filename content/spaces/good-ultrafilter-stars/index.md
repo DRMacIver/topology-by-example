@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.StarUltrafilters.nontrivial}
 lean:
   type: TopologyByExample.StarUltrafilters.Example
-  module: TopologyByExample.Spaces.StarUltrafilters.LargeFort
+  module: TopologyByExample.Spaces.StarUltrafilters.FortCozero
 forms:
   subject: the star-compact space of good ultrafilters
 ---
