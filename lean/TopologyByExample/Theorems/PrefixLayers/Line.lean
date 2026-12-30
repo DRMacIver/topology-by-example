@@ -47,7 +47,8 @@ def labelled {Q : Set (ℕ → Bool)} (hq : #Q = ℵ₁)
   length _ := branchPrefix_length _
   split i j h := by
     obtain ⟨k, hk⟩ := Function.ne_iff.mp
-      (show (label hq i).val ≠ (label hq j).val from fun he ↦ h ((label hq).injective (Subtype.ext he)))
+      (show (label hq i).val ≠ (label hq j).val from
+        fun he ↦ h ((label hq).injective (Subtype.ext he)))
     exact ⟨k + 1, fun n hn he ↦ hk ((branchPrefix_eq_iff _ _ _ _).mp he |>.2 k hn)⟩
 
 theorem labelled_coding {Q : Set (ℕ → Bool)} (hq : #Q = ℵ₁)
