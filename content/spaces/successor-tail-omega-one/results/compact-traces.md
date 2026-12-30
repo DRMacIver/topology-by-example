@@ -1,16 +1,19 @@
 ---
-name: Which subsets are compact
+name: 'The compact sets are the compact sets of the order topology, and the two topologies agree on them'
 status: lean
-lean: TopologyByExample.OmegaOneEventualSuccessors.compact_iff
+lean: TopologyByExample.OmegaOneEventualSuccessors.compact_traces
 order: 1
 ---
 ## Statement
 
-A subset $K$ of $X$ is compact if and only if it is compact in the order
-topology on $\omega_1$. Every such set is bounded.
+Let $X$ be the set $\omega_1$ with the [successor-tail topology](../index.md).
+A subset $K$ of $X$ is [compact](../../../properties/compact.md) if and only
+if it is compact in the order topology on $\omega_1$. Every such set is
+bounded, and the two topologies induce the same topology on it.
 
 ## Proof
 
+Let $S$ be the set of successor ordinals.
 The identity from the order topology to $X$ is continuous. On each interval
 $[0,\gamma]$ it is a homeomorphism onto a closed subspace. Indeed, given an
 order-open set $V$, the open set $V\cup(\gamma,\omega_1)$ in $X$ has the same
@@ -26,4 +29,5 @@ In the order topology the sequence and its limit form a closed set.
 Its complement contains everything above $\lambda$, so is open in $X$.
 Together with the open sets $\{s_n\}\cup(\lambda,\omega_1)$ it covers
 $K$, with no finite subcover. Hence $K$ is bounded and the two topologies
-agree on it. $\blacksquare$
+agree on it. In particular $K$ is compact in the order topology. The converse
+follows from the continuity of the identity. $\blacksquare$

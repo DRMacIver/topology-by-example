@@ -12,9 +12,11 @@ public import TopologyByExample.Theorems.ClosedRetracts
 /-!
 # Compact traces in the successor-tail topology on the countable ordinals
 
-This extends Deklan Webster's successor-tail space, using the bounded-set arguments
-from O027 and O088. Written by Codex (OpenAI's AI model) working under the
-direction of David R. MacIver.
+This extends the module `OmegaOneEventualSuccessors` by Deklan Webster, which defines the
+topology and proves that compact sets are bounded.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver.
 -/
 
 public section

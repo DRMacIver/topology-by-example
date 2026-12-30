@@ -20,12 +20,13 @@ countable ordinal. Write $S$ for the set of successors and $X$ for this space.
 
 Any two nonempty open sets meet in a tail of $S$. Even a countable
 intersection of nonempty open sets [contains such a tail](almost-p-space.md).
-Yet the new topology agrees with the order topology on every bounded
-set. In particular, $X$ has [exactly the old compact sets](results/compact-traces.md)
-and [the same maps from compactly generated spaces](results/compact-tests.md).
+Yet $X$ has [the same compact sets as the order topology](results/compact-traces.md),
+and the two topologies agree on each of them. It also has
+[the same continuous maps from compactly generated spaces](results/compact-tests.md).
 
 The distinction is visible on countably compact sets. The whole space is
-[ω-bounded](omega-bounded.md) and [its square is KC](kc-square.md),
+[ω-bounded](omega-bounded.md) and every compact subset of its square
+[is closed](kc-square.md),
 but removing one successor leaves a
 [countably compact set that is not closed](strongly-kc.md).
 See also the [countable power](../successor-tail-omega-one-power/index.md).

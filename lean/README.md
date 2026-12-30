@@ -1601,6 +1601,13 @@ Scott dcpos with neighbourhood bases of upward closures of such compact sets.
 
 ### Compact tests and homeomorphism actions
 
+* `Spaces.OmegaOneEventualSuccessors` defines the topology on ω₁ whose
+  nonempty open sets are the order-open sets containing a tail of the
+  successors, and proves that its square is KC. `Spaces/SuccessorTails`
+  continues this. `Compact` treats compact and countably compact subsets,
+  `Properties` treats intersections of open sets and tightness, and `Tests`
+  compares continuous maps into the space and its powers with those into the
+  order topology.
 * `Operators.SumKThree` proves that the compact Hausdorff subspace test
   passes to closed subspaces and is preserved by disjoint sums.
   `Spaces.InjectiveMADTests` shows that the compactification of the

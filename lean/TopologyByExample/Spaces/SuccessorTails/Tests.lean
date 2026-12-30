@@ -42,6 +42,16 @@ theorem compact_iff (A : Set Space) : IsCompact A ↔ IsCompact (toO '' A) := by
   have hc := h.image continuous_ofO
   rwa [image_image, show (fun x ↦ ofO (toO x)) = id from rfl, image_id] at hc
 
+/-- The compact sets are those of the order topology. Each of them is bounded, and the two
+topologies agree on it, since `ofO` is continuous. -/
+theorem compact_traces (A : Set Space) : (IsCompact A ↔ IsCompact (toO '' A)) ∧
+    (IsCompact A → BddAbove (toO '' A) ∧ ContinuousOn toO A) := by
+  refine ⟨compact_iff A, fun h ↦ ⟨?_, continuousOn_toO h⟩⟩
+  obtain ⟨γ, hγ⟩ := bounded h
+  refine ⟨γ, ?_⟩
+  rintro _ ⟨x, hx, rfl⟩
+  exact hγ x hx
+
 end
 
 end TopologyByExample.OmegaOneEventualSuccessors

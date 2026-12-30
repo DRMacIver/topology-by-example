@@ -1,13 +1,15 @@
 ---
-name: Maps from compactly generated spaces
+name: 'Maps from compactly generated spaces are continuous exactly when they are continuous into the order topology'
 status: lean
 lean: TopologyByExample.OmegaOneEventualSuccessors.continuous_iff
 order: 2
 ---
 ## Statement
 
-For a compactly generated space $D$, a map from $D$ into $X$ is continuous
-if and only if it is continuous into the order topology on $\omega_1$.
+Let $X$ be the set $\omega_1$ with the [successor-tail topology](../index.md),
+and let $D$ be a [compactly generated](../../../properties/k2-space.md) space.
+A map $D\to X$ is continuous if and only if it is continuous into the order
+topology on $\omega_1$.
 
 ## Proof
 
