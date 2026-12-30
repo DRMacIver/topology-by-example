@@ -9875,6 +9875,12 @@ public import TopologyByExample.Spaces.HawaiianWildPoint
 public import TopologyByExample.Spaces.LineBridges.CirclePairs
 public import TopologyByExample.Spaces.LineBridges.Earring
 public import TopologyByExample.Spaces.LineBridges.EarringProfile
+public import TopologyByExample.Spaces.LineBridges.Arms
+public import TopologyByExample.Spaces.LineBridges.Branch
+public import TopologyByExample.Spaces.LineBridges.EarringArcs
+public import TopologyByExample.Spaces.LineBridges.Hub
+public import TopologyByExample.Spaces.LineBridges.Remote
+public import TopologyByExample.Spaces.LineBridges.Tracks
 public import TopologyByExample.Spaces.LineBridges.Tour
 public import TopologyByExample.Spaces.MengerWildPoints
 public import TopologyByExample.Theorems.CdhMetrizable
