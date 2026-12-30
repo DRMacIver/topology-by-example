@@ -1,0 +1,25 @@
+---
+name: An isolated unit from countable tightness
+kind: implication
+hypotheses: [almost-p-space, t2, totally-path-disconnected, h-space, countable-tightness]
+conclusion: has-isolated-point
+status: lean
+lean: TopologyByExample.AlmostPSpace.isolated_of_tight_unit
+---
+## Statement
+
+A [Hausdorff](../properties/t2.md)
+[almost P-space](../properties/almost-p-space.md) that is
+[totally path disconnected](../properties/totally-path-disconnected.md),
+admits an [H-space structure](../properties/h-space.md), and has
+[countable tightness](../properties/countable-tightness.md)
+has an [isolated point](../properties/has-isolated-point.md).
+
+## Proof
+
+Let $e$ be a point at which
+[Lindelöf subspaces contain their limit points](almost-p-space-h-space-lindelof-closures.md).
+Suppose $e$ is not isolated. Then $e$ lies in the closure of
+$X\setminus\{e\}$. By countable tightness this is witnessed by a
+countable subset. This gives a countable, hence Lindelöf,
+subspace missing $e$ with $e$ in its closure, a contradiction. $\blacksquare$
