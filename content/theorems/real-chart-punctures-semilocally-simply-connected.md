@@ -1,5 +1,5 @@
 ---
-name: 'Semilocal simple connectivity after deleting points with real charts'
+name: 'Semilocal simple connectivity survives deleting a closed discrete set of points with real charts'
 kind: general
 concerns:
   properties: [path-connected, locally-one-euclidean, semilocally-simply-connected]
@@ -8,10 +8,11 @@ lean: TopologyByExample.LineBridges.Punctures.semi_simple
 ---
 ## Statement
 
-Let $X$ be [semilocally simply connected](../properties/semilocally-simply-connected.md).
-If $U$ is open and path connected, $X\setminus U$ is discrete,
-and each point of $X\setminus U$ has an open real interval chart
-in $X$, then $U$ is semilocally simply connected.
+Let $X$ be [semilocally simply connected](../properties/semilocally-simply-connected.md),
+and let $U$ be an open [path connected](../properties/path-connected.md)
+subspace of $X$. Suppose $X\setminus U$ is discrete and each of
+its points has an open neighbourhood in $X$ homeomorphic to an
+open interval. Then $U$ is semilocally simply connected.
 
 ## Proof
 

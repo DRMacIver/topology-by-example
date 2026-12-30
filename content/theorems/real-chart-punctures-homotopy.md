@@ -1,5 +1,5 @@
 ---
-name: 'Homotopy groups after deleting points with real charts'
+name: 'Deleting a closed discrete set of points with real charts induces injections on homotopy groups'
 kind: general
 concerns:
   properties: [path-connected, locally-one-euclidean, simply-connected, aspherical]
@@ -8,9 +8,10 @@ lean: TopologyByExample.LineBridges.Punctures.injective
 ---
 ## Statement
 
-Suppose $U$ is an open path connected subspace of $X$ and
-$X\setminus U$ is discrete with an open real interval chart at
-each of its points. Then the inclusion $U\to X$ induces injections
+Let $U$ be an open [path connected](../properties/path-connected.md)
+subspace of $X$. Suppose $X\setminus U$ is discrete and each of
+its points has an open neighbourhood in $X$ homeomorphic to an
+open interval. Then the inclusion $U\to X$ induces injections
 on all homotopy groups, at every basepoint in $U$.
 
 ## Proof

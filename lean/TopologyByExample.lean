@@ -5397,6 +5397,7 @@ public import TopologyByExample.Theorems.ProjectiveLindelofQuotient
 public import TopologyByExample.Theorems.ProjectiveScattered
 public import TopologyByExample.Theorems.QDeltaProducts
 public import TopologyByExample.Theorems.RealBernstein
+public import TopologyByExample.Theorems.RealChartPunctures.Reflect
 public import TopologyByExample.Theorems.RealVectorTopologies
 public import TopologyByExample.Theorems.RegularDiagonal
 public import TopologyByExample.Theorems.RegularDiagonalCriteria
@@ -9149,6 +9150,7 @@ public import TopologyByExample.Theorems.PortProduct
 public import TopologyByExample.Theorems.HalfLineBridges.MotionsLaw
 public import TopologyByExample.Theorems.LineBridges.Arc
 public import TopologyByExample.Theorems.LineBridges.Avoid
+public import TopologyByExample.Theorems.LineBridges.Baire
 public import TopologyByExample.Theorems.LineBridges.Compact
 public import TopologyByExample.Theorems.LineBridges.CompactOpen
 public import TopologyByExample.Theorems.LineBridges.Extension
@@ -9157,6 +9159,7 @@ public import TopologyByExample.Theorems.LineBridges.Meta
 public import TopologyByExample.Theorems.LineBridges.Order
 public import TopologyByExample.Theorems.LineBridges.Paths
 public import TopologyByExample.Theorems.LineBridges.Ray
+public import TopologyByExample.Theorems.LineBridges.Symmetric
 public import TopologyByExample.Theorems.LineBridges.Tail
 public import TopologyByExample.Theorems.PrefixEscape
 public import TopologyByExample.Theorems.PrefixLayers.Clopen

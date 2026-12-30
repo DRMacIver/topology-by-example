@@ -8,9 +8,8 @@ lean: TopologyByExample.LineBridges.quasi_regular
 ---
 ## Statement
 
-If $X$ is [Baire](../properties/baire.md) and
-[each closed set is a $G_\delta$](../properties/gdelta-space.md),
-then $X$ is [quasi-regular](../properties/quasi-regular.md).
+If [each closed set in $X$ is a $G_\delta$](../properties/gdelta-space.md)
+and $X$ is [Baire](../properties/baire.md), then $X$ is [quasi-regular](../properties/quasi-regular.md).
 
 ## Proof
 

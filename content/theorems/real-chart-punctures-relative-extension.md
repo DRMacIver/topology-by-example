@@ -1,5 +1,5 @@
 ---
-name: 'Relative extension across a closed discrete family of points with real charts'
+name: 'Maps from compact Hausdorff spaces can avoid a closed discrete set of points with real charts'
 kind: general
 concerns:
   properties: [path-connected, locally-one-euclidean]
@@ -10,12 +10,12 @@ lean: TopologyByExample.LineBridges.Punctures.replace
 
 Let $U$ be an open [path connected](../properties/path-connected.md)
 subspace of $X$. Suppose $X\setminus U$ is discrete and each of
-its points has a neighbourhood homeomorphic to an open interval.
+its points has an open neighbourhood in $X$ homeomorphic to an
+open interval.
 
 Let $A$ be closed in a compact Hausdorff space $K$. Every
 continuous $f\colon K\to X$ with $f(A)\subseteq U$ agrees on
-$A$ with some continuous $g\colon K\to U$. In particular a
-map $A\to U$ extends to $K$ if it extends as a map into $X$.
+$A$ with some continuous $g\colon K\to U$.
 
 ## Proof
 
@@ -42,3 +42,6 @@ map $q$ of the coordinate interval into $U$. Use $q\circ e\circ f$
 on $\overline L$ and $f$ on $K\setminus L$. The two maps agree
 on $\partial L$ and paste to a continuous map with the required
 properties. $\blacksquare$
+
+In particular a continuous map $A\to U$ extends to a continuous
+map $K\to U$ if it extends to a continuous map $K\to X$.

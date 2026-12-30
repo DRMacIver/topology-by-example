@@ -1315,7 +1315,16 @@ the Hausdorff subspaces, and `Ray` completes an open ray with two limits to a pa
 `Colours` splits a closed discrete set meeting every open closure infinitely often,
 `ColourCover` and `Dimension` use it to rule out finite covering dimension, and
 `DenseCharts` and `Meta` apply it to a dense row of bridges and rule out countable
-metacompactness.
+metacompactness. Two modules there are general: `Baire` shows that Baire spaces
+with every closed set Gδ are quasi-regular, and `Symmetric` finds symmetric
+neighbourhood bases in symmetrizable Fréchet–Urysohn spaces that are locally
+Hausdorff or finite-dimensional.
+
+`Theorems/RealChartPunctures` deletes a closed discrete set of points with real
+charts, leaving a path connected subspace. `Detour` and `Adjust` move a map from
+a compact Hausdorff space off one point, `Replace` moves it off all of them
+relative to a closed set, and `Reflect` deduces injectivity on homotopy groups and semilocal
+simple connectivity of the subspace.
 
 `Spaces/LineBridges` gives two examples whose rows are translates of the
 rationals. `Jumps` and `Enumeration` enumerate the rationals with large downward
