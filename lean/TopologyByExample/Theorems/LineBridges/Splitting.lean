@@ -35,7 +35,7 @@ open scoped Monoid.Coprod
 variable [PathConnectedSpace Y]
 
 /-- The open cover with separate two-sided attachments. -/
-def two_sided : TwoSided D.Space (I × ℕ) := by
+def twoSided : TwoSided D.Space (I × ℕ) := by
   choose A hnew hold hs using D.pieces
   let side (i : I × ℕ) (b : Bool) := bif b then (A i).right else (A i).left
   have hsc (P : Patch D.Space) : IsSimplyConnected P.set := by
@@ -62,14 +62,14 @@ def two_sided : TwoSided D.Space (I × ℕ) := by
   exact ⟨he, (hs i x he).mpr h⟩
 
 theorem path_connected : PathConnectedSpace D.Space :=
-  pathConnectedSpace_iff_univ.mpr D.two_sided.connected
+  pathConnectedSpace_iff_univ.mpr D.twoSided.connected
 
 /-- The original fundamental group and a free group on the bridges. -/
 theorem splitting (x : D.Space) (y : Y) :
     Nonempty (FundamentalGroup D.Space x ≃* (FundamentalGroup Y y ∗ FreeGroup (I × ℕ))) := by
   have := D.path_connected
   let e := D.open_base.isEmbedding.toHomeomorph
-  obtain ⟨f⟩ := D.two_sided.product (e y)
+  obtain ⟨f⟩ := D.twoSided.product (e y)
   exact ⟨(FundamentalGroup.fundamentalGroupMulEquivOfPathConnected x (D.base y)).trans
     (f.trans ((Homeomorph.fundamentalGroupMulEquiv e y).symm.coprodCongr (MulEquiv.refl _)))⟩
 

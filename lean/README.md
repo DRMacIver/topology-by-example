@@ -1323,6 +1323,15 @@ with every closed set Gδ are quasi-regular, and `Symmetric` finds symmetric
 neighbourhood bases in symmetrizable Fréchet–Urysohn spaces that are locally
 Hausdorff or finite-dimensional.
 
+`TwoSided` describes an open cover by a path connected root and simply connected
+pieces, each meeting the root in two simply connected sides. `Primitive` and
+`Glue` extend groupoid representations over the pieces, `Change` and `Unique`
+prove uniqueness on loops, and `Routes` and `Product` deduce that each piece adds
+a free generator to the fundamental group. `Splitting` and `First` apply this to
+rows of bridges over any path connected Hausdorff space, in the fundamental group
+and first homology. `InfiniteRank` and `Consequences` derive the failure of finite
+generation and of vanishing Euler characteristic.
+
 `Theorems/RealChartPunctures` deletes a closed discrete set of points with real
 charts, leaving a path connected subspace. `Detour` and `Adjust` move a map from
 a compact Hausdorff space off one point, `Replace` moves it off all of them
@@ -1343,6 +1352,8 @@ bridges, and `EarringProfile` proves the local properties. `Hub`, `Arms`,
 Hausdorff subspaces, and `EarringArcs` deduces arc connectedness. `SmallLoops`
 shows that adding bridges to a path connected Hausdorff space is injective on
 homotopy groups, so the bridged earring is not semilocally simply connected.
+`EarringGroup` computes its fundamental group and first homology relative to
+those of the earring.
 
 ### Mapping tori with cofinite height
 

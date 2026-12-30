@@ -27,14 +27,17 @@ namespace TopologyByExample.LineBridges
 
 /-- A path connected root and a family of simply connected additions. -/
 structure TwoSided (X ι : Type) [TopologicalSpace X] where
+  /-- The path connected open set to which the other pieces are attached. -/
   root : Set X
   opened : IsOpen root
   paths : IsPathConnected root
+  /-- The simply connected open pieces. -/
   body : ι → Set X
   open_body : ∀ i, IsOpen (body i)
   simple_body : ∀ i, IsSimplyConnected (body i)
   cover : ∀ x, x ∈ root ∨ ∃ i, x ∈ body i
   meet : ∀ i j, i ≠ j → body i ∩ body j ⊆ root
+  /-- The two sides on which a piece meets the root. -/
   side : ι → Bool → Set X
   open_side : ∀ i b, IsOpen (side i b)
   simple_side : ∀ i b, IsSimplyConnected (side i b)
@@ -78,6 +81,7 @@ theorem one_side (i : ι) {x y : X} (p : Path x y)
   · exact ⟨false, hl⟩
   exact ⟨true, hr⟩
 
+/-- A chosen point on each side of each piece. -/
 def anchor (i : ι) (b : Bool) : X := (C.simple_side i b).nonempty.choose
 
 theorem anchor_side (i : ι) (b : Bool) : C.anchor i b ∈ C.side i b :=

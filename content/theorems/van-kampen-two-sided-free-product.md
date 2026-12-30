@@ -1,5 +1,5 @@
 ---
-name: 'Free products from two-sided attachments'
+name: 'Each two-sided attachment adds a free generator to the fundamental group'
 kind: general
 concerns:
   properties: [path-connected, simply-connected, abelian-fundamental-group, finitely-generated-fundamental-group]

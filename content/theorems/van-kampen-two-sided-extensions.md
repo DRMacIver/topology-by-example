@@ -1,5 +1,5 @@
 ---
-name: 'Extending path labels across two-sided attachments'
+name: 'Path labels extend across two-sided attachments with any values on the crossings'
 kind: general
 concerns:
   properties: [path-connected, simply-connected]

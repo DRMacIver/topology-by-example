@@ -32,6 +32,7 @@ namespace TwoSided
 /-- Paths from a point in the root, remaining inside it whenever possible. -/
 structure Routes {X ι : Type} [TopologicalSpace X] (C : TwoSided X ι) {r : X}
     (_hr : r ∈ C.root) where
+  /-- The chosen path to each point. -/
   path : ∀ x : X, Path r x
   fixed : path r = Path.refl r
   old : ∀ x ∈ C.root, range (path x) ⊆ C.root
@@ -61,6 +62,7 @@ variable {C hr} (R : C.Routes hr)
 def letter (i : ι) : FundamentalGroup X r :=
   FundamentalGroup.fromPath (.mk ((R.path _).trans ((C.crossing i).trans (R.path _).symm)))
 
+/-- The route to a point of the root, as a path in the root. -/
 def withinRoot (x : C.root) : Path (⟨r, hr⟩ : C.root) x :=
   liftPath (R.path x) (R.old _ x.property)
 

@@ -1,5 +1,5 @@
 ---
-name: 'A free factor from bridges over a path connected space'
+name: 'Each bridge over a path connected space adds a free generator to the fundamental group'
 kind: general
 concerns:
   properties: [path-connected, abelian-fundamental-group, finitely-generated-fundamental-group]
@@ -8,14 +8,14 @@ lean: TopologyByExample.LineBridges.Rows.splitting
 ---
 ## Statement
 
-For a [space with rows of bridges](line-bridges-constant.md)
-over a path connected space $Y$, the fundamental group of the
-enlarged space is
+Let $X$ be built by [rows of bridges](line-bridges-constant.md), indexed by
+$I\times\mathbb N$, over a [path connected](../properties/path-connected.md)
+Hausdorff space $Y$. At any basepoints $x\in X$ and $y\in Y$,
 $$
-\pi_1(Y)*F(I\times\mathbb N).
+\pi_1(X,x)\cong\pi_1(Y,y)*F(I\times\mathbb N),
 $$
-Thus each bridge contributes an independent free generator.
-There are no density or local simple connectivity requirements.
+where $F(I\times\mathbb N)$ is the free group on the set of bridges and $*$
+denotes free product.
 
 ## Proof
 
@@ -26,3 +26,5 @@ Distinct charts meet only in $Y$. These are exactly the
 [two-sided attachment hypotheses](van-kampen-two-sided-free-product.md).
 The enlarged space is path connected, so the isomorphism type
 is independent of the basepoint. $\blacksquare$
+
+Neither density of the rows nor local simple connectivity of $Y$ is needed.

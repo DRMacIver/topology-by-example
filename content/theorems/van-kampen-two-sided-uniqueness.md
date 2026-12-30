@@ -1,5 +1,5 @@
 ---
-name: 'Uniqueness of loop labels for two-sided attachments'
+name: 'Loop labels over two-sided attachments are determined by the root and the crossings'
 kind: general
 concerns:
   properties: [path-connected, simply-connected]
@@ -8,10 +8,11 @@ lean: TopologyByExample.LineBridges.TwoSided.unique
 ---
 ## Statement
 
-Under the [two-sided attachment hypotheses](van-kampen-two-sided-extensions.md),
-two group-valued representations on $X$ agreeing on all paths
-in $U$ and on the crossings $c_i$ agree on every loop based in
-$U$.
+Under the [two-sided attachment hypotheses](van-kampen-two-sided-extensions.md)
+on $U$ and the $V_i$, with the crossing paths $c_i$ chosen there, take two
+[group-valued representations of paths](van-kampen-groupoid.md) on $X$.
+If they agree on all paths in $U$ and on every $c_i$, they agree on every
+loop based in $U$.
 
 ## Proof
 

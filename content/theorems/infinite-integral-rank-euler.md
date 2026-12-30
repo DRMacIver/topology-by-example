@@ -1,5 +1,5 @@
 ---
-name: 'Infinite integral rank obstructs vanishing Euler characteristic'
+name: 'Finite rational Betti numbers bound independent families of integral homology classes'
 kind: general
 concerns:
   properties: [euler-characteristic-zero, finitely-generated-homology]
@@ -10,9 +10,6 @@ lean: TopologyByExample.LineBridges.finite_index
 
 If $n>0$ and $H_n(X;\mathbb Q)$ is finite-dimensional, every
 linearly independent family in $H_n(X;\mathbb Z)$ is finite.
-In particular an infinite independent family rules out
-[vanishing Euler characteristic](../properties/euler-characteristic-zero.md)
-in the sense requiring finite Betti numbers.
 
 ## Proof
 
@@ -25,3 +22,8 @@ cycle now bounds an integral chain. Independence of the original
 classes forces every coefficient of the multiplied relation to
 vanish, so the original rational relation was trivial. The claim
 follows by finite dimensionality. $\blacksquare$
+
+In particular a space with an infinite independent family of integral
+classes in some positive degree does not have
+[vanishing Euler characteristic](../properties/euler-characteristic-zero.md),
+which requires all rational Betti numbers to be finite.

@@ -1,5 +1,5 @@
 ---
-name: 'A free summand in first homology from bridges'
+name: 'Each bridge over a path connected space adds an infinite cyclic summand to first homology'
 kind: general
 concerns:
   properties: [path-connected, trivial-first-homology, finitely-generated-homology]
@@ -8,8 +8,9 @@ lean: TopologyByExample.LineBridges.Rows.first_homology
 ---
 ## Statement
 
-If $X$ is built by [rows of bridges](line-bridges-constant.md)
-over a path connected space $Y$, then
+Let $X$ be built by [rows of bridges](line-bridges-constant.md), indexed by
+$I\times\mathbb N$, over a [path connected](../properties/path-connected.md)
+Hausdorff space $Y$. Then
 $$
 H_1(X;\mathbb Z)\cong H_1(Y;\mathbb Z)\oplus
 \bigoplus_{I\times\mathbb N}\mathbb Z.
