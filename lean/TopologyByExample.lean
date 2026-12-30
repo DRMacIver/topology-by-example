@@ -6819,6 +6819,9 @@ public import TopologyByExample.Theorems.CountableActionsCofinite
 public import TopologyByExample.Theorems.CountableActionsEscape
 public import TopologyByExample.Spaces.RigidGapTorsion
 public import TopologyByExample.Spaces.RigidHigman
+public import TopologyByExample.Spaces.ConeSquare.Consequences
+public import TopologyByExample.Spaces.ConeSquare.Higman
+public import TopologyByExample.Spaces.ConeSquare.Orbits
 public import TopologyByExample.Spaces.RigidSixPointOrder
 public import TopologyByExample.Spaces.RigidSquareBouquet
 public import TopologyByExample.Spaces.RigidTreeAttachment

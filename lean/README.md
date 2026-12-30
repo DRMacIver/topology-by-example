@@ -4937,6 +4937,17 @@ vary separability and tightness while remaining contractible.
   contractible spaces are contractible). `Spaces/RigidCubeQuotient/Nonempty.lean`: the large rigid
   dyadic continuum is nonempty.
 
+## A nonhomogeneous square root of the Hilbert cube
+
+`Theorems/ConeSquare/OrderFactor` treats Hilbert cube factors constructed
+by attaching cylinders. `TaperSquare` shrinks the fibres over the axes of
+a square. `OrderSquare` combines this with the join of two finite order
+complexes to identify the square of a cone with the Hilbert cube.
+
+`Spaces/ConeSquare/Higman` applies the construction to the Higman order
+complex. `Consequences` identifies the higher powers and `Orbits` shows
+that the vertex and its complement are exactly the two homeomorphism orbits.
+
 ## Hilbert cube Z-sets
 
 `Theorems/UnknotExtension.lean` extends homeomorphisms between Z-sets
