@@ -9656,6 +9656,7 @@ public import TopologyByExample.Theorems.SpecializationContractions
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SplitHomeomorphisms
 public import TopologyByExample.Theorems.SpreadClosure.Base
+public import TopologyByExample.Theorems.SpreadClosure.Character
 public import TopologyByExample.Theorems.SpreadClosure.IsolatedActions
 public import TopologyByExample.Theorems.SpreadClosure.LocalWeight
 public import TopologyByExample.Theorems.SpreadClosure.Pullback

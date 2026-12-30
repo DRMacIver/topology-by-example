@@ -1260,7 +1260,15 @@ at each point, the case of constant rows in `Theorems/UltrafilterRows`.
 `Unbounded` excludes finite covering dimension by families of closed sets,
 `LocalWeight` bounds the weight of locally countable spaces, and
 `IsolatedActions` bounds the π-weight of R₀ spaces with countably many
-homeomorphisms and dense isolated points.
+homeomorphisms and dense isolated points. `Character` finds a finite open
+neighbourhood of any compact set of countable character in an anticompact space.
+
+`Spaces/SpreadClosure` refines `Base` by ultrafilters of lower rank. `Ranks`
+encodes requests, ranks and colours in the labels, `Assignment` defines the
+topology and proves scatteredness and local countability, and `Accumulation`
+proves countable compactness and closedness of the colour classes. `Rows` shows
+that these classes exclude normality and finite covering dimension, and
+`RankedValues` collects the remaining properties.
 
 ### Graphs with dense colours over P-spaces
 

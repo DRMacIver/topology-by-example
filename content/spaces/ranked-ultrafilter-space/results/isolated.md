@@ -1,12 +1,12 @@
 ---
-name: Continuum many isolated points
+name: 'There are $\mathfrak c$ isolated points'
 status: lean
 lean: TopologyByExample.SpreadClosure.Ranked.many_isolated
 order: 2
 ---
 ## Statement
 
-There are $\mathfrak c$ isolated points.
+There is a set of $\mathfrak c$ isolated points.
 
 ## Proof
 

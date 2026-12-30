@@ -9,4 +9,5 @@ request a witness of the same colour. Otherwise take any injective
 sequence in $A$ and request colour zero. In both cases the request
 is allowed. The witness has strictly greater rank than the terms,
 and every neighbourhood of the witness meets the sequence by the
-ultrafilter rule. It is therefore an accumulation point of $A$. $\blacksquare$
+ultrafilter rule. It is therefore an accumulation point of $A$. As the space is
+Hausdorff, this gives countable compactness. $\blacksquare$

@@ -68,6 +68,16 @@ theorem not_normal : ¬ NormalSpace Space := by
   exact disjoint_left.mp he (by_contra fun hn ↦ h (Or.inl ⟨hx,hn⟩))
     (by_contra fun hn ↦ h (Or.inr ⟨hx,hn⟩))
 
+/-- The colour classes are disjoint closed sets, their neighbourhoods contain all but
+finitely many uncoloured points, and the space is not normal. -/
+theorem closed_colours :
+    (∀ i, IsClosed (point '' row i)) ∧
+      (Pairwise fun i j ↦ Disjoint (point '' row i) (point '' row j)) ∧
+      (∀ i, ∀ U : Set Space, IsOpen U → point '' row i ⊆ U → (point '' clear \ U).Finite) ∧
+      ¬ NormalSpace Space :=
+  ⟨row_closed,fun _ _ h ↦ disjoint_image_of_injective point.injective (rows_disjoint h),
+    cofinite_trace,not_normal⟩
+
 end Ranked
 
 end TopologyByExample.SpreadClosure

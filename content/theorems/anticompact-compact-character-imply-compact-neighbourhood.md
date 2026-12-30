@@ -1,5 +1,5 @@
 ---
-name: Anticompact spaces with compact sets of countable character have compact neighbourhoods
+name: Anticompact spaces having a nonempty compact set of countable character are not nowhere locally compact
 kind: implication
 hypotheses: [anticompact, has-compact-set-of-countable-character]
 conclusion: ~nowhere-locally-compact
@@ -14,8 +14,10 @@ some point has a [compact neighbourhood](../properties/nowhere-locally-compact.m
 
 ## Proof
 
-Let $K$ be such a set. Take a decreasing countable outer base
-$U_n$ of open neighbourhoods of $K$. If each $U_n$ is infinite,
+Let $K$ be such a set. Take a decreasing sequence $(U_n)_{n\in\mathbb N}$ of
+open neighbourhoods of $K$ such that every open neighbourhood of $K$
+contains some $U_n$. It exists, since finite intersections of members
+of a countable family of this kind can be used. If each $U_n$ is infinite,
 choose $A_n\subseteq U_n$ with $|A_n|=n$. Then
 $$L=K\cup\bigcup_{n\in\mathbb N} A_n$$
 is compact. Indeed, finitely many members of any open cover of $L$
