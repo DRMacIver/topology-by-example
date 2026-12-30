@@ -96,6 +96,10 @@ requirement that every assignment be compatible with the recorded clauses.
 
 See [Bottom-up growth](growth.md) for the search through constructed faces,
 the two projections using radial layers, and the scope of the optimality checks.
+For a different use of the [21-coordinate construction](../deferred-proofs/core-cube.md),
+see [local generic points](local-attachments.md). The note gives the
+homeomorphism group of the two-site construction under a sharp recognition
+condition and bounds how many profiles arbitrary attachments can add.
 
 ## Reproduce the certificates
 

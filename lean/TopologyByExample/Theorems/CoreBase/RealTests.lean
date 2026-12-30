@@ -97,30 +97,50 @@ private theorem cozero_of_no_extra (hC : C = true) :
     simp [hC] at this
   exact ⟨y, hy, ht.imp_left (cozero_axis hu y).mp⟩
 
-private theorem no_extra_of_cozero (h : CozeroComplementedSpace (Space v P C Q)) :
-    C = true := by
+omit [AlexandrovDiscrete F] [ConnectedSpace F] in
+/-- The extra layer obstructs cozero complementation even in a larger space
+retracting to the grid with singleton fibres over that layer. A cozero set
+meeting the layer also meets its ordinary copy, hence some positive time. -/
+theorem no_extra_of_retract {X : Type*} [TopologicalSpace X]
+    {r : X → Space v P C Q} {s : Space v P C Q → X}
+    (hr : Continuous r) (hs : Continuous s) (hrs : LeftInverse r s)
+    (ht : ∀ x, (r x).tag → s (r x) = x) (h : CozeroComplementedSpace X) : C = true := by
   by_contra hc
   let U : Set (Space v P C Q) := {x | x.time ≠ 0}
   have hu : IsCozero U := by
     refine ⟨time, continuous_time, ?_⟩
     ext x
     simp [U]
-  obtain ⟨V, hv, hd, hs⟩ := h.out U hu
+  obtain ⟨W, hw, hd, hD⟩ := h.out _ (hu.preimage hr)
   let z : Space v P C Q := ⟨(0, v, True), zero_allowed, fun _ _ ↦ rfl,
     fun _ ↦ ⟨Bool.eq_false_iff.mpr hc, rfl⟩⟩
-  obtain ⟨x, hx, hxv⟩ := hs.inter_open_nonempty _ (isOpen_singleton_true.preimage continuous_tag)
-    ⟨z, rfl⟩
-  have ht := (x.extra ((show x.tag = True from hx).mpr trivial)).2
-  have h0 := (cozero_axis hv x).mpr (hxv.resolve_left (show x ∉ U from fun h' ↦ h' ht))
-  rw [ht] at h0
-  have hc0 : (0 : ℝ) ∈ closure (Ioo 0 3) := by
-    rw [closure_Ioo (by norm_num : (0 : ℝ) ≠ 3)]
-    exact ⟨le_rfl, by norm_num⟩
-  obtain ⟨t, htv, hpos, h3⟩ := mem_closure_iff.mp hc0 _
-    (hv.isOpen.preimage (line v P C Q).continuous) h0
-  have hat : Allowed P t := ⟨hpos.le, fun _ ↦ h3.le.trans (by norm_num)⟩
-  exact disjoint_left.mp hd (show line v P C Q t ∈ U from
-    fun he ↦ hpos.ne' ((line_time hat).symm.trans he)) htv
+  obtain ⟨a, ha, haw⟩ := hD.inter_open_nonempty _
+    ((isOpen_singleton_true.preimage continuous_tag).preimage hr)
+    ⟨s z, by rw [mem_preimage, hrs]; rfl⟩
+  let x := r a
+  have hx : x.tag := (show x.tag = True from ha).mpr trivial
+  let V := s ⁻¹' W
+  have hv : IsCozero V := hw.preimage hs
+  have hV : x ∈ V := by
+    rw [show V = s ⁻¹' W from rfl, mem_preimage, show s x = a from ht a hx]
+    exact haw.resolve_left (fun h' ↦ h' (x.extra hx).2)
+  let y := ordinary (v := v) (C := C) (Q := Q) x.time x.vertex x.allowed x.whisker
+  have hxy : x ⤳ y := spec.mpr ⟨rfl, specializes_rfl, False.elim⟩
+  have hy : y ∈ V := by
+    obtain ⟨f, hf, he⟩ := hv
+    by_contra hn
+    have hm : y ∈ Vᶜ := hn
+    rw [← he, mem_preimage, ← (hxy.map hf).eq] at hm
+    exact (show x ∈ Vᶜ by rw [← he]; exact hm) hV
+  obtain ⟨b, hb, ht', _⟩ := nearby hv.isOpen hy (dense_compl_singleton (0 : ℝ)) False.elim
+  exact disjoint_left.mp hd (show s b ∈ r ⁻¹' U by rw [mem_preimage, hrs]; exact ht') hb
+
+omit [AlexandrovDiscrete F] [ConnectedSpace F] in
+/-- Cozero complementation rules out the extra layer for any vertex space. -/
+theorem no_extra_of_cozero (h : CozeroComplementedSpace (Space v P C Q)) :
+    C = true :=
+  no_extra_of_retract (v := v) (P := P) (Q := Q) continuous_id continuous_id
+    (fun _ ↦ rfl) (fun _ _ ↦ rfl) h
 
 /-- Cozero complementation is equivalent to omitting the extra copy. -/
 theorem cozero : CozeroComplementedSpace (Space v P C Q) ↔ C = true :=

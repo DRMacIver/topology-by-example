@@ -28,13 +28,11 @@ namespace TopologyByExample.CoreBase
 
 open Space
 
-/-- The space required for the base exists for every choice of the four
-signs and every supplied countable path-connected T₀ Alexandrov space. -/
-theorem exists_data (F : Type) [TopologicalSpace F] [Countable F] [T0Space F]
-    [PathConnectedSpace F] [AlexandrovDiscrete F] (P C Q N : Bool) :
-    Nonempty (Data F P C Q N) := by
-  obtain ⟨f⟩ := (inferInstance : Nonempty F)
-  let v := (f, Grid.origin)
+/-- The marked base built on the time axis, with the given vertex retained on the final
+interval when the cut-point parameter is set. -/
+def Space.data {F : Type} [TopologicalSpace F] [Countable F] [T0Space F]
+    [PathConnectedSpace F] [AlexandrovDiscrete F] (v : F × Grid) (P C Q N : Bool) :
+    Data F P C Q N := by
   let p : marks v P C Q := ⟨axis v C Q 1 ⟨zero_le_one, fun _ ↦ by norm_num⟩,
     1, Rat.cast_one⟩
   let q : marks v P C Q := ⟨axis v C Q 2 ⟨by norm_num, fun _ ↦ by norm_num⟩,
@@ -43,7 +41,7 @@ theorem exists_data (F : Type) [TopologicalSpace F] [Countable F] [T0Space F]
     change (1 : ℝ) ≠ 2
     norm_num
   have hc : ConnectedSpace (Space v P C Q) := connected
-  exact ⟨{
+  exact {
     B := Space v P C Q
     connected := hc
     second := second
@@ -68,6 +66,14 @@ theorem exists_data (F : Type) [TopologicalSpace F] [Countable F] [T0Space F]
     Active := active v P C Q N
     active_all := active_all
     inactive := inactive
-    active_many := active_many }⟩
+    active_many := active_many }
+
+/-- The space required for the base exists for every choice of the four
+signs and every supplied countable path-connected T₀ Alexandrov space. -/
+theorem exists_data (F : Type) [TopologicalSpace F] [Countable F] [T0Space F]
+    [PathConnectedSpace F] [AlexandrovDiscrete F] (P C Q N : Bool) :
+    Nonempty (Data F P C Q N) := by
+  obtain ⟨f⟩ := (inferInstance : Nonempty F)
+  exact ⟨Space.data (f, Grid.origin) P C Q N⟩
 
 end TopologyByExample.CoreBase
