@@ -3,8 +3,10 @@
 The aim is to treat models of ZFC as we treat spaces. Choose topological
 statements that ZFC does not decide, regard each as a property a universe may
 have, and ask which combinations occur. This note chooses the properties from the ledger of open problems
-and says what is known about their combinations. The ten statements of the note on
-[topological extremes](topological-extremes.md), called the earlier note below, are all kept in some form.
+and says what is known about their combinations. We retain all the statements of the
+[original ten-question comparison](topological-extremes.md#ten-questions), called the earlier note below.
+[Where would a topologist want to live?](topological-extremes.md) combines those ten with the
+thirteen exact properties and classifies the maximal and minimal sets of affirmative answers.
 
 There are **27 properties**, in two groups.
 

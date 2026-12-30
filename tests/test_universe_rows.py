@@ -9,13 +9,14 @@ from dataclasses import replace
 from io import StringIO
 
 import pytest
+from pysat.card import CardEnc
 from pysat.solvers import Solver
 
 from topology_by_example import REPO_ROOT
 from topology_by_example import universes as tool
 from topology_by_example.lean_index import parse_lean_file
 from topology_by_example.universe_basis import basis
-from topology_by_example.universe_matrix import Matrix
+from topology_by_example.universe_matrix import Matrix, ModelEvidence
 from topology_by_example.universe_pairs import PairTable
 from topology_by_example.universes import Equation, Search, Tables, Universe, negate
 
@@ -585,6 +586,83 @@ def test_projected_basis(tables, capsys):
         assert tool.implication(negate(bad)) == row["implication"]
         with Solver(bootstrap_with=[sources[n] for n in row["rules"].split(" | ")]) as solver:
             assert not solver.solve(assumptions=list(map(u.number, bad)))
+
+
+@pytest.mark.integration
+def test_topological_extremes(tables):
+    """Check both tables in the essay against the full rules and individual joint witnesses."""
+    u = Universe("lean", tables)
+    evidence = ModelEvidence(u)
+    essay = (REPO_ROOT / "notes/forcing/topological-extremes.md").read_text().split("## Earlier comparisons")[0]
+    original = set("W D C E R Z T K O M".split())
+    names = [*u.exact, "T", "K"]
+    assert set(names) | {"W"} == set(u.exact) | original
+
+    def answers(facts):
+        # Index every required sign. A missing sign must never count as a failure.
+        return frozenset(n for n in names if facts[n]) | ({"W"} if not facts["D"] else set())
+
+    # Project away auxiliary principles, blocking a whole projection at a time.
+    allowed = set()
+    with Solver(bootstrap_with=u.cnf) as solver:
+        while solver.solve():
+            assignment = set(solver.get_model())
+            signs = {n: u.index[n] in assignment for n in names}
+            allowed.add(answers(signs))
+            solver.add_clause([-u.number(item) for item in signs.items()])
+
+    models = {
+        "Open colouring and Martin's axiom": "OCAZFC.exists_ctm_oca_ma_aleph1",
+        "Mathias and Cohen": "FarRelationRows.exists_mathias_cohen_joint (realised_mathias_cohen_noTree_power)",
+        "Mathias": "FarRelationRows.exists_mathias_joint_localization (realised_mathias_noTree_power)",
+        "Hechler": "FarRelationRows.exists_hechler_joint_hitting (realised_hechler_noTree_power)",
+        "Laver": "FarRelationRows.exists_laver_joint_hitting (realised_laver_noTree_power)",
+        "CH and Souslin's hypothesis": "NoNewReals.realised_continuumHypothesis_souslinHypothesis",
+        "Closed partition and large meagre uniformity": (
+            "UniverseProfile.realised_partition_uniformity_noTree_power_continuum "
+            "(realised_partition_uniformity_noTree_power)"
+        ),
+        "Uniformising tower and a Q-set": (
+            "UniverseProfile.exists_qSet_uniformisingTower_compact (realised_qSet_noPartition)"
+        ),
+        "Large splitting number and a Q-set": "UniverseProfile.realised_qSet_unsplit_continuum (realised_qSet_unsplit)",
+        "PFA from a supercompact cardinal": "exists_ctm_pfa_of_supercompact",
+    }
+    witnesses = {w.label.removeprefix("TopologyByExample.Forcing."): w for w in evidence.witnesses}
+    rows = re.findall(r"^\| ([^|]+) \| ([A-Za-z ]+) \| (\d+) \| (\d+) \| (\d+) \|$", essay, re.M)
+    assert len(rows) == 9
+    listed = []
+    for title, codes, ten, thirteen, sixteen in rows:
+        witness = witnesses[models[title]]
+        assert not witness.supercompact
+        row = answers(evidence.known[witness.label])
+        assert sorted(row) == sorted(codes.split())
+        scores = len(row & original), len(row & set(u.exact)), len(row)
+        assert scores == tuple(map(int, (ten, thirteen, sixteen)))
+        listed.append(row)
+    assert len(set(listed)) == 9
+    assert set(listed[:7]) == {a for a in allowed if not any(a < b for b in allowed)}
+    assert set(listed[7:]) == {a for a in allowed if not any(a > b for b in allowed)}
+
+    # The supplementary 27-law comparison reports unknowns explicitly.
+    rows = re.findall(r"^\| ([^|]+) \| (\d+) \| (\d+) \| ([A-Za-z ]+) \|$", essay, re.M)
+    assert len({title for title, *_ in rows}) == len(rows) == 4
+    for title, yes, no, unknown in rows:
+        witness = witnesses[models[title]]
+        assert witness.supercompact == ("supercompact" in title)
+        facts = evidence.known[witness.label]
+        assert set(u.properties) - facts.keys() == set(unknown.split())
+        assert sum(facts.get(n) is True for n in u.properties) == int(yes)
+        assert sum(facts.get(n) is False for n in u.properties) == int(no)
+
+    # These are bounds from the rules only. A SAT assignment need not have a model of ZFC.
+    lits = [u.index[n] for n in u.properties]
+    assert not u.allows((n, False) for n in u.properties)
+    assert u.allows((n, n == "D") for n in u.properties)
+    for bound in (19, 20):
+        clauses = CardEnc.atleast(lits, bound, top_id=len(u.names)).clauses
+        with Solver(bootstrap_with=u.cnf + clauses) as solver:
+            assert solver.solve() == (bound == 19)
 
 
 @pytest.mark.integration
