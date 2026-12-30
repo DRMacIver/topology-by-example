@@ -33,7 +33,7 @@ open Cardinal hiding univ
 variable {Y : Type} [Nonempty Y]
 
 /-- The tree and schedules for the chosen colour set. -/
-def reflecting_data (h : OrdinalCombinatorics.Diamond) (hc : #Y ≤ 𝔠) : Data Y := by
+def reflectingData (h : OrdinalCombinatorics.Diamond) (hc : #Y ≤ 𝔠) : Data Y := by
   let T := (exists_reflecting_tree h).choose
   have hm : #T.Node ≤ ℵ₁ := (mk_tree (SouslinDowker.ofBinary T)).le
   have hy := hc.trans_eq h.continuum_hypothesis
@@ -41,8 +41,8 @@ def reflecting_data (h : OrdinalCombinatorics.Diamond) (hc : #Y ≤ 𝔠) : Data
     (recurring hy).choose,(recurring hy).choose_spec⟩
 
 /-- The construction uses a tree reflecting pairs. -/
-theorem reflecting_data_spec (h : OrdinalCombinatorics.Diamond) (hc : #Y ≤ 𝔠) :
-    ReflectsPairs (reflecting_data h hc).tree :=
+theorem reflectingData_spec (h : OrdinalCombinatorics.Diamond) (hc : #Y ≤ 𝔠) :
+    ReflectsPairs (reflectingData h hc).tree :=
   (exists_reflecting_tree h).choose_spec
 
 end TopologyByExample.ProjectiveFree

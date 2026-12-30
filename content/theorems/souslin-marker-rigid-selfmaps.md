@@ -7,7 +7,7 @@ lean: TopologyByExample.ProjectiveFree.identity
 ---
 ## Statement
 
-Let $X$ be a [tree with marker coordinates](souslin-colours-realization.md)
+Let $X$ be a [tree with marker coordinates](souslin-marker-control-of-pairs.md)
 with second-countable colour space, where the underlying
 tree [reflects pairs](diamond-binary-tree-reflecting-pairs.md).
 Every continuous self-map of $X$ that is open, injective or

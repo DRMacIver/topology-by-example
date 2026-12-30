@@ -9,7 +9,9 @@ lean_proof: TopologyByExample.HalfLineBridges.Example.paths required_pos_diamond
 Since the [space of centres](../ostaszewski-space/index.md) is
 infinite and Hausdorff, the
 [injective path theorem](../../theorems/two-circle-injective-paths.md)
-applies. Some of these paths must fail to be embeddings, since the
-space [fails the semi-Hausdorff condition](semi-hausdorff.md)
-required for arc connectedness in a locally orderable space.
-$\blacksquare$
+applies. $\blacksquare$
+
+Some pairs of points are nevertheless joined by no embedded arc. The space
+is [locally 1-Euclidean](locally-one-euclidean.md) but
+[not semi-Hausdorff](semi-hausdorff.md), whereas
+[locally orderable arc connected spaces are semi-Hausdorff](../../theorems/arc-connected-locally-orderable-semi-hausdorff.md).

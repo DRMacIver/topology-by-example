@@ -62,6 +62,7 @@ The space is [quasi-H-closed](quasi-h-closed.md) but not
 [almost hereditarily Lindelöf](almost-hereditarily-lindelof.md).
 Although locally a line, it has
 [covering dimension two](results/dimension.md), and it is not
-[semi-Hausdorff](semi-hausdorff.md).
+[semi-Hausdorff](semi-hausdorff.md). Any two of its points are joined by an
+[injective path](injectively-path-connected.md), but not always by an embedded arc.
 Its [fundamental group](results/fundamental-group.md) is free of rank
 $\aleph_1$.

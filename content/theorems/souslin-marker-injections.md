@@ -7,7 +7,7 @@ lean: TopologyByExample.ProjectiveFree.fixes_nonisolated
 ---
 ## Statement
 
-Let $X$ be a [tree with marker coordinates](souslin-colours-realization.md)
+Let $X$ be a [tree with marker coordinates](souslin-marker-control-of-pairs.md)
 with second-countable colour space, where the underlying
 tree [reflects pairs](diamond-binary-tree-reflecting-pairs.md).
 Every continuous injection $f:S\to X$ defined on a subspace

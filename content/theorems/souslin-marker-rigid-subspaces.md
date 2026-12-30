@@ -1,5 +1,5 @@
 ---
-name: Rigidity of all crowded subspaces
+name: Every subspace without isolated points of a tree reflecting pairs is rigid
 kind: general
 concerns: {properties: [has-isolated-point, rigid]}
 status: lean
@@ -7,10 +7,11 @@ lean: TopologyByExample.ProjectiveFree.rigid_subspace
 ---
 ## Statement
 
-Let $X$ be a [tree with marker coordinates](souslin-colours-realization.md)
+Let $X$ be a [tree with marker coordinates](souslin-marker-control-of-pairs.md)
 with second-countable colour space, where the underlying
 tree [reflects pairs](diamond-binary-tree-reflecting-pairs.md).
-Every subspace $S$ of $X$ without isolated points is rigid.
+Every subspace $S$ of $X$ without isolated points is
+[rigid](../properties/rigid.md).
 
 ## Proof
 

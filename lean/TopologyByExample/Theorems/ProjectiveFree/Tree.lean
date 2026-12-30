@@ -14,7 +14,8 @@ import TopologyByExample.Theorems.ProjectiveFree.Diamond
 
 Jensen's diamond construction followed by projection to two
 letters gives a normal binary Souslin tree retaining pair
-reflection.
+reflection. The integer tree comes from Deklan Webster's theorem
+`exists_free`.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
