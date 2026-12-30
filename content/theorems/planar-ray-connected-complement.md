@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [connected, has-cut-point, contractible]}
 status: lean
 lean: TopologyByExample.ChartWGroup.ray_complement
+references:
+  - {source: hatcher-algebraic-topology, locator: "Proposition 2B.1(a)", note: "complements of embedded discs in spheres, which gives the case of a compact arc"}
 ---
 ## Statement
 

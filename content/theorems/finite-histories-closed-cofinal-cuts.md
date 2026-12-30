@@ -1,5 +1,5 @@
 ---
-name: A closed cofinal set of cuts closed under finite histories
+name: A closed cofinal set respecting bounds on finite sequences
 kind: general
 concerns: {properties: [linearly-orderable]}
 status: lean

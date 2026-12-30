@@ -24,8 +24,8 @@ The exterior of a large disk containing $K$ is connected, so if the
 complement were disconnected it would have a bounded component $D$.
 This component is open and its frontier lies in $K$. Choose $p\in D$.
 The direction $(z-p)/|z-p|$ on $K$ has a continuous real argument.
-Extend its restriction to $\partial D$ to a real function on the
-whole plane by Tietze’s theorem. Exponentiate this extension on
+Extend the restriction of this argument to $\partial D$ to a real
+function on the whole plane by Tietze’s theorem. Exponentiate this extension on
 $\overline D$ and use the direction map off $D$.
 
 These two rules agree on $\partial D$, giving a continuous map from

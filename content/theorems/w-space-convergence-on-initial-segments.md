@@ -30,12 +30,13 @@ $$
 
 Fix a winning neighbourhood strategy at $y$. For a finite sequence
 $s$ of elements of $M$, let $V(s)$ be the neighbourhood played
-after the corresponding sequence of $f$-values. Choose $a(s)$ such
+after the corresponding sequence of $f$-values, or $Y$ if that
+sequence is not a legal play. Choose $a(s)$ such
 that $\lambda(m)\ge a(s)$ implies $f(m)\in V(s)$. Apply the
-[finite history lemma](finite-histories-closed-cofinal-cuts.md)
+[lemma on finite sequences](finite-histories-closed-cofinal-cuts.md)
 to the ranks $\rho$ and the bounds $a(s)$.
 
-Fix a resulting cut $c$ and suppose the conclusion fails for $U$.
+Fix $c\in C$ and suppose the conclusion fails for $U$.
 Start from the empty history. At history $s$ with all $\rho$-ranks
 below $c$, we have $a(s)<c$. Thus we can choose $m$ with
 $\lambda(m)\ge a(s)$, $\rho(m)<c$ and $f(m)\notin U$. Playing

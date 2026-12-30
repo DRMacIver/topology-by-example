@@ -33,10 +33,10 @@ $\rho$-rank.
 For each $t\in E$ and open neighbourhood $V$ of $y$, the inverse
 image of $V$ under $f(-,-,t)$ contains a
 [final square](long-order-final-square.md). For fixed $V$ we may take
-one square working for all $t\in E$. Thus $f|_M$ converges to $y$
+one square working for all $t\in E$, since countable sets are bounded above. Thus $f|_M$ converges to $y$
 along $\lambda$. Apply [reflection of convergence](w-space-convergence-on-initial-segments.md).
 
-For a resulting cut $c$ and neighbourhood $U$, choose a closed
+For $c\in C$ and a neighbourhood $U$ of $y$, choose a closed
 neighbourhood $W\subseteq U$ by regularity. Reflection gives $b<c$
 so that all points of $M$ in the displayed open box map into $W$.
 They are dense there, so by continuity the whole box maps into $W$. $\blacksquare$
