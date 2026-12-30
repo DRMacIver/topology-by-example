@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4683
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-29"
 contributor: Deklan Webster
 github: deklanw
@@ -8,5 +9,9 @@ model: Claude Sonnet 5.6 / GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4683.proved
 points: 20
 notes: >-
-  A separating level component in the square yields a Cantor subset whose image lies in the
-  specified Cantor set. The stronger continuity condition on that subset is not asserted.
+  H. Rosen, R. G. Gibson and F. Roush, Extendable functions and almost continuous functions with
+  a perfect road, Real Anal. Exchange 17 (1991–92), 248–257, are credited with the stronger
+  statement that extendable functions have the strong Cantor intermediate value property. The
+  proof here is a separate argument. A separating level component in the square yields a Cantor
+  subset whose image lies in the specified Cantor set. Continuity of the restriction to that
+  subset is not proved here.

@@ -10,4 +10,6 @@ points: 60
 notes: >-
   A Rubin–Walsh compactum has no positive-dimensional weakly infinite-dimensional subspace. Its
   fourth power contains a one-dimensional continuum, so the corresponding condition on closed
-  subspaces fails to pass to products.
+  subspaces fails to pass to products. The answer also follows from M. Levin, A dimensional
+  property of Cartesian product, Fund. Math. 220 (2013), Theorem 1.1, applied to such a
+  compactum. The argument here is different.

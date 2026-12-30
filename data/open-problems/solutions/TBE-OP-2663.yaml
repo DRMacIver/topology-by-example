@@ -19,7 +19,7 @@ awards:
       note that MOBI₄ is the class of metrizable spaces if every normal Moore space is
       metrizable. This gives the positive direction relative to a large cardinal. That direction
       is not formalised here.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -30,8 +30,10 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
     points: 30
     notes: >-
-      Consistently yes, relative to a supercompact cardinal. Under finite control every normal Moore
-      space is metrizable. Each open continuous surjection with compact fibres from a metrizable
-      space gives a development of the range. Thus every member of MOBI₄ is metrizable by induction.
-      Metric paracompactness gives metacompactness. Together with the Model 7a counterexample this
-      supplies both sides, with a supercompact cardinal used on the positive side.
+      Consistently yes, relative to a supercompact cardinal. Under finite control every normal
+      Moore space is metrizable. Each open continuous surjection with compact fibres from a
+      metrizable space gives a development of the range. Thus every member of MOBI₄ is
+      metrizable by induction. Metric paracompactness gives metacompactness. Together with the
+      Model 7a counterexample this supplies both sides, with a supercompact cardinal used on the
+      positive side. That the normal Moore space conjecture collapses MOBI₄ to the metrizable
+      spaces was observed by H. R. Bennett and J. Chaber.

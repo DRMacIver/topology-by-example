@@ -28,5 +28,6 @@ awards:
     points: 30
     notes: >-
       Under CH the groups constructed for TBE-OP-1998 are sequentially compact and hence
-      pseudocompact. They realise every positive countable sequential order. The earlier
-      ideal model gives the opposite consistency direction.
+      pseudocompact. They realise every positive countable sequential order. The earlier ideal
+      model gives the opposite consistency direction. Shakhmatov and Shibakov (arXiv:1903.08041)
+      obtained such groups from ♦.

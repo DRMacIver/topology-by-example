@@ -19,7 +19,7 @@ awards:
       formula in a model of ZFC is not treated; it needs a failure of the singular cardinals
       hypothesis.
     points: 30
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -30,8 +30,10 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1532.consistent
     points: 30
     notes: >-
-      Relative to a supercompact cardinal there is a strong limit κ with a family of fewer
-      than κ^ℵ₀ binary functions on κ realising every countable pattern. This yields a dense
+      Relative to a supercompact cardinal there is a strong limit κ with a family of fewer than
+      κ^ℵ₀ binary functions on κ realising every countable pattern. This yields a dense
       pseudocompact subgroup of the compact Boolean cube smaller than the formula predicts.
-      Together with the earlier GCH proof this gives both consistency directions, with the
-      large cardinal hypothesis on the negative side.
+      Together with the earlier GCH proof this gives both consistency directions, with the large
+      cardinal hypothesis on the negative side. The consistency of such families is due to M.
+      Gitik and S. Shelah, On densities of box products, Topology Appl. 88 (1998)
+      (arXiv:math/9603206), from other large cardinal hypotheses. The forcing here is different.

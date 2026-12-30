@@ -8,8 +8,10 @@ agent: Claude Code / Codex
 model: Claude Sonnet 5.6 / GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11766.proved
 forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-points: 30
+points: 0
+points_waived: true
 notes: >-
-  Under Martin’s axiom at ℵ₁, the metrizability argument of Banakh, Fedorchuk, Nikiel and
-  Tuncali for Suslinian continua, formalized in TBE-OP-1648, gives hereditary separability
-  without using local connectedness. The opposite side remains open.
+  Under Martin's axiom at ℵ₁ every separable Suslinian continuum is hereditarily separable, by
+  the theorem formalised by David R. MacIver for TBE-OP-1648 after Banakh, Fedorchuk, Nikiel and
+  Tuncali. Local connectedness is not used. The points are waived since this is an immediate
+  corollary of that theorem. The opposite direction remains open here.

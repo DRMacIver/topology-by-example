@@ -27,7 +27,8 @@ awards:
     points: 90
     notes: >-
       Following Usuba, Monotonicity of the ultrafilter number function, use Cohen forcing over a
-      countable transitive model with a supercompact cardinal. A chain of coordinate sets of length
-      ω₁ contains all codes for traces on earlier stages. Completeness of the ground measure
-      concentrates each nice name on a single stage. The character inversion of TBE-OP-2141 gives
-      the required strict bound.
+      countable transitive model with a supercompact cardinal. A chain of coordinate sets of
+      length ω₁ contains all codes for traces on earlier stages. Completeness of the ground
+      measure concentrates each nice name on a single stage. The character inversion of
+      TBE-OP-2141 gives the required strict bound. The certificate is relative to a supercompact
+      cardinal. Usuba's argument needs only a measurable one.

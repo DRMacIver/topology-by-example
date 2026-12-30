@@ -11,4 +11,4 @@ notes: >-
   A countably complete free ultrafilter defines neighbourhoods at one extra point of a grid of
   convergent sequences. The resulting Hausdorff MCP space has a closed discrete set without a
   disjoint open expansion. It is not regular, so the proof leaves the regular-space question
-  unanswered.
+  unanswered. The regular case is TBE-OP-11785.

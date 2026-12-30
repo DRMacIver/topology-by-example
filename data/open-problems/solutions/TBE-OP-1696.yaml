@@ -29,8 +29,9 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1696.consistent
     points: 30
     notes: >-
-      Following Brendle's reflection argument, a ccc forcing with finite conditions produces a Q-set
-      indexed by ω₁. Almost disjointness tests separate every subset, yet no test on pairs of finite
-      prefixes eventually recognises the order of the indices. The Cantor tree on these branches is
-      a normal locally compact Moore space with a nonnormal square. This complements the positive
-      direction under diamond.
+      Following the reflection argument of J. Brendle (arXiv:1611.08152), who shows that a Q-set
+      may have a square that is not a Q-set, a ccc forcing with finite conditions produces a
+      Q-set indexed by ω₁. Almost disjointness tests separate every subset, yet no test on pairs
+      of finite prefixes eventually recognises the order of the indices. The Cantor tree on
+      these branches is a normal locally compact Moore space with a nonnormal square. This
+      complements the positive direction under diamond.

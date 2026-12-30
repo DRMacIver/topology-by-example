@@ -14,7 +14,7 @@ awards:
       inequality remains open.
     side: consistent
     forcing_declaration: TopologyByExample.OpenProblems.Solutions.RigidBaireMillerRows.chConsistent
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -27,4 +27,7 @@ awards:
     notes: >-
       When 𝔟 > ℵ₁ every centered family of size ℵ₁ has a linear refinement. The bounding number
       gives simultaneous bounds on the diagonal choices at countable limit stages. The certified
-      model has 𝔭 ≤ 𝔱 = ℵ₁ < 𝔟, so the linear refinement number exceeds 𝔭.
+      model has 𝔭 ≤ 𝔱 = ℵ₁ < 𝔟, so the linear refinement number exceeds 𝔭. The consistency of 𝔭
+      < 𝔭* is due to M. Machura, S. Shelah and B. Tsaban, The linear refinement number and
+      selection theory, Fund. Math. 234 (2016), 15–40, where 𝔭* is called 𝔩𝔯. Their Theorem 2.2
+      gives 𝔩𝔯 > ℵ₁ already when 𝔡 > ℵ₁.

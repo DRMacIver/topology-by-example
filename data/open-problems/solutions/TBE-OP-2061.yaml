@@ -8,5 +8,6 @@ model: GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2504.disproved2061
 points: 60
 notes: >-
-  A Rubin–Walsh compactum or its square contains no one-dimensional subspace but has one in its
-  square. This follows by constructing a one-dimensional continuum in the fourth power.
+  Let K be a Rubin–Walsh compactum. Either K or K² contains no one-dimensional subspace while
+  its square contains one. This follows by constructing a one-dimensional continuum in the
+  fourth power.

@@ -26,6 +26,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.TbeOp11259.proved
     points: 20
     notes: >-
-      A biconnected space with no dispersion point has a sharply transitive homeomorphism group
-      given by translations. This removes CH from the earlier result. Joint continuity of the group
-      operation is not asserted.
+      In ZFC we construct a biconnected T₁ space with no dispersion point whose homeomorphisms
+      are exactly the translations of a Boolean group. A transfinite recursion refines the
+      topology to exclude every other homeomorphism. This proves the catalogue statement without
+      the hypothesis cov(ℳ) = 𝔠 of the earlier award. Joint continuity of the group operation
+      and the stronger properties of the earlier example are not asserted.

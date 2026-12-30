@@ -9,4 +9,6 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2504.proved2891
 points: 60
 notes: >-
   The infinite-dimensional witness can be taken compact. Starting with a Rubin–Walsh compactum,
-  pass to its square if necessary. The fourth power contains a one-dimensional continuum.
+  pass to its square if necessary. The fourth power contains a one-dimensional continuum. The
+  answer also follows from M. Levin, A dimensional property of Cartesian product, Fund. Math.
+  220 (2013), Theorem 1.1, applied to such a compactum. The argument here is different.

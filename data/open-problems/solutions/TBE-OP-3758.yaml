@@ -38,7 +38,7 @@ awards:
     equivalent_to: TBE-OP-3430
     points: 30
     notes: >-
-      On a second countable Hausdorff space make the Borel sets of a countable sequence of covers
-      open by enlarging the basis. All opens remain Borel, and countable τ-subcovers allow the
-      open-cover equivalence to apply. The two heredity assertions are equivalent. Positive
-      consistency remains open.
+      On a second countable Hausdorff space make the Borel sets of a countable sequence of
+      covers open by enlarging the basis. All opens remain Borel, and countable τ-subcovers
+      allow the open-cover equivalence to apply. The two heredity assertions are equivalent.
+      TBE-OP-3430 has certified models on both sides, so this problem is independent too.

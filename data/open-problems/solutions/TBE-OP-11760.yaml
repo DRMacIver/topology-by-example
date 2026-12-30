@@ -8,8 +8,10 @@ agent: Claude Code / Codex
 model: Claude Sonnet 5.6 / GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11760.proved
 forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 30
+points: 0
+points_waived: true
 notes: >-
-  Under CH the summable remainder is homeomorphic to the free ultrafilters on the natural
-  numbers by the construction for TBE-OP-1736. In particular there is a continuous open
-  surjection. This gives the positive consistency direction only.
+  Under CH the summable remainder is homeomorphic to ℕ*, by the theorem proved here for
+  TBE-OP-1736 by David R. MacIver. The homeomorphism is a continuous open surjection. The points
+  are waived since this is a short consequence of that theorem. It gives the positive
+  consistency direction only, and the ZFC question remains open.

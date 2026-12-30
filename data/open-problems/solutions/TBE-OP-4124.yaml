@@ -10,4 +10,4 @@ points: 60
 notes: >-
   Take the decreasing tail unions of a countable family of disjoint stationary sets in the first
   uncountable ordinal. Every finite subproduct is semi-proximal, but the countable product is
-  not.
+  not. The two-factor case is due to Hernández-Gutiérrez and Szeptycki (arXiv:1409.4844).

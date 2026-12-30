@@ -9,5 +9,6 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp11751.proved
 notes: >-
   Pol’s compactum has an ordinal bound for the rank of essential families of closed pairs. A
   transfinite small inductive dimension bound on any Hausdorff compactification would imply
-  countable dimensionality of the compactum.
+  countable dimensionality of the compactum. The example is itself compact, so it is its own
+  only Hausdorff compactification. The noncompact case is not addressed.
 points: 60

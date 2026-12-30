@@ -20,7 +20,7 @@ awards:
       metrizability from the product measure extension axiom. The unpaid half is a model with a
       normal Moore space that is not submetrizable. The points are waived since this is a short
       corollary of Webster's theorem.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -31,9 +31,13 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0380Retry.consistent
     points: 180
     notes: >-
-      A countably closed ℵ₂-cc forcing over a CH ground gives a level matrix on ω₂ separating every
-      countable colouring. No sequence of cutoffs gives component partitions distinguishing all
-      vertices. Two closure points give compatible conditions deciding different labels and allow a
-      high edge contradicting that difference. In the associated normal Moore graph a coarser metric
-      would give such partitions by choosing least nearby vertices at each scale. This completes the
-      negative side of Reed's question.
+      A countably closed ℵ₂-cc forcing over a CH ground gives a level matrix on ω₂ separating
+      every countable colouring. No sequence of cutoffs gives component partitions
+      distinguishing all vertices. Two closure points give compatible conditions deciding
+      different labels and allow a high edge contradicting that difference. In the associated
+      normal Moore graph a coarser metric would give such partitions by choosing least nearby
+      vertices at each scale. This completes the negative side of Reed's question. The
+      consistency of a normal Moore space which is not submetrizable is due to D. Shakhmatov, F.
+      D. Tall and S. Watson (A normal Moore space which is not submetrizable, preprint), as
+      reported in G. Gruenhage, Metrizable spaces and generalizations, §7. The construction here
+      is a separate one.

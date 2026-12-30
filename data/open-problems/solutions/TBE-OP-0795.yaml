@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0795
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-30"
 contributor: Deklan Webster
@@ -10,5 +10,8 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1351.proved0795
 forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
 points: 90
 notes: >-
-  In the incidence model of TBE-OP-4911 apply the power-homogeneous result of TBE-OP-1026 to the
-  one-coordinate power.
+  The consistency of this statement is due to R. de la Vega, Countable tightness, elementary
+  submodels and homogeneity (arXiv:math/0501076), confirming a conjecture of Juhász, Nyikos and
+  Szentmiklóssy. Here it follows in the incidence model of TBE-OP-4911, by applying the
+  power-homogeneous result of TBE-OP-1026 to the one-coordinate power. The ZFC question remains
+  open.

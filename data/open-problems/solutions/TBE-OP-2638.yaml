@@ -1,5 +1,5 @@
 problem_id: TBE-OP-2638
-resolution: consistent
+resolution: literature_resolution
 side: consistent_not
 date: "2026-12-29"
 contributor: Deklan Webster
@@ -12,4 +12,5 @@ points: 30
 notes: >-
   A binary Souslin tree yields an uncountable subspace of a compact Suslin interval. Its
   intersection with each countable set’s closure is countable, which gives hereditary functional
-  countability. This is the negative consistency direction only.
+  countability. This is the negative consistency direction only. That Suslin lines give such
+  examples is recorded in the source.

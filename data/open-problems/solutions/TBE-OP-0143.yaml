@@ -14,7 +14,7 @@ awards:
       Consistent positive resolution under MA(ℵ₁) (half award): by Booth's lemma
       (aleph_one_lt_pseudoIntersectionNumber_of_maAlephOne), MA(ℵ₁) yields ℵ₁ < 𝔭. Paired with
       Forcing.martinAxiomAleph1IndependentOfZFC.
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent_not
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -25,7 +25,11 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0143.consistent
     points: 90
     notes: >-
-      In the certified model of weak separation and 𝔰 = ℵ₁, the balls in a sequence of finite covers
-      give almost disjoint index sets for distinct reals. Weak separation selects a subfamily whose
-      limsup cuts out any prescribed subset of ℵ₁ reals. Thus every such set is a Q-set while 𝔭 ≤ 𝔰
-      = ℵ₁.
+      In the certified model of weak separation and 𝔰 = ℵ₁, the balls in a sequence of finite
+      covers give almost disjoint index sets for distinct reals. Weak separation selects a
+      subfamily whose limsup cuts out any prescribed subset of ℵ₁ reals. Thus every such set is
+      a Q-set while 𝔭 ≤ 𝔰 = ℵ₁. The consistency is known: A. Dow, On compact separable radial
+      spaces, Canad. Math. Bull. 40 (1997), 422–432, has a model of weak separation with 𝔭 = ℵ₁,
+      and J. Brendle, Dow's principle and Q-sets, Canad. Math. Bull. 42 (1999), 13–24, relates
+      the principle to Q-sets. The model used here is the one in Forcing.LongMixedTower,
+      formalised under the direction of David R. MacIver.

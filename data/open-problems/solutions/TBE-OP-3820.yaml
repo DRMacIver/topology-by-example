@@ -1,5 +1,5 @@
 problem_id: TBE-OP-3820
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-30"
 contributor: Deklan Webster
@@ -14,4 +14,5 @@ notes: >-
   space is metrizable. Each open continuous surjection with compact fibres from a metrizable
   space gives a development of the range. Thus every member of MOBI₄ is metrizable by induction.
   Countable products of metrizable spaces are metrizable, so an identity map presents each such
-  product in generation one.
+  product in generation one. That the normal Moore space conjecture collapses MOBI₄ to the
+  metrizable spaces was observed by H. R. Bennett and J. Chaber.

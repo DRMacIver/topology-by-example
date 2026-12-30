@@ -28,5 +28,6 @@ awards:
     points: 10
     notes: >-
       The Silver model of Chodounský and Guzmán has no P-points, so the identity witnesses Rudin
-      homogeneity for all sets of P-points. This complements the negative result under CH but leaves
-      the nonvacuous case open here.
+      homogeneity for all sets of P-points. Together with the negative result under CH this
+      settles the statement as printed, but both directions use degenerate cases. The question
+      for κ at most the number of P-points, when P-points exist, is not answered.

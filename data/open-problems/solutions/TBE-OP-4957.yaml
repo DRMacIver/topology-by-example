@@ -32,7 +32,8 @@ awards:
     lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4957.proved
     points: 30
     notes: >-
-      The Boolean group of Hart and van Mill (1985, Example 3.3) gives a normal separable Hausdorff
-      group of countable extent which is not Lindelöf. Extension of real-valued functions and
-      factorization on the ambient Lindelöf group give ℝ-factorizability in ZFC, removing CH from
-      the earlier result.
+      The free Boolean group of K. P. Hart and J. van Mill (A separable normal topological group
+      which is not Lindelöf, Topology Appl. 20 (1985), 279–287, Example 3.3) gives a normal
+      separable Hausdorff group of countable extent which is not Lindelöf. Extension of
+      real-valued functions and factorization on the ambient Lindelöf group give
+      ℝ-factorizability in ZFC, removing CH from the earlier result.

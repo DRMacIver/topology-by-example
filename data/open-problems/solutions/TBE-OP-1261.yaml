@@ -25,7 +25,8 @@ awards:
     points: 60
     notes: >-
       In the length ω₂ Silver iteration over CH, reflection to a Silver stage gives local
-      representations by relations with finite rows. Restriction to an infinite partial injection
-      gives somewhere triviality for every autohomeomorphism. Bounded localisation supplies a
-      nontrivial one in the same model. This gives the negative consistency direction of Shelah and
-      Steprāns, Somewhere trivial automorphisms, in a different model.
+      representations by relations with finite rows. Restriction to an infinite partial
+      injection gives somewhere triviality for every autohomeomorphism. Bounded localisation
+      supplies a nontrivial one in the same model. This gives the negative consistency direction
+      of Shelah and Steprāns, Somewhere trivial automorphisms, in a different model. The forcing
+      analysis and the nontrivial automorphism use theorems formalised by David R. MacIver.

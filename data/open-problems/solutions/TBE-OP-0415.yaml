@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0415
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-30"
 contributor: Deklan Webster
@@ -11,4 +11,9 @@ forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
 points: 90
 notes: >-
   In the incidence model of TBE-OP-4911 the homogeneous compactum is first countable by
-  TBE-OP-0795. Gryzlov’s theorem bounds its size by the continuum.
+  TBE-OP-0795. Gryzlov’s theorem bounds its size by the continuum. The consistency is known: I.
+  Juhász, P. Nyikos and Z. Szentmiklóssy, Cardinal restrictions on some homogeneous compacta,
+  Proc. Amer. Math. Soc. 133 (2005), 2741–2750, obtain the bound after adding Cohen reals, and
+  R. de la Vega, Countable tightness, elementary submodels and homogeneity (arXiv:math/0501076),
+  obtains first countability. The model here is different. Whether the bound holds in ZFC is not
+  settled by this proof.

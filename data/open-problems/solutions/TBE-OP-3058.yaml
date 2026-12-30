@@ -16,3 +16,5 @@ notes: >-
   For the perfect map take at each radius the open sets of points whose entire fibre lies within
   that radius of a fixed fibre. Compactness and closedness give a development of the normal T₁
   image. Finite control makes this image metrizable too, so it belongs to the first generation.
+  That the normal Moore space conjecture collapses MOBI₄ to the metrizable spaces was observed
+  by H. R. Bennett and J. Chaber.

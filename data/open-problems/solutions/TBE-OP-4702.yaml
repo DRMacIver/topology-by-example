@@ -12,5 +12,6 @@ points: 20
 notes: >-
   Gluing the two compact polyhedra at vertices converts an extension preorder comparison into an
   extension equivalence. The wedge retracts onto each factor, so equality of ranks for
-  equivalent polyhedra gives the preorder inequality. The converse follows by symmetry. The
-  truth value remains open.
+  equivalent polyhedra gives the preorder inequality. The converse follows by symmetry.
+  TBE-OP-4605 has since been refuted, so the answer here is also negative: extension equivalent
+  compact polyhedra can give different transfinite dimensions on a compact metrizable space.

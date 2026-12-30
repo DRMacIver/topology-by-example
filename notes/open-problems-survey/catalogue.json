@@ -7308,7 +7308,7 @@
       "source_id": "miller-1995-descriptive-set-theory-forcing",
       "locator": "Ch. 5 (Martin's Axiom), Question 5.2, p. 17",
       "axioms_or_forcing_note": "Classic ZFC implication problem from Miller's monograph; converse (p > ℵ₁ → every size-ℵ₁ set of reals is a Q-set) is a well-known theorem.",
-      "status_notes": "Long-standing open problem; p > ℵ₁ implies every set of reals of size ℵ₁ is a Q-set, while whether the converse holds in ZFC remains open.",
+      "status_notes": "Independent of ZFC. Under MA(ℵ₁) both statements hold. In a model of weak separation with 𝔭 = ℵ₁ every set of reals of size ℵ₁ is a Q-set. Both consistency directions are formalised.",
       "rank": 143,
       "id": "TBE-OP-0143"
     },
@@ -14118,7 +14118,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 9, Problem 2.1, p. 166; Ch. 4, Problem 16, p. 44",
       "axioms_or_forcing_note": "ZFC (true for normal Moore spaces of cardinality <= c by Reed-Zenor/Tall under various hypotheses; general ZFC status open)",
-      "status_notes": "Half solved. Relative to a supercompact cardinal, every normal Moore space is metrizable, hence submetrizable. The remaining half is a model with a normal Moore space that is not submetrizable. Such a space must have size greater than 𝔠, by Reed and Zenor (1976).",
+      "status_notes": "Both directions are certified. Relative to a supercompact cardinal every normal Moore space is metrizable, hence submetrizable. A forcing extension of a model of CH has a normal Moore space that is not submetrizable. Such a space must have size greater than 𝔠, by Reed and Zenor (1976).",
       "rank": 380,
       "id": "TBE-OP-0380"
     },
@@ -15116,7 +15116,7 @@
       "source_id": "carlson-2020-homogeneous-cardinality-survey",
       "locator": "Question 8.5",
       "axioms_or_forcing_note": "ZFC cardinal inequality; 2^{c(X)} and 2^{wt(X)} bounds are known.",
-      "status_notes": "Prominent open problem highlighted in Carlson (2020).",
+      "status_notes": "Highlighted in Carlson (2020). The bound is consistent, by Juhász, Nyikos and Szentmiklóssy (Proc. Amer. Math. Soc. 133 (2005), 2741–2750) and R. de la Vega (arXiv:math/0501076), and this direction is formalised. The ZFC question remains open.",
       "rank": 415,
       "id": "TBE-OP-0415"
     },
@@ -18453,7 +18453,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 28 (Tall), Problem 7', p. 245",
       "axioms_or_forcing_note": "Consistency / ZFC question (combinatorial equivalent of preservation of Lindelofness under countably closed forcing; implies Arhangel'skii's G_delta-point cardinality bound via Levy collapse of a supercompact)",
-      "status_notes": "Dow (Comment. Math. Univ. Carolin. 56 (2015), 223–230) constructs a counterexample from ♦*, so the negative answer is consistent; this is not yet formalised here. Whether the positive answer is consistent was not found in the literature. TBE-OP-0974 is equivalent to this problem.",
+      "status_notes": "Dow (Comment. Math. Univ. Carolin. 56 (2015), 223–230) constructs a counterexample from ♦*, so the negative answer is consistent; this direction is formalised here. Whether the positive answer is consistent was not found in the literature. TBE-OP-0974 is equivalent to this problem.",
       "rank": 533,
       "id": "TBE-OP-0533"
     },
@@ -19134,7 +19134,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 4, Problem 20, p. 45",
       "axioms_or_forcing_note": "ZFC (consistent examples exist under diamond or a Souslin tree; ZFC existence is open)",
-      "status_notes": "Open in ZFC as of 2026. Ostaszewski's space (under diamond) and Rudin's Souslin-tree manifold provide consistent examples, while whether ZFC produces a perfectly normal locally compact non-paracompact space remains open. Literature check 2026-12-09: reported independent of ZFC by P. Larson and F. D. Tall, Locally compact perfectly normal spaces may all be paracompact, Fund. Math. 210 (2010) 285-300 (supercompact + Todorcevic's then-unpublished results; answers Watson's question); full text audited; not yet formalised here.",
+      "status_notes": "Independent of ZFC. Ostaszewski's space gives an example under diamond. Larson and Tall (Fund. Math. 210 (2010), 285–300) obtained the negative direction from a supercompact cardinal. It is formalised here without large cardinals.",
       "rank": 557,
       "id": "TBE-OP-0557"
     },
@@ -19383,7 +19383,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 3.7(2), p. 11",
       "axioms_or_forcing_note": "Consistency problem; specifically asked under the Proper Forcing Axiom (PFA), whereas CH gives counterexamples.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. The source asks the question under PFA. The recorded solution refutes the statement under CH, which was known, and does not settle the question asked.",
+      "status_notes": "The statement fails under CH and holds under OCA, hence under PFA, which is the case the source asks about. Surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. The source asks the question under PFA. Both consistency directions are formalised.",
       "rank": 566,
       "id": "TBE-OP-0566"
     },
@@ -19411,7 +19411,7 @@
       "source_id": "qagt-v40n2-p67-banakh",
       "locator": "Problem 3.7(1), p. 11",
       "axioms_or_forcing_note": "Consistency problem; specifically asked under the Proper Forcing Axiom (PFA), whereas CH gives counterexamples.",
-      "status_notes": "Open as of 2026; surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. The source asks the question under PFA. The recorded solution refutes the statement under CH, which was known, and does not settle the question asked.",
+      "status_notes": "The statement fails under CH and holds under OCA, hence under PFA, which is the case the source asks about. Surveyed in QAGT 40(2) (2022). Lean definition IsCoarseStructureOn corrected on 2026-12-09: added connectedness (∀ x y, {(x, y)} ∈ ℰ) so disconnected coarse structures on ℕ do not trivially refute the statement. The source asks the question under PFA. Both consistency directions are formalised.",
       "rank": 567,
       "id": "TBE-OP-0567"
     },
@@ -24847,7 +24847,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3, Question A3, p. 23; Ch. 4, Problem 12, p. 43",
       "axioms_or_forcing_note": "ZFC (Heath/Fleissner; known under CH via Fleissner's George, open in general)",
-      "status_notes": "Open in ZFC as of 2026. Consistency of all metacompact normal Moore spaces being metrizable requires no large cardinals (holds in Cohen models), whereas full NMSC requires large cardinals (Fleissner); the direct ZFC implication remains open.",
+      "status_notes": "Consistency of all metacompact normal Moore spaces being metrizable requires no large cardinals (holds in Cohen models), whereas full NMSC requires large cardinals (Fleissner); the implication is proved here in ZFC.",
       "rank": 758,
       "id": "TBE-OP-0758"
     },
@@ -25071,7 +25071,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Conjecture 7, p. 83",
       "axioms_or_forcing_note": "ZFC conjecture; proved for |S| < aleph_omega and consistently for all sets (Koszmider).",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 7, p. 83).",
+      "status_notes": "Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Conjecture 7, p. 83). The conjecture is consistent, and this direction is formalised relative to a supercompact cardinal. The ZFC question remains open.",
       "rank": 766,
       "id": "TBE-OP-0766"
     },
@@ -25887,7 +25887,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 10.4 (homogeneous case), p. 40",
       "axioms_or_forcing_note": "ZFC question; Ridderbos proved the cardinality bound |X| <= 2^{c(X)}.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Consistently true, by R. de la Vega (arXiv:math/0501076), and this direction is formalised. The ZFC question remains open.",
       "rank": 795,
       "id": "TBE-OP-0795"
     },
@@ -32185,7 +32185,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems K6, p. 39",
       "axioms_or_forcing_note": "Conditional ZFC implication from explicit set-theoretic hypotheses (e.g. CH, MA + not-CH, or p > aleph_1).",
-      "status_notes": "CH makes the premise false. A countermodel requires MA and the failure of CH together with a nonmetrizable compact, perfectly normal, locally connected Hausdorff space. Open in Pearl (2003), Contributed Problems K6, p. 39; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent no) by K. Kunen, 'Locally Connected HL Compacta', arXiv:0808.2795 (2008), Theorem 1.1 (with Lemma 2.3 and Theorem 2.5); question attributed by Nyikos (1982) to M. E. Rudin, as stated in Kunen's introduction; full text audited; not yet formalised here.",
+      "status_notes": "CH makes the premise false. The negative consistency direction is formalised here, by a model of MA and the failure of CH with a nonmetrizable compact, perfectly normal, locally connected Hausdorff space. Open in Pearl (2003), Contributed Problems K6, p. 39; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent no) by K. Kunen, 'Locally Connected HL Compacta', arXiv:0808.2795 (2008), Theorem 1.1 (with Lemma 2.3 and Theorem 2.5); question attributed by Nyikos (1982) to M. E. Rudin, as stated in Kunen's introduction; full text audited; formalised here.",
       "rank": 1018,
       "id": "TBE-OP-1018"
     },
@@ -32415,7 +32415,7 @@
       "source_id": "hart-van-mill-simon-2014-recent-progress-iii",
       "locator": "Ch. 1 (Arhangel'skii-van Mill), Problem 10.4, p. 40",
       "axioms_or_forcing_note": "ZFC question; Bell and Arhangel'skii-van Mill proved it for monotonically normal compacta.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "Consistently true, and this direction is formalised. The ZFC question remains open.",
       "rank": 1026,
       "id": "TBE-OP-1026"
     },
@@ -38523,7 +38523,7 @@
       "source_id": "husek-van-mill-2002-recent-progress-ii",
       "locator": "Ch. 18 (Solecki), Question 4.8, p. 508",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open in ZFC; Solecki (2002) proved E_C is Borel bireducible with either E_0 or E_1 globally, while the generic classification remains open here. It implies a positive answer to Kuratowski's 1932 question (TBE-OP-0512), which is now answered negatively, so a negative answer is expected. That deduction has not been formalised.",
+      "status_notes": "Open in ZFC; Solecki (2002) proved E_C is Borel bireducible with either E_0 or E_1 globally, while the generic classification was asked separately. It implies a positive answer to Kuratowski's 1932 question (TBE-OP-0512), which is answered negatively. The dichotomy is refuted here in ZFC.",
       "rank": 1243,
       "id": "TBE-OP-1243",
       "difficulty": "D4",
@@ -40537,7 +40537,7 @@
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 5, p. 209",
       "axioms_or_forcing_note": "Open in ZFC; true under CH or MA (using Luzin/Sierpinski or measure-zero sets of size c), while ZFC proof remains open.",
-      "status_notes": "The literature settles both sides: true under CH, and consistently false by Larson, Neeman and Shelah (Fund. Math. 208 (2010)). The negative side is not formalised here.",
+      "status_notes": "The literature settles both sides: true under CH, and consistently false by Larson, Neeman and Shelah (Fund. Math. 208 (2010)). Both sides are formalised here.",
       "rank": 1313,
       "id": "TBE-OP-1313"
     },
@@ -46748,7 +46748,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 21, Question 2B.3 (?503), p. 328",
       "axioms_or_forcing_note": "GCH gives the formula. Its failure is consistent relative to a supercompact cardinal.",
-      "status_notes": "In the negative model a strong limit cardinal κ admits fewer than κ^ℵ₀ binary functions realising all countable patterns. A dense pseudocompact subgroup of the compact Boolean cube then witnesses failure of the formula.",
+      "status_notes": "In the negative model a strong limit cardinal κ admits fewer than κ^ℵ₀ binary functions realising all countable patterns. A dense pseudocompact subgroup of the compact Boolean cube then witnesses failure of the formula. The failure is due to Gitik and Shelah, On densities of box products, Topology Appl. 88 (1998) (arXiv:math/9603206), from other large cardinal hypotheses.",
       "rank": 1532,
       "id": "TBE-OP-1532"
     },
@@ -47545,8 +47545,8 @@
       ],
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 15, p. 11",
-      "axioms_or_forcing_note": "CH gives a counterexample to the dichotomy. Consistency of the dichotomy is open.",
-      "status_notes": "Under CH a countable Fréchet Boolean group is strongly groomed, fails first countability and is not k_ω. The requested consistency of the dichotomy remains open. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, treat definable groups under large cardinals.",
+      "axioms_or_forcing_note": "A ZFC counterexample refutes the dichotomy.",
+      "status_notes": "Refuted in ZFC by the countable Boolean group of TBE-OP-1564, which is strongly groomed but neither first countable nor k_ω. Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology (2026), Theorem 14, treat definable groups under large cardinals.",
       "rank": 1560,
       "id": "TBE-OP-1560"
     },
@@ -50012,7 +50012,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65 (Karasev-Tuncali-Valov), Problem 5.5, p. 706",
       "axioms_or_forcing_note": "ZFC (under the Souslin Hypothesis all Suslinian continua are metrizable, hence hereditarily separable).",
-      "status_notes": "Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable and hence hereditarily separable. If there is a Souslin line the statement fails, by Example 3 of Daniel, Nikiel, Treybig, Tuncali and Tymchatyn, On Suslinian continua, Canad. Math. Bull. 48 (2005), 195–202; this direction is not yet formalised here. Problem 3 of that paper asks the question for locally connected continua, which is TBE-OP-11766.",
+      "status_notes": "Under Martin’s axiom at ℵ₁ every Suslinian continuum is metrizable and hence hereditarily separable. If there is a Souslin line the statement fails, by Example 3 of Daniel, Nikiel, Treybig, Tuncali and Tymchatyn, On Suslinian continua, Canad. Math. Bull. 48 (2005), 195–202; both directions are formalised here. Problem 3 of that paper asks the question for locally connected continua, which is TBE-OP-11766.",
       "rank": 1648,
       "id": "TBE-OP-1648"
     },
@@ -51289,8 +51289,8 @@
       ],
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 2, p. 103",
-      "axioms_or_forcing_note": "Exists under CH; Velickovic showed a nontrivial (somewhere trivial) autohomeomorphism is consistent with MA + not-CH. Totally nontrivial under MA + not-CH remains open.",
-      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with MA, the failure of CH and a totally nontrivial autohomeomorphism of ℕ*. Still open in Hart-van Mill (2025), Problem 3. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by S. Shelah and J. Steprāns, 'Martin's Axiom is consistent with the existence of nowhere trivial automorphisms', Proc. Amer. Math. Soc. 130 (2002), no. 7, 2097-2106, DOI 10.1090/S0002-9939-01-06280-3, arXiv:math/0011166; full text audited; not yet formalised here.",
+      "axioms_or_forcing_note": "Exists under CH; Velickovic showed a nontrivial (somewhere trivial) autohomeomorphism is consistent with MA + not-CH. A totally nontrivial one is also consistent with MA + not-CH (Shelah and Steprāns).",
+      "status_notes": "CH contradicts a cardinal requirement. The positive direction requires one model with MA, the failure of CH and a totally nontrivial autohomeomorphism of ℕ*. Listed as Problem 3 in Hart and van Mill (2025). Literature check 2026-12-09: reported independent of ZFC (consistent yes) by S. Shelah and J. Steprāns, 'Martin's Axiom is consistent with the existence of nowhere trivial automorphisms', Proc. Amer. Math. Soc. 130 (2002), no. 7, 2097-2106, DOI 10.1090/S0002-9939-01-06280-3, arXiv:math/0011166; full text audited; both consistency directions are formalised here.",
       "rank": 1693,
       "id": "TBE-OP-1693"
     },
@@ -63257,7 +63257,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 3 (Tall), Question A6, p. 24 & p. 29",
       "axioms_or_forcing_note": "Consistent relative to a supercompact cardinal, through the normal Moore space conjecture. Tall obtained the case of size at most ℵ₂ from a huge cardinal by a reflection argument.",
-      "status_notes": "Half solved. Separation of discrete families indexed by ℵ₁ implies normality, so the statement holds wherever every normal Moore space is metrizable, which is consistent relative to a supercompact cardinal. The remaining half is a model with a nonmetrizable Moore space in which all such families are separated. Tall presents the question as a reflection problem and may intend a further restriction on the model, which the printed question does not state. Formalization corrected on 2026-12-11 (issue #46). The collectionwise-normality condition concerns discrete families of size exactly ℵ₁.",
+      "status_notes": "Both consistency directions are formalised. Separation of discrete families indexed by ℵ₁ implies normality, so the statement holds wherever every normal Moore space is metrizable, which is consistent relative to a supercompact cardinal. A ccc forcing over a model of CH gives a nonmetrizable Moore space in which all such families are separated. Tall presents the question as a reflection problem and may intend a further restriction on the model, which the printed question does not state. Formalization corrected on 2026-12-11 (issue #46). The collectionwise-normality condition concerns discrete families of size exactly ℵ₁.",
       "rank": 2116,
       "id": "TBE-OP-2116"
     },
@@ -71036,7 +71036,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 17(i), p. 392",
       "axioms_or_forcing_note": "Posed as open in ZFC; consistent examples exist (even with D(G) not in P).",
-      "status_notes": "Under CH a countably compact Hausdorff abelian group can have maximal divisible subgroup isomorphic to the additive rationals. In ZFC a positive answer follows from Fraga and Rodrigues, arXiv:2608.17317 (preprint), Theorem 1.1, applied to the direct sum of the rationals and a free abelian group of rank continuum; not yet formalised here.",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have maximal divisible subgroup isomorphic to the additive rationals. In ZFC a positive answer follows from Fraga and Rodrigues, arXiv:2608.17317 (preprint), Theorem 1.1, applied to the direct sum of the rationals and a free abelian group of rank continuum; this is now formalised here.",
       "rank": 2394,
       "id": "TBE-OP-2394"
     },
@@ -71151,7 +71151,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 17(ii), p. 392",
       "axioms_or_forcing_note": "Posed as open in ZFC; consistent examples exist (even with R(H) not in P).",
-      "status_notes": "Under CH a countably compact Hausdorff abelian group can have reduced quotient isomorphic to the additive integers. In ZFC a positive answer follows from Fraga and Rodrigues, arXiv:2608.17317 (preprint), Theorem 1.1, applied to the direct sum of the integers and a rational vector space of dimension continuum; not yet formalised here.",
+      "status_notes": "Under CH a countably compact Hausdorff abelian group can have reduced quotient isomorphic to the additive integers. In ZFC a positive answer follows from Fraga and Rodrigues, arXiv:2608.17317 (preprint), Theorem 1.1, applied to the direct sum of the integers and a rational vector space of dimension continuum; this is now formalised here.",
       "rank": 2398,
       "id": "TBE-OP-2398"
     },
@@ -73268,7 +73268,7 @@
       "source_id": "cook-ingram-kuperberg-lelek-minc-1995-continua",
       "locator": "Houston Problem Book, Problem 205, p. 395",
       "axioms_or_forcing_note": "ZFC open problem; Oversteegen and Tymchatyn (1992) proved condition (R₂) implies dim ≤ 1 (Houston P197/P204), and an affirmative answer to P205 implies P202.",
-      "status_notes": "Not yet formalised here. Reported answered positively: M. Levin, Almost n-dimensional spaces, RIMS Kôkyûroku 1107 (1999), 84–86, Theorem 2, attributes to M. Levin and E. D. Tymchatyn, Proc. Amer. Math. Soc. 127 (1999), 2793–2795, that the union of an almost 0-dimensional space and a 0-dimensional space has dimension at most 1 (separable metric spaces). The survey was read, the original paper was not. The survey's definition uses an open basis with closures, and its agreement with condition (R₂) as stated here has not been checked.",
+      "status_notes": "Proved here. Reported answered positively: M. Levin, Almost n-dimensional spaces, RIMS Kôkyûroku 1107 (1999), 84–86, Theorem 2, attributes to M. Levin and E. D. Tymchatyn, Proc. Amer. Math. Soc. 127 (1999), 2793–2795, that the union of an almost 0-dimensional space and a 0-dimensional space has dimension at most 1 (separable metric spaces). The survey was read, the original paper was not. The survey's definition uses an open basis with closures.",
       "rank": 2473,
       "id": "TBE-OP-2473"
     },
@@ -74129,7 +74129,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 20(1), p. 641",
       "axioms_or_forcing_note": "ZFC (closely tied to van Mill's problem on infinite-dimensional compacta whose powers avoid 1-dimensional subspaces).",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The question is answered here, and the answer also follows from M. Levin, Fund. Math. 220 (2013), Theorem 1.1.",
       "rank": 2504,
       "id": "TBE-OP-2504"
     },
@@ -75580,7 +75580,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 7 (Hart-van Mill), Question 18, p. 106",
       "axioms_or_forcing_note": "Refuted under CH by Louveau (1973); Dow and van Mill (1982) showed beta X of a P-space cannot serve as a counterexample. Consistency is open.",
-      "status_notes": "Weight-c variant of Dow Question 9; open. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and J. Vermeer, Not all sigma-complete Boolean algebras are quotients of complete Boolean algebras, Proc. Amer. Math. Soc. 116 (1992), no. 4, 1175-1177, DOI 10.2307/2159505, MR1137221; caveat: unconfirmed: secondary sources only, primary text not read; not yet formalised here.",
+      "status_notes": "Weight-c variant of Dow Question 9. Both consistency directions are formalised. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and J. Vermeer, Not all sigma-complete Boolean algebras are quotients of complete Boolean algebras, Proc. Amer. Math. Soc. 116 (1992), no. 4, 1175-1177, DOI 10.2307/2159505, MR1137221; caveat: unconfirmed: secondary sources only, primary text not read.",
       "rank": 2555,
       "id": "TBE-OP-2555"
     },
@@ -77046,8 +77046,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 10, p. 73",
-      "axioms_or_forcing_note": "The separation holds when cov(ℳ) = 𝔠, in particular under Martin's axiom. See TbeOp2606.proved_of_cov and TbeOp2606.proved_of_ma.",
-      "status_notes": "The consistency question has a positive answer. The earlier claim that Martin's axiom rules out the separation is false for the stated families of open sets. Consistency of the opposite direction remains unsettled here.",
+      "axioms_or_forcing_note": "The separation holds when cov(ℳ) = 𝔠, in particular under Martin's axiom, and also if there is a Souslin tree.",
+      "status_notes": "Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 10). The consistency question has a positive answer. Whether it is consistent that no such space exists is not settled here.",
       "rank": 2606,
       "id": "TBE-OP-2606"
     },
@@ -77607,8 +77607,8 @@
       ],
       "source_id": "tsaban-2011-selection-survey",
       "locator": "Problem 11.2, Sec. 11, p. 18 (also pearl-2007-open-problems-ii, Ch. 9, Problem 11.2, p. 104)",
-      "axioms_or_forcing_note": "ZFC cardinal-equality question; p = min(p*, t) in ZFC, so after Malliaris–Shelah's theorem p = t (2016) we have p = t ≤ p*, while whether p < p* is consistent remains open.",
-      "status_notes": "Open in ZFC; since p = min(p*, t) and Malliaris–Shelah (2016) proved p = t, the inequality p ≤ p* holds in ZFC and whether p < p* is consistent remains open.",
+      "axioms_or_forcing_note": "ZFC cardinal-equality question; p = min(p*, t) in ZFC, so after Malliaris–Shelah's theorem p = t (2016) we have p = t ≤ p*, and p < p* is consistent (Machura–Shelah–Tsaban 2016).",
+      "status_notes": "Independent of ZFC. The two numbers agree under CH, and M. Machura, S. Shelah and B. Tsaban (Fund. Math. 234 (2016), arXiv:1404.2239) showed that 𝔭 < 𝔭* is consistent. Both consistency directions are formalised.",
       "rank": 2626,
       "id": "TBE-OP-2626"
     },
@@ -78651,7 +78651,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 12 (Bennett–Chaber), Problem 8, p. 227",
       "axioms_or_forcing_note": "Model 7a supplies an uncountable Q-set and gives the negative direction. The positive direction holds if every normal Moore space is metrizable, which is consistent relative to a large cardinal.",
-      "status_notes": "Every first-generation open-compact image of a metric space is metacompact. In Model 7a a second-generation scattered example fails metacompactness. If every normal Moore space is metrizable then MOBI_4 is the class of metrizable spaces and the answer is yes, as Bennett and Chaber note. This is consistent relative to a large cardinal. The positive direction has not been formalised. Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
+      "status_notes": "Every first-generation open-compact image of a metric space is metacompact. In Model 7a a second-generation scattered example fails metacompactness. If every normal Moore space is metrizable then MOBI_4 is the class of metrizable spaces and the answer is yes, as Bennett and Chaber note. This is consistent relative to a large cardinal. Both directions are formalised. Attribution corrected 2026-12-18 (reported in issue #46): Ch. 12, on MOBI, is by H. R. Bennett and J. Chaber, not Bennett and Lutzer.",
       "rank": 2663,
       "id": "TBE-OP-2663"
     },
@@ -80366,7 +80366,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 25, Question 5.15 (?585), p. 421",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Tests whether the ordinal invariant gamma completely classifies sigma-compact pre-Hilbert spaces.",
+      "status_notes": "Settled in ZFC for the statement as formalised, by two spaces for which γ is undefined. The case where γ is an actual countable ordinal is not settled by that proof. Pearl's 2004 status report, Problems 584 and 585, records a negative answer via Cauty.",
       "rank": 2724,
       "id": "TBE-OP-2724"
     },
@@ -85084,7 +85084,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 18, Question 8.2 (?415), p. 286",
       "axioms_or_forcing_note": "Pure ZFC open problem.",
-      "status_notes": "Open in ZFC. Pol showed a positive answer follows under CH from the existence of a finite-dimensional set in I^infinity x I^infinity avoiding countable-dimensional strips.",
+      "status_notes": "Pol showed a positive answer follows under CH from the existence of a finite-dimensional set in I^infinity x I^infinity avoiding countable-dimensional strips. The question is answered here, and the answer also follows from M. Levin, Fund. Math. 220 (2013), Theorem 1.1.",
       "rank": 2891,
       "id": "TBE-OP-2891",
       "difficulty": "D4",
@@ -85728,7 +85728,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 58 (Fedorchuk), Question 18(1), pp. 640-641",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open in ZFC as of 2026.",
+      "status_notes": "The question is answered here, and the answer also follows from M. Levin, Fund. Math. 220 (2013), Theorem 1.1.",
       "rank": 2914,
       "id": "TBE-OP-2914"
     },
@@ -86760,8 +86760,8 @@
       ],
       "source_id": "handbook-set-theoretic-topology",
       "locator": "Ch. 2, p. 102",
-      "axioms_or_forcing_note": "Negative under V = L. The positive consistency direction, reported via the Lévy collapse of an inaccessible, remains to be verified here.",
-      "status_notes": "Under V = L there is a regular first-countable Hausdorff space containing a copy of ω₁ of character greater than ℵ₁. Fleissner (1977) obtained such a space from ◇⁺. This settles one consistency direction of the unconditional statement. The source question under the failure of the Kurepa hypothesis is TBE-OP-11179.",
+      "axioms_or_forcing_note": "Independent: negative under V = L, positive in a collapse extension relative to a supercompact cardinal.",
+      "status_notes": "Under V = L there is a regular first-countable Hausdorff space containing a copy of ω₁ of character greater than ℵ₁. Fleissner (1977) obtained such a space from ◇⁺. The positive direction holds in a collapse extension relative to a supercompact cardinal, and both directions are formalised. The source question under the failure of the Kurepa hypothesis is TBE-OP-11179.",
       "rank": 2951,
       "id": "TBE-OP-2951"
     },
@@ -107818,7 +107818,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems C59, p. 20",
       "axioms_or_forcing_note": "Consistency / independence question relative to ZFC (possibly involving forcing or large cardinals).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems C59, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and F. D. Tall, 'PFA(S)[S] and countably compact spaces', arXiv:1607.04368 (Topology Appl. 2017), Theorem 3.4 (p. 7) and Section 4 'Statement 3' (pp. 9-10); full text audited; not yet formalised here.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems C59, p. 20; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Literature check 2026-12-09: reported independent of ZFC (consistent yes) by A. Dow and F. D. Tall, 'PFA(S)[S] and countably compact spaces', arXiv:1607.04368 (Topology Appl. 2017), Theorem 3.4 (p. 7) and Section 4 'Statement 3' (pp. 9-10); full text audited; both directions are formalised here.",
       "rank": 3703,
       "id": "TBE-OP-3703"
     },
@@ -109728,7 +109728,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 60 (Banakh-Bokalo-Guran-Radul-Zarichnyi), Question 5.7, p. 665",
-      "axioms_or_forcing_note": "ZFC (solved affirmatively for normal functors; open for tau-normal functors of uncountable weight).",
+      "axioms_or_forcing_note": "ZFC. The statement as formalised is false. The version for exact uncountable weight is TBE-OP-11782.",
       "status_notes": "Lean statement corrected 2026-12-18 (reported in issue #46): the hypotheses constrain the functor only on compact Hausdorff spaces, but the natural isomorphism with the power functor was required on every space, so a power functor retopologised off compact Hausdorff spaces satisfied the hypotheses and refuted the statement; the isomorphism and its naturality are now required on compact Hausdorff spaces only. The minimality test excludes all countable bounds by definition. The identity functor therefore satisfies the hypotheses at ℵ₁ and refutes the conclusion. TBE-OP-11782 tests minimality against every smaller cardinal.",
       "rank": 3771,
       "id": "TBE-OP-3777"
@@ -119500,7 +119500,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 15, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Open as of 2026. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Answered negatively here in ZFC. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4118,
       "id": "TBE-OP-4124"
     },
@@ -119527,7 +119527,7 @@
       "source_id": "qagt-v32n2-p79-nyikos",
       "locator": "Problem 14, p. 89",
       "axioms_or_forcing_note": "ZFC.",
-      "status_notes": "Answered negatively in ZFC by Hernández-Gutiérrez and Szeptycki (arXiv 1409.4844, Corollary 6.7); not yet formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
+      "status_notes": "Answered negatively in ZFC by Hernández-Gutiérrez and Szeptycki (arXiv 1409.4844, Corollary 6.7); formalised here. Lean statement corrected 2026-12-09 (reported in issue #46): in the proximal game the entourage constraining the next point was chosen after the current point was seen, so player A could freeze player B at an isolated point; the entourage D_n is now chosen before x_n and constrains x_(n+1) to D_n[x_n], as in Bell's game.",
       "rank": 4119,
       "id": "TBE-OP-4125"
     },
@@ -132540,7 +132540,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.5, p. 22",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Refuted here in ZFC.",
       "rank": 4582,
       "id": "TBE-OP-4605"
     },
@@ -132932,7 +132932,7 @@
       "source_id": "van-mill-reed-1990-open-problems",
       "locator": "Ch. 2 (Steprāns), Question 3.4, p. 19",
       "axioms_or_forcing_note": "Open in ZFC.",
-      "status_notes": "Open in ZFC. As printed (and in the Lean), RH(κ) holds vacuously when κ exceeds the number of P-points, so for such κ the implication asserts RH(μ) outright (reported in issue #46). The Lean follows the printed question; an intended bound on κ has not been determined.",
+      "status_notes": "Settled as printed by degenerate cases in both directions. The question for κ at most the number of P-points, when P-points exist, is open here. As printed (and in the Lean), RH(κ) holds vacuously when κ exceeds the number of P-points, so for such κ the implication asserts RH(μ) outright (reported in issue #46). The Lean follows the printed question; an intended bound on κ has not been determined.",
       "rank": 4596,
       "id": "TBE-OP-4619"
     },
@@ -134672,7 +134672,7 @@
       "source_id": "pearl-2003-topology-proceedings-problems",
       "locator": "Contributed Problems G14, p. 31",
       "axioms_or_forcing_note": "ZFC (unresolved under standard ZFC axioms; no extra set-theoretic assumptions).",
-      "status_notes": "Open in Pearl (2003), Contributed Problems G14, p. 31; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module.",
+      "status_notes": "Open in Pearl (2003), Contributed Problems G14, p. 31; not marked solved in Pearl (2003) and not among 2003-2026 resolutions excluded from this module. Rosen, Gibson and Roush, Real Anal. Exchange 17 (1991–92), 248–257, are credited with a stronger statement. Proved here.",
       "rank": 4658,
       "id": "TBE-OP-4683"
     },
@@ -135204,7 +135204,7 @@
       "source_id": "qagt-v28n2-p109-fedorchuk",
       "locator": "Question 4.6, p. 22",
       "axioms_or_forcing_note": "ZFC",
-      "status_notes": "Open as posed in QAGT; no general resolution known in ZFC.",
+      "status_notes": "Equivalent to TBE-OP-4605, which is refuted, so the answer is negative.",
       "rank": 4677,
       "id": "TBE-OP-4702"
     },
@@ -141596,7 +141596,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 41 (Dikranjan-Shakhmatov), Problem 44, p. 398 (|E| < c follow-up)",
       "axioms_or_forcing_note": "Consistently yes: under CH, |E| < c means countable, and Dikranjan–Shakhmatov (A Kronecker–Weyl theorem for subsets of abelian groups, arXiv:1012.4177, Theorem 4.1) prove the countable case. Consistently no: it fails under the Miller principles.",
-      "status_notes": "Follow-up to TBE-OP-3574 replacing |E| < 2^{|G|} with |E| < c after TBE-OP-3574 as printed was refuted by G = ℝ and E = P(ℕ) (size c < 2^c). Under the Miller principles a reaping family of size at most ℵ₁ < c gives a counterexample to the smaller bound, and this direction is formalised here. The positive direction under CH follows from the published theorem for countable families, which is not formalised here.",
+      "status_notes": "Follow-up to TBE-OP-3574 replacing |E| < 2^{|G|} with |E| < c after TBE-OP-3574 as printed was refuted by G = ℝ and E = P(ℕ) (size c < 2^c). Under the Miller principles a reaping family of size at most ℵ₁ < c gives a counterexample to the smaller bound, and this direction is formalised here. The positive direction is formalised in a model of CH with an additional matrix principle. Under CH alone it follows from the published theorem for countable families, which is not formalised here.",
       "lean_name": "TopologyByExample.OpenProblems.Opit2Ch38To55.DikranjanShakhmatovRealisingAbelianZariskiClosuresLtContinuum",
       "lean_line": 2710,
       "rank": 4908,
@@ -141657,7 +141657,7 @@
       "source_id": "arhangelskii-tkachenko-2008-topological-groups",
       "locator": "Ch. 8, §8.1, Open Problem 8.1.5 (normal separable follow-up), p. 526",
       "axioms_or_forcing_note": "ZFC vs. independence. Separability rules out the non-separable Σ-product of 2^ℝ witnessing TBE-OP-1522 as printed; under CH Hajnal–Juhász gave a hereditarily separable normal countably compact non-compact group.",
-      "status_notes": "Normal separable follow-up to TBE-OP-1522 after TBE-OP-1522 as printed was witnessed by the non-separable Σ-product of {0, 1}^ℝ. Under CH the Hajnal–Juhász group is an example, as the remark after Problem 8.1.5 records. The remaining half asks for an example in ZFC. The group B(X) of K. P. Hart and J. van Mill, A separable normal topological group which is not Lindelöf, Topology Appl. 20 (1985), 279–287, appears to be one: it is a union of countably many countably compact sets and a subgroup of a σ-compact group, so Corollary 8.1.16 of the source should give ℝ-factorizability. This has not been formalised here.",
+      "status_notes": "Normal separable follow-up to TBE-OP-1522 after TBE-OP-1522 as printed was witnessed by the non-separable Σ-product of {0, 1}^ℝ. Under CH the Hajnal–Juhász group is an example, as the remark after Problem 8.1.5 records. The group B(X) of K. P. Hart and J. van Mill, A separable normal topological group which is not Lindelöf, Topology Appl. 20 (1985), 279–287, Example 3.3, is an example in ZFC, and this is now formalised.",
       "lean_name": "TopologyByExample.OpenProblems.ArhangelskiiTkachenkoGroups2.NormalSeparableRFactorizableCountableExtentNonLindelofZFC",
       "lean_line": 2542,
       "rank": 4910,
@@ -319433,7 +319433,7 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 63 (Good-Marsh-McCluskey-McMaster), Question 3.1, p. 685 (the question as posed; follow-up to TBE-OP-1709)",
-      "axioms_or_forcing_note": "Stated as the implication from the existence of a measurable cardinal; a model question, answered by a model of the existence of a measurable cardinal in which the conclusion fails.",
+      "axioms_or_forcing_note": "A ZFC implication from the existence of a measurable cardinal, proved here for Hausdorff spaces.",
       "status_notes": "A countably complete free ultrafilter suffices for the Hausdorff statement. The example fails regularity. TBE-OP-11785 asks for a regular example under the same hypothesis, following Good and Knight’s separation convention.",
       "rank": 11124,
       "id": "TBE-OP-11171",
@@ -322152,7 +322152,7 @@
       "source_id": "Topology by Example",
       "locator": "Lipham spaces study (biconnected T1 spaces without a dispersion point)",
       "axioms_or_forcing_note": "Asked in ZFC; constructions under CH or ◇ are also of interest.",
-      "status_notes": "Yes if cov(ℳ) = 𝔠, in particular under CH. A separable Hausdorff Boolean group of size continuum is biconnected and every continuous injective self-map is a translation. Coding each output coordinate separately makes only countably many sign exceptions necessary at a diagonal stage. See TBE-OP-11260 for the underlying group. The ZFC question remains open here.",
+      "status_notes": "Yes if cov(ℳ) = 𝔠, in particular under CH. A separable Hausdorff Boolean group of size continuum is biconnected and every continuous injective self-map is a translation. Coding each output coordinate separately makes only countably many sign exceptions necessary at a diagonal stage. See TBE-OP-11260 for the underlying group. A ZFC example is now formalised.",
       "rank": 11212,
       "id": "TBE-OP-11259",
       "difficulty": "D4",
@@ -327810,7 +327810,7 @@
       "source_id": "Topology by Example",
       "locator": "Ranked triples, rank 838",
       "axioms_or_forcing_note": "",
-      "status_notes": "Taking the three conditions in order, the first two hold on “Long circle”, the first and third on “Euclidean plane”, and the last two on “Club fan”. The conjunction is compatible with the recorded ZFC implications. Every such space is excluded under CH. A compact Hausdorff example is consistent by A. Dow, Compact C-closed spaces need not be sequential, Acta Math. Hungar. 153 (2017), 1–15; that half is not formalised here.",
+      "status_notes": "Taking the three conditions in order, the first two hold on “Long circle”, the first and third on “Euclidean plane”, and the last two on “Club fan”. The conjunction is compatible with the recorded ZFC implications. Every such space is excluded under CH. A compact Hausdorff example is consistent by A. Dow, Compact C-closed spaces need not be sequential, Acta Math. Hungar. 153 (2017), 1–15; that half is formalised here in the certified model used for TBE-OP-0779.",
       "rank": 11415,
       "id": "TBE-OP-11462",
       "bounty": 10,
@@ -336289,7 +336289,7 @@
       "source_id": "hart-van-mill-2025",
       "locator": "Problem 18 (summable ideal)",
       "axioms_or_forcing_note": "ZFC question. The answer is yes under CH, where F_Σ is homeomorphic to ℕ*.",
-      "status_notes": "Yes under CH, where F_Σ is homeomorphic to ℕ*. The ZFC question is not settled here. Follow-up to TBE-OP-3013, which has a negative answer for the density-zero ideal.",
+      "status_notes": "Yes under CH, where F_Σ is homeomorphic to ℕ*. This direction is formalised. The ZFC question is not settled here. Follow-up to TBE-OP-3013, which has a negative answer for the density-zero ideal.",
       "rank": 11713,
       "id": "TBE-OP-11760",
       "follow_up_to": "TBE-OP-3013",
@@ -336479,7 +336479,7 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 65, Problem 5.5, p. 706 (with local connectedness, as in the original question; follow-up to TBE-OP-1648)",
       "axioms_or_forcing_note": "Yes under the Suslin hypothesis, where every Suslinian continuum is metrizable.",
-      "status_notes": "Follow-up to TBE-OP-1648, which omits local connectedness. This is Problem 3 of Daniel, Nikiel, Treybig, Tuncali and Tymchatyn, On Suslinian continua, Canad. Math. Bull. 48 (2005), 195–202. A positive answer under Martin’s axiom at ℵ₁ follows from the proof for TBE-OP-1648.",
+      "status_notes": "Follow-up to TBE-OP-1648, which omits local connectedness. This is Problem 3 of Daniel, Nikiel, Treybig, Tuncali and Tymchatyn, On Suslinian continua, Canad. Math. Bull. 48 (2005), 195–202. A positive answer under Martin’s axiom at ℵ₁ follows from the proof for TBE-OP-1648 and is formalised.",
       "rank": 11719,
       "id": "TBE-OP-11766",
       "literature_search": "A brief search on 2026-12-28 found the positive answer under the Suslin hypothesis and no answer in ZFC.",
@@ -337019,13 +337019,14 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(a), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology, Example 21, give a remotely sequential nonsequential Boolean group. The intended negative answer to the group question must be distinguished from a certified refutation of the conditional statement.",
+      "status_notes": "Hrušák and Shibakov, Invariant Ideal Axiom and Definable Topology, Example 21, give a remotely sequential nonsequential Boolean group. If the axiom is consistent, that group answers the question negatively. What remains is a certified model of the axiom, together with a proof that the group is projective. Under V = L the Definable Ideal Axiom for Hausdorff spaces fails, by the counterexample used for TBE-OP-1562, so the implication holds vacuously there. The question asks for a model of the axiom in which the conclusion fails, or a proof.",
       "rank": 11736,
       "id": "TBE-OP-11783",
       "literature_search": "A December 2026 check of Hrušák and Shibakov’s survey and Invariant Ideal Axiom and Definable Topology found the Boolean group example and the large-cardinal theorem for the axiom.",
       "follow_up_to": "TBE-OP-1562",
       "difficulty": "D2",
-      "difficulty_reason": "A candidate counterexample is a countable analytic group that is remotely sequential but nonsequential. Refuting the implication also requires a model of the axiom."
+      "difficulty_reason": "A candidate counterexample is a countable analytic group that is remotely sequential but nonsequential. Refuting the implication also requires a model of the axiom.",
+      "model_question": "consistent_not"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.BaireCodingQuestions.StronglyGroomedGroup",
@@ -337053,13 +337054,14 @@
       "source_id": "qagt-v41n1-p29-hrusak",
       "locator": "Question 22(b), p. 14",
       "axioms_or_forcing_note": "Definable Ideal Axiom (DIA); Hrušák and Shibakov state it under a large-cardinal hypothesis.",
-      "status_notes": "Hrušák and Shibakov prove a classification under a stronger dichotomy in Invariant Ideal Axiom and Definable Topology, Theorem 14. The question here assumes only the Hausdorff Definable Ideal Axiom.",
+      "status_notes": "Hrušák and Shibakov prove a classification under a stronger dichotomy in Invariant Ideal Axiom and Definable Topology, Theorem 14. The question here assumes only the Hausdorff Definable Ideal Axiom. Under V = L the Definable Ideal Axiom for Hausdorff spaces fails, by the counterexample used for TBE-OP-1562, so the implication holds vacuously there. The question asks for a model of the axiom in which the conclusion fails, or a proof.",
       "rank": 11737,
       "id": "TBE-OP-11784",
       "difficulty": "D4",
       "difficulty_reason": "The dichotomy from large cardinals gives a classification, but deducing it from the Definable Ideal Axiom alone requires controlling the sequential coreflection.",
       "literature_search": "A December 2026 search of Hrušák and Shibakov’s survey and later work found the large-cardinal result and no decision from this version of the axiom alone.",
-      "follow_up_to": "TBE-OP-1563"
+      "follow_up_to": "TBE-OP-1563",
+      "model_question": "consistent_not"
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RegularMcpQuestion.SingleMeasurableRegularNonCwhMcp",

@@ -8,8 +8,10 @@ model: Claude Sonnet 5.6 / GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2724.disproved
 points: 60
 notes: >-
-  Two σ-compact linear subspaces of ℓ² fail the compact-cover test at every countable ordinal.
-  Only one contains a copy of the Hilbert cube, so they are not homeomorphic. The proof leaves
-  aside the restriction to spaces where the cover ordinal exists. Pearl's 2004 status report,
-  Problems 584 and 585, records a negative answer via Cauty. This proof uses a separate
-  construction.
+  Two σ-compact linear subspaces of ℓ² have no countable cover by compacta of transfinite
+  dimension below any fixed countable ordinal, so the catalogue condition holds because both
+  sides fail at every ordinal. Only one of the spaces contains a copy of the Hilbert cube, so
+  they are not homeomorphic. The ordinal γ is thus undefined for both spaces, and equal only by
+  convention. This proof does not settle the question for spaces where γ(E) = γ(F) is an actual
+  countable ordinal. Pearl's 2004 status report, Problems 584 and 585, records a negative answer
+  via Cauty.

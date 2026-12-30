@@ -26,6 +26,8 @@ awards:
     points: 90
     notes: >-
       In the model for TBE-OP-4913 every locally compact perfectly normal Hausdorff space is
-      paracompact. Its one-point compactification is countably tight and completely normal, so the
-      hereditary paracompactness theorem applies. This supplies the negative side of Dow and Tall's
-      Theorem 2.7, complementing the earlier construction under diamond.
+      paracompact. Its one-point compactification is countably tight and completely normal, so
+      the hereditary paracompactness theorem applies. This supplies the negative side of Dow and
+      Tall's Theorem 2.7, complementing the earlier construction under diamond. The result was
+      first obtained by P. Larson and F. D. Tall, Locally compact perfectly normal spaces may
+      all be paracompact, Fund. Math. 210 (2010), 285–300, from a supercompact cardinal.

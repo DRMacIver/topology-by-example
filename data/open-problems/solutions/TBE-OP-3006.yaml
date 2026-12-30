@@ -27,6 +27,6 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.Silver.forcing0346
     points: 30
     notes: >-
-      By TBE-OP-3010, a free ultrafilter satisfying the orbit closure condition for every countable
-      permutation group must be a P-point. The Silver model of Chodounský and Guzmán has no
-      P-points, giving the side opposite to CH.
+      By TBE-OP-3010, a free ultrafilter satisfying the orbit closure condition for every
+      countable permutation group must be a P-point. The Silver model of Chodounský and Guzmán
+      has no P-points, giving the side opposite to CH. TBE-OP-3010 was proved by Lucas Wiman.

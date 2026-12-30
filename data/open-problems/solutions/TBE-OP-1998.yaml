@@ -27,7 +27,8 @@ awards:
     forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1998.consistent
     points: 30
     notes: >-
-      Under CH a recursion choosing points and characters together gives a sequentially
-      compact sequential Hausdorff group of each prescribed positive countable sequential
-      order. Such a group is pseudocompact and therefore precompact. With the earlier
-      negative model this completes both consistency directions.
+      Under CH a recursion choosing points and characters together gives a sequentially compact
+      sequential Hausdorff group of each prescribed positive countable sequential order. Such a
+      group is pseudocompact and therefore precompact. With the earlier negative model this
+      completes both consistency directions. Shakhmatov and Shibakov (arXiv:1903.08041) obtained
+      countably compact groups of every sequential order up to ω₁ from ♦.

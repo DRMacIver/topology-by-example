@@ -11,4 +11,6 @@ notes: >-
   Each positive nondecreasing subadditive sequence is realized by a single subspace of the
   finitely supported real sequences. Polynomial evaluation controls all powers simultaneously. A
   cochain argument on the cube of subspaces proves the lower bounds by showing that the common
-  intersection of the prescribed partitions escapes countably many forbidden planes.
+  intersection of the prescribed partitions escapes countably many forbidden planes. The
+  partition method draws on J. Kulesza, The dimension of Xⁿ where X is a separable metric space,
+  Fund. Math. 150 (1996), 43–54, and on a construction of D. Seijo.

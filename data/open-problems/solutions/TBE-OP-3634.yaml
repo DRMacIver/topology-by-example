@@ -10,4 +10,6 @@ points: 60
 notes: >-
   A Rubin–Walsh compactum has no positive-dimensional subspace with property C. Its fourth power
   contains a one-dimensional continuum with property C, so either the compactum or its square
-  witnesses failure of closure under squaring.
+  witnesses failure of closure under squaring. Compare M. Levin, A dimensional property of
+  Cartesian product, Fund. Math. 220 (2013), 281–286, on products of three hereditarily
+  infinite-dimensional compacta.

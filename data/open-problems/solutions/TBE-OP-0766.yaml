@@ -1,5 +1,5 @@
 problem_id: TBE-OP-0766
-resolution: consistent
+resolution: literature_resolution
 side: consistent
 date: "2026-12-30"
 contributor: Deklan Webster
@@ -10,8 +10,11 @@ lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0766.proved
 forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0766.consistent
 points: 90
 notes: >-
-  Relative to a supercompact cardinal, an Easton support product adds covering matrices at the
-  uncountable cardinals of countable cofinality below it. The rank segment at that cardinal
-  satisfies ZFC and the matrix hypothesis at every uncountable cardinal. Cardinal induction
-  produces coherent finite-to-one families, giving TWO a winning two-tactic for every infinite
-  set. This establishes positive consistency. The ZFC conjecture remains open here.
+  The consistency of a winning two-tactic on every infinite set is due to P. Koszmider, On
+  coherent families of finite-to-one functions, J. Symbolic Logic. The proof here uses
+  covering matrices after Todorčević. Relative to a supercompact cardinal, an Easton support
+  product adds covering matrices at the uncountable cardinals of countable cofinality below it.
+  The rank segment at that cardinal satisfies ZFC and the matrix hypothesis at every uncountable
+  cardinal. Cardinal induction produces coherent finite-to-one families, giving TWO a winning
+  two-tactic for every infinite set. This establishes positive consistency. The ZFC conjecture
+  remains open here.

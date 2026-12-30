@@ -14,4 +14,5 @@ notes: >-
   space is metrizable. Each open continuous surjection with compact fibres from a metrizable
   space gives a development of the range. Thus every member of MOBI₄ is metrizable by induction.
   Two identity maps have scattered singleton fibres. This works regardless of the isolated-point
-  hypothesis on the original fibres.
+  hypothesis on the original fibres. Bennett and Chaber observe that the normal Moore space
+  conjecture collapses this hierarchy. The opposite consistency direction is not treated.

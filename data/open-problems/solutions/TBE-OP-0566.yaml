@@ -19,7 +19,7 @@ awards:
       W. Rudin's theorem on homeomorphisms of ℕ*. They ask the question under PFA; this does
       not settle that question, or whether the statement is consistent.
     points: 90
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -30,7 +30,9 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.ocaIndependentOfZFC
     points: 90
     notes: >-
-      Under OCA, lift the indices of two families of annuli and use clopen subsets of the Stone–Čech
-      remainder and an OCA selector to choose points inside the corresponding blocks. This gives a
-      finite-to-one lift of each homeomorphism. Lifts in the two directions are coarse inverses.
-      This also proves the PFA case.
+      Under OCA, lift the indices of two families of annuli and use clopen subsets of the
+      Stone–Čech remainder and an OCA selector to choose points inside the corresponding blocks.
+      This gives a finite-to-one lift of each homeomorphism. Lifts in the two directions are
+      coarse inverses. This also proves the PFA case. For the rigidity theorem under OCA and
+      MA(ℵ₁) see A. Vignati, Rigidity of Higson coronas (arXiv:2502.10073). The proof here uses
+      OCA alone.

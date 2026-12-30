@@ -1,5 +1,6 @@
 problem_id: TBE-OP-4125
-resolution: disproved
+resolution: literature_resolution
+side: disproved
 date: "2026-12-29"
 contributor: Deklan Webster
 github: deklanw
@@ -10,4 +11,6 @@ points: 60
 notes: >-
   Two disjoint stationary subsets of the first uncountable ordinal are semi-proximal. Their
   first countable product admits a winning strategy for the second player for each compatible
-  uniformity.
+  uniformity. This is the example of R. Hernández-Gutiérrez and P. Szeptycki, Uniform powers of
+  compacta and the proximal game (arXiv:1409.4844), Corollary 6.7, which answers Nyikos's
+  Problem 14.

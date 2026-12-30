@@ -12,3 +12,5 @@ notes: >-
   endpoint sets. Both full Vietoris hyperspaces are Hilbert cubes. The compact recognition
   argument uses controlled unknotting, shrinking over a cylinder and a dyadic resolution using
   the scaling action. Question 33 requires infinitely many endpoints only for the first fan.
+  That these hyperspaces are Hilbert cubes is a case of the theorem of D. W. Curtis and R. M.
+  Schori, Hyperspaces of Peano continua are Hilbert cubes, Fund. Math. 101 (1978).

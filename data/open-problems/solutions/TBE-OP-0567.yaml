@@ -19,7 +19,7 @@ awards:
       the question under PFA; this does not settle that question, or whether the statement is
       consistent.
     points: 90
-  - resolution: consistent
+  - resolution: literature_resolution
     side: consistent
     date: "2026-12-30"
     contributor: Deklan Webster
@@ -30,6 +30,7 @@ awards:
     forcing_declaration: TopologyByExample.Forcing.ocaIndependentOfZFC
     points: 90
     notes: >-
-      Under OCA any homeomorphism of the Higson coronas lifts to a coarse equivalence by the result
-      for TBE-OP-0566. Thus homeomorphic coronas imply coarse equivalence. The PFA case follows as
-      well.
+      Under OCA any homeomorphism of the Higson coronas lifts to a coarse equivalence by the
+      result for TBE-OP-0566. Thus homeomorphic coronas imply coarse equivalence. The PFA case
+      follows as well. A. Vignati, Rigidity of Higson coronas (arXiv:2502.10073), Theorem 1.4,
+      proves this rigidity under OCA and MA(ℵ₁). The proof here uses OCA alone.

@@ -1,5 +1,6 @@
 problem_id: TBE-OP-2279
-resolution: proved
+resolution: literature_resolution
+side: proved
 date: "2026-12-30"
 contributor: Deklan Webster
 github: deklanw
@@ -8,7 +9,9 @@ model: GPT-6.3 Astra
 lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp2279.proved
 points: 60
 notes: >-
-  A direct proof of the Bessaga–Dobrowolski realization for σ-compact linear subspaces of ℝ^ℕ.
+  C. Bessaga and T. Dobrowolski, Affine and homeomorphic embeddings into ℓ², Proc. Amer. Math.
+  Soc. 125 (1997), proved that every σ-compact locally convex metrizable linear space is
+  homeomorphic to a pre-Hilbert space. This is a direct proof for linear subspaces of ℝ^ℕ.
   Triangular coordinates and diagonal scaling reduce to null sequences closed under finite
   changes. The norms of the tails give an ℓ¹ model, and a coordinatewise perturbation of the
   Mazur map gives a linear subspace of ℓ².
