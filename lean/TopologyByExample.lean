@@ -4949,6 +4949,10 @@ public import TopologyByExample.Spaces.BranchHedgehog.Failure
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed
 public import TopologyByExample.Spaces.BranchHedgehog.Local
 public import TopologyByExample.Spaces.BranchHedgehog.Space
+public import TopologyByExample.Spaces.BranchHedgehog.Branches
+public import TopologyByExample.Spaces.BranchHedgehog.Filters
+public import TopologyByExample.Spaces.BranchHedgehog.Powers
+public import TopologyByExample.Spaces.BranchHedgehog.Tips
 public import TopologyByExample.Spaces.BoundedPrefixes
 public import TopologyByExample.Spaces.BoxRealPower
 public import TopologyByExample.Spaces.BranchComplements
