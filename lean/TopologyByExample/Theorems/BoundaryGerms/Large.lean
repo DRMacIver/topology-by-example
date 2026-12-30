@@ -61,7 +61,8 @@ theorem large (h : CommonClosure e) (hi : Injective e) (he : Continuous e)
     apply near h hi he A (isCompact_range hc).isClosed
     · intro hn
       have hm := le_aleph0_iff_set_countable.mpr
-        ((hn.preimage (hg a)).mono (s₁ := (univ : Set C)) fun b _ ↦ mem_range_self b)
+        ((hn.preimage (hg a)).mono
+          (show (univ : Set C) ⊆ g a ⁻¹' range (g a) from fun b _ ↦ mem_range_self b))
       rw [mk_univ, show #C = 𝔠 from cantor_size] at hm
       exact aleph0_lt_continuum.not_ge hm
     rintro n _ ⟨b, rfl⟩
