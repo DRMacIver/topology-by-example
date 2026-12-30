@@ -8,7 +8,7 @@ lean: TopologyByExample.HomeoGroups.LongCycles.no_escaping_orbit
 ## Statement
 
 Suppose a sequence of pairwise disjoint clopen sets is locally
-finite and each member meets the homeomorphism orbit of a point $x$.
+finite and each member meets the [homeomorphism orbit](../properties/finitely-many-orbits.md) of a point $x$.
 Then the space admits a
 [homeomorphism of infinite order](../properties/torsion-homeomorphism-group.md).
 

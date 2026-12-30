@@ -1,7 +1,7 @@
 ---
 name: A compact preimage of Cantor space in a non-scattered Čech-complete space
 kind: general
-concerns: {properties: [cech-complete, scattered, compact, contains-cantor-set]}
+concerns: {properties: [cech-complete, scattered, compact]}
 status: lean
 lean: TopologyByExample.CechCompleteSpace.exists_compact_surjection
 ---

@@ -10,7 +10,7 @@ lean: TopologyByExample.HomeoGroups.bounded_on_orbit
 Let $X$ be [zero-dimensional](../properties/zero-dimensional.md) and
 have a [torsion homeomorphism group](../properties/torsion-homeomorphism-group.md).
 For every continuous $g:X\to\mathbb R$ and every $x\in X$, the
-restriction of $g$ to the homeomorphism orbit of $x$ is bounded above.
+restriction of $g$ to the [homeomorphism orbit](../properties/finitely-many-orbits.md) of $x$ is bounded above.
 
 ## Proof
 
@@ -23,3 +23,8 @@ These clopen sets are pairwise disjoint. Since $t_n\ge n$, every
 point has a neighbourhood meeting only finitely many of them. The
 [clopen family construction](clopen-families-torsion-orbits.md)
 now gives a homeomorphism of infinite order. $\blacksquare$
+
+## Remarks
+
+Applying the result to $-g$ shows that $g$ is also bounded below on
+each orbit.

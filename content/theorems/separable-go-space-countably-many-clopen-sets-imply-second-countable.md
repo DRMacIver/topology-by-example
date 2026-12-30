@@ -17,8 +17,8 @@ is [second countable](../properties/second-countable.md).
 
 Fix a compatible order and a countable dense set $D$. Form a countable
 family from all clopen sets and all open rays with endpoint in $D$.
-We show that intersections of two members give a base. Recall that
-strict rays are open. At any point of such a ray, a convex
+We show that intersections of two members give a base. All
+strict rays are open. Indeed, at any point of such a ray, a convex
 neighbourhood avoiding the endpoint lies entirely in the ray.
 
 Let $V$ be a convex neighbourhood of $x$. If its interior contains

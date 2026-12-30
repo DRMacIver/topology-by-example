@@ -1014,6 +1014,18 @@
   notes: >-
     Not read directly. Theorem A is cited as in Juhász, Tkachuk and Wilson, arXiv 1610.04506.
 
+- id: kakol-leiderman-2021-distinguished
+  kind: reference
+  authors: [Jerzy Kąkol, Arkady Leiderman]
+  title: A characterization of X for which spaces C_p(X) are distinguished and its applications
+  year: 2021
+  journal: Proceedings of the American Mathematical Society, Series B
+  volume: 8
+  pages: 86–99
+  doi: 10.1090/bproc/76
+  url: https://arxiv.org/abs/2011.14299
+  notes: Theorem 3.4 and its proof were checked in the arXiv version.
+
 - id: malykhin-1981-luzin
   kind: reference
   authors: [V. I. Malykhin]

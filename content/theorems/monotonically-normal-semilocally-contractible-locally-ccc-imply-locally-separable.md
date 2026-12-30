@@ -28,4 +28,4 @@ Since $U$ is open, $D\cap U$ is dense in $U$. $\blacksquare$
 ## Remarks
 
 If the whole space satisfies the countable chain condition, it is
-weakly Lindelöf and hence [separable](locally-separable-weakly-lindelof-implies-separable.md).
+[weakly Lindelöf](countable-chain-condition-implies-weakly-lindelof.md) and hence [separable](locally-separable-weakly-lindelof-implies-separable.md).

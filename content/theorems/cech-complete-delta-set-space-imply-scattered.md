@@ -5,6 +5,8 @@ hypotheses: [cech-complete, delta-set-space]
 conclusion: scattered
 status: lean
 lean: TopologyByExample.CechCompleteSpace.scattered_of_deltaSetSpace
+references:
+  - {source: kakol-leiderman-2021-distinguished, locator: "Theorem 3.4 (arXiv version)", note: "this theorem"}
 ---
 ## Statement
 

@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [cech-complete, scattered, compact]}
 status: lean
 lean: TopologyByExample.CechCompleteSpace.scattered_of_compact_subspaces
+references:
+  - {source: kakol-leiderman-2021-distinguished, locator: "proof of Theorem 3.4 (arXiv version)", note: "states this criterion"}
 ---
 ## Statement
 

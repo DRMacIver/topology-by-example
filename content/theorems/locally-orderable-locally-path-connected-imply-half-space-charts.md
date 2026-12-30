@@ -11,7 +11,6 @@ lean: TopologyByExample.LocallyOrderableSpace.variableHalfSpace
 A [locally orderable](../properties/locally-orderable.md),
 [locally path connected](../properties/locally-path-connected.md)
 space is [locally a Euclidean half-space](../properties/locally-euclidean-half-space.md).
-Dimensions zero and one suffice.
 
 ## Proof
 
@@ -24,5 +23,6 @@ Consequently an isolated point of a component would be clopen in it
 and would exhaust it. The nonsingleton components therefore have no
 isolated points, so they admit
 [half-line charts](locally-orderable-locally-path-connected-not-has-isolated-point-implies-locally-half-line.md).
-These are charts in the whole space since the components are open.
+These are charts in the whole space since the components are open,
+and only dimensions zero and one occur.
 $\blacksquare$

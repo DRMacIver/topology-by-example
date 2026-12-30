@@ -13,6 +13,10 @@ moving strictly forward rules out finite order. Overlapping intervals
 allow noncommuting slides, and disjoint intervals let us move some
 point while fixing any one point specified in advance.
 
+Question 47 was already answered by a
+[general theorem](../../content/theorems/dense-isolated-go-space.md) in
+the library. It is recorded here as an implication between properties.
+
 46. [`go-space nowhere-locally-compact ~totally-disconnected`](../../content/theorems/go-space-nowhere-locally-compact-imply-totally-disconnected.md)
 47. [`go-space dense-isolated-points ~totally-disconnected`](../../content/theorems/go-space-dense-isolated-points-imply-totally-disconnected.md)
 48. [`go-space ~totally-path-disconnected countable-homeomorphism-group`](../../content/theorems/go-space-nonconstant-path-implies-uncountable-homeomorphism-group.md)
