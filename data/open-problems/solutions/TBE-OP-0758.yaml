@@ -1,22 +1,34 @@
 problem_id: TBE-OP-0758
-resolution: literature_resolution
-side: consistent
-points: 0
-points_waived: true
-date: "2026-12-26"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0758
-forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
-notes: >-
-  Under Martin's axiom at ℵ₁ the graph of the tips of a branch space
-  over a Q-set of size ℵ₁ supplies the metacompact normal nonmetrizable
-  Moore space in the conclusion, without using the premise. The reduction
-  also holds in ZFC from a normal Moore space failing collectionwise
-  Hausdorffness. The unrestricted reduction in ZFC remains open.
-  Since the premise is not used, the points are waived. Tall's commentary
-  on Question A3 (van Mill and Reed, Open Problems in Topology, p. 24)
-  already records the reduction from a normal first countable space that is
-  not collectionwise Hausdorff.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    points: 0
+    points_waived: true
+    date: "2026-12-26"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.MooreGraphSolution.op0758
+    forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+    notes: >-
+      Under Martin's axiom at ℵ₁ the graph of the tips of a branch space
+      over a Q-set of size ℵ₁ supplies the metacompact normal nonmetrizable
+      Moore space in the conclusion, without using the premise. The reduction
+      also holds in ZFC from a normal Moore space failing collectionwise
+      Hausdorffness. The unrestricted reduction in ZFC remains open.
+      Since the premise is not used, the points are waived. Tall's commentary
+      on Question A3 (van Mill and Reed, Open Problems in Topology, p. 24)
+      already records the reduction from a normal first countable space that is
+      not collectionwise Hausdorff.
+  - resolution: proved
+    date: "2026-12-29"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Claude Code / Codex
+    model: Claude Sonnet 5.6 / GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0758.proved
+    points: 180
+    notes: >-
+      A normal nonmetrizable Moore space yields a normal nonmetrizable metacompact Moore space. The
+      full implication removes the additional hypothesis of the earlier consistency argument.

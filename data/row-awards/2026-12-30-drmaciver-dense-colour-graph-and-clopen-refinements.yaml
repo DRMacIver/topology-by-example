@@ -1,0 +1,18 @@
+id: 2026-12-30-drmaciver-dense-colour-graph-and-clopen-refinements
+date: "2026-12-30"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-30-1907-90801d003
+head_snapshot: 2026-12-30-2039-519928dc3
+delta_bits_mature: 0.002026
+points: 6
+commit: "519928dc3"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the fifty-eight pull requests #2713 to #2821 merged in #2879: the dense colour
+  graph, clopen refinements by traces and by measure, the two-circle space, interval-coloured
+  Souslin trees, stars of good ultrafilters and Good's ordinal Dowker space. The counting
+  method did not change.

@@ -1,18 +1,33 @@
 problem_id: TBE-OP-0788
-resolution: literature_resolution
-side: consistent_not
-date: "2026-12-19"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-points: 90
-lean_declaration: TopologyByExample.OpenProblems.Resolved.OstaszewskiCharacter.not_small_character
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-notes: >-
-  Negative consistency direction only. Under Jensen's diamond, the one-point
-  compactification from Spaces.CompactHausdorffOstaszewski is hereditarily
-  separable and hereditarily normal. First countability fails only at infinity,
-  where the character is at least ℵ₁ and at most the weight, bounded by 𝔠.
-  Diamond implies CH, giving equality at infinity. The positive consistency
-  question in Nyikos's Problem 11 remains open here.
+awards:
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-19"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    points: 90
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.OstaszewskiCharacter.not_small_character
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    notes: >-
+      Negative consistency direction only. Under Jensen's diamond, the one-point
+      compactification from Spaces.CompactHausdorffOstaszewski is hereditarily
+      separable and hereditarily normal. First countability fails only at infinity,
+      where the character is at least ℵ₁ and at most the weight, bounded by 𝔠.
+      Diamond implies CH, giving equality at infinity. The positive consistency
+      question in Nyikos's Problem 11 remains open here.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0788.proved
+    forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
+    points: 90
+    notes: >-
+      In the incidence model used for TBE-OP-4911, separable compact T₅ spaces are hereditarily
+      Lindelöf by the countable chain condition. Perfect normality then gives countable character.
+      This complements the previously certified negative side.

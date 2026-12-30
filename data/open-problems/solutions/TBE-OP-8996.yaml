@@ -1,0 +1,13 @@
+problem_id: TBE-OP-8996
+resolution: disproved
+date: "2026-12-29"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp8996.disproved
+notes: >-
+  Countable dense homogeneity and separability bound the size of an embedded copy of βℕ by the
+  continuum. Cantor’s theorem and the cardinality of the ultrafilter space contradict that
+  bound.
+points: 10

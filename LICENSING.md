@@ -155,6 +155,9 @@ their text is not reproduced.
   direction of Lucas Wiman; the upstream authors have not reviewed it. A later generalisation
   in `Spaces/SparseTwin015.lean` removes the unused torsion-freeness argument from
   `boundedIndependent_insert_of_not_forbidden` and `bounded_deletion` in `FiniteCombinatorics`.
+  Under the same Apache-2.0 licence, `OpenProblems/Resolved/TbeOp2394.lean` adapts the
+  fusion and extension arguments from the local Wallace port to rational coefficients
+  with prescribed integral limit points.
 - **The Lean 4 companion of V. de O. Rodrigues, *Determining the Rearrangement Number***
   (arXiv:2607.18726, a preprint; Copyright 2026 Vinicius de Oliveira Rodrigues, Apache-2.0;
   <https://github.com/vo-rodrigues/rr-equals-nonmeager-paper>, directory `lean/NonMRR/`, commit
@@ -329,3 +332,8 @@ pinned Mathlib. `DowkerWatson.lean` applies this project's product criterion
 and catalogue definitions. The [source notices](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/blob/90450c46ea960b17e85f564ebf727fd0f4b87ae4/NOTICE)
 credit The Formal Conjectures Authors for the earlier problem statements and
 David R. MacIver and contributors for the Balogh developments consulted.
+
+`OpenProblems/Resolved/TbeOp0270.lean` adapts the coding, scheduling and
+reservation games from Li's `DowkerConstruction.lean` under the same Apache-2.0
+licence. It adds tests for separating discrete families of closed sets and
+allows the games to reserve the values of those tests.
