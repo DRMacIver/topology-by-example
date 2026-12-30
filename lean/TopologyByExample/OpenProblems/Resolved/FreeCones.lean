@@ -17,6 +17,9 @@ disjoint cones of the space of maximal branches is hereditarily Lindelöf.
 
 This file was written by Claude Opus 5.6 (Anthropic's AI model) working under the direction of
 Deklan Webster.
+
+Codex (OpenAI's AI model), working under the direction of David R. MacIver,
+moved the shared lemmas to the main library.
 -/
 
 public section
@@ -29,45 +32,6 @@ namespace TopologyByExample.OpenProblems.Resolved.FreeTree
 local notation "Ω₁" => OrdinalCombinatorics.OmegaOne
 
 variable {f : Ω₁ → Row}
-
-theorem InTree.congr {α : Ω₁} {x y : Ω₁ → ℤ} (h : InTree f α x) (hx : Agree α x y) :
-    InTree f α y := by
-  obtain ⟨m, hm⟩ := h
-  exact ⟨m, hx.symm.trans hm⟩
-
-theorem inTree_row (α : Ω₁) (n : ℕ) : InTree f α (f α n) := ⟨n, fun _ _ => rfl⟩
-
-theorem On.inTree {u : Node} {x : Ω₁ → ℤ} (h : On f u x) : InTree f u.1 x := ⟨u.2, h⟩
-
-theorem Free.mono (hf : Free f) {α β : Ω₁} {x : Ω₁ → ℤ} (h : InTree f α x) (hβ : β ≤ α) :
-    InTree f β x := by
-  rcases hβ.eq_or_lt with rfl | hβ
-  · exact h
-  · obtain ⟨m, hm⟩ := h
-    exact (hf.initial α m β hβ).congr (Agree.mono hm hβ.le).symm
-
-/-- Every node lies on a function which belongs to the tree at a given level. -/
-theorem Free.exists_inTree (hf : Free f) (u : Node) (α : Ω₁) : ∃ x, InTree f α x ∧ On f u x := by
-  rcases le_or_gt α u.1 with h | h
-  · exact ⟨f u.1 u.2, hf.mono (inTree_row _ _) h, fun _ _ => rfl⟩
-  · obtain ⟨n, hn⟩ := hf.extend α u.1 h u.2
-    exact ⟨f α n, inTree_row _ _, hn⟩
-
-/-- A set of nodes is reflected at arbitrarily high levels. -/
-theorem Free.reflect_one (hf : Free f) (𝒱 : Set Node) (α₀ : Ω₁) : ∃ α > α₀, ∀ y, InTree f α y →
-    ∀ b ∈ 𝒱, On f b y → ∃ b' ∈ 𝒱, b'.1 < α ∧ On f b' y := by
-  obtain ⟨α, hα, h⟩ := hf.reflect {p | p.2 ∈ 𝒱} α₀
-  refine ⟨α, hα, fun y hy b hb hby => ?_⟩
-  obtain ⟨m, hm⟩ := hf.mono hy hα.le
-  obtain ⟨α', n, h1, h2, h3⟩ := hf.split α₀ m (y α₀ + 1)
-  obtain ⟨x, hx, hx'⟩ := hf.exists_inTree (α', n) α
-  have hxy : ¬ Agree α x y := fun H => by
-    have h4 : x α₀ = f α' n α₀ := hx' α₀ h1
-    have h5 := H α₀ hα
-    lia
-  obtain ⟨k, hk⟩ := hf.mono hx hα.le
-  obtain ⟨q, hq, h4, h5, h6⟩ := h x y hx hy hxy ((α₀, k), b) hb hk hby
-  exact ⟨q.2, hq, h4.2, h6⟩
 
 /-- No function belongs to the tree at all levels. -/
 theorem Free.exists_not_inTree (hf : Free f) (x : Ω₁ → ℤ) : ∃ α, ¬ InTree f α x := by
