@@ -1,25 +1,42 @@
 problem_id: TBE-OP-3721
-resolution: literature_resolution
-side: consistent
-date: "2026-12-27"
-contributor: "Deklan Webster"
-github: deklanw
-agent: "Claude Code"
-model: "Claude Opus 5.6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op3721_of_principle
-forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
-notes: >-
-  Consistency here is relative to a supercompact cardinal. In the extension of a model with
-  a supercompact cardinal by that many Cohen reals, every function F assigning natural
-  numbers to pairs of a point and a subset of a set J is controlled by finite sets: a subset
-  z of J can be prescribed on a small finite set while F(x, z) and F(y, z) stay below bounds
-  that depend only on the points and on sizes. Let D be a closed discrete set in a regular
-  first countable countably paracompact space. For each colouring of D by natural numbers
-  take a locally finite open family whose k-th member contains the points of colour k, and
-  let F record, for a point x and a colouring, the index of a basic neighbourhood of x that
-  misses all later members and lies in the member of its own colour. The bounds given by the
-  principle yield a locally finite open expansion of D, and by regularity a discrete one.
-  This is a case of Burke's theorem (Proc. Amer. Math. Soc. 92 (1984)), proved there from
-  the product measure extension axiom; the use of Cohen reals follows the idea of Dow, Tall
-  and Weiss.
-points: 30
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-27"
+    contributor: "Deklan Webster"
+    github: deklanw
+    agent: "Claude Code"
+    model: "Claude Opus 5.6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.op3721_of_principle
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.FiniteControl.principleConsistent
+    notes: >-
+      Consistency here is relative to a supercompact cardinal. In the extension of a model with
+      a supercompact cardinal by that many Cohen reals, every function F assigning natural
+      numbers to pairs of a point and a subset of a set J is controlled by finite sets: a subset
+      z of J can be prescribed on a small finite set while F(x, z) and F(y, z) stay below bounds
+      that depend only on the points and on sizes. Let D be a closed discrete set in a regular
+      first countable countably paracompact space. For each colouring of D by natural numbers
+      take a locally finite open family whose k-th member contains the points of colour k, and
+      let F record, for a point x and a colouring, the index of a basic neighbourhood of x that
+      misses all later members and lies in the member of its own colour. The bounds given by the
+      principle yield a locally finite open expansion of D, and by regularity a discrete one.
+      This is a case of Burke's theorem (Proc. Amer. Math. Soc. 92 (1984)), proved there from
+      the product measure extension axiom; the use of Cohen reals follows the idea of Dow, Tall
+      and Weiss.
+    points: 30
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp3721.disproved
+    forcing_declaration: TopologyByExample.Forcing.model7aConsistentWithZFC
+    points: 30
+    notes: >-
+      Under Martin's axiom for σ-centred posets and the failure of CH, code the countable ordinals
+      by distinct binary sequences. Isolated points linking tips to copies of ω₁ allow Q-set
+      separation to give countable paracompactness and collectionwise Hausdorffness. A discrete
+      expansion would impose uniform bounds on heights that two codes sharing a prefix contradict.
+      This complements the positive consistency result relative to a supercompact cardinal.

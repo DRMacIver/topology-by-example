@@ -1,0 +1,16 @@
+problem_id: TBE-OP-0737
+resolution: literature_resolution
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0737.proved0737
+forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+points: 90
+notes: >-
+  Under CH, attaching closed lines to an open cylinder gives a connected Hausdorff pseudocompact
+  Moore surface that fails countable compactness. Pairwise diverging graphs capture sequences in
+  compact chart rectangles. This gives the existence result of Tree and Watson, Two Moore
+  manifolds, and leaves ZFC existence open here.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-4702
+resolution: equivalent
+side: equivalent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4702.equivalent
+equivalent_to: TBE-OP-4605
+points: 20
+notes: >-
+  Gluing the two compact polyhedra at vertices converts an extension preorder comparison into an
+  extension equivalence. The wedge retracts onto each factor, so equality of ranks for
+  equivalent polyhedra gives the preorder inequality. The converse follows by symmetry. The
+  truth value remains open.
