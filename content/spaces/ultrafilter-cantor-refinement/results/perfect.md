@@ -14,6 +14,7 @@ Under [CH](../../../axioms/ch.md) the refinement is
 
 The [coordinate map](../submetrizable.md) has
 [countable closure differences](closures.md).
-The ordinary Cantor set is perfectly normal, so the
+It is a continuous injection into a second-countable space, so the
+refinement is $T_1$. Both spaces are zero-dimensional, so the
 [perfect normality theorem](../../../theorems/countable-closure-difference-perfect.md)
-applies to these two zero-dimensional spaces. $\blacksquare$
+applies. $\blacksquare$

@@ -1125,6 +1125,14 @@ Rothberger selection across coordinate slices and diagonals.
 sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
 extremally disconnected example and its product obstruction.
 
+### Ultrafilter rows and a refinement of the Cantor set
+
+`Theorems/UltrafilterRows` studies topologies given by countably many
+ultrafilter limits at each point, with criteria for separation, countable
+extent and shrinking from closures under a coordinate map.
+`Spaces/UltrafilterRows` assigns simultaneous limits on the Cantor set and
+gives a separable locally countable space that is shrinking exactly under CH.
+
 ### Prescribed thresholds for powers of a Lindelöf group
 
 `Spaces.PengWuPowers.Threshold` gives, for each positive n, a subgroup

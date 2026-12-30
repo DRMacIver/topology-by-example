@@ -40,16 +40,18 @@ Choose $a_x(i,n)\in A_i(x)$ so that the array converges to $x$
 off finite sets of entries. For instance, use the ball of radius
 $1/(1+i+n)$ for a compatible metric.
 
-Fix a free [ultrafilter](../../glossary/filter-and-ultrafilter.md)
-$p$ on $\mathbb N$. Give $C$ the
-[ultrafilter row topology](../../theorems/ultrafilter-rows.md)
-for these arrays. Thus $U$ is open precisely when for every $x\in U$
+Let $p$ be the free [ultrafilter](../../glossary/filter-and-ultrafilter.md)
+on $\mathbb N$ supplied by the theorem on
+[ultrafilter limits of rows](../../theorems/ultrafilter-rows.md).
+Give $C$ the topology defined there by these arrays.
+Thus $U$ is open precisely when for every $x\in U$
 and every $i$ we have $\{n:a_x(i,n)\in U\}\in p$.
 
 ## Description
 
 This [locally countable](locally-countable.md) space has a
-[countable dense set](separable.md) of isolated points. Every
+[countable dense set](separable.md) of
+[isolated points](dense-isolated-points.md). Every
 convergent sequence is [eventually constant](sequentially-discrete.md).
 The designated rows nevertheless guarantee
 [simultaneous closure points](results/common-closure.md), giving

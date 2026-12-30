@@ -8,8 +8,8 @@ order: 30
 ## Statement
 
 Under the [continuum hypothesis](../../../axioms/ch.md), for every
-subset $B$ the ordinary closure of $B$ differs from its closure in the
-[refinement](../index.md) by at most countably many points.
+subset $B$ all but countably many points of the ordinary closure of $B$
+lie in its closure in the [refinement](../index.md).
 
 ## Proof
 

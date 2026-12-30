@@ -13,8 +13,7 @@ is [shrinking](../../../properties/shrinking.md).
 ## Proof
 
 The [extra rows](closures.md) give countable closure differences.
-[Local countability](../locally-countable.md) gives countable
-tightness and [submetrizability](../submetrizable.md) gives the
-Hausdorff property. Apply the
+[Submetrizability](../submetrizable.md) gives the Hausdorff property,
+and both spaces are zero-dimensional. Apply the
 [hereditary shrinking criterion](../../../theorems/countable-closure-difference-shrinking.md)
 using the [cardinality bound](../cardinality-c.md). $\blacksquare$
