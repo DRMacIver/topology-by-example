@@ -137,7 +137,7 @@
 - id: dispersion-and-clopens
   name: Dispersion sets and clopen structure
   spaces: [mixed-limits, incidence-chain-without-ends, complete-erdos-dispersion-space, complete-metric-biconnected-space,
-           oscillatory-punctiform-graph, compact-clopen-transversal,
+           oscillatory-punctiform-graph, compact-clopen-transversal, clopen-refinement,
            clopen-dispersion-tree, dispersion-point-double,
            countable-deletion-apex, partial-binary-rows]
 - id: compact-hausdorff-banach
