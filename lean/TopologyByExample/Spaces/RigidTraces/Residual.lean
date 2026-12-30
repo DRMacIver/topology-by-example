@@ -48,13 +48,13 @@ theorem gdelta_zeros : IsGδ frequentZeros := by
     have he : {x : Branch | ∃ m ≥ n, x m = 0} =
         ⋃ m, ⋃ (_ : m ≥ n), (fun x : Branch ↦ x m) ⁻¹' {0} := by
       ext x
-      simp only [mem_setOf_eq, mem_iUnion, mem_preimage, mem_singleton_iff, exists_prop]
+      simp only [mem_ofPred_eq, mem_iUnion, mem_preimage, mem_singleton_iff, exists_prop]
     rw [he]
     exact isOpen_iUnion fun m ↦ isOpen_iUnion fun _ ↦
       (isOpen_discrete _).preimage (continuous_apply m)
   have he : frequentZeros = ⋂ n, {x : Branch | ∃ m ≥ n, x m = 0} := by
     ext x
-    simp only [frequentZeros, mem_iInter, mem_setOf_eq]
+    simp only [frequentZeros, mem_iInter, mem_ofPred_eq]
   rw [he]
   exact .iInter_of_isOpen h
 
