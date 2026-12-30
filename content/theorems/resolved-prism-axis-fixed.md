@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [connected, fixed-point-property, strongly-choquet, submetrizable, has-cut-point, has-countable-dispersion-set]
 status: lean
-lean: TopologyByExample.LuzinResolution.Axis.fixed
+lean: TopologyByExample.LuzinResolution.Axis.properties
 ---
 ## Statement
 
@@ -17,8 +17,9 @@ It is [connected](../properties/connected.md),
 [submetrizable](../properties/submetrizable.md), and has the
 [fixed-point property](../properties/fixed-point-property.md).
 
-The cut points are exactly the interior positions. The rational
-positions form a countable dispersion set.
+The [cut points](../glossary/cut-and-dispersion-points.md) are exactly
+the points $p_t$ with $-1<t<1$. The axis
+[has a countable dispersion set](../properties/has-countable-dispersion-set.md).
 
 ## Proof
 
@@ -35,8 +36,10 @@ $p\mapsto\tau(p)-\tau(f(p))$ is continuous. It is nonpositive at
 $p_{-1}$ and nonnegative at $p_1$. Connectedness gives a zero, which
 is a fixed point by injectivity of $\tau$.
 
-Deleting an endpoint leaves an interval. Deleting an interior point
-leaves two nonempty relatively open rays. Every connected set with two
-distinct positions projects onto a set containing an interval between
-them, so meets the rational positions.
+Deleting $p_{-1}$ or $p_1$ leaves the part of the axis over a half-open
+interval, which is connected. Deleting $p_t$ with $-1<t<1$ leaves two
+disjoint nonempty relatively open sets, one on each side. Finally, the
+points at rational positions form a countable set. Every connected set
+with two distinct positions projects onto a set containing the interval
+between them, so it contains a point at a rational position.
 $\blacksquare$

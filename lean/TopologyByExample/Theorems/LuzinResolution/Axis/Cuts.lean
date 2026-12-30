@@ -76,6 +76,30 @@ theorem cut (p : Points E) (hp : pos p ∈ Ioo (-1 : ℝ) 1) :
       from ⟨hp.1.le, hp.2.le⟩)
   exact hq (injective_pos E he)
 
+/-- The cut points are exactly the interior positions. -/
+theorem cut_iff (h : Thin E) (p : Points E) :
+    ¬IsPreconnected ({p}ᶜ : Set (Points E)) ↔ pos p ∈ Ioo (-1 : ℝ) 1 := by
+  refine ⟨fun hn ↦ ?_, cut p⟩
+  by_contra hp
+  apply hn
+  have hb := position p.property
+  rcases eq_or_lt_of_le hb.1 with he | hl
+  · have hs : ({p}ᶜ : Set (Points E)) = pos ⁻¹' Ioi (pos p) := by
+      ext q
+      change q ≠ p ↔ pos p < pos q
+      exact ⟨fun hq ↦ lt_of_le_of_ne (he.symm.le.trans (position q.property).1)
+        (fun e ↦ hq (injective_pos E e.symm)), fun hq e ↦ hq.ne (congrArg pos e.symm)⟩
+    rw [hs]
+    exact trace h isPreconnected_Ioi
+  have he : pos p = 1 := le_antisymm hb.2 (not_lt.mp fun hr ↦ hp ⟨hl, hr⟩)
+  have hs : ({p}ᶜ : Set (Points E)) = pos ⁻¹' Iio (pos p) := by
+    ext q
+    change q ≠ p ↔ pos q < pos p
+    exact ⟨fun hq ↦ lt_of_le_of_ne ((position q.property).2.trans he.ge)
+      (fun e ↦ hq (injective_pos E e)), fun hq e ↦ hq.ne (congrArg pos e)⟩
+  rw [hs]
+  exact trace h isPreconnected_Iio
+
 theorem has_cut (h : Thin E) : HasCutPoint (Points E) where
   toPreconnectedSpace := (connected h).toPreconnectedSpace
   exists_point := ⟨atPos E 0 (by simp), cut _ (by
@@ -109,6 +133,14 @@ theorem dispersion (E : Set ℝ) : HasCountableDispersionSet (Points E) := by
       (mem_image_of_mem _ ha) (mem_image_of_mem _ hb) ⟨hr.le, hr'.le⟩
     exact hs hz ⟨r, hz'.symm⟩
   exact injective_pos E (le_antisymm (le_of_not_gt (hlt hq hp)) (le_of_not_gt (hlt hp hq)))
+
+/-- The properties of a midpoint axis that need only thin sites. -/
+theorem properties (h : Thin E) :
+    ConnectedSpace (Points E) ∧ StronglyChoquetSpace (Points E) ∧
+      SubmetrizableSpace (Points E) ∧ FixedPointProperty (Points E) ∧
+      (∀ p : Points E, ¬IsPreconnected ({p}ᶜ : Set (Points E)) ↔
+        pos p ∈ Ioo (-1 : ℝ) 1) ∧ HasCountableDispersionSet (Points E) :=
+  ⟨connected h, choquet E, submetric E, fixed h, cut_iff h, dispersion E⟩
 
 end Axis
 

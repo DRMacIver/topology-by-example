@@ -14,6 +14,7 @@ Write $p_t$ for the unique point in the
 [midpoint section](resolved-prism-midpoint-section.md)
 above $(t,0,0)$. For every interval $J\subseteq[-1,1]$
 the set $A(J)=\{p_t:t\in J\}$ is connected whenever it is nonempty.
+The set $A([-1,1])$ is called the **midpoint axis**.
 
 ## Proof
 

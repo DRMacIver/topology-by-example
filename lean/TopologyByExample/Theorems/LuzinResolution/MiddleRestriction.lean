@@ -66,6 +66,13 @@ def restriction (h : Thin E) (hu : Placed E U) :
   continuous_toFun := (continuous_subtypeVal.comp continuous_subtypeVal).subtype_mk _
   continuous_invFun := (continuous_subtypeVal.subtype_mk _).subtype_mk _
 
+/-- The inclusion itself restricts to a homeomorphism of the
+distinguished subspaces. -/
+theorem restriction_val (h : Thin E) (hu : Placed E U) :
+    ∃ e : singletons (Section E) ≃ₜ singletons (Space E),
+      ∀ p, (e p).val = p.val.val :=
+  ⟨restriction h hu, fun _ ↦ rfl⟩
+
 end Midpoint
 
 end TopologyByExample.LuzinResolution

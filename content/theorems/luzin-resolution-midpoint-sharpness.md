@@ -27,10 +27,9 @@ height by [moving a singleton](resolved-prism-moving-images.md).
 All these points belong to $M_E$, which is therefore dense.
 The section meets every exceptional fibre, so the
 [subspace criterion](resolved-prism-subspaces.md)
-rules out metrizability.
+rules out metrizability. $\blacksquare$
 
-In particular $M_E$ cannot be pseudocompact,
+In particular $M_E$ cannot be [pseudocompact](resolved-prism-nullhomotopy.md),
 [$\sigma$-compact](resolved-prism-sigma-compact.md)
 or a [Lindelöf $\Sigma$-space](resolved-prism-lindelof-sigma.md).
 Each of those domain assumptions would force a metrizable image.
-$\blacksquare$

@@ -13,13 +13,15 @@ and $P$ is a connected separable metric space. Let
 $H:P\times M\to X_E$ be continuous into a
 [resolved prism](resolved-prism.md) satisfying the
 [Luzin condition](luzin-resolution-sites.md).
-Outside a single countable set of sites, each exceptional fibre
-is either missed or contains the whole trajectory $H[P\times\{m\}]$,
-for every $m\in M$. The parameter space need not be compact.
+There is a countable set of sites such that, for every other site $x$
+and every $m\in M$, the trajectory $H[P\times\{m\}]$ either misses the
+exceptional fibre $F_x$ or lies inside it. The parameter space need
+not be compact.
 
 ## Proof
 
-Fix a countable dense sequence $(s_n)$ in $P$ and label $(s,m)$ by
+If $P$ is empty there is nothing to prove. Otherwise fix a dense
+sequence $(s_n)$ in $P$ and label $(s,m)$ by
 $$
 \left(s,\,(\pi H(s_n,m))_{n\ge0}\right),
 $$

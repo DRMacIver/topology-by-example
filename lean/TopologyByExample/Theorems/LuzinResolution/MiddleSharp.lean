@@ -55,9 +55,9 @@ theorem nonmetric (h : Thin E) (hu : ¬E.Countable) {K : Set (Space E)}
 
 /-- Thus the nullhomotopic embedding has dense nonmetrizable image. -/
 theorem sharp (h : Thin E) (hb : ∀ x ∈ E, |x| ≤ 1) (hu : ¬E.Countable) :
-    ∃ f : C(Section E, Space E), IsEmbedding f ∧ DenseRange f ∧
+    ∃ f : C(Section E, Space E), ⇑f = Subtype.val ∧ IsEmbedding f ∧ DenseRange f ∧
       f.Nullhomotopic ∧ ¬MetrizableSpace (range f) := by
-  refine ⟨⟨Subtype.val, continuous_subtypeVal⟩, IsEmbedding.subtypeVal,
+  refine ⟨⟨Subtype.val, continuous_subtypeVal⟩, rfl, IsEmbedding.subtypeVal,
     (dense E).denseRange_subtypeVal, null E, ?_⟩
   change ¬MetrizableSpace (range (Subtype.val : Section E → Space E))
   rw [Subtype.range_val]
@@ -66,13 +66,13 @@ theorem sharp (h : Thin E) (hb : ∀ x ∈ E, |x| ≤ 1) (hu : ¬E.Countable) :
 theorem not_sigma (h : Thin E) (hb : ∀ x ∈ E, |x| ≤ 1) (hu : ¬E.Countable) :
     ¬SigmaCompactSpace (Section E) := by
   intro hs
-  obtain ⟨f, -, -, hn, hm⟩ := sharp h hb hu
+  obtain ⟨f, -, -, -, hn, hm⟩ := sharp h hb hu
   exact hm ((h.sigma_null_iff f).mp hn)
 
 theorem not_pseudocompact (h : Thin E) (hb : ∀ x ∈ E, |x| ≤ 1) (hu : ¬E.Countable) :
     ¬PseudocompactSpace (Section E) := by
   intro hs
-  obtain ⟨f, -, -, hn, hm⟩ := sharp h hb hu
+  obtain ⟨f, -, -, -, hn, hm⟩ := sharp h hb hu
   exact hm ((h.null_iff_metrizable f).mp hn)
 
 /-- Every compact subspace is nevertheless metrizable. -/

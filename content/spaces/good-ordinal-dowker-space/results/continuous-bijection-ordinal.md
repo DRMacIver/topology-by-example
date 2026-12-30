@@ -6,9 +6,11 @@ order: 40
 ---
 ## Statement
 
-The space has a continuous bijection to the ordinary space of
-countable ordinals. The codomain embeds in a $W$-group, whereas
-the domain does not.
+The space has a continuous bijection to the
+[ordinary space of countable ordinals](../../omega-one/index.md).
+The codomain
+[embeds in a topological $W$-group](../../../properties/embeds-in-w-group.md),
+whereas the domain does not.
 
 ## Proof
 

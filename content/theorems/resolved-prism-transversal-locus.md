@@ -1,5 +1,5 @@
 ---
-name: 'The obstruction to local second countability survives restriction to a transversal'
+name: 'The obstruction to local second countability survives in subspaces meeting every exceptional fibre'
 kind: general
 concerns:
   properties: [locally-second-countable, second-countable]

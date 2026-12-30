@@ -4,7 +4,7 @@ kind: general
 concerns:
   properties: [contractible, locally-contractible]
 status: lean
-lean: TopologyByExample.LuzinResolution.Midpoint.continuous_push
+lean: TopologyByExample.LuzinResolution.Midpoint.motion
 ---
 ## Statement
 

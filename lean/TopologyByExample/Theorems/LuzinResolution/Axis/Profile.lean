@@ -80,6 +80,12 @@ theorem no_lindelofSigma (h : Thin E) (hu : Throughout E) : ¬LindelofSigma (Poi
   obtain ⟨f, hf, hm⟩ := inclusion h hu
   exact hm ((h.lindelofSigma_null_iff hs f).mp hf)
 
+/-- The countability and compactness properties excluded by sites throughout. -/
+theorem smallness (h : Thin E) (hu : Throughout E) :
+    (∀ p : Points E, p ∈ Components.locus (Points E)) ∧ ¬Develop.Semi (Points E) ∧
+      ¬PseudocompactSpace (Points E) ∧ ¬LindelofSigma (Points E) :=
+  ⟨every_locus h hu, nonsemi h hu, no_pseudocompact h hu, no_lindelofSigma h hu⟩
+
 end Axis
 
 end TopologyByExample.LuzinResolution

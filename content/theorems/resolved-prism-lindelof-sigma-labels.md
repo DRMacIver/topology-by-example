@@ -21,8 +21,9 @@ occurs on the whole fibre.
 
 ## Proof
 
-Take a compact cover and its countable external network
-$\mathcal N$ in $M$. For $A\in\mathcal N$ and $W$ in a countable
+Take a cover of $M$ by compact sets and a countable family
+$\mathcal N$ as in the definition of a Lindelöf $\Sigma$-space.
+For $A\in\mathcal N$ and $W$ in a countable
 basis of $Y$, let $S(A,W)$ be the set of sites whose fibres meet
 $f[A\cap g^{-1}(W)]$. Exclude the sites in
 $$

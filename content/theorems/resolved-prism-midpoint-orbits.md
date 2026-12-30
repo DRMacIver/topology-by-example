@@ -1,10 +1,10 @@
 ---
-name: 'The midpoint section retains the distinguished subspace'
+name: 'Singleton components of the non-second-countable locus agree in the prism and its midpoint section'
 kind: general
 concerns:
   properties: [finitely-many-orbits, locally-second-countable, connected]
 status: lean
-lean: TopologyByExample.LuzinResolution.Midpoint.restriction
+lean: TopologyByExample.LuzinResolution.Midpoint.restriction_val
 ---
 ## Statement
 

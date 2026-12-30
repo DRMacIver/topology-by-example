@@ -83,11 +83,13 @@ private theorem crossing (hj : IsPreconnected J) (h : J = P ∪ Q)
   subst w
   simp at hw'
 
-/-- A partition with returns in both pieces would have to cross
-outside the thin set. -/
-theorem no_split (h : Thin E) (hj : IsPreconnected J) (hc : IsClosed J)
+/-- If both pieces of a partition return on both sides, their common
+boundary is nonempty and perfect, so it is not contained in a thin set. -/
+theorem perfect_boundary (hj : IsPreconnected J) (hc : IsClosed J)
     (hp : P.Nonempty) (hq : Q.Nonempty) (he : J = P ∪ Q) (hd : Disjoint P Q)
-    (hp' : Returns P J) (hq' : Returns Q J) (hs : closure P ∩ closure Q ⊆ E) : False := by
+    (hp' : Returns P J) (hq' : Returns Q J) :
+    (closure P ∩ closure Q).Nonempty ∧ Perfect (closure P ∩ closure Q) ∧
+      ∀ E : Set ℝ, Thin E → ¬(closure P ∩ closure Q ⊆ E) := by
   have hP : P ⊆ J := he.symm ▸ subset_union_left
   have hQ : Q ⊆ J := he.symm ▸ subset_union_right
   have hn : (closure P ∩ closure Q).Nonempty := by
@@ -96,14 +98,23 @@ theorem no_split (h : Thin E) (hj : IsPreconnected J) (hc : IsClosed J)
     exact (isPreconnected_closed_iff.mp hj _ _ isClosed_closure isClosed_closure
       (he.symm ▸ union_subset_union subset_closure subset_closure)
       ⟨x, hP hx, subset_closure hx⟩ ⟨y, hQ hy, subset_closure hy⟩).mono inter_subset_right
-  refine not_perfect h ⟨isClosed_closure.inter isClosed_closure, preperfect_iff_nhds.mpr ?_⟩ hn hs
-  rintro x ⟨hx, hx'⟩ V hv
-  have hmem := closure_minimal hP hc hx
-  rw [he] at hmem
-  rcases hmem with ha | hb
-  · exact crossing hj he hp' hd ha hx' hv
-  rw [inter_comm (closure P)]
-  exact crossing hj (he.trans (union_comm _ _)) hq' hd.symm hb hx hv
+  have hperf : Perfect (closure P ∩ closure Q) := by
+    refine ⟨isClosed_closure.inter isClosed_closure, preperfect_iff_nhds.mpr ?_⟩
+    rintro x ⟨hx, hx'⟩ V hv
+    have hmem := closure_minimal hP hc hx
+    rw [he] at hmem
+    rcases hmem with ha | hb
+    · exact crossing hj he hp' hd ha hx' hv
+    rw [inter_comm (closure P)]
+    exact crossing hj (he.trans (union_comm _ _)) hq' hd.symm hb hx hv
+  exact ⟨hn, hperf, fun _ h hs ↦ not_perfect h hperf hn hs⟩
+
+/-- A partition with returns in both pieces would have to cross
+outside the thin set. -/
+theorem no_split (h : Thin E) (hj : IsPreconnected J) (hc : IsClosed J)
+    (hp : P.Nonempty) (hq : Q.Nonempty) (he : J = P ∪ Q) (hd : Disjoint P Q)
+    (hp' : Returns P J) (hq' : Returns Q J) (hs : closure P ∩ closure Q ⊆ E) : False :=
+  (perfect_boundary hj hc hp hq he hd hp' hq').2.2 E h hs
 
 end Midpoint
 

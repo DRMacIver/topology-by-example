@@ -10,11 +10,8 @@ lean: TopologyByExample.LuzinResolution.Axis.not_sigma_connected
 
 Let $E\subseteq(-1,1)$ meet every nonempty open subinterval
 uncountably. The [midpoint axis](resolved-prism-axis-fixed.md)
-$A_E$ is not [$\sigma$-connected](../properties/sigma-connected.md).
-
-In particular, when $E$ also satisfies the
-[Luzin condition](luzin-resolution-sites.md), we obtain a connected
-strongly Choquet space with a nontrivial countable closed partition.
+$A_E$, defined as there but without assuming the Luzin condition,
+is not [$\sigma$-connected](../properties/sigma-connected.md).
 
 ## Proof
 
@@ -64,3 +61,10 @@ gap. These disjoint sets cover the axis. Each is closed by the
 argument above or by continuity of position. The tails and the
 first gap are nonempty, so the partition is nontrivial.
 $\blacksquare$
+
+When $E$ also satisfies the [Luzin condition](luzin-resolution-sites.md),
+the axis is [connected and strongly Choquet](resolved-prism-axis-fixed.md).
+So local connectedness cannot be dropped from the theorem that
+[connected, locally connected, strongly Choquet spaces are σ-connected](connected-locally-connected-strongly-choquet-implies-sigma-connected.md).
+Compactness is what fails in
+[Sierpiński's theorem](sierpinski-theorem.md).

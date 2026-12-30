@@ -32,7 +32,9 @@ namespace Gaps
 
 /-- The endpoints are sites with large mutual oscillation. -/
 structure Span (E : Set ℝ) where
+  /-- The left end point. -/
   l : ℝ
+  /-- The right end point. -/
   r : ℝ
   left : l ∈ E
   right : r ∈ E
@@ -52,7 +54,9 @@ theorem root (hu : Throughout E) : Nonempty (Span E) := by
 
 /-- An adjacent pair of sites bounding the closed gap. -/
 structure Split (s : Span E) where
+  /-- The left end of the gap. -/
   c : ℝ
+  /-- The right end of the gap. -/
   d : ℝ
   hc : c ∈ E
   hd : d ∈ E
@@ -77,14 +81,18 @@ theorem exists_split (hu : Throughout E) (s : Span E) : Nonempty (Split s) := by
   rw [uIcc_of_ge hd'.2.le] at hs'
   exact ⟨c, d, hc, hd, hc'.1, by linarith, hd'.2, hl, hr.swap, hw, by linarith, hs', hs⟩
 
+/-- A chosen gap in the given span. -/
 noncomputable def cutAt (s : Span E) : Split s := Classical.choice (exists_split h s)
 
+/-- The retained interval to the left of the gap. -/
 noncomputable def left (s : Span E) : Span E :=
   ⟨s.l, (cutAt h s).c, s.left, (cutAt h s).hc, (cutAt h s).lc, (cutAt h s).cl⟩
 
+/-- The retained interval to the right of the gap. -/
 noncomputable def right (s : Span E) : Span E :=
   ⟨(cutAt h s).d, s.r, (cutAt h s).hd, s.right, (cutAt h s).dr, (cutAt h s).rd⟩
 
+/-- The closed gap removed from the given span. -/
 noncomputable def gap (s : Span E) := Icc (cutAt h s).c (cutAt h s).d
 
 /-- Follow the indicated path through the binary tree. -/

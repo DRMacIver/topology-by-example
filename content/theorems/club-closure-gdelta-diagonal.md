@@ -9,13 +9,14 @@ lean: TopologyByExample.ClubDiagonal.ClubClosure.constant
 
 Let $X$ have a [$G_\delta$ diagonal](../properties/gdelta-diagonal.md).
 Let $a,p:\omega_1\to X$, let $A\subseteq\omega_1$ be uncountable,
-and let $S\subseteq\omega_1$ be stationary. Suppose each uncountable
-$B\subseteq A$ admits a closed unbounded $C_B$ with
+and let $S\subseteq\omega_1$ be [stationary](../glossary/club-and-stationary-sets.md).
+Suppose each uncountable $B\subseteq A$ admits a
+[closed unbounded](../glossary/club-and-stationary-sets.md) $C_B$ with
 $$
 p(c)\in\overline{a[B\cap[0,c)]}\qquad(c\in S\cap C_B).
 $$
-Then $a$ is constant off a countable subset of $A$ when restricted
-to $A$.
+Then there is a $y\in X$ such that $a(x)=y$ for all but countably
+many $x\in A$.
 
 ## Proof
 

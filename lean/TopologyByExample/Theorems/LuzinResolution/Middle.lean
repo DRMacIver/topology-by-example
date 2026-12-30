@@ -78,14 +78,16 @@ theorem separate : Injective (fun p : Section E ↦ base p.val) := by
 
 /-- Projection is a continuous bijection to the usual prism. -/
 theorem projection (E : Set ℝ) :
-    ∃ f : Section E → {b : Box | Good b}, Continuous f ∧ Bijective f := by
-  refine ⟨fun p ↦ ⟨base p.val, good _⟩, (continuous_base.comp continuous_subtypeVal).subtype_mk _,
+    ∃ f : Section E → {b : Box | Good b},
+      (∀ p, (f p).val = base p.val) ∧ Continuous f ∧ Bijective f := by
+  refine ⟨fun p ↦ ⟨base p.val, good _⟩, fun _ ↦ rfl,
+    (continuous_base.comp continuous_subtypeVal).subtype_mk _,
     fun _ _ h ↦ separate (congrArg Subtype.val h), fun b ↦ ?_⟩
   exact ⟨⟨_, canon E b.val b.property⟩, rfl⟩
 
 /-- Pulling the metric back gives a coarser metrizable topology. -/
 theorem submetric (E : Set ℝ) : SubmetrizableSpace (Section E) := by
-  obtain ⟨f, hc, hi, -⟩ := projection E
+  obtain ⟨f, -, hc, hi, -⟩ := projection E
   refine ⟨⟨induced f inferInstance, continuous_iff_le_induced.mp hc, ?_⟩⟩
   let _ : TopologicalSpace (Section E) := induced f inferInstance
   exact (IsEmbedding.mk ⟨rfl⟩ hi).metrizableSpace

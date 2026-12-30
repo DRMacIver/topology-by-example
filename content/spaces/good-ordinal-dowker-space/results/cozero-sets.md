@@ -6,7 +6,7 @@ order: 30
 ---
 ## Statement
 
-A set $U$ is cozero exactly when it is open and either countable
+A set $U$ is [cozero](../../../glossary/zero-and-cozero-sets.md) exactly when it is open and either countable
 or cocountable.
 
 ## Proof

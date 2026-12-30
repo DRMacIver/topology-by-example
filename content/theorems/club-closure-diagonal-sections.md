@@ -1,15 +1,16 @@
 ---
 name: Diagonal intersections of clubs control open neighbourhoods of the diagonal
 kind: general
-concerns: {properties: [gdelta-diagonal, small-diagonal]}
+concerns: {properties: [gdelta-diagonal]}
 status: lean
 lean: TopologyByExample.ClubDiagonal.ClubClosure.rows
 ---
 ## Statement
 
 Let $a,p:\omega_1\to X$, let $A\subseteq\omega_1$, and let
-$S\subseteq\omega_1$ be stationary. Suppose that for each
-uncountable $B\subseteq A$ there is a closed unbounded $C_B$
+$S\subseteq\omega_1$ be [stationary](../glossary/club-and-stationary-sets.md).
+Suppose that for each uncountable $B\subseteq A$ there is a
+[closed unbounded](../glossary/club-and-stationary-sets.md) $C_B$
 with
 $$
 p(c)\in\overline{a[B\cap[0,c)]}\qquad(c\in S\cap C_B).

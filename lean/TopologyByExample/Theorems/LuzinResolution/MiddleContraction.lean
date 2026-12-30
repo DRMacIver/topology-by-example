@@ -37,6 +37,20 @@ theorem push_mem (s : I) (p : Section E) : (zero E).push s p.val ∈ core E := b
     exact p.property
   exact positive ((zero E).positive _ hs _)
 
+/-- The vertical motion as a homotopy of the midpoint section, with its
+base coordinates, the bound on every fibre coordinate, and positivity. -/
+theorem motion (E : Set ℝ) : ∃ H : C(I × Section E, Section E),
+    (∀ (s : I) (p : Section E), t (H (s, p)).val = t p.val ∧
+      u (H (s, p)).val = u p.val ∧
+      v (H (s, p)).val = max (v p.val) ((s : ℝ) ^ 2)) ∧
+    (∀ (s : I) (p : Section E) (x : E), |z x (H (s, p)).val| ≤ |z x p.val|) ∧
+    ∀ (s : I) (p : Section E), 0 < (s : ℝ) → 0 < v (H (s, p)).val :=
+  ⟨⟨fun a ↦ ⟨(zero E).push a.1 a.2.val, push_mem a.1 a.2⟩,
+      (continuous_push E).subtype_mk _⟩,
+    fun s p ↦ ⟨(zero E).t_push s p.val, u_zero s p.val, height s p.val⟩,
+    fun s p x ↦ decreases s p.val x,
+    fun s p hs ↦ (zero E).positive s hs p.val⟩
+
 /-- Contract the trace of a region by raising to positive height. -/
 theorem contracts {U : Set (Space E)} (hc : ContractibleSpace (above U))
     (δ : I) (hδ : 0 < (δ : ℝ))

@@ -1,5 +1,5 @@
 ---
-name: 'The midpoint axis has hereditary dimension at most one'
+name: 'Every subspace of the midpoint axis has covering dimension at most one'
 kind: general
 concerns:
   properties: [dim-at-most-one, countable-dimensional, completely-normal]
