@@ -4000,6 +4000,18 @@
   pages: 38–57
   url: https://doi.org/10.4153/CJM-1984-004-1
 
+- id: west-1974-sums
+  kind: reference
+  authors:
+  - James E. West
+  title: Sums of Hilbert cube factors
+  year: 1974
+  journal: Pacific Journal of Mathematics
+  volume: '54'
+  number: '1'
+  pages: 293–303
+  doi: 10.2140/pjm.1974.54.293
+
 - id: wage-1976-extremally-disconnected
   kind: reference
   authors: [Michael L. Wage]
