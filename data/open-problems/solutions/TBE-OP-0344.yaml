@@ -1,0 +1,17 @@
+problem_id: TBE-OP-0344
+resolution: literature_resolution
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0344.proved
+forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+points: 90
+notes: >-
+  Under Jensen's diamond principle construct a connected normal four-manifold whose Stone–Čech
+  compactification contains a five-cube. At countable stages supported homeomorphisms ensure
+  that pairs of sets accumulating at a common boundary point have intersecting closures inside
+  the manifold. This establishes positive consistency. Fedorchuk, Sbornik Math. 186 (1995),
+  151–162, gives examples under CH. Existence in ZFC remains unresolved by this proof.
