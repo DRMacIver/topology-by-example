@@ -1,14 +1,13 @@
 ---
 name: Cozero complementation descends along full projections
 kind: general
-concerns: {properties: [cozero-complemented, compact, t2]}
+concerns: {properties: [cozero-complemented]}
 status: lean
 lean: TopologyByExample.StarUltrafilters.Full.complemented
 ---
 ## Statement
 
-Let $K$ be a [compact](../properties/compact.md)
-[Hausdorff](../properties/t2.md) space, $J$ a set, $2=\{0,1\}$ the
+Let $K$ be a topological space, $J$ a set, $2=\{0,1\}$ the
 discrete space and $\lambda$ an infinite cardinal with $|K|\le\lambda$.
 Let $e:X\to K\times 2^J$ induce the topology of $X$ and have
 [full projections up to $\lambda$](boolean-full-projection-extension.md),
