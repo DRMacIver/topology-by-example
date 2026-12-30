@@ -6038,6 +6038,13 @@ products and an extension by ordered pairs.
   `Connected` treat Hausdorff images and compact connected subsets,
   `Incidence` recovers the old points from the separation relation and
   `Automorphisms` characterises the homeomorphisms.
+- `Spaces/OrderedCantorPairs/` applies this to Cantor space. `Patch` and
+  `Model` give an open Cantor neighbourhood of every point, `Lifts` and
+  `Orbits` determine the two homeomorphism orbits, and `Motion` gives
+  homeomorphisms without fixed points. `Density` and `Blocks` treat countable
+  subsets, the countable chain condition and closed discrete subsets of marked
+  layers. `Spaces/OrderedCantorPairs` defines the homogeneous layer and collects
+  the properties of both spaces.
 
 ### Sequences and compact covers
 

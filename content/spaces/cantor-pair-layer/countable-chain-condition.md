@@ -3,8 +3,8 @@ value: true
 status: lean
 lean: TopologyByExample.OrderedCantorPairs.ccc
 ---
-The full product of copies of the [separable factor](../ordered-cantor-pairs/separable.md)
-has the countable chain condition. The layer is dense since any
-finite prescription extends to a tuple in it. Disjoint nonempty
-relatively open sets lift to disjoint nonempty open sets of the
-product, since any nonempty intersection would meet the layer. $\blacksquare$
+The factor $K$ is [separable](../ordered-cantor-pairs/separable.md), so
+the full product $K^I$ has the countable chain condition, as does
+[every product of separable spaces](../../theorems/products-separable-spaces-countable-chain-condition.md). The layer is dense since any
+finite prescription extends to a tuple in it. The condition passes to
+[dense subspaces](../../theorems/ccc-dense-subspace.md). $\blacksquare$

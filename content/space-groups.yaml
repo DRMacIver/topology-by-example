@@ -193,6 +193,7 @@
            nat-two-tops-alexandrov, omega-one-two-copies-alexandrov, alexandrov-lex-sum, non-coherent-alexandrov, countable-upper-faces, rooted-fork, descending-comb, descending-two-arms,
            almost-disjoint-noetherian-nat, branch-mad, selector-topology, spec-reals, figure-eight-spectrum, khalimsky-omega-one,
            khalimsky-sequence-interval, rationals-sierpinski-wedge, real-line-sierpinski-wedge, sierpinski-circle, mixed-ray, cantor-two-origins,
+           ordered-cantor-pairs, cantor-pair-layer,
            circle-doubled-sequence, open-extension-cofinite-naturals, cofinite-point-open-extension-cofinite-naturals, pseudocircle-cofinite-extension, pseudocircle-finite-upper, cofinite-suspension, double-cofinite-suspension, cofinite-signs, cofinite-earring, cofinite-nat-chain, cofinite-real-chain,
            cofinite-with-discrete-tail]
 - id: polish-and-rigid

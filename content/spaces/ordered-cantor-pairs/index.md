@@ -18,17 +18,18 @@ a point $p_{ab}$. A basic neighbourhood of $p_{ab}$ consists of that
 point and the set $U\setminus\{a,b\}$ for some open $U\subseteq C$
 containing both $a$ and $b$. This is the
 [ordered pair extension](../../theorems/ordered-pair-extension.md)
-of $C$.
+of $C$. We call the points of $C$ *old* and the points $p_{ab}$ *new*.
 
 ## Description
 
 Every point has an [open neighbourhood homeomorphic to Cantor space](results/charts.md).
-Globally, $a$ and $b$ are each inseparable from $p_{ab}$, so every
-continuous map to a Hausdorff space is [constant](strongly-connected.md).
+Globally, every neighbourhood of $a$ or of $b$
+[meets every neighbourhood of $p_{ab}$](t2.md), and every continuous map to a
+Hausdorff space is [constant](../../theorems/ordered-pair-extension.md).
 Yet every compact connected subspace is a [singleton or empty](punctiform.md).
 
 There are [two homeomorphism orbits](results/orbits.md). The old
-points form a dense open Cantor space and the new ones form a
+points form a [dense](separable.md) open Cantor space and the new ones form a
 [closed discrete](closed-discrete-continuum.md) set.
 One can make a [homogeneous space](../cantor-pair-layer/index.md)
 from a countably supported power by requiring infinitely many new entries.

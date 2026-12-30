@@ -1,12 +1,14 @@
 ---
-name: 'Open Cantor neighbourhoods'
+name: 'Every point has an open neighbourhood homeomorphic to Cantor space'
 order: 1
 status: lean
 lean: TopologyByExample.OrderedCantorPairs.charts
 ---
 ## Statement
 
-Every point has an open neighbourhood homeomorphic to Cantor space.
+Every point of the [ordered pair extension](../index.md) of
+[Cantor space](../../cantor-set/index.md) has an open neighbourhood
+homeomorphic to Cantor space.
 
 ## Proof
 
@@ -25,5 +27,5 @@ union of basic cylinders. Taking preimages under the surjection
 injects the clopens of $V$ into this countable family.
 Compactness and total separation make them a basis. There are no
 isolated points, since every deleted neighbourhood of either
-endpoint meets the remaining Cantor space. Brouwer's characterization
-of Cantor space gives the asserted homeomorphism. $\blacksquare$
+endpoint meets the remaining Cantor space. [Brouwer's characterisation
+of Cantor space](../../../theorems/brouwer-cantor-characterisation.md) gives the asserted homeomorphism. $\blacksquare$

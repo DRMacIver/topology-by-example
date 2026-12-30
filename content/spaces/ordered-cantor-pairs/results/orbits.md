@@ -1,13 +1,15 @@
 ---
-name: 'The two homeomorphism orbits'
+name: 'The homeomorphism orbits are the set of old points and the set of new points'
 order: 2
 status: lean
 lean: TopologyByExample.OrderedCantorPairs.orbit_iff
 ---
 ## Statement
 
-Two points lie in the same orbit exactly when both are old or both
-are new.
+Let $K$ be the [ordered pair extension](../index.md) of Cantor space $C$.
+Two points of $K$ lie in the same orbit of the homeomorphism group of $K$
+exactly when both are old, that is, in $C$, or both are new, that is, of
+the form $p_{ab}$.
 
 ## Proof
 

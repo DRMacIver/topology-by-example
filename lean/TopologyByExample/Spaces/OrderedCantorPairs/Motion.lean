@@ -22,6 +22,7 @@ namespace TopologyByExample.OrderedCantorPairs
 
 open Extension
 
+/-- Negation as a homeomorphism of the two-point discrete space. -/
 def flipBit : Bool ≃ₜ Bool :=
   ⟨⟨Bool.not, Bool.not, Bool.not_not, Bool.not_not⟩,
     continuous_of_discreteTopology, continuous_of_discreteTopology⟩
