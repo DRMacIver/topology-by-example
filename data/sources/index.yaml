@@ -4424,3 +4424,11 @@
   edition: arXiv version 2307.16047v1
   year: 2023
   url: https://arxiv.org/abs/2307.16047v1
+
+- id: li-lin-lin-2015-charming
+  kind: reference
+  authors: [Xiaoting Li, Fucai Lin, Shou Lin]
+  title: Some topological properties of Charming spaces
+  edition: arXiv version 1507.06362v3
+  year: 2015
+  url: https://arxiv.org/abs/1507.06362v3

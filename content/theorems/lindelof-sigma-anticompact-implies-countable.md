@@ -5,6 +5,8 @@ hypotheses: [lindelof-sigma, anticompact]
 conclusion: countable
 status: lean
 lean: TopologyByExample.LindelofSigma.countable_of_anticompact
+references:
+- {source: li-lin-lin-2015-charming, locator: "Remark (1) after Example 3.9", note: "attributes the result for Tychonoff spaces to V. V. Tkachuk"}
 ---
 ## Statement
 
