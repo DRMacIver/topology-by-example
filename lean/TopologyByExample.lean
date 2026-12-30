@@ -7096,6 +7096,7 @@ public import TopologyByExample.Spaces.ProjectiveTree.Example
 public import TopologyByExample.Spaces.ProjectiveTree.Values
 public import TopologyByExample.Spaces.ProjectiveTree.ProductValues
 public import TopologyByExample.Spaces.ProjectiveTree.Weight
+public import TopologyByExample.Spaces.ProjectiveTree.DimensionValues
 public import TopologyByExample.Spaces.SuslinProperties
 public import TopologyByExample.Spaces.SwingleProfiles
 public import TopologyByExample.Spaces.T1NonLocallyConnectedBiconnected
