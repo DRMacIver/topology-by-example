@@ -4210,6 +4210,7 @@ public import TopologyByExample.Spaces.BoundaryGerms.Supports
 public import TopologyByExample.Spaces.CantorTraceRefinement
 public import TopologyByExample.Spaces.BoundaryGerms.Dense
 public import TopologyByExample.Spaces.BoundaryGerms.Diagonal
+public import TopologyByExample.Spaces.BoundaryGerms.SquareCovers
 public import TopologyByExample.Spaces.BoundaryGerms.Exchange
 public import TopologyByExample.Spaces.BoundaryGerms.Push
 public import TopologyByExample.Spaces.BoundaryGerms.Size
