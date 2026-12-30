@@ -728,6 +728,11 @@ For definitions, examples and queries see the [guide to the properties](../notes
   `Cardinals/NodecSpaces` compares spread, cellularity and extent,
   `Spaces/PrimeIdealNodec` treats prime ideals, and
   `Operators/PrivateSequenceDensity` treats private sequences.
+* `Spaces/ClopenRefinement` builds a topology on finite supports by adjoining clopen cuts.
+  `Spaces/ClopenRefinementProperties` and `ClopenRefinementCovers` treat the example on ω₁.
+  `Theorems/ClopenRefinementObstruction` bounds the size of discrete subspaces
+  in a closure under complete normality. `Theorems/FiniteSupportCovers`
+  gives hereditary metacompactness.
 * `Theorems/NodecCoverings` and `NodecCoveringDimension` treat refinements
   and dimension. `Cardinals/NodecLindelof` computes the hereditary Lindelöf
   degree and the Lindelöf degree on nodec spaces.
@@ -2395,6 +2400,10 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
   countable (so separable and Lindelöf), Hausdorff, regular, normal, not weakly locally compact
   (so not compact), not sequential, not first countable; perfectly normal; its compact sets are
   finite.
+- `TopologyByExample/Spaces/BranchRows.lean` and `ArensFortTree` give isolated rows indexed
+  by finite binary words and one tip on each branch. `ArensFortBranch` identifies the
+  open Arens–Fort subspaces. `BranchSeparation`, `BranchColors` and `BranchRowsProfile`
+  treat their clopen neighbourhoods, failure of normality and covering properties.
 - `TopologyByExample/Spaces/Rationals.lean`: the rationals `ℚ` are not weakly locally compact.
 - `TopologyByExample/Spaces/RationalTree.lean` defines a countable homogeneous contractible
   space with no connected neighbourhood basis.

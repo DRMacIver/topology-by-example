@@ -38,7 +38,7 @@
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
   spaces: [particular-point-topologies, closed-extension-discrete-supercontinuum, excluded-point-topologies, either-or, rationals-open-extension,
-           fort-spaces, fort-two-to-c, fort-rows, fortissimo-spaces, two-cardinal-p-space, fortissimo-sierpinski, modified-fort, arens-fort-space, branch-fan]
+           fort-spaces, fort-two-to-c, fort-rows, fortissimo-spaces, two-cardinal-p-space, fortissimo-sierpinski, modified-fort, arens-fort-space, arens-fort-tree, branch-fan]
 - id: ordered
   name: Ordinals and ordered spaces
   spaces: [countable-ordinal-spaces, countable-infinite-rank-ordinal, omega-one, isolated-end, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega, closed-ordinal-c-plus,
@@ -137,7 +137,7 @@
 - id: dispersion-and-clopens
   name: Dispersion sets and clopen structure
   spaces: [mixed-limits, incidence-chain-without-ends, complete-erdos-dispersion-space, complete-metric-biconnected-space,
-           oscillatory-punctiform-graph, compact-clopen-transversal,
+           oscillatory-punctiform-graph, compact-clopen-transversal, clopen-refinement,
            clopen-dispersion-tree, dispersion-point-double,
            countable-deletion-apex, partial-binary-rows]
 - id: compact-hausdorff-banach
