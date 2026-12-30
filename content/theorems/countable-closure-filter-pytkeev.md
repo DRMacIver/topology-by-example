@@ -1,5 +1,5 @@
 ---
-name: Pytkeev networks from a second countable alphabet
+name: 'The filter tree of the countable-closure filter on a second countable $T_1$ space has the Pytkeev property'
 kind: general
 concerns: {properties: [pytkeev, second-countable]}
 status: lean
@@ -7,13 +7,16 @@ lean: TopologyByExample.FilterTree.CountableClosure.pytkeev
 ---
 ## Statement
 
-On a second countable $T_1$ alphabet $I$, take the filter of sets
-whose complements have countable closure. Its
-[filter tree](filter-tree-monotonically-normal.md) has the
+Let $I$ be a [second countable](../properties/second-countable.md)
+[$T_1$](../properties/t1.md) space. The
+[filter tree](filter-tree-monotonically-normal.md) of the
+[countable-closure filter](countable-closure-filter-anticompact.md) on $I$,
+which consists of the sets whose complements have countable closure, has the
 [Pytkeev property](../properties/pytkeev.md).
 
 ## Proof
 
+Write $C(t)$ for the set of all words beginning with $t$.
 Take $s\in\overline E\setminus E$ and let $K$ consist of labels $a$
 with $C(sa)\cap E\ne\varnothing$. Then $\overline K$ is uncountable,
 since otherwise the star omitting $K$ misses $E$. For each $a\in K$

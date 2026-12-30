@@ -6018,6 +6018,10 @@ for filters on arbitrary alphabets.
 - `FirstLevel` treats nodec and extremally disconnected trees, and
   `CountableValues` collects values of the summable, product and almost
   disjoint trees.
+- `ClosureFilter` defines the filter of sets whose complements have countable
+  closure, and `ClosureSelections` proves that its tree is a Pytkeev space
+  without countable fan tightness. `Spaces/FilterWords/ClosureValues` collects
+  the values of the tree over the unit interval.
 
 ### Large products and ordered pairs of points
 

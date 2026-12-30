@@ -104,7 +104,7 @@ theorem delta : DeltaSetSpace ClosureWords := delta_space
 theorem strategic_rothberger : CoverGames.Wins .point .one .history ClosureWords :=
   strategic CountableClosure.cocountable_le
 
-/-- Remembering just the last cover fails even for finite choices. -/
+/-- Remembering just the last two covers fails even for finite choices. -/
 theorem not_two : ¬ CoverGames.Wins .point .fin .two ClosureWords :=
   not_two_markov_of_noLimit CountableClosure.no_limit
 
