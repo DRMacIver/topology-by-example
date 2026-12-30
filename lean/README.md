@@ -1095,7 +1095,9 @@ rows and columns under CH. `LuzinBooleanPowers` and `LuzinBooleanBaire`
 give hereditary Rothberger and Baire finite powers.
 `Theorems/LuzinBooleanCountablePower` gives the countable product criterion.
 `Spaces/LuzinBooleanHurewicz` applies a translate covering theorem to
-rule out the Hurewicz property.
+rule out the Hurewicz property. `Spaces/LuzinBooleanProfile` applies
+`Theorems/DenseCubeSeparation`, `DenseCubeMonotone` and `DenseCubeDifferences`
+to obtain three further obstructions from the embedding into the cube.
 
 ### Prescribed thresholds for powers of a Lindelöf group
 

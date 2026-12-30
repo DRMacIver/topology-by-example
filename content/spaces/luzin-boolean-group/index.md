@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance, lean_proof: TopologyByExample.LuzinBoolean.nontrivial required_pos_ch}
 lean:
   type: TopologyByExample.LuzinBoolean.Space required_pos_ch
-  module: TopologyByExample.Spaces.LuzinBooleanHurewicz
+  module: TopologyByExample.Spaces.LuzinBooleanProfile
 forms:
   subject: the Luzin Boolean group
 ---
