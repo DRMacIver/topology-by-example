@@ -1,0 +1,29 @@
+id: 05-set-theoretic-universes-for-topology
+series: Topology by Example
+status: series
+volume: 5
+title: Set-Theoretic Universes for Topology
+subtitle: Topological Laws, Independence, and Forcing Models
+version: "1.0.0"
+date: "2026-12-30"
+summary: >-
+  Volume 5 of the Topology by Example series, treating models of set theory as
+  examples and universal topological statements as properties. Leads with the
+  topological laws and their ZFC implications before developing forcing: proves
+  exact set-theoretic translations for the thirteen exact laws and reduces
+  their 8,192 truth-value assignments to 101 admissible profiles; classifies
+  both Pareto frontiers for the sixteen frontier laws (seven maximal and two
+  minimal universes, ranging from 1 to 10 affirmed laws at identical cardinal
+  arithmetic without large cardinals); analyses the fourteen finer laws and
+  the 50 generating ZFC implications on the full 27-law suite; develops
+  countable transitive model forcing, Boolean completions and diagrams,
+  finite-support and proper countable-support iterations, supercompact
+  cardinals, and Cichon's maximum together with its 512-model cube without
+  large cardinals; realises all 101 exact profiles (including the eight
+  guided-capture universes) as the spectrum of a single Boolean forcing,
+  settles 1,000 of 1,414 profile-law questions with 401 fixed-profile
+  independences and 23 complete 27-law models; and synthesises forcing-driven
+  resolutions across compact Hausdorff spaces, topological groups and
+  Malykhin's problem, normality, Moore spaces and Dowker filters, selection
+  principles and pointwise function spaces, and Stone-Cech remainders.
+  Subsumes and replaces Set Theory by Example.

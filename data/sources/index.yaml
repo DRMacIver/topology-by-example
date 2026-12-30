@@ -4676,3 +4676,45 @@
   publisher: arXiv
   url: https://arxiv.org/abs/1711.01304
   notes: Lemma numbers are those of arXiv version 5.
+
+- id: encyclopedia-of-mathematics-luzin-space
+  kind: reference
+  authors: [Encyclopedia of Mathematics]
+  title: Luzin space
+  year: null
+  publisher: European Mathematical Society and EMS Press
+  url: https://encyclopediaofmath.org/wiki/Luzin_space
+  notes: Online article, consulted in December 2026.
+
+- id: tall-1976-density-topology
+  kind: reference
+  authors: [Franklin D. Tall]
+  title: The density topology
+  year: 1976
+  journal: Pacific Journal of Mathematics
+  volume: 62
+  number: 1
+  pages: 275–284
+  doi: 10.2140/pjm.1976.62.275
+  url: https://msp.org/pjm/1976/62-1/pjm-v62-n1-p25-s.pdf
+  notes: Theorems 2.7, 2.9, 2.10 and 4.2 and the remarks on p. 282 were checked directly.
+
+- id: baillif-non-hausdorff-manifolds
+  kind: reference
+  authors: [Mathieu Baillif]
+  title: On non-Hausdorff manifolds
+  year: 2026
+  publisher: arXiv
+  url: https://arxiv.org/abs/2502.17707v5
+  notes: Section and page numbers are those of arXiv version 5, dated 25 March 2026.
+
+- id: kunen-1972-ultrafilters-independent-sets
+  kind: reference
+  authors: [Kenneth Kunen]
+  title: Ultrafilters and independent sets
+  year: 1972
+  journal: Transactions of the American Mathematical Society
+  volume: 172
+  pages: 299–306
+  doi: 10.1090/S0002-9947-1972-0314619-7
+  notes: Definition 3.1 and Theorems 3.2 and 3.4 were checked directly.
