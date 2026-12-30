@@ -4856,6 +4856,8 @@ public import TopologyByExample.Spaces.BabelCubeHomotopyGroups
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.RigidTraces.Full
 public import TopologyByExample.Spaces.RigidTraces.Total
+public import TopologyByExample.Spaces.RigidTraces.Family
+public import TopologyByExample.Spaces.RigidTraces.Residual
 public import TopologyByExample.Spaces.BaloghCondensations
 public import TopologyByExample.Spaces.Bouquets
 public import TopologyByExample.Spaces.ConnectedNoSequences
