@@ -150,7 +150,7 @@ theorem exists_section (x : Space) :
     change (t, taper t y t, t * taper t y t) = (t, y, t * y)
     rw [taper_self ht hy]
 
-/-- An open set containing a point contains a segment of any section through that point. -/
+/-- The projection is open, since a continuous section passes through every point. -/
 theorem isOpenMap_projection : IsOpenMap projection := by
   intro U hU
   rw [isOpen_iff_mem_nhds]

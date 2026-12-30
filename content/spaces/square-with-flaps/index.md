@@ -34,7 +34,7 @@ Yet $X$ is [not locally connected](locally-connected.md) at any point of the
 left edge below $E$. The space is [compact](compact.md),
 [metrizable](metrizable.md) and [contractible](contractible.md).
 
-Every interior fibre [separates $X$](results/fibre-deletion.md).
+The fibre over each point of $(0,1)$ [separates $X$](results/fibre-deletion.md).
 Deleting any proper subset of any fibre leaves a
 [path connected space](results/fibre-deletion.md), so $X$ has
 [no cut point](has-cut-point.md).
