@@ -65,6 +65,13 @@ theorem degree [SigmaLocallyFiniteNetwork X] (hs : ¬ HasNontrivialConvergentSeq
   rw [hd, mk_univ] at he
   exact le_antisymm (lindelofDegree_le_card X) (max_le (aleph0_le_lindelofDegree X) he)
 
+/-- The Lindelöf degree bounds the number of exceptional points, and equals the
+size of the space, at least ℵ₀, if every point is exceptional. -/
+theorem exceptional_and_degree [SigmaLocallyFiniteNetwork X] :
+    #{x : X | ¬ ∃ f : ℕ → X, Injective f ∧ Tendsto f atTop (𝓝 x)} ≤ lindelofDegree X ∧
+      (¬ HasNontrivialConvergentSequence X → lindelofDegree X = card X) :=
+  ⟨exceptional, degree⟩
+
 /-- A countable network and no injective convergent sequence imply
 countability, even in spaces failing T₀. -/
 theorem countable_of_network [CountableNetwork X]

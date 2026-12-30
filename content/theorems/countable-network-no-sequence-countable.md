@@ -1,5 +1,5 @@
 ---
-name: 'A countable network and no injective convergent sequence imply countability'
+name: Spaces with a countable network and no injective convergent sequence are countable
 kind: implication
 hypotheses: [countable-network, ~has-nontrivial-convergent-sequence]
 conclusion: countable

@@ -1,7 +1,7 @@
 # Finite sums of generic spaces and CoreCube grids
 
-What if we keep the generic points separate? We can put an upper bound on
-**every positive finite disjoint sum** built from the following two families,
+What if we keep the generic points separate? We can put an upper bound on the number of profiles
+of **all positive finite disjoint sums** built from the following two families,
 using all 273 properties to distinguish the results.
 
 * $G$ consists of all $T_0$ spaces with a
@@ -90,9 +90,9 @@ using the recorded sum theorems. The orbit restriction is applied
 separately, by putting a connected grid summand first. The structural
 results are in Lean. The logical deductions and profile counts are external.
 
-On the later snapshot the native counter also agreed with the Boolean
-model counter on the single-term cases, the generic sums and each term of
-the inclusion-exclusion calculation. As a check on the induction, adding
+Two further checks were made separately and are not part of the script.
+On the later snapshot the native counter agreed with the Boolean model counter on the single-term cases, the generic sums and each term of
+the inclusion-exclusion calculation. To test the induction, adding
 the absence of isolated points to every sum containing a grid makes the
 test fail already on the sum of a generic space and a grid.
 

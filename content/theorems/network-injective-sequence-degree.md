@@ -1,16 +1,17 @@
 ---
-name: 'How many points can fail to be limits of injective sequences?'
+name: With a σ-locally finite network at most Lindelöf degree many points are not limits of injective sequences
 kind: general
 concerns:
   properties: [sigma-locally-finite-network, has-nontrivial-convergent-sequence, lindelof]
 status: lean
-lean: TopologyByExample.NodecOrbit.Network.exceptional
+lean: TopologyByExample.NodecOrbit.Network.exceptional_and_degree
 ---
 ## Statement
 
-In a space with a [σ-locally finite network](../properties/sigma-locally-finite-network.md),
-at most $L(X)$ points fail to be limits of injective sequences.
-Here $L(X)$ is the Lindelöf degree, with lower bound $\aleph_0$.
+Let $X$ have a [σ-locally finite network](../properties/sigma-locally-finite-network.md).
+The *Lindelöf degree* $L(X)$ is the least infinite cardinal $\kappa$ such
+that every open cover of $X$ has a subcover of size at most $\kappa$.
+At most $L(X)$ points of $X$ fail to be limits of injective sequences.
 In particular, if $X$ has [no nontrivial convergent sequence](../properties/has-nontrivial-convergent-sequence.md),
 then $L(X)=\max(\aleph_0,|X|)$.
 

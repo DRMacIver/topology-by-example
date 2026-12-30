@@ -1,5 +1,5 @@
 ---
-name: 'A σ-locally finite network without injective convergent sequences in T₁ spaces'
+name: T₁ spaces with a σ-locally finite network and no injective convergent sequence are σ-closed-discrete
 kind: implication
 hypotheses: [t1, sigma-locally-finite-network, ~has-nontrivial-convergent-sequence]
 conclusion: sigma-closed-discrete

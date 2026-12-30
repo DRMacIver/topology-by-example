@@ -1,5 +1,5 @@
 ---
-name: Products of hyperconnected Baire spaces
+name: Arbitrary products of hyperconnected Baire spaces are Baire
 kind: general
 concerns: {properties: [hyperconnected, baire]}
 status: lean

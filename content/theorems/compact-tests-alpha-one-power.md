@@ -1,5 +1,5 @@
 ---
-name: Countable powers and first countable refinements on compact sets
+name: A countable power is $\alpha_1$ if a first countable refinement agrees with the space on compact sets
 kind: general
 concerns: {properties: [alpha-1, compact, first-countable]}
 status: lean

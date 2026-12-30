@@ -4590,6 +4590,7 @@ public import TopologyByExample.Theorems.HomogeneousCurves
 public import TopologyByExample.Theorems.HomologyRank
 public import TopologyByExample.Theorems.HomotopyIsolated
 public import TopologyByExample.Theorems.HyperconnectedPiBases
+public import TopologyByExample.Theorems.HyperconnectedBaire
 public import TopologyByExample.Theorems.IndecomposableAvoidance
 public import TopologyByExample.Theorems.IndependentRetracts
 public import TopologyByExample.Theorems.IndependentSplitting.Basic
@@ -4695,6 +4696,7 @@ public import TopologyByExample.Theorems.ClosureIntersectionTests
 public import TopologyByExample.Theorems.ClosureIntersections
 public import TopologyByExample.Theorems.ClosurePointBounds
 public import TopologyByExample.Theorems.CompactBounded
+public import TopologyByExample.Theorems.CompactAlpha
 public import TopologyByExample.Theorems.CompactBoundedBaire
 public import TopologyByExample.Theorems.CompactBoundedCriteria
 public import TopologyByExample.Theorems.CompactBoundedImageCovers
@@ -4931,6 +4933,7 @@ public import TopologyByExample.Theorems.NodecCategory
 public import TopologyByExample.Theorems.NodecCompactSets
 public import TopologyByExample.Theorems.NodecCoveringDimension
 public import TopologyByExample.Theorems.NodecCoverings
+public import TopologyByExample.Theorems.NodecOrbitDegree
 public import TopologyByExample.Theorems.NodecOrder
 public import TopologyByExample.Theorems.NodecSequences
 public import TopologyByExample.Theorems.NodecUniqueLimits

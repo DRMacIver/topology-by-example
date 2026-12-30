@@ -1,5 +1,5 @@
 ---
-name: Countable powers of hyperconnected Baire spaces
+name: Countable powers of hyperconnected Baire spaces are Baire
 kind: transfer
 operator: countable-power
 clauses:

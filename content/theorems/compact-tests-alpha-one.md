@@ -1,5 +1,5 @@
 ---
-name: Compact tests preserve the $\alpha_1$ property
+name: The $\alpha_1$ property passes along bijections continuous on compact sets in both directions
 kind: general
 concerns: {properties: [alpha-1, compact]}
 status: lean

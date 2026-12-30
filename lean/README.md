@@ -6004,6 +6004,10 @@ construction or its results.
 - `Spaces/RealDirectSumProfile`: the vector topology of the countable direct sum of real lines.
 - `Spaces/SphereNecklace`: a CW-complex with a two-sphere at each point of a circle.
 - `Theorems/BaireChoquetProduct`: the product of a Baire space and a strongly Choquet space.
+- `Theorems/HyperconnectedBaire`: arbitrary products of hyperconnected Baire spaces are Baire.
+- `Theorems/CompactAlpha`: the first α-property from bijections continuous on compact sets.
+- `Theorems/NodecOrbitNetwork` and `NodecOrbitDegree`: with a σ-locally finite network the Lindelöf
+  degree bounds the number of points that are not limits of injective sequences.
 - `Spaces/ClosedDouble`: two copies of a space identified off a closed set.
 - `Spaces/MooreSheets`: a Rothberger space with Gδ points that is not subparacompact.
 - `Spaces/ThreeSheets`: two outer sheets and a middle sheet over a Lindelöf space.

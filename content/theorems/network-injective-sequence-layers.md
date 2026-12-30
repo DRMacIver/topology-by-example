@@ -1,5 +1,5 @@
 ---
-name: 'Exceptional points of a σ-locally finite network'
+name: With a σ-locally finite network all points outside countably many locally finite sets are limits of injective sequences
 kind: general
 concerns:
   properties: [sigma-locally-finite-network, has-nontrivial-convergent-sequence]

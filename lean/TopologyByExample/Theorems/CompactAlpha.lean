@@ -23,7 +23,7 @@ namespace TopologyByExample.Alpha
 
 noncomputable section
 
-variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
 /-- Compact tests suffice for taking converging sets to converging sets. -/
 theorem Converges.compact_image {x : X} {A : Set X} (hA : Converges x A)
@@ -41,8 +41,8 @@ theorem Converges.compact_image {x : X} {A : Set X} (hA : Converges x A)
   rintro _ ⟨⟨z, hz, rfl⟩, h'⟩
   exact ⟨z, ⟨hz, fun h₁ ↦ h' (he ⟨h₁, Or.inr ⟨⟨z, hz⟩, rfl⟩⟩)⟩, rfl⟩
 
-/-- In particular every compact-test preserving coarsening of a first
-countable topology has Arhangel'skiĭ's property α₁. -/
+/-- A bijection continuous on compact sets in both directions transports
+Arhangel'skiĭ's property α₁. -/
 theorem one_of_compact_tests [h : Space .one Y] (e : X ≃ Y)
     (hf : ∀ K : Set X, IsCompact K → ContinuousOn e K)
     (hg : ∀ K : Set Y, IsCompact K → ContinuousOn e.symm K) :
