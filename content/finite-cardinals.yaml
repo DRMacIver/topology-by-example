@@ -76,6 +76,7 @@
 - [three-point-discrete, 3, 3, 3, 3, 3, TopologyByExample.Cardinals.Unfloored.Examples.threePointDiscrete]
 - [two-copies-of-four-point-crown, 8, 4, 4, 4, 4, TopologyByExample.Cardinals.Unfloored.Examples.twoCopiesFourPointCrown]
 - [two-copies-of-one-point-open-extension, 4, 2, 2, 2, 2, TopologyByExample.Cardinals.Unfloored.Examples.twoCopiesOnePointOpenExtension]
+- [two-dense-singletons, 3, 1, 2, 2, 2, TopologyByExample.TwoDenseSingletons.finiteProfile]
 - [two-indiscrete-pairs, 2, 2, 2, 2, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoIndiscretePairs]
 - [triangle-incidence, 9, 3, 6, 6, 6, TopologyByExample.FiniteIncidence.triangleProfile]
 - [two-point-indiscrete, 1, 1, 1, 1, 0, TopologyByExample.Cardinals.Unfloored.Examples.twoPointIndiscrete]
