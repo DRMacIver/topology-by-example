@@ -47,14 +47,19 @@ variable {G : Type*} [TopologicalSpace G] [Group G]
 scale secures the new label against every subsequent move. -/
 structure Series (G : Type*) [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [LindelofSpace G] [StronglyChoquetSpace G] where
+  /-- The good system of windows after each step. -/
   system : OmegaOne → Set (Window G)
+  /-- The good system available before each step. -/
   prior : OmegaOne → Set (Window G)
   good : ∀ i, Good (system i)
   before : ∀ i, Good (prior i)
   earlier : ∀ {i j}, i < j → system i ⊆ prior j
   limit : ∀ i [Nonempty (Iio i)], prior i = ⋃ j : Iio i, system j
+  /-- The window added at each step. -/
   scale : OmegaOne → Window G
+  /-- The closed set labelled at each step. -/
   closedSet : OmegaOne → Set G
+  /-- The disjoint open sets giving the labels at each step. -/
   colours : OmegaOne → ℕ → Set G
   chosen : ∀ i, scale i ∈ system i
   label : ∀ i, Label (prior i) (scale i) (closedSet i) (colours i)
