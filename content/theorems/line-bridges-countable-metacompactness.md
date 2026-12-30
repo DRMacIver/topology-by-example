@@ -1,5 +1,5 @@
 ---
-name: 'Countable metacompactness fails along a dense row of bridges'
+name: 'A space with a dense row of bridges is not countably metacompact'
 kind: general
 concerns:
   properties: [countably-metacompact, baire, countable-pi-weight]
@@ -8,9 +8,10 @@ lean: TopologyByExample.LineBridges.Rows.not_countably_metacompact
 ---
 ## Statement
 
-A [space with rows of bridges](line-bridges-constant.md) and at
-least one dense row fails
-[countable metacompactness](../properties/countably-metacompact.md).
+In the [construction by rows of bridges](line-bridges-constant.md)
+suppose one row of marks $\{p_{in}:n\in\mathbb N\}$ is dense in $Y$.
+Then the enlarged space is not
+[countably metacompact](../properties/countably-metacompact.md).
 
 ## Proof
 

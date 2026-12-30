@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Spaces.LineBridges.Rational
 public import TopologyByExample.Theorems.LineBridges.Arc
 public import TopologyByExample.Theorems.LineBridges.Invariants
+public import TopologyByExample.Theorems.LineBridges.Meta
 public import TopologyByExample.Theorems.LineBridges.Order
 public import TopologyByExample.Theorems.LineBridges.Paths
 public import TopologyByExample.Theorems.LineBridges.Tail

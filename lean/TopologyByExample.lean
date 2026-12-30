@@ -9137,6 +9137,7 @@ public import TopologyByExample.Theorems.LineBridges.Compact
 public import TopologyByExample.Theorems.LineBridges.CompactOpen
 public import TopologyByExample.Theorems.LineBridges.Extension
 public import TopologyByExample.Theorems.LineBridges.Invariants
+public import TopologyByExample.Theorems.LineBridges.Meta
 public import TopologyByExample.Theorems.LineBridges.Order
 public import TopologyByExample.Theorems.LineBridges.Paths
 public import TopologyByExample.Theorems.LineBridges.Ray

@@ -29,11 +29,17 @@ namespace ClosureTests
 /-- A cover whose members have exclusive subsets meeting the
 closure of every nonempty open set. -/
 structure ColourCover (X : Type*) [TopologicalSpace X] (J : Type*) where
+  /-- The members of the cover. -/
   U : J → Set X
+  /-- Every member is open. -/
   opened : ∀ i, IsOpen (U i)
+  /-- The members cover the space. -/
   covers : (⋃ i, U i) = univ
+  /-- The points of each colour. -/
   A : J → Set X
+  /-- A point of one colour lies in no member of another colour. -/
   only : ∀ i j x, x ∈ A i → x ∈ U j → i = j
+  /-- Every colour meets the closure of every nonempty open set. -/
   hit : ∀ i W, IsOpen W → W.Nonempty → (A i ∩ closure W).Nonempty
 
 variable {X J : Type*} [TopologicalSpace X] {F : Set X}

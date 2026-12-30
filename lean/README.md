@@ -1309,6 +1309,10 @@ containing a dense tail of a row, hence after finite deletions. `Pieces`,
 homology of the space when the old part is contractible. `Compact` treats local
 compactness, local metrizability and compact boundedness. `Avoid` characterises
 the Hausdorff subspaces, and `Ray` completes an open ray with two limits to a path.
+`Colours` splits a closed discrete set meeting every open closure infinitely often,
+`ColourCover` and `Dimension` use it to rule out finite covering dimension, and
+`DenseCharts` and `Meta` apply it to a dense row of bridges and rule out countable
+metacompactness.
 
 `Spaces/LineBridges` gives two examples whose rows are translates of the
 rationals. `Jumps` and `Enumeration` enumerate the rationals with large downward

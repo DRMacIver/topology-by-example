@@ -1,5 +1,5 @@
 ---
-name: 'Infinite covering dimension from a dense row of bridges'
+name: 'A space with a dense row of bridges has infinite covering dimension'
 kind: general
 concerns:
   properties: [finite-dimensional, countable-pi-weight, locally-one-euclidean]
@@ -8,10 +8,11 @@ lean: TopologyByExample.LineBridges.Rows.infinite_dimension
 ---
 ## Statement
 
-A [space with rows of bridges](line-bridges-constant.md) and
-at least one dense row has
-[infinite covering dimension](../properties/finite-dimensional.md).
-This holds even if the entire original space is a real line.
+In the [construction by rows of bridges](line-bridges-constant.md)
+suppose one row of marks $\{p_{in}:n\in\mathbb N\}$ is dense in $Y$.
+Then the enlarged space is not
+[finite-dimensional](../properties/finite-dimensional.md): no natural
+number bounds its covering dimension.
 
 ## Proof
 
@@ -29,3 +30,6 @@ every neighbourhood of the mark.
 Thus $F$ meets the closure of every nonempty open set infinitely
 often. Apply the [closed discrete set obstruction](closed-discrete-open-closures-dimension.md).
 $\blacksquare$
+
+This applies even when $Y$ is the real line, as for the
+[rigid bridged line](../spaces/rigid-bridged-line/index.md).
