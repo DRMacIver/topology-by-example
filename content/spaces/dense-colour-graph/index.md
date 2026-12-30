@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ColourGraph.Space
-  module: TopologyByExample.Spaces.ColourGraph.CardinalValues
+  module: TopologyByExample.Spaces.ColourGraph.OrbitValues
 forms:
   subject: the graph of a dense interval colouring
 ---

@@ -4946,6 +4946,7 @@ public import TopologyByExample.Spaces.ColourGraph.Dimension
 public import TopologyByExample.Spaces.ColourGraph.CategoryValues
 public import TopologyByExample.Spaces.ColourGraph.Amalgamate
 public import TopologyByExample.Spaces.ColourGraph.CardinalValues
+public import TopologyByExample.Spaces.ColourGraph.OrbitValues
 public import TopologyByExample.Spaces.ColourGraph.FreeTests
 public import TopologyByExample.Spaces.ColourGraph.LargePartition
 public import TopologyByExample.Spaces.ColourGraph.Monotone
