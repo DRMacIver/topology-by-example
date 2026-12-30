@@ -6123,9 +6123,6 @@ sequences in its complement and study self-maps of connected spaces.
   selections (`Rapid`). `Local` and `Classification` show that these extensions
   are the neighbourhoods of nonisolated points in extremally disconnected
   Hausdorff spaces satisfying the same selection rules.
-- In `Theorems/SequenceApex`, `Projection` bounds below the projections of open
-  parts of a dense Gδ set in a product, and `Choice` meets continuum many
-  requirements with distinct labels while reserving a second label each time.
 - `Theorems/TipExtension` adjoins a family of ultrafilter limits to the integers
   (`Basic`). `Compact`, `Normal` and `Covers` treat countably compact sets,
   normality and para-Lindelöfness. `Obstruction` obtains a rapid P-point from
