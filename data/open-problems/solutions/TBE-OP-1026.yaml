@@ -1,0 +1,17 @@
+problem_id: TBE-OP-1026
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1351.proved1026
+forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
+points: 30
+notes: >-
+  In the incidence model of TBE-OP-4911 the boundary argument of TBE-OP-1351 gives dense
+  countable π-character. Ridderbos’s support argument extends it to all points. Unless there is
+  an isolated point a maximal chain then yields a nonempty closed Gδ with empty interior. This
+  boundary has a relative Gδ point, hence a Gδ point of the compactum. Countable support
+  transfers first countability to all points.

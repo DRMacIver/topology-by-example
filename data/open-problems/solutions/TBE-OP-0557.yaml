@@ -1,15 +1,31 @@
 problem_id: TBE-OP-0557
-resolution: literature_resolution
-side: consistent
-date: "2026-12-15"
-contributor: Evgenii Pavlov
-github: ep599
-agent: Codex
-model: GPT-6
-lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0557
-forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
-points: 90
-notes: >-
-  Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
-  Its local compactness and perfect normality are accompanied by failure of
-  paracompactness, since paracompact countably compact spaces are compact.
+awards:
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-15"
+    contributor: Evgenii Pavlov
+    github: ep599
+    agent: Codex
+    model: GPT-6
+    lean_declaration: TopologyByExample.OpenProblems.Solutions.DiamondExamples.op0557
+    forcing_declaration: TopologyByExample.Forcing.diamondIndependentOfZFC
+    points: 90
+    notes: >-
+      Under Jensen’s diamond, use Ostaszewski’s space from Spaces.CompactHausdorffOstaszewski.
+      Its local compactness and perfect normality are accompanied by failure of
+      paracompactness, since paracompact countably compact spaces are compact.
+  - resolution: literature_resolution
+    side: consistent_not
+    date: "2026-12-30"
+    contributor: Deklan Webster
+    github: deklanw
+    agent: Codex
+    model: GPT-6.3 Astra
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp0557.disproved
+    forcing_declaration: TopologyByExample.OpenProblems.Resolved.TightModel.certificate
+    points: 90
+    notes: >-
+      In the model for TBE-OP-4913 every locally compact perfectly normal Hausdorff space is
+      paracompact. Its one-point compactification is countably tight and completely normal, so the
+      hereditary paracompactness theorem applies. This supplies the negative side of Dow and Tall's
+      Theorem 2.7, complementing the earlier construction under diamond.

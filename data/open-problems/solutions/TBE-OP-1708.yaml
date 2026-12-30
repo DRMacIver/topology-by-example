@@ -1,0 +1,15 @@
+problem_id: TBE-OP-1708
+resolution: literature_resolution
+side: consistent_not
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1708.disproved
+forcing_declaration: TopologyByExample.Forcing.martinAxiomAleph1IndependentOfZFC
+points: 30
+notes: >-
+  Under Martin’s axiom at ℵ₁, Rudin's metrization theorem makes every perfectly normal manifold
+  metrizable. The square is then paracompact and cannot be Dowker. The existence of the
+  requested example in another model remains open here.

@@ -1,0 +1,16 @@
+problem_id: TBE-OP-1351
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1351.proved1351
+forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
+points: 30
+notes: >-
+  For the boundary of a nonclosed open Fσ set, ambient disjoint open families meeting it are
+  countable. In the incidence model, either there is an isolated boundary point or the boundary
+  satisfies ccc and hence is hereditarily Lindelöf. A relative Gδ point yields a countable local
+  Δ-base by taking traces on the open set.

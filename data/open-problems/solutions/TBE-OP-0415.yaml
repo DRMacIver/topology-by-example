@@ -1,0 +1,14 @@
+problem_id: TBE-OP-0415
+resolution: consistent
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Codex
+model: GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp1351.proved0415
+forcing_declaration: TopologyByExample.Forcing.ENS.incidenceConsistent
+points: 90
+notes: >-
+  In the incidence model of TBE-OP-4911 the homogeneous compactum is first countable by
+  TBE-OP-0795. Gryzlov’s theorem bounds its size by the continuum.
