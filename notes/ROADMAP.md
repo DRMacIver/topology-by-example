@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Updated 29 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
+Updated 30 December 2026. Read this after [`AGENTS.md`](../AGENTS.md). For monograph-series
 strategy and future volume prospectuses, see
 [the monograph series roadmap](monograph-series-roadmap.md).
 
@@ -135,6 +135,11 @@ tracks exact and one-way deductions on the original 3,903 opaque questions.
    - ***Compactness and Selection Games*** (`compactness-selection-games`, `ambient: [t0]`, no monograph yet): a draft study of 25 properties with **4,311** ZFC witnesses and **1,457** conditional ones among **8,272** candidates. The strategically $k$-Menger $k_1$-spaces failing $k$-Rothberger are classified for these properties. It is `in_progress` until it has a monograph draft, so neither the published site nor the bounds snapshots include it. See the [working note](compactness-selection-games-study/README.md) for the projections and the ranked obligations.
 
 ### Properties of universes
+
+[Where would a topologist want to live?](forcing/topological-extremes.md) combines the original ten
+questions and the thirteen exact translations. Among the sixteen laws there are seven maximal sets
+of affirmative answers and two minimal ones. The [classification](../lean/TopologyByExample/OpenProblems/Resolved/UniverseProperties/Extremes.lean)
+gives joint hypotheses for each and the sharp scores of 1 and 10 at the same two powers.
 
 [Combinations of 27 topological statements](forcing/universe-properties.md#combinations-of-all-the-properties)
 which are independent of ZFC. All 101 assignments to the thirteen exact properties have
