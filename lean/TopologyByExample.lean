@@ -4295,6 +4295,7 @@ public import TopologyByExample.Spaces.FiniteIncidenceCovers
 public import TopologyByExample.Spaces.FiniteIncidenceIntersections
 public import TopologyByExample.Spaces.FoldedLines
 public import TopologyByExample.Spaces.FortissimoRows
+public import TopologyByExample.Spaces.FortissimoFence.Endpoints
 public import TopologyByExample.Spaces.FragaRodriguesConnected
 public import TopologyByExample.Spaces.FranklinRajagopalanChainValues
 public import TopologyByExample.Spaces.FranklinRajagopalanGraphPaths
