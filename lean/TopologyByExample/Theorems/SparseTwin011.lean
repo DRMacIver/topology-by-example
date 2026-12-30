@@ -809,7 +809,9 @@ section _Consolidated_008
 # Hajnal’s free-set argument at countable cofinality
 
 A maximal partial coloring produces regular free sets. A common column in countably
-many such sets supplies a free set at their singular limit.
+many such sets supplies a free set at their singular limit. The common-column
+argument also works for well-ordered families of at most κ rows.
+The extension was written by Codex under the direction of David R. MacIver.
 
 This file was written by Codex (OpenAI) under the direction of Evgenii Pavlov.
 -/
@@ -825,10 +827,10 @@ private theorem exists_outside {X : Type} {s : Set X} (h : #s < #X) :
   have : s = Set.univ := Set.eq_univ_of_forall hall
   simp only [this, mk_univ, lt_self_iff_false] at h
 
-/-- A partial proper coloring of full cardinality, using any palette larger than
-each point's set of forbidden neighbors. -/
-theorem large_partial_coloring {X I : Type} [Nonempty I] (F : X → Set X) (κ : Cardinal)
-    (hκ : ℵ₀ ≤ κ) (hI : κ < #I) (hX : κ < #X) (hF : ∀ x, #(F x) ≤ κ) :
+/-- Allow a palette equal in size to the bound if each individual
+forbidden set is strictly smaller than the palette. -/
+theorem large_partial_coloring_of_bounds {X I : Type} [Nonempty I] (F : X → Set X) (κ : Cardinal)
+    (hκ : ℵ₀ ≤ κ) (hX : κ < #X) (hF : ∀ x, #(F x) ≤ κ) (hI : ∀ x, #(F x) < #I) :
     ∃ (D : Set X) (c : D → I), #D = #X ∧
       ∀ x y : D, x ≠ y → c x = c y → y.val ∉ F x.val := by
   classical
@@ -853,7 +855,7 @@ theorem large_partial_coloring {X I : Type} [Nonempty I] (F : X → Set X) (κ :
       (add_lt_of_lt (hκ.trans hX.le) h hL))
     let c' (y : X) := if hy : y ∈ D then c ⟨y,hy⟩ else Classical.choice ‹Nonempty I›
     obtain ⟨i,hi⟩ := exists_outside (show #(c' '' F x) < #I from
-        mk_image_le.trans_lt ((hF x).trans_lt hI))
+        mk_image_le.trans_lt (hI x))
     have hxD : x ∉ D := fun hh => hx (Or.inl hh)
     have good : (insert (x,i) s).Pairwise R := by
       rintro p (rfl|hp) q (rfl|hq) hne
@@ -872,6 +874,14 @@ theorem large_partial_coloring {X I : Type} [Nonempty I] (F : X → Set X) (κ :
     exact hxD (mem_image_of_mem _ hxs)
   · intro x y hne
     exact (hs.1 (hc x) (hc y) (fun he => hne (Subtype.ext (congrArg Prod.fst he)))).2
+
+/-- A partial proper coloring of full cardinality, using any palette larger than
+each point's set of forbidden neighbors. -/
+theorem large_partial_coloring {X I : Type} [Nonempty I] (F : X → Set X) (κ : Cardinal)
+    (hκ : ℵ₀ ≤ κ) (hI : κ < #I) (hX : κ < #X) (hF : ∀ x, #(F x) ≤ κ) :
+    ∃ (D : Set X) (c : D → I), #D = #X ∧
+      ∀ x y : D, x ≠ y → c x = c y → y.val ∉ F x.val :=
+  large_partial_coloring_of_bounds F κ hκ hX hF fun x => (hF x).trans_lt hI
 
 /-- A regular cardinal above the palette size can be realized as the size
 of a free set even if the whole ambient space has singular cardinality. -/
@@ -936,25 +946,27 @@ private structure Row (X I : Type) (B : Set X) (ρ : Cardinal.{0}) where
   color : X → I
   recover : ∀ p, color (point p) = p.1
 
-private theorem next_row {X I : Type} [LinearOrder I] [Nonempty I] (F : X → Set X)
+private theorem next_row {X I J : Type} [LinearOrder J] [LinearOrder I] [Nonempty I]
+    (F : X → Set X)
     (κ : Cardinal) (hω : ℵ₀ ≤ κ) (hcof : κ < Order.cof I) (hF : ∀ x, #(F x) ≤ κ)
-    {G : ℕ → Set X} {r : ℕ → Cardinal.{0}} (n : ℕ) (hg : r n ≤ #(G n))
+    (hJ : #J ≤ κ) {G : J → Set X} {r : J → Cardinal.{0}} (n : J)
+    (hg : r n ≤ #(G n))
     (hreg : (r n).IsRegular) (hi : #I < r n)
     (old : ∀ j, j < n → Row X I (G j) (r j)) :
     ∃ a : Row X I (G n) (r n), ∀ p j (hj : j < n) y, y ∈ F (a.point p) →
       (old j hj).color y < a.cutoff := by
   classical
-  let Bad (x : X) := ⋃ j : Fin n, (old j.val j.isLt).color '' F x
+  let Bad (x : X) := ⋃ j : Iio n, (old j.val j.property).color '' F x
   have bound (x : X) : ∃ i : I, ∀ j ∈ Bad x, j < i := by
     apply bound_small_colors
     apply lt_of_le_of_lt _ hcof
     calc
       _ ≤ _ := mk_iUnion_le_sum_mk
-      _ ≤ sum (fun _ : Fin n => κ) := sum_le_sum _ _ (fun _ => mk_image_le.trans (hF x))
+      _ ≤ sum (fun _ : Iio n => κ) := sum_le_sum _ _ (fun _ => mk_image_le.trans (hF x))
       _ ≤ κ := by
         rw [sum_const']
         calc
-          _ ≤ κ * κ := mul_le_mul (le_trans (lt_aleph0_of_finite _).le hω) le_rfl zero_le zero_le
+          _ ≤ κ * κ := mul_le_mul ((mk_set_le _).trans hJ) le_rfl zero_le zero_le
           _ = _ := mul_eq_self hω
   choose cut hcut using bound
   obtain ⟨i,T,ht,hsize,htcut⟩ := infinite_pigeonhole_set (fun x : G n => cut x.val)
@@ -974,31 +986,34 @@ private theorem next_row {X I : Type} [LinearOrder I] [Nonempty I] (F : X → Se
     mem_iUnion.mpr ⟨⟨j,hj⟩,mem_image_of_mem _ hy⟩
   exact (hcut _ _ hb).trans_eq (htcut (e p).property)
 
-/-- Choose the same column in all rows, above their countably many cutoffs. -/
-theorem free_of_regular_rows {X I : Type} [LinearOrder I] [Nonempty I] (F : X → Set X)
+/-- Choose the same column in all rows, above all their cutoffs. -/
+theorem free_of_regular_rows_indexed {X I J : Type} [LinearOrder I] [Nonempty I]
+    [LinearOrder J] [WellFoundedLT J] (F : X → Set X)
     (κ : Cardinal) (hω : ℵ₀ ≤ κ) (hcof : κ < Order.cof I) (hF : ∀ x, #(F x) ≤ κ)
-    (G : ℕ → Set X) (r : ℕ → Cardinal.{0}) (hg : ∀ n, r n ≤ #(G n))
+    (hJ : #J ≤ κ) (G : J → Set X) (r : J → Cardinal.{0})
+    (hg : ∀ n, r n ≤ #(G n))
     (hreg : ∀ n, (r n).IsRegular) (hi : ∀ n, #I < r n)
     (hsep : ∀ m n, m < n → ∀ x ∈ G m, ∀ y ∈ G n, y ≠ x ∧ y ∉ F x)
     (hfree : ∀ n, (G n).Pairwise (fun x y => y ∉ F x)) :
     ∃ D : Set X, (∀ n, r n ≤ #D) ∧ D.Pairwise (fun x y => y ∉ F x) := by
   classical
-  let R (n : ℕ) := Row X I (G n) (r n)
-  have next (n : ℕ) (old : ∀ j, j < n → R j) := next_row F κ hω hcof hF n (hg n)
-    (hreg n) (hi n) old
-  let A (n : ℕ) : R n := Nat.lt_wfRel.wf.fix (C := R) (fun n prev => (next n prev).choose) n
-  have rule (n : ℕ) : A n = (next n (fun j _ => A j)).choose :=
+  let R (n : J) := Row X I (G n) (r n)
+  have next (n : J) (old : ∀ j, j < n → R j) :=
+    next_row F κ hω hcof hF hJ n (hg n)
+      (hreg n) (hi n) old
+  let A (n : J) : R n := wellFounded_lt.fix (C := R) (fun n prev => (next n prev).choose) n
+  have rule (n : J) : A n = (next n (fun j _ => A j)).choose :=
     WellFounded.fix_eq ..
-  have step (n : ℕ) (p) (j : ℕ) (hj : j < n) (y : X) (hy : y ∈ F ((A n).point p)) :
+  have step (n : J) (p) (j : J) (hj : j < n) (y : X) (hy : y ∈ F ((A n).point p)) :
       (A j).color y < (A n).cutoff := by
     have hh := (next n (fun j _ => A j)).choose_spec
     rw [← rule n] at hh
     exact hh p j hj y hy
   obtain ⟨i,hcut⟩ := bound_small_colors (I := I) (s := range (fun n => (A n).cutoff))
-    (mk_range_le.trans_lt (by simpa only [mk_eq_aleph0] using hω.trans_lt hcof))
-  let pts (n : ℕ) (p : (r n).out) := (A n).point (i,p)
+    (mk_range_le.trans_lt (hJ.trans_lt hcof))
+  let pts (n : J) (p : (r n).out) := (A n).point (i,p)
   have hp (n p) : pts n p ∈ G n := (A n).mem _
-  have back (m n : ℕ) (hmn : m < n) (p : (r m).out) (q : (r n).out) :
+  have back (m n : J) (hmn : m < n) (p : (r m).out) (q : (r n).out) :
       pts m p ∉ F (pts n q) := by
     intro he
     have hl := step n (i,q) m hmn (pts m p) he
@@ -1017,6 +1032,17 @@ theorem free_of_regular_rows {X I : Type} [LinearOrder I] [Nonempty I] (F : X �
     · exact (hsep m n h _ (hp ..) _ (hp ..)).2
     · exact hfree _ (hp ..) (hp ..) hne
     · exact back n m h q p
+
+/-- Choose the same column in all rows, above their countably many cutoffs. -/
+theorem free_of_regular_rows {X I : Type} [LinearOrder I] [Nonempty I] (F : X → Set X)
+    (κ : Cardinal) (hω : ℵ₀ ≤ κ) (hcof : κ < Order.cof I) (hF : ∀ x, #(F x) ≤ κ)
+    (G : ℕ → Set X) (r : ℕ → Cardinal.{0}) (hg : ∀ n, r n ≤ #(G n))
+    (hreg : ∀ n, (r n).IsRegular) (hi : ∀ n, #I < r n)
+    (hsep : ∀ m n, m < n → ∀ x ∈ G m, ∀ y ∈ G n, y ≠ x ∧ y ∉ F x)
+    (hfree : ∀ n, (G n).Pairwise (fun x y => y ∉ F x)) :
+    ∃ D : Set X, (∀ n, r n ≤ #D) ∧ D.Pairwise (fun x y => y ∉ F x) :=
+  free_of_regular_rows_indexed F κ hω hcof hF (mk_nat.le.trans hω)
+    G r hg hreg hi hsep hfree
 
 /-- Hajnal's free-set theorem in the countable-cofinality case of Juhász's
 discrete-set argument. Each point forbids at most κ neighbors. -/
