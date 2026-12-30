@@ -27,7 +27,8 @@ required to be present or absent.
 
 ## Description
 
-All singleton supports form an uncountable closed discrete set.
+The singleton supports form an [uncountable closed discrete
+set](../../theorems/punctured-ccc-complex-extent.md).
 Yet the space satisfies the
 [countable chain condition](countable-chain-condition.md),
 is [locally compact](locally-compact.md) and

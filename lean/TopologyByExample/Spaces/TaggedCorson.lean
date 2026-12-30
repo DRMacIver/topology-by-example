@@ -49,6 +49,7 @@ theorem complex_omegaOne (h : ExistsCccComplex) :
 variable (h : ¬ SetTheory.MartinsAxiomKappa (aleph 1))
 
 include h in
+/-- Failure of Martin's axiom at `ℵ₁` gives a ccc complex on the countable ordinals. -/
 theorem complex_of_failure : ∃ C : Set (Finset OmegaOne), IsCccComplex C :=
   complex_omegaOne (CccPrecaliber.existsCccComplex_iff_not_martinsAxiomKappa_aleph_one.mpr h)
 
@@ -63,6 +64,7 @@ abbrev Space := Punctured.Space (Punctured.copies (faces h))
 theorem tagged : IsCccComplex (Punctured.copies (faces h)) :=
   Punctured.copies_complex (valid h)
 
+/-- A single tagged vertex is a nonempty allowed support. -/
 instance : Nonempty (Space h) := ⟨Punctured.vertex (tagged h) (⊥, 0)⟩
 
 theorem ccc : TopologicalCcc (Space h) := Punctured.ccc (tagged h)

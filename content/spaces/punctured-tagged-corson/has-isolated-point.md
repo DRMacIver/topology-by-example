@@ -6,5 +6,5 @@ lean_proof: TopologyByExample.Independence.TaggedCorson.crowded required_neg_mar
 ---
 Fix a nonempty support and a basic neighbourhood. Retain only the
 required coordinates and one coordinate from that support. Adjoining
-a fresh tag of the retained vertex gives another allowed support
-in the same neighbourhood. $\blacksquare$
+one of the infinitely many unmentioned tags of the retained vertex
+gives infinitely many allowed supports in the same neighbourhood. $\blacksquare$

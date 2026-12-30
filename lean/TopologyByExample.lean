@@ -4643,6 +4643,7 @@ public import TopologyByExample.Theorems.Independence.PuncturedTopology
 public import TopologyByExample.Theorems.Independence.RadialMartin
 public import TopologyByExample.Theorems.Independence.RegularRows
 public import TopologyByExample.Theorems.Independence.TagSelections
+public import TopologyByExample.Theorems.Independence.TaggedIndependence
 public import TopologyByExample.Theorems.Independence.ThinTrace
 public import TopologyByExample.Theorems.Independence.TransversalLimit
 public import TopologyByExample.Theorems.Independence.TwoSizes

@@ -7,4 +7,4 @@ lean_proof: TopologyByExample.Independence.TaggedCorson.ccc required_neg_martins
 [Tagging](../../theorems/ccc-complex-countable-copies.md)
 preserves the ccc complex axioms. The resulting
 [compactum](../../theorems/punctured-ccc-complex-extent.md)
-has the countable chain condition and our space is open in it. $\blacksquare$
+has the countable chain condition and the space of nonempty supports is open in it. $\blacksquare$

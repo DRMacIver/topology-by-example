@@ -1,5 +1,5 @@
 ---
-name: Martin’s axiom and the extent of Čech-complete subspaces of W-groups
+name: '$\mathsf{MA}(\aleph_1)$ fails exactly when some Čech-complete ccc subspace of a $W$-group has uncountable extent'
 kind: general
 concerns: {properties: [cech-complete, countable-chain-condition, embeds-in-w-group, countable-extent]}
 status: lean
@@ -13,11 +13,6 @@ space satisfying the [countable chain condition](../properties/countable-chain-c
 that [embeds in a topological $W$-group](../properties/embeds-in-w-group.md)
 and has [uncountable extent](../properties/countable-extent.md).
 
-The independence certificate uses the negation of the small precaliber
-principle. That sentence holds in one countable transitive model of ZFC
-and fails in another. Its interpretation in the ambient universe is
-equivalent to the topological existence assertion above.
-
 ## Proof
 
 Under Martin’s axiom at $\aleph_1$, a space with the first three
@@ -30,7 +25,7 @@ and consequently
 A separable pseudometrizable space has a countable base, so it cannot
 have an uncountable closed discrete subset.
 
-Conversely, the precaliber characterization of Todorčević and
+Conversely, the precaliber theorem of Todorčević and
 Veličković gives a [ccc complex](punctured-ccc-complex-extent.md) on
 an uncountable set when the axiom fails. Restrict to $\aleph_1$ vertices
 and [tag each vertex countably often](ccc-complex-countable-copies.md).
@@ -39,3 +34,6 @@ is an open subspace of a ccc Corson compactum. It is therefore locally
 compact Hausdorff and Čech-complete, retains the chain condition and
 [embeds in a $W$-group](corson-compact-implies-embeds-in-w-group.md).
 Its singleton supports form an uncountable closed discrete subset. $\blacksquare$
+
+Since Martin’s axiom at $\aleph_1$ is independent of ZFC, so is the
+existence of such a space.

@@ -6627,7 +6627,10 @@ sequences in its complement and study self-maps of connected spaces.
   locally finite sequence of open sets in it, so it is not feebly compact.
   `TransversalLimit` tests convergence in Dieudonné complete spaces by selections from
   neighbourhoods, and `TagSelections` deduces that the space with repeated vertices is
-  not Dieudonné complete.
+  not Dieudonné complete. `Spaces/TaggedCorson` records this space under failure of
+  Martin's axiom at ℵ₁, and `TaggedIndependence` proves that the existence of a
+  Čech-complete ccc subspace of a W-group with uncountable extent is equivalent to that
+  failure and independent of ZFC.
 - `Theorems/Independence/CompactCube` extends maps from compact subspaces of Tychonoff
   spaces and characterises nonscattered Čech-complete spaces by a compact subset of
   countable outer character mapping onto the Hilbert cube.
