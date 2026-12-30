@@ -4,6 +4,8 @@ kind: general
 concerns: {properties: [countable-tightness, omega-resolvable, locally-countable]}
 status: lean
 lean: TopologyByExample.OmegaResolvableSpace.of_uncountable_opens
+references:
+  - {source: bella-malykhin-1998-tightness-resolvability, locator: "Proposition 0.1, p. 177", note: "states Pytkeev's stronger theorem that such spaces are maximally resolvable"}
 ---
 ## Statement
 
@@ -23,7 +25,7 @@ each point.
 Start with a singleton $S_0\subseteq U$. Choose $T_n$ by this rule
 for $S_n$ and put $S_{n+1}=S_n\cup T_n$. The $T_n$ are pairwise
 disjoint, and each is contained in the closure of every later one.
-Partition $\mathbb N$ into countably many infinite sets and take
+Partition $\mathbb N$ into infinitely many infinite sets and take
 the union of the $T_n$ over each part. The resulting nonempty sets
 are disjoint and have the same closure. The
 [local sequence criterion](omega-resolvable-local-sequences.md)
