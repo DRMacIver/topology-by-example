@@ -77046,8 +77046,8 @@
       ],
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 8 (Scheepers), Problem 10, p. 73",
-      "axioms_or_forcing_note": "Consistency problem; under MA, S_1(D_open, D_open) implies S_1(D_Omega, D_Omega) in all finite powers.",
-      "status_notes": "Open as of 2026. Surveyed in Open Problems in Topology II (Ch. 8 (Scheepers), Problem 10, p. 73).",
+      "axioms_or_forcing_note": "The separation holds when cov(ℳ) = 𝔠, in particular under Martin's axiom. See TbeOp2606.proved_of_cov and TbeOp2606.proved_of_ma.",
+      "status_notes": "The consistency question has a positive answer. The earlier claim that Martin's axiom rules out the separation is false for the stated families of open sets. Consistency of the opposite direction remains unsettled here.",
       "rank": 2606,
       "id": "TBE-OP-2606"
     },
