@@ -4564,6 +4564,14 @@ its closed embedding transfers the covering and complete-normality obstructions.
 The surface is normal, arc connected and locally arc connected. Six direct facts
 in `GoodManifoldProperties.lean` determine its full 28-property study profile.
 
+`Theorems/ChartDiagonal` gives a criterion for a coarser metrizable topology
+using closures of diagonal sections. It also constructs line bundles over
+surfaces with a prescribed closure test. Under CH, `Spaces/ChartDiagonal/Manifold`
+uses one of these bundles to produce a perfectly normal, hereditarily separable
+three-manifold with a Gδ diagonal and no coarser metrizable topology.
+`Consequences` rules out a normal square and a regular Gδ diagonal.
+`Construction` collects the chart, translation and projection theorems.
+
 `Forcing/Ambient/`, `Forcing/Certificates/` and `Axioms/Independence/` connect the forcing library's internal axioms to the
 Lean propositions used by the axiom records. `Forcing/Ambient/Ordinals.lean` and `Order.lean`
 compute the library's relativised notions in the universe `Set.univ : Set ZFSet.{0}` and transfer

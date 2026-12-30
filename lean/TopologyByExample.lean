@@ -7157,6 +7157,9 @@ public import TopologyByExample.Spaces.TsabanDSpace
 public import TopologyByExample.Spaces.TwinCantor
 public import TopologyByExample.Spaces.TwinCone
 public import TopologyByExample.Spaces.TwistedDisk
+public import TopologyByExample.Spaces.ChartDiagonal.Consequences
+public import TopologyByExample.Spaces.ChartDiagonal.Construction
+public import TopologyByExample.Spaces.ChartDiagonal.Manifold
 public import TopologyByExample.Spaces.TwistedFunctions
 public import TopologyByExample.Spaces.TwistedLongRay
 public import TopologyByExample.Spaces.TwoEndedQuadrant
