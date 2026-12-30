@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.OmegaOneEventualSuccessors.Space"
-  module: TopologyByExample.Spaces.SuccessorTails.Tests
+  module: TopologyByExample.Spaces.SuccessorTails.Profile
 forms:
   subject: the countable power of the successor-tail ordinal
 ---

@@ -6,7 +6,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OmegaOneEventualSuccessors.Space
-  module: TopologyByExample.Spaces.SuccessorTails.Tests
+  module: TopologyByExample.Spaces.SuccessorTails.Profile
 forms:
   subject: the successor-tail topology on the first uncountable ordinal
 ---
