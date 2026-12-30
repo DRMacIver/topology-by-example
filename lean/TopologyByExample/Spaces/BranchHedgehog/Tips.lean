@@ -27,6 +27,7 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- The endpoint of an arm at height one. -/
 def tip (w : Word) := arm w 1
 
 theorem tip_injective : Injective tip := by

@@ -28,6 +28,7 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- An arm containing the point. -/
 def label (x : Space) : Word := Classical.choose (exists_arm x)
 
 theorem representation (x : Space) : arm (label x) (height (label x) x) = x := by
@@ -37,6 +38,7 @@ theorem representation (x : Space) : arm (label x) (height (label x) x) = x := b
     exact (congrArg (height (label x)) h.symm).trans (height_arm _ _)
   rw [hh, h]
 
+/-- Multiply the height of a point by a scalar. -/
 def shrink (s : I) (x : Space) := arm (label x) (s * height (label x) x)
 
 @[simp] theorem shrink_root (s : I) : shrink s root = root := by

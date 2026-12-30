@@ -37,6 +37,7 @@ theorem tendsto_root {J : Type*} {F : Filter J} {u : J → Space}
   · exact ha v
   exact hb h
 
+/-- The points at the thresholds prescribed by a branch, on the arms along it. -/
 def chosen (h : Branch) (n : ℕ) : Space :=
   arm (cut h n) (level (reading h (cut h n)))
 

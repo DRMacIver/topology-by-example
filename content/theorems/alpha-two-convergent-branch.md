@@ -1,5 +1,5 @@
 ---
-name: 'A convergent branch criterion for $\alpha_2$'
+name: 'A space has property α₂ exactly when every tree of convergent sequences has a convergent branch'
 kind: general
 concerns:
   properties: [alpha-2]
@@ -15,8 +15,10 @@ following sense.
 
 Take $x\in X$ and for every finite word $w$ of natural numbers
 choose a sequence $f_w\colon\mathbb N\to X$ whose range is
-infinite and converges to $x$ as a set. There must be
-$h\colon\mathbb N\to\mathbb N$ such that
+infinite and converges to $x$ as a set, meaning that every
+neighbourhood of $x$ contains all but finitely many of its points. There must be
+$h\colon\mathbb N\to\mathbb N$, with $h\restriction n$ the word of its first
+$n$ terms, such that
 $$
 f_{h\restriction n}(h(n))\longrightarrow x.
 $$

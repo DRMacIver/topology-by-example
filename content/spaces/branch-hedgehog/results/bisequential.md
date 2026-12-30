@@ -1,5 +1,5 @@
 ---
-name: Bisequentiality at the root and elsewhere
+name: The hedgehog is bisequential
 status: lean
 lean: TopologyByExample.BranchHedgehog.bisequential
 ---
@@ -7,8 +7,6 @@ lean: TopologyByExample.BranchHedgehog.bisequential
 
 The [hedgehog](../index.md) is
 [bisequential](../../../theorems/bisequential-strong-frechet.md).
-Each ultrafilter converging to a point contains a countably
-generated filter converging to the same point.
 
 ## Proof
 

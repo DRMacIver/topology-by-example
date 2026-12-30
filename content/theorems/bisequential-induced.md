@@ -1,5 +1,5 @@
 ---
-name: 'Induced topologies preserve bisequentiality'
+name: 'A space with the topology induced by a map to a bisequential space is bisequential'
 kind: general
 concerns:
   properties: [strongly-frechet-urysohn, alpha-3]
@@ -10,8 +10,7 @@ lean: TopologyByExample.BranchHedgehog.Bisequential.inducing
 
 If $X$ carries the topology induced by a map $f:X\to Y$ and
 $Y$ is [bisequential](bisequential-strong-frechet.md), then
-$X$ is bisequential. In particular bisequentiality passes to
-subspaces.
+$X$ is bisequential.
 
 ## Proof
 
@@ -21,3 +20,5 @@ of members that eventually lies inside each neighbourhood of
 $f(x)$. These inverse images belong to the original ultrafilter
 and eventually lie in each neighbourhood of $x$ by the induced
 topology. $\blacksquare$
+
+In particular every subspace of a bisequential space is bisequential.

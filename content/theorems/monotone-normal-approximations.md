@@ -1,5 +1,5 @@
 ---
-name: 'Choosing approximations in a monotonically normal space'
+name: 'In a monotonically normal space, points can be approximated so that convergence of the approximations to another point forces convergence of the points'
 kind: general
 concerns:
   properties: [monotonically-normal]
@@ -18,8 +18,7 @@ satisfies
 $$
 s_i\in W\quad\Longrightarrow\quad p_i\in V
 $$
-for all $i$. In particular, whenever a sequence of selected
-points tends to $r$, the corresponding $p_i$ also tend to $r$.
+for all $i$.
 
 ## Proof
 
@@ -29,3 +28,6 @@ $s_i\in A_i\cap\mu(p_i,U)$ using the closure assumption.
 For each $V$ take $W=\mu(r,V)$. If $s_i\in W$, the operator
 neighbourhoods meet, forcing $p_i\in V$ or $r\in U$. The second
 alternative is impossible. $\blacksquare$
+
+In particular, if $s_{i_n}\to r$ for a sequence of indices $i_n$,
+then $p_{i_n}\to r$.

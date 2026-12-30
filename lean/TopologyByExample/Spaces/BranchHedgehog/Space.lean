@@ -26,8 +26,10 @@ namespace TopologyByExample.BranchHedgehog
 
 open scoped unitInterval
 
+/-- One coordinate for each word and one for each branch. -/
 abbrev Index := Word ⊕ Branch
 
+/-- The coordinates of the point at a given height on an arm. -/
 def point (w : Word) (t : I) : Index → ℝ :=
   Sum.elim (fun v ↦ if v = w then t.val else 0) (fun h ↦ along h w t)
 
@@ -45,8 +47,10 @@ theorem continuous_point (w : Word) : Continuous (point w) := by
 /-- All the arms, with the topology inherited from the product. -/
 abbrev Space := ↥(range (uncurry point))
 
+/-- The point at a given height on an arm. -/
 def arm (w : Word) (t : I) : Space := ⟨point w t, (w, t), rfl⟩
 
+/-- The common zero endpoint of the arms. -/
 def root : Space := arm [] 0
 
 theorem continuous_arm (w : Word) : Continuous (arm w) :=
@@ -61,8 +65,10 @@ theorem exists_arm (x : Space) : ∃ w t, arm w t = x :=
   let ⟨⟨w, t⟩, he⟩ := x.property
   ⟨w, t, Subtype.ext he⟩
 
+/-- The coordinate reading the height on one arm. -/
 def coord (v : Word) (x : Space) : ℝ := x.val (.inl v)
 
+/-- The coordinate belonging to a branch. -/
 def watch (h : Branch) (x : Space) : ℝ := x.val (.inr h)
 
 theorem continuous_coord (v : Word) : Continuous (coord v) :=
@@ -85,6 +91,7 @@ theorem arm_injective (w : Word) : Injective (arm w) := by
   apply Subtype.ext
   simpa using congrArg (coord w) he
 
+/-- The hedgehog has more than one point. -/
 instance nontrivial : Nontrivial Space := (arm_injective []).nontrivial
 
 theorem coord_mem (v : Word) (x : Space) : coord v x ∈ I := by

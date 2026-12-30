@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BranchHedgehog.Space
-  module: TopologyByExample.Spaces.BranchHedgehog.Space
+  module: TopologyByExample.Spaces.BranchHedgehog.Profile
 forms:
   subject: the hedgehog with branch-dependent neighbourhoods
 ---
@@ -54,3 +54,10 @@ of the [countable metric hedgehog](../countable-metric-hedgehog/index.md).
 Its complete normality follows from regularity and a countable
 network. The branch coordinates obstruct
 [monotone normality](monotonically-normal.md).
+
+Every ultrafilter converging to a point contains a countably
+generated filter converging to it, so the hedgehog is
+[bisequential](results/bisequential.md). It follows that all its
+[countable powers](results/countable-powers.md) are strongly
+Fréchet–Urysohn and have property $\alpha_3$. The tips of the arms
+show that the hedgehog itself [fails $\alpha_2$](alpha-2.md).

@@ -41,6 +41,7 @@ theorem tendsto_level : Tendsto level atTop (𝓝 1) := by
   simpa only [sub_zero] using (tendsto_const_nhds (x := (1 : ℝ))).sub
     (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ))
 
+/-- The function which vanishes up to `k / (k + 1)` and then rises linearly to one. -/
 def slope (k : ℕ) (t : I) : ℝ := max 0 (((k : ℝ) + 1) * t.val - k)
 
 theorem continuous_slope (k : ℕ) : Continuous (slope k) := by unfold slope; fun_prop
@@ -66,6 +67,8 @@ theorem slope_le (k : ℕ) (t : I) : slope k t ≤ t.val := by
   exact max_le t.property.1 (by linarith)
 
 open Classical in
+/-- The coordinate of a branch on the arm of a word, zero unless the word is an
+initial segment of the branch. -/
 def along (h : Branch) (w : Word) (t : I) : ℝ :=
   if w ∈ range (cut h) then slope (reading h w) t else 0
 

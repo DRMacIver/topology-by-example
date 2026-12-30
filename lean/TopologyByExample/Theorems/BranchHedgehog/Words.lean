@@ -26,7 +26,9 @@ open Set Function Filter Topology TopologicalSpace
 
 namespace TopologyByExample.BranchHedgehog
 
+/-- Finite words of natural numbers. -/
 abbrev Word := List ℕ
+/-- Infinite sequences of natural numbers. -/
 abbrev Branch := ℕ → ℕ
 
 /-- Read the first n digits of a branch. -/
@@ -80,6 +82,7 @@ def number : Word → ℕ := Classical.choose (Countable.exists_injective_nat Wo
 theorem number_injective : Injective number :=
   Classical.choose_spec (Countable.exists_injective_nat Word)
 
+/-- The digit of a branch reserved for a given word. -/
 def reading (h : Branch) (w : Word) := h (number w)
 
 theorem schedule (k : Word → ℕ) : ∃ h : Branch, ∀ w, reading h w = k w :=

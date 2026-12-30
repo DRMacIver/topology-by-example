@@ -1,5 +1,5 @@
 ---
-name: Strong Fréchet selection and $\alpha_3$ in countable powers
+name: Every countable power is strongly Fréchet–Urysohn and has property α₃
 status: lean
 lean: TopologyByExample.BranchHedgehog.powers
 ---

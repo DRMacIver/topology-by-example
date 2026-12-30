@@ -1695,6 +1695,30 @@ open sets.
 * `Punctures` changes a continuous surjection on countably many open fibres and
   derives an obstruction to the projective Menger property.
 
+### A hedgehog with branch-dependent neighbourhoods
+
+The modules of `Spaces/BranchHedgehog/` take one arm for each finite word of
+natural numbers and embed the hedgehog in a product of real lines.
+
+* `Coordinates` and `Space` define the coordinates and the space. `Profile`
+  imports the modules on its properties.
+* `Cover` proves that it is cosmic and σ-compact, `Dilation` and `Local` that it
+  is contractible and locally contractible, `Fixed` that it has the fixed-point
+  property, and `Dispersion` that it has a countable dispersion set.
+* `Failure` shows that it is not monotonically normal and `Tips` that it fails α₂.
+* `Branches` and `Filters` show that it is bisequential, and `Powers` deduces
+  that its countable powers are strongly Fréchet–Urysohn and have α₃.
+
+The modules of `Theorems/BranchHedgehog/` hold the general results.
+
+* `Words` treats finite words and branches. `Choices` and `Criterion`
+  characterise α₂ by convergent branches in trees of convergent sequences.
+* `Bisequential` defines bisequential spaces and treats induced topologies and
+  countable products. `Strong` and `Amalgamation` derive the strong
+  Fréchet–Urysohn property and α₃.
+* `Selection` chooses approximations in a monotonically normal space, and
+  `Actions` finds contractible neighbourhoods from an action of the unit interval.
+
 ### Marked sums along an ultrafilter
 
 The modules of `Theorems/SectionSum/` mark one point in each of countably many
