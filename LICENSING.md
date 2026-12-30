@@ -329,3 +329,8 @@ pinned Mathlib. `DowkerWatson.lean` applies this project's product criterion
 and catalogue definitions. The [source notices](https://github.com/CARL-JOSEPH-LEE/dowker-spaces/blob/90450c46ea960b17e85f564ebf727fd0f4b87ae4/NOTICE)
 credit The Formal Conjectures Authors for the earlier problem statements and
 David R. MacIver and contributors for the Balogh developments consulted.
+
+`OpenProblems/Resolved/TbeOp0270.lean` adapts the coding, scheduling and
+reservation games from Li's `DowkerConstruction.lean` under the same Apache-2.0
+licence. It adds tests for separating discrete families of closed sets and
+allows the games to reserve the values of those tests.

@@ -1,0 +1,15 @@
+problem_id: TBE-OP-4295
+resolution: literature_resolution
+side: consistent
+date: "2026-12-30"
+contributor: Deklan Webster
+github: deklanw
+agent: Claude Code / Codex
+model: Claude Sonnet 5.6 / GPT-6.3 Astra
+lean_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4295.proved
+forcing_declaration: TopologyByExample.OpenProblems.Resolved.TbeOp4295.consistent
+points: 30
+notes: >-
+  Under Jensen’s diamond principle there is a regular T₁ feebly compact RC-perfect space that
+  fails normality. This formalizes the example of Porter and Woods (1984, Theorem 4.2).
+  Existence in ZFC alone remains unanswered here.
