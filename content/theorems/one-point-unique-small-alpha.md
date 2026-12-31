@@ -1,0 +1,52 @@
+---
+name: 'The $\alpha$-properties at infinity below the continuum with unique limits in the compactification'
+kind: transfer
+operator: one-point-compactification
+clauses:
+  - [~arg1.hemicompact, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-1, result.alpha-1]
+  - [~arg1.hemicompact, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-1-5, result.alpha-1-5]
+  - [~arg1.hemicompact, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-2, result.alpha-2]
+  - [~arg1.hemicompact, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-3, result.alpha-3]
+  - [~arg1.hemicompact, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-4, result.alpha-4]
+  - [~arg1.strategically-k-menger, ~arg1.k1-space, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-1, result.alpha-1]
+  - [~arg1.strategically-k-menger, ~arg1.k1-space, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-1-5, result.alpha-1-5]
+  - [~arg1.strategically-k-menger, ~arg1.k1-space, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-2, result.alpha-2]
+  - [~arg1.strategically-k-menger, ~arg1.k1-space, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-3, result.alpha-3]
+  - [~arg1.strategically-k-menger, ~arg1.k1-space, ~result.unique-sequential-limits, ~arg1.cardinality-less-than-c, ~arg1.alpha-4, result.alpha-4]
+status: lean
+lean: TopologyByExample.OnePointTests.avoids_small
+lean_proof: >-
+  ⟨fun h u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inl h) (@TopologyByExample.OnePointTests.avoids_small X t u s) .one,
+  fun h u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inl h) (@TopologyByExample.OnePointTests.avoids_small X t u s) .half,
+  fun h u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inl h) (@TopologyByExample.OnePointTests.avoids_small X t u s) .two,
+  fun h u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inl h) (@TopologyByExample.OnePointTests.avoids_small X t u s) .three,
+  fun h u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inl h) (@TopologyByExample.OnePointTests.avoids_small X t u s) .four,
+  fun g k u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inr ⟨g, k⟩) (@TopologyByExample.OnePointTests.avoids_small X t u s) .one,
+  fun g k u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inr ⟨g, k⟩) (@TopologyByExample.OnePointTests.avoids_small X t u s) .half,
+  fun g k u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inr ⟨g, k⟩) (@TopologyByExample.OnePointTests.avoids_small X t u s) .two,
+  fun g k u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inr ⟨g, k⟩) (@TopologyByExample.OnePointTests.avoids_small X t u s) .three,
+  fun g k u s ↦ @TopologyByExample.OnePointTests.alpha_of_test X t (.inr ⟨g, k⟩) (@TopologyByExample.OnePointTests.avoids_small X t u s) .four⟩
+---
+## Statement
+
+Let the [one-point compactification](../operators/one-point-compactification.md)
+$X^*$ have [unique sequential limits](../properties/unique-sequential-limits.md).
+Suppose $X$ has [cardinality less than the continuum](../properties/cardinality-less-than-c.md).
+
+Assume that $X$ is either [hemicompact](../properties/hemicompact.md) or
+a [strategically $k$-Menger](../properties/strategically-k-menger.md)
+[$k_1$-space](../properties/k1-space.md).
+
+Each of [$\alpha_1$](../properties/alpha-1.md),
+[$\alpha_{1.5}$](../properties/alpha-1-5.md), [$\alpha_2$](../properties/alpha-2.md),
+[$\alpha_3$](../properties/alpha-3.md) and [$\alpha_4$](../properties/alpha-4.md)
+passes from $X$ to $X^*$.
+
+## Proof
+
+Each compact subset of $X$ still has cardinality less than the continuum
+and is therefore
+[sequentially compact](compact-cardinality-less-than-c-implies-sequentially-compact.md).
+By the [sequential compactness test](one-point-alpha-sequential-compact-test.md)
+each row converging to $\infty$ meets every compact subset of $X$
+finitely. Apply the [compact-finiteness test](one-point-alpha-compact-finite-test.md). $\blacksquare$

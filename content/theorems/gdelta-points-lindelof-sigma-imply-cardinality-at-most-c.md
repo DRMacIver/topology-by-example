@@ -18,6 +18,6 @@ Let $X$ be such a space. Each compact subspace inherits $G_\delta$
 points by restricting the open sets defining its singletons. It
 therefore has [size at most $\mathfrak c$](compact-gdelta-points-implies-cardinality-at-most-c.md).
 
-Since $G_\delta$ points [imply T₁](gdelta-points-implies-t1.md), the
+The
 [bound from compact subsets](lindelof-sigma-cardinality-from-compact-subsets.md)
 gives $|X|\leq\mathfrak c\cdot\mathfrak c=\mathfrak c$. $\blacksquare$

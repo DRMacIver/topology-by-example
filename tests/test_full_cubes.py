@@ -1301,8 +1301,9 @@ def _check_marked_euler_split_main(real_content):
             engine, full, sign, ("marked-sign-triples", "pointed-sign-triples"))
         # The k-network product rules coalesce five supplier profiles.
         # The new product and extension rules leave one term fewer on the changed side.
+        # The α₃ product rules distinguish one more term on each side.
         assert axis == "h-space" and inputs == 1178
-        assert len(neutral) == 299 and len(changed) == 587
+        assert len(neutral) == 300 and len(changed) == 588
         assert "0" * 99 in neutral & changed
 
 
@@ -1391,8 +1392,8 @@ def _check_doubled_star_refinements(real_content):
         coarse_count = 4 * count_cnf(coarse, 0)
         fine_count = 4 * count_cnf(fine, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (12_378_374_144, 13_978_687_488, 12_322_095_104)
-        assert coarse_count + fine_count - overlap == 14_034_966_528
+        assert (coarse_count, fine_count, overlap) == (12_735_387_648, 14_387_548_160, 12_677_748_736)
+        assert coarse_count + fine_count - overlap == 14_445_187_072
 
         parents = verified
         wings = ["window-wings", "sheet-wings", "telescope-wings", "higman-wings"]
@@ -1424,8 +1425,8 @@ def _check_doubled_star_refinements(real_content):
         fine_count = 4 * count_cnf(fine, 0)
         coarse_count = 4 * count_cnf(coarse, 0)
         overlap = 4 * count_cnf(fine, 0, project=keep)
-        assert (coarse_count, fine_count, overlap) == (19_355_627_520, 22_353_182_208, 19_321_711_360)
-        assert coarse_count + fine_count - overlap == 22_387_098_368
+        assert (coarse_count, fine_count, overlap) == (19_928_610_816, 23_017_154_048, 19_894_088_448)
+        assert coarse_count + fine_count - overlap == 23_051_676_416
 
 
 @pytest.mark.integration
@@ -1907,9 +1908,9 @@ def test_window_exchanges(real_content):
         near = set(twin["changes"]) | {"countable-dimensional"}
         assert len(near) == 29
         for filename, projection, expected in (
-            ("window37.json", union, 2_940_272_640),
-            ("tight38.json", wide, 4_256_366_592),
-            ("twin40.json", wide | {"strongly-choquet", "radial"}, 6_920_896_512),
+            ("window37.json", union, 3_082_616_832),
+            ("tight38.json", wide, 4_482_859_008),
+            ("twin40.json", wide | {"strongly-choquet", "radial"}, 7_210_762_240),
         ):
             joint = json.loads((path.parent / "covers" / filename).read_text())
             axes = joint["axes"]

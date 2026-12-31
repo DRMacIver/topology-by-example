@@ -125,7 +125,8 @@ variable [CompactSpace K]
 private def Meets (f : K → X) (t : K) (A D : Set X) : Prop :=
   ∀ N ∈ 𝓝 t, IsClosed N → (A ∩ f '' N ∩ D).Nonempty
 
-private theorem minimal_closed (hf : Continuous f) (ha : StableOnCompact A)
+private theorem minimal_closed_of_compact_inter (hf : Continuous f)
+    (ha : ∀ {C : Set X}, IsCompact C → IsCompact (A ∩ C))
     (ht : t ∈ closure (f ⁻¹' A)) :
     ∃ D : Set X, IsClosed D ∧ Meets f t A D ∧
       ∀ U : Set X, IsOpen U → (D ∩ U).Nonempty →
@@ -139,7 +140,7 @@ private theorem minimal_closed (hf : Continuous f) (ha : StableOnCompact A)
   obtain ⟨D, -, hd⟩ := zorn_superset_nonempty P (fun c hc hch hne ↦ by
     refine ⟨⋂₀ c, ⟨isClosed_sInter fun _ h ↦ (hc h).1, fun N hn hnc ↦ ?_⟩,
       fun _ h ↦ sInter_subset_of_mem h⟩
-    have hk := ha.compact (hnc.isCompact.image hf)
+    have hk := ha (hnc.isCompact.image hf)
     have hi := hk.inter_iInter_nonempty (fun s : c ↦ s.val) (fun s ↦ (hc s.property).1)
     suffices (A ∩ f '' N ∩ ⋂ s : c, s.val).Nonempty from
       this.imp fun _ h ↦ ⟨h.1, fun s hs ↦ mem_iInter.mp h.2 ⟨s, hs⟩⟩
@@ -173,7 +174,28 @@ private theorem minimal_closed (hf : Continuous f) (ha : StableOnCompact A)
   obtain ⟨x, hx, hxu⟩ := hdu
   exact (hd.2 hsub inter_subset_left hx).2 hxu
 
-private theorem countable_constraints (hf : Continuous f) (ha : StableOnCompact A)
+private theorem minimal_closed (hf : Continuous f) (ha : StableOnCompact A)
+    (ht : t ∈ closure (f ⁻¹' A)) :
+    ∃ D : Set X, IsClosed D ∧ Meets f t A D ∧
+      ∀ U : Set X, IsOpen U → (D ∩ U).Nonempty →
+        ∃ N ∈ 𝓝 t, IsClosed N ∧ A ∩ f '' N ∩ D ⊆ U :=
+  minimal_closed_of_compact_inter hf ha.compact ht
+
+/-- Compact tests pull a stable set back to a countably compact subspace. -/
+theorem StableOnCompact.preimage_countablyCompact (ha : StableOnCompact A)
+    (hf : Continuous f) : IsCountablyCompact (f ⁻¹' A) := by
+  refine IsCountablyCompact.of_seq_clusterPt fun v hv ↦ ?_
+  obtain ⟨g, hg, hmem⟩ := exists_seq_forall_of_frequently hv.frequently
+  obtain ⟨φ, hφ, hlim⟩ := ha.clusters (isCompact_range hf) (rangeFactorization f ∘ (v ∘ g)) hmem
+  obtain ⟨z, hz⟩ := exists_clusterPt_of_compactSpace (map ((v ∘ g) ∘ φ) atTop)
+  have hz' : MapClusterPt z atTop ((v ∘ g) ∘ φ) := hz
+  have hcl := hz'.continuousAt_comp hf.rangeFactorization.continuousAt
+  exact ⟨z, hlim _ hcl,
+    hz'.of_comp (hg.comp hφ.tendsto_atTop)⟩
+
+omit [CompactSpace K] in
+private theorem countable_constraints_of_preimage (hf : Continuous f)
+    (ha : IsCountablyCompact (f ⁻¹' A))
     {D : Set X} (hd : IsClosed D) (hm : Meets f t A D)
     (N : ℕ → Set K) (hn : ∀ n, N n ∈ 𝓝 t) (hc : ∀ n, IsClosed (N n)) :
     ∃ x ∈ A ∩ D, ∀ n, x ∈ f '' N n := by
@@ -183,17 +205,18 @@ private theorem countable_constraints (hf : Continuous f) (ha : StableOnCompact 
     exact ⟨y, ⟨ha', hxd⟩, fun i hi ↦ mem_iInter₂.mp hy i
       (Finset.mem_range.mpr (Nat.lt_succ_of_le hi))⟩
   choose y hy hle using step
-  obtain ⟨φ, hφ, hlim⟩ := ha.clusters (isCompact_range hf) (rangeFactorization f ∘ y)
-    fun n ↦ (hy n).1
-  obtain ⟨z, hz⟩ := exists_clusterPt_of_compactSpace (map (y ∘ φ) atTop)
-  have hz' : MapClusterPt z atTop (y ∘ φ) := hz
-  have htz : MapClusterPt (f z) atTop ((f ∘ y) ∘ φ) := hz'.continuousAt_comp hf.continuousAt
-  have htz' := hz'.continuousAt_comp hf.rangeFactorization.continuousAt
-  have haz := hlim (rangeFactorization f z) htz'
-  refine ⟨f z, ⟨haz, hd.mem_of_mapClusterPt htz (Eventually.of_forall fun n ↦
-    (hy (φ n)).2)⟩, fun n ↦ mem_image_of_mem f ?_⟩
+  obtain ⟨z, hz, hz'⟩ := ha.seq_clusterPt y (Eventually.of_forall fun n ↦ (hy n).1)
+  have htz := hz'.continuousAt_comp hf.continuousAt
+  refine ⟨f z, ⟨hz, hd.mem_of_mapClusterPt htz (Eventually.of_forall fun n ↦
+    (hy n).2)⟩, fun n ↦ mem_image_of_mem f ?_⟩
   exact (hc n).mem_of_mapClusterPt hz'
-    ((hφ.tendsto_atTop.eventually (eventually_ge_atTop n)).mono fun k hk ↦ hle (φ k) n hk)
+    ((eventually_ge_atTop n).mono fun k hk ↦ hle k n hk)
+
+private theorem countable_constraints (hf : Continuous f) (ha : StableOnCompact A)
+    {D : Set X} (hd : IsClosed D) (hm : Meets f t A D)
+    (N : ℕ → Set K) (hn : ∀ n, N n ∈ 𝓝 t) (hc : ∀ n, IsClosed (N n)) :
+    ∃ x ∈ A ∩ D, ∀ n, x ∈ f '' N n :=
+  countable_constraints_of_preimage hf (ha.preimage_countablyCompact hf) hd hm N hn hc
 
 end CompactTraces
 

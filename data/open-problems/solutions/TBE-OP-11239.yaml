@@ -1,16 +1,34 @@
 problem_id: TBE-OP-11239
-resolution: consistent
-side: consistent_not
-date: "2026-12-28"
-contributor: "David R. MacIver"
-github: "DRMacIver"
-agent: "Codex"
-model: "GPT-6"
-lean_declaration: TopologyByExample.OpenProblems.Resolved.TailPairs.square
-forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
-points: 60
-notes: >-
-  The paired generators of TBE-OP-0869 witness failure of countable tightness of the square
-  under CH. The group itself is countably compact by hereditary final density and full
-  countable projections, and countably tight by hereditary separability. The group adapts
-  Deklan Webster’s HfdGroup. Consistency of the positive statement remains open.
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-28"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.TailPairs.square
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 60
+    notes: >-
+      The paired generators of TBE-OP-0869 witness failure of countable tightness of the square
+      under CH. The group itself is countably compact by hereditary final density and full
+      countable projections, and countably tight by hereditary separability. The group adapts
+      Deklan Webster’s HfdGroup. Consistency of the positive statement remains open.
+  - resolution: consistent
+    side: consistent
+    date: "2026-12-31"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.LargeTower.op11239
+    forcing_declaration: TopologyByExample.Forcing.towerNumberEqAleph1IndependentOfZFC
+    points: 60
+    notes: >-
+      When the tower number exceeds ℵ₁, the compactification argument
+      using Lucas Wiman’s completion theorem shows that every countably
+      compact group of countable tightness is ω-bounded. The regular
+      ω-bounded product theorem then gives countable tightness of its
+      square. This completes independence with the existing paired
+      generator counterexample under CH.
