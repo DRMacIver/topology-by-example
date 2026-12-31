@@ -5357,6 +5357,10 @@ products of Fréchet $\alpha_3$ factors under compactness assumptions. The same
 modules give tests for sequentiality, countable tightness and compact generation
 of products and powers.
 
+`Theorems/AlphaCompactNetwork*` tests weak bases and $\alpha_1$ on first-countable
+compact subspaces. A separate local network argument gives sequentiality from
+compact generation under dimension or well-filteredness assumptions.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

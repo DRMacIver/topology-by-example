@@ -7320,6 +7320,8 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaCompactNetworkGame
+public import TopologyByExample.Theorems.AlphaCompactNetworkLocal
 public import TopologyByExample.Theorems.AlphaProductsCompactBoxes
 public import TopologyByExample.Theorems.AlphaProductsCompactCore
 public import TopologyByExample.Theorems.AlphaProductsCompactGeneration
