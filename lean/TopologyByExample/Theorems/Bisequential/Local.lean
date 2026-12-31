@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.Bisequential.Trace
 public import TopologyByExample.Theorems.Bisequential.Compact
+public import TopologyByExample.Theorems.CompactFiniteDichotomy
 import TopologyByExample.Theorems.PseudoradialDichotomy
 import all TopologyByExample.Theorems.CoverGames
 
@@ -59,7 +60,8 @@ theorem escape (hp : PFAFor.{u}) (h : Wins .compact .fin .sequence X)
   obtain ⟨n, hn⟩ := hdis B hf.isCompact
   exact disjoint_left.mp hn (hmem n) (mem_iUnion.mpr ⟨n, rfl⟩)
 
-private theorem avoids {p : X} {D : Set X} (hl : compactFinite.LocalFiniteness X)
+/-- Local finiteness excludes accumulation away from singleton closures. -/
+theorem avoids {p : X} {D : Set X} (hl : compactFinite.LocalFiniteness X)
     (hd : D ∈ compactFinite X) (he : D ⊆ (saturation {p})ᶜ) :
     p ∉ closure D := by
   obtain ⟨U, ho, hu, hf⟩ := hl D hd p

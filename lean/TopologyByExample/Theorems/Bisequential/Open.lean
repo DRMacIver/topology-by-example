@@ -91,11 +91,12 @@ private theorem open_cover (h : CountableSubcover .compact X) (D : ℕ → Set X
   obtain ⟨_, ⟨n, rfl⟩, hs⟩ := hd _ hk
   exact ⟨n, hs⟩
 
-/-- Any countable family of ultrafilter sets closed under finite intersections
-can be missed simultaneously by the members of a countable k-cover. The
-witnesses can all be chosen within the specified sample sets. -/
-theorem open_tests (h : Wins .compact .fin .sequence X) (q : Ultrafilter X)
-    (pick : Set X → Set X) (hn : ∀ A ∈ q, ¬∃ K : Set X, IsCompact K ∧ A ∩ pick A ⊆ K)
+/-- Finite samples without a common compact bound suffice for simultaneous
+open tests, even when the finite selections are available only at this filter. -/
+theorem tests_of_selections (h : CountableSubcover .compact X) (q : Ultrafilter X)
+    (pick : Set X → Set X) (sel : ∀ E : ℕ → Set X, (∀ n, E n ∈ q) →
+      ∃ D : ℕ → Set X, (∀ n, (D n).Finite) ∧ (∀ n, D n ⊆ E n ∩ pick (E n)) ∧
+        ¬ ∃ K : Set X, IsCompact K ∧ (⋃ n, D n) ⊆ K)
     (F : Set (Set X)) (hf : F.Countable) (hq : F ⊆ {A | A ∈ q})
     (hi : ∀ E ⊆ F, E.Finite → ⋂₀ E ∈ F) :
     ∃ U : ℕ → Set X, (∀ n, IsOpen (U n)) ∧ (∀ K : Set X, IsCompact K → ∃ n, K ⊆ U n) ∧
@@ -104,9 +105,8 @@ theorem open_tests (h : Wins .compact .fin .sequence X) (q : Ultrafilter X)
   let E (n : ℕ) := ⋂₀ (a '' Iic n)
   have he (n) : E n ∈ F :=
     hi _ (by rw [ha]; exact image_subset_range _ _) ((finite_Iic n).image a)
-  obtain ⟨D, hd, hs, hu⟩ := select_blocks h (fun n ↦ E n ∩ pick (E n))
-    fun n ↦ hn _ (hq (he n))
-  obtain ⟨U, ho, hc, hm⟩ := open_cover h.countable D hd hu
+  obtain ⟨D, hd, hs, hu⟩ := sel E fun n ↦ hq (he n)
+  obtain ⟨U, ho, hc, hm⟩ := open_cover h D hd hu
   refine ⟨U, ho, hc, fun A hA n ↦ ?_⟩
   rw [ha] at hA
   obtain ⟨b, rfl⟩ := hA
@@ -115,5 +115,17 @@ theorem open_tests (h : Wins .compact .fin .sequence X) (q : Ultrafilter X)
   obtain ⟨h₁, h₂⟩ := hs j hx
   exact ⟨x, hnot, mem_sInter.mp h₁ (a b) (mem_image_of_mem a hj),
     mem_iUnion₂.mpr ⟨_, he j, h₂⟩⟩
+
+/-- Any countable family of ultrafilter sets closed under finite intersections
+can be missed simultaneously by the members of a countable k-cover. The
+witnesses can all be chosen within the specified sample sets. -/
+theorem open_tests (h : Wins .compact .fin .sequence X) (q : Ultrafilter X)
+    (pick : Set X → Set X) (hn : ∀ A ∈ q, ¬∃ K : Set X, IsCompact K ∧ A ∩ pick A ⊆ K)
+    (F : Set (Set X)) (hf : F.Countable) (hq : F ⊆ {A | A ∈ q})
+    (hi : ∀ E ⊆ F, E.Finite → ⋂₀ E ∈ F) :
+    ∃ U : ℕ → Set X, (∀ n, IsOpen (U n)) ∧ (∀ K : Set X, IsCompact K → ∃ n, K ⊆ U n) ∧
+      ∀ A ∈ F, ∀ n, ((U n)ᶜ ∩ (A ∩ ⋃ B ∈ F, pick B)).Nonempty :=
+  tests_of_selections h.countable q pick
+    (fun _ he ↦ select_blocks h _ (fun n ↦ hn _ (he n))) F hf hq hi
 
 end TopologyByExample.Bisequential
