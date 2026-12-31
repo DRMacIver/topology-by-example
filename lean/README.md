@@ -5580,6 +5580,12 @@ The closed matrix tests in `Spaces/AlphaProductsNoethMatrixSpace`
 realise, under 𝔱 = 𝔠, the two upper gaps even in countable Noetherian
 hyperconnected Fréchet–Urysohn T₁ spaces.
 
+The two-sided gap spaces of `Spaces/AlphaTwoPolar` are compact,
+non-Hausdorff KC spaces. In ZFC the tower partition gives a
+Fréchet–Urysohn example with α₂. Under 𝔱 = 𝔠 a second gap gives
+α₁. The squares and countable powers retain the corresponding
+selection property and fail sequentiality.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
