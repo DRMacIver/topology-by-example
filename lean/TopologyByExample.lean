@@ -10864,3 +10864,7 @@ public import TopologyByExample.Theorems.UniverseProperties.PrefixCodes
 public import TopologyByExample.Theorems.UniverseProperties.Punctures.Decomposition
 public import TopologyByExample.Theorems.UniverseProperties.TowerApproximation
 public import TopologyByExample.Theorems.UniverseProperties.UnboundedTower
+public import TopologyByExample.Theorems.LimitPointCompactR1
+public import TopologyByExample.Theorems.ParaLindelofCollectionwise
+public import TopologyByExample.Theorems.UltraconnectedBiconnectedLocallyConnected
+public import TopologyByExample.Theorems.WeaklyLocallyCompactShrinking
