@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Spaces.ThreeIdealPoints
 public import TopologyByExample.Theorems.AlphaWeakClusterCrowded
 public import TopologyByExample.Theorems.AlphaWeakClusterTests
 public import TopologyByExample.Spaces.AlphaProductsNoethJoinTree

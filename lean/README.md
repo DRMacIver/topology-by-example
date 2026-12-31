@@ -5570,6 +5570,12 @@ nonisolated points in a weakly first countable space gives a countable
 cs*-network at the point. The cs*-network criterion works without
 separation axioms.
 
+The `Spaces/FiniteEnds` modules describe adjoining several ideal points
+to a countable discrete set. The positive pseudointersection property
+survives adjoining an almost disjoint family. `Spaces/ThreeIdealPoints`
+uses this to separate countable fan tightness from its strong form in
+a compact weak Hausdorff space with α₄ and without α₃.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
