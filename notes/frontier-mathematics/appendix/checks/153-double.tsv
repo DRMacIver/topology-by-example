@@ -1,0 +1,651 @@
+free	maximal
+1.p0 1.z2 o	1.p0 1.z1 1.z2 o
+1.p0 1.q0 1.z2	1.p0 1.q0 1.z1 1.z2
+1.q0 1.z2 o	1.q0 1.z1 1.z2 o
+1.p0 1.z2	1.p0 1.z1 1.z2
+1.q0 1.z2	1.q0 1.z1 1.z2
+1.z1 1.z2	1.z1 1.z2 o
+1.z2 o	1.G2.u0 1.z2 o
+1.G2.u0 1.z2	1.G2.u0 1.G2.u1 1.z2
+1.G2.u0 1.G2.u1	1.G2.c 1.G2.u0 1.G2.u1
+1.G2.c 1.G2.u0	1.G2.c 1.G2.u0 1.G2.u6
+1.G2.c 1.G2.u1	1.G2.c 1.G2.u1 1.G2.u2
+1.G2.c 1.G2.u2	1.G2.c 1.G2.u2 1.G2.u3
+1.G2.c 1.G2.u3	1.G2.c 1.G2.u3 1.G2.u4
+1.G2.c 1.G2.u4	1.G2.c 1.G2.u4 1.G2.u5
+1.G2.c 1.G2.u5	1.G2.c 1.G2.u5 1.G2.u6
+1.G2.u0 1.G2.u6	1.G2.u0 1.G2.u6 o
+1.G2.u1 1.G2.u2	1.G2.mid 1.G2.u1 1.G2.u2
+1.G2.mid 1.G2.u1	1.G2.mid 1.G2.u1 1.z2
+1.G2.mid 1.G2.u2	1.G2.mid 1.G2.u2 o
+1.G2.u2 1.G2.u3	1.G2.u2 1.G2.u3 o
+1.G2.u3 1.G2.u4	1.G2.mid 1.G2.u3 1.G2.u4
+1.G2.mid 1.G2.u3	1.G2.mid 1.G2.u3 o
+1.G2.mid 1.G2.u4	1.G2.mid 1.G2.u4 1.z2
+1.G2.u4 1.G2.u5	1.G2.u4 1.G2.u5 1.z2
+1.G2.u5 1.G2.u6	1.G2.mid 1.G2.u5 1.G2.u6
+1.G2.mid 1.G2.u5	1.G2.mid 1.G2.u5 1.z2
+1.G2.mid 1.G2.u6	1.G2.mid 1.G2.u6 o
+2.p0 2.z1 o	2.p0 2.z1 2.z2 o
+2.p0 2.q0 2.z1	2.p0 2.q0 2.z1 2.z2
+2.q0 2.z1 o	2.q0 2.z1 2.z2 o
+2.p0 2.z1	2.p0 2.z1 2.z2
+2.q0 2.z1	2.q0 2.z1 2.z2
+2.z1 2.z2	2.z1 2.z2 o
+2.z1 o	2.G1.u0 2.z1 o
+2.G1.u0 2.z1	2.G1.u0 2.G1.u1 2.z1
+2.G1.u0 2.G1.u1	2.G1.c 2.G1.u0 2.G1.u1
+2.G1.c 2.G1.u0	2.G1.c 2.G1.u0 2.G1.u6
+2.G1.c 2.G1.u1	2.G1.c 2.G1.u1 2.G1.u2
+2.G1.c 2.G1.u2	2.G1.c 2.G1.u2 2.G1.u3
+2.G1.c 2.G1.u3	2.G1.c 2.G1.u3 2.G1.u4
+2.G1.c 2.G1.u4	2.G1.c 2.G1.u4 2.G1.u5
+2.G1.c 2.G1.u5	2.G1.c 2.G1.u5 2.G1.u6
+2.G1.u0 2.G1.u6	2.G1.u0 2.G1.u6 o
+2.G1.u1 2.G1.u2	2.G1.mid 2.G1.u1 2.G1.u2
+2.G1.mid 2.G1.u1	2.G1.mid 2.G1.u1 2.z1
+2.G1.mid 2.G1.u2	2.G1.mid 2.G1.u2 o
+2.G1.u2 2.G1.u3	2.G1.u2 2.G1.u3 o
+2.G1.u3 2.G1.u4	2.G1.mid 2.G1.u3 2.G1.u4
+2.G1.mid 2.G1.u3	2.G1.mid 2.G1.u3 o
+2.G1.mid 2.G1.u4	2.G1.mid 2.G1.u4 2.z1
+2.G1.u4 2.G1.u5	2.G1.u4 2.G1.u5 2.z1
+2.G1.u5 2.G1.u6	2.G1.mid 2.G1.u5 2.G1.u6
+2.G1.mid 2.G1.u5	2.G1.mid 2.G1.u5 2.z1
+2.G1.mid 2.G1.u6	2.G1.mid 2.G1.u6 o
+1.b1 o p1	1.b1 a1 o p1
+1.b1 p1 q1	1.b1 a1 p1 q1
+1.b1 o q1	1.b1 a1 o q1
+1.b1 p1	1.b1 a1 p1
+1.b1 q1	1.b1 a1 q1
+1.b1 a1	1.b1 a1 o
+a1 o p1	2.b1 a1 o p1
+a1 p1 q1	2.b1 a1 p1 q1
+a1 o q1	2.b1 a1 o q1
+a1 p1	2.b1 a1 p1
+a1 q1	2.b1 a1 q1
+2.b1 a1	2.b1 a1 o
+2.b2 o p2	2.b2 a2 o p2
+2.b2 p2 q2	2.b2 a2 p2 q2
+2.b2 o q2	2.b2 a2 o q2
+2.b2 p2	2.b2 a2 p2
+2.b2 q2	2.b2 a2 q2
+2.b2 a2	2.b2 a2 o
+a2 o p2	1.b2 a2 o p2
+a2 p2 q2	1.b2 a2 p2 q2
+a2 o q2	1.b2 a2 o q2
+a2 p2	1.b2 a2 p2
+a2 q2	1.b2 a2 q2
+1.b2 a2	1.b2 a2 o
+2.G1.u0 o	2.G1.u0 2.H1a.u7 o
+2.G1.u0 2.H1a.u7	2.G1.u0 2.H1a.u6 2.H1a.u7
+2.G1.u0 2.H1a.u6	2.G1.u0 2.H1a.mid 2.H1a.u6
+2.H1a.mid 2.H1a.u6	2.H1a.mid 2.H1a.u5 2.H1a.u6
+2.H1a.mid 2.H1a.u5	2.H1a.mid 2.H1a.u5 a1
+2.H1a.u5 2.H1a.u6	2.H1a.c 2.H1a.u5 2.H1a.u6
+2.H1a.c 2.H1a.u5	2.H1a.c 2.H1a.u4 2.H1a.u5
+2.H1a.c 2.H1a.u4	2.H1a.c 2.H1a.u3 2.H1a.u4
+2.H1a.c 2.H1a.u3	2.H1a.c 2.H1a.u2 2.H1a.u3
+2.H1a.c 2.H1a.u2	2.H1a.c 2.H1a.u1 2.H1a.u2
+2.H1a.c 2.H1a.u1	2.H1a.c 2.H1a.u0 2.H1a.u1
+2.H1a.c 2.H1a.u0	2.H1a.c 2.H1a.u0 2.H1a.u13
+2.H1a.c 2.H1a.u13	2.H1a.c 2.H1a.u12 2.H1a.u13
+2.H1a.c 2.H1a.u12	2.H1a.c 2.H1a.u11 2.H1a.u12
+2.H1a.c 2.H1a.u11	2.H1a.c 2.H1a.u10 2.H1a.u11
+2.H1a.c 2.H1a.u10	2.H1a.c 2.H1a.u10 2.H1a.u9
+2.H1a.c 2.H1a.u6	2.H1a.c 2.H1a.u6 2.H1a.u7
+2.H1a.c 2.H1a.u7	2.H1a.c 2.H1a.u7 2.H1a.u8
+2.H1a.c 2.H1a.u8	2.H1a.c 2.H1a.u8 2.H1a.u9
+2.H1a.u0 2.H1a.u1	2.H1a.u0 2.H1a.u1 a1
+2.H1a.u0 2.H1a.u13	2.H1a.u0 2.H1a.u13 o
+2.H1a.u0 a1	2.H1a.u0 a1 o
+2.H1a.u1 2.H1a.u2	2.H1a.mid 2.H1a.u1 2.H1a.u2
+2.H1a.mid 2.H1a.u1	2.H1a.mid 2.H1a.u1 a1
+2.H1a.mid 2.H1a.u2	2.G1.u0 2.H1a.mid 2.H1a.u2
+2.G1.u0 2.H1a.u2	2.G1.u0 2.H1a.u2 2.H1a.u3
+2.G1.u0 2.H1a.u3	2.G1.u0 2.H1a.mid 2.H1a.u3
+2.H1a.mid 2.H1a.u3	2.H1a.mid 2.H1a.u3 2.H1a.u4
+2.H1a.mid 2.H1a.u4	2.H1a.mid 2.H1a.u4 a1
+2.H1a.u10 2.H1a.u11	2.H1a.u10 2.H1a.u11 o
+2.H1a.u10 2.H1a.u9	2.H1a.u10 2.H1a.u9 q1
+2.H1a.u10 o	2.H1a.u10 o q1
+2.H1a.u11 2.H1a.u12	2.H1a.u11 2.H1a.u12 2.p0
+2.H1a.u11 2.p0	2.H1a.u11 2.p0 o
+2.H1a.u12 2.H1a.u13	2.H1a.u12 2.H1a.u13 2.q0
+2.H1a.u12 2.p0	2.H1a.u12 2.p0 2.q0
+2.H1a.u13 2.q0	2.H1a.u13 2.q0 o
+2.H1a.u4 2.H1a.u5	2.H1a.u4 2.H1a.u5 a1
+2.H1a.u7 2.H1a.u8	2.H1a.u7 2.H1a.u8 o
+2.H1a.u8 2.H1a.u9	2.H1a.u8 2.H1a.u9 p1
+2.H1a.u8 o	2.H1a.u8 o p1
+2.H1a.u9 p1	2.H1a.u9 p1 q1
+2.G1.u6 o	2.G1.u6 2.H1b.u7 o
+2.G1.u6 2.H1b.u7	2.G1.u6 2.H1b.u6 2.H1b.u7
+2.G1.u6 2.H1b.u6	2.G1.u6 2.H1b.mid 2.H1b.u6
+2.H1b.mid 2.H1b.u6	2.H1b.mid 2.H1b.u5 2.H1b.u6
+2.H1b.mid 2.H1b.u5	2.H1b.mid 2.H1b.u5 2.b1
+2.H1b.u5 2.H1b.u6	2.H1b.c 2.H1b.u5 2.H1b.u6
+2.H1b.c 2.H1b.u5	2.H1b.c 2.H1b.u4 2.H1b.u5
+2.H1b.c 2.H1b.u4	2.H1b.c 2.H1b.u3 2.H1b.u4
+2.H1b.c 2.H1b.u3	2.H1b.c 2.H1b.u2 2.H1b.u3
+2.H1b.c 2.H1b.u2	2.H1b.c 2.H1b.u1 2.H1b.u2
+2.H1b.c 2.H1b.u1	2.H1b.c 2.H1b.u0 2.H1b.u1
+2.H1b.c 2.H1b.u0	2.H1b.c 2.H1b.u0 2.H1b.u13
+2.H1b.c 2.H1b.u13	2.H1b.c 2.H1b.u12 2.H1b.u13
+2.H1b.c 2.H1b.u12	2.H1b.c 2.H1b.u11 2.H1b.u12
+2.H1b.c 2.H1b.u11	2.H1b.c 2.H1b.u10 2.H1b.u11
+2.H1b.c 2.H1b.u10	2.H1b.c 2.H1b.u10 2.H1b.u9
+2.H1b.c 2.H1b.u6	2.H1b.c 2.H1b.u6 2.H1b.u7
+2.H1b.c 2.H1b.u7	2.H1b.c 2.H1b.u7 2.H1b.u8
+2.H1b.c 2.H1b.u8	2.H1b.c 2.H1b.u8 2.H1b.u9
+2.H1b.u0 2.H1b.u1	2.H1b.u0 2.H1b.u1 2.b1
+2.H1b.u0 2.H1b.u13	2.H1b.u0 2.H1b.u13 o
+2.H1b.u0 2.b1	2.H1b.u0 2.b1 o
+2.H1b.u1 2.H1b.u2	2.H1b.mid 2.H1b.u1 2.H1b.u2
+2.H1b.mid 2.H1b.u1	2.H1b.mid 2.H1b.u1 2.b1
+2.H1b.mid 2.H1b.u2	2.G1.u6 2.H1b.mid 2.H1b.u2
+2.G1.u6 2.H1b.u2	2.G1.u6 2.H1b.u2 2.H1b.u3
+2.G1.u6 2.H1b.u3	2.G1.u6 2.H1b.mid 2.H1b.u3
+2.H1b.mid 2.H1b.u3	2.H1b.mid 2.H1b.u3 2.H1b.u4
+2.H1b.mid 2.H1b.u4	2.H1b.mid 2.H1b.u4 2.b1
+2.H1b.u10 2.H1b.u11	2.H1b.u10 2.H1b.u11 o
+2.H1b.u10 2.H1b.u9	2.H1b.u10 2.H1b.u9 q1
+2.H1b.u10 o	2.H1b.u10 o q1
+2.H1b.u11 2.H1b.u12	2.H1b.u11 2.H1b.u12 2.p0
+2.H1b.u11 2.p0	2.H1b.u11 2.p0 o
+2.H1b.u12 2.H1b.u13	2.H1b.u12 2.H1b.u13 2.q0
+2.H1b.u12 2.p0	2.H1b.u12 2.p0 2.q0
+2.H1b.u13 2.q0	2.H1b.u13 2.q0 o
+2.H1b.u4 2.H1b.u5	2.H1b.u4 2.H1b.u5 2.b1
+2.H1b.u7 2.H1b.u8	2.H1b.u7 2.H1b.u8 o
+2.H1b.u8 2.H1b.u9	2.H1b.u8 2.H1b.u9 p1
+2.H1b.u8 o	2.H1b.u8 o p1
+2.H1b.u9 p1	2.H1b.u9 p1 q1
+a1 o	1.H1a.u0 a1 o
+1.H1a.u0 a1	1.H1a.u0 1.H1a.u1 a1
+1.H1a.u0 1.H1a.u1	1.H1a.c 1.H1a.u0 1.H1a.u1
+1.H1a.c 1.H1a.u0	1.H1a.c 1.H1a.u0 1.H1a.u13
+1.H1a.c 1.H1a.u1	1.H1a.c 1.H1a.u1 1.H1a.u2
+1.H1a.c 1.H1a.u13	1.H1a.c 1.H1a.u12 1.H1a.u13
+1.H1a.c 1.H1a.u12	1.H1a.c 1.H1a.u11 1.H1a.u12
+1.H1a.c 1.H1a.u11	1.H1a.c 1.H1a.u10 1.H1a.u11
+1.H1a.c 1.H1a.u10	1.H1a.c 1.H1a.u10 1.H1a.u9
+1.H1a.c 1.H1a.u2	1.H1a.c 1.H1a.u2 1.H1a.u3
+1.H1a.c 1.H1a.u3	1.H1a.c 1.H1a.u3 1.H1a.u4
+1.H1a.c 1.H1a.u4	1.H1a.c 1.H1a.u4 1.H1a.u5
+1.H1a.c 1.H1a.u5	1.H1a.c 1.H1a.u5 1.H1a.u6
+1.H1a.c 1.H1a.u6	1.H1a.c 1.H1a.u6 1.H1a.u7
+1.H1a.c 1.H1a.u7	1.H1a.c 1.H1a.u7 1.H1a.u8
+1.H1a.c 1.H1a.u8	1.H1a.c 1.H1a.u8 1.H1a.u9
+1.H1a.u0 1.H1a.u13	1.H1a.u0 1.H1a.u13 o
+1.H1a.u1 1.H1a.u2	1.H1a.mid 1.H1a.u1 1.H1a.u2
+1.H1a.mid 1.H1a.u1	1.H1a.mid 1.H1a.u1 a1
+1.H1a.mid 1.H1a.u2	1.G1.u0 1.H1a.mid 1.H1a.u2
+1.G1.u0 1.H1a.u2	1.G1.u0 1.H1a.u2 1.H1a.u3
+1.G1.u0 1.H1a.u3	1.G1.u0 1.H1a.mid 1.H1a.u3
+1.H1a.mid 1.H1a.u3	1.H1a.mid 1.H1a.u3 1.H1a.u4
+1.H1a.mid 1.H1a.u4	1.H1a.mid 1.H1a.u4 a1
+1.H1a.u10 1.H1a.u11	1.H1a.u10 1.H1a.u11 o
+1.H1a.u10 1.H1a.u9	1.H1a.u10 1.H1a.u9 q1
+1.H1a.u10 o	1.H1a.u10 o q1
+1.H1a.u11 1.H1a.u12	1.H1a.u11 1.H1a.u12 1.p0
+1.H1a.u11 1.p0	1.H1a.u11 1.p0 o
+1.H1a.u12 1.H1a.u13	1.H1a.u12 1.H1a.u13 1.q0
+1.H1a.u12 1.p0	1.H1a.u12 1.p0 1.q0
+1.H1a.u13 1.q0	1.H1a.u13 1.q0 o
+1.H1a.u4 1.H1a.u5	1.H1a.u4 1.H1a.u5 a1
+1.H1a.u5 1.H1a.u6	1.H1a.mid 1.H1a.u5 1.H1a.u6
+1.H1a.mid 1.H1a.u5	1.H1a.mid 1.H1a.u5 a1
+1.H1a.mid 1.H1a.u6	1.G1.u0 1.H1a.mid 1.H1a.u6
+1.G1.u0 1.H1a.u6	1.G1.u0 1.H1a.u6 1.H1a.u7
+1.G1.u0 1.H1a.u7	1.G1.u0 1.H1a.u7 o
+1.H1a.u7 1.H1a.u8	1.H1a.u7 1.H1a.u8 o
+1.H1a.u8 1.H1a.u9	1.H1a.u8 1.H1a.u9 p1
+1.H1a.u8 o	1.H1a.u8 o p1
+1.H1a.u9 p1	1.H1a.u9 p1 q1
+1.b1 o	1.H1b.u0 1.b1 o
+1.H1b.u0 1.b1	1.H1b.u0 1.H1b.u1 1.b1
+1.H1b.u0 1.H1b.u1	1.H1b.c 1.H1b.u0 1.H1b.u1
+1.H1b.c 1.H1b.u0	1.H1b.c 1.H1b.u0 1.H1b.u13
+1.H1b.c 1.H1b.u1	1.H1b.c 1.H1b.u1 1.H1b.u2
+1.H1b.c 1.H1b.u13	1.H1b.c 1.H1b.u12 1.H1b.u13
+1.H1b.c 1.H1b.u12	1.H1b.c 1.H1b.u11 1.H1b.u12
+1.H1b.c 1.H1b.u11	1.H1b.c 1.H1b.u10 1.H1b.u11
+1.H1b.c 1.H1b.u10	1.H1b.c 1.H1b.u10 1.H1b.u9
+1.H1b.c 1.H1b.u2	1.H1b.c 1.H1b.u2 1.H1b.u3
+1.H1b.c 1.H1b.u3	1.H1b.c 1.H1b.u3 1.H1b.u4
+1.H1b.c 1.H1b.u4	1.H1b.c 1.H1b.u4 1.H1b.u5
+1.H1b.c 1.H1b.u5	1.H1b.c 1.H1b.u5 1.H1b.u6
+1.H1b.c 1.H1b.u6	1.H1b.c 1.H1b.u6 1.H1b.u7
+1.H1b.c 1.H1b.u7	1.H1b.c 1.H1b.u7 1.H1b.u8
+1.H1b.c 1.H1b.u8	1.H1b.c 1.H1b.u8 1.H1b.u9
+1.H1b.u0 1.H1b.u13	1.H1b.u0 1.H1b.u13 o
+1.H1b.u1 1.H1b.u2	1.H1b.mid 1.H1b.u1 1.H1b.u2
+1.H1b.mid 1.H1b.u1	1.H1b.mid 1.H1b.u1 1.b1
+1.H1b.mid 1.H1b.u2	1.G1.u6 1.H1b.mid 1.H1b.u2
+1.G1.u6 1.H1b.u2	1.G1.u6 1.H1b.u2 1.H1b.u3
+1.G1.u6 1.H1b.u3	1.G1.u6 1.H1b.mid 1.H1b.u3
+1.H1b.mid 1.H1b.u3	1.H1b.mid 1.H1b.u3 1.H1b.u4
+1.H1b.mid 1.H1b.u4	1.H1b.mid 1.H1b.u4 1.b1
+1.H1b.u10 1.H1b.u11	1.H1b.u10 1.H1b.u11 o
+1.H1b.u10 1.H1b.u9	1.H1b.u10 1.H1b.u9 q1
+1.H1b.u10 o	1.H1b.u10 o q1
+1.H1b.u11 1.H1b.u12	1.H1b.u11 1.H1b.u12 1.p0
+1.H1b.u11 1.p0	1.H1b.u11 1.p0 o
+1.H1b.u12 1.H1b.u13	1.H1b.u12 1.H1b.u13 1.q0
+1.H1b.u12 1.p0	1.H1b.u12 1.p0 1.q0
+1.H1b.u13 1.q0	1.H1b.u13 1.q0 o
+1.H1b.u4 1.H1b.u5	1.H1b.u4 1.H1b.u5 1.b1
+1.H1b.u5 1.H1b.u6	1.H1b.mid 1.H1b.u5 1.H1b.u6
+1.H1b.mid 1.H1b.u5	1.H1b.mid 1.H1b.u5 1.b1
+1.H1b.mid 1.H1b.u6	1.G1.u6 1.H1b.mid 1.H1b.u6
+1.G1.u6 1.H1b.u6	1.G1.u6 1.H1b.u6 1.H1b.u7
+1.G1.u6 1.H1b.u7	1.G1.u6 1.H1b.u7 o
+1.H1b.u7 1.H1b.u8	1.H1b.u7 1.H1b.u8 o
+1.H1b.u8 1.H1b.u9	1.H1b.u8 1.H1b.u9 p1
+1.H1b.u8 o	1.H1b.u8 o p1
+1.H1b.u9 p1	1.H1b.u9 p1 q1
+1.G2.u0 o	1.G2.u0 1.H2a.u7 o
+1.G2.u0 1.H2a.u7	1.G2.u0 1.H2a.u6 1.H2a.u7
+1.G2.u0 1.H2a.u6	1.G2.u0 1.H2a.mid 1.H2a.u6
+1.H2a.mid 1.H2a.u6	1.H2a.mid 1.H2a.u5 1.H2a.u6
+1.H2a.mid 1.H2a.u5	1.H2a.mid 1.H2a.u5 a2
+1.H2a.u5 1.H2a.u6	1.H2a.c 1.H2a.u5 1.H2a.u6
+1.H2a.c 1.H2a.u5	1.H2a.c 1.H2a.u4 1.H2a.u5
+1.H2a.c 1.H2a.u4	1.H2a.c 1.H2a.u3 1.H2a.u4
+1.H2a.c 1.H2a.u3	1.H2a.c 1.H2a.u2 1.H2a.u3
+1.H2a.c 1.H2a.u2	1.H2a.c 1.H2a.u1 1.H2a.u2
+1.H2a.c 1.H2a.u1	1.H2a.c 1.H2a.u0 1.H2a.u1
+1.H2a.c 1.H2a.u0	1.H2a.c 1.H2a.u0 1.H2a.u13
+1.H2a.c 1.H2a.u13	1.H2a.c 1.H2a.u12 1.H2a.u13
+1.H2a.c 1.H2a.u12	1.H2a.c 1.H2a.u11 1.H2a.u12
+1.H2a.c 1.H2a.u11	1.H2a.c 1.H2a.u10 1.H2a.u11
+1.H2a.c 1.H2a.u10	1.H2a.c 1.H2a.u10 1.H2a.u9
+1.H2a.c 1.H2a.u6	1.H2a.c 1.H2a.u6 1.H2a.u7
+1.H2a.c 1.H2a.u7	1.H2a.c 1.H2a.u7 1.H2a.u8
+1.H2a.c 1.H2a.u8	1.H2a.c 1.H2a.u8 1.H2a.u9
+1.H2a.u0 1.H2a.u1	1.H2a.u0 1.H2a.u1 a2
+1.H2a.u0 1.H2a.u13	1.H2a.u0 1.H2a.u13 o
+1.H2a.u0 a2	1.H2a.u0 a2 o
+1.H2a.u1 1.H2a.u2	1.H2a.mid 1.H2a.u1 1.H2a.u2
+1.H2a.mid 1.H2a.u1	1.H2a.mid 1.H2a.u1 a2
+1.H2a.mid 1.H2a.u2	1.G2.u0 1.H2a.mid 1.H2a.u2
+1.G2.u0 1.H2a.u2	1.G2.u0 1.H2a.u2 1.H2a.u3
+1.G2.u0 1.H2a.u3	1.G2.u0 1.H2a.mid 1.H2a.u3
+1.H2a.mid 1.H2a.u3	1.H2a.mid 1.H2a.u3 1.H2a.u4
+1.H2a.mid 1.H2a.u4	1.H2a.mid 1.H2a.u4 a2
+1.H2a.u10 1.H2a.u11	1.H2a.u10 1.H2a.u11 o
+1.H2a.u10 1.H2a.u9	1.H2a.u10 1.H2a.u9 q2
+1.H2a.u10 o	1.H2a.u10 o q2
+1.H2a.u11 1.H2a.u12	1.H2a.u11 1.H2a.u12 1.p0
+1.H2a.u11 1.p0	1.H2a.u11 1.p0 o
+1.H2a.u12 1.H2a.u13	1.H2a.u12 1.H2a.u13 1.q0
+1.H2a.u12 1.p0	1.H2a.u12 1.p0 1.q0
+1.H2a.u13 1.q0	1.H2a.u13 1.q0 o
+1.H2a.u4 1.H2a.u5	1.H2a.u4 1.H2a.u5 a2
+1.H2a.u7 1.H2a.u8	1.H2a.u7 1.H2a.u8 o
+1.H2a.u8 1.H2a.u9	1.H2a.u8 1.H2a.u9 p2
+1.H2a.u8 o	1.H2a.u8 o p2
+1.H2a.u9 p2	1.H2a.u9 p2 q2
+1.G2.u6 o	1.G2.u6 1.H2b.u7 o
+1.G2.u6 1.H2b.u7	1.G2.u6 1.H2b.u6 1.H2b.u7
+1.G2.u6 1.H2b.u6	1.G2.u6 1.H2b.mid 1.H2b.u6
+1.H2b.mid 1.H2b.u6	1.H2b.mid 1.H2b.u5 1.H2b.u6
+1.H2b.mid 1.H2b.u5	1.H2b.mid 1.H2b.u5 1.b2
+1.H2b.u5 1.H2b.u6	1.H2b.c 1.H2b.u5 1.H2b.u6
+1.H2b.c 1.H2b.u5	1.H2b.c 1.H2b.u4 1.H2b.u5
+1.H2b.c 1.H2b.u4	1.H2b.c 1.H2b.u3 1.H2b.u4
+1.H2b.c 1.H2b.u3	1.H2b.c 1.H2b.u2 1.H2b.u3
+1.H2b.c 1.H2b.u2	1.H2b.c 1.H2b.u1 1.H2b.u2
+1.H2b.c 1.H2b.u1	1.H2b.c 1.H2b.u0 1.H2b.u1
+1.H2b.c 1.H2b.u0	1.H2b.c 1.H2b.u0 1.H2b.u13
+1.H2b.c 1.H2b.u13	1.H2b.c 1.H2b.u12 1.H2b.u13
+1.H2b.c 1.H2b.u12	1.H2b.c 1.H2b.u11 1.H2b.u12
+1.H2b.c 1.H2b.u11	1.H2b.c 1.H2b.u10 1.H2b.u11
+1.H2b.c 1.H2b.u10	1.H2b.c 1.H2b.u10 1.H2b.u9
+1.H2b.c 1.H2b.u6	1.H2b.c 1.H2b.u6 1.H2b.u7
+1.H2b.c 1.H2b.u7	1.H2b.c 1.H2b.u7 1.H2b.u8
+1.H2b.c 1.H2b.u8	1.H2b.c 1.H2b.u8 1.H2b.u9
+1.H2b.u0 1.H2b.u1	1.H2b.u0 1.H2b.u1 1.b2
+1.H2b.u0 1.H2b.u13	1.H2b.u0 1.H2b.u13 o
+1.H2b.u0 1.b2	1.H2b.u0 1.b2 o
+1.H2b.u1 1.H2b.u2	1.H2b.mid 1.H2b.u1 1.H2b.u2
+1.H2b.mid 1.H2b.u1	1.H2b.mid 1.H2b.u1 1.b2
+1.H2b.mid 1.H2b.u2	1.G2.u6 1.H2b.mid 1.H2b.u2
+1.G2.u6 1.H2b.u2	1.G2.u6 1.H2b.u2 1.H2b.u3
+1.G2.u6 1.H2b.u3	1.G2.u6 1.H2b.mid 1.H2b.u3
+1.H2b.mid 1.H2b.u3	1.H2b.mid 1.H2b.u3 1.H2b.u4
+1.H2b.mid 1.H2b.u4	1.H2b.mid 1.H2b.u4 1.b2
+1.H2b.u10 1.H2b.u11	1.H2b.u10 1.H2b.u11 o
+1.H2b.u10 1.H2b.u9	1.H2b.u10 1.H2b.u9 q2
+1.H2b.u10 o	1.H2b.u10 o q2
+1.H2b.u11 1.H2b.u12	1.H2b.u11 1.H2b.u12 1.p0
+1.H2b.u11 1.p0	1.H2b.u11 1.p0 o
+1.H2b.u12 1.H2b.u13	1.H2b.u12 1.H2b.u13 1.q0
+1.H2b.u12 1.p0	1.H2b.u12 1.p0 1.q0
+1.H2b.u13 1.q0	1.H2b.u13 1.q0 o
+1.H2b.u4 1.H2b.u5	1.H2b.u4 1.H2b.u5 1.b2
+1.H2b.u7 1.H2b.u8	1.H2b.u7 1.H2b.u8 o
+1.H2b.u8 1.H2b.u9	1.H2b.u8 1.H2b.u9 p2
+1.H2b.u8 o	1.H2b.u8 o p2
+1.H2b.u9 p2	1.H2b.u9 p2 q2
+a2 o	2.H2a.u0 a2 o
+2.H2a.u0 a2	2.H2a.u0 2.H2a.u1 a2
+2.H2a.u0 2.H2a.u1	2.H2a.c 2.H2a.u0 2.H2a.u1
+2.H2a.c 2.H2a.u0	2.H2a.c 2.H2a.u0 2.H2a.u13
+2.H2a.c 2.H2a.u1	2.H2a.c 2.H2a.u1 2.H2a.u2
+2.H2a.c 2.H2a.u13	2.H2a.c 2.H2a.u12 2.H2a.u13
+2.H2a.c 2.H2a.u12	2.H2a.c 2.H2a.u11 2.H2a.u12
+2.H2a.c 2.H2a.u11	2.H2a.c 2.H2a.u10 2.H2a.u11
+2.H2a.c 2.H2a.u10	2.H2a.c 2.H2a.u10 2.H2a.u9
+2.H2a.c 2.H2a.u2	2.H2a.c 2.H2a.u2 2.H2a.u3
+2.H2a.c 2.H2a.u3	2.H2a.c 2.H2a.u3 2.H2a.u4
+2.H2a.c 2.H2a.u4	2.H2a.c 2.H2a.u4 2.H2a.u5
+2.H2a.c 2.H2a.u5	2.H2a.c 2.H2a.u5 2.H2a.u6
+2.H2a.c 2.H2a.u6	2.H2a.c 2.H2a.u6 2.H2a.u7
+2.H2a.c 2.H2a.u7	2.H2a.c 2.H2a.u7 2.H2a.u8
+2.H2a.c 2.H2a.u8	2.H2a.c 2.H2a.u8 2.H2a.u9
+2.H2a.u0 2.H2a.u13	2.H2a.u0 2.H2a.u13 o
+2.H2a.u1 2.H2a.u2	2.H2a.mid 2.H2a.u1 2.H2a.u2
+2.H2a.mid 2.H2a.u1	2.H2a.mid 2.H2a.u1 a2
+2.H2a.mid 2.H2a.u2	2.G2.u0 2.H2a.mid 2.H2a.u2
+2.G2.u0 2.H2a.u2	2.G2.u0 2.H2a.u2 2.H2a.u3
+2.G2.u0 2.H2a.u3	2.G2.u0 2.H2a.mid 2.H2a.u3
+2.H2a.mid 2.H2a.u3	2.H2a.mid 2.H2a.u3 2.H2a.u4
+2.H2a.mid 2.H2a.u4	2.H2a.mid 2.H2a.u4 a2
+2.H2a.u10 2.H2a.u11	2.H2a.u10 2.H2a.u11 o
+2.H2a.u10 2.H2a.u9	2.H2a.u10 2.H2a.u9 q2
+2.H2a.u10 o	2.H2a.u10 o q2
+2.H2a.u11 2.H2a.u12	2.H2a.u11 2.H2a.u12 2.p0
+2.H2a.u11 2.p0	2.H2a.u11 2.p0 o
+2.H2a.u12 2.H2a.u13	2.H2a.u12 2.H2a.u13 2.q0
+2.H2a.u12 2.p0	2.H2a.u12 2.p0 2.q0
+2.H2a.u13 2.q0	2.H2a.u13 2.q0 o
+2.H2a.u4 2.H2a.u5	2.H2a.u4 2.H2a.u5 a2
+2.H2a.u5 2.H2a.u6	2.H2a.mid 2.H2a.u5 2.H2a.u6
+2.H2a.mid 2.H2a.u5	2.H2a.mid 2.H2a.u5 a2
+2.H2a.mid 2.H2a.u6	2.G2.u0 2.H2a.mid 2.H2a.u6
+2.G2.u0 2.H2a.u6	2.G2.u0 2.H2a.u6 2.H2a.u7
+2.G2.u0 2.H2a.u7	2.G2.u0 2.H2a.u7 o
+2.H2a.u7 2.H2a.u8	2.H2a.u7 2.H2a.u8 o
+2.H2a.u8 2.H2a.u9	2.H2a.u8 2.H2a.u9 p2
+2.H2a.u8 o	2.H2a.u8 o p2
+2.H2a.u9 p2	2.H2a.u9 p2 q2
+2.b2 o	2.H2b.u0 2.b2 o
+2.H2b.u0 2.b2	2.H2b.u0 2.H2b.u1 2.b2
+2.H2b.u0 2.H2b.u1	2.H2b.c 2.H2b.u0 2.H2b.u1
+2.H2b.c 2.H2b.u0	2.H2b.c 2.H2b.u0 2.H2b.u13
+2.H2b.c 2.H2b.u1	2.H2b.c 2.H2b.u1 2.H2b.u2
+2.H2b.c 2.H2b.u13	2.H2b.c 2.H2b.u12 2.H2b.u13
+2.H2b.c 2.H2b.u12	2.H2b.c 2.H2b.u11 2.H2b.u12
+2.H2b.c 2.H2b.u11	2.H2b.c 2.H2b.u10 2.H2b.u11
+2.H2b.c 2.H2b.u10	2.H2b.c 2.H2b.u10 2.H2b.u9
+2.H2b.c 2.H2b.u2	2.H2b.c 2.H2b.u2 2.H2b.u3
+2.H2b.c 2.H2b.u3	2.H2b.c 2.H2b.u3 2.H2b.u4
+2.H2b.c 2.H2b.u4	2.H2b.c 2.H2b.u4 2.H2b.u5
+2.H2b.c 2.H2b.u5	2.H2b.c 2.H2b.u5 2.H2b.u6
+2.H2b.c 2.H2b.u6	2.H2b.c 2.H2b.u6 2.H2b.u7
+2.H2b.c 2.H2b.u7	2.H2b.c 2.H2b.u7 2.H2b.u8
+2.H2b.c 2.H2b.u8	2.H2b.c 2.H2b.u8 2.H2b.u9
+2.H2b.u0 2.H2b.u13	2.H2b.u0 2.H2b.u13 o
+2.H2b.u1 2.H2b.u2	2.H2b.mid 2.H2b.u1 2.H2b.u2
+2.H2b.mid 2.H2b.u1	2.H2b.mid 2.H2b.u1 2.b2
+2.H2b.mid 2.H2b.u2	2.G2.u6 2.H2b.mid 2.H2b.u2
+2.G2.u6 2.H2b.u2	2.G2.u6 2.H2b.u2 2.H2b.u3
+2.G2.u6 2.H2b.u3	2.G2.u6 2.H2b.mid 2.H2b.u3
+2.H2b.mid 2.H2b.u3	2.H2b.mid 2.H2b.u3 2.H2b.u4
+2.H2b.mid 2.H2b.u4	2.H2b.mid 2.H2b.u4 2.b2
+2.H2b.u10 2.H2b.u11	2.H2b.u10 2.H2b.u11 o
+2.H2b.u10 2.H2b.u9	2.H2b.u10 2.H2b.u9 q2
+2.H2b.u10 o	2.H2b.u10 o q2
+2.H2b.u11 2.H2b.u12	2.H2b.u11 2.H2b.u12 2.p0
+2.H2b.u11 2.p0	2.H2b.u11 2.p0 o
+2.H2b.u12 2.H2b.u13	2.H2b.u12 2.H2b.u13 2.q0
+2.H2b.u12 2.p0	2.H2b.u12 2.p0 2.q0
+2.H2b.u13 2.q0	2.H2b.u13 2.q0 o
+2.H2b.u4 2.H2b.u5	2.H2b.u4 2.H2b.u5 2.b2
+2.H2b.u5 2.H2b.u6	2.H2b.mid 2.H2b.u5 2.H2b.u6
+2.H2b.mid 2.H2b.u5	2.H2b.mid 2.H2b.u5 2.b2
+2.H2b.mid 2.H2b.u6	2.G2.u6 2.H2b.mid 2.H2b.u6
+2.G2.u6 2.H2b.u6	2.G2.u6 2.H2b.u6 2.H2b.u7
+2.G2.u6 2.H2b.u7	2.G2.u6 2.H2b.u7 o
+2.H2b.u7 2.H2b.u8	2.H2b.u7 2.H2b.u8 o
+2.H2b.u8 2.H2b.u9	2.H2b.u8 2.H2b.u9 p2
+2.H2b.u8 o	2.H2b.u8 o p2
+2.H2b.u9 p2	2.H2b.u9 p2 q2
+1.p0 o	1.p0 1.z1 o
+1.p0 1.q0	1.p0 1.q0 1.z1
+1.q0 o	1.q0 1.z1 o
+o p2	1.b2 o p2
+p2 q2	1.b2 p2 q2
+o q2	1.b2 o q2
+1.z1 o	1.G1.u0 1.z1 o
+1.G1.u0 1.z1	1.G1.u0 1.G1.u1 1.z1
+1.G1.u0 1.G1.u1	1.G1.c 1.G1.u0 1.G1.u1
+1.G1.c 1.G1.u0	1.G1.c 1.G1.u0 1.G1.u6
+1.G1.c 1.G1.u1	1.G1.c 1.G1.u1 1.G1.u2
+1.G1.c 1.G1.u2	1.G1.c 1.G1.u2 1.G1.u3
+1.G1.c 1.G1.u3	1.G1.c 1.G1.u3 1.G1.u4
+1.G1.c 1.G1.u4	1.G1.c 1.G1.u4 1.G1.u5
+1.G1.c 1.G1.u5	1.G1.c 1.G1.u5 1.G1.u6
+1.G1.u0 1.G1.u6	1.G1.u0 1.G1.u6 o
+1.G1.u1 1.G1.u2	1.G1.mid 1.G1.u1 1.G1.u2
+1.G1.mid 1.G1.u1	1.G1.mid 1.G1.u1 1.z1
+1.G1.mid 1.G1.u2	1.G1.mid 1.G1.u2 o
+1.G1.u2 1.G1.u3	1.G1.u2 1.G1.u3 o
+1.G1.u3 1.G1.u4	1.G1.mid 1.G1.u3 1.G1.u4
+1.G1.mid 1.G1.u3	1.G1.mid 1.G1.u3 o
+1.G1.mid 1.G1.u4	1.G1.mid 1.G1.u4 1.z1
+1.G1.u4 1.G1.u5	1.G1.u4 1.G1.u5 1.z1
+1.G1.u5 1.G1.u6	1.G1.mid 1.G1.u5 1.G1.u6
+1.G1.mid 1.G1.u5	1.G1.mid 1.G1.u5 1.z1
+1.G1.mid 1.G1.u6	1.G1.mid 1.G1.u6 o
+2.p0 o	2.p0 2.z2 o
+2.p0 2.q0	2.p0 2.q0 2.z2
+2.q0 o	2.q0 2.z2 o
+o p1	2.b1 o p1
+p1 q1	2.b1 p1 q1
+o q1	2.b1 o q1
+2.z2 o	2.G2.u0 2.z2 o
+2.G2.u0 2.z2	2.G2.u0 2.G2.u1 2.z2
+2.G2.u0 2.G2.u1	2.G2.c 2.G2.u0 2.G2.u1
+2.G2.c 2.G2.u0	2.G2.c 2.G2.u0 2.G2.u6
+2.G2.c 2.G2.u1	2.G2.c 2.G2.u1 2.G2.u2
+2.G2.c 2.G2.u2	2.G2.c 2.G2.u2 2.G2.u3
+2.G2.c 2.G2.u3	2.G2.c 2.G2.u3 2.G2.u4
+2.G2.c 2.G2.u4	2.G2.c 2.G2.u4 2.G2.u5
+2.G2.c 2.G2.u5	2.G2.c 2.G2.u5 2.G2.u6
+2.G2.u0 2.G2.u6	2.G2.u0 2.G2.u6 o
+2.G2.u1 2.G2.u2	2.G2.mid 2.G2.u1 2.G2.u2
+2.G2.mid 2.G2.u1	2.G2.mid 2.G2.u1 2.z2
+2.G2.mid 2.G2.u2	2.G2.mid 2.G2.u2 o
+2.G2.u2 2.G2.u3	2.G2.u2 2.G2.u3 o
+2.G2.u3 2.G2.u4	2.G2.mid 2.G2.u3 2.G2.u4
+2.G2.mid 2.G2.u3	2.G2.mid 2.G2.u3 o
+2.G2.mid 2.G2.u4	2.G2.mid 2.G2.u4 2.z2
+2.G2.u4 2.G2.u5	2.G2.u4 2.G2.u5 2.z2
+2.G2.u5 2.G2.u6	2.G2.mid 2.G2.u5 2.G2.u6
+2.G2.mid 2.G2.u5	2.G2.mid 2.G2.u5 2.z2
+2.G2.mid 2.G2.u6	2.G2.mid 2.G2.u6 o
+1.G1.c	1.G1.c 1.G1.u6
+1.G1.u1	1.G1.u1 1.z1
+1.G1.u2	1.G1.u2 o
+1.G1.u3	1.G1.u3 o
+1.G1.u4	1.G1.u4 1.z1
+1.G1.u5	1.G1.u5 1.z1
+1.G2.c	1.G2.c 1.G2.u6
+1.G2.u0	1.G2.u0 1.H2a.mid
+1.G2.u1	1.G2.u1 1.z2
+1.G2.u2	1.G2.u2 o
+1.G2.u3	1.G2.u3 o
+1.G2.u4	1.G2.u4 1.z2
+1.G2.u5	1.G2.u5 1.z2
+1.G2.u6	1.G2.u6 1.H2b.mid
+1.H1a.c	1.H1a.c 1.H1a.u9
+1.H1a.u0	1.H1a.u0 o
+1.H1a.u1	1.H1a.u1 a1
+1.H1a.u10	1.H1a.u10 q1
+1.H1a.u11	1.H1a.u11 o
+1.H1a.u12	1.H1a.u12 1.q0
+1.H1a.u13	1.H1a.u13 o
+1.H1a.u2	1.H1a.u2 1.H1a.u3
+1.H1a.u3	1.H1a.u3 1.H1a.u4
+1.H1a.u4	1.H1a.u4 a1
+1.H1a.u5	1.H1a.u5 a1
+1.H1a.u6	1.H1a.u6 1.H1a.u7
+1.H1a.u7	1.H1a.u7 o
+1.H1a.u8	1.H1a.u8 p1
+1.H1a.u9	1.H1a.u9 q1
+1.H1b.c	1.H1b.c 1.H1b.u9
+1.H1b.u0	1.H1b.u0 o
+1.H1b.u1	1.H1b.u1 1.b1
+1.H1b.u10	1.H1b.u10 q1
+1.H1b.u11	1.H1b.u11 o
+1.H1b.u12	1.H1b.u12 1.q0
+1.H1b.u13	1.H1b.u13 o
+1.H1b.u2	1.H1b.u2 1.H1b.u3
+1.H1b.u3	1.H1b.u3 1.H1b.u4
+1.H1b.u4	1.H1b.u4 1.b1
+1.H1b.u5	1.H1b.u5 1.b1
+1.H1b.u6	1.H1b.u6 1.H1b.u7
+1.H1b.u7	1.H1b.u7 o
+1.H1b.u8	1.H1b.u8 p1
+1.H1b.u9	1.H1b.u9 q1
+1.H2a.c	1.H2a.c 1.H2a.u9
+1.H2a.mid	1.H2a.mid a2
+1.H2a.u0	1.H2a.u0 o
+1.H2a.u1	1.H2a.u1 a2
+1.H2a.u10	1.H2a.u10 q2
+1.H2a.u11	1.H2a.u11 o
+1.H2a.u12	1.H2a.u12 1.q0
+1.H2a.u13	1.H2a.u13 o
+1.H2a.u2	1.H2a.u2 1.H2a.u3
+1.H2a.u3	1.H2a.u3 1.H2a.u4
+1.H2a.u4	1.H2a.u4 a2
+1.H2a.u5	1.H2a.u5 a2
+1.H2a.u6	1.H2a.u6 1.H2a.u7
+1.H2a.u7	1.H2a.u7 o
+1.H2a.u8	1.H2a.u8 p2
+1.H2a.u9	1.H2a.u9 q2
+1.H2b.c	1.H2b.c 1.H2b.u9
+1.H2b.mid	1.H2b.mid 1.b2
+1.H2b.u0	1.H2b.u0 o
+1.H2b.u1	1.H2b.u1 1.b2
+1.H2b.u10	1.H2b.u10 q2
+1.H2b.u11	1.H2b.u11 o
+1.H2b.u12	1.H2b.u12 1.q0
+1.H2b.u13	1.H2b.u13 o
+1.H2b.u2	1.H2b.u2 1.H2b.u3
+1.H2b.u3	1.H2b.u3 1.H2b.u4
+1.H2b.u4	1.H2b.u4 1.b2
+1.H2b.u5	1.H2b.u5 1.b2
+1.H2b.u6	1.H2b.u6 1.H2b.u7
+1.H2b.u7	1.H2b.u7 o
+1.H2b.u8	1.H2b.u8 p2
+1.H2b.u9	1.H2b.u9 q2
+1.b1	1.H1b.mid 1.b1
+1.H1b.mid	1.G1.u6 1.H1b.mid
+1.G1.u6	1.G1.u6 o
+1.p0	1.p0 1.z1
+1.q0	1.q0 1.z1
+1.z1	1.G1.mid 1.z1
+1.G1.mid	1.G1.mid o
+1.z2	1.G2.mid 1.z2
+1.G2.mid	1.G2.mid o
+2.G1.c	2.G1.c 2.G1.u6
+2.G1.u0	2.G1.u0 2.H1a.mid
+2.G1.u1	2.G1.u1 2.z1
+2.G1.u2	2.G1.u2 o
+2.G1.u3	2.G1.u3 o
+2.G1.u4	2.G1.u4 2.z1
+2.G1.u5	2.G1.u5 2.z1
+2.G1.u6	2.G1.u6 2.H1b.mid
+2.G2.c	2.G2.c 2.G2.u6
+2.G2.u1	2.G2.u1 2.z2
+2.G2.u2	2.G2.u2 o
+2.G2.u3	2.G2.u3 o
+2.G2.u4	2.G2.u4 2.z2
+2.G2.u5	2.G2.u5 2.z2
+2.H1a.c	2.H1a.c 2.H1a.u9
+2.H1a.mid	2.H1a.mid a1
+2.H1a.u0	2.H1a.u0 o
+2.H1a.u1	2.H1a.u1 a1
+2.H1a.u10	2.H1a.u10 q1
+2.H1a.u11	2.H1a.u11 o
+2.H1a.u12	2.H1a.u12 2.q0
+2.H1a.u13	2.H1a.u13 o
+2.H1a.u2	2.H1a.u2 2.H1a.u3
+2.H1a.u3	2.H1a.u3 2.H1a.u4
+2.H1a.u4	2.H1a.u4 a1
+2.H1a.u5	2.H1a.u5 a1
+2.H1a.u6	2.H1a.u6 2.H1a.u7
+2.H1a.u7	2.H1a.u7 o
+2.H1a.u8	2.H1a.u8 p1
+2.H1a.u9	2.H1a.u9 q1
+2.H1b.c	2.H1b.c 2.H1b.u9
+2.H1b.mid	2.H1b.mid 2.b1
+2.H1b.u0	2.H1b.u0 o
+2.H1b.u1	2.H1b.u1 2.b1
+2.H1b.u10	2.H1b.u10 q1
+2.H1b.u11	2.H1b.u11 o
+2.H1b.u12	2.H1b.u12 2.q0
+2.H1b.u13	2.H1b.u13 o
+2.H1b.u2	2.H1b.u2 2.H1b.u3
+2.H1b.u3	2.H1b.u3 2.H1b.u4
+2.H1b.u4	2.H1b.u4 2.b1
+2.H1b.u5	2.H1b.u5 2.b1
+2.H1b.u6	2.H1b.u6 2.H1b.u7
+2.H1b.u7	2.H1b.u7 o
+2.H1b.u8	2.H1b.u8 p1
+2.H1b.u9	2.H1b.u9 q1
+2.H2a.c	2.H2a.c 2.H2a.u9
+2.H2a.u0	2.H2a.u0 o
+2.H2a.u1	2.H2a.u1 a2
+2.H2a.u10	2.H2a.u10 q2
+2.H2a.u11	2.H2a.u11 o
+2.H2a.u12	2.H2a.u12 2.q0
+2.H2a.u13	2.H2a.u13 o
+2.H2a.u2	2.H2a.u2 2.H2a.u3
+2.H2a.u3	2.H2a.u3 2.H2a.u4
+2.H2a.u4	2.H2a.u4 a2
+2.H2a.u5	2.H2a.u5 a2
+2.H2a.u6	2.H2a.u6 2.H2a.u7
+2.H2a.u7	2.H2a.u7 o
+2.H2a.u8	2.H2a.u8 p2
+2.H2a.u9	2.H2a.u9 q2
+2.H2b.c	2.H2b.c 2.H2b.u9
+2.H2b.u0	2.H2b.u0 o
+2.H2b.u1	2.H2b.u1 2.b2
+2.H2b.u10	2.H2b.u10 q2
+2.H2b.u11	2.H2b.u11 o
+2.H2b.u12	2.H2b.u12 2.q0
+2.H2b.u13	2.H2b.u13 o
+2.H2b.u2	2.H2b.u2 2.H2b.u3
+2.H2b.u3	2.H2b.u3 2.H2b.u4
+2.H2b.u4	2.H2b.u4 2.b2
+2.H2b.u5	2.H2b.u5 2.b2
+2.H2b.u6	2.H2b.u6 2.H2b.u7
+2.H2b.u7	2.H2b.u7 o
+2.H2b.u8	2.H2b.u8 p2
+2.H2b.u9	2.H2b.u9 q2
+2.b2	2.H2b.mid 2.b2
+2.H2b.mid	2.G2.u6 2.H2b.mid
+2.G2.u6	2.G2.u6 o
+2.p0	2.p0 2.z2
+2.q0	2.q0 2.z2
+2.z1	2.G1.mid 2.z1
+2.G1.mid	2.G1.mid o
+2.z2	2.G2.mid 2.z2
+2.G2.mid	2.G2.mid o
+a1	1.H1a.mid a1
+1.H1a.mid	1.G1.u0 1.H1a.mid
+1.G1.u0	1.G1.u0 o
+a2	2.H2a.mid a2
+2.H2a.mid	2.G2.u0 2.H2a.mid
+2.G2.u0	2.G2.u0 o
+p1	2.b1 p1
+p2	1.b2 p2
+q1	2.b1 q1
+2.b1	2.b1 o
+o	1.b2 o
+1.b2	1.b2 q2

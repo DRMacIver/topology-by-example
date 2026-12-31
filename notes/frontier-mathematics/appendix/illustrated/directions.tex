@@ -1,0 +1,242 @@
+\def\notetitle{Commuting maps of the torus}
+\def\shorttitle{Torus dynamics}
+\def\subject{Joint minimality and weak mixing in every direction}
+\input{form.tex}
+\newcommand{\ph}{\pi}
+\newcommand{\mean}{\mathop{\rm mean}}
+\newcommand{\EE}{\mathbb E}
+\pdfbookmark[1]{The question}{start}
+{\fontsize{25}{29}\selectfont\bfseries Commuting maps of the torus\par}
+\vspace{3pt}
+{\color{pool}\fontsize{14}{17}\selectfont A minimal action with no minimal direction\par}
+\vspace{8pt}
+
+Can two commuting homeomorphisms of the torus generate a minimal action of $\Z^2$ in which every nonzero element acts ergodically for area but none acts minimally?
+
+\itemhead{Proposed theorem.} Yes. One can require the action on $\T^2$, where $\T=\R/\Z$, to have normalized area as its unique jointly invariant probability. Every nonzero element can be made weakly mixing for area and can simultaneously preserve uncountably many disjoint Cantor sets on each of which it acts minimally.
+
+A direction here is any nonzero $(m,n)\in\Z^2$, including a nonprimitive one. Minimality means that every orbit is dense. Weak mixing means that the Cartesian square is ergodic for product measure. The coexistence in the theorem requires the individual invariant Cantor sets to have area zero.
+
+\itemhead{The idea.} Start with a product of two Denjoy examples for the same irrational angle. Every orbit under the two generators accumulates on the product of their Cantor sets. In phase coordinates this product carries ordinary area on a torus, with the two generators translating along the two axes. For each direction the phase torus is foliated by invariant circles.
+
+We will successively conjugate this action. To keep the individual maps nonminimal we protect some of those lines, more precisely their lifts to the product of Cantor sets. To get ergodicity we shear the phase torus by a large amount on most of its area. The trick is to start the shear \emph{inside the gaps} of a Denjoy set. A small vertical motion can then open the strips of a horizontal shear almost everywhere while leaving them closed on every set that we have promised to keep.
+
+The generators converge. The conjugacies need not. This distinction lets the joint minimal set reach every open set while the designated compact sets remain untouched.
+
+\newsect{1}{The two starting maps}
+
+Choose $\alpha\in\R\setminus\Q$. On a circle replace the points of one orbit of rotation by $\alpha$ by intervals of positive summable lengths. Use ordinary circular order with these insertions, give the resulting circle its length coordinate, and rescale it to circumference one. There is a monotone collapse map $P$ of degree one. Lift the rotation to an increasing homeomorphism $f$ by mapping each inserted interval linearly onto the next in the orbit. Then
+\[
+ P f=P+\alpha.
+\]
+The complement $K$ of the interiors of the inserted intervals is a Cantor set. Every orbit closure contains $K$. Indeed every phase outside the split orbit has a unique preimage. These preimages are dense in $K$, and the assertion follows from compactness and density in the phase circle.
+
+There is just one invariant probability $\lambda$. An invariant probability exists by compactness, and it must project to Lebesgue measure, for which almost every fibre is a singleton. Write $j$ for the inverse on those phases, choosing consistently an endpoint elsewhere. This is a Borel map by monotonicity.
+
+On the physical torus put
+\[
+ F=(f,\id),\qquad G=(\id,f),\qquad T_v=F^mG^n,\qquad v=(m,n).
+\]
+The product $\nu=\lambda\otimes\lambda$ is the unique joint invariant probability. Indeed the projection $\pi=(P,P)$ sends any such probability to a measure invariant under two independent irrational rotations, hence to Haar measure. Almost every fibre is a singleton. The joint orbit closure of every point contains $K^2$.
+
+\itemhead{Protection.} Write $v=d(a,b)$ with $d>0$ and $(a,b)$ primitive. In phase coordinates take the union of lines
+\[
+ D_v=\{(z,w):bz-aw\in C\},\qquad A_v=K^2\cap\pi^{-1}(D_v),
+\]
+where $C\subset\T$ is a null Cantor set. The set $D_v$ is closed and null. Over each $c\in C$ the action on the phase line is the irrational rotation by $d\alpha$ in its primitive parametrization. Take a minimal closed invariant subset in its compact preimage in $K^2$. It projects onto that line, is infinite and zero-dimensional, and has no isolated point by minimality. It is a Cantor set. Distinct lines give disjoint sets.
+
+At a given step let $D$ be a finite union of the $D_v$ and $A=K^2\cap\pi^{-1}(D)$. Our perturbations will fix $A$ pointwise.
+
+\newsect{2}{Rotations at a chosen accuracy}
+
+A homeomorphism $h$ of the physical torus is an admissible perturbation at accuracy $\epsilon$ if it fixes $A$ and
+\[
+ \|hF-Fh\|_\infty,\ \|hG-Gh\|_\infty <\epsilon .
+\]
+We use uniform distance on the torus, with the maximum of the two circle distances. These are precisely the distances from the generators to their conjugates by $h$. Closeness of the inverses follows from uniform continuity of the original inverses.
+
+\itemhead{A motion of the circle.} We can find transitive circle actions $R_s$ on the physical circle with both
+\[
+ \sup_{s,x}d(fR_sx,R_sfx),\qquad \sup_{s,x}d(P(R_sx),P(x)+s)
+\]
+arbitrarily small. Choose real lifts with $P(fx)=P(x)+\alpha$ exactly. Define
+\[
+ H_N(x)=\frac1{N^2}\sum_{i=0}^{N-1}\sum_{k=0}^{N-1} f^{k-i}(x).
+\]
+This is an increasing degree-one homeomorphism. The $N$ diagonal terms alone ensure that its inverse is $N$-Lipschitz. With $u(x)=x-P(x)$ periodic, each summand is $P(x)+(k-i)\alpha+u(f^{k-i}x)$. By uniform convergence of averages in a uniquely ergodic system, $H_N=P+\int u\,d\lambda+o(1)$ uniformly. Telescoping gives the stronger estimate
+\[
+ \begin{split}
+ H_N(fx)-H_N(x)-\alpha
+ &=\frac1{N^2}\sum_{i=0}^{N-1}\big(u(f^{N-i}x)-u(f^{-i}x)\big)\\
+ &=o(1/N).
+ \end{split}
+\]
+Here both the forward and the backward averages converge uniformly to the same constant. Set $R_sx=H_N^{-1}(H_N(x)+s)$. Comparing $H_N$ of the two compositions and applying the inverse bound gives an error $o(1)$ in the first estimate. The uniform approximation to $P$ up to an additive constant gives the second estimate.
+
+Once such a motion has been chosen, changing its parameter by sufficiently little moves every point by as little as desired. The required change may depend on $N$. Below this is why we choose the motion before deciding on the height of a tower.
+
+\newsect{3}{Opening a strip}
+
+\itemhead{Shear lemma.} Prescribe the accuracy, a phase error and an exceptional measure, all positive. For arbitrarily large positive integers $L$ there is an admissible perturbation $h$ such that, outside the allowed exceptional $\nu$-measure,
+\[
+ \pi h(x,y) \quad\text{is within the phase error of}\quad
+ (P(x)+LP(y),P(y)).
+\]
+We may also replace $L P(y)$ by $g(L P(y))$ for any fixed continuous real function $g$ on the circle. The two coordinates can be interchanged.
+
+Take the motion $R$ of Section 2 with errors less than one quarter of the relevant tolerances. We seek $h=SB$ with
+\[
+ B(x,y)=(x,b_x(y)),\qquad S(x,y)=(R_{s(y)}x,y).
+\]
+Here $s$ is continuous and real-valued and $b_x$ a continuous family of increasing circle homeomorphisms. The effective horizontal angle is $a(x,y)=s(b_x(y))$. To get the desired uniform commutation it suffices that $b_x$ move points by less than $\delta$ and $a$ vary by less than $\delta$ under $F,G$, for a sufficiently small $\delta>0$. For the first coordinate use the motion estimates and continuity in its parameter. For the second use uniform continuity of $f$. Decrease $\delta$ to control the vertical phase error too.
+
+On a short interval of the second circle with coordinate $r\in[0,1]$, put a tent $p(r)=\max(0,1-6|r-1/2|)$ inside a gap of $K$. Choose an increasing piecewise linear homeomorphism $d_1$ of the unit interval taking $[1/8,7/8]$ into a sufficiently short interval around $1/2$. Write $d_t=(1-t)\id+td_1$.
+
+\includegraphics[width=\linewidth]{tents.pdf}
+
+The two pictures show $p$ and $p\circ d_1$ in these coordinates. The latter is as close to one as desired throughout $[1/8,7/8]$. Crucially,
+\[
+ |p(d_t(r))-p(d_{t'}(r))|\le6|t-t'|
+\]
+uniformly, independently of the choice of coordinates.
+
+\newsect{4}{Towers and the sets to protect}
+
+Use $B_0=1$ for the linear shear or $B_0=\max(1,\|g\|_\infty)$ in the other case. Take $\eta>0$ small and $M_0$ large with
+\[
+ 6B_0\eta+B_0/M_0<\delta/2.
+\]
+Choose a height $H$ so large that the fraction $2M_0/H$ is negligible compared with the exceptional measure allowed.
+
+\itemhead{A slow cutoff.} On the phase torus take a continuous function $b_0$ with values in $[0,1]$, zero near $D$ and one outside a slightly larger neighbourhood. Put
+\[
+ b(z,w)=\inf_{i,k\in\Z}\big(b_0(z+i\alpha,w+k\alpha)+\eta(|i|+|k|)\big).
+\]
+Only finitely many terms matter. Thus $b$ is continuous, vanishes near $D$ and changes by at most $\eta$ under either coordinate rotation. It equals one except on a set of arbitrarily small area, by taking the larger neighbourhood sufficiently small. We may allow a small error in the sampled second phase in both assertions about values zero and one. Indeed choose the support of $1-b_0$ strictly inside a closed neighbourhood of $D$ whose finitely many translates still have small total area.
+
+\itemhead{Towers.} We can cover almost all of the second circle for $\lambda$ by finitely many disjoint towers of closed intervals $I_i=f^i I_0$, $0\le i<H$. We require physical lengths below $\delta$, and the lengths of their projections $J_i=P(I_i)$ can be made arbitrarily small.
+
+To see this, start with the rotation on the phase circle. Take an interval with minimum return time at least $M\gg H$. Return times are also bounded above by compactness and minimality, using the interior. The first-return partition gives finitely many towers of intervals covering up to endpoints. Cut into columns of height $H$, losing at most the fraction $H/M$. Remove tiny neighbourhoods of the phases of gaps of physical length at least $\delta/2$ at all levels by removing the corresponding base pieces. Only finitely many gaps matter. Subdivide and shrink the remaining bases to closed intervals with singleton endpoint fibres, losing arbitrarily little measure. On the remaining compact phase sets short intervals have short preimages. Otherwise pass to a limiting fibre containing two points at separation at least $\delta$. Take $\delta<1/4$. Pulling back by $P$ gives the required towers.
+
+\newsect{5}{Fitting the strips together}
+
+Choose $L$ arbitrarily large with $\|L\alpha\|_{\T}$ sufficiently small. Work with the towers just described, choosing the phase mesh after $L$.
+
+In each base $I_0$ choose an interior gap and a coordinate $r$ putting $[1/3,2/3]$ inside that gap. Arrange that the middle interval $[1/8,7/8]$ has all but an arbitrarily small fraction of the $\lambda$-mass of $I_0$. Choose short end pieces of small relative mass for the two outside eighths. Transport the coordinate using $f$ to every level.
+
+Take samples $w_i=w_0+i\alpha$ in the successive $J_i$. Put $t_i(x)=b(P(x),w_i)$. The mesh is small enough for the sampled cutoff estimates. Then
+\[
+ |t_i(fx)-t_i(x)|\le\eta,\qquad |t_{i+1}(x)-t_i(x)|\le\eta.
+\]
+For the linear shear write $\beta$ for the signed small representative of $L\alpha$ and choose $\ell_i=\ell_0+i\beta$, with $|\ell_0|\le1/2$ representing $Lw_0$. Require $|\beta|<1/(10H)$. For the other shear use $\ell_i=g(Lw_i)$. In either case $|\ell_i|\le B_0$ and $|\ell_{i+1}-\ell_i|<\delta/2$, by taking the return of $L\alpha$ sufficiently close.
+
+On $I_i$ set $c_i=\min(1,i/M_0,(H-1-i)/M_0)$ and use
+\[
+ s(y)=c_i\ell_i p(r),\qquad r(b_x(y))=d_{t_i(x)}(r).
+\]
+Use zero and the identity outside the towers. The formulas agree on the ends, giving homeomorphisms $B,S$. On $A$ the parameter $t_i$ vanishes, and the tent vanishes on $K$, hence $h$ fixes $A$.
+
+The angle $a=c_i\ell_i p(d_{t_i(x)}(r))$ changes by at most $6B_0\eta$ under $F$ and by at most $6B_0\eta+B_0/M_0+|\ell_{i+1}-\ell_i|$ between levels under $G$. At entry and exit the angle vanishes. On middle levels, in the middle coordinate range, with $t_i=1$, the angle approximates the desired one by the tent estimate and a sufficiently fine phase mesh. The uncovered measure, end levels, outside eighths and cutoff exceptions can each cost less than a quarter of the total allowance. This proves the lemma.
+
+\newsect{6}{Choosing what a direction sees}
+
+A test function $\varphi$ on the physical torus gives the phase function $\Phi(z,w)=\varphi(jz,jw)$. Let $H$ denote one of the desired phase shears and $h$ an approximation as above. For $\varphi$ continuous we can make
+\[
+ \|\varphi h-\Phi H\pi\|_{L^2(\nu)}
+\]
+arbitrarily small. The target phase $H\pi$ has Haar law. Choose a compact set of singleton phases of arbitrarily large area. Uniformly over that set, every point with sufficiently close phase is close to the unique preimage, by compactness. Apply the shear lemma and boundedness on the exceptional set. This argument allows $h$ to move points outside $K^2$.
+
+\itemhead{Two shears.} We can realize $VH$ by a composition $h_1h_2$, choosing the outer approximation $h_1$ to $V$ first. Apply the estimate to the continuous function $\varphi h_1$ for the inner approximation $h_2$ to $H$. By Haar preservation of $H$, the error in replacing the phase representation of $\varphi h_1$ composed with $H$ by $\Phi VH$ equals the first approximation error. Choose the inner commutation tolerance using uniform continuity of $h_1$. For either generator $U$ compare $h_1h_2U$ with $h_1Uh_2$ and then with $Uh_1h_2$.
+
+Fix $v=(m,n)\ne0$ with $n\ne0$, swapping coordinates if necessary. Approximate $\Phi$ by a trigonometric polynomial in $L^2$ of Haar measure. Take
+\[
+ V(z,w)=(z,w+Jz),\qquad H(z,w)=(z+g(Lw),w).
+\]
+Use a sufficiently large $J$ from the shear lemma. Each nonconstant monomial with frequency $(p,q)$ now has $p'=p+Jq\ne0$. For a large constant $B$ let $g$ be the continuous periodic extension of $Bs(1-s)$ on $[0,1]$. Take $L$ last by the shear lemma for this $g$. The transformed monomial becomes
+\[
+ \exp(2\pi i(p'z+qw))\,\exp(2\pi i p'g(Lw)).
+\]
+The effect is to spread its mass over many different frequencies in the second coordinate, the one in which the specified direction acts by a nontrivial irrational rotation.
+
+\newsect{7}{The weak mixing estimate}
+
+The last factor has Fourier coefficients supported on multiples of $L$. Its coefficient at $jL$ is the integral on $[0,1]$ of
+\[
+ \exp\big(2\pi i(p'Bs(1-s)-js)\big).
+\]
+Uniformly in $j$, this integral is $O((|p'|B)^{-1/2})$. The region where the absolute derivative of the phase is below $\sqrt{|p'|B}$ has length $O((|p'|B)^{-1/2})$. On either complementary interval integrate by parts using the monotone nonvanishing derivative for the same bound.
+
+Under translation by $(m\alpha,n\alpha)$ the frequencies $(p',q+jL)$, for fixed $p',q$, have distinct eigenvalues because $nL\ne0$ and $\alpha$ is irrational. The projection of this transformed monomial onto any one eigenspace thus has norm at most $C/\sqrt B$. For the transformed polynomial with its mean removed, the same bound holds multiplied by the sum of absolute values of its nonconstant coefficients.
+
+If $a_\zeta$ is the squared norm of the component of the centred polynomial at eigenvalue $\zeta$, the correlation at time $k$ is $\sum_\zeta a_\zeta\zeta^k$. Hence
+\[
+ \lim_{M\to\infty}\frac1M\sum_{k=0}^{M-1}
+ \Big|\sum_\zeta a_\zeta\zeta^k\Big|^2
+ =\sum_\zeta a_\zeta^2
+ \le\big(\sup_\zeta a_\zeta\big)\sum_\zeta a_\zeta .
+\]
+The equality follows first for finite sums and then by absolute convergence. The total $\sum a_\zeta$ is independent of the two shears. The bound tends to zero with $1/B$.
+
+\itemhead{Consequence.} Given the continuous test and the direction, there is an admissible perturbation at any accuracy for which, with $r=\varphi h-\int\varphi h\,d\nu$,
+\[
+ \frac1M\sum_{k=0}^{M-1}\left|\int (r\circ T_v^k)\overline r\,d\nu\right|^2
+\]
+is as small as desired for some arbitrarily large finite $M$. Indeed in the product rotation model the $L^2$ approximation errors from Section 6 cost uniformly little in every correlation by Cauchy--Schwarz and invariance. Choose the polynomial before $B$ and approximate each shear to the required accuracy.
+
+\newsect{8}{Reaching open sets}
+
+There is a separate topological requirement. For each nonempty open set $U$ in the torus, we need an admissible perturbation $h$ at any accuracy with
+\[
+ h(K^2)\cap U\ne\varnothing .
+\]
+Fix a point $(x_*,y_*)$ in $U$ with both coordinates inside Denjoy gaps. We first move the horizontal coordinate exactly to $x_*$. A final vertical shear can then move the second coordinate to $y_*$ without disturbing $K^2$.
+
+\itemhead{Choose the last family first.} Around $x_*$ choose an interval in its gap and take a long two-sided tower of its images under $f$. These intervals are disjoint, since their gaps are disjoint. A bump of height one at $x_*$ can be transported to the other levels of the tower with its amplitude going slowly to zero in both directions. This gives a continuous function $s$ supported within these gaps with $s(x_*)=1$ and $|s(fx)-s(x)|$ uniformly as small as desired.
+
+Choose a circle motion from Section 2. The vertical shears
+\[
+ h_{2,c}(x,y)=(x,R_{c\,s(x)}y),\qquad 0\le c\le1,
+\]
+fix $K^2$ pointwise. By choosing a sufficiently accurate motion and then a sufficiently tall tower we can make both commutator errors arbitrarily small. This whole family is equicontinuous by continuity on a compact product.
+
+\itemhead{Now choose the first map.} Use this common modulus to specify a commutation tolerance for a horizontal perturbation $h_1$ so that $h_{2,c}h_1$ will be admissible for every $c$. Choose a separate motion $R'$ accordingly. In Section 5 choose a point $(x,y)$ in $K^2$ on a level with $c_i=1$, in the middle coordinate range, with $t_i(x)=1$. Such points have positive measure for the indicated choices. Replace every $\ell_i$ by a common constant $\ell\in[0,1]$.
+
+There exists $s_0\in[0,1)$ with $R'_{s_0}x=x_*$. Make the compression $d_1$ strong enough that $p(d_1(r))>s_0$, and choose $\ell=s_0/p(d_1(r))$. The commutator estimates are unchanged. The first map sends $(x,y)$ to $(x_*,y')$ for some $y'$. We may now choose $c$ with $R_c y'=y_*$. This proves the required hitting property, still fixing $A$.
+
+\newsect{9}{Taking the limit}
+
+Use triples of two torus homeomorphisms and a probability. Give the maps the metric of uniform convergence of maps and inverses, and use a complete metric for weak convergence of probabilities. Restrict to the closed subspace where the maps commute and both preserve the probability. At each finite stage our triple has the form
+\[
+ (J F J^{-1},J G J^{-1},J_*\nu)
+\]
+for a homeomorphism $J$. We start with the identity and replace $J$ by $Jh$ with an admissible perturbation $h$.
+
+This modification can be arbitrarily small on triples. For the maps this follows by continuity of conjugation by the fixed $J$. For the measures use uniqueness of the joint invariant probability at the finite stage. Otherwise a subsequential weak limit of measures for generators converging to the current generators would contradict this uniqueness.
+
+Enumerate the following countably many open conditions.
+
+\itemhead{Hitting.} For each member $U$ of a countable base of nonempty open sets, require finitely many group translates of $U$ to cover the torus. Openness follows by compactness. Apply Section 8 to $J^{-1}U$. Every joint orbit closure of the new maps contains $Jh(K^2)$ and therefore meets $U$. A finite subcover exists.
+
+\itemhead{Uniqueness.} For each positive integer $k$ require that the family of jointly invariant probabilities have diameter below $1/k$. This is open by compactness of pairs of probabilities and closedness of joint invariance. It already holds at every finite stage.
+
+\itemhead{Correlations.} For each nonzero direction, each continuous test from a countable uniformly dense family, each positive rational tolerance and each lower bound on $M$, require a finite average of squared absolute autocorrelations of the centred test below the tolerance, with $M$ above the bound. Here use the specified probability of the triple. This is open by the finite number of iterates for any witnessing $M$. Applying Section 7 with the test composed with $J$ gives the condition after an arbitrarily small modification.
+
+Separately enumerate the nonzero directions. At step $k$ protect the sets $A_v$ of the first $k$ directions while imposing the $k$th open condition. Take a closed ball about the new triple of radius below $2^{-k}$ contained in the preceding open ball and in this condition.
+
+\newsect{10}{The resulting homeomorphisms}
+
+Completeness gives a limiting triple satisfying all the open conditions. Write $\mu$ for its specified probability. Every orbit of the joint action is dense by the hitting conditions, and $\mu$ is the unique jointly invariant probability by the diameter conditions.
+
+Fix a direction $v\ne0$ and write $U$ for the associated homeomorphism. For a centred continuous test $r$ the averages
+\[
+ \frac1M\sum_{k=0}^{M-1}|\langle r\circ U^k,r\rangle_{L^2(\mu)}|^2
+\]
+have a limit by the mean ergodic theorem on the product system applied to $r\otimes\bar r$. The correlation conditions force that limit to be zero on a dense family, hence on all mean-zero $L^2$ functions by Cauchy--Schwarz.
+
+For completeness this gives ergodicity of $U\times U$. If $r$ has mean zero and $s$ is arbitrary, the autocorrelation of $r\otimes s$ is the product of the respective autocorrelations. Its average tends to zero by Cauchy--Schwarz and the bound $\|s\|_2^2$ on the second factor. Thus the invariant projection of $r\otimes s$ vanishes by the mean ergodic theorem. The same holds with the two factors interchanged. These tensors span a dense subspace of the orthogonal complement of constants, as required.
+
+\itemhead{The surviving Cantor sets.} From some step onward $A_v$ was always protected. Its image $J(A_v)$ just before that step stayed fixed as a set throughout the remaining construction. On it the dynamics of that direction never changed, since each successive $h$ fixes $A_v$ pointwise and $T_v$ preserves it. The same is true in the limit. Hence all the disjoint Cantor minimal sets chosen in Section 1 survive and no nonzero direction is minimal.
+
+\itemhead{Changing measure.} Joint minimality forces $\mu$ to have full support. An atom would have a finite orbit under the whole action, which is impossible. By the Oxtoby--Ulam measure equivalence theorem, on the closed connected torus a nonatomic full-support probability is carried to normalized area by a homeomorphism. Apply the same conjugacy to the limiting generators. All the required properties persist.
+\disclosure
+\end{document}

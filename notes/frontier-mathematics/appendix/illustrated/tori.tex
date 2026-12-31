@@ -1,0 +1,262 @@
+\def\notetitle{Distances on flat tori}
+\def\shorttitle{Metric geometry}
+\def\subject{A local matching construction with a global obstruction}
+\input{form.tex}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\vnorm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\field}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\pdfbookmark[0]{Distances on flat tori}{title}
+{\fontsize{25}{27}\selectfont\bfseries Distances on flat tori}\par
+{\large\color{pool}What can one recover from a pair of random points?}\par
+\vspace{6pt}
+Choose two points independently and uniformly on a flat torus of known dimension. Does the distribution of their distance determine the torus up to isometry?
+
+\itemhead{Proposed answer.} Yes in dimensions one and two. In every dimension at least 96 there are two nonisometric flat tori giving exactly the same distribution.
+
+A flat torus is a Euclidean space modulo a full lattice $\Lambda$, with the minimum distance between representatives. The difference of two independent uniform points is uniform. The distribution function of interest is therefore
+\[
+ F(r)=\frac{\operatorname{vol}(\text{image of the radius } r
+                 \text{ ball in the torus})}{\operatorname{covol}(\Lambda)}.
+\]
+Equivalently this is the law of the norm of a uniform point in the Voronoi cell, called the Voronoi spherical CDF by \paper{2506.19791v4}{Or Ordentlich}. We ignore the boundary of any ball, which has null image.
+
+\itemhead{The idea.} Build a torus over a fixed eight-dimensional torus, with very small fibres. A point in the base has a finite set of lattice vectors that might realize the minimum in the total space. The key fact is that \emph{the differences of these competitors always generate a proper subgroup}.
+
+Twist the fibres in two ways. On every such subgroup the two twists are equivalent by an isometry. That suffices to identify the laws, even conditionally over each point in the base. A trace calculation rules out any isometry that would identify the twists on the whole lattice.
+
+The construction uses two primes because there are two kinds of nearest-point configurations in the base. A single real coordinate couples their two congruences. Section 9 explains the role of its sign.
+
+\newsect{1}{What the first overlaps tell us}
+Write $V$ for the covolume, $n$ for the dimension and $\omega_n$ for the volume of the Euclidean unit ball. For all sufficiently small $r>0$ the ball projects injectively, so $VF(r)=\omega_n r^n$. This recovers $V$.
+
+For a proper subgroup $\Delta$ of $\Lambda$ let $B_\Delta(r)$ be the unnormalized volume of the image of the ball in $\R^n/\Delta$. Then
+\[
+ B_\Delta(r)=VF(r)
+ \quad\Longleftrightarrow\quad
+ 2r\le\min_{\lambda\in\Lambda\setminus\Delta}|\lambda|.
+\]
+Indeed two points of the open ball representing different points in the intermediate quotient but the same point in the torus differ by such a $\lambda$. Conversely, if $2r>|\lambda|$, small disjoint neighbourhoods of the images of $\pm\lambda/2$ in the intermediate quotient project to the same set of positive volume. The projection is locally isometric, so overlap causes a strict loss of volume, as seen by partitioning into sheets.
+
+First take $\Delta=0$ to recover the shortest nonzero length $a$. In dimension one this is enough. For $n\ge2$ let $u$ be a shortest vector and take $\Delta=\Z u$. This contains all lattice points on its line. Integrating in a strip of width $a$ gives
+\[
+ B_{\Z u}(r)=\omega_{n-1}\int_{-a/2}^{a/2}
+                   (r^2-t^2)_+^{(n-1)/2}\,dt .
+\]
+The comparison now recovers $b$, the length of a shortest vector $v$ off the line. Ties cause no difficulty.
+
+\itemhead{Dimension two.} The vectors $u,v$ form a basis. Otherwise subtracting integer multiples from a vector outside their integer span gives a nonzero lattice point $su+tv$ with $|s|,|t|\le1/2$. If $t=0$ this contradicts minimality of $a$. If $t\ne0$ the length is strictly less than $b$ by linear independence and $a\le b$. Thus
+$|\ip{u}{v}|=\sqrt{a^2b^2-V^2}$, determining the Gram matrix up to a sign change of a basis vector.
+
+\newsect{2}{Matching over the base}
+Let $T$ be a full lattice in a Euclidean space $E$. Suppose that for some $\delta>0$ and every $x\in E$ all the competitors
+\[
+ S_x=\{v\in T:\vnorm{x-v}^2\le d(x,T)^2+\delta\}
+\]
+lie in one coset of a subgroup from a given list. Suppose the only orthogonal symmetries of $T$ are $\pm I$.
+
+Take another full lattice $D$ in a Euclidean space $W$ and two homomorphisms $u,u':T\to W/D$. On each listed subgroup assume $Qu=u'$ for some orthogonal symmetry $Q$ of $D$, possibly different for each subgroup. Assume no one such $Q$ works on all of $T$.
+
+For $b=u,u'$ form a full lattice in $E\oplus W$ by taking
+\[
+ \Lambda_b=\{(v,\eps z):v\in T,\ z\bmod D=b(v)\}.
+\]
+Lift a basis of $T$ and adjoin a basis of $\eps D$. Choose $\eps>0$ so that the latter basis is shorter than the shortest nonzero base length and
+$\eps^2\operatorname{diam}(W/D)^2<\delta$.
+
+\itemhead{The conditional law.} Use a uniform base representative $x$ and independently a uniform $y\in W/D$ scaled by $\eps$. This gives normalized volume since one can reduce first the base and then the fibre. The squared distance to zero is
+\[
+ \min_{v\in S_x} \big(\vnorm{x-v}^2+\eps^2d(y,b(v))^2\big).
+\]
+Even the largest fibre cost is below $\delta$. If $S_x\subset a+H$ and $Qu=u'$ on $H$, the isometry $y\mapsto u'(a)+Q(y-u(a))$ matches every term and preserves the uniform law. Integration gives identical distributions.
+
+\itemhead{The global obstruction.} An isometry of the tori, translated to fix the origin, lifts to an orthogonal map identifying the two lattices. Indeed a lift fixing zero is a local Euclidean isometry, hence a single orthogonal map by agreement on overlapping balls. Lifting the inverse gives equality of lattices. The short vectors span exactly the fibre. The map therefore preserves the splitting and induces $\pm I$ on the base and a symmetry of $D$ on the fibre. Absorbing any minus sign into the latter would give the forbidden global match.
+
+
+\newsect{3}{Nearest points in eight dimensions}
+Initially use the ordinary inner product on $\R^8$. Put
+\[
+ T=D_8\cup(h+D_8),\quad h=(1,\ldots,1)/2,\quad
+ D_8=\{d\in\Z^8:\textstyle\sum d_i\ \text{is even}\}.
+\]
+This is $E_8$. It has covolume one by the two indices of two. All squared lengths are even integers since $|h+d|^2=2+\sum_i(d_i^2+d_i)$. Thus the inner product is integral. For a prime $p$ and $z\in T$ consider the character $v\mapsto\ip{z}{v}\bmod p$.
+
+\itemhead{Claim.} All nearest points to any $x$ lie in a coset of the kernel of a nonzero character with either $p=2$, $|z|^2=4$ or $p=3$, $|z|^2=8$.
+
+Translate a nearest point to zero. Reflections in roots $r\in T$ of squared length two preserve $T$, since the formula is $v\mapsto v-\ip{v}{r}r$. The symmetry group is finite by the possible images of a basis. In the reflection orbit of $x$, maximize the inner product with $(0,1,2,3,4,5,6,22)$. This test vector pairs positively with
+\[
+ e_1+e_2,\quad e_{i+1}-e_i\ (1\le i\le6),\quad
+ (1,-1,-1,-1,-1,-1,-1,1)/2.
+\]
+Thus $x$ pairs nonnegatively with each of these roots. Put $s=x_7$, $t=x_8$. Comparing zero also with $e_7+e_8$ gives
+\[
+ |x_1|\le x_2\le\cdots\le x_7,\qquad
+ t\ge\textstyle\sum_{i=2}^7 x_i-x_1\ge s,\qquad t+s\le1.
+\]
+It follows that
+\[
+ |x|^2\le t^2+x_1^2+s(t+x_1)
+            \le t^2+st+2s^2\le(t+s)^2\le1.
+\]
+Equality requires $s=0,t=1$. Indeed $s>0$ would force $x_1=s=t$, contradicting $t\ge5s$. Any nearest vector $v$ has $|v|\le2|x|$. If $|v|\ge2$, equality in the triangle inequality gives $x=e_8$, $v=2e_8$.
+
+\newsect{4}{Two kinds of character}
+If every nearest vector has integral coordinates then all are in $D_8$, the kernel for $p=2$, $z=2e_8$. This character is nonzero by pairing with $h$.
+
+Otherwise a half-integral nearest vector $v$ must be a root by Section 3 and evenness. Its entries are $\pm1/2$ with evenly many minus signs. Each pair of coordinates of $x$ has nonnegative sum. Grouping the minus signs in pairs gives
+\[
+ 1=\ip{x}{v}\le\tfrac12\textstyle\sum_i x_i\le t+x_1\le t+s\le1 .
+\]
+Hence $x_1=\cdots=x_7=s$ and $t=5s$. So
+\[
+ x=z/3,\qquad z=(1,1,1,1,1,1,1,5)/2\in T .
+\]
+Here $|z|^2=8$ and $\ip{z}{e_1+e_2}=1$. Every nearest $v$ satisfies
+$\ip{x}{v}=|v|^2/2\in\Z$, giving the ternary kernel. Undoing the symmetry and translation proves the claim.
+
+\itemhead{Near ties.} There is a neighbourhood of the original inner product and a common $\delta>0$ for which all the competitor sets of Section 2 still lie in cosets from this list. Otherwise take counterexamples with inner products converging to the original and tolerances tending to zero. Translate the points into a fixed compact fundamental parallelepiped. Uniform equivalence of norms and comparison with zero bound all competitors in one finite set. Pass to a subsequence with convergent points and constant competitor set. At the limit all those competitors are nearest, a contradiction.
+
+Choose a new inner product in this neighbourhood whose Gram entries on and above the diagonal in a lattice basis are linearly independent over $\Q$. The excluded countable union of proper hyperplanes has measure zero. Comparing coefficients of squared lengths forces each basis vector to go to itself up to sign under any symmetry. Nonzero cross terms force all signs equal. This gives the base $E,T$ of Section 2. The characters continue to use the original pairing.
+
+\newsect{5}{The interpolation problem}
+For $p=2,3$ the original pairing identifies $T/pT$ with its dual since the Gram determinant is one. On that dual put
+\[
+ Q_2(\ell)=|z|^2/2\bmod 2,\qquad Q_3(\ell)=|z|^2\bmod 3
+\]
+in the respective cases, with $\ell$ represented by $z$. These are well defined by evenness and integrality. We only need nonzero rows with $Q_2=0$ or $Q_3=-1$, respectively.
+
+Use separate bases of the two duals. Let $n_p(v)$ be the column of evaluations of the basis characters on $v$, so $\ell$ acts by $\ell n_p(v)$. Let $e_i$ be the coordinate columns and $e^i$ the rows. Write $P=e_1e^1$.
+
+\itemhead{Our task for each prime.} Find pairs of nonzero columns and rows $(B_i,A_i)$ over $\field_p$ with $A_iB_i=0$ such that
+\[
+ L_p(c)=\textstyle\sum_i c_iB_iA_i
+\]
+can equal $P-w\ell$ for a suitable column $w$ and coefficients $c$, for every required $\ell$. Then $L_p(c)$ agrees with $P$ on the kernel of $\ell$. Yet no such sum can equal $P$ on the whole space, by the trace.
+
+\itemhead{A first list.} Write $E_{ij}=e_i e^j$. Take the 42 outer products
+\[
+ E_{ij}\ (i<j),\qquad E_{j1},\ (e_1+e_j)(e^1-e^j)\ (2\le j\le8).
+\]
+All are traceless. The last two families together with the $E_{1j}$ give every $P-E_{jj}$. If the first nonzero entry of $\ell$ is at $j$, take $w=e_j/\ell_j$. The needed matrix is exactly
+\[
+ P-E_{jj}-\sum_{k>j}(\ell_k/\ell_j)E_{jk}.
+\]
+This already works with every nonzero row. In the next section we shorten the lists by choosing coordinates where some entries after the first are forced to vanish.
+
+\newsect{6}{Choosing the two bases}
+\itemhead{Modulo three.} Reduction of the original dyadic coordinates identifies $T/3T$ with $\field_3^8$. Indeed $2e_i\in T$ gives surjectivity. Thus $Q_3$ is a sum of eight squares. On each of two disjoint pairs substitute $x+y,x-y$, turning two positive squares into two negative squares. Factor three differences of squares into products of independent coordinates. In row order
+\[
+ \ell=(s_1,s_2,s_3,b,r_1,r_2,r_3,a)
+ \quad\text{this gives}\quad Q_3=s\cdot r+a^2-b^2 .
+\]
+If $s=0$ and $Q_3=-1$, then $b\ne0$ and $a=0$.
+
+\itemhead{Modulo two.} The polar form of $Q_2$ is the original nondegenerate pairing modulo two. A four-dimensional totally singular subspace is given by $2e_8$ and three vectors constructed as follows. Index the first seven positions by the nonzero triples in $\field_2^3$. Each vector records one bit in those positions with last entry zero. Each has weight four and any two overlap twice. Each nonzero binary sum of the bit patterns has weight four modulo two, whereas elements of $2T$ have all entries of the same parity. Also $2e_8\notin 2T$. This proves independence and total singularity.
+
+A nonsingular binary quadratic space of dimension $2k$ with a totally singular $k$-space splits into $k$ hyperbolic planes. Choose a nonzero $u$ in that subspace and a vector $v$ pairing to one with it. Adding $u$ if necessary makes $v$ singular. The orthogonal complement of the plane contains the $(k-1)$-space in the original singular subspace pairing to zero with $v$. Now use induction.
+
+For $q(x,y)=x^2+xy+y^2$, the form $q\oplus q$ is nonsingular with a totally singular diagonal plane, so it can replace two hyperbolic planes. Thus in row order
+\[
+ \ell=(s_1,s_2,b_1,b_2,r_1,r_2,a_1,a_2)
+ \quad\text{we get}\quad Q_2=s\cdot r+q(a)+q(b).
+\]
+When $s=b=0$ and $Q_2=0$, we have $a=0$ since $q$ is one on each nonzero pair.
+
+
+\newsect{7}{The small fibre}
+Keep the indicated $E_{jk}$ from the upper triangle and both correction terms $E_{j1},(e_1+e_j)(e^1-e^j)$ for every possible first position $j>1$.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{lll}
+\color{pool}\textbf{Prime}&\color{pool}\textbf{First position $j$}
+ &\color{pool}\textbf{Later positions $k$}\\ \hline
+$3$ & $1,2,3$ & $j<k\le8$\\
+$3$ & $4$ & $5,6,7$\\
+$2$ & $1,2,3,4$ & $j<k\le8$\\
+$2$ & $5,6$ & $j<k\le6$
+\end{tabular}
+\end{center}
+All the $E_{1j}$ needed for the corrections remain. Section 6 gives precisely the vanishing needed for Section 5. The lengths are
+\[
+ m_3=7+6+5+3+6=27,\qquad
+ m_2=7+6+5+4+1+10=33.
+\]
+Use a prime subscript on the pairs $B_{p,i},A_{p,i}$. Take
+\[
+ \omega=\exp(2\pi i/3),\quad \OO=\Z[\omega],\quad \rho=1-\omega .
+\]
+Reduction modulo $\rho$ sets $\omega=1$ and gives $\field_3$. In
+$W=\mathbb C^{m_3}\oplus\R^{m_2}\oplus\R$ let $D$ consist of triples
+$(x,y,t)\in\OO^{m_3}\oplus\Z^{m_2}\oplus\Z$ satisfying
+\[
+ \sum_i B_{3,i}x_i+e_1t=0\bmod\rho,\qquad
+ \sum_i B_{2,i}y_i+e_1t=0\bmod 2.
+\]
+This full lattice has finite index in the indicated product lattice. Give each complex plane and each real axis its own positive weight on the ordinary squared norm, with all weights linearly independent over $\Q$. Take the orthogonal sum.
+
+Every orthogonal symmetry of $D$ preserves every summand. All unweighted squared lengths of the components are rational, so equality of weighted lengths implies equality component by component. Vectors supported in each summand span that summand by finite index.
+
+\newsect{8}{The two twists}
+The intersection of $D$ with each complex plane is $\rho\OO$ since the respective column is nonzero. The six shortest vectors are $\rho$ times the six units $\pm\omega^j$, by the norm $a^2-ab+b^2$. They form a regular hexagon. Thus on each plane a symmetry acts by a unit, possibly with conjugation, using $\bar\rho=-\omega^2\rho$. On each real axis it acts by a sign.
+
+Choose integer homomorphisms $\alpha_{p,i}:T\to\Z$ lifting the characters $A_{p,i}n_p$ and one integer homomorphism $\tau$ simultaneously lifting $e^1n_2$ and $e^1n_3$. This is possible on a lattice basis by the Chinese remainder theorem, even for our two different bases of characters.
+
+With $f$ the complex coordinate vector for the entry $E_{12}$ in the ternary list, put
+\begin{align*}
+ X_i(v)&=\alpha_{3,i}(v)/\rho,& Y_i(v)&=\alpha_{2,i}(v)/2,\\
+ U(v)&=(X,Y,\tau(v)/2),& U'(v)&=(X-f\tau(v),Y,\tau(v)/2).
+\end{align*}
+Reduce these additive lifts modulo $D$ to obtain $u,u'$.
+
+\itemhead{Local match on a ternary kernel.} Choose $c$ with $L_3(c)=P-w\ell$ as in Section 5. Multiply complex coordinate $i$ by $\omega^{c_i}$, leaving the real axes fixed. This gives an orthogonal symmetry of $D$ because these multipliers are one modulo $\rho$.
+
+The difference between the transformed $U$ and $U'$ is integral in the respective rings. Indeed
+\[
+ (\omega^j-1)/\rho\equiv-j\bmod\rho .
+\]
+The $f\tau(v)$ contribution to the first congruence is $e_1\tau(v)$ because the column for $E_{12}$ is $e_1$. Thus the left side of this congruence on the difference is
+\[
+ (P-L_3(c))n_3(v)=w\ell n_3(v).
+\]
+The second congruence holds automatically. This gives the required match on the kernel.
+
+\newsect{9}{Why a global match fails}
+\itemhead{Local match on a binary kernel.} Choose $g$ with $L_2(g)=P-w\ell$. Negate the last coordinate $t$, act on each complex plane by $z\mapsto-\omega^{-1}\bar z$, and give $y_i$ the sign $(-1)^{g_i}$. This orthogonal map preserves $D$. The ternary congruence is negated, and the binary congruence is unchanged.
+
+The plane actions fix all $X_i$ exactly. The difference between the transformed $U$ and $U'$ has complex component $f\tau(v)$ and last coordinate $-\tau(v)$, cancelling in the first congruence. The other congruence has left side
+\[
+ -(L_2(g)+P)n_2(v)=w\ell n_2(v)
+\]
+in characteristic two. This gives the match on the binary kernel.
+
+\itemhead{No global match.} Consider the sign on the last real axis of any putative matching symmetry. A negative sign would force $L_2(g)+P=0$ since $n_2$ is onto. The left side has trace one.
+
+With a positive sign, the action on each $X_i$ is multiplication by some $\pm\omega^{c_i}$, including when conjugation occurs. Integrality of the complex difference for every $v$ forces the plus sign in this expression. Indeed $\alpha_{3,i}$ is nonzero modulo three, $f\tau(v)$ is integral, and $-\omega^{c_i}-1$ is nonzero modulo $\rho$. The first congruence would now require $P-L_3(c)=0$, again of trace one.
+
+Section 2 therefore applies in dimension
+\[
+ \color{pool}\boldsymbol{8+2\cdot27+33+1=96}.
+\]
+Taking products with a common flat torus adds independent squared distances. Choose its basis shorter than either original lattice minimum. Any orthogonal equivalence then preserves the span of the added directions by length, so it would identify the original lattices on the orthogonal complement. This proves the assertion for every larger dimension.
+
+\newsect{10}{What remains}
+\itemhead{The range between the arguments.} These proofs leave dimensions three through 95 undecided. In particular the construction gives an upper bound on the first dimension where the law can fail to determine the metric. The two-prime device and the shortened lists save dimensions, but there is no reason here to expect optimality.
+
+In dimension three the first two recovered lengths still determine a rank-two basis in its plane by the same argument as in Section 1. The covolume in that plane remains to be found. If one knew its value, the comparison with the intermediate quotient would also give the first length outside the plane.
+
+\itemhead{A check on a two-dimensional example.} Example 3.18 on page 21 of \paper{1810.09646v5}{M\'emoli and Needham, arXiv:1810.09646v5}, treats the lattices with generators
+\[
+ u=(1,0),\quad v=(1/3,1)
+ \qquad\text{and}\qquad
+ u=(1,0),\quad v'=(2/3,1).
+\]
+In this version the pair cannot serve as a counterexample. Reflection in the vertical axis sends $u$ to $-u$ and $v$ to $v'-u$. Those generate exactly the second lattice. This observation concerns that version alone.
+
+\itemhead{Development.} This argument grew out of a question about reconstruction from random distances. The first high-dimensional construction used a separate coordinate block for each of many local identifications. A parity constraint then sufficed to prevent a global match. The trace interpolation and the shared real axis in Sections 5--9 give a smaller example. The nearest-point calculation in Sections 3--4 is common to the constructions.
+
+The proof is offered for mathematical checking. No conclusion about priority or the general state of the literature is intended.
+\disclosure
+\end{document}

@@ -1,0 +1,255 @@
+\def\notetitle{How close must vertices of an inscribed polyhedron be?}
+\def\shorttitle{Inscribed polyhedra}
+\def\subject{An exponential obstruction to separation in simplicial three-polytopes}
+\input{form.tex}
+\newcommand{\captionnote}[1]{{\small\color{mute}#1\par}}
+\newcommand{\fig}[1]{\par\begin{center}\includegraphics[width=.985\linewidth]{pol-#1.pdf}\end{center}}
+\newcommand{\duo}[1]{\textsf{\textbf{#1}}}
+\pdfbookmark[0]{How close must vertices be?}{intro}
+{\fontsize{25}{28}\selectfont\bfseries How close must vertices be?}\par
+{\large\color{pool}An obstruction for inscribed simplicial polyhedra}\par
+
+Take a combinatorial type of convex polyhedron with triangular faces. Suppose it can be inscribed in the unit sphere. How far apart can we put its vertices while keeping the same faces? In particular, is some inverse power of the number of vertices always achievable as a lower bound on all the distances?
+
+\itemhead{Proposed result}
+There is an absolute $c>0$ such that for every sufficiently large $n$ there is a type on $n$ vertices for which \emph{every} inscribed realization has two vertices at Euclidean distance at most $\exp(-cn)$.
+
+\fig{map}
+\captionnote{One block in stereographic projection. Each panel enlarges its outer boundary to the same width. The orange triangle above is the outer boundary below. Diameters are rounded in the original coordinates. The last triangle has diameter about 321.}
+
+The challenge is to force shrinkage even if the drawing is changed. In a long chain of blocks with little shrinkage we will find a triangle with a distinguished corner. The two pieces sharing it will disagree about which corner that is.
+
+\linespread{1.15}\selectfont
+\newsect{1}{A block with two ends}
+
+Start with a triangulated annulus. Here the three digits of a name such as $965$ denote the vertices of one triangle in any order. The end cycles are $012$ and $789$. The middle cycle is the quadrilateral $3456$. The faces are
+\[
+\begin{array}{rrrrrrr}
+965&954&943&938&\duo{836}&867&\duo{769}\\
+321&\duo{316}&\duo{615}&514&\duo{410}&403&\duo{302}.
+\end{array}
+\]
+Mark the six faces in bold. In each mark insert a fresh vertex of degree three and join it to the corners.
+
+\fig{strip}
+\captionnote{One half of the block cut open along $0,3,8$. Identify the dashed sides. The six green dots are new vertices, one for each mark.}
+
+Glue two copies along their $789$ ends. The columns of this table tell how to translate a local name into an actual label.
+\[
+\begin{array}{l|rrrrrrrrrr}
+\text{Local} &0&1&2&3&4&5&6&7&8&9\\ \hline
+\text{First half}&0&1&2&3&4&5&6&7&8&9\\
+\text{Second half}&14&15&16&10&11&12&13&8&9&7
+\end{array}
+\]
+Thus local vertex $8$ in the two halves names different corners of their common triangle. Cap the free ends by coning to vertices $17$ and $18$ respectively. Label the added vertices in the marks $19$ through $30$, reading the faces above in row order, first half first.
+
+\newsect{2}{Checking the drawing with integers}
+
+Project stereographically from vertex $17$. Give the remaining vertices the following planar coordinates.
+\begin{center}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}rrr@{\quad\quad\quad}rrr@{}}
+\textsf{Label} & $x$ & $y$ & \textsf{Label} & $x$ & $y$ \\[2pt]\hline
+{\color{pool}\textbf{0}} & $-6453$ & $-6187$ & {\color{pool}\textbf{15}} & $1931$ & $-1745$ \\
+{\color{pool}\textbf{1}} & $1743$ & $-4550$ & {\color{pool}\textbf{16}} & $1735$ & $-1999$ \\
+{\color{pool}\textbf{2}} & $6453$ & $6187$ & {\color{pool}\textbf{18}} & $1742$ & $-1996$ \\
+{\color{pool}\textbf{3}} & $4078$ & $879$ & {\color{pool}\textbf{19}} & $3806$ & $486$ \\
+{\color{pool}\textbf{4}} & $-6184$ & $-6129$ & {\color{pool}\textbf{20}} & $2210$ & $-2604$ \\
+{\color{pool}\textbf{5}} & $1391$ & $-4612$ & {\color{pool}\textbf{21}} & $1757$ & $-4516$ \\
+{\color{pool}\textbf{6}} & $1763$ & $-4485$ & {\color{pool}\textbf{22}} & $1436$ & $-4604$ \\
+{\color{pool}\textbf{7}} & $2227$ & $-2555$ & {\color{pool}\textbf{23}} & $-6371$ & $-6170$ \\
+{\color{pool}\textbf{8}} & $3754$ & $414$ & {\color{pool}\textbf{24}} & $6452$ & $6185$ \\
+{\color{pool}\textbf{9}} & $1505$ & $-2114$ & {\color{pool}\textbf{25}} & $1524$ & $-2097$ \\
+{\color{pool}\textbf{10}} & $1662$ & $-2020$ & {\color{pool}\textbf{26}} & $3698$ & $336$ \\
+{\color{pool}\textbf{11}} & $1801$ & $-1996$ & {\color{pool}\textbf{27}} & $1935$ & $-1717$ \\
+{\color{pool}\textbf{12}} & $1958$ & $-1814$ & {\color{pool}\textbf{28}} & $1956$ & $-1802$ \\
+{\color{pool}\textbf{13}} & $1946$ & $-1695$ & {\color{pool}\textbf{29}} & $1788$ & $-1996$ \\
+{\color{pool}\textbf{14}} & $1770$ & $-1997$ & {\color{pool}\textbf{30}} & $1728$ & $-2002$ \\
+\end{tabular}
+\end{center}
+
+Write $[u,v]$ for the planar determinant. On the directed sides of $012$ every other point lies strictly to the left. For each listed face $abc$ after the insertions and capping, omitting faces at infinity, take each other point $p$. Set $u=a-p$, $v=b-p$, $w=c-p$. The empty circumdisk test is
+\[
+ [b-a,c-a]\bigl(|u|^2[v,w]+|v|^2[w,u]+|w|^2[u,v]\bigr)<0.
+\]
+Indeed for circumcentre $q$ and radius $R$ the second factor equals
+\[
+              [b-a,c-a]\,(R^2-|p-q|^2).
+\]
+To see this, substitute $|u|^2=2\langle u,q-p\rangle+R^2-|q-p|^2$ and its cyclic variants. The linear terms cancel by $[v,w]u+[w,u]v+[u,v]w=0$.
+ The table passes all $55\cdot27=1485$ tests. All are strict. The companion program checks these products and the three supporting lines by integer arithmetic.
+
+\newsect{3}{A chain of any length}
+
+\itemhead{From the plane to the sphere}
+The empty circumdisks lift to empty spherical caps with exactly three vertices on each boundary. The three empty half-planes outside the hull lift to caps whose boundaries contain the pole and the two endpoints of the side. So we have $55+3$ distinct triangular facets of the convex hull. All $31$ points are extreme by strict convexity of the sphere. This is the maximum of $2\cdot31-4$ facets by Euler's formula, so the list is complete.
+
+Conversely, in \emph{every} inscribed realization, projection from the same labelled pole gives this planar Delaunay triangulation. A face avoiding the pole cuts off an empty cap whose closure misses the pole. Its projection gives the required empty disk. A face through the pole gives a supporting line in the same way.
+
+\itemhead{Insertion}
+In the displayed planar drawing replace $18$ by a sufficiently small copy of the entire planar drawing, centred at the old $18$ and lying in the interior of its star. We may take the copy's own $18$ as centre. Each old face avoiding the removed point survives by strict emptiness. So does every face of the copy, since its finitely many circumdisks all shrink to the old point.
+
+The three old neighbours of $18$ still span a cycle, as each side borders a surviving face in the second half. The outer triangle of the copy is present too. Perturb the points slightly within the strict inequalities to avoid any other collinearities or cocircularities. The Delaunay triangulation fills in the gap between these cycles. Its choice of diagonals will be immaterial.
+
+\itemhead{Counting}
+Repeat, always replacing the innermost $18$. After lifting to the sphere, $m$ blocks give
+\[
+                  n=31+29(m-1)=29m+2
+\]
+vertices. Each block contributes three nested, vertex-disjoint triangular cycles. In that block's labelling these are $012$, $789$ and $(14,15,16)$ in order from outside to inside. They remain nested in every projected realization, since the face incidences specify which vertices each cycle separates from infinity.
+
+\newsect{4}{Two bounds on edge weights}
+
+For an edge $e$ of length $\ell_e$ let $\alpha,\beta$ be the two opposite angles, counting a missing angle on the hull as zero. Put
+\[
+                 w_e=1-(\alpha+\beta)/\pi.
+\]
+The empty disks give $0\le w_e\le1$. At every interior vertex the weights sum to two, since the opposite angles sum to the total of the angles in the incident triangles less $2\pi$.
+
+\itemhead{Cuts}
+The edges leaving any nonempty set of $k$ interior vertices have total weight at least two. To see this, delete all the other vertices. Internal edges of the set remain Delaunay. To witness this, move a facial circumcentre slightly along the perpendicular bisector of the edge away from the third point. This gives an empty circle through exactly the two endpoints, even after deletion. The weights can only increase. Indeed on each side of a chord the opposite angle is the largest angle subtended there at a vertex, by the empty disk property. Deletion can only decrease this maximum.
+
+The sum of all new weights is the number of edges less the number of bounded faces, hence $k-1$. This holds for one or two points too, taking a lone edge of weight one. For degeneracies use perturbations preserving the strict faces in the full drawing and pass to the limit. The old cut weight is at least $2k-2(k-1)$.
+
+\itemhead{Area}
+For a face $T$ put $F(T)=\sum_i a_i^2(\pi/2-A_i)$ with angles opposite the corresponding sides. For sides $a\ge b\ge c$,
+\[
+ F(T)=\pi bc\cos A+B(a^2-b^2)+C(a^2-c^2)\le C_0\,\mathrm{area}(T).
+\]
+The identity uses the cosine rule. For the estimate put $H=\mathrm{area}(T)$. The first term is $2\pi H\cot A\le 2\pi H/\sqrt{3}$. The second is at most
+\[
+              2acB\le\pi ac\sin B=2\pi H,
+\]
+using $a-b\le c$ and $B\le\pi/2$. The third has the same bound.
+
+Now sum $F$ over the faces inside a triangular cycle of diameter $D$. Each internal edge contributes $\pi\ell_e^2w_e$. Each of the three boundary terms has magnitude at most $\pi D^2/2$. The faces have total area at most $D^2/2$. Hence for an absolute constant $C$,
+\[
+                    \sum_{e\ \mathrm{internal}}\ell_e^2 w_e\le C D^2.
+\]
+
+This imposes a restriction even on drawings with many very thin faces. For example, the number of disjoint annuli inside this cycle that each carry weight at least $u>0$ on edges of length at least $v>0$ is at most $CD^2/(uv^2)$.
+
+\newsect{5}{If a long chain fails to shrink}
+
+We claim that there is a fixed $L$ such that the last triangle in any run of $L$ blocks has diameter at most half that of the first. Otherwise choose arbitrarily long violating runs. Normalize the first triangle to have diameter one and a vertex at the origin.
+
+The resulting closed triangles are nested and have diameter at least $1/2$. Their support functions $u\mapsto\max_x\langle u,x\rangle$ have bounded nonincreasing integrals on the unit circle. Proper inclusion gives a strict drop by separation of a missing point and continuity in $u$.
+
+\itemhead{A window of three blocks}
+Discard the outermost and innermost blocks. Take disjoint windows of three consecutive blocks, including the intervening connectors. For each window measure two quantities.
+\begin{itemize}
+\item The drop in the support integral between its first and last triangles.
+\item The sum of $\ell_e^2 w_e$ on all its edges, including those on both ends of the window. These edges are internal to the original triangle.
+\end{itemize}
+The sum of each quantity over all windows stays bounded. By averaging, choose a window in each run on which both tend to zero. Pass to a fixed combinatorial type, among finitely many, and take limits of the positions and weights.
+
+The nine triangles have a common limiting hull $K$ of diameter at least $1/2$. Edges with distinct limiting endpoints have zero limiting weight.
+
+\itemhead{A corner to follow}
+On the innermost cycle of the middle block choose an extreme point of $K$ that occurs exactly once. If $K$ is a triangle, every extreme point occurs exactly once on every cycle. If $K$ is a segment, both ends occur and at least one is unique on this cycle.
+
+Can we follow the chosen corner back to the two preceding cycles? In the segment case the answer requires a little care. The diameter bound alone cannot exclude two earlier vertices tending to our chosen end.
+
+\newsect{6}{Magnifying a thin triangle}
+
+Suppose $K$ is a segment. Write the innermost triangle of the middle block as $XX'Y$ with $Y$ tending to our chosen end. The distances $|YX|,|YX'|$ stay bounded below, and $\gamma=\angle XYX'\to0$. The next block's outer triangle gives an interior vertex $Z$ tending to the same end.
+\fig{thin}
+
+We have $\angle XYZ\le\gamma$ and $\angle YXZ=o(\gamma)$, by the sine rule since the latter angle tends to zero and $|YZ|/|XZ|\to0$. Hence $\angle XZY\ge\pi-2\gamma$ eventually. Any vertex $V$ across the line $XY$ from $Z$ sees the edge under an angle at most $2\gamma$, by an empty circle through $X,Y$. Thus for \emph{every} earlier vertex $V$ the signed distance to $YX$, positive toward $X'$, satisfies
+\[
+ d(V)\ \ge\ -2\gamma\, |XV|\,|YV|/|XY|
+ \ \ge\ -C\gamma |YV|.
+\]
+The same bound holds for the signed distance $d'$ to $YX'$ positive toward $X$. The two inward unit normals sum to a vector of length $2\sin(\gamma/2)$. Thus $|d(V)+d'(V)|\le\gamma |YV|$, giving $|d(V)|\le (C+1)\gamma |YV|$.
+
+\itemhead{Stretch perpendicular to $YX$ by $1/\gamma$}
+Take $Y$ as origin. After stretching, earlier vertices stay bounded and any tending to the chosen end now tend to the origin. If two vertices of an earlier cycle did so, its stretched area would tend to zero. Yet it contains the stretched triangle $XX'Y$, of area
+\[
+                 |YX|\,|YX'|\,\frac{\sin\gamma}{2\gamma},
+\]
+bounded away from zero. The chosen point therefore occurs exactly once on each cycle. Colour this point red and every other limiting position blue.
+
+\newsect{7}{The red vertex gets one unit per side}
+
+Use limiting weights on the selected block. Every edge incident to a vertex of this block lies inside our window. Only like colours can have positive weight between them. Remove the inserted degree-three vertices in the window, putting one unit of weight on the three edges of each mark according to the diagram.
+
+\fig{transfer}
+
+The sum $a+b+c=2$ ensures the increments are nonnegative and sum to one. Every surviving degree is unchanged, since $(1-b)+(1-c)=a$. A removed vertex has at least two neighbours of its colour. If a third differs, the other two incident weights must be one, so the whole unit goes onto the edge joining these two neighbours.
+
+To lift a cut, put each removed vertex with the majority of its neighbours. Its contribution to the old cut equals the increase on the new cut. Hence every nonempty set of interior vertices still has cut weight at least two. Applying this to pairs shows that every edge between interior vertices still has weight at most one.
+
+\itemhead{Balancing the two sides}
+Write $p_i$ for the unique red vertex of cycle $i$. Its cycle edges have weight zero. Let $t_i$ be its total weight to the inside. For $i<j$, take all red vertices between the cycles, including $p_i$ and excluding $p_j$. Their cut has weight
+\[
+                    (2-t_i)+(2-t_j)\ge 2.
+\]
+All other exits have weight zero. An edge from $p_i$ to $p_j$, if present, counts once. Including $p_j$ instead gives $t_i+t_j\ge2$. These are nonempty sets of interior vertices. Thus $t_i+t_j=2$ for each pair. Taking three cycles gives $t_i=1$ throughout.
+
+\newsect{8}{Forcing a particular corner by hand}
+
+Consider either half in local labels. Its red terminal on each end has degree one in the half. The other terminals have degree at most two and vertices $3,4,5,6$ have degree two. We claim that $8$ must be red.
+
+\begin{center}\includegraphics[width=.74\linewidth]{pol-subset.pdf}\end{center}
+Suppose $8$ is blue. Then $7$ and $9$ have opposite colours. Add the degrees at $S=\{1,3,6\}$, in orange. Put $\delta=1$ if $1$ is blue and $0$ otherwise. The sum is at most $5+\delta$. Lower bounds on the contributions from the marks, counting twice on an edge within $S$, are
+\[
+\begin{array}{c|rrrrrr}
+\text{Mark}&769&836&316&615&302&410\\ \hline
+\text{Contribution}&1&1&2&1&\delta&0 .
+\end{array}
+\]
+Indeed $769$ must use $6$, and if $1$ is blue, $0$ and $2$ have opposite colours so $302$ must use $3$. The other bounds follow by inspection.
+
+The sum is exactly $5+\delta$. Thus \emph{all} weight at $S$ comes from these contributions and every bound is attained. In particular $836$ uses only $38,68$, $615$ uses only $15,65$, and $410$ puts its unit on $40$.
+
+\itemhead{If $6$ is red}
+Then $836$ forces $38$, making $3$ blue. If $1$ is blue, $316$ forces $13$, so $302$ gives $3$ a third unit. If $1$ is red, $316$ forces $16$, saturating $1$ and, with $769$, also $6$. This leaves no room for $615$.
+
+\itemhead{If $6$ is blue}
+Then $7$ cannot be red, as all its neighbours would be blue. Thus $9$ is red and $769$ uses $67$. Now examine the triangle on $4,5,9$. Each vertex has one unit left to place there. Indeed $40$ is saturated, $15$ and $65$ together give one unit to $5$, and $39,69,34,14$ have weight zero by equality at $S$. Neither $97$ nor $98$ joins like colours.
+
+Consequently $45,49,59$ each have weight $1/2$. Both $4$ and $5$ are red. Now $40$ forces $0$ red, and $615$ forces $1$ red since $6$ is blue. This contradicts uniqueness on $012$.
+
+\newsect{9}{Returning to the unit sphere}
+
+\itemhead{The incompatible demands}
+Apply the preceding conclusion to both halves of the selected block, using local labels in each.
+\fig{mismatch}
+
+Each half demands its local $8$ as the unique red vertex. The labels in the diagram are the actual labels on the common triangle. The two demands disagree. This contradiction proves the existence of a uniform length $L$ that forces contraction by a factor of at least two.
+
+\itemhead{Distance}
+Take any inscribed realization with minimum chord distance $s$. Project from the original pole $17$. For points of the sphere projecting to $u,v$, their chord distance is
+\[
+            \frac{2|u-v|}{\sqrt{1+|u|^2}\sqrt{1+|v|^2}},
+\]
+and the distance to the pole from the first point is $2/\sqrt{1+|u|^2}$. Thus the planar points have norm at most $2/s$ and separation at least $s/2$. Comparing the last diameter to the first gives
+\[
+                 s/2\le (4/s)\,2^{-\lfloor m/L\rfloor}.
+\]
+Since $n=29m+2$, we obtain $s\le\exp(-cn)$ for all sufficiently large $m$ and some $c>0$.
+
+One can also prescribe every sufficiently large $n$. Use $m=\lfloor(n-2)/29\rfloor$ blocks and add the remaining points very close to the last $18$, in general position. All faces outside its star persist, and the proof only uses the nested cycles and the annuli between them.
+
+\newsect{10}{Finding a block}
+
+The first attack produced the area estimate and a thin triangle argument. An independent check led to the transverse stretch on page 7. A second attack suggested marking faces of an annulus by adding degree-three vertices. The remaining challenge was to make an obstruction to slow contraction compatible with strict inscribability.
+
+\itemhead{Choosing the marks}
+Exterior angle weights figure in the characterization of inscribability in \paper{math/9210218}{Hodgson, Rivin and Smith, Theorem 1}. They suggest searching two ways. Test for positive admissible weights on a complete block. Also test whether a half can work with the extra restrictions from a red corner on each terminal cycle.
+
+Many strips are easily discarded. If disjoint paths between the two ends span a strip and each mark can be assigned a distinct edge on these paths, a single red path may work. Put weight one on path edges and zero elsewhere. The path degrees and mark demands are then compatible. After this filter a linear relaxation suggested the half on page 2, initially with an additional mark at $954$. The direct counting argument on page 9 allowed us to remove that mark. Glue two such halves with a shift. Allow a free connecting strip before repeating the construction.
+
+\itemhead{Finding the coordinates}
+Use approximate weights to prescribe the sum $\phi=\pi(1-w)$ of the opposite angles at an edge. For circumradii $R,S$ of adjacent triangles, the angle in the first triangle should be
+\[
+                          \arg(R+S e^{i\phi}),
+\]
+by the sine rule. Solve numerically in log radii for angle sums $\pi$ in the triangles, recover lengths and develop a drawing. Small adjustments to improve the margins of the angle inequalities then make it easier to round to small integers.
+
+\itemhead{Checking}
+Only the coordinates require a large number of arithmetic operations in this version. The companion \texttt{337-replay.py} tests them directly and provides a second check of the corner argument by enumerating the $3\cdot3\cdot16$ colour choices. It uses only the Python standard library.
+
+\disclosure
+\end{document}
