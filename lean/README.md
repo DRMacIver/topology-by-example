@@ -5645,6 +5645,12 @@ specialisations. `Theorems/QuotientSequentialTorsion` uses compact
 Hausdorff tests on coherent R₀ spaces and unique limits in their
 Kolmogorov quotients.
 
+The `Theorems/AlphaSemi*` modules treat finite sets of limits of
+symmetric balls, symmetrization of weak bases along closed discrete
+layers, and the development and countability criteria these yield.
+In particular, a symmetrizable space of pointwise countable type
+with the $k_1$-Hausdorff property is semimetrizable.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

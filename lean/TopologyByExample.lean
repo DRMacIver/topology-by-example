@@ -7320,6 +7320,12 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaSemiCompact
+public import TopologyByExample.Theorems.AlphaSemiCover
+public import TopologyByExample.Theorems.AlphaSemiDense
+public import TopologyByExample.Theorems.AlphaSemiDiagonal
+public import TopologyByExample.Theorems.AlphaSemiLayers
+public import TopologyByExample.Theorems.AlphaSemiReverse
 public import TopologyByExample.Theorems.EscapePointCriteria
 public import TopologyByExample.Theorems.QuotientSequentialTorsion
 public import TopologyByExample.Theorems.QuotientComponentTests
