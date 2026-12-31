@@ -201,7 +201,7 @@ The following ten spaces were already in the library.
 
 ## Theorems
 
-There are 111 implications, two transfer theorems and a result about a symmetric square. They are grouped by the module containing the principal declaration. Some articles use further results in the same development.
+There are 109 implications, two transfer theorems and a result about a symmetric square. They are grouped by the module containing the principal declaration. Some articles use further results in the same development.
 
 ### [Failure of the fixed point property on a symmetric square](../../lean/TopologyByExample/Theorems/SymmetricSquareFixedPoints.lean)
 
