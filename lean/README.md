@@ -6724,7 +6724,7 @@ sequences in its complement and study self-maps of connected spaces.
   and the long ray.
 - `Spaces/BridgedRealLines` joins copies of the real line by bridge points and gives three
   non-Hausdorff examples with charts in the line.
-- `Spaces/FrontierSpaces` treats large Cantor cubes, `[0, 1]^ω₁` and a large sum of
+- `Spaces/FrontierSpaces` treats `[0, 1]^ω₁` and a large sum of
   spheres. `FrontierSpaces2` treats left rays, a Fortissimo space with two limit points,
   cofinite extensions and a half-line with countably many origins. `FrontierSpaces3`
   treats branching lines and the plane with two origins, `FrontierSpaces4` a punctured
