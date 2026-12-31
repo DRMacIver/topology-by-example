@@ -5548,6 +5548,12 @@ points in terms of the next derivative. These give countability tests
 for spaces of finite rank, including a criterion using the k-Menger
 property and a separate one assuming 𝔟 is greater than ℵ₁.
 
+The closed-sequence tests in `Theorems/ClosedSequenceTests` and
+`Theorems/FanNetworkDiagonal` use countable fan tightness to control
+shrinking families of closures. They turn weak Hausdorffness or pseudoradiality
+with unique sequential limits into separation and diagonal properties under
+local network hypotheses.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

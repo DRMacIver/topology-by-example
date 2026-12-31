@@ -7320,6 +7320,8 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.ClosedSequenceTests
+public import TopologyByExample.Theorems.FanNetworkDiagonal
 public import TopologyByExample.Theorems.AlphaWeakRankBound
 public import TopologyByExample.Theorems.AlphaWeakRankCover
 public import TopologyByExample.Theorems.AlphaWeakRankLocal
