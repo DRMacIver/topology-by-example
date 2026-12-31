@@ -5452,6 +5452,10 @@ subspace of a countably compact group of countable tightness lies
 in a compact second-countable subgroup. Hence the group is ω-bounded,
 strictly Fréchet–Urysohn and α₁.
 
+The two compactifications in `Theorems/AlphaCrossedCompact` give a
+separable compact Hausdorff Fréchet α₄ space whose square and countable
+power are sequential but fail both the Fréchet property and α₄.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
