@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -10,6 +10,7 @@ public import TopologyByExample.Forcing.Model.Elements
 public import TopologyByExample.Forcing.PartitionLocalization.Decide
 public import TopologyByExample.Forcing.PartitionLocalization.Order
 public import TopologyByExample.Forcing.PartitionTight.Fusion
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 public import TopologyByExample.Forcing.Sequence.Subtrees
 import TopologyByExample.Forcing.Cardinals.CountablePowers
@@ -32,6 +33,8 @@ successors.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -208,36 +211,14 @@ theorem fats_mem (hMV : M ⊆ V) : fats D V ∈ V :=
 
 variable (D) in
 /-- The poset of fat trees. -/
-def fatPoset (hMV : M ⊆ V) : ForcingPoset V where
-  P := fats D V
-  le := ZFSet.pairSep (fun p q ↦ p ⊆ q) (fats D V) (fats D V)
-  one := D.full
-  P_mem := fats_mem hMV
-  le_mem := pairSep_mem (by zfdef) (fats_mem hMV) (fats_mem hMV)
-  one_mem := hMV D.full_mem
-  one_mem_P := (mem_fats hMV).mpr (isFat_full hMV)
-  le_subset := by
-    intro z hz
-    obtain ⟨_, h₁, _, h₂, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩
-  le_refl := fun p h ↦ ZFSet.mem_pairSep.mpr ⟨p, h, p, h, rfl, fun _ h ↦ h⟩
-  le_trans := fun p q r h k ↦ by
-    obtain ⟨_, hp, _, -, he, h₁⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    obtain ⟨_, -, _, hr, he, h₂⟩ := ZFSet.mem_pairSep.mp k
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ZFSet.mem_pairSep.mpr ⟨_, hp, _, hr, rfl, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun p h ↦ ZFSet.mem_pairSep.mpr ⟨p, h, _,
-    (mem_fats hMV).mpr (isFat_full hMV), rfl, ((mem_fats hMV).mp h).tree.sub⟩
+def fatPoset (hMV : M ⊆ V) : ForcingPoset V :=
+  .ofInclusion (fats_mem (D := D) hMV) ((mem_fats hMV).mpr (isFat_full hMV))
+    fun _ h ↦ ((mem_fats hMV).mp h).tree.sub
 
 /-- The order of the poset is inclusion. -/
 theorem fatPoset_le (hMV : M ⊆ V) :
-    (fatPoset D hMV).Le p q ↔ IsFat D V p ∧ IsFat D V q ∧ p ⊆ q := by
-  refine ZFSet.mem_pairSep.trans ⟨?_, fun ⟨hp, hq, h⟩ ↦
-    ⟨p, (mem_fats hMV).mpr hp, q, (mem_fats hMV).mpr hq, rfl, h⟩⟩
-  rintro ⟨_, hp, _, hq, he, h⟩
-  obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-  exact ⟨(mem_fats hMV).mp hp, (mem_fats hMV).mp hq, h⟩
+    (fatPoset D hMV).Le p q ↔ IsFat D V p ∧ IsFat D V q ∧ p ⊆ q :=
+  ForcingPoset.ofInclusion_le.trans (and_congr (mem_fats hMV) (and_congr (mem_fats hMV) Iff.rfl))
 
 /-- The conditions of the poset are the fat trees. -/
 theorem mem_fatPoset (hMV : M ⊆ V) : p ∈ (fatPoset D hMV).P ↔ IsFat D V p := mem_fats hMV

@@ -321,7 +321,6 @@ private theorem exists_setting (K : ClubData M.carrier) (hM : IsMeasured M U K.D
       hM.labels, hM.thins, hnar⟩, ?_⟩
   unfold CreatureQSet.Params.poset
   congr 1
-  rw [he]
 
 /-- **The posets for codes have the one-step property for all points and all sequences of
 lengths.** The parameter is a pair of a set in the ground model and a set `H(κ)`. -/

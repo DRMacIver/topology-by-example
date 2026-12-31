@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.AddOmegaTwo.Poset
 public import TopologyByExample.Forcing.Cardinals.SmallSets
 public import TopologyByExample.Forcing.Model.FunctionValues
+public import TopologyByExample.Forcing.Poset.Inclusion
 public import TopologyByExample.Forcing.PowerCollapse.Sequences
 import TopologyByExample.Forcing.Definability.Choice
 import TopologyByExample.Forcing.SouslinExtension.Basic
@@ -24,6 +25,8 @@ elements of a ground-model set. The union of the generic filter maps a subset of
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -61,29 +64,12 @@ theorem empty_mem_collapseConds (hA : A ∈ M) : ∅ ∈ collapseConds M A :=
 /-- The poset of partial functions of size at most `ℵ₁` from `ω₂` to `A`, ordered by reverse
 inclusion. -/
 @[expose] noncomputable def collapseAleph2Poset (M : Set ZFSet.{u}) [TransitiveModel M]
-    (A : ZFSet.{u}) (hA : A ∈ M) : ForcingPoset M where
-  P := collapseConds M A
-  le := ZFSet.pairSep (fun a b ↦ b ⊆ a) (collapseConds M A) (collapseConds M A)
-  one := ∅
-  P_mem := collapseConds_mem hA
-  le_mem := pairSep_mem ((PureDelta0.subset 1 0).toDefinablePred.of_iff fun _ _ ↦ Iff.rfl)
-    (collapseConds_mem hA) (collapseConds_mem hA)
-  one_mem := empty_mem M
-  one_mem_P := empty_mem_collapseConds hA
-  le_subset := fun _ hz ↦
-    let ⟨_, ha, _, hb, he, _⟩ := ZFSet.mem_pairSep.mp hz
-    he ▸ ZFSet.pair_mem_prod.mpr ⟨ha, hb⟩
-  le_refl := fun _ hp ↦ pair_mem_pairSep.mpr ⟨hp, hp, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ hpq hqr ↦
-    let ⟨hp, _, h⟩ := pair_mem_pairSep.mp hpq
-    let ⟨_, hr, h'⟩ := pair_mem_pairSep.mp hqr
-    pair_mem_pairSep.mpr ⟨hp, hr, fun _ hx ↦ h (h' hx)⟩
-  le_one := fun _ hp ↦
-    pair_mem_pairSep.mpr ⟨hp, empty_mem_collapseConds hA, ZFSet.empty_subset _⟩
+    (A : ZFSet.{u}) (hA : A ∈ M) : ForcingPoset M :=
+  .ofExtension (collapseConds_mem hA) (empty_mem_collapseConds hA)
 
 theorem poset_le_iff (hA : A ∈ M) : (collapseAleph2Poset M A hA).Le p q ↔
     p ∈ collapseConds M A ∧ q ∈ collapseConds M A ∧ q ⊆ p :=
-  pair_mem_pairSep
+  ForcingPoset.ofExtension_le
 
 private theorem mem_poset (hA : A ∈ M) :
     p ∈ (collapseAleph2Poset M A hA).P ↔ p ∈ collapseConds M A :=

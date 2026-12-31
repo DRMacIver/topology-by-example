@@ -1,13 +1,14 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.PPoint.LimitReflect
 public import TopologyByExample.Forcing.PartitionForcing.Fusion
 public import TopologyByExample.Forcing.PartitionForcing.Meeting
+public import TopologyByExample.Forcing.Poset.Inclusion
 import TopologyByExample.Forcing.Submodels.BoundedSeparation
 
 /-!
@@ -21,6 +22,8 @@ a single condition by finite sets of prescribed size. This implies properness.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared poset constructor was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 @[expose] public noncomputable section
@@ -71,13 +74,7 @@ theorem thinP_mem (hI : I ∈ V) (hR : R ∈ V) : thinP V I R ∈ V := by
 /-- The members of the order relation. -/
 theorem pair_mem_thinLe : ZFSet.pair S T ∈ thinLe V I R ↔
     IsCond V I R S ∧ IsCond V I R T ∧ S ⊆ T := by
-  constructor
-  · intro h
-    obtain ⟨_, h₁, _, h₂, he, h⟩ := ZFSet.mem_pairSep.mp h
-    obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
-    exact ⟨mem_thinP.mp h₁, mem_thinP.mp h₂, h⟩
-  · exact fun ⟨h₁, h₂, h⟩ ↦ ZFSet.mem_pairSep.mpr
-      ⟨_, mem_thinP.mpr h₁, _, mem_thinP.mpr h₂, rfl, h⟩
+  rw [thinLe, ForcingPoset.mem_relation, mem_thinP, mem_thinP]
 
 omit [TransitiveModel V] in
 /-- Conditions consist of finite binary sequences. -/
@@ -88,24 +85,9 @@ theorem IsCond.subset (h : IsCond V I R T) : T ⊆ rndBinSeqs.{u} := by
 
 /-- The forcing with thin trees for the family coded by `R`. -/
 def thinPoset (V : Set ZFSet.{u}) [TransitiveModel V] (hI : I ∈ V) (hR : R ∈ V) :
-    ForcingPoset V where
-  P := thinP V I R
-  le := thinLe V I R
-  one := rndBinSeqs.{u}
-  P_mem := thinP_mem hI hR
-  le_mem := pairSep_mem (by zfdef) (thinP_mem hI hR) (thinP_mem hI hR)
-  one_mem := rndBinSeqs_mem
-  one_mem_P := mem_thinP.mpr (.inl rfl)
-  le_subset := by
-    intro z hz
-    obtain ⟨_, h₁, _, h₂, rfl, -⟩ := ZFSet.mem_pairSep.mp hz
-    exact ZFSet.pair_mem_prod.mpr ⟨h₁, h₂⟩
-  le_refl := fun _ h ↦ pair_mem_thinLe.mpr ⟨mem_thinP.mp h, mem_thinP.mp h, fun _ h ↦ h⟩
-  le_trans := fun _ _ _ h k ↦ by
-    obtain ⟨hp, -, h₁⟩ := pair_mem_thinLe.mp h
-    obtain ⟨-, hr, h₂⟩ := pair_mem_thinLe.mp k
-    exact pair_mem_thinLe.mpr ⟨hp, hr, fun _ h ↦ h₂ (h₁ h)⟩
-  le_one := fun _ h ↦ pair_mem_thinLe.mpr ⟨mem_thinP.mp h, .inl rfl, (mem_thinP.mp h).subset⟩
+    ForcingPoset V :=
+  .ofInclusion (thinP_mem hI hR) (mem_thinP.mpr (.inl rfl))
+    fun _ h ↦ (mem_thinP.mp h).subset
 
 variable {hI : I ∈ V} {hR : R ∈ V}
 
