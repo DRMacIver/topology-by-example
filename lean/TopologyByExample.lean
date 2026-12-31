@@ -7320,6 +7320,8 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.SubmaximalWeak
+public import TopologyByExample.Theorems.WeakHalfFiltered
 public import TopologyByExample.Theorems.AlphaProductsLeadingFan
 public import TopologyByExample.Theorems.AlphaProductsLeadingFrechet
 public import TopologyByExample.Theorems.AlphaTwoRadialGroup

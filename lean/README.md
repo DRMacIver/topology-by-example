@@ -5501,6 +5501,11 @@ countable powers of leading-index groups with their label powers. A ZFC
 example retains countable strong fan tightness in countable powers, while
 every dense subspace already fails α₄ and sequentiality in the square.
 
+The `Theorems/WeakSaturation` thinning criterion uses saturated members of
+a weak base. `WeakHalfLimits` and `WeakHalfFiltered` cover finite dimension
+and two well-filtered classes under $T_{1/2}$. `SubmaximalWeak` gives the
+ordinary base and transfinite sequence tests in submaximal spaces.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
