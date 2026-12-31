@@ -5284,6 +5284,12 @@ and σ-discrete spaces. `Theorems/CompactTestsHP` gives tests under
 hereditary paracompactness. `Theorems/StronglyKCTests` treats strongly KC
 $k_1$-spaces, including the pseudoradial and scattered cases.
 
+`Spaces/AlphaTwoGroup` constructs a countable precompact Fréchet Boolean group under
+𝔭 = 𝔠. A family of characters preserves convergent triangles for arbitrary
+iterated limits while preventing α₂. The two problem files `RamseyBoolean` and
+`RamseyBooleanIdeal` also give the consistency statements for TBE-OP-3291 and
+the counterexample direction of TBE-OP-3294.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

@@ -1,0 +1,34 @@
+problem_id: TBE-OP-3291
+awards:
+  - resolution: consistent
+    side: consistent_not
+    date: "2026-12-31"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RamseyBoolean.frechet_not_two
+    forcing_declaration: TopologyByExample.Forcing.chIndependentOfZFC
+    points: 30
+    notes: >-
+      Assuming 𝔭 = 𝔠, a countable Hausdorff Fréchet Boolean group has the iterated-limit
+      Ramsey property but fails α₂. Pseudo-intersections combine the finite tests used
+      to protect convergent triangles. The basis rows converge to zero, yet each
+      sequence tending to zero misses some entire row. The declaration specializes
+      frechet_not_two_of_p to CH for the consistency argument.
+  - resolution: literature_resolution
+    side: consistent
+    date: "2026-12-31"
+    contributor: "David R. MacIver"
+    github: "DRMacIver"
+    agent: "Codex"
+    model: "GPT-6"
+    lean_declaration: TopologyByExample.OpenProblems.Resolved.RamseyBoolean.frechet_two
+    forcing_declaration: TopologyByExample.Forcing.Malykhin.consistent
+    points: 30
+    notes: >-
+      In the ideal model of the Malykhin problem, every Hausdorff Fréchet group satisfies
+      α₁, hence α₂. For a group of arbitrary cardinality the union of the row ranges and
+      the common limit is a countable subspace lying in a metrizable subgroup. This
+      follows from the theorem of Hrušák and Ramos-García (Adv. Math. 262, 2014).
+      Together with the counterexample under 𝔭 = 𝔠 this gives both consistency directions.
