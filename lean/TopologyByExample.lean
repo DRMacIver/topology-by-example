@@ -5032,6 +5032,8 @@ public import TopologyByExample.Spaces.ColourGraph.IntervalParts
 public import TopologyByExample.Spaces.CantorTreeBiconnected
 public import TopologyByExample.Spaces.CantorWithFiniteSets
 public import TopologyByExample.Spaces.CarvalhoRodriguesDowker
+public import TopologyByExample.Spaces.CccDowker
+public import TopologyByExample.Spaces.CccDowkerValues
 public import TopologyByExample.Spaces.CccComplexSpace
 public import TopologyByExample.Spaces.ChenDcpo
 public import TopologyByExample.Spaces.ChenScott
