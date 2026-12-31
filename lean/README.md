@@ -5591,6 +5591,11 @@ compactness agree on all subsets. `Theorems/CompactLayerLimits`
 uses this to deduce coherence and well-filteredness from uniqueness
 of sequential limits.
 
+The simultaneous limit argument in `Theorems/AlphaProductsNoethDense`
+and `Theorems/AlphaProductsNoethPowers` proves that α₃ and countable
+tightness give the Fréchet–Urysohn property if every discrete subspace
+is finite. It suffices that the countable power have α₄.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
