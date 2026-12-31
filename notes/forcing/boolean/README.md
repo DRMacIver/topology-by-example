@@ -118,16 +118,15 @@ The following list groups the modules by their use. Directories are relative to 
   `Factorization/{Coordinate, Join, Reading, Refinement, Second, Split}`,
   `Joint/{Canonical, Recipe, Semantics, Strict}`, `Quotient/{CCC, Density, Extension, Generic, Separated, Witness}`,
   and the files at the top level on ideals, matrices, projections, retractions, subalgebras and Tukey maps.
-* **Used in the finite-support density bound:** `Label/Density` and the presentations and size bounds in `Total`.
+* **Used in the finite-support density bound:** `Label/Density` and the size bounds `Total/{Density, Enumeration}`.
 * **General theory without a client:** `Marked`; the rest of `ChangeGround`, `Factorization`, `Quotient`, `Algebra`
-  and `Joint`; `Embedding/{Coproduct, Factor, Product}`; `Label/Composition`;
-  `Choice`, `DenseUnion`, `FilterLimits`, `IndexedEval` and `Maximum` at the top level; and two parts
+  and `Joint`; `Embedding/{Coproduct, Factor, Product}`; `Label/Composition`; the
+  presentations in `Total`; `Choice`, `DenseUnion`, `FilterLimits`, `IndexedEval` and `Maximum` at the top level; and two parts
   of `Reading`, on codes of Borel sets with their Boolean operations and names (`BorelCode`, `BorelOps`, `BorelNames`)
   and on direct limits of coherent systems of posets of length $\omega_2$ (`DirectSystem`, `DirectLimit`). Its main
   statements are that every complete embedding of ground posets is a two-step iteration
-  (`Factorization.Factor.factorization`), associativity of quotients,
-  `Embedding.Product.prod_hom_ext`, and the comparison of truth values between
-  grounds.
+  (`Factorization.Factor.factorization`), associativity of quotients, `Total.Presentation.booleanPresentation`,
+  `Embedding.Product.prod_hom_ext`, and the comparison of truth values between grounds.
 
 The capture argument for iterations is outside this directory, in
 [Iteration/Capture](../../../lean/TopologyByExample/Forcing/Iteration/Capture.lean) and

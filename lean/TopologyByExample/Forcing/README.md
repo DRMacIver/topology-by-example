@@ -24,7 +24,8 @@ measured trees and finitely decisive orders, and the checks for model data.
   condition. `Narrow` (towers and splitting families) and `Unbounded` (unbounded families of functions) are cases of it.
   **To preserve another family with a finite support iteration**, describe it by `EventuallyHits` and prove `HitsBelow` for
   the iterands. `CountableTraces` has a class of orders to which this applies.
-  [Density](Iteration/FiniteSupport/Density.lean) gives Rodrigues's Theorem 16.4.12.
+  [Density](Iteration/FiniteSupport/Density.lean) gives Rodrigues's Theorem 16.4.12 for iterations of preorders on a
+  fixed ground set of labels.
   If an infinite ground cardinal $\kappa$ bounds the density of each iterand in every evaluation,
   `FSFrame.dense_bound_of_size` bounds the density at $\gamma$ by $\max(\kappa,|\gamma|)$ in the ground.
   [The proof](../../../notes/forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
@@ -42,8 +43,8 @@ measured trees and finitely decisive orders, and the checks for model data.
 - `Capture` reads a small subset of an arbitrary ground set in an earlier extension by bounding one function
   in the last extension (Theorem 16.4.10 of Vinicius de Oliveira Rodrigues, *Teoria dos Conjuntos*).
   At length $\omega_2$, `CaptureFamilies` reads a whole family of subsets. It assumes the ground set has size
-  at most $\aleph_1$ in the ground, the family has size at most $\aleph_1$ in the extension and the first two
-  uncountable cardinals are preserved.
+  at most $\aleph_1$ in the ground, the family has size at most $\aleph_1$ in the extension and, for countable
+  support, the first two uncountable cardinals are preserved. For finite support the chain condition preserves them.
   [FiniteSupport/Families](Iteration/FiniteSupport/Families.lean) and
   [ProperIteration/Families](ProperIteration/Families.lean) pass a captured family to a later step.
   [BoundedFamilies](Iteration/BoundedFamilies.lean) works at any cofinality given a bound on the supports.

@@ -18,6 +18,7 @@ the current gaps and the commands for checking the model claims.
 
 The [guide](forcing/boolean/README.md) describes the Boolean completions of the library, and
 [another note](forcing/boolean/rodrigues.md) the arguments adapted from Vinicius de Oliveira Rodrigues.
+The first two items below are proved. The third is open.
 
 1. **The density of a finite-support iteration.** [Theorem 16.4.12](forcing/boolean/rodrigues.md#how-large-a-dense-presentation-is-needed)
    is proved in [`FSFrame.dense_bound_of_size`](../lean/TopologyByExample/Forcing/Iteration/FiniteSupport/Density.lean).

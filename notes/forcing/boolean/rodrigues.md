@@ -120,7 +120,8 @@ the immediate successor. It is generic over the prefix, so it meets
 every set in the family. Such stages occur arbitrarily late.
 
 For [countable support](../../../lean/TopologyByExample/Forcing/ProperIteration/Families.lean),
-`CHStages.exists_family_step` restricts the same generic first to a suitable
+with proper iterands, the $\aleph_2$-chain condition and CH at every stage
+before the last, `CHStages.exists_family_step` restricts the same generic first to a suitable
 successor and then to its predecessor. The family belongs to the prefix,
 and the actual successor is obtained by forcing over this prefix with the
 chosen iterand. The [sparse agreement argument](../../../lean/TopologyByExample/Forcing/ProperPreservation/SparseAgreement.lean)
@@ -135,7 +136,8 @@ For Cichoń's maximum we can choose a slot **before** the generic assignment.
 The [join of the memories](../../../lean/TopologyByExample/Forcing/Cichon/Windows/FamilyMemory.lean)
 of a family of names is the least window from which the family descends.
 The embeddings are injective, so the descent is unique and keeps the
-cardinality. For a family below the corresponding target,
+cardinality. For a family of fewer than `h.hi i` names, where `h.hi i` is
+the regular cardinal which the preparation assigns to the task $i$,
 [`Construction.family_slots`](../../../lean/TopologyByExample/Forcing/Cichon/Preparation/FamilySlot.lean)
 chooses a tag in every sufficiently late rectangle. The first three
 tasks take exactly this descent and the fourth takes all available names.
