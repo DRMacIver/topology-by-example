@@ -5483,6 +5483,11 @@ separation hypotheses. `StrongKCSelection` and `CompactSequentialTests`
 apply the bound to total countable compactness and to compact subspaces of
 strongly KC spaces whenever the continuum is smaller than 2^𝔱.
 
+`Theorems/AlphaTwoAbsorbTests` characterises the five α-properties in
+strategically k-Menger groups via compact subgroups and convergence
+at the identity. Ordered products supply the compact subgroup used to
+obtain α₁ from α₄.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for

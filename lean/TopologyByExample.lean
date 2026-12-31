@@ -7320,6 +7320,7 @@ public import TopologyByExample.Theorems.AlphaProperties
 public import TopologyByExample.Theorems.AlphaFrechet
 public import TopologyByExample.Spaces.AlphaRothberger
 public import TopologyByExample.Spaces.CompactPsiSliceFacts
+public import TopologyByExample.Theorems.AlphaTwoAbsorbTests
 public import TopologyByExample.Theorems.StrongKCSelection
 public import TopologyByExample.Theorems.CompactSequentialTests
 public import TopologyByExample.Theorems.AlphaProductsThinOrbits
