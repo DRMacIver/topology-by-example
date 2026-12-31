@@ -5564,6 +5564,12 @@ embeds a nonempty space as a closed subspace of a Baire hyperconnected
 nonsequential space with exactly the same α-properties. The binary
 tree gives a compactly generated example with α₃ and without α₂.
 
+The `Theorems/AlphaWeakCluster` modules use countable paracompactness
+to control the points inseparable from a given point. Counting their
+nonisolated points in a weakly first countable space gives a countable
+cs*-network at the point. The cs*-network criterion works without
+separation axioms.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
