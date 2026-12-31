@@ -1,5 +1,5 @@
 ---
-name: 'Common fixed points in the open part of an ultrafilter extension'
+name: 'Finitely many nonconstant self-maps of a free ultrafilter closed extension fix a common large set'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

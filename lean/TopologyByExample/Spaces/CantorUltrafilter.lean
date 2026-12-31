@@ -13,12 +13,13 @@ public import TopologyByExample.Theorems.CantorUltrafilter.Networks
 public import TopologyByExample.Theorems.CantorUltrafilter.Orbits
 public import TopologyByExample.Theorems.CantorUltrafilter.Partition
 public import TopologyByExample.Theorems.CantorCopies
+public import TopologyByExample.Theorems.CountableDispersionSet
 
 /-!
 # The ultrafilter closed extension of the Cantor set
 
-This file was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -42,7 +43,11 @@ theorem biconnected : BiconnectedSpace Space :=
 theorem no_dispersion : ¬ HasDispersionPoint Space :=
   not_hasDispersionPoint hyperfilter_le_cofinite
 
-theorem dispersion : HasCountableDispersionSet Space := countable_dispersion
+/-- Deleting the natural numbers leaves the Cantor set. -/
+theorem dispersion : HasCountableDispersionSet Space := by
+  refine ⟨range (inr (R := ℕ → Bool) (F := hyperfilter ℕ)), countable_range _, ?_⟩
+  rw [← UltrafilterClosedExtension.compl_range_inl, compl_compl]
+  exact isClosedEmbedding_inl.isEmbedding.isTotallyDisconnected_range.mpr inferInstance
 
 theorem fixed : FixedPointProperty Space := fixed_point hyperfilter_le_cofinite
 

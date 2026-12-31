@@ -50,7 +50,7 @@ namespace TopologyByExample
 a disjoint union of a closed copy of `R` and a copy of `ℕ` whose nonempty open sets are the sets
 whose restriction to `R` is open in `R` and whose restriction to `ℕ` belongs to `F`. -/
 @[nolint unusedArguments]
-inductive UltrafilterClosedExtension (R : Type) (F : Ultrafilter ℕ) : Type where
+inductive UltrafilterClosedExtension (R : Type*) (F : Ultrafilter ℕ) : Type _ where
   /-- A point of the closed copy of `R`. -/
   | inl (r : R)
   /-- A point of the `ℕ` ultrafilter part. -/
@@ -60,7 +60,7 @@ namespace UltrafilterClosedExtension
 
 section Basic
 
-variable {R : Type} {F : Ultrafilter ℕ}
+variable {R : Type*} {F : Ultrafilter ℕ}
 
 /-- `inl` is injective. -/
 theorem inl_injective : Function.Injective (inl (R := R) (F := F)) :=
@@ -88,7 +88,7 @@ end Basic
 
 section Topology
 
-variable {R : Type} [TopologicalSpace R] {F : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {F : Ultrafilter ℕ}
 
 /-- The topology on `UltrafilterClosedExtension R F`: a set `s` is open if and only if `s = ∅`,
 or `inl ⁻¹' s` is open in `R` and `inr ⁻¹' s ∈ F`. -/

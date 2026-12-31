@@ -25,7 +25,7 @@ namespace TopologyByExample.CantorUltrafilter
 
 open UltrafilterClosedExtension
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
 
 /-- Two dense sets have a large common part with infinitely many
 other common points. -/

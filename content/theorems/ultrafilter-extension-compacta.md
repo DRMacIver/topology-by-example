@@ -1,5 +1,5 @@
 ---
-name: 'The compact subsets of an ultrafilter closed extension'
+name: 'A subset of an ultrafilter closed extension is compact iff its trace on the original space is compact and its trace on the core is finite'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

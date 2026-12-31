@@ -1,5 +1,5 @@
 ---
-name: 'The dense subsets of an ultrafilter closed extension'
+name: 'A subset of an ultrafilter closed extension is dense iff its trace on the core is large'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

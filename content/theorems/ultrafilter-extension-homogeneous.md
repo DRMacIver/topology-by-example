@@ -1,5 +1,5 @@
 ---
-name: 'Homogeneity of an ultrafilter closed extension'
+name: 'A free ultrafilter closed extension is homogeneous iff the original space is discrete'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

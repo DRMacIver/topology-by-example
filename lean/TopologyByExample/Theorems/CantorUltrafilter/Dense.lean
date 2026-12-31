@@ -44,7 +44,7 @@ theorem discrete_complement [h : CountableDenseHomogeneousSpace X] {i : Y → X}
 
 end
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
 
 /-- Density depends only on the natural-number part. -/
 theorem dense_iff (A : Set (UltrafilterClosedExtension R u)) : Dense A ↔ inr ⁻¹' A ∈ u := by

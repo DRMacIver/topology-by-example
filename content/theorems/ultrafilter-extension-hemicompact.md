@@ -1,5 +1,5 @@
 ---
-name: 'Hemicompactness of an ultrafilter closed extension'
+name: 'An ultrafilter closed extension is hemicompact iff the original space is'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

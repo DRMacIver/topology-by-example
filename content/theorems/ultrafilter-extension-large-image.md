@@ -1,5 +1,5 @@
 ---
-name: 'Fixed points for maps whose images meet the core in a large set'
+name: 'A continuous self-map of an ultrafilter closed extension with large image fixes a large set'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

@@ -1,5 +1,5 @@
 ---
-name: 'Adding countably many points that meet each compact set finitely'
+name: 'Adding countably many points that meet each compact set finitely preserves countable $k$-networks'
 kind: general
 concerns:
   properties: [countable-k-network, compact]

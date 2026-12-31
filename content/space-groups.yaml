@@ -291,7 +291,7 @@
            ultrafilter-corkscrew-tree-non-urysohn, ultrafilter-corkscrew-tree-non-urysohn-rudin,
            ultrafilter-corkscrew-tree-rudin, ultrafilter-corkscrew-tree-unit,
            ultrafilter-doubled-rationals, ultrafilter-doubled-rudin-rationals,
-           ultrafilter-rudin-dowker, ultrafilter-fortissimo, point-fan-attachment, uniform-fan-attachment,
+           ultrafilter-rudin-dowker, ultrafilter-fortissimo, ultrafilter-cantor, point-fan-attachment, uniform-fan-attachment,
            uniform-attachment-discrete-supercontinuum, uniform-attachment-diagonal-sequence-line,
            uniform-bridge-tree, sequential-bridge-tree, fan-bridge-tree, ultrafilter-cube-extension]
 - id: tail-and-order-extensions

@@ -24,7 +24,7 @@ namespace TopologyByExample.CantorUltrafilter
 
 open UltrafilterClosedExtension
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
 
 /-- A continuous self-map whose image contains a large set of natural
 numbers agrees with the identity on some large set. -/

@@ -22,7 +22,7 @@ namespace TopologyByExample.CantorUltrafilter
 
 open UltrafilterClosedExtension
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
 
 /-- On the closed piece use the same map each time. On the natural
 numbers exchange the two elements of the nth pair. -/

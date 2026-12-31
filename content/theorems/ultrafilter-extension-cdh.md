@@ -1,5 +1,5 @@
 ---
-name: 'Countable dense homogeneity of an ultrafilter closed extension'
+name: 'A free ultrafilter closed extension is countable dense homogeneous iff the original space is uncountable and discrete'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

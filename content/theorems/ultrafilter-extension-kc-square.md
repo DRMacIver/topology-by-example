@@ -1,5 +1,5 @@
 ---
-name: 'KC squares of ultrafilter closed extensions'
+name: 'A free ultrafilter closed extension has a KC square iff the original space does'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

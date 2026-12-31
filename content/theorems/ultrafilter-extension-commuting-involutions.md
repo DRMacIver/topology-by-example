@@ -1,5 +1,5 @@
 ---
-name: 'Commuting involutions with no common fixed point'
+name: 'A fixed-point-free involution yields commuting involutions of an ultrafilter closed extension without a common fixed point'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

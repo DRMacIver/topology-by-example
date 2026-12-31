@@ -22,7 +22,7 @@ namespace TopologyByExample.CantorUltrafilter
 
 open UltrafilterClosedExtension
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
 
 /-- The points of the closed part that can be carried to the open
 part by homeomorphisms are isolated in the closed part. -/

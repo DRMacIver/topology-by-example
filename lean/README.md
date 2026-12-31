@@ -6625,6 +6625,15 @@ sequences in its complement and study self-maps of connected spaces.
   arrow. `Example` has the properties needing only a binary Souslin tree. `Normal`
   proves perfect normality under MA(σ-centred) and ¬CH, and the failure of normality
   and countable paracompactness under CH.
+- `Theorems/CantorUltrafilter` studies the extension of a space by an open copy of ℕ
+  whose nonempty open sets have trace in an ultrafilter. `Compact` and `Networks`
+  describe compact sets and transfer hemicompactness, KC squares and countable
+  k-networks. `Dense`, `Permute`, `Motions`, `Orbits` and `Cdh` decide homogeneity and
+  countable dense homogeneity. `Fixed` finds common fixed points of finite families of
+  maps, and `Involutions` builds commuting involutions without one. `Biconnected`
+  treats hyperconnected biconnected spaces in general, and `Diagonal` and `Partition`
+  test Gδ sets and diagonals on countable closed covers. `Spaces/CantorUltrafilter`
+  applies these to the Cantor set.
 - `Theorems/Independence` prepares subspaces of countably tight compacta. `Hull`
   enlarges a set of size at most the continuum to a countably compact subspace that
   meets intersections of closures, `Compactification` identifies the Stone–Čech

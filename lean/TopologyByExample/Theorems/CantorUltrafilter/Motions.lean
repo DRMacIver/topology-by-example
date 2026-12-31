@@ -24,7 +24,7 @@ namespace TopologyByExample.CantorUltrafilter
 
 open UltrafilterClosedExtension
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
 
 /-- Continuity follows from continuity on the closed copy and fixing
 some large set of natural numbers pointwise. -/

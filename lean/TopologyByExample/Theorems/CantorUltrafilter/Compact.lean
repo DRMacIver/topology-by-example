@@ -5,18 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Theorems.ClosedUltrafilter
+public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.UltrafilterRudinDowker
 public import TopologyByExample.Theorems.CompactTests
 public import TopologyByExample.Theorems.KCSquare
 import TopologyByExample.Theorems.Subspaces.CompactTests
 import TopologyByExample.Theorems.SparseTwin068
-import all TopologyByExample.Theorems.ClosedUltrafilter
 
 /-!
 # Compact subsets of an ultrafilter closed extension
 
-This file was written by Codex (OpenAI's AI model) working under the direction
-of David R. MacIver.
+This file was written by Codex (OpenAI's AI model) and Claude (Anthropic's AI model) working
+under the direction of David R. MacIver.
 -/
 
 @[expose] public noncomputable section
@@ -27,7 +27,24 @@ namespace TopologyByExample.CantorUltrafilter
 
 open UltrafilterClosedExtension CompactTests
 
-variable {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ}
+/-- Collapse the closed copy to the first added point. -/
+private def collapse {R : Type*} (u : Ultrafilter ℕ) :
+    UltrafilterClosedExtension R u → UltrafilterTopology u
+  | inl _ => (UltrafilterTopology.equivNat u).symm 0
+  | inr n => (UltrafilterTopology.equivNat u).symm n
+
+private theorem continuous_collapse {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ} :
+    Continuous (collapse (R := R) u) := by
+  apply continuous_def.mpr
+  intro s hs
+  rcases s.eq_empty_or_nonempty with rfl | h
+  · simp
+  refine UltrafilterClosedExtension.isOpen_iff.mpr (Or.inr ⟨?_, ?_⟩)
+  · exact (show Continuous (fun _ : R ↦ (UltrafilterTopology.equivNat u).symm 0) from
+      continuous_const).isOpen_preimage s hs
+  · exact UltrafilterTopology.mem_filter.mp (UltrafilterTopology.mem_filter_of_isOpen hs h)
+
+variable {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ}
     {K : Set (UltrafilterClosedExtension R u)}
 
 /-- The trace of a compact subset on the natural numbers is finite. -/
@@ -37,6 +54,7 @@ theorem finite_trace (hk : IsCompact K) : (inr ⁻¹' K).Finite := by
   let e := (UltrafilterTopology.equivNat u).symm
   exact (hm.preimage e.injective.injOn).subset fun n hn ↦ mem_image_of_mem (collapse u) hn
 
+/-- Compactness is tested on the closed copy, with a finite trace outside it. -/
 theorem compact_iff : IsCompact K ↔ IsCompact (inl ⁻¹' K) ∧ (inr ⁻¹' K).Finite := by
   constructor
   · exact fun h ↦ ⟨isClosedEmbedding_inl.isCompact_preimage h, finite_trace h⟩

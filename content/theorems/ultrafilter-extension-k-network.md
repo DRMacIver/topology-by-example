@@ -1,5 +1,5 @@
 ---
-name: 'Countable $k$-networks in ultrafilter closed extensions'
+name: 'An ultrafilter closed extension has a countable $k$-network iff the original space does'
 kind: general
 concerns:
   operators: [ultrafilter-attachment]

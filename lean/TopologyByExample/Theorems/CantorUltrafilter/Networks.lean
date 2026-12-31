@@ -52,7 +52,8 @@ theorem countable_k {f : Y → X} (hf : IsClosedEmbedding f)
 
 open UltrafilterClosedExtension
 
-theorem network_iff {R : Type} [TopologicalSpace R] {u : Ultrafilter ℕ} :
+/-- A countable k-network passes between a space and its extension. -/
+theorem network_iff {R : Type*} [TopologicalSpace R] {u : Ultrafilter ℕ} :
     CountableKNetwork (UltrafilterClosedExtension R u) ↔ CountableKNetwork R := by
   refine countable_k isClosedEmbedding_inl ?_ fun K hk ↦ ?_
   · rw [UltrafilterClosedExtension.compl_range_inl]

@@ -1,5 +1,5 @@
 ---
-name: 'The complement of a countable open dense set'
+name: 'In a countable dense homogeneous space the complement of a countable open dense set is discrete'
 kind: general
 concerns:
   properties: [countable-dense-homogeneous, discrete]

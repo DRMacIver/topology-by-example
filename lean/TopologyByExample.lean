@@ -4749,6 +4749,15 @@ public import TopologyByExample.Theorems.CantorCopiesLindelof
 public import TopologyByExample.Theorems.CantorCopiesPowers
 public import TopologyByExample.Theorems.CantorCopiesProducts
 public import TopologyByExample.Theorems.CantorCopiesRothberger
+public import TopologyByExample.Theorems.CantorUltrafilter.Cdh
+public import TopologyByExample.Theorems.CantorUltrafilter.Compact
+public import TopologyByExample.Theorems.CantorUltrafilter.Dense
+public import TopologyByExample.Theorems.CantorUltrafilter.Fixed
+public import TopologyByExample.Theorems.CantorUltrafilter.Involutions
+public import TopologyByExample.Theorems.CantorUltrafilter.Motions
+public import TopologyByExample.Theorems.CantorUltrafilter.Networks
+public import TopologyByExample.Theorems.CantorUltrafilter.Orbits
+public import TopologyByExample.Theorems.CantorUltrafilter.Permute
 public import TopologyByExample.Theorems.CantorFanProperties
 public import TopologyByExample.Theorems.CellularSequences
 public import TopologyByExample.Theorems.ChainCountableCuts
