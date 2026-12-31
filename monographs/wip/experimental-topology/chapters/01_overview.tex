@@ -1,0 +1,135 @@
+\chapter{Overview: Why Weird Topology Has Structure}
+\label{ch:overview}
+
+\section{What Happens After Leaving Hausdorffness Behind}
+
+Classical topology spends almost all of its energy on spaces that satisfy at
+least the Hausdorff axiom $T_2$, and usually much more. Yet when one enumerates
+the logically consistent profiles of hundreds of binary topological invariants
+under Zermelo--Fraenkel choice ($\ZFC$), the Hausdorff world accounts for a
+tiny fraction of the landscape: more than ninety-eight percent of consistent
+property combinations lie outside $T_2$, and a substantial share already fails
+$T_1$ while remaining $T_0$.
+
+Much of that vast non-Hausdorff terra incognita is noisy at first contact. If
+arbitrary spaces without $T_0$ are permitted, almost any wild algebraic
+topology can be manufactured trivially by taking products with an indiscrete
+pair or passing to coarse partition topologies. Imposing the single axiom $T_0$
+cuts away those trivialities in one stroke: distinct points now have distinct
+neighbourhood filters, so the \emph{specialisation relation}
+\[
+  x \le y \iff x \in \cl{\{y\}}
+\]
+is a genuine partial order rather than a preorder~\cite{goubault-larrecq2013}.
+Every partition topology that satisfies $T_0$ is already discrete, and a finite
+$T_0$ space is nothing more and nothing less than a finite poset equipped with
+the Alexandrov upper-set or lower-set topology.
+
+With non-$T_0$ noise removed, two very different kinds of strange topology
+emerge---and remarkably, both turn out to be governed by clean theorems rather
+than ad-hoc tricks:
+\begin{enumerate}
+  \item \textbf{Non-Hausdorff geometry and order ($T_0 \setminus T_2$):}
+    Here spaces have nontrivial specialisation order or convergent sequences
+    with multiple limits, yet still carry subtle one-dimensionality, domain
+    completeness, finite homotopy models, or cut-point rigidity. Removing
+    Hausdorffness forces us to invent new tools---compact-preserving
+    coarsenings, adherence cores, finite-contact monotone--light theorems,
+    and interleaved topological games---and those new tools unify phenomena
+    that looked unrelated on the surface.
+  \item \textbf{Pathological $T_1$ and Hausdorff refinements:}
+    Even inside regular, completely normal, or extremally disconnected
+    Hausdorff spaces, demanding unusual combinations of compactness, fan
+    tightness, category, rigidity, or path structure produces crisp $\ZFC$
+    machinery: density-fraction refinements where Baire measurability equals
+    Lebesgue measurability, dense traces coded by ultrafilters so that every
+    local homeomorphism is the identity, and $P$-point local normal forms.
+\end{enumerate}
+
+\section{Conventions Fixed Throughout}
+
+To prevent subtle ambiguities across subfields where authors follow opposite
+conventions, we fix five standing conventions:
+\begin{itemize}
+  \item \textbf{Kolmogorov ambient assumption:} Every topological space in a
+    featured construction or example satisfies $T_0$. When a general theorem is
+    stated without separation axioms (or under $R_0$, $T_1$, or $T_2$), its
+    hypotheses are named explicitly. Recall that a space is \emph{$R_0$} if
+    every open set containing a point contains its closure (equivalently,
+    specialisation is symmetric), and \emph{$R_1$} if any two topologically
+    distinguishable points admit disjoint open neighbourhoods.
+  \item \textbf{Specialisation order:} Unless a specific poset convention
+    says otherwise, $x \le y$ means $x \in \cl{\{y\}}$, so open sets are upward
+    closed ($\up A = \{y : \exists a \in A,\; a \le y\}$) and closed sets are
+    downward closed ($\down A = \{y : \exists a \in A,\; y \le a\}$). When a
+    finite or Artinian $T_0$ model is most transparent in dual order (open
+    sets as lower sets), the duality is noted explicitly.
+  \item \textbf{Compactness and covering:} Compactness means the finite
+    open-subcover property with no Hausdorff assumption. Covering dimension
+    $\dim X \le n$ means that every finite open cover of $X$ admits a finite
+    open shrinking (or refinement indexed by the same set) of multiplicity at
+    most $n+1$. Subparacompactness means every open cover has a sequence of
+    open refinements $(\mathcal{V}_m)_{m \in \N}$ such that at each point $x$
+    at least one $\mathcal{V}_m$ has order~$1$ at $x$.
+  \item \textbf{US and $k_2$-Hausdorff:} A space is \emph{US} if every
+    convergent sequence has at most one limit, \emph{KC} if every compact
+    subset is closed, and \emph{$k_2$-Hausdorff} (or passes the compact
+    coincidence test) if any two continuous maps $f, g \colon K \to X$ from a
+    compact Hausdorff space $K$ have a closed coincidence set
+    $\{k \in K : f(k) = g(k)\}$. A space is \emph{weak Hausdorff} if the
+    image of every continuous map from a compact Hausdorff space is closed.
+  \item \textbf{Dispersion sets:} A \emph{dispersion set} of a space $X$ is a
+    subset $D \subseteq X$ whose complement $X \setminus D$ is totally
+    disconnected (every connected subset of $X \setminus D$ has at most one
+    point). A point $p \in X$ is a \emph{dispersion point} if $\{p\}$ is a
+    dispersion set while $X$ itself is connected with $|X| \ge 2$.
+  \item \textbf{Algebraic invariants:} We assume general topology at the level
+    of a first course; whenever algebraic topology ($\pi_1$, $\pi_n$, singular
+    homology $H_n(-;\Z)$, CW complexes, universal covers) or domain theory
+    enters, the relevant chapter opens with a working refresher. As a brief
+    orientation: $\pi_1(X,x)$ tracks loops based at $x$ up to continuous
+    deformation, $\pi_n(X,x)$ tracks $n$-spheres $S^n \to X$ up to filling
+    by an $(n+1)$-disk, and $H_n(X;\Z)$ measures formal integer combinations
+    of $n$-simplices whose boundaries cancel modulo boundaries of
+    $(n+1)$-chains.
+\end{itemize}
+
+\section{An Invitation: Seven Stories and Three Interludes}
+
+Before plunging into proofs, here is a quick sampling of the payoffs ahead:
+\begin{itemize}
+  \item You can take a $2$-sphere $S^2$, coarsen its neighbourhoods at one
+    point to cocountable sets, watch its covering dimension collapse to $1$
+    and acquire the fixed-point property, and discover that \emph{not a
+    single singular simplex, convergent sequence, homotopy group, or homology
+    group changes} (\cref{ch:coarsenings}).
+  \item Yet if a weak Hausdorff space has covering dimension at most $1$---or
+    if a space merely has unique sequential limits and a countable dispersion
+    set---then no torsion can exist in $\pi_1$, all higher homotopy groups
+    vanish, and any cut-point-free locally path-connected specimen whose $H_1$
+    has finite rank over even a single nonzero ring must in fact be a
+    \emph{compact Hausdorff finite graph} (\cref{ch:one-dim-nonhausdorff}).
+  \item Drop Hausdorffness in a domain-theoretic setting, and a coherent
+    core-compact $d$-space is forced to be locally compact whenever it is
+    first-countable or its cube is Fr{\'e}chet--Urysohn; breach first
+    countability, and an ultrafilter lift-hull tree builds a coherent
+    core-compact $T_1$ space of cardinality $2^{\cont}$ where every nonempty
+    $G_\delta$ is uncountable yet every compact set is countable and
+    hereditarily compact (\cref{ch:core-compact}).
+  \item Turn covering games into point games on the upper Vietoris space
+    $\mathcal{T}(X)$ and sums immediately become products; meanwhile, on the
+    Fortissimo cylinder $L \times [0,1]$, remembering only the last two
+    covers fails Menger, whereas remembering two \emph{nonconsecutive} covers
+    wins the single-choice $k$-Rothberger game (\cref{ch:covering-games}).
+  \item Every Artinian $T_0$ space retracts by deformation onto a finite $T_0$
+    subspace keeping any finite mark set fixed, while a $145$-point finite
+    $T_0$ poset manages to have the integral homology of a point without being
+    aspherical by hiding Higman's infinite simple quotient group inside a
+    Banach algebra inverse (\cref{ch:finite-models}).
+\end{itemize}
+Between those big stories sit three crisp gems: the strictly $T_0$ Babel cubes
+$\mathcal{B}$ and $\mathcal{C}$ (\cref{ch:babel-cubes}), a uniform four-step
+open-bicompact factorization for every $T_1$ or Hausdorff space with a
+point-countable base (\cref{ch:mobi}), and the zoo of dense colour graphs,
+finite-row complements, Boolean $\gamma$-spaces, and $T_0/T_1$ Toronto
+classification (\cref{ch:interlude-graphs}).

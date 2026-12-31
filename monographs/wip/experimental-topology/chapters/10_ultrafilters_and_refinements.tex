@@ -1,0 +1,151 @@
+\chapter{Ultrafilter Classification, Measure Refinements, and Rigid Traces}
+\label{ch:refinements}
+
+\begin{remark}[Frontier survey status]
+The results in this chapter synthesise three tightly linked pure-$\ZFC$
+theories staged across recent repository developments. Rather than reproducing
+all intermediate lemmas at full length, we record exact theorem statements,
+constructions, and the guiding proof mechanisms.
+\end{remark}
+
+Most of the preceding chapters lived below Hausdorffness. Yet grinding through
+the SAT theory also forced the construction of bizarre \emph{Hausdorff} and
+\emph{Tychonoff} spaces---spaces whose existence looks purely technical until
+a clean structural theorem explains what they actually are. In three closely
+related cases, that structural explanation turned out to run through
+ultrafilters and Lebesgue density traces.
+
+\section{Local Normal Form for Extremally Disconnected Fan Tightness}
+\label{sec:ed-fan-tightness}
+
+Recall that a space is \emph{extremally disconnected} if the closure of every
+open set is open, and has \emph{countable fan tightness} (resp.\
+\emph{countable strong fan tightness}) at $x$ if whenever
+$x \in \bigcap_{n \in \N} \cl{A_n}$, one can choose finite subsets $F_n
+\subseteq A_n$ (resp.\ single points $a_n \in A_n$) such that
+$x \in \cl{\bigcup_n F_n}$ (resp.\ $x \in \cl{\{a_n : n \in \N\}}$).
+For a \emph{free ultrafilter} $\mathcal{U}$ on $\N$ (a maximal family of
+infinite subsets closed under finite intersections and supersets, omitting all
+finite sets), let $\N \cup \{\mathcal{U}\}$ be the single-ultrafilter space in
+which $\N$ is isolated and open neighbourhoods of $\mathcal{U}$ have the form
+$A \cup \{\mathcal{U}\}$ for $A \in \mathcal{U}$. Recall two classical
+combinatorial ultrafilter properties: $\mathcal{U}$ is a \emph{$P$-point} if
+every countable family $(A_n)_{n \in \N}$ in $\mathcal{U}$ admits a
+\emph{pseudointersection} $B \in \mathcal{U}$ almost contained in every $A_n$
+($|B \setminus A_n| < \aleph_0$), and a \emph{rapid $P$-point} if it is a
+$P$-point whose members have increasing enumerations eventually dominating any
+prescribed function $\N \to \N$.
+
+Combinatorially, single-ultrafilter spaces correspond cleanly to these two
+ultrafilter properties via an indexed-partition test:
+\begin{enumerate}
+  \item $\N \cup \{\mathcal{U}\}$ has countable fan tightness if and only if
+    $\mathcal{U}$ is a $P$-point (selecting small subsets from each row
+    together with elements of a pseudointersection about to exit the next row).
+  \item $\N \cup \{\mathcal{U}\}$ has countable strong fan tightness if and
+    only if $\mathcal{U}$ is a rapid $P$-point (using rapidity to thin
+    increasing enumerations of a pseudointersection).
+\end{enumerate}
+
+Even better, this single-ultrafilter model is not merely an example---it is
+the \emph{unique local shape} of every Hausdorff extremally disconnected space
+with countable fan tightness:
+
+\begin{theorem}[Local classification of extremally disconnected fan tightness]
+Let $X$ be a Hausdorff space.
+\begin{enumerate}
+  \item If $X$ is extremally disconnected and has countable fan tightness, then
+    every subset of nonisolated points of $X$ is closed (in particular, $X$ is
+    scattered and \emph{submaximal}---meaning every dense subset is open).
+  \item $X$ is extremally disconnected with countable fan tightness if and only
+    if every nonisolated point of $X$ has an open neighbourhood modeled on a
+    single $P$-point ultrafilter; replacing countable fan tightness by countable
+    strong fan tightness replaces $P$-points by rapid $P$-points.
+  \item Consequently, in $\ZFC$, a nondiscrete Hausdorff extremally
+    disconnected space of countable (resp.\ strong) fan tightness exists if
+    and only if a $P$-point (resp.\ rapid $P$-point) ultrafilter on $\N$ exists.
+\end{enumerate}
+\end{theorem}
+
+The proof of~(2) picks a countable set of isolated points accumulating at a
+given nonisolated point $x$ (guaranteed by countable fan tightness once
+nonisolated points form a closed discrete set), extends the neighbourhood
+traces to an ultrafilter (using the property that images of large sets of
+isolated points form open sets with open closures), and deletes all other
+nonisolated points.
+
+\section{Density-Fraction Clopen Refinements}
+\label{sec:measure-refinements}
+
+Can a topology on the unit interval refine the Euclidean topology into an
+extremally disconnected Baire space whose meagre sets coincide \emph{exactly}
+with Lebesgue null sets, and whose subspaces with the Baire property coincide
+with the Lebesgue measurable sets---all in pure $\ZFC$?
+
+Start with a Lebesgue measurable set $E \subseteq \R$ of finite positive
+measure (specifically the open unit interval $(0,1)$), and around each point
+$x \in E$ assemble a point ultrafilter from measurable traces of density
+fraction near~$x$ to define a refined clopen topology. On this \emph{clopen
+measure refinement}:
+\begin{itemize}
+  \item \textbf{Separation and Baire structure in $\ZFC$:} The refined
+    interval is strongly Choquet, extremally disconnected, submetrizable, and
+    every arbitrary power satisfies the \emph{countable chain condition} (ccc:
+    every family of pairwise disjoint nonempty open sets is countable). Yet
+    \emph{every nonempty open subspace fails normality}!
+  \item \textbf{Measure--category dictionary:} Open closures are governed by
+    measurable traces, forcing the $\sigma$-ideal of meagre sets to coincide
+    precisely with the Lebesgue null sets (making the topological density
+    equal $\operatorname{non}(\mathcal{N})$, the least size of a non-null set).
+  \item \textbf{Four-way subspace classification:} For subspaces of any clopen
+    measure refinement of a finite-measure Lebesgue measurable set, four
+    classes are identical in $\ZFC$: Borel subsets, subsets with the Baire
+    property, Lebesgue measurable subsets, and \emph{strongly Choquet subspaces}.
+    Meanwhile, every normal subspace has inner Lebesgue measure zero.
+  \item \textbf{Lindel{\"o}fness, Hurewicz powers, and Sierpi{\'n}ski sets:}
+    Recall that a \emph{Sierpi{\'n}ski set} is an uncountable subset of $\R$
+    meeting every Lebesgue null set in at most a countable set. Inside this
+    refined interval, existence of a dense Lindel{\"o}f subspace is equivalent
+    in $\ZFC$ to the existence of a Sierpi{\'n}ski set! Whenever a
+    Sierpi{\'n}ski set exists (and avoiding null tuples via summable errors),
+    every subspace of every finite power is Hurewicz and the countable power is
+    hereditarily Lindel{\"o}f, yet every power with at least two coordinates is
+    meagre in itself via the difference map.
+\end{itemize}
+
+\section{Ultrafilter-Coded Rigid Baire Traces}
+\label{sec:rigid-traces}
+
+What if instead of Lebesgue density fractions on $(0,1)$, we refine Baire
+space $\N^{\N}$ itself by choosing ultrafilters near each branch so that
+individual branches encode pairwise incompatible open tests?
+
+The resulting clopen refinement of $\N^{\N}$ is crowded, strongly Choquet,
+extremally disconnected, and submetrizable, in which every nonempty open set
+contains a closed discrete set of cardinality $\cont$, yet its symmetries
+freeze completely:
+
+\begin{theorem}[Rigid dense traces of Baire space]
+Under the ultrafilter branch coding refinement of $\N^{\N}$:
+\begin{enumerate}
+  \item Every homeomorphism between open subsets of dense traces of $\N^{\N}$
+    is the identity map on its domain!
+  \item Two dense traces $A, B \subseteq \N^{\N}$ have homeomorphic nonempty
+    open pieces if and only if their ordinary symmetric difference
+    $A \triangle B$ is not dense in $\N^{\N}$.
+  \item Restricting to a single eventual-equality equivalence class in $\N^{\N}$
+    yields a countable, crowded, rigid, completely normal Hausdorff space of
+    countable $\pi$-weight with no locally compact points. Taking the disjoint
+    topological sum over mutually incompatible trace classes produces a rigid,
+    hereditarily paracompact, extremally disconnected, Pytkeev, nonseparable
+    Hausdorff space in $\ZFC$.
+\end{enumerate}
+\end{theorem}
+
+On any subspace of a \emph{nodec} space (every nowhere dense set is closed and
+discrete) with countable \emph{$\pi$-weight} (a countable family of nonempty
+open sets inside which every nonempty open set contains at least one member),
+countable extent, countable spread, hereditary separability, Lindel{\"o}fness,
+and the hereditary Rothberger property all collapse to one invariant, tightly
+linking the subspace theory of these rigid traces to classical covering
+invariants.

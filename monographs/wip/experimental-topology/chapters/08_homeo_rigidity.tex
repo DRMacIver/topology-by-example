@@ -1,0 +1,198 @@
+\chapter{Cut Points, Clopen Matches, Sheet Cancellation, and Bridged Lines}
+\label{ch:homeo-rigidity}
+
+Every topological space $X$ carries its symmetry group $\Homeo(X)$ of
+autohomeomorphisms under composition~\cite{degroot-1959}. Four terms set the
+stage for this chapter: a space is \emph{rigid} if $\Homeo(X) =
+\{\mathrm{id}_X\}$; a group is \emph{torsion} if every element has finite
+order; the \emph{quasicomponent} of $x \in X$ is the intersection of all
+clopen subsets containing $x$ (which always contains the connected component,
+and can be strictly larger in non-compact spaces); and the \emph{compact-open
+topology} on $\Homeo(X)$ has subbasis $\{h : h(K) \subseteq U\}$ for compact
+$K$ and open $U$ (on compact Hausdorff spaces this always makes $\Homeo(X)$ a
+topological group, whereas on disconnected or non-Hausdorff spaces composition
+or inversion can fail continuity!). Once trivial non-$T_0$ permutations are set
+aside, four algebraic mechanisms govern $\Homeo(X)$ across wide classes of
+spaces.
+
+\section{Clopen Matches and Rigid-Sum Algebra}
+\label{sec:clopen-matches}
+
+Form a disjoint union $X \sqcup Y$ of two rigid spaces. Normally we expect
+the sum to inherit rigidity unless $X$ and $Y$ share isomorphic connected
+components. Clopen matches turn that intuition into an exact Boolean-group
+isomorphism.
+
+\begin{definition}[Clopen matches]
+Points $x \in X$ and $y \in Y$ \emph{match} if there is a homeomorphism
+between clopen neighbourhoods of $x$ in $X$ and $y$ in $Y$ sending $x$ to $y$.
+\end{definition}
+
+\begin{theorem}[Clopen-match commutativity and ideal isomorphism]
+\label{thm:clopen-matches}
+Let $X$ and $Y$ be arbitrary topological spaces, and let $K \cong \Homeo(X)
+\times \Homeo(Y)$ be the subgroup of $\Homeo(X \sqcup Y)$ preserving both
+summands.
+\begin{enumerate}
+  \item $\Homeo(X \sqcup Y)$ is abelian if and only if $\Homeo(X)$ and
+    $\Homeo(Y)$ are abelian and, whenever $x \in X$ and $y \in Y$ match, every
+    homeomorphism of $X$ fixes $x$ and every homeomorphism of $Y$ fixes $y$.
+    When this holds, every orbit crossing between summands has size~$2$, and
+    the square of every homeomorphism preserves both summands.
+  \item In particular, for any totally separated space $W$, $\Homeo(W)$ is
+    abelian if and only if every orbit has at most two points (making every
+    element an involution and the compact-open topology a topological group
+    topology).
+  \item When $\Homeo(X \sqcup Y)$ is abelian, the family $\mathcal{I}$ of
+    clopen subsets of $X$ homeomorphic to clopen subsets of $Y$ forms an ideal
+    in the Boolean algebra of clopen subsets of $X$, and $h \mapsto X \cap
+    h^{-1}(Y)$ surjects onto $(\mathcal{I}, \triangle)$ with kernel $K$. When
+    $X$ and $Y$ are both rigid, $\Homeo(X \sqcup Y) \cong (\mathcal{I},
+    \triangle)$ (discrete in the compact-open topology if $X$ is compact).
+\end{enumerate}
+\end{theorem}
+
+The crux of~(1) is a clopen transposition trick: if a homeomorphism $h$ moves
+some point $z$ from side $B$ to $h(z) \in B$ and then to $h^2(z) \notin B$,
+swapping the disjoint clopen sets $T = B \cap h^{-1}(B) \cap h^{-2}(X \sqcup
+Y \setminus B)$ and $h(T)$ inside $B$ via $h$ and $h^{-1}$ produces an
+element of $K$ that moves $z$ without preserving commutator relations.
+
+\begin{example}[Rigid spaces whose disjoint sum has infinite symmetry]
+Let $C_n = \{0, \dots, n\}$ ($n \in \N$) be finite $T_0$ chains under the
+upper-set topology, put $Y = \bigsqcup_{n \in \N} C_n$, and let $X = Y^+$ be
+obtained by adjoining one point $\infty$ whose open neighbourhoods meet each
+$C_n$ in an open set and miss only finitely many points of $Y$. Then $X$ and
+$Y$ are individually rigid (every $C_n$ has a unique size and rigid order,
+while $\infty$ is the unique point whose neighbourhoods are cofinite), yet
+$X \sqcup Y$ is homeomorphic across finitely many matching chains:
+$\Homeo(Y^+ \sqcup Y) \cong (\mathrm{Fin}(\N), \triangle)$, countably
+infinite and discrete in the compact-open topology! By contrast, shrinking
+every $C_n$ to a single point produces a convergent sequence $L$ and discrete
+countable $R$ whose sum $L \sqcup R$ recovers Robert Israel's counterexample
+where inversion fails compact-open continuity.
+\end{example}
+
+\section{Cut-Point Rooted-Nesting Rigidity}
+\label{sec:cut-point-rigidity}
+
+Without any separation axioms beyond $T_0$ structures of cut points, rooted
+nesting enforces surprisingly strict limits on orbits, torsion, and trivial
+stabilisers.
+
+\begin{theorem}[Cut-point and quasicomponent obstructions]
+\label{thm:cut-point-rigidity}
+\begin{enumerate}
+  \item If $\Homeo(X)$ is abelian, every $\Homeo(X)$-orbit meets at most two
+    quasicomponents of $X$; if moreover every orbit is open or there are only
+    finitely many orbits, every connected component of $X$ is open.
+  \item If $X$ is disconnected, admits a fixed-point-free homeomorphism, and
+    contains a point $x$ with trivial stabiliser in $\Homeo(X)$, then
+    $|\Homeo(X)| = 2$.
+  \item In any connected space with a torsion homeomorphism group, no cut
+    point can separate two points of its own orbit. On the other hand, in any
+    nonempty connected \emph{cut-point space} (in which every point is a cut
+    point), fixing a root $b$ and choosing a component side $F(p)$ of $X
+    \setminus \{p\}$ missing $b$ produces a nested family ($q \in F(p)
+    \implies F(q) \cup \{q\} \subseteq F(p)$) forcing every finite colouring
+    to admit a cut point separating two points of the same colour. Hence
+    \emph{no cut-point space with a torsion homeomorphism group can have
+    finitely many orbits}.
+  \item In a connected space with finitely many orbits and no isolated points,
+    if $\Homeo(X)$ is abelian and torsion then every cut point is globally
+    fixed (and there are only finitely many cut points).
+\end{enumerate}
+\end{theorem}
+
+At the opposite, finite $T_0$ end of the spectrum sits a tiny sharpness result:
+
+\begin{example}[A minimal four-point $T_0$ fixed-point-free mover]
+Consider a $T_0$ space whose homeomorphism group moves both a dense singleton
+(a generic point) and a closed singleton without fixed points. By extracting
+four pairwise distinct points from the dense orbit and closed orbit, no space
+with fewer than four points can achieve this: the minimal $T_0$ example has
+exactly four points, featuring an involution exchanging a pair of dense points
+and a pair of closed points.
+\end{example}
+
+\section{Sheet Cancellation and Exponent-Six Railway Trees}
+\label{sec:sheet-cancellation}
+
+Suppose $X$ is rigid and we multiply it by a discrete set $I$ (for instance a
+three-point space $I_3$). By applying the clopen-exchange lemma to the clopen
+trace of sheet $i$ inside sheet $j$, every homeomorphism of $X \times I$ fixes
+the $X$-coordinate:
+
+\begin{theorem}[Sheet cancellation and connectified Polish trees]
+\label{thm:sheet-cancellation}
+\begin{enumerate}
+  \item For any rigid space $X$ and any discrete space $I$, every homeomorphism
+    $g \in \Homeo(X \times I)$ has the form $g(x, i) = (x, \sigma_x(i))$ with
+    $\sigma_x \in \Sym(I)$ and $x \mapsto \sigma_x(i)$ continuous. When $I$ is
+    finite, $\Homeo(X \times I) \cong \LCmap(X, \Sym(I))$, the group of
+    locally constant maps into $\Sym(I)$. Consequently, finite discrete
+    factors cancel: if $Y \times I \cong X \times I$ for finite $I$, then
+    $Y \cong X$.
+  \item For any infinite totally separated Polish space $Z$, building a
+    totally disconnected separable $G_\delta$ tree $W(Z)$ by attaching pieces
+    of dyadic complete Erd{\H{o}}s space carrying distinct finite-cardinality
+    nonsingleton quasicomponent markers produces, via a one-point
+    connectification $P_n(Z) = (W(Z) \times I_n)^+$ with dispersion point $p$, a
+    biconnected Polish space with the fixed-point property and full
+    homeomorphism group $\LCmap(W(Z), S_n)$ fixing $p$ and acting on $n$-point
+    orbits elsewhere.
+  \item For $n = 3$, $\Homeo(P_3(Z)) \cong \LCmap(W(Z), S_3)$ is uncountable,
+    nonabelian, \emph{locally finite} (every finitely generated subgroup is
+    finite), \emph{residually finite} (finite quotients separate points), and
+    of \emph{exponent~$6$} ($g^6 = \mathrm{id}$ for every $g$, matching $S_3$),
+    while $\dim P_3(Z) = \max(1, \dim Z)$ (taking arbitrary positive finite
+    dimensions, countable dimension, or strong infinite dimension by varying
+    $Z$). Note that on $P_n(Z)$, deleting the single dispersion point $p$
+    shatters the connected Polish space into totally disconnected dust, yet
+    the symmetry group acting on that dust remains uncountable and nonabelian.
+\end{enumerate}
+\end{theorem}
+
+\section{Translated-Row Bridged Spaces (WIP Frontier)}
+\label{sec:bridged-lines}
+
+\begin{remark}[Frontier survey status]
+The results summarised in this section come from a stack of staged parallel
+developments extending rigid locally Euclidean extensions and bridged lines.
+\end{remark}
+
+Start from a Hausdorff space with a countable dense set of real chart
+centres (for instance $\R$ with rational marks) and adjoin translated rows of
+\emph{bridge points} governed by a nonempty set $S$ of offsets, keeping
+all marks distinct. Several clean laws emerge at once:
+\begin{itemize}
+  \item \textbf{Period rigidity:} Every self-homeomorphism comes from a
+    translational period of the offset set $S$, giving a free action of a
+    torsion-free abelian group whose bridges are isolated in their orbits
+    (hence discrete in the compact-open topology).
+  \item \textbf{Two landmark lines:} Taking $S = \{n \sqrt{2} : n \in \N\}$
+    gives a strongly connected, second-countable, $1$-dimensional \emph{locally
+    Euclidean} non-Hausdorff manifold (every point has a neighbourhood
+    homeomorphic to an open interval of $\R$, just like the line with two
+    origins, except here infinitely many bridge origins prevent $T_2$) that is
+    \emph{rigid} yet admits a \emph{fixed-point-free open self-embedding}
+    (shifting by $\sqrt{2}$)! Taking $S = \Q$ gives a second-countable locally
+    Euclidean line whose homeomorphism group is $(\Q, +)$ acting freely with
+    dense orbits on the real line.
+  \item \textbf{Strong connectedness, paths, and homotopy:} Whenever a dense
+    row of marks and its bridges survives, every continuous real-valued
+    function is constant; hence every finite deletion leaves both lines
+    strongly connected (in particular, cut-point-free). A jump condition
+    (bridges jumping from arbitrarily high marks to arbitrarily low ones)
+    connects every pair of points by an injective continuous path while
+    obstructing any embedded arc between a bridge and its first mark. Each
+    bridge adds one free generator to $\pi_1$ and $H_1(-;\Z)$ with vanishing
+    higher homotopy and homology. Extending the same construction to the
+    Hawaiian earring yields a rigid bridged Hawaiian earring that remains
+    strongly connected after every finite deletion and is locally path
+    connected while failing local simple connectivity.
+\end{itemize}
+Similarly, replacing isolated grid points by connected compact stars of
+pairwise distinct cardinalities yields a fan of distinct stars where
+compact-open composition is restored because projections localise tests to
+finitely many invariant stars.

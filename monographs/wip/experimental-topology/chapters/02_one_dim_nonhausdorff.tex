@@ -1,0 +1,400 @@
+\chapter{One-Dimensionality Without Hausdorffness}
+\label{ch:one-dim-nonhausdorff}
+
+Take a loop $a$ in an arbitrary topological space $X$ and suppose that winding
+around it $m \ge 1$ times bounds a disk. Must $a$ itself shrink down to a
+single point inside $X$? And more generally, when do the homotopy groups and
+integral singular homology of a non-Hausdorff space still behave like those of a
+$1$-dimensional graph---having no higher-dimensional holes and no torsion in
+degree~$1$?
+
+\section{Refresher: Loops, Holes, and Why One Dimension Forbids Twists}
+\label{sec:algtop-refresher}
+
+For readers whose algebraic topology has grown rusty~\cite{hatcher2002}, five
+notions govern this chapter:
+
+\begin{enumerate}
+  \item \textbf{Loops, homotopy, and $\pi_1(X, x)$.} A \emph{loop} based at
+    $x \in X$ is a continuous map $\gamma \colon [0,1] \to X$ with
+    $\gamma(0) = \gamma(1) = x$, or equivalently a pointed continuous map
+    $S^1 \to X$. Two loops are \emph{homotopic} relative to $x$ if one deforms
+    continuously into the other while keeping endpoints pinned at $x$. A loop
+    is \emph{nullhomotopic} if it deforms continuously to the constant loop at
+    $x$---equivalently, if the circle map $S^1 \to X$ extends continuously
+    across the closed disk $D^2$ bounded by $S^1$ (sliding a rubber band across
+    a filled-in membrane inside $X$). Concatenating loops end-to-end turns
+    basepoint-fixed homotopy classes into the \emph{fundamental group}
+    $\pi_1(X, x)$.
+  \item \textbf{What torsion in $\pi_1$ means geometrically.} Saying a loop
+    class $a \in \pi_1(X, x)$ satisfies $a^m = 1$ means that traversing $a$
+    consecutively $m$ times bounds a continuous disk $D^2 \to X$, while $a \ne 1$
+    means $a$ itself does not. On the circle $S^1$ or any graph, $\pi_1$ is
+    \emph{torsion-free}: $a^m = 1$ always forces $a = 1$. On the real
+    projective plane $\R\mathrm{P}^2$ (a disk with opposite boundary points
+    glued together), a diameter from one boundary point to its antipode closes
+    up into a non-shrinkable loop $a \ne 1$, yet going round $a$ \emph{twice}
+    traces the entire boundary circle, which bounds the interior disk, so
+    $a^2 = 1$. Torsion in $\pi_1$ is therefore the algebraic fingerprint of a
+    two-dimensional twist.
+  \item \textbf{Higher homotopy groups $\pi_n(X, x)$ ($n \ge 2$).} Replace the
+    circle $S^1$ by an $n$-sphere $S^n$: elements of $\pi_n(X, x)$ are
+    pointed continuous maps $S^n \to X$ up to basepoint-preserving homotopy.
+    Vanishing ($\pi_n(X, x) = 0$) says every $n$-sphere inside $X$ bounds a
+    continuous $(n+1)$-disk $D^{n+1} \to X$ (no unfillable $n$-dimensional
+    bubbles). A space with $\pi_n(X, x) = 0$ for all $n \ge 2$ and every
+    basepoint $x$ is called \emph{aspherical}.
+  \item \textbf{Integral singular homology $H_n(X; \Z)$.} Rather than keeping
+    spheres intact, singular homology tracks formal cuts and gluings: an
+    $n$-chain is a finite formal $\Z$-linear combination of continuous maps
+    from the standard $n$-simplex $\Delta^n$ (an interval for $n = 1$, a
+    triangle for $n = 2$, a tetrahedron for $n = 3$) into $X$. Taking
+    oriented boundary faces gives $\partial_n \colon C_n \to C_{n-1}$ with
+    $\partial_{n-1} \circ \partial_n = 0$, and $H_n(X; \Z) = \ker\partial_n /
+    \operatorname{im}\partial_{n+1}$ measures $n$-dimensional cycles modulo
+    boundaries of $(n+1)$-chains. On a path-connected space, $H_1(X; \Z)$ is
+    simply the abelianisation $\pi_1(X, x) / [\pi_1, \pi_1]$ (forgetting loop
+    order while remembering net winding counts), while $H_n(X; R)$ replaces
+    integer coefficients $\Z$ by an arbitrary commutative unital ring $R$. For
+    $\R\mathrm{P}^2$, $H_1(\R\mathrm{P}^2; \Z) \cong \Z/2\Z$ again carries
+    $2$-torsion, and a hollow $2$-sphere has $H_2(S^2; \Z) \cong \Z$.
+  \item \textbf{One-dimensional CW complexes.} A \emph{$1$-dimensional CW
+    complex} is simply a topological graph: a discrete set of vertices with
+    copies of $[0,1]$ glued by their endpoints (possibly infinitely many edges,
+    with the weak topology). In classical topology, every $1$-dimensional CW
+    complex is aspherical ($\pi_n = 0$ for $n \ge 2$, since its universal cover
+    is a contractible tree), has a \emph{free} fundamental group (hence
+    torsion-free), and satisfies $H_n(-; \Z) = 0$ for $n \ge 2$ with free
+    abelian (hence torsion-free) $H_1(-; \Z)$.
+\end{enumerate}
+
+\section{Why Hausdorffness Seemed Essential}
+
+For separable metrizable spaces of covering dimension at most~$1$ (every finite
+open cover shrinks to multiplicity at most~$2$, so no point lies in three sets
+at once), Curtis and Fort proved that the $1$-dimensional vanishing and
+torsion-free properties still hold by approximating open covers with
+polyhedral nerves; Eda and Kawamura extended this to one-dimensional normal
+Hausdorff spaces.
+
+Below Hausdorffness, however, three classical pillars collapse at once: the
+compact image of a singular simplex need not be closed and its closure need not
+be compact; universal path covers fail to be covering spaces when local path
+connectedness drops away; and global open covers need not admit global order-$2$
+refinements. Surprisingly, two completely distinct toolkits---compact Hausdorff
+factorisation tests coupled with non-Hausdorff monotone--light theory on one
+side, and adherence-core double shrinkings coupled with Mal'cev's Hopfian
+theorem on the other---rescue one-dimensional algebraic topology deep into the
+$T_1$, $R_0$, and general $T_0$ worlds.
+
+\section{Testing One-Dimensionality Up to Free Homotopy}
+\label{sec:t-c1}
+
+If we only factor a single loop $S^1 \to X$ through a $1$-dimensional
+Hausdorff space, any disk killing $a^m$ in $X$ is forgotten. The remedy is to
+test the \emph{entire relation witness} at once. Attach the boundary of the
+disk $D^2$ to $S^1$ via $z \mapsto z^m$ to form a compact metrizable locally
+connected mapping cone $M_m$ capturing the relation $a^m = 1$; similarly, glue
+finitely many $2$-simplices along a finite $1$-complex to encode any relation
+$m v = 0$ in singular homology.
+
+\begin{definition}[Compact locally connected test class]
+Let $\mathcal{C}$ be a class of topological spaces, and write $\mathcal{C}_1$
+for the class of Hausdorff spaces of covering dimension at most~$1$. A space
+$X$ belongs to $\mathcal{T}(\mathcal{C})$ if every continuous map
+$f \colon A \to X$ from a compact metrizable locally connected space $A$ factors
+up to free homotopy as $f \simeq i \circ g$ through some space $Y \in
+\mathcal{C}$ (depending on $f$), where $g \colon A \to Y$ and $i \colon Y \to X$
+are continuous.
+\end{definition}
+
+\begin{theorem}[Free-homotopy one-dimensional obstruction]
+\label{thm:tc1-main}
+Suppose $X \in \mathcal{T}(\mathcal{C}_1)$. Then for every basepoint $x \in X$:
+\begin{enumerate}
+  \item $\pi_n(X, x) = 0$ for all $n \ge 2$;
+  \item $\pi_1(X, x)$ is torsion-free;
+  \item $H_n(X; \Z) = 0$ for all $n \ge 2$, and $H_j(X; \Z)$ is torsion-free
+    for all $j \ge 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof outline]
+By compactness and metrizability of the test domain $A$ (such as $I^n$, $M_m$,
+or a finite simplex-gluing complex capturing $m v = 0$), any homotopy or
+homology relation in $X$ lifts along a single continuous map $f \colon A \to X$.
+Choosing a free-homotopy factorisation $f \simeq i \circ g$ with
+$g \colon A \to B$ and $B \in \mathcal{C}_1$, first note that any free homotopy
+preserving an $n$-sphere or relation complex kills the invariant in $X$
+provided it vanishes in $B$. Applying classical Eilenberg--Whyburn
+monotone--light factorisation to $g$ into the Hausdorff space $B$ yields a
+monotone quotient $p \colon A \to Y$ followed by a light map $q \colon Y \to B$
+with $Y$ compact metrizable, locally connected, and satisfying $\dim Y \le 1$.
+
+For higher homotopy groups and torsion in $\pi_1$, every continuous circle-valued
+map on the domain (the cube $I^n$ for $n \ge 2$, or the mapping cone $M_m$, both
+of which satisfy $H^1(A; \Z) = 0$---meaning every continuous map $A \to S^1$
+unwraps continuously to $\R$, because on $I^n$ there are no loops at all and on
+$M_m$ an $m$-multiple of the boundary loop bounds a disk while $\Z$ has no
+torsion) admits a continuous real argument. Because the
+fibres of $p$ are connected, real arguments descend across $p$, and since
+$\dim Y \le 1$ allows circle-valued maps on closed subsets to extend over $Y$,
+the quotient $Y$ cannot contain any simple closed curve: $Y$ is a
+\emph{dendrite} (a compact, connected, locally connected metric space
+containing no embedded circle, essentially a metric tree). An explicit
+arc-contraction construction then contracts any dendrite relative to a chosen
+basepoint, trivialising both higher sphere maps and $m$-torsion loops. For
+singular homology relations $m v = 0$, the finite gluing domain $A$ is locally
+path connected and semilocally simply connected, so $\pi_1(A)$ is finitely
+generated; winding numbers into $\Z$ supported off a point $y \in Y$ vanish on
+loops over a common connected neighbourhood $U$ of $y$, forcing $Y$ to be
+locally circle-free, and a finite Mayer--Vietoris induction (stitching homology
+across two open sets whose intersection has simpler homology) over a
+circle-free cover kills $H_j(Y; \Z)$ for $j \ge 2$ and rules out torsion in
+$H_1(Y; \Z)$.
+\end{proof}
+
+Surprisingly many non-Hausdorff spaces belong to $\mathcal{T}(\mathcal{C}_1)$:
+\begin{enumerate}
+  \item Every weak Hausdorff space with $\dim X \le 1$ (since $f(A)$ is itself
+    compact Hausdorff with $\dim f(A) \le 1$).
+  \item Every US space with a countable dispersion set, with \emph{no} dimension
+    hypothesis (as we prove in \cref{sec:monotone-light-nonhausdorff}, the
+    coincidence quotient $Y = A/{\sim}$ injects continuously into $X$ and
+    inherits $\dim Y \le 1$ by pulling back the countable dispersion set via
+    Urysohn partitions).
+  \item Every space of dimension at most~$1$ (or with a countable dispersion set)
+    in which every point has a closed specialisation and closed points can be
+    separated by disjoint open sets from countable closed discrete sets missing
+    them: picking one closed specialisation $r(a) \in \cl{\{f(a)\}}$ for each
+    $a \in A$ yields a continuous map $r \colon A \to X$ into a Hausdorff
+    $1$-dimensional compact image, and holding $f$ constant on $[0, 1)$ while
+    switching to $r$ at time $t = 1$ defines an explicit free homotopy $f \simeq r$.
+\end{enumerate}
+
+\section{Non-Hausdorff Monotone--Light Factorisation}
+\label{sec:monotone-light-nonhausdorff}
+
+When $X$ fails to be Hausdorff, Eilenberg--Whyburn monotone--light
+factorisation of a continuous map $f \colon A \to X$ from a compact Hausdorff
+space $A$ fails in general because a limit in the Vietoris hyperspace
+$\mathcal{K}(A)$ of continua on which $f$ is constant need not map to a
+singleton in $X$. Yet it cannot map to an arbitrary set either.
+
+\begin{definition}[Contact sets]
+A subset $B \subseteq X$ is a \emph{finite-contact set} if every nonempty
+finite family of open subsets of $X$ meeting $B$ has nonempty common
+intersection, and a \emph{pairwise contact set} if any two open subsets of
+$X$ meeting $B$ intersect. A space $X$ has \emph{countable compact contacts}
+if every compact finite-contact subset of $X$ is countable.
+\end{definition}
+
+If $K \in \mathcal{K}(A)$ lies in the Vietoris closure of continua on which
+$f$ is constant, then any finite collection of open sets in $X$ meeting $f(K)$
+pulls back to a basic Vietoris hit-neighbourhood of $K$, which must contain an
+approximating continuum whose single image point lies in all those open sets.
+Thus $f(K)$ is a compact finite-contact set. Whenever $X$ is $T_1$ (making
+point preimages closed) and has countable compact contacts, $f(K)$ is countable,
+partitioning the continuum $K$ into countably many pairwise disjoint nonempty
+closed fibres; Sierpi{\'n}ski's continuum theorem collapses $f(K)$ to a point!
+Consequently, the equivalence relation on $A$ identifying points in the same
+connected component of a fibre of $f$ is closed in $A \times A$, giving a
+compact Hausdorff quotient $Y$.
+
+Three clean classes turn out to satisfy countable compact contacts without any
+Hausdorffness:
+
+\begin{proposition}[Noetherian contact subspaces]
+In any hereditarily paracompact space $X$ (no separation assumed), every
+pairwise contact subset $B \subseteq X$ is Noetherian (every subset of $B$ is
+compact). If moreover $X$ has a countable dispersion set, every pairwise
+contact subset of $X$ is countable.
+\end{proposition}
+
+\begin{proof}
+Let $A \subseteq B$ be nonempty and pass to $T = A \cup (X \setminus \cl{A})$,
+in which $A$ is closed. Any two relatively open subsets of $T$ meeting $A$
+still intersect inside $T$, because their ambient open lifts meet in $X$,
+either inside $X \setminus \cl{A} \subseteq T$ or inside $\cl{A}$ and hence
+in $A$. Given an open cover of $A$ in $T$, augment it by $T \setminus A$ and
+take a locally finite open refinement $\mathcal{V}$ in $T$ using hereditary
+paracompactness of $X$. Fixing $a \in A$, choose a neighbourhood $W$ of $a$ in
+$T$ meeting only finitely many members of $\mathcal{V}$. Since every member
+of $\mathcal{V}$ meeting $A$ must intersect $W$, those finitely many members
+already cover $A$. Thus every subset of $B$ is compact, so $B$ is Noetherian.
+In a Noetherian space, irreducible components are finite in number and every
+totally disconnected subspace is finite; subtracting a countable dispersion set
+from $B$ leaves a finite set, so $B$ is countable.
+\end{proof}
+
+Direct arguments establish countable compact contacts also for locally
+Hausdorff spaces and finite-dimensional $T_1$ spaces. Combined with a
+dimension bound for light maps into $T_1$ dispersion spaces---if $Y$ is
+$\sigma$-compact regular $T_1$ and maps with totally disconnected fibres into
+a $T_1$ space $X$ with a countable dispersion set, then $\dim Y \le 1$---this
+places every $T_1$ space with countable compact contacts and a countable
+dispersion set (in particular every hereditarily paracompact $T_1$ or locally
+Hausdorff space with a countable dispersion set, and via the Kolmogorov quotient
+every finite-dimensional $R_0$ space with a countable dispersion set) inside
+$\mathcal{T}(\mathcal{C}_1)$, giving the full homotopy and homology conclusions
+of \cref{thm:tc1-main}.
+
+\section{Circles, Finite Graphs, and Circle-Product Groups}
+\label{sec:circles-graphs}
+
+The $1$-dimensional package sharpens dramatically when cut points are absent.
+In classical continuum theory, Eda classified the first homology of
+$1$-dimensional Peano continua and S{\o}rensen--Thiel characterised finite graphs
+via finite generation of $\pi_1$. Under either weak Hausdorffness with
+$\dim X \le 1$ or the US axiom with a countable dispersion set, \emph{neither
+compactness nor Hausdorffness needs to be assumed}: both follow as
+conclusions.
+
+\begin{theorem}[Finite-graph dichotomy without Hausdorffness]
+Let $X$ be a connected, locally path-connected space with $|X| \ge 2$ and no cut
+point ($X \setminus \{x\}$ is connected for every $x \in X$), and suppose
+either $X$ is weak Hausdorff with $\dim X \le 1$ or $X$ is US with a countable
+dispersion set.
+\begin{enumerate}
+  \item If $X$ is not homeomorphic to a finite graph (the geometric realisation
+    of a finite multigraph), then there exists a single sequence
+    $(e_n)_{n \in \N}$ of continuous injections $S^1 \to X$ whose homology classes
+    $([e_n]_R)_{n \in \N}$ are linearly independent in $H_1(X; R)$
+    simultaneously for every nonzero commutative unital ring $R$.
+  \item Consequently, if $\operatorname{rank}_R H_1(X; R) < \aleph_0$ for even
+    one nonzero commutative unital ring $R$---or if $\pi_1(X)$ is finitely
+    generated---then $X$ is compact, Hausdorff, and homeomorphic to a finite
+    graph.
+  \item If $\operatorname{rank}_R H_1(X; R) \le 1$ for some nonzero
+    commutative unital ring $R$, or if $\pi_1(X)$ is abelian, then $X \cong S^1$.
+\end{enumerate}
+\end{theorem}
+
+The idea is an inductive ear attachment paired with a compact $1$-dimensional
+factorisation. Any continuous map from a first-countable compact Hausdorff
+domain into $X$ factors injectively through a compact Hausdorff space $K$ with
+$\dim K \le 1$, preserving exact coincidences of paths and simplices. Because
+maps to $S^1$ extend from closed subsets of $K$, any linearly ordered chain of
+injected circles each having a point missed by all subsequent circles yields
+linearly independent classes in $H_1(X; R)$ over every nonzero ring $R$.
+Conversely, if an ear-building process starting from a simple path ever covers
+all of $X$ in finitely many paths meeting only at endpoints, deleting all edge
+midpoints leaves an open set $W$ whose path components isolate vertices inside
+incident half-edges, recovering Hausdorffness from local path connectedness
+and upgrading the compact bijection from the geometric graph to a
+homeomorphism.
+
+Pairing this two-circle rigidity with a continuous coset-section theorem
+yields an exact classification of topological groups with countable dispersion
+sets and essential loops:
+
+\begin{theorem}[Coset sections and circle-product groups]
+\label{thm:circle-products}
+\begin{enumerate}
+  \item Let $G$ be a topological group (with no separation axiom assumed on
+    $G$) and let $H \le G$ be a closed, first-countable subgroup of countable
+    index (not necessarily normal). Every continuous section defined on a
+    closed subset of $G/H$ extends to a global continuous section of $q \colon
+    G \to G/H$, giving a homeomorphism $G \cong H \times (G/H)$.
+  \item A Hausdorff space $X$ admits a compatible topological group structure,
+    has a countable dispersion set, and contains an essential loop if and only
+    if $X \cong S^1 \times Y$ for the underlying space $Y$ of a countable
+    Hausdorff topological group. When $X$ is also first-countable, $Y$ is
+    homeomorphic to a nonempty finite discrete space, discrete $\N$, or $\Q$.
+\end{enumerate}
+\end{theorem}
+
+Because translating one embedded circle $e \colon S^1 \hookrightarrow G$ along
+paths preserves its homology class, the two-circle rigidity theorem forces all
+translates $e_x(S^1)$ along a path component to coincide with one fixed circle
+$H$. Connectedness and the countable dispersion set force $H$ to be compact,
+closed, first-countable, and of countable index, at which point the coset
+section splits $G$ as $S^1 \times (G/H)$ and topological factor cancellation
+recovers $Y \cong G/H$ uniquely.
+
+\section{Adherence Cores, Local Freeness, and Mal'cev's Theorem}
+\label{sec:adherence-cores}
+
+What happens if we drop \emph{every} factorisation assumption and work directly
+with the covering dimension $\dim X \le 1$ of an arbitrary space? Here a subtle
+double obstacle blocks the classical Curtis--Fort nerve argument: compact
+supports need not have compact closures, and a global cover need not have a
+global order-$2$ refinement. Both obstacles yield to an algebraic theorem and a
+covering construction called the \emph{adherence core}.
+
+\begin{definition}[Finite partial lifts and adherence cores]
+A group $G$ admits \emph{finite partial lifts} into its free group $F(G)$ if
+for every finite subset $S \subseteq G$ there is a map $s \colon S \to F(G)$
+whose composition with the canonical quotient $F(G) \twoheadrightarrow G$ is
+the identity on $S$ and satisfying $s(ab) = s(a)s(b)$ whenever $a, b, ab \in S$.
+
+Given a space $X$ and a downward directed family $\mathcal{D} = (D_i)$ of
+closed sets with empty intersection, its \emph{adherence core} is
+\[
+  \Core(\mathcal{D}) = \bigcap_i \bigcap_{\substack{V \supseteq D_i \\ V \text{ open}}} \cl{V}.
+\]
+\end{definition}
+
+First comes the exact algebraic theorem classifying finite partial lifts:
+
+\begin{theorem}[Algebraic equivalence with local freeness]
+A group $G$ admits finite partial lifts into $F(G)$ if and only if $G$ is
+\emph{locally free} (every finitely generated subgroup of $G$ is free), and
+equivalently if and only if every homomorphism from a finitely presented group
+into $G$ lifts along $F(G) \twoheadrightarrow G$.
+\end{theorem}
+
+\begin{proof}[Proof sketch]
+If $H = \langle T \rangle \le G$ ($T$ finite) is generated in a group with
+finite partial lifts, choose a free quotient $H_0 = F(T)/N_0$ through which
+$q \colon F(T) \twoheadrightarrow H$ factors, picking $H_0$ of minimal finite
+rank (bounded by $|T|$). If $N_0 \subsetneq \ker q$, a finite section for
+$H_0$ writes $N_0$ as the normal closure of a finite set $E_0$. Applying a
+finite partial lift to $T \cup T^{-1}$ and all suffix evaluations of
+$E_0 \cup \{w\}$ for one $w \in \ker q \setminus N_0$ produces a homomorphism
+$F(T) \to F(G)$ factoring $q$ whose kernel $N_1$ strictly contains $N_0$. Since
+$H_1 = F(T)/N_1$ embeds inside $F(G)$, the Nielsen--Schreier theorem (every
+subgroup of a free group is free) forces $H_1$ to be free; minimality of rank
+forces $H_0 \cong H_1$, yielding a surjective non-injective endomorphism of a
+finitely generated free group. Free groups embed residually into finite
+symmetric groups, and Mal'cev's Hopfian theorem (no finitely generated
+residually finite group is isomorphic to a proper quotient of itself) rules out
+such an endomorphism, a contradiction. Thus $N_0 = \ker q$ and $H$ is free.
+\end{proof}
+
+Topologically, suppose $X$ has \emph{local control of parallel paths}: every
+point has an open neighbourhood in which any two paths sharing endpoints are
+homotopic in $X$ relative to endpoints. On any open cover $(U_i)_{i \in I}$ of
+order at most~$2$ covering a compact set (or all of $X$), a fixed choice
+function $\alpha(z) \in \{i : z \in U_i\}$ is constant on every double overlap
+$U_i \cap U_j$ ($i \ne j$), so route-valued chart labels $g_i(z) \in
+\pi_1(X,x)$ lift to $[g_{\alpha(z)}(z)] \cdot [g_{\alpha(z)}(z)^{-1} g_i(z)]
+\in F(\pi_1(X,x))$ with cancelling increments on overlaps!
+
+To manufacture order-$2$ refinements over compact supports in $\dim X \le 1$
+even when compact sets lack compact closures, a \emph{double-shrinking theorem}
+splits the compact set $K$ around $\Core(\mathcal{D})$: if
+$\cl{K \cap \Core(\mathcal{D})}$ avoids some $D_M$, a first order-$2$ shrinking
+covers $K \cap \Core(\mathcal{D})$ by sets $W_y$ ($y \in M$) and pushes the
+complement $D_M$ into a single residual set $W_0$. The leftover compact piece
+$L = K \setminus \bigcup_{y \in M} W_y$ misses $\Core(\mathcal{D})$, so
+finitely many open expansions of terms $D_i$ intersect inside $W_0$ to an open
+set $E \supseteq D_N$ avoiding $L$; a second order-$2$ shrinking $(V_x)_{x \in N},
+V_0$ of $(U_x)_{x \in N}, E$ leaves combined sets $(V_x)$ and $(V_0 \cap W_y)$
+of total multiplicity at most~$2$ everywhere!
+
+\begin{theorem}[Local and global freeness of $\pi_1$ in dimension at most~$1$]
+Let $X$ have covering dimension $\dim X \le 1$ and local control of parallel
+paths.
+\begin{enumerate}
+  \item If $X$ is either $R_0$, or every point of $X$ has compact closure and
+    closed countably compact subsets of $X$ are compact (in particular, if $X$
+    is submetacompact or countably metacompact and meta-Lindel{\"o}f), then
+    $\pi_1(X, x)$ is locally free at every $x \in X$ (and free whenever
+    finitely generated).
+  \item If $X$ is compact (with no separation axioms whatsoever) or
+    paracompact normal (by Dowker's finite-order refinement theorem), then
+    $X$ admits global order-$2$ open refinements and $\pi_1(X, x)$ embeds into
+    $F(\pi_1(X, x))$, so $\pi_1(X, x)$ is a free group at every $x \in X$.
+\end{enumerate}
+\end{theorem}

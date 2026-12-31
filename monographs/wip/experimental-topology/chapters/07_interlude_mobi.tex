@@ -1,0 +1,91 @@
+\chapter{Interlude II: Four-Step Open-Bicompact Factorizations}
+\label{ch:mobi}
+
+How far from metrizable can a space be if it is still reachable from a
+metrizable space by a short finite chain of open continuous surjections with
+compact Hausdorff fibres (called \emph{open-bicompact} maps)? Arbitrary open
+continuous images of metric spaces can be quite wild (indeed, every
+first-countable space is an open continuous image of a metric space), whereas
+requiring every point preimage to be compact Hausdorff preserves point-countable
+bases. Taking this stability property as a starting point, Arhangel'ski\u{\i}
+defined the hierarchy $\mathrm{MOBI}$ to classify spaces obtained by finite
+compositions of open-bicompact maps from metrizable spaces, with separation
+imposed at every intermediate stage: $\Mobione$ ($T_1$), $\Mobitwo$ (Hausdorff),
+$\mathrm{MOBI}_3$ (regular $T_1$), and $\mathrm{MOBI}_4$ (normal $T_1$).
+
+A classic bundle of problems collected by Bennett and Chaber asked~\cite{van-mill-reed-1990-open-problems,lin-zhang-2015-point-countable-questions}:
+do $\Mobione$ and $\Mobitwo$ simply coincide with the classes of $T_1$ and
+Hausdorff spaces having a \emph{point-countable base} (a base in which each
+point lies in at most countably many basic open sets)? Do they stabilise at a
+finite generation height? Does every Hausdorff space in $\Mobione$ belong to
+$\Mobitwo$? And are both classes preserved by \emph{perfect maps} (closed
+continuous surjections with compact fibres) and countable products?
+
+Every single one of these questions admits an affirmative answer in $\ZFC$, and
+the generation height collapses all the way down to \textbf{four} steps.
+
+\begin{theorem}[Complete classification of $\Mobione$ and $\Mobitwo$]
+\label{thm:mobi-four}
+\begin{enumerate}
+  \item A topological space belongs to $\Mobione$ if and only if it is $T_1$ and
+    has a point-countable base; it belongs to $\Mobitwo$ if and only if it is
+    Hausdorff and has a point-countable base.
+  \item Both classes stabilise at generation height~$4$: every $T_1$ (resp.\
+    Hausdorff) space $X$ with a point-countable base factors as a four-step
+    composition of open-bicompact continuous surjections
+    \[
+      M \longrightarrow N \longrightarrow Z \longrightarrow Y \longrightarrow X,
+    \]
+    where $M$ is metrizable and $N, Z, Y$ are all $T_1$ (and all Hausdorff
+    whenever $X$ is Hausdorff).
+  \item Consequently, $\Mobione \cap T_2 = \Mobitwo$, both $\Mobione$ and
+    $\Mobitwo$ are closed under countable Cartesian products, every $T_1$
+    perfect image of a space in $\Mobione$ lies in $\Mobione$, and every
+    Hausdorff perfect image of a space in $\Mobitwo$ lies in $\Mobitwo$.
+\end{enumerate}
+\end{theorem}
+
+Necessity uses an elementary Mi\v{s}\v{c}enko-style compactness bound: every
+compact subset of a $T_1$ space meets only countably many members of any
+point-countable base, allowing point-countable bases to push forward across
+each open-bicompact map.
+
+The delight is the explicit four-step converse construction starting from an
+arbitrary $T_1$ space $X$ with a point-countable base $\mathcal{B}$:
+
+\begin{enumerate}
+  \item \textbf{Marker expansion $Y \to X$:} Fix for each $x \in X$ a
+    surjection $\N \twoheadrightarrow \{B \in \mathcal{B} : x \in B\}$. A point
+    of $Y$ consists of $x$ together with a countable sequence of optional
+    slots, each holding at most one basic set containing $x$. Subbasic open
+    sets record active labels, individual slot assignments, whether a basic set
+    at $x$ has been marked in some slot, and whether an active label differs
+    from the required label at a given level. Fibres are compact by Tychonoff,
+    Hausdorff inside each fibre by opposite slot tests, and the projection
+    $Y \to X$ is open because any finite prefix of slots extends to mark
+    every active label.
+  \item \textbf{Tagged-word space $Z \to Y$:} Over each $y \in Y$ and each
+    level $i \in \N$, attach the one-point compactification of the discrete set
+    of tagged finite words of pairwise distinct active labels ending in the
+    required label at level~$i$ (when one is assigned). Prefix and exclusion
+    tests (plus exact/co-singleton tests when no label is required) keep the
+    fibres compact Hausdorff and permit finite lifts across changing required
+    labels via fresh tags. Restricting tests to points already displaying all
+    their finitely many labels endows $Z$ with a \emph{$\sigma$-point-finite
+    open subbasis} (a subbasis partitioned into countably many layers, in each
+    of which any point lies in only finitely many sets) and preserves
+    Hausdorffness when $X$ is Hausdorff.
+  \item \textbf{Flag-space reduction $M \to N \to Z$:} Any $T_1$ space $Z$
+    with a $\sigma$-point-finite open subbasis embeds into a countable power
+    of the space of finite subsets of an index set under positive membership
+    tests. Representing each finite set $A$ by a finite mark paired with a
+    sequence of finite sets whose union lies in $A$ yields two open-bicompact
+    maps from a metrizable source (first forgetting the marks, then forgetting
+    the sequence); taking countable powers and pulling back over $Z$ completes
+    $M \to N \to Z$ with $M$ metrizable and $N$ matching the separation ($T_1$
+    or $T_2$) of $Z$.
+\end{enumerate}
+
+Four open-bicompact steps capture the entire point-countable-base universe.
+By contrast, the Filippov--Burke--Michael theorem handles perfect images
+immediately once the characterization via point-countable bases is in hand.
