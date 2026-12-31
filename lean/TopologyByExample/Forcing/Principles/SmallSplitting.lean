@@ -14,6 +14,7 @@ public import TopologyByExample.Forcing.MartinAxiom.MathiasPrikry
 public import TopologyByExample.Forcing.MartinAxiom.SmallSubposets
 public import TopologyByExample.Theorems.TinyBundle001
 import TopologyByExample.Axioms.Independence.CardinalCharacteristics
+import TopologyByExample.Forcing.Ambient.Cardinals
 import TopologyByExample.Forcing.Principles.Sentences
 
 /-!

@@ -77,12 +77,12 @@ theorem coding : BoundedQSet.RowCoding V B A e (Cnd V B A e Y) (fun i T ↦
   refine ⟨S.memB, S.memA, S.meme, S.memC, S.code, S.tower, S.mem_iff,
     mem_codeP.mpr ⟨rndBinSeqs_mem, .inl rfl⟩, fun l _ ↦ ?_⟩
   by_cases hl : l ∈ Y
-  · refine ⟨∅, empty_mem_zfNat_two, fun p q hp h ↦ ⟨fun _ ↦ ev_iff.mpr ?_, fun h ↦ (h hl).elim⟩⟩
+  · refine ⟨∅, zero_mem_two, fun p q hp h ↦ ⟨fun _ ↦ ev_iff.mpr ?_, fun h ↦ (h hl).elim⟩⟩
     filter_upwards [ev_iff.mp (hp.1 hl), h] with k h₁ h₂ hkA hh
     exact (h₂ hkA _ zfNat_one_mem_two hh).elim (h₁ hkA) zfNat_one_ne_empty
   · refine ⟨zfNat 1, zfNat_one_mem_two, fun p q hp h ↦ ⟨fun h ↦ (hl h).elim, fun _ ↦ fr_iff.mpr ?_⟩⟩
     refine ((fr_iff.mp (hp.2 hl)).and_eventually h).mono fun k ⟨⟨hkA, h₁⟩, h₂⟩ ↦ ⟨hkA, fun hh ↦ ?_⟩
-    exact (h₂ hkA _ empty_mem_zfNat_two hh).elim h₁ fun h ↦ zfNat_one_ne_empty h.symm
+    exact (h₂ hkA _ zero_mem_two hh).elim h₁ fun h ↦ zfNat_one_ne_empty h.symm
 
 end Setting
 

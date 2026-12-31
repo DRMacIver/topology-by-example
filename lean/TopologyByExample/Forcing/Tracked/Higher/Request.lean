@@ -44,7 +44,7 @@ variable (R : Request.{u})
 def ordinary {Ψ : Set ZFSet.{u} → ZFSet.{u} → Prop}
     (hΨ : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ Ψ T (ρ 0)) : Request.{u} where
   test V o _ p C := Ψ V (ZFSet.pair (ZFSet.pair o p) C)
-  uniform := (FormulaMeta.pureFormula_toUniform hΨ).substitute
+  uniform := (TreePoset.Uniform.of_pure hΨ).substitute
     (.last (.pair (.pair (.var 0) (.var 2)) (.var 3)))
 
 /-- The parameter supplied to the iterand. -/
@@ -83,7 +83,7 @@ theorem pure_later : PureFormula fun T (ρ : ℕ → ZFSet.{u}) ↦ R.later T (�
 /-- Require a further good order that meets the request in all its extensions. -/
 def prepare : Request.{u} where
   test V o a p C := AfterF R.pure_later V (ZFSet.pair (ZFSet.pair o p) (input o a p C))
-  uniform := (FormulaMeta.pureFormula_toUniform (pure_afterF R.pure_later)).substitute
+  uniform := (TreePoset.Uniform.of_pure (pure_afterF R.pure_later)).substitute
     (.last (.pair (.pair (.var 0) (.var 2)) (.pair
       (.pair (.pair (.var 0) (.var 1)) (.var 2)) (.var 3))))
 

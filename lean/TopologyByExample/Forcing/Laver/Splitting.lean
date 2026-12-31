@@ -138,13 +138,13 @@ private theorem tree_nowhereDense {ι D n m : ZFSet.{u}} (hι : IsInjection natP
         · exact (code_inj hι hc h).1 ▸ hp
         · exact (empty_ne_zfNat_one (code_inj hι hc h).2).elim
       · obtain ⟨t, ht, hst, hd, hfill⟩ :=
-          extend_const_mem_rndBinSeqs hs empty_mem_zfNat_two (j + 1)
+          extend_const_mem_rndBinSeqs hs zero_mem_two (j + 1)
         have hp := hfill _ (hd (zfNat_mem_iff.mpr j.lt_succ_self)) (hlate _ _ ha hz hc)
         refine ⟨t, ht, hst, fun b _ ↦ ⟨fun h ↦ ?_, fun h ↦ ?_⟩⟩
         · exact (empty_ne_zfNat_one (code_inj hι hc h).2.symm).elim
         · exact (code_inj hι hc h).1 ▸ hp
     · push Not at h
-      exact ⟨s, hs, fun _ h ↦ h, fun a ha ↦ ⟨fun hc ↦ (h a ha _ empty_mem_zfNat_two hc).elim,
+      exact ⟨s, hs, fun _ h ↦ h, fun a ha ↦ ⟨fun hc ↦ (h a ha _ zero_mem_two hc).elim,
         fun hc ↦ (h a ha _ zfNat_one_mem_two hc).elim⟩⟩
   obtain ⟨t, ht, hst, hp⟩ := key
   exact ⟨t, ht, hst, fun h ↦ (ZFSet.mem_sep.mp h).2 i hi hmi hid hp⟩
@@ -349,7 +349,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
   obtain ⟨B, hB, hBh⟩ := hGh D (sep_mem_of_definable hE hQ) (by
     intro n hn m hm
     by_cases h0 : n = ∅
-    · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ empty_mem_zfNat_two m hm
+    · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ zero_mem_two m hm
       exact ⟨i, hi, hmi, ZFSet.mem_sep.mpr ⟨ZFSet.pair_mem_prod.mpr ⟨hn, hi⟩,
         n, hn, i, hi, rfl, a, ha, .inl ⟨h0, hc⟩⟩⟩
     · obtain ⟨i, hi, hmi, a, ha, hc⟩ := late _ zfNat_one_mem_two m hm
@@ -369,7 +369,7 @@ theorem splittingNumberEqAleph1In (h : SmallHittingIn M) : SplittingNumberEqAlep
     obtain ⟨a, rfl⟩ := mem_omega_iff.mp (hAi.1 ha)
     refine zfNat_mem_iff.mpr (Nat.lt_of_not_le fun hle ↦ ?_)
     exact ZFSet.mem_asymm hbi (hb _ z i (zfNat_mem_iff.mpr (by omega)) hz hc)
-  have row0 := big ∅ empty_mem_zfNat_two ∅ he' fun i hd ↦ (by
+  have row0 := big ∅ zero_mem_two ∅ he' fun i hd ↦ (by
     obtain ⟨_, _, _, _, hq, a, ha, h⟩ := (ZFSet.mem_sep.mp hd).2
     obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp hq
     exact ⟨a, ha, (h.resolve_right fun h ↦ h.1 rfl).2⟩)

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.BoundedQSet.Extend
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.Submodels.CountableModel
 import Mathlib.Order.Filter.Finite
 import TopologyByExample.Forcing.Definability.Choice

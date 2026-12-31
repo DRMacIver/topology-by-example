@@ -96,7 +96,7 @@ theorem cohenPoset_exists_eventuallySplits (M : CTM.{u}) {G : Set ZFSet.{u}}
         ZFSet.pair (ZFSet.pair i n) v ∈ q := by
     have hvM : v ∈ M.carrier := trans (trans omega_mem (zfNat_mem_omega 2)) hv
     have hmM := trans hωM hm
-    refine meets_of_cofinal hG (by zfdef) fun p hp ↦ ?_
+    refine hG.meets_of_refinements (by zfdef) fun p hp ↦ ?_
     have hpP := hG.subset hp
     obtain ⟨k, hk, -, hkn⟩ := exists_undecided hκ hpP i hm
     obtain ⟨n, hnω, hkn', hn⟩ := hinf k hk

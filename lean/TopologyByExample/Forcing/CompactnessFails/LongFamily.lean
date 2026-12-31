@@ -1,7 +1,7 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
@@ -11,6 +11,7 @@ public import TopologyByExample.Forcing.Cardinals.DominatingSentence
 public import TopologyByExample.Forcing.Cohen.Dominating
 public import TopologyByExample.Forcing.Combinatorics.Scales
 public import TopologyByExample.Forcing.Sequence.BinaryAll
+import TopologyByExample.Forcing.Model.FunctionValues
 
 /-!
 # Unbounded families of length `ω₂`
@@ -23,6 +24,8 @@ public import TopologyByExample.Forcing.Sequence.BinaryAll
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -34,11 +37,6 @@ namespace TopologyByExample.Forcing.CompactnessFails
 open TransitiveModel CanjarIteration Scale
 
 variable {N : Set ZFSet.{u}} [TransitiveModel N]
-
-theorem pair_apply {F ξ a b : ZFSet.{u}} (hF : ZFSet.IsFunc a b F) (hξ : ξ ∈ a) :
-    ZFSet.pair ξ (apply F ξ) ∈ F := by
-  obtain ⟨y, hy, -⟩ := hF.2 ξ hξ
-  rwa [apply_eq_of_mem (isFunction_of_isFunc hF) hy]
 
 /-- If `𝔟` is not `ℵ₁`, then a set of at most `ℵ₁` functions has a strict upper bound. -/
 private theorem exists_strict_bound (hb : ¬ BoundingNumberEqAleph1In N) {E : ZFSet.{u}}
@@ -61,7 +59,7 @@ private theorem exists_strict_bound (hb : ¬ BoundingNumberEqAleph1In N) {E : ZF
   have h1 := hle n hn hmn
   have hgf := (mem_omegaFunsIn.mp (hEF hg)).2
   have hhn := apply_mem_codomain hhf hn
-  have h2 := hks n hn _ hhn (pair_apply hhf hn)
+  have h2 := hks n hn _ hhn (pair_apply_mem_of_isFunc hhf hn)
   rw [apply_eq_of_mem (isFunction_of_isFunc hkf) hnb] at h2
   rw [apply_eq_of_mem (isFunction_of_isFunc hgf) hna] at h1
   obtain ⟨a, rfl⟩ := mem_omega_iff.mp ha
@@ -100,7 +98,7 @@ private theorem exists_long_scale (hb : ¬ BoundingNumberEqAleph1In N)
                 obtain ⟨ξ, hξ⟩ := mem_ran.mp hg
                 exact ⟨ξ, (ZFSet.pair_mem_prod.mp (htf.1 hξ)).1, hξ⟩⟩)
             (hasInjectionIn_of_mem_cardSuccIn aleph1In_mem hη'))
-        exact ⟨h, hh, trivial, fun ξ hξ ↦ hht _ (mem_ran.mpr ⟨ξ, pair_apply htf hξ⟩)⟩
+        exact ⟨h, hh, trivial, fun ξ hξ ↦ hht _ (apply_mem_ran_of_isFunc htf hξ)⟩
   refine ⟨T, hT, hTf, hTi, fun g hg ↦ ?_⟩
   obtain ⟨η, hη, hηg⟩ := hfs g hg
   exact ⟨η, hη, apply_eq_of_mem (isFunction_of_isFunc hff) hηg ▸ (hTb η hη).1⟩
@@ -135,7 +133,7 @@ theorem not_dominatingNumberEqAleph1In_of_family {B T : ZFSet.{u}} (hB : B ∈ N
       unfold Definable2
       zfdef) fun g hg ↦ by
         obtain ⟨hgN, hgf⟩ := mem_omegaFunsIn.mp (hEF hg)
-        exact hu g hgN fun n hn ↦ ⟨_, apply_mem_codomain hgf hn, pair_apply hgf hn⟩
+        exact hu g hgN fun n hn ↦ ⟨_, apply_mem_codomain hgf hn, pair_apply_mem_of_isFunc hgf hn⟩
   have hr := ran_mem hs
   have hrs : ran s ⊆ aleph2In N := fun y hy ↦ by
     obtain ⟨x, hx⟩ := mem_ran.mp hy
@@ -151,7 +149,7 @@ theorem not_dominatingNumberEqAleph1In_of_family {B T : ZFSet.{u}} (hB : B ∈ N
   have hρf := (mem_omegaFunsIn.mp (hT ρ hρ)).2
   obtain ⟨g, hg, k, hk, hle⟩ := hd _ (hT ρ hρ)
   have hgf := (mem_omegaFunsIn.mp (hEF hg)).2
-  have hsg := mem_ran.mpr ⟨g, pair_apply hsf hg⟩
+  have hsg := apply_mem_ran_of_isFunc hsf hg
   obtain ⟨m, hm, h⟩ := hinc _ (hrs hsg) ρ hρ (hρs hsg)
   obtain ⟨a, rfl⟩ := mem_omega_iff.mp hm
   obtain ⟨b, rfl⟩ := mem_omega_iff.mp hk

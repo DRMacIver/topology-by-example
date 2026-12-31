@@ -1,12 +1,13 @@
 /-
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2026 David R. MacIver, Vinicius de Oliveira Rodrigues. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
-Authors: David R. MacIver
+Authors: David R. MacIver, Vinicius de Oliveira Rodrigues
 -/
 module
 
 public import TopologyByExample.Forcing.CompactnessFails.Exhaustion
 import TopologyByExample.Forcing.Definability.Choice
+import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Model.Naturals
 
 /-!
@@ -22,6 +23,8 @@ Let `N` be a transitive model which contains an increasing sequence of transitiv
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver.
+The use of the shared forcing lemmas was written by Codex (OpenAI's AI model)
+working under the direction of Vinicius de Oliveira Rodrigues.
 -/
 
 public section
@@ -94,34 +97,17 @@ private theorem exists_dominating_seq (hV : IsLevels N₀ N V)
   exact ⟨F, hF, hFf, fun β hβ f hf hff ↦ h β hβ f (mem_omegaFunsIn.mpr ⟨hV.sub β hβ hf, hff⟩)
     ((hSV β hβ f hff.1).mpr hf)⟩
 
-/-- The range of a sequence of length `ω₁` has size at most `ℵ₁`. -/
-private theorem hasInjectionIn_ran {F B : ZFSet.{u}} (hF : F ∈ N)
-    (hFf : ZFSet.IsFunc (aleph1In N) B F) : HasInjectionIn N (ran F) (aleph1In N) :=
-  hasInjectionIn_of_hasSurjectionIn (ran_mem hF) aleph1In_mem ⟨F, hF, ⟨fun z hz ↦ by
-    obtain ⟨x, hx, y, -, rfl⟩ := ZFSet.mem_prod.mp (hFf.1 hz)
-    exact ZFSet.pair_mem_prod.mpr ⟨hx, mem_ran.mpr ⟨x, hz⟩⟩, hFf.2⟩, fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact ⟨x, (ZFSet.pair_mem_prod.mp (hFf.1 hx)).1, hx⟩⟩
-
-private theorem apply_mem_ran {F B β : ZFSet.{u}} (hFf : ZFSet.IsFunc (aleph1In N) B F)
-    (hβ : β ∈ aleph1In N) : apply F β ∈ ran F :=
-  mem_ran.mpr ⟨β, pair_apply_mem (isFunction_of_isFunc hFf) (dom_eq_of_isFunc hFf ▸ hβ)⟩
-
-private theorem ran_subset {F B : ZFSet.{u}} (hFf : ZFSet.IsFunc (aleph1In N) B F) : ran F ⊆ B :=
-  fun y hy ↦ by
-    obtain ⟨x, hx⟩ := mem_ran.mp hy
-    exact (ZFSet.pair_mem_prod.mp (hFf.1 hx)).2
-
 /-- If there are dominating functions for each of the submodels, then `𝔡 = ℵ₁`. -/
 theorem IsLevels.dominatingNumberEqAleph1In (hV : IsLevels N₀ N V)
     (hd : ∀ β ∈ aleph1In N, ∃ h ∈ omegaFunsIn N, ∀ f ∈ V β, ZFSet.IsFunc ZFSet.omega ZFSet.omega f →
       EventuallyLe f h) : DominatingNumberEqAleph1In N := by
   obtain ⟨F, hF, hFf, h⟩ := exists_dominating_seq hV hd
-  refine ⟨ran F, ran_mem hF, hasInjectionIn_ran hF hFf, ran_subset hFf, fun f hf ↦ ?_⟩
+  refine ⟨ran F, ran_mem hF, hasInjectionIn_ran_of_func aleph1In_mem hF hFf,
+    ran_subset_of_isFunc hFf, fun f hf ↦ ?_⟩
   obtain ⟨hfN, hff⟩ := mem_omegaFunsIn.mp hf
   obtain ⟨β, hβ, hfβ⟩ := hV.cover _ (prod_mem omega_mem omega_mem) isCountableIn_prod_omega f hfN
     hff.1
-  exact ⟨_, apply_mem_ran hFf hβ, h β hβ f hfβ hff⟩
+  exact ⟨_, apply_mem_ran_of_isFunc hFf hβ, h β hβ f hfβ hff⟩
 
 /-- If there are points outside the nowhere dense trees of each of the submodels, then
 `non(ℳ) = ℵ₁`. -/
@@ -140,7 +126,8 @@ theorem IsLevels.meagreUniformityEqAleph1In (hV : IsLevels N₀ N V)
     h1 cantorRealsIn_mem (by zfdef [hnd, hbd]) fun β hβ ↦ by
       obtain ⟨c, hc, h⟩ := hc β hβ
       exact ⟨c, hc, fun T hT hTS ↦ h T ((hSV β hβ T ((mem_powersetIn hB).mp hT).2).mp hTS)⟩
-  refine ⟨ran F, ran_mem hF, hasInjectionIn_ran hF hFf, ran_subset hFf, fun ℱ hℱ hcℱ hnℱ ↦ ?_⟩
+  refine ⟨ran F, ran_mem hF, hasInjectionIn_ran_of_func aleph1In_mem hF hFf,
+    ran_subset_of_isFunc hFf, fun ℱ hℱ hcℱ hnℱ ↦ ?_⟩
   obtain ⟨e, he, hef, hei⟩ := hcℱ
   let R := ZFSet.sep (fun p ↦ ∃ n ∈ ZFSet.omega.{u}, ∃ s ∈ rndBinSeqs.{u}, p = ZFSet.pair n s ∧
     ∃ T ∈ ℱ, ZFSet.pair T n ∈ e ∧ s ∈ T) (ZFSet.prod ZFSet.omega rndBinSeqs)
@@ -159,7 +146,7 @@ theorem IsLevels.meagreUniformityEqAleph1In (hV : IsLevels N₀ N V)
         (hasInjectionIn_refl omega_mem) isCountableIn_rndBinSeqs) isCountableIn_prod_omega) R hR
     ZFSet.sep_subset
   have := hV.model β hβ
-  refine ⟨_, apply_mem_ran hFf hβ, fun T hT ↦ ?_⟩
+  refine ⟨_, apply_mem_ran_of_isFunc hFf hβ, fun T hT ↦ ?_⟩
   have hTB := (hnℱ T hT).1
   obtain ⟨n, hn, -⟩ := hef.2 T hT
   have hnω := (ZFSet.pair_mem_prod.mp (hef.1 hn)).2

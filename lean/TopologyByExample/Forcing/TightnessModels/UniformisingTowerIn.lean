@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Axioms.Independence.NSVTower
 public import TopologyByExample.Forcing.TightnessModels.UniformisingTower
+import TopologyByExample.Forcing.Ambient.Ordinals
 import TopologyByExample.Forcing.Principles.Sentences
 
 /-!

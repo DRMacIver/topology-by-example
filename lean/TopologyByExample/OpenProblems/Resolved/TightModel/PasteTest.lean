@@ -60,8 +60,8 @@ theorem same_cut (ht : t ∈ D.T) (hs : s ∈ level D.T δ) (hst : s ⊆ t)
     (hr : r ∈ level D.T δ) (hrt : r ⊆ t) : s = r := by
   have h := TreePoset.tree_isFunction D.souslin ht
   have he := (ZFSet.mem_sep.mp hs).2.trans (ZFSet.mem_sep.mp hr).2.symm
-  have hl := TreePoset.subset_of_dom h hst hrt (by rw [he])
-  have hu := TreePoset.subset_of_dom h hrt hst (by rw [he])
+  have hl := subset_of_dom_subset h hst hrt (by rw [he])
+  have hu := subset_of_dom_subset h hrt hst (by rw [he])
   exact ZFSet.ext fun _ ↦ ⟨fun h ↦ hl h, fun h ↦ hu h⟩
 
 /-- The pasted predicate. There is no answer before level δ. -/

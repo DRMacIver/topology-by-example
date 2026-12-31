@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.FarRelationRows.Setting
+public import TopologyByExample.Forcing.Model.ChoiceRecursion
 public import TopologyByExample.Forcing.Sequence.NaturalNumbers
 import TopologyByExample.Forcing.IndependentSplitting.Covering
 

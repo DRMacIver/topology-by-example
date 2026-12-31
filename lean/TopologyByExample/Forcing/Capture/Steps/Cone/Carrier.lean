@@ -65,7 +65,7 @@ theorem Term.borel (ht : Term t) (hs : Term s) :
 @[zf_formula]
 theorem positive : Uniform.{u} fun V _ ρ ↦ CaptureTraces.Positive V (ρ 0) (ρ 1) (ρ 2) := by
   unfold Positive Distinct CaptureVertices.Avoids
-  uform_auto [FormulaMeta.u_isCountableIn]
+  uform_auto [TreePoset.uniform_countable]
 
 end CaptureFormula
 

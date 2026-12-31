@@ -89,7 +89,7 @@ theorem not_free : ¬Free e p k ↔ Has e p k ∅ ∨ Has e p k (zfNat 1) := by
     · exact hn.1
     · exact hn.2
   · rintro (h | h) hf
-    · exact hf _ empty_mem_zfNat_two h
+    · exact hf _ zero_mem_two h
     · exact hf _ zfNat_one_mem_two h
 
 /-- The function without values has no value. -/
@@ -166,7 +166,7 @@ theorem tree_mem_of_rows {h : ZFSet.{u} → ZFSet.{u} → Prop} (hh : Definable2
     (h2 : ∀ᶠ k : ℕ in Filter.atTop, ZFSet.pair i (zfNat k) ∈ B → ∀ b ∈ zfNat.{u} 2, ¬h (zfNat k) b)
     (h3 : ∀ l ∈ aleph1In V, Q l (tree e h)) : tree e h ∈ P := by
   refine S.mem_iff.mpr ⟨tree_mem S.meme hh, ZFSet.sep_subset, fun s hs hn ↦ ?_,
-    fun k hk ⟨h₀, h₁⟩ ↦ h1 k hk ⟨(has_tree S.code hk empty_mem_zfNat_two).mp h₀,
+    fun k hk ⟨h₀, h₁⟩ ↦ h1 k hk ⟨(has_tree S.code hk zero_mem_two).mp h₀,
       (has_tree S.code hk zfNat_one_mem_two).mp h₁⟩, ⟨i, hi, ev_iff.mpr (h2.mono
         fun k hk hkB b hb hh ↦ hk hkB b hb ((has_tree S.code (zfNat_mem_omega k) hb).mp hh))⟩, h3⟩
   by_contra h'
@@ -205,7 +205,7 @@ theorem exists_fill (hp : p ∈ P) (hF : F ∈ V) (hw : w ∈ V) (m : ℕ) :
     · rcases h₀ with h₀ | ⟨-, -, hf, ⟨-, h₀⟩ | ⟨h₀, -⟩⟩
       · rcases h₁ with h₁ | ⟨-, -, hf, -⟩
         · exact S.single hp hk h₀ h₁
-        · exact hf _ empty_mem_zfNat_two h₀
+        · exact hf _ zero_mem_two h₀
       · exact zfNat_one_ne_empty h₀.symm
       · rcases h₁ with h₁ | ⟨-, -, -, ⟨h₁, -⟩ | ⟨-, h₁⟩⟩
         · exact hf _ zfNat_one_mem_two h₁
@@ -222,7 +222,7 @@ theorem exists_fill (hp : p ∈ P) (hF : F ∈ V) (hw : w ∈ V) (m : ℕ) :
   · obtain ⟨k, -, rfl⟩ := mem_zfNat_nat_iff.mp hk
     have hkω := zfNat_mem_omega.{u} k
     exact ⟨fun h ↦ (has_tree S.code hkω zfNat_one_mem_two).mpr (.inr ⟨hk, hkF, hf, .inl ⟨h, rfl⟩⟩),
-      fun h ↦ (has_tree S.code hkω empty_mem_zfNat_two).mpr (.inr ⟨hk, hkF, hf, .inr ⟨h, rfl⟩⟩)⟩
+      fun h ↦ (has_tree S.code hkω zero_mem_two).mpr (.inr ⟨hk, hkF, hf, .inr ⟨h, rfl⟩⟩)⟩
 
 /-- A condition can be extended to be defined almost everywhere on a given row of `A`. New values
 are needed only on this row and outside a given finite set. -/
@@ -253,7 +253,7 @@ theorem exists_decide (hp : p ∈ P) (hF : F ∈ V) (hl : l ∈ aleph1In V) {m :
     refine S.tree_mem_of_rows hh (fun k hk ⟨h₀, h₁⟩ ↦ ?_) hj ?_ fun i hi ↦ ?_
     · rcases h₀ with h₀ | ⟨-, -, hf, h₀⟩ <;> rcases h₁ with h₁ | ⟨-, -, hf', h₁⟩
       · exact S.single hp hk h₀ h₁
-      · exact hf' _ empty_mem_zfNat_two h₀
+      · exact hf' _ zero_mem_two h₀
       · exact hf _ zfNat_one_mem_two h₁
       · exact zfNat_one_ne_empty (h₁.trans h₀.symm)
     · filter_upwards [S.index_mono hj hij h3, ev_iff.mp (S.tower.2.2.1 j hj l hlj)]

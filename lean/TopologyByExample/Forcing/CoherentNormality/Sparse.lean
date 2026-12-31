@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Forcing.CoherentNormality.Decide
+public import TopologyByExample.Forcing.MartinAxiom.SouslinTrees
 public import TopologyByExample.Forcing.Model.FunctionValues
 import TopologyByExample.Forcing.Cardinals.Finite
 import TopologyByExample.Forcing.CoherentNormality.Dichotomy

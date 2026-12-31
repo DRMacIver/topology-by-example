@@ -9,6 +9,7 @@ public import TopologyByExample.Forcing.Cardinals.FiniteSubsetOperations
 public import TopologyByExample.Forcing.OstaszewskiModels.Runs
 public import TopologyByExample.Forcing.RandomSouslin.Unbounded
 import TopologyByExample.Forcing.CoherentTree.Antichains
+import TopologyByExample.Forcing.Combinatorics.DeltaSystem
 import TopologyByExample.Forcing.Combinatorics.UncountableFamilies
 import TopologyByExample.Forcing.PartitionPromise.Fusion
 import TopologyByExample.Forcing.Precaliber.Toolkit

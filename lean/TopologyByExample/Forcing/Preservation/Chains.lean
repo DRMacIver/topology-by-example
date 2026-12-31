@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Forcing.Boolean.Name
 public import TopologyByExample.Forcing.Cardinals.FiniteSubsets
+public import TopologyByExample.Forcing.Combinatorics.Club
 public import TopologyByExample.Forcing.Definability.Uniform
 public import TopologyByExample.Forcing.HereditaryRows.Principle
 public import TopologyByExample.Forcing.Preservation.CCC

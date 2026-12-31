@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Ambient.Cardinals
 public import TopologyByExample.Forcing.Definability.PureNotions
 public import TopologyByExample.Forcing.JointProfiles.StrongPPoint
 public import TopologyByExample.Forcing.PPoint.Basic

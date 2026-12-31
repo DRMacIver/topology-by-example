@@ -438,7 +438,7 @@ theorem Avoiding.not_closedPartitionIn_of_measureRep {M : CTM.{u}} (ha : Avoidin
     by_cases hiγ : i ∈ γ
     · obtain ⟨y, hy, hyp, hτy, ht⟩ := exists_tail (M := M.carrier) hτ zfNat_one_mem_two
       exact ⟨y, hy, hyp, hτy, hmem hy hyp ⟨fun _ ↦ ht, fun h ↦ (h hiγ).elim⟩⟩
-    · obtain ⟨y, hy, hyp, hτy, ht⟩ := exists_tail (M := M.carrier) hτ empty_mem_zfNat_two
+    · obtain ⟨y, hy, hyp, hτy, ht⟩ := exists_tail (M := M.carrier) hτ zero_mem_two
       exact ⟨y, hy, hyp, hτy, hmem hy hyp ⟨fun h ↦ (hiγ h).elim, fun _ ↦ ht⟩⟩
   have hb : ∀ y ∈ M.carrier, IsPoint y → ∃ δ ∈ aleph1In M.carrier, ∀ i ∈ aleph1In M.carrier,
       RowBranch S i y → i ∈ δ := by

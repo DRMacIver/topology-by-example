@@ -9,6 +9,7 @@ public import TopologyByExample.Axioms.Independence.CardinalCharacteristics
 public import TopologyByExample.Forcing.Certificates.Sentence
 public import TopologyByExample.Forcing.Combinatorics.Axioms
 public import TopologyByExample.Theorems.SparseTwin009
+import TopologyByExample.Forcing.Ambient.Cardinals
 import TopologyByExample.Forcing.Principles.Sentences
 
 /-!

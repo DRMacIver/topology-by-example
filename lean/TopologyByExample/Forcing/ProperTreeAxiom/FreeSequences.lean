@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Forcing.Preservation.SouslinProduct
 public import TopologyByExample.Forcing.ProperTreeAxiom.Souslin
 public import TopologyByExample.Forcing.SequentialModels.FarRelationIn
 import TopologyByExample.Forcing.ConvergenceModels.LastStep

@@ -75,7 +75,7 @@ private theorem exists_root {i : ZFSet.{u}} (hi : i ∈ ZFSet.omega) :
       ⟨hk, ZFSet.mem_singleton.mpr rfl⟩, fun _ h ↦ ZFSet.mem_singleton.mp
         (ZFSet.pair_mem_prod.mp h).2⟩⟩
     obtain ⟨k, hk, y, hy, rfl⟩ := ZFSet.mem_prod.mp hx
-    exact ZFSet.pair_mem_prod.mpr ⟨hk, (ZFSet.mem_singleton.mp hy).symm ▸ empty_mem_zfNat_two⟩
+    exact ZFSet.pair_mem_prod.mpr ⟨hk, (ZFSet.mem_singleton.mp hy).symm ▸ zero_mem_two⟩
   have hz : z ∈ rndBinSeqs := mem_finSeqs.mpr ⟨_, hi, hf⟩
   refine ⟨_, snoc_mem_rndBinSeqs hz (mem_zfNat_two_iff.mpr (.inr rfl)),
     mem_snoc.mpr (.inl (by rw [dom_eq_of_isFunc hf])), fun j _ h ↦ ?_⟩

@@ -95,7 +95,7 @@ theorem upper_level (h : E.Valid) (ht : t ∈ E.T) (hl : L ∈ M.carrier)
     intro r _ s hs hrs hr
     refine ⟨fun _ h ↦ BranchLadder.dom_sub hrs (hr.1 h), fun hts ↦ ?_⟩
     obtain ⟨B, hb, hac, hcov⟩ := hr.2
-      (TreePoset.subset_of_dom (TreePoset.tree_isFunction E.souslin hs) hts hrs hr.1)
+      (subset_of_dom_subset (TreePoset.tree_isFunction E.souslin hs) hts hrs hr.1)
     exact ⟨B, hb, E.accept_mono hrs hac, hcov⟩) (by
     intro x hx
     obtain ⟨r, hr, he, hxr⟩ := E.souslin.2.2.2.2.1 x hx _

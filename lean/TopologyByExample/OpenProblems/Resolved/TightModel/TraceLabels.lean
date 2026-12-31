@@ -57,7 +57,7 @@ theorem match_of_mem (hs : s ∈ G) (hr : r ∈ G) : BranchLadder.Match s r := b
   have hf := TreePoset.tree_isFunction hT (hg.subset hw)
   exact ((isOrdinal_aleph1In.mem (hT.isOrdinal_dom (hg.subset hs))).subset_total
     (isOrdinal_aleph1In.mem (hT.isOrdinal_dom (hg.subset hr)))).imp
-    (TreePoset.subset_of_dom hf hsw hrw) (TreePoset.subset_of_dom hf hrw hsw)
+    (subset_of_dom_subset hf hsw hrw) (subset_of_dom_subset hf hrw hsw)
 
 /-- Countable sets of recorded ordinals have countable families of
 witnessing pairs from the ground model. -/
@@ -114,7 +114,7 @@ theorem above_labels (hr : R ∈ M.carrier) (hc : IsCountableIn M.carrier R)
   obtain ⟨_, h', _, -, _, -, he, rfl⟩ := h _ hi
   obtain ⟨rfl, rfl⟩ := ZFSet.pair_inj.mp he
   obtain ⟨w, hw, hws, hwt⟩ := hg.directed hs ht'
-  exact TreePoset.subset_of_dom (TreePoset.tree_isFunction hT (hg.subset hw))
+  exact subset_of_dom_subset (TreePoset.tree_isFunction hT (hg.subset hw))
     ((souslinTreePoset_le_iff ht hT).mp hws).2.2 ((souslinTreePoset_le_iff ht hT).mp hwt).2.2
     (fun _ h ↦ hle ((isOrdinal_aleph1In.mem hα).subset_of_mem h' h))
 

@@ -52,7 +52,7 @@ theorem point_func : ZFSet.IsFunc ZFSet.omega (zfNat 2) (D.point G g i) := by
   by_cases h : D.Mark G g i n
   · refine ⟨_, (one_mem_point hn).mpr h, fun b hb ↦ ?_⟩
     exact (pair_mem_point.mp hb).2.2.mp h
-  refine ⟨∅, pair_mem_point.mpr ⟨hn, empty_mem_zfNat_two, iff_of_false h empty_ne_zfNat_one⟩,
+  refine ⟨∅, pair_mem_point.mpr ⟨hn, zero_mem_two, iff_of_false h empty_ne_zfNat_one⟩,
     fun b hb ↦ ?_⟩
   obtain ⟨-, hb, e⟩ := pair_mem_point.mp hb
   exact (mem_zfNat_two_iff.mp hb).resolve_right fun he ↦ h (e.mpr he)
