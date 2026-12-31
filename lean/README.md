@@ -5439,6 +5439,13 @@ disjoint family supply rows, and a positive pseudointersection witnesses
 failure of sequentiality in the square and countable power of a
 countable Fréchet α₄ space with one nonisolated point.
 
+The `Theorems/AlphaProductsSelection*` modules treat semitopological
+groups and open orbits with commuting homeomorphisms. Automatic
+continuity in Čech-complete groups gives α₄ ⇒ α₁ on such orbits.
+Other cases use sequential continuity of division, uniform control
+of functions on pseudocompact products, or regularity and countable
+pracompactness.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
