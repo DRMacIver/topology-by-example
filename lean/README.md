@@ -5559,6 +5559,11 @@ Boolean group with strict Fréchet–Urysohn selection and the ordinary
 `k`-Rothberger property that fails α₁. Its compact blocks contain Cantor
 sets, while the whole group is not σ-compact.
 
+The ordinal endpoint extension in `Spaces/AlphaProductsNoethJoinTree`
+embeds a nonempty space as a closed subspace of a Baire hyperconnected
+nonsequential space with exactly the same α-properties. The binary
+tree gives a compactly generated example with α₃ and without α₂.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
