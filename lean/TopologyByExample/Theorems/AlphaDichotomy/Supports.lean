@@ -10,11 +10,11 @@ public import TopologyByExample.Theorems.OrdinalCopies.Hull
 /-!
 # Countable supports for a dichotomy from simultaneous infinite intersections
 
-Fix a hereditary family of sets such that for every countable list of
-infinite members, a single member meets each infinitely often. Each
-support records a countable part of this family and tests for finite
-patterns. We use a point avoiding the recorded small sets and a member
-of the family meeting every recorded infinite member infinitely often.
+Supports record small sets and tests for finite patterns. Each support
+provides a point avoiding the small sets and a set whose intersection
+with each named sample preserves a prescribed property. These choices
+can be coupled. For the dichotomy of hereditary families, the samples
+are infinite members and the choices can be made independently.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver.
@@ -46,6 +46,45 @@ structure Setup (X : Type u) where
   hit : ∀ F : Set (Set X), F.Countable → ∃ B ∈ I,
     ∀ A ∈ F, A ∈ I → A.Infinite → (A ∩ B).Infinite
 
+/-- Choices used by the support forcing. The small sets govern which
+points can be chosen. The good sets are used as samples. -/
+structure System (X : Type u) where
+  /-- Families which the point must avoid. -/
+  small : Set X → Prop
+  /-- The property of a sample preserved by intersections. -/
+  good : Set X → Prop
+  /-- The relation between the point and the chosen set. -/
+  valid : X → Set X → Prop
+  /-- A support will avoid every previously named point. -/
+  one : ∀ x, small {x}
+  /-- Good samples contain possible choices. -/
+  nonempty : ∀ A, good A → A.Nonempty
+  /-- A nonsmall family has a countable good sample. -/
+  pick : ∀ A, ¬ small A → ∃ B ⊆ A, B.Countable ∧ good B
+  /-- A simultaneous choice with respect to countably many named families. -/
+  solve : ∀ F : Set (Set X), F.Countable → ∃ x B, valid x B ∧
+    (∀ A ∈ F, small A → x ∉ A) ∧ (∀ A ∈ F, good A → good (A ∩ B))
+
+/-- An instance using infinite sets from a hereditary family. -/
+def Setup.system {X : Type u} (D : Setup X) : System X where
+  small := Small D.I
+  good A := A ∈ D.I ∧ A.Infinite
+  valid _ B := B ∈ D.I
+  one _ _ _ := (finite_singleton _).subset inter_subset_left
+  nonempty _ h := h.2.nonempty
+  pick A h := by
+    unfold Small at h
+    push Not at h
+    obtain ⟨B, hb, hi⟩ := h
+    have hi' : (A ∩ B).Infinite := hi
+    obtain ⟨T, ht, hc, hT⟩ := hi'.exists_subset_countable_infinite
+    exact ⟨T, ht.trans inter_subset_left, hc, D.mono _ B (ht.trans inter_subset_right) hb, hT⟩
+  solve F hf := by
+    obtain ⟨x, hx⟩ := D.away F hf
+    obtain ⟨B, hb, hi⟩ := D.hit F hf
+    exact ⟨x, B, hb, hx, fun A ha h ↦
+      ⟨D.mono _ _ inter_subset_left h.1, hi A ha h.1 h.2⟩⟩
+
 /-- Objects recorded in a support. -/
 inductive Code (X : Type u)
   | pt (x : X)
@@ -58,21 +97,16 @@ variable {X : Type u}
 
 open Code
 
-namespace Setup
+namespace System
 
-variable (D : Setup X)
+variable (D : System X)
 
 theorem exists_sample (A : Set X) :
-    ∃ B : Set X, B.Countable ∧ (¬Small D.I A → B ⊆ A ∧ B ∈ D.I ∧ B.Infinite) := by
-  by_cases h : Small D.I A
+    ∃ B : Set X, B.Countable ∧ (¬ D.small A → B ⊆ A ∧ D.good B) := by
+  by_cases h : D.small A
   · exact ⟨∅, countable_empty, fun hh ↦ (hh h).elim⟩
-  unfold Small at h
-  push Not at h
-  obtain ⟨B, hb, hi⟩ := h
-  have hi' : (A ∩ B).Infinite := hi
-  obtain ⟨T, ht, hc, hT⟩ := hi'.exists_subset_countable_infinite
-  exact ⟨T, hc, fun _ ↦ ⟨ht.trans inter_subset_left,
-    D.mono _ B (ht.trans inter_subset_right) hb, hT⟩⟩
+  obtain ⟨B, hb, hc, hg⟩ := D.pick A h
+  exact ⟨B, hc, fun _ ↦ ⟨hb, hg⟩⟩
 
 /-- A countable sample from a nonsmall set. -/
 def sample (A : Set X) := (D.exists_sample A).choose
@@ -80,15 +114,15 @@ def sample (A : Set X) := (D.exists_sample A).choose
 theorem sample_count (A : Set X) : (D.sample A).Countable :=
   (D.exists_sample A).choose_spec.1
 
-theorem sample_spec {A : Set X} (ha : ¬Small D.I A) :
-    D.sample A ⊆ A ∧ D.sample A ∈ D.I ∧ (D.sample A).Infinite :=
+theorem sample_spec {A : Set X} (ha : ¬ D.small A) :
+    D.sample A ⊆ A ∧ D.good (D.sample A) :=
   (D.exists_sample A).choose_spec.2 ha
 
 /-- A predicate can be attained by a given number of choices when
 at each step the possible next choices form a nonsmall set. -/
 def attain (P : Set X → Prop) : ℕ → Set X → Prop
   | 0, w => P w
-  | n + 1, w => ¬Small D.I {x | attain P n (insert x w)}
+  | n + 1, w => ¬ D.small {x | attain P n (insert x w)}
 
 /-- The set of possible next choices. -/
 def choices (P : Set X → Prop) (n : ℕ) (w : Set X) : Set X :=
@@ -124,6 +158,6 @@ structure Support where
   /-- Closure under the support rules. -/
   closed : ∀ s ⊆ val, s.Finite → D.steps s ⊆ val
 
-end Setup
+end System
 
 end TopologyByExample.AlphaDichotomy

@@ -10,7 +10,7 @@ public import TopologyByExample.Theorems.AlphaDichotomy.Supports
 /-!
 # Points and sets chosen from a support
 
-Each support provides a point, a member of the hereditary family and
+Each support provides a point, a corresponding set and
 a countable ordinal. Four codes suffice to record the support, along
 with all these labels, in any larger support.
 
@@ -28,9 +28,9 @@ open SetTheory
 
 universe u
 
-namespace Setup.Support
+namespace System.Support
 
-variable {X : Type u} {D : Setup X}
+variable {X : Type u} {D : System X}
 
 open Code
 
@@ -81,18 +81,20 @@ theorem choices_mem {P : Set X → Prop} (hp : rule P ∈ M.val) {w : Set X}
       mem_iUnion₂.mpr ⟨w, ⟨hf, hs'⟩, n, rfl⟩⟩)))
 
 /-- A point outside every named small set. -/
-def point : X := (D.away M.tests M.tests_count).choose
+def point : X := (D.solve M.tests M.tests_count).choose
 
-theorem avoid {A : Set X} (ha : A ∈ M.tests) (hs : Small D.I A) : M.point ∉ A :=
-  (D.away M.tests M.tests_count).choose_spec A ha hs
+/-- A set preserving all the named good samples by intersection. -/
+def side : Set X := (D.solve M.tests M.tests_count).choose_spec.choose
 
-/-- A member of the hereditary family meeting every named infinite member infinitely. -/
-def side : Set X := (D.hit M.tests M.tests_count).choose
+theorem valid : D.valid M.point M.side :=
+  (D.solve M.tests M.tests_count).choose_spec.choose_spec.1
 
-theorem side_mem : M.side ∈ D.I := (D.hit M.tests M.tests_count).choose_spec.1
+theorem avoid {A : Set X} (ha : A ∈ M.tests) (hs : D.small A) : M.point ∉ A :=
+  (D.solve M.tests M.tests_count).choose_spec.choose_spec.2.1 A ha hs
 
-theorem large_inter {A : Set X} (ha : A ∈ M.tests) (hi : A ∈ D.I) (he : A.Infinite) :
-    (A ∩ M.side).Infinite := (D.hit M.tests M.tests_count).choose_spec.2 A ha hi he
+theorem large_inter {A : Set X} (ha : A ∈ M.tests) (hi : D.good A) :
+    D.good (A ∩ M.side) :=
+  (D.solve M.tests M.tests_count).choose_spec.choose_spec.2.2 A ha hi
 
 /-- An enumeration of the support. -/
 def enum : ℕ → Code X := (M.count.exists_eq_range M.nonempty).choose
@@ -140,13 +142,13 @@ theorem side_of_atoms {N : D.Support} (h : M.atoms ⊆ N.val) : M.side ∈ N.tes
 theorem ne_point {N : D.Support} (h : M.atoms ⊆ N.val) : M.point ≠ N.point := by
   intro he
   exact N.avoid (N.singleton_mem (M.point_of_atoms h))
-    (fun _ _ ↦ (finite_singleton _).subset inter_subset_left) he.symm
+    (D.one _) he.symm
 
 theorem count_supports {s : Set (Code X)} (hs : s.Countable) :
     {N : D.Support | N.atoms ⊆ s}.Countable :=
   (hs.preimage (show Function.Injective (fun N : D.Support ↦ model N.enum)
     from fun _ _ h ↦ enum_inj (model.inj h))).mono fun _ hn ↦ hn (mem_insert _ _)
 
-end Setup.Support
+end System.Support
 
 end TopologyByExample.AlphaDichotomy

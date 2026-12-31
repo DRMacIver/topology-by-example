@@ -31,9 +31,9 @@ open SetTheory
 
 universe u
 
-namespace Setup.Chain
+namespace System.Chain
 
-variable {X : Type u} {D : Setup X}
+variable {X : Type u} {D : System X}
 
 open Code
 
@@ -74,27 +74,26 @@ theorem attained (hm : M ∈ p.val) (hp : rule P ∈ M.val)
       (t.finite_toSet.image _) n
     exact ih t (Finset.erase_ssubset hn) (ht.trans hs) (n + 1) (fun h ↦ N.avoid hq h hx)
 
-/-- Intersect a sample with all the chosen sets, retaining an infinite
-member that any still higher support will record. -/
-theorem common (hm : M ∈ p.val) {A : Set X} (ht : A ∈ M.tests) (ha : ¬Small D.I A)
+/-- Intersect a sample with all the chosen sets, retaining a good
+sample that any still higher support will record. -/
+theorem common (hm : M ∈ p.val) {A : Set X} (ht : A ∈ M.tests) (ha : ¬ D.small A)
     (s : Finset D.Support) (hs : ↑s ⊆ (p.high M).val) :
-    ∃ B ⊆ A ∩ M.pts, B ∈ D.I ∧ B.Infinite ∧
+    ∃ B ⊆ A ∩ M.pts, D.good B ∧
       (∀ N ∈ s, B ⊆ N.side) ∧
       ∀ L ∈ (p.high M).val, (∀ N ∈ s, N.ht < L.ht) → B ∈ L.tests := by
   classical
   induction s using Finset.strongInductionOn with
   | _ s ih =>
     rcases s.eq_empty_or_nonempty with rfl | hne
-    · obtain ⟨ha', hi, he⟩ := D.sample_spec ha
-      exact ⟨_, subset_inter ha' (M.sample_mem ht).2, hi, he, by simp,
+    · obtain ⟨ha', hi⟩ := D.sample_spec ha
+      exact ⟨_, subset_inter ha' (M.sample_mem ht).2, hi, by simp,
         fun _ hl _ ↦ p.high_mem M hm hl (M.sample_mem ht).1⟩
     obtain ⟨N, hn, hN⟩ := p.last_support (fun _ h ↦ (hs h).1) hne
     let t := s.erase N
     have ht' : (t : Set D.Support) ⊆ (s : Set D.Support) := fun _ h ↦ (Finset.mem_erase.mp h).2
-    obtain ⟨B, hb, hi, he, hu, hr⟩ := ih t (Finset.erase_ssubset hn) (ht'.trans hs)
+    obtain ⟨B, hb, hi, hu, hr⟩ := ih t (Finset.erase_ssubset hn) (ht'.trans hs)
     have hn' := hr N (hs hn) fun L hl ↦ hN L (ht' hl) (Finset.mem_erase.mp hl).1
-    refine ⟨B ∩ N.side, inter_subset_left.trans hb, D.mono _ _ inter_subset_left hi,
-      N.large_inter hn' hi he, ?_, ?_⟩
+    refine ⟨B ∩ N.side, inter_subset_left.trans hb, N.large_inter hn' hi, ?_, ?_⟩
     · intro L hl
       by_cases h : L = N
       · exact h.symm ▸ inter_subset_right
@@ -123,12 +122,12 @@ theorem transfer (hm : M ∈ p.val) (hp : rule P ∈ M.val)
   | zero => exact fun w hf hw hu h ↦ ⟨w, hf, hw, h, hu⟩
   | succ n ih =>
     intro w hf hw hu h
-    obtain ⟨B, hb, -, hi, hB, -⟩ :=
+    obtain ⟨B, hb, hi, hB, -⟩ :=
       p.common M hm (M.choices_mem hp hw hf n) h s he.subset
-    obtain ⟨x, hx⟩ := hi.nonempty
+    obtain ⟨x, hx⟩ := D.nonempty _ hi
     exact ih _ (hf.insert x) (insert_subset (hb hx).2 hw)
       (fun N hn ↦ insert_subset (hB N (he.symm.subset hn) hx) (hu N hn)) (hb hx).1
 
-end Setup.Chain
+end System.Chain
 
 end TopologyByExample.AlphaDichotomy

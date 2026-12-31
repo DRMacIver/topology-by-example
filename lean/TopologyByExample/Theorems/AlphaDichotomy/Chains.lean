@@ -29,14 +29,14 @@ open SetTheory
 
 universe u
 
-namespace Setup
+namespace System
 
-variable {X : Type u} {D : Setup X}
+variable {X : Type u} {D : System X}
 
 open Code
 
 /-- Finite chains ordered by height, with all earlier supports recorded by later ones. -/
-structure Chain (D : Setup X) where
+structure Chain (D : System X) where
   /-- The supports. -/
   val : Set D.Support
   /-- Finiteness. -/
@@ -183,6 +183,6 @@ theorem compatible (hm : M ∈ p.val) (s : D.Chain)
 
 end Chain
 
-end Setup
+end System
 
 end TopologyByExample.AlphaDichotomy

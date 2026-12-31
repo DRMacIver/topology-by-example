@@ -29,9 +29,9 @@ open SetTheory
 
 universe u
 
-namespace Setup
+namespace System
 
-variable {X : Type u} {D : Setup X}
+variable {X : Type u} {D : System X}
 
 open Code
 
@@ -59,7 +59,7 @@ def records (E : Set D.Chain) (s : Set (Code X)) : Set (Code X) :=
     (⋃ w ∈ {w | Set.Finite w ∧ w ⊆ pt ⁻¹' s}, witness E p w)
 
 /-- Closure rules for constructing a support during the game. -/
-def rules (D : Setup X) : Rules (Set D.Chain) (Code X) where
+def rules (D : System X) : Rules (Set D.Chain) (Code X) where
   base := D.steps
   extra := records
   base_count _ h := D.count_steps h.countable
@@ -148,7 +148,7 @@ theorem master_records (n : ℕ) : Records (master p E) (E n) := by
   exact D.rules.closed p.atoms hsub hf (Or.inr (mem_iUnion₂.mpr ⟨E n, hk, h⟩))
 
 /-- The finite support chains with point membership constraints form a proper forcing. -/
-theorem isProper (D : Setup X) : IsProper D.Chain := by
+theorem isProper (D : System X) : IsProper D.Chain := by
   intro p
   refine ⟨fun L ↦ {r | r.atoms ⊆ play p L},
     fun L ↦ Chain.count_chains (play_count p L), ?_⟩
@@ -162,6 +162,6 @@ theorem isProper (D : Setup X) : IsProper D.Chain := by
   obtain ⟨m, hsm⟩ := finite_stage (level_mono p E) s.finite_atoms hm
   exact ⟨s, ⟨hs, mem_iUnion.mpr ⟨m, hsm⟩⟩, Compatible.of_le_left hrb hc⟩
 
-end Setup
+end System
 
 end TopologyByExample.AlphaDichotomy

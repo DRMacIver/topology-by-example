@@ -29,17 +29,17 @@ open SetTheory
 
 universe u
 
-namespace Setup
+namespace System
 
-variable {X : Type u} {D : Setup X}
+variable {X : Type u} {D : System X}
 
 open Code
 
 /-- Conditions with a support above the specified ordinal. -/
-def request (D : Setup X) (α : OmegaOne) : Set D.Chain :=
+def request (D : System X) (α : OmegaOne) : Set D.Chain :=
   {p | ∃ M ∈ p.val, α < M.ht}
 
-theorem cofinal (D : Setup X) (α : OmegaOne) : IsCofinal (D.request α) := by
+theorem cofinal (D : System X) (α : OmegaOne) : IsCofinal (D.request α) := by
   intro p
   let s := insert (rank α) p.atoms
   let M : D.Support :=
@@ -51,7 +51,7 @@ theorem cofinal (D : Setup X) (α : OmegaOne) : IsCofinal (D.request α) := by
   exact ⟨r, ⟨M, hm, M.lt_ht (hs (mem_insert _ _))⟩, hr⟩
 
 open Cardinal Ordinal in
-theorem generic (hp : PFAFor.{u}) (D : Setup X) :
+theorem generic (hp : PFAFor.{u}) (D : System X) :
     ∃ G : Set D.Chain, IsGenericFilter (range D.request) G := by
   apply hp.cofinal _ D.isProper
   · rintro _ ⟨α, rfl⟩
@@ -68,22 +68,22 @@ def points (G : Set D.Chain) : Set X :=
 variable {G : Set D.Chain}
 
 /-- Every countable part of the point set omits a still later point
-and is almost contained in a member of the hereditary family. -/
+and is almost contained in a corresponding set. -/
 theorem bound (hg : IsGenericFilter (range D.request) G)
     (T : Set X) (ht : T ⊆ points G) (hc : T.Countable) :
-    (∃ y ∈ points G, y ∉ T) ∧ ∃ B ∈ D.I, (T \ B).Finite := by
+    ∃ y ∈ points G, y ∉ T ∧ ∃ B, D.valid y B ∧ (T \ B).Finite := by
   have : Countable T := hc.to_subtype
   choose p hp M hm he using fun x : T ↦ ht x.property
   obtain ⟨α, hα⟩ := OmegaOne.bddAbove_of_countable
     (countable_range fun x : T ↦ (M x).ht)
   obtain ⟨r, hr, N, hn, hl⟩ := hg.2 _ (mem_range_self α)
   have hlt (x : T) : (M x).ht < N.ht := (hα (mem_range_self x)).trans_lt hl
-  constructor
-  · refine ⟨N.point, ⟨r, hr, N, hn, rfl⟩, fun hx ↦ ?_⟩
+  refine ⟨N.point, ⟨r, hr, N, hn, rfl⟩, ?_, N.side, N.valid, ?_⟩
+  · intro hx
     let x : T := ⟨N.point, hx⟩
     obtain ⟨s, -, hps, hrs⟩ := hg.1.2.1 (p x) (hp x) r hr
     exact (M x).ne_point (s.nested _ (hps.1 (hm x)) _ (hrs.1 hn) (hlt x)) (he x)
-  · refine ⟨N.side, N.side_mem, (r.finite.image Support.point).subset ?_⟩
+  · refine (r.finite.image Support.point).subset ?_
     rintro y ⟨hy, hy'⟩
     let x : T := ⟨y, hy⟩
     obtain ⟨s, -, hps, hrs⟩ := hg.1.2.1 (p x) (hp x) r hr
@@ -93,18 +93,24 @@ theorem bound (hg : IsGenericFilter (range D.request) G)
     rw [he] at hw
     exact hy' hw
 
+end System
+
+namespace Setup
+
+variable {X : Type u}
+
 /-- The point set is uncountable and meets each small set finitely. -/
 theorem uncountable (hp : PFAFor.{u}) (D : Setup X) :
     ∃ Y : Set X, ¬ Y.Countable ∧ ∀ K : Set X, Small D.I K → (Y ∩ K).Finite := by
-  obtain ⟨G, hg⟩ := D.generic hp
-  refine ⟨points G, ?_, ?_⟩
+  obtain ⟨G, hg⟩ := D.system.generic hp
+  refine ⟨System.points G, ?_, ?_⟩
   · intro h
-    obtain ⟨y, hy, hy'⟩ := (bound hg _ Subset.rfl h).1
+    obtain ⟨y, hy, hy', _⟩ := System.bound hg _ Subset.rfl h
     exact hy' hy
   intro K hk
   by_contra h
   obtain ⟨T, ht, hc, hi⟩ := Set.Infinite.exists_subset_countable_infinite h
-  obtain ⟨B, hb, he⟩ := (bound hg T (ht.trans inter_subset_left) hc).2
+  obtain ⟨_, _, _, B, hb, he⟩ := System.bound hg T (ht.trans inter_subset_left) hc
   apply hi
   refine (he.union (hk B hb)).subset fun x hx ↦ ?_
   by_cases h : x ∈ B
