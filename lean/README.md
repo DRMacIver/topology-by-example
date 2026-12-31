@@ -5474,6 +5474,10 @@ sequentially compact Fréchet Boolean group under CH with α₂ but
 without α₁.₅, by selecting columns while retaining witnesses against
 almost containment of infinitely many rows.
 
+`Theorems/AlphaProductsThinOrbits` and `AlphaProductsThinGroup` use countably many
+cosets with dense union to obtain the countable chain condition and give
+separability criteria in the absence of a copy of βℕ.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
