@@ -5310,6 +5310,11 @@ countable power under 𝔭 = 𝔠. The union of the axes has strongly Fréchet�
 finite powers, while the countable power has countable strong fan tightness,
 fails α₄ and is nonsequential.
 
+`Theorems/SequentialNetwork` closes a countable network under finite
+intersections to handle sequentially open covers. Uniqueness of sequential
+limits then forces well-filteredness whenever every compact subspace has a
+countable network, giving sequentiality for the corresponding k₂-spaces.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
