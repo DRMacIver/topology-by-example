@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.KolmogorovWeak
+public import TopologyByExample.Theorems.WeakFiniteLimits
 public import TopologyByExample.Theorems.AlphaPerturbations
 public import TopologyByExample.Theorems.CountableWeakBases
 import all TopologyByExample.Theorems.WeakBaseLimits
@@ -29,7 +30,7 @@ open Set Function Filter Topology SeparationQuotient
 
 namespace TopologyByExample.KolmogorovQuotient
 
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+variable {X : Type*} [TopologicalSpace X]
 
 /-- Infinitely many indistinguishable copies turn α₁.₅ into α₁. -/
 theorem alpha_of_infinite (h : Alpha.Space .half X)
@@ -52,28 +53,20 @@ theorem alpha_of_infinite (h : Alpha.Space .half X)
     hf (continuous_mk.comp continuous_fst) (fun a b ↦ he (a, b)) ht fun a ↦ ?_)
   exact Subtype.val_injective.comp (e a).injective
 
-private theorem bounded_image {f : X → Y} (hf : Continuous f) (hi : Injective f)
-    (hb : WeakLimits.Bounded Y) : WeakLimits.Bounded X := by
-  obtain ⟨m, hm⟩ := hb
-  refine ⟨m, fun S p hs hp hc ↦ hm (f '' S) (f ∘ p) (hs.image hi.injOn)
-    (hi.comp hp) fun i V hv ↦ ?_⟩
-  refine ((hc i _ (hf.continuousAt.preimage_mem_nhds hv)).image f).subset ?_
-  rintro _ ⟨⟨z, hz, rfl⟩, he⟩
-  exact ⟨z, ⟨hz, he⟩, rfl⟩
-
-private theorem bounded_subset (U : Set X) (hb : WeakLimits.Bounded (SeparationQuotient X)) :
-    WeakLimits.Bounded (SeparationQuotient U) := by
-  apply bounded_image (f := mk ∘ Subtype.val ∘ mkSection)
-    (continuous_mk.comp (continuous_subtypeVal.comp continuous_mkSection)) _ hb
+private theorem finite_limits_subset (U : Set X)
+    (hb : WeakLimits.FiniteLimits (SeparationQuotient X)) :
+    WeakLimits.FiniteLimits (SeparationQuotient U) := by
+  apply hb.of_injection (f := mk ∘ Subtype.val ∘ mkSection)
+    (continuous_mk.comp (continuous_subtypeVal.comp continuous_mkSection))
   intro y z he
   have hi : Inseparable (mkSection y) (mkSection z) :=
     (subtype_inseparable_iff _ _).mpr (mk_eq_mk.mp he)
   simpa only [mk_mkSection] using mk_eq_mk.mpr hi
 
 /-- In a weakly first countable R₀ space with open orbits, α₁.₅ suffices
-for α₁ if the quotient has boundedly many simultaneous limits. -/
-theorem alpha_of_open_orbits [RadialMore.Weak X] [R0Space X] [OpenOrbitsSpace X]
-    [Alpha.Space .half X] (hb : WeakLimits.Bounded (SeparationQuotient X)) :
+for α₁ if each infinite set in the quotient has only finitely many limits. -/
+theorem alpha_of_open_orbits_finite [RadialMore.Weak X] [R0Space X] [OpenOrbitsSpace X]
+    [Alpha.Space .half X] (hb : WeakLimits.FiniteLimits (SeparationQuotient X)) :
     Alpha.Space .one X := by
   apply RadialMore.Weak.local_alphaOne
   intro x
@@ -83,7 +76,9 @@ theorem alpha_of_open_orbits [RadialMore.Weak X] [R0Space X] [OpenOrbitsSpace X]
   refine ⟨U, hu.mem_nhds hx, ?_⟩
   by_cases h : {y | Inseparable y x}.Finite
   · have : RadialMore.Weak U := weak_of_openEmbedding hu.isOpenEmbedding_subtypeVal inferInstance
-    apply alpha_of_weak (bounded_subset U hb)
+    have := SeparationQuotient.t1Space_iff.mpr (inferInstance : R0Space U)
+    apply alphaOne_iff.mp
+    refine @WeakLimits.FiniteLimits.alpha _ _ inferInstance ?_ (finite_limits_subset U hb)
     apply weak_of_finite
     rintro ⟨_, g, rfl⟩
     refine ((h.image g).preimage Subtype.val_injective.injOn).subset fun y hy ↦ ?_
@@ -99,5 +94,12 @@ theorem alpha_of_open_orbits [RadialMore.Weak X] [R0Space X] [OpenOrbitsSpace X]
   have hi : Inseparable (g y) (g x) := Inseparable.map hy g.continuous
   have hgy : g y ∈ U := (hi.mem_open_iff hu).mpr ⟨g, rfl⟩
   exact ⟨⟨_, hgy⟩, (subtype_inseparable_iff _ _).mpr hi, rfl⟩
+
+/-- In a weakly first countable R₀ space with open orbits, α₁.₅ suffices
+for α₁ if the quotient has boundedly many simultaneous limits. -/
+theorem alpha_of_open_orbits [RadialMore.Weak X] [R0Space X] [OpenOrbitsSpace X]
+    [Alpha.Space .half X] (hb : WeakLimits.Bounded (SeparationQuotient X)) :
+    Alpha.Space .one X := by
+  exact alpha_of_open_orbits_finite hb.finiteLimits
 
 end TopologyByExample.KolmogorovQuotient

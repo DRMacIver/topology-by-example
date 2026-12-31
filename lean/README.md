@@ -5361,6 +5361,13 @@ of products and powers.
 compact subspaces. A separate local network argument gives sequentiality from
 compact generation under dimension or well-filteredness assumptions.
 
+In `Theorems/ParacompactLimits`, hereditary paracompactness makes every set
+of pairwise nonseparated points Noetherian. Well-filtered T₁ spaces of this
+kind therefore have finite sets of simultaneous limits.
+`Theorems/WeakFiniteLimits` stabilizes the set of limits by thinning and
+`Theorems/ParacompactWeakLimits` applies this to weak bases and their
+quotients, including the case of countable fibres.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
