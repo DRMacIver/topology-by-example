@@ -15,7 +15,7 @@ lean:
 references:
   - source: tsaban-2026-d-space-v4
     locator: 'Theorem 1.1, Theorem 4.1, Corollary 5.1 and Section 7'
-    note: 'Tsaban proves the ordinary and Boolean-ring examples and their countable powers in ZFC. The labelled-tree construction uses separate bounds for finitely many sparse pieces and permits mixed countable products.'
+    note: 'Tsaban constructs both kinds of example in ZFC, the second by taking finite unions at each stage, and proves that their countable powers are Lindelöf. The construction here uses labelled trees, so different labels can represent the same support, and also treats mixed products.'
 ---
 ## Definition
 

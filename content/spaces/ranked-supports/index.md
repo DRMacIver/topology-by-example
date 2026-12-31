@@ -12,7 +12,7 @@ forms:
 references:
   - source: tsaban-2026-d-space-v4
     locator: 'Theorem 1.1, Sections 2–3'
-    note: 'The ZFC existence theorem predates the ranked-label construction; Tsaban recursively adds closed discrete sets of hereditarily countable sets, rather than labelled trees.'
+    note: 'The existence theorem in ZFC, with a closely related construction. Tsaban recursively adds countable closed discrete sets as points, using hereditarily countable sets in place of labelled trees.'
 ---
 ## Definition
 

@@ -3538,11 +3538,11 @@
       "source_id": "pearl-2007-open-problems-ii",
       "locator": "Ch. 10, Problem 14, p. 112; Ch. 13, Question 1, p. 130",
       "axioms_or_forcing_note": "ZFC (refuted).",
-      "status_notes": "Boaz Tsaban proved the negative answer in ZFC in arXiv:2609.08039v4 (15 December 2026), Theorem 1.1, by recursively adding countable closed discrete sets of hereditarily countable sets. Version 3 proved a hereditary counterexample under CH; version 4 proves the ordinary existence statement without CH. The Lean resolution of 20 December uses a related but distinct construction with ranked labels.",
+      "status_notes": "Boaz Tsaban proved the negative answer in ZFC in arXiv:2609.08039v4 (15 December 2026), Theorem 1.1, by recursively adding countable closed discrete sets of hereditarily countable sets. Version 3 proved a hereditary counterexample under CH; version 4 proves the ordinary existence statement without CH. The Lean resolution of 20 December uses a closely related construction with ranked labels.",
       "rank": 12,
       "id": "TBE-OP-0012",
       "difficulty": "D5",
-      "difficulty_reason": "Historically resistant to weakening CH; Tsaban v4, Theorem 1.1, gives a ZFC counterexample, and the ranked-support resolution gives a checked alternative construction."
+      "difficulty_reason": "Van Douwen's D-space problem, long-standing and resistant; Tsaban v4, Theorem 1.1, gives a ZFC counterexample, and the ranked-support resolution gives a checked alternative construction."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.WalterRudinHomogeneousConvergentSequence",
@@ -7568,7 +7568,7 @@
       "rank": 152,
       "id": "TBE-OP-0152",
       "difficulty": "D5",
-      "difficulty_reason": "Historically resistant to weakening CH; Tsaban v4 announced the ZFC counterexample, and the oscillating-support resolution gives a full checked proof of the existence statement."
+      "difficulty_reason": "A variant of van Douwen's D-space problem, long-standing and resistant; Tsaban v4 announced the ZFC counterexample, and the oscillating-support resolution gives a full checked proof of the existence statement."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.RecentProgress2.MichaelLscConvexClosedIntoGDeltaBanachHasSelection",
@@ -10938,7 +10938,7 @@
       "rank": 269,
       "id": "TBE-OP-0269",
       "difficulty": "D5",
-      "difficulty_reason": "Historically resistant to weakening CH; Tsaban v4, Theorem 1.1 and Section 7, give a ZFC counterexample."
+      "difficulty_reason": "A variant of van Douwen's D-space problem, long-standing and resistant; Tsaban v4, Theorem 1.1 and Section 7, give a ZFC counterexample."
     },
     {
       "lean_name": "TopologyByExample.OpenProblems.SetTheoreticFlagship.RudinNormalNonparacompactParalindelofNotCwn",
