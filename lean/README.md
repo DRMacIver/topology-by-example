@@ -5634,6 +5634,10 @@ Sequentiality can turn core compactness into compact neighbourhood
 closures. Strong zero-dimensionality with open components gives
 a disjoint refinement by the fibres.
 
+In `Theorems/QuotientComponentTests`, thin fibres of the Kolmogorov
+quotient allow the separation and open-component tests to apply beyond
+the T₀ case.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
