@@ -36,7 +36,8 @@ topology from the corresponding product of real lines.
 
 ## Description
 
-Away from the root the arms are disjoint copies of $(0,1]$.
+Away from the root the arms are disjoint copies of $(0,1]$. These
+punctured arms are open, since $p_w(x)>0$ precisely when $x=a_w(t)$ with $t>0$.
 At the root a single coordinate $q_h$ can exclude the tips of
 all arms along the branch $h$. Yet on each such arm it vanishes
 up to height $k/(k+1)$, which can be arbitrarily close to the
@@ -70,4 +71,20 @@ and [countable-dimensional](countable-dimensional.md). Its
 [character and weight](results/character.md) are both $\mathfrak c$.
 Enlarging the root to a compact set does not help, since every
 [outer base of such a set](results/compact-character.md) also has size
+$\mathfrak c$.
+
+The homeomorphism group has [exactly three orbits](results/three-orbits.md),
+and every homeomorphism fixes the root. Hence the hedgehog is not
+[countable dense homogeneous](countable-dense-homogeneous.md). In the
+compact-open topology on this group [inversion](compact-open-homeo-group.md),
+[composition](results/compact-open-composition.md) and
+[squaring](results/compact-open-squaring.md) are all discontinuous, and the
+group is [not compactly generated](results/compact-open-generation.md).
+
+Although the hedgehog is σ-compact, it is neither
+[$k$-Menger](k-menger.md) nor even [$k$-Lindelöf](k-lindelof.md). Some
+[$k$-cover](results/large-k-cover.md) has no $k$-subcover with fewer than
+$\mathfrak c$ members. In the compact-open topology, the spaces of continuous maps
+[to the real line and to the hedgehog itself](results/compact-open-tightness.md) and the
+[homeomorphism group](results/homeomorphism-tightness.md) all have tightness
 $\mathfrak c$.

@@ -1199,6 +1199,13 @@ Rothberger selection across coordinate slices and diagonals.
 sequences for the finite powers. `Spaces/BooleanLuzin` gives the crowded Baire
 extremally disconnected example and its product obstruction.
 
+### A split Luzin subgroup under CH
+
+`Spaces/SplitLuzin` splits the points of an additive Luzin subgroup, using
+`Theorems/SplitLuzin`. `Symmetry` gives homogeneity, `RealFunctions` treats F-space
+subspaces, `Square` finds an uncountable discrete set in the square and `Powers`
+treats projectively Hurewicz subspaces of finite powers.
+
 ### Rigid clopen refinements of Baire space
 
 `Theorems/RigidTraces` first treats nodec spaces: `Hereditary` (countable
@@ -1253,6 +1260,18 @@ discrete tail relations in products of two refinements.
 `Pairs`, `Selection` and `Extent` map every nonempty open part of such a product
 onto Baire space, derive failures of selection, and find uncountable closed
 discrete sets there. `Spaces/NodecOrbit` applies all this to the Luzin subgroup.
+
+### Split refinements of a Luzin subgroup of the real line
+
+- `Theorems/SplitLuzin` builds under CH a dense additive Luzin subgroup of ℝ that is
+  ω-Rothberger (`Words`, `Small`, `Generated`, `Subgroup`). `Topology` splits every point of
+  a set of reals into two copies with one-sided neighbourhoods modulo countable sets, and
+  `Fibre` and `Projection` lift ω-selection through closed maps with finite fibres.
+  `Shadows` and `Category` show that open sets fill their projected closures up to countable
+  sets, and `Hereditary` deduces that every subspace is Rothberger. `Pairs`, `Compression`
+  and `Consequences` decide small diagonals and separable compressions by counting doubled
+  labels. `RegularOpen`, `Motions` and `Regular` show that semiregular and strongly locally
+  homogeneous subspaces are countable.
 
 ### Nodec spaces and the existence of Luzin sets
 
@@ -1787,6 +1806,34 @@ natural numbers and embed the hedgehog in a product of real lines.
   that the hedgehog contracts to each point with that point fixed.
 * `TipTails` follows the tips along each branch, and `Character` deduces that every
   outer base of a compact set containing the root has size continuum.
+* `Shuffle` exchanges two arms and changes the heights on one of them.
+  `Representatives` deduces that there are finitely many homeomorphism orbits, and
+  `Group` that the homeomorphism group is neither abelian nor torsion and that every
+  point has a nontrivial stabiliser.
+* `FixedRoot` shows that every homeomorphism fixes the root, so that the hedgehog is
+  not countable dense homogeneous. `Cuts` finds the cut points, and `ThreeOrbits`
+  deduces that there are exactly three orbits.
+* `Compression` squares the heights on one arm at a time and proves convergence to the
+  identity in the compact-open topology. `Inversion` shows that the inverses do not
+  converge, and `SelectionFailure` that the hedgehog is not k-Menger.
+* `BinaryExits` treats the words which first leave a binary branch at their last digit.
+  `CoverSize` uses them to find a k-cover all of whose k-subcovers have size continuum,
+  so that the hedgehog is not k-Lindelöf.
+* `ExchangeLimits` gives a criterion for exchanges of two arms to converge to the
+  identity in the compact-open topology, and `LongSegments` finds long initial segments
+  of arms near the root. `ExchangePairs` and `Cycles` apply them to two families of
+  exchanges and to cycles of three arms. `Composition` deduces that composition and
+  squaring of homeomorphisms are discontinuous, and that neither the homeomorphism group
+  nor the space of self-maps is compactly generated.
+* `MapTightness` computes the tightness of the compact-open spaces of maps to the real
+  line and to the hedgehog itself, which is the continuum.
+* `SmallHeights` compares neighbourhoods of the root with small heights on all arms, and
+  `Reindexing` turns suitable involutions of the words into homeomorphisms.
+  `EqualSlopes` finds a Cantor set of branches reading full heights, and `MarkedExits`
+  compact sets of tips along them. `MovingTests`, `MovingSupport` and
+  `ExchangeInjection` choose arms to exchange near the identity. `Involutions` deduces
+  that the identity is a limit of involutions passing only finitely many of the compact
+  tests, and `GroupTightness` that the homeomorphism group has tightness the continuum.
 * `Branches` and `Filters` show that it is bisequential, and `Powers` deduces
   that its countable powers are strongly Fréchet–Urysohn and have α₃.
 
@@ -1801,6 +1848,14 @@ The modules of `Theorems/BranchHedgehog/` hold the general results.
   `Actions` finds contractible neighbourhoods from an action of the unit interval.
 * `Outer` bounds outer bases of compact sets from below by families of sequences
   with no cluster points.
+* `LargeCovers` bounds the size of k-subcovers from below by a compact space of
+  sequences with no cluster points.
+* `TightnessLower` and `TightnessUpper` bound the tightness of compact-open function
+  spaces by the sizes of k-subcovers, and `TightnessLaw` combines the bounds. In
+  particular the real-valued functions are countably tight exactly when the source is
+  k-Lindelöf.
+* `CompositionFamilies` shows that composition preserves continuity of families of maps
+  over a compactly generated parameter space, for the compact-open topology.
 * `ChoquetTrace` lifts strong Choquet strategies from subspaces, `ChoquetStarts`
   runs a new game from each turn, and `ChoquetGlue` combines them when every nonempty
   closed set has a nonempty relatively open part in a strongly Choquet subspace.
@@ -1933,6 +1988,8 @@ with zero `sorry` and only Lean's standard axioms (`propext`, `Classical.choice`
   `ArtinianAlgebraRetraction` and `ArtinianAlgebraFixed` apply the comparisons to
   covering dimension, H-spaces and fixed points.
   `ArtinianOrdinalModels` constructs lower set topologies of prescribed size.
+  `Spaces/LowerOrdinals` applies it to the successor of the continuum, and
+  `Spaces/LowerOmegaTail` puts a decreasing sequence below the countable ordinals.
   `ArtinianOrdinalTails` controls the sizes of their closed sets.
   `ArtinianProductActions`, `ArtinianProductCovers` and `ArtinianProductFixed`
   transport automorphisms, separation, covering dimension and fixed points
@@ -3134,6 +3191,7 @@ that it is ω-Rothberger. `Theorems/OmegaRothbergerProduct.lean` proves that the
 - `TopologyByExample/Spaces/CompactLeafLimit.lean` adds a limit at infinity to the rational duplicate.
 - `TopologyByExample/Theorems/DispersionCompact.lean` proves focal point criteria for countable biconnected spaces.
 - `TopologyByExample/Theorems/DoubleLayer.lean`, `DoubleLayerCompact` and `DoubleLayerRegular` provide the two-sheet construction used in `DoubleLower`.
+- `TopologyByExample/Spaces/OrdinalTipTree.lean` defines a binary tree with branches indexed by the countable ordinals and the order topology on its tips. In `OrdinalTipTree/`, `Closed` shows that the tips and the rays are closed, `Levels` that all lower levels are finite, and `Bounds` that the tree has a countable dispersion set and is not contractible. `Maps` and `Radial` contract all maps from first-countable locally connected spaces, and `Weak` deduces that the tree is weakly contractible.
 - `TopologyByExample/Spaces/ShrinkingTreeWedge.lean` adds a convergent sequence to a union of trees of ultrafilter blocks.
 - `TopologyByExample/Spaces/ParityTree.lean` defines the parity tree. `ParityTreeBasis`, `ParityTreeLocal`, `ParityTreeLimits`, `ParityPath` and `ParityTreePoints` prove the neighbourhood, compactness, connectedness, coherence and path results.
 - `TopologyByExample/Spaces/RayTip.lean` adjoins a limit to the isolated vertices of a Khalimsky ray.
@@ -6567,6 +6625,15 @@ sequences in its complement and study self-maps of connected spaces.
   arrow. `Example` has the properties needing only a binary Souslin tree. `Normal`
   proves perfect normality under MA(σ-centred) and ¬CH, and the failure of normality
   and countable paracompactness under CH.
+- `Theorems/CantorUltrafilter` studies the extension of a space by an open copy of ℕ
+  whose nonempty open sets have trace in an ultrafilter. `Compact` and `Networks`
+  describe compact sets and transfer hemicompactness, KC squares and countable
+  k-networks. `Dense`, `Permute`, `Motions`, `Orbits` and `Cdh` decide homogeneity and
+  countable dense homogeneity. `Fixed` finds common fixed points of finite families of
+  maps, and `Involutions` builds commuting involutions without one. `Biconnected`
+  treats hyperconnected biconnected spaces in general, and `Diagonal` and `Partition`
+  test Gδ sets and diagonals on countable closed covers. `Spaces/CantorUltrafilter`
+  applies these to the Cantor set.
 - `Theorems/Independence` prepares subspaces of countably tight compacta. `Hull`
   enlarges a set of size at most the continuum to a countably compact subspace that
   meets intersections of closures, `Compactification` identifies the Stone–Čech
@@ -6603,7 +6670,28 @@ sequences in its complement and study self-maps of connected spaces.
   `PuncturedTopology` proves strong zero-dimensionality. `Avoidance` and `FreeSequence`
   choose homogeneous sequences avoiding finite lists, `Copies` repeats each vertex, and
   `Levels` and `Neighbours` show that the space with repeated vertices is not
-  countably metacompact, finite-dimensional or pseudonormal.
+  countably metacompact, finite-dimensional or pseudonormal. `EscapingTags` finds a
+  locally finite sequence of open sets in it, so it is not feebly compact.
+  `TransversalLimit` tests convergence in Dieudonné complete spaces by selections from
+  neighbourhoods, and `TagSelections` deduces that the space with repeated vertices is
+  not Dieudonné complete. `Spaces/TaggedCorson` records this space under failure of
+  Martin's axiom at ℵ₁, and `TaggedIndependence` proves that the existence of a
+  Čech-complete ccc subspace of a W-group with uncountable extent is equivalent to that
+  failure and independent of ZFC.
+- `Theorems/Independence/PuncturedExtent` computes the extent of a punctured ccc complex.
+  `RowHomeomorphisms` lifts Cantor homeomorphisms fixing zero to the space with repeated
+  vertices. `CantorDifference` and `TaggedDynamics` give one without periodic points, and
+  `TaggedCardinals` counts all homeomorphisms. `InversionTest` is a criterion for
+  discontinuity of inversion in the compact-open topology, and `CantorPrefix`,
+  `DelayPrefix`, `TaggedCompression` and `TaggedInversion` apply it to that space.
+  `Spaces/TaggedFurther` records the values for the punctured tagged Corson space.
+- `Theorems/Independence/Envelope*` embeds an uncountable ultranormal space with countable
+  sets closed as a closed subspace of a meagre ccc space of the same size with the same
+  two properties. `IndependentRows` supplies the independent labels, `EnvelopeColumns`
+  and `EnvelopeTopology` select a maximal family of clopen sets, and `EnvelopeSize` and
+  `EnvelopeTags` compute the density and refute extremal disconnectedness.
+  `Spaces/CccDowker` and `Spaces/CccDowkerValues` apply this to the Carvalho–Rodrigues
+  Dowker P-space.
 - `Theorems/Independence/CompactCube` extends maps from compact subspaces of Tychonoff
   spaces and characterises nonscattered Čech-complete spaces by a compact subset of
   countable outer character mapping onto the Hilbert cube.
@@ -6614,6 +6702,22 @@ sequences in its complement and study self-maps of connected spaces.
   Rothberger game in ultrafilter attachments with a countable core.
   `Spaces/UltrafilterFortissimo` applies this to a Fortissimo space and shows that the
   last two covers do not suffice for a win on finite or compact targets.
+  `Spaces/FortissimoExtensionCover` and `Spaces/FortissimoExtensionDiscrete` cover that
+  space by countably many closed pieces and by countably many discrete ones.
+- `Theorems/FSpaceDeletion` shows that continuous real functions on an F-space are
+  constant up to countably many exceptions near a point with a countable local base
+  modulo countable sets.
+- `Theorems/Independence/SparsePoint` finds a Gδ point in a compact space that injects
+  into a Σ-product. `GroupPoints`, `GroupOrbits` and `GroupUnit` in the same directory
+  use it to get points of countable character, first countability and H-space structures
+  in subspaces of W-groups.
+- `Theorems/OrdinalHomotopies` shows that a homotopy of an injection of ω₁ is constant in
+  time on a tail when maps from ω₁ are eventually constant or eventually lie in a closed
+  totally disconnected set. `Theorems/OrdinalFibres` deduces that such injections are not
+  null-homotopic when a map to a metric space has one totally disconnected fibre and
+  metrizable fibres otherwise.
+- `Theorems/DispersionLevels` finds a countable dispersion set from a continuous real
+  function with a dense set of countable levels.
 - `Theorems/LongRayProjection` shows that projection off a long ray factor is bijective on
   integral and rational homology but has no homotopy left inverse.
   `Spaces/LongRaySphere` gives half-space charts on the product of the three-sphere

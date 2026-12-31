@@ -7,13 +7,20 @@ module
 
 public import TopologyByExample.Spaces.BranchHedgehog.Character
 public import TopologyByExample.Spaces.BranchHedgehog.Choquet
+public import TopologyByExample.Spaces.BranchHedgehog.Composition
 public import TopologyByExample.Spaces.BranchHedgehog.Connector
 public import TopologyByExample.Spaces.BranchHedgehog.Cover
+public import TopologyByExample.Spaces.BranchHedgehog.CoverSize
 public import TopologyByExample.Spaces.BranchHedgehog.Dimension
 public import TopologyByExample.Spaces.BranchHedgehog.Dispersion
 public import TopologyByExample.Spaces.BranchHedgehog.Fixed
+public import TopologyByExample.Spaces.BranchHedgehog.Group
+public import TopologyByExample.Spaces.BranchHedgehog.GroupTightness
+public import TopologyByExample.Spaces.BranchHedgehog.Inversion
 public import TopologyByExample.Spaces.BranchHedgehog.Local
 public import TopologyByExample.Spaces.BranchHedgehog.Powers
+public import TopologyByExample.Spaces.BranchHedgehog.SelectionFailure
+public import TopologyByExample.Spaces.BranchHedgehog.ThreeOrbits
 public import TopologyByExample.Spaces.BranchHedgehog.Tips
 
 /-!
