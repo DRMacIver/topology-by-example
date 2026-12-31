@@ -5522,6 +5522,10 @@ using compact subgroups in nonarchimedean k-Menger groups with α₄.
 The σ-compact Hausdorff case has α₁. `Spaces/AlphaTwoKExamples` excludes
 k-Menger for the two countable Boolean examples.
 
+The `Theorems/AlphaWCount*` modules extract countable families of regular
+open neighbourhoods from the W-game and study the clopen Lindelöf sets
+obtained from strategies at the point at infinity.
+
 `Theorems/AlphaSymmetricTest` gives a corresponding test on sober
 symmetrizable Fréchet–Urysohn spaces with a countable network.
 `Theorems/AlphaSymmetricOriginsTest` gives a coherent version for
