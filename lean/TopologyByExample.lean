@@ -10864,9 +10864,13 @@ public import TopologyByExample.Theorems.UniverseProperties.PrefixCodes
 public import TopologyByExample.Theorems.UniverseProperties.Punctures.Decomposition
 public import TopologyByExample.Theorems.UniverseProperties.TowerApproximation
 public import TopologyByExample.Theorems.UniverseProperties.UnboundedTower
-public import TopologyByExample.Operators.SierpinskiJoin
-public import TopologyByExample.Theorems.SierpinskiJoinHomeo
 public import TopologyByExample.Operators.HalfIntervalExtension
-public import TopologyByExample.Theorems.PeanoT0Normal
+public import TopologyByExample.Operators.SierpinskiJoin
+public import TopologyByExample.Theorems.LimitPointCompactR1
 public import TopologyByExample.Theorems.NotNormalBetaAlexandrov
+public import TopologyByExample.Theorems.ParaLindelofCollectionwise
+public import TopologyByExample.Theorems.PeanoT0Normal
+public import TopologyByExample.Theorems.SierpinskiJoinHomeo
 public import TopologyByExample.Theorems.ThinDeletionCompactOpen
+public import TopologyByExample.Theorems.UltraconnectedBiconnectedLocallyConnected
+public import TopologyByExample.Theorems.WeaklyLocallyCompactShrinking

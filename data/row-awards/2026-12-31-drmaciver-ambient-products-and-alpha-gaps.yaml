@@ -1,0 +1,18 @@
+id: 2026-12-31-drmaciver-ambient-products-and-alpha-gaps
+date: "2026-12-31"
+contributor: David R. MacIver
+github: DRMacIver
+agent: Codex
+model: GPT-6
+scope: all
+base_snapshot: 2026-12-31-0511-432f7a86a
+head_snapshot: 2026-12-31-1056-a16d6b1d4
+delta_bits_mature: 0.765417
+points: 2296
+commit: "a16d6b1d4"
+notes: >-
+  David R. MacIver directed the work that changed content between the two measurements
+  (Codex), the pull requests #3072 and #3073 merged in #3074: ambient profile exclusions,
+  product witnesses and forcing models, and examples separating the α₃ and α₄ properties.
+  The leading-index construction in #3073 follows Deklan Webster's example for
+  TBE-OP-4190. The properties and the counting method did not change.
